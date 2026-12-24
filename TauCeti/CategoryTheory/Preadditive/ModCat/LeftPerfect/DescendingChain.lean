@@ -15,26 +15,30 @@ public import TauCeti.SetTheory.Cardinal.AlephOne
 
 import TauCeti.Algebra.Category.ModuleCat.Equivalence
 import TauCeti.CategoryTheory.Preadditive.ModCat.Bass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending chain condition and right modules
 
 When principal right ideals satisfy the descending chain condition, each nonzero right module
 contains a simple subobject. One may choose a minimal principal right ideal among those whose
-generators send a fixed element to a nonzero element. The image of that generator then spans
-a simple submodule. A right module over a ring has a nonzero socle exactly when the
-corresponding module over the one-object category has a simple subobject
-(`TauCeti.socle_ne_bot_iff_exists_simple_subobject`, and
-`TauCeti.socle_inverse_obj_ne_bot_iff_exists_simple_subobject` from the side of the category), so
-specializing to a one-object category gives the nonzero socle result of Bass, *Finitistic
-dimension and a homological generalization of semi-primary rings*, Theorem P, (6) implying (7).
+generators send a fixed element to a nonzero element. The image of that generator then spans a
+simple submodule. A right module over a ring has a nonzero socle exactly when the corresponding
+module over the one-object category has a simple subobject
+({forward}`TauCeti.socle_ne_bot_iff_exists_simple_subobject`, and
+{forward}`TauCeti.socle_inverse_obj_ne_bot_iff_exists_simple_subobject` from the side of the
+category), so specializing to a one-object category gives the nonzero socle result of Bass,
+*Finitistic dimension and a homological generalization of semi-primary rings*, Theorem P, (6)
+implying (7).
 
-Projectivity of countably (`ℵ₁`-)presentable flat left modules implies the descending chain
-condition by applying it to Bass modules, which are sequential colimits of representables with a
-countable presentation. This is the argument of Bass's Theorem P, (5) implying (6), which only
+Projectivity of countably ({forward_lean}`ℵ₁`-)presentable flat left modules implies the descending
+chain condition by applying it to Bass modules, which are sequential colimits of representables with
+a countable presentation. This is the argument of Bass's Theorem P, (5) implying (6), which only
 uses the countably presented modules of Lemma 1.1 there, and of the flat-projective implication of
-Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
-Theorem 5.4 (1) to (5) with arrows reversed.
+Simson, _On pure global dimension of locally finitely presented Grothendieck categories_, Theorem
+5.4 (1) to (5) with arrows reversed.
 -/
 
 public section
@@ -51,9 +55,9 @@ open RightMorphismIdeal
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 attribute [local instance] TauCeti.fact_isRegular_aleph_one in
-/-- If all `ℵ₁`-presentable flat left modules are projective, the principal right ideals at every
-object satisfy the descending chain condition. In particular this holds when all flat left
-modules are projective. -/
+/-- If all {forward_lean}`ℵ₁`-presentable flat left modules are projective, the principal right
+ideals at every object satisfy the descending chain condition. In particular this holds when all
+flat left modules are projective. -/
 theorem wellFoundedLT_principalAt_of_flat_projective
     (h : ∀ M : ModCat.{v} C, M.Flat → IsCardinalPresentable M (Cardinal.aleph.{v} 1) →
       Projective M) (X : C) :
@@ -111,8 +115,8 @@ theorem exists_simple_subobject_of_wellFoundedLT_principalAt
 
 end ModCat
 
-/-- **Socles of right modules over the one-object category.** A right module over a ring has a
-nonzero socle exactly when the corresponding module over `(SingleObj Aᵐᵒᵖ)ᵒᵖ` has a simple
+/-- *Socles of right modules over the one-object category.* A right module over a ring has a
+nonzero socle exactly when the corresponding module over {lean}`(SingleObj Aᵐᵒᵖ)ᵒᵖ` has a simple
 subobject: both say that the module has a simple submodule. -/
 theorem socle_ne_bot_iff_exists_simple_subobject {A : Type u} [Ring A] (M : Type w)
     [AddCommGroup M] [Module Aᵐᵒᵖ M] :
@@ -124,8 +128,8 @@ theorem socle_ne_bot_iff_exists_simple_subobject {A : Type u} [Ring A] (M : Type
   simp_rw [socle_ne_bot_iff_exists_isAtom, subobject_simple_iff_isAtom, φ.surjective.exists,
     φ.isAtom_iff]
 
-/-- **Socles of right modules over the one-object category**, from the side of the category. A
-module over `(SingleObj Aᵐᵒᵖ)ᵒᵖ` has a simple subobject exactly when the corresponding right module
+/-- *Socles of right modules over the one-object category*, from the side of the category. A module
+over {lean}`(SingleObj Aᵐᵒᵖ)ᵒᵖ` has a simple subobject exactly when the corresponding right module
 over the ring has a nonzero socle. -/
 theorem socle_inverse_obj_ne_bot_iff_exists_simple_subobject {A : Type u} [Ring A]
     (F : ModCat.{w} (SingleObj Aᵐᵒᵖ)ᵒᵖ) :

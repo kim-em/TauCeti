@@ -7,32 +7,35 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Character
 public import TauCeti.CategoryTheory.Semisimple.FrobeniusPerron
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categorical dimensions are bounded by Frobenius–Perron dimensions
 
-In a pivotal fusion category over `ℂ`, the absolute value of either categorical dimension of
-an object is at most its Frobenius–Perron dimension. The categorical dimensions are
-endomorphisms of the tensor unit; the statements read them as complex scalars through
-`TauCeti.endAlgEquivOfSimple ℂ (𝟙_ C)`.
+In a pivotal fusion category over $`\mathbb{C}`, the absolute value of either categorical dimension
+of an object is at most its Frobenius–Perron dimension. The categorical dimensions are endomorphisms
+of the tensor unit; the statements read them as complex scalars through
+{name}`TauCeti.endAlgEquivOfSimple`, taken over $`\mathbb{C}` at the tensor unit $`\mathbb{1}_C`.
 
-The bound follows from the corresponding bound for every complex character of the
-Grothendieck ring (`TauCeti.SplitK0.norm_ringHom_of_le_frobeniusPerronDim`). On a simple class,
-the value of a character is an eigenvalue of the fusion matrix, so its norm is bounded by the
-spectral radius, which is the Frobenius–Perron dimension. Additivity and the triangle inequality
-then give the bound for arbitrary objects. Neither a spherical structure nor positivity of the
-categorical dimensions is required.
+The bound follows from the corresponding bound for every complex character of the Grothendieck ring
+({name}`TauCeti.SplitK0.norm_ringHom_of_le_frobeniusPerronDim`). On a simple class, the value of a
+character is an eigenvalue of the fusion matrix, so its norm is bounded by the spectral radius,
+which is the Frobenius–Perron dimension. Additivity and the triangle inequality then give the bound
+for arbitrary objects. Neither a spherical structure nor positivity of the categorical dimensions is
+required.
 
 ## Main results
 
-* `TauCeti.norm_leftDim_le_frobeniusPerronDim`: the left categorical dimension bound.
-* `TauCeti.norm_rightDim_le_frobeniusPerronDim`: the right categorical dimension bound.
-* `TauCeti.norm_globalDim_le_frobeniusPerronGlobalDim`: the absolute value of the global
+* {forward}`TauCeti.norm_leftDim_le_frobeniusPerronDim`: the left categorical dimension bound.
+* {forward}`TauCeti.norm_rightDim_le_frobeniusPerronDim`: the right categorical dimension bound.
+* {forward}`TauCeti.norm_globalDim_le_frobeniusPerronGlobalDim`: the absolute value of the global
   dimension is at most the Frobenius–Perron dimension of the category.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15],
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_],
   Sections 3.3 and 4.7.
 -/
 

@@ -20,19 +20,21 @@ import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
 import TauCeti.CategoryTheory.Linear.LinearFunctor
 import TauCeti.CategoryTheory.Preadditive.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of modules over a linear category
 
-For an additive module `F` over an `R`-linear category, `ModCat.dual R E` takes the
-`R`-linear Hom into a fixed scalar module `E` at each value of `F`. It reverses
-morphisms in the indexing category as well as natural transformations in `F`.
-The resulting functor is exact for injective `E` and faithful for a cogenerator
-`E`. The construction uses the module-valued lift and Mathlib's preadditive Yoneda
-functor. Dualizing commutes with restriction along an `R`-linear functor `J : S ⥤ C`
-(`TauCeti.ModCat.dualRestrictIso`).
+For an additive module $`F` over an $`R`-linear category, {forward}`TauCeti.ModCat.dual` $`R` $`E`
+takes the $`R`-linear Hom into a fixed scalar module $`E` at each value of $`F`. It reverses
+morphisms in the indexing category as well as natural transformations in $`F`. The resulting functor
+is exact for injective $`E` and faithful for a cogenerator $`E`. The construction uses the
+module-valued lift and Mathlib's preadditive Yoneda functor. Dualizing commutes with restriction
+along an $`R`-linear functor $`J \colon S \to C` ({forward}`TauCeti.ModCat.dualRestrictIso`).
 
-Stenström, *Purity in functor categories*, J. Algebra 8 (1968), 352–361, Theorem 1,
+Stenström, _Purity in functor categories_, J. Algebra 8 (1968), 352–361, Theorem 1,
 uses the corresponding pointwise dual over the integers in the tensor–Hom comparison.
 -/
 
@@ -67,8 +69,8 @@ private theorem dualUnderlying_map_app_apply {F G : ModCat.{w} C} (α : F ⟶ G)
   exact preadditiveYoneda_obj_map_apply
     (((AdditiveFunctor.liftToModuleCatFunctor Cᵒᵖ R).map α).app X.unop).op g
 
-/-- The dual of a module with respect to a fixed scalar module `E`, with value
-`Hom_R(F(X), E)` at `X` and precomposition on morphisms in both variables. -/
+/-- The dual of a module with respect to a fixed scalar module {lean}`E`, with value
+$`\operatorname{Hom}_R(F(X), E)` at $`X` and precomposition on morphisms in both variables. -/
 def dual : (ModCat.{w} C)ᵒᵖ ⥤ ModCat.{w} Cᵒᵖ :=
   (additiveFunctor Cᵒᵖᵒᵖ AddCommGrpCat.{w}).lift (dualUnderlying R E)
     fun F ↦ (additiveFunctor_iff _).2 (by rw [dualUnderlying_obj]; infer_instance)
@@ -83,8 +85,8 @@ private def dualObjIso (F : ModCat.{w} C) :
     ((dual R E).obj (op F)).obj ≅ (F.liftToModuleCat R).op ⋙ preadditiveYoneda.obj E :=
   (dualCompInclusionIso R E).app (op F) ≪≫ eqToIso (dualUnderlying_obj R E (op F))
 
-/-- The value of the dual at `X` is the group of linear maps from the lifted value
-of the original module at `X.unop` to `E`. -/
+/-- The value of the dual at {lean}`X` is the group of linear maps from the lifted value
+of the original module at {lean}`X.unop` to {lean}`E`. -/
 def dualValueIso (F : ModCat.{w} C) (X : Cᵒᵖᵒᵖ) :
     ((dual R E).obj (op F)).obj.obj X ≅ AddCommGrpCat.of (F.moduleObj R X.unop ⟶ E) :=
   (dualObjIso R E F).app X
@@ -144,8 +146,9 @@ instance : PreservesFiniteLimits (dual (C := C) R E) := by
   exact preservesFiniteLimits_of_reflects_of_preserves _
     (additiveFunctor Cᵒᵖᵒᵖ AddCommGrpCat.{w}).ι
 
-/-- For injective `E`, the dual takes finite colimits in the opposite module category to finite
-colimits. Together with finite limit preservation, this makes the contravariant dual exact. -/
+/-- For injective {lean}`E`, the dual takes finite colimits in the opposite module category to
+finite colimits. Together with finite limit preservation, this makes the contravariant dual exact.
+-/
 instance [Injective E] : PreservesFiniteColimits (dual (C := C) R E) := by
   have := preservesFiniteColimits_op (AdditiveFunctor.liftToModuleCatFunctor.{w} Cᵒᵖ R)
   have : PreservesFiniteColimits (preadditiveYoneda.obj E) := by
@@ -175,8 +178,8 @@ variable {R E} {S : Type*} [Category* S] [Preadditive S] [Linear R S] (J : S ⥤
   [J.Linear R]
 
 variable (R E) in
-/-- The dual of a module restricted along an `R`-linear functor `J : S ⥤ C` is the restriction
-along `J.op` of its dual. -/
+/-- The dual of a module restricted along an {lean}`R`-linear functor {lean}`J : S ⥤ C` is the
+restriction along {lean}`J.op` of its dual. -/
 noncomputable def dualRestrictIso (F : ModCat.{w} C) :
     (dual R E).obj (op ((J.op.additiveWhiskeringLeft AddCommGrpCat.{w}).obj F)) ≅
       (J.op.op.additiveWhiskeringLeft AddCommGrpCat.{w}).obj ((dual R E).obj (op F)) :=

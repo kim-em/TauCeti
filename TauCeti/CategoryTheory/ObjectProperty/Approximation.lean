@@ -8,20 +8,22 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import TauCeti.CategoryTheory.Minimal
 
+set_option doc.verso true
+
 /-!
 # Approximations by an object property
 
-A right approximation of `M` by `P` is a morphism `X ⟶ M` from an object satisfying `P`
-through which every morphism to `M` from such an object factors. Left approximations are dual.
+A right approximation of $`M` by $`P` is a morphism $`X \longrightarrow M` from an object satisfying
+$`P` through which every morphism to $`M` from such an object factors. Left approximations are dual.
 An object property is contravariantly finite if every object has a right approximation, and
-covariantly finite if every object has a left approximation. Functorial finiteness means both.
-When a right approximation factors through another morphism whose source also satisfies `P`, the
-latter is a right approximation too. Two minimal approximations of the same object are isomorphic
-over or under that object, respectively.
+covariantly finite if every object has a left approximation. Functorial finiteness means both. When
+a right approximation factors through another morphism whose source also satisfies $`P`, the latter
+is a right approximation too. Two minimal approximations of the same object are isomorphic over or
+under that object, respectively.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Section 1.
 -/
 
@@ -33,8 +35,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] {P : ObjectProperty C}
 
-/-- A right `P`-approximation has source in `P` and factors all maps from objects in `P` to its
-target. -/
+/-- A right {lean}`P`-approximation has source in {lean}`P` and factors all maps from objects in
+{lean}`P` to its target. -/
 @[to_dual (reorder := X M) IsLeftApproximation
   /-- A left `P`-approximation has target in `P` and factors all maps from its source to objects in
   `P`. -/]
@@ -63,15 +65,15 @@ theorem isContravariantlyFinite_iff :
     P.IsContravariantlyFinite ↔ ∀ M : C, ∃ (X : C) (f : X ⟶ M), P.IsRightApproximation f :=
   Iff.rfl
 
-/-- A right approximation has source in `P` and factors all maps from objects in `P`. -/
+/-- A right approximation has source in {lean}`P` and factors all maps from objects in {lean}`P`. -/
 @[to_dual (reorder := X M) isLeftApproximation_iff
   /-- A left approximation has target in `P` and factors all maps to objects in `P`. -/]
 theorem isRightApproximation_iff {X M : C} {f : X ⟶ M} :
     P.IsRightApproximation f ↔ P X ∧ ∀ (Y : C), P Y → ∀ g : Y ⟶ M, ∃ h : Y ⟶ X, h ≫ f = g :=
   Iff.rfl
 
-/-- A morphism with source in `P` is a right approximation if every map from an object in `P`
-to its target factors through it. -/
+/-- A morphism with source in {lean}`P` is a right approximation if every map from an object in
+{lean}`P` to its target factors through it. -/
 @[to_dual (reorder := X M)
   /-- A morphism with target in `P` is a left approximation if every map from its source to an
   object in `P` factors through it. -/]
@@ -79,13 +81,13 @@ theorem IsRightApproximation.mk {X M : C} {f : X ⟶ M} (hX : P X)
     (h : ∀ (Y : C), P Y → ∀ g : Y ⟶ M, ∃ t : Y ⟶ X, t ≫ f = g) : P.IsRightApproximation f :=
   isRightApproximation_iff.mpr ⟨hX, h⟩
 
-/-- The source of a right approximation satisfies `P`. -/
+/-- The source of a right approximation satisfies {lean}`P`. -/
 @[to_dual (reorder := X M)
   /-- The target of a left approximation satisfies `P`. -/]
 theorem IsRightApproximation.prop {X M : C} {f : X ⟶ M} (hf : P.IsRightApproximation f) : P X :=
   (isRightApproximation_iff.mp hf).1
 
-/-- A map from an object in `P` factors through a right approximation of the same target. -/
+/-- A map from an object in {lean}`P` factors through a right approximation of the same target. -/
 @[to_dual (reorder := X M)
   /-- A map to an object in `P` factors through a left approximation of the same source. -/]
 theorem IsRightApproximation.factors {X M : C} {f : X ⟶ M} (hf : P.IsRightApproximation f)
@@ -105,7 +107,7 @@ theorem IsRightApproximation.epi_iff_exists_epi {X M : C} {f : X ⟶ M}
   obtain ⟨g, hg⟩ := hf.factors hY p
   exact epi_of_epi_fac hg
 
-/-- The identity on an object in `P` is a right approximation. -/
+/-- The identity on an object in {lean}`P` is a right approximation. -/
 @[to_dual isLeftApproximation_id
   /-- The identity on an object in `P` is a left approximation. -/]
 theorem isRightApproximation_id {X : C} (hX : P X) : P.IsRightApproximation (𝟙 X) :=
@@ -139,7 +141,7 @@ theorem IsContravariantlyFinite.op (h : P.IsContravariantlyFinite) : P.op.IsCova
   obtain ⟨X, f, hf⟩ := isContravariantlyFinite_iff.1 h M.unop
   exact ⟨Opposite.op X, f.op, (isLeftApproximation_op_iff f).2 hf⟩
 
-/-- A morphism with source in `P` is a right approximation if a right approximation factors
+/-- A morphism with source in {lean}`P` is a right approximation if a right approximation factors
 through it. -/
 @[to_dual (reorder := X Y M)
   /-- A morphism with target in `P` is a left approximation if a left approximation factors
@@ -154,8 +156,8 @@ theorem IsRightApproximation.of_factors {X Y M : C} {f : X ⟶ M} {g : Y ⟶ M}
 -- Dualizing the category preserves inclusion of object properties and the whole category.
 attribute [to_dual_dont_translate] ObjectProperty
 
-/-- For `P ≤ Q`, a right `P`-approximation of the source of a right `Q`-approximation
-gives a right `P`-approximation of the original object by composition. -/
+/-- For $`P \le Q`, a right {lean}`P`-approximation of the source of a right {lean}`Q`-approximation
+gives a right {lean}`P`-approximation of the original object by composition. -/
 @[to_dual (reorder := X M)
   /-- For `P ≤ Q`, a left `P`-approximation of the target of a left `Q`-approximation
   gives a left `P`-approximation of the original object by composition. -/]

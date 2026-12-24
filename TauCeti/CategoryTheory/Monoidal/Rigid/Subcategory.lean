@@ -7,20 +7,23 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality in full monoidal subcategories
 
 An exact pairing between two objects of a monoidal category restricts to any full monoidal
-subcategory containing both objects: it is pulled back along the fully faithful monoidal
-inclusion by `CategoryTheory.ExactPairing.ofFullyFaithful`. Its evaluation and coevaluation are
-the ambient ones on underlying objects. Consequently an object and a chosen dual that both
-satisfy a monoidal property remain dual to one another after imposing that property.
+subcategory containing both objects: it is pulled back along the fully faithful monoidal inclusion
+by {name}`CategoryTheory.ExactPairing.ofFullyFaithful`. Its evaluation and coevaluation are the
+ambient ones on underlying objects. Consequently an object and a chosen dual that both satisfy a
+monoidal property remain dual to one another after imposing that property.
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.exactPairingFullSubcategory`: an ambient exact pairing induces
-  one in a full monoidal subcategory.
+* {forward}`CategoryTheory.ObjectProperty.exactPairingFullSubcategory`: an ambient exact pairing
+  induces one in a full monoidal subcategory.
 -/
 
 public section
@@ -34,7 +37,7 @@ open MonoidalCategory
 variable {C : Type*} [Category* C] [MonoidalCategory C] {P : ObjectProperty C} [P.IsMonoidal]
 
 /-- An exact pairing between the underlying objects of a full monoidal subcategory is an exact
-pairing in that subcategory, obtained by pulling back along the inclusion `P.ι`. -/
+pairing in that subcategory, obtained by pulling back along the inclusion {lean}`P.ι`. -/
 instance exactPairingFullSubcategory (X Y : P.FullSubcategory) [ExactPairing X.obj Y.obj] :
     ExactPairing X Y :=
   letI : ExactPairing (P.ι.obj X) (P.ι.obj Y) := inferInstanceAs (ExactPairing X.obj Y.obj)

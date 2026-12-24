@@ -8,27 +8,33 @@ module
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 public import Mathlib.CategoryTheory.MorphismProperty.IsSmall
 public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting properties of images of morphism properties
 
-The right lifting property against a union of classes of morphisms is the intersection of the
-right lifting properties against each class (`MorphismProperty.rlp_iSup`).
+The right lifting property against a union of classes of morphisms is the intersection of the right
+lifting properties against each class
+({forward (full := CategoryTheory.MorphismProperty.rlp_iSup)}`MorphismProperty.rlp_iSup`).
 
-For an adjunction `F ⊣ G`, a morphism `p` has the right lifting property against the image
-`T.strictMap F` of a class `T` exactly when `G.map p` has the right lifting property against
-`T` (`CategoryTheory.Adjunction.rlp_strictMap`). Dually, `F` carries maps with the left lifting
-property against a class `P` to maps with the left lifting property against every class whose
-image under `G` lies in `P` (`CategoryTheory.Adjunction.strictMap_llp_le_llp`).
+For an adjunction $`F \dashv G`, a morphism $`p` has the right lifting property against the image
+$`\operatorname{strictMap}(T, F)` of a class $`T` exactly when $`G(p)` has the right lifting
+property against $`T` ({forward}`CategoryTheory.Adjunction.rlp_strictMap`). Dually, $`F` carries
+maps with the left lifting property against a class $`P` to maps with the left lifting property
+against every class whose image under $`G` lies in $`P`
+({forward}`CategoryTheory.Adjunction.strictMap_llp_le_llp`).
 
 These are the formal steps that transfer generating cofibrations along a left adjoint, as in the
-construction of projective model structures on diagram categories or on module categories. The
-image of a small class of morphisms is small (`MorphismProperty.isSmall_strictMap`), so such
-transferred generators remain admissible for the small object argument.
+construction of projective model structures on diagram categories or on module categories. The image
+of a small class of morphisms is small
+({forward (full := CategoryTheory.MorphismProperty.isSmall_strictMap)}`MorphismProperty.isSmall_strictMap`),
+so such transferred generators remain admissible for the small object argument.
 
 ## References
 
-* P. S. Hirschhorn, *Model categories and their localizations*, Mathematical Surveys and
+* P. S. Hirschhorn, _Model categories and their localizations_, Mathematical Surveys and
   Monographs 99, American Mathematical Society, 2003, Section 11.3.
 -/
 
@@ -42,7 +48,8 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
 namespace MorphismProperty
 
-/-- If `p` is a split epimorphism and `p ≫ q` lifts against `W`, then `q` lifts against `W`. -/
+/-- If {lean}`p` is a split epimorphism and $`p \gg q` lifts against {lean}`W`, then {lean}`q` lifts
+against {lean}`W`. -/
 lemma rlp_of_precomp_of_isSplitEpi (W : MorphismProperty C) {X Y Z : C} {p : X ⟶ Y}
     {q : Y ⟶ Z} [IsSplitEpi p] (hpq : W.rlp (p ≫ q)) : W.rlp q := by
   intro A B i hi
@@ -87,9 +94,9 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
 include adj
 
-/-- A morphism has the right lifting property against the images under a left adjoint `F` of
-the morphisms of `T` exactly when its image under the right adjoint has the right lifting
-property against `T`. -/
+/-- A morphism has the right lifting property against the images under a left adjoint {lean}`F` of
+the morphisms of {lean}`T` exactly when its image under the right adjoint has the right lifting
+property against {lean}`T`. -/
 lemma rlp_strictMap (T : MorphismProperty C) :
     (T.strictMap F).rlp = T.rlp.inverseImage G := by
   ext X Y p
@@ -99,8 +106,9 @@ lemma rlp_strictMap (T : MorphismProperty C) :
   · rintro hp _ _ _ ⟨hi⟩
     exact (adj.hasLiftingProperty_iff _ p).2 (hp _ hi)
 
-/-- A left adjoint `F` carries maps with the left lifting property against `P` to maps with the
-left lifting property against every class `W` whose image under the right adjoint lies in `P`. -/
+/-- A left adjoint {lean}`F` carries maps with the left lifting property against {lean}`P` to maps
+with the left lifting property against every class {lean}`W` whose image under the right adjoint
+lies in {lean}`P`. -/
 lemma strictMap_llp_le_llp {P : MorphismProperty C} {W : MorphismProperty D}
     (h : W ≤ P.inverseImage G) : P.llp.strictMap F ≤ W.llp := by
   rintro _ _ _ ⟨hi⟩ X Y p hp

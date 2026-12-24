@@ -9,57 +9,69 @@ public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.LinearAlgebra.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius–Schur indicators of pivotal categories
 
-In a pivotal category `C`, a morphism `f : 𝟙_ C ⟶ X ⊗ Y` can be *rotated* to a morphism
-`pivotalRotate f : 𝟙_ C ⟶ Y ⊗ X` by bending the strand `X` around to the right: close it up
-against `Xᘁ` with the evaluation `ε_ X Xᘁ`, and reopen it on the right with the coevaluation of
-the pivotal pairing `TauCeti.pivotalExactPairing X : ExactPairing Xᘁ X`. This is the map `E_{X,Y}`
-of Ng and Schauenburg; with the pivotal isomorphism `φ_X : X ≅ Xᘁᘁ` written out, it is
-`(ε_ X Xᘁ ⊗ 𝟙 ⊗ φ_X⁻¹) ∘ (𝟙 ⊗ f ⊗ 𝟙) ∘ η_ Xᘁ Xᘁᘁ`, up to associators and unitors.
+In a pivotal category $`C`, a morphism $`f : 𝟙_C \longrightarrow X \otimes Y` can be _rotated_ to a
+morphism $`\operatorname{pivotalRotate}(f) : 𝟙_C \longrightarrow Y \otimes X` by bending the strand
+$`X` around to the right: close it up against $`X^{\vee}` with the evaluation
+$`\varepsilon_{X, X^{\vee}}`, and reopen it on the right with the coevaluation of the pivotal
+pairing $`\operatorname{pivotalExactPairing}(X) : \operatorname{ExactPairing}(X^{\vee}, X)`. This is
+the map $`E_{X,Y}` of Ng and Schauenburg; with the pivotal isomorphism
+$`\varphi_X : X \cong X^{\vee\vee}` written out, it is
+$`(\varepsilon_{X, X^{\vee}} \otimes \mathbb{1} \otimes \varphi_X^{-1}) \circ (\mathbb{1} \otimes f \otimes \mathbb{1}) \circ \eta_{X^{\vee}, X^{\vee\vee}}`,
+up to associators and unitors.
 
-The rotation is natural in `Y` and dinatural in `X`. Rotating a block `X ⊗ X'` is rotating `X` and
-then `X'` (`TauCeti.pivotalRotate_tensor`), which is where the monoidality of the pivotal structure
-enters, and rotating the unit object, on either side, changes nothing but unitors.
+The rotation is natural in $`Y` and dinatural in $`X`. Rotating a block $`X \otimes X'` is rotating
+$`X` and then $`X'` ({forward}`TauCeti.pivotalRotate_tensor`), which is where the monoidality of the
+pivotal structure enters, and rotating the unit object, on either side, changes nothing but unitors.
 
-For an object `V` and `n : ℕ`, rotating the first factor of `V^⊗(n+1) = V ⊗ V^⊗n` to the end and
-re-bracketing is the endomorphism `TauCeti.frobeniusSchurRotate V n` of `𝟙_ C ⟶ V^⊗(n+1)`, the
-operator `E_V^{(n+1)}` of Ng and Schauenburg. Its `(n + 1)`-st iterate is the identity
-(`TauCeti.iterate_frobeniusSchurRotate_eq_id`): by the block rule, rotating the factors one at a
-time `n + 1` times is rotating the whole of `V^⊗(n+1)` past the unit, which is trivial.
+For an object $`V` and $`n : \mathbb{N}`, rotating the first factor of
+$`V^{\otimes(n+1)} = V \otimes V^{\otimes n}` to the end and re-bracketing is the endomorphism
+{forward}`TauCeti.frobeniusSchurRotate` applied to $`V` and $`n` of
+$`𝟙_C \longrightarrow V^{\otimes(n+1)}`, the operator $`E_V^{(n+1)}` of Ng and Schauenburg. Its
+$`(n + 1)`-st iterate is the identity ({forward}`TauCeti.iterate_frobeniusSchurRotate_eq_id`): by
+the block rule, rotating the factors one at a time $`n + 1` times is rotating the whole of
+$`V^{\otimes(n+1)}` past the unit, which is trivial.
 
-In a `k`-linear pivotal category the operator is `k`-linear, and the `n`-th *Frobenius–Schur
-indicator* of `V`, for a positive integer `n`, is its trace
-`TauCeti.frobeniusSchurIndicator k V n = tr (E_V^{(n)}) ∈ k`. This is the Ng–Schauenburg indicator
-when `𝟙_ C ⟶ V^⊗n` is finite and free over `k` (for example over a field, with finite-dimensional
-hom spaces); otherwise it is `0`, by the convention of `LinearMap.trace`. It is invariant under
-isomorphism, and `ν_1(V)` is the rank of `𝟙_ C ⟶ V` when that module is finite and free.
+In a $`k`-linear pivotal category the operator is $`k`-linear, and the $`n`-th *Frobenius–Schur
+indicator* of $`V`, for a positive integer $`n`, is its trace
+$`\operatorname{frobeniusSchurIndicator}(k, V, n) = \operatorname{tr}(E_V^{(n)}) \in k`
+({forward}`TauCeti.frobeniusSchurIndicator`). This is the Ng–Schauenburg indicator when
+$`𝟙_C \longrightarrow V^{\otimes n}` is finite and free over $`k` (for example over a field, with
+finite-dimensional hom spaces); otherwise it is $`0`, by the convention of {name}`LinearMap.trace`.
+It is invariant under isomorphism, and $`\nu_1(V)` is the rank of $`𝟙_C \longrightarrow V` when that
+module is finite and free.
 
 ## Main declarations
 
-* `TauCeti.pivotalRotate`: the rotation `(𝟙_ C ⟶ X ⊗ Y) → (𝟙_ C ⟶ Y ⊗ X)`, with
-  `TauCeti.pivotalRotate_comp_whiskerLeft`, `TauCeti.pivotalRotate_comp_whiskerRight`,
-  `TauCeti.pivotalRotate_tensor`, `TauCeti.pivotalRotate_unit_left` and
-  `TauCeti.pivotalRotate_unit_right`;
-* `TauCeti.frobeniusSchurRotate`: the operator `E_V^{(n+1)}` on `𝟙_ C ⟶ tensorPow V (n + 1)`, with
-  `TauCeti.iterate_frobeniusSchurRotate_eq_id` and its naturality
-  `TauCeti.frobeniusSchurRotate_comp_tensorPowMap`;
-* `TauCeti.frobeniusSchurEnd`: the same operator as a `k`-linear endomorphism, of order dividing
-  `n + 1` (`TauCeti.frobeniusSchurEnd_pow_eq_one`);
-* `TauCeti.frobeniusSchurIndicator`: the indicator `ν_n(V)`, with
-  `TauCeti.frobeniusSchurIndicator_congr`, `TauCeti.frobeniusSchurIndicator_one`, and
-  `TauCeti.frobeniusSchurIndicator_two`.
+* {forward}`TauCeti.pivotalRotate`: the rotation
+  $`(𝟙_C \longrightarrow X \otimes Y) \to (𝟙_C \longrightarrow Y \otimes X)`, with
+  {forward}`TauCeti.pivotalRotate_comp_whiskerLeft`,
+  {forward}`TauCeti.pivotalRotate_comp_whiskerRight`, {forward}`TauCeti.pivotalRotate_tensor`,
+  {forward}`TauCeti.pivotalRotate_unit_left` and {forward}`TauCeti.pivotalRotate_unit_right`;
+* {forward}`TauCeti.frobeniusSchurRotate`: the operator $`E_V^{(n+1)}` on
+  $`𝟙_C \longrightarrow \operatorname{tensorPow}(V, n + 1)`, with
+  {forward}`TauCeti.iterate_frobeniusSchurRotate_eq_id` and its naturality
+  {forward}`TauCeti.frobeniusSchurRotate_comp_tensorPowMap`;
+* {forward}`TauCeti.frobeniusSchurEnd`: the same operator as a $`k`-linear endomorphism, of order
+  dividing $`n + 1` ({forward}`TauCeti.frobeniusSchurEnd_pow_eq_one`);
+* {forward}`TauCeti.frobeniusSchurIndicator`: the indicator $`\nu_n(V)`, with
+  {forward}`TauCeti.frobeniusSchurIndicator_congr`, {forward}`TauCeti.frobeniusSchurIndicator_one`,
+  and {forward}`TauCeti.frobeniusSchurIndicator_two`.
 
 ## References
 
-* S.-H. Ng, P. Schauenburg, *Higher Frobenius–Schur indicators for pivotal categories*, in
-  *Hopf algebras and generalizations*, Contemp. Math. **441** (2007), 63–90, §§4–5, for the
-  rotation `E_{X,Y}`, the operator `E_V^{(n)}`, the identity `(E_V^{(n)})^n = id` and the
+* S.-H. Ng, P. Schauenburg, _Higher Frobenius–Schur indicators for pivotal categories_, in
+  _Hopf algebras and generalizations_, Contemp. Math. *441* (2007), 63–90, §§4–5, for the
+  rotation $`E_{X,Y}`, the operator $`E_V^{(n)}`, the identity $`(E_V^{(n)})^n = id` and the
   indicators
-* S.-H. Ng, P. Schauenburg, *Frobenius–Schur indicators and exponents of spherical categories*,
-  Adv. Math. **211** (2007), 34–71, §5
+* S.-H. Ng, P. Schauenburg, _Frobenius–Schur indicators and exponents of spherical categories_,
+  Adv. Math. *211* (2007), 34–71, §5
 -/
 
 public section
@@ -72,9 +84,10 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C] [PivotalCategory C]
 
-/-- The *rotation* of a morphism `f : 𝟙_ C ⟶ X ⊗ Y` in a pivotal category to a morphism
-`𝟙_ C ⟶ Y ⊗ X`: the strand `X` is closed up against `Xᘁ` by the evaluation `ε_ X Xᘁ` and reopened
-on the right by the coevaluation of the pivotal pairing `pivotalExactPairing X`. -/
+/-- The _rotation_ of a morphism $`f : 𝟙_C \longrightarrow X \otimes Y` in a pivotal category to a
+morphism $`𝟙_C \longrightarrow Y \otimes X`: the strand {lean}`X` is closed up against {lean}`Xᘁ` by
+the evaluation {lean}`ε_ X Xᘁ` and reopened on the right by the coevaluation of the pivotal pairing
+{lean}`pivotalExactPairing X`. -/
 noncomputable def pivotalRotate {X Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) : 𝟙_ C ⟶ Y ⊗ X :=
   @coevaluation C _ _ Xᘁ X (pivotalExactPairing X) ⊗≫ Xᘁ ◁ f ▷ X ⊗≫ ε_ X Xᘁ ▷ Y ▷ X ⊗≫ 𝟙 _
 
@@ -84,8 +97,8 @@ theorem pivotalRotate_def {X Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) :
       ε_ X Xᘁ ▷ Y ▷ X ⊗≫ 𝟙 _ :=
   (rfl)
 
-/-- Rotating the coevaluation `η_ X Xᘁ : 𝟙_ C ⟶ X ⊗ Xᘁ` yields the coevaluation of
-`pivotalExactPairing X`. -/
+/-- Rotating the coevaluation {lean}`η_ X Xᘁ : 𝟙_ C ⟶ X ⊗ Xᘁ` yields the coevaluation of
+{lean}`pivotalExactPairing X`. -/
 @[simp]
 theorem pivotalRotate_coevaluation (X : C) :
     pivotalRotate (η_ X Xᘁ) = @coevaluation C _ _ Xᘁ X (pivotalExactPairing X) := by
@@ -102,8 +115,9 @@ theorem pivotalRotate_comp_whiskerLeft {X Y Y' : C} (f : 𝟙_ C ⟶ X ⊗ Y) (g
         ((Xᘁ ⊗ X) ◁ g ≫ ε_ X Xᘁ ▷ Y') ▷ X ⊗≫ 𝟙 _ := by monoidal
     _ = _ := by rw [whisker_exchange]; monoidal
 
-/-- The rotation is dinatural in the first factor: for `a : X ⟶ X'`, rotating `f ≫ a ▷ Y` past
-`X'` is rotating `f` past `X` and then applying `a`. -/
+/-- The rotation is dinatural in the first factor: for $`a : X \longrightarrow X'`, rotating
+{lean}`f ≫ a ▷ Y` past {lean}`X'` is rotating {lean}`f` past {lean}`X` and then applying {lean}`a`.
+-/
 theorem pivotalRotate_comp_whiskerRight {X X' Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) (a : X ⟶ X') :
     pivotalRotate (f ≫ a ▷ Y) = pivotalRotate f ≫ Y ◁ a := by
   rw [pivotalRotate_def, pivotalRotate_def]
@@ -120,8 +134,8 @@ theorem pivotalRotate_comp_whiskerRight {X X' Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) (
       rw [pivotalExactPairing_coevaluation_comp_rightAdjointMate_whiskerRight]; monoidal
     _ = _ := by rw [whisker_exchange]; monoidal
 
-/-- **Rotating a tensor product**: rotating the block `X ⊗ X'` to the end is rotating `X` and then
-`X'`, up to associators. -/
+/-- *Rotating a tensor product*: rotating the block $`X \otimes X'` to the end is rotating {lean}`X`
+and then {lean}`X'`, up to associators. -/
 theorem pivotalRotate_tensor {X X' Y : C} (f : 𝟙_ C ⟶ (X ⊗ X') ⊗ Y) :
     pivotalRotate f = pivotalRotate (pivotalRotate (f ≫ (α_ X X' Y).hom) ≫
       (α_ X' Y X).hom) ≫ (α_ Y X X').hom := by
@@ -167,18 +181,19 @@ section TensorPow
 
 variable (V : C)
 
-/-- The operator `E_V^{(n+1)}` of Ng and Schauenburg on `𝟙_ C ⟶ V^⊗(n+1)`: rotate the first factor
-of `V^⊗(n+1) = V ⊗ V^⊗n` to the end, then re-bracket `V^⊗n ⊗ V` as `V^⊗(n+1)`. -/
+/-- The operator $`E_V^{(n+1)}` of Ng and Schauenburg on $`𝟙_C \longrightarrow V^{\otimes(n+1)}`:
+rotate the first factor of $`V^{\otimes(n+1)} = V \otimes V^{\otimes n}` to the end, then re-bracket
+$`V^{\otimes n} \otimes V` as $`V^{\otimes(n+1)}`. -/
 noncomputable def frobeniusSchurRotate (n : ℕ) (f : 𝟙_ C ⟶ tensorPow V (n + 1)) :
     𝟙_ C ⟶ tensorPow V (n + 1) :=
   pivotalRotate f ≫ (tensorPowSuccIso V n).hom
 
-/-- The defining formula of `E_V^{(n+1)}`. -/
+/-- The defining formula of $`E_V^{(n+1)}`. -/
 theorem frobeniusSchurRotate_def (n : ℕ) (f : 𝟙_ C ⟶ tensorPow V (n + 1)) :
     frobeniusSchurRotate V n f = pivotalRotate f ≫ (tensorPowSuccIso V n).hom :=
   (rfl)
 
-/-- Rotating the first block of length `a` of `V^⊗(b+a)` to the end. -/
+/-- Rotating the first block of length {lean}`a` of $`V^{\otimes(b+a)}` to the end. -/
 private noncomputable def blockRotate (a b : ℕ) (f : 𝟙_ C ⟶ tensorPow V (b + a)) :
     𝟙_ C ⟶ tensorPow V (a + b) :=
   pivotalRotate (f ≫ (tensorPowAddIso V a b).inv) ≫ (tensorPowAddIso V b a).hom
@@ -189,7 +204,8 @@ private theorem blockRotate_zero (b : ℕ) (f : 𝟙_ C ⟶ tensorPow V b) :
   rw [blockRotate, tensorPowAddIso_zero, pivotalRotate_unit_left, tensorPowAddIso_zero_right_hom]
   simp
 
-/-- Rotating a block of length `j + 1` is rotating one factor and then a block of length `j`. -/
+/-- Rotating a block of length $`j + 1` is rotating one factor and then a block of length {lean}`j`.
+-/
 private theorem blockRotate_succ (j b : ℕ) (f : 𝟙_ C ⟶ tensorPow V (b + j + 1)) :
     blockRotate V (j + 1) b f =
       blockRotate V j (b + 1) (frobeniusSchurRotate V (b + j) f ≫
@@ -212,7 +228,7 @@ private theorem blockRotate_succ (j b : ℕ) (f : 𝟙_ C ⟶ tensorPow V (b + j
   rw [h, Category.assoc, tensorPowSuccIso_hom_whiskerRight_tensorPowAddIso_hom_assoc]
   simp
 
-/-- The `j`-th iterate of `E_V^{(N+1)}` rotates the first block of length `j`. -/
+/-- The {lean}`j`-th iterate of $`E_V^{(N+1)}` rotates the first block of length {lean}`j`. -/
 private theorem iterate_frobeniusSchurRotate_eq_blockRotate (j : ℕ) :
     ∀ (b N : ℕ) (h : b + j = N + 1) (f : 𝟙_ C ⟶ tensorPow V (N + 1)),
       (frobeniusSchurRotate V N)^[j] f =
@@ -227,7 +243,7 @@ private theorem iterate_frobeniusSchurRotate_eq_blockRotate (j : ℕ) :
       Category.comp_id, blockRotate_succ]
     simp
 
-/-- **Ng–Schauenburg**: the `(n + 1)`-st iterate of `E_V^{(n+1)}` is the identity. -/
+/-- *Ng–Schauenburg*: the $`(n + 1)`-st iterate of $`E_V^{(n+1)}` is the identity. -/
 theorem iterate_frobeniusSchurRotate_eq_id (n : ℕ) :
     (frobeniusSchurRotate V n)^[n + 1] = id := by
   funext f
@@ -235,7 +251,7 @@ theorem iterate_frobeniusSchurRotate_eq_id (n : ℕ) :
     pivotalRotate_unit_right, tensorPowAddIso_zero]
   simp [tensorPowAddIso_zero_right_inv]
 
-/-- `E_V^{(n+1)}` is natural in `V`: it commutes with the tensor powers of a morphism. -/
+/-- $`E_V^{(n+1)}` is natural in {lean}`V`: it commutes with the tensor powers of a morphism. -/
 theorem frobeniusSchurRotate_comp_tensorPowMap {W : C} (a : V ⟶ W) (n : ℕ)
     (f : 𝟙_ C ⟶ tensorPow V (n + 1)) :
     frobeniusSchurRotate W n (f ≫ tensorPowMap a (n + 1)) =
@@ -255,7 +271,7 @@ theorem pivotalRotate_add [Preadditive C] [MonoidalPreadditive C] {X Y : C}
     (f g : 𝟙_ C ⟶ X ⊗ Y) : pivotalRotate (f + g) = pivotalRotate f + pivotalRotate g := by
   simp [pivotalRotate_def, monoidalComp]
 
-/-- The rotation is `k`-linear. -/
+/-- The rotation is {lean}`k`-linear. -/
 @[simp]
 theorem pivotalRotate_smul {k : Type*} [Semiring k] [Preadditive C] [Linear k C]
     [MonoidalPreadditive C] [MonoidalLinear k C] {X Y : C} (c : k) (f : 𝟙_ C ⟶ X ⊗ Y) :
@@ -268,17 +284,18 @@ section Semiring
 
 variable [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- The operator `E_V^{(n+1)}` as a `k`-linear endomorphism of `𝟙_ C ⟶ V^⊗(n+1)`. -/
+/-- The operator $`E_V^{(n+1)}` as a {lean}`k`-linear endomorphism of
+$`𝟙_C \longrightarrow V^{\otimes(n+1)}`. -/
 noncomputable def frobeniusSchurEnd (n : ℕ) : Module.End k (𝟙_ C ⟶ tensorPow V (n + 1)) where
   toFun := frobeniusSchurRotate V n
   map_add' f g := by simp [frobeniusSchurRotate_def, pivotalRotate_add]
   map_smul' c f := by simp [frobeniusSchurRotate_def, pivotalRotate_smul]
 
-/-- The linear operator `frobeniusSchurEnd k V n` is `frobeniusSchurRotate V n`. -/
+/-- The linear operator {lean}`frobeniusSchurEnd k V n` is {lean}`frobeniusSchurRotate V n`. -/
 theorem coe_frobeniusSchurEnd (n : ℕ) : ⇑(frobeniusSchurEnd k V n) = frobeniusSchurRotate V n :=
   (rfl)
 
-/-- The `(n + 1)`-st power of `E_V^{(n+1)}` is the identity. -/
+/-- The $`(n + 1)`-st power of $`E_V^{(n+1)}` is the identity. -/
 theorem frobeniusSchurEnd_pow_eq_one (n : ℕ) : frobeniusSchurEnd k V n ^ (n + 1) = 1 := by
   ext f
   rw [pow_apply_eq_iterate, one_apply_eq_self, coe_frobeniusSchurEnd,
@@ -290,27 +307,29 @@ section CommRing
 
 variable [CommRing k] [Linear k C] [MonoidalLinear k C]
 
-/-- The `n`-th *Frobenius–Schur indicator* `ν_n(V)` of an object `V` of a `k`-linear pivotal
-category, for a positive integer `n`: the trace of the operator `E_V^{(n)}` on `𝟙_ C ⟶ V^⊗n`.
+/-- The {lean}`n`-th _Frobenius–Schur indicator_ $`\nu_n(V)` of an object {lean}`V` of a
+{lean}`k`-linear pivotal category, for a positive integer {lean}`n`: the trace of the operator
+$`E_V^{(n)}` on $`𝟙_C \longrightarrow V^{\otimes n}`.
 
-This is the Ng–Schauenburg indicator when `𝟙_ C ⟶ V^⊗n` is finite and free over `k` (for example
-when `k` is a field and the hom spaces are finite-dimensional). Otherwise it is `0`, by the
-convention of `LinearMap.trace`. -/
+This is the Ng–Schauenburg indicator when $`𝟙_C \longrightarrow V^{\otimes n}` is finite and free
+over {lean}`k` (for example when {lean}`k` is a field and the hom spaces are finite-dimensional).
+Otherwise it is $`0`, by the convention of {name}`LinearMap.trace`. -/
 noncomputable def frobeniusSchurIndicator (n : ℕ+) : k :=
   LinearMap.trace k _ (frobeniusSchurEnd k V n.natPred)
 
-/-- The indicator `ν_{n+1}(V)` is the trace of `frobeniusSchurEnd k V n`. -/
+/-- The indicator $`\nu_{n+1}(V)` is the trace of {lean}`frobeniusSchurEnd k V n`. -/
 theorem frobeniusSchurIndicator_succPNat (n : ℕ) :
     frobeniusSchurIndicator k V n.succPNat = LinearMap.trace k _ (frobeniusSchurEnd k V n) :=
   (rfl)
 
-/-- The second Frobenius–Schur indicator `ν₂(V)` is the trace of `frobeniusSchurEnd k V 1`. -/
+/-- The second Frobenius–Schur indicator $`\nu_2(V)` is the trace of
+{lean}`frobeniusSchurEnd k V 1`. -/
 theorem frobeniusSchurIndicator_two :
     frobeniusSchurIndicator k V 2 = LinearMap.trace k _ (frobeniusSchurEnd k V 1) :=
   (rfl)
 
-/-- The first Frobenius–Schur indicator is the dimension of `𝟙_ C ⟶ V`, since `E_V^{(1)}` is the
-identity. When `𝟙_ C ⟶ V` is not finite, both sides are `0`. -/
+/-- The first Frobenius–Schur indicator is the dimension of $`𝟙_C \longrightarrow V`, since
+$`E_V^{(1)}` is the identity. When $`𝟙_C \longrightarrow V` is not finite, both sides are $`0`. -/
 theorem frobeniusSchurIndicator_one [Module.Free k (𝟙_ C ⟶ V)] :
     frobeniusSchurIndicator k V 1 = Module.finrank k (𝟙_ C ⟶ V) := by
   let e : (𝟙_ C ⟶ tensorPow V 1) ≃ₗ[k] (𝟙_ C ⟶ V) := Linear.homCongr k (Iso.refl _) (ρ_ V)

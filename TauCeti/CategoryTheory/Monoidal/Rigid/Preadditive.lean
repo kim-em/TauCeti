@@ -9,27 +9,31 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import TauCeti.CategoryTheory.Linear.Endomorphism
 import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals in a monoidal preadditive category
 
-In a monoidal preadditive category the right adjoint mate `f ↦ fᘁ` is additive, because it is
-built from whiskering and composition. It also sends powers of an endomorphism to powers of its
-mate, so the mate of a nilpotent endomorphism is nilpotent.
+In a monoidal preadditive category the right adjoint mate $`f \mapsto f^\vee` is additive, because
+it is built from whiskering and composition. It also sends powers of an endomorphism to powers of
+its mate, so the mate of a nilpotent endomorphism is nilpotent.
 
-In a monoidal `k`-linear category the Frobenius reciprocity bijections `tensorLeftHomEquiv` and
-`tensorRightHomEquiv` are `k`-linear, so they compare dimensions of morphism spaces, for instance
-of the multiplicity spaces of a fusion category.
+In a monoidal $`k`-linear category the Frobenius reciprocity bijections
+{name}`CategoryTheory.tensorLeftHomEquiv` and {name}`CategoryTheory.tensorRightHomEquiv` are
+$`k`-linear, so they compare dimensions of morphism spaces, for instance of the multiplicity spaces
+of a fusion category.
 
 ## Main declarations
 
-* `TauCeti.rightAdjointMate_zero`, `TauCeti.rightAdjointMate_add`,
-  `TauCeti.rightAdjointMate_sum`, and `TauCeti.rightAdjointMate_smul`: the right adjoint mate is
-  additive, and `R`-linear in an `R`-linear monoidal category;
-* `TauCeti.rightAdjointMate_pow` and `IsNilpotent.rightAdjointMate`: the mate of a power is the
-  power of the mate, so the mate of a nilpotent endomorphism is nilpotent;
-* `TauCeti.tensorLeftHomLinearEquiv` and `TauCeti.tensorRightHomLinearEquiv`: Frobenius
-  reciprocity as `k`-linear equivalences.
+* {forward}`TauCeti.rightAdjointMate_zero`, {forward}`TauCeti.rightAdjointMate_add`,
+  {forward}`TauCeti.rightAdjointMate_sum`, and {forward}`TauCeti.rightAdjointMate_smul`: the right
+  adjoint mate is additive, and $`R`-linear in an $`R`-linear monoidal category;
+* {forward}`TauCeti.rightAdjointMate_pow` and {forward}`IsNilpotent.rightAdjointMate`: the mate of a
+  power is the power of the mate, so the mate of a nilpotent endomorphism is nilpotent;
+* {forward}`TauCeti.tensorLeftHomLinearEquiv` and {forward}`TauCeti.tensorRightHomLinearEquiv`:
+  Frobenius reciprocity as $`k`-linear equivalences.
 -/
 
 public section
@@ -47,7 +51,7 @@ section Endomorphism
 variable {X : C} [HasRightDual X]
 
 /-- The right adjoint mate of a power of an endomorphism is the same power of its mate in
-`End Xᘁ`. -/
+{lean}`End Xᘁ`. -/
 theorem rightAdjointMate_pow (f : X ⟶ X) (m : ℕ) :
     End.of (rightAdjointMate (End.of f ^ m).asHom) = End.of (rightAdjointMate f) ^ m := by
   induction m with
@@ -89,7 +93,7 @@ theorem rightAdjointMate_sum {ι : Type*} (s : Finset ι) (f : ι → (X ⟶ Y))
   simp [rightAdjointMate, sum_whiskerRight, whiskerLeft_sum, Preadditive.comp_sum,
     Preadditive.sum_comp]
 
-/-- The right adjoint mate is `R`-linear in an `R`-linear monoidal category. -/
+/-- The right adjoint mate is {lean}`R`-linear in an {lean}`R`-linear monoidal category. -/
 @[simp]
 theorem rightAdjointMate_smul {R : Type*} [Semiring R] [Linear R C] [MonoidalLinear R C] (r : R)
     (f : X ⟶ Y) : (r • f)ᘁ = r • fᘁ := by
@@ -101,44 +105,46 @@ section Linear
 
 variable (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- Frobenius reciprocity `(Y' ⊗ X ⟶ Z) ≃ (X ⟶ Y ⊗ Z)` for an exact pairing of `Y` and `Y'`
-(`CategoryTheory.tensorLeftHomEquiv`) is `k`-linear. -/
+/-- Frobenius reciprocity $`(Y' \otimes X \longrightarrow Z) \simeq (X \longrightarrow Y \otimes Z)`
+for an exact pairing of {lean}`Y` and {lean}`Y'` ({name}`CategoryTheory.tensorLeftHomEquiv`) is
+{lean}`k`-linear. -/
 noncomputable def tensorLeftHomLinearEquiv (X Y Y' Z : C) [ExactPairing Y Y'] :
     (Y' ⊗ X ⟶ Z) ≃ₗ[k] (X ⟶ Y ⊗ Z) :=
   { tensorLeftHomEquiv X Y Y' Z with
     map_add' f g := by simp [tensorLeftHomEquiv]
     map_smul' r f := by simp [tensorLeftHomEquiv] }
 
-/-- `TauCeti.tensorLeftHomLinearEquiv` acts as `CategoryTheory.tensorLeftHomEquiv`. -/
+/-- {name}`TauCeti.tensorLeftHomLinearEquiv` acts as {name}`CategoryTheory.tensorLeftHomEquiv`. -/
 @[simp]
 theorem tensorLeftHomLinearEquiv_apply (X Y Y' Z : C) [ExactPairing Y Y'] (f : Y' ⊗ X ⟶ Z) :
     tensorLeftHomLinearEquiv k X Y Y' Z f = tensorLeftHomEquiv X Y Y' Z f :=
   (rfl)
 
-/-- The inverse of `TauCeti.tensorLeftHomLinearEquiv` acts as that of
-`CategoryTheory.tensorLeftHomEquiv`. -/
+/-- The inverse of {name}`TauCeti.tensorLeftHomLinearEquiv` acts as that of
+{name}`CategoryTheory.tensorLeftHomEquiv`. -/
 @[simp]
 theorem tensorLeftHomLinearEquiv_symm_apply (X Y Y' Z : C) [ExactPairing Y Y']
     (f : X ⟶ Y ⊗ Z) :
     (tensorLeftHomLinearEquiv k X Y Y' Z).symm f = (tensorLeftHomEquiv X Y Y' Z).symm f :=
   (rfl)
 
-/-- Frobenius reciprocity `(X ⊗ Y ⟶ Z) ≃ (X ⟶ Z ⊗ Y')` for an exact pairing of `Y` and `Y'`
-(`CategoryTheory.tensorRightHomEquiv`) is `k`-linear. -/
+/-- Frobenius reciprocity $`(X \otimes Y \longrightarrow Z) \simeq (X \longrightarrow Z \otimes Y')`
+for an exact pairing of {lean}`Y` and {lean}`Y'` ({name}`CategoryTheory.tensorRightHomEquiv`) is
+{lean}`k`-linear. -/
 noncomputable def tensorRightHomLinearEquiv (X Y Y' Z : C) [ExactPairing Y Y'] :
     (X ⊗ Y ⟶ Z) ≃ₗ[k] (X ⟶ Z ⊗ Y') :=
   { tensorRightHomEquiv X Y Y' Z with
     map_add' f g := by simp [tensorRightHomEquiv]
     map_smul' r f := by simp [tensorRightHomEquiv] }
 
-/-- `TauCeti.tensorRightHomLinearEquiv` acts as `CategoryTheory.tensorRightHomEquiv`. -/
+/-- {name}`TauCeti.tensorRightHomLinearEquiv` acts as {name}`CategoryTheory.tensorRightHomEquiv`. -/
 @[simp]
 theorem tensorRightHomLinearEquiv_apply (X Y Y' Z : C) [ExactPairing Y Y'] (f : X ⊗ Y ⟶ Z) :
     tensorRightHomLinearEquiv k X Y Y' Z f = tensorRightHomEquiv X Y Y' Z f :=
   (rfl)
 
-/-- The inverse of `TauCeti.tensorRightHomLinearEquiv` acts as that of
-`CategoryTheory.tensorRightHomEquiv`. -/
+/-- The inverse of {name}`TauCeti.tensorRightHomLinearEquiv` acts as that of
+{name}`CategoryTheory.tensorRightHomEquiv`. -/
 @[simp]
 theorem tensorRightHomLinearEquiv_symm_apply (X Y Y' Z : C) [ExactPairing Y Y']
     (f : X ⟶ Z ⊗ Y') :

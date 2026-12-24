@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Braided
 
+set_option doc.verso true
+
 /-!
 # Pivotal traces and partial traces of double braidings
 
@@ -15,14 +17,14 @@ The trace of a double braiding is invariant under isomorphisms in both arguments
 With the tensor unit it gives the left dimension. In a spherical category, taking
 both right duals reverses the arguments without changing the trace.
 
-Taking the left partial trace of the double braiding `(β_ X Y).hom ≫ (β_ Y X).hom` over `X` yields
-an endomorphism of `Y` that is natural in `Y`, invariant under isomorphism in `X`, the identity on
-`Y` when `X = 𝟙_ C`, multiplicative on tensor products `X₁ ⊗ X₂`, and additive on binary
-biproducts `X₁ ⊞ X₂`.
+Taking the left partial trace of the double braiding $`\beta_{Y,X} \circ \beta_{X,Y}` over $`X`
+yields an endomorphism of $`Y` that is natural in $`Y`, invariant under isomorphism in $`X`, the
+identity on $`Y` when $`X = 𝟙_C`, multiplicative on tensor products $`X_1 \otimes X_2`, and additive
+on binary biproducts $`X_1 \boxplus X_2`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.13
 -/
 
 public section
@@ -36,8 +38,8 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
   [RigidCategory C] [PivotalCategory C]
 
-/-- The left trace of the double braiding `β_(X, Y) ≫ β_(Y, X)` only depends on `X` and `Y` up to
-isomorphism. -/
+/-- The left trace of the double braiding $`\beta_{X, Y} \gg \beta_{Y, X}` only depends on {lean}`X`
+and {lean}`Y` up to isomorphism. -/
 theorem _root_.CategoryTheory.Iso.leftTrace_braiding_comp_braiding_congr
     {X X' Y Y' : C} (eX : X ≅ X') (eY : Y ≅ Y') :
     leftTrace ((β_ X' Y').hom ≫ (β_ Y' X').hom) = leftTrace ((β_ X Y).hom ≫ (β_ Y X).hom) := by
@@ -55,9 +57,9 @@ theorem leftTrace_braiding_unit_comp_braiding (X : C) :
   rw [braiding_tensorUnit_left, braiding_tensorUnit_right, Category.assoc,
     Iso.inv_hom_id_assoc, Iso.hom_inv_id, leftTrace_id, leftDim_congr (λ_ X)]
 
-/-- In a spherical category, the left trace of the double braiding of `Xᘁ ⊗ Yᘁ` is that of
-`Y ⊗ X`: the double braiding of `Xᘁ ⊗ Yᘁ` is the mate of the double braiding of `Y ⊗ X` with
-respect to the tensor product pairing, and the trace of a mate is the trace. -/
+/-- In a spherical category, the left trace of the double braiding of {lean}`Xᘁ ⊗ Yᘁ` is that of
+$`Y \otimes X`: the double braiding of {lean}`Xᘁ ⊗ Yᘁ` is the mate of the double braiding of
+$`Y \otimes X` with respect to the tensor product pairing, and the trace of a mate is the trace. -/
 theorem leftTrace_braiding_comp_braiding_rightDual [SphericalCategory C] (X Y : C) :
     leftTrace ((β_ (Xᘁ : C) (Yᘁ : C)).hom ≫ (β_ (Yᘁ : C) (Xᘁ : C)).hom) =
       leftTrace ((β_ Y X).hom ≫ (β_ X Y).hom) := by
@@ -81,7 +83,8 @@ theorem leftTrace_braiding_comp_braiding_rightDual [SphericalCategory C] (X Y : 
 
 section PartialTrace
 
-/-- The left partial trace of the double braiding over `X` is natural in the untraced object `Y`. -/
+/-- The left partial trace of the double braiding over {lean}`X` is natural in the untraced object
+{lean}`Y`. -/
 @[reassoc]
 theorem leftPartialTrace_braiding_comp_braiding_naturality (X : C) {Y Z : C} (f : Y ⟶ Z) :
     f ≫ leftPartialTrace ((β_ X Z).hom ≫ (β_ Z X).hom) =
@@ -90,7 +93,7 @@ theorem leftPartialTrace_braiding_comp_braiding_naturality (X : C) {Y Z : C} (f 
   congr 1
   rw [braiding_comp_braiding_naturality_right, Category.assoc]
 
-/-- The left partial trace of the double braiding over `X` depends on `X` only up to
+/-- The left partial trace of the double braiding over {lean}`X` depends on {lean}`X` only up to
 isomorphism. -/
 theorem _root_.CategoryTheory.Iso.leftPartialTrace_braiding_comp_braiding_congr
     {X X' : C} (eX : X ≅ X') (Y : C) :
@@ -104,8 +107,8 @@ theorem leftPartialTrace_braiding_unit_comp_braiding (Y : C) :
     leftPartialTrace ((β_ (𝟙_ C) Y).hom ≫ (β_ Y (𝟙_ C)).hom) = 𝟙 Y := by
   simp [leftPartialTrace_unit, braiding_tensorUnit_left, braiding_tensorUnit_right]
 
-/-- **Multiplicativity of the double-braiding partial trace**: the left partial trace of the
-double braiding over `X₁ ⊗ X₂` is the composite of those over `X₂` and `X₁`. -/
+/-- *Multiplicativity of the double-braiding partial trace*: the left partial trace of the
+double braiding over $`X_1 \otimes X_2` is the composite of those over {lean}`X₂` and {lean}`X₁`. -/
 theorem leftPartialTrace_braiding_tensor_comp_braiding (X₁ X₂ Y : C) :
     leftPartialTrace ((β_ (X₁ ⊗ X₂) Y).hom ≫ (β_ Y (X₁ ⊗ X₂)).hom) =
       leftPartialTrace ((β_ X₂ Y).hom ≫ (β_ Y X₂).hom) ≫

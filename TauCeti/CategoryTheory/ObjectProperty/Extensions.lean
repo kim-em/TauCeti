@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 import Mathlib.CategoryTheory.Abelian.Refinements
 import TauCeti.CategoryTheory.Exact.KernelCokernelPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak Serre subcategories, five-term exact sequences and closed classes
@@ -22,43 +25,46 @@ A property closed under extensions is closed under binary products in a category
 object and binary biproducts. In a preadditive category, an extension-closed property containing
 zero is closed under isomorphisms, and under finite products when the category has them.
 
-Let `P` be a property of objects of an abelian category which is closed under kernels, cokernels
-and extensions; such a `P` is called a weak Serre subcategory. If `A ⟶ B ⟶ M ⟶ D ⟶ E` is exact at
-`B`, `M` and `D` and the four outer objects satisfy `P`, then so does `M`
-(`CategoryTheory.ObjectProperty.prop_X₂_of_exact_of_exact_of_exact`): the object `M` is an extension
-of the kernel of `D ⟶ E` by the cokernel of `A ⟶ B`.
+Let $`P` be a property of objects of an abelian category which is closed under kernels,
+cokernels and extensions; such a $`P` is called a weak Serre subcategory. If
+$`A \to B \to M \to D \to E` is exact at $`B`, $`M` and $`D` and the four outer objects satisfy
+$`P`, then so does $`M`
+({forward}`CategoryTheory.ObjectProperty.prop_X₂_of_exact_of_exact_of_exact`): the object $`M` is
+an extension of the kernel of $`D \to E` by the cokernel of $`A \to B`.
 
-A property `P` closed under kernels, cokernels and binary products, but not assumed closed under
-extensions, still contains the middle term `X₂` of a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`
-whose outer terms it contains, as soon as some `a : A ⟶ X₂` with `A` in `P` composes to an
-epimorphism onto `X₃` (`CategoryTheory.ObjectProperty.prop_X₂_of_shortExact_of_epi_comp`): then
-`X₂` is the cokernel of a morphism from the kernel of `A ⟶ X₃` to `A ⊞ X₁`. This is how extensions
+A property $`P` closed under kernels, cokernels and binary products, but not assumed closed under
+extensions, still contains the middle term $`X_2` of a short exact sequence
+$`0 \to X_1 \to X_2 \to X_3 \to 0` whose outer terms it contains, as soon as some
+$`a \colon A \to X_2` with $`A` in $`P` composes to an epimorphism onto $`X_3`
+({forward}`CategoryTheory.ObjectProperty.prop_X₂_of_shortExact_of_epi_comp`): then $`X_2` is the
+cokernel of a morphism from the kernel of $`A \to X_3` to $`A \oplus X_1`. This is how extensions
 of locally constant sheaves are shown to be locally constant, where such lifts exist locally.
 
 Applied to the long exact homology sequence of a distinguished triangle, this shows that the
-objects of a derived category whose homology objects all satisfy `P` form a triangulated
+objects of a derived category whose homology objects all satisfy $`P` form a triangulated
 subcategory.
 
-A *closed class* (`CategoryTheory.ObjectProperty.IsClosedClass`) is a property that holds for
-zero objects and, in a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` with `X₁` in it, holds for
-`X₂` exactly when it holds for `X₃`. A closed class is closed under extensions
-(`CategoryTheory.ObjectProperty.IsClosedClass.isClosedUnderExtensions`).
+A _closed class_ ({forward}`CategoryTheory.ObjectProperty.IsClosedClass`) is a property that holds
+for zero objects and, in a short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0` with $`X_1` in
+it, holds for $`X_2` exactly when it holds for $`X_3`. A closed class is closed under extensions
+({forward}`CategoryTheory.ObjectProperty.IsClosedClass.isClosedUnderExtensions`).
 
 A property of objects of a preadditive category with a zero object and finite biproducts which
 contains zero and is closed under isomorphisms and extensions, for instance a Serre class, is closed
 under finite coproducts
-(`CategoryTheory.ObjectProperty.isClosedUnderFiniteCoproducts_of_isClosedUnderExtensions`), since a
-binary coproduct is a biproduct, an extension of its two summands
-(`CategoryTheory.ObjectProperty.isClosedUnderBinaryCoproducts_of_isClosedUnderExtensions`).
+({forward}`CategoryTheory.ObjectProperty.isClosedUnderFiniteCoproducts_of_isClosedUnderExtensions`),
+since a binary coproduct is a biproduct, an extension of its two summands
+({forward}`CategoryTheory.ObjectProperty.isClosedUnderBinaryCoproducts_of_isClosedUnderExtensions`).
 
 ## References
 
 * The Stacks project, chapter Homological Algebra, section Serre subcategories: the
   characterization of weak Serre subcategories by five-term exact sequences.
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/Etale/BijectiveComparisons.lean` (declaration `New.Variety.IsClosedClass`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC. `CategoryTheory.ObjectProperty.IsClosedClass` is
-  adapted from it and stated for an arbitrary abelian category.
+* ShortProof: the grh-lean project, https://github.com/lsernau/grh-lean, file
+  src/Lib/Cohomology/Etale/BijectiveComparisons.lean (declaration
+  New.Variety.IsClosedClass); Apache 2.0, Copyright 2026 Anthropic, PBC.
+  {forward}`CategoryTheory.ObjectProperty.IsClosedClass` is adapted from it and stated for an
+  arbitrary abelian category.
 -/
 
 public section
@@ -97,7 +103,7 @@ theorem isClosedUnderBinaryProducts_of_isClosedUnderExtensions {C : Type*} [Cate
       (p.prop_diag_obj ⟨WalkingPair.right⟩)
 
 /-- An extension-closed property containing zero is closed under isomorphisms: an object
-isomorphic to `X` is the middle term of a split short exact sequence from a zero object to `X`. -/
+isomorphic to $`X` is the middle term of a split short exact sequence from a zero object to $`X`. -/
 theorem isClosedUnderIsomorphisms_of_isClosedUnderExtensions {C : Type*} [Category* C]
     [Preadditive C] (P : ObjectProperty C) [P.ContainsZero] [P.IsClosedUnderExtensions] :
     P.IsClosedUnderIsomorphisms := by
@@ -123,7 +129,9 @@ variable {C : Type*} [Category* C] [Abelian C] (P : ObjectProperty C)
   [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels] [P.IsClosedUnderExtensions]
 
 /-- A property closed under kernels, cokernels and extensions contains the middle object of a
-five-term exact sequence `A ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ E` whose four outer objects it contains. -/
+five-term exact sequence
+$`A \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow E` whose four outer
+objects it contains. -/
 theorem prop_X₂_of_exact_of_exact_of_exact {S : ShortComplex C} (hS : S.Exact) {A E : C}
     {a : A ⟶ S.X₁} {e : S.X₃ ⟶ E} (wa : a ≫ S.f = 0) (we : S.g ≫ e = 0)
     (ha : (ShortComplex.mk a S.f wa).Exact) (he : (ShortComplex.mk S.g e we).Exact)
@@ -142,11 +150,14 @@ open Limits
 variable {C : Type*} [Category* C] [Abelian C] (P : ObjectProperty C)
   [P.IsClosedUnderKernels] [P.IsClosedUnderCokernels] [P.IsClosedUnderBinaryProducts]
 
-/-- **Extensions with a lift from the class.** Let `P` be closed under kernels, cokernels and binary
-products, and let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be short exact with `X₁` and `X₃` in `P`. If some
-`a : A ⟶ X₂` with `A` in `P` becomes an epimorphism after composing with `X₂ ⟶ X₃`, then `X₂` is
-in `P`: it is the cokernel of the morphism `ker (a ≫ g) ⟶ A ⊞ X₁` sending a section `k` to
-`(k, -δ k)`, where `δ k` is the section of `X₁` with image `a k`. -/
+/-- *Extensions with a lift from the class.* Let {lean}`P` be closed under kernels, cokernels and
+binary products, and let
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be short exact
+with $`X_1` and $`X_3` in {lean}`P`. If some $`a : A \longrightarrow X_2` with {lean}`A` in
+{lean}`P` becomes an epimorphism after composing with $`X_2 \longrightarrow X_3`, then $`X_2` is in
+{lean}`P`: it is the cokernel of the morphism
+$`\operatorname{ker}(a \gg g) \longrightarrow A \boxplus X_1` sending a section $`k` to
+$`(k, -\delta k)`, where $`\delta k` is the section of $`X_1` with image $`a(k)`. -/
 theorem prop_X₂_of_shortExact_of_epi_comp {S : ShortComplex C} (hS : S.ShortExact) {A : C}
     (a : A ⟶ S.X₂) [Epi (a ≫ S.g)] (hA : P A) (h₁ : P S.X₁) (h₃ : P S.X₃) : P S.X₂ := by
   have := hS.mono_f
@@ -184,10 +195,11 @@ open Limits ZeroObject
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-/-- A property `P` of objects of an abelian category is a *closed class* if it holds for every
-zero object and, for every short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` with `P X₁`, `P X₂`
-holds exactly when `P X₃` does. Such a class is closed under extensions
-(`CategoryTheory.ObjectProperty.IsClosedClass.isClosedUnderExtensions`). -/
+/-- A property {lean}`P` of objects of an abelian category is a _closed class_ if it holds for every
+zero object and, for every short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` with $`P X_1`,
+$`P X_2` holds exactly when $`P X_3` does. Such a class is closed under extensions
+({forward}`CategoryTheory.ObjectProperty.IsClosedClass.isClosedUnderExtensions`). -/
 class IsClosedClass (P : ObjectProperty C) : Prop where
   /-- A closed class contains every zero object. -/
   prop_of_isZero {X : C} : IsZero X → P X
@@ -227,9 +239,9 @@ open Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
 
-/-- **A property closed under isomorphisms and extensions is closed under binary coproducts.** In
-a preadditive category with a zero object and binary biproducts, a binary coproduct of `X` and `Y`
-is isomorphic to the biproduct `X ⊞ Y`, an extension of `Y` by `X`. -/
+/-- *A property closed under isomorphisms and extensions is closed under binary coproducts.* In
+a preadditive category with a zero object and binary biproducts, a binary coproduct of $`X` and $`Y`
+is isomorphic to the biproduct $`X \boxplus Y`, an extension of $`Y` by $`X`. -/
 theorem isClosedUnderBinaryCoproducts_of_isClosedUnderExtensions (P : ObjectProperty C)
     [HasBinaryBiproducts C] [P.IsClosedUnderIsomorphisms] [P.IsClosedUnderExtensions] :
     P.IsClosedUnderBinaryCoproducts where
@@ -240,8 +252,8 @@ theorem isClosedUnderBinaryCoproducts_of_isClosedUnderExtensions (P : ObjectProp
     exact IsColimit.coconePointUniqueUpToIso (BinaryBiproduct.isColimit _ _)
       ((IsColimit.precomposeHomEquiv (diagramIsoPair p.diag).symm _).invFun p.isColimit)
 
-/-- **A property containing zero and closed under isomorphisms and extensions is closed under
-finite coproducts**, for instance a Serre class: a finite coproduct is an iterated extension of its
+/-- *A property containing zero and closed under isomorphisms and extensions is closed under
+finite coproducts*, for instance a Serre class: a finite coproduct is an iterated extension of its
 summands. -/
 instance isClosedUnderFiniteCoproducts_of_isClosedUnderExtensions (P : ObjectProperty C)
     [HasFiniteBiproducts C] [P.ContainsZero] [P.IsClosedUnderIsomorphisms]

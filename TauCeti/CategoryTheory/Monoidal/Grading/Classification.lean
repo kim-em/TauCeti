@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Grading.Character
 public import TauCeti.CategoryTheory.Monoidal.Grading.MonoidalAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal automorphisms and universal grading characters
@@ -15,16 +18,17 @@ In a finite semisimple linear monoidal category over an algebraically closed fie
 simple unit and finite-dimensional endomorphism spaces of simple objects, monoidal natural
 automorphisms of the identity are exactly characters of the universal grading group.
 
-The maps `monoidalAutCharacter` (extracting the scalar on each simple object) and
-`characterMonoidalAut` (extending those scalars to all objects) are inverse group
-homomorphisms. We package them as `monoidalAutCharacterEquiv`. Neither rigidity, finiteness of
-the set of simple classes, nor characteristic zero is needed for this identification.
+The maps {forward_lean (ns := TauCeti)}`monoidalAutCharacter` (extracting the scalar on each simple
+object) and {forward_lean (ns := TauCeti)}`characterMonoidalAut` (extending those scalars to all
+objects) are inverse group homomorphisms. We package them as
+{forward (full := TauCeti.monoidalAutCharacterEquiv)}`monoidalAutCharacterEquiv`. Neither rigidity,
+finiteness of the set of simple classes, nor characteristic zero is needed for this identification.
 
 ## References
 
-* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion categories I*,
-  Selecta Math. **16** (2010), §2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.14
+* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, _On braided fusion categories I_,
+  Selecta Math. *16* (2010), §2.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.14
 -/
 
 public section

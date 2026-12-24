@@ -6,37 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semigroupal structures and the idempotent coherence theorem
 
-A *semigroupal structure* on a category `C` (`TauCeti.SemigroupalStructure C`) is a unit-free
-tensor category structure: a tensor product of objects and of pairs of morphisms that preserves
-identities and composition, together with an associator `(X ⊗ Y) ⊗ Z ≅ X ⊗ (Y ⊗ Z)` that is
-natural in all three variables and satisfies the pentagon identity. No unit object, unitor or
-symmetry is part of the data.
+A _semigroupal structure_ on a category $`C` ({forward}`TauCeti.SemigroupalStructure` $`C`) is a
+unit-free tensor category structure: a tensor product of objects and of pairs of morphisms that
+preserves identities and composition, together with an associator
+$`(X \otimes Y) \otimes Z \cong X \otimes (Y \otimes Z)` that is natural in all three variables and
+satisfies the pentagon identity. No unit object, unitor or symmetry is part of the data.
 
 Every monoidal category forgets to a semigroupal structure
-(`TauCeti.SemigroupalStructure.ofMonoidalCategory`). A semigroupal structure on `C` induces one on
-`Cᵒᵖ`, with the inverse associator (`TauCeti.SemigroupalStructure.op`); along a fully faithful
-functor `F : D ⥤ C`, given isomorphisms `F (X ⊗ Y) ≅ F X ⊗ F Y`
-(`TauCeti.SemigroupalStructure.induced`); and along an equivalence `C ≌ D`
-(`TauCeti.SemigroupalStructure.transport`). None of these constructions needs a unit; the last two
-follow the unit-free part of Mathlib's `CategoryTheory.Monoidal.induced` and
-`CategoryTheory.Monoidal.transport`.
+({forward}`TauCeti.SemigroupalStructure.ofMonoidalCategory`). A semigroupal structure on $`C`
+induces one on $`C^{\mathrm{op}}`, with the inverse associator
+({forward}`TauCeti.SemigroupalStructure.op`); along a fully faithful functor $`F : D \to C`, given
+isomorphisms $`F (X \otimes Y) \cong F X \otimes F Y`
+({forward}`TauCeti.SemigroupalStructure.induced`); and along an equivalence $`C \simeq D`
+({forward}`TauCeti.SemigroupalStructure.transport`). None of these constructions needs a unit; the
+last two follow the unit-free part of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Transport")}`CategoryTheory.Monoidal.induced` and
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Transport")}`CategoryTheory.Monoidal.transport`.
 
-The main result is the *idempotent coherence theorem*
-(`TauCeti.SemigroupalStructure.eq_id_of_defect`). Let `θ : P ⊗ P ≅ P` be an invertible
-multiplication on an object `P`, and let `a : P ⟶ P` be its *associativity defect*, the
-endomorphism with `(θ ⊗ 𝟙) ≫ θ ≫ a = α ≫ (𝟙 ⊗ θ) ≫ θ`. If `θ` intertwines `a` on both sides,
-`(a ⊗ 𝟙) ≫ θ = θ ≫ a = (𝟙 ⊗ a) ≫ θ`, then `a = 𝟙`, so `θ` is associative. The pentagon is what
-forces this: after composing with the fourfold product `P ⊗ P ⊗ P ⊗ P ⟶ P`, its two sides become
-`a ≫ a ≫ a` and `a ≫ a`. The intertwining hypotheses cannot be dropped: an arbitrary invertible
-multiplication need not be associative, for instance Cantor pairing `ℕ × ℕ ≃ ℕ` in the category
-of types.
+The main result is the _idempotent coherence theorem_
+({forward}`TauCeti.SemigroupalStructure.eq_id_of_defect`). Let $`\theta : P \otimes P \cong P` be an
+invertible multiplication on an object $`P`, and let $`a : P \longrightarrow P` be its
+_associativity defect_, the endomorphism with
+$`(\theta \otimes 𝟙) \gg \theta \gg a = \alpha \gg (𝟙 \otimes \theta) \gg \theta`. If $`\theta`
+intertwines $`a` on both sides,
+$`(a \otimes 𝟙) \gg \theta = \theta \gg a = (𝟙 \otimes a) \gg \theta`, then $`a = 𝟙`, so $`\theta`
+is associative. The pentagon is what forces this: after composing with the fourfold product
+$`P \otimes P \otimes P \otimes P \longrightarrow P`, its two sides become $`a \gg a \gg a` and
+$`a \gg a`. The intertwining hypotheses cannot be dropped: an arbitrary invertible multiplication
+need not be associative, for instance Cantor pairing
+$`\mathbb{N} \times \mathbb{N} \simeq \mathbb{N}` in the category of types.
 
-The dual form (`TauCeti.SemigroupalStructure.eq_id_of_codefect`) treats an invertible
-comultiplication `δ : P ≅ P ⊗ P`; it is the theorem applied in `Cᵒᵖ`.
+The dual form ({forward}`TauCeti.SemigroupalStructure.eq_id_of_codefect`) treats an invertible
+comultiplication $`\delta : P \cong P \otimes P`; it is the theorem applied in $`C^{\mathrm{op}}`.
 
 The theorem is a tool for constructing associators: when an idempotent object is known to be
 associative only up to an automorphism, it shows that the automorphism is trivial. It applies in
@@ -44,9 +52,9 @@ the absence of a unit, before any monoidal structure is available.
 
 ## References
 
-* Shamgar Gurevich and Ronny Hadani, *The categorical Weil representation*, arXiv:1108.0351
+* Shamgar Gurevich and Ronny Hadani, _The categorical Weil representation_, arXiv:1108.0351
   (2011), Theorem 3.1.2 and Appendix A.
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, proof of Claim 3.58, which applies the theorem to an
   invertible comultiplication.
 -/
@@ -59,10 +67,10 @@ open CategoryTheory Opposite
 
 universe v u
 
-/-- A *semigroupal structure* on a category `C`, also called a unit-free tensor category
+/-- A _semigroupal structure_ on a category {lean}`C`, also called a unit-free tensor category
 structure: a tensor product of objects and morphisms preserving identities and composition, with
 an associator natural in all three variables and satisfying the pentagon identity. Unlike
-`CategoryTheory.MonoidalCategory`, there is no unit object and no unitor. -/
+{name}`CategoryTheory.MonoidalCategory`, there is no unit object and no unitor. -/
 structure SemigroupalStructure (C : Type u) [Category.{v} C] where
   /-- The tensor product of two objects. -/
   tensorObj : C → C → C
@@ -74,7 +82,7 @@ structure SemigroupalStructure (C : Type u) [Category.{v} C] where
   tensorHom_comp_tensorHom {X₁ Y₁ Z₁ X₂ Y₂ Z₂ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂)
       (g₁ : Y₁ ⟶ Z₁) (g₂ : Y₂ ⟶ Z₂) :
       tensorHom f₁ f₂ ≫ tensorHom g₁ g₂ = tensorHom (f₁ ≫ g₁) (f₂ ≫ g₂) := by cat_disch
-  /-- The associator `(X ⊗ Y) ⊗ Z ≅ X ⊗ (Y ⊗ Z)`. -/
+  /-- The associator $`(X \otimes Y) \otimes Z \cong X \otimes (Y \otimes Z)`. -/
   associator (X Y Z : C) : tensorObj (tensorObj X Y) Z ≅ tensorObj X (tensorObj Y Z)
   /-- The associator is natural in all three variables. -/
   associator_naturality {X₁ X₂ X₃ Y₁ Y₂ Y₃ : C} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) :
@@ -147,8 +155,9 @@ theorem pentagon_inv (W X Y Z : C) :
     (by simpa using T.pentagon W X Y Z)
   simpa using this
 
-/-- The semigroupal structure on the opposite category: the tensor product of `X` and `Y` is the
-opposite of `X.unop ⊗ Y.unop`, and the associator is the opposite of the inverse associator. -/
+/-- The semigroupal structure on the opposite category: the tensor product of $`X` and $`Y` is the
+opposite of $`\operatorname{unop}(X) \otimes \operatorname{unop}(Y)`, and the associator is the
+opposite of the inverse associator. -/
 -- Reducible, so that the tensor products of `T.op` unfold to opposites of objects of `C` when
 -- morphisms between them are compared through `Quiver.Hom.unop`.
 @[simps]
@@ -214,8 +223,8 @@ universe v' u'
 variable {D : Type u'} [Category.{v'} D] {F : D ⥤ C} (hF : F.FullyFaithful)
   (tensorObj : D → D → D) (μ : ∀ X Y, F.obj (tensorObj X Y) ≅ T.tensorObj (F.obj X) (F.obj Y))
 
-/-- `F` sends the candidate associator of `induced` to the conjugate by `μ` of the associator
-of `C`. -/
+/-- {lean}`F` sends the candidate associator of {forward}`induced` to the conjugate by {lean}`μ` of
+the associator of {lean}`C`. -/
 private theorem map_preimageIso_hom (X Y Z : D) :
     F.map (hF.preimageIso (μ (tensorObj X Y) Z ≪≫ T.tensorIso (μ X Y) (Iso.refl _) ≪≫
       T.associator _ _ _ ≪≫ T.tensorIso (Iso.refl _) (μ Y Z).symm ≪≫
@@ -225,11 +234,12 @@ private theorem map_preimageIso_hom (X Y Z : D) :
           T.tensorHom (𝟙 (F.obj X)) (μ Y Z).inv ≫ (μ X (tensorObj Y Z)).inv := by
   simp
 
-/-- The semigroupal structure induced along a fully faithful functor `F : D ⥤ C`, given a tensor
-product of objects of `D` and isomorphisms `μ X Y : F (X ⊗ Y) ≅ F X ⊗ F Y`. The tensor product
-of morphisms and the associator of `D` are the unique ones that `F` sends to their conjugates by
-`μ` (`TauCeti.SemigroupalStructure.map_induced_tensorHom`,
-`TauCeti.SemigroupalStructure.map_induced_associator_hom`). -/
+/-- The semigroupal structure induced along a fully faithful functor {lean}`F : D ⥤ C`, given a
+tensor product of objects of {lean}`D` and isomorphisms
+$`\mu X Y : F (X \otimes Y) \cong F X \otimes F Y`. The tensor product of morphisms and the
+associator of {lean}`D` are the unique ones that {lean}`F` sends to their conjugates by {lean}`μ`
+({forward}`TauCeti.SemigroupalStructure.map_induced_tensorHom`,
+{forward}`TauCeti.SemigroupalStructure.map_induced_associator_hom`). -/
 -- Exposed: the statements of `map_induced_tensorHom` and `map_induced_associator_hom` only
 -- typecheck by unfolding the tensor product of objects of `induced`.
 @[expose]
@@ -275,8 +285,9 @@ theorem map_induced_associator_hom (X Y Z : D) :
           T.tensorHom (𝟙 (F.obj X)) (μ Y Z).inv ≫ (μ X (tensorObj Y Z)).inv :=
   T.map_preimageIso_hom hF tensorObj μ X Y Z
 
-/-- The semigroupal structure transported along an equivalence `e : C ≌ D`: the tensor product of
-`X` and `Y` is `e.functor.obj (e.inverse.obj X ⊗ e.inverse.obj Y)`. -/
+/-- The semigroupal structure transported along an equivalence {lean}`e : C ≌ D`: the tensor product
+of $`X` and $`Y` is {lean}`e.functor.obj` applied to the tensor product of {lean}`e.inverse.obj`
+$`X` and {lean}`e.inverse.obj` $`Y`. -/
 -- Exposed: the statements of `transport_tensorHom` and `transport_associator_hom` only typecheck
 -- by unfolding the tensor product of objects of `transport`.
 @[expose]
@@ -313,12 +324,14 @@ section IdempotentCoherence
 
 variable {P : C}
 
-/-- The **idempotent coherence theorem**. Let `θ : P ⊗ P ≅ P` be an invertible multiplication and
-`a : P ⟶ P` its associativity defect, `(θ ⊗ 𝟙) ≫ θ ≫ a = α ≫ (𝟙 ⊗ θ) ≫ θ`. If `θ` intertwines `a`
-on the left and on the right, `(a ⊗ 𝟙) ≫ θ = θ ≫ a = (𝟙 ⊗ a) ≫ θ`, then `a` is the identity, so
-`θ` is associative.
+/-- The *idempotent coherence theorem*. Let $`\theta : P \otimes P \cong P` be an invertible
+multiplication and $`a : P \longrightarrow P` its associativity defect,
+$`(\theta \otimes 𝟙) \gg \theta \gg a = \alpha \gg (𝟙 \otimes \theta) \gg \theta`. If {lean}`θ`
+intertwines {lean}`a` on the left and on the right,
+$`(a \otimes 𝟙) \gg \theta = \theta \gg a = (𝟙 \otimes a) \gg \theta`, then {lean}`a` is the
+identity, so {lean}`θ` is associative.
 
-This is Theorem 3.1.2 of Gurevich and Hadani, *The categorical Weil representation*. -/
+This is Theorem 3.1.2 of Gurevich and Hadani, _The categorical Weil representation_. -/
 theorem eq_id_of_defect (θ : T.tensorObj P P ≅ P) (a : P ⟶ P)
     (h : T.tensorHom θ.hom (𝟙 P) ≫ θ.hom ≫ a =
       (T.associator P P P).hom ≫ T.tensorHom (𝟙 P) θ.hom ≫ θ.hom)
@@ -371,12 +384,15 @@ theorem eq_id_of_defect (θ : T.tensorObj P P ≅ P) (a : P ⟶ P)
   simp only [cancel_epi] at key
   rw [← cancel_epi a, key, Category.comp_id]
 
-/-- The **idempotent coherence theorem** for an invertible comultiplication. Let
-`δ : P ≅ P ⊗ P` be an invertible comultiplication and `b : P ⟶ P` its coassociativity defect,
-`b ≫ δ ≫ (δ ⊗ 𝟙) ≫ α = δ ≫ (𝟙 ⊗ δ)`. If `δ` intertwines `b` on the left and on the right,
-`δ ≫ (b ⊗ 𝟙) = b ≫ δ = δ ≫ (𝟙 ⊗ b)`, then `b` is the identity, so `δ` is coassociative.
+/-- The *idempotent coherence theorem* for an invertible comultiplication. Let
+$`\delta : P \cong P \otimes P` be an invertible comultiplication and $`b : P \longrightarrow P` its
+coassociativity defect,
+$`b \gg \delta \gg (\delta \otimes 𝟙) \gg \alpha = \delta \gg (𝟙 \otimes \delta)`. If {lean}`δ`
+intertwines {lean}`b` on the left and on the right,
+$`\delta \gg (b \otimes 𝟙) = b \gg \delta = \delta \gg (𝟙 \otimes b)`, then {lean}`b` is the
+identity, so {lean}`δ` is coassociative.
 
-This is `TauCeti.SemigroupalStructure.eq_id_of_defect` in the opposite category. -/
+This is {name}`TauCeti.SemigroupalStructure.eq_id_of_defect` in the opposite category. -/
 theorem eq_id_of_codefect (δ : P ≅ T.tensorObj P P) (b : P ⟶ P)
     (h : b ≫ δ.hom ≫ T.tensorHom δ.hom (𝟙 P) ≫ (T.associator P P P).hom =
       δ.hom ≫ T.tensorHom (𝟙 P) δ.hom)

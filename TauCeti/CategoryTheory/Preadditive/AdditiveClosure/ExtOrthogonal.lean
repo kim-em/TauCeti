@@ -9,22 +9,24 @@ public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Dimension
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Orthogonal
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.AdditiveClosure
 
+set_option doc.verso true
+
 /-!
 # Finite additive generators of self-orthogonal subcategories
 
-Let `P` be a self-orthogonal additive subcategory closed under retracts, with each
-object of finite projective dimension. Suppose each `add T` for `T` in `P` admits right
-approximations. A finite `P`-coresolution of a separator supplies a single additive
-generator of `P`. Indeed, take the sum of the terms of the coresolution. Repeated
-approximations by its additive closure allow dimension shifting until a given object's
-projective dimension is exceeded. The first approximation then splits.
+Let $`P` be a self-orthogonal additive subcategory closed under retracts, with each object of finite
+projective dimension. Suppose each $`\operatorname{add}(T)` for $`T` in $`P` admits right
+approximations. A finite $`P`-coresolution of a separator supplies a single additive generator of
+$`P`. Indeed, take the sum of the terms of the coresolution. Repeated approximations by its additive
+closure allow dimension shifting until a given object's projective dimension is exceeded. The first
+approximation then splits.
 
 There is no uniform dimension bound in this argument. Dually a resolution of a
 coseparator suffices in the case of finite injective dimensions and left approximations.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5, for the application to the
   Ext-injectives of a resolving subcategory of finite modules over an Artin algebra.
 -/

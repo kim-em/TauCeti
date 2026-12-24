@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Preadditive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms in preadditive categories
 
-In a preadditive category the negative `-f` of an isomorphism `f` is an isomorphism, with
-inverse `-inv f` (`CategoryTheory.Preadditive.isIso_neg`).
+In a preadditive category the negative $`-f` of an isomorphism $`f` is an isomorphism, with
+inverse $`-\operatorname{inv}(f)` ({forward}`CategoryTheory.Preadditive.isIso_neg`).
 -/
 
 public section

@@ -10,33 +10,45 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import Mathlib.CategoryTheory.Preadditive.LeftExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full subcategories closed under kernels or cokernels
 
-Let `C` be a category with zero morphisms, and let `P : ObjectProperty C`. If `P` is
-closed under kernels (or under cokernels), then `P` is closed under isomorphisms
-(`CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_isClosedUnderKernels`,
-`CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_isClosedUnderCokernels`), since any
-isomorphic object is a kernel (resp. cokernel) of a zero morphism.
+Let $`C` be a category with zero morphisms, and let
+{forward_lean (ns := CategoryTheory)}`∀ (C : Type) [Category C] (P : ObjectProperty C), P = P`. If
+$`P` is closed under kernels (or under cokernels), then $`P` is closed under isomorphisms
+({forward}`CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_isClosedUnderKernels`,
+{forward}`CategoryTheory.ObjectProperty.isClosedUnderIsomorphisms_of_isClosedUnderCokernels`), since
+any isomorphic object is a kernel (resp. cokernel) of a zero morphism.
 
-When `C` is preadditive with a zero object and finite products and `P` contains zero and is closed
-under finite products, closure under kernels implies that `P.ι : P.FullSubcategory ⥤ C` preserves
-finite limits; dually, closure under cokernels implies that `P.ι` preserves finite colimits. Thus
-finite limits and colimits in the full subcategory are computed in `C`. In particular, when `C` is
-abelian and `P` is closed under kernels, cokernels and finite products, `P.ι` is exact for
-Mathlib's inherited abelian structure on `P.FullSubcategory`
-(`Mathlib.CategoryTheory.Abelian.Subcategory`).
+When $`C` is preadditive with a zero object and finite products and $`P` contains zero and is closed
+under finite products, closure under kernels implies that the inclusion functor
+{name}`CategoryTheory.ObjectProperty.ι` of $`P`, from the full subcategory
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` to $`C` preserves finite limits;
+dually, closure under cokernels implies that {name}`CategoryTheory.ObjectProperty.ι` of $`P`
+preserves finite colimits. Thus finite limits and colimits in the full subcategory are computed in
+$`C`. In particular, when $`C` is abelian and $`P` is closed under kernels, cokernels and finite
+products, {name}`CategoryTheory.ObjectProperty.ι` of $`P` is exact for Mathlib's inherited abelian
+structure on {name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P`
+({module -checked}`Mathlib.CategoryTheory.Abelian.Subcategory`).
 
-These combine Mathlib's preservation of kernels and cokernels by `P.ι`
-(`ObjectProperty.preservesKernels_ι`, `ObjectProperty.preservesCokernels_ι`) with the fact that an
-additive functor preserving kernels (cokernels) preserves finite limits (colimits),
-`Functor.preservesFiniteLimits_of_preservesKernels`.
+These combine Mathlib's preservation of kernels and cokernels by
+{name}`CategoryTheory.ObjectProperty.ι` of $`P`
+({name (full := CategoryTheory.ObjectProperty.preservesKernels_ι)}`ObjectProperty.preservesKernels_ι`,
+{name (full := CategoryTheory.ObjectProperty.preservesCokernels_ι)}`ObjectProperty.preservesCokernels_ι`)
+with the fact that an additive functor preserving kernels (cokernels) preserves finite limits
+(colimits),
+{name (full := CategoryTheory.Functor.preservesFiniteLimits_of_preservesKernels)}`Functor.preservesFiniteLimits_of_preservesKernels`.
 
-In any preadditive category, a retract `X` of `Y` is the kernel of the complementary idempotent
-`𝟙 Y - r.r ≫ r.i` (via `CategoryTheory.Limits.isSplitMonoEqualizes` and
-`CategoryTheory.Preadditive.isLimitKernelForkOfFork`), so any object property closed under kernels
-is automatically stable under retracts (`isStableUnderRetracts_of_isClosedUnderKernels`).
+In any preadditive category, a retract $`X` of $`Y` is the kernel of the complementary idempotent
+$`𝟙_Y` minus the composite of {name}`CategoryTheory.Retract.r` and {name}`CategoryTheory.Retract.i`
+of the retraction data $`r` (via {name}`CategoryTheory.Limits.isSplitMonoEqualizes` and
+{name}`CategoryTheory.Preadditive.isLimitKernelForkOfFork`), so any object property closed under
+kernels is automatically stable under retracts
+({forward (full := CategoryTheory.ObjectProperty.isStableUnderRetracts_of_isClosedUnderKernels)}`isStableUnderRetracts_of_isClosedUnderKernels`).
 -/
 
 public section
@@ -49,8 +61,9 @@ section IsClosedUnderIsomorphisms
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] (P : ObjectProperty C)
 
-/-- A property of objects closed under kernels is closed under isomorphisms: if `X` lies
-in `P` and `e : X ≅ Y`, then `Y` is a kernel of the zero morphism `X ⟶ X` via `e.inv`. -/
+/-- A property of objects closed under kernels is closed under isomorphisms: if $`X` lies in
+{lean}`P` and $`e : X \cong Y`, then $`Y` is a kernel of the zero morphism $`X \longrightarrow X`
+via {name}`CategoryTheory.Iso.inv` of $`e`. -/
 instance (priority := 100) isClosedUnderIsomorphisms_of_isClosedUnderKernels
     [P.IsClosedUnderKernels] : P.IsClosedUnderIsomorphisms where
   of_iso {X Y} e hX :=
@@ -59,8 +72,9 @@ instance (priority := 100) isClosedUnderIsomorphisms_of_isClosedUnderKernels
         (by simp))
       hX hX
 
-/-- A property of objects closed under cokernels is closed under isomorphisms: if `X` lies
-in `P` and `e : X ≅ Y`, then `Y` is a cokernel of the zero morphism `X ⟶ X` via `e.hom`. -/
+/-- A property of objects closed under cokernels is closed under isomorphisms: if $`X` lies in
+{lean}`P` and $`e : X \cong Y`, then $`Y` is a cokernel of the zero morphism $`X \longrightarrow X`
+via {name}`CategoryTheory.Iso.hom` of $`e`. -/
 instance (priority := 100) isClosedUnderIsomorphisms_of_isClosedUnderCokernels
     [P.IsClosedUnderCokernels] : P.IsClosedUnderIsomorphisms where
   of_iso {X Y} e hX :=
@@ -74,7 +88,9 @@ end IsClosedUnderIsomorphisms
 section IsStableUnderRetracts
 
 /-- A property of objects in a preadditive category that is closed under kernels is stable under
-retracts: a retract `X` of `Y` is the kernel of the complementary idempotent `𝟙 Y - r.r ≫ r.i`. -/
+retracts: a retract $`X` of $`Y` is the kernel of the complementary idempotent $`𝟙_Y` minus the
+composite of {name}`CategoryTheory.Retract.r` and {name}`CategoryTheory.Retract.i` of the retraction
+data $`r`. -/
 instance (priority := 100) isStableUnderRetracts_of_isClosedUnderKernels {C : Type*}
     [Category* C] [Preadditive C] (P : ObjectProperty C) [P.IsClosedUnderKernels] :
     P.IsStableUnderRetracts where

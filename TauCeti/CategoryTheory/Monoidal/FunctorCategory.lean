@@ -10,15 +10,18 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Linear
 
+set_option doc.verso true
+
 /-!
 # Tensoring in functor categories
 
-For the pointwise monoidal structure on a functor category `J ⥤ C`, colimits of shape `K` are
-computed pointwise when `C` has them, so tensoring with a functor `F` preserves them as soon as
-tensoring with each value `F.obj j` does in `C`. This is how colimit preservation passes from a
+For the pointwise monoidal structure on a functor category $`J \to C`, colimits of shape $`K` are
+computed pointwise when $`C` has them, so tensoring with a functor $`F` preserves them as soon as
+tensoring with each value $`F(j)` does in $`C`. This is how colimit preservation passes from a
 monoidal category to its simplicial objects with the degreewise tensor product. The proofs adapt
-that of the corresponding instance for cartesian monoidal `C` in
-`Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory` to arbitrary monoidal `C`.
+that of the corresponding instance for cartesian monoidal $`C` in
+{module -checked}`Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory` to arbitrary monoidal
+$`C`.
 
 The pointwise tensor product is additive or linear in both variables whenever the tensor
 product in the coefficient category is.
@@ -33,8 +36,8 @@ namespace TauCeti
 variable {C J K : Type*} [Category* C] [MonoidalCategory C] [Category* J] [Category* K]
   [HasColimitsOfShape K C]
 
-/-- For the pointwise tensor product on `J ⥤ C`, tensoring on the left with `F` preserves
-colimits of shape `K` when tensoring on the left with each `F.obj j` does. -/
+/-- For the pointwise tensor product on {lean}`J ⥤ C`, tensoring on the left with {lean}`F`
+preserves colimits of shape {lean}`K` when tensoring on the left with each $`F(j)` does. -/
 instance preservesColimitsOfShape_functor_tensorLeft (F : J ⥤ C)
     [∀ j, PreservesColimitsOfShape K (tensorLeft (F.obj j))] :
     PreservesColimitsOfShape K (tensorLeft F) :=
@@ -43,8 +46,8 @@ instance preservesColimitsOfShape_functor_tensorLeft (F : J ⥤ C)
       (NatIso.ofComponents (fun _ ↦ Iso.refl _) : (evaluation J C).obj j ⋙ tensorLeft (F.obj j) ≅
         tensorLeft F ⋙ (evaluation J C).obj j)
 
-/-- For the pointwise tensor product on `J ⥤ C`, tensoring on the right with `F` preserves
-colimits of shape `K` when tensoring on the right with each `F.obj j` does. -/
+/-- For the pointwise tensor product on {lean}`J ⥤ C`, tensoring on the right with {lean}`F`
+preserves colimits of shape {lean}`K` when tensoring on the right with each $`F(j)` does. -/
 instance preservesColimitsOfShape_functor_tensorRight (F : J ⥤ C)
     [∀ j, PreservesColimitsOfShape K (tensorRight (F.obj j))] :
     PreservesColimitsOfShape K (tensorRight F) :=

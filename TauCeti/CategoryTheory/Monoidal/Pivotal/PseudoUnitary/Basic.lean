@@ -7,48 +7,54 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusPerron
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-unitary fusion categories
 
-Let `C` be a pivotal fusion category over `ℂ`. Reading endomorphisms of the tensor unit as complex
-numbers through `TauCeti.endAlgEquivOfSimple ℂ (𝟙_ C)`, its global dimension
-`globalDim C = ∑ S, leftDim S ≫ leftDim Sᘁ` is `∑ S, |dim_L S|²`, because the left dimension of
-`Sᘁ` is the complex conjugate of that of `S`. Since `|dim_L S| ≤ FPdim S` for every simple `S`, the
-global dimension is a nonnegative real number bounded by the Frobenius–Perron dimension
-`TauCeti.frobeniusPerronGlobalDim ℂ C = ∑ S, (FPdim S)²` of the category
-(`TauCeti.endAlgEquivOfSimple_globalDim` and `TauCeti.norm_globalDim_le_frobeniusPerronGlobalDim`).
+Let $`C` be a pivotal fusion category over $`\mathbb{C}`. Reading endomorphisms of the tensor unit
+$`\mathbb{1}_C` as complex numbers through {name}`TauCeti.endAlgEquivOfSimple` (applied to
+$`\mathbb{C}` and $`\mathbb{1}_C`), its global dimension
+$`\operatorname{globalDim}(C) = \sum_S \operatorname{leftDim}(S) \gg \operatorname{leftDim}(S^\vee)`
+is $`\sum_S |\dim_L S|^2`, because the left dimension of $`S^\vee` is the complex conjugate of that
+of $`S`. Since $`|\dim_L S| \le \operatorname{FPdim}(S)` for every simple $`S`, the global dimension
+is a nonnegative real number bounded by the Frobenius–Perron dimension
+$`\operatorname{frobeniusPerronGlobalDim}(\mathbb{C}, C) = \sum_S \operatorname{FPdim}(S)^2` of the
+category ({name}`TauCeti.endAlgEquivOfSimple_globalDim` and
+{name}`TauCeti.norm_globalDim_le_frobeniusPerronGlobalDim`).
 
-The category is **pseudo-unitary** when the two agree. This is a property of `C`: the global
-dimension does not depend on the pivotal structure. Comparing the two sums term by term, `C` is
-pseudo-unitary exactly when `|dim_L X| = FPdim X` for every simple object `X`.
+The category is *pseudo-unitary* when the two agree. This is a property of $`C`: the global
+dimension does not depend on the pivotal structure. Comparing the two sums term by term, $`C` is
+pseudo-unitary exactly when $`|\dim_L X| = \operatorname{FPdim}(X)` for every simple object $`X`.
 
 A pivotal structure whose left dimensions are the Frobenius–Perron dimensions,
-`dim_L X = FPdim X` for every simple `X`, witnesses pseudo-unitarity. There is at most one such
-pivotal structure, because two pivotal structures with the same nonzero dimensions on the simple
-objects are equal, and it is spherical, because its right dimensions `dim_R X = conj (dim_L X)`
-are then real and equal to the left ones.
+$`\dim_L X = \operatorname{FPdim}(X)` for every simple $`X`, witnesses pseudo-unitarity. There is at
+most one such pivotal structure, because two pivotal structures with the same nonzero dimensions on
+the simple objects are equal, and it is spherical, because its right dimensions
+$`\dim_R X = \operatorname{conj}(\dim_L X)` are then real and equal to the left ones.
 
 ## Main declarations
 
-* `TauCeti.IsPseudoUnitary`: a complex pivotal fusion category is pseudo-unitary when its global
-  dimension is its Frobenius–Perron dimension.
-* `TauCeti.isPseudoUnitary_iff_norm_leftDim_eq` and
-  `TauCeti.isPseudoUnitary_iff_norm_rightDim_eq`: pseudo-unitarity means that the categorical
-  dimensions of every simple object have absolute value its Frobenius–Perron dimension.
-* `TauCeti.isPseudoUnitary_pivotalCategory_iff`: pseudo-unitarity does not depend on the pivotal
-  structure.
-* `TauCeti.IsPseudoUnitary.of_leftDim_eq_frobeniusPerronDim`: a pivotal structure whose left
-  dimensions are the Frobenius–Perron dimensions makes the category pseudo-unitary;
-  `TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`: there is at most one such
-  pivotal structure; `TauCeti.sphericalCategory_of_leftDim_eq_frobeniusPerronDim`: it is
+* {forward}`TauCeti.IsPseudoUnitary`: a complex pivotal fusion category is pseudo-unitary when its
+  global dimension is its Frobenius–Perron dimension.
+* {forward}`TauCeti.isPseudoUnitary_iff_norm_leftDim_eq` and
+  {forward}`TauCeti.isPseudoUnitary_iff_norm_rightDim_eq`: pseudo-unitarity means that the
+  categorical dimensions of every simple object have absolute value its Frobenius–Perron dimension.
+* {forward}`TauCeti.isPseudoUnitary_pivotalCategory_iff`: pseudo-unitarity does not depend on the
+  pivotal structure.
+* {forward}`TauCeti.IsPseudoUnitary.of_leftDim_eq_frobeniusPerronDim`: a pivotal structure whose
+  left dimensions are the Frobenius–Perron dimensions makes the category pseudo-unitary;
+  {forward}`TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim`: there is at most one such
+  pivotal structure; {forward}`TauCeti.sphericalCategory_of_leftDim_eq_frobeniusPerronDim`: it is
   spherical.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   §8.4, Proposition 8.23
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §9.4
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §9.4
 -/
 
 public section
@@ -67,9 +73,9 @@ section GlobalDim
 
 variable [Fintype (SimpleClasses C)]
 
-/-- A complex pivotal fusion category is **pseudo-unitary** when its global dimension is its
-Frobenius–Perron dimension `∑ S, (FPdim S)²`. This does not depend on the pivotal structure
-(`TauCeti.isPseudoUnitary_pivotalCategory_iff`). -/
+/-- A complex pivotal fusion category is *pseudo-unitary* when its global dimension is its
+Frobenius–Perron dimension $`\sum_S \operatorname{FPdim}(S)^2`. This does not depend on the pivotal
+structure ({forward}`TauCeti.isPseudoUnitary_pivotalCategory_iff`). -/
 class IsPseudoUnitary [PivotalCategory C] : Prop where
   /-- The global dimension is the Frobenius–Perron dimension of the category. -/
   globalDim_eq : globalDim C = (frobeniusPerronGlobalDim.{w} ℂ C : ℂ) • 𝟙 (𝟙_ C)

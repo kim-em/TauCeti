@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.SumOfUnits
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
+set_option doc.verso true
+
 /-!
 # Transport of tensor-closed subquotient hulls
 
@@ -17,7 +19,7 @@ this allows representation-theoretic criteria to be stated in an equivalent tens
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Corollary 2.22.
+* P. Deligne and J. S. Milne, _Tannakian categories_, Corollary 2.22.
 -/
 
 public section

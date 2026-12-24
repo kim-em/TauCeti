@@ -9,13 +9,15 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Monoidal.Grp.Subobject
 
+set_option doc.verso true
+
 /-!
 # Descent of subgroup structures
 
-A subobject of a group object over `S` is a subgroup if its base change along a universally
-strong epimorphism `S' ⟶ S` is a subgroup. Factorization through the subobject descends,
-so the identity, multiplication and inverse restrict to it. Their axioms follow by cancellation
-of the inclusion, using `TauCeti.grpObjOfMono`.
+A subobject of a group object over $`S` is a subgroup if its base change along a universally strong
+epimorphism $`S' \longrightarrow S` is a subgroup. Factorization through the subobject descends, so
+the identity, multiplication and inverse restrict to it. Their axioms follow by cancellation of the
+inclusion, using {name}`TauCeti.grpObjOfMono`.
 
 For group schemes this applies to an fpqc cover and to closed subschemes which have already
 been descended. No compatibility conditions on the local group law have to be assumed:
@@ -23,7 +25,7 @@ the inclusion in the ambient group scheme determines it uniquely.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.3.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.3.
 * The Stacks Project, Tag 02W0 (fpqc descent of morphisms of schemes).
 -/
 
@@ -42,7 +44,7 @@ variable {C : Type u} [Category.{v} C] [HasPullbacks C] {S S' : C} (p : S' ⟶ S
   [∀ {Z : C} (g : Z ⟶ S), StrongEpi (pullback.fst g p)]
   {H G : Over S} [GrpObj G]
 
-/-- A subobject of a group object over `S` admits a compatible group structure if and only if
+/-- A subobject of a group object over {lean}`S` admits a compatible group structure if and only if
 its base change along a universally strong epimorphism does. -/
 theorem exists_grpObj_isMonHom_pullback_iff (i : H ⟶ G) [Mono i] :
     (∃ h : GrpObj ((Over.pullback p).obj H),

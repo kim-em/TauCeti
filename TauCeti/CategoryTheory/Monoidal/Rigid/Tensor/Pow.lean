@@ -7,23 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Preadditive
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity for tensor squares
 
-In a monoidal `k`-linear category, specializing the `k`-linear Frobenius reciprocity
-`TauCeti.tensorLeftHomLinearEquiv` to `tensorPow V 2` identifies `𝟙_ C ⟶ tensorPow V 2`
-`k`-linearly with `W ⟶ V` for an exact pairing of `V` and `W`
-(`TauCeti.homTensorPowTwoLinearEquiv`). Taking `W = Vᘁ` when `V` has a right dual gives the hom
-space `Vᘁ ⟶ V`. In a category with kernels, Schur's lemma controls this hom space when `V` and
-`Vᘁ` are simple; the equivalence itself needs no kernels.
+In a monoidal $`k`-linear category, specializing the $`k`-linear Frobenius reciprocity
+{name}`TauCeti.tensorLeftHomLinearEquiv` to $`\operatorname{tensorPow}(V, 2)` identifies
+$`𝟙_C \longrightarrow \operatorname{tensorPow}(V, 2)` $`k`-linearly with $`W \longrightarrow V` for
+an exact pairing of $`V` and $`W` ({forward}`TauCeti.homTensorPowTwoLinearEquiv`). Taking
+$`W = V^{\vee}` when $`V` has a right dual gives the hom space $`V^{\vee} \longrightarrow V`. In a
+category with kernels, Schur's lemma controls this hom space when $`V` and $`V^{\vee}` are simple;
+the equivalence itself needs no kernels.
 
 ## Main declarations
 
-* `TauCeti.homTensorPowTwoLinearEquiv`: the `k`-linear equivalence
-  `(𝟙_ C ⟶ tensorPow V 2) ≃ₗ[k] (W ⟶ V)` for an exact pairing of `V` and `W`;
-* `TauCeti.homTensorPowTwoLinearEquiv_apply` and `TauCeti.homTensorPowTwoLinearEquiv_symm_apply`:
-  its values, by the evaluation `ε_ V W` and the coevaluation `η_ V W`.
+* {forward}`TauCeti.homTensorPowTwoLinearEquiv`: the $`k`-linear equivalence
+  $`(\mathbb{1}_C \longrightarrow \operatorname{tensorPow}(V, 2)) \simeq_{k} (W \longrightarrow V)`
+  for an exact pairing of $`V` and $`W`;
+* {forward}`TauCeti.homTensorPowTwoLinearEquiv_apply` and
+  {forward}`TauCeti.homTensorPowTwoLinearEquiv_symm_apply`: its values, by the evaluation
+  $`\varepsilon_V W` and the coevaluation $`\eta_V W`.
 -/
 
 public section
@@ -39,8 +45,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 
 variable (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- Frobenius reciprocity identifies `𝟙_ C ⟶ tensorPow V 2` `k`-linearly with `W ⟶ V` for an
-exact pairing of `V` and `W`, for instance with `Vᘁ ⟶ V` for the right dual `Vᘁ`. -/
+/-- Frobenius reciprocity identifies {lean}`𝟙_ C ⟶ tensorPow V 2` {lean}`k`-linearly with
+$`W \longrightarrow V` for an exact pairing of {lean}`V` and {lean}`W`, for instance with
+$`V^{\vee} \longrightarrow V` for the right dual $`V^{\vee}`. -/
 noncomputable def homTensorPowTwoLinearEquiv (V W : C) [ExactPairing V W] :
     (𝟙_ C ⟶ tensorPow V 2) ≃ₗ[k] (W ⟶ V) :=
   (Linear.homCongr k (Iso.refl (𝟙_ C)) (whiskerLeftIso V (ρ_ V))).trans
@@ -50,8 +57,8 @@ noncomputable def homTensorPowTwoLinearEquiv (V W : C) [ExactPairing V W] :
 -- Not `@[simp]`: `tensorPow` is `@[reducible]`, so `DiscrTree.getMatch` reduces `tensorPow V 2`
 -- inside `DFunLike.coe` while `SimpTheorems` indexes it unreduced (`noIndexAtArgs := true`),
 -- causing `simpNF` to reject `@[simp]`.
-/-- Evaluating `homTensorPowTwoLinearEquiv` closes up the first factor of `tensorPow V 2` against
-`W` with `ε_ V W`. -/
+/-- Evaluating {name}`homTensorPowTwoLinearEquiv` closes up the first factor of
+{lean}`tensorPow V 2` against {lean}`W` with {lean}`ε_ V W`. -/
 theorem homTensorPowTwoLinearEquiv_apply (V W : C) [ExactPairing V W]
     (f : 𝟙_ C ⟶ tensorPow V 2) :
     homTensorPowTwoLinearEquiv k V W f =
@@ -63,8 +70,8 @@ theorem homTensorPowTwoLinearEquiv_apply (V W : C) [ExactPairing V W]
     tensorLeftHomLinearEquiv_symm_apply, tensorLeftHomEquiv, Equiv.coe_fn_symm_mk]
 
 -- Not `@[simp]` for the same `simpNF` reason as `homTensorPowTwoLinearEquiv_apply`.
-/-- The inverse of `homTensorPowTwoLinearEquiv` sends `g : W ⟶ V` to `η_ V W` composed with `g`
-on the second factor, up to the right unitor of `V`. -/
+/-- The inverse of {name}`homTensorPowTwoLinearEquiv` sends $`g : W \longrightarrow V` to
+{lean}`η_ V W` composed with {lean}`g` on the second factor, up to the right unitor of {lean}`V`. -/
 theorem homTensorPowTwoLinearEquiv_symm_apply (V W : C) [ExactPairing V W] (g : W ⟶ V) :
     (homTensorPowTwoLinearEquiv k V W).symm g = η_ V W ≫ V ◁ (g ≫ (ρ_ V).inv) := by
   rw [LinearEquiv.symm_apply_eq]

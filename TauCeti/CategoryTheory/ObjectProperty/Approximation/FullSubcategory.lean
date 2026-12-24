@@ -8,11 +8,13 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Approximations in nested full subcategories
 
-For `P ≤ Q`, testing a `P`-approximation between objects of `Q` gives the same result in the
-full subcategory on `Q` as in the ambient category.
+For $`P \le Q`, testing a $`P`-approximation between objects of $`Q` gives the same result in the
+full subcategory on $`Q` as in the ambient category.
 -/
 
 public section

@@ -18,7 +18,8 @@ semisimple abelian monoidal category with simple unit, finitely many simple clas
 finite-dimensional morphism spaces. Let $`D` be a $`k`-linear monoidal category with bilinear tensor
 product and finite biproducts, and $`F : C \to D` a strong monoidal, additive, $`k`-linear functor.
 In {module}`TauCeti.CategoryTheory.Monoidal.Center.Relative.Induction.Basic` the induction functor
-`Functor.RelativeCenter.induction k F : D ⥤ Z(F)` sends $`V` to
+{name (full := CategoryTheory.Functor.RelativeCenter.induction)}`Functor.RelativeCenter.induction`
+$`k` $`F` : $`D \to Z(F)` sends $`V` to
 $`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)` with a half-braiding built from dual bases of the
 spaces $`S \longrightarrow U \otimes T` of $`C`. This file shows that it is right adjoint to the
 forgetful functor $`Z(F) \to D`:

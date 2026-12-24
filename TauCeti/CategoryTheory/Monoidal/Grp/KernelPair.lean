@@ -8,14 +8,16 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Kernel pairs of homomorphisms of group objects
 
-For a homomorphism `f : G ⟶ H` from a group object to a monoid object, with kernel
-`i : K ⟶ G`, the square with upper map `(k, g) ↦ i(k) * g` and left map `(k, g) ↦ g`
-is cartesian. Thus the kernel pair of `f` is `K × G`, even when `f` is not an epimorphism.
-This is the geometric identity used to transfer properties of a kernel to a faithfully flat
-homomorphism of group schemes.
+For a homomorphism $`f : G \longrightarrow H` from a group object to a monoid object, with kernel
+$`i : K \longrightarrow G`, the square with upper map $`(k, g) \mapsto i(k) \cdot g` and left map
+$`(k, g) \mapsto g` is cartesian. Thus the kernel pair of $`f` is $`K \times G`, even when $`f` is
+not an epimorphism. This is the geometric identity used to transfer properties of a kernel to a
+faithfully flat homomorphism of group schemes.
 
 The kernel is specified by its pullback square over the identity, so the result also applies
 to an unbundled group object and a chosen model of its kernel. Neither commutativity nor a

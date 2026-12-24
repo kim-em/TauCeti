@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Extraction
 public import TauCeti.CategoryTheory.Monoidal.Linear
 
+set_option doc.verso true
+
 /-!
 # Transport of normalized fusion bases
 

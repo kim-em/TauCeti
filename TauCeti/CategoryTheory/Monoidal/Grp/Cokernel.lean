@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Monoidal.Grp
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
+set_option doc.verso true
+
 /-!
 # Cokernels from torsor squares
 
@@ -17,7 +19,8 @@ subgroup is the cokernel of that subgroup's inclusion. The descent of the underl
 preserves multiplication when the square of the quotient map is epi. This criterion applies to
 group objects in sheaves, including quotients which are not representable.
 
-The construction uses Mathlib's `isColimitCoforkOfEffectiveEpi` to descend morphisms of carriers.
+The construction uses Mathlib's {name}`CategoryTheory.isColimitCoforkOfEffectiveEpi` to descend
+morphisms of carriers.
 -/
 
 public section

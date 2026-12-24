@@ -19,28 +19,35 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Factorization
 import TauCeti.CategoryTheory.Preadditive.ModCat.Telescope
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 import TauCeti.Data.Set.FiniteExhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension of countably presented flat modules
 
 Every countably presented flat module over a preadditive category is a retract of a sequential
-colimit of finite free modules (`Flat.exists_retract_colimit_isFiniteFree`), constructed
-recursively using finite-free factorization (`Flat.exists_factorization_of_comp_eq_zero`) to
-absorb each finite batch of generators and kill each finite batch of relations along the chain.
-Since the telescope dimension shift (`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit'`)
-gives projective dimension at most `1` for any sequential colimit of projectives, any countably
-presented flat module has projective dimension at most `1`
-(`TauCeti.ModCat.Flat.hasProjectiveDimensionLE_one_of_cokernel`).
+colimit of finite free modules
+({forward (full := TauCeti.ModCat.Flat.exists_retract_colimit_isFiniteFree)}`Flat.exists_retract_colimit_isFiniteFree`),
+constructed recursively using finite-free factorization
+({name (full := TauCeti.ModCat.Flat.exists_factorization_of_comp_eq_zero)}`Flat.exists_factorization_of_comp_eq_zero`)
+to absorb each finite batch of generators and kill each finite batch of relations along the chain.
+Since the telescope dimension shift
+({name}`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit'`) gives projective dimension at
+most $`1` for any sequential colimit of projectives, any countably presented flat module has
+projective dimension at most $`1`
+({forward}`TauCeti.ModCat.Flat.hasProjectiveDimensionLE_one_of_cokernel`).
 
 Over an essentially small preadditive category, combining this with
-`TauCeti.ModCat.isCardinalPresentable_aleph_one_iff` yields Jensen's lemma: every `ℵ₁`-presentable
-flat module has projective dimension at most `1` (`Flat.hasProjectiveDimensionLE_one`).
+{name}`TauCeti.ModCat.isCardinalPresentable_aleph_one_iff` yields Jensen's lemma: every
+{forward_lean}`ℵ₁`-presentable flat module has projective dimension at most $`1`
+({forward (full := TauCeti.ModCat.Flat.hasProjectiveDimensionLE_one)}`Flat.hasProjectiveDimensionLE_one`).
 
 ## References
 
-* C. U. Jensen, *On homological dimensions of rings with countably generated ideals*,
+* C. U. Jensen, _On homological dimensions of rings with countably generated ideals_,
   Math. Scand. 18 (1966), 97–105, Lemma 2, pp. 98–100.
-* B. L. Osofsky, *Upper bounds on homological dimensions*,
+* B. L. Osofsky, _Upper bounds on homological dimensions_,
   Nagoya Math. J. 32 (1968), 315–322, §1, Lemma 1.2, p. 316.
 -/
 
@@ -232,7 +239,7 @@ private lemma Chain.j_comp_genToColimit {F : ModCat.{v} C} {E : Exhaustion Y Z f
   exact (hcomp (le_max_right n m) hm).trans (hcomp (le_max_left n m) hi).symm
 
 /-- Every countably presented flat module is a retract of a sequential colimit of finite free
-modules (with no smallness hypothesis on `C`). -/
+modules (with no smallness hypothesis on {lean}`C`). -/
 theorem Flat.exists_retract_colimit_isFiniteFree {F : ModCat.{v} C} [F.Flat]
     (e : cokernel f ≅ F) :
     ∃ (D : ℕ ⥤ ModCat.{v} C),
@@ -268,8 +275,8 @@ theorem Flat.exists_retract_colimit_isFiniteFree {F : ModCat.{v} C} [F.Flat]
     simp only [NatTrans.ofSequence_app, (ch.st n).fromGen_comp, Category.assoc]
   exact ⟨D, fun n ↦ (ch.st n).isFiniteFree, ⟨Retract.mk s q hsq⟩⟩
 
-/-- Any countably presented flat module has projective dimension at most `1` (with no smallness
-hypothesis on `C`). -/
+/-- Any countably presented flat module has projective dimension at most $`1` (with no smallness
+hypothesis on {lean}`C`). -/
 theorem Flat.hasProjectiveDimensionLE_one_of_cokernel {F : ModCat.{v} C} [F.Flat]
     (e : cokernel f ≅ F) : HasProjectiveDimensionLE F 1 := by
   obtain ⟨D, hD, ⟨r⟩⟩ := Flat.exists_retract_colimit_isFiniteFree e
@@ -281,8 +288,8 @@ theorem Flat.hasProjectiveDimensionLE_one_of_cokernel {F : ModCat.{v} C} [F.Flat
 
 end CountableFlatRetract
 
-/-- **Jensen's lemma:** over an essentially small preadditive category, every `ℵ₁`-presentable
-flat module has projective dimension at most `1`. -/
+/-- *Jensen's lemma:* over an essentially small preadditive category, every
+{forward_lean}`ℵ₁`-presentable flat module has projective dimension at most $`1`. -/
 theorem Flat.hasProjectiveDimensionLE_one [EssentiallySmall.{v} C] (F : ModCat.{v} C) [F.Flat]
     [IsCardinalPresentable F (Cardinal.aleph.{v} 1)] :
     HasProjectiveDimensionLE F 1 := by

@@ -9,23 +9,27 @@ public import TauCeti.CategoryTheory.Abelian.GlobalDimension
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 
 import TauCeti.CategoryTheory.Preadditive.ModCat.Baer.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global dimension detected by cyclic modules
 
-A cyclic module over a preadditive category `C` is a quotient of a representable. The global
-dimension of `ModCat.{v} C` is at most `n` exactly when every cyclic module has projective
-dimension at most `n` (`TauCeti.ModCat.globalDimension_le_iff_cyclic`). For modules over a
-ring this is Auslander's bound of the global dimension by the cyclic modules `R ⧸ I`, stated as
-`ModuleCat.hasProjectiveDimensionLE_of_quotients`.
+A cyclic module over a preadditive category $`C` is a quotient of a representable. The global
+dimension of $`\operatorname{ModCat}_v(C)` is at most $`n` exactly when every cyclic module has
+projective dimension at most $`n` ({forward}`TauCeti.ModCat.globalDimension_le_iff_cyclic`). For
+modules over a ring this is Auslander's bound of the global dimension by the cyclic modules
+$`R / I`, stated as
+{name (scope := "TauCeti.RingTheory.GlobalDimension")}`ModuleCat.hasProjectiveDimensionLE_of_quotients`.
 
-The criterion also computes global dimension as the supremum over cyclic modules.
-It assumes that `ModCat.{v} C` has enough injectives, as happens when `C` is essentially small
-in the universe `v` and `ModCat.{v} C` is Grothendieck abelian.
+The criterion also computes global dimension as the supremum over cyclic modules. It assumes that
+$`\operatorname{ModCat}_v(C)` has enough injectives, as happens when $`C` is essentially small in
+the universe $`v` and $`\operatorname{ModCat}_v(C)` is Grothendieck abelian.
 
 ## References
 
-* M. Auslander, *On the dimension of modules and algebras III. Global dimension*,
+* M. Auslander, _On the dimension of modules and algebras III. Global dimension_,
   Nagoya Math. J. 9 (1955), 67–77, Theorem 1 (a)–(b), for the ring case.
 -/
 
@@ -39,9 +43,10 @@ universe u v
 
 variable (C : Type u) [Category.{v} C] [Preadditive C]
 
-/-- **Auslander's cyclic-module criterion.** If `ModCat.{v} C` has enough injectives (for
-instance when `C` is essentially small in the universe `v`), its global dimension is at most `n`
-exactly when every quotient of a representable has projective dimension at most `n`. -/
+/-- *Auslander's cyclic-module criterion.* If {lean}`ModCat.{v} C` has enough injectives (for
+instance when {lean}`C` is essentially small in the universe $`v`), its global dimension is at most
+{lean}`n` exactly when every quotient of a representable has projective dimension at most {lean}`n`.
+-/
 theorem globalDimension_le_iff_cyclic [EnoughInjectives (ModCat.{v} C)] (n : ℕ) :
     Abelian.globalDimension (ModCat.{v} C) ≤ n ↔
       ∀ (X : C) (I : Subobject ((yoneda C).obj X)),
@@ -53,10 +58,10 @@ theorem globalDimension_le_iff_cyclic [EnoughInjectives (ModCat.{v} C)] (n : ℕ
   have := h X I
   exact HasProjectiveDimensionLT.subsingleton _ _ _ le_rfl M
 
-/-- If `ModCat.{v} C` has enough injectives, its global dimension is the supremum of the
+/-- If {lean}`ModCat.{v} C` has enough injectives, its global dimension is the supremum of the
 projective dimensions of the quotients of its representable modules. For the one-object category
 of the opposite ring, this specializes to Auslander's theorem
-`TauCeti.globalDimension_eq_iSup_cyclic`. -/
+{name (scope := "TauCeti.RingTheory.GlobalDimension")}`TauCeti.globalDimension_eq_iSup_cyclic`. -/
 theorem globalDimension_eq_iSup_cyclic [EnoughInjectives (ModCat.{v} C)] :
     Abelian.globalDimension (ModCat.{v} C) =
       ⨆ (X : C) (I : Subobject ((yoneda C).obj X)), projectiveDimension (cokernel I.arrow) := by

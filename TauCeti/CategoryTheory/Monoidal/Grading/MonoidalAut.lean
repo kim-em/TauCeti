@@ -9,40 +9,46 @@ public import TauCeti.CategoryTheory.Monoidal.Grading.Universal
 public import TauCeti.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Semisimple.CatCenter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal automorphisms of the identity from characters of the universal grading group
 
-Let `C` be a finite semisimple `R`-linear monoidal category with simple tensor unit. A character
-`χ : universalGradingGroup C →* Rˣ` of its universal grading group determines a monoidal natural
-automorphism of the identity functor of `C`: it acts on each simple object `X` as multiplication
-by `χ (degree [X])`, and on an arbitrary object through a decomposition into simple objects
-(`TauCeti.simpleScalarsToCatCenter`). It is monoidal because every simple constituent of `X ⊗ Y`,
-for simple `X` and `Y`, has degree `degree [X] * degree [Y]`, and because the tensor unit has
-trivial degree.
+Let $`C` be a finite semisimple $`R`-linear monoidal category with simple tensor unit. A character
+$`\chi : U(C) \to R^\times` (a monoid homomorphism) of its universal grading group
+$`U(C)` ({name}`TauCeti.universalGradingGroup`) determines a monoidal natural automorphism
+of the identity functor of $`C`: it acts on each simple object $`X` as multiplication by
+$`\chi(\operatorname{degree}[X])`, and on an arbitrary object through a decomposition into simple
+objects ({name}`TauCeti.simpleScalarsToCatCenter`). It is monoidal because every simple constituent
+of $`X \otimes Y`, for simple $`X` and $`Y`, has degree
+$`\operatorname{degree}[X] \cdot \operatorname{degree}[Y]`, and because the tensor unit has trivial
+degree.
 
 This gives a group homomorphism from the characters of the universal grading group to the group
-`Aut_⊗(𝟭_C)` of monoidal natural automorphisms of the identity, which acts on the pivotal
-structures of `C`. Over a field it is injective, since a character is determined by its values on
-the degrees of the simple objects, which generate the group. This is the direction of the
-isomorphism `Aut_⊗(𝟭_C) ≅ Hom(U(C), kˣ)` of Drinfeld, Gelaki, Nikshych and Ostrik which extends a
-character to all objects.
+$`\operatorname{Aut}_\otimes(\mathbb{1}_C)` of monoidal natural automorphisms of the identity, which
+acts on the pivotal structures of $`C`. Over a field it is injective, since a character is
+determined by its values on the degrees of the simple objects, which generate the group. This is the
+direction of the isomorphism
+$`\operatorname{Aut}_\otimes(\mathbb{1}_C) \cong \operatorname{Hom}(U(C), k^\times)` of Drinfeld,
+Gelaki, Nikshych and Ostrik which extends a character to all objects.
 
 ## Main declarations
 
-* `TauCeti.characterMonoidalAut`: the group homomorphism from characters of the universal
+* {forward}`TauCeti.characterMonoidalAut`: the group homomorphism from characters of the universal
   grading group to monoidal natural automorphisms of the identity functor;
-* `TauCeti.characterMonoidalAut_app_of_simple`: its value at `χ` acts on a simple object `X` as
-  multiplication by `χ (degree [X])`, and `TauCeti.comp_characterMonoidalAut_app` describes it on
-  an arbitrary object;
-* `TauCeti.characterMonoidalAut_injective`: over a field, distinct characters give distinct
+* {forward}`TauCeti.characterMonoidalAut_app_of_simple`: its value at $`\chi` acts on a simple
+  object $`X` as multiplication by $`\chi(\operatorname{degree}[X])`, and
+  {forward}`TauCeti.comp_characterMonoidalAut_app` describes it on an arbitrary object;
+* {forward}`TauCeti.characterMonoidalAut_injective`: over a field, distinct characters give distinct
   automorphisms.
 
 ## References
 
-* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion categories I*,
-  Selecta Math. **16** (2010), §2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.14
+* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, _On braided fusion categories I_,
+  Selecta Math. *16* (2010), §2.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.14
 -/
 
 public section
@@ -152,9 +158,9 @@ private theorem forgetAut_monoidalAut_app (χ : universalGradingGroup C →* Rˣ
   rw [LaxMonoidalFunctor.forgetAut_apply_asIso_hom]
   exact natIso_hom_app χ X
 
-/-- A character of the universal grading group of a finite semisimple `R`-linear monoidal category
-with simple unit gives the monoidal natural automorphism of the identity functor acting on each
-simple object `X` as multiplication by the value of the character on the degree of `X`. -/
+/-- A character of the universal grading group of a finite semisimple {lean}`R`-linear monoidal
+category with simple unit gives the monoidal natural automorphism of the identity functor acting on
+each simple object $`X` as multiplication by the value of the character on the degree of $`X`. -/
 def characterMonoidalAut :
     (universalGradingGroup C →* Rˣ) →* Aut (LaxMonoidalFunctor.of (𝟭 C)) where
   toFun := monoidalAut
@@ -177,8 +183,9 @@ private theorem characterMonoidalAut_app (χ : universalGradingGroup C →* Rˣ)
       (simpleScalarsToCatCenter R C (degreeScalars χ)).app X :=
   forgetAut_monoidalAut_app χ X
 
-/-- Precomposed with a morphism `s` out of a simple object `S`, the monoidal automorphism given by
-a character `χ` is multiplication of `s` by `χ (degree [S])`. -/
+/-- Precomposed with a morphism {lean}`s` out of a simple object {lean}`S`, the monoidal
+automorphism given by a character {lean}`χ` is multiplication of {lean}`s` by
+$`\chi(\operatorname{degree}[S])`. -/
 @[reassoc]
 theorem comp_characterMonoidalAut_app (χ : universalGradingGroup C →* Rˣ) {S X : C} [Simple S]
     (s : S ⟶ X) :
@@ -186,8 +193,8 @@ theorem comp_characterMonoidalAut_app (χ : universalGradingGroup C →* Rˣ) {S
       (χ (universalGradingGroup.degree (SimpleClasses.classOf S)) : R) • s := by
   rw [characterMonoidalAut_app, comp_simpleScalarsToCatCenter_app, degreeScalars]
 
-/-- The monoidal automorphism given by a character `χ` acts on a simple object `X` as
-multiplication by `χ (degree [X])`. -/
+/-- The monoidal automorphism given by a character {lean}`χ` acts on a simple object {lean}`X` as
+multiplication by $`\chi(\operatorname{degree}[X])`. -/
 @[simp]
 theorem characterMonoidalAut_app_of_simple (χ : universalGradingGroup C →* Rˣ) (X : C)
     [Simple X] :

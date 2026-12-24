@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Functor.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms under tensor products
 
 Whiskerings and tensor products of epimorphisms are epimorphisms whenever the relevant tensoring
-functors preserve epimorphisms. The instances `TauCeti.epi_whiskerLeft`,
-`TauCeti.epi_whiskerRight` and `TauCeti.epi_tensorHom` make this available to instance search,
-including in braided closed monoidal categories, where tensoring is a left adjoint.
+functors preserve epimorphisms. The instances {forward}`TauCeti.epi_whiskerLeft`,
+{forward}`TauCeti.epi_whiskerRight` and {forward}`TauCeti.epi_tensorHom` make this available to
+instance search, including in braided closed monoidal categories, where tensoring is a left adjoint.
 -/
 
 public section

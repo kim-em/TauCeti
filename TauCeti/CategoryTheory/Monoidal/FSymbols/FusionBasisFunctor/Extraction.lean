@@ -6,16 +6,22 @@ Authors: Jin-Cheng Guu
 module
 
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.FusionBasisFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Extraction under linear monoidal embeddings
 
-`map_left` and `map_right` transport the left and right fusion channels through
-the monoidal tensorator. The theorem `map_fSymbols` preserves the complete
-extracted F-symbol datum, including F and Finv, for a fixed chosen basis `φ` and
-its transported basis `φ.map F` on the image family. It assumes both
-`hS : IsSplitSimpleFamily R S` and
-`hFS : IsSplitSimpleFamily R (fun a ↦ F.obj (S a))`. Under these hypotheses, the transported
-basis extracts the same F-symbols as `φ`: `(φ.map F).fSymbols hFS = φ.fSymbols hS`.
+{forward (full := TauCeti.FusionBasis.map_left)}`map_left` and
+{forward (full := TauCeti.FusionBasis.map_right)}`map_right` transport the left and right fusion
+channels through the monoidal tensorator. The theorem
+{forward (full := TauCeti.FusionBasis.map_fSymbols)}`map_fSymbols` preserves the complete extracted
+F-symbol datum, including F and Finv, for a fixed chosen basis $`\varphi` and its transported basis
+$`\operatorname{map}(\varphi, F)` on the image family. It assumes both hS, a proof that $`S` is a
+split simple family over $`R` and hFS, a proof that the family $`a \mapsto F(S(a))` is a split
+simple family over $`R`. Under these hypotheses, the transported basis extracts the same F-symbols
+as $`\varphi`:
+$`\operatorname{fSymbols}(\operatorname{map}(\varphi, F), hFS) = \operatorname{fSymbols}(\varphi, hS)`.
 -/
 
 public section

@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.Monoidal.Pivotal.PseudoUnitary.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Torsor
 import TauCeti.Analysis.RCLike.Sum
 import TauCeti.CategoryTheory.Monoidal.Grading.MonoidalAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive pivotal structure of a pseudo-unitary category
@@ -20,14 +23,14 @@ The phase of the original dimension of each simple object defines a character of
 grading group. Indeed, pseudo-unitarity gives equality in the triangle inequality for every
 product of simple classes, so all its simple constituents have the same phase. Twisting the
 original pivotal structure by this character removes these phases from the left dimensions.
-`TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory` packages existence, uniqueness and
+{forward}`TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory` packages existence, uniqueness and
 sphericity, with the dimension identity for all objects, including nonsimple and zero objects.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   Proposition 8.23.
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §9.4.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §9.4.
 -/
 
 public section

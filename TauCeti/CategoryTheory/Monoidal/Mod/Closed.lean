@@ -9,13 +9,16 @@ public import TauCeti.CategoryTheory.Monoidal.Mod.InternalHom
 public import TauCeti.CategoryTheory.Monoidal.Mod.Tensor
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 
+set_option doc.verso true
+
 /-!
 # Closedness of the balanced tensor product
 
-For a commutative monoid object `A` in a braided closed monoidal category, the internal
-object of `A`-linear maps is right adjoint to balanced tensoring with a module. Thus the
-balanced tensor product and `Mod.internalHom` make `Mod C A` monoidal closed, provided
-that equalizers and tensor-preserved coequalizers exist.
+For a commutative monoid object $`A` in a braided closed monoidal category, the internal object of
+$`A`-linear maps is right adjoint to balanced tensoring with a module. Thus the balanced tensor
+product and {name (full := CategoryTheory.Mod.internalHom)}`Mod.internalHom` make
+{name (full := CategoryTheory.Mod)}`Mod` $`C` $`A` monoidal closed, provided that equalizers and
+tensor-preserved coequalizers exist.
 
 The bijection is ordinary currying on representatives. Linearity in the first variable
 makes a curried map land in the equalizer of linear maps; balancing is exactly linearity
@@ -24,7 +27,7 @@ the internal hom for the point-set smash product, without any model-category ass
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -69,7 +72,7 @@ variable [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
 
-/-- Balanced tensoring with `M` is left adjoint to the module of linear maps out of `M`:
+/-- Balanced tensoring with {lean}`M` is left adjoint to the module of linear maps out of {lean}`M`:
 the bijection is currying after precomposing with the balanced quotient. -/
 noncomputable def tensorHomEquiv (M K N : Mod C A) :
     (M ⊗ K ⟶ N) ≃ (K ⟶ (internalHom M).obj N) where

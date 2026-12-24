@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+
 /-!
 # Additivity of functors into functor categories
 

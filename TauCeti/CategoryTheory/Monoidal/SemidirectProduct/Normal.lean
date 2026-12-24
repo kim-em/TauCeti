@@ -7,15 +7,18 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Normal
 public import TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication from semidirect products of internal subgroups
 
-Let `i : N ⟶ G` be a normal subgroup object and let `j : H ⟶ G` be another internal-group
-homomorphism. Conjugation through `j` gives an action of `H` on `N`. This file constructs that
-action and the canonical internal-group homomorphism
+Let $`i : N \longrightarrow G` be a normal subgroup object and let $`j : H \longrightarrow G` be
+another internal-group homomorphism. Conjugation through $`j` gives an action of $`H` on $`N`. This
+file constructs that action and the canonical internal-group homomorphism
 
-```text
+```
 N ⋊ H ⟶ G,    (n, h) ↦ i(n) * j(h).
 ```
 
@@ -25,14 +28,15 @@ binary-product map used in the maximal-dimension construction of the unipotent r
 
 ## Main declarations
 
-* `TauCeti.GrpObj.Action.normalConjugation`: conjugation along a map into the ambient group.
-* `TauCeti.GrpObj.Action.normalSemidirectMul`: multiplication from the resulting semidirect
+* {forward}`TauCeti.GrpObj.Action.normalConjugation`: conjugation along a map into the ambient
+  group.
+* {forward}`TauCeti.GrpObj.Action.normalSemidirectMul`: multiplication from the resulting semidirect
   product into the ambient group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4.
 -/
 
 public section
@@ -54,10 +58,12 @@ private theorem lift_comp_mapLeft (j : H ⟶ G) (h : X ⟶ H) (n : X ⟶ N) :
     lift h n ≫ lift (fst H N ≫ j) (snd H N) = lift (h ≫ j) n := by
   ext <;> simp
 
-/-- Conjugation by an internal group mapping to `G` acts on a normal subgroup object of `G`.
+/-- Conjugation by an internal group mapping to {lean}`G` acts on a normal subgroup object of
+{lean}`G`.
 
-If `i : N ⟶ G` is normal and `j : H ⟶ G` is an internal-group homomorphism, the action sends
-`(h, n)` to the unique element of `N` whose image in `G` is `j(h) * i(n) * j(h)⁻¹`. -/
+If $`i : N \longrightarrow G` is normal and $`j : H \longrightarrow G` is an internal-group
+homomorphism, the action sends $`(h, n)` to the unique element of {lean}`N` whose image in {lean}`G`
+is $`j(h) \cdot i(n) \cdot j(h)^{-1}`. -/
 noncomputable def normalConjugation (i : N ⟶ G) [IsMonHom.Normal i]
     (j : H ⟶ G) [IsMonHom j] : Action H N where
   hom := lift (fst H N ≫ j) (snd H N) ≫ TauCeti.normalConjugation i
@@ -72,7 +78,7 @@ noncomputable def normalConjugation (i : N ⟶ G) [IsMonHom.Normal i]
     simp_rw [← Category.assoc, lift_comp_mapLeft]
     exact TauCeti.normalConjugation_mul_right i (h ≫ j) n₁ n₂
 
-/-- The action by conjugation along `j` evaluates as ambient conjugation through `j`. -/
+/-- The action by conjugation along {lean}`j` evaluates as ambient conjugation through {lean}`j`. -/
 @[simp]
 theorem normalConjugation_act (i : N ⟶ G) [IsMonHom.Normal i]
     (j : H ⟶ G) [IsMonHom j] (h : X ⟶ H) (n : X ⟶ N) :
@@ -148,7 +154,7 @@ private noncomputable def normalSemidirectMulNatTrans
 
 /-- Multiplication from the semidirect product determined by a normal subgroup map.
 
-On generalized points this sends `(n, h)` to `i(n) * j(h)`. -/
+On generalized points this sends $`(n, h)` to $`i(n) \cdot j(h)`. -/
 noncomputable def normalSemidirectMul
     (i : N ⟶ G) [IsMonHom.Normal i] (j : H ⟶ G) [IsMonHom j] :
     let A := normalConjugation i j

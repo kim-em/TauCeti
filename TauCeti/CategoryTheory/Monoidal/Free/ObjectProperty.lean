@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
+set_option doc.verso true
+
 /-!
 # Monoidal object properties on tensor words
 
-A monoidal property of objects holds on the interpretation of every formal tensor word as soon
-as it holds on the generating objects. This lets interpretations of a monoidal presentation be
-restricted to properties needed only on their image, rather than imposed on the whole target
-category. The interpretation is Mathlib's `FreeMonoidalCategory.projectObj`; no new tensor-word
-carrier or evaluation function is introduced.
+A monoidal property of objects holds on the interpretation of every formal tensor word as soon as it
+holds on the generating objects. This lets interpretations of a monoidal presentation be restricted
+to properties needed only on their image, rather than imposed on the whole target category. The
+interpretation is Mathlib's
+{name (full := CategoryTheory.FreeMonoidalCategory.projectObj)}`FreeMonoidalCategory.projectObj`; no
+new tensor-word carrier or evaluation function is introduced.
 -/
 
 public section

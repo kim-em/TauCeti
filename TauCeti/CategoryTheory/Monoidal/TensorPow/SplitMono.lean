@@ -9,11 +9,13 @@ public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 import TauCeti.CategoryTheory.Monoidal.Mono
 public import TauCeti.CategoryTheory.Monoidal.ZeroMorphisms
 
+set_option doc.verso true
+
 /-!
 # Splittings after tensoring with a fixed object
 
-If a map from the tensor unit splits after tensoring on the right with `X`, so does each
-tensor power of the map after tensoring just once with `X`. Consequently a tensor-nilpotent
+If a map from the tensor unit splits after tensoring on the right with $`X`, so does each
+tensor power of the map after tensoring just once with $`X`. Consequently a tensor-nilpotent
 map can admit such a splitting only on a zero object, provided tensoring preserves zero maps.
 This applies to the unit of a weak ring acting on the ring itself.
 -/
@@ -28,8 +30,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {R X : C}
 
-/-- If `f ▷ X` splits, then adjoining any number of copies of `f` to the left of `X`
-still gives a split monomorphism. -/
+/-- If {lean}`f ▷ X` splits, then adjoining any number of copies of {lean}`f` to the left of
+{lean}`X` still gives a split monomorphism. -/
 theorem isSplitMono_tensorPowMap_whiskerRight {f : 𝟙_ C ⟶ R} (h : IsSplitMono (f ▷ X))
     (n : ℕ) : IsSplitMono (tensorPowMap f n ▷ X) := by
   induction n with

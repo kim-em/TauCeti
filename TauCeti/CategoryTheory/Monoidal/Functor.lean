@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Functor.TwoSquare
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
 import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal functors: tensor comparisons, transport, and conjugates
@@ -18,69 +21,73 @@ import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
 The tensorator of a lax monoidal functor is natural in its right argument, giving a
 square between left tensoring and the functor.
 
-For an oplax monoidal functor with invertible unit comparison, its tensor comparisons at the
-unit are invertible. Invertibility in either argument propagates across any colimit preserved
-by the two functors in the corresponding tensor comparison. This reduces tensor compatibility
-for objects built from coproducts and cokernels to the unit case. The unit comparison of an
-oplax monoidal functor carries the image of a left unitor `λ_ X` to the left unitor of the target
-(`CategoryTheory.Functor.OplaxMonoidal.δ_comp_η_tensorHom_comp_leftUnitor_hom`).
+For an oplax monoidal functor with invertible unit comparison, its tensor comparisons at the unit
+are invertible. Invertibility in either argument propagates across any colimit preserved by the two
+functors in the corresponding tensor comparison. This reduces tensor compatibility for objects built
+from coproducts and cokernels to the unit case. The unit comparison of an oplax monoidal functor
+carries the image of a left unitor $`\lambda_X` to the left unitor of the target
+({forward}`CategoryTheory.Functor.OplaxMonoidal.δ_comp_η_tensorHom_comp_leftUnitor_hom`).
 
 A lax monoidal structure transports along a natural isomorphism of functors
-(`CategoryTheory.Functor.LaxMonoidal.transport`), in the same way as Mathlib's
-`CategoryTheory.Functor.Monoidal.transport` transports a monoidal structure. This is how a
+({forward}`CategoryTheory.Functor.LaxMonoidal.transport`), in the same way as Mathlib's
+{name}`CategoryTheory.Functor.Monoidal.transport` transports a monoidal structure. This is how a
 functor isomorphic to a composite of lax monoidal functors inherits a lax monoidal structure.
 
-An oplax monoidal structure passes to a retract `G` of an oplax monoidal functor `F` whose
+An oplax monoidal structure passes to a retract $`G` of an oplax monoidal functor $`F` whose
 idempotent does not change the counit and the comultiplication followed by the retraction
-(`CategoryTheory.Functor.OplaxMonoidal.ofRetract`).  This is how normalized chains, a natural
-direct summand of all chains, inherit the Alexander–Whitney comultiplication.
+({forward}`CategoryTheory.Functor.OplaxMonoidal.ofRetract`). This is how normalized chains, a
+natural direct summand of all chains, inherit the Alexander–Whitney comultiplication.
 
-For two monoidal adjunctions `F₁ ⊣ G₁` and `F₂ ⊣ G₂`, where the right adjoints are lax monoidal
-and the left adjoints carry the induced oplax monoidal structures, a natural transformation
-`σ : F₂ ⟶ F₁` whose conjugate `G₁ ⟶ G₂` is a monoidal natural transformation is compatible with
-the oplax structures (`CategoryTheory.Adjunction.app_tensorUnit_comp_η_of_conjugateEquiv` and
-`CategoryTheory.Adjunction.app_tensor_comp_δ_of_conjugateEquiv`). This is how the comparison
-isomorphisms between left adjoints, such as the composition isomorphism of pullback functors, are
-shown to respect their oplax monoidal structures from the corresponding facts about the right
-adjoints.
+For two monoidal adjunctions $`F_1 \dashv G_1` and $`F_2 \dashv G_2`, where the right adjoints are
+lax monoidal and the left adjoints carry the induced oplax monoidal structures, a natural
+transformation $`\sigma : F_2 \longrightarrow F_1` whose conjugate $`G_1 \longrightarrow G_2` is a
+monoidal natural transformation is compatible with the oplax structures
+({forward}`CategoryTheory.Adjunction.app_tensorUnit_comp_η_of_conjugateEquiv` and
+{forward}`CategoryTheory.Adjunction.app_tensor_comp_δ_of_conjugateEquiv`). This is how the
+comparison isomorphisms between left adjoints, such as the composition isomorphism of pullback
+functors, are shown to respect their oplax monoidal structures from the corresponding facts about
+the right adjoints.
 
 When the relevant counit and tensorator components are invertible,
-`CategoryTheory.Adjunction.tensorIsoOfIsIsoCounit` identifies the target tensor product
+{forward}`CategoryTheory.Adjunction.tensorIsoOfIsIsoCounit` identifies the target tensor product
 with the left adjoint applied to the tensor product of the right-adjoint images.
 Its inverse is natural in both objects
-(`CategoryTheory.Adjunction.tensorIsoOfIsIsoCounit_inv_naturality`).
+({forward}`CategoryTheory.Adjunction.tensorIsoOfIsIsoCounit_inv_naturality`).
 
-Along a monoidal adjunction `F ⊣ G`, transposition carries the oplax unit and tensor comparisons
-of `F` to the lax ones of `G` (`CategoryTheory.Adjunction.homEquiv_η_comp` and
-`CategoryTheory.Adjunction.homEquiv_δ_comp_tensorHom_comp`). These are the equations by which
-transposition preserves morphisms of monoid objects.
+Along a monoidal adjunction $`F \dashv G`, transposition carries the oplax unit and tensor
+comparisons of $`F` to the lax ones of $`G` ({forward}`CategoryTheory.Adjunction.homEquiv_η_comp`
+and {forward}`CategoryTheory.Adjunction.homEquiv_δ_comp_tensorHom_comp`). These are the equations by
+which transposition preserves morphisms of monoid objects.
 
-**Doctrinal adjunction** for tensorators: if `F ⊣ G` is an adjunction between lax monoidal
-functors whose unit and counit are compatible with the tensorators, then the tensorator of the
-left adjoint `F` is invertible (`CategoryTheory.Adjunction.isIso_μ_of_unit_of_counit`), and its
-inverse is the mate of the tensorator of `G` (`CategoryTheory.Adjunction.inv_μ_eq_homEquiv_symm`),
-the tensor comparison of `CategoryTheory.Adjunction.leftAdjointOplaxMonoidal`. This is how a
-left adjoint that is lax monoidal for an independent reason, such as restriction of sheaves to an
-open subset, is shown to have invertible oplax tensor comparisons.
+*Doctrinal adjunction* for tensorators: if $`F \dashv G` is an adjunction between lax monoidal
+functors whose unit and counit are compatible with the tensorators, then the tensorator of the left
+adjoint $`F` is invertible ({forward}`CategoryTheory.Adjunction.isIso_μ_of_unit_of_counit`), and its
+inverse is the mate of the tensorator of $`G`
+({forward}`CategoryTheory.Adjunction.inv_μ_eq_homEquiv_symm`), the tensor comparison of
+{name}`CategoryTheory.Adjunction.leftAdjointOplaxMonoidal`. This is how a left adjoint that is lax
+monoidal for an independent reason, such as restriction of sheaves to an open subset, is shown to
+have invertible oplax tensor comparisons.
 
-For a fully faithful monoidal functor `F`, morphisms `X ⊗ Y ⟶ Z` correspond to morphisms
-`F.obj X ⊗ F.obj Y ⟶ F.obj Z` (`CategoryTheory.Functor.FullyFaithful.tensorHomEquiv`), by
-`e ↦ μ F X Y ≫ F.map e`. This is how a monoidal equivalence transports pairings `X ⊗ Y ⟶ Z`.
+For a fully faithful monoidal functor $`F`, morphisms $`X \otimes Y \longrightarrow Z` correspond to
+morphisms $`F(X) \otimes F(Y) \longrightarrow F(Z)`
+({forward}`CategoryTheory.Functor.FullyFaithful.tensorHomEquiv`), by
+$`e \mapsto \mu_F(X, Y) \gg F(e)`. This is how a monoidal equivalence transports pairings
+$`X \otimes Y \longrightarrow Z`.
 
 An adjunction from a strong monoidal functor to a lax monoidal functor is monoidal as soon as its
 unit is a monoidal natural transformation
-(`CategoryTheory.Adjunction.isMonoidal_of_isMonoidal_unit`). So an equivalence is a monoidal
-equivalence once its unit is monoidal, and its counit is then monoidal too; this is how an
+({forward}`CategoryTheory.Adjunction.isMonoidal_of_isMonoidal_unit`). So an equivalence is a
+monoidal equivalence once its unit is monoidal, and its counit is then monoidal too; this is how an
 equivalence built from given monoidal functors and a monoidal unit is shown to be monoidal.
 
 Precomposition by a monoidal equivalence also identifies the categories of lax monoidal
 functors and therefore their tensor-automorphism groups. The construction
-`CategoryTheory.Equivalence.precomposeLaxMonoidalEquivalence` refines Mathlib’s
-`CategoryTheory.Equivalence.congrLeft` to monoidal natural transformations.
+{forward}`CategoryTheory.Equivalence.precomposeLaxMonoidalEquivalence` refines Mathlib’s
+{name}`CategoryTheory.Equivalence.congrLeft` to monoidal natural transformations.
 
 ## References
 
-* G. M. Kelly, *Doctrinal adjunction*, Lecture Notes in Mathematics 420 (1974).
+* G. M. Kelly, _Doctrinal adjunction_, Lecture Notes in Mathematics 420 (1974).
 -/
 
 public section
@@ -92,7 +99,7 @@ universe v₁ v₂ u₁ u₂
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 
-/-- The natural tensorator square for left tensoring by `A` under a lax monoidal functor. -/
+/-- The natural tensorator square for left tensoring by {lean}`A` under a lax monoidal functor. -/
 def laxCommTensorLeft (F : C ⥤ D) [F.LaxMonoidal] (A : C) :
     TwoSquare F (MonoidalCategory.tensorLeft A)
       (MonoidalCategory.tensorLeft (F.obj A)) F :=
@@ -106,7 +113,7 @@ theorem laxCommTensorLeft_app (F : C ⥤ D) [F.LaxMonoidal] (A B : C) :
   unfold laxCommTensorLeft
   rfl
 
-/-- The natural oplax tensor comparison for right tensoring by `B`. -/
+/-- The natural oplax tensor comparison for right tensoring by {lean}`B`. -/
 def oplaxCommTensorRight (F : C ⥤ D) [F.OplaxMonoidal] (B : C) :
     MonoidalCategory.tensorRight B ⋙ F ⟶ F ⋙ MonoidalCategory.tensorRight (F.obj B) where
   app A := Functor.OplaxMonoidal.δ F A B
@@ -118,7 +125,7 @@ theorem oplaxCommTensorRight_app (F : C ⥤ D) [F.OplaxMonoidal] (A B : C) :
     (F.oplaxCommTensorRight B).app A = Functor.OplaxMonoidal.δ F A B :=
   (rfl)
 
-/-- The natural oplax tensor comparison for left tensoring by `A`. -/
+/-- The natural oplax tensor comparison for left tensoring by {lean}`A`. -/
 def oplaxCommTensorLeft (F : C ⥤ D) [F.OplaxMonoidal] (A : C) :
     MonoidalCategory.tensorLeft A ⋙ F ⟶ F ⋙ MonoidalCategory.tensorLeft (F.obj A) where
   app B := Functor.OplaxMonoidal.δ F A B
@@ -171,8 +178,9 @@ theorem isIso_δ_of_isColimit_right {J : Type*} [Category* J] (K : J ⥤ C)
   TauCeti.isIso_app_coconePt_of_forall_isIso_app (F.oplaxCommTensorLeft A) hc h
 
 /-- The unit comparison of an oplax monoidal functor carries the image of the left unitor
-`λ_ X` to the left unitor of the target: for any `g : F.obj X ⟶ Y`, the composite
-`F.obj (𝟙_ C ⊗ X) ⟶ 𝟙_ D ⊗ Y ⟶ Y` through `η F ⊗ₘ g` is `F.map (λ_ X).hom ≫ g`. -/
+{lean}`λ_ X` to the left unitor of the target: for any {lean}`g : F.obj X ⟶ Y`, the composite
+$`F(\mathbb{1}_C \otimes X) \longrightarrow \mathbb{1}_D \otimes Y \longrightarrow Y` through
+{lean}`η F ⊗ₘ g` is {lean}`F.map (λ_ X).hom ≫ g`. -/
 @[reassoc]
 theorem δ_comp_η_tensorHom_comp_leftUnitor_hom {X : C} {Y : D} (g : F.obj X ⟶ Y) :
     δ F (𝟙_ C) X ≫ (η F ⊗ₘ g) ≫ (λ_ Y).hom = F.map (λ_ X).hom ≫ g := by
@@ -202,7 +210,7 @@ end Composition
 open MonoidalCategory
 
 /-- Transport a lax monoidal structure along a natural isomorphism of functors. This is the lax
-analogue of Mathlib's `CategoryTheory.Functor.Monoidal.transport`. -/
+analogue of Mathlib's {name}`CategoryTheory.Functor.Monoidal.transport`. -/
 @[instance_reducible]
 def transport {F G : C ⥤ D} [F.LaxMonoidal] (i : F ≅ G) : G.LaxMonoidal :=
   ofTensorHom (ε F ≫ i.hom.app (𝟙_ C))
@@ -268,11 +276,13 @@ private lemma retract_δ_natural (i : G ⟶ F) (r : F ⟶ G) {X Y X' Y' : C} (f 
   simp only [Category.assoc, i.naturality_assoc, ← δ_natural_assoc, tensorHom_comp_tensorHom,
     NatTrans.naturality]
 
-/-- An oplax monoidal structure on a retract `G` of an oplax monoidal functor `F`, given by
-`e : Retract G F`, provided the idempotent `e.r ≫ e.i` of `F` does not change the counit `η F`
-and the comultiplication `δ F` followed by `e.r ⊗ e.r`.  The counit of `G` is `e.i ≫ η F`
-(`CategoryTheory.Functor.OplaxMonoidal.ofRetract_η`) and its comultiplication is
-`e.i ≫ δ F ≫ (e.r ⊗ e.r)` (`CategoryTheory.Functor.OplaxMonoidal.ofRetract_δ`). -/
+/-- An oplax monoidal structure on a retract {lean}`G` of an oplax monoidal functor {lean}`F`, given
+by {lean}`e : Retract G F`, provided the idempotent {lean}`e.r ≫ e.i` of {lean}`F` does not change
+the counit {lean}`η F` and the comultiplication {lean}`δ F` followed by {lean}`e.r` tensored with
+itself. The counit of {lean}`G` is {lean}`e.i.app (𝟙_ C) ≫ η F`
+({forward}`CategoryTheory.Functor.OplaxMonoidal.ofRetract_η`) and its comultiplication is
+{lean}`e.i` followed by {lean}`δ F` and then {lean}`e.r` tensored with itself
+({forward}`CategoryTheory.Functor.OplaxMonoidal.ofRetract_δ`). -/
 @[instance_reducible]
 def ofRetract (e : Retract G F)
     (hδ : ∀ X Y : C, e.r.app (X ⊗ Y) ≫ e.i.app (X ⊗ Y) ≫ δ F X Y ≫ (e.r.app X ⊗ₘ e.r.app Y) =
@@ -336,8 +346,9 @@ open MonoidalCategory
 
 variable {F : C ⥤ D} [F.Monoidal]
 
-/-- For a fully faithful monoidal functor `F`, morphisms `X ⊗ Y ⟶ Z` correspond to morphisms
-`F.obj X ⊗ F.obj Y ⟶ F.obj Z`, by `e ↦ μ F X Y ≫ F.map e`. -/
+/-- For a fully faithful monoidal functor {lean}`F`, morphisms $`X \otimes Y \longrightarrow Z`
+correspond to morphisms {lean}`F.obj X ⊗ F.obj Y ⟶ F.obj Z`, by $`e \mapsto \mu_F(X, Y) \gg F(e)`.
+-/
 noncomputable def FullyFaithful.tensorHomEquiv (hF : F.FullyFaithful) {X Y Z : C} :
     (X ⊗ Y ⟶ Z) ≃ (F.obj X ⊗ F.obj Y ⟶ F.obj Z) where
   toFun e := LaxMonoidal.μ F X Y ≫ F.map e
@@ -345,14 +356,15 @@ noncomputable def FullyFaithful.tensorHomEquiv (hF : F.FullyFaithful) {X Y Z : C
   left_inv e := by simp
   right_inv e := by simp
 
-/-- `Functor.FullyFaithful.tensorHomEquiv` takes `e` to `μ F X Y ≫ F.map e`. -/
+/-- {name}`Functor.FullyFaithful.tensorHomEquiv` takes {lean}`e` to
+{lean}`LaxMonoidal.μ F X Y ≫ F.map e`. -/
 @[simp]
 theorem FullyFaithful.tensorHomEquiv_apply (hF : F.FullyFaithful) {X Y Z : C}
     (e : X ⊗ Y ⟶ Z) : hF.tensorHomEquiv e = LaxMonoidal.μ F X Y ≫ F.map e :=
   (rfl)
 
-/-- The inverse of `Functor.FullyFaithful.tensorHomEquiv` takes a morphism `e` to the preimage
-of `δ F X Y ≫ e`. -/
+/-- The inverse of {name}`Functor.FullyFaithful.tensorHomEquiv` takes a morphism {lean}`e` to the
+preimage of $`\delta F X Y \gg e`. -/
 @[simp]
 theorem FullyFaithful.tensorHomEquiv_symm_apply (hF : F.FullyFaithful) {X Y Z : C}
     (e : F.obj X ⊗ F.obj Y ⟶ F.obj Z) :
@@ -378,10 +390,12 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.LaxMonoidal]
   (X Y : D) [IsIso (adj.counit.app X)] [IsIso (adj.counit.app Y)]
   [IsIso (μ F (G.obj X) (G.obj Y))]
 
-/-- The tensor of two objects with invertible counits is the left adjoint applied
-to the tensor of their right-adjoint images, provided its tensorator is invertible there.
-This abstracts the construction of `TauCeti.Almost.Module.tensorIsoElements` in
-`TauCeti.RingTheory.Almost.Monoidal` (Scholze, *Perfectoid spaces*, Proposition 4.5). -/
+/-- The tensor of two objects with invertible counits is the left adjoint applied to the tensor of
+their right-adjoint images, provided its tensorator is invertible there. This abstracts the
+construction of
+{name (scope := "TauCeti.RingTheory.Almost.Monoidal")}`TauCeti.Almost.Module.tensorIsoElements` in
+{module -checked}`TauCeti.RingTheory.Almost.Monoidal` (Scholze, _Perfectoid spaces_, Proposition
+4.5). -/
 noncomputable def tensorIsoOfIsIsoCounit : X ⊗ Y ≅ F.obj (G.obj X ⊗ G.obj Y) :=
   (asIso (adj.counit.app X) ⊗ᵢ asIso (adj.counit.app Y)).symm ≪≫
     asIso (μ F (G.obj X) (G.obj Y))
@@ -451,15 +465,15 @@ section Transpose
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G) [F.OplaxMonoidal] [G.LaxMonoidal]
   [adj.IsMonoidal]
 
-/-- Along a monoidal adjunction, the transpose of a morphism out of `F (𝟙_ C)` that factors
-through the oplax unit `η F` factors through the lax unit `ε G`. -/
+/-- Along a monoidal adjunction, the transpose of a morphism out of $`F (𝟙_C)` that factors
+through the oplax unit {lean}`η F` factors through the lax unit {lean}`ε G`. -/
 theorem homEquiv_η_comp {N : D} (u : 𝟙_ D ⟶ N) :
     adj.homEquiv _ _ (η F ≫ u) = ε G ≫ G.map u := by
   simp [homEquiv_unit, unit_app_unit_comp_map_η_assoc]
 
-/-- Along a monoidal adjunction, the transpose of a morphism out of `F (M₁ ⊗ M₂)` that factors
-through the oplax tensor comparison `δ F` and a tensor product of morphisms is the tensor product
-of the transposes followed by the lax tensor comparison `μ G`. -/
+/-- Along a monoidal adjunction, the transpose of a morphism out of $`F (M_1 \otimes M_2)` that
+factors through the oplax tensor comparison {lean}`δ F` and a tensor product of morphisms is the
+tensor product of the transposes followed by the lax tensor comparison {lean}`μ G`. -/
 theorem homEquiv_δ_comp_tensorHom_comp {M₁ M₂ : C} {N₁ N₂ N : D} (φ₁ : F.obj M₁ ⟶ N₁)
     (φ₂ : F.obj M₂ ⟶ N₂) (n : N₁ ⊗ N₂ ⟶ N) :
     adj.homEquiv _ _ (δ F M₁ M₂ ≫ (φ₁ ⊗ₘ φ₂) ≫ n) =
@@ -494,9 +508,9 @@ theorem homEquiv_symm_tensorHom_unit_comp_μ_comp_μ
   rw [homEquiv_naturality_right, Equiv.apply_symm_apply, Category.assoc, ← hunit]
   simp [homEquiv_unit]
 
-/-- **Doctrinal adjunction** for tensorators: if the unit and the counit of an adjunction
+/-- *Doctrinal adjunction* for tensorators: if the unit and the counit of an adjunction
 between lax monoidal functors are compatible with the tensorators, then the tensorator of the
-left adjoint is invertible. Its inverse is computed by `inv_μ_eq_homEquiv_symm`. -/
+left adjoint is invertible. Its inverse is computed by {forward}`inv_μ_eq_homEquiv_symm`. -/
 theorem isIso_μ_of_unit_of_counit
     (hunit : ∀ X Y : C, adj.unit.app (X ⊗ Y) =
       (adj.unit.app X ⊗ₘ adj.unit.app Y) ≫ μ G _ _ ≫ G.map (μ F X Y))
@@ -509,7 +523,7 @@ theorem isIso_μ_of_unit_of_counit
 /-- If the counit of an adjunction between lax monoidal functors is compatible with the
 tensorators, then an inverse of the tensorator of the left adjoint is the mate of the tensorator
 of the right adjoint, that is, the tensor comparison of the oplax monoidal structure
-`CategoryTheory.Adjunction.leftAdjointOplaxMonoidal`. -/
+{name}`CategoryTheory.Adjunction.leftAdjointOplaxMonoidal`. -/
 theorem inv_μ_eq_homEquiv_symm
     (hcounit : ∀ X Y : D, μ F (G.obj X) (G.obj Y) ≫ F.map (μ G X Y) ≫ adj.counit.app (X ⊗ Y) =
       (adj.counit.app X ⊗ₘ adj.counit.app Y)) (X Y : C) [IsIso (μ F X Y)] :
@@ -599,7 +613,7 @@ theorem Functor.precomposeLaxMonoidal_map_hom_app (F : C ⥤ D) [F.LaxMonoidal]
   (HEq.rfl)
 
 /-- A monoidal equivalence identifies a lax monoidal functor with its round-trip
-precomposition. This is the monoidal version of the inverse of `Equivalence.invFunIdAssoc`. -/
+precomposition. This is the monoidal version of the inverse of {name}`Equivalence.invFunIdAssoc`. -/
 noncomputable def Equivalence.laxMonoidalRoundTripIso (e : C ≌ D)
     [e.functor.Monoidal] [e.inverse.Monoidal] [e.IsMonoidal]
     (F : LaxMonoidalFunctor D E) :

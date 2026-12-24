@@ -8,20 +8,24 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Special
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Complete hereditary cotorsion pairs
 
-The two classes are mutual orthogonals for all positive Ext degrees. Completeness supplies
-short exact sequences starting and ending at every object. We record the approximation
-properties of the maps in these sequences. They follow from degree-one orthogonality by
-`ShortComplex.ShortExact.isRightApproximation` and `ShortComplex.ShortExact.isLeftApproximation`.
+The two classes are mutual orthogonals for all positive Ext degrees. Completeness supplies short
+exact sequences starting and ending at every object. We record the approximation properties of the
+maps in these sequences. They follow from degree-one orthogonality by
+{name (full := CategoryTheory.ShortComplex.ShortExact.isRightApproximation)}`ShortComplex.ShortExact.isRightApproximation`
+and
+{name (full := CategoryTheory.ShortComplex.ShortExact.isLeftApproximation)}`ShortComplex.ShortExact.isLeftApproximation`.
 
 The two classes are resolving and coresolving, respectively, even without enough projectives
 or injectives. In particular the orthogonality identities also hold in degree one alone.
 
 ## References
 
-* H. Krause, *Homological Theory of Representations* (2021), §7.1, definition preceding
+* H. Krause, _Homological Theory of Representations_ (2021), §7.1, definition preceding
   Remark 7.1.9 and Lemma 7.1.12.
 -/
 

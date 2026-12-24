@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Colimits of external products
 

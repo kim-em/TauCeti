@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Preadditive.Comma
 
+set_option doc.verso true
+
 /-!
 # Zero objects and biproducts in comma categories
 

@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
 public import TauCeti.CategoryTheory.Monoidal.Mod.Closed
 import Mathlib.CategoryTheory.Adjunction.Unique
 
+set_option doc.verso true
+
 /-!
 # Free modules and closed tensor products
 
@@ -16,7 +18,7 @@ Balanced tensoring with a free module agrees with tensoring the underlying gener
 object with the other module. The comparison is natural in the generating object and is
 characterized by its value on the free generators. Internal linear maps out of a free
 module similarly agree with maps out of its generators. These comparisons use the
-existing free-module adjunction `TauCeti.freeModAdjunction`, the internal-hom adjunctions,
+existing free-module adjunction {name}`TauCeti.freeModAdjunction`, the internal-hom adjunctions,
 and Mathlib's uniqueness isomorphisms for adjoints.
 -/
 
@@ -69,7 +71,7 @@ noncomputable def ihomFreeIso (V : C) :
     (((CategoryTheory.ihom.adjunction V).comp (freeModAdjunction A)).ofNatIsoLeft
       (tensorLeftFreeIso (A := A) V).symm)
 
-/-- The free internal-hom comparison restricts an `A`-linear map to its generators. -/
+/-- The free internal-hom comparison restricts an {lean}`A`-linear map to its generators. -/
 lemma ihomFreeIso_hom_app (V : C) (N : Mod C A) :
     (ihomFreeIso (A := A) V).hom.app N =
       ihomι ((freeMod A).obj V) N ≫ (MonoidalClosed.pre (freeModι A V)).app N.X := by
@@ -152,7 +154,7 @@ private lemma tensorFreeIso_hom_homEquiv (M : Mod C A) (V : C) :
   rw [freeModHomEquiv_apply] at h
   exact h
 
-/-- On generators, the free balanced tensor comparison is the identity on `M.X ⊗ V`. -/
+/-- On generators, the free balanced tensor comparison is the identity on {lean}`M.X ⊗ V`. -/
 @[simp↓, reassoc (attr := simp↓)]
 lemma freeModι_tensorπ_tensorFreeIso_hom (M : Mod C A) (V : C) :
     M.X ◁ freeModι A V ≫ tensorπ M ((freeMod A).obj V) ≫

@@ -7,20 +7,24 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Exact
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Objects presented by a property of objects
 
-For a property `P` of objects of a preadditive category, `P.presented` is the property of being a
-cokernel of a morphism between objects of `P`. In an abelian category in which every object is a
-quotient of an object of `P`, every object is `P`-presented.
+For a property $`P` of objects of a preadditive category,
+{forward}`CategoryTheory.ObjectProperty.presented` of $`P` is the property of being a cokernel of a
+morphism between objects of $`P`. In an abelian category in which every object is a quotient of an
+object of $`P`, every object is $`P`-presented.
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.presented`: the objects that are cokernels of morphisms between
-  objects of `P`.
-* `CategoryTheory.ObjectProperty.presented_eq_top`: every object is `P`-presented when every object
-  is a quotient of an object of `P`.
+* {forward}`CategoryTheory.ObjectProperty.presented`: the objects that are cokernels of morphisms
+  between objects of $`P`.
+* {forward}`CategoryTheory.ObjectProperty.presented_eq_top`: every object is $`P`-presented when
+  every object is a quotient of an object of $`P`.
 -/
 
 public section
@@ -33,12 +37,12 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The objects of `C` that are cokernels of morphisms between objects of `P`. -/
+/-- The objects of {lean}`C` that are cokernels of morphisms between objects of {lean}`P`. -/
 abbrev presented [Preadditive C] (P : ObjectProperty C) : ObjectProperty C :=
   (MorphismProperty.ofObjectProperty P P).cokernels
 
-/-- If every object of `C` is a quotient of an object of `P`, then every object of `C` is a
-cokernel of a morphism between objects of `P`. -/
+/-- If every object of {lean}`C` is a quotient of an object of {lean}`P`, then every object of
+{lean}`C` is a cokernel of a morphism between objects of {lean}`P`. -/
 theorem presented_eq_top [Abelian C] {P : ObjectProperty C}
     (hgen : ∀ X : C, ∃ (Q : C) (π : Q ⟶ X), P Q ∧ Epi π) :
     P.presented = ⊤ := by

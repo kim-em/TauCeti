@@ -9,15 +9,18 @@ public import Mathlib.CategoryTheory.Monoidal.Preadditive
 import TauCeti.CategoryTheory.Monoidal.Category
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact pairings of finite biproducts
 
 In a monoidal preadditive category, the tensor product distributes over finite biproducts. As a
-consequence, dualizable objects are closed under finite biproducts: if `Y i` is a right dual of
-`X i` for every `i` in a finite index type, then `⨁ Y` is a right dual of `⨁ X`. The
-coevaluation is the sum of the coevaluations of the summands and the evaluation is the sum of the
-evaluations of the summands:
+consequence, dualizable objects are closed under finite biproducts: if $`Y(i)` is a right dual of
+$`X(i)` for every $`i` in a finite index type, then $`\bigoplus Y` is a right dual of
+$`\bigoplus X`. The coevaluation is the sum of the coevaluations of the summands and the evaluation
+is the sum of the evaluations of the summands:
 
 ```
 η = ∑ i, η_ (X i) (Y i) ≫ (biproduct.ι X i ⊗ₘ biproduct.ι Y i)
@@ -28,19 +31,22 @@ In a category of modules or of sheaves of modules this shows that finite free ob
 finite biproducts of copies of the unit, are dualizable.
 
 In the other direction, the right dual of a binary biproduct is the biproduct of the right duals,
-`(X ⊞ Y)ᘁ ≅ Xᘁ ⊞ Yᘁ`: the projections of `(X ⊞ Y)ᘁ` are the mates of the inclusions of `X ⊞ Y`,
-and its inclusions are the mates of the projections.
+$`(X \boxplus Y)^{\vee} \cong X^{\vee} \boxplus Y^{\vee}`: the projections of
+$`(X \boxplus Y)^{\vee}` are the mates of the inclusions of $`X \boxplus Y`, and its inclusions are
+the mates of the projections.
 
 ## Main declarations
 
-* `TauCeti.ExactPairing.biproduct`: the exact pairing between `⨁ X` and `⨁ Y` induced by exact
-  pairings between `X i` and `Y i`;
-* `TauCeti.ExactPairing.biproduct_ι_tensorHom_biproduct_ι_evaluation` and
-  `TauCeti.ExactPairing.coevaluation_biproduct_π_tensorHom_biproduct_π`, with their `_of_ne`
-  variants: the evaluation and coevaluation are, componentwise, those of the summands on the
-  diagonal and zero off it;
-* `TauCeti.rightDualBiprodIso`: the right dual of a binary biproduct is the biproduct of the right
-  duals.
+* {forward}`TauCeti.ExactPairing.biproduct`: the exact pairing between $`\bigoplus X` and
+  $`\bigoplus Y` induced by exact pairings between $`X(i)` and $`Y(i)`;
+* {forward}`TauCeti.ExactPairing.biproduct_ι_tensorHom_biproduct_ι_evaluation` and
+  {forward}`TauCeti.ExactPairing.coevaluation_biproduct_π_tensorHom_biproduct_π`, with their
+  variants {forward}`TauCeti.ExactPairing.biproduct_ι_tensorHom_biproduct_ι_evaluation_of_ne` and
+  {forward}`TauCeti.ExactPairing.coevaluation_biproduct_π_tensorHom_biproduct_π_of_ne`: the
+  evaluation and coevaluation are, componentwise, those of the summands on the diagonal and zero
+  off it;
+* {forward}`TauCeti.rightDualBiprodIso`: the right dual of a binary biproduct is the biproduct of
+  the right duals.
 -/
 
 public section
@@ -58,8 +64,9 @@ section BinaryBiproduct
 variable [Preadditive C] [MonoidalPreadditive C] (X Y : C) [HasBinaryBiproduct X Y]
   [HasRightDual X] [HasRightDual Y] [HasRightDual (X ⊞ Y)] [HasBinaryBiproduct Xᘁ Yᘁ]
 
-/-- The right dual of `X ⊞ Y` as a binary bicone over `Xᘁ` and `Yᘁ`: its projections are the
-mates of the inclusions of `X ⊞ Y`, and its inclusions are the mates of the projections. -/
+/-- The right dual of {lean}`X ⊞ Y` as a binary bicone over {lean}`Xᘁ` and {lean}`Yᘁ`: its
+projections are the mates of the inclusions of {lean}`X ⊞ Y`, and its inclusions are the mates of
+the projections. -/
 private noncomputable def rightDualBinaryBicone : BinaryBicone Xᘁ Yᘁ where
   pt := (X ⊞ Y)ᘁ
   fst := (biprod.inl : X ⟶ X ⊞ Y)ᘁ
@@ -72,7 +79,7 @@ private noncomputable def rightDualBinaryBicone : BinaryBicone Xᘁ Yᘁ where
   inr_snd := by rw [← comp_rightAdjointMate, biprod.inr_snd, rightAdjointMate_id]
 
 /-- The right dual of a binary biproduct is the biproduct of the right duals. The components of
-the isomorphism are the mates of the inclusions of `X ⊞ Y`, and the components of its inverse
+the isomorphism are the mates of the inclusions of {lean}`X ⊞ Y`, and the components of its inverse
 are the mates of the projections. -/
 noncomputable def rightDualBiprodIso : (X ⊞ Y)ᘁ ≅ Xᘁ ⊞ Yᘁ :=
   biprod.uniqueUpToIso _ _ <| isBinaryBilimitOfTotal (rightDualBinaryBicone X Y) <| by
@@ -82,26 +89,26 @@ noncomputable def rightDualBiprodIso : (X ⊞ Y)ᘁ ≅ Xᘁ ⊞ Yᘁ :=
       rightAdjointMate_id] at h
     exact h
 
-/-- The first component of `rightDualBiprodIso` is the mate of the first inclusion. -/
+/-- The first component of {name}`rightDualBiprodIso` is the mate of the first inclusion. -/
 @[reassoc (attr := simp)]
 theorem rightDualBiprodIso_hom_fst :
     (rightDualBiprodIso X Y).hom ≫ biprod.fst = (biprod.inl : X ⟶ X ⊞ Y)ᘁ := by
   simp [rightDualBiprodIso, rightDualBinaryBicone]
 
-/-- The second component of `rightDualBiprodIso` is the mate of the second inclusion. -/
+/-- The second component of {name}`rightDualBiprodIso` is the mate of the second inclusion. -/
 @[reassoc (attr := simp)]
 theorem rightDualBiprodIso_hom_snd :
     (rightDualBiprodIso X Y).hom ≫ biprod.snd = (biprod.inr : Y ⟶ X ⊞ Y)ᘁ := by
   simp [rightDualBiprodIso, rightDualBinaryBicone]
 
-/-- The first component of the inverse of `rightDualBiprodIso` is the mate of the first
+/-- The first component of the inverse of {name}`rightDualBiprodIso` is the mate of the first
 projection. -/
 @[reassoc (attr := simp)]
 theorem inl_rightDualBiprodIso_inv :
     biprod.inl ≫ (rightDualBiprodIso X Y).inv = (biprod.fst : X ⊞ Y ⟶ X)ᘁ := by
   simp [rightDualBiprodIso, rightDualBinaryBicone]
 
-/-- The second component of the inverse of `rightDualBiprodIso` is the mate of the second
+/-- The second component of the inverse of {name}`rightDualBiprodIso` is the mate of the second
 projection. -/
 @[reassoc (attr := simp)]
 theorem inr_rightDualBiprodIso_inv :
@@ -117,9 +124,9 @@ section Pairing
 variable [Finite ι] (X Y : ι → C) [HasBiproduct X] [HasBiproduct Y]
   [∀ i, ExactPairing (X i) (Y i)]
 
-/-- Exact pairings are closed under finite biproducts: if `Y i` is a right dual of `X i` for each
-`i`, then `⨁ Y` is a right dual of `⨁ X`, with coevaluation and evaluation the sums of those of
-the summands. -/
+/-- Exact pairings are closed under finite biproducts: if $`Y(i)` is a right dual of $`X(i)` for
+each $`i`, then $`\bigoplus Y` is a right dual of $`\bigoplus X`, with coevaluation and evaluation
+the sums of those of the summands. -/
 noncomputable instance ExactPairing.biproduct : ExactPairing (⨁ X) (⨁ Y) :=
   let _ : Fintype ι := Fintype.ofFinite ι
   { coevaluation' := ∑ i, η_ (X i) (Y i) ≫ (biproduct.ι X i ⊗ₘ biproduct.ι Y i)
@@ -188,8 +195,8 @@ namespace ExactPairing
 variable [Finite ι] {X Y : ι → C} [HasBiproduct X] [HasBiproduct Y]
   [∀ i, ExactPairing (X i) (Y i)]
 
-/-- On the summand `Y i ⊗ X i`, the evaluation of the biproduct pairing is the evaluation of the
-`i`-th summand. -/
+/-- On the summand {lean}`Y i ⊗ X i`, the evaluation of the biproduct pairing is the evaluation of
+the {lean}`i`-th summand. -/
 @[reassoc (attr := simp)]
 theorem biproduct_ι_tensorHom_biproduct_ι_evaluation (i : ι) :
     (biproduct.ι Y i ⊗ₘ biproduct.ι X i) ≫ ε_ (⨁ X) (⨁ Y) = ε_ (X i) (Y i) := by
@@ -201,7 +208,8 @@ theorem biproduct_ι_tensorHom_biproduct_ι_evaluation (i : ι) :
     ← Category.assoc, tensorHom_comp_tensorHom, biproduct.ι_π_self, biproduct.ι_π_self,
     tensorHom_id, id_whiskerRight, Category.id_comp]
 
-/-- On the summand `Y i ⊗ X j` with `i ≠ j`, the evaluation of the biproduct pairing vanishes. -/
+/-- On the summand {lean}`Y i ⊗ X j` with $`i \ne j`, the evaluation of the biproduct pairing
+vanishes. -/
 @[reassoc (attr := simp)]
 theorem biproduct_ι_tensorHom_biproduct_ι_evaluation_of_ne {i j : ι} (h : i ≠ j) :
     (biproduct.ι Y i ⊗ₘ biproduct.ι X j) ≫ ε_ (⨁ X) (⨁ Y) = 0 := by
@@ -213,8 +221,8 @@ theorem biproduct_ι_tensorHom_biproduct_ι_evaluation_of_ne {i j : ι} (h : i �
   · rw [biproduct.ι_π_ne _ h.symm, MonoidalPreadditive.tensor_zero, Limits.zero_comp]
   · rw [biproduct.ι_π_ne _ hk, MonoidalPreadditive.zero_tensor, Limits.zero_comp]
 
-/-- The coevaluation of the biproduct pairing, projected to `X i ⊗ Y i`, is the coevaluation of
-the `i`-th summand. -/
+/-- The coevaluation of the biproduct pairing, projected to {lean}`X i ⊗ Y i`, is the coevaluation
+of the {lean}`i`-th summand. -/
 @[reassoc (attr := simp)]
 theorem coevaluation_biproduct_π_tensorHom_biproduct_π (i : ι) :
     η_ (⨁ X) (⨁ Y) ≫ (biproduct.π X i ⊗ₘ biproduct.π Y i) = η_ (X i) (Y i) := by
@@ -226,7 +234,8 @@ theorem coevaluation_biproduct_π_tensorHom_biproduct_π (i : ι) :
     Category.assoc, tensorHom_comp_tensorHom, biproduct.ι_π_self, biproduct.ι_π_self,
     tensorHom_id, id_whiskerRight, Category.comp_id]
 
-/-- The coevaluation of the biproduct pairing, projected to `X i ⊗ Y j` with `i ≠ j`, vanishes. -/
+/-- The coevaluation of the biproduct pairing, projected to {lean}`X i ⊗ Y j` with $`i \ne j`,
+vanishes. -/
 @[reassoc (attr := simp)]
 theorem coevaluation_biproduct_π_tensorHom_biproduct_π_of_ne {i j : ι} (h : i ≠ j) :
     η_ (⨁ X) (⨁ Y) ≫ (biproduct.π X i ⊗ₘ biproduct.π Y j) = 0 := by

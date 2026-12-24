@@ -17,25 +17,30 @@ import TauCeti.CategoryTheory.Functor.LocallySmall
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Countably (`ℵ₁`-)presentable modules over a preadditive category
+# Countably ({forward_lean}`ℵ₁`-)presentable modules over a preadditive category
 
-A module in `ModCat.{v} C` presented as the cokernel of a morphism between countable coproducts of
-representables is `ℵ₁`-presentable (`isCardinalPresentable_aleph_one_of_cokernel`). Conversely,
-when `C` is essentially small in its morphism universe, every `ℵ₁`-presentable module admits such a
-countable presentation (`TauCeti.ModCat.isCardinalPresentable_aleph_one_iff`), proved via
-`IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable` by showing that countably
-presented modules are closed under countable coproducts and cokernels, hence under all `ℵ₁`-small
-colimits.
+A module in $`\operatorname{ModCat}_v(C)` presented as the cokernel of a morphism between countable
+coproducts of representables is {forward_lean}`ℵ₁`-presentable
+({forward (full := TauCeti.ModCat.isCardinalPresentable_aleph_one_of_cokernel)}`isCardinalPresentable_aleph_one_of_cokernel`).
+Conversely, when $`C` is essentially small in its morphism universe, every
+{forward_lean}`ℵ₁`-presentable module admits such a countable presentation
+({forward}`TauCeti.ModCat.isCardinalPresentable_aleph_one_iff`), proved via
+{name (full := CategoryTheory.IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable)}`IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable`
+by showing that countably presented modules are closed under countable coproducts and cokernels,
+hence under all {forward_lean}`ℵ₁`-small colimits.
 
 ## Main results
 
-* `TauCeti.ModCat.isCardinalPresentable_aleph_one_of_cokernel`: cokernels of maps between
-  countable coproducts of representables are `ℵ₁`-presentable (no smallness required).
-* `TauCeti.ModCat.isCardinalPresentable_aleph_one_iff`: over an essentially small preadditive
-  category, `ℵ₁`-presentability is equivalent to admitting a countable presentation by
-  representables.
+* {forward}`TauCeti.ModCat.isCardinalPresentable_aleph_one_of_cokernel`: cokernels of maps between
+  countable coproducts of representables are {forward_lean}`ℵ₁`-presentable (no smallness required).
+* {forward}`TauCeti.ModCat.isCardinalPresentable_aleph_one_iff`: over an essentially small
+  preadditive category, {forward_lean}`ℵ₁`-presentability is equivalent to admitting a countable
+  presentation by representables.
 -/
 
 public section
@@ -50,7 +55,7 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0 TauCeti.fact_isRegular
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- Representable modules are `ℵ₁`-presentable, being finitely presentable. -/
+/-- Representable modules are {forward_lean}`ℵ₁`-presentable, being finitely presentable. -/
 instance isCardinalPresentable_aleph_one_yoneda_obj (X : C) :
     IsCardinalPresentable ((yoneda C).obj X) (Cardinal.aleph.{v} 1) :=
   isCardinalPresentable_of_le ((yoneda C).obj X) (Cardinal.aleph0_le_aleph 1)
@@ -66,7 +71,7 @@ private lemma isCardinalPresentable_aleph_one_coproduct_yoneda {α : Type} [Coun
     ((hasCardinalLT_arrow_discrete_iff _).2 ((hasCardinalLT_aleph_one_iff α).2 inferInstance))
 
 /-- Any module isomorphic to the cokernel of a morphism between countable coproducts of
-representables is `ℵ₁`-presentable. -/
+representables is {forward_lean}`ℵ₁`-presentable. -/
 theorem isCardinalPresentable_aleph_one_of_cokernel {ι κ : Type} [Countable ι] [Countable κ]
     (Y : κ → C) (Z : ι → C)
     (f : (∐ fun j ↦ (yoneda C).obj (Y j)) ⟶ ∐ fun i ↦ (yoneda C).obj (Z i))
@@ -195,8 +200,8 @@ private lemma isClosedUnderColimitsOfShape_isCountablyPresented
     exact (isCountablyPresented C).prop_of_iso
       (IsColimit.coconePointUniqueUpToIso cc.isColimit hX.isColimit) hcoeq
 
-/-- Over an essentially small preadditive category, `ℵ₁`-presentability of a module is equivalent
-to admitting a presentation as the cokernel of a morphism between countable coproducts of
+/-- Over an essentially small preadditive category, {forward_lean}`ℵ₁`-presentability of a module is
+equivalent to admitting a presentation as the cokernel of a morphism between countable coproducts of
 representable modules. -/
 theorem isCardinalPresentable_aleph_one_iff [EssentiallySmall.{v} C] (F : ModCat.{v} C) :
     IsCardinalPresentable F (Cardinal.aleph.{v} 1) ↔

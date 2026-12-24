@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 
 import Mathlib.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity and linearity in closed monoidal categories
@@ -17,7 +20,7 @@ import Mathlib.CategoryTheory.Adjunction.Additive
 If tensoring on either side with a fixed object is a left adjoint (for instance in a closed braided
 monoidal category), it preserves binary coproducts. In a preadditive category, binary coproducts
 are binary biproducts, and a functor preserving them is additive. Hence the tensor product of
-morphisms is additive in each variable: the category is `MonoidalPreadditive`.
+morphisms is additive in each variable: the category is {name}`CategoryTheory.MonoidalPreadditive`.
 
 This applies to categories such as sheaves of modules, whose monoidal structure is constructed
 abstractly (for instance by localization) rather than from a bilinear formula on morphisms.
@@ -28,10 +31,12 @@ subtraction whenever tensoring on the left by the closed object is additive, and
 
 ## Main declarations
 
-* `TauCeti.monoidalPreadditive_of_isLeftAdjoint`.
-* `TauCeti.uncurry_smul` and `TauCeti.curry_smul`: scalar compatibility of the closed adjunction.
-* `TauCeti.uncurry_sub` and `TauCeti.curry_sub`: (un)currying commutes with subtraction.
-* `TauCeti.tensorSwapCurryEquiv`: additive currying after braiding the tensor factors.
+* {forward}`TauCeti.monoidalPreadditive_of_isLeftAdjoint`.
+* {forward}`TauCeti.uncurry_smul` and {forward}`TauCeti.curry_smul`: scalar compatibility of the
+  closed adjunction.
+* {forward}`TauCeti.uncurry_sub` and {forward}`TauCeti.curry_sub`: (un)currying commutes with
+  subtraction.
+* {forward}`TauCeti.tensorSwapCurryEquiv`: additive currying after braiding the tensor factors.
 -/
 
 public section

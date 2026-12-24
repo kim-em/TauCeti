@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import TauCeti.CategoryTheory.Monoidal.ExternalProduct.Colimits
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # Colimits and Day convolution
 
@@ -21,12 +23,13 @@ The result applies to any lawful presentation of Day convolution whose interpret
 preserves and reflects the colimits in question. In particular it applies to symmetric
 sequences, allowing colimits of modules over a sphere sequence to be formed on their carriers.
 
-The Kan-extension comparison uses Mathlib's `Functor.lanAdjunction` and
-`Functor.leftKanExtensionUnique`.
+The Kan-extension comparison uses Mathlib's
+{name (full := CategoryTheory.Functor.lanAdjunction)}`Functor.lanAdjunction` and
+{name (full := CategoryTheory.Functor.leftKanExtensionUnique)}`Functor.leftKanExtensionUnique`.
 
 ## References
 
-* B. Day, *On closed categories of functors*, Reports of the Midwest Category Seminar IV,
+* B. Day, _On closed categories of functors_, Reports of the Midwest Category Seminar IV,
   Lecture Notes in Mathematics 137 (1970), 1–38.
 -/
 

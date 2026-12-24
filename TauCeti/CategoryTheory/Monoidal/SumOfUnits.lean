@@ -8,34 +8,38 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import TauCeti.CategoryTheory.Abelian.SubquotientHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of units
 
-An object `X` of a monoidal category with finite biproducts is a *sum of units*,
-`TauCeti.IsSumOfUnits X`, when it is isomorphic to a finite direct sum of copies of the tensor
-unit `𝟙_ C`.
+An object $`X` of a monoidal category with finite biproducts is a _sum of units_,
+{forward}`TauCeti.IsSumOfUnits` of $`X`, when it is isomorphic to a finite direct sum of copies of
+the tensor unit $`𝟙_C`.
 
 For the representations of an affine group scheme these are the representations on which the
 group acts trivially, and the connectedness criterion for neutral Tannakian categories is phrased
 in terms of them and of finite-sum and subquotient hulls closed under tensor products. Every sum of
-units lies in the hull `TauCeti.subquotientHull (𝟙_ C)` of the unit; the converse holds for
+units lies in the hull {name}`TauCeti.subquotientHull` of the unit $`𝟙_C`; the converse holds for
 finite comodules, where both are characterized by matrix coefficients.
 
 ## Main declarations
 
-* `TauCeti.IsSumOfUnits`: being isomorphic to a finite direct sum of copies of `𝟙_ C`.
-* `TauCeti.IsSumOfUnits.of_iso`: the property is invariant under isomorphism.
-* `TauCeti.isSumOfUnits_tensorUnit`: the unit is a sum of units.
-* `TauCeti.IsSumOfUnits.subquotientHull_tensorUnit`: a sum of units lies in the hull of the unit.
-* `CategoryTheory.Functor.map_isSumOfUnits`: strong monoidal functors preserving finite products
-  send sums of units to sums of units.
-* `CategoryTheory.Equivalence.isSumOfUnits_obj_iff`: monoidal equivalences preserve and reflect
-  sums of units.
+* {forward}`TauCeti.IsSumOfUnits`: being isomorphic to a finite direct sum of copies of $`𝟙_C`.
+* {forward}`TauCeti.IsSumOfUnits.of_iso`: the property is invariant under isomorphism.
+* {forward}`TauCeti.isSumOfUnits_tensorUnit`: the unit is a sum of units.
+* {forward}`TauCeti.IsSumOfUnits.subquotientHull_tensorUnit`: a sum of units lies in the hull of the
+  unit.
+* {forward}`CategoryTheory.Functor.map_isSumOfUnits`: strong monoidal functors preserving finite
+  products send sums of units to sums of units.
+* {forward}`CategoryTheory.Equivalence.isSumOfUnits_obj_iff`: monoidal equivalences preserve and
+  reflect sums of units.
 
 ## References
 
-* P. Deligne and J. S. Milne, *Tannakian categories*, Corollary 2.22.
+* P. Deligne and J. S. Milne, _Tannakian categories_, Corollary 2.22.
 -/
 
 public section
@@ -52,12 +56,12 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] [HasFiniteBiproducts C]
 
-/-- An object is a **sum of units** when it is isomorphic to a finite direct sum of copies of the
+/-- An object is a *sum of units* when it is isomorphic to a finite direct sum of copies of the
 tensor unit. -/
 def IsSumOfUnits (X : C) : Prop :=
   ∃ (ι : Type) (_ : Finite ι), Nonempty (X ≅ ⨁ fun _ : ι ↦ 𝟙_ C)
 
-/-- Unfolding `IsSumOfUnits`. -/
+/-- Unfolding {name}`IsSumOfUnits`. -/
 theorem isSumOfUnits_iff :
     IsSumOfUnits X ↔ ∃ (ι : Type) (_ : Finite ι), Nonempty (X ≅ ⨁ fun _ : ι ↦ 𝟙_ C) :=
   Iff.rfl

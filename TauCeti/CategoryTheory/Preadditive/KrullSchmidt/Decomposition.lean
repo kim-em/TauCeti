@@ -13,28 +13,31 @@ public import Mathlib.RingTheory.LocalRing.Defs
 import TauCeti.CategoryTheory.Linear.Idempotent
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposition into objects with local endomorphism rings
 
-Let `C` be a linear category over a commutative Artinian ring `R` in which idempotents split, for
-instance a Hom-finite idempotent-complete linear category over a field. Then every object `X` whose
-endomorphisms are finitely generated over `R` is a direct summand of a finite sum of objects `W j`
-with local endomorphism rings
-(`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`), in the form of morphisms `a j : X ⟶ W j` and
-`b j : W j ⟶ X` with `∑ j, a j ≫ b j = 𝟙 X`. This is the existence half of the Krull-Schmidt
-theorem for such a category; stating it with morphisms needs no biproducts.
+Let $`C` be a linear category over a commutative Artinian ring $`R` in which idempotents split, for
+instance a Hom-finite idempotent-complete linear category over a field. Then every object $`X` whose
+endomorphisms are finitely generated over $`R` is a direct summand of a finite sum of objects
+$`W(j)` with local endomorphism rings ({forward}`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`), in
+the form of morphisms $`a j : X \longrightarrow W j` and $`b j : W j \longrightarrow X` with
+$`\sum_j a(j) \gg b(j) = \mathbb{1}_X`. This is the existence half of the Krull-Schmidt theorem for
+such a category; stating it with morphisms needs no biproducts.
 
-The proof splits an idempotent `e` of `X` through an object `Y`. If `0` and `1` are the only
-idempotents of `End Y`, then `End Y` is local by Fitting's lemma
-(`TauCeti.isLocalRing_end_of_idempotent_eq_zero_or_id`). Otherwise a nontrivial idempotent of `Y`
-writes `e` as the sum of two idempotents of `X` below `e`. Each of them has a strictly smaller
-submodule of left multiples in the Artinian `R`-module `X ⟶ X`
-(`TauCeti.range_leftComp_lt_range_leftComp_iff`), so the splitting stops.
+The proof splits an idempotent $`e` of $`X` through an object $`Y`. If $`0` and $`1` are the only
+idempotents of $`\operatorname{End} Y`, then $`\operatorname{End} Y` is local by Fitting's lemma
+({name}`TauCeti.isLocalRing_end_of_idempotent_eq_zero_or_id`). Otherwise a nontrivial idempotent of
+$`Y` writes $`e` as the sum of two idempotents of $`X` below $`e`. Each of them has a strictly
+smaller submodule of left multiples in the Artinian $`R`-module $`X \longrightarrow X`
+({name}`TauCeti.range_leftComp_lt_range_leftComp_iff`), so the splitting stops.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -49,8 +52,8 @@ universe v u
 variable (R : Type*) [CommRing R] [IsArtinianRing R] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear R C] [IsIdempotentComplete C]
 
-/-- An idempotent of `X` is a sum `∑ j, a j ≫ b j` through finitely many objects with local
-endomorphism rings. -/
+/-- An idempotent of {lean}`X` is a sum $`\sum_j a(j) \gg b(j)` through finitely many objects with
+local endomorphism rings. -/
 private theorem exists_isLocalRing_end_sum_comp_eq (X : C) [Module.Finite R (X ⟶ X)] (e : X ⟶ X)
     (he : e ≫ e = e) :
     ∃ (ι : Type) (_ : Fintype ι) (W : ι → C) (a : ∀ j, X ⟶ W j) (b : ∀ j, W j ⟶ X),
@@ -97,10 +100,11 @@ private theorem exists_isLocalRing_end_sum_comp_eq (X : C) [Module.Finite R (X �
   rw [hab, hab', ← hri]
   simp [Preadditive.sub_comp, Preadditive.comp_sub]
 
-/-- **Every object is a direct summand of a finite sum of objects with local endomorphism rings**,
-in an idempotent-complete linear category over a commutative Artinian ring `R`, when the
-endomorphisms of the object are finitely generated over `R`. The summand is recorded by morphisms
-`a j : X ⟶ W j` and `b j : W j ⟶ X` with `∑ j, a j ≫ b j = 𝟙 X`. -/
+/-- *Every object is a direct summand of a finite sum of objects with local endomorphism rings*, in
+an idempotent-complete linear category over a commutative Artinian ring {lean}`R`, when the
+endomorphisms of the object are finitely generated over {lean}`R`. The summand is recorded by
+morphisms $`a j : X \longrightarrow W j` and $`b j : W j \longrightarrow X` with
+$`\sum_j a(j) \gg b(j) = \mathbb{1}_X`. -/
 theorem exists_isLocalRing_end_sum_comp_eq_id (X : C) [Module.Finite R (X ⟶ X)] :
     ∃ (n : ℕ) (W : Fin n → C) (a : ∀ j, X ⟶ W j) (b : ∀ j, W j ⟶ X),
       (∀ j, IsLocalRing (End (W j))) ∧ ∑ j, a j ≫ b j = 𝟙 X := by

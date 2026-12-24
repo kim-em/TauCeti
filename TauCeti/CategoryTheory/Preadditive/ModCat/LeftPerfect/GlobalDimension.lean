@@ -21,52 +21,61 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.ProjectiveCover
 import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.TNilpotent
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.DimensionShift
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.LongExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global dimension of left perfect categories
 
-Let `C` be an essentially small preadditive category with radical `J = J(C)`, and write
-`(C ⧸ J)(X, -)` for the right module `MorphismIdeal.quotientYoneda J.op (op X)`. This file proves
-the homological statements of Bass and Eilenberg about left perfect categories:
+Let $`C` be an essentially small preadditive category with radical $`J = J(C)`, and write
+$`(C / J)(X, -)` for the right module
+{name (full := TauCeti.MorphismIdeal.quotientYoneda)}`MorphismIdeal.quotientYoneda` applied to
+$`J^{\mathrm{op}}` (written J.op) and $`\operatorname{op}(X)` (written op X). This file proves the
+homological statements of Bass and Eilenberg about left perfect categories:
 
-* `TauCeti.ModCat.hasProjectiveDimensionLE_iff_isZero_tor`: over a left perfect category, a module
-  `M` has projective dimension `≤ n` exactly when `Tor_{n+1}((C ⧸ J)(X, -), M)` vanishes for every
-  object `X`;
-* `TauCeti.ModCat.globalDimension_eq_weakGlobalDimension_of_isLeftPerfectCategory`: over a left
-  perfect category, the global dimension of `Mod C` equals the weak global dimension of `C`;
-* `TauCeti.ModCat.globalDimension_eq_iSup_flatDimension_quotientYoneda`: over a left perfect
-  category, the global dimension of `Mod C` is the supremum of the flat dimensions of the right
-  modules `(C ⧸ J)(X, -)`.
+* {forward}`TauCeti.ModCat.hasProjectiveDimensionLE_iff_isZero_tor`: over a left perfect category, a
+  module $`M` has projective dimension $`\le n` exactly when
+  $`\operatorname{Tor}_{n+1}((C / J)(X, -), M)` vanishes for every object $`X`;
+* {forward}`TauCeti.ModCat.globalDimension_eq_weakGlobalDimension_of_isLeftPerfectCategory`: over a
+  left perfect category, the global dimension of {forward_lean}`Mod C` equals the weak global
+  dimension of $`C`;
+* {forward}`TauCeti.ModCat.globalDimension_eq_iSup_flatDimension_quotientYoneda`: over a left
+  perfect category, the global dimension of {forward_lean}`Mod C` is the supremum of the flat
+  dimensions of the right modules $`(C / J)(X, -)`.
 
 ## Proof
 
-The key step is `TauCeti.ModCat.isIso_of_isEssentialEpi_of_isZero_tor_one`. Let `p : P ⟶ M` be a
-projective cover with kernel `K`. The kernel is superfluous in the projective module `P`, so it
-lies in `J · P`. Tensoring `0 → K → P → M → 0` with `(C ⧸ J)(X, -)` computes `K(X) ⧸ (J · K)(X)
-⟶ P(X) ⧸ (J · P)(X)` (`TauCeti.MorphismIdeal.quotientYonedaTensorIso`), which is zero, and the
-long exact sequence of `Tor` shows that its kernel is a quotient of
-`Tor₁((C ⧸ J)(X, -), M)`. If these groups vanish, then `J · K = K`, so `K = 0` when `J` is
-T-nilpotent (Nakayama's lemma for all modules) and `p` is an isomorphism. Over a left perfect
-category every module has a projective cover, so a module whose `Tor₁` against every
-`(C ⧸ J)(X, -)` vanishes is projective
-(`TauCeti.IsLeftPerfectCategory.projective_of_isZero_tor_one`).
+The key step is {forward}`TauCeti.ModCat.isIso_of_isEssentialEpi_of_isZero_tor_one`. Let
+$`p : P \longrightarrow M` be a projective cover with kernel $`K`. The kernel is superfluous in the
+projective module $`P`, so it lies in $`J \cdot P`. Tensoring $`0 \to K \to P \to M \to 0` with
+$`(C / J)(X, -)` computes $`K(X) / (J \cdot K)(X) \longrightarrow P(X) / (J \cdot P)(X)`
+({name}`TauCeti.MorphismIdeal.quotientYonedaTensorIso`), which is zero, and the long exact sequence
+of $`\operatorname{Tor}` shows that its kernel is a quotient of
+$`\operatorname{Tor}_1((C / J)(X, -), M)`. If these groups vanish, then $`J \cdot K = K`, so
+$`K = 0` when $`J` is T-nilpotent (Nakayama's lemma for all modules) and $`p` is an isomorphism.
+Over a left perfect category every module has a projective cover, so a module whose
+$`\operatorname{Tor}_1` against every $`(C / J)(X, -)` vanishes is projective
+({forward}`TauCeti.IsLeftPerfectCategory.projective_of_isZero_tor_one`).
 
-Applied to the `n`-th syzygy of a projective resolution, dimension shifting gives the
-Bass–Eilenberg criterion. Every flat module has a projective cover, which is then an isomorphism,
-so flat modules are projective and the flat and projective dimensions of every module agree
-(`TauCeti.IsLeftPerfectCategory.flatDimension_eq_projectiveDimension`). Taking suprema gives the
-equality of the global and weak global dimensions, and the Bass–Eilenberg criterion, read through
-the `Tor` characterization of the flat dimension of a right module, gives the supremum formula.
+Applied to the $`n`-th syzygy of a projective resolution, dimension shifting gives the
+Bass–Eilenberg criterion. Every flat module has a projective cover, which is then an isomorphism, so
+flat modules are projective and the flat and projective dimensions of every module agree
+({forward}`TauCeti.IsLeftPerfectCategory.flatDimension_eq_projectiveDimension`). Taking suprema
+gives the equality of the global and weak global dimensions, and the Bass–Eilenberg criterion, read
+through the $`\operatorname{Tor}` characterization of the flat dimension of a right module, gives
+the supremum formula.
 
-Eilenberg and Bass iterate projective covers into a minimal resolution `P_•`, whose differentials
-land in `J · P_•`, and read off `Tor_n(C ⧸ J, M) ≅ P_n ⧸ J · P_n`. The argument here uses only one
-projective cover, of the `n`-th syzygy, together with dimension shifting.
+Eilenberg and Bass iterate projective covers into a minimal resolution $`P_\bullet`, whose
+differentials land in $`J \cdot P_\bullet`, and read off
+$`\operatorname{Tor}_n(C / J, M) \cong P_n / J \cdot P_n`. The argument here uses only one
+projective cover, of the $`n`-th syzygy, together with dimension shifting.
 
 ## References
 
-* S. Eilenberg, *Homological dimension and syzygies*, Ann. of Math. 64 (1956), 328–336,
+* S. Eilenberg, _Homological dimension and syzygies_, Ann. of Math. 64 (1956), 328–336,
   Proposition 10 and Theorem 11, (iv) ⇒ (i), pp. 332–333.
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, end of the proof of Theorem P, (2) ⇒ (3), p. 475.
 -/
 
@@ -82,9 +91,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{v} C]
 
 namespace ModCat
 
-/-- **Projective covers with vanishing radical `Tor₁`.** Let the radical `J` of `C` be
-T-nilpotent and let `p : P ⟶ M` be a projective cover. If `Tor₁((C ⧸ J)(X, -), M)` vanishes for
-every object `X`, then `p` is an isomorphism. -/
+/-- *Projective covers with vanishing radical $`\operatorname{Tor}_1`.* Let the radical $`J` of
+{lean}`C` be T-nilpotent and let $`p : P \longrightarrow M` be a projective cover. If
+$`\operatorname{Tor}_1((C / J)(X, -), M)` vanishes for every object $`X`, then {lean}`p` is an
+isomorphism. -/
 theorem isIso_of_isEssentialEpi_of_isZero_tor_one
     (hJ : (jacobsonRadicalIdeal C : LeftMorphismIdeal C).IsTNilpotent) {P M : ModCat.{v} C}
     [Projective P] {p : P ⟶ M} (hp : IsEssentialEpi p)
@@ -136,8 +146,9 @@ open ModCat
 
 variable [IsLeftPerfectCategory C]
 
-/-- Over a left perfect category, a module `M` is projective when `Tor₁((C ⧸ J)(X, -), M)`
-vanishes for every object `X`, where `J` is the radical of `C`. -/
+/-- Over a left perfect category, a module {lean}`M` is projective when
+$`\operatorname{Tor}_1((C / J)(X, -), M)` vanishes for every object $`X`, where $`J` is the radical
+of {lean}`C`. -/
 theorem projective_of_isZero_tor_one {M : ModCat.{v} C}
     (h : ∀ X : C, IsZero (((tor 1).obj
       ((jacobsonRadicalIdeal C).op.quotientYoneda (op X))).obj M)) :
@@ -162,9 +173,9 @@ namespace ModCat
 
 variable [IsLeftPerfectCategory C]
 
-/-- **The Bass–Eilenberg criterion.** Over a left perfect category with radical `J`, a module
-`M` has projective dimension `≤ n` exactly when `Tor_{n+1}((C ⧸ J)(X, -), M)` vanishes for every
-object `X`. -/
+/-- *The Bass–Eilenberg criterion.* Over a left perfect category with radical $`J`, a module
+{lean}`M` has projective dimension $`\le n` exactly when
+$`\operatorname{Tor}_{n+1}((C / J)(X, -), M)` vanishes for every object $`X`. -/
 theorem hasProjectiveDimensionLE_iff_isZero_tor (M : ModCat.{v} C) (n : ℕ) :
     HasProjectiveDimensionLE M n ↔ ∀ X : C, IsZero (((tor (n + 1)).obj
       ((jacobsonRadicalIdeal C).op.quotientYoneda (op X))).obj M) := by
@@ -181,7 +192,7 @@ theorem hasProjectiveDimensionLE_iff_isZero_tor (M : ModCat.{v} C) (n : ℕ) :
       (fun N _ ↦ IsLeftPerfectCategory.projective_of_flat N) M (n + 1)
 
 variable (C) in
-/-- **Global and weak global dimension of a left perfect category.** Over a left perfect category,
+/-- *Global and weak global dimension of a left perfect category.* Over a left perfect category,
 the global dimension of the category of left modules equals the weak global dimension. -/
 theorem globalDimension_eq_weakGlobalDimension_of_isLeftPerfectCategory :
     Abelian.globalDimension (ModCat.{v} C) = weakGlobalDimension C := by
@@ -189,8 +200,8 @@ theorem globalDimension_eq_weakGlobalDimension_of_isLeftPerfectCategory :
     IsLeftPerfectCategory.flatDimension_eq_projectiveDimension]
 
 variable (C) in
-/-- Over a left perfect category with radical `J`, the global dimension of the category of left
-modules is the supremum of the flat dimensions of the right modules `(C ⧸ J)(X, -)`. -/
+/-- Over a left perfect category with radical $`J`, the global dimension of the category of left
+modules is the supremum of the flat dimensions of the right modules $`(C / J)(X, -)`. -/
 theorem globalDimension_eq_iSup_flatDimension_quotientYoneda :
     Abelian.globalDimension (ModCat.{v} C) =
       ⨆ X : C, ((jacobsonRadicalIdeal C).op.quotientYoneda (op X)).flatDimension := by

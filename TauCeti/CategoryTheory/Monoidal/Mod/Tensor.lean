@@ -8,47 +8,63 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Bimod
 public import TauCeti.CategoryTheory.Monoidal.Mod.Bimodule
 public import Mathlib.CategoryTheory.Monoidal.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The balanced tensor product of modules over a commutative monoid
 
-Let `A` be a commutative monoid object in a braided monoidal category `C` with coequalizers, such
-that tensoring on either side preserves (universe-`0` small) colimits, in particular these
-coequalizers. The balanced tensor product `M ⊗_A N` of two left
-`A`-modules is the coequalizer of the two actions of `A` on `M ⊗ A ⊗ N`: the right action
-`m ⊗ a ↦ a • m` of `A` on `M`, obtained through the braiding, and the left action on `N`. The
-scalars act on `M ⊗_A N` through `M`. With unit the regular module `A`, this makes `Mod C A` a
-monoidal category.
+Let $`A` be a commutative monoid object in a braided monoidal category $`C` with coequalizers, such
+that tensoring on either side preserves (universe-$`0` small) colimits, in particular these
+coequalizers. The balanced tensor product $`M \otimes_A N` of two left $`A`-modules is the
+coequalizer of the two actions of $`A` on $`M \otimes A \otimes N`: the right action
+$`m \otimes a \mapsto a \cdot m` of $`A` on $`M`, obtained through the braiding, and the left action
+on $`N`. The scalars act on $`M \otimes_A N` through $`M`. With unit the regular module $`A`, this
+makes $`\operatorname{Mod}(C, A)` a monoidal category.
 
-For the commutative sphere monoid in symmetric sequences this is the smash product `X ∧ Y` of
-symmetric spectra, the coequalizer of `X ⊗ S ⊗ Y ⇉ X ⊗ Y`.
+For the commutative sphere monoid in symmetric sequences this is the smash product $`X \land Y` of
+symmetric spectra, the coequalizer of $`X \otimes S \otimes Y \rightrightarrows X \otimes Y`.
 
-The construction reuses Mathlib's tensor product of bimodules `Bimod.tensorBimod`, with the
-associator and unitors of Mathlib's bicategory `Bimod.monBicategory` of monoids and bimodules.
-A module over a commutative monoid is a bimodule through `Mod.toBimod`. The bimodule tensor
-product of two such bimodules is again of this form (`Bimod.tensorBimod_actRight_eq`), so the
-monoidal structure `Bimod.monoidalCategory` of the endomorphism category `Bimod R R` is
-transported to `Mod C A` along the fully faithful functor `Mod.toBimod` by Mathlib's
-`Monoidal.induced`.
+The construction reuses Mathlib's tensor product of bimodules {name}`Bimod.tensorBimod`, with the
+associator and unitors of Mathlib's bicategory {name}`Bimod.monBicategory` of monoids and bimodules.
+A module over a commutative monoid is a bimodule through
+{name (full := CategoryTheory.Mod.toBimod)}`Mod.toBimod`. The bimodule tensor product of two such
+bimodules is again of this form ({name}`Bimod.tensorBimod_actRight_eq`), so the monoidal structure
+{name}`Bimod.monoidalCategory` of the endomorphism category $`\operatorname{Bimod}(R, R)` is
+transported to $`\operatorname{Mod}(C, A)` along the fully faithful functor
+{name (full := CategoryTheory.Mod.toBimod)}`Mod.toBimod` by Mathlib's
+{name (full := CategoryTheory.Monoidal.induced)}`Monoidal.induced`.
 
 ## Main definitions
 
-* `Mod.monoidalCategory`: the monoidal category of modules over a commutative monoid object, under
-  the balanced tensor product.
-* `Mod.tensorπ M N : M.X ⊗ N.X ⟶ (M ⊗ N).X`: the quotient map onto the balanced tensor product, and
-  `Mod.tensorDesc`, its universal property.
+* {forward (full := CategoryTheory.Mod.monoidalCategory)}`Mod.monoidalCategory`: the monoidal
+  category of modules over a commutative monoid object, under the balanced tensor product.
+* {forward (full := CategoryTheory.Mod.tensorπ)}`Mod.tensorπ`, a morphism
+  $`M.X \otimes N.X \to (M \otimes N).X`: the quotient map onto the balanced tensor product, and
+  {forward (full := CategoryTheory.Mod.tensorDesc)}`Mod.tensorDesc`, its universal property.
 
 ## Main statements
 
-* `Mod.tensorπ_whiskerLeft_hom`, `Mod.tensorπ_whiskerRight_hom`, `Mod.tensorπ_associator_hom_hom`,
-  `Mod.tensorπ_associator_inv_hom`, `Mod.tensorπ_leftUnitor_hom_hom` and
-  `Mod.tensorπ_rightUnitor_hom_hom`: the monoidal structure on representatives in `M.X ⊗ N.X`.
-* The instance `(Mod.toBimod (A := A)).Monoidal`: `Mod.toBimod` is a monoidal functor, with
-  structure maps `Mod.toBimod_μ`, `Mod.toBimod_δ`, `Mod.toBimod_ε` and `Mod.toBimod_η`.
+* {forward (full := CategoryTheory.Mod.tensorπ_whiskerLeft_hom)}`Mod.tensorπ_whiskerLeft_hom`,
+  {forward (full := CategoryTheory.Mod.tensorπ_whiskerRight_hom)}`Mod.tensorπ_whiskerRight_hom`,
+  {forward (full := CategoryTheory.Mod.tensorπ_associator_hom_hom)}`Mod.tensorπ_associator_hom_hom`,
+  {forward (full := CategoryTheory.Mod.tensorπ_associator_inv_hom)}`Mod.tensorπ_associator_inv_hom`,
+  {forward (full := CategoryTheory.Mod.tensorπ_leftUnitor_hom_hom)}`Mod.tensorπ_leftUnitor_hom_hom`
+  and
+  {forward (full := CategoryTheory.Mod.tensorπ_rightUnitor_hom_hom)}`Mod.tensorπ_rightUnitor_hom_hom`:
+  the monoidal structure on representatives in $`M.X \otimes N.X`.
+* The instance {name}`CategoryTheory.Functor.Monoidal` on
+  {name (full := CategoryTheory.Mod.toBimod)}`Mod.toBimod`, for modules over $`A`:
+  {name (full := CategoryTheory.Mod.toBimod)}`Mod.toBimod` is a monoidal functor, with structure
+  maps {forward (full := CategoryTheory.Mod.toBimod_μ)}`Mod.toBimod_μ`,
+  {forward (full := CategoryTheory.Mod.toBimod_δ)}`Mod.toBimod_δ`,
+  {forward (full := CategoryTheory.Mod.toBimod_ε)}`Mod.toBimod_ε` and
+  {forward (full := CategoryTheory.Mod.toBimod_η)}`Mod.toBimod_η`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -68,20 +84,20 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
   {A : C} [MonObj A] [IsCommMonObj A]
 
-/-- The balanced tensor product `M ⊗_A N` of modules over a commutative monoid object: the
+/-- The balanced tensor product $`M \otimes_A N` of modules over a commutative monoid object: the
 tensor product of the associated bimodules, with its left action. -/
 noncomputable def tensorObj (M N : Mod C A) : Mod C A :=
   (Bimod.toLeftMod _ _).obj (toBimod.obj M ⊗ toBimod.obj N)
 
-/-- The bimodule associated with `M ⊗_A N` is the tensor product of the bimodules associated with
-`M` and `N`. The comparison is the identity on the common carrier. -/
+/-- The bimodule associated with $`M \otimes_A N` is the tensor product of the bimodules associated
+with {lean}`M` and {lean}`N`. The comparison is the identity on the common carrier. -/
 noncomputable def toBimodTensorObjIso (M N : Mod C A) :
     toBimod.obj M ⊗ toBimod.obj N ≅ toBimod.obj (tensorObj M N) :=
   (Bimod.toLeftModToBimodIsoOfActRightEq _
     (Bimod.tensorBimod_actRight_eq (toBimod.obj M) (toBimod.obj N) rfl rfl)).symm
 
 /-- The balanced tensor product, with the monoidal data of bimodules conjugated by
-`toBimodTensorObjIso`. -/
+{name}`toBimodTensorObjIso`. -/
 noncomputable instance monoidalCategoryStruct : MonoidalCategoryStruct (Mod C A) where
   tensorObj := tensorObj
   whiskerLeft M _ _ g := fullyFaithfulToBimod.preimage
@@ -105,7 +121,8 @@ noncomputable instance monoidalCategoryStruct : MonoidalCategoryStruct (Mod C A)
     (((toBimodTensorObjIso _ _).symm ≪≫ (.refl _ ⊗ᵢ toBimodRegularIso)) ≪≫
       ρ_ (toBimod.obj M))
 
-/-- The data inducing the monoidal structure of `Mod C A` from that of bimodules along `toBimod`. -/
+/-- The data inducing the monoidal structure of {lean}`Mod C A` from that of bimodules along
+{name}`toBimod`. -/
 noncomputable def inducingFunctorData : Monoidal.InducingFunctorData (toBimod (A := A)) where
   μIso := toBimodTensorObjIso
   whiskerLeft_eq _ _ _ _ := fullyFaithfulToBimod.map_preimage _
@@ -125,41 +142,45 @@ noncomputable instance monoidalCategory : MonoidalCategory (Mod C A) :=
 noncomputable instance : (toBimod (A := A)).Monoidal :=
   Monoidal.fromInducedMonoidal toBimod inducingFunctorData
 
-/-- The tensorator of the monoidal functor `toBimod` is the comparison `toBimodTensorObjIso`. -/
+/-- The tensorator of the monoidal functor {name}`toBimod` is the comparison
+{name}`toBimodTensorObjIso`. -/
 @[simp]
 theorem toBimod_μ (M N : Mod C A) :
     Functor.LaxMonoidal.μ toBimod M N = (toBimodTensorObjIso M N).hom :=
   (rfl)
 
-/-- The inverse tensorator of `toBimod` is the inverse of `toBimodTensorObjIso`. -/
+/-- The inverse tensorator of {name}`toBimod` is the inverse of {name}`toBimodTensorObjIso`. -/
 @[simp]
 theorem toBimod_δ (M N : Mod C A) :
     Functor.OplaxMonoidal.δ toBimod M N = (toBimodTensorObjIso M N).inv :=
   (rfl)
 
-/-- The unit map of the monoidal functor `toBimod` is the inverse of `toBimodRegularIso`. -/
+/-- The unit map of the monoidal functor {name}`toBimod` is the inverse of
+{name}`toBimodRegularIso`. -/
 @[simp]
 theorem toBimod_ε : Functor.LaxMonoidal.ε (toBimod (A := A)) = toBimodRegularIso.inv :=
   (rfl)
 
-/-- The counit map of the monoidal functor `toBimod` is `toBimodRegularIso`. -/
+/-- The counit map of the monoidal functor {name}`toBimod` is {name}`toBimodRegularIso`. -/
 @[simp]
 theorem toBimod_η : Functor.OplaxMonoidal.η (toBimod (A := A)) = toBimodRegularIso.hom :=
   (rfl)
 
-/-- The quotient map `M ⊗ N ⟶ M ⊗_A N` onto the balanced tensor product: the quotient map
-`Bimod.tensorπ` of the associated bimodules. -/
+/-- The quotient map $`M \otimes N \to M \otimes_A N` onto the balanced tensor product: the quotient
+map {name}`Bimod.tensorπ` of the associated bimodules. -/
 noncomputable def tensorπ (M N : Mod C A) : M.X ⊗ N.X ⟶ (M ⊗ N).X :=
   Bimod.tensorπ (toBimod.obj M) (toBimod.obj N)
 
-/-- The quotient map onto `M ⊗_A N` identifies the action of `A` on `M` with that on `N`. -/
+/-- The quotient map onto $`M \otimes_A N` identifies the action of {lean}`A` on {lean}`M` with that
+on {lean}`N`. -/
 @[reassoc]
 theorem tensorπ_condition (M N : Mod C A) :
     ((β_ A M.X).inv ≫ γ[A, M.X]) ▷ N.X ≫ tensorπ M N =
       (α_ M.X A N.X).hom ≫ M.X ◁ γ[A, N.X] ≫ tensorπ M N :=
   Bimod.tensorπ_condition (toBimod.obj M) (toBimod.obj N)
 
-/-- In `M ⊗_A N`, a scalar acting on `M` may be moved, through the braiding, to act on `N`. -/
+/-- In $`M \otimes_A N`, a scalar acting on {lean}`M` may be moved, through the braiding, to act on
+{lean}`N`. -/
 @[reassoc]
 theorem smul_whiskerRight_tensorπ (M N : Mod C A) :
     γ[A, M.X] ▷ N.X ≫ tensorπ M N =
@@ -169,24 +190,24 @@ theorem smul_whiskerRight_tensorπ (M N : Mod C A) :
 instance (M N : Mod C A) : Epi (tensorπ M N) :=
   inferInstanceAs (Epi (Bimod.tensorπ _ _))
 
-/-- Tensoring on the right preserves the coequalizer defining `M ⊗_A N`, so the whiskered quotient
-map is still an epimorphism. -/
+/-- Tensoring on the right preserves the coequalizer defining $`M \otimes_A N`, so the whiskered
+quotient map is still an epimorphism. -/
 instance (M N : Mod C A) (X : C) : Epi (tensorπ M N ▷ X) :=
   inferInstanceAs (Epi (Bimod.tensorπ (toBimod.obj M) (toBimod.obj N) ▷ X))
 
-/-- Tensoring on the left preserves the coequalizer defining `M ⊗_A N`, so the whiskered quotient
-map is still an epimorphism. -/
+/-- Tensoring on the left preserves the coequalizer defining $`M \otimes_A N`, so the whiskered
+quotient map is still an epimorphism. -/
 instance (M N : Mod C A) (X : C) : Epi (X ◁ tensorπ M N) :=
   inferInstanceAs (Epi (X ◁ Bimod.tensorπ (toBimod.obj M) (toBimod.obj N)))
 
-/-- Morphisms out of `M ⊗_A N` are determined by their composites with the quotient map. -/
+/-- Morphisms out of $`M \otimes_A N` are determined by their composites with the quotient map. -/
 @[ext]
 theorem tensor_hom_ext {M N : Mod C A} {Z : C} {f g : (M ⊗ N).X ⟶ Z}
     (h : tensorπ M N ≫ f = tensorπ M N ≫ g) : f = g :=
   Bimod.tensor_hom_ext h
 
-/-- A morphism out of `M ⊗ N` identifying the actions of `A` on `M` and on `N` factors through
-the balanced tensor product. -/
+/-- A morphism out of $`M \otimes N` identifying the actions of {lean}`A` on {lean}`M` and on
+{lean}`N` factors through the balanced tensor product. -/
 noncomputable def tensorDesc {M N : Mod C A} {Z : C} (f : M.X ⊗ N.X ⟶ Z)
     (hf : ((β_ A M.X).inv ≫ γ[A,M.X]) ▷ N.X ≫ f = (α_ M.X A N.X).hom ≫ M.X ◁ γ[A,N.X] ≫ f) :
     (M ⊗ N).X ⟶ Z :=
@@ -215,14 +236,14 @@ theorem tensorπ_tensorDesc_whiskerRight {M N : Mod C A} {Z : C} (f : M.X ⊗ N.
     (X : C) : tensorπ M N ▷ X ≫ tensorDesc f hf ▷ X = f ▷ X := by
   rw [← comp_whiskerRight, tensorπ_tensorDesc]
 
-/-- The scalars act on `M ⊗_A N` through `M`. -/
+/-- The scalars act on $`M \otimes_A N` through {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem whiskerLeft_tensorπ_smul (M N : Mod C A) :
     A ◁ tensorπ M N ≫ γ[A, (M ⊗ N).X] = (α_ A M.X N.X).inv ≫ γ[A, M.X] ▷ N.X ≫ tensorπ M N :=
   Bimod.whiskerLeft_tensorπ_actLeft (toBimod.obj M) (toBimod.obj N)
 
-/-- The comparison `toBimodTensorObjIso` carries the quotient map onto `M ⊗_A N` to the quotient
-map onto the tensor product of bimodules. -/
+/-- The comparison {name}`toBimodTensorObjIso` carries the quotient map onto $`M \otimes_A N` to the
+quotient map onto the tensor product of bimodules. -/
 theorem tensorπ_toBimodTensorObjIso_inv_hom (M N : Mod C A) :
     tensorπ M N ≫ (toBimodTensorObjIso M N).inv.hom =
       Bimod.tensorπ (toBimod.obj M) (toBimod.obj N) := by
@@ -230,8 +251,8 @@ theorem tensorπ_toBimodTensorObjIso_inv_hom (M N : Mod C A) :
   simp only [toBimodTensorObjIso, Iso.symm_inv, Bimod.toLeftModToBimodIsoOfActRightEq_hom_hom]
   exact Category.comp_id _
 
-/-- The comparison `toBimodTensorObjIso` carries the quotient map onto the tensor product of
-bimodules to the quotient map onto `M ⊗_A N`. -/
+/-- The comparison {name}`toBimodTensorObjIso` carries the quotient map onto the tensor product of
+bimodules to the quotient map onto $`M \otimes_A N`. -/
 theorem tensorπ_toBimodTensorObjIso_hom_hom (M N : Mod C A) :
     Bimod.tensorπ (toBimod.obj M) (toBimod.obj N) ≫ (toBimodTensorObjIso M N).hom.hom =
       tensorπ M N := by
@@ -239,7 +260,8 @@ theorem tensorπ_toBimodTensorObjIso_hom_hom (M N : Mod C A) :
   simp only [toBimodTensorObjIso, Iso.symm_hom, Bimod.toLeftModToBimodIsoOfActRightEq_inv_hom]
   exact Category.comp_id _
 
-/-- Whiskering `g : N ⟶ N'` on the left by `M` acts on representatives as `M.X ◁ g.hom`. -/
+/-- Whiskering $`g : N \longrightarrow N'` on the left by {lean}`M` acts on representatives as
+{lean}`M.X ◁ g.hom`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_whiskerLeft_hom (M : Mod C A) {N N' : Mod C A} (g : N ⟶ N') :
     tensorπ M N ≫ (M ◁ g).hom = M.X ◁ g.hom ≫ tensorπ M N' := by
@@ -250,7 +272,8 @@ theorem tensorπ_whiskerLeft_hom (M : Mod C A) {N N' : Mod C A} (g : N ⟶ N') :
   rw [h, ← Category.assoc, tensorπ_toBimodTensorObjIso_inv_hom,
     Bimod.tensorπ_whiskerLeft_hom_assoc, tensorπ_toBimodTensorObjIso_hom_hom, toBimod_map_hom]
 
-/-- Whiskering `f : M ⟶ M'` on the right by `N` acts on representatives as `f.hom ▷ N.X`. -/
+/-- Whiskering $`f : M \longrightarrow M'` on the right by {lean}`N` acts on representatives as
+{lean}`f.hom ▷ N.X`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_whiskerRight_hom {M M' : Mod C A} (f : M ⟶ M') (N : Mod C A) :
     tensorπ M N ≫ (f ▷ N).hom = f.hom ▷ N.X ≫ tensorπ M' N := by
@@ -261,15 +284,15 @@ theorem tensorπ_whiskerRight_hom {M M' : Mod C A} (f : M ⟶ M') (N : Mod C A) 
   rw [h, ← Category.assoc, tensorπ_toBimodTensorObjIso_inv_hom,
     Bimod.tensorπ_whiskerRight_hom_assoc, tensorπ_toBimodTensorObjIso_hom_hom, toBimod_map_hom]
 
-/-- The tensor product of `f : M ⟶ M'` and `g : N ⟶ N'` acts on representatives as
-`f.hom ⊗ₘ g.hom`. -/
+/-- The tensor product of $`f : M \longrightarrow M'` and $`g : N \longrightarrow N'` acts on
+representatives as {lean}`f.hom ⊗ₘ g.hom`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_tensorHom_hom {M M' N N' : Mod C A} (f : M ⟶ M') (g : N ⟶ N') :
     tensorπ M N ≫ (f ⊗ₘ g).hom = (f.hom ⊗ₘ g.hom) ≫ tensorπ M' N' := by
   simp [MonoidalCategory.tensorHom_def]
 
-/-- The associator of `M ⊗_A N ⊗_A P` acts on representatives in `M.X ⊗ N.X ⊗ P.X` as the
-associator of the underlying objects. -/
+/-- The associator of $`M \otimes_A N \otimes_A P` acts on representatives in
+{lean}`M.X ⊗ N.X ⊗ P.X` as the associator of the underlying objects. -/
 @[reassoc]
 theorem tensorπ_associator_hom_hom (M N P : Mod C A) :
     tensorπ M N ▷ P.X ≫ tensorπ (M ⊗ N) P ≫ (α_ M N P).hom.hom =
@@ -295,8 +318,8 @@ theorem tensorπ_associator_hom_hom (M N P : Mod C A) :
   exact congrArg (fun f ↦ (α_ M.X N.X P.X).hom ≫ M.X ◁ tensorπ N P ≫ f)
     (tensorπ_toBimodTensorObjIso_hom_hom M (N ⊗ P))
 
-/-- The inverse associator of `M ⊗_A (N ⊗_A P)` acts on representatives in `M.X ⊗ N.X ⊗ P.X` as
-the inverse associator of the underlying objects. -/
+/-- The inverse associator of $`M \otimes_A (N \otimes_A P)` acts on representatives in
+{lean}`M.X ⊗ N.X ⊗ P.X` as the inverse associator of the underlying objects. -/
 @[reassoc]
 theorem tensorπ_associator_inv_hom (M N P : Mod C A) :
     M.X ◁ tensorπ N P ≫ tensorπ M (N ⊗ P) ≫ (α_ M N P).inv.hom =
@@ -310,7 +333,8 @@ omit [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft 
 private lemma toBimodRegularIso_hom_hom_eq_id : (toBimodRegularIso (A := A)).hom.hom = 𝟙 A :=
   toBimodRegularIso_hom_hom.trans (eqToHom_refl _ _)
 
-/-- The left unitor of `𝟙_ ⊗_A M` is induced by the action `γ[A, M.X]` of `A` on `M`. -/
+/-- The left unitor of $`\mathbb{1} \otimes_A M` is induced by the action {lean}`γ[A, M.X]` of
+{lean}`A` on {lean}`M`. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_leftUnitor_hom_hom (M : Mod C A) :
     tensorπ (𝟙_ (Mod C A)) M ≫ (λ_ M).hom.hom = γ[A, M.X] := by
@@ -327,8 +351,8 @@ theorem tensorπ_leftUnitor_hom_hom (M : Mod C A) :
   -- which are `A` only after unfolding, so `id_whiskerRight` is applied up to unfolding.
   exact (congrArg (· ≫ γ[A, M.X]) (id_whiskerRight A M.X)).trans (Category.id_comp _)
 
-/-- The right unitor of `M ⊗_A 𝟙_` is induced by the action of `A` on `M` precomposed with the
-inverse braiding. -/
+/-- The right unitor of $`M \otimes_A \mathbb{1}` is induced by the action of {lean}`A` on {lean}`M`
+precomposed with the inverse braiding. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_rightUnitor_hom_hom (M : Mod C A) :
     tensorπ M (𝟙_ (Mod C A)) ≫ (ρ_ M).hom.hom = (β_ A M.X).inv ≫ γ[A, M.X] := by

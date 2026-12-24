@@ -13,91 +13,102 @@ public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 public import TauCeti.CategoryTheory.Monoidal.Action.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Closed
 public import TauCeti.CategoryTheory.Monoidal.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible objects of a monoidal category
 
-An object `X` of a monoidal category `C` is *invertible*
-(`CategoryTheory.MonoidalCategory.IsInvertible`) when tensoring on the left with `X` is an
-equivalence of categories. Invertible objects are the objects of `C` that have a tensor inverse,
-an object `Y` with `X ⊗ Y ≅ 𝟙_ C` and `Y ⊗ X ≅ 𝟙_ C`, and their isomorphism classes are the units
-of the monoid structure of Mathlib's `CategoryTheory.Skeleton C`, through whose group of units
-Mathlib defines the Picard group `CommRing.Pic` of a commutative ring. Examples are line bundles
-among quasicoherent sheaves, and the shifts `𝟙[n]` of the unit in a derived category with its
-derived tensor product.
+An object $`X` of a monoidal category $`C` is _invertible_
+({forward}`CategoryTheory.MonoidalCategory.IsInvertible`) when tensoring on the left with $`X` is an
+equivalence of categories. Invertible objects are the objects of $`C` that have a tensor inverse, an
+object $`Y` with $`X \otimes Y \cong 𝟙_C` and $`Y \otimes X \cong 𝟙_C`, and their isomorphism
+classes are the units of the monoid structure of Mathlib's {name}`CategoryTheory.Skeleton` of $`C`,
+through whose group of units Mathlib defines the Picard group
+{name (scope := "Mathlib.RingTheory.PicardGroup")}`CommRing.Pic` of a commutative ring. Examples are
+line bundles among quasicoherent sheaves, and the shifts $`𝟙[n]` of the unit in a derived category
+with its derived tensor product.
 
 ## Tensoring with an object with a tensor inverse
 
-Let `e₁ : L ⊗ M ≅ 𝟙_ C` and `e₂ : M ⊗ L ≅ 𝟙_ C`. Tensoring on the right with `L` is then inverse to
-tensoring on the right with `M`, up to the natural isomorphisms
-`X ≅ X ⊗ 𝟙_ C ≅ X ⊗ (L ⊗ M) ≅ (X ⊗ L) ⊗ M` and `(X ⊗ M) ⊗ L ≅ X ⊗ (M ⊗ L) ≅ X ⊗ 𝟙_ C ≅ X`, so it
-is an autoequivalence of `C`; on the left this is Tau Ceti's
-`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeftEquivOfIso` for the action of `C` on
-itself.  In particular `L` can be moved across a morphism: `(X ⟶ Y ⊗ M) ≃ (X ⊗ L ⟶ Y)`, and this
-bijection is `R`-linear when `C` is a monoidal `R`-linear category.
+Let $`e_1 : L \otimes M \cong 𝟙_C` and $`e_2 : M \otimes L \cong 𝟙_C`. Tensoring on the right with
+$`L` is then inverse to tensoring on the right with $`M`, up to the natural isomorphisms
+$`X \cong X \otimes 𝟙_C \cong X \otimes (L \otimes M) \cong (X \otimes L) \otimes M` and
+$`(X \otimes M) \otimes L \cong X \otimes (M \otimes L) \cong X \otimes 𝟙_C \cong X`, so it is an
+autoequivalence of $`C`; on the left this is Tau Ceti's
+{name}`CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionLeftEquivOfIso` for the action of
+$`C` on itself. In particular $`L` can be moved across a morphism:
+$`(X \longrightarrow Y \otimes M) \simeq (X \otimes L \longrightarrow Y)`, and this bijection is
+$`R`-linear when $`C` is a monoidal $`R`-linear category.
 
 The typical example is a pair of one-dimensional representations whose characters multiply to the
 trivial character, such as the sign representation of a symmetric group paired with itself:
 twisting by the sign moves between the two sides of a space of intertwiners.
 
-No compatibility between `e₁`, `e₂` and the associator is needed:
-`CategoryTheory.Equivalence.mk` corrects the unit so that the triangle identities hold.  This is
-what distinguishes the bijection from Mathlib's `CategoryTheory.tensorRightHomEquiv`, which needs
-an exact pairing of `L` with `M`, that is, evaluation and coevaluation satisfying the zigzag
-identities.  For the same reason only the counit has a closed form; the unit is Mathlib's
-`CategoryTheory.Equivalence.adjointifyη` of `e₁`, and the inverse bijection is read through it
-(`CategoryTheory.MonoidalCategory.tensorRightHomEquivOfIso_symm_apply`).
+No compatibility between $`e_1`, $`e_2` and the associator is needed:
+{name}`CategoryTheory.Equivalence.mk` corrects the unit so that the triangle identities hold. This
+is what distinguishes the bijection from Mathlib's {name}`CategoryTheory.tensorRightHomEquiv`, which
+needs an exact pairing of $`L` with $`M`, that is, evaluation and coevaluation satisfying the zigzag
+identities. For the same reason only the counit has a closed form; the unit is Mathlib's
+{name}`CategoryTheory.Equivalence.adjointifyη` of $`e_1`, and the inverse bijection is read through
+it ({forward}`CategoryTheory.MonoidalCategory.tensorRightHomEquivOfIso_symm_apply`).
 
 ## Invertible objects
 
 Invertibility is equivalently the existence of a tensor inverse
-(`CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`), and equivalently says that
-tensoring on the right with `X` is an equivalence
-(`CategoryTheory.MonoidalCategory.isInvertible_iff_isEquivalence_tensorRight`). The unit is
+({forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`), and equivalently
+says that tensoring on the right with $`X` is an equivalence
+({forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_isEquivalence_tensorRight`). The unit is
 invertible, invertible objects are closed under tensor products and isomorphisms, and strong
 monoidal functors preserve them.
 
-A tensor inverse is a dual: from `e₁ : X ⊗ Y ≅ 𝟙_ C` and `e₂ : Y ⊗ X ≅ 𝟙_ C` the adjoint
-equivalences of Mathlib's bicategories, applied to the one-object bicategory of `C`, correct
-`e₂` into the evaluation of an exact pairing of `X` with `Y` whose coevaluation is `e₁⁻¹`
-(`CategoryTheory.exactPairingOfIso`). In particular, in a closed monoidal category, Tau Ceti's
-`TauCeti.ihomUnitIso` applied to the pairing `exactPairingOfIso e₂ e₁` identifies the internal hom
-`(X ⟶[C] 𝟙_ C)` with the inverse `Y` (`CategoryTheory.ihomUnitIsoOfIso`).
+A tensor inverse is a dual: from $`e_1 : X \otimes Y \cong 𝟙_C` and $`e_2 : Y \otimes X \cong 𝟙_C`
+the adjoint equivalences of Mathlib's bicategories, applied to the one-object bicategory of $`C`,
+correct $`e_2` into the evaluation of an exact pairing of $`X` with $`Y` whose coevaluation is
+$`e_1^{-1}` ({forward}`CategoryTheory.exactPairingOfIso`). In particular, in a closed monoidal
+category, Tau Ceti's {name}`TauCeti.ihomUnitIso` applied to the pairing
+$`\operatorname{exactPairingOfIso}(e_2, e_1)` identifies the internal hom
+$`(X \longrightarrow[C] 𝟙_C)` with the inverse $`Y` ({forward}`CategoryTheory.ihomUnitIsoOfIso`).
 
-In a braided monoidal category, the endomorphisms of `X ⊗ X` of an invertible object `X` are the
-scalars `𝟙_ C ⟶ 𝟙_ C` acting on it, so the self-braiding `β_ X X` is the action of a unique scalar
-(`CategoryTheory.MonoidalCategory.selfBraidingScalar`). In a symmetric monoidal category this
-scalar squares to the identity. In a derived category of modules with the Koszul sign rule it is
-`-1` on the shift `𝟙[1]` of the unit; that computation is not part of this file.
+In a braided monoidal category, the endomorphisms of $`X \otimes X` of an invertible object $`X` are
+the scalars $`𝟙_C \longrightarrow 𝟙_C` acting on it, so the self-braiding $`\beta_X X` is the action
+of a unique scalar ({forward}`CategoryTheory.MonoidalCategory.selfBraidingScalar`). In a symmetric
+monoidal category this scalar squares to the identity. In a derived category of modules with the
+Koszul sign rule it is $`-1` on the shift $`𝟙[1]` of the unit; that computation is not part of this
+file.
 
 ## Main definitions
 
-* `CategoryTheory.MonoidalCategory.tensorRightEquivalenceOfIso`: the autoequivalence `- ⊗ L`,
-  with inverse `- ⊗ M`.
-* `CategoryTheory.MonoidalCategory.tensorRightHomEquivOfIso`: the bijection
-  `(X ⟶ Y ⊗ M) ≃ (X ⊗ L ⟶ Y)`.
-* `CategoryTheory.MonoidalCategory.tensorRightHomLinearEquivOfIso`: the same bijection, as an
-  `R`-linear equivalence.
-* `CategoryTheory.MonoidalCategory.IsInvertible`: invertible objects.
-* `CategoryTheory.exactPairingOfIso`: the exact pairing of an object with its tensor inverse.
-* `CategoryTheory.ihomUnitIsoOfIso`: in a closed monoidal category, `(X ⟶[C] 𝟙_ C) ≅ Y` for a
-  tensor inverse `Y` of `X`.
-* `CategoryTheory.MonoidalCategory.selfBraidingScalar`: the scalar by which the self-braiding of
-  an invertible object acts.
+* {forward}`CategoryTheory.MonoidalCategory.tensorRightEquivalenceOfIso`: the autoequivalence
+  $`- \otimes L`, with inverse $`- \otimes M`.
+* {forward}`CategoryTheory.MonoidalCategory.tensorRightHomEquivOfIso`: the bijection
+  $`(X \longrightarrow Y \otimes M) \simeq (X \otimes L \longrightarrow Y)`.
+* {forward}`CategoryTheory.MonoidalCategory.tensorRightHomLinearEquivOfIso`: the same bijection, as
+  an $`R`-linear equivalence.
+* {forward}`CategoryTheory.MonoidalCategory.IsInvertible`: invertible objects.
+* {forward}`CategoryTheory.exactPairingOfIso`: the exact pairing of an object with its tensor
+  inverse.
+* {forward}`CategoryTheory.ihomUnitIsoOfIso`: in a closed monoidal category,
+  $`(X \longrightarrow[C] 𝟙_C) \cong Y` for a tensor inverse $`Y` of $`X`.
+* {forward}`CategoryTheory.MonoidalCategory.selfBraidingScalar`: the scalar by which the
+  self-braiding of an invertible object acts.
 
 ## Main results
 
-* `CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`: invertible objects are the
-  objects with a tensor inverse;
-* `CategoryTheory.MonoidalCategory.isInvertible_iff_isUnit_toSkeleton`: invertible objects are the
-  objects whose isomorphism class is a unit of the monoid `Skeleton C`;
-* `CategoryTheory.MonoidalCategory.eq_selfBraidingScalar_iff`: uniqueness of the scalar acting as
-  the self-braiding, and `CategoryTheory.MonoidalCategory.selfBraidingScalar_comp_self`: it squares
-  to the identity in a symmetric monoidal category.
+* {forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`: invertible objects
+  are the objects with a tensor inverse;
+* {forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_isUnit_toSkeleton`: invertible objects
+  are the objects whose isomorphism class is a unit of the monoid {name}`CategoryTheory.Skeleton` of
+  $`C`;
+* {forward}`CategoryTheory.MonoidalCategory.eq_selfBraidingScalar_iff`: uniqueness of the scalar
+  acting as the self-braiding, and
+  {forward}`CategoryTheory.MonoidalCategory.selfBraidingScalar_comp_self`: it squares to the
+  identity in a symmetric monoidal category.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.11.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.11.
 -/
 
 public section
@@ -108,13 +119,15 @@ namespace MonoidalCategory
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] {L M : C}
 
-/-- **Tensoring on the right with an object `L` with inverse `M` is an autoequivalence of `C`,
-with inverse `- ⊗ M`.**  The counit is `(X ⊗ M) ⊗ L ≅ X ⊗ (M ⊗ L) ≅ X ⊗ 𝟙_ C ≅ X`, and the unit
-is the adjointification of `X ≅ X ⊗ 𝟙_ C ≅ X ⊗ (L ⊗ M) ≅ (X ⊗ L) ⊗ M`.
+/-- *Tensoring on the right with an object {lean}`L` with inverse {lean}`M` is an autoequivalence of
+{lean}`C`, with inverse $`- \otimes M`.* The counit is
+$`(X \otimes M) \otimes L \cong X \otimes (M \otimes L) \cong X \otimes 𝟙_C \cong X`, and the unit
+is the adjointification of
+$`X \cong X \otimes 𝟙_C \cong X \otimes (L \otimes M) \cong (X \otimes L) \otimes M`.
 
-The body is exposed so that `functor` and `inverse` reduce to `tensorRight L` and
-`tensorRight M` outside this file: the unit and counit lemmas below only typecheck after that
-reduction. -/
+The body is exposed so that {name}`CategoryTheory.Equivalence.functor` and
+{name}`CategoryTheory.Equivalence.inverse` reduce to {lean}`tensorRight L` and {lean}`tensorRight M`
+outside this file: the unit and counit lemmas below only typecheck after that reduction. -/
 @[expose]
 noncomputable def tensorRightEquivalenceOfIso (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C) : C ≌ C :=
   Equivalence.mk (tensorRight L) (tensorRight M)
@@ -131,7 +144,8 @@ theorem tensorRightEquivalenceOfIso_inverse (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ :
     (tensorRightEquivalenceOfIso e₁ e₂).inverse = tensorRight M :=
   (rfl)
 
-/-- The counit of `tensorRightEquivalenceOfIso` is `(X ⊗ M) ⊗ L ≅ X ⊗ (M ⊗ L) ≅ X ⊗ 𝟙_ C ≅ X`. -/
+/-- The counit of {name}`tensorRightEquivalenceOfIso` is
+$`(X \otimes M) \otimes L \cong X \otimes (M \otimes L) \cong X \otimes 𝟙_C \cong X`. -/
 @[simp]
 theorem tensorRightEquivalenceOfIso_counitIso_hom_app (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C)
     (X : C) :
@@ -139,8 +153,8 @@ theorem tensorRightEquivalenceOfIso_counitIso_hom_app (e₁ : L ⊗ M ≅ 𝟙_ 
       (α_ X M L).hom ≫ X ◁ e₂.hom ≫ (ρ_ X).hom := by
   simp [tensorRightEquivalenceOfIso, Equivalence.mk]
 
-/-- The inverse counit of `tensorRightEquivalenceOfIso` is
-`X ≅ X ⊗ 𝟙_ C ≅ X ⊗ (M ⊗ L) ≅ (X ⊗ M) ⊗ L`. -/
+/-- The inverse counit of {name}`tensorRightEquivalenceOfIso` is
+$`X \cong X \otimes 𝟙_C \cong X \otimes (M \otimes L) \cong (X \otimes M) \otimes L`. -/
 @[simp]
 theorem tensorRightEquivalenceOfIso_counitIso_inv_app (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C)
     (X : C) :
@@ -148,8 +162,9 @@ theorem tensorRightEquivalenceOfIso_counitIso_inv_app (e₁ : L ⊗ M ≅ 𝟙_ 
       (ρ_ X).inv ≫ X ◁ e₂.inv ≫ (α_ X M L).inv := by
   simp [tensorRightEquivalenceOfIso, Equivalence.mk]
 
-/-- **An invertible object `L` with inverse `M` moves across a morphism**: `f : X ⟶ Y ⊗ M`
-corresponds to `f ▷ L` followed by `(Y ⊗ M) ⊗ L ≅ Y`. -/
+/-- *An invertible object {lean}`L` with inverse {lean}`M` moves across a morphism*:
+$`f : X \longrightarrow Y \otimes M` corresponds to $`f \triangleright L` followed by
+$`(Y \otimes M) \otimes L \cong Y`. -/
 noncomputable def tensorRightHomEquivOfIso (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C) (X Y : C) :
     (X ⟶ Y ⊗ M) ≃ (X ⊗ L ⟶ Y) :=
   ((tensorRightEquivalenceOfIso e₁ e₂).fullyFaithfulFunctor.homEquiv).trans
@@ -161,9 +176,9 @@ theorem tensorRightHomEquivOfIso_apply (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M �
   simp [tensorRightHomEquivOfIso, Iso.homToEquiv, tensorRightEquivalenceOfIso,
     Functor.FullyFaithful.homEquiv, Equivalence.mk]
 
-/-- The inverse of `tensorRightHomEquivOfIso` sends `g : X ⊗ L ⟶ Y` to the preimage under
-`- ⊗ L` of `g` followed by the inverse counit `Y ≅ (Y ⊗ M) ⊗ L`, read through the unit of
-`tensorRightEquivalenceOfIso`. -/
+/-- The inverse of {name}`tensorRightHomEquivOfIso` sends $`g : X \otimes L \longrightarrow Y` to
+the preimage under $`- \otimes L` of {lean}`g` followed by the inverse counit
+$`Y \cong (Y \otimes M) \otimes L`, read through the unit of {name}`tensorRightEquivalenceOfIso`. -/
 theorem tensorRightHomEquivOfIso_symm_apply (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C) {X Y : C}
     (g : X ⊗ L ⟶ Y) :
     (tensorRightHomEquivOfIso e₁ e₂ X Y).symm g =
@@ -178,8 +193,8 @@ section Linear
 variable (R : Type*) [Semiring R] [Preadditive C] [Linear R C] [MonoidalPreadditive C]
   [MonoidalLinear R C]
 
-/-- **The bijection `(X ⟶ Y ⊗ M) ≃ (X ⊗ L ⟶ Y)` of `tensorRightHomEquivOfIso` is `R`-linear** in a
-monoidal `R`-linear category. -/
+/-- *The bijection $`(X \longrightarrow Y \otimes M) \simeq (X \otimes L \longrightarrow Y)` of
+{name}`tensorRightHomEquivOfIso` is {lean}`R`-linear* in a monoidal {lean}`R`-linear category. -/
 noncomputable def tensorRightHomLinearEquivOfIso (e₁ : L ⊗ M ≅ 𝟙_ C) (e₂ : M ⊗ L ≅ 𝟙_ C)
     (X Y : C) : (X ⟶ Y ⊗ M) ≃ₗ[R] (X ⊗ L ⟶ Y) where
   __ := tensorRightHomEquivOfIso e₁ e₂ X Y
@@ -222,11 +237,11 @@ end Linear
 
 /-! ### Invertible objects -/
 
-/-- An object `X` of a monoidal category is *invertible* if tensoring on the left with `X` is an
-equivalence of categories. Equivalently `X` has a tensor inverse
-(`CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`), and equivalently
-tensoring on the right with `X` is an equivalence
-(`CategoryTheory.MonoidalCategory.isInvertible_iff_isEquivalence_tensorRight`). -/
+/-- An object {lean}`X` of a monoidal category is _invertible_ if tensoring on the left with
+{lean}`X` is an equivalence of categories. Equivalently {lean}`X` has a tensor inverse
+({forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_exists_tensorIso`), and equivalently
+tensoring on the right with {lean}`X` is an equivalence
+({forward}`CategoryTheory.MonoidalCategory.isInvertible_iff_isEquivalence_tensorRight`). -/
 class IsInvertible (X : C) : Prop where
   /-- Tensoring on the left with an invertible object is an equivalence. -/
   isEquivalence_tensorLeft : (tensorLeft X).IsEquivalence
@@ -287,8 +302,8 @@ theorem IsInvertible.of_iso (e : X ≅ Y) [IsInvertible X] : IsInvertible Y wher
 theorem isInvertible_iff_of_iso (e : X ≅ Y) : IsInvertible X ↔ IsInvertible Y :=
   ⟨fun _ ↦ .of_iso e, fun _ ↦ .of_iso e.symm⟩
 
-/-- **Invertible objects are the units of the skeleton.** An object is invertible exactly when its
-isomorphism class is a unit of the monoid `Skeleton C`, whose multiplication is the tensor
+/-- *Invertible objects are the units of the skeleton.* An object is invertible exactly when its
+isomorphism class is a unit of the monoid {lean}`Skeleton C`, whose multiplication is the tensor
 product. -/
 theorem isInvertible_iff_isUnit_toSkeleton (X : C) :
     IsInvertible X ↔ IsUnit (toSkeleton X) := by
@@ -314,25 +329,27 @@ section Braided
 
 variable [BraidedCategory C] (X : C) [IsInvertible X]
 
-/-- The scalar by which the self-braiding `β_ X X` of an invertible object acts: the unique
-`ε : 𝟙_ C ⟶ 𝟙_ C` with `(β_ X X).hom = (ρ_ (X ⊗ X)).inv ≫ (X ⊗ X) ◁ ε ≫ (ρ_ (X ⊗ X)).hom`
-(`CategoryTheory.MonoidalCategory.eq_selfBraidingScalar_iff`). It exists and is unique because
-tensoring with the invertible object `X ⊗ X` is fully faithful. -/
+/-- The scalar by which the self-braiding {lean}`β_ X X` of an invertible object acts: the unique
+$`\varepsilon : 𝟙_C \longrightarrow 𝟙_C` with
+{lean}`fun ε : 𝟙_ C ⟶ 𝟙_ C => (β_ X X).hom = (ρ_ (X ⊗ X)).inv ≫ (X ⊗ X) ◁ ε ≫ (ρ_ (X ⊗ X)).hom`
+({forward}`CategoryTheory.MonoidalCategory.eq_selfBraidingScalar_iff`). It exists and is unique
+because tensoring with the invertible object $`X \otimes X` is fully faithful. -/
 noncomputable def selfBraidingScalar : 𝟙_ C ⟶ 𝟙_ C :=
   (tensorLeft (X ⊗ X)).preimage ((ρ_ (X ⊗ X)).hom ≫ (β_ X X).hom ≫ (ρ_ (X ⊗ X)).inv)
 
-/-- The defining property of `selfBraidingScalar`, read through the right unitor. -/
+/-- The defining property of {name}`selfBraidingScalar`, read through the right unitor. -/
 theorem whiskerLeft_selfBraidingScalar :
     (X ⊗ X) ◁ selfBraidingScalar X = (ρ_ (X ⊗ X)).hom ≫ (β_ X X).hom ≫ (ρ_ (X ⊗ X)).inv :=
   (tensorLeft (X ⊗ X)).map_preimage _
 
-/-- The self-braiding of an invertible object is the action of `selfBraidingScalar`. -/
+/-- The self-braiding of an invertible object is the action of {name}`selfBraidingScalar`. -/
 theorem braiding_eq_selfBraidingScalar :
     (β_ X X).hom = (ρ_ (X ⊗ X)).inv ≫ (X ⊗ X) ◁ selfBraidingScalar X ≫ (ρ_ (X ⊗ X)).hom := by
   rw [whiskerLeft_selfBraidingScalar]
   simp
 
-/-- `selfBraidingScalar X` is the only scalar acting on `X ⊗ X` as the self-braiding. -/
+/-- {lean}`selfBraidingScalar X` is the only scalar acting on $`X \otimes X` as the self-braiding.
+-/
 theorem eq_selfBraidingScalar_iff (ε : 𝟙_ C ⟶ 𝟙_ C) :
     ε = selfBraidingScalar X ↔
       (β_ X X).hom = (ρ_ (X ⊗ X)).inv ≫ (X ⊗ X) ◁ ε ≫ (ρ_ (X ⊗ X)).hom := by
@@ -369,13 +386,14 @@ open MonoidalCategory
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] {X Y : C}
 
-/-- **An object with a tensor inverse is dualizable.** Isomorphisms `e₁ : X ⊗ Y ≅ 𝟙_ C` and
-`e₂ : Y ⊗ X ≅ 𝟙_ C` give an exact pairing of `X` with `Y` whose coevaluation is `e₁⁻¹`. Its
-evaluation is `e₂` corrected by the zigzag of `e₂⁻¹` and `e₁` (the inverse of the zigzag of `e₁⁻¹`
-and `e₂`), so that the zigzag identities hold; this is Mathlib's
-`CategoryTheory.Bicategory.adjointifyCounit` in the one-object bicategory of `C`.
+/-- *An object with a tensor inverse is dualizable.* Isomorphisms $`e_1 : X \otimes Y \cong 𝟙_C` and
+$`e_2 : Y \otimes X \cong 𝟙_C` give an exact pairing of {lean}`X` with {lean}`Y` whose coevaluation
+is $`e_1^{-1}`. Its evaluation is {lean}`e₂` corrected by the zigzag of $`e_2^{-1}` and {lean}`e₁`
+(the inverse of the zigzag of $`e_1^{-1}` and {lean}`e₂`), so that the zigzag identities hold; this
+is Mathlib's {name}`CategoryTheory.Bicategory.adjointifyCounit` in the one-object bicategory of
+{lean}`C`.
 
-Not an instance: `Y` and both isomorphisms are choices. -/
+Not an instance: {lean}`Y` and both isomorphisms are choices. -/
 @[instance_reducible]
 noncomputable def exactPairingOfIso (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) :
     ExactPairing X Y where
@@ -399,14 +417,15 @@ noncomputable def exactPairingOfIso (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X
     -- unitors are by definition those of `C`
     exact h
 
-/-- The coevaluation of the exact pairing of an object with its tensor inverse is `e₁⁻¹`. -/
+/-- The coevaluation of the exact pairing of an object with its tensor inverse is $`e_1^{-1}`. -/
 @[simp]
 theorem exactPairingOfIso_coevaluation (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) :
     @ExactPairing.coevaluation C _ _ X Y (exactPairingOfIso e₁ e₂) = e₁.inv :=
   (rfl)
 
-/-- The evaluation of the exact pairing of an object with its tensor inverse is `e₂`, corrected
-by the zigzag of `e₂⁻¹` and `e₁` (the inverse of the zigzag of `e₁⁻¹` and `e₂`). -/
+/-- The evaluation of the exact pairing of an object with its tensor inverse is {lean}`e₂`,
+corrected by the zigzag of $`e_2^{-1}` and {lean}`e₁` (the inverse of the zigzag of $`e_1^{-1}` and
+{lean}`e₂`). -/
 @[simp]
 theorem exactPairingOfIso_evaluation (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) :
     @ExactPairing.evaluation C _ _ X Y (exactPairingOfIso e₁ e₂) =
@@ -414,15 +433,15 @@ theorem exactPairingOfIso_evaluation (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ 
   (rfl)
 
 /-- In a closed monoidal category, the internal hom from an object with a tensor inverse into the
-unit is the inverse: Tau Ceti's `TauCeti.ihomUnitIso` for the exact pairing
-`exactPairingOfIso e₂ e₁` of `Y` with `X`. -/
+unit is the inverse: Tau Ceti's {name}`TauCeti.ihomUnitIso` for the exact pairing
+{lean}`exactPairingOfIso e₂ e₁` of {lean}`Y` with {lean}`X`. -/
 noncomputable def ihomUnitIsoOfIso (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) [Closed X] :
     (X ⟶[C] 𝟙_ C) ≅ Y :=
   letI := exactPairingOfIso e₂ e₁
   TauCeti.ihomUnitIso Y X
 
-/-- The comparison `Y ⟶ (X ⟶[C] 𝟙_ C)` is the transpose of the evaluation of the exact pairing
-`exactPairingOfIso e₂ e₁`. -/
+/-- The comparison $`Y \longrightarrow (X \longrightarrow[C] 𝟙_C)` is the transpose of the
+evaluation of the exact pairing {lean}`exactPairingOfIso e₂ e₁`. -/
 theorem ihomUnitIsoOfIso_inv (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) [Closed X] :
     (ihomUnitIsoOfIso e₁ e₂).inv =
       MonoidalClosed.curry

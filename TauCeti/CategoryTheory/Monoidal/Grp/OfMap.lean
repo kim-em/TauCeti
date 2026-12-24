@@ -7,35 +7,40 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Grp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid and group axioms after a monoidal functor
 
-Let `F : C ⥤ D` be a monoidal functor and let `X : C` carry candidate structure morphisms
-`one : 𝟙_ C ⟶ X`, `mul : X ⊗ X ⟶ X` (and `inv : X ⟶ X`), not assumed to satisfy any axioms. This
-file compares these data with monoid (group) object structures on `F.obj X`, in both directions.
+Let $`F : C \to D` be a monoidal functor and let $`X : C` carry candidate structure morphisms
+$`\operatorname{one} : \mathbb{1}_C \to X`, $`\operatorname{mul} : X \otimes X \to X` (and
+$`\operatorname{inv} : X \to X`), not assumed to satisfy any axioms. This file compares these data
+with monoid (group) object structures on $`F(X)`, in both directions.
 
-* If the images of the data under `F` are the structure morphisms of a monoid (group) object
-  `F.obj X`, then each axiom holds for the data on `X` after applying `F`
-  (`CategoryTheory.Functor.map_one_mul` and its companions).
-* Conversely, if each axiom holds for the data on `X` after applying `F`, the images of the data
-  make `F.obj X` a monoid (group) object (`CategoryTheory.Functor.monObjObjOfMap`,
-  `CategoryTheory.Functor.grpObjObjOfMap`). When the axioms already hold on `X` this is Mathlib's
-  `CategoryTheory.Functor.monObjObj` (`CategoryTheory.Functor.grpObjObj`), whose construction and
-  proofs these follow.
-* For a morphism `f` of monoid objects, `F.map f` is a homomorphism exactly when the equations
-  expressing that `f` is one hold after applying `F`
-  (`CategoryTheory.Functor.isMonHom_map_iff_map_eq`).
-* A monoidal natural transformation `τ : F ⟶ G` is a homomorphism `F.obj X ⟶ G.obj X` between
-  monoid objects whose structure morphisms are the images of the same data on `X`
-  (`CategoryTheory.NatTrans.isMonHom_app`).
+* If the images of the data under $`F` are the structure morphisms of a monoid (group) object
+  $`F(X)`, then each axiom holds for the data on $`X` after applying $`F`
+  ({forward}`CategoryTheory.Functor.map_one_mul` and its companions).
+* Conversely, if each axiom holds for the data on $`X` after applying $`F`, the images of the data
+  make $`F(X)` a monoid (group) object ({forward}`CategoryTheory.Functor.monObjObjOfMap`,
+  {forward}`CategoryTheory.Functor.grpObjObjOfMap`). When the axioms already hold on $`X` this is
+  Mathlib's {name}`CategoryTheory.Functor.monObjObj` ({name}`CategoryTheory.Functor.grpObjObj`),
+  whose construction and proofs these follow.
+* For a morphism $`f` of monoid objects, $`F(f)` is a homomorphism exactly when the equations
+  expressing that $`f` is one hold after applying $`F`
+  ({forward}`CategoryTheory.Functor.isMonHom_map_iff_map_eq`).
+* A monoidal natural transformation $`\tau : F \longrightarrow G` is a homomorphism
+  $`F(X) \to G(X)` between monoid objects whose structure morphisms are the images of the same
+  data on $`X` ({forward}`CategoryTheory.NatTrans.isMonHom_app`).
 
 The first statement lets a faithful functor reflect the axioms
-(`CategoryTheory.Functor.monObjOfFaithful`). Together, the statements move monoid and group
-objects along functors which are not faithful, such as the base change functors from a member of a
-cofiltered system of schemes to its limit: a group law over the limit is spread out to a member by
-lifting its structure morphisms and then the equalities expressing its axioms, and a homomorphism
-by spreading out the equalities expressing that it is one.
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Grp.Faithful")}`CategoryTheory.Functor.monObjOfFaithful`).
+Together, the statements move monoid and group objects along functors which are not faithful, such
+as the base change functors from a member of a cofiltered system of schemes to its limit: a group
+law over the limit is spread out to a member by lifting its structure morphisms and then the
+equalities expressing its axioms, and a homomorphism by spreading out the equalities expressing that
+it is one.
 -/
 
 public section
@@ -56,22 +61,22 @@ section OplaxMonoidal
 
 variable [F.OplaxMonoidal] {X : C} [MonObj (F.obj X)] {one : 𝟙_ C ⟶ X} {mul : X ⊗ X ⟶ X}
 
-/-- If `one` and `mul` lift the unit and the multiplication of `F.obj X`, then the left unit
-axiom holds for them after applying `F`. -/
+/-- If {name}`one` and {name}`mul` lift the unit and the multiplication of {lean}`F.obj X`, then the
+left unit axiom holds for them after applying {lean}`F`. -/
 theorem map_one_mul (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) :
     F.map (one ▷ X ≫ mul) = F.map (λ_ X).hom := by
   simp [h_one, h_mul, ← δ_natural_left_assoc]
 
-/-- If `one` and `mul` lift the unit and the multiplication of `F.obj X`, then the right unit
-axiom holds for them after applying `F`. -/
+/-- If {name}`one` and {name}`mul` lift the unit and the multiplication of {lean}`F.obj X`, then the
+right unit axiom holds for them after applying {lean}`F`. -/
 theorem map_mul_one (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) :
     F.map (X ◁ one ≫ mul) = F.map (ρ_ X).hom := by
   simp [h_one, h_mul, ← δ_natural_right_assoc]
 
-/-- If `mul` lifts the multiplication of `F.obj X`, then the associativity axiom holds for it
-after applying `F`. -/
+/-- If {name}`mul` lifts the multiplication of {lean}`F.obj X`, then the associativity axiom holds
+for it after applying {lean}`F`. -/
 theorem map_mul_assoc (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) :
     F.map (mul ▷ X ≫ mul) = F.map ((α_ X X X).hom ≫ X ◁ mul ≫ mul) := by
   simp [h_mul, ← δ_natural_left_assoc, ← δ_natural_right_assoc]
@@ -84,9 +89,9 @@ open scoped Obj
 
 variable [F.Monoidal] {X Y : C} [MonObj X] [MonObj Y]
 
-/-- For a monoidal functor `F` and a morphism `f` of monoid objects, `F.map f` is a homomorphism
-between the image monoid objects exactly when the two homomorphism equations for `f` hold after
-applying `F`. -/
+/-- For a monoidal functor {lean}`F` and a morphism {lean}`f` of monoid objects, {lean}`F.map f` is
+a homomorphism between the image monoid objects exactly when the two homomorphism equations for
+{lean}`f` hold after applying {lean}`F`. -/
 theorem isMonHom_map_iff_map_eq (f : X ⟶ Y) :
     IsMonHom (F.map f) ↔
       F.map (η[X] ≫ f) = F.map η[Y] ∧ F.map (μ[X] ≫ f) = F.map ((f ⊗ₘ f) ≫ μ[Y]) := by
@@ -101,9 +106,9 @@ end IsMonHom
 
 variable [F.LaxMonoidal] {X : C} (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X)
 
-/-- The monoid object structure on `F.obj X` given by the images `ε ≫ F.map one` and
-`μ ≫ F.map mul` of candidate structure morphisms on `X` which satisfy the monoid axioms after
-applying `F`. -/
+/-- The monoid object structure on {lean}`F.obj X` given by the images {lean}`ε F ≫ F.map one` and
+$`\mu \gg F(\operatorname{mul})` of candidate structure morphisms on {lean}`X` which satisfy the
+monoid axioms after applying {lean}`F`. -/
 @[simps]
 abbrev monObjObjOfMap (h_one_mul : F.map (one ▷ X ≫ mul) = F.map (λ_ X).hom)
     (h_mul_one : F.map (X ◁ one ≫ mul) = F.map (ρ_ X).hom)
@@ -132,15 +137,15 @@ section OplaxMonoidal
 variable [F.OplaxMonoidal] {X : C} [GrpObj (F.obj X)] {one : 𝟙_ C ⟶ X} {mul : X ⊗ X ⟶ X}
   {inv : X ⟶ X}
 
-/-- If `one`, `mul` and `inv` lift the structure morphisms of the group object `F.obj X`, then
-the left inverse axiom holds for them after applying `F`. -/
+/-- If {name}`one`, {name}`mul` and {name}`inv` lift the structure morphisms of the group object
+{lean}`F.obj X`, then the left inverse axiom holds for them after applying {lean}`F`. -/
 theorem map_left_inv (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) (h_inv : F.map inv = ι[F.obj X]) :
     F.map (lift inv (𝟙 X) ≫ mul) = F.map (toUnit X ≫ one) := by
   simp [h_one, h_mul, h_inv, OplaxMonoidal.η_of_cartesianMonoidalCategory]
 
-/-- If `one`, `mul` and `inv` lift the structure morphisms of the group object `F.obj X`, then
-the right inverse axiom holds for them after applying `F`. -/
+/-- If {name}`one`, {name}`mul` and {name}`inv` lift the structure morphisms of the group object
+{lean}`F.obj X`, then the right inverse axiom holds for them after applying {lean}`F`. -/
 theorem map_right_inv (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) (h_inv : F.map inv = ι[F.obj X]) :
     F.map (lift (𝟙 X) inv ≫ mul) = F.map (toUnit X ≫ one) := by
@@ -150,8 +155,8 @@ end OplaxMonoidal
 
 variable [F.Monoidal] {X : C} (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X) (inv : X ⟶ X)
 
-/-- The group object structure on `F.obj X` given by the images of candidate structure morphisms
-on `X` which satisfy the group axioms after applying `F`. -/
+/-- The group object structure on {lean}`F.obj X` given by the images of candidate structure
+morphisms on {lean}`X` which satisfy the group axioms after applying {lean}`F`. -/
 @[simps]
 abbrev grpObjObjOfMap (h_one_mul : F.map (one ▷ X ≫ mul) = F.map (λ_ X).hom)
     (h_mul_one : F.map (X ◁ one ≫ mul) = F.map (ρ_ X).hom)
@@ -180,9 +185,9 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
   {F G : C ⥤ D} [F.LaxMonoidal] [G.LaxMonoidal] (τ : F ⟶ G) [τ.IsMonoidal] {X : C}
   [hF : MonObj (F.obj X)] [hG : MonObj (G.obj X)] {one : 𝟙_ C ⟶ X} {mul : X ⊗ X ⟶ X}
 
-/-- A monoidal natural transformation `τ : F ⟶ G` is a homomorphism of monoid objects
-`F.obj X ⟶ G.obj X` when the units and the multiplications of both are the images of the same
-morphisms `one` and `mul` on `X`. -/
+/-- A monoidal natural transformation $`\tau : F \longrightarrow G` is a homomorphism of monoid
+objects {lean}`F.obj X ⟶ G.obj X` when the units and the multiplications of both are the images of
+the same morphisms {name}`one` and {name}`mul` on {lean}`X`. -/
 theorem isMonHom_app (hF_one : η[F.obj X] = ε F ≫ F.map one)
     (hF_mul : μ[F.obj X] = «μ» F X X ≫ F.map mul) (hG_one : η[G.obj X] = ε G ≫ G.map one)
     (hG_mul : μ[G.obj X] = «μ» G X X ≫ G.map mul) : IsMonHom (τ.app X) where

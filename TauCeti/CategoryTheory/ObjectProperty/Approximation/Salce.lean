@@ -10,13 +10,16 @@ import Mathlib.Algebra.Homology.ShortComplex.Pullback
 import Mathlib.Algebra.Homology.ShortComplex.Pushout
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Salce completion of short exact sequences
 
-Let `P` and `Q` be object properties in an abelian category. Suppose that `Q` is closed under
-extensions, every object embeds into an object of `Q`, and every object is a quotient of an
-object of `P` with kernel in `Q`. Salce's pullback construction gives short exact sequences
-`0 ⟶ M ⟶ Y ⟶ X ⟶ 0` with `Y` in `Q` and `X` in `P`. The dual construction uses pushouts.
+Let $`P` and $`Q` be object properties in an abelian category. Suppose that $`Q` is closed under
+extensions, every object embeds into an object of $`Q`, and every object is a quotient of an object
+of $`P` with kernel in $`Q`. Salce's pullback construction gives short exact sequences
+$`0 \longrightarrow M \longrightarrow Y \longrightarrow X \longrightarrow 0` with $`Y` in $`Q` and
+$`X` in $`P`. The dual construction uses pushouts.
 
 The hypotheses concern the given object properties directly, so enough projectives or
 injectives are not needed. The conclusions retain the native short exact sequences and do
@@ -24,7 +27,7 @@ not require closure of either property under isomorphisms or retracts.
 
 ## References
 
-* H. Krause, *Homological Theory of Representations* (2021), Lemma 7.1.14, pp. 213–214,
+* H. Krause, _Homological Theory of Representations_ (2021), Lemma 7.1.14, pp. 213–214,
   and its dual.
 -/
 
@@ -38,7 +41,7 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (P Q : ObjectProperty C)
 
-/-- **Salce's lemma.** Special epimorphisms give short exact sequences starting at every
+/-- *Salce's lemma.* Special epimorphisms give short exact sequences starting at every
 object when their kernels lie in an extension-closed cogenerating property. -/
 theorem exists_shortExact_of_special_epis [Q.IsClosedUnderExtensions]
     (hspecial : ∀ M : C, ∃ (X : C) (p : X ⟶ M), P X ∧ Epi p ∧ Q (kernel p))

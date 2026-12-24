@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms out of coproducts in preadditive categories
 

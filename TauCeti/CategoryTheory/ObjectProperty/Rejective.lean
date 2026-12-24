@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 import TauCeti.CategoryTheory.Adjunction.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Rejective full subcategories
 
@@ -19,7 +21,7 @@ left rejectivity in terms of epic left approximations.
 
 ## References
 
-* M. Tsukamoto, *Strongly quasi-hereditary algebras and rejective subcategories*,
+* M. Tsukamoto, _Strongly quasi-hereditary algebras and rejective subcategories_,
   Nagoya Mathematical Journal 237 (2020), 10–38, Definition 3.11 and Proposition 3.12.
 -/
 
@@ -31,14 +33,14 @@ universe v u
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The full subcategory on `P` is right rejective if the inclusion has a right adjoint with
+/-- The full subcategory on {lean}`P` is right rejective if the inclusion has a right adjoint with
 pointwise monic counit. -/
 structure IsRightRejective (P : ObjectProperty C) : Prop where
   /-- A right adjoint whose counit components are monomorphisms in the ambient category. -/
   exists_rightAdjoint : ∃ (r : C ⥤ P.FullSubcategory) (adj : P.ι ⊣ r),
     ∀ M, Mono (adj.counit.app M)
 
-/-- The full subcategory on `P` is left rejective if the inclusion has a left adjoint with
+/-- The full subcategory on {lean}`P` is left rejective if the inclusion has a left adjoint with
 pointwise epic unit. -/
 structure IsLeftRejective (P : ObjectProperty C) : Prop where
   /-- A left adjoint whose unit components are epimorphisms in the ambient category. -/

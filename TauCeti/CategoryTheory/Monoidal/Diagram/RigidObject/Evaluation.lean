@@ -9,50 +9,69 @@ public import TauCeti.CategoryTheory.Monoidal.Diagram.RigidObject.Substitution
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor
 public import TauCeti.CategoryTheory.Monoidal.Rigid.IteratedDual
 public import TauCeti.CategoryTheory.Monoidal.Rigid.LeftDualFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating rigid objects and the normalization comparison
 
-Let `C` be a rigid monoidal category and `f : α → C` an assignment of objects to generators.
-A formal rigid object `X : RigidObject α` evaluates to `RigidObject.eval f X`, reading the
-formal tensor, unit and duals as those of `C`, with the duals chosen by its rigid structure.
-A winding word evaluates letterwise: the letter `(a, n)` becomes `TauCeti.iteratedDual n (f a)`
-(from `TauCeti.CategoryTheory.Monoidal.Rigid.IteratedDual`), the `n`-fold right dual of `f a`
-when `n ≥ 0` and the `-n`-fold left dual when `n < 0`, and a word is the right-associated
-tensor product of its letters, closed by the unit (`WindingWord.eval`). The canonical
-expression `RigidObject.ofWord L` of a word evaluates to `WindingWord.eval f L`
-(`RigidObject.eval_ofWord`).
+Let $`C` be a rigid monoidal category and $`f : \alpha \to C` an assignment of objects to
+generators. A formal rigid object {forward_lean (ns := TauCeti)}`(X : RigidObject α)` evaluates to
+{forward}`TauCeti.RigidObject.eval` $`f` $`X`, reading the formal tensor, unit and duals as those of
+$`C`, with the duals chosen by its rigid structure. A winding word evaluates letterwise: the letter
+$`(a, n)` becomes {name}`TauCeti.iteratedDual` $`n` $`(f(a))` (from
+{module}`TauCeti.CategoryTheory.Monoidal.Rigid.IteratedDual`), the $`n`-fold right dual of $`f(a)`
+when $`n \ge 0` and the $`-n`-fold left dual when $`n < 0`, and a word is the right-associated
+tensor product of its letters, closed by the unit
+({forward (full := TauCeti.WindingWord.eval)}`WindingWord.eval`). The canonical expression
+{forward_lean (ns := TauCeti.RigidObject)}`RigidObject.ofWord L` of a word evaluates to
+{forward}`TauCeti.WindingWord.eval` $`f` $`L`
+({forward (full := TauCeti.RigidObject.eval_ofWord)}`RigidObject.eval_ofWord`).
 
 This file constructs the comparison isomorphism
-`RigidObject.normalizeIso f X : RigidObject.eval f X ≅ WindingWord.eval f X.normalize`
+{forward (full := TauCeti.RigidObject.normalizeIso)}`RigidObject.normalizeIso` $`f` $`X` from
+{forward (full := TauCeti.RigidObject.eval)}`RigidObject.eval` $`f` $`X` to
+{forward}`TauCeti.WindingWord.eval` $`f` applied to
+{name (full := TauCeti.RigidObject.normalize)}`RigidObject.normalize` $`X`,
 from a formal expression to its normalized winding word. It is assembled from
-the structural isomorphisms of `C`:
+the structural isomorphisms of $`C`:
 
-* `WindingWord.evalAppendIso`: concatenation of words is the tensor product, through
-  associators and the left unitor;
-* `WindingWord.evalRightDualIso` and `WindingWord.evalLeftDualIso`: the dual of an evaluated word
-  is the evaluated dual word. The tensor order is reversed by Mathlib's `rightDualTensorIso` and
-  `leftDualTensorIso`, the dual of the unit is identified with the unit, and on letters the level
-  changes by one (`TauCeti.iteratedDualRightDualIso`, `TauCeti.iteratedDualLeftDualIso`). A mixed
-  double dual `(ᘁY)ᘁ` or `ᘁ(Yᘁ)` is identified with `Y` by Mathlib's comparisons `rightDualIso`
-  and `leftDualIso` between two duals; two duals of the same handedness are never identified, so
-  the integer levels are kept.
+* {forward (full := TauCeti.WindingWord.evalAppendIso)}`WindingWord.evalAppendIso`: concatenation of
+  words is the tensor product, through associators and the left unitor;
+* {forward (full := TauCeti.WindingWord.evalRightDualIso)}`WindingWord.evalRightDualIso` and
+  {forward (full := TauCeti.WindingWord.evalLeftDualIso)}`WindingWord.evalLeftDualIso`: the dual of
+  an evaluated word is the evaluated dual word. The tensor order is reversed by Mathlib's
+  {name (full := CategoryTheory.rightDualTensorIso)}`rightDualTensorIso` and
+  {name (full := CategoryTheory.leftDualTensorIso)}`leftDualTensorIso`, the dual of the unit is
+  identified with the unit, and on letters the level changes by one
+  ({name}`TauCeti.iteratedDualRightDualIso`, {name}`TauCeti.iteratedDualLeftDualIso`). A mixed
+  double dual $`({}^{\vee}Y)^{\vee}` or $`{}^{\vee}(Y^{\vee})` is identified with $`Y` by Mathlib's
+  comparisons {name (full := CategoryTheory.rightDualIso)}`rightDualIso` and
+  {name (full := CategoryTheory.leftDualIso)}`leftDualIso` between two duals; two duals of the same
+  handedness are never identified, so the integer levels are kept.
 
 As a consequence, two formal objects with the same normalization have isomorphic evaluations
-(`RigidObject.evalIsoOfNormalizeEq`). For instance `ᘁ(Xᘁ)` and `X` do, whereas `Xᘁᘁ` and `X` have
-different normalizations (`RigidObject.normalize_rightDual_rightDual_ne`), and no comparison
-between them is produced. No pivotal structure is used.
+({forward (full := TauCeti.RigidObject.evalIsoOfNormalizeEq)}`RigidObject.evalIsoOfNormalizeEq`).
+For instance $`{}^{\vee}(X^{\vee})` and $`X` do, whereas $`X^{\vee\vee}` and $`X` have different
+normalizations
+({name (full := TauCeti.RigidObject.normalize_rightDual_rightDual_ne)}`RigidObject.normalize_rightDual_rightDual_ne`),
+and no comparison between them is produced. No pivotal structure is used.
 
-Isomorphisms `e a : f a ≅ g a` between the images of the generators extend to isomorphisms
-`RigidObject.evalIso e X : RigidObject.eval f X ≅ RigidObject.eval g X`, through the adjoint
-mate of the inverse at a dual; this extension respects identities, composites and inverses.
+Isomorphisms $`e a : f a \cong g a` between the images of the generators extend to isomorphisms
+{forward}`TauCeti.RigidObject.evalIso` $`e` $`X`, an isomorphism from
+{forward}`TauCeti.RigidObject.eval` $`f` $`X` to {forward}`TauCeti.RigidObject.eval` $`g` $`X`,
+through the adjoint mate of the inverse at a dual; this extension respects identities, composites
+and inverses.
 
-Evaluation is compatible with substitution: `RigidObject.eval_subst` for formal objects, and
-`WindingWord.evalSubstIso` for words, which transports each replacing word through the
-integer dual level of its occurrence using `WindingWord.evalDualPowIso`.
+Evaluation is compatible with substitution:
+{forward (full := TauCeti.RigidObject.eval_subst)}`RigidObject.eval_subst` for formal objects, and
+{forward (full := TauCeti.WindingWord.evalSubstIso)}`WindingWord.evalSubstIso` for words, which
+transports each replacing word through the integer dual level of its occurrence using
+{forward (full := TauCeti.WindingWord.evalDualPowIso)}`WindingWord.evalDualPowIso`.
 
 The integer-level convention is that of Joyal and Street, *Planar diagrams and tensor
-algebra*, §2: the right dual of a letter at level `n` is at level `n + 1`.
+algebra*, §2: the right dual of a letter at level $`n` is at level $`n + 1`.
 -/
 
 public section
@@ -69,9 +88,9 @@ namespace WindingWord
 
 variable {α : Type w} {β : Type w'}
 
-/-- Evaluate a winding word in a rigid monoidal category: the letter `(a, n)` becomes the
-iterated dual `iteratedDual n (f a)`, and the word is the right-associated tensor product of its
-letters, closed by the unit. In particular the empty word evaluates to `𝟙_ C`. -/
+/-- Evaluate a winding word in a rigid monoidal category: the letter $`(a, n)` becomes the iterated
+dual $`\operatorname{iteratedDual}(n, f(a))`, and the word is the right-associated tensor product of
+its letters, closed by the unit. In particular the empty word evaluates to $`𝟙_C`. -/
 @[expose]
 def eval (f : α → C) : WindingWord α → C
   | [] => 𝟙_ C
@@ -138,7 +157,7 @@ noncomputable def evalLeftDualIso (f : α → C) :
         (evalAppendIso f (leftDual L) [(p.1, p.2 - 1)]).symm ≪≫
         eqToIso (congrArg (eval f) (leftDual_cons p L).symm) := (rfl)
 
-/-- The evaluation of the `n`-th right dual word is the `n`-fold iterated right dual. -/
+/-- The evaluation of the {lean}`n`-th right dual word is the {lean}`n`-fold iterated right dual. -/
 noncomputable def evalRightDualPowIso (f : α → C) :
     (n : ℕ) → (L : WindingWord α) → eval f (dualPow (n : ℤ) L) ≅ iteratedRightDual n (eval f L)
   | 0, L => eqToIso (by simp)
@@ -147,7 +166,7 @@ noncomputable def evalRightDualPowIso (f : α → C) :
       (evalRightDualIso f (dualPow (n : ℤ) L)).symm ≪≫
       (evalRightDualPowIso f n L).symm.rightAdjointMate
 
-/-- The evaluation of the `n`-th left dual word is the `n`-fold iterated left dual. -/
+/-- The evaluation of the {lean}`n`-th left dual word is the {lean}`n`-fold iterated left dual. -/
 noncomputable def evalLeftDualPowIso (f : α → C) :
     (n : ℕ) → (L : WindingWord α) → eval f (dualPow (-(n : ℤ)) L) ≅ iteratedLeftDual n (eval f L)
   | 0, L => eqToIso (by simp)
@@ -167,8 +186,8 @@ noncomputable def evalDualPowIso (f : α → C) :
       evalLeftDualPowIso f (n + 1) L
 
 /-- Substituting words for generators and then evaluating agrees, up to isomorphism, with
-evaluating at the evaluated replacing words: the replacing word at level `n` is evaluated
-through `n` duals (`evalDualPowIso`). -/
+evaluating at the evaluated replacing words: the replacing word at level $`n` is evaluated
+through $`n` duals ({name}`evalDualPowIso`). -/
 noncomputable def evalSubstIso (g : β → C) (F : α → WindingWord β) :
     (L : WindingWord α) → eval g (subst F L) ≅ eval (fun a ↦ eval g (F a)) L
   | [] => eqToIso (by simp)
@@ -221,7 +240,7 @@ namespace RigidObject
 variable {α : Type w} {β : Type w'}
 
 /-- Evaluate a formal rigid object in a rigid monoidal category, reading the formal tensor,
-unit and duals as those of `C`; the duals are the ones chosen by the rigid structure. -/
+unit and duals as those of {lean}`C`; the duals are the ones chosen by the rigid structure. -/
 @[expose]
 def eval (f : α → C) : RigidObject α → C
   | .of a => f a
@@ -257,7 +276,7 @@ section EvalIso
 
 variable {f g h : α → C}
 
-/-- Isomorphisms `e a : f a ≅ g a` between the images of the generators extend to isomorphisms
+/-- Isomorphisms $`e a : f a \cong g a` between the images of the generators extend to isomorphisms
 between the evaluations of every formal rigid object: tensor products go to tensor products of
 isomorphisms and the unit to its identity, and at a right or left dual the isomorphism is the
 adjoint mate of the inverse of the isomorphism at the object. -/
@@ -326,7 +345,7 @@ private theorem eval_leftDual_iterate (f : α → C) (n : ℕ) (X : RigidObject 
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', eval_leftDual, ih, iteratedLeftDual_succ]
 
-/-- The formal atom at level `n` evaluates to the iterated dual at level `n`. -/
+/-- The formal atom at level {lean}`n` evaluates to the iterated dual at level {lean}`n`. -/
 @[simp] theorem eval_atLevel (f : α → C) (a : α) (n : ℤ) :
     eval f (atLevel a n) = iteratedDual n (f a) := by
   cases n with
@@ -344,9 +363,9 @@ private theorem eval_leftDual_iterate (f : α → C) (n : ℕ) (X : RigidObject 
   | cons p L ih => rcases p with ⟨a, n⟩; simp [ih]
 
 /-- The comparison isomorphism from a formal rigid object to its normalized winding word. It is
-built from the unitors and associators (`WindingWord.evalAppendIso`) and the dual comparisons
-`WindingWord.evalRightDualIso` and `WindingWord.evalLeftDualIso`; no pivotal structure is
-involved. -/
+built from the unitors and associators ({name}`WindingWord.evalAppendIso`) and the dual comparisons
+{name}`WindingWord.evalRightDualIso` and {name}`WindingWord.evalLeftDualIso`; no pivotal structure
+is involved. -/
 noncomputable def normalizeIso (f : α → C) :
     (X : RigidObject α) → eval f X ≅ WindingWord.eval f X.normalize
   | .of a => (ρ_ (f a)).symm ≪≫ eqToIso (by simp)

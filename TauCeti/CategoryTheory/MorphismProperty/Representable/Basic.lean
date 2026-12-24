@@ -9,56 +9,72 @@ public import Mathlib.CategoryTheory.MorphismProperty.Descent
 public import Mathlib.CategoryTheory.MorphismProperty.Representable
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 public import TauCeti.CategoryTheory.EquivalenceRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively representable morphisms: descent, monomorphisms and diagonals
 
-Let `F : C ⥤ D` be a functor and let `f : X ⟶ Y` in `D` be relatively representable with respect
-to `F`. Mathlib's `MorphismProperty.relative_of_snd` shows that, for `F` full and faithful, `f`
-satisfies `P.relative F` once every base change `hf.snd g` along `g : F.obj a ⟶ Y` satisfies `P`.
-This file weakens the hypothesis when `P` descends along `Q`: it suffices that each such base
-change satisfies `P` after a further base change along a morphism satisfying `Q`. It also shows
-that a relatively representable monomorphism is relatively a monomorphism, computes the base
-changes of a relatively representable diagonal `X ⟶ X ⨯ X`, deduces that the relative diagonals
-`X ⟶ X ×_Y X` are then relatively representable, and shows that the kernel pair
-`U ×_Y U` of a relatively representable `f : F.obj U ⟶ Y` is an internal equivalence relation on
-`U`, the diagonal when `f` is a monomorphism. Finally, relative representability is unchanged
-when the target is replaced through an equivalence `e : D ≌ D'` and `F` by a functor `F'` with
-`F ⋙ e.functor ≅ F'`.
+Let $`F : C \to D` be a functor and let $`f : X \longrightarrow Y` in $`D` be relatively
+representable with respect to $`F`. Mathlib's
+{name (full := CategoryTheory.MorphismProperty.relative_of_snd)}`MorphismProperty.relative_of_snd`
+shows that, for $`F` full and faithful, $`f` satisfies
+{name}`CategoryTheory.MorphismProperty.relative` for $`P` and $`F` once every base change
+{name}`CategoryTheory.Functor.relativelyRepresentable.snd` (of $`hf` at $`g`) along
+$`g : F(a) \longrightarrow Y` satisfies $`P`. This file weakens the hypothesis when $`P` descends
+along $`Q`: it suffices that each such base change satisfies $`P` after a further base change along
+a morphism satisfying $`Q`. It also shows that a relatively representable monomorphism is relatively
+a monomorphism, computes the base changes of a relatively representable diagonal
+$`X \longrightarrow X \times X`, deduces that the relative diagonals
+$`X \longrightarrow X \times_Y X` are then relatively representable, and shows that the kernel pair
+$`U \times_Y U` of a relatively representable $`f : F(U) \longrightarrow Y` is an internal
+equivalence relation on $`U`, the diagonal when $`f` is a monomorphism. Finally, relative
+representability is unchanged when the target is replaced through an equivalence $`e : D \simeq D'`
+and $`F` by a functor $`F'` with $`e \circ F \cong F'`.
 
 ## Main results
 
-* `CategoryTheory.MorphismProperty.relative_of_descendsAlong`: if `P` descends along `Q`, and for
-  every `g : F.obj a ⟶ Y` there is `p : a' ⟶ a` satisfying `Q` such that the base change of `f`
-  along `F.map p ≫ g` satisfies `P`, then `f` satisfies `P.relative F`.
-* `CategoryTheory.MorphismProperty.relative_monomorphisms_of_mono`: if `F` reflects monomorphisms,
-  a relatively representable monomorphism satisfies `(monomorphisms C).relative F`.
-* `CategoryTheory.Functor.relativelyRepresentable.isPullback_diag_snd`: for `a : F.obj U ⟶ X`
-  relatively representable, `b : F.obj V ⟶ X`, and `G : F.obj T ⟶ X ⨯ X` with components
-  `F.map u ≫ a` and `F.map v ≫ b`, the base change of the diagonal of `X` along `G` is the base
-  change of `(fst, snd) : U ×_X V ⟶ U ⨯ V` along `(u, v) : T ⟶ U ⨯ V`.
-* `CategoryTheory.Functor.relativelyRepresentable.pullback_diagonal`: if the diagonal of `X` is
-  relatively representable, so is the relative diagonal `X ⟶ X ×_Y X` of every `g : X ⟶ Y`.
-* `CategoryTheory.Functor.relativelyRepresentable.ofPairHom_iff`: for `f : F.obj U ⟶ Y`
-  relatively representable, the kernel pair `U ×_Y U` relates `u` to `v` exactly when
-  `F.map u ≫ f = F.map v ≫ f`.
-* `CategoryTheory.Functor.relativelyRepresentable.isEquivalenceRelation`: the kernel pair
-  `U ×_Y U` of a relatively representable `f : F.obj U ⟶ Y` is an internal equivalence relation.
-* `CategoryTheory.Functor.relativelyRepresentable.fst'_self_eq_snd_of_mono` and
-  `CategoryTheory.Functor.relativelyRepresentable.isIso_snd_self_of_mono`: for a monomorphism `f`,
-  the kernel pair `U ×_Y U` is the diagonal: its projections agree and are isomorphisms.
-* `CategoryTheory.Functor.relativelyRepresentable_equivalence_map_iff` and
-  `CategoryTheory.MorphismProperty.relative_equivalence_map_iff`: transport along an equivalence
-  of target categories.
-* `CategoryTheory.Functor.relativelyRepresentable.yoneda_iff_isRepresentable`: when `C` has
-  pullbacks, a morphism of presheaves into `yoneda.obj A` is relatively representable iff its source
-  is representable; `isTerminal_from_iff_isRepresentable` is the case of a terminal target.
-* `CategoryTheory.Functor.relativelyRepresentable.isRepresentable_of_isPullback`: a base change of
-  a relatively representable morphism along a morphism from a representable presheaf has
+* {forward}`CategoryTheory.MorphismProperty.relative_of_descendsAlong`: if $`P` descends along $`Q`,
+  and for every $`g : F(a) \longrightarrow Y` there is $`p : a' \longrightarrow a` satisfying $`Q`
+  such that the base change of $`f` along $`g \circ F(p)` satisfies $`P`, then $`f` satisfies
+  {name}`CategoryTheory.MorphismProperty.relative` for $`P` and $`F`.
+* {forward}`CategoryTheory.MorphismProperty.relative_monomorphisms_of_mono`: if $`F` reflects
+  monomorphisms, a relatively representable monomorphism satisfies
+  $`\operatorname{relative}(\operatorname{monomorphisms}(C), F)`.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.isPullback_diag_snd`: for
+  $`a : F(U) \longrightarrow X` relatively representable, $`b : F(V) \longrightarrow X`, and
+  $`G : F(T) \longrightarrow X \times X` with components $`a \circ F(u)` and $`b \circ F(v)`, the
+  base change of the diagonal of $`X` along $`G` is the base change of
+  $`(\operatorname{fst}, \operatorname{snd}) : U \times_X V \longrightarrow U \times V` along
+  $`(u, v) : T \longrightarrow U \times V`.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.pullback_diagonal`: if the diagonal of
+  $`X` is relatively representable, so is the relative diagonal $`X \longrightarrow X \times_Y X` of
+  every $`g : X \longrightarrow Y`.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.ofPairHom_iff`: for
+  $`f : F(U) \longrightarrow Y` relatively representable, the kernel pair $`U \times_Y U` relates
+  $`u` to $`v` exactly when $`f \circ F(u) = f \circ F(v)`.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.isEquivalenceRelation`: the kernel pair
+  $`U \times_Y U` of a relatively representable $`f : F(U) \longrightarrow Y` is an internal
+  equivalence relation.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.fst'_self_eq_snd_of_mono` and
+  {forward}`CategoryTheory.Functor.relativelyRepresentable.isIso_snd_self_of_mono`: for a
+  monomorphism $`f`, the kernel pair $`U \times_Y U` is the diagonal: its projections agree and are
+  isomorphisms.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable_equivalence_map_iff` and
+  {forward}`CategoryTheory.MorphismProperty.relative_equivalence_map_iff`: transport along an
+  equivalence of target categories.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.yoneda_iff_isRepresentable`: when $`C`
+  has pullbacks, a morphism of presheaves into $`\operatorname{yoneda}(A)` is relatively
+  representable iff its source is representable;
+  {forward (full := CategoryTheory.Functor.relativelyRepresentable.isTerminal_from_iff_isRepresentable)}`isTerminal_from_iff_isRepresentable`
+  is the case of a terminal target.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.isRepresentable_of_isPullback`: a base
+  change of a relatively representable morphism along a morphism from a representable presheaf has
   representable source.
-* `CategoryTheory.Functor.relativelyRepresentable.of_isRepresentable`: when `C` has pullbacks,
-  every morphism between representable presheaves is relatively representable. Hence a pullback
-  of representable presheaves over a representable presheaf is representable.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable.of_isRepresentable`: when $`C` has
+  pullbacks, every morphism between representable presheaves is relatively representable. Hence a
+  pullback of representable presheaves over a representable presheaf is representable.
 -/
 
 public section
@@ -76,10 +92,11 @@ section
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D} [F.Full] [F.Faithful]
   {P Q : MorphismProperty C} {X Y : D} {f : X ⟶ Y}
 
-/-- Let `F` be full and faithful, `f` relatively representable with respect to `F`, and let `P`
-descend along `Q`. If for every `g : F.obj a ⟶ Y` there is a morphism `p : a' ⟶ a` satisfying `Q`
-such that the base change of `f` along `F.map p ≫ g` satisfies `P`, then `f` satisfies
-`P.relative F`. -/
+/-- Let {lean}`F` be full and faithful, {lean}`f` relatively representable with respect to
+{lean}`F`, and let {lean}`P` descend along {lean}`Q`. If for every $`g : F(a) \longrightarrow Y`
+there is a morphism $`p : a' \longrightarrow a` satisfying {lean}`Q` such that the base change of
+{lean}`f` along $`g \circ F(p)` satisfies {lean}`P`, then {lean}`f` satisfies {lean}`P.relative F`.
+-/
 theorem relative_of_descendsAlong [P.RespectsIso] [P.DescendsAlong Q]
     (hf : F.relativelyRepresentable f)
     (h : ∀ ⦃a : C⦄ (g : F.obj a ⟶ Y), ∃ (a' : C) (p : a' ⟶ a), Q p ∧ P (hf.snd (F.map p ≫ g))) :
@@ -95,8 +112,8 @@ theorem relative_of_descendsAlong [P.RespectsIso] [P.DescendsAlong Q]
 
 end
 
-/-- If `F` reflects monomorphisms, a relatively representable monomorphism `f` satisfies
-`(monomorphisms C).relative F`. -/
+/-- If {lean}`F` reflects monomorphisms, a relatively representable monomorphism {lean}`f` satisfies
+{lean}`(monomorphisms C).relative F`. -/
 theorem relative_monomorphisms_of_mono {C : Type*} [Category* C] {D : Type*} [Category* D]
     {F : C ⥤ D} [F.ReflectsMonomorphisms] {X Y : D} {f : X ⟶ Y} [Mono f]
     (hf : F.relativelyRepresentable f) : (monomorphisms C).relative F f :=
@@ -111,8 +128,9 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D}
   {U V T : C} {a : F.obj U ⟶ X} {b : F.obj V ⟶ X} {G : F.obj T ⟶ X ⨯ X} {u : T ⟶ U} {v : T ⟶ V}
 
 include hX in
-/-- If `G : F.obj T ⟶ X ⨯ X` has components `F.map u ≫ a` and `F.map v ≫ b`, then the composites
-of the base change of the diagonal of `X` along `G` with `F.map u ≫ a` and `F.map v ≫ b` agree. -/
+/-- If {lean}`G : F.obj T ⟶ X ⨯ X` has components {lean}`F.map u ≫ a` and {lean}`F.map v ≫ b`, then
+the composites of the base change of the diagonal of {lean}`X` along {lean}`G` with
+{lean}`F.map u ≫ a` and {lean}`F.map v ≫ b` agree. -/
 theorem map_diag_snd_comp_eq (hu : G ≫ prod.fst = F.map u ≫ a)
     (hv : G ≫ prod.snd = F.map v ≫ b) :
     F.map (hX.snd G ≫ u) ≫ a = F.map (hX.snd G ≫ v) ≫ b := by
@@ -123,19 +141,21 @@ theorem map_diag_snd_comp_eq (hu : G ≫ prod.fst = F.map u ≫ a)
   simpa using e₁.symm.trans e₂
 
 include hX in
-/-- If the diagonal `X ⟶ X ⨯ X` is relatively representable, so is the relative diagonal
-`X ⟶ X ×_Y X` of every morphism `g : X ⟶ Y`: it is the base change of the diagonal of `X` along
-the monomorphism `X ×_Y X ⟶ X ⨯ X`. Adapted from David Roe's
-[Tau Ceti PR #48078](https://github.com/TauCetiProject/TauCeti/pull/48078). -/
+/-- If the diagonal {lean}`X ⟶ X ⨯ X` is relatively representable, so is the relative diagonal
+$`X \longrightarrow X \times_Y X` of every morphism $`g : X \longrightarrow Y`: it is the base
+change of the diagonal of {lean}`X` along the monomorphism
+$`X \times_Y X \longrightarrow X \times X`. Adapted from David Roe's [Tau Ceti PR
+#48078](https://github.com/TauCetiProject/TauCeti/pull/48078). -/
 theorem pullback_diagonal {Y : D} (g : X ⟶ Y) [HasPullback g g] :
     F.relativelyRepresentable (pullback.diagonal g) :=
   MorphismProperty.of_isPullback (IsPullback.of_horiz_isIso_mono (fst := 𝟙 X)
     (g := prod.lift (pullback.fst g g) (pullback.snd g g)) ⟨by ext <;> simp⟩) hX
 
-/-- Let `a : F.obj U ⟶ X` be relatively representable, `b : F.obj V ⟶ X`, and let
-`G : F.obj T ⟶ X ⨯ X` have components `F.map u ≫ a` and `F.map v ≫ b`. Then the base change of the
-diagonal of `X` along `G` is the base change of `(fst, snd) : U ×_X V ⟶ U ⨯ V` along
-`(u, v) : T ⟶ U ⨯ V`. -/
+/-- Let {lean}`a : F.obj U ⟶ X` be relatively representable, {lean}`b : F.obj V ⟶ X`, and let
+{lean}`G : F.obj T ⟶ X ⨯ X` have components {lean}`F.map u ≫ a` and {lean}`F.map v ≫ b`. Then the
+base change of the diagonal of {lean}`X` along {lean}`G` is the base change of
+$`(\operatorname{fst}, \operatorname{snd}) : U \times_X V \longrightarrow U \times V` along
+{lean}`(u, v) : T ⟶ U ⨯ V`. -/
 theorem isPullback_diag_snd [F.Full] [F.Faithful] [HasBinaryProduct U V]
     (ha : F.relativelyRepresentable a) (hu : G ≫ prod.fst = F.map u ≫ a)
     (hv : G ≫ prod.snd = F.map v ≫ b) :
@@ -173,8 +193,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {F : C ⥤ D} [F.Fu
   {U : C} {Y : D} {f : F.obj U ⟶ Y} (hf : F.relativelyRepresentable f)
 
 include hf in
-/-- Two morphisms `u, v : T ⟶ U` are related by the kernel pair `U ×_Y U` of a relatively
-representable `f : F.obj U ⟶ Y` exactly when `F.map u ≫ f = F.map v ≫ f`. -/
+/-- Two morphisms $`u, v : T \longrightarrow U` are related by the kernel pair $`U \times_Y U` of a
+relatively representable {lean}`f : F.obj U ⟶ Y` exactly when {lean}`F.map u ≫ f = F.map v ≫ f`. -/
 theorem ofPairHom_iff {T : C} {u v : T ⟶ U} :
     Rel.ofPairHom (hf.fst' f) (hf.snd f) T u v ↔ F.map u ≫ f = F.map v ≫ f := by
   rw [Rel.ofPairHom_iff]
@@ -182,8 +202,8 @@ theorem ofPairHom_iff {T : C} {u v : T ⟶ U} :
   rintro ⟨r, rfl, rfl⟩
   simp only [Functor.map_comp, Category.assoc, (hf.isPullback' f).w]
 
-/-- The kernel pair `U ×_Y U` of a relatively representable `f : F.obj U ⟶ Y`, with its two
-projections to `U`, is an internal equivalence relation on `U`. -/
+/-- The kernel pair $`U \times_Y U` of a relatively representable {lean}`f : F.obj U ⟶ Y`, with its
+two projections to {lean}`U`, is an internal equivalence relation on {lean}`U`. -/
 theorem isEquivalenceRelation [HasPullback (hf.snd f) (hf.fst' f)] :
     IsEquivalenceRelation (hf.fst' f) (hf.snd f) := by
   refine isEquivalenceRelation_iff.mpr ⟨⟨fun _ _ _ h₁ h₂ ↦ hf.hom_ext' h₁ h₂⟩, fun T ↦ ?_⟩
@@ -192,14 +212,14 @@ theorem isEquivalenceRelation [HasPullback (hf.snd f) (hf.fst' f)] :
   · exact (hf.ofPairHom_iff.mp h).symm
   · exact (hf.ofPairHom_iff.mp h).trans (hf.ofPairHom_iff.mp h')
 
-/-- For a relatively representable monomorphism `f : F.obj U ⟶ Y`, the two projections of the
-kernel pair `U ×_Y U` to `U` agree. -/
+/-- For a relatively representable monomorphism {lean}`f : F.obj U ⟶ Y`, the two projections of the
+kernel pair $`U \times_Y U` to {lean}`U` agree. -/
 theorem fst'_self_eq_snd_of_mono [Mono f] : hf.fst' f = hf.snd f :=
   F.map_injective ((cancel_mono f).1 (hf.isPullback' f).w)
 
-/-- For a relatively representable monomorphism `f : F.obj U ⟶ Y`, the second projection of the
-kernel pair `U ×_Y U` to `U` is an isomorphism. Together with `fst'_self_eq_snd_of_mono`, the
-kernel pair is the diagonal relation on `U`. -/
+/-- For a relatively representable monomorphism {lean}`f : F.obj U ⟶ Y`, the second projection of
+the kernel pair $`U \times_Y U` to {lean}`U` is an isomorphism. Together with
+{name}`fst'_self_eq_snd_of_mono`, the kernel pair is the diagonal relation on {lean}`U`. -/
 theorem isIso_snd_self_of_mono [Mono f] : IsIso (hf.snd f) :=
   have := (hf.isPullback' f).flip.isIso_fst_of_mono
   isIso_of_fully_faithful F _
@@ -215,7 +235,8 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 include i
 
 /-- Relative representability is invariant under replacing the target category through an
-equivalence `e : D ≌ D'`, the functor `F` by `F'` with `F ⋙ e.functor ≅ F'`. -/
+equivalence {lean}`e : D ≌ D'`, the functor {lean}`F` by {lean}`F'` with {lean}`F ⋙ e.functor ≅ F'`.
+-/
 theorem Functor.relativelyRepresentable_equivalence_map_iff {X Y : D} (f : X ⟶ Y) :
     F'.relativelyRepresentable (e.functor.map f) ↔ F.relativelyRepresentable f := by
   constructor
@@ -229,8 +250,10 @@ theorem Functor.relativelyRepresentable_equivalence_map_iff {X Y : D} (f : X ⟶
     refine ⟨b, snd, i.inv.app b ≫ e.functor.map fst, ?_⟩
     simpa using (isPullback_equivalence_map_iff i).2 hb
 
-/-- The morphism property `P.relative` is invariant under replacing the target category through
-an equivalence `e : D ≌ D'`, the functor `F` by `F'` with `F ⋙ e.functor ≅ F'`. -/
+/-- The morphism property {name}`CategoryTheory.MorphismProperty.relative` for $`P` is invariant
+under replacing the target category through an equivalence {lean}`e : D ≌ D'`, the functor {lean}`F`
+by {lean}`F'` with {lean}`F ⋙ e.functor ≅ F'`.
+-/
 theorem MorphismProperty.relative_equivalence_map_iff (P : MorphismProperty C) {X Y : D}
     (f : X ⟶ Y) : P.relative F' (e.functor.map f) ↔ P.relative F f := by
   refine and_congr (Functor.relativelyRepresentable_equivalence_map_iff i f) ⟨?_, ?_⟩
@@ -250,7 +273,7 @@ open Limits
 
 variable {C : Type u₁} [Category.{v₁} C] [HasPullbacks C]
 
-/-- A morphism of presheaves into a representable presheaf `yoneda.obj A` is relatively
+/-- A morphism of presheaves into a representable presheaf {lean}`yoneda.obj A` is relatively
 representable iff its source is representable. -/
 lemma yoneda_iff_isRepresentable {G : Cᵒᵖ ⥤ Type v₁} {A : C} (α : G ⟶ yoneda.obj A) :
     yoneda.relativelyRepresentable α ↔ G.IsRepresentable := by
@@ -265,8 +288,8 @@ lemma yoneda_iff_isRepresentable {G : Cᵒᵖ ⥤ Type v₁} {A : C} (α : G ⟶
       (Functor.relativelyRepresentable.of_isIso yoneda e.inv)
       (Functor.relativelyRepresentable.map yoneda _)
 
-/-- When `C` has a terminal object, the morphism from a presheaf `G` to a terminal presheaf is
-relatively representable iff `G` is representable. -/
+/-- When {lean}`C` has a terminal object, the morphism from a presheaf {lean}`G` to a terminal
+presheaf is relatively representable iff {lean}`G` is representable. -/
 lemma isTerminal_from_iff_isRepresentable {t : C} (ht : IsTerminal t) {T : Cᵒᵖ ⥤ Type v₁}
     (hT : IsTerminal T) (G : Cᵒᵖ ⥤ Type v₁) :
     yoneda.relativelyRepresentable (hT.from G) ↔ G.IsRepresentable := by
@@ -275,7 +298,7 @@ lemma isTerminal_from_iff_isRepresentable {t : C} (ht : IsTerminal t) {T : Cᵒ�
     ← ht'.hom_ext (hT.from G ≫ (hT.uniqueUpToIso ht').hom) (ht'.from G)]
   exact ((yoneda.relativelyRepresentable).cancel_right_of_respectsIso (hT.from G) _).symm
 
-/-- When `C` has pullbacks, every morphism between representable presheaves is relatively
+/-- When {lean}`C` has pullbacks, every morphism between representable presheaves is relatively
 representable. -/
 lemma of_isRepresentable {F G : Cᵒᵖ ⥤ Type v₁} (α : F ⟶ G) [F.IsRepresentable]
     [G.IsRepresentable] : yoneda.relativelyRepresentable α :=

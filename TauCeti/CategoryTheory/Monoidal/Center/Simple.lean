@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import TauCeti.CategoryTheory.Monoidal.Center.Preadditive
 public import TauCeti.CategoryTheory.Monoidal.Center.Limits
 public import TauCeti.CategoryTheory.Preadditive.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple objects in the Drinfeld centre
@@ -18,21 +21,21 @@ An object of the Drinfeld centre whose underlying object is simple is itself sim
 the forgetful functor preserves monomorphisms. The converse need not hold: a half-braiding can
 exclude subobjects of the underlying object from being subobjects in the centre.
 
-When `C` has finite limits and tensoring on both sides preserves them, the forgetful functor
-preserves finite limits and hence monomorphisms. These hypotheses hold in a rigid abelian
-monoidal category. In particular, if the tensor unit of `C` is simple, the canonical tensor unit
-of `Center C` is simple. No semisimplicity, finiteness of the simple classes, or assumption on a
-coefficient field is needed.
+When $`C` has finite limits and tensoring on both sides preserves them, the forgetful functor
+preserves finite limits and hence monomorphisms. These hypotheses hold in a rigid abelian monoidal
+category. In particular, if the tensor unit of $`C` is simple, the canonical tensor unit of
+$`\operatorname{Center}(C)` is simple. No semisimplicity, finiteness of the simple classes, or
+assumption on a coefficient field is needed.
 
-Together with `CategoryTheory.Center.instFiniteDimensionalHom` and
-`CategoryTheory.Center.instFiniteDimensionalUnitHom`, this supplies the simple-unit and
+Together with {name}`CategoryTheory.Center.instFiniteDimensionalHom` and
+{name}`CategoryTheory.Center.instFiniteDimensionalUnitHom`, this supplies the simple-unit and
 Hom-finiteness properties of the centre using its canonical monoidal and linear structures, and
-identifies scalar endomorphisms of `𝟙_ (Center C)` with those of `𝟙_ C`
-(`CategoryTheory.Center.endAlgEquivOfSimple_unit_apply`).
+identifies scalar endomorphisms of $`𝟙_{\operatorname{Center}(C)}` with those of $`𝟙_C`
+({forward}`CategoryTheory.Center.endAlgEquivOfSimple_unit_apply`).
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.13
 -/
 
 public section
@@ -53,7 +56,7 @@ instance instSimple [(forget C).PreservesMonomorphisms] (X : Center C) [Simple X
   have : Simple ((forget C).obj X) := ‹Simple X.1›
   exact (forget C).simple_of_simple_obj X
 
-/-- If the forgetful functor preserves monomorphisms, a simple tensor unit in `C` gives a
+/-- If the forgetful functor preserves monomorphisms, a simple tensor unit in {lean}`C` gives a
 simple tensor unit in its centre, for the canonical monoidal structure. -/
 instance instSimpleUnit [(forget C).PreservesMonomorphisms]
     [Simple (𝟙_ C)] : Simple (𝟙_ (Center C)) := by
@@ -67,8 +70,8 @@ variable (k : Type w) [Field k] [IsAlgClosed k] [Linear k C] [MonoidalLinear k C
   [Limits.HasKernels C] [Limits.HasKernels (Center C)] [(forget C).PreservesMonomorphisms]
   [Simple (𝟙_ C)] [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
 
-/-- Reading an endomorphism of `𝟙_ (Center C)` as a scalar in `k` agrees with reading its
-underlying endomorphism of `𝟙_ C` in `k`. -/
+/-- Reading an endomorphism of {lean}`𝟙_ (Center C)` as a scalar in {lean}`k` agrees with reading
+its underlying endomorphism of $`𝟙_C` in {lean}`k`. -/
 @[simp]
 theorem endAlgEquivOfSimple_unit_apply (a : 𝟙_ (Center C) ⟶ 𝟙_ (Center C)) :
     TauCeti.endAlgEquivOfSimple k (𝟙_ (Center C)) (End.of a) =

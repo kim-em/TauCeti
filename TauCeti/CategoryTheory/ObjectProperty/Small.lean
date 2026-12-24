@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essentially small object properties
 
-This file supplements Mathlib's `Mathlib.CategoryTheory.ObjectProperty.Small`.
+This file supplements Mathlib's {module}`Mathlib.CategoryTheory.ObjectProperty.Small`.
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.essentiallySmall_of_ambient`: every object property in an
+* {forward}`CategoryTheory.ObjectProperty.essentiallySmall_of_ambient`: every object property in an
   essentially small category is essentially small, so its full subcategory is essentially small.
 -/
 

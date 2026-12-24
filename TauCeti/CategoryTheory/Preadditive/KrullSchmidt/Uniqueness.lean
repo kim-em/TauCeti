@@ -14,57 +14,65 @@ import TauCeti.CategoryTheory.Idempotents.Split
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of decompositions into objects with local endomorphism rings
 
-In a preadditive category with finite biproducts, two decompositions `⨁ i, X i ≅ ⨁ j, Y j` of the
-same object into objects with local endomorphism rings agree up to a bijection of the summands:
-there is `σ : ι ≃ κ` with `X i ≅ Y (σ i)` for every `i`. This is the Krull-Remak-Schmidt-Azumaya
-theorem in its categorical form. It needs no hypothesis on the category beyond finite biproducts;
-in a Krull-Schmidt category it gives the uniqueness of the decomposition of every object.
+In a preadditive category with finite biproducts, two decompositions
+$`\bigoplus i, X i \cong \bigoplus j, Y j` of the same object into objects with local endomorphism
+rings agree up to a bijection of the summands: there is $`\sigma : \iota \simeq \kappa` with
+$`X i \cong Y(\sigma i)` for every $`i`. This is the Krull-Remak-Schmidt-Azumaya theorem in its
+categorical form. It needs no hypothesis on the category beyond finite biproducts; in a
+Krull-Schmidt category it gives the uniqueness of the decomposition of every object.
 
-The proof is the exchange argument. Write `⨁ X = X i₀ ⊞ X'` (`TauCeti.biproductSubtypeNeIso`).
-The identity of `X i₀` is the sum over `j` of its composites through `Y j`, and `End (X i₀)` is
-local, so one composite is invertible; then `X i₀` is a retract of `Y j`, and since `End (Y j)` is
-local and so has no nontrivial idempotents, `X i₀ ≅ Y j` (`TauCeti.isIso_of_isIso_comp`). Writing
-`⨁ Y = Y j ⊞ Y'`, the isomorphism `X i₀ ⊞ X' ≅ Y j ⊞ Y'` has an invertible upper-left entry, so
-Gaussian elimination gives `X' ≅ Y'` (`CategoryTheory.Biprod.isoElim`), and induction on the number
-of summands finishes the proof.
+The proof is the exchange argument. Write $`\bigoplus X = X i_0 \boxplus X'`
+({name}`TauCeti.biproductSubtypeNeIso`). The identity of $`X i_0` is the sum over $`j` of its
+composites through $`Y j`, and $`\operatorname{End}(X(i_0))` is local, so one composite is
+invertible; then $`X i_0` is a retract of $`Y j`, and since $`\operatorname{End}(Y(j))` is local and
+so has no nontrivial idempotents, $`X i_0 \cong Y j` ({name}`TauCeti.isIso_of_isIso_comp`). Writing
+$`\bigoplus Y = Y j \boxplus Y'`, the isomorphism $`X i_0 \boxplus X' \cong Y j \boxplus Y'` has an
+invertible upper-left entry, so Gaussian elimination gives $`X' \cong Y'`
+({name}`CategoryTheory.Biprod.isoElim`), and induction on the number of summands finishes the proof.
 
 The same exchange argument shows that, when idempotents split, a direct summand of a finite
-biproduct of objects with local endomorphism rings is again such a biproduct. If `X ⊞ Z ≅ ⨁ Y`,
-the local object `Y j₀` is a summand of `X` or of `Z`; splitting it off and exchanging it against a
-summand of `⨁ Y` leaves a decomposition with one summand fewer.
+biproduct of objects with local endomorphism rings is again such a biproduct. If
+$`X \boxplus Z \cong \bigoplus Y`, the local object $`Y j_0` is a summand of $`X` or of $`Z`;
+splitting it off and exchanging it against a summand of $`\bigoplus Y` leaves a decomposition with
+one summand fewer.
 
 ## Main results
 
-* `TauCeti.exists_equiv_iso_of_biproduct_iso_of_isLocalRing`: uniqueness of decompositions into
-  objects with local endomorphism rings.
-* `TauCeti.exists_isSplitMono_comp_π_of_retract` and
-  `TauCeti.exists_nonempty_retract_of_retract_biproduct`: a direct summand with local endomorphism
-  ring of a finite biproduct is a direct summand of one of its terms.
-* `TauCeti.exists_isIso_comp_π`: an object with local endomorphism ring isomorphic to a finite
-  biproduct is isomorphic to one of the summands.
-* `TauCeti.IsKrullSchmidt.exists_isLocalRing_end_iso_obj`: under an additive functor out of a
-  Krull–Schmidt category, an image with local endomorphism ring is the image of an object with
+* {forward}`TauCeti.exists_equiv_iso_of_biproduct_iso_of_isLocalRing`: uniqueness of decompositions
+  into objects with local endomorphism rings.
+* {forward}`TauCeti.exists_isSplitMono_comp_π_of_retract` and
+  {forward}`TauCeti.exists_nonempty_retract_of_retract_biproduct`: a direct summand with local
+  endomorphism ring of a finite biproduct is a direct summand of one of its terms.
+* {forward}`TauCeti.exists_isIso_comp_π`: an object with local endomorphism ring isomorphic to a
+  finite biproduct is isomorphic to one of the summands.
+* {forward}`TauCeti.IsKrullSchmidt.exists_isLocalRing_end_iso_obj`: under an additive functor out of
+  a Krull–Schmidt category, an image with local endomorphism ring is the image of an object with
   local endomorphism ring.
-* `TauCeti.exists_isIso_comp_π_of_retract`: a direct summand with local endomorphism ring of a
-  biproduct of objects with local endomorphism rings is isomorphic to one of them.
-* `TauCeti.nonempty_retract_or_nonempty_retract_of_retract_biprod`: a direct summand with local
-  endomorphism ring of `B ⊞ B'` is a direct summand of `B` or of `B'`.
-* `TauCeti.exists_iso_biproduct_of_retract`: if idempotents split, a direct summand of a finite
-  biproduct of objects with local endomorphism rings is a finite biproduct of objects with local
-  endomorphism rings.
+* {forward}`TauCeti.exists_isIso_comp_π_of_retract`: a direct summand with local endomorphism ring
+  of a biproduct of objects with local endomorphism rings is isomorphic to one of them.
+* {forward}`TauCeti.nonempty_retract_or_nonempty_retract_of_retract_biprod`: a direct summand with
+  local endomorphism ring of $`B \boxplus B'` is a direct summand of $`B` or of $`B'`.
+* {forward}`TauCeti.exists_iso_biproduct_of_retract`: if idempotents split, a direct summand of a
+  finite biproduct of objects with local endomorphism rings is a finite biproduct of objects with
+  local endomorphism rings.
 
 For finite-length modules the same statement, with indecomposable summands, is
-`TauCeti.exists_equiv_iso_of_biproduct_iso` (and `TauCeti.exists_equiv_iso_of_iso_biproduct`),
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.KrullSchmidt")}`TauCeti.exists_equiv_iso_of_biproduct_iso`
+(and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.KrullSchmidt")}`TauCeti.exists_equiv_iso_of_iso_biproduct`),
 proved there through external direct sums; indecomposable modules of finite length have local
 endomorphism rings by Fitting's lemma.
 
 ## References
 
-* Henning Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* Henning Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Theorem 4.2 and Corollary 4.3.
 -/
 
@@ -81,9 +89,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
 omit [HasFiniteBiproducts C] in
-/-- **A local summand of a finite biproduct splits off one term**: if `A` is a retract of `⨁ Y` and
-`End A` is local, then for some `j` the component `A ⟶ Y j` of the inclusion is a split
-monomorphism. -/
+/-- *A local summand of a finite biproduct splits off one term*: if {lean}`A` is a retract of
+$`\bigoplus Y` and {lean}`End A` is local, then for some $`j` the component $`A \longrightarrow Y j`
+of the inclusion is a split monomorphism. -/
 theorem exists_isSplitMono_comp_π_of_retract {κ : Type w} [Finite κ] (Y : κ → C) [HasBiproduct Y]
     {A : C} [IsLocalRing (End A)] (h : Retract A (⨁ Y)) :
     ∃ j, IsSplitMono (h.i ≫ biproduct.π Y j) := by
@@ -102,8 +110,8 @@ theorem exists_isSplitMono_comp_π_of_retract {κ : Type w} [Finite κ] (Y : κ 
         IsIso.hom_inv_id (h.i ≫ biproduct.π Y j ≫ biproduct.ι Y j ≫ h.r)⟩⟩
 
 omit [HasFiniteBiproducts C] in
-/-- **A local summand of a finite biproduct is a summand of one term**: if `End A` is local and
-`A` is a retract of `⨁ Y`, then `A` is a retract of some `Y j`. -/
+/-- *A local summand of a finite biproduct is a summand of one term*: if {lean}`End A` is local and
+{lean}`A` is a retract of $`\bigoplus Y`, then {lean}`A` is a retract of some $`Y j`. -/
 theorem exists_nonempty_retract_of_retract_biproduct {κ : Type w} [Finite κ] (Y : κ → C)
     [HasBiproduct Y] {A : C} [IsLocalRing (End A)] (h : Retract A (⨁ Y)) :
     ∃ j, Nonempty (Retract A (Y j)) := by
@@ -111,8 +119,9 @@ theorem exists_nonempty_retract_of_retract_biproduct {κ : Type w} [Finite κ] (
   exact ⟨j, ⟨⟨h.i ≫ biproduct.π Y j, retraction (h.i ≫ biproduct.π Y j), IsSplitMono.id _⟩⟩⟩
 
 omit [HasFiniteBiproducts C] in
-/-- **A local summand of a binary biproduct is a summand of one factor**: if `End A` is local and
-`A` is a retract of `B ⊞ B'`, then `A` is a retract of `B` or of `B'`. -/
+/-- *A local summand of a binary biproduct is a summand of one factor*: if {lean}`End A` is local
+and {lean}`A` is a retract of {lean}`B ⊞ B'`, then {lean}`A` is a retract of {lean}`B` or of
+{lean}`B'`. -/
 theorem nonempty_retract_or_nonempty_retract_of_retract_biprod {A B B' : C}
     [HasBinaryBiproduct B B'] [IsLocalRing (End A)] (h : Retract A (B ⊞ B')) :
     Nonempty (Retract A B) ∨ Nonempty (Retract A B') := by
@@ -124,9 +133,10 @@ theorem nonempty_retract_or_nonempty_retract_of_retract_biprod {A B B' : C}
     (fun ⟨⟨s⟩⟩ ↦ ⟨⟨_, _, s.id⟩⟩) fun ⟨⟨s⟩⟩ ↦ ⟨⟨_, _, s.id⟩⟩
 
 omit [HasFiniteBiproducts C] in
-/-- **An object with local endomorphism ring isomorphic to a finite biproduct is one of the
-summands**: if `End Y` is local and `i : Y ≅ ⨁ P`, then the component `Y ⟶ P j` of `i` is an
-isomorphism for some `j`. No hypothesis on the summands is needed. -/
+/-- *An object with local endomorphism ring isomorphic to a finite biproduct is one of the
+summands*: if {lean}`End Y` is local and $`i : Y \cong \bigoplus P`, then the component
+$`Y \longrightarrow P j` of {lean}`i` is an isomorphism for some $`j`. No hypothesis on the summands
+is needed. -/
 theorem exists_isIso_comp_π {κ : Type w} [Finite κ] (P : κ → C) [HasBiproduct P] {Y : C}
     [IsLocalRing (End Y)] (i : Y ≅ ⨁ P) : ∃ j, IsIso (i.hom ≫ biproduct.π P j) := by
   -- The component is split mono (as `Y` is a local summand) and split epi (as `i` is an iso).
@@ -134,9 +144,10 @@ theorem exists_isIso_comp_π {κ : Type w} [Finite κ] (P : κ → C) [HasBiprod
   have : IsSplitMono (i.hom ≫ biproduct.π P j) := hj
   exact ⟨j, isIso_of_mono_of_isSplitEpi _⟩
 
-/-- **An object with local endomorphism ring in the image of a Krull–Schmidt category** is the
-image of an object with local endomorphism ring: if `C` is Krull–Schmidt, `F` is additive and
-`End (F.obj Y)` is local, then `F.obj Y ≅ F.obj P` for some `P` with `End P` local. -/
+/-- *An object with local endomorphism ring in the image of a Krull–Schmidt category* is the image
+of an object with local endomorphism ring: if {lean}`C` is Krull–Schmidt, {lean}`F` is additive and
+{lean}`End (F.obj Y)` is local, then $`F(Y) \cong F(P)` for some $`P` with $`\operatorname{End} P`
+local. -/
 theorem IsKrullSchmidt.exists_isLocalRing_end_iso_obj [IsKrullSchmidt C] {D : Type*} [Category* D]
     [Preadditive D] (F : C ⥤ D) [F.Additive] (Y : C)
     [IsLocalRing (End (F.obj Y))] :
@@ -145,9 +156,10 @@ theorem IsKrullSchmidt.exists_isLocalRing_end_iso_obj [IsKrullSchmidt C] {D : Ty
   obtain ⟨k, hk⟩ := exists_isIso_comp_π _ (F.mapIso i ≪≫ F.mapBiproduct P)
   exact ⟨P k, hP k, ⟨asIso ((F.mapIso i ≪≫ F.mapBiproduct P).hom ≫ biproduct.π _ k)⟩⟩
 
-/-- **A summand with local endomorphism ring of a biproduct of objects with local endomorphism
-rings is one of them**: if `A` is a retract of `⨁ Y` and the rings `End A` and `End (Y j)` are
-local, then the component `A ⟶ Y j` of the inclusion is an isomorphism for some `j`. -/
+/-- *A summand with local endomorphism ring of a biproduct of objects with local endomorphism rings
+is one of them*: if {lean}`A` is a retract of $`\bigoplus Y` and the rings {lean}`End A` and
+$`\operatorname{End}(Y(j))` are local, then the component $`A \longrightarrow Y j` of the inclusion
+is an isomorphism for some $`j`. -/
 theorem exists_isIso_comp_π_of_retract {κ : Type w} [Finite κ] (Y : κ → C)
     (hY : ∀ j, IsLocalRing (End (Y j))) {A : C} [IsLocalRing (End A)] (h : Retract A (⨁ Y)) :
     ∃ j, IsIso (h.i ≫ biproduct.π Y j) := by
@@ -160,8 +172,9 @@ theorem exists_isIso_comp_π_of_retract {κ : Type w} [Finite κ] (Y : κ → C)
       (a := End.of e) (End.ext he)).imp (congrArg End.asHom) (congrArg End.asHom))
     _ (retraction _) (by rw [IsSplitMono.id]; infer_instance)⟩
 
-/-- **The exchange step.** If `A ⊞ A' ≅ ⨁ Y` with `End A` and all `End (Y j)` local, then
-`A ≅ Y j` for some `j`, and `A'` is isomorphic to the biproduct of the other summands. -/
+/-- *The exchange step.* If {lean}`A ⊞ A' ≅ ⨁ Y` with {lean}`End A` and all
+$`\operatorname{End}(Y(j))` local, then $`A \cong Y j` for some $`j`, and {lean}`A'` is isomorphic
+to the biproduct of the other summands. -/
 private theorem exchange {κ : Type w} [Finite κ] (Y : κ → C)
     (hY : ∀ j, IsLocalRing (End (Y j))) {A A' : C} [IsLocalRing (End A)] (g : A ⊞ A' ≅ ⨁ Y) :
     ∃ j, Nonempty (A ≅ Y j) ∧ Nonempty (A' ≅ ⨁ Subtype.restrict (· ≠ j) Y) := by
@@ -210,9 +223,9 @@ private theorem exists_equiv_iso_aux (n : ℕ) : ∀ {ι : Type w} {κ : Type w'
       simpa [Equiv.optionSubtypeNe_symm_self] using ⟨φ₀⟩
     · simpa [Equiv.optionSubtypeNe_symm_of_ne hi] using hσ' ⟨i, hi⟩
 
-/-- **Uniqueness of decompositions into objects with local endomorphism rings**: two
-decompositions `⨁ X ≅ ⨁ Y` of the same object into objects with local endomorphism rings match up
-to a bijection of the summands. No hypothesis on the category beyond finite biproducts is needed;
+/-- *Uniqueness of decompositions into objects with local endomorphism rings*: two decompositions
+$`\bigoplus X \cong \bigoplus Y` of the same object into objects with local endomorphism rings match
+up to a bijection of the summands. No hypothesis on the category beyond finite biproducts is needed;
 in a Krull-Schmidt category this is the uniqueness of the decomposition of every object. -/
 theorem exists_equiv_iso_of_biproduct_iso_of_isLocalRing {ι : Type w} {κ : Type w'} [Finite ι]
     [Finite κ]
@@ -271,7 +284,7 @@ private theorem exists_iso_biproduct_of_retract_aux (n : ℕ) : ∀ {κ : Type w
       exact ih (Subtype.restrict (· ≠ j) Y) (hcard j) (fun k ↦ hY k.val)
         ⟨biprod.inl ≫ φ.hom, φ.inv ≫ biprod.fst, by simp⟩
 
-/-- **Direct summands of finite sums of local objects**: if idempotents split, a retract of a
+/-- *Direct summands of finite sums of local objects*: if idempotents split, a retract of a
 finite biproduct of objects with local endomorphism rings is itself a finite biproduct of objects
 with local endomorphism rings. -/
 theorem exists_iso_biproduct_of_retract {κ : Type w} [Finite κ] (Y : κ → C)

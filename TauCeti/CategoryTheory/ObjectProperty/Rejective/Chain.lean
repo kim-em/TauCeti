@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.ObjectProperty.Rejective.Transport
 import TauCeti.CategoryTheory.ObjectProperty.Approximation.FullSubcategory
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Total rejective chains
 
@@ -26,7 +28,7 @@ All three chain conditions are invariant under additive equivalences.
 
 ## References
 
-* M. Tsukamoto, *Strongly quasi-hereditary algebras and rejective subcategories*,
+* M. Tsukamoto, _Strongly quasi-hereditary algebras and rejective subcategories_,
   Nagoya Mathematical Journal 237 (2020), 10–38, Definitions 3.17 and 3.19.
 -/
 

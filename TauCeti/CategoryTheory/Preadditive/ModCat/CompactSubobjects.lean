@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
 import TauCeti.Order.CompactlyGenerated
 
+set_option doc.verso true
+
 /-!
 # Compact subobjects of modules over preadditive categories
 
@@ -21,7 +23,7 @@ In the source category's morphism universe, a subobject is compact exactly when 
 functor is a quotient of a finite sum of representables.
 
 For the elementwise and representable descriptions of generators, see B. Mitchell,
-*Rings with several objects*, Adv. Math. 8 (1972), pp. 17–18, §3, applied to the opposite category.
+_Rings with several objects_, Adv. Math. 8 (1972), pp. 17–18, §3, applied to the opposite category.
 -/
 
 public section

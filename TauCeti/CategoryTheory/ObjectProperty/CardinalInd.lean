@@ -11,24 +11,29 @@ import Mathlib.CategoryTheory.Functor.KanExtension.Dense
 import TauCeti.CategoryTheory.ObjectProperty.Retract
 import TauCeti.CategoryTheory.ObjectProperty.Small
 import TauCeti.CategoryTheory.Presentable.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of a family of presentable objects
 
-`P.cardinalInd κ` consists of the small `κ`-filtered colimits of objects satisfying `P`.
-In a `κ`-accessible category, if `P` consists of `κ`-presentables, membership can be tested by
-factoring maps from `κ`-presentables through objects of `P`. This gives a way to recognize
-accessible full subcategories without constructing presentations inside them, for example
-when imposing equations on objects of an accessible category.
+{forward}`CategoryTheory.ObjectProperty.cardinalInd` of $`P` and κ consists of the small
+$`\kappa`-filtered colimits of objects satisfying $`P`. In a $`\kappa`-accessible category, if $`P`
+consists of $`\kappa`-presentables, membership can be tested by factoring maps from
+$`\kappa`-presentables through objects of $`P`. This gives a way to recognize accessible full
+subcategories without constructing presentations inside them, for example when imposing equations on
+objects of an accessible category.
 
-The full subcategory is closed under `κ`-filtered colimits and is itself `κ`-accessible.
-Its `κ`-presentable objects are exactly those whose underlying objects are retracts of objects
-of `P` in the ambient category.
+The full subcategory is closed under $`\kappa`-filtered colimits and is itself $`\kappa`-accessible.
+Its $`\kappa`-presentable objects are exactly those whose underlying objects are retracts of objects
+of $`P` in the ambient category.
 
 ## References
 
-* L. Positselski, *Notes on limits of accessible categories*, arXiv:2310.16773, Proposition 1.2.
-* The factorization criterion generalizes Mathlib's `ObjectProperty.ind_iff_exists`.
+* L. Positselski, _Notes on limits of accessible categories_, arXiv:2310.16773, Proposition 1.2.
+* The factorization criterion generalizes Mathlib's
+  {name (full := CategoryTheory.ObjectProperty.ind_iff_exists)}`ObjectProperty.ind_iff_exists`.
 -/
 
 public section
@@ -43,7 +48,7 @@ variable {C : Type u} [Category.{v} C] {κ : Cardinal.{w}} [Fact κ.IsRegular]
 
 variable {P Q : ObjectProperty C} {X : C}
 
-/-- The objects obtained as small `κ`-filtered colimits of objects satisfying `P`. -/
+/-- The objects obtained as small {lean}`κ`-filtered colimits of objects satisfying {lean}`P`. -/
 def cardinalInd (P : ObjectProperty C) (κ : Cardinal.{w}) [Fact κ.IsRegular] : ObjectProperty C :=
   fun X ↦ ∃ (J : Type w) (_ : SmallCategory J) (_ : IsCardinalFiltered J κ), P.colimitsOfShape J X
 
@@ -51,8 +56,8 @@ theorem cardinalInd_iff : P.cardinalInd κ X ↔
     ∃ (J : Type w) (_ : SmallCategory J) (_ : IsCardinalFiltered J κ), P.colimitsOfShape J X :=
   Iff.rfl
 
-/-- An essentially small `κ`-filtered presentation by objects of `P` suffices for membership
-in `P.cardinalInd κ`. -/
+/-- An essentially small {lean}`κ`-filtered presentation by objects of {lean}`P` suffices for
+membership in {lean}`P.cardinalInd κ`. -/
 theorem cardinalInd.of_essentiallySmall_index {J : Type*} [Category* J]
     [CategoryTheory.EssentiallySmall.{w} J] [IsCardinalFiltered J κ]
     (pres : ColimitPresentation J X) (h : ∀ j, P (pres.diag.obj j)) : P.cardinalInd κ X := by
@@ -60,7 +65,7 @@ theorem cardinalInd.of_essentiallySmall_index {J : Type*} [Category* J]
   exact ⟨_, inferInstance, IsCardinalFiltered.of_equivalence κ e,
     ⟨⟨pres.reindex e.inverse, fun j ↦ h (e.inverse.obj j)⟩⟩⟩
 
-/-- At `ℵ₀` this is the usual ind-property. -/
+/-- At {forward_lean}`ℵ₀` this is the usual ind-property. -/
 @[simp] theorem cardinalInd_aleph0 (P : ObjectProperty C) :
     P.cardinalInd (Cardinal.aleph0 : Cardinal.{w}) = ind.{w} P := by
   ext X
@@ -81,8 +86,8 @@ theorem cardinalInd_mono (h : P ≤ Q) : P.cardinalInd κ ≤ Q.cardinalInd κ :
   rintro X ⟨J, _, _, hX⟩
   exact ⟨J, inferInstance, inferInstance, colimitsOfShape_monotone _ h _ hX⟩
 
-/-- To contain all the `κ`-filtered colimits of `P`, a property closed under such colimits
-need only contain `P`. -/
+/-- To contain all the {lean}`κ`-filtered colimits of {lean}`P`, a property closed under such
+colimits need only contain {lean}`P`. -/
 @[simp] theorem cardinalInd_le_iff [Q.IsClosedUnderCardinalFilteredColimits κ] :
     P.cardinalInd κ ≤ Q ↔ P ≤ Q := by
   refine ⟨(P.le_cardinalInd κ).trans, fun h ↦ (cardinalInd_mono h).trans ?_⟩
@@ -95,8 +100,8 @@ instance : (P.cardinalInd κ).IsClosedUnderIsomorphisms where
     rintro ⟨J, _, _, hX⟩
     exact ⟨J, inferInstance, inferInstance, (P.colimitsOfShape J).prop_of_iso e hX⟩
 
-/-- Maps from `κ`-presentables to a `κ`-filtered colimit of objects of `P` factor through
-an object of `P`, without any presentability assumption on `P`. -/
+/-- Maps from {lean}`κ`-presentables to a {lean}`κ`-filtered colimit of objects of {lean}`P` factor
+through an object of {lean}`P`, without any presentability assumption on {lean}`P`. -/
 theorem exists_hom_of_cardinalInd (hX : P.cardinalInd κ X) {Z : C} (g : Z ⟶ X)
     [IsCardinalPresentable Z κ] : ∃ (W : C) (u : Z ⟶ W) (v : W ⟶ X), u ≫ v = g ∧ P W := by
   obtain ⟨J, _, _, ⟨p⟩⟩ := hX
@@ -107,8 +112,8 @@ section
 
 variable [IsCardinalAccessibleCategory C κ]
 
-/-- An object is a `κ`-filtered colimit of objects of `P` exactly when every map to it from a
-`κ`-presentable object factors through an object of `P`. -/
+/-- An object is a {lean}`κ`-filtered colimit of objects of {lean}`P` exactly when every map to it
+from a {lean}`κ`-presentable object factors through an object of {lean}`P`. -/
 theorem cardinalInd_iff_exists (hP : P ≤ isCardinalPresentable C κ) :
     P.cardinalInd κ X ↔ ∀ {Z : C} (g : Z ⟶ X) [IsCardinalPresentable Z κ],
       ∃ (W : C) (u : Z ⟶ W) (v : W ⟶ X), u ≫ v = g ∧ P W := by
@@ -128,8 +133,8 @@ theorem cardinalInd_iff_exists (hP : P ≤ isCardinalPresentable C κ) :
   -- `essentiallySmall_of_ambient` applies to the costructured arrow category, not to `C`.
   exact cardinalInd.of_essentiallySmall_index (p.reindex S.ι) fun j ↦ j.property
 
-/-- The `κ`-filtered colimits of a family of `κ`-presentables are closed under further
-`κ`-filtered colimits in the ambient category. -/
+/-- The {lean}`κ`-filtered colimits of a family of {lean}`κ`-presentables are closed under further
+{lean}`κ`-filtered colimits in the ambient category. -/
 theorem isClosedUnderCardinalFilteredColimits_cardinalInd (hP : P ≤ isCardinalPresentable C κ) :
     (P.cardinalInd κ).IsClosedUnderCardinalFilteredColimits κ where
   isCardinalClosedUnderColimitsOfShape' J _ _ := by
@@ -141,8 +146,8 @@ theorem isClosedUnderCardinalFilteredColimits_cardinalInd (hP : P ≤ isCardinal
 
 end
 
-/-- If `P` generates `Q` by `κ`-filtered colimits in `C`, and the inclusion of `Q` preserves
-these colimits, the same generators work in the full subcategory. -/
+/-- If {lean}`P` generates {lean}`Q` by {lean}`κ`-filtered colimits in {lean}`C`, and the inclusion
+of {lean}`Q` preserves these colimits, the same generators work in the full subcategory. -/
 theorem isCardinalFilteredGenerator_inverseImage_ι (hP : P ≤ isCardinalPresentable C κ)
     (hPQ : P ≤ Q) (hQ : Q ≤ P.cardinalInd κ) [Q.ι.IsCardinalAccessible κ] :
     (P.inverseImage Q.ι).IsCardinalFilteredGenerator κ where
@@ -162,15 +167,15 @@ theorem isCardinalFilteredGenerator_inverseImage_ι (hP : P ≤ isCardinalPresen
 
 variable [IsCardinalAccessibleCategory C κ]
 
-/-- The objects of `P` form a `κ`-filtered generator of the full subcategory of their
-`κ`-filtered colimits. -/
+/-- The objects of {lean}`P` form a {lean}`κ`-filtered generator of the full subcategory of their
+{lean}`κ`-filtered colimits. -/
 theorem isCardinalFilteredGenerator_cardinalInd (hP : P ≤ isCardinalPresentable C κ) :
     (P.inverseImage (P.cardinalInd κ).ι).IsCardinalFilteredGenerator κ := by
   have := isClosedUnderCardinalFilteredColimits_cardinalInd hP
   exact isCardinalFilteredGenerator_inverseImage_ι hP (P.le_cardinalInd κ) le_rfl
 
-/-- The full subcategory of `κ`-filtered colimits of a family of `κ`-presentables is
-`κ`-accessible. -/
+/-- The full subcategory of {lean}`κ`-filtered colimits of a family of {lean}`κ`-presentables is
+{lean}`κ`-accessible. -/
 theorem isCardinalAccessibleCategory_cardinalInd (hP : P ≤ isCardinalPresentable C κ) :
     IsCardinalAccessibleCategory (P.cardinalInd κ).FullSubcategory κ := by
   have := isClosedUnderCardinalFilteredColimits_cardinalInd hP
@@ -182,7 +187,7 @@ theorem isCardinalAccessibleCategory_cardinalInd (hP : P ≤ isCardinalPresentab
     (isCardinalFilteredGenerator_cardinalInd hP).hasCardinalFilteredGenerator }
 
 /-- Presentability in the generated subcategory is equivalent to being a retract in the
-ambient category of an object satisfying `P`. -/
+ambient category of an object satisfying {lean}`P`. -/
 theorem isCardinalPresentable_cardinalInd_iff_retractClosure (hP : P ≤ isCardinalPresentable C κ)
     (X : (P.cardinalInd κ).FullSubcategory) :
     IsCardinalPresentable X κ ↔ P.retractClosure X.obj := by
@@ -194,8 +199,8 @@ theorem isCardinalPresentable_cardinalInd_iff_retractClosure (hP : P ≤ isCardi
   · rintro ⟨Y, hY, ⟨r⟩⟩
     exact ⟨⟨Y, P.le_cardinalInd κ Y hY⟩, hY, ⟨(P.cardinalInd κ).liftRetract r X.property⟩⟩
 
-/-- An ambient object is a retract of an object of `P` exactly when it belongs to
-`P.cardinalInd κ` and is `κ`-presentable in that full subcategory. -/
+/-- An ambient object is a retract of an object of {lean}`P` exactly when it belongs to
+{lean}`P.cardinalInd κ` and is {lean}`κ`-presentable in that full subcategory. -/
 theorem retractClosure_iff_exists_isCardinalPresentable_cardinalInd
     (hP : P ≤ isCardinalPresentable C κ) :
     P.retractClosure X ↔ ∃ h : P.cardinalInd κ X,
@@ -211,7 +216,8 @@ theorem retractClosure_iff_exists_isCardinalPresentable_cardinalInd
   · rintro ⟨h, hX⟩
     exact (isCardinalPresentable_cardinalInd_iff_retractClosure hP ⟨X, h⟩).mp hX
 
-/-- The full subcategory generated by `P` detects `κ`-presentability on underlying objects. -/
+/-- The full subcategory generated by {lean}`P` detects {lean}`κ`-presentability on underlying
+objects. -/
 theorem isCardinalPresentable_cardinalInd_iff (hP : P ≤ isCardinalPresentable C κ)
     (X : (P.cardinalInd κ).FullSubcategory) :
     IsCardinalPresentable X κ ↔ IsCardinalPresentable X.obj κ := by

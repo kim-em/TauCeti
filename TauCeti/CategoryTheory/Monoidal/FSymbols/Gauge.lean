@@ -12,21 +12,23 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Diagonal
 public import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 
+set_option doc.verso true
+
 /-!
 # Normalized changes of fusion basis
 
 For fixed fusion rules, a normalized gauge consists of invertible matrices on every fusion
 space, with identity matrices on the two unit fusion spaces. The changes of the composite left
 and right bases are block diagonal Kronecker products. Their multiplication laws give the
-composition law for the change of coordinates `F' = G_L * F * G_R⁻¹`.
+composition law for the change of coordinates $`F' = G_L \cdot F \cdot G_R^{-1}`.
 
-Normalized gauges act on `PreFSymbols` and `FSymbols`, preserving inverse matrices and the
-triangle and pentagon equations. The identity gauge acts trivially, and multiplication of
-gauges composes these changes of fusion basis.
+Normalized gauges act on {name}`TauCeti.PreFSymbols` and {name}`TauCeti.FSymbols`, preserving
+inverse matrices and the triangle and pentagon equations. The identity gauge acts trivially, and
+multiplication of gauges composes these changes of fusion basis.
 
 ## References
 
-A. Kitaev, *Anyons in an exactly solved model and beyond*, Annals of Physics 321 (2006),
+A. Kitaev, _Anyons in an exactly solved model and beyond_, Annals of Physics 321 (2006),
 Appendix E, §E.6.1, equations (239)–(242), pp. 90–91. The normalized change of fusion basis is
 used here over a commutative semiring, without a unitarity assumption.
 -/

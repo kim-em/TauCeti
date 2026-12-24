@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 import Mathlib.CategoryTheory.Abelian.CommSq
 import Mathlib.Order.Zorn
 
+set_option doc.verso true
+
 /-!
 # Baer's criterion for modules over a preadditive category
 
@@ -20,9 +22,9 @@ graphs has a pointwise union, whose projection to the source module is still mon
 graph can be enlarged by adjoining any map out of a representable, using a pullback and a
 pushout.
 
-This is the many-object analogue of Wisbauer, *Foundations of Module and Ring Theory*,
-§16.2 (2) and §16.4. The pullback-pushout step uses the abelian category argument in Mathlib's
-`IsGrothendieckAbelian.generatingMonomorphisms.exists_pushouts`.
+This is the many-object analogue of Wisbauer, _Foundations of Module and Ring Theory_, §16.2 (2) and
+§16.4. The pullback-pushout step uses the abelian category argument in Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives")}`CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms.exists_pushouts`.
 -/
 
 public section
@@ -36,7 +38,7 @@ universe u v
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- The extension condition of Baer's criterion: every map from a subobject of a representable
-into `E` extends to the representable. -/
+into {lean}`E` extends to the representable. -/
 def Baer (E : ModCat.{v} C) : Prop :=
   ∀ (X : C) (S : Subobject ((yoneda C).obj X)) (f : (S : ModCat.{v} C) ⟶ E),
     ∃ g : (yoneda C).obj X ⟶ E, S.arrow ≫ g = f
@@ -220,7 +222,7 @@ private theorem maximal_graph_isIso (hE : E.Baer)
 
 end
 
-/-- **Baer's criterion.** A module over a preadditive category is injective if and only if every
+/-- *Baer's criterion.* A module over a preadditive category is injective if and only if every
 map from a subobject of a representable extends to that representable. -/
 theorem baer_iff_injective (E : ModCat.{v} C) : E.Baer ↔ Injective E := by
   constructor

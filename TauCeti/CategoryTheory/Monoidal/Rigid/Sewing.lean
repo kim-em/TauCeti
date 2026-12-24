@@ -6,77 +6,90 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sewing of functionals along an exact pairing
 
-Let `(Y, X)` be an exact pairing in a monoidal category, with coevaluation `η : 𝟙 ⟶ Y ⊗ X` and
-evaluation `ε : X ⊗ Y ⟶ 𝟙`. The **sewing** of functionals `F : A ⊗ Y ⟶ 𝟙` and
-`G : X ⊗ Z ⟶ 𝟙` along the pairing (`TauCeti.ExactPairing.sewing`) inserts the coevaluation
-between `A` and `Z` and applies `F ⊗ G`:
+Let $`(Y, X)` be an exact pairing in a monoidal category, with coevaluation
+$`\eta : 𝟙 \longrightarrow Y \otimes X` and evaluation
+$`\varepsilon : X \otimes Y \longrightarrow 𝟙`. The *sewing* of functionals
+$`F : A \otimes Y \longrightarrow 𝟙` and $`G : X \otimes Z \longrightarrow 𝟙` along the pairing
+({forward}`TauCeti.ExactPairing.sewing`) inserts the coevaluation between $`A` and $`Z` and applies
+$`F \otimes G`:
 
-`A ⊗ Z ⟶ A ⊗ (Y ⊗ X) ⊗ Z ≅ (A ⊗ Y) ⊗ (X ⊗ Z) ⟶ 𝟙`.
+$`A \otimes Z \longrightarrow A \otimes (Y \otimes X) \otimes Z \cong (A \otimes Y) \otimes (X \otimes Z) \longrightarrow 𝟙`.
 
-A morphism `T : A ⟶ X` gives the functional `T ▷ Y ≫ ε` on `A ⊗ Y`, and sewing it with `G` is
-`T ▷ Z ≫ G` (`TauCeti.ExactPairing.sewing_whiskerRight_comp_evaluation`). Dually, sewing `F` with
-the functional `X ◁ U ≫ ε` of a morphism `U : Z ⟶ Y` is `A ◁ U ≫ F`
-(`TauCeti.ExactPairing.sewing_whiskerLeft_comp_evaluation`). Both are the snake identities of the
-pairing; in particular the evaluation is a unit for sewing on either side. Sewing along two
-pairings is associative by the interchange law alone (`TauCeti.ExactPairing.sewing_assoc`).
-Every functional on `A ⊗ Y` is the functional `T ▷ Y ≫ ε` of a morphism `T : A ⟶ X`, and every
-functional on `X ⊗ Z` is `X ◁ U ≫ ε` for a morphism `U : Z ⟶ Y`
-(`TauCeti.ExactPairing.exists_eq_whiskerRight_comp_evaluation`,
-`TauCeti.ExactPairing.exists_eq_whiskerLeft_comp_evaluation`): these are the transposes of
-`CategoryTheory.tensorRightHomEquiv` and `CategoryTheory.tensorLeftHomEquiv`.
+A morphism $`T : A \longrightarrow X` gives the functional $`T \triangleright Y \gg \varepsilon` on
+$`A \otimes Y`, and sewing it with $`G` is $`T \triangleright Z \gg G`
+({forward}`TauCeti.ExactPairing.sewing_whiskerRight_comp_evaluation`). Dually, sewing $`F` with the
+functional $`X \triangleleft U \gg \varepsilon` of a morphism $`U : Z \longrightarrow Y` is
+$`A \triangleleft U \gg F` ({forward}`TauCeti.ExactPairing.sewing_whiskerLeft_comp_evaluation`).
+Both are the snake identities of the pairing; in particular the evaluation is a unit for sewing on
+either side. Sewing along two pairings is associative by the interchange law alone
+({forward}`TauCeti.ExactPairing.sewing_assoc`). Every functional on $`A \otimes Y` is the functional
+$`T \triangleright Y \gg \varepsilon` of a morphism $`T : A \longrightarrow X`, and every functional
+on $`X \otimes Z` is $`X \triangleleft U \gg \varepsilon` for a morphism $`U : Z \longrightarrow Y`
+({forward}`TauCeti.ExactPairing.exists_eq_whiskerRight_comp_evaluation`,
+{forward}`TauCeti.ExactPairing.exists_eq_whiskerLeft_comp_evaluation`): these are the transposes of
+{name}`CategoryTheory.tensorRightHomEquiv` and {name}`CategoryTheory.tensorLeftHomEquiv`.
 
-**Sewing into an input.** A functional `F` on `(X ⊗ W) ⊗ Z` records an operation with the two
-inputs `X` and `W` and with `Z` in the place of the dual of its output, as the count of a pair of
-pants does. Sewing a functional `G` on `A ⊗ Y` into its first input
-(`TauCeti.ExactPairing.sewingFst`) inserts the coevaluation between `A` and `W ⊗ Z`:
+*Sewing into an input.* A functional $`F` on $`(X \otimes W) \otimes Z` records an operation with
+the two inputs $`X` and $`W` and with $`Z` in the place of the dual of its output, as the count of a
+pair of pants does. Sewing a functional $`G` on $`A \otimes Y` into its first input
+({forward}`TauCeti.ExactPairing.sewingFst`) inserts the coevaluation between $`A` and
+$`W \otimes Z`:
 
-`(A ⊗ W) ⊗ Z ≅ A ⊗ (W ⊗ Z) ⟶ A ⊗ (Y ⊗ X) ⊗ (W ⊗ Z) ≅ (A ⊗ Y) ⊗ ((X ⊗ W) ⊗ Z) ⟶ 𝟙`.
+$`(A \otimes W) \otimes Z \cong A \otimes (W \otimes Z) \longrightarrow A \otimes (Y \otimes X) \otimes (W \otimes Z) \cong (A \otimes Y) \otimes ((X \otimes W) \otimes Z) \longrightarrow 𝟙`.
 
-Sewing `G` into the second input of a functional `F` on `(W ⊗ X) ⊗ Z`
-(`TauCeti.ExactPairing.sewingSnd`) inserts the coevaluation after `A`, in the place of the second
-input, and needs no braiding. Sewing the functional of `T : A ⟶ X` into the first or
-second input of `F` is `(T ▷ W) ▷ Z ≫ F` or `(W ◁ T) ▷ Z ≫ F`
-(`TauCeti.ExactPairing.sewingFst_whiskerRight_comp_evaluation`,
-`TauCeti.ExactPairing.sewingSnd_whiskerRight_comp_evaluation`), so the evaluation is a unit for
-both. Sewing at different ends commutes: sewing into an input commutes with sewing at the output
-(`TauCeti.ExactPairing.sewingFst_sewing`, `TauCeti.ExactPairing.sewingSnd_sewing`), and sewing
-into the two inputs commutes (`TauCeti.ExactPairing.sewingFst_sewingSnd`). Sewing a sewn
-functional `sewing G' G` into an input is sewing `G` and then `G'` into that input
-(`TauCeti.ExactPairing.sewingFst_sewing_left`, `TauCeti.ExactPairing.sewingSnd_sewing_left`).
+Sewing $`G` into the second input of a functional $`F` on $`(W \otimes X) \otimes Z`
+({forward}`TauCeti.ExactPairing.sewingSnd`) inserts the coevaluation after $`A`, in the place of the
+second input, and needs no braiding. Sewing the functional of $`T : A \longrightarrow X` into the
+first or second input of $`F` is $`(T \triangleright W) \triangleright Z \gg F` or
+$`(W \triangleleft T) \triangleright Z \gg F`
+({forward}`TauCeti.ExactPairing.sewingFst_whiskerRight_comp_evaluation`,
+{forward}`TauCeti.ExactPairing.sewingSnd_whiskerRight_comp_evaluation`), so the evaluation is a unit
+for both. Sewing at different ends commutes: sewing into an input commutes with sewing at the output
+({forward}`TauCeti.ExactPairing.sewingFst_sewing`,
+{forward}`TauCeti.ExactPairing.sewingSnd_sewing`), and sewing into the two inputs commutes
+({forward}`TauCeti.ExactPairing.sewingFst_sewingSnd`). Sewing a sewn functional
+{forward}`TauCeti.ExactPairing.sewing` of $`G'` and $`G` into an input is sewing $`G` and then $`G'`
+into that input ({forward}`TauCeti.ExactPairing.sewingFst_sewing_left`,
+{forward}`TauCeti.ExactPairing.sewingSnd_sewing_left`).
 
 ## Main definitions
 
-* `TauCeti.ExactPairing.sewing`: the sewing of functionals on `A ⊗ Y` and `X ⊗ Z` along an exact
-  pairing `(Y, X)` into a functional on `A ⊗ Z`.
-* `TauCeti.ExactPairing.sewingFst` and `TauCeti.ExactPairing.sewingSnd`: the sewing of a functional
-  on `A ⊗ Y` into the first or second input of a functional on `(X ⊗ W) ⊗ Z` or `(W ⊗ X) ⊗ Z`.
+* {forward}`TauCeti.ExactPairing.sewing`: the sewing of functionals on $`A \otimes Y` and
+  $`X \otimes Z` along an exact pairing $`(Y, X)` into a functional on $`A \otimes Z`.
+* {forward}`TauCeti.ExactPairing.sewingFst` and {forward}`TauCeti.ExactPairing.sewingSnd`: the
+  sewing of a functional on $`A \otimes Y` into the first or second input of a functional on
+  $`(X \otimes W) \otimes Z` or $`(W \otimes X) \otimes Z`.
 
 ## Main results
 
-* `TauCeti.ExactPairing.sewing_whiskerRight_comp_evaluation` and
-  `TauCeti.ExactPairing.sewing_whiskerLeft_comp_evaluation`: sewing with the functional of a
-  morphism composes with that morphism.
-* `TauCeti.ExactPairing.sewing_evaluation_left` and `TauCeti.ExactPairing.sewing_evaluation_right`:
-  the evaluation is a unit for sewing.
-* `TauCeti.ExactPairing.sewing_assoc`: sewing is associative.
-* `TauCeti.ExactPairing.exists_eq_whiskerRight_comp_evaluation` and
-  `TauCeti.ExactPairing.exists_eq_whiskerLeft_comp_evaluation`: every functional is the functional
-  of a morphism.
-* `TauCeti.ExactPairing.sewingFst_whiskerRight_comp_evaluation` and
-  `TauCeti.ExactPairing.sewingSnd_whiskerRight_comp_evaluation`: sewing the functional of a
+* {forward}`TauCeti.ExactPairing.sewing_whiskerRight_comp_evaluation` and
+  {forward}`TauCeti.ExactPairing.sewing_whiskerLeft_comp_evaluation`: sewing with the functional of
+  a morphism composes with that morphism.
+* {forward}`TauCeti.ExactPairing.sewing_evaluation_left` and
+  {forward}`TauCeti.ExactPairing.sewing_evaluation_right`: the evaluation is a unit for sewing.
+* {forward}`TauCeti.ExactPairing.sewing_assoc`: sewing is associative.
+* {forward}`TauCeti.ExactPairing.exists_eq_whiskerRight_comp_evaluation` and
+  {forward}`TauCeti.ExactPairing.exists_eq_whiskerLeft_comp_evaluation`: every functional is the
+  functional of a morphism.
+* {forward}`TauCeti.ExactPairing.sewingFst_whiskerRight_comp_evaluation` and
+  {forward}`TauCeti.ExactPairing.sewingSnd_whiskerRight_comp_evaluation`: sewing the functional of a
   morphism into an input composes with that morphism on that input.
-* `TauCeti.ExactPairing.sewingFst_sewing`, `TauCeti.ExactPairing.sewingSnd_sewing` and
-  `TauCeti.ExactPairing.sewingFst_sewingSnd`: sewing at different ends commutes.
-* `TauCeti.ExactPairing.sewingFst_sewing_left` and `TauCeti.ExactPairing.sewingSnd_sewing_left`:
-  sewing a sewn functional into an input is sewing its pieces into that input in turn.
+* {forward}`TauCeti.ExactPairing.sewingFst_sewing`, {forward}`TauCeti.ExactPairing.sewingSnd_sewing`
+  and {forward}`TauCeti.ExactPairing.sewingFst_sewingSnd`: sewing at different ends commutes.
+* {forward}`TauCeti.ExactPairing.sewingFst_sewing_left` and
+  {forward}`TauCeti.ExactPairing.sewingSnd_sewing_left`: sewing a sewn functional into an input is
+  sewing its pieces into that input in turn.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Section 2.10, on exact pairings and the snake identities.
 -/
 
@@ -92,22 +105,26 @@ namespace ExactPairing
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The **sewing** of a functional `F` on `A ⊗ Y` and a functional `G` on `X ⊗ Z` along an exact
-pairing `(Y, X)`: the functional on `A ⊗ Z` that inserts the coevaluation `𝟙 ⟶ Y ⊗ X` between `A`
-and `Z` and applies `F ⊗ G`: `A ⊗ Z ⟶ A ⊗ (Y ⊗ X) ⊗ Z ≅ (A ⊗ Y) ⊗ (X ⊗ Z) ⟶ 𝟙`. -/
+/-- The *sewing* of a functional {lean}`F` on $`A \otimes Y` and a functional {lean}`G` on
+$`X \otimes Z` along an exact pairing $`(Y, X)`: the functional on $`A \otimes Z` that inserts the
+coevaluation $`𝟙 \longrightarrow Y \otimes X` between {lean}`A` and {lean}`Z` and applies
+$`F \otimes G`:
+$`A \otimes Z \longrightarrow A \otimes (Y \otimes X) \otimes Z \cong (A \otimes Y) \otimes (X \otimes Z) \longrightarrow 𝟙`.
+-/
 def sewing {A Y X Z : C} [ExactPairing Y X] (F : A ⊗ Y ⟶ 𝟙_ C) (G : X ⊗ Z ⟶ 𝟙_ C) :
     A ⊗ Z ⟶ 𝟙_ C :=
   (ρ_ A).inv ▷ Z ⊗≫ (A ◁ η_ Y X) ▷ Z ⊗≫ (F ⊗ₘ G) ≫ (λ_ _).hom
 
 variable {A Y X Z : C} [ExactPairing Y X]
 
-/-- The sewing inserts the coevaluation of the pairing and applies `F ⊗ G`. -/
+/-- The sewing inserts the coevaluation of the pairing and applies $`F \otimes G`. -/
 lemma sewing_def (F : A ⊗ Y ⟶ 𝟙_ C) (G : X ⊗ Z ⟶ 𝟙_ C) :
     sewing F G = (ρ_ A).inv ▷ Z ⊗≫ (A ◁ η_ Y X) ▷ Z ⊗≫ (F ⊗ₘ G) ≫ (λ_ _).hom :=
   (rfl)
 
-/-- **Sewing with the functional of a morphism on the left.** Sewing the functional
-`T ▷ Y ≫ ε` of `T : A ⟶ X` with a functional `G` on `X ⊗ Z` is `T ▷ Z ≫ G`. -/
+/-- *Sewing with the functional of a morphism on the left.* Sewing the functional
+$`T \triangleright Y \gg \varepsilon` of $`T : A \longrightarrow X` with a functional {lean}`G` on
+$`X \otimes Z` is {lean}`T ▷ Z ≫ G`. -/
 @[simp]
 theorem sewing_whiskerRight_comp_evaluation (T : A ⟶ X) (G : X ⊗ Z ⟶ 𝟙_ C) :
     sewing (T ▷ Y ≫ ε_ Y X) G = T ▷ Z ≫ G := by
@@ -125,8 +142,10 @@ theorem sewing_whiskerRight_comp_evaluation (T : A ⟶ X) (G : X ⊗ Z ⟶ 𝟙_
       rw [CategoryTheory.ExactPairing.coevaluation_evaluation'']
       monoidal
 
-/-- **Sewing with the functional of a morphism on the right.** Sewing a functional `F` on `A ⊗ Y`
-with the functional `X ◁ U ≫ ε` of `U : Z ⟶ Y` is `A ◁ U ≫ F`. -/
+/-- *Sewing with the functional of a morphism on the right.* Sewing a functional {lean}`F` on
+$`A \otimes Y` with the functional $`X \triangleleft U \gg \varepsilon` of
+$`U : Z \longrightarrow Y` is {lean}`A ◁ U ≫ F`.
+-/
 @[simp]
 theorem sewing_whiskerLeft_comp_evaluation (F : A ⊗ Y ⟶ 𝟙_ C) (U : Z ⟶ Y) :
     sewing F (X ◁ U ≫ ε_ Y X) = A ◁ U ≫ F := by
@@ -144,21 +163,23 @@ theorem sewing_whiskerLeft_comp_evaluation (F : A ⊗ Y ⟶ 𝟙_ C) (U : Z ⟶ 
       rw [CategoryTheory.ExactPairing.evaluation_coevaluation'']
       monoidal
 
-/-- **The evaluation is a left unit for sewing.** Sewing the evaluation `X ⊗ Y ⟶ 𝟙` of the pairing
-with a functional `G` on `X ⊗ Z` gives `G`. -/
+/-- *The evaluation is a left unit for sewing.* Sewing the evaluation
+$`X \otimes Y \longrightarrow 𝟙` of the pairing with a functional {lean}`G` on $`X \otimes Z` gives
+{lean}`G`. -/
 @[simp]
 theorem sewing_evaluation_left (G : X ⊗ Z ⟶ 𝟙_ C) : sewing (ε_ Y X) G = G := by
   simpa using sewing_whiskerRight_comp_evaluation (Y := Y) (𝟙 X) G
 
-/-- **The evaluation is a right unit for sewing.** Sewing a functional `F` on `A ⊗ Y` with the
-evaluation `X ⊗ Y ⟶ 𝟙` of the pairing gives `F`. -/
+/-- *The evaluation is a right unit for sewing.* Sewing a functional {lean}`F` on $`A \otimes Y`
+with the evaluation $`X \otimes Y \longrightarrow 𝟙` of the pairing gives {lean}`F`. -/
 @[simp]
 theorem sewing_evaluation_right (F : A ⊗ Y ⟶ 𝟙_ C) : sewing F (ε_ Y X) = F := by
   simpa using sewing_whiskerLeft_comp_evaluation (X := X) F (𝟙 Y)
 
-/-- **Sewing is associative.** For exact pairings `(Y, X)` and `(Y', X')` and functionals on
-`A ⊗ Y`, `X ⊗ Y'` and `X' ⊗ W`, sewing along `(Y, X)` and then along `(Y', X')` gives the same
-functional on `A ⊗ W` as sewing along `(Y', X')` and then along `(Y, X)`. -/
+/-- *Sewing is associative.* For exact pairings $`(Y, X)` and $`(Y', X')` and functionals on
+$`A \otimes Y`, $`X \otimes Y'` and $`X' \otimes W`, sewing along $`(Y, X)` and then along
+$`(Y', X')` gives the same functional on $`A \otimes W` as sewing along $`(Y', X')` and then along
+$`(Y, X)`. -/
 theorem sewing_assoc {Y' X' W : C} [ExactPairing Y' X'] (F : A ⊗ Y ⟶ 𝟙_ C)
     (G : X ⊗ Y' ⟶ 𝟙_ C) (H : X' ⊗ W ⟶ 𝟙_ C) :
     sewing (sewing F G) H = sewing F (sewing G H) := by
@@ -183,9 +204,9 @@ theorem sewing_assoc {Y' X' W : C} [ExactPairing Y' X'] (F : A ⊗ Y ⟶ 𝟙_ C
       simp only [sewing_def, tensorHom_def]
       monoidal
 
-/-- **Every functional is the functional of a morphism.** A functional `G` on `A ⊗ Y` is
-`T ▷ Y ≫ ε` for a morphism `T : A ⟶ X`, the transpose of `G` along the pairing
-(`CategoryTheory.tensorRightHomEquiv`). -/
+/-- *Every functional is the functional of a morphism.* A functional {lean}`G` on $`A \otimes Y` is
+$`T \triangleright Y \gg \varepsilon` for a morphism $`T : A \longrightarrow X`, the transpose of
+{lean}`G` along the pairing ({name}`CategoryTheory.tensorRightHomEquiv`). -/
 theorem exists_eq_whiskerRight_comp_evaluation (G : A ⊗ Y ⟶ 𝟙_ C) :
     ∃ T : A ⟶ X, G = T ▷ Y ≫ ε_ Y X := by
   refine ⟨tensorRightHomEquiv A Y X (𝟙_ C) G ≫ (λ_ X).hom, ?_⟩
@@ -193,9 +214,9 @@ theorem exists_eq_whiskerRight_comp_evaluation (G : A ⊗ Y ⟶ 𝟙_ C) :
   dsimp only [tensorRightHomEquiv, Equiv.coe_fn_symm_mk]
   monoidal
 
-/-- **Every functional is the functional of a morphism, on the right.** A functional `H` on
-`X ⊗ Z` is `X ◁ U ≫ ε` for a morphism `U : Z ⟶ Y`, the transpose of `H` along the pairing
-(`CategoryTheory.tensorLeftHomEquiv`). -/
+/-- *Every functional is the functional of a morphism, on the right.* A functional {lean}`H` on
+$`X \otimes Z` is $`X \triangleleft U \gg \varepsilon` for a morphism $`U : Z \longrightarrow Y`,
+the transpose of {lean}`H` along the pairing ({name}`CategoryTheory.tensorLeftHomEquiv`). -/
 theorem exists_eq_whiskerLeft_comp_evaluation (H : X ⊗ Z ⟶ 𝟙_ C) :
     ∃ U : Z ⟶ Y, H = X ◁ U ≫ ε_ Y X := by
   refine ⟨tensorLeftHomEquiv Z Y X (𝟙_ C) H ≫ (ρ_ Y).hom, ?_⟩
@@ -209,11 +230,13 @@ section Input
 
 variable {W : C}
 
-/-- **Sewing into the first input.** For a functional `F` on `(X ⊗ W) ⊗ Z`, whose inputs are
-`X` and `W`, and a functional `G` on `A ⊗ Y`, the functional on `(A ⊗ W) ⊗ Z` that inserts the
-coevaluation `𝟙 ⟶ Y ⊗ X` between `A` and `W ⊗ Z` and applies `G ⊗ F`:
-`(A ⊗ W) ⊗ Z ≅ A ⊗ (W ⊗ Z) ⟶ A ⊗ (Y ⊗ X) ⊗ (W ⊗ Z) ≅ (A ⊗ Y) ⊗ ((X ⊗ W) ⊗ Z) ⟶ 𝟙`.
-It is the sewing `TauCeti.ExactPairing.sewing` of `G` with `F` read on `X ⊗ (W ⊗ Z)`. -/
+/-- *Sewing into the first input.* For a functional {lean}`F` on $`(X \otimes W) \otimes Z`, whose
+inputs are {lean}`X` and {lean}`W`, and a functional {lean}`G` on $`A \otimes Y`, the functional on
+$`(A \otimes W) \otimes Z` that inserts the coevaluation $`𝟙 \longrightarrow Y \otimes X` between
+{lean}`A` and $`W \otimes Z` and applies $`G \otimes F`:
+$`(A \otimes W) \otimes Z \cong A \otimes (W \otimes Z) \longrightarrow A \otimes (Y \otimes X) \otimes (W \otimes Z) \cong (A \otimes Y) \otimes ((X \otimes W) \otimes Z) \longrightarrow 𝟙`.
+It is the sewing {name}`TauCeti.ExactPairing.sewing` of {lean}`G` with {lean}`F` read on
+$`X \otimes (W \otimes Z)`. -/
 def sewingFst (G : A ⊗ Y ⟶ 𝟙_ C) (F : (X ⊗ W) ⊗ Z ⟶ 𝟙_ C) : (A ⊗ W) ⊗ Z ⟶ 𝟙_ C :=
   (α_ A W Z).hom ≫ sewing G ((α_ X W Z).inv ≫ F)
 
@@ -222,23 +245,24 @@ lemma sewingFst_def (G : A ⊗ Y ⟶ 𝟙_ C) (F : (X ⊗ W) ⊗ Z ⟶ 𝟙_ C) 
     sewingFst G F = (α_ A W Z).hom ≫ sewing G ((α_ X W Z).inv ≫ F) :=
   (rfl)
 
-/-- **Sewing the functional of a morphism into the first input.** Sewing the functional
-`T ▷ Y ≫ ε` of `T : A ⟶ X` into the first input of a functional `F` on `(X ⊗ W) ⊗ Z` is
-`(T ▷ W) ▷ Z ≫ F`. -/
+/-- *Sewing the functional of a morphism into the first input.* Sewing the functional
+$`T \triangleright Y \gg \varepsilon` of $`T : A \longrightarrow X` into the first input of a
+functional {lean}`F` on $`(X \otimes W) \otimes Z` is {lean}`(T ▷ W) ▷ Z ≫ F`. -/
 @[simp]
 theorem sewingFst_whiskerRight_comp_evaluation (T : A ⟶ X) (F : (X ⊗ W) ⊗ Z ⟶ 𝟙_ C) :
     sewingFst (T ▷ Y ≫ ε_ Y X) F = (T ▷ W) ▷ Z ≫ F := by
   simp [sewingFst_def]
 
-/-- **The evaluation is a unit for sewing into the first input.** -/
+/-- *The evaluation is a unit for sewing into the first input.* -/
 @[simp]
 theorem sewingFst_evaluation (F : (X ⊗ W) ⊗ Z ⟶ 𝟙_ C) : sewingFst (ε_ Y X) F = F := by
   simpa using sewingFst_whiskerRight_comp_evaluation (Y := Y) (𝟙 X) F
 
-/-- **Sewing into the first input commutes with sewing at the output.** For an exact pairing
-`(Y', X')`, a functional `G` on `A ⊗ Y`, a functional `F` on `(X ⊗ W) ⊗ Y'` and a functional `H`
-on `X' ⊗ V`, sewing `G` into the first input of `F` and then `H` at its output gives the same
-functional on `(A ⊗ W) ⊗ V` as sewing `H` at the output of `F` first. -/
+/-- *Sewing into the first input commutes with sewing at the output.* For an exact pairing
+$`(Y', X')`, a functional {lean}`G` on $`A \otimes Y`, a functional {lean}`F` on
+$`(X \otimes W) \otimes Y'` and a functional {lean}`H` on $`X' \otimes V`, sewing {lean}`G` into the
+first input of {lean}`F` and then {lean}`H` at its output gives the same functional on
+$`(A \otimes W) \otimes V` as sewing {lean}`H` at the output of {lean}`F` first. -/
 theorem sewingFst_sewing {Y' X' V : C} [ExactPairing Y' X'] (G : A ⊗ Y ⟶ 𝟙_ C)
     (F : (X ⊗ W) ⊗ Y' ⟶ 𝟙_ C) (H : X' ⊗ V ⟶ 𝟙_ C) :
     sewingFst G (sewing F H) = sewing (sewingFst G F) H := by
@@ -247,10 +271,11 @@ theorem sewingFst_sewing {Y' X' V : C} [ExactPairing Y' X'] (G : A ⊗ Y ⟶ �
   simp only [sewingFst_whiskerRight_comp_evaluation, sewing_whiskerLeft_comp_evaluation]
   exact (whisker_exchange_assoc _ _ _).symm
 
-/-- **Sewing a sewn functional into the first input.** For an exact pairing `(Y', X')` and
-functionals `G'` on `A ⊗ Y'`, `G` on `X' ⊗ Y` and `F` on `(X ⊗ W) ⊗ Z`, sewing the sewing of `G'`
-and `G` into the first input of `F` gives the same functional on `(A ⊗ W) ⊗ Z` as sewing `G` into
-the first input of `F` and then `G'` into the first input of the result. -/
+/-- *Sewing a sewn functional into the first input.* For an exact pairing $`(Y', X')` and
+functionals {lean}`G'` on $`A \otimes Y'`, {lean}`G` on $`X' \otimes Y` and {lean}`F` on
+$`(X \otimes W) \otimes Z`, sewing the sewing of {lean}`G'` and {lean}`G` into the first input of
+{lean}`F` gives the same functional on $`(A \otimes W) \otimes Z` as sewing {lean}`G` into the first
+input of {lean}`F` and then {lean}`G'` into the first input of the result. -/
 theorem sewingFst_sewing_left {Y' X' : C} [ExactPairing Y' X'] (G' : A ⊗ Y' ⟶ 𝟙_ C)
     (G : X' ⊗ Y ⟶ 𝟙_ C) (F : (X ⊗ W) ⊗ Z ⟶ 𝟙_ C) :
     sewingFst (sewing G' G) F = sewingFst G' (sewingFst G F) := by
@@ -261,26 +286,27 @@ theorem sewingFst_sewing_left {Y' X' : C} [ExactPairing Y' X'] (G' : A ⊗ Y' �
     sewingFst_whiskerRight_comp_evaluation]
   simp only [comp_whiskerRight, Category.assoc]
 
-/-- **Sewing into the second input.** For a functional `F` on `(W ⊗ X) ⊗ Z`, whose inputs are
-`W` and `X`, and a functional `G` on `A ⊗ Y`, the functional on `(W ⊗ A) ⊗ Z` that inserts the
-coevaluation `𝟙 ⟶ Y ⊗ X` after `A`, in the place of the second input, applies `G` on `A ⊗ Y` and
-then `F`:
-`(W ⊗ A) ⊗ Z ≅ (W ⊗ (A ⊗ 𝟙)) ⊗ Z ⟶ (W ⊗ (A ⊗ (Y ⊗ X))) ⊗ Z ≅ (W ⊗ ((A ⊗ Y) ⊗ X)) ⊗ Z ⟶`
-`(W ⊗ (𝟙 ⊗ X)) ⊗ Z ≅ (W ⊗ X) ⊗ Z ⟶ 𝟙`.
-The morphism `A ⟶ X` in the second input is the transpose of `G` along the pairing
-(`CategoryTheory.tensorRightHomEquiv`). -/
+/-- *Sewing into the second input.* For a functional {lean}`F` on $`(W \otimes X) \otimes Z`, whose
+inputs are {lean}`W` and {lean}`X`, and a functional {lean}`G` on $`A \otimes Y`, the functional on
+$`(W \otimes A) \otimes Z` that inserts the coevaluation $`𝟙 \longrightarrow Y \otimes X` after
+{lean}`A`, in the place of the second input, applies {lean}`G` on $`A \otimes Y` and then {lean}`F`:
+$`(W \otimes A) \otimes Z \cong (W \otimes (A \otimes 𝟙)) \otimes Z \longrightarrow (W \otimes (A \otimes (Y \otimes X))) \otimes Z \cong (W \otimes ((A \otimes Y) \otimes X)) \otimes Z \longrightarrow`
+$`(W \otimes (𝟙 \otimes X)) \otimes Z \cong (W \otimes X) \otimes Z \longrightarrow 𝟙`. The morphism
+$`A \longrightarrow X` in the second input is the transpose of {lean}`G` along the pairing
+({name}`CategoryTheory.tensorRightHomEquiv`). -/
 def sewingSnd (G : A ⊗ Y ⟶ 𝟙_ C) (F : (W ⊗ X) ⊗ Z ⟶ 𝟙_ C) : (W ⊗ A) ⊗ Z ⟶ 𝟙_ C :=
   (W ◁ ((ρ_ A).inv ≫ A ◁ η_ Y X ≫ (α_ A Y X).inv ≫ G ▷ X ≫ (λ_ X).hom)) ▷ Z ≫ F
 
-/-- Sewing into the second input applies the transpose of `G` in the second input of `F`. -/
+/-- Sewing into the second input applies the transpose of {lean}`G` in the second input of
+{lean}`F`. -/
 lemma sewingSnd_def (G : A ⊗ Y ⟶ 𝟙_ C) (F : (W ⊗ X) ⊗ Z ⟶ 𝟙_ C) :
     sewingSnd G F =
       (W ◁ ((ρ_ A).inv ≫ A ◁ η_ Y X ≫ (α_ A Y X).inv ≫ G ▷ X ≫ (λ_ X).hom)) ▷ Z ≫ F :=
   (rfl)
 
-/-- **Sewing the functional of a morphism into the second input.** Sewing the functional
-`T ▷ Y ≫ ε` of `T : A ⟶ X` into the second input of a functional `F` on `(W ⊗ X) ⊗ Z` is
-`(W ◁ T) ▷ Z ≫ F`. -/
+/-- *Sewing the functional of a morphism into the second input.* Sewing the functional
+$`T \triangleright Y \gg \varepsilon` of $`T : A \longrightarrow X` into the second input of a
+functional {lean}`F` on $`(W \otimes X) \otimes Z` is {lean}`(W ◁ T) ▷ Z ≫ F`. -/
 @[simp]
 theorem sewingSnd_whiskerRight_comp_evaluation (T : A ⟶ X) (F : (W ⊗ X) ⊗ Z ⟶ 𝟙_ C) :
     sewingSnd (T ▷ Y ≫ ε_ Y X) F = (W ◁ T) ▷ Z ≫ F := by
@@ -298,15 +324,16 @@ theorem sewingSnd_whiskerRight_comp_evaluation (T : A ⟶ X) (F : (W ⊗ X) ⊗ 
         monoidal
   rw [sewingSnd_def, h]
 
-/-- **The evaluation is a unit for sewing into the second input.** -/
+/-- *The evaluation is a unit for sewing into the second input.* -/
 @[simp]
 theorem sewingSnd_evaluation (F : (W ⊗ X) ⊗ Z ⟶ 𝟙_ C) : sewingSnd (ε_ Y X) F = F := by
   simpa using sewingSnd_whiskerRight_comp_evaluation (Y := Y) (𝟙 X) F
 
-/-- **Sewing into the second input commutes with sewing at the output.** For an exact pairing
-`(Y', X')`, a functional `G` on `A ⊗ Y`, a functional `F` on `(W ⊗ X) ⊗ Y'` and a functional `H`
-on `X' ⊗ V`, sewing `G` into the second input of `F` and then `H` at its output gives the same
-functional on `(W ⊗ A) ⊗ V` as sewing `H` at the output of `F` first. -/
+/-- *Sewing into the second input commutes with sewing at the output.* For an exact pairing
+$`(Y', X')`, a functional {lean}`G` on $`A \otimes Y`, a functional {lean}`F` on
+$`(W \otimes X) \otimes Y'` and a functional {lean}`H` on $`X' \otimes V`, sewing {lean}`G` into the
+second input of {lean}`F` and then {lean}`H` at its output gives the same functional on
+$`(W \otimes A) \otimes V` as sewing {lean}`H` at the output of {lean}`F` first. -/
 theorem sewingSnd_sewing {Y' X' V : C} [ExactPairing Y' X'] (G : A ⊗ Y ⟶ 𝟙_ C)
     (F : (W ⊗ X) ⊗ Y' ⟶ 𝟙_ C) (H : X' ⊗ V ⟶ 𝟙_ C) :
     sewingSnd G (sewing F H) = sewing (sewingSnd G F) H := by
@@ -315,10 +342,11 @@ theorem sewingSnd_sewing {Y' X' V : C} [ExactPairing Y' X'] (G : A ⊗ Y ⟶ �
   simp only [sewingSnd_whiskerRight_comp_evaluation, sewing_whiskerLeft_comp_evaluation]
   exact (whisker_exchange_assoc _ _ _).symm
 
-/-- **Sewing a sewn functional into the second input.** For an exact pairing `(Y', X')` and
-functionals `G'` on `A ⊗ Y'`, `G` on `X' ⊗ Y` and `F` on `(W ⊗ X) ⊗ Z`, sewing the sewing of `G'`
-and `G` into the second input of `F` gives the same functional on `(W ⊗ A) ⊗ Z` as sewing `G` into
-the second input of `F` and then `G'` into the second input of the result. -/
+/-- *Sewing a sewn functional into the second input.* For an exact pairing $`(Y', X')` and
+functionals {lean}`G'` on $`A \otimes Y'`, {lean}`G` on $`X' \otimes Y` and {lean}`F` on
+$`(W \otimes X) \otimes Z`, sewing the sewing of {lean}`G'` and {lean}`G` into the second input of
+{lean}`F` gives the same functional on $`(W \otimes A) \otimes Z` as sewing {lean}`G` into the
+second input of {lean}`F` and then {lean}`G'` into the second input of the result. -/
 theorem sewingSnd_sewing_left {Y' X' : C} [ExactPairing Y' X'] (G' : A ⊗ Y' ⟶ 𝟙_ C)
     (G : X' ⊗ Y ⟶ 𝟙_ C) (F : (W ⊗ X) ⊗ Z ⟶ 𝟙_ C) :
     sewingSnd (sewing G' G) F = sewingSnd G' (sewingSnd G F) := by
@@ -329,10 +357,10 @@ theorem sewingSnd_sewing_left {Y' X' : C} [ExactPairing Y' X'] (G' : A ⊗ Y' �
     sewingSnd_whiskerRight_comp_evaluation]
   simp only [whiskerLeft_comp, comp_whiskerRight, Category.assoc]
 
-/-- **Sewing into the two inputs commutes.** For exact pairings `(Y, X)` and `(Y', X')`, a
-functional `F` on `(X ⊗ X') ⊗ Z` and functionals `G` on `A ⊗ Y` and `G'` on `A' ⊗ Y'`, sewing `G`
-into the first input and `G'` into the second input of `F`, in either order, gives the same
-functional on `(A ⊗ A') ⊗ Z`. -/
+/-- *Sewing into the two inputs commutes.* For exact pairings $`(Y, X)` and $`(Y', X')`, a
+functional {lean}`F` on $`(X \otimes X') \otimes Z` and functionals {lean}`G` on $`A \otimes Y` and
+{lean}`G'` on $`A' \otimes Y'`, sewing {lean}`G` into the first input and {lean}`G'` into the second
+input of {lean}`F`, in either order, gives the same functional on $`(A \otimes A') \otimes Z`. -/
 theorem sewingFst_sewingSnd {A' Y' X' : C} [ExactPairing Y' X'] (G : A ⊗ Y ⟶ 𝟙_ C)
     (G' : A' ⊗ Y' ⟶ 𝟙_ C) (F : (X ⊗ X') ⊗ Z ⟶ 𝟙_ C) :
     sewingFst G (sewingSnd G' F) = sewingSnd G' (sewingFst G F) := by

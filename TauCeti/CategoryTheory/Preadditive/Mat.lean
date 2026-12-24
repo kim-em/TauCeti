@@ -10,24 +10,32 @@ public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Restriction
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial isomorphisms and additive functors on the matrix category
 
-An object of `Mat_ C` is a finite family `M.X : M.ι → C` of objects of a preadditive category
-`C`, and a morphism is a matrix of morphisms of `C`. Given an equivalence `e : M.ι ≃ N.ι` of index
-types and isomorphisms `φ i : M.X i ≅ N.X (e i)`, the matrix whose only nonzero entries are the
-`φ i`, placed at the positions `(i, e i)`, is an isomorphism `M ≅ N`: a *monomial* matrix, the
-categorical form of a permutation matrix with invertible entries. These isomorphisms relabel the
-summands of an object, and they compose and invert like their index equivalences.
+An object of $`\operatorname{Mat}_C` is a finite family $`M.X \colon M.\iota \to C` of objects of
+a preadditive category $`C`, and a morphism is a matrix of morphisms of $`C`. Given an equivalence
+$`e \colon M.\iota \simeq N.\iota` of index types and isomorphisms
+$`\varphi_i \colon M.X(i) \cong N.X(e(i))`, the matrix whose only nonzero entries are
+the $`\varphi i`, placed at the positions $`(i, e(i))`, is an isomorphism $`M \cong N`: a _monomial_
+matrix, the categorical form of a permutation matrix with invertible entries. These isomorphisms
+relabel the summands of an object, and they compose and invert like their index equivalences.
 
-The structure isomorphisms of the monoidal structure on `Mat_ C`
-(`CategoryTheory.Mat_.instMonoidalCategory`) are monomial: the associator lies over
-`Equiv.prodAssoc` and the unitors over `Equiv.punitProd` and `Equiv.prodPUnit`.
+The structure isomorphisms of the monoidal structure on $`\operatorname{Mat}_C`
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Envelope.Mat.Basic")}`CategoryTheory.Mat_.instMonoidalCategory`)
+are monomial: the associator lies over {name}`Equiv.prodAssoc` and the unitors over
+{name}`Equiv.punitProd` and {name}`Equiv.prodPUnit`.
 
 Composing a matrix with a monomial isomorphism on the side where the equivalence is applied only
-permutes and rescales its entries: `Mat_.isoOfEquiv_hom_comp_apply` and
-`Mat_.comp_isoOfEquiv_inv_apply` compute these composites without any `eqToHom`.
+permutes and rescales its entries:
+{forward (full := CategoryTheory.Mat_.isoOfEquiv_hom_comp_apply)}`Mat_.isoOfEquiv_hom_comp_apply`
+and
+{forward (full := CategoryTheory.Mat_.comp_isoOfEquiv_inv_apply)}`Mat_.comp_isoOfEquiv_inv_apply`
+compute these composites without any {name}`CategoryTheory.eqToHom`.
 
 An additive functor into a category with finite biproducts extends to matrices by taking
 biproducts of the images of the entries of each finite family. The source and target may have
@@ -37,47 +45,60 @@ corresponding equivalence for contravariant additive functors.
 
 ## Main declarations
 
-* The instance `HasBinaryBiproducts (Mat_ C)`, from finite biproducts.
-* `CategoryTheory.Mat_.singleObjHomEquiv`: a morphism of `Mat_ (SingleObj R)` is a matrix over
-  `R`; composition is matrix multiplication when `R` is commutative
-  (`CategoryTheory.Mat_.singleObjHomEquiv_comp`).
-* `CategoryTheory.Mat_.single i j f`: the matrix unit whose only nonzero entry is
-  `f : M.X i ⟶ N.X j`, in position `(i, j)`; a matrix is a matrix unit exactly when its entries
-  outside row `i` and column `j` vanish (`CategoryTheory.Mat_.eq_single_iff`). Matrix units
-  compose like their entries
-  (`CategoryTheory.Mat_.single_comp_single`), every matrix is the sum of the matrix units of its
-  entries (`CategoryTheory.Mat_.sum_single`), and cutting `f : M ⟶ N` down by the diagonal matrix
-  units with identity entries at `i` and `j` leaves `single i j (f i j)`
-  (`CategoryTheory.Mat_.single_id_comp_comp_single_id`), so the `(i, j)` corner of `M ⟶ N` is the
-  Hom space `M.X i ⟶ N.X j`.
-* `CategoryTheory.Mat_.isoOfEquiv e φ`: the monomial isomorphism `M ≅ N` determined by
-  `e : M.ι ≃ N.ι` and `φ i : M.X i ≅ N.X (e i)`.
-* `CategoryTheory.Mat_.isoOfEquiv_refl`, `CategoryTheory.Mat_.isoOfEquiv_trans`,
-  `CategoryTheory.Mat_.isoOfEquiv_symm`: monomial isomorphisms over the identity, a composite and
-  an inverse equivalence.
-* `CategoryTheory.Functor.liftToBiproducts`: the extension of an additive functor to matrices.
-* `CategoryTheory.Functor.embeddingLiftToBiproductsIso`: the restriction of the extension to
-  one-term families recovers the original functor.
-* `CategoryTheory.Functor.FullyFaithful.liftToBiproducts`: the extension of a fully faithful
-  additive functor is fully faithful.
-* `CategoryTheory.Functor.liftToBiproductsUnique`: comparison with any additive extension
+* The instance
+  {lean}`∀ (C : Type) [CategoryTheory.Category C] [CategoryTheory.Preadditive C], CategoryTheory.Limits.HasBinaryBiproducts (CategoryTheory.Mat_ C)`,
+  from finite biproducts.
+* {forward}`CategoryTheory.Mat_.singleObjHomEquiv`: a morphism of
+  {forward_lean (ns := CategoryTheory.Functor.FullyFaithful)}`Mat_ (SingleObj R)` is a matrix over
+  $`R`; composition is matrix multiplication when $`R` is commutative
+  ({forward}`CategoryTheory.Mat_.singleObjHomEquiv_comp`).
+* {forward}`CategoryTheory.Mat_.single` applied to $`i`, $`j` and $`f`: the matrix unit whose only
+  nonzero entry is $`f \colon M.X(i) \longrightarrow N.X(j)`, in position $`(i, j)`; a matrix is a
+  matrix unit exactly when its entries outside row $`i` and column $`j` vanish
+  ({forward}`CategoryTheory.Mat_.eq_single_iff`). Matrix units compose like their entries
+  ({forward}`CategoryTheory.Mat_.single_comp_single`), every matrix is the sum of the matrix units
+  of its entries ({forward}`CategoryTheory.Mat_.sum_single`), and cutting $`f : M \longrightarrow N`
+  down by the diagonal matrix units with identity entries at $`i` and $`j` leaves
+  {forward}`CategoryTheory.Mat_.single` applied to $`i`, $`j` and $`f(i, j)`
+  ({forward}`CategoryTheory.Mat_.single_id_comp_comp_single_id`), so the $`(i, j)` corner of
+  $`M \longrightarrow N` is the Hom space $`M.X(i) \longrightarrow N.X(j)`.
+* {forward}`CategoryTheory.Mat_.isoOfEquiv` applied to $`e` and $`\varphi`: the monomial
+  isomorphism $`M \cong N` determined by $`e`, from {name}`CategoryTheory.Mat_.ι` of $`M` to
+  {name}`CategoryTheory.Mat_.ι` of $`N`, and
+  $`\varphi_i \colon M.X(i) \cong N.X(e(i))`.
+* {forward}`CategoryTheory.Mat_.isoOfEquiv_refl`, {forward}`CategoryTheory.Mat_.isoOfEquiv_trans`,
+  {forward}`CategoryTheory.Mat_.isoOfEquiv_symm`: monomial isomorphisms over the identity, a
+  composite and an inverse equivalence.
+* {forward}`CategoryTheory.Functor.liftToBiproducts`: the extension of an additive functor to
+  matrices.
+* {forward}`CategoryTheory.Functor.embeddingLiftToBiproductsIso`: the restriction of the extension
+  to one-term families recovers the original functor.
+* {forward}`CategoryTheory.Functor.FullyFaithful.liftToBiproducts`: the extension of a fully
+  faithful additive functor is fully faithful.
+* {forward}`CategoryTheory.Functor.liftToBiproductsUnique`: comparison with any additive extension
   equipped with a restriction isomorphism.
-* `CategoryTheory.Mat_.objIsoBiproductEmbedding`: the biproduct decomposition of the image
+* {forward}`CategoryTheory.Mat_.objIsoBiproductEmbedding`: the biproduct decomposition of the image
   of a matrix object under an additive functor.
-* `CategoryTheory.Mat_.opFunctor`: transposition gives an equivalence from the opposite
+* {forward}`CategoryTheory.Mat_.opFunctor`: transposition gives an equivalence from the opposite
   matrix category to the matrix category of the opposite.
 
-The file also records the entries of the zero matrix (`Mat_.zero_apply`), of finite sums of
-matrices (`Mat_.sum_apply`) and of the one-by-one matrices `(Mat_.embedding C).map f`
-(`Mat_.embedding_map_apply`), with the indices typed as those of the one-term families
-`(Mat_.embedding C).obj X`, whose index types are singletons.
+The file also records the entries of the zero matrix
+({forward (full := CategoryTheory.Mat_.zero_apply)}`Mat_.zero_apply`), of finite sums of matrices
+({forward (full := CategoryTheory.Mat_.sum_apply)}`Mat_.sum_apply`) and of the one-by-one matrices
+{name}`CategoryTheory.Functor.map` of {name (full := CategoryTheory.Mat_.embedding)}`Mat_.embedding`
+$`C` on morphisms $`f`
+({forward (full := CategoryTheory.Mat_.embedding_map_apply)}`Mat_.embedding_map_apply`), with the
+indices typed as those of the one-term families {name}`CategoryTheory.Functor.obj` of
+{name (full := CategoryTheory.Mat_.embedding)}`Mat_.embedding` $`C` on objects $`X`, whose index
+types are singletons.
 
-`CategoryTheory.Mat_.ext_hom_app` gives the components of the isomorphism `Mat_.ext α` of
-additive functors out of `Mat_ C`.
+{forward}`CategoryTheory.Mat_.ext_hom_app` gives the components of the isomorphism
+{name (full := CategoryTheory.Mat_.ext)}`Mat_.ext` applied to $`\alpha` of
+additive functors out of $`\operatorname{Mat}_C`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §1, pp. 10–12
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §1, pp. 10–12
   (the matrix category and restriction along the one-term embedding).
 -/
 
@@ -99,13 +120,13 @@ theorem zero_apply {M N : Mat_ C} (i : M.ι) (j : N.ι) : (0 : M ⟶ N) i j = 0 
 /-- A one-term family is indexed by a singleton. -/
 instance (X : C) : Unique ((embedding C).obj X).ι := inferInstanceAs (Unique PUnit)
 
-/-- `Mat_ C` has binary biproducts, as it has finite biproducts. -/
+/-- {lean}`Mat_ C` has binary biproducts, as it has finite biproducts. -/
 instance hasBinaryBiproducts : Limits.HasBinaryBiproducts (Mat_ C) :=
   Limits.hasBinaryBiproducts_of_finite_biproducts _
 
 /-- The entry of a one-by-one matrix, with the indices typed as those of the one-term families.
-Mathlib's `Mat_.embedding_map` types the indices by the unfolded structure instead, so `simp` does
-not apply it to indices of type `((embedding C).obj X).ι`. -/
+Mathlib's {name}`Mat_.embedding_map` types the indices by the unfolded structure instead, so
+{tactic}`simp` does not apply it to indices of type {lean}`((embedding C).obj X).ι`. -/
 @[simp]
 theorem embedding_map_apply {X Y : C} (f : X ⟶ Y) (i : ((embedding C).obj X).ι)
     (j : ((embedding C).obj Y).ι) : (embedding C).map f i j = f :=
@@ -124,8 +145,9 @@ section Single
 
 variable {M N P : Mat_ C} [DecidableEq M.ι] [DecidableEq N.ι] [DecidableEq P.ι]
 
-/-- The matrix unit `Mat_.single i j f : M ⟶ N` whose only nonzero entry is `f : M.X i ⟶ N.X j`,
-in position `(i, j)`. -/
+/-- The matrix unit {forward (full := CategoryTheory.Mat_.single)}`Mat_.single` applied to
+{lean}`i`, {lean}`j` and {lean}`f`, a morphism from {lean}`M` to {lean}`N`, whose only nonzero entry
+is {lean}`f : M.X i ⟶ N.X j`, in position $`(i, j)`. -/
 def single (i : M.ι) (j : N.ι) (f : M.X i ⟶ N.X j) : M ⟶ N :=
   (Pi.single i (Pi.single j f) : ∀ i' j', M.X i' ⟶ N.X j')
 
@@ -147,8 +169,8 @@ theorem single_apply_of_col_ne {i : M.ι} (i' : M.ι) {j j' : N.ι} (h : j' ≠ 
     simp [single, Pi.single_eq_of_ne h]
   · exact single_apply_of_row_ne hi j f j'
 
-/-- A matrix is the matrix unit `single i j f` exactly when its `(i, j)` entry is `f` and its
-entries outside row `i` and outside column `j` vanish. -/
+/-- A matrix is the matrix unit {lean}`single i j f` exactly when its $`(i, j)` entry is {lean}`f`
+and its entries outside row {lean}`i` and outside column {lean}`j` vanish. -/
 theorem eq_single_iff {g : M ⟶ N} {i : M.ι} {j : N.ι} {f : M.X i ⟶ N.X j} :
     g = single i j f ↔
       g i j = f ∧ (∀ i' ≠ i, ∀ j', g i' j' = 0) ∧ ∀ i', ∀ j' ≠ j, g i' j' = 0 := by
@@ -215,9 +237,9 @@ theorem single_comp_single_of_ne (i : M.ι) {j j' : N.ι} (h : j ≠ j') (k : P.
 theorem sum_single (f : M ⟶ N) : ∑ i, ∑ j, single i j (f i j) = f :=
   Finset.univ_sum_single_single (M := fun i j => M.X i ⟶ N.X j) f
 
-/-- Cutting a matrix down by the diagonal matrix units with identity entries at `i` and `j`
-leaves its `(i, j)` entry as a matrix unit: the `(i, j)` corner of `M ⟶ N` is the Hom space
-`M.X i ⟶ N.X j`. -/
+/-- Cutting a matrix down by the diagonal matrix units with identity entries at {lean}`i` and
+{lean}`j` leaves its $`(i, j)` entry as a matrix unit: the $`(i, j)` corner of
+$`M \longrightarrow N` is the Hom space {lean}`M.X i ⟶ N.X j`. -/
 theorem single_id_comp_comp_single_id (f : M ⟶ N) (i : M.ι) (j : N.ι) :
     single i i (𝟙 (M.X i)) ≫ f ≫ single j j (𝟙 (N.X j)) = single i j (f i j) := by
   conv_lhs => rw [← sum_single f]
@@ -231,18 +253,18 @@ theorem single_id_comp_comp_single_id (f : M ⟶ N) (i : M.ι) (j : N.ι) :
 end Single
 
 open scoped Classical in
-/-- The matrix of `Mat_.isoOfEquiv e φ`. -/
+/-- The matrix of {lean}`Mat_.isoOfEquiv e φ`. -/
 private def homOfEquiv {M N : Mat_ C} (e : M.ι ≃ N.ι) (φ : ∀ i, M.X i ≅ N.X (e i)) : M ⟶ N :=
   fun i j ↦ if h : e i = j then (φ i).hom ≫ eqToHom (congrArg N.X h) else 0
 
 open scoped Classical in
-/-- The matrix of the inverse of `Mat_.isoOfEquiv e φ`. -/
+/-- The matrix of the inverse of {lean}`Mat_.isoOfEquiv e φ`. -/
 private def invOfEquiv {M N : Mat_ C} (e : M.ι ≃ N.ι) (φ : ∀ i, M.X i ≅ N.X (e i)) : N ⟶ M :=
   fun j i ↦ if h : e i = j then eqToHom (congrArg N.X h.symm) ≫ (φ i).inv else 0
 
-/-- The **monomial isomorphism** `M ≅ N` determined by an equivalence `e : M.ι ≃ N.ι` of index types
-and isomorphisms `φ i : M.X i ≅ N.X (e i)`: its matrix has the entry `φ i` at the position
-`(i, e i)` and zeros elsewhere. -/
+/-- The *monomial isomorphism* $`M \cong N` determined by an equivalence {lean}`e : M.ι ≃ N.ι` of
+index types and isomorphisms {lean}`φ : ∀ i, M.X i ≅ N.X (e i)`: its matrix has the entry
+$`\varphi i` at the position $`(i, e(i))` and zeros elsewhere. -/
 def isoOfEquiv {M N : Mat_ C} (e : M.ι ≃ N.ι) (φ : ∀ i, M.X i ≅ N.X (e i)) : M ≅ N where
   hom := homOfEquiv e φ
   inv := invOfEquiv e φ
@@ -346,8 +368,8 @@ open Limits
 
 variable {E : Type u} [Category.{v} E] [Preadditive E] [HasFiniteBiproducts E]
 
-/-- The components of `Mat_.ext α`: on `M`, decompose `G M` as the biproduct of the `G` of the
-entries of `M`, apply `α` entrywise, and reassemble. -/
+/-- The components of {lean}`Mat_.ext α`: on {lean}`M`, decompose {lean}`G.obj M` as the biproduct
+of the {lean}`G` of the entries of {lean}`M`, apply {lean}`α` entrywise, and reassemble. -/
 theorem ext_hom_app {G G' : Mat_ C ⥤ E} [G.Additive] [G'.Additive]
     (α : embedding C ⋙ G ≅ embedding C ⋙ G') (M : Mat_ C) :
     (ext α).hom.app M = (additiveObjIsoBiproduct G M).hom ≫
@@ -406,8 +428,8 @@ theorem ι_isoBiproductEmbedding_inv_comp_hom_π {X Y : Mat_ C} (f : X ⟶ Y)
 
 variable {E : Type*} [Category* E] [Preadditive E]
 
-/-- An additive functor sends a matrix object to the biproduct of the images of its summands.
-This version of `Mat_.additiveObjIsoBiproduct` allows independent source and target universes. -/
+/-- An additive functor sends a matrix object to the biproduct of the images of its summands. This
+version of {name}`Mat_.additiveObjIsoBiproduct` allows independent source and target universes. -/
 def objIsoBiproductEmbedding (X : Mat_ C) (L : Mat_ C ⥤ E) [L.Additive] :
     L.obj X ≅ ⨁ fun i ↦ L.obj ((embedding C).obj (X.X i)) :=
   L.mapIso X.isoBiproductEmbedding ≪≫ L.mapBiproduct _
@@ -487,7 +509,7 @@ open Limits
 variable {C E : Type*} [Category* C] [Preadditive C]
   [Category* E] [Preadditive E] [HasFiniteBiproducts E]
 
-/-- Extend an additive functor to matrices by taking biproducts. This version of `Mat_.lift`
+/-- Extend an additive functor to matrices by taking biproducts. This version of {name}`Mat_.lift`
 allows the source and target to have independent object and morphism universes. -/
 def liftToBiproducts (F : C ⥤ E) [F.Additive] : Mat_ C ⥤ E where
   obj X := ⨁ fun i ↦ F.obj (X.X i)
@@ -507,8 +529,9 @@ def liftToBiproductsObjIso (F : C ⥤ E) [F.Additive] (X : Mat_ C) :
     F.liftToBiproducts.obj X ≅ ⨁ fun i ↦ F.obj (X.X i) :=
   Iso.refl _
 
-/-- After identifying the source and target with their biproducts via `liftToBiproductsObjIso`,
-the lifted morphism is the biproduct matrix obtained by applying `F.map` entrywise. -/
+/-- After identifying the source and target with their biproducts via
+{name}`liftToBiproductsObjIso`, the lifted morphism is the biproduct matrix obtained by applying
+{lean}`F.map` entrywise. -/
 @[reassoc (attr := simp)]
 theorem liftToBiproducts_map (F : C ⥤ E) [F.Additive] {X Y : Mat_ C} (f : X ⟶ Y) :
     (F.liftToBiproductsObjIso X).inv ≫ F.liftToBiproducts.map f ≫
@@ -642,7 +665,7 @@ theorem liftToBiproductsNatTrans_app_embedding (F : C ⥤ E) [F.Additive] (L : M
   exact Category.id_comp _
 
 /-- Compare an additive extension with the biproduct lift using its given restriction
-isomorphism. This is the universe-polymorphic form of `Mat_.liftUnique`. -/
+isomorphism. This is the universe-polymorphic form of {name}`Mat_.liftUnique`. -/
 def liftToBiproductsUnique (F : C ⥤ E) [F.Additive] (L : Mat_ C ⥤ E) [L.Additive]
     (α : Mat_.embedding C ⋙ L ≅ F) : L ≅ F.liftToBiproducts :=
   NatIso.ofComponents
@@ -861,8 +884,8 @@ section Ring
 
 variable [Ring R]
 
-/-- A morphism of `Mat_ (SingleObj R)` is a matrix over `R`: the morphisms of `SingleObj R` are
-the elements of `R`. -/
+/-- A morphism of {lean}`Mat_ (SingleObj R)` is a matrix over {lean}`R`: the morphisms of
+{lean}`SingleObj R` are the elements of {lean}`R`. -/
 def singleObjHomEquiv {X Y : Mat_ (SingleObj R)} : (X ⟶ Y) ≃ Matrix X.ι Y.ι R :=
   Equiv.refl _
 
@@ -886,7 +909,7 @@ theorem singleObjHomEquiv_zero {X Y : Mat_ (SingleObj R)} :
     singleObjHomEquiv (0 : X ⟶ Y) = 0 :=
   (rfl)
 
-/-- The identity of `Mat_ (SingleObj R)` is the identity matrix. -/
+/-- The identity of {lean}`Mat_ (SingleObj R)` is the identity matrix. -/
 @[simp]
 theorem singleObjHomEquiv_id (X : Mat_ (SingleObj R)) [DecidableEq X.ι] :
     singleObjHomEquiv (𝟙 X) = 1 := by
@@ -900,7 +923,8 @@ theorem singleObjHomEquiv_id (X : Mat_ (SingleObj R)) [DecidableEq X.ι] :
 
 end Ring
 
-/-- Composition in `Mat_ (SingleObj R)` is matrix multiplication, since `R` is commutative. -/
+/-- Composition in {lean}`Mat_ (SingleObj R)` is matrix multiplication, since {lean}`R` is
+commutative. -/
 @[simp]
 theorem singleObjHomEquiv_comp [CommRing R] {X Y Z : Mat_ (SingleObj R)} (f : X ⟶ Y)
     (g : Y ⟶ Z) : singleObjHomEquiv (f ≫ g) = singleObjHomEquiv f * singleObjHomEquiv g := by

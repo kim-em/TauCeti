@@ -7,11 +7,13 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 
+set_option doc.verso true
+
 /-!
 # Naturality of a projection formula
 
-A natural projection isomorphism `L (G X ⊗ Y) ≅ X ⊗ L Y` has an inverse natural in both
-variables. The tensor-form equation below is used when lifting the projection formula to
+A natural projection isomorphism $`L(G(X) \otimes Y) \cong X \otimes L(Y)` has an inverse natural in
+both variables. The tensor-form equation below is used when lifting the projection formula to
 homological complexes, in particular to check compatibility with the tensor differential.
 -/
 

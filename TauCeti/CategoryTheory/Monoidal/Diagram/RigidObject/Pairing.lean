@@ -6,51 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Diagram.RigidObject.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings of winding words and the normalization comparison
 
-Let `C` be a rigid monoidal category and `f : α → C` an assignment of objects to generators.
-The evaluation of a winding word `L` is exactly paired with the evaluation of its right dual word
-(`TauCeti.WindingWord.rightDualExactPairing`) and of its left dual word
-(`TauCeti.WindingWord.leftDualExactPairing`) by nested cups and caps, one for each letter: the
-cup of the letter `(a, n)` has endpoints at levels `n` and `n + 1`
-(`TauCeti.iteratedDualExactPairing`), and the cups of the outer letters enclose those of the
-inner ones. These are the planar pictures of the coevaluation and evaluation on a boundary word;
-no pivotal structure is used.
+Let $`C` be a rigid monoidal category and $`f : \alpha \to C` an assignment of objects to
+generators. The evaluation of a winding word $`L` is exactly paired with the evaluation of its right
+dual word ({forward}`TauCeti.WindingWord.rightDualExactPairing`) and of its left dual word
+({forward}`TauCeti.WindingWord.leftDualExactPairing`) by nested cups and caps, one for each letter:
+the cup of the letter $`(a, n)` has endpoints at levels $`n` and $`n + 1`
+({name}`TauCeti.iteratedDualExactPairing`), and the cups of the outer letters enclose those of the
+inner ones. These are the planar pictures of the coevaluation and evaluation on a boundary word; no
+pivotal structure is used.
 
 The comparison of the chosen dual of an evaluated word with the evaluated dual word is the
 comparison between the chosen pairing and the nested pairing
-(`TauCeti.WindingWord.evalRightDualIso_eq_rightDualIso` and
-`TauCeti.WindingWord.evalLeftDualIso_eq_leftDualIso`). Consequently the normalization comparison
-`TauCeti.RigidObject.normalizeIso` from a formal rigid object to its winding word respects
-evaluations, coevaluations and mates:
+({forward}`TauCeti.WindingWord.evalRightDualIso_eq_rightDualIso` and
+{forward}`TauCeti.WindingWord.evalLeftDualIso_eq_leftDualIso`). Consequently the normalization
+comparison {name}`TauCeti.RigidObject.normalizeIso` from a formal rigid object to its winding word
+respects evaluations, coevaluations and mates:
 
-* `TauCeti.RigidObject.normalizeIso_rightDual_hom`: the normalization of a formal right dual is
-  the adjoint mate of the inverse normalization followed by the comparison with the nested pairing;
-  equivalently (`TauCeti.RigidObject.rightMate_normalizeIso_inv`) it is the mate of the inverse
-  normalization from the nested pairing to the chosen one;
-* `TauCeti.RigidObject.coevaluation_comp_normalizeIso_tensorHom_rightDual` and
-  `TauCeti.RigidObject.normalizeIso_rightDual_tensorHom_comp_evaluation`: the normalizations of
-  `X` and of its formal right dual carry the chosen coevaluation and evaluation of
-  `(eval f X, (eval f X)ᘁ)` to those of the nested pairing on the normalized words;
-* `TauCeti.RigidObject.normalizeIso_rightDual_hom_comp_rightMate`: normalization intertwines the
-  adjoint mate of a morphism `eval f X ⟶ eval f Y` with its mate with respect to the nested
-  pairings of the normalized words;
-* the same for left duals: `TauCeti.RigidObject.normalizeIso_leftDual_hom`,
-  `TauCeti.RigidObject.leftMate_normalizeIso_inv`,
-  `TauCeti.RigidObject.coevaluation_comp_normalizeIso_leftDual_tensorHom`,
-  `TauCeti.RigidObject.normalizeIso_tensorHom_leftDual_comp_evaluation` and
-  `TauCeti.RigidObject.normalizeIso_leftDual_hom_comp_leftMate`.
+* {forward}`TauCeti.RigidObject.normalizeIso_rightDual_hom`: the normalization of a formal right
+  dual is the adjoint mate of the inverse normalization followed by the comparison with the nested
+  pairing; equivalently ({forward}`TauCeti.RigidObject.rightMate_normalizeIso_inv`) it is the mate
+  of the inverse normalization from the nested pairing to the chosen one;
+* {forward}`TauCeti.RigidObject.coevaluation_comp_normalizeIso_tensorHom_rightDual` and
+  {forward}`TauCeti.RigidObject.normalizeIso_rightDual_tensorHom_comp_evaluation`: the
+  normalizations of $`X` and of its formal right dual carry the chosen coevaluation and evaluation
+  of $`(\operatorname{eval}(f, X), \operatorname{eval}(f, X)^\vee)` to those of the nested pairing
+  on the normalized words;
+* {forward}`TauCeti.RigidObject.normalizeIso_rightDual_hom_comp_rightMate`: normalization
+  intertwines the adjoint mate of a morphism
+  $`\operatorname{eval}(f, X) \longrightarrow \operatorname{eval}(f, Y)` with its mate with respect
+  to the nested pairings of the normalized words;
+* the same for left duals: {forward}`TauCeti.RigidObject.normalizeIso_leftDual_hom`,
+  {forward}`TauCeti.RigidObject.leftMate_normalizeIso_inv`,
+  {forward}`TauCeti.RigidObject.coevaluation_comp_normalizeIso_leftDual_tensorHom`,
+  {forward}`TauCeti.RigidObject.normalizeIso_tensorHom_leftDual_comp_evaluation` and
+  {forward}`TauCeti.RigidObject.normalizeIso_leftDual_hom_comp_leftMate`.
 
-The statements identify `X.rightDual.normalize` with `X.normalize.rightDual` (and likewise for
-left duals) by `eqToHom` along `RigidObject.normalize_rightDual` and
-`RigidObject.normalize_leftDual`.
+The statements identify {forward_lean (ns := TauCeti)}`(X : RigidObject α).rightDual.normalize` with
+{forward_lean (ns := TauCeti)}`(X : RigidObject α).normalize.rightDual` (and likewise for left
+duals) by {name}`CategoryTheory.eqToHom` along
+{name (full := TauCeti.RigidObject.normalize_rightDual)}`RigidObject.normalize_rightDual` and
+{name (full := TauCeti.RigidObject.normalize_leftDual)}`RigidObject.normalize_leftDual`.
 
 ## References
 
-* A. Joyal and R. Street, *Planar diagrams and tensor algebra*, unpublished manuscript (1988), §2
-* P. Selinger, *A survey of graphical languages for monoidal categories*, §4.1
+* A. Joyal and R. Street, _Planar diagrams and tensor algebra_, unpublished manuscript (1988), §2
+* P. Selinger, _A survey of graphical languages for monoidal categories_, §4.1
 -/
 
 public section
@@ -67,10 +74,10 @@ namespace WindingWord
 
 variable {α : Type w}
 
-/-- The evaluation of a winding word is exactly paired with the evaluation of its right dual
-word, by nested cups and caps: the letter `(a, n)` is paired with the letter `(a, n + 1)` by
-`iteratedDualExactPairing`, around the pairing of the rest of the word, and the empty word by the
-self-pairing of the unit. -/
+/-- The evaluation of a winding word is exactly paired with the evaluation of its right dual word,
+by nested cups and caps: the letter $`(a, n)` is paired with the letter $`(a, n + 1)` by
+{name}`iteratedDualExactPairing`, around the pairing of the rest of the word, and the empty word by
+the self-pairing of the unit. -/
 noncomputable instance rightDualExactPairing (f : α → C) :
     (L : WindingWord α) → ExactPairing (eval f L) (eval f (rightDual L))
   | [] =>
@@ -84,10 +91,10 @@ noncomputable instance rightDualExactPairing (f : α → C) :
         evalAppendIso f (rightDual L) [(p.1, p.2 + 1)] ≪≫
           whiskerLeftIso (Y := eval f [(p.1, p.2 + 1)]) _ (ρ_ _))
 
-/-- The evaluation of a winding word is exactly paired with the evaluation of its left dual
-word, by nested cups and caps: the letter `(a, n)` is paired with the letter `(a, n - 1)` by
-`iteratedDualLeftExactPairing`, around the pairing of the rest of the word, and the empty word by
-the self-pairing of the unit. -/
+/-- The evaluation of a winding word is exactly paired with the evaluation of its left dual word, by
+nested cups and caps: the letter $`(a, n)` is paired with the letter $`(a, n - 1)` by
+{name}`iteratedDualLeftExactPairing`, around the pairing of the rest of the word, and the empty word
+by the self-pairing of the unit. -/
 noncomputable instance leftDualExactPairing (f : α → C) :
     (L : WindingWord α) → ExactPairing (eval f (leftDual L)) (eval f L)
   | [] =>
@@ -107,8 +114,9 @@ theorem rightDualExactPairing_nil (f : α → C) :
       @exactPairingCongrRight C _ _ _ _ _ exactPairingUnit
         (eqToIso ((congrArg (eval f) rightDual_nil).trans (eval_nil f))) := (rfl)
 
-/-- The nested pairing of `p :: L` is the tensor product of the pairing of the letter `p` with
-the nested pairing of `L`, transported along the splitting of the right dual word of `p :: L`. -/
+/-- The nested pairing of $`p :: L` is the tensor product of the pairing of the letter {lean}`p`
+with the nested pairing of {lean}`L`, transported along the splitting of the right dual word of
+$`p :: L`. -/
 theorem rightDualExactPairing_cons (f : α → C) (p : α × ℤ) (L : WindingWord α) :
     rightDualExactPairing f (p :: L) =
       @exactPairingCongrRight C _ _ _ _ _
@@ -124,8 +132,9 @@ theorem leftDualExactPairing_nil (f : α → C) :
       @exactPairingCongrLeft C _ _ _ _ _ exactPairingUnit
         (eqToIso ((congrArg (eval f) leftDual_nil).trans (eval_nil f))) := (rfl)
 
-/-- The nested pairing of `p :: L` is the tensor product of the nested pairing of `L` with the
-pairing of the letter `p`, transported along the splitting of the left dual word of `p :: L`. -/
+/-- The nested pairing of $`p :: L` is the tensor product of the nested pairing of {lean}`L` with
+the pairing of the letter {lean}`p`, transported along the splitting of the left dual word of
+$`p :: L`. -/
 theorem leftDualExactPairing_cons (f : α → C) (p : α × ℤ) (L : WindingWord α) :
     leftDualExactPairing f (p :: L) =
       @exactPairingCongrLeft C _ _ _ _ _
@@ -135,9 +144,9 @@ theorem leftDualExactPairing_cons (f : α → C) (p : α × ℤ) (L : WindingWor
           evalAppendIso f (leftDual L) [(p.1, p.2 - 1)] ≪≫
           whiskerLeftIso (Y := eval f [(p.1, p.2 - 1)]) _ (ρ_ _)) := (rfl)
 
-/-- The comparison `evalRightDualIso f L` between the chosen right dual of an evaluated word and
-the evaluated right dual word is the comparison between the chosen pairing and the nested
-pairing `rightDualExactPairing f L`. -/
+/-- The comparison {lean}`evalRightDualIso f L` between the chosen right dual of an evaluated word
+and the evaluated right dual word is the comparison between the chosen pairing and the nested
+pairing {lean}`rightDualExactPairing f L`. -/
 theorem evalRightDualIso_eq_rightDualIso (f : α → C) (L : WindingWord α) :
     evalRightDualIso f L = rightDualIso HasRightDual.exact (rightDualExactPairing f L) := by
   induction L with
@@ -165,9 +174,9 @@ theorem evalRightDualIso_eq_rightDualIso (f : α → C) (L : WindingWord α) :
     -- irrelevance.
     rfl
 
-/-- The comparison `evalLeftDualIso f L` between the chosen left dual of an evaluated word and
+/-- The comparison {lean}`evalLeftDualIso f L` between the chosen left dual of an evaluated word and
 the evaluated left dual word is the comparison between the chosen pairing and the nested
-pairing `leftDualExactPairing f L`. -/
+pairing {lean}`leftDualExactPairing f L`. -/
 theorem evalLeftDualIso_eq_leftDualIso (f : α → C) (L : WindingWord α) :
     evalLeftDualIso f L = leftDualIso HasLeftDual.exact (leftDualExactPairing f L) := by
   induction L with
@@ -213,9 +222,10 @@ theorem normalizeIso_rightDual_hom (f : α → C) (X : RigidObject α) :
   -- The two sides differ only in implicit objects that agree by definition of `eval`.
   rfl
 
-/-- The normalizations of `X` and of its formal right dual carry the chosen coevaluation of
-`(eval f X, (eval f X)ᘁ)` to the nested coevaluation of the normalized winding word and its right
-dual word. The final `eqToHom` is the identity `X.normalize.rightDual = X.rightDual.normalize`. -/
+/-- The normalizations of {lean}`X` and of its formal right dual carry the chosen coevaluation of
+{lean}`(eval f X, (eval f X)ᘁ)` to the nested coevaluation of the normalized winding word and its
+right dual word. The final {name}`eqToHom` is the identity
+{lean}`X.normalize.rightDual = X.rightDual.normalize`. -/
 @[reassoc]
 theorem coevaluation_comp_normalizeIso_tensorHom_rightDual (f : α → C) (X : RigidObject α) :
     η_ (eval f X) (eval f X)ᘁ ≫ ((normalizeIso f X).hom ⊗ₘ (normalizeIso f X.rightDual).hom) =
@@ -226,10 +236,10 @@ theorem coevaluation_comp_normalizeIso_tensorHom_rightDual (f : α → C) (X : R
     Iso.coevaluation_comp_hom_tensorHom_rightAdjointMate_inv_assoc, whiskerLeft_comp,
     ExactPairing.coevaluation_comp_whiskerLeft_rightDualIso_hom_assoc]
 
-/-- The normalizations of the formal right dual of `X` and of `X` carry the nested evaluation of
-the normalized right dual word and winding word to the chosen evaluation of
-`((eval f X)ᘁ, eval f X)`. The `eqToHom` is the identity
-`X.rightDual.normalize = X.normalize.rightDual`. -/
+/-- The normalizations of the formal right dual of {lean}`X` and of {lean}`X` carry the nested
+evaluation of the normalized right dual word and winding word to the chosen evaluation of
+{lean}`((eval f X)ᘁ, eval f X)`. The {name}`eqToHom` is the identity
+{lean}`X.rightDual.normalize = X.normalize.rightDual`. -/
 @[reassoc]
 theorem normalizeIso_rightDual_tensorHom_comp_evaluation (f : α → C) (X : RigidObject α) :
     ((normalizeIso f X.rightDual).hom ⊗ₘ (normalizeIso f X).hom) ≫
@@ -246,9 +256,9 @@ theorem normalizeIso_rightDual_tensorHom_comp_evaluation (f : α → C) (X : Rig
     eqToHom_refl, Category.id_comp, ExactPairing.rightDualIso_hom_whiskerRight_evaluation,
     Iso.rightAdjointMate_inv_tensorHom_hom_comp_evaluation]
 
-/-- The adjoint mate of the inverse normalization of `X`, taken from the nested pairing of the
-normalized winding word to the chosen pairing of `eval f X`, is the normalization of the formal
-right dual of `X`. -/
+/-- The adjoint mate of the inverse normalization of {lean}`X`, taken from the nested pairing of the
+normalized winding word to the chosen pairing of {lean}`eval f X`, is the normalization of the
+formal right dual of {lean}`X`. -/
 theorem rightMate_normalizeIso_inv (f : α → C) (X : RigidObject α) :
     ExactPairing.rightMate (WindingWord.rightDualExactPairing f X.normalize) HasRightDual.exact
         (normalizeIso f X).inv =
@@ -262,11 +272,11 @@ theorem rightMate_normalizeIso_inv (f : α → C) (X : RigidObject α) :
     Category.comp_id, rightAdjointMate_eq_rightMate, ExactPairing.rightDualIso_hom,
     ← ExactPairing.comp_rightMate, Category.id_comp]
 
-/-- Normalization intertwines right adjoint mates: for `φ : eval f X ⟶ eval f Y`, the
-normalization of the formal right dual of `Y` followed by the mate of `φ` with respect to the
-nested pairings of the normalized winding words is the adjoint mate `φᘁ` followed by the
-normalization of the formal right dual of `X`. The `eqToHom`s are the identities
-`Y.rightDual.normalize = Y.normalize.rightDual` and its analogue for `X`. -/
+/-- Normalization intertwines right adjoint mates: for {lean}`φ : eval f X ⟶ eval f Y`, the
+normalization of the formal right dual of {lean}`Y` followed by the mate of {lean}`φ` with respect
+to the nested pairings of the normalized winding words is the adjoint mate {lean}`φᘁ` followed by
+the normalization of the formal right dual of {lean}`X`. The {name}`eqToHom`s are the identities
+{lean}`Y.rightDual.normalize = Y.normalize.rightDual` and its analogue for {lean}`X`. -/
 theorem normalizeIso_rightDual_hom_comp_rightMate (f : α → C) {X Y : RigidObject α}
     (φ : eval f X ⟶ eval f Y) :
     (normalizeIso f Y.rightDual).hom ≫
@@ -305,9 +315,10 @@ theorem normalizeIso_leftDual_hom (f : α → C) (X : RigidObject α) :
   -- The two sides differ only in implicit objects that agree by definition of `eval`.
   rfl
 
-/-- The normalizations of the formal left dual of `X` and of `X` carry the chosen coevaluation of
-`(ᘁ(eval f X), eval f X)` to the nested coevaluation of the normalized left dual word and winding
-word. The `eqToHom` is the identity `X.normalize.leftDual = X.leftDual.normalize`. -/
+/-- The normalizations of the formal left dual of {lean}`X` and of {lean}`X` carry the chosen
+coevaluation of {lean}`(ᘁ(eval f X), eval f X)` to the nested coevaluation of the normalized left
+dual word and winding word. The {name}`eqToHom` is the identity
+{lean}`X.normalize.leftDual = X.leftDual.normalize`. -/
 @[reassoc]
 theorem coevaluation_comp_normalizeIso_leftDual_tensorHom (f : α → C) (X : RigidObject α) :
     η_ (ᘁ(eval f X)) (eval f X) ≫ ((normalizeIso f X.leftDual).hom ⊗ₘ (normalizeIso f X).hom) =
@@ -318,9 +329,10 @@ theorem coevaluation_comp_normalizeIso_leftDual_tensorHom (f : α → C) (X : Ri
     Iso.coevaluation_comp_leftAdjointMate_inv_tensorHom_hom_assoc, comp_whiskerRight,
     ExactPairing.coevaluation_comp_leftDualIso_hom_whiskerRight_assoc]
 
-/-- The normalizations of `X` and of its formal left dual carry the nested evaluation of the
-normalized winding word and left dual word to the chosen evaluation of `(eval f X, ᘁ(eval f X))`.
-The `eqToHom` is the identity `X.leftDual.normalize = X.normalize.leftDual`. -/
+/-- The normalizations of {lean}`X` and of its formal left dual carry the nested evaluation of the
+normalized winding word and left dual word to the chosen evaluation of
+{lean}`(eval f X, ᘁ(eval f X))`. The {name}`eqToHom` is the identity
+{lean}`X.leftDual.normalize = X.normalize.leftDual`. -/
 @[reassoc]
 theorem normalizeIso_tensorHom_leftDual_comp_evaluation (f : α → C) (X : RigidObject α) :
     ((normalizeIso f X).hom ⊗ₘ (normalizeIso f X.leftDual).hom) ≫
@@ -338,9 +350,9 @@ theorem normalizeIso_tensorHom_leftDual_comp_evaluation (f : α → C) (X : Rigi
     ExactPairing.whiskerLeft_leftDualIso_hom_evaluation,
     Iso.hom_tensorHom_leftAdjointMate_inv_comp_evaluation]
 
-/-- The left adjoint mate of the inverse normalization of `X`, taken from the nested pairing of
-the normalized winding word to the chosen pairing of `eval f X`, is the normalization of the formal
-left dual of `X`. -/
+/-- The left adjoint mate of the inverse normalization of {lean}`X`, taken from the nested pairing
+of the normalized winding word to the chosen pairing of {lean}`eval f X`, is the normalization of
+the formal left dual of {lean}`X`. -/
 theorem leftMate_normalizeIso_inv (f : α → C) (X : RigidObject α) :
     ExactPairing.leftMate (WindingWord.leftDualExactPairing f X.normalize) HasLeftDual.exact
         (normalizeIso f X).inv =
@@ -354,11 +366,11 @@ theorem leftMate_normalizeIso_inv (f : α → C) (X : RigidObject α) :
     leftAdjointMate_eq_leftMate, ExactPairing.leftDualIso_hom, ← ExactPairing.comp_leftMate,
     Category.id_comp]
 
-/-- Normalization intertwines left adjoint mates: for `φ : eval f X ⟶ eval f Y`, the
-normalization of the formal left dual of `Y` followed by the left mate of `φ` with respect to the
-nested pairings of the normalized winding words is the left adjoint mate `ᘁφ` followed by the
-normalization of the formal left dual of `X`. The `eqToHom`s are the identities
-`Y.leftDual.normalize = Y.normalize.leftDual` and its analogue for `X`. -/
+/-- Normalization intertwines left adjoint mates: for {lean}`φ : eval f X ⟶ eval f Y`, the
+normalization of the formal left dual of {lean}`Y` followed by the left mate of {lean}`φ` with
+respect to the nested pairings of the normalized winding words is the left adjoint mate {lean}`ᘁφ`
+followed by the normalization of the formal left dual of {lean}`X`. The {name}`eqToHom`s are the
+identities {lean}`Y.leftDual.normalize = Y.normalize.leftDual` and its analogue for {lean}`X`. -/
 theorem normalizeIso_leftDual_hom_comp_leftMate (f : α → C) {X Y : RigidObject α}
     (φ : eval f X ⟶ eval f Y) :
     (normalizeIso f Y.leftDual).hom ≫

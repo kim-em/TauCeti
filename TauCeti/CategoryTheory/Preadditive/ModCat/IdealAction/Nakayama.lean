@@ -10,46 +10,52 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Basic
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 
 import Mathlib.Order.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nakayama's lemma for finitely generated modules over a preadditive category
 
-For a preadditive category `C` and a module `M : ModCat C`, the radical `J(C)` of the category
-acts on `M` inside each maximal submodule; in particular it acts by zero on simple modules.
-Hence `J(C) · M` is superfluous in every module whose submodule lattice is coatomic, in every
-value universe, and in particular in every finitely generated module `M : ModCat.{v} C`, where
-`v` is the universe of the morphisms of `C`. No T-nilpotence hypothesis is needed.
-Consequently, on a projective module an endomorphism that is the identity modulo a superfluous
-submodule is invertible; this applies to `J(C) · M` for a finitely generated projective module
-`M : ModCat.{v} C`.
+For a preadditive category $`C` and a module $`M \in \operatorname{ModCat}(C)`, the radical $`J(C)`
+of the category acts on $`M` inside each maximal submodule; in particular it acts by zero on simple
+modules. Hence $`J(C) \cdot M` is superfluous in every module whose submodule lattice is coatomic,
+in every value universe, and in particular in every finitely generated module
+$`M \in \operatorname{ModCat}_{v}(C)`, where $`v` is the universe of the morphisms of $`C`. No
+T-nilpotence hypothesis is needed. Consequently, on a projective module an endomorphism that is the
+identity modulo a superfluous submodule is invertible; this applies to $`J(C) \cdot M` for a
+finitely generated projective module $`M \in \operatorname{ModCat}_{v}(C)`.
 
 The form of Nakayama's lemma for all modules, over a T-nilpotent left ideal, is in
-`TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.TNilpotent`.
+{module -checked}`TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.TNilpotent`.
 
 ## Main results
 
-* `IsCoatom.jacobson_smul_le`: `J(C) · M` lies in every maximal submodule of `M`, for modules in
-  every value universe.
-* `TauCeti.ModCat.jacobson_smul_eq_bot_of_simple`: `J(C)` acts by zero on every simple module.
-* `TauCeti.ModCat.isSuperfluous_jacobson_smul`: `J(C) · M` is superfluous in every module `M`
-  whose submodule lattice is coatomic, in every value universe.
-* `TauCeti.ModCat.isSuperfluous_jacobson_smul_of_isFinitelyGeneratedFunctor`: `J(C) · M` is
-  superfluous in every finitely generated module `M : ModCat.{v} C`.
-* `TauCeti.ModCat.Submodule.isEssentialEpi_cokernel_π_ι_iff`: the quotient map by a submodule
-  is an essential epimorphism exactly when the submodule is superfluous.
-* `TauCeti.ModCat.isIso_of_range_sub_id_le_of_isSuperfluous`: an endomorphism of a projective
-  module that is the identity modulo a superfluous submodule is an isomorphism, in every value
-  universe.
-* `TauCeti.ModCat.isIso_of_range_sub_id_le_jacobson_smul`: an endomorphism of a finitely generated
-  projective module `M : ModCat.{v} C` that is the identity modulo `J(C) · M` is an isomorphism.
+* {forward}`IsCoatom.jacobson_smul_le`: $`J(C) \cdot M` lies in every maximal submodule of $`M`, for
+  modules in every value universe.
+* {forward}`TauCeti.ModCat.jacobson_smul_eq_bot_of_simple`: $`J(C)` acts by zero on every simple
+  module.
+* {forward}`TauCeti.ModCat.isSuperfluous_jacobson_smul`: $`J(C) \cdot M` is superfluous in every
+  module $`M` whose submodule lattice is coatomic, in every value universe.
+* {forward}`TauCeti.ModCat.isSuperfluous_jacobson_smul_of_isFinitelyGeneratedFunctor`:
+  $`J(C) \cdot M` is superfluous in every finitely generated module
+  $`M \in \operatorname{ModCat}_{v}(C)`.
+* {forward}`TauCeti.ModCat.Submodule.isEssentialEpi_cokernel_π_ι_iff`: the quotient map by a
+  submodule is an essential epimorphism exactly when the submodule is superfluous.
+* {forward}`TauCeti.ModCat.isIso_of_range_sub_id_le_of_isSuperfluous`: an endomorphism of a
+  projective module that is the identity modulo a superfluous submodule is an isomorphism, in every
+  value universe.
+* {forward}`TauCeti.ModCat.isIso_of_range_sub_id_le_jacobson_smul`: an endomorphism of a finitely
+  generated projective module $`M \in \operatorname{ModCat}_{v}(C)` that is the identity modulo
+  $`J(C) \cdot M` is an isomorphism.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
-  Trans. Amer. Math. Soc. 95 (1960), p. 473, the remark that `B = NB` forces `B = 0` for finitely
-  generated `B`, and Lemma 1.2.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
-  Fund. Math. 96 (1977), §5, for covariant functors, applied here to `Cᵒᵖ`.
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
+  Trans. Amer. Math. Soc. 95 (1960), p. 473, the remark that $`B = NB` forces $`B = 0` for finitely
+  generated $`B`, and Lemma 1.2.
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
+  Fund. Math. 96 (1977), §5, for covariant functors, applied here to $`C^{\mathrm{op}}`.
 -/
 
 public section
@@ -62,8 +68,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The action `J(C) · M` of the radical of the category lies in every maximal submodule of
-`M`. -/
+/-- The action $`J(C) \cdot M` of the radical of the category lies in every maximal submodule of
+{lean}`M`. -/
 theorem _root_.IsCoatom.jacobson_smul_le {M : ModCat.{w} C} {N : ModCat.Submodule M}
     (hN : IsCoatom N) : (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M ≤ N := by
   -- Let `g : Y ⟶ X` be an arrow of `Cᵒᵖ` with `g.unop` in the radical. If `M(g)(y) ∉ N`, then
@@ -93,15 +99,15 @@ theorem _root_.IsCoatom.jacobson_smul_le {M : ModCat.{w} C} {N : ModCat.Submodul
 
 namespace ModCat
 
-/-- The radical of the category acts by zero on every simple module: `J(C) · S = 0`. -/
+/-- The radical of the category acts by zero on every simple module: $`J(C) \cdot S = 0`. -/
 theorem jacobson_smul_eq_bot_of_simple (S : ModCat.{w} C) [Simple S] :
     (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul S = ⊥ :=
   have := (Submodule.orderIsoSubobject S).isSimpleOrder
   le_bot_iff.1 isCoatom_bot.jacobson_smul_le
 
-/-- **Nakayama's lemma for coatomic modules.** If the submodule lattice of `M` is coatomic, then
-the submodule `J(C) · M` given by the radical of the category is superfluous in `M`. The module
-values may lie in any universe. -/
+/-- *Nakayama's lemma for coatomic modules.* If the submodule lattice of {lean}`M` is coatomic, then
+the submodule $`J(C) \cdot M` given by the radical of the category is superfluous in {lean}`M`. The
+module values may lie in any universe. -/
 theorem isSuperfluous_jacobson_smul (M : ModCat.{w} C) [IsCoatomic (Submodule M)] :
     IsSuperfluous ((jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M) := by
   -- `J(C) · M` lies below every coatom, hence below the radical of the submodule lattice.
@@ -110,25 +116,25 @@ theorem isSuperfluous_jacobson_smul (M : ModCat.{w} C) [IsCoatomic (Submodule M)
   exact isSuperfluous_iff.2 fun N hN ↦ Order.radical_nongenerating <| top_le_iff.1 <|
     hN.ge.trans (sup_le (hle.trans le_sup_right) le_sup_left)
 
-/-- **Nakayama's lemma for finitely generated modules.** For every finitely generated module
-`M : ModCat.{v} C`, with values in the universe of the morphisms of `C`, the submodule `J(C) · M`
-given by the radical of the category is superfluous in `M`. -/
+/-- *Nakayama's lemma for finitely generated modules.* For every finitely generated module
+{lean}`M : ModCat.{v} C`, with values in the universe of the morphisms of {lean}`C`, the submodule
+$`J(C) \cdot M` given by the radical of the category is superfluous in {lean}`M`. -/
 theorem isSuperfluous_jacobson_smul_of_isFinitelyGeneratedFunctor {M : ModCat.{v} C}
     (hM : IsFinitelyGeneratedFunctor M.obj) :
     IsSuperfluous ((jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M) :=
   have := Submodule.isCoatomic_of_isFinitelyGeneratedFunctor hM
   isSuperfluous_jacobson_smul M
 
-/-- The projection of a module onto its quotient by a submodule `S` is an essential epimorphism
-exactly when `S` is superfluous. -/
+/-- The projection of a module onto its quotient by a submodule {lean}`S` is an essential
+epimorphism exactly when {lean}`S` is superfluous. -/
 theorem Submodule.isEssentialEpi_cokernel_π_ι_iff {M : ModCat.{w} C} (S : Submodule M) :
     IsEssentialEpi (cokernel.π S.ι) ↔ IsSuperfluous S := by
   rw [isEssentialEpi_cokernel_π_iff, ← orderIsoSubobject_apply, OrderIso.isSuperfluous_iff]
 
-/-- **Rigidity modulo a superfluous submodule.** An endomorphism `u` of a projective module `M`
-that agrees with the identity modulo a superfluous submodule `S` is an isomorphism: the quotient
-map `M ⟶ M ⧸ S` is an essential epimorphism and `u` commutes with it. The module values may lie
-in any universe. -/
+/-- *Rigidity modulo a superfluous submodule.* An endomorphism {lean}`u` of a projective module
+{lean}`M` that agrees with the identity modulo a superfluous submodule {lean}`S` is an isomorphism:
+the quotient map $`M \longrightarrow M / S` is an essential epimorphism and {lean}`u` commutes with
+it. The module values may lie in any universe. -/
 theorem isIso_of_range_sub_id_le_of_isSuperfluous {M : ModCat.{w} C} [Projective M]
     {S : Submodule M} (hS : IsSuperfluous S) {u : M ⟶ M}
     (hu : Submodule.range (u - 𝟙 M) ≤ S) : IsIso u := by
@@ -137,9 +143,9 @@ theorem isIso_of_range_sub_id_le_of_isSuperfluous {M : ModCat.{w} C} [Projective
   rw [Preadditive.sub_comp, Category.id_comp, sub_eq_zero] at h
   exact hq.isIso_of_comp_eq hq h
 
-/-- **Rigidity modulo the radical.** An endomorphism `u` of a finitely generated projective module
-`M : ModCat.{v} C`, with values in the universe of the morphisms of `C`, that agrees with the
-identity modulo `J(C) · M` is an isomorphism. -/
+/-- *Rigidity modulo the radical.* An endomorphism {lean}`u` of a finitely generated projective
+module {lean}`M : ModCat.{v} C`, with values in the universe of the morphisms of {lean}`C`, that
+agrees with the identity modulo $`J(C) \cdot M` is an isomorphism. -/
 theorem isIso_of_range_sub_id_le_jacobson_smul {M : ModCat.{v} C} [Projective M]
     (hM : IsFinitelyGeneratedFunctor M.obj) {u : M ⟶ M}
     (hu : Submodule.range (u - 𝟙 M) ≤ (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M) :

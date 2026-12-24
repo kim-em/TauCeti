@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Trace
 
+set_option doc.verso true
+
 /-!
 # Pivotal traces and dimensions of biproducts
 
@@ -22,7 +24,7 @@ neither an abelian category nor existence of all finite biproducts is assumed.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section

@@ -8,13 +8,16 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of flat modules along an additive equivalence
 
-An additive equivalence `e : S ≌ C` between preadditive categories preserves and reflects
-equational flatness under `CategoryTheory.Equivalence.restrictModCat`, and therefore induces
-an equivalence `CategoryTheory.Equivalence.restrictFlat` between the full subcategories of
+An additive equivalence $`e : S \simeq C` between preadditive categories preserves and reflects
+equational flatness under {name}`CategoryTheory.Equivalence.restrictModCat`, and therefore induces
+an equivalence {forward}`CategoryTheory.Equivalence.restrictFlat` between the full subcategories of
 flat modules.
 -/
 
@@ -78,8 +81,8 @@ theorem flat_restrictModCat_inverse_iff (G : TauCeti.ModCat.{w} S) :
   rw [← flat_restrictModCat_functor_iff e]
   exact TauCeti.ModCat.flat_iff_of_iso (e.restrictModCat.counitIso.app G)
 
-/-- An additive equivalence `S ≌ C` induces an equivalence between flat `C`-modules and
-flat `S`-modules. -/
+/-- An additive equivalence {lean}`S ≌ C` induces an equivalence between flat {lean}`C`-modules and
+flat {lean}`S`-modules. -/
 noncomputable def restrictFlat :
     (TauCeti.ModCat.flat.{w} C).FullSubcategory ≌
       (TauCeti.ModCat.flat.{w} S).FullSubcategory :=
@@ -92,9 +95,10 @@ lemma restrictFlat_functor_obj_obj (F : (TauCeti.ModCat.flat.{w} C).FullSubcateg
     (e.restrictFlat.functor.obj F).obj = e.restrictModCat.functor.obj F.obj :=
   (rfl)
 
-/-- Action of `restrictFlat.functor` on morphisms, transported along `restrictFlat_functor_obj_obj`
-because `restrictFlat` is opaque (not `@[simp]` to keep `eqToHom` out of simp normal forms; use
-`restrictFlatFunctorCompιIso` for naturality). -/
+/-- Action of {lean}`e.restrictFlat.functor` on morphisms, transported along
+{name}`restrictFlat_functor_obj_obj` because {name}`restrictFlat` is opaque (not {attr}`@[simp]` to
+keep {name}`eqToHom` out of simp normal forms; use {forward}`restrictFlatFunctorCompιIso` for
+naturality). -/
 lemma restrictFlat_functor_map_hom {F F' : (TauCeti.ModCat.flat.{w} C).FullSubcategory}
     (f : F ⟶ F') :
     (e.restrictFlat.functor.map f).hom =
@@ -107,9 +111,10 @@ lemma restrictFlat_inverse_obj_obj (G : (TauCeti.ModCat.flat.{w} S).FullSubcateg
     (e.restrictFlat.inverse.obj G).obj = e.restrictModCat.inverse.obj G.obj :=
   (rfl)
 
-/-- Action of `restrictFlat.inverse` on morphisms, transported along `restrictFlat_inverse_obj_obj`
-because `restrictFlat` is opaque (not `@[simp]` to keep `eqToHom` out of simp normal forms; use
-`restrictFlatInverseCompιIso` for naturality). -/
+/-- Action of {lean}`e.restrictFlat.inverse` on morphisms, transported along
+{name}`restrictFlat_inverse_obj_obj` because {name}`restrictFlat` is opaque (not {attr}`@[simp]` to
+keep {name}`eqToHom` out of simp normal forms; use {forward}`restrictFlatInverseCompιIso` for
+naturality). -/
 lemma restrictFlat_inverse_map_hom {G G' : (TauCeti.ModCat.flat.{w} S).FullSubcategory}
     (f : G ⟶ G') :
     (e.restrictFlat.inverse.map f).hom =
@@ -117,38 +122,43 @@ lemma restrictFlat_inverse_map_hom {G G' : (TauCeti.ModCat.flat.{w} S).FullSubca
         eqToHom (e.restrictFlat_inverse_obj_obj G').symm :=
   (rfl)
 
-/-- Restricting flat modules commutes with the full subcategory inclusions into `ModCat`. -/
+/-- Restricting flat modules commutes with the full subcategory inclusions into
+{name (full := TauCeti.ModCat)}`ModCat`. -/
 noncomputable def restrictFlatFunctorCompιIso :
     e.restrictFlat.functor ⋙ (TauCeti.ModCat.flat.{w} S).ι ≅
       (TauCeti.ModCat.flat.{w} C).ι ⋙ e.restrictModCat.functor :=
   ObjectProperty.liftCompιIso _ _ _
 
-/-- The forward component of `restrictFlatFunctorCompιIso` is the object-equality transport. -/
+/-- The forward component of {name}`restrictFlatFunctorCompιIso` is the object-equality transport.
+-/
 @[simp]
 theorem restrictFlatFunctorCompιIso_hom_app (F : (TauCeti.ModCat.flat.{w} C).FullSubcategory) :
     e.restrictFlatFunctorCompιIso.hom.app F = eqToHom (e.restrictFlat_functor_obj_obj F) :=
   (rfl)
 
-/-- The inverse component of `restrictFlatFunctorCompιIso` is the reverse object-equality
+/-- The inverse component of {name}`restrictFlatFunctorCompιIso` is the reverse object-equality
 transport. -/
 @[simp]
 theorem restrictFlatFunctorCompιIso_inv_app (F : (TauCeti.ModCat.flat.{w} C).FullSubcategory) :
     e.restrictFlatFunctorCompιIso.inv.app F = eqToHom (e.restrictFlat_functor_obj_obj F).symm :=
   (rfl)
 
-/-- The inverse of `restrictFlat` commutes with the full subcategory inclusions into `ModCat`. -/
+/-- The inverse of {name}`restrictFlat` commutes with the full subcategory inclusions into
+{name (full := TauCeti.ModCat)}`ModCat`.
+-/
 noncomputable def restrictFlatInverseCompιIso :
     e.restrictFlat.inverse ⋙ (TauCeti.ModCat.flat.{w} C).ι ≅
       (TauCeti.ModCat.flat.{w} S).ι ⋙ e.restrictModCat.inverse :=
   ObjectProperty.liftCompιIso _ _ _
 
-/-- The forward component of `restrictFlatInverseCompιIso` is the object-equality transport. -/
+/-- The forward component of {name}`restrictFlatInverseCompιIso` is the object-equality transport.
+-/
 @[simp]
 theorem restrictFlatInverseCompιIso_hom_app (G : (TauCeti.ModCat.flat.{w} S).FullSubcategory) :
     e.restrictFlatInverseCompιIso.hom.app G = eqToHom (e.restrictFlat_inverse_obj_obj G) :=
   (rfl)
 
-/-- The inverse component of `restrictFlatInverseCompιIso` is the reverse object-equality
+/-- The inverse component of {name}`restrictFlatInverseCompιIso` is the reverse object-equality
 transport. -/
 @[simp]
 theorem restrictFlatInverseCompιIso_inv_app (G : (TauCeti.ModCat.flat.{w} S).FullSubcategory) :

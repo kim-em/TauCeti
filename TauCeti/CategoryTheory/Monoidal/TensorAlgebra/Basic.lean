@@ -7,28 +7,32 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.CategoryTheory.GradedObject.Total
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coproduct tensor algebra in a monoidal category
 
 If a monoidal category has small coproducts and tensoring on either side preserves countable
 coproducts, the coproduct of the tensor powers of an object is a monoid object. Its unit includes
-tensor length zero, and its multiplication concatenates blocks of tensor factors. The
-computation rule `TauCeti.ιTotal_tensorAlgebraMul` retains tensor length explicitly. Morphisms of
-generators induce monoid morphisms, giving `TauCeti.tensorAlgebraFunctor`. The coproduct descent
-`TauCeti.tensorAlgebraDesc` extends any unit-preserving multiplicative family on tensor powers
-uniquely to a monoid morphism.
+tensor length zero, and its multiplication concatenates blocks of tensor factors. The computation
+rule {forward}`TauCeti.ιTotal_tensorAlgebraMul` retains tensor length explicitly. Morphisms of
+generators induce monoid morphisms, giving {forward}`TauCeti.tensorAlgebraFunctor`. The coproduct
+descent {forward}`TauCeti.tensorAlgebraDesc` extends any unit-preserving multiplicative family on
+tensor powers uniquely to a monoid morphism.
 
 This is an ordinary, not a derived or completed, construction. In a category of DG bimodules it
 provides the underlying tensor algebra once preservation of coproducts is established; replacing
 the generating bimodule by a suitable cofibrant one is a separate homological step.
 
-The construction uses the coproduct tensor descent of `CategoryTheory.GradedObject.totalTensorDesc`
-and the block comparisons of `TauCeti.tensorPowAddIso`. No braiding or additive structure is needed.
+The construction uses the coproduct tensor descent of
+{name}`CategoryTheory.GradedObject.totalTensorDesc` and the block comparisons of
+{name}`TauCeti.tensorPowAddIso`. No braiding or additive structure is needed.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4, for tensor algebras of bimodules.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4, for tensor algebras of bimodules.
 -/
 
 public section
@@ -45,15 +49,15 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasCoproducts.{0} C
   [∀ A : C, PreservesColimitsOfShape (Discrete ℕ) (tensorLeft A)]
   [∀ A : C, PreservesColimitsOfShape (Discrete ℕ) (tensorRight A)]
 
-/-- The coproduct of all tensor powers of `X`, including the tensor unit in length zero. -/
+/-- The coproduct of all tensor powers of {lean}`X`, including the tensor unit in length zero. -/
 abbrev tensorAlgebraObj (X : C) : C := (total ℕ C).obj (tensorPow X)
 
 /-- Multiplication by concatenation of tensor blocks in the coproduct tensor algebra. -/
 def tensorAlgebraMul (X : C) : tensorAlgebraObj X ⊗ tensorAlgebraObj X ⟶ tensorAlgebraObj X :=
   totalTensorDesc fun m n ↦ (tensorPowAddIso X m n).hom ≫ ιTotal (tensorPow X) (n + m)
 
-/-- Multiplying summands of lengths `m` and `n` concatenates their tensor factors and lands in
-length `n + m`. The order of addition follows the right-nested tensor-power convention. -/
+/-- Multiplying summands of lengths {lean}`m` and {lean}`n` concatenates their tensor factors and
+lands in length $`n + m`. The order of addition follows the right-nested tensor-power convention. -/
 @[reassoc (attr := simp)]
 theorem ιTotal_tensorAlgebraMul (X : C) (m n : ℕ) :
     (ιTotal (tensorPow X) m ⊗ₘ ιTotal (tensorPow X) n) ≫ tensorAlgebraMul X =
@@ -140,9 +144,9 @@ instance isMonHom_total_map_tensorPowMap {X Y : C} (f : X ⟶ Y) :
       tensorHom_comp_tensorHom_assoc]
     rw [tensorAlgebra_mul_component, tensorPowAddIso_hom_naturality_assoc]
 
-/-- The coproduct tensor algebra, functorial in its generating object, valued in monoid objects.
-The unit and multiplication are given by `tensorAlgebra_one` and `tensorAlgebra_mul`; on tensor
-length `n` the induced morphism is `tensorPowMap f n`. -/
+/-- The coproduct tensor algebra, functorial in its generating object, valued in monoid objects. The
+unit and multiplication are given by {name}`tensorAlgebra_one` and {name}`tensorAlgebra_mul`; on
+tensor length $`n` the induced morphism is $`\operatorname{tensorPowMap}(f, n)`. -/
 -- The object projection must reduce to state formulas for the underlying monoid morphisms.
 @[expose, implicit_reducible]
 def tensorAlgebraFunctor : C ⥤ Mon C where
@@ -164,8 +168,8 @@ theorem tensorAlgebraFunctor_map_hom {X Y : C} (f : X ⟶ Y) :
     ((tensorAlgebraFunctor (C := C)).map f).hom =
       (total ℕ C).map (tensorPowMap f) := (rfl)
 
-/-- On the tensor-length-`n` summand, the induced monoid morphism is the `n`-fold tensor power
-of the morphism on generators. -/
+/-- On the tensor-length-{lean}`n` summand, the induced monoid morphism is the {lean}`n`-fold tensor
+power of the morphism on generators. -/
 @[simp, reassoc]
 theorem ιTotal_tensorAlgebraFunctor_map_hom {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     ιTotal (tensorPow X) n ≫ ((tensorAlgebraFunctor (C := C)).map f).hom =
@@ -174,7 +178,7 @@ theorem ιTotal_tensorAlgebraFunctor_map_hom {X Y : C} (f : X ⟶ Y) (n : ℕ) :
   exact ιTotal_total_map (tensorPowMap f) n
 
 /-- Monoid morphisms out of the tensor algebra agree if they agree on every tensor-length
-summand. For underlying morphisms in `C`, use `GradedObject.total_hom_ext`. -/
+summand. For underlying morphisms in {lean}`C`, use {name}`GradedObject.total_hom_ext`. -/
 @[ext]
 theorem tensorAlgebra_hom_ext {X : C} {A : Mon C}
     {f g : Mon.mk (tensorAlgebraObj X) ⟶ A}

@@ -10,22 +10,27 @@ public import TauCeti.CategoryTheory.Linear.Free
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bass
 
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.CountablyPresented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass modules over the linearization of a preorder
 
-For any preorder, the Bass module of the arrows `c n ⟶ c (n + 1)` of a strictly increasing
-sequence `c` is flat but not projective, since no composite of these arrows factors back through a
-later one (`TauCeti.ModCat.not_projective_bassModule_free`). Being countably presented, it has
-projective dimension exactly `1` (`TauCeti.ModCat.projectiveDimension_bassModule_free`). For
-linear `A_∞`, the linearization `Free k ℕ` of `0 ⟶ 1 ⟶ 2 ⟶ ⋯`, this is the Bass module of the
-arrows `n ⟶ n + 1`.
+For any preorder, the Bass module of the arrows $`c n \longrightarrow c (n + 1)` of a strictly
+increasing sequence $`c` is flat but not projective, since no composite of these arrows factors back
+through a later one ({forward}`TauCeti.ModCat.not_projective_bassModule_free`). Being countably
+presented, it has projective dimension exactly $`1`
+({forward}`TauCeti.ModCat.projectiveDimension_bassModule_free`). For linear $`A_{\infty}`, the
+linearization {forward_lean (ns := TauCeti.ModCat)}`CategoryTheory.Free k ℕ` of
+$`0 \longrightarrow 1 \longrightarrow 2 \longrightarrow \cdots`, this is the Bass module of the
+arrows $`n \longrightarrow n + 1`.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Lemma 1.1, for Bass modules.
-* C. U. Jensen, *On homological dimensions of rings with countably generated ideals*,
+* C. U. Jensen, _On homological dimensions of rings with countably generated ideals_,
   Math. Scand. 18 (1966), 97–105, Lemma 2, for the projective dimension of countably presented
   flat modules.
 -/
@@ -40,9 +45,10 @@ namespace TauCeti.ModCat
 
 variable (R : Type w) [CommRing R] [Nontrivial R] {α : Type u} [Preorder α]
 
-/-- The Bass module of the arrows `c n ⟶ c (n + 1)` of a strictly increasing sequence in a preorder
-is not projective: otherwise the composite `c 0 ⟶ c j` would factor back through the arrow
-`c j ⟶ c (j + 1)`, and so vanish, since there are no nonzero morphisms `c (j + 1) ⟶ c j`. -/
+/-- The Bass module of the arrows $`c n \longrightarrow c (n + 1)` of a strictly increasing sequence
+in a preorder is not projective: otherwise the composite $`c 0 \longrightarrow c j` would factor
+back through the arrow $`c j \longrightarrow c (j + 1)`, and so vanish, since there are no nonzero
+morphisms $`c (j + 1) \longrightarrow c j`. -/
 theorem not_projective_bassModule_free {c : ℕ → α} (hc : StrictMono c) :
     ¬ Projective (bassModule (fun n ↦ (Free.embedding R α).obj (c n))
       fun n ↦ (Free.embedding R α).map (homOfLE (hc.monotone n.le_succ))) := by
@@ -57,9 +63,9 @@ theorem not_projective_bassModule_free {c : ℕ → α} (hc : StrictMono c) :
   rw [ht0, comp_zero] at ht
   exact Free.ofSequence_embedding_map_ne_zero R _ _ ht.symm
 
-/-- The Bass module of the arrows `c n ⟶ c (n + 1)` of a strictly increasing sequence in a preorder
-has projective dimension `1`: it is a countably presented flat module, so its projective dimension
-is at most `1` by Jensen's lemma, and it is not projective. -/
+/-- The Bass module of the arrows $`c n \longrightarrow c (n + 1)` of a strictly increasing sequence
+in a preorder has projective dimension $`1`: it is a countably presented flat module, so its
+projective dimension is at most $`1` by Jensen's lemma, and it is not projective. -/
 theorem projectiveDimension_bassModule_free {c : ℕ → α} (hc : StrictMono c) :
     projectiveDimension (bassModule (fun n ↦ (Free.embedding R α).obj (c n))
       fun n ↦ (Free.embedding R α).map (homOfLE (hc.monotone n.le_succ))) = 1 := by

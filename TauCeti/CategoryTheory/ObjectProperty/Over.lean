@@ -8,13 +8,16 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Over categories of full subcategories
 
-For a property `P` of objects of `C` and an object `X` of the full subcategory of `P`, the
-category of objects of the full subcategory over `X` is equivalent to the full subcategory of
-`Over X.obj` on the objects whose source satisfies `P`. The comparison keeps the underlying
-objects and morphisms of `C`.
+For a property $`P` of objects of $`C` and an object $`X` of the full subcategory of $`P`, the
+category of objects of the full subcategory over $`X` is equivalent to the full subcategory of
+the over category {name (full := CategoryTheory.Over)}`Over` of the underlying object of $`X` in
+$`C`, on the objects whose source satisfies $`P`. The comparison keeps the underlying objects and
+morphisms of $`C`.
 -/
 
 public section
@@ -23,8 +26,8 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] (P : ObjectProperty C) (X : P.FullSubcategory)
 
-/-- The over category of an object `X` of the full subcategory of `P` is equivalent to the full
-subcategory of `Over X.obj` on the objects whose source satisfies `P`. -/
+/-- The over category of an object {lean}`X` of the full subcategory of {lean}`P` is equivalent to
+the full subcategory of {lean}`Over X.obj` on the objects whose source satisfies {lean}`P`. -/
 -- The functor and inverse are exposed so that the underlying objects and morphisms of `C` are
 -- definitionally unchanged.
 @[expose, simps! functor_obj_obj functor_map_hom inverse_obj_left_obj inverse_obj_hom_hom

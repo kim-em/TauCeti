@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.TensorAlgebra.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Lift
 
+set_option doc.verso true
+
 /-!
 # The free monoid property of the coproduct tensor algebra
 

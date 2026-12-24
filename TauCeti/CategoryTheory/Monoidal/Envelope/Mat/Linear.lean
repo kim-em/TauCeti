@@ -9,11 +9,13 @@ public import TauCeti.CategoryTheory.Linear.Mat
 public import TauCeti.CategoryTheory.Monoidal.Envelope.Mat.Basic
 public import TauCeti.CategoryTheory.Monoidal.Linear
 
+set_option doc.verso true
+
 /-!
 # Monoidal linearity of the matrix category
 
-If tensoring in `C` is linear in each variable, so is the Kronecker product of morphism
-matrices in its additive envelope `Mat_ C`. In particular, the additive envelope of
+If tensoring in $`C` is linear in each variable, so is the Kronecker product of morphism
+matrices in its additive envelope $`\operatorname{Mat}_C`. In particular, the additive envelope of
 the linear tensor product of two monoidal linear categories is again monoidal linear.
 -/
 

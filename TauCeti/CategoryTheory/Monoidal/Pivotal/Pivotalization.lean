@@ -9,67 +9,81 @@ public import Mathlib.CategoryTheory.Monoidal.Transport
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.SquaredNorm
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pivotalization of a rigid category
 
-Let `C` be a right rigid monoidal category and `e : 𝟭 C ≅ doubleRightDualFunctor C ⋙
-doubleRightDualFunctor C` a monoidal natural isomorphism from the identity to the fourth right
-dual functor `X ↦ Xᘁᘁᘁᘁ`. The *pivotalization* `TauCeti.Pivotalization e` is the category of
-square roots of `e`: its objects are pairs `(X, a)` of an object `X` of `C` and an isomorphism
-`a : X ≅ Xᘁᘁ` whose square `a ≫ aᘁᘁ` is the component `e_X`, and its morphisms
-`(X, a) ⟶ (Y, b)` are the morphisms `f : X ⟶ Y` with `f ≫ b = a ≫ fᘁᘁ`. Equivalently, it is the
-full subcategory of Mathlib's `Endofunctor.Coalgebra (doubleRightDualFunctor C)` on the coalgebras
-whose structure morphism is invertible with square `e`; it is defined directly, because the
-monoidal structure below uses the tensor comparison of the double right dual functor, and Mathlib
-has no monoidal structure on coalgebras of a lax monoidal endofunctor.
+Let $`C` be a right rigid monoidal category and
+$`e : \mathbb{1}_C \cong \operatorname{doubleRightDualFunctor}(C) \ggg \operatorname{doubleRightDualFunctor}(C)`
+a monoidal natural isomorphism from the identity to the fourth right dual functor
+$`X \mapsto X^{\text{ᘁᘁᘁᘁ}}`. The _pivotalization_ {forward}`TauCeti.Pivotalization` $`e` is the
+category of square roots of $`e`: its objects are pairs $`(X, a)` of an object $`X` of $`C` and an
+isomorphism $`a : X \cong X^{\text{ᘁᘁ}}` whose square $`a \gg a^{\text{ᘁᘁ}}` is the component
+$`e_X`, and its morphisms $`(X, a) \longrightarrow (Y, b)` are the morphisms
+$`f : X \longrightarrow Y` with $`f \gg b = a \gg f^{\text{ᘁᘁ}}`. Equivalently, it is the full
+subcategory of Mathlib's category
+{name (scope := "Mathlib.CategoryTheory.Endofunctor.Algebra")}`CategoryTheory.Endofunctor.Coalgebra`
+of coalgebras of {name}`TauCeti.doubleRightDualFunctor` on the coalgebras whose structure morphism
+is invertible with square $`e`; it is defined directly, because the monoidal
+structure below uses the tensor comparison of the double right dual functor, and Mathlib has no
+monoidal structure on coalgebras of a lax monoidal endofunctor.
 
-The pivotalization is a monoidal category: `(X, a) ⊗ (Y, b)` is `X ⊗ Y` with `a ⊗ b` followed by
-the tensor comparison of the double right dual functor, and the unit is `𝟙_ C` with the unit
-comparison; that the square of `a ⊗ b` is `e_{X ⊗ Y}` is the monoidality of `e`. It is right
-rigid: the right dual of `(X, a)` is `(Xᘁ, (a⁻¹)ᘁ)`, with the evaluation and coevaluation of `C`.
-Here the square of `(a⁻¹)ᘁ` is `(e_X⁻¹)ᘁ`, which is `e_{Xᘁ}` by the Freyd–Yetter identity
-`CategoryTheory.Iso.hom_app_rightDual` for the monoidal isomorphism `e`, from
-`TauCeti.CategoryTheory.Monoidal.Rigid.Functor`. Finally the components
-`a` form a monoidal natural isomorphism from the identity to the double right dual functor of the
-pivotalization: this is its tautological pivotal structure, which also makes it rigid. The
-forgetful functor to `C` is faithful and strict monoidal, and it computes the traces of morphisms
-`X ⟶ Xᘁᘁ`, hence the dimensions and squared norms of the pivotalization.
+The pivotalization is a monoidal category: $`(X, a) \otimes (Y, b)` is $`X \otimes Y` with
+$`a \otimes b` followed by the tensor comparison of the double right dual functor, and the unit is
+$`𝟙_C` with the unit comparison; that the square of $`a \otimes b` is $`e_{X \otimes Y}` is the
+monoidality of $`e`. It is right rigid: the right dual of $`(X, a)` is
+$`(X^{\text{ᘁ}}, (a^{-1})^{\text{ᘁ}})`, with the evaluation and coevaluation of $`C`. Here the
+square of $`(a^{-1})^{\text{ᘁ}}` is $`(e_X^{-1})^{\text{ᘁ}}`, which is $`e_{X^{\text{ᘁ}}}` by the
+Freyd–Yetter identity {name}`CategoryTheory.Iso.hom_app_rightDual` for the monoidal isomorphism
+$`e`, from {module}`TauCeti.CategoryTheory.Monoidal.Rigid.Functor`. Finally the components $`a` form
+a monoidal natural isomorphism from the identity to the double right dual functor of the
+pivotalization: this is its tautological pivotal structure, which also makes it rigid. The forgetful
+functor to $`C` is faithful and strict monoidal, and it computes the traces of morphisms
+$`X \longrightarrow X^{\text{ᘁᘁ}}`, hence the dimensions and squared norms of the pivotalization.
 
 For a fusion category, the Radford isomorphism of Etingof, Nikshych and Ostrik is a monoidal
-isomorphism `e` of this kind. In characteristic other than two the pivotalization along it is a
-spherical fusion category ([EGNO], Corollary 7.21.10), and since its forgetful functor preserves
+isomorphism $`e` of this kind. In characteristic other than two the pivotalization along it is a
+spherical fusion category (\[EGNO\], Corollary 7.21.10), and since its forgetful functor preserves
 squared norms, statements about the global dimension of pivotal fusion categories transfer through
 it to fusion categories with no pivotal structure. This file builds the pivotalization along an
-arbitrary monoidal `e`, and proves nothing specific to the Radford isomorphism.
+arbitrary monoidal $`e`, and proves nothing specific to the Radford isomorphism.
 
 ## Main declarations
 
-* `TauCeti.Pivotalization`: the pivotalization of `C` along `e`, with its faithful forgetful
-  functor `TauCeti.Pivotalization.forget` and the constructor `TauCeti.Pivotalization.isoMk` for
-  isomorphisms;
-* the instances `MonoidalCategory (Pivotalization e)`, induced along the forgetful functor by
-  `TauCeti.Pivotalization.forgetInducingFunctorData`, `(Pivotalization.forget e).Monoidal`,
-  `RightRigidCategory (Pivotalization e)`, `RigidCategory (Pivotalization e)` and
-  `PivotalCategory (Pivotalization e)`, whose structure is computed in `C` by the `simp` lemmas
-  of this file;
-* `TauCeti.Pivotalization.pivotalIso`: the tautological pivotal structure, with components
-  `TauCeti.Pivotalization.pivotalIso_hom_app_hom` and
-  `TauCeti.Pivotalization.pivotalIsoApp_hom_hom`;
-* `TauCeti.Pivotalization.rightDim_hom`, `TauCeti.Pivotalization.leftDim_hom`,
-  `TauCeti.Pivotalization.squaredNorm_hom` and `TauCeti.Pivotalization.squaredNorm_iso`: the
-  dimensions and squared norms of the pivotalization are computed in `C`.
-* `TauCeti.Pivotalization.exists_two_lifts_of_bijective`: an object with scalar endomorphisms
-  isomorphic to its double right dual has exactly two nonisomorphic lifts over an algebraically
-  closed field of characteristic different from two. The scalar hypothesis is supplied for
-  finite-dimensional simple endomorphism spaces by `TauCeti.bijective_algebraMap_end_of_simple`.
+* {forward}`TauCeti.Pivotalization`: the pivotalization of $`C` along $`e`, with its faithful
+  forgetful functor {forward}`TauCeti.Pivotalization.forget` and the constructor
+  {forward}`TauCeti.Pivotalization.isoMk` for isomorphisms;
+* the instances {name}`CategoryTheory.MonoidalCategory` on {forward}`TauCeti.Pivotalization` $`e`,
+  induced along the forgetful functor by
+  {forward}`TauCeti.Pivotalization.forgetInducingFunctorData`,
+  {name}`CategoryTheory.Functor.Monoidal` of {forward}`TauCeti.Pivotalization.forget` $`e`,
+  {name}`CategoryTheory.RightRigidCategory` on {forward}`TauCeti.Pivotalization` $`e`,
+  {name}`CategoryTheory.RigidCategory` on {forward}`TauCeti.Pivotalization` $`e` and
+  $`\operatorname{PivotalCategory}(\operatorname{Pivotalization}(e))`, whose structure is computed
+  in $`C` by the {tactic}`simp` lemmas of this file;
+* {forward}`TauCeti.Pivotalization.pivotalIso`: the tautological pivotal structure, with components
+  {forward}`TauCeti.Pivotalization.pivotalIso_hom_app_hom` and
+  {forward}`TauCeti.Pivotalization.pivotalIsoApp_hom_hom`;
+* {forward}`TauCeti.Pivotalization.rightDim_hom`, {forward}`TauCeti.Pivotalization.leftDim_hom`,
+  {forward}`TauCeti.Pivotalization.squaredNorm_hom` and
+  {forward}`TauCeti.Pivotalization.squaredNorm_iso`: the dimensions and squared norms of the
+  pivotalization are computed in $`C`.
+* {forward}`TauCeti.Pivotalization.exists_two_lifts_of_bijective`: an object with scalar
+  endomorphisms isomorphic to its double right dual has exactly two nonisomorphic lifts over an
+  algebraically closed field of characteristic different from two. The scalar hypothesis is supplied
+  for finite-dimensional simple endomorphism spaces by
+  {name}`TauCeti.bijective_algebraMap_end_of_simple`.
 
 ## References
 
 * P. Etingof, D. Nikshych, V. Ostrik, *An analogue of Radford's S⁴ formula for finite tensor
   categories*, Int. Math. Res. Not. 2004, no. 54,
   [arXiv:math/0404504](https://arxiv.org/abs/math/0404504), §7
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], Definition 7.21.9
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], Definition
+  7.21.9
 -/
 
 @[expose] public section
@@ -82,16 +96,18 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C]
 
-/-- The **pivotalization** of a right rigid monoidal category `C` along a natural isomorphism
-`e : 𝟭 C ≅ doubleRightDualFunctor C ⋙ doubleRightDualFunctor C` from the identity to the fourth
-right dual functor. An object is an object `X` of `C` with an isomorphism `a : X ≅ Xᘁᘁ` whose
-square `a ≫ aᘁᘁ : X ⟶ Xᘁᘁᘁᘁ` is the component of `e` at `X`. -/
+/-- The *pivotalization* of a right rigid monoidal category {lean}`C` along a natural isomorphism
+{lean}`e : 𝟭 C ≅ doubleRightDualFunctor C ⋙ doubleRightDualFunctor C` from the identity to the
+fourth right dual functor. An object is an object $`X` of {lean}`C` with an isomorphism
+$`a : X \cong X^{\text{ᘁᘁ}}` whose square $`a \gg a^{\text{ᘁᘁ}} : X \longrightarrow X^{\text{ᘁᘁᘁᘁ}}`
+is the component of {lean}`e` at $`X`. -/
 structure Pivotalization (e : 𝟭 C ≅ doubleRightDualFunctor C ⋙ doubleRightDualFunctor C) where
   /-- The underlying object. -/
   obj : C
   /-- The isomorphism of the underlying object with its double right dual. -/
   iso : obj ≅ (doubleRightDualFunctor C).obj obj
-  /-- The square `iso ≫ isoᘁᘁ` of `iso` is the component of `e`. -/
+  /-- The square $`\operatorname{iso} \gg \operatorname{iso}^{\text{ᘁᘁ}}` of
+  {name (full := TauCeti.Pivotalization.iso)}`iso` is the component of {lean}`e`. -/
   iso_hom_comp_map_iso_hom : iso.hom ≫ (doubleRightDualFunctor C).map iso.hom = e.hom.app obj
 
 
@@ -107,13 +123,13 @@ isomorphisms with the double right duals. -/
 structure Hom (X Y : Pivotalization e) where
   /-- The underlying morphism. -/
   hom : X.obj ⟶ Y.obj
-  /-- The underlying morphism intertwines `X.iso` with `Y.iso`. -/
+  /-- The underlying morphism intertwines {lean}`X.iso` with {lean}`Y.iso`. -/
   comm : hom ≫ Y.iso.hom = X.iso.hom ≫ (doubleRightDualFunctor C).map hom
 
 attribute [reassoc] Hom.comm
 
 /-- The category structure of the pivotalization, with composition and identities computed in
-`C`. -/
+{lean}`C`. -/
 instance : Category (Pivotalization e) where
   Hom := Hom
   id X := ⟨𝟙 X.obj, by rw [CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]⟩
@@ -140,7 +156,7 @@ theorem comp_hom {X Y Z : Pivotalization e} (f : X ⟶ Y) (g : Y ⟶ Z) :
   (rfl)
 
 variable (e) in
-/-- The forgetful functor from the pivotalization to `C`. -/
+/-- The forgetful functor from the pivotalization to {lean}`C`. -/
 @[simps]
 abbrev forget : Pivotalization e ⥤ C where
   obj X := X.obj
@@ -164,8 +180,8 @@ def isoMk {X Y : Pivotalization e} (i : X.obj ≅ Y.obj)
 
 section Monoidal
 
-/-- The isomorphism of `X ⊗ Y` with its double right dual: the tensor product of those of `X` and
-`Y`, followed by the tensor comparison of the double right dual functor. -/
+/-- The isomorphism of $`X \otimes Y` with its double right dual: the tensor product of those of
+{lean}`X` and {lean}`Y`, followed by the tensor comparison of the double right dual functor. -/
 noncomputable abbrev tensorIso (X Y : Pivotalization e) :
     X.obj ⊗ Y.obj ≅ (doubleRightDualFunctor C).obj (X.obj ⊗ Y.obj) :=
   (X.iso ⊗ᵢ Y.iso) ≪≫ Functor.Monoidal.μIso (doubleRightDualFunctor C) X.obj Y.obj
@@ -182,8 +198,8 @@ private theorem tensorHom_comp_tensorIso_hom {X₁ Y₁ X₂ Y₂ : Pivotalizati
 
 variable [NatTrans.IsMonoidal e.hom]
 
-/-- The tensor product of objects of the pivotalization: `(X, a) ⊗ (Y, b)` is `X ⊗ Y` with the
-isomorphism `tensorIso`. -/
+/-- The tensor product of objects of the pivotalization: $`(X, a) \otimes (Y, b)` is $`X \otimes Y`
+with the isomorphism {name}`tensorIso`. -/
 noncomputable abbrev tensorObj (X Y : Pivotalization e) : Pivotalization e where
   obj := X.obj ⊗ Y.obj
   iso := tensorIso X Y
@@ -194,7 +210,7 @@ noncomputable abbrev tensorObj (X Y : Pivotalization e) : Pivotalization e where
       CategoryTheory.Functor.map_comp, Category.assoc, ← μ_natural_assoc,
       tensorHom_comp_tensorHom_assoc, X.iso_hom_comp_map_iso_hom, Y.iso_hom_comp_map_iso_hom]
 
-/-- The unit object of the pivotalization: `𝟙_ C` with the unit comparison of the double right
+/-- The unit object of the pivotalization: $`𝟙_C` with the unit comparison of the double right
 dual functor. -/
 noncomputable abbrev tensorUnit : Pivotalization e where
   obj := 𝟙_ C
@@ -202,8 +218,8 @@ noncomputable abbrev tensorUnit : Pivotalization e where
   iso_hom_comp_map_iso_hom := by
     simpa using (NatTrans.IsMonoidal.unit (τ := e.hom)).symm
 
-/-- The associator of `C` intertwines the isomorphisms of the two bracketings of a triple tensor
-product of objects of the pivotalization with their double right duals. -/
+/-- The associator of {lean}`C` intertwines the isomorphisms of the two bracketings of a triple
+tensor product of objects of the pivotalization with their double right duals. -/
 private theorem associator_hom_comp_iso_hom (X Y Z : Pivotalization e) :
     (α_ X.obj Y.obj Z.obj).hom ≫ (tensorObj X (tensorObj Y Z)).iso.hom =
       (tensorObj (tensorObj X Y) Z).iso.hom ≫
@@ -218,8 +234,8 @@ private theorem associator_hom_comp_iso_hom (X Y Z : Pivotalization e) :
   rw [h₁, h₂, Category.assoc, Category.assoc, Category.assoc, Functor.LaxMonoidal.associativity,
     associator_naturality_assoc]
 
-/-- The left unitor of `C` intertwines the isomorphisms of `𝟙 ⊗ X` and of `X` with their double
-right duals. -/
+/-- The left unitor of {lean}`C` intertwines the isomorphisms of $`𝟙 \otimes X` and of {lean}`X`
+with their double right duals. -/
 private theorem leftUnitor_hom_comp_iso_hom (X : Pivotalization e) :
     (λ_ X.obj).hom ≫ X.iso.hom =
       (tensorObj tensorUnit X).iso.hom ≫ (doubleRightDualFunctor C).map (λ_ X.obj).hom := by
@@ -228,8 +244,8 @@ private theorem leftUnitor_hom_comp_iso_hom (X : Pivotalization e) :
   rw [tensorHom_def', Category.assoc, Category.assoc, ← Functor.LaxMonoidal.left_unitality,
     leftUnitor_naturality]
 
-/-- The right unitor of `C` intertwines the isomorphisms of `X ⊗ 𝟙` and of `X` with their double
-right duals. -/
+/-- The right unitor of {lean}`C` intertwines the isomorphisms of $`X \otimes 𝟙` and of {lean}`X`
+with their double right duals. -/
 private theorem rightUnitor_hom_comp_iso_hom (X : Pivotalization e) :
     (ρ_ X.obj).hom ≫ X.iso.hom =
       (tensorObj X tensorUnit).iso.hom ≫ (doubleRightDualFunctor C).map (ρ_ X.obj).hom := by
@@ -238,7 +254,8 @@ private theorem rightUnitor_hom_comp_iso_hom (X : Pivotalization e) :
   rw [tensorHom_def, Category.assoc, Category.assoc, ← Functor.LaxMonoidal.right_unitality,
     rightUnitor_naturality]
 
-/-- The tensor product, unit, associators and unitors of the pivotalization, computed in `C`. -/
+/-- The tensor product, unit, associators and unitors of the pivotalization, computed in {lean}`C`.
+-/
 noncomputable instance : MonoidalCategoryStruct (Pivotalization e) where
   tensorObj := tensorObj
   whiskerLeft X _ _ f := ⟨X.obj ◁ f.hom, by
@@ -260,12 +277,12 @@ noncomputable instance : MonoidalCategoryStruct (Pivotalization e) where
 theorem tensorObj_obj (X Y : Pivotalization e) : (X ⊗ Y).obj = X.obj ⊗ Y.obj :=
   (rfl)
 
-/-- The isomorphism of a tensor product with its double right dual is `tensorIso`. -/
+/-- The isomorphism of a tensor product with its double right dual is {name}`tensorIso`. -/
 @[simp]
 theorem tensorObj_iso (X Y : Pivotalization e) : (X ⊗ Y).iso = tensorIso X Y :=
   (rfl)
 
-/-- The underlying object of the unit of the pivotalization is the unit of `C`. -/
+/-- The underlying object of the unit of the pivotalization is the unit of {lean}`C`. -/
 @[simp]
 theorem tensorUnit_obj : (𝟙_ (Pivotalization e)).obj = 𝟙_ C :=
   (rfl)
@@ -277,58 +294,58 @@ theorem tensorUnit_iso :
     (𝟙_ (Pivotalization e)).iso = Functor.Monoidal.εIso (doubleRightDualFunctor C) :=
   (rfl)
 
-/-- Left whiskering in the pivotalization is computed in `C`. -/
+/-- Left whiskering in the pivotalization is computed in {lean}`C`. -/
 @[simp]
 theorem whiskerLeft_hom (X : Pivotalization e) {Y₁ Y₂ : Pivotalization e} (f : Y₁ ⟶ Y₂) :
     (X ◁ f).hom = X.obj ◁ f.hom :=
   (rfl)
 
-/-- Right whiskering in the pivotalization is computed in `C`. -/
+/-- Right whiskering in the pivotalization is computed in {lean}`C`. -/
 @[simp]
 theorem whiskerRight_hom {X₁ X₂ : Pivotalization e} (f : X₁ ⟶ X₂) (Y : Pivotalization e) :
     (f ▷ Y).hom = f.hom ▷ Y.obj :=
   (rfl)
 
-/-- The tensor product of morphisms of the pivotalization is computed in `C`. -/
+/-- The tensor product of morphisms of the pivotalization is computed in {lean}`C`. -/
 @[simp]
 theorem tensorHom_hom {X₁ Y₁ X₂ Y₂ : Pivotalization e} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     (f ⊗ₘ g).hom = f.hom ⊗ₘ g.hom :=
   (rfl)
 
-/-- The associator of the pivotalization is that of `C`. -/
+/-- The associator of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem associator_hom_hom (X Y Z : Pivotalization e) :
     (α_ X Y Z).hom.hom = (α_ X.obj Y.obj Z.obj).hom :=
   (rfl)
 
-/-- The inverse associator of the pivotalization is that of `C`. -/
+/-- The inverse associator of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem associator_inv_hom (X Y Z : Pivotalization e) :
     (α_ X Y Z).inv.hom = (α_ X.obj Y.obj Z.obj).inv :=
   (rfl)
 
-/-- The left unitor of the pivotalization is that of `C`. -/
+/-- The left unitor of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem leftUnitor_hom_hom (X : Pivotalization e) : (λ_ X).hom.hom = (λ_ X.obj).hom :=
   (rfl)
 
-/-- The inverse left unitor of the pivotalization is that of `C`. -/
+/-- The inverse left unitor of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem leftUnitor_inv_hom (X : Pivotalization e) : (λ_ X).inv.hom = (λ_ X.obj).inv :=
   (rfl)
 
-/-- The right unitor of the pivotalization is that of `C`. -/
+/-- The right unitor of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem rightUnitor_hom_hom (X : Pivotalization e) : (ρ_ X).hom.hom = (ρ_ X.obj).hom :=
   (rfl)
 
-/-- The inverse right unitor of the pivotalization is that of `C`. -/
+/-- The inverse right unitor of the pivotalization is that of {lean}`C`. -/
 @[simp]
 theorem rightUnitor_inv_hom (X : Pivotalization e) : (ρ_ X).inv.hom = (ρ_ X.obj).inv :=
   (rfl)
 
 variable (e) in
-/-- The forgetful functor from the pivotalization to `C` preserves the tensor products, unit,
+/-- The forgetful functor from the pivotalization to {lean}`C` preserves the tensor products, unit,
 associators and unitors on the nose. -/
 noncomputable def forgetInducingFunctorData : Monoidal.InducingFunctorData (forget e) where
   μIso _ _ := Iso.refl _
@@ -348,11 +365,11 @@ noncomputable def forgetInducingFunctorData : Monoidal.InducingFunctorData (forg
     (((Category.id_comp _).trans (id_tensorHom_id _ _)) =≫ _).trans (Category.id_comp _)
 
 /-- The pivotalization is a monoidal category, with tensor products, unit, associators and
-unitors computed in `C`. -/
+unitors computed in {lean}`C`. -/
 noncomputable instance : MonoidalCategory (Pivotalization e) :=
   Monoidal.induced (forget e) (forgetInducingFunctorData e)
 
-/-- The forgetful functor from the pivotalization to `C` is strict monoidal. -/
+/-- The forgetful functor from the pivotalization to {lean}`C` is strict monoidal. -/
 noncomputable instance : (forget e).Monoidal :=
   Monoidal.fromInducedMonoidal (forget e) (forgetInducingFunctorData e)
 
@@ -382,8 +399,8 @@ section Rigid
 
 variable [NatTrans.IsMonoidal e.hom]
 
-/-- The right dual of an object `(X, a)` of the pivotalization: `Xᘁ` with the mate
-`(a⁻¹)ᘁ : Xᘁ ≅ Xᘁᘁᘁ` of the inverse of `a`. -/
+/-- The right dual of an object $`(X, a)` of the pivotalization: {lean}`Xᘁ` with the mate
+$`(a^{-1})^{\text{ᘁ}} : X^{\text{ᘁ}} \cong X^{\text{ᘁᘁᘁ}}` of the inverse of $`a`. -/
 noncomputable abbrev rightDualObj (X : Pivotalization e) : Pivotalization e where
   obj := X.objᘁ
   iso :=
@@ -408,7 +425,7 @@ noncomputable abbrev rightDualObj (X : Pivotalization e) : Pivotalization e wher
     -- The square of the mate is the mate of `h`'s left side, by `comp_rightAdjointMate`.
     exact comp_rightAdjointMate.symm.trans h'
 
-/-- The coevaluation of `X.obj` with its right dual, as a morphism of the pivotalization. -/
+/-- The coevaluation of {lean}`X.obj` with its right dual, as a morphism of the pivotalization. -/
 noncomputable def coevaluation (X : Pivotalization e) :
     𝟙_ (Pivotalization e) ⟶ X ⊗ rightDualObj X where
   hom := η_ X.obj X.objᘁ
@@ -426,7 +443,7 @@ noncomputable def coevaluation (X : Pivotalization e) :
     _ = ε (doubleRightDualFunctor C) ≫ (doubleRightDualFunctor C).map (η_ X.obj X.objᘁ) :=
         ε (doubleRightDualFunctor C) ≫= (doubleRightDualFunctor_map_coevaluation X.obj).symm
 
-/-- The evaluation of `X.obj` with its right dual, as a morphism of the pivotalization. -/
+/-- The evaluation of {lean}`X.obj` with its right dual, as a morphism of the pivotalization. -/
 noncomputable def evaluation (X : Pivotalization e) :
     rightDualObj X ⊗ X ⟶ 𝟙_ (Pivotalization e) where
   hom := ε_ X.obj X.objᘁ
@@ -444,8 +461,8 @@ noncomputable def evaluation (X : Pivotalization e) :
           (doubleRightDualFunctor C).map (ε_ X.obj X.objᘁ) :=
         (Category.assoc _ _ _).symm
 
-/-- An object `(X, a)` of the pivotalization is paired with `(Xᘁ, (a⁻¹)ᘁ)` by the evaluation
-and coevaluation of `C`. -/
+/-- An object $`(X, a)` of the pivotalization is paired with $`(X^{\text{ᘁ}}, (a^{-1})^{\text{ᘁ}})`
+by the evaluation and coevaluation of {lean}`C`. -/
 noncomputable instance exactPairingRightDualObj (X : Pivotalization e) :
     ExactPairing X (rightDualObj X) where
   coevaluation' := coevaluation X
@@ -453,44 +470,45 @@ noncomputable instance exactPairingRightDualObj (X : Pivotalization e) :
   coevaluation_evaluation' := hom_ext (ExactPairing.coevaluation_evaluation X.obj X.objᘁ)
   evaluation_coevaluation' := hom_ext (ExactPairing.evaluation_coevaluation X.obj X.objᘁ)
 
-/-- The pivotalization is right rigid: the right dual of `(X, a)` is `(Xᘁ, (a⁻¹)ᘁ)`, with the
-evaluation and coevaluation of `C`. -/
+/-- The pivotalization is right rigid: the right dual of $`(X, a)` is
+$`(X^{\text{ᘁ}}, (a^{-1})^{\text{ᘁ}})`, with the evaluation and coevaluation of {lean}`C`. -/
 noncomputable instance : RightRigidCategory (Pivotalization e) where
   rightDual X := ⟨rightDualObj X⟩
 
-/-- The underlying object of the right dual of `(X, a)` is `Xᘁ`. -/
+/-- The underlying object of the right dual of $`(X, a)` is {lean}`Xᘁ`. -/
 @[simp]
 theorem rightDual_obj (X : Pivotalization e) : (Xᘁ).obj = X.objᘁ :=
   (rfl)
 
-/-- The isomorphism of the right dual of `(X, a)` with its double right dual is `(a⁻¹)ᘁ`. -/
+/-- The isomorphism of the right dual of $`(X, a)` with its double right dual is
+$`(a^{-1})^{\text{ᘁ}}`. -/
 @[simp]
 theorem rightDual_iso_hom (X : Pivotalization e) : (Xᘁ).iso.hom = X.iso.invᘁ :=
   (rfl)
 
-/-- The inverse of the isomorphism of the right dual of `(X, a)` with its double right dual is
-`aᘁ`. -/
+/-- The inverse of the isomorphism of the right dual of $`(X, a)` with its double right dual is
+$`a^{\text{ᘁ}}`. -/
 @[simp]
 theorem rightDual_iso_inv (X : Pivotalization e) : (Xᘁ).iso.inv = X.iso.homᘁ :=
   (rfl)
 
-/-- The coevaluation of `(X, a)` and its right dual is that of `X` in `C`. -/
+/-- The coevaluation of $`(X, a)` and its right dual is that of {lean}`X` in {lean}`C`. -/
 @[simp]
 theorem coevaluation_hom (X : Pivotalization e) : (η_ X Xᘁ).hom = η_ X.obj X.objᘁ :=
   (rfl)
 
-/-- The evaluation of `(X, a)` and its right dual is that of `X` in `C`. -/
+/-- The evaluation of $`(X, a)` and its right dual is that of {lean}`X` in {lean}`C`. -/
 @[simp]
 theorem evaluation_hom (X : Pivotalization e) : (ε_ X Xᘁ).hom = ε_ X.obj X.objᘁ :=
   (rfl)
 
-/-- The right adjoint mate of a morphism of the pivotalization is computed in `C`. -/
+/-- The right adjoint mate of a morphism of the pivotalization is computed in {lean}`C`. -/
 @[simp]
 theorem rightAdjointMate_hom {X Y : Pivotalization e} (f : X ⟶ Y) : (fᘁ).hom = (f.hom)ᘁ :=
   (rfl)
 
 /-- The tensor comparison of the double right dual functor of the pivotalization is that of
-`C`. -/
+{lean}`C`. -/
 @[simp]
 theorem doubleRightDualFunctor_μ_hom (X Y : Pivotalization e) :
     (μ (doubleRightDualFunctor (Pivotalization e)) X Y).hom =
@@ -500,7 +518,8 @@ theorem doubleRightDualFunctor_μ_hom (X Y : Pivotalization e) :
   -- pivotalization uses on underlying objects.
   rfl
 
-/-- The unit comparison of the double right dual functor of the pivotalization is that of `C`. -/
+/-- The unit comparison of the double right dual functor of the pivotalization is that of {lean}`C`.
+-/
 @[simp]
 theorem doubleRightDualFunctor_ε_hom :
     (ε (doubleRightDualFunctor (Pivotalization e))).hom = ε (doubleRightDualFunctor C) := by
@@ -515,26 +534,26 @@ section Pivotal
 variable [NatTrans.IsMonoidal e.hom]
 
 variable (e) in
-/-- The tautological pivotal structure of the pivotalization: its component at `(X, a)` is `a`,
-which is a morphism of the pivotalization from `(X, a)` to its double right dual. -/
+/-- The tautological pivotal structure of the pivotalization: its component at $`(X, a)` is $`a`,
+which is a morphism of the pivotalization from $`(X, a)` to its double right dual. -/
 noncomputable def pivotalIso : 𝟭 (Pivotalization e) ≅ doubleRightDualFunctor (Pivotalization e) :=
   NatIso.ofComponents (fun X => isoMk X.iso rfl) fun f => hom_ext f.comm
 
-/-- The component at `(X, a)` of the tautological pivotal structure is `a`. -/
+/-- The component at $`(X, a)` of the tautological pivotal structure is $`a`. -/
 @[simp]
 theorem pivotalIso_hom_app_hom (X : Pivotalization e) :
     ((pivotalIso e).hom.app X).hom = X.iso.hom :=
   (rfl)
 
-/-- The inverse of the component at `(X, a)` of the tautological pivotal structure is the inverse
-of `a`. -/
+/-- The inverse of the component at $`(X, a)` of the tautological pivotal structure is the inverse
+of $`a`. -/
 @[simp]
 theorem pivotalIso_inv_app_hom (X : Pivotalization e) :
     ((pivotalIso e).inv.app X).hom = X.iso.inv :=
   (rfl)
 
 /-- The tautological pivotal structure is monoidal: the unit and tensor comparisons of the double
-right dual functor of the pivotalization are those of `C`. -/
+right dual functor of the pivotalization are those of {lean}`C`. -/
 instance : NatTrans.IsMonoidal (pivotalIso e).hom where
   unit := hom_ext ((Category.id_comp _).trans doubleRightDualFunctor_ε_hom.symm)
   tensor X Y := by
@@ -542,7 +561,7 @@ instance : NatTrans.IsMonoidal (pivotalIso e).hom where
     rw [comp_hom, comp_hom, doubleRightDualFunctor_μ_hom]
     exact Category.id_comp _
 
-/-- The pivotalization is rigid: the left dual of `(X, a)` is its right dual, paired with `(X, a)`
+/-- The pivotalization is rigid: the left dual of $`(X, a)` is its right dual, paired with $`(X, a)`
 through the tautological pivotal structure. -/
 noncomputable instance : RigidCategory (Pivotalization e) :=
   rigidCategoryOfIsoDoubleRightDual (pivotalIso e).app
@@ -551,20 +570,21 @@ noncomputable instance : RigidCategory (Pivotalization e) :=
 noncomputable instance : PivotalCategory (Pivotalization e) :=
   pivotalCategoryOfRightRigid (pivotalIso e)
 
-/-- The component at `(X, a)` of the pivotal structure of the pivotalization is `a`. -/
+/-- The component at $`(X, a)` of the pivotal structure of the pivotalization is $`a`. -/
 @[simp]
 theorem pivotalIsoApp_hom_hom (X : Pivotalization e) : (pivotalIsoApp X).hom.hom = X.iso.hom := by
   rw [pivotalIsoApp_pivotalCategoryOfRightRigid (pivotalIso e) X, Iso.app_hom,
     pivotalIso_hom_app_hom]
 
-/-- The inverse of the component at `(X, a)` of the pivotal structure of the pivotalization is
-the inverse of `a`. -/
+/-- The inverse of the component at $`(X, a)` of the pivotal structure of the pivotalization is
+the inverse of $`a`. -/
 @[simp]
 theorem pivotalIsoApp_inv_hom (X : Pivotalization e) : (pivotalIsoApp X).inv.hom = X.iso.inv := by
   rw [pivotalIsoApp_pivotalCategoryOfRightRigid (pivotalIso e) X, Iso.app_inv,
     pivotalIso_inv_app_hom]
 
-/-- The trace of a morphism `b : X ⟶ Xᘁᘁ` of the pivotalization is computed in `C`. -/
+/-- The trace of a morphism $`b : X \longrightarrow X^{\text{ᘁᘁ}}` of the pivotalization is computed
+in {lean}`C`. -/
 @[simp]
 theorem doubleDualTrace_hom {X : Pivotalization e} (b : X ⟶ (Xᘁ)ᘁ) :
     (doubleDualTrace b).hom = doubleDualTrace b.hom := by
@@ -573,28 +593,29 @@ theorem doubleDualTrace_hom {X : Pivotalization e} (b : X ⟶ (Xᘁ)ᘁ) :
   rfl
 
 /-- The squared norm of an object of the pivotalization, with respect to an isomorphism
-`a : X ≅ Xᘁᘁ`, is the squared norm of the underlying object with respect to the underlying
-isomorphism: the forgetful functor preserves squared norms. -/
+$`a : X \cong X^{\text{ᘁᘁ}}`, is the squared norm of the underlying object with respect to the
+underlying isomorphism: the forgetful functor preserves squared norms. -/
 @[simp]
 theorem squaredNorm_hom {X : Pivotalization e} (a : X ≅ (Xᘁ)ᘁ) :
     (squaredNorm a).hom = squaredNorm ((forget e).mapIso a) := by
   rw [squaredNorm_def, squaredNorm_def, comp_hom, doubleDualTrace_hom, doubleDualTrace_hom,
     rightAdjointMate_hom, Functor.mapIso_hom, Functor.mapIso_inv, forget_map, forget_map]
 
-/-- The right dimension of `(X, a)` in the pivotalization is the trace of `a`. -/
+/-- The right dimension of $`(X, a)` in the pivotalization is the trace of $`a`. -/
 @[simp]
 theorem rightDim_hom (X : Pivotalization e) : (rightDim X).hom = doubleDualTrace X.iso.hom := by
   rw [← doubleDualTrace_pivotalIsoApp_hom, doubleDualTrace_hom, pivotalIsoApp_hom_hom]
 
-/-- The left dimension of `(X, a)` in the pivotalization is the trace of the mate `(a⁻¹)ᘁ`. -/
+/-- The left dimension of $`(X, a)` in the pivotalization is the trace of the mate
+$`(a^{-1})^{\text{ᘁ}}`. -/
 @[simp]
 theorem leftDim_hom (X : Pivotalization e) :
     (leftDim X).hom = doubleDualTrace (rightAdjointMate X.iso.inv) := by
   rw [← doubleDualTrace_rightAdjointMate_pivotalIsoApp_inv, doubleDualTrace_hom,
     rightAdjointMate_hom, pivotalIsoApp_inv_hom]
 
-/-- The squared norm of the underlying object of `(X, a)` with respect to `a` is the product of
-the left and right dimensions of `(X, a)` in the pivotalization. -/
+/-- The squared norm of the underlying object of $`(X, a)` with respect to $`a` is the product of
+the left and right dimensions of $`(X, a)` in the pivotalization. -/
 theorem squaredNorm_iso (X : Pivotalization e) :
     squaredNorm X.iso = (leftDim X ≫ rightDim X).hom := by
   rw [← squaredNorm_pivotalIsoApp, squaredNorm_hom]
@@ -639,10 +660,10 @@ theorem nonempty_iso_mk_iff_of_surjective {R : Type*} [CommSemiring R] [Preaddit
   · rintro rfl
     exact ⟨Iso.refl _⟩
 
-/-- Let `X` have scalar endomorphisms over an algebraically closed field of characteristic
-different from two. If `X` is isomorphic to its double right dual, it has exactly two
+/-- Let {lean}`X` have scalar endomorphisms over an algebraically closed field of characteristic
+different from two. If {lean}`X` is isomorphic to its double right dual, it has exactly two
 nonisomorphic lifts to the pivotalization, represented by opposite structure morphisms.
-See [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.21. -/
+See {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.21. -/
 theorem exists_two_lifts_of_bijective {k : Type*} [Field k] [IsAlgClosed k] [NeZero (2 : k)]
     [Preadditive C] [Linear k C] [(doubleRightDualFunctor C).Linear k]
     (hX : Function.Bijective (algebraMap k (End X)))

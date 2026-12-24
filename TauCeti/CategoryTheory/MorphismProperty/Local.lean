@@ -7,14 +7,17 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing a base change on a cover of the original source
 
-For a precoverage stable under base change, a single cover of the source of `f` can be used
-to test a source-local property on different base changes of `f`. The criterion
-`CategoryTheory.MorphismProperty.pullback_snd_iff_of_zeroHypercover_source` only requires
-the pullbacks of `f` and of its restrictions to the cover to exist.
+For a precoverage stable under base change, a single cover of the source of $`f` can be used
+to test a source-local property on different base changes of $`f`. The criterion
+{forward}`CategoryTheory.MorphismProperty.pullback_snd_iff_of_zeroHypercover_source` only requires
+the pullbacks of $`f` and of its restrictions to the cover to exist.
 -/
 
 public section
@@ -25,9 +28,9 @@ namespace CategoryTheory.MorphismProperty
 
 universe w
 
-/-- Let `P` be local on the source for a precoverage `K` stable under base change.
-The base change of `f` along `g` has `P` if and only if the base change of each restriction
-`𝒰.f i ≫ f` along `g` has `P`. -/
+/-- Let {lean}`P` be local on the source for a precoverage {lean}`K` stable under base change. The
+base change of {lean}`f` along {lean}`g` has {lean}`P` if and only if the base change of each
+restriction {lean}`𝒰.f` $`i` composed with {lean}`f` along {lean}`g` has {lean}`P`. -/
 theorem pullback_snd_iff_of_zeroHypercover_source {C : Type*} [Category* C]
     (P : MorphismProperty C) {K : Precoverage C} [K.IsStableUnderBaseChange]
     [P.IsLocalAtSource K] {X Y Z : C} (𝒰 : K.ZeroHypercover.{w} X)

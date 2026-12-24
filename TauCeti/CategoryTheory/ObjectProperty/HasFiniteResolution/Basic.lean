@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite resolutions and directed families of object properties
 
@@ -22,8 +24,9 @@ namespace CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength
 
 open Limits
 
-/-- If a directed family of object properties `Q` covers `P`, then an object with a
-`P`-resolution of length `n` has a `Q i`-resolution of the same length for some `i`. -/
+/-- If a directed family of object properties {lean}`Q` covers {lean}`P`, then an object with a
+{lean}`P`-resolution of length {lean}`n` has a $`Q(i)`-resolution of the same length for some $`i`.
+-/
 theorem exists_of_directed {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
     {ι : Type*} {P : ObjectProperty C} {Q : ι → ObjectProperty C}
     {n : ℕ} {M : C} (h : P.hasFiniteResolutionOfLength n M)

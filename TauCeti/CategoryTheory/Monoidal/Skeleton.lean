@@ -7,12 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Skeleton
 
+set_option doc.verso true
+
 /-!
 # The monoid homomorphism of skeleta induced by a monoidal functor
 
-A strong monoidal functor `F : C ⥤ D` induces the monoid homomorphism
-`CategoryTheory.Skeleton.monoidHom F : Skeleton C →* Skeleton D` on monoids of isomorphism
-classes. This file records its value on the class of an object.
+A strong monoidal functor $`F : C \to D` induces the monoid homomorphism
+{name}`CategoryTheory.Skeleton.monoidHom` $`F` from $`\operatorname{Skeleton}(C)` to
+$`\operatorname{Skeleton}(D)` on monoids of isomorphism classes. This file records its value on the
+class of an object.
 -/
 
 public section
@@ -21,8 +24,8 @@ namespace CategoryTheory.Skeleton
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
 
-/-- The monoid homomorphism induced by a monoidal functor sends the isomorphism class of `X` to
-the isomorphism class of `F.obj X`. -/
+/-- The monoid homomorphism induced by a monoidal functor sends the isomorphism class of {lean}`X`
+to the isomorphism class of {lean}`F.obj X`. -/
 @[simp]
 lemma monoidHom_toSkeleton (F : C ⥤ D) [F.Monoidal] (X : C) :
     monoidHom F (toSkeleton X) = toSkeleton (F.obj X) :=

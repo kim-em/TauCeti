@@ -7,43 +7,53 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Envelope.Karoubi.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals in the idempotent completion
 
-Let `C` be a monoidal category, and let `(X, p)` and `(Y, q)` be formal direct factors, objects
-of the idempotent completion `Karoubi C`. If `X` and `Y` form an exact pairing in `C` and `q` is
-the right adjoint mate of `p` for that pairing, then `(X, p)` and `(Y, q)` form an exact pairing
-in `Karoubi C`: the coevaluation is `η ≫ p ▷ Y` and the evaluation is `Y ◁ p ≫ ε`, the
-coevaluation and evaluation of the pairing in `C` cut down by the idempotent `p`.
+Let $`C` be a monoidal category, and let $`(X, p)` and $`(Y, q)` be formal direct factors, objects
+of the idempotent completion {name}`CategoryTheory.Idempotents.Karoubi` of $`C`. If $`X` and $`Y`
+form an exact pairing in $`C` and $`q` is the right adjoint mate of $`p` for that pairing, then
+$`(X, p)` and $`(Y, q)` form an exact pairing in {name}`CategoryTheory.Idempotents.Karoubi` of $`C`:
+the coevaluation is $`\eta \gg p \triangleright Y` and the evaluation is
+$`Y \triangleleft p \gg \varepsilon`, the coevaluation and evaluation of the pairing in $`C` cut
+down by the idempotent $`p`.
 
-In particular the right dual of `(X, p)` is `(Xᘁ, pᘁ)` and its left dual is `(ᘁX, ᘁp)`, so the
-idempotent completion of a right rigid, left rigid or rigid monoidal category is again right
-rigid, left rigid or rigid, and the adjoint mate of a morphism of formal direct factors is the
-adjoint mate of the underlying morphism. Together with the monoidal structure on `Karoubi C`,
-this lets one dualize the summands that idempotents cut out of the objects of a rigid category.
+In particular the right dual of $`(X, p)` is $`(X^{\vee}, p^{\vee})` and its left dual is
+$`({}^{\vee}X, {}^{\vee}p)`, so the idempotent completion of a right rigid, left rigid or rigid
+monoidal category is again right rigid, left rigid or rigid, and the adjoint mate of a morphism of
+formal direct factors is the adjoint mate of the underlying morphism. Together with the monoidal
+structure on {name}`CategoryTheory.Idempotents.Karoubi` of $`C`, this lets one dualize the summands
+that idempotents cut out of the objects of a rigid category.
 
 The general exact pairing is stated for an arbitrary pairing of the underlying objects, not only
-for the chosen duals of `C`, so that it also applies to self-dual summands: an idempotent of a
+for the chosen duals of $`C`, so that it also applies to self-dual summands: an idempotent of a
 self-dual object that is its own mate cuts out a self-dual summand.
 
 ## Main declarations
 
-* `CategoryTheory.Idempotents.Karoubi.exactPairing`: the exact pairing of `(X, p)` and `(Y, q)`
-  induced by an exact pairing of `X` and `Y` for which `q` is the right adjoint mate of `p`.
-* `CategoryTheory.Idempotents.Karoubi.instHasRightDual` and
-  `CategoryTheory.Idempotents.Karoubi.instHasLeftDual`: the right dual `(Xᘁ, pᘁ)` and the left
-  dual `(ᘁX, ᘁp)` of `(X, p)`, characterized by `Karoubi.rightDual_X`, `Karoubi.rightDual_p`,
-  `Karoubi.leftDual_X` and `Karoubi.leftDual_p`.
-* `CategoryTheory.Idempotents.Karoubi.instRigidCategory`: the idempotent completion of a rigid
-  monoidal category is rigid, and likewise for right and left rigidity.
-* `CategoryTheory.Idempotents.Karoubi.rightAdjointMate_f` and
-  `CategoryTheory.Idempotents.Karoubi.leftAdjointMate_f`: adjoint mates in `Karoubi C` are
-  computed on underlying morphisms.
+* {forward}`CategoryTheory.Idempotents.Karoubi.exactPairing`: the exact pairing of $`(X, p)` and
+  $`(Y, q)` induced by an exact pairing of $`X` and $`Y` for which $`q` is the right adjoint mate of
+  $`p`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.instHasRightDual` and
+  {forward}`CategoryTheory.Idempotents.Karoubi.instHasLeftDual`: the right dual
+  $`(X^{\vee}, p^{\vee})` and the left dual $`({}^{\vee}X, {}^{\vee}p)` of $`(X, p)`, characterized
+  by {forward (full := CategoryTheory.Idempotents.Karoubi.rightDual_X)}`Karoubi.rightDual_X`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.rightDual_p)}`Karoubi.rightDual_p`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.leftDual_X)}`Karoubi.leftDual_X` and
+  {forward (full := CategoryTheory.Idempotents.Karoubi.leftDual_p)}`Karoubi.leftDual_p`.
+* {forward}`CategoryTheory.Idempotents.Karoubi.instRigidCategory`: the idempotent completion of a
+  rigid monoidal category is rigid, and likewise for right and left rigidity.
+* {forward}`CategoryTheory.Idempotents.Karoubi.rightAdjointMate_f` and
+  {forward}`CategoryTheory.Idempotents.Karoubi.leftAdjointMate_f`: adjoint mates in
+  {name}`CategoryTheory.Idempotents.Karoubi` of $`C` are computed on underlying morphisms.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.10, for
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.10, for
   duals and adjoint mates in a monoidal category.
 -/
 
@@ -61,38 +71,39 @@ section ExactPairing
 
 variable {P Q : Karoubi C} (e : ExactPairing P.X Q.X)
 
-/-- Mate-sliding along the coevaluation: since the idempotent of `Q` is the right mate of the
-idempotent of `P`, applying either one after the coevaluation gives the same morphism. -/
+/-- Mate-sliding along the coevaluation: since the idempotent of {lean}`Q` is the right mate of the
+idempotent of {lean}`P`, applying either one after the coevaluation gives the same morphism. -/
 private theorem coevaluation_comp_whiskerLeft_p (h : Q.p = rightMate e e P.p) :
     η_ P.X Q.X ≫ P.X ◁ Q.p = η_ P.X Q.X ≫ P.p ▷ Q.X := by
   rw [h, coevaluation_comp_rightMate]
 
-/-- Mate-sliding along the evaluation: since the idempotent of `Q` is the right mate of the
-idempotent of `P`, applying either one before the evaluation gives the same morphism. -/
+/-- Mate-sliding along the evaluation: since the idempotent of {lean}`Q` is the right mate of the
+idempotent of {lean}`P`, applying either one before the evaluation gives the same morphism. -/
 private theorem whiskerRight_p_comp_evaluation (h : Q.p = rightMate e e P.p) :
     Q.p ▷ P.X ≫ ε_ P.X Q.X = Q.X ◁ P.p ≫ ε_ P.X Q.X := by
   rw [h, rightMate_comp_evaluation]
 
-/-- The idempotent of `P` cut out of the coevaluation is absorbed by the idempotent of `P ⊗ Q`,
-since its right mate is the idempotent of `Q`. -/
+/-- The idempotent of {lean}`P` cut out of the coevaluation is absorbed by the idempotent of
+$`P \otimes Q`, since its right mate is the idempotent of {lean}`Q`. -/
 private theorem coevaluation_comp_tensorHom (h : Q.p = rightMate e e P.p) :
     η_ P.X Q.X ≫ P.p ▷ Q.X ≫ (P.p ⊗ₘ Q.p) = η_ P.X Q.X ≫ P.p ▷ Q.X := by
   have hp (Z : C) : P.p ▷ Z ≫ P.p ▷ Z = P.p ▷ Z := by rw [← comp_whiskerRight, P.idem]
   simp only [tensorHom_def', ← whisker_exchange_assoc,
     reassoc_of% (coevaluation_comp_whiskerLeft_p e h), hp]
 
-/-- The idempotent of `P` cut out of the evaluation is absorbed by the idempotent of `Q ⊗ P`,
-since its right mate is the idempotent of `Q`. -/
+/-- The idempotent of {lean}`P` cut out of the evaluation is absorbed by the idempotent of
+$`Q \otimes P`, since its right mate is the idempotent of {lean}`Q`. -/
 private theorem tensorHom_comp_evaluation (h : Q.p = rightMate e e P.p) :
     (Q.p ⊗ₘ P.p) ≫ Q.X ◁ P.p ≫ ε_ P.X Q.X = Q.X ◁ P.p ≫ ε_ P.X Q.X := by
   have hp (W : C) : W ◁ P.p ≫ W ◁ P.p = W ◁ P.p := by rw [← whiskerLeft_comp, P.idem]
   simp only [tensorHom_def', Category.assoc, reassoc_of% hp, ← whisker_exchange_assoc,
     whiskerRight_p_comp_evaluation e h]
 
-/-- An exact pairing of the underlying objects of `P` and `Q`, for which the idempotent of `Q` is
-the right adjoint mate of the idempotent of `P`, induces an exact pairing of `P` and `Q` in
-`Karoubi C`. Its coevaluation `η ≫ P.p ▷ Q.X` and evaluation `Q.X ◁ P.p ≫ ε` are those of the
-pairing in `C`, cut down by the idempotent of `P`. -/
+/-- An exact pairing of the underlying objects of {lean}`P` and {lean}`Q`, for which the idempotent
+of {lean}`Q` is the right adjoint mate of the idempotent of {lean}`P`, induces an exact pairing of
+{lean}`P` and {lean}`Q` in {lean}`Karoubi C`. Its coevaluation $`\eta` composed with
+{lean}`P.p ▷ Q.X` and evaluation {lean}`Q.X ◁ P.p ≫ ε_ P.X Q.X` are those of the pairing in
+{lean}`C`, cut down by the idempotent of {lean}`P`. -/
 @[instance_reducible]
 def exactPairing (h : Q.p = rightMate e e P.p) : ExactPairing P Q where
   coevaluation' := ⟨η_ P.X Q.X ≫ P.p ▷ Q.X, by simp [coevaluation_comp_tensorHom e h]⟩
@@ -124,14 +135,15 @@ def exactPairing (h : Q.p = rightMate e e P.p) : ExactPairing P Q where
             whisker_exchange, whisker_exchange_assoc]
       _ = _ := by simp
 
-/-- The coevaluation of `Karoubi.exactPairing` is that of `C`, cut down by the idempotent of
-`P`. -/
+/-- The coevaluation of {name}`Karoubi.exactPairing` is that of {lean}`C`, cut down by the
+idempotent of {lean}`P`. -/
 @[simp]
 theorem exactPairing_coevaluation_f (h : Q.p = rightMate e e P.p) :
     (@ExactPairing.coevaluation _ _ _ P Q (exactPairing e h)).f = η_ P.X Q.X ≫ P.p ▷ Q.X :=
   (rfl)
 
-/-- The evaluation of `Karoubi.exactPairing` is that of `C`, cut down by the idempotent of `P`. -/
+/-- The evaluation of {name}`Karoubi.exactPairing` is that of {lean}`C`, cut down by the idempotent
+of {lean}`P`. -/
 @[simp]
 theorem exactPairing_evaluation_f (h : Q.p = rightMate e e P.p) :
     (@ExactPairing.evaluation _ _ _ P Q (exactPairing e h)).f = Q.X ◁ P.p ≫ ε_ P.X Q.X :=
@@ -143,33 +155,37 @@ end ExactPairing
 -- `dsimp` to rewrite duals occurring inside the types of morphisms.
 @[expose] section Duals
 
-/-- The right dual of a formal direct factor `(X, p)` is `(Xᘁ, pᘁ)`. -/
+/-- The right dual of a formal direct factor $`(X, p)` is $`(X^{\vee}, p^{\vee})`. -/
 instance instHasRightDual (P : Karoubi C) [HasRightDual P.X] : HasRightDual P where
   rightDual := ⟨P.Xᘁ, P.pᘁ, by rw [← comp_rightAdjointMate, P.idem]⟩
   exact := exactPairing HasRightDual.exact (TauCeti.rightAdjointMate_eq_rightMate P.p)
 
-/-- The underlying object of the right dual of `P` is the right dual of the underlying object. -/
+/-- The underlying object of the right dual of {lean}`P` is the right dual of the underlying object.
+-/
 @[simp]
 theorem rightDual_X (P : Karoubi C) [HasRightDual P.X] : (Pᘁ).X = P.Xᘁ :=
   rfl
 
-/-- The idempotent of the right dual of `P` is the right adjoint mate of the idempotent of `P`. -/
+/-- The idempotent of the right dual of {lean}`P` is the right adjoint mate of the idempotent of
+{lean}`P`. -/
 @[simp]
 theorem rightDual_p (P : Karoubi C) [HasRightDual P.X] : (Pᘁ).p = P.pᘁ :=
   rfl
 
-/-- The left dual of a formal direct factor `(X, p)` is `(ᘁX, ᘁp)`. -/
+/-- The left dual of a formal direct factor $`(X, p)` is $`({}^{\vee}X, {}^{\vee}p)`. -/
 instance instHasLeftDual (P : Karoubi C) [HasLeftDual P.X] : HasLeftDual P where
   leftDual := ⟨ᘁP.X, ᘁP.p, by rw [← comp_leftAdjointMate, P.idem]⟩
   exact := exactPairing HasLeftDual.exact <| rightHom_ext (X := (ᘁP.X : C)) <| by
     rw [rightMate_comp_evaluation, leftAdjointMate_comp_evaluation]
 
-/-- The underlying object of the left dual of `P` is the left dual of the underlying object. -/
+/-- The underlying object of the left dual of {lean}`P` is the left dual of the underlying object.
+-/
 @[simp]
 theorem leftDual_X (P : Karoubi C) [HasLeftDual P.X] : (ᘁP : Karoubi C).X = (ᘁP.X : C) :=
   rfl
 
-/-- The idempotent of the left dual of `P` is the left adjoint mate of the idempotent of `P`. -/
+/-- The idempotent of the left dual of {lean}`P` is the left adjoint mate of the idempotent of
+{lean}`P`. -/
 @[simp]
 theorem leftDual_p (P : Karoubi C) [HasLeftDual P.X] : (ᘁP : Karoubi C).p = (ᘁP.p) :=
   rfl

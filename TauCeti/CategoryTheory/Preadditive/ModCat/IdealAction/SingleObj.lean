@@ -10,11 +10,14 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.SingleObj
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.SingleObj
 
+set_option doc.verso true
+
 /-!
 # Ideal action over one-object categories
 
-The equivalence `moduleCatEquivModCat A` identifies left `A`-modules with
-`TauCeti.ModCat (SingleObj Aᵐᵒᵖ)`. The action of the corresponding left morphism ideal
+The equivalence $`\operatorname{moduleCatEquivModCat}(A)` identifies left $`A`-modules with
+{name}`TauCeti.ModCat` over the one-object category
+{name}`CategoryTheory.SingleObj` of $`A^{\mathrm{op}}`. The action of the corresponding left morphism ideal
 evaluates to the usual ideal multiple of the ring module.
 -/
 
@@ -30,8 +33,9 @@ open TauCeti TauCeti.LeftMorphismIdeal
 
 variable {A : Type u} [Ring A]
 
-/-- The action of the left morphism ideal corresponding to `I` is `I • ⊤` at the unique object,
-expressed in the evaluation group by pulling back along the one-object module equivalence. -/
+/-- The action of the left morphism ideal corresponding to {lean}`I` is $`I \cdot \top` at the
+unique object, expressed in the evaluation group by pulling back along the one-object module
+equivalence. -/
 @[simp]
 theorem carrier_smul_singleObjOrderIso (I : Ideal A) (M : ModuleCat.{w} A)
     (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ) :
@@ -70,7 +74,7 @@ theorem carrier_smul_singleObjOrderIso (I : Ideal A) (M : ModuleCat.{w} A)
     · exact fun _ _ ↦ AddSubgroup.add_mem _
 
 /-- The submodule-lattice isomorphism induced by the one-object module equivalence sends
-`I • ⊤` to the action of the corresponding left morphism ideal. -/
+$`I \cdot \top` to the action of the corresponding left morphism ideal. -/
 theorem smul_singleObjOrderIso (I : Ideal A) (M : ModuleCat.{w} A) :
     (((moduleCatEquivModCat A).submoduleOrderIsoSubobject M).trans
         (ModCat.Submodule.orderIsoSubobject ((moduleCatEquivModCat A).functor.obj M)).symm)

@@ -7,45 +7,64 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Basic
 import Mathlib.Algebra.Group.Int.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Word weights and crossing-and-coupon exponent sums on free braided categories
 
 This file develops additive word weights and the weighted crossing-and-coupon exponent sum on the
-free braided monoidal category `TauCeti.TensorSignature.FreeBraided S`.
+free braided monoidal category {forward_lean}`TauCeti.TensorSignature.FreeBraided S`.
 
-Given an integer weight `w : S.Obj → ℤ`, `FreeBraided.wordWeight w` extends `w` additively to all
-formal tensor words via `FreeMonoidalCategory.projectObj` into the discrete braided monoidal
-category `Discrete (Multiplicative ℤ)`. Whenever every coupon preserves `wordWeight w`,
-`FreeBraided.lift` into `Discrete (Multiplicative ℤ)` shows that every morphism preserves
-`wordWeight w` (`FreeBraided.wordWeight_eq_of_hom`).
+Given an integer weight $`w` from the objects of $`S` to $`\mathbb{Z}`,
+{forward_lean (ns := TauCeti.TensorSignature.FreeBraided.WeightedObj)}`FreeBraided.wordWeight w`
+extends $`w` additively to all formal tensor words via
+{name (full := CategoryTheory.FreeMonoidalCategory.projectObj)}`FreeMonoidalCategory.projectObj`
+into the discrete braided monoidal category {lean}`CategoryTheory.Discrete (Multiplicative ℤ)`.
+Whenever every coupon preserves
+{forward_lean (ns := TauCeti.TensorSignature.FreeBraided.WeightedObj)}`wordWeight w`,
+{name (full := TauCeti.TensorSignature.FreeBraided.lift)}`FreeBraided.lift` into
+{lean}`CategoryTheory.Discrete (Multiplicative ℤ)` shows that every morphism preserves
+{forward_lean (ns := TauCeti.TensorSignature.FreeBraided.WeightedObj)}`wordWeight w`
+({forward (full := TauCeti.TensorSignature.FreeBraided.wordWeight_eq_of_hom)}`FreeBraided.wordWeight_eq_of_hom`).
 
-Likewise, lifting `S.FreeBraided` into a braided monoidal category of integer weights equipped with
-an additive integer crossing exponent and an absorbing zero morphism yields both:
-* `FreeBraided.exponentSum w fc hw`: the weighted crossing-and-coupon exponent sum on morphisms
-  when every coupon preserves `wordWeight w`;
-* `FreeBraided.braiding_comp_braiding_ne_id` and `FreeBraided.braiding_hom_ne_id`: for **every**
-  tensor signature `S` (with or without coupons), double crossings and self-crossings on generating
-  objects are distinct from the identity, witnessing that `S.FreeBraided` is genuinely braided and
-  not symmetric.
+Likewise, lifting {name}`TauCeti.TensorSignature.FreeBraided` of $`S` into a braided monoidal
+category of integer weights equipped with an additive integer crossing exponent and an absorbing
+zero morphism yields both:
+* {forward}`TauCeti.TensorSignature.FreeBraided.exponentSum` applied to $`w`, $`fc` and $`hw`: the
+  weighted crossing-and-coupon exponent sum on morphisms when every coupon preserves
+  {forward_lean (ns := TauCeti.TensorSignature.FreeBraided.WeightedObj)}`wordWeight w`;
+* {forward (full := TauCeti.TensorSignature.FreeBraided.braiding_comp_braiding_ne_id)}`FreeBraided.braiding_comp_braiding_ne_id`
+  and
+  {forward (full := TauCeti.TensorSignature.FreeBraided.braiding_hom_ne_id)}`FreeBraided.braiding_hom_ne_id`:
+  for *every* tensor signature $`S` (with or without coupons), double crossings and self-crossings
+  on generating objects are distinct from the identity, witnessing that
+  {name}`TauCeti.TensorSignature.FreeBraided` of $`S` is genuinely braided and not symmetric.
 
 ## Main definitions and results
 
-* `TauCeti.TensorSignature.FreeBraided.wordWeight` and `FreeBraided.wordWeight_eq_of_hom`:
+* {forward}`TauCeti.TensorSignature.FreeBraided.wordWeight` and
+  {forward (full := TauCeti.TensorSignature.FreeBraided.wordWeight_eq_of_hom)}`FreeBraided.wordWeight_eq_of_hom`:
   additive word weights and their invariance under morphisms when coupons preserve weight.
-* `TauCeti.TensorSignature.FreeBraided.exponentSum`: the weighted crossing-and-coupon invariant on
-  morphisms of `S.FreeBraided`, together with computation rules on identities, composites,
-  whiskerings, tensor products, structural isomorphisms and coupons.
-* `FreeBraided.braiding_comp_braiding_ne_id` and `FreeBraided.braiding_hom_ne_id`: double
-  crossings `(β_ (of a) (of b)).hom ≫ (β_ (of b) (of a)).hom` and self-crossings
-  `(β_ (of a) (of a)).hom` are distinct from the identity on any tensor signature `S`.
-* `FreeBraided.coupon_ne_eqToHom`: every endomorphism coupon is distinct from the identity morphism
-  on its boundary word.
+* {forward}`TauCeti.TensorSignature.FreeBraided.exponentSum`: the weighted crossing-and-coupon
+  invariant on morphisms of $`\operatorname{FreeBraided}(S)`, together with computation rules on
+  identities, composites, whiskerings, tensor products, structural isomorphisms and coupons.
+* {forward (full := TauCeti.TensorSignature.FreeBraided.braiding_comp_braiding_ne_id)}`FreeBraided.braiding_comp_braiding_ne_id`
+  and
+  {forward (full := TauCeti.TensorSignature.FreeBraided.braiding_hom_ne_id)}`FreeBraided.braiding_hom_ne_id`:
+  double crossings
+  $`\beta_{\operatorname{of}(a),\operatorname{of}(b)} \gg \beta_{\operatorname{of}(b),\operatorname{of}(a)}`
+  and self-crossings
+  {forward_lean (ns := TauCeti.TensorSignature.FreeBraided)}`(β_ (of a) (of a)).hom` are distinct
+  from the identity on any tensor signature $`S`.
+* {forward (full := TauCeti.TensorSignature.FreeBraided.coupon_ne_eqToHom)}`FreeBraided.coupon_ne_eqToHom`:
+  every endomorphism coupon is distinct from the identity morphism on its boundary word.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §3.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §3.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §3.3.
 -/
 
@@ -59,17 +78,17 @@ namespace TauCeti.TensorSignature.FreeBraided
 
 variable {S : TensorSignature.{u, v}}
 
-/-- Additive weight of a formal tensor word in `S.FreeBraided` induced by an integer weight `w` on
-the generating objects: the unit has weight `0` and tensor products add weights. For `w = 1`, this
-is the strand count of the boundary word. -/
+/-- Additive weight of a formal tensor word in {lean}`S.FreeBraided` induced by an integer weight
+{lean}`w` on the generating objects: the unit has weight $`0` and tensor products add weights. For
+$`w = 1`, this is the strand count of the boundary word. -/
 def wordWeight (w : S.Obj → ℤ) (X : S.FreeBraided) : ℤ :=
   (projectObj (fun a ↦ Discrete.mk (Multiplicative.ofAdd (w a))) X.as).as.toAdd
 
-/-- The weight of a generating object `of a` is `w a`. -/
+/-- The weight of a generating object {lean}`of a` is {lean}`w a`. -/
 @[simp]
 theorem wordWeight_of (w : S.Obj → ℤ) (a : S.Obj) : wordWeight w (of a) = w a := (rfl)
 
-/-- The weight of the tensor unit is `0`. -/
+/-- The weight of the tensor unit is $`0`. -/
 @[simp]
 theorem wordWeight_tensorUnit (w : S.Obj → ℤ) : wordWeight w (𝟙_ S.FreeBraided) = 0 := (rfl)
 
@@ -78,7 +97,7 @@ theorem wordWeight_tensorUnit (w : S.Obj → ℤ) : wordWeight w (𝟙_ S.FreeBr
 theorem wordWeight_tensor (w : S.Obj → ℤ) (X Y : S.FreeBraided) :
     wordWeight w (X ⊗ Y) = wordWeight w X + wordWeight w Y := (rfl)
 
-/-- Under the zero object weight, every formal tensor word has weight `0`. -/
+/-- Under the zero object weight, every formal tensor word has weight $`0`. -/
 @[simp]
 theorem wordWeight_zero (X : S.FreeBraided) : wordWeight (fun _ ↦ 0) X = 0 := by
   rcases X with ⟨X⟩
@@ -87,9 +106,9 @@ theorem wordWeight_zero (X : S.FreeBraided) : wordWeight (fun _ ↦ 0) X = 0 := 
   | unit => rfl
   | tensor X Y hX hY => exact (wordWeight_tensor _ ⟨X⟩ ⟨Y⟩).trans (by rw [hX, hY]; rfl)
 
-/-- When every coupon preserves `wordWeight w`, every morphism of `S.FreeBraided` preserves
-`wordWeight w`. In particular, on a coupon-free signature there are no morphisms between words of
-different strand counts. -/
+/-- When every coupon preserves {lean}`wordWeight w`, every morphism of {lean}`S.FreeBraided`
+preserves {lean}`wordWeight w`. In particular, on a coupon-free signature there are no morphisms
+between words of different strand counts. -/
 theorem wordWeight_eq_of_hom {w : S.Obj → ℤ}
     (hw : ∀ g : S.Coupon, wordWeight w ⟨S.src g⟩ = wordWeight w ⟨S.tgt g⟩)
     {X Y : S.FreeBraided} (f : X ⟶ Y) :
@@ -105,9 +124,9 @@ section WeightedModel
 private structure WeightedObj where
   val : ℤ
 
-/-- Morphisms between integer weights: either an absorbing `zero` morphism between arbitrary
-weights, or a non-zero morphism `of h exp` between equal weights carrying an additive integer
-exponent `exp`. -/
+/-- Morphisms between integer weights: either an absorbing {name}`WeightedHom.zero` morphism between
+arbitrary weights, or a non-zero morphism {name}`WeightedHom.of` $`h` $`\mathrm{exp}` between equal
+weights carrying an additive integer exponent $`\mathrm{exp}`. -/
 private inductive WeightedHom (X Y : WeightedObj) : Type
   | zero
   | of (h : X.val = Y.val) (exp : ℤ)
@@ -295,10 +314,10 @@ private theorem exponentFunctor_map_whiskerRight (w : S.Obj → ℤ) (fc : S.Cou
       (exponentFunctor w fc hw).map f ▷ (exponentFunctor w fc hw).obj Z :=
   lift_map_whiskerRight _ _ f Z
 
-/-- Weighted crossing-and-coupon exponent sum of a morphism in `S.FreeBraided`. When every coupon
-preserves `wordWeight w`, each positive braiding `(β_ X Y).hom` contributes
-`wordWeight w X * wordWeight w Y`, its inverse contributes the negation, each coupon `g`
-contributes `fc g`, and identities, associators and unitors contribute `0`. -/
+/-- Weighted crossing-and-coupon exponent sum of a morphism in {lean}`S.FreeBraided`. When every
+coupon preserves {lean}`wordWeight w`, each positive braiding {lean}`(β_ X Y).hom` contributes
+{lean}`wordWeight w X * wordWeight w Y`, its inverse contributes the negation, each coupon $`g`
+contributes $`\operatorname{fc}(g)`, and identities, associators and unitors contribute $`0`. -/
 noncomputable def exponentSum (w : S.Obj → ℤ) (fc : S.Coupon → ℤ)
     (hw : ∀ g : S.Coupon, wordWeight w ⟨S.src g⟩ = wordWeight w ⟨S.tgt g⟩)
     {X Y : S.FreeBraided} (f : X ⟶ Y) : ℤ :=
@@ -309,24 +328,24 @@ section ExponentSumLemmas
 variable (w : S.Obj → ℤ) (fc : S.Coupon → ℤ)
   (hw : ∀ g : S.Coupon, wordWeight w ⟨S.src g⟩ = wordWeight w ⟨S.tgt g⟩)
 
-/-- Identity morphisms have exponent sum `0`. -/
+/-- Identity morphisms have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_id (X : S.FreeBraided) : exponentSum w fc hw (𝟙 X) = 0 := by
   simp [exponentSum]
 
-/-- Forward associators have exponent sum `0`. -/
+/-- Forward associators have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_associator_hom (X Y Z : S.FreeBraided) :
     exponentSum w fc hw (α_ X Y Z).hom = 0 := by
   simp [exponentSum, exponentFunctor]
 
-/-- Inverse associators have exponent sum `0`. -/
+/-- Inverse associators have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_associator_inv (X Y Z : S.FreeBraided) :
     exponentSum w fc hw (α_ X Y Z).inv = 0 := by
   simp [exponentSum, exponentFunctor]
 
-/-- Forward left unitors have exponent sum `0`. -/
+/-- Forward left unitors have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_leftUnitor_hom (X : S.FreeBraided) :
     exponentSum w fc hw (λ_ X).hom = 0 := by
@@ -334,7 +353,7 @@ theorem exponentSum_leftUnitor_hom (X : S.FreeBraided) :
   dsimp only [lift_obj_tensor, lift_obj_tensorUnit]
   rw [weightedHom_leftUnitor_hom, WeightedHom.exp_of]
 
-/-- Inverse left unitors have exponent sum `0`. -/
+/-- Inverse left unitors have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_leftUnitor_inv (X : S.FreeBraided) :
     exponentSum w fc hw (λ_ X).inv = 0 := by
@@ -342,7 +361,7 @@ theorem exponentSum_leftUnitor_inv (X : S.FreeBraided) :
   dsimp only [lift_obj_tensor, lift_obj_tensorUnit]
   rw [weightedHom_leftUnitor_inv, WeightedHom.exp_of]
 
-/-- Forward right unitors have exponent sum `0`. -/
+/-- Forward right unitors have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_rightUnitor_hom (X : S.FreeBraided) :
     exponentSum w fc hw (ρ_ X).hom = 0 := by
@@ -350,7 +369,7 @@ theorem exponentSum_rightUnitor_hom (X : S.FreeBraided) :
   dsimp only [lift_obj_tensor, lift_obj_tensorUnit]
   rw [weightedHom_rightUnitor_hom, WeightedHom.exp_of]
 
-/-- Inverse right unitors have exponent sum `0`. -/
+/-- Inverse right unitors have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_rightUnitor_inv (X : S.FreeBraided) :
     exponentSum w fc hw (ρ_ X).inv = 0 := by
@@ -358,7 +377,8 @@ theorem exponentSum_rightUnitor_inv (X : S.FreeBraided) :
   dsimp only [lift_obj_tensor, lift_obj_tensorUnit]
   rw [weightedHom_rightUnitor_inv, WeightedHom.exp_of]
 
-/-- A positive braiding `(β_ X Y).hom` has exponent sum `wordWeight w X * wordWeight w Y`. -/
+/-- A positive braiding {lean}`(β_ X Y).hom` has exponent sum
+{lean}`wordWeight w X * wordWeight w Y`. -/
 @[simp]
 theorem exponentSum_braiding_hom (X Y : S.FreeBraided) :
     exponentSum w fc hw (β_ X Y).hom = wordWeight w X * wordWeight w Y := by
@@ -367,7 +387,8 @@ theorem exponentSum_braiding_hom (X Y : S.FreeBraided) :
   rw [weightedHom_braiding_hom, WeightedHom.exp_of]
   exact congrArg₂ (· * ·) (weightedObj_projectObj w X.as) (weightedObj_projectObj w Y.as)
 
-/-- An inverse braiding `(β_ X Y).inv` has exponent sum `-(wordWeight w X * wordWeight w Y)`. -/
+/-- An inverse braiding {lean}`(β_ X Y).inv` has exponent sum
+{lean}`-(wordWeight w X * wordWeight w Y)`. -/
 @[simp]
 theorem exponentSum_braiding_inv (X Y : S.FreeBraided) :
     exponentSum w fc hw (β_ X Y).inv = -(wordWeight w X * wordWeight w Y) := by
@@ -377,13 +398,13 @@ theorem exponentSum_braiding_inv (X Y : S.FreeBraided) :
   exact congrArg Neg.neg
     (congrArg₂ (· * ·) (weightedObj_projectObj w X.as) (weightedObj_projectObj w Y.as))
 
-/-- A coupon `g` has exponent sum `fc g`. -/
+/-- A coupon {lean}`g` has exponent sum {lean}`fc g`. -/
 @[simp]
 theorem exponentSum_coupon (g : S.Coupon) :
     exponentSum w fc hw (coupon g) = fc g :=
   (congrArg WeightedHom.exp (lift_map_coupon _ _ g)).trans (WeightedHom.exp_of _ _)
 
-/-- `eqToHom` morphisms have exponent sum `0`. -/
+/-- {name}`eqToHom` morphisms have exponent sum $`0`. -/
 @[simp]
 theorem exponentSum_eqToHom {X Y : S.FreeBraided} (h : X = Y) :
     exponentSum w fc hw (eqToHom h) = 0 := by
@@ -484,9 +505,9 @@ theorem exponentSum_tensorHom {W X Y Z : S.FreeBraided} (f : W ⟶ X) (g : Y ⟶
 
 end ExponentSumLemmas
 
-/-- On any tensor signature `S`, the double crossing
-`(β_ (of a) (of b)).hom ≫ (β_ (of b) (of a)).hom` is distinct from the identity:
-`S.FreeBraided` does not satisfy the symmetry equation. -/
+/-- On any tensor signature {lean}`S`, the double crossing
+{lean}`(β_ (of a) (of b)).hom ≫ (β_ (of b) (of a)).hom` is distinct from the identity:
+{lean}`S.FreeBraided` does not satisfy the symmetry equation. -/
 theorem braiding_comp_braiding_ne_id (a b : S.Obj) :
     (β_ (of a) (of b)).hom ≫ (β_ (of b) (of a)).hom ≠ 𝟙 (of a ⊗ of b) := by
   intro h
@@ -497,13 +518,13 @@ theorem braiding_comp_braiding_ne_id (a b : S.Obj) :
     WeightedHom.exp_of] at hexp
   omega
 
-/-- On any tensor signature `S`, a self-crossing `(β_ (of a) (of a)).hom` is distinct from the
-identity. -/
+/-- On any tensor signature {lean}`S`, a self-crossing {lean}`(β_ (of a) (of a)).hom` is distinct
+from the identity. -/
 theorem braiding_hom_ne_id (a : S.Obj) :
     (β_ (of a) (of a)).hom ≠ 𝟙 (of a ⊗ of a) :=
   fun h ↦ braiding_comp_braiding_ne_id a a (by rw [h, Category.comp_id])
 
-/-- Every endomorphism coupon in `S.FreeBraided` is distinct from the identity morphism on its
+/-- Every endomorphism coupon in {lean}`S.FreeBraided` is distinct from the identity morphism on its
 boundary word. -/
 theorem coupon_ne_eqToHom (g : S.Coupon) (h : S.src g = S.tgt g) :
     coupon g ≠ eqToHom (congrArg FreeBraided.mk h) := by

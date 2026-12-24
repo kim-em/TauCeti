@@ -7,34 +7,40 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Actions of monoid objects along faithful monoidal functors
 
-Let `F : C ⥤ D` be a faithful monoidal functor, `M` a monoid object of `C` and `X : C`. A
-monoidal functor carries an action of `M` on `X` to an action of `F.obj M` on `F.obj X`
-(`CategoryTheory.Functor.modObjObj`). Conversely, an action of `F.obj M` on `F.obj X` comes from an
-action of `M` on `X` as soon as its action morphism is the image under `F` of a morphism
-`M ⊗ X ⟶ X`: the action axioms hold on `X` because they hold after applying `F`. Faithfulness
-also makes the action on `X` unique, and it reflects equivariant morphisms. Between cartesian
-monoidal categories, a monoidal functor which reflects isomorphisms also reflects the
-pseudo-torsor condition that `(m, x) ↦ (m • x, x)` is an isomorphism.
+Let $`F \colon C \to D` be a faithful monoidal functor, $`M` a monoid object of $`C` and $`X : C`. A
+monoidal functor carries an action of $`M` on $`X` to an action of $`F(M)` on $`F(X)`
+({name}`CategoryTheory.Functor.modObjObj`). Conversely, an action of $`F(M)` on $`F(X)` comes
+from an action of $`M` on $`X` as soon as its action morphism is the image under $`F` of a morphism
+$`M \otimes X \longrightarrow X`: the action axioms hold on $`X` because they hold after applying
+$`F`. Faithfulness also makes the action on $`X` unique, and it reflects equivariant morphisms.
+Between cartesian monoidal categories, a monoidal functor which reflects isomorphisms also reflects
+the pseudo-torsor condition that $`(m, x) \mapsto (m \cdot x, x)` is an isomorphism.
 
 This is the formal part of descent of group actions: for a base change functor along a morphism of
 effective descent, the morphism-descent theorem supplies the required action morphism. The
-construction parallels `CategoryTheory.Functor.monObjOfFaithful` for monoid objects.
+construction parallels
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Grp.Faithful")}`CategoryTheory.Functor.monObjOfFaithful`
+for monoid objects.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.modObjOfFaithful`: the action of `M` on `X` whose action morphism is a
-  given lift of that of `F.obj M` on `F.obj X`.
-* `CategoryTheory.Functor.modObjObj_modObjOfFaithful`: its image under `F` is the given action.
-* `CategoryTheory.Functor.modObjObj_injective`: a faithful monoidal functor is injective on
+* {forward}`CategoryTheory.Functor.modObjOfFaithful`: the action of $`M` on $`X` whose action
+  morphism is a given lift of that of $`F(M)` on $`F(X)`.
+* {forward}`CategoryTheory.Functor.modObjObj_modObjOfFaithful`: its image under $`F` is the given
+  action.
+* {forward}`CategoryTheory.Functor.modObjObj_injective`: a faithful monoidal functor is injective on
   actions.
-* `CategoryTheory.Functor.isModHom_map_iff`: a faithful monoidal functor reflects equivariant
-  morphisms.
-* `CategoryTheory.Functor.isIso_lift_smul_snd_modObjObj_iff`: a monoidal functor which reflects
-  isomorphisms reflects the pseudo-torsor condition.
+* {forward}`CategoryTheory.Functor.isModHom_map_iff`: a faithful monoidal functor reflects
+  equivariant morphisms.
+* {forward}`CategoryTheory.Functor.isIso_lift_smul_snd_modObjObj_iff`: a monoidal functor which
+  reflects isomorphisms reflects the pseudo-torsor condition.
 -/
 
 public section
@@ -49,8 +55,8 @@ section Faithful
 variable {C D : Type*} [Category C] [Category D] [MonoidalCategory C] [MonoidalCategory D]
   (F : C ⥤ D) [F.Monoidal] [F.Faithful] (M : C) [MonObj M]
 
-/-- Pull back an action of `F.obj M` on `F.obj X` along a faithful monoidal functor `F`, given a
-lift `smul : M ⊗ X ⟶ X` of its action morphism. -/
+/-- Pull back an action of {lean}`F.obj M` on {lean}`F.obj X` along a faithful monoidal functor
+{lean}`F`, given a lift {lean}`smul : M ⊗ X ⟶ X` of its action morphism. -/
 @[simps]
 abbrev modObjOfFaithful (X : C) [ModObj (F.obj M) (F.obj X)] (smul : M ⊗ X ⟶ X)
     (h_smul : F.map smul = δ F M X ≫ γ[F.obj M,F.obj X]) : ModObj M X where
@@ -70,8 +76,8 @@ abbrev modObjOfFaithful (X : C) [ModObj (F.obj M) (F.obj X)] (smul : M ⊗ X ⟶
     rw [h_mul, comp_whiskerRight_assoc, ModObj.mul_smul_self, Monoidal.map_associator_assoc]
     simp
 
-/-- The image under `F` of the action `F.modObjOfFaithful M X smul _` is the action of `F.obj M`
-on `F.obj X` it was built from. -/
+/-- The image under {lean}`F` of the action {lean}`F.modObjOfFaithful M X smul _` is the action of
+{lean}`F.obj M` on {lean}`F.obj X` it was built from. -/
 theorem modObjObj_modObjOfFaithful (X : C) [ModObj (F.obj M) (F.obj X)] (smul : M ⊗ X ⟶ X)
     (h_smul : F.map smul = δ F M X ≫ γ[F.obj M,F.obj X]) :
     letI := F.modObjOfFaithful M X smul h_smul
@@ -108,8 +114,9 @@ open CartesianMonoidalCategory
 variable {C D : Type*} [Category C] [Category D] [CartesianMonoidalCategory C]
   [CartesianMonoidalCategory D] (F : C ⥤ D) [F.Monoidal] (M X : C) [MonObj M] [ModObj M X]
 
-/-- The image under a monoidal functor `F` of the morphism `M ⊗ X ⟶ X ⊗ X`, `(m, x) ↦ (m • x, x)`,
-of an action is the corresponding morphism of the transported action, up to the tensorators. -/
+/-- The image under a monoidal functor {lean}`F` of the morphism
+$`M \otimes X \longrightarrow X \otimes X`, $`(m, x) \mapsto (m \cdot x, x)`, of an action is the
+corresponding morphism of the transported action, up to the tensorators. -/
 theorem map_lift_smul_snd :
     letI := F.modObjObj M X
     F.map (lift γ[M,X] (snd M X)) =
@@ -117,9 +124,10 @@ theorem map_lift_smul_snd :
   rw [← Monoidal.lift_μ, comp_lift_assoc]
   simp
 
-/-- **Pseudo-torsors along a conservative monoidal functor.** For a monoidal functor `F` which
-reflects isomorphisms, the morphism `(m, x) ↦ (m • x, x)` of an action of `M` on `X` is an
-isomorphism if and only if that of the transported action of `F.obj M` on `F.obj X` is. -/
+/-- *Pseudo-torsors along a conservative monoidal functor.* For a monoidal functor {lean}`F` which
+reflects isomorphisms, the morphism $`(m, x) \mapsto (m \cdot x, x)` of an action of {lean}`M` on
+{lean}`X` is an isomorphism if and only if that of the transported action of {lean}`F.obj M` on
+{lean}`F.obj X` is. -/
 theorem isIso_lift_smul_snd_modObjObj_iff [F.ReflectsIsomorphisms] :
     letI := F.modObjObj M X
     IsIso (lift γ[F.obj M,F.obj X] (snd (F.obj M) (F.obj X))) ↔ IsIso (lift γ[M,X] (snd M X)) := by

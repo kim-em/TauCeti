@@ -7,35 +7,49 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of full subcategories
 
-This file supplements Mathlib's `Mathlib.CategoryTheory.ObjectProperty.Equivalence` with API for
-`CategoryTheory.Equivalence.congrFullSubcategory`, the equivalence between full subcategories of
-corresponding properties induced by an equivalence of ambient categories. The restricted functors
-act on underlying objects and morphisms as the ambient ones, by Mathlib's `@[simps]` projections
-`CategoryTheory.Equivalence.congrFullSubcategory_functor` and
-`CategoryTheory.Equivalence.congrFullSubcategory_inverse` together with
-`CategoryTheory.ObjectProperty.lift`.
+This file supplements Mathlib's {module}`Mathlib.CategoryTheory.ObjectProperty.Equivalence` with API
+for {name}`CategoryTheory.Equivalence.congrFullSubcategory`, the equivalence between full
+subcategories of corresponding properties induced by an equivalence of ambient categories. The
+restricted functors act on underlying objects and morphisms as the ambient ones, by Mathlib's
+{attr}`@[simps]` projections {name}`CategoryTheory.Equivalence.congrFullSubcategory_functor` and
+{name}`CategoryTheory.Equivalence.congrFullSubcategory_inverse` together with
+{name}`CategoryTheory.ObjectProperty.lift`.
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.inverseImage_eq_of_iso`: an isomorphism-invariant property has
-  the same inverse image along isomorphic functors.
-* `CategoryTheory.ObjectProperty.inverseImage_functor_inverseImage_inverse`: pulling an
+* {forward}`CategoryTheory.ObjectProperty.inverseImage_eq_of_iso`: an isomorphism-invariant property
+  has the same inverse image along isomorphic functors.
+* {forward}`CategoryTheory.ObjectProperty.inverseImage_functor_inverseImage_inverse`: pulling an
   isomorphism-invariant property backward along both functors of an equivalence recovers it, as
-  `congrFullSubcategory` asks of the transported property `P.inverseImage e.inverse`.
-* `CategoryTheory.ObjectProperty.antiEquivalence`: given contravariant functors `F : Cᵒᵖ ⥤ D` and
-  `G : Dᵒᵖ ⥤ C` sending `P` and `Q` into each other, together with natural evaluation
-  isomorphisms satisfying the triangle identity, constructs the anti-equivalence
-  `P.FullSubcategoryᵒᵖ ≌ Q.FullSubcategory`, accompanied by projection lemmas
-  `antiEquivalence_functor_*`, `antiEquivalence_inverse_*`, `antiEquivalence_unitIso_*`, and
-  `antiEquivalence_counitIso_*`.
-* `CategoryTheory.Equivalence.congrFullSubcategory_functor_additive` and
-  `CategoryTheory.Equivalence.congrFullSubcategory_inverse_additive`: if the ambient functor,
-  respectively the ambient inverse, of an equivalence is additive, then so is its restriction to
-  corresponding full subcategories.
+  {name}`CategoryTheory.Equivalence.congrFullSubcategory` asks of the transported property
+  {name}`CategoryTheory.ObjectProperty.inverseImage` of $`P` along the inverse of $`e`.
+* {forward}`CategoryTheory.ObjectProperty.antiEquivalence`: given contravariant functors
+  $`F : C^{\mathrm{op}} \to D` and $`G : D^{\mathrm{op}} \to C` sending $`P` and $`Q` into each
+  other, together with natural evaluation isomorphisms satisfying the triangle identity, constructs
+  the anti-equivalence
+  $`\operatorname{FullSubcategory}(P)^{\mathrm{op}} \simeq \operatorname{FullSubcategory}(Q)`,
+  accompanied by projection lemmas for its functor
+  ({forward}`CategoryTheory.ObjectProperty.antiEquivalence_functor_obj_obj` and
+  {forward}`CategoryTheory.ObjectProperty.antiEquivalence_functor_map_hom`), its inverse
+  ({forward}`CategoryTheory.ObjectProperty.antiEquivalence_inverse_obj_unop_obj` and
+  {forward}`CategoryTheory.ObjectProperty.antiEquivalence_inverse_map_unop_hom`), its unit
+  isomorphism
+  ({forward}`CategoryTheory.ObjectProperty.antiEquivalence_unitIso_hom_app_unop_hom` and
+  {forward}`CategoryTheory.ObjectProperty.antiEquivalence_unitIso_inv_app_unop_hom`) and its counit
+  isomorphism
+  ({forward}`CategoryTheory.ObjectProperty.antiEquivalence_counitIso_hom_app_hom` and
+  {forward}`CategoryTheory.ObjectProperty.antiEquivalence_counitIso_inv_app_hom`).
+* {forward}`CategoryTheory.Equivalence.congrFullSubcategory_functor_additive` and
+  {forward}`CategoryTheory.Equivalence.congrFullSubcategory_inverse_additive`: if the ambient
+  functor, respectively the ambient inverse, of an equivalence is additive, then so is its
+  restriction to corresponding full subcategories.
 -/
 
 public section
@@ -55,7 +69,7 @@ theorem inverseImage_eq_of_iso {C D : Type*} [Category* C] [Category* D]
 
 /-- Pulling an isomorphism-invariant object property backward along both functors of an
 equivalence recovers the original property. This is
-`CategoryTheory.ObjectProperty.inverseImage_eq_of_iso` for the unit of the equivalence. -/
+{name}`CategoryTheory.ObjectProperty.inverseImage_eq_of_iso` for the unit of the equivalence. -/
 @[simp]
 theorem inverseImage_functor_inverseImage_inverse {C D : Type*} [Category* C] [Category* D]
     (P : ObjectProperty C) [P.IsClosedUnderIsomorphisms] (e : C ≌ D) :
@@ -77,11 +91,12 @@ theorem inverseImage_le_inverseImage_iff {C D : Type*} [Category* C] [Category* 
   refine ⟨fun h ↦ ?_, fun h ↦ inverseImage_monotone h F⟩
   simpa [map_inverseImage, F.essSurj_iff_essImage_eq_top.mp inferInstance] using map_monotone h F
 
-/-- Given contravariant functors `F : Cᵒᵖ ⥤ D` and `G : Dᵒᵖ ⥤ C` sending full subcategories `P`
-and `Q` into each other, together with natural evaluation isomorphisms
-`X ≅ G.obj (op (F.obj (op X)))` on `P` and `Y ≅ F.obj (op (G.obj (op Y)))` on `Q` satisfying the
-triangle identity, `F` and `G` restrict to an anti-equivalence
-`P.FullSubcategoryᵒᵖ ≌ Q.FullSubcategory`. -/
+/-- Given contravariant functors {lean}`F : Cᵒᵖ ⥤ D` and {lean}`G : Dᵒᵖ ⥤ C` sending full
+subcategories {lean}`P` and {lean}`Q` into each other, together with natural evaluation isomorphisms
+{lean}`∀ X : C, X ≅ G.obj (op (F.obj (op X)))` on {lean}`P` and
+{lean}`∀ Y : D, Y ≅ F.obj (op (G.obj (op Y)))` on {lean}`Q` satisfying the triangle identity,
+{lean}`F` and {lean}`G` restrict to an anti-equivalence
+{lean}`P.FullSubcategoryᵒᵖ ≌ Q.FullSubcategory`. -/
 -- Exposed so that `.functor.obj` and `.inverse.obj` reduce definitionally in downstream
 -- dependent-type statements (such as `unitIso`/`counitIso` comparisons without `eqToHom` in
 -- `ModuleCat.matlisDualityOn` and `IsInjectiveEnvelope.fgModuleCatMatlisDuality`).
@@ -135,49 +150,60 @@ variable {C D : Type*} [Category* C] [Category* D]
   {hTri : ∀ X (hX : P X),
     (ε (F.obj (op X)) (hPQ X hX)).hom = F.map (η X hX).inv.op}
 
-/-- The underlying object of `(antiEquivalence ...).functor.obj M` is `F.obj (op M.unop.obj)`. -/
+/-- The underlying object of {lean}`(antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).functor.obj M`
+is {lean}`F.obj (op M.unop.obj)`.
+-/
 theorem antiEquivalence_functor_obj_obj (M : P.FullSubcategoryᵒᵖ) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).functor.obj M).obj =
       F.obj (op M.unop.obj) :=
   rfl
 
-/-- The underlying morphism of `(antiEquivalence ...).functor.map g` is `F.map g.unop.hom.op`. -/
+/-- The underlying morphism of
+{lean}`(antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).functor.map g` is
+{lean}`F.map g.unop.hom.op`.
+-/
 theorem antiEquivalence_functor_map_hom {M M' : P.FullSubcategoryᵒᵖ} (g : M ⟶ M') :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).functor.map g).hom =
       F.map g.unop.hom.op :=
   rfl
 
-/-- The underlying object of `(antiEquivalence ...).inverse.obj N` is `G.obj (op N.obj)`. -/
+/-- The underlying object of {lean}`(antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).inverse.obj N`
+is {lean}`G.obj (op N.obj)`. -/
 theorem antiEquivalence_inverse_obj_unop_obj (N : Q.FullSubcategory) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).inverse.obj N).unop.obj =
       G.obj (op N.obj) :=
   rfl
 
-/-- The underlying morphism of `(antiEquivalence ...).inverse.map g` is `G.map g.hom.op`. -/
+/-- The underlying morphism of
+{lean}`(antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).inverse.map g` is {lean}`G.map g.hom.op`. -/
 theorem antiEquivalence_inverse_map_unop_hom {N N' : Q.FullSubcategory} (g : N ⟶ N') :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).inverse.map g).unop.hom =
       G.map g.hom.op :=
   rfl
 
-/-- The inverse unit component of `antiEquivalence` has underlying morphism `(η _ _).hom`. -/
+/-- The inverse unit component of {name}`antiEquivalence` has underlying morphism
+{lean}`(η _ _).hom`. -/
 theorem antiEquivalence_unitIso_inv_app_unop_hom (M : P.FullSubcategoryᵒᵖ) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).unitIso.inv.app M).unop.hom =
       (η M.unop.obj M.unop.property).hom :=
   rfl
 
-/-- The forward unit component of `antiEquivalence` has underlying morphism `(η _ _).inv`. -/
+/-- The forward unit component of {name}`antiEquivalence` has underlying morphism
+{lean}`(η _ _).inv`. -/
 theorem antiEquivalence_unitIso_hom_app_unop_hom (M : P.FullSubcategoryᵒᵖ) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).unitIso.hom.app M).unop.hom =
       (η M.unop.obj M.unop.property).inv :=
   rfl
 
-/-- The inverse counit component of `antiEquivalence` has underlying morphism `(ε _ _).hom`. -/
+/-- The inverse counit component of {name}`antiEquivalence` has underlying morphism
+{lean}`(ε _ _).hom`. -/
 theorem antiEquivalence_counitIso_inv_app_hom (N : Q.FullSubcategory) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).counitIso.inv.app N).hom =
       (ε N.obj N.property).hom :=
   rfl
 
-/-- The forward counit component of `antiEquivalence` has underlying morphism `(ε _ _).inv`. -/
+/-- The forward counit component of {name}`antiEquivalence` has underlying morphism
+{lean}`(ε _ _).inv`. -/
 theorem antiEquivalence_counitIso_hom_app_hom (N : Q.FullSubcategory) :
     ((antiEquivalence P Q F G hPQ hQP η hη ε hε hTri).counitIso.hom.app N).hom =
       (ε N.obj N.property).inv :=
@@ -199,9 +225,9 @@ instance congrFullSubcategory_functor_additive {C D : Type*} [Category* C] [Prea
   infer_instance
 
 /-- If the inverse of an equivalence is additive, then so is its restriction to corresponding full
-subcategories. Mathlib's `CategoryTheory.Equivalence.inverse_additive` derives this only from
+subcategories. Mathlib's {name}`CategoryTheory.Equivalence.inverse_additive` derives this only from
 additivity of the forward functor, so it does not apply under the hypothesis
-`[e.inverse.Additive]` alone. -/
+{lean}`[e.inverse.Additive]` alone. -/
 instance congrFullSubcategory_inverse_additive {C D : Type*} [Category* C] [Preadditive C]
     [Category* D] [Preadditive D] {P : ObjectProperty C} {Q : ObjectProperty D}
     [Q.IsClosedUnderIsomorphisms] (e : C ≌ D) [e.inverse.Additive]

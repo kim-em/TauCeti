@@ -8,52 +8,60 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of the model category of F-symbols
 
-For pre-F-symbols `P` over a commutative semiring `R`, this file equips the model category
-`TauCeti.FSymbols.Model P` with a tensor product, a unit object, an associator and unitors, as a
-`MonoidalCategoryStruct`, and proves every axiom of a monoidal category except the pentagon.
+For pre-F-symbols $`P` over a commutative semiring $`R`, this file equips the model category
+{name}`TauCeti.FSymbols.Model` of $`P` with a tensor product, a unit object, an associator and
+unitors, as a {name}`CategoryTheory.MonoidalCategoryStruct`, and proves every axiom of a monoidal
+category except the pentagon.
 
-* The tensor product of `X` and `Y` has, in grade `c`, the basis `Σ a b, X_a × Y_b × Fin N_{ab}^c`:
-  a basis vector of each factor together with a fusion channel `a ⊗ b → c`. The tensor product of
-  morphisms is block diagonal in the grades `a, b` of the two factors, with Kronecker products as
-  blocks (`TauCeti.FSymbols.Model.tensorHom_apply`).
+* The tensor product of $`X` and $`Y` has, in grade $`c`, the basis
+  $`\Sigma_{a, b}\, X_a \times Y_b \times \operatorname{Fin}(N_{ab}^c)`: a basis vector of each
+  factor together with a fusion channel $`a \otimes b \to c`. The tensor product of morphisms is
+  block diagonal in the grades $`a, b` of the two factors, with Kronecker products as blocks
+  ({forward}`TauCeti.FSymbols.Model.tensorHom_apply`).
 * The unit object is the simple object of the unit index, and the unitors are the bijections of
-  bases removing it (`TauCeti.FSymbols.Model.leftUnitorEquiv`,
-  `TauCeti.FSymbols.Model.rightUnitorEquiv`).
-* The associator is read off from the F-matrices. In grade `d`, regroup the bases of
-  `(X ⊗ Y) ⊗ Z` and `X ⊗ (Y ⊗ Z)` by the grades `a, b, c` of the three factors
-  (`TauCeti.FSymbols.Model.leftEquiv`, `TauCeti.FSymbols.Model.rightEquiv`). Then
-  `(α_ X Y Z).inv` is block diagonal, and its entry in the row of `(x, (y, z, k), l)` and the
-  column of `((x, y, i), z, j)` is `F^{abc}_d[(e,i,j),(f,k,l)]`; `(α_ X Y Z).hom` is built from
-  `(F^{abc}_d)⁻¹` in the same way (`TauCeti.FSymbols.Model.associator_hom_apply`,
-  `TauCeti.FSymbols.Model.associator_inv_apply`).
+  bases removing it ({forward}`TauCeti.FSymbols.Model.leftUnitorEquiv`,
+  {forward}`TauCeti.FSymbols.Model.rightUnitorEquiv`).
+* The associator is read off from the F-matrices. In grade $`d`, regroup the bases of
+  $`(X \otimes Y) \otimes Z` and $`X \otimes (Y \otimes Z)` by the grades $`a, b, c` of the three
+  factors ({forward}`TauCeti.FSymbols.Model.leftEquiv`,
+  {forward}`TauCeti.FSymbols.Model.rightEquiv`). Then $`\alpha_{X,Y,Z}^{-1}` is block diagonal, and
+  its entry in the row of $`(x, (y, z, k), l)` and the column of $`((x, y, i), z, j)` is
+  $`F^{abc}_d[(e,i,j),(f,k,l)]`; $`\alpha_{X,Y,Z}` is built from $`(F^{abc}_d)^{-1}` in the same way
+  ({forward}`TauCeti.FSymbols.Model.associator_hom_apply`,
+  {forward}`TauCeti.FSymbols.Model.associator_inv_apply`).
 
 ## Main results
 
-* `TauCeti.FSymbols.Model.id_tensorHom_id` and `TauCeti.FSymbols.Model.tensorHom_comp_tensorHom`:
-  the tensor product is functorial.
-* `TauCeti.FSymbols.Model.associator_naturality`, `TauCeti.FSymbols.Model.leftUnitor_naturality`
-  and `TauCeti.FSymbols.Model.rightUnitor_naturality`: the associator and unitors are natural.
-* `TauCeti.FSymbols.Model.triangle`: the triangle axiom, from the triangle equation of the
+* {forward}`TauCeti.FSymbols.Model.id_tensorHom_id` and
+  {forward}`TauCeti.FSymbols.Model.tensorHom_comp_tensorHom`: the tensor product is functorial.
+* {forward}`TauCeti.FSymbols.Model.associator_naturality`,
+  {forward}`TauCeti.FSymbols.Model.leftUnitor_naturality` and
+  {forward}`TauCeti.FSymbols.Model.rightUnitor_naturality`: the associator and unitors are natural.
+* {forward}`TauCeti.FSymbols.Model.triangle`: the triangle axiom, from the triangle equation of the
   F-matrices.
 
-These are the hypotheses of `CategoryTheory.MonoidalCategory.ofTensorHom` other than the pentagon.
-None of them uses the pentagon equation, only the inverse laws and the triangle equation of the
-F-matrices, so `P` is any `TauCeti.PreFSymbols R N`.
+These are the hypotheses of {name}`CategoryTheory.MonoidalCategory.ofTensorHom` other than the
+pentagon. None of them uses the pentagon equation, only the inverse laws and the triangle equation
+of the F-matrices, so $`P` is any {name}`TauCeti.PreFSymbols` over $`R` and $`N`.
 
 ## Implementation notes
 
-`TauCeti.FSymbols.Model.tensorObj` is reducible, so that the basis of `X ⊗ Y` unfolds to its
-`Σ`-type and morphisms between tensor products are matrices over it. The matrix of the tensor
-product of morphisms is built from `Matrix.blockDiagonal'` and the Kronecker product, so that its
-functoriality is `Matrix.blockDiagonal'_mul` and `Matrix.mul_kronecker_mul`.
+{forward}`TauCeti.FSymbols.Model.tensorObj` is reducible, so that the basis of $`X \otimes Y`
+unfolds to its $`\Sigma`-type and morphisms between tensor products are matrices over it. The matrix
+of the tensor product of morphisms is built from {name}`Matrix.blockDiagonal'` and the Kronecker
+product, so that its functoriality is {name}`Matrix.blockDiagonal'_mul` and
+{name}`Matrix.mul_kronecker_mul`.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, §E.7.2, eqs. (259)–(261): the tensor product and associator of the category of
   graded vector spaces with chosen bases defined by F-symbols.
 -/
@@ -78,23 +86,25 @@ universe u v
 variable {ι : Type u} [Fintype ι] [DecidableEq ι] {R : Type v} [CommSemiring R]
   {N : FusionRules ι} {P : PreFSymbols R N}
 
-/-- The tensor product of objects of the model: in grade `c`, a basis vector is a basis vector of
-`X` in some grade `a`, one of `Y` in some grade `b`, and a fusion channel `i : Fin N_{ab}^c`. -/
+/-- The tensor product of objects of the model: in grade $`c`, a basis vector is a basis vector of
+{lean}`X` in some grade $`a`, one of {lean}`Y` in some grade $`b`, and a fusion channel
+$`i : \operatorname{Fin}(N_{ab}^c)`. -/
 abbrev tensorObj (X Y : Model P) : Model P :=
   ⟨fun c ↦ Σ a b, X.basis a × Y.basis b × Fin (N.N a b c)⟩
 
-/-- The tensor product of morphisms of the model: in grade `c`, it is block diagonal in the grades
-`a, b` of the two factors, with block the Kronecker product of `f a`, `g b` and the identity of the
-fusion channels `Fin N_{ab}^c`. -/
+/-- The tensor product of morphisms of the model: in grade $`c`, it is block diagonal in the grades
+$`a, b` of the two factors, with block the Kronecker product of {lean}`f a`, $`g_b` and the identity
+of the fusion channels $`\operatorname{Fin}(N_{ab}^c)`. -/
 def tensorHom {X₁ Y₁ X₂ Y₂ : Model P} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     tensorObj X₁ X₂ ⟶ tensorObj Y₁ Y₂ := fun c ↦
   blockDiagonal' fun a ↦ blockDiagonal' fun b ↦
     f a ⊗ₖ (g b ⊗ₖ (1 : Matrix (Fin (N.N a b c)) (Fin (N.N a b c)) R))
 
-/-- The basis of `(X ⊗ Y) ⊗ Z` in grade `d`, regrouped by the grades `a, b, c` of the three
-factors: a basis vector of each factor and a row index `(e, i, j)` of `F^{abc}_d`. The domain is
-the `Σ`-type that `(tensorObj (tensorObj X Y) Z).basis d` unfolds to, spelled out so that `simp`
-lemmas about this bijection apply to basis vectors of `(X ⊗ Y) ⊗ Z`. -/
+/-- The basis of $`(X \otimes Y) \otimes Z` in grade {lean}`d`, regrouped by the grades $`a, b, c`
+of the three factors: a basis vector of each factor and a row index $`(e, i, j)` of $`F^{abc}_d`.
+The domain is the $`\Sigma`-type that {lean}`(tensorObj (tensorObj X Y) Z).basis d` unfolds to,
+spelled out so that {tactic}`simp` lemmas about this bijection apply to basis vectors of
+$`(X \otimes Y) \otimes Z`. -/
 def leftEquiv (X Y Z : Model P) (d : ι) :
     (Σ e c, (Σ a b, X.basis a × Y.basis b × Fin (N.N a b e)) × Z.basis c × Fin (N.N e c d)) ≃
       Σ t : ι × ι × ι, (X.basis t.1 × Y.basis t.2.1 × Z.basis t.2.2) × N.Left t.1 t.2.1 t.2.2 d
@@ -104,9 +114,9 @@ def leftEquiv (X Y Z : Model P) (d : ι) :
   left_inv := fun ⟨_, _, ⟨_, _, _, _, _⟩, _, _⟩ ↦ rfl
   right_inv := fun ⟨(_, _, _), (_, _, _), ⟨_, _, _⟩⟩ ↦ rfl
 
-/-- The basis of `X ⊗ (Y ⊗ Z)` in grade `d`, regrouped by the grades `a, b, c` of the three
-factors: a basis vector of each factor and a column index `(f, k, l)` of `F^{abc}_d`. As for
-`TauCeti.FSymbols.Model.leftEquiv`, the domain is spelled out as a `Σ`-type. -/
+/-- The basis of $`X \otimes (Y \otimes Z)` in grade {lean}`d`, regrouped by the grades $`a, b, c`
+of the three factors: a basis vector of each factor and a column index $`(f, k, l)` of $`F^{abc}_d`.
+As for {name}`TauCeti.FSymbols.Model.leftEquiv`, the domain is spelled out as a $`\Sigma`-type. -/
 def rightEquiv (X Y Z : Model P) (d : ι) :
     (Σ a f, X.basis a × (Σ b c, Y.basis b × Z.basis c × Fin (N.N b c f)) × Fin (N.N a f d)) ≃
       Σ t : ι × ι × ι, (X.basis t.1 × Y.basis t.2.1 × Z.basis t.2.2) × N.Right t.1 t.2.1 t.2.2 d
@@ -116,10 +126,11 @@ def rightEquiv (X Y Z : Model P) (d : ι) :
   left_inv := fun ⟨_, _, _, ⟨_, _, _, _, _⟩, _⟩ ↦ rfl
   right_inv := fun ⟨(_, _, _), (_, _, _), ⟨_, _, _⟩⟩ ↦ rfl
 
-/-- The associator of the model. In grade `d`, after regrouping the bases by
-`TauCeti.FSymbols.Model.leftEquiv` and `TauCeti.FSymbols.Model.rightEquiv`, it is block diagonal
-in the grades `a, b, c` of the three factors, with block the transpose of the inverse F-matrix
-`(F^{abc}_d)⁻¹` on each triple of basis vectors. Its inverse uses `F^{abc}_d` in the same way. -/
+/-- The associator of the model. In grade $`d`, after regrouping the bases by
+{name}`TauCeti.FSymbols.Model.leftEquiv` and {name}`TauCeti.FSymbols.Model.rightEquiv`, it is block
+diagonal in the grades $`a, b, c` of the three factors, with block the transpose of the inverse
+F-matrix $`(F^{abc}_d)^{-1}` on each triple of basis vectors. Its inverse uses $`F^{abc}_d` in the
+same way. -/
 def associator (X Y Z : Model P) : tensorObj (tensorObj X Y) Z ≅ tensorObj X (tensorObj Y Z) where
   hom d := (blockDiagonal' fun t : ι × ι × ι ↦
       (1 : Matrix (X.basis t.1 × Y.basis t.2.1 × Z.basis t.2.2) _ R) ⊗ₖ
@@ -134,24 +145,27 @@ def associator (X Y Z : Model P) : tensorObj (tensorObj X Y) Z ≅ tensorObj X (
     ext1 d
     simp [← blockDiagonal'_mul, ← mul_kronecker_mul, ← transpose_mul, P.Finv_mul_F, ← Pi.one_def]
 
-/-- A basis vector of `𝟙 ⊗ X` in grade `c` has its `X`-component in grade `c`. -/
+/-- A basis vector of $`𝟙 \otimes X` in grade {lean}`c` has its {lean}`X`-component in grade
+{lean}`c`. -/
 private theorem eq_of_tensorObj_simple_unit_left {X : Model P} {c : ι}
     (p : (tensorObj (simple P N.unit) X).basis c) : p.2.1 = c := by
   obtain ⟨a, b, s, x, i⟩ := p
   obtain rfl := eq_of_simple_basis s
   exact N.eq_of_unit_left i
 
-/-- A basis vector of `X ⊗ 𝟙` in grade `c` has its `X`-component in grade `c`. -/
+/-- A basis vector of $`X \otimes 𝟙` in grade {lean}`c` has its {lean}`X`-component in grade
+{lean}`c`. -/
 private theorem eq_of_tensorObj_simple_unit_right {X : Model P} {c : ι}
     (p : (tensorObj X (simple P N.unit)).basis c) : p.1 = c := by
   obtain ⟨a, b, x, s, i⟩ := p
   obtain rfl := eq_of_simple_basis s
   exact N.eq_of_unit_right i
 
-/-- The basis of `𝟙 ⊗ X` in grade `c` is that of `X`: its basis vectors are the triples of the basis
-vector of the unit object, a basis vector of `X` in grade `c` and the only fusion channel
-`u ⊗ c → c`. The domain is the `Σ`-type that `(tensorObj (simple P N.unit) X).basis c` unfolds to,
-spelled out so that `simp` lemmas about this bijection apply to basis vectors of `𝟙_ (Model P) ⊗ X`.
+/-- The basis of $`𝟙 \otimes X` in grade {lean}`c` is that of {lean}`X`: its basis vectors are the
+triples of the basis vector of the unit object, a basis vector of {lean}`X` in grade {lean}`c` and
+the only fusion channel $`u \otimes c \to c`. The domain is the $`\Sigma`-type that
+{lean}`(tensorObj (simple P N.unit) X).basis c` unfolds to, spelled out so that {tactic}`simp`
+lemmas about this bijection apply to basis vectors of {lean}`𝟙_ (Model P) ⊗ X`.
 -/
 def leftUnitorEquiv (X : Model P) (c : ι) :
     (Σ a b, (simple P N.unit).basis a × X.basis b × Fin (N.N a b c)) ≃ X.basis c where
@@ -165,10 +179,10 @@ def leftUnitorEquiv (X : Model P) (c : ι) :
     rfl
   right_inv _ := rfl
 
-/-- The basis of `X ⊗ 𝟙` in grade `c` is that of `X`: its basis vectors are the triples of a basis
-vector of `X` in grade `c`, the basis vector of the unit object and the only fusion channel
-`c ⊗ u → c`. As for `TauCeti.FSymbols.Model.leftUnitorEquiv`, the domain is spelled out as a
-`Σ`-type. -/
+/-- The basis of $`X \otimes 𝟙` in grade {lean}`c` is that of {lean}`X`: its basis vectors are the
+triples of a basis vector of {lean}`X` in grade {lean}`c`, the basis vector of the unit object and
+the only fusion channel $`c \otimes u \to c`. As for {name}`TauCeti.FSymbols.Model.leftUnitorEquiv`,
+the domain is spelled out as a $`\Sigma`-type. -/
 def rightUnitorEquiv (X : Model P) (c : ι) :
     (Σ a b, X.basis a × (simple P N.unit).basis b × Fin (N.N a b c)) ≃ X.basis c where
   toFun p := cast (congrArg X.basis (eq_of_tensorObj_simple_unit_right p)) p.2.2.1
@@ -183,8 +197,9 @@ def rightUnitorEquiv (X : Model P) (c : ι) :
 
 /-- The tensor product, unit object, associator and unitors of the model. The unit object is the
 simple object of the unit index, the unitors are the bijections of bases
-`TauCeti.FSymbols.Model.leftUnitorEquiv` and `TauCeti.FSymbols.Model.rightUnitorEquiv`, and the
-associator is read off from the F-matrices (`TauCeti.FSymbols.Model.associator_hom_apply`). -/
+{name}`TauCeti.FSymbols.Model.leftUnitorEquiv` and {name}`TauCeti.FSymbols.Model.rightUnitorEquiv`,
+and the associator is read off from the F-matrices
+({forward}`TauCeti.FSymbols.Model.associator_hom_apply`). -/
 instance : MonoidalCategoryStruct (Model P) where
   tensorObj := tensorObj
   whiskerLeft X _ _ g := tensorHom (𝟙 X) g
@@ -197,9 +212,11 @@ instance : MonoidalCategoryStruct (Model P) where
 
 variable {X₁ Y₁ Z₁ X₂ Y₂ Z₂ X₃ Y₃ : Model P}
 
-/-! The bijections of bases evaluated on basis vectors, stated at the types `((X ⊗ Y) ⊗ Z).basis d`,
-`(X ⊗ (Y ⊗ Z)).basis d`, `(𝟙_ (Model P) ⊗ X).basis c` and `(X ⊗ 𝟙_ (Model P)).basis c`, so that
-`simp` uses them on basis vectors of tensor products. -/
+/-! The bijections of bases evaluated on basis vectors, stated at the types the basis of
+$`(X \otimes Y) \otimes Z` in grade $`d`, the basis of $`X \otimes (Y \otimes Z)` in grade $`d`, the
+basis of $`\mathbb{1}_{\operatorname{Model}(P)} \otimes X` in grade $`c` and the basis of
+$`X \otimes \mathbb{1}_{\operatorname{Model}(P)}` in grade $`c`, so that {tactic}`simp` uses them on
+basis vectors of tensor products. -/
 
 @[simp]
 theorem leftEquiv_apply (X Y Z : Model P) {a b c d e : ι} (x : X.basis a) (y : Y.basis b)
@@ -371,9 +388,10 @@ public theorem sum_mul_whiskerLeft (W : Model P)
     rw [whiskerLeft_entry_delta]
     simp only [hA, false_and, dite_false, mul_zero]
 
-/-- Two basis vectors of `X ⊗ Y` are equal when their grades, their basis vectors of `X` and `Y`
-and their fusion channels are. The equation is stated at the type `(X ⊗ Y).basis c`, rather than
-the `Σ`-type it unfolds to, so that `simp` uses it on basis vectors of tensor products. -/
+/-- Two basis vectors of $`X \otimes Y` are equal when their grades, their basis vectors of
+{lean}`X` and {lean}`Y` and their fusion channels are. The equation is stated at the type
+{lean}`(X ⊗ Y).basis c`, rather than the $`\Sigma`-type it unfolds to, so that {tactic}`simp` uses
+it on basis vectors of tensor products. -/
 @[simp]
 theorem tensorObj_mk_eq_mk_iff {X Y : Model P} {a b a' b' c : ι} (x : X.basis a)
     (y : Y.basis b) (i : Fin (N.N a b c)) (x' : X.basis a') (y' : Y.basis b')
@@ -398,11 +416,11 @@ theorem tensorHom_id (f : X₁ ⟶ Y₁) (Y : Model P) : f ⊗ₘ 𝟙 Y = f ▷
 theorem tensorUnit_eq : 𝟙_ (Model P) = simple P N.unit :=
   (rfl)
 
-/-- The left unitor is given by the bijection `TauCeti.FSymbols.Model.leftUnitorEquiv`. -/
+/-- The left unitor is given by the bijection {name}`TauCeti.FSymbols.Model.leftUnitorEquiv`. -/
 theorem leftUnitor_eq (X : Model P) : λ_ X = isoOfEquiv (leftUnitorEquiv X) :=
   (rfl)
 
-/-- The right unitor is given by the bijection `TauCeti.FSymbols.Model.rightUnitorEquiv`. -/
+/-- The right unitor is given by the bijection {name}`TauCeti.FSymbols.Model.rightUnitorEquiv`. -/
 theorem rightUnitor_eq (X : Model P) : ρ_ X = isoOfEquiv (rightUnitorEquiv X) :=
   (rfl)
 
@@ -457,9 +475,9 @@ theorem tensorHom_comp_tensorHom (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (
   funext b
   rw [← mul_kronecker_mul, ← mul_kronecker_mul, Matrix.mul_one, comp_apply, comp_apply]
 
-/-- After regrouping the bases by the grades of the three factors, `(f ⊗ g) ⊗ h` is block diagonal,
-with the Kronecker product of `f`, `g`, `h` and the identity of the row indices of the F-matrices
-as blocks. -/
+/-- After regrouping the bases by the grades of the three factors, $`(f \otimes g) \otimes h` is
+block diagonal, with the Kronecker product of {lean}`f`, {lean}`g`, {lean}`h` and the identity of
+the row indices of the F-matrices as blocks. -/
 theorem tensorHom_tensorHom_left (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) (h : X₃ ⟶ Y₃) (d : ι) :
     ((f ⊗ₘ g) ⊗ₘ h) d =
       (blockDiagonal' fun t : ι × ι × ι ↦ (f t.1 ⊗ₖ (g t.2.1 ⊗ₖ h t.2.2)) ⊗ₖ
@@ -474,9 +492,9 @@ theorem tensorHom_tensorHom_left (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) (h : X�
   -- In the other fifteen goals some pair of grades differs, and both sides vanish.
   all_goals simp [tensorHom_apply, leftEquiv, blockDiagonal'_apply_ne, *]
 
-/-- After regrouping the bases by the grades of the three factors, `f ⊗ (g ⊗ h)` is block
-diagonal, with the Kronecker product of `f`, `g`, `h` and the identity of the column indices of
-the F-matrices as blocks. -/
+/-- After regrouping the bases by the grades of the three factors, $`f \otimes (g \otimes h)` is
+block diagonal, with the Kronecker product of {lean}`f`, {lean}`g`, {lean}`h` and the identity of
+the column indices of the F-matrices as blocks. -/
 theorem tensorHom_tensorHom_right (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) (h : X₃ ⟶ Y₃) (d : ι) :
     (f ⊗ₘ (g ⊗ₘ h)) d =
       (blockDiagonal' fun t : ι × ι × ι ↦ (f t.1 ⊗ₖ (g t.2.1 ⊗ₖ h t.2.2)) ⊗ₖ
@@ -544,8 +562,8 @@ theorem tensorEquiv_symm_apply (e₁ : ∀ a, X₁.basis a ≃ Y₁.basis a)
     (tensorEquiv e₁ e₂ c).symm ⟨a, b, x, y, i⟩ = ⟨a, b, (e₁ a).symm x, (e₂ b).symm y, i⟩ :=
   (rfl)
 
-/-- The bijection `TauCeti.FSymbols.Model.tensorEquiv` of the bases of tensor products gives the
-tensor product of the isomorphisms given by bijections of the bases of the factors. -/
+/-- The bijection {name}`TauCeti.FSymbols.Model.tensorEquiv` of the bases of tensor products gives
+the tensor product of the isomorphisms given by bijections of the bases of the factors. -/
 theorem isoOfEquiv_tensorEquiv_hom (e₁ : ∀ a, X₁.basis a ≃ Y₁.basis a)
     (e₂ : ∀ a, X₂.basis a ≃ Y₂.basis a) :
     (isoOfEquiv (tensorEquiv e₁ e₂)).hom = (isoOfEquiv e₁).hom ⊗ₘ (isoOfEquiv e₂).hom := by
@@ -559,8 +577,8 @@ theorem isoOfEquiv_tensorEquiv_hom (e₁ : ∀ a, X₁.basis a ≃ Y₁.basis a)
     grind
 
 /-- With the unit object in the middle, the associator is the bijection of bases removing the
-unit from `X ⊗ 𝟙` and inserting it into `𝟙 ⊗ Y`: this is the triangle equation of the
-F-matrices, in the form `TauCeti.PreFSymbols.Finv_triangle`. -/
+unit from $`X \otimes 𝟙` and inserting it into $`𝟙 \otimes Y`: this is the triangle equation of the
+F-matrices, in the form {name}`TauCeti.PreFSymbols.Finv_triangle`. -/
 private theorem associator_hom_tensorUnit (X Y : Model P) :
     (α_ X (𝟙_ (Model P)) Y).hom = (isoOfEquiv fun d ↦
       (tensorEquiv (rightUnitorEquiv X) (fun a ↦ Equiv.refl (Y.basis a)) d).trans

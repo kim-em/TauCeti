@@ -9,40 +9,49 @@ public import TauCeti.CategoryTheory.Abelian.LeftDerived.Comp
 public import TauCeti.CategoryTheory.ObjectProperty.FunctorCategory.Evaluation
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Tensor
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Balance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Tor` of bimodules over preadditive categories
+# $`\operatorname{Tor}` of bimodules over preadditive categories
 
-For a `(D, C)`-bimodule `M` and a `(C, E)`-bimodule `N`, with `C` essentially small, the
-`(D, E)`-bimodule `Tor^C_n(M, N)` (`TauCeti.ModCat.Bimod.tor n`) has values
+For a $`(D, C)`-bimodule $`M` and a $`(C, E)`-bimodule $`N`, with $`C` essentially small, the
+$`(D, E)`-bimodule $`\operatorname{Tor}^C_n(M, N)` ({forward}`TauCeti.ModCat.Bimod.tor` in degree
+$`n`) has values
 
-  `Tor^C_n(M, N)(d, e) = Tor^C_n(M(d, -), N(-, e))`,
+  $`\operatorname{Tor}^C_n(M, N)(d, e) = \operatorname{Tor}^C_n(M(d, -), N(-, e))`,
 
-the scalar `Tor` of the right slice of `M` at `d` and the left slice of `N` at `e`. Its two outer
-actions come from the bifunctoriality of scalar `Tor`, so it is the slice-wise lift
-`TauCeti.ModCat.Bimod.lift` of `TauCeti.ModCat.tor n` (`TauCeti.ModCat.Bimod.torIsoLift`), just as
-the bimodule tensor product is that of the coend tensor product. No smallness is needed on `D` or
-`E`.
+the scalar $`\operatorname{Tor}` of the right slice of $`M` at $`d` and the left slice of $`N` at
+$`e`. Its two outer actions come from the bifunctoriality of scalar $`\operatorname{Tor}`, so it is
+the slice-wise lift {name}`TauCeti.ModCat.Bimod.lift` of {name}`TauCeti.ModCat.tor` in degree $`n`
+({forward}`TauCeti.ModCat.Bimod.torIsoLift`), just as the bimodule tensor product is that of the
+coend tensor product. No smallness is needed on $`D` or $`E`.
 
-In degree zero, bimodule `Tor` is the bimodule tensor product (`TauCeti.ModCat.Bimod.torZeroIso`).
-In positive degrees it vanishes when every left slice of `N`, or every right slice of `M`, is
-projective.
+In degree zero, bimodule $`\operatorname{Tor}` is the bimodule tensor product
+({forward}`TauCeti.ModCat.Bimod.torZeroIso`). In positive degrees it vanishes when every left slice
+of $`N`, or every right slice of $`M`, is projective.
 
-For one-sided modules, `Tor` against a bimodule is a derived functor. Tensoring with `M` is a
-functor `ModCat C ⥤ ModCat D` (`TauCeti.ModCat.Bimod.tensorLeft`), and so is
-`F ↦ (d ↦ Tor^C_n(M(d, -), F))` (`TauCeti.ModCat.Bimod.torLeft n M`). Since evaluation at an
-object of `D` is exact, the `n`-th left derived functor of tensoring with `M` is naturally
-isomorphic to `torLeft n M` (`TauCeti.ModCat.Bimod.leftDerivedTensorLeftIso`), also naturally in
-the bimodule `M`, which acts on `torLeft` through `TauCeti.ModCat.Bimod.torLeftMap`
-(`TauCeti.ModCat.Bimod.leftDerivedTensorLeftIso_hom_naturality`).
+For one-sided modules, $`\operatorname{Tor}` against a bimodule is a derived functor. Tensoring with
+$`M` is a functor $`\operatorname{ModCat}(C) \to \operatorname{ModCat}(D)`
+({name}`TauCeti.ModCat.Bimod.tensorLeft`), and so is
+$`F \mapsto (d \mapsto \operatorname{Tor}^C_n(M(d, -), F))` ({forward}`TauCeti.ModCat.Bimod.torLeft`
+at $`n` and $`M`). Since evaluation at an object of $`D` is exact, the $`n`-th left derived functor
+of tensoring with $`M` is naturally isomorphic to
+{forward (full := TauCeti.ModCat.Bimod.torLeft)}`torLeft` at $`n` and $`M`
+({forward}`TauCeti.ModCat.Bimod.leftDerivedTensorLeftIso`), also naturally in the bimodule $`M`,
+which acts on {forward (full := TauCeti.ModCat.Bimod.torLeft)}`torLeft` through
+{forward}`TauCeti.ModCat.Bimod.torLeftMap`
+({forward}`TauCeti.ModCat.Bimod.leftDerivedTensorLeftIso_hom_naturality`).
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161: §2, pp. 14–15 (the
-  values of a functor of several variables pick up operators from its arguments) and §6, p. 32
-  (`Tor_n^C(F, G) = H_n(F ⊗_C Y)` for a functor `F` on `Cᵒᵖ` with values in an abelian category
-  and a projective resolution `Y` of `G`; for `F = M` with values in left `D`-modules this is
-  the left derived functor of `TauCeti.ModCat.Bimod.tensorLeft M`).
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161: §2, pp. 14–15 (the values
+  of a functor of several variables pick up operators from its arguments) and §6, p. 32
+  ($`\operatorname{Tor}_n^C(F, G) = H_n(F \otimes_C Y)` for a functor $`F` on $`C^{\mathrm{op}}`
+  with values in an abelian category and a projective resolution $`Y` of $`G`; for $`F = M` with
+  values in left $`D`-modules this is the left derived functor of
+  {name}`TauCeti.ModCat.Bimod.tensorLeft` applied to $`M`).
 -/
 
 public section
@@ -62,19 +71,21 @@ variable {D : Type u₁} [Category.{v₁} D] [Preadditive D]
 
 section Tor
 
-/-- `Tor^C_n` of a `(D, C)`-bimodule and a `(C, E)`-bimodule. At `(d, e)` it is the scalar
-`Tor^C_n` of the right `C`-module at `d` and the left `C`-module at `e`. -/
+/-- $`\operatorname{Tor}^C_n` of a $`(D, C)`-bimodule and a $`(C, E)`-bimodule. At $`(d, e)` it is
+the scalar $`\operatorname{Tor}^C_n` of the right {lean}`C`-module at $`d` and the left
+{lean}`C`-module at $`e`. -/
 def tor (n : ℕ) : Bimod.{w} D C ⥤ Bimod.{w} C E ⥤ Bimod.{w} D E :=
   lift (ModCat.tor n)
 
-/-- Evaluation of bimodule `Tor` is the scalar `Tor` of the two slices. -/
+/-- Evaluation of bimodule $`\operatorname{Tor}` is the scalar $`\operatorname{Tor}` of the two
+slices. -/
 @[simp]
 theorem tor_eval (n : ℕ) (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D) (e : E) :
     (((tor n).obj M).obj N : Bimod.{w} D E).eval d e =
       ((ModCat.tor n).obj (M.sliceRight d)).obj (N.sliceLeft e) :=
   lift_eval (ModCat.tor n) M N d e
 
-/-- Bimodule `Tor` is the slice-wise lift of scalar `Tor`. -/
+/-- Bimodule $`\operatorname{Tor}` is the slice-wise lift of scalar $`\operatorname{Tor}`. -/
 def torIsoLift (n : ℕ) : (tor n : Bimod.{w} D C ⥤ Bimod.{w} C E ⥤ Bimod.{w} D E) ≅
     lift (ModCat.tor n) :=
   Iso.refl _
@@ -93,7 +104,8 @@ theorem torIsoLift_inv_app_app_hom_app (n : ℕ) (M : Bimod.{w} D C) (N : Bimod.
       eqToHom ((lift_eval (ModCat.tor n) M N d e).trans (tor_eval n M N d e).symm) :=
   (rfl)
 
-/-- A morphism in the second bimodule variable acts on `Tor` through the map of left slices. -/
+/-- A morphism in the second bimodule variable acts on $`\operatorname{Tor}` through the map of left
+slices. -/
 @[reassoc]
 theorem tor_obj_map_hom_app (n : ℕ) (M : Bimod.{w} D C) {N N' : Bimod.{w} C E} (f : N ⟶ N')
     (d : D) (e : E) :
@@ -103,7 +115,8 @@ theorem tor_obj_map_hom_app (n : ℕ) (M : Bimod.{w} D C) {N N' : Bimod.{w} C E}
         eqToHom (tor_eval n M N' d e).symm :=
   lift_obj_map_hom_app (ModCat.tor n) M f d e
 
-/-- A morphism in the first bimodule variable acts on `Tor` through the map of right slices. -/
+/-- A morphism in the first bimodule variable acts on $`\operatorname{Tor}` through the map of right
+slices. -/
 @[reassoc]
 theorem tor_map_app_hom_app (n : ℕ) {M M' : Bimod.{w} D C} (f : M ⟶ M') (N : Bimod.{w} C E)
     (d : D) (e : E) :
@@ -113,8 +126,8 @@ theorem tor_map_app_hom_app (n : ℕ) {M M' : Bimod.{w} D C} (f : M ⟶ M') (N :
         eqToHom (tor_eval n M' N d e).symm :=
   lift_map_app_hom_app (ModCat.tor n) f N d e
 
-/-- An elementary tensor `f ⊗ g` acts on bimodule `Tor` through the map of left slices induced
-by `g`, followed by the map of right slices induced by `f`. -/
+/-- An elementary tensor $`f \otimes g` acts on bimodule $`\operatorname{Tor}` through the map of
+left slices induced by {lean}`g`, followed by the map of right slices induced by {lean}`f`. -/
 theorem tor_obj_obj_map_tmul (n : ℕ) (M : Bimod.{w} D C) (N : Bimod.{w} C E)
     {d d' : D} (f : d ⟶ d') {e e' : E} (g : e ⟶ e') :
     (((tor n).obj M).obj N).obj.map (LinearTensor.tmul f g.op).op =
@@ -131,12 +144,12 @@ instance (n : ℕ) (M : Bimod.{w} D C) :
 instance (n : ℕ) : (tor n (D := D) (C := C) (E := E)).Additive :=
   inferInstanceAs (lift (ModCat.tor n) (D := D) (C := C) (E := E)).Additive
 
-/-- In degree zero, bimodule `Tor` is the bimodule tensor product. -/
+/-- In degree zero, bimodule $`\operatorname{Tor}` is the bimodule tensor product. -/
 def torZeroIso : (tor 0 : Bimod.{w} D C ⥤ Bimod.{w} C E ⥤ Bimod.{w} D E) ≅ tensor :=
   torIsoLift 0 ≪≫ liftIso (asIso ModCat.fromTorZero) ≪≫ tensorIsoLift.symm
 
-/-- At `(d, e)`, the comparison `torZeroIso` is the scalar comparison `ModCat.fromTorZero` of
-the two slices. -/
+/-- At $`(d, e)`, the comparison {name}`torZeroIso` is the scalar comparison
+{name}`ModCat.fromTorZero` of the two slices. -/
 @[simp]
 theorem torZeroIso_hom_app_app_hom_app (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D)
     (e : E) :
@@ -151,8 +164,8 @@ theorem torZeroIso_hom_app_app_hom_app (M : Bimod.{w} D C) (N : Bimod.{w} C E) (
     liftMap_app_app_hom_app, tensorIsoLift_inv_app_app_hom_app, eqToHom_trans_assoc,
     Category.assoc, eqToHom_trans]
 
-/-- Bimodule `Tor` vanishes in positive degrees when every left slice of the second bimodule is
-projective. -/
+/-- Bimodule $`\operatorname{Tor}` vanishes in positive degrees when every left slice of the second
+bimodule is projective. -/
 theorem isZero_tor_succ_of_projective (M : Bimod.{w} D C) (N : Bimod.{w} C E)
     (hN : ∀ e, Projective (N.sliceLeft e)) (n : ℕ) : IsZero (((tor (n + 1)).obj M).obj N) :=
   isZero_of_isZero_eval _ fun d e ↦ by
@@ -160,8 +173,8 @@ theorem isZero_tor_succ_of_projective (M : Bimod.{w} D C) (N : Bimod.{w} C E)
     rw [tor_eval]
     exact ModCat.isZero_tor_succ_of_projective _ _ n
 
-/-- Bimodule `Tor` vanishes in positive degrees when every right slice of the first bimodule is
-projective. -/
+/-- Bimodule $`\operatorname{Tor}` vanishes in positive degrees when every right slice of the first
+bimodule is projective. -/
 theorem isZero_tor_succ_of_projective_right (M : Bimod.{w} D C) (N : Bimod.{w} C E)
     (hM : ∀ d, Projective (M.sliceRight d)) (n : ℕ) : IsZero (((tor (n + 1)).obj M).obj N) :=
   isZero_of_isZero_eval _ fun d e ↦ by
@@ -173,8 +186,8 @@ end Tor
 
 section TorLeft
 
-/-- `Tor^C_n` of a `(D, C)`-bimodule `M` and a left `C`-module `F`, as the left `D`-module
-`d ↦ Tor^C_n(M(d, -), F)`. -/
+/-- $`\operatorname{Tor}^C_n` of a $`(D, C)`-bimodule {lean}`M` and a left {lean}`C`-module $`F`, as
+the left {lean}`D`-module $`d \mapsto \operatorname{Tor}^C_n(M(d, -), F)`. -/
 -- Expose the construction: the components of `leftDerivedTensorLeftIso` are stated as those of
 -- `Functor.leftDerivedCompIso`, whose target is a value of `torLeft` only after unfolding it.
 @[expose]
@@ -201,8 +214,9 @@ theorem torLeft_map_hom_app (n : ℕ) (M : Bimod.{w} D C) {F F' : ModCat.{w} C} 
 instance (n : ℕ) (M : Bimod.{w} D C) : (torLeft n M).Additive :=
   inferInstanceAs (liftLeft (ModCat.tor n) M).Additive
 
-/-- A morphism of bimodules `m : M ⟶ M'` induces a natural transformation
-`torLeft n M ⟶ torLeft n M'`, acting at `d` through scalar `Tor` of the right slice map of `m`. -/
+/-- A morphism of bimodules $`m : M \longrightarrow M'` induces a natural transformation
+{lean}`torLeft n M ⟶ torLeft n M'`, acting at $`d` through scalar $`\operatorname{Tor}` of the right
+slice map of {lean}`m`. -/
 def torLeftMap (n : ℕ) {M M' : Bimod.{w} D C} (m : M ⟶ M') : torLeft n M ⟶ torLeft n M' :=
   liftLeftMap (ModCat.tor n) m
 
@@ -222,19 +236,21 @@ theorem torLeftMap_comp (n : ℕ) {M M' M'' : Bimod.{w} D C} (m : M ⟶ M') (m' 
     torLeftMap n (m ≫ m') = torLeftMap n m ≫ torLeftMap n m' :=
   liftLeftMap_comp (ModCat.tor n) m m'
 
-/-- Evaluation at an object of `D`, as a functor from left `D`-modules to abelian groups. -/
+/-- Evaluation at an object of {lean}`D`, as a functor from left {lean}`D`-modules to abelian
+groups. -/
 private abbrev evalAt (d : Dᵒᵖ) : ModCat.{w} D ⥤ AddCommGrpCat.{w} :=
   (additiveFunctor _ _).ι ⋙ (evaluation _ _).obj d
 
-/-- The `n`-th left derived functor of tensoring with `M`, evaluated at `d`, is
-`Tor^C_n(M(d, -), -)`, because evaluation at `d` is exact. -/
+/-- The {lean}`n`-th left derived functor of tensoring with {lean}`M`, evaluated at {lean}`d`, is
+$`\operatorname{Tor}^C_n(M(d, -), -)`, because evaluation at {lean}`d` is exact. -/
 private def leftDerivedTensorLeftCompEvalAtIso (n : ℕ) (M : Bimod.{w} D C) (d : Dᵒᵖ) :
     (tensorLeft M).leftDerived n ⋙ evalAt d ≅ torLeft n M ⋙ evalAt d :=
   (tensorLeft M).leftDerivedCompIso (evalAt d) (ModCat.tensor.obj (M.sliceRight d.unop))
     (tensorLeftCompEvaluationIso M d.unop) n
 
-/-- The comparisons `leftDerivedTensorLeftCompEvalAtIso` are natural in the object of `D`: a
-morphism of `D` acts on both sides through the corresponding right slice map of `M`. -/
+/-- The comparisons {name}`leftDerivedTensorLeftCompEvalAtIso` are natural in the object of
+{lean}`D`: a morphism of {lean}`D` acts on both sides through the corresponding right slice map of
+{lean}`M`. -/
 private theorem leftDerivedTensorLeftCompEvalAtIso_naturality (n : ℕ) (M : Bimod.{w} D C)
     {d d' : Dᵒᵖ} (a : d ⟶ d') :
     whiskerLeft ((tensorLeft M).leftDerived n)
@@ -254,16 +270,16 @@ private theorem leftDerivedTensorLeftCompEvalAtIso_naturality (n : ℕ) (M : Bim
   rw [torLeft_obj_obj_map, ModCat.tor_map]
   exact this
 
-/-- **One-sided `Tor` against a bimodule is a derived functor.** The `n`-th left derived functor
-of tensoring with a `(D, C)`-bimodule `M` sends a left `C`-module `F` to the left `D`-module
-`d ↦ Tor^C_n(M(d, -), F)`. -/
+/-- *One-sided $`\operatorname{Tor}` against a bimodule is a derived functor.* The {lean}`n`-th left
+derived functor of tensoring with a $`(D, C)`-bimodule {lean}`M` sends a left {lean}`C`-module $`F`
+to the left {lean}`D`-module $`d \mapsto \operatorname{Tor}^C_n(M(d, -), F)`. -/
 def leftDerivedTensorLeftIso (n : ℕ) (M : Bimod.{w} D C) :
     (tensorLeft M).leftDerived n ≅ torLeft n M :=
   ObjectProperty.isoOfEvaluation (leftDerivedTensorLeftCompEvalAtIso n M)
     (leftDerivedTensorLeftCompEvalAtIso_naturality n M)
 
-/-- At `d`, the comparison `leftDerivedTensorLeftIso` is the comparison of derived functors
-`Functor.leftDerivedCompIso` for evaluation at `d`. -/
+/-- At {lean}`d`, the comparison {name}`leftDerivedTensorLeftIso` is the comparison of derived
+functors {name}`Functor.leftDerivedCompIso` for evaluation at {lean}`d`. -/
 theorem leftDerivedTensorLeftIso_hom_app_hom_app (n : ℕ) (M : Bimod.{w} D C) (F : ModCat.{w} C)
     (d : Dᵒᵖ) :
     ((leftDerivedTensorLeftIso n M).hom.app F).hom.app d =
@@ -272,8 +288,8 @@ theorem leftDerivedTensorLeftIso_hom_app_hom_app (n : ℕ) (M : Bimod.{w} D C) (
           n).hom.app F :=
   ObjectProperty.isoOfEvaluation_hom_app_hom_app _ _ F d
 
-/-- At `d`, the inverse of `leftDerivedTensorLeftIso` is the inverse comparison of derived
-functors `Functor.leftDerivedCompIso` for evaluation at `d`. -/
+/-- At {lean}`d`, the inverse of {name}`leftDerivedTensorLeftIso` is the inverse comparison of
+derived functors {name}`Functor.leftDerivedCompIso` for evaluation at {lean}`d`. -/
 theorem leftDerivedTensorLeftIso_inv_app_hom_app (n : ℕ) (M : Bimod.{w} D C) (F : ModCat.{w} C)
     (d : Dᵒᵖ) :
     ((leftDerivedTensorLeftIso n M).inv.app F).hom.app d =
@@ -282,8 +298,9 @@ theorem leftDerivedTensorLeftIso_inv_app_hom_app (n : ℕ) (M : Bimod.{w} D C) (
           n).inv.app F :=
   ObjectProperty.isoOfEvaluation_inv_app_hom_app _ _ F d
 
-/-- The comparisons `leftDerivedTensorLeftCompEvalAtIso` are natural in the bimodule: a morphism
-`m : M ⟶ M'` acts on both sides at `d` through the right slice map of `m` at `d`. -/
+/-- The comparisons {name}`leftDerivedTensorLeftCompEvalAtIso` are natural in the bimodule: a
+morphism $`m : M \longrightarrow M'` acts on both sides at {lean}`d` through the right slice map of
+{lean}`m` at {lean}`d`. -/
 private theorem leftDerivedTensorLeftCompEvalAtIso_naturality_left (n : ℕ)
     {M M' : Bimod.{w} D C} (m : M ⟶ M') (d : Dᵒᵖ) :
     whiskerRight (NatTrans.leftDerived (tensorLeftMap m) n) (evalAt d) ≫
@@ -308,10 +325,11 @@ private theorem leftDerivedTensorLeftCompEvalAtIso_naturality_left (n : ℕ)
       torLeftMap_app_hom_app, ModCat.tor_map]
   exact h.trans (congrArg ((leftDerivedTensorLeftCompEvalAtIso n M d).hom ≫ ·) hm.symm)
 
-/-- **Naturality of `leftDerivedTensorLeftIso` in the bimodule.** A morphism of bimodules
-`m : M ⟶ M'` acts on the derived functors of tensoring through
-`NatTrans.leftDerived (tensorLeftMap m) n`, and on `torLeft` through `torLeftMap n m`, scalar
-`Tor` applied to the right slice maps of `m`. -/
+/-- *Naturality of {name}`leftDerivedTensorLeftIso` in the bimodule.* A morphism of bimodules
+$`m : M \longrightarrow M'` acts on the derived functors of tensoring through
+{lean}`NatTrans.leftDerived (tensorLeftMap m) n`, and on {name}`torLeft` through
+{lean}`torLeftMap n m`, scalar $`\operatorname{Tor}` applied to the right slice maps of {lean}`m`.
+-/
 @[reassoc]
 theorem leftDerivedTensorLeftIso_hom_naturality (n : ℕ) {M M' : Bimod.{w} D C} (m : M ⟶ M') :
     NatTrans.leftDerived (tensorLeftMap m) n ≫ (leftDerivedTensorLeftIso n M').hom =

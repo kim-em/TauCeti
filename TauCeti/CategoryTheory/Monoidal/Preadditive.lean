@@ -8,45 +8,60 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Linear.Int
 public import TauCeti.CategoryTheory.Monoidal.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negatives, differences and integer multiples in a monoidal preadditive category
 
 In a monoidal preadditive category the whiskerings are additive, so they commute with negatives,
-differences and natural and integer multiples of morphisms (Mathlib's `Functor.map_neg`,
-`Functor.map_sub`, `Functor.map_nsmul` and `Functor.map_zsmul` for `tensorLeft` and
-`tensorRight`); hence so does the tensor product of morphisms in each variable.  Mathlib's
-`CategoryTheory.MonoidalPreadditive` records the additivity (and `CategoryTheory.MonoidalLinear`
-the compatibility with scalars of a chosen ring), but not these consequences for the `ℤ`-module
-structure every preadditive category carries.  The integer multiples are the signs of the
-simplicial boundary and of the Koszul rule, which have to be moved through tensor products of
-morphisms.
+differences and natural and integer multiples of morphisms (Mathlib's
+{name (full := CategoryTheory.Functor.map_neg)}`Functor.map_neg`,
+{name (full := CategoryTheory.Functor.map_sub)}`Functor.map_sub`,
+{name (full := CategoryTheory.Functor.map_nsmul)}`Functor.map_nsmul` and
+{name (full := CategoryTheory.Functor.map_zsmul)}`Functor.map_zsmul` for
+{name (full := CategoryTheory.MonoidalCategory.tensorLeft)}`tensorLeft` and
+{name (full := CategoryTheory.MonoidalCategory.tensorRight)}`tensorRight`); hence so does the tensor
+product of morphisms in each variable. Mathlib's {name}`CategoryTheory.MonoidalPreadditive` records
+the additivity (and {name}`CategoryTheory.MonoidalLinear` the compatibility with scalars of a chosen
+ring), but not these consequences for the $`\mathbb{Z}`-module structure every preadditive category
+carries. The integer multiples are the signs of the simplicial boundary and of the Koszul rule,
+which have to be moved through tensor products of morphisms.
 
-Consequently, if a natural number `e` kills an object `X`, in the sense that `e • 𝟙 X = 0`, then it
-kills `X ⊗ Y` and `Y ⊗ X` (`CategoryTheory.nsmul_id_tensor_eq_zero_of_left` and
-`CategoryTheory.nsmul_id_tensor_eq_zero_of_right`).
+Consequently, if a natural number $`e` kills an object $`X`, in the sense that $`e \cdot 𝟙 X = 0`,
+then it kills $`X \otimes Y` and $`Y \otimes X`
+({forward}`CategoryTheory.nsmul_id_tensor_eq_zero_of_left` and
+{forward}`CategoryTheory.nsmul_id_tensor_eq_zero_of_right`).
 
-In particular every monoidal preadditive category is `MonoidalLinear ℤ` for any `ℤ`-linear
-structure on it (`CategoryTheory.MonoidalPreadditive.monoidalLinearInt`), since that structure is
-unique (`CategoryTheory.Linear.subsingletonInt`) and so is the structure
-`CategoryTheory.Linear.preadditiveIntLinear` of a preadditive category.  For a category of modules
-such as `ModuleCat ℤ` the latter is the one found by instance search, to which Mathlib's
-`MonoidalLinear` instance for its structure as a category of modules does not apply; files working
-with integral coefficients install `monoidalLinearInt` as a local instance.  It is not a global
-instance, as the simp lemmas of `MonoidalLinear` would then subsume the integer-multiple simp
-lemmas above.
+In particular every monoidal preadditive category is
+{forward_lean (ns := CategoryTheory.Limits.biproduct)}`MonoidalLinear ℤ` for any
+$`\mathbb{Z}`-linear structure on it
+({forward}`CategoryTheory.MonoidalPreadditive.monoidalLinearInt`), since that structure is unique
+({name}`CategoryTheory.Linear.subsingletonInt`) and so is the structure
+{name}`CategoryTheory.Linear.preadditiveIntLinear` of a preadditive category. For a category of
+modules such as {name (scope := "Mathlib.Algebra.Category.ModuleCat.Basic")}`ModuleCat` over
+$`\mathbb{Z}` the latter is the one found by instance search, to which Mathlib's
+{forward_lean (ns := CategoryTheory.Limits.biproduct)}`MonoidalLinear` instance for its structure as
+a category of modules does not apply; files working with integral coefficients install
+{forward (full := CategoryTheory.MonoidalPreadditive.monoidalLinearInt)}`monoidalLinearInt` as a
+local instance. It is not a global instance, as the simp lemmas of
+{forward_lean (ns := CategoryTheory.Limits.biproduct)}`MonoidalLinear` would then subsume the
+integer-multiple simp lemmas above.
 
-Since whiskering is additive, it preserves finite biproducts, so morphisms out of `(⨁ f) ⊗ U` or
-`U ⊗ ⨁ f` are determined by their restrictions to the whiskered summands
-(`CategoryTheory.Limits.biproduct.hom_ext_whiskerRight` and
-`CategoryTheory.Limits.biproduct.hom_ext_whiskerLeft`). Dually, morphisms into `V ⊗ ⨁ f'` are
-determined by their whiskered projections, so a morphism `(⨁ f) ⊗ U ⟶ V ⊗ ⨁ f'` is determined by
-its components between whiskered summands
-(`CategoryTheory.Limits.biproduct.hom_ext_whiskerRight_whiskerLeft`). Such a morphism is the matrix
-of its components (`CategoryTheory.Limits.biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π`), and
-the components of a composite of two of them, whiskered and composed through `⨁ f'`, are the sums
-of the products of their components
-(`CategoryTheory.Limits.biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π`).
+Since whiskering is additive, it preserves finite biproducts, so morphisms out of
+$`(\bigoplus f) \otimes U` or $`U \otimes \bigoplus f` are determined by their restrictions to the
+whiskered summands ({forward}`CategoryTheory.Limits.biproduct.hom_ext_whiskerRight` and
+{forward}`CategoryTheory.Limits.biproduct.hom_ext_whiskerLeft`). Dually, morphisms into
+$`V \otimes \bigoplus f'` are determined by their whiskered projections, so a morphism
+$`(\bigoplus f) \otimes U \longrightarrow V \otimes \bigoplus f'` is determined by its components
+between whiskered summands
+({forward}`CategoryTheory.Limits.biproduct.hom_ext_whiskerRight_whiskerLeft`). Such a morphism is
+the matrix of its components
+({forward}`CategoryTheory.Limits.biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π`), and the
+components of a composite of two of them, whiskered and composed through $`\bigoplus f'`, are the
+sums of the products of their components
+({forward}`CategoryTheory.Limits.biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π`).
 -/
 
 public section
@@ -87,12 +102,14 @@ lemma nsmul_whiskerRight (n : ℕ) {Y Z : C} (g : Y ⟶ Z) (U : C) : (n • g) �
 lemma whiskerLeft_nsmul (n : ℕ) (U : C) {Y Z : C} (g : Y ⟶ Z) : U ◁ (n • g) = n • (U ◁ g) :=
   (tensorLeft U).map_nsmul
 
-/-- If a natural number `e` kills `X`, in the sense that `e • 𝟙 X = 0`, then it kills `X ⊗ Y`. -/
+/-- If a natural number {lean}`e` kills {lean}`X`, in the sense that $`e \cdot 𝟙 X = 0`, then it
+kills $`X \otimes Y`. -/
 lemma nsmul_id_tensor_eq_zero_of_left {X : C} {e : ℕ} (hX : e • 𝟙 X = 0) (Y : C) :
     e • 𝟙 (X ⊗ Y) = 0 := by
   rw [← id_whiskerRight, ← nsmul_whiskerRight, hX, MonoidalPreadditive.zero_whiskerRight]
 
-/-- If a natural number `e` kills `Y`, in the sense that `e • 𝟙 Y = 0`, then it kills `X ⊗ Y`. -/
+/-- If a natural number {lean}`e` kills {lean}`Y`, in the sense that $`e \cdot 𝟙 Y = 0`, then it
+kills $`X \otimes Y`. -/
 lemma nsmul_id_tensor_eq_zero_of_right {Y : C} {e : ℕ} (hY : e • 𝟙 Y = 0) (X : C) :
     e • 𝟙 (X ⊗ Y) = 0 := by
   rw [← whiskerLeft_id, ← whiskerLeft_nsmul, hY, MonoidalPreadditive.whiskerLeft_zero]
@@ -121,10 +138,11 @@ lemma tensorHom_zsmul {W X Y Z : C} (m : ℤ) (f : W ⟶ X) (g : Y ⟶ Z) :
   rw [tensorHom_def', tensorHom_def', ← Preadditive.zsmul_comp]
   exact congrArg (· ≫ f ▷ Z) ((tensorLeft W).map_zsmul (f := g) (r := m))
 
-/-- A monoidal preadditive category is monoidal linear over `ℤ` for any `ℤ`-linear structure on
-it, such as the structure `Linear.preadditiveIntLinear` every preadditive category carries: that
-structure is unique (`Linear.subsingletonInt`), and whiskering commutes with integer multiples.
-Install it with `attribute [local instance]` where needed. -/
+/-- A monoidal preadditive category is monoidal linear over $`\mathbb{Z}` for any
+$`\mathbb{Z}`-linear structure on it, such as the structure {name}`Linear.preadditiveIntLinear`
+every preadditive category carries: that structure is unique ({name}`Linear.subsingletonInt`), and
+whiskering commutes with integer multiples. Install it with {lit}`attribute [local instance]` where
+needed. -/
 lemma MonoidalPreadditive.monoidalLinearInt [Linear ℤ C] : MonoidalLinear ℤ C := by
   obtain rfl := Subsingleton.elim ‹Linear ℤ C› Linear.preadditiveIntLinear
   exact { whiskerLeft_smul X _ _ r f := whiskerLeft_zsmul r X f
@@ -134,24 +152,27 @@ namespace Limits
 
 variable {J : Type*} [Finite J] {f : J → C} [HasBiproduct f]
 
-/-- Morphisms out of `(⨁ f) ⊗ U` agree if they agree after each whiskered inclusion
-`biproduct.ι f j ▷ U`: `IsColimit.hom_ext_whiskerRight` for the biproduct cocone, which tensoring
-on the right preserves since it is additive. -/
+/-- Morphisms out of $`(\bigoplus f) \otimes U` agree if they agree after each whiskered inclusion
+{name}`biproduct.ι` of $`f` at $`j`, whiskered on the right by $`U`:
+{name}`IsColimit.hom_ext_whiskerRight` for the biproduct cocone, which tensoring on the right
+preserves since it is additive. -/
 theorem biproduct.hom_ext_whiskerRight {U Z : C} {g h : (⨁ f) ⊗ U ⟶ Z}
     (w : ∀ j, biproduct.ι f j ▷ U ≫ g = biproduct.ι f j ▷ U ≫ h) : g = h :=
   (biproduct.isColimit f).hom_ext_whiskerRight fun j ↦ w j.as
 
-/-- Morphisms out of `U ⊗ ⨁ f` agree if they agree after each whiskered inclusion
-`U ◁ biproduct.ι f j`: `IsColimit.hom_ext_whiskerLeft` for the biproduct cocone, which tensoring
-on the left preserves since it is additive. -/
+/-- Morphisms out of $`U \otimes \bigoplus f` agree if they agree after each whiskered inclusion
+{name}`biproduct.ι` of $`f` at $`j`, whiskered on the left by $`U`:
+{name}`IsColimit.hom_ext_whiskerLeft` for the biproduct cocone, which tensoring on the left
+preserves since it is additive. -/
 theorem biproduct.hom_ext_whiskerLeft {U Z : C} {g h : U ⊗ (⨁ f) ⟶ Z}
     (w : ∀ j, U ◁ biproduct.ι f j ≫ g = U ◁ biproduct.ι f j ≫ h) : g = h :=
   (biproduct.isColimit f).hom_ext_whiskerLeft fun j ↦ w j.as
 
-/-- Morphisms `(⨁ f) ⊗ U ⟶ V ⊗ ⨁ f'` agree if their components
-`biproduct.ι f j ▷ U ≫ _ ≫ V ◁ biproduct.π f' k` between the whiskered summands agree:
-`biproduct.hom_ext_whiskerRight` on the source, and `IsLimit.hom_ext_whiskerLeft` for the
-biproduct cone on the target, which tensoring on the left preserves since it is additive. -/
+/-- Morphisms $`(\bigoplus f) \otimes U \longrightarrow V \otimes \bigoplus f'` agree if their
+components $`\iota_j \triangleright U \gg \_ \gg V \triangleleft \pi_k` (with {name}`biproduct.ι` of
+$`f` at $`j` and {name}`biproduct.π` of $`f'` at $`k`) between the whiskered summands agree:
+{name}`biproduct.hom_ext_whiskerRight` on the source, and {name}`IsLimit.hom_ext_whiskerLeft` for
+the biproduct cone on the target, which tensoring on the left preserves since it is additive. -/
 theorem biproduct.hom_ext_whiskerRight_whiskerLeft {K : Type*} [Finite K] {f' : K → C}
     [HasBiproduct f'] {U V : C} {g h : (⨁ f) ⊗ U ⟶ V ⊗ ⨁ f'}
     (w : ∀ j k, biproduct.ι f j ▷ U ≫ g ≫ V ◁ biproduct.π f' k =
@@ -159,9 +180,10 @@ theorem biproduct.hom_ext_whiskerRight_whiskerLeft {K : Type*} [Finite K] {f' : 
   biproduct.hom_ext_whiskerRight fun j ↦
     (biproduct.isLimit f').hom_ext_whiskerLeft fun k ↦ by simpa using w j k.as
 
-/-- Morphisms `U ⊗ ⨁ f ⟶ (⨁ f') ⊗ V` agree if their components
-`U ◁ biproduct.ι f j ≫ _ ≫ biproduct.π f' k ▷ V` between the whiskered summands agree: the mirror
-image of `biproduct.hom_ext_whiskerRight_whiskerLeft`. -/
+/-- Morphisms $`U \otimes \bigoplus f \longrightarrow (\bigoplus f') \otimes V` agree if their
+components $`U \triangleleft \iota_j \gg \_ \gg \pi_k \triangleright V` (with {name}`biproduct.ι` of
+$`f` at $`j` and {name}`biproduct.π` of $`f'` at $`k`) between the whiskered summands agree: the
+mirror image of {name}`biproduct.hom_ext_whiskerRight_whiskerLeft`. -/
 theorem biproduct.hom_ext_whiskerLeft_whiskerRight {K : Type*} [Finite K] {f' : K → C}
     [HasBiproduct f'] {U V : C} {g h : U ⊗ (⨁ f) ⟶ (⨁ f') ⊗ V}
     (w : ∀ j k, U ◁ biproduct.ι f j ≫ g ≫ biproduct.π f' k ▷ V =
@@ -175,8 +197,8 @@ variable {K L : Type*} [Fintype K] {f' : K → C} {f'' : L → C} [HasBiproduct 
   [HasBiproduct f'']
 
 omit [Finite J] in
-/-- The components of the morphism `(⨁ f) ⊗ U ⟶ V ⊗ ⨁ f'` assembled from morphisms
-`c j k : f j ⊗ U ⟶ V ⊗ f' k` are the `c j k`. -/
+/-- The components of the morphism $`(\bigoplus f) \otimes U \longrightarrow V \otimes \bigoplus f'`
+assembled from morphisms {lean}`c j k : f j ⊗ U ⟶ V ⊗ f' k` are the {lean}`c j k`. -/
 theorem biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π [Fintype J] {U V : C}
     (c : ∀ j k, f j ⊗ U ⟶ V ⊗ f' k) (j : J) (k : K) :
     biproduct.ι f j ▷ U ≫
@@ -195,10 +217,11 @@ theorem biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π [Fintype J] {U V : C}
   · simp
 
 omit [Finite J] in
-/-- The components of the composite of `g ▷ Z` and `Y ◁ h`, for `g : (⨁ f) ⊗ Y ⟶ Y ⊗ ⨁ f'` and
-`h : (⨁ f') ⊗ Z ⟶ Z ⊗ ⨁ f''`, are the sums over `k` of the composites of the components of `g`
-into `f' k` and of `h` out of `f' k`: insert the decomposition `biproduct.total` of the identity
-of `⨁ f'` between them. -/
+/-- The components of the composite of {lean}`g ▷ Z` and {lean}`Y ◁ h`, for
+$`g : (\bigoplus f) \otimes Y \longrightarrow Y \otimes \bigoplus f'` and
+$`h : (\bigoplus f') \otimes Z \longrightarrow Z \otimes \bigoplus f''`, are the sums over $`k` of
+the composites of the components of {lean}`g` into $`f'(k)` and of {lean}`h` out of $`f'(k)`: insert
+the decomposition {name}`biproduct.total` of the identity of $`\bigoplus f'` between them. -/
 @[reassoc]
 theorem biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π {Y Z : C}
     (g : (⨁ f) ⊗ Y ⟶ Y ⊗ ⨁ f') (h : (⨁ f') ⊗ Z ⟶ Z ⊗ ⨁ f'') (j : J) (l : L) :
@@ -219,9 +242,9 @@ theorem biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π {Y Z :
         comp_whiskerRight, whiskerLeft_comp, Category.assoc, associator_naturality_middle_assoc]
 
 omit [Finite J] in
-/-- The components of the morphism `U ⊗ ⨁ f ⟶ (⨁ f') ⊗ V` assembled from morphisms
-`c j k : U ⊗ f j ⟶ f' k ⊗ V` are the `c j k`: the mirror image of
-`biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π`. -/
+/-- The components of the morphism $`U \otimes \bigoplus f \longrightarrow (\bigoplus f') \otimes V`
+assembled from morphisms {lean}`c j k : U ⊗ f j ⟶ f' k ⊗ V` are the {lean}`c j k`: the mirror image
+of {name}`biproduct.ι_whiskerRight_sum_sum_whiskerLeft_π`. -/
 theorem biproduct.whiskerLeft_ι_sum_sum_whiskerRight_π [Fintype J] {U V : C}
     (c : ∀ j k, U ⊗ f j ⟶ f' k ⊗ V) (j : J) (k : K) :
     U ◁ biproduct.ι f j ≫
@@ -240,10 +263,11 @@ theorem biproduct.whiskerLeft_ι_sum_sum_whiskerRight_π [Fintype J] {U V : C}
   · simp
 
 omit [Finite J] in
-/-- The components of the composite of `Y ◁ h` and `g ▷ Z`, for `h : Z ⊗ ⨁ f'' ⟶ (⨁ f') ⊗ Z` and
-`g : Y ⊗ ⨁ f' ⟶ (⨁ f) ⊗ Y`, are the sums over `k` of the composites of the components of `h`
-into `f' k` and of `g` out of `f' k`: the mirror image of
-`biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π`. -/
+/-- The components of the composite of {lean}`Y ◁ h` and {lean}`g ▷ Z`, for
+$`h : Z \otimes \bigoplus f'' \longrightarrow (\bigoplus f') \otimes Z` and
+$`g : Y \otimes \bigoplus f' \longrightarrow (\bigoplus f) \otimes Y`, are the sums over $`k` of the
+composites of the components of {lean}`h` into $`f'(k)` and of {lean}`g` out of $`f'(k)`: the mirror
+image of {name}`biproduct.ι_whiskerRight_whiskerRight_whiskerLeft_whiskerLeft_π`. -/
 @[reassoc]
 theorem biproduct.whiskerLeft_whiskerLeft_ι_whiskerRight_whiskerRight_π {Y Z : C}
     (h : Z ⊗ (⨁ f'') ⟶ (⨁ f') ⊗ Z) (g : Y ⊗ (⨁ f') ⟶ (⨁ f) ⊗ Y) (l : L) (j : J) :

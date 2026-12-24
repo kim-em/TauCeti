@@ -10,87 +10,100 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Preadditive
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Simple
 public import TauCeti.CategoryTheory.Semisimple.Basic
 public import TauCeti.CategoryTheory.Semisimple.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared norms of objects, without a pivotal structure
 
-In a right rigid monoidal category a morphism `b : X ⟶ Xᘁᘁ` can be closed up into a loop with the
-coevaluation of `X` and the evaluation of `Xᘁ`, giving the scalar
+In a right rigid monoidal category a morphism $`b : X \longrightarrow X^{\vee\vee}` can be closed up
+into a loop with the coevaluation of $`X` and the evaluation of $`X^{\vee}`, giving the scalar
 
-`doubleDualTrace b = η_ X Xᘁ ≫ b ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ : 𝟙_ C ⟶ 𝟙_ C`.
+$`\operatorname{doubleDualTrace}(b) = \eta_{X, X^{\vee}} \gg (b \triangleright X^{\vee}) \gg \varepsilon_{X^{\vee}, X^{\vee\vee}} : \mathbb{1}_C \longrightarrow \mathbb{1}_C`.
 
-When `b` is the component `φ_X` of a pivotal structure this is the right dimension of `X`, and the
-left dimension of `X` is `doubleDualTrace (φ_X⁻¹)ᘁ`. For an arbitrary isomorphism
-`a : X ≅ Xᘁᘁ`, Etingof, Nikshych and Ostrik define the *squared norm*
+When $`b` is the component $`\varphi_X` of a pivotal structure this is the right dimension of $`X`,
+and the left dimension of $`X` is $`\operatorname{doubleDualTrace}((\varphi_X^{-1})^{\vee})`. For an
+arbitrary isomorphism $`a : X \cong X^{\vee\vee}`, Etingof, Nikshych and Ostrik define the _squared
+norm_
 
-`squaredNorm a = doubleDualTrace a.hom ≫ doubleDualTrace (a.inv)ᘁ`,
+$`\operatorname{squaredNorm}(a) = \operatorname{doubleDualTrace}(a) \gg \operatorname{doubleDualTrace}((a^{-1})^{\vee})`,
 
-which needs no pivotal structure. If the endomorphisms of `X` are the scalars of a commutative
-ring `R`, in the sense that `algebraMap R (End X)` is surjective, then any two isomorphisms
-`X ≅ Xᘁᘁ` differ by a scalar `r` with inverse `s`, the two factors scale by `r` and `s`, and the
-squared norm does not depend on the isomorphism. For an object with more endomorphisms it does
-depend on `a`: for `X = k²` in finite-dimensional vector spaces, the canonical isomorphism
-`X ≅ Xᘁᘁ` gives `2 · 2 = 4`, and its composite with `diag(1, 2)` gives `3 · 3/2 = 9/2`. For the
-component `φ_X` of a pivotal structure the squared norm is `leftDim X ≫ rightDim X`, so for an
+which needs no pivotal structure. If the endomorphisms of $`X` are the scalars of a commutative ring
+$`R`, in the sense that {name}`algebraMap` $`R \to \operatorname{End}(X)` is surjective, then any
+two isomorphisms $`X \cong X^{\vee\vee}` differ by a scalar $`r` with inverse $`s`, the two factors
+scale by $`r` and $`s`, and the squared norm does not depend on the isomorphism. For an object with
+more endomorphisms it does depend on $`a`: for $`X = k^2` in finite-dimensional vector spaces, the
+canonical isomorphism $`X \cong X^{\vee\vee}` gives $`2 \cdot 2 = 4`, and its composite with
+$`\operatorname{diag}(1, 2)` gives $`3 \cdot 3/2 = 9/2`. For the component $`\varphi_X` of a pivotal
+structure the squared norm is $`\operatorname{leftDim}(X) \gg \operatorname{rightDim}(X)`, so for an
 object with scalar endomorphisms this product is the same for every pivotal structure.
 
-In a finite semisimple category with simple unit over an algebraically closed field, both
-factors of the squared norm of a simple object `X` with finite-dimensional endomorphisms are
-invertible: the coevaluation of `X` is a split monomorphism, and Schur's lemma makes every
-retraction a scalar multiple of the evaluation `b ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ` of the exact pairing
-transported along `b`. So the squared norm of a simple object is invertible.
+In a finite semisimple category with simple unit over an algebraically closed field, both factors of
+the squared norm of a simple object $`X` with finite-dimensional endomorphisms are invertible: the
+coevaluation of $`X` is a split monomorphism, and Schur's lemma makes every retraction a scalar
+multiple of the evaluation $`(b \triangleright X^{\vee}) \gg \varepsilon_{X^{\vee}, X^{\vee\vee}}`
+of the exact pairing transported along $`b`. So the squared norm of a simple object is invertible.
 
-Since every isomorphism `X ≅ Xᘁᘁ` of a simple object is a nonzero multiple of a given one, and
-`doubleDualTrace a.invᘁ` scales inversely to `a`, there is exactly one isomorphism with
-`doubleDualTrace a.invᘁ = 𝟙 (𝟙_ C)`: the *normalized* one. Transporting the pairing of `Xᘁ` with
-`Xᘁᘁ` along it exhibits `X` as a right dual of `Xᘁ` whose evaluation, closed up with the
-coevaluation of `X`, is the squared norm. Normalized evaluations are the weights of the counit of
-the left adjunction for induction into the Drinfeld centre.
+Since every isomorphism $`X \cong X^{\vee\vee}` of a simple object is a nonzero multiple of a given
+one, and $`\operatorname{doubleDualTrace}((a^{-1})^{\vee})` scales inversely to $`a`, there is
+exactly one isomorphism with
+$`\operatorname{doubleDualTrace}((a^{-1})^{\vee}) = \mathbb{1}_{\mathbb{1}_C}`: the _normalized_
+one. Transporting the pairing of $`X^{\vee}` with $`X^{\vee\vee}` along it exhibits $`X` as a right
+dual of $`X^{\vee}` whose evaluation, closed up with the coevaluation of $`X`, is the squared norm.
+Normalized evaluations are the weights of the counit of the left adjunction for induction into the
+Drinfeld centre.
 
 Summed over the representatives of the simple classes, the squared norms give the global dimension
-`normGlobalDim C a = ∑ S, squaredNorm (a S)` with no pivotal structure chosen, only a family of
-isomorphisms `a S : S ≅ Sᘁᘁ`; such families exist in a finite semisimple rigid category with
-simple unit by `TauCeti.nonempty_iso_rightDual_rightDual`. Over a commutative semiring `R`, if
-`algebraMap R (End S.repr)` is surjective for each simple representative, it does not depend on
-the family, and it is the global dimension `TauCeti.globalDim C` of every pivotal structure on
-`C`. The algebraically closed field case with finite-dimensional endomorphisms of simple objects
-is derived from this scalar-endomorphism condition by `TauCeti.normGlobalDim_congr` and
-`TauCeti.normGlobalDim_eq_globalDim`.
+$`\operatorname{normGlobalDim}(C, a) = \sum_S \operatorname{squaredNorm}(a(S))` with no pivotal
+structure chosen, only a family of isomorphisms $`a(S) : S \cong S^{\vee\vee}`; such families exist
+in a finite semisimple rigid category with simple unit by
+{name}`TauCeti.nonempty_iso_rightDual_rightDual`. Over a commutative semiring $`R`, if
+$`\operatorname{algebraMap}(R, \operatorname{End}(\operatorname{repr}(S)))` is surjective for each
+simple representative, it does not depend on the family, and it is the global dimension
+$`\operatorname{globalDim}(C)` of every pivotal structure on $`C`. The algebraically closed field
+case with finite-dimensional endomorphisms of simple objects is derived from this
+scalar-endomorphism condition by {forward}`TauCeti.normGlobalDim_congr` and
+{forward}`TauCeti.normGlobalDim_eq_globalDim`.
 
 ## Main declarations
 
-* `TauCeti.doubleDualTrace`: the trace of a morphism `X ⟶ Xᘁᘁ`, additive and `R`-linear, and
-  cyclic by `TauCeti.doubleDualTrace_comm`;
-* `TauCeti.squaredNorm`: the squared norm of `X` with respect to `a : X ≅ Xᘁᘁ`;
-* `TauCeti.squaredNorm_congr`: the squared norm of an object whose endomorphisms are scalars
-  does not depend on the isomorphism;
-* `TauCeti.rightTrace_eq_doubleDualTrace`, `TauCeti.leftTrace_eq_doubleDualTrace` and
-  `TauCeti.squaredNorm_pivotalIsoApp`: comparison with the traces and dimensions of a pivotal
-  structure;
-* `TauCeti.isIso_doubleDualTrace`, `TauCeti.isIso_doubleDualTrace_rightAdjointMate` and
-  `TauCeti.squaredNorm_ne_zero`: nonvanishing for simple objects, from Schur's lemma for an
+* {forward}`TauCeti.doubleDualTrace`: the trace of a morphism $`X \longrightarrow X^{\vee\vee}`,
+  additive and $`R`-linear, and cyclic by {forward}`TauCeti.doubleDualTrace_comm`;
+* {forward}`TauCeti.squaredNorm`: the squared norm of $`X` with respect to
+  $`a : X \cong X^{\vee\vee}`;
+* {forward}`TauCeti.squaredNorm_congr`: the squared norm of an object whose endomorphisms are
+  scalars does not depend on the isomorphism;
+* {forward}`TauCeti.rightTrace_eq_doubleDualTrace`, {forward}`TauCeti.leftTrace_eq_doubleDualTrace`
+  and {forward}`TauCeti.squaredNorm_pivotalIsoApp`: comparison with the traces and dimensions of a
+  pivotal structure;
+* {forward}`TauCeti.isIso_doubleDualTrace`,
+  {forward}`TauCeti.isIso_doubleDualTrace_rightAdjointMate` and
+  {forward}`TauCeti.squaredNorm_ne_zero`: nonvanishing for simple objects, from Schur's lemma for an
   exact pairing with a member with scalar endomorphisms
-  (`TauCeti.comp_evaluation_ne_zero_of_surjective_right` and
-  `TauCeti.comp_evaluation_ne_zero_of_surjective_left`);
-* `TauCeti.normalizedDoubleDualIso` and `TauCeti.normalizedExactPairing`: for a simple object
-  `X`, the isomorphism `a : X ≅ Xᘁᘁ` normalized by `doubleDualTrace a.invᘁ = 𝟙 (𝟙_ C)`, unique by
-  `TauCeti.eq_normalizedDoubleDualIso`, and the
-  pairing of `Xᘁ` and `X` transported along it (`TauCeti.normalizedExactPairing_evaluation` and
-  `TauCeti.normalizedExactPairing_coevaluation`), whose two closed loops are `𝟙 (𝟙_ C)` and the
-  squared norm of `X`;
-* `TauCeti.normGlobalDim`: the global dimension as a sum of squared norms, independent of the
-  isomorphisms by `TauCeti.normGlobalDim_congr_of_surjective` and equal to the pivotal global
-  dimension by `TauCeti.normGlobalDim_eq_globalDim_of_surjective` under the scalar-endomorphism
-  condition; `TauCeti.normGlobalDim_congr` and `TauCeti.normGlobalDim_eq_globalDim` derive the
-  algebraically closed field case;
-* `TauCeti.sum_coevaluation_comp_normalizedExactPairing_evaluation`: the coevaluations followed
-  by the normalized evaluations, summed over the simple classes, give `globalDim C`.
+  ({name}`TauCeti.comp_evaluation_ne_zero_of_surjective_right` and
+  {name}`TauCeti.comp_evaluation_ne_zero_of_surjective_left`);
+* {forward}`TauCeti.normalizedDoubleDualIso` and {forward}`TauCeti.normalizedExactPairing`: for a
+  simple object $`X`, the isomorphism $`a : X \cong X^{\vee\vee}` normalized by
+  $`\operatorname{doubleDualTrace}((a^{-1})^{\vee}) = \mathbb{1}_{\mathbb{1}_C}`, unique by
+  {forward}`TauCeti.eq_normalizedDoubleDualIso`, and the pairing of $`X^{\vee}` and $`X` transported
+  along it ({forward}`TauCeti.normalizedExactPairing_evaluation` and
+  {forward}`TauCeti.normalizedExactPairing_coevaluation`), whose two closed loops are $`𝟙 (𝟙_C)` and
+  the squared norm of $`X`;
+* {forward}`TauCeti.normGlobalDim`: the global dimension as a sum of squared norms, independent of
+  the isomorphisms by {forward}`TauCeti.normGlobalDim_congr_of_surjective` and equal to the pivotal
+  global dimension by {forward}`TauCeti.normGlobalDim_eq_globalDim_of_surjective` under the
+  scalar-endomorphism condition; {forward}`TauCeti.normGlobalDim_congr` and
+  {forward}`TauCeti.normGlobalDim_eq_globalDim` derive the algebraically closed field case;
+* {forward}`TauCeti.sum_coevaluation_comp_normalizedExactPairing_evaluation`: the coevaluations
+  followed by the normalized evaluations, summed over the simple classes, give
+  $`\operatorname{globalDim}(C)`.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   [arXiv:math/0203060](https://arxiv.org/abs/math/0203060), Proposition 2.1 and Definition 2.2
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.21
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.21
 -/
 
 public section
@@ -107,18 +120,19 @@ section RightRigid
 
 variable [RightRigidCategory C]
 
-/-- The *trace* `η_ X Xᘁ ≫ b ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ` of a morphism `b : X ⟶ Xᘁᘁ` in a right rigid
-monoidal category, closed up with the coevaluation of `X` and the evaluation of `Xᘁ`. -/
+/-- The _trace_ {lean}`η_ X Xᘁ ≫ b ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ` of a morphism
+$`b : X \longrightarrow X^{\vee\vee}` in a right rigid monoidal category, closed up with the
+coevaluation of {lean}`X` and the evaluation of {lean}`Xᘁ`. -/
 noncomputable def doubleDualTrace {X : C} (b : X ⟶ (Xᘁ : C)ᘁ) : 𝟙_ C ⟶ 𝟙_ C :=
   η_ X (Xᘁ : C) ≫ b ▷ (Xᘁ : C) ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C)
 
-/-- The defining formula of `TauCeti.doubleDualTrace`. -/
+/-- The defining formula of {name}`TauCeti.doubleDualTrace`. -/
 theorem doubleDualTrace_def {X : C} (b : X ⟶ (Xᘁ : C)ᘁ) :
     doubleDualTrace b = η_ X (Xᘁ : C) ≫ b ▷ (Xᘁ : C) ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) :=
   (rfl)
 
-/-- **Cyclicity**: for `f : X ⟶ Y` and `b : Y ⟶ Xᘁᘁ`, the trace of `f ≫ b` is the trace of
-`b ≫ fᘁᘁ`. -/
+/-- *Cyclicity*: for $`f : X \longrightarrow Y` and $`b : Y \longrightarrow X^{\vee\vee}`, the trace
+of $`f \gg b` is the trace of {lean}`b ≫ fᘁᘁ`. -/
 theorem doubleDualTrace_comm {X Y : C} (f : X ⟶ Y) (b : Y ⟶ (Xᘁ : C)ᘁ) :
     doubleDualTrace (f ≫ b) = doubleDualTrace (b ≫ (fᘁ)ᘁ) := by
   rw [doubleDualTrace_def, doubleDualTrace_def, comp_whiskerRight, comp_whiskerRight,
@@ -128,8 +142,8 @@ theorem doubleDualTrace_comm {X Y : C} (f : X ⟶ Y) (b : Y ⟶ (Xᘁ : C)ᘁ) :
   rw [← coevaluation_comp_rightAdjointMate_assoc, whisker_exchange_assoc,
     ← rightAdjointMate_comp_evaluation]
 
-/-- The trace of the right adjoint mate of `b : Xᘁᘁ ⟶ X` closes `b` up with the coevaluation of
-`Xᘁ` and the evaluation of `X`. -/
+/-- The trace of the right adjoint mate of $`b : X^{\vee\vee} \longrightarrow X` closes {lean}`b` up
+with the coevaluation of {lean}`Xᘁ` and the evaluation of {lean}`X`. -/
 theorem doubleDualTrace_rightAdjointMate {X : C} (b : (Xᘁ : C)ᘁ ⟶ X) :
     doubleDualTrace (bᘁ) =
       η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ (Xᘁ : C) ◁ b ≫ ε_ X (Xᘁ : C) := by
@@ -172,7 +186,7 @@ theorem doubleDualTrace_sub {X : C} (b c : X ⟶ (Xᘁ : C)ᘁ) :
     doubleDualTrace (b - c) = doubleDualTrace b - doubleDualTrace c := by
   rw [sub_eq_add_neg, doubleDualTrace_add, doubleDualTrace_neg, sub_eq_add_neg]
 
-/-- The trace is `R`-linear in an `R`-linear monoidal category. -/
+/-- The trace is {lean}`R`-linear in an {lean}`R`-linear monoidal category. -/
 @[simp]
 theorem doubleDualTrace_smul {R : Type*} [Semiring R] [Linear R C] [MonoidalLinear R C] {X : C}
     (r : R) (b : X ⟶ (Xᘁ : C)ᘁ) : doubleDualTrace (r • b) = r • doubleDualTrace b := by
@@ -180,21 +194,24 @@ theorem doubleDualTrace_smul {R : Type*} [Semiring R] [Linear R C] [MonoidalLine
 
 end Linear
 
-/-- The *squared norm* `Tr(a) · Tr((a⁻¹)ᘁ)` of an object `X` with respect to an isomorphism
-`a : X ≅ Xᘁᘁ` (Etingof–Nikshych–Ostrik, *On fusion categories*, Definition 2.2). For a pivotal
-isomorphism it is `leftDim X ≫ rightDim X` (`TauCeti.squaredNorm_pivotalIsoApp`), and when the
-endomorphisms of `X` are scalars it does not depend on `a` (`TauCeti.squaredNorm_congr`). -/
+/-- The _squared norm_ $`\operatorname{Tr}(a) \cdot \operatorname{Tr}((a^{-1})^{\vee})` of an object
+{lean}`X` with respect to an isomorphism $`a : X \cong X^{\vee\vee}` (Etingof–Nikshych–Ostrik, _On
+fusion categories_, Definition 2.2). For a pivotal isomorphism it is
+$`\operatorname{leftDim}(X) \gg \operatorname{rightDim}(X)`
+({forward}`TauCeti.squaredNorm_pivotalIsoApp`), and when the endomorphisms of {lean}`X` are scalars
+it does not depend on {lean}`a` ({forward}`TauCeti.squaredNorm_congr`). -/
 noncomputable def squaredNorm {X : C} (a : X ≅ (Xᘁ : C)ᘁ) : 𝟙_ C ⟶ 𝟙_ C :=
   doubleDualTrace a.hom ≫ doubleDualTrace (a.invᘁ)
 
-/-- The defining formula of `TauCeti.squaredNorm`. -/
+/-- The defining formula of {name}`TauCeti.squaredNorm`. -/
 theorem squaredNorm_def {X : C} (a : X ≅ (Xᘁ : C)ᘁ) :
     squaredNorm a = doubleDualTrace a.hom ≫ doubleDualTrace (a.invᘁ) :=
   (rfl)
 
-/-- **The squared norm does not depend on the isomorphism** `X ≅ Xᘁᘁ` when every endomorphism
-of `X` is a scalar of a commutative ring `R`: two such isomorphisms differ by a scalar `r`, their
-inverses by its inverse `s`, and the two factors of the squared norm scale by `r` and `s`. -/
+/-- *The squared norm does not depend on the isomorphism* $`X \cong X^{\vee\vee}` when every
+endomorphism of {lean}`X` is a scalar of a commutative ring {lean}`R`: two such isomorphisms differ
+by a scalar $`r`, their inverses by its inverse $`s`, and the two factors of the squared norm scale
+by $`r` and $`s`. -/
 theorem squaredNorm_congr (R : Type w) [CommSemiring R] [Preadditive C] [Linear R C]
     [MonoidalPreadditive C] [MonoidalLinear R C] {X : C}
     (hX : Function.Surjective (algebraMap R (End X))) (a b : X ≅ (Xᘁ : C)ᘁ) :
@@ -229,32 +246,33 @@ section Pivotal
 
 variable [RigidCategory C] [PivotalCategory C]
 
-/-- The right trace of `f : X ⟶ X` is the trace of `f` followed by the pivotal isomorphism. -/
+/-- The right trace of $`f : X \longrightarrow X` is the trace of {lean}`f` followed by the pivotal
+isomorphism. -/
 theorem rightTrace_eq_doubleDualTrace {X : C} (f : X ⟶ X) :
     rightTrace f = doubleDualTrace (f ≫ (pivotalIsoApp X).hom) := by
   rw [rightTrace_eq_pivotalIsoApp, doubleDualTrace_def, comp_whiskerRight, Category.assoc]
 
-/-- The left trace of `f : X ⟶ X` is the trace of the right adjoint mate of the inverse pivotal
-isomorphism followed by `f`. -/
+/-- The left trace of $`f : X \longrightarrow X` is the trace of the right adjoint mate of the
+inverse pivotal isomorphism followed by {lean}`f`. -/
 theorem leftTrace_eq_doubleDualTrace {X : C} (f : X ⟶ X) :
     leftTrace f = doubleDualTrace (((pivotalIsoApp X).inv ≫ f)ᘁ) := by
   rw [leftTrace_eq_pivotalIsoApp, doubleDualTrace_rightAdjointMate,
     MonoidalCategory.whiskerLeft_comp, Category.assoc]
 
-/-- The trace of the pivotal isomorphism `φ_X` is the right dimension of `X`. -/
+/-- The trace of the pivotal isomorphism $`\varphi_X` is the right dimension of {lean}`X`. -/
 @[simp]
 theorem doubleDualTrace_pivotalIsoApp_hom (X : C) :
     doubleDualTrace (pivotalIsoApp X).hom = rightDim X := by
   rw [← rightTrace_id, rightTrace_eq_doubleDualTrace, Category.id_comp]
 
-/-- The trace of the right adjoint mate of `φ_X⁻¹` is the left dimension of `X`. -/
+/-- The trace of the right adjoint mate of $`\varphi_X^{-1}` is the left dimension of {lean}`X`. -/
 @[simp]
 theorem doubleDualTrace_rightAdjointMate_pivotalIsoApp_inv (X : C) :
     doubleDualTrace ((pivotalIsoApp X).invᘁ) = leftDim X := by
   rw [← leftTrace_id, leftTrace_eq_doubleDualTrace, Category.comp_id]
 
-/-- **Comparison with a pivotal structure**: the squared norm of `X` with respect to the pivotal
-isomorphism `φ_X` is `leftDim X ≫ rightDim X`. -/
+/-- *Comparison with a pivotal structure*: the squared norm of {lean}`X` with respect to the pivotal
+isomorphism $`\varphi_X` is {lean}`leftDim X ≫ rightDim X`. -/
 @[simp]
 theorem squaredNorm_pivotalIsoApp (X : C) :
     squaredNorm (pivotalIsoApp X) = leftDim X ≫ rightDim X := by
@@ -271,9 +289,9 @@ variable [Abelian C] [MonoidalPreadditive C] [Linear k C] [MonoidalLinear k C]
 variable {X : C} [Simple X] [FiniteDimensional k (X ⟶ X)]
 
 include k in
-/-- In a finite semisimple category with simple unit over an algebraically closed field, the
-trace of an isomorphism `b : X ⟶ Xᘁᘁ` out of a simple object with finite-dimensional
-endomorphisms is invertible. -/
+/-- In a finite semisimple category with simple unit over an algebraically closed field, the trace
+of an isomorphism $`b : X \longrightarrow X^{\vee\vee}` out of a simple object with
+finite-dimensional endomorphisms is invertible. -/
 theorem isIso_doubleDualTrace [RightRigidCategory C] (b : X ⟶ (Xᘁ : C)ᘁ) [IsIso b] :
     IsIso (doubleDualTrace b) := by
   -- `X` is a right dual of `Xᘁ` through `b`, with evaluation `b ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ`.
@@ -284,9 +302,9 @@ theorem isIso_doubleDualTrace [RightRigidCategory C] (b : X ⟶ (Xᘁ : C)ᘁ) [
   rwa [exactPairingCongrRight_evaluation, asIso_hom, ← doubleDualTrace_def] at this
 
 include k in
-/-- In a finite semisimple category with simple unit over an algebraically closed field, the
-trace of the right adjoint mate of an isomorphism `b : Xᘁᘁ ⟶ X` into a simple object with
-finite-dimensional endomorphisms is invertible. -/
+/-- In a finite semisimple category with simple unit over an algebraically closed field, the trace
+of the right adjoint mate of an isomorphism $`b : X^{\vee\vee} \longrightarrow X` into a simple
+object with finite-dimensional endomorphisms is invertible. -/
 theorem isIso_doubleDualTrace_rightAdjointMate [RigidCategory C] (b : (Xᘁ : C)ᘁ ⟶ X) [IsIso b] :
     IsIso (doubleDualTrace (bᘁ)) := by
   -- `X` is a right dual of `Xᘁ` through `b⁻¹`, with coevaluation `η_ Xᘁ Xᘁᘁ ≫ Xᘁ ◁ b`.
@@ -338,25 +356,26 @@ private theorem exists_iso_doubleDualTrace_rightAdjointMate_inv_eq_id (X : C) [S
             inv_hom_id := by simp [smul_smul, hγ0] }, ?_⟩
   simp [rightAdjointMate_smul, ← hγ, smul_smul, hγ0]
 
-/-- The **normalized isomorphism** `X ≅ Xᘁᘁ` of a simple object `X`: the trace
-`doubleDualTrace a.invᘁ` of the right adjoint mate of its inverse is `𝟙 (𝟙_ C)`
-(`TauCeti.doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv`). Any isomorphism
-`X ≅ Xᘁᘁ` is a scalar multiple of it, and rescaling it changes this trace, so the normalization
-pins it down. -/
+/-- The *normalized isomorphism* $`X \cong X^{\vee\vee}` of a simple object {lean}`X`: the trace
+$`\operatorname{doubleDualTrace}((a^{-1})^{\vee})` of the right adjoint mate of its inverse is
+$`𝟙 (𝟙_C)` ({forward}`TauCeti.doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv`). Any
+isomorphism $`X \cong X^{\vee\vee}` is a scalar multiple of it, and rescaling it changes this trace,
+so the normalization pins it down. -/
 noncomputable def normalizedDoubleDualIso (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     X ≅ (Xᘁ : C)ᘁ :=
   (exists_iso_doubleDualTrace_rightAdjointMate_inv_eq_id k X).choose
 
-/-- The trace of the right adjoint mate of the inverse of the normalized isomorphism `X ≅ Xᘁᘁ` is
-the identity of the unit. -/
+/-- The trace of the right adjoint mate of the inverse of the normalized isomorphism
+$`X \cong X^{\vee\vee}` is the identity of the unit. -/
 @[simp]
 theorem doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv (X : C) [Simple X]
     [FiniteDimensional k (X ⟶ X)] :
     doubleDualTrace ((normalizedDoubleDualIso k X).invᘁ) = 𝟙 (𝟙_ C) :=
   (exists_iso_doubleDualTrace_rightAdjointMate_inv_eq_id k X).choose_spec
 
-/-- **Uniqueness of the normalized isomorphism**: an isomorphism `a : X ≅ Xᘁᘁ` of a simple object
-with `doubleDualTrace a.invᘁ = 𝟙 (𝟙_ C)` is `TauCeti.normalizedDoubleDualIso k X`. -/
+/-- *Uniqueness of the normalized isomorphism*: an isomorphism $`a : X \cong X^{\vee\vee}` of a
+simple object with $`\operatorname{doubleDualTrace}((a^{-1})^{\vee}) = \mathbb{1}_{\mathbb{1}_C}` is
+{lean}`TauCeti.normalizedDoubleDualIso k X`. -/
 theorem eq_normalizedDoubleDualIso {X : C} [Simple X] [FiniteDimensional k (X ⟶ X)]
     (a : X ≅ (Xᘁ : C)ᘁ) (ha : doubleDualTrace (a.invᘁ) = 𝟙 (𝟙_ C)) :
     a = normalizedDoubleDualIso k X := by
@@ -369,31 +388,32 @@ theorem eq_normalizedDoubleDualIso {X : C} [Simple X] [FiniteDimensional k (X �
   rw [smul_left_injective k (id_ne_zero (𝟙_ C)) (ha.trans (one_smul k _).symm), one_smul] at hinv
   exact Iso.ext ((Iso.inv_eq_inv _ _).mp hinv)
 
-/-- The **normalized exact pairing** of `Xᘁ` and a simple object `X`: the pairing of `Xᘁ` with its
-right dual `Xᘁᘁ`, transported along `TauCeti.normalizedDoubleDualIso k X`. Closing up its
-coevaluation with the evaluation of `X` gives `𝟙 (𝟙_ C)`
-(`TauCeti.normalizedExactPairing_coevaluation_comp_evaluation`). -/
+/-- The *normalized exact pairing* of {lean}`Xᘁ` and a simple object {lean}`X`: the pairing of
+{lean}`Xᘁ` with its right dual $`X^{\vee\vee}`, transported along
+{lean}`TauCeti.normalizedDoubleDualIso k X`. Closing up its coevaluation with the evaluation of
+{lean}`X` gives $`𝟙 (𝟙_C)` ({forward}`TauCeti.normalizedExactPairing_coevaluation_comp_evaluation`).
+-/
 @[instance_reducible]
 noncomputable def normalizedExactPairing (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     ExactPairing Xᘁ X :=
   exactPairingCongrRight (normalizedDoubleDualIso k X)
 
-/-- The evaluation `X ⊗ Xᘁ ⟶ 𝟙_ C` of `TauCeti.normalizedExactPairing k X`. -/
+/-- The evaluation {lean}`X ⊗ Xᘁ ⟶ 𝟙_ C` of {lean}`TauCeti.normalizedExactPairing k X`. -/
 @[reassoc]
 theorem normalizedExactPairing_evaluation (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     @ExactPairing.evaluation C _ _ Xᘁ X (normalizedExactPairing k X) =
       (normalizedDoubleDualIso k X).hom ▷ Xᘁ ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) :=
   exactPairingCongrRight_evaluation _
 
-/-- The coevaluation `𝟙_ C ⟶ Xᘁ ⊗ X` of `TauCeti.normalizedExactPairing k X`. -/
+/-- The coevaluation {lean}`𝟙_ C ⟶ Xᘁ ⊗ X` of {lean}`TauCeti.normalizedExactPairing k X`. -/
 @[reassoc]
 theorem normalizedExactPairing_coevaluation (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     @ExactPairing.coevaluation C _ _ Xᘁ X (normalizedExactPairing k X) =
       η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ Xᘁ ◁ (normalizedDoubleDualIso k X).inv :=
   exactPairingCongrRight_coevaluation _
 
-/-- Closing up the coevaluation of `TauCeti.normalizedExactPairing k X` with the evaluation of
-`X` gives the identity of the unit. -/
+/-- Closing up the coevaluation of {lean}`TauCeti.normalizedExactPairing k X` with the evaluation of
+{lean}`X` gives the identity of the unit. -/
 @[simp]
 theorem normalizedExactPairing_coevaluation_comp_evaluation (X : C) [Simple X]
     [FiniteDimensional k (X ⟶ X)] :
@@ -402,8 +422,8 @@ theorem normalizedExactPairing_coevaluation_comp_evaluation (X : C) [Simple X]
     ← doubleDualTrace_rightAdjointMate,
     doubleDualTrace_rightAdjointMate_normalizedDoubleDualIso_inv]
 
-/-- Closing up the coevaluation of `X` with the evaluation of `TauCeti.normalizedExactPairing k X`
-gives the squared norm of `X`. -/
+/-- Closing up the coevaluation of {lean}`X` with the evaluation of
+{lean}`TauCeti.normalizedExactPairing k X` gives the squared norm of {lean}`X`. -/
 @[simp]
 theorem coevaluation_comp_normalizedExactPairing_evaluation (X : C) [Simple X]
     [FiniteDimensional k (X ⟶ X)] :
@@ -419,17 +439,17 @@ section GlobalDim
 
 variable (C) [Preadditive C] [Fintype (SimpleClasses C)]
 
-/-- The *global dimension* `∑ S, squaredNorm (a S)` of a right rigid preadditive category with
-finitely many simple classes, with respect to a family of isomorphisms `a S : S ≅ Sᘁᘁ` for the
-chosen representatives `S` of the simple classes (Etingof–Nikshych–Ostrik, *On fusion
-categories*, Definition 2.2). Under the hypotheses of `TauCeti.normGlobalDim_congr` it does not
-depend on `a`, and it is the global dimension of every pivotal structure
-(`TauCeti.normGlobalDim_eq_globalDim`). -/
+/-- The _global dimension_ {lean}`∑ S, squaredNorm (a S)` of a right rigid preadditive category with
+finitely many simple classes, with respect to a family of isomorphisms
+$`a(S) : S \cong S^{\vee\vee}` for the chosen representatives $`S` of the simple classes
+(Etingof–Nikshych–Ostrik, *On fusion categories*, Definition 2.2). Under the hypotheses of
+{forward}`TauCeti.normGlobalDim_congr` it does not depend on {lean}`a`, and it is the global
+dimension of every pivotal structure ({forward}`TauCeti.normGlobalDim_eq_globalDim`). -/
 noncomputable def normGlobalDim [RightRigidCategory C]
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) : 𝟙_ C ⟶ 𝟙_ C :=
   ∑ S : SimpleClasses C, squaredNorm (a S)
 
-/-- The defining formula of `TauCeti.normGlobalDim`. -/
+/-- The defining formula of {name}`TauCeti.normGlobalDim`. -/
 theorem normGlobalDim_def [RightRigidCategory C]
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
     normGlobalDim C a = ∑ S : SimpleClasses C, squaredNorm (a S) :=
@@ -466,8 +486,8 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [MonoidalPreadditive C] [Linear k
   [MonoidalLinear k C] [HasKernels C] [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)]
 
 include k in
-/-- **The global dimension does not depend on the isomorphisms** `S ≅ Sᘁᘁ`, over an algebraically
-closed field when the endomorphisms of each simple object are finite-dimensional. -/
+/-- *The global dimension does not depend on the isomorphisms* $`S \cong S^{\vee\vee}`, over an
+algebraically closed field when the endomorphisms of each simple object are finite-dimensional. -/
 theorem normGlobalDim_congr [RightRigidCategory C]
     (a b : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
     normGlobalDim C a = normGlobalDim C b :=
@@ -475,9 +495,9 @@ theorem normGlobalDim_congr [RightRigidCategory C]
     (fun S ↦ (bijective_algebraMap_end_of_simple k S.repr).2) a b
 
 include k in
-/-- **Comparison with the pivotal global dimension**: for every pivotal structure, the global
-dimension `∑ S, squaredNorm (a S)` is `TauCeti.globalDim C`, over an algebraically closed field
-when the endomorphisms of each simple object are finite-dimensional. -/
+/-- *Comparison with the pivotal global dimension*: for every pivotal structure, the global
+dimension {lean}`∑ S, squaredNorm (a S)` is {lean}`TauCeti.globalDim C`, over an algebraically
+closed field when the endomorphisms of each simple object are finite-dimensional. -/
 theorem normGlobalDim_eq_globalDim [RigidCategory C] [PivotalCategory C]
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
     normGlobalDim C a = globalDim C := by
@@ -501,7 +521,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
   [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)]
 
 /-- Summed over the simple classes, the coevaluation of each representative followed by its
-normalized evaluation is `globalDim C`. -/
+normalized evaluation is {lean}`globalDim C`. -/
 theorem sum_coevaluation_comp_normalizedExactPairing_evaluation :
     (∑ S : SimpleClasses C,
       η_ S.repr (S.reprᘁ : C) ≫

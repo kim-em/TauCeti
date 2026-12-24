@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import TauCeti.CategoryTheory.ObjectProperty.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonals of families and shift closures
@@ -18,25 +21,28 @@ An object lies in the right orthogonal of a family if every map from each member
 family to that object vanishes. Dually, the left orthogonal is tested by maps to each
 member. For a subfamily indexed by the complement of a set, this gives a support test.
 
-In a preadditive category with a shift by `ℤ`, the condition that every map from `X` to every
-shift `Y⟦n⟧` vanishes describes the left orthogonal of the shifts of `Y`
-(`CategoryTheory.ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff`). Symmetrically, the
-right orthogonal of the shifts of the objects satisfying `P` consists of the `Y` such that every
-map from such an object to every shift of `Y` vanishes
-(`CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_iff`). In a pretriangulated category
-both are triangulated subcategories, by Mathlib's `CategoryTheory.Triangulated.Orthogonal`, and in
-a derived category they express the vanishing of derived `Hom` complexes, since `Hom(X, Y⟦n⟧)` is
-the `n`-th cohomology of `RHom(X, Y)`.
+In a preadditive category with a shift by $`\mathbb{Z}`, the condition that every map from $`X` to
+every shift $`Y[\![n]\!]` vanishes describes the left orthogonal of the shifts of $`Y`
+({forward}`CategoryTheory.ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff`). Symmetrically,
+the right orthogonal of the shifts of the objects satisfying $`P` consists of the $`Y` such that
+every map from such an object to every shift of $`Y` vanishes
+({forward}`CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_iff`). In a pretriangulated
+category both are triangulated subcategories, by Mathlib's
+{module -checked}`Mathlib.CategoryTheory.Triangulated.Orthogonal`, and in a derived category they
+express the vanishing of derived $`\operatorname{Hom}` complexes,
+since $`\operatorname{Hom}(X, Y[\![n]\!])` is the $`n`-th cohomology of
+$`\operatorname{RHom}(X, Y)`.
 
-Both descriptions rest on `CategoryTheory.forall_shift_hom_eq_zero_iff`: every map `X⟦a⟧ ⟶ Y`
-vanishes if and only if every map `X ⟶ Y⟦b⟧` does, where `a + b = 0`.
+Both descriptions rest on {forward}`CategoryTheory.forall_shift_hom_eq_zero_iff`: every map
+$`X[\![a]\!] \to Y` vanishes if and only if every map $`X \to Y[\![b]\!]` does, where $`a + b = 0`.
 
-For an adjunction `F ⊣ G`, the right orthogonal of the image of `P` under `F` is the inverse image
-of the right orthogonal of `P` under `G` (`CategoryTheory.Adjunction.rightOrthogonal_map`). If only
-zero objects are right orthogonal to `P`, then the same holds for the image of `P` if and only if
-`G` detects zero objects (`CategoryTheory.Adjunction.rightOrthogonal_map_le_isZero_iff`). If `F`
-commutes with the shifts, the same criterion holds for the shifts of `P`
-(`CategoryTheory.Adjunction.rightOrthogonal_shiftClosure_map_le_isZero_iff`).
+For an adjunction $`F \dashv G`, the right orthogonal of the image of $`P` under $`F` is the inverse
+image of the right orthogonal of $`P` under $`G`
+({forward}`CategoryTheory.Adjunction.rightOrthogonal_map`). If only zero objects are right
+orthogonal to $`P`, then the same holds for the image of $`P` if and only if $`G` detects zero
+objects ({forward}`CategoryTheory.Adjunction.rightOrthogonal_map_le_isZero_iff`). If $`F` commutes
+with the shifts, the same criterion holds for the shifts of $`P`
+({forward}`CategoryTheory.Adjunction.rightOrthogonal_shiftClosure_map_le_isZero_iff`).
 -/
 
 public section
@@ -82,7 +88,8 @@ namespace CategoryTheory
 
 variable {D : Type*} [Category* D] [HasShift D ℤ] [Preadditive D]
 
-/-- Every map `X⟦a⟧ ⟶ Y` vanishes if and only if every map `X ⟶ Y⟦b⟧` does, where `a + b = 0`. -/
+/-- Every map {lean}`X⟦a⟧ ⟶ Y` vanishes if and only if every map {lean}`X ⟶ Y⟦b⟧` does, where
+$`a + b = 0`. -/
 lemma forall_shift_hom_eq_zero_iff [∀ n : ℤ, (shiftFunctor D n).Additive] (X Y : D) {a b : ℤ}
     (h : a + b = 0) : (∀ φ : X⟦a⟧ ⟶ Y, φ = 0) ↔ ∀ φ : X ⟶ Y⟦b⟧, φ = 0 := by
   let e : Y⟦b⟧⟦a⟧ ≅ Y := (shiftFunctorCompIsoId D b a (by omega)).app Y
@@ -97,8 +104,8 @@ lemma forall_shift_hom_eq_zero_iff [∀ n : ℤ, (shiftFunctor D n).Additive] (X
 
 namespace ObjectProperty
 
-/-- An object lies in the left orthogonal of the shifts of `Y` if and only if every map from it to
-every shift of `Y` vanishes. -/
+/-- An object lies in the left orthogonal of the shifts of {lean}`Y` if and only if every map from
+it to every shift of {lean}`Y` vanishes. -/
 lemma leftOrthogonal_shiftClosure_singleton_iff (X Y : D) :
     ((singleton Y).shiftClosure ℤ).leftOrthogonal X ↔ ∀ (n : ℤ) (φ : X ⟶ Y⟦n⟧), φ = 0 := by
   refine ⟨fun h n φ ↦ h φ ⟨Y, n, Iso.refl _, by simp⟩, ?_⟩
@@ -106,8 +113,8 @@ lemma leftOrthogonal_shiftClosure_singleton_iff (X Y : D) :
   rw [← cancel_mono e.hom, Limits.zero_comp]
   exact h n _
 
-/-- An object lies in the right orthogonal of the shifts of the objects satisfying `P` if and only
-if every map from such an object to every shift of it vanishes. -/
+/-- An object lies in the right orthogonal of the shifts of the objects satisfying {lean}`P` if and
+only if every map from such an object to every shift of it vanishes. -/
 lemma rightOrthogonal_shiftClosure_iff [∀ n : ℤ, (shiftFunctor D n).Additive]
     (P : ObjectProperty D) (Y : D) :
     (P.shiftClosure ℤ).rightOrthogonal Y ↔ ∀ X, P X → ∀ (n : ℤ) (φ : X ⟶ Y⟦n⟧), φ = 0 := by
@@ -146,8 +153,8 @@ theorem ObjectProperty.rightOrthogonal_top : (⊤ : ObjectProperty C).rightOrtho
 variable {F : C ⥤ D} {G : D ⥤ C} (adj : F ⊣ G)
 
 include adj in
-/-- The objects that are right orthogonal to the image of `P` under a left adjoint functor are the
-objects whose image under the right adjoint functor is right orthogonal to `P`. -/
+/-- The objects that are right orthogonal to the image of {lean}`P` under a left adjoint functor are
+the objects whose image under the right adjoint functor is right orthogonal to {lean}`P`. -/
 theorem Adjunction.rightOrthogonal_map (P : ObjectProperty C) :
     (P.map F).rightOrthogonal = P.rightOrthogonal.inverseImage G := by
   ext Y
@@ -163,9 +170,9 @@ theorem Adjunction.rightOrthogonal_map (P : ObjectProperty C) :
     exact Subsingleton.elim _ _
 
 include adj in
-/-- Let `F ⊣ G` be an adjunction, and let `P` be a property of objects such that only zero objects
-are right orthogonal to `P`. Then only zero objects are right orthogonal to the image of `P` under
-`F` if and only if `G` detects zero objects. -/
+/-- Let {lean}`F ⊣ G` be an adjunction, and let {lean}`P` be a property of objects such that only
+zero objects are right orthogonal to {lean}`P`. Then only zero objects are right orthogonal to the
+image of {lean}`P` under {lean}`F` if and only if {lean}`G` detects zero objects. -/
 theorem Adjunction.rightOrthogonal_map_le_isZero_iff {P : ObjectProperty C}
     (hP : P.rightOrthogonal ≤ IsZero) :
     (P.map F).rightOrthogonal ≤ IsZero ↔ ∀ Y : D, IsZero (G.obj Y) → IsZero Y := by
@@ -173,10 +180,11 @@ theorem Adjunction.rightOrthogonal_map_le_isZero_iff {P : ObjectProperty C}
   exact ⟨fun h Y hY ↦ h Y fun X f _ ↦ hY.eq_of_tgt f 0, fun h Y hY ↦ h Y (hP _ hY)⟩
 
 include adj in
-/-- **Weak generators and adjoint functors.** Let `P` be a property of objects of `C` such that only
-zero objects are right orthogonal to the shifts of `P`. Let `F : C ⥤ D` be a functor that commutes
-with the shifts and has a right adjoint `G`. Then only zero objects are right orthogonal to the
-shifts of the image of `P` if and only if `G` detects zero objects. -/
+/-- *Weak generators and adjoint functors.* Let {lean}`P` be a property of objects of {lean}`C` such
+that only zero objects are right orthogonal to the shifts of {lean}`P`. Let {lean}`F : C ⥤ D` be a
+functor that commutes with the shifts and has a right adjoint {lean}`G`. Then only zero objects are
+right orthogonal to the shifts of the image of {lean}`P` if and only if {lean}`G` detects zero
+objects. -/
 theorem Adjunction.rightOrthogonal_shiftClosure_map_le_isZero_iff {A : Type*} [AddMonoid A]
     [HasShift C A] [HasShift D A] [F.CommShift A] {P : ObjectProperty C}
     (hP : (P.shiftClosure A).rightOrthogonal ≤ IsZero) :

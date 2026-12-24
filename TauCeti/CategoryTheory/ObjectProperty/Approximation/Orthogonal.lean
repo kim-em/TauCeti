@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.ExtOrthogonal
 import TauCeti.CategoryTheory.Exact.ExtOrthogonal.Opposite
 
+set_option doc.verso true
+
 /-!
 # Approximations in positive Ext orthogonals
 
@@ -20,7 +22,7 @@ when the property coresolves a separator.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §5.
 -/
 

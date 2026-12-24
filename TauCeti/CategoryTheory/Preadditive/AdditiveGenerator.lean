@@ -7,40 +7,47 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive generators
 
-An object `G` of a preadditive category with finite biproducts is an **additive generator** if
-`add G = C`: every object is a direct summand of a finite biproduct `Gⁿ` of copies of `G`, that is,
-lies in the additive closure `TauCeti.additiveClosure G`. In the category `mod A` of finitely
-generated modules over an Artin algebra, an additive generator exists exactly when `A` is
-representation-finite; its endomorphism ring is an Auslander algebra, Morita equivalent to the
-Auslander algebra of `A` (the endomorphism ring of a basic additive generator).
+An object $`G` of a preadditive category with finite biproducts is an *additive generator* if
+$`\operatorname{add}(G) = C`: every object is a direct summand of a finite biproduct $`G^n` of
+copies of $`G`, that is, lies in the additive closure {name}`TauCeti.additiveClosure` of $`G`. In
+the category $`\operatorname{mod}(A)` of finitely generated modules over an Artin algebra, an
+additive generator exists exactly when $`A` is representation-finite; its endomorphism ring is an
+Auslander algebra, Morita equivalent to the Auslander algebra of $`A` (the endomorphism ring of a
+basic additive generator).
 
 Additive generators are invariant under isomorphism and under adding direct summands, and an
 equivalence of categories carries them to additive generators. In a Krull-Schmidt category they
 are described through indecomposable objects, in
-`TauCeti.CategoryTheory.Preadditive.KrullSchmidt.AdditiveGenerator`.
+{module -checked}`TauCeti.CategoryTheory.Preadditive.KrullSchmidt.AdditiveGenerator`.
 
 ## Main definitions
 
-* `TauCeti.IsAdditiveGenerator`: `add G = C`, every object is a direct summand of some `Gⁿ`.
+* {forward}`TauCeti.IsAdditiveGenerator`: $`\operatorname{add}(G) = C`, every object is a direct
+  summand of some $`G^n`.
 
 ## Main results
 
-* `TauCeti.isAdditiveGenerator_def`, `TauCeti.isAdditiveGenerator_iff` and
-  `TauCeti.additiveClosure_eq_top_iff`: the definition, unfolded, and as `add G = ⊤`.
-* `TauCeti.IsAdditiveGenerator.of_additiveClosure`: if `G ∈ add G'` and `G` is an additive
-  generator, so is `G'`; in particular `CategoryTheory.Retract.isAdditiveGenerator` and
-  `TauCeti.IsAdditiveGenerator.of_iso`.
-* `CategoryTheory.Functor.isAdditiveGenerator_obj`: an essentially surjective functor preserving
-  finite products carries additive generators to additive generators, and
-  `CategoryTheory.Functor.isAdditiveGenerator_obj_iff`: an equivalence reflects them.
+* {forward}`TauCeti.isAdditiveGenerator_def`, {forward}`TauCeti.isAdditiveGenerator_iff` and
+  {forward}`TauCeti.additiveClosure_eq_top_iff`: the definition, unfolded, and as
+  $`\operatorname{add}(G) = \top`.
+* {forward}`TauCeti.IsAdditiveGenerator.of_additiveClosure`: if $`G \in \operatorname{add}(G')` and
+  $`G` is an additive generator, so is $`G'`; in particular
+  {forward}`CategoryTheory.Retract.isAdditiveGenerator` and
+  {forward}`TauCeti.IsAdditiveGenerator.of_iso`.
+* {forward}`CategoryTheory.Functor.isAdditiveGenerator_obj`: an essentially surjective functor
+  preserving finite products carries additive generators to additive generators, and
+  {forward}`CategoryTheory.Functor.isAdditiveGenerator_obj_iff`: an equivalence reflects them.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995).
 -/
 
@@ -56,16 +63,16 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- An object `G` is an **additive generator** if `add G = C`: every object is a direct summand of
-a finite biproduct of copies of `G`. -/
+/-- An object {lean}`G` is an *additive generator* if $`\operatorname{add}(G) = C`: every object is
+a direct summand of a finite biproduct of copies of {lean}`G`. -/
 def IsAdditiveGenerator (G : C) : Prop :=
   ∀ X : C, additiveClosure G X
 
-/-- The definition of an additive generator: every object lies in `add G`. -/
+/-- The definition of an additive generator: every object lies in $`\operatorname{add}(G)`. -/
 theorem isAdditiveGenerator_def {G : C} : IsAdditiveGenerator G ↔ ∀ X : C, additiveClosure G X :=
   Iff.rfl
 
-/-- The unfolded definition of an additive generator: every object is a retract of some `Gⁿ`. -/
+/-- The unfolded definition of an additive generator: every object is a retract of some $`G^n`. -/
 theorem isAdditiveGenerator_iff {G : C} :
     IsAdditiveGenerator G ↔ ∀ X : C, ∃ n : ℕ, Nonempty (Retract X (⨁ fun _ : Fin n ↦ G)) :=
   forall_congr' fun _ ↦ additiveClosure_iff
@@ -92,14 +99,15 @@ namespace IsAdditiveGenerator
 
 variable {G G' : C}
 
-/-- If an additive generator `G` lies in `add G'`, then `G'` is an additive generator. -/
+/-- If an additive generator {lean}`G` lies in $`\operatorname{add}(G')`, then {lean}`G'` is an
+additive generator. -/
 theorem of_additiveClosure (hG : IsAdditiveGenerator G) (h : TauCeti.additiveClosure G' G) :
     IsAdditiveGenerator G' :=
   fun X ↦ additiveClosure_le_iff.2 h X (hG X)
 
 end IsAdditiveGenerator
 
-/-- **An object having an additive generator as a direct summand is an additive generator.** -/
+/-- *An object having an additive generator as a direct summand is an additive generator.* -/
 theorem _root_.CategoryTheory.Retract.isAdditiveGenerator {G G' : C} (h : Retract G G')
     (hG : IsAdditiveGenerator G) : IsAdditiveGenerator G' :=
   hG.of_additiveClosure ((additiveClosure G').prop_of_retract h (additiveClosure_self G'))
@@ -108,7 +116,7 @@ namespace IsAdditiveGenerator
 
 variable {G G' : C}
 
-/-- **Additive generators are invariant under isomorphism.** -/
+/-- *Additive generators are invariant under isomorphism.* -/
 theorem of_iso (hG : IsAdditiveGenerator G) (e : G ≅ G') : IsAdditiveGenerator G' :=
   (Retract.ofIso e).isAdditiveGenerator hG
 
@@ -138,7 +146,7 @@ theorem isAdditiveGenerator_obj (F : C ⥤ D) [PreservesFiniteProducts F] [F.Ess
   fun Y ↦ (additiveClosure _).prop_of_iso (F.objObjPreimageIso Y)
     (F.additiveClosure_le_inverseImage G _ (hG.additiveClosure _))
 
-/-- **Additive generators are invariant under equivalences of categories.** -/
+/-- *Additive generators are invariant under equivalences of categories.* -/
 @[simp]
 theorem isAdditiveGenerator_obj_iff (F : C ⥤ D) [F.IsEquivalence] (G : C) :
     IsAdditiveGenerator (F.obj G) ↔ IsAdditiveGenerator G :=

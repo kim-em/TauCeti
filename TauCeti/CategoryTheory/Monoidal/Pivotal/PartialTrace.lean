@@ -7,36 +7,48 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left partial traces in a pivotal category
 
-In a pivotal category `C`, closing the first factor `X` of a morphism `h : X ⊗ Y ⟶ X ⊗ Z` using the
-coevaluation of `pivotalExactPairing X` and the evaluation `ε_ X Xᘁ` yields the *left partial
-trace* `TauCeti.leftPartialTrace h : Y ⟶ Z`.
+In a pivotal category $`C`, closing the first factor $`X` of a morphism
+$`h : X \otimes Y \longrightarrow X \otimes Z` using the coevaluation of
+$`\operatorname{pivotalExactPairing}(X)` and the evaluation $`\varepsilon_{X, X^{\vee}}` yields the
+*left partial trace* {forward}`TauCeti.leftPartialTrace` $`h`, a morphism $`Y \longrightarrow Z`.
 
-This is the partial-trace operation underlying `TauCeti.leftTrace_tensorObj` (in
-`TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor`, together with
-`TauCeti.leftTrace_leftPartialTrace` and `TauCeti.leftPartialTrace_tensorObj`). The left partial
-trace is natural in the untraced variables `Y` and `Z`, cyclic in the traced variable `X`, and
-compatible with tensoring an untouched factor on the right. In a preadditive or `R`-linear monoidal
-category it is additive, `R`-linear, and decomposes over binary biproducts in the traced variable.
+This is the partial-trace operation underlying
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor")}`TauCeti.leftTrace_tensorObj` (in
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor`, together with
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor")}`TauCeti.leftTrace_leftPartialTrace`
+and
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor")}`TauCeti.leftPartialTrace_tensorObj`).
+The left partial trace is natural in the untraced variables $`Y` and $`Z`, cyclic in the traced
+variable $`X`, and compatible with tensoring an untouched factor on the right. In a preadditive or
+$`R`-linear monoidal category it is additive, $`R`-linear, and decomposes over binary biproducts in
+the traced variable.
 
 ## Main declarations
 
-* `TauCeti.leftPartialTrace`: the left partial trace of `h : X ⊗ Y ⟶ X ⊗ Z` over `X`;
-* `TauCeti.leftPartialTrace_whiskerLeft_comp` and `TauCeti.leftPartialTrace_comp_whiskerLeft`:
-  naturality in the untraced factor;
-* `TauCeti.leftPartialTrace_whiskerRight_comp` and `TauCeti.leftPartialTrace_conj_whiskerRight`:
-  cyclicity and isomorphism invariance in the traced factor;
-* `TauCeti.leftPartialTrace_whiskerRight`: compatibility with an untouched factor on the right;
-* `TauCeti.leftPartialTrace_biprod`: decomposition over a binary biproduct in the traced factor.
+* {forward}`TauCeti.leftPartialTrace`: the left partial trace of
+  $`h : X \otimes Y \longrightarrow X \otimes Z` over $`X`;
+* {forward}`TauCeti.leftPartialTrace_whiskerLeft_comp` and
+  {forward}`TauCeti.leftPartialTrace_comp_whiskerLeft`: naturality in the untraced factor;
+* {forward}`TauCeti.leftPartialTrace_whiskerRight_comp` and
+  {forward}`TauCeti.leftPartialTrace_conj_whiskerRight`: cyclicity and isomorphism invariance in the
+  traced factor;
+* {forward}`TauCeti.leftPartialTrace_whiskerRight`: compatibility with an untouched factor on the
+  right;
+* {forward}`TauCeti.leftPartialTrace_biprod`: decomposition over a binary biproduct in the traced
+  factor.
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 8.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 8.13
 -/
 
 public section
@@ -49,9 +61,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C] [PivotalCategory C]
 
-/-- The *left partial trace* of a morphism `h : X ⊗ Y ⟶ X ⊗ Z` over `X` in a pivotal category,
-closing the `X`-factor with the coevaluation of `pivotalExactPairing X` and the evaluation
-`ε_ X Xᘁ`. -/
+/-- The _left partial trace_ of a morphism $`h : X \otimes Y \longrightarrow X \otimes Z` over
+{lean}`X` in a pivotal category, closing the {lean}`X`-factor with the coevaluation of
+{lean}`pivotalExactPairing X` and the evaluation {lean}`ε_ X Xᘁ`. -/
 noncomputable def leftPartialTrace {X Y Z : C} (h : X ⊗ Y ⟶ X ⊗ Z) : Y ⟶ Z :=
   (λ_ Y).inv ≫
     @coevaluation C _ _ Xᘁ X (pivotalExactPairing X) ▷ Y ≫ (α_ Xᘁ X Y).hom ≫
@@ -81,7 +93,8 @@ theorem leftPartialTrace_comp_whiskerLeft {X Y Z Z' : C} (h : X ⊗ Y ⟶ X ⊗ 
     associator_inv_naturality_right_assoc, whisker_exchange_assoc, leftUnitor_naturality]
   simp only [Category.assoc]
 
-/-- The left partial trace of `X ◁ f` is left action by `leftDim X` followed by `f`. -/
+/-- The left partial trace of {lean}`X ◁ f` is left action by {lean}`leftDim X` followed by
+{lean}`f`. -/
 theorem leftPartialTrace_whiskerLeft {X Y Z : C} (f : Y ⟶ Z) :
     leftPartialTrace (X ◁ f) = (λ_ Y).inv ≫ leftDim X ▷ Y ≫ (λ_ Y).hom ≫ f := by
   rw [leftPartialTrace_def, ← associator_naturality_right_assoc, ← whisker_exchange_assoc,
@@ -95,7 +108,7 @@ theorem leftPartialTrace_whiskerLeft {X Y Z : C} (f : Y ⟶ Z) :
     _ = (λ_ Y).inv ≫ leftDim X ▷ Y ≫ (λ_ Y).hom ≫ f := by
       rw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc, leftUnitor_naturality]
 
-/-- The left partial trace of the identity on `X ⊗ Y` is left action by `leftDim X`. -/
+/-- The left partial trace of the identity on $`X \otimes Y` is left action by {lean}`leftDim X`. -/
 theorem leftPartialTrace_id (X Y : C) :
     leftPartialTrace (𝟙 (X ⊗ Y)) = (λ_ Y).inv ≫ leftDim X ▷ Y ≫ (λ_ Y).hom := by
   simpa [MonoidalCategory.whiskerLeft_id] using leftPartialTrace_whiskerLeft (X := X) (𝟙 Y)
@@ -110,8 +123,8 @@ theorem leftPartialTrace_unit {Y Z : C} (h : 𝟙_ C ⊗ Y ⟶ 𝟙_ C ⊗ Z) :
   rw [leftPartialTrace_whiskerLeft, leftDim_unit, id_whiskerRight, Category.id_comp,
     Iso.inv_hom_id_assoc]
 
-/-- **Cyclicity of the left partial trace in the traced factor**:
-`leftPartialTrace (f ▷ Y ≫ h) = leftPartialTrace (h ≫ f ▷ Z)`. -/
+/-- *Cyclicity of the left partial trace in the traced factor*:
+{lean}`leftPartialTrace (f ▷ Y ≫ h) = leftPartialTrace (h ≫ f ▷ Z)`. -/
 theorem leftPartialTrace_whiskerRight_comp {X₁ X₂ Y Z : C} (f : X₁ ⟶ X₂)
     (h : X₂ ⊗ Y ⟶ X₁ ⊗ Z) :
     leftPartialTrace (f ▷ Y ≫ h) = leftPartialTrace (h ≫ f ▷ Z) := by
@@ -145,7 +158,7 @@ theorem leftPartialTrace_conj_whiskerRight {X₁ X₂ Y Z : C} (e : X₁ ≅ X�
   rw [leftPartialTrace_whiskerRight_comp, Category.assoc, ← comp_whiskerRight, e.hom_inv_id,
     id_whiskerRight, Category.comp_id]
 
-/-- An untouched factor `W` on the right pulls out of the left partial trace. -/
+/-- An untouched factor {lean}`W` on the right pulls out of the left partial trace. -/
 theorem leftPartialTrace_whiskerRight {X Y Z : C} (h : X ⊗ Y ⟶ X ⊗ Z) (W : C) :
     leftPartialTrace ((α_ X Y W).inv ≫ h ▷ W ≫ (α_ X Z W).hom) = leftPartialTrace h ▷ W := by
   rw [leftPartialTrace_def, leftPartialTrace_def]
@@ -213,7 +226,7 @@ theorem leftPartialTrace_biprod {X₁ X₂ Y Z : C} [HasBinaryBiproduct X₁ X�
 
 variable {R : Type*} [Semiring R] [Linear R C] [MonoidalLinear R C]
 
-/-- The left partial trace is `R`-linear in an `R`-linear monoidal category. -/
+/-- The left partial trace is {lean}`R`-linear in an {lean}`R`-linear monoidal category. -/
 @[simp]
 theorem leftPartialTrace_smul {X Y Z : C} (r : R) (f : X ⊗ Y ⟶ X ⊗ Z) :
     leftPartialTrace (r • f) = r • leftPartialTrace f := by

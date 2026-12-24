@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite free modules over preadditive categories
@@ -41,7 +44,8 @@ variable (C) in
 /-- A finite free module is isomorphic to a finite coproduct of representable modules. -/
 def isFiniteFree : ObjectProperty (ModCat.{v} C) := fun F ↦ IsFiniteSumOfRepresentables F.obj
 
-/-- A finite free module admits an isomorphism to a coproduct indexed by some `Fin n`. -/
+/-- A finite free module admits an isomorphism to a coproduct indexed by some {forward_lean}`Fin n`.
+-/
 theorem isFiniteFree_def {F : ModCat.{v} C} :
     isFiniteFree C F ↔
       ∃ (n : ℕ) (Y : Fin n → C), Nonempty (F ≅ ∐ fun j ↦ (yoneda C).obj (Y j)) := by

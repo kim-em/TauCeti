@@ -7,13 +7,15 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Equational flatness of modules over preadditive categories
 
 A finite relation in a contravariant additive functor is trivial if its elements
 are combinations of a new family of elements with coefficients annihilating the
 original row of morphisms. Flatness means that every finite relation is trivial.
-This is the condition in Oberst and Röhrl, *Flat and coherent functors*,
+This is the condition in Oberst and Röhrl, _Flat and coherent functors_,
 Theorem 3.2 (4), for abelian-group-valued functors. Its formulation requires
 no smallness hypothesis and allows the value and morphism universes to differ.
 
@@ -33,8 +35,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A finite relation is trivial when the elements `y j` are combinations of a family `z i`
-through a matrix of morphisms whose composite with the relation row `β` is zero. -/
+/-- A finite relation is trivial when the elements $`y(j)` are combinations of a family $`z(i)`
+through a matrix of morphisms whose composite with the relation row {lean}`β` is zero. -/
 def IsTrivialRelation (F : ModCat.{w} C) {X : C} {n : ℕ} {Y : Fin n → C}
     (β : ∀ j, X ⟶ Y j) (y : ∀ j, F.obj.obj (op (Y j))) : Prop :=
   ∃ (m : ℕ) (Z : Fin m → C) (z : ∀ i, F.obj.obj (op (Z i))) (α : ∀ i j, Y j ⟶ Z i),

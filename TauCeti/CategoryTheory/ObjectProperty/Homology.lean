@@ -10,30 +10,34 @@ public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 
 import TauCeti.CategoryTheory.ObjectProperty.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Object properties of homology
 
-A property closed under subobjects and quotients, for instance a Serre class, passes from the
-middle object of a short complex to its homology, and so from the degree-`i` term of a complex to
-its degree-`i` homology. The consequence for left derived functors,
-`CategoryTheory.ObjectProperty.prop_leftDerived_obj`, is in
-`TauCeti.CategoryTheory.Abelian.LeftDerived`.
+A property closed under subobjects and quotients, for instance a Serre class, passes from the middle
+object of a short complex to its homology, and so from the degree-$`i` term of a complex to its
+degree-$`i` homology. The consequence for left derived functors,
+{name (scope := "TauCeti.CategoryTheory.Abelian.LeftDerived")}`CategoryTheory.ObjectProperty.prop_leftDerived_obj`,
+is in {module -checked}`TauCeti.CategoryTheory.Abelian.LeftDerived`.
 
-More generally, a property closed under kernels and cokernels — for instance a weak Serre
-class — passes to the homology of a short complex whenever all three objects of the short complex
-lie in the class, since the homology is isomorphic to `cokernel (kernel.lift S.g S.f S.zero)`.
+More generally, a property closed under kernels and cokernels — for instance a weak Serre class —
+passes to the homology of a short complex whenever all three objects of the short complex lie in the
+class, since the homology is isomorphic to
+{lean}`fun {C : Type} [CategoryTheory.Category C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : CategoryTheory.ShortComplex C) [CategoryTheory.Limits.HasKernel S.g] [CategoryTheory.Limits.HasCokernel (CategoryTheory.Limits.kernel.lift S.g S.f S.zero)] => CategoryTheory.Limits.cokernel (CategoryTheory.Limits.kernel.lift S.g S.f S.zero)`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.prop_homology_of_prop_X₂`: the homology of a short complex lies
-  in a class closed under subobjects and quotients if its middle object does.
-* `CategoryTheory.ObjectProperty.prop_homology`: the same for the homology of a complex.
-* `CategoryTheory.ObjectProperty.prop_homology_of_prop_X₁_of_prop_X₂_of_prop_X₃`: the homology
-  of a short complex lies in a class closed under kernels and cokernels if all three terms of the
-  short complex do.
-* `CategoryTheory.ObjectProperty.prop_homology_of_prop_X_prev_X_next`: the same for the homology
-  of a homological complex.
+* {forward}`CategoryTheory.ObjectProperty.prop_homology_of_prop_X₂`: the homology of a short complex
+  lies in a class closed under subobjects and quotients if its middle object does.
+* {forward}`CategoryTheory.ObjectProperty.prop_homology`: the same for the homology of a complex.
+* {forward}`CategoryTheory.ObjectProperty.prop_homology_of_prop_X₁_of_prop_X₂_of_prop_X₃`: the
+  homology of a short complex lies in a class closed under kernels and cokernels if all three terms
+  of the short complex do.
+* {forward}`CategoryTheory.ObjectProperty.prop_homology_of_prop_X_prev_X_next`: the same for the
+  homology of a homological complex.
 -/
 
 public section
@@ -74,15 +78,16 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] (P : ObjectProperty 
 
 /-- The homology of a short complex lies in a class of objects closed under kernels and
 cokernels, such as a weak Serre class, whenever all three terms of the short complex do: the
-homology identifies with `cokernel (kernel.lift S.g S.f S.zero)`. -/
+homology identifies with {lean}`cokernel (kernel.lift S.g S.f S.zero)`. -/
 lemma prop_homology_of_prop_X₁_of_prop_X₂_of_prop_X₃ {S : ShortComplex C} [S.HasHomology]
     [HasKernel S.g] [HasCokernel (kernel.lift S.g S.f S.zero)]
     (h₁ : P S.X₁) (h₂ : P S.X₂) (h₃ : P S.X₃) : P S.homology :=
   P.prop_of_iso S.homologyIsoCokernelLift.symm
     (P.prop_cokernel (kernel.lift S.g S.f S.zero) h₁ (P.prop_kernel S.g h₂ h₃))
 
-/-- A property closed under kernels and cokernels passes to the degree-`i` homology of a
-homological complex whenever the terms at `c.prev i`, `i`, and `c.next i` lie in the class. -/
+/-- A property closed under kernels and cokernels passes to the degree-{lean}`i` homology of a
+homological complex whenever the terms at {lean}`c.prev i`, {lean}`i`, and {lean}`c.next i` lie in
+the class. -/
 lemma prop_homology_of_prop_X_prev_X_next {ι : Type*} {c : ComplexShape ι}
     (K : HomologicalComplex C c) (i : ι) [K.HasHomology i]
     [HasKernel (K.sc i).g] [HasCokernel (kernel.lift (K.sc i).g (K.sc i).f (K.sc i).zero)]

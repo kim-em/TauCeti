@@ -7,14 +7,19 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative families on tensor powers
 
-A morphism `f : X ⟶ M` into a monoid object extends uniquely to morphisms
-`tensorPow X n ⟶ M` that preserve the empty tensor and the concatenation of two blocks.
-`tensorPowLift` constructs this extension by iterated multiplication; `tensorPowLiftEquiv`
-expresses its universal property as an equivalence with multiplicative families.
+A morphism $`f : X \longrightarrow M` into a monoid object extends uniquely to morphisms
+$`\operatorname{tensorPow}(X, n) \longrightarrow M` that preserve the empty tensor and the
+concatenation of two blocks. {forward (full := TauCeti.tensorPowLift)}`tensorPowLift` constructs
+this extension by iterated multiplication;
+{forward (full := TauCeti.tensorPowLiftEquiv)}`tensorPowLiftEquiv` expresses its universal property
+as an equivalence with multiplicative families.
 
 This is the degreewise universal property of the tensor algebra. It applies in particular to
 DG bimodules with their balanced tensor product, without imposing commutativity on the middle
@@ -24,7 +29,7 @@ No coproduct or derived replacement is constructed here.
 
 ## References
 
-* B. Keller, *Deformed Calabi--Yau completions*, Section 4, for tensor algebras of DG bimodules.
+* B. Keller, _Deformed Calabi--Yau completions_, Section 4, for tensor algebras of DG bimodules.
 -/
 
 public section
@@ -97,7 +102,7 @@ theorem tensorPowMap_tensorPowLift (g : X ⟶ Y) (f : Y ⟶ M) (n : ℕ) :
 /-- A unit-preserving multiplicative family of maps from tensor powers into a monoid object.
 All components are constrained by the unit and concatenation laws. -/
 structure TensorPowHom (X M : C) [MonObj M] where
-  /-- The map on tensors of length `n`. -/
+  /-- The map on tensors of length {lean}`n`. -/
   app (n : ℕ) : tensorPow X n ⟶ M
   /-- The empty tensor maps to the unit. -/
   app_zero : app 0 = η[M]

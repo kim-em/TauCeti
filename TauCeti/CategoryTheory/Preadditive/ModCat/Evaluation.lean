@@ -13,6 +13,8 @@ import Mathlib.Algebra.Category.Grp.FilteredColimits
 import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Evaluation of modules over a preadditive category
 
@@ -47,8 +49,8 @@ theorem forgetEval_map_apply (X : C) {M N : ModCat.{w} C}
     (m : M ⟶ N) (x : (forgetEval X).obj M) :
     (forgetEval X).map m x = m.hom.app (op X) x := (rfl)
 
-/-- The Yoneda equivalence identifies maps out of the representable at `X` with evaluation
-at `X`, naturally in the target module. The lift allows the universe of module morphisms
+/-- The Yoneda equivalence identifies maps out of the representable at {lean}`X` with evaluation
+at {lean}`X`, naturally in the target module. The lift allows the universe of module morphisms
 to exceed that of module values. -/
 def coyonedaObjYonedaIsoForgetEvalCompUliftFunctor (X : C) :
     coyoneda.obj (op ((yoneda C).obj X)) ≅ forgetEval X ⋙ uliftFunctor.{u} :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 import TauCeti.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of internal-Hom comparisons in a monoidal functor
 

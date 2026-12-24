@@ -9,27 +9,30 @@ public import TauCeti.CategoryTheory.Monoidal.Pivotal.Trace
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Simple
 public import TauCeti.CategoryTheory.Semisimple.Basic
 
+set_option doc.verso true
+
 /-!
 # Nondegeneracy of categorical traces
 
-Let `C` be a finite semisimple pivotal category, linear over a commutative semiring `R`. The left
-and right dimensions of a nonzero object `X` with scalar endomorphisms over `R` (the structure map
-`algebraMap R (End X)` is surjective) are nonzero. Indeed, the coevaluation of `X` is nonzero, so
-it splits on some simple summand of the unit, and Frobenius reciprocity makes every retraction
-there a scalar multiple of the pivotal evaluation.
+Let $`C` be a finite semisimple pivotal category, linear over a commutative semiring $`R`. The left
+and right dimensions of a nonzero object $`X` with scalar endomorphisms over $`R` (the structure map
+{name}`algebraMap` from $`R` to $`\operatorname{End}(X)` is surjective) are nonzero. Indeed, the
+coevaluation of $`X` is nonzero, so it splits on some simple summand of the unit, and Frobenius
+reciprocity makes every retraction there a scalar multiple of the pivotal evaluation.
 
 Consequently, when every simple object has scalar endomorphisms, the trace pairings on morphism
-spaces are nondegenerate: every nonzero morphism `f : X ⟶ Y` has a partner `g : Y ⟶ X` with
-nonzero trace of `f ≫ g`. This is the cancellation principle needed to deduce identities of
-morphisms from identities of categorical traces.
+spaces are nondegenerate: every nonzero morphism $`f : X \longrightarrow Y` has a partner
+$`g : Y \longrightarrow X` with nonzero trace of $`f \gg g`. This is the cancellation principle
+needed to deduce identities of morphisms from identities of categorical traces.
 
 No braiding, simple unit, finiteness of the set of simple classes, or characteristic assumption is
 needed. Over an algebraically closed field, a simple object with finite-dimensional endomorphisms
-has scalar endomorphisms by Schur's lemma (`TauCeti.bijective_algebraMap_end_of_simple`).
+has scalar endomorphisms by Schur's lemma
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`).
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 8.10
 -/
 
 public section

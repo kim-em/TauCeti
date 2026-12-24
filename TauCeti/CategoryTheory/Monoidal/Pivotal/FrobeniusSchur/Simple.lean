@@ -8,46 +8,53 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Tensor.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second Frobenius–Schur indicators of simple objects
 
-For an object `V` with a right dual in a `k`-linear monoidal category, Frobenius reciprocity
-identifies the invariant space `𝟙_ C ⟶ tensorPow V 2` with `Vᘁ ⟶ V`
-(`TauCeti.homTensorPowTwoLinearEquiv`).
+For an object $`V` with a right dual in a $`k`-linear monoidal category, Frobenius reciprocity
+identifies the invariant space $`𝟙_C \longrightarrow \operatorname{tensorPow}(V, 2)` with
+$`V^\vee \longrightarrow V` ({name}`TauCeti.homTensorPowTwoLinearEquiv`).
 
-In a `k`-linear pivotal category with kernels, Schur's lemma controls this hom space whenever `V`
-and `Vᘁ` are simple (which holds automatically for `Vᘁ` when `C` is abelian, by the instance
-`TauCeti.simple_rightDual` of `TauCeti.CategoryTheory.Monoidal.Rigid.Simple`, which this file does
-not import):
+In a $`k`-linear pivotal category with kernels, Schur's lemma controls this hom space whenever $`V`
+and $`V^\vee` are simple (which holds automatically for $`V^\vee` when $`C` is abelian, by the
+instance {name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Simple")}`TauCeti.simple_rightDual`
+of {module -checked}`TauCeti.CategoryTheory.Monoidal.Rigid.Simple`, which this file does not
+import):
 
-* If `V` is not isomorphic to `Vᘁ`, then `Vᘁ ⟶ V` is zero and `ν₂(V) = 0` over any commutative
-  ring `k` (`TauCeti.frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso`).
-* Over an algebraically closed field `k` (of any characteristic), if `V ≅ Vᘁ` and `V ⟶ V` is
-  finite-dimensional, then `𝟙_ C ⟶ tensorPow V 2` is one-dimensional and `E_V^{(2)}` is an
-  involution on it, so `ν₂(V) = 1` or `ν₂(V) = -1`
-  (`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso`).
+* If $`V` is not isomorphic to $`V^\vee`, then $`V^\vee \longrightarrow V` is zero and
+  $`\nu_2(V) = 0` over any commutative ring $`k`
+  ({forward}`TauCeti.frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso`).
+* Over an algebraically closed field $`k` (of any characteristic), if $`V \cong V^\vee` and
+  $`V \longrightarrow V` is finite-dimensional, then
+  $`𝟙_C \longrightarrow \operatorname{tensorPow}(V, 2)` is one-dimensional and $`E_V^{(2)}` is an
+  involution on it, so $`\nu_2(V) = 1` or $`\nu_2(V) = -1`
+  ({forward}`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso`).
 
-Combining the two cases gives the Ng–Schauenburg trichotomy `ν₂(V) ∈ {1, 0, -1}`
-(`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one`) and the self-duality
-criterion `ν₂(V) ≠ 0 ↔ Nonempty (V ≅ Vᘁ)` (`TauCeti.frobeniusSchurIndicator_two_ne_zero_iff`),
-valid in arbitrary characteristic.
+Combining the two cases gives the Ng–Schauenburg trichotomy $`\nu_2(V) \in \{1, 0, -1\}`
+({forward}`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one`) and the
+self-duality criterion $`\nu_2(V) \ne 0 \iff \operatorname{Nonempty}(V \cong V^\vee)`
+({forward}`TauCeti.frobeniusSchurIndicator_two_ne_zero_iff`), valid in arbitrary characteristic.
 
 ## Main declarations
 
-* `TauCeti.frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso` and
-  `TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso`: the non-self-dual
-  and self-dual cases for `ν₂(V)`;
-* `TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one`: the trichotomy
-  `ν₂(V) = 1 ∨ ν₂(V) = 0 ∨ ν₂(V) = -1` for simple objects;
-* `TauCeti.frobeniusSchurIndicator_two_ne_zero_iff` and
-  `TauCeti.frobeniusSchurIndicator_two_eq_zero_iff`: `ν₂(V) ≠ 0` iff `V ≅ Vᘁ`.
+* {forward}`TauCeti.frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso` and
+  {forward}`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso`: the
+  non-self-dual and self-dual cases for $`\nu_2(V)`;
+* {forward}`TauCeti.frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one`: the trichotomy
+  $`\nu_2(V) = 1 \lor \nu_2(V) = 0 \lor \nu_2(V) = -1` for simple objects;
+* {forward}`TauCeti.frobeniusSchurIndicator_two_ne_zero_iff` and
+  {forward}`TauCeti.frobeniusSchurIndicator_two_eq_zero_iff`: $`\nu_2(V) \ne 0` iff
+  $`V \cong V^\vee`.
 
 ## References
 
-* S.-H. Ng, P. Schauenburg, *Higher Frobenius–Schur indicators for pivotal categories*, in
-  *Hopf algebras and generalizations*, Contemp. Math. **441** (2007), 63–90, §§4–5
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* S.-H. Ng, P. Schauenburg, _Higher Frobenius–Schur indicators for pivotal categories_, in
+  _Hopf algebras and generalizations_, Contemp. Math. *441* (2007), 63–90, §§4–5
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section
@@ -64,7 +71,8 @@ section Pivotal
 
 variable [RigidCategory C] [PivotalCategory C] [HasKernels C]
 
-/-- If `V` and `Vᘁ` are simple and `V` is not isomorphic to `Vᘁ`, then `ν₂(V) = 0`. -/
+/-- If {lean}`V` and {lean}`Vᘁ` are simple and {lean}`V` is not isomorphic to {lean}`Vᘁ`, then
+$`\nu_2(V) = 0`. -/
 theorem frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso (k : Type w) [CommRing k] [Linear k C]
     [MonoidalLinear k C] (V : C) [Simple V] [Simple Vᘁ] (h : IsEmpty (V ≅ Vᘁ)) :
     frobeniusSchurIndicator k V 2 = 0 := by
@@ -82,8 +90,8 @@ section IsAlgClosed
 variable (k : Type w) [Field k] [IsAlgClosed k] [Linear k C] [MonoidalLinear k C]
 variable (V : C) [Simple V] [FiniteDimensional k (V ⟶ V)]
 
-/-- If `V` is simple with finite-dimensional endomorphisms over an algebraically closed field and
-`V ≅ Vᘁ`, then `ν₂(V) = 1` or `ν₂(V) = -1`. -/
+/-- If {lean}`V` is simple with finite-dimensional endomorphisms over an algebraically closed field
+and {lean}`V ≅ Vᘁ`, then $`\nu_2(V) = 1` or $`\nu_2(V) = -1`. -/
 theorem frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso
     (h : Nonempty (V ≅ Vᘁ)) :
     frobeniusSchurIndicator k V 2 = 1 ∨ frobeniusSchurIndicator k V 2 = -1 := by
@@ -111,9 +119,9 @@ theorem frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso
   rw [htr]
   exact sq_eq_one_iff.mp hc_sq
 
-/-- **Ng–Schauenburg trichotomy**: for a simple object `V` (with `Vᘁ` simple and `V ⟶ V`
-finite-dimensional over an algebraically closed field `k`), the second Frobenius–Schur indicator
-takes values in `{1, 0, -1}`. -/
+/-- *Ng–Schauenburg trichotomy*: for a simple object {lean}`V` (with {lean}`Vᘁ` simple and
+$`V \longrightarrow V` finite-dimensional over an algebraically closed field {lean}`k`), the second
+Frobenius–Schur indicator takes values in {lean}`({1, 0, -1} : Set k)`. -/
 theorem frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one [Simple Vᘁ] :
     frobeniusSchurIndicator k V 2 = 1 ∨ frobeniusSchurIndicator k V 2 = 0 ∨
       frobeniusSchurIndicator k V 2 = -1 := by
@@ -124,8 +132,9 @@ theorem frobeniusSchurIndicator_two_eq_one_or_eq_zero_or_eq_neg_one [Simple Vᘁ
   · exact Or.inr (Or.inl
       (frobeniusSchurIndicator_two_eq_zero_of_isEmpty_iso k V (not_nonempty_iff.mp h)))
 
-/-- For a simple object `V` (with `Vᘁ` simple and `V ⟶ V` finite-dimensional over an algebraically
-closed field `k`), `ν₂(V) ≠ 0` if and only if `V` is self-dual (`Nonempty (V ≅ Vᘁ)`). -/
+/-- For a simple object {lean}`V` (with {lean}`Vᘁ` simple and $`V \longrightarrow V`
+finite-dimensional over an algebraically closed field {lean}`k`), $`\nu_2(V) \ne 0` if and only if
+{lean}`V` is self-dual ({lean}`Nonempty (V ≅ Vᘁ)`). -/
 theorem frobeniusSchurIndicator_two_ne_zero_iff [Simple Vᘁ] :
     frobeniusSchurIndicator k V 2 ≠ 0 ↔ Nonempty (V ≅ Vᘁ) := by
   refine ⟨fun hne ↦ ?_, fun h ↦ ?_⟩
@@ -134,8 +143,9 @@ theorem frobeniusSchurIndicator_two_ne_zero_iff [Simple Vᘁ] :
   · rcases frobeniusSchurIndicator_two_eq_one_or_eq_neg_one_of_nonempty_iso k V h with h1 | h1 <;>
       simp [h1]
 
-/-- For a simple object `V` (with `Vᘁ` simple and `V ⟶ V` finite-dimensional over an algebraically
-closed field `k`), `ν₂(V) = 0` if and only if `V` is not isomorphic to `Vᘁ`. -/
+/-- For a simple object {lean}`V` (with {lean}`Vᘁ` simple and $`V \longrightarrow V`
+finite-dimensional over an algebraically closed field {lean}`k`), $`\nu_2(V) = 0` if and only if
+{lean}`V` is not isomorphic to {lean}`Vᘁ`. -/
 theorem frobeniusSchurIndicator_two_eq_zero_iff [Simple Vᘁ] :
     frobeniusSchurIndicator k V 2 = 0 ↔ IsEmpty (V ≅ Vᘁ) := by
   rw [← not_iff_not, not_isEmpty_iff]

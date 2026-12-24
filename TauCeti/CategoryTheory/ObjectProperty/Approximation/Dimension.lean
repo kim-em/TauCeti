@@ -9,14 +9,16 @@ public import Mathlib.CategoryTheory.Abelian.Injective.Dimension
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Special
 
+set_option doc.verso true
+
 /-!
 # Dimension shifting along approximations
 
-Suppose every object of a class `Q` is the target of an epimorphism from `P` with kernel
-again in `Q`. For objects of finite projective dimension, left orthogonality to `P`
-then implies left orthogonality to `Q`. Taking `Q` to be the positive right orthogonal
-of `P` gives a criterion for the epimorphism to split, and hence for membership in `P`
-when `P` is closed under retracts. The dual criterion uses finite injective dimension.
+Suppose every object of a class $`Q` is the target of an epimorphism from $`P` with kernel
+again in $`Q`. For objects of finite projective dimension, left orthogonality to $`P`
+then implies left orthogonality to $`Q`. Taking $`Q` to be the positive right orthogonal
+of $`P` gives a criterion for the epimorphism to split, and hence for membership in $`P`
+when $`P` is closed under retracts. The dual criterion uses finite injective dimension.
 
 These criteria identify all summands needed in the inverse Auslander–Reiten correspondence.
 -/
@@ -32,8 +34,8 @@ universe w v u
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   {P Q : ObjectProperty C} {M : C} {n : ℕ}
 
-/-- If `Q` admits arbitrarily many resolution steps by `P`, an object of finite projective
-dimension left orthogonal to `P` is left orthogonal to `Q`. -/
+/-- If {lean}`Q` admits arbitrarily many resolution steps by {lean}`P`, an object of finite
+projective dimension left orthogonal to {lean}`P` is left orthogonal to {lean}`Q`. -/
 theorem positiveExtLeftOrthogonal_of_exists_epi
     (h : ∀ ⦃Y⦄, Q Y → ∃ (B : C) (p : B ⟶ Y), P B ∧ Epi p ∧ Q (kernel p))
     (hd : HasProjectiveDimensionLE M n) (hM : P.positiveExtLeftOrthogonal.{w} M) :
@@ -57,8 +59,8 @@ theorem positiveExtLeftOrthogonal_of_exists_epi
     rw [extLeftOrthogonal_iff.1 (positiveExtLeftOrthogonal_iff.1 hM i) hB a]
     apply Ext.zero_comp
 
-/-- If `Q` admits arbitrarily many coresolution steps by `P`, an object of finite injective
-dimension right orthogonal to `P` is right orthogonal to `Q`. -/
+/-- If {lean}`Q` admits arbitrarily many coresolution steps by {lean}`P`, an object of finite
+injective dimension right orthogonal to {lean}`P` is right orthogonal to {lean}`Q`. -/
 theorem positiveExtRightOrthogonal_of_exists_mono
     (h : ∀ ⦃Y⦄, Q Y → ∃ (B : C) (i : Y ⟶ B), P B ∧ Mono i ∧ Q (cokernel i))
     (hd : HasInjectiveDimensionLE M n) (hM : P.positiveExtRightOrthogonal.{w} M) :
@@ -84,9 +86,9 @@ theorem positiveExtRightOrthogonal_of_exists_mono
 
 variable [P.IsStableUnderRetracts]
 
-/-- Suppose every object in the right orthogonal of `P` admits an epimorphism from `P` with
-kernel in that orthogonal. An object of finite projective dimension in both orthogonals
-then belongs to `P`. -/
+/-- Suppose every object in the right orthogonal of {lean}`P` admits an epimorphism from {lean}`P`
+with kernel in that orthogonal. An object of finite projective dimension in both orthogonals then
+belongs to {lean}`P`. -/
 theorem prop_of_hasProjectiveDimensionLE_of_exists_epi
     (h : ∀ ⦃Y⦄, P.positiveExtRightOrthogonal.{w} Y → ∃ (B : C) (p : B ⟶ Y),
       P B ∧ Epi p ∧ P.positiveExtRightOrthogonal.{w} (kernel p))
@@ -99,9 +101,9 @@ theorem prop_of_hasProjectiveDimensionLE_of_exists_epi
   obtain ⟨s, hs⟩ := hp.factors (positiveExtLeftOrthogonal_of_exists_epi h hd hL) (𝟙 M)
   exact P.prop_of_retract ⟨s, p, hs⟩ hB
 
-/-- Suppose every object in the left orthogonal of `P` admits a monomorphism into `P` with
-cokernel in that orthogonal. An object of finite injective dimension in both orthogonals
-then belongs to `P`. -/
+/-- Suppose every object in the left orthogonal of {lean}`P` admits a monomorphism into {lean}`P`
+with cokernel in that orthogonal. An object of finite injective dimension in both orthogonals then
+belongs to {lean}`P`. -/
 theorem prop_of_hasInjectiveDimensionLE_of_exists_mono
     (h : ∀ ⦃Y⦄, P.positiveExtLeftOrthogonal.{w} Y → ∃ (B : C) (i : Y ⟶ B),
       P B ∧ Mono i ∧ P.positiveExtLeftOrthogonal.{w} (cokernel i))

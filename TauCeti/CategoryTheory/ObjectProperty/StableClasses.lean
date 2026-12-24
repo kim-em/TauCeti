@@ -10,38 +10,47 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Elementary
 import Mathlib.CategoryTheory.Adjunction.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable equivalence and stable object classes modulo an object property
 
-For a nonempty object property `A` closed under binary products in a category `C` with zero
-morphisms and binary biproducts, two objects `X` and `Y` are stably equivalent modulo `A`
-(`TauCeti.StableEquiv A X Y`) when `X ⊞ A₁ ≅ Y ⊞ A₂` for some `A₁, A₂` satisfying `A`.
+For a nonempty object property $`A` closed under binary products in a category $`C` with zero
+morphisms and binary biproducts, two objects $`X` and $`Y` are stably equivalent modulo $`A`
+({forward}`TauCeti.StableEquiv` of $`A`, $`X` and $`Y`) when $`X \boxplus A_1 \cong Y \boxplus A_2`
+for some $`A_1, A_2` satisfying $`A`.
 
-The quotient `TauCeti.StableClasses A` is a commutative monoid under binary biproducts, with
-universal property `TauCeti.StableClasses.lift` characterizing additive homomorphisms out of
-`StableClasses A` in terms of isomorphism-invariant, biproduct-additive functions vanishing on `A`.
-When `A` is stable under a shift `n`, `TauCeti.StableEquiv.shift` shows that `X ↦ X⟦n⟧` descends
-to stable equivalence, giving `TauCeti.StableClasses.shift`.
+The quotient {forward}`TauCeti.StableClasses` of $`A` is a commutative monoid under binary
+biproducts, with universal property {forward}`TauCeti.StableClasses.lift` characterizing additive
+homomorphisms out of {forward}`TauCeti.StableClasses` of $`A` in terms of isomorphism-invariant,
+biproduct-additive functions vanishing on $`A`. When $`A` is stable under a shift $`n`,
+{forward}`TauCeti.StableEquiv.shift` shows that $`X \mapsto X[\![n]\!]` descends to stable
+equivalence, giving {forward}`TauCeti.StableClasses.shift`.
 
 ## Main definitions
 
-* `TauCeti.StableEquiv A`: the equivalence relation identifying `X` and `Y` when `X ⊞ A₁ ≅ Y ⊞ A₂`
-  for some `A₁, A₂` in `A`.
-* `TauCeti.StableClasses A`: the commutative monoid of stable classes of objects modulo `A`, with
-  quotient map `TauCeti.StableClasses.mk` and universal property `TauCeti.StableClasses.lift`.
-* `TauCeti.StableClasses.shift`: the shift action on `TauCeti.StableClasses A`.
+* {forward}`TauCeti.StableEquiv` of $`A`: the equivalence relation identifying $`X` and $`Y` when
+  $`X \boxplus A_1 \cong Y \boxplus A_2` for some $`A_1, A_2` in $`A`.
+* {forward}`TauCeti.StableClasses` of $`A`: the commutative monoid of stable classes of objects
+  modulo $`A`, with quotient map {forward}`TauCeti.StableClasses.mk` and universal property
+  {forward}`TauCeti.StableClasses.lift`.
+* {forward}`TauCeti.StableClasses.shift`: the shift action on {forward}`TauCeti.StableClasses` of
+  $`A`.
 
 ## Main results
 
-* `TauCeti.StableEquiv.shift` and `TauCeti.StableClasses.shift_mk`: stable equivalence and stable
-  classes are compatible with shifts leaving `A` stable, with additivity and action laws
-  `TauCeti.StableClasses.shift_add`, `TauCeti.StableClasses.shift_zero`,
-  `TauCeti.StableClasses.zero_shift`, and `TauCeti.StableClasses.shift_shift`.
-* `TauCeti.StableClasses.mk_eq_zero_of_prop`: every object satisfying `A` has zero stable class
-  modulo `A`.
-* `TauCeti.StableClasses.lift_mk` and `TauCeti.StableClasses.lift_unique`: computation and
-  uniqueness for the universal property of `TauCeti.StableClasses A`.
+* {forward}`TauCeti.StableEquiv.shift` and {forward}`TauCeti.StableClasses.shift_mk`: stable
+  equivalence and stable classes are compatible with shifts leaving $`A` stable, with additivity and
+  action laws {forward}`TauCeti.StableClasses.shift_add`,
+  {forward}`TauCeti.StableClasses.shift_zero`, {forward}`TauCeti.StableClasses.zero_shift`, and
+  {forward}`TauCeti.StableClasses.shift_shift`.
+* {forward}`TauCeti.StableClasses.mk_eq_zero_of_prop`: every object satisfying $`A` has zero stable
+  class modulo $`A`.
+* {forward}`TauCeti.StableClasses.lift_mk` and {forward}`TauCeti.StableClasses.lift_unique`:
+  computation and uniqueness for the universal property of {forward}`TauCeti.StableClasses` of
+  $`A`.
 -/
 
 public section
@@ -56,12 +65,12 @@ section StableEquiv
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasBinaryBiproducts C]
 
-/-- Two objects `X` and `Y` are stably equivalent modulo an object property `A` when
-`X ⊞ A₁ ≅ Y ⊞ A₂` for some `A₁, A₂` satisfying `A`. -/
+/-- Two objects {lean}`X` and {lean}`Y` are stably equivalent modulo an object property {lean}`A`
+when $`X \boxplus A_1 \cong Y \boxplus A_2` for some $`A_1, A_2` satisfying {lean}`A`. -/
 def StableEquiv (A : ObjectProperty C) (X Y : C) : Prop :=
   ∃ (A₁ A₂ : C), A A₁ ∧ A A₂ ∧ Nonempty (X ⊞ A₁ ≅ Y ⊞ A₂)
 
-/-- Characterization of `TauCeti.StableEquiv`. -/
+/-- Characterization of {name}`TauCeti.StableEquiv`. -/
 theorem stableEquiv_iff (A : ObjectProperty C) (X Y : C) :
     StableEquiv A X Y ↔ ∃ (A₁ A₂ : C), A A₁ ∧ A A₂ ∧ Nonempty (X ⊞ A₁ ≅ Y ⊞ A₂) :=
   (Iff.rfl)
@@ -75,7 +84,7 @@ theorem of_iso [A.Nonempty] {X Y : C} (e : X ≅ Y) : StableEquiv A X Y :=
   (stableEquiv_iff A X Y).mpr ⟨A.arbitrary, A.arbitrary, A.prop_arbitrary, A.prop_arbitrary,
     ⟨biprod.mapIso e (Iso.refl A.arbitrary)⟩⟩
 
-/-- Stable equivalence is reflexive when `A` is nonempty. -/
+/-- Stable equivalence is reflexive when {lean}`A` is nonempty. -/
 theorem refl [A.Nonempty] (X : C) : StableEquiv A X X :=
   of_iso (Iso.refl X)
 
@@ -84,7 +93,7 @@ theorem symm {X Y : C} (h : StableEquiv A X Y) : StableEquiv A Y X := by
   obtain ⟨A₁, A₂, h₁, h₂, ⟨e⟩⟩ := (stableEquiv_iff A X Y).mp h
   exact (stableEquiv_iff A Y X).mpr ⟨A₂, A₁, h₂, h₁, ⟨e.symm⟩⟩
 
-/-- Stable equivalence is transitive when `A` is closed under binary products. -/
+/-- Stable equivalence is transitive when {lean}`A` is closed under binary products. -/
 theorem trans [A.IsClosedUnderBinaryProducts] {X Y Z : C}
     (h₁ : StableEquiv A X Y) (h₂ : StableEquiv A Y Z) : StableEquiv A X Z := by
   obtain ⟨A₁, A₂, hA₁, hA₂, ⟨e₁⟩⟩ := (stableEquiv_iff A X Y).mp h₁
@@ -101,7 +110,7 @@ theorem trans [A.IsClosedUnderBinaryProducts] {X Y Z : C}
     ≪≫ biprod.mapIso e₂ (Iso.refl A₂)
     ≪≫ biprod.associator Z A₄ A₂
 
-/-- Stable equivalence is compatible with binary biproducts when `A` is closed under binary
+/-- Stable equivalence is compatible with binary biproducts when {lean}`A` is closed under binary
 products. -/
 theorem biprod [A.IsClosedUnderBinaryProducts] {X₁ Y₁ X₂ Y₂ : C}
     (h₁ : StableEquiv A X₁ Y₁) (h₂ : StableEquiv A X₂ Y₂) :
@@ -124,14 +133,14 @@ theorem equivalence_stableEquiv (A : ObjectProperty C) [A.Nonempty]
   symm := StableEquiv.symm
   trans := StableEquiv.trans
 
-/-- The setoid of stable equivalence modulo `A`. -/
+/-- The setoid of stable equivalence modulo {lean}`A`. -/
 private def stableSetoid (A : ObjectProperty C) [A.Nonempty] [A.IsClosedUnderBinaryProducts] :
     Setoid C where
   r := StableEquiv A
   iseqv := equivalence_stableEquiv A
 
-/-- The quotient of the objects of `C` by stable equivalence modulo `A`: two objects receive the
-same class when they become isomorphic after adding summands from `A`. -/
+/-- The quotient of the objects of {lean}`C` by stable equivalence modulo {lean}`A`: two objects
+receive the same class when they become isomorphic after adding summands from {lean}`A`. -/
 def StableClasses (A : ObjectProperty C) [A.Nonempty] [A.IsClosedUnderBinaryProducts] : Type u :=
   Quotient (stableSetoid A)
 
@@ -139,56 +148,58 @@ namespace StableClasses
 
 variable (A : ObjectProperty C) [A.Nonempty] [A.IsClosedUnderBinaryProducts]
 
-/-- The stable class of an object modulo `A`. -/
+/-- The stable class of an object modulo {lean}`A`. -/
 def mk (X : C) : StableClasses A :=
   Quotient.mk (stableSetoid A) X
 
 variable {A}
 
-/-- Two objects have the same stable class modulo `A` if and only if they are stably equivalent
-modulo `A`. -/
+/-- Two objects have the same stable class modulo {lean}`A` if and only if they are stably
+equivalent modulo {lean}`A`. -/
 theorem mk_eq_iff {X Y : C} : mk A X = mk A Y ↔ StableEquiv A X Y :=
   Quotient.eq (r := stableSetoid A)
 
-/-- Isomorphic objects have the same stable class modulo `A`. -/
+/-- Isomorphic objects have the same stable class modulo {lean}`A`. -/
 theorem mk_congr {X Y : C} (e : X ≅ Y) : mk A X = mk A Y :=
   mk_eq_iff.2 (StableEquiv.of_iso e)
 
-/-- The canonical projection `mk A` is surjective. -/
+/-- The canonical projection {lean}`mk A` is surjective. -/
 theorem mk_surjective : Function.Surjective (mk A) :=
   Quotient.mk_surjective
 
-/-- Induction principle for stable classes modulo `A`. -/
+/-- Induction principle for stable classes modulo {lean}`A`. -/
 @[elab_as_elim]
 theorem induction_on {motive : StableClasses A → Prop} (x : StableClasses A)
     (h : ∀ X : C, motive (mk A X)) : motive x :=
   Quotient.inductionOn x h
 
-/-- Descend a function on objects to `TauCeti.StableClasses A`. -/
+/-- Descend a function on objects to {lean}`TauCeti.StableClasses A`. -/
 def liftOn {α : Sort*} (x : StableClasses A) (f : C → α)
     (hf : ∀ X Y : C, StableEquiv A X Y → f X = f Y) : α :=
   Quotient.liftOn x f hf
 
-/-- Evaluating `TauCeti.StableClasses.liftOn` on a stable class recovers the function value. -/
+/-- Evaluating {name}`TauCeti.StableClasses.liftOn` on a stable class recovers the function value.
+-/
 @[simp]
 theorem liftOn_mk {α : Sort*} (f : C → α) (hf : ∀ X Y : C, StableEquiv A X Y → f X = f Y)
     (X : C) : (mk A X).liftOn f hf = f X :=
   (rfl)
 
-/-- Descend a binary function on objects to `TauCeti.StableClasses A`. -/
+/-- Descend a binary function on objects to {lean}`TauCeti.StableClasses A`. -/
 def liftOn₂ {α : Sort*} (x y : StableClasses A) (f : C → C → α)
     (hf : ∀ X₁ X₂ Y₁ Y₂ : C, StableEquiv A X₁ Y₁ → StableEquiv A X₂ Y₂ → f X₁ X₂ = f Y₁ Y₂) :
     α :=
   Quotient.liftOn₂ x y f hf
 
-/-- Evaluating `TauCeti.StableClasses.liftOn₂` on two stable classes recovers the function value. -/
+/-- Evaluating {name}`TauCeti.StableClasses.liftOn₂` on two stable classes recovers the function
+value. -/
 @[simp]
 theorem liftOn₂_mk {α : Sort*} (f : C → C → α)
     (hf : ∀ X₁ X₂ Y₁ Y₂ : C, StableEquiv A X₁ Y₁ → StableEquiv A X₂ Y₂ → f X₁ X₂ = f Y₁ Y₂)
     (X Y : C) : liftOn₂ (mk A X) (mk A Y) f hf = f X Y :=
   (rfl)
 
-/-- Addition on `TauCeti.StableClasses A`, induced by binary biproducts. -/
+/-- Addition on {lean}`TauCeti.StableClasses A`, induced by binary biproducts. -/
 noncomputable instance : Add (StableClasses A) :=
   ⟨fun x y => liftOn₂ x y (fun X Y => mk A (X ⊞ Y)) fun _ _ _ _ h₁ h₂ =>
     mk_eq_iff.2 (StableEquiv.biprod h₁ h₂)⟩
@@ -219,13 +230,13 @@ namespace StableClasses
 noncomputable instance : Zero (StableClasses A) :=
   ⟨mk A 0⟩
 
-/-- The stable class of the zero object is `0`. -/
+/-- The stable class of the zero object is $`0`. -/
 @[simp]
 theorem mk_zero : mk A (0 : C) = 0 :=
   (rfl)
 
-/-- The commutative monoid structure on `TauCeti.StableClasses A`, with addition given by binary
-biproducts and zero given by the class of `0`. -/
+/-- The commutative monoid structure on {lean}`TauCeti.StableClasses A`, with addition given by
+binary biproducts and zero given by the class of $`0`. -/
 noncomputable instance : AddCommMonoid (StableClasses A) :=
   addCommMonoidOfBiprod (mk A) mk_surjective (fun _ _ => mk_congr) mk_biprod (mk_zero A)
 
@@ -236,7 +247,7 @@ variable {A}
 theorem mk_eq_zero_of_isZero {X : C} (hX : IsZero X) : mk A X = 0 := by
   rw [mk_congr (hX.iso (isZero_zero C)), mk_zero]
 
-/-- Every object satisfying `A` has zero stable class modulo `A`. -/
+/-- Every object satisfying {lean}`A` has zero stable class modulo {lean}`A`. -/
 @[simp]
 theorem mk_eq_zero_of_prop {X : C} (hX : A X) : mk A X = 0 := by
   rw [← mk_zero, mk_eq_iff]
@@ -244,7 +255,7 @@ theorem mk_eq_zero_of_prop {X : C} (hX : A X) : mk A X = 0 := by
     A.prop_biprod_of_isClosedUnderBinaryProducts hX A.prop_arbitrary,
     ⟨isoZeroBiprod (isZero_zero C)⟩⟩
 
-/-- Two additive homomorphisms out of `TauCeti.StableClasses A` agreeing on object classes are
+/-- Two additive homomorphisms out of {lean}`TauCeti.StableClasses A` agreeing on object classes are
 equal. -/
 @[ext]
 theorem hom_ext {G : Type*} [AddMonoid G] {f g : StableClasses A →+ G}
@@ -254,9 +265,9 @@ theorem hom_ext {G : Type*} [AddMonoid G] {f g : StableClasses A →+ G}
   exact h X
 
 variable (A) in
-/-- **Universal property of `TauCeti.StableClasses A`**: an isomorphism-invariant,
-biproduct-additive function into an additive monoid that vanishes on `A` descends uniquely to an
-additive homomorphism out of `TauCeti.StableClasses A`. -/
+/-- *Universal property of {lean}`TauCeti.StableClasses A`*: an isomorphism-invariant,
+biproduct-additive function into an additive monoid that vanishes on {lean}`A` descends uniquely to
+an additive homomorphism out of {lean}`TauCeti.StableClasses A`. -/
 def lift {G : Type*} [AddMonoid G] (f : C → G)
     (hiso : ∀ ⦃X Y : C⦄, (X ≅ Y) → f X = f Y)
     (hbiprod : ∀ X Y : C, f (X ⊞ Y) = f X + f Y)
@@ -283,7 +294,7 @@ theorem lift_mk {G : Type*} [AddMonoid G] (f : C → G)
     lift A f hiso hbiprod hA (mk A X) = f X :=
   (rfl)
 
-/-- Uniqueness in the universal property of `TauCeti.StableClasses A`. -/
+/-- Uniqueness in the universal property of {lean}`TauCeti.StableClasses A`. -/
 theorem lift_unique {G : Type*} [AddMonoid G] (f : C → G)
     (hiso : ∀ ⦃X Y : C⦄, (X ≅ Y) → f X = f Y)
     (hbiprod : ∀ X Y : C, f (X ⊞ Y) = f X + f Y)
@@ -303,7 +314,8 @@ section Shift
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {M : Type*} [AddGroup M] [HasShift C M]
 
-/-- Stable equivalence is preserved by a shift `n` when `A` is stable under `⟦n⟧`. -/
+/-- Stable equivalence is preserved by a shift {lean}`n` when {lean}`A` is stable under {lean}`⟦n⟧`.
+-/
 theorem StableEquiv.shift {A : ObjectProperty C} (n : M) [A.IsStableUnderShiftBy n]
     [(shiftFunctor C n).PreservesZeroMorphisms] {X Y : C} (h : StableEquiv A X Y) :
     StableEquiv A (X⟦n⟧) (Y⟦n⟧) := by
@@ -316,8 +328,8 @@ theorem StableEquiv.shift {A : ObjectProperty C} (n : M) [A.IsStableUnderShiftBy
     ≪≫ (shiftFunctor C n).mapIso e
     ≪≫ (shiftFunctor C n).mapBiprod Y A₂
 
-/-- The shift `n` on `TauCeti.StableClasses A` induced by `shiftFunctor C n` when `A` is stable
-under `⟦n⟧`. -/
+/-- The shift {lean}`n` on {lean}`TauCeti.StableClasses A` induced by {lean}`shiftFunctor C n` when
+{lean}`A` is stable under {lean}`⟦n⟧`. -/
 def StableClasses.shift {A : ObjectProperty C} [A.Nonempty] [A.IsClosedUnderBinaryProducts]
     (n : M) [A.IsStableUnderShiftBy n] [(shiftFunctor C n).PreservesZeroMorphisms]
     (x : StableClasses A) : StableClasses A :=

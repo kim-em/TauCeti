@@ -16,13 +16,15 @@ import Mathlib.CategoryTheory.Preadditive.Biproducts
 import Mathlib.CategoryTheory.Subobject.Limits
 import TauCeti.CategoryTheory.Preadditive.Yoneda
 
+set_option doc.verso true
+
 /-!
 # The ideal test for flat modules over preadditive categories
 
 A left module is flat if tensoring with it preserves the inclusions of finitely generated
 submodules of right representables. A flat module preserves every such inclusion, including
 those of infinitely generated submodules. The proof relates trivializations of finite relations
-to balancing in the coend tensor product, as in Oberst and Röhrl, *Flat and coherent functors*,
+to balancing in the coend tensor product, as in Oberst and Röhrl, _Flat and coherent functors_,
 Theorem 3.2 and its proof on pp. 97–98.
 -/
 

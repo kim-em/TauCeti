@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Limits.Creates
 
+set_option doc.verso true
+
 /-!
 # Colimits of internal module objects
 
@@ -16,8 +18,10 @@ forgetful functor from its modules creates these colimits. The action on the
 underlying colimit is induced by the actions on the objects of the diagram.
 Thus colimits of modules can be computed in the ambient category.
 
-The construction follows `Monad.ForgetCreatesColimits` in Mathlib's
-`CategoryTheory/Monad/Limits`, using the native monoidal-action and module APIs.
+The construction follows
+{name (scope := "Mathlib.CategoryTheory.Monad.Limits")}`CategoryTheory.Monad.ForgetCreatesColimits`
+in Mathlib's {module -checked}`Mathlib.CategoryTheory.Monad.Limits`, using the native
+monoidal-action and module APIs.
 -/
 
 public section

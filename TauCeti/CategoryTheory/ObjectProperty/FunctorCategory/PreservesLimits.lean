@@ -9,19 +9,21 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 
 public import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 
+set_option doc.verso true
+
 /-!
 # Limits of functors preserving limits
 
-Limits commute with limits. Hence, in the functor category `J ⥤ C`, a limit of functors which
-preserve limits of shape `K` again preserves limits of shape `K`, and a limit of functors which
-preserve finite limits again preserves finite limits. No exactness assumption on `C` is needed,
+Limits commute with limits. Hence, in the functor category $`J \to C`, a limit of functors which
+preserve limits of shape $`K` again preserves limits of shape $`K`, and a limit of functors which
+preserve finite limits again preserves finite limits. No exactness assumption on $`C` is needed,
 unlike for colimits of such functors, which Mathlib treats in
-`Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits`; the proof follows the
-dual argument there.
+{module}`Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits`; the proof follows
+the dual argument there.
 
-For instance, when `C` is monoidal, a binary product of objects `X` for which `tensorLeft X`
-preserves finite limits (flat objects) is again flat as soon as `X ↦ tensorLeft X` preserves
-binary products.
+For instance, when $`C` is monoidal, a binary product of objects $`X` for which
+$`\operatorname{tensorLeft}(X)` preserves finite limits (flat objects) is again flat as soon as
+$`X \mapsto \operatorname{tensorLeft}(X)` preserves binary products.
 -/
 
 public section
@@ -32,7 +34,7 @@ open Limits
 
 variable {J C : Type*} (K K' : Type*) [Category* K] [Category* K'] [Category* J] [Category* C]
 
-/-- A limit of functors preserving limits of shape `K` preserves limits of shape `K`. -/
+/-- A limit of functors preserving limits of shape {lean}`K` preserves limits of shape {lean}`K`. -/
 instance isClosedUnderLimitsOfShape_preservesLimitsOfShape [HasLimitsOfShape K' C] :
     (preservesLimitsOfShape K : ObjectProperty (J ⥤ C)).IsClosedUnderLimitsOfShape K' where
   limitsOfShape_le := by

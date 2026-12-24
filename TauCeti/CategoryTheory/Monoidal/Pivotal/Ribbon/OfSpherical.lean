@@ -8,27 +8,29 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Ribbon.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Spherical semisimple categories are ribbon
 
-In a finite semisimple braided pivotal category, linear over a commutative semiring `R`, in which
-every simple object has scalar endomorphisms over `R`, sphericity forces the associated twist to
+In a finite semisimple braided pivotal category, linear over a commutative semiring $`R`, in which
+every simple object has scalar endomorphisms over $`R`, sphericity forces the associated twist to
 commute with duality. The key identity compares the two traces after inserting the twist on the
 object or on its dual. Nondegeneracy of the trace pairing then turns this scalar identity into
 equality of morphisms.
 
-The semisimplicity hypothesis is essential: without it a spherical pivotal structure need
-not induce a ribbon twist. Neither a simple unit, nor finitely many simple classes, nor a
-characteristic assumption is needed. Over an algebraically closed field, simple objects with
-finite-dimensional endomorphisms have scalar endomorphisms by Schur's lemma
-(`TauCeti.bijective_algebraMap_end_of_simple`).
+The semisimplicity hypothesis is essential: without it a spherical pivotal structure need not induce
+a ribbon twist. Neither a simple unit, nor finitely many simple classes, nor a characteristic
+assumption is needed. Over an algebraically closed field, simple objects with finite-dimensional
+endomorphisms have scalar endomorphisms by Schur's lemma
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`).
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937),
   Appendix A.2, Proposition A.4
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -100,7 +102,7 @@ theorem sphericalCategory_iff_ribbonCategory :
   have h := sphericalCategory_pivotalOfBalanced_iff_ribbonCategory (C := C) hR
   rwa [pivotalOfBalanced_balancedOfBraidedPivotal] at h
 
-/-- **Spherical implies ribbon.** The twist induced by a spherical structure on a finite
+/-- *Spherical implies ribbon.* The twist induced by a spherical structure on a finite
 semisimple braided category whose simple objects have scalar endomorphisms is ribbon. The balanced
 structure here is the induced one, not an arbitrary choice of twist. -/
 theorem ribbonCategory_of_sphericalCategory [SphericalCategory C] :

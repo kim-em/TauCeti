@@ -7,12 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Closed.Types
 
+set_option doc.verso true
+
 /-!
 # Component formulas for the currying adjunction on types
 
-This module exports `@[simp]` component formulas for the unit and counit of Bhavik Mehta's
-currying adjunction `CategoryTheory.Types.tensorProductAdjunction` from
-`Mathlib.CategoryTheory.Monoidal.Closed.Types`.
+This module exports {attr}`@[simp]` component formulas for the unit and counit of Bhavik Mehta's
+currying adjunction {name}`CategoryTheory.Types.tensorProductAdjunction` from
+{module}`Mathlib.CategoryTheory.Monoidal.Closed.Types`.
 -/
 
 public section
@@ -23,13 +25,14 @@ namespace CategoryTheory.Types
 
 open CategoryTheory
 
-/-- Evaluate the unit component of `Types.tensorProductAdjunction A` on an element `x : X`. -/
+/-- Evaluate the unit component of {lean}`Types.tensorProductAdjunction A` on an element $`x : X`.
+-/
 @[simp]
 theorem tensorProductAdjunction_unit_app (A X : Type u) (x : X) :
     dsimp% (Types.tensorProductAdjunction A).unit.app X x = TypeCat.ofHom fun a : A ↦ (a, x) :=
   rfl
 
-/-- Evaluate the counit component of `Types.tensorProductAdjunction A` on a pair `p`. -/
+/-- Evaluate the counit component of {lean}`Types.tensorProductAdjunction A` on a pair {lean}`p`. -/
 @[simp]
 theorem tensorProductAdjunction_counit_app (A X : Type u) (p : A × (A ⟶ X)) :
     dsimp% (Types.tensorProductAdjunction A).counit.app X p = p.2 p.1 :=

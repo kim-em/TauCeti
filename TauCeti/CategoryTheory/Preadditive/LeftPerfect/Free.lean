@@ -10,45 +10,52 @@ public import TauCeti.CategoryTheory.Preadditive.LeftPerfect
 public import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.TNilpotent
 public import TauCeti.CategoryTheory.Preadditive.Radical.Free
 public import TauCeti.CategoryTheory.Preadditive.Semiperfect.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of the linearization of a preorder
 
-For a field `k` and a preorder `α`, the `k`-linear category `Free k α` has a one-dimensional
-morphism space `X ⟶ Y` when `X ≤ Y` and a zero morphism space otherwise. Its endomorphism rings
-are `k`, so it is semiperfect (`TauCeti.isSemiperfectCategory_free`), and a morphism `X ⟶ Y` is
-radical exactly when it vanishes or `Y ≤ X` fails (`TauCeti.mem_jacobsonRadical_free_iff`). A
-sequence of nonzero radical morphisms therefore runs through a strictly increasing sequence in
-`α`, and the composites of nonzero morphisms never vanish. Hence:
+For a field $`k` and a preorder $`\alpha`, the $`k`-linear category
+$`\operatorname{Free}(k, \alpha)` has a one-dimensional morphism space $`X \longrightarrow Y` when
+$`X \le Y` and a zero morphism space otherwise. Its endomorphism rings are $`k`, so it is
+semiperfect ({name}`TauCeti.isSemiperfectCategory_free`), and a morphism $`X \longrightarrow Y` is
+radical exactly when it vanishes or $`Y \le X` fails ({name}`TauCeti.mem_jacobsonRadical_free_iff`).
+A sequence of nonzero radical morphisms therefore runs through a strictly increasing sequence in
+$`\alpha`, and the composites of nonzero morphisms never vanish. Hence:
 
-* `Free k α` is left perfect exactly when `α` has no infinite strictly increasing sequence
-  (`TauCeti.isLeftPerfectCategory_free_iff`);
-* `Free k α` is right perfect, that is `(Free k α)ᵒᵖ` is left perfect, exactly when `α` has no
-  infinite strictly decreasing sequence (`TauCeti.isLeftPerfectCategory_op_free_iff`).
+* $`\operatorname{Free}(k, \alpha)` is left perfect exactly when $`\alpha` has no infinite strictly
+  increasing sequence ({forward}`TauCeti.isLeftPerfectCategory_free_iff`);
+* $`\operatorname{Free}(k, \alpha)` is right perfect, that is
+  $`\operatorname{Free}(k, \alpha)^{\mathrm{op}}` is left perfect, exactly when $`\alpha` has no
+  infinite strictly decreasing sequence ({forward}`TauCeti.isLeftPerfectCategory_op_free_iff`).
 
-In particular the linear `A_∞` category `Free k ℕ`, with a morphism `i ⟶ j` for each `i ≤ j`, is
-semilocal and right perfect but not left perfect (`TauCeti.not_isLeftPerfectCategory_free_nat`):
-the Bass module `B` of the arrows `i ⟶ i + 1`, like that of any strictly increasing sequence,
-satisfies `J · B = B` while `B ≠ 0` (`TauCeti.smul_bassModule_free_eq_top`,
-`TauCeti.not_isZero_bassModule_free`, stated over any commutative ring, nontrivial for the second).
-Linear `A_∞` is the categorical counterpart of Lam's ring `k · 1 + J` of finite strictly upper
-triangular matrices, which is right but not left perfect. A finite preorder, such as `Fin 2`, whose
-linearization is the `k`-linear category of the arrow `0 ⟶ 1`, gives a category that is perfect
-on both sides.
+In particular the linear $`A_{\infty}` category $`\operatorname{Free}(k, \mathbb{N})`, with a
+morphism $`i \longrightarrow j` for each $`i \le j`, is semilocal and right perfect but not left
+perfect ({forward}`TauCeti.not_isLeftPerfectCategory_free_nat`): the Bass module $`B` of the arrows
+$`i \longrightarrow i + 1`, like that of any strictly increasing sequence, satisfies
+$`J \cdot B = B` while $`B \ne 0` ({forward}`TauCeti.smul_bassModule_free_eq_top`,
+{forward}`TauCeti.not_isZero_bassModule_free`, stated over any commutative ring, nontrivial for the
+second). Linear $`A_{\infty}` is the categorical counterpart of Lam's ring $`k \cdot 1 + J` of
+finite strictly upper triangular matrices, which is right but not left perfect. A finite preorder,
+such as {lean}`Fin 2`, whose linearization is the $`k`-linear category of the arrow
+$`0 \longrightarrow 1`, gives a category that is perfect on both sides.
 
 ## Main results
 
-* `TauCeti.isLeftPerfectCategory_free_iff`, `TauCeti.isLeftPerfectCategory_op_free_iff`: left and
-  right perfectness of `Free k α`.
-* `TauCeti.smul_bassModule_free_eq_top`, `TauCeti.not_isZero_bassModule_free`: Bass modules of
-  strictly increasing sequences witness the failure of left perfectness.
-* `TauCeti.not_isLeftPerfectCategory_free_nat`: linear `A_∞` is not left perfect.
+* {forward}`TauCeti.isLeftPerfectCategory_free_iff`,
+  {forward}`TauCeti.isLeftPerfectCategory_op_free_iff`: left and right perfectness of
+  $`\operatorname{Free}(k, \alpha)`.
+* {forward}`TauCeti.smul_bassModule_free_eq_top`, {forward}`TauCeti.not_isZero_bassModule_free`:
+  Bass modules of strictly increasing sequences witness the failure of left perfectness.
+* {forward}`TauCeti.not_isLeftPerfectCategory_free_nat`: linear $`A_{\infty}` is not left perfect.
 
 ## References
 
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
   Fund. Math. 96 (1977), 91–116, Theorem 5.4 (7), p. 108, for left perfect categories.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Graduate Texts in Mathematics 131,
   Springer, 2001, Definition (23.18) and Example (23.22), pp. 353–356, for the ring counterpart.
 -/
 
@@ -64,8 +71,8 @@ section BassModule
 
 variable (R : Type*) [CommRing R] {α : Type u} [Preorder α]
 
-/-- The Bass module of the arrows `c n ⟶ c (n + 1)` of a strictly increasing sequence in a preorder
-is fixed by the radical of the linearization: `J · B = B`. -/
+/-- The Bass module of the arrows $`c n \longrightarrow c (n + 1)` of a strictly increasing sequence
+in a preorder is fixed by the radical of the linearization: $`J \cdot B = B`. -/
 theorem smul_bassModule_free_eq_top {c : ℕ → α} (hc : StrictMono c) :
     (jacobsonRadicalIdeal (Free R α) : LeftMorphismIdeal (Free R α)).smul
       (ModCat.bassModule (fun n ↦ (Free.embedding R α).obj (c n))
@@ -73,8 +80,8 @@ theorem smul_bassModule_free_eq_top {c : ℕ → α} (hc : StrictMono c) :
   LeftMorphismIdeal.smul_bassModule_eq_top _ _ fun n ↦ by
     simpa using embedding_map_mem_jacobsonRadical_free R (hc n.lt_succ_self)
 
-/-- The Bass module of the arrows `c n ⟶ c (n + 1)` of a monotone sequence in a preorder is
-nonzero, as none of the composites of these arrows vanishes in the linearization. -/
+/-- The Bass module of the arrows $`c n \longrightarrow c (n + 1)` of a monotone sequence in a
+preorder is nonzero, as none of the composites of these arrows vanishes in the linearization. -/
 theorem not_isZero_bassModule_free [Nontrivial R] {c : ℕ → α} (hc : Monotone c) :
     ¬ IsZero (ModCat.bassModule (fun n ↦ (Free.embedding R α).obj (c n))
       fun n ↦ (Free.embedding R α).map (homOfLE (hc n.le_succ))) := by
@@ -86,8 +93,8 @@ end BassModule
 
 variable (k : Type*) [Field k] {α : Type u} [Preorder α]
 
-/-- **The linearization of a preorder is left perfect exactly when the preorder has no infinite
-strictly increasing sequence.** -/
+/-- *The linearization of a preorder is left perfect exactly when the preorder has no infinite
+strictly increasing sequence.* -/
 theorem isLeftPerfectCategory_free_iff : IsLeftPerfectCategory (Free k α) ↔ WellFoundedGT α := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ⟨LeftMorphismIdeal.isTNilpotent_iff.2 fun c f hf ↦ ?_⟩⟩
   · by_contra hα
@@ -107,8 +114,9 @@ theorem isLeftPerfectCategory_free_iff : IsLeftPerfectCategory (Free k α) ↔ W
     exact not_strictMono_of_wellFoundedGT (α := α) c <| strictMono_nat_of_lt_succ fun n ↦
       lt_of_mem_jacobsonRadical_free k (α := α) (X := c n) (Y := c (n + 1)) (hJ n) (hf0 n)
 
-/-- **The linearization of a preorder is right perfect exactly when the preorder has no infinite
-strictly decreasing sequence**: `(Free k α)ᵒᵖ` is left perfect iff `α` is well-founded. -/
+/-- *The linearization of a preorder is right perfect exactly when the preorder has no infinite
+strictly decreasing sequence*: {lean}`(Free k α)ᵒᵖ` is left perfect iff {lean}`α` is well-founded.
+-/
 theorem isLeftPerfectCategory_op_free_iff :
     IsLeftPerfectCategory (Free k α)ᵒᵖ ↔ WellFoundedLT α := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ⟨LeftMorphismIdeal.isTNilpotent_iff.2 fun c f hf ↦ ?_⟩⟩
@@ -139,17 +147,19 @@ finite one, is left perfect. -/
 instance isLeftPerfectCategory_free [WellFoundedGT α] : IsLeftPerfectCategory (Free k α) :=
   (isLeftPerfectCategory_free_iff k).2 ‹_›
 
-/-- The linearization of a well-founded preorder, for instance `ℕ` or a finite one, is right
-perfect. -/
+/-- The linearization of a well-founded preorder, for instance $`\mathbb{N}` or a finite one, is
+right perfect. -/
 instance isLeftPerfectCategory_op_free [WellFoundedLT α] : IsLeftPerfectCategory (Free k α)ᵒᵖ :=
   (isLeftPerfectCategory_op_free_iff k).2 ‹_›
 
-/-! ### Linear `A_∞` -/
+/-! ### Linear $`A_{\infty}` -/
 
-/-- **Linear `A_∞` is not left perfect**: the arrows `0 ⟶ 1 ⟶ 2 ⟶ ⋯` of `Free k ℕ` are radical
-and none of their composites vanishes. It is right perfect (`TauCeti.isLeftPerfectCategory_op_free`)
-and in particular semilocal. Its Bass module `B` of the arrows `i ⟶ i + 1` is nonzero and satisfies
-`J · B = B` (`TauCeti.not_isZero_bassModule_free`, `TauCeti.smul_bassModule_free_eq_top`). -/
+/-- *Linear $`A_{\infty}` is not left perfect*: the arrows
+$`0 \longrightarrow 1 \longrightarrow 2 \longrightarrow \cdots` of {lean}`Free k ℕ` are radical and
+none of their composites vanishes. It is right perfect
+({name}`TauCeti.isLeftPerfectCategory_op_free`) and in particular semilocal. Its Bass module $`B` of
+the arrows $`i \longrightarrow i + 1` is nonzero and satisfies $`J \cdot B = B`
+({name}`TauCeti.not_isZero_bassModule_free`, {name}`TauCeti.smul_bassModule_free_eq_top`). -/
 theorem not_isLeftPerfectCategory_free_nat : ¬ IsLeftPerfectCategory (Free k ℕ) := by
   rw [isLeftPerfectCategory_free_iff]
   exact fun _ ↦ not_strictMono_of_wellFoundedGT (id : ℕ → ℕ) strictMono_id

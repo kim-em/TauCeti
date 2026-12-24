@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.FactorThrough
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Functor
 
+set_option doc.verso true
+
 /-!
 # Cosemisimple full subcategories
 
@@ -20,7 +22,7 @@ factorization ideal must agree with the radical on each such target. The source 
 
 ## References
 
-* M. Tsukamoto, *Strongly quasi-hereditary algebras and rejective subcategories*, Nagoya
+* M. Tsukamoto, _Strongly quasi-hereditary algebras and rejective subcategories_, Nagoya
   Mathematical Journal 237 (2020), 10–38, Definition 3.17 and the remark following it.
 -/
 
@@ -36,13 +38,13 @@ variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive 
 def IsCosemisimple (P : ObjectProperty C) : Prop :=
   jacobsonRadicalIdeal P.factorIdeal.Quotient = ⊥
 
-/-- The quotient by the factorization ideal has zero radical precisely when `P` is
+/-- The quotient by the factorization ideal has zero radical precisely when {lean}`P` is
 cosemisimple. -/
 theorem isCosemisimple_iff (P : ObjectProperty C) :
     P.IsCosemisimple ↔ jacobsonRadicalIdeal P.factorIdeal.Quotient = ⊥ := Iff.rfl
 
 /-- The factorization ideal consists of radical maps into an object with local endomorphism
-ring if that object is not a retract of a `P`-object. -/
+ring if that object is not a retract of a {lean}`P`-object. -/
 theorem factorIdeal_hom_le_jacobsonRadical (P : ObjectProperty C) {X : C} [IsLocalRing (End X)]
     (hX : ¬ P.retractClosure X) (Y : C) : P.factorIdeal.hom Y X ≤ jacobsonRadical Y X := by
   refine factorIdeal_hom_le_iff.2 fun hZ i p ↦ mem_jacobsonRadical_iff_not_isSplitEpi.2 ?_
@@ -67,7 +69,7 @@ attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
 variable [HasFiniteBiproducts C] [IsKrullSchmidt C]
 
-/-- If all radical maps into the indecomposables outside `P` lie in its factorization ideal,
+/-- If all radical maps into the indecomposables outside {lean}`P` lie in its factorization ideal,
 then the quotient by that ideal has zero radical. -/
 theorem isCosemisimple_of_jacobsonRadical_le (P : ObjectProperty C)
     (h : ∀ X, Indecomposable X → ¬ P X → ∀ Y, jacobsonRadical Y X ≤ P.factorIdeal.hom Y X) :
@@ -96,9 +98,9 @@ theorem isCosemisimple_of_jacobsonRadical_le (P : ObjectProperty C)
   simpa only [Category.assoc, Iso.hom_inv_id, Category.comp_id] using
     P.factorIdeal.comp_mem_right e.inv hm
 
-/-- In a Krull–Schmidt category, Tsukamoto's criterion says that a retract-closed `P` is
-cosemisimple if and only if, for every indecomposable `X` outside `P` and every object `Y`, the
-factorization ideal and the Jacobson radical agree on morphisms `Y ⟶ X`. -/
+/-- In a Krull–Schmidt category, Tsukamoto's criterion says that a retract-closed {lean}`P` is
+cosemisimple if and only if, for every indecomposable $`X` outside {lean}`P` and every object $`Y`,
+the factorization ideal and the Jacobson radical agree on morphisms $`Y \longrightarrow X`. -/
 theorem isCosemisimple_iff_factorIdeal_hom_eq_jacobsonRadical (P : ObjectProperty C)
     [P.IsStableUnderRetracts] : P.IsCosemisimple ↔
       ∀ X, Indecomposable X → ¬ P X → ∀ Y, P.factorIdeal.hom Y X = jacobsonRadical Y X := by

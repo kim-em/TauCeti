@@ -11,17 +11,19 @@ public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.CategoryTheory.Exact.Resolution.Approximation
 import TauCeti.CategoryTheory.Exact.Resolution.HasFiniteResolution
 
+set_option doc.verso true
+
 /-!
 # Approximation sequences in an abelian category
 
-Suppose each object of an extension-closed property `P` embeds in an object of `W` with
-cokernel in `P`. A length-`n` resolution of `M` by `P` gives a short exact sequence starting
-at `M` whose middle term admits a length-`n` resolution by `W` and whose last term lies in `P`.
-For positive `n`, a second short exact sequence ends at `M`. Its middle term lies in `P` and
-its first term admits a length-`n - 1` resolution by `W`.
+Suppose each object of an extension-closed property $`P` embeds in an object of $`W` with
+cokernel in $`P`. A length-$`n` resolution of $`M` by $`P` gives a short exact sequence starting
+at $`M` whose middle term admits a length-$`n` resolution by $`W` and whose last term lies in $`P`.
+For positive $`n`, a second short exact sequence ends at $`M`. Its middle term lies in $`P` and
+its first term admits a length-$`n - 1` resolution by $`W`.
 
 These are the abelian forms of the constructions in
-`TauCeti.CategoryTheory.Exact.Resolution.Approximation`. The dual results apply the same
+{module}`TauCeti.CategoryTheory.Exact.Resolution.Approximation`. The dual results apply the same
 construction in the opposite category, with the generating condition stated in terms of
 epimorphisms and their kernels in the original category.
 
@@ -54,8 +56,8 @@ private theorem exists_conflation_of_mono
 
 variable [P.IsClosedUnderExtensions]
 
-/-- Embed an object with a length-`n` resolution by `P` in one with a length-`n` resolution
-by `W`, with cokernel in `P`. -/
+/-- Embed an object with a length-{lean}`n` resolution by {lean}`P` in one with a length-{lean}`n`
+resolution by {lean}`W`, with cokernel in {lean}`P`. -/
 theorem exists_shortExact_of_mono (h : P.hasFiniteResolutionOfLength n M)
     (hstep : ∀ ⦃Y⦄, P Y → ∃ (B : C) (i : Y ⟶ B), W B ∧ Mono i ∧ P (cokernel i)) :
     ∃ (X Y : C) (i : M ⟶ X) (p : X ⟶ Y) (w : i ≫ p = 0),
@@ -66,8 +68,8 @@ theorem exists_shortExact_of_mono (h : P.hasFiniteResolutionOfLength n M)
   exact ⟨X, Y, i, p, w, (abelian_conflation _).1 hS,
     exists_finiteResolution_length_eq_iff.1 ⟨s, hs.trans hr⟩, hY⟩
 
-/-- Present an object with a length-`n + 1` resolution by `P` as a quotient of an object of
-`P` by one with a length-`n` resolution by `W`. -/
+/-- Present an object with a length-$`n + 1` resolution by {lean}`P` as a quotient of an object of
+{lean}`P` by one with a length-{lean}`n` resolution by {lean}`W`. -/
 theorem exists_shortExact_of_mono_succ (h : P.hasFiniteResolutionOfLength (n + 1) M)
     (hstep : ∀ ⦃Y⦄, P Y → ∃ (B : C) (i : Y ⟶ B), W B ∧ Mono i ∧ P (cokernel i)) :
     ∃ (X Y : C) (i : X ⟶ Y) (p : Y ⟶ M) (w : i ≫ p = 0),
@@ -92,8 +94,8 @@ private theorem exists_conflation_op_of_epi
 
 variable [P.IsClosedUnderExtensions]
 
-/-- Present an object with a length-`n` coresolution by `P` as a quotient of one with a
-length-`n` coresolution by `W`, with kernel in `P`. -/
+/-- Present an object with a length-{lean}`n` coresolution by {lean}`P` as a quotient of one with a
+length-{lean}`n` coresolution by {lean}`W`, with kernel in {lean}`P`. -/
 theorem exists_shortExact_of_epi (h : P.op.hasFiniteResolutionOfLength n (op M))
     (hstep : ∀ ⦃Y⦄, P Y → ∃ (B : C) (p : B ⟶ Y), W B ∧ Epi p ∧ P (kernel p)) :
     ∃ (X Y : C) (i : Y ⟶ X) (p : X ⟶ M) (w : i ≫ p = 0),
@@ -105,8 +107,8 @@ theorem exists_shortExact_of_epi (h : P.op.hasFiniteResolutionOfLength n (op M))
   exact ⟨X.unop, Y.unop, p.unop, i.unop, (ShortComplex.mk i p w).unop.zero, hT,
     exists_finiteResolution_length_eq_iff.1 ⟨s, hs.trans hr⟩, hY⟩
 
-/-- Embed an object with a length-`n + 1` coresolution by `P` in an object of `P` whose
-cokernel has a length-`n` coresolution by `W`. -/
+/-- Embed an object with a length-$`n + 1` coresolution by {lean}`P` in an object of {lean}`P` whose
+cokernel has a length-{lean}`n` coresolution by {lean}`W`. -/
 theorem exists_shortExact_of_epi_succ (h : P.op.hasFiniteResolutionOfLength (n + 1) (op M))
     (hstep : ∀ ⦃Y⦄, P Y → ∃ (B : C) (p : B ⟶ Y), W B ∧ Epi p ∧ P (kernel p)) :
     ∃ (X Y : C) (i : M ⟶ Y) (p : Y ⟶ X) (w : i ≫ p = 0),

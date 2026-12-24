@@ -8,27 +8,33 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting two adjacent entries of a tuple of objects, as a functor
 
-For a monoidal category `C` and `i : Fin n`, `TauCeti.piContractNth C i` is the functor
-`(Fin (n + 1) → C) ⥤ (Fin n → C)` that tensors the entries `i` and `i + 1` of a tuple together.
-On objects it is Mathlib's `Fin.contractNth` for the operation `⊗` (`TauCeti.piContractNth_obj`).
-It is the companion of `TauCeti.piInsertNth`; the tensor powers of a monoidal functor are
-compatible with it (`CategoryTheory.Functor.tensorPowContractNthIso`).
+For a monoidal category $`C` and $`i : \operatorname{Fin}(n)`, {forward}`TauCeti.piContractNth`
+applied to $`C` and $`i` is the functor from $`\operatorname{Fin}(n + 1) \to C` to
+$`\operatorname{Fin}(n) \to C` that tensors the entries $`i` and $`i + 1` of a tuple together. On
+objects it is Mathlib's {name}`Fin.contractNth` for the operation $`\otimes`
+({forward}`TauCeti.piContractNth_obj`). It is the companion of
+{name (scope := "TauCeti.CategoryTheory.Pi.InsertNth")}`TauCeti.piInsertNth`; the tensor powers of a
+monoidal functor are compatible with it
+({name (scope := "TauCeti.CategoryTheory.Monoidal.TensorPow.Functor")}`CategoryTheory.Functor.tensorPowContractNthIso`).
 
-The functor is defined by recursion on `i`. Contracting at `0` tensors the first two entries, and
-contracting at `i.succ` keeps the first entry and contracts the remaining ones at `i`
-(`TauCeti.piContractNth_zero_obj`, `TauCeti.piContractNth_succ_obj`). The entries of the result
-are described by `TauCeti.piContractNth_obj_of_lt`, `TauCeti.piContractNth_obj_self` and
-`TauCeti.piContractNth_obj_of_gt`.
+The functor is defined by recursion on $`i`. Contracting at $`0` tensors the first two entries, and
+contracting at {name}`Fin.succ` of $`i` keeps the first entry and contracts the remaining ones at
+$`i` ({forward}`TauCeti.piContractNth_zero_obj`, {forward}`TauCeti.piContractNth_succ_obj`). The
+entries of the result are described by {forward}`TauCeti.piContractNth_obj_of_lt`,
+{forward}`TauCeti.piContractNth_obj_self` and {forward}`TauCeti.piContractNth_obj_of_gt`.
 
-Finally, `TauCeti.piContractNthContractNthHom` compares contracting twice in the two possible
-orders, and `TauCeti.piContractNthInitHom`, `TauCeti.piContractNthLastHom`,
-`TauCeti.piContractNthLastInitHom` and `TauCeti.piContractNthLastLastHom` compare contracting with
-dropping the last entry. These are the coherences behind the cosimplicial identities of the
-Davydov–Yetter complex.
+Finally, {forward}`TauCeti.piContractNthContractNthHom` compares contracting twice in the two
+possible orders, and {forward}`TauCeti.piContractNthInitHom`,
+{forward}`TauCeti.piContractNthLastHom`, {forward}`TauCeti.piContractNthLastInitHom` and
+{forward}`TauCeti.piContractNthLastLastHom` compare contracting with dropping the last entry. These
+are the coherences behind the cosimplicial identities of the Davydov–Yetter complex.
 -/
 
 @[expose] public section
@@ -42,13 +48,15 @@ namespace TauCeti
 variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
 
 -- Exposed: tensor powers compute on the image of this functor without rewriting its objects.
-/-- The functor `(Fin (n + 1) → C) ⥤ (Fin n → C)` tensoring the entries `i` and `i + 1` of a
-tuple together: `(X₀, …, Xₙ) ↦ (X₀, …, X_{i-1}, X_i ⊗ X_{i+1}, X_{i+2}, …, Xₙ)`. On objects it
-is Mathlib's `Fin.contractNth` for the operation `⊗` (`TauCeti.piContractNth_obj`). -/
+/-- The functor {lean}`(Fin (n + 1) → C) ⥤ (Fin n → C)` tensoring the entries {lean}`i` and $`i + 1`
+of a tuple together:
+$`(X_0, \ldots, X_n) \mapsto (X_0, \ldots, X_{i-1}, X_i \otimes X_{i+1}, X_{i+2}, \ldots, X_n)`. On
+objects it is Mathlib's {name}`Fin.contractNth` for the operation $`\otimes`
+({forward}`TauCeti.piContractNth_obj`). -/
 def piContractNth {n : ℕ} (i : Fin n) : (Fin (n + 1) → C) ⥤ (Fin n → C) :=
   go i.val i.isLt
 where
-  /-- The recursion behind `piContractNth`, on the value of the position. -/
+  /-- The recursion behind {name}`piContractNth`, on the value of the position. -/
   go : (k : ℕ) → {n : ℕ} → k < n → (Fin (n + 1) → C) ⥤ (Fin n → C)
     | _, 0, h => absurd h (by omega)
     | 0, _ + 1, _ => Functor.pi' (Fin.cons
@@ -59,14 +67,14 @@ where
 
 variable {C}
 
-/-- Contracting at position `0` tensors the first two entries. -/
+/-- Contracting at position $`0` tensors the first two entries. -/
 theorem piContractNth_zero_obj {n : ℕ} (X : Fin (n + 2) → C) :
     (piContractNth C 0).obj X = Fin.cons (X 0 ⊗ X 1) fun j ↦ X j.succ.succ := by
   funext j
   cases j using Fin.cases <;> rfl
 
-/-- Contracting at position `i.succ` keeps the first entry and contracts the others at
-position `i`. -/
+/-- Contracting at position {lean}`i.succ` keeps the first entry and contracts the others at
+position {lean}`i`. -/
 theorem piContractNth_succ_obj {n : ℕ} (i : Fin (n + 1)) (X : Fin (n + 3) → C) :
     (piContractNth C i.succ).obj X = Fin.cons (X 0) ((piContractNth C i).obj fun j ↦ X j.succ) := by
   funext j
@@ -86,7 +94,8 @@ theorem piContractNth_obj_of_lt {n : ℕ} {i j : Fin n} (h : j < i) (X : Fin (n 
       | zero => rfl
       | succ j => exact ih (Fin.succ_lt_succ_iff.mp h) _
 
-/-- At the contracted position, contracting tensors the two entries `i` and `i + 1` together. -/
+/-- At the contracted position, contracting tensors the two entries {lean}`i` and $`i + 1` together.
+-/
 @[simp]
 theorem piContractNth_obj_self {n : ℕ} (i : Fin n) (X : Fin (n + 1) → C) :
     (piContractNth C i).obj X i = X i.castSucc ⊗ X i.succ := by
@@ -112,8 +121,8 @@ theorem piContractNth_obj_of_gt {n : ℕ} {i j : Fin n} (h : i < j) (X : Fin (n 
       | succ i => exact ih (Fin.succ_lt_succ_iff.mp h) _
 
 -- Not `@[simp]`: rewriting the tuple first would block the entry lemmas above.
-/-- On objects, `piContractNth C i` is Mathlib's `Fin.contractNth i.castSucc` for the operation
-`⊗`. -/
+/-- On objects, {lean}`piContractNth C i` is Mathlib's {lean}`Fin.contractNth i.castSucc` for the
+operation $`\otimes`. -/
 theorem piContractNth_obj {n : ℕ} (i : Fin n) (X : Fin (n + 1) → C) :
     (piContractNth C i).obj X = Fin.contractNth i.castSucc (· ⊗ ·) X := by
   funext j
@@ -122,27 +131,27 @@ theorem piContractNth_obj {n : ℕ} (i : Fin n) (X : Fin (n + 1) → C) :
   · exact (piContractNth_obj_self j X).trans (Fin.contractNth_apply_of_eq _ _ _ _ rfl).symm
   · exact (piContractNth_obj_of_gt h X).trans (Fin.contractNth_apply_of_gt _ _ _ _ h).symm
 
-/-- Contracting at position `0`, the first entry of the morphism is the tensor product of the first
+/-- Contracting at position $`0`, the first entry of the morphism is the tensor product of the first
 two. -/
 @[simp]
 theorem piContractNth_zero_map_zero {n : ℕ} {X Y : Fin (n + 2) → C} (f : X ⟶ Y) :
     (piContractNth C 0).map f 0 = f 0 ⊗ₘ f 1 :=
   (rfl)
 
-/-- Contracting at position `0`, the later entries of the morphism are shifted down by one. -/
+/-- Contracting at position $`0`, the later entries of the morphism are shifted down by one. -/
 @[simp]
 theorem piContractNth_zero_map_succ {n : ℕ} {X Y : Fin (n + 2) → C} (f : X ⟶ Y) (j : Fin n) :
     (piContractNth C 0).map f j.succ = f j.succ.succ :=
   (rfl)
 
-/-- Contracting at position `i.succ`, the first entry of the morphism is kept. -/
+/-- Contracting at position {lean}`i.succ`, the first entry of the morphism is kept. -/
 @[simp]
 theorem piContractNth_succ_map_zero {n : ℕ} (i : Fin (n + 1)) {X Y : Fin (n + 3) → C} (f : X ⟶ Y) :
     (piContractNth C i.succ).map f 0 = f 0 :=
   (rfl)
 
-/-- Contracting at position `i.succ`, the later entries of the morphism are those of the
-contraction at position `i` of the remaining entries. -/
+/-- Contracting at position {lean}`i.succ`, the later entries of the morphism are those of the
+contraction at position {lean}`i` of the remaining entries. -/
 @[simp]
 theorem piContractNth_succ_map_succ {n : ℕ} (i : Fin (n + 1)) {X Y : Fin (n + 3) → C} (f : X ⟶ Y)
     (j : Fin (n + 1)) :
@@ -150,21 +159,23 @@ theorem piContractNth_succ_map_succ {n : ℕ} (i : Fin (n + 1)) {X Y : Fin (n + 
   (rfl)
 
 /-!
-### Comparing two contractions
+## Comparing two contractions
 
-Contracting a tuple twice, at positions `a` and `b + 1` or at positions `a` and `b` in the other
-order, gives tuples which agree up to the associator of `C` at the contracted position when
-`a = b`, and coincide when `a < b`. Contracting at a position other than the last commutes with
-dropping the last entry, and contracting at the last position replaces the last two entries by
-their tensor product. The following morphisms record these comparisons. Their components are
-identities, except for one associator. They are defined by recursion on the position, like
-`TauCeti.piContractNth`, so that they compute on its recursive description; this is what the
-tensor powers of a monoidal functor need (`CategoryTheory.Functor.tensorPowContractNthIso`).
+Contracting a tuple twice, at positions $`a` and $`b + 1` or at positions $`a` and $`b` in the other
+order, gives tuples which agree up to the associator of $`C` at the contracted position when
+$`a = b`, and coincide when $`a < b`. Contracting at a position other than the last commutes with
+dropping the last entry, and contracting at the last position replaces the last two entries by their
+tensor product. The following morphisms record these comparisons. Their components are identities,
+except for one associator. They are defined by recursion on the position, like
+{forward}`TauCeti.piContractNth`, so that they compute on its recursive description; this is what
+the tensor powers of a monoidal functor need
+({name (scope := "TauCeti.CategoryTheory.Monoidal.TensorPow.Functor")}`CategoryTheory.Functor.tensorPowContractNthIso`).
 -/
 
-/-- For `a ≤ b`, the comparison from contracting at `b + 1` and then at `a` to contracting at
-`a` and then at `b`. Its components are identities, except at position `a` when `a = b`, where it
-is the inverse associator `X_a ⊗ (X_{a+1} ⊗ X_{a+2}) ⟶ (X_a ⊗ X_{a+1}) ⊗ X_{a+2}`. -/
+/-- For $`a \le b`, the comparison from contracting at $`b + 1` and then at {lean}`a` to contracting
+at {lean}`a` and then at {lean}`b`. Its components are identities, except at position {lean}`a` when
+$`a = b`, where it is the inverse associator
+$`X_a \otimes (X_{a+1} \otimes X_{a+2}) \longrightarrow (X_a \otimes X_{a+1}) \otimes X_{a+2}`. -/
 def piContractNthContractNthHom : {n : ℕ} → (a b : Fin n) → a ≤ b → (X : Fin (n + 2) → C) →
     ((piContractNth C a).obj ((piContractNth C b.succ).obj X) ⟶
       (piContractNth C b).obj ((piContractNth C a.castSucc).obj X))
@@ -210,9 +221,9 @@ theorem piContractNthContractNthHom_succ_succ {n : ℕ} (a b : Fin n) (h : a ≤
       (𝟙 (X 0)) (piContractNthContractNthHom a b h fun j ↦ X j.succ) :=
   (rfl)
 
-/-- Contracting at a position `a` other than the last commutes with dropping the last entry:
-the comparison, with identity components, from contracting the first `n + 1` entries at `a` to
-dropping the last entry of the tuple contracted at `a`. -/
+/-- Contracting at a position {lean}`a` other than the last commutes with dropping the last entry:
+the comparison, with identity components, from contracting the first $`n + 1` entries at {lean}`a`
+to dropping the last entry of the tuple contracted at {lean}`a`. -/
 def piContractNthInitHom : {n : ℕ} → (a : Fin n) → (X : Fin (n + 2) → C) →
     ((piContractNth C a).obj (fun j ↦ X j.castSucc) ⟶
       fun j ↦ (piContractNth C a.castSucc).obj X j.castSucc)
@@ -224,8 +235,8 @@ def piContractNthInitHom : {n : ℕ} → (a : Fin n) → (X : Fin (n + 2) → C)
         (piContractNth C (⟨a + 1, ha⟩ : Fin _).castSucc).obj X j.castSucc)
       (𝟙 (X 0)) (piContractNthInitHom ⟨a, by omega⟩ fun j ↦ X j.succ)
 
-/-- Contracting at a position `a` other than the last keeps the last entry: the identity
-morphism from the last entry of the tuple to the last entry of the tuple contracted at `a`. -/
+/-- Contracting at a position {lean}`a` other than the last keeps the last entry: the identity
+morphism from the last entry of the tuple to the last entry of the tuple contracted at {lean}`a`. -/
 def piContractNthLastHom : {n : ℕ} → (a : Fin n) → (X : Fin (n + 2) → C) →
     (X (Fin.last (n + 1)) ⟶ (piContractNth C a.castSucc).obj X (Fin.last n))
   | _ + 1, ⟨0, _⟩, _ => 𝟙 _

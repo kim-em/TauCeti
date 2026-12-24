@@ -14,18 +14,21 @@ import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Lazard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of flat modules and flat dimension
 
-Let `C` be an essentially small preadditive category. This file proves that the following
-conditions on the left modules over `C` are equivalent
-(`TauCeti.ModCat.flat_projective_tfae`):
+Let $`C` be an essentially small preadditive category. This file proves that the following
+conditions on the left modules over $`C` are equivalent
+({forward}`TauCeti.ModCat.flat_projective_tfae`):
 
 1. every flat module is projective;
 2. every module has equal flat and projective dimensions;
-3. for every `n : ℕ`, a small filtered colimit of modules of projective dimension `≤ n` has
-   projective dimension `≤ n`;
+3. for every $`n : \mathbb{N}`, a small filtered colimit of modules of projective dimension $`\le n`
+   has projective dimension $`\le n`;
 4. a small filtered colimit of projective modules is projective.
 
 Conditions 2, 3 and 4 are the homological conditions (3), (4) and (5) of Bass's Theorem P,
@@ -36,26 +39,26 @@ equivalence, which needs no ring-theoretic input.
 
 ## Proof
 
-If every flat module is projective, then a module of flat dimension `≤ n` has projective
-dimension `≤ n` (`TauCeti.ModCat.hasProjectiveDimensionLT_of_flat_projective`): along
-`0 → K → P → F → 0` with `P` projective, both dimensions drop by one from `F` to `K`, so
+If every flat module is projective, then a module of flat dimension $`\le n` has projective
+dimension $`\le n` ({forward}`TauCeti.ModCat.hasProjectiveDimensionLT_of_flat_projective`): along
+$`0 \to K \to P \to F \to 0` with $`P` projective, both dimensions drop by one from $`F` to $`K`, so
 induction reduces to flat modules. Hence flat and projective dimensions agree
-(`TauCeti.ModCat.flatDimension_eq_projectiveDimension_of_flat_projective`). Since `Tor`
-commutes with filtered colimits, flat dimension `≤ n` passes to filtered colimits
-(`TauCeti.ModCat.HasFlatDimensionLT.of_isColimit`), which shows that condition 2 implies
-condition 3, as in Bass's proof that (3) implies (4) in Theorem P. Condition 4 is the case
-`n = 0` of condition 3. Finally, by Lazard's theorem (`TauCeti.ModCat.Flat.ind_isFiniteFree`),
-every flat module is a small filtered colimit of finite sums of representable modules, which are
-projective, so condition 4 implies condition 1.
+({forward}`TauCeti.ModCat.flatDimension_eq_projectiveDimension_of_flat_projective`). Since
+$`\operatorname{Tor}` commutes with filtered colimits, flat dimension $`\le n` passes to filtered
+colimits ({name}`TauCeti.ModCat.HasFlatDimensionLT.of_isColimit`), which shows that condition 2
+implies condition 3, as in Bass's proof that (3) implies (4) in Theorem P. Condition 4 is the case
+$`n = 0` of condition 3. Finally, by Lazard's theorem
+({name}`TauCeti.ModCat.Flat.ind_isFiniteFree`), every flat module is a small filtered colimit of
+finite sums of representable modules, which are projective, so condition 4 implies condition 1.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Theorem P, pp. 467–468, and the proof of
   (3) ⇒ (4) ⇒ (5) on p. 468.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
   Fund. Math. 96 (1977), 91–116, Theorem 5.4, p. 108.
-* D. Lazard, *Autour de la platitude*, Bull. Soc. Math. France 97 (1969), 81–128,
+* D. Lazard, _Autour de la platitude_, Bull. Soc. Math. France 97 (1969), 81–128,
   Théorème 1.2, pp. 84–85, (i) ⇒ (iii).
 -/
 
@@ -71,8 +74,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{v} C]
 
-/-- If every flat module is projective, then a module of flat dimension `< n` has projective
-dimension `< n`. -/
+/-- If every flat module is projective, then a module of flat dimension $`< n` has projective
+dimension $`< n`. -/
 theorem hasProjectiveDimensionLT_of_flat_projective
     (h : ∀ M : ModCat.{v} C, M.Flat → Projective M) (F : ModCat.{v} C) (n : ℕ)
     [F.HasFlatDimensionLT n] : HasProjectiveDimensionLT F n := by
@@ -102,8 +105,8 @@ theorem flatDimension_eq_projectiveDimension_of_flat_projective
 /-- Over an essentially small preadditive category, the following are equivalent:
 1. every flat module is projective;
 2. every module has equal flat and projective dimensions;
-3. for every `n : ℕ`, a small filtered colimit of modules of projective dimension `≤ n` has
-   projective dimension `≤ n`;
+3. for every $`n : \mathbb{N}`, a small filtered colimit of modules of projective dimension $`\le n`
+   has projective dimension $`\le n`;
 4. a small filtered colimit of projective modules is projective. -/
 theorem flat_projective_tfae :
     List.TFAE

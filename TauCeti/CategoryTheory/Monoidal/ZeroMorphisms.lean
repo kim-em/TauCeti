@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 
+set_option doc.verso true
+
 /-!
 # Right whiskering of zero morphisms
 

@@ -9,41 +9,48 @@ public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalars in a monoidal category
 
-A *scalar* in a monoidal category `C` is an endomorphism `a : 𝟙_ C ⟶ 𝟙_ C` of the unit. Whiskering
-an object by a scalar is compatible with every morphism to or from the unit: a scalar acting on
-the unit factor of `Y ⊗ 𝟙_ C` can be moved past any morphism `Y ⊗ 𝟙_ C ⟶ 𝟙_ C`
-(`TauCeti.whiskerLeft_scalar_comp`), and dually a scalar acting on the unit factor of `𝟙_ C ⊗ Y`
-can be moved past any morphism `𝟙_ C ⟶ 𝟙_ C ⊗ Y` (`TauCeti.comp_scalar_whiskerRight`). In
-particular scalars commute with each other (`TauCeti.scalar_comm`), so the automorphisms of the
-unit form a commutative group.
+A _scalar_ in a monoidal category $`C` is an endomorphism $`a : 𝟙_C \longrightarrow 𝟙_C` of the
+unit. Whiskering an object by a scalar is compatible with every morphism to or from the unit: a
+scalar acting on the unit factor of $`Y \otimes 𝟙_C` can be moved past any morphism
+$`Y \otimes 𝟙_C \longrightarrow 𝟙_C` ({forward}`TauCeti.whiskerLeft_scalar_comp`), and dually a
+scalar acting on the unit factor of $`𝟙_C \otimes Y` can be moved past any morphism
+$`𝟙_C \longrightarrow 𝟙_C \otimes Y` ({forward}`TauCeti.comp_scalar_whiskerRight`). In particular
+scalars commute with each other ({forward}`TauCeti.scalar_comm`), so the automorphisms of the unit
+form a commutative group.
 
-A scalar `a` acts on every object `Y` in two ways, from the left as
-`(λ_ Y).inv ≫ a ▷ Y ≫ (λ_ Y).hom` and from the right as `(ρ_ Y).inv ≫ Y ◁ a ≫ (ρ_ Y).hom`. The two
-actions need not agree in a general monoidal category, but they do in a braided one
-(`TauCeti.leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom`). They also agree in an `R`-linear
-one, for a commutative semiring `R`, in which every scalar is a multiple of the identity
-(`TauCeti.leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom_of_surjective`); by Schur's lemma
-(`TauCeti.bijective_algebraMap_end_of_simple`) this holds over an algebraically closed field when
-the unit is simple with finite-dimensional endomorphisms.
+A scalar $`a` acts on every object $`Y` in two ways, from the left as
+$`(\lambda_Y)^{-1} \gg (a \triangleright Y) \gg \lambda_Y` and from the right as
+$`(\rho_Y)^{-1} \gg (Y \triangleleft a) \gg \rho_Y`. The two actions need not agree in a general
+monoidal category, but they do in a braided one
+({forward}`TauCeti.leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom`). They also agree in an
+$`R`-linear one, for a commutative semiring $`R`, in which every scalar is a multiple of the
+identity ({forward}`TauCeti.leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom_of_surjective`); by
+Schur's lemma
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`)
+this holds over an algebraically closed field when the unit is simple with finite-dimensional
+endomorphisms.
 
-`TauCeti.CirclesCommuteAt d X` records agreement of the two actions of a particular scalar `d`
-on a particular object `X`. These objects form a replete monoidal full subcategory: agreement
-holds at the unit, is preserved by isomorphisms, and is closed under tensor products. Thus a
-circle value central on a generating object is central on every interpreted tensor word in that
+{forward}`TauCeti.CirclesCommuteAt` $`d` $`X` records agreement of the two actions of a particular
+scalar $`d` on a particular object $`X`. These objects form a replete monoidal full subcategory:
+agreement holds at the unit, is preserved by isomorphisms, and is closed under tensor products. Thus
+a circle value central on a generating object is central on every interpreted tensor word in that
 object, without requiring it to be central on every object of the ambient category. Agreement is
-also closed under composition of scalars, so any finite number of such circles can be moved
-between the two sides, and it is carried along strong monoidal functors, the image of a scalar
-being read through the unit comparisons (`TauCeti.CirclesCommuteAt.map`). For a strong monoidal
-functor, centrality of the image scalar at the image object is the equality of the images of the
-two actions (`TauCeti.circlesCommuteAt_map_iff`).
+also closed under composition of scalars, so any finite number of such circles can be moved between
+the two sides, and it is carried along strong monoidal functors, the image of a scalar being read
+through the unit comparisons ({forward}`TauCeti.CirclesCommuteAt.map`). For a strong monoidal
+functor, centrality of the image scalar at the image object is the equality of the images of the two
+actions ({forward}`TauCeti.circlesCommuteAt_map_iff`).
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.2.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.2.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- A scalar acting on the unit factor of `Y ⊗ 𝟙_ C` can be moved past any morphism to the unit:
-`Y ◁ a ≫ e = e ≫ a`. -/
+/-- A scalar acting on the unit factor of $`Y \otimes 𝟙_C` can be moved past any morphism to the
+unit: {lean}`Y ◁ a ≫ e = e ≫ a`. -/
 @[reassoc]
 theorem whiskerLeft_scalar_comp {Y : C} (a : 𝟙_ C ⟶ 𝟙_ C) (e : Y ⊗ 𝟙_ C ⟶ 𝟙_ C) :
     Y ◁ a ≫ e = e ≫ a := by
@@ -68,8 +75,8 @@ theorem whiskerLeft_scalar_comp {Y : C} (a : 𝟙_ C ⟶ 𝟙_ C) (e : Y ⊗ �
     rightUnitor_naturality]
   simp
 
-/-- A scalar acting on the unit factor of `𝟙_ C ⊗ Y` can be moved past any morphism from the
-unit: `e ≫ a ▷ Y = a ≫ e`. -/
+/-- A scalar acting on the unit factor of $`𝟙_C \otimes Y` can be moved past any morphism from the
+unit: {lean}`e ≫ a ▷ Y = a ≫ e`. -/
 @[reassoc]
 theorem comp_scalar_whiskerRight {Y : C} (a : 𝟙_ C ⟶ 𝟙_ C) (e : 𝟙_ C ⟶ 𝟙_ C ⊗ Y) :
     e ≫ a ▷ Y = a ≫ e := by
@@ -80,7 +87,7 @@ theorem comp_scalar_whiskerRight {Y : C} (a : 𝟙_ C ⟶ 𝟙_ C) (e : 𝟙_ C 
     ← whisker_exchange_assoc, ← leftUnitor_inv_naturality_assoc]
   simp
 
-/-- **Scalars commute**: the endomorphisms of the unit form a commutative monoid. -/
+/-- *Scalars commute*: the endomorphisms of the unit form a commutative monoid. -/
 theorem scalar_comm (a b : 𝟙_ C ⟶ 𝟙_ C) : a ≫ b = b ≫ a := by
   rw [← cancel_epi (λ_ (𝟙_ C)).hom, ← leftUnitor_naturality_assoc, unitors_equal,
     whiskerLeft_scalar_comp, Category.assoc]
@@ -100,8 +107,8 @@ theorem leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom [BraidedCategory C]
     leftUnitor_inv_braiding_assoc]
 
 /-- If every scalar is a multiple of the identity, that is if the structure map
-`R → End (𝟙_ C)` of an `R`-linear monoidal category is surjective, a scalar acts on every object
-in the same way from the left and from the right. -/
+{lean}`R → End (𝟙_ C)` of an {lean}`R`-linear monoidal category is surjective, a scalar acts on
+every object in the same way from the left and from the right. -/
 theorem leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom_of_surjective {R : Type w}
     [CommSemiring R] [Preadditive C] [MonoidalPreadditive C] [Linear R C] [MonoidalLinear R C]
     (h : Function.Surjective (algebraMap R (End (𝟙_ C)))) (a : 𝟙_ C ⟶ 𝟙_ C) (Y : C) :
@@ -111,20 +118,21 @@ theorem leftUnitor_inv_scalar_whiskerRight_leftUnitor_hom_of_surjective {R : Typ
 
 /-! ### Centrality at an object -/
 
-/-- A scalar `d` acts in the same way on the right and on the left of `X`. For the value of a
-closed circle, this is the condition allowing that circle to be moved past `X`. It is a condition
-at `X` alone, not at all objects of the category. -/
+/-- A scalar {lean}`d` acts in the same way on the right and on the left of {lean}`X`. For the value
+of a closed circle, this is the condition allowing that circle to be moved past {lean}`X`. It is a
+condition at {lean}`X` alone, not at all objects of the category. -/
 def CirclesCommuteAt (d : 𝟙_ C ⟶ 𝟙_ C) (X : C) : Prop :=
   (ρ_ X).inv ≫ X ◁ d ≫ (ρ_ X).hom = (λ_ X).inv ≫ d ▷ X ≫ (λ_ X).hom
 
-/-- The two scalar actions whose agreement defines `CirclesCommuteAt`. -/
+/-- The two scalar actions whose agreement defines {name}`CirclesCommuteAt`. -/
 theorem circlesCommuteAt_iff (d : 𝟙_ C ⟶ 𝟙_ C) (X : C) :
     CirclesCommuteAt d X ↔
       (ρ_ X).inv ≫ X ◁ d ≫ (ρ_ X).hom = (λ_ X).inv ≫ d ▷ X ≫ (λ_ X).hom := Iff.rfl
 
-/-- The objects at which a fixed scalar is central form a monoidal full subcategory. In
-particular, centrality holds at the unit and propagates from generators to their tensor words
-by `CategoryTheory.ObjectProperty.prop_projectObj`. -/
+/-- The objects at which a fixed scalar is central form a monoidal full subcategory. In particular,
+centrality holds at the unit and propagates from generators to their tensor words by
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Free.ObjectProperty")}`CategoryTheory.ObjectProperty.prop_projectObj`.
+-/
 instance circlesCommuteAt_isMonoidal (d : 𝟙_ C ⟶ 𝟙_ C) :
     ObjectProperty.IsMonoidal (CirclesCommuteAt d) where
   prop_unit := by simp [circlesCommuteAt_iff, ← unitors_equal, ← unitors_inv_equal]
@@ -162,8 +170,8 @@ instance circlesCommuteAt_isClosedUnderIsomorphisms (d : 𝟙_ C ⟶ 𝟙_ C) :
 theorem circlesCommuteAt_id (X : C) : CirclesCommuteAt (𝟙 (𝟙_ C)) X := by
   simp [circlesCommuteAt_iff]
 
-/-- Two scalars central at `X` have composite central at `X`. This allows repeated circles to
-be moved past the same object. -/
+/-- Two scalars central at {lean}`X` have composite central at {lean}`X`. This allows repeated
+circles to be moved past the same object. -/
 theorem CirclesCommuteAt.comp {d e : 𝟙_ C ⟶ 𝟙_ C} {X : C}
     (hd : CirclesCommuteAt d X) (he : CirclesCommuteAt e X) :
     CirclesCommuteAt (d ≫ e) X := by
@@ -176,9 +184,9 @@ theorem CirclesCommuteAt.comp {d e : 𝟙_ C ⟶ 𝟙_ C} {X : C}
           ((λ_ X).inv ≫ e ▷ X ≫ (λ_ X).hom) := by rw [hd, he]
     _ = (λ_ X).inv ≫ (d ≫ e) ▷ X ≫ (λ_ X).hom := by simp
 
-/-- Under a strong monoidal functor, centrality at `F.obj X` of the image of `d`, viewed as a
-scalar of the target through the unit comparisons, is equality of the images of the two scalar
-actions of `d` on `X`. -/
+/-- Under a strong monoidal functor, centrality at {lean}`F.obj X` of the image of {lean}`d`, viewed
+as a scalar of the target through the unit comparisons, is equality of the images of the two scalar
+actions of {lean}`d` on {lean}`X`. -/
 theorem circlesCommuteAt_map_iff {D : Type*} [Category* D] [MonoidalCategory D] (F : C ⥤ D)
     [F.Monoidal] (d : 𝟙_ C ⟶ 𝟙_ C) (X : C) :
     CirclesCommuteAt (Functor.LaxMonoidal.ε F ≫ F.map d ≫ Functor.OplaxMonoidal.η F)
@@ -190,16 +198,18 @@ theorem circlesCommuteAt_map_iff {D : Type*} [Category* D] [MonoidalCategory D] 
     Functor.Monoidal.map_leftUnitor, MonoidalCategory.whiskerLeft_comp,
     MonoidalCategory.comp_whiskerRight, Category.assoc, Functor.Monoidal.μ_δ_assoc]
 
-/-- A strong monoidal functor carries a scalar central at `X` to a scalar central at the image
-of `X`: the image of `d`, viewed as a scalar of the target through the unit comparisons. -/
+/-- A strong monoidal functor carries a scalar central at {lean}`X` to a scalar central at the image
+of {lean}`X`: the image of {lean}`d`, viewed as a scalar of the target through the unit comparisons.
+-/
 theorem CirclesCommuteAt.map {D : Type*} [Category* D] [MonoidalCategory D] (F : C ⥤ D)
     [F.Monoidal] {d : 𝟙_ C ⟶ 𝟙_ C} {X : C} (h : CirclesCommuteAt d X) :
     CirclesCommuteAt (Functor.LaxMonoidal.ε F ≫ F.map d ≫ Functor.OplaxMonoidal.η F)
       (F.obj X) :=
   (circlesCommuteAt_map_iff F d X).2 (congrArg F.map h)
 
-/-- A scalar multiple of the identity of the unit is central at every object of a monoidal
-linear category. Thus prescribing a loop value `δ • 𝟙` needs no separate centrality assumption. -/
+/-- A scalar multiple of the identity of the unit is central at every object of a monoidal linear
+category. Thus prescribing a loop value $`\delta \cdot 𝟙` needs no separate centrality assumption.
+-/
 @[simp]
 theorem circlesCommuteAt_smul_id {R : Type*} [Semiring R] [Preadditive C] [Linear R C]
     [MonoidalPreadditive C] [MonoidalLinear R C] (r : R) (X : C) :

@@ -7,16 +7,19 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Normal
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of multiplication from a normal semidirect product
 
-Let `i : N ⟶ G` and `j : H ⟶ G` be normal subgroup objects. Ambient conjugation acts
-simultaneously on both factors of the semidirect product `N ⋊ H`: a generalized point `g` sends
-`(n, h)` to `(gng⁻¹, ghg⁻¹)`. This file constructs that internal action and proves that the
-canonical multiplication homomorphism
+Let $`i : N \longrightarrow G` and $`j : H \longrightarrow G` be normal subgroup objects. Ambient
+conjugation acts simultaneously on both factors of the semidirect product $`N \rtimes H`: a
+generalized point $`g` sends $`(n, h)` to $`(gng^{-1}, ghg^{-1})`. This file constructs that
+internal action and proves that the canonical multiplication homomorphism
 
-```text
+```
 N ⋊ H ⟶ G,    (n, h) ↦ i(n) * j(h)
 ```
 
@@ -28,15 +31,15 @@ the binary product used in the maximal-dimension construction of the unipotent r
 
 ## Main declarations
 
-* `TauCeti.GrpObj.Action.normalSemidirectConjugation`: simultaneous ambient conjugation on the
-  normal semidirect product.
-* `TauCeti.GrpObj.Action.normalSemidirectMul_equivariant`: multiplication from the normal
+* {forward}`TauCeti.GrpObj.Action.normalSemidirectConjugation`: simultaneous ambient conjugation on
+  the normal semidirect product.
+* {forward}`TauCeti.GrpObj.Action.normalSemidirectMul_equivariant`: multiplication from the normal
   semidirect product intertwines simultaneous conjugation with ambient conjugation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 6.42 and §6.a.
-* A. Borel, *Linear Algebraic Groups*, Proposition 14.4.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 6.42 and §6.a.
+* A. Borel, _Linear Algebraic Groups_, Proposition 14.4.
 -/
 
 public section
@@ -164,7 +167,7 @@ noncomputable def normalSemidirectConjugation
         lift_normalSemidirectConjugationHom_snd,
         lift_normalSemidirectConjugationHom_snd]
 
-/-- Simultaneous conjugation sends `(n, h)` to the pair of their ambient conjugates. -/
+/-- Simultaneous conjugation sends $`(n, h)` to the pair of their ambient conjugates. -/
 @[simp]
 theorem normalSemidirectConjugation_act
     (i : N ⟶ G) [IsMonHom.Normal i] (j : H ⟶ G) [IsMonHom.Normal j]
@@ -203,7 +206,7 @@ theorem normalSemidirectMul_equivariant_apply
   simp only [Category.assoc, TauCeti.lift_normalConjugation_comp]
   group
 
-/-- **Multiplication from a normal semidirect product is equivariant for conjugation.** -/
+/-- *Multiplication from a normal semidirect product is equivariant for conjugation.* -/
 @[reassoc]
 theorem normalSemidirectMul_equivariant
     (i : N ⟶ G) [IsMonHom.Normal i] (j : H ⟶ G) [IsMonHom.Normal j] :

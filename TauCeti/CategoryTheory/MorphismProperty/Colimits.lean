@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 
+set_option doc.verso true
+
 /-!
 # Colimit stability of morphism properties
 
@@ -27,7 +29,7 @@ universe w w'
 
 variable {C D : Type*} [Category* C] [Category* D] {J : Type*} [Category* J]
 
-/-- The intersection of two properties stable under colimits of shape `J` is stable
+/-- The intersection of two properties stable under colimits of shape {lean}`J` is stable
 under those colimits. -/
 instance IsStableUnderColimitsOfShape.inf {P Q : MorphismProperty C}
     [P.IsStableUnderColimitsOfShape J] [Q.IsStableUnderColimitsOfShape J] :

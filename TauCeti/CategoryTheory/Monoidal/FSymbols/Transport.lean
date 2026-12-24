@@ -7,55 +7,68 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Basic
 import TauCeti.Algebra.BigOperators.Group.Finset.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling and base change of F-symbols and R-symbols
 
 F-symbols and R-symbols can be transported in two independent directions.
 
-* **Relabeling.** An isomorphism of fusion rules `σ : N.Equiv N'` is a bijection `ι ≃ ι'` of the
-  index sets carrying the unit index of `N` to that of `N'` and preserving the multiplicities,
-  `N'_{σa σb}^{σc} = N_{ab}^c`. It identifies the index sets `Fin N_{ab}^c` of the fusion spaces,
-  and with them the row and column index types `Left` and `Right` of the F-matrices. Relabeling
-  F-symbols for `N` along `σ` gives F-symbols for `N'` whose entries at `σa, σb, σc, σd` are those
-  of the original ones at `a, b, c, d`; likewise for R-symbols. Relabelings of `N` by itself are
-  the symmetries of the fusion rules, such as inversion of an abelian group.
-* **Base change.** A ring homomorphism `f : R →+* S` applied entrywise sends F-symbols over `R` to
-  F-symbols over `S`, and R-symbols to R-symbols. The inverse laws, the pentagon, the triangle and
-  the hexagons are polynomial identities in the entries, so they are preserved. Base change to a
-  quotient ring is how one reduces a presentation modulo a prime, and base change to an extension
-  can create R-symbols: the F-symbols of `ℤ/2` with `F^{111}_1 = -1` carry no R-symbols over `ℤ`,
-  but carry `R^{11}_0 = ±i` over `ℤ[i]`.
+* *Relabeling.* An isomorphism of fusion rules $`\sigma : N \simeq N'` is a bijection
+  $`\iota \simeq \iota'` of the index sets carrying the unit index of $`N` to that of $`N'` and
+  preserving the multiplicities, $`N'^{\sigma c}_{\sigma a\, \sigma b} = N^c_{ab}`. It identifies
+  the index sets $`\operatorname{Fin} N^c_{ab}` of the fusion spaces, and with them the row and
+  column index types {forward_lean (ns := TauCeti.FusionRules.Equiv)}`Left` and
+  {forward_lean (ns := TauCeti.FusionRules.Equiv)}`Right` of the F-matrices. Relabeling F-symbols
+  for $`N` along $`\sigma` gives F-symbols for $`N'` whose entries at
+  $`\sigma a, \sigma b, \sigma c, \sigma d` are those of the original ones at $`a, b, c, d`;
+  likewise for R-symbols. Relabelings of $`N` by itself are the symmetries of the fusion rules, such
+  as inversion of an abelian group.
+* *Base change.* A ring homomorphism $`f` from $`R` to $`S` applied entrywise sends F-symbols over
+  $`R` to F-symbols over $`S`, and R-symbols to R-symbols. The inverse laws, the pentagon, the
+  triangle and the hexagons are polynomial identities in the entries, so they are preserved. Base
+  change to a quotient ring is how one reduces a presentation modulo a prime, and base change to an
+  extension can create R-symbols: the F-symbols of $`\mathbb{Z}/2` with $`F^{111}_1 = -1` carry no
+  R-symbols over $`\mathbb{Z}`, but carry $`R^{11}_0 = \pm i` over $`\mathbb{Z}[i]`.
 
 ## Main definitions
 
-* `TauCeti.FusionRules.Equiv N N'`: isomorphisms of fusion rules, with `refl`, `symm` and `trans`
-  and their groupoid laws.
-* `TauCeti.FusionRules.Equiv.finCongr`, `TauCeti.FusionRules.Equiv.leftCongr` and
-  `TauCeti.FusionRules.Equiv.rightCongr`: the identifications of index types induced by an
+* {forward_lean}`TauCeti.FusionRules.Equiv N N'`: isomorphisms of fusion rules, with {name}`refl`,
+  {name}`symm` and {forward (full := TauCeti.FusionRules.Equiv.trans)}`trans` and their groupoid
+  laws.
+* {forward}`TauCeti.FusionRules.Equiv.finCongr`, {forward}`TauCeti.FusionRules.Equiv.leftCongr` and
+  {forward}`TauCeti.FusionRules.Equiv.rightCongr`: the identifications of index types induced by an
   isomorphism of fusion rules.
-* `TauCeti.FSymbols.reindex σ P` and `TauCeti.RSymbols.reindex σ Q`: relabeling.
-* `TauCeti.FSymbols.map f P` and `TauCeti.RSymbols.map f Q`: base change.
+* {forward_lean}`TauCeti.FSymbols.reindex σ P` and
+  {forward_lean}`TauCeti.RSymbols.reindex σ Q`: relabeling.
+* {forward_lean}`TauCeti.FSymbols.map f P` and {forward_lean}`TauCeti.RSymbols.map f Q`: base
+  change.
 
 ## Main results
 
-* `TauCeti.FSymbols.reindex_F_leftCongr`: the entry of the relabeled F-matrix at `σa, σb, σc, σd`
-  is the original entry at `a, b, c, d`; `TauCeti.FSymbols.reindex_Finv_rightCongr`,
-  `TauCeti.RSymbols.reindex_R_finCongr` and `TauCeti.RSymbols.reindex_Rinv_finCongr` are the same
-  for inverse F-matrices, R-matrices and inverse R-matrices.
-* Functoriality: `TauCeti.FSymbols.reindex_refl`, `TauCeti.FSymbols.reindex_reindex`,
-  `TauCeti.FSymbols.map_id` and `TauCeti.FSymbols.map_map`. The corresponding laws
-  `TauCeti.RSymbols.reindex_refl`, `TauCeti.RSymbols.reindex_reindex`, `TauCeti.RSymbols.map_id`
-  and `TauCeti.RSymbols.map_map` are equalities of R-symbols after transport along these
-  F-symbol equalities.
-* `TauCeti.FSymbols.map_reindex` and `TauCeti.RSymbols.map_reindex`: relabeling commutes with
-  base change.
-* `TauCeti.FSymbols.map_ofMul` and `TauCeti.FSymbols.reindex_ofMul`: the trivial F-symbols of a
-  monoid are stable under base change and under relabeling along a monoid isomorphism.
+* {forward}`TauCeti.FSymbols.reindex_F_leftCongr`: the entry of the relabeled F-matrix at
+  $`\sigma a, \sigma b, \sigma c, \sigma d` is the original entry at $`a, b, c, d`;
+  {forward}`TauCeti.FSymbols.reindex_Finv_rightCongr`,
+  {forward}`TauCeti.RSymbols.reindex_R_finCongr` and
+  {forward}`TauCeti.RSymbols.reindex_Rinv_finCongr` are the same for inverse F-matrices, R-matrices
+  and inverse R-matrices.
+* Functoriality: {forward}`TauCeti.FSymbols.reindex_refl`,
+  {forward}`TauCeti.FSymbols.reindex_reindex`, {forward}`TauCeti.FSymbols.map_id` and
+  {forward}`TauCeti.FSymbols.map_map`. The corresponding laws
+  {forward}`TauCeti.RSymbols.reindex_refl`, {forward}`TauCeti.RSymbols.reindex_reindex`,
+  {forward}`TauCeti.RSymbols.map_id` and {forward}`TauCeti.RSymbols.map_map` are equalities of
+  R-symbols after transport along these F-symbol equalities.
+* {forward}`TauCeti.FSymbols.map_reindex` and {forward}`TauCeti.RSymbols.map_reindex`: relabeling
+  commutes with base change.
+* {forward}`TauCeti.FSymbols.map_ofMul` and {forward}`TauCeti.FSymbols.reindex_ofMul`: the trivial
+  F-symbols of a monoid are stable under base change and under relabeling along a monoid
+  isomorphism.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, §E.1 and §E.3: the F- and R-symbols and their polynomial equations.
 -/
 
@@ -69,8 +82,9 @@ namespace FusionRules
 
 variable {ι : Type u} {ι' : Type u'} {ι'' : Type u''}
 
-/-- An **isomorphism of fusion rules** `N ≃ N'`: a bijection of the index sets sending the unit
-index of `N` to that of `N'` and preserving the multiplicities, `N'_{σa σb}^{σc} = N_{ab}^c`. -/
+/-- An *isomorphism of fusion rules* $`N \simeq N'`: a bijection of the index sets sending the unit
+index of {name}`N` to that of {lean}`N'` and preserving the multiplicities,
+$`N'^{\sigma c}_{\sigma a\, \sigma b} = N^c_{ab}`. -/
 structure Equiv (N : FusionRules ι) (N' : FusionRules ι') extends ι ≃ ι' where
   /-- The unit index is sent to the unit index. -/
   map_unit' : toFun N.unit = N'.unit
@@ -184,12 +198,14 @@ theorem self_trans_symm (σ : N.Equiv N') : σ.trans σ.symm = Equiv.refl N :=
 theorem symm_trans_self (σ : N.Equiv N') : σ.symm.trans σ = Equiv.refl N' :=
   ext σ.apply_symm_apply
 
-/-- The identification `Fin N_{ab}^c ≃ Fin N'_{σa σb}^{σc}` of the index sets of the fusion
-spaces induced by an isomorphism of fusion rules. -/
+/-- The identification
+$`\operatorname{Fin} N^c_{ab} \simeq \operatorname{Fin} N'^{\sigma c}_{\sigma a\, \sigma b}` of the
+index sets of the fusion spaces induced by an isomorphism of fusion rules. -/
 def finCongr (σ : N.Equiv N') (a b c : ι) : Fin (N.N a b c) ≃ Fin (N'.N (σ a) (σ b) (σ c)) :=
   _root_.finCongr (σ.map_N a b c).symm
 
-/-- The identification `σ.finCongr a b c` is the cast along `N_{ab}^c = N'_{σa σb}^{σc}`. -/
+/-- The identification {lean}`σ.finCongr a b c` is the cast along
+$`N^c_{ab} = N'^{\sigma c}_{\sigma a\, \sigma b}`. -/
 @[simp]
 theorem finCongr_apply (σ : N.Equiv N') {a b c : ι} (i : Fin (N.N a b c)) :
     σ.finCongr a b c i = Fin.cast (σ.map_N a b c).symm i := (rfl)
@@ -197,8 +213,9 @@ theorem finCongr_apply (σ : N.Equiv N') {a b c : ι} (i : Fin (N.N a b c)) :
 theorem coe_finCongr (σ : N.Equiv N') {a b c : ι} (i : Fin (N.N a b c)) :
     (σ.finCongr a b c i : ℕ) = i := (rfl)
 
-/-- The identification of the row index types `N.Left a b c d ≃ N'.Left (σ a) (σ b) (σ c) (σ d)`
-of the F-matrices induced by an isomorphism of fusion rules. -/
+/-- The identification of the row index types
+{lean}`N.Left a b c d ≃ N'.Left (σ a) (σ b) (σ c) (σ d)` of the F-matrices induced by an isomorphism
+of fusion rules. -/
 def leftCongr (σ : N.Equiv N') (a b c d : ι) : N.Left a b c d ≃ N'.Left (σ a) (σ b) (σ c) (σ d) :=
   _root_.Equiv.sigmaCongr σ.toEquiv fun e ↦ (σ.finCongr a b e).prodCongr (σ.finCongr e c d)
 
@@ -208,8 +225,8 @@ theorem leftCongr_mk (σ : N.Equiv N') {a b c d e : ι} (i : Fin (N.N a b e))
     σ.leftCongr a b c d ⟨e, i, j⟩ = ⟨σ e, σ.finCongr a b e i, σ.finCongr e c d j⟩ := (rfl)
 
 /-- The identification of the column index types
-`N.Right a b c d ≃ N'.Right (σ a) (σ b) (σ c) (σ d)` of the F-matrices induced by an isomorphism
-of fusion rules. -/
+{lean}`N.Right a b c d ≃ N'.Right (σ a) (σ b) (σ c) (σ d)` of the F-matrices induced by an
+isomorphism of fusion rules. -/
 def rightCongr (σ : N.Equiv N') (a b c d : ι) :
     N.Right a b c d ≃ N'.Right (σ a) (σ b) (σ c) (σ d) :=
   _root_.Equiv.sigmaCongr σ.toEquiv fun f ↦ (σ.finCongr b c f).prodCongr (σ.finCongr a f d)
@@ -278,8 +295,9 @@ private theorem Finv_congr (P : FSymbols R N) {a b c d e f a' b' c' d' e' f' : �
   subst ha hb hc hd he hf
   rw [Fin.ext hi, Fin.ext hj, Fin.ext hk, Fin.ext hl]
 
-/-- **Relabeling** of F-symbols along an isomorphism of fusion rules `σ : N.Equiv N'`: the entry
-of `F^{abc}_d` for `N'` is the entry of the original F-matrix at `σ⁻¹ a, σ⁻¹ b, σ⁻¹ c, σ⁻¹ d`. -/
+/-- *Relabeling* of F-symbols along an isomorphism of fusion rules {lean}`σ : N.Equiv N'`: the entry
+of $`F^{abc}_d` for {lean}`N'` is the entry of the original F-matrix at
+$`\sigma^{-1} a, \sigma^{-1} b, \sigma^{-1} c, \sigma^{-1} d`. -/
 def reindex (σ : N.Equiv N') (P : FSymbols R N) : FSymbols R N' where
   F a b c d := (P.F (σ.symm a) (σ.symm b) (σ.symm c) (σ.symm d)).submatrix
     (σ.symm.leftCongr a b c d) (σ.symm.rightCongr a b c d)
@@ -320,8 +338,8 @@ theorem reindex_Finv (σ : N.Equiv N') (P : FSymbols R N) (a b c d : ι') :
     (P.reindex σ).Finv a b c d = (P.Finv (σ.symm a) (σ.symm b) (σ.symm c) (σ.symm d)).submatrix
       (σ.symm.rightCongr a b c d) (σ.symm.leftCongr a b c d) := (rfl)
 
-/-- The relabeled F-matrix at `σ a, σ b, σ c, σ d` is the original F-matrix at `a, b, c, d`, with
-rows and columns identified along `σ`. -/
+/-- The relabeled F-matrix at $`\sigma a, \sigma b, \sigma c, \sigma d` is the original F-matrix at
+$`a, b, c, d`, with rows and columns identified along {lean}`σ`. -/
 theorem reindex_F_leftCongr (σ : N.Equiv N') (P : FSymbols R N) {a b c d : ι}
     (x : N.Left a b c d) (y : N.Right a b c d) :
     (P.reindex σ).F (σ a) (σ b) (σ c) (σ d) (σ.leftCongr a b c d x) (σ.rightCongr a b c d y) =
@@ -331,8 +349,8 @@ theorem reindex_F_leftCongr (σ : N.Equiv N') (P : FSymbols R N) {a b c d : ι}
   exact P.F_congr (σ.symm_apply_apply a) (σ.symm_apply_apply b) (σ.symm_apply_apply c)
     (σ.symm_apply_apply d) (σ.symm_apply_apply e) (σ.symm_apply_apply f) rfl rfl rfl rfl
 
-/-- The relabeled inverse F-matrix at `σ a, σ b, σ c, σ d` is the original inverse F-matrix at
-`a, b, c, d`, with rows and columns identified along `σ`. -/
+/-- The relabeled inverse F-matrix at $`\sigma a, \sigma b, \sigma c, \sigma d` is the original
+inverse F-matrix at $`a, b, c, d`, with rows and columns identified along {lean}`σ`. -/
 theorem reindex_Finv_rightCongr (σ : N.Equiv N') (P : FSymbols R N) {a b c d : ι}
     (y : N.Right a b c d) (x : N.Left a b c d) :
     (P.reindex σ).Finv (σ a) (σ b) (σ c) (σ d) (σ.rightCongr a b c d y) (σ.leftCongr a b c d x) =
@@ -365,7 +383,7 @@ theorem reindex_reindex_symm (σ : N.Equiv N') (P : FSymbols R N') :
     (P.reindex σ.symm).reindex σ = P := by
   simp
 
-/-- **Base change** of F-symbols along a ring homomorphism, applied entrywise. -/
+/-- *Base change* of F-symbols along a ring homomorphism, applied entrywise. -/
 def map (f : R →+* S) (P : FSymbols R N) : FSymbols S N where
   F a b c d := (P.F a b c d).map f
   Finv a b c d := (P.Finv a b c d).map f
@@ -434,9 +452,9 @@ variable {ι : Type u} {ι' : Type u'} {ι'' : Type u''} [Fintype ι] [Decidable
   [CommSemiring K] [CommSemiring L] [CommSemiring L'] {N : FusionRules ι} {N' : FusionRules ι'}
   {N'' : FusionRules ι''} {P : FSymbols K N}
 
-/-- **Relabeling** of R-symbols along an isomorphism of fusion rules `σ : N.Equiv N'`: R-symbols
-for the relabeled F-symbols, the entry of `R^{ab}_c` being the original entry at
-`σ⁻¹ a, σ⁻¹ b, σ⁻¹ c`. -/
+/-- *Relabeling* of R-symbols along an isomorphism of fusion rules {lean}`σ : N.Equiv N'`: R-symbols
+for the relabeled F-symbols, the entry of $`R^{ab}_c` being the original entry at
+$`\sigma^{-1} a, \sigma^{-1} b, \sigma^{-1} c`. -/
 def reindex (σ : N.Equiv N') (Q : RSymbols P) : RSymbols (P.reindex σ) where
   R a b c := (Q.R (σ.symm a) (σ.symm b) (σ.symm c)).submatrix (σ.symm.finCongr a b c)
     (σ.symm.finCongr b a c)
@@ -489,8 +507,8 @@ private theorem R_congr (Q : RSymbols P) {a b c a' b' c' : ι} (ha : a = a') (hb
   subst ha hb hc
   rw [Fin.ext hi, Fin.ext hj]
 
-/-- The relabeled R-matrix at `σ a, σ b, σ c` is the original R-matrix at `a, b, c`, with rows and
-columns identified along `σ`. -/
+/-- The relabeled R-matrix at $`\sigma a, \sigma b, \sigma c` is the original R-matrix at
+$`a, b, c`, with rows and columns identified along {lean}`σ`. -/
 theorem reindex_R_finCongr (σ : N.Equiv N') (Q : RSymbols P) {a b c : ι} (i : Fin (N.N a b c))
     (j : Fin (N.N b a c)) :
     (Q.reindex σ).R (σ a) (σ b) (σ c) (σ.finCongr a b c i) (σ.finCongr b a c j) = Q.R a b c i j :=
@@ -505,8 +523,8 @@ private theorem Rinv_congr (Q : RSymbols P) {a b c a' b' c' : ι} (ha : a = a') 
   subst ha hb hc
   rw [Fin.ext hi, Fin.ext hj]
 
-/-- The relabeled inverse R-matrix at `σ a, σ b, σ c` is the original inverse R-matrix at
-`a, b, c`, with rows and columns identified along `σ`. -/
+/-- The relabeled inverse R-matrix at $`\sigma a, \sigma b, \sigma c` is the original inverse
+R-matrix at $`a, b, c`, with rows and columns identified along {lean}`σ`. -/
 theorem reindex_Rinv_finCongr (σ : N.Equiv N') (Q : RSymbols P) {a b c : ι}
     (i : Fin (N.N b a c)) (j : Fin (N.N a b c)) :
     (Q.reindex σ).Rinv (σ a) (σ b) (σ c) (σ.finCongr b a c i) (σ.finCongr a b c j) =
@@ -516,8 +534,8 @@ theorem reindex_Rinv_finCongr (σ : N.Equiv N') (Q : RSymbols P) {a b c : ι}
 /-- Relabeling R-symbols along the identity does not change the R-matrices.
 
 This and the two round-trip lemmas below have high simp priority so that they fire before
-`reindex_R`: after unfolding, simp cannot rewrite the relabeled outer indices of `Q.R`, on which
-the types of the inner indices depend. -/
+{name}`reindex_R`: after unfolding, simp cannot rewrite the relabeled outer indices of {lean}`Q.R`,
+on which the types of the inner indices depend. -/
 @[simp high]
 theorem reindex_refl_R (Q : RSymbols P) : (Q.reindex (FusionRules.Equiv.refl N)).R = Q.R := by
   -- the identifications of index sets along the identity are the identity on elements
@@ -532,31 +550,33 @@ theorem reindex_reindex_R (σ : N.Equiv N') (τ : N'.Equiv N'') (Q : RSymbols P)
   rfl
 
 /-- Relabeling R-symbols along the identity preserves them after transport along
-`FSymbols.reindex_refl`. -/
+{name}`FSymbols.reindex_refl`. -/
 theorem reindex_refl (Q : RSymbols P) :
     cast (congrArg RSymbols P.reindex_refl) (Q.reindex (FusionRules.Equiv.refl N)) = Q := by
   exact (Q.reindex (FusionRules.Equiv.refl N)).cast_eq_of_R_eq P.reindex_refl Q.reindex_refl_R
 
 /-- Two successive relabelings of R-symbols agree with relabeling along the composite after
-transport along `FSymbols.reindex_reindex`. -/
+transport along {name}`FSymbols.reindex_reindex`. -/
 theorem reindex_reindex (σ : N.Equiv N') (τ : N'.Equiv N'') (Q : RSymbols P) :
     cast (congrArg RSymbols (P.reindex_reindex σ τ)) ((Q.reindex σ).reindex τ) =
       Q.reindex (σ.trans τ) := by
   exact ((Q.reindex σ).reindex τ).cast_eq_of_R_eq (P.reindex_reindex σ τ) (reindex_reindex_R σ τ Q)
 
-/-- Relabeling R-symbols along `σ` and then along `σ⁻¹` does not change the R-matrices. -/
+/-- Relabeling R-symbols along {lean}`σ` and then along $`\sigma^{-1}` does not change the
+R-matrices. -/
 @[simp high]
 theorem reindex_symm_reindex_R (σ : N.Equiv N') (Q : RSymbols P) :
     ((Q.reindex σ).reindex σ.symm).R = Q.R := by
   rw [reindex_reindex_R, FusionRules.Equiv.self_trans_symm, reindex_refl_R]
 
-/-- Relabeling R-symbols along `σ⁻¹` and then along `σ` does not change the R-matrices. -/
+/-- Relabeling R-symbols along $`\sigma^{-1}` and then along {lean}`σ` does not change the
+R-matrices. -/
 @[simp high]
 theorem reindex_reindex_symm_R (σ : N.Equiv N') {P : FSymbols K N'} (Q : RSymbols P) :
     ((Q.reindex σ.symm).reindex σ).R = Q.R := by
   rw [reindex_reindex_R, FusionRules.Equiv.symm_trans_self, reindex_refl_R]
 
-/-- **Base change** of R-symbols along a ring homomorphism, applied entrywise: R-symbols for the
+/-- *Base change* of R-symbols along a ring homomorphism, applied entrywise: R-symbols for the
 base-changed F-symbols. -/
 def map (f : K →+* L) (Q : RSymbols P) : RSymbols (P.map f) where
   R a b c := (Q.R a b c).map f
@@ -593,17 +613,18 @@ theorem map_reindex_R (f : K →+* L) (σ : N.Equiv N') (Q : RSymbols P) :
   ext
   simp
 
-/-- Base change along `RingHom.id` preserves the full R-symbol structure. -/
+/-- Base change along {name}`RingHom.id` preserves the full R-symbol structure. -/
 theorem map_id (Q : RSymbols P) : cast (congrArg RSymbols P.map_id) (Q.map (RingHom.id K)) = Q := by
   exact (Q.map (RingHom.id K)).cast_eq_of_R_eq P.map_id Q.map_id_R
 
-/-- Iterated base change of R-symbols agrees with base change along `RingHom.comp`. -/
+/-- Iterated base change of R-symbols agrees with base change along {name}`RingHom.comp`. -/
 theorem map_map (f : K →+* L) (g : L →+* L') (Q : RSymbols P) :
     cast (congrArg RSymbols (P.map_map f g)) ((Q.map f).map g) =
       Q.map (g.comp f) := by
   exact ((Q.map f).map g).cast_eq_of_R_eq (P.map_map f g) (map_map_R f g Q)
 
-/-- Base change `map` commutes with relabeling `reindex` after transporting the F-symbol index. -/
+/-- Base change {name}`map` commutes with relabeling {name}`reindex` after transporting the F-symbol
+index. -/
 theorem map_reindex (f : K →+* L) (σ : N.Equiv N') (Q : RSymbols P) :
     cast (congrArg RSymbols (P.map_reindex f σ)) ((Q.reindex σ).map f) =
       (Q.map f).reindex σ := by

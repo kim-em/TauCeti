@@ -10,22 +10,24 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Filtered colimits and coproducts of flat modules
 
 A finite relation in a filtered colimit can be lifted to a common stage of the diagram.
 If the stage is flat, its trivialization maps to the colimit. The argument uses the
-equational criterion of Oberst and Röhrl, *Flat and coherent functors*, Theorem 3.2 (4).
-Mitchell, *Rings with several objects*, §10, p. 48, gives closure under directed colimits
+equational criterion of Oberst and Röhrl, _Flat and coherent functors_, Theorem 3.2 (4).
+Mitchell, _Rings with several objects_, §10, p. 48, gives closure under directed colimits
 using tensor products for small additive categories. The equational proof applies to
 an arbitrary preadditive category and follows the pointwise lifting argument in
-`Module.Flat.of_isColimit`.
+the module-theoretic lemma that a filtered colimit of flat modules is flat.
 
 Trivializations add and transport along module morphisms, which gives closure
 under binary biproducts. Small coproducts are filtered colimits of their finite
 subcoproducts. Hence finite free modules are flat, and over an essentially small source every
 projective module is flat, being a retract of a small coproduct of representables. This is
-the flatness of projectives in Stenström, *Purity in functor categories*, Lemma 7 (i), p. 354.
+the flatness of projectives in Stenström, _Purity in functor categories_, Lemma 7 (i), p. 354.
 -/
 
 public section
@@ -139,14 +141,14 @@ theorem flat_of_isFiniteFree {P : ModCat.{v} C} (hP : isFiniteFree C P) : P.Flat
     (flat C).prop_coproduct fun j ↦ flat_yoneda_obj (Y j)
   exact Flat.of_iso e.symm
 
-/-- The full subcategory of flat modules has all `w`-small filtered colimits. -/
+/-- The full subcategory of flat modules has all $`w`-small filtered colimits. -/
 instance : HasFilteredColimitsOfSize.{w, w} (flat.{w} C).FullSubcategory where
   HasColimitsOfShape J _ _ :=
     have : (flat.{w} C).IsClosedUnderColimitsOfShape J := inferInstance
     inferInstance
 
-/-- The inclusion of flat modules into `ModCat` preserves filtered colimits indexed by
-`w`-essentially small categories. -/
+/-- The inclusion of flat modules into {name}`ModCat` preserves filtered colimits indexed by
+$`w`-essentially small categories. -/
 instance {J : Type*} [Category* J] [IsFiltered J] [EssentiallySmall.{w} J] :
     PreservesColimitsOfShape J (flat.{w} C).ι := by
   have : HasColimitsOfShape J (ModCat.{w} C) :=
@@ -154,7 +156,7 @@ instance {J : Type*} [Category* J] [IsFiltered J] [EssentiallySmall.{w} J] :
   have : (flat.{w} C).IsClosedUnderColimitsOfShape J := inferInstance
   infer_instance
 
-/-- The inclusion of flat modules into `ModCat` preserves `w`-small filtered colimits. -/
+/-- The inclusion of flat modules into {name}`ModCat` preserves $`w`-small filtered colimits. -/
 instance : PreservesFilteredColimitsOfSize.{w, w} (flat.{w} C).ι where
   preserves_filtered_colimits _ _ _ := inferInstance
 

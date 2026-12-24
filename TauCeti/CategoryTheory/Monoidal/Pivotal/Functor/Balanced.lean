@@ -9,19 +9,22 @@ public import TauCeti.CategoryTheory.Monoidal.Braided.Balanced.Functor
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Functor.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.OfBalanced
 
+set_option doc.verso true
+
 /-!
 # Balanced and pivotal preservation
 
-For a strong braided monoidal functor between braided pivotal categories, preserving the
-associated twists is equivalent to preserving the pivotal isomorphisms. The same assertion
-holds in the reverse direction, for the pivotal structures induced by chosen twists.
-Together these give the functor-level preservation criterion for `pivotalBalancedEquiv`.
+For a strong braided monoidal functor between braided pivotal categories, preserving the associated
+twists is equivalent to preserving the pivotal isomorphisms. The same assertion holds in the reverse
+direction, for the pivotal structures induced by chosen twists. Together these give the
+functor-level preservation criterion for {name}`TauCeti.pivotalBalancedEquiv`.
 
-Writing `δ_X = F.mapRightDualIso X : F.obj Xᘁ ≅ (F.obj X)ᘁ`, the pivotal preservation equation
-is `F.map j_X ≫ δ_{Xᘁ} = j_{F X} ≫ (δ_X)ᘁ`, where `j` denotes the pivotal isomorphisms.
-This retains the chosen duals without identifying double duals with the original objects or
-assuming ribbon compatibility. Preservation also transports along natural isomorphisms of
-braided functors, with no monoidality assumption on the isomorphism.
+Writing $`\delta_X \colon F(X^\vee) \cong (F(X))^\vee`, given by
+{name}`CategoryTheory.Functor.mapRightDualIso` applied to $`F` and $`X`, the pivotal preservation
+equation is $`F(j_X) \gg \delta_{X^\vee} = j_{F(X)} \gg (\delta_X)^\vee`, where $`j` denotes the
+pivotal isomorphisms. This retains the chosen duals without identifying double duals with the
+original objects or assuming ribbon compatibility. Preservation also transports along natural
+isomorphisms of braided functors, with no monoidality assumption on the isomorphism.
 
 ## References
 

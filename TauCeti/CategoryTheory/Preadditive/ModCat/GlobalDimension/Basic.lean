@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Abelian.GlobalDimension
 public import TauCeti.CategoryTheory.Preadditive.ModCat.SingleObj
 
+set_option doc.verso true
+
 /-!
 # Global dimension for one-object categories
 

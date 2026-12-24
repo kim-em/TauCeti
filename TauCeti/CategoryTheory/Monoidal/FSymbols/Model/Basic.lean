@@ -11,57 +11,69 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.Data.Matrix.PEquiv
 public import TauCeti.CategoryTheory.Linear.SplitSimpleFamily
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Pre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model category of F-symbols
 
-For pre-F-symbols `P : TauCeti.PreFSymbols R N` over a commutative ring `R` (F-matrices with their
-inverses and the triangle equation, not necessarily satisfying the pentagon), indexed by a finite
-set `ι` of simple objects, the **model category** `TauCeti.FSymbols.Model P` is the category of
-`ι`-graded free `R`-modules of finite rank with chosen bases. An object is a family of finite types
-`X.basis a`, one for each grade `a : ι`, and a morphism `X ⟶ Y` is a family of matrices
-`X.basis a × Y.basis a → R`, one for each grade, composed grade-wise by matrix multiplication.
-The object `Model.simple a` has a single basis vector, in grade `a`.
+For pre-F-symbols $`P` of type {name}`TauCeti.PreFSymbols` $`R` $`N` over a commutative ring $`R`
+(F-matrices with their inverses and the triangle equation, not necessarily satisfying the pentagon),
+indexed by a finite set $`\iota` of simple objects, the *model category*
+{forward}`TauCeti.FSymbols.Model` $`P` is the category of $`\iota`-graded free $`R`-modules of
+finite rank with chosen bases. An object is a family of finite types
+{forward}`TauCeti.FSymbols.Model.basis` of $`X` at $`a`, one for each grade $`a : \iota`, and a
+morphism $`X \longrightarrow Y` is a family of matrices with rows indexed by
+{forward}`TauCeti.FSymbols.Model.basis` of $`X` and columns by that of $`Y` in grade $`a`, and
+entries in $`R`, one for each grade, composed grade-wise by matrix multiplication. The object
+{forward}`TauCeti.FSymbols.Model.simple` $`a` has a single basis vector, in grade $`a`.
 
 This file sets up the linear structure of the model. The tensor product, the associator (read off
-from the F-matrices of `P`) and the unitors are defined in
-`TauCeti.CategoryTheory.Monoidal.FSymbols.Tensor`; that is why the category is indexed by `P`
-although its morphisms do not depend on `P`. The index is pentagon-free, so that the monoidal
-structure without the pentagon is available for any pre-F-symbols; F-symbols
-`P : TauCeti.FSymbols R N` give the model `Model P.toPreFSymbols`.
+from the F-matrices of $`P`) and the unitors are defined in
+{module -checked}`TauCeti.CategoryTheory.Monoidal.FSymbols.Tensor`; that is why the category is
+indexed by $`P` although its morphisms do not depend on $`P`. The index is pentagon-free, so that
+the monoidal structure without the pentagon is available for any pre-F-symbols; F-symbols $`P`
+over $`R` and $`N` (defined in {module -checked}`TauCeti.CategoryTheory.Monoidal.FSymbols.Defs`)
+give the model {forward}`TauCeti.FSymbols.Model` of their underlying pre-F-symbols.
 
 ## Main definitions and results
 
-* `TauCeti.FSymbols.Model P`: the objects, with the category structure given by grade-wise matrix
-  multiplication (`TauCeti.FSymbols.Model.comp_apply`).
-* The model is preadditive and `R`-linear, has finite biproducts (the grade-wise disjoint union of
-  bases, `TauCeti.FSymbols.Model.binaryBicone`), and is essentially small.
-* `TauCeti.FSymbols.Model.finrank_hom`: over a nontrivial ring, `X ⟶ Y` is free of rank
-  `∑ a, |X.basis a| * |Y.basis a|`.
-* `TauCeti.FSymbols.Model.isoOfEquiv`: bijections of the bases in each grade give an isomorphism.
-* `TauCeti.FSymbols.Model.simple a`: one basis vector, in grade `a`. Morphisms out of and into
-  `simple a` are vectors indexed by the grade-`a` basis
-  (`TauCeti.FSymbols.Model.simpleHomEquiv`, `TauCeti.FSymbols.Model.homSimpleEquiv`).
-* `TauCeti.FSymbols.Model.isoBiproduct`: every object is the biproduct of copies of the simple
-  objects, one for each of its basis vectors.
-* `TauCeti.FSymbols.Model.isSplitSimpleFamily_simple`: the simple objects form a split simple
-  family: their endomorphisms are the scalars, there are no nonzero morphisms between distinct
-  ones, and every object is a finite biproduct of them.
+* {forward}`TauCeti.FSymbols.Model` $`P`: the objects, with the category structure given by
+  grade-wise matrix multiplication ({forward}`TauCeti.FSymbols.Model.comp_apply`).
+* The model is preadditive and $`R`-linear, has finite biproducts (the grade-wise disjoint union of
+  bases, {forward}`TauCeti.FSymbols.Model.binaryBicone`), and is essentially small.
+* {forward}`TauCeti.FSymbols.Model.finrank_hom`: over a nontrivial ring, $`X \longrightarrow Y` is
+  free of rank $`\sum_a |\operatorname{basis}(X, a)| \cdot |\operatorname{basis}(Y, a)|`.
+* {forward}`TauCeti.FSymbols.Model.isoOfEquiv`: bijections of the bases in each grade give an
+  isomorphism.
+* {forward}`TauCeti.FSymbols.Model.simple` $`a`: one basis vector, in grade $`a`. Morphisms out of
+  and into {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` are vectors indexed by the
+  grade-$`a` basis ({forward}`TauCeti.FSymbols.Model.simpleHomEquiv`,
+  {forward}`TauCeti.FSymbols.Model.homSimpleEquiv`).
+* {forward}`TauCeti.FSymbols.Model.isoBiproduct`: every object is the biproduct of copies of the
+  simple objects, one for each of its basis vectors.
+* {forward}`TauCeti.FSymbols.Model.isSplitSimpleFamily_simple`: the simple objects form a split
+  simple family: their endomorphisms are the scalars, there are no nonzero morphisms between
+  distinct ones, and every object is a finite biproduct of them.
 * Over a nontrivial ring the simple objects are pairwise non-isomorphic
-  (`TauCeti.FSymbols.Model.isEmpty_simple_iso`), while over the zero ring every morphism is `0`.
+  ({forward}`TauCeti.FSymbols.Model.isEmpty_simple_iso`), while over the zero ring every morphism is
+  $`0`.
 
 ## Implementation notes
 
-The basis of each grade is a type in the universe of `ι`, carrying `Fintype` and `DecidableEq`
-instances, rather than an object of `FintypeCat`: the tensor product has basis
-`Σ a b, X.basis a × Y.basis b × Fin N_{ab}^c` in grade `c`, and with the instances as data,
-matrix products and identity matrices on such sums compute with their canonical instances.
-Mathlib's `CategoryTheory.Mat R` would give one grade, but its objects live in the universe of
-`R`, not of `ι`.
+The basis of each grade is a type in the universe of $`\iota`, carrying {name}`Fintype` and
+{name}`DecidableEq` instances, rather than an object of
+{name (scope := "Mathlib.CategoryTheory.FintypeCat")}`FintypeCat`: the tensor product has basis
+$`\Sigma_{a, b}\, \operatorname{basis}(X, a) \times \operatorname{basis}(Y, b) \times \operatorname{Fin}(N_{ab}^c)`
+in grade $`c`, and with the instances as data, matrix products and identity matrices on such sums
+compute with their canonical instances. Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Mat")}`CategoryTheory.Mat` $`R` would give one
+grade, but its objects live in the universe of $`R`, not of $`\iota`.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, Definition E.17: the category of graded vector spaces with chosen bases on which the
   monoidal structure defined by F-symbols lives.
 -/
@@ -84,12 +96,13 @@ section CommSemiring
 
 variable [CommSemiring R] {N : FusionRules ι}
 
-/-- An object of the **model category** of pre-F-symbols `P`: an `ι`-graded free module of finite
-rank with a chosen basis, given by the finite basis set `basis a` of each grade `a`. Morphisms
-are grade-wise matrices with entries in `R`. The morphisms do not depend on `P`; the index
-records the F-matrices from which the associator of the monoidal structure is read off. -/
+/-- An object of the *model category* of pre-F-symbols {lean}`P`: an {lean}`ι`-graded free module of
+finite rank with a chosen basis, given by the finite basis set $`\operatorname{basis}(a)` of each
+grade $`a`. Morphisms are grade-wise matrices with entries in {lean}`R`. The morphisms do not depend
+on {lean}`P`; the index records the F-matrices from which the associator of the monoidal structure
+is read off. -/
 structure Model (P : PreFSymbols R N) : Type (u + 1) where
-  /-- The basis of the grade-`a` component. -/
+  /-- The basis of the grade-$`a` component. -/
   basis : ι → Type u
   /-- Each grade has a finite basis. -/
   [fintype : ∀ a, Fintype (basis a)]
@@ -166,12 +179,12 @@ theorem isoOfEquiv_trans (e : ∀ a, X.basis a ≃ Y.basis a) (e' : ∀ a, Y.bas
   ext a : 2
   simp [Equiv.toPEquiv_trans, PEquiv.toMatrix_trans]
 
-/-- Over the zero ring, every morphism of the model is `0`. -/
+/-- Over the zero ring, every morphism of the model is $`0`. -/
 instance [Subsingleton R] (X Y : Model P) : Subsingleton (X ⟶ Y) :=
   inferInstanceAs <| Subsingleton (∀ a, Matrix (X.basis a) (Y.basis a) R)
 
 /-- The model category is essentially small: every object is isomorphic to one whose basis in
-grade `a` is `Fin n` for some `n`. -/
+grade $`a` is {forward_lean}`Fin n` for some $`n`. -/
 instance : EssentiallySmall.{max u v} (Model P) := by
   refine (essentiallySmall_iff _).2 ⟨?_, inferInstance⟩
   let std (n : ι → ℕ) : Model P := ⟨fun a ↦ ULift (Fin (n a))⟩
@@ -225,7 +238,7 @@ instance : Preadditive (Model P) where
   add_comp _ _ _ f f' g := funext fun a ↦ Matrix.add_mul (f a) (f' a) (g a)
   comp_add _ _ _ f g g' := funext fun a ↦ Matrix.mul_add (f a) (g a) (g' a)
 
-/-- The model category is `R`-linear, with grade-wise scalar multiplication of matrices. -/
+/-- The model category is {lean}`R`-linear, with grade-wise scalar multiplication of matrices. -/
 instance : Linear R (Model P) where
   smul_comp _ _ _ r f g := funext fun a ↦ Matrix.smul_mul r (f a) (g a)
   comp_smul _ _ _ f r g := funext fun a ↦ Matrix.mul_smul (f a) r (g a)
@@ -235,7 +248,8 @@ theorem sum_apply {κ : Type*} (s : Finset κ) (f : κ → (X ⟶ Y)) (a : ι) :
     (∑ k ∈ s, f k) a = ∑ k ∈ s, f k a :=
   Finset.sum_apply a s f
 
-/-- The scalar endomorphism `r` of `X` is `r` times the identity matrix in each grade. -/
+/-- The scalar endomorphism {lean}`r` of {lean}`X` is {lean}`r` times the identity matrix in each
+grade. -/
 @[simp]
 theorem algebraMap_asHom_apply (X : Model P) (r : R) (a : ι) :
     (algebraMap R (End X) r).asHom a = r • 1 := by
@@ -247,8 +261,8 @@ instance (X Y : Model P) : Module.Free R (X ⟶ Y) :=
 instance (X Y : Model P) : Module.Finite R (X ⟶ Y) :=
   inferInstanceAs <| Module.Finite R (∀ a, Matrix (X.basis a) (Y.basis a) R)
 
-/-- Over a nontrivial ring, the morphisms `X ⟶ Y` form a free module whose rank is
-`∑ a, |X.basis a| * |Y.basis a|`. -/
+/-- Over a nontrivial ring, the morphisms $`X \longrightarrow Y` form a free module whose rank is
+{lean}`∑ a, Fintype.card (X.basis a) * Fintype.card (Y.basis a)`. -/
 theorem finrank_hom [Nontrivial R] (X Y : Model P) :
     Module.finrank R (X ⟶ Y) = ∑ a, Fintype.card (X.basis a) * Fintype.card (Y.basis a) := by
   have h := Module.finrank_pi_fintype R (M := fun a ↦ Matrix (X.basis a) (Y.basis a) R)
@@ -270,10 +284,10 @@ theorem isZero_iff [Nontrivial R] (X : Model P) : IsZero X ↔ ∀ a, IsEmpty (X
 instance : HasZeroObject (Model P) :=
   ⟨⟨⟨fun _ ↦ PEmpty⟩, isZero_of_isEmpty _⟩⟩
 
-/-- The binary biproduct of `X` and `Y`: in each grade, the disjoint union of the bases, with
-inclusions and projections the block matrices of the identity. Its body is exposed because the
-statements of `TauCeti.FSymbols.Model.binaryBicone_fst_apply` and its siblings need the basis of
-the cone point to unfold to a sum type. -/
+/-- The binary biproduct of {lean}`X` and {lean}`Y`: in each grade, the disjoint union of the bases,
+with inclusions and projections the block matrices of the identity. Its body is exposed because the
+statements of {forward}`TauCeti.FSymbols.Model.binaryBicone_fst_apply` and its siblings need the
+basis of the cone point to unfold to a sum type. -/
 @[expose]
 def binaryBicone (X Y : Model P) : BinaryBicone X Y where
   pt := ⟨fun a ↦ X.basis a ⊕ Y.basis a⟩
@@ -311,7 +325,7 @@ theorem binaryBicone_inr_apply (X Y : Model P) (a : ι) :
     (binaryBicone X Y).inr a = Matrix.fromCols (0 : Matrix (Y.basis a) (X.basis a) R) 1 :=
   (rfl)
 
-/-- `TauCeti.FSymbols.Model.binaryBicone` is a biproduct. -/
+/-- {name}`TauCeti.FSymbols.Model.binaryBicone` is a biproduct. -/
 def binaryBiconeIsBilimit (X Y : Model P) : (binaryBicone X Y).IsBilimit :=
   isBinaryBilimitOfTotal _ <| by
     ext1 a
@@ -343,7 +357,8 @@ section CommSemiring
 variable [CommSemiring R] {N : FusionRules ι} {P : PreFSymbols R N}
 
 variable (P) in
-/-- The **simple object** `simple a` of the model: a single basis vector, in grade `a`. -/
+/-- The *simple object* {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` of the model: a
+single basis vector, in grade {lean}`a`. -/
 def simple (a : ι) : Model P :=
   ⟨fun b ↦ {_x : PUnit.{u + 1} // b = a}⟩
 
@@ -352,22 +367,25 @@ instance (a : ι) : Unique ((simple P a).basis a) where
   default := ⟨PUnit.unit, rfl⟩
   uniq _ := Subtype.ext rfl
 
-/-- The basis vectors of `simple a` all lie in grade `a`. -/
+/-- The basis vectors of {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` all lie in
+grade {lean}`a`. -/
 theorem eq_of_simple_basis {a b : ι} (i : (simple P a).basis b) : b = a :=
   i.property
 
-/-- `simple a` has no basis vectors outside grade `a`. -/
+/-- {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` has no basis vectors outside grade
+{lean}`a`. -/
 theorem isEmpty_simple_basis {a b : ι} (h : b ≠ a) : IsEmpty ((simple P a).basis b) :=
   ⟨fun i ↦ h (eq_of_simple_basis i)⟩
 
 variable {X : Model P}
 
-/-- The inclusion of the simple summand of `X` spanned by a basis vector `p` of grade `p.1`. -/
+/-- The inclusion of the simple summand of {lean}`X` spanned by a basis vector {lean}`p` of grade
+{lean}`p.1`. -/
 def incl (X : Model P) (p : Σ a, X.basis a) : simple P p.1 ⟶ X :=
   fun c _ y ↦ if (⟨c, y⟩ : Σ a, X.basis a) = p then 1 else 0
 
-/-- The projection of `X` onto the simple summand spanned by a basis vector `p` of grade `p.1`,
-taking the `p`-th coordinate. -/
+/-- The projection of {lean}`X` onto the simple summand spanned by a basis vector {lean}`p` of grade
+{lean}`p.1`, taking the {lean}`p`-th coordinate. -/
 def proj (X : Model P) (p : Σ a, X.basis a) : X ⟶ simple P p.1 :=
   fun c y _ ↦ if (⟨c, y⟩ : Σ a, X.basis a) = p then 1 else 0
 
@@ -414,8 +432,8 @@ theorem sum_proj_comp_incl (X : Model P) : ∑ p, proj X p ≫ incl X p = 𝟙 X
   simp [eq_comm]
 
 /-- Every object of the model is the biproduct of copies of the simple objects, one for each of its
-basis vectors, with components the projections `TauCeti.FSymbols.Model.proj` and inclusions
-`TauCeti.FSymbols.Model.incl`. -/
+basis vectors, with components the projections {name}`TauCeti.FSymbols.Model.proj` and inclusions
+{name}`TauCeti.FSymbols.Model.incl`. -/
 def isoBiproduct (X : Model P) : X ≅ ⨁ fun p : Σ a, X.basis a ↦ simple P p.1 where
   hom := biproduct.lift (proj X)
   inv := biproduct.desc (incl X)
@@ -435,7 +453,8 @@ theorem isoBiproduct_hom (X : Model P) : X.isoBiproduct.hom = biproduct.lift (pr
 theorem isoBiproduct_inv (X : Model P) : X.isoBiproduct.inv = biproduct.desc (incl X) :=
   (rfl)
 
-/-- Morphisms out of `simple a` are vectors indexed by the grade-`a` basis of the target. -/
+/-- Morphisms out of {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` are vectors indexed
+by the grade-{lean}`a` basis of the target. -/
 def simpleHomEquiv (X : Model P) (a : ι) : (simple P a ⟶ X) ≃ₗ[R] (X.basis a → R) where
   toFun f := f a default
   invFun v b i := cast (congrArg (fun c ↦ X.basis c → R) (eq_of_simple_basis i).symm) v
@@ -447,7 +466,8 @@ def simpleHomEquiv (X : Model P) (a : ι) : (simple P a ⟶ X) ≃ₗ[R] (X.basi
     rfl
   right_inv _ := rfl
 
-/-- Morphisms into `simple a` are vectors indexed by the grade-`a` basis of the source. -/
+/-- Morphisms into {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` are vectors indexed
+by the grade-{lean}`a` basis of the source. -/
 def homSimpleEquiv (X : Model P) (a : ι) : (X ⟶ simple P a) ≃ₗ[R] (X.basis a → R) where
   toFun f x := f a x default
   invFun v b x i := cast (congrArg (fun c ↦ X.basis c → R) (eq_of_simple_basis i).symm) v x
@@ -479,7 +499,8 @@ theorem homSimpleEquiv_symm_apply (a : ι) (v : X.basis a → R) (x : X.basis a)
     (i : (simple P a).basis a) : (homSimpleEquiv X a).symm v a x i = v x :=
   (rfl)
 
-/-- The endomorphisms of `simple a` are the scalars. -/
+/-- The endomorphisms of {name (full := TauCeti.FSymbols.Model.simple)}`simple` $`a` are the
+scalars. -/
 theorem bijective_algebraMap_simple (a : ι) :
     Function.Bijective (algebraMap R (End (simple P a))) := by
   refine ⟨fun r s h ↦ ?_, fun e ↦ ⟨e.asHom a default default, End.ext ?_⟩⟩

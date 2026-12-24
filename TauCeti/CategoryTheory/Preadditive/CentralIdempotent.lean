@@ -8,19 +8,22 @@ module
 public import TauCeti.RingTheory.CentralIdempotent
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 import TauCeti.CategoryTheory.Preadditive.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hom-orthogonal splittings of a biproduct with connected endomorphism ring
 
-Let `G` be an object of a preadditive category whose endomorphism ring has no central idempotents
-other than `0` and `1`, and suppose that `G` is a biproduct of nonzero objects `P j`. Any splitting
-of the summands into two groups with no nonzero morphisms between them makes the projection onto
-the first group a central idempotent of `End G`, so such a splitting is trivial
-(`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero`).
+Let $`G` be an object of a preadditive category whose endomorphism ring has no central idempotents
+other than $`0` and $`1`, and suppose that $`G` is a biproduct of nonzero objects $`P(j)`. Any
+splitting of the summands into two groups with no nonzero morphisms between them makes the
+projection onto the first group a central idempotent of $`\operatorname{End} G`, so such a splitting
+is trivial ({forward}`TauCeti.forall_or_forall_not_of_forall_hom_eq_zero`).
 
 For the regular module of a connected ring this is the connectedness step in Auslander's theorem on
 classes of bounded length closed under irreducible maps,
-`TauCeti/Algebra/Category/ModuleCat/AuslanderReiten/Component.lean`.
+{module -checked}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Component`.
 -/
 
 public section
@@ -31,10 +34,11 @@ namespace TauCeti
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- **Objects with connected endomorphism ring admit no Hom-orthogonal splitting.** Let `G` be an
-object whose endomorphism ring has no central idempotents other than `0` and `1`, and a biproduct of
-nonzero objects `P j`. If no nonzero morphism, in either direction, joins a summand satisfying a
-predicate `p` to one that does not, then either all summands satisfy `p` or none does. -/
+/-- *Objects with connected endomorphism ring admit no Hom-orthogonal splitting.* Let {lean}`G` be
+an object whose endomorphism ring has no central idempotents other than $`0` and $`1`, and a
+biproduct of nonzero objects $`P(j)`. If no nonzero morphism, in either direction, joins a summand
+satisfying a predicate {lean}`p` to one that does not, then either all summands satisfy {lean}`p` or
+none does. -/
 theorem forall_or_forall_not_of_forall_hom_eq_zero {G : C}
     (hG : centralIdempotents (End G) ⊆ {0, 1}) {J : Type*} {P : J → C} [HasBiproduct P]
     (e : G ≅ ⨁ P) (hP : ∀ j, ¬ IsZero (P j)) (p : J → Prop)

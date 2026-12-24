@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Basic
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness in short exact sequences of modules over preadditive categories
@@ -19,18 +22,19 @@ the middle term is flat. This is the equational form of Mitchell's Corollary 10.
 contravariant functors, using the flatness criterion of Oberst and Röhrl's Theorem 3.2 (4).
 The argument works in independent object, morphism and value universes.
 
-In the same way, for an exact sequence `X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` with `X₃` flat and a left ideal `I`
-of `C`, the image of `X₁` meets `I · X₂` exactly in the image of `I · X₁`
-(`CategoryTheory.ShortComplex.Exact.modCat_range_inf_smul_eq`). This is a categorical form of the
-formula `K ∩ F𝔄 = K𝔄` in Lam's Proposition (4.14), stated there for a flat quotient `F ⧸ K` of a
-flat module `F`; the formula only needs flatness of the quotient.
+In the same way, for an exact sequence
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` with $`X_3` flat and a left ideal
+$`I` of $`C`, the image of $`X_1` meets $`I \cdot X_2` exactly in the image of $`I \cdot X_1`
+({forward}`CategoryTheory.ShortComplex.Exact.modCat_range_inf_smul_eq`). This is a categorical form
+of the formula $`K \cap F\mathfrak{A} = K\mathfrak{A}` in Lam's Proposition (4.14), stated there for
+a flat quotient $`F / K` of a flat module $`F`; the formula only needs flatness of the quotient.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, Corollary 10.4b.
-* U. Oberst and H. Röhrl, *Flat and coherent functors*, J. Algebra 14 (1970), 91–105,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, Corollary 10.4b.
+* U. Oberst and H. Röhrl, _Flat and coherent functors_, J. Algebra 14 (1970), 91–105,
   Theorem 3.2.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   (4.14), p. 126.
 -/
 
@@ -52,8 +56,8 @@ variable {S : ShortComplex (ModCat.{w} C)}
   (hex : ∀ X : C, Function.Exact (S.f.hom.app (op X)) (S.g.hom.app (op X)))
 
 include hsurj hex in
-/-- A relation in `X₂` whose image in the flat module `X₃` vanishes differs from a trivial relation
-of `X₂` by elements coming from `X₁`. -/
+/-- A relation in $`X_2` whose image in the flat module $`X_3` vanishes differs from a trivial
+relation of $`X_2` by elements coming from $`X_1`. -/
 private theorem exists_isTrivialRelation_of_flat_quotient [S.X₃.Flat] {X : C} {n : ℕ}
     {Y : Fin n → C} (β : ∀ j, X ⟶ Y j) (y : ∀ j, S.X₂.obj.obj (op (Y j)))
     (h : ∑ j, S.X₃.obj.map (β j).op (S.g.hom.app (op (Y j)) (y j)) = 0) :
@@ -144,9 +148,10 @@ theorem _root_.CategoryTheory.ShortComplex.ShortExact.modCat_flat_iff
   have hex (X : C) := hS.exact.modCat_function_exact_app (op X)
   exact ⟨fun _ ↦ flat_left hinj hsurj hex, fun _ ↦ flat_middle hinj hsurj hex⟩
 
-/-- **Ideal multiples and flat quotients.** Let `X₁ ⟶ X₂ ⟶ X₃` be exact, with `X₂ ⟶ X₃` an
-epimorphism and `X₃` flat. For every left ideal `I` of `C`, the elements of the image of `X₁`
-that lie in `I · X₂` are exactly the images of the elements of `I · X₁`. -/
+/-- *Ideal multiples and flat quotients.* Let $`X_1 \longrightarrow X_2 \longrightarrow X_3` be
+exact, with $`X_2 \longrightarrow X_3` an epimorphism and $`X_3` flat. For every left ideal
+{lean}`I` of {lean}`C`, the elements of the image of $`X_1` that lie in $`I \cdot X_2` are exactly
+the images of the elements of $`I \cdot X_1`. -/
 theorem _root_.CategoryTheory.ShortComplex.Exact.modCat_range_inf_smul_eq
     {S : ShortComplex (ModCat.{w} C)} (hS : S.Exact) [Epi S.g] [S.X₃.Flat]
     (I : LeftMorphismIdeal C) :

@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.UnderlyingPresheaf
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Lazard
 
+set_option doc.verso true
+
 /-!
 # Flat modules as ind-objects
 

@@ -7,10 +7,12 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Detecting resolution length by shifting
 
-The length-zero case asks whether the object belongs to the class `P`.
+The length-zero case asks whether the object belongs to the class $`P`.
 For longer resolutions we transfer positive-degree tests to the first syzygy.
 This argument works in any category with zero morphisms and a zero object.
 -/
@@ -25,12 +27,12 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-/-- Suppose that among objects with a finite `P`-resolution, membership in `P` is
-equivalent to passing all the positive-degree tests `Q`. Suppose also that for a
-short exact sequence `0 ⟶ K ⟶ E ⟶ X ⟶ 0` with `P E` and a finite `P`-resolution
-of `K`, the test in degree `i + 2` on `X` is equivalent to the test in degree
-`i + 1` on `K`. Then a finitely resolved object admits a `P`-resolution of
-length `n` iff it passes every test in degree greater than `n`. -/
+/-- Suppose that among objects with a finite {lean}`P`-resolution, membership in {lean}`P` is
+equivalent to passing all the positive-degree tests {lean}`Q`. Suppose also that for a short exact
+sequence $`0 \longrightarrow K \longrightarrow E \longrightarrow X \longrightarrow 0` with $`P(E)`
+and a finite {lean}`P`-resolution of $`K`, the test in degree $`i + 2` on {lean}`X` is equivalent to
+the test in degree $`i + 1` on $`K`. Then a finitely resolved object admits a {lean}`P`-resolution
+of length {lean}`n` iff it passes every test in degree greater than {lean}`n`. -/
 theorem hasFiniteResolutionOfLength_iff_of_shift (P : ObjectProperty C)
     (Q : ℕ → ObjectProperty C)
     (base : ∀ X, P.hasFiniteResolution X → (P X ↔ ∀ i : ℕ, Q (i + 1) X))

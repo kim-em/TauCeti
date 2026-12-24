@@ -9,11 +9,13 @@ public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite resolutions in the additive closure of one object
 
-If `P` is closed under binary products, a finite `P`-resolution is already a resolution by
-objects in `add T` for some `T` satisfying `P`. The same holds for finite coresolutions.
+If $`P` is closed under binary products, a finite $`P`-resolution is already a resolution by objects
+in $`\operatorname{add}(T)` for some $`T` satisfying $`P`. The same holds for finite coresolutions.
 -/
 
 public section
@@ -27,16 +29,16 @@ open Limits Opposite TauCeti
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
   {P : ObjectProperty C} [P.IsClosedUnderBinaryProducts] {n : ℕ} {M : C}
 
-/-- A finite `P`-resolution of length `n` is already a resolution of length `n` by objects in the
-additive closure of one object satisfying `P`. -/
+/-- A finite {lean}`P`-resolution of length {lean}`n` is already a resolution of length {lean}`n` by
+objects in the additive closure of one object satisfying {lean}`P`. -/
 theorem exists_additiveClosure (h : P.hasFiniteResolutionOfLength n M) :
     ∃ T : C, P T ∧ (additiveClosure T).hasFiniteResolutionOfLength n M := by
   obtain ⟨T, hT⟩ := h.exists_of_directed P.directed_additiveClosure_subtype
     (fun X hX ↦ ⟨⟨X, hX⟩, additiveClosure_self X⟩)
   exact ⟨T.val, T.property, hT⟩
 
-/-- A finite `P`-coresolution of length `n` is already a coresolution of length `n` by objects in
-the additive closure of one object satisfying `P`. -/
+/-- A finite {lean}`P`-coresolution of length {lean}`n` is already a coresolution of length
+{lean}`n` by objects in the additive closure of one object satisfying {lean}`P`. -/
 theorem exists_additiveClosure_op (h : P.op.hasFiniteResolutionOfLength n (op M)) :
     ∃ T : C, P T ∧ (additiveClosure T).op.hasFiniteResolutionOfLength n (op M) := by
   have hQ : Directed (· ≤ ·) (fun T : Subtype P ↦ (additiveClosure T.val).op) :=

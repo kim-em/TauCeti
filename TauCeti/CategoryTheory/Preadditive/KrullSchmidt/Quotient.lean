@@ -11,6 +11,8 @@ import TauCeti.CategoryTheory.Functor.LocalEnd
 import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Uniqueness
 import TauCeti.RingTheory.LocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphism classes of indecomposables under additive quotients
 
@@ -74,7 +76,7 @@ variable [F.EssSurj]
 
 /-- A full, essentially surjective additive functor from a Krull–Schmidt category induces a
 bijection from the isomorphism classes of indecomposables it sends to nonzero objects to the
-classes of objects with local endomorphism rings in the target. The property `P` specifies the
+classes of objects with local endomorphism rings in the target. The property {lean}`P` specifies the
 objects sent to zero. -/
 noncomputable def skeletonEquivOfIsLocalRingEnd :
     Skeleton (ObjectProperty.FullSubcategory fun X ↦ Indecomposable X ∧ ¬ P X) ≃
@@ -82,8 +84,8 @@ noncomputable def skeletonEquivOfIsLocalRingEnd :
   Equiv.ofBijective _
     ⟨F.injective_mapSkeleton_liftToLocalEndFullSubcategory P hP, Functor.mapSkeleton_surjective _⟩
 
-/-- The image of an indecomposable class under `skeletonEquivOfIsLocalRingEnd` is represented by
-its image under the functor. -/
+/-- The image of an indecomposable class under {name}`skeletonEquivOfIsLocalRingEnd` is represented
+by its image under the functor. -/
 theorem skeletonEquivOfIsLocalRingEnd_apply_eq_iff {X : C} (hX : Indecomposable X) (hXP : ¬ P X)
     {Y : D} (hY : IsLocalRing (End Y)) :
     F.skeletonEquivOfIsLocalRingEnd P hP (toSkeleton ⟨X, hX, hXP⟩) = toSkeleton ⟨Y, hY⟩ ↔

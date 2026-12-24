@@ -9,25 +9,29 @@ public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential images closed under zero objects and biproducts
 
 The essential image of a functor preserving zero morphisms contains a zero object as soon as the
-source has one (`CategoryTheory.Functor.essImage_containsZero`), and the essential image of a
-functor preserving binary biproducts is closed under binary products
-(`CategoryTheory.Functor.essImage_isClosedUnderBinaryProducts`), hence under finite products when
-both hold (`CategoryTheory.Functor.essImage_isClosedUnderFiniteProducts`). No fullness is needed,
-unlike for Mathlib's closure of the essential image under the limits a fully faithful functor
-preserves.
+source has one ({forward}`CategoryTheory.Functor.essImage_containsZero`), and the essential image of
+a functor preserving binary biproducts is closed under binary products
+({forward}`CategoryTheory.Functor.essImage_isClosedUnderBinaryProducts`), hence under finite
+products when both hold ({forward}`CategoryTheory.Functor.essImage_isClosedUnderFiniteProducts`). No
+fullness is needed, unlike for Mathlib's closure of the essential image under the limits a fully
+faithful functor preserves.
 
 ## Main results
 
-* `CategoryTheory.Functor.essImage_containsZero`: the essential image contains a zero object.
-* `CategoryTheory.Functor.essImage_isClosedUnderBinaryProducts`: the essential image is closed
-  under binary products.
-* `CategoryTheory.Functor.essImage_isClosedUnderFiniteProducts`: the essential image is closed
-  under finite products.
+* {forward}`CategoryTheory.Functor.essImage_containsZero`: the essential image contains a zero
+  object.
+* {forward}`CategoryTheory.Functor.essImage_isClosedUnderBinaryProducts`: the essential image is
+  closed under binary products.
+* {forward}`CategoryTheory.Functor.essImage_isClosedUnderFiniteProducts`: the essential image is
+  closed under finite products.
 -/
 
 public section
@@ -44,8 +48,9 @@ of a zero object of the source. -/
 instance essImage_containsZero [HasZeroObject C] : F.essImage.ContainsZero where
   exists_zero := ⟨_, F.map_isZero (isZero_zero C), F.obj_mem_essImage _⟩
 
-/-- The essential image of a functor preserving binary biproducts is closed under binary
-products: if `F.obj X₁ ≅ Y₁` and `F.obj X₂ ≅ Y₂`, then `F.obj (X₁ ⊞ X₂) ≅ Y₁ ⊞ Y₂`. -/
+/-- The essential image of a functor preserving binary biproducts is closed under binary products:
+if $`F(X_1) \cong Y_1` and $`F(X_2) \cong Y_2`, then $`F(X_1 \boxplus X_2) \cong Y_1 \boxplus Y_2`.
+-/
 instance essImage_isClosedUnderBinaryProducts [HasBinaryBiproducts C] [HasBinaryBiproducts D]
     [PreservesBinaryBiproducts F] : F.essImage.IsClosedUnderBinaryProducts :=
   ObjectProperty.isClosedUnderBinaryProducts_of_prop_biprod _

@@ -6,17 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpreting tensor words by tensor words
 
-Mathlib's `FreeMonoidalCategory.projectObj f` interprets a formal tensor word by the images `f`
-of its letters. Taking the images to be tensor words themselves, this is substitution into tensor
-words, and it is unital and associative:
+Mathlib's
+{name (full := CategoryTheory.FreeMonoidalCategory.projectObj)}`FreeMonoidalCategory.projectObj`
+applied to $`f` interprets a formal tensor word by the images $`f` of its letters. Taking the images
+to be tensor words themselves, this is substitution into tensor words, and it is unital and
+associative:
 
-* `FreeMonoidalCategory.projectObj_of`: interpreting a word by its own letters recovers the word.
-* `FreeMonoidalCategory.projectObj_projectObj`: interpreting a word after replacing its letters
-  by words is interpreting it by the interpretations of those words.
+* {forward (full := CategoryTheory.FreeMonoidalCategory.projectObj_of)}`FreeMonoidalCategory.projectObj_of`:
+  interpreting a word by its own letters recovers the word.
+* {forward (full := CategoryTheory.FreeMonoidalCategory.projectObj_projectObj)}`FreeMonoidalCategory.projectObj_projectObj`:
+  interpreting a word after replacing its letters by words is interpreting it by the interpretations
+  of those words.
 -/
 
 public section
@@ -37,8 +44,8 @@ theorem projectObj_of (X : FreeMonoidalCategory C) : projectObj of X = X := by
   | unit => rfl
   | tensor X Y hX hY => exact congrArg₂ tensor hX hY
 
-/-- Interpreting a tensor word after replacing its letters by tensor words `h` is interpreting it
-by the interpretations of those words. -/
+/-- Interpreting a tensor word after replacing its letters by tensor words {lean}`h` is interpreting
+it by the interpretations of those words. -/
 theorem projectObj_projectObj {C' : Type u'} {D : Type u''} [Category.{v''} D]
     [MonoidalCategory D] (f : C' → D) (h : C → FreeMonoidalCategory C')
     (X : FreeMonoidalCategory C) :

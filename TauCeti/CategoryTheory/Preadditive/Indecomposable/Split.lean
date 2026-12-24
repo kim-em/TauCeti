@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Split maps and indecomposable objects
 

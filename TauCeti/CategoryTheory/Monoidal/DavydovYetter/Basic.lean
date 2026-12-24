@@ -10,57 +10,72 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
 public import TauCeti.CategoryTheory.Monoidal.Center.Relative.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Davydov–Yetter complex
 
-Let `F : C ⥤ D` be a monoidal functor between monoidal categories, and let `X` and `Y` be objects
-of the relative centre `Z(F)` (`CategoryTheory.Functor.RelativeCenter`). Write `Tₙ(F)` for the
-`n`-fold tensor functor `F.tensorPow n : (Fin n → C) ⥤ D`, sending `(X₀, …, X_{n-1})` to
-`F X₀ ⊗ (⋯ ⊗ F X_{n-1})`. A Davydov–Yetter `n`-cochain with coefficients `X` and `Y`
-(`CategoryTheory.Functor.DavydovYetterCochain`) is a natural transformation
-`X ⊗ Tₙ(F)(-) ⟶ Tₙ(F)(-) ⊗ Y`. In degree `0` it is a morphism `X ⊗ 𝟙_ D ⟶ 𝟙_ D ⊗ Y`, that is a
-morphism `X ⟶ Y` up to unitors.
+Let $`F : C \to D` be a monoidal functor between monoidal categories, and let $`X` and $`Y` be
+objects of the relative centre $`Z(F)` ({name}`CategoryTheory.Functor.RelativeCenter`). Write
+$`T_n(F)` for the $`n`-fold tensor functor $`T_n(F) : (\operatorname{Fin}(n) \to C) \to D`, sending
+$`(X_0, \ldots, X_{n-1})` to $`F X_0 \otimes (\cdots \otimes F X_{n-1})`. A Davydov–Yetter
+$`n`-cochain with coefficients $`X` and $`Y`
+({forward}`CategoryTheory.Functor.DavydovYetterCochain`) is a natural transformation
+$`X \otimes T_n(F)(-) \longrightarrow T_n(F)(-) \otimes Y`. In degree $`0` it is a morphism
+$`X \otimes 𝟙_D \longrightarrow 𝟙_D \otimes Y`, that is a morphism $`X \longrightarrow Y` up to
+unitors.
 
-An `n`-cochain `f` has `n + 2` cofaces, which are `(n + 1)`-cochains. At `(X₀, …, Xₙ)`:
+An $`n`-cochain $`f` has $`n + 2` cofaces, which are $`(n + 1)`-cochains. At $`(X_0, \ldots, X_n)`:
 
-* `DavydovYetterCochain.cofaceZero f` moves `X` past `F X₀` with the half-braiding of `X` and
-  then applies `f` at `(X₁, …, Xₙ)`;
-* `DavydovYetterCochain.cofaceInner a f`, for `a : Fin n`, applies `f` at the tuple with `X_a` and
-  `X_{a+1}` tensored together, identified with `T_{n+1}(F)` through the tensorator of `F`
-  (`CategoryTheory.Functor.tensorPowContractNthIso`);
-* `DavydovYetterCochain.cofaceLast f` applies `f` at `(X₀, …, X_{n-1})` and then moves `Y` past
-  `F Xₙ` with the half-braiding of `Y`, splitting off the last factor by
-  `CategoryTheory.Functor.tensorPowSuccIso`.
+* {forward (full := CategoryTheory.Functor.DavydovYetterCochain.cofaceZero)}`DavydovYetterCochain.cofaceZero`
+  applied to $`f` moves $`X` past $`F X_0` with the half-braiding of $`X` and then applies $`f` at
+  $`(X_1, \ldots, X_n)`;
+* {forward (full := CategoryTheory.Functor.DavydovYetterCochain.cofaceInner)}`DavydovYetterCochain.cofaceInner`
+  applied to $`a` and $`f`, for $`a : \operatorname{Fin}(n)`, applies $`f` at the tuple with $`X_a`
+  and $`X_{a+1}` tensored together, identified with $`T_{n+1}(F)` through the tensorator of $`F`
+  ({name}`CategoryTheory.Functor.tensorPowContractNthIso`);
+* {forward (full := CategoryTheory.Functor.DavydovYetterCochain.cofaceLast)}`DavydovYetterCochain.cofaceLast`
+  applied to $`f` applies $`f` at $`(X_0, \ldots, X_{n-1})` and then moves $`Y` past $`F X_n` with
+  the half-braiding of $`Y`, splitting off the last factor by
+  {name}`CategoryTheory.Functor.tensorPowSuccIso`.
 
-They are assembled into `DavydovYetterCochain.coface i` for `i : Fin (n + 2)`, numbered from the
-side of `X`, and satisfy the first cosimplicial identity
-`coface j.succ (coface i f) = coface i.castSucc (coface j f)` for `i ≤ j`
-(`DavydovYetterCochain.coface_succ_coface`). Its proof reduces to the monoidality of the two
-half-braidings, the associativity of the tensorator of `F`, and the coherences of
-`CategoryTheory.Functor.tensorPowContractNthIso` and `CategoryTheory.Functor.tensorPowSuccIso`.
+They are assembled into
+{forward (full := CategoryTheory.Functor.DavydovYetterCochain.coface)}`DavydovYetterCochain.coface`
+$`i` for $`i : \operatorname{Fin}(n + 2)`, numbered from the side of $`X`, and satisfy the first
+cosimplicial identity
+$`\operatorname{coface}_{j+1}(\operatorname{coface}_i(f)) = \operatorname{coface}_{i}(\operatorname{coface}_j(f))`
+for $`i \le j`
+({forward (full := CategoryTheory.Functor.DavydovYetterCochain.coface_succ_coface)}`DavydovYetterCochain.coface_succ_coface`).
+Its proof reduces to the monoidality of the two half-braidings, the associativity of the tensorator
+of $`F`, and the coherences of {name}`CategoryTheory.Functor.tensorPowContractNthIso` and
+{name}`CategoryTheory.Functor.tensorPowSuccIso`.
 
-When `D` is `R`-linear with `R`-bilinear tensor product, the cochains form `R`-modules and the
-cofaces are `R`-linear. The Davydov–Yetter complex `CategoryTheory.Functor.davydovYetterComplex`
-is the cochain complex of `R`-modules with differential `δ = ∑ᵢ (-1)ⁱ cofaceᵢ`; its degree `n`
-cohomology is the Davydov–Yetter cohomology `H_DYⁿ(F; X, Y)`. That `δ ≫ δ = 0` follows from the
-cosimplicial identity alone, by
-`AlgebraicTopology.AlternatingCofaceMapComplex.sum_zsmul_comp_sum_zsmul_eq_zero`; no codegeneracies
-are needed. Nothing here uses linearity of `C` or `F`, rigidity, or semisimplicity: these enter
-only when the complex is compared with the comonad cochain complex of the central comonad.
+When $`D` is $`R`-linear with $`R`-bilinear tensor product, the cochains form $`R`-modules and the
+cofaces are $`R`-linear. The Davydov–Yetter complex
+{forward}`CategoryTheory.Functor.davydovYetterComplex` is the cochain complex of $`R`-modules with
+differential $`\delta = \sum_i (-1)^i \operatorname{coface}_i`; its degree $`n` cohomology is the
+Davydov–Yetter cohomology $`H_{\mathrm{DY}}^n(F; X, Y)`. That $`\delta \gg \delta = 0` follows from
+the cosimplicial identity alone, by
+{name}`AlgebraicTopology.AlternatingCofaceMapComplex.sum_zsmul_comp_sum_zsmul_eq_zero`; no
+codegeneracies are needed. Nothing here uses linearity of $`C` or $`F`, rigidity, or semisimplicity:
+these enter only when the complex is compared with the comonad cochain complex of the central
+comonad.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.DavydovYetterCochain`: the Davydov–Yetter cochains;
-* `CategoryTheory.Functor.DavydovYetterCochain.coface`: the coface maps, and
-  `CategoryTheory.Functor.DavydovYetterCochain.coface_succ_coface`, the cosimplicial identity;
-* `CategoryTheory.Functor.davydovYetterComplex`: the Davydov–Yetter complex, with differential
-  `CategoryTheory.Functor.davydovYetterComplex_d_hom_apply`.
+* {forward}`CategoryTheory.Functor.DavydovYetterCochain`: the Davydov–Yetter cochains;
+* {forward}`CategoryTheory.Functor.DavydovYetterCochain.coface`: the coface maps, and
+  {forward}`CategoryTheory.Functor.DavydovYetterCochain.coface_succ_coface`, the cosimplicial
+  identity;
+* {forward}`CategoryTheory.Functor.davydovYetterComplex`: the Davydov–Yetter complex, with
+  differential {forward}`CategoryTheory.Functor.davydovYetterComplex_d_hom_apply`.
 
 ## References
 
-* A. Davydov, *Twisting of monoidal structures*, arXiv:q-alg/9703001.
-* D. Yetter, *Braided deformations of monoidal categories and Vassiliev invariants*, Contemp.
+* A. Davydov, _Twisting of monoidal structures_, arXiv:q-alg/9703001.
+* D. Yetter, _Braided deformations of monoidal categories and Vassiliev invariants_, Contemp.
   Math. 230 (1998).
 * A. M. Gainutdinov, J. Haferkamp, C. Schweigert, *Davydov–Yetter cohomology, comonads and
   Ocneanu rigidity*, Adv. Math. 414 (2023), arXiv:1910.06094, Definition 3.3, (3.10)–(3.12).
@@ -80,7 +95,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 /-!
 ### String-diagram identities
 
-The coface maps and their cosimplicial identities reduce to the following identities in `D`,
+The coface maps and their cosimplicial identities reduce to the following identities in $`D`,
 stated for arbitrary objects and morphisms standing for the tensor powers, the components of a
 cochain and the half-braidings. Stating them in this generality keeps the proofs below independent
 of the definitional unfolding of the tensor powers.
@@ -90,8 +105,11 @@ section Coherence
 
 variable {X Y A A' B B' : D}
 
-/-- Naturality of the composite that moves `X` past `A` by `g` and then `M` past `B` by `h`; with
-`M = X` it gives the naturality of `cofaceZero`, and with `M = Y` that of `cofaceLast`. -/
+/-- Naturality of the composite that moves {lean}`X` past {lean}`A` by {lean}`g` and then {lean}`M`
+past {lean}`B` by {lean}`h`; with $`M = X` it gives the naturality of
+{forward (full := CategoryTheory.Functor.DavydovYetterCochain.cofaceZero)}`cofaceZero`, and with
+$`M = Y` that of
+{forward (full := CategoryTheory.Functor.DavydovYetterCochain.cofaceLast)}`cofaceLast`. -/
 @[reassoc]
 private theorem coface_naturality_aux {M : D} (a : A ⟶ A') (b : B ⟶ B') (g : X ⊗ A ⟶ A ⊗ M)
     (g' : X ⊗ A' ⟶ A' ⊗ M) (h : M ⊗ B ⟶ B ⊗ Y) (h' : M ⊗ B' ⟶ B' ⊗ Y)
@@ -213,9 +231,10 @@ private theorem conj_last_app_eq {J : Type*} [Category J] {G : J ⥤ D} {X : D}
 
 end Coherence
 
-/-- The Davydov–Yetter `n`-cochains of a monoidal functor `F` with coefficients `X` and `Y` in its
-relative centre: the natural transformations `X ⊗ Tₙ(F)(-) ⟶ Tₙ(F)(-) ⊗ Y` between functors
-`(Fin n → C) ⥤ D`, where `Tₙ(F) = F.tensorPow n`. -/
+/-- The Davydov–Yetter {lean}`n`-cochains of a monoidal functor {lean}`F` with coefficients
+{lean}`X` and {lean}`Y` in its relative centre: the natural transformations
+$`X \otimes T_n(F)(-) \longrightarrow T_n(F)(-) \otimes Y` between functors {lean}`(Fin n → C) ⥤ D`,
+where $`T_n(F)` is {lean}`F.tensorPow n`. -/
 abbrev DavydovYetterCochain (X Y : F.RelativeCenter) (n : ℕ) :=
   F.tensorPow n ⋙ tensorLeft X.obj ⟶ F.tensorPow n ⋙ tensorRight Y.obj
 
@@ -223,8 +242,8 @@ namespace DavydovYetterCochain
 
 variable {F} {X Y : F.RelativeCenter}
 
-/-- The coface of index `0`: at `(X₀, …, Xₙ)`, move `X` past `F X₀` with the half-braiding of `X`,
-then apply the cochain at `(X₁, …, Xₙ)`. -/
+/-- The coface of index $`0`: at $`(X_0, \ldots, X_n)`, move {lean}`X` past $`F X_0` with the
+half-braiding of {lean}`X`, then apply the cochain at $`(X_1, \ldots, X_n)`. -/
 def cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     F.DavydovYetterCochain X Y (n + 1) where
   app x := (α_ X.obj (F.obj (x 0)) _).inv ≫ (X.halfBraiding.β (x 0)).hom ▷ _ ≫ (α_ _ _ _).hom ≫
@@ -235,9 +254,9 @@ def cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     simp only [Category.assoc]
     exact coface_naturality_aux _ _ _ _ _ _ (X.halfBraiding.naturality (g 0)) h
 
-/-- The inner coface of index `a + 1`, for `a : Fin n`: apply the cochain at the tuple whose
-entries `a` and `a + 1` are tensored together, identified with `T_{n+1}(F)` through the tensorator
-of `F` (`CategoryTheory.Functor.tensorPowContractNthIso`). -/
+/-- The inner coface of index $`a + 1`, for {lean}`a : Fin n`: apply the cochain at the tuple whose
+entries {lean}`a` and $`a + 1` are tensored together, identified with $`T_{n+1}(F)` through the
+tensorator of {lean}`F` ({name}`CategoryTheory.Functor.tensorPowContractNthIso`). -/
 def cofaceInner {n : ℕ} (a : Fin n) (f : F.DavydovYetterCochain X Y n) :
     F.DavydovYetterCochain X Y (n + 1) where
   app x := X.obj ◁ (F.tensorPowContractNthIso a).inv.app x ≫ f.app ((piContractNth C a).obj x) ≫
@@ -250,9 +269,9 @@ def cofaceInner {n : ℕ} (a : Fin n) (f : F.DavydovYetterCochain X Y n) :
     rw [← MonoidalCategory.whiskerLeft_comp_assoc, hinv, MonoidalCategory.whiskerLeft_comp_assoc,
       reassoc_of% h, Category.assoc, Category.assoc, ← comp_whiskerRight, ← comp_whiskerRight, hhom]
 
-/-- The coface of index `n + 1`: at `(X₀, …, Xₙ)`, apply the cochain at `(X₀, …, X_{n-1})`, then
-move `Y` past `F Xₙ` with the half-braiding of `Y`. The last factor `F Xₙ` is split off by
-`CategoryTheory.Functor.tensorPowSuccIso`. -/
+/-- The coface of index $`n + 1`: at $`(X_0, \ldots, X_n)`, apply the cochain at
+$`(X_0, \ldots, X_{n-1})`, then move {lean}`Y` past $`F X_n` with the half-braiding of {lean}`Y`.
+The last factor $`F X_n` is split off by {name}`CategoryTheory.Functor.tensorPowSuccIso`. -/
 def cofaceLast {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     F.DavydovYetterCochain X Y (n + 1) where
   app x := X.obj ◁ (F.tensorPowSuccIso n).inv.app x ≫ (α_ _ _ _).inv ≫
@@ -296,7 +315,8 @@ theorem cofaceLast_app {n : ℕ} (f : F.DavydovYetterCochain X Y n)
         (F.tensorPowSuccIso n).hom.app x ▷ Y.obj :=
   (rfl)
 
-/-- The cosimplicial identity `d¹ d⁰ = d⁰ d⁰`, from the monoidality of the half-braiding of `X`. -/
+/-- The cosimplicial identity $`d^1 d^0 = d^0 d^0`, from the monoidality of the half-braiding of
+{lean}`X`. -/
 theorem cofaceInner_zero_cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     cofaceInner 0 (cofaceZero f) = cofaceZero (cofaceZero f) := by
   ext x
@@ -305,7 +325,7 @@ theorem cofaceInner_zero_cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n)
   exact cofaceZero_cofaceZero_aux _ _ (Functor.Monoidal.μ_δ _ _ _) _ _ _
     (X.halfBraiding.monoidal _ _) _
 
-/-- The cosimplicial identity `dᵃ⁺² d⁰ = d⁰ dᵃ⁺¹`. -/
+/-- The cosimplicial identity $`d^{a+2} d^0 = d^0 d^{a+1}`. -/
 theorem cofaceInner_succ_cofaceZero {n : ℕ} (a : Fin n)
     (f : F.DavydovYetterCochain X Y n) :
     cofaceInner a.succ (cofaceZero f) = cofaceZero (cofaceInner a f) := by
@@ -317,7 +337,7 @@ theorem cofaceInner_succ_cofaceZero {n : ℕ} (a : Fin n)
     tensorPowContractNthIso_succ_inv_app, tensorPowContractNthIso_succ_hom_app, Category.assoc]
   exact cofaceInner_cofaceZero_aux _ _ _ _
 
-/-- The cosimplicial identity `dⁿ⁺² d⁰ = d⁰ dⁿ⁺¹`: the two half-braidings act on opposite
+/-- The cosimplicial identity $`d^{n+2} d^0 = d^0 d^{n+1}`: the two half-braidings act on opposite
 ends. -/
 theorem cofaceLast_cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     cofaceLast (cofaceZero f) = cofaceZero (cofaceLast f) := by
@@ -325,8 +345,8 @@ theorem cofaceLast_cofaceZero {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
   simp only [cofaceLast_app, cofaceZero_app]
   exact cofaceLast_cofaceZero_aux _ _ _ _ _
 
-/-- The cosimplicial identity `dᵇ⁺² dᵃ⁺¹ = dᵃ⁺¹ dᵇ⁺¹` for `a ≤ b`, from the associativity of the
-tensorator of `F` when `a = b`. -/
+/-- The cosimplicial identity $`d^{b+2} d^{a+1} = d^{a+1} d^{b+1}` for $`a \le b`, from the
+associativity of the tensorator of {lean}`F` when $`a = b`. -/
 theorem cofaceInner_succ_cofaceInner {n : ℕ} (a b : Fin n) (h : a ≤ b)
     (f : F.DavydovYetterCochain X Y n) :
     cofaceInner b.succ (cofaceInner a f) = cofaceInner a.castSucc (cofaceInner b f) := by
@@ -343,7 +363,7 @@ theorem cofaceInner_succ_cofaceInner {n : ℕ} (a b : Fin n) (h : a ≤ b)
     MonoidalCategory.whiskerLeft_comp, comp_whiskerRight, Category.assoc] at this
   simpa only [cofaceInner_app, Category.assoc] using this
 
-/-- The cosimplicial identity `dⁿ⁺² dᵃ⁺¹ = dᵃ⁺¹ dⁿ⁺¹`. -/
+/-- The cosimplicial identity $`d^{n+2} d^{a+1} = d^{a+1} d^{n+1}`. -/
 theorem cofaceLast_cofaceInner {n : ℕ} (a : Fin n)
     (f : F.DavydovYetterCochain X Y n) :
     cofaceLast (cofaceInner a f) = cofaceInner a.castSucc (cofaceLast f) := by
@@ -364,8 +384,8 @@ theorem cofaceLast_cofaceInner {n : ℕ} (a : Fin n)
   simp only [MonoidalCategory.whiskerLeft_comp, comp_whiskerRight, Category.assoc]
   exact this
 
-/-- The cosimplicial identity `dⁿ⁺² dⁿ⁺¹ = dⁿ⁺¹ dⁿ⁺¹`, from the monoidality of the half-braiding
-of `Y`. -/
+/-- The cosimplicial identity $`d^{n+2} d^{n+1} = d^{n+1} d^{n+1}`, from the monoidality of the
+half-braiding of {lean}`Y`. -/
 theorem cofaceLast_cofaceLast {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
     cofaceLast (cofaceLast f) = cofaceInner (Fin.last n) (cofaceLast f) := by
   ext x
@@ -389,8 +409,9 @@ theorem cofaceLast_cofaceLast {n : ℕ} (f : F.DavydovYetterCochain X Y n) :
   simp only [MonoidalCategory.whiskerLeft_comp, comp_whiskerRight, Category.assoc]
   exact this.symm
 
-/-- The coface maps of the Davydov–Yetter complex: `coface 0` is `cofaceZero`, `coface (a + 1)` is
-`cofaceInner a` for `a : Fin n`, and `coface (n + 1)` is `cofaceLast`. -/
+/-- The coface maps of the Davydov–Yetter complex: $`\operatorname{coface}_0` is {name}`cofaceZero`,
+$`\operatorname{coface}_{a+1}` is {name}`cofaceInner` $`a` for $`a : \operatorname{Fin}(n)`, and
+$`\operatorname{coface}_{n+1}` is {name}`cofaceLast`. -/
 def coface {n : ℕ} (i : Fin (n + 2)) (f : F.DavydovYetterCochain X Y n) :
     F.DavydovYetterCochain X Y (n + 1) :=
   Fin.cases (cofaceZero f)
@@ -487,7 +508,7 @@ theorem coface_smul {n : ℕ} (i : Fin (n + 2)) (r : R) (f : F.DavydovYetterCoch
     | cast a => ext x; simp
 
 variable (R) in
-/-- The coface maps of the Davydov–Yetter complex, as `R`-linear maps. -/
+/-- The coface maps of the Davydov–Yetter complex, as {lean}`R`-linear maps. -/
 def cofaceLinearMap {n : ℕ} (i : Fin (n + 2)) :
     F.DavydovYetterCochain X Y n →ₗ[R] F.DavydovYetterCochain X Y (n + 1) where
   toFun := coface i
@@ -510,9 +531,10 @@ open DavydovYetterCochain
 variable [Preadditive D] [MonoidalPreadditive D] (R : Type*) [Ring R] [CategoryTheory.Linear R D]
   [MonoidalLinear R D] (X Y : F.RelativeCenter)
 
-/-- The Davydov–Yetter complex `C_DY(F; X, Y)` of a monoidal functor `F` with coefficients `X`
-and `Y` in the relative centre: in degree `n` it is the `R`-module of Davydov–Yetter `n`-cochains,
-and its differential is the alternating sum `∑ᵢ (-1)ⁱ dⁱ` of the coface maps. -/
+/-- The Davydov–Yetter complex $`C_{\mathrm{DY}}(F; X, Y)` of a monoidal functor {lean}`F` with
+coefficients {lean}`X` and {lean}`Y` in the relative centre: in degree $`n` it is the
+{lean}`R`-module of Davydov–Yetter $`n`-cochains, and its differential is the alternating sum
+$`\sum_i (-1)^i d^i` of the coface maps. -/
 @[expose] noncomputable def davydovYetterComplex : CochainComplex (ModuleCat R) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (F.DavydovYetterCochain X Y n))
     (fun n ↦ ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • ModuleCat.ofHom (cofaceLinearMap R i))

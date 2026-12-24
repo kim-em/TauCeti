@@ -9,28 +9,31 @@ public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
 public import TauCeti.CategoryTheory.Functor.LocalEnd
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull-Schmidt full subcategories
 
-Let `P` be a property of objects of a preadditive category `C` with finite biproducts, closed under
-finite products (hence finite biproducts) and retracts (direct summands). If every object of `P`
-decomposes in `C` as a finite biproduct of objects with local endomorphism rings, then the full
-subcategory of `P` is Krull-Schmidt: the summands are retracts, so they lie in `P`, and their
-endomorphism rings are the same in `P` as in `C`. In particular a full subcategory of a
+Let $`P` be a property of objects of a preadditive category $`C` with finite biproducts, closed
+under finite products (hence finite biproducts) and retracts (direct summands). If every object of
+$`P` decomposes in $`C` as a finite biproduct of objects with local endomorphism rings, then the
+full subcategory of $`P` is Krull-Schmidt: the summands are retracts, so they lie in $`P`, and their
+endomorphism rings are the same in $`P` as in $`C`. In particular a full subcategory of a
 Krull-Schmidt category closed under finite biproducts and summands is Krull-Schmidt.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct`: the full
-  subcategory is Krull-Schmidt when its objects decompose in `C` into objects with local
+* {forward}`CategoryTheory.ObjectProperty.isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct`:
+  the full subcategory is Krull-Schmidt when its objects decompose in $`C` into objects with local
   endomorphism rings.
-* `CategoryTheory.ObjectProperty.isKrullSchmidt_fullSubcategory`: a full subcategory of a
+* {forward}`CategoryTheory.ObjectProperty.isKrullSchmidt_fullSubcategory`: a full subcategory of a
   Krull-Schmidt category closed under finite biproducts and summands is Krull-Schmidt.
 
 ## References
 
-* Henning Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* Henning Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Section 4.
 -/
 
@@ -44,9 +47,9 @@ namespace CategoryTheory.ObjectProperty
 
 open TauCeti
 
-/-- **Krull-Schmidt full subcategories.** Let `P` be closed under finite products and retracts. If
-every object of `P` is isomorphic in `C` to a finite biproduct of objects with local endomorphism
-rings, then the full subcategory of `P` is Krull-Schmidt. -/
+/-- *Krull-Schmidt full subcategories.* Let {lean}`P` be closed under finite products and retracts.
+If every object of {lean}`P` is isomorphic in {lean}`C` to a finite biproduct of objects with local
+endomorphism rings, then the full subcategory of {lean}`P` is Krull-Schmidt. -/
 theorem isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct [P.IsClosedUnderFiniteProducts]
     [P.IsStableUnderRetracts]
     (h : ∀ X, P X → ∃ (n : ℕ) (Q : Fin n → C), (∀ i, IsLocalRing (End (Q i))) ∧
@@ -61,7 +64,7 @@ theorem isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct [P.IsClosedUnderF
     exact ⟨n, Q', fun i ↦ (P.ι.isLocalRing_end_obj_iff (Q' i)).1 (hQ i),
       ⟨P.fullyFaithfulι.preimageIso (φ ≪≫ (P.ι.mapBiproduct Q').symm)⟩⟩
 
-/-- **Closure of Krull-Schmidt categories.** A full subcategory of a Krull-Schmidt category, closed
+/-- *Closure of Krull-Schmidt categories.* A full subcategory of a Krull-Schmidt category, closed
 under finite products (equivalently, finite biproducts) and retracts (direct summands), is
 Krull-Schmidt. -/
 instance isKrullSchmidt_fullSubcategory [IsKrullSchmidt C] [P.IsClosedUnderFiniteProducts]

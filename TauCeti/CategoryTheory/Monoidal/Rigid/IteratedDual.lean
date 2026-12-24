@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated duals in a rigid monoidal category
 
-For an object `X` of a right (resp. left) rigid monoidal category, `TauCeti.iteratedRightDual n X`
-(resp. `TauCeti.iteratedLeftDual n X`) is the `n`-fold right dual `Xᘁ⋯ᘁ` (resp. left dual
-`ᘁ⋯ᘁX`), using the duals chosen by the rigid structure. In a rigid monoidal category these
-combine into the iterated dual at an integer level, `TauCeti.iteratedDual n X`: the `n`-fold right
-dual for `n ≥ 0` and the `-n`-fold left dual for `n < 0`.
+For an object $`X` of a right (resp. left) rigid monoidal category,
+{forward}`TauCeti.iteratedRightDual` $`n` $`X` (resp. {forward}`TauCeti.iteratedLeftDual` $`n` $`X`)
+is the $`n`-fold right dual $`X^{\vee}\cdots{}^{\vee}` (resp. left dual
+$`{}^{\vee}\cdots{}^{\vee}X`), using the duals chosen by the rigid structure. In a rigid monoidal
+category these combine into the iterated dual at an integer level, {forward}`TauCeti.iteratedDual`
+$`n` $`X`: the $`n`-fold right dual for $`n \ge 0` and the $`-n`-fold left dual for $`n < 0`.
 
-Taking one more dual shifts the level by one (`TauCeti.iteratedDualRightDualIso`,
-`TauCeti.iteratedDualLeftDualIso`). Where this cancels a dual of the opposite handedness, the
-identification `(ᘁY)ᘁ ≅ Y` or `ᘁ(Yᘁ) ≅ Y` is Mathlib's comparison `rightDualIso` or `leftDualIso`
-between two duals of the same object. Two duals of the same handedness are never identified, so
-no pivotal structure is used.
+Taking one more dual shifts the level by one ({forward}`TauCeti.iteratedDualRightDualIso`,
+{forward}`TauCeti.iteratedDualLeftDualIso`). Where this cancels a dual of the opposite handedness,
+the identification $`({}^{\vee}Y)^{\vee} \cong Y` or $`{}^{\vee}(Y^{\vee}) \cong Y` is Mathlib's
+comparison {name (full := CategoryTheory.rightDualIso)}`rightDualIso` or
+{name (full := CategoryTheory.leftDualIso)}`leftDualIso` between two duals of the same object. Two
+duals of the same handedness are never identified, so no pivotal structure is used.
 
-Consecutive levels are paired: `TauCeti.iteratedDualExactPairing n X` is an exact pairing between
-the iterated duals at levels `n` and `n + 1`, the chosen right dual pairing for `n ≥ 0` and the
-chosen left dual pairing for `n < 0`, and `TauCeti.iteratedDualLeftExactPairing n X` is the same
-pairing indexed by its right member, between the levels `n - 1` and `n`. These are the cup and cap
-of a strand whose endpoints have consecutive levels. The level shifts are exactly the comparisons
-between duals that these pairings determine (`TauCeti.iteratedDualRightDualIso_eq_rightDualIso`,
-`TauCeti.iteratedDualLeftDualIso_eq_leftDualIso`).
+Consecutive levels are paired: {forward}`TauCeti.iteratedDualExactPairing` $`n` $`X` is an exact
+pairing between the iterated duals at levels $`n` and $`n + 1`, the chosen right dual pairing for
+$`n \ge 0` and the chosen left dual pairing for $`n < 0`, and
+{forward}`TauCeti.iteratedDualLeftExactPairing` $`n` $`X` is the same pairing indexed by its right
+member, between the levels $`n - 1` and $`n`. These are the cup and cap of a strand whose endpoints
+have consecutive levels. The level shifts are exactly the comparisons between duals that these
+pairings determine ({forward}`TauCeti.iteratedDualRightDualIso_eq_rightDualIso`,
+{forward}`TauCeti.iteratedDualLeftDualIso_eq_leftDualIso`).
 
 The integer-level convention is that of Joyal and Street, *Planar diagrams and tensor
-algebra*, §2: the right dual of an object at level `n` is at level `n + 1`.
+algebra*, §2: the right dual of an object at level $`n` is at level $`n + 1`.
 -/
 
 public section
@@ -48,7 +54,8 @@ section Right
 
 variable [RightRigidCategory C]
 
-/-- The `n`-fold iterated right dual `X ↦ Xᘁ` of an object of a right rigid monoidal category. -/
+/-- The $`n`-fold iterated right dual $`X \mapsto X^{\vee}` of an object of a right rigid monoidal
+category. -/
 @[expose]
 def iteratedRightDual : ℕ → C → C
   | 0, X => X
@@ -65,7 +72,8 @@ section Left
 
 variable [LeftRigidCategory C]
 
-/-- The `n`-fold iterated left dual `X ↦ ᘁX` of an object of a left rigid monoidal category. -/
+/-- The $`n`-fold iterated left dual $`X \mapsto {}^{\vee}X` of an object of a left rigid monoidal
+category. -/
 @[expose]
 def iteratedLeftDual : ℕ → C → C
   | 0, X => X
@@ -80,8 +88,8 @@ end Left
 
 variable [RigidCategory C]
 
-/-- The iterated dual of `X` at integer level `n`: the `n`-fold right dual for `n ≥ 0` and the
-`-n`-fold left dual for `n < 0`. This is the object assigned to a letter at level `n` of a
+/-- The iterated dual of $`X` at integer level $`n`: the $`n`-fold right dual for $`n \ge 0` and the
+$`-n`-fold left dual for $`n < 0`. This is the object assigned to a letter at level $`n` of a
 winding word. -/
 @[expose]
 def iteratedDual : ℤ → C → C
@@ -91,8 +99,8 @@ def iteratedDual : ℤ → C → C
 @[simp] theorem iteratedDual_natCast (n : ℕ) (X : C) :
     iteratedDual (n : ℤ) X = iteratedRightDual n X := rfl
 
-/-- At level `(n : ℤ) + 1` the iterated dual is the right dual of the `n`-fold iterated right
-dual. -/
+/-- At level $`(n : \mathbb{Z}) + 1` the iterated dual is the right dual of the {lean}`n`-fold
+iterated right dual. -/
 @[simp] theorem iteratedDual_natCast_add_one (n : ℕ) (X : C) :
     iteratedDual ((n : ℤ) + 1) X = (iteratedRightDual n X)ᘁ :=
   -- `(n : ℤ) + 1` reduces by definition to `.ofNat (n + 1)`, so this holds by `rfl`.
@@ -110,7 +118,7 @@ dual. -/
   | succ n => rfl
 
 /-- Raising the level by one takes a right dual. For negative levels this cancels a left dual,
-through the comparison `(ᘁY)ᘁ ≅ Y` between two right duals of `ᘁY`. -/
+through the comparison $`({}^{\vee}Y)^{\vee} \cong Y` between two right duals of $`{}^{\vee}Y`. -/
 noncomputable def iteratedDualRightDualIso :
     (n : ℤ) → (X : C) → (iteratedDual n X)ᘁ ≅ iteratedDual (n + 1) X
   -- `Int.add` computes on constructors: `.ofNat n + 1`, `.negSucc 0 + 1` and
@@ -123,7 +131,7 @@ noncomputable def iteratedDualRightDualIso :
       HasLeftDual.exact
 
 /-- Lowering the level by one takes a left dual. For positive levels this cancels a right dual,
-through the comparison `ᘁ(Yᘁ) ≅ Y` between two left duals of `Yᘁ`. -/
+through the comparison $`{}^{\vee}(Y^{\vee}) \cong Y` between two left duals of $`Y^{\vee}`. -/
 noncomputable def iteratedDualLeftDualIso :
     (n : ℤ) → (X : C) → (ᘁ(iteratedDual n X) : C) ≅ iteratedDual (n - 1) X
   -- `Int.sub` computes on constructors: `.ofNat 0 - 1` and `.negSucc n - 1` reduce by definition
@@ -135,8 +143,9 @@ noncomputable def iteratedDualLeftDualIso :
       eqToIso (by simp)
   | .negSucc _, _ => Iso.refl _
 
-/-! The following equation lemmas hold by `rfl`: the cast `(n : ℤ)` is `.ofNat n` by definition,
-and `(n : ℤ) + 1` reduces to `.ofNat (n + 1)`, so the defining pattern match fires. -/
+/-! The following equation lemmas hold by {name}`rfl`: the cast $`(n : \mathbb{Z})` is
+{forward_lean}`Int.ofNat n` by definition, and $`(n : \mathbb{Z}) + 1` reduces to
+{forward_lean}`Int.ofNat (n + 1)`, so the defining pattern match fires. -/
 
 @[simp] theorem iteratedDualRightDualIso_natCast (n : ℕ) (X : C) :
     iteratedDualRightDualIso (n : ℤ) X = Iso.refl _ := (rfl)
@@ -161,10 +170,10 @@ and `(n : ℤ) + 1` reduces to `.ofNat (n + 1)`, so the defining pattern match f
 @[simp] theorem iteratedDualLeftDualIso_negSucc (n : ℕ) (X : C) :
     iteratedDualLeftDualIso (.negSucc n) X = Iso.refl _ := (rfl)
 
-/-- The exact pairing between the iterated duals at consecutive levels `n` and `n + 1`: the chosen
-right dual pairing of the `n`-fold iterated right dual for `n ≥ 0`, and the chosen left dual
-pairing of the `-(n + 1)`-fold iterated left dual for `n < 0`. It is the cup and cap of a strand
-whose left endpoint has level `n` and whose right endpoint has level `n + 1`. -/
+/-- The exact pairing between the iterated duals at consecutive levels {lean}`n` and $`n + 1`: the
+chosen right dual pairing of the {lean}`n`-fold iterated right dual for $`n \ge 0`, and the chosen
+left dual pairing of the $`-(n + 1)`-fold iterated left dual for $`n < 0`. It is the cup and cap of
+a strand whose left endpoint has level {lean}`n` and whose right endpoint has level $`n + 1`. -/
 @[instance_reducible]
 noncomputable def iteratedDualExactPairing :
     (n : ℤ) → (X : C) → ExactPairing (iteratedDual n X) (iteratedDual (n + 1) X)
@@ -174,9 +183,10 @@ noncomputable def iteratedDualExactPairing :
   | .negSucc 0, X => HasLeftDual.exact (Y := X)
   | .negSucc (n + 1), X => HasLeftDual.exact (Y := iteratedLeftDual (n + 1) X)
 
-/-- The exact pairing between the iterated duals at consecutive levels `n - 1` and `n`, indexed
-by its right member: the chosen left dual pairing of the iterated dual at level `n` for `n ≤ 0`,
-and the chosen right dual pairing of the `(n - 1)`-fold iterated right dual for `n > 0`. -/
+/-- The exact pairing between the iterated duals at consecutive levels $`n - 1` and {lean}`n`,
+indexed by its right member: the chosen left dual pairing of the iterated dual at level {lean}`n`
+for $`n \le 0`, and the chosen right dual pairing of the $`(n - 1)`-fold iterated right dual for
+$`n > 0`. -/
 @[instance_reducible]
 noncomputable def iteratedDualLeftExactPairing :
     (n : ℤ) → (X : C) → ExactPairing (iteratedDual (n - 1) X) (iteratedDual n X)
@@ -188,8 +198,9 @@ noncomputable def iteratedDualLeftExactPairing :
     @exactPairingCongrLeft C _ _ _ (iteratedRightDual n X) _ HasRightDual.exact (eqToIso (by simp))
   | .negSucc n, X => HasLeftDual.exact (Y := iteratedLeftDual (n + 1) X)
 
-/-! As for the level shifts, the following equation lemmas hold by `rfl`, since the defining
-pattern matches fire on `(n : ℤ)`, `.negSucc n` and `(n : ℤ) + 1`. -/
+/-! As for the level shifts, the following equation lemmas hold by {name}`rfl`, since the defining
+pattern matches fire on $`(n : \mathbb{Z})`, {forward_lean}`Int.negSucc n` and
+$`(n : \mathbb{Z}) + 1`. -/
 
 @[simp] theorem iteratedDualExactPairing_natCast (n : ℕ) (X : C) :
     iteratedDualExactPairing (n : ℤ) X = HasRightDual.exact (X := iteratedRightDual n X) := (rfl)
@@ -213,8 +224,9 @@ pattern matches fire on `(n : ℤ)`, `.negSucc n` and `(n : ℤ) + 1`. -/
     iteratedDualLeftExactPairing (.negSucc n) X =
       HasLeftDual.exact (Y := iteratedLeftDual (n + 1) X) := (rfl)
 
-/-- Raising the level by one is the comparison between the chosen right dual of the iterated dual
-at level `n` and the iterated dual at level `n + 1`, paired by `iteratedDualExactPairing`. -/
+/-- Raising the level by one is the comparison between the chosen right dual of the iterated dual at
+level {lean}`n` and the iterated dual at level $`n + 1`, paired by {name}`iteratedDualExactPairing`.
+-/
 theorem iteratedDualRightDualIso_eq_rightDualIso :
     (n : ℤ) → (X : C) →
       iteratedDualRightDualIso n X = rightDualIso HasRightDual.exact (iteratedDualExactPairing n X)
@@ -224,8 +236,9 @@ theorem iteratedDualRightDualIso_eq_rightDualIso :
   | .negSucc 0, _ => rfl
   | .negSucc (_ + 1), _ => rfl
 
-/-- Lowering the level by one is the comparison between the chosen left dual of the iterated dual
-at level `n` and the iterated dual at level `n - 1`, paired by `iteratedDualLeftExactPairing`. -/
+/-- Lowering the level by one is the comparison between the chosen left dual of the iterated dual at
+level {lean}`n` and the iterated dual at level $`n - 1`, paired by
+{name}`iteratedDualLeftExactPairing`. -/
 theorem iteratedDualLeftDualIso_eq_leftDualIso :
     (n : ℤ) → (X : C) →
       iteratedDualLeftDualIso n X = leftDualIso HasLeftDual.exact (iteratedDualLeftExactPairing n X)

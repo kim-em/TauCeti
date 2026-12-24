@@ -11,43 +11,49 @@ public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 
 import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Nakayama
 import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # T-nilpotence and right modules
 
-A left ideal `I` of a preadditive category `C` is T-nilpotent exactly when every nonzero right
-module `N : ModCat Cᵒᵖ` has a nonzero element `x ∈ N(X)` killed by `I`, that is, with
-`N(f)(x) = 0` for every arrow `f : X ⟶ Y` in `I`. If `I` is T-nilpotent, pushing a nonzero
-element along arrows of `I` for as long as it stays nonzero must stop. Conversely, if an
-`I`-sequence `c₀ ⟶ c₁ ⟶ ⋯` has nonzero composites `qₙ : c₀ ⟶ cₙ`, a right ideal `R` of
-`Hom(c₀, -)` maximal among those containing no `qₙ` makes `Hom(c₀, -) ⧸ R` a nonzero right module
-without nonzero elements killed by `I`.
+A left ideal $`I` of a preadditive category $`C` is T-nilpotent exactly when every nonzero right
+module $`N : \operatorname{ModCat}(C^{\mathrm{op}})` has a nonzero element $`x \in N(X)` killed by
+$`I`, that is, with $`N(f)(x) = 0` for every arrow $`f : X \longrightarrow Y` in $`I`. If $`I` is
+T-nilpotent, pushing a nonzero element along arrows of $`I` for as long as it stays nonzero must
+stop. Conversely, if an $`I`-sequence $`c_0 \longrightarrow c_1 \longrightarrow \cdots` has nonzero
+composites $`q_n : c_0 \longrightarrow c_n`, a right ideal $`R` of $`\operatorname{Hom}(c_0, -)`
+maximal among those containing no $`q_n` makes $`\operatorname{Hom}(c_0, -) / R` a nonzero right
+module without nonzero elements killed by $`I`.
 
-The radical `J(C)` kills simple right modules, so `J(C)` is T-nilpotent as soon as every nonzero
+The radical $`J(C)` kills simple right modules, so $`J(C)` is T-nilpotent as soon as every nonzero
 right module has a simple subobject. This is the T-nilpotence half of the implication from the
 right socle condition to left perfectness in Bass's Theorem P.
 
 ## Main results
 
-* `TauCeti.LeftMorphismIdeal.IsTNilpotent.exists_ne_zero_forall_map_eq_zero`: over a
-  T-nilpotent left ideal `I`, every nonzero right module has a nonzero element killed by `I`, for
+* {forward}`TauCeti.LeftMorphismIdeal.IsTNilpotent.exists_ne_zero_forall_map_eq_zero`: over a
+  T-nilpotent left ideal $`I`, every nonzero right module has a nonzero element killed by $`I`, for
   modules in every value universe.
-* `TauCeti.LeftMorphismIdeal.isTNilpotent_iff_forall_exists_ne_zero_forall_map_eq_zero`: `I` is
-  T-nilpotent iff every nonzero right module `N : ModCat.{v} Cᵒᵖ` has a nonzero element killed by
-  `I`, where `v` is the universe of the morphisms of `C`.
-* `TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_simple`: if every nonzero right
-  module `N : ModCat.{v} Cᵒᵖ` has a simple subobject, then `J(C)` is T-nilpotent.
+* {forward}`TauCeti.LeftMorphismIdeal.isTNilpotent_iff_forall_exists_ne_zero_forall_map_eq_zero`:
+  $`I` is T-nilpotent iff every nonzero right module
+  $`N : \operatorname{ModCat}_{v}(C^{\mathrm{op}})` has a nonzero element killed by $`I`, where $`v`
+  is the universe of the morphisms of $`C`.
+* {forward}`TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_simple`: if every nonzero
+  right module $`N : \operatorname{ModCat}_{v}(C^{\mathrm{op}})` has a simple subobject, then
+  $`J(C)` is T-nilpotent.
 
 ## References
 
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer
   (1992), proof of Theorem 28.4, (f) implies (b), pp. 316–317, and Remark 28.5 (2), for rings and
-  `I = J(R)`. Here a nonzero element killed by `I` replaces a simple submodule, which lets the
+  $`I = J(R)`. Here a nonzero element killed by $`I` replaces a simple submodule, which lets the
   argument run for every left ideal.
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), Theorem P.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
-  Fund. Math. 96 (1977), Theorem 5.4, for covariant functors, applied here to `Cᵒᵖ`.
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
+  Fund. Math. 96 (1977), Theorem 5.4, for covariant functors, applied here to $`C^{\mathrm{op}}`.
 -/
 
 public section
@@ -62,9 +68,9 @@ namespace LeftMorphismIdeal
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {I : LeftMorphismIdeal C}
 
-/-- Over a T-nilpotent left ideal `I`, every nonzero right module `N` has a nonzero element `x`
-killed by `I`: `N(f)(x) = 0` for every arrow `f` of `I` out of the object of `x`. The module
-values may lie in any universe. -/
+/-- Over a T-nilpotent left ideal {lean}`I`, every nonzero right module {lean}`N` has a nonzero
+element $`x` killed by {lean}`I`: $`N(f)(x) = 0` for every arrow $`f` of {lean}`I` out of the object
+of $`x`. The module values may lie in any universe. -/
 theorem IsTNilpotent.exists_ne_zero_forall_map_eq_zero (hI : I.IsTNilpotent)
     (N : ModCat.{w} Cᵒᵖ) (hN : ¬ IsZero N) :
     ∃ (X : C) (x : N.obj.obj (op (op X))), x ≠ 0 ∧
@@ -97,10 +103,11 @@ theorem IsTNilpotent.exists_ne_zero_forall_map_eq_zero (hI : I.IsTNilpotent)
   rw [hn] at this
   exact (key n).2 (by simpa using this.symm)
 
-/-- The key step of the converse: let `R` be a submodule of `Hom(c 0, -)` maximal among those
-containing none of the composites `q n : c 0 ⟶ c n` of an `I`-sequence. Then every `p ∉ R` is moved
-out of `R` by some arrow of `I`: otherwise `R + p C` contains some `q n`, and then
-`q (n + 1) = q n ≫ f n` lies in `R`. -/
+/-- The key step of the converse: let {lean}`R` be a submodule of $`\operatorname{Hom}(c(0), -)`
+maximal among those containing none of the composites $`q n : c 0 \longrightarrow c n` of an
+{lean}`I`-sequence. Then every $`p \notin R` is moved out of {lean}`R` by some arrow of {lean}`I`:
+otherwise $`R + p C` contains some $`q(n)`, and then $`q (n + 1) = q n \gg f n` lies in {lean}`R`.
+-/
 private theorem not_forall_map_mem_of_maximal {c : ℕ → C} {f : ∀ i, c i ⟶ c (i + 1)}
     (hf : ∀ i, f i ∈ I.hom (c i) (c (i + 1)))
     {R : ModCat.Submodule ((ModCat.yoneda Cᵒᵖ).obj (op (c 0)))}
@@ -138,10 +145,12 @@ private theorem not_forall_map_mem_of_maximal {c : ℕ → C} {f : ∀ i, c i �
     exact add_mem (R.map_mem _ hr) (hkill _ _ (I.comp_mem _ (hf n)))
   exact hR.prop (n + 1) (hqn ▸ hmem)
 
-/-- **T-nilpotence through right modules.** A left ideal `I` is T-nilpotent if and only if every
-nonzero right module `N : ModCat.{v} Cᵒᵖ` has a nonzero element `x` killed by `I`, where `v` is
-the universe of the morphisms of `C`. The forward implication holds for modules in every value
-universe (`TauCeti.LeftMorphismIdeal.IsTNilpotent.exists_ne_zero_forall_map_eq_zero`). -/
+/-- *T-nilpotence through right modules.* A left ideal {lean}`I` is T-nilpotent if and only if every
+nonzero right module $`N : \operatorname{ModCat}_{v}(C^{\mathrm{op}})` has a nonzero element $`x`
+killed by {lean}`I`, where $`v` is the universe of the morphisms of {lean}`C`. The forward
+implication holds for modules in every value universe
+({name}`TauCeti.LeftMorphismIdeal.IsTNilpotent.exists_ne_zero_forall_map_eq_zero`).
+-/
 theorem isTNilpotent_iff_forall_exists_ne_zero_forall_map_eq_zero :
     I.IsTNilpotent ↔ ∀ N : ModCat.{v} Cᵒᵖ, ¬ IsZero N →
       ∃ (X : C) (x : N.obj.obj (op (op X))), x ≠ 0 ∧
@@ -177,9 +186,9 @@ end LeftMorphismIdeal
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **The right socle condition forces T-nilpotence of the radical.** If every nonzero right
-module `N : ModCat.{v} Cᵒᵖ` has a simple subobject, where `v` is the universe of the morphisms of
-`C`, then the radical `J(C)` is T-nilpotent. -/
+/-- *The right socle condition forces T-nilpotence of the radical.* If every nonzero right module
+$`N : \operatorname{ModCat}_{v}(C^{\mathrm{op}})` has a simple subobject, where $`v` is the universe
+of the morphisms of {lean}`C`, then the radical $`J(C)` is T-nilpotent. -/
 theorem isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_simple
     (h : ∀ N : ModCat.{v} Cᵒᵖ, ¬ IsZero N → ∃ S : Subobject N, Simple (S : ModCat.{v} Cᵒᵖ)) :
     (jacobsonRadicalIdeal C).toLeftMorphismIdeal.IsTNilpotent := by

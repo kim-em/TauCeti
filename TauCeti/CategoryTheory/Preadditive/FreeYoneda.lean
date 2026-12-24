@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Category.Grp.Adjunctions
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from free abelian representable presheaves
 
-The free-forgetful adjunction and the Yoneda lemma identify morphisms from the free abelian
-presheaf on a representable with sections. `CategoryTheory.Functor.freeYonedaHomIso` packages
-this as an isomorphism of abelian presheaves, natural in the represented object. The universe
-lift accounts for the universe of natural transformations. This identification allows the
-exact functor `Hom(-, P)` for an injective presheaf `P` to compute its Čech complex.
+The free-forgetful adjunction and the Yoneda lemma identify morphisms from the free abelian presheaf
+on a representable with sections. {forward}`CategoryTheory.Functor.freeYonedaHomIso` packages this
+as an isomorphism of abelian presheaves, natural in the represented object. The universe lift
+accounts for the universe of natural transformations. This identification allows the exact functor
+$`\operatorname{Hom}(-, P)` for an injective presheaf $`P` to compute its Čech complex.
 
-Adapted from the free-presheaf identification in split 5 of the
-[lookahead development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence).
+Adapted from the free-presheaf identification in split 5 of the [lookahead
+development](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/SchemeAndStackFoundations/leray-spectral-sequence).
 -/
 
 public section
@@ -34,8 +37,8 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Morphisms from the free abelian presheaf on `X` to `P` are the sections of `P` over `X`,
-naturally in `X`; the sections are lifted to the universe of the morphisms. -/
+/-- Morphisms from the free abelian presheaf on $`X` to {lean}`P` are the sections of {lean}`P` over
+$`X`, naturally in $`X`; the sections are lifted to the universe of the morphisms. -/
 def freeYonedaHomIso (P : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
     (yoneda ⋙ (Functor.whiskeringRight _ _ _).obj AddCommGrpCat.free.{v}).op ⋙
         preadditiveYoneda.obj P ≅ P ⋙ AddCommGrpCat.uliftFunctor.{u} :=

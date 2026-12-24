@@ -8,42 +8,51 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Braided.Functor
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Basic
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Interpretation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the free braided monoidal category
 
-An interpretation of a tensor signature `S` in a braided monoidal category `D` is an
-interpretation in its underlying monoidal category (`TauCeti.TensorSignature.Interpretation S D`):
-an object for every generating object and, for every coupon, a morphism between the
-interpretations of its source and target words. The braiding imposes no condition on the
+An interpretation of a tensor signature $`S` in a braided monoidal category $`D` is an
+interpretation in its underlying monoidal category ({name}`TauCeti.TensorSignature.Interpretation`
+of $`S` and $`D`): an object for every generating object and, for every coupon, a morphism between
+the interpretations of its source and target words. The braiding imposes no condition on the
 generators, and morphisms of interpretations are, as before, isomorphisms of the generating objects
 commuting with the coupons.
 
-Restricting a strong braided functor out of the free braided monoidal category `S.FreeBraided` to
-the generators gives an interpretation, and `TauCeti.TensorSignature.FreeBraided.lift` extends an
-interpretation to such a functor. The main result is that restriction and extension are inverse
-equivalences between the groupoid of interpretations of `S` in `D` and the groupoid
-`Core (TauCeti.BraidedFunctor S.FreeBraided D)` of strong braided functors `S.FreeBraided ⥤ D` and
-monoidal natural isomorphisms. Neither the target nor the functors are assumed strict, and no
-symmetry is assumed.
+Restricting a strong braided functor out of the free braided monoidal category
+{name}`TauCeti.TensorSignature.FreeBraided` $`S` to the generators gives an interpretation, and
+{name}`TauCeti.TensorSignature.FreeBraided.lift` extends an interpretation to such a functor. The
+main result is that restriction and extension are inverse equivalences between the groupoid of
+interpretations of $`S` in $`D` and the core ({name}`CategoryTheory.Core`) of the category
+{name}`TauCeti.BraidedFunctor` of strong braided functors from
+{name}`TauCeti.TensorSignature.FreeBraided` $`S` to $`D`, whose morphisms are the monoidal natural
+isomorphisms. Neither the target nor the functors are assumed strict, and no symmetry is
+assumed.
 
 ## Main definitions and results
 
-* `TensorSignature.Interpretation.braidedExtension` and
-  `TensorSignature.Interpretation.braidedRestriction`: extension of interpretations to strong
-  braided functors out of `S.FreeBraided`, and restriction of such functors to the generators.
-* `TensorSignature.Interpretation.equivCoreBraidedFunctor`: the equivalence of groupoids between
-  interpretations of `S` in `D` and strong braided functors `S.FreeBraided ⥤ D`.
+* {forward (full := TauCeti.TensorSignature.Interpretation.braidedExtension)}`TensorSignature.Interpretation.braidedExtension`
+  and
+  {forward (full := TauCeti.TensorSignature.Interpretation.braidedRestriction)}`TensorSignature.Interpretation.braidedRestriction`:
+  extension of interpretations to strong braided functors out of
+  {name}`TauCeti.TensorSignature.FreeBraided` $`S`, and restriction of such functors to the
+  generators.
+* {forward (full := TauCeti.TensorSignature.Interpretation.equivCoreBraidedFunctor)}`TensorSignature.Interpretation.equivCoreBraidedFunctor`:
+  the equivalence of groupoids between interpretations of $`S` in $`D` and strong braided functors
+  from {name}`TauCeti.TensorSignature.FreeBraided` $`S` to $`D`.
 
 This is the universal property of the free braided monoidal category on a tensor scheme in its
-groupoid form (Joyal–Street, *The geometry of tensor calculus I*, §3). The construction follows
+groupoid form (Joyal–Street, _The geometry of tensor calculus I_, §3). The construction follows
 the corresponding statement for the free monoidal category,
-`TauCeti.TensorSignature.Interpretation.equivCoreMonoidalFunctor`.
+{name}`TauCeti.TensorSignature.Interpretation.equivCoreMonoidalFunctor`.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §3.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §3.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §3.3.
 -/
 
@@ -61,9 +70,9 @@ variable (S : TensorSignature.{u, v}) (D : Type u') [Category.{v'} D] [MonoidalC
   [BraidedCategory D]
 
 variable {S D} in
-/-- A morphism of interpretations commutes with the coupons through the `FreeBraided.wordIso` of
-the lifts to the free braided monoidal category. This is the hypothesis of
-`FreeBraided.monoidalNatIso` for the lifts. -/
+/-- A morphism of interpretations commutes with the coupons through the {name}`FreeBraided.wordIso`
+of the lifts to the free braided monoidal category. This is the hypothesis of
+{name}`FreeBraided.monoidalNatIso` for the lifts. -/
 theorem freeBraidedLift_map_coupon_comp_wordIso_hom {I J : Interpretation S D} (φ : I ⟶ J)
     (g : S.Coupon) : (lift I.obj I.coupon).map (FreeBraided.coupon g) ≫
       (wordIso (lift I.obj I.coupon) (lift J.obj J.coupon) φ.iso ⟨S.tgt g⟩).hom =
@@ -72,9 +81,9 @@ theorem freeBraidedLift_map_coupon_comp_wordIso_hom {I J : Interpretation S D} (
   rw [wordIso_lift_lift, wordIso_lift_lift, lift_map_coupon, lift_map_coupon]
   exact φ.comm g
 
-/-- Extension of interpretations of `S` to strong braided functors out of the free braided
-monoidal category, by `FreeBraided.lift`, and of their morphisms to monoidal natural isomorphisms,
-by `FreeBraided.monoidalNatIso`. -/
+/-- Extension of interpretations of {lean}`S` to strong braided functors out of the free braided
+monoidal category, by {name}`FreeBraided.lift`, and of their morphisms to monoidal natural
+isomorphisms, by {name}`FreeBraided.monoidalNatIso`. -/
 @[expose, simps obj_of]
 def braidedExtension : Interpretation S D ⥤ Core (BraidedFunctor S.FreeBraided D) where
   obj I := ⟨.of (lift I.obj I.coupon)⟩
@@ -130,9 +139,9 @@ theorem braidedExtension_map_iso_inv_hom_app_of {I J : Interpretation S D} (φ :
     (congrArg Iso.inv (projectObjIso_of φ.iso a))
 
 /-- Restriction of strong braided functors out of the free braided monoidal category to
-interpretations of `S`: the images of the generating objects, and the images of the coupons
-conjugated by the comparisons `FreeBraided.mapWordIso`. Monoidal natural isomorphisms restrict to
-their components at the generating objects. -/
+interpretations of {lean}`S`: the images of the generating objects, and the images of the coupons
+conjugated by the comparisons {name}`FreeBraided.mapWordIso`. Monoidal natural isomorphisms restrict
+to their components at the generating objects. -/
 @[expose, simps obj_obj obj_coupon map_iso]
 def braidedRestriction : Core (BraidedFunctor S.FreeBraided D) ⥤ Interpretation S D where
   obj F :=
@@ -198,9 +207,9 @@ theorem braidedUnitIso_inv_app_iso (I : Interpretation S D) (a : S.Obj) :
     ((braidedUnitIso S D).inv.app I).iso a = Iso.refl (I.obj a) :=
   (rfl)
 
-/-- The coupons of the lift of the restriction of a strong braided functor `F` commute with those
-of `F` through the identities of the generating objects: the hypothesis of
-`FreeBraided.monoidalNatIso` for the counit of the equivalence. -/
+/-- The coupons of the lift of the restriction of a strong braided functor {lean}`F` commute with
+those of {lean}`F` through the identities of the generating objects: the hypothesis of
+{name}`FreeBraided.monoidalNatIso` for the counit of the equivalence. -/
 private theorem freeBraidedLift_map_coupon_comp_wordIso_refl_hom {S : TensorSignature.{u, v}}
     {D : Type u'} [Category.{v'} D] [MonoidalCategory D] [BraidedCategory D]
     (F : S.FreeBraided ⥤ D) [F.Monoidal] (g : S.Coupon) :
@@ -217,9 +226,9 @@ private theorem freeBraidedLift_map_coupon_comp_wordIso_refl_hom {S : TensorSign
   exact lift_map_coupon _ _ g
 
 variable {S D} in
-/-- The component of the counit of the equivalence at a strong braided functor `F`: the monoidal
-natural isomorphism from the extension of the restriction of `F` to `F` which is the identity at
-the generating objects. -/
+/-- The component of the counit of the equivalence at a strong braided functor {lean}`F`: the
+monoidal natural isomorphism from the extension of the restriction of {lean}`F` to {lean}`F` which
+is the identity at the generating objects. -/
 private def braidedCounitApp (F : Core (BraidedFunctor S.FreeBraided D)) :
     (braidedExtension S D).obj ((braidedRestriction S D).obj F) ≅ F :=
   -- As for `braidedExtension`, the monoidality of `monoidalNatIso` is supplied explicitly.
@@ -247,7 +256,7 @@ def braidedCounitIso :
 
 variable {S D} in
 /-- The counit of the equivalence at a tensor word is the inverse of the comparison
-`FreeBraided.mapWordIso`. -/
+{name}`FreeBraided.mapWordIso`. -/
 theorem braidedCounitIso_hom_app_iso_hom_hom_app (F : Core (BraidedFunctor S.FreeBraided D))
     (X : S.FreeBraided) :
     ((braidedCounitIso S D).hom.app F).iso.hom.hom.app X =
@@ -256,7 +265,7 @@ theorem braidedCounitIso_hom_app_iso_hom_hom_app (F : Core (BraidedFunctor S.Fre
 
 variable {S D} in
 /-- The inverse of the counit of the equivalence at a tensor word is the comparison
-`FreeBraided.mapWordIso`. -/
+{name}`FreeBraided.mapWordIso`. -/
 theorem braidedCounitIso_hom_app_iso_inv_hom_app (F : Core (BraidedFunctor S.FreeBraided D))
     (X : S.FreeBraided) :
     ((braidedCounitIso S D).hom.app F).iso.inv.hom.app X =
@@ -291,10 +300,10 @@ theorem braidedCounitIso_inv_app_iso (F : Core (BraidedFunctor S.FreeBraided D))
     ((braidedCounitIso S D).inv.app F).iso = ((braidedCounitIso S D).hom.app F).iso.symm :=
   (rfl)
 
-/-- **The universal property of the free braided monoidal category on a tensor signature**, in its
+/-- *The universal property of the free braided monoidal category on a tensor signature*, in its
 groupoid form: extension and restriction are inverse equivalences between the interpretations of
-`S` in a braided monoidal category `D` and the strong braided functors `S.FreeBraided ⥤ D` with
-monoidal natural isomorphisms. -/
+{lean}`S` in a braided monoidal category {lean}`D` and the strong braided functors
+{lean}`S.FreeBraided ⥤ D` with monoidal natural isomorphisms. -/
 @[expose, simps functor inverse unitIso counitIso]
 def equivCoreBraidedFunctor :
     Interpretation S D ≌ Core (BraidedFunctor S.FreeBraided D) where

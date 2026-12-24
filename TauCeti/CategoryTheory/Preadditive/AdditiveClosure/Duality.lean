@@ -9,25 +9,31 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 public import TauCeti.CategoryTheory.Adjunction.Additive
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive closures under dualities
 
-An object `X` lies in the additive closure `add M` exactly when the identity of `X` is a finite sum
-of composites `X ⟶ M ⟶ X` (`TauCeti.additiveClosure_iff_exists_sum_comp_eq_id`). This form of
-membership mentions no biproducts, so it reverses under passing to the opposite category: an
-additive, fully faithful functor `F : Cᵒᵖ ⥤ D` carries `X ∈ add M` to `F (op X) ∈ add (F (op M))`
-and back (`CategoryTheory.Functor.additiveClosure_obj_op_iff`). In particular a duality
-`e : Cᵒᵖ ≌ D`, which is automatically additive, carries `X ∈ add M` to `e (op X) ∈ add (e (op M))`
-and back (`CategoryTheory.Equivalence.additiveClosure_functor_obj_op_iff`). This is how a statement
+An object $`X` lies in the additive closure $`\operatorname{add}(M)` exactly when the identity of
+$`X` is a finite sum of composites $`X \longrightarrow M \longrightarrow X`
+({name}`TauCeti.additiveClosure_iff_exists_sum_comp_eq_id`). This form of membership mentions no
+biproducts, so it reverses under passing to the opposite category: an additive, fully faithful
+functor $`F \colon C^{\mathrm{op}} \to D` carries $`X \in \operatorname{add}(M)` to
+$`F(op X) \in \operatorname{add}(F(op M))` and back
+({forward}`CategoryTheory.Functor.additiveClosure_obj_op_iff`). In particular a duality
+$`e \colon C^{\mathrm{op}} \simeq D`, which is automatically additive, carries
+$`X \in \operatorname{add}(M)` to $`e(op X) \in \operatorname{add}(e(op M))` and back
+({forward}`CategoryTheory.Equivalence.additiveClosure_functor_obj_op_iff`). This is how a statement
 about additive closures of projective objects is dualized to one about injective objects.
 
 ## Main results
 
-* `CategoryTheory.Functor.additiveClosure_obj_op_iff`: an additive, fully faithful functor
-  `Cᵒᵖ ⥤ D` preserves and reflects membership in additive closures.
-* `CategoryTheory.Equivalence.additiveClosure_functor_obj_op_iff`: a duality `Cᵒᵖ ≌ D` preserves
-  and reflects membership in additive closures.
+* {forward}`CategoryTheory.Functor.additiveClosure_obj_op_iff`: an additive, fully faithful functor
+  $`C^{\mathrm{op}} \to D` preserves and reflects membership in additive closures.
+* {forward}`CategoryTheory.Equivalence.additiveClosure_functor_obj_op_iff`: a duality
+  $`C^{\mathrm{op}} \simeq D` preserves and reflects membership in additive closures.
 -/
 
 public section
@@ -39,9 +45,10 @@ universe v u v' u'
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
   {D : Type u'} [Category.{v'} D] [Preadditive D] [HasFiniteBiproducts D]
 
-/-- **Additive closures under a contravariant fully faithful functor**: for an additive, fully
-faithful functor `F : Cᵒᵖ ⥤ D`, `F (op X)` lies in `add (F (op M))` exactly when `X` lies in
-`add M`. -/
+/-- *Additive closures under a contravariant fully faithful functor*: for an additive, fully
+faithful functor {lean}`F : Cᵒᵖ ⥤ D`, $`F(\operatorname{op} X)` lies in
+$`\operatorname{add}(F(\operatorname{op} M))` exactly when {lean}`X` lies in
+$`\operatorname{add}(M)`. -/
 theorem CategoryTheory.Functor.additiveClosure_obj_op_iff (F : Cᵒᵖ ⥤ D) [F.Full] [F.Faithful]
     [F.Additive] {M X : C} :
     additiveClosure (F.obj (op M)) (F.obj (op X)) ↔ additiveClosure M X := by
@@ -54,8 +61,9 @@ theorem CategoryTheory.Functor.additiveClosure_obj_op_iff (F : Cᵒᵖ ⥤ D) [F
   · simp only [← Functor.map_comp, ← op_comp]
     rw [← Functor.map_sum, ← op_sum, h, op_id, F.map_id]
 
-/-- **Additive closures under a duality**: for an equivalence `e : Cᵒᵖ ≌ D`, `e (op X)` lies in
-`add (e (op M))` exactly when `X` lies in `add M`. -/
+/-- *Additive closures under a duality*: for an equivalence {lean}`e : Cᵒᵖ ≌ D`,
+$`e(\operatorname{op} X)` lies in $`\operatorname{add}(e(\operatorname{op} M))` exactly when
+{lean}`X` lies in $`\operatorname{add}(M)`. -/
 theorem CategoryTheory.Equivalence.additiveClosure_functor_obj_op_iff (e : Cᵒᵖ ≌ D) {M X : C} :
     additiveClosure (e.functor.obj (Opposite.op M)) (e.functor.obj (Opposite.op X)) ↔
       additiveClosure M X :=

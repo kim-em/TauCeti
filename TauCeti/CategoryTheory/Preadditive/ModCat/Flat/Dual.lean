@@ -8,37 +8,45 @@ module
 public import Mathlib.CategoryTheory.Abelian.Injective.Dimension
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Dimension
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.ExtDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat dimension through injective duals
 
-Let `C` be an essentially small `R`-linear preadditive category, with `R` commutative, and let
-`E` be an injective `R`-module. For a left module `F : ModCat C`, write `F^E` for its pointwise
-dual `TauCeti.ModCat.dual R E`, a right module. `Tor`–`Ext` duality
-(`TauCeti.ModCat.torExtDualityLinearEquiv`) identifies `Hom_R(Tor_n(G, F), E)` with
-`Extⁿ(G, F^E)`.
+Let $`C` be an essentially small $`R`-linear preadditive category, with $`R` commutative, and let
+$`E` be an injective $`R`-module. For a left module $`F` in {name}`TauCeti.ModCat` of $`C`, write
+$`F^E` for its pointwise dual {name}`TauCeti.ModCat.dual` of $`R` and $`E`, a right module.
+$`\operatorname{Tor}`–$`\operatorname{Ext}` duality
+({name}`TauCeti.ModCat.torExtDualityLinearEquiv`) identifies
+$`\operatorname{Hom}_R(\operatorname{Tor}_n(G, F), E)` with $`\operatorname{Ext}^n(G, F^E)`.
 
-When `E` is moreover a cogenerator, `Hom_R(-, E)` detects zero modules, so `Tor_n(G, F)`
-vanishes exactly when `Extⁿ(G, F^E)` does (`TauCeti.ModCat.isZero_tor_iff_subsingleton_ext_dual`).
-Comparing the `Tor` description of flat dimension (`TauCeti.ModCat.hasFlatDimensionLT_iff`) with
-the `Ext` description of injective dimension then gives
+When $`E` is moreover a cogenerator, $`\operatorname{Hom}_R(-, E)` detects zero modules, so
+$`\operatorname{Tor}_n(G, F)` vanishes exactly when $`\operatorname{Ext}^n(G, F^E)` does
+({forward}`TauCeti.ModCat.isZero_tor_iff_subsingleton_ext_dual`). Comparing the
+$`\operatorname{Tor}` description of flat dimension ({name}`TauCeti.ModCat.hasFlatDimensionLT_iff`)
+with the $`\operatorname{Ext}` description of injective dimension then gives
 
-* `TauCeti.ModCat.hasFlatDimensionLT_iff_hasInjectiveDimensionLT_dual`: `F` has flat dimension
-  `< n` exactly when `F^E` has injective dimension `< n`;
-* `TauCeti.ModCat.flatDimension_eq_injectiveDimension_dual`: the flat dimension of `F` equals
-  the injective dimension of `F^E`.
+* {forward}`TauCeti.ModCat.hasFlatDimensionLT_iff_hasInjectiveDimensionLT_dual`: $`F` has flat
+  dimension $`< n` exactly when $`F^E` has injective dimension $`< n`;
+* {forward}`TauCeti.ModCat.flatDimension_eq_injectiveDimension_dual`: the flat dimension of $`F`
+  equals the injective dimension of $`F^E`.
 
-For an injective `E` that is not a cogenerator only one inequality survives
-(`TauCeti.ModCat.injectiveDimension_dual_le_flatDimension`). In degree zero these statements
-recover Lambek's criterion `TauCeti.ModCat.flat_iff_injective_dual`.
+For an injective $`E` that is not a cogenerator only one inequality survives
+({forward}`TauCeti.ModCat.injectiveDimension_dual_le_flatDimension`). In degree zero these
+statements recover Lambek's criterion
+{name (scope := "TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Lambek")}`TauCeti.ModCat.flat_iff_injective_dual`.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological Algebra*, Princeton Univ. Press (1956),
-  Ch. VI, §5, Proposition 5.1, p. 120, for the duality `Extⁿ(A, Hom(B, C)) ≅ Hom(Torₙ(A, B), C)`
-  for injective `C`.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
-  §5D, formula (5.57), p. 184, for the ring case `fd(M) = id(M°)` with the character module `M°`.
+* H. Cartan and S. Eilenberg, _Homological Algebra_, Princeton Univ. Press (1956), Ch. VI, §5,
+  Proposition 5.1, p. 120, for the duality
+  $`\operatorname{Ext}^n(A, \operatorname{Hom}(B, C)) \cong \operatorname{Hom}(\operatorname{Tor}_n(A, B), C)`
+  for injective $`C`.
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
+  §5D, formula (5.57), p. 184, for the ring case
+  $`\operatorname{fd}(M) = \operatorname{id}(M^\circ)` with the character module $`M^\circ`.
 -/
 
 public section
@@ -54,7 +62,8 @@ namespace TauCeti.ModCat
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{v} C]
 variable (R : Type*) [CommRing R] [Linear R C] (E : ModuleCat.{v} R)
 
-/-- If `Tor_n(G, F)` vanishes, then so does `Extⁿ(G, F^E)` for every injective `R`-module `E`. -/
+/-- If $`\operatorname{Tor}_n(G, F)` vanishes, then so does $`\operatorname{Ext}^n(G, F^E)` for
+every injective {lean}`R`-module {lean}`E`. -/
 theorem subsingleton_ext_dual_of_isZero_tor [Injective E] {n : ℕ} {G : ModCat.{v} Cᵒᵖ}
     {F : ModCat.{v} C} (h : IsZero (((tor n).obj G).obj F)) :
     Subsingleton (Abelian.Ext G ((dual R E).obj (op F)) n) := by
@@ -62,8 +71,8 @@ theorem subsingleton_ext_dual_of_isZero_tor [Injective E] {n : ℕ} {G : ModCat.
   exact (torExtDualityLinearEquiv R E n G F).subsingleton_congr.mp
     ⟨fun _ _ ↦ hT.eq_of_src _ _⟩
 
-/-- For an injective cogenerator `E` of `R`-modules, `Tor_n(G, F)` vanishes exactly when
-`Extⁿ(G, F^E)` does. -/
+/-- For an injective cogenerator {lean}`E` of {lean}`R`-modules, $`\operatorname{Tor}_n(G, F)`
+vanishes exactly when $`\operatorname{Ext}^n(G, F^E)` does. -/
 theorem isZero_tor_iff_subsingleton_ext_dual [Injective E] (hE : IsCoseparator E) (n : ℕ)
     (G : ModCat.{v} Cᵒᵖ) (F : ModCat.{v} C) :
     IsZero (((tor n).obj G).obj F) ↔ Subsingleton (Abelian.Ext G ((dual R E).obj (op F)) n) := by
@@ -74,15 +83,15 @@ theorem isZero_tor_iff_subsingleton_ext_dual [Injective E] (hE : IsCoseparator E
   rw [IsZero.iff_id_eq_zero]
   exact hE.def _ _ fun _ ↦ Subsingleton.elim _ _
 
-/-- If `F` has flat dimension `< n`, then its dual `F^E` into an injective `R`-module `E` has
-injective dimension `< n`. -/
+/-- If {lean}`F` has flat dimension $`< n`, then its dual $`F^E` into an injective {lean}`R`-module
+{lean}`E` has injective dimension $`< n`. -/
 theorem HasFlatDimensionLT.hasInjectiveDimensionLT_dual [Injective E] {F : ModCat.{v} C} {n : ℕ}
     [F.HasFlatDimensionLT n] : HasInjectiveDimensionLT ((dual R E).obj (op F)) n :=
   (hasInjectiveDimensionLT_iff.{v} _ n).2 fun _ hi G _ ↦
     (subsingleton_ext_dual_of_isZero_tor R E (HasFlatDimensionLT.isZero_tor hi G)).elim _ _
 
-/-- For an injective cogenerator `E` of `R`-modules, `F` has flat dimension `< n` exactly when
-its dual `F^E` has injective dimension `< n`. -/
+/-- For an injective cogenerator {lean}`E` of {lean}`R`-modules, {lean}`F` has flat dimension $`< n`
+exactly when its dual $`F^E` has injective dimension $`< n`. -/
 theorem hasFlatDimensionLT_iff_hasInjectiveDimensionLT_dual [Injective E] (hE : IsCoseparator E)
     (F : ModCat.{v} C) (n : ℕ) :
     F.HasFlatDimensionLT n ↔ HasInjectiveDimensionLT ((dual R E).obj (op F)) n := by
@@ -91,8 +100,8 @@ theorem hasFlatDimensionLT_iff_hasInjectiveDimensionLT_dual [Injective E] (hE : 
   rw [isZero_tor_iff_subsingleton_ext_dual R E hE]
   exact subsingleton_iff_forall_eq 0
 
-/-- The injective dimension of the dual `F^E` into an injective `R`-module `E` is at most the
-flat dimension of `F`. -/
+/-- The injective dimension of the dual $`F^E` into an injective {lean}`R`-module {lean}`E` is at
+most the flat dimension of {lean}`F`. -/
 theorem injectiveDimension_dual_le_flatDimension [Injective E] (F : ModCat.{v} C) :
     injectiveDimension ((dual R E).obj (op F)) ≤ F.flatDimension := by
   refine le_of_forall_ge fun d hd ↦ ?_
@@ -109,8 +118,8 @@ theorem injectiveDimension_dual_le_flatDimension [Injective E] (F : ModCat.{v} C
       rw [ENat.WithBot.coe_eq_natCast, injectiveDimension_le_iff]
       exact HasFlatDimensionLT.hasInjectiveDimensionLT_dual R E
 
-/-- **Flat dimension through duals.** For an injective cogenerator `E` of `R`-modules, the flat
-dimension of `F` equals the injective dimension of its dual `F^E`. -/
+/-- *Flat dimension through duals.* For an injective cogenerator {lean}`E` of {lean}`R`-modules, the
+flat dimension of {lean}`F` equals the injective dimension of its dual $`F^E`. -/
 theorem flatDimension_eq_injectiveDimension_dual [Injective E] (hE : IsCoseparator E)
     (F : ModCat.{v} C) : F.flatDimension = injectiveDimension ((dual R E).obj (op F)) := by
   refine eq_of_forall_ge_iff fun d ↦ ?_

@@ -7,43 +7,50 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 public import TauCeti.CategoryTheory.Monoidal.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces on objects with scalar endomorphisms
 
-Let `C` be a pivotal category which is `R`-linear for a commutative semiring `R`. An object `X`
-has *scalar endomorphisms* when the structure map `algebraMap R (End X)`, `r ↦ r • 𝟙 X`, is
-bijective; over an algebraically closed field this is Schur's lemma for a simple object with
-finite-dimensional endomorphisms (`TauCeti.bijective_algebraMap_end_of_simple`), but it also makes
-sense over a ring such as `ℤ` or `ℤ/4`. This file proves the trace formulas of a pivotal category
-for such objects. Only the existence of scalars is used, so the hypotheses below ask for
-surjectivity of `algebraMap R (End X)` alone.
+Let $`C` be a pivotal category which is $`R`-linear for a commutative semiring $`R`. An object $`X`
+has _scalar endomorphisms_ when the structure map
+$`\operatorname{algebraMap}(R, \operatorname{End}(X))`, $`r \mapsto r \cdot 𝟙 X`, is bijective; over
+an algebraically closed field this is Schur's lemma for a simple object with finite-dimensional
+endomorphisms
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`),
+but it also makes sense over a ring such as $`\mathbb{Z}` or $`\mathbb{Z}/4`. This file proves the
+trace formulas of a pivotal category for such objects. Only the existence of scalars is used, so the
+hypotheses below ask for surjectivity of $`\operatorname{algebraMap}(R, \operatorname{End}(X))`
+alone.
 
-Since the traces are `R`-linear, the trace of an endomorphism `f` which is the scalar
-`r • 𝟙 X` is `r` times the corresponding dimension:
+Since the traces are $`R`-linear, the trace of an endomorphism $`f` which is the scalar
+$`r \cdot 𝟙 X` is $`r` times the corresponding dimension:
 
-* `leftTrace f = r • leftDim X`, `rightTrace f = r • rightDim X`, and
-  `trace f = r • quantumDim X` in a spherical category.
+* $`\operatorname{leftTrace}(f) = r \cdot \operatorname{leftDim}(X)`,
+  $`\operatorname{rightTrace}(f) = r \cdot \operatorname{rightDim}(X)`, and
+  {tactic}`trace f = r • quantumDim X` in a spherical category.
 
-For an automorphism `a` of `X` with scalar endomorphisms, the scalars of `a⁻¹` and `a` multiply to
-an element acting as the identity on `X`, so
-`leftTrace a⁻¹ ≫ rightTrace a = leftDim X ≫ rightDim X`.
-Changing the pivotal structure turns the left dimension of `X` into the left trace of an
-automorphism `a⁻¹` and the right dimension into the right trace of `a`, so the product
-`leftDim X ≫ rightDim X` does not depend on the pivotal structure, although each factor may
-(`TauCeti.leftDim_comp_rightDim_eq_of_surjective`).
+For an automorphism $`a` of $`X` with scalar endomorphisms, the scalars of $`a^{-1}` and $`a`
+multiply to an element acting as the identity on $`X`, so
+$`\operatorname{leftTrace}(a^{-1}) \gg \operatorname{rightTrace}(a) = \operatorname{leftDim}(X) \gg \operatorname{rightDim}(X)`.
+Changing the pivotal structure turns the left dimension of $`X` into the left trace of an
+automorphism $`a^{-1}` and the right dimension into the right trace of $`a`, so the product
+$`\operatorname{leftDim}(X) \gg \operatorname{rightDim}(X)` does not depend on the pivotal
+structure, although each factor may ({forward}`TauCeti.leftDim_comp_rightDim_eq_of_surjective`).
 
-When the unit `𝟙_ C` has scalar endomorphisms, every scalar acts on every object in the same way
-from the left and from the right. Hence the left and right traces and dimensions are
-multiplicative on tensor products (`TauCeti.leftTrace_tensorHom_eq_comp_of_surjective` and its
+When the unit $`𝟙_C` has scalar endomorphisms, every scalar acts on every object in the same way
+from the left and from the right. Hence the left and right traces and dimensions are multiplicative
+on tensor products ({forward}`TauCeti.leftTrace_tensorHom_eq_comp_of_surjective` and its
 companions), as in a braided category.
 
 The field forms of these statements, for simple objects over an algebraically closed field, are in
-`TauCeti.CategoryTheory.Monoidal.Pivotal.Simple`.
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Pivotal.Simple`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section
@@ -62,26 +69,27 @@ section Scalar
 
 variable {X : C}
 
-/-- The left trace of the endomorphism `algebraMap R (End X) r = r • 𝟙 X` is `r` times the left
-dimension. -/
+/-- The left trace of the endomorphism {lean}`algebraMap R (End X) r` $`=` {lean}`r • 𝟙 X` is
+{lean}`r` times the left dimension. -/
 theorem leftTrace_eq_smul_leftDim_of_algebraMap_eq {f : X ⟶ X} {r : R}
     (h : algebraMap R (End X) r = End.of f) : leftTrace f = r • leftDim X := by
   rw [← leftTrace_id, ← leftTrace_smul, ← End.algebraMap_asHom, h]
 
-/-- The right trace of the endomorphism `algebraMap R (End X) r = r • 𝟙 X` is `r` times the right
-dimension. -/
+/-- The right trace of the endomorphism {lean}`algebraMap R (End X) r` $`=` {lean}`r • 𝟙 X` is
+{lean}`r` times the right dimension. -/
 theorem rightTrace_eq_smul_rightDim_of_algebraMap_eq {f : X ⟶ X} {r : R}
     (h : algebraMap R (End X) r = End.of f) : rightTrace f = r • rightDim X := by
   rw [← rightTrace_id, ← rightTrace_smul, ← End.algebraMap_asHom, h]
 
-/-- In a spherical category, the trace of the endomorphism `algebraMap R (End X) r = r • 𝟙 X` is
-`r` times the quantum dimension. -/
+/-- In a spherical category, the trace of the endomorphism {lean}`algebraMap R (End X) r` $`=`
+{lean}`r • 𝟙 X` is {lean}`r` times the quantum dimension. -/
 theorem trace_eq_smul_quantumDim_of_algebraMap_eq [SphericalCategory C] {f : X ⟶ X} {r : R}
     (h : algebraMap R (End X) r = End.of f) : trace f = r • quantumDim X := by
   rw [trace_eq_leftTrace, leftTrace_eq_smul_leftDim_of_algebraMap_eq h, quantumDim_eq_leftDim]
 
-/-- For an automorphism `a` of an object whose endomorphisms are scalars, the left trace of `a⁻¹`
-followed by the right trace of `a` is the left dimension followed by the right dimension. -/
+/-- For an automorphism {lean}`a` of an object whose endomorphisms are scalars, the left trace of
+$`a^{-1}` followed by the right trace of {lean}`a` is the left dimension followed by the right
+dimension. -/
 theorem leftTrace_inv_comp_rightTrace_hom_of_surjective
     (hX : Function.Surjective (algebraMap R (End X))) (a : X ≅ X) :
     leftTrace a.inv ≫ rightTrace a.hom = leftDim X ≫ rightDim X := by
@@ -104,9 +112,9 @@ omit [PivotalCategory C]
 
 variable (P Q : PivotalCategory C)
 
-/-- For an object `X` whose endomorphisms are scalars, the left dimension followed by the right
-dimension of `X` is the same for any two pivotal structures `P` and `Q` on `C`, although each
-dimension separately may change. -/
+/-- For an object {lean}`X` whose endomorphisms are scalars, the left dimension followed by the
+right dimension of {lean}`X` is the same for any two pivotal structures {lean}`P` and {lean}`Q` on
+{lean}`C`, although each dimension separately may change. -/
 theorem leftDim_comp_rightDim_eq_of_surjective {X : C}
     (hX : Function.Surjective (algebraMap R (End X))) :
     @leftDim C _ _ _ P X ≫ @rightDim C _ _ _ P X =

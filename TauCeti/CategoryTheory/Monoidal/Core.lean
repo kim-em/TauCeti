@@ -8,38 +8,50 @@ module
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Core
 public import TauCeti.CategoryTheory.Monoidal.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure on the core of a monoidal category
 
-For a monoidal category `C`, the core `Core C` (the groupoid of objects of `C` and isomorphisms
-between them) inherits a monoidal structure: the tensor product of two isomorphisms is an
-isomorphism, and the associators and unitors of `C` are isomorphisms. All laws are inherited
-along the faithful inclusion `Core.inclusion C : Core C ⥤ C`, which is strict monoidal. When `C`
-is braided (resp. symmetric), so is `Core C`, and the inclusion is braided.
+For a monoidal category $`C`, the core {forward_lean (ns := CategoryTheory.Core)}`Core C` (the
+groupoid of objects of $`C` and isomorphisms between them) inherits a monoidal structure: the tensor
+product of two isomorphisms is an isomorphism, and the associators and unitors of $`C` are
+isomorphisms. All laws are inherited along the faithful inclusion
+{name (full := CategoryTheory.Core.inclusion)}`Core.inclusion` $`C : \operatorname{Core}(C) \to C`,
+which is strict monoidal. When $`C` is braided (resp. symmetric), so is
+{forward_lean (ns := CategoryTheory.Core)}`Core C`, and the inclusion is braided.
 
-A (braided) strong monoidal functor `F : C ⥤ D` induces a (braided) strong monoidal functor
-`F.core : Core C ⥤ Core D`, and the comparison isomorphisms `Functor.coreCompInclusionIso`,
-`Functor.coreId` and `Functor.coreComp` are monoidal natural isomorphisms. For a groupoid `C`
-the inclusion `Core C ⥤ C` is moreover an equivalence of categories (proved for any groupoid in
-`TauCeti.CategoryTheory.Core`).
+A (braided) strong monoidal functor $`F : C \to D` induces a (braided) strong monoidal functor
+$`F.\operatorname{core} : \operatorname{Core}(C) \to \operatorname{Core}(D)`, and the comparison
+isomorphisms
+{name (full := CategoryTheory.Functor.coreCompInclusionIso)}`Functor.coreCompInclusionIso`,
+{name (full := CategoryTheory.Functor.coreId)}`Functor.coreId` and
+{name (full := CategoryTheory.Functor.coreComp)}`Functor.coreComp` are monoidal natural
+isomorphisms. For a groupoid $`C` the inclusion $`\operatorname{Core}(C) \to C` is moreover an
+equivalence of categories (proved for any groupoid in {module}`TauCeti.CategoryTheory.Core`).
 
-Finally, the bijection `CategoryTheory.Core.skeletonEquiv` between the isomorphism classes of
-`Core C` and of `C` is an isomorphism of monoids `Skeleton (Core C) ≃* Skeleton C`
-(`CategoryTheory.Core.skeletonMulEquiv`), natural in strong monoidal functors.
+Finally, the bijection {name}`CategoryTheory.Core.skeletonEquiv` between the isomorphism classes of
+{forward_lean (ns := CategoryTheory.Core)}`Core C` and of $`C` is an isomorphism of monoids
+$`\operatorname{Skeleton}(\operatorname{Core}(C)) \simeq_{*} \operatorname{Skeleton}(C)`
+({forward}`CategoryTheory.Core.skeletonMulEquiv`), natural in strong monoidal functors.
 
-This is the input to Quillen's group completion `S⁻¹S` of a symmetric monoidal category `S`,
-which is formed from the symmetric monoidal groupoid `Core S`.
+This is the input to Quillen's group completion $`S^{-1}S` of a symmetric monoidal category $`S`,
+which is formed from the symmetric monoidal groupoid
+{forward_lean (ns := CategoryTheory.Core)}`Core S`.
 
 ## Implementation notes
 
-The construction follows Mathlib's monoidal structure on `WideSubcategory`
-(`Mathlib/CategoryTheory/Monoidal/Widesubcategory.lean`), using `Monoidal.induced`,
-`BraidedCategory.ofFaithful` and `SymmetricCategory.ofFaithful`.
+The construction follows Mathlib's monoidal structure on wide subcategories
+({module -checked}`Mathlib.CategoryTheory.Monoidal.Widesubcategory`), using
+{name (full := CategoryTheory.Monoidal.induced)}`Monoidal.induced`,
+{name (full := CategoryTheory.BraidedCategory.ofFaithful)}`BraidedCategory.ofFaithful` and
+{name (full := CategoryTheory.SymmetricCategory.ofFaithful)}`SymmetricCategory.ofFaithful`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, AMS, 2013, Chapter IV, Definition 4.1 and Examples 4.1.1.
 -/
 
@@ -55,7 +67,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 
 namespace Core
 
-/-- The monoidal operations on `Core C`, computed in `C`. -/
+/-- The monoidal operations on {lean}`Core C`, computed in {lean}`C`. -/
 instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Core C) where
   tensorObj X Y := .mk (X.of ⊗ Y.of)
   whiskerLeft X _ _ f := .mk (whiskerLeftIso X.of f.iso)
@@ -104,7 +116,7 @@ lemma rightUnitor_hom_iso (X : Core C) : (ρ_ X).hom.iso = ρ_ X.of := rfl
 lemma rightUnitor_inv_iso (X : Core C) : (ρ_ X).inv.iso = (ρ_ X.of).symm := rfl
 
 /-- The core of a monoidal category is monoidal, with the laws inherited along the faithful
-inclusion `Core C ⥤ C`. -/
+inclusion {lean}`Core C ⥤ C`. -/
 instance instMonoidalCategory : MonoidalCategory (Core C) :=
   Monoidal.induced (inclusion C)
     { μIso _ _ := Iso.refl _
@@ -132,7 +144,7 @@ section Braided
 
 variable [BraidedCategory C]
 
-/-- The core of a braided monoidal category is braided, with braiding computed in `C`. -/
+/-- The core of a braided monoidal category is braided, with braiding computed in {lean}`C`. -/
 instance instBraidedCategory : BraidedCategory (Core C) :=
   .ofFaithful (inclusion C) fun X Y ↦ isoMk (β_ X.of Y.of)
 
@@ -183,15 +195,15 @@ lemma core_μ_iso (X Y : Core C) : (μ F.core X Y).iso = Monoidal.μIso F X.of Y
 @[simp]
 lemma core_δ_iso (X Y : Core C) : (δ F.core X Y).iso = (Monoidal.μIso F X.of Y.of).symm := rfl
 
-/-- The comparison `F.core ⋙ Core.inclusion D ≅ Core.inclusion C ⋙ F` is monoidal. -/
+/-- The comparison {lean}`F.core ⋙ Core.inclusion D ≅ Core.inclusion C ⋙ F` is monoidal. -/
 instance : NatTrans.IsMonoidal (F.coreCompInclusionIso).hom where
 
-/-- The comparison `(𝟭 C).core ≅ 𝟭 (Core C)` is monoidal. -/
+/-- The comparison {lean}`(𝟭 C).core ≅ 𝟭 (Core C)` is monoidal. -/
 instance : NatTrans.IsMonoidal (coreId C).hom where
   unit := Core.hom_ext (by simp)
   tensor X Y := Core.hom_ext (by simp)
 
-/-- The comparison `(F ⋙ G).core ≅ F.core ⋙ G.core` is monoidal. -/
+/-- The comparison {lean}`(F ⋙ G).core ≅ F.core ⋙ G.core` is monoidal. -/
 instance (G : D ⥤ E) [G.Monoidal] : NatTrans.IsMonoidal (F.coreComp G).hom where
   unit := Core.hom_ext (by simp)
   tensor X Y := Core.hom_ext (by simp)
@@ -213,8 +225,8 @@ instance Iso.instIsMonoidalCoreHom {D : Type u₂} [Category.{v₂} D] [Monoidal
 
 namespace Core
 
-/-- The bijection `skeletonEquiv` between the isomorphism classes of `Core C` and of `C`, as an
-isomorphism of monoids. -/
+/-- The bijection {name}`skeletonEquiv` between the isomorphism classes of {lean}`Core C` and of
+{lean}`C`, as an isomorphism of monoids. -/
 noncomputable def skeletonMulEquiv : Skeleton (Core C) ≃* Skeleton C :=
   .ofBijective (Skeleton.monoidHom (inclusion C)) <| by
     convert skeletonEquiv.bijective using 1
@@ -241,8 +253,8 @@ lemma toEquiv_skeletonMulEquiv : (skeletonMulEquiv (C := C)).toEquiv = skeletonE
     rw [← toSkeleton_fromSkeleton_obj X]
     simp
 
-/-- The identification of the monoids of isomorphism classes of `Core C` and `C` is natural in
-strong monoidal functors. -/
+/-- The identification of the monoids of isomorphism classes of {lean}`Core C` and {lean}`C` is
+natural in strong monoidal functors. -/
 @[simp]
 lemma skeletonMulEquiv_monoidHom_core {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
     (F : C ⥤ D) [F.Monoidal] (X : Skeleton (Core C)) :

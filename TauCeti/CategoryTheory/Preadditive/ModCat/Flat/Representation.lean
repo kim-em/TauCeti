@@ -19,37 +19,43 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Lazard
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Restriction
 import TauCeti.CategoryTheory.Preadditive.ModCat.Presentable
 import TauCeti.CategoryTheory.Preadditive.SmallModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crawley-Boevey's representation theorem for finitely accessible additive categories
 
-For an essentially small preadditive category `C`, the full subcategory of flat modules
-`(TauCeti.ModCat.flat C).FullSubcategory` is finitely accessible, with finitely presentable
-objects equal to `TauCeti.ModCat.proj C` (equivalently, retracts of representables when `C`
-has finite biproducts).
+For an essentially small preadditive category $`C`, the full subcategory of flat modules
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of {name}`TauCeti.ModCat.flat` over $`C` is
+finitely accessible, with finitely presentable objects equal to {name}`TauCeti.ModCat.proj` of $`C`
+(equivalently, retracts of representables when $`C` has finite biproducts).
 
-Conversely, every finitely accessible additive category `𝒜` is equivalent to the category of
-flat modules over its full subcategory `TauCeti.FinitelyPresented 𝒜` of finitely presentable
-objects, yielding a two-way characterization of finitely accessible additive categories.
+Conversely, every finitely accessible additive category $`\mathcal{A}` is equivalent to the category
+of flat modules over its full subcategory {name}`TauCeti.FinitelyPresented` of finitely presentable
+objects of $`\mathcal{A}`, yielding a two-way characterization of finitely accessible additive
+categories.
 
 ## Main results
 
-* `TauCeti.ModCat.instIsFinitelyAccessibleCategoryFlat`: `(ModCat.flat C).FullSubcategory` is
-  finitely accessible for essentially small preadditive `C`.
-* `TauCeti.ModCat.isFinitelyPresentable_flat_iff_proj`: finitely presentable objects of
-  `Flat(C)` are the finitely generated projective modules `proj C`.
-* `TauCeti.ModCat.isFinitelyPresentable_flat_iff`: over additive `C`, finitely presentable
-  objects of `Flat(C)` are retracts of representables.
-* `TauCeti.nonempty_restrictedYonedaEquivFlat`: Crawley-Boevey's representation theorem
-  `𝒜 ≌ Flat(fp(𝒜))`.
-* `TauCeti.isFinitelyAccessibleCategory_iff_nonempty_equiv_flat`: an additive category is
-  finitely accessible if and only if it is equivalent to `Flat(C)` for a small additive `C`.
+* {forward}`TauCeti.ModCat.instIsFinitelyAccessibleCategoryFlat`:
+  {name}`CategoryTheory.ObjectProperty.FullSubcategory` of {name}`TauCeti.ModCat.flat` over $`C` is
+  finitely accessible for essentially small preadditive $`C`.
+* {forward}`TauCeti.ModCat.isFinitelyPresentable_flat_iff_proj`: finitely presentable objects of
+  $`\operatorname{Flat}(C)` are the finitely generated projective modules $`\operatorname{proj}(C)`.
+* {forward}`TauCeti.ModCat.isFinitelyPresentable_flat_iff`: over additive $`C`, finitely presentable
+  objects of $`\operatorname{Flat}(C)` are retracts of representables.
+* {forward}`TauCeti.nonempty_restrictedYonedaEquivFlat`: Crawley-Boevey's representation theorem
+  $`\mathcal{A} \simeq \operatorname{Flat}(\operatorname{fp}(\mathcal{A}))`.
+* {forward}`TauCeti.isFinitelyAccessibleCategory_iff_nonempty_equiv_flat`: an additive category is
+  finitely accessible if and only if it is equivalent to $`\operatorname{Flat}(C)` for a small
+  additive $`C`.
 
 ## References
 
-* W. Crawley-Boevey, *Locally finitely presented additive categories*, Comm. Algebra 22(5)
+* W. Crawley-Boevey, _Locally finitely presented additive categories_, Comm. Algebra 22(5)
   (1994), 1641–1674, §1.4, Theorem (1)–(2), p. 1647.
-* S. Crivei, M. Prest, and B. Torrecillas, *Covers in finitely accessible categories*,
+* S. Crivei, M. Prest, and B. Torrecillas, _Covers in finitely accessible categories_,
   Proc. Amer. Math. Soc. 138(4) (2010), 1213–1221, §1, p. 1214.
 -/
 
@@ -67,8 +73,8 @@ section Converse
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- For an essentially small preadditive category `C`, the full subcategory of finite free modules
-inside `Flat(C)` is essentially small. -/
+/-- For an essentially small preadditive category {lean}`C`, the full subcategory of finite free
+modules inside $`\operatorname{Flat}(C)` is essentially small. -/
 instance [EssentiallySmall.{v} C] :
     ObjectProperty.EssentiallySmall.{v} ((isFiniteFree C).inverseImage (flat.{v} C).ι) := by
   obtain ⟨Q, _, hQle, hleQ⟩ := ObjectProperty.EssentiallySmall.exists_small_le.{v} (isFiniteFree C)
@@ -80,8 +86,8 @@ instance [EssentiallySmall.{v} C] :
   obtain ⟨G, hG, ⟨e⟩⟩ := hleQ F.obj hF
   exact ⟨⟨G, flat_of_isFiniteFree (hQle G hG)⟩, hG, ⟨ObjectProperty.isoMk _ e⟩⟩
 
-/-- Over an essentially small preadditive category `C`, finite free modules form an `ℵ₀`-filtered
-generator of `Flat(C)`. -/
+/-- Over an essentially small preadditive category {lean}`C`, finite free modules form an
+{lean}`ℵ₀`-filtered generator of $`\operatorname{Flat}(C)`. -/
 theorem isCardinalFilteredGenerator_isFiniteFree_flat [EssentiallySmall.{v} C] :
     ((isFiniteFree C).inverseImage (flat.{v} C).ι).IsCardinalFilteredGenerator
       (ℵ₀ : Cardinal.{v}) := by
@@ -92,7 +98,7 @@ theorem isCardinalFilteredGenerator_isFiniteFree_flat [EssentiallySmall.{v} C] :
   rw [ObjectProperty.cardinalInd_aleph0]
   exact fun _ h ↦ flat_iff_ind_isFiniteFree.mp h
 
-/-- For an essentially small preadditive category `C`, the full subcategory of flat modules
+/-- For an essentially small preadditive category {lean}`C`, the full subcategory of flat modules
 is finitely accessible. -/
 instance instIsFinitelyAccessibleCategoryFlat [EssentiallySmall.{v} C] :
     IsFinitelyAccessibleCategory.{v} (flat.{v} C).FullSubcategory where
@@ -102,7 +108,7 @@ instance instIsFinitelyAccessibleCategoryFlat [EssentiallySmall.{v} C] :
     HasCardinalFilteredColimits_iff_hasFilteredColimitsOfSize.mpr inferInstance
 
 /-- Over an essentially small preadditive category, the finitely presentable objects of
-`Flat(C)` are precisely the finitely generated projective modules `proj C`. -/
+$`\operatorname{Flat}(C)` are precisely the finitely generated projective modules {lean}`proj C`. -/
 theorem isFinitelyPresentable_flat_iff_proj [EssentiallySmall.{v} C]
     (F : (flat.{v} C).FullSubcategory) :
     IsFinitelyPresentable.{v} F ↔ proj C F.obj := by
@@ -120,8 +126,8 @@ theorem isFinitelyPresentable_flat_iff_proj [EssentiallySmall.{v} C]
          r := ObjectProperty.homMk r.r
          retract := ObjectProperty.hom_ext _ r.retract }⟩⟩
 
-/-- Over an essentially small additive category, the finitely presentable objects of `Flat(C)`
-are precisely the retracts of representable modules. -/
+/-- Over an essentially small additive category, the finitely presentable objects of
+$`\operatorname{Flat}(C)` are precisely the retracts of representable modules. -/
 theorem isFinitelyPresentable_flat_iff [EssentiallySmall.{v} C] [HasFiniteBiproducts C]
     (F : (flat.{v} C).FullSubcategory) :
     IsFinitelyPresentable.{v} F ↔ ∃ X : C, Nonempty (Retract F.obj ((yoneda C).obj X)) := by
@@ -146,16 +152,17 @@ open scoped SmallModel
 
 variable (𝒜 : Type u) [Category.{v} 𝒜] [Preadditive 𝒜] [HasFiniteBiproducts 𝒜]
 
-/-- Crawley-Boevey's representation equivalence `𝒜 ≌ Flat(fp(𝒜))` for a finitely accessible
-additive category `𝒜`. -/
+/-- Crawley-Boevey's representation equivalence
+$`\mathcal{A} \simeq \operatorname{Flat}(\operatorname{fp}(\mathcal{A}))` for a finitely accessible
+additive category {lean}`𝒜`. -/
 noncomputable def restrictedYonedaEquivFlat [IsFinitelyAccessibleCategory.{w} 𝒜] :
     𝒜 ≌ (ModCat.flat.{w} (FinitelyPresented.{w} 𝒜)).FullSubcategory :=
   (equivIndFinitelyPresented.{w} 𝒜).trans
     ((ModCat.flatEquivInd (SmallModel.{w} (FinitelyPresented.{w} 𝒜))).symm.trans
       (equivSmallModel.{w} (FinitelyPresented.{w} 𝒜)).symm.restrictFlat.symm)
 
-/-- The underlying presheaf of `restrictedYonedaEquivFlat 𝒜` is naturally isomorphic to the
-restricted shrunk Yoneda functor along `FinitelyPresented 𝒜 ⥤ 𝒜`. -/
+/-- The underlying presheaf of {lean}`restrictedYonedaEquivFlat 𝒜` is naturally isomorphic to the
+restricted shrunk Yoneda functor along {lean}`FinitelyPresented 𝒜 ⥤ 𝒜`. -/
 noncomputable def restrictedYonedaEquivFlatCompToPresheaf [IsFinitelyAccessibleCategory.{w} 𝒜] :
     (restrictedYonedaEquivFlat.{w} 𝒜).functor ⋙
         (ModCat.flat.{w} (FinitelyPresented.{w} 𝒜)).ι ⋙

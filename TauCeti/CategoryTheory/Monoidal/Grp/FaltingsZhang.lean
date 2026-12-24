@@ -7,60 +7,70 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faltings–Zhang coordinates of maps to a group object
 
-Let `G` be a group object in a cartesian monoidal category `C` and `X` an object of `C`. This file
-builds the coordinate maps out of fibre powers of `X` that Faltings–Zhang type arguments apply to a
-curve `X` mapping to its Jacobian `G`, in Mathlib's multiplicative notation for the group of points
-`T ⟶ G`.
+Let $`G` be a group object in a cartesian monoidal category $`C` and $`X` an object of $`C`. This
+file builds the coordinate maps out of fibre powers of $`X` that Faltings–Zhang type arguments apply
+to a curve $`X` mapping to its Jacobian $`G`, in Mathlib's multiplicative notation for the group of
+points $`T \longrightarrow G`.
 
-* The **Faltings–Zhang morphism** of a morphism `d : X ⊗ X ⟶ G` is the morphism from the
-  `(m + 1)`-st power of `X` to the `m`-th power of `G` sending `(x₀, …, x_m)` to
-  `(d(x₀, x₁), …, d(x₀, x_m))`. It is defined for an arbitrary `d`, so that it applies to the
-  section-free difference morphism of a curve, which need not be the difference of any morphism
-  `X ⟶ G`; when `d` is the difference `TauCeti.GrpObj.difference a` of `a`, its coordinates are
-  `a x_{r} / a x₀`.
-* The **shifted Faltings–Zhang morphism** of `c : X ⟶ G` and `d : X ⊗ X ⟶ G` is the morphism
-  from `X^{n+1} ⊗ G` to `G^{n+1}` sending `(x₀, …, x_n, y)` to
-  `(c x₀ * y, d(x₀, x₁), …, d(x₀, x_n))`: the head coordinate is shifted by `y`, the tail
-  coordinates are the unshifted Faltings–Zhang coordinates.
+* The *Faltings–Zhang morphism* of a morphism $`d : X \otimes X \longrightarrow G` is the morphism
+  from the $`(m + 1)`-st power of $`X` to the $`m`-th power of $`G` sending $`(x_0, \ldots, x_m)` to
+  $`(d(x_0, x_1), \ldots, d(x_0, x_m))`. It is defined for an arbitrary $`d`, so that it applies to
+  the section-free difference morphism of a curve, which need not be the difference of any morphism
+  $`X \longrightarrow G`; when $`d` is the difference {forward}`TauCeti.GrpObj.difference` $`a` of
+  $`a`, its coordinates are $`a x_r / a x_0`.
+* The *shifted Faltings–Zhang morphism* of $`c : X \longrightarrow G` and
+  $`d : X \otimes X \longrightarrow G` is the morphism from $`X^{n+1} \otimes G` to $`G^{n+1}`
+  sending $`(x_0, \ldots, x_n, y)` to $`(c(x_0) \cdot y, d(x_0, x_1), \ldots, d(x_0, x_n))`: the
+  head coordinate is shifted by $`y`, the tail coordinates are the unshifted Faltings–Zhang
+  coordinates.
 
-For a smooth projective curve `X` over a base `S` with relative Jacobian `J`, working in the
-category `Over S` (where `⊗` is the fibre product over `S`), the relevant pairing `d` is the
-curve difference `j(x, y) = [y] − [x]`, and the shifts use the canonical-bundle Abel map
-`c = i_ω`, `x ↦ (2g − 2)[x] − ω`. With these inputs `faltingsZhang` and `shiftedFaltingsZhang` are
-the Faltings–Zhang morphism of Dimitrov–Gao–Habegger (6.3) and its shifted form in Yuan §4.6.2.
-When `X` has a degree-one point `x₀` and `a : X ⟶ J` is the Abel map based at it, `j` is the
-difference of `a`. Since every statement here is an equality of morphisms, it holds on points with
-values in every `S`-scheme, nonreduced ones included.
+For a smooth projective curve $`X` over a base $`S` with relative Jacobian $`J`, working in the
+category {name}`CategoryTheory.Over` $`S` (where $`\otimes` is the fibre product over $`S`), the
+relevant pairing $`d` is the curve difference $`j(x, y) = [y] - [x]`, and the shifts use the
+canonical-bundle Abel map $`c = i_{\omega}`, $`x \mapsto (2g - 2)[x] - \omega`. With these inputs
+{forward (full := TauCeti.GrpObj.faltingsZhang)}`faltingsZhang` and
+{forward (full := TauCeti.GrpObj.shiftedFaltingsZhang)}`shiftedFaltingsZhang` are the Faltings–Zhang
+morphism of Dimitrov–Gao–Habegger (6.3) and its shifted form in Yuan §4.6.2. When $`X` has a
+degree-one point $`x_0` and $`a : X \longrightarrow J` is the Abel map based at it, $`j` is the
+difference of $`a`. Since every statement here is an equality of morphisms, it holds on points with
+values in every $`S`-scheme, nonreduced ones included.
 
-Both maps commute with a functor `F : C ⥤ D` (for instance base change along `S' ⟶ S`) through
-the canonical product comparison maps `prodComparison` and `piComparison`. For the Faltings–Zhang
-morphism `F` is arbitrary, so the comparisons need not be isomorphisms. For the shifted map `F` is
-monoidal, equivalently finite-product-preserving, and `F.obj G` carries the image monoid structure.
+Both maps commute with a functor $`F` from $`C` to $`D` (for instance base change along
+$`S' \longrightarrow S`) through the canonical product comparison maps
+{name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison)}`prodComparison` and
+{name (full := CategoryTheory.Limits.piComparison)}`piComparison`. For the Faltings–Zhang morphism
+$`F` is arbitrary, so the comparisons need not be isomorphisms. For the shifted map $`F` is
+monoidal, equivalently finite-product-preserving, and $`F(G)` carries the image monoid structure.
 
 ## Main definitions
 
-* `TauCeti.GrpObj.faltingsZhang m d`: the morphism `(x₀, …, x_m) ↦ (d(x₀, x_{r}))_{1 ≤ r ≤ m}`.
-* `TauCeti.GrpObj.shiftedFaltingsZhang n c d`: the morphism
-  `(x₀, …, x_n, y) ↦ (c x₀ * y, d(x₀, x₁), …, d(x₀, x_n))`.
+* {forward}`TauCeti.GrpObj.faltingsZhang` $`m` $`d`: the morphism
+  $`(x_0, \ldots, x_m) \mapsto (d(x_0, x_r))_{1 \le r \le m}`.
+* {forward}`TauCeti.GrpObj.shiftedFaltingsZhang` $`n` $`c` $`d`: the morphism
+  $`(x_0, \ldots, x_n, y) \mapsto (c(x_0) \cdot y, d(x_0, x_1), \ldots, d(x_0, x_n))`.
 
 ## Main results
 
-* `TauCeti.GrpObj.lift_comp_faltingsZhang`, `TauCeti.GrpObj.lift_comp_shiftedFaltingsZhang`: the
-  two maps on points with values in an object.
-* `TauCeti.GrpObj.shiftedFaltingsZhang_comp_lift_π_succ`: the tail of the shifted Faltings–Zhang
-  morphism is the Faltings–Zhang morphism of the curve coordinates.
-* `TauCeti.GrpObj.map_faltingsZhang_comp_piComparison`,
-  `TauCeti.GrpObj.map_shiftedFaltingsZhang_comp_piComparison`: compatibility with functors.
+* {forward}`TauCeti.GrpObj.lift_comp_faltingsZhang`,
+  {forward}`TauCeti.GrpObj.lift_comp_shiftedFaltingsZhang`: the two maps on points with values in an
+  object.
+* {forward}`TauCeti.GrpObj.shiftedFaltingsZhang_comp_lift_π_succ`: the tail of the shifted
+  Faltings–Zhang morphism is the Faltings–Zhang morphism of the curve coordinates.
+* {forward}`TauCeti.GrpObj.map_faltingsZhang_comp_piComparison`,
+  {forward}`TauCeti.GrpObj.map_shiftedFaltingsZhang_comp_piComparison`: compatibility with functors.
 
 ## References
 
-* V. Dimitrov, Z. Gao, P. Habegger, *Uniformity in Mordell–Lang for curves*, Ann. of Math. 194
+* V. Dimitrov, Z. Gao, P. Habegger, _Uniformity in Mordell–Lang for curves_, Ann. of Math. 194
   (2021), arXiv:2001.10276v3, §6.1, equation (6.3).
-* X. Yuan, *Arithmetic bigness and a uniform Bogomolov-type result*, arXiv:2108.05625v4, §2.2.1,
+* X. Yuan, _Arithmetic bigness and a uniform Bogomolov-type result_, arXiv:2108.05625v4, §2.2.1,
   Theorem 2.10 and §4.6.2.
 -/
 
@@ -80,24 +90,25 @@ section FaltingsZhang
 
 variable (m n : ℕ) [HasProduct fun _ : Fin (m + 1) => X] [HasProduct fun _ : Fin m => G]
 
-/-- The **Faltings–Zhang morphism** of `d : X ⊗ X ⟶ G`: the morphism from the `(m + 1)`-st power
-of `X` to the `m`-th power of `G` sending `(x₀, …, x_m)` to `(d(x₀, x₁), …, d(x₀, x_m))`; target
-coordinate `r` uses the source coordinates `0` and `r + 1`, in that order
-(`lift_comp_faltingsZhang`). The pairing `d` is arbitrary, for instance `difference a` or a
-section-free curve difference. -/
+/-- The *Faltings–Zhang morphism* of $`d : X \otimes X \longrightarrow G`: the morphism from the
+$`(m + 1)`-st power of {lean}`X` to the {lean}`m`-th power of {lean}`G` sending
+$`(x_0, \ldots, x_m)` to $`(d(x_0, x_1), \ldots, d(x_0, x_m))`; target coordinate $`r` uses the
+source coordinates $`0` and $`r + 1`, in that order ({forward}`lift_comp_faltingsZhang`). The
+pairing {lean}`d` is arbitrary, for instance $`\operatorname{difference}(a)` or a section-free curve
+difference. -/
 noncomputable def faltingsZhang (d : X ⊗ X ⟶ G) :
     (∏ᶜ fun _ : Fin (m + 1) => X) ⟶ ∏ᶜ fun _ : Fin m => G :=
   Pi.lift fun r => lift (Pi.π _ 0) (Pi.π _ r.succ) ≫ d
 
-/-- Coordinate `r` of the Faltings–Zhang morphism is `d(x₀, x_{r+1})`. -/
+/-- Coordinate {lean}`r` of the Faltings–Zhang morphism is $`d(x_0, x_{r+1})`. -/
 @[reassoc (attr := simp)]
 theorem faltingsZhang_π (d : X ⊗ X ⟶ G) (r : Fin m) :
     faltingsZhang m d ≫ Pi.π _ r =
       lift (Pi.π (fun _ : Fin (m + 1) => X) 0) (Pi.π _ r.succ) ≫ d := by
   simp [faltingsZhang]
 
-/-- The Faltings–Zhang morphism sends a tuple of points `(x₀, …, x_m)` to
-`(d(x₀, x₁), …, d(x₀, x_m))`. -/
+/-- The Faltings–Zhang morphism sends a tuple of points $`(x_0, \ldots, x_m)` to
+$`(d(x_0, x_1), \ldots, d(x_0, x_m))`. -/
 @[reassoc (attr := simp)]
 theorem lift_comp_faltingsZhang {T : C} (x : Fin (m + 1) → (T ⟶ X)) (d : X ⊗ X ⟶ G) :
     Pi.lift x ≫ faltingsZhang m d = Pi.lift fun r => lift (x 0) (x r.succ) ≫ d :=
@@ -105,10 +116,12 @@ theorem lift_comp_faltingsZhang {T : C} (x : Fin (m + 1) → (T ⟶ X)) (d : X �
 
 variable [HasProduct fun _ : Fin (n + 1) => X] [HasProduct fun _ : Fin (n + 1) => G]
 
-/-- The **shifted Faltings–Zhang morphism** of `c : X ⟶ G` and `d : X ⊗ X ⟶ G`: the morphism
-`X^{n+1} ⊗ G ⟶ G^{n+1}` sending `(x₀, …, x_n, y)` to `(c x₀ * y, d(x₀, x₁), …, d(x₀, x_n))`
-(`lift_comp_shiftedFaltingsZhang`). Only the head coordinate is shifted by `y`; the tail is the
-Faltings–Zhang morphism of `(x₀, …, x_n)` (`shiftedFaltingsZhang_comp_lift_π_succ`). -/
+/-- The *shifted Faltings–Zhang morphism* of $`c : X \longrightarrow G` and
+$`d : X \otimes X \longrightarrow G`: the morphism $`X^{n+1} \otimes G \longrightarrow G^{n+1}`
+sending $`(x_0, \ldots, x_n, y)` to $`(c(x_0) \cdot y, d(x_0, x_1), \ldots, d(x_0, x_n))`
+({forward}`lift_comp_shiftedFaltingsZhang`). Only the head coordinate is shifted by $`y`; the tail
+is the Faltings–Zhang morphism of $`(x_0, \ldots, x_n)`
+({forward}`shiftedFaltingsZhang_comp_lift_π_succ`). -/
 noncomputable def shiftedFaltingsZhang [MonObj G] (c : X ⟶ G) (d : X ⊗ X ⟶ G) :
     (∏ᶜ fun _ : Fin (n + 1) => X) ⊗ G ⟶ ∏ᶜ fun _ : Fin (n + 1) => G :=
   Pi.lift <| Fin.cons (fst _ G ≫ Pi.π _ 0 ≫ c * snd _ G) fun r =>
@@ -116,22 +129,22 @@ noncomputable def shiftedFaltingsZhang [MonObj G] (c : X ⟶ G) (d : X ⊗ X ⟶
 
 variable [MonObj G]
 
-/-- The head coordinate of the shifted Faltings–Zhang morphism is `c x₀ * y`. -/
+/-- The head coordinate of the shifted Faltings–Zhang morphism is $`c(x_0) \cdot y`. -/
 @[reassoc (attr := simp)]
 theorem shiftedFaltingsZhang_π_zero (c : X ⟶ G) (d : X ⊗ X ⟶ G) :
     shiftedFaltingsZhang n c d ≫ Pi.π _ 0 =
       fst _ G ≫ Pi.π (fun _ : Fin (n + 1) => X) 0 ≫ c * snd _ G := by
   simp [shiftedFaltingsZhang]
 
-/-- The tail coordinate `r + 1` of the shifted Faltings–Zhang morphism is `d(x₀, x_{r+1})`. -/
+/-- The tail coordinate $`r + 1` of the shifted Faltings–Zhang morphism is $`d(x_0, x_{r+1})`. -/
 @[reassoc (attr := simp)]
 theorem shiftedFaltingsZhang_π_succ (c : X ⟶ G) (d : X ⊗ X ⟶ G) (r : Fin n) :
     shiftedFaltingsZhang n c d ≫ Pi.π _ r.succ =
       fst _ G ≫ lift (Pi.π (fun _ : Fin (n + 1) => X) 0) (Pi.π _ r.succ) ≫ d := by
   simp [shiftedFaltingsZhang]
 
-/-- The shifted Faltings–Zhang morphism sends `(x₀, …, x_n, y)` to
-`(c x₀ * y, d(x₀, x₁), …, d(x₀, x_n))`. -/
+/-- The shifted Faltings–Zhang morphism sends $`(x_0, \ldots, x_n, y)` to
+$`(c(x_0) \cdot y, d(x_0, x_1), \ldots, d(x_0, x_n))`. -/
 @[reassoc (attr := simp)]
 theorem lift_comp_shiftedFaltingsZhang {T : C} (x : Fin (n + 1) → (T ⟶ X)) (y : T ⟶ G)
     (c : X ⟶ G) (d : X ⊗ X ⟶ G) :
@@ -166,7 +179,8 @@ variable (m n : ℕ) [HasProduct fun _ : Fin (m + 1) => X] [HasProduct fun _ : F
   [HasProduct fun _ : Fin (m + 1) => F.obj X] [HasProduct fun _ : Fin m => F.obj G]
 
 /-- A functor commutes with the Faltings–Zhang morphism through the product comparison maps, once
-`F.map d` is written as `d'` after the comparison `F (X ⊗ X) ⟶ F X ⊗ F X`. -/
+{lean}`F.map d` is written as {lean}`d'` after the comparison
+$`F (X \otimes X) \longrightarrow F X \otimes F X`. -/
 @[reassoc]
 theorem map_faltingsZhang_comp_piComparison (d : X ⊗ X ⟶ G) (d' : F.obj X ⊗ F.obj X ⟶ F.obj G)
     (h : prodComp F X X ≫ d' = F.map d) :
@@ -180,8 +194,9 @@ variable [HasProduct fun _ : Fin (n + 1) => X] [HasProduct fun _ : Fin (n + 1) =
   [HasProduct fun _ : Fin (n + 1) => F.obj X] [HasProduct fun _ : Fin (n + 1) => F.obj G]
 
 /-- A monoidal functor commutes with the shifted Faltings–Zhang morphism through the product
-comparison maps, once `F.map d` is written as `d'` after the comparison `F (X ⊗ X) ⟶ F X ⊗ F X`;
-`F.obj G` carries the image monoid structure. -/
+comparison maps, once {lean}`F.map d` is written as {lean}`d'` after the comparison
+$`F (X \otimes X) \longrightarrow F X \otimes F X`; {lean}`F.obj G` carries the image monoid
+structure. -/
 @[reassoc]
 theorem map_shiftedFaltingsZhang_comp_piComparison [F.Monoidal] [MonObj G] (c : X ⟶ G)
     (d : X ⊗ X ⟶ G) (d' : F.obj X ⊗ F.obj X ⟶ F.obj G) (h : prodComp F X X ≫ d' = F.map d) :

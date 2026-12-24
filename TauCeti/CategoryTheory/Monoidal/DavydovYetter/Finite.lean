@@ -7,20 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.DavydovYetter.Basic
 public import TauCeti.CategoryTheory.Pi.NatTransSplitSimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of Davydov–Yetter cochains
 
-Let `F : C ⥤ D` be an additive `R`-linear monoidal functor, where `C` has a finite split simple
-family (`TauCeti.IsSplitSimpleFamily`), for instance the simple objects of a fusion category over
-an algebraically closed field, and the morphism modules of `D` are finite. Then every module of
-Davydov–Yetter cochains of `F` is finite
-(`CategoryTheory.Functor.finite_davydovYetterCochain`).
+Let $`F \colon C \to D` be an additive $`R`-linear monoidal functor, where $`C` has a finite split
+simple family ({name}`TauCeti.IsSplitSimpleFamily`), for instance the simple objects of a fusion
+category over an algebraically closed field, and the morphism modules of $`D` are finite. Then every
+module of Davydov–Yetter cochains of $`F` is finite
+({forward}`CategoryTheory.Functor.finite_davydovYetterCochain`).
 
-The cochains are natural transformations `X ⊗ Tₙ(F)(-) ⟶ Tₙ(F)(-) ⊗ Y` between functors
-`(Fin n → C) ⥤ D`, both of which are `R`-multilinear because the tensor power `Tₙ(F)` is. By
-`TauCeti.IsSplitSimpleFamily.natTransEquiv`, such a natural transformation is the same as a family
-of morphisms at the finitely many tuples of members of the family.
+The cochains are natural transformations $`X \otimes T_n(F)(-) \longrightarrow T_n(F)(-) \otimes Y`
+between functors $`(\operatorname{Fin}(n) \to C) \to D`, both of which are $`R`-multilinear because
+the tensor power $`T_n(F)` is. By {name}`TauCeti.IsSplitSimpleFamily.natTransEquiv`, such a natural
+transformation is the same as a family of morphisms at the finitely many tuples of members of the
+family.
 
 ## References
 
@@ -43,9 +47,9 @@ variable {R : Type*} [CommSemiring R]
   [CategoryTheory.Linear R D] [MonoidalPreadditive D] [MonoidalLinear R D]
   (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear R]
 
-/-- If `C` has a finite split simple family and the morphism modules of `D` are finite, then the
-Davydov–Yetter cochains of an additive `R`-linear monoidal functor `F : C ⥤ D` form a finite
-`R`-module in every degree and for all coefficients. -/
+/-- If {lean}`C` has a finite split simple family and the morphism modules of {lean}`D` are finite,
+then the Davydov–Yetter cochains of an additive {lean}`R`-linear monoidal functor {lean}`F : C ⥤ D`
+form a finite {lean}`R`-module in every degree and for all coefficients. -/
 theorem finite_davydovYetterCochain {ι : Type*} [Finite ι] {S : ι → C}
     (hS : IsSplitSimpleFamily R S) [∀ X Y : D, Module.Finite R (X ⟶ Y)]
     (X Y : F.RelativeCenter) (n : ℕ) : Module.Finite R (F.DavydovYetterCochain X Y n) :=

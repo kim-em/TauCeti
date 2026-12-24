@@ -7,19 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 public import TauCeti.CategoryTheory.Monoidal.Closed.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal-Hom comparisons and cokernel presentations
 
-For a fixed target `N`, if a functor `F` preserves the cokernel presentation `f, g` of `M`
-and the kernel of `(pre f).app N`, then invertibility of its internal-Hom comparisons for
-the two presenting objects at `N` implies invertibility of its comparison for `M` at `N`.
+For a fixed target $`N`, if a functor $`F` preserves the cokernel presentation $`f, g` of $`M`
+and the kernel of $`\operatorname{pre}(f)_N`, then invertibility of its internal-Hom comparisons for
+the two presenting objects at $`N` implies invertibility of its comparison for $`M` at $`N`.
 This reduces the comparison for finitely presented modules to the finite free case, without
 requiring the presented object to be projective.
 
-The construction compares the two kernel presentations using `KernelFork.mapIsoOfIsLimit`.
-`ihomComparison_isIso_of_cokernel_of_naturality` accepts arbitrary comparison components
-and their naturality squares, so it also applies when `F` has no lax monoidal structure.
+The construction compares the two kernel presentations using
+{name (full := CategoryTheory.Limits.KernelFork.mapIsoOfIsLimit)}`KernelFork.mapIsoOfIsLimit`.
+{forward (full := CategoryTheory.Functor.ihomComparison_isIso_of_cokernel_of_naturality)}`ihomComparison_isIso_of_cokernel_of_naturality`
+accepts arbitrary comparison components and their naturality squares, so it also applies when $`F`
+has no lax monoidal structure.
 -/
 
 public section
@@ -43,7 +48,7 @@ omit [F.LaxMonoidal] in
 include h in
 /-- A comparison between internal Homs is invertible on a cokernel when it is invertible
 on the presenting objects, natural for the presentation arrows, and the functor preserves
-the cokernel and the corresponding kernel. No monoidal structure on `F` is needed. -/
+the cokernel and the corresponding kernel. No monoidal structure on {lean}`F` is needed. -/
 theorem ihomComparison_isIso_of_cokernel_of_naturality
     [PreservesColimit (parallelPair f 0) F]
     [PreservesLimit (parallelPair ((pre f).app N) 0) F]
@@ -69,9 +74,9 @@ theorem ihomComparison_isIso_of_cokernel_of_naturality
   infer_instance
 
 include h in
-/-- If `F` preserves the cokernel presentation `f, g` and the kernel of `(pre f).app N`,
-and its internal-Hom comparisons for `A` and `B` are invertible at `N`, then its comparison
-for `M` is invertible at `N`. -/
+/-- If {lean}`F` preserves the cokernel presentation $`f, g` and the kernel of
+{lean}`(pre f).app N`, and its internal-Hom comparisons for {lean}`A` and {lean}`B` are invertible
+at {lean}`N`, then its comparison for {lean}`M` is invertible at {lean}`N`. -/
 theorem ihomComparison_isIso_of_cokernel
     [PreservesColimit (parallelPair f 0) F]
     [PreservesLimit (parallelPair ((pre f).app N) 0) F]

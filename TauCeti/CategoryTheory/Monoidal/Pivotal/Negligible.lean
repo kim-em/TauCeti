@@ -10,80 +10,89 @@ public import TauCeti.CategoryTheory.Monoidal.Envelope.Quotient.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Preadditive
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negligible morphisms in a pivotal category
 
-A morphism `f : X ⟶ Y` of a pivotal category is *left negligible* when every morphism
-`g : Y ⟶ X` in the other direction closes it to a loop of left trace zero,
-`leftTrace (f ≫ g) = 0`, and *right negligible* when the same holds for the right trace. The
-quotient of a spherical, or more generally of a suitable pivotal, category by its negligible
-morphisms is its *semisimplification* (Barrett–Westbury; Etingof–Ostrik, §2).
+A morphism $`f : X \longrightarrow Y` of a pivotal category is _left negligible_ when every morphism
+$`g : Y \longrightarrow X` in the other direction closes it to a loop of left trace zero,
+$`\operatorname{leftTrace}(f \gg g) = 0`, and _right negligible_ when the same holds for the right
+trace. The quotient of a spherical, or more generally of a suitable pivotal, category by its
+negligible morphisms is its _semisimplification_ (Barrett–Westbury; Etingof–Ostrik, §2).
 
 Each of the two notions is a two-sided ideal on its own, by the cyclicity of its trace
-(`TauCeti.leftNegligibleIdeal` and `TauCeti.rightNegligibleIdeal`). Each is also closed under
-whiskering on one side: the left trace of an endomorphism of `W ⊗ X` is the left trace on `X` of its
-partial trace over `W` (`TauCeti.leftTrace_tensorObj`), so tracing out `W` turns
-`(W ◁ f) ≫ g` into `f ≫ g'` for a morphism `g'` built from `g` alone
-(`TauCeti.leftTrace_whiskerLeft_comp`), and left negligibility passes to `W ◁ f`
-(`TauCeti.IsLeftNegligible.whiskerLeft`). Symmetrically the right trace traces out the right
-factor, and right negligibility passes to `f ▷ W` (`TauCeti.IsRightNegligible.whiskerRight`).
+({forward}`TauCeti.leftNegligibleIdeal` and {forward}`TauCeti.rightNegligibleIdeal`). Each is also
+closed under whiskering on one side: the left trace of an endomorphism of $`W \otimes X` is the left
+trace on $`X` of its partial trace over $`W` ({name}`TauCeti.leftTrace_tensorObj`), so tracing out
+$`W` turns $`(W \triangleleft f) \gg g` into $`f \gg g'` for a morphism $`g'` built from $`g` alone
+({name}`TauCeti.leftTrace_whiskerLeft_comp`), and left negligibility passes to $`W \triangleleft f`
+({forward}`TauCeti.IsLeftNegligible.whiskerLeft`). Symmetrically the right trace traces out the
+right factor, and right negligibility passes to $`f \triangleright W`
+({forward}`TauCeti.IsRightNegligible.whiskerRight`).
 
-Closure on the other side is not available in a merely pivotal category. This is why the
-negligible morphisms form a tensor ideal (`TauCeti.negligibleIdeal`) as soon as left and right
+Closure on the other side is not available in a merely pivotal category. This is why the negligible
+morphisms form a tensor ideal ({forward}`TauCeti.negligibleIdeal`) as soon as left and right
 negligibility agree: the left whiskering of the common ideal is handled by the left trace and its
 right whiskering by the right trace. The right adjoint mate exchanges the two notions
-(`TauCeti.isRightNegligible_iff_isLeftNegligible_rightAdjointMate`).
+({forward}`TauCeti.isRightNegligible_iff_isLeftNegligible_rightAdjointMate`).
 
 The two notions agree in every spherical category
-(`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`), since there the two traces coincide; this
-is the classical theorem that the negligible morphisms of a spherical category form a tensor
-ideal. Following Etingof and Ostrik they also agree in a Krull–Schmidt pivotal category over a
-division ring `k` in which every endomorphism of an indecomposable object is a scalar plus a
+({forward}`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`), since there the two traces
+coincide; this is the classical theorem that the negligible morphisms of a spherical category form a
+tensor ideal. Following Etingof and Ostrik they also agree in a Krull–Schmidt pivotal category over
+a division ring $`k` in which every endomorphism of an indecomposable object is a scalar plus a
 nilpotent endomorphism, the left trace vanishes on nilpotent endomorphisms, and an indecomposable
 object has left dimension zero exactly when it has right dimension zero
-(`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal_of_isKrullSchmidt`). The proof has three
-steps.
+({forward}`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal_of_isKrullSchmidt`). The proof has
+three steps.
 
 * The vanishing of left traces of nilpotent endomorphisms implies that of right traces
-  (`TauCeti.rightTrace_eq_zero_of_isNilpotent`), because the right adjoint mate exchanges the two
-  traces and preserves nilpotence (`IsNilpotent.rightAdjointMate`).
-* If every endomorphism of `X` is a scalar plus a nilpotent, then the traces of a loop `f ≫ g` at
-  `X` are its scalar `c` times the dimensions of `X`. Since `End (𝟙_ C)` is a module over the
-  division ring `k`, `c • leftDim X = 0` exactly when `c = 0` or `leftDim X = 0`, and likewise on
-  the right. So when the two dimensions of `X` vanish together, left and right negligibility agree
-  on morphisms out of `X`
-  (`TauCeti.isLeftNegligible_iff_isRightNegligible_of_forall_isNilpotent_sub_smul`).
+  ({forward}`TauCeti.rightTrace_eq_zero_of_isNilpotent`), because the right adjoint mate exchanges
+  the two traces and preserves nilpotence ({name}`IsNilpotent.rightAdjointMate`).
+* If every endomorphism of $`X` is a scalar plus a nilpotent, then the traces of a loop $`f \gg g`
+  at $`X` are its scalar $`c` times the dimensions of $`X`. Since $`\operatorname{End} (𝟙_C)` is a
+  module over the division ring $`k`, $`c \cdot \operatorname{leftDim}(X) = 0` exactly when $`c = 0`
+  or $`\operatorname{leftDim}(X) = 0`, and likewise on the right. So when the two dimensions of $`X`
+  vanish together, left and right negligibility agree on morphisms out of $`X`
+  ({forward}`TauCeti.isLeftNegligible_iff_isRightNegligible_of_forall_isNilpotent_sub_smul`).
 * An ideal of a Krull–Schmidt category is determined by its morphisms out of objects with local
-  endomorphism rings (`TauCeti.MorphismIdeal.ext_of_isKrullSchmidt`), and these objects are
+  endomorphism rings ({name}`TauCeti.MorphismIdeal.ext_of_isKrullSchmidt`), and these objects are
   indecomposable.
 
 The scalars of a pivotal category are its endomorphisms of the unit, so negligibility is defined
-with traces valued there. When an evaluation `End (𝟙_ C) → R` is injective, the left negligible
-ideal is the ideal of the scalar-valued cyclic trace `TauCeti.CyclicTrace.ofLeftTrace`
-(`TauCeti.CyclicTrace.ideal_ofLeftTrace_eq_leftNegligibleIdeal`).
+with traces valued there. When an evaluation $`\operatorname{End} (𝟙_C) \to R` is injective, the
+left negligible ideal is the ideal of the scalar-valued cyclic trace
+{name}`TauCeti.CyclicTrace.ofLeftTrace`
+({forward}`TauCeti.CyclicTrace.ideal_ofLeftTrace_eq_leftNegligibleIdeal`).
 
 ## Main declarations
 
-* `TauCeti.IsLeftNegligible` and `TauCeti.IsRightNegligible`: the two notions of negligibility;
-* `TauCeti.leftNegligibleIdeal` and `TauCeti.rightNegligibleIdeal`: the ideals they form;
-* `TauCeti.IsLeftNegligible.whiskerLeft` and `TauCeti.IsRightNegligible.whiskerRight`: one-sided
-  closure under whiskering, through the partial-trace identities
-  `TauCeti.leftTrace_whiskerLeft_comp` and `TauCeti.rightTrace_whiskerRight_comp` of
-  `TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor`;
-* `TauCeti.negligibleIdeal`: when left and right negligibility agree, the negligible morphisms
-  form a tensor ideal;
-* `TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`: they agree in a spherical category;
-* `TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal_of_isKrullSchmidt`: they agree in a
+* {forward}`TauCeti.IsLeftNegligible` and {forward}`TauCeti.IsRightNegligible`: the two notions of
+  negligibility;
+* {forward}`TauCeti.leftNegligibleIdeal` and {forward}`TauCeti.rightNegligibleIdeal`: the ideals
+  they form;
+* {forward}`TauCeti.IsLeftNegligible.whiskerLeft` and
+  {forward}`TauCeti.IsRightNegligible.whiskerRight`: one-sided closure under whiskering, through the
+  partial-trace identities {name}`TauCeti.leftTrace_whiskerLeft_comp` and
+  {name}`TauCeti.rightTrace_whiskerRight_comp` of
+  {module}`TauCeti.CategoryTheory.Monoidal.Pivotal.Tensor`;
+* {forward}`TauCeti.negligibleIdeal`: when left and right negligibility agree, the negligible
+  morphisms form a tensor ideal;
+* {forward}`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`: they agree in a spherical
+  category;
+* {forward}`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal_of_isKrullSchmidt`: they agree in a
   Krull–Schmidt pivotal category satisfying the hypotheses of Etingof–Ostrik.
 
 ## References
 
-* J. W. Barrett and B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375,
+* J. W. Barrett and B. W. Westbury, _Spherical categories_, Adv. Math. 143 (1999), 357–375,
   [arXiv:hep-th/9310164](https://arxiv.org/abs/hep-th/9310164), §2.
-* P. Etingof and V. Ostrik, *On semisimplification of tensor categories*,
+* P. Etingof and V. Ostrik, _On semisimplification of tensor categories_,
   [arXiv:1801.04409](https://arxiv.org/abs/1801.04409), §§2.2–2.3.
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7.
 -/
 
 public section
@@ -102,13 +111,13 @@ section ZeroMorphisms
 
 variable [Limits.HasZeroMorphisms C]
 
-/-- A morphism `f : X ⟶ Y` of a pivotal category is **left negligible** when
-`leftTrace (f ≫ g) = 0` for every morphism `g : Y ⟶ X`. -/
+/-- A morphism $`f : X \longrightarrow Y` of a pivotal category is *left negligible* when
+$`\operatorname{leftTrace}(f \gg g) = 0` for every morphism $`g : Y \longrightarrow X`. -/
 def IsLeftNegligible {X Y : C} (f : X ⟶ Y) : Prop :=
   ∀ g : Y ⟶ X, leftTrace (f ≫ g) = 0
 
-/-- A morphism `f : X ⟶ Y` of a pivotal category is **right negligible** when
-`rightTrace (f ≫ g) = 0` for every morphism `g : Y ⟶ X`. -/
+/-- A morphism $`f : X \longrightarrow Y` of a pivotal category is *right negligible* when
+$`\operatorname{rightTrace}(f \gg g) = 0` for every morphism $`g : Y \longrightarrow X`. -/
 def IsRightNegligible {X Y : C} (f : X ⟶ Y) : Prop :=
   ∀ g : Y ⟶ X, rightTrace (f ≫ g) = 0
 
@@ -137,8 +146,8 @@ trace. -/
 theorem comp_left (g : W ⟶ X) (hf : IsLeftNegligible f) : IsLeftNegligible (g ≫ f) :=
   fun h ↦ by rw [Category.assoc, leftTrace_comm, Category.assoc]; exact hf (h ≫ g)
 
-/-- **Left negligibility is stable under left whiskering**: the left trace traces out the
-whiskering factor (`TauCeti.leftTrace_whiskerLeft_comp`). -/
+/-- *Left negligibility is stable under left whiskering*: the left trace traces out the
+whiskering factor ({name}`TauCeti.leftTrace_whiskerLeft_comp`). -/
 theorem whiskerLeft (hf : IsLeftNegligible f) (W : C) : IsLeftNegligible (W ◁ f) :=
   fun g ↦ by rw [leftTrace_whiskerLeft_comp]; exact hf _
 
@@ -161,14 +170,14 @@ trace. -/
 theorem comp_left (g : W ⟶ X) (hf : IsRightNegligible f) : IsRightNegligible (g ≫ f) :=
   fun h ↦ by rw [Category.assoc, rightTrace_comm, Category.assoc]; exact hf (h ≫ g)
 
-/-- **Right negligibility is stable under right whiskering**: the right trace traces out the
-whiskering factor (`TauCeti.rightTrace_whiskerRight_comp`). -/
+/-- *Right negligibility is stable under right whiskering*: the right trace traces out the
+whiskering factor ({name}`TauCeti.rightTrace_whiskerRight_comp`). -/
 theorem whiskerRight (hf : IsRightNegligible f) (W : C) : IsRightNegligible (f ▷ W) :=
   fun g ↦ by rw [rightTrace_whiskerRight_comp]; exact hf _
 
 end IsRightNegligible
 
-/-- **Duality.** A morphism is right negligible exactly when its right adjoint mate is left
+/-- *Duality.* A morphism is right negligible exactly when its right adjoint mate is left
 negligible: the mate exchanges the two traces and reverses composition. -/
 theorem isRightNegligible_iff_isLeftNegligible_rightAdjointMate {X Y : C} {f : X ⟶ Y} :
     IsRightNegligible f ↔ IsLeftNegligible (rightAdjointMate f) := by
@@ -201,7 +210,7 @@ section Preadditive
 variable [Preadditive C] [MonoidalPreadditive C]
 
 variable (C) in
-/-- The **left negligible ideal** of a preadditive pivotal category: the left negligible
+/-- The *left negligible ideal* of a preadditive pivotal category: the left negligible
 morphisms, a two-sided ideal by cyclicity of the left trace. -/
 def leftNegligibleIdeal : MorphismIdeal C where
   hom X Y :=
@@ -220,7 +229,7 @@ theorem mem_leftNegligibleIdeal_hom {X Y : C} {f : X ⟶ Y} :
   Iff.rfl
 
 variable (C) in
-/-- The **right negligible ideal** of a preadditive pivotal category: the right negligible
+/-- The *right negligible ideal* of a preadditive pivotal category: the right negligible
 morphisms, a two-sided ideal by cyclicity of the right trace. -/
 def rightNegligibleIdeal : MorphismIdeal C where
   hom X Y :=
@@ -244,10 +253,10 @@ theorem leftNegligibleIdeal_eq_rightNegligibleIdeal [SphericalCategory C] :
     leftNegligibleIdeal C = rightNegligibleIdeal C :=
   MorphismIdeal.ext fun _ _ _ ↦ isLeftNegligible_iff_isRightNegligible
 
-/-- **The negligible tensor ideal.** When the left and right negligible ideals coincide, the
+/-- *The negligible tensor ideal.* When the left and right negligible ideals coincide, the
 negligible morphisms form a tensor ideal: left whiskering preserves left negligibility and right
 whiskering preserves right negligibility. In particular this applies to every spherical category
-(`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`). -/
+({name}`TauCeti.leftNegligibleIdeal_eq_rightNegligibleIdeal`). -/
 def negligibleIdeal (h : leftNegligibleIdeal C = rightNegligibleIdeal C) : MonoidalIdeal C where
   toMorphismIdeal := leftNegligibleIdeal C
   whiskerLeft_mem W _ _ _ hf := IsLeftNegligible.whiskerLeft hf W
@@ -264,9 +273,10 @@ theorem mem_negligibleIdeal_hom (h : leftNegligibleIdeal C = rightNegligibleIdea
     {f : X ⟶ Y} : f ∈ (negligibleIdeal h).hom X Y ↔ IsLeftNegligible f :=
   Iff.rfl
 
-/-- Over a commutative ring `R`, the ideal of the scalar-valued cyclic trace
-`TauCeti.CyclicTrace.ofLeftTrace ev` is the left negligible ideal whenever the evaluation
-`ev : End (𝟙_ C) → R` is injective, for instance when it identifies `End (𝟙_ C)` with `R`. -/
+/-- Over a commutative ring {lean}`R`, the ideal of the scalar-valued cyclic trace
+{lean}`TauCeti.CyclicTrace.ofLeftTrace ev` is the left negligible ideal whenever the evaluation
+{lean}`ev : End (𝟙_ C) → R` is injective, for instance when it identifies {lean}`End (𝟙_ C)` with
+{lean}`R`. -/
 theorem CyclicTrace.ideal_ofLeftTrace_eq_leftNegligibleIdeal {R : Type*} [CommRing R]
     [Linear R C] [MonoidalLinear R C] {ev : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R}
     (hev : Function.Injective ev) : (CyclicTrace.ofLeftTrace ev).ideal = leftNegligibleIdeal C :=
@@ -282,8 +292,8 @@ section Nilpotent
 
 variable [Preadditive C]
 
-/-- If the left trace vanishes on nilpotent endomorphisms, so does the right trace: the right
-trace of `f` is the left trace of its right adjoint mate, which is nilpotent with `f`. -/
+/-- If the left trace vanishes on nilpotent endomorphisms, so does the right trace: the right trace
+of {lean}`f` is the left trace of its right adjoint mate, which is nilpotent with {lean}`f`. -/
 theorem rightTrace_eq_zero_of_isNilpotent
     (hnil : ∀ (X : C) (f : X ⟶ X), IsNilpotent (End.of f) → leftTrace f = 0) {X : C}
     {f : X ⟶ X} (hf : IsNilpotent (End.of f)) : rightTrace f = 0 := by
@@ -302,9 +312,9 @@ section Semiring
 
 variable [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- If an endomorphism `f` of `X` is a scalar `c` plus a nilpotent endomorphism and the left trace
-vanishes on nilpotent endomorphisms, then the left trace of `f` is `c` times the left dimension of
-`X`. -/
+/-- If an endomorphism {lean}`f` of {lean}`X` is a scalar {lean}`c` plus a nilpotent endomorphism
+and the left trace vanishes on nilpotent endomorphisms, then the left trace of {lean}`f` is
+{lean}`c` times the left dimension of {lean}`X`. -/
 theorem leftTrace_eq_smul_leftDim_of_isNilpotent_sub_smul
     (hnil : ∀ (Z : C) (f : Z ⟶ Z), IsNilpotent (End.of f) → leftTrace f = 0) {X : C}
     {f : X ⟶ X} {c : k} (hf : IsNilpotent (End.of (f - c • 𝟙 X))) :
@@ -312,9 +322,9 @@ theorem leftTrace_eq_smul_leftDim_of_isNilpotent_sub_smul
   have h := hnil _ _ hf
   rwa [leftTrace_sub, leftTrace_smul, leftTrace_id, sub_eq_zero] at h
 
-/-- If an endomorphism `f` of `X` is a scalar `c` plus a nilpotent endomorphism and the left trace
-vanishes on nilpotent endomorphisms, then the right trace of `f` is `c` times the right dimension
-of `X`. -/
+/-- If an endomorphism {lean}`f` of {lean}`X` is a scalar {lean}`c` plus a nilpotent endomorphism
+and the left trace vanishes on nilpotent endomorphisms, then the right trace of {lean}`f` is
+{lean}`c` times the right dimension of {lean}`X`. -/
 theorem rightTrace_eq_smul_rightDim_of_isNilpotent_sub_smul
     (hnil : ∀ (Z : C) (f : Z ⟶ Z), IsNilpotent (End.of f) → leftTrace f = 0) {X : C}
     {f : X ⟶ X} {c : k} (hf : IsNilpotent (End.of (f - c • 𝟙 X))) :
@@ -326,8 +336,8 @@ end Semiring
 
 variable [DivisionRing k] [Linear k C] [MonoidalLinear k C]
 
-/-- **Left and right negligibility agree on morphisms out of an object whose endomorphisms are
-scalars plus nilpotents**, provided the left trace vanishes on nilpotent endomorphisms and the
+/-- *Left and right negligibility agree on morphisms out of an object whose endomorphisms are
+scalars plus nilpotents*, provided the left trace vanishes on nilpotent endomorphisms and the
 left and right dimensions of the object vanish together (Etingof–Ostrik, §2.2). -/
 theorem isLeftNegligible_iff_isRightNegligible_of_forall_isNilpotent_sub_smul
     (hnil : ∀ (Z : C) (f : Z ⟶ Z), IsNilpotent (End.of f) → leftTrace f = 0) {X Y : C}
@@ -343,11 +353,12 @@ variable [Limits.HasFiniteBiproducts C] [IsKrullSchmidt C]
 
 attribute [local instance] Limits.hasBinaryBiproducts_of_finite_biproducts
 
-/-- **Left and right negligibility agree in a Krull-Schmidt pivotal category** in which every
+/-- *Left and right negligibility agree in a Krull-Schmidt pivotal category* in which every
 endomorphism of an indecomposable object is a scalar plus a nilpotent endomorphism, the left trace
 vanishes on nilpotent endomorphisms, and an indecomposable object has left dimension zero exactly
 when it has right dimension zero (Etingof–Ostrik, §2.2). Together with
-`TauCeti.negligibleIdeal` this makes the negligible morphisms of such a category a tensor ideal. -/
+{name}`TauCeti.negligibleIdeal` this makes the negligible morphisms of such a category a tensor
+ideal. -/
 theorem leftNegligibleIdeal_eq_rightNegligibleIdeal_of_isKrullSchmidt
     (hres : ∀ X : C, Indecomposable X → ∀ e : X ⟶ X, ∃ c : k, IsNilpotent (End.of (e - c • 𝟙 X)))
     (hnil : ∀ (X : C) (f : X ⟶ X), IsNilpotent (End.of f) → leftTrace f = 0)

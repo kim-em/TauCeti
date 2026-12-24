@@ -7,21 +7,24 @@ module
 
 public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.ObjectProperty.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifts of objects and functors that commute with shifts
 
 The essential image of a functor commuting with shifts is stable under shifts
-(`CategoryTheory.Functor.essImage_isStableUnderShift`). No fullness is needed, unlike for the
-triangulated subcategory structure on the essential image of a full triangle functor. The image of
-the shift closure of a property of objects is the shift closure of the image
-(`CategoryTheory.ObjectProperty.map_shiftClosure`).
+({forward}`CategoryTheory.Functor.essImage_isStableUnderShift`). No fullness is needed, unlike for
+the triangulated subcategory structure on the essential image of a full triangle functor. The image
+of the shift closure of a property of objects is the shift closure of the image
+({forward}`CategoryTheory.ObjectProperty.map_shiftClosure`).
 
 ## Main results
 
-* `CategoryTheory.Functor.essImage_isStableUnderShift`: the essential image of a functor
+* {forward}`CategoryTheory.Functor.essImage_isStableUnderShift`: the essential image of a functor
   commuting with shifts is stable under shifts.
-* `CategoryTheory.ObjectProperty.map_shiftClosure`: images commute with shift closures.
+* {forward}`CategoryTheory.ObjectProperty.map_shiftClosure`: images commute with shift closures.
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {C D : Type*} [Category* C] [Category* D] {A : Type*} [AddMonoid A] [Ha
   [HasShift D A]
 
 /-- The essential image of a functor commuting with shifts is stable under shifts: if
-`F.obj X ≅ Y`, then `F.obj (X⟦a⟧) ≅ (F.obj X)⟦a⟧ ≅ Y⟦a⟧`. -/
+$`F(X) \cong Y`, then $`F(X[a]) \cong F(X)[a] \cong Y[a]`. -/
 instance essImage_isStableUnderShift (F : C ⥤ D) [F.CommShift A] :
     F.essImage.IsStableUnderShift A where
   isStableUnderShiftBy a := ⟨by

@@ -14,6 +14,8 @@ public import TauCeti.CategoryTheory.Preadditive.Telescope
 import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits
 import TauCeti.CategoryTheory.Adjunction.Additive
 
+set_option doc.verso true
+
 /-!
 # Objects compact for coproducts
 
@@ -27,19 +29,20 @@ objects. It is closed under finite coproducts, retracts and additive shifts.
 A small coproduct with infinitely many nonzero summands cannot be compact, since its identity
 has infinitely many nonzero projections.
 
-In an `R`-linear category, power torsion of maps from a compact object passes to coproducts:
-if every map from `G` to each summand is killed by a power of `f`, so is every map from `G` into
-the coproduct. Moreover, let `N` be an object and `s` the shift of the countable coproduct
-`∐ N` of copies of `N`, which sends the copy indexed by `i` to the copy indexed by `i + 1`.
-If `𝟙 - f • s` is an isomorphism, then every map from a compact object to `N` is killed by a power
-of `f`: the inverse sends the copy of a map `φ` in the first summand to the family of the
-`f ^ n • φ`, which has finite support.
+In an $`R`-linear category, power torsion of maps from a compact object passes to coproducts: if
+every map from $`G` to each summand is killed by a power of $`f`, so is every map from $`G` into the
+coproduct. Moreover, let $`N` be an object and $`s` the shift of the countable coproduct
+$`\coprod N` of copies of $`N`, which sends the copy indexed by $`i` to the copy indexed by
+$`i + 1`. If $`𝟙 - f \cdot s` is an isomorphism, then every map from a compact object to $`N` is
+killed by a power of $`f`: the inverse sends the copy of a map $`\varphi` in the first summand to
+the family of the $`f^n \cdot \varphi`, which has finite support.
 
 The index type of a coproduct can also be in another universe if it is equivalent to a type in the
-morphism universe. An example is `ℕ`. A morphism from a compact object to such a coproduct is a
-finite sum of morphisms through the summands, and it is zero if its components are zero. For a
-sequential diagram `D` and a morphism `p : ∐ D.obj ⟶ H` that is zero after the telescope map, a
-finite sum of morphisms through the stages has the same image in `H` as one morphism to a stage.
+morphism universe. An example is $`\mathbb{N}`. A morphism from a compact object to such a coproduct
+is a finite sum of morphisms through the summands, and it is zero if its components are zero. For a
+sequential diagram $`D` and a morphism $`p` from the coproduct of the objects of $`D` to $`H` that
+is zero after the telescope map, a finite sum of morphisms through the stages has the same image in
+$`H` as one morphism to a stage.
 
 ## References
 
@@ -218,7 +221,7 @@ theorem IsCompactForCoproducts.of_retract {G G' : C} (h : Retract G G')
 
 /-- A morphism from a compact object to a coproduct is a finite sum of morphisms through the
 summands. The index type can be in any universe if it is equivalent to a type in the universe of the
-morphisms. An example is `ℕ`. -/
+morphisms. An example is $`\mathbb{N}`. -/
 theorem IsCompactForCoproducts.sigmaComparisonAddHom_surjective {G : C}
     (hG : IsCompactForCoproducts G) {J : Type w} [Small.{v} J] (X : J → C) [HasCoproduct X] :
     Function.Surjective (sigmaComparisonAddHom G X) := by
@@ -252,9 +255,9 @@ theorem IsCompactForCoproducts.eq_zero_of_comp_π {G : C} (hG : IsCompactForCopr
   have ha : a = 0 := DFinsupp.ext fun j ↦ (sigmaComparisonAddHom_comp_π G X a j).symm.trans (h j)
   rw [ha, _root_.map_zero]
 
-/-- Let `p` be a morphism from the coproduct of the stages of a sequential diagram `D` that is zero
-after the telescope map. Then a finite sum of morphisms through the stages has the same image under
-`p` as one morphism to a stage. -/
+/-- Let {lean}`p` be a morphism from the coproduct of the stages of a sequential diagram {lean}`D`
+that is zero after the telescope map. Then a finite sum of morphisms through the stages has the same
+image under {lean}`p` as one morphism to a stage. -/
 theorem exists_sigmaComparisonAddHom_comp_eq_comp_ι_comp {G : C} {D : ℕ ⥤ C} [HasCoproduct D.obj]
     {H : C} {p : ∐ D.obj ⟶ H} (hp : D.telescopeMap ≫ p = 0) (a : ⨁ n, (G ⟶ D.obj n)) :
     ∃ (n : ℕ) (h : G ⟶ D.obj n),
@@ -319,8 +322,8 @@ section Torsion
 
 variable {R : Type*} [Semiring R] [Linear R C] {G : C}
 
-/-- If every map from a compact object `G` to each summand of a coproduct is killed by a power of
-`f`, then so is every map from `G` into the coproduct. -/
+/-- If every map from a compact object {lean}`G` to each summand of a coproduct is killed by a power
+of {lean}`f`, then so is every map from {lean}`G` into the coproduct. -/
 theorem IsCompactForCoproducts.exists_pow_smul_eq_zero_sigma (hG : IsCompactForCoproducts G)
     {J : Type v} {X : J → C} [HasCoproduct X] (f : R)
     (hX : ∀ j (a : G ⟶ X j), ∃ n : ℕ, f ^ n • a = 0) (a : G ⟶ ∐ X) :
@@ -339,9 +342,9 @@ theorem IsCompactForCoproducts.exists_pow_smul_eq_zero_sigma (hG : IsCompactForC
     rw [map_add, smul_add, pow_add, mul_smul (f ^ m) (f ^ n) (hG.sigmaComparisonAddEquiv X c), hn,
       smul_zero, add_zero, pow_mul_comm, mul_smul, hm, smul_zero]
 
-/-- Let `s` be the shift of the countable coproduct of copies of `N`, sending the copy indexed by
-`i` to the copy indexed by `i + 1`. If `𝟙 - f • s` is an isomorphism, then every map from a compact
-object to `N` is killed by a power of `f`. -/
+/-- Let $`s` be the shift of the countable coproduct of copies of {lean}`N`, sending the copy
+indexed by $`i` to the copy indexed by $`i + 1`. If $`𝟙 - f \cdot s` is an isomorphism, then every
+map from a compact object to {lean}`N` is killed by a power of {lean}`f`. -/
 theorem IsCompactForCoproducts.exists_pow_smul_eq_zero_of_isIso (hG : IsCompactForCoproducts G)
     {N : C} [HasCoproduct fun _ : ULift.{v} ℕ ↦ N] (f : R)
     [IsIso (𝟙 (∐ fun _ : ULift.{v} ℕ ↦ N) -

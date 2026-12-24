@@ -11,19 +11,21 @@ import TauCeti.Algebra.Category.Grp.FilteredColimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Functor.LocallySmall
 
+set_option doc.verso true
+
 /-!
 # The Lazard–Govorov presentation of flat modules
 
-For a module `F` over a preadditive category, the category of maps from finite sums
-of representables to `F` is filtered precisely when `F` is flat. If `F` is flat and
+For a module $`F` over a preadditive category, the category of maps from finite sums
+of representables to $`F` is filtered precisely when $`F` is flat. If $`F` is flat and
 the source category is essentially small in the morphism universe, this category
-admits a small model and its tautological diagram presents `F` as a filtered colimit.
+admits a small model and its tautological diagram presents $`F` as a filtered colimit.
 The empty sum provides an object of the diagram even if the source category is empty.
 Conversely, a small filtered colimit of finite free modules is flat, with no smallness
 hypothesis on the source category.
 
 The finite-free factorization argument is the categorical analogue of Lazard's
-*Autour de la platitude*, Chapter I, Theorem 1.2. The category of maps to a module is
+_Autour de la platitude_, Chapter I, Theorem 1.2. The category of maps to a module is
 the finite-sum version of Crawley-Boevey's category of elements in *Locally finitely
 presented additive categories*, §1.2, Lemma 1 and §1.3, Theorem. The colimit is checked
 pointwise, by the elementwise criterion for filtered colimits of abelian groups.
@@ -44,9 +46,9 @@ namespace TauCeti.ModCat
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 variable {F : ModCat.{v} C}
 
-/-- Maps from finite free modules to `F`, with morphisms the commuting triangles over `F`.
-Use `CostructuredArrow.mk` and `CostructuredArrow.homMk` with finite free modules bundled in
-`(isFiniteFree C).FullSubcategory`. -/
+/-- Maps from finite free modules to {lean}`F`, with morphisms the commuting triangles over
+{lean}`F`. Use {name}`CostructuredArrow.mk` and {name}`CostructuredArrow.homMk` with finite free
+modules bundled in {lean}`(isFiniteFree C).FullSubcategory`. -/
 abbrev FiniteFreeOver (F : ModCat.{v} C) :=
   CostructuredArrow (isFiniteFree C).ι F
 
@@ -54,7 +56,7 @@ abbrev FiniteFreeOver (F : ModCat.{v} C) :=
 instance (F : ModCat.{v} C) : Nonempty (FiniteFreeOver F) :=
   ⟨CostructuredArrow.mk (Y := ⟨_, isFiniteFree_biproduct_yoneda (Fin.elim0 : Fin 0 → C)⟩) 0⟩
 
-/-- For a flat module `F`, the category `FiniteFreeOver F` is filtered. -/
+/-- For a flat module {lean}`F`, the category {lean}`FiniteFreeOver F` is filtered. -/
 instance (F : ModCat.{v} C) [F.Flat] : IsFiltered (FiniteFreeOver F) where
   cocone_objs i j := by
     have hW := isFiniteFree_biprod i.left.property j.left.property
@@ -164,7 +166,8 @@ private def isColimit_eval_finiteFreeOver [F.Flat] (X : C) :
       evaluation_obj_map, yonedaHomEquiv_comp, p, q,
       AddEquiv.apply_symm_apply] using congrArg yonedaHomEquiv he
 
-/-- For a flat module `F`, the tautological cocone over `FiniteFreeOver F` is colimiting. -/
+/-- For a flat module {lean}`F`, the tautological cocone over {lean}`FiniteFreeOver F` is
+colimiting. -/
 def Flat.denseAtIsFiniteFreeι [F.Flat] :
     (isFiniteFree C).ι.DenseAt F := by
   refine (Functor.denseAtEquiv (isFiniteFree C).ι F).symm ?_

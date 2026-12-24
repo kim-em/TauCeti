@@ -6,47 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution of braided tensor expressions for coupons
 
-A `TensorSignature.BraidedSubstitution S T` replaces object generators of `S` by formal tensor
-words in `T.FreeBraided` and coupons of `S` by raw braided morphism expressions in `T` with the
-substituted source and target boundaries. Object generators may be sent to the unit or to composite
-tensor words, and nullary coupons retain their unit boundaries.
+A
+{forward_lean (ns := TauCeti.TensorSignature.FreeBraided.Hom)}`TensorSignature.BraidedSubstitution S T`
+replaces object generators of $`S` by formal tensor words in
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Basic")}`TauCeti.TensorSignature.FreeBraided`
+of $`T` and coupons of $`S` by raw braided morphism expressions in $`T` with the substituted source
+and target boundaries. Object generators may be sent to the unit or to composite tensor words, and
+nullary coupons retain their unit boundaries.
 
-`FreeBraided.Hom.subst` performs this replacement on raw expressions before quotienting by the
-braided monoidal axioms; `FreeBraided.HomEquiv.subst` shows that it preserves the braided
-congruence. On equivalence classes, `BraidedSubstitution.toFunctor` is the strong braided functor
-given by `FreeBraided.lift`, and `BraidedSubstitution.toFunctor_map_homMk` identifies its action on
-representatives with raw substitution.
+{forward (full := TauCeti.TensorSignature.FreeBraided.Hom.subst)}`FreeBraided.Hom.subst` performs
+this replacement on raw expressions before quotienting by the braided monoidal axioms;
+{forward (full := TauCeti.TensorSignature.FreeBraided.HomEquiv.subst)}`FreeBraided.HomEquiv.subst`
+shows that it preserves the braided congruence. On equivalence classes,
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.toFunctor)}`BraidedSubstitution.toFunctor`
+is the strong braided functor given by
+{name (full := TauCeti.TensorSignature.FreeBraided.lift)}`FreeBraided.lift`, and
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.toFunctor_map_homMk)}`BraidedSubstitution.toFunctor_map_homMk`
+identifies its action on representatives with raw substitution.
 
-Braided substitutions form a compositional calculus via `BraidedSubstitution.id` and
-`BraidedSubstitution.comp`, satisfying the two-sided unit laws (`id_comp`, `comp_id`),
-associativity (`comp_assoc`), raw substitution laws (`id_subst_heq`, `comp_subst_heq`), and
-functoriality of `toFunctor` (`id_toFunctor`, `comp_toFunctor`).
+Braided substitutions form a compositional calculus via
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.id)}`BraidedSubstitution.id` and
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp)}`BraidedSubstitution.comp`,
+satisfying the two-sided unit laws
+({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_comp)}`id_comp`,
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_id)}`comp_id`), associativity
+({forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_assoc)}`comp_assoc`), raw
+substitution laws
+({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_subst_heq)}`id_subst_heq`,
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_subst_heq)}`comp_subst_heq`), and
+functoriality of
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.toFunctor)}`toFunctor`
+({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_toFunctor)}`id_toFunctor`,
+{forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_toFunctor)}`comp_toFunctor`).
 
 ## Main definitions and results
 
-* `TauCeti.TensorSignature.BraidedSubstitution S T`: typed raw braided substitutions between tensor
-  signatures across independent universes.
-* `FreeBraided.Hom.subst` and `FreeBraided.HomEquiv.subst`: raw braided substitution and its
-  soundness with respect to the braided monoidal axioms.
-* `BraidedSubstitution.toFunctor` and `BraidedSubstitution.toFunctor_map_homMk`: the induced strong
-  braided functor `S.FreeBraided ⥤ T.FreeBraided` and its agreement with `FreeBraided.Hom.subst` on
+* {forward_lean}`TauCeti.TensorSignature.BraidedSubstitution S T`: typed raw braided substitutions
+  between tensor signatures across independent universes.
+* {forward (full := TauCeti.TensorSignature.FreeBraided.Hom.subst)}`FreeBraided.Hom.subst` and
+  {forward (full := TauCeti.TensorSignature.FreeBraided.HomEquiv.subst)}`FreeBraided.HomEquiv.subst`:
+  raw braided substitution and its soundness with respect to the braided monoidal axioms.
+* {forward (full := TauCeti.TensorSignature.BraidedSubstitution.toFunctor)}`BraidedSubstitution.toFunctor`
+  and
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.toFunctor_map_homMk)}`BraidedSubstitution.toFunctor_map_homMk`:
+  the induced strong braided functor from
+  {name (scope := "TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Basic")}`TauCeti.TensorSignature.FreeBraided`
+  of $`S` to that of $`T` and its agreement with
+  {forward (full := TauCeti.TensorSignature.FreeBraided.Hom.subst)}`FreeBraided.Hom.subst` on
   representatives.
-* `BraidedSubstitution.id` and `BraidedSubstitution.comp`: identity and diagrammatic composition of
-  braided substitutions, with unit and associativity laws (`id_comp`, `comp_id`, `comp_assoc`), raw
-  substitution laws (`id_subst_heq`, `comp_subst_heq`), and functoriality (`id_toFunctor`,
-  `comp_toFunctor`).
+* {forward (full := TauCeti.TensorSignature.BraidedSubstitution.id)}`BraidedSubstitution.id` and
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp)}`BraidedSubstitution.comp`:
+  identity and diagrammatic composition of braided substitutions, with unit and associativity laws
+  ({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_comp)}`id_comp`,
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_id)}`comp_id`,
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_assoc)}`comp_assoc`), raw
+  substitution laws
+  ({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_subst_heq)}`id_subst_heq`,
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_subst_heq)}`comp_subst_heq`),
+  and functoriality
+  ({forward (full := TauCeti.TensorSignature.BraidedSubstitution.id_toFunctor)}`id_toFunctor`,
+  {forward (full := TauCeti.TensorSignature.BraidedSubstitution.comp_toFunctor)}`comp_toFunctor`).
 
-The design parallels the unbraided `TauCeti.TensorSignature.Substitution` in
-`TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Substitution`.
+The design parallels the unbraided
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Substitution")}`TauCeti.TensorSignature.Substitution`
+in {module -checked}`TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Substitution`.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §§1, 3.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §§1, 3.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §3.3.
 -/
 
@@ -59,13 +94,14 @@ open CategoryTheory MonoidalCategory BraidedCategory FreeMonoidalCategory
 namespace TauCeti.TensorSignature
 
 /-- A typed braided substitution between tensor signatures. Generating objects are replaced by
-objects of `T.FreeBraided`, and coupons by raw braided morphism expressions with the substituted
-source and target words. The object and coupon universes of `S` and `T` are independent. -/
+objects of {lean}`T.FreeBraided`, and coupons by raw braided morphism expressions with the
+substituted source and target words. The object and coupon universes of {lean}`S` and {lean}`T` are
+independent. -/
 @[ext]
 structure BraidedSubstitution (S : TensorSignature.{u, v}) (T : TensorSignature.{u', v'}) where
-  /-- The tensor word in `T.FreeBraided` replacing each generating object of `S`. -/
+  /-- The tensor word in {lean}`T.FreeBraided` replacing each generating object of {lean}`S`. -/
   obj : S.Obj → T.FreeBraided
-  /-- The raw braided morphism expression replacing each coupon of `S`. -/
+  /-- The raw braided morphism expression replacing each coupon of {lean}`S`. -/
   coupon : ∀ g : S.Coupon,
     FreeBraided.Hom (projectObj obj (S.src g)).as (projectObj obj (S.tgt g)).as
 
@@ -75,7 +111,7 @@ variable {S : TensorSignature.{u, v}} {T : TensorSignature.{u', v'}}
 namespace FreeBraided
 
 /-- Substitute formal tensor words for generating objects and raw braided expressions for coupons.
-Endpoints are interpreted by `FreeMonoidalCategory.projectObj`. -/
+Endpoints are interpreted by {name}`FreeMonoidalCategory.projectObj`. -/
 def Hom.subst (σ : BraidedSubstitution S T) :
     ∀ {X Y : FreeMonoidalCategory S.Obj},
       Hom X Y → Hom (projectObj σ.obj X).as (projectObj σ.obj Y).as
@@ -102,7 +138,7 @@ word. -/
 theorem Hom.subst_id (σ : BraidedSubstitution S T) (X) :
     (Hom.id X).subst σ = .id (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution replaces a coupon `g` by `σ.coupon g`. -/
+/-- Raw braided substitution replaces a coupon {lean}`g` by {lean}`σ.coupon g`. -/
 @[simp]
 theorem Hom.subst_coupon (σ : BraidedSubstitution S T) (g : S.Coupon) :
     (Hom.coupon g).subst σ = σ.coupon g := (rfl)
@@ -127,44 +163,52 @@ theorem Hom.subst_whiskerLeft (σ : BraidedSubstitution S T) (X) {Y Z} (f : Hom 
 theorem Hom.subst_whiskerRight (σ : BraidedSubstitution S T) {Y Z} (f : Hom Y Z) (X) :
     (f.whiskerRight X).subst σ = (f.subst σ).whiskerRight (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.α_hom` to `Hom.α_hom` at the substituted words. -/
+/-- Raw braided substitution sends {name}`Hom.α_hom` to {name}`Hom.α_hom` at the substituted words.
+-/
 @[simp]
 theorem Hom.subst_α_hom (σ : BraidedSubstitution S T) (X Y Z) :
     (Hom.α_hom X Y Z).subst σ =
       .α_hom (projectObj σ.obj X).as (projectObj σ.obj Y).as (projectObj σ.obj Z).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.α_inv` to `Hom.α_inv` at the substituted words. -/
+/-- Raw braided substitution sends {name}`Hom.α_inv` to {name}`Hom.α_inv` at the substituted words.
+-/
 @[simp]
 theorem Hom.subst_α_inv (σ : BraidedSubstitution S T) (X Y Z) :
     (Hom.α_inv X Y Z).subst σ =
       .α_inv (projectObj σ.obj X).as (projectObj σ.obj Y).as (projectObj σ.obj Z).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.l_hom` to `Hom.l_hom` at the substituted word. -/
+/-- Raw braided substitution sends {name}`Hom.l_hom` to {name}`Hom.l_hom` at the substituted word.
+-/
 @[simp]
 theorem Hom.subst_l_hom (σ : BraidedSubstitution S T) (X) :
     (Hom.l_hom X).subst σ = .l_hom (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.l_inv` to `Hom.l_inv` at the substituted word. -/
+/-- Raw braided substitution sends {name}`Hom.l_inv` to {name}`Hom.l_inv` at the substituted word.
+-/
 @[simp]
 theorem Hom.subst_l_inv (σ : BraidedSubstitution S T) (X) :
     (Hom.l_inv X).subst σ = .l_inv (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.ρ_hom` to `Hom.ρ_hom` at the substituted word. -/
+/-- Raw braided substitution sends {name}`Hom.ρ_hom` to {name}`Hom.ρ_hom` at the substituted word.
+-/
 @[simp]
 theorem Hom.subst_ρ_hom (σ : BraidedSubstitution S T) (X) :
     (Hom.ρ_hom X).subst σ = .ρ_hom (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.ρ_inv` to `Hom.ρ_inv` at the substituted word. -/
+/-- Raw braided substitution sends {name}`Hom.ρ_inv` to {name}`Hom.ρ_inv` at the substituted word.
+-/
 @[simp]
 theorem Hom.subst_ρ_inv (σ : BraidedSubstitution S T) (X) :
     (Hom.ρ_inv X).subst σ = .ρ_inv (projectObj σ.obj X).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.β_hom` to `Hom.β_hom` at the substituted words. -/
+/-- Raw braided substitution sends {name}`Hom.β_hom` to {name}`Hom.β_hom` at the substituted words.
+-/
 @[simp]
 theorem Hom.subst_β_hom (σ : BraidedSubstitution S T) (X Y) :
     (Hom.β_hom X Y).subst σ = .β_hom (projectObj σ.obj X).as (projectObj σ.obj Y).as := (rfl)
 
-/-- Raw braided substitution sends `Hom.β_inv` to `Hom.β_inv` at the substituted words. -/
+/-- Raw braided substitution sends {name}`Hom.β_inv` to {name}`Hom.β_inv` at the substituted words.
+-/
 @[simp]
 theorem Hom.subst_β_inv (σ : BraidedSubstitution S T) (X Y) :
     (Hom.β_inv X Y).subst σ = .β_inv (projectObj σ.obj X).as (projectObj σ.obj Y).as := (rfl)
@@ -190,131 +234,142 @@ variable (σ : BraidedSubstitution S T)
 
 -- Exposed so that `σ.toFunctor.obj ⟨X⟩` reduces to `projectObj σ.obj X`, matching the dependent
 -- endpoint types of `FreeBraided.homMk (f.subst σ)` in `toFunctor_map_homMk`.
-/-- The strong braided functor induced by a raw braided substitution: the universal lift of `σ.obj`
-and the equivalence classes of `σ.coupon`. -/
+/-- The strong braided functor induced by a raw braided substitution: the universal lift of
+{lean}`σ.obj` and the equivalence classes of {lean}`σ.coupon`. -/
 @[expose] def toFunctor : S.FreeBraided ⥤ T.FreeBraided :=
   FreeBraided.lift σ.obj (fun g ↦ FreeBraided.homMk (σ.coupon g))
 
-/-- `σ.toFunctor` is strong monoidal, with identity unit comparison and tensorator. -/
+/-- {lean}`σ.toFunctor` is strong monoidal, with identity unit comparison and tensorator. -/
 instance : σ.toFunctor.Monoidal :=
   inferInstanceAs (FreeBraided.lift σ.obj (fun g ↦ FreeBraided.homMk (σ.coupon g))).Monoidal
 
-/-- `σ.toFunctor` is a strong braided functor. -/
+/-- {lean}`σ.toFunctor` is a strong braided functor. -/
 instance : σ.toFunctor.Braided :=
   inferInstanceAs (FreeBraided.lift σ.obj (fun g ↦ FreeBraided.homMk (σ.coupon g))).Braided
 
-/-- The unit morphism of `σ.toFunctor` is the identity. -/
+/-- The unit morphism of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_ε : Functor.LaxMonoidal.ε σ.toFunctor = 𝟙 _ :=
   FreeBraided.lift_ε _ _
 
-/-- The counit morphism of `σ.toFunctor` is the identity. -/
+/-- The counit morphism of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_η : Functor.OplaxMonoidal.η σ.toFunctor = 𝟙 _ :=
   FreeBraided.lift_η _ _
 
-/-- The tensorator of `σ.toFunctor` is the identity. -/
+/-- The tensorator of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_μ (X Y : S.FreeBraided) :
     Functor.LaxMonoidal.μ σ.toFunctor X Y = 𝟙 _ :=
   FreeBraided.lift_μ _ _ X Y
 
-/-- The inverse tensorator of `σ.toFunctor` is the identity. -/
+/-- The inverse tensorator of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_δ (X Y : S.FreeBraided) :
     Functor.OplaxMonoidal.δ σ.toFunctor X Y = 𝟙 _ :=
   FreeBraided.lift_δ _ _ X Y
 
-/-- On objects, `σ.toFunctor` interprets the underlying tensor word via `projectObj σ.obj`. -/
+/-- On objects, {lean}`σ.toFunctor` interprets the underlying tensor word via
+{lean}`projectObj σ.obj`. -/
 theorem toFunctor_obj (X : S.FreeBraided) :
     σ.toFunctor.obj X = projectObj σ.obj X.as := (rfl)
 
-/-- `σ.toFunctor` sends each generating object `of a` to `σ.obj a`. -/
+/-- {lean}`σ.toFunctor` sends each generating object
+{forward_lean (ns := TauCeti.TensorSignature.FreeBraided.Hom)}`of a` to {lean}`σ.obj a`. -/
 @[simp]
 theorem toFunctor_obj_of (a : S.Obj) :
     σ.toFunctor.obj (of a) = σ.obj a := rfl
 
-/-- `σ.toFunctor` preserves tensor products of objects strictly. -/
+/-- {lean}`σ.toFunctor` preserves tensor products of objects strictly. -/
 @[simp]
 theorem toFunctor_obj_tensor (X Y : S.FreeBraided) :
     σ.toFunctor.obj (X ⊗ Y) = σ.toFunctor.obj X ⊗ σ.toFunctor.obj Y := rfl
 
-/-- `σ.toFunctor` preserves the tensor unit strictly. -/
+/-- {lean}`σ.toFunctor` preserves the tensor unit strictly. -/
 @[simp]
 theorem toFunctor_obj_tensorUnit :
     σ.toFunctor.obj (𝟙_ S.FreeBraided) = 𝟙_ T.FreeBraided := rfl
 
-/-- `σ.toFunctor` sends each coupon `g` to the equivalence class of `σ.coupon g`. -/
+/-- {lean}`σ.toFunctor` sends each coupon {lean}`g` to the equivalence class of {lean}`σ.coupon g`.
+-/
 @[simp]
 theorem toFunctor_map_coupon (g : S.Coupon) :
     σ.toFunctor.map (FreeBraided.coupon g) = FreeBraided.homMk (σ.coupon g) :=
   FreeBraided.lift_map_coupon _ _ g
 
-/-- `σ.toFunctor` preserves left whiskering strictly. -/
+/-- {lean}`σ.toFunctor` preserves left whiskering strictly. -/
 @[simp]
 theorem toFunctor_map_whiskerLeft (X : S.FreeBraided) {Y₁ Y₂ : S.FreeBraided} (f : Y₁ ⟶ Y₂) :
     σ.toFunctor.map (X ◁ f) = σ.toFunctor.obj X ◁ σ.toFunctor.map f :=
   FreeBraided.lift_map_whiskerLeft _ _ X f
 
-/-- `σ.toFunctor` preserves right whiskering strictly. -/
+/-- {lean}`σ.toFunctor` preserves right whiskering strictly. -/
 @[simp]
 theorem toFunctor_map_whiskerRight {X₁ X₂ : S.FreeBraided} (f : X₁ ⟶ X₂) (Y : S.FreeBraided) :
     σ.toFunctor.map (f ▷ Y) = σ.toFunctor.map f ▷ σ.toFunctor.obj Y :=
   FreeBraided.lift_map_whiskerRight _ _ f Y
 
-/-- `σ.toFunctor` preserves tensor products of morphisms strictly. -/
+/-- {lean}`σ.toFunctor` preserves tensor products of morphisms strictly. -/
 @[simp]
 theorem toFunctor_map_tensorHom {X₁ Y₁ X₂ Y₂ : S.FreeBraided} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     σ.toFunctor.map (f ⊗ₘ g) = σ.toFunctor.map f ⊗ₘ σ.toFunctor.map g :=
   FreeBraided.lift_map_tensorHom _ _ f g
 
-/-- `σ.toFunctor` sends the forward associator to the forward associator of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the forward associator to the forward associator of
+{lean}`T.FreeBraided`. -/
 @[simp]
 theorem toFunctor_map_associator_hom (X Y Z : S.FreeBraided) :
     σ.toFunctor.map (α_ X Y Z).hom =
       (α_ (σ.toFunctor.obj X) (σ.toFunctor.obj Y) (σ.toFunctor.obj Z)).hom :=
   FreeBraided.lift_map_associator_hom _ _ X Y Z
 
-/-- `σ.toFunctor` sends the inverse associator to the inverse associator of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the inverse associator to the inverse associator of
+{lean}`T.FreeBraided`. -/
 @[simp]
 theorem toFunctor_map_associator_inv (X Y Z : S.FreeBraided) :
     σ.toFunctor.map (α_ X Y Z).inv =
       (α_ (σ.toFunctor.obj X) (σ.toFunctor.obj Y) (σ.toFunctor.obj Z)).inv :=
   FreeBraided.lift_map_associator_inv _ _ X Y Z
 
-/-- `σ.toFunctor` sends the forward left unitor to the forward left unitor of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the forward left unitor to the forward left unitor of
+{lean}`T.FreeBraided`. -/
 theorem toFunctor_map_leftUnitor_hom (X : S.FreeBraided) :
     σ.toFunctor.map (λ_ X).hom = (λ_ (σ.toFunctor.obj X)).hom :=
   FreeBraided.lift_map_leftUnitor_hom _ _ X
 
-/-- `σ.toFunctor` sends the inverse left unitor to the inverse left unitor of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the inverse left unitor to the inverse left unitor of
+{lean}`T.FreeBraided`. -/
 theorem toFunctor_map_leftUnitor_inv (X : S.FreeBraided) :
     σ.toFunctor.map (λ_ X).inv = (λ_ (σ.toFunctor.obj X)).inv :=
   FreeBraided.lift_map_leftUnitor_inv _ _ X
 
-/-- `σ.toFunctor` sends the forward right unitor to the forward right unitor of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the forward right unitor to the forward right unitor of
+{lean}`T.FreeBraided`. -/
 theorem toFunctor_map_rightUnitor_hom (X : S.FreeBraided) :
     σ.toFunctor.map (ρ_ X).hom = (ρ_ (σ.toFunctor.obj X)).hom :=
   FreeBraided.lift_map_rightUnitor_hom _ _ X
 
-/-- `σ.toFunctor` sends the inverse right unitor to the inverse right unitor of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the inverse right unitor to the inverse right unitor of
+{lean}`T.FreeBraided`. -/
 theorem toFunctor_map_rightUnitor_inv (X : S.FreeBraided) :
     σ.toFunctor.map (ρ_ X).inv = (ρ_ (σ.toFunctor.obj X)).inv :=
   FreeBraided.lift_map_rightUnitor_inv _ _ X
 
-/-- `σ.toFunctor` sends the forward braiding to the forward braiding of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the forward braiding to the forward braiding of {lean}`T.FreeBraided`.
+-/
 theorem toFunctor_map_braiding_hom (X Y : S.FreeBraided) :
     σ.toFunctor.map (β_ X Y).hom = (β_ (σ.toFunctor.obj X) (σ.toFunctor.obj Y)).hom :=
   FreeBraided.lift_map_braiding_hom _ _ X Y
 
-/-- `σ.toFunctor` sends the inverse braiding to the inverse braiding of `T.FreeBraided`. -/
+/-- {lean}`σ.toFunctor` sends the inverse braiding to the inverse braiding of {lean}`T.FreeBraided`.
+-/
 @[simp]
 theorem toFunctor_map_braiding_inv (X Y : S.FreeBraided) :
     σ.toFunctor.map (β_ X Y).inv = (β_ (σ.toFunctor.obj X) (σ.toFunctor.obj Y)).inv :=
   FreeBraided.lift_map_braiding_inv _ _ X Y
 
-/-- Applying `σ.toFunctor` to the equivalence class of a raw braided expression gives the
-equivalence class of its raw substitution `f.subst σ`. -/
+/-- Applying {lean}`σ.toFunctor` to the equivalence class of a raw braided expression gives the
+equivalence class of its raw substitution {lean}`f.subst σ`. -/
 @[simp]
 theorem toFunctor_map_homMk {X Y : FreeMonoidalCategory S.Obj} (f : FreeBraided.Hom X Y) :
     σ.toFunctor.map (FreeBraided.homMk (X := ⟨X⟩) (Y := ⟨Y⟩) f) =
@@ -381,8 +436,8 @@ private theorem projectObj_comp {D : Type u''} [Category.{v''} D] [MonoidalCateg
     rw [hX, hY]
     rfl
 
-/-- The identity braided substitution on a tensor signature `S`, sending each generating object to
-itself and each coupon to itself across the endpoint equality for `projectObj`. -/
+/-- The identity braided substitution on a tensor signature {lean}`S`, sending each generating
+object to itself and each coupon to itself across the endpoint equality for {name}`projectObj`. -/
 def id (S : TensorSignature.{u, v}) : BraidedSubstitution S S where
   obj := FreeBraided.of
   coupon g :=
@@ -391,18 +446,20 @@ def id (S : TensorSignature.{u, v}) : BraidedSubstitution S S where
       (congrArg FreeBraided.as (projectObj_of (S.tgt g))).symm)
       (FreeBraided.Hom.coupon g)
 
-/-- The identity braided substitution sends each generating object `a` to `FreeBraided.of a`. -/
+/-- The identity braided substitution sends each generating object {lean}`a` to
+{lean}`FreeBraided.of a`. -/
 @[simp]
 theorem id_obj (a : S.Obj) : (id S).obj a = FreeBraided.of a := (rfl)
 
-/-- The identity braided substitution sends each coupon `g` to `FreeBraided.Hom.coupon g`, up to
-heterogeneous equality across the endpoint equality for `projectObj`. -/
+/-- The identity braided substitution sends each coupon {lean}`g` to
+{lean}`FreeBraided.Hom.coupon g`, up to heterogeneous equality across the endpoint equality for
+{name}`projectObj`. -/
 theorem id_coupon_heq (g : S.Coupon) :
     HEq ((id S).coupon g) (FreeBraided.Hom.coupon g) :=
   cast_heq _ _
 
-/-- Composition of braided substitutions in diagrammatic order: `σ.comp τ` first applies `σ` and
-then substitutes along `τ`. -/
+/-- Composition of braided substitutions in diagrammatic order: {lean}`σ.comp τ` first applies
+{lean}`σ` and then substitutes along {lean}`τ`. -/
 def comp (σ : BraidedSubstitution S T) (τ : BraidedSubstitution T U) :
     BraidedSubstitution S U where
   obj a := τ.toFunctor.obj (σ.obj a)
@@ -412,13 +469,14 @@ def comp (σ : BraidedSubstitution S T) (τ : BraidedSubstitution T U) :
       (congrArg FreeBraided.as (projectObj_comp σ.obj τ.obj (S.tgt g))).symm)
       ((σ.coupon g).subst τ)
 
-/-- On generating objects, `σ.comp τ` applies `τ.toFunctor` to the object word `σ.obj a`. -/
+/-- On generating objects, {lean}`σ.comp τ` applies {lean}`τ.toFunctor` to the object word
+{lean}`σ.obj a`. -/
 @[simp]
 theorem comp_obj (σ : BraidedSubstitution S T) (τ : BraidedSubstitution T U) (a : S.Obj) :
     (σ.comp τ).obj a = τ.toFunctor.obj (σ.obj a) := (rfl)
 
-/-- On coupons, `σ.comp τ` substitutes `τ` into `σ.coupon g`, up to heterogeneous equality
-across iterated `projectObj`. -/
+/-- On coupons, {lean}`σ.comp τ` substitutes {lean}`τ` into {lean}`σ.coupon g`, up to heterogeneous
+equality across iterated {name}`projectObj`. -/
 theorem comp_coupon_heq (σ : BraidedSubstitution S T) (τ : BraidedSubstitution T U)
     (g : S.Coupon) :
     HEq ((σ.comp τ).coupon g) ((σ.coupon g).subst τ) :=
@@ -552,8 +610,8 @@ theorem id_subst_heq {X Y : FreeMonoidalCategory S.Obj} (f : FreeBraided.Hom X Y
     (fun Z ↦ congrArg FreeBraided.as (projectObj_of Z))
     (fun {_ _} f ↦ f) id_coupon_heq f
 
-/-- Substituting along a composite braided substitution `σ.comp τ` agrees heterogeneously with
-substituting along `σ` followed by `τ`. -/
+/-- Substituting along a composite braided substitution {lean}`σ.comp τ` agrees heterogeneously with
+substituting along {lean}`σ` followed by {lean}`τ`. -/
 theorem comp_subst_heq (σ : BraidedSubstitution S T) (τ : BraidedSubstitution T U)
     {X Y : FreeMonoidalCategory S.Obj} (f : FreeBraided.Hom X Y) :
     HEq (f.subst (σ.comp τ)) ((f.subst σ).subst τ) :=
@@ -565,7 +623,7 @@ theorem comp_subst_heq (σ : BraidedSubstitution S T) (τ : BraidedSubstitution 
     (fun {_ _} f ↦ (f.subst σ).subst τ) (comp_coupon_heq σ τ) f
 
 /-- The strong braided functor induced by the identity braided substitution is the identity functor
-on `S.FreeBraided`. -/
+on {lean}`S.FreeBraided`. -/
 @[simp]
 theorem id_toFunctor (S : TensorSignature.{u, v}) :
     (id S).toFunctor = 𝟭 S.FreeBraided := by

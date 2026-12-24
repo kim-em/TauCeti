@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
 
+set_option doc.verso true
+
 /-!
 # One-sided submodules of a bimodule
 

@@ -9,33 +9,41 @@ public import Mathlib.CategoryTheory.MorphismProperty.Ind
 
 import Mathlib.CategoryTheory.Limits.Preserves.Over
 import TauCeti.CategoryTheory.Limits.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out and composition of ind-morphisms
 
 If a morphism property spreads out of filtered colimits, it descends along split epimorphisms.
-Indeed, `Quiver.Hom.isColimitOfSequenceOfIsSplitEpi` presents the target of a split epimorphism
-as a sequential colimit by iterating the associated idempotent.
+Indeed, {name}`Quiver.Hom.isColimitOfSequenceOfIsSplitEpi` presents the target of a split
+epimorphism as a sequential colimit by iterating the associated idempotent.
 
-Let `P` be a property of morphisms that is stable under composition and cobase change, implies
-finite presentability, and spreads out of filtered colimits (`MorphismProperty.PreIndSpreads`).
-This file shows that `MorphismProperty.ind P` is then stable under composition.
+Let $`P` be a property of morphisms that is stable under composition and cobase change, implies
+finite presentability, and spreads out of filtered colimits
+({name (full := CategoryTheory.MorphismProperty.PreIndSpreads)}`MorphismProperty.PreIndSpreads`).
+This file shows that {name (full := CategoryTheory.MorphismProperty.ind)}`MorphismProperty.ind` $`P`
+is then stable under composition.
 
-Mathlib's `MorphismProperty.IsStableUnderComposition.ind_of_preIndSpreads` proves the same
-conclusion under the assumption that every under category of the ambient category is finitely
-accessible. The argument here replaces that assumption with local smallness, through
-`MorphismProperty.ind_ind`, so it applies for instance to commutative rings without first
-establishing that their under categories are finitely accessible. The proof of `ind_comp_mem`
-reuses the diagram of pushouts from the proof of that Mathlib lemma, by Christian Merten.
+Mathlib's
+{name (full := CategoryTheory.MorphismProperty.IsStableUnderComposition.ind_of_preIndSpreads)}`MorphismProperty.IsStableUnderComposition.ind_of_preIndSpreads`
+proves the same conclusion under the assumption that every under category of the ambient category is
+finitely accessible. The argument here replaces that assumption with local smallness, through
+{name (full := CategoryTheory.MorphismProperty.ind_ind)}`MorphismProperty.ind_ind`, so it applies
+for instance to commutative rings without first establishing that their under categories are
+finitely accessible. The proof of
+{forward (full := CategoryTheory.MorphismProperty.ind_comp_mem)}`ind_comp_mem` reuses the diagram of
+pushouts from the proof of that Mathlib lemma, by Christian Merten.
 
 ## Main results
 
-* `CategoryTheory.MorphismProperty.exists_isPushout_of_isSplitEpi`: a morphism satisfying
-  `P` descends along a split epimorphism onto its source if `P` spreads out of filtered colimits.
-* `CategoryTheory.MorphismProperty.ind_comp_mem`: the composite of an `ind P`-morphism with a
-  `P`-morphism satisfies `ind P`.
-* `CategoryTheory.MorphismProperty.isStableUnderComposition_ind`: `ind P` is stable under
-  composition.
+* {forward}`CategoryTheory.MorphismProperty.exists_isPushout_of_isSplitEpi`: a morphism satisfying
+  $`P` descends along a split epimorphism onto its source if $`P` spreads out of filtered colimits.
+* {forward}`CategoryTheory.MorphismProperty.ind_comp_mem`: the composite of an
+  $`\operatorname{ind}(P)`-morphism with a $`P`-morphism satisfies $`\operatorname{ind}(P)`.
+* {forward}`CategoryTheory.MorphismProperty.isStableUnderComposition_ind`: $`\operatorname{ind}(P)`
+  is stable under composition.
 
 ## References
 
@@ -51,8 +59,8 @@ namespace CategoryTheory.MorphismProperty
 
 open Limits
 
-/-- If `P` spreads out of filtered colimits, any `f` with `P` is a pushout along a given
-split epimorphism `p` of a morphism with `P`. -/
+/-- If {lean}`P` spreads out of filtered colimits, any {lean}`f` with {lean}`P` is a pushout along a
+given split epimorphism {lean}`p` of a morphism with {lean}`P`. -/
 theorem exists_isPushout_of_isSplitEpi {C : Type u} [Category.{v} C]
     (P : MorphismProperty C) [PreIndSpreads.{w} P] {X Y Z : C} (p : X ⟶ Y) [IsSplitEpi p]
     {f : Y ⟶ Z} (hf : P f) :
@@ -73,9 +81,9 @@ variable {C : Type u} [Category.{v} C] {P : MorphismProperty C}
 -- this exhibits `f ≫ g` as a filtered colimit of `ind P`-morphisms, and `ind (ind P) = ind P`
 -- because `P` implies finite presentability (`isStableUnderComposition_ind`).
 
-/-- If `P` spreads out of filtered colimits and is stable under composition and cobase change,
-then the composite of a morphism satisfying `ind P` with a morphism satisfying `P` satisfies
-`ind P`. -/
+/-- If {lean}`P` spreads out of filtered colimits and is stable under composition and cobase change,
+then the composite of a morphism satisfying {lean}`ind P` with a morphism satisfying {lean}`P`
+satisfies {lean}`ind P`. -/
 lemma ind_comp_mem [HasPushouts C] [P.IsStableUnderComposition] [P.IsStableUnderCobaseChange]
     [PreIndSpreads.{w} P] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (hf : ind.{w} P f) (hg : P g) :
     ind.{w} P (f ≫ g) := by
@@ -114,10 +122,10 @@ lemma ind_comp_mem [HasPushouts C] [P.IsStableUnderComposition] [P.IsStableUnder
     rw [Category.assoc, pushout.inl_desc_assoc, Category.assoc, hw.inl_isoPushout_inv,
       reassoc_of% (h k.right).2]
 
-/-- If `P` implies finite presentability, spreads out of filtered colimits and is stable under
-composition and cobase change, then `ind P` is stable under composition. Unlike Mathlib's
-`MorphismProperty.IsStableUnderComposition.ind_of_preIndSpreads`, no accessibility of the under
-categories is assumed. -/
+/-- If {lean}`P` implies finite presentability, spreads out of filtered colimits and is stable under
+composition and cobase change, then {lean}`ind P` is stable under composition. Unlike Mathlib's
+{name}`MorphismProperty.IsStableUnderComposition.ind_of_preIndSpreads`, no accessibility of the
+under categories is assumed. -/
 lemma isStableUnderComposition_ind [LocallySmall.{w} C] [HasPushouts C]
     [P.IsStableUnderComposition] [P.IsStableUnderCobaseChange] [PreIndSpreads.{w} P]
     (H : P ≤ isFinitelyPresentable.{w} C) :

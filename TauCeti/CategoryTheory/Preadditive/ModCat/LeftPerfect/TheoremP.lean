@@ -13,65 +13,69 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.ProjectiveCover
 import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.MaximalSubobject
 import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.RightSocle
 import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass's Theorem P for preadditive categories
 
-Let `C` be an essentially small preadditive category, with radical `J(C)`, and consider the left
+Let $`C` be an essentially small preadditive category, with radical $`J(C)`, and consider the left
 modules `ModCat.{v} C`, the contravariant additive functors to abelian groups. This file proves that
-the following conditions are equivalent (`TauCeti.isLeftPerfectCategory_tfae`):
+the following conditions are equivalent ({forward}`TauCeti.isLeftPerfectCategory_tfae`):
 
-1. `C` is left perfect: every endomorphism ring is semilocal and `J(C)` is T-nilpotent, so that
-   `C ⧸ J(C)` is a semisimple category;
+1. $`C` is left perfect: every endomorphism ring is semilocal and $`J(C)` is T-nilpotent, so that
+   $`C / J(C)` is a semisimple category;
 2. every module has a projective cover;
 3. every semisimple module has a projective cover;
-4. `C` is semilocal and every nonzero module has a maximal subobject;
+4. $`C` is semilocal and every nonzero module has a maximal subobject;
 5. every flat module is projective;
-6. every `ℵ₁`-presentable flat module is projective;
-7. for every object `X`, the principal right ideals at `X` satisfy the descending chain condition;
-8. every sequence `c₀ ⟶ c₁ ⟶ ⋯` of arrows of `C` eventually factors from its initial stage: for
-   some `n`, the composite `c₀ ⟶ cₙ` factors through `c₀ ⟶ cₘ` for every `m ≥ n`;
+6. every {forward_lean}`ℵ₁`-presentable flat module is projective;
+7. for every object $`X`, the principal right ideals at $`X` satisfy the descending chain condition;
+8. every sequence $`c_0 \longrightarrow c_1 \longrightarrow \cdots` of arrows of $`C` eventually
+   factors from its initial stage: for some $`n`, the composite $`c_0 \longrightarrow c_n` factors
+   through $`c_0 \longrightarrow c_m` for every $`m \ge n`;
 9. no endomorphism ring has an infinite family of nonzero orthogonal idempotents, and every
    nonzero right module `N : ModCat.{v} Cᵒᵖ` has a simple subobject;
 10. every module has equal flat and projective dimensions;
-11. for every `n : ℕ`, small filtered colimits of modules of projective dimension `≤ n` have
-    projective dimension `≤ n`;
+11. for every $`n : \mathbb{N}`, small filtered colimits of modules of projective dimension $`\le n`
+    have projective dimension $`\le n`;
 12. small filtered colimits of projective modules are projective.
 
-For the one-object category `SingleObj Aᵐᵒᵖ` of a ring `A`, whose modules are the left
-`A`-modules, these conditions specialize to those of Bass's Theorem P for `A`.
+For the one-object category `SingleObj Aᵐᵒᵖ` of a ring $`A`, whose modules are the left
+$`A`-modules, these conditions specialize to those of Bass's Theorem P for $`A`.
 
-The individual implications are proved in the neighbouring files: 1 ⇒ 2 constructs projective
-covers (`TauCeti.IsLeftPerfectCategory.hasProjectiveCover`); 3 ⇒ 1 recovers left perfectness
-from covers of semisimple modules
-(`TauCeti.IsLeftPerfectCategory.of_forall_isSemisimple_hasProjectiveCover`); 1 ⇔ 4 concerns
-maximal subobjects (`TauCeti.IsLeftPerfectCategory.exists_isCoatom`,
-`TauCeti.IsLeftPerfectCategory.of_forall_exists_isCoatom`); 2 ⇒ 5 holds because a flat module
-with a projective cover is projective (`TauCeti.ModCat.Flat.projective_of_isEssentialEpi`); 6 ⇒ 7
-applies 6 to Bass modules (`TauCeti.ModCat.wellFoundedLT_principalAt_of_flat_projective`); 7 ⇒ 8
-takes the initial stage of factorizability
-(`TauCeti.RightMorphismIdeal.wellFoundedLT_principalAt_iff`); 8 ⇒ 7 is
-`TauCeti.RightMorphismIdeal.wellFoundedLT_principalAt_of_forall_exists_comp_eq`; and
-5 ⇔ 10 ⇔ 11 ⇔ 12 is `TauCeti.ModCat.flat_projective_tfae`. This file adds 7 ⇒ 9 and 9 ⇒ 1
-(`TauCeti.IsLeftPerfectCategory.of_forall_exists_simple`), which combines T-nilpotence of `J(C)`
-(`TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_simple`) with semilocality
-(`TauCeti.isSemilocalCategory_of_forall_exists_simple`).
+The individual implications are proved in the neighbouring files: 1 ⇒ 2 constructs projective covers
+({name}`TauCeti.IsLeftPerfectCategory.hasProjectiveCover`); 3 ⇒ 1 recovers left perfectness from
+covers of semisimple modules
+({name}`TauCeti.IsLeftPerfectCategory.of_forall_isSemisimple_hasProjectiveCover`); 1 ⇔ 4 concerns
+maximal subobjects ({name}`TauCeti.IsLeftPerfectCategory.exists_isCoatom`,
+{name}`TauCeti.IsLeftPerfectCategory.of_forall_exists_isCoatom`); 2 ⇒ 5 holds because a flat module
+with a projective cover is projective ({name}`TauCeti.ModCat.Flat.projective_of_isEssentialEpi`); 6
+⇒ 7 applies 6 to Bass modules ({name}`TauCeti.ModCat.wellFoundedLT_principalAt_of_flat_projective`);
+7 ⇒ 8 takes the initial stage of factorizability
+({name}`TauCeti.RightMorphismIdeal.wellFoundedLT_principalAt_iff`); 8 ⇒ 7 is
+{name}`TauCeti.RightMorphismIdeal.wellFoundedLT_principalAt_of_forall_exists_comp_eq`; and 5 ⇔ 10 ⇔
+11 ⇔ 12 is {name}`TauCeti.ModCat.flat_projective_tfae`. This file adds 7 ⇒ 9 and 9 ⇒ 1
+({forward}`TauCeti.IsLeftPerfectCategory.of_forall_exists_simple`), which combines T-nilpotence of
+$`J(C)` ({name}`TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_simple`) with
+semilocality ({name}`TauCeti.isSemilocalCategory_of_forall_exists_simple`).
 
 ## Main results
 
-* `TauCeti.IsLeftPerfectCategory.of_forall_exists_simple`: a category in which no endomorphism ring
-  has an infinite family of nonzero orthogonal idempotents and every nonzero right module has a
-  simple subobject is left perfect.
-* `TauCeti.isLeftPerfectCategory_tfae`: the twelve conditions above are equivalent.
+* {forward}`TauCeti.IsLeftPerfectCategory.of_forall_exists_simple`: a category in which no
+  endomorphism ring has an infinite family of nonzero orthogonal idempotents and every nonzero right
+  module has a simple subobject is left perfect.
+* {forward}`TauCeti.isLeftPerfectCategory_tfae`: the twelve conditions above are equivalent.
 
 ## References
 
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
   Fund. Math. 96 (1977), 91–116, Theorem 5.4, p. 108, for covariant functors, applied here to
-  `Cᵒᵖ`.
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+  $`C^{\mathrm{op}}`.
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Theorem P, pp. 467–468.
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer
   (1992), Theorem 28.4, pp. 315–317.
 -/
 
@@ -85,9 +89,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **Left perfectness from simple subobjects of right modules.** If no endomorphism ring of `C`
+/-- *Left perfectness from simple subobjects of right modules.* If no endomorphism ring of {lean}`C`
 has an infinite family of nonzero orthogonal idempotents and every nonzero right module
-`N : ModCat.{v} Cᵒᵖ` has a simple subobject, then `C` is left perfect. -/
+`N : ModCat.{v} Cᵒᵖ` has a simple subobject, then {lean}`C` is left perfect. -/
 theorem IsLeftPerfectCategory.of_forall_exists_simple
     (hfin : ∀ (X : C) (e : ℕ → End X), OrthogonalIdempotents e → ∃ n, e n = 0)
     (h : ∀ N : ModCat.{v} Cᵒᵖ, ¬ IsZero N → ∃ S : Subobject N, Simple (S : ModCat.{v} Cᵒᵖ)) :
@@ -103,16 +107,16 @@ theorem IsLeftPerfectCategory.of_forall_exists_simple
 variable (C) [EssentiallySmall.{v} C]
 
 attribute [local instance] fact_isRegular_aleph_one in
-/-- **Bass's Theorem P for preadditive categories.** For an essentially small preadditive category
-`C` and modules in `ModCat.{v} C`, the following are equivalent: `C` is left perfect; every module
-has a projective cover; every semisimple module has a projective cover; `C` is semilocal and every
-nonzero module has a maximal subobject; every flat module is projective; every `ℵ₁`-presentable
-flat module is projective; principal right ideals satisfy the descending chain condition at every
-object; every sequence of arrows of `C` eventually factors from its initial stage; no
-endomorphism ring has an infinite
-family of nonzero orthogonal idempotents and every nonzero right module has a simple subobject;
-flat and projective dimensions agree; small filtered colimits preserve projective dimension `≤ n`
-for every `n`; and small filtered colimits of projective modules are projective. -/
+/-- *Bass's Theorem P for preadditive categories.* For an essentially small preadditive category
+{lean}`C` and modules in {lean}`ModCat.{v} C`, the following are equivalent: {lean}`C` is left
+perfect; every module has a projective cover; every semisimple module has a projective cover;
+{lean}`C` is semilocal and every nonzero module has a maximal subobject; every flat module is
+projective; every {forward_lean}`ℵ₁`-presentable flat module is projective; principal right ideals
+satisfy the descending chain condition at every object; every sequence of arrows of {lean}`C`
+eventually factors from its initial stage; no endomorphism ring has an infinite family of nonzero
+orthogonal idempotents and every nonzero right module has a simple subobject; flat and projective
+dimensions agree; small filtered colimits preserve projective dimension $`\le n` for every $`n`; and
+small filtered colimits of projective modules are projective. -/
 theorem isLeftPerfectCategory_tfae :
     List.TFAE
       [IsLeftPerfectCategory C,

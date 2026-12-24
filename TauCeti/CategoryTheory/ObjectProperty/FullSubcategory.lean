@@ -10,46 +10,57 @@ public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full subcategories: lifts, successive restrictions, and basic API
 
 This file collects general facts about the full subcategory of an object property, beyond those
-in Mathlib's `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory`.
+in Mathlib's {module}`Mathlib.CategoryTheory.ObjectProperty.FullSubcategory`.
 The objects in the range of the inclusion are exactly those satisfying the property
-(`CategoryTheory.ObjectProperty.range_fullSubcategory_obj`).
+({forward}`CategoryTheory.ObjectProperty.range_fullSubcategory_obj`).
 
 ## Lifts through a full subcategory
 
-* `CategoryTheory.ObjectProperty.lift_comp_ι`: a lift through a full subcategory, followed by the
-  inclusion, is the original functor.
-* `CategoryTheory.ObjectProperty.map_hom_of_comp_ι_eq`: a functor `G` with `G ⋙ P.ι = F` acts on
-  morphisms as `F`, up to the identifications of the underlying objects.
-* `CategoryTheory.ObjectProperty.essSurj_lift_iff`: a lift of `F` through a full subcategory is
-  essentially surjective exactly when the property is contained in the essential image of `F`.
+* {forward}`CategoryTheory.ObjectProperty.lift_comp_ι`: a lift through a full subcategory, followed
+  by the inclusion, is the original functor.
+* {forward}`CategoryTheory.ObjectProperty.map_hom_of_comp_ι_eq`: a functor $`G`
+  with $`G \ggg P.\iota = F` acts on morphisms as $`F`,
+  up to the identifications of the underlying objects.
+* {forward}`CategoryTheory.ObjectProperty.essSurj_lift_iff`: a lift of $`F` through a full
+  subcategory is essentially surjective exactly when the property is contained in the essential
+  image of $`F`.
 
 ## Morphisms and instances
 
-* `CategoryTheory.ObjectProperty.homMk_eta` and `CategoryTheory.ObjectProperty.homMk_comp`:
-  `homMk` of the underlying morphism is the morphism itself, and `homMk` preserves composites.
-* `CategoryTheory.ObjectProperty.mono_homMk`: `homMk` of a monomorphism of the ambient category is
-  a monomorphism of the full subcategory.
-* `CategoryTheory.ObjectProperty.FullSubcategory.isGroupoid`: a full subcategory of a groupoid is a
-  groupoid, and `CategoryTheory.ObjectProperty.FullSubcategory.groupoid` equips it with the
-  ambient inverses.
-* `CategoryTheory.ObjectProperty.ιOfLE_additive`: the inclusion of a smaller property into a
-  larger one is additive.
-* `CategoryTheory.ObjectProperty.hasFiniteBiproducts_fullSubcategory`: a full subcategory closed
-  under finite products of a preadditive category with finite biproducts has finite biproducts.
+* {forward}`CategoryTheory.ObjectProperty.homMk_eta` and
+  {forward}`CategoryTheory.ObjectProperty.homMk_comp`:
+  {name (full := CategoryTheory.ObjectProperty.homMk)}`homMk` of the underlying morphism is the
+  morphism itself, and {name (full := CategoryTheory.ObjectProperty.homMk)}`homMk` preserves
+  composites.
+* {forward}`CategoryTheory.ObjectProperty.mono_homMk`:
+  {name (full := CategoryTheory.ObjectProperty.homMk)}`homMk` of a monomorphism of the ambient
+  category is a monomorphism of the full subcategory.
+* {forward}`CategoryTheory.ObjectProperty.FullSubcategory.isGroupoid`: a full subcategory of a
+  groupoid is a groupoid, and {forward}`CategoryTheory.ObjectProperty.FullSubcategory.groupoid`
+  equips it with the ambient inverses.
+* {forward}`CategoryTheory.ObjectProperty.ιOfLE_additive`: the inclusion of a smaller property into
+  a larger one is additive.
+* {forward}`CategoryTheory.ObjectProperty.hasFiniteBiproducts_fullSubcategory`: a full subcategory
+  closed under finite products of a preadditive category with finite biproducts has finite
+  biproducts.
 
 ## Successive restrictions
 
-Restricting a category first to objects satisfying `P`, and then to those whose underlying
-objects satisfy `Q`, is canonically equivalent to restricting to `P ⊓ Q`
-(`CategoryTheory.ObjectProperty.iteratedFullSubcategoryEquivalence`). The comparison
-leaves underlying objects and morphisms unchanged, commutes with the inclusions, and is
-linear whenever the ambient category is linear. No closure under isomorphisms is needed.
-The construction uses Mathlib's `ObjectProperty.lift` and `ObjectProperty.ιOfLE`.
+Restricting a category first to objects satisfying $`P`, and then to those whose underlying objects
+satisfy $`Q`, is canonically equivalent to restricting to $`P \sqcap Q`
+({forward}`CategoryTheory.ObjectProperty.iteratedFullSubcategoryEquivalence`). The comparison leaves
+underlying objects and morphisms unchanged, commutes with the inclusions, and is linear whenever the
+ambient category is linear. No closure under isomorphisms is needed. The construction uses Mathlib's
+{name (full := CategoryTheory.ObjectProperty.lift)}`ObjectProperty.lift` and
+{name (full := CategoryTheory.ObjectProperty.ιOfLE)}`ObjectProperty.ιOfLE`.
 -/
 
 public section
@@ -58,7 +69,8 @@ namespace CategoryTheory.ObjectProperty
 
 variable {C : Type*} [Category* C] (P Q : ObjectProperty C)
 
-/-- The objects satisfying `P` are exactly those in the range of the full-subcategory inclusion. -/
+/-- The objects satisfying {lean}`P` are exactly those in the range of the full-subcategory
+inclusion. -/
 @[simp]
 theorem range_fullSubcategory_obj : Set.range (FullSubcategory.obj : P.FullSubcategory → C) =
     {X | P X} := by
@@ -76,9 +88,9 @@ instance FullSubcategory.groupoid {G : Type*} [Groupoid G] (R : ObjectProperty G
 
 /-- The lift of a functor through a full subcategory, followed by the inclusion, is the original
 functor. This is the equality form of Mathlib's isomorphism
-`CategoryTheory.ObjectProperty.liftCompιIso`. Use it where an isomorphism does not suffice: to
+{name}`CategoryTheory.ObjectProperty.liftCompιIso`. Use it where an isomorphism does not suffice: to
 rewrite a composite of functors, or to supply the hypothesis of
-`CategoryTheory.ObjectProperty.map_hom_of_comp_ι_eq` for a functor defined as a lift. -/
+{forward}`CategoryTheory.ObjectProperty.map_hom_of_comp_ι_eq` for a functor defined as a lift. -/
 theorem lift_comp_ι {E : Type*} [Category* E] (F : E ⥤ C) (hF : ∀ A, P (F.obj A)) :
     P.lift F hF ⋙ P.ι = F :=
   Functor.ext (P.ι_obj_lift_obj F hF) fun _ _ f ↦ by
@@ -86,9 +98,10 @@ theorem lift_comp_ι {E : Type*} [Category* E] (F : E ⥤ C) (hF : ∀ A, P (F.o
     simp
 
 variable {P} in
-/-- A functor `G` lifting `F` through a full subcategory, in the sense that `G ⋙ P.ι = F`, acts
-on morphisms as `F`, up to the identifications `hA` and `hB` of the underlying objects. For
-`G = P.lift F hF`, or a functor defined as such a lift, the hypothesis is `lift_comp_ι`. -/
+/-- A functor {lean}`G` lifting {lean}`F` through a full subcategory, in the sense that
+{lean}`G ⋙ P.ι = F`, acts on morphisms as {lean}`F`, up to the identifications {lean}`hA` and
+{lean}`hB` of the underlying objects. For {lean}`G` equal to {lean}`P.lift F` applied to a proof hF,
+or a functor defined as such a lift, the hypothesis is {name}`lift_comp_ι`. -/
 theorem map_hom_of_comp_ι_eq {E : Type*} [Category* E] {F : E ⥤ C} {G : E ⥤ P.FullSubcategory}
     (hG : G ⋙ P.ι = F) {A B : E} (f : A ⟶ B) (hA : (G.obj A).obj = F.obj A)
     (hB : (G.obj B).obj = F.obj B) :
@@ -109,14 +122,14 @@ attribute [to_dual self (reorder := X Y)] InducedCategory.Hom
 attribute [to_dual self] homMk hom_ext
 
 variable {P} in
-/-- A morphism of a full subcategory is `homMk` of its underlying morphism. -/
+/-- A morphism of a full subcategory is {name}`homMk` of its underlying morphism. -/
 @[simp]
 theorem homMk_eta {X Y : P.FullSubcategory} (f : X ⟶ Y) : homMk f.hom = f :=
   rfl
 
 variable {P} in
-/-- `homMk` of a composite is the composite of the `homMk`s. This is useful when `homMk (· ≫ ·)`
-appears under a functor. -/
+/-- {name}`homMk` of a composite is the composite of the {name}`homMk`s. This is useful when
+$`\operatorname{homMk}(\cdot \gg \cdot)` appears under a functor. -/
 theorem homMk_comp {X Y Z : P.FullSubcategory} (f : X.obj ⟶ Y.obj) (g : Y.obj ⟶ Z.obj) :
     homMk (f ≫ g) = homMk f ≫ homMk g :=
   rfl

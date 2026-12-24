@@ -6,26 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations and iterated slices of a restricted over category
 
-For a morphism property `P`, the category `P.Over ⊤ X` and the full subcategory of `Over X`
-on `P.overObj` have the same objects and all morphisms over `X`. The equivalence
-`overEquivFullSubcategory` keeps the underlying object and morphism of `Over X` unchanged,
-allowing constructions stated for morphism-property over categories to be used with
-object-property full subcategories.
+For a morphism property $`P`, the category $`\operatorname{Over}(P, \top, X)`
+({name}`CategoryTheory.MorphismProperty.Over`) and the full subcategory of
+{name}`CategoryTheory.Over` $`X` on {name}`CategoryTheory.MorphismProperty.overObj` of $`P` have the
+same objects and all morphisms over $`X`. The equivalence
+{forward (full := CategoryTheory.MorphismProperty.overEquivFullSubcategory)}`overEquivFullSubcategory`
+keeps the underlying object and morphism of {name}`CategoryTheory.Over` $`X` unchanged, allowing
+constructions stated for morphism-property over categories to be used with object-property full
+subcategories.
 
-When `P` is stable under composition and has right cancellation (`P.HasOfPostcompProperty P`),
-a morphism `V ⟶ U` in `P.Over ⊤ X` automatically has its underlying morphism `V.left ⟶ U.left`
-in `P`, and conversely any `W : P.Over ⊤ U.left` composes with `U.hom` to an object of
-`P.Over ⊤ X` over `U`. Thus the slice category `CategoryTheory.Over U` is equivalent to
-`P.Over ⊤ U.left` (`CategoryTheory.MorphismProperty.Over.iteratedSliceEquiv`), matching
-`CategoryTheory.Over.iteratedSliceEquiv` on unrestricted slice categories.
+When $`P` is stable under composition and has right cancellation
+({name}`CategoryTheory.MorphismProperty.HasOfPostcompProperty` for $`P` with respect to $`P`), a
+morphism $`V \longrightarrow U` in $`\operatorname{Over}(P, \top, X)`
+({name}`CategoryTheory.MorphismProperty.Over`) automatically has its underlying morphism
+$`\operatorname{left}(V) \longrightarrow \operatorname{left}(U)` in $`P`, and conversely any $`W` in
+$`\operatorname{Over}(P, \top, \operatorname{left}(U))`
+({name}`CategoryTheory.MorphismProperty.Over`) composes with {name}`CategoryTheory.Comma.hom` of
+$`U` to an object of $`\operatorname{Over}(P, \top, X)`
+({name}`CategoryTheory.MorphismProperty.Over`) over $`U`. Thus the slice category
+{name}`CategoryTheory.Over` $`U` is equivalent to
+$`\operatorname{Over}(P, \top, \operatorname{left}(U))`
+({name}`CategoryTheory.MorphismProperty.Over`)
+({forward}`CategoryTheory.MorphismProperty.Over.iteratedSliceEquiv`), matching
+{name}`CategoryTheory.Over.iteratedSliceEquiv` on unrestricted slice categories.
 
-On underlying objects, the base change functor `CategoryTheory.MorphismProperty.Over.pullback`
-acts on morphisms by `CategoryTheory.Limits.pullback.map`
-(`CategoryTheory.MorphismProperty.Over.pullback_map_left_eq_pullback_map`).
+On underlying objects, the base change functor {name}`CategoryTheory.MorphismProperty.Over.pullback`
+acts on morphisms by {name}`CategoryTheory.Limits.pullback.map`
+({forward}`CategoryTheory.MorphismProperty.Over.pullback_map_left_eq_pullback_map`).
 -/
 
 public section
@@ -39,7 +53,7 @@ variable {C : Type*} [Category* C] (P : MorphismProperty C) (X : C)
 
 /-- The morphism-property over category with unrestricted morphisms is equivalent to any full
 subcategory of the ordinary over category characterized by the same structure morphisms.
-Taking `Q = P.overObj` gives the canonical object-property presentation. -/
+Taking {lean}`Q = P.overObj` gives the canonical object-property presentation. -/
 def overEquivFullSubcategory : P.Over ⊤ X ≌ Q.FullSubcategory where
   functor := Q.lift (Over.forget P ⊤ X) fun Y ↦ (hQ _).mpr Y.prop
   inverse := Comma.lift Q.ι (fun Y ↦ (hQ _).mp Y.property)
@@ -68,7 +82,7 @@ theorem overEquivFullSubcategory_inverse_obj_toComma (Y : Q.FullSubcategory) :
     ((P.overEquivFullSubcategory X Q hQ).inverse.obj Y).toComma = Y.obj :=
   (rfl)
 
-/-- Forgetting the comparison recovers the usual forgetful functor to `Over X`. -/
+/-- Forgetting the comparison recovers the usual forgetful functor to {lean}`Over X`. -/
 @[simp]
 theorem overEquivFullSubcategory_functor_comp_ι :
     (P.overEquivFullSubcategory X Q hQ).functor ⋙ Q.ι =
@@ -90,8 +104,11 @@ section Backward
 variable {C : Type*} [Category* C] {P : MorphismProperty C} [P.IsStableUnderComposition]
   {X : C} (U : P.Over ⊤ X)
 
-/-- The inverse functor of `CategoryTheory.Over U ≌ P.Over ⊤ U.left`, sending `W : P.Over ⊤ U.left`
-to `(Over.map ⊤ U.prop).obj W` equipped with the structure morphism `W.hom` over `U`. -/
+/-- The inverse functor of {lean}`CategoryTheory.Over U ≌ P.Over ⊤ U.left`, sending $`W` in
+$`\operatorname{Over}(P, \top, \operatorname{left}(U))`
+({name}`CategoryTheory.MorphismProperty.Over`) to the image of $`W` under
+{name}`CategoryTheory.MorphismProperty.Over.map` (for $`\top` and the property of $`U`) equipped
+with the structure morphism {name}`CategoryTheory.Comma.hom` of $`W` over {lean}`U`. -/
 -- The body is exposed so dependent `.left` and `.hom` types of mapped morphisms compute.
 @[expose, simps! obj_left obj_hom_left map_left_left]
 def iteratedSliceBackward : P.Over ⊤ U.left ⥤ CategoryTheory.Over U where
@@ -99,8 +116,8 @@ def iteratedSliceBackward : P.Over ⊤ U.left ⥤ CategoryTheory.Over U where
   map g := CategoryTheory.Over.homMk ((Over.map ⊤ U.prop).map g)
     (Over.Hom.ext (Over.w g))
 
-/-- Postcomposing `iteratedSliceBackward U` with `CategoryTheory.Over.forget U` recovers
-`MorphismProperty.Over.map ⊤ U.prop : P.Over ⊤ U.left ⥤ P.Over ⊤ X`. -/
+/-- Postcomposing {lean}`iteratedSliceBackward U` with {lean}`CategoryTheory.Over.forget U` recovers
+{lean}`MorphismProperty.Over.map ⊤ U.prop : P.Over ⊤ U.left ⥤ P.Over ⊤ X`. -/
 def iteratedSliceBackwardCompForgetIso :
     iteratedSliceBackward U ⋙ CategoryTheory.Over.forget U ≅ Over.map ⊤ U.prop :=
   NatIso.ofComponents
@@ -122,8 +139,9 @@ section Forward
 variable {C : Type*} [Category* C] {P : MorphismProperty C} [P.HasOfPostcompProperty P]
   {X : C} (U : P.Over ⊤ X)
 
-/-- The forward functor of `CategoryTheory.Over U ≌ P.Over ⊤ U.left`, sending an object `V` of
-`CategoryTheory.Over U` to `V.left.left ⟶ U.left` in `P.Over ⊤ U.left`. -/
+/-- The forward functor of {lean}`CategoryTheory.Over U ≌ P.Over ⊤ U.left`, sending an object $`V`
+of {lean}`CategoryTheory.Over U` to {lean}`fun V : CategoryTheory.Over U => V.left.left ⟶ U.left` at
+$`V` in {lean}`P.Over ⊤ U.left`. -/
 -- The body is exposed so dependent `.left` and `.hom` types of mapped morphisms compute.
 @[expose, simps! obj_left obj_hom map_left]
 def iteratedSliceForward : CategoryTheory.Over U ⥤ P.Over ⊤ U.left where
@@ -139,8 +157,9 @@ variable {C : Type*} [Category* C] {P : MorphismProperty C}
   [P.IsStableUnderComposition] [P.HasOfPostcompProperty P]
   {X : C} (U : P.Over ⊤ X)
 
-/-- When `P` is stable under composition and satisfies right cancellation, the slice category
-`CategoryTheory.Over U` over `U : P.Over ⊤ X` is equivalent to `P.Over ⊤ U.left`. -/
+/-- When {lean}`P` is stable under composition and satisfies right cancellation, the slice category
+{lean}`CategoryTheory.Over U` over {lean}`U : P.Over ⊤ X` is equivalent to {lean}`P.Over ⊤ U.left`.
+-/
 -- The body is exposed so `functor` and `inverse` reduce to `iteratedSliceForward` and
 -- `iteratedSliceBackward` in dependent `.left` and `.hom` types.
 @[expose, simps! functor inverse unitIso_hom_app_left_left unitIso_inv_app_left_left
@@ -159,8 +178,8 @@ def iteratedSliceEquiv : CategoryTheory.Over U ≌ P.Over ⊤ U.left where
     (fun _ ↦ Over.Hom.ext ((Category.comp_id _).trans (Category.id_comp _).symm))
   functor_unitIso_comp _ := Over.Hom.ext (Category.id_comp _)
 
-/-- Postcomposing `iteratedSliceForward U` with `MorphismProperty.Over.map ⊤ U.prop` recovers
-`CategoryTheory.Over.forget U : CategoryTheory.Over U ⥤ P.Over ⊤ X`. -/
+/-- Postcomposing {lean}`iteratedSliceForward U` with {lean}`MorphismProperty.Over.map ⊤ U.prop`
+recovers {lean}`CategoryTheory.Over.forget U : CategoryTheory.Over U ⥤ P.Over ⊤ X`. -/
 def iteratedSliceForwardCompMapIso :
     iteratedSliceForward U ⋙ Over.map ⊤ U.prop ≅ CategoryTheory.Over.forget U :=
   NatIso.ofComponents
@@ -185,8 +204,8 @@ variable {C : Type*} [Category* C] (P Q : MorphismProperty C) {X Y : C} (f : X �
   [P.HasPullbacksAlong f] [P.IsStableUnderBaseChangeAlong f] [Q.IsMultiplicative]
   [Q.IsStableUnderBaseChange]
 
-/-- On underlying objects, `(Over.pullback P Q f).map g` is `pullback.map` along `g.left` and
-`𝟙 X`. -/
+/-- On underlying objects, {lean}`(Over.pullback P Q f).map g` is {name}`pullback.map` along
+{lean}`g.left` and {lean}`𝟙 X`. -/
 lemma pullback_map_left_eq_pullback_map {V W : P.Over Q Y} (g : V ⟶ W) :
     ((Over.pullback P Q f).map g).left =
       pullback.map V.hom f W.hom f g.left (𝟙 X) (𝟙 Y) (by simp) (by simp) := by

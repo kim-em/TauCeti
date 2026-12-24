@@ -8,55 +8,61 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Symmetric
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivotal functors
 
-A strong monoidal functor `F : C ⥤ D` between rigid categories carries a canonical isomorphism
-`δ_X = F.mapRightDualIso X : F.obj Xᘁ ≅ (F.obj X)ᘁ`. When `C` and `D` are pivotal, with pivotal
-isomorphisms `φ`, the functor `F` is *pivotal* if it carries the pivotal structure of `C` to that
-of `D`:
-`F.map φ_X = φ_{F X} ≫ (δ_X)ᘁ ≫ δ_{Xᘁ}⁻¹`,
-an identity of morphisms `F.obj X ⟶ F.obj Xᘁᘁ` along the path
-`F.obj X ⟶ (F.obj X)ᘁᘁ ⟶ (F.obj Xᘁ)ᘁ ⟶ F.obj Xᘁᘁ`.
-Equivalently, `F` is pivotal exactly when `F.map φ_X ≫ κ_X = φ_{F X}` for every `X`, where
-`κ_X = F.mapDoubleRightDualIso X : F.obj Xᘁᘁ ≅ (F.obj X)ᘁᘁ` is the bidual comparison.
+A strong monoidal functor $`F \colon C \longrightarrow D` between rigid categories carries a
+canonical isomorphism $`\delta_X \colon F(X^\vee) \cong F(X)^\vee`, given by
+{name}`CategoryTheory.Functor.mapRightDualIso` at $`X`. When $`C` and $`D` are pivotal, with pivotal
+isomorphisms $`\varphi`, the functor $`F` is _pivotal_ if it carries the pivotal structure of $`C`
+to that of $`D`: $`F(\varphi_X) = \varphi_{F X} \gg (\delta_X)^\vee \gg \delta_{X^\vee}^{-1}`, an
+identity of morphisms $`F(X) \longrightarrow F(X^{\vee\vee})` along the path
+$`F(X) \longrightarrow F(X)^{\vee\vee} \longrightarrow F(X^\vee)^\vee \longrightarrow F(X^{\vee\vee})`.
+Equivalently, $`F` is pivotal exactly when $`F(\varphi_X) \gg \kappa_X = \varphi_{F X}` for every
+$`X`, where $`\kappa_X \colon F(X^{\vee\vee}) \cong F(X)^{\vee\vee}`, given by
+{name}`CategoryTheory.Functor.mapDoubleRightDualIso` at $`X`, is the bidual comparison.
 
 The identity functor is pivotal, and a composite of pivotal functors is pivotal. A pivotal functor
 preserves the left and right traces, and hence the left and right dimensions, up to the unit
-comparison `ε F : 𝟙_ D ⟶ F.obj (𝟙_ C)`: for instance
-`rightTrace (F.map f) = ε F ≫ F.map (rightTrace f) ≫ η F`. Between spherical categories it
-therefore preserves the trace and the quantum dimension.
+comparison $`\varepsilon_F \colon \mathbb{1}_D \longrightarrow F(\mathbb{1}_C)`: for instance
+$`\operatorname{rightTrace}(F(f)) = \varepsilon_F \gg F(\operatorname{rightTrace}(f)) \gg \eta_F`.
+Between spherical categories it therefore preserves the trace and the quantum dimension.
 
-A braided functor carries the Drinfeld isomorphism `u_X` of `X` to that of `F.obj X`, up to the
-comparisons `δ`; equivalently, `F.map u_X ≫ κ_X = u_{F X}`. Consequently every braided functor
-between symmetric rigid categories is pivotal for their canonical pivotal structures.
+A braided functor carries the Drinfeld isomorphism $`u_X` of $`X` to that of $`F(X)`, up to the
+comparisons $`\delta`; equivalently, $`F(u_X) \gg \kappa_X = u_{F X}`. Consequently every braided
+functor between symmetric rigid categories is pivotal for their canonical pivotal structures.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.IsPivotal`: a strong monoidal functor between pivotal categories that
-  preserves the pivotal structure;
-* `CategoryTheory.Functor.isPivotal_iff_map_pivotalIsoApp_hom_comp_mapDoubleRightDualIso_hom`:
+* {forward}`CategoryTheory.Functor.IsPivotal`: a strong monoidal functor between pivotal categories
+  that preserves the pivotal structure;
+* {forward}`CategoryTheory.Functor.isPivotal_iff_map_pivotalIsoApp_hom_comp_mapDoubleRightDualIso_hom`:
   the pivotal condition in terms of the bidual comparison;
-* `CategoryTheory.Functor.isPivotal_id`, `CategoryTheory.Functor.isPivotal_id_iff_eq`, and
-  `CategoryTheory.Functor.isPivotal_comp`: identities and composites of pivotal functors are
-  pivotal, and `𝟭 C` is pivotal between two pivotal structures on `C` iff they agree;
-* `CategoryTheory.Functor.rightTrace_map` and `CategoryTheory.Functor.leftTrace_map`: a pivotal
-  functor preserves the two traces, with the corollaries `CategoryTheory.Functor.rightDim_map`,
-  `CategoryTheory.Functor.leftDim_map`, `CategoryTheory.Functor.trace_map` and
-  `CategoryTheory.Functor.quantumDim_map`;
-* `CategoryTheory.Functor.map_drinfeldIso_hom_comp_mapRightDualIso_hom`: a braided functor
+* {forward}`CategoryTheory.Functor.isPivotal_id`,
+  {forward}`CategoryTheory.Functor.isPivotal_id_iff_eq`, and
+  {forward}`CategoryTheory.Functor.isPivotal_comp`: identities and composites of pivotal functors
+  are pivotal, and $`\mathbf{1}_C` is pivotal between two pivotal structures on $`C` iff they agree;
+* {forward}`CategoryTheory.Functor.rightTrace_map` and
+  {forward}`CategoryTheory.Functor.leftTrace_map`: a pivotal functor preserves the two traces, with
+  the corollaries {forward}`CategoryTheory.Functor.rightDim_map`,
+  {forward}`CategoryTheory.Functor.leftDim_map`, {forward}`CategoryTheory.Functor.trace_map` and
+  {forward}`CategoryTheory.Functor.quantumDim_map`;
+* {forward}`CategoryTheory.Functor.map_drinfeldIso_hom_comp_mapRightDualIso_hom`: a braided functor
   preserves Drinfeld isomorphisms, restated along the bidual comparison by
-  `CategoryTheory.Functor.map_drinfeldIso_hom_comp_mapDoubleRightDualIso_hom` and
-  `CategoryTheory.Functor.map_drinfeldIso_inv`;
-* `CategoryTheory.Functor.isPivotal_of_braided`: a braided functor between symmetric rigid
+  {forward}`CategoryTheory.Functor.map_drinfeldIso_hom_comp_mapDoubleRightDualIso_hom` and
+  {forward}`CategoryTheory.Functor.map_drinfeldIso_inv`;
+* {forward}`CategoryTheory.Functor.isPivotal_of_braided`: a braided functor between symmetric rigid
   categories is pivotal.
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section
@@ -74,16 +80,17 @@ section Pivotal
 variable [RigidCategory C] [PivotalCategory C] [RigidCategory D] [PivotalCategory D]
 variable (F : C ⥤ D) [F.Monoidal]
 
-/-- A strong monoidal functor `F` between pivotal categories is *pivotal* if it carries the
-pivotal isomorphism `φ_X` of `C` to the pivotal isomorphism `φ_{F X}` of `D`, transported along
-the comparisons `δ_X : F.obj Xᘁ ≅ (F.obj X)ᘁ` and `δ_{Xᘁ}`. -/
+/-- A strong monoidal functor {lean}`F` between pivotal categories is _pivotal_ if it carries the
+pivotal isomorphism $`\varphi_X` of {lean}`C` to the pivotal isomorphism $`\varphi_{F X}` of
+{lean}`D`, transported along the comparisons $`\delta_X \colon F(X^\vee) \cong F(X)^\vee` and
+$`\delta_{X^\vee}`. -/
 class IsPivotal : Prop where
-  /-- The image of `φ_X` is `φ_{F X} ≫ (δ_X)ᘁ ≫ δ_{Xᘁ}⁻¹`. -/
+  /-- The image of $`\varphi_X` is $`\varphi_{F X} \gg (\delta_X)^\vee \gg \delta_{X^\vee}^{-1}`. -/
   map_pivotalIsoApp_hom (X : C) : F.map (pivotalIsoApp X).hom =
     (pivotalIsoApp (F.obj X)).hom ≫ ((F.mapRightDualIso X).hom)ᘁ ≫ (F.mapRightDualIso Xᘁ).inv
 
-/-- The defining identity of a pivotal functor, with the comparison `δ_{Xᘁ}` moved to the left:
-`F.map φ_X ≫ δ_{Xᘁ} = φ_{F X} ≫ (δ_X)ᘁ`. -/
+/-- The defining identity of a pivotal functor, with the comparison $`\delta_{X^\vee}` moved to the
+left: $`F(\varphi_X) \gg \delta_{X^\vee} = \varphi_{F X} \gg (\delta_X)^\vee`. -/
 @[reassoc]
 theorem map_pivotalIsoApp_hom_comp_mapRightDualIso_hom [F.IsPivotal] (X : C) :
     F.map (pivotalIsoApp X).hom ≫ (F.mapRightDualIso Xᘁ).hom =
@@ -92,15 +99,16 @@ theorem map_pivotalIsoApp_hom_comp_mapRightDualIso_hom [F.IsPivotal] (X : C) :
     Category.comp_id]
 
 variable {F} in
-/-- A monoidal functor is pivotal as soon as `F.map φ_X ≫ δ_{Xᘁ} = φ_{F X} ≫ (δ_X)ᘁ` for every
-`X`. -/
+/-- A monoidal functor is pivotal as soon as
+$`F(\varphi_X) \gg \delta_{X^\vee} = \varphi_{F X} \gg (\delta_X)^\vee` for every $`X`. -/
 theorem IsPivotal.mk' (h : ∀ X : C, F.map (pivotalIsoApp X).hom ≫ (F.mapRightDualIso Xᘁ).hom =
     (pivotalIsoApp (F.obj X)).hom ≫ ((F.mapRightDualIso X).hom)ᘁ) : F.IsPivotal where
   map_pivotalIsoApp_hom X := by rw [← Category.assoc, Iso.eq_comp_inv, h]
 
 variable {F} in
-/-- A monoidal functor is pivotal if and only if it carries `φ_X` to `φ_{F X}` along the bidual
-comparison `κ_X : F.obj Xᘁᘁ ≅ (F.obj X)ᘁᘁ`, that is, `F.map φ_X ≫ κ_X = φ_{F X}` for every `X`. -/
+/-- A monoidal functor is pivotal if and only if it carries $`\varphi_X` to $`\varphi_{F X}` along
+the bidual comparison $`\kappa_X \colon F(X^{\vee\vee}) \cong F(X)^{\vee\vee}`, that is,
+$`F(\varphi_X) \gg \kappa_X = \varphi_{F X}` for every $`X`. -/
 theorem isPivotal_iff_map_pivotalIsoApp_hom_comp_mapDoubleRightDualIso_hom :
     F.IsPivotal ↔ ∀ X : C,
       F.map (pivotalIsoApp X).hom ≫ (F.mapDoubleRightDualIso X).hom =
@@ -114,8 +122,8 @@ theorem isPivotal_iff_map_pivotalIsoApp_hom_comp_mapDoubleRightDualIso_hom :
 instance isPivotal_id : (𝟭 C).IsPivotal where
   map_pivotalIsoApp_hom X := by simp
 
-/-- The identity functor `𝟭 C` is pivotal from a pivotal structure `P` to a pivotal structure `Q`
-if and only if `P = Q`. -/
+/-- The identity functor {lean}`𝟭 C` is pivotal from a pivotal structure {lean}`P` to a pivotal
+structure {lean}`Q` if and only if $`P = Q`. -/
 @[simp]
 theorem isPivotal_id_iff_eq {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
     (P Q : PivotalCategory C) :
@@ -147,8 +155,9 @@ instance isPivotal_comp {E : Type*} [Category* E] [MonoidalCategory E] [RigidCat
     -- The comparison `δ` of `G` slides past the image of that of `F`.
     rw [reassoc_of% (mapRightDualIso_inv_naturality (F := G) (F.mapRightDualIso X).hom)]
 
-/-- **A pivotal functor preserves the right trace**: the right trace of `F.map f` is the image of
-the right trace of `f`, read in `𝟙_ D ⟶ 𝟙_ D` through the unit comparison of `F`. -/
+/-- *A pivotal functor preserves the right trace*: the right trace of {lean}`F.map f` is the image
+of the right trace of {lean}`f`, read in $`𝟙_D \longrightarrow 𝟙_D` through the unit comparison of
+{lean}`F`. -/
 theorem rightTrace_map [F.IsPivotal] {X : C} (f : X ⟶ X) :
     rightTrace (F.map f) = ε F ≫ F.map (rightTrace f) ≫ η F := by
   rw [rightTrace_eq_pivotalIsoApp, rightTrace_eq_pivotalIsoApp]
@@ -162,8 +171,9 @@ theorem rightTrace_map [F.IsPivotal] {X : C} (f : X ⟶ X) :
   -- The comparison `δ_X` now slides around the loop and cancels against its inverse.
   rw [← whisker_exchange_assoc, ← whisker_exchange_assoc, whiskerLeft_inv_hom_assoc]
 
-/-- **A pivotal functor preserves the left trace**: the left trace of `F.map f` is the image of
-the left trace of `f`, read in `𝟙_ D ⟶ 𝟙_ D` through the unit comparison of `F`. -/
+/-- *A pivotal functor preserves the left trace*: the left trace of {lean}`F.map f` is the image of
+the left trace of {lean}`f`, read in $`𝟙_D \longrightarrow 𝟙_D` through the unit comparison of
+{lean}`F`. -/
 theorem leftTrace_map [F.IsPivotal] {X : C} (f : X ⟶ X) :
     leftTrace (F.map f) = ε F ≫ F.map (leftTrace f) ≫ η F := by
   rw [← rightTrace_rightAdjointMate, ← rightTrace_rightAdjointMate, ← F.rightTrace_map,
@@ -198,8 +208,9 @@ section Braided
 variable [BraidedCategory C] [RightRigidCategory C] [BraidedCategory D] [RightRigidCategory D]
 variable (F : C ⥤ D) [F.Braided]
 
-/-- A braided functor carries the Drinfeld isomorphism of `X` to that of `F.obj X`, transported
-along the comparisons `δ_X : F.obj Xᘁ ≅ (F.obj X)ᘁ` and `δ_{Xᘁ}`. -/
+/-- A braided functor carries the Drinfeld isomorphism of {lean}`X` to that of {lean}`F.obj X`,
+transported along the comparisons $`\delta_X \colon F(X^\vee) \cong F(X)^\vee` and
+$`\delta_{X^\vee}`. -/
 @[reassoc]
 theorem map_drinfeldIso_hom_comp_mapRightDualIso_hom (X : C) :
     F.map (drinfeldIso X).hom ≫ (F.mapRightDualIso Xᘁ).hom =
@@ -215,16 +226,17 @@ theorem map_drinfeldIso_hom_comp_mapRightDualIso_hom (X : C) :
     reassoc_of% h, LaxBraided.braided_assoc, drinfeldIso_hom_comp_evaluation,
     BraidedCategory.braiding_naturality_right_assoc]
 
-/-- A braided functor carries the Drinfeld isomorphism of `X` to that of `F.obj X` along the
-bidual comparison `κ_X : F.obj Xᘁᘁ ≅ (F.obj X)ᘁᘁ`: `F.map u_X ≫ κ_X = u_{F X}`. -/
+/-- A braided functor carries the Drinfeld isomorphism of {lean}`X` to that of {lean}`F.obj X` along
+the bidual comparison $`\kappa_X \colon F(X^{\vee\vee}) \cong F(X)^{\vee\vee}`:
+$`F(u_X) \gg \kappa_X = u_{F X}`. -/
 @[reassoc]
 theorem map_drinfeldIso_hom_comp_mapDoubleRightDualIso_hom (X : C) :
     F.map (drinfeldIso X).hom ≫ (F.mapDoubleRightDualIso X).hom = (drinfeldIso (F.obj X)).hom := by
   rw [mapDoubleRightDualIso_hom, map_drinfeldIso_hom_comp_mapRightDualIso_hom_assoc,
     ← comp_rightAdjointMate, Iso.inv_hom_id, rightAdjointMate_id, Category.comp_id]
 
-/-- A braided functor carries the inverse Drinfeld isomorphism of `X` to that of `F.obj X`, after
-the bidual comparison: `F.map u_X⁻¹ = κ_X ≫ u_{F X}⁻¹`. -/
+/-- A braided functor carries the inverse Drinfeld isomorphism of {lean}`X` to that of
+{lean}`F.obj X`, after the bidual comparison: $`F(u_X^{-1}) = \kappa_X \gg u_{F X}^{-1}`. -/
 theorem map_drinfeldIso_inv (X : C) :
     F.map (drinfeldIso X).inv =
       (F.mapDoubleRightDualIso X).hom ≫ (drinfeldIso (F.obj X)).inv := by

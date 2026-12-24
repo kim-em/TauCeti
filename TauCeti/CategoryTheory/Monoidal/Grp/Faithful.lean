@@ -7,34 +7,41 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Grp.OfMap
 import TauCeti.CategoryTheory.Monoidal.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoid and group objects along faithful monoidal functors
 
-Let `F : C ⥤ D` be a faithful monoidal functor and `X : C`. Mathlib pulls a monoid object
-structure on `F.obj X` back to `X` when `F` is fully faithful
-(`CategoryTheory.Functor.FullyFaithful.monObj`). If `F` is only faithful, the same works as soon as
-the unit and the multiplication of `F.obj X` are images under `F` of morphisms `𝟙_ C ⟶ X` and
-`X ⊗ X ⟶ X`, and similarly for the inverse of a group object: the axioms hold on `X` because they
-hold after applying `F` (`CategoryTheory.Functor.map_one_mul` and its companions). The
-construction follows Mathlib's `CategoryTheory.Functor.FullyFaithful.monObj` and
-`CategoryTheory.Functor.FullyFaithful.grpObj`.
-Faithfulness also makes the structure on `X` unique, and it reflects commutativity and
-homomorphisms.
+Let $`F : C \to D` be a faithful monoidal functor and $`X : C`. Mathlib pulls a monoid object
+structure on $`F(X)` back to $`X` when $`F` is fully faithful
+({name}`CategoryTheory.Functor.FullyFaithful.monObj`). If $`F` is only faithful, the same works as
+soon as the unit and the multiplication of $`F(X)` are images under $`F` of morphisms
+$`𝟙_C \longrightarrow X` and $`X \otimes X \longrightarrow X`, and similarly for the inverse of a
+group object: the axioms hold on $`X` because they hold after applying $`F`
+({name}`CategoryTheory.Functor.map_one_mul` and its companions). The construction follows Mathlib's
+{name}`CategoryTheory.Functor.FullyFaithful.monObj` and
+{name}`CategoryTheory.Functor.FullyFaithful.grpObj`. Faithfulness also makes the structure on $`X`
+unique, and it reflects commutativity and homomorphisms.
 
 This is the formal part of descent of group objects: for a base change functor along a morphism
 of effective descent, the morphism-descent theorem supplies the required morphisms.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.monObjOfFaithful`, `CategoryTheory.Functor.grpObjOfFaithful`: the monoid
-  (group) object structure on `X` whose structure morphisms are given lifts of those of `F.obj X`.
-* `CategoryTheory.Functor.monObjObj_monObjOfFaithful`,
-  `CategoryTheory.Functor.grpObjObj_grpObjOfFaithful`: its image under `F` is the given structure.
-* `CategoryTheory.Functor.monObjObj_injective`, `CategoryTheory.Functor.grpObjObj_injective`: a
-  faithful monoidal functor is injective on monoid (group) object structures.
-* `CategoryTheory.Functor.isMonHom_map_iff`, `CategoryTheory.Functor.isCommMonObj_obj_iff`:
-  a faithful monoidal functor reflects homomorphisms and commutativity.
+* {forward}`CategoryTheory.Functor.monObjOfFaithful`,
+  {forward}`CategoryTheory.Functor.grpObjOfFaithful`: the monoid (group) object structure on $`X`
+  whose structure morphisms are given lifts of those of $`F(X)`.
+* {forward}`CategoryTheory.Functor.monObjObj_monObjOfFaithful`,
+  {forward}`CategoryTheory.Functor.grpObjObj_grpObjOfFaithful`: its image under $`F` is the given
+  structure.
+* {forward}`CategoryTheory.Functor.monObjObj_injective`,
+  {forward}`CategoryTheory.Functor.grpObjObj_injective`: a faithful monoidal functor is injective on
+  monoid (group) object structures.
+* {forward}`CategoryTheory.Functor.isMonHom_map_iff`,
+  {forward}`CategoryTheory.Functor.isCommMonObj_obj_iff`: a faithful monoidal functor reflects
+  homomorphisms and commutativity.
 -/
 
 public section
@@ -56,8 +63,8 @@ section OplaxMonoidal
 
 variable [F.OplaxMonoidal] [F.Faithful]
 
-/-- Pull back a monoid object along a faithful oplax monoidal functor `F`, given lifts `one` and
-`mul` of the unit and the multiplication of `F.obj X`. -/
+/-- Pull back a monoid object along a faithful oplax monoidal functor {lean}`F`, given lifts
+{name}`one` and {name}`mul` of the unit and the multiplication of {lean}`F.obj X`. -/
 @[simps]
 abbrev monObjOfFaithful (X : C) [MonObj (F.obj X)] (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X)
     (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
@@ -72,8 +79,9 @@ end OplaxMonoidal
 
 variable [F.Monoidal]
 
-/-- The image under `F` of the monoid object structure `F.monObjOfFaithful X one mul _ _` is the
-monoid object structure of `F.obj X` it was built from. -/
+/-- The image under {lean}`F` of the monoid object structure
+{lean}`F.monObjOfFaithful X one mul _ _` is the monoid object structure of {lean}`F.obj X` it was
+built from. -/
 theorem monObjObj_monObjOfFaithful [F.Faithful] (X : C) [MonObj (F.obj X)] (one : 𝟙_ C ⟶ X)
     (mul : X ⊗ X ⟶ X) (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) :
@@ -117,8 +125,9 @@ section OplaxMonoidal
 
 variable [F.OplaxMonoidal] [F.Faithful]
 
-/-- Pull back a group object along a faithful oplax monoidal functor `F`, given lifts `one`, `mul`
-and `inv` of the unit, the multiplication and the inverse of `F.obj X`. -/
+/-- Pull back a group object along a faithful oplax monoidal functor {lean}`F`, given lifts
+{name}`one`, {name}`mul` and {name}`inv` of the unit, the multiplication and the inverse of
+{lean}`F.obj X`. -/
 @[simps]
 abbrev grpObjOfFaithful (X : C) [GrpObj (F.obj X)] (one : 𝟙_ C ⟶ X) (mul : X ⊗ X ⟶ X)
     (inv : X ⟶ X) (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
@@ -133,8 +142,9 @@ end OplaxMonoidal
 
 variable [F.Monoidal] [F.Faithful]
 
-/-- The image under `F` of the group object structure `F.grpObjOfFaithful X one mul inv _ _ _` is
-the group object structure of `F.obj X` it was built from. -/
+/-- The image under {lean}`F` of the group object structure
+{lean}`F.grpObjOfFaithful X one mul inv _ _ _` is the group object structure of {lean}`F.obj X` it
+was built from. -/
 theorem grpObjObj_grpObjOfFaithful (X : C) [GrpObj (F.obj X)] (one : 𝟙_ C ⟶ X)
     (mul : X ⊗ X ⟶ X) (inv : X ⟶ X) (h_one : F.map one = OplaxMonoidal.η F ≫ η[F.obj X])
     (h_mul : F.map mul = δ F X X ≫ μ[F.obj X]) (h_inv : F.map inv = ι[F.obj X]) :

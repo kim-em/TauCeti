@@ -20,31 +20,31 @@ closed field $`k`, with finitely many simple classes and finite-dimensional morp
 fusion category is (simplicity of the unit is not needed). Let $`D` be a $`k`-linear monoidal
 category with bilinear tensor product and finite biproducts, which need be neither rigid nor
 abelian, and let
-`F : C ⥤ D` be a strong monoidal, additive, $`k`-linear functor. For $`V : D` the object
+$`F : C \to D` be a strong monoidal, additive, $`k`-linear functor. For $`V : D` the object
 
-`I_F V = ⨁ S, F S ⊗ V ⊗ F Sᘁ`,
+$`I_F(V) = \bigoplus_S F(S) \otimes V \otimes F(S^\vee)`,
 
 summed over the simple classes $`S` of $`C`, carries a canonical half-braiding relative to $`F`, and
-$`V \mapsto I_F V` is a functor `D ⥤ Z(F)` into the centre of $`F`
+$`V \mapsto I_F V` is a functor $`D \to Z(F)` into the centre of $`F`
 ({name}`CategoryTheory.Functor.RelativeCenter`), the induction functor of $`F`. Mathematically it is
-right adjoint to the forgetful functor `Z(F) ⥤ D`; for $`F` the identity it is the induction functor
-{name}`CategoryTheory.Center.induction` into the Drinfeld centre, whose construction this file
-follows with $`F` inserted. Compared with the coinduction functor, the left adjoint of the forgetful
-functor, it shows that every object of $`Z(F)` is projective relative to the central comonad when
-the global dimension of $`C` is nonzero, which is the input for the vanishing of the Davydov–Yetter
-cohomology of $`F`. This file constructs the functor, not the adjunction.
+right adjoint to the forgetful functor $`Z(F) \to D`; for $`F` the identity it is the induction
+functor {name}`CategoryTheory.Center.induction` into the Drinfeld centre, whose construction this
+file follows with $`F` inserted. Compared with the coinduction functor, the left adjoint of the
+forgetful functor, it shows that every object of $`Z(F)` is projective relative to the central
+comonad when the global dimension of $`C` is nonzero, which is the input for the vanishing of the
+Davydov–Yetter cohomology of $`F`. This file constructs the functor, not the adjunction.
 
 The component of the half-braiding $`I_F V \otimes F U \longrightarrow F U \otimes I_F V` from the
 summand of $`S` to that of $`T` is, up to associators,
 
-`∑ i, (F bᵢ ≫ δ) ▷ V ▷ F Sᘁ ▷ F U ≫ F U ◁ F T ◁ V ◁ (μ ≫ F m(bᵢ*))`,
+$`\sum_i (F(b_i) \gg \delta) \triangleright V \triangleright F(S^\vee) \triangleright F(U) \gg F(U) \triangleleft F(T) \triangleleft V \triangleleft (\mu \gg F(m(b_i^*)))`,
 
 where $`b_i` runs over a basis of $`S \longrightarrow U \otimes T` in $`C`, $`b_i^*` over the dual
-basis of $`U \otimes T \longrightarrow S`, `m(g) : Sᘁ ⊗ U ⟶ Tᘁ` is the mate
-{name}`CategoryTheory.Center.inductionMate` of $`g`, and $`\mu` and $`\delta` are the tensor
+basis of $`U \otimes T \longrightarrow S`, $`m(g) : S^\vee \otimes U \longrightarrow T^\vee` is the
+mate {name}`CategoryTheory.Center.inductionMate` of $`g`, and $`\mu` and $`\delta` are the tensor
 comparisons of $`F`. The dual bases live in $`C`, so the arguments for the Drinfeld centre apply:
-naturality in $`U` is the naturality of the canonical element `∑ i, bᵢ* ⊗ bᵢ`, and compatibility
-with the tensorator of $`F` follows from the computation of the canonical element of
+naturality in $`U` is the naturality of the canonical element $`\sum_i b_i^* \otimes b_i`, and
+compatibility with the tensorator of $`F` follows from the computation of the canonical element of
 $`S \longrightarrow U \otimes U' \otimes R` through the simple constituents of $`U' \otimes R`. At
 the unit of $`C` the components are the unitors conjugated by the unit of $`F`. Since $`C` is left
 rigid, the family is invertible ({name}`CategoryTheory.Functor.RelativeHalfBraiding.ofHom`).
@@ -57,13 +57,14 @@ rigid, the family is invertible ({name}`CategoryTheory.Functor.RelativeHalfBraid
   half-braiding, independent of the chosen basis by
   {forward}`CategoryTheory.Functor.RelativeCenter.inductionβComponent_eq`;
 * {forward}`CategoryTheory.Functor.RelativeCenter.inductionObj` and
-  {forward}`CategoryTheory.Functor.RelativeCenter.inductionβHom`: the object `⨁ S, F S ⊗ V ⊗ F Sᘁ`
-  and its half-braiding, characterized by its components
+  {forward}`CategoryTheory.Functor.RelativeCenter.inductionβHom`: the object
+  $`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)` and its half-braiding, characterized by its
+  components
   ({forward}`CategoryTheory.Functor.RelativeCenter.ι_whiskerRight_inductionβHom_whiskerLeft_π`);
 * {forward}`CategoryTheory.Functor.RelativeCenter.inductionHalfBraiding` and
   {forward}`CategoryTheory.Functor.RelativeCenter.inductionCenterObj`: the resulting object of
   $`Z(F)`;
-* {forward}`CategoryTheory.Functor.RelativeCenter.induction`: the induction functor `D ⥤ Z(F)`,
+* {forward}`CategoryTheory.Functor.RelativeCenter.induction`: the induction functor $`D \to Z(F)`,
   additive and $`k`-linear.
 
 ## References
@@ -134,10 +135,11 @@ variable (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] (V : D)
 
 /-- The building block of the half-braiding of the induced object: for
 $`g : Y \otimes B \longrightarrow A` and $`f : A \longrightarrow Y' \otimes B` in {lean}`C`, the
-morphism `(F A ⊗ V ⊗ F Aᘁ) ⊗ F Y ⟶ F Y' ⊗ F B ⊗ V ⊗ F Bᘁ` of {lean}`D` which applies the image of
-$`f` to `F A` and the image of the mate {lean}`Aᘁ ⊗ Y ⟶ Bᘁ` of $`g`
-({name}`CategoryTheory.Center.inductionMate`) to the remaining factors, through the tensor
-comparisons of {lean}`F`. It is {lean}`k`-bilinear in $`g` and $`f`. -/
+morphism
+$`(F(A) \otimes V \otimes F(A^\vee)) \otimes F(Y) \longrightarrow F(Y') \otimes F(B) \otimes V \otimes F(B^\vee)`
+of {lean}`D` which applies the image of $`f` to $`F(A)` and the image of the mate
+{lean}`Aᘁ ⊗ Y ⟶ Bᘁ` of $`g` ({name}`CategoryTheory.Center.inductionMate`) to the remaining factors,
+through the tensor comparisons of {lean}`F`. It is {lean}`k`-bilinear in $`g` and $`f`. -/
 def inductionTerm {A B Y Y' : C} :
     (Y ⊗ B ⟶ A) →ₗ[k] (A ⟶ Y' ⊗ B) →ₗ[k]
       ((F.obj A ⊗ V ⊗ F.obj Aᘁ) ⊗ F.obj Y ⟶ F.obj Y' ⊗ F.obj B ⊗ V ⊗ F.obj Bᘁ) :=
@@ -148,8 +150,8 @@ def inductionTerm {A B Y Y' : C} :
     (fun g f₁ f₂ ↦ by simp [monoidalComp])
     (fun c g f ↦ by simp [monoidalComp])
 
-/-- {name}`inductionTerm` applies the image of {lean}`f` to `F A` and the image of the mate of
-{lean}`g` to `F Aᘁ ⊗ F Y`. -/
+/-- {name}`inductionTerm` applies the image of {lean}`f` to $`F(A)` and the image of the mate of
+{lean}`g` to $`F(A^\vee) \otimes F(Y)`. -/
 theorem inductionTerm_apply {A B Y Y' : C} (g : Y ⊗ B ⟶ A) (f : A ⟶ Y' ⊗ B) :
     inductionTerm k F V g f = 𝟙 _ ⊗≫ (F.map f ≫ δ F Y' B) ▷ V ▷ F.obj Aᘁ ▷ F.obj Y ⊗≫
       F.obj Y' ◁ F.obj B ◁ V ◁ (μ F Aᘁ Y ≫ F.map (Center.inductionMate k Y g)) :=
@@ -258,10 +260,12 @@ variable {D : Type u₂} [Category.{v₂} D] [Preadditive D] [CategoryTheory.Lin
   [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D]
 variable (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] (V : D)
 
-/-- The component `(F S ⊗ V ⊗ F Sᘁ) ⊗ F U ⟶ F U ⊗ F T ⊗ V ⊗ F Tᘁ` of the half-braiding of
-`inductionObj F V`, for simple classes {lean}`S` and {lean}`T`: the sum of {name}`inductionTerm`
-over a basis of $`S \longrightarrow U \otimes T` and its dual basis. It does not depend on the basis
-({forward}`inductionβComponent_eq`). -/
+/-- The component
+$`(F(S) \otimes V \otimes F(S^\vee)) \otimes F(U) \longrightarrow F(U) \otimes F(T) \otimes V \otimes F(T^\vee)`
+of the half-braiding of {forward}`CategoryTheory.Functor.RelativeCenter.inductionObj` at
+{lean}`F` and {lean}`V`, for simple classes {lean}`S` and {lean}`T`: the sum of
+{name}`inductionTerm` over a basis of $`S \longrightarrow U \otimes T` and its dual basis. It does
+not depend on the basis ({forward}`inductionβComponent_eq`). -/
 def inductionβComponent (U : C) (S T : SimpleClasses C) :
     (F.obj S.repr ⊗ V ⊗ F.obj S.reprᘁ) ⊗ F.obj U ⟶ F.obj U ⊗ F.obj T.repr ⊗ V ⊗ F.obj T.reprᘁ :=
   ∑ i, inductionTerm k F V ((Module.finBasis k (S.repr ⟶ U ⊗ T.repr)).homDual i)
@@ -321,12 +325,14 @@ theorem whiskerLeft_μ_comp_inductionβComponent_tensor (Y Z : C) (S R : SimpleC
 
 variable [HasFiniteBiproducts D]
 
-/-- The summand `F S ⊗ V ⊗ F Sᘁ` of `inductionObj F V` indexed by the simple class {lean}`S`. -/
+/-- The summand $`F(S) \otimes V \otimes F(S^\vee)` of {forward_lean}`inductionObj F V`
+indexed by the simple class {lean}`S`. -/
 abbrev inductionSummand (S : SimpleClasses C) : D :=
   F.obj S.repr ⊗ V ⊗ F.obj S.reprᘁ
 
-/-- The object `⨁ S, F S ⊗ V ⊗ F Sᘁ` of {lean}`D`, summed over the simple classes $`S` of {lean}`C`.
-It underlies the image of {lean}`V` under the induction functor of {lean}`F`. -/
+/-- The object $`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)` of {lean}`D`, summed over the simple
+classes $`S` of {lean}`C`. It underlies the image of {lean}`V` under the induction functor of
+{lean}`F`. -/
 abbrev inductionObj : D :=
   ⨁ inductionSummand F V
 
@@ -397,8 +403,9 @@ theorem inductionβHom_tensorUnit :
   · rw [biproduct.ι_π_ne _ h, inductionβComponent_tensorUnit_of_ne k F V h]
     simp
 
-/-- The morphism `⨁ S, F S ⊗ V ⊗ F Sᘁ ⟶ ⨁ S, F S ⊗ V' ⊗ F Sᘁ` induced by
-$`h : V \longrightarrow V'`. -/
+/-- The morphism
+$`\bigoplus_S F(S) \otimes V \otimes F(S^\vee) \longrightarrow \bigoplus_S F(S) \otimes V' \otimes F(S^\vee)`
+induced by $`h : V \longrightarrow V'`. -/
 abbrev inductionMap {V V' : D} (h : V ⟶ V') : inductionObj F V ⟶ inductionObj F V' :=
   biproduct.map fun S ↦ F.obj S.repr ◁ h ▷ F.obj S.reprᘁ
 
@@ -416,9 +423,10 @@ theorem inductionMap_whiskerRight_comp_inductionβHom {V' : D} (h : V ⟶ V') (U
 
 variable [LeftRigidCategory C]
 
-/-- The half-braiding relative to {lean}`F` of `inductionObj F V = ⨁ S, F S ⊗ V ⊗ F Sᘁ`. Its
-components are {lean}`inductionβHom k F V`, and its inverse components are obtained from them using
-left duals ({name}`CategoryTheory.Functor.RelativeHalfBraiding.ofHom`). -/
+/-- The half-braiding relative to {lean}`F` of
+$`\operatorname{inductionObj}(F, V) = \bigoplus_S F(S) \otimes V \otimes F(S^\vee)`. Its components
+are {lean}`inductionβHom k F V`, and its inverse components are obtained from them using left duals
+({name}`CategoryTheory.Functor.RelativeHalfBraiding.ofHom`). -/
 def inductionHalfBraiding : F.RelativeHalfBraiding (inductionObj F V) :=
   RelativeHalfBraiding.ofHom (inductionβHom_tensorUnit k F V) (inductionβHom_tensor k F V)
     (inductionβHom_naturality k F V)
@@ -429,8 +437,8 @@ theorem inductionHalfBraiding_β_hom (U : C) :
     ((inductionHalfBraiding k F V).β U).hom = inductionβHom k F V U :=
   RelativeHalfBraiding.ofHom_β_hom _ _ _ U
 
-/-- The object `⨁ S, F S ⊗ V ⊗ F Sᘁ` of the centre of {lean}`F`, with the half-braiding
-{name}`inductionHalfBraiding`. -/
+/-- The object $`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)` of the centre of {lean}`F`, with the
+half-braiding {name}`inductionHalfBraiding`. -/
 @[expose]
 def inductionCenterObj : F.RelativeCenter :=
   ⟨inductionObj F V, inductionHalfBraiding k F V⟩
@@ -447,10 +455,10 @@ theorem inductionCenterObj_halfBraiding :
     (inductionCenterObj k F V).halfBraiding = inductionHalfBraiding k F V :=
   rfl
 
-/-- The *induction functor* `D ⥤ Z(F)` of a tensor functor {lean}`F` out of a fusion category: it
-sends $`V` to `⨁ S, F S ⊗ V ⊗ F Sᘁ`, summed over the simple classes $`S` of {lean}`C`, with the
-half-braiding {name}`inductionHalfBraiding` built from dual bases of the spaces
-$`S \longrightarrow U \otimes T` of {lean}`C`. -/
+/-- The *induction functor* $`D \to Z(F)` of a tensor functor {lean}`F` out of a fusion category: it
+sends $`V` to $`\bigoplus_S F(S) \otimes V \otimes F(S^\vee)`, summed over the simple classes $`S`
+of {lean}`C`, with the half-braiding {name}`inductionHalfBraiding` built from dual bases of the
+spaces $`S \longrightarrow U \otimes T` of {lean}`C`. -/
 @[expose]
 def induction : D ⥤ F.RelativeCenter where
   obj V := inductionCenterObj k F V

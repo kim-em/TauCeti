@@ -14,41 +14,46 @@ import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Nakayama
 import TauCeti.CategoryTheory.Preadditive.ModCat.Semisimple
 import TauCeti.CategoryTheory.Preadditive.ModCat.LeftPerfect.TNilpotent
 import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal subobjects and left perfect categories
 
-The radical `J(C)` of a preadditive category acts inside every maximal subobject of a module.
-Hence, if every nonzero module `M : ModCat.{v} C` has a maximal subobject, then `J(C) · M ≠ M` for
-every nonzero `M`, and Nakayama's lemma for all modules makes `J(C)` T-nilpotent. A semilocal
-category all of whose nonzero modules have maximal subobjects is therefore left perfect.
+The radical $`J(C)` of a preadditive category acts inside every maximal subobject of a module.
+Hence, if every nonzero module $`M` in {name (full := TauCeti.ModCat)}`ModCat` over $`C` (universe
+$`v`) has a maximal subobject, then $`J(C) \cdot M \ne M` for every nonzero $`M`, and Nakayama's
+lemma for all modules makes $`J(C)` T-nilpotent. A semilocal category all of whose nonzero modules
+have maximal subobjects is therefore left perfect.
 
-Conversely, over a semilocal category the quotient `M ⧸ J(C) · M` of a module `M` is semisimple, so
-it has a simple quotient as soon as it is nonzero, and the kernel of `M ⟶ M ⧸ J(C) · M ⟶ S` onto
-such a simple quotient `S` is a maximal subobject of `M`. Over a left perfect category,
-`J(C) · M ≠ M` for every nonzero module `M` by Nakayama's lemma for all modules, so every nonzero
-module has a maximal subobject.
+Conversely, over a semilocal category the quotient $`M / J(C) \cdot M` of a module $`M` is
+semisimple, so it has a simple quotient as soon as it is nonzero, and the kernel of
+$`M \longrightarrow M / J(C) \cdot M \longrightarrow S` onto such a simple quotient $`S` is a
+maximal subobject of $`M`. Over a left perfect category, $`J(C) \cdot M \ne M` for every nonzero
+module $`M` by Nakayama's lemma for all modules, so every nonzero module has a maximal subobject.
 
 ## Main results
 
-* `TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_isCoatom`: if every nonzero module
-  `M : ModCat.{v} C` has a maximal subobject, then `J(C)` is T-nilpotent.
-* `TauCeti.IsLeftPerfectCategory.of_forall_exists_isCoatom`: a semilocal category all of whose
-  nonzero modules have maximal subobjects is left perfect.
-* `TauCeti.ModCat.exists_isCoatom_of_jacobson_smul_ne_top`: over a semilocal category, a module
-  `M` with `J(C) · M ≠ M` has a maximal subobject.
-* `TauCeti.IsLeftPerfectCategory.exists_isCoatom`: over a left perfect category, every nonzero
-  module has a maximal subobject.
+* {forward}`TauCeti.isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_isCoatom`: if every nonzero
+  module $`M` in {name (full := TauCeti.ModCat)}`ModCat` over $`C` (universe $`v`) has a maximal
+  subobject, then $`J(C)` is T-nilpotent.
+* {forward}`TauCeti.IsLeftPerfectCategory.of_forall_exists_isCoatom`: a semilocal category all of
+  whose nonzero modules have maximal subobjects is left perfect.
+* {forward}`TauCeti.ModCat.exists_isCoatom_of_jacobson_smul_ne_top`: over a semilocal category, a
+  module $`M` with $`J(C) \cdot M \ne M` has a maximal subobject.
+* {forward}`TauCeti.IsLeftPerfectCategory.exists_isCoatom`: over a left perfect category, every
+  nonzero module has a maximal subobject.
 
 ## References
 
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer
   (1992), Theorem 28.4, (b) and (c), and the proof of (c) implies (b), p. 316, for rings, using
   Lemma 28.3.
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), Theorem P.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
-  Fund. Math. 96 (1977), Theorem 5.4, for covariant functors, applied here to `Cᵒᵖ`.
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
+  Fund. Math. 96 (1977), Theorem 5.4, for covariant functors, applied here to $`C^{\mathrm{op}}`.
 -/
 
 public section
@@ -61,9 +66,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **Maximal subobjects force T-nilpotence of the radical.** If every nonzero module
-`M : ModCat.{v} C` has a maximal subobject, where `v` is the universe of the morphisms of `C`,
-then the radical `J(C)` is T-nilpotent. -/
+/-- *Maximal subobjects force T-nilpotence of the radical.* If every nonzero module $`M` in
+{name (full := TauCeti.ModCat)}`ModCat` over $`C` (universe $`v`) has a maximal subobject, where
+$`v` is the universe of the morphisms of {lean}`C`, then the radical $`J(C)` is T-nilpotent. -/
 theorem isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_isCoatom
     (h : ∀ M : ModCat.{v} C, ¬ IsZero M → ∃ N : Subobject M, IsCoatom N) :
     (jacobsonRadicalIdeal C).toLeftMorphismIdeal.IsTNilpotent := by
@@ -75,16 +80,17 @@ theorem isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_isCoatom
   -- `J(C) · M` lies in the maximal submodule `e.symm N`, but it is all of `M`.
   exact hN'.ne_top (top_le_iff.1 (hM ▸ hN'.jacobson_smul_le))
 
-/-- **A semilocal category whose nonzero modules have maximal subobjects is left perfect.** If
-`C` is semilocal and every nonzero module `M : ModCat.{v} C` has a maximal subobject, where `v`
-is the universe of the morphisms of `C`, then `C` is left perfect. -/
+/-- *A semilocal category whose nonzero modules have maximal subobjects is left perfect.* If
+{lean}`C` is semilocal and every nonzero module $`M` in {name (full := TauCeti.ModCat)}`ModCat` over
+$`C` (universe $`v`) has a maximal subobject, where $`v` is the universe of the morphisms of
+{lean}`C`, then {lean}`C` is left perfect. -/
 theorem IsLeftPerfectCategory.of_forall_exists_isCoatom [IsSemilocalCategory C]
     (h : ∀ M : ModCat.{v} C, ¬ IsZero M → ∃ N : Subobject M, IsCoatom N) :
     IsLeftPerfectCategory C where
   isTNilpotent := isTNilpotent_jacobsonRadicalIdeal_of_forall_exists_isCoatom h
 
-/-- **Maximal subobjects over a semilocal category.** Over a semilocal category `C`, a module
-`M : ModCat.{v} C` with `J(C) · M ≠ M` has a maximal subobject. -/
+/-- *Maximal subobjects over a semilocal category.* Over a semilocal category {lean}`C`, a module
+{lean}`M : ModCat.{v} C` with $`J(C) \cdot M \ne M` has a maximal subobject. -/
 theorem ModCat.exists_isCoatom_of_jacobson_smul_ne_top [IsSemilocalCategory C] {M : ModCat.{v} C}
     (hM : (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M ≠ ⊤) :
     ∃ N : Subobject M, IsCoatom N := by
@@ -105,8 +111,8 @@ theorem ModCat.exists_isCoatom_of_jacobson_smul_ne_top [IsSemilocalCategory C] {
   have := Submodule.simple_cokernel_ι_of_isCoatom hT
   exact ⟨_, isCoatom_kernelSubobject (cokernel.π K.ι ≫ cokernel.π T.ι)⟩
 
-/-- **Maximal subobjects over a left perfect category.** Over a left perfect category `C`, every
-nonzero module `M : ModCat.{v} C` has a maximal subobject. -/
+/-- *Maximal subobjects over a left perfect category.* Over a left perfect category {lean}`C`, every
+nonzero module {lean}`M : ModCat.{v} C` has a maximal subobject. -/
 theorem IsLeftPerfectCategory.exists_isCoatom [IsLeftPerfectCategory C] {M : ModCat.{v} C}
     (hM : ¬ IsZero M) : ∃ N : Subobject M, IsCoatom N :=
   ModCat.exists_isCoatom_of_jacobson_smul_ne_top fun h ↦

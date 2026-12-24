@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.Monoidal.Presentation.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.CategoryTheory.Quotient.Monoidal.Functor
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpretations of monoidal presentations
@@ -20,20 +23,21 @@ extension to the free monoidal category identifies each specified pair of morphi
 interpretations form a full subgroupoid of the groupoid of all interpretations: a morphism
 still consists of objectwise isomorphisms commuting with coupons.
 
-`TauCeti.TensorSignature.Presented.equivModels` identifies this groupoid with the core of strong
-monoidal functors out of the presented category. Its functor restricts to generators, and every
-model is realized by its quotient lift. Targets may be non-strict, and neither object generators
-nor coupons are required to be finite or nonempty.
+{forward}`TauCeti.TensorSignature.Presented.equivModels` identifies this groupoid with the core of
+strong monoidal functors out of the presented category. Its functor restricts to generators, and
+every model is realized by its quotient lift. Targets may be non-strict, and neither object
+generators nor coupons are required to be finite or nonempty.
 
 The construction uses the free monoidal interpretation equivalence
-`TauCeti.TensorSignature.Interpretation.equivCoreMonoidalFunctor` and the lifting of natural
-isomorphisms through `CategoryTheory.Quotient`, so the monoidal comparisons are retained. It
-parallels the braided statement `TauCeti.TensorSignature.PresentedBraided.equivModels`.
+{name}`TauCeti.TensorSignature.Interpretation.equivCoreMonoidalFunctor` and the lifting of natural
+isomorphisms through {name}`CategoryTheory.Quotient`, so the monoidal comparisons are retained. It
+parallels the braided statement
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Presentation.Braided.Interpretation")}`TauCeti.TensorSignature.PresentedBraided.equivModels`.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §1.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §1.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §3.1.
 -/
 
@@ -73,7 +77,7 @@ theorem monoidalRelations_iff_of_hom {I J : Interpretation S D} (φ : I ⟶ J) :
 instance : (monoidalRelations R D).IsClosedUnderIsomorphisms where
   of_iso e := (monoidalRelations_iff_of_hom e.hom).mp
 
-/-- The full subgroupoid of interpretations satisfying the monoidal relations `R`. -/
+/-- The full subgroupoid of interpretations satisfying the monoidal relations {lean}`R`. -/
 abbrev MonoidalModel := (monoidalRelations R D).FullSubcategory
 
 end Interpretation
@@ -155,7 +159,7 @@ noncomputable def liftRestrictionIso (I : MonoidalModel R D) :
     ((Interpretation.restriction S D).mapIso (Core.isoMk e') ≪≫
       ((unitIso S D).app I.obj).symm)
 
-/-- At each generating object, the comparison of `liftRestrictionIso` is the identity. -/
+/-- At each generating object, the comparison of {name}`liftRestrictionIso` is the identity. -/
 @[simp]
 theorem liftRestrictionIso_hom_hom_iso (I : MonoidalModel R D) (a : S.Obj) :
     (liftRestrictionIso R D I).hom.hom.iso a = Iso.refl (I.obj.obj a) := by
@@ -171,7 +175,8 @@ theorem liftRestrictionIso_hom_hom_iso (I : MonoidalModel R D) (a : S.Obj) :
   refine (congrArg (_ ≫ ·) (congrArg Iso.hom (unitIso_inv_app_iso I.obj a))).trans ?_
   exact (Category.comp_id _).trans (CategoryTheory.Quotient.lift.isLift_hom _ _ _ _)
 
-/-- At each generating object, the inverse comparison of `liftRestrictionIso` is the identity. -/
+/-- At each generating object, the inverse comparison of {name}`liftRestrictionIso` is the identity.
+-/
 @[simp]
 theorem liftRestrictionIso_inv_hom_iso (I : MonoidalModel R D) (a : S.Obj) :
     (liftRestrictionIso R D I).inv.hom.iso a = Iso.refl (I.obj.obj a) := by

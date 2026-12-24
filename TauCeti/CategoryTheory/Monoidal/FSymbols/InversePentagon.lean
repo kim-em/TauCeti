@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pentagon for inverse F-matrices
 
-The F-matrices express left-associated fusion bases in right-associated ones. This file
-derives the pentagon equation for their inverses (`TauCeti.FSymbols.pentagon_inv`) from the
-pentagon for F and the two inverse laws. The intended use is the construction of the monoidal
-structure on `TauCeti.FSymbols.Model`, whose proposed forward associator uses transposed
-inverse F-matrices.
+The F-matrices express left-associated fusion bases in right-associated ones. This file derives the
+pentagon equation for their inverses ({forward}`TauCeti.FSymbols.pentagon_inv`) from the pentagon
+for F and the two inverse laws. The intended use is the construction of the monoidal structure on
+{name (scope := "TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Basic")}`TauCeti.FSymbols.Model`,
+whose proposed forward associator uses transposed inverse F-matrices.
 
 The proof regards the five elementary changes of fusion coordinates as equivalences of
 coefficient functions. The F-pentagon identifies the composites along the two paths around
@@ -24,7 +27,7 @@ the coefficient semiring is needed.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, §E.1, equation (177) and Fig. 17a, for the F-matrix convention and pentagon.
 -/
 
@@ -65,8 +68,8 @@ section Reindex
 
 variable {K X Y : Type*} {α β : K → Type*}
 
-/-- Applies a family of equivalences in each fibre, after splitting the coordinates of `X` and
-`Y` into fixed indices in `K` and fibre coordinates. -/
+/-- Applies a family of equivalences in each fibre, after splitting the coordinates of {lean}`X` and
+{lean}`Y` into fixed indices in {lean}`K` and fibre coordinates. -/
 private def fiberwise (eX : X ≃ Σ k, α k) (eY : Y ≃ Σ k, β k)
     (e : ∀ k, (α k → R) ≃ (β k → R)) : (X → R) ≃ (Y → R) :=
   (eX.arrowCongr (.refl R)).trans <| (Equiv.piCurry fun _ _ ↦ R).trans <|

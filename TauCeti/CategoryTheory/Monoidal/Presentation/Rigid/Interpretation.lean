@@ -11,6 +11,9 @@ public import TauCeti.CategoryTheory.Monoidal.Presentation.Rigid
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 public import TauCeti.CategoryTheory.Quotient.Monoidal.Functor
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpretations of rigid presentations
@@ -21,22 +24,23 @@ of morphisms. Such interpretations form a full subgroupoid of the groupoid of al
 interpretations: a morphism still consists of objectwise isomorphisms commuting with coupons,
 extended to formal duals by adjoint mates.
 
-`TauCeti.DualitySignature.PresentedRigid.equivModels` identifies this groupoid with the core of
-strong monoidal functors out of the presented rigid monoidal category. Its functor restricts to
-generators, and every model is realized by its quotient lift. Targets may be non-strict, no
-pivotal structure is involved, and neither object generators nor coupons are required to be
-finite or nonempty. As for the free rigid monoidal category, strong monoidal functors preserve
-chosen duals up to the canonical comparisons, so no separate condition on duals is imposed.
+{forward}`TauCeti.DualitySignature.PresentedRigid.equivModels` identifies this groupoid with the
+core of strong monoidal functors out of the presented rigid monoidal category. Its functor restricts
+to generators, and every model is realized by its quotient lift. Targets may be non-strict, no
+pivotal structure is involved, and neither object generators nor coupons are required to be finite
+or nonempty. As for the free rigid monoidal category, strong monoidal functors preserve chosen duals
+up to the canonical comparisons, so no separate condition on duals is imposed.
 
 The construction uses the free rigid interpretation equivalence
-`TauCeti.DualitySignature.Interpretation.equivCoreMonoidalFunctor` and the lifting of natural
-isomorphisms through `CategoryTheory.Quotient`, so the monoidal comparisons are retained. It
-parallels the monoidal statement `TauCeti.TensorSignature.Presented.equivModels`.
+{name}`TauCeti.DualitySignature.Interpretation.equivCoreMonoidalFunctor` and the lifting of natural
+isomorphisms through {name}`CategoryTheory.Quotient`, so the monoidal comparisons are retained. It
+parallels the monoidal statement
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Presentation.Interpretation")}`TauCeti.TensorSignature.Presented.equivModels`.
 
 ## References
 
-* A. Joyal and R. Street, *Planar diagrams and tensor algebra*, unpublished manuscript (1988), §2.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _Planar diagrams and tensor algebra_, unpublished manuscript (1988), §2.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §4.1.
 -/
 
@@ -76,7 +80,7 @@ theorem rigidRelations_iff_of_hom {I J : Interpretation S D} (φ : I ⟶ J) :
 instance : (rigidRelations R D).IsClosedUnderIsomorphisms where
   of_iso e := (rigidRelations_iff_of_hom e.hom).mp
 
-/-- The full subgroupoid of interpretations satisfying the rigid relations `R`. -/
+/-- The full subgroupoid of interpretations satisfying the rigid relations {lean}`R`. -/
 abbrev RigidModel := (rigidRelations R D).FullSubcategory
 
 end Interpretation
@@ -158,7 +162,7 @@ noncomputable def liftRestrictionIso (I : RigidModel R D) :
     ((Interpretation.restriction S D).mapIso (Core.isoMk e') ≪≫
       ((unitIso S D).app I.obj).symm)
 
-/-- At each generating object, the comparison of `liftRestrictionIso` is the identity. -/
+/-- At each generating object, the comparison of {name}`liftRestrictionIso` is the identity. -/
 @[simp]
 theorem liftRestrictionIso_hom_hom_iso (I : RigidModel R D) (a : S.Obj) :
     (liftRestrictionIso R D I).hom.hom.iso a = Iso.refl (I.obj.obj a) := by
@@ -174,7 +178,8 @@ theorem liftRestrictionIso_hom_hom_iso (I : RigidModel R D) (a : S.Obj) :
   refine (congrArg (_ ≫ ·) (congrArg Iso.hom (unitIso_inv_app_iso I.obj a))).trans ?_
   exact (Category.comp_id _).trans (CategoryTheory.Quotient.lift.isLift_hom _ _ _ _)
 
-/-- At each generating object, the inverse comparison of `liftRestrictionIso` is the identity. -/
+/-- At each generating object, the inverse comparison of {name}`liftRestrictionIso` is the identity.
+-/
 @[simp]
 theorem liftRestrictionIso_inv_hom_iso (I : RigidModel R D) (a : S.Obj) :
     (liftRestrictionIso R D I).inv.hom.iso a = Iso.refl (I.obj.obj a) := by

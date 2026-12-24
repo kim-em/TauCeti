@@ -7,43 +7,52 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Presentation.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free monoidal category on a self-dual object
 
-The monoidal category `TauCeti.FreeSelfDualityCat` is presented by one generating object `X`,
-two generating morphisms `cup : 𝟙_ ⟶ X ⊗ X` and `cap : X ⊗ X ⟶ 𝟙_`, and exactly the two zigzag
-(snake) equations saying that `cup` and `cap` are the coevaluation and evaluation of an exact
-pairing `ExactPairing X X`. No value is assigned to the closed circle `cup ≫ cap`, an
-endomorphism of the unit.
+The monoidal category {forward}`TauCeti.FreeSelfDualityCat` is presented by one generating object
+$`X`, two generating morphisms $`\operatorname{cup} : \mathbb{1} \to X \otimes X` and
+$`\operatorname{cap} : X \otimes X \to \mathbb{1}`, and exactly the two zigzag (snake) equations
+saying that {forward (full := TauCeti.FreeSelfDualityCat.Coupon.cup)}`cup` and
+{forward (full := TauCeti.FreeSelfDualityCat.Coupon.cap)}`cap` are the coevaluation and evaluation
+of an exact pairing {name}`CategoryTheory.ExactPairing` between $`X` and $`X`. No value is assigned
+to the closed circle $`\operatorname{cup} \gg \operatorname{cap}`, an endomorphism of the unit.
 
-Its universal property says that every self-duality in an arbitrary monoidal category `C`, that
-is, every object `V` with an exact pairing `ExactPairing V V`, is the image of the generating one
-under a strong monoidal functor out of `FreeSelfDualityCat`, unique up to monoidal natural
+Its universal property says that every self-duality in an arbitrary monoidal category $`C`, that is,
+every object $`V` with an exact pairing {name}`CategoryTheory.ExactPairing` between $`V` and $`V`,
+is the image of the generating one under a strong monoidal functor out of
+{forward (full := TauCeti.FreeSelfDualityCat)}`FreeSelfDualityCat`, unique up to monoidal natural
 isomorphism:
 
-* `TauCeti.FreeSelfDualityCat.lift V` is a strong monoidal functor sending the generator to `V`
-  along `TauCeti.FreeSelfDualityCat.liftObjIso V`, and the generating self-duality to the given
-  one (`TauCeti.FreeSelfDualityCat.lift_sendsSelfDuality`);
-* `TauCeti.FreeSelfDualityCat.lift_unique`: any strong monoidal functor sending the generating
-  self-duality to that of `V` along an isomorphism `e` is monoidally isomorphic to `lift V`, by an
-  isomorphism whose component at the generator is `e` followed by the inverse of `liftObjIso V`.
+* {forward}`TauCeti.FreeSelfDualityCat.lift` applied to $`V` is a strong monoidal functor sending
+  the generator to $`V` along {forward}`TauCeti.FreeSelfDualityCat.liftObjIso` applied to $`V`, and
+  the generating self-duality to the given one
+  ({forward}`TauCeti.FreeSelfDualityCat.lift_sendsSelfDuality`);
+* {forward}`TauCeti.FreeSelfDualityCat.lift_unique`: any strong monoidal functor sending the
+  generating self-duality to that of $`V` along an isomorphism $`e` is monoidally isomorphic to
+  {forward (full := TauCeti.FreeSelfDualityCat.lift)}`lift` applied to $`V`, by an isomorphism
+  whose component at the generator is $`e` followed by the inverse of
+  {forward (full := TauCeti.FreeSelfDualityCat.liftObjIso)}`liftObjIso` applied to $`V`.
 
-The condition that a strong monoidal functor `F` sends a self-duality of `g` to one of `V` along
-`e : F.obj g ≅ V` is `TauCeti.SendsSelfDuality F V e`, from
-`TauCeti.CategoryTheory.Monoidal.Rigid.Functor`: the coevaluation and evaluation of `V`
-are the images under `F` of those of `g`, transported along `e` and the comparison morphisms of
-`F`.
+The condition that a strong monoidal functor $`F` sends a self-duality of $`g` to one of $`V` along
+$`e : F(g) \cong V` is {name}`TauCeti.SendsSelfDuality` applied to $`F`, $`V` and $`e`, from
+{module}`TauCeti.CategoryTheory.Monoidal.Rigid.Functor`: the coevaluation and evaluation of $`V`
+are the images under $`F` of those of $`g`, transported along $`e` and the comparison morphisms of
+$`F`.
 
 Only the zigzag equations are imposed. In particular, no equation identifies the left and right
-actions of the circle on `X` (its whiskerings with `X`, conjugated by the unitors), whereas they
+actions of the circle on $`X` (its whiskerings with $`X`, conjugated by the unitors), whereas they
 agree in the Temperley–Lieb diagram category, which records only the number of circles.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §1
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §1
   (presentations of monoidal categories by tensor schemes and relations).
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845
   (cups, caps and the zigzag relations).
 -/
 
@@ -57,12 +66,12 @@ namespace TauCeti
 
 namespace FreeSelfDualityCat
 
-/-- The two generating morphisms of the free self-duality: the cup `𝟙_ ⟶ X ⊗ X` and the cap
-`X ⊗ X ⟶ 𝟙_`. -/
+/-- The two generating morphisms of the free self-duality: the cup $`\mathbb{1} \to X \otimes X` and
+the cap $`X \otimes X \to \mathbb{1}`. -/
 inductive Coupon : Type
-  | /-- The cup, the coevaluation `𝟙_ ⟶ X ⊗ X`. -/
+  | /-- The cup, the coevaluation $`\mathbb{1} \to X \otimes X`. -/
     cup
-  | /-- The cap, the evaluation `X ⊗ X ⟶ 𝟙_`. -/
+  | /-- The cap, the evaluation $`X \otimes X \to \mathbb{1}`. -/
     cap
 
 /-- The tensor signature of a self-dual object: one generating object, and the cup and cap
@@ -77,20 +86,20 @@ abbrev signature : TensorSignature.{0, 0} where
     | .cup => .tensor (.of ()) (.of ())
     | .cap => .unit
 
-/-- The generating object of the free monoidal category on `FreeSelfDualityCat.signature`. -/
+/-- The generating object of the free monoidal category on {name}`FreeSelfDualityCat.signature`. -/
 abbrev freeGenerator : signature.FreeMonoidal :=
   .of ()
 
-/-- The cup in the free monoidal category on `FreeSelfDualityCat.signature`. -/
+/-- The cup in the free monoidal category on {name}`FreeSelfDualityCat.signature`. -/
 abbrev freeCup : 𝟙_ signature.FreeMonoidal ⟶ freeGenerator ⊗ freeGenerator :=
   TensorSignature.FreeMonoidal.coupon (S := signature) Coupon.cup
 
-/-- The cap in the free monoidal category on `FreeSelfDualityCat.signature`. -/
+/-- The cap in the free monoidal category on {name}`FreeSelfDualityCat.signature`. -/
 abbrev freeCap : freeGenerator ⊗ freeGenerator ⟶ 𝟙_ signature.FreeMonoidal :=
   TensorSignature.FreeMonoidal.coupon (S := signature) Coupon.cap
 
 /-- The two zigzag equations between the cup and the cap, in the form of the axioms of
-`ExactPairing`. -/
+{name}`ExactPairing`. -/
 inductive Rel : HomRel signature.FreeMonoidal
   | coevaluation_evaluation :
       Rel (freeGenerator ◁ freeCup ≫ (α_ _ _ _).inv ≫ freeCap ▷ freeGenerator)
@@ -102,8 +111,8 @@ inductive Rel : HomRel signature.FreeMonoidal
 end FreeSelfDualityCat
 
 /-- The free monoidal category on a self-dual object: the monoidal category presented by one
-generating object `X`, a cup `𝟙_ ⟶ X ⊗ X` and a cap `X ⊗ X ⟶ 𝟙_`, subject only to the two zigzag
-equations. -/
+generating object $`X`, a cup $`\mathbb{1} \to X \otimes X` and a cap $`X \otimes X \to \mathbb{1}`,
+subject only to the two zigzag equations. -/
 abbrev FreeSelfDualityCat : Type :=
   FreeSelfDualityCat.signature.Presented FreeSelfDualityCat.Rel
 
@@ -111,12 +120,12 @@ namespace FreeSelfDualityCat
 
 open TensorSignature
 
-/-- The generating object of `FreeSelfDualityCat`. -/
+/-- The generating object of {name}`FreeSelfDualityCat`. -/
 abbrev generator : FreeSelfDualityCat :=
   (Presented.quotientFunctor Rel).obj freeGenerator
 
-/-- The generating object of `FreeSelfDualityCat` is self-dual, with the cup as coevaluation and
-the cap as evaluation. -/
+/-- The generating object of {name}`FreeSelfDualityCat` is self-dual, with the cup as coevaluation
+and the cap as evaluation. -/
 instance : ExactPairing generator generator where
   coevaluation' := (Presented.quotientFunctor Rel).map freeCup
   evaluation' := (Presented.quotientFunctor Rel).map freeCap
@@ -137,8 +146,8 @@ section Lift
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] (V : C) [ExactPairing V V]
 
-/-- The images of the cup and the cap determined by a self-duality of `V`: the coevaluation and
-the evaluation of `V`. -/
+/-- The images of the cup and the cap determined by a self-duality of {lean}`V`: the coevaluation
+and the evaluation of {lean}`V`. -/
 def liftCoupon :
     ∀ c : signature.Coupon,
       FreeMonoidalCategory.projectObj (fun _ ↦ V) (signature.src c) ⟶
@@ -154,8 +163,8 @@ private theorem freeLift_map_freeCap :
     (FreeMonoidal.lift (fun _ ↦ V) (liftCoupon V)).map freeCap = ε_ V V :=
   FreeMonoidal.lift_map_coupon (S := signature) (fun _ ↦ V) (liftCoupon V) Coupon.cap
 
-/-- The interpretation of the free monoidal category on `FreeSelfDualityCat.signature` determined
-by a self-duality satisfies the zigzag equations. -/
+/-- The interpretation of the free monoidal category on {name}`FreeSelfDualityCat.signature`
+determined by a self-duality satisfies the zigzag equations. -/
 theorem map_eq_map_of_rel ⦃X Y : signature.FreeMonoidal⦄ ⦃f g : X ⟶ Y⦄ (h : Rel f g) :
     (FreeMonoidal.lift (fun _ ↦ V) (liftCoupon V)).map f =
       (FreeMonoidal.lift (fun _ ↦ V) (liftCoupon V)).map g := by
@@ -174,36 +183,39 @@ theorem map_eq_map_of_rel ⦃X Y : signature.FreeMonoidal⦄ ⦃f g : X ⟶ Y⦄
     exact ExactPairing.evaluation_coevaluation V V
 
 /-- The strong monoidal functor out of the free monoidal category on a self-dual object determined
-by a self-duality `ExactPairing V V`: it sends the generator to `V` (along `liftObjIso V`) and the
-generating self-duality to that of `V` (`lift_sendsSelfDuality`). -/
+by a self-duality {lean}`ExactPairing V V`: it sends the generator to {lean}`V` (along
+{lean}`liftObjIso V`) and the generating self-duality to that of {lean}`V`
+({forward}`lift_sendsSelfDuality`). -/
 abbrev lift : FreeSelfDualityCat ⥤ C :=
   Presented.lift (fun _ ↦ V) (liftCoupon V) (map_eq_map_of_rel V)
 
-/-- The image of the generator under `lift V` is `V`. -/
+/-- The image of the generator under {lean}`lift V` is {lean}`V`. -/
 def liftObjIso : (lift V).obj generator ≅ V :=
   Iso.refl V
 
-/-- The identification of the image of the generator under `lift V` with `V` is the identity. -/
+/-- The identification of the image of the generator under {lean}`lift V` with {lean}`V` is the
+identity. -/
 @[simp]
 theorem liftObjIso_hom : (liftObjIso V).hom = 𝟙 V :=
   (rfl)
 
-/-- The identification of the image of the generator under `lift V` with `V` is the identity. -/
+/-- The identification of the image of the generator under {lean}`lift V` with {lean}`V` is the
+identity. -/
 @[simp]
 theorem liftObjIso_inv : (liftObjIso V).inv = 𝟙 V :=
   (rfl)
 
-/-- `lift V` sends the cup to the coevaluation of `V`. -/
+/-- {lean}`lift V` sends the cup to the coevaluation of {lean}`V`. -/
 @[simp]
 theorem lift_map_coevaluation : (lift V).map (η_ generator generator) = η_ V V := by
   rw [coevaluation_generator, Presented.lift_map, freeLift_map_freeCup]
 
-/-- `lift V` sends the cap to the evaluation of `V`. -/
+/-- {lean}`lift V` sends the cap to the evaluation of {lean}`V`. -/
 @[simp]
 theorem lift_map_evaluation : (lift V).map (ε_ generator generator) = ε_ V V := by
   rw [evaluation_generator, Presented.lift_map, freeLift_map_freeCap]
 
-/-- `lift V` sends the generating self-duality to the self-duality of `V`. -/
+/-- {lean}`lift V` sends the generating self-duality to the self-duality of {lean}`V`. -/
 theorem lift_sendsSelfDuality : SendsSelfDuality (lift V) V (liftObjIso V) where
   -- After computing the comparisons of `lift V`, the objects `(lift V).obj _` in the implicit
   -- arguments agree with the corresponding words in `V` only up to unfolding `lift`, so the
@@ -215,9 +227,9 @@ theorem lift_sendsSelfDuality : SendsSelfDuality (lift V) V (liftObjIso V) where
     rw [lift_map_evaluation, Presented.lift_η, Presented.lift_μ, liftObjIso_inv]
     exact (by simp : (𝟙 V ⊗ₘ 𝟙 V) ≫ 𝟙 (V ⊗ V) ≫ ε_ V V ≫ 𝟙 (𝟙_ C) = ε_ V V)
 
-/-- Two strong monoidal functors sending the generating self-duality to the self-duality of `V`
-are compatible with the cup and the cap, along the isomorphisms of words induced by their
-identifications with `V`. -/
+/-- Two strong monoidal functors sending the generating self-duality to the self-duality of
+{lean}`V` are compatible with the cup and the cap, along the isomorphisms of words induced by their
+identifications with {lean}`V`. -/
 private theorem map_coupon_comp_wordIso_hom {G H : FreeSelfDualityCat ⥤ C} [G.Monoidal]
     [H.Monoidal] {eG : G.obj generator ≅ V} {eH : H.obj generator ≅ V}
     (hG : SendsSelfDuality G V eG) (hH : SendsSelfDuality H V eH) (c : signature.Coupon) :
@@ -267,10 +279,10 @@ private theorem map_coupon_comp_wordIso_hom {G H : FreeSelfDualityCat ⥤ C} [G.
           (freeGenerator ⊗ freeGenerator).as).hom ≫ H.map (ε_ generator generator)
     simp [hG', hH']
 
-/-- **Uniqueness of the lift.** A strong monoidal functor `G` out of the free monoidal category on
-a self-dual object which sends the generating self-duality to the self-duality of `V` along
-`e : G.obj generator ≅ V` is isomorphic to `lift V` by a monoidal natural isomorphism whose
-component at the generator is `e` followed by the inverse of `liftObjIso V`. -/
+/-- *Uniqueness of the lift.* A strong monoidal functor {lean}`G` out of the free monoidal category
+on a self-dual object which sends the generating self-duality to the self-duality of {lean}`V` along
+{lean}`e : G.obj generator ≅ V` is isomorphic to {lean}`lift V` by a monoidal natural isomorphism
+whose component at the generator is {lean}`e` followed by the inverse of {lean}`liftObjIso V`. -/
 theorem lift_unique (G : FreeSelfDualityCat ⥤ C) [G.Monoidal] (e : G.obj generator ≅ V)
     (he : SendsSelfDuality G V e) :
     ∃ i : G ≅ lift V, NatTrans.IsMonoidal i.hom ∧

@@ -11,16 +11,17 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Basic
 import Mathlib.CategoryTheory.Adjunction.Additive
 import TauCeti.CategoryTheory.Subobject.Limits
 
+set_option doc.verso true
+
 /-!
 # Reduction of modules modulo a morphism ideal
 
-Restriction along `C ⥤ C ⧸ I` identifies modules over the quotient with modules on which
-the two-sided ideal `I` acts by zero, and identifies the submodules of a module over the quotient
-with those of its restriction. Its left adjoint reduces each module `F` modulo the
-submodule `I · F`. For the Jacobson radical, this is the reduction used in Simson's
-*On pure global dimension of locally finitely presented Grothendieck categories*,
-Fund. Math. 96 (1977), §1, p. 93 and proof of Theorem 5.4, (7) ⇒ (8), applied to the opposite
-category.
+Restriction along the quotient functor $`C \to C / I` identifies modules over the quotient with
+modules on which the two-sided ideal $`I` acts by zero, and identifies the submodules of a module
+over the quotient with those of its restriction. Its left adjoint reduces each module $`F` modulo
+the submodule $`I \cdot F`. For the Jacobson radical, this is the reduction used in Simson's _On
+pure global dimension of locally finitely presented Grothendieck categories_, Fund. Math. 96 (1977),
+§1, p. 93 and proof of Theorem 5.4, (7) ⇒ (8), applied to the opposite category.
 -/
 
 public section
@@ -33,7 +34,7 @@ namespace TauCeti.MorphismIdeal
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (I : MorphismIdeal C)
 
-/-- Regard a module over `C ⧸ I` as a module over `C`. -/
+/-- Regard a module over $`C / I` as a module over {lean}`C`. -/
 noncomputable abbrev restrictModCat : ModCat.{w} I.Quotient ⥤ ModCat.{w} C :=
   I.quotientFunctor.op.additiveWhiskeringLeft AddCommGrpCat.{w}
 
@@ -68,10 +69,10 @@ theorem smul_restrictModCat_obj (G : ModCat.{w} I.Quotient) :
   rw [restrictModCat, additiveWhiskeringLeft_obj_obj, Functor.comp_map, Functor.op_map]
   simp [h]
 
-/-- Restriction along `C ⥤ C ⧸ I` identifies the submodules of a module `G` over `C ⧸ I` with
-those of its restriction to `C`. The quotient functor is the identity on objects and full, so a
-family of subgroups of the values of `G` is stable under the morphisms of `C` exactly when it is
-stable under those of `C ⧸ I`. -/
+/-- Restriction along the quotient functor $`C \to C / I` identifies the submodules of a module
+{lean}`G` over $`C / I` with those of its restriction to {lean}`C`. The quotient functor is the
+identity on objects and full, so a family of subgroups of the values of {lean}`G` is stable under
+the morphisms of {lean}`C` exactly when it is stable under those of $`C / I`. -/
 noncomputable def submoduleRestrictModCatOrderIso (G : ModCat.{w} I.Quotient) :
     ModCat.Submodule (I.restrictModCat.obj G) ≃o ModCat.Submodule G where
   -- By definition (`additiveWhiskeringLeft_obj_obj`), `I.restrictModCat.obj G` is
@@ -180,7 +181,8 @@ private theorem reductionHomEquiv_naturality (F : ModCat.{w} C)
       I.reductionHomEquiv F G f ≫ I.restrictModCat.map g := by
   simp only [reductionHomEquiv_apply, Functor.map_comp, Category.assoc]
 
-/-- Reduction modulo `I` sends `F` to `F ⧸ (I · F)`, as a module over the quotient category. -/
+/-- Reduction modulo {lean}`I` sends $`F` to $`F / (I \cdot F)`, as a module over the quotient
+category. -/
 noncomputable def reduction : ModCat.{w} C ⥤ ModCat.{w} I.Quotient :=
   Adjunction.leftAdjointOfEquiv I.reductionHomEquiv
     (fun F _ _ g f ↦ I.reductionHomEquiv_naturality F g f)
@@ -198,7 +200,8 @@ instance : I.restrictModCat.{w}.IsRightAdjoint := I.reductionRestrictAdjunction.
 
 instance : I.reduction.{w}.Additive := I.reductionRestrictAdjunction.left_adjoint_additive
 
-/-- After restriction, the reduction of `F` is the cokernel of the inclusion `I · F ⟶ F`. -/
+/-- After restriction, the reduction of {lean}`F` is the cokernel of the inclusion
+$`I \cdot F \longrightarrow F`. -/
 noncomputable def restrictReductionIsoCokernel (F : ModCat.{w} C) :
     I.restrictModCat.obj (I.reduction.obj F) ≅ cokernel (I.toLeftMorphismIdeal.smul F).ι :=
   I.restrictReductionObjIso F

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.CategoryTheory.Monoidal.Grp.Basic
 
+set_option doc.verso true
+
 /-!
 # Monomorphisms of group objects over a base
 

@@ -9,55 +9,60 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Quotient.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of monoidal preadditive categories by tensor ideals
 
-A **tensor ideal** of a monoidal preadditive category `C` is a two-sided morphism ideal
-(`TauCeti.MorphismIdeal`) that is in addition closed under whiskering by arbitrary objects on
+A *tensor ideal* of a monoidal preadditive category $`C` is a two-sided morphism ideal
+({name}`TauCeti.MorphismIdeal`) that is in addition closed under whiskering by arbitrary objects on
 either side, hence under tensoring with arbitrary morphisms. Since the whiskerings of a monoidal
-preadditive category are additive, `W ◁ f - W ◁ g = W ◁ (f - g)`, so whiskering respects
-congruence modulo such an ideal: it is a monoidal relation (`HomRel.IsMonoidal`). The monoidal
-structure of `C` therefore descends to the quotient category `C/I` by the general construction
-`CategoryTheory.Quotient.monoidalCategory`: the tensor product of the classes of two objects or
-morphisms is the class of their tensor product, the associator and unitors are the classes of
-those of `C`, the quotient functor `C ⥤ C/I` is strict monoidal, and a strong monoidal functor
-killing `I` factors through a strong monoidal functor (`CategoryTheory.Quotient.liftMonoidal`).
-This file adds that the quotient is again monoidal preadditive, and monoidal `S`-linear whenever
-`C` is.
+preadditive category are additive,
+$`W \triangleleft f - W \triangleleft g = W \triangleleft (f - g)`, so whiskering respects
+congruence modulo such an ideal: it is a monoidal relation ({name}`HomRel.IsMonoidal`). The monoidal
+structure of $`C` therefore descends to the quotient category $`C/I` by the general construction
+{name}`CategoryTheory.Quotient.monoidalCategory`: the tensor product of the classes of two objects
+or morphisms is the class of their tensor product, the associator and unitors are the classes of
+those of $`C`, the quotient functor $`C \to C/I` is strict monoidal, and a strong monoidal functor
+killing $`I` factors through a strong monoidal functor
+({name}`CategoryTheory.Quotient.liftMonoidal`). This file adds that the quotient is again monoidal
+preadditive, and monoidal $`S`-linear whenever $`C` is.
 
 The additivity of the whiskerings is used here, not just closure of the ideal under whiskering:
-descent asks for `W ◁ f - W ◁ g ∈ I` whenever `f - g ∈ I`, while closure only provides
-`W ◁ (f - g) ∈ I`.
+descent asks for $`W \triangleleft f - W \triangleleft g \in I` whenever $`f - g \in I`, while
+closure only provides $`W \triangleleft (f - g) \in I`.
 
 Quotients of this kind are the classical route from diagram categories to semisimple and fusion
-categories: in a spherical category the negligible morphisms (those `f` with `tr (f ≫ g) = 0` for
-every `g`) form a tensor ideal, and one passes to the quotient by it.
+categories: in a spherical category the negligible morphisms (those $`f` with $`tr (f \gg g) = 0`
+for every $`g`) form a tensor ideal, and one passes to the quotient by it.
 
 The preadditive and linear structures of the quotient, its zero detection
-`TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff` and its additive factorizations are those
-of `TauCeti.MorphismIdeal.Quotient`, which `TauCeti.MonoidalQuotient` abbreviates.
+{name}`TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff` and its additive factorizations are
+those of {name}`TauCeti.MorphismIdeal.Quotient`, which {forward}`TauCeti.MonoidalQuotient`
+abbreviates.
 
 ## Main definitions
 
-* `TauCeti.MonoidalIdeal C`: a tensor ideal of the monoidal preadditive category `C`.
-* `TauCeti.MonoidalQuotient I` and `TauCeti.toMonoidalQuotient I`: the quotient category `C/I`
-  and the quotient functor `C ⥤ C/I`.
+* {forward}`TauCeti.MonoidalIdeal` $`C`: a tensor ideal of the monoidal preadditive category $`C`.
+* {forward}`TauCeti.MonoidalQuotient` $`I` and {forward}`TauCeti.toMonoidalQuotient` $`I`: the
+  quotient category $`C/I` and the quotient functor $`C \to C/I`.
 
 ## Main results
 
-* the instance `TauCeti.MonoidalIdeal.isMonoidal_rel`: congruence modulo a tensor ideal is a
-  monoidal relation, so `C/I` carries the descended monoidal structure, the quotient functor is
-  strong monoidal and monoidal functors killing `I` factor monoidally through it;
-* the instances `MonoidalPreadditive (TauCeti.MonoidalQuotient I)` and
-  `MonoidalLinear S (TauCeti.MonoidalQuotient I)`.
+* the instance {forward}`TauCeti.MonoidalIdeal.isMonoidal_rel`: congruence modulo a tensor ideal is
+  a monoidal relation, so $`C/I` carries the descended monoidal structure, the quotient functor is
+  strong monoidal and monoidal functors killing $`I` factor monoidally through it;
+* the instances {name}`CategoryTheory.MonoidalPreadditive` ({forward}`TauCeti.MonoidalQuotient`
+  $`I`) and {name}`CategoryTheory.MonoidalLinear` $`S` ({forward}`TauCeti.MonoidalQuotient` $`I`).
 
 ## References
 
-* J. W. Barrett and B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375
+* J. W. Barrett and B. W. Westbury, _Spherical categories_, Adv. Math. 143 (1999), 357–375
   (the quotient of a spherical category by its negligible morphisms).
-* F. M. Goodman and H. Wenzl, *Ideals in the Temperley–Lieb category*, appendix to
-  M. H. Freedman, *A magnetic model with a possible Chern–Simons phase*, Comm. Math. Phys. 234
+* F. M. Goodman and H. Wenzl, _Ideals in the Temperley–Lieb category_, appendix to
+  M. H. Freedman, _A magnetic model with a possible Chern–Simons phase_, Comm. Math. Phys. 234
   (2003), 129–183.
 -/
 
@@ -69,7 +74,7 @@ namespace TauCeti
 
 open CategoryTheory MonoidalCategory
 
-/-- A **tensor ideal** of a monoidal preadditive category `C`: a two-sided morphism ideal which
+/-- A *tensor ideal* of a monoidal preadditive category {lean}`C`: a two-sided morphism ideal which
 is closed under whiskering by arbitrary objects on either side. -/
 structure MonoidalIdeal (C : Type u) [Category.{v} C] [Preadditive C] [MonoidalCategory C]
     extends MorphismIdeal C where
@@ -124,20 +129,20 @@ theorem rel_whiskerRight {X Y : C} {f g : X ⟶ Y} (h : I.rel f g) (W : C) :
 
 /-- In a monoidal preadditive category, congruence modulo a tensor ideal is a monoidal relation, so
 the quotient by a tensor ideal carries the descended monoidal structure
-`CategoryTheory.Quotient.monoidalCategory`. -/
+{name}`CategoryTheory.Quotient.monoidalCategory`. -/
 instance isMonoidal_rel : I.rel.IsMonoidal where
   whiskerLeft W _ _ _ _ h := I.rel_whiskerLeft W h
   whiskerRight W h := I.rel_whiskerRight h W
 
 end MonoidalIdeal
 
-/-- The **quotient** `C/I` of a monoidal preadditive category by a tensor ideal: the quotient
-category `TauCeti.MorphismIdeal.Quotient` of the underlying ideal, which carries the descended
+/-- The *quotient* $`C/I` of a monoidal preadditive category by a tensor ideal: the quotient
+category {name}`TauCeti.MorphismIdeal.Quotient` of the underlying ideal, which carries the descended
 monoidal structure. -/
 abbrev MonoidalQuotient (I : MonoidalIdeal C) : Type u :=
   I.toMorphismIdeal.Quotient
 
-/-- The quotient functor `C ⥤ C/I` onto the quotient by a tensor ideal. It is strict monoidal
+/-- The quotient functor $`C \to C/I` onto the quotient by a tensor ideal. It is strict monoidal
 for the descended monoidal structure. -/
 abbrev toMonoidalQuotient (I : MonoidalIdeal C) : C ⥤ MonoidalQuotient I :=
   I.toMorphismIdeal.quotientFunctor
@@ -177,7 +182,8 @@ instance : MonoidalPreadditive (MonoidalQuotient I) where
     exact (congrArg (toMonoidalQuotient I).map (MonoidalPreadditive.add_whiskerRight f g)).trans
       (Functor.map_add _)
 
-/-- The quotient of a monoidal `S`-linear category by a tensor ideal is monoidal `S`-linear. -/
+/-- The quotient of a monoidal {lean}`S`-linear category by a tensor ideal is monoidal
+{lean}`S`-linear. -/
 instance (S : Type*) [Semiring S] [Linear S C] [MonoidalLinear S C] :
     MonoidalLinear S (MonoidalQuotient I) where
   whiskerLeft_smul := by

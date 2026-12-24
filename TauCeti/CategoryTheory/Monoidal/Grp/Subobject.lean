@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.CategoryTheory.Monoidal.Mon
 
+set_option doc.verso true
+
 /-!
 # Group structures on subobjects
 
@@ -19,7 +21,7 @@ This is the categorical form of the closed-subgroup criterion for group schemes.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.3.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.3.
 -/
 
 public section

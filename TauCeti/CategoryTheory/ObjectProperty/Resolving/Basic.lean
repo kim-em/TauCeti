@@ -13,6 +13,8 @@ public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 import TauCeti.Algebra.Homology.ShortComplex.Splitting
 import TauCeti.CategoryTheory.ObjectProperty.Extensions
 
+set_option doc.verso true
+
 /-!
 # Auslander–Reiten resolving and coresolving subcategories
 
@@ -35,11 +37,11 @@ coresolving.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §3.
-* H. Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* H. Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   §7.1, pp. 211–212, following Proposition 7.1.10, for the exact-category definition.
-* J. Stovicek, *Derived equivalences induced by big cotilting modules*, Advances in Mathematics
+* J. Stovicek, _Derived equivalences induced by big cotilting modules_, Advances in Mathematics
   263 (2014), 45–87, Definition 2.1, for the abelian-category definition.
 -/
 
@@ -145,13 +147,13 @@ variable [Preadditive C] [Balanced C]
 enough projectives.
 
 Preadditivity and balancedness matter for extension closure. In the category of groups, the
-inclusion and projection of `ℤ × ℤ` give a short exact sequence with free endpoints and
-nonprojective middle.
-For balancedness, consider vector spaces with one subspace and filtration-preserving maps.
-Objects with zero filtration are projective and give epimorphisms onto every object. The identity
-on `k` gives a monic epimorphism `u : (k, 0) ⟶ (k, k)`. The short complex
-`(k, 0) ⟶ (k, k) ⟶ 0` is exact because `u` is epic. Its endpoints are projective, whereas
-projectivity of the middle term would give a filtration-preserving section of `u`. -/
+inclusion and projection of $`\mathbb{Z} \times \mathbb{Z}` give a short exact sequence with free
+endpoints and nonprojective middle. For balancedness, consider vector spaces with one subspace and
+filtration-preserving maps. Objects with zero filtration are projective and give epimorphisms onto
+every object. The identity on $`k` gives a monic epimorphism $`u : (k, 0) \longrightarrow (k, k)`.
+The short complex $`(k, 0) \longrightarrow (k, k) \longrightarrow 0` is exact because $`u` is epic.
+Its endpoints are projective, whereas projectivity of the middle term would give a
+filtration-preserving section of $`u`. -/
 instance isARResolving_isProjective [EnoughProjectives C] : (isProjective C).IsARResolving where
   toIsStableUnderRetracts := isStableUnderRetracts_isProjective
   prop_X₂_of_shortExact {S} hS h₁ h₃ := by

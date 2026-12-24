@@ -16,45 +16,49 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull-Schmidt categories
 
-A preadditive category with finite biproducts is **Krull-Schmidt** when every object is isomorphic
+A preadditive category with finite biproducts is *Krull-Schmidt* when every object is isomorphic
 to a finite biproduct of objects with local endomorphism rings.
 
 ## Main definitions
 
-* `TauCeti.IsKrullSchmidt`: Krull-Schmidt categories.
+* {forward}`TauCeti.IsKrullSchmidt`: Krull-Schmidt categories.
 
 ## Main results
 
-* `TauCeti.isIdempotentComplete_of_isKrullSchmidt`: a Krull-Schmidt category is idempotent
+* {forward}`TauCeti.isIdempotentComplete_of_isKrullSchmidt`: a Krull-Schmidt category is idempotent
   complete.
-* `TauCeti.IsKrullSchmidt.indecomposable_iff_isLocalRing_end`: in a Krull-Schmidt category, an
-  object is indecomposable exactly when its endomorphism ring is local.
-* `CategoryTheory.Equivalence.isKrullSchmidt`: the Krull-Schmidt property is invariant under
-  equivalence of categories.
-* `TauCeti.isKrullSchmidt_op`: the opposite of a Krull-Schmidt category is Krull-Schmidt.
+* {forward}`TauCeti.IsKrullSchmidt.indecomposable_iff_isLocalRing_end`: in a Krull-Schmidt category,
+  an object is indecomposable exactly when its endomorphism ring is local.
+* {forward}`CategoryTheory.Equivalence.isKrullSchmidt`: the Krull-Schmidt property is invariant
+  under equivalence of categories.
+* {forward}`TauCeti.isKrullSchmidt_op`: the opposite of a Krull-Schmidt category is Krull-Schmidt.
 
 ## Implementation notes
 
-Idempotent completeness is proved by peeling off one summand at a time. Let `e` be an idempotent
-of `X = P ⊞ X'` with `End P` local. The component `c` of `e` on `P` is invertible, or `1 - c` is.
-In the first case `ι_P ≫ e` exhibits `P` as a summand of the image of `e`, split off by an
-idempotent `q` below `e`; in the second, `ι_P ≫ (1 - e)` exhibits `P` inside the image of `1 - e`.
-Either way the idempotent that remains, `e - q` or `e`, kills a copy of `P` whose projection to `P`
-is invertible. Replacing `P` by that copy gives a new decomposition `X = P ⊞ X'` in which the
-remaining idempotent is carried by `X'`, where it splits by induction on the number of summands.
+Idempotent completeness is proved by peeling off one summand at a time. Let $`e` be an idempotent of
+$`X = P \boxplus X'` with $`\operatorname{End} P` local. The component $`c` of $`e` on $`P` is
+invertible, or $`1 - c` is. In the first case $`\iota_P \gg e` exhibits $`P` as a summand of the
+image of $`e`, split off by an idempotent $`q` below $`e`; in the second, $`\iota_P \gg (1 - e)`
+exhibits $`P` inside the image of $`1 - e`. Either way the idempotent that remains, $`e - q` or
+$`e`, kills a copy of $`P` whose projection to $`P` is invertible. Replacing $`P` by that copy gives
+a new decomposition $`X = P \boxplus X'` in which the remaining idempotent is carried by $`X'`,
+where it splits by induction on the number of summands.
 
-`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`, in
-`TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Decomposition`, provides decompositions into
-objects with local endomorphism rings in Hom-finite idempotent-complete linear categories over a
-commutative Artinian ring.
+{name (scope := "TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Decomposition")}`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`,
+in {module -checked}`TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Decomposition`, provides
+decompositions into objects with local endomorphism rings in Hom-finite idempotent-complete linear
+categories over a commutative Artinian ring.
 
 ## References
 
-* Henning Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* Henning Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Section 4.
 -/
 
@@ -70,14 +74,15 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 section Split
 
-/-- An idempotent `e` of `X` *splits* when `e = r ≫ i` for a retraction `r : X ⟶ Y` of a section
-`i : Y ⟶ X`, that is with `i ≫ r = 𝟙 Y`. -/
+/-- An idempotent {lean}`e` of {lean}`X` _splits_ when $`e = r \gg i` for a retraction
+$`r : X \longrightarrow Y` of a section $`i : Y \longrightarrow X`, that is with $`i \gg r = 𝟙 Y`.
+-/
 private def Splits {X : C} (e : X ⟶ X) : Prop :=
   ∃ (Y : C) (i : Y ⟶ X) (r : X ⟶ Y), i ≫ r = 𝟙 Y ∧ r ≫ i = e
 
-/-- **The splitting step.** Suppose `r₀ ≫ i₀ + s ≫ j = 𝟙 X` and every idempotent of `X'`
-splits. If an idempotent `g` of `X` kills a map `α : P ⟶ X` whose
-composite with the projection to `P` is invertible, then `g` splits. -/
+/-- *The splitting step.* Suppose $`r_0 \gg i_0 + s \gg j = 𝟙 X` and every idempotent of {lean}`X'`
+splits. If an idempotent {lean}`g` of {lean}`X` kills a map $`\alpha : P \longrightarrow X` whose
+composite with the projection to {lean}`P` is invertible, then {lean}`g` splits. -/
 private theorem splits_of_comp_eq_zero {X P X' : C} {i₀ : P ⟶ X} {r₀ : X ⟶ P} {j : X' ⟶ X}
     {s : X ⟶ X'}
     (htot : r₀ ≫ i₀ + s ≫ j = 𝟙 X) (hX' : ∀ d : X' ⟶ X', d ≫ d = d → Splits d)
@@ -110,8 +115,9 @@ private theorem splits_of_comp_eq_zero {X P X' : C} {i₀ : P ⟶ X} {r₀ : X �
   · calc (s' ≫ r) ≫ i ≫ h = s' ≫ h ≫ s' ≫ h := by simp [reassoc_of% hri]
       _ = g := by rw [hh, ← hg']
 
-/-- **Peeling off a summand with local endomorphism ring.** Let `X = P ⊞ X'` with `End P` local, and
-suppose every idempotent of `X'` splits. Then every idempotent of `X` splits. -/
+/-- *Peeling off a summand with local endomorphism ring.* Let $`X = P \boxplus X'` with
+{lean}`End P` local, and suppose every idempotent of {lean}`X'` splits. Then every idempotent of
+{lean}`X` splits. -/
 private theorem splits_of_isLocalRing [HasBinaryBiproducts C] {X P X' : C} {i₀ : P ⟶ X}
     {r₀ : X ⟶ P} {j : X' ⟶ X} {s : X ⟶ X'} (hi₀ : i₀ ≫ r₀ = 𝟙 P)
     (htot : r₀ ≫ i₀ + s ≫ j = 𝟙 X) [IsLocalRing (End P)]
@@ -190,7 +196,7 @@ end Split
 
 variable (C)
 
-/-- **A Krull-Schmidt category**: every object is isomorphic to a finite biproduct of objects with
+/-- *A Krull-Schmidt category*: every object is isomorphic to a finite biproduct of objects with
 local endomorphism rings. -/
 class IsKrullSchmidt [HasFiniteBiproducts C] : Prop where
   /-- Every object is isomorphic to a finite biproduct of objects with local endomorphism rings. -/
@@ -209,7 +215,7 @@ instance isKrullSchmidt_op [IsKrullSchmidt C] : IsKrullSchmidt Cᵒᵖ where
     let := hP i
     exact (End.opRingEquiv (P i)).isLocalRing
 
-/-- **A Krull-Schmidt category is idempotent complete.** -/
+/-- *A Krull-Schmidt category is idempotent complete.* -/
 instance isIdempotentComplete_of_isKrullSchmidt [IsKrullSchmidt C] : IsIdempotentComplete C where
   idempotents_split X p hp := by
     obtain ⟨n, P, hP, ⟨φ⟩⟩ := IsKrullSchmidt.exists_iso_biproduct X
@@ -220,9 +226,9 @@ instance isIdempotentComplete_of_isKrullSchmidt [IsKrullSchmidt C] : IsIdempoten
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- **In a Krull-Schmidt category, an object is indecomposable exactly when its endomorphism ring
-is local.** The converse direction holds in any preadditive category with binary biproducts
-(`TauCeti.indecomposable_of_isLocalRing_end`). -/
+/-- *In a Krull-Schmidt category, an object is indecomposable exactly when its endomorphism ring
+is local.* The converse direction holds in any preadditive category with binary biproducts
+({name}`TauCeti.indecomposable_of_isLocalRing_end`). -/
 theorem IsKrullSchmidt.indecomposable_iff_isLocalRing_end [IsKrullSchmidt C] (X : C) :
     Indecomposable X ↔ IsLocalRing (End X) := by
   refine ⟨fun hX ↦ ?_, fun _ ↦ indecomposable_of_isLocalRing_end⟩
@@ -245,7 +251,7 @@ theorem IsKrullSchmidt.indecomposable_iff_isLocalRing_end [IsKrullSchmidt C] (X 
   have : Nontrivial (End X) := ψ.endRingEquiv.toEquiv.nontrivial
   exact IsLocalRing.of_surjective' ψ.symm.endRingEquiv.toRingHom ψ.symm.endRingEquiv.surjective
 
-/-- **The Krull-Schmidt property is invariant under equivalence of categories.** -/
+/-- *The Krull-Schmidt property is invariant under equivalence of categories.* -/
 theorem _root_.CategoryTheory.Equivalence.isKrullSchmidt {C D : Type*} [Category* C]
     [Category* D] [Preadditive C] [Preadditive D] [HasFiniteBiproducts C] [HasFiniteBiproducts D]
     [IsKrullSchmidt C] (e : C ≌ D) : IsKrullSchmidt D where

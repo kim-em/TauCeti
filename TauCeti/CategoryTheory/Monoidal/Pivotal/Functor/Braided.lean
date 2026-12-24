@@ -7,45 +7,52 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Braided.Functor
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivotal-preserving strong braided functors and their category
 
-A strong braided monoidal functor `F : C ⥤ D` between braided pivotal rigid categories is pivotal
-(`CategoryTheory.Functor.IsPivotal`) when it carries the pivotal isomorphisms of `C` to those of `D`
-along the bidual comparisons `κ_X = F.mapDoubleRightDualIso X`. Bundling such functors gives the
-category `TauCeti.BraidedPivotalFunctor C D` with monoidal natural transformations as morphisms, and
-its maximal subgroupoid `Core (BraidedPivotalFunctor C D)` of pivotal-preserving strong braided
-functors and monoidal natural isomorphisms.
+A strong braided monoidal functor $`F : C \to D` between braided pivotal rigid categories is pivotal
+({name}`CategoryTheory.Functor.IsPivotal`) when it carries the pivotal isomorphisms of $`C` to those
+of $`D` along the bidual comparisons $`\kappa_X` given by
+{name}`CategoryTheory.Functor.mapDoubleRightDualIso` applied to $`F` and $`X`. Bundling such
+functors gives the category {forward}`TauCeti.BraidedPivotalFunctor` of $`C` and $`D` with monoidal
+natural transformations as morphisms, and its maximal subgroupoid
+$`\operatorname{Core}(\operatorname{BraidedPivotalFunctor}(C, D))` of pivotal-preserving strong
+braided functors and monoidal natural isomorphisms.
 
-Because `CategoryTheory.Functor.IsPivotal` is a proposition and monoidal natural transformations
-already commute with dual and bidual comparisons, no extra pivotal compatibility condition is
-needed on morphisms: the forgetful functor `TauCeti.BraidedPivotalFunctor.forget` to
-`TauCeti.BraidedFunctor C D` (and its induced functor on cores) is fully faithful. Between symmetric
-rigid categories equipped with their canonical Drinfeld pivotal structures, every strong braided
-functor is automatically pivotal (`CategoryTheory.Functor.isPivotal_of_braided`), so forgetting
-pivotal preservation is an equivalence of categories
-(`TauCeti.BraidedPivotalFunctor.symmetricEquiv`) and hence of functor groupoids.
+Because {name}`CategoryTheory.Functor.IsPivotal` is a proposition and monoidal natural
+transformations already commute with dual and bidual comparisons, no extra pivotal compatibility
+condition is needed on morphisms: the forgetful functor
+{forward}`TauCeti.BraidedPivotalFunctor.forget` to $`\operatorname{BraidedFunctor}(C, D)` (and its
+induced functor on cores) is fully faithful. Between symmetric rigid categories equipped with their
+canonical Drinfeld pivotal structures, every strong braided functor is automatically pivotal
+({name}`CategoryTheory.Functor.isPivotal_of_braided`), so forgetting pivotal preservation is an
+equivalence of categories ({forward}`TauCeti.BraidedPivotalFunctor.symmetricEquiv`) and hence of
+functor groupoids.
 
 ## Main declarations
 
-* `TauCeti.BraidedPivotalFunctor`: bundled pivotal-preserving strong braided monoidal functors, with
-  category structure induced from `TauCeti.BraidedFunctor C D` and extensionality
-  `TauCeti.BraidedPivotalFunctor.ext`;
-* `TauCeti.BraidedPivotalFunctor.forget`: the fully faithful forgetful functor to
-  `TauCeti.BraidedFunctor C D`;
-* `TauCeti.BraidedPivotalFunctor.id`, `TauCeti.BraidedPivotalFunctor.comp`,
-  `TauCeti.BraidedPivotalFunctor.whiskeringLeft`, and
-  `TauCeti.BraidedPivotalFunctor.whiskeringRight`: identity, composition, and whiskering of
+* {forward}`TauCeti.BraidedPivotalFunctor`: bundled pivotal-preserving strong braided monoidal
+  functors, with category structure induced from $`\operatorname{BraidedFunctor}(C, D)` and
+  extensionality {forward}`TauCeti.BraidedPivotalFunctor.ext`;
+* {forward}`TauCeti.BraidedPivotalFunctor.forget`: the fully faithful forgetful functor to
+  {name}`TauCeti.BraidedFunctor` of $`C` and $`D`;
+* {forward}`TauCeti.BraidedPivotalFunctor.id`, {forward}`TauCeti.BraidedPivotalFunctor.comp`,
+  {forward}`TauCeti.BraidedPivotalFunctor.whiskeringLeft`, and
+  {forward}`TauCeti.BraidedPivotalFunctor.whiskeringRight`: identity, composition, and whiskering of
   pivotal-preserving strong braided functors;
-* `TauCeti.BraidedPivotalFunctor.symmetricEquiv`: between symmetric rigid categories with their
-  canonical pivotal structures, `BraidedPivotalFunctor C D ≌ BraidedFunctor C D`.
+* {forward}`TauCeti.BraidedPivotalFunctor.symmetricEquiv`: between symmetric rigid categories with
+  their canonical pivotal structures,
+  $`\operatorname{BraidedPivotalFunctor}(C, D) \simeq \operatorname{BraidedFunctor}(C, D)`.
 
 ## References
 
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 8.10
 -/
 
 public section
@@ -56,9 +63,9 @@ namespace TauCeti
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-/-- Bundled pivotal-preserving strong braided monoidal functors from `C` to `D`. Morphisms are
-monoidal natural transformations, and `Core (BraidedPivotalFunctor C D)` is the groupoid of
-pivotal-preserving strong braided functors and monoidal natural isomorphisms. -/
+/-- Bundled pivotal-preserving strong braided monoidal functors from {lean}`C` to {lean}`D`.
+Morphisms are monoidal natural transformations, and {lean}`Core (BraidedPivotalFunctor C D)` is the
+groupoid of pivotal-preserving strong braided functors and monoidal natural isomorphisms. -/
 structure BraidedPivotalFunctor (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]
     [BraidedCategory C] [RigidCategory C] [PivotalCategory C]
     (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D] [RigidCategory D]
@@ -81,7 +88,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
   {E' : Type u₄} [Category.{v₄} E'] [MonoidalCategory E'] [BraidedCategory E'] [RigidCategory E']
   [PivotalCategory E']
 
-/-- Bundle an unbundled pivotal-preserving strong braided functor `F : C ⥤ D`. -/
+/-- Bundle an unbundled pivotal-preserving strong braided functor {lean}`F : C ⥤ D`. -/
 @[simps toBraidedFunctor]
 abbrev of (F : C ⥤ D) [F.Braided] [F.IsPivotal] : BraidedPivotalFunctor C D where
   toBraidedFunctor := BraidedFunctor.of F
@@ -111,14 +118,15 @@ theorem ext_of_toLaxMonoidalFunctor {F G : BraidedPivotalFunctor C D}
 instance : Category (BraidedPivotalFunctor C D) :=
   inferInstanceAs (Category (InducedCategory (BraidedFunctor C D) toBraidedFunctor))
 
-/-- The underlying morphism in `BraidedFunctor C D` of `𝟙 F` is `𝟙 F.toBraidedFunctor`. -/
+/-- The underlying morphism in {lean}`BraidedFunctor C D` of {lean}`𝟙 F` is
+{lean}`𝟙 F.toBraidedFunctor`. -/
 @[simp]
 theorem id_hom (F : BraidedPivotalFunctor C D) :
     InducedCategory.Hom.hom (𝟙 F) = 𝟙 F.toBraidedFunctor :=
   (rfl)
 
-/-- Composition of morphisms in `BraidedPivotalFunctor C D` is composition in
-`BraidedFunctor C D`. -/
+/-- Composition of morphisms in {lean}`BraidedPivotalFunctor C D` is composition in
+{lean}`BraidedFunctor C D`. -/
 @[reassoc, simp]
 theorem comp_hom {F G H : BraidedPivotalFunctor C D} (α : F ⟶ G) (β : G ⟶ H) :
     (α ≫ β).hom = α.hom ≫ β.hom :=
@@ -131,20 +139,22 @@ theorem hom_ext {F G : BraidedPivotalFunctor C D} {α β : F ⟶ G} (h : α.hom.
     α = β :=
   InducedCategory.hom_ext (BraidedFunctor.hom_ext h)
 
-/-- Construct a morphism in `BraidedPivotalFunctor C D` from a monoidal natural transformation. -/
+/-- Construct a morphism in {lean}`BraidedPivotalFunctor C D` from a monoidal natural
+transformation. -/
 @[expose, simps! hom_hom]
 def homMk {F G : BraidedPivotalFunctor C D} (f : F.toFunctor ⟶ G.toFunctor)
     [NatTrans.IsMonoidal f] : F ⟶ G :=
   InducedCategory.homMk (BraidedFunctor.homMk f)
 
-/-- Construct an isomorphism in `BraidedPivotalFunctor C D` from a monoidal natural isomorphism. -/
+/-- Construct an isomorphism in {lean}`BraidedPivotalFunctor C D` from a monoidal natural
+isomorphism. -/
 @[expose, simps! hom_hom_hom inv_hom_hom]
 def isoMk {F G : BraidedPivotalFunctor C D} (e : F.toFunctor ≅ G.toFunctor)
     [NatTrans.IsMonoidal e.hom] : F ≅ G :=
   InducedCategory.isoMk (BraidedFunctor.isoMk e)
 
-/-- Construct an isomorphism in `BraidedPivotalFunctor C D` from objectwise isomorphisms compatible
-with morphisms, the unit comparison, and the tensor comparison. -/
+/-- Construct an isomorphism in {lean}`BraidedPivotalFunctor C D` from objectwise isomorphisms
+compatible with morphisms, the unit comparison, and the tensor comparison. -/
 @[expose, simps! hom_hom_hom_app inv_hom_hom_app]
 def isoOfComponents {F G : BraidedPivotalFunctor C D} (e : ∀ X, F.obj X ≅ G.obj X)
     (naturality : ∀ {X Y : C} (f : X ⟶ Y), F.map f ≫ (e Y).hom = (e X).hom ≫ G.map f := by
@@ -179,7 +189,7 @@ end Forget
 
 /-! ### Identity, composition, and whiskering -/
 
-/-- The identity pivotal-preserving strong braided functor on `C`. -/
+/-- The identity pivotal-preserving strong braided functor on {lean}`C`. -/
 abbrev id (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     [RigidCategory C] [PivotalCategory C] : BraidedPivotalFunctor C C :=
   of (𝟭 C)
@@ -195,7 +205,7 @@ def hcomp {F₁ F₂ : BraidedPivotalFunctor C D} {G₁ G₂ : BraidedPivotalFun
     (α : F₁ ⟶ F₂) (β : G₁ ⟶ G₂) : F₁.comp G₁ ⟶ F₂.comp G₂ :=
   InducedCategory.homMk (BraidedFunctor.hcomp α.hom β.hom)
 
-/-- Precomposition with a pivotal-preserving strong braided functor `F`. -/
+/-- Precomposition with a pivotal-preserving strong braided functor {lean}`F`. -/
 @[expose, simps! obj map_hom]
 def whiskeringLeft (F : BraidedPivotalFunctor C D) (E : Type u₃) [Category.{v₃} E]
     [MonoidalCategory E] [BraidedCategory E] [RigidCategory E] [PivotalCategory E] :
@@ -203,14 +213,14 @@ def whiskeringLeft (F : BraidedPivotalFunctor C D) (E : Type u₃) [Category.{v�
   obj G := F.comp G
   map β := InducedCategory.homMk ((BraidedFunctor.whiskeringLeft F.toBraidedFunctor E).map β.hom)
 
-/-- Precomposition commutes with forgetting to `BraidedFunctor`. -/
+/-- Precomposition commutes with forgetting to {name}`BraidedFunctor`. -/
 @[simp]
 theorem whiskeringLeft_comp_forget (F : BraidedPivotalFunctor C D) :
     whiskeringLeft F E ⋙ forget C E =
       forget D E ⋙ BraidedFunctor.whiskeringLeft F.toBraidedFunctor E :=
   Functor.hext (fun _ ↦ rfl) fun _ _ _ ↦ heq_of_eq rfl
 
-/-- Postcomposition with a pivotal-preserving strong braided functor `G`. -/
+/-- Postcomposition with a pivotal-preserving strong braided functor {lean}`G`. -/
 @[expose, simps! obj map_hom]
 def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
     [RigidCategory C] [PivotalCategory C] (G : BraidedPivotalFunctor D E) :
@@ -218,25 +228,25 @@ def whiskeringRight (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [Br
   obj F := F.comp G
   map α := InducedCategory.homMk ((BraidedFunctor.whiskeringRight C G.toBraidedFunctor).map α.hom)
 
-/-- Postcomposition commutes with forgetting to `BraidedFunctor`. -/
+/-- Postcomposition commutes with forgetting to {name}`BraidedFunctor`. -/
 @[simp]
 theorem whiskeringRight_comp_forget (G : BraidedPivotalFunctor D E) :
     whiskeringRight C G ⋙ forget C E =
       forget C D ⋙ BraidedFunctor.whiskeringRight C G.toBraidedFunctor :=
   Functor.hext (fun _ ↦ rfl) fun _ _ _ ↦ heq_of_eq rfl
 
-/-- Left unitor isomorphism `(id C).comp F ≅ F` in `BraidedPivotalFunctor C D`. -/
+/-- Left unitor isomorphism {lean}`(id C).comp F ≅ F` in {lean}`BraidedPivotalFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def leftUnitor (F : BraidedPivotalFunctor C D) : (id C).comp F ≅ F :=
   InducedCategory.isoMk (BraidedFunctor.leftUnitor F.toBraidedFunctor)
 
-/-- Right unitor isomorphism `F.comp (id D) ≅ F` in `BraidedPivotalFunctor C D`. -/
+/-- Right unitor isomorphism {lean}`F.comp (id D) ≅ F` in {lean}`BraidedPivotalFunctor C D`. -/
 @[expose, simps! hom_hom inv_hom]
 def rightUnitor (F : BraidedPivotalFunctor C D) : F.comp (id D) ≅ F :=
   InducedCategory.isoMk (BraidedFunctor.rightUnitor F.toBraidedFunctor)
 
-/-- Associator isomorphism `(F.comp G).comp H ≅ F.comp (G.comp H)` in
-`BraidedPivotalFunctor C E'`. -/
+/-- Associator isomorphism {lean}`(F.comp G).comp H ≅ F.comp (G.comp H)` in
+{lean}`BraidedPivotalFunctor C E'`. -/
 @[expose, simps! hom_hom inv_hom]
 def associator (F : BraidedPivotalFunctor C D) (G : BraidedPivotalFunctor D E)
     (H : BraidedPivotalFunctor E E') :
@@ -255,7 +265,8 @@ variable (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [SymmetricCate
   (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D] [SymmetricCategory D] [RigidCategory D]
 
 /-- Every strong braided functor between symmetric rigid categories preserves their canonical
-Drinfeld pivotal structures, giving a functor `BraidedFunctor C D ⥤ BraidedPivotalFunctor C D`. -/
+Drinfeld pivotal structures, giving a functor
+{lean}`BraidedFunctor C D ⥤ BraidedPivotalFunctor C D`. -/
 @[expose, simps! obj_toBraidedFunctor map_hom]
 noncomputable def ofSymmetricFunctor : BraidedFunctor C D ⥤ BraidedPivotalFunctor C D where
   obj F := { toBraidedFunctor := F }

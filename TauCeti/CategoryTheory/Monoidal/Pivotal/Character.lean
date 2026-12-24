@@ -9,56 +9,62 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
 public import TauCeti.CategoryTheory.Semisimple.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension character and the nonvanishing of the global dimension
 
-Let `C` be a pivotal category which is `k`-linear, for an algebraically closed field `k`, whose
-tensor unit is simple with finite-dimensional endomorphisms. Reading the left dimension in `k`
-through `TauCeti.endAlgEquivOfSimple k (𝟙_ C)`, it is additive on biproducts, `1` on the unit,
-and multiplicative on tensor products, because every scalar acts on every object in the same way
-from the left and from the right (`TauCeti.leftDim_tensor_eq_comp_of_simple`). So it is a ring
-homomorphism from the Grothendieck ring, the *left dimension character*
-`TauCeti.SplitK0.leftDimChar k C`, with a mirror `TauCeti.SplitK0.rightDimChar k C`; the duality
-`[X] ↦ [Xᘁ]` exchanges them, and they coincide in a spherical category.
+Let $`C` be a pivotal category which is $`k`-linear, for an algebraically closed field $`k`, whose
+tensor unit is simple with finite-dimensional endomorphisms. Reading the left dimension in $`k`
+through {name}`TauCeti.endAlgEquivOfSimple` of $`k` and $`\mathbb{1}_C`, it is additive on
+biproducts, $`1` on the unit, and multiplicative on tensor products, because every scalar acts
+on every object in the same way from the left and from the right
+({name}`TauCeti.leftDim_tensor_eq_comp_of_simple`). So it is a ring homomorphism from the
+Grothendieck ring, the _left dimension character_ {forward}`TauCeti.SplitK0.leftDimChar` of
+$`k` and $`C`, with a mirror {forward}`TauCeti.SplitK0.rightDimChar` of $`k` and $`C`; the
+duality $`[X] \mapsto [X^\vee]` exchanges them, and they coincide in a spherical category.
 
 For a fusion category over a field of characteristic zero this gives the theorem of
 Etingof–Nikshych–Ostrik that the global dimension
-`globalDim C = ∑ S, leftDim S ≫ leftDim Sᘁ` is nonzero:
+$`\operatorname{globalDim}(C) = \sum_S \operatorname{leftDim}(S) \gg \operatorname{leftDim}(S^\vee)`
+is nonzero:
 
-1. the global dimension is the scalar `∑ S, χ [S] * χ [Sᘁ]`, where `χ` is the left dimension
-   character (`TauCeti.globalDim_eq_sum_leftDimChar_smul`);
-2. the values of `χ` are algebraic integers, since the Grothendieck ring is a finitely generated
-   abelian group (`TauCeti.SplitK0.isIntegral_ringHom_apply`), so they lie in the algebraic
-   closure of `ℚ` in `k`, which embeds into `ℂ` by some `σ`;
-3. every ring homomorphism `ψ` from the Grothendieck ring to `ℂ` satisfies
-   `ψ [Sᘁ] = conj (ψ [S])` (`TauCeti.SplitK0.ringHom_apply_dual`);
-4. so `σ` sends the global dimension to `∑ S, |σ (χ [S])|²`, which is at least
-   `|σ (χ [𝟙_ C])|² = 1`.
+1. the global dimension is the scalar $`\sum_S \chi([S])\,\chi([S^\vee])`, where $`\chi` is the left
+   dimension character ({forward}`TauCeti.globalDim_eq_sum_leftDimChar_smul`);
+2. the values of $`\chi` are algebraic integers, since the Grothendieck ring is a finitely generated
+   abelian group ({name}`TauCeti.SplitK0.isIntegral_ringHom_apply`), so they lie in the algebraic
+   closure of $`\mathbb{Q}` in $`k`, which embeds into $`\mathbb{C}` by some $`\sigma`;
+3. every ring homomorphism $`\psi` from the Grothendieck ring to $`\mathbb{C}` satisfies
+   $`\psi([S^\vee]) = \overline{\psi([S])}` ({name}`TauCeti.SplitK0.ringHom_apply_dual`);
+4. so $`\sigma` sends the global dimension to $`\sum_S |\sigma(\chi([S]))|^2`, which is at least
+   $`|\sigma(\chi([\mathbb{1}_C]))|^2 = 1`.
 
-Characteristic zero is used exactly in the second step. It cannot be dropped: over an
-algebraically closed field of characteristic `p > 0`, the pointed fusion category of
-`ℤ/p`-graded vector spaces has `p` simple objects, each of dimension `1` for its standard pivotal
-structure, so its global dimension is `p = 0`.
+Characteristic zero is used exactly in the second step. It cannot be dropped: over an algebraically
+closed field of characteristic $`p > 0`, the pointed fusion category of $`\mathbb{Z}/p`-graded
+vector spaces has $`p` simple objects, each of dimension $`1` for its standard pivotal structure, so
+its global dimension is $`p = 0`.
 
 ## Main declarations
 
-* `TauCeti.SplitK0.leftDimChar` and `TauCeti.SplitK0.rightDimChar`: the left and right dimension
-  characters of the Grothendieck ring;
-* `TauCeti.globalDim_eq_sum_leftDimChar_smul`: the global dimension as a scalar;
-* `TauCeti.SplitK0.rightDimChar_apply_eq_conj` and `TauCeti.norm_rightDim_eq_norm_leftDim`: over
-  `ℂ`, the right dimension character of a fusion category is the complex conjugate of the left
-  one, so the two categorical dimensions of an object have the same absolute value;
-* `TauCeti.endAlgEquivOfSimple_globalDim`: over `ℂ`, the global dimension of a fusion category is
-  `∑ S, |dim_L S|²`;
-* `TauCeti.globalDim_ne_zero`: the global dimension of a pivotal fusion category over a field of
-  characteristic zero is nonzero.
+* {forward}`TauCeti.SplitK0.leftDimChar` and {forward}`TauCeti.SplitK0.rightDimChar`: the left and
+  right dimension characters of the Grothendieck ring;
+* {forward}`TauCeti.globalDim_eq_sum_leftDimChar_smul`: the global dimension as a scalar;
+* {forward}`TauCeti.SplitK0.rightDimChar_apply_eq_conj` and
+  {forward}`TauCeti.norm_rightDim_eq_norm_leftDim`: over $`\mathbb{C}`, the right dimension
+  character of a fusion category is the complex conjugate of the left one, so the two categorical
+  dimensions of an object have the same absolute value;
+* {forward}`TauCeti.endAlgEquivOfSimple_globalDim`: over $`\mathbb{C}`, the global dimension of a
+  fusion category is $`\sum_S |\dim_L(S)|^2`;
+* {forward}`TauCeti.globalDim_ne_zero`: the global dimension of a pivotal fusion category over a
+  field of characteristic zero is nonzero.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   Theorem 2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 7.21
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 7.21
 -/
 
 public section
@@ -79,29 +85,31 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C] [P
   [HasBinaryBiproducts C] [EssentiallySmall.{w} C] [Simple (𝟙_ C)]
   [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)]
 
-/-- The left dimension, read in `k`, as a biproduct-additive invariant. -/
+/-- The left dimension, read in {lean}`k`, as a biproduct-additive invariant. -/
 private noncomputable def leftDimInvariant : AdditiveInvariant C k where
   obj X := endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X))
   map_iso _ _ e := by rw [leftDim_congr e]
   map_biprod X Y := by rw [leftDim_biprod, End.of_add, map_add]
 
-/-- The right dimension, read in `k`, as a biproduct-additive invariant. -/
+/-- The right dimension, read in {lean}`k`, as a biproduct-additive invariant. -/
 private noncomputable def rightDimInvariant : AdditiveInvariant C k where
   obj X := endAlgEquivOfSimple k (𝟙_ C) (End.of (rightDim X))
   map_iso _ _ e := by rw [rightDim_congr e]
   map_biprod X Y := by rw [rightDim_biprod, End.of_add, map_add]
 
-/-- The *left dimension character* of a pivotal category whose tensor unit is simple with
-finite-dimensional endomorphisms over an algebraically closed field `k`: the ring homomorphism
-from the Grothendieck ring to `k` sending the class of `X` to its left dimension, read in `k`. -/
+/-- The _left dimension character_ of a pivotal category whose tensor unit is simple with
+finite-dimensional endomorphisms over an algebraically closed field {lean}`k`: the ring homomorphism
+from the Grothendieck ring to {lean}`k` sending the class of $`X` to its left dimension, read in
+{lean}`k`. -/
 noncomputable def leftDimChar : SplitK0 C →+* k :=
   liftRingHom (leftDimInvariant k C)
     (by simp [leftDimInvariant, leftDim_unit])
     (fun X Y ↦ by simp [leftDimInvariant, leftDim_tensor_eq_comp_of_simple k, mul_comm])
 
-/-- The *right dimension character* of a pivotal category whose tensor unit is simple with
-finite-dimensional endomorphisms over an algebraically closed field `k`: the ring homomorphism
-from the Grothendieck ring to `k` sending the class of `X` to its right dimension, read in `k`. -/
+/-- The _right dimension character_ of a pivotal category whose tensor unit is simple with
+finite-dimensional endomorphisms over an algebraically closed field {lean}`k`: the ring homomorphism
+from the Grothendieck ring to {lean}`k` sending the class of $`X` to its right dimension, read in
+{lean}`k`. -/
 noncomputable def rightDimChar : SplitK0 C →+* k :=
   liftRingHom (rightDimInvariant k C)
     (by simp [rightDimInvariant, rightDim_unit])
@@ -109,32 +117,32 @@ noncomputable def rightDimChar : SplitK0 C →+* k :=
 
 variable {C}
 
-/-- The left dimension character sends the class of `X` to the left dimension of `X`, read
-in `k`. -/
+/-- The left dimension character sends the class of {lean}`X` to the left dimension of {lean}`X`,
+read in {lean}`k`. -/
 @[simp]
 theorem leftDimChar_of (X : C) :
     leftDimChar k C (of X) = endAlgEquivOfSimple k (𝟙_ C) (End.of (leftDim X)) :=
   liftRingHom_of _ _ _ X
 
-/-- The right dimension character sends the class of `X` to the right dimension of `X`, read
-in `k`. -/
+/-- The right dimension character sends the class of {lean}`X` to the right dimension of {lean}`X`,
+read in {lean}`k`. -/
 @[simp]
 theorem rightDimChar_of (X : C) :
     rightDimChar k C (of X) = endAlgEquivOfSimple k (𝟙_ C) (End.of (rightDim X)) :=
   liftRingHom_of _ _ _ X
 
-/-- The left dimension of `X` is the value of the left dimension character at `[X]` times the
+/-- The left dimension of {lean}`X` is the value of the left dimension character at $`[X]` times the
 identity of the unit. -/
 theorem leftDimChar_of_smul_id (X : C) : leftDimChar k C (of X) • 𝟙 (𝟙_ C) = leftDim X := by
   rw [leftDimChar_of, endAlgEquivOfSimple_smul_id]
 
-/-- The right dimension of `X` is the value of the right dimension character at `[X]` times the
-identity of the unit. -/
+/-- The right dimension of {lean}`X` is the value of the right dimension character at $`[X]` times
+the identity of the unit. -/
 theorem rightDimChar_of_smul_id (X : C) : rightDimChar k C (of X) • 𝟙 (𝟙_ C) = rightDim X := by
   rw [rightDimChar_of, endAlgEquivOfSimple_smul_id]
 
 /-- The left dimension character of the dual class is the right dimension character, since
-`leftDim Xᘁ = rightDim X`. -/
+{lean}`∀ X : C, leftDim Xᘁ = rightDim X`. -/
 @[simp]
 theorem leftDimChar_dual (x : SplitK0 C) : leftDimChar k C (dual x) = rightDimChar k C x := by
   refine DFunLike.congr_fun (hom_ext (f := (leftDimChar k C : SplitK0 C →+ k).comp dual)
@@ -142,7 +150,7 @@ theorem leftDimChar_dual (x : SplitK0 C) : leftDimChar k C (dual x) = rightDimCh
   simp [leftDim_rightDual]
 
 /-- The right dimension character of the dual class is the left dimension character, since
-`rightDim Xᘁ = leftDim X`. -/
+{lean}`∀ X : C, rightDim Xᘁ = leftDim X`. -/
 @[simp]
 theorem rightDimChar_dual (x : SplitK0 C) : rightDimChar k C (dual x) = leftDimChar k C x := by
   refine DFunLike.congr_fun (hom_ext (f := (rightDimChar k C : SplitK0 C →+ k).comp dual)
@@ -166,8 +174,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C] [P
   [HasBinaryBiproducts C] [EssentiallySmall.{w} C] [Simple (𝟙_ C)]
   [FiniteDimensional k (𝟙_ C ⟶ 𝟙_ C)] [Fintype (SimpleClasses C)]
 
-/-- The global dimension is the scalar `∑ S, χ [S] * χ [Sᘁ]` times the identity of the unit,
-where `χ` is the left dimension character. -/
+/-- The global dimension is the scalar $`\sum_S \chi([S])\,\chi([S^\vee])` times the identity of the
+unit, where $`\chi` is the left dimension character. -/
 theorem globalDim_eq_sum_leftDimChar_smul :
     globalDim C = (∑ S : SimpleClasses C,
       SplitK0.leftDimChar k C (SplitK0.of S.repr) *
@@ -234,10 +242,10 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
   [Fintype (SimpleClasses C)]
 
 include k in
-/-- **The global dimension of a pivotal fusion category over a field of characteristic zero is
-nonzero** (Etingof–Nikshych–Ostrik). Here `C` is pivotal, `k`-linear abelian and finite semisimple
-over an algebraically closed field `k` of characteristic zero, with finite-dimensional morphism
-spaces, simple tensor unit, and finitely many simple classes. -/
+/-- *The global dimension of a pivotal fusion category over a field of characteristic zero is
+nonzero* (Etingof–Nikshych–Ostrik). Here {lean}`C` is pivotal, {lean}`k`-linear abelian and finite
+semisimple over an algebraically closed field {lean}`k` of characteristic zero, with
+finite-dimensional morphism spaces, simple tensor unit, and finitely many simple classes. -/
 theorem globalDim_ne_zero : globalDim C ≠ 0 := by
   have : EssentiallySmall.{max u v} C := essentiallySmall_of_small_of_locallySmall C
   let χ : SplitK0.{max u v} C →+* k := SplitK0.leftDimChar k C

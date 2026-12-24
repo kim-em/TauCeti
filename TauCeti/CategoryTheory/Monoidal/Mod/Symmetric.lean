@@ -6,40 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Mod.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal category of modules over a commutative monoid
 
-Let `A` be a commutative monoid object in a symmetric monoidal category `C` with coequalizers
-preserved by tensoring. The balanced tensor product `M ⊗_A N` of `TauCeti`'s
-`Mod.monoidalCategory` is then symmetric: the symmetry `M ⊗ N ≅ N ⊗ M` of `C` descends to an
-isomorphism `M ⊗_A N ≅ N ⊗_A M` of `A`-modules, and these isomorphisms satisfy the hexagon
-identities and square to the identity. This makes `Mod C A` a symmetric monoidal category, so
-commutative monoids in it (Mathlib's `IsCommMonObj` and `CommMon`) make sense. For the
-commutative sphere monoid in symmetric sequences this is the symmetric monoidal structure on the
-smash product of symmetric spectra, whose commutative monoids are the commutative symmetric ring
-spectra.
+Let $`A` be a commutative monoid object in a symmetric monoidal category $`C` with coequalizers
+preserved by tensoring. The balanced tensor product $`M \otimes_A N` of TauCeti's
+{name (full := CategoryTheory.Mod.monoidalCategory)}`Mod.monoidalCategory` is then symmetric: the
+symmetry $`M \otimes N \cong N \otimes M` of $`C` descends to an isomorphism
+$`M \otimes_A N \cong N \otimes_A M` of $`A`-modules, and these isomorphisms satisfy the hexagon
+identities and square to the identity. This makes $`\operatorname{Mod}(C, A)` a symmetric monoidal
+category, so commutative monoids in it (Mathlib's
+{name (full := CategoryTheory.IsCommMonObj)}`IsCommMonObj` and
+{name (scope := "Mathlib.CategoryTheory.Monoidal.CommMon_") (full := CategoryTheory.CommMon)}`CommMon`)
+make sense. For the commutative sphere monoid in symmetric sequences this is the symmetric monoidal
+structure on the smash product of symmetric spectra, whose commutative monoids are the commutative
+symmetric ring spectra.
 
-The symmetry of `C` is used already for the braiding to be well defined on the quotient
-`M ⊗_A N`, not only for its symmetry: the balancing relation moves scalars between the factors
-through the inverse braiding, and in a merely braided category the braiding of the factors need
-not respect it.
+The symmetry of $`C` is used already for the braiding to be well defined on the quotient
+$`M \otimes_A N`, not only for its symmetry: the balancing relation moves scalars between the
+factors through the inverse braiding, and in a merely braided category the braiding of the factors
+need not respect it.
 
 ## Main definitions
 
-* `Mod.symmetricCategory`: modules over a commutative monoid object in a symmetric monoidal
-  category form a symmetric monoidal category under the balanced tensor product.
+* {forward (full := CategoryTheory.Mod.symmetricCategory)}`Mod.symmetricCategory`: modules over a
+  commutative monoid object in a symmetric monoidal category form a symmetric monoidal category
+  under the balanced tensor product.
 
 ## Main statements
 
-* `Mod.braiding_tensorπ_condition` and `Mod.smul_tensorDesc_braiding`: the braiding of the
-  underlying objects descends to an `A`-linear map `M ⊗_A N ⟶ N ⊗_A M`.
-* `Mod.tensorπ_braiding_hom_hom` and `Mod.tensorπ_braiding_inv_hom`: the braiding of `Mod C A` on
-  representatives in `M.X ⊗ N.X`.
+* {forward (full := CategoryTheory.Mod.braiding_tensorπ_condition)}`Mod.braiding_tensorπ_condition`
+  and {forward (full := CategoryTheory.Mod.smul_tensorDesc_braiding)}`Mod.smul_tensorDesc_braiding`:
+  the braiding of the underlying objects descends to an $`A`-linear map
+  $`M \otimes_A N \longrightarrow N \otimes_A M`.
+* {forward (full := CategoryTheory.Mod.tensorπ_braiding_hom_hom)}`Mod.tensorπ_braiding_hom_hom` and
+  {forward (full := CategoryTheory.Mod.tensorπ_braiding_inv_hom)}`Mod.tensorπ_braiding_inv_hom`: the
+  braiding of $`\operatorname{Mod}(C, A)` on representatives in the tensor product of the underlying
+  objects of $`M` and $`N`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -59,8 +70,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (MonoidalCategory.tensorRight X)]
   {A : C} [MonObj A] [IsCommMonObj A]
 
-/-- The braiding of the underlying objects, followed by the quotient map onto `N ⊗_A M`, identifies
-the actions of `A` on `M` and on `N`. -/
+/-- The braiding of the underlying objects, followed by the quotient map onto $`N \otimes_A M`,
+identifies the actions of {lean}`A` on {lean}`M` and on {lean}`N`. -/
 theorem braiding_tensorπ_condition (M N : Mod C A) :
     ((β_ A M.X).inv ≫ γ[A, M.X]) ▷ N.X ≫ (β_ M.X N.X).hom ≫ tensorπ N M =
       (α_ M.X A N.X).hom ≫ M.X ◁ γ[A, N.X] ≫ (β_ M.X N.X).hom ≫ tensorπ N M := by
@@ -78,9 +89,10 @@ theorem braiding_tensorπ_condition (M N : Mod C A) :
     braiding_naturality_left_assoc, braiding_naturality_right_assoc, smul_whiskerRight_tensorπ,
     reassoc_of% hcoh]
 
-/-- The morphism `M ⊗_A N ⟶ N ⊗_A M` induced by the braiding `M ⊗ N ⟶ N ⊗ M` of the underlying
-objects is `A`-linear: the scalars act on `M ⊗_A N` through `M` and on `N ⊗_A M` through `N`, and
-these agree on `N ⊗_A M` by the balancing relation. -/
+/-- The morphism $`M \otimes_A N \longrightarrow N \otimes_A M` induced by the braiding
+$`M \otimes N \longrightarrow N \otimes M` of the underlying objects is {lean}`A`-linear: the
+scalars act on $`M \otimes_A N` through {lean}`M` and on $`N \otimes_A M` through {lean}`N`, and
+these agree on $`N \otimes_A M` by the balancing relation. -/
 theorem smul_tensorDesc_braiding (M N : Mod C A) :
     γ[A, (M ⊗ N).X] ≫
         tensorDesc ((β_ M.X N.X).hom ≫ tensorπ N M) (braiding_tensorπ_condition M N) =
@@ -95,7 +107,7 @@ theorem smul_tensorDesc_braiding (M N : Mod C A) :
   simp
 
 /-- Modules over a commutative monoid object in a symmetric monoidal category form a symmetric
-monoidal category under the balanced tensor product, with braiding induced by that of `C`. -/
+monoidal category under the balanced tensor product, with braiding induced by that of {lean}`C`. -/
 noncomputable instance symmetricCategory : SymmetricCategory (Mod C A) where
   braiding M N :=
     { hom := Hom.mk' (tensorDesc _ (braiding_tensorπ_condition M N)) (smul_tensorDesc_braiding M N)
@@ -124,16 +136,16 @@ noncomputable instance symmetricCategory : SymmetricCategory (Mod C A) where
     ext
     simp
 
-/-- On representatives, the braiding `M ⊗_A N ≅ N ⊗_A M` is the braiding of the underlying
-objects. -/
+/-- On representatives, the braiding $`M \otimes_A N \cong N \otimes_A M` is the braiding of the
+underlying objects. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_braiding_hom_hom (M N : Mod C A) :
     tensorπ M N ≫ (β_ M N).hom.hom = (β_ M.X N.X).hom ≫ tensorπ N M :=
   -- The braiding of `Mod C A` is defined as this factorization through the quotient map.
   tensorπ_tensorDesc _ _
 
-/-- On representatives, the inverse braiding `N ⊗_A M ≅ M ⊗_A N` is the inverse braiding of the
-underlying objects. -/
+/-- On representatives, the inverse braiding $`N \otimes_A M \cong M \otimes_A N` is the inverse
+braiding of the underlying objects. -/
 @[reassoc (attr := simp)]
 theorem tensorπ_braiding_inv_hom (M N : Mod C A) :
     tensorπ N M ≫ (β_ M N).inv.hom = (β_ M.X N.X).inv ≫ tensorπ M N := by

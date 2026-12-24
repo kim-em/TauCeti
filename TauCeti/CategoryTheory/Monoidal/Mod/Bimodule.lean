@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 
+set_option doc.verso true
+
 /-!
 # Modules over a commutative monoid as bimodules
 
@@ -15,7 +17,7 @@ A left module over a commutative monoid object has a canonical right action,
 obtained by moving the scalar past the module through the braiding. The two
 actions commute, so this gives a native bimodule. Module maps respect both
 actions. This adapter allows balanced tensor products of modules to use
-Mathlib's `Bimod.TensorBimod` construction rather than a second coequalizer
+Mathlib's {name}`Bimod.TensorBimod.X` construction rather than a second coequalizer
 construction.
 
 The construction uses the inverse braiding from the scalar to the module;

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+
 /-!
 # Extending natural transformations along object presentations
 

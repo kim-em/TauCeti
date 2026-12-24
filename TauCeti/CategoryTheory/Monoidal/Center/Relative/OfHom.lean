@@ -14,18 +14,20 @@ set_option doc.verso true
 /-!
 # Relative half-braidings along a functor from a rigid category are automatically invertible
 
-Let `F : C ⥤ D` be a strong monoidal functor. A half-braiding relative to $`F` on $`X : D` is a
-family of _isomorphisms_ `X ⊗ F.obj U ≅ F.obj U ⊗ X`, natural in $`U` and compatible with the
-tensorator and the unit of $`F`. As for ordinary half-braidings
-(`CategoryTheory.HalfBraiding.ofHom`), invertibility is automatic when $`C` is left rigid: a family
-of morphisms `γ U : X ⊗ F.obj U ⟶ F.obj U ⊗ X` satisfying the three compatibilities of
+Let $`F \colon C \to D` be a strong monoidal functor. A half-braiding relative to $`F` on $`X : D`
+is a family of _isomorphisms_ $`X \otimes F(U) \cong F(U) \otimes X`, natural in $`U` and compatible
+with the tensorator and the unit of $`F`. As for ordinary half-braidings
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Center.OfHom")}`CategoryTheory.HalfBraiding.ofHom`),
+invertibility is automatic when $`C` is left rigid: a family of morphisms
+$`\gamma(U) \colon X \otimes F(U) \to F(U) \otimes X` satisfying the three compatibilities of
 {name}`CategoryTheory.Functor.RelativeHalfBraiding` has inverses built from its own components. For
-an exact pairing of $`Y` and $`U` in $`C`, whose image `F.mapExactPairing Y U` is an exact pairing
-of `F.obj Y` and `F.obj U`, the inverse of $`\gamma U` is
+an exact pairing of $`Y` and $`U` in $`C`, whose image
+{name}`CategoryTheory.Functor.mapExactPairing` of $`F`, $`Y` and $`U` is an exact pairing of $`F(Y)`
+and $`F(U)`, the inverse of $`\gamma U` is
 
 $`F U \otimes X \longrightarrow F U \otimes X \otimes F Y \otimes F U \longrightarrow F U \otimes F Y \otimes X \otimes F U \longrightarrow X \otimes F U`,
 
-which inserts the coevaluation of the image pairing, moves $`X` past `F.obj Y` with $`\gamma Y`, and
+which inserts the coevaluation of the image pairing, moves $`X` past $`F(Y)` with $`\gamma Y`, and
 evaluates. The compatibility of $`\gamma` with the tensorator, the unit and the images of the
 evaluation and coevaluation of $`(Y, U)` shows that $`\gamma` commutes with the image pairing, and
 the two composites then reduce to its zigzag identities.
@@ -34,14 +36,15 @@ This lets a half-braiding relative to $`F` be specified by its forward component
 how half-braidings given by explicit formulas, such as sums over bases of morphism spaces, are
 constructed.
 
-Mirror-symmetrically, when $`C` is right rigid a family `γ U : F.obj U ⊗ X ⟶ X ⊗ F.obj U`
-satisfying the laws of the inverses of a half-braiding relative to $`F` is invertible, with inverse
+Mirror-symmetrically, when $`C` is right rigid a family
+$`\gamma(U) \colon F(U) \otimes X \to X \otimes F(U)` satisfying the laws of the inverses of a
+half-braiding relative to $`F` is invertible, with inverse
 
 $`X \otimes F U \longrightarrow F U \otimes F Y \otimes X \otimes F U \longrightarrow F U \otimes X \otimes F Y \otimes F U \longrightarrow F U \otimes X`
 
 for an exact pairing of $`U` and $`Y`, and its inverses form a half-braiding relative to $`F`. This
-is how half-braidings whose natural formula runs from `F.obj U ⊗ X` to `X ⊗ F.obj U`, such as
-that of the coinduced objects of $`F`, are constructed.
+is how half-braidings whose natural formula runs from $`F(U) \otimes X` to $`X \otimes F(U)`, such
+as that of the coinduced objects of $`F`, are constructed.
 
 ## Main declarations
 
@@ -62,7 +65,9 @@ that of the coinduced objects of $`F`, are constructed.
 ## References
 
 * {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.13
-* The argument follows `CategoryTheory.HalfBraiding.ofHom`, the case of the identity functor.
+* The argument follows
+  {name (scope := "TauCeti.CategoryTheory.Monoidal.Center.OfHom")}`CategoryTheory.HalfBraiding.ofHom`,
+  the case of the identity functor.
 -/
 
 public section
@@ -167,9 +172,9 @@ theorem invOfHom_comp_hom (Y U : C) [ExactPairing Y U] :
     _ = _ := by rw [ExactPairing.coevaluation_evaluation'']; monoidal
 
 /-- The half-braiding relative to {lean}`F` on {lean}`X` whose components are a family
-`γ U : X ⊗ F.obj U ⟶ F.obj U ⊗ X` that is natural in $`U` and compatible with the tensorator and the
-unit of {lean}`F`. When {lean}`C` is left rigid such a family is automatically invertible, with
-inverse `invOfHom γ (ᘁU) U`. -/
+$`\gamma(U) \colon X \otimes F(U) \to F(U) \otimes X` that is natural in $`U` and compatible with
+the tensorator and the unit of {lean}`F`. When {lean}`C` is left rigid such a family is
+automatically invertible, with inverse $`\operatorname{invOfHom}(\gamma, {}^{\vee}U, U)`. -/
 noncomputable def ofHom [LeftRigidCategory C] : F.RelativeHalfBraiding X where
   β U :=
     { hom := γ U
@@ -200,10 +205,11 @@ section Inv
 ### Half-braidings given by their inverse components
 
 The mirror image of {forward}`RelativeHalfBraiding.ofHom`: a family
-`γ U : F.obj U ⊗ X ⟶ X ⊗ F.obj U`, natural in $`U` and satisfying the laws of the inverses of a
-half-braiding relative to $`F`, is automatically invertible when $`C` is right rigid, and its
-inverses form a half-braiding relative to $`F`. This is how half-braidings whose natural formula
-runs from `F.obj U ⊗ X` to `X ⊗ F.obj U`, such as that of the coinduced objects, are constructed.
+$`\gamma(U) \colon F(U) \otimes X \to X \otimes F(U)`, natural in $`U` and satisfying the laws of
+the inverses of a half-braiding relative to $`F`, is automatically invertible when $`C` is right
+rigid, and its inverses form a half-braiding relative to $`F`. This is how half-braidings whose
+natural formula runs from $`F(U) \otimes X` to $`X \otimes F(U)`, such as that of the coinduced
+objects, are constructed.
 -/
 
 variable {X : D} (γ : ∀ U : C, F.obj U ⊗ X ⟶ X ⊗ F.obj U)
@@ -302,9 +308,9 @@ private noncomputable def isoOfInv [RightRigidCategory C] (U : C) : X ⊗ F.obj 
   inv_hom_id := hom_comp_invOfInv unit monoidal naturality U Uᘁ
 
 /-- The half-braiding relative to {lean}`F` on {lean}`X` whose inverse components are a family
-`γ U : F.obj U ⊗ X ⟶ X ⊗ F.obj U` that is natural in $`U` and satisfies the laws of the inverses of
-a half-braiding relative to {lean}`F`. When {lean}`C` is right rigid such a family is automatically
-invertible, with inverse `invOfInv γ U Uᘁ`. -/
+$`\gamma(U) \colon F(U) \otimes X \to X \otimes F(U)` that is natural in $`U` and satisfies the laws
+of the inverses of a half-braiding relative to {lean}`F`. When {lean}`C` is right rigid such a
+family is automatically invertible, with inverse $`\operatorname{invOfInv}(\gamma, U, U^{\vee})`. -/
 noncomputable def ofInv [RightRigidCategory C] : F.RelativeHalfBraiding X where
   β := isoOfInv unit monoidal naturality
   monoidal U U' := by

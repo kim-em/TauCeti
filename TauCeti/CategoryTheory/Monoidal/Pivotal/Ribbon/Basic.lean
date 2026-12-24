@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Braided.Ribbon
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.OfBalanced
 
+set_option doc.verso true
+
 /-!
 # Ribbon categories are spherical
 
@@ -26,7 +28,7 @@ since that twist is the identity.
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937),
   Appendix A.2, Proposition A.4
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -107,8 +109,8 @@ theorem leftTrace_eq_rightTrace_pivotalOfBalanced [RibbonCategory C] {X : C} (f 
     congrArg (fun g => η_ X Xᘁ ≫ g ▷ Xᘁ ≫ (β_ X Xᘁ).hom ≫ ε_ X Xᘁ)
       (BalancedCategory.twist.hom.naturality f).symm
 
-/-- The pivotal structure induced by a ribbon twist is spherical. This is not a global
-instance: it applies specifically to `pivotalOfBalanced C`, not an arbitrary pivotal structure. -/
+/-- The pivotal structure induced by a ribbon twist is spherical. This is not a global instance: it
+applies specifically to {lean}`pivotalOfBalanced C`, not an arbitrary pivotal structure. -/
 theorem sphericalCategory_pivotalOfBalanced [RibbonCategory C] : SphericalCategory C where
   leftTrace_eq_rightTrace := leftTrace_eq_rightTrace_pivotalOfBalanced
 

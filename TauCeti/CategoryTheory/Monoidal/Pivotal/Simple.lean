@@ -7,40 +7,49 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.ScalarTrace
 public import TauCeti.CategoryTheory.Preadditive.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces of endomorphisms of simple objects
 
-Let `C` be a pivotal category which is `k`-linear, for an algebraically closed field `k`, with
-kernels. By Schur's lemma every endomorphism `f` of a simple object `X` with finite-dimensional
-endomorphisms is the scalar `TauCeti.endAlgEquivOfSimple k X (End.of f)` times `𝟙 X`. Since the
-traces are `k`-linear, the trace of `f` is that scalar times the dimension of `X`:
+Let $`C` be a pivotal category which is $`k`-linear, for an algebraically closed field $`k`, with
+kernels. By Schur's lemma every endomorphism $`f` of a simple object $`X` with finite-dimensional
+endomorphisms is the scalar {name}`TauCeti.endAlgEquivOfSimple` $`k` $`X` applied to
+{name}`CategoryTheory.End.of` $`f` times $`\mathbb{1}_X`. Since the traces are $`k`-linear, the
+trace of $`f` is that scalar times the dimension of $`X`:
 
-* `leftTrace f = endAlgEquivOfSimple k X (End.of f) • leftDim X`;
-* `rightTrace f = endAlgEquivOfSimple k X (End.of f) • rightDim X`;
-* `trace f = endAlgEquivOfSimple k X (End.of f) • quantumDim X` in a spherical category.
+* $`\operatorname{leftTrace}(f) = \operatorname{endAlgEquivOfSimple}(k, X)(\operatorname{End.of}(f))
+  \bullet \operatorname{leftDim}(X)`;
+* $`\operatorname{rightTrace}(f) = \operatorname{endAlgEquivOfSimple}(k, X)
+  (\operatorname{End.of}(f)) \bullet \operatorname{rightDim}(X)`;
+* {tactic}`trace f = endAlgEquivOfSimple k X (End.of f) • quantumDim X` in a spherical category.
 
-When the unit `𝟙_ C` is itself simple with finite-dimensional endomorphisms, applying
-`endAlgEquivOfSimple k (𝟙_ C)` to these identities reads the traces as elements of `k`, by the
-`simp` lemmas for `End.of` of `TauCeti.CategoryTheory.Linear.Endomorphism`.
+When the unit $`𝟙_C` is itself simple with finite-dimensional endomorphisms, applying
+$`\operatorname{endAlgEquivOfSimple}(k, 𝟙_C)` to these identities reads the traces as elements of
+$`k`, by the {tactic}`simp` lemmas for {name (full := CategoryTheory.End.of)}`End.of` of
+{module}`TauCeti.CategoryTheory.Linear.Endomorphism`.
 
-The product `leftDim X ≫ rightDim X` of the two dimensions of a simple object does not depend on
-the pivotal structure, although each factor may (`TauCeti.leftDim_comp_rightDim_eq`).
+The product $`\operatorname{leftDim}(X) \gg \operatorname{rightDim}(X)` of the two dimensions of a
+simple object does not depend on the pivotal structure, although each factor may
+({forward}`TauCeti.leftDim_comp_rightDim_eq`).
 
-When the unit is simple, every scalar `𝟙_ C ⟶ 𝟙_ C` is a multiple of the identity, so it acts on
-every object in the same way from the left and from the right. Hence the left and right
+When the unit is simple, every scalar $`𝟙_C \longrightarrow 𝟙_C` is a multiple of the identity, so
+it acts on every object in the same way from the left and from the right. Hence the left and right
 dimensions are multiplicative on tensor products, as in a braided category
-(`TauCeti.leftDim_tensor_eq_comp_of_simple` and `TauCeti.rightDim_tensor_eq_comp_of_simple`); for
-the traces themselves, apply `TauCeti.leftTrace_tensorHom_eq_comp_of_surjective` and its
-companion to `(TauCeti.bijective_algebraMap_end_of_simple k (𝟙_ C)).surjective`.
+({forward}`TauCeti.leftDim_tensor_eq_comp_of_simple` and
+{forward}`TauCeti.rightDim_tensor_eq_comp_of_simple`); for the traces themselves, apply
+{name}`TauCeti.leftTrace_tensorHom_eq_comp_of_surjective` and its companion to the surjectivity
+half of {name}`TauCeti.bijective_algebraMap_end_of_simple` $`k` $`𝟙_C`.
 
 All of these are the special case, through Schur's lemma, of the statements of
-`TauCeti.CategoryTheory.Monoidal.Pivotal.ScalarTrace` for objects whose endomorphisms are the
-scalars of a commutative semiring.
+{module}`TauCeti.CategoryTheory.Monoidal.Pivotal.ScalarTrace` for objects whose endomorphisms are
+the scalars of a commutative semiring.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 7.21
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 7.21
 -/
 
 public section
@@ -80,9 +89,9 @@ omit [PivotalCategory C]
 variable (P Q : PivotalCategory C)
 
 include k in
-/-- For a simple object `X`, the left dimension followed by the right dimension of `X` is the same
-for any two pivotal structures `P` and `Q` on `C`, although each dimension separately may
-change. -/
+/-- For a simple object {lean}`X`, the left dimension followed by the right dimension of {lean}`X`
+is the same for any two pivotal structures {lean}`P` and {lean}`Q` on {lean}`C`, although each
+dimension separately may change. -/
 theorem leftDim_comp_rightDim_eq :
     @leftDim C _ _ _ P X ≫ @rightDim C _ _ _ P X =
       @leftDim C _ _ _ Q X ≫ @rightDim C _ _ _ Q X :=

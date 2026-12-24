@@ -13,50 +13,55 @@ public import TauCeti.CategoryTheory.Monoidal.Functor
 -- Non-public: the mate through the identity adjunctions and the invertibility of precomposing an
 -- internal Hom with an isomorphism are used only inside the proofs of the declarations below.
 import TauCeti.CategoryTheory.Monoidal.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal Hom comparison for monoidal functors
 
-A lax monoidal functor `F : C ⥤ D` has a canonical comparison morphism whenever
-`A` and `F.obj A` are closed:
+A lax monoidal functor $`F : C \to D` has a canonical comparison morphism whenever
+$`A` and $`F(A)` are closed:
 
-`F.obj (A ⟶[C] B) ⟶ (F.obj A ⟶[D] F.obj B)`.
+$`F([A, B]_C) \to [F(A), F(B)]_D`.
 
 It is the mate, under the two tensor--Hom adjunctions, of the tensorator
-`F.obj A ⊗ F.obj B ⟶ F.obj (A ⊗ B)`. This file packages the comparison as a natural
-transformation in `B`, characterizes it by evaluation and coevaluation, and proves its
-contravariant naturality in `A`. These formulas allow closed-structure comparisons to be used
+$`F(A) \otimes F(B) \to F(A \otimes B)`. This file packages the comparison as a natural
+transformation in $`B`, characterizes it by evaluation and coevaluation, and proves its
+contravariant naturality in $`A`. These formulas allow closed-structure comparisons to be used
 without unfolding the mates construction.
 
-The construction generalizes Mathlib's Cartesian-closed `CategoryTheory.expComparison`; its
-definition and characteristic formulas follow the mate-based development in
-`Mathlib.CategoryTheory.Monoidal.Closed.Functor`.
+The construction generalizes Mathlib's Cartesian-closed
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Closed.Functor")}`CategoryTheory.expComparison`;
+its definition and characteristic formulas follow the mate-based development in
+{module -checked}`Mathlib.CategoryTheory.Monoidal.Closed.Functor`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.ihomComparison`: the internal Hom comparison of a lax monoidal
+* {forward}`CategoryTheory.Functor.ihomComparison`: the internal Hom comparison of a lax monoidal
   functor;
-* `CategoryTheory.Functor.ihomComparison_ev`: its characteristic equation against evaluation;
-* `CategoryTheory.Functor.whiskerLeft_ihomComparison_app_unit_comp_map_η_comp_ev`: the
+* {forward}`CategoryTheory.Functor.ihomComparison_ev`: its characteristic equation against
+  evaluation;
+* {forward}`CategoryTheory.Functor.whiskerLeft_ihomComparison_app_unit_comp_map_η_comp_ev`: the
   comparison of duals is compatible with evaluation when the functor also has an oplax structure;
-* `CategoryTheory.Functor.ihomComparison_app_eq_curry`: its componentwise curry formula;
-* `CategoryTheory.Functor.ihomComparison_isIso_of_tensor_comparison`: an explicit
+* {forward}`CategoryTheory.Functor.ihomComparison_app_eq_curry`: its componentwise curry formula;
+* {forward}`CategoryTheory.Functor.ihomComparison_isIso_of_tensor_comparison`: an explicit
   compatibility criterion which turns that formula into an isomorphism;
-* `CategoryTheory.Functor.ihomComparison_unit_isIso`: invertibility at the tensor unit for a
-  strong monoidal functor;
-* `CategoryTheory.Functor.ihomComparison_isIso_of_iso`: transport of an invertible comparison
-  along an isomorphism in its source object;
-* `CategoryTheory.Functor.coev_ihomComparison`: its characteristic equation against
+* {forward}`CategoryTheory.Functor.ihomComparison_unit_isIso`: invertibility at the tensor unit for
+  a strong monoidal functor;
+* {forward}`CategoryTheory.Functor.ihomComparison_isIso_of_iso`: transport of an invertible
+  comparison along an isomorphism in its source object;
+* {forward}`CategoryTheory.Functor.coev_ihomComparison`: its characteristic equation against
   coevaluation;
-* `CategoryTheory.Functor.ihomComparison_whiskerLeft`: its naturality in the source of the
+* {forward}`CategoryTheory.Functor.ihomComparison_whiskerLeft`: its naturality in the source of the
   internal Hom;
-* `CategoryTheory.Functor.ihomComparison_comp`: the comparison of a composite of lax monoidal
-  functors;
-* `CategoryTheory.Monoidal.Reflective.ihomComparisonUnitIso`: the comparison with the internal
-  Hom transported to a reflective subcategory;
-* `CategoryTheory.Monoidal.Reflective.ihomComparison_app_eq_ihomComparisonUnitIso_inv`:
-  identifies that comparison with the internal-Hom comparison of the reflective right adjoint,
-  which is therefore invertible (`CategoryTheory.Monoidal.Reflective.isIso_ihomComparison`).
+* {forward}`CategoryTheory.Functor.ihomComparison_comp`: the comparison of a composite of lax
+  monoidal functors;
+* {forward}`CategoryTheory.Monoidal.Reflective.ihomComparisonUnitIso`: the comparison with the
+  internal Hom transported to a reflective subcategory;
+* {forward}`CategoryTheory.Monoidal.Reflective.ihomComparison_app_eq_ihomComparisonUnitIso_inv`:
+  identifies that comparison with the internal-Hom comparison of the reflective right adjoint, which
+  is therefore invertible ({forward}`CategoryTheory.Monoidal.Reflective.isIso_ihomComparison`).
 -/
 
 public section
@@ -81,7 +86,7 @@ def ihomComparison (A : C) [Closed A] [Closed (F.obj A)] :
     (laxCommTensorLeft F A)
 
 /-- Evaluation after the internal Hom comparison is the image of evaluation, preceded by the
-tensorator. This equation characterizes `ihomComparison`. -/
+tensorator. This equation characterizes {name}`ihomComparison`. -/
 @[reassoc (attr := simp)]
 theorem ihomComparison_ev (A B : C) [Closed A] [Closed (F.obj A)] :
     F.obj A ◁ (ihomComparison F A).app B ≫
@@ -98,8 +103,8 @@ theorem ihomComparison_ev (A B : C) [Closed A] [Closed (F.obj A)] :
     (laxCommTensorLeft F A) B
 
 variable [F.OplaxMonoidal] in
-/-- The comparison `F.obj (Y ⟶[C] 𝟙_ C) ⟶ (F.obj Y ⟶[D] 𝟙_ D)` of the duals is compatible with
-evaluation: evaluating after it is the image of the evaluation of `Y`, preceded by the tensor
+/-- The comparison {lean}`F.obj (Y ⟶[C] 𝟙_ C) ⟶ (F.obj Y ⟶[D] 𝟙_ D)` of the duals is compatible with
+evaluation: evaluating after it is the image of the evaluation of {lean}`Y`, preceded by the tensor
 comparison and followed by the oplax unit comparison. -/
 @[reassoc]
 theorem whiskerLeft_ihomComparison_app_unit_comp_map_η_comp_ev (Y : C) [Closed Y]
@@ -193,13 +198,13 @@ section InternalHomComparison
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 
-/-- If target comparisons to a common object `T` are compatible with the image of the
+/-- If target comparisons to a common object {lean}`T` are compatible with the image of the
 source tensor comparison, then the internal Hom comparison is an isomorphism.
 
 The hypothesis is the evaluation equation for the transported target comparison.  It is
 the precise compatibility needed when a functor transports a chosen duality structure; it
-is not supplied by arbitrary closed objects alone.  The common target `T` is arbitrary; the
-tensor object `F.obj A ⊗ F.obj B` is the natural choice when the target comparisons are
+is not supplied by arbitrary closed objects alone.  The common target {lean}`T` is arbitrary; the
+tensor object {lean}`F.obj A ⊗ F.obj B` is the natural choice when the target comparisons are
 described through the tensorator. -/
 theorem ihomComparison_isIso_of_tensor_comparison
     (F : C ⥤ D) [F.LaxMonoidal] (A B : C) [Closed A] [Closed (F.obj A)] {T : D}
@@ -350,8 +355,10 @@ def ihomComparisonUnitIso (adj : L ⊣ R) (A : C) :
     (instIsIsoAppUnitObjIhom adj X (R.obj A))) (fun {X Y} f ↦ by
       exact adj.unit.naturality ((ihom (R.obj A)).map (R.map f)))
 
-/-- Day reflection constructs `ihom.adjunction` by `restrictFullyFaithful`. The tensor comparison
-in Mathlib's construction uses `μIso.inv`, which is the oplax tensorator. -/
+/-- Day reflection constructs {name}`ihom.adjunction` by
+{name (full := CategoryTheory.Adjunction.restrictFullyFaithful)}`restrictFullyFaithful`. The tensor
+comparison in Mathlib's construction uses {lean}`(Functor.Monoidal.μIso L (R.obj A) (R.obj A)).inv`,
+which is the oplax tensorator. -/
 private theorem ihomAdjunction_eq_restrictFullyFaithful (adj : L ⊣ R) (A : C)
     (comm₁ : R ⋙ tensorLeft (R.obj A) ⋙ L ≅ tensorLeft A ⋙ 𝟭 C)
     (hcomm₁ : ∀ X, comm₁.hom.app X = Functor.OplaxMonoidal.δ L (R.obj A) (R.obj X) ≫

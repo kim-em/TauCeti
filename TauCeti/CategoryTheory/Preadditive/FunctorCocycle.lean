@@ -12,51 +12,68 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.Tactic.Abel
 import TauCeti.CategoryTheory.Exact.KernelCokernelPair
 import TauCeti.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # 1-cocycles of functors and their twisted extensions
 
-A 1-cocycle `D : TauCeti.FunctorCocycle F G` between functors `F, G : C ⥤ 𝒜` into a
-preadditive category attaches to each morphism `f : c ⟶ d` a morphism `D.component f : F.obj c ⟶
-G.obj d` satisfying `D(f ≫ g) = D(f) ≫ G(g) + F(f) ≫ D(g)`.
+A 1-cocycle $`D`, a {forward}`TauCeti.FunctorCocycle` from $`F` to $`G` between functors
+$`F, G : C \to \mathcal{A}` into a preadditive category attaches to each morphism
+$`f : c \longrightarrow d` a morphism $`D(f) : F(c) \longrightarrow G(d)` (the
+{forward}`TauCeti.FunctorCocycle.component` of $`D` at $`f`) satisfying
+$`D(f \gg g) = D(f) \gg G(g) + F(f) \gg D(g)`.
 
-When `𝒜` has binary biproducts, `D` twists the pointwise direct sum `c ↦ G.obj c ⊞ F.obj c` into
-a functor `D.extensionFunctor : C ⥤ 𝒜` fitting into a short complex `D.extension : ShortComplex
-(C ⥤ 𝒜)` with inclusion `D.extensionInl : G ⟶ D.extensionFunctor`, projection
-`D.extensionSnd : D.extensionFunctor ⟶ F`, objectwise sections
-`D.extensionInr c : F.obj c ⟶ D.extensionFunctor.obj c`, and universal morphism constructor
-`D.extensionDesc`. When `𝒜` also has a zero object, `D.extension` is short exact
-(`shortExact_extension`).
+When $`\mathcal{A}` has binary biproducts, $`D` twists the pointwise direct sum
+$`c \mapsto G(c) \boxplus F(c)` into a functor {forward}`TauCeti.FunctorCocycle.extensionFunctor`
+of $`D`, from $`C` to $`\mathcal{A}`, fitting into a
+{name (full := CategoryTheory.ShortComplex)}`ShortComplex` of functors $`C \to \mathcal{A}`,
+{forward}`TauCeti.FunctorCocycle.extension` of $`D`, with inclusion
+{forward}`TauCeti.FunctorCocycle.extensionInl` of $`D`, from $`G` to
+{forward}`TauCeti.FunctorCocycle.extensionFunctor`, projection
+{forward}`TauCeti.FunctorCocycle.extensionSnd` of $`D`, from
+{forward}`TauCeti.FunctorCocycle.extensionFunctor` to $`F`, objectwise sections
+{forward}`TauCeti.FunctorCocycle.extensionInr` of $`D` at $`c`, from $`F(c)` to the value of
+{forward}`TauCeti.FunctorCocycle.extensionFunctor` at $`c`, and universal morphism constructor
+{forward}`TauCeti.FunctorCocycle.extensionDesc` of $`D`. When $`\mathcal{A}` also has a zero object,
+{forward}`TauCeti.FunctorCocycle.extension` of $`D` is short exact
+({forward (full := TauCeti.FunctorCocycle.shortExact_extension)}`shortExact_extension`).
 
 ## Main definitions and results
 
-* `TauCeti.FunctorCocycle`, `TauCeti.FunctorCocycle.component_id`,
-  `TauCeti.FunctorCocycle.whiskerLeft`,
-  `TauCeti.FunctorCocycle.whiskerLeft_component`: 1-cocycles between functors, vanishing
-  on identities, and restriction along `φ : C' ⥤ C`.
-* `TauCeti.FunctorCocycle.extensionFunctor`, `TauCeti.FunctorCocycle.extensionInl`,
-  `TauCeti.FunctorCocycle.extensionSnd`, `TauCeti.FunctorCocycle.extensionInr`,
-  `TauCeti.FunctorCocycle.extensionInl_comp_extensionSnd`,
-  `TauCeti.FunctorCocycle.extensionInr_comp_extensionSnd`,
-  `TauCeti.FunctorCocycle.extensionInr_comp_map`,
-  `TauCeti.FunctorCocycle.extensionDesc`,
-  `TauCeti.FunctorCocycle.extensionInl_comp_extensionDesc`,
-  `TauCeti.FunctorCocycle.extensionInr_comp_extensionDesc`,
-  `TauCeti.FunctorCocycle.extensionFunctor_hom_ext`: the twisted middle functor and its
+* {forward}`TauCeti.FunctorCocycle`, {forward}`TauCeti.FunctorCocycle.component_id`,
+  {forward}`TauCeti.FunctorCocycle.whiskerLeft`,
+  {forward}`TauCeti.FunctorCocycle.whiskerLeft_component`: 1-cocycles between functors, vanishing
+  on identities, and restriction along $`\varphi : C' \to C`.
+* {forward}`TauCeti.FunctorCocycle.extensionFunctor`,
+  {forward}`TauCeti.FunctorCocycle.extensionInl`, {forward}`TauCeti.FunctorCocycle.extensionSnd`,
+  {forward}`TauCeti.FunctorCocycle.extensionInr`,
+  {forward}`TauCeti.FunctorCocycle.extensionInl_comp_extensionSnd`,
+  {forward}`TauCeti.FunctorCocycle.extensionInr_comp_extensionSnd`,
+  {forward}`TauCeti.FunctorCocycle.extensionInr_comp_map`,
+  {forward}`TauCeti.FunctorCocycle.extensionDesc`,
+  {forward}`TauCeti.FunctorCocycle.extensionInl_comp_extensionDesc`,
+  {forward}`TauCeti.FunctorCocycle.extensionInr_comp_extensionDesc`,
+  {forward}`TauCeti.FunctorCocycle.extensionFunctor_hom_ext`: the twisted middle functor and its
   characteristic API.
-* `TauCeti.FunctorCocycle.biprodLift`, `TauCeti.FunctorCocycle.biprodLift_component`,
-  `TauCeti.FunctorCocycle.biprodLift_component_comp_fst`,
-  `TauCeti.FunctorCocycle.biprodLift_component_comp_snd`: combining two 1-cocycles into a binary
-  biproduct target.
-* `TauCeti.FunctorCocycle.extension`, `TauCeti.FunctorCocycle.shortExact_extension`:
-  the short complex `0 ⟶ G ⟶ D.extensionFunctor ⟶ F ⟶ 0` and its short exactness when `𝒜` has a
-  zero object.
+* {forward}`TauCeti.FunctorCocycle.biprodLift`,
+  {forward}`TauCeti.FunctorCocycle.biprodLift_component`,
+  {forward}`TauCeti.FunctorCocycle.biprodLift_component_comp_fst`,
+  {forward}`TauCeti.FunctorCocycle.biprodLift_component_comp_snd`: combining two 1-cocycles into a
+  binary biproduct target.
+* {forward}`TauCeti.FunctorCocycle.extension`,
+  {forward}`TauCeti.FunctorCocycle.shortExact_extension`: the short complex
+  $`0 \longrightarrow G \longrightarrow \operatorname{extensionFunctor}(D) \longrightarrow F \longrightarrow 0`
+  and its short exactness when $`\mathcal{A}` has a zero object.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean`
-(`New.Variety.Cocycle`, `extension`, `shortExact_extension`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean)
+(the source's cocycle structure, {forward (full := TauCeti.FunctorCocycle.extension)}`extension`,
+{forward (full := TauCeti.FunctorCocycle.shortExact_extension)}`shortExact_extension`).
 -/
 
 public section
@@ -67,14 +84,16 @@ universe v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace TauCeti
 
-/-- A 1-cocycle from `F` to `G`: morphisms `component f : F.obj c ⟶ G.obj d` for `f : c ⟶ d`
-satisfying `component (f ≫ g) = component f ≫ G.map g + F.map f ≫ component g`. -/
+/-- A 1-cocycle from {lean}`F` to {lean}`G`: morphisms
+$`\operatorname{component}(f) : F(c) \longrightarrow G(d)` for $`f : c \longrightarrow d` satisfying
+$`\operatorname{component}(f \gg g) = \operatorname{component}(f) \gg G(g) + F(f) \gg \operatorname{component}(g)`.
+-/
 @[ext]
 structure FunctorCocycle {C : Type u₁} [Category.{v₁} C] {𝒜 : Type u₂} [Category.{v₂} 𝒜]
     [Preadditive 𝒜] (F G : C ⥤ 𝒜) where
-  /-- The morphism `F.obj c ⟶ G.obj d` attached to `f : c ⟶ d`. -/
+  /-- The morphism {lean}`F.obj c ⟶ G.obj d` attached to $`f : c \longrightarrow d`. -/
   component {c d : C} : (c ⟶ d) → (F.obj c ⟶ G.obj d)
-  /-- The cocycle rule `D(f ≫ g) = D(f) ≫ G(g) + F(f) ≫ D(g)`. -/
+  /-- The cocycle rule $`D(f \gg g) = D(f) \gg G(g) + F(f) \gg D(g)`. -/
   cocycle_comp {c d e : C} (f : c ⟶ d) (g : d ⟶ e) :
     component (f ≫ g) = component f ≫ G.map g + F.map f ≫ component g
 
@@ -92,13 +111,14 @@ theorem component_id (c : C) : D.component (𝟙 c) = 0 := by
   rw [Category.id_comp, G.map_id, F.map_id, Category.comp_id, Category.id_comp] at h
   exact (add_left_cancel ((add_zero _).trans h)).symm
 
-/-- Restricting a 1-cocycle along a functor `φ : C' ⥤ C`. -/
+/-- Restricting a 1-cocycle along a functor {lean}`φ : C' ⥤ C`. -/
 def whiskerLeft {C' : Type u₃} [Category.{v₃} C'] (φ : C' ⥤ C) :
     FunctorCocycle (φ ⋙ F) (φ ⋙ G) where
   component f := D.component (φ.map f)
   cocycle_comp f g := by simp [D.cocycle_comp]
 
-/-- The component of a restricted 1-cocycle `D.whiskerLeft φ` at `f` is `D.component (φ.map f)`. -/
+/-- The component of a restricted 1-cocycle {lean}`D.whiskerLeft φ` at {lean}`f` is
+{lean}`D.component (φ.map f)`. -/
 @[simp]
 theorem whiskerLeft_component {C' : Type u₃} [Category.{v₃} C'] (φ : C' ⥤ C)
     {c d : C'} (f : c ⟶ d) : (D.whiskerLeft φ).component f = D.component (φ.map f) := by
@@ -111,40 +131,43 @@ section Extension
 variable {C : Type u₁} [Category.{v₁} C] {𝒜 : Type u₂} [Category.{v₂} 𝒜] [Preadditive 𝒜]
   [HasBinaryBiproducts 𝒜] {F G : C ⥤ 𝒜} (D : FunctorCocycle F G)
 
-/-- The middle functor `E : C ⥤ 𝒜` of the twisted extension attached to `D`, sending `c` to
-`G.obj c ⊞ F.obj c` and `f : c ⟶ d` to `(y, x) ↦ (G.map f y + D.component f x, F.map f x)`. -/
+/-- The middle functor $`E : C \to \mathcal{A}` of the twisted extension attached to {lean}`D`,
+sending $`c` to $`G(c) \boxplus F(c)` and $`f : c \longrightarrow d` to
+$`(y, x) \mapsto (G(f)(y) + D(f)(x), F(f)(x))`. -/
 noncomputable def extensionFunctor : C ⥤ 𝒜 where
   obj c := G.obj c ⊞ F.obj c
   map f := biprod.desc (G.map f ≫ biprod.inl) (D.component f ≫ biprod.inl + F.map f ≫ biprod.inr)
   map_id c := by ext <;> simp
   map_comp f g := by ext <;> simp [D.cocycle_comp, Preadditive.add_comp, Preadditive.comp_add]
 
-/-- The canonical inclusion `G ⟶ D.extensionFunctor`. -/
+/-- The canonical inclusion {lean}`G ⟶ D.extensionFunctor`. -/
 noncomputable def extensionInl : G ⟶ D.extensionFunctor where
   app _ := biprod.inl
   naturality _ _ _ := by simp [extensionFunctor]
 
-/-- The canonical projection `D.extensionFunctor ⟶ F`. -/
+/-- The canonical projection {lean}`D.extensionFunctor ⟶ F`. -/
 noncomputable def extensionSnd : D.extensionFunctor ⟶ F where
   app _ := biprod.snd
   naturality _ _ _ := by apply biprod.hom_ext' <;> simp [extensionFunctor, Preadditive.add_comp]
 
-/-- The objectwise section `F.obj c ⟶ D.extensionFunctor.obj c` of `D.extensionSnd`. -/
+/-- The objectwise section {lean}`F.obj c ⟶ D.extensionFunctor.obj c` of {lean}`D.extensionSnd`. -/
 noncomputable def extensionInr (c : C) : F.obj c ⟶ D.extensionFunctor.obj c := biprod.inr
 
-/-- The inclusion `D.extensionInl` followed by the projection `D.extensionSnd` is zero. -/
+/-- The inclusion {lean}`D.extensionInl` followed by the projection {lean}`D.extensionSnd` is zero.
+-/
 @[reassoc (attr := simp)]
 theorem extensionInl_comp_extensionSnd : D.extensionInl ≫ D.extensionSnd = 0 := by
   ext c
   simp [extensionInl, extensionSnd, extensionFunctor]
 
-/-- `D.extensionInr c` is a section of `D.extensionSnd.app c`. -/
+/-- {lean}`D.extensionInr c` is a section of {lean}`D.extensionSnd.app c`. -/
 @[reassoc (attr := simp)]
 theorem extensionInr_comp_extensionSnd (c : C) :
     D.extensionInr c ≫ D.extensionSnd.app c = 𝟙 (F.obj c) := by
   simp [extensionInr, extensionSnd, extensionFunctor]
 
-/-- Failure of `D.extensionInr` to be natural along `f : c ⟶ d` is given by `D.component f`. -/
+/-- Failure of {lean}`D.extensionInr` to be natural along $`f : c \longrightarrow d` is given by
+{lean}`D.component f`. -/
 @[reassoc]
 theorem extensionInr_comp_map {c d : C} (f : c ⟶ d) :
     D.extensionInr c ≫ D.extensionFunctor.map f =
@@ -152,8 +175,9 @@ theorem extensionInr_comp_map {c d : C} (f : c ⟶ d) :
   dsimp only [extensionInr, extensionInl, extensionFunctor]
   exact biprod.inr_desc _ _
 
-/-- Construct a natural transformation `D.extensionFunctor ⟶ H` from `u : G ⟶ H` and objectwise
-morphisms `σ c : F.obj c ⟶ H.obj c` whose failure of naturality matches `D`. -/
+/-- Construct a natural transformation {lean}`D.extensionFunctor ⟶ H` from
+$`u : G \longrightarrow H` and objectwise morphisms $`\sigma(c) : F(c) \longrightarrow H(c)` whose
+failure of naturality matches {lean}`D`. -/
 noncomputable def extensionDesc {H : C ⥤ 𝒜} (u : G ⟶ H) (σ : ∀ c : C, F.obj c ⟶ H.obj c)
     (hσ : ∀ {c d : C} (f : c ⟶ d), σ c ≫ H.map f = D.component f ≫ u.app d + F.map f ≫ σ d) :
     D.extensionFunctor ⟶ H where
@@ -163,7 +187,7 @@ noncomputable def extensionDesc {H : C ⥤ 𝒜} (u : G ⟶ H) (σ : ∀ c : C, 
     · simp [extensionFunctor, u.naturality]
     · simp [extensionFunctor, hσ, Preadditive.add_comp]
 
-/-- Precomposing `D.extensionDesc u σ hσ` with `D.extensionInl` recovers `u`. -/
+/-- Precomposing {lean}`D.extensionDesc u σ hσ` with {lean}`D.extensionInl` recovers {lean}`u`. -/
 @[reassoc (attr := simp)]
 theorem extensionInl_comp_extensionDesc {H : C ⥤ 𝒜} (u : G ⟶ H) (σ : ∀ c : C, F.obj c ⟶ H.obj c)
     (hσ : ∀ {c d : C} (f : c ⟶ d), σ c ≫ H.map f = D.component f ≫ u.app d + F.map f ≫ σ d) :
@@ -171,15 +195,16 @@ theorem extensionInl_comp_extensionDesc {H : C ⥤ 𝒜} (u : G ⟶ H) (σ : ∀
   ext c
   simp [extensionInl, extensionDesc, extensionFunctor]
 
-/-- Precomposing `(D.extensionDesc u σ hσ).app c` with `D.extensionInr c` recovers `σ c`. -/
+/-- Precomposing {lean}`(D.extensionDesc u σ hσ).app c` with {lean}`D.extensionInr c` recovers
+{lean}`σ c`. -/
 @[reassoc (attr := simp)]
 theorem extensionInr_comp_extensionDesc {H : C ⥤ 𝒜} (u : G ⟶ H) (σ : ∀ c : C, F.obj c ⟶ H.obj c)
     (hσ : ∀ {c d : C} (f : c ⟶ d), σ c ≫ H.map f = D.component f ≫ u.app d + F.map f ≫ σ d)
     (c : C) : D.extensionInr c ≫ (D.extensionDesc u σ hσ).app c = σ c := by
   simp [extensionInr, extensionDesc, extensionFunctor]
 
-/-- Two natural transformations out of `D.extensionFunctor` agree if they agree after precomposing
-with `D.extensionInl` and every `D.extensionInr c`. -/
+/-- Two natural transformations out of {lean}`D.extensionFunctor` agree if they agree after
+precomposing with {lean}`D.extensionInl` and every {lean}`D.extensionInr` $`c`. -/
 theorem extensionFunctor_hom_ext {H : C ⥤ 𝒜} {φ ψ : D.extensionFunctor ⟶ H}
     (h₁ : D.extensionInl ≫ φ = D.extensionInl ≫ ψ)
     (h₂ : ∀ c : C, D.extensionInr c ≫ φ.app c = D.extensionInr c ≫ ψ.app c) : φ = ψ := by
@@ -188,7 +213,9 @@ theorem extensionFunctor_hom_ext {H : C ⥤ 𝒜} {φ ψ : D.extensionFunctor �
   · exact congrArg (fun η ↦ η.app c) h₁
   · exact h₂ c
 
-/-- The extension `0 ⟶ G ⟶ D.extensionFunctor ⟶ F ⟶ 0` attached to a 1-cocycle `D`. -/
+/-- The extension
+$`0 \longrightarrow G \longrightarrow \operatorname{extensionFunctor}(D) \longrightarrow F \longrightarrow 0`
+attached to a 1-cocycle {lean}`D`. -/
 noncomputable abbrev extension : ShortComplex (C ⥤ 𝒜) :=
   ShortComplex.mk D.extensionInl D.extensionSnd D.extensionInl_comp_extensionSnd
 
@@ -216,8 +243,8 @@ section Biprod
 variable {C : Type u₁} [Category.{v₁} C] {𝒜 : Type u₂} [Category.{v₂} 𝒜] [Preadditive 𝒜]
   [HasBinaryBiproducts 𝒜] {F G₁ G₂ : C ⥤ 𝒜}
 
-/-- Combine two 1-cocycles `D₁ : FunctorCocycle F G₁` and `D₂ : FunctorCocycle F G₂` into a
-1-cocycle `F ⟶ G₁ ⊞ G₂` with coordinates `D₁` and `D₂`. -/
+/-- Combine two 1-cocycles {lean}`D₁ : FunctorCocycle F G₁` and {lean}`D₂ : FunctorCocycle F G₂`
+into a 1-cocycle {lean}`F ⟶ G₁ ⊞ G₂` with coordinates {lean}`D₁` and {lean}`D₂`. -/
 noncomputable def biprodLift (D₁ : FunctorCocycle F G₁) (D₂ : FunctorCocycle F G₂) :
     FunctorCocycle F (G₁ ⊞ G₂) where
   component {c d} f :=
@@ -228,7 +255,7 @@ noncomputable def biprodLift (D₁ : FunctorCocycle F G₁) (D₂ : FunctorCocyc
       Category.assoc, NatTrans.naturality]
     abel
 
-/-- The component of `D₁.biprodLift D₂` on a morphism `f`. -/
+/-- The component of {lean}`D₁.biprodLift D₂` on a morphism {lean}`f`. -/
 theorem biprodLift_component (D₁ : FunctorCocycle F G₁) (D₂ : FunctorCocycle F G₂)
     {c d : C} (f : c ⟶ d) :
     (D₁.biprodLift D₂).component f =
@@ -236,7 +263,8 @@ theorem biprodLift_component (D₁ : FunctorCocycle F G₁) (D₂ : FunctorCocyc
         D₂.component f ≫ (Limits.biprod.inr : G₂ ⟶ G₁ ⊞ G₂).app d :=
   (rfl)
 
-/-- Projecting the component of `D₁.biprodLift D₂` to the first summand recovers `D₁.component f`.
+/-- Projecting the component of {lean}`D₁.biprodLift D₂` to the first summand recovers
+{lean}`D₁.component f`.
 -/
 @[reassoc (attr := simp)]
 theorem biprodLift_component_comp_fst (D₁ : FunctorCocycle F G₁)
@@ -244,7 +272,8 @@ theorem biprodLift_component_comp_fst (D₁ : FunctorCocycle F G₁)
     (D₁.biprodLift D₂).component f ≫ (Limits.biprod.fst : G₁ ⊞ G₂ ⟶ G₁).app d = D₁.component f :=
   Limits.biprod.add_inl_inr_app_comp_fst _ _
 
-/-- Projecting the component of `D₁.biprodLift D₂` to the second summand recovers `D₂.component f`.
+/-- Projecting the component of {lean}`D₁.biprodLift D₂` to the second summand recovers
+{lean}`D₂.component f`.
 -/
 @[reassoc (attr := simp)]
 theorem biprodLift_component_comp_snd (D₁ : FunctorCocycle F G₁)

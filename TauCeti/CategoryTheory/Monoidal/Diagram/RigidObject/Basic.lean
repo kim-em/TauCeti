@@ -9,22 +9,28 @@ public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Data.List.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigid object expressions and winding words
 
-`RigidObject` is the object syntax with tensor, unit and two formal dual operations.
-Its normalization `RigidObject.normalize` takes values in `WindingWord`: finite ordered
-words of generators with integer dual levels. Right duality reverses order and adds one;
-left duality reverses order and subtracts one. Mixed duals cancel on words, whereas two
-right duals shift every level by two. In particular, normalization does not install a
-pivotal identification.
+{forward (full := TauCeti.RigidObject)}`RigidObject` is the object syntax with tensor, unit and two
+formal dual operations. Its normalization
+{forward (full := TauCeti.RigidObject.normalize)}`RigidObject.normalize` takes values in
+{forward (full := TauCeti.WindingWord)}`WindingWord`: finite ordered words of generators with
+integer dual levels. Right duality reverses order and adds one; left duality reverses order and
+subtracts one. Mixed duals cancel on words, whereas two right duals shift every level by two. In
+particular, normalization does not install a pivotal identification.
 
-`RigidObject.ofWord` realizes every winding word by an expression, and
-`RigidObject.normalize_ofWord` proves that normalization is surjective. These are
-combinatorial object constructions, not categorical comparison isomorphisms or a
-coherence theorem. `CategoryTheory.FreeMonoidalCategory.toRigidObject` includes Mathlib's
-structural object syntax.
+{forward (full := TauCeti.RigidObject.ofWord)}`RigidObject.ofWord` realizes every winding word by an
+expression, and
+{forward (full := TauCeti.RigidObject.normalize_ofWord)}`RigidObject.normalize_ofWord` proves that
+normalization is surjective. These are combinatorial object constructions, not categorical
+comparison isomorphisms or a coherence theorem.
+{forward}`CategoryTheory.FreeMonoidalCategory.toRigidObject` includes Mathlib's structural object
+syntax.
 
 The integer-level convention is that of Joyal and Street, *Planar diagrams and tensor
 algebra*, §2: the right dual of a letter at level n is at level n + 1.
@@ -159,7 +165,7 @@ def rightDualEquiv : WindingWord α ≃ WindingWord α where
 
 end WindingWord
 
-/-- Formal rigid objects on generators `α`. Neither mixed-dual cancellation nor any
+/-- Formal rigid objects on generators {lean}`α`. Neither mixed-dual cancellation nor any
 pivotal identification is an equality of raw expressions. -/
 inductive RigidObject (α : Type u)
   | of (a : α)

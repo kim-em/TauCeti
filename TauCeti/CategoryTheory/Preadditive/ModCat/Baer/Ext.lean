@@ -11,30 +11,39 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.Baer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Baer's criterion in terms of `Ext`
+# Baer's criterion in terms of $`\operatorname{Ext}`
 
-A cyclic module over a preadditive category `C` is a quotient of a representable, that is the
+A cyclic module over a preadditive category $`C` is a quotient of a representable, that is the
 cokernel of a subobject of a representable. This file tests injectivity and injective dimension
 of a module against the cyclic modules.
 
 ## Main results
 
-* `TauCeti.ModCat.injective_iff_subsingleton_ext_cyclic_one`: a module is injective exactly when
-  `Ext¹` from every cyclic module into it vanishes.
-* `TauCeti.ModCat.hasInjectiveDimensionLE_iff_subsingleton_ext_cyclic`: a module has injective
-  dimension at most `n` exactly when `Ext^(n+1)` from every cyclic module into it vanishes.
+* {forward}`TauCeti.ModCat.injective_iff_subsingleton_ext_cyclic_one`: a module is injective exactly
+  when $`\operatorname{Ext}^1` from every cyclic module into it vanishes.
+* {forward}`TauCeti.ModCat.hasInjectiveDimensionLE_iff_subsingleton_ext_cyclic`: a module has
+  injective dimension at most $`n` exactly when $`\operatorname{Ext}^{n+1}` from every cyclic module
+  into it vanishes.
 
-The results concern `ModCat.{v} C` and only assume that its `Ext` groups exist in some universe
-`w` (`HasExt.{w}`) and, for the higher bounds, that it has enough injectives. Both hold when `C`
-is essentially small in the universe `v`, where `ModCat.{v} C` is Grothendieck abelian.
+The results concern $`\operatorname{ModCat}(C)` and only assume that its $`\operatorname{Ext}`
+groups exist in some universe $`w` ({name (full := CategoryTheory.HasExt)}`HasExt`) and, for the
+higher bounds, that it has enough injectives. Both hold when $`C` is essentially small in the
+universe $`v`, where $`\operatorname{ModCat}(C)` is Grothendieck abelian.
 
 ## References
 
-* Mathlib's `ModuleCat.injective_iff_subsingleton_ext_quotient_one`, with its extension lemma
-  `ModuleCat.ext_quotient_one_subsingleton_iff`, for the `Ext¹` form of Baer's criterion over a
-  ring, and `ModuleCat.hasInjectiveDimensionLE_of_quotients` for the dimension-shifting argument.
+* Mathlib's
+  {name (scope := "Mathlib.Algebra.Category.ModuleCat.Ext.Baer")}`ModuleCat.injective_iff_subsingleton_ext_quotient_one`,
+  with its extension lemma
+  {name (scope := "Mathlib.Algebra.Category.ModuleCat.Ext.Baer")}`ModuleCat.ext_quotient_one_subsingleton_iff`,
+  for the $`\operatorname{Ext}^1` form of Baer's criterion over a ring, and
+  {name (scope := "Mathlib.Algebra.Category.ModuleCat.Ext.Baer")}`ModuleCat.hasInjectiveDimensionLE_of_quotients`
+  for the dimension-shifting argument.
 -/
 
 public section
@@ -47,9 +56,10 @@ universe w u v
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasExt.{w} (ModCat.{v} C)]
 
-/-- Baer's criterion in Ext form: a module is injective exactly when `Ext¹` from every
-quotient of a representable into it vanishes. This generalizes Mathlib's
-`ModuleCat.injective_iff_subsingleton_ext_quotient_one` from rings to preadditive categories. -/
+/-- Baer's criterion in Ext form: a module is injective exactly when $`\operatorname{Ext}^1` from
+every quotient of a representable into it vanishes. This generalizes Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Ext.Baer")}`ModuleCat.injective_iff_subsingleton_ext_quotient_one`
+from rings to preadditive categories. -/
 theorem injective_iff_subsingleton_ext_cyclic_one (M : ModCat.{v} C) :
     Injective M ↔ ∀ (X : C) (I : Subobject ((yoneda C).obj X)),
       Subsingleton (Ext.{w} (cokernel I.arrow) M 1) := by

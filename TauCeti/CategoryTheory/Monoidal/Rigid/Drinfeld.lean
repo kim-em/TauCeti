@@ -7,46 +7,53 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Braided
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Drinfeld isomorphism
 
-In a braided monoidal category, an object `X` with a right dual whose right dual also exists
+In a braided monoidal category, an object $`X` with a right dual whose right dual also exists
 is canonically isomorphic to its double right dual. The Drinfeld isomorphism compares two
-right duals of `Xᘁ`: the chosen double dual, and `X` with the braided swapped pairing.
+right duals of $`Xᘁ`: the chosen double dual, and $`X` with the braided swapped pairing.
 Its evaluation and coevaluation identities and naturality are recorded here.
 
 In a braided right rigid category the Drinfeld isomorphisms form a natural isomorphism
-`drinfeldNatIso : 𝟭 C ≅ doubleRightDualFunctor C`, which is always compatible with the unit
-comparison of the double right dual functor. An arbitrary braiding does not make it monoidal:
-the Drinfeld isomorphism of `X ⊗ Y`, precomposed with the double braiding
-`β_{X,Y} ≫ β_{Y,X}`, is the tensor product of the Drinfeld isomorphisms of `X` and `Y` followed
-by the tensor comparison. This rests on the computation of the swapped pairing of a tensor
-product
-(`TauCeti.braiding_comp_braiding_whiskerRight_comp_braiding_comp_tensor_evaluation`). When the
-braiding is symmetric the double braiding is the identity, so `drinfeldNatIso` is a monoidal
-natural isomorphism. In a symmetric rigid category it is therefore the underlying isomorphism of
-the canonical pivotal structure.
+{forward}`TauCeti.drinfeldNatIso` $`: 𝟭 C \cong \operatorname{doubleRightDualFunctor}(C)`, which is
+always compatible with the unit comparison of the double right dual functor. An arbitrary braiding
+does not make it monoidal: the Drinfeld isomorphism of $`X \otimes Y`, precomposed with the double
+braiding $`\beta_{X,Y} \gg \beta_{Y,X}`, is the tensor product of the Drinfeld isomorphisms of $`X`
+and $`Y` followed by the tensor comparison. This rests on the computation of the swapped pairing of
+a tensor product
+({name}`TauCeti.braiding_comp_braiding_whiskerRight_comp_braiding_comp_tensor_evaluation`). When the
+braiding is symmetric the double braiding is the identity, so
+{forward (full := TauCeti.drinfeldNatIso)}`drinfeldNatIso` is a monoidal natural isomorphism. In a
+symmetric rigid category it is therefore the underlying isomorphism of the canonical pivotal
+structure.
 
 ## Main declarations
 
-* `TauCeti.drinfeldIso`: the Drinfeld isomorphism `X ≅ Xᘁᘁ`, with `TauCeti.drinfeldIso_hom_eq`
-  and `TauCeti.drinfeldIso_inv_eq` writing it and its inverse as explicit braided composites;
-* `TauCeti.drinfeldNatIso`: the Drinfeld isomorphisms as a natural isomorphism
-  `𝟭 C ≅ doubleRightDualFunctor C` in a braided right rigid category, with
-  `TauCeti.drinfeldIso_unit_hom` its compatibility with the unit comparison;
-* `TauCeti.braiding_hom_comp_braiding_hom_comp_drinfeldIso_tensor_hom`: the double braiding of
-  `X ⊗ Y` followed by the Drinfeld isomorphism of `X ⊗ Y` is the tensor product of those of `X`
-  and `Y`, followed by the tensor comparison of the double right dual functor;
-* `TauCeti.drinfeldNatIso_isMonoidal`: in a symmetric category, `drinfeldNatIso` is monoidal.
+* {forward}`TauCeti.drinfeldIso`: the Drinfeld isomorphism $`X \cong Xᘁᘁ`, with
+  {forward}`TauCeti.drinfeldIso_hom_eq` and {forward}`TauCeti.drinfeldIso_inv_eq` writing it and its
+  inverse as explicit braided composites;
+* {forward}`TauCeti.drinfeldNatIso`: the Drinfeld isomorphisms as a natural isomorphism
+  $`𝟭 C \cong \operatorname{doubleRightDualFunctor}(C)` in a braided right rigid category, with
+  {forward}`TauCeti.drinfeldIso_unit_hom` its compatibility with the unit comparison;
+* {forward}`TauCeti.braiding_hom_comp_braiding_hom_comp_drinfeldIso_tensor_hom`: the double braiding
+  of $`X \otimes Y` followed by the Drinfeld isomorphism of $`X \otimes Y` is the tensor product of
+  those of $`X` and $`Y`, followed by the tensor comparison of the double right dual functor;
+* {forward}`TauCeti.drinfeldNatIso_isMonoidal`: in a symmetric category,
+  {forward (full := TauCeti.drinfeldNatIso)}`drinfeldNatIso` is monoidal.
 
-The construction uses Mathlib's `CategoryTheory.rightDualIso` and
-`CategoryTheory.BraidedCategory.exactPairing_swap`. The name `drinfeldIso` follows
-J. McKoen's Mathlib pull request #42192.
+The construction uses Mathlib's {name}`CategoryTheory.rightDualIso` and
+{name}`CategoryTheory.BraidedCategory.exactPairing_swap`. The name
+{forward (full := TauCeti.drinfeldIso)}`drinfeldIso` follows J. McKoen's Mathlib pull request
+#42192.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.9
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.9
 -/
 
 public section
@@ -59,8 +66,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- The Drinfeld isomorphism identifies `X` with its double right dual by comparing
-its braided pairing with `Xᘁ` to the chosen right pairing of `Xᘁ`. -/
+/-- The Drinfeld isomorphism identifies {lean}`X` with its double right dual by comparing
+its braided pairing with {lean}`Xᘁ` to the chosen right pairing of {lean}`Xᘁ`. -/
 -- Exposed so strict quotient functors with descended pairings compute this comparison.
 @[expose]
 def drinfeldIso (X : C) [HasRightDual X] [HasRightDual Xᘁ] : X ≅ ((Xᘁ : C)ᘁ : C) :=
@@ -76,8 +83,8 @@ theorem drinfeldIso_hom_comp_evaluation :
     exactPairing_swap_evaluation]
   simp
 
-/-- The Drinfeld isomorphism inserts the coevaluation of `Xᘁ` and contracts `X`
-against `Xᘁ` using the braiding. -/
+/-- The Drinfeld isomorphism inserts the coevaluation of {lean}`Xᘁ` and contracts {lean}`X`
+against {lean}`Xᘁ` using the braiding. -/
 theorem drinfeldIso_hom_eq :
     (drinfeldIso X).hom = (ρ_ X).inv ≫ X ◁ η_ Xᘁ Xᘁᘁ ≫ (α_ X Xᘁ Xᘁᘁ).inv ≫
       (β_ X Xᘁ).hom ▷ ((Xᘁ : C)ᘁ : C) ≫ ε_ X Xᘁ ▷ ((Xᘁ : C)ᘁ : C) ≫
@@ -101,8 +108,8 @@ theorem drinfeldIso_inv_comp_evaluation :
     ← comp_whiskerRight_assoc]
   simp
 
-/-- The inverse Drinfeld isomorphism inserts the coevaluation of `X`, braids `Xᘁᘁ` past `X`, and
-contracts `Xᘁᘁ` against `Xᘁ`. -/
+/-- The inverse Drinfeld isomorphism inserts the coevaluation of {lean}`X`, braids $`Xᘁᘁ` past
+{lean}`X`, and contracts $`Xᘁᘁ` against {lean}`Xᘁ`. -/
 theorem drinfeldIso_inv_eq :
     (drinfeldIso X).inv = (ρ_ ((Xᘁ : C)ᘁ : C)).inv ≫ ((Xᘁ : C)ᘁ : C) ◁ η_ X Xᘁ ≫
       (α_ ((Xᘁ : C)ᘁ : C) X (Xᘁ : C)).inv ≫ (β_ ((Xᘁ : C)ᘁ : C) X).hom ▷ (Xᘁ : C) ≫
@@ -175,28 +182,29 @@ section Braided
 
 variable [BraidedCategory C] [RightRigidCategory C]
 
-/-- The Drinfeld isomorphisms `X ≅ Xᘁᘁ` of a braided right rigid category, as a natural
+/-- The Drinfeld isomorphisms $`X \cong Xᘁᘁ` of a braided right rigid category, as a natural
 isomorphism from the identity functor to the double right dual functor. -/
 -- Exposed so the canonical symmetric pivotal structure agrees with strict quotient descent.
 @[expose]
 noncomputable def drinfeldNatIso : 𝟭 C ≅ doubleRightDualFunctor C :=
   NatIso.ofComponents (fun X => drinfeldIso X) fun f => drinfeldIso_hom_naturality f
 
-/-- The components of `drinfeldNatIso` are the Drinfeld isomorphisms. -/
+/-- The components of {name}`drinfeldNatIso` are the Drinfeld isomorphisms. -/
 @[simp]
 theorem drinfeldNatIso_hom_app (X : C) :
     (drinfeldNatIso (C := C)).hom.app X = (drinfeldIso X).hom :=
   (rfl)
 
-/-- The components of the inverse of `drinfeldNatIso` are the inverse Drinfeld isomorphisms. -/
+/-- The components of the inverse of {name}`drinfeldNatIso` are the inverse Drinfeld isomorphisms.
+-/
 @[simp]
 theorem drinfeldNatIso_inv_app (X : C) :
     (drinfeldNatIso (C := C)).inv.app X = (drinfeldIso X).inv :=
   (rfl)
 
 /-- At the unit, the Drinfeld isomorphism is the unit comparison of the double right dual
-functor. This holds for any braiding. The right dual of `𝟙_ C` is explicit because it is the one
-chosen by the rigid structure, which need not be Mathlib's `hasRightDualUnit`. -/
+functor. This holds for any braiding. The right dual of $`𝟙_C` is explicit because it is the one
+chosen by the rigid structure, which need not be Mathlib's {name}`hasRightDualUnit`. -/
 theorem drinfeldIso_unit_hom :
     (@drinfeldIso C _ _ _ (𝟙_ C) (RightRigidCategory.rightDual _) _).hom =
       ε (doubleRightDualFunctor C) := by
@@ -213,9 +221,9 @@ theorem drinfeldIso_unit_hom :
     braiding_tensorUnit_left]
   monoidal
 
-/-- The double braiding `β_{X,Y} ≫ β_{Y,X}` of `X ⊗ Y` followed by the Drinfeld isomorphism of
-`X ⊗ Y` is the tensor product of the Drinfeld isomorphisms of `X` and `Y`, followed by the tensor
-comparison of the double right dual functor. -/
+/-- The double braiding $`\beta_{X,Y} \gg \beta_{Y,X}` of $`X \otimes Y` followed by the Drinfeld
+isomorphism of $`X \otimes Y` is the tensor product of the Drinfeld isomorphisms of {lean}`X` and
+{lean}`Y`, followed by the tensor comparison of the double right dual functor. -/
 theorem braiding_hom_comp_braiding_hom_comp_drinfeldIso_tensor_hom (X Y : C) :
     (β_ X Y).hom ≫ (β_ Y X).hom ≫ (drinfeldIso (X ⊗ Y)).hom =
       ((drinfeldIso X).hom ⊗ₘ (drinfeldIso Y).hom) ≫ μ (doubleRightDualFunctor C) X Y := by

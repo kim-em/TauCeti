@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity and unit of tensoring with bimodules
 
-For a `(D, C)`-bimodule `P` and an `(E, D)`-bimodule `Q`, tensoring a left `C`-module `F` with
-the `(E, C)`-bimodule `Q ⊗_D P` is the same as tensoring first with `P` and then with `Q`:
-`TauCeti.ModCat.Bimod.tensorLeftTensorIso` is the natural isomorphism
-`(Q ⊗_D P) ⊗_C F ≅ Q ⊗_D (P ⊗_C F)` sending `(q ⊗ p) ⊗ y` to `q ⊗ (p ⊗ y)`. Tensoring with
-the regular bimodule `C(-, -)` is the identity: `TauCeti.ModCat.Bimod.tensorLeftRegularIso` sends
-`h ⊗ y` to `F(h) y`.
+For a $`(D, C)`-bimodule $`P` and an $`(E, D)`-bimodule $`Q`, tensoring a left $`C`-module $`F` with
+the $`(E, C)`-bimodule $`Q \otimes_D P` is the same as tensoring first with $`P` and then with $`Q`:
+{forward}`TauCeti.ModCat.Bimod.tensorLeftTensorIso` is the natural isomorphism
+$`(Q \otimes_D P) \otimes_C F \cong Q \otimes_D (P \otimes_C F)` sending $`(q \otimes p) \otimes y`
+to $`q \otimes (p \otimes y)`. Tensoring with the regular bimodule $`C(-, -)` is the identity:
+{forward}`TauCeti.ModCat.Bimod.tensorLeftRegularIso` sends $`h \otimes y` to $`F(h)\, y`.
 
-Together these make the functors `tensorLeft P` compose like the bimodules: if `Q ⊗_D P` and
-`P ⊗_C Q` are isomorphic to the regular bimodules, then tensoring with `P` and with `Q` are
-mutually inverse equivalences of module categories, which is how invertible bimodules give
-Morita equivalences.
+Together these make the functors $`\operatorname{tensorLeft}(P)` compose like the bimodules: if
+$`Q \otimes_D P` and $`P \otimes_C Q` are isomorphic to the regular bimodules, then tensoring with
+$`P` and with $`Q` are mutually inverse equivalences of module categories, which is how invertible
+bimodules give Morita equivalences.
 
 ## Implementation notes
 
-The goals about these maps only typecheck after unfolding `tensorLeft` and the bimodule slices,
-so `rw` and `simp` cannot rewrite in them: they do not even match `ConcreteCategory.comp_apply`.
-The proofs therefore evaluate on pure tensors and chain the `_tmul` lemmas with `Eq.trans` and
-`congrArg`.
+The goals about these maps only typecheck after unfolding {name}`TauCeti.ModCat.Bimod.tensorLeft`
+and the bimodule slices, so {tactic}`rw` and {tactic}`simp` cannot rewrite in them: they do not even
+match {name (full := CategoryTheory.ConcreteCategory.comp_apply)}`ConcreteCategory.comp_apply`. The
+proofs therefore evaluate on pure tensors and chain the pure-tensor lemmas (such as
+{name (full := TauCeti.ModCat.tensorDesc_tmul)}`ModCat.tensorDesc_tmul` and
+{name}`TauCeti.ModCat.Bimod.tensorLeft_obj_obj_map_tmul`) with {name}`Eq.trans` and
+{name}`congrArg`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §6, p. 26 (the
-  isomorphism `F ⊗_C C(-, p) ≅ F(p)`) and pp. 28–29 (associativity of the tensor product,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §6, p. 26 (the
+  isomorphism $`F \otimes_C C(-, p) \cong F(p)`) and pp. 28–29 (associativity of the tensor product,
   isomorphism (5)).
 -/
 
@@ -54,7 +60,8 @@ variable {D : Type u₁} [Category.{v₁} D] [Preadditive D]
   [EssentiallySmall.{w} D] [EssentiallySmall.{w} C]
   (Q : Bimod.{w} E D) (P : Bimod.{w} D C) (F : ModCat.{w} C)
 
-/-- Maps out of `(Q ⊗_D P)(e, -) ⊗_C F` agree if they agree on all `(q ⊗ p) ⊗ y`. -/
+/-- Maps out of $`(Q \otimes_D P)(e, -) \otimes_C F` agree if they agree on all
+$`(q \otimes p) \otimes y`. -/
 private theorem tensorObj_sliceRight_tensor_hom_ext (e : E) {A : AddCommGrpCat.{w}}
     {φ ψ : tensorObj (((tensor.obj Q).obj P).sliceRight e) F ⟶ A}
     (h : ∀ (d : D) (c : C) (q : Q.eval e d) (p : P.eval d c) (y : F.obj.obj (op c)),
@@ -70,7 +77,8 @@ private theorem tensorObj_sliceRight_tensor_hom_ext (e : E) {A : AddCommGrpCat.{
   have hι : ι ≫ φ = ι ≫ ψ := tensorEval_hom_ext fun d q p ↦ h d c q p y
   exact congrArg (fun χ ↦ χ t) hι
 
-/-- Maps out of `Q(e, -) ⊗_D (P ⊗_C F)` agree if they agree on all `q ⊗ (p ⊗ y)`. -/
+/-- Maps out of $`Q(e, -) \otimes_D (P \otimes_C F)` agree if they agree on all
+$`q \otimes (p \otimes y)`. -/
 private theorem tensorObj_sliceRight_tensorLeft_hom_ext (e : E) {A : AddCommGrpCat.{w}}
     {φ ψ : tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) ⟶ A}
     (h : ∀ (d : D) (c : C) (q : Q.eval e d) (p : P.eval d c) (y : F.obj.obj (op c)),
@@ -89,8 +97,8 @@ private theorem tensorObj_sliceRight_tensorLeft_hom_ext (e : E) {A : AddCommGrpC
   exact congrArg (fun χ ↦ χ s) hι
 
 variable {Q P F} in
-/-- For `y ∈ F(c)`, the map `(Q ⊗_D P)(e, c) ⟶ Q(e, -) ⊗_D (P ⊗_C F)` sending
-`q ⊗ p` to `q ⊗ (p ⊗ y)`. -/
+/-- For $`y \in F(c)`, the map $`(Q \otimes_D P)(e, c) \to Q(e, -) \otimes_D (P \otimes_C F)`
+sending $`q \otimes p` to $`q \otimes (p \otimes y)`. -/
 private def assocHomAux (e : E) (c : C) (y : F.obj.obj (op c)) :
     ((tensor.obj Q).obj P).eval e c ⟶ tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) :=
   tensorEvalDesc
@@ -118,7 +126,7 @@ private theorem assocHomAux_add (e : E) (c : C) (y y' : F.obj.obj (op c)) :
       (ModCat.tmul_add (G := P.sliceRight d) c p y y')).trans
       (ModCat.tmul_add (G := Q.sliceRight e) (F := (tensorLeft P).obj F) d q _ _)
 
-/-- The bilinear map `t, y ↦ assocHomAux e c y t`. -/
+/-- The bilinear map $`t, y \mapsto \operatorname{assocHomAux}(e, c, y, t)`. -/
 private def assocHomBilin (e : E) (c : C) :
     ((tensor.obj Q).obj P).eval e c →ₗ[ℤ] F.obj.obj (op c) →ₗ[ℤ]
       tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) :=
@@ -139,7 +147,8 @@ private theorem sliceRight_map_comp_assocHomAux (e : E) {c c' : C} (g : c ⟶ c'
         (congrArg _ (ModCat.tmul_balance (G := P.sliceRight d) (F := F) g p y))
         (assocHomAux_tmul ..).symm))
 
-/-- The component at `e` of the associator, sending `(q ⊗ p) ⊗ y` to `q ⊗ (p ⊗ y)`. -/
+/-- The component at {lean}`e` of the associator, sending $`(q \otimes p) \otimes y` to
+$`q \otimes (p \otimes y)`. -/
 private def assocHomApp (e : E) :
     tensorObj (((tensor.obj Q).obj P).sliceRight e) F ⟶
       tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) :=
@@ -155,8 +164,8 @@ private theorem assocHomApp_tmul (e : E) (d : D) (c : C) (q : Q.eval e d) (p : P
   (ModCat.tensorDesc_tmul _ _ c _ y).trans (assocHomAux_tmul ..)
 
 variable {Q P F} in
-/-- For `q ∈ Q(e, d)`, the map `P(d, -) ⊗_C F ⟶ (Q ⊗_D P)(e, -) ⊗_C F` sending `p ⊗ y` to
-`(q ⊗ p) ⊗ y`. -/
+/-- For $`q \in Q(e, d)`, the map $`P(d, -) \otimes_C F \to (Q \otimes_D P)(e, -) \otimes_C F`
+sending $`p \otimes y` to $`(q \otimes p) \otimes y`. -/
 private def assocInvAux (e : E) (d : D) (q : Q.eval e d) :
     tensorObj (P.sliceRight d) F ⟶ tensorObj (((tensor.obj Q).obj P).sliceRight e) F :=
   ModCat.tensorDesc
@@ -181,7 +190,7 @@ private theorem assocInvAux_add (e : E) (d : D) (q q' : Q.eval e d) :
       ((ModCat.add_tmul (G := ((tensor.obj Q).obj P).sliceRight e) (F := F) c _ _ y).trans
       (congrArg₂ (· + ·) (assocInvAux_tmul ..) (assocInvAux_tmul ..)).symm))
 
-/-- The bilinear map `q, s ↦ assocInvAux e d q s`. -/
+/-- The bilinear map {lean}`fun q (s : tensorObj (P.sliceRight d) F) ↦ assocInvAux e d q s`. -/
 private def assocInvBilin (e : E) (d : D) :
     Q.eval e d →ₗ[ℤ] tensorObj (P.sliceRight d) F →ₗ[ℤ]
       tensorObj (((tensor.obj Q).obj P).sliceRight e) F :=
@@ -202,7 +211,8 @@ private theorem assocInvAux_sliceRight_map {e : E} {d d' : D} (f : d ⟶ d') (q 
       ((congrArg (assocInvAux e d q) (tensorLeft_obj_obj_map_tmul P F f.op c p y)).trans
         (assocInvAux_tmul ..)).symm)
 
-/-- The inverse component at `e` of the associator, sending `q ⊗ (p ⊗ y)` to `(q ⊗ p) ⊗ y`. -/
+/-- The inverse component at {lean}`e` of the associator, sending $`q \otimes (p \otimes y)` to
+$`(q \otimes p) \otimes y`. -/
 private def assocInvApp (e : E) :
     tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) ⟶
       tensorObj (((tensor.obj Q).obj P).sliceRight e) F :=
@@ -227,7 +237,7 @@ private theorem assocInvApp_comp_assocHomApp (e : E) :
   tensorObj_sliceRight_tensorLeft_hom_ext Q P F e fun _ _ _ _ _ ↦
     (congrArg (assocHomApp Q P F e) (assocInvApp_tmul ..)).trans (assocHomApp_tmul ..)
 
-/-- The component at `e` of the associator, as an isomorphism. -/
+/-- The component at {lean}`e` of the associator, as an isomorphism. -/
 private def assocIsoApp (e : E) :
     tensorObj (((tensor.obj Q).obj P).sliceRight e) F ≅
       tensorObj (Q.sliceRight e) ((tensorLeft P).obj F) where
@@ -262,8 +272,9 @@ private theorem assocHomApp_naturality_right {F F' : ModCat.{w} C} (β : F ⟶ F
       (congrArg (((tensorLeft Q).map ((tensorLeft P).map β)).hom.app (op e))
         (assocHomApp_tmul ..).symm))
 
-/-- **Associativity of tensoring with bimodules**: tensoring with `Q ⊗_D P` is tensoring with `P`
-followed by tensoring with `Q`, by `(q ⊗ p) ⊗ y ↦ q ⊗ (p ⊗ y)`. -/
+/-- *Associativity of tensoring with bimodules*: tensoring with $`Q \otimes_D P` is tensoring with
+{lean}`P` followed by tensoring with {lean}`Q`, by
+$`(q \otimes p) \otimes y \mapsto q \otimes (p \otimes y)`. -/
 def tensorLeftTensorIso : tensorLeft ((tensor.obj Q).obj P) ≅ tensorLeft P ⋙ tensorLeft Q :=
   NatIso.ofComponents
     (fun F ↦ ObjectProperty.isoMk _ (NatIso.ofComponents
@@ -276,7 +287,7 @@ def tensorLeftTensorIso : tensorLeft ((tensor.obj Q).obj P) ≅ tensorLeft P ⋙
       funext e
       exact assocHomApp_naturality_right Q P β e.unop)
 
-/-- The associator sends `(q ⊗ p) ⊗ y` to `q ⊗ (p ⊗ y)`. -/
+/-- The associator sends $`(q \otimes p) \otimes y` to $`q \otimes (p \otimes y)`. -/
 -- Reduce the composite functor in the implicit types so the simp rule applies.
 @[simp]
 theorem tensorLeftTensorIso_hom_app_hom_app_tmul (e : Eᵒᵖ) (d : D) (c : C) (q : Q.eval e.unop d)
@@ -289,7 +300,7 @@ theorem tensorLeftTensorIso_hom_app_hom_app_tmul (e : Eᵒᵖ) (d : D) (c : C) (
         (ModCat.tmul (G := P.sliceRight d) c p y)) :=
   assocHomApp_tmul ..
 
-/-- The inverse associator sends `q ⊗ (p ⊗ y)` to `(q ⊗ p) ⊗ y`. -/
+/-- The inverse associator sends $`q \otimes (p \otimes y)` to $`(q \otimes p) \otimes y`. -/
 -- Reduce the composite functor in the implicit types so the simp rule applies.
 @[simp]
 theorem tensorLeftTensorIso_inv_app_hom_app_tmul (e : Eᵒᵖ) (d : D) (c : C) (q : Q.eval e.unop d)
@@ -308,13 +319,13 @@ section Regular
 
 variable (C : Type u₂) [Category.{v₂} C] [Preadditive C] [EssentiallySmall.{v₂} C]
 
-/-- The unit isomorphism at `c`, natural in `F`: `C(c, -) ⊗_C F ≅ F(c)`. -/
+/-- The unit isomorphism at {lean}`c`, natural in $`F`: $`C(c, -) \otimes_C F \cong F(c)`. -/
 private def regularIsoEval (c : C) :
     ModCat.tensor.obj ((regularBimod C).sliceRight c) ≅
       (additiveFunctor _ _).ι ⋙ (evaluation _ _).obj (op c) :=
   ModCat.tensor.mapIso (linearRegularBimodSliceRightIso ℤ C c) ≪≫ ModCat.yonedaTensorIso c
 
-/-- The component at `c` of the unit isomorphism: `C(c, -) ⊗_C F ≅ F(c)`. -/
+/-- The component at {lean}`c` of the unit isomorphism: $`C(c, -) \otimes_C F \cong F(c)`. -/
 private def regularIsoApp (F : ModCat.{v₂} C) (c : C) :
     tensorObj ((regularBimod C).sliceRight c) F ≅ F.obj.obj (op c) :=
   (regularIsoEval C c).app F
@@ -338,7 +349,7 @@ private theorem regularIsoApp_hom_tmul (F : ModCat.{v₂} C) {c c' : C} (h : c �
           (opHom_apply c c' h))))).trans
     (yonedaTensorObjIso_hom_tmul F h.op y)
 
-/-- Tensoring with the regular bimodule is the identity, by `h ⊗ y ↦ F(h) y`. -/
+/-- Tensoring with the regular bimodule is the identity, by $`h \otimes y \mapsto F(h) y`. -/
 def tensorLeftRegularIso : tensorLeft (regularBimod C) ≅ 𝟭 (ModCat.{v₂} C) :=
   NatIso.ofComponents
     (fun F ↦ ObjectProperty.isoMk _ (NatIso.ofComponents
@@ -360,7 +371,7 @@ def tensorLeftRegularIso : tensorLeft (regularBimod C) ≅ 𝟭 (ModCat.{v₂} C
       funext c
       exact (regularIsoEval C c.unop).hom.naturality β)
 
-/-- The unit isomorphism sends `h ⊗ y` to `F(h) y`. -/
+/-- The unit isomorphism sends $`h \otimes y` to $`F(h)\, y`. -/
 -- Reduce the identity functor in the implicit types so the simp rule applies.
 @[simp]
 theorem tensorLeftRegularIso_hom_app_hom_app_tmul (F : ModCat.{v₂} C) (c : Cᵒᵖ) {c' : C}
@@ -371,7 +382,7 @@ theorem tensorLeftRegularIso_hom_app_hom_app_tmul (F : ModCat.{v₂} C) (c : C�
       F.obj.map h.op y) :=
   regularIsoApp_hom_tmul C F h y
 
-/-- The inverse unit isomorphism sends `y ∈ F(c)` to `𝟙 c ⊗ y`. -/
+/-- The inverse unit isomorphism sends $`y \in F(c)` to $`𝟙 c \otimes y`. -/
 -- Reduce the identity functor in the implicit types so the simp rule applies.
 @[simp]
 theorem tensorLeftRegularIso_inv_app_hom_app_apply (F : ModCat.{v₂} C) (c : Cᵒᵖ)

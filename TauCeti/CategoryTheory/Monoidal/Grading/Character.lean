@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Monoidal.Grading.Universal
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Preadditive.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the universal grading group from monoidal automorphisms
@@ -19,10 +22,10 @@ constituents, so they extend to a character of the universal grading group. In a
 semisimple category the character determines the automorphism, since natural transformations
 out of an additive functor are determined on simple objects.
 
-`TauCeti.monoidalAutCharacter` is this group homomorphism, and
-`TauCeti.monoidalAutCharacter_injective` proves its injectivity. The computation rule
-`TauCeti.monoidalAutCharacter_degree_smul_id` describes its value on the degree of any simple
-object, without referring to the chosen representatives of simple classes. Surjectivity,
+{forward}`TauCeti.monoidalAutCharacter` is this group homomorphism, and
+{forward}`TauCeti.monoidalAutCharacter_injective` proves its injectivity. The computation rule
+{forward}`TauCeti.monoidalAutCharacter_degree_smul_id` describes its value on the degree of any
+simple object, without referring to the chosen representatives of simple classes. Surjectivity,
 which requires extending a compatible family of scalars to all objects, is not asserted here.
 
 Only the endomorphism spaces of simple objects need be finite-dimensional. No rigidity,
@@ -30,9 +33,9 @@ finiteness of the set of simple classes, or characteristic assumption is needed.
 
 ## References
 
-* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion categories I*,
-  Selecta Math. **16** (2010), §2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.14
+* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, _On braided fusion categories I_,
+  Selecta Math. *16* (2010), §2.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.14
 -/
 
 public section

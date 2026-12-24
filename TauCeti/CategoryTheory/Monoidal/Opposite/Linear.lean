@@ -10,40 +10,66 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 public import TauCeti.CategoryTheory.Semisimple.Basic
 public import TauCeti.CategoryTheory.Simple.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal opposite of a linear monoidal category
 
-The monoidal opposite `Cᴹᵒᵖ` of a monoidal category `C` has the same objects and morphisms as
-`C`, and the reversed tensor product `mop X ⊗ mop Y = mop (Y ⊗ X)`. This file transports the
-additive structure of `C` to `Cᴹᵒᵖ`: if `C` is preadditive and `R`-linear, so is `Cᴹᵒᵖ`, with
-`mop` and `unmop` linear on morphisms, and `MonoidalPreadditive` and `MonoidalLinear` pass to
-`Cᴹᵒᵖ` because whiskering in `Cᴹᵒᵖ` is whiskering on the other side in `C`. The zero-morphism,
-preadditive and linear structures and their simp lemmas mirror Mathlib's instances on the
-categorical opposite `Cᵒᵖ` in `Mathlib/CategoryTheory/Limits/Shapes/ZeroMorphisms.lean`,
-`Mathlib/CategoryTheory/Preadditive/Opposite.lean` and `Mathlib/CategoryTheory/Linear/Basic.lean`.
+The monoidal opposite {forward_lean}`Cᴹᵒᵖ` of a monoidal category $`C` has the same objects and
+morphisms as $`C`, and the reversed tensor product
+$`\operatorname{mop}(X) \otimes \operatorname{mop}(Y) = \operatorname{mop}(Y \otimes X)`. This file
+transports the additive structure of $`C` to {forward_lean}`Cᴹᵒᵖ`: if $`C` is preadditive and
+$`R`-linear, so is {forward_lean}`Cᴹᵒᵖ`, with
+{forward_lean (ns := CategoryTheory.MonoidalOpposite)}`mop` and
+{forward_lean (ns := CategoryTheory.MonoidalOpposite)}`unmop` linear on morphisms, and
+{forward_lean (ns := CategoryTheory.MonoidalOpposite)}`MonoidalPreadditive` and
+{forward_lean (ns := CategoryTheory.MonoidalOpposite)}`MonoidalLinear` pass to {forward_lean}`Cᴹᵒᵖ`
+because whiskering in {forward_lean}`Cᴹᵒᵖ` is whiskering on the other side in $`C`. The
+zero-morphism, preadditive and linear structures and their simp lemmas mirror Mathlib's instances on
+the categorical opposite $`C^{\mathrm{op}}` in
+{module}`Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms`,
+{module}`Mathlib.CategoryTheory.Preadditive.Opposite` and
+{module}`Mathlib.CategoryTheory.Linear.Basic`.
 
-Since `mopFunctor C : C ⥤ Cᴹᵒᵖ` is an equivalence, finite biproducts, abelianness, simple
-objects, finiteness of morphism spaces, finite semisimplicity and finiteness of the
-simple classes pass from `C` to `Cᴹᵒᵖ`. Together with the rigidity of `Cᴹᵒᵖ`
-(`TauCeti.CategoryTheory.Monoidal.Opposite.Rigid`), the monoidal opposite of a fusion category is
-a fusion category. This is what makes the Deligne product `C ⊠ Cᴹᵒᵖ` of a fusion category with
-its monoidal opposite available, through the instances on `TauCeti.DeligneProduct`: it is the
-category acting on `C` by `(X ⊠ Y) ⊙ Z = X ⊗ Z ⊗ Y`, in which the canonical algebra of `C` lives.
+Since {name (full := CategoryTheory.mopFunctor)}`mopFunctor` $`C` from $`C` to {forward_lean}`Cᴹᵒᵖ`
+is an equivalence, finite biproducts, abelianness, simple objects, finiteness of morphism spaces,
+finite semisimplicity and finiteness of the simple classes pass from $`C` to {forward_lean}`Cᴹᵒᵖ`.
+Together with the rigidity of {forward_lean}`Cᴹᵒᵖ`
+({module -checked}`TauCeti.CategoryTheory.Monoidal.Opposite.Rigid`), the monoidal opposite of a
+fusion category is a fusion category. This is what makes the Deligne product
+$`C \boxtimes C^{\mathrm{mop}}` of a fusion category with its monoidal opposite available, through
+the instances on
+{name (scope := "TauCeti.CategoryTheory.Linear.DeligneProduct.Basic")}`TauCeti.DeligneProduct`: it
+is the category acting on $`C` by $`(X \boxtimes Y) \odot Z = X \otimes Z \otimes Y`, in which the
+canonical algebra of $`C` lives.
 
 ## Main declarations
 
-* the instances `HasZeroMorphisms Cᴹᵒᵖ`, `Preadditive Cᴹᵒᵖ`, `Linear R Cᴹᵒᵖ`,
-  `MonoidalPreadditive Cᴹᵒᵖ` and `MonoidalLinear R Cᴹᵒᵖ`, with `unmop_add`, `unmop_smul`,
-  `mop_add`, `mop_smul` and the bundled linear equivalence `MonoidalOpposite.unmopLinearEquiv`;
-* the instances `HasFiniteBiproducts Cᴹᵒᵖ` and `Abelian Cᴹᵒᵖ`;
-* `MonoidalOpposite.simple_mop_iff`, with instances `Simple (mop X)` and `Simple (𝟙_ Cᴹᵒᵖ)`;
-* the instances `TauCeti.IsFiniteSemisimpleCategory Cᴹᵒᵖ`, `Finite (TauCeti.SimpleClasses Cᴹᵒᵖ)`
-  and `Module.Finite R (X ⟶ Y)` for `X Y : Cᴹᵒᵖ`.
+* the instances {name (full := CategoryTheory.Limits.HasZeroMorphisms)}`HasZeroMorphisms` on
+  {forward_lean}`Cᴹᵒᵖ`, {name (full := CategoryTheory.Preadditive)}`Preadditive` on
+  {forward_lean}`Cᴹᵒᵖ`, {name (full := CategoryTheory.Linear)}`Linear` over $`R` on
+  {forward_lean}`Cᴹᵒᵖ`, {name (full := CategoryTheory.MonoidalPreadditive)}`MonoidalPreadditive` on
+  {forward_lean}`Cᴹᵒᵖ` and {name (full := CategoryTheory.MonoidalLinear)}`MonoidalLinear` over $`R`
+  on {forward_lean}`Cᴹᵒᵖ`, with {forward (full := CategoryTheory.unmop_add)}`unmop_add`,
+  {forward (full := CategoryTheory.unmop_smul)}`unmop_smul`,
+  {forward (full := CategoryTheory.mop_add)}`mop_add`,
+  {forward (full := CategoryTheory.mop_smul)}`mop_smul` and the bundled linear equivalence
+  {forward (full := CategoryTheory.MonoidalOpposite.unmopLinearEquiv)}`MonoidalOpposite.unmopLinearEquiv`;
+* the instances {name (full := CategoryTheory.Limits.HasFiniteBiproducts)}`HasFiniteBiproducts` on
+  {forward_lean}`Cᴹᵒᵖ` and {name (full := CategoryTheory.Abelian)}`Abelian` on {forward_lean}`Cᴹᵒᵖ`;
+* {forward (full := CategoryTheory.MonoidalOpposite.simple_mop_iff)}`MonoidalOpposite.simple_mop_iff`,
+  with instances {name (full := CategoryTheory.Simple)}`Simple` of
+  {name (full := CategoryTheory.MonoidalOpposite.mop)}`mop` $`X` and of the tensor unit
+  {name (full := CategoryTheory.MonoidalCategory.tensorUnit)}`tensorUnit` of {forward_lean}`Cᴹᵒᵖ`;
+* the instances {name}`TauCeti.IsFiniteSemisimpleCategory` on {forward_lean}`Cᴹᵒᵖ`, {name}`Finite`
+  of {name}`TauCeti.SimpleClasses` of {forward_lean}`Cᴹᵒᵖ` and {name}`Module.Finite` over $`R` of
+  $`X \longrightarrow Y` for $`X, Y` objects of {forward_lean}`Cᴹᵒᵖ`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.1 and
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.1 and
   Example 7.9.14
 -/
 
@@ -57,8 +83,8 @@ namespace CategoryTheory.MonoidalOpposite
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The morphisms `X ⟶ Y` of `Cᴹᵒᵖ` are the morphisms `unmop X ⟶ unmop Y` of `C`, through
-`Quiver.Hom.unmop` with inverse `Quiver.Hom.mop`. -/
+/-- The morphisms $`X \longrightarrow Y` of {lean}`Cᴹᵒᵖ` are the morphisms {lean}`unmop X ⟶ unmop Y`
+of {lean}`C`, through {name}`Quiver.Hom.unmop` with inverse {name}`Quiver.Hom.mop`. -/
 @[simps]
 def homEquiv (X Y : Cᴹᵒᵖ) : (X ⟶ Y) ≃ (unmop X ⟶ unmop Y) where
   toFun f := f.unmop
@@ -67,7 +93,7 @@ def homEquiv (X Y : Cᴹᵒᵖ) : (X ⟶ Y) ≃ (unmop X ⟶ unmop Y) where
   right_inv _ := rfl
 
 /-- The monoidal opposite of a category with zero morphisms has zero morphisms, the zero
-morphisms of `C`. -/
+morphisms of {lean}`C`. -/
 instance hasZeroMorphisms [HasZeroMorphisms C] : HasZeroMorphisms Cᴹᵒᵖ where
   zero X Y := ⟨(0 : unmop X ⟶ unmop Y).mop⟩
   comp_zero f Z := Quiver.Hom.unmop_inj (HasZeroMorphisms.comp_zero f.unmop (unmop Z))
@@ -78,7 +104,7 @@ section Preadditive
 variable [Preadditive C]
 
 /-- The monoidal opposite of a preadditive category is preadditive, with the addition of
-morphisms of `C`. -/
+morphisms of {lean}`C`. -/
 instance preadditive : Preadditive Cᴹᵒᵖ where
   homGroup X Y := fast_instance% Equiv.addCommGroup (homEquiv X Y)
   add_comp _ _ _ f f' g :=
@@ -91,10 +117,10 @@ example : (preadditive (C := C)).preadditiveHasZeroMorphisms =
     @hasZeroMorphisms C _ Preadditive.preadditiveHasZeroMorphisms := by
   with_reducible_and_instances rfl
 
-/-- The functor `mopFunctor C : C ⥤ Cᴹᵒᵖ` is additive. -/
+/-- The functor {lean}`mopFunctor C : C ⥤ Cᴹᵒᵖ` is additive. -/
 instance : (mopFunctor C).Additive where
 
-/-- The functor `unmopFunctor C : Cᴹᵒᵖ ⥤ C` is additive. -/
+/-- The functor {lean}`unmopFunctor C : Cᴹᵒᵖ ⥤ C` is additive. -/
 instance : (unmopFunctor C).Additive where
 
 end Preadditive
@@ -103,28 +129,28 @@ section Linear
 
 variable (R : Type w) [Semiring R] [Preadditive C] [Linear R C]
 
-/-- The monoidal opposite of an `R`-linear category is `R`-linear, with the scalar multiplication
-of morphisms of `C`. -/
+/-- The monoidal opposite of an {lean}`R`-linear category is {lean}`R`-linear, with the scalar
+multiplication of morphisms of {lean}`C`. -/
 instance linear : Linear R Cᴹᵒᵖ where
   homModule X Y := AddEquiv.module R { homEquiv X Y with map_add' := fun _ _ ↦ rfl }
   smul_comp _ _ _ r f g := Quiver.Hom.unmop_inj (Linear.smul_comp _ _ _ r f.unmop g.unmop)
   comp_smul _ _ _ f r g := Quiver.Hom.unmop_inj (Linear.comp_smul _ _ _ f.unmop r g.unmop)
 
-/-- The functor `mopFunctor C : C ⥤ Cᴹᵒᵖ` is `R`-linear. -/
+/-- The functor {lean}`mopFunctor C : C ⥤ Cᴹᵒᵖ` is {lean}`R`-linear. -/
 instance : (mopFunctor C).Linear R where
 
-/-- The functor `unmopFunctor C : Cᴹᵒᵖ ⥤ C` is `R`-linear. -/
+/-- The functor {lean}`unmopFunctor C : Cᴹᵒᵖ ⥤ C` is {lean}`R`-linear. -/
 instance : (unmopFunctor C).Linear R where
 
-/-- `unmop` is an `R`-linear equivalence between the morphisms `X ⟶ Y` of `Cᴹᵒᵖ` and the
-morphisms `unmop X ⟶ unmop Y` of `C`. -/
+/-- {name}`unmop` is an {lean}`R`-linear equivalence between the morphisms $`X \longrightarrow Y` of
+{lean}`Cᴹᵒᵖ` and the morphisms {lean}`unmop X ⟶ unmop Y` of {lean}`C`. -/
 @[simps!]
 def unmopLinearEquiv (X Y : Cᴹᵒᵖ) : (X ⟶ Y) ≃ₗ[R] (unmop X ⟶ unmop Y) :=
   { homEquiv X Y with
     map_add' := fun _ _ ↦ rfl
     map_smul' := fun _ _ ↦ rfl }
 
-/-- Morphism spaces of `Cᴹᵒᵖ` are finite `R`-modules when those of `C` are. -/
+/-- Morphism spaces of {lean}`Cᴹᵒᵖ` are finite {lean}`R`-modules when those of {lean}`C` are. -/
 instance {X Y : Cᴹᵒᵖ} [Module.Finite R (unmop X ⟶ unmop Y)] : Module.Finite R (X ⟶ Y) :=
   Module.Finite.equiv (unmopLinearEquiv R X Y).symm
 
@@ -178,13 +204,13 @@ theorem mop_neg {X Y : C} (f : X ⟶ Y) : (-f).mop = -f.mop :=
 theorem mop_sub {X Y : C} (f g : X ⟶ Y) : (f - g).mop = f.mop - g.mop :=
   (rfl)
 
-/-- `unmop` commutes with finite sums of morphisms. -/
+/-- {name}`unmop` commutes with finite sums of morphisms. -/
 @[simp]
 theorem unmop_sum {X Y : Cᴹᵒᵖ} {ι : Type*} (s : Finset ι) (f : ι → (X ⟶ Y)) :
     (∑ i ∈ s, f i).unmop = ∑ i ∈ s, (f i).unmop :=
   (unmopFunctor C).map_sum f s
 
-/-- `mop` commutes with finite sums of morphisms. -/
+/-- {name}`mop` commutes with finite sums of morphisms. -/
 @[simp]
 theorem mop_sum {X Y : C} {ι : Type*} (s : Finset ι) (f : ι → (X ⟶ Y)) :
     (∑ i ∈ s, f i).mop = ∑ i ∈ s, (f i).mop :=
@@ -223,7 +249,7 @@ instance monoidalPreadditive : MonoidalPreadditive Cᴹᵒᵖ where
   whiskerLeft_add := by intros; exact Quiver.Hom.unmop_inj (by simp)
   add_whiskerRight := by intros; exact Quiver.Hom.unmop_inj (by simp)
 
-/-- The monoidal opposite of a monoidal `R`-linear category is monoidal `R`-linear. -/
+/-- The monoidal opposite of a monoidal {lean}`R`-linear category is monoidal {lean}`R`-linear. -/
 instance monoidalLinear (R : Type w) [Semiring R] [Linear R C] [MonoidalLinear R C] :
     MonoidalLinear R Cᴹᵒᵖ where
   whiskerLeft_smul := by intros; exact Quiver.Hom.unmop_inj (by simp)
@@ -233,11 +259,11 @@ end Monoidal
 
 section Equivalence
 
-/-- The functor `mopFunctor C : C ⥤ Cᴹᵒᵖ` is an equivalence. -/
+/-- The functor {lean}`mopFunctor C : C ⥤ Cᴹᵒᵖ` is an equivalence. -/
 instance : (mopFunctor C).IsEquivalence :=
   (mopEquiv C).isEquivalence_functor
 
-/-- The functor `unmopFunctor C : Cᴹᵒᵖ ⥤ C` is an equivalence. -/
+/-- The functor {lean}`unmopFunctor C : Cᴹᵒᵖ ⥤ C` is an equivalence. -/
 instance : (unmopFunctor C).IsEquivalence :=
   (mopEquiv C).isEquivalence_inverse
 
@@ -249,7 +275,7 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-/-- An object of `Cᴹᵒᵖ` is simple exactly when the underlying object of `C` is. -/
+/-- An object of {lean}`Cᴹᵒᵖ` is simple exactly when the underlying object of {lean}`C` is. -/
 theorem simple_mop_iff (X : C) : Simple (mop X) ↔ Simple X :=
   simple_obj_iff (mopFunctor C) X
 
@@ -257,7 +283,7 @@ theorem simple_mop_iff (X : C) : Simple (mop X) ↔ Simple X :=
 instance (X : C) [Simple X] : Simple (mop X) :=
   (simple_mop_iff X).2 inferInstance
 
-/-- The unit of `Cᴹᵒᵖ` is simple when the unit of `C` is. -/
+/-- The unit of {lean}`Cᴹᵒᵖ` is simple when the unit of {lean}`C` is. -/
 instance [MonoidalCategory C] [Simple (𝟙_ C)] : Simple (𝟙_ Cᴹᵒᵖ) :=
   inferInstanceAs (Simple (mop (𝟙_ C)))
 

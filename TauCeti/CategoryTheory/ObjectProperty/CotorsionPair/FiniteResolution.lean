@@ -8,43 +8,52 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Perpendicular
 public import TauCeti.CategoryTheory.ObjectProperty.CotorsionPair.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.OrthogonalDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotorsion pairs from bounded relative resolutions
 
-Write `Y` for the positive right Ext orthogonal of `W` and `X` for the positive left Ext
-orthogonal of `Y`. Suppose every object of `Y` is a quotient of an object of `W` with
-kernel in `Y`. We prove two results and their duals.
+Write $`Y` for the positive right Ext orthogonal of $`W` and $`X` for the positive left Ext
+orthogonal of $`Y`. Suppose every object of $`Y` is a quotient of an object of $`W` with
+kernel in $`Y`. We prove two results and their duals.
 
-* If every object admits a finite `Y`-coresolution, then `(X, Y)` is a complete hereditary
-  cotorsion pair (`isCompleteHereditaryCotorsionPair_of_hasFiniteCoresolution`).
-* If the relative generator `W` is retract-closed, has projective dimension at most `n`
-  and every object embeds in an object of `Y`, then `X` consists of the objects with a
-  length-`n` coresolution by `W`
-  (`hasFiniteCoresolutionOfLength_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal`).
+* If every object admits a finite $`Y`-coresolution, then $`(X, Y)` is a complete hereditary
+  cotorsion pair
+  ({forward (full := CategoryTheory.ObjectProperty.isCompleteHereditaryCotorsionPair_of_hasFiniteCoresolution)}`isCompleteHereditaryCotorsionPair_of_hasFiniteCoresolution`).
+* If the relative generator $`W` is retract-closed, has projective dimension at most $`n` and every
+  object embeds in an object of $`Y`, then $`X` consists of the objects with a length-$`n`
+  coresolution by $`W`
+  ({forward (full := CategoryTheory.ObjectProperty.hasFiniteCoresolutionOfLength_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal)}`hasFiniteCoresolutionOfLength_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal`).
 
-The dual results `isCompleteHereditaryCotorsionPair_of_hasFiniteResolution` and
-`hasFiniteResolutionOfLength_eq_positiveExtRightOrthogonal_positiveExtLeftOrthogonal`
-use a relative cogenerator of the positive left Ext orthogonal, with retract closure and
-an injective dimension bound for the length assertion.
+The dual results
+{forward (full := CategoryTheory.ObjectProperty.isCompleteHereditaryCotorsionPair_of_hasFiniteResolution)}`isCompleteHereditaryCotorsionPair_of_hasFiniteResolution`
+and
+{forward (full := CategoryTheory.ObjectProperty.hasFiniteResolutionOfLength_eq_positiveExtRightOrthogonal_positiveExtLeftOrthogonal)}`hasFiniteResolutionOfLength_eq_positiveExtRightOrthogonal_positiveExtLeftOrthogonal`
+use a relative cogenerator of the positive left Ext orthogonal, with retract closure and an
+injective dimension bound for the length assertion.
 
 ## Related results
 
-* `Approximation/Perpendicular.lean` gives the unbounded identification
-  `hasFiniteCoresolution_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal`.
-* `Approximation/Special.lean` gives the intersection formula for a self-orthogonal,
-  retract-closed relative generator
-  (`positiveExtLeftOrthogonal_positiveExtRightOrthogonal_inf_positiveExtRightOrthogonal_eq`).
-* In `HasFiniteResolution/OrthogonalDimension.lean`, the dimension and embedding hypotheses
-  alone give `hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal`. Applying
-  `hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength` to those coresolutions
-  bounds the projective dimensions in `X` by `n`.
+* {module}`TauCeti.CategoryTheory.ObjectProperty.Approximation.Perpendicular` gives the unbounded
+  identification
+  {name (full := CategoryTheory.ObjectProperty.hasFiniteCoresolution_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal)}`hasFiniteCoresolution_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal`.
+* {module}`TauCeti.CategoryTheory.ObjectProperty.Approximation.Special` gives the intersection
+  formula for a self-orthogonal, retract-closed relative generator
+  ({name (full := CategoryTheory.ObjectProperty.positiveExtLeftOrthogonal_positiveExtRightOrthogonal_inf_positiveExtRightOrthogonal_eq)}`positiveExtLeftOrthogonal_positiveExtRightOrthogonal_inf_positiveExtRightOrthogonal_eq`).
+* In {module}`TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.OrthogonalDimension`, the
+  dimension and embedding hypotheses alone give
+  {name (full := CategoryTheory.ObjectProperty.hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal)}`hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal`.
+  Applying
+  {name (full := CategoryTheory.ObjectProperty.hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength)}`hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength`
+  to those coresolutions bounds the projective dimensions in $`X` by $`n`.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
-* O. Iyama and X. Zhang, *Tilting modules over Auslander–Gorenstein algebras*,
+* O. Iyama and X. Zhang, _Tilting modules over Auslander–Gorenstein algebras_,
   Pacific Journal of Mathematics 298 (2019), 399–419, Theorem 2.1.
 -/
 
@@ -66,8 +75,8 @@ variable (hstep : ∀ ⦃Y⦄, W.positiveExtRightOrthogonal.{w} Y →
 
 include hstep
 
-/-- If every object admits a finite coresolution by the right orthogonal of `W` and
-`W` generates that orthogonal, it is the right class of a complete hereditary cotorsion pair. -/
+/-- If every object admits a finite coresolution by the right orthogonal of {lean}`W` and {lean}`W`
+generates that orthogonal, it is the right class of a complete hereditary cotorsion pair. -/
 theorem isCompleteHereditaryCotorsionPair_of_hasFiniteCoresolution
     (hfin : ∀ M, W.positiveExtRightOrthogonal.{w}.op.hasFiniteResolution (op M)) :
     W.positiveExtRightOrthogonal.{w}.positiveExtLeftOrthogonal.IsCompleteHereditaryCotorsionPair
@@ -82,10 +91,10 @@ theorem isCompleteHereditaryCotorsionPair_of_hasFiniteCoresolution
 
 variable [W.IsStableUnderRetracts]
 
-/-- Suppose `W` is a retract-closed relative generator of its positive right Ext orthogonal,
-every object embeds in an object of that orthogonal, and each object of `W` has projective
-dimension at most `n`. Then the double orthogonal consists exactly of the objects admitting
-a length-`n` coresolution by `W`. -/
+/-- Suppose {lean}`W` is a retract-closed relative generator of its positive right Ext orthogonal,
+every object embeds in an object of that orthogonal, and each object of {lean}`W` has projective
+dimension at most {lean}`n`. Then the double orthogonal consists exactly of the objects admitting
+a length-{lean}`n` coresolution by {lean}`W`. -/
 theorem hasFiniteCoresolutionOfLength_eq_positiveExtLeftOrthogonal_positiveExtRightOrthogonal
     (hmono : ∀ M : C, ∃ (Y : C) (i : M ⟶ Y), W.positiveExtRightOrthogonal.{w} Y ∧ Mono i)
     (hd : ∀ X, W X → HasProjectiveDimensionLE X n) :
@@ -107,8 +116,8 @@ variable (hstep : ∀ ⦃Y⦄, W.positiveExtLeftOrthogonal.{w} Y →
 
 include hstep
 
-/-- If every object admits a finite resolution by the left orthogonal of `W` and
-`W` cogenerates that orthogonal, it is the left class of a complete hereditary cotorsion pair. -/
+/-- If every object admits a finite resolution by the left orthogonal of {lean}`W` and {lean}`W`
+cogenerates that orthogonal, it is the left class of a complete hereditary cotorsion pair. -/
 theorem isCompleteHereditaryCotorsionPair_of_hasFiniteResolution
     (hfin : ∀ M, W.positiveExtLeftOrthogonal.{w}.hasFiniteResolution M) :
     W.positiveExtLeftOrthogonal.{w}.IsCompleteHereditaryCotorsionPair
@@ -123,10 +132,10 @@ theorem isCompleteHereditaryCotorsionPair_of_hasFiniteResolution
 
 variable [W.IsStableUnderRetracts]
 
-/-- Suppose `W` is a retract-closed relative cogenerator of its positive left Ext orthogonal,
-every object is a quotient of an object of that orthogonal, and each object of `W` has
-injective dimension at most `n`. Then the double orthogonal consists exactly of the objects
-admitting a length-`n` resolution by `W`. -/
+/-- Suppose {lean}`W` is a retract-closed relative cogenerator of its positive left Ext orthogonal,
+every object is a quotient of an object of that orthogonal, and each object of {lean}`W` has
+injective dimension at most {lean}`n`. Then the double orthogonal consists exactly of the objects
+admitting a length-{lean}`n` resolution by {lean}`W`. -/
 theorem hasFiniteResolutionOfLength_eq_positiveExtRightOrthogonal_positiveExtLeftOrthogonal
     (hepi : ∀ M : C, ∃ (Y : C) (p : Y ⟶ M), W.positiveExtLeftOrthogonal.{w} Y ∧ Epi p)
     (hd : ∀ X, W X → HasInjectiveDimensionLE X n) :

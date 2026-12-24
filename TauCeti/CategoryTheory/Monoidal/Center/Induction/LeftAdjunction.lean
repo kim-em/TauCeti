@@ -19,10 +19,10 @@ Let $`C` be a fusion category over an algebraically closed field $`k`: a rigid $
 semisimple abelian monoidal category with simple unit, finitely many simple classes and
 finite-dimensional morphism spaces. In
 {module}`TauCeti.CategoryTheory.Monoidal.Center.Induction.Adjunction` the induction functor
-{lean}`(CategoryTheory.Center.induction k C : C ⥤ CategoryTheory.Center C)`,
+{name}`CategoryTheory.Center.induction` $`k` $`C` from $`C` to {name}`CategoryTheory.Center` $`C`,
 $`X \mapsto \bigoplus_S S \otimes X \otimes S^\vee`, is right adjoint to the forgetful functor. This
-file shows that it is also left adjoint to it, with no
-pivotal structure assumed: {forward}`CategoryTheory.Center.inductionForgetAdjunction` $`k` $`C`, an
+file shows that it is also left adjoint to it, with no pivotal structure assumed:
+{forward}`CategoryTheory.Center.inductionForgetAdjunction` $`k` $`C`, an
 adjunction {name}`CategoryTheory.Center.induction` $`k` $`C` ⊣ {name}`CategoryTheory.Center.forget`
 $`C`.
 

@@ -8,15 +8,18 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflections of left orthogonal objects
 
-Let `P` be a property of objects of a category with zero morphisms whose inclusion has a left
-adjoint, the reflection. An object `X` with no nonzero map to an object satisfying `P` has zero
-reflection (`CategoryTheory.ObjectProperty.isZero_ι_obj_reflector_obj_of_leftOrthogonal`): the
-unit `X ⟶ ι(L X)` vanishes, and maps out of `ι(L X)` to objects satisfying `P` are determined by
-their composite with it.
+Let $`P` be a property of objects of a category with zero morphisms whose inclusion has a left
+adjoint, the reflection. An object $`X` with no nonzero map to an object satisfying $`P` has zero
+reflection ({forward}`CategoryTheory.ObjectProperty.isZero_ι_obj_reflector_obj_of_leftOrthogonal`):
+the unit $`X \longrightarrow \iota(L X)` vanishes, and maps out of $`\iota(L X)` to objects
+satisfying $`P` are determined by their composite with it.
 -/
 
 public section
@@ -27,7 +30,7 @@ open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] (P : ObjectProperty C) [Reflective P.ι]
 
-/-- The reflection of an object that is left orthogonal to `P` is zero. -/
+/-- The reflection of an object that is left orthogonal to {lean}`P` is zero. -/
 theorem isZero_ι_obj_reflector_obj_of_leftOrthogonal {X : C} (hX : P.leftOrthogonal X) :
     IsZero (P.ι.obj ((reflector P.ι).obj X)) := by
   rw [IsZero.iff_id_eq_zero]

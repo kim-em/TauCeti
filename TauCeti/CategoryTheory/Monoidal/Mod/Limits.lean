@@ -8,18 +8,21 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import Mathlib.CategoryTheory.Limits.Creates
 
+set_option doc.verso true
+
 /-!
 # Limits of internal module objects
 
-For a monoidal category acting on a category `D`, the forgetful functor from modules
+For a monoidal category acting on a category $`D`, the forgetful functor from modules
 over a monoid object creates limits. The action on a limiting object is determined by
 its composites with the limit projections. No preservation of limits by the action
 functors is required. In particular, this constructs limits of spectra presented as
 modules over a sphere monoid in symmetric sequences.
 
-The construction follows `Monad.ForgetCreatesLimits` in Mathlib's
-`CategoryTheory/Monad/Limits`: lift the action through the limiting cone, and verify
-its laws and the equivariance of cone lifts after composing with each projection.
+The construction follows
+{name (scope := "Mathlib.CategoryTheory.Monad.Limits")}`CategoryTheory.Monad.ForgetCreatesLimits` in
+Mathlib's the file CategoryTheory/Monad/Limits: lift the action through the limiting cone, and
+verify its laws and the equivariance of cone lifts after composing with each projection.
 -/
 
 public section

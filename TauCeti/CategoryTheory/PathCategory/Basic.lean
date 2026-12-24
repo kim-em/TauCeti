@@ -7,25 +7,33 @@ module
 
 public import Mathlib.CategoryTheory.Category.Quiv
 public import Mathlib.CategoryTheory.Discrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path category of an explicit quiver, on the original objects
 
-Mathlib's free category `Paths.categoryPaths` on a quiver `Q` is a category structure on the
-type synonym `Paths O`. When several quivers on the same objects `O` are in play at once, for
-instance the horizontal and the vertical generating quivers of an implicit double category, it
-is convenient to read the free category as a category structure on `O` itself, supplied
-explicitly rather than found by instance search. `TauCeti.pathCategory O Q` is this category
-structure; its identities are empty paths and its composition is concatenation of paths.
+Mathlib's free category {name (full := CategoryTheory.Paths.categoryPaths)}`Paths.categoryPaths` on
+a quiver $`Q` is a category structure on the type synonym
+{forward_lean (ns := CategoryTheory.Functor)}`Paths O`. When several quivers on the same objects
+$`O` are in play at once, for instance the horizontal and the vertical generating quivers of an
+implicit double category, it is convenient to read the free category as a category structure on $`O`
+itself, supplied explicitly rather than found by instance search.
+{forward_lean}`TauCeti.pathCategory O Q` is this category structure; its identities are empty paths
+and its composition is concatenation of paths.
 
 ## Main declarations
 
-* `TauCeti.pathCategory`: the free category on an explicitly supplied quiver, on its objects.
-* `Quiver.pathCategory_id` and `Quiver.pathCategory_comp`: its identities and composition, as
-  operations on `Quiver.Path`.
-* `Quiver.Hom.toPath_injective`: singleton paths determine their generating arrows.
-* `Quiver.isDiscrete_pathCategory_of_isEmpty`: the path category of an empty quiver is discrete.
-* `CategoryTheory.Functor.map_eq_mapPath`: singleton preservation determines the action on paths.
+* {forward}`TauCeti.pathCategory`: the free category on an explicitly supplied quiver, on its
+  objects.
+* {forward}`Quiver.pathCategory_id` and {forward}`Quiver.pathCategory_comp`: its identities and
+  composition, as operations on {name}`Quiver.Path`.
+* {forward}`Quiver.Hom.toPath_injective`: singleton paths determine their generating arrows.
+* {forward}`Quiver.isDiscrete_pathCategory_of_isEmpty`: the path category of an empty quiver is
+  discrete.
+* {forward}`CategoryTheory.Functor.map_eq_mapPath`: singleton preservation determines the action on
+  paths.
 -/
 
 public section
@@ -36,9 +44,10 @@ namespace TauCeti
 
 open CategoryTheory
 
-/-- The free category on an explicitly supplied quiver `Q` on `O`: its morphisms are the paths
-of `Q`, composed by concatenation. It is Mathlib's path category `Paths.categoryPaths`, read as a
-category structure on `O` itself, and it is not installed as an instance. -/
+/-- The free category on an explicitly supplied quiver {lean}`Q` on {lean}`O`: its morphisms are the
+paths of {lean}`Q`, composed by concatenation. It is Mathlib's path category
+{name}`Paths.categoryPaths`, read as a category structure on {lean}`O` itself, and it is not
+installed as an instance. -/
 abbrev pathCategory (O : Type u) (Q : Quiver.{h} O) : Category.{max u h} O :=
   @Paths.categoryPaths O Q
 
@@ -103,9 +112,9 @@ namespace CategoryTheory.Functor
 /-- A functor between path categories that preserves singleton paths acts on every path
 by extending its map on generators. The generator map shares the functor's object map.
 
-`Paths O` is definitionally `O`, and `TauCeti.pathCategory O Q` is `Paths.categoryPaths`.
-Thus this also applies to functors on the original object types with explicit path-category
-structures, without changing their object or morphism maps. -/
+{forward_lean}`Paths O` is definitionally $`O`, and {forward_lean}`TauCeti.pathCategory O Q` is
+{name}`Paths.categoryPaths`. Thus this also applies to functors on the original object types with
+explicit path-category structures, without changing their object or morphism maps. -/
 theorem map_eq_mapPath {O₁ : Type u₁} [Q₁ : Quiver.{h₁} O₁]
     {O₂ : Type u₂} [Q₂ : Quiver.{h₂} O₂]
     (F : Paths O₁ ⥤ Paths O₂)

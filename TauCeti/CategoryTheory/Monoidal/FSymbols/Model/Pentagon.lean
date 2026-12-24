@@ -7,24 +7,27 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.InversePentagon
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Model.PentagonCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pentagon for the F-symbol model
 
-An F-symbol system equips its model category with a monoidal category structure.  The only
-coherence axiom not proved in
-`TauCeti.CategoryTheory.Monoidal.FSymbols.Tensor` is the pentagon.  On basis vectors, its short
-path is a sum over one fusion channel of products of two inverse F-matrix entries.
-The long path is a sum over t, a, b and c of products of three inverse F-matrix entries.
-Their equality is exactly `TauCeti.FSymbols.pentagon_inv`.
+An F-symbol system equips its model category with a monoidal category structure. The only coherence
+axiom not proved in {module}`TauCeti.CategoryTheory.Monoidal.FSymbols.Tensor` is the pentagon. On
+basis vectors, its short path is a sum over one fusion channel of products of two inverse F-matrix
+entries. The long path is a sum over t, a, b and c of products of three inverse F-matrix entries.
+Their equality is exactly {name}`TauCeti.FSymbols.pentagon_inv`.
 
 ## Main result
 
-* `TauCeti.FSymbols.Model.instMonoidalCategory`: the model of an F-symbol system is monoidal.
+* {forward}`TauCeti.FSymbols.Model.instMonoidalCategory`: the model of an F-symbol system is
+  monoidal.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, §E.1, eq. (177) and Fig. 17a.
 -/
 public section

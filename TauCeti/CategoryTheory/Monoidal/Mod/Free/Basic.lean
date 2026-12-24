@@ -8,14 +8,16 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Free modules over an internal monoid
 
-For a monoid object `A` in a monoidal category, `A ⊗ X` is the free left `A`-module
-on `X`. Restriction to the generators identifies module maps out of it with maps out
-of `X`, naturally in both variables. No braiding or colimit hypotheses are needed.
+For a monoid object $`A` in a monoidal category, $`A \otimes X` is the free left $`A`-module
+on $`X`. Restriction to the generators identifies module maps out of it with maps out
+of $`X`, naturally in both variables. No braiding or colimit hypotheses are needed.
 
-The construction uses Mathlib's `Mod` category. It supplies, in particular, the
+The construction uses Mathlib's {name}`Mod` category. It supplies, in particular, the
 free sphere modules used to construct free symmetric spectra.
 -/
 
@@ -29,7 +31,7 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] (A : C) [MonObj A]
 
-/-- Multiplication on the first factor makes `A ⊗ X` a left `A`-module. -/
+/-- Multiplication on the first factor makes $`A \otimes X` a left {lean}`A`-module. -/
 @[instance_reducible]
 def freeModObj (X : C) : ModObj A (A ⊗ X) where
   smul := (α_ A A X).inv ≫ μ[A] ▷ X
@@ -44,7 +46,7 @@ def freeModObj (X : C) : ModObj A (A ⊗ X) where
     simp only [comp_whiskerRight,
       associator_inv_naturality_middle_assoc, pentagon_hom_inv_inv_inv_hom_assoc]
 
-/-- The free left `A`-module functor. Its underlying object on `X` is `A ⊗ X`. -/
+/-- The free left {lean}`A`-module functor. Its underlying object on $`X` is $`A \otimes X`. -/
 -- An abbreviation so that the underlying objects are tensor products without transports.
 abbrev freeMod : C ⥤ Mod C A where
   obj X := letI := freeModObj A X; ⟨A ⊗ X⟩

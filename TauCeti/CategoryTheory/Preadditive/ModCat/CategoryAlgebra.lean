@@ -11,48 +11,66 @@ public import TauCeti.CategoryTheory.Preadditive.CategoryAlgebra
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 public import TauCeti.Data.Finite.Opposite
 public import TauCeti.RingTheory.Idempotents.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over the category algebra of a category with finitely many objects
 
-Let `C` be a preadditive category with finitely many objects, and let
-`Λ = TauCeti.CategoryAlgebra C` be its category algebra, with the complete family of orthogonal
-idempotents `e_x = single x x (𝟙 x)`. By [Mitchell, Theorem 7.1], left `Λ`-modules are the same as
-modules over `C`, that is, contravariant additive functors `Cᵒᵖ ⥤ AddCommGrpCat`.
+Let $`C` be a preadditive category with finitely many objects, and let $`\Lambda` =
+{name}`TauCeti.CategoryAlgebra` $`C` be its category algebra, with the complete family of orthogonal
+idempotents $`e_x = \operatorname{single}(x, x, \mathbb{1}_x)`. By \[Mitchell, Theorem 7.1\], left
+$`\Lambda`-modules are the same as modules over $`C`, that is, contravariant additive functors
+$`C^{\mathrm{op}}` to {name}`AddCommGrpCat`.
 
-A `Λ`-module `M` gives the `C`-module `x ↦ e_x M` of its corners, written
-`e_x • (⊤ : Submodule ℤ M)` as in `TauCeti.RingTheory.Idempotents.Module`, on which
-`f : x ⟶ y` acts from `e_y M` to `e_x M` by the matrix unit `single x y f`. This is the
-functor `TauCeti.CategoryAlgebra.toModCat C`. It is fully faithful, since `M = ⨁_x e_x M`, and it
-is essentially surjective: a `C`-module `F` is the image of `⨁_x F(x)`, on which `single x y f`
-acts through `F(f) : F(y) ⟶ F(x)`. This gives the inverse functor
-`TauCeti.CategoryAlgebra.ofModCat C`. Modules over the opposite category `Cᵒᵖ`, the covariant
-additive functors on `C`, are right `Λ`-modules: the category algebra of `Cᵒᵖ` is the opposite
-ring of `Λ` (`TauCeti.CategoryAlgebra.opRingEquiv C`), so they correspond to right `Λ`-modules
-through `TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp C`.
+A $`\Lambda`-module $`M` gives the $`C`-module $`x \mapsto e_x M` of its corners, written
+$`e_x \cdot (\top : \operatorname{Submodule}(\mathbb{Z}, M))` as in
+{module}`TauCeti.RingTheory.Idempotents.Module`, on which $`f : x \longrightarrow y` acts from
+$`e_y M` to $`e_x M` by the matrix unit $`\operatorname{single}(x, y, f)`. This is the functor
+{forward}`TauCeti.CategoryAlgebra.toModCat` $`C`. It is fully faithful, since
+$`M = \bigoplus_x e_x M`, and it is essentially surjective: a $`C`-module $`F` is the image of
+$`\bigoplus_x F(x)`, on which $`\operatorname{single}(x, y, f)` acts through
+$`F(f) : F(y) \longrightarrow F(x)`. This gives the inverse functor
+{forward}`TauCeti.CategoryAlgebra.ofModCat` $`C`. Modules over the opposite category
+$`C^{\mathrm{op}}`, the covariant additive functors on $`C`, are right $`\Lambda`-modules: the
+category algebra of $`C^{\mathrm{op}}` is the opposite ring of $`\Lambda`
+({forward}`TauCeti.CategoryAlgebra.opRingEquiv` $`C`), so they correspond to right
+$`\Lambda`-modules through {forward}`TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp`
+$`C`.
 
-The equivalences hold in every module universe `w`, with no smallness assumption on the Hom
-groups of `C`.
+The equivalences hold in every module universe $`w`, with no smallness assumption on the Hom
+groups of $`C`.
 
 ## Main definitions
 
-* `TauCeti.CategoryAlgebra.toModCat C : ModuleCat Λ ⥤ ModCat C`, sending `M` to `x ↦ e_x M`.
-* `TauCeti.CategoryAlgebra.ofModCat C : ModCat C ⥤ ModuleCat Λ`, sending `F` to `⨁_x F(x)`,
-  with `TauCeti.CategoryAlgebra.ofModCatCompToModCatIso C : ofModCat C ⋙ toModCat C ≅ 𝟭 _`.
-* `TauCeti.CategoryAlgebra.moduleCatEquivModCat C : ModuleCat Λ ≌ ModCat C`, whose functor is
-  `toModCat C` and whose inverse is `ofModCat C`.
-* `TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp C : ModuleCat Λᵐᵒᵖ ≌ ModCat Cᵒᵖ`.
-* `TauCeti.CategoryAlgebra.rightPieceSubtype M x` and
-  `TauCeti.CategoryAlgebra.rightPieceRetraction M x`: the inclusion of the value `M e_x` at `x`
-  of the right `C`-module of `M` into `M`, and right multiplication by `e_x` onto it.
+* {forward}`TauCeti.CategoryAlgebra.toModCat` $`C`, the functor
+  $`\operatorname{ModuleCat}(\Lambda) \to \operatorname{ModCat}(C)` sending $`M` to
+  $`x \mapsto e_x M`.
+* {forward}`TauCeti.CategoryAlgebra.ofModCat` $`C`, the functor
+  $`\operatorname{ModCat}(C) \to \operatorname{ModuleCat}(\Lambda)` sending $`F` to
+  $`\bigoplus_x F(x)`, with the natural isomorphism
+  {forward}`TauCeti.CategoryAlgebra.ofModCatCompToModCatIso` $`C` from
+  $`\operatorname{toModCat}(C) \circ \operatorname{ofModCat}(C)` to the identity functor.
+* {forward}`TauCeti.CategoryAlgebra.moduleCatEquivModCat` $`C`, the equivalence of categories
+  $`\operatorname{ModuleCat}(\Lambda) \simeq \operatorname{ModCat}(C)`, whose functor is
+  {forward}`TauCeti.CategoryAlgebra.toModCat` $`C` and whose inverse is
+  {forward}`TauCeti.CategoryAlgebra.ofModCat` $`C`.
+* {forward}`TauCeti.CategoryAlgebra.moduleCatMulOppositeEquivModCatOp` $`C`, the equivalence of
+  categories $`\operatorname{ModuleCat}(\Lambda^{\mathrm{mop}}) \simeq
+  \operatorname{ModCat}(C^{\mathrm{op}})`.
+* {forward}`TauCeti.CategoryAlgebra.rightPieceSubtype` $`M\ x` and
+  {forward}`TauCeti.CategoryAlgebra.rightPieceRetraction` $`M\ x`: the inclusion of the value
+  $`M e_x` at $`x` of the right $`C`-module of $`M` into $`M`, and right multiplication by $`e_x`
+  onto it.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §7, Theorem 7.1, p. 33
-  (for an additive category `𝒞`, Mitchell's functor `T` sends a right `[𝒞]`-module `M` to
-  `p ↦ M 1_p`, and is an equivalence when `𝒞` has finitely many objects; Mitchell's functors are
-  covariant and his modules are right modules, so we apply it to `Cᵒᵖ`, and the additivity of `𝒞`
-  is not used).
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §7, Theorem 7.1, p. 33 (for
+  an additive category $`\mathcal{C}`, Mitchell's functor $`T` sends a right $`[\mathcal{C}]`-module
+  $`M` to $`p \mapsto M 1_p`, and is an equivalence when $`\mathcal{C}` has finitely many objects;
+  Mitchell's functors are covariant and his modules are right modules, so we apply it to
+  $`C^{\mathrm{op}}`, and the additivity of $`\mathcal{C}` is not used).
 -/
 
 public section
@@ -79,8 +97,8 @@ section Pieces
 
 variable {M : Type*} [AddCommGroup M] [Module (CategoryAlgebra C) M]
 
-/-- On the piece `e_y M`, an element `a` of the category algebra acts through the entries
-`a (x, y)` of its column at `y`. -/
+/-- On the piece $`e_y M`, an element {lean}`a` of the category algebra acts through the entries
+$`a(x, y)` of its column at {lean}`y`. -/
 theorem smul_eq_finsum_of_mem_smul_top (a : CategoryAlgebra C) {y : C} {m : M}
     (hm : m ∈ single y y (𝟙 y) • (⊤ : Submodule ℤ M)) :
     a • m = ∑ᶠ x, single x y (a (x, y)) • m := by
@@ -90,15 +108,15 @@ theorem smul_eq_finsum_of_mem_smul_top (a : CategoryAlgebra C) {y : C} {m : M}
           (isIdempotentElem_single_id y).smul_eq_self_of_mem_smul_top hm]
     _ = _ := by simp [finsum_eq_sum_of_fintype, Finset.sum_mul, Finset.sum_smul]
 
-/-- Left multiplication by `e_y` kills the piece `e_x M` for `y ≠ x`. -/
+/-- Left multiplication by $`e_y` kills the piece $`e_x M` for $`y \ne x`. -/
 theorem smulTopRetraction_single_id_coe_of_ne {x y : C} (h : y ≠ x)
     (m : ↥(single x x (𝟙 x) • (⊤ : Submodule ℤ M))) :
     smulTopRetraction (S := ℤ) (single y y (𝟙 y)) (m : M) = 0 :=
   Subtype.ext ((coe_smulTopRetraction_apply _ _).trans
     (smul_eq_zero_of_ne_of_mem_smul_top orthogonalIdempotents_single_id h m.property))
 
-/-- For `x ≠ y`, left multiplication by `e_x` kills the image `single y z f • m` (which lies in
-`e_y M`) of left multiplication by the matrix unit of `f : y ⟶ z`. -/
+/-- For $`x \ne y`, left multiplication by $`e_x` kills the image {lean}`single y z f • m` (which
+lies in $`e_y M`) of left multiplication by the matrix unit of $`f : y \longrightarrow z`. -/
 theorem smulTopRetraction_single_id_single_smul_of_ne {x y z : C} (h : x ≠ y) (f : y ⟶ z)
     (m : M) : smulTopRetraction (S := ℤ) (single x x (𝟙 x)) (single y z f • m) = 0 :=
   Subtype.ext (by simp [smul_smul, single_mul_single_of_ne h])
@@ -110,10 +128,11 @@ end Pieces
 section ToModCat
 
 variable (C) in
-/-- **Mitchell's functor** ([Mitchell, Theorem 7.1]): a module `M` over the category algebra
-gives the `C`-module `x ↦ e_x M` of the pieces cut out by the idempotents
-`e_x = single x x (𝟙 x)`, on which `f : x ⟶ y` acts from `e_y M` to `e_x M` by the matrix unit
-`single x y f`. It is an equivalence, `TauCeti.CategoryAlgebra.moduleCatEquivModCat`. -/
+/-- *Mitchell's functor* (\[Mitchell, Theorem 7.1\]): a module $`M` over the category algebra gives
+the {lean}`C`-module $`x \mapsto e_x M` of the pieces cut out by the idempotents
+$`e_x = \operatorname{single}(x, x, \mathbb{1}_x)`, on which $`f : x \longrightarrow y` acts from
+$`e_y M` to $`e_x M` by the matrix unit $`\operatorname{single}(x, y, f)`. It is an equivalence,
+{forward}`TauCeti.CategoryAlgebra.moduleCatEquivModCat`. -/
 @[expose] def toModCat : ModuleCat.{w} (CategoryAlgebra C) ⥤ ModCat.{w} C where
   obj M := ⟨{
       obj X := AddCommGrpCat.of ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ M))
@@ -139,28 +158,30 @@ gives the `C`-module `x ↦ e_x M` of the pieces cut out by the idempotents
 
 variable {M N : ModuleCat.{w} (CategoryAlgebra C)}
 
-/-- The value of `toModCat C` on `M` at `x` is the piece `e_x M`. -/
+/-- The value of {lean}`toModCat C` on {lean}`M` at $`x` is the piece $`e_x M`. -/
 theorem toModCat_obj_obj_obj (M : ModuleCat.{w} (CategoryAlgebra C)) (X : Cᵒᵖ) :
     ((toModCat C).obj M).obj.obj X =
       AddCommGrpCat.of ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ M)) :=
   (rfl)
 
-/-- A morphism `g : X ⟶ Y` of `Cᵒᵖ` acts on the pieces by the matrix unit of `g.unop`. -/
+/-- A morphism $`g : X \longrightarrow Y` of $`C^{\mathrm{op}}` acts on the pieces by the matrix
+unit of {lean}`g.unop`. -/
 @[simp]
 theorem coe_toModCat_obj_map_apply {X Y : Cᵒᵖ} (g : X ⟶ Y)
     (m : ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ M))) :
     Subtype.val ((((toModCat C).obj M).obj.map g).hom m) = single Y.unop X.unop g.unop • (m : M) :=
   rfl
 
-/-- `toModCat C` sends a linear map to its restrictions to the pieces. -/
+/-- {lean}`toModCat C` sends a linear map to its restrictions to the pieces. -/
 @[simp]
 theorem coe_toModCat_map_app_apply (φ : M ⟶ N) (X : Cᵒᵖ)
     (m : ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ M))) :
     Subtype.val ((((toModCat C).map φ).hom.app X).hom m) = φ m :=
   coe_smulTopMap_apply _ φ.hom m
 
-/-- When `C` is linear over `R`, the scalar endomorphism `r • 𝟙 X` acts on the piece at `X` as the
-scalar `algebraMap R Λ r` of the category algebra: Mitchell's functor matches the `R`-actions. -/
+/-- When {lean}`C` is linear over {lean}`R`, the scalar endomorphism $`r \cdot 𝟙 X` acts on the
+piece at {lean}`X` as the scalar $`\operatorname{algebraMap}(R, \Lambda, r)` of the category
+algebra: Mitchell's functor matches the {lean}`R`-actions. -/
 theorem coe_toModCat_obj_map_smul_id_apply {R : Type*} [CommSemiring R] [Linear R C] (r : R)
     (X : Cᵒᵖ) (m : ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ M))) :
     Subtype.val ((((toModCat C).obj M).obj.map (r • 𝟙 X)).hom m) =
@@ -170,19 +191,22 @@ theorem coe_toModCat_obj_map_smul_id_apply {R : Type*} [CommSemiring R] [Linear 
     smul_smul, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, smul_mul_assoc, one_mul,
     (isIdempotentElem_single_id X.unop).eq]
 
-/-- Left multiplication by the matrix unit of `f : y ⟶ z` sends `M` into the piece `e_y M`, as
-`f` acts on the pieces of `(toModCat C).obj M`. -/
+/-- Left multiplication by the matrix unit of $`f : y \longrightarrow z` sends {lean}`M` into the
+piece $`e_y M`, as {lean}`f` acts on the pieces of {lean}`(toModCat C).obj M`. -/
 theorem smulTopRetraction_single_id_single_smul {y z : C} (f : y ⟶ z) (m : M) :
     smulTopRetraction (S := ℤ) (single y y (𝟙 y)) (single y z f • m) =
       ((toModCat C).obj M).obj.map f.op (smulTopRetraction (S := ℤ) (single z z (𝟙 z)) m) :=
   Subtype.ext (by simp [smul_smul, single_mul_single_same])
 
-/-- The components of a morphism `η : toModCat M ⟶ toModCat N`, as maps of pieces. -/
+/-- The components of a morphism
+$`\eta : \operatorname{toModCat}(M) \longrightarrow \operatorname{toModCat}(N)`, as maps of pieces.
+-/
 private def appHom (η : (toModCat C).obj M ⟶ (toModCat C).obj N) (x : C) :
     ↥(single x x (𝟙 x) • (⊤ : Submodule ℤ M)) →+ ↥(single x x (𝟙 x) • (⊤ : Submodule ℤ N)) :=
   (η.hom.app (op x)).hom
 
-/-- A morphism `η : toModCat M ⟶ toModCat N` commutes with the matrix units. -/
+/-- A morphism $`\eta : \operatorname{toModCat}(M) \longrightarrow \operatorname{toModCat}(N)`
+commutes with the matrix units. -/
 private theorem single_smul_appHom (η : (toModCat C).obj M ⟶ (toModCat C).obj N) {x y : C}
     (f : x ⟶ y) (m : ↥(single y y (𝟙 y) • (⊤ : Submodule ℤ M))) :
     single x y f • (appHom η y m : N) =
@@ -190,7 +214,8 @@ private theorem single_smul_appHom (η : (toModCat C).obj M ⟶ (toModCat C).obj
         smul_mem_smul_top_of_mul_eq_self (single_id_mul_single f) _⟩ := by
   exact (congrArg Subtype.val (ConcreteCategory.congr_hom (η.hom.naturality f.op) m)).symm
 
-/-- The additive map `m ↦ ∑_x η_x(e_x m)` underlying the preimage of `η` under `toModCat C`. -/
+/-- The additive map $`m \mapsto \sum_x \eta_x(e_x m)` underlying the preimage of {lean}`η` under
+{lean}`toModCat C`. -/
 private def preimageAddHom (η : (toModCat C).obj M ⟶ (toModCat C).obj N) : M →+ N :=
   ∑ᶠ x, (single x x (𝟙 x) • (⊤ : Submodule ℤ N)).subtype.toAddMonoidHom.comp
     ((appHom η x).comp (smulTopRetraction (S := ℤ) (single x x (𝟙 x))).toAddMonoidHom)
@@ -218,7 +243,7 @@ private theorem preimageAddHom_smul (η : (toModCat C).obj M ⟶ (toModCat C).ob
       = (single x x (𝟙 x) * a * ∑ y, single y y (𝟙 y)) • m := by rw [← one_eq_sum, mul_one]
     _ = _ := by simp [Finset.mul_sum, Finset.sum_smul]
 
-/-- On the piece `e_x M`, the preimage of `η` is its component at `x`. -/
+/-- On the piece $`e_x M`, the preimage of {lean}`η` is its component at {lean}`x`. -/
 private theorem preimageAddHom_of_mem_smul_top (η : (toModCat C).obj M ⟶ (toModCat C).obj N)
     (x : C) (m : ↥(single x x (𝟙 x) • (⊤ : Submodule ℤ M))) :
     preimageAddHom η m = appHom η x m := by
@@ -231,7 +256,8 @@ private theorem preimageAddHom_of_mem_smul_top (η : (toModCat C).obj M ⟶ (toM
     rw [smulTopRetraction_single_id_coe_of_ne hy, map_zero, ZeroMemClass.coe_zero]
   · simp
 
-/-- The preimage of `η : toModCat M ⟶ toModCat N` is the linear map `m ↦ ∑_x η_x(e_x m)`. -/
+/-- The preimage of $`\eta : \operatorname{toModCat}(M) \longrightarrow \operatorname{toModCat}(N)`
+is the linear map $`m \mapsto \sum_x \eta_x(e_x m)`. -/
 private def preimage (η : (toModCat C).obj M ⟶ (toModCat C).obj N) : M ⟶ N :=
   ModuleCat.ofHom
     { toFun := preimageAddHom η
@@ -248,9 +274,9 @@ private theorem preimageAddHom_map (φ : M ⟶ N) (m : M) :
     _ = φ m := by rw [← map_sum, sum_smul_eq_self_of_sum_eq_one one_eq_sum.symm]
 
 variable (C) in
-/-- **Mitchell's functor is fully faithful** ([Mitchell, Theorem 7.1]): a morphism of
-`C`-modules `x ↦ e_x M` to `x ↦ e_x N` is induced by a unique linear map `M → N`, as
-`M = ⨁_x e_x M`. -/
+/-- *Mitchell's functor is fully faithful* (\[Mitchell, Theorem 7.1\]): a morphism of
+{lean}`C`-modules $`x \mapsto e_x M` to $`x \mapsto e_x N` is induced by a unique linear map
+$`M \to N`, as $`M = \bigoplus_x e_x M`. -/
 def fullyFaithfulToModCat : (toModCat.{w} C).FullyFaithful where
   preimage := preimage
   map_preimage {M N} η := by
@@ -275,7 +301,7 @@ section OfModCat
 
 variable (F : ModCat.{w} C)
 
-/-- `f : x ⟶ y` acts on `⨁_z F(z)` by `π_y ≫ F(f) ≫ ι_x`. -/
+/-- $`f : x \longrightarrow y` acts on $`\bigoplus_z F(z)` by $`\pi_y \gg F(f) \gg \iota_x`. -/
 private def actionHom (x y : C) : (x ⟶ y) →+ End (⨁ fun z : C ↦ F.obj.obj (op z)) where
   toFun f := .of (biproduct.π (fun z : C ↦ F.obj.obj (op z)) y ≫ F.obj.map f.op ≫
     biproduct.ι (fun z : C ↦ F.obj.obj (op z)) x)
@@ -304,8 +330,9 @@ private theorem lift_one :
   simp [lift_single (actionHom F) (actionHom_comp F) (actionHom_mul_eq_zero F), actionHom,
     End.sum_asHom, biproduct.total]
 
-/-- The action of the category algebra on `⨁_x F(x)`, in which `single x y f` acts by
-`π_y ≫ F(f) ≫ ι_x` (`TauCeti.CategoryAlgebra.ofModCatAction_single`). -/
+/-- The action of the category algebra on $`\bigoplus_x F(x)`, in which
+$`\operatorname{single}(x, y, f)` acts by $`\pi_y \gg F(f) \gg \iota_x`
+({forward}`TauCeti.CategoryAlgebra.ofModCatAction_single`). -/
 def ofModCatAction : CategoryAlgebra C →+* End (⨁ fun x : C ↦ F.obj.obj (op x)) :=
   { lift (actionHom F) (actionHom_comp F) (actionHom_mul_eq_zero F) with
     map_one' := lift_one F }
@@ -317,8 +344,8 @@ theorem ofModCatAction_single {x y : C} (f : x ⟶ y) :
         biproduct.ι (fun z : C ↦ F.obj.obj (op z)) x :=
   congrArg End.asHom (lift_single (actionHom F) (actionHom_comp F) (actionHom_mul_eq_zero F) f)
 
-/-- A morphism `η : F ⟶ G` of `C`-modules, applied summandwise, commutes with the actions of the
-category algebra on `⨁_x F(x)` and `⨁_x G(x)`. -/
+/-- A morphism $`\eta : F \longrightarrow G` of {lean}`C`-modules, applied summandwise, commutes
+with the actions of the category algebra on $`\bigoplus_x F(x)` and $`\bigoplus_x G(x)`. -/
 theorem biproduct_map_comp_ofModCatAction {G : ModCat.{w} C} (η : F ⟶ G)
     (a : CategoryAlgebra C) :
     biproduct.map (fun x : C ↦ η.hom.app (op x)) ≫ (ofModCatAction G a).asHom =
@@ -331,10 +358,11 @@ theorem biproduct_map_comp_ofModCatAction {G : ModCat.{w} C} (η : F ⟶ G)
 end OfModCat
 
 variable (C) in
-/-- **Mitchell's inverse functor** ([Mitchell, Theorem 7.1]): a `C`-module `F` gives the module
-`⨁_x F(x)` over the category algebra, in which `single x y f` acts by `F(f) : F(y) ⟶ F(x)` between
-the summands (`TauCeti.CategoryAlgebra.ofModCatAction_single`), and a morphism `η` gives
-`⨁_x η_x`. -/
+/-- *Mitchell's inverse functor* (\[Mitchell, Theorem 7.1\]): a {lean}`C`-module $`F` gives the
+module $`\bigoplus_x F(x)` over the category algebra, in which $`\operatorname{single}(x, y, f)`
+acts by $`F(f) : F(y) \longrightarrow F(x)` between the summands
+({name}`TauCeti.CategoryAlgebra.ofModCatAction_single`), and a morphism $`\eta` gives
+$`\bigoplus_x \eta_x`. -/
 @[expose] def ofModCat : ModCat.{w} C ⥤ ModuleCat.{w} (CategoryAlgebra C) where
   obj F := ModuleCat.mkOfSMul (ofModCatAction F)
   map {F G} η := ModuleCat.homMk (biproduct.map fun x : C ↦ η.hom.app (op x))
@@ -354,30 +382,32 @@ section OfModCat
 
 variable (F : ModCat.{w} C)
 
-/-- The module `(ofModCat C).obj F` is `⨁_x F(x)` with the action `ofModCatAction F`. -/
+/-- The module {lean}`(ofModCat C).obj F` is $`\bigoplus_x F(x)` with the action
+{lean}`ofModCatAction F`. -/
 theorem ofModCat_obj : (ofModCat C).obj F = ModuleCat.mkOfSMul (ofModCatAction F) :=
   (rfl)
 
-/-- On `(ofModCat C).obj F = ⨁_x F(x)`, an element `a` of the category algebra acts by
-`ofModCatAction F a`. -/
+/-- On {lean}`(ofModCat C).obj F`, which is $`\bigoplus_x F(x)`, an element {lean}`a` of the
+category algebra acts by {lean}`ofModCatAction F a`. -/
 @[simp]
 theorem ofModCat_obj_smul (a : CategoryAlgebra C) (v : (ofModCat C).obj F) :
     a • v = (ofModCatAction F a).asHom v :=
   (rfl)
 
-/-- `ofModCat C` sends a morphism `η` to `⨁_x η_x`. -/
+/-- {lean}`ofModCat C` sends a morphism {lean}`η` to $`\bigoplus_x \eta_x`. -/
 @[simp]
 theorem ofModCat_map_hom_apply {G : ModCat.{w} C} (η : F ⟶ G) (v : (ofModCat C).obj F) :
     ((ofModCat C).map η).hom v = (biproduct.map fun x : C ↦ η.hom.app (op x)) v :=
   (rfl)
 
-/-- `ofModCat C` sends a morphism `η` to `⨁_x η_x`, as a morphism of abelian groups. -/
+/-- {lean}`ofModCat C` sends a morphism {lean}`η` to $`\bigoplus_x \eta_x`, as a morphism of abelian
+groups. -/
 theorem forget₂_map_ofModCat_map {G : ModCat.{w} C} (η : F ⟶ G) :
     (forget₂ (ModuleCat (CategoryAlgebra C)) AddCommGrpCat).map ((ofModCat C).map η) =
       biproduct.map fun x : C ↦ η.hom.app (op x) :=
   (rfl)
 
-/-- The direct sum `⨁_x F(x)` is the underlying group of `(ofModCat C).obj F`. -/
+/-- The direct sum $`\bigoplus_x F(x)` is the underlying group of {lean}`(ofModCat C).obj F`. -/
 private def toOfModCat : ((⨁ fun z : C ↦ F.obj.obj (op z) : AddCommGrpCat.{w}) : Type w) ≃+
     (ofModCat C).obj F :=
   AddEquiv.refl _
@@ -393,7 +423,7 @@ private theorem single_smul_toOfModCat {x y : C} (f : x ⟶ y)
   -- does not rewrite here.
   rfl
 
-/-- The corner of `⨁_y F(y)` at `x` is the summand `F(x)`. -/
+/-- The corner of $`\bigoplus_y F(y)` at {lean}`x` is the summand $`F(x)`. -/
 private def cornerOfModCatAddEquiv (x : C) :
     ↥(single x x (𝟙 x) • (⊤ : Submodule ℤ ((ofModCat C).obj F))) ≃+ F.obj.obj (op x) where
   toFun v := biproduct.π (fun z : C ↦ F.obj.obj (op z)) x ((toOfModCat F).symm v)
@@ -414,8 +444,8 @@ private def cornerOfModCatAddEquiv (x : C) :
       CategoryTheory.id_apply]
   map_add' v w := map_add (biproduct.π (fun z : C ↦ F.obj.obj (op z)) x).hom _ _
 
-/-- The identification of the corners of `⨁_y F(y)` with the summands is compatible with the
-actions of `C`. -/
+/-- The identification of the corners of $`\bigoplus_y F(y)` with the summands is compatible with
+the actions of {lean}`C`. -/
 private theorem cornerOfModCatAddEquiv_single_smul {x y : C} (f : x ⟶ y)
     (v : ↥(single y y (𝟙 y) • (⊤ : Submodule ℤ ((ofModCat C).obj F)))) :
     cornerOfModCatAddEquiv F x ⟨single x y f • (v : (ofModCat C).obj F),
@@ -431,16 +461,16 @@ private theorem cornerOfModCatAddEquiv_single_smul {x y : C} (f : x ⟶ y)
   rw [single_smul_toOfModCat, AddEquiv.symm_apply_apply, ← CategoryTheory.comp_apply,
     biproduct.ι_π_self, CategoryTheory.id_apply]
 
-/-- **Mitchell's functor is essentially surjective** ([Mitchell, Theorem 7.1]): the `C`-module
-of corners of `⨁_x F(x)` is `F`. -/
+/-- *Mitchell's functor is essentially surjective* (\[Mitchell, Theorem 7.1\]): the {lean}`C`-module
+of corners of $`\bigoplus_x F(x)` is {lean}`F`. -/
 def toModCatObjOfModCatIso : (toModCat C).obj ((ofModCat C).obj F) ≅ F :=
   ObjectProperty.isoMk _ <| NatIso.ofComponents
     (fun X ↦ (cornerOfModCatAddEquiv F X.unop).toAddCommGrpIso) fun {X Y} g ↦ by
       ext v
       exact cornerOfModCatAddEquiv_single_smul F g.unop v
 
-/-- The isomorphism `toModCatObjOfModCatIso F` is the projection of `⨁_y F(y)` onto `F(x)` on the
-corner at `x`. -/
+/-- The isomorphism {lean}`toModCatObjOfModCatIso F` is the projection of $`\bigoplus_y F(y)` onto
+$`F(x)` on the corner at $`x`. -/
 @[simp]
 theorem toModCatObjOfModCatIso_hom_app_apply (X : Cᵒᵖ)
     (v : ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ ((ofModCat C).obj F)))) :
@@ -448,7 +478,8 @@ theorem toModCatObjOfModCatIso_hom_app_apply (X : Cᵒᵖ)
       biproduct.π (fun z : C ↦ F.obj.obj (op z)) X.unop (Subtype.val v) := by
   rfl
 
-/-- The isomorphisms `toModCatObjOfModCatIso` commute with `⨁_x η_x` on the corners. -/
+/-- The isomorphisms {name}`toModCatObjOfModCatIso` commute with $`\bigoplus_x \eta_x` on the
+corners. -/
 private theorem toModCatObjOfModCatIso_hom_app_map_apply {G : ModCat.{w} C} (η : F ⟶ G)
     (X : Cᵒᵖ) (v : ↥(single X.unop X.unop (𝟙 X.unop) • (⊤ : Submodule ℤ ((ofModCat C).obj F)))) :
     ((toModCatObjOfModCatIso G).hom.hom.app X).hom
@@ -467,14 +498,16 @@ end OfModCat
 instance : (toModCat.{w} C).IsEquivalence where
 
 variable (C) in
-/-- The isomorphisms `toModCatObjOfModCatIso F` are natural in `F`: Mitchell's functor
-`TauCeti.CategoryAlgebra.toModCat C` undoes `TauCeti.CategoryAlgebra.ofModCat C`. -/
+/-- The isomorphisms {name}`TauCeti.CategoryAlgebra.toModCatObjOfModCatIso` $`F` are natural in
+$`F`: Mitchell's functor {lean}`TauCeti.CategoryAlgebra.toModCat C` undoes
+{lean}`TauCeti.CategoryAlgebra.ofModCat C`. -/
 def ofModCatCompToModCatIso : ofModCat.{w} C ⋙ toModCat C ≅ 𝟭 (ModCat.{w} C) :=
   NatIso.ofComponents toModCatObjOfModCatIso fun {F G} η ↦ by
     ext X v
     exact toModCatObjOfModCatIso_hom_app_map_apply F η X v
 
-/-- The component of `ofModCatCompToModCatIso C` at `F` is `toModCatObjOfModCatIso F`. -/
+/-- The component of {lean}`ofModCatCompToModCatIso C` at {lean}`F` is
+{lean}`toModCatObjOfModCatIso F`. -/
 @[simp]
 theorem ofModCatCompToModCatIso_app (F : ModCat.{w} C) :
     (ofModCatCompToModCatIso C).app F = toModCatObjOfModCatIso F :=
@@ -483,10 +516,10 @@ theorem ofModCatCompToModCatIso_app (F : ModCat.{w} C) :
 /-! ### The equivalences -/
 
 variable (C) in
-/-- **Mitchell's theorem** ([Mitchell, Theorem 7.1]): for a preadditive category `C` with finitely
-many objects, left modules over the category algebra are modules over `C`, through
-`M ↦ (x ↦ e_x M)`. The inverse is `TauCeti.CategoryAlgebra.ofModCat C`, sending `F` to
-`⨁_x F(x)`. -/
+/-- *Mitchell's theorem* (\[Mitchell, Theorem 7.1\]): for a preadditive category {lean}`C` with
+finitely many objects, left modules over the category algebra are modules over {lean}`C`, through
+$`M \mapsto (x \mapsto e_x M)`. The inverse is {lean}`TauCeti.CategoryAlgebra.ofModCat C`, sending
+$`F` to $`\bigoplus_x F(x)`. -/
 @[expose] def moduleCatEquivModCat : ModuleCat.{w} (CategoryAlgebra C) ≌ ModCat.{w} C :=
   .mk (toModCat C) (ofModCat C)
     (((fullyFaithfulToModCat C).whiskeringRight _).preimageIso
@@ -499,12 +532,15 @@ many objects, left modules over the category algebra are modules over `C`, throu
 theorem moduleCatEquivModCat_functor : (moduleCatEquivModCat.{w} C).functor = toModCat C :=
   (rfl)
 
-/-- The inverse of `moduleCatEquivModCat C` is `ofModCat C`, sending `F` to `⨁_x F(x)`. -/
+/-- The inverse of {lean}`moduleCatEquivModCat C` is {lean}`ofModCat C`, sending $`F` to
+$`\bigoplus_x F(x)`.
+-/
 @[simp]
 theorem moduleCatEquivModCat_inverse : (moduleCatEquivModCat.{w} C).inverse = ofModCat C :=
   (rfl)
 
-/-- The counit of `moduleCatEquivModCat C` identifies the corners of `⨁_x F(x)` with `F`. -/
+/-- The counit of {lean}`moduleCatEquivModCat C` identifies the corners of $`\bigoplus_x F(x)` with
+$`F`. -/
 @[simp]
 theorem moduleCatEquivModCat_counitIso :
     (moduleCatEquivModCat.{w} C).counitIso = ofModCatCompToModCatIso C :=
@@ -521,17 +557,17 @@ instance : (ofModCat.{w} C).Additive :=
   inferInstanceAs (moduleCatEquivModCat.{w} C).inverse.Additive
 
 variable (C) in
-/-- **Mitchell's theorem for right modules**: for a preadditive category `C` with finitely many
-objects, right modules over the category algebra are covariant additive functors on `C`, that is,
-modules over `Cᵒᵖ`, through `TauCeti.CategoryAlgebra.opRingEquiv` and
-`TauCeti.CategoryAlgebra.moduleCatEquivModCat` for `Cᵒᵖ`. -/
+/-- *Mitchell's theorem for right modules*: for a preadditive category {lean}`C` with finitely many
+objects, right modules over the category algebra are covariant additive functors on {lean}`C`, that
+is, modules over $`C^{\mathrm{op}}`, through {name}`TauCeti.CategoryAlgebra.opRingEquiv` and
+{name}`TauCeti.CategoryAlgebra.moduleCatEquivModCat` for $`C^{\mathrm{op}}`. -/
 def moduleCatMulOppositeEquivModCatOp :
     ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ ≌ ModCat.{w} Cᵒᵖ :=
   (ModuleCat.restrictScalarsEquivalenceOfRingEquiv (opRingEquiv C)).trans
     (moduleCatEquivModCat Cᵒᵖ)
 
-/-- The functor of `moduleCatMulOppositeEquivModCatOp C` restricts scalars along
-`opRingEquiv C` and then applies Mitchell's functor for `Cᵒᵖ`. -/
+/-- The functor of {lean}`moduleCatMulOppositeEquivModCatOp C` restricts scalars along
+{lean}`opRingEquiv C` and then applies Mitchell's functor for $`C^{\mathrm{op}}`. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_functor :
     (moduleCatMulOppositeEquivModCatOp.{w} C).functor =
@@ -539,8 +575,9 @@ theorem moduleCatMulOppositeEquivModCatOp_functor :
         toModCat Cᵒᵖ :=
   (rfl)
 
-/-- The inverse of `moduleCatMulOppositeEquivModCatOp C` sends a covariant functor `F` on `C` to
-`⨁_x F(x)`, with scalars restricted along the inverse of `opRingEquiv C`. -/
+/-- The inverse of {lean}`moduleCatMulOppositeEquivModCatOp C` sends a covariant functor $`F` on
+{lean}`C` to $`\bigoplus_x F(x)`, with scalars restricted along the inverse of
+{lean}`opRingEquiv C`. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_inverse :
     (moduleCatMulOppositeEquivModCatOp.{w} C).inverse =
@@ -548,7 +585,7 @@ theorem moduleCatMulOppositeEquivModCatOp_inverse :
         ((opRingEquiv C).symm : (CategoryAlgebra C)ᵐᵒᵖ →+* CategoryAlgebra Cᵒᵖ) :=
   (rfl)
 
-/-- The functor of `moduleCatMulOppositeEquivModCatOp C` preserves addition of morphisms. -/
+/-- The functor of {lean}`moduleCatMulOppositeEquivModCatOp C` preserves addition of morphisms. -/
 instance : (moduleCatMulOppositeEquivModCatOp.{w} C).functor.Additive := by
   rw [moduleCatMulOppositeEquivModCatOp_functor]
   infer_instance
@@ -559,15 +596,16 @@ variable (M : ModuleCat.{w} (CategoryAlgebra C)ᵐᵒᵖ)
 
 -- The carrier of `M` with scalars restricted along `opRingEquiv C` is definitionally that of `M`,
 -- and the piece `M e_x` is a submodule of the restricted module.
-/-- The inclusion into `M` of its piece `M e_x`, the value at `x` of the right `C`-module
-`(moduleCatMulOppositeEquivModCatOp C).functor.obj M`. -/
+/-- The inclusion into {lean}`M` of its piece $`M e_x`, the value at {lean}`x` of the right
+{lean}`C`-module {lean}`(moduleCatMulOppositeEquivModCatOp C).functor.obj M`. -/
 def rightPieceSubtype (x : C) :
     ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x)) →ₗ[ℤ] M :=
   Submodule.subtype _
 
 -- As for `rightPieceSubtype`, `M` is definitionally the carrier of the restricted module.
-/-- Right multiplication by `e_x`, as a map from `M` onto its piece `M e_x`, the value at `x` of
-the right `C`-module `(moduleCatMulOppositeEquivModCatOp C).functor.obj M`. -/
+/-- Right multiplication by $`e_x`, as a map from {lean}`M` onto its piece $`M e_x`, the value at
+{lean}`x` of the right {lean}`C`-module {lean}`(moduleCatMulOppositeEquivModCatOp C).functor.obj M`.
+-/
 def rightPieceRetraction (x : C) :
     M →ₗ[ℤ] ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x)) :=
   smulTopRetraction (S := ℤ) (M := (ModuleCat.restrictScalars (opRingEquiv C).toRingHom).obj M)
@@ -576,17 +614,18 @@ def rightPieceRetraction (x : C) :
 variable {M}
 
 -- Private: its statement unfolds the unexposed `moduleCatMulOppositeEquivModCatOp`.
-/-- The inclusion of `M e_x` into `M` takes an element of the piece to its underlying element. -/
+/-- The inclusion of $`M e_x` into {lean}`M` takes an element of the piece to its underlying
+element. -/
 private theorem rightPieceSubtype_apply (x : C)
     (m : ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x))) :
     rightPieceSubtype M x m = Subtype.val m :=
   Submodule.subtype_apply m
 
-/-- The piece `M e_x` is a subgroup of `M`. -/
+/-- The piece $`M e_x` is a subgroup of {lean}`M`. -/
 theorem rightPieceSubtype_injective (x : C) : Function.Injective (rightPieceSubtype M x) :=
   Subtype.val_injective
 
-/-- The retraction onto `M e_x` followed by the inclusion is right multiplication by `e_x`. -/
+/-- The retraction onto $`M e_x` followed by the inclusion is right multiplication by $`e_x`. -/
 @[simp]
 theorem rightPieceSubtype_rightPieceRetraction (x : C) (m : M) :
     rightPieceSubtype M x (rightPieceRetraction M x m) = MulOpposite.op (single x x (𝟙 x)) • m := by
@@ -598,7 +637,7 @@ theorem rightPieceSubtype_rightPieceRetraction (x : C) (m : M) :
   rw [ModuleCat.restrictScalars.smul_def']
   exact congrArg (· • m) (by simp)
 
-/-- Right multiplication by `e_x` fixes the piece `M e_x`. -/
+/-- Right multiplication by $`e_x` fixes the piece $`M e_x`. -/
 @[simp]
 theorem rightPieceRetraction_rightPieceSubtype (x : C)
     (m : ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x))) :
@@ -606,7 +645,7 @@ theorem rightPieceRetraction_rightPieceSubtype (x : C)
   LinearMap.congr_fun ((isIdempotentElem_single_id (op x)).smulTopRetraction_comp_subtype
     (S := ℤ) (M := (ModuleCat.restrictScalars (opRingEquiv C).toRingHom).obj M)) m
 
-/-- Right multiplication by `e_y` kills the piece `M e_x` for `y ≠ x`. -/
+/-- Right multiplication by $`e_y` kills the piece $`M e_x` for $`y \ne x`. -/
 theorem rightPieceRetraction_rightPieceSubtype_of_ne {x y : C} (h : y ≠ x)
     (m : ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x))) :
     rightPieceRetraction M y (rightPieceSubtype M x m) = 0 :=
@@ -614,8 +653,8 @@ theorem rightPieceRetraction_rightPieceSubtype_of_ne {x y : C} (h : y ≠ x)
     (M := (ModuleCat.restrictScalars (opRingEquiv C).toRingHom).obj M) (op_injective.ne h) m
 
 -- Apply this rule before simplifying the functor in its left-hand side.
-/-- A morphism `f : x ⟶ y` acts on the right `C`-module `x ↦ M e_x` by right multiplication by
-the matrix unit of `f`. -/
+/-- A morphism $`f : x \longrightarrow y` acts on the right {lean}`C`-module $`x \mapsto M e_x` by
+right multiplication by the matrix unit of {lean}`f`. -/
 @[simp↓]
 theorem rightPieceSubtype_map {x y : C} (f : x ⟶ y)
     (m : ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.obj (op (op x))) :
@@ -646,7 +685,8 @@ theorem rightPieceSubtype_functor_map_app {M' : ModuleCat.{w} (CategoryAlgebra C
   exact coe_toModCat_map_app_apply ((ModuleCat.restrictScalars (opRingEquiv C).toRingHom).map φ)
     (op (op x)) m
 
-/-- Right multiplication by the matrix unit of `f : y ⟶ z` sends `M` into the piece `M e_z`. -/
+/-- Right multiplication by the matrix unit of $`f : y \longrightarrow z` sends {lean}`M` into the
+piece $`M e_z`. -/
 theorem rightPieceRetraction_op_single_smul {y z : C} (f : y ⟶ z) (m : M) :
     rightPieceRetraction M z (MulOpposite.op (single y z f) • m) =
       ((moduleCatMulOppositeEquivModCatOp C).functor.obj M).obj.map f.op.op
@@ -654,8 +694,9 @@ theorem rightPieceRetraction_op_single_smul {y z : C} (f : y ⟶ z) (m : M) :
   rightPieceSubtype_injective z (by
     simp [rightPieceSubtype_map, smul_smul, ← MulOpposite.op_mul, single_mul_single_same])
 
-/-- For `z ≠ x`, right multiplication by `e_x` kills the image `m · single y z f` (which lies in
-`M e_z`) of right multiplication by the matrix unit of `f : y ⟶ z`. -/
+/-- For $`z \ne x`, right multiplication by $`e_x` kills the image
+$`m \cdot \operatorname{single}(y, z, f)` (which lies in $`M e_z`) of right multiplication by the
+matrix unit of $`f : y \longrightarrow z`. -/
 theorem rightPieceRetraction_op_single_smul_of_ne {x y z : C} (h : z ≠ x) (f : y ⟶ z) (m : M) :
     rightPieceRetraction M x (MulOpposite.op (single y z f) • m) = 0 :=
   rightPieceSubtype_injective x (by

@@ -9,37 +9,44 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Tensor
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Grothendieck
 
 import TauCeti.CategoryTheory.Linear.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eilenberg–Watts theorem for modules over a preadditive category
 
-Let `C` and `D` be preadditive categories, with `C` essentially small. An additive functor
-`E : ModCat C ⥤ ModCat D` determines the `(D, C)`-bimodule `(d, c) ↦ E(Hom(-, c))(d)`: its left
-slice at `c` is the value of `E` at the representable module `Hom(-, c)`. Sending `m ⊗ y` to
-`E(φ_y)(m)` gives a natural transformation from tensoring with this bimodule to `E`, where
-`φ_y : Hom(-, c) ⟶ F` is the morphism classifying `y ∈ F(c)`. The Eilenberg–Watts theorem says
-this transformation is an isomorphism when `E` preserves colimits. Conversely, the bimodule of
-`tensorLeft M` is `M` again, so a bimodule is determined up to isomorphism by tensoring with it.
+Let $`C` and $`D` be preadditive categories, with $`C` essentially small. An additive functor
+$`E : \operatorname{ModCat}(C) \to \operatorname{ModCat}(D)` determines the $`(D, C)`-bimodule
+$`(d, c) \mapsto E(\operatorname{Hom}(-, c))(d)`: its left slice at $`c` is the value of $`E` at the
+representable module $`\operatorname{Hom}(-, c)`. Sending $`m \otimes y` to $`E(\varphi_y)(m)` gives
+a natural transformation from tensoring with this bimodule to $`E`, where
+$`\varphi_y : \operatorname{Hom}(-, c) \longrightarrow F` is the morphism classifying $`y \in F(c)`.
+The Eilenberg–Watts theorem says this transformation is an isomorphism when $`E` preserves colimits.
+Conversely, the bimodule of $`\operatorname{tensorLeft}(M)` is $`M` again, so a bimodule is
+determined up to isomorphism by tensoring with it.
 
 ## Main definitions
 
-* `TauCeti.ModCat.Bimod.eilenbergWatts E`: the bimodule `(d, c) ↦ E(Hom(-, c))(d)`, that is,
-  `TauCeti.ModCat.Bimod.ofLeftSlices` of the functor `c ↦ E(Hom(-, c))`.
-* `TauCeti.ModCat.Bimod.tensorLeftEilenbergWattsHom E`: the comparison
-  `tensorLeft (eilenbergWatts E) ⟶ E`.
+* {forward}`TauCeti.ModCat.Bimod.eilenbergWatts` $`E`: the bimodule
+  $`(d, c) \mapsto E(\operatorname{Hom}(-, c))(d)`, that is,
+  {name}`TauCeti.ModCat.Bimod.ofLeftSlices` of the functor $`c \mapsto E(\operatorname{Hom}(-, c))`.
+* {forward}`TauCeti.ModCat.Bimod.tensorLeftEilenbergWattsHom` $`E`: the comparison
+  $`\operatorname{tensorLeft}(\operatorname{eilenbergWatts}(E)) \longrightarrow E`.
 
 ## Main results
 
-* `TauCeti.ModCat.Bimod.tensorLeftEilenbergWattsIso`: the **Eilenberg–Watts theorem**, an
-  isomorphism `tensorLeft (eilenbergWatts E) ≅ E` for a colimit-preserving functor `E`.
-* `TauCeti.ModCat.Bimod.eilenbergWattsTensorLeftIso`: the isomorphism
-  `eilenbergWatts (tensorLeft M) ≅ M`.
-* `TauCeti.ModCat.Bimod.nonempty_iso_iff_nonempty_tensorLeft_iso`: bimodules `M` and `M'` are
-  isomorphic exactly when tensoring with them gives isomorphic functors.
+* {forward}`TauCeti.ModCat.Bimod.tensorLeftEilenbergWattsIso`: the *Eilenberg–Watts theorem*, an
+  isomorphism $`\operatorname{tensorLeft}(\operatorname{eilenbergWatts}(E)) \cong E` for a
+  colimit-preserving functor $`E`.
+* {forward}`TauCeti.ModCat.Bimod.eilenbergWattsTensorLeftIso`: the isomorphism
+  $`\operatorname{eilenbergWatts}(\operatorname{tensorLeft}(M)) \cong M`.
+* {forward}`TauCeti.ModCat.Bimod.nonempty_iso_iff_nonempty_tensorLeft_iso`: bimodules $`M` and $`M'`
+  are isomorphic exactly when tensoring with them gives isomorphic functors.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §6, Theorem 6.1 and
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §6, Theorem 6.1 and
   Remark 2 (pp. 24–25), and the isomorphism (2) of §6 (p. 26).
 -/
 
@@ -58,7 +65,7 @@ namespace Bimod
 variable {D : Type u₁} [Category.{v₁} D] [Preadditive D]
   {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- Two composites out of `(M ⊗_C F)(d)` agree once they agree on pure tensors. -/
+/-- Two composites out of $`(M \otimes_C F)(d)` agree once they agree on pure tensors. -/
 private theorem tensorLeft_obj_comp_hom_ext [EssentiallySmall.{v} C] {M : Bimod.{v} D C}
     {F : ModCat.{v} C} {d : Dᵒᵖ} {X Y Z : AddCommGrpCat.{v}}
     {f₁ : ((tensorLeft M).obj F).obj.obj d ⟶ X} {g₁ : X ⟶ Z}
@@ -74,14 +81,14 @@ section EilenbergWatts
 
 variable (E : ModCat.{v} C ⥤ ModCat.{v} D) [E.Additive]
 
-/-- The **Eilenberg–Watts bimodule** `(d, c) ↦ E(Hom(-, c))(d)` of a functor
-`E : ModCat C ⥤ ModCat D`, whose left slice at `c` is the value of `E` at the representable
-module `Hom(-, c)`. -/
+/-- The *Eilenberg–Watts bimodule* $`(d, c) \mapsto E(\operatorname{Hom}(-, c))(d)` of a functor
+{lean}`E : ModCat C ⥤ ModCat D`, whose left slice at $`c` is the value of {lean}`E` at the
+representable module $`\operatorname{Hom}(-, c)`. -/
 abbrev eilenbergWatts : Bimod.{v} D C :=
   ofLeftSlices (ModCat.yoneda C ⋙ E)
 
-/-- The pairing `m ⊗ y ↦ E(φ_y)(m)`, where `φ_y : Hom(-, c) ⟶ F` is the map classifying
-`y ∈ F(c)`. -/
+/-- The pairing $`m \otimes y \mapsto E(\varphi_y)(m)`, where
+$`\varphi_y : \operatorname{Hom}(-, c) \longrightarrow F` is the map classifying $`y \in F(c)`. -/
 private def eilenbergWattsPairing (F : ModCat.{v} C) (d : Dᵒᵖ) (c : C) :
     ((eilenbergWatts E).sliceRight d.unop).obj.obj (op (op c)) →ₗ[ℤ] F.obj.obj (op c) →ₗ[ℤ]
       (E.obj F).obj.obj d :=
@@ -99,8 +106,8 @@ private theorem eilenbergWattsPairing_apply (F : ModCat.{v} C) (d : Dᵒᵖ) (c 
     eilenbergWattsPairing E F d c m y = (E.map (yonedaHomEquiv.symm y)).hom.app d m :=
   rfl
 
-/-- The pairing is balanced: moving a morphism of `C` across the tensor sign is the Yoneda
-naturality `Hom(-, f) ≫ φ_y = φ_{F(f) y}`. -/
+/-- The pairing is balanced: moving a morphism of {lean}`C` across the tensor sign is the Yoneda
+naturality $`\operatorname{Hom}(-, f) \gg \varphi_y = \varphi_{F(f) y}`. -/
 private theorem eilenbergWattsPairing_balance (F : ModCat.{v} C) (d : Dᵒᵖ) ⦃X Y : C⦄
     (f : X ⟶ Y) (m : ((eilenbergWatts E).sliceRight d.unop).obj.obj (op (op X)))
     (y : F.obj.obj (op Y)) :
@@ -113,7 +120,8 @@ private theorem eilenbergWattsPairing_balance (F : ModCat.{v} C) (d : Dᵒᵖ) �
 
 variable [EssentiallySmall.{v} C]
 
-/-- The map `(M ⊗_C F)(d) ⟶ E(F)(d)`, `m ⊗ y ↦ E(φ_y)(m)`, for `M = eilenbergWatts E`. -/
+/-- The map $`(M \otimes_C F)(d) \longrightarrow E(F)(d)`, $`m \otimes y \mapsto E(\varphi_y)(m)`,
+for $`M = \operatorname{eilenbergWatts}(E)`. -/
 private def eilenbergWattsDesc (F : ModCat.{v} C) (d : Dᵒᵖ) :
     ((tensorLeft (eilenbergWatts E)).obj F).obj.obj d ⟶ (E.obj F).obj.obj d :=
   tensorDesc (G := (eilenbergWatts E).sliceRight d.unop) (F := F)
@@ -125,8 +133,9 @@ private theorem eilenbergWattsDesc_tmul (F : ModCat.{v} C) (d : Dᵒᵖ) (c : C)
       (E.map (yonedaHomEquiv.symm y)).hom.app d m :=
   tensorDesc_tmul (G := (eilenbergWatts E).sliceRight d.unop) (F := F) _ _ c m y
 
-/-- The **Eilenberg–Watts comparison** `eilenbergWatts E ⊗_C - ⟶ E`, sending `m ⊗ y` to
-`E(φ_y)(m)`. -/
+/-- The *Eilenberg–Watts comparison*
+$`\operatorname{eilenbergWatts}(E) \otimes_C - \longrightarrow E`, sending $`m \otimes y` to
+$`E(\varphi_y)(m)`. -/
 def tensorLeftEilenbergWattsHom : tensorLeft (eilenbergWatts E) ⟶ E where
   app F := ObjectProperty.homMk
     { app := eilenbergWattsDesc E F
@@ -151,7 +160,7 @@ def tensorLeftEilenbergWattsHom : tensorLeft (eilenbergWatts E) ⟶ E where
       ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app]
     exact ConcreteCategory.comp_apply _ _ m
 
-/-- The Eilenberg–Watts comparison sends `m ⊗ y` to `E(φ_y)(m)`. -/
+/-- The Eilenberg–Watts comparison sends $`m \otimes y` to $`E(\varphi_y)(m)`. -/
 @[simp]
 theorem tensorLeftEilenbergWattsHom_app_hom_app_tmul (F : ModCat.{v} C) (d : Dᵒᵖ) (c : C)
     (m : (eilenbergWatts E).eval d.unop c) (y : F.obj.obj (op c)) :
@@ -160,8 +169,8 @@ theorem tensorLeftEilenbergWattsHom_app_hom_app_tmul (F : ModCat.{v} C) (d : D�
       (E.map (yonedaHomEquiv.symm y)).hom.app d m :=
   eilenbergWattsDesc_tmul E F d c m y
 
-/-- At a representable module `Hom(-, c)`, the Eilenberg–Watts comparison is Yoneda
-cancellation `M ⊗_C Hom(-, c) ≅ M(-, c) = E(Hom(-, c))`. -/
+/-- At a representable module $`\operatorname{Hom}(-, c)`, the Eilenberg–Watts comparison is Yoneda
+cancellation $`M \otimes_C \operatorname{Hom}(-, c) \cong M(-, c) = E(\operatorname{Hom}(-, c))`. -/
 theorem tensorLeftEilenbergWattsHom_app_yoneda (c : C) :
     (tensorLeftEilenbergWattsHom E).app ((ModCat.yoneda C).obj c) =
       (tensorLeftYonedaIso (eilenbergWatts E) c).hom ≫
@@ -185,21 +194,22 @@ theorem tensorLeftEilenbergWattsHom_app_yoneda (c : C) :
   rw [ofLeftSlices_sliceRight_obj_map] at h₂
   exact h₁.trans h₂.symm
 
-/-- At a representable module `Hom(-, c)`, the Eilenberg–Watts comparison is invertible. -/
+/-- At a representable module $`\operatorname{Hom}(-, c)`, the Eilenberg–Watts comparison is
+invertible. -/
 instance (c : C) :
     IsIso ((tensorLeftEilenbergWattsHom E).app ((ModCat.yoneda C).obj c)) := by
   rw [tensorLeftEilenbergWattsHom_app_yoneda]
   infer_instance
 
-/-- **The Eilenberg–Watts theorem**: a colimit-preserving functor `E : ModCat C ⥤ ModCat D` is
+/-- *The Eilenberg–Watts theorem*: a colimit-preserving functor {lean}`E : ModCat C ⥤ ModCat D` is
 naturally isomorphic to tensoring with its Eilenberg–Watts bimodule
-`(d, c) ↦ E(Hom(-, c))(d)`. -/
+$`(d, c) \mapsto E(\operatorname{Hom}(-, c))(d)`. -/
 instance [PreservesColimitsOfSize.{v, v} E] : IsIso (tensorLeftEilenbergWattsHom E) :=
   isIso_of_isIso_app_yoneda _
 
-/-- **The Eilenberg–Watts theorem**: a colimit-preserving functor `E : ModCat C ⥤ ModCat D` is
+/-- *The Eilenberg–Watts theorem*: a colimit-preserving functor {lean}`E : ModCat C ⥤ ModCat D` is
 naturally isomorphic to tensoring with its Eilenberg–Watts bimodule
-`(d, c) ↦ E(Hom(-, c))(d)`, through `m ⊗ y ↦ E(φ_y)(m)`. -/
+$`(d, c) \mapsto E(\operatorname{Hom}(-, c))(d)`, through $`m \otimes y \mapsto E(\varphi_y)(m)`. -/
 def tensorLeftEilenbergWattsIso [PreservesColimitsOfSize.{v, v} E] :
     tensorLeft (eilenbergWatts E) ≅ E :=
   asIso (tensorLeftEilenbergWattsHom E)
@@ -214,8 +224,8 @@ section Recovery
 
 variable [EssentiallySmall.{v} C] (M : Bimod.{v} D C)
 
-/-- The curried form of `eilenbergWattsTensorLeftIso`: at `(d, c)` it is the Yoneda
-cancellation `M(d, -) ⊗_C Hom(-, c) ≅ M(d, c)`. -/
+/-- The curried form of {forward}`eilenbergWattsTensorLeftIso`: at $`(d, c)` it is the Yoneda
+cancellation $`M(d, -) \otimes_C \operatorname{Hom}(-, c) \cong M(d, c)`. -/
 private def curryLeftEilenbergWattsTensorLeftIso :
     (LinearTensor.curryLeft D Cᵒᵖ AddCommGrpCat.{v}).obj (eilenbergWatts (tensorLeft M)) ≅
       (LinearTensor.curryLeft D Cᵒᵖ AddCommGrpCat.{v}).obj M :=
@@ -248,8 +258,8 @@ private def curryLeftEilenbergWattsTensorLeftIso :
         LinearTensor.curryLeft_obj_map_app, ofLeftSlices_obj_map_tmul_id_op, Quiver.Hom.op_unop]
       exact this))
 
-/-- The Eilenberg–Watts bimodule of tensoring with a bimodule `M` is `M`: at `(d, c)` this is
-the Yoneda cancellation `M(d, -) ⊗_C Hom(-, c) ≅ M(d, c)`. -/
+/-- The Eilenberg–Watts bimodule of tensoring with a bimodule {lean}`M` is {lean}`M`: at $`(d, c)`
+this is the Yoneda cancellation $`M(d, -) \otimes_C \operatorname{Hom}(-, c) \cong M(d, c)`. -/
 def eilenbergWattsTensorLeftIso : eilenbergWatts (tensorLeft M) ≅ M :=
   ((LinearTensor.curryLeftEquivalence D Cᵒᵖ AddCommGrpCat.{v}).fullyFaithfulFunctor.ofIso
     (eqToIso (LinearTensor.curryLeftEquivalence_functor D Cᵒᵖ AddCommGrpCat.{v}))).preimageIso
@@ -278,8 +288,8 @@ theorem eilenbergWattsTensorLeftIso_inv_hom_app (d : D) (c : C) :
   exact congrArg (fun f ↦ f.hom.app (op ⟨d, op c⟩)) (eilenbergWattsTensorLeftIso M).hom_inv_id
 
 variable {M} in
-/-- Tensoring determines a bimodule up to isomorphism: `M ≅ M'` exactly when the functors
-`M ⊗_C -` and `M' ⊗_C -` are isomorphic. -/
+/-- Tensoring determines a bimodule up to isomorphism: $`M \cong M'` exactly when the functors
+$`M \otimes_C -` and $`M' \otimes_C -` are isomorphic. -/
 theorem nonempty_iso_iff_nonempty_tensorLeft_iso {M' : Bimod.{v} D C} :
     Nonempty (M ≅ M') ↔ Nonempty (tensorLeft M ≅ tensorLeft M') :=
   ⟨fun ⟨e⟩ ↦ ⟨tensorLeftMapIso e⟩, fun ⟨e⟩ ↦ ⟨(eilenbergWattsTensorLeftIso M).symm ≪≫

@@ -11,30 +11,36 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive closure of an object
 
-Let `C` be a preadditive category with finite biproducts and `M` an object of `C`. The
-**additive closure** `add M` (`TauCeti.additiveClosure M`) consists of the direct summands
-(retracts) of finite biproducts `Mⁿ`: it is the retract closure (Mathlib's
-`CategoryTheory.ObjectProperty.retractClosure`) of the objects `Mⁿ`.
+Let $`C` be a preadditive category with finite biproducts and $`M` an object of $`C`. The *additive
+closure* $`\operatorname{add}(M)` ({forward}`TauCeti.additiveClosure` applied to $`M`) consists of
+the direct summands (retracts) of finite biproducts $`M^n`: it is the retract closure (Mathlib's
+{name}`CategoryTheory.ObjectProperty.retractClosure`) of the objects $`M^n`.
 
 ## Main definitions
 
-* `TauCeti.additiveClosure M`: the direct summands of finite biproducts of copies of `M`.
+* {forward}`TauCeti.additiveClosure` applied to $`M`: the direct summands of finite biproducts of
+  copies of $`M`.
 
 ## Main results
 
-* `TauCeti.additiveClosure_le_iff`: `add M` is the smallest property holding for `M` that is
-  stable under retracts and closed under finite products.
-* `TauCeti.additiveClosure_iff_exists_sum_comp_eq_id`: `X ∈ add M` exactly when `𝟙 X` is a finite
-  sum of composites `X ⟶ M ⟶ X`.
-* `CategoryTheory.Retract.additiveClosure_le`: `add M ≤ add N` when `M` is a direct summand of `N`.
-* `CategoryTheory.ObjectProperty.directed_additiveClosure_subtype`: the additive closures of
-  objects in a property closed under binary products form a directed family.
-* `CategoryTheory.Functor.additiveClosure_le_inverseImage`: a functor preserving finite products
-  carries `add M` into `add (F M)`.
+* {forward}`TauCeti.additiveClosure_le_iff`: $`\operatorname{add}(M)` is the smallest property
+  holding for $`M` that is stable under retracts and closed under finite products.
+* {forward}`TauCeti.additiveClosure_iff_exists_sum_comp_eq_id`: $`X \in \operatorname{add}(M)`
+  exactly when $`\mathbb{1}_X` is a finite sum of composites
+  $`X \longrightarrow M \longrightarrow X`.
+* {forward}`CategoryTheory.Retract.additiveClosure_le`:
+  $`\operatorname{add}(M) \le \operatorname{add}(N)` when $`M` is a direct summand of $`N`.
+* {forward}`CategoryTheory.ObjectProperty.directed_additiveClosure_subtype`: the additive closures
+  of objects in a property closed under binary products form a directed family.
+* {forward}`CategoryTheory.Functor.additiveClosure_le_inverseImage`: a functor preserving finite
+  products carries $`\operatorname{add}(M)` into $`\operatorname{add}(F(M))`.
 -/
 
 public section
@@ -47,8 +53,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 
-/-- The **additive closure** `add M` of an object `M`: the objects that are direct summands
-(retracts) of a finite biproduct `Mⁿ` of copies of `M`. -/
+/-- The *additive closure* $`\operatorname{add}(M)` of an object {lean}`M`: the objects that are
+direct summands (retracts) of a finite biproduct $`M^n` of copies of {lean}`M`. -/
 abbrev additiveClosure (M : C) : ObjectProperty C :=
   (ObjectProperty.ofObj fun n : ℕ ↦ ⨁ fun _ : Fin n ↦ M).retractClosure
 
@@ -87,22 +93,22 @@ instance : (additiveClosure M).IsClosedUnderFiniteProducts :=
 
 end Biprod
 
-/-- The additive closure of `M` is the smallest property of objects that holds for `M`, is stable
-under retracts and is closed under finite products. -/
+/-- The additive closure of {lean}`M` is the smallest property of objects that holds for {lean}`M`,
+is stable under retracts and is closed under finite products. -/
 theorem additiveClosure_le_iff {Q : ObjectProperty C} [Q.IsStableUnderRetracts]
     [Q.IsClosedUnderFiniteProducts] : additiveClosure M ≤ Q ↔ Q M := by
   refine ⟨fun h ↦ h _ (additiveClosure_self M), fun hM ↦ ?_⟩
   rw [ObjectProperty.retractClosure_le_iff, ObjectProperty.ofObj_le_iff]
   exact fun _ ↦ Q.prop_of_isLimit (biproduct.isLimit _) fun _ ↦ hM
 
-/-- **Additive closures grow along retracts**: if `M` is a direct summand of `N`, then
-`add M ≤ add N`. -/
+/-- *Additive closures grow along retracts*: if {lean}`M` is a direct summand of {lean}`N`, then
+$`\operatorname{add}(M) \le \operatorname{add}(N)`. -/
 theorem _root_.CategoryTheory.Retract.additiveClosure_le {N : C} (h : Retract M N) :
     additiveClosure M ≤ additiveClosure N :=
   additiveClosure_le_iff.2 ((additiveClosure N).prop_of_retract h (additiveClosure_self N))
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts in
-/-- If `P` is closed under binary products, the additive closures of its objects form a
+/-- If {lean}`P` is closed under binary products, the additive closures of its objects form a
 directed family. A common upper bound is the additive closure of their biproduct. -/
 theorem _root_.CategoryTheory.ObjectProperty.directed_additiveClosure_subtype
     (P : ObjectProperty C) [P.IsClosedUnderBinaryProducts] :
@@ -112,8 +118,9 @@ theorem _root_.CategoryTheory.ObjectProperty.directed_additiveClosure_subtype
   exact ⟨⟨b.pt, P.prop_of_isLimit_binaryFan (BinaryBiproduct.isLimit _ _) X.property Y.property⟩,
     b.retract_left.additiveClosure_le, b.retract_right.additiveClosure_le⟩
 
-/-- **Additive closures through sums of composites**: `X` lies in `add M` exactly when the identity
-of `X` is a finite sum of composites `X ⟶ M ⟶ X`. This form mentions no biproducts. -/
+/-- *Additive closures through sums of composites*: {lean}`X` lies in $`\operatorname{add}(M)`
+exactly when the identity of {lean}`X` is a finite sum of composites
+$`X \longrightarrow M \longrightarrow X`. This form mentions no biproducts. -/
 theorem additiveClosure_iff_exists_sum_comp_eq_id {X : C} :
     additiveClosure M X ↔
       ∃ (n : ℕ) (a : Fin n → (X ⟶ M)) (b : Fin n → (M ⟶ X)), ∑ j, a j ≫ b j = 𝟙 X := by
@@ -128,7 +135,8 @@ theorem additiveClosure_iff_exists_sum_comp_eq_id {X : C} :
     simp only [Preadditive.comp_sum, Preadditive.sum_comp, Category.assoc]
   rw [hs, biproduct.total, Category.id_comp, h.retract]
 
-/-- A functor preserving finite products carries `add M` into `add (F M)`. -/
+/-- A functor preserving finite products carries $`\operatorname{add}(M)` into
+$`\operatorname{add}(F(M))`. -/
 theorem _root_.CategoryTheory.Functor.additiveClosure_le_inverseImage {D : Type*} [Category* D]
     [Preadditive D] [HasFiniteBiproducts D] (F : C ⥤ D) [PreservesFiniteProducts F] (M : C) :
     additiveClosure M ≤ (additiveClosure (F.obj M)).inverseImage F :=

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Mon
 
+set_option doc.verso true
+
 /-!
 # Monomorphisms and isomorphisms of group objects
 

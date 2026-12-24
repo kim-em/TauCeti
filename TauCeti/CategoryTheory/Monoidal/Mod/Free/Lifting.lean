@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
 import TauCeti.CategoryTheory.MorphismProperty.LiftingProperty
 
+set_option doc.verso true
+
 /-!
 # Lifting properties of free module maps
 
@@ -27,8 +29,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] (G : C) [MonObj G]
 
-/-- A free module map lifts against all module maps lying over `T` exactly when the
-map on its generators lifts against `T`. -/
+/-- A free module map lifts against all module maps lying over {lean}`T` exactly when the
+map on its generators lifts against {lean}`T`. -/
 theorem llp_freeMod_map_iff (T : MorphismProperty C) {A B : C} (i : A ⟶ B) :
     (T.inverseImage (Mod.forget G)).llp ((freeMod G).map i) ↔ T.llp i := by
   constructor

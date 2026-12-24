@@ -7,17 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Object properties containing zero
 
-This file supplements `Mathlib.CategoryTheory.ObjectProperty.ContainsZero`.
+This file supplements {module}`Mathlib.CategoryTheory.ObjectProperty.ContainsZero`.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.prop_of_mem_or_isZero`: if `P` contains zero and is closed under
-  isomorphisms, a family of objects lying in `P` on a finite set `s` and zero outside `s` lies in
-  `P` everywhere.
+* {forward}`CategoryTheory.ObjectProperty.prop_of_mem_or_isZero`: if $`P` contains zero and is
+  closed under isomorphisms, a family of objects lying in $`P` on a finite set $`s` and zero outside
+  $`s` lies in $`P` everywhere.
 -/
 
 public section
@@ -30,9 +33,9 @@ universe u v
 
 variable {C : Type u} [Category.{v} C] (P : ObjectProperty C)
 
-/-- If `P` contains zero and is closed under isomorphisms, an indexed family `X : ι → C` that
-lies in `P` on a finite set `s` and consists of zero objects outside `s` lies in `P`
-everywhere. -/
+/-- If {lean}`P` contains zero and is closed under isomorphisms, an indexed family
+$`X : \iota \to C` that lies in {lean}`P` on a finite set {lean}`s` and consists of zero objects
+outside {lean}`s` lies in {lean}`P` everywhere. -/
 lemma prop_of_mem_or_isZero [P.ContainsZero] [P.IsClosedUnderIsomorphisms]
     {ι : Type*} {X : ι → C} {s : Finset ι}
     (hs : ∀ i : ι, i ∉ s → IsZero (X i)) (hsP : ∀ i ∈ s, P (X i)) (i : ι) :

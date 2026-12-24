@@ -7,32 +7,40 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong monoidal functors preserve tensor powers
 
-A strong monoidal functor `F : C ⥤ D` carries the tensor powers `TauCeti.tensorPow X n` of an
-object `X` of `C` to the tensor powers of `F.obj X`, by the isomorphism
-`F.mapTensorPowIso X n : F.obj (tensorPow X n) ≅ tensorPow (F.obj X) n` built from the unit and
-tensor comparisons of `F`. This comparison is natural in `X`, is the identity for the identity
-functor, is compatible with composition of strong monoidal functors, and commutes with monoidal
-natural transformations.
+A strong monoidal functor $`F \colon C \to D` carries the tensor powers
+$`\operatorname{tensorPow}(X, n)` of an object $`X` of $`C` to the tensor powers of $`F(X)`, by the
+isomorphism
+$`\operatorname{mapTensorPowIso}(F, X, n) : F(\operatorname{tensorPow}(X, n)) \cong \operatorname{tensorPow}(F(X), n)`
+built from the unit and tensor comparisons of $`F`. This comparison is natural in $`X`, is the
+identity for the identity functor, is compatible with composition of strong monoidal functors, and
+commutes with monoidal natural transformations.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.mapTensorPowIso`: the comparison `F (X^{⊗n}) ≅ (F X)^{⊗n}`;
-* `CategoryTheory.Functor.mapTensorPowIso_hom_naturality`: its naturality in `X`, and
-  `CategoryTheory.Functor.mapTensorPowIso_naturality`: the same for isomorphisms;
-* `CategoryTheory.Functor.mapTensorPowIso_one_trans_rightUnitor` and
-  `CategoryTheory.Functor.mapTensorPowIso_unit_trans_tensorPowUnitIso`: its compatibility with
-  `X^{⊗1} ≅ X` and with `(𝟙_ C)^{⊗n} ≅ 𝟙_ C`;
-* `CategoryTheory.Functor.mapTensorPowIso_id` and `CategoryTheory.Functor.mapTensorPowIso_comp`:
-  the comparisons for the identity functor and for a composite;
-* `CategoryTheory.NatTrans.app_tensorPow_comp_mapTensorPowIso_hom`: compatibility with a monoidal
-  natural transformation, and `CategoryTheory.NatIso.app_tensorPow_trans_mapTensorPowIso`: the
-  same for a monoidal natural isomorphism;
-* `CategoryTheory.NatIso.tensorPowMapIso_app_trans_mapIso`: a monoidal natural isomorphism `F ≅ G`
-  identifies the isomorphisms `(F X)^{⊗n} ≅ F Y` and `(G X)^{⊗n} ≅ G Y` induced by `X^{⊗n} ≅ Y`.
+* {forward}`CategoryTheory.Functor.mapTensorPowIso`: the comparison
+  $`F (X^{\otimes n}) \cong (F X)^{\otimes n}`;
+* {forward}`CategoryTheory.Functor.mapTensorPowIso_hom_naturality`: its naturality in $`X`, and
+  {forward}`CategoryTheory.Functor.mapTensorPowIso_naturality`: the same for isomorphisms;
+* {forward}`CategoryTheory.Functor.mapTensorPowIso_one_trans_rightUnitor` and
+  {forward}`CategoryTheory.Functor.mapTensorPowIso_unit_trans_tensorPowUnitIso`: its compatibility
+  with $`X^{\otimes1} \cong X` and with $`(𝟙_C)^{\otimes n} \cong 𝟙_C`;
+* {forward}`CategoryTheory.Functor.mapTensorPowIso_id` and
+  {forward}`CategoryTheory.Functor.mapTensorPowIso_comp`: the comparisons for the identity functor
+  and for a composite;
+* {forward}`CategoryTheory.NatTrans.app_tensorPow_comp_mapTensorPowIso_hom`: compatibility with a
+  monoidal natural transformation, and
+  {forward}`CategoryTheory.NatIso.app_tensorPow_trans_mapTensorPowIso`: the same for a monoidal
+  natural isomorphism;
+* {forward}`CategoryTheory.NatIso.tensorPowMapIso_app_trans_mapIso`: a monoidal natural isomorphism
+  $`F \cong G` identifies the isomorphisms $`(F X)^{\otimes n} \cong F Y` and
+  $`(G X)^{\otimes n} \cong G Y` induced by $`X^{\otimes n} \cong Y`.
 -/
 
 public section
@@ -52,9 +60,10 @@ namespace Functor
 
 variable (F : C ⥤ D) [F.Monoidal]
 
-/-- A strong monoidal functor carries tensor powers to tensor powers:
-`F (X^{⊗0}) ≅ 𝟙_ D` is the inverse unit comparison, and `F (X ⊗ X^{⊗n}) ≅ F X ⊗ (F X)^{⊗n}` is
-the inverse tensor comparison followed by the comparison for `X^{⊗n}`. -/
+/-- A strong monoidal functor carries tensor powers to tensor powers: $`F (X^{\otimes0}) \cong 𝟙_D`
+is the inverse unit comparison, and
+$`F (X \otimes X^{\otimes n}) \cong F X \otimes (F X)^{\otimes n}` is the inverse tensor comparison
+followed by the comparison for $`X^{\otimes n}`. -/
 def mapTensorPowIso (X : C) :
     (n : ℕ) → F.obj (TauCeti.tensorPow X n) ≅ TauCeti.tensorPow (F.obj X) n
   | 0 => (Monoidal.εIso F).symm
@@ -66,21 +75,22 @@ def mapTensorPowIso (X : C) :
 theorem mapTensorPowIso_zero (X : C) : F.mapTensorPowIso X 0 = (Monoidal.εIso F).symm :=
   (rfl)
 
-/-- The comparison for `X^{⊗(n + 1)} = X ⊗ X^{⊗n}` is the inverse tensor comparison followed by
-the comparison for `X^{⊗n}` on the right factor. -/
+/-- The comparison for $`X^{\otimes(n + 1)} = X \otimes X^{\otimes n}` is the inverse tensor
+comparison followed by the comparison for $`X^{\otimes n}` on the right factor. -/
 theorem mapTensorPowIso_succ (X : C) (n : ℕ) :
     F.mapTensorPowIso X (n + 1) = (Monoidal.μIso F X (TauCeti.tensorPow X n)).symm ≪≫
       whiskerLeftIso (F.obj X) (F.mapTensorPowIso X n) :=
   (rfl)
 
-/-- The forward comparison for `X^{⊗(n + 1)}` is `δ` followed by the comparison for `X^{⊗n}`. -/
+/-- The forward comparison for $`X^{\otimes(n + 1)}` is {name}`δ` followed by the comparison for
+$`X^{\otimes n}`. -/
 theorem mapTensorPowIso_succ_hom (X : C) (n : ℕ) :
     (F.mapTensorPowIso X (n + 1)).hom =
       δ F X (TauCeti.tensorPow X n) ≫ F.obj X ◁ (F.mapTensorPowIso X n).hom :=
   (rfl)
 
-/-- The inverse comparison for `X^{⊗(n + 1)}` is the inverse comparison for `X^{⊗n}` followed by
-`μ`. -/
+/-- The inverse comparison for $`X^{\otimes(n + 1)}` is the inverse comparison for $`X^{\otimes n}`
+followed by {name}`μ`. -/
 theorem mapTensorPowIso_succ_inv (X : C) (n : ℕ) :
     (F.mapTensorPowIso X (n + 1)).inv =
       F.obj X ◁ (F.mapTensorPowIso X n).inv ≫ μ F X (TauCeti.tensorPow X n) :=
@@ -97,7 +107,7 @@ theorem mapTensorPowIso_inv_naturality {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     simp [mapTensorPowIso_succ_inv, TauCeti.tensorPowMap_succ, ← μ_natural, ← id_tensorHom,
       ih]
 
-/-- **Naturality** of the comparison `F (X^{⊗n}) ≅ (F X)^{⊗n}` in `X`. -/
+/-- *Naturality* of the comparison $`F (X^{\otimes n}) \cong (F X)^{\otimes n}` in {lean}`X`. -/
 @[reassoc]
 theorem mapTensorPowIso_hom_naturality {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     F.map (TauCeti.tensorPowMap f n) ≫ (F.mapTensorPowIso Y n).hom =
@@ -105,31 +115,32 @@ theorem mapTensorPowIso_hom_naturality {X Y : C} (f : X ⟶ Y) (n : ℕ) :
   rw [← Iso.inv_comp_eq, ← Category.assoc, ← Iso.eq_comp_inv,
     mapTensorPowIso_inv_naturality]
 
-/-- Naturality of the comparison `F (X^{⊗n}) ≅ (F X)^{⊗n}` along an isomorphism, as an equality
-of isomorphisms. -/
+/-- Naturality of the comparison $`F (X^{\otimes n}) \cong (F X)^{\otimes n}` along an isomorphism,
+as an equality of isomorphisms. -/
 @[reassoc]
 theorem mapTensorPowIso_naturality {X Y : C} (e : X ≅ Y) (n : ℕ) :
     F.mapIso (TauCeti.tensorPowMapIso e n) ≪≫ F.mapTensorPowIso Y n =
       F.mapTensorPowIso X n ≪≫ TauCeti.tensorPowMapIso (F.mapIso e) n :=
   Iso.ext (by simpa using F.mapTensorPowIso_hom_naturality e.hom n)
 
-/-- Naturality of the inverse comparison `(F X)^{⊗n} ≅ F (X^{⊗n})` along an isomorphism, as an
-equality of isomorphisms. -/
+/-- Naturality of the inverse comparison $`(F X)^{\otimes n} \cong F (X^{\otimes n})` along an
+isomorphism, as an equality of isomorphisms. -/
 @[reassoc]
 theorem mapTensorPowIso_symm_naturality {X Y : C} (e : X ≅ Y) (n : ℕ) :
     TauCeti.tensorPowMapIso (F.mapIso e) n ≪≫ (F.mapTensorPowIso Y n).symm =
       (F.mapTensorPowIso X n).symm ≪≫ F.mapIso (TauCeti.tensorPowMapIso e n) :=
   Iso.ext (by simpa using F.mapTensorPowIso_inv_naturality e.hom n)
 
-/-- The comparison for the first tensor power `X^{⊗1} = X ⊗ 𝟙_ C` is compatible with the right
-unitors `X^{⊗1} ≅ X` and `(F X)^{⊗1} ≅ F X`. -/
+/-- The comparison for the first tensor power $`X^{\otimes1} = X \otimes 𝟙_C` is compatible with the
+right unitors $`X^{\otimes1} \cong X` and $`(F X)^{\otimes1} \cong F X`. -/
 theorem mapTensorPowIso_one_trans_rightUnitor (X : C) :
     F.mapTensorPowIso X 1 ≪≫ ρ_ (F.obj X) = F.mapIso (ρ_ X) := by
   ext
   simp [mapTensorPowIso_succ_hom]
 
 /-- The comparison for the tensor powers of the unit is compatible with the trivializations
-`TauCeti.tensorPowUnitIso`, after identifying `F (𝟙_ C)` with `𝟙_ D` by the unit comparison. -/
+{name}`TauCeti.tensorPowUnitIso`, after identifying $`F (𝟙_C)` with $`𝟙_D` by the unit comparison.
+-/
 theorem mapTensorPowIso_unit_trans_tensorPowUnitIso (n : ℕ) :
     F.mapTensorPowIso (𝟙_ C) n ≪≫ TauCeti.tensorPowMapIso (Monoidal.εIso F).symm n ≪≫
         TauCeti.tensorPowUnitIso n =
@@ -180,9 +191,9 @@ theorem mapTensorPowIso_inv_comp_app_tensorPow (X : C) (n : ℕ) :
     simp [Functor.mapTensorPowIso_succ_inv, TauCeti.tensorPowMap_succ, IsMonoidal.tensor,
       ← id_tensorHom, ih]
 
-/-- A monoidal natural transformation `τ : F ⟶ G` commutes with the comparisons
-`F (X^{⊗n}) ≅ (F X)^{⊗n}` and `G (X^{⊗n}) ≅ (G X)^{⊗n}`: on tensor powers it acts as the tensor
-power of its component at `X`. -/
+/-- A monoidal natural transformation $`\tau : F \longrightarrow G` commutes with the comparisons
+$`F (X^{\otimes n}) \cong (F X)^{\otimes n}` and $`G (X^{\otimes n}) \cong (G X)^{\otimes n}`: on
+tensor powers it acts as the tensor power of its component at {lean}`X`. -/
 @[reassoc]
 theorem app_tensorPow_comp_mapTensorPowIso_hom (X : C) (n : ℕ) :
     τ.app (TauCeti.tensorPow X n) ≫ (G.mapTensorPowIso X n).hom =
@@ -201,9 +212,11 @@ theorem NatIso.app_tensorPow_trans_mapTensorPowIso {F G : C ⥤ D} [F.Monoidal] 
       F.mapTensorPowIso X n ≪≫ TauCeti.tensorPowMapIso (τ.app X) n :=
   Iso.ext (by simpa using NatTrans.app_tensorPow_comp_mapTensorPowIso_hom τ.hom X n)
 
-/-- For a monoidal natural isomorphism `τ : F ≅ G` and an isomorphism `φ : X^{⊗n} ≅ Y`, the
-isomorphisms `(F X)^{⊗n} ≅ F (X^{⊗n}) ≅ F Y` and `(G X)^{⊗n} ≅ G (X^{⊗n}) ≅ G Y` induced by `φ`
-correspond to each other under `τ`. -/
+/-- For a monoidal natural isomorphism $`\tau : F \cong G` and an isomorphism
+$`\varphi : X^{\otimes n} \cong Y`, the isomorphisms
+$`(F X)^{\otimes n} \cong F (X^{\otimes n}) \cong F Y` and
+$`(G X)^{\otimes n} \cong G (X^{\otimes n}) \cong G Y` induced by {lean}`φ` correspond to each other
+under {lean}`τ`. -/
 theorem NatIso.tensorPowMapIso_app_trans_mapIso {F G : C ⥤ D} [F.Monoidal] [G.Monoidal]
     (τ : F ≅ G) [τ.hom.IsMonoidal] {X Y : C} {n : ℕ} (φ : TauCeti.tensorPow X n ≅ Y) :
     TauCeti.tensorPowMapIso (τ.app X) n ≪≫ (G.mapTensorPowIso X n).symm ≪≫ G.mapIso φ =

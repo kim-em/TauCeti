@@ -8,40 +8,45 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 public import TauCeti.CategoryTheory.Monoidal.Braided.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mates for braided exact pairings
 
-The braiding turns an exact pairing `(X, X')` into an exact pairing `(X', X)`.
+The braiding turns an exact pairing $`(X, X')` into an exact pairing $`(X', X)`.
 Taking a right mate with respect to the original pairings and then with respect to these
 swapped pairings recovers the original morphism. This makes double duality natural even
-when the chosen dual of `X'` is not `X`.
+when the chosen dual of $`X'` is not $`X`.
 
-The swapped pairing is Mathlib's `CategoryTheory.BraidedCategory.exactPairing_swap`.
-The explicit-pairing statement `rightMate_swap_rightMate` follows the API proposed in
-J. McKoen's Mathlib pull request #42145; its proof uses the evaluation characterization
-of mates and naturality of the braiding.
+The swapped pairing is Mathlib's {name}`CategoryTheory.BraidedCategory.exactPairing_swap`. The
+explicit-pairing statement
+{forward (full := CategoryTheory.ExactPairing.rightMate_swap_rightMate)}`rightMate_swap_rightMate`
+follows the API proposed in J. McKoen's Mathlib pull request #42145; its proof uses the evaluation
+characterization of mates and naturality of the braiding.
 
-Swapping is compatible with tensor products of pairings up to a double braiding. After the
-double braiding `β_{X,Y} ≫ β_{Y,X}` of `X ⊗ Y`, the braided evaluation of the tensor product
-pairing of `(X, X')` and `(Y, Y')` is the evaluation of the tensor product of the swapped
-pairings of `(Y, Y')` and `(X, X')`, in which the braided loop of `Y` is nested inside the
-braided loop of `X`
-(`TauCeti.braiding_comp_braiding_whiskerRight_comp_braiding_comp_tensor_evaluation`).
-Equivalently, the double braiding can be replaced by the inverse double braiding of `Y'` and `X'`
-(`TauCeti.braiding_comp_tensor_evaluation`); the two forms are related by the fact that a
+Swapping is compatible with tensor products of pairings up to a double braiding. After the double
+braiding $`\beta_{X,Y} \gg \beta_{Y,X}` of $`X \otimes Y`, the braided evaluation of the tensor
+product pairing of $`(X, X')` and $`(Y, Y')` is the evaluation of the tensor product of the swapped
+pairings of $`(Y, Y')` and $`(X, X')`, in which the braided loop of $`Y` is nested inside the
+braided loop of $`X`
+({forward}`TauCeti.braiding_comp_braiding_whiskerRight_comp_braiding_comp_tensor_evaluation`).
+Equivalently, the double braiding can be replaced by the inverse double braiding of $`Y'` and $`X'`
+({forward}`TauCeti.braiding_comp_tensor_evaluation`); the two forms are related by the fact that a
 braiding is its own mate with respect to tensor product pairings
-(`TauCeti.whiskerLeft_braiding_comp_tensor_evaluation`). In a symmetric category the double
+({forward}`TauCeti.whiskerLeft_braiding_comp_tensor_evaluation`). In a symmetric category the double
 braidings are identities. This is the identity that computes the Drinfeld isomorphism
-`X ≅ Xᘁᘁ` of a tensor product.
+$`X \cong X^{\vee\vee}` of a tensor product.
 
-Contracting the first factor of `(β_ X X).hom` between the braided coevaluation
-`η_ X X' ≫ (β_ X X').hom` and the evaluation `ε_ X X'` of an exact pairing `(X, X')` yields the
-identity on `𝟙_ C ⊗ X` (`TauCeti.coevaluation_braiding_comp_braiding_comp_evaluation`).
+Contracting the first factor of $`\beta_{X,X}` between the braided coevaluation
+$`\eta_{X,X'} \gg \beta_{X,X'}` and the evaluation $`\varepsilon_X X'` of an exact pairing
+$`(X, X')` yields the identity on $`𝟙_C \otimes X`
+({forward}`TauCeti.coevaluation_braiding_comp_braiding_comp_evaluation`).
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.9
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.9
 -/
 
 public section
@@ -68,9 +73,9 @@ theorem exactPairing_swap_coevaluation (X Y : C) [ExactPairing X Y] :
       η_ X Y ≫ (β_ Y X).inv :=
   (rfl)
 
-/-- Contracting the first factor of `(β_ X X).hom` between the braided coevaluation
-`η_ X X' ≫ (β_ X X').hom` and the evaluation `ε_ X X'` of an exact pairing `(X, X')` yields the
-identity on `𝟙_ C ⊗ X`. -/
+/-- Contracting the first factor of {lean}`(β_ X X).hom` between the braided coevaluation
+{lean}`η_ X X' ≫ (β_ X X').hom` and the evaluation {lean}`ε_ X X'` of an exact pairing $`(X, X')`
+yields the identity on $`𝟙_C \otimes X`. -/
 @[reassoc]
 theorem coevaluation_braiding_comp_braiding_comp_evaluation (X X' : C) [ExactPairing X X'] :
     (η_ X X' ≫ (β_ X X').hom) ▷ X ≫ (α_ X' X X).hom ≫
@@ -103,9 +108,10 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- A braiding is its own mate with respect to tensor product pairings: precomposing the
-evaluation of the tensor product pairing `(X ⊗ Y, Y' ⊗ X')` with the braiding of `Y` past `X`
-is precomposing the evaluation of `(Y ⊗ X, X' ⊗ Y')` with the braiding of `Y'` past `X'`. -/
+/-- A braiding is its own mate with respect to tensor product pairings: precomposing the evaluation
+of the tensor product pairing $`(X \otimes Y, Y' \otimes X')` with the braiding of {lean}`Y` past
+{lean}`X` is precomposing the evaluation of $`(Y \otimes X, X' \otimes Y')` with the braiding of
+{lean}`Y'` past {lean}`X'`. -/
 theorem whiskerLeft_braiding_comp_tensor_evaluation (X X' Y Y' : C) [ExactPairing X X']
     [ExactPairing Y Y'] :
     (Y' ⊗ X') ◁ (β_ Y X).hom ≫ ε_ (X ⊗ Y) (Y' ⊗ X') =
@@ -125,9 +131,10 @@ theorem whiskerLeft_braiding_comp_tensor_evaluation (X X' Y Y' : C) [ExactPairin
       rw [braiding_whiskerRight_comp_whiskerLeft, braiding_tensorUnit_left]; monoidal
     _ = _ := by monoidal
 
-/-- The double braiding is its own mate with respect to tensor product pairings: precomposing
-the evaluation of `(A ⊗ B, B' ⊗ A')` with the double braiding `β_{A,B} ≫ β_{B,A}` of `A ⊗ B` is
-precomposing it with the double braiding `β_{B',A'} ≫ β_{A',B'}` of `B' ⊗ A'`. -/
+/-- The double braiding is its own mate with respect to tensor product pairings: precomposing the
+evaluation of $`(A \otimes B, B' \otimes A')` with the double braiding
+$`\beta_{A,B} \gg \beta_{B,A}` of $`A \otimes B` is precomposing it with the double braiding
+$`\beta_{B',A'} \gg \beta_{A',B'}` of $`B' \otimes A'`. -/
 theorem whiskerLeft_braiding_comp_braiding_comp_tensor_evaluation (A A' B B' : C)
     [ExactPairing A A'] [ExactPairing B B'] :
     (B' ⊗ A') ◁ ((β_ A B).hom ≫ (β_ B A).hom) ≫ ε_ (A ⊗ B) (B' ⊗ A') =
@@ -136,11 +143,11 @@ theorem whiskerLeft_braiding_comp_braiding_comp_tensor_evaluation (A A' B B' : C
     whisker_exchange_assoc, whiskerLeft_braiding_comp_tensor_evaluation, comp_whiskerRight,
     Category.assoc]
 
-/-- The braided evaluation of the tensor product pairing `(X ⊗ Y, Y' ⊗ X')` is the inverse of the
-double braiding `β_{Y',X'} ≫ β_{X',Y'}` of `Y' ⊗ X'`, followed by the braided evaluation of
-`(Y, Y')` nested inside the braided evaluation of `(X, X')`. In a symmetric category the double
-braiding is the identity, so the swapped pairing of a tensor product is the tensor product of
-the swapped pairings. -/
+/-- The braided evaluation of the tensor product pairing $`(X \otimes Y, Y' \otimes X')` is the
+inverse of the double braiding $`\beta_{Y',X'} \gg \beta_{X',Y'}` of $`Y' \otimes X'`, followed by
+the braided evaluation of $`(Y, Y')` nested inside the braided evaluation of $`(X, X')`. In a
+symmetric category the double braiding is the identity, so the swapped pairing of a tensor product
+is the tensor product of the swapped pairings. -/
 theorem braiding_comp_tensor_evaluation (X X' Y Y' : C) [ExactPairing X X']
     [ExactPairing Y Y'] :
     (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫ ε_ (X ⊗ Y) (Y' ⊗ X') =
@@ -149,10 +156,10 @@ theorem braiding_comp_tensor_evaluation (X X' Y Y' : C) [ExactPairing X X']
   rw [ExactPairing.tensor_evaluation]
   exact braiding_comp_whiskerLeft_whiskerRight_comp (ε_ X X') (ε_ Y Y')
 
-/-- After the double braiding `β_{X,Y} ≫ β_{Y,X}` of `X ⊗ Y`, the braided evaluation of the tensor
-product pairing `(X ⊗ Y, Y' ⊗ X')` nests the braided evaluation of `(Y, Y')` inside that of
-`(X, X')`. The right side is the evaluation of the tensor product of the swapped pairings of
-`(Y, Y')` and `(X, X')`. -/
+/-- After the double braiding $`\beta_{X,Y} \gg \beta_{Y,X}` of $`X \otimes Y`, the braided
+evaluation of the tensor product pairing $`(X \otimes Y, Y' \otimes X')` nests the braided
+evaluation of $`(Y, Y')` inside that of $`(X, X')`. The right side is the evaluation of the tensor
+product of the swapped pairings of $`(Y, Y')` and $`(X, X')`. -/
 theorem braiding_comp_braiding_whiskerRight_comp_braiding_comp_tensor_evaluation (X X' Y Y' : C)
     [ExactPairing X X'] [ExactPairing Y Y'] :
     ((β_ X Y).hom ≫ (β_ Y X).hom) ▷ (Y' ⊗ X') ≫ (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫

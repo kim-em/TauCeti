@@ -8,55 +8,61 @@ module
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import TauCeti.CategoryTheory.Linear.SplitSimpleFamily
 public import TauCeti.CategoryTheory.Pi.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural transformations between multilinear functors on split semisimple categories
 
-Let `C : J → Type*` be a finite family of `R`-linear categories over a commutative semiring `R`,
-and suppose that each `C j` has a split simple family `S j : ι j → C j`
-(`TauCeti.IsSplitSimpleFamily`): the members have endomorphisms the scalars `R`, there are no
-nonzero morphisms between distinct members, and every object is a finite biproduct of members.
-Over an algebraically closed field, the representatives of the simple classes of a finite
-semisimple category with finite-dimensional endomorphism spaces form such a family
-(`TauCeti.isSplitSimpleFamily_simpleClasses`).
+Let $`C : J \to \operatorname{Type}^*` be a finite family of $`R`-linear categories over a
+commutative semiring $`R`, and suppose that each $`C(j)` has a split simple family
+$`S j : \iota j \to C j` ({name}`TauCeti.IsSplitSimpleFamily`): the members have endomorphisms the
+scalars $`R`, there are no nonzero morphisms between distinct members, and every object is a finite
+biproduct of members. Over an algebraically closed field, the representatives of the simple classes
+of a finite semisimple category with finite-dimensional endomorphism spaces form such a family
+({name (scope := "TauCeti.CategoryTheory.Semisimple.DualBasis")}`TauCeti.isSplitSimpleFamily_simpleClasses`).
 
-For `R`-multilinear functors `Φ Ψ : (∀ j, C j) ⥤ D` (`CategoryTheory.Functor.Multilinear`),
-restricting a natural transformation `Φ ⟶ Ψ` to the tuples `(S j (s j))ⱼ` of members is an
-`R`-linear equivalence
+For $`R`-multilinear functors $`\Phi, \Psi : (\forall j, C(j)) \to D`
+({name}`CategoryTheory.Functor.Multilinear`), restricting a natural transformation
+$`\Phi \longrightarrow \Psi` to the tuples $`(S j (s j))_j` of members is an $`R`-linear equivalence
 
-`(Φ ⟶ Ψ) ≃ₗ[R] ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j))`
+$`(\Phi \longrightarrow \Psi) \simeq_{R} \prod_{s \in \prod_j \iota(j)} \bigl(\Phi((S(j, s_j))_j) \longrightarrow \Psi((S(j, s_j))_j)\bigr)`
 
-(`TauCeti.IsSplitSimpleFamily.natTransEquiv`). No compatibility between the components is
+({forward}`TauCeti.IsSplitSimpleFamily.natTransEquiv`). No compatibility between the components is
 required: a family of morphisms at the tuples of members is automatically natural with respect to
-all morphisms between such tuples (`TauCeti.IsSplitSimpleFamily.map_comp_eq_comp_map`), because
-such a morphism has a zero entry unless the two tuples agree, in which case each entry is a scalar
-and multilinearity turns it into the product of the scalars. The inverse extends a family `η` to
-an object `X` through any decompositions `∑ₖ pⱼₖ ≫ qⱼₖ = 𝟙 (X j)` with `pⱼₖ : X j ⟶ S j (fⱼ k)`:
-its component at `X` is
+all morphisms between such tuples ({forward}`TauCeti.IsSplitSimpleFamily.map_comp_eq_comp_map`),
+because such a morphism has a zero entry unless the two tuples agree, in which case each entry is a
+scalar and multilinearity turns it into the product of the scalars. The inverse extends a family
+$`\eta` to an object $`X` through any decompositions $`\sum_k p_{jk} \gg q_{jk} = \mathbb{1}(X(j))`
+with $`p_{jk} : X(j) \longrightarrow S(j, f_j(k))`: its component at $`X` is
 
-`∑ₘ Φ.map (pⱼ (mⱼ))ⱼ ≫ η (fⱼ (mⱼ))ⱼ ≫ Ψ.map (qⱼ (mⱼ))ⱼ`,
+$`\sum_m \Phi(p_j(m_j))_j \gg \eta(f_j(m_j))_j \gg \Psi(q_j(m_j))_j`,
 
-summed over all choices `m` of one index in each entry, whatever the decompositions
-(`TauCeti.IsSplitSimpleFamily.natTransEquiv_symm_apply_app`).
+summed over all choices $`m` of one index in each entry, whatever the decompositions
+({forward}`TauCeti.IsSplitSimpleFamily.natTransEquiv_symm_apply_app`).
 
 Linearity in each variable, rather than additivity alone, is needed. Over an algebraic closure of
-`𝔽₂`, the Frobenius twist of vector spaces, which squares the entries of matrices, is additive but
-not linear. Naturality with respect to multiplication by `a` with `a² ≠ a` forces every natural
-transformation from the identity functor to it to vanish, although the morphisms from the simple
-object to its image form a one-dimensional space.
+$`\mathbb{F}_2`, the Frobenius twist of vector spaces, which squares the entries of matrices, is
+additive but not linear. Naturality with respect to multiplication by $`a` with $`a^2 \ne a` forces
+every natural transformation from the identity functor to it to vanish, although the morphisms from
+the simple object to its image form a one-dimensional space.
 
-Consequently, when there are finitely many members and the morphism spaces of `D` are finite
+Consequently, when there are finitely many members and the morphism spaces of $`D` are finite
 modules, so is every module of natural transformations between multilinear functors
-(`TauCeti.IsSplitSimpleFamily.finite_natTrans`).
+({forward}`TauCeti.IsSplitSimpleFamily.finite_natTrans`).
 
 ## Main declarations
 
-* `TauCeti.IsSplitSimpleFamily.map_comp_eq_comp_map`: every family of morphisms at the tuples of
-  members is natural with respect to the morphisms between them;
-* `TauCeti.IsSplitSimpleFamily.natTransEquiv`: restriction of natural transformations to the
-  tuples of members, as an `R`-linear equivalence, with `natTransEquiv_apply`,
-  `natTransEquiv_symm_apply_app_self` and `natTransEquiv_symm_apply_app`;
-* `TauCeti.IsSplitSimpleFamily.finite_natTrans`: finiteness of the module of natural
+* {forward}`TauCeti.IsSplitSimpleFamily.map_comp_eq_comp_map`: every family of morphisms at the
+  tuples of members is natural with respect to the morphisms between them;
+* {forward}`TauCeti.IsSplitSimpleFamily.natTransEquiv`: restriction of natural transformations to
+  the tuples of members, as an $`R`-linear equivalence, with
+  {forward (full := TauCeti.IsSplitSimpleFamily.natTransEquiv_apply)}`natTransEquiv_apply`,
+  {forward (full := TauCeti.IsSplitSimpleFamily.natTransEquiv_symm_apply_app_self)}`natTransEquiv_symm_apply_app_self`
+  and
+  {forward (full := TauCeti.IsSplitSimpleFamily.natTransEquiv_symm_apply_app)}`natTransEquiv_symm_apply_app`;
+* {forward}`TauCeti.IsSplitSimpleFamily.finite_natTrans`: finiteness of the module of natural
   transformations.
 
 ## References
@@ -82,9 +88,9 @@ variable {R : Type*} [CommSemiring R] {J : Type w} {C : J → Type u₁} [∀ j,
   {D : Type u₂} [Category.{v₂} D] [Preadditive D] [Linear R D]
   {Φ Ψ : (∀ j, C j) ⥤ D} [Φ.Multilinear R] [Ψ.Multilinear R]
 
-/-- **Automatic naturality.** A family of morphisms `η s : Φ (S s) ⟶ Ψ (S s)` at the tuples of
-members of split simple families is natural with respect to every morphism between such tuples,
-for `R`-multilinear functors `Φ` and `Ψ`. -/
+/-- *Automatic naturality.* A family of morphisms $`\eta(s) : \Phi(S(s)) \longrightarrow \Psi(S(s))`
+at the tuples of members of split simple families is natural with respect to every morphism between
+such tuples, for {lean}`R`-multilinear functors {lean}`Φ` and {lean}`Ψ`. -/
 theorem map_comp_eq_comp_map [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)))
     {s t : ∀ j, ι j} (g : ∀ j, S j (s j) ⟶ S j (t j)) :
@@ -110,8 +116,8 @@ theorem map_comp_eq_comp_map [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j)
 
 /-! ### Decompositions of the identity through members -/
 
-/-- A decomposition `∑ₖ p k ≫ q k = 𝟙 X` of the identity of `X` through members of the family
-`S`, indexed by a finite type. -/
+/-- A decomposition $`\sum_k p(k) \gg q(k) = \mathbb{1}(X)` of the identity of {lean}`X` through
+members of the family {lean}`S`, indexed by a finite type. -/
 private structure Decomp {C : Type u₁} [Category.{v₁} C] [Preadditive C] {ι : Type*}
     (S : ι → C) (X : C) where
   /-- The index type of the summands. -/
@@ -150,8 +156,8 @@ variable (R)
 include R
 
 omit [∀ j, HasFiniteBiproducts (C j)] in
-/-- Through decompositions `d` of the entries of `X`, `Φ.map h` for `h : X ⟶ Z` is the sum over
-choices `m` of `Φ.map (p m) ≫ Φ.map (q m ≫ h)`. -/
+/-- Through decompositions {lean}`d` of the entries of {lean}`X`, {lean}`Φ.map h` for
+$`h : X \longrightarrow Z` is the sum over choices $`m` of $`\Phi(p(m)) \gg \Phi(q(m) \gg h)`. -/
 private theorem map_eq_sum_left {X Z : ∀ j, C j} (d : ∀ j, Decomp.{w'} (S j) (X j))
     (h : ∀ j, X j ⟶ Z j) :
     Φ.map h = ∑ m : ∀ j, (d j).K,
@@ -163,8 +169,8 @@ private theorem map_eq_sum_left {X Z : ∀ j, C j} (d : ∀ j, Decomp.{w'} (S j)
     (Φ.mapMultilinearMap_apply R _ _ _).trans (Φ.map_pi_comp _ _)
 
 omit [∀ j, HasFiniteBiproducts (C j)] in
-/-- Through decompositions `d` of the entries of `Y`, `Ψ.map h` for `h : Z ⟶ Y` is the sum over
-choices `m` of `Ψ.map (h ≫ p m) ≫ Ψ.map (q m)`. -/
+/-- Through decompositions {lean}`d` of the entries of {lean}`Y`, {lean}`Ψ.map h` for
+$`h : Z \longrightarrow Y` is the sum over choices $`m` of $`\Psi(h \gg p(m)) \gg \Psi(q(m))`. -/
 private theorem map_eq_sum_right {Y Z : ∀ j, C j} (d : ∀ j, Decomp.{w'} (S j) (Y j))
     (h : ∀ j, Z j ⟶ Y j) :
     Ψ.map h = ∑ m : ∀ j, (d j).K,
@@ -178,8 +184,8 @@ private theorem map_eq_sum_right {Y Z : ∀ j, C j} (d : ∀ j, Decomp.{w'} (S j
 end Expansion
 
 variable (Φ Ψ) in
-/-- The extension of a family `η` at the tuples of members to an object `X`, through
-decompositions `d` of the entries of `X`. -/
+/-- The extension of a family {lean}`η` at the tuples of members to an object {lean}`X`, through
+decompositions {lean}`d` of the entries of {lean}`X`. -/
 private def extendApp (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)))
     {X : ∀ j, C j} (d : ∀ j, Decomp.{w'} (S j) (X j)) : Φ.obj X ⟶ Ψ.obj X :=
   ∑ m : ∀ j, (d j).K, Φ.map (fun j ↦ (d j).p (m j)) ≫ η (fun j ↦ (d j).index (m j)) ≫
@@ -218,7 +224,8 @@ private theorem map_comp_extendApp (hS : ∀ j, IsSplitSimpleFamily R (S j))
         simp only [Pi.comp_apply, Category.assoc]
 
 omit [∀ j, HasFiniteBiproducts (C j)] in
-/-- The extension at a tuple of members, through their trivial decompositions, is `η` itself. -/
+/-- The extension at a tuple of members, through their trivial decompositions, is {lean}`η` itself.
+-/
 private theorem extendApp_self
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j))) (s : ∀ j, ι j) :
     extendApp Φ Ψ η (fun j ↦ Decomp.self (S j) (s j)) = η s := by
@@ -261,8 +268,8 @@ private def chosenDecomp (hS : ∀ j, IsSplitSimpleFamily R (S j)) (X : ∀ j, C
 
 end Extension
 
-/-- The natural transformation extending a family `η` at the tuples of members, through chosen
-decompositions and with a chosen `Fintype` structure on the finite index type `J`. -/
+/-- The natural transformation extending a family {lean}`η` at the tuples of members, through chosen
+decompositions and with a chosen {name}`Fintype` structure on the finite index type {lean}`J`. -/
 private def extend [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j))) : Φ ⟶ Ψ :=
   letI := Fintype.ofFinite J
@@ -270,8 +277,8 @@ private def extend [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
   { app X := extendApp Φ Ψ η (chosenDecomp hS X)
     naturality _ _ f := map_comp_extendApp hS η _ _ f }
 
-/-- The component of the extension at `X` may be computed through any decompositions of the
-entries of `X` and any `Fintype` structure on `J`. -/
+/-- The component of the extension at {lean}`X` may be computed through any decompositions of the
+entries of {lean}`X` and any {name}`Fintype` structure on {lean}`J`. -/
 private theorem extend_app [Finite J] [Fintype J] [DecidableEq J]
     (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)))
@@ -284,10 +291,11 @@ private theorem extend_app [Finite J] [Fintype J] [DecidableEq J]
     extendApp_eq hS η _ d
 
 variable (Φ Ψ) in
-/-- **Natural transformations on split semisimple products.** For `R`-multilinear functors
-`Φ Ψ : (∀ j, C j) ⥤ D` and split simple families `S j` of the categories `C j`, restricting a
-natural transformation to the tuples of members is an `R`-linear equivalence onto the product,
-over all tuples `s` of indices, of the morphism modules `Φ (S s) ⟶ Ψ (S s)`. -/
+/-- *Natural transformations on split semisimple products.* For {lean}`R`-multilinear functors
+$`\Phi, \Psi : (\forall j, C(j)) \to D` and split simple families $`S(j)` of the categories $`C(j)`,
+restricting a natural transformation to the tuples of members is an {lean}`R`-linear equivalence
+onto the product, over all tuples $`s` of indices, of the morphism modules
+$`\Phi(S(s)) \longrightarrow \Psi(S(s))`. -/
 def natTransEquiv [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j)) :
     (Φ ⟶ Ψ) ≃ₗ[R] ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)) where
   toFun α s := α.app (fun j ↦ S j (s j))
@@ -310,17 +318,18 @@ theorem natTransEquiv_apply [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (s : ∀ j, ι j) : natTransEquiv Φ Ψ hS α s = α.app (fun j ↦ S j (s j)) :=
   (rfl)
 
-/-- The natural transformation with prescribed components `η` at the tuples of members has
-component `η s` at the tuple of members indexed by `s`. -/
+/-- The natural transformation with prescribed components {lean}`η` at the tuples of members has
+component {lean}`η s` at the tuple of members indexed by {lean}`s`. -/
 @[simp]
 theorem natTransEquiv_symm_apply_app_self [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)))
     (s : ∀ j, ι j) : ((natTransEquiv Φ Ψ hS).symm η).app (fun j ↦ S j (s j)) = η s :=
   congrFun ((natTransEquiv Φ Ψ hS).apply_symm_apply η) s
 
-/-- The natural transformation with prescribed components `η` at the tuples of members has
-component `∑ₘ Φ.map (pⱼ (mⱼ))ⱼ ≫ η (fⱼ (mⱼ))ⱼ ≫ Ψ.map (qⱼ (mⱼ))ⱼ` at `X`, for any decompositions
-`∑ₖ pⱼ k ≫ qⱼ k = 𝟙 (X j)` of the identities of the entries through members. -/
+/-- The natural transformation with prescribed components {lean}`η` at the tuples of members has
+component $`\sum_m \Phi(p_j(m_j))_j \gg \eta(f_j(m_j))_j \gg \Psi(q_j(m_j))_j` at {lean}`X`, for any
+decompositions $`\sum_k p_j(k) \gg q_j(k) = \mathbb{1}(X(j))` of the identities of the entries
+through members. -/
 theorem natTransEquiv_symm_apply_app [Fintype J] [DecidableEq J]
     (hS : ∀ j, IsSplitSimpleFamily R (S j))
     (η : ∀ s : ∀ j, ι j, Φ.obj (fun j ↦ S j (s j)) ⟶ Ψ.obj (fun j ↦ S j (s j)))
@@ -332,8 +341,8 @@ theorem natTransEquiv_symm_apply_app [Fintype J] [DecidableEq J]
   extend_app hS η fun j ↦ ⟨K j, f j, p j, q j, hpq j⟩
 
 variable (Φ Ψ) in
-/-- When the split simple families are finite and the morphism modules of `D` are finite, the
-module of natural transformations between `R`-multilinear functors is finite. -/
+/-- When the split simple families are finite and the morphism modules of {lean}`D` are finite, the
+module of natural transformations between {lean}`R`-multilinear functors is finite. -/
 theorem finite_natTrans [Finite J] (hS : ∀ j, IsSplitSimpleFamily R (S j))
     [∀ j, Finite (ι j)] [∀ X Y : D, Module.Finite R (X ⟶ Y)] : Module.Finite R (Φ ⟶ Ψ) :=
   Module.Finite.equiv (natTransEquiv Φ Ψ hS).symm

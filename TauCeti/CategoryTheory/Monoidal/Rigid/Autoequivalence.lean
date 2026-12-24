@@ -8,51 +8,59 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Functor
 public import TauCeti.CategoryTheory.Monoidal.Rigid.MixedDualFunctor
 import TauCeti.CategoryTheory.Equivalence.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double duals are inverse monoidal autoequivalences
 
-In a rigid monoidal category `C`, the right dual functor `C ⥤ (Cᵒᵖ)ᴹᵒᵖ`, `X ↦ Xᘁ`, and the left
-dual functor, `X ↦ ᘁX`, are both monoidal equivalences. A quasi-inverse of the right dual functor
-takes left duals, and one of the left dual functor takes right duals: the units are the monoidal
-trivializations `X ≅ ᘁ(Xᘁ)` and `X ≅ (ᘁX)ᘁ` of the mixed double duals, and the counits are
-the trivializations exchanged and read in `(Cᵒᵖ)ᴹᵒᵖ`: the counit of each equivalence is the
-unit of the other.
+In a rigid monoidal category $`C`, the right dual functor $`C \to (C^{\mathrm{op}})^{\mathrm{mop}}`,
+$`X \mapsto X^{\vee}`, and the left dual functor, $`X \mapsto {}^{\vee}X`, are both monoidal
+equivalences. A quasi-inverse of the right dual functor takes left duals, and one of the left dual
+functor takes right duals: the units are the monoidal trivializations $`X \cong {}^{\vee}(X^{\vee})`
+and $`X \cong ({}^{\vee}X)^{\vee}` of the mixed double duals, and the counits are the
+trivializations exchanged and read in $`(C^{\mathrm{op}})^{\mathrm{mop}}`: the counit of each
+equivalence is the unit of the other.
 
-Composing the first equivalence with the inverse of the second gives a monoidal autoequivalence
-of `C` whose functor is the double right dual functor `X ↦ Xᘁᘁ` and whose inverse is the double
-left dual functor `X ↦ ᘁ(ᘁX)`. So the two double duals are mutually inverse monoidal
-autoequivalences, and their composites in either order are trivialized by monoidal natural
-isomorphisms
+Composing the first equivalence with the inverse of the second gives a monoidal autoequivalence of
+$`C` whose functor is the double right dual functor $`X \mapsto X^{\vee\vee}` and whose inverse is
+the double left dual functor $`X \mapsto {}^{\vee}({}^{\vee}X)`. So the two double duals are
+mutually inverse monoidal autoequivalences, and their composites in either order are trivialized by
+monoidal natural isomorphisms
 
-```text
+```
 doubleRightDualFunctor C ⋙ doubleLeftDualFunctor C ≅ 𝟭 C,
 doubleLeftDualFunctor C ⋙ doubleRightDualFunctor C ≅ 𝟭 C.
 ```
 
-There is no natural isomorphism between the double right dual and the double left dual functors
-in general: it would make the fourfold dual isomorphic to the identity. The monoidality of the
-units comes from `TauCeti.leftDualRightDualIso_isMonoidal` and
-`TauCeti.rightDualLeftDualIso_isMonoidal`; that of the composite isomorphisms is then a general
-property of monoidal equivalences (`CategoryTheory.Equivalence.isMonoidal_of_isMonoidal_unit`).
+There is no natural isomorphism between the double right dual and the double left dual functors in
+general: it would make the fourfold dual isomorphic to the identity. The monoidality of the units
+comes from {name}`TauCeti.leftDualRightDualIso_isMonoidal` and
+{name}`TauCeti.rightDualLeftDualIso_isMonoidal`; that of the composite isomorphisms is then a
+general property of monoidal equivalences
+({name}`CategoryTheory.Equivalence.isMonoidal_of_isMonoidal_unit`).
 
 ## Main declarations
 
-* `TauCeti.rightDualEquivalence` and `TauCeti.leftDualEquivalence`: the right and left dual
-  functors as monoidal equivalences `C ≌ (Cᵒᵖ)ᴹᵒᵖ`, whose inverses take left and right duals
-  (`TauCeti.rightDualEquivalence_inverse_map`, `TauCeti.leftDualEquivalence_inverse_map`);
-* `TauCeti.doubleRightDualEquivalence`: the monoidal autoequivalence of `C` with functor
-  `doubleRightDualFunctor C` and inverse `doubleLeftDualFunctor C`;
-* `TauCeti.doubleRightDualCompDoubleLeftDual` and `TauCeti.doubleLeftDualCompDoubleRightDual`: the
-  monoidal natural isomorphisms trivializing the two composites, with components and inverse
-  components computed by `TauCeti.doubleRightDualCompDoubleLeftDual_hom_app`,
-  `TauCeti.doubleRightDualCompDoubleLeftDual_inv_app`,
-  `TauCeti.doubleLeftDualCompDoubleRightDual_hom_app` and
-  `TauCeti.doubleLeftDualCompDoubleRightDual_inv_app`.
+* {forward}`TauCeti.rightDualEquivalence` and {forward}`TauCeti.leftDualEquivalence`: the right and
+  left dual functors as monoidal equivalences $`C \simeq (C^{\mathrm{op}})^{\mathrm{mop}}`, whose
+  inverses take left and right duals ({forward}`TauCeti.rightDualEquivalence_inverse_map`,
+  {forward}`TauCeti.leftDualEquivalence_inverse_map`);
+* {forward}`TauCeti.doubleRightDualEquivalence`: the monoidal autoequivalence of $`C` with functor
+  $`\operatorname{doubleRightDualFunctor}(C)` and inverse
+  $`\operatorname{doubleLeftDualFunctor}(C)`;
+* {forward}`TauCeti.doubleRightDualCompDoubleLeftDual` and
+  {forward}`TauCeti.doubleLeftDualCompDoubleRightDual`: the monoidal natural isomorphisms
+  trivializing the two composites, with components and inverse components computed by
+  {forward}`TauCeti.doubleRightDualCompDoubleLeftDual_hom_app`,
+  {forward}`TauCeti.doubleRightDualCompDoubleLeftDual_inv_app`,
+  {forward}`TauCeti.doubleLeftDualCompDoubleRightDual_hom_app` and
+  {forward}`TauCeti.doubleLeftDualCompDoubleRightDual_inv_app`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.10
 -/
 
 public section
@@ -65,9 +73,9 @@ namespace TauCeti
 
 variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 
-/-- The right dual functor of a rigid monoidal category, as an equivalence `C ≌ (Cᵒᵖ)ᴹᵒᵖ`. Its
-inverse takes left duals; its unit is the trivialization `X ≅ ᘁ(Xᘁ)` and its counit is the
-trivialization `(ᘁX)ᘁ ≅ X` read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The right dual functor of a rigid monoidal category, as an equivalence {lean}`C ≌ (Cᵒᵖ)ᴹᵒᵖ`. Its
+inverse takes left duals; its unit is the trivialization $`X \cong {}^{\vee}(X^{\vee})` and its
+counit is the trivialization $`({}^{\vee}X)^{\vee} \cong X` read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 -- Exposed: the statements of the unit and counit lemmas below only typecheck once the functor
 -- and inverse unfold.
 @[expose]
@@ -105,9 +113,9 @@ noncomputable def rightDualEquivalence : C ≌ Cᵒᵖᴹᵒᵖ where
     -- morphism to its right adjoint mate, by definition.
     exact (whisker_eq _ h).trans (Iso.inv_hom_id _)
 
-/-- The left dual functor of a rigid monoidal category, as an equivalence `C ≌ (Cᵒᵖ)ᴹᵒᵖ`. Its
-inverse takes right duals; its unit is the trivialization `X ≅ (ᘁX)ᘁ` and its counit is the
-trivialization `ᘁ(Xᘁ) ≅ X` read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The left dual functor of a rigid monoidal category, as an equivalence {lean}`C ≌ (Cᵒᵖ)ᴹᵒᵖ`. Its
+inverse takes right duals; its unit is the trivialization $`X \cong ({}^{\vee}X)^{\vee}` and its
+counit is the trivialization $`{}^{\vee}(X^{\vee}) \cong X` read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 -- Exposed: the statements of the unit and counit lemmas below only typecheck once the functor
 -- and inverse unfold.
 @[expose]
@@ -146,8 +154,8 @@ noncomputable def leftDualEquivalence : C ≌ Cᵒᵖᴹᵒᵖ where
     exact (whisker_eq _ h).trans (Iso.inv_hom_id _)
 
 variable {C} in
-/-- The counit of `rightDualEquivalence C` at `X` is the inverse of the trivialization
-`(ᘁX)ᘁ ≅ X`, read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The counit of {lean}`rightDualEquivalence C` at {lean}`X` is the inverse of the trivialization
+$`({}^{\vee}X)^{\vee} \cong X`, read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 @[simp]
 theorem rightDualEquivalence_counitIso_hom_app (X : Cᵒᵖᴹᵒᵖ) :
     (rightDualEquivalence C).counitIso.hom.app X =
@@ -157,8 +165,8 @@ theorem rightDualEquivalence_counitIso_hom_app (X : Cᵒᵖᴹᵒᵖ) :
   rfl
 
 variable {C} in
-/-- The inverse of the counit of `rightDualEquivalence C` at `X` is the trivialization
-`(ᘁX)ᘁ ≅ X`, read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The inverse of the counit of {lean}`rightDualEquivalence C` at {lean}`X` is the trivialization
+$`({}^{\vee}X)^{\vee} \cong X`, read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 @[simp]
 theorem rightDualEquivalence_counitIso_inv_app (X : Cᵒᵖᴹᵒᵖ) :
     (rightDualEquivalence C).counitIso.inv.app X =
@@ -168,8 +176,8 @@ theorem rightDualEquivalence_counitIso_inv_app (X : Cᵒᵖᴹᵒᵖ) :
   rfl
 
 variable {C} in
-/-- The counit of `leftDualEquivalence C` at `X` is the inverse of the trivialization
-`ᘁ(Xᘁ) ≅ X`, read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The counit of {lean}`leftDualEquivalence C` at {lean}`X` is the inverse of the trivialization
+$`{}^{\vee}(X^{\vee}) \cong X`, read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 @[simp]
 theorem leftDualEquivalence_counitIso_hom_app (X : Cᵒᵖᴹᵒᵖ) :
     (leftDualEquivalence C).counitIso.hom.app X =
@@ -179,8 +187,8 @@ theorem leftDualEquivalence_counitIso_hom_app (X : Cᵒᵖᴹᵒᵖ) :
   rfl
 
 variable {C} in
-/-- The inverse of the counit of `leftDualEquivalence C` at `X` is the trivialization
-`ᘁ(Xᘁ) ≅ X`, read in `(Cᵒᵖ)ᴹᵒᵖ`. -/
+/-- The inverse of the counit of {lean}`leftDualEquivalence C` at {lean}`X` is the trivialization
+$`{}^{\vee}(X^{\vee}) \cong X`, read in {lean}`(Cᵒᵖ)ᴹᵒᵖ`. -/
 @[simp]
 theorem leftDualEquivalence_counitIso_inv_app (X : Cᵒᵖᴹᵒᵖ) :
     (leftDualEquivalence C).counitIso.inv.app X =
@@ -189,108 +197,111 @@ theorem leftDualEquivalence_counitIso_inv_app (X : Cᵒᵖᴹᵒᵖ) :
   -- The counit is defined by these components, through `mopFunctor`.
   rfl
 
-/-- The functor of `rightDualEquivalence C` is the right dual functor. -/
+/-- The functor of {lean}`rightDualEquivalence C` is the right dual functor. -/
 @[simp]
 theorem rightDualEquivalence_functor : (rightDualEquivalence C).functor = rightDualFunctor C :=
   (rfl)
 
-/-- The inverse of `rightDualEquivalence C` takes left duals. -/
+/-- The inverse of {lean}`rightDualEquivalence C` takes left duals. -/
 theorem rightDualEquivalence_inverse : (rightDualEquivalence C).inverse =
     (leftDualFunctor C).op.opMop ⋙ (opMopOpMopEquivalence C).functor :=
   rfl
 
 variable {C} in
-/-- The inverse of `rightDualEquivalence C` sends `X` to the left dual of the underlying object
-of `C`. -/
+/-- The inverse of {lean}`rightDualEquivalence C` sends {lean}`X` to the left dual of the underlying
+object of {lean}`C`. -/
 @[simp]
 theorem rightDualEquivalence_inverse_obj (X : Cᵒᵖᴹᵒᵖ) :
     (rightDualEquivalence C).inverse.obj X = ᘁX.unmop.unop :=
   rfl
 
 variable {C} in
-/-- The inverse of `rightDualEquivalence C` sends `f` to the left adjoint mate of the underlying
-morphism of `C`. -/
+/-- The inverse of {lean}`rightDualEquivalence C` sends {lean}`f` to the left adjoint mate of the
+underlying morphism of {lean}`C`. -/
 @[simp]
 theorem rightDualEquivalence_inverse_map {X Y : Cᵒᵖᴹᵒᵖ} (f : X ⟶ Y) :
     (rightDualEquivalence C).inverse.map f = ᘁf.unmop.unop :=
   rfl
 
-/-- The unit of `rightDualEquivalence C` is the inverse of the trivialization `ᘁ(Xᘁ) ≅ X`. -/
+/-- The unit of {lean}`rightDualEquivalence C` is the inverse of the trivialization
+$`{}^{\vee}(X^{\vee}) \cong X`. -/
 @[simp]
 theorem rightDualEquivalence_unitIso :
     (rightDualEquivalence C).unitIso = (leftDualRightDualIso C).symm :=
   (rfl)
 
-/-- The functor of `leftDualEquivalence C` is the left dual functor. -/
+/-- The functor of {lean}`leftDualEquivalence C` is the left dual functor. -/
 @[simp]
 theorem leftDualEquivalence_functor : (leftDualEquivalence C).functor = leftDualFunctor C :=
   (rfl)
 
-/-- The inverse of `leftDualEquivalence C` takes right duals. -/
+/-- The inverse of {lean}`leftDualEquivalence C` takes right duals. -/
 theorem leftDualEquivalence_inverse : (leftDualEquivalence C).inverse =
     (rightDualFunctor C).op.opMop ⋙ (opMopOpMopEquivalence C).functor :=
   rfl
 
 variable {C} in
-/-- The inverse of `leftDualEquivalence C` sends `X` to the right dual of the underlying object
-of `C`. -/
+/-- The inverse of {lean}`leftDualEquivalence C` sends {lean}`X` to the right dual of the underlying
+object of {lean}`C`. -/
 @[simp]
 theorem leftDualEquivalence_inverse_obj (X : Cᵒᵖᴹᵒᵖ) :
     (leftDualEquivalence C).inverse.obj X = (X.unmop.unop)ᘁ :=
   rfl
 
 variable {C} in
-/-- The inverse of `leftDualEquivalence C` sends `f` to the right adjoint mate of the underlying
-morphism of `C`. -/
+/-- The inverse of {lean}`leftDualEquivalence C` sends {lean}`f` to the right adjoint mate of the
+underlying morphism of {lean}`C`. -/
 @[simp]
 theorem leftDualEquivalence_inverse_map {X Y : Cᵒᵖᴹᵒᵖ} (f : X ⟶ Y) :
     (leftDualEquivalence C).inverse.map f = (f.unmop.unop)ᘁ :=
   rfl
 
-/-- The unit of `leftDualEquivalence C` is the inverse of the trivialization `(ᘁX)ᘁ ≅ X`. -/
+/-- The unit of {lean}`leftDualEquivalence C` is the inverse of the trivialization
+$`({}^{\vee}X)^{\vee} \cong X`. -/
 @[simp]
 theorem leftDualEquivalence_unitIso :
     (leftDualEquivalence C).unitIso = (rightDualLeftDualIso C).symm :=
   (rfl)
 
-/-- The functor of `rightDualEquivalence C` is strong monoidal: it is the right dual functor. -/
+/-- The functor of {lean}`rightDualEquivalence C` is strong monoidal: it is the right dual functor.
+-/
 noncomputable instance rightDualEquivalenceFunctorMonoidal :
     (rightDualEquivalence C).functor.Monoidal :=
   inferInstanceAs (rightDualFunctor C).Monoidal
 
-/-- The inverse of `rightDualEquivalence C` is strong monoidal, as a composite of strong monoidal
-functors. -/
+/-- The inverse of {lean}`rightDualEquivalence C` is strong monoidal, as a composite of strong
+monoidal functors. -/
 noncomputable instance rightDualEquivalenceInverseMonoidal :
     (rightDualEquivalence C).inverse.Monoidal :=
   inferInstanceAs ((leftDualFunctor C).op.opMop ⋙ (opMopOpMopEquivalence C).functor).Monoidal
 
-/-- The right dual functor is a monoidal equivalence: the unit of `rightDualEquivalence C` is the
-monoidal trivialization of `X ↦ ᘁ(Xᘁ)`. -/
+/-- The right dual functor is a monoidal equivalence: the unit of {lean}`rightDualEquivalence C` is
+the monoidal trivialization of $`X \mapsto {}^{\vee}(X^{\vee})`. -/
 instance rightDualEquivalence_isMonoidal : (rightDualEquivalence C).IsMonoidal :=
   have : NatTrans.IsMonoidal (rightDualEquivalence C).unit :=
     inferInstanceAs (NatTrans.IsMonoidal (leftDualRightDualIso C).inv)
   (rightDualEquivalence C).isMonoidal_of_isMonoidal_unit
 
-/-- The functor of `leftDualEquivalence C` is strong monoidal: it is the left dual functor. -/
+/-- The functor of {lean}`leftDualEquivalence C` is strong monoidal: it is the left dual functor. -/
 noncomputable instance leftDualEquivalenceFunctorMonoidal :
     (leftDualEquivalence C).functor.Monoidal :=
   inferInstanceAs (leftDualFunctor C).Monoidal
 
-/-- The inverse of `leftDualEquivalence C` is strong monoidal, as a composite of strong monoidal
-functors. -/
+/-- The inverse of {lean}`leftDualEquivalence C` is strong monoidal, as a composite of strong
+monoidal functors. -/
 noncomputable instance leftDualEquivalenceInverseMonoidal :
     (leftDualEquivalence C).inverse.Monoidal :=
   inferInstanceAs ((rightDualFunctor C).op.opMop ⋙ (opMopOpMopEquivalence C).functor).Monoidal
 
-/-- The left dual functor is a monoidal equivalence: the unit of `leftDualEquivalence C` is the
-monoidal trivialization of `X ↦ (ᘁX)ᘁ`. -/
+/-- The left dual functor is a monoidal equivalence: the unit of {lean}`leftDualEquivalence C` is
+the monoidal trivialization of $`X \mapsto ({}^{\vee}X)^{\vee}`. -/
 instance leftDualEquivalence_isMonoidal : (leftDualEquivalence C).IsMonoidal :=
   have : NatTrans.IsMonoidal (leftDualEquivalence C).unit :=
     inferInstanceAs (NatTrans.IsMonoidal (rightDualLeftDualIso C).inv)
   (leftDualEquivalence C).isMonoidal_of_isMonoidal_unit
 
-/-- The double right dual functor of a rigid monoidal category, as an autoequivalence of `C` whose
-inverse is the double left dual functor: the right dual equivalence followed by the inverse of
+/-- The double right dual functor of a rigid monoidal category, as an autoequivalence of {lean}`C`
+whose inverse is the double left dual functor: the right dual equivalence followed by the inverse of
 the left dual equivalence. -/
 -- Exposed: the statements of `doubleRightDualEquivalence_unitIso` and
 -- `doubleRightDualEquivalence_counitIso` only typecheck once the functor and inverse unfold.
@@ -298,25 +309,25 @@ the left dual equivalence. -/
 noncomputable def doubleRightDualEquivalence : C ≌ C :=
   (rightDualEquivalence C).trans (leftDualEquivalence C).symm
 
-/-- The functor of `doubleRightDualEquivalence C` is the double right dual functor. -/
+/-- The functor of {lean}`doubleRightDualEquivalence C` is the double right dual functor. -/
 @[simp]
 theorem doubleRightDualEquivalence_functor :
     (doubleRightDualEquivalence C).functor = doubleRightDualFunctor C :=
   (rfl)
 
-/-- The inverse of `doubleRightDualEquivalence C` is the double left dual functor. -/
+/-- The inverse of {lean}`doubleRightDualEquivalence C` is the double left dual functor. -/
 @[simp]
 theorem doubleRightDualEquivalence_inverse :
     (doubleRightDualEquivalence C).inverse = doubleLeftDualFunctor C :=
   (rfl)
 
-/-- The functor of `doubleRightDualEquivalence C` carries the monoidal structure of the double
+/-- The functor of {lean}`doubleRightDualEquivalence C` carries the monoidal structure of the double
 right dual functor. -/
 noncomputable instance doubleRightDualEquivalenceFunctorMonoidal :
     (doubleRightDualEquivalence C).functor.Monoidal :=
   inferInstanceAs (doubleRightDualFunctor C).Monoidal
 
-/-- The inverse of `doubleRightDualEquivalence C` carries the monoidal structure of the double
+/-- The inverse of {lean}`doubleRightDualEquivalence C` carries the monoidal structure of the double
 left dual functor. -/
 noncomputable instance doubleRightDualEquivalenceInverseMonoidal :
     (doubleRightDualEquivalence C).inverse.Monoidal :=
@@ -328,41 +339,42 @@ instance doubleRightDualEquivalence_isMonoidal : (doubleRightDualEquivalence C).
   inferInstanceAs ((rightDualEquivalence C).trans (leftDualEquivalence C).symm).IsMonoidal
 
 /-- Applying the double right dual functor and then the double left dual functor is naturally
-isomorphic to the identity: the inverse unit of `doubleRightDualEquivalence C`. It is monoidal by
-`TauCeti.doubleRightDualCompDoubleLeftDual_isMonoidal`. -/
+isomorphic to the identity: the inverse unit of {lean}`doubleRightDualEquivalence C`. It is monoidal
+by {forward}`TauCeti.doubleRightDualCompDoubleLeftDual_isMonoidal`. -/
 noncomputable def doubleRightDualCompDoubleLeftDual :
     doubleRightDualFunctor C ⋙ doubleLeftDualFunctor C ≅ 𝟭 C :=
   (doubleRightDualEquivalence C).unitIso.symm
 
-/-- The isomorphism `ᘁ(ᘁ(Xᘁᘁ)) ≅ X` is monoidal, so the double left dual functor is inverse to the
-double right dual functor as a monoidal functor. -/
+/-- The isomorphism $`{}^{\vee}({}^{\vee}(X^{\vee\vee})) \cong X` is monoidal, so the double left
+dual functor is inverse to the double right dual functor as a monoidal functor. -/
 instance doubleRightDualCompDoubleLeftDual_isMonoidal :
     NatTrans.IsMonoidal (doubleRightDualCompDoubleLeftDual C).hom :=
   inferInstanceAs (NatTrans.IsMonoidal
     ((rightDualEquivalence C).trans (leftDualEquivalence C).symm).unitIso.inv)
 
 /-- Applying the double left dual functor and then the double right dual functor is naturally
-isomorphic to the identity: the counit of `doubleRightDualEquivalence C`. It is monoidal by
-`TauCeti.doubleLeftDualCompDoubleRightDual_isMonoidal`. -/
+isomorphic to the identity: the counit of {lean}`doubleRightDualEquivalence C`. It is monoidal by
+{forward}`TauCeti.doubleLeftDualCompDoubleRightDual_isMonoidal`. -/
 noncomputable def doubleLeftDualCompDoubleRightDual :
     doubleLeftDualFunctor C ⋙ doubleRightDualFunctor C ≅ 𝟭 C :=
   (doubleRightDualEquivalence C).counitIso
 
-/-- The isomorphism `(ᘁ(ᘁX))ᘁᘁ ≅ X` is monoidal, so the double right dual functor is inverse to
-the double left dual functor as a monoidal functor. -/
+/-- The isomorphism $`({}^{\vee}({}^{\vee}X))^{\vee\vee} \cong X` is monoidal, so the double right
+dual functor is inverse to the double left dual functor as a monoidal functor. -/
 instance doubleLeftDualCompDoubleRightDual_isMonoidal :
     NatTrans.IsMonoidal (doubleLeftDualCompDoubleRightDual C).hom :=
   inferInstanceAs (NatTrans.IsMonoidal
     ((rightDualEquivalence C).trans (leftDualEquivalence C).symm).counitIso.hom)
 
-/-- The unit of `doubleRightDualEquivalence C` is the inverse of
-`doubleRightDualCompDoubleLeftDual C`. -/
+/-- The unit of {lean}`doubleRightDualEquivalence C` is the inverse of
+{lean}`doubleRightDualCompDoubleLeftDual C`. -/
 @[simp]
 theorem doubleRightDualEquivalence_unitIso :
     (doubleRightDualEquivalence C).unitIso = (doubleRightDualCompDoubleLeftDual C).symm :=
   (rfl)
 
-/-- The counit of `doubleRightDualEquivalence C` is `doubleLeftDualCompDoubleRightDual C`. -/
+/-- The counit of {lean}`doubleRightDualEquivalence C` is
+{lean}`doubleLeftDualCompDoubleRightDual C`. -/
 @[simp]
 theorem doubleRightDualEquivalence_counitIso :
     (doubleRightDualEquivalence C).counitIso = doubleLeftDualCompDoubleRightDual C :=
@@ -370,8 +382,9 @@ theorem doubleRightDualEquivalence_counitIso :
 
 variable {C}
 
-/-- The component of `doubleRightDualCompDoubleLeftDual C` at `X`: the left dual of the inverse
-of the trivialization `ᘁ(Xᘁᘁ) ≅ Xᘁ`, followed by the trivialization `ᘁ(Xᘁ) ≅ X`. -/
+/-- The component of {lean}`doubleRightDualCompDoubleLeftDual C` at {lean}`X`: the left dual of the
+inverse of the trivialization $`{}^{\vee}(X^{\vee\vee}) \cong X^{\vee}`, followed by the
+trivialization $`{}^{\vee}(X^{\vee}) \cong X`. -/
 @[simp]
 theorem doubleRightDualCompDoubleLeftDual_hom_app (X : C) :
     (doubleRightDualCompDoubleLeftDual C).hom.app X =
@@ -384,8 +397,9 @@ theorem doubleRightDualCompDoubleLeftDual_hom_app (X : C) :
     Iso.symm_inv, leftDualEquivalence_counitIso_hom_app, rightDualEquivalence_unitIso]
   exact rightDualEquivalence_inverse_map _ =≫ _
 
-/-- The inverse component of `doubleRightDualCompDoubleLeftDual C` at `X`: the inverse of the
-trivialization `ᘁ(Xᘁ) ≅ X`, followed by the left dual of the trivialization `ᘁ(Xᘁᘁ) ≅ Xᘁ`. -/
+/-- The inverse component of {lean}`doubleRightDualCompDoubleLeftDual C` at {lean}`X`: the inverse
+of the trivialization $`{}^{\vee}(X^{\vee}) \cong X`, followed by the left dual of the
+trivialization $`{}^{\vee}(X^{\vee\vee}) \cong X^{\vee}`. -/
 @[simp]
 theorem doubleRightDualCompDoubleLeftDual_inv_app (X : C) :
     (doubleRightDualCompDoubleLeftDual C).inv.app X =
@@ -398,8 +412,9 @@ theorem doubleRightDualCompDoubleLeftDual_inv_app (X : C) :
     Iso.symm_hom, Equivalence.symm_unitIso, leftDualEquivalence_counitIso_inv_app]
   exact _ ≫= rightDualEquivalence_inverse_map _
 
-/-- The component of `doubleLeftDualCompDoubleRightDual C` at `X`: the right dual of the inverse
-of the trivialization `(ᘁᘁX)ᘁ ≅ ᘁX`, followed by the trivialization `(ᘁX)ᘁ ≅ X`. -/
+/-- The component of {lean}`doubleLeftDualCompDoubleRightDual C` at {lean}`X`: the right dual of the
+inverse of the trivialization {lean}`(ᘁᘁX)ᘁ ≅ ᘁX`, followed by the trivialization {lean}`(ᘁX)ᘁ ≅ X`.
+-/
 @[simp]
 theorem doubleLeftDualCompDoubleRightDual_hom_app (X : C) :
     (doubleLeftDualCompDoubleRightDual C).hom.app X =
@@ -412,8 +427,9 @@ theorem doubleLeftDualCompDoubleRightDual_hom_app (X : C) :
     rightDualEquivalence_counitIso_hom_app, leftDualEquivalence_unitIso]
   exact leftDualEquivalence_inverse_map _ =≫ _
 
-/-- The inverse component of `doubleLeftDualCompDoubleRightDual C` at `X`: the inverse of the
-trivialization `(ᘁX)ᘁ ≅ X`, followed by the right dual of the trivialization `(ᘁᘁX)ᘁ ≅ ᘁX`. -/
+/-- The inverse component of {lean}`doubleLeftDualCompDoubleRightDual C` at {lean}`X`: the inverse
+of the trivialization {lean}`(ᘁX)ᘁ ≅ X`, followed by the right dual of the trivialization
+{lean}`(ᘁᘁX)ᘁ ≅ ᘁX`. -/
 @[simp]
 theorem doubleLeftDualCompDoubleRightDual_inv_app (X : C) :
     (doubleLeftDualCompDoubleRightDual C).inv.app X =

@@ -7,49 +7,61 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Envelope.Mat.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals in the matrix category
 
-Let `C` be a monoidal preadditive category, and let `M` and `N` be objects of the matrix category
-`Mat_ C`, that is finite families of objects of `C`. If the index types of `M` and `N` are
-identified by an equivalence `e : M.ι ≃ N.ι` and each `M.X i` is paired with `N.X (e i)` by an
-exact pairing of `C`, then `M` and `N` form an exact pairing in `Mat_ C`. Its coevaluation and
-evaluation are the diagonal matrices whose diagonal entries are the coevaluations and evaluations of
-the summands:
+Let $`C` be a monoidal preadditive category, and let $`M` and $`N` be objects of the matrix category
+$`\operatorname{Mat}_C`, that is finite families of objects of $`C`. If the index types of $`M` and
+$`N` are identified by an equivalence $`e \colon \iota_M \simeq \iota_N` and each $`M_i` is paired
+with $`N_{e(i)}` by an exact pairing of $`C`, then $`M` and $`N` form an exact pairing in
+$`\operatorname{Mat}_C`. Its coevaluation and evaluation are the diagonal matrices whose diagonal
+entries are the coevaluations and evaluations of the summands:
 
 ```
 η u (i, j) = η_ (M.X i) (N.X (e i)) ≫ M.X i ◁ 𝟙 (e i) j
 ε (j, i) u = 𝟙 j (e i) ▷ M.X i ≫ ε_ (M.X i) (N.X (e i))
 ```
 
-where `𝟙 j j'` is the entry of the identity matrix of `N`, so that only the entries with
-`j = e i` are nonzero. The zigzag identities hold entrywise because they hold in `C`.
+where $`\mathbb{1}(j, j')` is the entry of the identity matrix of $`N`, so that only the entries
+with $`j = e(i)` are nonzero. The zigzag identities hold entrywise because they hold in $`C`.
 
-In particular the right dual of `M` is the family of right duals `i ↦ (M.X i)ᘁ` and its left dual
-is the family of left duals `i ↦ ᘁ(M.X i)`, both over the same index type, so the matrix category
-of a right rigid, left rigid or rigid monoidal preadditive category is again right rigid, left
-rigid or rigid. The adjoint mate of a matrix is the transpose of the matrix of adjoint mates of its
-entries. Together with the rigid structure on the idempotent completion
-(`CategoryTheory.Idempotents.Karoubi.instRigidCategory`), this makes the additive and idempotent
-envelope `Karoubi (Mat_ C)` of a rigid monoidal preadditive category rigid.
+In particular the right dual of $`M` is the family of right duals $`i \mapsto (M_i)^{\vee}` and its
+left dual is the family of left duals $`i \mapsto {}^{\vee}(M_i)`, both over the same index type, so
+the matrix category of a right rigid, left rigid or rigid monoidal preadditive category is again
+right rigid, left rigid or rigid. The adjoint mate of a matrix is the transpose of the matrix of
+adjoint mates of its entries. Together with the rigid structure on the idempotent completion
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Envelope.Karoubi.Rigid")}`CategoryTheory.Idempotents.Karoubi.instRigidCategory`),
+this makes the additive and idempotent envelope $`\operatorname{Karoubi}(\operatorname{Mat}_C)` of a
+rigid monoidal preadditive category rigid.
 
 ## Main declarations
 
-* `CategoryTheory.Mat_.exactPairing`: the exact pairing of `M` and `N` induced by an equivalence
-  `e : M.ι ≃ N.ι` and exact pairings of `M.X i` and `N.X (e i)`, with entries given by
-  `Mat_.exactPairing_coevaluation_apply` and `Mat_.exactPairing_evaluation_apply`.
-* `CategoryTheory.Mat_.instHasRightDual` and `CategoryTheory.Mat_.instHasLeftDual`: the right and
-  left duals of `M` are the families of right and left duals of its summands, characterized by
-  `Mat_.rightDual_ι`, `Mat_.rightDual_X`, `Mat_.leftDual_ι` and `Mat_.leftDual_X`.
-* `CategoryTheory.Mat_.instRigidCategory`: the matrix category of a rigid monoidal preadditive
-  category is rigid, and likewise for right and left rigidity.
-* `CategoryTheory.Mat_.rightAdjointMate_apply` and `CategoryTheory.Mat_.leftAdjointMate_apply`:
-  adjoint mates in `Mat_ C` are computed entrywise, with the indices transposed.
+* {forward}`CategoryTheory.Mat_.exactPairing`: the exact pairing of $`M` and $`N` induced by an
+  equivalence $`e \colon \iota_M \simeq \iota_N` and exact pairings of $`M_i` and
+  $`N_{e(i)}`, with entries given by
+  {forward (full := CategoryTheory.Mat_.exactPairing_coevaluation_apply)}`Mat_.exactPairing_coevaluation_apply`
+  and
+  {forward (full := CategoryTheory.Mat_.exactPairing_evaluation_apply)}`Mat_.exactPairing_evaluation_apply`.
+* {forward}`CategoryTheory.Mat_.instHasRightDual` and
+  {forward}`CategoryTheory.Mat_.instHasLeftDual`: the right and left duals of $`M` are the families
+  of right and left duals of its summands, characterized by
+  {forward (full := CategoryTheory.Mat_.rightDual_ι)}`Mat_.rightDual_ι`,
+  {forward (full := CategoryTheory.Mat_.rightDual_X)}`Mat_.rightDual_X`,
+  {forward (full := CategoryTheory.Mat_.leftDual_ι)}`Mat_.leftDual_ι` and
+  {forward (full := CategoryTheory.Mat_.leftDual_X)}`Mat_.leftDual_X`.
+* {forward}`CategoryTheory.Mat_.instRigidCategory`: the matrix category of a rigid monoidal
+  preadditive category is rigid, and likewise for right and left rigidity.
+* {forward}`CategoryTheory.Mat_.rightAdjointMate_apply` and
+  {forward}`CategoryTheory.Mat_.leftAdjointMate_apply`: adjoint mates in $`\operatorname{Mat}_C` are
+  computed entrywise, with the indices transposed.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.10, for
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.10, for
   duals and adjoint mates in a monoidal category.
 -/
 
@@ -68,19 +80,19 @@ section ExactPairing
 
 variable {M N : Mat_ C} (e : M.ι ≃ N.ι) (p : ∀ i, ExactPairing (M.X i) (N.X (e i)))
 
-/-- The coevaluation of `Mat_.exactPairing e p`: the diagonal matrix of the coevaluations of the
-summands. -/
+/-- The coevaluation of {forward}`CategoryTheory.Mat_.exactPairing` applied to $`e` and $`p`: the
+diagonal matrix of the coevaluations of the summands. -/
 private noncomputable def coev : 𝟙_ (Mat_ C) ⟶ M ⊗ N :=
   fun _ q ↦ η_ (M.X q.1) (N.X (e q.1)) ≫ M.X q.1 ◁ (𝟙 N : N ⟶ N) (e q.1) q.2
 
-/-- The evaluation of `Mat_.exactPairing e p`: the diagonal matrix of the evaluations of the
-summands. -/
+/-- The evaluation of {forward}`CategoryTheory.Mat_.exactPairing` applied to $`e` and $`p`: the
+diagonal matrix of the evaluations of the summands. -/
 private noncomputable def ev : N ⊗ M ⟶ 𝟙_ (Mat_ C) :=
   fun q _ ↦ (𝟙 N : N ⟶ N) q.1 (e q.2) ▷ M.X q.2 ≫ ε_ (M.X q.2) (N.X (e q.2))
 
-/-- The zigzag identity on `M`, entrywise: only the summand of `(M ⊗ N) ⊗ M` indexed by
-`((k, e k), i)` contributes to the entry at `((u, i), (k, u'))`, and there the zigzag identity of
-`C` applies. -/
+/-- The zigzag identity on {lean}`M`, entrywise: only the summand of $`(M \otimes N) \otimes M`
+indexed by $`((k, e(k)), i)` contributes to the entry at $`((u, i), (k, u'))`, and there the zigzag
+identity of {lean}`C` applies. -/
 private theorem coev_whiskerRight_comp_whiskerLeft_ev :
     coev e p ▷ M ≫ (α_ M N M).hom ≫ M ◁ ev e p = (λ_ M).hom ≫ (ρ_ M).inv := by
   ext ⟨u, i⟩ ⟨k, u'⟩
@@ -104,9 +116,9 @@ private theorem coev_whiskerRight_comp_whiskerLeft_ev :
       simp
     · simp [hik, Ne.symm hik]
 
-/-- The zigzag identity on `N`, entrywise: only the summand of `(N ⊗ M) ⊗ N` indexed by
-`((e b, b), l)` contributes to the entry at `((e b, u), (u', l))`, and there the zigzag identity
-of `C` applies. -/
+/-- The zigzag identity on {lean}`N`, entrywise: only the summand of $`(N \otimes M) \otimes N`
+indexed by $`((e(b), b), l)` contributes to the entry at $`((e(b), u), (u', l))`, and there the
+zigzag identity of {lean}`C` applies. -/
 private theorem whiskerLeft_coev_comp_ev_whiskerRight :
     N ◁ coev e p ≫ (α_ N M N).inv ≫ ev e p ▷ N = (ρ_ N).hom ≫ (λ_ N).inv := by
   ext ⟨j, u⟩ ⟨u', l⟩
@@ -131,10 +143,11 @@ private theorem whiskerLeft_coev_comp_ev_whiskerRight :
       simp
     · simp [hl]
 
-/-- An equivalence `e : M.ι ≃ N.ι` of index types, together with exact pairings of the summands
-`M.X i` and `N.X (e i)`, induces an exact pairing of `M` and `N` in `Mat_ C`. Its coevaluation and
-evaluation are the diagonal matrices of the coevaluations and evaluations of the summands
-(`Mat_.exactPairing_coevaluation_apply`, `Mat_.exactPairing_evaluation_apply`). -/
+/-- An equivalence {lean}`e : M.ι ≃ N.ι` of index types, together with exact pairings of the
+summands $`M_i` and $`N_{e(i)}`, induces an exact pairing of {lean}`M` and {lean}`N` in
+{lean}`Mat_ C`. Its coevaluation and evaluation are the diagonal matrices of the coevaluations and
+evaluations of the summands ({forward}`Mat_.exactPairing_coevaluation_apply`,
+{forward}`Mat_.exactPairing_evaluation_apply`). -/
 @[instance_reducible]
 noncomputable def exactPairing : ExactPairing M N where
   coevaluation' := coev e p
@@ -142,16 +155,16 @@ noncomputable def exactPairing : ExactPairing M N where
   coevaluation_evaluation' := whiskerLeft_coev_comp_ev_whiskerRight e p
   evaluation_coevaluation' := coev_whiskerRight_comp_whiskerLeft_ev e p
 
-/-- The entries of the coevaluation of `Mat_.exactPairing`: the coevaluations of the summands on
-the diagonal `j = e i`, and zero elsewhere. -/
+/-- The entries of the coevaluation of {name}`Mat_.exactPairing`: the coevaluations of the summands
+on the diagonal $`j = e(i)`, and zero elsewhere. -/
 @[simp]
 theorem exactPairing_coevaluation_apply (u : (𝟙_ (Mat_ C)).ι) (q : M.ι × N.ι) :
     (@ExactPairing.coevaluation _ _ _ M N (exactPairing e p)) u q =
       η_ (M.X q.1) (N.X (e q.1)) ≫ M.X q.1 ◁ (𝟙 N : N ⟶ N) (e q.1) q.2 :=
   (rfl)
 
-/-- The entries of the evaluation of `Mat_.exactPairing`: the evaluations of the summands on the
-diagonal `j = e i`, and zero elsewhere. -/
+/-- The entries of the evaluation of {name}`Mat_.exactPairing`: the evaluations of the summands on
+the diagonal $`j = e(i)`, and zero elsewhere. -/
 @[simp]
 theorem exactPairing_evaluation_apply (q : N.ι × M.ι) (u : (𝟙_ (Mat_ C)).ι) :
     (@ExactPairing.evaluation _ _ _ M N (exactPairing e p)) q u =
@@ -164,65 +177,68 @@ end ExactPairing
 -- `dsimp` to rewrite duals occurring inside the types of morphisms.
 @[expose] section Duals
 
-/-- The right dual of a family `M` is the family `i ↦ (M.X i)ᘁ` of right duals of its summands. -/
+/-- The right dual of a family {lean}`M` is the family $`i \mapsto (M_i)^{\vee}` of right duals of
+its summands. -/
 noncomputable instance instHasRightDual (M : Mat_ C) [∀ i, HasRightDual (M.X i)] :
     HasRightDual M where
   rightDual := ⟨M.ι, fun i ↦ (M.X i)ᘁ⟩
   exact := exactPairing (Equiv.refl M.ι) fun _ ↦ HasRightDual.exact
 
-/-- The right dual of `M` is indexed by the index type of `M`. -/
+/-- The right dual of {lean}`M` is indexed by the index type of {lean}`M`. -/
 @[simp]
 theorem rightDual_ι (M : Mat_ C) [∀ i, HasRightDual (M.X i)] : (Mᘁ).ι = M.ι :=
   rfl
 
-/-- The summands of the right dual of `M` are the right duals of the summands of `M`. -/
+/-- The summands of the right dual of {lean}`M` are the right duals of the summands of {lean}`M`. -/
 @[simp]
 theorem rightDual_X (M : Mat_ C) [∀ i, HasRightDual (M.X i)] (i : M.ι) : (Mᘁ).X i = (M.X i)ᘁ :=
   rfl
 
-/-- The entries of the coevaluation of the right dual of `M`: the coevaluations of the summands on
-the diagonal, and zero elsewhere. -/
+/-- The entries of the coevaluation of the right dual of {lean}`M`: the coevaluations of the
+summands on the diagonal, and zero elsewhere. -/
 @[simp]
 theorem coevaluation_rightDual_apply (M : Mat_ C) [∀ i, HasRightDual (M.X i)]
     (u : (𝟙_ (Mat_ C)).ι) (q : M.ι × M.ι) :
     (η_ M Mᘁ) u q = η_ (M.X q.1) (M.X q.1)ᘁ ≫ M.X q.1 ◁ (𝟙 Mᘁ : Mᘁ ⟶ Mᘁ) q.1 q.2 :=
   (rfl)
 
-/-- The entries of the evaluation of the right dual of `M`: the evaluations of the summands on the
-diagonal, and zero elsewhere. -/
+/-- The entries of the evaluation of the right dual of {lean}`M`: the evaluations of the summands on
+the diagonal, and zero elsewhere. -/
 @[simp]
 theorem evaluation_rightDual_apply (M : Mat_ C) [∀ i, HasRightDual (M.X i)] (q : M.ι × M.ι)
     (u : (𝟙_ (Mat_ C)).ι) :
     (ε_ M Mᘁ) q u = (𝟙 Mᘁ : Mᘁ ⟶ Mᘁ) q.1 q.2 ▷ M.X q.2 ≫ ε_ (M.X q.2) (M.X q.2)ᘁ :=
   (rfl)
 
-/-- The left dual of a family `M` is the family `i ↦ ᘁ(M.X i)` of left duals of its summands. -/
+/-- The left dual of a family {lean}`M` is the family $`i \mapsto {}^{\vee}(M_i)` of left duals of
+its summands.
+-/
 noncomputable instance instHasLeftDual (M : Mat_ C) [∀ i, HasLeftDual (M.X i)] :
     HasLeftDual M where
   leftDual := ⟨M.ι, fun i ↦ ᘁ(M.X i)⟩
   exact := exactPairing (N := M) (Equiv.refl M.ι) fun _ ↦ HasLeftDual.exact
 
-/-- The left dual of `M` is indexed by the index type of `M`. -/
+/-- The left dual of {lean}`M` is indexed by the index type of {lean}`M`. -/
 @[simp]
 theorem leftDual_ι (M : Mat_ C) [∀ i, HasLeftDual (M.X i)] : (ᘁM : Mat_ C).ι = M.ι :=
   rfl
 
-/-- The summands of the left dual of `M` are the left duals of the summands of `M`. -/
+/-- The summands of the left dual of {lean}`M` are the left duals of the summands of {lean}`M`. -/
 @[simp]
 theorem leftDual_X (M : Mat_ C) [∀ i, HasLeftDual (M.X i)] (i : M.ι) :
     (ᘁM : Mat_ C).X i = (ᘁ(M.X i) : C) :=
   rfl
 
-/-- The entries of the coevaluation of the left dual of `M`: the coevaluations of the summands on
-the diagonal, and zero elsewhere. -/
+/-- The entries of the coevaluation of the left dual of {lean}`M`: the coevaluations of the summands
+on the diagonal, and zero elsewhere. -/
 @[simp]
 theorem coevaluation_leftDual_apply (M : Mat_ C) [∀ i, HasLeftDual (M.X i)]
     (u : (𝟙_ (Mat_ C)).ι) (q : M.ι × M.ι) :
     (η_ (ᘁM) M) u q = η_ (ᘁ(M.X q.1) : C) (M.X q.1) ≫ (ᘁ(M.X q.1) : C) ◁ (𝟙 M : M ⟶ M) q.1 q.2 :=
   (rfl)
 
-/-- The entries of the evaluation of the left dual of `M`: the evaluations of the summands on the
-diagonal, and zero elsewhere. -/
+/-- The entries of the evaluation of the left dual of {lean}`M`: the evaluations of the summands on
+the diagonal, and zero elsewhere. -/
 @[simp]
 theorem evaluation_leftDual_apply (M : Mat_ C) [∀ i, HasLeftDual (M.X i)] (q : M.ι × M.ι)
     (u : (𝟙_ (Mat_ C)).ι) :

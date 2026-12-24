@@ -24,7 +24,8 @@ unitors, with applying $`\varepsilon` on the other side of $`X`. Since $`\mu` an
 need not be invertible, these laws only constrain the half-braiding after precomposition with them.
 The centre {forward}`CategoryTheory.Functor.RelativeCenter` of $`F` (the relative centre
 $`Z(F)` of Gainutdinov–Haferkamp–Schweigert) has as objects the pairs of an object of $`D` and a
-half-braiding relative to $`F` on it, and as morphisms the morphisms of $`D` commuting with the half-braidings.
+half-braiding relative to $`F` on it, and as morphisms the morphisms of $`D`
+commuting with the half-braidings.
 
 For $`F` the identity functor the half-braidings relative to $`F` are Mathlib's
 {name (scope := "Mathlib.CategoryTheory.Monoidal.Center")}`CategoryTheory.HalfBraiding`s, which

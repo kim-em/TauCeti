@@ -13,6 +13,8 @@ import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.Preadditive.LeftExact
 
+set_option doc.verso true
+
 /-!
 # Flatness and left exactness
 
@@ -21,9 +23,9 @@ the source has finite biproducts and weak cokernels. In the presence of cokernel
 this is equivalent to preservation of finite limits by the contravariant functor.
 
 The weak cokernel criterion is the equational form of Crawley-Boevey's
-*Locally finitely presented additive categories*, §1.2, Lemma 2 and §1.3.
+_Locally finitely presented additive categories_, §1.2, Lemma 2 and §1.3.
 For the finite limit characterization, see Oberst and Röhrl,
-*Flat and coherent functors*, Corollary 3.4.
+_Flat and coherent functors_, Corollary 3.4.
 -/
 
 public section

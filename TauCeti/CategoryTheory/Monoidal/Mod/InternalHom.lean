@@ -9,36 +9,49 @@ public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import TauCeti.CategoryTheory.Monoidal.Mod.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal homs of modules over an internal monoid
 
-Let `A` be a monoid object in a closed monoidal category `C` with equalizers. For left
-`A`-modules `M` and `N`, the object `Hom_A(M, N)` of `A`-linear maps is the equalizer of the two
-maps `[M, N] ⇉ [A ⊗ M, N]` of internal homs given by precomposition with the action on `M` and by
-postcomposition with the action on `N`. Tensoring a module on the right with an object of `C`,
-`K ↦ M ⊗ K` with `A` acting on `M`, is left adjoint to `Hom_A(M, -)`: module maps `M ⊗ K ⟶ N`
-are the maps `K ⟶ Hom_A(M, N)`. No braiding is needed for this.
+Let $`A` be a monoid object in a closed monoidal category $`C` with equalizers. For left
+$`A`-modules $`M` and $`N`, the object $`\operatorname{Hom}_A(M, N)` of $`A`-linear maps is the
+equalizer of the two maps $`[M, N] \rightrightarrows [A \otimes M, N]` of internal homs given by
+precomposition with the action on $`M` and by postcomposition with the action on $`N`. Tensoring a
+module on the right with an object of $`C`, $`K \mapsto M \otimes K` with $`A` acting on $`M`, is
+left adjoint to $`\operatorname{Hom}_A(M, -)`: module maps $`M \otimes K \longrightarrow N` are the
+maps $`K \longrightarrow \operatorname{Hom}_A(M, N)`. No braiding is needed for this.
 
-When `C` is braided and `A` is commutative, `Hom_A(M, N)` is itself a left `A`-module, with
-`(a • f) m = f (a • m)`, and module maps act on it by postcomposition. The action is built from the
-right action `m ⊗ a ↦ a • m` of the canonical bimodule `Mod.toBimod.obj M`. This is the internal hom
-`Mod.internalHom M` of left `A`-modules. For symmetric spectra, the modules over the commutative
-sphere monoid of symmetric sequences, it is the function spectrum.
+When $`C` is braided and $`A` is commutative, $`\operatorname{Hom}_A(M, N)` is itself a left
+$`A`-module, with $`(a \cdot f) m = f (a \cdot m)`, and module maps act on it by postcomposition.
+The action is built from the right action $`m \otimes a \mapsto a \cdot m` of the canonical bimodule
+{forward_lean (ns := CategoryTheory)}`Mod.toBimod.obj M`. This is the internal hom
+{forward (full := CategoryTheory.Mod.internalHom)}`Mod.internalHom` of $`M` of left
+$`A`-modules. For symmetric spectra, the modules over the commutative sphere monoid of
+symmetric sequences, it is the function spectrum.
 
 ## Main definitions
 
-* `Mod.tensorLeft M`: the functor `K ↦ M ⊗ K` from `C` to left `A`-modules.
-* `Mod.tensorRight K`: the functor `M ↦ M ⊗ K` on left `A`-modules.
-* `Mod.ihom M`: the functor `N ↦ Hom_A(M, N)` from left `A`-modules to `C`, with the inclusion
-  `Mod.ihomι M N : Hom_A(M, N) ⟶ [M, N]` and the factorization `Mod.ihomLift`.
-* `Mod.ihomAdjunction M : Mod.tensorLeft M ⊣ Mod.ihom M`.
-* `Mod.internalHom M`: over a commutative monoid, `Hom_A(M, -)` as a functor of left
-  `A`-modules.
+* {forward (full := CategoryTheory.Mod.tensorLeft)}`Mod.tensorLeft` of $`M`: the functor
+  $`K \mapsto M \otimes K` from $`C` to left $`A`-modules.
+* {forward (full := CategoryTheory.Mod.tensorRight)}`Mod.tensorRight` of $`K`: the functor
+  $`M \mapsto M \otimes K` on left $`A`-modules.
+* {forward (full := CategoryTheory.Mod.ihom)}`Mod.ihom` of $`M`: the functor
+  $`N \mapsto \operatorname{Hom}_A(M, N)` from left $`A`-modules to $`C`, with the inclusion
+  {forward (full := CategoryTheory.Mod.ihomι)}`Mod.ihomι` of $`M` and $`N`,
+  $`\operatorname{Hom}_A(M, N) \longrightarrow [M, N]`, and the factorization
+  {forward (full := CategoryTheory.Mod.ihomLift)}`Mod.ihomLift`.
+* {forward (full := CategoryTheory.Mod.ihomAdjunction)}`Mod.ihomAdjunction` of $`M`:
+  {forward (full := CategoryTheory.Mod.tensorLeft)}`Mod.tensorLeft` $`M` $`\dashv`
+  {forward (full := CategoryTheory.Mod.ihom)}`Mod.ihom` $`M`.
+* {forward (full := CategoryTheory.Mod.internalHom)}`Mod.internalHom` of $`M`: over a commutative
+  monoid, $`\operatorname{Hom}_A(M, -)` as a functor of left $`A`-modules.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -52,9 +65,9 @@ namespace CategoryTheory.Mod
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {A : C} [MonObj A]
 
-/-- With `A` acting on the left factor, `M ⊗ K` is a left `A`-module. For `M = A` this is the
-free module `TauCeti.freeModObj A K`, which is stated directly with the multiplication of `A` so
-that free modules have the literal carriers `A ⊗ K`. -/
+/-- With {lean}`A` acting on the left factor, $`M \otimes K` is a left {lean}`A`-module. For
+$`M = A` this is the free module on {lean}`K`, which is stated directly with the
+multiplication of {lean}`A` so that free modules have the literal carriers $`A \otimes K`. -/
 @[instance_reducible]
 def tensorLeftModObj (M : Mod C A) (K : C) : ModObj A (M.X ⊗ K) where
   smul := (α_ A M.X K).inv ≫ γ[A, M.X] ▷ K
@@ -73,7 +86,8 @@ def tensorLeftModObj (M : Mod C A) (K : C) : ModObj A (M.X ⊗ K) where
       monoidal
     simp [reassoc_of% h]
 
-/-- Tensoring a left `A`-module `M` on the right: `K ↦ M ⊗ K`, with `A` acting on `M`. -/
+/-- Tensoring a left {lean}`A`-module {lean}`M` on the right: $`K \mapsto M \otimes K`, with
+{lean}`A` acting on {lean}`M`. -/
 -- An abbreviation so that the underlying objects are tensor products without transports.
 abbrev tensorLeft (M : Mod C A) : C ⥤ Mod C A where
   obj K := letI := tensorLeftModObj M K; ⟨M.X ⊗ K⟩
@@ -87,7 +101,7 @@ abbrev tensorLeft (M : Mod C A) : C ⥤ Mod C A where
   map_id K := by ext; simp
   map_comp f g := by ext; simp
 
-/-- The action on `M ⊗ K` is the action on `M`. -/
+/-- The action on $`M \otimes K` is the action on {lean}`M`. -/
 @[simp]
 lemma tensorLeft_smul (M : Mod C A) (K : C) :
     ((tensorLeft M).obj K).mod.smul = (α_ A M.X K).inv ≫ γ[A, M.X] ▷ K := (rfl)
@@ -104,18 +118,18 @@ abbrev tensorRight (V : C) : Mod C A ⥤ Mod C A where
   map_comp f g := by ext; simp
 
 /-- Tensoring a module with the unit object gives back the module: the right unitor
-`M ⊗ 𝟙 ≅ M` is `A`-linear. -/
+$`M \otimes 𝟙 \cong M` is {lean}`A`-linear. -/
 def tensorLeftUnitIso (M : Mod C A) : (tensorLeft M).obj (𝟙_ C) ≅ M where
   hom := Hom.mk' (ρ_ M.X).hom (by simp)
   inv := Hom.mk' (ρ_ M.X).inv (by simp)
 
 -- The body of `tensorLeftUnitIso` is not exposed, so its projections are proved with `by rfl`.
-/-- The isomorphism `M ⊗ 𝟙 ≅ M` is the right unitor. -/
+/-- The isomorphism $`M \otimes 𝟙 \cong M` is the right unitor. -/
 @[simp]
 lemma tensorLeftUnitIso_hom_hom (M : Mod C A) : (tensorLeftUnitIso M).hom.hom = (ρ_ M.X).hom := by
   rfl
 
-/-- The inverse of the isomorphism `M ⊗ 𝟙 ≅ M` is the inverse right unitor. -/
+/-- The inverse of the isomorphism $`M \otimes 𝟙 \cong M` is the inverse right unitor. -/
 @[simp]
 lemma tensorLeftUnitIso_inv_hom (M : Mod C A) : (tensorLeftUnitIso M).inv.hom = (ρ_ M.X).inv := by
   rfl
@@ -124,18 +138,21 @@ section ihom
 
 variable [MonoidalClosed C]
 
-/-- Precomposition with the action of `A` on `M`, as a map `[M, N] ⟶ [A ⊗ M, N]`. -/
+/-- Precomposition with the action of {lean}`A` on {lean}`M`, as a map
+$`[M, N] \longrightarrow [A \otimes M, N]`. -/
 private noncomputable def ihomPrecomp (M N : Mod C A) :
     (M.X ⟶[C] N.X) ⟶ ((A ⊗ M.X) ⟶[C] N.X) :=
   (MonoidalClosed.pre γ[A, M.X]).app N.X
 
-/-- Postcomposition with the action of `A` on `N`, as a map `[M, N] ⟶ [A ⊗ M, N]`. -/
+/-- Postcomposition with the action of {lean}`A` on {lean}`N`, as a map
+$`[M, N] \longrightarrow [A \otimes M, N]`. -/
 private noncomputable def ihomPostcomp (M N : Mod C A) :
     (M.X ⟶[C] N.X) ⟶ ((A ⊗ M.X) ⟶[C] N.X) :=
   curry ((α_ A M.X _).hom ≫ A ◁ (ihom.ev M.X).app N.X ≫ γ[A, N.X])
 
-/-- A map `K ⟶ [M, N]` equalizes precomposition with the action on `M` and postcomposition with
-the action on `N` exactly when its uncurried form `M ⊗ K ⟶ N` is `A`-linear. -/
+/-- A map $`K \longrightarrow [M, N]` equalizes precomposition with the action on {lean}`M` and
+postcomposition with the action on {lean}`N` exactly when its uncurried form
+$`M \otimes K \longrightarrow N` is {lean}`A`-linear. -/
 private lemma comp_ihomPrecomp_eq_iff {M N : Mod C A} {K : C} (f : K ⟶ (M.X ⟶[C] N.X)) :
     f ≫ ihomPrecomp M N = f ≫ ihomPostcomp M N ↔
       (α_ A M.X K).inv ≫ γ[A, M.X] ▷ K ≫ uncurry f = A ◁ uncurry f ≫ γ[A, N.X] := by
@@ -146,9 +163,10 @@ private lemma comp_ihomPrecomp_eq_iff {M N : Mod C A} {K : C} (f : K ⟶ (M.X �
 
 variable [HasEqualizers C]
 
-/-- The object `Hom_A(M, -)` of `A`-linear maps out of a left `A`-module `M`. Its value at `N`
-is the equalizer of precomposition with the action on `M` and postcomposition with the action
-on `N`, as maps `[M, N] ⇉ [A ⊗ M, N]` of internal homs. -/
+/-- The object $`\operatorname{Hom}_A(M, -)` of {lean}`A`-linear maps out of a left {lean}`A`-module
+{lean}`M`. Its value at $`N` is the equalizer of precomposition with the action on {lean}`M` and
+postcomposition with the action on $`N`, as maps $`[M, N] \rightrightarrows [A \otimes M, N]` of
+internal homs. -/
 noncomputable def ihom (M : Mod C A) : Mod C A ⥤ C where
   obj N := equalizer (ihomPrecomp M N) (ihomPostcomp M N)
   map {N N'} g := equalizer.lift (equalizer.ι _ _ ≫ (CategoryTheory.ihom M.X).map g.hom) (by
@@ -158,62 +176,65 @@ noncomputable def ihom (M : Mod C A) : Mod C A ⥤ C where
   map_id N := by ext; simp
   map_comp f g := by ext; simp
 
-/-- The inclusion `Hom_A(M, N) ⟶ [M, N]` of `A`-linear maps into all maps. -/
+/-- The inclusion $`\operatorname{Hom}_A(M, N) \longrightarrow [M, N]` of {lean}`A`-linear maps into
+all maps. -/
 noncomputable def ihomι (M N : Mod C A) : (ihom M).obj N ⟶ (M.X ⟶[C] N.X) :=
   equalizer.ι _ _
 
 instance (M N : Mod C A) : Mono (ihomι M N) :=
   equalizer.ι_mono
 
-/-- Maps into `Hom_A(M, N)` are determined by their composites with the inclusion into
-`[M, N]`. -/
+/-- Maps into $`\operatorname{Hom}_A(M, N)` are determined by their composites with the inclusion
+into $`[M, N]`. -/
 @[ext]
 lemma ihom_hom_ext {M N : Mod C A} {K : C} {f g : K ⟶ (ihom M).obj N}
     (h : f ≫ ihomι M N = g ≫ ihomι M N) : f = g :=
   (cancel_mono _).1 h
 
-/-- Maps into `Hom_A(M, N)` are determined by their uncurried forms `M ⊗ K ⟶ N`. -/
+/-- Maps into $`\operatorname{Hom}_A(M, N)` are determined by their uncurried forms
+$`M \otimes K \longrightarrow N`. -/
 private lemma ihom_hom_ext_uncurry {M N : Mod C A} {K : C} {f g : K ⟶ (ihom M).obj N}
     (h : M.X ◁ f ≫ uncurry (ihomι M N) = M.X ◁ g ≫ uncurry (ihomι M N)) : f = g := by
   ext
   apply uncurry_injective
   simpa only [uncurry_natural_left] using h
 
-/-- The inclusion of `A`-linear maps is natural in the target module. -/
+/-- The inclusion of {lean}`A`-linear maps is natural in the target module. -/
 @[reassoc (attr := simp)]
 lemma ihom_map_comp_ihomι (M : Mod C A) {N N' : Mod C A} (g : N ⟶ N') :
     (ihom M).map g ≫ ihomι M N' = ihomι M N ≫ (CategoryTheory.ihom M.X).map g.hom :=
   equalizer.lift_ι _ _
 
-/-- A map `K ⟶ [M, N]` whose uncurried form `M ⊗ K ⟶ N` is `A`-linear factors through
-`Hom_A(M, N)`. -/
+/-- A map $`K \longrightarrow [M, N]` whose uncurried form $`M \otimes K \longrightarrow N` is
+{lean}`A`-linear factors through $`\operatorname{Hom}_A(M, N)`. -/
 noncomputable def ihomLift {M N : Mod C A} {K : C} (f : K ⟶ (M.X ⟶[C] N.X))
     (hf : (α_ A M.X K).inv ≫ γ[A,M.X] ▷ K ≫ uncurry f = A ◁ uncurry f ≫ γ[A,N.X]) :
     K ⟶ (ihom M).obj N :=
   equalizer.lift f ((comp_ihomPrecomp_eq_iff f).2 hf)
 
-/-- The factorization through `Hom_A(M, N)` recovers the given map. -/
+/-- The factorization through $`\operatorname{Hom}_A(M, N)` recovers the given map. -/
 @[reassoc (attr := simp)]
 lemma ihomLift_ihomι {M N : Mod C A} {K : C} (f : K ⟶ (M.X ⟶[C] N.X))
     (hf : (α_ A M.X K).inv ≫ γ[A,M.X] ▷ K ≫ uncurry f = A ◁ uncurry f ≫ γ[A,N.X]) :
     ihomLift f hf ≫ ihomι M N = f :=
   equalizer.lift_ι _ _
 
-/-- Evaluation of `A`-linear maps is natural in the target module. -/
+/-- Evaluation of {lean}`A`-linear maps is natural in the target module. -/
 private lemma whiskerLeft_ihom_map_comp_uncurry_ihomι (M : Mod C A) {N N' : Mod C A}
     (g : N ⟶ N') :
     M.X ◁ (ihom M).map g ≫ uncurry (ihomι M N') = uncurry (ihomι M N) ≫ g.hom := by
   rw [← uncurry_natural_left, ihom_map_comp_ihomι, uncurry_natural_right]
 
-/-- The uncurried inclusion `M ⊗ Hom_A(M, N) ⟶ N`, evaluation of `A`-linear maps, is
-`A`-linear. -/
+/-- The uncurried inclusion $`M \otimes \operatorname{Hom}_A(M, N) \longrightarrow N`, evaluation of
+{lean}`A`-linear maps, is {lean}`A`-linear. -/
 @[reassoc]
 lemma smul_comp_uncurry_ihomι (M N : Mod C A) :
     (α_ A M.X _).inv ≫ γ[A, M.X] ▷ _ ≫ uncurry (ihomι M N) =
       A ◁ uncurry (ihomι M N) ≫ γ[A, N.X] :=
   (comp_ihomPrecomp_eq_iff _).1 (equalizer.condition _ _)
 
-/-- Module maps `M ⊗ K ⟶ N` correspond to maps `K ⟶ Hom_A(M, N)` by currying. -/
+/-- Module maps $`M \otimes K \longrightarrow N` correspond to maps
+$`K \longrightarrow \operatorname{Hom}_A(M, N)` by currying. -/
 noncomputable def ihomHomEquiv (M : Mod C A) (K : C) (N : Mod C A) :
     ((tensorLeft M).obj K ⟶ N) ≃ (K ⟶ (ihom M).obj N) where
   toFun f := ihomLift (curry f.hom) (by
@@ -228,21 +249,22 @@ noncomputable def ihomHomEquiv (M : Mod C A) (K : C) (N : Mod C A) :
   left_inv f := by ext; simp
   right_inv g := by ext; simp
 
-/-- Currying a module map `M ⊗ K ⟶ N` into `Hom_A(M, N)`, followed by the inclusion into
-`[M, N]`, is the ordinary currying. -/
+/-- Currying a module map $`M \otimes K \longrightarrow N` into $`\operatorname{Hom}_A(M, N)`,
+followed by the inclusion into $`[M, N]`, is the ordinary currying. -/
 @[reassoc (attr := simp)]
 lemma ihomHomEquiv_apply_comp_ihomι (M : Mod C A) {K : C} {N : Mod C A}
     (f : (tensorLeft M).obj K ⟶ N) :
     ihomHomEquiv M K N f ≫ ihomι M N = curry f.hom := by
   simp [ihomHomEquiv]
 
-/-- The inverse bijection uncurries a map `K ⟶ Hom_A(M, N)`. -/
+/-- The inverse bijection uncurries a map $`K \longrightarrow \operatorname{Hom}_A(M, N)`. -/
 @[simp]
 lemma ihomHomEquiv_symm_apply_hom (M : Mod C A) {K : C} {N : Mod C A}
     (g : K ⟶ (ihom M).obj N) :
     ((ihomHomEquiv M K N).symm g).hom = uncurry (g ≫ ihomι M N) := (rfl)
 
-/-- The adjunction `M ⊗ - ⊣ Hom_A(M, -)` between `C` and left `A`-modules. -/
+/-- The adjunction $`M \otimes - \dashv \operatorname{Hom}_A(M, -)` between {lean}`C` and left
+{lean}`A`-modules. -/
 noncomputable def ihomAdjunction (M : Mod C A) : tensorLeft M ⊣ ihom M :=
   Adjunction.mkOfHomEquiv
     { homEquiv := ihomHomEquiv M
@@ -258,13 +280,15 @@ noncomputable def ihomAdjunction (M : Mod C A) : tensorLeft M ⊣ ihom M :=
         rw [ihomHomEquiv_apply_comp_ihomι, Category.assoc, ihom_map_comp_ihomι,
           ihomHomEquiv_apply_comp_ihomι_assoc, comp_hom', curry_natural_right] }
 
-/-- The bijection of the adjunction `M ⊗ - ⊣ Hom_A(M, -)` is given by currying. -/
+/-- The bijection of the adjunction $`M \otimes - \dashv \operatorname{Hom}_A(M, -)` is given by
+currying. -/
 @[simp]
 lemma ihomAdjunction_homEquiv (M : Mod C A) :
     (ihomAdjunction M).homEquiv = ihomHomEquiv M :=
   Adjunction.mkOfHomEquiv_homEquiv _
 
-/-- The counit of the adjunction `M ⊗ - ⊣ Hom_A(M, -)` evaluates `A`-linear maps. -/
+/-- The counit of the adjunction $`M \otimes - \dashv \operatorname{Hom}_A(M, -)` evaluates
+{lean}`A`-linear maps. -/
 @[simp]
 lemma ihomAdjunction_counit_app_hom (M N : Mod C A) :
     ((ihomAdjunction M).counit.app N).hom = uncurry (ihomι M N) := by
@@ -277,8 +301,8 @@ section commutative
 
 variable [BraidedCategory C] [IsCommMonObj A] [MonoidalClosed C] [HasEqualizers C]
 
-/-- Evaluation after acting on the argument, `m ⊗ (a ⊗ f) ↦ f (a • m)`, as an `A`-linear map
-`M ⊗ (A ⊗ Hom_A(M, N)) ⟶ N`. -/
+/-- Evaluation after acting on the argument, $`m \otimes (a \otimes f) \mapsto f (a \cdot m)`, as an
+{lean}`A`-linear map $`M \otimes (A \otimes \operatorname{Hom}_A(M, N)) \longrightarrow N`. -/
 private noncomputable def ihomSmulAux (M N : Mod C A) :
     (tensorLeft M).obj (A ⊗ (ihom M).obj N) ⟶ N :=
   Hom.mk' ((α_ M.X A _).inv ≫ (toBimod.obj M).actRight ▷ _ ≫ uncurry (ihomι M N)) (by
@@ -294,7 +318,7 @@ private noncomputable def ihomSmulAux (M N : Mod C A) :
     simp only [selfLeftAction_actionObj]
     rw [reassoc_of% h])
 
-/-- The action on `Hom_A(M, N)` is precomposition with the action on `M`. -/
+/-- The action on $`\operatorname{Hom}_A(M, N)` is precomposition with the action on {lean}`M`. -/
 @[reassoc]
 private lemma whiskerLeft_ihomSmul_comp_uncurry_ihomι (M N : Mod C A) :
     M.X ◁ ihomHomEquiv M _ N (ihomSmulAux M N) ≫ uncurry (ihomι M N) =
@@ -302,8 +326,8 @@ private lemma whiskerLeft_ihomSmul_comp_uncurry_ihomι (M N : Mod C A) :
   rw [← uncurry_natural_left, ihomHomEquiv_apply_comp_ihomι, uncurry_curry]
   rfl
 
-/-- Over a commutative monoid `A`, the object `Hom_A(M, N)` of `A`-linear maps is a left
-`A`-module, with `(a • f) m = f (a • m)`. -/
+/-- Over a commutative monoid {lean}`A`, the object $`\operatorname{Hom}_A(M, N)` of
+{lean}`A`-linear maps is a left {lean}`A`-module, with $`(a \cdot f) m = f (a \cdot m)`. -/
 @[instance_reducible]
 noncomputable def ihomModObj (M N : Mod C A) : ModObj A ((ihom M).obj N) where
   smul := ihomHomEquiv M _ N (ihomSmulAux M N)
@@ -332,8 +356,9 @@ noncomputable def ihomModObj (M N : Mod C A) : ModObj A ((ihom M).obj N) where
       monoidal
     rw [reassoc_of% h]
 
-/-- The internal hom of left modules over a commutative monoid `A`: `Hom_A(M, N)`, the object of
-`A`-linear maps, with `A` acting through its action on `M`. -/
+/-- The internal hom of left modules over a commutative monoid {lean}`A`:
+$`\operatorname{Hom}_A(M, N)`, the object of {lean}`A`-linear maps, with {lean}`A` acting through
+its action on {lean}`M`. -/
 -- An abbreviation so that the underlying objects are `Hom_A(M, N)` without transports.
 noncomputable abbrev internalHom (M : Mod C A) : Mod C A ⥤ Mod C A where
   obj N := letI := ihomModObj M N; ⟨(ihom M).obj N⟩
@@ -352,8 +377,8 @@ noncomputable abbrev internalHom (M : Mod C A) : Mod C A ⥤ Mod C A where
   map_id N := by ext; simp
   map_comp f g := by ext; simp
 
-/-- The action of `A` on `Hom_A(M, N)` is precomposition with the action on `M`:
-`(a • f) m = f (a • m)`. -/
+/-- The action of {lean}`A` on $`\operatorname{Hom}_A(M, N)` is precomposition with the action on
+{lean}`M`: $`(a \cdot f) m = f (a \cdot m)`. -/
 @[reassoc]
 lemma whiskerLeft_internalHom_smul_comp_uncurry_ihomι (M N : Mod C A) :
     M.X ◁ ((internalHom M).obj N).mod.smul ≫ uncurry (ihomι M N) =

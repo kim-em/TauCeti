@@ -13,37 +13,44 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.RingTheory.LocalRing.Basic
 import TauCeti.CategoryTheory.Endomorphism
 import TauCeti.CategoryTheory.IrreducibleMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphism rings under isomorphisms and additive functors
 
 In a preadditive category, isomorphic objects have isomorphic endomorphism rings: conjugation
-`Iso.conj` is additive. The corner of `End X` at a split idempotent is the endomorphism ring of its
-image. An additive functor `F` induces a ring homomorphism
-`End X →+* End (F.obj X)`, refining the monoid homomorphism `Functor.mapEnd`, and it is surjective
-when `F` is full.
+{name (full := CategoryTheory.Iso.conj)}`Iso.conj` is additive. The corner of
+$`\operatorname{End} X` at a split idempotent is the endomorphism ring of its image. An additive
+functor $`F` induces a ring homomorphism from $`\operatorname{End} X` to
+$`\operatorname{End}(F(X))`, refining the monoid homomorphism
+{name (full := CategoryTheory.Functor.mapEnd)}`Functor.mapEnd`, and it is surjective when $`F` is
+full.
 
 ## Main definitions
 
-* `CategoryTheory.Iso.endRingEquiv`: the ring isomorphism `End X ≃+* End Y` induced by `X ≅ Y`.
-* `CategoryTheory.End.opRingEquiv`: the endomorphism ring of an object in the opposite category
-  is the opposite of its original endomorphism ring.
-* `CategoryTheory.Functor.mapEndRingHom`: the ring homomorphism `End X →+* End (F.obj X)` of an
-  additive functor.
-* `IsIdempotentElem.endRingEquivCorner`: for an idempotent `e = p ≫ i` of `X` split through `Y`
-  (`i ≫ p = 𝟙 Y`), the corner `e (End X) e` is the endomorphism ring of `Y`.
+* {forward}`CategoryTheory.Iso.endRingEquiv`: the ring isomorphism
+  $`\operatorname{End} X \simeq_{+*} \operatorname{End} Y` induced by $`X \cong Y`.
+* {forward}`CategoryTheory.End.opRingEquiv`: the endomorphism ring of an object in the opposite
+  category is the opposite of its original endomorphism ring.
+* {forward}`CategoryTheory.Functor.mapEndRingHom`: the ring homomorphism from
+  $`\operatorname{End} X` to $`\operatorname{End}(F(X))` of an additive functor.
+* {forward}`IsIdempotentElem.endRingEquivCorner`: for an idempotent $`e = p \gg i` of $`X` split
+  through $`Y` ($`i \gg p = 𝟙 Y`), the corner $`e \, (\operatorname{End} X) \, e` is the
+  endomorphism ring of $`Y`.
 
 ## Main results
 
-* `CategoryTheory.Iso.endRingEquiv_apply_asHom` and
-  `CategoryTheory.Functor.mapEndRingHom_apply_asHom`: the underlying morphisms.
-* `CategoryTheory.Functor.coe_mapEndRingHom`: the ring homomorphism has the underlying function
-  of `Functor.mapEnd`.
-* `CategoryTheory.Functor.mapEndRingHom_surjective`: a full additive functor is surjective on
-  endomorphism rings.
-* `TauCeti.isSplitEpi_or_isSplitEpi_of_add_eq_id` and
-  `TauCeti.isSplitMono_or_isSplitMono_of_add_eq_id`: when an object has a local endomorphism ring,
-  a decomposition of its identity into two composites singles out a split factor.
+* {forward}`CategoryTheory.Iso.endRingEquiv_apply_asHom` and
+  {forward}`CategoryTheory.Functor.mapEndRingHom_apply_asHom`: the underlying morphisms.
+* {forward}`CategoryTheory.Functor.coe_mapEndRingHom`: the ring homomorphism has the underlying
+  function of {name (full := CategoryTheory.Functor.mapEnd)}`Functor.mapEnd`.
+* {forward}`CategoryTheory.Functor.mapEndRingHom_surjective`: a full additive functor is surjective
+  on endomorphism rings.
+* {forward}`TauCeti.isSplitEpi_or_isSplitEpi_of_add_eq_id` and
+  {forward}`TauCeti.isSplitMono_or_isSplitMono_of_add_eq_id`: when an object has a local
+  endomorphism ring, a decomposition of its identity into two composites singles out a split factor.
 -/
 
 public section
@@ -79,12 +86,12 @@ namespace CategoryTheory.Iso
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- Isomorphic objects have isomorphic endomorphism rings: `Iso.conj` is additive. -/
+/-- Isomorphic objects have isomorphic endomorphism rings: {name}`Iso.conj` is additive. -/
 def endRingEquiv {X Y : C} (φ : X ≅ Y) : End X ≃+* End Y where
   __ := φ.conj
   map_add' f g := by ext; simp
 
-/-- The ring isomorphism of `φ : X ≅ Y` conjugates an endomorphism by `φ`. -/
+/-- The ring isomorphism of $`\varphi : X \cong Y` conjugates an endomorphism by {lean}`φ`. -/
 @[simp]
 theorem endRingEquiv_apply_asHom {X Y : C} (φ : X ≅ Y) (f : End X) :
     (φ.endRingEquiv f).asHom = φ.inv ≫ f.asHom ≫ φ.hom := by
@@ -97,7 +104,7 @@ namespace CategoryTheory.Functor
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
 
 /-- An additive functor induces a ring homomorphism on endomorphism rings, refining
-`CategoryTheory.Functor.mapEnd`. -/
+{name}`CategoryTheory.Functor.mapEnd`. -/
 def mapEndRingHom (F : C ⥤ D) [F.Additive] (X : C) : End X →+* End (F.obj X) where
   __ := F.mapEnd X
   map_zero' := by ext; simp [mapEnd]
@@ -110,7 +117,7 @@ theorem mapEndRingHom_apply_asHom (F : C ⥤ D) [F.Additive] (X : C) (f : End X)
   simp [mapEndRingHom, mapEnd]
 
 /-- The ring homomorphism of an additive functor has the same underlying function as the monoid
-homomorphism `Functor.mapEnd`. -/
+homomorphism {name}`Functor.mapEnd`. -/
 theorem coe_mapEndRingHom (F : C ⥤ D) [F.Additive] (X : C) : ⇑(F.mapEndRingHom X) = F.mapEnd X :=
   (rfl)
 
@@ -128,8 +135,9 @@ open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- **The corner of `End X` at a split idempotent is the endomorphism ring of its image**: if
-`e = p ≫ i` with `i ≫ p = 𝟙 Y`, then `g ↦ p ≫ g ≫ i` identifies `End Y` with `e (End X) e`. -/
+/-- *The corner of {lean}`End X` at a split idempotent is the endomorphism ring of its image*: if
+$`e = p \gg i` with $`i \gg p = 𝟙 Y`, then $`g \mapsto p \gg g \gg i` identifies {lean}`End Y` with
+$`e \, (\operatorname{End} X) \, e`. -/
 noncomputable def endRingEquivCorner {X Y : C} {e : End X} (he : IsIdempotentElem e)
     (i : Y ⟶ X) (p : X ⟶ Y) (hip : i ≫ p = 𝟙 Y) (hpi : p ≫ i = e.asHom) :
     End Y ≃+* he.Corner where
@@ -181,8 +189,8 @@ open CategoryTheory
 
 variable {C : Type*} [Category* C] [Preadditive C] {Z A B : C}
 
-/-- **The identity of an object with a local endomorphism ring cannot be a sum of two morphisms
-factoring through non-split-epimorphisms into it.** -/
+/-- *The identity of an object with a local endomorphism ring cannot be a sum of two morphisms
+factoring through non-split-epimorphisms into it.* -/
 theorem isSplitEpi_or_isSplitEpi_of_add_eq_id [IsLocalRing (End Z)] {a : Z ⟶ A} {x : A ⟶ Z}
     {b : Z ⟶ B} {y : B ⟶ Z} (h : a ≫ x + b ≫ y = 𝟙 Z) : IsSplitEpi x ∨ IsSplitEpi y := by
   have hab : End.of (a ≫ x) + End.of (b ≫ y) = (1 : End Z) := End.ext h
@@ -192,8 +200,8 @@ theorem isSplitEpi_or_isSplitEpi_of_add_eq_id [IsLocalRing (End Z)] {a : Z ⟶ A
   · have : IsIso (b ≫ y) := (isUnit_iff_isIso _).mp hu
     exact isSplitEpi_of_isSplitEpi_comp b y
 
-/-- **The identity of an object with a local endomorphism ring cannot be a sum of two morphisms
-factoring through non-split-monomorphisms out of it.** -/
+/-- *The identity of an object with a local endomorphism ring cannot be a sum of two morphisms
+factoring through non-split-monomorphisms out of it.* -/
 theorem isSplitMono_or_isSplitMono_of_add_eq_id [IsLocalRing (End Z)] {x : Z ⟶ A} {a : A ⟶ Z}
     {y : Z ⟶ B} {b : B ⟶ Z} (h : x ≫ a + y ≫ b = 𝟙 Z) : IsSplitMono x ∨ IsSplitMono y := by
   have hab : End.of (x ≫ a) + End.of (y ≫ b) = (1 : End Z) := End.ext h

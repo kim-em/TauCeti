@@ -8,16 +8,20 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobson's lemma in a preadditive category
 
-For morphisms `a : X ⟶ Y` and `b : Y ⟶ X`, the endomorphisms `𝟙 X - a ≫ b` and
-`𝟙 Y - b ≫ a` are invertible together. The inverse in one direction is obtained from the other
-by the formula `(𝟙 Y - b ≫ a)⁻¹ = 𝟙 Y + b ≫ (𝟙 X - a ≫ b)⁻¹ ≫ a`.
+For morphisms $`a : X \longrightarrow Y` and $`b : Y \longrightarrow X`, the endomorphisms
+$`𝟙 X - a \gg b` and $`𝟙 Y - b \gg a` are invertible together. The inverse in one direction is
+obtained from the other by the formula
+$`(𝟙 Y - b \gg a)^{-1} = 𝟙 Y + b \gg (𝟙 X - a \gg b)^{-1} \gg a`.
 
-`CategoryTheory.isIso_id_sub_comp_comm` is the categorical form of Jacobson's lemma for rings.
-It applies even when the two morphisms have different sources and targets, and gives the
+{forward}`CategoryTheory.isIso_id_sub_comp_comm` is the categorical form of Jacobson's lemma for
+rings. It applies even when the two morphisms have different sources and targets, and gives the
 left-right symmetry of the radical of a preadditive category.
 -/
 
@@ -42,7 +46,7 @@ private theorem isIso_id_sub_comp_swap {X Y : C} (a : X ⟶ Y) (b : Y ⟶ X)
       Category.comp_id] at this ⊢
     linear_combination (norm := abel) this
 
-/-- **Jacobson's lemma**: `𝟙 X - a ≫ b` is invertible exactly when `𝟙 Y - b ≫ a` is. -/
+/-- *Jacobson's lemma*: $`𝟙 X - a \gg b` is invertible exactly when $`𝟙 Y - b \gg a` is. -/
 theorem isIso_id_sub_comp_comm {X Y : C} (a : X ⟶ Y) (b : Y ⟶ X) :
     IsIso (𝟙 X - a ≫ b) ↔ IsIso (𝟙 Y - b ≫ a) :=
   ⟨fun _ => isIso_id_sub_comp_swap a b, fun _ => isIso_id_sub_comp_swap b a⟩

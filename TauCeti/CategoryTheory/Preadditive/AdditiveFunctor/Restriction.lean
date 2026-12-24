@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Retract
 import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
 public import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of additive functors
@@ -20,10 +23,11 @@ When the precomposing functor is full and every target object is a retract of an
 restriction reflects additivity. This lets an equivalence on ordinary functor categories
 restrict to the additive functors.
 
-Restriction along an `R`-linear functor `J` preserves the scalar identities `r • 𝟙 X`
-(`CategoryTheory.AdditiveFunctor.additiveWhiskeringLeft_obj_map_smul_id`). Hence it is itself
-`R`-linear for the actions of `R` through the sources, `CategoryTheory.AdditiveFunctor.sourceLinear`
-(`CategoryTheory.AdditiveFunctor.additiveWhiskeringLeft_linear`).
+Restriction along an $`R`-linear functor $`J` preserves the scalar identities $`r \cdot 𝟙 X`
+({forward}`CategoryTheory.AdditiveFunctor.additiveWhiskeringLeft_obj_map_smul_id`). Hence it is
+itself $`R`-linear for the actions of $`R` through the sources,
+{name}`CategoryTheory.AdditiveFunctor.sourceLinear`
+({forward}`CategoryTheory.AdditiveFunctor.additiveWhiskeringLeft_linear`).
 -/
 
 public section
@@ -95,7 +99,7 @@ def fullyFaithfulAdditiveWhiskeringLeft (J : C ⥤ D) [J.Additive]
       ((additiveFunctor C E).liftCompιIso _ _).symm)
 
 /-- Precomposition preserves epimorphisms when the target has pushouts.
-The restricted component at `X` is the original component at `J.obj X`. -/
+The restricted component at $`X` is the original component at {lean}`J.obj` applied to $`X`. -/
 instance (J : C ⥤ D) [J.Additive] [Limits.HasPushouts E] :
     (J.additiveWhiskeringLeft E).PreservesEpimorphisms where
   preserves p _ := by
@@ -104,8 +108,9 @@ instance (J : C ⥤ D) [J.Additive] [Limits.HasPushouts E] :
     rw [ObjectProperty.ι_map, additiveWhiskeringLeft_map_hom]
     exact (NatTrans.epi_iff_epi_app _).2 fun X ↦ (NatTrans.epi_iff_epi_app _).1 hp (J.obj X)
 
-/-- If every object of the target of a full additive functor `J` is a retract of some `J.obj X`,
-then additivity of a functor out of the target can be tested by precomposing with `J`. -/
+/-- If every object of the target of a full additive functor {lean}`J` is a retract of some
+{lean}`J.obj` applied to $`X`, then additivity of a functor out of the target can be tested by
+precomposing with {lean}`J`. -/
 theorem additive_of_full_comp_of_retract (J : C ⥤ D) [J.Full] [J.Additive]
     (hJ : ∀ X, ∃ Y, Nonempty (Retract X (J.obj Y))) (G : D ⥤ E)
     [(J ⋙ G).Additive] : G.Additive where
@@ -155,8 +160,9 @@ namespace CategoryTheory.AdditiveFunctor
 variable {D' : Type*} [Category* D'] [Preadditive D'] {D : Type*} [Category* D] [Preadditive D]
   {E : Type*} [Category* E] [Preadditive E]
 
-/-- Restricting an additive functor along an `R`-linear functor `J` preserves the scalar
-identities: `r • 𝟙 X` acts on the restriction as `r • 𝟙 (J.obj X)` acts on the original functor. -/
+/-- Restricting an additive functor along an {lean}`R`-linear functor {lean}`J` preserves the scalar
+identities: $`r \cdot 𝟙 X` acts on the restriction as {lean}`r • 𝟙 (J.obj X)` acts on the original
+functor. -/
 theorem additiveWhiskeringLeft_obj_map_smul_id (R : Type*) [Semiring R] [Linear R D']
     [Linear R D] (F : D ⥤+ E) (J : D' ⥤ D) [J.Additive] [J.Linear R] (X : D') (r : R) :
     ((J.additiveWhiskeringLeft E).obj F).obj.map (r • 𝟙 X) = F.obj.map (r • 𝟙 (J.obj X)) :=
@@ -167,8 +173,8 @@ section SourceLinear
 
 attribute [local instance] sourceLinear
 
-/-- Restriction of additive functors along an `R`-linear functor `J` is `R`-linear for the linear
-structures `sourceLinear R` induced by the sources. -/
+/-- Restriction of additive functors along an {lean}`R`-linear functor {lean}`J` is {lean}`R`-linear
+for the linear structures $`\operatorname{sourceLinear}(R)` induced by the sources. -/
 instance additiveWhiskeringLeft_linear (R : Type*) [Ring R] [Linear R D'] [Linear R D]
     (J : D' ⥤ D) [J.Additive] [J.Linear R] : (J.additiveWhiskeringLeft E).Linear R where
   map_smul {F G} φ r := by

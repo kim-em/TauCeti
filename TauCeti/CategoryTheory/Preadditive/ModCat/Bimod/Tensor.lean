@@ -8,21 +8,23 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Lift
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Tensor products of bimodules over preadditive categories
 
-For a `(D, C)`-bimodule `M` and a `(C, E)`-bimodule `N`, the tensor product at
-`(d, e)` is the coend tensor of the right `C`-module `M(d, -)` and the left
-`C`-module `N(-, e)`. The two outer actions come from functoriality of the
-coend tensor. The same construction with a left `C`-module as the second
-factor gives a functor to left `D`-modules. The bimodule tensor product is the
-slice-wise lift `TauCeti.ModCat.Bimod.lift` of `ModCat.tensor`, and its one-sided version is
-`TauCeti.ModCat.Bimod.liftLeft` of `ModCat.tensor`.
+For a $`(D, C)`-bimodule $`M` and a $`(C, E)`-bimodule $`N`, the tensor product at $`(d, e)` is the
+coend tensor of the right $`C`-module $`M(d, -)` and the left $`C`-module $`N(-, e)`. The two outer
+actions come from functoriality of the coend tensor. The same construction with a left $`C`-module
+as the second factor gives a functor to left $`D`-modules. The bimodule tensor product is the
+slice-wise lift {name}`TauCeti.ModCat.Bimod.lift` of
+{name (full := TauCeti.ModCat.tensor)}`ModCat.tensor`, and its one-sided version is
+{name}`TauCeti.ModCat.Bimod.liftLeft` of {name (full := TauCeti.ModCat.tensor)}`ModCat.tensor`.
 
 Tensoring preserves small colimits separately in each factor. Tensoring
 a bimodule with a left representable recovers the corresponding left slice.
 
-See B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §6,
+See B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §6,
 pp. 26–29, especially the tensor product with operators preceding equation (5).
 -/
 
@@ -78,7 +80,7 @@ theorem tensorLeft_map_hom_app (M : Bimod.{w} D C) {F F' : ModCat.{w} C} (f : F 
   -- As for `tensorLeft_obj_obj_map`: the casts are identities that reduce away by definition.
   liftLeft_map_hom_app ModCat.tensor M f d
 
-/-- A morphism of `D` acts on a pure tensor through the left slice of `M`. -/
+/-- A morphism of {lean}`D` acts on a pure tensor through the left slice of {lean}`M`. -/
 -- Not a simp lemma: the simp lemma `tensorLeft_obj_obj_map` already unfolds the left-hand side.
 theorem tensorLeft_obj_obj_map_tmul (M : Bimod.{w} D C) (F : ModCat.{w} C) {d d' : Dᵒᵖ}
     (f : d ⟶ d') (c : C) (m : M.eval d.unop c) (y : F.obj.obj (op c)) :
@@ -86,7 +88,7 @@ theorem tensorLeft_obj_obj_map_tmul (M : Bimod.{w} D C) (F : ModCat.{w} C) {d d'
       ModCat.tmul (G := M.sliceRight d'.unop) c ((M.sliceLeft c).obj.map f m) y :=
   tensor_map_app_tmul ((rightSlices M).map f) F c (G := M.sliceRight d.unop) m y
 
-/-- A morphism of left `C`-modules acts on the second factor of a pure tensor. -/
+/-- A morphism of left {lean}`C`-modules acts on the second factor of a pure tensor. -/
 -- Not a simp lemma: the simp lemma `tensorLeft_map_hom_app` already unfolds the left-hand side.
 theorem tensorLeft_map_hom_app_tmul (M : Bimod.{w} D C) {F F' : ModCat.{w} C} (f : F ⟶ F')
     (d : Dᵒᵖ) (c : C) (m : M.eval d.unop c) (y : F.obj.obj (op c)) :
@@ -94,8 +96,8 @@ theorem tensorLeft_map_hom_app_tmul (M : Bimod.{w} D C) {F F' : ModCat.{w} C} (f
       ModCat.tmul (G := M.sliceRight d.unop) c m (f.hom.app (op c) y) :=
   tensor_obj_map_tmul (M.sliceRight d.unop) f c m y
 
-/-- Evaluating the left module obtained by tensoring with `M` is naturally isomorphic
-to tensoring with the corresponding right slice of `M`. -/
+/-- Evaluating the left module obtained by tensoring with {lean}`M` is naturally isomorphic
+to tensoring with the corresponding right slice of {lean}`M`. -/
 def tensorLeftCompEvaluationIso (M : Bimod.{w} D C) (d : D) :
     tensorLeft M ⋙ (additiveFunctor _ _).ι ⋙ (evaluation _ _).obj (op d) ≅
       ModCat.tensor.obj (M.sliceRight d) :=
@@ -112,8 +114,9 @@ theorem tensorLeftCompEvaluationIso_inv_app (M : Bimod.{w} D C) (d : D) (F : Mod
       eqToHom (tensorLeft_obj_obj_obj M F (op d)).symm :=
   liftLeftCompEvaluationIso_inv_app ModCat.tensor M d F
 
-/-- Under `tensorLeftCompEvaluationIso`, a morphism `a` of `Dᵒᵖ` acts on `M ⊗_C F` through the
-coend tensor applied to the map of right slices induced by `a`. -/
+/-- Under {name}`tensorLeftCompEvaluationIso`, a morphism {lean}`a` of $`D^{\mathrm{op}}` acts on
+$`M \otimes_C F` through the coend tensor applied to the map of right slices induced by {lean}`a`.
+-/
 theorem tensorLeftCompEvaluationIso_hom_naturality (M : Bimod.{w} D C) {d d' : Dᵒᵖ}
     (a : d ⟶ d') :
     whiskerLeft (tensorLeft M) (whiskerLeft (additiveFunctor _ _).ι ((evaluation _ _).map a)) ≫
@@ -132,8 +135,8 @@ acts on the first factor of each pure tensor. -/
 def tensorLeftMap {M M' : Bimod.{w} D C} (m : M ⟶ M') : tensorLeft M ⟶ tensorLeft M' :=
   liftLeftMap ModCat.tensor m
 
-/-- At `d`, the transformation induced by a bimodule morphism is the coend tensor applied to its
-right slice map at `d`. -/
+/-- At {lean}`d`, the transformation induced by a bimodule morphism is the coend tensor applied to
+its right slice map at {lean}`d`. -/
 -- Not a simp lemma: it would rewrite the left-hand side of `tensorLeftMap_app_hom_app_tmul`.
 theorem tensorLeftMap_app_hom_app {M M' : Bimod.{w} D C} (m : M ⟶ M') (F : ModCat.{w} C)
     (d : Dᵒᵖ) :
@@ -156,7 +159,7 @@ theorem tensorLeftMap_app_hom_app_tmul {M M' : Bimod.{w} D C} (m : M ⟶ M') (F 
   (ConcreteCategory.congr_hom (liftLeftMap_app_hom_app ModCat.tensor m F d) _).trans
     (ModCat.tensor_map_app_tmul ((LinearBimod.sliceRightFunctor d.unop).map m) F c x y)
 
-/-- Two transformations out of `tensorLeft M` agree if they agree on all pure tensors. -/
+/-- Two transformations out of {lean}`tensorLeft M` agree if they agree on all pure tensors. -/
 theorem tensorLeft_hom_ext {M : Bimod.{w} D C} {G : ModCat.{w} C ⥤ ModCat.{w} D}
     {α β : tensorLeft M ⟶ G}
     (h : ∀ (F : ModCat.{w} C) (d : Dᵒᵖ) (c : C) (x : M.eval d.unop c) (y : F.obj.obj (op c)),
@@ -205,8 +208,8 @@ theorem tensoringLeft_map {M M' : Bimod.{w} D C} (m : M ⟶ M') :
     tensoringLeft.map m = tensorLeftMap m :=
   (rfl)
 
-/-- Tensor a `(D, C)`-bimodule with a `(C, E)`-bimodule over `C`. At `(d, e)` this uses the
-right `C`-module at `d` and the left `C`-module at `e`. -/
+/-- Tensor a $`(D, C)`-bimodule with a $`(C, E)`-bimodule over {lean}`C`. At $`(d, e)` this uses the
+right {lean}`C`-module at $`d` and the left {lean}`C`-module at $`e`. -/
 def tensor : Bimod.{w} D C ⥤ Bimod.{w} C E ⥤ Bimod.{w} D E :=
   lift ModCat.tensor
 
@@ -262,7 +265,7 @@ private def tmulLinear (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D) (c : C) (
   (ModCat.tmulLinear (G := M.sliceRight d) (F := N.sliceLeft e) c).compr₂
     (eqToHom (tensor_eval M N d e).symm).hom.toIntLinearMap
 
-/-- The class of a pure tensor at the middle object `c`. -/
+/-- The class of a pure tensor at the middle object {lean}`c`. -/
 def tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D) (c : C) (e : E)
     (x : M.eval d c) (y : N.eval c e) : ((tensor.obj M).obj N).eval d e :=
   tmulLinear M N d c e x y
@@ -283,7 +286,7 @@ theorem tensor_eval_tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D) (c : C)
   rw [tmul_eq]
   exact ConcreteCategory.congr_hom (eqToIso (tensor_eval M N d e).symm).hom_inv_id _
 
-/-- Extend balanced bilinear maps to a homomorphism from the tensor evaluated at `(d, e)`. -/
+/-- Extend balanced bilinear maps to a homomorphism from the tensor evaluated at $`(d, e)`. -/
 def tensorEvalDesc {M : Bimod.{w} D C} {N : Bimod.{w} C E} {d : D} {e : E}
     {A : AddCommGrpCat.{w}} (b : ∀ c : C, M.eval d c →ₗ[ℤ] N.eval c e →ₗ[ℤ] A)
     (hb : ∀ ⦃c c' : C⦄ (f : c ⟶ c') (x : M.eval d c) (y : N.eval c' e),
@@ -422,7 +425,8 @@ theorem tensor_obj_obj_map_tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E)
   exact (congrArg ((ModCat.tensor.map α).app (N.sliceLeft e') ≫
     eqToHom (tensor_eval M N d e').symm) h₁).trans (congrArg _ h₂)
 
-/-- On a pure tensor, the right `E`-action on `(M ⊗_C N)(d, -)` acts on the second factor. -/
+/-- On a pure tensor, the right {lean}`E`-action on $`(M \otimes_C N)(d, -)` acts on the second
+factor. -/
 -- Not a simp lemma: the simp lemma `LinearBimod.sliceRight_obj_map` already unfolds the
 -- left-hand side.
 theorem tensor_sliceRight_map_tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : D) (c : C)
@@ -436,7 +440,8 @@ theorem tensor_sliceRight_map_tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E) (d : 
   -- apply that `rfl`-lemma and the sides are identified by unfolding.
   rfl
 
-/-- On a pure tensor, the left `D`-action on `(M ⊗_C N)(-, e)` acts on the first factor. -/
+/-- On a pure tensor, the left {lean}`D`-action on $`(M \otimes_C N)(-, e)` acts on the first
+factor. -/
 -- Not a simp lemma: the simp lemma `LinearBimod.sliceLeft_obj_map` already unfolds the
 -- left-hand side.
 theorem tensor_sliceLeft_map_tmul (M : Bimod.{w} D C) (N : Bimod.{w} C E) {d d' : Dᵒᵖ}
@@ -480,7 +485,7 @@ instance (N : Bimod.{w} C E) : PreservesColimitsOfSize.{w, w} ((tensor (D := D))
 
 end Tensor
 
-/-- Tensoring with the representable at `c` recovers the left slice at `c`. -/
+/-- Tensoring with the representable at {lean}`c` recovers the left slice at {lean}`c`. -/
 def tensorLeftYonedaIso [EssentiallySmall.{v₂} C] (M : Bimod.{v₂} D C) (c : C) :
     (tensorLeft M).obj ((yoneda C).obj c) ≅ M.sliceLeft c :=
   ObjectProperty.isoMk _

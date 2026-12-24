@@ -9,24 +9,26 @@ public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Special
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.Approximation
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Special approximations from relative generators and cogenerators
 
-Write `Y` for the positive right Ext orthogonal of `W` and `X` for the positive left Ext
-orthogonal of `Y`. Suppose every object of `Y` is a quotient of an object of `W` with kernel
-in `Y`. The Auslander–Buchweitz sequences of an object with a finite `Y`-coresolution
-give a special right `X`-approximation and a special left `Y`-approximation.
+Write $`Y` for the positive right Ext orthogonal of $`W` and $`X` for the positive left Ext
+orthogonal of $`Y`. Suppose every object of $`Y` is a quotient of an object of $`W` with kernel
+in $`Y`. The Auslander–Buchweitz sequences of an object with a finite $`Y`-coresolution
+give a special right $`X`-approximation and a special left $`Y`-approximation.
 
-If `W` is closed under retracts, a length-`n` coresolution of `M` by `Y` can be replaced
-by one of the same length by `W` whenever `Ext¹(M, Y)` vanishes on `Y`. In particular this
-applies to every object of `X`, even without self-orthogonality of `W`. The dual assertions
+If $`W` is closed under retracts, a length-$`n` coresolution of $`M` by $`Y` can be replaced by one
+of the same length by $`W` whenever $`\operatorname{Ext}^1(M, Y)` vanishes on $`Y`. In particular
+this applies to every object of $`X`, even without self-orthogonality of $`W`. The dual assertions
 concern resolutions and relative cogenerators.
 
 ## References
 
 * M. Auslander and R.-O. Buchweitz, *The homological theory of maximal Cohen-Macaulay
   approximations*, Mémoires de la Société Mathématique de France 38 (1989), Theorem 1.1.
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
 -/
 
@@ -87,8 +89,9 @@ theorem exists_shortExact_isLeftApproximation_of_hasFiniteCoresolution
 
 variable [W.IsStableUnderRetracts]
 
-/-- For a retract-closed relative generator `W` of its right orthogonal, degree-one left
-orthogonality to that class suffices to replace a coresolution by one of the same length by `W`. -/
+/-- For a retract-closed relative generator {lean}`W` of its right orthogonal, degree-one left
+orthogonality to that class suffices to replace a coresolution by one of the same length by
+{lean}`W`. -/
 theorem hasFiniteCoresolutionOfLength_of_extLeftOrthogonal_one_positiveExtRightOrthogonal
     (hX : W.positiveExtRightOrthogonal.{w}.extLeftOrthogonal 1 M)
     (hM : W.positiveExtRightOrthogonal.{w}.op.hasFiniteResolutionOfLength n (op M)) :
@@ -169,8 +172,9 @@ theorem exists_shortExact_isRightApproximation_of_hasFiniteResolution
 
 variable [W.IsStableUnderRetracts]
 
-/-- For a retract-closed relative cogenerator `W` of its left orthogonal, degree-one right
-orthogonality to that class suffices to replace a resolution by one of the same length by `W`. -/
+/-- For a retract-closed relative cogenerator {lean}`W` of its left orthogonal, degree-one right
+orthogonality to that class suffices to replace a resolution by one of the same length by {lean}`W`.
+-/
 theorem hasFiniteResolutionOfLength_of_extRightOrthogonal_one_positiveExtLeftOrthogonal
     (hX : W.positiveExtLeftOrthogonal.{w}.extRightOrthogonal 1 M)
     (hM : W.positiveExtLeftOrthogonal.{w}.hasFiniteResolutionOfLength n M) :

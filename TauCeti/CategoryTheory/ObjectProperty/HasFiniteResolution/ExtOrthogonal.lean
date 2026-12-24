@@ -8,11 +8,13 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Positive Ext orthogonals and finite resolutions
 
-A length-`n` resolution by objects in the positive left Ext orthogonal gives left orthogonality
-in every degree greater than `n`. Dually, a coresolution by objects in the positive right Ext
+A length-$`n` resolution by objects in the positive left Ext orthogonal gives left orthogonality
+in every degree greater than $`n`. Dually, a coresolution by objects in the positive right Ext
 orthogonal gives right orthogonality above its length.
 
 The positive left Ext orthogonal is closed under finite coresolutions, and the positive right Ext
@@ -24,7 +26,7 @@ or coresolves.
 
 ## References
 
-* H. Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* H. Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   Lemma 7.1.6, for the two intersection identities.
 -/
 
@@ -38,8 +40,8 @@ open Abelian Opposite
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] (P : ObjectProperty C)
 
-/-- A resolution by objects in the positive left Ext orthogonal of `P` gives left Ext
-orthogonality to `P` in all degrees above the resolution length. -/
+/-- A resolution by objects in the positive left Ext orthogonal of {lean}`P` gives left Ext
+orthogonality to {lean}`P` in all degrees above the resolution length. -/
 theorem extLeftOrthogonal_of_hasFiniteResolutionOfLength {W : ObjectProperty C} {n j : ℕ} {M : C}
     (h : W.hasFiniteResolutionOfLength n M) (hW : W ≤ P.positiveExtLeftOrthogonal.{w})
     (hj : n < j) : P.extLeftOrthogonal.{w} j M := by
@@ -54,8 +56,8 @@ theorem extLeftOrthogonal_of_hasFiniteResolutionOfLength {W : ObjectProperty C} 
       (Nat.one_add (d + k + 1))
     rw [extLeftOrthogonal_iff.1 ih hX e', Ext.comp_zero]
 
-/-- A coresolution by objects in the positive right Ext orthogonal of `P` gives right Ext
-orthogonality to `P` in all degrees above the coresolution length. -/
+/-- A coresolution by objects in the positive right Ext orthogonal of {lean}`P` gives right Ext
+orthogonality to {lean}`P` in all degrees above the coresolution length. -/
 theorem extRightOrthogonal_of_hasFiniteCoresolutionOfLength {W : ObjectProperty C} {n j : ℕ}
     {M : Cᵒᵖ} (h : W.op.hasFiniteResolutionOfLength n M)
     (hW : W ≤ P.positiveExtRightOrthogonal.{w}) (hj : n < j) :
@@ -91,8 +93,8 @@ theorem hasFiniteResolution_positiveExtRightOrthogonal_le :
   | succ S _ hS h₂ _ ih =>
     exact positiveExtRightOrthogonal_prop_X₃_of_shortExact hS ih h₂
 
-/-- Passing to objects with finite coresolutions by objects satisfying `P` preserves the positive
-right Ext orthogonal of `P`. -/
+/-- Passing to objects with finite coresolutions by objects satisfying {lean}`P` preserves the
+positive right Ext orthogonal of {lean}`P`. -/
 @[simp]
 theorem positiveExtRightOrthogonal_hasFiniteCoresolution :
     (P.op.hasFiniteResolution.unop).positiveExtRightOrthogonal.{w} =
@@ -105,8 +107,8 @@ theorem positiveExtRightOrthogonal_hasFiniteCoresolution :
       (op_monotone P.le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal))).trans
       P.positiveExtRightOrthogonal.hasFiniteCoresolution_positiveExtLeftOrthogonal_le
 
-/-- Passing to objects with finite resolutions by objects satisfying `P` preserves the positive
-left Ext orthogonal of `P`. -/
+/-- Passing to objects with finite resolutions by objects satisfying {lean}`P` preserves the
+positive left Ext orthogonal of {lean}`P`. -/
 @[simp]
 theorem positiveExtLeftOrthogonal_hasFiniteResolution :
     P.hasFiniteResolution.positiveExtLeftOrthogonal.{w} = P.positiveExtLeftOrthogonal.{w} := by
@@ -116,22 +118,22 @@ theorem positiveExtLeftOrthogonal_hasFiniteResolution :
     exact (hasFiniteResolution.monotone P.le_positiveExtRightOrthogonal_positiveExtLeftOrthogonal)
       |>.trans P.positiveExtLeftOrthogonal.hasFiniteResolution_positiveExtRightOrthogonal_le
 
-/-- Finite `P`-coresolutions lie in the positive left orthogonal of the positive right
-orthogonal of `P`. -/
+/-- Finite {lean}`P`-coresolutions lie in the positive left orthogonal of the positive right
+orthogonal of {lean}`P`. -/
 theorem hasFiniteCoresolution_le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal :
     P.op.hasFiniteResolution.unop ≤ P.positiveExtRightOrthogonal.{w}.positiveExtLeftOrthogonal := by
   simpa only [positiveExtRightOrthogonal_hasFiniteCoresolution] using
     P.op.hasFiniteResolution.unop.le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal.{w}
 
-/-- Finite `P`-resolutions lie in the positive right orthogonal of the positive left
-orthogonal of `P`. -/
+/-- Finite {lean}`P`-resolutions lie in the positive right orthogonal of the positive left
+orthogonal of {lean}`P`. -/
 theorem hasFiniteResolution_le_positiveExtRightOrthogonal_positiveExtLeftOrthogonal :
     P.hasFiniteResolution ≤ P.positiveExtLeftOrthogonal.{w}.positiveExtRightOrthogonal := by
   simpa only [positiveExtLeftOrthogonal_hasFiniteResolution] using
     P.hasFiniteResolution.le_positiveExtRightOrthogonal_positiveExtLeftOrthogonal.{w}
 
-/-- A length-`n` coresolution by `P` gives membership in the positive left Ext orthogonal
-of the positive right Ext orthogonal of `P`. -/
+/-- A length-{lean}`n` coresolution by {lean}`P` gives membership in the positive left Ext
+orthogonal of the positive right Ext orthogonal of {lean}`P`. -/
 theorem positiveExtLeftOrthogonal_positiveExtRightOrthogonal_of_hasFiniteCoresolutionOfLength
     {n : ℕ} {M : C}
     (h : P.op.hasFiniteResolutionOfLength n (op M)) :
@@ -139,8 +141,8 @@ theorem positiveExtLeftOrthogonal_positiveExtRightOrthogonal_of_hasFiniteCoresol
   P.hasFiniteCoresolution_le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal M
     (hasFiniteResolutionOfLength.le_hasFiniteResolution _ h)
 
-/-- A length-`n` resolution by `P` gives membership in the positive right Ext orthogonal
-of the positive left Ext orthogonal of `P`. -/
+/-- A length-{lean}`n` resolution by {lean}`P` gives membership in the positive right Ext orthogonal
+of the positive left Ext orthogonal of {lean}`P`. -/
 theorem positiveExtRightOrthogonal_positiveExtLeftOrthogonal_of_hasFiniteResolutionOfLength
     {n : ℕ} {M : C}
     (h : P.hasFiniteResolutionOfLength n M) :
@@ -150,9 +152,9 @@ theorem positiveExtRightOrthogonal_positiveExtLeftOrthogonal_of_hasFiniteResolut
 
 variable [P.IsStableUnderRetracts]
 
-/-- For retract-closed, self-orthogonal `P`, the objects with a finite coresolution by objects
-satisfying `P` that also lie in the positive right Ext orthogonal of `P` are exactly those
-satisfying `P`. -/
+/-- For retract-closed, self-orthogonal {lean}`P`, the objects with a finite coresolution by objects
+satisfying {lean}`P` that also lie in the positive right Ext orthogonal of {lean}`P` are exactly
+those satisfying {lean}`P`. -/
 theorem hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq_self
     (hP : P ≤ P.positiveExtRightOrthogonal.{w}) :
     P.op.hasFiniteResolution.unop ⊓ P.positiveExtRightOrthogonal.{w} = P := by
@@ -171,9 +173,9 @@ theorem hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq_self
       (extRightOrthogonal_iff.1 (positiveExtRightOrthogonal_iff.1 he 0) h₃) (𝟙 _)
     exact P.prop_of_retract ⟨S.g.unop, r, hr⟩ h₂
 
-/-- For retract-closed, self-orthogonal `P`, the objects with a finite resolution by objects
-satisfying `P` that also lie in the positive left Ext orthogonal of `P` are exactly those
-satisfying `P`. -/
+/-- For retract-closed, self-orthogonal {lean}`P`, the objects with a finite resolution by objects
+satisfying {lean}`P` that also lie in the positive left Ext orthogonal of {lean}`P` are exactly
+those satisfying {lean}`P`. -/
 theorem hasFiniteResolution_inf_positiveExtLeftOrthogonal_eq_self
     (hP : P ≤ P.positiveExtLeftOrthogonal.{w}) :
     P.hasFiniteResolution ⊓ P.positiveExtLeftOrthogonal.{w} = P := by

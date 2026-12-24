@@ -9,18 +9,20 @@ public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.Abelian
 import TauCeti.Algebra.Homology.Ext.Efface
 
+set_option doc.verso true
+
 /-!
 # Ext orthogonals of resolving and coresolving subcategories
 
-The degree-one right orthogonal of a resolving subcategory of an abelian category equals
-its positive right orthogonal. Dually, the degree-one and positive left orthogonals of a
-coresolving subcategory coincide. To lower the degree of an Ext class, refine an epimorphism
-that kills it by an epimorphism from the resolving subcategory. The kernel of the composite
-lies in the subcategory, so the long exact sequence reduces vanishing by one degree.
-This is the generating case of Positselski and Stovicek's Lemma 7.1, which requires only
-self-generation and closure under kernels of admissible epimorphisms, with a dual statement.
-The module `TauCeti.CategoryTheory.Exact.ExtOrthogonal.Presentation` gives a separate criterion
-for an object property whose objects admit suitable projective or injective presentations.
+The degree-one right orthogonal of a resolving subcategory of an abelian category equals its
+positive right orthogonal. Dually, the degree-one and positive left orthogonals of a coresolving
+subcategory coincide. To lower the degree of an Ext class, refine an epimorphism that kills it by an
+epimorphism from the resolving subcategory. The kernel of the composite lies in the subcategory, so
+the long exact sequence reduces vanishing by one degree. This is the generating case of Positselski
+and Stovicek's Lemma 7.1, which requires only self-generation and closure under kernels of
+admissible epimorphisms, with a dual statement. The module
+{module -checked}`TauCeti.CategoryTheory.Exact.ExtOrthogonal.Presentation` gives a separate
+criterion for an object property whose objects admit suitable projective or injective presentations.
 
 The positive left orthogonal of any object property is resolving precisely when every object
 is a quotient of an object in the orthogonal. This holds in particular when there are enough
@@ -33,9 +35,9 @@ the approximation sequences, as in his Lemma 7.1.12.
 * Leonid Positselski and Jan Stovicek, *Flat quasi-coherent sheaves as directed colimits, and
   quasi-coherent cotorsion periodicity*, Algebras and Representation Theory 27 (2024),
   Lemma 7.1, pp. 2283–2284.
-* Maurice Auslander and Idun Reiten, *Applications of contravariantly finite subcategories*,
+* Maurice Auslander and Idun Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §3, Lemmas 3.1(a) and 3.2(a).
-* Henning Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* Henning Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   §7.1, Lemma 7.1.12, for resolving and coresolving classes in a cotorsion pair.
 -/
 

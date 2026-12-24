@@ -10,11 +10,13 @@ public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 import TauCeti.CategoryTheory.MorphismProperty.LiftingProperty
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
 
+set_option doc.verso true
+
 /-!
 # Cofree modules over an internal monoid
 
-Suppose tensoring on the left by the monoid object `A` admits a right adjoint.
-The internal hom from `A` then carries a left action by precomposition with
+Suppose tensoring on the left by the monoid object $`A` admits a right adjoint.
+The internal hom from $`A` then carries a left action by precomposition with
 right multiplication. This gives a right adjoint to the forgetful functor on
 left modules. Evaluation at the unit is the counit.
 -/
@@ -64,7 +66,8 @@ def cofreeModObj (Y : C) : ModObj A (A ⟶[C] Y) where
       ModObj.mul_smul_self_assoc A (A ⊗ (A ⟶[C] Y)), Iso.inv_hom_id_assoc]
     rw [freeMod_smul, ← whiskerLeft_comp_assoc, Iso.hom_inv_id_assoc]
 
-/-- The cofree left module functor. Its underlying object at `Y` is the internal hom from `A`. -/
+/-- The cofree left module functor. Its underlying object at $`Y` is the internal hom from
+{lean}`A`. -/
 abbrev cofreeMod : C ⥤ Mod C A where
   obj Y := { X := A ⟶[C] Y, mod := cofreeModObj A Y }
   map {Y Z} f := Mod.Hom.mk' ((ihom A).map f) (by
@@ -216,7 +219,7 @@ lemma cofreeModAdjunction_counit_app (Y : C) :
   refine (cofreeModHomEquiv_symm_apply A ((cofreeMod A).obj Y) Y (𝟙 _)).trans ?_
   rw [Mod.id_hom', Category.id_comp]
 
-/-- Forgetting modules preserves left lifting against maps whose cofree maps lie over `T`. -/
+/-- Forgetting modules preserves left lifting against maps whose cofree maps lie over {lean}`T`. -/
 theorem llp_inverseImage_ihom_hom_of_llp {Q X : Mod C A} (q : Q ⟶ X) (T : MorphismProperty C)
     (hq : (T.inverseImage (Mod.forget A)).llp q) : (T.inverseImage (ihom A)).llp q.hom :=
   -- The identity witness uses the definitional equality cofreeMod A ⋙ Mod.forget A = ihom A.

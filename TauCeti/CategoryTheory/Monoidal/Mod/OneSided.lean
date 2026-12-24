@@ -8,53 +8,70 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
 public import TauCeti.CategoryTheory.Monoidal.Mod.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bimodules and one-sided modules
 
-Let `A` and `B` be monoid objects in a monoidal category `C`. Right `B`-modules in `C` are encoded
-as left modules over the monoid object `mop B.X` of the monoidal opposite `Cᴹᵒᵖ`, that is, as
-objects of `Mod Cᴹᵒᵖ (mop B.X)`: an action `mop B.X ⊗ mop M ⟶ mop M` in `Cᴹᵒᵖ` is an action
-`M ⊗ B.X ⟶ M` in `C`. No braiding is needed, and none is used.
+Let $`A` and $`B` be monoid objects in a monoidal category $`C`. Right $`B`-modules in $`C` are
+encoded as left modules over the monoid object $`\operatorname{mop}(B)` of the monoidal opposite
+{forward_lean}`Cᴹᵒᵖ`, that is, as objects of
+$`\operatorname{Mod}(C^{\mathrm{mop}}, \operatorname{mop}(B))` (with $`B` standing for its carrier):
+an action
+$`\operatorname{mop}(B) \otimes \operatorname{mop}(M) \longrightarrow \operatorname{mop}(M)` (with
+$`B` standing for its carrier) in {forward_lean}`Cᴹᵒᵖ` is an action $`M \otimes B \longrightarrow M`
+(with $`B` standing for its carrier) in $`C`. No braiding is needed, and none is used.
 
-For arbitrary `A` and `B`, `Bimod.toRightMod` forgets the left action of an `A`-`B`-bimodule,
-complementing `Bimod.toLeftMod`, and the regular bimodule is the regular module on either side.
-These declarations live here rather than next to `Bimod.toLeftMod`, because the right-hand side
-needs `Cᴹᵒᵖ` and its monoid objects, which that widely imported file does not import.
+For arbitrary $`A` and $`B`, {forward}`Bimod.toRightMod` forgets the left action of an
+$`A`-$`B`-bimodule, complementing {name (full := CategoryTheory.Bimod.toLeftMod)}`Bimod.toLeftMod`,
+and the regular bimodule is the regular module on either side. These declarations live here rather
+than next to {name (full := CategoryTheory.Bimod.toLeftMod)}`Bimod.toLeftMod`, because the
+right-hand side needs {forward_lean}`Cᴹᵒᵖ` and its monoid objects, which that widely imported file
+does not import.
 
 This file then identifies one-sided modules with bimodules over the trivial monoid, whose action on
-any bimodule is forced to be a unitor (`Bimod.actLeft_eq_leftUnitor`,
-`Bimod.actRight_eq_rightUnitor`):
+any bimodule is forced to be a unitor ({forward}`Bimod.actLeft_eq_leftUnitor`,
+{forward}`Bimod.actRight_eq_rightUnitor`):
 
-```text
+```
 Bimod A 𝟙 ≌ Mod C A.X,      Bimod 𝟙 B ≌ Mod Cᴹᵒᵖ (mop B.X),      Bimod 𝟙 𝟙 ≌ C.
 ```
 
 These equivalences are the comparison through which the relative tensor products of Mathlib's
-bicategory of bimodules, `Bimod.tensorBimod`, can be transported to one-sided modules when `C` has
-coequalizers preserved by tensoring on either side: the tensor product over `A` of a right
-`A`-module with an `A`-`B`-bimodule is then a right `B`-module, and the tensor product over `A` of a
-right `A`-module with a left `A`-module an object of `C`. This file does not construct that
+bicategory of bimodules, {name}`Bimod.tensorBimod`, can be transported to one-sided modules when
+$`C` has coequalizers preserved by tensoring on either side: the tensor product over $`A` of a right
+$`A`-module with an $`A`-$`B`-bimodule is then a right $`B`-module, and the tensor product over $`A`
+of a right $`A`-module with a left $`A`-module an object of $`C`. This file does not construct that
 transport.
 
-The trivial monoid is written `Mon.mk (𝟙_ C)`, which is `Mon.trivial C` by definition, so that its
-carrier is reducibly `𝟙_ C` and the unitors are its actions on the nose.
+The trivial monoid is written {name (full := CategoryTheory.Mon.mk)}`Mon.mk` applied to $`𝟙_C`,
+which is {name (full := CategoryTheory.Mon.trivial)}`Mon.trivial` of $`C` by definition, so that its
+carrier is reducibly $`𝟙_C` and the unitors are its actions on the nose.
 
 ## Main definitions
 
-* `Bimod.toRightMod`: forget the left action of an `A`-`B`-bimodule, retaining its right
-  `B`-module as an object of `Mod Cᴹᵒᵖ (mop B.X)`; it complements `Bimod.toLeftMod`.
-* `Bimod.toLeftModRegularIso` and `Bimod.toRightModRegularIso`: the regular bimodule is the
-  regular left module and the regular right module.
-* `Bimod.ofLeftMod` and `Bimod.ofRightMod`: a left (resp. right) module as a bimodule on which the
-  trivial monoid acts on the other side by the right (resp. left) unitor.
-* `Bimod.leftModEquivalence`: `Bimod A (Mon.mk (𝟙_ C)) ≌ Mod C A.X`.
-* `Bimod.rightModEquivalence`: `Bimod (Mon.mk (𝟙_ C)) B ≌ Mod Cᴹᵒᵖ (mop B.X)`.
-* `Bimod.ofObj` and `Bimod.trivialEquivalence`: `Bimod (Mon.mk (𝟙_ C)) (Mon.mk (𝟙_ C)) ≌ C`.
+* {forward}`Bimod.toRightMod`: forget the left action of an $`A`-$`B`-bimodule, retaining its right
+  $`B`-module as an object of $`\operatorname{Mod}(C^{\mathrm{mop}}, \operatorname{mop}(B))` (with
+  $`B` standing for its carrier); it complements
+  {name (full := CategoryTheory.Bimod.toLeftMod)}`Bimod.toLeftMod`.
+* {forward}`Bimod.toLeftModRegularIso` and {forward}`Bimod.toRightModRegularIso`: the regular
+  bimodule is the regular left module and the regular right module.
+* {forward}`Bimod.ofLeftMod` and {forward}`Bimod.ofRightMod`: a left (resp. right) module as a
+  bimodule on which the trivial monoid acts on the other side by the right (resp. left) unitor.
+* {forward}`Bimod.leftModEquivalence`: the equivalence of categories
+  $`\operatorname{Bimod}(A, \mathbf{1}) \simeq \operatorname{Mod}(C, A)`, with $`\mathbf{1}` the
+  trivial monoid and $`A` on the right standing for its carrier.
+* {forward}`Bimod.rightModEquivalence`: the equivalence of categories
+  $`\operatorname{Bimod}(\mathbf{1}, B) \simeq \operatorname{Mod}(C^{\mathrm{mop}}, \operatorname{mop}(B))`,
+  with $`B` on the right standing for its carrier.
+* {forward}`Bimod.ofObj` and {forward}`Bimod.trivialEquivalence`: the equivalence of categories
+  $`\operatorname{Bimod}(\mathbf{1}, \mathbf{1}) \simeq C`.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor Categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Sections 7.8 and 7.11.
 -/
 
@@ -72,8 +89,8 @@ section General
 
 variable (A B : Mon C)
 
-/-- Forget the left action of a bimodule, retaining its right `B`-module as a left module over
-`mop B.X` in the monoidal opposite. -/
+/-- Forget the left action of a bimodule, retaining its right {lean}`B`-module as a left module over
+{lean}`mop B.X` in the monoidal opposite. -/
 -- The axioms are the bimodule's right-action axioms read through `unmop`: whiskering, associators
 -- and the unit and multiplication of `mopMonObj` in `Cᴹᵒᵖ` are defined as the `mop` of the
 -- corresponding `C`-side morphisms, so both sides agree by definition. A `simp` proof through
@@ -92,7 +109,7 @@ abbrev toRightMod : Bimod A B ⥤ Mod Cᴹᵒᵖ (mop B.X) where
 @[simp]
 theorem toRightMod_obj_X (M : Bimod A B) : ((toRightMod A B).obj M).X = mop M.X := (rfl)
 
-/-- The action of `mop B.X` is the right action of the bimodule. -/
+/-- The action of {lean}`mop B.X` is the right action of the bimodule. -/
 @[simp]
 theorem toRightMod_smul (M : Bimod A B) :
     ((toRightMod A B).obj M).mod.smul = M.actRight.mop := (rfl)
@@ -147,8 +164,8 @@ section LeftMod
 
 variable (A : Mon C)
 
-/-- A left `A`-module as an `A`-bimodule over the trivial monoid on the right, which acts by the
-right unitor. -/
+/-- A left {lean}`A`-module as an {lean}`A`-bimodule over the trivial monoid on the right, which
+acts by the right unitor. -/
 abbrev ofLeftMod : Mod C A.X ⥤ Bimod A (Mon.mk (𝟙_ C)) where
   obj M :=
     { X := M.X
@@ -179,7 +196,7 @@ theorem ofLeftMod_obj_actRight (M : Mod C A.X) :
 theorem ofLeftMod_map_hom {M N : Mod C A.X} (f : M ⟶ N) : ((ofLeftMod A).map f).hom = f.hom :=
   (rfl)
 
-/-- Bimodules over `A` and the trivial monoid are left `A`-modules. -/
+/-- Bimodules over {lean}`A` and the trivial monoid are left {lean}`A`-modules. -/
 @[expose] def leftModEquivalence : Bimod A (Mon.mk (𝟙_ C)) ≌ Mod C A.X where
   functor := Bimod.toLeftMod A (Mon.mk (𝟙_ C))
   inverse := ofLeftMod A
@@ -216,8 +233,8 @@ section RightMod
 
 variable (B : Mon C)
 
-/-- A right `B`-module, given as a left module over `mop B.X` in the monoidal opposite, as a
-bimodule over the trivial monoid on the left, which acts by the left unitor. -/
+/-- A right {lean}`B`-module, given as a left module over {lean}`mop B.X` in the monoidal opposite,
+as a bimodule over the trivial monoid on the left, which acts by the left unitor. -/
 -- As for `Bimod.toRightMod`, the right-action axioms are the module axioms of `M` read through
 -- `mop`, by definition of the monoidal structure of `Cᴹᵒᵖ` and of `mopMonObj`. A `simp` proof
 -- fails: `simp` turns the goal into `η.mop ▷ M.X ≫ γ = (λ_ M.X).hom`, but Mathlib's simp lemmas for
@@ -254,7 +271,7 @@ theorem ofRightMod_obj_actRight (M : Mod Cᴹᵒᵖ (mop B.X)) :
 theorem ofRightMod_map_hom {M N : Mod Cᴹᵒᵖ (mop B.X)} (f : M ⟶ N) :
     ((ofRightMod B).map f).hom = f.hom.unmop := (rfl)
 
-/-- Bimodules over the trivial monoid and `B` are right `B`-modules. -/
+/-- Bimodules over the trivial monoid and {lean}`B` are right {lean}`B`-modules. -/
 @[expose] def rightModEquivalence : Bimod (Mon.mk (𝟙_ C)) B ≌ Mod Cᴹᵒᵖ (mop B.X) where
   functor := toRightMod (Mon.mk (𝟙_ C)) B
   inverse := ofRightMod B
@@ -296,7 +313,7 @@ section Unit
 
 variable (C)
 
-/-- An object of `C` as a bimodule over the trivial monoid, acting by the unitors. -/
+/-- An object of {lean}`C` as a bimodule over the trivial monoid, acting by the unitors. -/
 abbrev ofObj : C ⥤ Bimod (Mon.mk (𝟙_ C)) (Mon.mk (𝟙_ C)) where
   obj X :=
     { X := X
@@ -324,7 +341,7 @@ theorem ofObj_obj_actRight (X : C) : ((ofObj C).obj X).actRight = (ρ_ X).hom :=
 @[simp]
 theorem ofObj_map_hom {X Y : C} (f : X ⟶ Y) : ((ofObj C).map f).hom = f := (rfl)
 
-/-- Bimodules over the trivial monoid are the objects of `C`. -/
+/-- Bimodules over the trivial monoid are the objects of {lean}`C`. -/
 @[expose] def trivialEquivalence : Bimod (Mon.mk (𝟙_ C)) (Mon.mk (𝟙_ C)) ≌ C where
   functor := forget (Mon.mk (𝟙_ C)) (B := Mon.mk (𝟙_ C))
   inverse := ofObj C

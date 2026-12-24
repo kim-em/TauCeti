@@ -7,62 +7,71 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Substitution
 public import TauCeti.CategoryTheory.Quotient.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monoidal categories presented by generators and relations
 
-A *presentation* of a monoidal category consists of a tensor signature `S` (generating objects,
-and generating morphisms, or coupons, between tensor words in them) together with a family
-`R : HomRel S.FreeMonoidal` of typed equations between morphisms of the free monoidal category
-on `S`. The monoidal category `S.Presented R` it presents is the quotient of
-`TauCeti.TensorSignature.FreeMonoidal S` by the least congruence which contains `R` and is
-compatible with the monoidal structure: the quotient category by the monoidal closure
-`HomRel.MonoidalClosure R`, with the monoidal structure descended to it. Only the equations `R`
-are imposed beyond the axioms of a monoidal category; with `R` empty, distinct composites of
-coupons stay distinct.
+A _presentation_ of a monoidal category consists of a tensor signature $`S` (generating objects, and
+generating morphisms, or coupons, between tensor words in them) together with a family
+{forward_lean (ns := TauCeti)}`(R : HomRel (TensorSignature.FreeMonoidal S))` of typed equations
+between morphisms of the free monoidal category on $`S`. The monoidal category
+{forward_lean (ns := TauCeti)}`TensorSignature.Presented S R` it presents is the quotient of
+{forward_lean}`TauCeti.TensorSignature.FreeMonoidal S` by the least congruence which contains $`R`
+and is compatible with the monoidal structure: the quotient category by the monoidal closure
+$`\operatorname{MonoidalClosure}(R)`, with the monoidal structure descended to it. Only the
+equations $`R` are imposed beyond the axioms of a monoidal category; with $`R` empty, distinct
+composites of coupons stay distinct.
 
 Its universal property is that of the free monoidal category restricted to the interpretations
-satisfying the equations: a choice of images of the generating objects and coupons in an
-arbitrary (not necessarily strict) monoidal category `D` whose induced strong monoidal functor
-`TauCeti.TensorSignature.FreeMonoidal.lift` identifies the two sides of every equation of `R`
-factors through a strong monoidal functor `S.Presented R ⥤ D`, which is unique up to a unique
-monoidal natural isomorphism extending given isomorphisms on the generating objects.
+satisfying the equations: a choice of images of the generating objects and coupons in an arbitrary
+(not necessarily strict) monoidal category $`D` whose induced strong monoidal functor
+{name}`TauCeti.TensorSignature.FreeMonoidal.lift` identifies the two sides of every equation of $`R`
+factors through a strong monoidal functor from
+{forward_lean (ns := TauCeti)}`TensorSignature.Presented S R` to $`D`, which is unique up to a
+unique monoidal natural isomorphism extending given isomorphisms on the generating objects.
 
 Presentations are functorial in substitutions. A substitution
-`σ : TensorSignature.Substitution S T`, replacing generating objects by tensor expressions and
-coupons by morphism expressions, descends to a strict monoidal functor
-`Presented.mapSubst σ h : S.Presented R ⥤ T.Presented R'` as soon as it sends the two sides of
-every equation of `R` to morphisms identified in `T.Presented R'`. The descended functors inherit
-the identity and composition laws of the induced functors `Substitution.toFunctor` between free
+{forward_lean (ns := TauCeti)}`(σ : TensorSignature.Substitution S T)`, replacing generating objects
+by tensor expressions and coupons by morphism expressions, descends to a strict monoidal functor
+$`\operatorname{mapSubst}(\sigma, h) : \operatorname{Presented}(S, R) \to \operatorname{Presented}(T, R')`
+as soon as it sends the two sides of every equation of $`R` to morphisms identified in
+{forward_lean (ns := TauCeti)}`TensorSignature.Presented T R'`. The descended functors inherit the
+identity and composition laws of the induced functors
+{name (full := TauCeti.TensorSignature.Substitution.toFunctor)}`Substitution.toFunctor` between free
 monoidal categories.
 
 ## Main definitions and results
 
-* `TauCeti.TensorSignature.Presented S R`: the monoidal category presented by `S` and `R`, and
-  `TauCeti.TensorSignature.Presented.quotientFunctor R` the strict monoidal quotient functor from
-  the free monoidal category, which identifies the two sides of every equation of `R`
-  (`TauCeti.TensorSignature.Presented.sound`).
-* `TauCeti.TensorSignature.Presented.lift fo fc h`: the strong monoidal functor determined by the
-  images `fo` of the generating objects and `fc` of the coupons satisfying the equations, with
-  computation rules `TauCeti.TensorSignature.Presented.lift_obj` and
-  `TauCeti.TensorSignature.Presented.lift_map`, and the factorization
-  `TauCeti.TensorSignature.Presented.quotientFunctor_comp_lift`;
-  `TauCeti.TensorSignature.Presented.exists_monoidal_quotientFunctor_comp_iso_lift_iff`: an
-  interpretation descends to the presented category exactly when its free lift satisfies `R`.
-* `TauCeti.TensorSignature.Presented.monoidalNatIso`: two strong monoidal functors out of
-  `S.Presented R` agreeing up to isomorphism on the generating objects, compatibly with the
-  coupons, are monoidally naturally isomorphic; `TauCeti.TensorSignature.Presented.natTrans_ext`:
-  monoidal natural transformations out of `S.Presented R` are determined by their components at
-  the generating objects.
-* `TauCeti.TensorSignature.Presented.mapSubst σ h`: the strict monoidal functor between
-  presented monoidal categories induced by a substitution `σ` respecting the equations, with
-  `TauCeti.TensorSignature.Presented.quotientFunctor_comp_mapSubst`, and its functoriality
-  `TauCeti.TensorSignature.Presented.mapSubst_id` and
-  `TauCeti.TensorSignature.Presented.mapSubst_comp`.
+* {forward_lean}`TauCeti.TensorSignature.Presented S R`: the monoidal category presented by $`S` and
+  $`R`, and {forward_lean}`TauCeti.TensorSignature.Presented.quotientFunctor R` the strict monoidal
+  quotient functor from the free monoidal category, which identifies the two sides of every equation
+  of $`R` ({forward}`TauCeti.TensorSignature.Presented.sound`).
+* {forward}`TauCeti.TensorSignature.Presented.lift` applied to $`fo`, $`fc` and $`h`: the strong
+  monoidal functor determined by the images $`fo` of the generating objects and $`fc` of the coupons
+  satisfying the equations, with computation rules
+  {forward}`TauCeti.TensorSignature.Presented.lift_obj` and
+  {forward}`TauCeti.TensorSignature.Presented.lift_map`, and the factorization
+  {forward}`TauCeti.TensorSignature.Presented.quotientFunctor_comp_lift`;
+  {forward}`TauCeti.TensorSignature.Presented.exists_monoidal_quotientFunctor_comp_iso_lift_iff`: an
+  interpretation descends to the presented category exactly when its free lift satisfies $`R`.
+* {forward}`TauCeti.TensorSignature.Presented.monoidalNatIso`: two strong monoidal functors out of
+  {forward_lean (ns := TauCeti)}`TensorSignature.Presented S R` agreeing up to isomorphism on the
+  generating objects, compatibly with the coupons, are monoidally naturally isomorphic;
+  {forward}`TauCeti.TensorSignature.Presented.natTrans_ext`: monoidal natural transformations out of
+  {forward_lean (ns := TauCeti)}`TensorSignature.Presented S R` are determined by their components
+  at the generating objects.
+* {forward_lean}`TauCeti.TensorSignature.Presented.mapSubst σ h`: the strict monoidal functor
+  between presented monoidal categories induced by a substitution $`\sigma` respecting the
+  equations, with {forward}`TauCeti.TensorSignature.Presented.quotientFunctor_comp_mapSubst`, and
+  its functoriality {forward}`TauCeti.TensorSignature.Presented.mapSubst_id` and
+  {forward}`TauCeti.TensorSignature.Presented.mapSubst_comp`.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §1
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §1
   (free monoidal categories on tensor schemes; presentations are their quotients).
 -/
 
@@ -76,10 +85,10 @@ namespace TauCeti.TensorSignature
 
 variable (S : TensorSignature.{u, v}) (R : HomRel S.FreeMonoidal)
 
-/-- The monoidal category presented by the tensor signature `S` and the equations `R` between
-morphisms of the free monoidal category on `S`: the quotient of the free monoidal category by the
-least monoidal congruence containing `R`. Its objects are the tensor words in the generating
-objects of `S`. -/
+/-- The monoidal category presented by the tensor signature {lean}`S` and the equations {lean}`R`
+between morphisms of the free monoidal category on {lean}`S`: the quotient of the free monoidal
+category by the least monoidal congruence containing {lean}`R`. Its objects are the tensor words in
+the generating objects of {lean}`S`. -/
 abbrev Presented : Type u :=
   CategoryTheory.Quotient (HomRel.MonoidalClosure R)
 
@@ -87,14 +96,14 @@ namespace Presented
 
 variable {S}
 
-/-- The quotient functor from the free monoidal category on `S` onto the monoidal category
-presented by `S` and `R`. It is strict monoidal for the descended monoidal structure. -/
+/-- The quotient functor from the free monoidal category on {lean}`S` onto the monoidal category
+presented by {lean}`S` and {lean}`R`. It is strict monoidal for the descended monoidal structure. -/
 abbrev quotientFunctor : S.FreeMonoidal ⥤ S.Presented R :=
   CategoryTheory.Quotient.functor _
 
 variable {R}
 
-/-- The equations `R` hold in the presented monoidal category. -/
+/-- The equations {lean}`R` hold in the presented monoidal category. -/
 theorem sound {X Y : S.FreeMonoidal} {f g : X ⟶ Y} (h : R f g) :
     (quotientFunctor R).map f = (quotientFunctor R).map g :=
   CategoryTheory.Quotient.sound _ (.of h)
@@ -107,10 +116,10 @@ variable {D : Type u'} [Category.{v'} D] [MonoidalCategory D] (fo : S.Obj → D)
   (h : ∀ ⦃X Y : S.FreeMonoidal⦄ ⦃f g : X ⟶ Y⦄, R f g →
     (FreeMonoidal.lift fo fc).map f = (FreeMonoidal.lift fo fc).map g)
 
-/-- The functor out of the monoidal category presented by `S` and `R` determined by the images
-`fo` of the generating objects and `fc` of the coupons, provided the induced interpretation of the
-free monoidal category satisfies the equations `R`. It is strong monoidal, with identity
-tensorator and unit comparison. -/
+/-- The functor out of the monoidal category presented by {lean}`S` and {lean}`R` determined by the
+images {lean}`fo` of the generating objects and {lean}`fc` of the coupons, provided the induced
+interpretation of the free monoidal category satisfies the equations {lean}`R`. It is strong
+monoidal, with identity tensorator and unit comparison. -/
 -- The body is exposed so that the object part reduces, as for `FreeMonoidal.lift`: the statements
 -- of `lift_ε` and its companions only typecheck once objects of the form `(lift fo fc h).obj X`
 -- reduce to the corresponding tensor products in `D`.
@@ -121,8 +130,8 @@ tensorator and unit comparison. -/
 instance : (lift fo fc h).Monoidal :=
   CategoryTheory.Quotient.liftMonoidal _ _
 
-/-- The functor `lift fo fc h` restricts along the quotient functor to the interpretation
-`FreeMonoidal.lift fo fc` of the free monoidal category. -/
+/-- The functor {lean}`lift fo fc h` restricts along the quotient functor to the interpretation
+{lean}`FreeMonoidal.lift fo fc` of the free monoidal category. -/
 theorem quotientFunctor_comp_lift : quotientFunctor R ⋙ lift fo fc h = FreeMonoidal.lift fo fc :=
   CategoryTheory.Quotient.lift_spec _ _ _
 
@@ -154,9 +163,9 @@ theorem lift_δ (X Y : S.Presented R) : Functor.OplaxMonoidal.δ (lift fo fc h) 
 
 end Lift
 
-/-- An interpretation `(fo, fc)` of `S` in a monoidal category `D` factors through
-`quotientFunctor R` as a strong monoidal functor, up to monoidal natural isomorphism, if and only
-if `FreeMonoidal.lift fo fc` identifies every pair of morphisms related by `R`. -/
+/-- An interpretation {lean}`(fo, fc)` of {lean}`S` in a monoidal category {lean}`D` factors through
+{lean}`quotientFunctor R` as a strong monoidal functor, up to monoidal natural isomorphism, if and
+only if {lean}`FreeMonoidal.lift fo fc` identifies every pair of morphisms related by {lean}`R`. -/
 theorem exists_monoidal_quotientFunctor_comp_iso_lift_iff (R : HomRel S.FreeMonoidal)
     {D : Type u'} [Category.{v'} D] [MonoidalCategory D] (fo : S.Obj → D)
     (fc : ∀ g : S.Coupon,
@@ -184,10 +193,10 @@ theorem natTrans_ext {F G : S.Presented R ⥤ D} [F.Monoidal] [G.LaxMonoidal] {�
 variable (F G : S.Presented R ⥤ D) [F.Monoidal] [G.Monoidal]
   (e : ∀ a, F.obj ((quotientFunctor R).obj (.of a)) ≅ G.obj ((quotientFunctor R).obj (.of a)))
 
-/-- Two strong monoidal functors out of the monoidal category presented by `S` and `R` that agree
-up to isomorphisms `e` on the generating objects, compatibly with every coupon, are isomorphic by
-a monoidal natural isomorphism extending `e`. The compatibility is stated with the isomorphisms
-`FreeMonoidal.wordIso` which `e` induces on all tensor words. -/
+/-- Two strong monoidal functors out of the monoidal category presented by {lean}`S` and {lean}`R`
+that agree up to isomorphisms {lean}`e` on the generating objects, compatibly with every coupon, are
+isomorphic by a monoidal natural isomorphism extending {lean}`e`. The compatibility is stated with
+the isomorphisms {name}`FreeMonoidal.wordIso` which {lean}`e` induces on all tensor words. -/
 def monoidalNatIso
     (he : ∀ g, F.map ((quotientFunctor R).map (FreeMonoidal.coupon g)) ≫
         (FreeMonoidal.wordIso (quotientFunctor R ⋙ F) (quotientFunctor R ⋙ G) e (S.tgt g)).hom =
@@ -225,8 +234,9 @@ variable {T : TensorSignature.{u', v'}} {R' : HomRel T.FreeMonoidal} (σ : Subst
     (quotientFunctor R').map (σ.toFunctor.map f) = (quotientFunctor R').map (σ.toFunctor.map g))
 
 /-- The functor between presented monoidal categories induced by a substitution
-`σ : Substitution S T` which sends the two sides of every equation of `R` to morphisms identified
-in `T.Presented R'`. It is strict monoidal, with identity tensorator and unit comparison. -/
+{lean}`σ : Substitution S T` which sends the two sides of every equation of {lean}`R` to morphisms
+identified in {lean}`T.Presented R'`. It is strict monoidal, with identity tensorator and unit
+comparison. -/
 -- The body is exposed so that the object part reduces, as for `lift`: the statements of
 -- `mapSubst_ε` and its companions only typecheck once objects of the form `(mapSubst σ h).obj X`
 -- reduce to the corresponding tensor products in `T.Presented R'`.
@@ -237,8 +247,8 @@ in `T.Presented R'`. It is strict monoidal, with identity tensorator and unit co
 instance : (mapSubst σ h).Monoidal :=
   CategoryTheory.Quotient.liftMonoidal _ _
 
-/-- The functor `mapSubst σ h` restricts along the quotient functors to the functor
-`σ.toFunctor` between the free monoidal categories. -/
+/-- The functor {lean}`mapSubst σ h` restricts along the quotient functors to the functor
+{lean}`σ.toFunctor` between the free monoidal categories. -/
 theorem quotientFunctor_comp_mapSubst :
     quotientFunctor R ⋙ mapSubst σ h = σ.toFunctor ⋙ quotientFunctor R' :=
   CategoryTheory.Quotient.lift_spec _ _ _
@@ -249,12 +259,12 @@ theorem mapSubst_obj (X : S.FreeMonoidal) :
       (quotientFunctor R').obj (σ.toFunctor.obj X) :=
   (rfl)
 
-/-- `mapSubst σ h` preserves tensor products of objects strictly. -/
+/-- {lean}`mapSubst σ h` preserves tensor products of objects strictly. -/
 @[simp]
 theorem mapSubst_obj_tensor (X Y : S.Presented R) :
     (mapSubst σ h).obj (X ⊗ Y) = (mapSubst σ h).obj X ⊗ (mapSubst σ h).obj Y := rfl
 
-/-- `mapSubst σ h` preserves the tensor unit strictly. -/
+/-- {lean}`mapSubst σ h` preserves the tensor unit strictly. -/
 @[simp]
 theorem mapSubst_obj_tensorUnit :
     (mapSubst σ h).obj (𝟙_ (S.Presented R)) = 𝟙_ (T.Presented R') := rfl
@@ -268,7 +278,7 @@ theorem mapSubst_map {X Y : S.FreeMonoidal} (f : X ⟶ Y) :
 /- The free-level computation rules are those of `FreeMonoidal.lift`, of which `σ.toFunctor` is
 an instance. -/
 
-/-- `mapSubst σ h` preserves left whiskering strictly. -/
+/-- {lean}`mapSubst σ h` preserves left whiskering strictly. -/
 @[simp]
 theorem mapSubst_map_whiskerLeft (X : S.Presented R) {Y₁ Y₂ : S.Presented R} (f : Y₁ ⟶ Y₂) :
     (mapSubst σ h).map (X ◁ f) = (mapSubst σ h).obj X ◁ (mapSubst σ h).map f := by
@@ -276,7 +286,7 @@ theorem mapSubst_map_whiskerLeft (X : S.Presented R) {Y₁ Y₂ : S.Presented R}
   exact (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_whiskerLeft _ _ X.as f)).trans
     (CategoryTheory.Quotient.whiskerLeft_map _ _).symm
 
-/-- `mapSubst σ h` preserves right whiskering strictly. -/
+/-- {lean}`mapSubst σ h` preserves right whiskering strictly. -/
 @[simp]
 theorem mapSubst_map_whiskerRight {X₁ X₂ : S.Presented R} (f : X₁ ⟶ X₂) (Y : S.Presented R) :
     (mapSubst σ h).map (f ▷ Y) = (mapSubst σ h).map f ▷ (mapSubst σ h).obj Y := by
@@ -284,7 +294,7 @@ theorem mapSubst_map_whiskerRight {X₁ X₂ : S.Presented R} (f : X₁ ⟶ X₂
   exact (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_whiskerRight _ _ f Y.as)).trans
     (CategoryTheory.Quotient.map_whiskerRight _ _).symm
 
-/-- `mapSubst σ h` preserves tensor products of morphisms strictly. -/
+/-- {lean}`mapSubst σ h` preserves tensor products of morphisms strictly. -/
 @[simp]
 theorem mapSubst_map_tensorHom {X₁ Y₁ X₂ Y₂ : S.Presented R} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     (mapSubst σ h).map (f ⊗ₘ g) = (mapSubst σ h).map f ⊗ₘ (mapSubst σ h).map g := by
@@ -294,7 +304,8 @@ theorem mapSubst_map_tensorHom {X₁ Y₁ X₂ Y₂ : S.Presented R} (f : X₁ �
     ((congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_tensorHom _ _ f g)).trans
       (CategoryTheory.Quotient.map_tensorHom_map _ _).symm)
 
-/-- `mapSubst σ h` sends the forward associator to the forward associator of `T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the forward associator to the forward associator of
+{lean}`T.Presented R'`. -/
 @[simp]
 theorem mapSubst_map_associator_hom (X Y Z : S.Presented R) :
     (mapSubst σ h).map (α_ X Y Z).hom =
@@ -303,7 +314,8 @@ theorem mapSubst_map_associator_hom (X Y Z : S.Presented R) :
     (FreeMonoidal.lift_map_associator_hom _ _ X.as Y.as Z.as)).trans
     (CategoryTheory.Quotient.associator_hom_obj _ _ _).symm
 
-/-- `mapSubst σ h` sends the inverse associator to the inverse associator of `T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the inverse associator to the inverse associator of
+{lean}`T.Presented R'`. -/
 @[simp]
 theorem mapSubst_map_associator_inv (X Y Z : S.Presented R) :
     (mapSubst σ h).map (α_ X Y Z).inv =
@@ -314,29 +326,29 @@ theorem mapSubst_map_associator_inv (X Y Z : S.Presented R) :
 
 /- The unitor lemmas are not `@[simp]`, matching `FreeMonoidal.lift`. -/
 
-/-- `mapSubst σ h` sends the forward left unitor to the forward left unitor of
-`T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the forward left unitor to the forward left unitor of
+{lean}`T.Presented R'`. -/
 theorem mapSubst_map_leftUnitor_hom (X : S.Presented R) :
     (mapSubst σ h).map (λ_ X).hom = (λ_ ((mapSubst σ h).obj X)).hom :=
   (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_leftUnitor_hom _ _ X.as)).trans
     (CategoryTheory.Quotient.leftUnitor_hom_obj _).symm
 
-/-- `mapSubst σ h` sends the inverse left unitor to the inverse left unitor of
-`T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the inverse left unitor to the inverse left unitor of
+{lean}`T.Presented R'`. -/
 theorem mapSubst_map_leftUnitor_inv (X : S.Presented R) :
     (mapSubst σ h).map (λ_ X).inv = (λ_ ((mapSubst σ h).obj X)).inv :=
   (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_leftUnitor_inv _ _ X.as)).trans
     (CategoryTheory.Quotient.leftUnitor_inv_obj _).symm
 
-/-- `mapSubst σ h` sends the forward right unitor to the forward right unitor of
-`T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the forward right unitor to the forward right unitor of
+{lean}`T.Presented R'`. -/
 theorem mapSubst_map_rightUnitor_hom (X : S.Presented R) :
     (mapSubst σ h).map (ρ_ X).hom = (ρ_ ((mapSubst σ h).obj X)).hom :=
   (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_rightUnitor_hom _ _ X.as)).trans
     (CategoryTheory.Quotient.rightUnitor_hom_obj _).symm
 
-/-- `mapSubst σ h` sends the inverse right unitor to the inverse right unitor of
-`T.Presented R'`. -/
+/-- {lean}`mapSubst σ h` sends the inverse right unitor to the inverse right unitor of
+{lean}`T.Presented R'`. -/
 theorem mapSubst_map_rightUnitor_inv (X : S.Presented R) :
     (mapSubst σ h).map (ρ_ X).inv = (ρ_ ((mapSubst σ h).obj X)).inv :=
   (congrArg (quotientFunctor R').map (FreeMonoidal.lift_map_rightUnitor_inv _ _ X.as)).trans
@@ -370,7 +382,7 @@ theorem mapSubst_δ (X Y : S.Presented R) : Functor.OplaxMonoidal.δ (mapSubst �
       Substitution.toFunctor_δ, Category.comp_id]
     exact (quotientFunctor R').map_id _
 
-/-- The identity substitution induces the identity functor of `S.Presented R`. -/
+/-- The identity substitution induces the identity functor of {lean}`S.Presented R`. -/
 @[simp]
 theorem mapSubst_id
     (h : ∀ ⦃X Y : S.FreeMonoidal⦄ ⦃f g : X ⟶ Y⦄, R f g →

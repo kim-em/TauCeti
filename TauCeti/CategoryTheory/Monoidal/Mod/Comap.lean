@@ -7,15 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mod
 
+set_option doc.verso true
+
 /-!
 # Restriction of scalars along an isomorphism of monoid objects
 
-Mathlib's `Mod.comap f` restricts the scalars of internal modules along a morphism
-`f : A ⟶ B` of monoid objects, acting by `f ⊵ₗ M ≫ γ[B, M]` on the same underlying object.
-When `e : A ≅ B` is an isomorphism of monoid objects, restricting along `e.hom` and along
-`e.inv` are mutually inverse, so `Mod.comapEquivalence e` identifies the categories of
-`B`-modules and `A`-modules without changing underlying objects; the unit and counit are
-given by identity morphisms of the underlying objects.
+Mathlib's {name}`CategoryTheory.Mod.comap` of $`f` restricts the scalars of internal modules along a
+morphism $`f : A \longrightarrow B` of monoid objects, acting by
+$`(f \trianglerighteq_{\ell} M) \gg \gamma[B, M]` on the same underlying object. When
+$`e : A \cong B` is an isomorphism of monoid objects, restricting along
+{name}`CategoryTheory.Iso.hom` of $`e` and along {name}`CategoryTheory.Iso.inv` of $`e` are mutually
+inverse, so {forward}`CategoryTheory.Mod.comapEquivalence` of $`e` identifies the categories of
+$`B`-modules and $`A`-modules without changing underlying objects; the unit and counit are given by
+identity morphisms of the underlying objects.
 
 This is how a model of a monoid object that is isomorphic, but not equal, to a chosen one is
 shown to have the same category of modules, for example a sphere monoid in symmetric sequences.
@@ -34,15 +38,16 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
   {A B : C} [MonObj A] [MonObj B]
 
 omit [MonObj A] in
-/-- Restricting the scalars of a `B`-module along `f : A ⟶ B` and then along `g : B ⟶ A`, where
-`g ≫ f = 𝟙 B`, recovers its action: the identity is equivariant in both directions. -/
+/-- Restricting the scalars of a {lean}`B`-module along $`f : A \longrightarrow B` and then along
+$`g : B \longrightarrow A`, where $`g \gg f = 𝟙 B`, recovers its action: the identity is equivariant
+in both directions. -/
 private lemma smul_comp_id_eq (f : A ⟶ B) (g : B ⟶ A) (h : g ≫ f = 𝟙 B) (X : D) [ModObj B X] :
     γ[B, X] ≫ 𝟙 X = B ⊴ₗ 𝟙 X ≫ g ⊵ₗ X ≫ f ⊵ₗ X ≫ γ[B, X] ∧
       (g ⊵ₗ X ≫ f ⊵ₗ X ≫ γ[B, X]) ≫ 𝟙 X = B ⊴ₗ 𝟙 X ≫ γ[B, X] := by
   simp [← comp_actionHomLeft_assoc, h]
 
-/-- A `B`-module is isomorphic, by its identity, to its restriction along `f : A ⟶ B` and then
-along `g : B ⟶ A`, when `g ≫ f = 𝟙 B`. -/
+/-- A {lean}`B`-module is isomorphic, by its identity, to its restriction along
+$`f : A \longrightarrow B` and then along $`g : B \longrightarrow A`, when $`g \gg f = 𝟙 B`. -/
 def comapCompIso (f : A ⟶ B) (g : B ⟶ A) [IsMonHom f] [IsMonHom g] (h : g ≫ f = 𝟙 B)
     (M : Mod D B) : M ≅ (comap g).obj ((comap f).obj M) where
   hom := Hom.mk' (𝟙 M.X) (smul_comp_id_eq f g h M.X).1
@@ -58,9 +63,9 @@ lemma comapCompIso_hom_hom (f : A ⟶ B) (g : B ⟶ A) [IsMonHom f] [IsMonHom g]
 lemma comapCompIso_inv_hom (f : A ⟶ B) (g : B ⟶ A) [IsMonHom f] [IsMonHom g] (h : g ≫ f = 𝟙 B)
     (M : Mod D B) : (comapCompIso f g h M).inv.hom = 𝟙 M.X := (rfl)
 
-/-- Restriction of scalars along an isomorphism `e : A ≅ B` of monoid objects is an equivalence
-between the categories of `B`-modules and of `A`-modules, with inverse the restriction along
-`e.inv`. -/
+/-- Restriction of scalars along an isomorphism $`e : A \cong B` of monoid objects is an equivalence
+between the categories of {lean}`B`-modules and of {lean}`A`-modules, with inverse the restriction
+along {lean}`e.inv`. -/
 @[expose] def comapEquivalence (e : A ≅ B) [IsMonHom e.hom] : Mod D B ≌ Mod D A where
   functor := comap e.hom
   inverse := comap e.inv

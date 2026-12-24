@@ -9,13 +9,15 @@ public import TauCeti.CategoryTheory.ObjectProperty.Rejective
 import TauCeti.CategoryTheory.ObjectProperty.Approximation.FullSubcategory
 import TauCeti.CategoryTheory.ObjectProperty.Equivalence
 
+set_option doc.verso true
+
 /-!
 # Transport and restriction of rejective subcategories
 
-Rejectivity is invariant under equivalences. For nested full subcategories `P ≤ Q`, ambient
-rejectivity of `P` implies rejectivity inside `Q`. Conversely, if `Q` is right rejective, it
-suffices to find right approximations by `P` inside `Q` whose underlying maps are monic in the
-ambient category. This extra condition on the maps matters when the inclusion of `Q` need
+Rejectivity is invariant under equivalences. For nested full subcategories $`P \le Q`, ambient
+rejectivity of $`P` implies rejectivity inside $`Q`. Conversely, if $`Q` is right rejective, it
+suffices to find right approximations by $`P` inside $`Q` whose underlying maps are monic in the
+ambient category. This extra condition on the maps matters when the inclusion of $`Q` need
 not preserve monomorphisms. The left-handed statements use epimorphisms.
 
 We use the approximation criterion of M. Tsukamoto, *Strongly quasi-hereditary algebras and

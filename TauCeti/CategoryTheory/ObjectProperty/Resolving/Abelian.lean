@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.Basic
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Resolving and coresolving subcategories of abelian categories
 
@@ -19,9 +21,9 @@ closed under cokernels of monomorphisms and under cosyzygies from injective pres
 
 ## References
 
-* Maurice Auslander and Idun Reiten, *Applications of contravariantly finite subcategories*,
+* Maurice Auslander and Idun Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, §3.
-* Henning Krause, *Homological Theory of Representations*, Cambridge University Press, 2021,
+* Henning Krause, _Homological Theory of Representations_, Cambridge University Press, 2021,
   §7.1, Lemma 7.1.12, for the closure properties of a hereditary cotorsion pair.
 -/
 

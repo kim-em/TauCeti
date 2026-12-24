@@ -7,21 +7,25 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Diagram.RigidObject.Basic
 public import Mathlib.Algebra.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution of winding words
 
 A generator in a rigid boundary can be replaced by an arbitrary boundary word, including the
-empty word. At level `n`, the replacing word must first undergo `n` right duals (negative `n`
+empty word. At level $`n`, the replacing word must first undergo $`n` right duals (negative $`n`
 means left duals). Odd levels reverse the replacing ports, while even levels retain their
 order; the integer levels themselves are never reduced modulo two.
 
-`WindingWord.subst` implements this operation. It commutes with both duals, has associative
-composition and a two-sided unit, and `RigidObject.normalize_subst` identifies it with
-substitution before normalization of formal rigid objects. Consequently normalization equality
+{forward (full := TauCeti.WindingWord.subst)}`WindingWord.subst` implements this operation. It
+commutes with both duals, has associative composition and a two-sided unit, and
+{forward (full := TauCeti.RigidObject.normalize_subst)}`RigidObject.normalize_subst` identifies it
+with substitution before normalization of formal rigid objects. Consequently normalization equality
 is preserved by object substitution, without imposing a pivotal identification.
 
-The winding convention follows Joyal and Street, *Planar diagrams and tensor algebra*, §2.
+The winding convention follows Joyal and Street, _Planar diagrams and tensor algebra_, §2.
 The integer iteration reuses powers in Mathlib's permutation group.
 -/
 
@@ -181,7 +185,8 @@ theorem subst_def (f : α → WindingWord β) (L : WindingWord α) :
   | nil => simp
   | cons p L ih => rcases p with ⟨a, n⟩; simp [ih]
 
-/-- Replacing each generator by its single port at level `n` shifts the boundary by `n`. -/
+/-- Replacing each generator by its single port at level {lean}`n` shifts the boundary by {lean}`n`.
+-/
 @[simp] theorem subst_singleton_left (n : ℤ) (L : WindingWord α) :
     subst (fun a ↦ [(a, n)]) L = shift n L := by
   induction L with

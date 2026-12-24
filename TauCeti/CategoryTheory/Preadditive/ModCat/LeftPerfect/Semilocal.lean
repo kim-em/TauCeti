@@ -12,34 +12,39 @@ public import TauCeti.CategoryTheory.Preadditive.Semilocal
 import Mathlib.CategoryTheory.Preadditive.Schur
 import TauCeti.CategoryTheory.Preadditive.Opposite
 import TauCeti.RingTheory.Idempotents.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilocality from simple subobjects of right modules
 
-Let `C` be a preadditive category in which the radical of every endomorphism ring is nil and no
+Let $`C` be a preadditive category in which the radical of every endomorphism ring is nil and no
 endomorphism ring has an infinite family of nonzero orthogonal idempotents. If every nonzero right
-`C`-module has a simple subobject, then `C` is semilocal.
+$`C`-module has a simple subobject, then $`C` is semilocal.
 
-Write `D = C ⧸ J(C)` for the radical quotient and fix an object `X`. Morphisms `X ⟶ Y` in `D`
-form a right `C`-module in `Y`. A nonzero idempotent `e` of `End_D X` spans a nonzero
-submodule, which contains a simple submodule `A`. Since `J(D) = 0`, some element `b` of `A` at
-`X` has `b ≫ b ≠ 0`, so left composition with `b` is a nonzero endomorphism of `A`, an
-automorphism by Schur's lemma. This produces a nonzero idempotent `f ∈ A` with `e ≫ f = f`, and
-the left ideal of `End_D X` it generates is simple. The ring statement
-`IsSemisimpleRing.of_exists_isSimpleModule_span_corner` then makes `End_D X` semisimple.
+Write $`D = C / J(C)` for the radical quotient and fix an object $`X`. Morphisms
+$`X \longrightarrow Y` in $`D` form a right $`C`-module in $`Y`. A nonzero idempotent $`e` of
+$`\operatorname{End}_D X` spans a nonzero submodule, which contains a simple submodule $`A`. Since
+$`J(D) = 0`, some element $`b` of $`A` at $`X` has $`b \gg b \ne 0`, so left composition with $`b`
+is a nonzero endomorphism of $`A`, an automorphism by Schur's lemma. This produces a nonzero
+idempotent $`f \in A` with $`e \gg f = f`, and the left ideal of $`\operatorname{End}_D X` it
+generates is simple. The ring statement
+{name}`IsSemisimpleRing.of_exists_isSimpleModule_span_corner` then makes $`\operatorname{End}_D X`
+semisimple.
 
 This is the semilocal half of Bass, *Finitistic dimension and a homological generalization of
-semi-primary rings*, Trans. Amer. Math. Soc. 95 (1960), proof of Theorem P, (7) implies (1),
-p. 470, and of Anderson and Fuller, *Rings and Categories of Modules*, 28.4, (f) implies (b),
-pp. 316–317, written for preadditive categories. It is a step towards the categorical form of
-Bass's Theorem P, D. Simson, *On pure global dimension of locally finitely presented Grothendieck
-categories*, Fund. Math. 96 (1977), Thm. 5.4, p. 108 (stated for covariant functors, so applied
-here to `Cᵒᵖ`), whose condition (7) asks that `C ⧸ J(C)` be semisimple; Simson's list does not
+semi-primary rings*, Trans. Amer. Math. Soc. 95 (1960), proof of Theorem P, (7) implies (1), p. 470,
+and of Anderson and Fuller, _Rings and Categories of Modules_, 28.4, (f) implies (b), pp. 316–317,
+written for preadditive categories. It is a step towards the categorical form of Bass's Theorem P,
+D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*, Fund.
+Math. 96 (1977), Thm. 5.4, p. 108 (stated for covariant functors, so applied here to
+$`C^{\mathrm{op}}`), whose condition (7) asks that $`C / J(C)` be semisimple; Simson's list does not
 contain the simple-subobject condition, which comes from Bass's condition (7).
 
 ## Main results
 
-* `TauCeti.isSemilocalCategory_of_forall_exists_simple`: the semilocality criterion above.
+* {forward}`TauCeti.isSemilocalCategory_of_forall_exists_simple`: the semilocality criterion above.
 -/
 
 public section
@@ -52,7 +57,7 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The morphisms out of a fixed object `X` of `C ⧸ J(C)`, as a right `C`-module. -/
+/-- The morphisms out of a fixed object {lean}`X` of $`C / J(C)`, as a right {lean}`C`-module. -/
 private noncomputable def quotientCoyoneda (X : (jacobsonRadicalIdeal C).Quotient) :
     ModCat.{v} Cᵒᵖ :=
   ⟨unopUnop C ⋙ (jacobsonRadicalIdeal C).quotientFunctor ⋙ preadditiveCoyoneda.obj (op X),
@@ -64,15 +69,15 @@ private theorem quotientCoyoneda_map_apply {X : (jacobsonRadicalIdeal C).Quotien
       x ≫ (jacobsonRadicalIdeal C).quotientFunctor.map g.unop.unop :=
   rfl
 
-/-- The elements of `quotientCoyoneda X` at `Y` are the morphisms `X ⟶ Y` of `C ⧸ J(C)`, and
-its zero element is the zero morphism. -/
+/-- The elements of {lean}`quotientCoyoneda X` at {lean}`Y` are the morphisms $`X \longrightarrow Y`
+of $`C / J(C)`, and its zero element is the zero morphism. -/
 private theorem quotientCoyoneda_zero {X : (jacobsonRadicalIdeal C).Quotient} (Y : C) :
     (0 : (quotientCoyoneda X).obj.obj (op (op Y))) =
       (0 : X ⟶ (jacobsonRadicalIdeal C).quotientFunctor.obj Y) :=
   rfl
 
-/-- An endomorphism `a` of `X` in `C ⧸ J(C)` spans the zero submodule of `quotientCoyoneda X`
-exactly when it is zero. -/
+/-- An endomorphism {lean}`a` of {lean}`X` in $`C / J(C)` spans the zero submodule of
+{lean}`quotientCoyoneda X` exactly when it is zero. -/
 private theorem spanSingleton_asHom_eq_bot_iff {X : (jacobsonRadicalIdeal C).Quotient}
     {a : End X} :
     ModCat.Submodule.spanSingleton (F := quotientCoyoneda X) (X := op (op X.as)) a.asHom = ⊥ ↔
@@ -83,7 +88,7 @@ private theorem spanSingleton_asHom_eq_bot_iff {X : (jacobsonRadicalIdeal C).Quo
   · rw [h0, End.zero_asHom]
     exact (quotientCoyoneda_zero _).symm
 
-/-- Submodules of `quotientCoyoneda X` are closed under composition on the right. -/
+/-- Submodules of {lean}`quotientCoyoneda X` are closed under composition on the right. -/
 private theorem comp_mem {X : (jacobsonRadicalIdeal C).Quotient}
     (A : ModCat.Submodule (quotientCoyoneda X)) {Y Z : C}
     {a : X ⟶ (jacobsonRadicalIdeal C).quotientFunctor.obj Y} (ha : a ∈ A.carrier (op (op Y)))
@@ -93,7 +98,8 @@ private theorem comp_mem {X : (jacobsonRadicalIdeal C).Quotient}
   obtain ⟨g, rfl⟩ := (jacobsonRadicalIdeal C).quotientFunctor.map_surjective h
   exact A.map_mem g.op.op ha
 
-/-- Composition on the left with `b : X ⟶ X`, as an endomorphism of `quotientCoyoneda X`. -/
+/-- Composition on the left with $`b : X \longrightarrow X`, as an endomorphism of
+{lean}`quotientCoyoneda X`. -/
 private noncomputable def leftComp {X : (jacobsonRadicalIdeal C).Quotient} (b : X ⟶ X) :
     quotientCoyoneda X ⟶ quotientCoyoneda X :=
   ObjectProperty.homMk
@@ -105,8 +111,8 @@ private theorem leftComp_hom_app_apply {X : (jacobsonRadicalIdeal C).Quotient} (
     (leftComp b).hom.app Y x = b ≫ x :=
   rfl
 
-/-- Since `J(C ⧸ J(C)) = 0`, a nonzero submodule of `quotientCoyoneda X` contains some `b` at `X`
-with `b ≫ b ≠ 0`. -/
+/-- Since $`J(C / J(C)) = 0`, a nonzero submodule of {lean}`quotientCoyoneda X` contains some $`b`
+at {lean}`X` with $`b \gg b \ne 0`. -/
 private theorem exists_mem_comp_self_ne_zero {X : (jacobsonRadicalIdeal C).Quotient}
     {A : ModCat.Submodule (quotientCoyoneda X)} (hA : A ≠ ⊥) :
     ∃ b : X ⟶ X, b ∈ A.carrier (op (op X.as)) ∧ b ≫ b ≠ 0 := by
@@ -121,7 +127,7 @@ private theorem exists_mem_comp_self_ne_zero {X : (jacobsonRadicalIdeal C).Quoti
   exact ⟨u' ≫ w, comp_mem (Z := X.as) A u.property w, fun h0 ↦
     hw ⟨⟨𝟙 X + u' ≫ w, by simp [h0], by simp [h0]⟩⟩⟩
 
-/-- A simple submodule of `quotientCoyoneda X` contains a nonzero idempotent at `X`. -/
+/-- A simple submodule of {lean}`quotientCoyoneda X` contains a nonzero idempotent at {lean}`X`. -/
 private theorem exists_idempotent_mem_of_isAtom {X : (jacobsonRadicalIdeal C).Quotient}
     {A : ModCat.Submodule (quotientCoyoneda X)} (hA : IsAtom A) :
     ∃ f : X ⟶ X, f ∈ A.carrier (op (op X.as)) ∧ f ≫ f = f ∧ f ≠ 0 := by
@@ -160,8 +166,8 @@ private theorem exists_idempotent_mem_of_isAtom {X : (jacobsonRadicalIdeal C).Qu
   · rw [h0, Limits.comp_zero] at hbf
     rw [← hbf, Limits.zero_comp]
 
-/-- A nonzero element `f` of a simple submodule of `quotientCoyoneda X` generates a simple left
-ideal of `End X`. -/
+/-- A nonzero element {lean}`f` of a simple submodule of {lean}`quotientCoyoneda X` generates a
+simple left ideal of {lean}`End X`. -/
 private theorem isSimpleModule_span_of_isAtom {X : (jacobsonRadicalIdeal C).Quotient}
     {A : ModCat.Submodule (quotientCoyoneda X)} (hA : IsAtom A) {f : X ⟶ X}
     (hfA : f ∈ A.carrier (op (op X.as))) (hf0 : f ≠ 0) :
@@ -188,7 +194,7 @@ private theorem isSimpleModule_span_of_isAtom {X : (jacobsonRadicalIdeal C).Quot
   rw [this]
   exact N.smul_mem _ htN
 
-/-- In `End X` for `X : C ⧸ J(C)`, every nonzero idempotent has a nonzero idempotent in its
+/-- In {lean}`End X` for $`X : C / J(C)`, every nonzero idempotent has a nonzero idempotent in its
 corner generating a simple left ideal, provided nonzero right modules have simple subobjects. -/
 private theorem exists_isSimpleModule_span_corner
     (h : ∀ N : ModCat.{v} Cᵒᵖ, ¬ IsZero N → ∃ S : Subobject N, Simple (S : ModCat.{v} Cᵒᵖ))
@@ -225,9 +231,10 @@ private theorem exists_isSimpleModule_span_corner
     rw [hspan]
     exact isSimpleModule_span_of_isAtom hA hfA hf0
 
-/-- **Semilocality from simple subobjects.** Suppose the radical of every endomorphism ring of
-`C` is nil, no endomorphism ring of `C` has an infinite family of nonzero orthogonal idempotents,
-and every nonzero right `C`-module has a simple subobject. Then `C` is semilocal. -/
+/-- *Semilocality from simple subobjects.* Suppose the radical of every endomorphism ring of
+{lean}`C` is nil, no endomorphism ring of {lean}`C` has an infinite family of nonzero orthogonal
+idempotents, and every nonzero right {lean}`C`-module has a simple subobject. Then {lean}`C` is
+semilocal. -/
 theorem isSemilocalCategory_of_forall_exists_simple
     (hnil : ∀ X : C, ∀ a ∈ Ring.jacobson (End X), IsNilpotent a)
     (hfin : ∀ (X : C) (e : ℕ → End X), OrthogonalIdempotents e → ∃ n, e n = 0)

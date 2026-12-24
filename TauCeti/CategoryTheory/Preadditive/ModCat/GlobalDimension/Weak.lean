@@ -13,56 +13,64 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak global dimension of a preadditive category
 
-For an essentially small preadditive category `C`, the weak global dimension
-`TauCeti.ModCat.weakGlobalDimension C : WithBot ℕ∞` is the supremum of the flat dimensions of
-the left `C`-modules. It is at most `n` exactly when `Tor_{n+1}(G, F)` vanishes for every right
-module `G` and every left module `F`
-(`TauCeti.ModCat.weakGlobalDimension_le_iff_forall_isZero_tor`), and it is `⊥` exactly when
-every object of `C` is zero (`TauCeti.ModCat.weakGlobalDimension_eq_bot_iff`).
+For an essentially small preadditive category $`C`, the weak global dimension
+{forward}`TauCeti.ModCat.weakGlobalDimension` of $`C`, an element of {lean}`WithBot ℕ∞`, is the
+supremum of the flat dimensions of the left $`C`-modules. It is at most $`n` exactly when
+$`\operatorname{Tor}_{n+1}(G, F)` vanishes for every right module $`G` and every left module $`F`
+({forward}`TauCeti.ModCat.weakGlobalDimension_le_iff_forall_isZero_tor`), and it is
+{lean}`(⊥ : WithBot ℕ∞)` exactly when every object of $`C` is zero
+({forward}`TauCeti.ModCat.weakGlobalDimension_eq_bot_iff`).
 
-Since `Tor⁽ᶜ⁾ₙ(G, F) ≅ Tor⁽ᶜᵒᵖ⁾ₙ(F, G)` (`TauCeti.ModCat.torSwapIso`), the weak global
-dimension makes no distinction between left and right modules:
+Since $`\operatorname{Tor}^{(c)}_n(G, F) \cong \operatorname{Tor}^{(cop)}_n(F, G)`
+({name}`TauCeti.ModCat.torSwapIso`), the weak global dimension makes no distinction between left and
+right modules:
 
-* a right module `G` has flat dimension `≤ n` exactly when `Tor_{n+1}(G, -)` vanishes
-  (`TauCeti.ModCat.hasFlatDimensionLE_iff_forall_isZero_tor_obj`);
-* `C` and `Cᵒᵖ` have the same weak global dimension
-  (`TauCeti.ModCat.weakGlobalDimension_op`);
-* the weak global dimension is at most `n` iff every cyclic right module `Hom(X, -) ⧸ I`, with
-  `I` finitely generated, has flat dimension `≤ n`, iff every finitely presented right module
-  has flat dimension `≤ n` (`TauCeti.ModCat.weakGlobalDimension_le_tfae`).
+* a right module $`G` has flat dimension $`\le n` exactly when $`\operatorname{Tor}_{n+1}(G, -)`
+  vanishes ({name}`TauCeti.ModCat.hasFlatDimensionLE_iff_forall_isZero_tor_obj`);
+* $`C` and $`C^{\mathrm{op}}` have the same weak global dimension
+  ({forward}`TauCeti.ModCat.weakGlobalDimension_op`);
+* the weak global dimension is at most $`n` iff every cyclic right module
+  $`\operatorname{Hom}(X, -) / I`, with $`I` finitely generated, has flat dimension $`\le n`, iff
+  every finitely presented right module has flat dimension $`\le n`
+  ({forward}`TauCeti.ModCat.weakGlobalDimension_le_tfae`).
 
-The weak global dimension is bounded by the global dimension of `Mod C`
-(`TauCeti.ModCat.weakGlobalDimension_le_globalDimension`), hence, by the symmetry, also by that of
-`Mod Cᵒᵖ`, and by any uniform bound on the projective dimensions of finitely presented right
-modules (`TauCeti.ModCat.weakGlobalDimension_le_of_finitelyPresented_hasProjectiveDimensionLE`).
-An additive equivalence of essentially small preadditive categories preserves the weak global
-dimension (`CategoryTheory.Equivalence.weakGlobalDimension_eq`). It is at most `0` exactly when
-`C` is von Neumann regular
-(`TauCeti.isVonNeumannRegularCategory_tfae`), and it is at most `2` exactly when flat modules
-are closed under kernels (`TauCeti.ModCat.forall_flat_kernel_iff`), by dimension shifting along
-`0 → ker f → F → im f → 0` and `0 → im f → F' → coker f → 0`.
+The weak global dimension is bounded by the global dimension of {forward_lean}`Mod C`
+({forward}`TauCeti.ModCat.weakGlobalDimension_le_globalDimension`), hence, by the symmetry, also by
+that of $`\operatorname{Mod}(C^{op})`, and by any uniform bound on the projective dimensions of
+finitely presented right modules
+({forward}`TauCeti.ModCat.weakGlobalDimension_le_of_finitelyPresented_hasProjectiveDimensionLE`). An
+additive equivalence of essentially small preadditive categories preserves the weak global dimension
+({forward}`CategoryTheory.Equivalence.weakGlobalDimension_eq`). It is at most $`0` exactly when $`C`
+is von Neumann regular ({forward}`TauCeti.isVonNeumannRegularCategory_tfae`), and it is at most $`2`
+exactly when flat modules are closed under kernels
+({forward}`TauCeti.ModCat.forall_flat_kernel_iff`), by dimension shifting along
+$`0 \to \ker f \to F \to im f \to 0` and $`0 \to im f \to F' \to \operatorname{coker}(f) \to 0`.
 
 The definition and its bound lemmas follow the global dimension
-`CategoryTheory.Abelian.globalDimension` of an abelian category, and the proof of
-`weakGlobalDimension_op`, which compares the bounds of both sides through the `Tor` criterion,
-follows that of `CategoryTheory.Abelian.globalDimension_eq_iSup_injectiveDimension`.
+{name}`CategoryTheory.Abelian.globalDimension` of an abelian category, and the proof of
+{forward (full := TauCeti.ModCat.weakGlobalDimension_op)}`weakGlobalDimension_op`, which compares
+the bounds of both sides through the $`\operatorname{Tor}` criterion, follows that of
+{name}`CategoryTheory.Abelian.globalDimension_eq_iSup_injectiveDimension`.
 
 ## References
 
-* M. Auslander, *On the dimension of modules and algebras (III)*, Nagoya Math. J. 9 (1955),
+* M. Auslander, _On the dimension of modules and algebras (III)_, Nagoya Math. J. 9 (1955),
   67–77, §2, p. 70, for the weak global dimension of a ring and its left-right symmetry.
-* U. Oberst and H. Röhrl, *Flat and coherent functors*, J. Algebra 14 (1970), 91–105, §4,
-  p. 103, for the weak global dimension of a small preadditive category through `Tor` and its
-  invariance under passing to the opposite category.
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* U. Oberst and H. Röhrl, _Flat and coherent functors_, J. Algebra 14 (1970), 91–105, §4, p. 103,
+  for the weak global dimension of a small preadditive category through $`\operatorname{Tor}` and
+  its invariance under passing to the opposite category.
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §5D, Theorem (5.63), p. 185, and Theorem (5.69), p. 187, for the symmetry and the cyclic test.
-* W. Crawley-Boevey, *Locally finitely presented additive categories*, Comm. Algebra 22 (1994),
+* W. Crawley-Boevey, _Locally finitely presented additive categories_, Comm. Algebra 22 (1994),
   1641–1674, §2.3, Theorem, (2) ⇔ (3), p. 1651, for closure of flat modules under kernels.
-* B. Stenström, *Purity in functor categories*, J. Algebra 8 (1968), 352–361, §5, Theorem 4,
+* B. Stenström, _Purity in functor categories_, J. Algebra 8 (1968), 352–361, §5, Theorem 4,
   p. 359, for von Neumann regular functor categories.
 -/
 
@@ -79,8 +87,8 @@ namespace TauCeti.ModCat
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{v} C]
 
 variable (C) in
-/-- The weak global dimension of an essentially small preadditive category `C`: the supremum of
-the flat dimensions of the left `C`-modules. -/
+/-- The weak global dimension of an essentially small preadditive category {lean}`C`: the supremum
+of the flat dimensions of the left {lean}`C`-modules. -/
 def weakGlobalDimension : WithBot ℕ∞ :=
   ⨆ F : ModCat.{v} C, F.flatDimension
 
@@ -97,19 +105,20 @@ theorem flatDimension_le_weakGlobalDimension (F : ModCat.{v} C) :
 
 variable (C)
 
-/-- The weak global dimension is at most `d` iff every left module has flat dimension at
-most `d`. -/
+/-- The weak global dimension is at most {lean}`d` iff every left module has flat dimension at
+most {lean}`d`. -/
 theorem weakGlobalDimension_le_iff (d : WithBot ℕ∞) :
     weakGlobalDimension C ≤ d ↔ ∀ F : ModCat.{v} C, F.flatDimension ≤ d :=
   iSup_le_iff
 
-/-- The weak global dimension is at most `n` iff every left module has flat dimension `≤ n`. -/
+/-- The weak global dimension is at most {lean}`n` iff every left module has flat dimension
+$`\le n`. -/
 theorem weakGlobalDimension_le_iff_hasFlatDimensionLE (n : ℕ) :
     weakGlobalDimension C ≤ n ↔ ∀ F : ModCat.{v} C, F.HasFlatDimensionLE n := by
   simp only [weakGlobalDimension_le_iff, flatDimension_le_iff]
 
-/-- The weak global dimension is at most `n` iff `Tor_{n+1}(G, F)` vanishes for every right
-module `G` and every left module `F`. -/
+/-- The weak global dimension is at most {lean}`n` iff $`\operatorname{Tor}_{n+1}(G, F)` vanishes
+for every right module $`G` and every left module $`F`. -/
 theorem weakGlobalDimension_le_iff_forall_isZero_tor (n : ℕ) :
     weakGlobalDimension C ≤ n ↔
       ∀ (G : ModCat.{v} Cᵒᵖ) (F : ModCat.{v} C), IsZero (((tor (n + 1)).obj G).obj F) := by
@@ -117,13 +126,14 @@ theorem weakGlobalDimension_le_iff_forall_isZero_tor (n : ℕ) :
     hasFlatDimensionLE_iff_forall_isZero_tor]
   exact forall_comm
 
-/-- The weak global dimension is at most `0` iff every left module is flat. -/
+/-- The weak global dimension is at most $`0` iff every left module is flat. -/
 theorem weakGlobalDimension_le_zero_iff :
     weakGlobalDimension C ≤ 0 ↔ ∀ F : ModCat.{v} C, F.Flat := by
   rw [← (Nat.cast_zero (R := WithBot ℕ∞)), weakGlobalDimension_le_iff_hasFlatDimensionLE]
   exact forall_congr' fun F ↦ (flat_iff_hasFlatDimensionLE_zero F).symm
 
-/-- The weak global dimension is `⊥` exactly when every object of `C` is zero. -/
+/-- The weak global dimension is {lean}`(⊥ : WithBot ℕ∞)` exactly when every object of {lean}`C` is
+zero. -/
 theorem weakGlobalDimension_eq_bot_iff :
     weakGlobalDimension C = ⊥ ↔ ∀ X : C, IsZero X := by
   simp only [weakGlobalDimension, iSup_eq_bot, flatDimension_eq_bot_iff]
@@ -158,10 +168,10 @@ theorem weakGlobalDimension_le_globalDimension :
     F.flatDimension_le_projectiveDimension.trans (Abelian.projectiveDimension_le_globalDimension F)
 
 /-- Tests for the weak global dimension on right modules:
-1. the weak global dimension of `C` is at most `n`;
-2. every cyclic right module `Hom(X, -) ⧸ I`, with `I` finitely generated, has flat
-   dimension `≤ n`;
-3. every finitely presented right module has flat dimension `≤ n`. -/
+1. the weak global dimension of {lean}`C` is at most {lean}`n`;
+2. every cyclic right module $`\operatorname{Hom}(X, -) / I`, with $`I` finitely generated, has flat
+   dimension $`\le n`;
+3. every finitely presented right module has flat dimension $`\le n`. -/
 theorem weakGlobalDimension_le_tfae (n : ℕ) :
     List.TFAE
       [weakGlobalDimension C ≤ n,
@@ -177,8 +187,8 @@ theorem weakGlobalDimension_le_tfae (n : ℕ) :
       (hasFlatDimensionLT_iff_forall_isZero_tor_obj _ (n + 1)).1 (h β) i hi F⟩
   tfae_finish
 
-/-- If every finitely presented right module has projective dimension `≤ n`, then the weak
-global dimension is at most `n`. -/
+/-- If every finitely presented right module has projective dimension $`\le n`, then the weak
+global dimension is at most {lean}`n`. -/
 theorem weakGlobalDimension_le_of_finitelyPresented_hasProjectiveDimensionLE (n : ℕ)
     (h : ∀ G : ModCat.{v} Cᵒᵖ, IsFinitelyPresentedFunctor G.obj → HasProjectiveDimensionLE G n) :
     weakGlobalDimension C ≤ n :=
@@ -186,7 +196,7 @@ theorem weakGlobalDimension_le_of_finitelyPresented_hasProjectiveDimensionLE (n 
     have := h G hG
     G.hasFlatDimensionLT_of_hasProjectiveDimensionLT (n + 1)
 
-/-- Flat modules are closed under kernels exactly when the weak global dimension is at most `2`.
+/-- Flat modules are closed under kernels exactly when the weak global dimension is at most $`2`.
 -/
 theorem forall_flat_kernel_iff :
     (∀ ⦃F F' : ModCat.{v} C⦄ (f : F ⟶ F'), F.Flat → F'.Flat → (kernel f).Flat) ↔
@@ -242,11 +252,11 @@ namespace TauCeti
 open ModCat
 
 /-- Characterizations of von Neumann regular categories:
-1. `C` is von Neumann regular;
-2. the weak global dimension of `C` is at most `0`;
+1. {lean}`C` is von Neumann regular;
+2. the weak global dimension of {lean}`C` is at most $`0`;
 3. every left module is flat;
 4. every finitely presented left module is projective;
-5. every principal submodule of a representable `Hom(-, Y)` is a direct summand. -/
+5. every principal submodule of a representable $`\operatorname{Hom}(-, Y)` is a direct summand. -/
 theorem isVonNeumannRegularCategory_tfae (C : Type u) [Category.{v} C] [Preadditive C]
     [EssentiallySmall.{v} C] :
     List.TFAE

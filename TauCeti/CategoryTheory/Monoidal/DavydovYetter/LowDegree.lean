@@ -10,32 +10,39 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.CategoryTheory.Monoidal.DavydovYetter.Basic
 public import TauCeti.CategoryTheory.Monoidal.Derivation
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Davydov–Yetter cohomology in low degrees
 
-Let `F : C ⥤ D` be a monoidal functor into an `R`-linear monoidal category with `R`-bilinear
-tensor product. This file describes the Davydov–Yetter complex `C_DY(F)` of `F` with trivial
-coefficients (both coefficients the tensor unit of the relative centre) in degrees `0` and `1`,
+Let $`F : C \to D` be a monoidal functor into an $`R`-linear monoidal category with $`R`-bilinear
+tensor product. This file describes the Davydov–Yetter complex $`C_{DY}(F)` of $`F` with trivial
+coefficients (both coefficients the tensor unit of the relative centre) in degrees $`0` and $`1`,
 and computes its first cohomology.
 
-* A `0`-cochain is a morphism `𝟙_ D ⊗ 𝟙_ D ⟶ 𝟙_ D ⊗ 𝟙_ D`, that is an endomorphism of the tensor
-  unit (`CategoryTheory.Functor.davydovYetterCochainZeroEquiv`).
-* A `1`-cochain is a natural transformation `𝟙_ D ⊗ (F X ⊗ 𝟙_ D) ⟶ (F X ⊗ 𝟙_ D) ⊗ 𝟙_ D`, that is
-  a natural endomorphism of `F` (`CategoryTheory.Functor.davydovYetterCochainOneEquiv`).
-* The differential of the `0`-cochain of `f : 𝟙_ D ⟶ 𝟙_ D` is the `1`-cochain of the inner
-  derivation of `f` (`CategoryTheory.Functor.davydovYetterComplex_d_zero_one`).
-* The `1`-cochain of `θ : F ⟶ F` is a cocycle if and only if `θ` is a derivation, that is
-  `μ X Y ≫ θ_{X ⊗ Y} = (θ_X ▷ F Y + F X ◁ θ_Y) ≫ μ X Y`
-  (`CategoryTheory.Functor.davydovYetterComplex_d_one_two_eq_zero_iff`).
+* A $`0`-cochain is a morphism $`𝟙_D \otimes 𝟙_D \longrightarrow 𝟙_D \otimes 𝟙_D`, that is an
+  endomorphism of the tensor unit ({forward}`CategoryTheory.Functor.davydovYetterCochainZeroEquiv`).
+* A $`1`-cochain is a natural transformation
+  $`𝟙_D \otimes (F X \otimes 𝟙_D) \longrightarrow (F X \otimes 𝟙_D) \otimes 𝟙_D`, that is a natural
+  endomorphism of $`F` ({forward}`CategoryTheory.Functor.davydovYetterCochainOneEquiv`).
+* The differential of the $`0`-cochain of $`f : 𝟙_D \longrightarrow 𝟙_D` is the $`1`-cochain of the
+  inner derivation of $`f` ({forward}`CategoryTheory.Functor.davydovYetterComplex_d_zero_one`).
+* The $`1`-cochain of $`\theta : F \longrightarrow F` is a cocycle if and only if $`\theta` is a
+  derivation, that is
+  $`\mu(X, Y) \gg \theta_{X \otimes Y} = (\theta_X \triangleright F(Y) + F(X) \triangleleft \theta_Y) \gg \mu(X, Y)`
+  ({forward}`CategoryTheory.Functor.davydovYetterComplex_d_one_two_eq_zero_iff`).
 
-Hence `H_DY¹(F)` is the module of derivations of `F` modulo inner derivations
-(`CategoryTheory.Functor.davydovYetterHomologyOneIso`). When every endomorphism of the tensor
-unit of `D` is a scalar, for instance when `F` is the identity of a fusion category over an
-algebraically closed field `R` (`TauCeti.bijective_algebraMap_end_of_simple`), the degree-`0`
-differential vanishes
-(`CategoryTheory.Functor.davydovYetterComplex_d_zero_one_eq_zero`) and `H_DY¹(F)` is the module
-of derivations (`CategoryTheory.Functor.davydovYetterHomologyOneIsoOfSurjective`).
+Hence $`H_{DY}^1(F)` is the module of derivations of $`F` modulo inner derivations
+({forward}`CategoryTheory.Functor.davydovYetterHomologyOneIso`). When every endomorphism of the
+tensor unit of $`D` is a scalar, for instance when $`F` is the identity of a fusion category over an
+algebraically closed field $`R`
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`),
+the degree-$`0` differential vanishes
+({forward}`CategoryTheory.Functor.davydovYetterComplex_d_zero_one_eq_zero`) and $`H_{DY}^1(F)` is
+the module of derivations
+({forward}`CategoryTheory.Functor.davydovYetterHomologyOneIsoOfSurjective`).
 
 ## References
 
@@ -54,8 +61,8 @@ namespace CategoryTheory.Functor
 /-!
 ### Unitor identities
 
-The cochains below are conjugate to morphisms in `D` by unitors. The following identities are
-stated for arbitrary objects standing for the values of `F` and of its tensor powers, so that
+The cochains below are conjugate to morphisms in $`D` by unitors. The following identities are
+stated for arbitrary objects standing for the values of $`F` and of its tensor powers, so that
 their proofs do not depend on the definitional unfolding of the tensor powers.
 -/
 
@@ -147,9 +154,9 @@ section Ring
 variable (R : Type*) [Ring R] [CategoryTheory.Linear R D] [MonoidalLinear R D] (F : C ⥤ D)
   [F.Monoidal]
 
-/-- The Davydov–Yetter `0`-cochains with trivial coefficients are the endomorphisms of the tensor
-unit: `f` corresponds to the morphism `𝟙_ D ⊗ 𝟙_ D ⟶ 𝟙_ D ⊗ 𝟙_ D` conjugate to it by the
-unitors. -/
+/-- The Davydov–Yetter $`0`-cochains with trivial coefficients are the endomorphisms of the tensor
+unit: $`f` corresponds to the morphism $`𝟙_D \otimes 𝟙_D \longrightarrow 𝟙_D \otimes 𝟙_D` conjugate
+to it by the unitors. -/
 noncomputable def davydovYetterCochainZeroEquiv :
     (𝟙_ D ⟶ 𝟙_ D) ≃ₗ[R] F.DavydovYetterCochain (𝟙_ F.RelativeCenter) (𝟙_ F.RelativeCenter) 0 where
   toFun f :=
@@ -182,9 +189,10 @@ theorem davydovYetterCochainZeroEquiv_symm_apply
       (λ_ (𝟙_ D)).inv ≫ c.app Fin.elim0 ≫ (ρ_ (𝟙_ D)).hom :=
   (rfl)
 
-/-- The Davydov–Yetter `1`-cochains with trivial coefficients are the natural endomorphisms of `F`:
-`θ` corresponds to the family `𝟙_ D ⊗ (F X ⊗ 𝟙_ D) ⟶ (F X ⊗ 𝟙_ D) ⊗ 𝟙_ D` conjugate to `θ_X` by
-the unitors. -/
+/-- The Davydov–Yetter $`1`-cochains with trivial coefficients are the natural endomorphisms of
+{lean}`F`: $`\theta` corresponds to the family
+$`𝟙_D \otimes (F X \otimes 𝟙_D) \longrightarrow (F X \otimes 𝟙_D) \otimes 𝟙_D` conjugate to
+$`\theta_X` by the unitors. -/
 noncomputable def davydovYetterCochainOneEquiv :
     (F ⟶ F) ≃ₗ[R] F.DavydovYetterCochain (𝟙_ F.RelativeCenter) (𝟙_ F.RelativeCenter) 1 where
   toFun θ :=
@@ -223,8 +231,8 @@ theorem davydovYetterCochainOneEquiv_symm_apply_app
   (rfl)
 
 open DavydovYetterCochain in
-/-- The degree-`0` differential of the Davydov–Yetter complex with trivial coefficients sends an
-endomorphism `f` of the tensor unit to its inner derivation. -/
+/-- The degree-$`0` differential of the Davydov–Yetter complex with trivial coefficients sends an
+endomorphism {lean}`f` of the tensor unit to its inner derivation. -/
 theorem davydovYetterComplex_d_zero_one (f : 𝟙_ D ⟶ 𝟙_ D) :
     ((F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).d 0 1).hom (davydovYetterCochainZeroEquiv R F f) =
       davydovYetterCochainOneEquiv R F (innerDerivation R F f) := by
@@ -252,9 +260,11 @@ theorem davydovYetterComplex_d_zero_one (f : 𝟙_ D ⟶ 𝟙_ D) :
     Preadditive.sub_comp, Preadditive.comp_sub]
 
 open DavydovYetterCochain in
-/-- The degree-`1` differential of the Davydov–Yetter complex with trivial coefficients, at the
-`1`-cochain of a natural endomorphism `θ` of `F`: up to unitors, its component at `(X, Y)` is
-`θ_X ▷ F Y + F X ◁ θ_Y - μ X Y ≫ θ_{X ⊗ Y} ≫ δ X Y`. -/
+/-- The degree-$`1` differential of the Davydov–Yetter complex with trivial coefficients, at the
+$`1`-cochain of a natural endomorphism {lean}`θ` of {lean}`F`: up to unitors, its component at
+$`(X, Y)` is
+$`\theta_X \triangleright F(Y) + F(X) \triangleleft \theta_Y - \mu(X, Y) \gg \theta_{X \otimes Y} \gg \delta(X, Y)`.
+-/
 theorem davydovYetterComplex_d_one_two_app (θ : F ⟶ F) (x : Fin 2 → C) :
     (((F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).d 1 2).hom
         (davydovYetterCochainOneEquiv R F θ)).app x =
@@ -294,8 +304,8 @@ theorem davydovYetterComplex_d_one_two_app (θ : F ⟶ F) (x : Fin 2 → C) :
     Preadditive.comp_sub]
   abel
 
-/-- The `1`-cochain of a natural endomorphism `θ` of `F` is a Davydov–Yetter cocycle if and only if
-`θ` is a derivation of `F`. -/
+/-- The $`1`-cochain of a natural endomorphism {lean}`θ` of {lean}`F` is a Davydov–Yetter cocycle if
+and only if {lean}`θ` is a derivation of {lean}`F`. -/
 theorem davydovYetterComplex_d_one_two_eq_zero_iff (θ : F ⟶ F) :
     ((F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).d 1 2).hom (davydovYetterCochainOneEquiv R F θ) = 0 ↔
       θ ∈ F.derivations R := by
@@ -324,14 +334,15 @@ theorem davydovYetterComplex_d_one_two_eq_zero_iff (θ : F ⟶ F) :
     -- are zero by definition; `NatTrans.app_zero` does not apply syntactically to it.
     rfl
 
-/-- A `1`-cochain corresponds to a derivation of `F` if and only if it is a cocycle. -/
+/-- A $`1`-cochain corresponds to a derivation of {lean}`F` if and only if it is a cocycle. -/
 private theorem davydovYetterCochainOneEquiv_symm_mem_derivations_iff
     (c : F.DavydovYetterCochain (𝟙_ F.RelativeCenter) (𝟙_ F.RelativeCenter) 1) :
     (davydovYetterCochainOneEquiv R F).symm c ∈ F.derivations R ↔
       ((F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).d 1 2).hom c = 0 := by
   rw [← davydovYetterComplex_d_one_two_eq_zero_iff, LinearEquiv.apply_symm_apply]
 
-/-- The degree-`1` Davydov–Yetter cocycles with trivial coefficients are the derivations of `F`. -/
+/-- The degree-$`1` Davydov–Yetter cocycles with trivial coefficients are the derivations of
+{lean}`F`. -/
 private noncomputable def cyclesOneEquiv :
     LinearMap.ker ((F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).sc' 0 1 2).g.hom ≃ₗ[R]
       F.derivations R :=
@@ -359,8 +370,8 @@ private theorem map_range_toCycles_cyclesOneEquiv :
   exact congrArg (fun g ↦ (innerDerivation R F g : F ⟶ F))
     ((davydovYetterCochainZeroEquiv R F).symm_apply_apply f).symm
 
-/-- The first Davydov–Yetter cohomology of a monoidal functor `F` with trivial coefficients is the
-module of derivations of `F` modulo inner derivations. -/
+/-- The first Davydov–Yetter cohomology of a monoidal functor {lean}`F` with trivial coefficients is
+the module of derivations of {lean}`F` modulo inner derivations. -/
 noncomputable def davydovYetterHomologyOneIso :
     (F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).homology 1 ≅
       ModuleCat.of R (F.derivations R ⧸ LinearMap.range (innerDerivation R F)) :=
@@ -369,7 +380,8 @@ noncomputable def davydovYetterHomologyOneIso :
     (Submodule.Quotient.equiv _ _ (cyclesOneEquiv R F)
       (map_range_toCycles_cyclesOneEquiv R F)).toModuleIso
 
-/-- A degree-`1` Davydov–Yetter cocycle with trivial coefficients is the cochain of a derivation. -/
+/-- A degree-$`1` Davydov–Yetter cocycle with trivial coefficients is the cochain of a derivation.
+-/
 theorem davydovYetterCochainOneEquiv_symm_iCycles_mem_derivations
     (z : (F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).cycles 1) :
     (davydovYetterCochainOneEquiv R F).symm
@@ -378,8 +390,8 @@ theorem davydovYetterCochainOneEquiv_symm_iCycles_mem_derivations
   rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, HomologicalComplex.iCycles_d,
     ModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- The isomorphism `davydovYetterHomologyOneIso` sends the cohomology class of a cocycle to the
-class of the corresponding derivation. -/
+/-- The isomorphism {name}`davydovYetterHomologyOneIso` sends the cohomology class of a cocycle to
+the class of the corresponding derivation. -/
 theorem davydovYetterHomologyOneIso_hom_homologyπ_apply
     (z : (F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).cycles 1) :
     (davydovYetterHomologyOneIso R F).hom
@@ -406,7 +418,7 @@ section CommRing
 variable (R : Type*) [CommRing R] [CategoryTheory.Linear R D] [MonoidalLinear R D] (F : C ⥤ D)
   [F.Monoidal]
 
-/-- When every endomorphism of the tensor unit is a scalar, the degree-`0` differential of the
+/-- When every endomorphism of the tensor unit is a scalar, the degree-$`0` differential of the
 Davydov–Yetter complex with trivial coefficients vanishes. -/
 theorem davydovYetterComplex_d_zero_one_eq_zero
     (h : Function.Surjective (algebraMap R (End (𝟙_ D)))) :
@@ -420,14 +432,14 @@ theorem davydovYetterComplex_d_zero_one_eq_zero
   exact map_zero _
 
 /-- When every endomorphism of the tensor unit is a scalar, the first Davydov–Yetter cohomology of
-`F` with trivial coefficients is the module of derivations of `F`. -/
+{lean}`F` with trivial coefficients is the module of derivations of {lean}`F`. -/
 noncomputable def davydovYetterHomologyOneIsoOfSurjective
     (h : Function.Surjective (algebraMap R (End (𝟙_ D)))) :
     (F.davydovYetterComplex R (𝟙_ _) (𝟙_ _)).homology 1 ≅ ModuleCat.of R (F.derivations R) :=
   davydovYetterHomologyOneIso R F ≪≫
     (Submodule.quotEquivOfEqBot _ (range_innerDerivation_eq_bot R F h)).toModuleIso
 
-/-- The isomorphism `davydovYetterHomologyOneIsoOfSurjective` sends the cohomology class of a
+/-- The isomorphism {name}`davydovYetterHomologyOneIsoOfSurjective` sends the cohomology class of a
 cocycle to the corresponding derivation. -/
 theorem davydovYetterHomologyOneIsoOfSurjective_hom_homologyπ_apply
     (h : Function.Surjective (algebraMap R (End (𝟙_ D))))

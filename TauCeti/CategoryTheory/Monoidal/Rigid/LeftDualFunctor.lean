@@ -8,20 +8,27 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.Opposite
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left dual functor and the double left dual functor
 
-Mathlib's `CategoryTheory.leftDualFunctor C : C ⥤ (Cᵒᵖ)ᴹᵒᵖ` sends an object `X` of a left rigid
-monoidal category to its left dual `ᘁX` and a morphism `f` to its left adjoint mate `ᘁf`. Like
-the right dual functor, it is contravariant and reverses the order of tensor products, since
-`ᘁ(X ⊗ Y) ≅ ᘁY ⊗ ᘁX` (Mathlib's `CategoryTheory.leftDualTensorIso`).
+Mathlib's {name}`CategoryTheory.leftDualFunctor` $`C \to (C^{\mathrm{op}})^{\mathrm{mop}}` sends an
+object $`X` of a left rigid monoidal category to its left dual $`{}^{\vee}X` and a morphism $`f` to
+its left adjoint mate $`{}^{\vee}f`. Like the right dual functor, it is contravariant and reverses
+the order of tensor products, since $`{}^{\vee}(X \otimes Y) \cong {}^{\vee}Y \otimes {}^{\vee}X`
+(Mathlib's {name}`CategoryTheory.leftDualTensorIso`).
 
-This file is the left-handed mirror of `TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor`. It
-makes `leftDualFunctor C` a strong monoidal functor, with tensor comparison `leftDualTensorIso`
-and unit comparison the identification `ᘁ(𝟙_ C) ≅ 𝟙_ C` through the self-pairing
-`exactPairingUnit`. The coherence conditions are proved in `C`, for arbitrary objects with left
-duals, as identities between left mates (`CategoryTheory.ExactPairing.leftMate`).
+This file is the left-handed mirror of
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor`. It makes
+$`\operatorname{leftDualFunctor}(C)` a strong monoidal functor, with tensor comparison
+{name (full := CategoryTheory.leftDualTensorIso)}`leftDualTensorIso` and unit comparison the
+identification $`{}^{\vee}(\mathbb{1}_C) \cong \mathbb{1}_C` through the self-pairing
+{name (full := CategoryTheory.exactPairingUnit)}`exactPairingUnit`. The coherence conditions are
+proved in $`C`, for arbitrary objects with left duals, as identities between left mates
+({name}`CategoryTheory.ExactPairing.leftMate`).
 
 In a rigid monoidal category, the left dual functor is also an equivalence of categories: taking
 a right adjoint mate undoes taking a left adjoint mate, and every object is the left dual of its
@@ -29,40 +36,46 @@ right dual. Together with the strong monoidal structure, this makes the left dua
 monoidal equivalence. Having both dual functors monoidal is what is needed to compare the left
 and right double duals as monoidal functors.
 
-Applying the left dual functor twice gives the double left dual functor `C ⥤ C`, sending `X`
-to `ᘁ(ᘁX)` and `f` to `ᘁ(ᘁf)`. As for the double right dual functor, the second application
-goes through the opposite monoidal opposite of the left dual functor. The resulting functor is
-strong monoidal, and in a rigid monoidal category it is a monoidal autoequivalence. In a rigid
-monoidal category the double left and double right dual functors are mutually inverse
-autoequivalences (EGNO §2.10); a pivotal structure trivializes the double right dual, hence both,
-but in general neither need be isomorphic to the identity.
+Applying the left dual functor twice gives the double left dual functor $`C \to C`, sending $`X` to
+$`{}^{\vee}({}^{\vee}X)` and $`f` to $`{}^{\vee}({}^{\vee}f)`. As for the double right dual functor,
+the second application goes through the opposite monoidal opposite of the left dual functor. The
+resulting functor is strong monoidal, and in a rigid monoidal category it is a monoidal
+autoequivalence. In a rigid monoidal category the double left and double right dual functors are
+mutually inverse autoequivalences (EGNO §2.10); a pivotal structure trivializes the double right
+dual, hence both, but in general neither need be isomorphic to the identity.
 
 ## Main declarations
 
-* `TauCeti.leftDualTensorIso_hom_naturality`: naturality of `leftDualTensorIso`;
-* `TauCeti.leftDualTensorIso_associativity`, `TauCeti.leftDualTensorIso_leftUnitality` and
-  `TauCeti.leftDualTensorIso_rightUnitality`: its compatibility with the associator and the
+* {forward}`TauCeti.leftDualTensorIso_hom_naturality`: naturality of
+  {name (full := CategoryTheory.leftDualTensorIso)}`leftDualTensorIso`;
+* {forward}`TauCeti.leftDualTensorIso_associativity`,
+  {forward}`TauCeti.leftDualTensorIso_leftUnitality` and
+  {forward}`TauCeti.leftDualTensorIso_rightUnitality`: its compatibility with the associator and the
   unitors;
-* `TauCeti.leftDualUnitIso` and `TauCeti.coevaluation_comp_whiskerRight_leftDualUnitIso_hom`: the
-  chosen left dual of `𝟙_ C` is isomorphic to `𝟙_ C`, compatibly with coevaluation;
-* `TauCeti.leftDualFunctorCoreMonoidal` and the instance `TauCeti.leftDualFunctorMonoidal`: the
-  strong monoidal structure on `leftDualFunctor C`, with structure morphisms given by
-  `TauCeti.leftDualFunctor_ε`, `TauCeti.leftDualFunctor_η`, `TauCeti.leftDualFunctor_μ` and
-  `TauCeti.leftDualFunctor_δ`;
-* `TauCeti.leftDualFunctorFullyFaithful`: the explicit full-faithfulness structure whose preimage
-  operation takes right adjoint mates;
-* `TauCeti.leftDualFunctorIsEquivalence`: left duality is an equivalence; together with its
-  `Functor.Monoidal` instance, it is a monoidal equivalence.
-* `TauCeti.doubleLeftDualFunctor` and the instance `TauCeti.doubleLeftDualFunctorMonoidal`: the
-  strong monoidal double left dual functor, with structure morphisms given by
-  `TauCeti.doubleLeftDualFunctor_ε`, `TauCeti.doubleLeftDualFunctor_η`,
-  `TauCeti.doubleLeftDualFunctor_μ` and `TauCeti.doubleLeftDualFunctor_δ`;
-* `TauCeti.doubleLeftDualFunctorIsEquivalence`: in a rigid monoidal category, the double left
-  dual functor is an equivalence, hence a monoidal autoequivalence.
+* {forward}`TauCeti.leftDualUnitIso` and
+  {forward}`TauCeti.coevaluation_comp_whiskerRight_leftDualUnitIso_hom`: the chosen left dual of
+  $`𝟙_C` is isomorphic to $`𝟙_C`, compatibly with coevaluation;
+* {forward}`TauCeti.leftDualFunctorCoreMonoidal` and the instance
+  {forward}`TauCeti.leftDualFunctorMonoidal`: the strong monoidal structure on
+  $`\operatorname{leftDualFunctor}(C)`, with structure morphisms given by
+  {forward}`TauCeti.leftDualFunctor_ε`, {forward}`TauCeti.leftDualFunctor_η`,
+  {forward}`TauCeti.leftDualFunctor_μ` and {forward}`TauCeti.leftDualFunctor_δ`;
+* {forward}`TauCeti.leftDualFunctorFullyFaithful`: the explicit full-faithfulness structure whose
+  preimage operation takes right adjoint mates;
+* {forward}`TauCeti.leftDualFunctorIsEquivalence`: left duality is an equivalence; together with its
+  {name (full := CategoryTheory.Functor.Monoidal)}`Functor.Monoidal` instance, it is a monoidal
+  equivalence.
+* {forward}`TauCeti.doubleLeftDualFunctor` and the instance
+  {forward}`TauCeti.doubleLeftDualFunctorMonoidal`: the strong monoidal double left dual functor,
+  with structure morphisms given by {forward}`TauCeti.doubleLeftDualFunctor_ε`,
+  {forward}`TauCeti.doubleLeftDualFunctor_η`, {forward}`TauCeti.doubleLeftDualFunctor_μ` and
+  {forward}`TauCeti.doubleLeftDualFunctor_δ`;
+* {forward}`TauCeti.doubleLeftDualFunctorIsEquivalence`: in a rigid monoidal category, the double
+  left dual functor is an equivalence, hence a monoidal autoequivalence.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.10
 -/
 
 public section
@@ -75,7 +88,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The comparison `ᘁ(X ⊗ Y) ≅ ᘁY ⊗ ᘁX` is natural in `X` and `Y`. -/
+/-- The comparison $`{}^{\vee}(X \otimes Y) \cong {}^{\vee}Y \otimes {}^{\vee}X` is natural in
+{lean}`X` and {lean}`Y`. -/
 @[reassoc]
 theorem leftDualTensorIso_hom_naturality {X X' Y Y' : C} [HasLeftDual X] [HasLeftDual X']
     [HasLeftDual Y] [HasLeftDual Y'] [HasLeftDual (X ⊗ Y)] [HasLeftDual (X' ⊗ Y')]
@@ -84,8 +98,9 @@ theorem leftDualTensorIso_hom_naturality {X X' Y Y' : C} [HasLeftDual X] [HasLef
   simp only [leftDualTensorIso, leftDualIso_hom, leftAdjointMate_eq_leftMate,
     ← leftMate_tensorHom, ← comp_leftMate, Category.id_comp, Category.comp_id]
 
-/-- The comparison `ᘁ(X ⊗ Y) ≅ ᘁY ⊗ ᘁX` is compatible with the associators: the two ways of
-identifying `ᘁ(X ⊗ Y ⊗ Z)` with `ᘁZ ⊗ ᘁY ⊗ ᘁX` agree. -/
+/-- The comparison $`{}^{\vee}(X \otimes Y) \cong {}^{\vee}Y \otimes {}^{\vee}X` is compatible with
+the associators: the two ways of identifying {lean}`ᘁ(X ⊗ Y ⊗ Z)` with {lean}`(ᘁZ) ⊗ (ᘁY) ⊗ (ᘁX)`
+agree. -/
 @[reassoc]
 theorem leftDualTensorIso_associativity (X Y Z : C) [HasLeftDual X] [HasLeftDual Y]
     [HasLeftDual Z] [HasLeftDual (X ⊗ Y)] [HasLeftDual (Y ⊗ Z)] [HasLeftDual ((X ⊗ Y) ⊗ Z)]
@@ -101,9 +116,10 @@ theorem leftDualTensorIso_associativity (X Y Z : C) [HasLeftDual X] [HasLeftDual
     ← comp_leftMate, ← comp_leftMate, ← comp_leftMate, ← comp_leftMate]
   simp
 
-/-- The left mate `ᘁX ⟶ ᘁ(𝟙_ C ⊗ X)` of the left unitor of `X`, followed by the comparison
-`ᘁ(𝟙_ C ⊗ X) ≅ ᘁX ⊗ ᘁ(𝟙_ C)` and the identification of `ᘁ(𝟙_ C)` with `𝟙_ C`, is the inverse
-right unitor `ᘁX ⟶ ᘁX ⊗ 𝟙_ C` of `ᘁX`. -/
+/-- The left mate {lean}`((ᘁX) ⟶ ᘁ(𝟙_ C ⊗ X))` of the left unitor of {lean}`X`, followed by the
+comparison $`{}^{\vee}(\mathbb{1}_C \otimes X) \cong {}^{\vee}X \otimes {}^{\vee}(\mathbb{1}_C)` and
+the identification of {lean}`ᘁ(𝟙_ C)` with $`𝟙_C`, is the inverse right unitor
+{lean}`((ᘁX) ⟶ (ᘁX) ⊗ 𝟙_ C)` of {lean}`ᘁX`. -/
 theorem leftDualTensorIso_leftUnitality (X : C) [HasLeftDual X] [HasLeftDual (𝟙_ C)]
     [HasLeftDual (𝟙_ C ⊗ X)] :
     (ρ_ (ᘁX)).inv = (ᘁ(λ_ X).hom) ≫ (leftDualTensorIso (𝟙_ C) X).hom ≫
@@ -113,9 +129,10 @@ theorem leftDualTensorIso_leftUnitality (X : C) [HasLeftDual X] [HasLeftDual (�
     ← leftMate_leftUnitor_hom (HasLeftDual.exact (Y := X)), ← comp_leftMate, ← comp_leftMate]
   simp
 
-/-- The left mate `ᘁX ⟶ ᘁ(X ⊗ 𝟙_ C)` of the right unitor of `X`, followed by the comparison
-`ᘁ(X ⊗ 𝟙_ C) ≅ ᘁ(𝟙_ C) ⊗ ᘁX` and the identification of `ᘁ(𝟙_ C)` with `𝟙_ C`, is the inverse
-left unitor `ᘁX ⟶ 𝟙_ C ⊗ ᘁX` of `ᘁX`. -/
+/-- The left mate {lean}`((ᘁX) ⟶ ᘁ(X ⊗ 𝟙_ C))` of the right unitor of {lean}`X`, followed by the
+comparison $`{}^{\vee}(X \otimes \mathbb{1}_C) \cong {}^{\vee}(\mathbb{1}_C) \otimes {}^{\vee}X` and
+the identification of {lean}`ᘁ(𝟙_ C)` with $`𝟙_C`, is the inverse left unitor
+{lean}`((ᘁX) ⟶ 𝟙_ C ⊗ (ᘁX))` of {lean}`ᘁX`. -/
 theorem leftDualTensorIso_rightUnitality (X : C) [HasLeftDual X] [HasLeftDual (𝟙_ C)]
     [HasLeftDual (X ⊗ 𝟙_ C)] :
     (λ_ (ᘁX)).inv = (ᘁ(ρ_ X).hom) ≫ (leftDualTensorIso X (𝟙_ C)).hom ≫
@@ -128,28 +145,29 @@ theorem leftDualTensorIso_rightUnitality (X : C) [HasLeftDual X] [HasLeftDual (�
 variable (C) [LeftRigidCategory C]
 
 /-- In a left rigid monoidal category, the left dual
-`(LeftRigidCategory.leftDual (𝟙_ C)).leftDual` assigned to `𝟙_ C` by the rigid structure (unlike
-`CategoryTheory.hasLeftDualUnit`, which fixes the dual of `𝟙_ C` to `𝟙_ C`) is canonically
-isomorphic to `𝟙_ C` via `CategoryTheory.exactPairingUnit`. -/
+{lean}`(LeftRigidCategory.leftDual (𝟙_ C)).leftDual` assigned to $`𝟙_C` by the rigid structure
+(unlike {name}`CategoryTheory.hasLeftDualUnit`, which fixes the dual of $`𝟙_C` to $`𝟙_C`) is
+canonically isomorphic to $`𝟙_C` via {name}`CategoryTheory.exactPairingUnit`. -/
 noncomputable def leftDualUnitIso :
     (LeftRigidCategory.leftDual (𝟙_ C)).leftDual ≅ 𝟙_ C :=
   leftDualIso (LeftRigidCategory.leftDual (𝟙_ C)).exact exactPairingUnit
 
-/-- The forward morphism of `TauCeti.leftDualUnitIso` is the dual comparison `leftDualIso`. -/
+/-- The forward morphism of {name}`TauCeti.leftDualUnitIso` is the dual comparison
+{name}`leftDualIso`. -/
 theorem leftDualUnitIso_hom :
     (leftDualUnitIso C).hom =
       (leftDualIso (LeftRigidCategory.leftDual (𝟙_ C)).exact exactPairingUnit).hom :=
   (rfl)
 
-/-- The inverse morphism of `TauCeti.leftDualUnitIso` is the inverse dual comparison
-`leftDualIso`. -/
+/-- The inverse morphism of {name}`TauCeti.leftDualUnitIso` is the inverse dual comparison
+{name}`leftDualIso`. -/
 theorem leftDualUnitIso_inv :
     (leftDualUnitIso C).inv =
       (leftDualIso (LeftRigidCategory.leftDual (𝟙_ C)).exact exactPairingUnit).inv :=
   (rfl)
 
-/-- Through `TauCeti.leftDualUnitIso`, the coevaluation of the chosen left dual of `𝟙_ C` is the
-inverse right unitor of `𝟙_ C`. -/
+/-- Through {name}`TauCeti.leftDualUnitIso`, the coevaluation of the chosen left dual of $`𝟙_C` is
+the inverse right unitor of $`𝟙_C`. -/
 @[reassoc]
 theorem coevaluation_comp_whiskerRight_leftDualUnitIso_hom :
     @ExactPairing.coevaluation C _ _ _ (𝟙_ C) (LeftRigidCategory.leftDual (𝟙_ C)).exact ≫
@@ -157,13 +175,13 @@ theorem coevaluation_comp_whiskerRight_leftDualUnitIso_hom :
   rw [leftDualUnitIso_hom, leftDualIso_hom, coevaluation_comp_leftMate,
     MonoidalCategory.whiskerLeft_id, Category.comp_id, TauCeti.ExactPairing.unit_coevaluation]
 
-/-! In `(Cᵒᵖ)ᴹᵒᵖ`, composition and tensor products are those of `C` in the reverse order, by
-definition. So after `Quiver.Hom.unmop_inj` and `Quiver.Hom.unop_inj`, each coherence condition
-for `leftDualFunctor C` is definitionally the corresponding identity in `C` proved above, up to
-reassociating the composites. -/
+/-! In {lean}`(Cᵒᵖ)ᴹᵒᵖ`, composition and tensor products are those of $`C` in the reverse order, by
+definition. So after {name}`Quiver.Hom.unmop_inj` and {name}`Quiver.Hom.unop_inj`, each coherence
+condition for $`\operatorname{leftDualFunctor}(C)` is definitionally the corresponding identity in
+$`C` proved above, up to reassociating the composites. -/
 
-/-- The left dual functor `C ⥤ (Cᵒᵖ)ᴹᵒᵖ` of a left rigid monoidal category is strong
-monoidal: the tensor comparison is `leftDualTensorIso` and the unit comparison identifies the
+/-- The left dual functor {lean}`C ⥤ (Cᵒᵖ)ᴹᵒᵖ` of a left rigid monoidal category is strong
+monoidal: the tensor comparison is {name}`leftDualTensorIso` and the unit comparison identifies the
 left dual of the unit with the unit. -/
 noncomputable def leftDualFunctorCoreMonoidal : (leftDualFunctor C).CoreMonoidal where
   εIso := (mopFunctor _).mapIso (leftDualUnitIso C).op
@@ -221,7 +239,7 @@ theorem leftDualFunctor_η :
       (leftDualIso (LeftRigidCategory.leftDual (𝟙_ C)).exact exactPairingUnit).inv.op.mop :=
   (rfl)
 
-/-- The tensor comparison of the left dual functor is `leftDualTensorIso`. -/
+/-- The tensor comparison of the left dual functor is {name}`leftDualTensorIso`. -/
 @[simp]
 theorem leftDualFunctor_μ (X Y : C) :
     μ (leftDualFunctor C) X Y = (leftDualTensorIso X Y).hom.op.mop :=
@@ -291,9 +309,10 @@ section DoubleLeftDual
 
 variable [LeftRigidCategory C]
 
-/-- The double left dual functor `C ⥤ C` of a left rigid monoidal category, sending `X` to
-`ᘁ(ᘁX)` and `f` to `ᘁ(ᘁf)`. It applies the left dual functor twice, the second time through its
-opposite monoidal opposite, and returns to `C` by removing the wrappers. -/
+/-- The double left dual functor {lean}`C ⥤ C` of a left rigid monoidal category, sending $`X` to
+$`{}^{\vee}({}^{\vee}X)` and $`f` to $`{}^{\vee}({}^{\vee}f)`. It applies the left dual functor
+twice, the second time through its opposite monoidal opposite, and returns to {lean}`C` by removing
+the wrappers. -/
 @[expose]
 noncomputable def doubleLeftDualFunctor : C ⥤ C :=
   leftDualFunctor C ⋙ (leftDualFunctor C).op.opMop ⋙ (opMopOpMopEquivalence C).functor
@@ -307,13 +326,13 @@ noncomputable instance doubleLeftDualFunctorMonoidal : (doubleLeftDualFunctor C)
 
 variable {C}
 
-/-- The double left dual functor sends `X` to `ᘁ(ᘁX)`. -/
+/-- The double left dual functor sends {lean}`X` to {lean}`ᘁ(ᘁX)`. -/
 @[simp]
 theorem doubleLeftDualFunctor_obj (X : C) :
     (doubleLeftDualFunctor C).obj X = (ᘁ(ᘁX) : C) :=
   (rfl)
 
-/-- The double left dual functor sends `f` to `ᘁ(ᘁf)`. -/
+/-- The double left dual functor sends {lean}`f` to {lean}`ᘁ(ᘁf)`. -/
 @[simp]
 theorem doubleLeftDualFunctor_map {X Y : C} (f : X ⟶ Y) :
     (doubleLeftDualFunctor C).map f = ᘁ(ᘁf) :=
@@ -324,14 +343,14 @@ open Functor.LaxMonoidal Functor.OplaxMonoidal
 variable (C)
 
 /-! The structure morphisms of a composite of monoidal functors are composites of the structure
-morphisms of its factors (`Functor.LaxMonoidal.comp_μ` and its relatives). Those of the left dual
-functor and of its opposite monoidal opposite are, after removing the wrappers, the morphisms of
-`C` displayed below, while those of the removal of the wrappers are identities. -/
+morphisms of its factors ({name}`Functor.LaxMonoidal.comp_μ` and its relatives). Those of the left
+dual functor and of its opposite monoidal opposite are, after removing the wrappers, the morphisms
+of $`C` displayed below, while those of the removal of the wrappers are identities. -/
 
-/-- The unit comparison `𝟙_ C ⟶ ᘁ(ᘁ(𝟙_ C))` of the double left dual functor: identify `𝟙_ C` with
-`ᘁ(𝟙_ C)`, then take the mate of the identification of `ᘁ(𝟙_ C)` with `𝟙_ C`. The pairings are
-explicit because `ᘁ(𝟙_ C)` is the dual chosen by the rigid structure, which need not be Mathlib's
-`hasLeftDualUnit`. -/
+/-- The unit comparison {lean}`𝟙_ C ⟶ ᘁ(ᘁ(𝟙_ C))` of the double left dual functor: identify $`𝟙_C`
+with {lean}`ᘁ(𝟙_ C)`, then take the mate of the identification of {lean}`ᘁ(𝟙_ C)` with $`𝟙_C`. The
+pairings are explicit because {lean}`ᘁ(𝟙_ C)` is the dual chosen by the rigid structure, which need
+not be Mathlib's {name}`hasLeftDualUnit`. -/
 theorem doubleLeftDualFunctor_ε :
     ε (doubleLeftDualFunctor C) =
       (leftDualIso (LeftRigidCategory.leftDual (𝟙_ C)).exact exactPairingUnit).inv ≫
@@ -340,7 +359,8 @@ theorem doubleLeftDualFunctor_ε :
   (Category.id_comp _ =≫ _).trans
     (_ ≫= leftAdjointMate_eq_leftMate _)
 
-/-- The inverse unit comparison `ᘁ(ᘁ(𝟙_ C)) ⟶ 𝟙_ C` of the double left dual functor. -/
+/-- The inverse unit comparison $`{}^{\vee}({}^{\vee}(\mathbb{1}_C)) \to \mathbb{1}_C` of the double
+left dual functor. -/
 theorem doubleLeftDualFunctor_η :
     η (doubleLeftDualFunctor C) =
       leftMate (LeftRigidCategory.leftDual (𝟙_ C)).exact HasLeftDual.exact
@@ -349,17 +369,18 @@ theorem doubleLeftDualFunctor_η :
   (_ ≫= Category.comp_id _).trans
     (leftAdjointMate_eq_leftMate _ =≫ _)
 
-/-- The tensor comparison `ᘁ(ᘁX) ⊗ ᘁ(ᘁY) ⟶ ᘁ(ᘁ(X ⊗ Y))` of the double left dual functor:
-identify `ᘁ(ᘁX) ⊗ ᘁ(ᘁY)` with `ᘁ(ᘁY ⊗ ᘁX)`, then take the mate of the comparison
-`ᘁ(X ⊗ Y) ≅ ᘁY ⊗ ᘁX`. -/
+/-- The tensor comparison {lean}`((ᘁ(ᘁX)) ⊗ (ᘁ(ᘁY)) ⟶ ᘁ(ᘁ(X ⊗ Y)))` of the double left dual functor:
+identify {lean}`(ᘁ(ᘁX)) ⊗ (ᘁ(ᘁY))` with {lean}`ᘁ((ᘁY) ⊗ (ᘁX))`, then take the mate of the comparison
+$`{}^{\vee}(X \otimes Y) \cong {}^{\vee}Y \otimes {}^{\vee}X`. -/
 theorem doubleLeftDualFunctor_μ (X Y : C) :
     μ (doubleLeftDualFunctor C) X Y =
       (leftDualTensorIso (ᘁY) (ᘁX)).inv ≫ ᘁ((leftDualTensorIso X Y).hom) :=
   (Functor.LaxMonoidal.comp_μ _ _ X Y).trans
     ((Functor.LaxMonoidal.comp_μ _ _ _ _ =≫ _).trans (Category.id_comp _ =≫ _))
 
-/-- The inverse tensor comparison `ᘁ(ᘁ(X ⊗ Y)) ⟶ ᘁ(ᘁX) ⊗ ᘁ(ᘁY)` of the double left dual
-functor. -/
+/-- The inverse tensor comparison
+$`{}^{\vee}({}^{\vee}(X \otimes Y)) \to {}^{\vee}({}^{\vee}X) \otimes {}^{\vee}({}^{\vee}Y)` of the
+double left dual functor. -/
 theorem doubleLeftDualFunctor_δ (X Y : C) :
     δ (doubleLeftDualFunctor C) X Y =
       (ᘁ((leftDualTensorIso X Y).inv) :
@@ -371,7 +392,7 @@ theorem doubleLeftDualFunctor_δ (X Y : C) :
 end DoubleLeftDual
 
 /-- The double left dual functor of a rigid monoidal category is an equivalence of categories;
-with its `Functor.Monoidal` instance, it is a monoidal autoequivalence. -/
+with its {name}`Functor.Monoidal` instance, it is a monoidal autoequivalence. -/
 instance doubleLeftDualFunctorIsEquivalence [RigidCategory C] :
     (doubleLeftDualFunctor C).IsEquivalence :=
   inferInstanceAs

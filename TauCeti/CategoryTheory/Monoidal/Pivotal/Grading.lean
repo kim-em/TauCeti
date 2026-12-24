@@ -7,19 +7,24 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Grading.Classification
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classifying pivotal structures by universal grading characters
 
-Fix a pivotal structure `P` on a finite semisimple rigid linear monoidal category over an
-algebraically closed field, with simple unit and finite-dimensional endomorphism spaces of
-simple objects. Every other pivotal structure is uniquely the twist of `P` by a character of
-the universal grading group. The equivalence `PivotalCategory.characterEquiv` sends `Q` to the
-character of the monoidal automorphism `Q /ₛ P`; its inverse twists `P` by a character.
+Fix a pivotal structure $`P` on a finite semisimple rigid linear monoidal category over an
+algebraically closed field, with simple unit and finite-dimensional endomorphism spaces of simple
+objects. Every other pivotal structure is uniquely the twist of $`P` by a character of the universal
+grading group. The equivalence
+{forward (full := TauCeti.PivotalCategory.characterEquiv)}`PivotalCategory.characterEquiv` sends
+$`Q` to the character of the monoidal automorphism $`Q /_{s} P`; its inverse twists $`P` by a
+character.
 
-Concretely, twisting a pivotal structure by a character `χ` multiplies its component at each
-simple object `X` by `χ (degree [X])`
-(`PivotalCategory.characterMonoidalAut_smul_pivotalIso_hom_app_of_simple`).
+Concretely, twisting a pivotal structure by a character $`\chi` multiplies its component at each
+simple object $`X` by $`\chi(\operatorname{degree}([X]))`
+({forward (full := TauCeti.PivotalCategory.characterMonoidalAut_smul_pivotalIso_hom_app_of_simple)}`PivotalCategory.characterMonoidalAut_smul_pivotalIso_hom_app_of_simple`).
 
 The base pivotal structure is explicit: this does not assert that every fusion category has
 a pivotal structure. No finiteness assumption on the set of simple classes or characteristic
@@ -27,9 +32,9 @@ assumption on the field is needed.
 
 ## References
 
-* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, *On braided fusion categories I*,
-  Selecta Math. **16** (2010), §2.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 4.14
+* V. Drinfeld, S. Gelaki, D. Nikshych, V. Ostrik, _On braided fusion categories I_,
+  Selecta Math. *16* (2010), §2.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 4.14
 -/
 
 public section
@@ -48,8 +53,8 @@ variable {R : Type w} [CommSemiring R] {C : Type u} [Category.{v} C] [Abelian C]
   [MonoidalCategory C] [MonoidalPreadditive C] [Linear R C] [MonoidalLinear R C]
   [IsFiniteSemisimpleCategory C] [Simple (𝟙_ C)] [RigidCategory C]
 
-/-- Twisting a pivotal structure by a character `χ` of the universal grading group multiplies
-its component at a simple object `X` by `χ (degree [X])`. -/
+/-- Twisting a pivotal structure by a character {lean}`χ` of the universal grading group multiplies
+its component at a simple object {lean}`X` by $`\chi(\operatorname{degree}([X]))`. -/
 theorem characterMonoidalAut_smul_pivotalIso_hom_app_of_simple
     (χ : universalGradingGroup C →* Rˣ) (P : PivotalCategory C) (X : C) [Simple X] :
     (characterMonoidalAut R χ • P).pivotalIso.hom.app X =
@@ -71,13 +76,13 @@ variable (k : Type*) [Field k] [IsAlgClosed k]
   [hfin : ∀ (X : C) [Simple X], FiniteDimensional k (X ⟶ X)]
   [IsFiniteSemisimpleCategory C] [Simple (𝟙_ C)]
 
-/-- Relative to a chosen pivotal structure `P`, pivotal structures are parametrized by the
+/-- Relative to a chosen pivotal structure {lean}`P`, pivotal structures are parametrized by the
 characters of the universal grading group. -/
 def characterEquiv (P : PivotalCategory C) :
     PivotalCategory C ≃ (universalGradingGroup C →* kˣ) :=
   equivOfMulEquiv (monoidalAutCharacterEquiv (hfin := hfin) k) P
 
-/-- The character of `Q` relative to `P` is that of the automorphism `Q /ₛ P`. -/
+/-- The character of {lean}`Q` relative to {lean}`P` is that of the automorphism {lean}`Q /ₛ P`. -/
 @[simp]
 theorem characterEquiv_apply (P Q : PivotalCategory C) :
     characterEquiv (hfin := hfin) k P Q =

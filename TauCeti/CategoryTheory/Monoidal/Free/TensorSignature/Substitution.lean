@@ -6,40 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution of tensor expressions for coupons
 
-A `TensorSignature.Substitution S T` replaces object generators of `S` by tensor expressions
-in `T` and coupons of `S` by raw morphism expressions in `T` with the resulting boundaries.
-In particular, an object generator can be replaced by the unit or by a multi-letter expression;
-a coupon is not replaced by a new unary generator on its entire boundary.
+A
+{forward_lean (ns := TauCeti.TensorSignature.FreeMonoidal.HomEquiv)}`TensorSignature.Substitution S T`
+replaces object generators of $`S` by tensor expressions in $`T` and coupons of $`S` by raw morphism
+expressions in $`T` with the resulting boundaries. In particular, an object generator can be
+replaced by the unit or by a multi-letter expression; a coupon is not replaced by a new unary
+generator on its entire boundary.
 
-`FreeMonoidal.Hom.subst` performs this replacement before quotienting by the monoidal axioms.
-`FreeMonoidal.HomEquiv.subst` proves that it respects those axioms. The strong monoidal functor
-`Substitution.toFunctor` is the existing universal lift, and `Substitution.toFunctor_map_homMk`
-identifies its action with raw substitution. Thus substitution can be used either on raw terms
-or on their equivalence classes, without choosing representatives.
+{forward (full := TauCeti.TensorSignature.FreeMonoidal.Hom.subst)}`FreeMonoidal.Hom.subst` performs
+this replacement before quotienting by the monoidal axioms.
+{forward (full := TauCeti.TensorSignature.FreeMonoidal.HomEquiv.subst)}`FreeMonoidal.HomEquiv.subst`
+proves that it respects those axioms. The strong monoidal functor
+{forward (full := TauCeti.TensorSignature.Substitution.toFunctor)}`Substitution.toFunctor` is the
+existing universal lift, and
+{forward (full := TauCeti.TensorSignature.Substitution.toFunctor_map_homMk)}`Substitution.toFunctor_map_homMk`
+identifies its action with raw substitution. Thus substitution can be used either on raw terms or on
+their equivalence classes, without choosing representatives.
 
-Substitutions compose: `Substitution.comp σ τ` substitutes `τ` into the replacements chosen by
-`σ`, and `Substitution.id S` replaces every generator by itself. On raw expressions,
-`FreeMonoidal.Hom.subst_subst_heq` and `FreeMonoidal.Hom.subst_substitutionId_heq` show that
-substituting `σ` and then `τ` is substituting `σ.comp τ`, and that the identity substitution
-changes nothing. These are heterogeneous equalities, because the boundary words agree only up to
-the propositional identifications `FreeMonoidal.projectObj_projectObj` and
-`FreeMonoidal.projectObj_of` of their interpretations. Consequently composition of substitutions
-is associative with the identity substitution as a two-sided unit (`Substitution.comp_assoc`,
-`Substitution.id_comp`, `Substitution.comp_id`), and the induced functors satisfy
-`Substitution.toFunctor_comp` and `Substitution.toFunctor_id`.
+Substitutions compose:
+{forward_lean (ns := TauCeti.TensorSignature.FreeMonoidal.HomEquiv)}`Substitution.comp σ τ`
+substitutes $`\tau` into the replacements chosen by $`\sigma`, and
+{forward_lean (ns := TauCeti.TensorSignature.FreeMonoidal.HomEquiv)}`Substitution.id S` replaces
+every generator by itself. On raw expressions,
+{forward (full := TauCeti.TensorSignature.FreeMonoidal.Hom.subst_subst_heq)}`FreeMonoidal.Hom.subst_subst_heq`
+and
+{forward (full := TauCeti.TensorSignature.FreeMonoidal.Hom.subst_substitutionId_heq)}`FreeMonoidal.Hom.subst_substitutionId_heq`
+show that substituting $`\sigma` and then $`\tau` is substituting
+{forward_lean (ns := TauCeti.TensorSignature.FreeMonoidal.HomEquiv)}`Substitution.comp σ τ`, and
+that the identity substitution changes nothing. These are heterogeneous equalities, because the
+boundary words agree only up to the propositional identifications
+{name (full := TauCeti.TensorSignature.FreeMonoidal.projectObj_projectObj)}`FreeMonoidal.projectObj_projectObj`
+and {name (full := TauCeti.TensorSignature.FreeMonoidal.projectObj_of)}`FreeMonoidal.projectObj_of`
+of their interpretations. Consequently composition of substitutions is associative with the identity
+substitution as a two-sided unit
+({forward (full := TauCeti.TensorSignature.Substitution.comp_assoc)}`Substitution.comp_assoc`,
+{forward (full := TauCeti.TensorSignature.Substitution.id_comp)}`Substitution.id_comp`,
+{forward (full := TauCeti.TensorSignature.Substitution.comp_id)}`Substitution.comp_id`), and the
+induced functors satisfy
+{forward (full := TauCeti.TensorSignature.Substitution.toFunctor_comp)}`Substitution.toFunctor_comp`
+and
+{forward (full := TauCeti.TensorSignature.Substitution.toFunctor_id)}`Substitution.toFunctor_id`.
 
-For a square of substitutions, `Substitution.comp_eq_of_comm` proves equality of the
-composites from agreement on object generators and coupons. Equal composites act the
-same on raw expressions (`FreeMonoidal.Hom.subst_subst_heq_of_comm`) and induce equal
-composites of functors (`Substitution.toFunctor_comp_eq_of_comm`).
+For a square of substitutions,
+{forward (full := TauCeti.TensorSignature.Substitution.comp_eq_of_comm)}`Substitution.comp_eq_of_comm`
+proves equality of the composites from agreement on object generators and coupons. Equal composites
+act the same on raw expressions
+({forward (full := TauCeti.TensorSignature.FreeMonoidal.Hom.subst_subst_heq_of_comm)}`FreeMonoidal.Hom.subst_subst_heq_of_comm`)
+and induce equal composites of functors
+({forward (full := TauCeti.TensorSignature.Substitution.toFunctor_comp_eq_of_comm)}`Substitution.toFunctor_comp_eq_of_comm`).
 
-The syntax and soundness argument use the constructors of `TensorSignature.FreeMonoidal`
-and follow its interpretation construction. The mathematical setting is Joyal–Street,
-*The geometry of tensor calculus I*, §1 (tensor schemes and their interpretations).
+The syntax and soundness argument use the constructors of
+{name (full := TauCeti.TensorSignature.FreeMonoidal)}`TensorSignature.FreeMonoidal` and follow its
+interpretation construction. The mathematical setting is Joyal–Street, _The geometry of tensor
+calculus I_, §1 (tensor schemes and their interpretations).
 -/
 
 public section
@@ -66,7 +92,7 @@ variable {S : TensorSignature.{u, v}} {T : TensorSignature.{u', v'}}
 namespace FreeMonoidal
 
 /-- Substitute tensor expressions for object generators and raw expressions for coupons.
-The endpoints are interpreted by the native tensor-word interpreter `projectObj`. -/
+The endpoints are interpreted by the native tensor-word interpreter {name}`projectObj`. -/
 def Hom.subst (σ : Substitution S T) : ∀ {X Y}, Hom X Y →
     Hom (projectObj σ.obj X).as (projectObj σ.obj Y).as
   | _, _, .id X => .id (projectObj σ.obj X).as
@@ -230,7 +256,7 @@ open FreeMonoidal
 /-- Two substitutions are equal if they replace each generating object by the same tensor
 expression and each coupon by the same raw expression. The replacing expressions are compared
 heterogeneously, coupon by coupon, since their types depend on the replacing object expressions;
-this is a pointwise form of `Substitution.ext`. -/
+this is a pointwise form of {name}`Substitution.ext`. -/
 theorem hext {σ σ' : Substitution S T} (hobj : σ.obj = σ'.obj)
     (hcoupon : ∀ g, σ.coupon g ≍ σ'.coupon g) : σ = σ' := by
   obtain ⟨obj, coupon⟩ := σ
@@ -241,7 +267,7 @@ theorem hext {σ σ' : Substitution S T} (hobj : σ.obj = σ'.obj)
   exact eq_of_heq (hcoupon g)
 
 variable (S) in
-/-- The identity substitution, replacing each generating object and each coupon of `S` by
+/-- The identity substitution, replacing each generating object and each coupon of {lean}`S` by
 itself. -/
 def id : Substitution S S where
   obj := FreeMonoidal.of
@@ -251,16 +277,18 @@ def id : Substitution S S where
 @[simp]
 theorem id_obj : (Substitution.id S).obj = FreeMonoidal.of := (rfl)
 
-/-- The identity substitution replaces a coupon by the coupon itself, up to the identification
-of each word with its interpretation by its own generating objects (`projectObj_of`). -/
+/-- The identity substitution replaces a coupon by the coupon itself, up to the identification of
+each word with its interpretation by its own generating objects
+({forward_lean (ns := TauCeti.TensorSignature.FreeMonoidal.HomEquiv)}`projectObj_of`). -/
 theorem id_coupon_heq (g : S.Coupon) : (Substitution.id S).coupon g ≍ Hom.coupon g :=
   cast_heq _ _
 
 variable {U : TensorSignature.{u'', v''}}
 
-/-- The composite of the substitutions `σ` and `τ`: each generating object and each coupon of
-`S` is replaced by its replacement under `σ`, into which `τ` is substituted. The order is
-diagrammatic, as for `Functor.comp`: `σ` is applied first (`Substitution.toFunctor_comp`). -/
+/-- The composite of the substitutions {lean}`σ` and {lean}`τ`: each generating object and each
+coupon of {lean}`S` is replaced by its replacement under {lean}`σ`, into which {lean}`τ` is
+substituted. The order is diagrammatic, as for {name}`Functor.comp`: {lean}`σ` is applied first
+({forward}`Substitution.toFunctor_comp`). -/
 def comp (σ : Substitution S T) (τ : Substitution T U) : Substitution S U where
   obj a := projectObj τ.obj (σ.obj a).as
   coupon g :=
@@ -272,8 +300,10 @@ theorem comp_obj (σ : Substitution S T) (τ : Substitution T U) (a : S.Obj) :
     (σ.comp τ).obj a = projectObj τ.obj (σ.obj a).as :=
   (rfl)
 
-/-- The composite substitution replaces a coupon by the substitution of `τ` into its replacement
-under `σ`, up to the identification of the boundary words given by `projectObj_projectObj`. -/
+/-- The composite substitution replaces a coupon by the substitution of {lean}`τ` into its
+replacement under {lean}`σ`, up to the identification of the boundary words given by
+{name (full := TauCeti.TensorSignature.FreeMonoidal.projectObj_projectObj)}`projectObj_projectObj`.
+-/
 theorem comp_coupon_heq (σ : Substitution S T) (τ : Substitution T U) (g : S.Coupon) :
     (σ.comp τ).coupon g ≍ (σ.coupon g).subst τ :=
   cast_heq _ _
@@ -363,8 +393,8 @@ theorem Hom.subst_substitutionId_heq {X Y : FreeMonoidalCategory S.Obj} (f : Hom
 
 variable {U : TensorSignature.{u'', v''}}
 
-/-- Substituting `σ` and then `τ` into a raw expression is substituting their composite, up to
-the identification of the boundary words given by `projectObj_projectObj`. -/
+/-- Substituting {lean}`σ` and then {lean}`τ` into a raw expression is substituting their composite,
+up to the identification of the boundary words given by {name}`projectObj_projectObj`. -/
 theorem Hom.subst_subst_heq (σ : Substitution S T) (τ : Substitution T U)
     {X Y : FreeMonoidalCategory S.Obj} (f : Hom X Y) :
     (f.subst σ).subst τ ≍ f.subst (σ.comp τ) := by

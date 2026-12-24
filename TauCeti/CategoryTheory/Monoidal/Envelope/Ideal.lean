@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Monoidal.Envelope.Karoubi.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Mat
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Karoubi
 
+set_option doc.verso true
+
 /-!
 # Tensor ideals in additive and idempotent envelopes
 
@@ -19,14 +21,16 @@ idempotent completion. These extensions are tensor ideals for the induced monoid
 whiskering matrices tensors each entry with an identity-matrix entry, while whiskering formal
 summands tensors with the idempotent of the summand, not the identity of its ambient object.
 
-Consequently `I.mat.karoubi` is the canonical tensor ideal in `Karoubi (Mat_ C)`. Its quotient
-uses the existing `MonoidalQuotient` construction. A morphism vanishes in that quotient exactly
-when every entry of its underlying matrix belongs to `I`. This is the extension needed to form
-semisimplifications after adjoining finite sums and images of idempotents.
+Consequently {forward}`TauCeti.CategoryTheory.MonoidalIdeal.karoubi` applied to
+{forward}`TauCeti.CategoryTheory.MonoidalIdeal.mat` of $`I` is the canonical tensor ideal in
+{name}`CategoryTheory.Idempotents.Karoubi` of {name}`CategoryTheory.Mat_` of $`C`. Its quotient uses
+the existing {name}`TauCeti.MonoidalQuotient` construction. A morphism vanishes in that quotient
+exactly when every entry of its underlying matrix belongs to $`I`. This is the extension needed to
+form semisimplifications after adjoining finite sums and images of idempotents.
 
 ## References
 
-* F. M. Goodman and H. Wenzl, *Ideals in the Temperley–Lieb category*, Sections 1–3.
+* F. M. Goodman and H. Wenzl, _Ideals in the Temperley–Lieb category_, Sections 1–3.
 -/
 
 public section

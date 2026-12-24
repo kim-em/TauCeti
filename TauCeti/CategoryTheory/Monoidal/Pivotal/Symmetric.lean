@@ -8,49 +8,60 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Braided.TensorPow
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Spherical
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Drinfeld
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical pivotal structure on a symmetric rigid category
 
-In a symmetric rigid category the Drinfeld isomorphisms `drinfeldIso X : X ≅ Xᘁᘁ` form a
-monoidal natural isomorphism `drinfeldNatIso : 𝟭 C ≅ doubleRightDualFunctor C`
-(`TauCeti.drinfeldNatIso_isMonoidal`). Hence every symmetric rigid category carries a canonical
-pivotal structure, registered as the instance `TauCeti.symmetricPivotalCategory`.
+In a symmetric rigid category the Drinfeld isomorphisms
+$`\operatorname{drinfeldIso}(X) : X \cong X^{\vee\vee}` form a monoidal natural isomorphism
+{name}`TauCeti.drinfeldNatIso` $`: \mathbb{1}_C \cong \operatorname{doubleRightDualFunctor}(C)`
+({name}`TauCeti.drinfeldNatIso_isMonoidal`). Hence every symmetric rigid category carries a
+canonical pivotal structure, registered as the instance {forward}`TauCeti.symmetricPivotalCategory`.
 
-Through the Drinfeld isomorphism, the pivotal pairing of `X` becomes the braided swap of the
-pairing `(X, Xᘁ)`, so both traces are computed by the braiding:
-`rightTrace f = η_ X Xᘁ ≫ f ▷ Xᘁ ≫ (β_ X Xᘁ).hom ≫ ε_ X Xᘁ` and
-`leftTrace f = η_ X Xᘁ ≫ (β_ X Xᘁ).hom ≫ Xᘁ ◁ f ≫ ε_ X Xᘁ`. Naturality of the braiding then
-shows that the left and right traces of every endomorphism agree: the canonical pivotal
-structure is spherical, registered as the instance `TauCeti.symmetricSphericalCategory`.
+Through the Drinfeld isomorphism, the pivotal pairing of $`X` becomes the braided swap of the
+pairing $`(X, X^{\vee})`, so both traces are computed by the braiding:
+$`\operatorname{rightTrace}(f) = \eta_{X, X^{\vee}} \gg f \triangleright X^{\vee} \gg \beta_{X, X^{\vee}} \gg \varepsilon_{X, X^{\vee}}`
+and
+$`\operatorname{leftTrace}(f) = \eta_{X, X^{\vee}} \gg \beta_{X, X^{\vee}} \gg X^{\vee} \triangleleft f \gg \varepsilon_{X, X^{\vee}}`.
+Naturality of the braiding then shows that the left and right traces of every endomorphism agree:
+the canonical pivotal structure is spherical, registered as the instance
+{forward}`TauCeti.symmetricSphericalCategory`.
 
-Contracting the cyclic shift `TauCeti.tensorPowShiftIso X n` against the tensor power
-`TauCeti.tensorPowMap f (n + 1)` of an endomorphism `f : X ⟶ X` inside the categorical trace
-yields the categorical trace of the `(n + 1)`-st iterate `(End.of f ^ (n + 1)).asHom`
-(`TauCeti.trace_tensorPowMap_comp_tensorPowShiftIso_hom`), and in particular the trace of the
-cyclic shift itself is `quantumDim X` (`TauCeti.trace_tensorPowShiftIso_hom`).
+Contracting the cyclic shift {name}`TauCeti.tensorPowShiftIso` $`X` $`n` against the tensor power
+{name}`TauCeti.tensorPowMap` $`f` $`(n + 1)` of an endomorphism $`f : X \longrightarrow X` inside
+the categorical trace yields the categorical trace of the $`(n + 1)`-st iterate
+{forward_lean (ns := TauCeti)}`(CategoryTheory.End.of f ^ (n + 1)).asHom`
+({forward}`TauCeti.trace_tensorPowMap_comp_tensorPowShiftIso_hom`), and
+in particular the trace of the cyclic shift itself is $`\operatorname{quantumDim}(X)`
+({forward}`TauCeti.trace_tensorPowShiftIso_hom`).
 
 ## Main declarations
 
-* `TauCeti.symmetricPivotalCategory`: the canonical pivotal structure on a symmetric rigid
-  category, whose components are the Drinfeld isomorphisms (`TauCeti.pivotalIsoApp_eq_drinfeldIso`);
-* `TauCeti.rightTrace_eq_braiding` and `TauCeti.leftTrace_eq_braiding`: the traces as braided
-  loops, and `TauCeti.leftTrace_eq_rightTrace_of_symmetric`: the two traces agree;
-* `TauCeti.symmetricSphericalCategory`: the canonical pivotal structure is spherical, and
-  `TauCeti.trace_eq_braiding`: its trace as a braided loop;
-* `TauCeti.trace_associator_inv_braiding_whiskerRight_associator_hom_comp_whiskerLeft`: contracting
-  a symmetric braiding in a categorical trace;
-* `TauCeti.trace_tensorHom_tensorPowMap_comp_tensorPowShiftIso_hom`,
-  `TauCeti.trace_tensorPowMap_comp_tensorPowShiftIso_hom`, and
-  `TauCeti.trace_tensorPowShiftIso_hom`: the categorical trace of a tensor power composed with the
-  cyclic shift.
+* {forward}`TauCeti.symmetricPivotalCategory`: the canonical pivotal structure on a symmetric rigid
+  category, whose components are the Drinfeld isomorphisms
+  ({forward}`TauCeti.pivotalIsoApp_eq_drinfeldIso`);
+* {forward}`TauCeti.rightTrace_eq_braiding` and {forward}`TauCeti.leftTrace_eq_braiding`: the traces
+  as braided loops, and {forward}`TauCeti.leftTrace_eq_rightTrace_of_symmetric`: the two traces
+  agree;
+* {forward}`TauCeti.symmetricSphericalCategory`: the canonical pivotal structure is spherical, and
+  {forward}`TauCeti.trace_eq_braiding`: its trace as a braided loop;
+* {forward}`TauCeti.trace_associator_inv_braiding_whiskerRight_associator_hom_comp_whiskerLeft`:
+  contracting a symmetric braiding in a categorical trace;
+* {forward}`TauCeti.trace_tensorHom_tensorPowMap_comp_tensorPowShiftIso_hom`,
+  {forward}`TauCeti.trace_tensorPowMap_comp_tensorPowShiftIso_hom`, and
+  {forward}`TauCeti.trace_tensorPowShiftIso_hom`: the categorical trace of a tensor power composed
+  with the cyclic shift.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§8.9–8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§8.9–8.10
 * [leanprover-community/mathlib4#42192](https://github.com/leanprover-community/mathlib4/pull/42192),
-  for the names `symmetricPivotalCategory` and `symmetricSphericalCategory` and the construction
-  of the pivotal structure from the Drinfeld isomorphism
+  for the names {forward (full := TauCeti.symmetricPivotalCategory)}`symmetricPivotalCategory` and
+  {forward (full := TauCeti.symmetricSphericalCategory)}`symmetricSphericalCategory` and the
+  construction of the pivotal structure from the Drinfeld isomorphism
 -/
 
 public section
@@ -78,27 +89,27 @@ Drinfeld isomorphisms. -/
 theorem pivotalIsoApp_eq_drinfeldIso (X : C) : pivotalIsoApp X = drinfeldIso X :=
   Iso.ext ((pivotalIso_hom_app X).symm.trans (drinfeldNatIso_hom_app X))
 
-/-- In a symmetric rigid category, the coevaluation of `pivotalExactPairing X` is the coevaluation
-of `(X, Xᘁ)` followed by the braiding. -/
+/-- In a symmetric rigid category, the coevaluation of {lean}`pivotalExactPairing X` is the
+coevaluation of {lean}`(X, Xᘁ)` followed by the braiding. -/
 theorem pivotalExactPairing_coevaluation_eq_braiding (X : C) :
     @coevaluation C _ _ Xᘁ X (pivotalExactPairing X) = η_ X Xᘁ ≫ (β_ X Xᘁ).hom := by
   rw [pivotalExactPairing_coevaluation, pivotalIsoApp_eq_drinfeldIso,
     coevaluation_comp_drinfeldIso_inv, SymmetricCategory.braiding_swap_eq_inv_braiding]
 
-/-- In a symmetric rigid category, the evaluation of `pivotalExactPairing X` is the braiding
-followed by the evaluation of `(X, Xᘁ)`. -/
+/-- In a symmetric rigid category, the evaluation of {lean}`pivotalExactPairing X` is the braiding
+followed by the evaluation of {lean}`(X, Xᘁ)`. -/
 theorem pivotalExactPairing_evaluation_eq_braiding (X : C) :
     @evaluation C _ _ Xᘁ X (pivotalExactPairing X) = (β_ X Xᘁ).hom ≫ ε_ X Xᘁ := by
   rw [pivotalExactPairing_evaluation, pivotalIsoApp_eq_drinfeldIso, drinfeldIso_hom_comp_evaluation]
 
-/-- In a symmetric rigid category with its canonical pivotal structure, the right trace of `f`
-closes up `f` with the coevaluation of `(X, Xᘁ)` and the braided evaluation. -/
+/-- In a symmetric rigid category with its canonical pivotal structure, the right trace of {lean}`f`
+closes up {lean}`f` with the coevaluation of {lean}`(X, Xᘁ)` and the braided evaluation. -/
 theorem rightTrace_eq_braiding {X : C} (f : X ⟶ X) :
     rightTrace f = η_ X Xᘁ ≫ f ▷ Xᘁ ≫ (β_ X Xᘁ).hom ≫ ε_ X Xᘁ := by
   rw [rightTrace_eq_pivotalIsoApp, pivotalIsoApp_eq_drinfeldIso, drinfeldIso_hom_comp_evaluation]
 
-/-- In a symmetric rigid category with its canonical pivotal structure, the left trace of `f`
-closes up `f` with the braided coevaluation and the evaluation of `(X, Xᘁ)`. -/
+/-- In a symmetric rigid category with its canonical pivotal structure, the left trace of {lean}`f`
+closes up {lean}`f` with the braided coevaluation and the evaluation of {lean}`(X, Xᘁ)`. -/
 theorem leftTrace_eq_braiding {X : C} (f : X ⟶ X) :
     leftTrace f = η_ X Xᘁ ≫ (β_ X Xᘁ).hom ≫ Xᘁ ◁ f ≫ ε_ X Xᘁ := by
   rw [leftTrace_eq_pivotalIsoApp, pivotalIsoApp_eq_drinfeldIso,
@@ -114,14 +125,15 @@ theorem leftTrace_eq_rightTrace_of_symmetric {X : C} (f : X ⟶ X) :
 instance symmetricSphericalCategory : SphericalCategory C where
   leftTrace_eq_rightTrace := leftTrace_eq_rightTrace_of_symmetric
 
-/-- In a symmetric rigid category with its canonical spherical structure, the trace of `f`
-closes up `f` with the coevaluation of `(X, Xᘁ)` and the braided evaluation. -/
+/-- In a symmetric rigid category with its canonical spherical structure, the trace of {lean}`f`
+closes up {lean}`f` with the coevaluation of {lean}`(X, Xᘁ)` and the braided evaluation. -/
 theorem trace_eq_braiding {X : C} (f : X ⟶ X) :
     trace f = η_ X Xᘁ ≫ f ▷ Xᘁ ≫ (β_ X Xᘁ).hom ≫ ε_ X Xᘁ := by
   rw [trace_eq_rightTrace, rightTrace_eq_braiding]
 
-/-- Contracting the first two factors of `(α_ X X Z)⁻¹ ≫ β_{X,X} ▷ Z ≫ α_ X X Z ≫ X ◁ h` in the
-categorical trace leaves the trace of `h : X ⊗ Z ⟶ X ⊗ Z`. -/
+/-- Contracting the first two factors of
+$`\alpha_{X,X,Z}^{-1} \gg \beta_{X,X} \triangleright Z \gg \alpha_{X,X,Z} \gg X \triangleleft h` in
+the categorical trace leaves the trace of $`h : X \otimes Z \longrightarrow X \otimes Z`. -/
 theorem trace_associator_inv_braiding_whiskerRight_associator_hom_comp_whiskerLeft {X Z : C}
     (h : X ⊗ Z ⟶ X ⊗ Z) :
     trace ((α_ X X Z).inv ≫ (β_ X X).hom ▷ Z ≫ (α_ X X Z).hom ≫ X ◁ h) = trace h := by
@@ -145,9 +157,9 @@ theorem trace_associator_inv_braiding_whiskerRight_associator_hom_comp_whiskerLe
 
 section CyclicTrace
 
-/-- **Cyclic power-trace induction**: in a symmetric rigid category, the categorical trace of
-`(a ⊗ₘ tensorPowMap f n) ≫ (tensorPowShiftIso X n).hom` on `tensorPow X (n + 1)` equals the
-categorical trace of `(End.of f ^ n).asHom ≫ a` on `X`. -/
+/-- *Cyclic power-trace induction*: in a symmetric rigid category, the categorical trace of
+{lean}`(a ⊗ₘ tensorPowMap f n) ≫ (tensorPowShiftIso X n).hom` on {lean}`tensorPow X (n + 1)` equals
+the categorical trace of {lean}`(End.of f ^ n).asHom ≫ a` on {lean}`X`. -/
 theorem trace_tensorHom_tensorPowMap_comp_tensorPowShiftIso_hom {X : C} (a f : X ⟶ X) (n : ℕ) :
     trace ((a ⊗ₘ tensorPowMap f n) ≫ (tensorPowShiftIso X n).hom) =
       trace ((End.of f ^ n).asHom ≫ a) := by
@@ -181,17 +193,17 @@ theorem trace_tensorHom_tensorPowMap_comp_tensorPowShiftIso_hom {X : C} (a f : X
       trace_associator_inv_braiding_whiskerRight_associator_hom_comp_whiskerLeft, ih (f ≫ a),
       pow_succ', End.mul_asHom, Category.assoc]
 
-/-- **Categorical trace of a tensor power with cyclic shift**: in a symmetric rigid category, the
-categorical trace of `tensorPowMap f (n + 1) ≫ (tensorPowShiftIso X n).hom` is the categorical
-trace of the `(n + 1)`-st iterate `(End.of f ^ (n + 1)).asHom`. -/
+/-- *Categorical trace of a tensor power with cyclic shift*: in a symmetric rigid category, the
+categorical trace of {lean}`tensorPowMap f (n + 1) ≫ (tensorPowShiftIso X n).hom` is the categorical
+trace of the $`(n + 1)`-st iterate {lean}`(End.of f ^ (n + 1)).asHom`. -/
 theorem trace_tensorPowMap_comp_tensorPowShiftIso_hom {X : C} (f : X ⟶ X) (n : ℕ) :
     trace (tensorPowMap f (n + 1) ≫ (tensorPowShiftIso X n).hom) =
       trace (End.of f ^ (n + 1)).asHom := by
   rw [tensorPowMap_succ, trace_tensorHom_tensorPowMap_comp_tensorPowShiftIso_hom, pow_succ',
     End.mul_asHom]
 
-/-- The categorical trace of the cyclic shift `(tensorPowShiftIso X n).hom` on `tensorPow X (n + 1)`
-equals the quantum dimension of `X`. -/
+/-- The categorical trace of the cyclic shift {lean}`(tensorPowShiftIso X n).hom` on
+{lean}`tensorPow X (n + 1)` equals the quantum dimension of {lean}`X`. -/
 @[simp]
 theorem trace_tensorPowShiftIso_hom (X : C) (n : ℕ) :
     trace (tensorPowShiftIso X n).hom = quantumDim X := by

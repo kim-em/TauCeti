@@ -7,39 +7,57 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.Mat
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure on the matrix category
 
-For a monoidal preadditive category `C`, the additive envelope `Mat_ C` is again monoidal. The
-tensor product of two finite families `M.X : M.ι → C` and `N.X : N.ι → C` is the family
-`(i, j) ↦ M.X i ⊗ N.X j` indexed by `M.ι × N.ι`, the tensor unit is the one-term family `𝟙_ C`,
-and the tensor product of two matrices is their Kronecker product,
-`(f ⊗ₘ g) (i, j) (k, l) = f i k ⊗ₘ g j l`. The associator and unitors are the monomial
-isomorphisms (`CategoryTheory.Mat_.isoOfEquiv`) over `Equiv.prodAssoc`, `Equiv.punitProd` and
-`Equiv.prodPUnit` whose entries are the associators and unitors of `C`. The Kronecker product is
-compatible with matrix multiplication exactly because the tensor product of `C` is biadditive,
-which is why `MonoidalPreadditive C` is assumed.
+For a monoidal preadditive category $`C`, the additive envelope $`\operatorname{Mat}_C` is again
+monoidal. The tensor product of two finite families {name}`CategoryTheory.Mat_.X` of $`M`, a family
+indexed by {name}`CategoryTheory.Mat_.ι` of $`M` with values in $`C` and
+{name}`CategoryTheory.Mat_.X` of $`N`, a family indexed by {name}`CategoryTheory.Mat_.ι` of $`N`
+with values in $`C` is the family $`(i, j) \mapsto X_M(i) \otimes X_N(j)` indexed by
+$`\iota_M \times \iota_N`, the tensor unit is the one-term family $`𝟙_C`, and the tensor product of
+two matrices is their Kronecker product, $`(f \otimes g)((i, j), (k, l)) = f(i, k) \otimes g(j, l)`.
+The associator and unitors are the monomial isomorphisms ({name}`CategoryTheory.Mat_.isoOfEquiv`)
+over {name}`Equiv.prodAssoc`, {name}`Equiv.punitProd` and {name}`Equiv.prodPUnit` whose entries are
+the associators and unitors of $`C`. The Kronecker product is compatible with matrix multiplication
+exactly because the tensor product of $`C` is biadditive, which is why
+{name}`CategoryTheory.MonoidalPreadditive` for $`C` is assumed.
 
-With this structure the embedding `Mat_.embedding C : C ⥤ Mat_ C` of one-term families is strong
-monoidal, and `Mat_ C` is again monoidal preadditive. Since `Mat_ C` is the additive envelope of
-`C` (`Mat_.lift`), this equips the additive envelope with the tensor product of `C`; together with
-the monoidal structure on the idempotent completion
-(`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`) it makes `Karoubi (Mat_ C)` monoidal,
-the setting in which diagrammatic categories such as the Temperley–Lieb category acquire direct
-sums and images of idempotents.
+With this structure the embedding {name}`CategoryTheory.Mat_.embedding` $`C`, a functor from $`C` to
+{name}`CategoryTheory.Mat_` $`C` of one-term families is strong monoidal, and
+$`\operatorname{Mat}_C` is again monoidal preadditive. Since $`\operatorname{Mat}_C` is the additive
+envelope of $`C` ({name (full := CategoryTheory.Mat_.lift)}`Mat_.lift`), this equips the additive
+envelope with the tensor product of $`C`; together with the monoidal structure on the idempotent
+completion
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Envelope.Karoubi.Basic")}`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`)
+it makes $`\operatorname{Karoubi}(\operatorname{Mat}_C)` monoidal, the setting in which diagrammatic
+categories such as the Temperley–Lieb category acquire direct sums and images of idempotents.
 
 ## Main declarations
 
-* `CategoryTheory.Mat_.instMonoidalCategory`: the monoidal structure on `Mat_ C`, characterized
-  by the `simp` lemmas `Mat_.tensorObj_X`, `Mat_.tensorHom_apply`, `Mat_.whiskerLeft_apply` and
-  `Mat_.whiskerRight_apply`, by `Mat_.associator_eq`, `Mat_.leftUnitor_eq` and
-  `Mat_.rightUnitor_eq` for the structure isomorphisms, and by entry lemmas such as
-  `Mat_.associator_hom_comp_apply` computing composites with them without `eqToHom`.
-* `CategoryTheory.Mat_.instMonoidalPreadditive`: `Mat_ C` is monoidal preadditive.
-* `CategoryTheory.Mat_.embeddingMonoidal`: the strong monoidal structure on `Mat_.embedding C`,
-  with unit `Mat_.embeddingUnitIso` and tensorator `Mat_.embeddingTensorIso`, all of whose entries
-  are identities.
+* {forward}`CategoryTheory.Mat_.instMonoidalCategory`: the monoidal structure on
+  $`\operatorname{Mat}_C`, characterized by the {tactic}`simp` lemmas
+  {forward (full := CategoryTheory.Mat_.tensorObj_X)}`Mat_.tensorObj_X`,
+  {forward (full := CategoryTheory.Mat_.tensorHom_apply)}`Mat_.tensorHom_apply`,
+  {forward (full := CategoryTheory.Mat_.whiskerLeft_apply)}`Mat_.whiskerLeft_apply` and
+  {forward (full := CategoryTheory.Mat_.whiskerRight_apply)}`Mat_.whiskerRight_apply`, by
+  {forward (full := CategoryTheory.Mat_.associator_eq)}`Mat_.associator_eq`,
+  {forward (full := CategoryTheory.Mat_.leftUnitor_eq)}`Mat_.leftUnitor_eq` and
+  {forward (full := CategoryTheory.Mat_.rightUnitor_eq)}`Mat_.rightUnitor_eq` for the structure
+  isomorphisms, and by entry lemmas such as
+  {forward (full := CategoryTheory.Mat_.associator_hom_comp_apply)}`Mat_.associator_hom_comp_apply`
+  computing composites with them without {name}`CategoryTheory.eqToHom`.
+* {forward}`CategoryTheory.Mat_.instMonoidalPreadditive`: $`\operatorname{Mat}_C` is monoidal
+  preadditive.
+* {forward}`CategoryTheory.Mat_.embeddingMonoidal`: the strong monoidal structure on
+  {name}`CategoryTheory.Mat_.embedding` $`C`, with unit
+  {forward (full := CategoryTheory.Mat_.embeddingUnitIso)}`Mat_.embeddingUnitIso` and tensorator
+  {forward (full := CategoryTheory.Mat_.embeddingTensorIso)}`Mat_.embeddingTensorIso`, all of whose
+  entries are identities.
 -/
 
 -- The data are exposed so that the projection lemmas below are `rfl` lemmas, usable by `dsimp`
@@ -54,9 +72,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
-/-- The tensor product, unit, whiskerings, associator and unitors of `Mat_ C`: the tensor product
-of families is indexed by the product of the index types, the tensor product of matrices is their
-Kronecker product, and the structure isomorphisms are monomial with entries those of `C`. -/
+/-- The tensor product, unit, whiskerings, associator and unitors of {lean}`Mat_ C`: the tensor
+product of families is indexed by the product of the index types, the tensor product of matrices is
+their Kronecker product, and the structure isomorphisms are monomial with entries those of
+{lean}`C`. -/
 noncomputable instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Mat_ C) where
   tensorObj M N := ⟨M.ι × N.ι, fun p ↦ M.X p.1 ⊗ N.X p.2⟩
   tensorUnit := ⟨PUnit, fun _ ↦ 𝟙_ C⟩
@@ -80,10 +99,10 @@ theorem tensorUnit_ι : (𝟙_ (Mat_ C)).ι = PUnit := rfl
 @[simp]
 theorem tensorUnit_X (u : PUnit) : (𝟙_ (Mat_ C)).X u = 𝟙_ C := rfl
 
-/-- The tensor unit of `Mat_ C` is indexed by a singleton. -/
+/-- The tensor unit of {lean}`Mat_ C` is indexed by a singleton. -/
 instance : Unique (𝟙_ (Mat_ C)).ι := inferInstanceAs (Unique PUnit)
 
-/-- The tensor unit of `Mat_ C` is the one-term family on the tensor unit of `C`. -/
+/-- The tensor unit of {lean}`Mat_ C` is the one-term family on the tensor unit of {lean}`C`. -/
 theorem tensorUnit_eq : 𝟙_ (Mat_ C) = (embedding C).obj (𝟙_ C) := rfl
 
 @[simp]
@@ -241,7 +260,7 @@ noncomputable instance instMonoidalCategory : MonoidalCategory (Mat_ C) :=
         rightUnitor_hom_whiskerRight_comp_apply]
       simp)
 
-/-- If `C` is monoidal preadditive, then so is its matrix category. -/
+/-- If {lean}`C` is monoidal preadditive, then so is its matrix category. -/
 instance instMonoidalPreadditive : MonoidalPreadditive (Mat_ C) where
   whiskerLeft_zero := by intros; ext; simp
   zero_whiskerRight := by intros; ext; simp
@@ -264,8 +283,9 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 
-/-- The tensor unit of `Mat_ C` is the one-term family on `𝟙_ C`; this identity isomorphism, typed
-as an isomorphism with `(embedding C).obj (𝟙_ C)`, is the unit of `Mat_.embedding C`. -/
+/-- The tensor unit of {lean}`Mat_ C` is the one-term family on $`𝟙_C`; this identity isomorphism,
+typed as an isomorphism with {lean}`(embedding C).obj (𝟙_ C)`, is the unit of
+{lean}`Mat_.embedding C`. -/
 noncomputable def embeddingUnitIso : 𝟙_ (Mat_ C) ≅ (embedding C).obj (𝟙_ C) :=
   Iso.refl _
 
@@ -283,9 +303,9 @@ theorem embeddingUnitIso_inv_apply (v : ((embedding C).obj (𝟙_ C)).ι) (u : (
   rcases v with ⟨⟩
   exact id_apply_self _ _
 
-/-- The one-term family on `X ⊗ Y` is isomorphic to the tensor product of the one-term families on
-`X` and `Y`, by the monomial isomorphism with entry `𝟙 (X ⊗ Y)`; this is the tensorator of
-`Mat_.embedding C`. -/
+/-- The one-term family on $`X \otimes Y` is isomorphic to the tensor product of the one-term
+families on {name}`X` and {lean}`Y`, by the monomial isomorphism with entry $`𝟙 (X \otimes Y)`; this
+is the tensorator of {lean}`Mat_.embedding C`. -/
 noncomputable def embeddingTensorIso (X Y : C) :
     (embedding C).obj X ⊗ (embedding C).obj Y ≅ (embedding C).obj (X ⊗ Y) :=
   isoOfEquiv (Equiv.prodPUnit PUnit) fun _ ↦ Iso.refl _

@@ -11,13 +11,15 @@ public import TauCeti.CategoryTheory.ObjectProperty.Approximation.Special
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.ExtOrthogonal
 public import TauCeti.CategoryTheory.ObjectProperty.Resolving.ExtOrthogonal
 
+set_option doc.verso true
+
 /-!
 # Finite (co)resolutions by objects in Ext orthogonals
 
-For a resolving property `P`, a finite coresolution by objects in `P` and its positive
-right Ext orthogonal gives membership in `P` and vanishing of Ext from `P` in degree one
-higher than the length. If every object of `P` embeds into such an orthogonal object with
-cokernel in `P`, this vanishing also characterizes existence of a coresolution of the given
+For a resolving property $`P`, a finite coresolution by objects in $`P` and its positive
+right Ext orthogonal gives membership in $`P` and vanishing of Ext from $`P` in degree one
+higher than the length. If every object of $`P` embeds into such an orthogonal object with
+cokernel in $`P`, this vanishing also characterizes existence of a coresolution of the given
 length. Under a uniform projective dimension bound, these coresolutions recover the
 resolving property. Its Ext-injectives are uniquely determined among summand-closed
 self-orthogonal properties with this finite coresolution class.
@@ -28,7 +30,7 @@ inclusion of right orthogonals. The dual results use resolutions by Ext-projecti
 
 ## References
 
-* Maurice Auslander and Idun Reiten, *Applications of contravariantly finite subcategories*,
+* Maurice Auslander and Idun Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Theorem 5.5.
 -/
 
@@ -46,8 +48,9 @@ section Resolving
 
 variable [P.IsARResolving]
 
-/-- A length-`n` coresolution by objects in a resolving property `P` and in its positive
-right Ext orthogonal implies membership in `P` and right Ext orthogonality in degree `n + 1`. -/
+/-- A length-{lean}`n` coresolution by objects in a resolving property {lean}`P` and in its positive
+right Ext orthogonal implies membership in {lean}`P` and right Ext orthogonality in degree $`n + 1`.
+-/
 theorem prop_and_extRightOrthogonal_of_hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal
     {n : ℕ} {M : Cᵒᵖ}
     (h : (P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolutionOfLength n M) :
@@ -64,9 +67,9 @@ variable
 
 include hstep
 
-/-- If every object of a resolving property `P` embeds into an object of its positive right
-Ext orthogonal with cokernel in `P`, a length-`n` coresolution by the intersection exists
-exactly for the objects of `P` that are right Ext orthogonal in degree `n + 1`. -/
+/-- If every object of a resolving property {lean}`P` embeds into an object of its positive right
+Ext orthogonal with cokernel in {lean}`P`, a length-{lean}`n` coresolution by the intersection
+exists exactly for the objects of {lean}`P` that are right Ext orthogonal in degree $`n + 1`. -/
 theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_iff
     (n : ℕ) (M : C) :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolutionOfLength n (op M) ↔
@@ -89,8 +92,8 @@ variable {n : ℕ} (hd : ∀ X, P X → HasProjectiveDimensionLE X n)
 
 include hd
 
-/-- If every object of `P` has projective dimension at most `n`, then `P` consists exactly
-of the objects admitting a length-`n` coresolution by its Ext-injectives. -/
+/-- If every object of {lean}`P` has projective dimension at most {lean}`n`, then {lean}`P` consists
+exactly of the objects admitting a length-{lean}`n` coresolution by its Ext-injectives. -/
 theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_eq :
     ((P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolutionOfLength n).unop = P := by
   ext M
@@ -101,7 +104,7 @@ theorem hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal_eq :
   exact e.eq_zero_of_hasProjectiveDimensionLT (n + 1) le_rfl
 
 /-- Under a uniform projective dimension bound, allowing arbitrary finite coresolution
-lengths by the Ext-injectives of `P` recovers exactly `P`. -/
+lengths by the Ext-injectives of {lean}`P` recovers exactly {lean}`P`. -/
 theorem hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).op.hasFiniteResolution.unop = P := by
   refine le_antisymm ?_
@@ -112,7 +115,7 @@ theorem hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq :
   exact And.left <|
     P.prop_and_extRightOrthogonal_of_hasFiniteCoresolutionOfLength_inf_positiveExtRightOrthogonal h
 
-/-- Under a uniform projective dimension bound, `P` and its Ext-injectives have
+/-- Under a uniform projective dimension bound, {lean}`P` and its Ext-injectives have
 the same positive right Ext orthogonal. -/
 theorem positiveExtRightOrthogonal_inf_positiveExtRightOrthogonal_eq :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).positiveExtRightOrthogonal =
@@ -121,7 +124,7 @@ theorem positiveExtRightOrthogonal_inf_positiveExtRightOrthogonal_eq :
     hasFiniteCoresolution_inf_positiveExtRightOrthogonal_eq P hstep hd]
 
 /-- The Ext-injectives are the unique summand-closed self-orthogonal class whose finite
-coresolutions give `P`. -/
+coresolutions give {lean}`P`. -/
 theorem hasFiniteCoresolution_eq_iff_eq_inf_positiveExtRightOrthogonal
     (Q : ObjectProperty C) [Q.IsStableUnderRetracts]
     (hQ : Q ≤ Q.positiveExtRightOrthogonal.{w}) :
@@ -140,8 +143,8 @@ variable
 
 include hepi
 
-/-- If every object admits a special epimorphism from `P`, the positive double Ext
-orthogonal of its Ext-injectives recovers `P` under a uniform projective dimension bound. -/
+/-- If every object admits a special epimorphism from {lean}`P`, the positive double Ext
+orthogonal of its Ext-injectives recovers {lean}`P` under a uniform projective dimension bound. -/
 theorem positiveExtLeftOrthogonal_positiveExtRightOrthogonal_inf_eq :
     (P ⊓ P.positiveExtRightOrthogonal.{w}).positiveExtRightOrthogonal.positiveExtLeftOrthogonal =
       P := by
@@ -164,8 +167,9 @@ section Coresolving
 
 variable [P.IsARCoresolving]
 
-/-- A length-`n` resolution by objects in a coresolving property `P` and in its positive
-left Ext orthogonal implies membership in `P` and left Ext orthogonality in degree `n + 1`. -/
+/-- A length-{lean}`n` resolution by objects in a coresolving property {lean}`P` and in its positive
+left Ext orthogonal implies membership in {lean}`P` and left Ext orthogonality in degree $`n + 1`.
+-/
 theorem prop_and_extLeftOrthogonal_of_hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal
     {n : ℕ} {M : C}
     (h : (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolutionOfLength n M) :
@@ -182,9 +186,9 @@ variable
 
 include hstep
 
-/-- If every object of a coresolving property `P` is a quotient of an object of its positive
-left Ext orthogonal with kernel in `P`, a length-`n` resolution by the intersection exists
-exactly for the objects of `P` that are left Ext orthogonal in degree `n + 1`. -/
+/-- If every object of a coresolving property {lean}`P` is a quotient of an object of its positive
+left Ext orthogonal with kernel in {lean}`P`, a length-{lean}`n` resolution by the intersection
+exists exactly for the objects of {lean}`P` that are left Ext orthogonal in degree $`n + 1`. -/
 theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_iff
     (n : ℕ) (M : C) :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolutionOfLength n M ↔
@@ -207,8 +211,8 @@ variable {n : ℕ} (hd : ∀ X, P X → HasInjectiveDimensionLE X n)
 
 include hd
 
-/-- If every object of `P` has injective dimension at most `n`, then `P` consists exactly
-of the objects admitting a length-`n` resolution by its Ext-projectives. -/
+/-- If every object of {lean}`P` has injective dimension at most {lean}`n`, then {lean}`P` consists
+exactly of the objects admitting a length-{lean}`n` resolution by its Ext-projectives. -/
 theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_eq :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolutionOfLength n = P := by
   ext M
@@ -219,7 +223,7 @@ theorem hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal_eq :
   exact e.eq_zero_of_hasInjectiveDimensionLT (n + 1) le_rfl
 
 /-- Under a uniform injective dimension bound, allowing arbitrary finite resolution
-lengths by the Ext-projectives of `P` recovers exactly `P`. -/
+lengths by the Ext-projectives of {lean}`P` recovers exactly {lean}`P`. -/
 theorem hasFiniteResolution_inf_positiveExtLeftOrthogonal_eq :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).hasFiniteResolution = P := by
   refine le_antisymm ?_
@@ -230,7 +234,7 @@ theorem hasFiniteResolution_inf_positiveExtLeftOrthogonal_eq :
   exact And.left <|
     P.prop_and_extLeftOrthogonal_of_hasFiniteResolutionOfLength_inf_positiveExtLeftOrthogonal h
 
-/-- Under a uniform injective dimension bound, `P` and its Ext-projectives have
+/-- Under a uniform injective dimension bound, {lean}`P` and its Ext-projectives have
 the same positive left Ext orthogonal. -/
 theorem positiveExtLeftOrthogonal_inf_positiveExtLeftOrthogonal_eq :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).positiveExtLeftOrthogonal =
@@ -239,7 +243,7 @@ theorem positiveExtLeftOrthogonal_inf_positiveExtLeftOrthogonal_eq :
     hasFiniteResolution_inf_positiveExtLeftOrthogonal_eq P hstep hd]
 
 /-- The Ext-projectives are the unique summand-closed self-orthogonal class whose finite
-resolutions give `P`. -/
+resolutions give {lean}`P`. -/
 theorem hasFiniteResolution_eq_iff_eq_inf_positiveExtLeftOrthogonal
     (Q : ObjectProperty C) [Q.IsStableUnderRetracts]
     (hQ : Q ≤ Q.positiveExtLeftOrthogonal.{w}) :
@@ -258,8 +262,8 @@ variable
 
 include hmono
 
-/-- If every object admits a special monomorphism into `P`, the positive double Ext
-orthogonal of its Ext-projectives recovers `P` under a uniform injective dimension bound. -/
+/-- If every object admits a special monomorphism into {lean}`P`, the positive double Ext
+orthogonal of its Ext-projectives recovers {lean}`P` under a uniform injective dimension bound. -/
 theorem positiveExtRightOrthogonal_positiveExtLeftOrthogonal_inf_eq :
     (P ⊓ P.positiveExtLeftOrthogonal.{w}).positiveExtLeftOrthogonal.positiveExtRightOrthogonal =
       P := by

@@ -6,38 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposites and monoidal opposites of monoidal functors
 
-A functor `F : C ⥤ D` induces a functor between the monoidal opposites by applying `F` to the
-underlying objects and morphisms. If `F` is lax, oplax, or strong monoidal, so is this induced
-functor: its tensor comparison is the monoidal opposite of the comparison of `F`, with the two
+A functor $`F \colon C \to D` induces a functor between the monoidal opposites by applying $`F` to
+the underlying objects and morphisms. If $`F` is lax, oplax, or strong monoidal, so is this induced
+functor: its tensor comparison is the monoidal opposite of the comparison of $`F`, with the two
 inputs reversed.
 
-The opposite functor `F.op : Cᵒᵖ ⥤ Dᵒᵖ` exchanges the two kinds of structure: since morphisms
-are reversed in `Cᵒᵖ` and `Dᵒᵖ`, the opposite of an oplax monoidal functor is lax monoidal and
-the opposite of a lax monoidal functor is oplax monoidal, with comparison morphisms the opposites
-of those of `F`. A strong monoidal functor has a strong monoidal opposite.
+The opposite functor $`F^{\mathrm{op}} \colon C^{\mathrm{op}} \to D^{\mathrm{op}}` exchanges the two
+kinds of structure: since morphisms are reversed in $`C^{\mathrm{op}}` and $`D^{\mathrm{op}}`, the
+opposite of an oplax monoidal functor is lax monoidal and the opposite of a lax monoidal functor is
+oplax monoidal, with comparison morphisms the opposites of those of $`F`. A strong monoidal functor
+has a strong monoidal opposite.
 
-These constructions let a monoidal functor whose codomain is `(Dᵒᵖ)ᴹᵒᵖ`, such as the right dual
-functor of a rigid monoidal category, be applied twice: its opposite monoidal opposite lands in
-`((Dᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ`, which is identified with `D` as a monoidal category by
-`MonoidalOpposite.opMopOpMopEquivalence`, since the two reversals of the tensor product cancel.
+These constructions let a monoidal functor whose codomain is $`(D^{\mathrm{op}})^{\mathrm{mop}}`,
+such as the right dual functor of a rigid monoidal category, be applied twice: its opposite monoidal
+opposite lands in $`((D^{\mathrm{op}})^{\mathrm{mop}})^{\mathrm{op}\,\mathrm{mop}}`, which is
+identified with $`D` as a monoidal category by
+{forward (full := CategoryTheory.MonoidalOpposite.opMopOpMopEquivalence)}`MonoidalOpposite.opMopOpMopEquivalence`,
+since the two reversals of the tensor product cancel.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.opMop`: the functor induced between monoidal opposites;
-* `CategoryTheory.Functor.opMopLaxMonoidal`, `CategoryTheory.Functor.opMopOplaxMonoidal`,
-  `CategoryTheory.Functor.opMopMonoidal`: its lax, oplax, and strong monoidal structures;
-* `CategoryTheory.Functor.isEquivalence_opMop`: the monoidal opposite of an equivalence is an
-  equivalence;
-* `CategoryTheory.Functor.opLaxMonoidal`, `CategoryTheory.Functor.opOplaxMonoidal`,
-  `CategoryTheory.Functor.opMonoidal`: the lax, oplax, and strong monoidal structures on the
-  opposite of an oplax, lax, and strong monoidal functor;
-* `CategoryTheory.MonoidalOpposite.opMopOpMopEquivalence`: the equivalence
-  `((Cᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ ≌ C`, whose functor is strong monoidal with identity
-  comparison morphisms.
+* {forward}`CategoryTheory.Functor.opMop`: the functor induced between monoidal opposites;
+* {forward}`CategoryTheory.Functor.opMopLaxMonoidal`,
+  {forward}`CategoryTheory.Functor.opMopOplaxMonoidal`,
+  {forward}`CategoryTheory.Functor.opMopMonoidal`: its lax, oplax, and strong monoidal structures;
+* {forward}`CategoryTheory.Functor.isEquivalence_opMop`: the monoidal opposite of an equivalence is
+  an equivalence;
+* {forward}`CategoryTheory.Functor.opLaxMonoidal`,
+  {forward}`CategoryTheory.Functor.opOplaxMonoidal`, {forward}`CategoryTheory.Functor.opMonoidal`:
+  the lax, oplax, and strong monoidal structures on the opposite of an oplax, lax, and strong
+  monoidal functor;
+* {forward}`CategoryTheory.MonoidalOpposite.opMopOpMopEquivalence`: the equivalence
+  $`((C^{\mathrm{op}})^{\mathrm{mop}})^{\mathrm{op}\,\mathrm{mop}} \simeq C`, whose functor is
+  strong monoidal with identity comparison morphisms.
 -/
 
 public section
@@ -283,7 +291,7 @@ universe v u
 
 variable (C : Type u) [Category.{v} C]
 
-/-- The equivalence between `((Cᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ` and `C`, removing the four wrappers. -/
+/-- The equivalence between {lean}`((Cᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ` and {lean}`C`, removing the four wrappers. -/
 @[expose, simps]
 def opMopOpMopEquivalence : (Cᵒᵖᴹᵒᵖ)ᵒᵖᴹᵒᵖ ≌ C where
   functor :=
@@ -297,8 +305,8 @@ def opMopOpMopEquivalence : (Cᵒᵖᴹᵒᵖ)ᵒᵖᴹᵒᵖ ≌ C where
 
 variable [MonoidalCategory C]
 
-/-- Removing the four wrappers from `((Cᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ` is strong monoidal with identity comparison
-morphisms: the tensor product is reversed twice. -/
+/-- Removing the four wrappers from {lean}`((Cᵒᵖ)ᴹᵒᵖ)ᵒᵖᴹᵒᵖ` is strong monoidal with identity
+comparison morphisms: the tensor product is reversed twice. -/
 instance opMopOpMopEquivalenceFunctorMonoidal :
     (opMopOpMopEquivalence C).functor.Monoidal :=
   Functor.CoreMonoidal.toMonoidal

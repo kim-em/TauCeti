@@ -14,23 +14,26 @@ public import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Restriction
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module-valued lifts of additive functors
 
-For an additive functor from an `R`-linear preadditive category to abelian groups, the
-endomorphisms `F.map (r • 𝟙 X)` give each value `F.obj X` an `R`-module structure.
+For an additive functor from an $`R`-linear preadditive category to abelian groups, the
+endomorphisms `F.map (r • 𝟙 X)` give each value `F.obj X` an $`R`-module structure.
 This action lifts the functor and its natural transformations to `ModuleCat R`, compatibly with
-restriction along an `R`-linear functor
-(`CategoryTheory.AdditiveFunctor.liftToModuleCatWhiskeringLeftIso`).
+restriction along an $`R`-linear functor
+({forward}`CategoryTheory.AdditiveFunctor.liftToModuleCatWhiskeringLeftIso`).
 For a commutative ring, forgetting this structure gives an equivalence from the
-category of additive, `R`-linear module-valued functors to the category of additive
+category of additive, $`R`-linear module-valued functors to the category of additive
 abelian-group-valued functors. Taking the source to be an opposite category applies
 this to modules over a linear category.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §11, pp. 50–51.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §11, pp. 50–51.
   The lift uses Mitchell's action of the source's center on additive functors.
 -/
 
@@ -160,8 +163,9 @@ section Restriction
 variable {D' : Type*} [Category* D'] [Preadditive D'] [Linear R D'] (J : D' ⥤ D) [J.Additive]
   [J.Linear R]
 
-/-- Lifting the restriction of an additive functor along an `R`-linear functor `J` to modules is
-the restriction along `J` of the lift: both have the same values, with the same scalar action. -/
+/-- Lifting the restriction of an additive functor along an {lean}`R`-linear functor {lean}`J` to
+modules is the restriction along {lean}`J` of the lift: both have the same values, with the same
+scalar action. -/
 def liftToModuleCatWhiskeringLeftIso :
     ((J.additiveWhiskeringLeft AddCommGrpCat.{w}).obj F).liftToModuleCat R ≅
       J ⋙ F.liftToModuleCat R :=
@@ -180,13 +184,14 @@ def liftToModuleCatWhiskeringLeftIso :
     -- Both lifts act on morphisms by `F.obj.map (J.map f)`, and the components are identities.
     fun _ ↦ rfl
 
-/-- The comparison `liftToModuleCatWhiskeringLeftIso` acts as the identity on elements. -/
+/-- The comparison {name}`liftToModuleCatWhiskeringLeftIso` acts as the identity on elements. -/
 @[simp↓]
 theorem liftToModuleCatWhiskeringLeftIso_hom_app_apply (X : D')
     (x : (((J.additiveWhiskeringLeft AddCommGrpCat.{w}).obj F).liftToModuleCat R).obj X) :
     ((liftToModuleCatWhiskeringLeftIso R F J).hom.app X) x = x := (rfl)
 
-/-- The inverse comparison `liftToModuleCatWhiskeringLeftIso` acts as the identity on elements. -/
+/-- The inverse comparison {name}`liftToModuleCatWhiskeringLeftIso` acts as the identity on
+elements. -/
 @[simp↓]
 theorem liftToModuleCatWhiskeringLeftIso_inv_app_apply (X : D')
     (x : (F.liftToModuleCat R).obj (J.obj X)) :
@@ -328,7 +333,7 @@ instance (F : D ⥤+ AddCommGrpCat.{w}) :
       (AdditiveFunctor.liftToModuleCat_smul R F X r x).symm
 
 variable (R D) in
-/-- The object property of being an additive and `R`-linear functor to `R`-modules. -/
+/-- The object property of being an additive and {lean}`R`-linear functor to {lean}`R`-modules. -/
 def linearModuleFunctor : ObjectProperty (D ⥤ ModuleCat.{w} R) :=
   fun F ↦ F.Additive ∧ F.Linear R
 
@@ -361,8 +366,8 @@ abbrev linearModuleFunctorLift :
       inferInstanceAs ((F.liftToModuleCat R).Linear R)⟩
 
 variable (R D) in
-/-- Additive functors to abelian groups on an `R`-linear category are equivalent to additive
-`R`-linear functors to `R`-modules, via the canonical module-valued lift.
+/-- Additive functors to abelian groups on an {lean}`R`-linear category are equivalent to additive
+{lean}`R`-linear functors to {lean}`R`-modules, via the canonical module-valued lift.
 The definition is exposed so both sides of each unit and counit component have definitionally
 equal underlying types in downstream modules. -/
 @[expose]

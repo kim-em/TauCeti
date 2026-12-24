@@ -8,10 +8,12 @@ module
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DualFunctor
 
+set_option doc.verso true
+
 /-!
 # Pivotal categories
 
-A *pivotal structure* on a rigid monoidal category `C` is a monoidal natural isomorphism
+A _pivotal structure_ on a rigid monoidal category `C` is a monoidal natural isomorphism
 `φ : 𝟭 C ≅ doubleRightDualFunctor C` from the identity functor to the double right dual functor
 `X ↦ Xᘁᘁ`. Monoidality is Mathlib's `NatTrans.IsMonoidal`, taken with respect to the strong
 monoidal structure on `doubleRightDualFunctor C`; a bare natural isomorphism to the double dual
@@ -52,11 +54,11 @@ for the resulting rigid structure.
 
 ## References
 
-* [P. Freyd, D. Yetter, *Braided compact closed categories with applications to low-dimensional
-  topology*][freydyetter1989]
-* [P. Selinger, *A survey of graphical languages for monoidal categories*][selinger2011],
+* {cite "freydyetter1989"}[P. Freyd, D. Yetter, _Braided compact closed categories with
+  applications to low-dimensional topology_]
+* {cite "selinger2011"}[P. Selinger, _A survey of graphical languages for monoidal categories_],
   Lemma 4.11, for the redundancy of the Freyd–Yetter axiom
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 * [leanprover-community/mathlib4#42150](https://github.com/leanprover-community/mathlib4/pull/42150),
   for the names `PivotalCategory`, `pivotalIso`, `pivotalExactPairing` and
   `rightAdjointMate_rightAdjointMate`
@@ -70,11 +72,12 @@ universe v u
 
 namespace TauCeti
 
-/-- A *pivotal structure* on a rigid monoidal category `C`: a monoidal natural isomorphism
-`𝟭 C ≅ doubleRightDualFunctor C` from the identity functor to the double right dual functor. -/
+/-- A _pivotal structure_ on a rigid monoidal category {lean}`C`: a monoidal natural isomorphism
+{lean}`𝟭 C ≅ doubleRightDualFunctor C` from the identity functor to the double right dual functor.
+-/
 @[ext]
 class PivotalCategory (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C] where
-  /-- The pivotal isomorphism, with components `X ≅ Xᘁᘁ`. -/
+  /-- The pivotal isomorphism, with components $`X \cong X^{ᘁᘁ}`. -/
   pivotalIso : 𝟭 C ≅ doubleRightDualFunctor C
   /-- The pivotal isomorphism is a monoidal natural transformation. -/
   pivotalIso_isMonoidal : NatTrans.IsMonoidal pivotalIso.hom := by infer_instance
@@ -89,17 +92,17 @@ section Pivotal
 
 variable [RigidCategory C] [PivotalCategory C]
 
-/-- The component `φ_X : X ≅ Xᘁᘁ` of the pivotal structure. -/
+/-- The component $`\varphi_X` : {lean}`X ≅ ((Xᘁ : C)ᘁ : C)` of the pivotal structure. -/
 noncomputable def pivotalIsoApp (X : C) : X ≅ ((Xᘁ : C)ᘁ : C) :=
   pivotalIso.app X
 
-/-- The components of the pivotal isomorphism are the morphisms `(pivotalIsoApp X).hom`. -/
+/-- The components of the pivotal isomorphism are the morphisms {lean}`(pivotalIsoApp X).hom`. -/
 @[simp]
 theorem pivotalIso_hom_app (X : C) : (pivotalIso (C := C)).hom.app X = (pivotalIsoApp X).hom :=
   (rfl)
 
 /-- The components of the inverse of the pivotal isomorphism are the morphisms
-`(pivotalIsoApp X).inv`. -/
+{lean}`(pivotalIsoApp X).inv`. -/
 @[simp]
 theorem pivotalIso_inv_app (X : C) : (pivotalIso (C := C)).inv.app X = (pivotalIsoApp X).inv :=
   (rfl)
@@ -116,8 +119,8 @@ theorem pivotalIsoApp_inv_naturality {X Y : C} (f : X ⟶ Y) :
     fᘁᘁ ≫ (pivotalIsoApp Y).inv = (pivotalIsoApp X).inv ≫ f :=
   pivotalIso.inv.naturality f
 
-/-- In a pivotal category, the double mate `fᘁᘁ` of `f : X ⟶ Y` is the conjugate
-`φ_X⁻¹ ≫ f ≫ φ_Y` of `f` by the pivotal isomorphism. -/
+/-- In a pivotal category, the double mate {lean}`fᘁᘁ` of $`f : X \longrightarrow Y` is the
+conjugate $`\varphi_X^{-1} \gg f \gg \varphi_Y` of {lean}`f` by the pivotal isomorphism. -/
 theorem rightAdjointMate_rightAdjointMate {X Y : C} (f : X ⟶ Y) :
     fᘁᘁ = (pivotalIsoApp X).inv ≫ f ≫ (pivotalIsoApp Y).hom := by
   rw [pivotalIsoApp_hom_naturality, Iso.inv_hom_id_assoc]
@@ -144,8 +147,9 @@ theorem pivotalIsoApp_tensor_hom (X Y : C) :
   -- The tensor comparison of the identity functor is the identity.
   (Category.id_comp _).symm.trans (NatTrans.IsMonoidal.tensor (τ := (pivotalIso (C := C)).hom) X Y)
 
-/-- The tensor product of the components of the pivotal isomorphism at `Xᘁ` and at `X` carries the
-evaluation of `(Xᘁᘁ, Xᘁᘁᘁ)` back to the evaluation of `(X, Xᘁ)`. -/
+/-- The tensor product of the components of the pivotal isomorphism at {lean}`Xᘁ` and at {lean}`X`
+carries the evaluation of $`(X^{\vee\vee}, X^{\vee\vee\vee})` back to the evaluation of
+{lean}`(X, Xᘁ)`. -/
 @[reassoc]
 theorem pivotalIsoApp_tensorHom_comp_evaluation (X : C) :
     ((pivotalIsoApp Xᘁ).hom ⊗ₘ (pivotalIsoApp X).hom) ≫
@@ -159,8 +163,8 @@ theorem pivotalIsoApp_tensorHom_comp_evaluation (X : C) :
   exact (pivotalIsoApp_hom_naturality (ε_ X Xᘁ)).symm.trans
     (congrArg (_ ≫ ·) pivotalIsoApp_unit_hom)
 
-/-- **The Freyd–Yetter identity**: the component of the pivotal isomorphism at `Xᘁ` is the mate
-of the inverse of its component at `X`. -/
+/-- *The Freyd–Yetter identity*: the component of the pivotal isomorphism at {lean}`Xᘁ` is the mate
+of the inverse of its component at {lean}`X`. -/
 theorem pivotalIsoApp_rightDual (X : C) :
     (pivotalIsoApp Xᘁ).hom = ((pivotalIsoApp X).inv)ᘁ := by
   refine rightHom_ext (X := ((Xᘁ : C)ᘁ : C)) ?_
@@ -172,14 +176,14 @@ theorem pivotalIsoApp_rightDual (X : C) :
   exact pivotalIsoApp_tensorHom_comp_evaluation X
 
 /-- The inverse form of the Freyd–Yetter identity: the inverse of the component of the pivotal
-isomorphism at `Xᘁ` is the mate of its component at `X`. -/
+isomorphism at {lean}`Xᘁ` is the mate of its component at {lean}`X`. -/
 theorem pivotalIsoApp_rightDual_inv (X : C) :
     (pivotalIsoApp Xᘁ).inv = ((pivotalIsoApp X).hom)ᘁ :=
   Iso.inv_ext (by
     rw [pivotalIsoApp_rightDual, ← comp_rightAdjointMate, Iso.hom_inv_id, rightAdjointMate_id])
 
-/-- In a pivotal category, `X` is a right dual of `Xᘁ`: the pairing of `Xᘁ` with its right dual
-`Xᘁᘁ`, transported along `φ_X : X ≅ Xᘁᘁ`. -/
+/-- In a pivotal category, {lean}`X` is a right dual of {lean}`Xᘁ`: the pairing of {lean}`Xᘁ` with
+its right dual $`X^{\vee\vee}`, transported along $`\varphi_X` : {lean}`X ≅ ((Xᘁ : C)ᘁ : C)`. -/
 @[instance_reducible]
 noncomputable def pivotalExactPairing (X : C) : ExactPairing Xᘁ X :=
   exactPairingCongrRight (pivotalIsoApp X)
@@ -190,20 +194,20 @@ theorem pivotalExactPairing_def (X : C) :
     pivotalExactPairing X = exactPairingCongrRight (pivotalIsoApp X) :=
   (rfl)
 
-/-- The evaluation `X ⊗ Xᘁ ⟶ 𝟙_ C` of `pivotalExactPairing X`. -/
+/-- The evaluation {lean}`X ⊗ Xᘁ ⟶ 𝟙_ C` of {lean}`pivotalExactPairing X`. -/
 theorem pivotalExactPairing_evaluation (X : C) :
     @ExactPairing.evaluation C _ _ Xᘁ X (pivotalExactPairing X) =
       (pivotalIsoApp X).hom ▷ Xᘁ ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) :=
   exactPairingCongrRight_evaluation _
 
-/-- The coevaluation `𝟙_ C ⟶ Xᘁ ⊗ X` of `pivotalExactPairing X`. -/
+/-- The coevaluation {lean}`𝟙_ C ⟶ Xᘁ ⊗ X` of {lean}`pivotalExactPairing X`. -/
 theorem pivotalExactPairing_coevaluation (X : C) :
     @ExactPairing.coevaluation C _ _ Xᘁ X (pivotalExactPairing X) =
       η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ Xᘁ ◁ (pivotalIsoApp X).inv :=
   exactPairingCongrRight_coevaluation _
 
-/-- The evaluation of the pivotal pairing is dinatural: for `f : X ⟶ Y`, pairing `X` with `Yᘁ`
-through `fᘁ` or through `f` gives the same morphism. -/
+/-- The evaluation of the pivotal pairing is dinatural: for $`f : X \longrightarrow Y`, pairing
+{lean}`X` with {lean}`Yᘁ` through {lean}`fᘁ` or through {lean}`f` gives the same morphism. -/
 @[reassoc]
 theorem whiskerLeft_rightAdjointMate_comp_pivotalIsoApp_hom_whiskerRight {X Y : C} (f : X ⟶ Y) :
     X ◁ fᘁ ≫ (pivotalIsoApp X).hom ▷ Xᘁ ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) =
@@ -211,8 +215,9 @@ theorem whiskerLeft_rightAdjointMate_comp_pivotalIsoApp_hom_whiskerRight {X Y : 
   rw [whisker_exchange_assoc, ← rightAdjointMate_comp_evaluation, ← comp_whiskerRight_assoc,
     ← pivotalIsoApp_hom_naturality, comp_whiskerRight_assoc]
 
-/-- The coevaluation of the pivotal pairing is dinatural: for `f : X ⟶ Y`, pairing `Yᘁ` with `Y`
-and then applying `fᘁ`, or pairing `Xᘁ` with `X` and then applying `f`, gives the same morphism. -/
+/-- The coevaluation of the pivotal pairing is dinatural: for $`f : X \longrightarrow Y`, pairing
+{lean}`Yᘁ` with {lean}`Y` and then applying {lean}`fᘁ`, or pairing {lean}`Xᘁ` with {lean}`X` and
+then applying {lean}`f`, gives the same morphism. -/
 @[reassoc]
 theorem pivotalExactPairing_coevaluation_comp_rightAdjointMate_whiskerRight {X Y : C}
     (f : X ⟶ Y) :
@@ -229,17 +234,17 @@ section RightRigid
 
 variable [RightRigidCategory C]
 
-/-- A monoidal trivialization `φ : 𝟭 C ≅ doubleRightDualFunctor C` of the double right dual
+/-- A monoidal trivialization {lean}`φ : 𝟭 C ≅ doubleRightDualFunctor C` of the double right dual
 functor of a right rigid category is a pivotal structure, for the rigid structure whose left
-duals are the right duals, paired with `X` through `φ`. -/
+duals are the right duals, paired with $`X` through {lean}`φ`. -/
 @[instance_reducible]
 noncomputable def pivotalCategoryOfRightRigid (φ : 𝟭 C ≅ doubleRightDualFunctor C)
     [NatTrans.IsMonoidal φ.hom] :
     @PivotalCategory C _ _ (rigidCategoryOfIsoDoubleRightDual φ.app) :=
   @PivotalCategory.mk C _ _ (rigidCategoryOfIsoDoubleRightDual φ.app) φ ‹_›
 
-/-- The components of the pivotal structure built from a monoidal trivialization `φ` of the double
-right dual are the components of `φ`. -/
+/-- The components of the pivotal structure built from a monoidal trivialization {lean}`φ` of the
+double right dual are the components of {lean}`φ`. -/
 theorem pivotalIsoApp_pivotalCategoryOfRightRigid (φ : 𝟭 C ≅ doubleRightDualFunctor C)
     [NatTrans.IsMonoidal φ.hom] (X : C) :
     @pivotalIsoApp C _ _ (rigidCategoryOfIsoDoubleRightDual φ.app)

@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Biproduct
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Simple
 public import TauCeti.CategoryTheory.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivotal structures on finite semisimple categories
@@ -17,9 +20,9 @@ pivotal structures and their traces are controlled by what happens on simple obj
 
 * A pivotal structure is a natural isomorphism out of the identity functor, so two pivotal
   structures whose components agree at every simple object are equal.
-* Over an algebraically closed field `k`, two pivotal structures `P` and `Q` differ at a simple
-  object `X` by an automorphism of `X`, which is a scalar `c`, and the left dimension of `X` for
-  `P` is `c` times its left dimension for `Q`. So two pivotal structures with the same nonzero
+* Over an algebraically closed field $`k`, two pivotal structures $`P` and $`Q` differ at a simple
+  object $`X` by an automorphism of $`X`, which is a scalar $`c`, and the left dimension of $`X` for
+  $`P` is $`c` times its left dimension for $`Q`. So two pivotal structures with the same nonzero
   left dimensions at every simple object are equal.
 * Every endomorphism of a biproduct of simple objects has trace equal to the sum of the scalars of
   its diagonal components times the dimensions of the summands. So a pivotal structure is spherical
@@ -27,17 +30,17 @@ pivotal structures and their traces are controlled by what happens on simple obj
 
 ## Main results
 
-* `TauCeti.PivotalCategory.ext_of_simple`: pivotal structures agreeing on simple objects are
-  equal.
-* `TauCeti.PivotalCategory.ext_of_leftDim`: pivotal structures with the same nonzero left
+* {forward}`TauCeti.PivotalCategory.ext_of_simple`: pivotal structures agreeing on simple objects
+  are equal.
+* {forward}`TauCeti.PivotalCategory.ext_of_leftDim`: pivotal structures with the same nonzero left
   dimensions on simple objects are equal.
-* `TauCeti.sphericalCategory_iff_leftDim_eq_rightDim`: a pivotal structure is spherical if and
-  only if its left and right dimensions agree on simple objects.
+* {forward}`TauCeti.sphericalCategory_iff_leftDim_eq_rightDim`: a pivotal structure is spherical if
+  and only if its left and right dimensions agree on simple objects.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§4.7, 7.21
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005), §2
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§4.7, 7.21
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005), §2
 -/
 
 public section
@@ -67,9 +70,9 @@ variable (k : Type w) [Field k] [IsAlgClosed k] [MonoidalPreadditive C] [Linear 
   [MonoidalLinear k C] [∀ (X : C) [Simple X], FiniteDimensional k (X ⟶ X)]
 
 include k in
-/-- Over an algebraically closed field, two pivotal structures `P` and `Q` on a finite semisimple
-rigid category are equal if every simple object has the same left dimension for `P` as for `Q`,
-and that dimension is nonzero. -/
+/-- Over an algebraically closed field, two pivotal structures {lean}`P` and {lean}`Q` on a finite
+semisimple rigid category are equal if every simple object has the same left dimension for {lean}`P`
+as for {lean}`Q`, and that dimension is nonzero. -/
 theorem ext_of_leftDim {P Q : PivotalCategory C}
     (h : ∀ (X : C) [Simple X], @leftDim C _ _ _ P X = @leftDim C _ _ _ Q X)
     (h₀ : ∀ (X : C) [Simple X], @leftDim C _ _ _ Q X ≠ 0) :

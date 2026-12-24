@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Monad
 public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
 
+set_option doc.verso true
+
 /-!
 # Free right-module adjunction
 

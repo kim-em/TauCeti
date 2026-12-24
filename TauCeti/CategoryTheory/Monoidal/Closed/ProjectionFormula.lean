@@ -9,48 +9,55 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection formulas and internal Hom
 
-Let `C` and `D` be monoidal categories, `F : D ⥤ C` a functor and `L ⊣ R` an adjunction with
-`L : C ⥤ D`. A *projection formula* is a natural isomorphism relating `L` with tensor products,
-such as `L (B ⊗ F A) ≅ L B ⊗ A`. Under the tensor--Hom adjunctions, such an isomorphism of left
-adjoints corresponds to an isomorphism of right adjoints, which is a duality statement for
-internal Homs. This is the formal Yoneda argument behind Verdier duality for an exceptional
-pushforward `f_! ⊣ f^!` together with `f^* ⊣ f_*`.
+Let $`C` and $`D` be monoidal categories, $`F : D \to C` a functor and $`L \dashv R` an adjunction
+with $`L : C \to D`. A _projection formula_ is a natural isomorphism relating $`L` with tensor
+products, such as $`L(B \otimes F(A)) \cong L(B) \otimes A`. Under the tensor--Hom adjunctions, such
+an isomorphism of left adjoints corresponds to an isomorphism of right adjoints, which is a duality
+statement for internal Homs. This is the formal Yoneda argument behind Verdier duality for an
+exceptional pushforward $`f_! \dashv f^!` together with $`f^* \dashv f_*`.
 
-* Given also `F ⊣ G` and `B : C`, a projection formula `F ⋙ tensorLeft B ⋙ L ≅ tensorLeft (L B)`,
-  natural in `A : D`, is the same as an isomorphism `ihom (L B) ≅ R ⋙ ihom B ⋙ G`, that is,
-  `[L B, A'] ≅ G [B, R A']` naturally in `A' : D`
-  (`CategoryTheory.MonoidalClosed.ihomLeftAdjointObjEquiv`).
-* Given `A : D` and `B : C`, a projection formula `L ⋙ tensorLeft A ≅ tensorLeft B ⋙ L`, natural
-  in the source object, is the same as an isomorphism `R ⋙ ihom B ≅ ihom A ⋙ R`, that is,
-  `[B, R A'] ≅ R [A, A']` naturally in `A'`
-  (`CategoryTheory.MonoidalClosed.ihomRightAdjointEquiv`). In applications `B = F A`, and no
-  adjoint of `F` is needed here.
+* Given also $`F \dashv G` and $`B : C`, a projection formula
+  $`F \ggg \operatorname{tensorLeft}(B) \ggg L \cong \operatorname{tensorLeft}(L(B))`, natural in
+  $`A : D`, is the same as an isomorphism
+  $`\operatorname{ihom}(L(B)) \cong R \ggg \operatorname{ihom}(B) \ggg G`, that is,
+  $`[L B, A'] \cong G [B, R A']` naturally in $`A' : D`
+  ({forward}`CategoryTheory.MonoidalClosed.ihomLeftAdjointObjEquiv`).
+* Given $`A : D` and $`B : C`, a projection formula
+  $`L \ggg \operatorname{tensorLeft}(A) \cong \operatorname{tensorLeft}(B) \ggg L`, natural in the
+  source object, is the same as an isomorphism
+  $`R \ggg \operatorname{ihom}(B) \cong \operatorname{ihom}(A) \ggg R`, that is,
+  $`[B, R A'] \cong R [A, A']` naturally in $`A'`
+  ({forward}`CategoryTheory.MonoidalClosed.ihomRightAdjointEquiv`). In applications $`B = F(A)`, and
+  no adjoint of $`F` is needed here.
 
-When `R` is lax monoidal and its internal-Hom comparison at `A` is invertible,
-`CategoryTheory.Adjunction.projectionIso` supplies the canonical projection formula
-`L (R A ⊗ X) ≅ A ⊗ L X`, together with its adjunction formula and naturality in `A`.
-`CategoryTheory.Adjunction.projectionBifunctorIso` is the same formula as an isomorphism of
-functors of the pair `(A, X)`.
+When $`R` is lax monoidal and its internal-Hom comparison at $`A` is invertible,
+{forward}`CategoryTheory.Adjunction.projectionIso` supplies the canonical projection formula
+$`L(R(A) \otimes X) \cong A \otimes L(X)`, together with its adjunction formula and naturality in
+$`A`. {forward}`CategoryTheory.Adjunction.projectionBifunctorIso` is the same formula as an
+isomorphism of functors of the pair $`(A, X)`.
 
 In both cases the correspondence is Mathlib's conjugation of natural isomorphisms between adjoint
-functors (`CategoryTheory.conjugateIsoEquiv`) for composites of the given adjunctions with the
+functors ({name}`CategoryTheory.conjugateIsoEquiv`) for composites of the given adjunctions with the
 tensor--Hom adjunctions. When the projection formulas are natural in the remaining variable as well,
 so are the dualities, and we assemble them into isomorphisms of internal-Hom bifunctors
-(`CategoryTheory.MonoidalClosed.ihomLeftAdjointIso`,
-`CategoryTheory.MonoidalClosed.ihomRightAdjointIso`).
+({forward}`CategoryTheory.MonoidalClosed.ihomLeftAdjointIso`,
+{forward}`CategoryTheory.MonoidalClosed.ihomRightAdjointIso`).
 
 The projection formula is often given with the tensor factor on the other side, as
-`L X ⊗ A ≅ L (X ⊗ F A)` naturally in `X`; in braided categories,
-`CategoryTheory.BraidedCategory.tensorRightIsoEquivTensorLeftIso` converts it into the form used
-by the second duality.
+$`L(X) \otimes A \cong L(X \otimes F(A))` naturally in $`X`; in braided categories,
+{forward}`CategoryTheory.BraidedCategory.tensorRightIsoEquivTensorLeftIso` converts it into the form
+used by the second duality.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, proof of Proposition 23.3.
+* P. Scholze, _Étale cohomology of diamonds_, proof of Proposition 23.3.
 -/
 
 public section
@@ -70,11 +77,12 @@ section LeftAdjointObj
 
 variable {F : D ⥤ C} {G : C ⥤ D} {L : C ⥤ D} {R : D ⥤ C} (adj₁ : F ⊣ G) (adj₂ : L ⊣ R)
 
-/-- Let `F ⊣ G` and `L ⊣ R` be adjunctions with `F : D ⥤ C` and `L : C ⥤ D`, and `B : C`.
-Projection formulas `L (B ⊗ F A) ≅ L B ⊗ A`, natural in `A : D`, correspond bijectively to
-duality isomorphisms `[L B, A'] ≅ G [B, R A']`, natural in `A' : D`: both functors
-`F ⋙ tensorLeft B ⋙ L` and `tensorLeft (L B)` are left adjoints, to `R ⋙ ihom B ⋙ G` and
-`ihom (L B)`, and the correspondence is conjugation of natural isomorphisms. -/
+/-- Let {lean}`F ⊣ G` and {lean}`L ⊣ R` be adjunctions with {lean}`F : D ⥤ C` and {lean}`L : C ⥤ D`,
+and $`B : C`. Projection formulas $`L(B \otimes F(A)) \cong L(B) \otimes A`, natural in $`A : D`,
+correspond bijectively to duality isomorphisms $`[L B, A'] \cong G [B, R A']`, natural in $`A' : D`:
+both functors {lean}`F ⋙ tensorLeft B ⋙ L` and $`\operatorname{tensorLeft}(L(B))` are left adjoints,
+to {lean}`R ⋙ ihom B ⋙ G` and $`\operatorname{ihom}(L(B))`, and the correspondence is conjugation of
+natural isomorphisms. -/
 def ihomLeftAdjointObjEquiv (B : C) [Closed B] [Closed (L.obj B)] :
     (F ⋙ tensorLeft B ⋙ L ≅ tensorLeft (L.obj B)) ≃ (ihom (L.obj B) ≅ R ⋙ ihom B ⋙ G) :=
   conjugateIsoEquiv (ihom.adjunction (L.obj B)) (adj₁.comp ((ihom.adjunction B).comp adj₂))
@@ -107,9 +115,9 @@ theorem ihomLeftAdjointObjEquiv_symm_apply_inv (B : C) [Closed B] [Closed (L.obj
       (adj₁.comp ((ihom.adjunction B).comp adj₂)) (ihom.adjunction (L.obj B))).symm φ.inv :=
   (rfl)
 
-/-- The duality isomorphism `ihomLeftAdjointObjEquiv adj₁ adj₂ B e` is characterised by its
+/-- The duality isomorphism {lean}`ihomLeftAdjointObjEquiv adj₁ adj₂ B e` is characterised by its
 compatibility with evaluation: transporting it along the two adjunctions to a morphism
-`L (B ⊗ F [L B, A']) ⟶ A'` gives `e` followed by evaluation. -/
+$`L(B \otimes F([L(B), A'])) \to A'` gives {lean}`e` followed by evaluation. -/
 @[reassoc]
 theorem ihomLeftAdjointObjEquiv_hom_app_comp_counit (B : C) [Closed B] [Closed (L.obj B)]
     (e : F ⋙ tensorLeft B ⋙ L ≅ tensorLeft (L.obj B)) (A' : D) :
@@ -122,9 +130,10 @@ theorem ihomLeftAdjointObjEquiv_hom_app_comp_counit (B : C) [Closed B] [Closed (
     conjugateEquiv_counit (ihom.adjunction (L.obj B)) (adj₁.comp ((ihom.adjunction B).comp adj₂))
       e.hom A'
 
-/-- Naturality of `ihomLeftAdjointObjEquiv` in the object `B`: if the projection formulas `e₁`
-at `B₁` and `e₂` at `B₂` are compatible with `g : B₁ ⟶ B₂`, then so are the corresponding
-duality isomorphisms, with precomposition by `L.map g` and by `g` on the two sides. -/
+/-- Naturality of {name}`ihomLeftAdjointObjEquiv` in the object $`B`: if the projection formulas
+{lean}`e₁` at {lean}`B₁` and {lean}`e₂` at {lean}`B₂` are compatible with
+$`g : B_1 \longrightarrow B_2`, then so are the corresponding duality isomorphisms, with
+precomposition by {lean}`L.map g` and by {lean}`g` on the two sides. -/
 theorem pre_app_comp_ihomLeftAdjointObjEquiv_hom_app {B₁ B₂ : C} [Closed B₁] [Closed B₂]
     [Closed (L.obj B₁)] [Closed (L.obj B₂)] (g : B₁ ⟶ B₂)
     (e₁ : F ⋙ tensorLeft B₁ ⋙ L ≅ tensorLeft (L.obj B₁))
@@ -147,10 +156,10 @@ theorem pre_app_comp_ihomLeftAdjointObjEquiv_hom_app {B₁ B₂ : C} [Closed B�
 
 variable [MonoidalClosed C] [MonoidalClosed D]
 
-/-- The duality isomorphism `[L B, A'] ≅ G [B, R A']` as an isomorphism of bifunctors
-`Cᵒᵖ ⥤ D ⥤ D`, natural in both `B` and `A'`, built from a projection formula
-`L B ⊗ A ≅ L (B ⊗ F A)` natural in both `B` and `A`. Its components are given by
-`ihomLeftAdjointObjEquiv` (`ihomLeftAdjointIso_hom_app_app`). -/
+/-- The duality isomorphism $`[L B, A'] \cong G [B, R A']` as an isomorphism of bifunctors
+{lean}`Cᵒᵖ ⥤ D ⥤ D`, natural in both $`B` and $`A'`, built from a projection formula
+$`L(B) \otimes A \cong L(B \otimes F(A))` natural in both $`B` and $`A`. Its components are given by
+{name}`ihomLeftAdjointObjEquiv` ({forward}`ihomLeftAdjointIso_hom_app_app`). -/
 def ihomLeftAdjointIso
     (π : L ⋙ curriedTensor D ≅
       curriedTensor C ⋙ (Functor.whiskeringLeft D C C).obj F ⋙
@@ -188,11 +197,11 @@ section RightAdjoint
 
 variable {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
 
-/-- Let `L ⊣ R` be an adjunction with `L : C ⥤ D`, and let `A : D` and `B : C`.
-Projection formulas `A ⊗ L X ≅ L (B ⊗ X)`, natural in `X : C`, correspond bijectively to
-isomorphisms `[B, R A'] ≅ R [A, A']`, natural in `A' : D`: the functors `L ⋙ tensorLeft A` and
-`tensorLeft B ⋙ L` are left adjoints, to `ihom A ⋙ R` and `R ⋙ ihom B`, and the
-correspondence is conjugation of natural isomorphisms. -/
+/-- Let {lean}`L ⊣ R` be an adjunction with {lean}`L : C ⥤ D`, and let $`A : D` and $`B : C`.
+Projection formulas $`A \otimes L X \cong L (B \otimes X)`, natural in $`X : C`, correspond
+bijectively to isomorphisms $`[B, R A'] \cong R [A, A']`, natural in $`A' : D`: the functors
+{lean}`L ⋙ tensorLeft A` and {lean}`tensorLeft B ⋙ L` are left adjoints, to {lean}`ihom A ⋙ R` and
+{lean}`R ⋙ ihom B`, and the correspondence is conjugation of natural isomorphisms. -/
 def ihomRightAdjointEquiv (A : D) (B : C) [Closed A] [Closed B] :
     (L ⋙ tensorLeft A ≅ tensorLeft B ⋙ L) ≃ (R ⋙ ihom B ≅ ihom A ⋙ R) :=
   conjugateIsoEquiv ((ihom.adjunction B).comp adj) (adj.comp (ihom.adjunction A))
@@ -225,9 +234,9 @@ theorem ihomRightAdjointEquiv_symm_apply_inv (A : D) (B : C) [Closed A] [Closed 
       (adj.comp (ihom.adjunction A)) ((ihom.adjunction B).comp adj)).symm ψ.inv :=
   (rfl)
 
-/-- The isomorphism `ihomRightAdjointEquiv adj A B e` is characterised by its compatibility with
-evaluation: transporting it along the two adjunctions to a morphism `A ⊗ L [B, R A'] ⟶ A'`
-gives `e` followed by evaluation. -/
+/-- The isomorphism {lean}`ihomRightAdjointEquiv adj A B e` is characterised by its compatibility
+with evaluation: transporting it along the two adjunctions to a morphism
+$`A \otimes L [B, R A'] \longrightarrow A'` gives {lean}`e` followed by evaluation. -/
 @[reassoc]
 theorem ihomRightAdjointEquiv_hom_app_comp_counit (A : D) (B : C) [Closed A] [Closed B]
     (e : L ⋙ tensorLeft A ≅ tensorLeft B ⋙ L) (A' : D) :
@@ -241,10 +250,10 @@ theorem ihomRightAdjointEquiv_hom_app_comp_counit (A : D) (B : C) [Closed A] [Cl
     conjugateEquiv_counit ((ihom.adjunction B).comp adj) (adj.comp (ihom.adjunction A))
       e.hom A'
 
-/-- Naturality of `ihomRightAdjointEquiv` in the objects `A` and `B`: if the projection formulas
-`e₁` at `(A₁, B₁)` and `e₂` at `(A₂, B₂)` are compatible with `g : A₁ ⟶ A₂` and `g' : B₁ ⟶ B₂`,
-then so are the corresponding isomorphisms, with precomposition by `g'` and by `g` on the two
-sides. -/
+/-- Naturality of {name}`ihomRightAdjointEquiv` in the objects $`A` and $`B`: if the projection
+formulas {lean}`e₁` at $`(A_1, B_1)` and {lean}`e₂` at $`(A_2, B_2)` are compatible with
+$`g : A_1 \longrightarrow A_2` and $`g' : B_1 \longrightarrow B_2`, then so are the corresponding
+isomorphisms, with precomposition by {lean}`g'` and by {lean}`g` on the two sides. -/
 theorem pre_app_comp_ihomRightAdjointEquiv_hom_app {A₁ A₂ : D} {B₁ B₂ : C} [Closed A₁]
     [Closed A₂] [Closed B₁] [Closed B₂] (g : A₁ ⟶ A₂) (g' : B₁ ⟶ B₂)
     (e₁ : L ⋙ tensorLeft A₁ ≅ tensorLeft B₁ ⋙ L)
@@ -267,10 +276,10 @@ theorem pre_app_comp_ihomRightAdjointEquiv_hom_app {A₁ A₂ : D} {B₁ B₂ : 
 
 variable [MonoidalClosed C] [MonoidalClosed D] {F : D ⥤ C}
 
-/-- The isomorphism `[F A, R A'] ≅ R [A, A']` as an isomorphism of bifunctors `Dᵒᵖ ⥤ D ⥤ C`,
-natural in both `A` and `A'`, built from a projection formula `A ⊗ L X ≅ L (F A ⊗ X)` natural in
-both `A` and `X`. Its components are given by `ihomRightAdjointEquiv`
-(`ihomRightAdjointIso_hom_app_app`). -/
+/-- The isomorphism $`[F A, R A'] \cong R [A, A']` as an isomorphism of bifunctors
+{lean}`Dᵒᵖ ⥤ D ⥤ C`, natural in both $`A` and $`A'`, built from a projection formula
+$`A \otimes L(X) \cong L(F(A) \otimes X)` natural in both $`A` and $`X`. Its components are given by
+{name}`ihomRightAdjointEquiv` ({forward}`ihomRightAdjointIso_hom_app_app`). -/
 def ihomRightAdjointIso
     (π : curriedTensor D ⋙ (Functor.whiskeringLeft C D D).obj L ≅
       F ⋙ curriedTensor C ⋙ (Functor.whiskeringRight C C D).obj L) :
@@ -329,7 +338,7 @@ lemma projectionIso_hom_eq_conjugateEquiv (M : D) [Closed M] [Closed (F.obj M)]
     ihomRightAdjointEquiv_symm_apply_inv, Iso.symm_inv, asIso_hom]
 
 /-- Transposing the projection formula across the given adjunction gives the unit on
-`N` followed by the right adjoint's tensor comparison. -/
+{lean}`N` followed by the right adjoint's tensor comparison. -/
 @[simp]
 lemma homEquiv_projectionIso_hom_app (M : D) [Closed M] [Closed (F.obj M)]
     [IsIso (F.ihomComparison M)] (N : C) :
@@ -381,8 +390,8 @@ lemma projectionIso_hom_naturality_left {M M' : D}
   dsimp only [Functor.comp_obj]
   rw [Functor.LaxMonoidal.μ_natural_left, Category.assoc]
 
-/-- The projection formula `L (F M ⊗ N) ≅ M ⊗ L N` for a left adjoint `L` to a lax monoidal
-functor `F` preserving internal Hom, natural in both variables. -/
+/-- The projection formula $`L(F(M) \otimes N) \cong M \otimes L(N)` for a left adjoint {lean}`L` to
+a lax monoidal functor {lean}`F` preserving internal Hom, natural in both variables. -/
 def projectionBifunctorIso [∀ M : D, Closed M] [∀ M : D, Closed (F.obj M)]
     [∀ M : D, IsIso (F.ihomComparison M)] :
     F.prod (𝟭 C) ⋙ tensor C ⋙ L ≅ (𝟭 D).prod L ⋙ tensor D :=
@@ -412,8 +421,9 @@ namespace BraidedCategory
 
 variable [BraidedCategory C] [BraidedCategory D] (L : C ⥤ D) (A : D) (B : C)
 
-/-- In braided categories, the braidings convert projection formulas `L X ⊗ A ≅ L (X ⊗ B)`,
-natural in `X`, into projection formulas `A ⊗ L X ≅ L (B ⊗ X)`, natural in `X`, and back. -/
+/-- In braided categories, the braidings convert projection formulas
+$`L X \otimes A \cong L (X \otimes B)`, natural in $`X`, into projection formulas
+$`A \otimes L X \cong L (B \otimes X)`, natural in $`X`, and back. -/
 def tensorRightIsoEquivTensorLeftIso :
     (L ⋙ tensorRight A ≅ tensorRight B ⋙ L) ≃ (L ⋙ tensorLeft A ≅ tensorLeft B ⋙ L) :=
   Iso.isoCongr (Functor.isoWhiskerLeft L (tensorLeftIsoTensorRight A).symm)

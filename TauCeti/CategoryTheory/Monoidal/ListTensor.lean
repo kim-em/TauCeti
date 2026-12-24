@@ -7,45 +7,62 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered tensor products of families over lists
 
-For a family `X : ι → C` of objects of a monoidal category and a list `l` of indices,
-`TauCeti.listTensor X l` is the ordered tensor product of the `X i` for `i` in `l`, nested to the
-right: `X l₀ ⊗ (X l₁ ⊗ (⋯ ⊗ (X lₖ ⊗ 𝟙_ C)))`, with `listTensor X [] = 𝟙_ C`. Unlike
-`CategoryTheory.Functor.tensorPow`, which tensors a tuple indexed by `Fin n`, the factors are
-labelled by the entries of the list, so that sublists, concatenations and reorderings of the
-labels give tensor products of the same family. This is the form in which tensor products over
-the fibers of a map of finite sets appear in the category of operators of a symmetric monoidal
-category.
+For a family $`X : \iota \to C` of objects of a monoidal category and a list $`l` of indices,
+{forward}`TauCeti.listTensor` applied to $`X` and $`l` is the ordered tensor product of the $`X(i)`
+for $`i` in $`l`, nested to the right:
+$`X l_0 \otimes (X l_1 \otimes (\cdots \otimes (X l_k \otimes 𝟙_C)))`, with
+$`\operatorname{listTensor}(X, []) = 𝟙_C`. Unlike
+{name (scope := "TauCeti.CategoryTheory.Monoidal.TensorPow.Functor")}`CategoryTheory.Functor.tensorPow`,
+which tensors a tuple indexed by {forward_lean}`Fin n`, the factors are labelled by the entries of
+the list, so that sublists, concatenations and reorderings of the labels give tensor products of the
+same family. This is the form in which tensor products over the fibers of a map of finite sets
+appear in the category of operators of a symmetric monoidal category.
 
 The structural isomorphisms are built from the unitors and associators:
 
-* `TauCeti.listTensorAppendIso X l₁ l₂`, from `listTensor X (l₁ ++ l₂)` to
-  `listTensor X l₁ ⊗ listTensor X l₂`, splits a concatenation;
-* `TauCeti.listTensorFlatMapIso X L M : listTensor X (M.flatMap L) ≅ listTensor Y M`, where
-  `Y j = listTensor X (L j)`, groups the factors of a concatenation of the lists `L j` for `j` in
-  `M`.
+* $`\operatorname{listTensorAppendIso}(X, l_1, l_2)`, from
+  $`\operatorname{listTensor}(X, l_1 \mathbin{+\!\!+} l_2)` to
+  $`\operatorname{listTensor}(X, l_1) \otimes \operatorname{listTensor}(X, l_2)`, splits a
+  concatenation;
+* $`\operatorname{listTensorFlatMapIso}(X, L, M) : \operatorname{listTensor}(X, \operatorname{flatMap}(M, L)) \cong \operatorname{listTensor}(Y, M)`,
+  where $`Y(j) = \operatorname{listTensor}(X, L(j))`, groups the factors of a concatenation of the
+  lists $`L(j)` for $`j` in $`M`.
 
-They are natural in the family (`listTensorAppendIso_hom_naturality`,
-`listTensorFlatMapIso_hom_naturality`), associative (`listTensorAppendIso_hom_assoc`,
-`listTensorFlatMapIso_hom_listTensorAppendIso_hom`, `listTensorFlatMapIso_hom_flatMap`) and unital
-(`listTensorAppendIso_nil_right_hom`, `listTensorFlatMapIso_hom_listTensorMap_rightUnitor`,
-`listTensorFlatMapIso_singleton_hom_rightUnitor_hom`): grouping factors in two stages agrees with
-grouping them at once, and groups of one factor can be removed. Reordering the factors, which
-needs a symmetric monoidal structure, is in `TauCeti.CategoryTheory.Monoidal.Braided.ListTensor`.
+They are natural in the family
+({forward (full := TauCeti.listTensorAppendIso_hom_naturality)}`listTensorAppendIso_hom_naturality`,
+{forward (full := TauCeti.listTensorFlatMapIso_hom_naturality)}`listTensorFlatMapIso_hom_naturality`),
+associative
+({forward (full := TauCeti.listTensorAppendIso_hom_assoc)}`listTensorAppendIso_hom_assoc`,
+{forward (full := TauCeti.listTensorFlatMapIso_hom_listTensorAppendIso_hom)}`listTensorFlatMapIso_hom_listTensorAppendIso_hom`,
+{forward (full := TauCeti.listTensorFlatMapIso_hom_flatMap)}`listTensorFlatMapIso_hom_flatMap`) and
+unital
+({forward (full := TauCeti.listTensorAppendIso_nil_right_hom)}`listTensorAppendIso_nil_right_hom`,
+{forward (full := TauCeti.listTensorFlatMapIso_hom_listTensorMap_rightUnitor)}`listTensorFlatMapIso_hom_listTensorMap_rightUnitor`,
+{forward (full := TauCeti.listTensorFlatMapIso_singleton_hom_rightUnitor_hom)}`listTensorFlatMapIso_singleton_hom_rightUnitor_hom`):
+grouping factors in two stages agrees with grouping them at once, and groups of one factor can be
+removed. Reordering the factors, which needs a symmetric monoidal structure, is in
+{module -checked}`TauCeti.CategoryTheory.Monoidal.Braided.ListTensor`.
 
-For a monoid object `M`, `TauCeti.listTensorMul M l` multiplies the factors of the ordered tensor
-product of copies of `M` labelled by `l`, with the unit for the empty list. It is compatible with
-splitting a concatenation (`listTensorAppendIso_hom_listTensorMul`) and with grouping
-(`listTensorFlatMapIso_hom_listTensorMul`): multiplying the factors of each group and then the
-results is multiplying all factors at once. These are the components of the maps of the category
-of operators that a commutative monoid object defines.
+For a monoid object $`M`, $`\operatorname{listTensorMul}(M, l)` multiplies the factors of the
+ordered tensor product of copies of $`M` labelled by $`l`, with the unit for the empty list. It is
+compatible with splitting a concatenation
+({forward (full := TauCeti.listTensorAppendIso_hom_listTensorMul)}`listTensorAppendIso_hom_listTensorMul`)
+and with grouping
+({forward (full := TauCeti.listTensorFlatMapIso_hom_listTensorMul)}`listTensorFlatMapIso_hom_listTensorMul`):
+multiplying the factors of each group and then the results is multiplying all factors at once. These
+are the components of the maps of the category of operators that a commutative monoid object
+defines.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 2.0.0.1.
+* J. Lurie, _Higher Algebra_, Construction 2.0.0.1.
 -/
 
 public section
@@ -59,9 +76,10 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type w} {κ : Type w'}
   {ν : Type w''}
 
-/-- The ordered tensor product `X l₀ ⊗ (X l₁ ⊗ (⋯ ⊗ (X lₖ ⊗ 𝟙_ C)))` of the members of the family
-`X` labelled by the entries of the list `l`. The body is exposed so that morphisms out of
-`listTensor X (a :: l)` can be used as morphisms out of `X a ⊗ listTensor X l`. -/
+/-- The ordered tensor product $`X l_0 \otimes (X l_1 \otimes (\cdots \otimes (X l_k \otimes 𝟙_C)))`
+of the members of the family {lean}`X` labelled by the entries of the list $`l`. The body is exposed
+so that morphisms out of $`\operatorname{listTensor}(X, a :: l)` can be used as morphisms out of
+$`X(a) \otimes \operatorname{listTensor}(X, l)`. -/
 @[expose, implicit_reducible]
 def listTensor (X : ι → C) : List ι → C
   | [] => 𝟙_ C
@@ -76,7 +94,7 @@ lemma listTensor_cons (X : ι → C) (a : ι) (l : List ι) :
     listTensor X (a :: l) = X a ⊗ listTensor X l :=
   rfl
 
-/-- The tensor product over a list of a family of morphisms `f i : X i ⟶ Y i`. -/
+/-- The tensor product over a list of a family of morphisms $`f i : X i \longrightarrow Y i`. -/
 def listTensorMap {X Y : ι → C} (f : ∀ i, X i ⟶ Y i) :
     (l : List ι) → (listTensor X l ⟶ listTensor Y l)
   | [] => 𝟙 _
@@ -106,8 +124,8 @@ lemma listTensorMap_comp {X Y Z : ι → C} (f : ∀ i, X i ⟶ Y i) (g : ∀ i,
   | nil => simp
   | cons a l ih => simp [tensorHom_comp_tensorHom, ih]
 
-/-- The ordered tensor product over a concatenation `l₁ ++ l₂` is the tensor product of the
-ordered tensor products over `l₁` and over `l₂`. -/
+/-- The ordered tensor product over a concatenation $`l_1 ++ l_2` is the tensor product of the
+ordered tensor products over {lean}`l₁` and over {lean}`l₂`. -/
 def listTensorAppendIso (X : ι → C) :
     (l₁ l₂ : List ι) → (listTensor X (l₁ ++ l₂) ≅ listTensor X l₁ ⊗ listTensor X l₂)
   | [], _ => (λ_ _).symm
@@ -183,8 +201,8 @@ lemma eqToHom_comp_listTensorAppendIso_hom (X : ι → C) (l₁ : List ι) {l₂
   subst h
   simp
 
-/-- The ordered tensor product over a concatenation `M.flatMap L` of lists `L j` is the ordered
-tensor product, over `M`, of the ordered tensor products over the lists `L j`. -/
+/-- The ordered tensor product over a concatenation {lean}`M.flatMap L` of lists $`L(j)` is the
+ordered tensor product, over {lean}`M`, of the ordered tensor products over the lists $`L(j)`. -/
 def listTensorFlatMapIso (X : ι → C) (L : κ → List ι) :
     (M : List κ) → (listTensor X (M.flatMap L) ≅ listTensor (fun j ↦ listTensor X (L j)) M)
   | [] => Iso.refl _
@@ -224,8 +242,8 @@ lemma listTensorFlatMapIso_hom_naturality {X Y : ι → C} (f : ∀ i, X i ⟶ Y
       MonoidalCategory.whiskerLeft_comp, ← whisker_exchange_assoc]
     simp
 
-/-- Grouping the factors over a concatenation `M₁ ++ M₂` of index lists is grouping them over
-`M₁` and over `M₂`. -/
+/-- Grouping the factors over a concatenation $`M_1 ++ M_2` of index lists is grouping them over
+{lean}`M₁` and over {lean}`M₂`. -/
 @[reassoc]
 lemma listTensorFlatMapIso_hom_listTensorAppendIso_hom (X : ι → C) (L : κ → List ι)
     (M₁ M₂ : List κ) :
@@ -259,8 +277,8 @@ lemma listTensorFlatMapIso_hom_listTensorAppendIso_hom (X : ι → C) (L : κ �
     congr 1
     monoidal
 
-/-- Grouping factors in two stages, first along `L` and then along `M`, is grouping them along the
-composite `fun k ↦ (M k).flatMap L` and then grouping each `M k`. -/
+/-- Grouping factors in two stages, first along {lean}`L` and then along {lean}`M`, is grouping them
+along the composite {lean}`fun k ↦ (M k).flatMap L` and then grouping each $`M(k)`. -/
 lemma listTensorFlatMapIso_hom_flatMap (X : ι → C) (L : κ → List ι) (M : ν → List κ)
     (N : List ν) :
     (listTensorFlatMapIso X L (N.flatMap M)).hom ≫
@@ -286,8 +304,8 @@ lemma listTensorFlatMapIso_hom_flatMap (X : ι → C) (L : κ → List ι) (M : 
       eqToHom_trans_assoc, tensorHom_def, MonoidalCategory.whiskerLeft_comp,
       ← whisker_exchange_assoc]
 
-/-- Grouping the factors over `M` into one-element groups and removing the units of these groups
-is the identity. -/
+/-- Grouping the factors over {lean}`M` into one-element groups and removing the units of these
+groups is the identity. -/
 lemma listTensorFlatMapIso_hom_listTensorMap_rightUnitor (X : ι → C) (M : List ι) :
     (listTensorFlatMapIso X (fun i ↦ [i]) M).hom ≫ listTensorMap (fun i ↦ (ρ_ (X i)).hom) M =
       eqToHom (by rw [List.flatMap_singleton']) := by
@@ -321,9 +339,9 @@ open MonObj
 
 variable (M : C) [MonObj M]
 
-/-- The multiplication `M ⊗ (M ⊗ (⋯ ⊗ (M ⊗ 𝟙_ C))) ⟶ M` of the factors of the ordered tensor
-product of copies of a monoid object `M` labelled by a list, from left to right; for the empty list
-it is the unit of `M`. -/
+/-- The multiplication $`M \otimes (M \otimes (\cdots \otimes (M \otimes 𝟙_C))) \longrightarrow M`
+of the factors of the ordered tensor product of copies of a monoid object {lean}`M` labelled by a
+list, from left to right; for the empty list it is the unit of {lean}`M`. -/
 def listTensorMul : (l : List ι) → (listTensor (fun _ ↦ M) l ⟶ M)
   | [] => η
   | _ :: l => M ◁ listTensorMul l ≫ μ
@@ -341,12 +359,13 @@ lemma listTensorMul_cons (a : ι) (l : List ι) :
 lemma listTensorMul_singleton (a : ι) : listTensorMul M [a] = (ρ_ M).hom := by
   simp
 
-/-- The multiplication of two factors is the multiplication of `M`, after removing the unit. -/
+/-- The multiplication of two factors is the multiplication of {lean}`M`, after removing the unit.
+-/
 lemma listTensorMul_pair (a b : ι) : listTensorMul M [a, b] = M ◁ (ρ_ M).hom ≫ μ := by
   simp
 
-/-- Multiplying the factors over a concatenation `l₁ ++ l₂` is multiplying those over `l₁` and
-those over `l₂`, and then the two results. -/
+/-- Multiplying the factors over a concatenation $`l_1 ++ l_2` is multiplying those over {lean}`l₁`
+and those over {lean}`l₂`, and then the two results. -/
 @[reassoc]
 lemma listTensorAppendIso_hom_listTensorMul (l₁ l₂ : List ι) :
     (listTensorAppendIso (fun _ ↦ M) l₁ l₂).hom ≫ (listTensorMul M l₁ ⊗ₘ listTensorMul M l₂) ≫ μ =
@@ -365,7 +384,7 @@ lemma listTensorAppendIso_hom_listTensorMul (l₁ l₂ : List ι) :
     rw [← whisker_exchange_assoc]
     monoidal
 
-/-- Multiplying the factors over a concatenation `N.flatMap L` group by group, and then the
+/-- Multiplying the factors over a concatenation {lean}`N.flatMap L` group by group, and then the
 results, is multiplying all factors at once. -/
 @[reassoc]
 lemma listTensorFlatMapIso_hom_listTensorMul (L : κ → List ι) (N : List κ) :

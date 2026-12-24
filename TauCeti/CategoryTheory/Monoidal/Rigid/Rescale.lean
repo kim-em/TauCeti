@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
+set_option doc.verso true
+
 /-!
 # Rescaling an exact pairing
 

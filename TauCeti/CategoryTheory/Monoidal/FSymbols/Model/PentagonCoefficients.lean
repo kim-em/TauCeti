@@ -7,13 +7,15 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Tensor
 
+set_option doc.verso true
+
 /-!
 # Coefficients of the F-symbol model associator
 
 For arbitrary pre-F-symbols, the model associator has transposed inverse-F entries,
 with grade and spectator deltas. These formulas compute the short pentagon path
 without assuming the pentagon and are used by the model pentagon proof in
-`TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Pentagon`.
+{module -checked}`TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Pentagon`.
 -/
 public section
 

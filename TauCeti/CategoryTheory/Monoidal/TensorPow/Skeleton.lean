@@ -7,17 +7,21 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Skeleton
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers in the skeleton of a monoidal category
 
-In the skeleton of a monoidal category `C`, the monoidal product is multiplication and the monoidal
-unit is `1`. Consequently, passing to the skeleton sends `TauCeti.tensorPow X n` to the `n`-th
-power `toSkeleton X ^ n` (`TauCeti.toSkeleton_tensorPow`).
+In the skeleton of a monoidal category $`C`, the monoidal product is multiplication and the monoidal
+unit is $`1`. Consequently, passing to the skeleton sends {name}`TauCeti.tensorPow` of $`X` and $`n`
+to the $`n`-th power $`\operatorname{toSkeleton}(X)^n` ({forward}`TauCeti.toSkeleton_tensorPow`).
 
 ## Main results
 
-* `TauCeti.toSkeleton_tensorPow`: `toSkeleton (tensorPow X n) = toSkeleton X ^ n`.
+* {forward}`TauCeti.toSkeleton_tensorPow`:
+  $`\operatorname{toSkeleton}(\operatorname{tensorPow}(X, n)) = \operatorname{toSkeleton}(X)^n`.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- Passing to the skeleton sends the `n`-th tensor power of an object to its `n`-th power in the
-skeleton monoid. -/
+/-- Passing to the skeleton sends the {lean}`n`-th tensor power of an object to its {lean}`n`-th
+power in the skeleton monoid. -/
 @[simp]
 theorem toSkeleton_tensorPow (X : C) (n : ℕ) :
     toSkeleton (tensorPow X n) = toSkeleton X ^ n := by

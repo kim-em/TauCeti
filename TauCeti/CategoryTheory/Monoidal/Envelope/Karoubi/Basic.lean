@@ -7,32 +7,47 @@ module
 
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure on the idempotent completion
 
-For a monoidal category `C`, the idempotent completion `Karoubi C` is again monoidal: the tensor
-product of two formal direct factors `(X, p)` and `(Y, q)` is `(X ⊗ Y, p ⊗ₘ q)`, the tensor unit
-is `(𝟙_ C, 𝟙)`, and a tensor product, whiskering, associator or unitor in `Karoubi C` is the
-corresponding morphism of `C` composed with the relevant idempotents. The embedding
-`toKaroubi C : C ⥤ Karoubi C` is strong monoidal, and when `C` is monoidal preadditive so is
-`Karoubi C`. No additivity is needed for the monoidal structure itself.
+For a monoidal category $`C`, the idempotent completion
+{name (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi` of $`C` is again monoidal: the tensor
+product of two formal direct factors $`(X, p)` and $`(Y, q)` is $`(X \otimes Y, p \otimes_m q)`, the
+tensor unit is $`(𝟙_C, 𝟙)`, and a tensor product, whiskering, associator or unitor in
+{name (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi` of $`C` is the corresponding morphism
+of $`C` composed with the relevant idempotents. The embedding
+$`\operatorname{toKaroubi}(C) : C \to \operatorname{Karoubi}(C)` is strong monoidal, and when $`C`
+is monoidal preadditive so is {name (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi` of $`C`.
+No additivity is needed for the monoidal structure itself.
 
-This lets one tensor the summands that idempotents of a monoidal category cut out: for
-idempotents `e` and `e'` of `C`, the tensor product in `Karoubi C` of the summands they split off
-is the summand split off by `e ⊗ₘ e'` (`Karoubi.tensorObj_p`).
+This lets one tensor the summands that idempotents of a monoidal category cut out: for idempotents
+$`e` and $`e'` of $`C`, the tensor product in $`\operatorname{Karoubi}(C)` of the summands they
+split off is the summand split off by $`e \otimes_m e'`
+({forward (full := CategoryTheory.Idempotents.Karoubi.tensorObj_p)}`Karoubi.tensorObj_p`).
 
 ## Main declarations
 
-* `CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`: the monoidal structure on
-  `Karoubi C`, characterized by the `simp` lemmas `Karoubi.tensorObj_X`, `Karoubi.tensorObj_p`,
-  `Karoubi.tensorHom_f`, `Karoubi.whiskerLeft_f`, `Karoubi.whiskerRight_f`,
-  `Karoubi.associator_hom_f` and their companions for the unit and unitors.
-* `CategoryTheory.Idempotents.toKaroubiMonoidal`: the strong monoidal structure on `toKaroubi C`,
-  whose unit and tensorator have identity underlying morphisms
-  (`CategoryTheory.Idempotents.toKaroubi_ε_f`, `CategoryTheory.Idempotents.toKaroubi_μ_f`).
-* `CategoryTheory.Idempotents.Karoubi.instMonoidalPreadditive`: `Karoubi C` is monoidal
-  preadditive when `C` is.
+* {forward}`CategoryTheory.Idempotents.Karoubi.instMonoidalCategory`: the monoidal structure on
+  {name (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi` of $`C`, characterized by the
+  {tactic}`simp` lemmas
+  {forward (full := CategoryTheory.Idempotents.Karoubi.tensorObj_X)}`Karoubi.tensorObj_X`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.tensorObj_p)}`Karoubi.tensorObj_p`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.tensorHom_f)}`Karoubi.tensorHom_f`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.whiskerLeft_f)}`Karoubi.whiskerLeft_f`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.whiskerRight_f)}`Karoubi.whiskerRight_f`,
+  {forward (full := CategoryTheory.Idempotents.Karoubi.associator_hom_f)}`Karoubi.associator_hom_f`
+  and their companions for the unit and unitors.
+* {forward}`CategoryTheory.Idempotents.toKaroubiMonoidal`: the strong monoidal structure on
+  $`\operatorname{toKaroubi}(C)`, whose unit and tensorator have identity underlying morphisms
+  ({forward}`CategoryTheory.Idempotents.toKaroubi_ε_f`,
+  {forward}`CategoryTheory.Idempotents.toKaroubi_μ_f`).
+* {forward}`CategoryTheory.Idempotents.Karoubi.instMonoidalPreadditive`:
+  {name (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi` of $`C` is monoidal preadditive when
+  $`C` is.
 -/
 
 -- The data are exposed so that the projection lemmas below are `rfl` lemmas, usable by `dsimp`
@@ -49,8 +64,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 namespace Karoubi
 
-/-- The tensor product, unit, whiskerings, associator and unitors of `Karoubi C`: those of `C`,
-composed with the idempotents of the formal direct factors involved. -/
+/-- The tensor product, unit, whiskerings, associator and unitors of {lean}`Karoubi C`: those of
+{lean}`C`, composed with the idempotents of the formal direct factors involved. -/
 instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Karoubi C) where
   tensorObj P Q := ⟨P.X ⊗ Q.X, P.p ⊗ₘ Q.p, by simp⟩
   tensorUnit := ⟨𝟙_ C, 𝟙 _, by simp⟩
@@ -145,7 +160,7 @@ instance instMonoidalCategory : MonoidalCategory (Karoubi C) :=
       -- What remains is the triangle identity of `C`, followed by the idempotents.
       rw [← whiskerLeft_comp_tensorHom, triangle_assoc, whiskerRight_comp_tensorHom])
 
-/-- If `C` is monoidal preadditive, then so is its idempotent completion. -/
+/-- If {lean}`C` is monoidal preadditive, then so is its idempotent completion. -/
 instance instMonoidalPreadditive [Preadditive C] [MonoidalPreadditive C] :
     MonoidalPreadditive (Karoubi C) where
   whiskerLeft_zero := by intros; ext; simp

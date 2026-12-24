@@ -12,44 +12,51 @@ public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.CategoryTheory.Monoidal.Scalar
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of a monoidal functor
 
-Let `F : C ⥤ D` be a lax monoidal functor into an `R`-linear monoidal category with `R`-bilinear
-tensor product. A *derivation* of `F` is a natural endomorphism `θ : F ⟶ F` satisfying the Leibniz
-rule with respect to the tensorator `μ` of `F`:
+Let $`F : C \to D` be a lax monoidal functor into an $`R`-linear monoidal category with
+$`R`-bilinear tensor product. A _derivation_ of $`F` is a natural endomorphism
+$`\theta : F \longrightarrow F` satisfying the Leibniz rule with respect to the tensorator $`\mu` of
+$`F`:
 
-`μ X Y ≫ θ_{X ⊗ Y} = (θ_X ▷ F Y + F X ◁ θ_Y) ≫ μ X Y`.
+$`\mu(X, Y) \gg \theta_{X \otimes Y} = (\theta_X \triangleright F(Y) + F(X) \triangleleft \theta_Y) \gg \mu(X, Y)`.
 
-The derivations form an `R`-submodule `CategoryTheory.Functor.derivations R F` of `F ⟶ F`. The
-Leibniz rule is the linearization of the condition `μ X Y ≫ η_{X ⊗ Y} = (η_X ⊗ η_Y) ≫ μ X Y` for a
-natural transformation to be monoidal: for `η = 𝟙 + ε • θ` with `ε² = 0` it is the coefficient
-of `ε`.
+The derivations form an $`R`-submodule {forward}`CategoryTheory.Functor.derivations` applied to $`R`
+and $`F` of $`F \longrightarrow F`. The Leibniz rule is the linearization of the condition
+$`\mu X Y \gg \eta_{X \otimes Y} = (\eta_X \otimes \eta_Y) \gg \mu X Y` for a natural transformation
+to be monoidal: for $`\eta = 𝟙 + \varepsilon \cdot \theta` with $`\varepsilon^2 = 0` it is the
+coefficient of $`\varepsilon`.
 
-Every endomorphism `f` of the tensor unit gives an *inner derivation*
-`CategoryTheory.Functor.innerDerivation R F f`, whose component at `X` is the difference of the
-right and left actions of `f` on `F X`:
+Every endomorphism $`f` of the tensor unit gives an _inner derivation_
+{forward}`CategoryTheory.Functor.innerDerivation` applied to $`R`, $`F` and $`f`, whose component at
+$`X` is the difference of the right and left actions of $`f` on $`F(X)`:
 
-`(ρ_ (F X)).inv ≫ F X ◁ f ≫ (ρ_ (F X)).hom - (λ_ (F X)).inv ≫ f ▷ F X ≫ (λ_ (F X)).hom`.
+$`(\rho_{F(X)})^{-1} \gg F(X) \triangleleft f \gg \rho_{F(X)} - (\lambda_{F(X)})^{-1} \gg f \triangleright F(X) \gg \lambda_{F(X)}`.
 
-The inner derivation of `f` vanishes exactly when `f` acts in the same way on the left and on the
-right of every `F X`, that is when `f` is central at every `F X` in the sense of
-`TauCeti.CirclesCommuteAt` (`CategoryTheory.Functor.innerDerivation_eq_zero_iff`). So every inner
-derivation vanishes when every endomorphism of `𝟙_ D` is a scalar, for instance when `D` is linear
-over an algebraically closed field with simple unit and finite-dimensional endomorphisms of the
-unit (`TauCeti.bijective_algebraMap_end_of_simple`), and also when `D` is braided. Derivations
-modulo inner derivations are the first Davydov–Yetter cohomology of `F` with trivial
-coefficients.
+The inner derivation of $`f` vanishes exactly when $`f` acts in the same way on the left and on the
+right of every $`F(X)`, that is when $`f` is central at every $`F(X)` in the sense of
+{name}`TauCeti.CirclesCommuteAt` ({forward}`CategoryTheory.Functor.innerDerivation_eq_zero_iff`). So
+every inner derivation vanishes when every endomorphism of $`𝟙_D` is a scalar, for instance when
+$`D` is linear over an algebraically closed field with simple unit and finite-dimensional
+endomorphisms of the unit
+({name (scope := "TauCeti.CategoryTheory.Preadditive.Schur")}`TauCeti.bijective_algebraMap_end_of_simple`),
+and also when $`D` is braided. Derivations modulo inner derivations are the first Davydov–Yetter
+cohomology of $`F` with trivial coefficients.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.derivations`: the `R`-module of derivations of a lax monoidal functor,
-  with membership criterion `CategoryTheory.Functor.mem_derivations_iff`;
-* `CategoryTheory.Functor.innerDerivation`: the `R`-linear map from endomorphisms of the tensor
-  unit to derivations, with components `CategoryTheory.Functor.innerDerivation_apply_app`;
-* `CategoryTheory.Functor.range_innerDerivation_eq_bot`: there are no nonzero inner derivations
-  when every endomorphism of the tensor unit is a scalar.
+* {forward}`CategoryTheory.Functor.derivations`: the $`R`-module of derivations of a lax monoidal
+  functor, with membership criterion {forward}`CategoryTheory.Functor.mem_derivations_iff`;
+* {forward}`CategoryTheory.Functor.innerDerivation`: the $`R`-linear map from endomorphisms of the
+  tensor unit to derivations, with components
+  {forward}`CategoryTheory.Functor.innerDerivation_apply_app`;
+* {forward}`CategoryTheory.Functor.range_innerDerivation_eq_bot`: there are no nonzero inner
+  derivations when every endomorphism of the tensor unit is a scalar.
 
 ## References
 
@@ -73,8 +80,10 @@ section
 variable (R : Type*) [Semiring R] [CategoryTheory.Linear R D] [MonoidalLinear R D]
   (F : C ⥤ D) [F.LaxMonoidal]
 
-/-- The derivations of a lax monoidal functor `F`: the natural endomorphisms `θ` of `F` satisfying
-the Leibniz rule `μ X Y ≫ θ_{X ⊗ Y} = (θ_X ▷ F Y + F X ◁ θ_Y) ≫ μ X Y`. -/
+/-- The derivations of a lax monoidal functor {lean}`F`: the natural endomorphisms $`\theta` of
+{lean}`F` satisfying the Leibniz rule
+$`\mu(X, Y) \gg \theta_{X \otimes Y} = (\theta_X \triangleright F(Y) + F(X) \triangleleft \theta_Y) \gg \mu(X, Y)`.
+-/
 def derivations : Submodule R (F ⟶ F) where
   carrier := {θ | ∀ X Y : C,
     μ F X Y ≫ θ.app (X ⊗ Y) = (θ.app X ▷ F.obj Y + F.obj X ◁ θ.app Y) ≫ μ F X Y}
@@ -97,8 +106,8 @@ theorem mem_derivations_iff {θ : F ⟶ F} :
       μ F X Y ≫ θ.app (X ⊗ Y) = (θ.app X ▷ F.obj Y + F.obj X ◁ θ.app Y) ≫ μ F X Y :=
   Iff.rfl
 
-/-- The natural endomorphism of `F` by which an endomorphism `f` of the tensor unit acts on the
-right minus the one by which it acts on the left. -/
+/-- The natural endomorphism of {lean}`F` by which an endomorphism {lean}`f` of the tensor unit acts
+on the right minus the one by which it acts on the left. -/
 private def innerDerivationNatTrans (f : 𝟙_ D ⟶ 𝟙_ D) : F ⟶ F where
   app X := (ρ_ (F.obj X)).inv ≫ F.obj X ◁ f ≫ (ρ_ (F.obj X)).hom -
     (λ_ (F.obj X)).inv ≫ f ▷ F.obj X ≫ (λ_ (F.obj X)).hom
@@ -128,8 +137,8 @@ private theorem innerDerivationNatTrans_mem (f : 𝟙_ D ⟶ 𝟙_ D) :
     sub_whiskerRight, whiskerLeft_sub, h, Preadditive.add_comp, Preadditive.sub_comp]
   abel
 
-/-- The inner derivation of `F` given by an endomorphism `f` of the tensor unit: its component at
-`X` is the right action of `f` on `F X` minus its left action. -/
+/-- The inner derivation of {lean}`F` given by an endomorphism $`f` of the tensor unit: its
+component at $`X` is the right action of $`f` on $`F(X)` minus its left action. -/
 def innerDerivation : (𝟙_ D ⟶ 𝟙_ D) →ₗ[R] F.derivations R where
   toFun f := ⟨innerDerivationNatTrans F f, innerDerivationNatTrans_mem R F f⟩
   map_add' f g := by
@@ -149,8 +158,8 @@ theorem innerDerivation_apply_app (f : 𝟙_ D ⟶ 𝟙_ D) (X : C) :
         (λ_ (F.obj X)).inv ≫ f ▷ F.obj X ≫ (λ_ (F.obj X)).hom :=
   (rfl)
 
-/-- The inner derivation of `f` vanishes if and only if `f` acts in the same way on the right and
-on the left of every value of `F`. -/
+/-- The inner derivation of {lean}`f` vanishes if and only if {lean}`f` acts in the same way on the
+right and on the left of every value of {lean}`F`. -/
 theorem innerDerivation_eq_zero_iff (f : 𝟙_ D ⟶ 𝟙_ D) :
     innerDerivation R F f = 0 ↔ ∀ X : C, CirclesCommuteAt f (F.obj X) := by
   rw [Subtype.ext_iff, ZeroMemClass.coe_zero, NatTrans.ext_iff, funext_iff]

@@ -8,47 +8,57 @@ module
 public import TauCeti.CategoryTheory.Monoidal.Biproduct
 public import TauCeti.CategoryTheory.Monoidal.Center.Relative.Basic
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a lax monoidal functor into a preadditive monoidal category
 
-Let `F : C ⥤ D` be a lax monoidal functor. This file equips the centre
-`Functor.RelativeCenter F` of `F` with the additive structure induced from `D`, as
-`CategoryTheory.Center` is equipped with that of `C` in
-`TauCeti.CategoryTheory.Monoidal.Center.Preadditive`.
+Let $`F \colon C \to D` be a lax monoidal functor. This file equips the centre
+{name (full := CategoryTheory.Functor.RelativeCenter)}`Functor.RelativeCenter` of $`F` with the
+additive structure induced from $`D`, as
+{name (scope := "Mathlib.CategoryTheory.Monoidal.Center")}`CategoryTheory.Center` is equipped with
+that of $`C` in {module -checked}`TauCeti.CategoryTheory.Monoidal.Center.Preadditive`.
 
-A morphism `X ⟶ Y` of the centre of `F` is a morphism `f : X.obj ⟶ Y.obj` of `D` satisfying
-`f ▷ F.obj U ≫ β_Y U = β_X U ≫ F.obj U ◁ f` for every `U`. When the whiskerings of `D` are additive
-(`MonoidalPreadditive D`), or `R`-linear (`MonoidalLinear R D`), this condition is preserved by
-sums, negatives and scalar multiples, so the centre of `F` is preadditive, or `R`-linear, with the
-operations computed on underlying morphisms. The forgetful functor is then additive and `R`-linear,
-and the centre of `F` is again monoidal preadditive, or monoidal `R`-linear.
+A morphism $`X \longrightarrow Y` of the centre of $`F` is a morphism
+$`f \colon X.\mathrm{obj} \longrightarrow Y.\mathrm{obj}` of $`D`
+satisfying $`(f \triangleright F(U)) \gg \beta_Y(U) = \beta_X(U) \gg (F(U) \triangleleft f)` for
+every $`U`. When the whiskerings of $`D` are additive ({name}`CategoryTheory.MonoidalPreadditive`
+for $`D`), or $`R`-linear ({name}`CategoryTheory.MonoidalLinear` for $`R` and $`D`), this condition
+is preserved by sums, negatives and scalar multiples, so the centre of $`F` is preadditive, or
+$`R`-linear, with the operations computed on underlying morphisms. The forgetful functor is then
+additive and $`R`-linear, and the centre of $`F` is again monoidal preadditive, or monoidal
+$`R`-linear.
 
-Finite biproducts are also computed in `D`. If each summand `f j` of a finite biproduct `⨁ f`
-carries a half-braiding `b j` relative to `F`, then `⨁ f` carries the half-braiding
-`RelativeHalfBraiding.biproduct f b`, which restricts to `b j` on the summand `f j`: its component
-at `U` distributes `(⨁ f) ⊗ F.obj U` over the summands, applies the half-braidings `b j`, and
-collects the result into `F.obj U ⊗ ⨁ f` again. The projections and inclusions of the biproduct
-are then morphisms of the centre of `F`, and form a biproduct there.
+Finite biproducts are also computed in $`D`. If each summand $`f(j)` of a finite biproduct
+$`\bigoplus f` carries a half-braiding $`b(j)` relative to $`F`, then $`\bigoplus f` carries the
+half-braiding {forward}`CategoryTheory.Functor.RelativeHalfBraiding.biproduct` of $`f` and $`b`,
+which restricts to $`b(j)` on the summand $`f(j)`: its component at $`U` distributes
+$`(\bigoplus f) \otimes F(U)` over the summands, applies the half-braidings $`b(j)`, and collects
+the result into $`F(U) \otimes \bigoplus f` again. The projections and inclusions of the biproduct
+are then morphisms of the centre of $`F`, and form a biproduct there.
 
-None of this needs `F` to be additive or linear: only the target category enters.
+None of this needs $`F` to be additive or linear: only the target category enters.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.RelativeCenter.instPreadditive` and
-  `CategoryTheory.Functor.RelativeCenter.instLinear`: the centre of a lax monoidal functor into a
-  monoidal preadditive (resp. `R`-linear) category is preadditive (resp. `R`-linear);
-* `CategoryTheory.Functor.RelativeCenter.instAdditiveForget` and
-  `CategoryTheory.Functor.RelativeCenter.instLinearForget`: the forgetful functor is additive and
-  linear;
-* `CategoryTheory.Functor.RelativeCenter.instMonoidalPreadditive` and
-  `CategoryTheory.Functor.RelativeCenter.instMonoidalLinear`: the centre is monoidal preadditive
-  (resp. monoidal `R`-linear);
-* `CategoryTheory.Functor.RelativeHalfBraiding.biproduct`: the half-braiding relative to `F` on a
-  finite biproduct of objects with such half-braidings;
-* `CategoryTheory.Functor.RelativeCenter.biproductBicone` and
-  `CategoryTheory.Functor.RelativeCenter.isBilimitBiproductBicone`: the biproduct of a finite family
-  of objects of the centre, giving the instance `HasFiniteBiproducts F.RelativeCenter`.
+* {forward}`CategoryTheory.Functor.RelativeCenter.instPreadditive` and
+  {forward}`CategoryTheory.Functor.RelativeCenter.instLinear`: the centre of a lax monoidal functor
+  into a monoidal preadditive (resp. $`R`-linear) category is preadditive (resp. $`R`-linear);
+* {forward}`CategoryTheory.Functor.RelativeCenter.instAdditiveForget` and
+  {forward}`CategoryTheory.Functor.RelativeCenter.instLinearForget`: the forgetful functor is
+  additive and linear;
+* {forward}`CategoryTheory.Functor.RelativeCenter.instMonoidalPreadditive` and
+  {forward}`CategoryTheory.Functor.RelativeCenter.instMonoidalLinear`: the centre is monoidal
+  preadditive (resp. monoidal $`R`-linear);
+* {forward}`CategoryTheory.Functor.RelativeHalfBraiding.biproduct`: the half-braiding relative to
+  $`F` on a finite biproduct of objects with such half-braidings;
+* {forward}`CategoryTheory.Functor.RelativeCenter.biproductBicone` and
+  {forward}`CategoryTheory.Functor.RelativeCenter.isBilimitBiproductBicone`: the biproduct of a
+  finite family of objects of the centre, giving the instance
+  {name}`CategoryTheory.Limits.HasFiniteBiproducts` on {name}`CategoryTheory.Functor.RelativeCenter`
+  of $`F`.
 
 ## References
 
@@ -75,10 +85,10 @@ namespace RelativeHalfBraiding
 
 variable [Preadditive D] [MonoidalPreadditive D] [HasFiniteBiproducts D] {J : Type} [Finite J]
 
-/-- The half-braiding relative to `F` on a finite biproduct `⨁ f` of objects carrying
-half-braidings `b j` relative to `F`: its component `(biproduct f b).β U` distributes
-`(⨁ f) ⊗ F.obj U` over the summands, applies the half-braidings `(b j).β U`, and collects
-`F.obj U ⊗ ⨁ f` again. -/
+/-- The half-braiding relative to {lean}`F` on a finite biproduct $`\bigoplus f` of objects carrying
+half-braidings $`b(j)` relative to {lean}`F`: its component {lean}`(biproduct f b).β` at $`U`
+distributes $`(\bigoplus f) \otimes F(U)` over the summands, applies the half-braidings
+$`\beta_{b(j)}(U)`, and collects $`F(U) \otimes \bigoplus f` again. -/
 noncomputable def biproduct (f : J → D) (b : ∀ j, F.RelativeHalfBraiding (f j)) :
     F.RelativeHalfBraiding (⨁ f) where
   β U := biproductCommIso f (F.obj U) fun j ↦ (b j).β U
@@ -108,7 +118,7 @@ noncomputable def biproduct (f : J → D) (b : ∀ j, F.RelativeHalfBraiding (f 
     rw [← whisker_exchange_assoc]
     simp [whisker_exchange, RelativeHalfBraiding.naturality_assoc]
 
-/-- On the summand `f j`, the half-braiding of `⨁ f` is that of `f j`. -/
+/-- On the summand {lean}`f j`, the half-braiding of $`\bigoplus f` is that of {lean}`f j`. -/
 @[reassoc (attr := simp)]
 theorem biproduct_ι_comp_biproduct_β_hom (f : J → D) (b : ∀ j, F.RelativeHalfBraiding (f j))
     (U : C) (j : J) :
@@ -116,7 +126,8 @@ theorem biproduct_ι_comp_biproduct_β_hom (f : J → D) (b : ∀ j, F.RelativeH
       ((b j).β U).hom ≫ F.obj U ◁ biproduct.ι f j :=
   biproduct_ι_comp_biproductCommIso_hom f _ _ j
 
-/-- Projected to the summand `f j`, the half-braiding of `⨁ f` is that of `f j`. -/
+/-- Projected to the summand {lean}`f j`, the half-braiding of $`\bigoplus f` is that of
+{lean}`f j`. -/
 @[reassoc (attr := simp)]
 theorem biproduct_β_hom_comp_biproduct_π (f : J → D) (b : ∀ j, F.RelativeHalfBraiding (f j))
     (U : C) (j : J) :
@@ -166,7 +177,7 @@ instance instPreadditive : Preadditive F.RelativeCenter where
   add_comp _ _ _ _ _ _ := by ext; exact Preadditive.add_comp _ _ _ _ _ _
   comp_add _ _ _ _ _ _ := by ext; exact Preadditive.comp_add _ _ _ _ _ _
 
-/-- The forgetful functor from the centre of `F` is additive. -/
+/-- The forgetful functor from the centre of {lean}`F` is additive. -/
 instance instAdditiveForget : (forget F).Additive where
 
 @[simp]
@@ -186,8 +197,8 @@ section Linear
 variable [Preadditive D] [MonoidalPreadditive D] {R : Type*} [Semiring R]
   [CategoryTheory.Linear R D] [MonoidalLinear R D]
 
-/-- The centre of a lax monoidal functor into a monoidal `R`-linear category is `R`-linear, with
-scalar multiplication computed on underlying morphisms. -/
+/-- The centre of a lax monoidal functor into a monoidal {lean}`R`-linear category is
+{lean}`R`-linear, with scalar multiplication computed on underlying morphisms. -/
 instance instLinear : CategoryTheory.Linear R F.RelativeCenter where
   homModule X Y :=
     letI : SMul R (X ⟶ Y) := ⟨fun r f ↦ { f := r • f.f }⟩
@@ -199,11 +210,11 @@ instance instLinear : CategoryTheory.Linear R F.RelativeCenter where
 theorem smul_f {X Y : F.RelativeCenter} (r : R) (f : X ⟶ Y) : (r • f).f = r • f.f :=
   rfl
 
-/-- The forgetful functor from the centre of `F` is `R`-linear. -/
+/-- The forgetful functor from the centre of {lean}`F` is {lean}`R`-linear. -/
 instance instLinearForget : (forget F).Linear R where
 
-/-- The centre of a lax monoidal functor into a monoidal `R`-linear category is monoidal
-`R`-linear. -/
+/-- The centre of a lax monoidal functor into a monoidal {lean}`R`-linear category is monoidal
+{lean}`R`-linear. -/
 instance instMonoidalLinear : MonoidalLinear R F.RelativeCenter :=
   MonoidalLinear.ofFaithful R (forget F)
 
@@ -214,9 +225,10 @@ section Biproduct
 variable [Preadditive D] [MonoidalPreadditive D] [HasFiniteBiproducts D] {J : Type} [Finite J]
   (P : J → F.RelativeCenter)
 
-/-- The biproduct bicone of a finite family `P` of objects of the centre of `F`: its cone point is
-the biproduct of the underlying objects with the half-braiding `RelativeHalfBraiding.biproduct`,
-and its projections and inclusions are those of the biproduct in `D`. -/
+/-- The biproduct bicone of a finite family {lean}`P` of objects of the centre of {lean}`F`: its
+cone point is the biproduct of the underlying objects with the half-braiding
+{name}`RelativeHalfBraiding.biproduct`, and its projections and inclusions are those of the
+biproduct in {lean}`D`. -/
 @[expose]
 noncomputable def biproductBicone : Bicone P where
   pt := ⟨⨁ fun j ↦ (P j).obj, RelativeHalfBraiding.biproduct _ fun j ↦ (P j).halfBraiding⟩
@@ -256,7 +268,7 @@ theorem biproductBicone_ι_f (j : J) :
     ((biproductBicone P).ι j).f = biproduct.ι (fun j ↦ (P j).obj) j :=
   rfl
 
-/-- The bicone `biproductBicone P` is a biproduct in the centre of `F`. -/
+/-- The bicone {lean}`biproductBicone P` is a biproduct in the centre of {lean}`F`. -/
 noncomputable def isBilimitBiproductBicone : (biproductBicone P).IsBilimit :=
   haveI := Fintype.ofFinite J
   isBilimitOfTotal _ <| by

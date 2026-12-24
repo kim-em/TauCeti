@@ -7,35 +7,44 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposing an internal Hom with an isomorphism, an epimorphism, an equality or zero
 
-`MonoidalClosed.isIso_pre` states that precomposition by an isomorphism of objects is an
-isomorphism of internal Hom functors, and `MonoidalClosed.mono_pre_app` that, in a braided
-closed monoidal category, precomposition by an epimorphism is a monomorphism of internal
-Homs: `[-, X]` is contravariant and turns epimorphisms into monomorphisms.
+{forward (full := CategoryTheory.MonoidalClosed.isIso_pre)}`MonoidalClosed.isIso_pre` states that
+precomposition by an isomorphism of objects is an isomorphism of internal Hom functors, and
+{forward (full := CategoryTheory.MonoidalClosed.mono_pre_app)}`MonoidalClosed.mono_pre_app` that, in
+a braided closed monoidal category, precomposition by an epimorphism is a monomorphism of internal
+Homs: $`[-, X]` is contravariant and turns epimorphisms into monomorphisms.
 
-`MonoidalClosed.isIso_pre` is an instance, so when an isomorphism of source objects identifies
-the two internal Hom functors appearing in a comparison, invertibility, or any other
-isomorphism-level property, can be read across that identification without further proof.  For
-instance it is how the invertibility of one internal-Hom comparison is transported to an
-isomorphic source object in `CategoryTheory.Functor.ihomComparison_isIso_of_iso`.  It is
-Mathlib's isomorphism instance `CategoryTheory.conjugateEquiv_iso` specialized to
-`MonoidalClosed.pre`.
+{forward (full := CategoryTheory.MonoidalClosed.isIso_pre)}`MonoidalClosed.isIso_pre` is an
+instance, so when an isomorphism of source objects identifies the two internal Hom functors
+appearing in a comparison, invertibility, or any other isomorphism-level property, can be read
+across that identification without further proof. For instance it is how the invertibility of one
+internal-Hom comparison is transported to an isomorphic source object in
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Closed.Functor")}`CategoryTheory.Functor.ihomComparison_isIso_of_iso`.
+It is Mathlib's isomorphism instance {name}`CategoryTheory.conjugateEquiv_iso` specialized to
+{name (full := CategoryTheory.MonoidalClosed.pre)}`MonoidalClosed.pre`.
 
 ## Main declarations
 
-* `MonoidalClosed.isIso_pre`, whose components are isomorphisms by
-  `NatIso.isIso_app_of_isIso`;
-* `Iso.ihomCongrLeft` transports internal Hom functors along an isomorphism between
-  closed objects, even when the ambient category is not closed.
-* `MonoidalClosed.mono_pre_app`;
-* `MonoidalClosed.pre_eqToHom_app`: precomposition with the transport along an equality of
-  objects is the transport along the induced equality of internal Homs.
-* `MonoidalClosed.pre_app_zero`: in a braided closed monoidal category with zero morphisms,
-  precomposition with a zero morphism is zero, so internal Hom into a fixed object preserves zero
-  morphisms in its first variable (`MonoidalClosed.preservesZeroMorphisms_internalHom_flip_obj`).
+* {forward (full := CategoryTheory.MonoidalClosed.isIso_pre)}`MonoidalClosed.isIso_pre`, whose
+  components are isomorphisms by
+  {name (full := CategoryTheory.NatIso.isIso_app_of_isIso)}`NatIso.isIso_app_of_isIso`;
+* {forward (full := CategoryTheory.Iso.ihomCongrLeft)}`Iso.ihomCongrLeft` transports internal Hom
+  functors along an isomorphism between closed objects, even when the ambient category is not
+  closed.
+* {forward (full := CategoryTheory.MonoidalClosed.mono_pre_app)}`MonoidalClosed.mono_pre_app`;
+* {forward (full := CategoryTheory.MonoidalClosed.pre_eqToHom_app)}`MonoidalClosed.pre_eqToHom_app`:
+  precomposition with the transport along an equality of objects is the transport along the induced
+  equality of internal Homs.
+* {forward (full := CategoryTheory.MonoidalClosed.pre_app_zero)}`MonoidalClosed.pre_app_zero`: in a
+  braided closed monoidal category with zero morphisms, precomposition with a zero morphism is zero,
+  so internal Hom into a fixed object preserves zero morphisms in its first variable
+  ({forward (full := CategoryTheory.MonoidalClosed.preservesZeroMorphisms_internalHom_flip_obj)}`MonoidalClosed.preservesZeroMorphisms_internalHom_flip_obj`).
   No zero object is needed.
 -/
 
@@ -49,9 +58,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- Precomposition with an isomorphism `f : A ⟶ B`, as a natural transformation
-`ihom B ⟶ ihom A` between internal Hom functors, is an isomorphism; so, by
-`NatIso.isIso_app_of_isIso`, is each component `(B ⟶[C] Z) ⟶ (A ⟶[C] Z)`. -/
+/-- Precomposition with an isomorphism $`f : A \longrightarrow B`, as a natural transformation
+{lean}`ihom B ⟶ ihom A` between internal Hom functors, is an isomorphism; so, by
+{name}`NatIso.isIso_app_of_isIso`, is each component
+$`(B \longrightarrow[C] Z) \longrightarrow (A \longrightarrow[C] Z)`. -/
 instance MonoidalClosed.isIso_pre {A B : C} (f : A ⟶ B) [IsIso f] [Closed A] [Closed B] :
     IsIso (MonoidalClosed.pre f) := by
   -- `pre f` is the conjugate of the invertible transformation `(tensoringLeft C).map f`.
@@ -96,7 +106,8 @@ theorem ihomCongrLeft_trans [Closed D] (e : A ≅ B) (e' : B ≅ D) :
 end Iso
 
 /-- In a braided closed monoidal category, precomposition of internal Homs with an epimorphism
-`f : B ⟶ A` is a monomorphism `(A ⟶[C] X) ⟶ (B ⟶[C] X)`. -/
+$`f : B \longrightarrow A` is a monomorphism
+$`(A \longrightarrow[C] X) \longrightarrow (B \longrightarrow[C] X)`. -/
 instance MonoidalClosed.mono_pre_app [BraidedCategory C] [MonoidalClosed C] {A B : C}
     (f : B ⟶ A) [Epi f] (X : C) : Mono ((MonoidalClosed.pre f).app X) where
   right_cancellation {Z} g h hgh := by
@@ -108,8 +119,9 @@ instance MonoidalClosed.mono_pre_app [BraidedCategory C] [MonoidalClosed C] {A B
     rw [MonoidalClosed.uncurry_pre_app, MonoidalClosed.uncurry_pre_app] at e
     exact (cancel_epi _).1 e
 
-/-- Precomposition with the morphism `eqToHom h` induced by an equality of objects `h : A = B` is,
-at each object `X`, the transport along the induced equality of internal Homs into `X`. -/
+/-- Precomposition with the morphism {lean}`eqToHom h` induced by an equality of objects
+$`h : A = B` is, at each object {lean}`X`, the transport along the induced equality of internal Homs
+into {lean}`X`. -/
 @[simp]
 theorem MonoidalClosed.pre_eqToHom_app [MonoidalClosed C] {A B : C} (h : A = B) (X : C) :
     (MonoidalClosed.pre (eqToHom h)).app X =

@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.LeftExact
 import Mathlib.Algebra.Homology.ShortComplex.Ab
 import TauCeti.CategoryTheory.Triangulated.WeakCokernels
 
+set_option doc.verso true
+
 /-!
 # Flat modules over pretriangulated categories
 
@@ -18,7 +20,7 @@ A contravariant additive functor from a pretriangulated category to abelian grou
 is flat exactly when it is cohomological. Distinguished triangles give weak
 kernels in the opposite category, so exactness on triangles detects equational
 flatness. This is the flatness–cohomological equivalence in Krause,
-*Smashing subcategories and the telescope conjecture*, Lemma 2.7.
+_Smashing subcategories and the telescope conjecture_, Lemma 2.7.
 -/
 
 public section

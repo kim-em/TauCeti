@@ -17,29 +17,31 @@ import TauCeti.CategoryTheory.Limits.Shapes.Products
 import TauCeti.CategoryTheory.Preadditive.ModCat.CountablyPresented
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass modules of sequences
 
 The Bass module of a sequence in a preadditive category is the sequential colimit of its
 contravariant representables. It is flat, as a filtered colimit of representables, and
-`ℵ₁`-presentable, as a colimit over the countable category `ℕ` of finitely presentable
-representables. The colimit vanishes precisely when the composite out of each
-stage eventually vanishes. If the colimit is projective, the composites out of each stage
-eventually factor back through all subsequent composites, proved by splitting the canonical
-epimorphism from the coproduct of the stages
-(`CategoryTheory.Limits.IsColimit.epi_sigmaDesc`).
+{forward_lean}`ℵ₁`-presentable, as a colimit over the countable category $`\mathbb{N}` of finitely
+presentable representables. The colimit vanishes precisely when the composite out of each stage
+eventually vanishes. If the colimit is projective, the composites out of each stage eventually
+factor back through all subsequent composites, proved by splitting the canonical epimorphism from
+the coproduct of the stages ({name}`CategoryTheory.Limits.IsColimit.epi_sigmaDesc`).
 
 Being flat and countably presented, Bass modules test the projectivity of countably presented flat
 modules, which is how they enter the chain condition of Bass's Theorem P.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), Lemmas 1.1–1.3. The proof of Lemma 1.1 (p. 469) exhibits the
-  free countable basis of the relations `xₙ - aₙ xₙ₊₁` and the direct limit of free modules.
-* M. Harada, *Perfect categories I*, Osaka J. Math. 10 (1973), Remark 1, p. 339.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
+  free countable basis of the relations $`x_n - a_n x_{n+1}` and the direct limit of free modules.
+* M. Harada, _Perfect categories I_, Osaka J. Math. 10 (1973), Remark 1, p. 339.
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_,
   Fund. Math. 96 (1977), Definition 3.1.
 -/
 
@@ -75,8 +77,9 @@ instance flat_bassModule : (bassModule c f).Flat :=
 
 attribute [local instance] Cardinal.fact_isRegular_aleph0 TauCeti.fact_isRegular_aleph_one
 
-/-- The Bass module is `ℵ₁`-presentable, with no smallness assumption on `C`: it is a colimit over
-the countable category `ℕ` of finitely presentable representable modules. -/
+/-- The Bass module is {forward_lean}`ℵ₁`-presentable, with no smallness assumption on {lean}`C`: it
+is a colimit over the countable category $`\mathbb{N}` of finitely presentable representable
+modules. -/
 instance isCardinalPresentable_aleph_one_bassModule :
     IsCardinalPresentable (bassModule c f) (Cardinal.aleph.{v} 1) :=
   have (i : ℕ) : IsCardinalPresentable ((bassDiagram c f).obj i) (Cardinal.aleph.{v} 1) :=

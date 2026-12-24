@@ -10,61 +10,74 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import TauCeti.CategoryTheory.Linear.SplitSimpleFamily
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extraction of F-symbols
 
-Let `C` be a monoidal `R`-linear category over a commutative semiring `R`, and let `S : ι → C` be a
-split simple family (`TauCeti.IsSplitSimpleFamily R S`) indexed by a finite type: each `S a` has
-endomorphisms `R`, there are no nonzero morphisms between distinct members, and every object is a
-finite biproduct of members. A **fusion basis** for fusion rules `N` (`TauCeti.FusionBasis`) is a
-choice of bases `φ^{ab→c}_i`, `i : Fin N_{ab}^c`, of the fusion spaces `S a ⊗ S b ⟶ S c`, normalized
-through an isomorphism `𝟙_ C ≅ S u` so that `φ^{ua→a}_0` and `φ^{au→a}_0` are the unitors.
+Let $`C` be a monoidal $`R`-linear category over a commutative semiring $`R`, and let
+$`S : \iota \to C` be a split simple family ({name}`TauCeti.IsSplitSimpleFamily` of $`R` and $`S`)
+indexed by a finite type: each $`S a` has endomorphisms $`R`, there are no nonzero morphisms between
+distinct members, and every object is a finite biproduct of members. A *fusion basis* for fusion
+rules $`N` ({forward}`TauCeti.FusionBasis`) is a choice of bases $`\varphi^{ab\to c}_i`,
+$`i : \operatorname{Fin}(N_{ab}^c)`, of the fusion spaces $`S a \otimes S b \longrightarrow S c`,
+normalized through an isomorphism $`𝟙_C \cong S u` so that $`\varphi^{ua\to a}_0` and
+$`\varphi^{au\to a}_0` are the unitors.
 
-This file reads off the F-symbols of `C` in such a basis. The morphisms
-`(S a ⊗ S b) ⊗ S c ⟶ S d` have the basis `(φ^{ab→e}_i ▷ S c) ≫ φ^{ec→d}_j` (the *left family*), and
-the morphisms `S a ⊗ (S b ⊗ S c) ⟶ S d` have the basis `(S a ◁ φ^{bc→f}_k) ≫ φ^{af→d}_l` (the
-*right family*). The F-matrix `F^{abc}_d` expresses the left family in the right family, transported
-across the associator. The pentagon axiom of `C` gives the pentagon equation, the triangle axiom and
-the normalization give the triangle equation, and the two families being bases gives the inverse
-F-matrix. So `C` determines exactly one `TauCeti.FSymbols R N` in a given fusion basis.
+This file reads off the F-symbols of $`C` in such a basis. The morphisms
+$`(S a \otimes S b) \otimes S c \longrightarrow S d` have the basis
+$`(\varphi^{ab\to e}_i \triangleright S c) \gg \varphi^{ec\to d}_j` (the _left family_), and the
+morphisms $`S a \otimes (S b \otimes S c) \longrightarrow S d` have the basis
+$`(S a \triangleleft \varphi^{bc\to f}_k) \gg \varphi^{af\to d}_l` (the _right family_). The
+F-matrix $`F^{abc}_d` expresses the left family in the right family, transported across the
+associator. The pentagon axiom of $`C` gives the pentagon equation, the triangle axiom and the
+normalization give the triangle equation, and the two families being bases gives the inverse
+F-matrix. So $`C` determines exactly one {name}`TauCeti.FSymbols` over $`R` for $`N` in a given
+fusion basis.
 
 The bases come from a decomposition of morphisms out of a tensor product with a member of the
-family: every morphism `Y ⊗ S c ⟶ S d` is uniquely a sum `∑ e, ∑ j, (g e j ▷ S c) ≫ φ^{ec→d}_j`
-with `g e j : Y ⟶ S e`, and symmetrically for `S a ⊗ Y`. No field and no abelian structure is
-needed: coordinates are read off from the scalar endomorphisms of the members.
+family: every morphism $`Y \otimes S c \longrightarrow S d` is uniquely a sum
+$`\sum_e \sum_j (g(e, j) \triangleright S c) \gg \varphi^{ec\to d}_j` with
+$`g e j : Y \longrightarrow S e`, and symmetrically for $`S a \otimes Y`. No field and no abelian
+structure is needed: coordinates are read off from the scalar endomorphisms of the members.
 
 ## Main definitions
 
-* `TauCeti.FusionBasis S N`: a normalized fusion basis of `S` for the fusion rules `N`.
-* `TauCeti.FusionBasis.sumWhiskerRight` and `TauCeti.FusionBasis.sumWhiskerLeft`: the linear maps
-  assembling morphisms out of `Y ⊗ S c` and `S a ⊗ Y` from morphisms out of `Y`.
-* `TauCeti.FusionBasis.left`, `TauCeti.FusionBasis.right`: the left and right families, and
-  `TauCeti.FusionBasis.leftBasis`, `TauCeti.FusionBasis.rightBasis`: the bases they form.
-* `TauCeti.FusionBasis.fSymbols`: the F-symbols of a split simple family in a fusion basis.
-* `TauCeti.FusionBasis.congrIso`: transport a fusion basis along pointwise isomorphisms
-  `S a ≅ T a`.
+* {forward}`TauCeti.FusionBasis` with $`S` and $`N`: a normalized fusion basis of $`S` for the
+  fusion rules $`N`.
+* {forward}`TauCeti.FusionBasis.sumWhiskerRight` and {forward}`TauCeti.FusionBasis.sumWhiskerLeft`:
+  the linear maps assembling morphisms out of $`Y \otimes S c` and $`S a \otimes Y` from morphisms
+  out of $`Y`.
+* {forward}`TauCeti.FusionBasis.left`, {forward}`TauCeti.FusionBasis.right`: the left and right
+  families, and {forward}`TauCeti.FusionBasis.leftBasis`, {forward}`TauCeti.FusionBasis.rightBasis`:
+  the bases they form.
+* {forward}`TauCeti.FusionBasis.fSymbols`: the F-symbols of a split simple family in a fusion basis.
+* {forward}`TauCeti.FusionBasis.congrIso`: transport a fusion basis along pointwise isomorphisms
+  $`S a \cong T a`.
 
 ## Main results
 
-* `TauCeti.FusionBasis.finrank_hom`: over a nontrivial commutative ring, `N_{ab}^c` is the rank of
-  `S a ⊗ S b ⟶ S c`.
-* `TauCeti.FusionBasis.sumWhiskerRight_bijective`, `TauCeti.FusionBasis.sumWhiskerLeft_bijective`:
-  the decompositions of morphisms out of `Y ⊗ S c` and `S a ⊗ Y`.
-* `TauCeti.FusionBasis.left_eq_fSymbols`: the left family in terms of the right family.
-* `TauCeti.FusionBasis.existsUnique_fSymbols`: the F-symbols with this property are unique.
-* `TauCeti.FusionBasis.congrIso_left` and `TauCeti.FusionBasis.congrIso_right`: transport
-  the two fusion channels along the chosen pointwise isomorphisms.
-* `TauCeti.FusionBasis.congrIso_fSymbols`: the complete extracted F/Finv datum is invariant
+* {forward}`TauCeti.FusionBasis.finrank_hom`: over a nontrivial commutative ring, $`N_{ab}^c` is the
+  rank of $`S a \otimes S b \longrightarrow S c`.
+* {forward}`TauCeti.FusionBasis.sumWhiskerRight_bijective`,
+  {forward}`TauCeti.FusionBasis.sumWhiskerLeft_bijective`: the decompositions of morphisms out of
+  $`Y \otimes S c` and $`S a \otimes Y`.
+* {forward}`TauCeti.FusionBasis.left_eq_fSymbols`: the left family in terms of the right family.
+* {forward}`TauCeti.FusionBasis.existsUnique_fSymbols`: the F-symbols with this property are unique.
+* {forward}`TauCeti.FusionBasis.congrIso_left` and {forward}`TauCeti.FusionBasis.congrIso_right`:
+  transport the two fusion channels along the chosen pointwise isomorphisms.
+* {forward}`TauCeti.FusionBasis.congrIso_fSymbols`: the complete extracted F/Finv datum is invariant
   for split simple families over a finite label type, under the existing biproduct and
   monoidal additivity and scalar-linearity hypotheses.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
-  Appendix E, §E.1, eq. (177) and Fig. 17a: the F-symbols of a fusion category over `ℂ` and the
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006), Appendix E,
+  §E.1, eq. (177) and Fig. 17a: the F-symbols of a fusion category over $`\mathbb{C}` and the
   pentagon equation they satisfy.
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS (2015), §4.9.
 -/
 
@@ -78,21 +91,22 @@ universe w v u u'
 
 namespace TauCeti
 
-/-- A **fusion basis** of a family `S : ι → C` of objects of a monoidal `R`-linear category, for
-fusion rules `N`: an isomorphism `𝟙_ C ≅ S u` with the unit index `u`, and bases
-`φ^{ab→c}_i`, `i : Fin N_{ab}^c`, of the modules `S a ⊗ S b ⟶ S c`, normalized so that
-`φ^{ua→a}_0` and `φ^{au→a}_0` are the left and right unitors, through the chosen isomorphism. -/
+/-- A *fusion basis* of a family $`S : \iota \to C` of objects of a monoidal {lean}`R`-linear
+category, for fusion rules {lean}`N`: an isomorphism $`𝟙_C \cong S u` with the unit index $`u`, and
+bases $`\varphi^{ab\to c}_i`, $`i : \operatorname{Fin}(N_{ab}^c)`, of the modules
+$`S a \otimes S b \longrightarrow S c`, normalized so that $`\varphi^{ua\to a}_0` and
+$`\varphi^{au\to a}_0` are the left and right unitors, through the chosen isomorphism. -/
 @[ext]
 structure FusionBasis (R : Type w) [CommSemiring R] {C : Type u} [Category.{v} C] [Preadditive C]
     [Linear R C] [MonoidalCategory C] {ι : Type u'} (S : ι → C) (N : FusionRules ι) where
   /-- The identification of the tensor unit with the simple object of the unit index. -/
   unitIso : 𝟙_ C ≅ S N.unit
-  /-- The basis `φ^{ab→c}` of the fusion space `S a ⊗ S b ⟶ S c`. -/
+  /-- The basis $`\varphi^{ab\to c}` of the fusion space {lean}`S a ⊗ S b ⟶ S c`. -/
   basis (a b c : ι) : Basis (Fin (N.N a b c)) R (S a ⊗ S b ⟶ S c)
-  /-- The basis vector of `S u ⊗ S a ⟶ S a` is the left unitor. -/
+  /-- The basis vector of $`S u \otimes S a \longrightarrow S a` is the left unitor. -/
   basis_unitLeft (a : ι) :
     basis N.unit a a (N.unitLeft a) = (unitIso.inv ▷ S a) ≫ (λ_ (S a)).hom
-  /-- The basis vector of `S a ⊗ S u ⟶ S a` is the right unitor. -/
+  /-- The basis vector of $`S a \otimes S u \longrightarrow S a` is the right unitor. -/
   basis_unitRight (a : ι) :
     basis a N.unit a (N.unitRight a) = (S a ◁ unitIso.inv) ≫ (ρ_ (S a)).hom
 
@@ -183,9 +197,10 @@ section Decomposition
 
 variable [MonoidalPreadditive C] [MonoidalLinear R C] [Fintype ι]
 
-/-- The morphism `Y ⊗ S c ⟶ S d` assembled from morphisms `g e j : Y ⟶ S e` and the fusion basis:
-`∑ e, ∑ j, (g e j ▷ S c) ≫ φ^{ec→d}_j`. For a split simple family it is a linear isomorphism
-(`TauCeti.FusionBasis.sumWhiskerRight_bijective`). -/
+/-- The morphism {lean}`Y ⊗ S c ⟶ S d` assembled from morphisms $`g e j : Y \longrightarrow S e` and
+the fusion basis: $`\sum_e \sum_j (g(e, j) \triangleright S c) \gg \varphi^{ec\to d}_j`. For a split
+simple family it is a linear isomorphism ({forward}`TauCeti.FusionBasis.sumWhiskerRight_bijective`).
+-/
 def sumWhiskerRight (Y : C) (c d : ι) :
     (∀ e, Fin (N.N e c d) → (Y ⟶ S e)) →ₗ[R] (Y ⊗ S c ⟶ S d) where
   toFun g := ∑ e, ∑ j, (g e j ▷ S c) ≫ φ.basis e c d j
@@ -196,9 +211,10 @@ def sumWhiskerRight (Y : C) (c d : ι) :
 theorem sumWhiskerRight_apply (Y : C) (c d : ι) (g : ∀ e, Fin (N.N e c d) → (Y ⟶ S e)) :
     φ.sumWhiskerRight Y c d g = ∑ e, ∑ j, (g e j ▷ S c) ≫ φ.basis e c d j := (rfl)
 
-/-- The morphism `S a ⊗ Y ⟶ S d` assembled from morphisms `g f l : Y ⟶ S f` and the fusion basis:
-`∑ f, ∑ l, (S a ◁ g f l) ≫ φ^{af→d}_l`. For a split simple family it is a linear isomorphism
-(`TauCeti.FusionBasis.sumWhiskerLeft_bijective`). -/
+/-- The morphism {lean}`S a ⊗ Y ⟶ S d` assembled from morphisms $`g f l : Y \longrightarrow S f` and
+the fusion basis: $`\sum_f \sum_l (S a \triangleleft g(f, l)) \gg \varphi^{af\to d}_l`. For a split
+simple family it is a linear isomorphism ({forward}`TauCeti.FusionBasis.sumWhiskerLeft_bijective`).
+-/
 def sumWhiskerLeft (a : ι) (Y : C) (d : ι) :
     (∀ f, Fin (N.N a f d) → (Y ⟶ S f)) →ₗ[R] (S a ⊗ Y ⟶ S d) where
   toFun g := ∑ f, ∑ l, (S a ◁ g f l) ≫ φ.basis a f d l
@@ -209,13 +225,13 @@ def sumWhiskerLeft (a : ι) (Y : C) (d : ι) :
 theorem sumWhiskerLeft_apply (a : ι) (Y : C) (d : ι) (g : ∀ f, Fin (N.N a f d) → (Y ⟶ S f)) :
     φ.sumWhiskerLeft a Y d g = ∑ f, ∑ l, (S a ◁ g f l) ≫ φ.basis a f d l := (rfl)
 
-/-- `TauCeti.FusionBasis.sumWhiskerRight` is natural in `Y`. -/
+/-- {name}`TauCeti.FusionBasis.sumWhiskerRight` is natural in {lean}`Y`. -/
 theorem whiskerRight_comp_sumWhiskerRight {Y Y' : C} (h : Y' ⟶ Y) (c d : ι)
     (g : ∀ e, Fin (N.N e c d) → (Y ⟶ S e)) :
     (h ▷ S c) ≫ φ.sumWhiskerRight Y c d g = φ.sumWhiskerRight Y' c d fun e j ↦ h ≫ g e j := by
   simp [sumWhiskerRight_apply, Preadditive.comp_sum]
 
-/-- `TauCeti.FusionBasis.sumWhiskerLeft` is natural in `Y`. -/
+/-- {name}`TauCeti.FusionBasis.sumWhiskerLeft` is natural in {lean}`Y`. -/
 theorem whiskerLeft_comp_sumWhiskerLeft (a : ι) {Y Y' : C} (h : Y' ⟶ Y) (d : ι)
     (g : ∀ f, Fin (N.N a f d) → (Y ⟶ S f)) :
     (S a ◁ h) ≫ φ.sumWhiskerLeft a Y d g = φ.sumWhiskerLeft a Y' d fun f l ↦ h ≫ g f l := by
@@ -224,8 +240,9 @@ theorem whiskerLeft_comp_sumWhiskerLeft (a : ι) {Y Y' : C} (h : Y' ⟶ Y) (d : 
 variable [HasFiniteBiproducts C] (hS : IsSplitSimpleFamily R S)
 include hS
 
-/-- Precomposing `TauCeti.FusionBasis.sumWhiskerRight` with `u ▷ S c`, for `u : S e ⟶ Y`, picks out
-the summands indexed by `e`, with coefficients the pairings of `u` with `g e j`. -/
+/-- Precomposing {name}`TauCeti.FusionBasis.sumWhiskerRight` with {lean}`u ▷ S c`, for
+{lean}`u : S e ⟶ Y`, picks out the summands indexed by {lean}`e`, with coefficients the pairings of
+{lean}`u` with $`g(e, j)`. -/
 private theorem whiskerRight_comp_sumWhiskerRight_eq {Y : C} {e : ι} (u : S e ⟶ Y) (c d : ι)
     (g : ∀ e, Fin (N.N e c d) → (Y ⟶ S e)) :
     (u ▷ S c) ≫ φ.sumWhiskerRight Y c d g =
@@ -241,8 +258,9 @@ private theorem whiskerRight_comp_sumWhiskerRight_eq {Y : C} {e : ι} (u : S e �
       MonoidalPreadditive.zero_whiskerRight, zero_comp]
   · simp
 
-/-- Precomposing `TauCeti.FusionBasis.sumWhiskerLeft` with `S a ◁ u`, for `u : S f ⟶ Y`, picks out
-the summands indexed by `f`, with coefficients the pairings of `u` with `g f l`. -/
+/-- Precomposing {name}`TauCeti.FusionBasis.sumWhiskerLeft` with {lean}`S a ◁ u`, for
+{lean}`u : S f ⟶ Y`, picks out the summands indexed by {lean}`f`, with coefficients the pairings of
+{lean}`u` with $`g(f, l)`. -/
 private theorem whiskerLeft_comp_sumWhiskerLeft_eq (a : ι) {Y : C} {f : ι} (u : S f ⟶ Y) (d : ι)
     (g : ∀ f, Fin (N.N a f d) → (Y ⟶ S f)) :
     (S a ◁ u) ≫ φ.sumWhiskerLeft a Y d g =
@@ -258,7 +276,7 @@ private theorem whiskerLeft_comp_sumWhiskerLeft_eq (a : ι) {Y : C} {f : ι} (u 
       MonoidalPreadditive.whiskerLeft_zero, zero_comp]
   · simp
 
-/-- A morphism out of `Y ⊗ S c` determines its decomposition along the fusion basis. -/
+/-- A morphism out of {lean}`Y ⊗ S c` determines its decomposition along the fusion basis. -/
 theorem sumWhiskerRight_injective (Y : C) (c d : ι) :
     Function.Injective (φ.sumWhiskerRight Y c d) := by
   intro g g' h
@@ -271,7 +289,7 @@ theorem sumWhiskerRight_injective (Y : C) (c d : ι) :
   rw [← homPairingOfBijective_smul_id (hS := hS.bijective_algebraMap e), hj,
     homPairingOfBijective_smul_id]
 
-/-- A morphism out of `S a ⊗ Y` determines its decomposition along the fusion basis. -/
+/-- A morphism out of {lean}`S a ⊗ Y` determines its decomposition along the fusion basis. -/
 theorem sumWhiskerLeft_injective (a : ι) (Y : C) (d : ι) :
     Function.Injective (φ.sumWhiskerLeft a Y d) := by
   intro g g' h
@@ -284,7 +302,7 @@ theorem sumWhiskerLeft_injective (a : ι) (Y : C) (d : ι) :
   rw [← homPairingOfBijective_smul_id (hS := hS.bijective_algebraMap f), hl,
     homPairingOfBijective_smul_id]
 
-/-- Every morphism out of `Y ⊗ S c` decomposes along the fusion basis. -/
+/-- Every morphism out of {lean}`Y ⊗ S c` decomposes along the fusion basis. -/
 theorem sumWhiskerRight_surjective (Y : C) (c d : ι) :
     Function.Surjective (φ.sumWhiskerRight Y c d) := by
   classical
@@ -301,7 +319,7 @@ theorem sumWhiskerRight_surjective (Y : C) (c d : ι) :
   conv_rhs => rw [← (φ.basis e c d).sum_repr ((u e k ▷ S c) ≫ h), Preadditive.comp_sum]
   simp only [Linear.comp_smul]
 
-/-- Every morphism out of `S a ⊗ Y` decomposes along the fusion basis. -/
+/-- Every morphism out of {lean}`S a ⊗ Y` decomposes along the fusion basis. -/
 theorem sumWhiskerLeft_surjective (a : ι) (Y : C) (d : ι) :
     Function.Surjective (φ.sumWhiskerLeft a Y d) := by
   classical
@@ -318,14 +336,16 @@ theorem sumWhiskerLeft_surjective (a : ι) (Y : C) (d : ι) :
   conv_rhs => rw [← (φ.basis a f d).sum_repr ((S a ◁ u f k) ≫ h), Preadditive.comp_sum]
   simp only [Linear.comp_smul]
 
-/-- **Decomposition of morphisms out of `Y ⊗ S c`.** For a split simple family with a fusion
-basis, every morphism `Y ⊗ S c ⟶ S d` is uniquely `∑ e, ∑ j, (g e j ▷ S c) ≫ φ^{ec→d}_j`. -/
+/-- *Decomposition of morphisms out of {lean}`Y ⊗ S c`.* For a split simple family with a fusion
+basis, every morphism {lean}`Y ⊗ S c ⟶ S d` is uniquely
+$`\sum_e \sum_j (g(e, j) \triangleright S c) \gg \varphi^{ec\to d}_j`. -/
 theorem sumWhiskerRight_bijective (Y : C) (c d : ι) :
     Function.Bijective (φ.sumWhiskerRight Y c d) :=
   ⟨φ.sumWhiskerRight_injective hS Y c d, φ.sumWhiskerRight_surjective hS Y c d⟩
 
-/-- **Decomposition of morphisms out of `S a ⊗ Y`.** For a split simple family with a fusion
-basis, every morphism `S a ⊗ Y ⟶ S d` is uniquely `∑ f, ∑ l, (S a ◁ g f l) ≫ φ^{af→d}_l`. -/
+/-- *Decomposition of morphisms out of {lean}`S a ⊗ Y`.* For a split simple family with a fusion
+basis, every morphism {lean}`S a ⊗ Y ⟶ S d` is uniquely
+$`\sum_f \sum_l (S a \triangleleft g(f, l)) \gg \varphi^{af\to d}_l`. -/
 theorem sumWhiskerLeft_bijective (a : ι) (Y : C) (d : ι) :
     Function.Bijective (φ.sumWhiskerLeft a Y d) :=
   ⟨φ.sumWhiskerLeft_injective hS a Y d, φ.sumWhiskerLeft_surjective hS a Y d⟩
@@ -334,8 +354,9 @@ end Decomposition
 
 section Families
 
-/-- The **left family** `(φ^{ab→e}_i ▷ S c) ≫ φ^{ec→d}_j` of morphisms `(S a ⊗ S b) ⊗ S c ⟶ S d`,
-indexed by the row indices `(e, i, j)` of the F-matrix. -/
+/-- The *left family* $`(\varphi^{ab\to e}_i \triangleright S c) \gg \varphi^{ec\to d}_j` of
+morphisms {lean}`(S a ⊗ S b) ⊗ S c ⟶ S d`, indexed by the row indices $`(e, i, j)` of the F-matrix.
+-/
 def left (a b c d : ι) (x : N.Left a b c d) : (S a ⊗ S b) ⊗ S c ⟶ S d :=
   (φ.basis a b x.1 x.2.1 ▷ S c) ≫ φ.basis x.1 c d x.2.2
 
@@ -343,8 +364,9 @@ def left (a b c d : ι) (x : N.Left a b c d) : (S a ⊗ S b) ⊗ S c ⟶ S d :=
 theorem left_mk (a b c d e : ι) (i : Fin (N.N a b e)) (j : Fin (N.N e c d)) :
     φ.left a b c d ⟨e, i, j⟩ = (φ.basis a b e i ▷ S c) ≫ φ.basis e c d j := (rfl)
 
-/-- The **right family** `(S a ◁ φ^{bc→f}_k) ≫ φ^{af→d}_l` of morphisms `S a ⊗ (S b ⊗ S c) ⟶ S d`,
-indexed by the column indices `(f, k, l)` of the F-matrix. -/
+/-- The *right family* $`(S a \triangleleft \varphi^{bc\to f}_k) \gg \varphi^{af\to d}_l` of
+morphisms {lean}`S a ⊗ (S b ⊗ S c) ⟶ S d`, indexed by the column indices $`(f, k, l)` of the
+F-matrix. -/
 def right (a b c d : ι) (y : N.Right a b c d) : S a ⊗ (S b ⊗ S c) ⟶ S d :=
   (S a ◁ φ.basis b c y.1 y.2.1) ≫ φ.basis a y.1 d y.2.2
 
@@ -376,8 +398,8 @@ theorem congrIso_right {T : ι → C} (e : ∀ a, S a ≅ T a) (a b c d : ι)
     whisker_exchange_assoc (e a).inv ((φ.basis b c f) i),
     ← tensorHom_def'_assoc (e a).inv ((e b).inv ⊗ₘ (e c).inv)]
 
-/-- The left basis vector through `S a ⊗ S u` is the right basis vector through `S u ⊗ S c`,
-transported across the associator: this is the triangle axiom. -/
+/-- The left basis vector through $`S a \otimes S u` is the right basis vector through
+$`S u \otimes S c`, transported across the associator: this is the triangle axiom. -/
 private theorem left_unitRight (a c d : ι) (j : Fin (N.N a c d)) :
     φ.left a N.unit c d ⟨a, N.unitRight a, j⟩ =
       (α_ (S a) (S N.unit) (S c)).hom ≫ φ.right a N.unit c d ⟨c, N.unitLeft c, j⟩ := by
@@ -387,7 +409,7 @@ private theorem left_unitRight (a c d : ι) (j : Fin (N.N a c d)) :
 
 variable [MonoidalPreadditive C] [MonoidalLinear R C] [Fintype ι]
 
-/-- A linear combination of the left family, decomposed along `S a ⊗ S b`. -/
+/-- A linear combination of the left family, decomposed along {lean}`S a ⊗ S b`. -/
 theorem sum_smul_left (a b c d : ι) (w : N.Left a b c d → R) :
     ∑ x, w x • φ.left a b c d x =
       φ.sumWhiskerRight (S a ⊗ S b) c d fun e j ↦ ∑ i, w ⟨e, i, j⟩ • φ.basis a b e i := by
@@ -395,7 +417,7 @@ theorem sum_smul_left (a b c d : ι) (w : N.Left a b c d → R) :
     sum_whiskerRight, MonoidalLinear.smul_whiskerRight, Preadditive.sum_comp, Linear.smul_comp]
   exact Finset.sum_congr rfl fun e _ ↦ Finset.sum_comm
 
-/-- A linear combination of the right family, decomposed along `S b ⊗ S c`. -/
+/-- A linear combination of the right family, decomposed along {lean}`S b ⊗ S c`. -/
 theorem sum_smul_right (a b c d : ι) (w : N.Right a b c d → R) :
     ∑ y, w y • φ.right a b c d y =
       φ.sumWhiskerLeft a (S b ⊗ S c) d fun f l ↦ ∑ k, w ⟨f, k, l⟩ • φ.basis b c f k := by
@@ -405,7 +427,7 @@ theorem sum_smul_right (a b c d : ι) (w : N.Right a b c d → R) :
 
 variable [HasFiniteBiproducts C] (hS : IsSplitSimpleFamily R S)
 
-/-- For a split simple family, the left family is a basis of `(S a ⊗ S b) ⊗ S c ⟶ S d`. -/
+/-- For a split simple family, the left family is a basis of {lean}`(S a ⊗ S b) ⊗ S c ⟶ S d`. -/
 def leftBasis (a b c d : ι) : Basis (N.Left a b c d) R ((S a ⊗ S b) ⊗ S c ⟶ S d) :=
   Basis.mk (v := φ.left a b c d)
     (by
@@ -425,7 +447,7 @@ def leftBasis (a b c d : ι) : Basis (N.Left a b c d) R ((S a ⊗ S b) ⊗ S c �
 theorem coe_leftBasis (a b c d : ι) : ⇑(φ.leftBasis hS a b c d) = φ.left a b c d :=
   Basis.coe_mk _ _
 
-/-- For a split simple family, the right family is a basis of `S a ⊗ (S b ⊗ S c) ⟶ S d`. -/
+/-- For a split simple family, the right family is a basis of {lean}`S a ⊗ (S b ⊗ S c) ⟶ S d`. -/
 def rightBasis (a b c d : ι) : Basis (N.Right a b c d) R (S a ⊗ (S b ⊗ S c) ⟶ S d) :=
   Basis.mk (v := φ.right a b c d)
     (by
@@ -445,8 +467,8 @@ def rightBasis (a b c d : ι) : Basis (N.Right a b c d) R (S a ⊗ (S b ⊗ S c)
 theorem coe_rightBasis (a b c d : ι) : ⇑(φ.rightBasis hS a b c d) = φ.right a b c d :=
   Basis.coe_mk _ _
 
-/-- The right family transported across the associator, `(α_ _ _ _).hom ≫ right`: a second basis
-of `(S a ⊗ S b) ⊗ S c ⟶ S d`. -/
+/-- The right family transported across the associator, $`\alpha_{a,b,c} \gg \operatorname{right}`:
+a second basis of {lean}`(S a ⊗ S b) ⊗ S c ⟶ S d`. -/
 private def associatorBasis (a b c d : ι) : Basis (N.Right a b c d) R ((S a ⊗ S b) ⊗ S c ⟶ S d) :=
   (φ.rightBasis hS a b c d).map (Linear.homCongr R (α_ (S a) (S b) (S c)).symm (Iso.refl _))
 
@@ -455,11 +477,11 @@ private theorem associatorBasis_apply (a b c d : ι) (y : N.Right a b c d) :
   simp [associatorBasis, Linear.homCongr_apply]
 
 /-- The F-matrix: the coordinates of the left family in the basis
-`TauCeti.FusionBasis.associatorBasis`. -/
+{name}`TauCeti.FusionBasis.associatorBasis`. -/
 private def fMatrix (a b c d : ι) : Matrix (N.Left a b c d) (N.Right a b c d) R :=
   ((φ.associatorBasis hS a b c d).toMatrix (φ.left a b c d)).transpose
 
-/-- The inverse F-matrix: the coordinates of `TauCeti.FusionBasis.associatorBasis` in the left
+/-- The inverse F-matrix: the coordinates of {name}`TauCeti.FusionBasis.associatorBasis` in the left
 family. -/
 private def fInvMatrix (a b c d : ι) : Matrix (N.Right a b c d) (N.Left a b c d) R :=
   ((φ.leftBasis hS a b c d).toMatrix (φ.associatorBasis hS a b c d)).transpose
@@ -478,7 +500,7 @@ private theorem sum_smul_left_eq (a b c d : ι) (w : N.Left a b c d → R) :
     Finset.sum_smul, smul_smul]
   exact Finset.sum_comm
 
-/-- The first expansion in the pentagon: across `α_{AB,C,D}` and then `α_{A,B,CD}`. -/
+/-- The first expansion in the pentagon: across $`\alpha_{AB,C,D}` and then $`\alpha_{A,B,CD}`. -/
 private theorem comp_left_eq_pentagon_left (A B C D E p q : ι) (i₁ : Fin (N.N A B p))
     (i₂ : Fin (N.N p C q)) (i₃ : Fin (N.N q D E)) :
     ((φ.basis A B p i₁ ▷ S C) ▷ S D) ≫ φ.left p C D E ⟨q, i₂, i₃⟩ =
@@ -509,8 +531,8 @@ private theorem comp_left_eq_pentagon_left (A B C D E p q : ι) (i₁ : Fin (N.N
   refine Finset.sum_comm.trans (Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦
     Finset.sum_congr rfl fun _ _ ↦ by rw [mul_comm])
 
-/-- The second expansion in the pentagon: across `α_{A,B,C} ▷ D`, `α_{A,BC,D}` and then
-`A ◁ α_{B,C,D}`. -/
+/-- The second expansion in the pentagon: across $`\alpha_{A,B,C} \triangleright D`,
+$`\alpha_{A,BC,D}` and then $`A \triangleleft \alpha_{B,C,D}`. -/
 private theorem comp_left_eq_pentagon_right (A B C D E p q : ι) (i₁ : Fin (N.N A B p))
     (i₂ : Fin (N.N p C q)) (i₃ : Fin (N.N q D E)) :
     ((φ.basis A B p i₁ ▷ S C) ▷ S D) ≫ φ.left p C D E ⟨q, i₂, i₃⟩ =
@@ -586,10 +608,11 @@ private theorem fInvMatrix_mul_fMatrix (a b c d : ι) :
   rw [fMatrix, fInvMatrix, ← Matrix.transpose_mul, ← coe_leftBasis φ hS,
     Basis.toMatrix_mul_toMatrix_flip, Matrix.transpose_one]
 
-/-- **The F-symbols of a fusion basis.** For a split simple family with a fusion basis,
-`F^{abc}_d` is the matrix of coordinates of the left family of `(S a ⊗ S b) ⊗ S c ⟶ S d` in the
-right family of `S a ⊗ (S b ⊗ S c) ⟶ S d`, transported across the associator
-(`TauCeti.FusionBasis.left_eq_fSymbols`). -/
+/-- *The F-symbols of a fusion basis.* For a split simple family with a fusion basis, $`F^{abc}_d`
+is the matrix of coordinates of the left family of
+$`(S a \otimes S b) \otimes S c \longrightarrow S d` in the right family of
+$`S a \otimes (S b \otimes S c) \longrightarrow S d`, transported across the associator
+({forward}`TauCeti.FusionBasis.left_eq_fSymbols`). -/
 def fSymbols : FSymbols R N where
   F := φ.fMatrix hS
   Finv := φ.fInvMatrix hS
@@ -602,7 +625,7 @@ def fSymbols : FSymbols R N where
 
 private theorem fSymbols_F : (φ.fSymbols hS).F = φ.fMatrix hS := (rfl)
 
-/-- **The defining property of the extracted F-symbols**: the left family is expressed in the right
+/-- *The defining property of the extracted F-symbols*: the left family is expressed in the right
 family across the associator by the F-matrix. -/
 theorem left_eq_fSymbols (a b c d : ι) (x : N.Left a b c d) :
     φ.left a b c d x =
@@ -631,10 +654,10 @@ theorem eq_fSymbols_of_left_eq {P : FSymbols R N}
     Basis.repr_sum_self]
 
 include hS in
-/-- **Extraction of F-symbols.** For a split simple family in a monoidal linear category with a
-fusion basis for fusion rules `N`, there is exactly one F-symbols for `N` expressing the left
-family `(φ^{ab→e}_i ▷ S c) ≫ φ^{ec→d}_j` in the right family `(S a ◁ φ^{bc→f}_k) ≫ φ^{af→d}_l`
-across the associator. -/
+/-- *Extraction of F-symbols.* For a split simple family in a monoidal linear category with a fusion
+basis for fusion rules {lean}`N`, there is exactly one F-symbols for {lean}`N` expressing the left
+family $`(\varphi^{ab\to e}_i \triangleright S c) \gg \varphi^{ec\to d}_j` in the right family
+$`(S a \triangleleft \varphi^{bc\to f}_k) \gg \varphi^{af\to d}_l` across the associator. -/
 theorem existsUnique_fSymbols :
     ∃! P : FSymbols R N, ∀ a b c d (x : N.Left a b c d), φ.left a b c d x =
       (α_ (S a) (S b) (S c)).hom ≫ ∑ y, P.F a b c d x y • φ.right a b c d y :=

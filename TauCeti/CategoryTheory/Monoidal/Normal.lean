@@ -7,17 +7,21 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Normal
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation actions on internal normal subgroups
 
-Let `φ : H ⟶ G` be a normal subgroup object in a cartesian monoidal category. Mathlib's
-`CategoryTheory.IsMonHom.Normal` says that conjugation in `G` factors through `φ`. Since `φ` is
-monic, that factor is unique. This file names it as `normalConjugation φ` and proves the action
-laws directly at the level of generalized points.
+Let $`\varphi : H \longrightarrow G` be a normal subgroup object in a cartesian monoidal category.
+Mathlib's {name}`CategoryTheory.IsMonHom.Normal` says that conjugation in $`G` factors through
+$`\varphi`. Since $`\varphi` is monic, that factor is unique. This file names it as
+{forward}`TauCeti.normalConjugation` applied to $`\varphi` and proves the action laws directly at
+the level of generalized points.
 
 Thus conjugation by the identity acts trivially, conjugation by a product is the composite of the
-two conjugations, and each conjugation preserves the unit, multiplication, and inverse in `H`.
+two conjugations, and each conjugation preserves the unit, multiplication, and inverse in $`H`.
 The pointwise statements avoid choosing an internal-hom object of automorphisms and are exactly
 the interface needed to put a semidirect-product group structure on an internal product.
 
@@ -26,23 +30,25 @@ image of multiplication from the semidirect product defined by this action.
 
 ## Main declarations
 
-* `TauCeti.normalConjugation`: the canonical factor of ambient conjugation through a normal
+* {forward}`TauCeti.normalConjugation`: the canonical factor of ambient conjugation through a normal
   subgroup object.
-* `TauCeti.normalConjugation_comp`: its defining equation after inclusion in the ambient group.
-* `TauCeti.normalConjugation_one_left` and `TauCeti.normalConjugation_mul_left`: the group-action
-  laws.
-* `TauCeti.normalConjugation_one_right`, `TauCeti.normalConjugation_mul_right`, and
-  `TauCeti.normalConjugation_inv_right`: conjugation acts by group automorphisms.
+* {forward}`TauCeti.normalConjugation_comp`: its defining equation after inclusion in the ambient
+  group.
+* {forward}`TauCeti.normalConjugation_one_left` and {forward}`TauCeti.normalConjugation_mul_left`:
+  the group-action laws.
+* {forward}`TauCeti.normalConjugation_one_right`, {forward}`TauCeti.normalConjugation_mul_right`,
+  and {forward}`TauCeti.normalConjugation_inv_right`: conjugation acts by group automorphisms.
 
 The packaged internal action, together with its automorphisms of generalized points, is
-`TauCeti.GrpObj.Action.normalConjugation φ (𝟙 G)` in
-`TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Normal`, which also allows conjugation along
-any internal-group homomorphism into `G`.
+{name (scope := "TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Normal")}`TauCeti.GrpObj.Action.normalConjugation`
+applied to $`φ` and $`\mathrm{id}_G` in
+{module -checked}`TauCeti.CategoryTheory.Monoidal.SemidirectProduct.Normal`, which also allows
+conjugation along any internal-group homomorphism into $`G`.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
-* J. S. Milne, *Algebraic Groups* (2017), §6.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §6.a.
 -/
 
 public section
@@ -61,14 +67,15 @@ variable {G H X : C} [GrpObj G] [GrpObj H]
 
 /-- The canonical conjugation action of a group object on a normal subgroup object.
 
-For `φ : H ⟶ G`, the composite `G ⊗ H ⟶ H ⟶ G` is the ambient conjugation morphism
-`(g, h) ↦ g * φ(h) * g⁻¹`. Normality supplies a factorization and monicity of `φ` makes it
-unique. -/
+For $`\varphi : H \longrightarrow G`, the composite
+$`G \otimes H \longrightarrow H \longrightarrow G` is the ambient conjugation morphism
+$`(g, h) \mapsto g \cdot \varphi(h) \cdot g^{-1}`. Normality supplies a factorization and monicity
+of {lean}`φ` makes it unique. -/
 noncomputable def normalConjugation (φ : H ⟶ G) [IsMonHom.Normal φ] : G ⊗ H ⟶ H :=
   Classical.choose (IsMonHom.Normal.exists_comp_eq_conj φ)
 
 /-- Including the conjugate of a normal-subgroup element gives its ambient conjugate. This is the
-defining equation of `normalConjugation`. -/
+defining equation of {name}`normalConjugation`. -/
 @[simp, reassoc]
 theorem normalConjugation_comp (φ : H ⟶ G) [IsMonHom.Normal φ] :
     normalConjugation φ ≫ φ = G ◁ φ ≫ GrpObj.conj G :=
@@ -81,8 +88,8 @@ theorem normalConjugation_unique (φ : H ⟶ G) [IsMonHom.Normal φ] (ψ : G ⊗
   apply (cancel_mono φ).1
   rw [hψ, normalConjugation_comp]
 
-/-- On generalized points, `normalConjugation` is ambient conjugation after applying the subgroup
-inclusion. -/
+/-- On generalized points, {name}`normalConjugation` is ambient conjugation after applying the
+subgroup inclusion. -/
 @[reassoc]
 theorem lift_normalConjugation_comp (φ : H ⟶ G) [IsMonHom.Normal φ]
     (g : X ⟶ G) (h : X ⟶ H) :

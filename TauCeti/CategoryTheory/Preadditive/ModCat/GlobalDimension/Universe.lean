@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.ULift.ProjectiveDimensio
 import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.CategoryTheory.Preadditive.ModCat.Grothendieck
 
+set_option doc.verso true
+
 /-!
 # Universe independence of global dimension
 
@@ -21,7 +23,7 @@ every quotient of a representable in the larger universe comes from the smaller 
 The general comparison uses small models of the source category.
 
 The cyclic-module criterion extends the ring theorem of M. Auslander,
-*On the dimension of modules and algebras III. Global dimension*,
+_On the dimension of modules and algebras III. Global dimension_,
 Nagoya Math. J. 9 (1955), 67–77, Theorem 1 (a)–(b).
 -/
 

@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.Quotient.Braided.Functor
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Interpretation
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpretations of braided presentations
@@ -19,18 +22,18 @@ extension to the free braided category identifies each specified pair of morphis
 interpretations form a full subgroupoid of the groupoid of all interpretations: a morphism
 still consists of objectwise isomorphisms commuting with coupons.
 
-`PresentedBraided.equivModels` identifies this groupoid with the core of strong braided
-functors out of the presented category. Its functor restricts to generators, and every model
-is realized by its quotient lift. Targets may be non-strict, and neither object
-generators nor coupons are required to be finite or nonempty.
+{forward (full := TauCeti.TensorSignature.PresentedBraided.equivModels)}`PresentedBraided.equivModels`
+identifies this groupoid with the core of strong braided functors out of the presented category. Its
+functor restricts to generators, and every model is realized by its quotient lift. Targets may be
+non-strict, and neither object generators nor coupons are required to be finite or nonempty.
 
 The construction uses the free braided interpretation equivalence and the lifting of natural
-isomorphisms through `CategoryTheory.Quotient`, so the monoidal comparisons are retained.
+isomorphisms through {name}`CategoryTheory.Quotient`, so the monoidal comparisons are retained.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §§1, 3.
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §§1, 3.
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §3.3.
 -/
 
@@ -66,7 +69,7 @@ theorem braidedRelations_iff_of_hom {I J : Interpretation S D} (φ : I ⟶ J) :
     BraidedFunctor.toFunctorIso ((braidedExtension S D).map φ).iso
   simp only [braidedRelations_iff, Functor.map_eq_map_iff_of_iso e]
 
-/-- The full subgroupoid of interpretations satisfying the braided relations `R`. -/
+/-- The full subgroupoid of interpretations satisfying the braided relations {lean}`R`. -/
 abbrev BraidedModel := (braidedRelations R D).FullSubcategory
 
 end Interpretation

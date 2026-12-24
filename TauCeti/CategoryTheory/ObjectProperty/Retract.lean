@@ -10,15 +10,18 @@ public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of objects stable under retracts
 
 An ambient retract between objects satisfying a property lifts to its full subcategory.
 
-If idempotents split in a category `C` and an object property `P` is stable under retracts, then
-idempotents split in the full subcategory of `P`: an idempotent of a `P`-object splits in `C`
-through a retract of that object, which again satisfies `P`. This is how a full subcategory of an
+If idempotents split in a category $`C` and an object property $`P` is stable under retracts, then
+idempotents split in the full subcategory of $`P`: an idempotent of a $`P`-object splits in $`C`
+through a retract of that object, which again satisfies $`P`. This is how a full subcategory of an
 abelian category, such as the finitely generated projective modules, inherits the splitting of
 idempotents that makes indecomposability equivalent to the absence of nontrivial idempotent
 endomorphisms.
@@ -29,15 +32,16 @@ form a property stable under retracts too. A property closed under subobjects is
 retracts.
 
 Conversely, the essential image of a fully faithful functor out of an idempotent-complete category
-is stable under retracts: a retract of `F.obj Z` is cut out by an idempotent of `F.obj Z`, which
-comes from an idempotent of `Z`, and its splitting in the source is sent to the retract.
+is stable under retracts: a retract of $`F(Z)` is cut out by an idempotent of $`F(Z)`, which
+comes from an idempotent of $`Z`, and its splitting in the source is sent to the retract.
 
 ## Main results
 
-* `CategoryTheory.ObjectProperty.isIdempotentComplete_fullSubcategory`: the full subcategory of a
-  property stable under retracts in an idempotent-complete category is idempotent complete.
-* `CategoryTheory.Functor.essImage_isStableUnderRetracts`: the essential image of a fully faithful
-  functor out of an idempotent-complete category is stable under retracts.
+* {forward}`CategoryTheory.ObjectProperty.isIdempotentComplete_fullSubcategory`: the full
+  subcategory of a property stable under retracts in an idempotent-complete category is idempotent
+  complete.
+* {forward}`CategoryTheory.Functor.essImage_isStableUnderRetracts`: the essential image of a fully
+  faithful functor out of an idempotent-complete category is stable under retracts.
 -/
 
 public section
@@ -57,16 +61,16 @@ section
 variable {C : Type*} [Category* C] (P : ObjectProperty C) {X : P.FullSubcategory} {Y : C}
   (r : Retract Y X.obj) (hY : P Y)
 
-/-- The inclusion of the lifted retract has underlying morphism `r.i`. -/
+/-- The inclusion of the lifted retract has underlying morphism {lean}`r.i`. -/
 @[simp] theorem liftRetract_i_hom : (P.liftRetract r hY).i.hom = r.i := (rfl)
 
-/-- The retraction of the lifted retract has underlying morphism `r.r`. -/
+/-- The retraction of the lifted retract has underlying morphism {lean}`r.r`. -/
 @[simp] theorem liftRetract_r_hom : (P.liftRetract r hY).r.hom = r.r := (rfl)
 
 end
 
-/-- **A full subcategory stable under retracts of an idempotent-complete category is idempotent
-complete**: an idempotent splits in the ambient category through a retract of its object, which
+/-- *A full subcategory stable under retracts of an idempotent-complete category is idempotent
+complete*: an idempotent splits in the ambient category through a retract of its object, which
 lies in the subcategory again. -/
 instance isIdempotentComplete_fullSubcategory {C : Type*} [Category* C] [IsIdempotentComplete C]
     (P : ObjectProperty C) [P.IsStableUnderRetracts] : IsIdempotentComplete P.FullSubcategory where
@@ -93,8 +97,8 @@ end CategoryTheory.ObjectProperty
 
 namespace CategoryTheory.Functor
 
-/-- **The essential image of a fully faithful functor out of an idempotent-complete category is
-stable under retracts.** -/
+/-- *The essential image of a fully faithful functor out of an idempotent-complete category is
+stable under retracts.* -/
 instance essImage_isStableUnderRetracts {C D : Type*} [Category* C] [Category* D]
     [IsIdempotentComplete C] (F : C ⥤ D) [F.Full] [F.Faithful] :
     F.essImage.IsStableUnderRetracts where

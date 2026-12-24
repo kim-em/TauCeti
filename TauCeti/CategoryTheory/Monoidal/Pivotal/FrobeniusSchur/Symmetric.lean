@@ -8,38 +8,45 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Basic
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius–Schur rotation in symmetric rigid categories
 
-In a symmetric rigid category `C` equipped with its canonical spherical structure
-(`TauCeti.symmetricPivotalCategory`), rotating a morphism `f : 𝟙_ C ⟶ X ⊗ Y` with
-`TauCeti.pivotalRotate` simply postcomposes `f` with the braiding `(β_ X Y).hom`
-(`TauCeti.pivotalRotate_eq_braiding`): by Frobenius reciprocity every such `f` factors through the
-coevaluation `η_ X Xᘁ`, whose rotation is `η_ X Xᘁ ≫ (β_ X Xᘁ).hom`.
+In a symmetric rigid category $`C` equipped with its canonical spherical structure
+({name}`TauCeti.symmetricPivotalCategory`), rotating a morphism
+$`f : 𝟙_C \longrightarrow X \otimes Y` with {name}`TauCeti.pivotalRotate` simply postcomposes $`f`
+with the braiding $`(\beta_{X,Y})_{\operatorname{hom}}`
+({forward}`TauCeti.pivotalRotate_eq_braiding`): by Frobenius reciprocity every such $`f` factors
+through the coevaluation $`\eta_{X, X^{\vee}}`, whose rotation is
+$`\eta_{X, X^{\vee}} \gg \beta_{X, X^{\vee}}`.
 
-Consequently, the Ng–Schauenburg operator `TauCeti.frobeniusSchurRotate V n` on
-`𝟙_ C ⟶ tensorPow V (n + 1)` is postcomposition with the cyclic shift
-`TauCeti.tensorPowShiftIso V n` (`TauCeti.frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom`), and
-`TauCeti.frobeniusSchurEnd k V n` equals
-`CategoryTheory.Linear.rightComp k (𝟙_ C) (tensorPowShiftIso V n).hom`
-(`TauCeti.frobeniusSchurEnd_eq_rightComp`).
+Consequently, the Ng–Schauenburg operator {name}`TauCeti.frobeniusSchurRotate` $`V` $`n` on
+$`𝟙_C \longrightarrow \operatorname{tensorPow}(V, n + 1)` is postcomposition with the cyclic shift
+{name}`TauCeti.tensorPowShiftIso` $`V` $`n`
+({forward}`TauCeti.frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom`), and
+{name}`TauCeti.frobeniusSchurEnd` $`k` $`V` $`n` equals
+$`\operatorname{rightComp}(k, 𝟙_C, \operatorname{tensorPowShiftIso}(V, n)_{\operatorname{hom}})`
+({forward}`TauCeti.frobeniusSchurEnd_eq_rightComp`).
 
 ## Main declarations
 
-* `TauCeti.pivotalRotate_eq_braiding`: in a symmetric rigid category,
-  `pivotalRotate f = f ≫ (β_ X Y).hom`;
-* `TauCeti.frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom`,
-  `TauCeti.frobeniusSchurEnd_eq_rightComp`, and
-  `TauCeti.frobeniusSchurIndicator_eq_trace_rightComp`: `E_V^{(n+1)}` is postcomposition with the
-  cyclic shift `tensorPowShiftIso V n`, so `ν_n(V)` is the trace of postcomposition with
-  `tensorPowShiftIso V n.natPred`.
+* {forward}`TauCeti.pivotalRotate_eq_braiding`: in a symmetric rigid category,
+  $`\operatorname{pivotalRotate}(f) = f \gg \beta_{X,Y}`;
+* {forward}`TauCeti.frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom`,
+  {forward}`TauCeti.frobeniusSchurEnd_eq_rightComp`, and
+  {forward}`TauCeti.frobeniusSchurIndicator_eq_trace_rightComp`: $`E_V^{(n+1)}` is postcomposition
+  with the cyclic shift $`\operatorname{tensorPowShiftIso}(V, n)`, so $`\nu_n(V)` is the trace of
+  postcomposition with {name}`TauCeti.tensorPowShiftIso` applied to $`V` and {name}`PNat.natPred` of
+  $`n`.
 
 ## References
 
-* S.-H. Ng, P. Schauenburg, *Higher Frobenius–Schur indicators for pivotal categories*, in
-  *Hopf algebras and generalizations*, Contemp. Math. **441** (2007), 63–90, §§4–5
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* S.-H. Ng, P. Schauenburg, _Higher Frobenius–Schur indicators for pivotal categories_, in
+  _Hopf algebras and generalizations_, Contemp. Math. *441* (2007), 63–90, §§4–5
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -52,8 +59,9 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C] [RigidCategory C]
 
-/-- In a symmetric rigid category with its canonical pivotal structure, rotating `f : 𝟙_ C ⟶ X ⊗ Y`
-postcomposes `f` with the braiding `(β_ X Y).hom`. -/
+/-- In a symmetric rigid category with its canonical pivotal structure, rotating
+$`f : 𝟙_C \longrightarrow X \otimes Y` postcomposes {lean}`f` with the braiding
+{lean}`(β_ X Y).hom`. -/
 theorem pivotalRotate_eq_braiding {X Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) :
     pivotalRotate f = f ≫ (β_ X Y).hom := by
   let g : Xᘁ ⊗ 𝟙_ C ⟶ Y := (tensorLeftHomEquiv (𝟙_ C) X Xᘁ Y).symm f
@@ -65,8 +73,8 @@ theorem pivotalRotate_eq_braiding {X Y : C} (f : 𝟙_ C ⟶ X ⊗ Y) :
     pivotalExactPairing_coevaluation_eq_braiding, Category.assoc, ← braiding_naturality_right,
     ← Category.assoc]
 
-/-- In a symmetric rigid category, `frobeniusSchurRotate V n` postcomposes with the cyclic shift
-`(tensorPowShiftIso V n).hom`. -/
+/-- In a symmetric rigid category, {lean}`frobeniusSchurRotate V n` postcomposes with the cyclic
+shift {lean}`(tensorPowShiftIso V n).hom`. -/
 theorem frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom (V : C) (n : ℕ)
     (f : 𝟙_ C ⟶ tensorPow V (n + 1)) :
     frobeniusSchurRotate V n f = f ≫ (tensorPowShiftIso V n).hom := by
@@ -76,8 +84,8 @@ section Linear
 
 variable (k : Type w) [Preadditive C] [MonoidalPreadditive C]
 
-/-- In a `k`-linear symmetric rigid category, `frobeniusSchurEnd k V n` is postcomposition with
-`(tensorPowShiftIso V n).hom`. -/
+/-- In a {lean}`k`-linear symmetric rigid category, {lean}`frobeniusSchurEnd k V n` is
+postcomposition with {lean}`(tensorPowShiftIso V n).hom`. -/
 theorem frobeniusSchurEnd_eq_rightComp [Semiring k] [Linear k C] [MonoidalLinear k C]
     (V : C) (n : ℕ) :
     frobeniusSchurEnd k V n = Linear.rightComp k (𝟙_ C) (tensorPowShiftIso V n).hom := by
@@ -85,8 +93,8 @@ theorem frobeniusSchurEnd_eq_rightComp [Semiring k] [Linear k C] [MonoidalLinear
   rw [congrFun (coe_frobeniusSchurEnd k V n) f, Linear.rightComp_apply,
     frobeniusSchurRotate_eq_comp_tensorPowShiftIso_hom]
 
-/-- In a `k`-linear symmetric rigid category, `ν_{n+1}(V)` is the trace of postcomposition with
-`(tensorPowShiftIso V n).hom` on `𝟙_ C ⟶ tensorPow V (n + 1)`. -/
+/-- In a {lean}`k`-linear symmetric rigid category, $`\nu_{n+1}(V)` is the trace of postcomposition
+with {lean}`(tensorPowShiftIso V n).hom` on {lean}`𝟙_ C ⟶ tensorPow V (n + 1)`. -/
 theorem frobeniusSchurIndicator_succPNat_eq_trace_rightComp [CommRing k] [Linear k C]
     [MonoidalLinear k C] (V : C) (n : ℕ) :
     frobeniusSchurIndicator k V n.succPNat =
@@ -94,8 +102,8 @@ theorem frobeniusSchurIndicator_succPNat_eq_trace_rightComp [CommRing k] [Linear
         (Linear.rightComp k (𝟙_ C) (tensorPowShiftIso V n).hom) := by
   rw [frobeniusSchurIndicator_succPNat, frobeniusSchurEnd_eq_rightComp]
 
-/-- In a `k`-linear symmetric rigid category, `ν_n(V)` is the trace of postcomposition with
-`(tensorPowShiftIso V n.natPred).hom` on `𝟙_ C ⟶ tensorPow V (n.natPred + 1)`. -/
+/-- In a {lean}`k`-linear symmetric rigid category, $`\nu_n(V)` is the trace of postcomposition with
+{lean}`(tensorPowShiftIso V n.natPred).hom` on {lean}`𝟙_ C ⟶ tensorPow V (n.natPred + 1)`. -/
 theorem frobeniusSchurIndicator_eq_trace_rightComp [CommRing k] [Linear k C]
     [MonoidalLinear k C] (V : C) (n : ℕ+) :
     frobeniusSchurIndicator k V n =

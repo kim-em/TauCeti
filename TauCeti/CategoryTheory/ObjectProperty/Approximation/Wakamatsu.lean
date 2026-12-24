@@ -11,6 +11,8 @@ import Mathlib.Algebra.Homology.ShortComplex.Pushout
 import TauCeti.Algebra.Homology.Ext.Efface
 import TauCeti.CategoryTheory.Exact.ExtOrthogonal.Opposite
 
+set_option doc.verso true
+
 /-!
 # Wakamatsu's lemma and special approximations
 
@@ -22,8 +24,8 @@ exact sequences with the kernel or cokernel orthogonal in every positive degree.
 
 ## References
 
-* H. Krause, *Homological Theory of Representations*, Lemma 7.1.13.
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* H. Krause, _Homological Theory of Representations_, Lemma 7.1.13.
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Lemma 1.3.
 -/
 
@@ -41,7 +43,7 @@ section
 
 variable (P : ObjectProperty C) [P.IsClosedUnderExtensions] {S : ShortComplex C}
 
-/-- A map from the first term of an extension ending in `P` to the kernel of a minimal
+/-- A map from the first term of an extension ending in {lean}`P` to the kernel of a minimal
 right approximation extends over the middle term. -/
 private theorem exists_extension_to_kernel [Mono S.f] (hS : S.Exact)
     (ha : P.IsRightApproximation S.g) (hm : TauCeti.IsRightMinimal S.g)
@@ -65,7 +67,7 @@ private theorem exists_extension_to_kernel [Mono S.f] (hS : S.Exact)
   refine ⟨hS.lift _ hz, (cancel_mono S.f).1 ?_⟩
   rw [Category.assoc, hS.lift_f, pushout.condition_assoc, hr, Category.comp_id]
 
-/-- **Wakamatsu's lemma.** The kernel of a minimal right approximation by an extension-closed
+/-- *Wakamatsu's lemma.* The kernel of a minimal right approximation by an extension-closed
 property belongs to its degree-one right Ext orthogonal. -/
 theorem wakamatsu [HasExt.{w} C] [Mono S.f] (hS : S.Exact) (ha : P.IsRightApproximation S.g)
     (hm : TauCeti.IsRightMinimal S.g) : P.extRightOrthogonal.{w} 1 S.X₁ := by

@@ -8,12 +8,14 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import TauCeti.CategoryTheory.Monoidal.Grp.Basic
 
+set_option doc.verso true
+
 /-!
 # Kernels from torsor squares of group objects
 
-If the kernel pair of `q : G ⟶ Q` is `G × N`, with its two maps given by
-`(g, n) ↦ g` and `(g, n) ↦ g i(n)`, then `i : N ⟶ G` is the categorical
-kernel of `q`. This criterion applies in any cartesian monoidal category, in particular
+If the kernel pair of $`q : G \longrightarrow Q` is $`G \times N`, with its two maps given by
+$`(g, n) \mapsto g` and $`(g, n) \mapsto g i(n)`, then $`i : N \longrightarrow G` is the categorical
+kernel of $`q`. This criterion applies in any cartesian monoidal category, in particular
 to group objects in sheaves, without assuming that quotient sections lift globally.
 -/
 

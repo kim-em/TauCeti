@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 
+set_option doc.verso true
+
 /-!
 # Internal Hom under a monoidal equivalence
 
@@ -30,8 +32,8 @@ noncomputable section
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 
-/-- An equivalence commutes with internal Hom from `A` when its tensor comparison with `A`
-is invertible. Only the tensor comparisons with this left factor are needed; there is no
+/-- An equivalence commutes with internal Hom from {lean}`A` when its tensor comparison with
+{lean}`A` is invertible. Only the tensor comparisons with this left factor are needed; there is no
 hypothesis on the unit comparison. -/
 theorem CategoryTheory.Functor.ihomComparison_isIso_of_equivalence
     (F : C ⥤ D) [F.LaxMonoidal] [F.IsEquivalence]

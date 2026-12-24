@@ -6,47 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Twisted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting a pairing twisted by an object of dimension one
 
-Let `P` be a pairing of `X` and `Y` twisted by `V` in a symmetric monoidal category
-(`TauCeti.TwistedPairing X Y V`), with coevaluation `V ⟶ X ⊗ Y` and evaluation `Y ⊗ X ⟶ V`, and
-let `W` be a right dual of `V`. Pairing the value `V` with `W` turns `P` into an ordinary pairing
-of `X` and `Y ⊗ W`, with coevaluation and evaluation
+Let $`P` be a pairing of $`X` and $`Y` twisted by $`V` in a symmetric monoidal category
+({name}`TauCeti.TwistedPairing` of $`X`, $`Y` and $`V`), with coevaluation
+$`V \longrightarrow X \otimes Y` and evaluation $`Y \otimes X \longrightarrow V`, and let $`W` be a
+right dual of $`V`. Pairing the value $`V` with $`W` turns $`P` into an ordinary pairing of $`X` and
+$`Y \otimes W`, with coevaluation and evaluation
 
-`𝟙 ⟶ V ⊗ W ⟶ (X ⊗ Y) ⊗ W ≅ X ⊗ (Y ⊗ W)`,
-`(Y ⊗ W) ⊗ X ⟶ (W ⊗ Y) ⊗ X ≅ W ⊗ (Y ⊗ X) ⟶ W ⊗ V ⟶ 𝟙`,
+$`𝟙 \longrightarrow V \otimes W \longrightarrow (X \otimes Y) \otimes W \cong X \otimes (Y \otimes W)`,
+$`(Y \otimes W) \otimes X \longrightarrow (W \otimes Y) \otimes X \cong W \otimes (Y \otimes X) \longrightarrow W \otimes V \longrightarrow 𝟙`,
 
-the second interchanging `Y` and `W` before evaluating `P` and then `W ⊗ V`. One of its zigzags
-holds for every `V`, by the zigzags of `P` and of `(V, W)`. In the other, the line of `V` closes
-into a loop around which `V` and `W` cross once: up to unitors it is `X` whiskered with the
-**dimension** `𝟙 ⟶ V ⊗ W ⟶ W ⊗ V ⟶ 𝟙` of `V`, so it is the identity when the dimension of `V` is
-the identity. When it is, `(X, Y ⊗ W)` is an exact
-pairing (`TauCeti.TwistedPairing.untwist`), and `Y ⊗ W` is a right dual of `X`; any other right
-dual of `X` is then canonically isomorphic to it (`CategoryTheory.rightDualIso`).
+the second interchanging $`Y` and $`W` before evaluating $`P` and then $`W \otimes V`. One of its
+zigzags holds for every $`V`, by the zigzags of $`P` and of $`(V, W)`. In the other, the line of
+$`V` closes into a loop around which $`V` and $`W` cross once: up to unitors it is $`X` whiskered
+with the *dimension* $`𝟙 \longrightarrow V \otimes W \longrightarrow W \otimes V \longrightarrow 𝟙`
+of $`V`, so it is the identity when the dimension of $`V` is the identity. When it is,
+$`(X, Y \otimes W)` is an exact pairing ({forward}`TauCeti.TwistedPairing.untwist`), and
+$`Y \otimes W` is a right dual of $`X`; any other right dual of $`X` is then canonically isomorphic
+to it ({name}`CategoryTheory.rightDualIso`).
 
 For complexes of modules a line of even degree has dimension one, while a line of odd degree has
-dimension `-1`. Orientation lines of Fredholm operators are paired in this way into the complex
-orientation line `V` of a tangent space of a symplectic manifold, a line of even degree, and the
-untwisted pairing identifies the second factor, tensored with the dual of `V`, with the dual of
+dimension $`-1`. Orientation lines of Fredholm operators are paired in this way into the complex
+orientation line $`V` of a tangent space of a symplectic manifold, a line of even degree, and the
+untwisted pairing identifies the second factor, tensored with the dual of $`V`, with the dual of
 the first.
 
 ## Main definitions
 
-* `TauCeti.TwistedPairing.untwist`: the exact pairing of `X` and `Y ⊗ W` obtained from a pairing
-  of `X` and `Y` twisted by `V` and a right dual `W` of `V` of dimension one.
+* {forward}`TauCeti.TwistedPairing.untwist`: the exact pairing of $`X` and $`Y \otimes W` obtained
+  from a pairing of $`X` and $`Y` twisted by $`V` and a right dual $`W` of $`V` of dimension one.
 
 ## Main results
 
-* `TauCeti.TwistedPairing.untwist_coevaluation` and `TauCeti.TwistedPairing.untwist_evaluation`:
-  the coevaluation and evaluation of the untwisted pairing.
-* `TauCeti.TwistedPairing.untwist_evaluation_eq`: the evaluation interchanges `W` and `X` and then
-  `V` and `W` instead.
+* {forward}`TauCeti.TwistedPairing.untwist_coevaluation` and
+  {forward}`TauCeti.TwistedPairing.untwist_evaluation`: the coevaluation and evaluation of the
+  untwisted pairing.
+* {forward}`TauCeti.TwistedPairing.untwist_evaluation_eq`: the evaluation interchanges $`W` and $`X`
+  and then $`V` and $`W` instead.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, _Tensor categories_, Mathematical Surveys and
   Monographs 205, AMS, 2015, Sections 2.10 and 4.7, on exact pairings, the zigzag identities and
   dimensions in symmetric categories.
 -/
@@ -64,8 +70,9 @@ namespace TwistedPairing
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [SymmetricCategory C]
 variable {X Y V : C} (P : TwistedPairing X Y V) (W : C) [ExactPairing V W]
 
-/-- The evaluation of the untwisted pairing, interchanging `Y` and `W` first, may instead
-interchange `W` and `X`, evaluate `P`, and interchange `V` and `W`. -/
+/-- The evaluation of the untwisted pairing, interchanging {lean}`Y` and {lean}`W` first, may
+instead interchange {lean}`W` and {lean}`X`, evaluate {lean}`P`, and interchange {lean}`V` and
+{lean}`W`. -/
 private theorem untwist_evaluation_aux :
     (β_ Y W).hom ▷ X ≫ (α_ W Y X).hom ≫ W ◁ P.evaluation ≫ ε_ V W =
       (α_ Y W X).hom ≫ Y ◁ (β_ W X).hom ≫ (α_ Y X W).inv ≫ P.evaluation ▷ W ≫ (β_ V W).hom ≫
@@ -77,8 +84,8 @@ private theorem untwist_evaluation_aux :
     SymmetricCategory.symmetry, MonoidalCategory.whiskerLeft_id, Category.id_comp,
     Iso.hom_inv_id_assoc]
 
-/-- Expanding `V ⊗ W` next to `Y` and then interchanging `Y` and `V` is expanding it on the other
-side of `Y` and interchanging `Y` and `W`. -/
+/-- Expanding $`V \otimes W` next to {lean}`Y` and then interchanging {lean}`Y` and {lean}`V` is
+expanding it on the other side of {lean}`Y` and interchanging {lean}`Y` and {lean}`W`. -/
 private theorem whiskerLeft_coevaluation_comp_braiding_whiskerRight :
     Y ◁ η_ V W ≫ (α_ Y V W).inv ≫ (β_ Y V).hom ▷ W =
       (β_ Y (𝟙_ C)).hom ≫ η_ V W ▷ Y ≫ (α_ V W Y).hom ≫ V ◁ (β_ W Y).hom ≫
@@ -88,7 +95,7 @@ private theorem whiskerLeft_coevaluation_comp_braiding_whiskerRight :
   rw [← Category.assoc (β_ Y (𝟙_ C)).hom, ← h]
   simp [← MonoidalCategory.whiskerLeft_comp_assoc]
 
-/-- The zigzag through `Y ⊗ W` of the untwisted pairing. It holds for every `V`. -/
+/-- The zigzag through $`Y \otimes W` of the untwisted pairing. It holds for every {lean}`V`. -/
 private theorem untwist_coevaluation_evaluation_aux :
     (Y ⊗ W) ◁ (η_ V W ≫ P.coevaluation ▷ W ≫ (α_ X Y W).hom) ≫ (α_ (Y ⊗ W) X (Y ⊗ W)).inv ≫
         ((β_ Y W).hom ▷ X ≫ (α_ W Y X).hom ≫ W ◁ P.evaluation ≫ ε_ V W) ▷ (Y ⊗ W) =
@@ -119,8 +126,8 @@ private theorem untwist_coevaluation_evaluation_aux :
       rw [SymmetricCategory.symmetry]
       monoidal
 
-/-- The zigzag through `X` of the untwisted pairing: the line of `V` closes into a loop, so it is
-the identity when `V` has dimension one. -/
+/-- The zigzag through {lean}`X` of the untwisted pairing: the line of {lean}`V` closes into a loop,
+so it is the identity when {lean}`V` has dimension one. -/
 private theorem untwist_evaluation_coevaluation_aux
     (hV : η_ V W ≫ (β_ V W).hom ≫ ε_ V W = 𝟙 (𝟙_ C)) :
     (η_ V W ≫ P.coevaluation ▷ W ≫ (α_ X Y W).hom) ▷ X ≫ (α_ X (Y ⊗ W) X).hom ≫
@@ -149,10 +156,13 @@ private theorem untwist_evaluation_coevaluation_aux
       rw [hV]
       monoidal
 
-/-- **Untwisting a pairing.** A pairing `P` of `X` and `Y` twisted by `V`, and a right dual `W` of
-`V` whose dimension `𝟙 ⟶ V ⊗ W ⟶ W ⊗ V ⟶ 𝟙` is the identity, give an exact pairing of `X` and
-`Y ⊗ W`. Its coevaluation is `𝟙 ⟶ V ⊗ W ⟶ (X ⊗ Y) ⊗ W ≅ X ⊗ (Y ⊗ W)`, and its evaluation
-interchanges `Y` and `W`, evaluates `P` and then evaluates `W ⊗ V`. -/
+/-- *Untwisting a pairing.* A pairing {lean}`P` of {lean}`X` and {lean}`Y` twisted by {lean}`V`, and
+a right dual {lean}`W` of {lean}`V` whose dimension
+$`𝟙 \longrightarrow V \otimes W \longrightarrow W \otimes V \longrightarrow 𝟙` is the identity, give
+an exact pairing of {lean}`X` and $`Y \otimes W`. Its coevaluation is
+$`𝟙 \longrightarrow V \otimes W \longrightarrow (X \otimes Y) \otimes W \cong X \otimes (Y \otimes W)`,
+and its evaluation interchanges {lean}`Y` and {lean}`W`, evaluates {lean}`P` and then evaluates
+$`W \otimes V`. -/
 @[instance_reducible]
 def untwist (hV : η_ V W ≫ (β_ V W).hom ≫ ε_ V W = 𝟙 (𝟙_ C)) : ExactPairing X (Y ⊗ W) where
   coevaluation' := η_ V W ≫ P.coevaluation ▷ W ≫ (α_ X Y W).hom
@@ -162,21 +172,22 @@ def untwist (hV : η_ V W ≫ (β_ V W).hom ≫ ε_ V W = 𝟙 (𝟙_ C)) : Exac
 
 variable (hV : η_ V W ≫ (β_ V W).hom ≫ ε_ V W = 𝟙 (𝟙_ C))
 
-/-- The coevaluation of the untwisted pairing expands `V ⊗ W` and then `V` into `X ⊗ Y`. -/
+/-- The coevaluation of the untwisted pairing expands $`V \otimes W` and then {lean}`V` into
+$`X \otimes Y`. -/
 theorem untwist_coevaluation :
     @ExactPairing.coevaluation _ _ _ X (Y ⊗ W) (P.untwist W hV) =
       η_ V W ≫ P.coevaluation ▷ W ≫ (α_ X Y W).hom :=
   (rfl)
 
-/-- The evaluation of the untwisted pairing interchanges `Y` and `W`, evaluates `P` and then
-evaluates `W ⊗ V`. -/
+/-- The evaluation of the untwisted pairing interchanges {lean}`Y` and {lean}`W`, evaluates
+{lean}`P` and then evaluates $`W \otimes V`. -/
 theorem untwist_evaluation :
     @ExactPairing.evaluation _ _ _ X (Y ⊗ W) (P.untwist W hV) =
       (β_ Y W).hom ▷ X ≫ (α_ W Y X).hom ≫ W ◁ P.evaluation ≫ ε_ V W :=
   (rfl)
 
-/-- The evaluation of the untwisted pairing may instead interchange `W` and `X`, evaluate `P`, and
-interchange `V` and `W` before evaluating `W ⊗ V`. -/
+/-- The evaluation of the untwisted pairing may instead interchange {lean}`W` and {lean}`X`,
+evaluate {lean}`P`, and interchange {lean}`V` and {lean}`W` before evaluating $`W \otimes V`. -/
 theorem untwist_evaluation_eq :
     @ExactPairing.evaluation _ _ _ X (Y ⊗ W) (P.untwist W hV) =
       (α_ Y W X).hom ≫ Y ◁ (β_ W X).hom ≫ (α_ Y X W).inv ≫ P.evaluation ▷ W ≫ (β_ V W).hom ≫

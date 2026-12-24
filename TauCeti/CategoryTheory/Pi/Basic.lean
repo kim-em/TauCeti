@@ -9,17 +9,21 @@ public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of functors
 
-For families of functors `G i : A i ⥤ B i`, the product functor `Functor.pi G` is fully faithful
-when every `G i` is (`CategoryTheory.Functor.FullyFaithful.pi`), and essentially surjective when
-every `G i` is (`CategoryTheory.Functor.essSurj_pi`). The automorphism group of an object of a
-product category is the product of the automorphism groups of its components
-(`CategoryTheory.Pi.autMulEquiv`). Any functor out of a product category sends a tuple of
-identities to the identity (`CategoryTheory.Functor.map_pi_id`) and a tuple of composites to the
-composite of the images (`CategoryTheory.Functor.map_pi_comp`).
+For families of functors $`G(i) : A(i) \to B(i)`, the product functor
+{name (full := CategoryTheory.Functor.pi)}`Functor.pi` $`G` is fully faithful when every $`G(i)` is
+({forward}`CategoryTheory.Functor.FullyFaithful.pi`), and essentially surjective when every $`G(i)`
+is ({forward}`CategoryTheory.Functor.essSurj_pi`). The automorphism group of an object of a product
+category is the product of the automorphism groups of its components
+({forward}`CategoryTheory.Pi.autMulEquiv`). Any functor out of a product category sends a tuple of
+identities to the identity ({forward}`CategoryTheory.Functor.map_pi_id`) and a tuple of composites
+to the composite of the images ({forward}`CategoryTheory.Functor.map_pi_comp`).
 -/
 
 @[expose] public section
@@ -60,10 +64,12 @@ end CategoryTheory
 
 end
 
-/-! ### Automorphisms in a product category
+/-! ## Automorphisms in a product category
 
-`Pi.autMulEquiv` is not exposed: it is computed by `Pi.autMulEquiv_apply_asIso` and
-`Pi.autMulEquiv_symm_apply_asIso`. -/
+{forward (full := CategoryTheory.Pi.autMulEquiv)}`Pi.autMulEquiv` is not exposed: it is computed by
+{forward (full := CategoryTheory.Pi.autMulEquiv_apply_asIso)}`Pi.autMulEquiv_apply_asIso` and
+{forward (full := CategoryTheory.Pi.autMulEquiv_symm_apply_asIso)}`Pi.autMulEquiv_symm_apply_asIso`.
+-/
 
 public section
 
@@ -71,8 +77,8 @@ namespace CategoryTheory
 
 variable {I : Type*} {A : I → Type*} [∀ i, Category (A i)]
 
-/-- The automorphisms of an object `X` of a product category are the families of automorphisms of
-its components `X i`. -/
+/-- The automorphisms of an object {lean}`X` of a product category are the families of automorphisms
+of its components $`X(i)`. -/
 def Pi.autMulEquiv (X : ∀ i, A i) : Aut X ≃* ∀ i, Aut (X i) where
   toFun e i := .of (Pi.isoApp e.asIso i)
   invFun e := .of (Pi.isoMk fun i ↦ (e i).asIso)
@@ -80,7 +86,8 @@ def Pi.autMulEquiv (X : ∀ i, A i) : Aut X ≃* ∀ i, Aut (X i) where
   right_inv _ := rfl
   map_mul' _ _ := rfl
 
-/-- The components of the family of automorphisms of an automorphism `e` are its components. -/
+/-- The components of the family of automorphisms of an automorphism {lean}`e` are its components.
+-/
 @[simp]
 lemma Pi.autMulEquiv_apply_asIso (X : ∀ i, A i) (e : Aut X) (i : I) :
     (Pi.autMulEquiv X e i).asIso = Pi.isoApp e.asIso i :=

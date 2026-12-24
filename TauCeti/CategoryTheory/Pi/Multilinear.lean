@@ -9,34 +9,39 @@ public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import TauCeti.CategoryTheory.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear functors out of a product of categories
 
-Let `C : J → Type*` be a family of `R`-linear categories and `D` an `R`-linear category. A morphism
-`X ⟶ Y` of the product category `∀ j, C j` is a tuple of morphisms `X j ⟶ Y j`, so the action of a
-functor `Φ : (∀ j, C j) ⥤ D` on morphisms is a function of several variables. The functor is
-`R`-multilinear (`CategoryTheory.Functor.Multilinear`) when this function is `R`-linear in each
-entry of the tuple, the others being fixed. Tensor products of several variables, such as the
-`n`-fold tensor functor of a linear functor into a monoidal category with bilinear tensor product,
-are the motivating examples.
+Let $`C : J \to \operatorname{Type}^*` be a family of $`R`-linear categories and $`D` an $`R`-linear
+category. A morphism $`X \longrightarrow Y` of the product category $`\forall j,\ C(j)` is a tuple
+of morphisms $`X j \longrightarrow Y j`, so the action of a functor
+$`\Phi : (\forall j,\ C(j)) \to D` on morphisms is a function of several variables. The functor is
+$`R`-multilinear ({forward}`CategoryTheory.Functor.Multilinear`) when this function is $`R`-linear
+in each entry of the tuple, the others being fixed. Tensor products of several variables, such as
+the $`n`-fold tensor functor of a linear functor into a monoidal category with bilinear tensor
+product, are the motivating examples.
 
-For such a functor, `Φ.map` is bundled as a multilinear map
-(`CategoryTheory.Functor.mapMultilinearMap`), so that Mathlib's API for multilinear maps applies:
-`Φ.map` sends a tuple of sums to the sum over all choices of one summand in each entry
-(`MultilinearMap.map_sum`), and vanishes on tuples with a zero entry
-(`MultilinearMap.map_coord_zero`). It sends a tuple of scalar multiples of identities to the
-product of the scalars (`CategoryTheory.Functor.map_pi_smul_id`). These are the computations
-through which a natural transformation between multilinear functors is determined by, and can be
-built from, its components at tuples of simple objects.
+For such a functor, the action $`\Phi` on morphisms is bundled as a multilinear map
+({forward}`CategoryTheory.Functor.mapMultilinearMap`), so that Mathlib's API for multilinear maps
+applies: the action $`\Phi` on morphisms sends a tuple of sums to the sum over all choices of one
+summand in each entry ({name}`MultilinearMap.map_sum`), and vanishes on tuples with a zero entry
+({name}`MultilinearMap.map_coord_zero`). It sends a tuple of scalar multiples of identities to the
+product of the scalars ({forward}`CategoryTheory.Functor.map_pi_smul_id`). These are the
+computations through which a natural transformation between multilinear functors is determined by,
+and can be built from, its components at tuples of simple objects.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.Multilinear`: a functor out of a product category that is `R`-linear
-  in each entry of a tuple of morphisms;
-* `CategoryTheory.Functor.mapMultilinearMap`: its action on morphisms, as a multilinear map;
-* `CategoryTheory.Functor.instMultilinearComp`: multilinearity is preserved by composing with an
-  `R`-linear functor.
+* {forward}`CategoryTheory.Functor.Multilinear`: a functor out of a product category that is
+  $`R`-linear in each entry of a tuple of morphisms;
+* {forward}`CategoryTheory.Functor.mapMultilinearMap`: its action on morphisms, as a multilinear
+  map;
+* {forward}`CategoryTheory.Functor.instMultilinearComp`: multilinearity is preserved by composing
+  with an $`R`-linear functor.
 -/
 
 public section
@@ -53,24 +58,24 @@ variable (R : Type*) [Semiring R] {J : Type w} {C : J → Type u₁} [∀ j, Cat
   [∀ j, Preadditive (C j)] [∀ j, CategoryTheory.Linear R (C j)]
   {D : Type u₂} [Category.{v₂} D] [Preadditive D] [CategoryTheory.Linear R D]
 
-/-- A functor `Φ : (∀ j, C j) ⥤ D` out of a product of `R`-linear categories is `R`-multilinear
-when its action on morphisms is `R`-linear in each entry of a tuple of morphisms, the other
-entries being fixed. -/
+/-- A functor {lean}`Φ : (∀ j, C j) ⥤ D` out of a product of {lean}`R`-linear categories is
+{lean}`R`-multilinear when its action on morphisms is {lean}`R`-linear in each entry of a tuple of
+morphisms, the other entries being fixed. -/
 class Multilinear (Φ : (∀ j, C j) ⥤ D) : Prop where
-  /-- `Φ.map` is additive in each entry of a tuple of morphisms. -/
+  /-- {lean}`Φ.map` is additive in each entry of a tuple of morphisms. -/
   map_update_add [DecidableEq J] {X Y : ∀ j, C j} (f : ∀ j, X j ⟶ Y j) (j : J)
     (g h : X j ⟶ Y j) :
     Φ.map (Function.update f j (g + h)) =
       Φ.map (Function.update f j g) + Φ.map (Function.update f j h)
-  /-- `Φ.map` commutes with scalar multiplication in each entry of a tuple of morphisms. -/
+  /-- {lean}`Φ.map` commutes with scalar multiplication in each entry of a tuple of morphisms. -/
   map_update_smul [DecidableEq J] {X Y : ∀ j, C j} (f : ∀ j, X j ⟶ Y j) (j : J) (r : R)
     (g : X j ⟶ Y j) :
     Φ.map (Function.update f j (r • g)) = r • Φ.map (Function.update f j g)
 
 variable (Φ : (∀ j, C j) ⥤ D) [Φ.Multilinear R]
 
-/-- The action on morphisms of an `R`-multilinear functor, as a multilinear map from tuples of
-morphisms `X j ⟶ Y j` to morphisms `Φ.obj X ⟶ Φ.obj Y`. -/
+/-- The action on morphisms of an {lean}`R`-multilinear functor, as a multilinear map from tuples of
+morphisms $`X j \longrightarrow Y j` to morphisms {lean}`Φ.obj X ⟶ Φ.obj Y`. -/
 def mapMultilinearMap (X Y : ∀ j, C j) :
     (∀ j, X j ⟶ Y j) →ₘₗ[R] (Φ.obj X ⟶ Φ.obj Y) where
   toFun f := Φ.map f
@@ -82,8 +87,8 @@ theorem mapMultilinearMap_apply (X Y : ∀ j, C j) (f : ∀ j, X j ⟶ Y j) :
     Φ.mapMultilinearMap R X Y f = Φ.map f :=
   (rfl)
 
-/-- Composing an `R`-multilinear functor with an `R`-linear functor gives an `R`-multilinear
-functor. -/
+/-- Composing an {lean}`R`-multilinear functor with an {lean}`R`-linear functor gives an
+{lean}`R`-multilinear functor. -/
 instance instMultilinearComp {E : Type u₃} [Category.{v₃} E] [Preadditive E]
     [CategoryTheory.Linear R E] (G : D ⥤ E) [G.Additive] [G.Linear R] : (Φ ⋙ G).Multilinear R where
   map_update_add f j g h := by
@@ -100,8 +105,8 @@ variable {R : Type*} [CommSemiring R] {J : Type w} [Fintype J] {C : J → Type u
   {D : Type u₂} [Category.{v₂} D] [Preadditive D] [CategoryTheory.Linear R D]
   (Φ : (∀ j, C j) ⥤ D) [Φ.Multilinear R]
 
-/-- An `R`-multilinear functor sends a tuple of scalar multiples of identities to the product of
-the scalars times the identity. -/
+/-- An {lean}`R`-multilinear functor sends a tuple of scalar multiples of identities to the product
+of the scalars times the identity. -/
 @[simp]
 theorem map_pi_smul_id (X : ∀ j, C j) (c : J → R) :
     Φ.map (fun j ↦ c j • 𝟙 (X j)) = (∏ j, c j) • 𝟙 (Φ.obj X) := by

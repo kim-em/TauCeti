@@ -23,6 +23,9 @@ public import TauCeti.CategoryTheory.Preadditive.Mono
 
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties and linear structures of additive functors
@@ -30,69 +33,76 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 This file collects closure properties of additive functors inside functor categories, and the
 linear structure on additive functors out of a linear category.
 
-A biproduct `⨁ P` of functors `P j : C ⥤ D` into a preadditive category acts on a morphism `a` as
-the sum over `j` of the projection to `P j`, the action of `P j` on `a`, and the inclusion of
-`P j` (`CategoryTheory.biproduct_functor_map_eq_sum`). So a finite biproduct, and hence a finite
-coproduct, of additive functors is additive. A quotient of an additive functor
-`C ⥤ AddCommGrpCat` is additive, since every element of its values lifts to the additive functor.
+A biproduct $`\bigoplus P` of functors $`P(j) : C \to D` into a preadditive category acts on a
+morphism $`a` as the sum over $`j` of the projection to $`P(j)`, the action of $`P(j)` on $`a`, and
+the inclusion of $`P(j)` ({forward}`CategoryTheory.biproduct_functor_map_eq_sum`). So a finite
+biproduct, and hence a finite coproduct, of additive functors is additive. A quotient of an additive
+functor from $`C` to {name}`AddCommGrpCat` is additive, since every element of its values lifts to
+the additive functor.
 
 Kernels, cokernels and (co)limits in a functor category are computed pointwise, so a (co)limit
-of additive functors is again additive. Hence the additive functors `D ⥤ A` into a preadditive
-category `A` contain zero and are closed under kernels, cokernels, and all limits and colimits
-that exist in `A`. They are also closed under every finite product that exists in `D ⥤ A`, since
+of additive functors is again additive. Hence the additive functors $`D \to A` into a preadditive
+category $`A` contain zero and are closed under kernels, cokernels, and all limits and colimits
+that exist in $`A`. They are also closed under every finite product that exists in $`D \to A`, since
 such a product is a biproduct and the additive evaluation functors preserve it.
 In particular, additive functors have filtered colimits when the target does.
 
-Colimits of a shape `J` are exact in `D ⥤+ A` when they are exact in a target `A` with finite
-limits. For the ordinary functor category `D ⥤ A` this is Mathlib's instance in
-`Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/FunctorCategory.lean`, which is the pointwise
-step. The inclusion `D ⥤+ A ⥤ D ⥤ A` of the additive full subcategory is fully faithful and
-preserves finite limits and colimits of shape `J`, so Mathlib's
-`CategoryTheory.HasExactColimitsOfShape.domain_of_functor` transfers the result through it. For
-filtered shapes this gives AB5 for `D ⥤+ A` when `A` satisfies AB5.
+Colimits of a shape $`J` are exact in $`D \to^{+} A` when they are exact in a target $`A` with
+finite limits. For the ordinary functor category $`D \to A` this is Mathlib's instance in
+{module}`Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory`, which is the pointwise
+step. The inclusion $`(D \to^{+} A) \to (D \to A)` of the additive full subcategory is fully
+faithful and preserves finite limits and colimits of shape $`J`, so Mathlib's
+{name}`CategoryTheory.HasExactColimitsOfShape.domain_of_functor` transfers the result through it.
+For filtered shapes this gives AB5 for $`D \to^{+} A` when $`A` satisfies AB5.
 
-When `D` is linear over a ring `R`, so is the category `D ⥤+ A` of additive functors into any
-preadditive `A`, with `r ∈ R` acting on `φ : F ⟶ G` by `φ ≫ G(r • 𝟙)` ([Mitchell, §11]). This
-structure is a definition, not an instance: at `R = ℤ` it agrees with the canonical action of the
-abelian groups `F ⟶ G` only propositionally, and when `A` is `R`-linear the action through the
-target is different.
+When $`D` is linear over a ring $`R`, so is the category $`D \to^{+} A` of additive functors into
+any preadditive $`A`, with $`r \in R` acting on $`\varphi : F \longrightarrow G` by
+$`\varphi \gg G(r \cdot 𝟙)` (\[Mitchell, §11\]). This structure is a definition, not an instance: at
+$`R = \mathbb{Z}` it agrees with the canonical action of the abelian groups $`F \longrightarrow G`
+only propositionally, and when $`A` is $`R`-linear the action through the target is different.
 
 ## Main definitions
 
-* `CategoryTheory.Equivalence.additiveCongrLeft`: precomposition with the inverse of an additive
-  equivalence induces an equivalence of additive functor categories.
-* `CategoryTheory.AdditiveFunctor.smulEnd R r G : G ⟶ G`: the action of `r ∈ R` on an additive
-  functor `G` out of an `R`-linear category.
-* `CategoryTheory.AdditiveFunctor.sourceToCatCenter R : R →+* CatCenter (D ⥤+ A)`: this action as
-  a ring homomorphism into the center.
-* `CategoryTheory.AdditiveFunctor.sourceLinear R : Linear R (D ⥤+ A)`: the `R`-linear structure
-  induced by an `R`-linear source, for a ring `R`.
+* {forward}`CategoryTheory.Equivalence.additiveCongrLeft`: precomposition with the inverse of an
+  additive equivalence induces an equivalence of additive functor categories.
+* {forward}`CategoryTheory.AdditiveFunctor.smulEnd` $`(R, r, G) : G \longrightarrow G`: the action
+  of $`r \in R` on an additive functor $`G` out of an $`R`-linear category.
+* {forward}`CategoryTheory.AdditiveFunctor.sourceToCatCenter` $`R`, a ring homomorphism from $`R` to
+  {name}`CategoryTheory.CatCenter` of $`D \to^{+} A`: this action as a ring homomorphism into the
+  center.
+* {forward}`CategoryTheory.AdditiveFunctor.sourceLinear` $`R`, a {name}`CategoryTheory.Linear` $`R`
+  structure on $`D \to^{+} A`: the $`R`-linear structure induced by an $`R`-linear source, for a
+  ring $`R`.
 
 ## Main results
 
-* `CategoryTheory.biproduct_functor_map_eq_sum`: the action of a biproduct of functors on
+* {forward}`CategoryTheory.biproduct_functor_map_eq_sum`: the action of a biproduct of functors on
   morphisms.
-* `CategoryTheory.Functor.additive_biproduct`, `CategoryTheory.Functor.additive_sigma`: finite
-  biproducts and finite coproducts of additive functors are additive.
-* `CategoryTheory.Functor.additive_of_epi_app` and `CategoryTheory.Functor.additive_of_mono`:
-  quotients of additive functors by pointwise epimorphisms, and subfunctors of additive functors,
-  are additive; `CategoryTheory.Functor.additive_of_epi` is the case of an epimorphism of functors
-  to abelian groups.
-* `CategoryTheory.AdditiveFunctor.simple_obj_iff`: simplicity can be checked in the ambient
+* {forward}`CategoryTheory.Functor.additive_biproduct`,
+  {forward}`CategoryTheory.Functor.additive_sigma`: finite biproducts and finite coproducts of
+  additive functors are additive.
+* {forward}`CategoryTheory.Functor.additive_of_epi_app` and
+  {forward}`CategoryTheory.Functor.additive_of_mono`: quotients of additive functors by pointwise
+  epimorphisms, and subfunctors of additive functors, are additive;
+  {forward}`CategoryTheory.Functor.additive_of_epi` is the case of an epimorphism of functors to
+  abelian groups.
+* {forward}`CategoryTheory.AdditiveFunctor.simple_obj_iff`: simplicity can be checked in the ambient
   functor category.
-* `TauCeti.additiveFunctor_isClosedUnderLimitsOfShape`,
-  `TauCeti.additiveFunctor_isClosedUnderColimitsOfShape`: additive functors are closed under the
-  limits and colimits of the target, together with instances for zero, kernels, cokernels and
-  all existing finite products.
-* `CategoryTheory.AdditiveFunctor.sourceLinear_smul_eq_comp_smulEnd`: in `sourceLinear R`, the
-  scalar `r` acts on `φ : F ⟶ G` as `φ ≫ smulEnd R r G`.
-* `CategoryTheory.AdditiveFunctor.sourceLinear_smul_int`,
-  `CategoryTheory.AdditiveFunctor.smulEnd_int`, `CategoryTheory.AdditiveFunctor.smulEnd_nat`: at
-  `ℤ` and `ℕ` the source action is the canonical multiple.
+* {forward}`TauCeti.additiveFunctor_isClosedUnderLimitsOfShape`,
+  {forward}`TauCeti.additiveFunctor_isClosedUnderColimitsOfShape`: additive functors are closed
+  under the limits and colimits of the target, together with instances for zero, kernels, cokernels
+  and all existing finite products.
+* {forward}`CategoryTheory.AdditiveFunctor.sourceLinear_smul_eq_comp_smulEnd`: in
+  {forward}`CategoryTheory.AdditiveFunctor.sourceLinear` $`R`, the scalar $`r` acts on
+  $`\varphi : F \longrightarrow G` as $`\varphi \gg \operatorname{smulEnd}(R, r, G)`.
+* {forward}`CategoryTheory.AdditiveFunctor.sourceLinear_smul_int`,
+  {forward}`CategoryTheory.AdditiveFunctor.smulEnd_int`,
+  {forward}`CategoryTheory.AdditiveFunctor.smulEnd_nat`: at $`\mathbb{Z}` and $`\mathbb{N}` the
+  source action is the canonical multiple.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §11.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §11.
 -/
 
 public section
@@ -105,8 +115,8 @@ namespace CategoryTheory
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] [Preadditive D]
 
-/-- A biproduct `⨁ P` of functors acts on a morphism `a` as the sum, over the summands, of the
-projection, the action of the summand on `a`, and the inclusion. -/
+/-- A biproduct $`\bigoplus P` of functors acts on a morphism {lean}`a` as the sum, over the
+summands, of the projection, the action of the summand on {lean}`a`, and the inclusion. -/
 theorem biproduct_functor_map_eq_sum {J : Type*} [Fintype J] (P : J → C ⥤ D) [HasBiproduct P]
     {Z W : C} (a : Z ⟶ W) :
     (⨁ P).map a = ∑ j, (biproduct.π P j).app Z ≫ (P j).map a ≫ (biproduct.ι P j).app W := by
@@ -149,7 +159,7 @@ theorem additive_of_epi_app {F G : C ⥤ D} [F.Additive]
     apply (cancel_epi (q.app X)).mp
     simp only [Preadditive.comp_add, ← q.naturality, Functor.map_add, Preadditive.add_comp]
 
-/-- A quotient of an additive functor `C ⥤ AddCommGrpCat` by an epimorphism of functors is
+/-- A quotient of an additive functor {lean}`C ⥤ AddCommGrpCat` by an epimorphism of functors is
 additive: an epimorphism of functors to abelian groups is a pointwise epimorphism. -/
 theorem additive_of_epi {F G : C ⥤ AddCommGrpCat.{v}} [F.Additive] (q : F ⟶ G) [Epi q] :
     G.Additive :=
@@ -165,9 +175,9 @@ section Closure
 
 variable {D : Type*} [Category* D] [Preadditive D] {A : Type*} [Category* A] [Preadditive A]
 
-/-- A limit of additive functors is additive when evaluation at each object of `D` preserves
-limits of shape `J`: then `F.map (f + g)` is detected by its composites with the projections of
-the pointwise limit. -/
+/-- A limit of additive functors is additive when evaluation at each object of {lean}`D` preserves
+limits of shape {lean}`J`: then $`F(f + g)` is detected by its composites with the projections
+of the pointwise limit. -/
 theorem additiveFunctor_isClosedUnderLimitsOfShape_of_preserves (J : Type*) [Category* J]
     [∀ Y : D, PreservesLimitsOfShape J ((evaluation D A).obj Y)] :
     (additiveFunctor D A).IsClosedUnderLimitsOfShape J where
@@ -181,13 +191,13 @@ theorem additiveFunctor_isClosedUnderLimitsOfShape_of_preserves (J : Type*) [Cat
     simp only [Functor.mapCone_π_app, evaluation_obj_map, Preadditive.add_comp, hn,
       Functor.map_add, Preadditive.comp_add]
 
-/-- A limit of additive functors is additive: limits in `D ⥤ A` are computed pointwise. -/
+/-- A limit of additive functors is additive: limits in {lean}`D ⥤ A` are computed pointwise. -/
 instance additiveFunctor_isClosedUnderLimitsOfShape (J : Type*) [Category* J]
     [HasLimitsOfShape J A] : (additiveFunctor D A).IsClosedUnderLimitsOfShape J :=
   additiveFunctor_isClosedUnderLimitsOfShape_of_preserves J
 
-/-- A colimit of additive functors is additive: colimits in `D ⥤ A` are computed pointwise, so
-`F.map (f + g)` is detected by its composites with the injections of the pointwise colimit. -/
+/-- A colimit of additive functors is additive: colimits in {lean}`D ⥤ A` are computed pointwise, so
+$`F(f + g)` is detected by its composites with the injections of the pointwise colimit. -/
 instance additiveFunctor_isClosedUnderColimitsOfShape (J : Type*) [Category* J]
     [HasColimitsOfShape J A] : (additiveFunctor D A).IsClosedUnderColimitsOfShape J where
   colimitsOfShape_le := by
@@ -214,19 +224,19 @@ instance [HasColimitsOfSize.{w, w'} A] : HasColimitsOfSize.{w, w'} (D ⥤+ A) wh
 instance [HasFilteredColimitsOfSize.{w, w'} A] : HasFilteredColimitsOfSize.{w, w'} (D ⥤+ A) where
   HasColimitsOfShape _ _ _ := inferInstance
 
-/-- Colimits of shape `J` of additive functors are exact if they are exact in a target with
-finite limits. Mathlib's instance for the functor category `D ⥤ A`
-(`Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/FunctorCategory.lean`) gives exactness
-pointwise, and `HasExactColimitsOfShape.domain_of_functor` transfers it through the inclusion of
-the full subcategory of additive functors, which preserves finite limits and colimits of shape
-`J`. -/
+/-- Colimits of shape {lean}`J` of additive functors are exact if they are exact in a target with
+finite limits. Mathlib's instance for the functor category {lean}`D ⥤ A`
+({module}`Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory`) gives exactness
+pointwise, and {name}`HasExactColimitsOfShape.domain_of_functor` transfers it through the inclusion
+of the full subcategory of additive functors, which preserves finite limits and colimits of shape
+{lean}`J`. -/
 instance hasExactColimitsOfShape_additiveFunctor (J : Type*) [Category* J] [HasFiniteLimits A]
     [HasColimitsOfShape J A] [HasExactColimitsOfShape J A] :
     HasExactColimitsOfShape J (D ⥤+ A) :=
   HasExactColimitsOfShape.domain_of_functor J (additiveFunctor D A).ι
 
 /-- Filtered colimits of additive functors are exact if they are exact in a target with finite
-limits: apply `hasExactColimitsOfShape_additiveFunctor` to each filtered shape. -/
+limits: apply {name}`hasExactColimitsOfShape_additiveFunctor` to each filtered shape. -/
 noncomputable instance [HasFiniteLimits A] [HasFilteredColimitsOfSize.{w, w'} A]
     [AB5OfSize.{w, w'} A] : AB5OfSize.{w, w'} (D ⥤+ A) where
   ofShape J _ _ := hasExactColimitsOfShape_additiveFunctor J
@@ -247,9 +257,9 @@ instance [HasCoequalizers A] : (additiveFunctor D A).IsClosedUnderCokernels wher
     rintro _ ⟨f, k, hk, hX, hY⟩
     exact (additiveFunctor D A).prop_of_isColimit hk (by rintro (_ | _) <;> assumption)
 
-/-- A finite product of additive functors is additive, whenever it exists in `D ⥤ A`. A finite
-product in the preadditive category `D ⥤ A` is a biproduct, so the additive evaluation functors
-preserve it, even when `A` lacks other finite products. -/
+/-- A finite product of additive functors is additive, whenever it exists in {lean}`D ⥤ A`. A finite
+product in the preadditive category {lean}`D ⥤ A` is a biproduct, so the additive evaluation
+functors preserve it, even when {lean}`A` lacks other finite products. -/
 instance : (additiveFunctor D A).IsClosedUnderFiniteProducts where
   isClosedUnderLimitsOfShape _ _ := additiveFunctor_isClosedUnderLimitsOfShape_of_preserves _
 
@@ -297,34 +307,34 @@ section Semiring
 
 variable (R : Type*) [Semiring R] [Linear R D]
 
-/-- The action of `r ∈ R` on an additive functor `G` out of an `R`-linear category: the
-endomorphism of `G` whose component at `X` is `G(r • 𝟙 X)`. -/
+/-- The action of $`r \in R` on an additive functor {lean}`G` out of an {lean}`R`-linear category:
+the endomorphism of {lean}`G` whose component at $`X` is $`G(r \cdot 𝟙 X)`. -/
 def smulEnd (r : R) (G : D ⥤+ A) : G ⟶ G :=
   ObjectProperty.homMk
     { app X := G.obj.map (r • 𝟙 X)
       naturality X Y f := by rw [← G.obj.map_comp, ← G.obj.map_comp, Linear.smul_comp,
         Linear.comp_smul, Category.id_comp, Category.comp_id] }
 
-/-- The component of `smulEnd R r G` at `X` is `G(r • 𝟙 X)`. -/
+/-- The component of {lean}`smulEnd R r G` at {lean}`X` is $`G(r \cdot 𝟙 X)`. -/
 @[simp]
 theorem smulEnd_hom_app (r : R) (G : D ⥤+ A) (X : D) :
     (smulEnd R r G).hom.app X = G.obj.map (r • 𝟙 X) := by
   simp [smulEnd]
 
-/-- The action of `r ∈ R` commutes with every morphism of additive functors. -/
+/-- The action of $`r \in R` commutes with every morphism of additive functors. -/
 @[reassoc]
 theorem comp_smulEnd (r : R) {F G : D ⥤+ A} (φ : F ⟶ G) :
     φ ≫ smulEnd R r G = smulEnd R r F ≫ φ := by
   ext X : 3
   exact (φ.hom.naturality _).symm
 
-/-- The unit of `R` acts as the identity. -/
+/-- The unit of {lean}`R` acts as the identity. -/
 @[simp]
 theorem smulEnd_one (G : D ⥤+ A) : smulEnd R 1 G = 𝟙 G := by
   ext X : 3
   simp
 
-/-- The action of `r * s` is the action of `s` followed by the action of `r`. -/
+/-- The action of $`r \cdot s` is the action of {lean}`s` followed by the action of {lean}`r`. -/
 theorem smulEnd_mul (r s : R) (G : D ⥤+ A) :
     smulEnd R (r * s) G = smulEnd R s G ≫ smulEnd R r G := by
   ext X : 3
@@ -344,8 +354,9 @@ theorem smulEnd_zero (G : D ⥤+ A) : smulEnd R 0 G = 0 := by
   ext X : 3
   simp
 
-/-- The action of an `R`-linear source on additive functors, as a ring homomorphism into the
-center of `D ⥤+ A`: the central element attached to `r` has component `smulEnd R r G` at `G`. -/
+/-- The action of an {lean}`R`-linear source on additive functors, as a ring homomorphism into the
+center of {lean}`D ⥤+ A`: the central element attached to $`r` has component {name}`smulEnd` applied
+to $`R`, $`r` and $`G` at $`G`. -/
 def sourceToCatCenter : R →+* CatCenter (D ⥤+ A) where
   toFun r := .of { app G := smulEnd R r G, naturality _ _ φ := comp_smulEnd R r φ }
   map_one' := CatCenter.ext _ _ fun G ↦ smulEnd_one R G
@@ -353,7 +364,8 @@ def sourceToCatCenter : R →+* CatCenter (D ⥤+ A) where
   map_zero' := CatCenter.ext _ _ fun G ↦ smulEnd_zero R G
   map_add' r s := CatCenter.ext _ _ fun G ↦ smulEnd_add R r s G
 
-/-- The component of `sourceToCatCenter R r` at `G` is `smulEnd R r G`. -/
+/-- The component of {name}`sourceToCatCenter` applied to {lean}`R` and {lean}`r` at {lean}`G` is
+{lean}`smulEnd R r G`. -/
 @[simp]
 theorem sourceToCatCenter_app (r : R) (G : D ⥤+ A) :
     (sourceToCatCenter R r).app G = smulEnd R r G := by
@@ -366,18 +378,25 @@ section Ring
 
 variable (R : Type*) [Ring R] [Linear R D]
 
-/-- The `R`-linear structure on `D ⥤+ A` coming from the `R`-linear source `D`: `r ∈ R` acts on
-`φ : F ⟶ G` by `φ ≫ smulEnd R r G`, with components `φ_X ≫ G(r • 𝟙 X)` ([Mitchell, §11]). It is
-`Linear.ofRingMorphism` applied to `sourceToCatCenter R`.
+/-- The {lean}`R`-linear structure on {lean}`D ⥤+ A` coming from the {lean}`R`-linear source
+{lean}`D`: $`r \in R` acts on $`\varphi : F \longrightarrow G` by
+$`\varphi \gg \operatorname{smulEnd}(R, r, G)`, with components $`\varphi_X \gg G(r \cdot 𝟙 X)`
+(\[Mitchell, §11\]). It is {name}`Linear.ofRingMorphism` applied to
+$`\operatorname{sourceToCatCenter}(R)`.
 
-It is a definition, not an instance, because `D ⥤+ A` may already carry other linear structures.
-When `A` is `R`-linear, Mathlib's `functorCategoryLinear` and `Linear.fullSubcategory` give the
-pointwise action through the target, which is a different action on functors that are additive
-but not `R`-linear. At `R = ℤ`, Mathlib's `preadditiveIntLinear` gives the canonical action of the
-abelian groups `F ⟶ G`; it agrees with this one only propositionally (`sourceLinear_smul_int`),
-not definitionally. So activating `sourceLinear ℤ` as a local instance creates a non-definitional
-diamond; for other rings a local instance is safe as long as `A` is not `R`-linear. For
-`D ⥤+ AddCommGrpCat` the scoped instance `TauCeti.ModCat.linear` provides this structure. -/
+It is a definition, not an instance, because {lean}`D ⥤+ A` may already carry other linear
+structures. When {lean}`A` is {lean}`R`-linear, Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Linear.FunctorCategory")}`CategoryTheory.functorCategoryLinear`
+and {name}`Linear.fullSubcategory` give the pointwise action through the target, which is a
+different action on functors that are additive but not {lean}`R`-linear. At $`R = \mathbb{Z}`,
+Mathlib's
+{name (full := CategoryTheory.Linear.preadditiveIntLinear)}`preadditiveIntLinear` gives the
+canonical action of the abelian groups $`F \longrightarrow G`; it agrees with this one only
+propositionally ({forward}`sourceLinear_smul_int`), not definitionally. So activating
+{forward}`CategoryTheory.AdditiveFunctor.sourceLinear` applied to {lean}`ℤ` as a local instance
+creates a non-definitional diamond; for other rings a local instance is safe as long as {lean}`A` is
+not {lean}`R`-linear. For {lean}`D ⥤+ AddCommGrpCat` the scoped instance of the module-category
+development provides this structure. -/
 @[instance_reducible]
 def sourceLinear : Linear R (D ⥤+ A) :=
   Linear.ofRingMorphism (sourceToCatCenter R)
@@ -386,14 +405,17 @@ section
 
 attribute [local instance] sourceLinear
 
-/-- In `sourceLinear R`, the scalar `r` acts on `φ : F ⟶ G` by composing with the action
-`smulEnd R r G` on the target. -/
+/-- In {forward}`CategoryTheory.AdditiveFunctor.sourceLinear` $`R`, the scalar {lean}`r` acts on
+$`\varphi : F \longrightarrow G` by composing with the action {lean}`smulEnd R r G` on the target.
+-/
 theorem sourceLinear_smul_eq_comp_smulEnd (r : R) {F G : D ⥤+ A} (φ : F ⟶ G) :
     r • φ = φ ≫ smulEnd R r G := by
   rw [← sourceToCatCenter_app]
   exact Linear.smulOfRingMorphism_smul_eq' (sourceToCatCenter R) r φ
 
-/-- In `sourceLinear R`, the components of `r • φ` are `φ_X ≫ G(r • 𝟙 X)`. -/
+/-- In {forward}`CategoryTheory.AdditiveFunctor.sourceLinear` $`R`, the components of
+$`r \cdot \varphi` are $`\varphi_X \gg G(r \cdot 𝟙 X)`.
+-/
 @[simp]
 theorem sourceLinear_smul_hom_app (r : R) {F G : D ⥤+ A} (φ : F ⟶ G) (X : D) :
     (r • φ).hom.app X = φ.hom.app X ≫ G.obj.map (r • 𝟙 X) := by
@@ -403,29 +425,35 @@ end
 
 end Ring
 
-/-! ### Comparison with the canonical actions of `ℕ` and `ℤ`
+/-! ### Comparison with the canonical actions of $`\mathbb{N}` and $`\mathbb{Z}`
 
-Every preadditive category is `ℕ`- and `ℤ`-linear through `preadditiveNatLinear` and
-`preadditiveIntLinear`, so `smulEnd` makes sense at `R = ℕ` and `R = ℤ`, and `sourceLinear` at
-`R = ℤ` (it needs a ring, so there is no source structure at `ℕ`). They agree there with the
-canonical multiples in the abelian groups of morphisms, but only propositionally. -/
+Every preadditive category is $`\mathbb{N}`- and $`\mathbb{Z}`-linear through
+{name (full := CategoryTheory.Linear.preadditiveNatLinear)}`preadditiveNatLinear` and
+{name (full := CategoryTheory.Linear.preadditiveIntLinear)}`preadditiveIntLinear`, so
+{forward}`smulEnd` makes sense at $`R = \mathbb{N}` and $`R = \mathbb{Z}`, and
+{forward}`sourceLinear` at $`R = \mathbb{Z}` (it needs a ring, so there is no source structure at
+$`\mathbb{N}`). They agree there with the canonical multiples in the abelian groups of morphisms,
+but only propositionally. -/
 
-/-- At `ℕ`, the action of `n` is the canonical multiple `n • 𝟙 G`. -/
+/-- At $`\mathbb{N}`, the action of {lean}`n` is the canonical multiple $`n \cdot 𝟙 G`. -/
 theorem smulEnd_nat [Linear ℕ D] (n : ℕ) (G : D ⥤+ A) : smulEnd ℕ n G = n • 𝟙 G := by
   induction n with
   | zero => simp
   | succ n ih => rw [smulEnd_add, smulEnd_one, ih, succ_nsmul]
 
-/-- At `ℤ`, the action of `n` is the canonical multiple `n • 𝟙 G`: there is only one ring
-homomorphism from `ℤ` to the center, so `sourceToCatCenter ℤ` is `Linear.toCatCenter ℤ`. -/
+/-- At $`\mathbb{Z}`, the action of {lean}`n` is the canonical multiple $`n \cdot 𝟙 G`: there is
+only one ring homomorphism from $`\mathbb{Z}` to the center, so {name}`sourceToCatCenter` applied to
+{lean}`ℤ` is {lean}`Linear.toCatCenter ℤ`. -/
 theorem smulEnd_int [Linear ℤ D] (n : ℤ) (G : D ⥤+ A) : smulEnd ℤ n G = n • 𝟙 G := by
   have h : (sourceToCatCenter ℤ n).app G = (Linear.toCatCenter ℤ (D ⥤+ A) n).app G := by
     rw [RingHom.ext_int (sourceToCatCenter ℤ) (Linear.toCatCenter ℤ (D ⥤+ A))]
   rw [sourceToCatCenter_app] at h
   exact h
 
-/-- At `ℤ`, the scalar multiplication of `sourceLinear ℤ` is the canonical `ℤ`-multiple in the
-abelian group `F ⟶ G`. The two agree propositionally but not definitionally. -/
+/-- At $`\mathbb{Z}`, the scalar multiplication of
+{forward}`CategoryTheory.AdditiveFunctor.sourceLinear` applied to {lean}`ℤ` is the canonical
+$`\mathbb{Z}`-multiple in the abelian group $`F \longrightarrow G`. The two agree propositionally
+but not definitionally. -/
 theorem sourceLinear_smul_int [Linear ℤ D] (n : ℤ) {F G : D ⥤+ A} (φ : F ⟶ G) :
     ((sourceLinear ℤ).homModule F G).smul n φ = n • φ :=
   int_smul_eq_zsmul ((sourceLinear ℤ).homModule F G) n φ
@@ -437,8 +465,9 @@ namespace CategoryTheory.Equivalence
 variable {C : Type*} [Category* C] [Preadditive C] {D : Type*} [Category* D] [Preadditive D]
   {E : Type*} [Category* E] [Preadditive E] (e : C ≌ D) [e.functor.Additive]
 
-/-- Precomposition with an additive equivalence `e : C ≌ D` induces an equivalence of
-additive functor categories: a functor `F` out of `C` goes to `e.inverse ⋙ F`. -/
+/-- Precomposition with an additive equivalence {lean}`e : C ≌ D` induces an equivalence of additive
+functor categories: a functor $`F` out of {lean}`C` goes to the composite of {lean}`e.inverse`
+followed by $`F`. -/
 @[expose] def additiveCongrLeft : (C ⥤+ E) ≌ (D ⥤+ E) :=
   letI : (additiveFunctor D E).IsClosedUnderIsomorphisms :=
     ⟨fun i h ↦ by
@@ -450,15 +479,15 @@ additive functor categories: a functor `F` out of `C` goes to `e.inverse ⋙ F`.
     · exact Functor.additive_of_iso (e.funInvIdAssoc F)
     · exact (inferInstance : (e.inverse ⋙ F).Additive)
 
-/-- The functor of `e.additiveCongrLeft` precomposes an additive functor out of `C`
-with `e.inverse`. -/
+/-- The functor of {lean}`e.additiveCongrLeft (E := E)` precomposes an additive functor out of
+{lean}`C` with {lean}`e.inverse`. -/
 @[simp]
 theorem additiveCongrLeft_functor_obj_obj (F : C ⥤+ E) :
     (e.additiveCongrLeft.functor.obj F).obj = e.inverse ⋙ F.obj :=
   rfl
 
-/-- The functor of `e.additiveCongrLeft` whiskers a natural transformation out of `C`
-by `e.inverse`. -/
+/-- The functor of {lean}`e.additiveCongrLeft (E := E)` whiskers a natural transformation out of
+{lean}`C` by {lean}`e.inverse`. -/
 @[simp]
 theorem additiveCongrLeft_functor_map_hom {F G : C ⥤+ E} (φ : F ⟶ G) :
     (e.additiveCongrLeft.functor.map φ).hom = Functor.whiskerLeft e.inverse φ.hom :=
@@ -476,15 +505,15 @@ instance : (e.additiveCongrLeft (E := E)).functor.Additive where
     simp only [additiveCongrLeft_functor_map_hom, Functor.whiskerLeft_app]
     rfl
 
-/-- The inverse of `e.additiveCongrLeft` precomposes an additive functor out of `D`
-with `e.functor`. -/
+/-- The inverse of {lean}`e.additiveCongrLeft (E := E)` precomposes an additive functor out of
+{lean}`D` with {lean}`e.functor`. -/
 @[simp]
 theorem additiveCongrLeft_inverse_obj_obj (F : D ⥤+ E) :
     (e.additiveCongrLeft.inverse.obj F).obj = e.functor ⋙ F.obj :=
   rfl
 
-/-- The inverse of `e.additiveCongrLeft` whiskers a natural transformation out of `D`
-by `e.functor`. -/
+/-- The inverse of {lean}`e.additiveCongrLeft (E := E)` whiskers a natural transformation out of
+{lean}`D` by {lean}`e.functor`. -/
 @[simp]
 theorem additiveCongrLeft_inverse_map_hom {F G : D ⥤+ E} (φ : F ⟶ G) :
     (e.additiveCongrLeft.inverse.map φ).hom = Functor.whiskerLeft e.functor φ.hom :=

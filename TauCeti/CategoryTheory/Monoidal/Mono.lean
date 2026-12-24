@@ -7,23 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Functor.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms under monoidal whiskering
 
-Whiskering on either side always preserves split monomorphisms.
-When a tensoring functor preserves monomorphisms, its whiskering notation also inherits the
-corresponding `Mono` instance. These adapters let monomorphism preservation be used directly
-on maps such as `X ◁ f` and `f ▷ X`, rather than only on functorial images.
-Conversely, if tensor products of monomorphisms are monomorphisms, both tensoring
-functors preserve monomorphisms.
+Whiskering on either side always preserves split monomorphisms. When a tensoring functor preserves
+monomorphisms, its whiskering notation also inherits the corresponding {name}`CategoryTheory.Mono`
+instance. These adapters let monomorphism preservation be used directly on maps such as
+$`X \triangleleft f` and $`f \triangleright X`, rather than only on functorial images. Conversely,
+if tensor products of monomorphisms are monomorphisms, both tensoring functors preserve
+monomorphisms.
 
-Unit and associativity laws pass along monomorphisms: if a unit `u'` and a multiplication `c'`
-lift `u` and `c` through monomorphisms `ι`, and `u`, `c` satisfy a unit or associativity law of
-an enriched category, then so do `u'`, `c'`
-(`TauCeti.leftUnitor_inv_whiskerRight_comp_eq_id_of_mono`,
-`TauCeti.rightUnitor_inv_whiskerLeft_comp_eq_id_of_mono`,
-`TauCeti.associator_inv_whiskerRight_comp_eq_whiskerLeft_comp_of_mono`).
+Unit and associativity laws pass along monomorphisms: if a unit $`u'` and a multiplication $`c'`
+lift $`u` and $`c` through monomorphisms $`\iota`, and $`u`, $`c` satisfy a unit or associativity
+law of an enriched category, then so do $`u'`, $`c'`
+({forward}`TauCeti.leftUnitor_inv_whiskerRight_comp_eq_id_of_mono`,
+{forward}`TauCeti.rightUnitor_inv_whiskerLeft_comp_eq_id_of_mono`,
+{forward}`TauCeti.associator_inv_whiskerRight_comp_eq_whiskerLeft_comp_of_mono`).
 -/
 
 public section
@@ -74,8 +77,8 @@ theorem tensorRight_preservesMonomorphisms
     rw [Functor.flip_obj_map, curriedTensor_map_app, ← tensorHom_id]
     exact h _ _
 
-/-- A left unit law `(λ_ T).inv ≫ u ▷ T ≫ c = 𝟙 T` passes to a unit `u'` and a composition `c'`
-lifting `u` and `c` through monomorphisms. -/
+/-- A left unit law {lean}`(λ_ T).inv ≫ u ▷ T ≫ c = 𝟙 T` passes to a unit {lean}`u'` and a
+composition {lean}`c'` lifting {lean}`u` and {lean}`c` through monomorphisms. -/
 lemma leftUnitor_inv_whiskerRight_comp_eq_id_of_mono {I I' S T : C} {u : 𝟙_ C ⟶ I}
     {u' : 𝟙_ C ⟶ I'} {c : I ⊗ T ⟶ T} {c' : I' ⊗ S ⟶ S} (ιI : I' ⟶ I) (ιS : S ⟶ T) [Mono ιS]
     (hu : u' ≫ ιI = u) (hc : c' ≫ ιS = (ιI ⊗ₘ ιS) ≫ c)
@@ -85,8 +88,8 @@ lemma leftUnitor_inv_whiskerRight_comp_eq_id_of_mono {I I' S T : C} {u : 𝟙_ C
   simp only [Category.assoc, hc, whiskerRight_comp_tensorHom_assoc, hu,
     leftUnitor_inv_comp_tensorHom_assoc, h, Category.comp_id, Category.id_comp]
 
-/-- A right unit law `(ρ_ T).inv ≫ T ◁ u ≫ c = 𝟙 T` passes to a unit `u'` and a composition `c'`
-lifting `u` and `c` through monomorphisms. -/
+/-- A right unit law {lean}`(ρ_ T).inv ≫ T ◁ u ≫ c = 𝟙 T` passes to a unit {lean}`u'` and a
+composition {lean}`c'` lifting {lean}`u` and {lean}`c` through monomorphisms. -/
 lemma rightUnitor_inv_whiskerLeft_comp_eq_id_of_mono {I I' S T : C} {u : 𝟙_ C ⟶ I}
     {u' : 𝟙_ C ⟶ I'} {c : T ⊗ I ⟶ T} {c' : S ⊗ I' ⟶ S} (ιS : S ⟶ T) (ιI : I' ⟶ I) [Mono ιS]
     (hu : u' ≫ ιI = u) (hc : c' ≫ ιS = (ιS ⊗ₘ ιI) ≫ c)
@@ -96,8 +99,8 @@ lemma rightUnitor_inv_whiskerLeft_comp_eq_id_of_mono {I I' S T : C} {u : 𝟙_ C
   simp only [Category.assoc, hc, whiskerLeft_comp_tensorHom_assoc, hu,
     rightUnitor_inv_comp_tensorHom_assoc, h, Category.comp_id, Category.id_comp]
 
-/-- An associativity law for compositions `c` passes to compositions `d` lifting them through
-maps `ι`, provided the inclusion `ι₁₂₃` of the common target is a monomorphism. -/
+/-- An associativity law for compositions $`c` passes to compositions $`d` lifting them through
+maps $`\iota`, provided the inclusion {lean}`ι₁₂₃` of the common target is a monomorphism. -/
 lemma associator_inv_whiskerRight_comp_eq_whiskerLeft_comp_of_mono
     {S₁ S₂ S₃ S₁₂ S₂₃ S₁₂₃ T₁ T₂ T₃ T₁₂ T₂₃ T₁₂₃ : C}
     {c₁₂ : T₁ ⊗ T₂ ⟶ T₁₂} {c₂₃ : T₂ ⊗ T₃ ⟶ T₂₃} {c₁₂_₃ : T₁₂ ⊗ T₃ ⟶ T₁₂₃}

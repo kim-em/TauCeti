@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite-free factorization for flat modules
 
@@ -15,7 +17,7 @@ A morphism from a finite sum of representable modules into a flat module factors
 through another finite sum of representables while killing any specified finite
 system of relations. Passing to cokernels gives the finite-free factorization
 criterion for maps from finitely presented modules, in the form of Lazard's
-*Autour de la platitude*, Chapter I, Lemma 1.1 and Theorem 1.2 (i)–(ii).
+_Autour de la platitude_, Chapter I, Lemma 1.1 and Theorem 1.2 (i)–(ii).
 -/
 
 public section
@@ -101,8 +103,9 @@ private theorem yonedaMatrix_comp_app_id (β : ∀ i j, X i ⟶ Y j)
         ((biproduct.ι ((yoneda C).obj ∘ Y) j ≫ p).hom.app (op (Y j)) (𝟙 (Y j))) := by
   rw [yonedaMatrix, biproduct.ι_matrix_assoc, biproduct_lift_comp_app_id]
 
-/-- For flat `F`, a morphism `p : V ⟶ F` killing a morphism `d : U ⟶ V` between finite
-sums of representables factors through a finite free module by a map that still kills `d`. -/
+/-- For flat {lean}`F`, a morphism $`p : V \longrightarrow F` killing a morphism
+$`d : U \longrightarrow V` between finite sums of representables factors through a finite free
+module by a map that still kills {lean}`d`. -/
 theorem Flat.exists_factorization_of_comp_eq_zero [F.Flat] {U V : ModCat.{v} C}
     (hU : isFiniteFree C U) (hV : isFiniteFree C V) (d : U ⟶ V) (p : V ⟶ F) (h : d ≫ p = 0) :
     ∃ (W : ModCat.{v} C) (_ : isFiniteFree C W) (a : V ⟶ W) (b : W ⟶ F), a ≫ b = p ∧ d ≫ a = 0 := by

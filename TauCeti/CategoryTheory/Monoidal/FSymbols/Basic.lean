@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First consequences of F-symbols and R-symbols
@@ -15,35 +18,39 @@ public import TauCeti.CategoryTheory.Monoidal.FSymbols.Defs
 This file derives what the invertibility of the F- and R-matrices says about the fusion rules, and
 computes F- and R-symbols in the degenerate cases.
 
-* **Invertibility.** Over a nontrivial commutative semiring, an invertible rectangular matrix is
-  square. Applied to `F^{abc}_d`, whose rows are indexed by `Σ e, Fin N_{ab}^e × Fin N_{ec}^d` and
-  columns by `Σ f, Fin N_{bc}^f × Fin N_{af}^d`, this gives associativity of the fusion rules,
-  `∑ e, N_{ab}^e N_{ec}^d = ∑ f, N_{bc}^f N_{af}^d` (`TauCeti.PreFSymbols.N_assoc`). Applied to
-  `R^{ab}_c`, it gives commutativity, `N_{ab}^c = N_{ba}^c` (`TauCeti.RSymbols.N_comm`). Fusion
-  support is associative as well (`TauCeti.PreFSymbols.fuse_assoc`).
-* **Group fusion rules.** `TauCeti.FusionRules.ofMul M` has `N_{gh}^l = [g * h = l]`, for a type
-  with a multiplication and a unit; for a group `G` these are the fusion rules of the category of
-  `G`-graded modules. For a finite monoid, `TauCeti.FSymbols.ofMul R M` are the F-symbols with all
-  entries `1`, describing the standard associator of graded modules. R-symbols for them exist over
-  a nontrivial commutative semiring exactly when the multiplication is commutative
-  (`TauCeti.RSymbols.nonempty_ofMul_iff`): `TauCeti.RSymbols.ofMul` with all entries `1`, the
-  symmetric braiding, is one for a commutative monoid, while for any F-symbols of the group fusion
-  rules `TauCeti.RSymbols.mul_comm` shows that R-symbols force commutativity. In `S₃`, with
-  `a = (12)` and `b = (23)`, the R-matrix `R^{ab}_{ab}` would be an invertible `1 × 0` matrix.
-* **One simple object.** If `ι` is a subsingleton, every fusion multiplicity is `1`, and over any
-  commutative semiring there are exactly one F-symbols and, for it, exactly one R-symbols, all of
-  whose entries are `1` (`TauCeti.FSymbols.F_apply_of_subsingleton`,
-  `TauCeti.RSymbols.R_apply_of_subsingleton`). The hexagon equation at the unit forces
-  `r = r * r` for the single R-entry `r`, and `r` is invertible.
-* **The zero ring.** Over a subsingleton semiring all fusion rules carry exactly one F-symbols, and
+* *Invertibility.* Over a nontrivial commutative semiring, an invertible rectangular matrix is
+  square. Applied to $`F^{abc}_d`, whose rows are indexed by
+  $`\Sigma_e \operatorname{Fin}(N_{ab}^e) \times \operatorname{Fin}(N_{ec}^d)` and columns by
+  $`\Sigma_f \operatorname{Fin}(N_{bc}^f) \times \operatorname{Fin}(N_{af}^d)`, this gives
+  associativity of the fusion rules, $`\sum_e N_{ab}^e N_{ec}^d = \sum_f N_{bc}^f N_{af}^d`
+  ({forward}`TauCeti.PreFSymbols.N_assoc`). Applied to $`R^{ab}_c`, it gives commutativity,
+  $`N_{ab}^c = N_{ba}^c` ({forward}`TauCeti.RSymbols.N_comm`). Fusion support is associative as well
+  ({forward}`TauCeti.PreFSymbols.fuse_assoc`).
+* *Group fusion rules.* {forward}`TauCeti.FusionRules.ofMul` of $`M` has
+  $`N_{gh}^l = [g \cdot h = l]`, for a type with a multiplication and a unit; for a group $`G` these
+  are the fusion rules of the category of $`G`-graded modules. For a finite monoid,
+  {forward}`TauCeti.FSymbols.ofMul` of $`R` and $`M` are the F-symbols with all entries $`1`,
+  describing the standard associator of graded modules. R-symbols for them exist over a nontrivial
+  commutative semiring exactly when the multiplication is commutative
+  ({forward}`TauCeti.RSymbols.nonempty_ofMul_iff`): {forward}`TauCeti.RSymbols.ofMul` with all
+  entries $`1`, the symmetric braiding, is one for a commutative monoid, while for any F-symbols of
+  the group fusion rules {forward}`TauCeti.RSymbols.mul_comm` shows that R-symbols force
+  commutativity. In $`S_3`, with $`a = (12)` and $`b = (23)`, the R-matrix $`R^{ab}_{ab}` would be
+  an invertible $`1 \times 0` matrix.
+* *One simple object.* If $`\iota` is a subsingleton, every fusion multiplicity is $`1`, and over
+  any commutative semiring there are exactly one F-symbols and, for it, exactly one R-symbols, all
+  of whose entries are $`1` ({forward}`TauCeti.FSymbols.F_apply_of_subsingleton`,
+  {forward}`TauCeti.RSymbols.R_apply_of_subsingleton`). The hexagon equation at the unit forces
+  $`r = r \cdot r` for the single R-entry $`r`, and $`r` is invertible.
+* *The zero ring.* Over a subsingleton semiring all fusion rules carry exactly one F-symbols, and
   all F-symbols exactly one R-symbols, since every matrix identity holds there. So the hypotheses
-  `[Nontrivial R]` above are needed: over the zero ring the group fusion rules of every finite
-  monoid, commutative or not, carry R-symbols.
+  {forward_lean}`[Nontrivial R]` above are needed: over the zero ring the group fusion rules of
+  every finite monoid, commutative or not, carry R-symbols.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
-  Appendix E, §E.1, eq. (177), and §E.3, eq. (207): the matrices `F` and `R` are matrices of
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
+  Appendix E, §E.1, eq. (177), and §E.3, eq. (207): the matrices $`F` and $`R` are matrices of
   isomorphisms between Hom spaces, whose dimensions are the two sides of the identities above.
 -/
 
@@ -61,7 +68,7 @@ open scoped Pointwise
 
 variable (N : FusionRules ι)
 
-/-- If there is only one simple object, all fusion multiplicities are `1`. -/
+/-- If there is only one simple object, all fusion multiplicities are $`1`. -/
 @[simp]
 theorem N_eq_one_of_subsingleton [Subsingleton ι] (a b c : ι) : N.N a b c = 1 := by
   obtain rfl := Subsingleton.elim a N.unit
@@ -69,9 +76,10 @@ theorem N_eq_one_of_subsingleton [Subsingleton ι] (a b c : ι) : N.N a b c = 1 
   obtain rfl := Subsingleton.elim c N.unit
   exact N.N_unit_left_self N.unit
 
-/-- The **group fusion rules** `N_{gh}^l = [g * h = l]` of a type with a multiplication and a unit,
-with unit index `1`. For a group `G`, these are the fusion rules of the category of `G`-graded
-modules, whose simple objects are the free modules of rank one concentrated in one degree. -/
+/-- The *group fusion rules* $`N_{gh}^l = [g \cdot h = l]` of a type with a multiplication and a
+unit, with unit index $`1`. For a group $`G`, these are the fusion rules of the category of
+$`G`-graded modules, whose simple objects are the free modules of rank one concentrated in one
+degree. -/
 def ofMul (M : Type u) [MulOneClass M] [DecidableEq M] : FusionRules M where
   unit := 1
   N g h l := if g * h = l then 1 else 0
@@ -94,17 +102,19 @@ theorem ofMul_fuse (A B : Set M) : (ofMul M).fuse A B = A * B := by
   ext c
   simp [mem_fuse, ofMul_N, Set.mem_mul]
 
-/-- A fusion channel `g ⊗ h → l` of the group fusion rules exists only for `l = g * h`. -/
+/-- A fusion channel $`g \otimes h \to l` of the group fusion rules exists only for
+$`l = g \cdot h`. -/
 theorem mul_eq_of_ofMul {g h l : M} (i : Fin ((ofMul M).N g h l)) : g * h = l := by
   by_contra hne
   simpa [ofMul_N, hne] using i.isLt
 
-/-- There is no fusion channel `g ⊗ h → l` of the group fusion rules for `l ≠ g * h`. -/
+/-- There is no fusion channel $`g \otimes h \to l` of the group fusion rules for
+$`l \ne g \cdot h`. -/
 theorem isEmpty_fin_ofMul_N {g h l : M} (hl : g * h ≠ l) : IsEmpty (Fin ((ofMul M).N g h l)) :=
   ⟨fun i ↦ hl (mul_eq_of_ofMul i)⟩
 
-/-- A sum over the fusion channels `g ⊗ h → f` of the group fusion rules is the sum over the
-channels `g ⊗ h → g * h`. -/
+/-- A sum over the fusion channels $`g \otimes h \to f` of the group fusion rules is the sum over
+the channels $`g \otimes h \to g \cdot h`. -/
 theorem sum_sum_ofMul [Fintype M] {β : Type*} [AddCommMonoid β] (g h : M)
     (φ : ∀ f, Fin ((ofMul M).N g h f) → β) : ∑ f, ∑ k, φ f k = ∑ k, φ (g * h) k :=
   Fintype.sum_eq_single (g * h) fun _ hf ↦
@@ -154,9 +164,9 @@ namespace PreFSymbols
 
 variable [Fintype ι] [DecidableEq ι] {R : Type v} [CommSemiring R] {N : FusionRules ι}
 
-/-- **Associativity of the fusion rules.** Over a nontrivial commutative semiring, the existence
-of pre-F-symbols forces `∑ e, N_{ab}^e N_{ec}^d = ∑ f, N_{bc}^f N_{af}^d`: the two sides count the
-rows and the columns of the invertible matrix `F^{abc}_d`. -/
+/-- *Associativity of the fusion rules.* Over a nontrivial commutative semiring, the existence of
+pre-F-symbols forces $`\sum_e N_{ab}^e N_{ec}^d = \sum_f N_{bc}^f N_{af}^d`: the two sides count the
+rows and the columns of the invertible matrix $`F^{abc}_d`. -/
 theorem N_assoc [Nontrivial R] (P : PreFSymbols R N) (a b c d : ι) :
     ∑ e, N.N a b e * N.N e c d = ∑ f, N.N b c f * N.N a f d := by
   simpa using Matrix.square_of_invertible _ _ (P.F_mul_Finv a b c d) (P.Finv_mul_F a b c d)
@@ -177,7 +187,7 @@ section Subsingleton
 
 variable [Subsingleton ι]
 
-/-- With a single simple object, every entry of every F-matrix is `1`: the triangle equation
+/-- With a single simple object, every entry of every F-matrix is $`1`: the triangle equation
 computes the single entry. -/
 @[simp]
 theorem F_apply_of_subsingleton (P : FSymbols R N) {a b c d : ι} (x : N.Left a b c d)
@@ -191,7 +201,7 @@ theorem F_apply_of_subsingleton (P : FSymbols R N) {a b c d : ι} (x : N.Left a 
   simpa using P.triangle N.unit N.unit N.unit (N.unitRight N.unit) (N.unitRight N.unit)
 
 /-- With a single simple object, there is exactly one F-symbols over any commutative semiring,
-the one with all entries `1`. -/
+the one with all entries $`1`. -/
 instance : Unique (FSymbols R N) where
   default :=
     { F _ _ _ _ := Matrix.of fun _ _ ↦ 1
@@ -213,7 +223,7 @@ instance : Unique (FSymbols R N) where
     ext a b c d x y
     exact P.F_apply_of_subsingleton x y
 
-/-- With a single simple object, every entry of every inverse F-matrix is `1`. -/
+/-- With a single simple object, every entry of every inverse F-matrix is $`1`. -/
 @[simp]
 theorem Finv_apply_of_subsingleton (P : FSymbols R N) {a b c d : ι} (y : N.Right a b c d)
     (x : N.Left a b c d) : P.Finv a b c d y x = 1 := by
@@ -242,8 +252,8 @@ section ofMul
 
 variable (R) (M : Type u) [Monoid M] [Fintype M] [DecidableEq M]
 
-/-- The F-symbols of the group fusion rules of a monoid with all entries `1`. For a group `G`,
-these describe the category of `G`-graded modules with its standard associator. -/
+/-- The F-symbols of the group fusion rules of a monoid with all entries $`1`. For a group $`G`,
+these describe the category of $`G`-graded modules with its standard associator. -/
 def ofMul : FSymbols R (FusionRules.ofMul M) where
   F _ _ _ _ := Matrix.of fun _ _ ↦ 1
   Finv _ _ _ _ := Matrix.of fun _ _ ↦ 1
@@ -290,9 +300,9 @@ namespace RSymbols
 variable [Fintype ι] [DecidableEq ι] {K : Type v} [CommSemiring K] {N : FusionRules ι}
   {P : FSymbols K N}
 
-/-- **Commutativity of the fusion rules.** Over a nontrivial commutative semiring, the existence
-of R-symbols forces `N_{ab}^c = N_{ba}^c`: the two sides count the rows and the columns of the
-invertible matrix `R^{ab}_c`. -/
+/-- *Commutativity of the fusion rules.* Over a nontrivial commutative semiring, the existence
+of R-symbols forces $`N_{ab}^c = N_{ba}^c`: the two sides count the rows and the columns of the
+invertible matrix $`R^{ab}_c`. -/
 theorem N_comm [Nontrivial K] (Q : RSymbols P) (a b c : ι) : N.N a b c = N.N b a c := by
   simpa using Matrix.square_of_invertible _ _ (Q.R_mul_Rinv a b c) (Q.Rinv_mul_R a b c)
 
@@ -300,8 +310,8 @@ section Subsingleton
 
 variable [Subsingleton ι]
 
-/-- With a single simple object, every entry of every R-matrix is `1`: the forward hexagon
-equation at the unit says that the single entry `r` satisfies `r = r * r`, and `r` is
+/-- With a single simple object, every entry of every R-matrix is $`1`: the forward hexagon
+equation at the unit says that the single entry $`r` satisfies $`r = r \cdot r`, and $`r` is
 invertible. -/
 @[simp]
 theorem R_apply_of_subsingleton (Q : RSymbols P) {a b c : ι} (i : Fin (N.N a b c))
@@ -320,7 +330,7 @@ theorem R_apply_of_subsingleton (Q : RSymbols P) {a b c : ι} (i : Fin (N.N a b 
     _ = 1 := by rw [← mul_assoc, ← hex, hinv]
 
 /-- With a single simple object, there is exactly one R-symbols for the F-symbols over any
-commutative semiring, the one with all entries `1`. -/
+commutative semiring, the one with all entries $`1`. -/
 instance : Unique (RSymbols P) where
   default :=
     { R _ _ _ := Matrix.of fun _ _ ↦ 1
@@ -360,9 +370,9 @@ section ofMul
 
 variable (K) (M : Type u) [CommMonoid M] [Fintype M] [DecidableEq M]
 
-/-- The R-symbols with all entries `1` for the F-symbols `TauCeti.FSymbols.ofMul` of a
-commutative monoid. For an abelian group `G`, these describe the symmetric braiding of the
-category of `G`-graded modules that exchanges the tensor factors without signs. -/
+/-- The R-symbols with all entries $`1` for the F-symbols {name}`TauCeti.FSymbols.ofMul` of a
+commutative monoid. For an abelian group $`G`, these describe the symmetric braiding of the
+category of $`G`-graded modules that exchanges the tensor factors without signs. -/
 def ofMul : RSymbols (FSymbols.ofMul K M) where
   R _ _ _ := Matrix.of fun _ _ ↦ 1
   Rinv _ _ _ := Matrix.of fun _ _ ↦ 1
@@ -400,8 +410,8 @@ theorem ofMul_Rinv {a b c : M} (j : Fin ((FusionRules.ofMul M).N b a c))
 end ofMul
 
 /-- Over a nontrivial commutative semiring, the group fusion rules of a noncommutative
-multiplication carry no R-symbols: for `a * b ≠ b * a`, the matrix `R^{ab}_{ab}` would be an
-invertible matrix with one row and no columns. -/
+multiplication carry no R-symbols: for $`a \cdot b \ne b \cdot a`, the matrix $`R^{ab}_{ab}` would
+be an invertible matrix with one row and no columns. -/
 protected theorem mul_comm [Nontrivial K] {M : Type u} [MulOneClass M] [Fintype M] [DecidableEq M]
     {P : FSymbols K (FusionRules.ofMul M)} (Q : RSymbols P) (a b : M) : a * b = b * a := by
   have h := Q.N_comm a b (a * b)
@@ -409,7 +419,7 @@ protected theorem mul_comm [Nontrivial K] {M : Type u} [MulOneClass M] [Fintype 
   split_ifs at h with hba
   exact hba.symm
 
-/-- Over a nontrivial commutative semiring, the F-symbols with all entries `1` of the group fusion
+/-- Over a nontrivial commutative semiring, the F-symbols with all entries $`1` of the group fusion
 rules of a finite monoid carry R-symbols exactly when the monoid is commutative. -/
 theorem nonempty_ofMul_iff [Nontrivial K] {M : Type u} [Monoid M] [Fintype M] [DecidableEq M] :
     Nonempty (RSymbols (FSymbols.ofMul K M)) ↔ ∀ a b : M, a * b = b * a := by

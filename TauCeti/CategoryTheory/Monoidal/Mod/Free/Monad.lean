@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import Mathlib.CategoryTheory.Monad.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Monadicity of internal modules
 

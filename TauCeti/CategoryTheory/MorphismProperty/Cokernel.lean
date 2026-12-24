@@ -7,22 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.ArrowIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms whose cokernel satisfies a property
 
-Given a property `S` of objects of a category with cokernels, `S.monoWithCokernel` is the property
-of morphisms which are monomorphisms whose cokernel satisfies `S`. Such classes of morphisms are
-the building blocks of transfinite compositions in small object arguments, for instance when
-writing a monomorphic quasi-isomorphism of complexes as a transfinite composition of
+Given a property $`S` of objects of a category with cokernels,
+{forward}`CategoryTheory.ObjectProperty.monoWithCokernel` of $`S` (written S.monoWithCokernel) is
+the property of morphisms which are monomorphisms whose cokernel satisfies $`S`. Such classes of
+morphisms are the building blocks of transfinite compositions in small object arguments, for
+instance when writing a monomorphic quasi-isomorphism of complexes as a transfinite composition of
 monomorphisms with small acyclic cokernels.
 
 ## Main definitions
 
-* `CategoryTheory.ObjectProperty.monoWithCokernel`: the monomorphisms whose cokernel satisfies `S`.
-  It respects isomorphisms of arrows when `S` is closed under isomorphisms, because the cokernel
-  of a morphism satisfies such a property as soon as that of an isomorphic arrow does
-  (`CategoryTheory.ObjectProperty.prop_cokernel_of_arrowIso`).
+* {forward}`CategoryTheory.ObjectProperty.monoWithCokernel`: the monomorphisms whose cokernel
+  satisfies $`S`. It respects isomorphisms of arrows when $`S` is closed under isomorphisms, because
+  the cokernel of a morphism satisfies such a property as soon as that of an isomorphic arrow does
+  ({name}`CategoryTheory.ObjectProperty.prop_cokernel_of_arrowIso`).
 -/
 
 public section
@@ -33,7 +37,7 @@ open Limits
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasCokernels C] (S : ObjectProperty C)
 
-/-- The monomorphisms whose cokernel satisfies `S`. -/
+/-- The monomorphisms whose cokernel satisfies {lean}`S`. -/
 def monoWithCokernel : MorphismProperty C :=
   fun _ _ g ↦ Mono g ∧ S (cokernel g)
 

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Ideal action on coproducts
 
-For a left ideal `I`, the ideal action on a coproduct of modules is the coproduct of the
-actions of `I` on the summands, viewed as a submodule of the original coproduct.
+For a left ideal $`I`, the ideal action on a coproduct of modules is the coproduct of the
+actions of $`I` on the summands, viewed as a submodule of the original coproduct.
 -/
 
 public section

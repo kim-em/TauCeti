@@ -6,58 +6,95 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.DualitySignature.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution of rigid expressions for coupons
 
-A `DualitySignature.Substitution S T` replaces each generating object of `S` by a formal rigid
-object over `T` and each coupon of `S` by a raw rigid morphism expression over `T` whose source
-and target are the substituted boundaries. The boundaries are substituted by the object
-substitution `RigidObject.subst`, so a generator may be replaced by the unit, by a tensor product
-of several ports or by a formal dual, and a formal dual in a coupon boundary becomes the formal
-dual of the replacing object. By `RigidObject.normalize_subst`, the winding word of a substituted
-boundary is the winding word substitution `WindingWord.subst`: a replacing word at a port of
-level `n` is transported through `n` duals, without reduction of levels modulo two.
+A {forward_lean (ns := TauCeti.DualitySignature.FreeRigid.Hom)}`DualitySignature.Substitution S T`
+replaces each generating object of $`S` by a formal rigid object over $`T` and each coupon of $`S`
+by a raw rigid morphism expression over $`T` whose source and target are the substituted boundaries.
+The boundaries are substituted by the object substitution
+{name (full := TauCeti.RigidObject.subst)}`RigidObject.subst`, so a generator may be replaced by the
+unit, by a tensor product of several ports or by a formal dual, and a formal dual in a coupon
+boundary becomes the formal dual of the replacing object. By
+{name (full := TauCeti.RigidObject.normalize_subst)}`RigidObject.normalize_subst`, the winding word
+of a substituted boundary is the winding word substitution
+{name (full := TauCeti.WindingWord.subst)}`WindingWord.subst`: a replacing word at a port of level
+$`n` is transported through $`n` duals, without reduction of levels modulo two.
 
-`FreeRigid.Hom.subst` performs this replacement on raw expressions before quotienting by the
-rigid monoidal axioms. It sends every structural generator, including the evaluations and
-coevaluations of the formal right and left duals, to the same structural generator at the
-substituted objects, so `FreeRigid.HomEquiv.subst` shows that it respects the axioms of a monoidal
-category and the zigzag identities, with no condition on the replacing coupons. On equivalence
-classes, `Substitution.toFunctor` is the induced functor `S.FreeRigid ⥤ T.FreeRigid`. It is
-strict monoidal, sends the chosen duals, evaluations and coevaluations of `S.FreeRigid` to those
-of `T.FreeRigid` (`Substitution.toFunctor_mapRightDualIso`,
-`Substitution.toFunctor_mapLeftDualIso`), and `Substitution.toFunctor_map_homMk` identifies its
-action on representatives with raw substitution.
+{forward (full := TauCeti.DualitySignature.FreeRigid.Hom.subst)}`FreeRigid.Hom.subst` performs this
+replacement on raw expressions before quotienting by the rigid monoidal axioms. It sends every
+structural generator, including the evaluations and coevaluations of the formal right and left
+duals, to the same structural generator at the substituted objects, so
+{forward (full := TauCeti.DualitySignature.FreeRigid.HomEquiv.subst)}`FreeRigid.HomEquiv.subst`
+shows that it respects the axioms of a monoidal category and the zigzag identities, with no
+condition on the replacing coupons. On equivalence classes,
+{forward (full := TauCeti.DualitySignature.Substitution.toFunctor)}`Substitution.toFunctor` is the
+induced functor
+{forward_lean (ns := TauCeti)}`CategoryTheory.Functor (DualitySignature.FreeRigid S) (DualitySignature.FreeRigid T)`.
+It is strict monoidal, sends the chosen duals, evaluations and coevaluations of
+{forward_lean (ns := TauCeti)}`DualitySignature.FreeRigid S` to those of
+{forward_lean (ns := TauCeti)}`DualitySignature.FreeRigid T`
+({forward (full := TauCeti.DualitySignature.Substitution.toFunctor_mapRightDualIso)}`Substitution.toFunctor_mapRightDualIso`,
+{forward (full := TauCeti.DualitySignature.Substitution.toFunctor_mapLeftDualIso)}`Substitution.toFunctor_mapLeftDualIso`),
+and
+{forward (full := TauCeti.DualitySignature.Substitution.toFunctor_map_homMk)}`Substitution.toFunctor_map_homMk`
+identifies its action on representatives with raw substitution.
 
-Substitutions compose: `Substitution.comp σ τ` substitutes `τ` into the replacements chosen by
-`σ`, and `Substitution.id S` replaces every generator by itself. On raw expressions,
-`FreeRigid.Hom.subst_subst_heq` and `FreeRigid.Hom.subst_substitutionId_heq` show that
-substituting `σ` and then `τ` is substituting `σ.comp τ`, and that the identity substitution
-changes nothing. These are heterogeneous equalities, because the boundaries agree only up to the
-propositional identities `RigidObject.subst_subst` and `RigidObject.subst_self`. Consequently
-composition is associative with the identity substitution as a two-sided unit
-(`Substitution.comp_assoc`, `Substitution.id_comp`, `Substitution.comp_id`), and the induced
-functors satisfy `Substitution.toFunctor_comp` and `Substitution.toFunctor_id`.
+Substitutions compose:
+{forward_lean (ns := TauCeti.DualitySignature.FreeRigid.Hom)}`Substitution.comp σ τ` substitutes
+$`\tau` into the replacements chosen by $`\sigma`, and
+{forward_lean (ns := TauCeti.DualitySignature.FreeRigid.Hom)}`Substitution.id S` replaces every
+generator by itself. On raw expressions,
+{forward (full := TauCeti.DualitySignature.FreeRigid.Hom.subst_subst_heq)}`FreeRigid.Hom.subst_subst_heq`
+and
+{forward (full := TauCeti.DualitySignature.FreeRigid.Hom.subst_substitutionId_heq)}`FreeRigid.Hom.subst_substitutionId_heq`
+show that substituting $`\sigma` and then $`\tau` is substituting
+{forward_lean (ns := TauCeti.DualitySignature.FreeRigid.Hom)}`Substitution.comp σ τ`, and that the
+identity substitution changes nothing. These are heterogeneous equalities, because the boundaries
+agree only up to the propositional identities
+{name (full := TauCeti.RigidObject.subst_subst)}`RigidObject.subst_subst` and
+{name (full := TauCeti.RigidObject.subst_self)}`RigidObject.subst_self`. Consequently composition is
+associative with the identity substitution as a two-sided unit
+({forward (full := TauCeti.DualitySignature.Substitution.comp_assoc)}`Substitution.comp_assoc`,
+{forward (full := TauCeti.DualitySignature.Substitution.id_comp)}`Substitution.id_comp`,
+{forward (full := TauCeti.DualitySignature.Substitution.comp_id)}`Substitution.comp_id`), and the
+induced functors satisfy
+{forward (full := TauCeti.DualitySignature.Substitution.toFunctor_comp)}`Substitution.toFunctor_comp`
+and
+{forward (full := TauCeti.DualitySignature.Substitution.toFunctor_id)}`Substitution.toFunctor_id`.
 
 ## Main definitions and results
 
-* `TauCeti.DualitySignature.Substitution S T`: typed substitutions between duality signatures,
-  across independent universes.
-* `FreeRigid.Hom.subst` and `FreeRigid.HomEquiv.subst`: raw substitution and its soundness for the
-  rigid monoidal axioms.
-* `Substitution.toFunctor`: the induced strict monoidal functor, preserving chosen duals.
-* `Substitution.id` and `Substitution.comp`, with `id_comp`, `comp_id`, `comp_assoc`,
-  `toFunctor_id` and `toFunctor_comp`.
+* {forward_lean}`TauCeti.DualitySignature.Substitution S T`: typed substitutions between duality
+  signatures, across independent universes.
+* {forward (full := TauCeti.DualitySignature.FreeRigid.Hom.subst)}`FreeRigid.Hom.subst` and
+  {forward (full := TauCeti.DualitySignature.FreeRigid.HomEquiv.subst)}`FreeRigid.HomEquiv.subst`:
+  raw substitution and its soundness for the rigid monoidal axioms.
+* {forward (full := TauCeti.DualitySignature.Substitution.toFunctor)}`Substitution.toFunctor`: the
+  induced strict monoidal functor, preserving chosen duals.
+* {forward (full := TauCeti.DualitySignature.Substitution.id)}`Substitution.id` and
+  {forward (full := TauCeti.DualitySignature.Substitution.comp)}`Substitution.comp`, with
+  {forward (full := TauCeti.DualitySignature.Substitution.id_comp)}`id_comp`,
+  {forward (full := TauCeti.DualitySignature.Substitution.comp_id)}`comp_id`,
+  {forward (full := TauCeti.DualitySignature.Substitution.comp_assoc)}`comp_assoc`,
+  {forward (full := TauCeti.DualitySignature.Substitution.toFunctor_id)}`toFunctor_id` and
+  {forward (full := TauCeti.DualitySignature.Substitution.toFunctor_comp)}`toFunctor_comp`.
 
-The design parallels the monoidal `TauCeti.TensorSignature.Substitution` and the braided
-`TauCeti.TensorSignature.BraidedSubstitution`, with formal rigid objects as boundaries.
+The design parallels the monoidal
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Substitution")}`TauCeti.TensorSignature.Substitution`
+and the braided
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Braided.Substitution")}`TauCeti.TensorSignature.BraidedSubstitution`,
+with formal rigid objects as boundaries.
 
 ## References
 
-* A. Joyal and R. Street, *Planar diagrams and tensor algebra*, unpublished manuscript (1988),
+* A. Joyal and R. Street, _Planar diagrams and tensor algebra_, unpublished manuscript (1988),
   §2 (autonomous tensor schemes).
-* P. Selinger, *A survey of graphical languages for monoidal categories*, New Structures for
+* P. Selinger, _A survey of graphical languages for monoidal categories_, New Structures for
   Physics, Lecture Notes in Phys. 813 (2011), §4.1.
 -/
 
@@ -229,59 +266,60 @@ chosen duals with their evaluations and coevaluations. -/
     rintro _ _ _ ⟨f⟩ ⟨g⟩
     exact congrArg (Quotient.mk _) (Hom.subst_comp σ f g)
 
-/-- On objects, `σ.toFunctor` substitutes into the underlying formal rigid object. -/
+/-- On objects, {lean}`σ.toFunctor` substitutes into the underlying formal rigid object. -/
 theorem toFunctor_obj (X : S.FreeRigid) : σ.toFunctor.obj X = ⟨X.as.subst σ.obj⟩ := rfl
 
-/-- `σ.toFunctor` sends each generating object `of a` to its replacement `σ.obj a`. -/
+/-- {lean}`σ.toFunctor` sends each generating object {lean}`of a` to its replacement
+{lean}`σ.obj a`. -/
 @[simp]
 theorem toFunctor_obj_of (a : S.Obj) : σ.toFunctor.obj (of a) = ⟨σ.obj a⟩ := rfl
 
-/-- Applying `σ.toFunctor` to the class of a raw expression gives the class of its
+/-- Applying {lean}`σ.toFunctor` to the class of a raw expression gives the class of its
 substitution. -/
 @[simp]
 theorem toFunctor_map_homMk {X Y : RigidObject S.Obj} (f : Hom X Y) :
     σ.toFunctor.map (homMk (X := ⟨X⟩) (Y := ⟨Y⟩) f) = homMk (f.subst σ) := (rfl)
 
-/-- `σ.toFunctor` sends each coupon `g` to the class of `σ.coupon g`. -/
+/-- {lean}`σ.toFunctor` sends each coupon {lean}`g` to the class of {lean}`σ.coupon g`. -/
 @[simp]
 theorem toFunctor_map_coupon (g : S.Coupon) :
     σ.toFunctor.map (FreeRigid.coupon g) = homMk (σ.coupon g) :=
   (congrArg σ.toFunctor.map (homMk_coupon g)).symm.trans (σ.toFunctor_map_homMk (.coupon g))
 
-/-- `σ.toFunctor` preserves tensor products of objects strictly. -/
+/-- {lean}`σ.toFunctor` preserves tensor products of objects strictly. -/
 @[simp]
 theorem toFunctor_obj_tensor (X Y : S.FreeRigid) :
     σ.toFunctor.obj (X ⊗ Y) = σ.toFunctor.obj X ⊗ σ.toFunctor.obj Y := rfl
 
-/-- `σ.toFunctor` preserves the tensor unit strictly. -/
+/-- {lean}`σ.toFunctor` preserves the tensor unit strictly. -/
 @[simp]
 theorem toFunctor_obj_tensorUnit : σ.toFunctor.obj (𝟙_ S.FreeRigid) = 𝟙_ T.FreeRigid := rfl
 
-/-- `σ.toFunctor` sends the chosen right dual to the chosen right dual. -/
+/-- {lean}`σ.toFunctor` sends the chosen right dual to the chosen right dual. -/
 @[simp]
 theorem toFunctor_obj_rightDual (X : S.FreeRigid) : σ.toFunctor.obj Xᘁ = (σ.toFunctor.obj X)ᘁ :=
   rfl
 
-/-- `σ.toFunctor` sends the chosen left dual to the chosen left dual. -/
+/-- {lean}`σ.toFunctor` sends the chosen left dual to the chosen left dual. -/
 @[simp]
 theorem toFunctor_obj_leftDual (X : S.FreeRigid) :
     σ.toFunctor.obj (ᘁX : S.FreeRigid) = (ᘁ(σ.toFunctor.obj X) : T.FreeRigid) := rfl
 
-/-- `σ.toFunctor` preserves left whiskering strictly. -/
+/-- {lean}`σ.toFunctor` preserves left whiskering strictly. -/
 @[simp]
 theorem toFunctor_map_whiskerLeft (X : S.FreeRigid) {Y₁ Y₂ : S.FreeRigid} (f : Y₁ ⟶ Y₂) :
     σ.toFunctor.map (X ◁ f) = σ.toFunctor.obj X ◁ σ.toFunctor.map f := by
   induction f using Quotient.inductionOn
   rfl
 
-/-- `σ.toFunctor` preserves right whiskering strictly. -/
+/-- {lean}`σ.toFunctor` preserves right whiskering strictly. -/
 @[simp]
 theorem toFunctor_map_whiskerRight {X₁ X₂ : S.FreeRigid} (f : X₁ ⟶ X₂) (Y : S.FreeRigid) :
     σ.toFunctor.map (f ▷ Y) = σ.toFunctor.map f ▷ σ.toFunctor.obj Y := by
   induction f using Quotient.inductionOn
   rfl
 
-/-- `σ.toFunctor` preserves tensor products of morphisms strictly. -/
+/-- {lean}`σ.toFunctor` preserves tensor products of morphisms strictly. -/
 @[simp]
 theorem toFunctor_map_tensorHom {X₁ Y₁ X₂ Y₂ : S.FreeRigid} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) :
     σ.toFunctor.map (f ⊗ₘ g) = σ.toFunctor.map f ⊗ₘ σ.toFunctor.map g := by
@@ -289,13 +327,13 @@ theorem toFunctor_map_tensorHom {X₁ Y₁ X₂ Y₂ : S.FreeRigid} (f : X₁ �
   induction g using Quotient.inductionOn
   rfl
 
-/-- `σ.toFunctor` sends the forward associator to the forward associator. -/
+/-- {lean}`σ.toFunctor` sends the forward associator to the forward associator. -/
 @[simp]
 theorem toFunctor_map_associator_hom (X Y Z : S.FreeRigid) :
     σ.toFunctor.map (α_ X Y Z).hom =
       (α_ (σ.toFunctor.obj X) (σ.toFunctor.obj Y) (σ.toFunctor.obj Z)).hom := (rfl)
 
-/-- `σ.toFunctor` sends the inverse associator to the inverse associator. -/
+/-- {lean}`σ.toFunctor` sends the inverse associator to the inverse associator. -/
 @[simp]
 theorem toFunctor_map_associator_inv (X Y Z : S.FreeRigid) :
     σ.toFunctor.map (α_ X Y Z).inv =
@@ -304,45 +342,45 @@ theorem toFunctor_map_associator_inv (X Y Z : S.FreeRigid) :
 /- The unitor lemmas are not `@[simp]`, matching `FreeRigid.lift`: `Functor.LaxMonoidal`
 unitality lemmas rewrite unitors back into `map` of a unitor. -/
 
-/-- `σ.toFunctor` sends the forward left unitor to the forward left unitor. -/
+/-- {lean}`σ.toFunctor` sends the forward left unitor to the forward left unitor. -/
 theorem toFunctor_map_leftUnitor_hom (X : S.FreeRigid) :
     σ.toFunctor.map (λ_ X).hom = (λ_ (σ.toFunctor.obj X)).hom := (rfl)
 
-/-- `σ.toFunctor` sends the inverse left unitor to the inverse left unitor. -/
+/-- {lean}`σ.toFunctor` sends the inverse left unitor to the inverse left unitor. -/
 theorem toFunctor_map_leftUnitor_inv (X : S.FreeRigid) :
     σ.toFunctor.map (λ_ X).inv = (λ_ (σ.toFunctor.obj X)).inv := (rfl)
 
-/-- `σ.toFunctor` sends the forward right unitor to the forward right unitor. -/
+/-- {lean}`σ.toFunctor` sends the forward right unitor to the forward right unitor. -/
 theorem toFunctor_map_rightUnitor_hom (X : S.FreeRigid) :
     σ.toFunctor.map (ρ_ X).hom = (ρ_ (σ.toFunctor.obj X)).hom := (rfl)
 
-/-- `σ.toFunctor` sends the inverse right unitor to the inverse right unitor. -/
+/-- {lean}`σ.toFunctor` sends the inverse right unitor to the inverse right unitor. -/
 theorem toFunctor_map_rightUnitor_inv (X : S.FreeRigid) :
     σ.toFunctor.map (ρ_ X).inv = (ρ_ (σ.toFunctor.obj X)).inv := (rfl)
 
-/-- `σ.toFunctor` sends the evaluation of the chosen right dual to that of the image. -/
+/-- {lean}`σ.toFunctor` sends the evaluation of the chosen right dual to that of the image. -/
 @[simp]
 theorem toFunctor_map_evaluation_rightDual (X : S.FreeRigid) :
     σ.toFunctor.map (ε_ X Xᘁ) = ε_ (σ.toFunctor.obj X) (σ.toFunctor.obj X)ᘁ := (rfl)
 
-/-- `σ.toFunctor` sends the coevaluation of the chosen right dual to that of the image. -/
+/-- {lean}`σ.toFunctor` sends the coevaluation of the chosen right dual to that of the image. -/
 @[simp]
 theorem toFunctor_map_coevaluation_rightDual (X : S.FreeRigid) :
     σ.toFunctor.map (η_ X Xᘁ) = η_ (σ.toFunctor.obj X) (σ.toFunctor.obj X)ᘁ := (rfl)
 
-/-- `σ.toFunctor` sends the evaluation of the chosen left dual to that of the image. -/
+/-- {lean}`σ.toFunctor` sends the evaluation of the chosen left dual to that of the image. -/
 @[simp]
 theorem toFunctor_map_evaluation_leftDual (X : S.FreeRigid) :
     σ.toFunctor.map (ε_ (ᘁX : S.FreeRigid) X) =
       ε_ (ᘁ(σ.toFunctor.obj X) : T.FreeRigid) (σ.toFunctor.obj X) := (rfl)
 
-/-- `σ.toFunctor` sends the coevaluation of the chosen left dual to that of the image. -/
+/-- {lean}`σ.toFunctor` sends the coevaluation of the chosen left dual to that of the image. -/
 @[simp]
 theorem toFunctor_map_coevaluation_leftDual (X : S.FreeRigid) :
     σ.toFunctor.map (η_ (ᘁX : S.FreeRigid) X) =
       η_ (ᘁ(σ.toFunctor.obj X) : T.FreeRigid) (σ.toFunctor.obj X) := (rfl)
 
-/-- `σ.toFunctor` is strong monoidal, with identity unit comparison and tensorator. -/
+/-- {lean}`σ.toFunctor` is strong monoidal, with identity unit comparison and tensorator. -/
 instance : σ.toFunctor.Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
@@ -368,25 +406,25 @@ instance : σ.toFunctor.Monoidal :=
         dsimp only [Iso.refl_hom, toFunctor_obj_tensor, toFunctor_obj_tensorUnit]
         simp [toFunctor_map_rightUnitor_hom] }
 
-/-- The unit morphism of `σ.toFunctor` is the identity. -/
+/-- The unit morphism of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_ε : Functor.LaxMonoidal.ε σ.toFunctor = 𝟙 _ := (rfl)
 
-/-- The counit morphism of `σ.toFunctor` is the identity. -/
+/-- The counit morphism of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_η : Functor.OplaxMonoidal.η σ.toFunctor = 𝟙 _ := (rfl)
 
-/-- The tensorator of `σ.toFunctor` is the identity. -/
+/-- The tensorator of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_μ (X Y : S.FreeRigid) : Functor.LaxMonoidal.μ σ.toFunctor X Y = 𝟙 _ := (rfl)
 
-/-- The inverse tensorator of `σ.toFunctor` is the identity. -/
+/-- The inverse tensorator of {lean}`σ.toFunctor` is the identity. -/
 @[simp]
 theorem toFunctor_δ (X Y : S.FreeRigid) : Functor.OplaxMonoidal.δ σ.toFunctor X Y = 𝟙 _ :=
   (rfl)
 
-/-- The comparison between the image of the chosen right dual under `σ.toFunctor` and the chosen
-right dual of the image is the identity: substitution preserves chosen right duals on the
+/-- The comparison between the image of the chosen right dual under {lean}`σ.toFunctor` and the
+chosen right dual of the image is the identity: substitution preserves chosen right duals on the
 nose. -/
 @[simp]
 theorem toFunctor_mapRightDualIso (X : S.FreeRigid) :
@@ -396,8 +434,9 @@ theorem toFunctor_mapRightDualIso (X : S.FreeRigid) :
   rw [Functor.mapRightDualIso_hom_whiskerRight_evaluation]
   simp
 
-/-- The comparison between the image of the chosen left dual under `σ.toFunctor` and the chosen
-left dual of the image is the identity: substitution preserves chosen left duals on the nose. -/
+/-- The comparison between the image of the chosen left dual under {lean}`σ.toFunctor` and the
+chosen left dual of the image is the identity: substitution preserves chosen left duals on the nose.
+-/
 @[simp]
 theorem toFunctor_mapLeftDualIso (X : S.FreeRigid) :
     σ.toFunctor.mapLeftDualIso X = Iso.refl _ := by
@@ -409,7 +448,7 @@ theorem toFunctor_mapLeftDualIso (X : S.FreeRigid) :
 /-- Two substitutions are equal if they replace each generating object by the same formal rigid
 object and each coupon by the same raw expression. The replacing expressions are compared
 heterogeneously, coupon by coupon, since their types depend on the replacing objects; this is a
-pointwise form of `Substitution.ext`. -/
+pointwise form of {name}`Substitution.ext`. -/
 theorem hext {σ σ' : Substitution S T} (hobj : σ.obj = σ'.obj)
     (hcoupon : ∀ g, σ.coupon g ≍ σ'.coupon g) : σ = σ' := by
   obtain ⟨obj, coupon⟩ := σ
@@ -420,7 +459,7 @@ theorem hext {σ σ' : Substitution S T} (hobj : σ.obj = σ'.obj)
   exact eq_of_heq (hcoupon g)
 
 variable (S) in
-/-- The identity substitution, replacing each generating object and each coupon of `S` by
+/-- The identity substitution, replacing each generating object and each coupon of {lean}`S` by
 itself. -/
 def id : Substitution S S where
   obj := RigidObject.of
@@ -430,15 +469,16 @@ def id : Substitution S S where
 theorem id_obj : (Substitution.id S).obj = RigidObject.of := (rfl)
 
 /-- The identity substitution replaces a coupon by the coupon itself, up to the identification
-`RigidObject.subst_self` of its boundaries. -/
+{name}`RigidObject.subst_self` of its boundaries. -/
 theorem id_coupon_heq (g : S.Coupon) : (Substitution.id S).coupon g ≍ Hom.coupon g :=
   cast_heq _ _
 
 variable {U : DualitySignature.{u'', v''}}
 
-/-- The composite of the substitutions `σ` and `τ`: each generating object and each coupon of
-`S` is replaced by its replacement under `σ`, into which `τ` is substituted. The order is
-diagrammatic, as for `Functor.comp`: `σ` is applied first (`Substitution.toFunctor_comp`). -/
+/-- The composite of the substitutions {lean}`σ` and {lean}`τ`: each generating object and each
+coupon of {lean}`S` is replaced by its replacement under {lean}`σ`, into which {lean}`τ` is
+substituted. The order is diagrammatic, as for {name}`Functor.comp`: {lean}`σ` is applied first
+({forward}`Substitution.toFunctor_comp`). -/
 def comp (σ : Substitution S T) (τ : Substitution T U) : Substitution S U where
   obj a := (σ.obj a).subst τ.obj
   coupon g :=
@@ -449,8 +489,9 @@ theorem comp_obj (σ : Substitution S T) (τ : Substitution T U) (a : S.Obj) :
     (σ.comp τ).obj a = (σ.obj a).subst τ.obj :=
   (rfl)
 
-/-- The composite substitution replaces a coupon by the substitution of `τ` into its replacement
-under `σ`, up to the identification `RigidObject.subst_subst` of the boundaries. -/
+/-- The composite substitution replaces a coupon by the substitution of {lean}`τ` into its
+replacement under {lean}`σ`, up to the identification {name}`RigidObject.subst_subst` of the
+boundaries. -/
 theorem comp_coupon_heq (σ : Substitution S T) (τ : Substitution T U) (g : S.Coupon) :
     (σ.comp τ).coupon g ≍ (σ.coupon g).subst τ :=
   cast_heq _ _
@@ -510,7 +551,7 @@ private theorem homMk_heq {X X' Y Y' : RigidObject S.Obj} {f : Hom X Y} {f' : Ho
   rw [eq_of_heq hf]
 
 /-- Substituting the identity substitution into a raw expression gives the expression itself, up
-to the identification `RigidObject.subst_self` of its boundaries. -/
+to the identification {name}`RigidObject.subst_self` of its boundaries. -/
 theorem Hom.subst_substitutionId_heq {X Y : RigidObject S.Obj} (f : Hom X Y) :
     f.subst (Substitution.id S) ≍ f := by
   have h (X : RigidObject S.Obj) : X.subst (Substitution.id S).obj = X :=
@@ -535,8 +576,8 @@ theorem Hom.subst_substitutionId_heq {X Y : RigidObject S.Obj} (f : Hom X Y) :
 
 variable {U : DualitySignature.{u'', v''}}
 
-/-- Substituting `σ` and then `τ` into a raw expression is substituting their composite, up to
-the identification `RigidObject.subst_subst` of the boundaries. -/
+/-- Substituting {lean}`σ` and then {lean}`τ` into a raw expression is substituting their composite,
+up to the identification {name}`RigidObject.subst_subst` of the boundaries. -/
 theorem Hom.subst_subst_heq (σ : Substitution S T) (τ : Substitution T U)
     {X Y : RigidObject S.Obj} (f : Hom X Y) :
     (f.subst σ).subst τ ≍ f.subst (σ.comp τ) := by

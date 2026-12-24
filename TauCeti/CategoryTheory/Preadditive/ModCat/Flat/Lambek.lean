@@ -13,6 +13,8 @@ import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.CategoryTheory.Generator.Abelian
 import TauCeti.CategoryTheory.Preadditive.ModCat.Baer.Basic
 
+set_option doc.verso true
+
 /-!
 # Lambek's criterion for modules over preadditive categories
 
@@ -22,7 +24,7 @@ of the dual then implies that tensoring with the original module preserves all m
 
 This is the tensor–dual argument of Lambek, *A module is flat if and only if its character
 module is injective*, pp. 239–241, for modules over preadditive categories. The functor-category
-version is in Stenström, *Purity in functor categories*, Theorem 3(d).
+version is in Stenström, _Purity in functor categories_, Theorem 3(d).
 -/
 
 public section

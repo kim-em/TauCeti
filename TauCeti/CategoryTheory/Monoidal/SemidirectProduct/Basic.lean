@@ -7,35 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 public import TauCeti.Algebra.Category.Grp.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semidirect products of internal groups
 
-Let `G` and `N` be group objects in a cartesian monoidal category. An internal left action of
-`G` on `N` is a morphism `G ⊗ N ⟶ N` whose action on generalized points is unital,
-multiplicative in `G`, and by group automorphisms of `N`. This file packages those three laws and
-constructs the internal semidirect product `N ⋊ G` on the product object `N ⊗ G`.
+Let $`G` and $`N` be group objects in a cartesian monoidal category. An internal left action of $`G`
+on $`N` is a morphism $`G \otimes N \longrightarrow N` whose action on generalized points is unital,
+multiplicative in $`G`, and by group automorphisms of $`N`. This file packages those three laws and
+constructs the internal semidirect product $`N \rtimes G` on the product object $`N \otimes G`.
 
 The construction is characterized on every generalized-point group. The points of the internal
-semidirect product are naturally the ordinary `SemidirectProduct` of the point groups. This gives
-the group-object laws without choosing elements of the ambient category and exposes the familiar
-component formulas to downstream constructions.
+semidirect product are naturally the ordinary {name}`SemidirectProduct` of the point groups. This
+gives the group-object laws without choosing elements of the ambient category and exposes the
+familiar component formulas to downstream constructions.
 
 For two normal closed subgroup schemes, conjugation supplies the action below; multiplication from
 their semidirect product is then a group-scheme morphism whose image is their product.
 
 ## Main declarations
 
-* `TauCeti.GrpObj.Action`: an internal action by group automorphisms.
-* `TauCeti.GrpObj.Action.toMulAutHom`: the induced action on generalized points.
-* `TauCeti.GrpObj.Action.semidirectProduct`: the internal semidirect-product group object.
-* `TauCeti.GrpObj.Action.pointMulEquiv`: its generalized points are an ordinary
+* {forward}`TauCeti.GrpObj.Action`: an internal action by group automorphisms.
+* {forward}`TauCeti.GrpObj.Action.toMulAutHom`: the induced action on generalized points.
+* {forward}`TauCeti.GrpObj.Action.semidirectProduct`: the internal semidirect-product group object.
+* {forward}`TauCeti.GrpObj.Action.pointMulEquiv`: its generalized points are an ordinary
   semidirect product.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, §§15--16.
-* J. S. Milne, *Algebraic Groups* (2017), §6.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, §§15--16.
+* J. S. Milne, _Algebraic Groups_ (2017), §6.a.
 -/
 
 public section
@@ -50,22 +53,23 @@ universe v u
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 variable {G N : C} [GrpObj G] [GrpObj N]
 
-/-- An action of the internal group `G` on the internal group `N`.
+/-- An action of the internal group {lean}`G` on the internal group {lean}`N`.
 
-The morphism `hom : G ⊗ N ⟶ N` is required to induce a left group action on generalized
-points, and each element of `G(X)` must act multiplicatively on `N(X)`. The latter condition makes
-the action one by group automorphisms; its inverse is the action of the inverse generalized point.
+The morphism $`\hom : G \otimes N \longrightarrow N` is required to induce a left group action on
+generalized points, and each element of $`G(X)` must act multiplicatively on $`N(X)`. The latter
+condition makes the action one by group automorphisms; its inverse is the action of the inverse
+generalized point.
 -/
 @[ext]
 structure Action (G N : C) [GrpObj G] [GrpObj N] where
-  /-- The action morphism `G ⊗ N ⟶ N`. -/
+  /-- The action morphism $`G \otimes N \longrightarrow N`. -/
   hom : G ⊗ N ⟶ N
   /-- The identity generalized point acts trivially. -/
   one_act (X : C) (n : X ⟶ N) : lift (1 : X ⟶ G) n ≫ hom = n := by cat_disch
   /-- Multiplication of generalized points acts by composition, in left-action order. -/
   mul_act (X : C) (g h : X ⟶ G) (n : X ⟶ N) :
     lift (g * h) n ≫ hom = lift g (lift h n ≫ hom) ≫ hom := by cat_disch
-  /-- Every generalized point acts multiplicatively on the point group of `N`. -/
+  /-- Every generalized point acts multiplicatively on the point group of {lean}`N`. -/
   act_mul (X : C) (g : X ⟶ G) (n m : X ⟶ N) :
     lift g (n * m) ≫ hom = (lift g n ≫ hom) * (lift g m ≫ hom) := by cat_disch
 
@@ -79,7 +83,7 @@ namespace Action
 
 variable (A : Action G N)
 
-/-- The action of a generalized point of `G` on a generalized point of `N`. -/
+/-- The action of a generalized point of {lean}`G` on a generalized point of {lean}`N`. -/
 def act {X : C} (g : X ⟶ G) (n : X ⟶ N) : X ⟶ N :=
   lift g n ≫ A.hom
 
@@ -108,7 +112,8 @@ theorem comp_act {X Y : C} (f : X ⟶ Y) (g : Y ⟶ G) (n : Y ⟶ N) :
     f ≫ A.act g n = A.act (f ≫ g) (f ≫ n) := by
   rw [act, act, ← Category.assoc, comp_lift]
 
-/-- A generalized point of `G` acts as an automorphism of the generalized-point group of `N`. -/
+/-- A generalized point of {lean}`G` acts as an automorphism of the generalized-point group of
+{lean}`N`. -/
 def toMulAut {X : C} (g : X ⟶ G) : MulAut (X ⟶ N) where
   toFun := A.act g
   invFun := A.act g⁻¹
@@ -127,8 +132,8 @@ theorem toMulAut_apply {X : C} (g : X ⟶ G) (n : X ⟶ N) :
 theorem act_one_apply {X : C} (g : X ⟶ G) : A.act g 1 = 1 := by
   simpa only [toMulAut_apply] using map_one (A.toMulAut g)
 
-/-- The action homomorphism from generalized points of `G` to automorphisms of the generalized
-points of `N`. -/
+/-- The action homomorphism from generalized points of {lean}`G` to automorphisms of the generalized
+points of {lean}`N`. -/
 def toMulAutHom (X : C) : (X ⟶ G) →* MulAut (X ⟶ N) where
   toFun := A.toMulAut
   map_one' := MulEquiv.ext A.one_act_apply
@@ -152,14 +157,16 @@ private def pointSemidirectProduct : Cᵒᵖ ⥤ GrpCat.{v} :=
   GrpCat.semidirectProductFunctor (yonedaGrpObj N) (yonedaGrpObj G)
     (fun X ↦ A.toMulAutHom (unop X)) A.yonedaGrpObj_map_toMulAutHom
 
-/-- A morphism `f` acts on the pointwise semidirect product by precomposition on both factors. -/
+/-- A morphism {lean}`f` acts on the pointwise semidirect product by precomposition on both factors.
+-/
 private theorem pointSemidirectProduct_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (x : (unop X ⟶ N) ⋊[A.toMulAutHom (unop X)] (unop X ⟶ G)) :
     A.pointSemidirectProduct.map f x = ⟨f.unop ≫ x.left, f.unop ≫ x.right⟩ :=
   GrpCat.semidirectProductFunctor_map_apply (yonedaGrpObj N) (yonedaGrpObj G) _
     A.yonedaGrpObj_map_toMulAutHom f x
 
-/-- The pointwise semidirect-product presheaf is represented by the product object `N ⊗ G`. -/
+/-- The pointwise semidirect-product presheaf is represented by the product object $`N \otimes G`.
+-/
 private def pointSemidirectProductRepresentableBy :
     (A.pointSemidirectProduct ⋙ forget GrpCat).RepresentableBy (N ⊗ G) where
   homEquiv {X} :=
@@ -175,14 +182,14 @@ private def pointSemidirectProductRepresentableBy :
     exact (SemidirectProduct.ext (Category.assoc _ _ _) (Category.assoc _ _ _)).trans
       (A.pointSemidirectProduct_map_apply f.op _).symm
 
-/-- The group-object structure on `N ⊗ G` representing the pointwise semidirect product. -/
+/-- The group-object structure on $`N \otimes G` representing the pointwise semidirect product. -/
 @[instance_reducible]
 noncomputable def semidirectProductGrpObj : GrpObj (N ⊗ G) :=
   GrpObj.ofRepresentableBy (N ⊗ G) A.pointSemidirectProduct
     A.pointSemidirectProductRepresentableBy
 
 /-- The internal semidirect product associated to an internal action. Its underlying object is
-the categorical product `N ⊗ G`. -/
+the categorical product $`N \otimes G`. -/
 noncomputable abbrev semidirectProduct : Grp C where
   X := N ⊗ G
   grp := A.semidirectProductGrpObj
@@ -240,7 +247,7 @@ private def inlNatTrans : (yonedaGrp (C := C)).obj (Grp.mk N) ⟶
   GrpCat.semidirectProductInl (yonedaGrpObj N) (yonedaGrpObj G)
     (fun X ↦ A.toMulAutHom (unop X)) A.yonedaGrpObj_map_toMulAutHom
 
-/-- The natural inclusion of the normal factor sends `n` to `(n, 1)`. -/
+/-- The natural inclusion of the normal factor sends {lean}`n` to $`(n, 1)`. -/
 private theorem inlNatTrans_app_apply (X : Cᵒᵖ) (n : unop X ⟶ N) :
     A.inlNatTrans.app X n = SemidirectProduct.inl n :=
   GrpCat.semidirectProductInl_app_apply (yonedaGrpObj N) (yonedaGrpObj G) _
@@ -252,7 +259,7 @@ private def inrNatTrans : (yonedaGrp (C := C)).obj (Grp.mk G) ⟶
   GrpCat.semidirectProductInr (yonedaGrpObj N) (yonedaGrpObj G)
     (fun X ↦ A.toMulAutHom (unop X)) A.yonedaGrpObj_map_toMulAutHom
 
-/-- The natural inclusion of the acting factor sends `g` to `(1, g)`. -/
+/-- The natural inclusion of the acting factor sends {lean}`g` to $`(1, g)`. -/
 private theorem inrNatTrans_app_apply (X : Cᵒᵖ) (g : unop X ⟶ G) :
     A.inrNatTrans.app X g = SemidirectProduct.inr g :=
   GrpCat.semidirectProductInr_app_apply (yonedaGrpObj N) (yonedaGrpObj G) _
@@ -264,26 +271,26 @@ private def rightHomNatTrans : A.pointSemidirectProduct ⟶
   GrpCat.semidirectProductRightHom (yonedaGrpObj N) (yonedaGrpObj G)
     (fun X ↦ A.toMulAutHom (unop X)) A.yonedaGrpObj_map_toMulAutHom
 
-/-- The natural projection to the acting factor sends `(n, g)` to `g`. -/
+/-- The natural projection to the acting factor sends $`(n, g)` to $`g`. -/
 private theorem rightHomNatTrans_app_apply (X : Cᵒᵖ)
     (x : (unop X ⟶ N) ⋊[A.toMulAutHom (unop X)] (unop X ⟶ G)) :
     A.rightHomNatTrans.app X x = SemidirectProduct.rightHom x :=
   GrpCat.semidirectProductRightHom_app_apply (yonedaGrpObj N) (yonedaGrpObj G) _
     A.yonedaGrpObj_map_toMulAutHom X x
 
-/-- The canonical inclusion `N ⟶ N ⋊ G` of internal groups. -/
+/-- The canonical inclusion $`N \longrightarrow N \rtimes G` of internal groups. -/
 noncomputable def inl : Grp.mk N ⟶ A.semidirectProduct :=
   yonedaGrpFullyFaithful.preimage (A.inlNatTrans ≫ A.pointIso.inv)
 
-/-- The canonical inclusion `G ⟶ N ⋊ G` of internal groups. -/
+/-- The canonical inclusion $`G \longrightarrow N \rtimes G` of internal groups. -/
 noncomputable def inr : Grp.mk G ⟶ A.semidirectProduct :=
   yonedaGrpFullyFaithful.preimage (A.inrNatTrans ≫ A.pointIso.inv)
 
-/-- The canonical projection `N ⋊ G ⟶ G` of internal groups. -/
+/-- The canonical projection $`N \rtimes G \longrightarrow G` of internal groups. -/
 noncomputable def rightHom : A.semidirectProduct ⟶ Grp.mk G :=
   yonedaGrpFullyFaithful.preimage (A.pointIso.hom ≫ A.rightHomNatTrans)
 
-/-- On generalized points, the first canonical inclusion is `SemidirectProduct.inl`. -/
+/-- On generalized points, the first canonical inclusion is {name}`SemidirectProduct.inl`. -/
 @[simp]
 theorem pointMulEquiv_comp_inl {X : C} (n : X ⟶ N) :
     letI := A.semidirectProductGrpObj
@@ -297,7 +304,7 @@ theorem pointMulEquiv_comp_inl {X : C} (n : X ⟶ N) :
   rw [h, inlNatTrans_app_apply]
   exact A.pointIso.inv_hom_id_app_apply (op X) (SemidirectProduct.inl n)
 
-/-- On generalized points, the second canonical inclusion is `SemidirectProduct.inr`. -/
+/-- On generalized points, the second canonical inclusion is {name}`SemidirectProduct.inr`. -/
 @[simp]
 theorem pointMulEquiv_comp_inr {X : C} (g : X ⟶ G) :
     letI := A.semidirectProductGrpObj
@@ -351,7 +358,7 @@ theorem inr_hom_snd :
     (A.pointMulEquiv_comp_inr (X := G) (𝟙 G))
   simpa only [pointMulEquiv_right, SemidirectProduct.right_inr, Category.id_comp] using h
 
-/-- On generalized points, the canonical projection is `SemidirectProduct.rightHom`. -/
+/-- On generalized points, the canonical projection is {name}`SemidirectProduct.rightHom`. -/
 @[simp]
 theorem comp_rightHom {X : C} (x : X ⟶ N ⊗ G) :
     letI := A.semidirectProductGrpObj

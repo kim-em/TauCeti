@@ -8,38 +8,46 @@ module
 public import Mathlib.CategoryTheory.Core
 public import TauCeti.CategoryTheory.Monoidal.Free.TensorSignature.Basic
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpretations of a tensor signature
 
-An interpretation of a tensor signature `S` in a monoidal category `D` assigns an object of `D`
+An interpretation of a tensor signature $`S` in a monoidal category $`D` assigns an object of $`D`
 to every generating object and, to every coupon, a morphism between the interpretations of its
-source and target words. A morphism of interpretations is a family of isomorphisms of the
-generating objects which commutes with the coupons, after extension to tensor words by
-`CategoryTheory.FreeMonoidalCategory.projectObjIso`. Interpretations and their morphisms form a
-groupoid `TauCeti.TensorSignature.Interpretation S D`.
+source and target words. A morphism of interpretations is a family of isomorphisms of the generating
+objects which commutes with the coupons, after extension to tensor words by
+{name}`CategoryTheory.FreeMonoidalCategory.projectObjIso`. Interpretations and their morphisms form
+a groupoid {forward}`TauCeti.TensorSignature.Interpretation` $`S` $`D`.
 
-Restricting a strong monoidal functor out of the free monoidal category `S.FreeMonoidal` to the
-generators gives an interpretation, and `FreeMonoidal.lift` extends an interpretation to such a
-functor. The main result is that restriction and extension are inverse equivalences between the
-groupoid of interpretations and the groupoid of strong monoidal functors
-`S.FreeMonoidal ⥤ D` and monoidal natural isomorphisms. Neither the target nor the functors are
-assumed strict.
+Restricting a strong monoidal functor out of the free monoidal category
+{name}`TauCeti.TensorSignature.FreeMonoidal` of $`S` to the generators gives an interpretation, and
+{name (full := TauCeti.TensorSignature.FreeMonoidal.lift)}`FreeMonoidal.lift` extends an
+interpretation to such a functor. The main result is that restriction and extension are inverse
+equivalences between the groupoid of interpretations and the groupoid of strong monoidal functors
+from {name}`TauCeti.TensorSignature.FreeMonoidal` of $`S` to $`D` and monoidal natural isomorphisms.
+Neither the target nor the functors are assumed strict.
 
 ## Main definitions and results
 
-* `TensorSignature.Interpretation S D`: the groupoid of interpretations of `S` in `D`.
-* `TensorSignature.Interpretation.extension` and `TensorSignature.Interpretation.restriction`:
+* {forward (full := TauCeti.TensorSignature.Interpretation)}`TensorSignature.Interpretation` $`S`
+  $`D`: the groupoid of interpretations of $`S` in $`D`.
+* {forward (full := TauCeti.TensorSignature.Interpretation.extension)}`TensorSignature.Interpretation.extension`
+  and
+  {forward (full := TauCeti.TensorSignature.Interpretation.restriction)}`TensorSignature.Interpretation.restriction`:
   extension of interpretations and restriction of strong monoidal functors.
-* `TensorSignature.Interpretation.equivCoreMonoidalFunctor`: the equivalence of groupoids
-  between interpretations of `S` in `D` and strong monoidal functors `S.FreeMonoidal ⥤ D`.
+* {forward (full := TauCeti.TensorSignature.Interpretation.equivCoreMonoidalFunctor)}`TensorSignature.Interpretation.equivCoreMonoidalFunctor`:
+  the equivalence of groupoids between interpretations of $`S` in $`D` and strong monoidal functors
+  from {name}`TauCeti.TensorSignature.FreeMonoidal` of $`S` to $`D`.
 
 This is the universal property of the free monoidal category on a tensor scheme in its
-groupoid form (Joyal–Street, *The geometry of tensor calculus I*, §1).
+groupoid form (Joyal–Street, _The geometry of tensor calculus I_, §1).
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991).
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991).
 -/
 
 public section
@@ -52,9 +60,9 @@ namespace TauCeti.TensorSignature
 
 variable (S : TensorSignature.{u, v}) (D : Type u') [Category.{v'} D] [MonoidalCategory D]
 
-/-- An interpretation of a tensor signature `S` in a monoidal category `D`: an object for every
-generating object and, for every coupon, a morphism between the interpretations of its source
-and target words. -/
+/-- An interpretation of a tensor signature {lean}`S` in a monoidal category {lean}`D`: an object
+for every generating object and, for every coupon, a morphism between the interpretations of its
+source and target words. -/
 structure Interpretation where
   /-- The interpretations of the generating objects. -/
   obj : S.Obj → D
@@ -75,7 +83,7 @@ structure Hom (I J : Interpretation S D) where
   comm (g : S.Coupon) :
     I.coupon g ≫ (projectObjIso iso (S.tgt g)).hom = (projectObjIso iso (S.src g)).hom ≫ J.coupon g
 
-/-- The groupoid of interpretations of `S` in `D`. -/
+/-- The groupoid of interpretations of {lean}`S` in {lean}`D`. -/
 instance : Groupoid (Interpretation S D) where
   Hom := Hom
   id I := ⟨fun a ↦ Iso.refl (I.obj a), fun g ↦ by simp⟩
@@ -113,8 +121,8 @@ namespace Interpretation
 open FreeMonoidal
 
 variable {S D} in
-/-- A morphism of interpretations commutes with the coupons through the `wordIso` of the lifts.
-This is the hypothesis of `FreeMonoidal.monoidalNatIso` for the lifts. -/
+/-- A morphism of interpretations commutes with the coupons through the {name}`wordIso` of the
+lifts. This is the hypothesis of {name}`FreeMonoidal.monoidalNatIso` for the lifts. -/
 theorem lift_map_coupon_comp_wordIso_hom {I J : Interpretation S D} (φ : I ⟶ J)
     (g : S.Coupon) : (lift I.obj I.coupon).map (FreeMonoidal.coupon g) ≫
       (wordIso (lift I.obj I.coupon) (lift J.obj J.coupon) φ.iso (S.tgt g)).hom =
@@ -123,9 +131,9 @@ theorem lift_map_coupon_comp_wordIso_hom {I J : Interpretation S D} (φ : I ⟶ 
   rw [wordIso_lift_lift, wordIso_lift_lift, lift_map_coupon, lift_map_coupon]
   exact φ.comm g
 
-/-- Extension of interpretations of `S` to strong monoidal functors out of the free monoidal
-category, by `FreeMonoidal.lift`, and of their morphisms to monoidal natural isomorphisms, by
-`FreeMonoidal.monoidalNatIso`. -/
+/-- Extension of interpretations of {lean}`S` to strong monoidal functors out of the free monoidal
+category, by {name}`FreeMonoidal.lift`, and of their morphisms to monoidal natural isomorphisms, by
+{name}`FreeMonoidal.monoidalNatIso`. -/
 @[expose, simps obj_of]
 def extension : Interpretation S D ⥤ Core (MonoidalFunctor S.FreeMonoidal D) where
   obj I := ⟨.of (lift I.obj I.coupon)⟩
@@ -180,8 +188,8 @@ theorem extension_map_iso_inv_hom_hom_app_of {I J : Interpretation S D} (φ : I 
   (extension_map_iso_inv_hom_hom_app φ (of a)).trans (congrArg Iso.inv (projectObjIso_of φ.iso a))
 
 /-- Restriction of strong monoidal functors out of the free monoidal category to interpretations
-of `S`: the images of the generating objects, and the images of the coupons conjugated by the
-comparisons `FreeMonoidal.mapWordIso`. Monoidal natural isomorphisms restrict to their
+of {lean}`S`: the images of the generating objects, and the images of the coupons conjugated by the
+comparisons {name}`FreeMonoidal.mapWordIso`. Monoidal natural isomorphisms restrict to their
 components at the generating objects. -/
 @[expose, simps obj_obj obj_coupon map_iso]
 def restriction : Core (MonoidalFunctor S.FreeMonoidal D) ⥤ Interpretation S D where
@@ -244,9 +252,9 @@ theorem unitIso_inv_app_iso (I : Interpretation S D) (a : S.Obj) :
     ((unitIso S D).inv.app I).iso a = Iso.refl (I.obj a) :=
   (rfl)
 
-/-- The coupons of the lift of the restriction of a strong monoidal functor `F` commute with those
-of `F` through the identities of the generating objects: the hypothesis of
-`FreeMonoidal.monoidalNatIso` for the counit of the equivalence. -/
+/-- The coupons of the lift of the restriction of a strong monoidal functor {lean}`F` commute with
+those of {lean}`F` through the identities of the generating objects: the hypothesis of
+{name}`FreeMonoidal.monoidalNatIso` for the counit of the equivalence. -/
 private theorem lift_map_coupon_comp_wordIso_refl_hom {S : TensorSignature.{u, v}} {D : Type u'}
     [Category.{v'} D] [MonoidalCategory D] (F : S.FreeMonoidal ⥤ D) [F.Monoidal]
     (g : S.Coupon) :
@@ -263,9 +271,9 @@ private theorem lift_map_coupon_comp_wordIso_refl_hom {S : TensorSignature.{u, v
   exact lift_map_coupon _ _ g
 
 variable {S D} in
-/-- The component of the counit of the equivalence at a strong monoidal functor `F`: the
-monoidal natural isomorphism from the extension of the restriction of `F` to `F` which is the
-identity at the generating objects. -/
+/-- The component of the counit of the equivalence at a strong monoidal functor {lean}`F`: the
+monoidal natural isomorphism from the extension of the restriction of {lean}`F` to {lean}`F` which
+is the identity at the generating objects. -/
 private def counitApp (F : Core (MonoidalFunctor S.FreeMonoidal D)) :
     (extension S D).obj ((restriction S D).obj F) ≅ F :=
   -- As for `extension`, the monoidality of `monoidalNatIso` is supplied explicitly.
@@ -291,7 +299,7 @@ def counitIso : restriction S D ⋙ extension S D ≅ 𝟭 (Core (MonoidalFuncto
 
 variable {S D} in
 /-- The counit of the equivalence at a tensor word is the inverse of the comparison
-`FreeMonoidal.mapWordIso`. -/
+{name}`FreeMonoidal.mapWordIso`. -/
 theorem counitIso_hom_app_iso_hom_hom_hom_app (F : Core (MonoidalFunctor S.FreeMonoidal D))
     (X : S.FreeMonoidal) :
     ((counitIso S D).hom.app F).iso.hom.hom.hom.app X = (mapWordIso F.of.toFunctor X.as).inv :=
@@ -299,7 +307,7 @@ theorem counitIso_hom_app_iso_hom_hom_hom_app (F : Core (MonoidalFunctor S.FreeM
 
 variable {S D} in
 /-- The inverse of the counit of the equivalence at a tensor word is the comparison
-`FreeMonoidal.mapWordIso`. -/
+{name}`FreeMonoidal.mapWordIso`. -/
 theorem counitIso_hom_app_iso_inv_hom_hom_app (F : Core (MonoidalFunctor S.FreeMonoidal D))
     (X : S.FreeMonoidal) :
     ((counitIso S D).hom.app F).iso.inv.hom.hom.app X = (mapWordIso F.of.toFunctor X.as).hom := by
@@ -333,9 +341,10 @@ theorem counitIso_inv_app_iso (F : Core (MonoidalFunctor S.FreeMonoidal D)) :
     ((counitIso S D).inv.app F).iso = ((counitIso S D).hom.app F).iso.symm :=
   (rfl)
 
-/-- **The universal property of the free monoidal category on a tensor signature**, in its groupoid
-form: extension and restriction are inverse equivalences between the interpretations of `S` in
-`D` and the strong monoidal functors `S.FreeMonoidal ⥤ D` with monoidal natural isomorphisms. -/
+/-- *The universal property of the free monoidal category on a tensor signature*, in its groupoid
+form: extension and restriction are inverse equivalences between the interpretations of {lean}`S` in
+{lean}`D` and the strong monoidal functors {lean}`S.FreeMonoidal ⥤ D` with monoidal natural
+isomorphisms. -/
 @[expose, simps functor inverse unitIso counitIso]
 def equivCoreMonoidalFunctor : Interpretation S D ≌ Core (MonoidalFunctor S.FreeMonoidal D) where
   functor := extension S D

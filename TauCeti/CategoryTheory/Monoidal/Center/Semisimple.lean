@@ -15,75 +15,87 @@ public import TauCeti.CategoryTheory.Monoidal.Pivotal.GlobalDim
 public import TauCeti.CategoryTheory.Semisimple.Finite
 public import TauCeti.CategoryTheory.Semisimple.Split
 import TauCeti.CategoryTheory.Adjunction.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity and global dimension of the Drinfeld centre
 
-Let `C` be a fusion category over an algebraically closed field `k`: a rigid `k`-linear finite
+Let $`C` be a fusion category over an algebraically closed field $`k`: a rigid $`k`-linear finite
 semisimple abelian monoidal category with simple unit, finitely many simple classes and
-finite-dimensional morphism spaces. Its Drinfeld centre `Center C` is abelian, and the induction
-functor `Center.induction k C : C ⥤ Center C` is adjoint to the forgetful functor on both sides.
-By the averaging identity, the unit `Z ⟶ I (forget Z)` of the right adjunction followed by the
-counit `I (forget Z) ⟶ Z` of the left adjunction is multiplication by the global dimension
-`TauCeti.normGlobalDim C a`, an endomorphism of the simple unit, hence a scalar.
+finite-dimensional morphism spaces. Its Drinfeld centre $`\operatorname{Center}(C)` is abelian, and
+the induction functor {name (full := CategoryTheory.Center.induction)}`Center.induction`, a functor
+$`C \longrightarrow \operatorname{Center}(C)`, is adjoint to the forgetful functor on both sides.
+By the averaging identity, the unit $`Z \longrightarrow I(\operatorname{forget}(Z))` of the right
+adjunction followed by the counit $`I(\operatorname{forget}(Z)) \longrightarrow Z` of the
+left adjunction is multiplication by the global dimension {name}`TauCeti.normGlobalDim` of $`C` and
+$`a`, an endomorphism of the simple unit, hence a scalar.
 
-When the global dimension is nonzero, dividing the counit by it gives a retraction of the unit,
-and dividing the unit by it gives a section of the counit. So every object of the centre is a
-retract of an induced object, and the Maschke-type criterion
-`TauCeti.IsFiniteSemisimpleCategory.of_natTrans` shows that `Center C` is finite semisimple. Since
-the forgetful functor is a faithful left adjoint, the centre then has finitely many simple classes,
-by `CategoryTheory.Functor.finite_simpleClasses_of_faithful_leftAdjoint`.
+When the global dimension is nonzero, dividing the counit by it gives a retraction of the unit, and
+dividing the unit by it gives a section of the counit. So every object of the centre is a retract of
+an induced object, and the Maschke-type criterion
+{name}`TauCeti.IsFiniteSemisimpleCategory.of_natTrans` shows that $`\operatorname{Center}(C)` is
+finite semisimple. Since the forgetful functor is a faithful left adjoint, the centre then has
+finitely many simple classes, by
+{name}`CategoryTheory.Functor.finite_simpleClasses_of_faithful_leftAdjoint`.
 
 No pivotal structure is assumed for semisimplicity: the hypothesis is the nonvanishing of the
-pivot-free global dimension. When `C` admits a pivotal structure and `k` has characteristic zero,
-this hypothesis holds by the theorem of Etingof, Nikshych and Ostrik (`TauCeti.globalDim_ne_zero`,
-transported by `TauCeti.normGlobalDim_eq_globalDim`). In characteristic `p` it can fail: for
-`C = Vec(C₂)` in characteristic `2` the global dimension is `0` and the centre is not semisimple.
-In the pivotal case, the biproduct decomposition of induction gives
-`leftDim ((induction k C).obj X) = dim(C) · leftDim(X)` and
-`rightDim ((induction k C).obj X) = dim(C) · rightDim(X)` (read on underlying endomorphisms of
-`𝟙_ C`). When `Center C` is finite semisimple with finitely many simple classes, Frobenius
-reciprocity yields `dim(Center C) = (dim C)²`.
+pivot-free global dimension. When $`C` admits a pivotal structure and $`k` has characteristic zero,
+this hypothesis holds by the theorem of Etingof, Nikshych and Ostrik
+({name}`TauCeti.globalDim_ne_zero`, transported by {name}`TauCeti.normGlobalDim_eq_globalDim`). In
+characteristic $`p` it can fail: for $`C = \operatorname{Vec}(C_2)` in characteristic $`2` the
+global dimension is $`0` and the centre is not semisimple. In the pivotal case, the biproduct
+decomposition of induction gives
+$`\operatorname{leftDim}(\operatorname{induction}(k, C)(X)) = \dim(C) \cdot \operatorname{leftDim}(X)`
+and
+$`\operatorname{rightDim}(\operatorname{induction}(k, C)(X)) = \dim(C) \cdot \operatorname{rightDim}(X)`
+(read on underlying endomorphisms of $`𝟙_C`). When $`\operatorname{Center}(C)` is finite semisimple
+with finitely many simple classes, Frobenius reciprocity yields
+$`\dim(\operatorname{Center}(C)) = (\dim C)^2`.
 
 ## Main declarations
 
-* `CategoryTheory.Center.finite_simpleClasses`: whenever `Center C` is finite semisimple, it has
-  finitely many simple isomorphism classes (without assuming simplicity of `𝟙_ C` or a pivotal
-  structure);
-* `CategoryTheory.Center.simpleMultiplicities_inductionCenterObj_apply`: Frobenius reciprocity for
-  simple multiplicities of induced objects;
-* `forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app`:
-  the pivot-free averaging identity in `Center C`;
-* `CategoryTheory.Center.normalizedInductionCounit` and
-  `CategoryTheory.Center.normalizedInductionProjector`: dividing the induction counit by the
-  pivot-free global dimension gives a natural retraction of the induction unit when the dimension
-  is nonzero. The composite with the unit is idempotent in all cases, and zero when the dimension
-  vanishes;
-* `CategoryTheory.Center.isSplitMono_forgetInductionAdjunction_unit_app` and
-  `CategoryTheory.Center.isSplitEpi_inductionForgetAdjunction_counit_app`: the unit of the right
-  adjunction is a split monomorphism and the counit of the left adjunction is a split epimorphism
-  when the global dimension is nonzero;
-* `CategoryTheory.Center.isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero` and
-  `CategoryTheory.Center.finite_simpleClasses_of_normGlobalDim_ne_zero`: the centre is finite
-  semisimple with finitely many simple classes when the global dimension is nonzero;
-* `CategoryTheory.Center.isFiniteSemisimpleCategory_of_charZero` and
-  `CategoryTheory.Center.finite_simpleClasses_of_charZero`: the same conclusions for a pivotal
-  fusion category over a field of characteristic zero;
-* `CategoryTheory.Center.isFiniteSemisimpleCategory_of_globalDim_ne_zero`: Maschke semisimplicity
-  for a pivotal fusion category when `globalDim C ≠ 0`;
-* `CategoryTheory.Center.leftDim_induction_obj_f`, `CategoryTheory.Center.rightDim_induction_obj_f`,
-  `CategoryTheory.Center.endAlgEquivOfSimple_globalDim`, `CategoryTheory.Center.globalDim_f`:
-  left and right dimensions of `(induction k C).obj X` (`globalDim C ≫ leftDim X` and
-  `globalDim C ≫ rightDim X`) and, when `Center C` is finite semisimple with finitely many simple
-  classes, `dim(Center C) = (dim C)²`.
+* {forward}`CategoryTheory.Center.finite_simpleClasses`: whenever $`\operatorname{Center}(C)` is
+  finite semisimple, it has finitely many simple isomorphism classes (without assuming simplicity of
+  $`𝟙_C` or a pivotal structure);
+* {forward}`CategoryTheory.Center.simpleMultiplicities_inductionCenterObj_apply`: Frobenius
+  reciprocity for simple multiplicities of induced objects;
+* {forward (full := CategoryTheory.Center.forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app)}`forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app`:
+  the pivot-free averaging identity in $`\operatorname{Center}(C)`;
+* {forward}`CategoryTheory.Center.normalizedInductionCounit` and
+  {forward}`CategoryTheory.Center.normalizedInductionProjector`: dividing the induction counit by
+  the pivot-free global dimension gives a natural retraction of the induction unit when the
+  dimension is nonzero. The composite with the unit is idempotent in all cases, and zero when the
+  dimension vanishes;
+* {forward}`CategoryTheory.Center.isSplitMono_forgetInductionAdjunction_unit_app` and
+  {forward}`CategoryTheory.Center.isSplitEpi_inductionForgetAdjunction_counit_app`: the unit of the
+  right adjunction is a split monomorphism and the counit of the left adjunction is a split
+  epimorphism when the global dimension is nonzero;
+* {forward}`CategoryTheory.Center.isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero` and
+  {forward}`CategoryTheory.Center.finite_simpleClasses_of_normGlobalDim_ne_zero`: the centre is
+  finite semisimple with finitely many simple classes when the global dimension is nonzero;
+* {forward}`CategoryTheory.Center.isFiniteSemisimpleCategory_of_charZero` and
+  {forward}`CategoryTheory.Center.finite_simpleClasses_of_charZero`: the same conclusions for a
+  pivotal fusion category over a field of characteristic zero;
+* {forward}`CategoryTheory.Center.isFiniteSemisimpleCategory_of_globalDim_ne_zero`: Maschke
+  semisimplicity for a pivotal fusion category when $`\operatorname{globalDim}(C) \ne 0`;
+* {forward}`CategoryTheory.Center.leftDim_induction_obj_f`,
+  {forward}`CategoryTheory.Center.rightDim_induction_obj_f`,
+  {forward}`CategoryTheory.Center.endAlgEquivOfSimple_globalDim`,
+  {forward}`CategoryTheory.Center.globalDim_f`: left and right dimensions of
+  $`\operatorname{induction}(k, C)(X)` ($`\operatorname{globalDim}(C) \gg \operatorname{leftDim}(X)`
+  and $`\operatorname{globalDim}(C) \gg \operatorname{rightDim}(X)`) and, when
+  $`\operatorname{Center}(C)` is finite semisimple with finitely many simple classes,
+  $`\dim(\operatorname{Center}(C)) = (\dim C)^2`.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   Theorem 2.15
-* M. Müger, *From subfactors to categories and topology II*, J. Pure Appl. Algebra **180** (2003),
+* M. Müger, _From subfactors to categories and topology II_, J. Pure Appl. Algebra *180* (2003),
   Theorem 3.16
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§7.13, 9.3
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§7.13, 9.3
 -/
 
 public section
@@ -98,10 +110,10 @@ namespace CategoryTheory.Center
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- If `C` is a rigid `k`-linear finite semisimple abelian monoidal category over an algebraically
-closed field `k` with finitely many simple isomorphism classes and finite-dimensional morphism
-spaces, and `Center C` is finite semisimple, then `Center C` has finitely many isomorphism classes
-of simple objects. -/
+/-- If {lean}`C` is a rigid {lean}`k`-linear finite semisimple abelian monoidal category over an
+algebraically closed field {lean}`k` with finitely many simple isomorphism classes and
+finite-dimensional morphism spaces, and {lean}`Center C` is finite semisimple, then {lean}`Center C`
+has finitely many isomorphism classes of simple objects. -/
 theorem finite_simpleClasses (k : Type w) [Field k] [IsAlgClosed k]
     {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [MonoidalCategory C]
     [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
@@ -117,9 +129,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [MonoidalCategor
   [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [IsFiniteSemisimpleCategory C]
   [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
 
-/-- **Frobenius reciprocity for centre induction**: when `Center C` is finite semisimple, the
-multiplicity of a simple isomorphism class `M` of `Center C` in `inductionCenterObj k X` (for a
-simple object `X : C`) equals the multiplicity of the class of `X` in `M.repr.1`. -/
+/-- *Frobenius reciprocity for centre induction*: when {lean}`Center C` is finite semisimple, the
+multiplicity of a simple isomorphism class {lean}`M` of {lean}`Center C` in
+{lean}`inductionCenterObj k X` (for a simple object $`X : C`) equals the multiplicity of the class
+of {lean}`X` in {lean}`M.repr.1`. -/
 @[simp]
 theorem simpleMultiplicities_inductionCenterObj_apply [Fintype (SimpleClasses C)]
     [IsFiniteSemisimpleCategory (Center C)] (X : C) [Simple X] (M : SimpleClasses (Center C)) :
@@ -141,10 +154,11 @@ section GlobalDim
 
 variable [Fintype (SimpleClasses C)]
 
-/-- In a fusion category `C` over an algebraically closed field `k`, the composite of the unit of
-`forgetInductionAdjunction` with the counit of `inductionForgetAdjunction` at `Z : Center C` is
-scalar multiplication by the pivot-free global dimension `TauCeti.normGlobalDim C a` (read in `k`),
-for any family `a S : S.repr ≅ S.reprᘁᘁ`. -/
+/-- In a fusion category {lean}`C` over an algebraically closed field {lean}`k`, the composite of
+the unit of {name}`forgetInductionAdjunction` with the counit of {name}`inductionForgetAdjunction`
+at {lean}`Z : Center C` is scalar multiplication by the pivot-free global dimension
+{lean}`TauCeti.normGlobalDim C a` (read in {lean}`k`), for any family
+$`a(S) : S \cong S^{\vee\vee}`. -/
 @[reassoc]
 theorem forgetInductionAdjunction_unit_app_comp_inductionForgetAdjunction_counit_app
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) (Z : Center C) :
@@ -206,7 +220,7 @@ theorem forgetInductionAdjunction_unit_comp_normalizedInductionCounit
   simp only [smul_smul, inv_mul_cancel₀ hd, one_smul, Functor.id_obj]
 
 /-- The normalized counit followed by the induction unit. This endomorphism of
-`forget C ⋙ induction k C` is idempotent. It projects onto the image of the central object
+{lean}`forget C ⋙ induction k C` is idempotent. It projects onto the image of the central object
 when the global dimension is nonzero, and is zero when the dimension vanishes. -/
 def normalizedInductionProjector
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) :
@@ -250,20 +264,22 @@ theorem normalizedInductionProjector_app_idempotent
       (normalizedInductionProjector k a).app Z :=
   congrArg (fun α ↦ α.app Z) (normalizedInductionProjector_idempotent k a)
 
-/-- When the global dimension `TauCeti.normGlobalDim C a` of a fusion category is nonzero, the unit
-`Z ⟶ I (forget Z)` of the right adjunction `Center.forget C ⊣ Center.induction k C` is a split
-monomorphism: the counit of the left adjunction `Center.induction k C ⊣ Center.forget C`, divided
-by the global dimension, is a retraction. -/
+/-- When the global dimension {lean}`TauCeti.normGlobalDim C a` of a fusion category is nonzero, the
+unit $`Z \longrightarrow I(\operatorname{forget}(Z))` of the right adjunction
+{lean}`Center.forget C ⊣ Center.induction k C` is a split monomorphism: the counit of the left
+adjunction {lean}`Center.induction k C ⊣ Center.forget C`, divided by the global dimension, is a
+retraction. -/
 theorem isSplitMono_forgetInductionAdjunction_unit_app
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) (ha : normGlobalDim C a ≠ 0)
     (Z : Center C) : IsSplitMono ((forgetInductionAdjunction k C).unit.app Z) := by
   refine IsSplitMono.mk' ⟨(normalizedInductionCounit k a).app Z, ?_⟩
   exact forgetInductionAdjunction_unit_app_comp_normalizedInductionCounit_app k a ha Z
 
-/-- When the global dimension `TauCeti.normGlobalDim C a` of a fusion category is nonzero, the
-counit `I (forget Z) ⟶ Z` of the left adjunction `Center.induction k C ⊣ Center.forget C` is a
-split epimorphism: the unit of the right adjunction `Center.forget C ⊣ Center.induction k C`,
-divided by the global dimension, is a section. -/
+/-- When the global dimension {lean}`TauCeti.normGlobalDim C a` of a fusion category is nonzero, the
+counit $`I(\operatorname{forget}(Z)) \longrightarrow Z` of the left adjunction
+{lean}`Center.induction k C ⊣ Center.forget C` is a split epimorphism: the unit of the right
+adjunction {lean}`Center.forget C ⊣ Center.induction k C`, divided by the global dimension, is a
+section. -/
 theorem isSplitEpi_inductionForgetAdjunction_counit_app
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) (ha : normGlobalDim C a ≠ 0)
     (Z : Center C) : IsSplitEpi ((inductionForgetAdjunction k C).counit.app Z) := by
@@ -276,10 +292,10 @@ theorem isSplitEpi_inductionForgetAdjunction_counit_app
   simp only [smul_smul, inv_mul_cancel₀ hd, one_smul, Functor.id_obj]
 
 include k in
-/-- **The centre of a fusion category of nonzero global dimension is finite semisimple**
-(Etingof–Nikshych–Ostrik). Here `C` is a fusion category over an algebraically closed field `k`,
-with no pivotal structure assumed, and `TauCeti.normGlobalDim C a` is its global dimension for any
-family of isomorphisms `a S : S ≅ Sᘁᘁ`. -/
+/-- *The centre of a fusion category of nonzero global dimension is finite semisimple*
+(Etingof–Nikshych–Ostrik). Here {lean}`C` is a fusion category over an algebraically closed field
+{lean}`k`, with no pivotal structure assumed, and {lean}`TauCeti.normGlobalDim C a` is its global
+dimension for any family of isomorphisms $`a(S) : S \cong S^{\vee\vee}`. -/
 theorem isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) (ha : normGlobalDim C a ≠ 0) :
     IsFiniteSemisimpleCategory (Center C) :=
@@ -288,8 +304,8 @@ theorem isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero
     (forgetInductionAdjunction k C).unit
 
 include k in
-/-- **The centre of a fusion category of nonzero global dimension has finitely many simple
-classes**, with no pivotal structure assumed. -/
+/-- *The centre of a fusion category of nonzero global dimension has finitely many simple
+classes*, with no pivotal structure assumed. -/
 theorem finite_simpleClasses_of_normGlobalDim_ne_zero
     (a : ∀ S : SimpleClasses C, S.repr ≅ ((S.repr)ᘁ : C)ᘁ) (ha : normGlobalDim C a ≠ 0) :
     Finite (SimpleClasses (Center C)) :=
@@ -304,15 +320,15 @@ variable [CharZero k] [PivotalCategory C] [Finite (SimpleClasses C)]
 
 include k
 
-/-- **The centre of a pivotal fusion category over a field of characteristic zero is finite
-semisimple**, since its global dimension is nonzero (`TauCeti.globalDim_ne_zero`). -/
+/-- *The centre of a pivotal fusion category over a field of characteristic zero is finite
+semisimple*, since its global dimension is nonzero ({name}`TauCeti.globalDim_ne_zero`). -/
 theorem isFiniteSemisimpleCategory_of_charZero : IsFiniteSemisimpleCategory (Center C) :=
   let := Fintype.ofFinite (SimpleClasses C)
   isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero k (fun S ↦ pivotalIsoApp S.repr)
     (by rw [normGlobalDim_eq_globalDim C k]; exact globalDim_ne_zero k C)
 
-/-- **The centre of a pivotal fusion category over a field of characteristic zero has finitely many
-simple classes**, since its global dimension is nonzero (`TauCeti.globalDim_ne_zero`). -/
+/-- *The centre of a pivotal fusion category over a field of characteristic zero has finitely many
+simple classes*, since its global dimension is nonzero ({name}`TauCeti.globalDim_ne_zero`). -/
 theorem finite_simpleClasses_of_charZero : Finite (SimpleClasses (Center C)) :=
   let := Fintype.ofFinite (SimpleClasses C)
   finite_simpleClasses_of_normGlobalDim_ne_zero k (fun S ↦ pivotalIsoApp S.repr)
@@ -331,9 +347,9 @@ private theorem normGlobalDim_pivotalIsoApp_ne_zero (hdim : globalDim C ≠ 0) :
   rwa [normGlobalDim_eq_globalDim C k (fun S ↦ pivotalIsoApp S.repr)]
 
 include k in
-/-- **Maschke's theorem for the Drinfeld centre** (Etingof–Nikshych–Ostrik, Müger): if `C` is a
-pivotal fusion category over an algebraically closed field `k` with `globalDim C ≠ 0`, then
-`Center C` is finite semisimple. -/
+/-- *Maschke's theorem for the Drinfeld centre* (Etingof–Nikshych–Ostrik, Müger): if {lean}`C` is a
+pivotal fusion category over an algebraically closed field {lean}`k` with {lean}`globalDim C ≠ 0`,
+then {lean}`Center C` is finite semisimple. -/
 theorem isFiniteSemisimpleCategory_of_globalDim_ne_zero (hdim : globalDim C ≠ 0) :
     IsFiniteSemisimpleCategory (Center C) :=
   isFiniteSemisimpleCategory_of_normGlobalDim_ne_zero k (fun S ↦ pivotalIsoApp S.repr)
@@ -353,16 +369,18 @@ private theorem dim_induction_obj_f (X : C) (d : C → (𝟙_ C ⟶ 𝟙_ C))
     _ = (d T.repr ≫ d T.reprᘁ) ≫ d X := by rw [scalar_comm (d X) (d T.reprᘁ), Category.assoc]
     _ = (leftDim T.repr ≫ rightDim T.repr) ≫ d X := by rw [hd_dual]
 
-/-- In a pivotal fusion category `C` over an algebraically closed field `k`, the left dimension of
-`(induction k C).obj X`, read in `C`, is `globalDim C ≫ leftDim X`. -/
+/-- In a pivotal fusion category {lean}`C` over an algebraically closed field {lean}`k`, the left
+dimension of {lean}`(induction k C).obj X`, read in {lean}`C`, is {lean}`globalDim C ≫ leftDim X`.
+-/
 theorem leftDim_induction_obj_f (X : C) :
     (leftDim ((induction k C).obj X)).f = globalDim C ≫ leftDim X :=
   (leftDim_f ((induction k C).obj X)).trans <|
     dim_induction_obj_f k X leftDim leftDim_biproduct
       (leftDim_tensor_eq_comp_of_simple k) fun T ↦ by rw [leftDim_rightDual]
 
-/-- In a pivotal fusion category `C` over an algebraically closed field `k`, the right dimension of
-`(induction k C).obj X`, read in `C`, is `globalDim C ≫ rightDim X`. -/
+/-- In a pivotal fusion category {lean}`C` over an algebraically closed field {lean}`k`, the right
+dimension of {lean}`(induction k C).obj X`, read in {lean}`C`, is {lean}`globalDim C ≫ rightDim X`.
+-/
 theorem rightDim_induction_obj_f (X : C) :
     (rightDim ((induction k C).obj X)).f = globalDim C ≫ rightDim X :=
   (rightDim_f ((induction k C).obj X)).trans <|
@@ -395,10 +413,10 @@ private theorem sum_simpleMultiplicities_mul_leftDimChar_eq
 
 variable (C)
 
-/-- **Global dimension of the Drinfeld centre** (Müger, Etingof–Nikshych–Ostrik): for a pivotal
-fusion category `C` over an algebraically closed field `k` whose centre `Center C` is finite
-semisimple with finitely many simple classes, the global dimension of `Center C` in `k` is the
-square of the global dimension of `C`. -/
+/-- *Global dimension of the Drinfeld centre* (Müger, Etingof–Nikshych–Ostrik): for a pivotal fusion
+category {lean}`C` over an algebraically closed field {lean}`k` whose centre {lean}`Center C` is
+finite semisimple with finitely many simple classes, the global dimension of {lean}`Center C` in
+{lean}`k` is the square of the global dimension of {lean}`C`. -/
 theorem endAlgEquivOfSimple_globalDim [IsFiniteSemisimpleCategory (Center C)]
     [Fintype (SimpleClasses (Center C))] :
     endAlgEquivOfSimple k (𝟙_ (Center C)) (End.of (globalDim (Center C))) =
@@ -438,9 +456,9 @@ theorem endAlgEquivOfSimple_globalDim [IsFiniteSemisimpleCategory (Center C)]
           ← Finset.mul_sum, ← hd, sq]
 
 include k in
-/-- For a pivotal fusion category `C` over an algebraically closed field `k` such that `Center C`
-is finite semisimple with finitely many simple classes, on underlying endomorphisms of the unit
-`globalDim (Center C)` is the composite `globalDim C ≫ globalDim C`. -/
+/-- For a pivotal fusion category {lean}`C` over an algebraically closed field {lean}`k` such that
+{lean}`Center C` is finite semisimple with finitely many simple classes, on underlying endomorphisms
+of the unit {lean}`globalDim (Center C)` is the composite {lean}`globalDim C ≫ globalDim C`. -/
 theorem globalDim_f [IsFiniteSemisimpleCategory (Center C)]
     [Fintype (SimpleClasses (Center C))] :
     (globalDim (Center C)).f = globalDim C ≫ globalDim C := by

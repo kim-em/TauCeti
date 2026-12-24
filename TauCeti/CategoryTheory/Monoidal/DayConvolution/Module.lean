@@ -7,49 +7,62 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import TauCeti.CategoryTheory.Monoidal.DayConvolution.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Structure maps of modules for Day convolution
 
-For monoidal categories `C` and `V`, the action of a monoid `M` in `C ⊛⥤ V` on a module `X`
-restricts along the Day convolution units to natural maps
-`M p ⊗ X q ⟶ X (p ⊗ q)`. A morphism of Day functors is a module morphism exactly when it
-commutes with these structure maps, by the universal property of Day convolution.
+For monoidal categories $`C` and $`V`, the action of a monoid $`M` in
+$`C \circledast\!\Rightarrow V` on a module $`X` restricts along the Day convolution units to
+natural maps $`M p \otimes X q \longrightarrow X (p \otimes q)`. A morphism of Day functors is a
+module morphism exactly when it commutes with these structure maps, by the universal property of Day
+convolution.
 
-When `M` comes from a lax monoidal functor through `DayFunctor.monObj`, its unit and tensorator
-give the unit and iteration laws of the structure maps. For the sphere symmetric sequence these
-are the equivariant iterated structure maps of a symmetric spectrum. Conversely, natural maps
-`M p ⊗ G q ⟶ G (p ⊗ q)` satisfying these two laws are the structure maps of a unique module
-structure on `G` (`Mod.dayMk`); this is how modules over Day convolution monoids, such as the
-Eilenberg–MacLane spectra of modules, are built from their levels. Restricting scalars along a
-monoid morphism precomposes the structure maps with it.
+When $`M` comes from a lax monoidal functor through
+{name (full := CategoryTheory.MonoidalCategory.DayFunctor.monObj)}`DayFunctor.monObj`, its unit and
+tensorator give the unit and iteration laws of the structure maps. For the sphere symmetric sequence
+these are the equivariant iterated structure maps of a symmetric spectrum. Conversely, natural maps
+$`M p \otimes G q \longrightarrow G (p \otimes q)` satisfying these two laws are the structure maps
+of a unique module structure on $`G` ({forward (full := CategoryTheory.Mod.dayMk)}`Mod.dayMk`); this
+is how modules over Day convolution monoids, such as the Eilenberg–MacLane spectra of modules, are
+built from their levels. Restricting scalars along a monoid morphism precomposes the structure maps
+with it.
 
 The proofs restrict Mathlib's internal-module laws along the units of the Day convolution
 constructed by Robin Carlier, using the computation and extensionality lemmas in
-`TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`.
+{module}`TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`.
 
 ## Main definitions
 
-* `Mod.dayStructureMap`: the levelwise action of a Day convolution module.
-* `Mod.dayHomMk`: construct a module morphism from compatibility with the structure maps.
-* `Mod.dayMk`: construct a module over the monoid of a lax monoidal functor from structure maps
-  satisfying the unit and iteration laws.
+* {forward (full := CategoryTheory.Mod.dayStructureMap)}`Mod.dayStructureMap`: the levelwise action
+  of a Day convolution module.
+* {forward (full := CategoryTheory.Mod.dayHomMk)}`Mod.dayHomMk`: construct a module morphism from
+  compatibility with the structure maps.
+* {forward (full := CategoryTheory.Mod.dayMk)}`Mod.dayMk`: construct a module over the monoid of a
+  lax monoidal functor from structure maps satisfying the unit and iteration laws.
 
 ## Main statements
 
-* `Mod.dayStructureMap_naturality`: naturality in both variables.
-* `Mod.dayStructureMap_hom`, `Mod.isModHom_iff_dayStructureMap`: the structure-map criterion for
-  module morphisms.
-* `Mod.dayStructureMap_comap`: the structure maps of a restriction of scalars.
-* `Mod.dayStructureMap_unit`, `Mod.dayStructureMap_assoc`: the unit and iteration laws for modules
-  over the monoid of a lax monoidal functor.
-* `Mod.dayStructureMap_dayMk`: the structure maps of `Mod.dayMk` are the given maps.
+* {forward (full := CategoryTheory.Mod.dayStructureMap_naturality)}`Mod.dayStructureMap_naturality`:
+  naturality in both variables.
+* {forward (full := CategoryTheory.Mod.dayStructureMap_hom)}`Mod.dayStructureMap_hom`,
+  {forward (full := CategoryTheory.Mod.isModHom_iff_dayStructureMap)}`Mod.isModHom_iff_dayStructureMap`:
+  the structure-map criterion for module morphisms.
+* {forward (full := CategoryTheory.Mod.dayStructureMap_comap)}`Mod.dayStructureMap_comap`: the
+  structure maps of a restriction of scalars.
+* {forward (full := CategoryTheory.Mod.dayStructureMap_unit)}`Mod.dayStructureMap_unit`,
+  {forward (full := CategoryTheory.Mod.dayStructureMap_assoc)}`Mod.dayStructureMap_assoc`: the unit
+  and iteration laws for modules over the monoid of a lax monoidal functor.
+* {forward (full := CategoryTheory.Mod.dayStructureMap_dayMk)}`Mod.dayStructureMap_dayMk`: the
+  structure maps of {forward (full := CategoryTheory.Mod.dayMk)}`Mod.dayMk` are the given maps.
 
 ## References
 
-* B. Day, *On closed categories of functors*, Reports of the Midwest Category Seminar IV,
+* B. Day, _On closed categories of functors_, Reports of the Midwest Category Seminar IV,
   Lecture Notes in Math. 137 (1970), 1-38.
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -84,8 +97,8 @@ variable {C : Type u₁} [Category.{v₁} C] {V : Type u₂} [Category.{v₂} V]
 
 variable {M : C ⊛⥤ V} [MonObj M]
 
-/-- The levelwise action `M p ⊗ X q ⟶ X (p ⊗ q)`, obtained by restricting the
-module action along the Day convolution unit. -/
+/-- The levelwise action $`M p \otimes X q \longrightarrow X (p \otimes q)`, obtained by restricting
+the module action along the Day convolution unit. -/
 def dayStructureMap (X : Mod (C ⊛⥤ V) M) (p q : C) :
     M.functor.obj p ⊗ X.X.functor.obj q ⟶
       X.X.functor.obj (p ⊗ q) :=
@@ -155,8 +168,8 @@ lemma dayHomMk_hom {X Y : Mod (C ⊛⥤ V) M} (f : X.X ⟶ Y.X)
       M.functor.obj p ◁ f.natTrans.app q ≫ Y.dayStructureMap p q) :
     (dayHomMk f h).hom = f := (rfl)
 
-/-- Restricting scalars along a monoid morphism `f : M ⟶ N` precomposes the structure maps with
-`f`. -/
+/-- Restricting scalars along a monoid morphism $`f : M \longrightarrow N` precomposes the structure
+maps with {lean}`f`. -/
 lemma dayStructureMap_comap {N : C ⊛⥤ V} [MonObj N] (f : M ⟶ N) [IsMonHom f]
     (X : Mod (C ⊛⥤ V) N) (p q : C) :
     ((comap f).obj X).dayStructureMap p q =
@@ -208,10 +221,11 @@ lemma dayStructureMap_assoc (X : Mod (C ⊛⥤ V) F) (p q r : C) :
     ← comp_whiskerRight_assoc, DayFunctor.η_app_comp_mul_natTrans_app,
     whiskerLeft_comp, dayStructureMap, NatTrans.naturality, NatTrans.naturality_assoc] using h
 
-/-- The module over the Day convolution monoid of a lax monoidal functor `F` given by a Day
-functor `G` and natural structure maps `a : F p ⊗ G q ⟶ G (p ⊗ q)` satisfying the unit and
-iteration laws of `dayStructureMap_unit` and `dayStructureMap_assoc`. Its structure maps are `a`
-(`dayStructureMap_dayMk`). -/
+/-- The module over the Day convolution monoid of a lax monoidal functor {lean}`F` given by a Day
+functor {lean}`G` and natural structure maps $`a : F p \otimes G q \longrightarrow G (p \otimes q)`
+satisfying the unit and iteration laws of {name}`dayStructureMap_unit` and
+{name}`dayStructureMap_assoc`. Its structure maps are {lean}`a` ({forward}`dayStructureMap_dayMk`).
+-/
 -- An abbreviation, so that the underlying Day functor of `dayMk G a unit assoc` is `G` up to
 -- reducible unfolding, as the statement of `dayStructureMap_dayMk` and the levels of concrete
 -- modules built with it require.
@@ -231,7 +245,7 @@ abbrev dayMk (G : C ⊛⥤ V) (a : F.functor ⊠ G.functor ⟶ tensor C ⋙ G.fu
       mul_smul := DayFunctor.tensor_tensor_hom_ext fun p q r ↦ by
         simpa [← comp_whiskerRight_assoc, ← whiskerLeft_comp_assoc] using assoc p q r }
 
-/-- The structure maps of `dayMk G a unit assoc` are the given maps `a`. -/
+/-- The structure maps of {lean}`dayMk G a unit assoc` are the given maps {lean}`a`. -/
 @[simp]
 lemma dayStructureMap_dayMk (G : C ⊛⥤ V) (a : F.functor ⊠ G.functor ⟶ tensor C ⋙ G.functor)
     (unit assoc) (p q : C) : (dayMk G a unit assoc).dayStructureMap p q = a.app (p, q) :=

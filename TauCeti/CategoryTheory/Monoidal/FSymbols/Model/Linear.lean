@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Pentagon
 public import Mathlib.CategoryTheory.Monoidal.Linear
 
+set_option doc.verso true
+
 /-!
 # Linearity of the monoidal F-symbol model
 

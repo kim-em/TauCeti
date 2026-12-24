@@ -8,13 +8,17 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Right modules over the image of the tensor unit
 
-A lax monoidal functor `F : C ⥤ D` makes each `F.obj X` a right module over
-`F.obj (𝟙_ C)`. The action is the lax tensor comparison followed by the image of
-the right unitor. Right modules are encoded as left `Mod` objects in `Dᴹᵒᵖ`.
-The resulting functor forgets naturally to `F` after applying `unmopFunctor`.
+A lax monoidal functor $`F \colon C \to D` makes each $`F(X)` a right module over
+$`F(\mathbb{1}_C)`. The action is the lax tensor comparison followed by the image of the right
+unitor. Right modules are encoded as left {name}`Mod` objects in {forward_lean}`Dᴹᵒᵖ`. The resulting
+functor forgets naturally to $`F` after applying
+{forward_lean (ns := CategoryTheory.Functor)}`unmopFunctor`.
 -/
 
 public section
@@ -28,7 +32,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 variable (F : C ⥤ D) [F.LaxMonoidal]
 
-/-- The image of `X` is acted on by the image of the tensor unit on its right. -/
+/-- The image of {lean}`X` is acted on by the image of the tensor unit on its right. -/
 def rightUnitAction (X : C) : F.obj X ⊗ F.obj (𝟙_ C) ⟶ F.obj X :=
   LaxMonoidal.μ F X (𝟙_ C) ≫ F.map (ρ_ X).hom
 
@@ -65,7 +69,7 @@ theorem rightUnitAction_naturality {X Y : C} (f : X ⟶ Y) :
     ← Functor.map_comp, rightUnitor_naturality]
 
 /-- A lax monoidal functor lifts to right modules over its image of the tensor unit.
-The target uses left modules in the monoidal opposite; its action is `rightUnitAction`. -/
+The target uses left modules in the monoidal opposite; its action is {name}`rightUnitAction`. -/
 def toRightModOfUnit :
     letI := Functor.monObjObj (F := F) (𝟙_ C)
     C ⥤ Mod Dᴹᵒᵖ (MonoidalOpposite.mop (F.obj (𝟙_ C))) := by

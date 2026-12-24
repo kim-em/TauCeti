@@ -11,34 +11,42 @@ public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 -- `Functor.precomposeLaxMonoidal`, whose objects are `LaxMonoidalFunctor.of (F ⋙ G)` only by
 -- unfolding its definition.
 import all TauCeti.CategoryTheory.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whiskering monoidal natural automorphisms
 
-For a lax monoidal functor `F`, the group `Aut (LaxMonoidalFunctor.of F)` is the group of monoidal
-natural automorphisms of `F`. This file records how these groups change along composition of
-lax monoidal functors.
+For a lax monoidal functor $`F`, the automorphism group $`\operatorname{Aut}(F)` of the bundled
+functor {name (full := CategoryTheory.LaxMonoidalFunctor.of)}`LaxMonoidalFunctor.of` $`F` is the
+group of monoidal natural automorphisms of $`F`. This file records how these groups change along
+composition of lax monoidal functors.
 
-* Whiskering on the right with a lax monoidal functor `G` is a group homomorphism
-  `Aut (LaxMonoidalFunctor.of F) →* Aut (LaxMonoidalFunctor.of (F ⋙ G))`
-  (`CategoryTheory.LaxMonoidalFunctor.whiskerRightAut`), and whiskering on the left with a lax
-  monoidal functor `F` is a group homomorphism
-  `Aut (LaxMonoidalFunctor.of G) →* Aut (LaxMonoidalFunctor.of (F ⋙ G))`
-  (`CategoryTheory.LaxMonoidalFunctor.whiskerLeftAut`), the automorphism-group map of
-  `CategoryTheory.Functor.precomposeLaxMonoidal F`.
-* Whiskering on the left with the functor of an equivalence `e` whose functor is strong monoidal
-  is an isomorphism of groups (`CategoryTheory.LaxMonoidalFunctor.whiskerLeftAutEquiv`), with
-  the inverse of `e` monoidal by `Equivalence.inverseMonoidal`. This is the automorphism-group
-  equivalence of the fully faithful functor of
-  `CategoryTheory.Equivalence.precomposeLaxMonoidalEquivalence`, stated for the bundled functor
-  `LaxMonoidalFunctor.of (e.functor ⋙ G)` so that its components are those of the composite.
+* Whiskering on the right with a lax monoidal functor $`G` is a group homomorphism
+  $`\operatorname{Aut}(F) \to \operatorname{Aut}(F \ggg G)`
+  ({forward}`CategoryTheory.LaxMonoidalFunctor.whiskerRightAut`), and whiskering on the left with a
+  lax monoidal functor $`F` is a group homomorphism
+  $`\operatorname{Aut}(G) \to \operatorname{Aut}(F \ggg G)`
+  ({forward}`CategoryTheory.LaxMonoidalFunctor.whiskerLeftAut`), the automorphism-group map of
+  {name}`CategoryTheory.Functor.precomposeLaxMonoidal` $`F`.
+* Whiskering on the left with the functor of an equivalence $`e` whose functor is strong monoidal is
+  an isomorphism of groups ({forward}`CategoryTheory.LaxMonoidalFunctor.whiskerLeftAutEquiv`), with
+  the inverse of $`e` monoidal by
+  {name (full := CategoryTheory.Equivalence.inverseMonoidal)}`Equivalence.inverseMonoidal`. This is
+  the automorphism-group equivalence of the fully faithful functor of
+  {name}`CategoryTheory.Equivalence.precomposeLaxMonoidalEquivalence`, stated for the composite
+  $`e.\mathrm{functor} \ggg G` bundled by
+  {name (full := CategoryTheory.LaxMonoidalFunctor.of)}`LaxMonoidalFunctor.of` so that its
+  components are those of the composite.
 * Whiskering on the right with a fully faithful lax monoidal functor whose tensorators are
   epimorphisms, for instance a fully faithful strong monoidal functor, is an isomorphism of groups
-  (`CategoryTheory.LaxMonoidalFunctor.whiskerRightAutEquiv`).
+  ({forward}`CategoryTheory.LaxMonoidalFunctor.whiskerRightAutEquiv`).
 
-A monoidal natural isomorphism `e : F ≅ G` between lax monoidal functors is an isomorphism
-`LaxMonoidalFunctor.isoMk e` of the bundled functors, so conjugation by it identifies their
-monoidal automorphism groups (Mathlib's `CategoryTheory.Aut.autMulEquivOfIso`).
+A monoidal natural isomorphism $`e : F \cong G` between lax monoidal functors is an isomorphism
+{name (full := CategoryTheory.LaxMonoidalFunctor.isoMk)}`LaxMonoidalFunctor.isoMk` $`e` of the
+bundled functors, so conjugation by it identifies their monoidal automorphism groups (Mathlib's
+{name}`CategoryTheory.Aut.autMulEquivOfIso`).
 
 These operations transport tensor automorphisms of fibre functors: base change of the value
 algebra of a fibre functor is right whiskering, and changing the source category along a monoidal
@@ -69,8 +77,8 @@ instance {G H : D ⥤ E} [G.LaxMonoidal] [H.LaxMonoidal] (F : C ⥤ D) [F.LaxMon
     NatTrans.IsMonoidal (Functor.isoWhiskerLeft F u).hom :=
   inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerLeft F u.hom))
 
-/-- Whiskering monoidal natural automorphisms of `F` on the right with a lax monoidal functor
-`G`. -/
+/-- Whiskering monoidal natural automorphisms of {lean}`F` on the right with a lax monoidal functor
+{lean}`G`. -/
 def whiskerRightAut (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E) [G.LaxMonoidal] :
     Aut (LaxMonoidalFunctor.of F) →* Aut (LaxMonoidalFunctor.of (F ⋙ G)) where
   -- Instance search does not see through the objects of `LaxMonoidalFunctor.of (F ⋙ G)`, so
@@ -103,7 +111,7 @@ theorem whiskerRightAut_apply_asIso_hom_hom_app (F : C ⥤ D) [F.LaxMonoidal] (G
   simp only [Functor.isoWhiskerRight_hom, Functor.whiskerRight_app]
 
 /-- Right whiskering with a fully faithful lax monoidal functor whose tensorators at the values of
-`F` are epimorphisms is bijective on monoidal natural automorphisms. -/
+{lean}`F` are epimorphisms is bijective on monoidal natural automorphisms. -/
 private theorem whiskerRightAut_bijective (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E)
     [G.LaxMonoidal] [G.Full] [G.Faithful]
     [∀ X Y : C, Epi (Functor.LaxMonoidal.μ G (F.obj X) (F.obj Y))] :
@@ -127,16 +135,17 @@ private theorem whiskerRightAut_bijective (F : C ⥤ D) [F.LaxMonoidal] (G : D �
     dsimp only [isoMk, homMk, of]
     rw [Functor.whiskerRight_app]
 
-/-- Whiskering on the right with a fully faithful lax monoidal functor `G` identifies the monoidal
-natural automorphisms of `F` with those of `F ⋙ G`, provided that the tensorators of `G` at the
-values of `F` are epimorphisms. This holds in particular when `G` is strong monoidal. -/
+/-- Whiskering on the right with a fully faithful lax monoidal functor {lean}`G` identifies the
+monoidal natural automorphisms of {lean}`F` with those of {lean}`F ⋙ G`, provided that the
+tensorators of {lean}`G` at the values of {lean}`F` are epimorphisms. This holds in particular when
+{lean}`G` is strong monoidal. -/
 noncomputable def whiskerRightAutEquiv (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E)
     [G.LaxMonoidal] [G.Full] [G.Faithful]
     [∀ X Y : C, Epi (Functor.LaxMonoidal.μ G (F.obj X) (F.obj Y))] :
     Aut (LaxMonoidalFunctor.of F) ≃* Aut (LaxMonoidalFunctor.of (F ⋙ G)) :=
   MulEquiv.ofBijective (whiskerRightAut F G) (whiskerRightAut_bijective F G)
 
-/-- `whiskerRightAutEquiv F G` is right whiskering with `G`. -/
+/-- {lean}`whiskerRightAutEquiv F G` is right whiskering with {lean}`G`. -/
 @[simp]
 theorem whiskerRightAutEquiv_apply (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E)
     [G.LaxMonoidal] [G.Full] [G.Faithful]
@@ -145,9 +154,10 @@ theorem whiskerRightAutEquiv_apply (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E)
     whiskerRightAutEquiv F G u = whiskerRightAut F G u :=
   (rfl)
 
-/-- Whiskering monoidal natural automorphisms of `G` on the left with a lax monoidal functor
-`F`. This is `Functor.mapAut` for `F.precomposeLaxMonoidal`, typed through
-`LaxMonoidalFunctor.of (F ⋙ G)`. -/
+/-- Whiskering monoidal natural automorphisms of {lean}`G` on the left with a lax monoidal functor
+{lean}`F`. This is {name}`Functor.mapAut` for
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Functor")}`CategoryTheory.Functor.precomposeLaxMonoidal`
+of {lean}`F`, typed through {lean}`LaxMonoidalFunctor.of (F ⋙ G)`. -/
 def whiskerLeftAut (F : C ⥤ D) [F.LaxMonoidal] (G : D ⥤ E) [G.LaxMonoidal] :
     Aut (LaxMonoidalFunctor.of G) →* Aut (LaxMonoidalFunctor.of (F ⋙ G)) :=
   F.precomposeLaxMonoidal.mapAut (LaxMonoidalFunctor.of G)
@@ -163,17 +173,18 @@ section Equivalence
 
 variable (e : C ≌ D) [e.functor.Monoidal]
 
-/-- Whiskering on the left with an equivalence `e` whose functor is strong monoidal identifies
-the monoidal natural automorphisms of `G` with those of `e.functor ⋙ G`. The inverse of `e`
-carries the monoidal structure `Equivalence.inverseMonoidal`. This is the automorphism-group
-equivalence of the fully faithful functor of `Equivalence.precomposeLaxMonoidalEquivalence`. -/
+/-- Whiskering on the left with an equivalence {lean}`e` whose functor is strong monoidal identifies
+the monoidal natural automorphisms of {lean}`G` with those of {lean}`e.functor ⋙ G`. The inverse of
+{lean}`e` carries the monoidal structure {name}`Equivalence.inverseMonoidal`. This is the
+automorphism-group equivalence of the fully faithful functor of
+{name}`Equivalence.precomposeLaxMonoidalEquivalence`. -/
 noncomputable def whiskerLeftAutEquiv (G : D ⥤ E) [G.LaxMonoidal] :
     Aut (LaxMonoidalFunctor.of G) ≃* Aut (LaxMonoidalFunctor.of (e.functor ⋙ G)) :=
   letI := e.inverseMonoidal
   (e.precomposeLaxMonoidalEquivalence (E := E)).fullyFaithfulFunctor.autMulEquivOfFullyFaithful
     (LaxMonoidalFunctor.of G)
 
-/-- `whiskerLeftAutEquiv e G` is left whiskering with `e.functor`. -/
+/-- {lean}`whiskerLeftAutEquiv e G` is left whiskering with {lean}`e.functor`. -/
 @[simp]
 theorem whiskerLeftAutEquiv_apply (G : D ⥤ E) [G.LaxMonoidal]
     (u : Aut (LaxMonoidalFunctor.of G)) :

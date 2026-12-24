@@ -7,11 +7,14 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Free.SelfDuality
 public import TauCeti.CategoryTheory.Monoidal.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free self-duality with a central circle
 
-`TauCeti.CircleCentralSelfDualityCat` is the quotient of the free monoidal category on a
+{forward}`TauCeti.CircleCentralSelfDualityCat` is the quotient of the free monoidal category on a
 self-dual object by the equation equating the left and right actions of its closed circle
 on the generator. The equation is imposed at the generator only, with its monoidal closure;
 no circle value is prescribed. This is the presentation appropriate for diagrams recording
@@ -21,17 +24,17 @@ Every self-duality whose circle is central at its underlying object gives a stro
 functor from this quotient, unique up to a monoidal natural isomorphism compatible with the
 chosen identification of the generator. The target is an arbitrary monoidal category: it
 need not be braided, linear, or strict, and centrality at its other objects is not required.
-Conversely, centrality of the circle at `V` is necessary: a strong monoidal functor sending a
-self-duality with central circle to the self-duality of `V` makes the circle of `V` central at
-`V` (`TauCeti.SendsSelfDuality.circlesCommuteAt`).
+Conversely, centrality of the circle at $`V` is necessary: a strong monoidal functor sending a
+self-duality with central circle to the self-duality of $`V` makes the circle of $`V` central at
+$`V` ({forward}`TauCeti.SendsSelfDuality.circlesCommuteAt`).
 
-The construction uses `TauCeti.FreeSelfDualityCat` and the monoidal quotient machinery;
+The construction uses {name}`TauCeti.FreeSelfDualityCat` and the monoidal quotient machinery;
 it does not identify the presented category with a combinatorial model of planar diagrams.
 
 ## References
 
-* A. Joyal and R. Street, *The geometry of tensor calculus I*, Adv. Math. 88 (1991), §1.
-* J. Chen, *The Temperley–Lieb categories and skein modules*, arXiv:1502.06845.
+* A. Joyal and R. Street, _The geometry of tensor calculus I_, Adv. Math. 88 (1991), §1.
+* J. Chen, _The Temperley–Lieb categories and skein modules_, arXiv:1502.06845.
 -/
 
 public section
@@ -42,9 +45,10 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace TauCeti
 
-/-- A strong monoidal functor sending a self-duality of `g` to one of `V` carries centrality of
-the closed circle at `g` to centrality of the closed circle at `V`. So centrality of the circle
-at `V` is necessary for `V` to be the image of a self-duality with central circle. -/
+/-- A strong monoidal functor sending a self-duality of {lean}`g` to one of {lean}`V` carries
+centrality of the closed circle at {lean}`g` to centrality of the closed circle at {lean}`V`. So
+centrality of the circle at {lean}`V` is necessary for {lean}`V` to be the image of a self-duality
+with central circle. -/
 theorem SendsSelfDuality.circlesCommuteAt {C : Type u} [Category.{v} C] [MonoidalCategory C]
     {D : Type*} [Category* D] [MonoidalCategory D] {g : D} [ExactPairing g g] {F : D ⥤ C}
     [F.Monoidal] {V : C} [ExactPairing V V] {e : F.obj g ≅ V} (h : SendsSelfDuality F V e)
@@ -147,8 +151,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] (V : C) [ExactPairin
   (hc : CirclesCommuteAt (η_ V V ≫ ε_ V V) V)
 
 include hc in
-/-- When the closed circle of `V` is central at `V`, `FreeSelfDualityCat.lift V` identifies
-morphisms related by `Rel`. -/
+/-- When the closed circle of {lean}`V` is central at {lean}`V`, {lean}`FreeSelfDualityCat.lift V`
+identifies morphisms related by {name}`Rel`. -/
 theorem map_eq_map_of_rel ⦃X Y : FreeSelfDualityCat⦄ ⦃f g : X ⟶ Y⦄ (h : Rel f g) :
     (FreeSelfDualityCat.lift V).map f = (FreeSelfDualityCat.lift V).map g := by
   cases h
@@ -159,7 +163,7 @@ theorem map_eq_map_of_rel ⦃X Y : FreeSelfDualityCat⦄ ⦃f g : X ⟶ Y⦄ (h 
   exact (circlesCommuteAt_map_iff _ _ _).1 hcentral
 
 /-- Interpret the presented self-duality in any monoidal category, provided its circle is
-central at the chosen object `V`. -/
+central at the chosen object {lean}`V`. -/
 abbrev lift : CircleCentralSelfDualityCat ⥤ C :=
   CategoryTheory.Quotient.lift _ (FreeSelfDualityCat.lift V) fun _ _ _ _ h =>
     HomRel.MonoidalClosure.map_eq (map_eq_map_of_rel V hc) h
@@ -186,7 +190,7 @@ theorem lift_δ (X Y : CircleCentralSelfDualityCat) : δ (lift V hc) X Y = 𝟙 
   (CategoryTheory.Quotient.lift_δ _ _ X.as Y.as).trans
     (TensorSignature.Presented.lift_δ _ _ _ X.as Y.as)
 
-/-- The image of the generating object is identified with `V`. -/
+/-- The image of the generating object is identified with {lean}`V`. -/
 def liftObjIso : (lift V hc).obj generator ≅ V :=
   FreeSelfDualityCat.liftObjIso V
 
@@ -223,7 +227,7 @@ theorem lift_sendsSelfDuality : SendsSelfDuality (lift V hc) V (liftObjIso V hc)
       CategoryTheory.Quotient.lift_μ]
     exact (FreeSelfDualityCat.lift_sendsSelfDuality V).evaluation
 
-/-- A strong monoidal functor sending the generating self-duality to that of `V` is
+/-- A strong monoidal functor sending the generating self-duality to that of {lean}`V` is
 monoidally naturally isomorphic to its interpretation, compatibly with the identification
 of the generator. -/
 theorem lift_unique (G : CircleCentralSelfDualityCat ⥤ C) [G.Monoidal]
@@ -245,10 +249,10 @@ theorem lift_unique (G : CircleCentralSelfDualityCat ⥤ C) [G.Monoidal]
       CategoryTheory.Quotient.lift.isLift_inv, Category.comp_id, liftObjIso_inv,
       FreeSelfDualityCat.liftObjIso_inv] using heq
 
-/-- **Necessity of circle centrality**: if a strong monoidal functor out of
-`CircleCentralSelfDualityCat` sends the generating self-duality to that of `V`, then the closed
-circle of `V` is central at `V`. Together with `lift` and `lift_unique`, this characterizes the
-self-dualities that are images of the generating one. -/
+/-- *Necessity of circle centrality*: if a strong monoidal functor out of
+{name}`CircleCentralSelfDualityCat` sends the generating self-duality to that of {lean}`V`, then the
+closed circle of {lean}`V` is central at {lean}`V`. Together with {name}`lift` and
+{name}`lift_unique`, this characterizes the self-dualities that are images of the generating one. -/
 theorem circlesCommuteAt_of_sendsSelfDuality (G : CircleCentralSelfDualityCat ⥤ C) [G.Monoidal]
     {e : G.obj generator ≅ V} (he : SendsSelfDuality G V e) :
     CirclesCommuteAt (η_ V V ≫ ε_ V V) V :=

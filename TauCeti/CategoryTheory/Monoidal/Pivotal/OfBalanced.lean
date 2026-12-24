@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Balanced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pivotal structures from balanced structures
 
-On a braided rigid category, balanced structures and pivotal structures determine each other.
-If `u_X : X ≅ Xᘁᘁ` is the Drinfeld isomorphism, a twist `θ` gives the pivotal isomorphism
-`φ_X = θ_X ≫ u_X`. The balancing axiom cancels the failure of `u` to be monoidal.
-Conversely, the twist associated to a pivotal structure is `θ_X = φ_X ≫ u_X⁻¹`.
+On a braided rigid category, balanced structures and pivotal structures determine each other. If
+$`u_X \colon X \cong X^{\vee\vee}` is the Drinfeld isomorphism, a twist $`\theta` gives the pivotal
+isomorphism $`\varphi_X = \theta_X \gg u_X`. The balancing axiom cancels the failure of $`u` to be
+monoidal. Conversely, the twist associated to a pivotal structure is
+$`\theta_X = \varphi_X \gg u_X^{-1}`.
 
-This file constructs the inverse of `balancedOfBraidedPivotal`, proves both round trips as
-equalities of structures together with injectivity (`balancedOfBraidedPivotal_inj` and
-`pivotalOfBalanced_inj`), and packages them as `pivotalBalancedEquiv`. No semisimplicity,
+This file constructs the inverse of {forward_lean (ns := TauCeti)}`balancedOfBraidedPivotal`, proves
+both round trips as equalities of structures together with injectivity
+({forward (full := TauCeti.balancedOfBraidedPivotal_inj)}`balancedOfBraidedPivotal_inj` and
+{forward (full := TauCeti.pivotalOfBalanced_inj)}`pivotalOfBalanced_inj`), and packages them as
+{forward (full := TauCeti.pivotalBalancedEquiv)}`pivotalBalancedEquiv`. No semisimplicity,
 sphericity, or compatibility of the twist with duals is required.
 
 ## Main declarations
 
-* `TauCeti.pivotalOfBalanced`: the pivotal structure of a balanced rigid category, with pivotal
-  isomorphism `φ_X = θ_X ≫ u_X`;
-* `TauCeti.pivotalOfBalanced_balancedOfBraidedPivotal` and
-  `TauCeti.balancedOfBraidedPivotal_pivotalOfBalanced`: the two round trips;
-* `TauCeti.pivotalBalancedEquiv`: the resulting equivalence between pivotal and balanced
+* {forward}`TauCeti.pivotalOfBalanced`: the pivotal structure of a balanced rigid category, with
+  pivotal isomorphism $`\varphi_X = \theta_X \gg u_X`;
+* {forward}`TauCeti.pivotalOfBalanced_balancedOfBraidedPivotal` and
+  {forward}`TauCeti.balancedOfBraidedPivotal_pivotalOfBalanced`: the two round trips;
+* {forward}`TauCeti.pivotalBalancedEquiv`: the resulting equivalence between pivotal and balanced
   structures on a braided rigid category.
 
 ## References
@@ -34,7 +40,7 @@ sphericity, or compatibility of the twist with duals is required.
 * A. Henriques, D. Penneys, J. Tener, *Categorified trace for module tensor categories over
   braided tensor categories*, [arXiv:1509.02937](https://arxiv.org/abs/1509.02937), §2.1 and §2.3,
   equation (3); Appendix A.2, Corollary A.3
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §8.10
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §8.10
 -/
 
 public section
@@ -79,7 +85,7 @@ noncomputable def pivotalOfBalanced [BalancedCategory C] : PivotalCategory C whe
 
 variable {C}
 
-/-- The pivotal isomorphism obtained from a twist is `θ_X ≫ u_X`. -/
+/-- The pivotal isomorphism obtained from a twist is $`\theta_X \gg u_X`. -/
 @[simp]
 theorem pivotalOfBalanced_pivotalIsoApp_hom [BalancedCategory C] (X : C) :
     (@pivotalIsoApp C _ _ _ (pivotalOfBalanced C) X).hom =
@@ -87,7 +93,7 @@ theorem pivotalOfBalanced_pivotalIsoApp_hom [BalancedCategory C] (X : C) :
   (@pivotalIso_hom_app C _ _ _ (pivotalOfBalanced C) X).symm.trans
     (congrArg (BalancedCategory.twist.hom.app X ≫ ·) (drinfeldNatIso_hom_app X))
 
-/-- The inverse pivotal isomorphism obtained from a twist is `u_X⁻¹ ≫ θ_X⁻¹`. -/
+/-- The inverse pivotal isomorphism obtained from a twist is $`u_X^{-1} \gg \theta_X^{-1}`. -/
 @[simp]
 theorem pivotalOfBalanced_pivotalIsoApp_inv [BalancedCategory C] (X : C) :
     (@pivotalIsoApp C _ _ _ (pivotalOfBalanced C) X).inv =
@@ -139,7 +145,7 @@ theorem pivotalOfBalanced_inj {B₁ B₂ : BalancedCategory C} :
     fun h ↦ h ▸ rfl⟩
 
 /-- Pivotal structures on a braided rigid category correspond to balanced structures via
-`θ_X = φ_X ≫ u_X⁻¹`, with inverse `φ_X = θ_X ≫ u_X`. -/
+$`\theta_X = \varphi_X \gg u_X^{-1}`, with inverse $`\varphi_X = \theta_X \gg u_X`. -/
 noncomputable def pivotalBalancedEquiv (C : Type u) [Category.{v} C] [MonoidalCategory C]
     [BraidedCategory C] [RigidCategory C] : PivotalCategory C ≃ BalancedCategory C where
   toFun P := @balancedOfBraidedPivotal C _ _ _ _ P
@@ -159,7 +165,8 @@ theorem pivotalBalancedEquiv_symm_apply (B : BalancedCategory C) :
     (pivotalBalancedEquiv C).symm B = @pivotalOfBalanced C _ _ _ _ B :=
   (rfl)
 
-/-- The twist of the balanced structure attached to a pivotal structure is `φ_X ≫ u_X⁻¹`. -/
+/-- The twist of the balanced structure attached to a pivotal structure is
+$`\varphi_X \gg u_X^{-1}`. -/
 @[simp]
 theorem pivotalBalancedEquiv_twist_hom_app (P : PivotalCategory C) (X : C) :
     (pivotalBalancedEquiv C P).twist.hom.app X =
@@ -167,14 +174,14 @@ theorem pivotalBalancedEquiv_twist_hom_app (P : PivotalCategory C) (X : C) :
   @balancedOfBraidedPivotal_twist_hom_app C _ _ _ _ P X
 
 /-- The inverse of the twist of the balanced structure attached to a pivotal structure is
-`u_X ≫ φ_X⁻¹`. -/
+$`u_X \gg \varphi_X^{-1}`. -/
 @[simp]
 theorem pivotalBalancedEquiv_twist_inv_app (P : PivotalCategory C) (X : C) :
     (pivotalBalancedEquiv C P).twist.inv.app X =
       (drinfeldIso X).hom ≫ (@pivotalIsoApp C _ _ _ P X).inv :=
   @balancedOfBraidedPivotal_twist_inv_app C _ _ _ _ P X
 
-/-- The pivotal isomorphism of the pivotal structure attached to a twist is `θ_X ≫ u_X`. -/
+/-- The pivotal isomorphism of the pivotal structure attached to a twist is $`\theta_X \gg u_X`. -/
 @[simp]
 theorem pivotalBalancedEquiv_symm_pivotalIsoApp_hom (B : BalancedCategory C) (X : C) :
     (@pivotalIsoApp C _ _ _ ((pivotalBalancedEquiv C).symm B) X).hom =
@@ -182,7 +189,7 @@ theorem pivotalBalancedEquiv_symm_pivotalIsoApp_hom (B : BalancedCategory C) (X 
   @pivotalOfBalanced_pivotalIsoApp_hom C _ _ _ _ B X
 
 /-- The inverse pivotal isomorphism of the pivotal structure attached to a twist is
-`u_X⁻¹ ≫ θ_X⁻¹`. -/
+$`u_X^{-1} \gg \theta_X^{-1}`. -/
 @[simp]
 theorem pivotalBalancedEquiv_symm_pivotalIsoApp_inv (B : BalancedCategory C) (X : C) :
     (@pivotalIsoApp C _ _ _ ((pivotalBalancedEquiv C).symm B) X).inv =

@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.CategoryTheory.Shift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of diagrams preserved by shifts
 
-Let `D` be a category with a shift by `ℤ` and `P` a property of diagrams `J ⥤ D`, closed under
-isomorphisms. If `P` holds for `F ⋙ shiftFunctor D 1` exactly when it holds for `F`, then it is
-preserved by the shifts by every integer (`CategoryTheory.ObjectProperty.prop_comp_shiftFunctor`).
-The category of diagrams has no shift structure of its own, so this is stated for the
-postcompositions `F ⋙ shiftFunctor D n`. For instance, K-presheaves of cochain complexes which are
-homotopy K-sheaves, or which only satisfy the Mayer–Vietoris axiom, are preserved by all shifts,
+Let $`D` be a category with a shift by $`\mathbb{Z}` and $`P` a property of diagrams $`J \ggg D`,
+closed under isomorphisms. If $`P` holds for $`F \ggg \operatorname{shiftFunctor}(D, 1)` exactly
+when it holds for $`F`, then it is preserved by the shifts by every integer
+({forward}`CategoryTheory.ObjectProperty.prop_comp_shiftFunctor`). The category of diagrams has no
+shift structure of its own, so this is stated for the postcompositions
+$`F \ggg \operatorname{shiftFunctor}(D, n)`. For instance, K-presheaves of cochain complexes which
+are homotopy K-sheaves, or which only satisfy the Mayer–Vietoris axiom, are preserved by all shifts,
 being the kernels and cokernels of maps to and from the acyclic mapping cones of identities.
 -/
 
@@ -30,9 +34,9 @@ namespace CategoryTheory.ObjectProperty
 variable {J D : Type*} [Category* J] [Category* D] [HasShift D ℤ]
   (P : ObjectProperty (J ⥤ D)) [P.IsClosedUnderIsomorphisms]
 
-/-- Let `P` be a property of diagrams in a category with a shift by `ℤ`, closed under
-isomorphisms, which holds for `F ⋙ shiftFunctor D 1` exactly when it holds for `F`. Then it is
-preserved by the shifts by every integer. -/
+/-- Let {lean}`P` be a property of diagrams in a category with a shift by $`\mathbb{Z}`, closed
+under isomorphisms, which holds for {lean}`F ⋙ shiftFunctor D 1` exactly when it holds for
+{lean}`F`. Then it is preserved by the shifts by every integer. -/
 theorem prop_comp_shiftFunctor (h₁ : ∀ F, P F → P (F ⋙ shiftFunctor D (1 : ℤ)))
     (h₂ : ∀ F, P (F ⋙ shiftFunctor D (1 : ℤ)) → P F) {F : J ⥤ D} (hF : P F) (n : ℤ) :
     P (F ⋙ shiftFunctor D n) := by

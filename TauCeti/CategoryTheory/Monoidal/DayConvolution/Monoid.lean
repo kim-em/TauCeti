@@ -7,50 +7,63 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Mon
 public import TauCeti.CategoryTheory.Monoidal.DayConvolution.Braided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lax monoidal functors as Day convolution monoids
 
-For monoidal categories `C` and `V`, a monoid for the Day convolution product on `C ⊛⥤ V` is the
-same thing as a lax monoidal functor `C ⥤ V`: by the universal property of the Day convolution
-`F ⊗ F` as a left Kan extension of `F ⊠ F` along the tensor product of `C`, a multiplication
-`F ⊗ F ⟶ F` is a natural family `F x ⊗ F y ⟶ F (x ⊗ y)`, and a unit `𝟙_ ⟶ F` is a morphism
-`𝟙_ V ⟶ F (𝟙_ C)`. This file constructs the direction used to build monoids: the tensorator and
-unit of a lax monoidal functor `F` make `F` a monoid object of `C ⊛⥤ V`, which is commutative when
-`F` is lax braided and the braiding of `C` is symmetric. Monoidal natural transformations become
-monoid morphisms.
+For monoidal categories $`C` and $`V`, a monoid for the Day convolution product on the category
+{name (full := CategoryTheory.MonoidalCategory.DayFunctor)}`DayFunctor` of Day functors from $`C` to
+$`V` is the same thing as a lax monoidal functor $`C \to V`: by the universal property of the Day
+convolution $`F \otimes F` as a left Kan extension of $`F \boxtimes F` along the tensor product of
+$`C`, a multiplication $`F \otimes F \longrightarrow F` is a natural family
+$`F x \otimes F y \longrightarrow F (x \otimes y)`, and a unit $`\mathbb{1} \longrightarrow F` is a
+morphism $`𝟙_V \longrightarrow F (𝟙_C)`. This file constructs the direction used to build monoids:
+the tensorator and unit of a lax monoidal functor $`F` make $`F` a monoid object of
+$`C \circledast\!\!\Rightarrow V`, which is commutative when $`F` is lax braided and the braiding of
+$`C` is symmetric. Monoidal natural transformations become monoid morphisms.
 
-The symmetry assumption on `C` comes from the convention of Mathlib's Day convolution braiding,
-which restricts along the units to `F x ⊗ G y ⟶ G y ⊗ F x ⟶ (G ⊗ F) (y ⊗ x) ⟶ (G ⊗ F) (x ⊗ y)`,
-the last map being the braiding `β_ y x` of `C`.
+The symmetry assumption on $`C` comes from the convention of Mathlib's Day convolution braiding,
+which restricts along the units to
+$`F x \otimes G y \longrightarrow G y \otimes F x \longrightarrow (G \otimes F) (y \otimes x) \longrightarrow (G \otimes F) (x \otimes y)`,
+the last map being the braiding $`\beta_y x` of $`C`.
 
-The main application is the sphere symmetric sequence `n ↦ (S¹)^∧n`, a lax braided functor out
-of the finite-bijection groupoid, whose Day convolution monoid structure is the ring structure of
-the sphere symmetric spectrum.
+The main application is the sphere symmetric sequence $`n \mapsto (S^1)^{\wedge n}`, a lax braided
+functor out of the finite-bijection groupoid, whose Day convolution monoid structure is the ring
+structure of the sphere symmetric spectrum.
 
 The monoid laws are verified using the restatements, along the Day convolution units, of the
-whiskerings, the associator and the unitors of `C ⊛⥤ V` and the corresponding extensionality
-lemmas from `TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`. The unit and multiplication
-are built with `DayFunctor.unitDesc` and `DayFunctor.tensorDesc` from Robin Carlier's Day
-convolution formalization in Mathlib (`Mathlib.CategoryTheory.Monoidal.DayConvolution.DayFunctor`).
+whiskerings, the associator and the unitors of $`C \circledast\!\!\Rightarrow V` and the
+corresponding extensionality lemmas from
+{module}`TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`. The unit and multiplication are
+built with {name (full := CategoryTheory.MonoidalCategory.DayFunctor.unitDesc)}`DayFunctor.unitDesc`
+and {name (full := CategoryTheory.MonoidalCategory.DayFunctor.tensorDesc)}`DayFunctor.tensorDesc`
+from Robin Carlier's Day convolution formalization in Mathlib
+({module}`Mathlib.CategoryTheory.Monoidal.DayConvolution.DayFunctor`).
 
 ## Main definitions
 
-* `DayFunctor.monObj`: the Day convolution monoid structure on a lax monoidal functor.
-* `DayFunctor.isCommMonObj`: it is commutative for a lax braided functor out of a symmetric
-  monoidal category.
-* `DayFunctor.isMonHom`: monoidal natural transformations are monoid morphisms.
+* {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.monObj)}`DayFunctor.monObj`: the Day
+  convolution monoid structure on a lax monoidal functor.
+* {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.isCommMonObj)}`DayFunctor.isCommMonObj`:
+  it is commutative for a lax braided functor out of a symmetric monoidal category.
+* {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.isMonHom)}`DayFunctor.isMonHom`:
+  monoidal natural transformations are monoid morphisms.
 
 ## Main statements
 
-* `DayFunctor.ν_comp_one_natTrans_app`, `DayFunctor.η_app_comp_mul_natTrans_app`: the unit and
-  multiplication restrict along the Day convolution units to the unit and the tensorator of `F`.
+* {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.ν_comp_one_natTrans_app)}`DayFunctor.ν_comp_one_natTrans_app`,
+  {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.η_app_comp_mul_natTrans_app)}`DayFunctor.η_app_comp_mul_natTrans_app`:
+  the unit and multiplication restrict along the Day convolution units to the unit and the
+  tensorator of $`F`.
 
 ## References
 
-* B. Day, *On closed categories of functors*, Reports of the Midwest Category Seminar IV,
+* B. Day, _On closed categories of functors_, Reports of the Midwest Category Seminar IV,
   Lecture Notes in Math. 137 (1970), 1-38.
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.
 -/
 
@@ -87,8 +100,8 @@ section LaxMonoidal
 
 variable (F : C ⊛⥤ V) [F.functor.LaxMonoidal]
 
-/-- The Day convolution monoid structure on a lax monoidal functor `F`: its unit and
-multiplication are induced by the unit `ε` and the tensorator `μ` of `F`. -/
+/-- The Day convolution monoid structure on a lax monoidal functor {lean}`F`: its unit and
+multiplication are induced by the unit $`\varepsilon` and the tensorator $`\mu` of {lean}`F`. -/
 instance monObj : MonObj F where
   one := unitDesc (Functor.LaxMonoidal.ε F.functor)
   mul := tensorDesc
@@ -101,15 +114,16 @@ instance monObj : MonObj F where
   mul_assoc := tensor_tensor_hom_ext fun x y z ↦ by
     simp [← comp_whiskerRight_assoc, ← whiskerLeft_comp_assoc]
 
-/-- The unit of the Day convolution monoid `F` restricts along `ν` to the unit `ε` of `F`. -/
+/-- The unit of the Day convolution monoid {lean}`F` restricts along {name}`ν` to the unit
+$`\varepsilon` of {lean}`F`. -/
 @[reassoc (attr := simp)]
 lemma ν_comp_one_natTrans_app :
     ν C V ≫ (MonObj.one : 𝟙_ (C ⊛⥤ V) ⟶ F).natTrans.app (𝟙_ C) =
       Functor.LaxMonoidal.ε F.functor :=
   ν_comp_unitDesc _
 
-/-- The multiplication of the Day convolution monoid `F` restricts along `η F F` to the
-tensorator `μ` of `F`. -/
+/-- The multiplication of the Day convolution monoid {lean}`F` restricts along {lean}`η F F` to the
+tensorator $`\mu` of {lean}`F`. -/
 @[reassoc (attr := simp)]
 lemma η_app_comp_mul_natTrans_app (x y : C) :
     (η F F).app (x, y) ≫ (MonObj.mul : F ⊗ F ⟶ F).natTrans.app (x ⊗ y) =

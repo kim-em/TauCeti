@@ -11,43 +11,49 @@ import TauCeti.CategoryTheory.FinitelyPresentedFunctor.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 import TauCeti.CategoryTheory.Preadditive.ModCat.Projective.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical of a projective module over a preadditive category
 
-For a preadditive category `C`, the radical `J(C)` acts on every module `M : ModCat C`, giving the
-submodule `J(C) · M`. This file describes `J(C) · P` for a projective module `P` over an
-essentially small `C`, with no hypothesis on `J(C)` such as T-nilpotence, and without assuming
-that `P` is finitely generated.
+For a preadditive category $`C`, the radical $`J(C)` acts on every module $`M` in
+{forward_lean (ns := TauCeti)}`ModCat C`, giving the submodule $`J(C) \cdot M`. This file describes
+$`J(C) \cdot P` for a projective module $`P` over an essentially small $`C`, with no hypothesis on
+$`J(C)` such as T-nilpotence, and without assuming that $`P` is finitely generated.
 
-* An element of `P` at `c`, viewed as a morphism `f : Hom(-, c) ⟶ P`, lies in `J(C) · P` exactly
-  when `f` lies in the radical of the category `ModCat C`.
-* Every superfluous submodule of `P` lies in `J(C) · P`, since a morphism from a representable
+* An element of $`P` at $`c`, viewed as a morphism
+  $`f : \operatorname{Hom}(-, c) \longrightarrow P`, lies in $`J(C) \cdot P` exactly when $`f` lies
+  in the radical of the category
+  {forward_lean (ns := TauCeti)}`ModCat C`.
+* Every superfluous submodule of $`P` lies in $`J(C) \cdot P`, since a morphism from a representable
   with image in a superfluous submodule of a projective module is radical.
-* **Bass's theorem**: `J(C) · P = P` only when `P = 0`.
+* *Bass's theorem*: $`J(C) \cdot P = P` only when $`P = 0`.
 
-For finitely generated `P` the last statement is Nakayama's lemma
-(`TauCeti.ModCat.isSuperfluous_jacobson_smul_of_isFinitelyGeneratedFunctor`). In general, a
-morphism `Hom(-, c) ⟶ P` factors through a finite sum `V` of representables as `f = f ≫ s ≫ r`
-with `s : P ⟶ V` and `r : V ⟶ P`, and if `J(C) · P = P` then `𝟙 V - r ≫ s` is invertible by
-Nakayama's lemma on `V`, which forces `f ≫ s = 0` and hence `f = 0`.
+For finitely generated $`P` the last statement is Nakayama's lemma
+({name}`TauCeti.ModCat.isSuperfluous_jacobson_smul_of_isFinitelyGeneratedFunctor`). In general, a
+morphism $`\operatorname{Hom}(-, c) \longrightarrow P` factors through a finite sum $`V` of
+representables as $`f = f \gg s \gg r` with $`s : P \longrightarrow V` and
+$`r : V \longrightarrow P`, and if $`J(C) \cdot P = P` then $`𝟙 V - r \gg s` is invertible by
+Nakayama's lemma on $`V`, which forces $`f \gg s = 0` and hence $`f = 0`.
 
 ## Main results
 
-* `TauCeti.ModCat.range_le_jacobson_smul_iff_mem_jacobsonRadical`: a morphism from a
-  representable to a projective module has image in `J(C) · P` exactly when it lies in the
-  radical of `ModCat C`.
-* `TauCeti.ModCat.le_jacobson_smul_of_isSuperfluous`: every superfluous submodule of a
-  projective module `P` lies in `J(C) · P`.
-* `TauCeti.ModCat.jacobson_smul_eq_top_iff_isZero` and
-  `TauCeti.ModCat.jacobson_smul_ne_top_of_projective`: for projective `P`, `J(C) · P = P` holds
-  only for `P = 0`.
+* {forward}`TauCeti.ModCat.range_le_jacobson_smul_iff_mem_jacobsonRadical`: a morphism from a
+  representable to a projective module has image in $`J(C) \cdot P` exactly when it lies in the
+  radical of {forward_lean (ns := TauCeti)}`ModCat C`.
+* {forward}`TauCeti.ModCat.le_jacobson_smul_of_isSuperfluous`: every superfluous submodule of a
+  projective module $`P` lies in $`J(C) \cdot P`.
+* {forward}`TauCeti.ModCat.jacobson_smul_eq_top_iff_isZero` and
+  {forward}`TauCeti.ModCat.jacobson_smul_ne_top_of_projective`: for projective $`P`,
+  $`J(C) \cdot P = P` holds only for $`P = 0`.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Proposition 2.7, p. 474.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Springer GTM 131 (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Springer GTM 131 (2001),
   (24.4) (1), p. 359, and Theorem (24.7), p. 360, for right modules over a ring.
 -/
 
@@ -61,8 +67,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A morphism from a representable module whose image lies in `J(C) · M` lies in the radical of
-the category of modules. -/
+/-- A morphism from a representable module whose image lies in $`J(C) \cdot M` lies in the radical
+of the category of modules. -/
 theorem mem_jacobsonRadical_of_range_le_jacobson_smul {M : ModCat.{v} C} {c : C}
     {f : (yoneda C).obj c ⟶ M}
     (hf : Submodule.range f ≤ (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul M) :
@@ -78,8 +84,8 @@ theorem mem_jacobsonRadical_of_range_le_jacobson_smul {M : ModCat.{v} C} {c : C}
   rw [Functor.map_mem_jacobsonRadical_iff]
   simpa using hg i
 
-/-- **The radical of a projective module.** Over an essentially small preadditive category, a
-morphism from a representable module to a projective module `P` has image in `J(C) · P` exactly
+/-- *The radical of a projective module.* Over an essentially small preadditive category, a morphism
+from a representable module to a projective module {lean}`P` has image in $`J(C) \cdot P` exactly
 when it lies in the radical of the category of modules. -/
 theorem range_le_jacobson_smul_iff_mem_jacobsonRadical [EssentiallySmall.{v} C]
     {P : ModCat.{v} C} [Projective P] {c : C} {f : (yoneda C).obj c ⟶ P} :
@@ -120,9 +126,9 @@ theorem mem_jacobsonRadical_of_range_le_of_isSuperfluous {A P : ModCat.{w} C} [P
   rw [sub_sub_cancel_left, ← Preadditive.neg_comp]
   exact (Submodule.range_comp_le _ _).trans hf
 
-/-- **Superfluous submodules of a projective module lie in its radical.** Over an essentially
-small preadditive category, every superfluous submodule of a projective module `P` lies in
-`J(C) · P`. -/
+/-- *Superfluous submodules of a projective module lie in its radical.* Over an essentially
+small preadditive category, every superfluous submodule of a projective module {lean}`P` lies in
+$`J(C) \cdot P`. -/
 theorem le_jacobson_smul_of_isSuperfluous [EssentiallySmall.{v} C] {P : ModCat.{v} C}
     [Projective P] {K : Submodule P} (hK : IsSuperfluous K) :
     K ≤ (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul P := by
@@ -133,8 +139,8 @@ theorem le_jacobson_smul_of_isSuperfluous [EssentiallySmall.{v} C] {P : ModCat.{
     (range_le_jacobson_smul_iff_mem_jacobsonRadical.2
       (mem_jacobsonRadical_of_range_le_of_isSuperfluous hK hf))
 
-/-- **Bass's theorem.** Over an essentially small preadditive category, a projective module `P`
-satisfies `J(C) · P = P` exactly when it is zero. -/
+/-- *Bass's theorem.* Over an essentially small preadditive category, a projective module {lean}`P`
+satisfies $`J(C) \cdot P = P` exactly when it is zero. -/
 theorem jacobson_smul_eq_top_iff_isZero [EssentiallySmall.{v} C] {P : ModCat.{v} C}
     [Projective P] :
     (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul P = ⊤ ↔ IsZero P := by
@@ -164,8 +170,8 @@ theorem jacobson_smul_eq_top_iff_isZero [EssentiallySmall.{v} C] {P : ModCat.{v}
     rw [hx]
     exact zero_mem _
 
-/-- **Bass's theorem.** Over an essentially small preadditive category, every nonzero projective
-module `P` satisfies `J(C) · P ≠ P`. -/
+/-- *Bass's theorem.* Over an essentially small preadditive category, every nonzero projective
+module {lean}`P` satisfies $`J(C) \cdot P \ne P`. -/
 theorem jacobson_smul_ne_top_of_projective [EssentiallySmall.{v} C] {P : ModCat.{v} C}
     [Projective P] (hP : ¬ IsZero P) :
     (jacobsonRadicalIdeal C : LeftMorphismIdeal C).smul P ≠ ⊤ :=

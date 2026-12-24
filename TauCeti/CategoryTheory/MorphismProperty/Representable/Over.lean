@@ -8,30 +8,36 @@ module
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Comma.Presheaf.OverYoneda
 public import TauCeti.CategoryTheory.MorphismProperty.Representable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative representability over a base
 
-For a fully faithful `F : C ⥤ D` and `X : C`, a morphism of `Over (F.obj X)` is relatively
-representable with respect to `Over.post F : Over X ⥤ Over (F.obj X)` exactly when its underlying
-morphism of `D` is relatively representable with respect to `F`.
+For a fully faithful $`F : C \to D` (a functor) and $`X : C`, a morphism of
+$`\mathrm{Over}(F(X))` is relatively representable with respect to
+$`\operatorname{Over.post} F : \mathrm{Over}(X) \to \mathrm{Over}(F(X))` (a functor) exactly when
+its underlying morphism of $`D` is relatively representable with respect to $`F`.
 
-Together with the equivalence `TauCeti.overYonedaEquivPresheafOver X` between presheaves over
-`yoneda.obj X` and presheaves on `Over X`, and the invariance of relative representability under
-an equivalence of target categories
-(`CategoryTheory.Functor.relativelyRepresentable_equivalence_map_iff`), these show that a morphism
-of presheaves over `yoneda.obj X` is representable (with base changes in a class `P`) exactly when
-the corresponding morphism of presheaves on `Over X` is representable by objects of `Over X`
-(with base changes whose underlying morphisms are in `P`).
+Together with the equivalence {name}`TauCeti.overYonedaEquivPresheafOver` of $`X` between
+presheaves over $`\mathrm{yoneda}(X)` and presheaves on {name}`CategoryTheory.Over` of $`X`, and the
+invariance of relative representability under an equivalence of target categories
+({name}`CategoryTheory.Functor.relativelyRepresentable_equivalence_map_iff`), these show that a
+morphism of presheaves over $`\mathrm{yoneda}(X)` is representable (with base changes in a class
+$`P`) exactly when the corresponding morphism of presheaves on
+{forward_lean (ns := CategoryTheory)}`Over X` is representable by objects of
+$`\mathrm{Over}(X)` (with base changes whose underlying morphisms are in $`P`).
 
 ## Main results
 
-* `CategoryTheory.Functor.relativelyRepresentable_overPost_iff` and
-  `CategoryTheory.MorphismProperty.relative_overPost_iff`: relative representability with respect
-  to `Over.post F` is relative representability of the underlying morphism.
-* `CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPresheafOver_map_iff` and
-  `CategoryTheory.MorphismProperty.presheaf_overYonedaEquivPresheafOver_map_iff`: the case of
-  presheaves over a representable presheaf.
+* {forward}`CategoryTheory.Functor.relativelyRepresentable_overPost_iff` and
+  {forward}`CategoryTheory.MorphismProperty.relative_overPost_iff`: relative representability with
+  respect to {name}`CategoryTheory.Over.post` of $`F` is relative representability of the underlying
+  morphism.
+* {forward}`CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPresheafOver_map_iff` and
+  {forward}`CategoryTheory.MorphismProperty.presheaf_overYonedaEquivPresheafOver_map_iff`: the case
+  of presheaves over a representable presheaf.
 -/
 
 public section
@@ -48,8 +54,9 @@ section Over
 
 variable {F : C ⥤ D} [F.Full] {X : C}
 
-/-- Relative representability with respect to `Over.post F` of a morphism of `Over (F.obj X)` is
-relative representability of the underlying morphism with respect to `F`. -/
+/-- Relative representability with respect to {lean}`Over.post F` of a morphism of
+{lean}`Over (F.obj X)` is relative representability of the underlying morphism with respect to
+{lean}`F`. -/
 theorem Functor.relativelyRepresentable_overPost_iff {A B : Over (F.obj X)} (f : A ⟶ B) :
     (Over.post F).relativelyRepresentable f ↔ F.relativelyRepresentable f.left := by
   constructor
@@ -60,9 +67,9 @@ theorem Functor.relativelyRepresentable_overPost_iff {A B : Over (F.obj X)} (f :
     obtain ⟨b, snd, fst, hb⟩ := h g.left
     exact ⟨_, _, _, hb.overPost_homMk⟩
 
-/-- For a morphism property `P` of `C`, the relative property with respect to `Over.post F` of
-the inverse image of `P` in `Over X` holds for a morphism of `Over (F.obj X)` exactly when
-`P.relative F` holds for its underlying morphism. -/
+/-- For a morphism property {lean}`P` of {lean}`C`, the relative property with respect to
+{lean}`Over.post F` of the inverse image of {lean}`P` in {lean}`Over X` holds for a morphism of
+{lean}`Over (F.obj X)` exactly when {lean}`P.relative F` holds for its underlying morphism. -/
 theorem MorphismProperty.relative_overPost_iff (P : MorphismProperty C) {A B : Over (F.obj X)}
     (f : A ⟶ B) :
     (P.inverseImage (Over.forget X)).relative (Over.post F) f ↔ P.relative F f.left := by
@@ -83,8 +90,9 @@ namespace TauCeti
 
 variable {C : Type u₁} [Category.{v₁} C] {X : C}
 
-/-- A morphism of presheaves over `yoneda.obj X` is representable exactly when the corresponding
-morphism of presheaves on `Over X` is representable by objects of `Over X`. -/
+/-- A morphism of presheaves over {lean}`yoneda.obj X` is representable exactly when the
+corresponding morphism of presheaves on {lean}`Over X` is representable by objects of
+{lean}`Over X`. -/
 theorem _root_.CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPresheafOver_map_iff
     {A B : Over (yoneda.obj X)} (f : A ⟶ B) :
     yoneda.relativelyRepresentable ((overYonedaEquivPresheafOver X).functor.map f) ↔
@@ -93,9 +101,9 @@ theorem _root_.CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPreshe
     (overYonedaEquivPresheafOverYonedaIso X) f).trans
       (Functor.relativelyRepresentable_overPost_iff f)
 
-/-- A morphism of presheaves over `yoneda.obj X` is representable with base changes in `P`
-exactly when the corresponding morphism of presheaves on `Over X` is representable by objects of
-`Over X` with base changes whose underlying morphisms are in `P`. -/
+/-- A morphism of presheaves over {lean}`yoneda.obj X` is representable with base changes in
+{lean}`P` exactly when the corresponding morphism of presheaves on {lean}`Over X` is representable
+by objects of {lean}`Over X` with base changes whose underlying morphisms are in {lean}`P`. -/
 theorem _root_.CategoryTheory.MorphismProperty.presheaf_overYonedaEquivPresheafOver_map_iff
     (P : MorphismProperty C) {A B : Over (yoneda.obj X)} (f : A ⟶ B) :
     (P.inverseImage (Over.forget X)).presheaf ((overYonedaEquivPresheafOver X).functor.map f) ↔
@@ -104,9 +112,9 @@ theorem _root_.CategoryTheory.MorphismProperty.presheaf_overYonedaEquivPresheafO
     (overYonedaEquivPresheafOverYonedaIso X) _ f).trans
       (MorphismProperty.relative_overPost_iff P f)
 
-/-- A morphism from a representable presheaf on `Over X` is representable by objects of
-`Over X` exactly when the underlying morphism of presheaves on `C` of the corresponding morphism
-over `yoneda.obj X` is representable. -/
+/-- A morphism from a representable presheaf on {lean}`Over X` is representable by objects of
+{lean}`Over X` exactly when the underlying morphism of presheaves on {lean}`C` of the corresponding
+morphism over {lean}`yoneda.obj X` is representable. -/
 theorem _root_.CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPresheafOverHomEquiv_iff
     {Y : Over X} {F : Over (yoneda.obj X)} (g : Over.mk (yoneda.map Y.hom) ⟶ F) :
     yoneda.relativelyRepresentable (Over.overYonedaEquivPresheafOverHomEquiv Y F g) ↔
@@ -115,9 +123,10 @@ theorem _root_.CategoryTheory.Over.relativelyRepresentable_overYonedaEquivPreshe
   exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).trans
     (Over.relativelyRepresentable_overYonedaEquivPresheafOver_map_iff g)
 
-/-- A morphism from a representable presheaf on `Over X` is representable with base changes
-whose underlying morphisms are in `P` exactly when the underlying morphism of presheaves on `C`
-of the corresponding morphism over `yoneda.obj X` is representable with base changes in `P`. -/
+/-- A morphism from a representable presheaf on {lean}`Over X` is representable with base changes
+whose underlying morphisms are in {lean}`P` exactly when the underlying morphism of presheaves on
+{lean}`C` of the corresponding morphism over {lean}`yoneda.obj X` is representable with base changes
+in {lean}`P`. -/
 theorem _root_.CategoryTheory.MorphismProperty.presheaf_overYonedaEquivPresheafOverHomEquiv_iff
     (P : MorphismProperty C) {Y : Over X}
     {F : Over (yoneda.obj X)} (g : Over.mk (yoneda.map Y.hom) ⟶ F) :

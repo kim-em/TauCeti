@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Kernels
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import TauCeti.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso true
+
 /-!
 # Internal Hom and cokernel presentations
 
@@ -17,8 +19,9 @@ In a braided closed category with zero morphisms, internal Hom in its first vari
 cokernel presentation to a kernel. In particular, a finite free presentation of a module
 sheaf expresses its internal Hom as a kernel between internal Homs from finite free sheaves.
 
-The construction uses Mathlib's preservation of limits by
-`MonoidalClosed.internalHom.flip.obj` and the opposite of a cokernel cofork.
+The construction uses Mathlib's preservation of limits by {name}`CategoryTheory.Functor.obj` of the
+{name}`CategoryTheory.Functor.flip` of {name}`CategoryTheory.MonoidalClosed.internalHom` (written
+MonoidalClosed.internalHom.flip.obj) and the opposite of a cokernel cofork.
 -/
 
 public section

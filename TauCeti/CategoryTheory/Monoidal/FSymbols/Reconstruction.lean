@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Linear.FullyFaithful
 public import TauCeti.CategoryTheory.Monoidal.FSymbols.Model.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear reconstruction from a split simple family
@@ -16,18 +19,21 @@ corresponding split simple family. An object is realized as the biproduct of its
 and a matrix entry acts by the corresponding scalar endomorphism. The entry formulas give the
 linear functor's action on the summands used to build its tensor structure from fusion bases.
 
-We use Mathlib's `biproduct.map`, `biproduct.lift`, `biproduct.desc`, `biproduct.lift_desc`, and
-`biproductBiproductIso`. These give the same block decomposition as
-`CategoryTheory.HomOrthogonal.matrixDecompositionLinearEquiv`, while retaining the model's native
-basis types in arbitrary universes.
+We use Mathlib's {name (full := CategoryTheory.Limits.biproduct.map)}`biproduct.map`,
+{name (full := CategoryTheory.Limits.biproduct.lift)}`biproduct.lift`,
+{name (full := CategoryTheory.Limits.biproduct.desc)}`biproduct.desc`,
+{name (full := CategoryTheory.Limits.biproduct.lift_desc)}`biproduct.lift_desc`, and
+{name (full := CategoryTheory.Limits.biproductBiproductIso)}`biproductBiproductIso`. These give the
+same block decomposition as {name}`CategoryTheory.HomOrthogonal.matrixDecompositionLinearEquiv`,
+while retaining the model's native basis types in arbitrary universes.
 
-The public coordinate equivalence is a `def`, characterized by its forward and inverse equations.
-These identify the realization of native matrices, while its component criterion determines
-equality by scalar entries.
+The public coordinate equivalence is a definition, characterized by its forward and inverse
+equations. These identify the realization of native matrices, while its component criterion
+determines equality by scalar entries.
 
 ## References
 
-* A. Kitaev, *Anyons in an exactly solved model and beyond*, Ann. Physics 321 (2006),
+* A. Kitaev, _Anyons in an exactly solved model and beyond_, Ann. Physics 321 (2006),
   Appendix E, §E.7.1, Definition E.17 and equation (257), for the graded model and multiplicity
   spaces. See §E.7.3, Definition E.25, for the tensor functor.
 -/
@@ -49,7 +55,7 @@ variable [HasFiniteBiproducts C] (S : ι → C)
 
 namespace Reconstruction
 
-/-- Realize a model object by one copy of `S a` for every basis vector of grade `a`.
+/-- Realize a model object by one copy of $`S(a)` for every basis vector of grade $`a`.
 This abbreviation retains the native basis carriers for the biproduct component API. -/
 private abbrev rawObj (X : Model P) : C := ⨁ fun a ↦ ⨁ fun _ : X.basis a ↦ S a
 
@@ -85,12 +91,12 @@ def functor : Model P ⥤ C where
   map_id := map_id P S
   map_comp := map_comp P S
 
-/-- The inclusion of the copy of `S a` indexed by the basis vector `x`. -/
+/-- The inclusion of the copy of {lean}`S a` indexed by the basis vector {lean}`x`. -/
 def incl (X : Model P) (a : ι) (x : X.basis a) : S a ⟶ (functor P S).obj X :=
   biproduct.ι (fun _ : X.basis a ↦ S a) x ≫
     biproduct.ι (fun a ↦ ⨁ fun _ : X.basis a ↦ S a) a
 
-/-- The projection to the copy of `S a` indexed by the basis vector `x`. -/
+/-- The projection to the copy of {lean}`S a` indexed by the basis vector {lean}`x`. -/
 def proj (X : Model P) (a : ι) (x : X.basis a) : (functor P S).obj X ⟶ S a :=
   biproduct.π (fun a ↦ ⨁ fun _ : X.basis a ↦ S a) a ≫
     biproduct.π (fun _ : X.basis a ↦ S a) x
@@ -131,7 +137,7 @@ private theorem hom_ext_of_entry {X Y : Model P}
     exact h a x y
   · exact hoff a b hab x y
 
-/-- The realized object is the iterated biproduct of the copies of `S a` in each grade. -/
+/-- The realized object is the iterated biproduct of the copies of $`S(a)` in each grade. -/
 theorem functor_obj (X : Model P) :
     (functor P S).obj X = ⨁ fun a ↦ ⨁ fun _ : X.basis a ↦ S a := (rfl)
 
@@ -220,7 +226,7 @@ instance : (functor P S).Linear R where
     · intro a x y
       simp [Linear.comp_smul, Linear.smul_comp, smul_smul]
 
-/-- The realization of the model's simple object in grade `a` is `S a`. -/
+/-- The realization of the model's simple object in grade {lean}`a` is {lean}`S a`. -/
 def simpleIso (a : ι) : (functor P S).obj (Model.simple P a) ≅ S a where
   hom := proj P S (Model.simple P a) a default
   inv := incl P S (Model.simple P a) a default
@@ -274,9 +280,10 @@ def fullyFaithful : (functor P S).FullyFaithful :=
     preimage_map := fun {_ _} f ↦ coordinates_map P S hEnd f }
 
 /-- The native matrix coordinates of a morphism between realized objects, given by the inverse of
-`Functor.homLinearEquiv` on the caller's chosen basis carriers. Use the characteristic lemmas
-`functor_map_coordinatesLinearEquiv`, `coordinatesLinearEquiv_functor_map`,
-`coordinatesLinearEquiv_symm_apply`, and `coordinatesLinearEquiv_eq_iff` as its public API. -/
+{name}`Functor.homLinearEquiv` on the caller's chosen basis carriers. Use the characteristic lemmas
+{forward}`functor_map_coordinatesLinearEquiv`, {forward}`coordinatesLinearEquiv_functor_map`,
+{forward}`coordinatesLinearEquiv_symm_apply`, and {forward}`coordinatesLinearEquiv_eq_iff` as its
+public API. -/
 def coordinatesLinearEquiv (X Y : Model P) :
     ((functor P S).obj X ⟶ (functor P S).obj Y) ≃ₗ[R] (X ⟶ Y) :=
   letI := (fullyFaithful P S hEnd hOrth).full
@@ -361,8 +368,8 @@ private theorem essSurj : (functor P S).EssSurj where
     exact biproductBiproductIso X.basis (fun a _ ↦ S a) ≪≫
       biproduct.whiskerEquiv t (fun p ↦ eqToIso (congrArg S p.2.down.property))
 
-/-- The `R`-linear equivalence realizing the F-symbol model in a category with a split simple
-family. Its underlying functor sends each basis vector in grade `a` to a copy of `S a`. -/
+/-- The {lean}`R`-linear equivalence realizing the F-symbol model in a category with a split simple
+family. Its underlying functor sends each basis vector in grade $`a` to a copy of $`S(a)`. -/
 def equivalence : Model P ≌ C := by
   letI := (fullyFaithful P S hS.bijective_algebraMap hS.homOrthogonal).full
   letI := (fullyFaithful P S hS.bijective_algebraMap hS.homOrthogonal).faithful

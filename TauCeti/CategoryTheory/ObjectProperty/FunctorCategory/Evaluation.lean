@@ -7,16 +7,20 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms into full subcategories of functor categories, from evaluations
 
-Let `P` be a property of functors `K ⥤ A`. Two functors `G H : X ⥤ P.FullSubcategory` are
-isomorphic as soon as their evaluations at the objects of `K` are, naturally in the object of
-`K` (`CategoryTheory.ObjectProperty.isoOfEvaluation`). The construction transposes the family of
-isomorphisms with `CategoryTheory.flipFunctor` and lifts the result through the fully faithful
-inclusion of the full subcategory. Categories of modules over a preadditive category, the
-additive functors `Cᵒᵖ ⥤ AddCommGrpCat`, are the main example.
+Let $`P` be a property of functors $`K \to A`. Two functors $`G, H` from $`X` to
+{name}`CategoryTheory.ObjectProperty.FullSubcategory` of $`P` are isomorphic as soon as their
+evaluations at the objects of $`K` are, naturally in the object of $`K`
+({forward}`CategoryTheory.ObjectProperty.isoOfEvaluation`). The construction transposes the family
+of isomorphisms with {name}`CategoryTheory.flipFunctor` and lifts the result through the fully
+faithful inclusion of the full subcategory. Categories of modules over a preadditive category, the
+additive functors $`C^{\mathrm{op}} \to \operatorname{AddCommGrpCat}`, are the main example.
 -/
 
 public section
@@ -31,7 +35,8 @@ variable {K A X : Type*} [Category* K] [Category* A] [Category* X] {P : ObjectPr
       (e k).hom ≫ Functor.whiskerLeft H (Functor.whiskerLeft P.ι ((evaluation K A).map f)))
 
 /-- An isomorphism of functors into a full subcategory of a functor category, assembled from
-isomorphisms between their evaluations at the objects of `K` which are natural in the object. -/
+isomorphisms between their evaluations at the objects of {lean}`K` which are natural in the object.
+-/
 def isoOfEvaluation : G ≅ H :=
   (P.fullyFaithfulι.whiskeringRight X).preimageIso
     ((flipFunctor _ _ _).mapIso

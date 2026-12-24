@@ -9,16 +9,18 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.SplitMono
 import TauCeti.CategoryTheory.Monoidal.Mono
 
+set_option doc.verso true
+
 /-!
 # Weak rings in a monoidal category
 
 A weak ring has a multiplication with a left unit. In the stable homotopy category this
 is the weak ring of Carmeli, Schlank and Yanovski, *Ambidexterity in Chromatic Homotopy
 Theory*, Definition 5.1.4. The tensor product construction follows Mathlib's
-`CategoryTheory.MonObj.Mon_tensor_one_mul` and uses only the left unit laws.
+{name}`CategoryTheory.MonObj.Mon_tensor_one_mul` and uses only the left unit laws.
 
-For a weak ring `R`, vanishing of `X ⊗ R` can be tested on the unit after tensoring with
-`X`. Thus a nilpotence theorem detecting maps out of the tensor unit can detect zero
+For a weak ring $`R`, vanishing of $`X \otimes R` can be tested on the unit after tensoring with
+$`X`. Thus a nilpotence theorem detecting maps out of the tensor unit can detect zero
 weak rings, as in Theorem 5.1.14 of the same paper. The relevant powers are tensor
 powers of a morphism, so no associativity of the multiplication is needed.
 -/
@@ -33,7 +35,7 @@ namespace TauCeti
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- A multiplication on `R` with a specified left unit. No right unit law or
+/-- A multiplication on {lean}`R` with a specified left unit. No right unit law or
 associativity is imposed. -/
 @[ext]
 structure WeakRing (R : C) where

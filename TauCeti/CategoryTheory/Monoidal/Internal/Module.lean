@@ -9,24 +9,27 @@ public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.CategoryTheory.Monoidal.Internal.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Commutative monoid objects in `ModuleCat R`
+# Commutative monoid objects in {name}`ModuleCat` $`R`
 
-Mathlib's `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing` makes the carrier of a monoid
-object in `ModuleCat R` a ring, whose multiplication is `x * y = μ (x ⊗ₜ y)`, and
-`ModuleCat.monModuleEquivalenceAlgebra` identifies monoid objects in `ModuleCat R` with
-`R`-algebras. This file records that the ring is commutative when the monoid object is
-commutative, and restricts Mathlib's equivalence to an equivalence
-`CommMon (ModuleCat R) ≌ CommAlgCat R` between commutative monoid objects in `ModuleCat R` and
-commutative `R`-algebras.
+Mathlib's {name}`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing` makes the carrier of a monoid
+object in {name}`ModuleCat` $`R` a ring, whose multiplication is $`x * y = \mu(x \otimes_t y)`, and
+{name}`ModuleCat.monModuleEquivalenceAlgebra` identifies monoid objects in {name}`ModuleCat` $`R`
+with $`R`-algebras. This file records that the ring is commutative when the monoid object is
+commutative, and restricts Mathlib's equivalence to an equivalence between the category
+{name}`CategoryTheory.CommMon` of commutative monoid objects in {name}`ModuleCat` $`R` and the
+category {name}`CommAlgCat` $`R` of commutative $`R`-algebras.
 
 ## Main definitions
 
-* `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing`: the commutative ring structure on a
-  commutative monoid object in `ModuleCat R`.
-* `ModuleCat.commMonModuleEquivalenceCommAlgebra`: the equivalence
-  `CommMon (ModuleCat R) ≌ CommAlgCat R`.
+* {forward}`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing`: the commutative ring structure
+  on a commutative monoid object in {name}`ModuleCat` $`R`.
+* {forward}`ModuleCat.commMonModuleEquivalenceCommAlgebra`: the equivalence between
+  {name}`CategoryTheory.CommMon` of {name}`ModuleCat` $`R` and {name}`CommAlgCat` $`R`.
 -/
 
 public section
@@ -40,12 +43,12 @@ universe u
 variable {R : Type u} [CommRing R]
 
 open ModuleCat.MonModuleEquivalenceAlgebra in
-/-- The commutative ring structure on a commutative monoid object in `ModuleCat R`: the ring
-structure `ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing`, with multiplication
-`x * y = μ (x ⊗ₜ y)`.
+/-- The commutative ring structure on a commutative monoid object in {lean}`ModuleCat R`: the ring
+structure {name}`ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing`, with multiplication
+$`x * y = \mu(x \otimes_t y)`.
 
-Mathlib makes `MonObj.toRing` only a scoped instance, since it does not round trip from a ring to
-a monoid object and back; for the same reason, this is not an instance. -/
+Mathlib makes {name}`MonObj.toRing` only a scoped instance, since it does not round trip from a ring
+to a monoid object and back; for the same reason, this is not an instance. -/
 @[expose, instance_reducible]
 noncomputable def _root_.ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing
     (A : ModuleCat.{u} R) [MonObj A] [IsCommMonObj A] : CommRing A :=
@@ -67,16 +70,17 @@ open scoped MonObj
 
 attribute [local instance] MonObj.toCommRing
 
-/-- Converting a commutative monoid object in `ModuleCat R` to a bundled commutative algebra:
-the restriction of `ModuleCat.MonModuleEquivalenceAlgebra.functor`. -/
+/-- Converting a commutative monoid object in {lean}`ModuleCat R` to a bundled commutative algebra:
+the restriction of {name}`ModuleCat.MonModuleEquivalenceAlgebra.functor`. -/
 @[expose]
 noncomputable def functor : CommMon (ModuleCat.{u} R) ⥤ CommAlgCat.{u} R where
   obj A := CommAlgCat.of R A.X
   map f := CommAlgCat.ofHom (MonModuleEquivalenceAlgebra.functor.map f.hom).hom
 
-/-- Converting a bundled commutative algebra `A` to a commutative monoid object in `ModuleCat R`,
-with unit `Algebra.linearMap R A` and multiplication `LinearMap.mul' R A`: the restriction of
-`ModuleCat.MonModuleEquivalenceAlgebra.inverse`. -/
+/-- Converting a bundled commutative algebra $`A` to a commutative monoid object in
+{lean}`ModuleCat R`, with unit {name}`Algebra.linearMap` and multiplication
+{name}`LinearMap.mul'` for $`R` and $`A`: the
+restriction of {name}`ModuleCat.MonModuleEquivalenceAlgebra.inverse`. -/
 @[expose]
 noncomputable def inverse : CommAlgCat.{u} R ⥤ CommMon (ModuleCat.{u} R) where
   obj A :=
@@ -95,28 +99,29 @@ theorem functor_map_apply {A B : CommMon (ModuleCat.{u} R)} (f : A ⟶ B) (x : A
     functor.map f x = f.hom.hom x :=
   rfl
 
-/-- The unit of the commutative `R`-algebra attached to a commutative monoid object in
-`ModuleCat R` is its monoid unit applied to `1 : R`. -/
+/-- The unit of the commutative {lean}`R`-algebra attached to a commutative monoid object in
+{lean}`ModuleCat R` is its monoid unit applied to $`1 : R`. -/
 theorem functor_obj_one (A : CommMon (ModuleCat.{u} R)) :
     (1 : functor.obj A) = η[A.X] (1 : R) :=
   (rfl)
 
-/-- Multiplication in the commutative `R`-algebra attached to a commutative monoid object in
-`ModuleCat R` is its monoid multiplication applied to `x ⊗ₜ y`. -/
+/-- Multiplication in the commutative {lean}`R`-algebra attached to a commutative monoid object in
+{lean}`ModuleCat R` is its monoid multiplication applied to $`x \otimes_t y`. -/
 theorem functor_obj_mul (A : CommMon (ModuleCat.{u} R)) (x y : functor.obj A) :
     x * y = μ[A.X] (TensorProduct.tmul R (M := A.X) (N := A.X) x y) :=
   (rfl)
 
-/-- The unit of the commutative `R`-algebra attached to a mapped commutative monoid
-`F.mapCommMon.obj A` is `F.map η[A.X]` applied to `Functor.LaxMonoidal.ε F 1`. -/
+/-- The unit of the commutative {lean}`R`-algebra attached to a mapped commutative monoid
+{lean}`F.mapCommMon.obj A` is {lean}`F.map η[A.X]` applied to {lean}`Functor.LaxMonoidal.ε F 1`. -/
 theorem functor_obj_mapCommMon_one {C : Type*} [Category C] [MonoidalCategory C]
     [BraidedCategory C] (F : C ⥤ ModuleCat.{u} R) [F.LaxBraided] (A : CommMon C) :
     (1 : functor.obj (F.mapCommMon.obj A)) = F.map η[A.X] (Functor.LaxMonoidal.ε F (1 : R)) :=
   (functor_obj_one (F.mapCommMon.obj A)).trans
     (ConcreteCategory.congr_hom (Functor.obj.η_def (F := F) A.X) (1 : R))
 
-/-- Multiplication in the commutative `R`-algebra attached to a mapped commutative monoid
-`F.mapCommMon.obj A` applies `Functor.LaxMonoidal.μ F` followed by `F.map μ[A.X]`. -/
+/-- Multiplication in the commutative {lean}`R`-algebra attached to a mapped commutative monoid
+{lean}`F.mapCommMon.obj A` applies {lean}`Functor.LaxMonoidal.μ F` followed by {lean}`F.map μ[A.X]`.
+-/
 theorem functor_obj_mapCommMon_mul {C : Type*} [Category C] [MonoidalCategory C]
     [BraidedCategory C] (F : C ⥤ ModuleCat.{u} R) [F.LaxBraided] (A : CommMon C)
     (x y : functor.obj (F.mapCommMon.obj A)) :
@@ -151,9 +156,9 @@ open CommMonModuleEquivalenceCommAlgebra MonModuleEquivalenceAlgebra
 
 attribute [local instance] MonObj.toCommRing
 
-/-- The category of commutative monoid objects in `ModuleCat R` is equivalent to the category of
-bundled commutative `R`-algebras. This is the restriction of
-`ModuleCat.monModuleEquivalenceAlgebra`. -/
+/-- The category of commutative monoid objects in {lean}`ModuleCat R` is equivalent to the category
+of bundled commutative {lean}`R`-algebras. This is the restriction of
+{name}`ModuleCat.monModuleEquivalenceAlgebra`. -/
 @[expose]
 noncomputable def commMonModuleEquivalenceCommAlgebra :
     CommMon (ModuleCat.{u} R) ≌ CommAlgCat.{u} R where

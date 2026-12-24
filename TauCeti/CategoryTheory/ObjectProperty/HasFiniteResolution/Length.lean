@@ -8,17 +8,19 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.ExtOrthogonal
 public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.Shift
 
+set_option doc.verso true
+
 /-!
 # Length of resolutions and coresolutions by a self-orthogonal class
 
-Suppose `P` is closed under retracts and its objects have no positive extensions
-by one another. Among objects already admitting a finite `P`-resolution, those with
-a resolution of length at most `n` are detected by the vanishing of Ext into `P`
-in every degree above `n`. There is a dual criterion for coresolutions.
+Suppose $`P` is closed under retracts and its objects have no positive extensions
+by one another. Among objects already admitting a finite $`P`-resolution, those with
+a resolution of length at most $`n` are detected by the vanishing of Ext into $`P`
+in every degree above $`n`. There is a dual criterion for coresolutions.
 
 The length-zero step is the intersection criterion of H. Krause,
-*Homological Theory of Representations*, Lemma 7.1.6. Each further step is
-dimension shifting along a short exact sequence with middle term in `P`.
+_Homological Theory of Representations_, Lemma 7.1.6. Each further step is
+dimension shifting along a short exact sequence with middle term in $`P`.
 -/
 
 public section
@@ -32,9 +34,9 @@ universe w v u
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   (P : ObjectProperty C) [P.IsStableUnderRetracts] {M : C}
 
-/-- For a retract-closed self-orthogonal class `P` and an object `M` with a finite
-`P`-coresolution, a length-`n` coresolution exists iff `Ext X M i` vanishes
-for every `X` in `P` and every `i > n`. -/
+/-- For a retract-closed self-orthogonal class {lean}`P` and an object {lean}`M` with a finite
+{lean}`P`-coresolution, a length-{lean}`n` coresolution exists iff $`\operatorname{Ext}(X, M, i)`
+vanishes for every $`X` in {lean}`P` and every $`i > n`. -/
 theorem hasFiniteCoresolutionOfLength_iff_forall_extRightOrthogonal
     (hP : P ≤ P.positiveExtRightOrthogonal.{w}) (hM : P.op.hasFiniteResolution (op M))
     (n : ℕ) :
@@ -56,9 +58,9 @@ theorem hasFiniteCoresolutionOfLength_iff_forall_extRightOrthogonal
       (extRightOrthogonal_iff.1 (h (i + 1)) hX _) (n₀ := i + 1) rfl
     rw [extRightOrthogonal_iff.1 h₃ hX a, Ext.zero_comp]
 
-/-- For a retract-closed self-orthogonal class `P` and an object `M` with a finite
-`P`-resolution, a length-`n` resolution exists iff `Ext M X i` vanishes
-for every `X` in `P` and every `i > n`. -/
+/-- For a retract-closed self-orthogonal class {lean}`P` and an object {lean}`M` with a finite
+{lean}`P`-resolution, a length-{lean}`n` resolution exists iff $`\operatorname{Ext}(M, X, i)`
+vanishes for every $`X` in {lean}`P` and every $`i > n`. -/
 theorem hasFiniteResolutionOfLength_iff_forall_extLeftOrthogonal
     (hP : P ≤ P.positiveExtLeftOrthogonal.{w}) (hM : P.hasFiniteResolution M)
     (n : ℕ) :

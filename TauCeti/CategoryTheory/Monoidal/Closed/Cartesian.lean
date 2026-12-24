@@ -7,19 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating curried maps in cartesian closed categories
 
-In a cartesian monoidal category, Mathlib records that evaluation undoes currying after
-whiskering (`MonoidalClosed.whiskerLeft_curry_ihom_ev_app`). This file restates it for maps into
-the product given by `CartesianMonoidalCategory.lift`: evaluating the pair of `a : W ⟶ A` and
-`b ≫ curry f` gives the pair of `a` and `b` followed by `f`
-(`MonoidalClosed.lift_curry_ihom_ev_app`).
+In a cartesian monoidal category, Mathlib records that evaluation undoes currying after whiskering
+({name (full := CategoryTheory.MonoidalClosed.whiskerLeft_curry_ihom_ev_app)}`MonoidalClosed.whiskerLeft_curry_ihom_ev_app`).
+This file restates it for maps into the product given by
+{name (full := CategoryTheory.CartesianMonoidalCategory.lift)}`CartesianMonoidalCategory.lift`:
+evaluating the pair of $`a : W \longrightarrow A` and $`b \gg \operatorname{curry}(f)` gives the
+pair of $`a` and $`b` followed by $`f`
+({forward (full := CategoryTheory.MonoidalClosed.lift_curry_ihom_ev_app)}`MonoidalClosed.lift_curry_ihom_ev_app`).
 
-The formula `MonoidalClosed.uncurry_lift_comp` describes the uncurried composite of two
-families with the same parameter: evaluate the first family, then evaluate the second
-while retaining that parameter.
+The formula
+{forward (full := CategoryTheory.MonoidalClosed.uncurry_lift_comp)}`MonoidalClosed.uncurry_lift_comp`
+describes the uncurried composite of two families with the same parameter: evaluate the first
+family, then evaluate the second while retaining that parameter.
 -/
 
 public section
@@ -32,7 +38,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 
-/-- Composing with the evaluation map `A ⊗ (A ⟶[C] Z) ⟶ Z` undoes currying. -/
+/-- Composing with the evaluation map $`A \otimes (A \longrightarrow[C] Z) \longrightarrow Z` undoes
+currying. -/
 @[reassoc]
 lemma lift_curry_ihom_ev_app {A W Y Z : C} [Closed A] (a : W ⟶ A) (b : W ⟶ Y)
     (f : A ⊗ Y ⟶ Z) : lift a (b ≫ curry f) ≫ (ihom.ev A).app Z = lift a b ≫ f := by

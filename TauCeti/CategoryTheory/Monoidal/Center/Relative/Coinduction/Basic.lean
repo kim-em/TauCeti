@@ -343,10 +343,11 @@ variable (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] (V : D)
 
 /-- The component
 $`F(U) \otimes F(T) \otimes V \otimes F({}^{\vee}T) \longrightarrow (F(S) \otimes V \otimes F({}^{\vee}S)) \otimes F(U)`
-of the inverse half-braiding of `coinductionObj F V`, from the summand of the simple class {lean}`T`
-to that of {lean}`S`: the sum of {name}`coinductionTerm` over a basis of
-$`S \longrightarrow U \otimes T` and its dual basis. It does not depend on the basis
-({forward}`coinductionβComponent_eq`). -/
+of the inverse half-braiding of
+{forward (full := CategoryTheory.Functor.RelativeCenter.coinductionObj)}`coinductionObj` for
+{lean}`F` and {lean}`V`, from the summand of the simple class {lean}`T` to that of {lean}`S`: the
+sum of {name}`coinductionTerm` over a basis of $`S \longrightarrow U \otimes T` and its dual basis.
+It does not depend on the basis ({forward}`coinductionβComponent_eq`). -/
 def coinductionβComponent (U : C) (S T : SimpleClasses C) :
     F.obj U ⊗ F.obj T.repr ⊗ V ⊗ F.obj (ᘁT.repr : C) ⟶
       (F.obj S.repr ⊗ V ⊗ F.obj (ᘁS.repr : C)) ⊗ F.obj U :=
@@ -409,8 +410,9 @@ theorem whiskerRight_μ_comp_coinductionβComponent_tensor (Y Z : C) (S R : Simp
 
 variable [HasFiniteBiproducts D]
 
-/-- The summand $`F(S) \otimes V \otimes F({}^{\vee}S)` of `coinductionObj F V` indexed by the
-simple class {lean}`S`. -/
+/-- The summand $`F(S) \otimes V \otimes F({}^{\vee}S)`, indexed by the simple class {lean}`S`, of
+{forward (full := CategoryTheory.Functor.RelativeCenter.coinductionObj)}`coinductionObj` for
+{lean}`F` and {lean}`V`. -/
 abbrev coinductionSummand (S : SimpleClasses C) : D :=
   F.obj S.repr ⊗ V ⊗ F.obj (ᘁS.repr : C)
 
@@ -512,7 +514,8 @@ theorem whiskerLeft_coinductionMap_comp_coinductionβInv {V' : D} (h : V ⟶ V')
 
 variable [RightRigidCategory C]
 
-/-- The half-braiding relative to {lean}`F` of `coinductionObj F V = ⨁ S, F S ⊗ V ⊗ F (ᘁS)`. Its
+/-- The half-braiding relative to {lean}`F` of
+{lean}`coinductionObj F V`$`{} = \bigoplus_S F(S) \otimes V \otimes F({}^{\vee}S)`. Its
 inverse components are {lean}`coinductionβInv k F V`, and its components are obtained from them
 using right duals ({name}`CategoryTheory.Functor.RelativeHalfBraiding.ofInv`). -/
 def coinductionHalfBraiding : F.RelativeHalfBraiding (coinductionObj F V) :=

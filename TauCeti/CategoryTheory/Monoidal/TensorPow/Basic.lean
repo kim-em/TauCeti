@@ -7,36 +7,46 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers of an object of a monoidal category
 
-For an object `X` of a monoidal category `C`, `TauCeti.tensorPow X n` is the `n`-fold tensor power
-of `X`, nested to the right: `tensorPow X 0 = 𝟙_ C` and `tensorPow X (n + 1) = X ⊗ tensorPow X n`.
+For an object $`X` of a monoidal category $`C`, {forward}`TauCeti.tensorPow` $`X` $`n` is the
+$`n`-fold tensor power of $`X`, nested to the right:
+$`\operatorname{tensorPow}(X, 0) = \mathbb{1}_C` and
+$`\operatorname{tensorPow}(X, n + 1) = X \otimes \operatorname{tensorPow}(X, n)`.
 
-Splitting a tensor power into two blocks is the isomorphism
-`TauCeti.tensorPowAddIso X m n : tensorPow X m ⊗ tensorPow X n ≅ tensorPow X (n + m)`, defined by
-recursion on `m`. The index `n + m` is the one for which this recursion is definitional; comparing
-with other ways of writing the same exponent goes through `eqToHom`. The comparison is associative
-(`TauCeti.tensorPowAddIso_assoc`) and unital. Appending a factor on the right is the isomorphism
-`TauCeti.tensorPowSuccIso X n : tensorPow X n ⊗ X ≅ tensorPow X (n + 1)`, which is compatible
-with the block decompositions on either side.
+Splitting a tensor power into two blocks is the isomorphism {forward}`TauCeti.tensorPowAddIso` $`X`
+$`m` $`n` :
+$`\operatorname{tensorPow}(X, m) \otimes \operatorname{tensorPow}(X, n) \cong \operatorname{tensorPow}(X, n + m)`,
+defined by recursion on $`m`. The index $`n + m` is the one for which this recursion is
+definitional; comparing with other ways of writing the same exponent goes through
+{name}`CategoryTheory.eqToHom`. The comparison is associative
+({forward}`TauCeti.tensorPowAddIso_assoc`) and unital. Appending a factor on the right is the
+isomorphism {forward}`TauCeti.tensorPowSuccIso` $`X` $`n` :
+$`\operatorname{tensorPow}(X, n) \otimes X \cong \operatorname{tensorPow}(X, n + 1)`, which is
+compatible with the block decompositions on either side.
 
 These comparisons are what is needed to move factors of a tensor power from one end to the other,
-for example to state that rotating the factors of `tensorPow X n` one at a time `n` times is the
-identity.
+for example to state that rotating the factors of $`\operatorname{tensorPow}(X, n)` one at a time
+$`n` times is the identity.
 
 ## Main declarations
 
-* `TauCeti.tensorPow`: the tensor powers of an object;
-* `TauCeti.tensorPowUnitTensorIso`: removing a tensor power of the unit on the left;
-* `TauCeti.tensorPowUnitIso`: tensor powers of the monoidal unit are isomorphic to the unit;
-* `TauCeti.tensorPowAddIso` and `TauCeti.tensorPowAddIso_assoc`: the block decomposition
-  isomorphisms and their associativity;
-* `TauCeti.tensorPowMulIso`: iterated tensor powers `(X^{⊗m})^{⊗n} ≅ X^{⊗(m * n)}`;
-* `TauCeti.tensorPowSuccIso`: appending a factor on the right, with its compatibilities
-  `TauCeti.tensorPowSuccIso_hom_whiskerRight_tensorPowAddIso_hom` and
-  `TauCeti.tensorPowAddIso_hom_whiskerRight_tensorPowSuccIso_hom`.
+* {forward}`TauCeti.tensorPow`: the tensor powers of an object;
+* {forward}`TauCeti.tensorPowUnitTensorIso`: removing a tensor power of the unit on the left;
+* {forward}`TauCeti.tensorPowUnitIso`: tensor powers of the monoidal unit are isomorphic to the
+  unit;
+* {forward}`TauCeti.tensorPowAddIso` and {forward}`TauCeti.tensorPowAddIso_assoc`: the block
+  decomposition isomorphisms and their associativity;
+* {forward}`TauCeti.tensorPowMulIso`: iterated tensor powers
+  $`(X^{\otimes m})^{\otimes n} \cong X^{\otimes(m \cdot n)}`;
+* {forward}`TauCeti.tensorPowSuccIso`: appending a factor on the right, with its compatibilities
+  {forward}`TauCeti.tensorPowSuccIso_hom_whiskerRight_tensorPowAddIso_hom` and
+  {forward}`TauCeti.tensorPowAddIso_hom_whiskerRight_tensorPowSuccIso_hom`.
 -/
 
 public section
@@ -51,8 +61,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 -- Exposed and reducible: statements about morphisms into `tensorPow X (n + 1)` use it as
 -- `X ⊗ tensorPow X n`, and `tensorPow X 0` as `𝟙_ C`, without rewriting the objects.
-/-- The `n`-th tensor power of `X`, nested to the right: `tensorPow X 0 = 𝟙_ C` and
-`tensorPow X (n + 1) = X ⊗ tensorPow X n`. -/
+/-- The $`n`-th tensor power of {lean}`X`, nested to the right: {lean}`tensorPow X 0 = 𝟙_ C` and
+$`\operatorname{tensorPow}(X, n + 1) = X \otimes \operatorname{tensorPow}(X, n)`. -/
 @[expose, reducible]
 def tensorPow (X : C) : ℕ → C
   | 0 => 𝟙_ C
@@ -62,7 +72,7 @@ def tensorPow (X : C) : ℕ → C
 theorem tensorPow_zero (X : C) : tensorPow X 0 = 𝟙_ C :=
   (rfl)
 
-/-- The tensor power `tensorPow X (n + 1)` is `X ⊗ tensorPow X n`. -/
+/-- The tensor power {lean}`tensorPow X (n + 1)` is {lean}`X ⊗ tensorPow X n`. -/
 theorem tensorPow_succ (X : C) (n : ℕ) : tensorPow X (n + 1) = X ⊗ tensorPow X n :=
   (rfl)
 
@@ -76,18 +86,18 @@ def tensorPowUnitIso : (n : ℕ) → tensorPow (𝟙_ C) n ≅ 𝟙_ C
 theorem tensorPowUnitIso_zero : tensorPowUnitIso (C := C) 0 = Iso.refl (𝟙_ C) :=
   (rfl)
 
-/-- Recursive step of `tensorPowUnitIso`. -/
+/-- Recursive step of {name}`tensorPowUnitIso`. -/
 theorem tensorPowUnitIso_succ (n : ℕ) :
     tensorPowUnitIso (C := C) (n + 1) = λ_ (tensorPow (𝟙_ C) n) ≪≫ tensorPowUnitIso n :=
   (rfl)
 
-/-- Recursive step of `tensorPowUnitIso`, on forward morphisms. -/
+/-- Recursive step of {name}`tensorPowUnitIso`, on forward morphisms. -/
 theorem tensorPowUnitIso_succ_hom (n : ℕ) :
     (tensorPowUnitIso (C := C) (n + 1)).hom =
       (λ_ (tensorPow (𝟙_ C) n)).hom ≫ (tensorPowUnitIso n).hom :=
   (rfl)
 
-/-- Recursive step of `tensorPowUnitIso`, on inverse morphisms. -/
+/-- Recursive step of {name}`tensorPowUnitIso`, on inverse morphisms. -/
 theorem tensorPowUnitIso_succ_inv (n : ℕ) :
     (tensorPowUnitIso (C := C) (n + 1)).inv =
       (tensorPowUnitIso n).inv ≫ (λ_ (tensorPow (𝟙_ C) n)).inv :=
@@ -109,8 +119,8 @@ theorem tensorPowUnitTensorIso_inv (n : ℕ) (X : C) :
     (tensorPowUnitTensorIso n X).inv = (λ_ X).inv ≫ (tensorPowUnitIso n).inv ▷ X :=
   (rfl)
 
-/-- The block decomposition `tensorPow X m ⊗ tensorPow X n ≅ tensorPow X (n + m)` of a tensor
-power, built from associators and the left unitor by recursion on `m`. -/
+/-- The block decomposition {lean}`tensorPow X m ⊗ tensorPow X n ≅ tensorPow X (n + m)` of a tensor
+power, built from associators and the left unitor by recursion on {lean}`m`. -/
 def tensorPowAddIso (X : C) : (m n : ℕ) → tensorPow X m ⊗ tensorPow X n ≅ tensorPow X (n + m)
   | 0, n => λ_ (tensorPow X n)
   | m + 1, n => α_ X (tensorPow X m) (tensorPow X n) ≪≫ whiskerLeftIso X (tensorPowAddIso X m n)
@@ -171,8 +181,9 @@ theorem tensorPowAddIso_zero_right_inv (X : C) (m : ℕ) :
       eqToHom (congrArg (tensorPow X) (Nat.zero_add m)) ≫ (ρ_ (tensorPow X m)).inv :=
   Iso.inv_ext (by simp [tensorPowAddIso_zero_right_hom])
 
-/-- **Associativity of the block decompositions**: splitting `tensorPow X (c + (b + a))` into
-three blocks of lengths `a`, `b`, `c` does not depend on the order of the two splittings. -/
+/-- *Associativity of the block decompositions*: splitting {lean}`tensorPow X (c + (b + a))` into
+three blocks of lengths {lean}`a`, {lean}`b`, {lean}`c` does not depend on the order of the two
+splittings. -/
 theorem tensorPowAddIso_assoc (X : C) (a b c : ℕ) :
     (tensorPowAddIso X a b).hom ▷ tensorPow X c ≫ (tensorPowAddIso X (b + a) c).hom =
       (α_ (tensorPow X a) (tensorPow X b) (tensorPow X c)).hom ≫
@@ -211,8 +222,8 @@ theorem whiskerLeft_eqToHom_tensorPowAddIso_hom (X : C) (m : ℕ) {n n' : ℕ} (
       (tensorPowAddIso X m n).hom ≫ eqToHom (congrArg (fun k ↦ tensorPow X (k + m)) h) := by
   subst h; simp
 
-/-- Iterated tensor powers `(X^{⊗m})^{⊗n} ≅ X^{⊗(m * n)}`, built by recursion on `n` using
-`tensorPowAddIso`. -/
+/-- Iterated tensor powers $`(X^{\otimes m})^{\otimes n} \cong X^{\otimes(m \cdot n)}`, built by
+recursion on {lean}`n` using {name}`tensorPowAddIso`. -/
 def tensorPowMulIso (X : C) (m : ℕ) :
     (n : ℕ) → tensorPow (tensorPow X m) n ≅ tensorPow X (m * n)
   | 0 => Iso.refl _
@@ -221,7 +232,7 @@ def tensorPowMulIso (X : C) (m : ℕ) :
       tensorPowAddIso X m (m * n) ≪≫
       eqToIso (congrArg (tensorPow X) (by rw [Nat.mul_succ, Nat.add_comm]))
 
-/-- Appending a factor on the right: `tensorPow X n ⊗ X ≅ tensorPow X (n + 1)`, the block
+/-- Appending a factor on the right: {lean}`tensorPow X n ⊗ X ≅ tensorPow X (n + 1)`, the block
 decomposition with a second block of length one. -/
 def tensorPowSuccIso (X : C) (n : ℕ) : tensorPow X n ⊗ X ≅ tensorPow X (n + 1) :=
   whiskerLeftIso (tensorPow X n) (ρ_ X).symm ≪≫ tensorPowAddIso X n 1 ≪≫
@@ -240,7 +251,7 @@ theorem tensorPowSuccIso_zero_hom (X : C) :
   simp only [tensorPowSuccIso_hom, tensorPowAddIso_zero, eqToHom_refl, Category.comp_id]
   monoidal
 
-/-- The inverse of `tensorPowSuccIso` at `0`. -/
+/-- The inverse of {name}`tensorPowSuccIso` at $`0`. -/
 @[simp]
 theorem tensorPowSuccIso_zero_inv (X : C) :
     (tensorPowSuccIso X 0).inv = (ρ_ X).hom ≫ (λ_ X).inv :=
@@ -289,7 +300,8 @@ theorem tensorPowAddIso_hom_whiskerRight_tensorPowSuccIso_hom (X : C) (m n : ℕ
 
 section Map
 
-/-- The `n`-th tensor power `f ⊗ₘ ⋯ ⊗ₘ f` of a morphism `f : X ⟶ Y`. -/
+/-- The {lean}`n`-th tensor power $`f \otimes \cdots \otimes f` of a morphism
+$`f : X \longrightarrow Y`. -/
 def tensorPowMap {X Y : C} (f : X ⟶ Y) : (n : ℕ) → tensorPow X n ⟶ tensorPow Y n
   | 0 => 𝟙 (𝟙_ C)
   | n + 1 => f ⊗ₘ tensorPowMap f n
@@ -299,7 +311,7 @@ def tensorPowMap {X Y : C} (f : X ⟶ Y) : (n : ℕ) → tensorPow X n ⟶ tenso
 theorem tensorPowMap_zero {X Y : C} (f : X ⟶ Y) : tensorPowMap f 0 = 𝟙 (𝟙_ C) :=
   (rfl)
 
-/-- The tensor power `tensorPowMap f (n + 1)` is `f ⊗ₘ tensorPowMap f n`. -/
+/-- The tensor power {lean}`tensorPowMap f (n + 1)` is {lean}`f ⊗ₘ tensorPowMap f n`. -/
 theorem tensorPowMap_succ {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     tensorPowMap f (n + 1) = f ⊗ₘ tensorPowMap f n :=
   (rfl)

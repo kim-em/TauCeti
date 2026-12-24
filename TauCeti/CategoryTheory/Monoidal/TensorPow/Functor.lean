@@ -11,43 +11,58 @@ public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.CategoryTheory.Pi.ContractNth
 public import TauCeti.CategoryTheory.Pi.InsertNth
 public import TauCeti.CategoryTheory.Pi.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers of a functor
 
-For a functor `F : C ⥤ D` into a monoidal category, `F.tensorPow n : (Fin n → C) ⥤ D` is the
-`n`-fold tensor functor of `F`. It sends `(X₀, …, X_{n-1})` to
-`F X₀ ⊗ (F X₁ ⊗ (⋯ ⊗ F X_{n-1}))`, nested to the right, and the empty tuple to `𝟙_ D`. The
-identification `F ⊗ F.tensorPow n ≅ F.tensorPow (n + 1)`, pointwise in Mathlib's monoidal structure
-on functor categories, is `Functor.tensorPowSuccIso'`, and holds by definition. Splitting off the
-last factor instead, `F.tensorPow n ⊗ F ≅ F.tensorPow (n + 1)` is `Functor.tensorPowSuccIso`, built
-from associators of `D`.
+For a functor $`F : C \to D` into a monoidal category, {forward}`CategoryTheory.Functor.tensorPow`
+of $`F` and $`n`, a functor from $`\operatorname{Fin}(n) \to C` to $`D`, is the $`n`-fold tensor
+functor of $`F`. It sends $`(X_0, \ldots, X_{n-1})` to
+$`F X_0 \otimes (F X_1 \otimes (\cdots \otimes F X_{n-1}))`, nested to the right, and the empty
+tuple to $`𝟙_D`. The identification
+$`F \otimes \operatorname{tensorPow}(F, n) \cong \operatorname{tensorPow}(F, n + 1)`, pointwise in
+Mathlib's monoidal structure on functor categories, is
+{forward (full := CategoryTheory.Functor.tensorPowSuccIso')}`Functor.tensorPowSuccIso'`, and holds
+by definition. Splitting off the last factor instead,
+$`\operatorname{tensorPow}(F, n) \otimes F \cong \operatorname{tensorPow}(F, n + 1)` is
+{forward (full := CategoryTheory.Functor.tensorPowSuccIso)}`Functor.tensorPowSuccIso`, built from
+associators of $`D`.
 
-When `C` is monoidal and `F` is a monoidal functor, the tensor powers are compatible with the
+When $`C` is monoidal and $`F` is a monoidal functor, the tensor powers are compatible with the
 two operations on tuples that the Davydov–Yetter cochain complex is built from:
 
-* `TauCeti.piContractNth C i : (Fin (n + 1) → C) ⥤ (Fin n → C)` tensors the entries `i` and
-  `i + 1` of a tuple together (Mathlib's `Fin.contractNth` with `⊗` as the operation), and
-  `Functor.tensorPowContractNthIso F i` identifies `F.tensorPow n` at the contracted tuple with
-  `F.tensorPow (n + 1)` at the original one, through the tensorator of `F` and associators of `D`;
-* inserting the monoidal unit at position `i` (the contraction of an empty block) is identified
-  with the identity of `F.tensorPow n` by `Functor.tensorPowInsertUnitIso F i`, through the unit
-  isomorphism of `F` and the left unitor.
+* {forward}`TauCeti.piContractNth` of $`C` and $`i`, a functor from
+  $`\operatorname{Fin}(n + 1) \to C` to $`\operatorname{Fin}(n) \to C`, tensors the entries $`i` and
+  $`i + 1` of a tuple together (Mathlib's {name}`Fin.contractNth` with $`\otimes` as the operation),
+  and {forward}`CategoryTheory.Functor.tensorPowContractNthIso` of $`F` and $`i` identifies
+  {forward}`CategoryTheory.Functor.tensorPow` of $`F` and $`n` at the contracted tuple with
+  {forward}`CategoryTheory.Functor.tensorPow` of $`F` and $`n + 1` at the original one, through the
+  tensorator of $`F` and associators of $`D`;
+* inserting the monoidal unit at position $`i` (the contraction of an empty block) is identified
+  with the identity of $`\operatorname{tensorPow}(F, n)` by
+  {forward}`CategoryTheory.Functor.tensorPowInsertUnitIso` of $`F` and $`i`, through the unit
+  isomorphism of $`F` and the left unitor.
 
 These identifications are coherent. Contracting twice, in either order, gives the same
-identification up to the comparison `TauCeti.piContractNthContractNthHom` of the two contracted
-tuples (`Functor.tensorPowContractNthIso_hom_app_comp_hom_app_succ`), by the associativity of the
-tensorator of `F`. Contracting commutes with splitting off the last factor
-(`Functor.tensorPowContractNthIso_hom_app_whiskerRight_comp_tensorPowSuccIso_hom_app`), and
-contracting the last two entries is splitting them off and applying the inverse tensorator of `F`
-(`Functor.tensorPowSuccIso_hom_app_comp_tensorPowContractNthIso_last_hom_app`). These are the
-coherences behind the cosimplicial identities of the Davydov–Yetter complex.
+identification up to the comparison {name}`TauCeti.piContractNthContractNthHom` of the two
+contracted tuples
+({forward (full := CategoryTheory.Functor.tensorPowContractNthIso_hom_app_comp_hom_app_succ)}`Functor.tensorPowContractNthIso_hom_app_comp_hom_app_succ`),
+by the associativity of the tensorator of $`F`. Contracting commutes with splitting off the last
+factor
+({forward (full := CategoryTheory.Functor.tensorPowContractNthIso_hom_app_whiskerRight_comp_tensorPowSuccIso_hom_app)}`Functor.tensorPowContractNthIso_hom_app_whiskerRight_comp_tensorPowSuccIso_hom_app`),
+and contracting the last two entries is splitting them off and applying the inverse tensorator of
+$`F`
+({forward (full := CategoryTheory.Functor.tensorPowSuccIso_hom_app_comp_tensorPowContractNthIso_last_hom_app)}`Functor.tensorPowSuccIso_hom_app_comp_tensorPowContractNthIso_last_hom_app`).
+These are the coherences behind the cosimplicial identities of the Davydov–Yetter complex.
 
-Finally, varying one entry of the tuple and fixing the others (through `TauCeti.piInsertNth`),
-the tensor power of an additive or `R`-linear functor is additive or `R`-linear in that slot,
-provided the tensor product of `D` is. Equivalently, the action of the tensor power of an additive
-`R`-linear functor on tuples of morphisms is `R`-multilinear
-(`CategoryTheory.Functor.multilinear_tensorPow`).
+Finally, varying one entry of the tuple and fixing the others (through {name}`TauCeti.piInsertNth`),
+the tensor power of an additive or $`R`-linear functor is additive or $`R`-linear in that slot,
+provided the tensor product of $`D` is. Equivalently, the action of the tensor power of an additive
+$`R`-linear functor on tuples of morphisms is $`R`-multilinear
+({forward}`CategoryTheory.Functor.multilinear_tensorPow`).
 
 ## References
 
@@ -70,8 +85,8 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 -- Exposed and implicitly reducible: morphisms out of `(F.tensorPow (n + 1)).obj X` are used as
 -- morphisms out of `F.obj (X 0) ⊗ (F.tensorPow n).obj _` without rewriting the objects.
-/-- The `n`-fold tensor functor of `F`, sending `(X₀, …, X_{n-1})` to
-`F X₀ ⊗ (F X₁ ⊗ (⋯ ⊗ F X_{n-1}))` and the empty tuple to `𝟙_ D`. -/
+/-- The {lean}`n`-fold tensor functor of {lean}`F`, sending $`(X_0, \ldots, X_{n-1})` to
+$`F X_0 \otimes (F X_1 \otimes (\cdots \otimes F X_{n-1}))` and the empty tuple to $`𝟙_D`. -/
 @[implicit_reducible]
 def tensorPow : (n : ℕ) → (Fin n → C) ⥤ D
   | 0 => (Functor.const _).obj (𝟙_ D)
@@ -103,9 +118,9 @@ theorem tensorPow_succ_map {n : ℕ} {X Y : Fin (n + 1) → C} (f : X ⟶ Y) :
     (F.tensorPow (n + 1)).map f = F.map (f 0) ⊗ₘ (F.tensorPow n).map fun j ↦ f j.succ :=
   (rfl)
 
-/-- The pointwise tensor product of `F`, applied to the first entry, with the `n`-fold tensor
-functor, applied to the others, is the `(n + 1)`-fold tensor functor. The new factor is on the
-left, unlike in the object-level `TauCeti.tensorPowSuccIso`, as in `pow_succ'`. -/
+/-- The pointwise tensor product of {lean}`F`, applied to the first entry, with the {lean}`n`-fold
+tensor functor, applied to the others, is the $`(n + 1)`-fold tensor functor. The new factor is on
+the left, unlike in the object-level {name}`TauCeti.tensorPowSuccIso`, as in {name}`pow_succ'`. -/
 def tensorPowSuccIso' (n : ℕ) :
     (Pi.eval (fun _ ↦ C) 0 ⋙ F) ⊗ (Pi.comap (fun _ ↦ C) Fin.succ ⋙ F.tensorPow n) ≅
       F.tensorPow (n + 1) :=
@@ -121,10 +136,10 @@ theorem tensorPowSuccIso'_inv_app (n : ℕ) (X : Fin (n + 1) → C) :
     (F.tensorPowSuccIso' n).inv.app X = 𝟙 _ :=
   (rfl)
 
-/-- The pointwise tensor product of the `n`-fold tensor functor, applied to all entries but the
-last, with `F`, applied to the last entry, is the `(n + 1)`-fold tensor functor. The new factor is
-on the right, as in the object-level `TauCeti.tensorPowSuccIso`; unlike `tensorPowSuccIso'`,
-this needs the associators of `D`. -/
+/-- The pointwise tensor product of the {lean}`n`-fold tensor functor, applied to all entries but
+the last, with {lean}`F`, applied to the last entry, is the $`(n + 1)`-fold tensor functor. The new
+factor is on the right, as in the object-level {name}`TauCeti.tensorPowSuccIso`; unlike
+{name}`tensorPowSuccIso'`, this needs the associators of {lean}`D`. -/
 def tensorPowSuccIso : (n : ℕ) →
     (Pi.comap (fun _ ↦ C) Fin.castSucc ⋙ F.tensorPow n) ⊗ (Pi.eval (fun _ ↦ C) (Fin.last n) ⋙ F) ≅
       F.tensorPow (n + 1)
@@ -148,7 +163,8 @@ def tensorPowSuccIso : (n : ℕ) →
           whiskerLeft_comp_tensorHom]
         exact congrArg _ (congrArg (F.map (f 0) ⊗ₘ ·) h)
 
-/-- For one entry, `tensorPowSuccIso` is the composite of unitors `𝟙_ D ⊗ F X₀ ≅ F X₀ ⊗ 𝟙_ D`. -/
+/-- For one entry, {name}`tensorPowSuccIso` is the composite of unitors
+$`𝟙_D \otimes F X_0 \cong F X_0 \otimes 𝟙_D`. -/
 @[simp]
 theorem tensorPowSuccIso_zero_hom_app (X : Fin 1 → C) :
     (F.tensorPowSuccIso 0).hom.app X = (λ_ _).hom ≫ (ρ_ _).inv :=
@@ -159,8 +175,9 @@ theorem tensorPowSuccIso_zero_inv_app (X : Fin 1 → C) :
     (F.tensorPowSuccIso 0).inv.app X = (ρ_ _).hom ≫ (λ_ _).inv :=
   (rfl)
 
-/-- For `n + 2` entries, `tensorPowSuccIso` is an associator followed by `tensorPowSuccIso` for
-the last `n + 1` entries, whiskered by `F` applied to the first entry. -/
+/-- For $`n + 2` entries, {name}`tensorPowSuccIso` is an associator followed by
+{name}`tensorPowSuccIso` for the last $`n + 1` entries, whiskered by {lean}`F` applied to the first
+entry. -/
 @[simp]
 theorem tensorPowSuccIso_succ_hom_app {n : ℕ} (X : Fin (n + 2) → C) :
     (F.tensorPowSuccIso (n + 1)).hom.app X =
@@ -173,7 +190,7 @@ theorem tensorPowSuccIso_succ_inv_app {n : ℕ} (X : Fin (n + 2) → C) :
       F.obj (X 0) ◁ (F.tensorPowSuccIso n).inv.app (fun j ↦ X j.succ) ≫ (α_ _ _ _).inv :=
   (rfl)
 
-/-- On a constant tuple, the tensor functor gives the tensor powers of `F.obj X`. -/
+/-- On a constant tuple, the tensor functor gives the tensor powers of {lean}`F.obj X`. -/
 theorem tensorPow_obj_const (X : C) (n : ℕ) :
     (F.tensorPow n).obj (fun _ ↦ X) = TauCeti.tensorPow (F.obj X) n := by
   induction n with
@@ -182,7 +199,7 @@ theorem tensorPow_obj_const (X : C) (n : ℕ) :
 
 /-- On a constant tuple of morphisms, the tensor functor gives the tensor power of the
 image morphism. The equality is heterogeneous because the two object recursions are identified
-by `tensorPow_obj_const`. -/
+by {name}`tensorPow_obj_const`. -/
 theorem tensorPow_map_const {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     (F.tensorPow n).map (fun _ : Fin n ↦ f) ≍ TauCeti.tensorPowMap (F.map f) n := by
   induction n with
@@ -191,7 +208,7 @@ theorem tensorPow_map_const {X Y : C} (f : X ⟶ Y) (n : ℕ) :
     simp only [tensorPow_succ_map, TauCeti.tensorPowMap_succ]
     congr! 1 <;> apply tensorPow_obj_const
 
-/-- Varying the first entry of the tuple, the tensor functor whiskers `F` on the right. -/
+/-- Varying the first entry of the tuple, the tensor functor whiskers {lean}`F` on the right. -/
 theorem prod'_comp_piInsertNth_zero_comp_tensorPow_map {n : ℕ} (y : Fin n → C) {X X' : C}
     (f : X ⟶ X') :
     ((𝟭 C).prod' ((Functor.const C).obj y) ⋙ piInsertNth C 0 ⋙ F.tensorPow (n + 1)).map f =
@@ -203,8 +220,8 @@ theorem prod'_comp_piInsertNth_zero_comp_tensorPow_map {n : ℕ} (y : Fin n → 
   change F.map f ⊗ₘ (F.tensorPow n).map (𝟙 y) = _
   rw [Functor.map_id, tensorHom_id]
 
-/-- Varying the entry in slot `i.succ`, the tensor functor whiskers the slot-`i` functor of the
-remaining entries on the left by `F` applied to the first entry. -/
+/-- Varying the entry in slot {lean}`i.succ`, the tensor functor whiskers the slot-{lean}`i` functor
+of the remaining entries on the left by {lean}`F` applied to the first entry. -/
 theorem prod'_comp_piInsertNth_succ_comp_tensorPow_map {n : ℕ} (i : Fin (n + 1))
     (y : Fin (n + 1) → C) {X X' : C} (f : X ⟶ X') :
     ((𝟭 C).prod' ((Functor.const C).obj y) ⋙ piInsertNth C i.succ ⋙ F.tensorPow (n + 2)).map f =
@@ -217,8 +234,8 @@ theorem prod'_comp_piInsertNth_succ_comp_tensorPow_map {n : ℕ} (i : Fin (n + 1
   -- through the slot functor and once through its unfolding.
   rfl
 
-/-- Varying the first entry of the tuple, the tensor functor is `F` followed by tensoring on the
-right with the tensor power of the fixed entries. -/
+/-- Varying the first entry of the tuple, the tensor functor is {lean}`F` followed by tensoring on
+the right with the tensor power of the fixed entries. -/
 private def tensorPowSlotZeroIso {n : ℕ} (y : Fin n → C) :
     F ⋙ tensorRight ((F.tensorPow n).obj y) ≅
       (𝟭 C).prod' ((Functor.const C).obj y) ⋙ piInsertNth C 0 ⋙ F.tensorPow (n + 1) :=
@@ -226,8 +243,9 @@ private def tensorPowSlotZeroIso {n : ℕ} (y : Fin n → C) :
     rw [prod'_comp_piInsertNth_zero_comp_tensorPow_map]
     exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- Varying the entry in slot `i.succ`, the tensor functor is the slot-`i` functor of the remaining
-entries followed by tensoring on the left with `F` applied to the first entry. -/
+/-- Varying the entry in slot {lean}`i.succ`, the tensor functor is the slot-{lean}`i` functor of
+the remaining entries followed by tensoring on the left with {lean}`F` applied to the first entry.
+-/
 private def tensorPowSlotSuccIso {n : ℕ} (i : Fin (n + 1))
     (y : Fin (n + 1) → C) :
     ((𝟭 C).prod' ((Functor.const C).obj fun j ↦ y j.succ) ⋙ piInsertNth C i ⋙
@@ -259,7 +277,7 @@ instance additive_prod'_comp_piInsertNth_comp_tensorPow [F.Additive] {n : ℕ}
 variable {R : Type*} [Semiring R] [CategoryTheory.Linear R C] [CategoryTheory.Linear R D]
   [MonoidalLinear R D]
 
-/-- The tensor functor of an `R`-linear functor is `R`-linear in each slot. -/
+/-- The tensor functor of an {lean}`R`-linear functor is {lean}`R`-linear in each slot. -/
 instance linear_prod'_comp_piInsertNth_comp_tensorPow [F.Linear R] {n : ℕ}
     (i : Fin (n + 1)) (y : Fin n → C) :
     ((𝟭 C).prod' ((Functor.const C).obj y) ⋙ piInsertNth C i ⋙ F.tensorPow (n + 1)).Linear R := by
@@ -274,8 +292,8 @@ instance linear_prod'_comp_piInsertNth_comp_tensorPow [F.Linear R] {n : ℕ}
       have := ih k fun j ↦ y j.succ
       exact Functor.linear_of_iso R (tensorPowSlotSuccIso F k y)
 
-/-- The tensor functor of an additive `R`-linear functor is `R`-multilinear: its action on
-tuples of morphisms is `R`-linear in each entry. -/
+/-- The tensor functor of an additive {lean}`R`-linear functor is {lean}`R`-multilinear: its action
+on tuples of morphisms is {lean}`R`-linear in each entry. -/
 instance multilinear_tensorPow [F.Additive] [F.Linear R] (n : ℕ) :
     (F.tensorPow n).Multilinear R := by
   induction n with
@@ -315,10 +333,11 @@ section Monoidal
 
 variable [MonoidalCategory C] [F.Monoidal]
 
-/-- For a monoidal functor `F`, the tensor functor at a tuple whose entries `i` and `i + 1` have
-been contracted is isomorphic to the tensor functor at the original tuple: the component at
-`(X₀, …, Xₙ)` is `F X₀ ⊗ ⋯ ⊗ F (X_i ⊗ X_{i+1}) ⊗ ⋯ ≅ F X₀ ⊗ ⋯ ⊗ F X_i ⊗ F X_{i+1} ⊗ ⋯`,
-given by the inverse tensorator of `F` followed by an associator. -/
+/-- For a monoidal functor {lean}`F`, the tensor functor at a tuple whose entries {lean}`i` and
+$`i + 1` have been contracted is isomorphic to the tensor functor at the original tuple: the
+component at $`(X_0, \ldots, X_n)` is
+$`F X_0 \otimes \cdots \otimes F (X_i \otimes X_{i+1}) \otimes \cdots \cong F X_0 \otimes \cdots \otimes F X_i \otimes F X_{i+1} \otimes \cdots`,
+given by the inverse tensorator of {lean}`F` followed by an associator. -/
 def tensorPowContractNthIso :
     {n : ℕ} → (i : Fin n) → piContractNth C i ⋙ F.tensorPow n ≅ F.tensorPow (n + 1)
   | 0, i => i.elim0
@@ -350,7 +369,8 @@ def tensorPowContractNthIso :
           rw [tensorHom_comp_whiskerLeft, whiskerLeft_comp_tensorHom]
           exact congrArg (F.map (f 0) ⊗ₘ ·) h) i
 
-/-- Contracting the first two entries is the inverse tensorator of `F` followed by an associator. -/
+/-- Contracting the first two entries is the inverse tensorator of {lean}`F` followed by an
+associator. -/
 @[simp]
 theorem tensorPowContractNthIso_zero_hom_app {n : ℕ} (X : Fin (n + 2) → C) :
     (F.tensorPowContractNthIso 0).hom.app X =
@@ -365,8 +385,8 @@ theorem tensorPowContractNthIso_zero_inv_app {n : ℕ} (X : Fin (n + 2) → C) :
         LaxMonoidal.μ F (X 0) (X 1) ▷ (F.tensorPow n).obj (fun j ↦ X j.succ.succ) :=
   (rfl)
 
-/-- Contracting at position `i.succ` whiskers the contraction at position `i` of the remaining
-entries. -/
+/-- Contracting at position {lean}`i.succ` whiskers the contraction at position {lean}`i` of the
+remaining entries. -/
 @[simp]
 theorem tensorPowContractNthIso_succ_hom_app {n : ℕ} (i : Fin (n + 1)) (X : Fin (n + 3) → C) :
     (F.tensorPowContractNthIso i.succ).hom.app X =
@@ -379,10 +399,10 @@ theorem tensorPowContractNthIso_succ_inv_app {n : ℕ} (i : Fin (n + 1)) (X : Fi
       F.obj (X 0) ◁ (F.tensorPowContractNthIso i).inv.app fun j ↦ X j.succ :=
   (rfl)
 
-/-- For a monoidal functor `F`, inserting the monoidal unit into a tuple at position `i` does not
-change its tensor power up to isomorphism: the component at `(X₀, …, X_{n-1})` removes
-`F (𝟙_ C)` through the unit isomorphism of `F` and the left unitor. This is the contraction of an
-empty block, whose value is the zero-fold tensor product `𝟙_ C`. -/
+/-- For a monoidal functor {lean}`F`, inserting the monoidal unit into a tuple at position {lean}`i`
+does not change its tensor power up to isomorphism: the component at $`(X_0, \ldots, X_{n-1})`
+removes $`F (𝟙_C)` through the unit isomorphism of {lean}`F` and the left unitor. This is the
+contraction of an empty block, whose value is the zero-fold tensor product $`𝟙_C`. -/
 def tensorPowInsertUnitIso : {n : ℕ} → (i : Fin (n + 1)) →
     ((Functor.const _).obj (𝟙_ C)).prod' (𝟭 _) ⋙ piInsertNth C i ⋙ F.tensorPow (n + 1) ≅
       F.tensorPow n
@@ -411,8 +431,8 @@ def tensorPowInsertUnitIso : {n : ℕ} → (i : Fin (n + 1)) →
             rw [tensorHom_comp_whiskerLeft, whiskerLeft_comp_tensorHom]
             exact congrArg (F.map (g 0) ⊗ₘ ·) h) i
 
-/-- Removing a unit inserted in front is the inverse unit isomorphism of `F` followed by the left
-unitor. -/
+/-- Removing a unit inserted in front is the inverse unit isomorphism of {lean}`F` followed by the
+left unitor. -/
 @[simp]
 theorem tensorPowInsertUnitIso_zero_hom_app {n : ℕ} (y : Fin n → C) :
     (F.tensorPowInsertUnitIso 0).hom.app y =
@@ -428,8 +448,8 @@ theorem tensorPowInsertUnitIso_zero_inv_app {n : ℕ} (y : Fin n → C) :
   -- As above, splitting `n` lets the match in the definition reduce.
   cases n <;> rfl
 
-/-- Removing a unit inserted at position `i.succ` whiskers the removal at position `i` from the
-remaining entries. -/
+/-- Removing a unit inserted at position {lean}`i.succ` whiskers the removal at position {lean}`i`
+from the remaining entries. -/
 @[simp]
 theorem tensorPowInsertUnitIso_succ_hom_app {n : ℕ} (i : Fin (n + 1)) (y : Fin (n + 1) → C) :
     (F.tensorPowInsertUnitIso i.succ).hom.app y =
@@ -497,10 +517,10 @@ private theorem succIso_contractNth_last_succ_aux {W L₁ L₂ S S₀ T : D} (s 
 
 end Coherence
 
-/-- Contracting at `b + 1` and then at `a`, or at `a` and then at `b`, for `a ≤ b`, gives the same
-identification of the tensor functor of the doubly contracted tuple with that of the original
-tuple, up to the comparison `TauCeti.piContractNthContractNthHom` of the two contracted tuples.
-For `a = b` this is the associativity of the tensorator of `F`. -/
+/-- Contracting at $`b + 1` and then at {lean}`a`, or at {lean}`a` and then at {lean}`b`, for
+$`a \le b`, gives the same identification of the tensor functor of the doubly contracted tuple with
+that of the original tuple, up to the comparison {name}`TauCeti.piContractNthContractNthHom` of the
+two contracted tuples. For $`a = b` this is the associativity of the tensorator of {lean}`F`. -/
 theorem tensorPowContractNthIso_hom_app_comp_hom_app_succ : {n : ℕ} → (a b : Fin n) → (h : a ≤ b) →
     (X : Fin (n + 2) → C) →
     (F.tensorPowContractNthIso a).hom.app ((piContractNth C b.succ).obj X) ≫
@@ -556,9 +576,9 @@ theorem tensorPowContractNthIso_hom_app_comp_hom_app_succ : {n : ℕ} → (a b :
         simp only [Fin.castSucc_succ, tensorPowContractNthIso_succ_hom_app]
         exact this
 
-/-- Contracting at a position `a` other than the last commutes with splitting off the last factor
-by `tensorPowSuccIso`, up to the comparisons `TauCeti.piContractNthInitHom` and
-`TauCeti.piContractNthLastHom` of the contracted tuples. -/
+/-- Contracting at a position {lean}`a` other than the last commutes with splitting off the last
+factor by {name}`tensorPowSuccIso`, up to the comparisons {name}`TauCeti.piContractNthInitHom` and
+{name}`TauCeti.piContractNthLastHom` of the contracted tuples. -/
 theorem tensorPowContractNthIso_hom_app_whiskerRight_comp_tensorPowSuccIso_hom_app :
     {n : ℕ} → (a : Fin n) → (X : Fin (n + 2) → C) →
     (F.tensorPowContractNthIso a).hom.app (fun j ↦ X j.castSucc) ▷ F.obj (X (Fin.last (n + 1))) ≫
@@ -598,9 +618,9 @@ theorem tensorPowContractNthIso_hom_app_whiskerRight_comp_tensorPowSuccIso_hom_a
       exact succIso_contractNth_succ_aux _ _ _ _ _ _ ih
 
 /-- Splitting off the last factor of a tuple contracted at the last position and then removing the
-contraction is splitting off the last two factors and applying the inverse tensorator of `F` to
-the last one, up to the comparisons `TauCeti.piContractNthLastInitHom` and
-`TauCeti.piContractNthLastLastHom` of the contracted tuples. -/
+contraction is splitting off the last two factors and applying the inverse tensorator of {lean}`F`
+to the last one, up to the comparisons {name}`TauCeti.piContractNthLastInitHom` and
+{name}`TauCeti.piContractNthLastLastHom` of the contracted tuples. -/
 theorem tensorPowSuccIso_hom_app_comp_tensorPowContractNthIso_last_hom_app : (n : ℕ) →
     (X : Fin (n + 2) → C) →
     (F.tensorPowSuccIso n).hom.app ((piContractNth C (Fin.last n)).obj X) ≫

@@ -16,72 +16,77 @@ import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.CategoryTheory.ObjectProperty.ColimitsOfShape
 import TauCeti.RingTheory.Flat.Balanced.SingleObj
 import TauCeti.RingTheory.Idempotents.Primitive.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bass's Theorem P for rings
 
-A ring `A` is left perfect (`TauCeti.IsLeftPerfectRing A`) when it is semilocal and its Jacobson
+A ring $`A` is left perfect ({lean}`TauCeti.IsLeftPerfectRing A`) when it is semilocal and its Jacobson
 radical is left T-nilpotent. Bass's Theorem P characterizes these rings homologically. This file
-deduces it from the theorem for preadditive categories (`TauCeti.isLeftPerfectCategory_tfae`),
-applied to the one-object category `SingleObj Aᵐᵒᵖ`, whose modules are the left `A`-modules
-(`TauCeti.moduleCatEquivModCat`) and whose right modules are the right `A`-modules
-(`TauCeti.moduleCatMulOppositeEquivModCatOp`).
+deduces it from the theorem for preadditive categories ({name}`TauCeti.isLeftPerfectCategory_tfae`),
+applied to the one-object category {lean}`CategoryTheory.SingleObj Aᵐᵒᵖ`, whose modules are the left $`A`-modules
+({name}`TauCeti.moduleCatEquivModCat`) and whose right modules are the right $`A`-modules
+({name}`TauCeti.moduleCatMulOppositeEquivModCatOp`).
 
-For a ring `A` and left modules in the universe of `A`, the following are equivalent
-(`TauCeti.isLeftPerfectRing_tfae`):
+For a ring $`A` and left modules in the universe of $`A`, the following are equivalent
+({forward}`TauCeti.isLeftPerfectRing_tfae`):
 
-1. `A` is left perfect;
-2. every left module `M` has a projective cover, written as a submodule `P` of the free module
-   `M →₀ A` on which the canonical surjection `M →₀ A → M` restricts to a projective cover;
+1. $`A` is left perfect;
+2. every left module $`M` has a projective cover, written as a submodule $`P` of the free module
+   $`M \to_0 A` on which the canonical surjection $`M \to_0 A \to M` restricts to a projective cover;
 3. every semisimple left module has a projective cover;
-4. `A` is semilocal and every nonzero left module has a maximal submodule;
-5. every flat left module (`TauCeti.Module.BalancedFlat`) is projective;
-6. every flat left module that is `ℵ₁`-presentable in `ModuleCat` is projective;
-7. the principal right ideals of `A` satisfy the descending chain condition;
-8. for every sequence `a₀, a₁, …` in `A`, the chain of principal right ideals
-   `a₀ ⋯ aₙ₋₁ A` is eventually constant;
-9. `A` has no infinite family of nonzero orthogonal idempotents, and every nonzero right
-   `A`-module has a nonzero socle;
-10. for every `n : ℕ`, small filtered colimits of left modules of projective dimension `≤ n` have
-    projective dimension `≤ n`;
+4. $`A` is semilocal and every nonzero left module has a maximal submodule;
+5. every flat left module ({name}`TauCeti.Module.BalancedFlat`) is projective;
+6. every flat left module that is {forward_lean}`ℵ₁`-presentable in {name}`ModuleCat` is projective;
+7. the principal right ideals of $`A` satisfy the descending chain condition;
+8. for every sequence $`a_0, a_1, \ldots` in $`A`, the chain of principal right ideals
+   $`a_0 \cdots a_{n-1} A` is eventually constant;
+9. $`A` has no infinite family of nonzero orthogonal idempotents, and every nonzero right
+   $`A`-module has a nonzero socle;
+10. for every $`n : \mathbb{N}`, small filtered colimits of left modules of projective dimension
+    $`\le n` have projective dimension $`\le n`;
 11. small filtered colimits of projective left modules are projective.
 
 The categorical theorem also characterizes left perfectness by equality of flat and projective
 dimensions; its ring form needs flat dimension of modules over a ring, which is not stated here.
 
-The modules are taken in the universe of `A` because the categorical theorem concerns modules over
-`SingleObj Aᵐᵒᵖ` with values in the universe of its morphisms. The implication from 1 to 2 holds
-for left modules in any universe (`TauCeti.IsLeftPerfectRing.exists_isProjectiveCover`).
+The modules are taken in the universe of $`A` because the categorical theorem concerns modules over
+{lean}`CategoryTheory.SingleObj Aᵐᵒᵖ` with values in the universe of its morphisms. The implication from 1 to 2 holds
+for left modules in any universe ({name}`TauCeti.IsLeftPerfectRing.exists_isProjectiveCover`).
 
-Each condition is translated across the equivalence `ModuleCat A ≌ ModCat (SingleObj Aᵐᵒᵖ)`:
-projective covers by `CategoryTheory.Functor.hasProjectiveCover_obj_iff` and
-`TauCeti.hasProjectiveCover_iff_exists_isProjectiveCover`, subobjects by
-`CategoryTheory.Equivalence.submoduleOrderIsoSubobject` and
-`CategoryTheory.Equivalence.subobjectOrderIsoSubmodule`, nonzero modules by
-`OrderIso.nontrivial_iff_not_isZero`, flatness by `TauCeti.Module.balancedFlat_iff_flat_singleObj`
-and `TauCeti.ModCat.balancedFlat_moduleCatEquivModCat_inverse_obj_iff`, projectivity by
-`TauCeti.Module.projective_iff_projective_singleObj` and
-`TauCeti.ModCat.projective_moduleCatEquivModCat_inverse_obj_iff`, principal right ideals by
-`TauCeti.RightMorphismIdeal.wellFoundedLT_principal_singleObj_iff`, composites of sequences by
-`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`, socles by
-`TauCeti.socle_ne_bot_iff_exists_simple_subobject` and
-`TauCeti.socle_inverse_obj_ne_bot_iff_exists_simple_subobject`, closure under filtered colimits by
-`CategoryTheory.Equivalence.forall_prop_colimit_iff`, and projective dimension by
-`CategoryTheory.Equivalence.hasProjectiveDimensionLT_functor_obj_iff`.
+Each condition is translated across the equivalence {lean}`ModuleCat A ≌ TauCeti.ModCat (CategoryTheory.SingleObj Aᵐᵒᵖ)`:
+projective covers by {name}`CategoryTheory.Functor.hasProjectiveCover_obj_iff` and
+{name}`TauCeti.hasProjectiveCover_iff_exists_isProjectiveCover`, subobjects by
+{name}`CategoryTheory.Equivalence.submoduleOrderIsoSubobject` and
+{name}`CategoryTheory.Equivalence.subobjectOrderIsoSubmodule`, nonzero modules by
+{name}`OrderIso.nontrivial_iff_not_isZero`, flatness by
+{name}`TauCeti.Module.balancedFlat_iff_flat_singleObj` and
+{name}`TauCeti.ModCat.balancedFlat_moduleCatEquivModCat_inverse_obj_iff`, projectivity by
+{name}`TauCeti.Module.projective_iff_projective_singleObj` and
+{name}`TauCeti.ModCat.projective_moduleCatEquivModCat_inverse_obj_iff`, principal right ideals by
+{name}`TauCeti.RightMorphismIdeal.wellFoundedLT_principal_singleObj_iff`, composites of sequences by
+{name}`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`, socles by
+{name}`TauCeti.socle_ne_bot_iff_exists_simple_subobject` and
+{name}`TauCeti.socle_inverse_obj_ne_bot_iff_exists_simple_subobject`, closure under filtered
+colimits by {name}`CategoryTheory.Equivalence.forall_prop_colimit_iff`, and projective dimension by
+{name}`CategoryTheory.Equivalence.hasProjectiveDimensionLT_functor_obj_iff`.
 
 ## Main results
 
-* `TauCeti.isLeftPerfectRing_tfae`: Bass's Theorem P, the eleven conditions above are equivalent.
+* {forward}`TauCeti.isLeftPerfectRing_tfae`: Bass's Theorem P, the eleven conditions above are
+  equivalent.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, Theorem P, pp. 467–468.
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13, Springer
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., GTM 13, Springer
   (1992), Theorem 28.4, pp. 315–316, for the conditions on maximal submodules and flat modules.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., GTM 131, Springer (2001),
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., GTM 131, Springer (2001),
   Proposition (24.12), pp. 362–363, and Theorem (24.25), p. 369, stated there for right modules
-  and applied here to `Aᵐᵒᵖ`.
+  and applied here to $`A^{mop}`.
 -/
 
 public section
@@ -152,7 +157,7 @@ private theorem forall_flat_projective_iff :
       (h _ ((ModCat.balancedFlat_moduleCatEquivModCat_inverse_obj_iff F).2 hF))⟩
 
 attribute [local instance] fact_isRegular_aleph_one in
-/-- Projectivity of `ℵ₁`-presentable flat modules. -/
+/-- Projectivity of {forward_lean}`ℵ₁`-presentable flat modules. -/
 private theorem forall_flat_isCardinalPresentable_projective_iff :
     (∀ F : ModCat.{u} (SingleObj Aᵐᵒᵖ), F.Flat →
         IsCardinalPresentable F (Cardinal.aleph.{u} 1) → Projective F) ↔
@@ -220,7 +225,7 @@ private theorem orthogonalIdempotents_and_socle_iff :
   · exact (socle_inverse_obj_ne_bot_iff_exists_simple_subobject F).1
       (h _ ((E.subobjectOrderIsoSubmodule F).nontrivial_iff_not_isZero.2 hF))
 
-/-- Closure of projective dimension `≤ n` under small filtered colimits. -/
+/-- Closure of projective dimension $`\le n` under small filtered colimits. -/
 private theorem forall_hasProjectiveDimensionLE_colimit_iff (n : ℕ) :
     (∀ (J : Type u) [SmallCategory J] [IsFiltered J] (D : J ⥤ ModCat.{u} (SingleObj Aᵐᵒᵖ)),
         (∀ j, HasProjectiveDimensionLE (D.obj j) n) → HasProjectiveDimensionLE (colimit D) n) ↔
@@ -248,18 +253,18 @@ private theorem forall_projective_colimit_iff :
       (moduleCatEquivModCat.{u} A).map_projective_iff).symm
 
 attribute [local instance] fact_isRegular_aleph_one in
-/-- **Bass's Theorem P.** For a ring `A` and left modules in the universe of `A`, the following are
-equivalent: `A` is left perfect; every left module has a projective cover; every semisimple left
-module has a projective cover; `A` is semilocal and every nonzero left module has a maximal
-submodule; every flat left module is projective; every `ℵ₁`-presentable flat left module is
-projective; principal right ideals satisfy the descending chain condition; for every sequence
-`a₀, a₁, …` in `A` the principal right ideals `a₀ ⋯ aₙ₋₁ A` eventually stabilize; `A` has no
-infinite family of nonzero orthogonal idempotents and every nonzero right module has a nonzero
-socle; small filtered colimits preserve projective dimension `≤ n` for every `n`; and small
-filtered colimits of projective left modules are projective.
+/-- *Bass's Theorem P.* For a ring {lean}`A` and left modules in the universe of {lean}`A`, the
+following are equivalent: {lean}`A` is left perfect; every left module has a projective cover; every
+semisimple left module has a projective cover; {lean}`A` is semilocal and every nonzero left module
+has a maximal submodule; every flat left module is projective; every {forward_lean}`ℵ₁`-presentable
+flat left module is projective; principal right ideals satisfy the descending chain condition; for
+every sequence $`a_0, a_1, \ldots` in {lean}`A` the principal right ideals $`a_0 \cdots a_{n-1} A`
+eventually stabilize; {lean}`A` has no infinite family of nonzero orthogonal idempotents and every
+nonzero right module has a nonzero socle; small filtered colimits preserve projective dimension
+$`\le n` for every $`n`; and small filtered colimits of projective left modules are projective.
 
-A projective cover of `M` is written as a submodule `P` of the free module `M →₀ A` on which the
-canonical surjection onto `M` restricts to a projective cover. -/
+A projective cover of $`M` is written as a submodule $`P` of the free module $`M \to_0 A` on which the
+canonical surjection onto $`M` restricts to a projective cover. -/
 theorem isLeftPerfectRing_tfae :
     List.TFAE
       [IsLeftPerfectRing A,

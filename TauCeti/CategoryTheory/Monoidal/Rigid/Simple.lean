@@ -10,39 +10,45 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Mate
 public import TauCeti.CategoryTheory.Linear.Endomorphism
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Preadditive
 public import TauCeti.CategoryTheory.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of simple objects
 
 In a rigid monoidal abelian category whose tensor product is additive, the right dual of a simple
-object is simple. Taking right adjoint mates is a bijection `(A ⟶ B) ≃ (Bᘁ ⟶ Aᘁ)` reversing
-composition, with inverse the left adjoint mate, and every object `Y` is the right dual `(ᘁY)ᘁ` of
-its left dual. So a monomorphism `f : Y ⟶ Xᘁ` is the mate of the epimorphism `ᘁf : X ⟶ ᘁY`, which
-out of the simple object `X` is an isomorphism or zero.
+object is simple. Taking right adjoint mates is a bijection
+$`(A \longrightarrow B) \simeq (B^{\vee} \longrightarrow A^{\vee})` reversing composition, with
+inverse the left adjoint mate, and every object $`Y` is the right dual $`({}^{\vee}Y)^{\vee}` of its
+left dual. So a monomorphism $`f : Y \longrightarrow X^{\vee}` is the mate of the epimorphism
+$`{}^{\vee}f : X \longrightarrow {}^{\vee}Y`, which out of the simple object $`X` is an isomorphism
+or zero.
 
 This is what makes duality act on the simple isomorphism classes of a fusion category.
 
 If the tensor unit is simple, the tensor product of two nonzero objects is nonzero
-(`TauCeti.not_isZero_tensorObj`). The coevaluation `𝟙_ C ⟶ Y ⊗ Yᘁ` of a nonzero object is nonzero,
-hence a monomorphism out of the simple unit, and whiskering by `X` keeps it a monomorphism because
-`X ⊗ -` is right adjoint to `Xᘁ ⊗ -`. So `X ≅ X ⊗ 𝟙_ C` embeds into `(X ⊗ Y) ⊗ Yᘁ`. Without a
-simple unit this fails: in a multifusion category two distinct simple summands of the unit have
-zero tensor product.
+({forward}`TauCeti.not_isZero_tensorObj`). The coevaluation
+$`𝟙_C \longrightarrow Y \otimes Y^{\vee}` of a nonzero object is nonzero, hence a monomorphism out
+of the simple unit, and whiskering by $`X` keeps it a monomorphism because $`X \otimes -` is right
+adjoint to $`X^{\vee} \otimes -`. So $`X \cong X \otimes 𝟙_C` embeds into
+$`(X \otimes Y) \otimes Y^{\vee}`. Without a simple unit this fails: in a multifusion category two
+distinct simple summands of the unit have zero tensor product.
 
-If a member of an exact pairing has scalar endomorphisms over a commutative semiring `R`
-(the structure map `algebraMap R (End _)` is surjective, as for a simple object with
-finite-dimensional endomorphisms over an algebraically closed field), Frobenius reciprocity shows
-that every morphism from the paired tensor product to the unit is a scalar multiple of the
-evaluation. Both choices of the member are available; they control the two categorical trace
-pairings, and the two members have scalar endomorphisms together. In a finite semisimple
-category, a nonzero morphism `η : 𝟙_ C ⟶ Y ⊗ X` is split on some simple summand of the unit,
-and the retraction there is a scalar multiple of the evaluation, so composing `η` with the
-evaluation gives a nonzero endomorphism of the unit. The unit need not be simple; when it is,
-this endomorphism is invertible by Schur's lemma.
+If a member of an exact pairing has scalar endomorphisms over a commutative semiring $`R` (the
+structure map $`\operatorname{algebraMap}(R, \operatorname{End}(\_))` is surjective, as for a simple
+object with finite-dimensional endomorphisms over an algebraically closed field), Frobenius
+reciprocity shows that every morphism from the paired tensor product to the unit is a scalar
+multiple of the evaluation. Both choices of the member are available; they control the two
+categorical trace pairings, and the two members have scalar endomorphisms together. In a finite
+semisimple category, a nonzero morphism $`\eta : 𝟙_C \longrightarrow Y \otimes X` is split on some
+simple summand of the unit, and the retraction there is a scalar multiple of the evaluation, so
+composing $`\eta` with the evaluation gives a nonzero endomorphism of the unit. The unit need not be
+simple; when it is, this endomorphism is invertible by Schur's lemma.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.8
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.8
 -/
 
 public section
@@ -103,8 +109,8 @@ theorem not_isZero_tensorObj [Preadditive C] [HasKernels C] [MonoidalPreadditive
   rw [IsZero.iff_id_eq_zero, ← cancel_mono (X ◁ η_ Y Yᘁ)]
   exact h'.eq_of_tgt _ _
 
-/-- If the right member `Y` of an exact pairing has scalar endomorphisms over `R`, every morphism
-from the paired tensor product to the unit is a scalar multiple of the evaluation. -/
+/-- If the right member {lean}`Y` of an exact pairing has scalar endomorphisms over {lean}`R`, every
+morphism from the paired tensor product to the unit is a scalar multiple of the evaluation. -/
 theorem hom_tensorUnit_eq_smul_evaluation_of_surjective_right {R : Type*} [CommSemiring R]
     [Preadditive C] [MonoidalPreadditive C] [Linear R C] [MonoidalLinear R C]
     {X Y : C} [ExactPairing X Y] (hY : Function.Surjective (algebraMap R (End Y)))
@@ -120,8 +126,8 @@ theorem hom_tensorUnit_eq_smul_evaluation_of_surjective_right {R : Type*} [CommS
     Category.id_comp, tensorRightHomLinearEquiv_apply]
   simp [tensorRightHomEquiv, ExactPairing.coevaluation_evaluation]
 
-/-- If the left member `X` of an exact pairing has scalar endomorphisms over `R`, every morphism
-from the paired tensor product to the unit is a scalar multiple of the evaluation. -/
+/-- If the left member {lean}`X` of an exact pairing has scalar endomorphisms over {lean}`R`, every
+morphism from the paired tensor product to the unit is a scalar multiple of the evaluation. -/
 theorem hom_tensorUnit_eq_smul_evaluation_of_surjective_left {R : Type*} [CommSemiring R]
     [Preadditive C] [MonoidalPreadditive C] [Linear R C] [MonoidalLinear R C]
     {X Y : C} [ExactPairing X Y] (hX : Function.Surjective (algebraMap R (End X)))
@@ -137,9 +143,10 @@ theorem hom_tensorUnit_eq_smul_evaluation_of_surjective_left {R : Type*} [CommSe
     Category.id_comp, tensorLeftHomLinearEquiv_apply]
   simp [tensorLeftHomEquiv, ExactPairing.evaluation_coevaluation]
 
-/-- The two members of an exact pairing have scalar endomorphisms together: if every
-endomorphism of `X` is a scalar, every endomorphism `f` of `Y` is one too, because `f` is
-determined by the morphism `f ▷ X ≫ ε_ X Y`, a scalar multiple of the evaluation. -/
+/-- The two members of an exact pairing have scalar endomorphisms together: if every endomorphism of
+{lean}`X` is a scalar, every endomorphism $`f` of {lean}`Y` is one too, because $`f` is determined
+by the morphism $`\varepsilon_{X,Y} \circ (f \triangleright X)`, a scalar multiple of the
+evaluation. -/
 theorem surjective_algebraMap_end_left_iff_right {R : Type*} [CommSemiring R]
     [Preadditive C] [MonoidalPreadditive C] [Linear R C] [MonoidalLinear R C]
     {X Y : C} [ExactPairing X Y] :
@@ -160,8 +167,9 @@ variable {R : Type*} [CommSemiring R] [Abelian C] [MonoidalPreadditive C] [Linea
   [MonoidalLinear R C] [IsFiniteSemisimpleCategory C]
 
 omit [MonoidalPreadditive C] [MonoidalLinear R C] in
-/-- In a finite semisimple category, if every morphism `Z ⟶ 𝟙_ C` is a scalar multiple of `g`,
-then `g` closes up every nonzero `η : 𝟙_ C ⟶ Z` to a nonzero endomorphism of the unit. -/
+/-- In a finite semisimple category, if every morphism $`Z \longrightarrow 𝟙_C` is a scalar multiple
+of {lean}`g`, then {lean}`g` closes up every nonzero $`\eta : 𝟙_C \longrightarrow Z` to a nonzero
+endomorphism of the unit. -/
 private theorem comp_ne_zero_of_forall_eq_smul {Z : C} {g : Z ⟶ 𝟙_ C}
     (hg : ∀ f : Z ⟶ 𝟙_ C, ∃ c : R, f = c • g) {η : 𝟙_ C ⟶ Z} (hη : η ≠ 0) : η ≫ g ≠ 0 := by
   -- Some nonzero `a : S ⟶ 𝟙_ C` out of a simple object makes `a ≫ η` split.
@@ -173,19 +181,19 @@ private theorem comp_ne_zero_of_forall_eq_smul {Z : C} {g : Z ⟶ 𝟙_ C}
   rw [← IsSplitMono.id_assoc (a ≫ η) a, hc, Category.assoc, Linear.comp_smul, h, smul_zero,
     comp_zero]
 
-/-- **Schur's lemma for an exact pairing with right member having scalar endomorphisms**: in a
-finite semisimple category, if `Y` has scalar endomorphisms over `R`, every nonzero
-`η : 𝟙_ C ⟶ Y ⊗ X` closes up with the evaluation of an exact pairing of `X` and `Y` to a nonzero
-endomorphism of the unit. The unit need not be simple. -/
+/-- *Schur's lemma for an exact pairing with right member having scalar endomorphisms*: in a finite
+semisimple category, if {lean}`Y` has scalar endomorphisms over {lean}`R`, every nonzero
+$`\eta : 𝟙_C \longrightarrow Y \otimes X` closes up with the evaluation of an exact pairing of
+{lean}`X` and {lean}`Y` to a nonzero endomorphism of the unit. The unit need not be simple. -/
 theorem comp_evaluation_ne_zero_of_surjective_right {X Y : C} [ExactPairing X Y]
     (hY : Function.Surjective (algebraMap R (End Y))) {η : 𝟙_ C ⟶ Y ⊗ X} (hη : η ≠ 0) :
     η ≫ ε_ X Y ≠ 0 :=
   comp_ne_zero_of_forall_eq_smul (hom_tensorUnit_eq_smul_evaluation_of_surjective_right hY) hη
 
-/-- **Schur's lemma for an exact pairing with left member having scalar endomorphisms**: in a
-finite semisimple category, if `X` has scalar endomorphisms over `R`, every nonzero
-`η : 𝟙_ C ⟶ Y ⊗ X` closes up with the evaluation of an exact pairing of `X` and `Y` to a nonzero
-endomorphism of the unit. The unit need not be simple. -/
+/-- *Schur's lemma for an exact pairing with left member having scalar endomorphisms*: in a finite
+semisimple category, if {lean}`X` has scalar endomorphisms over {lean}`R`, every nonzero
+$`\eta : 𝟙_C \longrightarrow Y \otimes X` closes up with the evaluation of an exact pairing of
+{lean}`X` and {lean}`Y` to a nonzero endomorphism of the unit. The unit need not be simple. -/
 theorem comp_evaluation_ne_zero_of_surjective_left {X Y : C} [ExactPairing X Y]
     (hX : Function.Surjective (algebraMap R (End X))) {η : 𝟙_ C ⟶ Y ⊗ X} (hη : η ≠ 0) :
     η ≫ ε_ X Y ≠ 0 :=

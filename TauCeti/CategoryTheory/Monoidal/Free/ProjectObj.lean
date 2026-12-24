@@ -7,16 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 
+set_option doc.verso true
+
 /-!
 # Transporting interpretations of tensor words along isomorphisms
 
-Mathlib's `CategoryTheory.FreeMonoidalCategory.projectObj f` interprets a formal tensor word in
-the generators `C` as an object of a monoidal category `D`, once the generators are interpreted
-by `f : C → D`. This file transports such interpretations along isomorphisms: a family of
-isomorphisms `e a : f a ≅ g a` extends to isomorphisms
-`FreeMonoidalCategory.projectObjIso e X : projectObj f X ≅ projectObj g X` for every word `X`,
-the unit word going to the identity and a tensor word to the tensor product of isomorphisms.
-The extension is compatible with identities, composites and inverses of the families.
+Mathlib's {name}`CategoryTheory.FreeMonoidalCategory.projectObj` applied to $`f` interprets a formal
+tensor word in the generators $`C` as an object of a monoidal category $`D`, once the generators are
+interpreted by $`f : C \to D`. This file transports such interpretations along isomorphisms: a
+family of isomorphisms $`e a : f a \cong g a` extends to isomorphisms
+{forward}`CategoryTheory.FreeMonoidalCategory.projectObjIso` $`e`, $`X` :
+$`\operatorname{projectObj}(f, X) \cong \operatorname{projectObj}(g, X)` for every word $`X`, the
+unit word going to the identity and a tensor word to the tensor product of isomorphisms. The
+extension is compatible with identities, composites and inverses of the families.
 
 These isomorphisms are the objectwise data of morphisms between interpretations of a tensor
 signature, which are families of isomorphisms of generators compatible with the generating
@@ -34,7 +37,7 @@ open MonoidalCategory
 variable {C : Type u} {D : Type u'} [Category.{v'} D] [MonoidalCategory D] {f g h : C → D}
 
 /-- The isomorphism between the interpretations of a tensor word induced by isomorphisms
-`e a : f a ≅ g a` of the interpretations of its generators. -/
+$`e a : f a \cong g a` of the interpretations of its generators. -/
 def projectObjIso (e : ∀ a, f a ≅ g a) :
     ∀ X : FreeMonoidalCategory C, projectObj f X ≅ projectObj g X
   | .of a => e a

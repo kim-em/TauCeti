@@ -11,23 +11,24 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # Approximations by an additive closure
 
-For a map whose approximating object lies in `add M`, right approximation can be tested using
-only maps from `M`; the analogous test for left approximations uses maps to `M`. In a linear
-category, a finite
-spanning family of `Hom(M, N)` therefore gives a right approximation of `N`: take the map from
-a finite biproduct of copies of `M` whose components are the generators. Generators of
-`Hom(N, M)` give left approximations dually.
+For a map whose approximating object lies in $`\operatorname{add}(M)`, right approximation can be
+tested using only maps from $`M`; the analogous test for left approximations uses maps to $`M`. In a
+linear category, a finite spanning family of $`\operatorname{Hom}(M, N)` therefore gives a right
+approximation of $`N`: take the map from a finite biproduct of copies of $`M` whose components are
+the generators. Generators of $`\operatorname{Hom}(N, M)` give left approximations dually.
 
-Consequently, finite generation of the corresponding Hom modules makes `add M` contravariantly
-or covariantly finite. This works over a commutative semiring, without a basis or a freeness
-assumption on the Hom modules.
+Consequently, finite generation of the corresponding Hom modules makes $`\operatorname{add}(M)`
+contravariantly or covariantly finite. This works over a commutative semiring, without a basis or a
+freeness assumption on the Hom modules.
 
 ## References
 
-* M. Auslander and I. Reiten, *Applications of contravariantly finite subcategories*,
+* M. Auslander and I. Reiten, _Applications of contravariantly finite subcategories_,
   Advances in Mathematics 86 (1991), 111–152, Section 1.
 -/
 
@@ -42,7 +43,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
   {M X N : C}
 
-/-- Right approximation by `add M` can be tested using only maps from its generator `M`. -/
+/-- Right approximation by $`\operatorname{add}(M)` can be tested using only maps from its generator
+{lean}`M`. -/
 theorem isRightApproximation_additiveClosure_iff (f : X ⟶ N) :
     (additiveClosure M).IsRightApproximation f ↔
       additiveClosure M X ∧ ∀ g : M ⟶ N, ∃ h : M ⟶ X, h ≫ f = g := by
@@ -56,7 +58,8 @@ theorem isRightApproximation_additiveClosure_iff (f : X ⟶ N) :
   simpa only [Preadditive.sum_comp, Category.assoc, Category.id_comp] using
     congrArg (fun k : Y ⟶ Y ↦ k ≫ g) hab
 
-/-- Left approximation by `add M` can be tested using only maps to its generator `M`. -/
+/-- Left approximation by $`\operatorname{add}(M)` can be tested using only maps to its generator
+{lean}`M`. -/
 theorem isLeftApproximation_additiveClosure_iff (f : N ⟶ X) :
     (additiveClosure M).IsLeftApproximation f ↔
       additiveClosure M X ∧ ∀ g : N ⟶ M, ∃ h : X ⟶ M, f ≫ h = g := by
@@ -74,8 +77,8 @@ section Linear
 
 variable (R : Type*) [CommSemiring R] [Linear R C]
 
-/-- The evaluation map of a finite spanning family in `Hom(M, N)` is a right
-`add M`-approximation of `N`. -/
+/-- The evaluation map of a finite spanning family in $`\operatorname{Hom}(M, N)` is a right
+$`\operatorname{add}(M)`-approximation of {lean}`N`. -/
 theorem isRightApproximation_biproduct_desc_of_span_eq_top {ι : Type*} [Finite ι]
     (g : ι → (M ⟶ N)) (hg : Submodule.span R (Set.range g) = ⊤) :
     (additiveClosure M).IsRightApproximation (biproduct.desc g) := by
@@ -89,8 +92,8 @@ theorem isRightApproximation_biproduct_desc_of_span_eq_top {ι : Type*} [Finite 
     exact ⟨∑ j, c j • biproduct.ι (fun _ : ι ↦ M) j, by
       simpa only [Preadditive.sum_comp, Linear.smul_comp, biproduct.ι_desc] using hc⟩
 
-/-- The coevaluation map of a finite spanning family in `Hom(N, M)` is a left
-`add M`-approximation of `N`. -/
+/-- The coevaluation map of a finite spanning family in $`\operatorname{Hom}(N, M)` is a left
+$`\operatorname{add}(M)`-approximation of {lean}`N`. -/
 theorem isLeftApproximation_biproduct_lift_of_span_eq_top {ι : Type*} [Finite ι]
     (g : ι → (N ⟶ M)) (hg : Submodule.span R (Set.range g) = ⊤) :
     (additiveClosure M).IsLeftApproximation (biproduct.lift g) := by
@@ -104,23 +107,24 @@ theorem isLeftApproximation_biproduct_lift_of_span_eq_top {ι : Type*} [Finite �
     exact ⟨∑ j, c j • biproduct.π (fun _ : ι ↦ M) j, by
       simpa only [Preadditive.comp_sum, Linear.comp_smul, biproduct.lift_π] using hc⟩
 
-/-- A finitely generated `Hom(M, N)` supplies a right approximation of `N` by a finite
-biproduct of copies of `M`. -/
+/-- A finitely generated $`\operatorname{Hom}(M, N)` supplies a right approximation of {lean}`N` by
+a finite biproduct of copies of {lean}`M`. -/
 theorem exists_isRightApproximation_additiveClosure (M N : C) [Module.Finite R (M ⟶ N)] :
     ∃ (n : ℕ) (f : (⨁ fun _ : Fin n ↦ M) ⟶ N),
       (additiveClosure M).IsRightApproximation f := by
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin (R := R) (M := M ⟶ N)
   exact ⟨n, biproduct.desc g, isRightApproximation_biproduct_desc_of_span_eq_top R g hg⟩
 
-/-- A finitely generated `Hom(N, M)` supplies a left approximation of `N` by a finite
-biproduct of copies of `M`. -/
+/-- A finitely generated $`\operatorname{Hom}(N, M)` supplies a left approximation of {lean}`N` by a
+finite biproduct of copies of {lean}`M`. -/
 theorem exists_isLeftApproximation_additiveClosure (M N : C) [Module.Finite R (N ⟶ M)] :
     ∃ (n : ℕ) (f : N ⟶ (⨁ fun _ : Fin n ↦ M)),
       (additiveClosure M).IsLeftApproximation f := by
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin (R := R) (M := N ⟶ M)
   exact ⟨n, biproduct.lift g, isLeftApproximation_biproduct_lift_of_span_eq_top R g hg⟩
 
-/-- Finite generation of all Hom modules out of `M` makes `add M` contravariantly finite. -/
+/-- Finite generation of all Hom modules out of {lean}`M` makes $`\operatorname{add}(M)`
+contravariantly finite. -/
 theorem isContravariantlyFinite_additiveClosure (M : C) [∀ N : C, Module.Finite R (M ⟶ N)] :
     (additiveClosure M).IsContravariantlyFinite := by
   rw [ObjectProperty.isContravariantlyFinite_iff]
@@ -128,7 +132,8 @@ theorem isContravariantlyFinite_additiveClosure (M : C) [∀ N : C, Module.Finit
   obtain ⟨n, f, hf⟩ := exists_isRightApproximation_additiveClosure R M N
   exact ⟨_, f, hf⟩
 
-/-- Finite generation of all Hom modules into `M` makes `add M` covariantly finite. -/
+/-- Finite generation of all Hom modules into {lean}`M` makes $`\operatorname{add}(M)` covariantly
+finite. -/
 theorem isCovariantlyFinite_additiveClosure (M : C) [∀ N : C, Module.Finite R (N ⟶ M)] :
     (additiveClosure M).IsCovariantlyFinite := by
   rw [ObjectProperty.isCovariantlyFinite_iff]

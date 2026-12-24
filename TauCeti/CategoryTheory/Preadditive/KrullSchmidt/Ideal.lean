@@ -7,23 +7,29 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals of a Krull-Schmidt category
 
-In a Krull-Schmidt category every object `X` is isomorphic to a finite biproduct `⨁ P` of objects
-with local endomorphism rings, so every morphism `f : X ⟶ Y` is the sum over the summands of the
-composites `(e.hom ≫ π_i) ≫ (ι_i ≫ e.inv ≫ f)`, where `e : X ≅ ⨁ P`. A two-sided ideal contains
-`f` as soon as it contains each `ι_i ≫ e.inv ≫ f`, a morphism out of an object with a local
-endomorphism ring. Consequently an ideal of a Krull-Schmidt category is determined by its
-morphisms out of such objects.
+In a Krull-Schmidt category every object $`X` is isomorphic to a finite biproduct $`\bigoplus P` of
+objects with local endomorphism rings, so every morphism $`f : X \longrightarrow Y` is the sum over
+the summands of the composites
+$`(e_{\mathrm{hom}} \gg \pi_i) \gg (\iota_i \gg e_{\mathrm{inv}} \gg f)`, where
+$`e : X \cong \bigoplus P`. A two-sided ideal contains $`f` as soon as it contains each
+$`\iota_i \gg e_{\mathrm{inv}} \gg f`, a morphism out of an object with a local endomorphism ring.
+Consequently an ideal of a Krull-Schmidt category is determined by its morphisms out of such
+objects.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.le_of_isKrullSchmidt`: in a Krull-Schmidt category, an ideal is contained
-  in another as soon as this holds for the morphisms out of objects with local endomorphism rings.
-* `TauCeti.MorphismIdeal.ext_of_isKrullSchmidt`: two ideals of a Krull-Schmidt category with the
-  same morphisms out of objects with local endomorphism rings are equal.
+* {forward}`TauCeti.MorphismIdeal.le_of_isKrullSchmidt`: in a Krull-Schmidt category, an ideal is
+  contained in another as soon as this holds for the morphisms out of objects with local
+  endomorphism rings.
+* {forward}`TauCeti.MorphismIdeal.ext_of_isKrullSchmidt`: two ideals of a Krull-Schmidt category
+  with the same morphisms out of objects with local endomorphism rings are equal.
 -/
 
 public section
@@ -36,8 +42,8 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C] [IsKrullSchmidt C]
 
-/-- In a Krull-Schmidt category, an ideal `I` is contained in an ideal `J` as soon as every
-morphism of `I` out of an object with a local endomorphism ring lies in `J`. -/
+/-- In a Krull-Schmidt category, an ideal {lean}`I` is contained in an ideal {lean}`J` as soon as
+every morphism of {lean}`I` out of an object with a local endomorphism ring lies in {lean}`J`. -/
 theorem le_of_isKrullSchmidt {I J : MorphismIdeal C}
     (h : ∀ ⦃X Y : C⦄, IsLocalRing (End X) → ∀ f : X ⟶ Y, f ∈ I.hom X Y → f ∈ J.hom X Y) :
     I ≤ J := by

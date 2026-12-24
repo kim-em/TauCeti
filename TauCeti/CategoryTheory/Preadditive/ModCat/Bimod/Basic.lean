@@ -12,26 +12,28 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import TauCeti.CategoryTheory.Linear.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Bimodules over preadditive categories
 
-A `(D, C)`-bimodule is an additive functor to `AddCommGrpCat` from the opposite of the
-linear tensor product of `D` with `Cᵒᵖ`. It is contravariant in `D` and covariant in `C`.
-The tensor product over a commutative semiring `R` identifies the two actions of `R`.
-The tensor product over `ℤ` gives arbitrary preadditive bimodules.
+A $`(D, C)`-bimodule is an additive functor to {name}`AddCommGrpCat` from the opposite of the linear
+tensor product of $`D` with $`C^{\mathrm{op}}`. It is contravariant in $`D` and covariant in $`C`.
+The tensor product over a commutative semiring $`R` identifies the two actions of $`R`. The tensor
+product over $`\mathbb{Z}` gives arbitrary preadditive bimodules.
 
 Fixing either argument restricts a bimodule to a one-sided module. Currying the underlying
 two-variable functor assembles these slices into functors in the other argument. Conversely, an
-additive functor `Φ : C ⥤ ModCat D` assembles into the bimodule `ofLeftSlices Φ`, whose left
-slices are the values of `Φ`.
-The regular bimodule of `C` is its Hom bifunctor, with the two actions given by
-precomposition and postcomposition. The regular bimodule is the ambient object for
-two-sided ideals of `C`. Its slices are representable modules on `C` and on `Cᵒᵖ`, and
-serve as ambient modules for one-sided ideals.
+additive functor $`\Phi : C \rightsquigarrow \operatorname{ModCat}(D)` assembles into the bimodule
+{forward}`TauCeti.ModCat.Bimod.ofLeftSlices` of $`\Phi`, whose left slices are the values of
+$`\Phi`. The regular bimodule of $`C` is its Hom bifunctor, with the two actions given by
+precomposition and postcomposition. The regular bimodule is the ambient object for two-sided ideals
+of $`C`. Its slices are representable modules on $`C` and on $`C^{\mathrm{op}}`, and serve as
+ambient modules for one-sided ideals.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §2, pp. 13–14
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §2, pp. 13–14
   and §3, p. 15 (the two-variable Hom functor).
 -/
 
@@ -51,11 +53,12 @@ variable (R : Type*) [CommSemiring R]
   (D : Type u₁) [Category.{v₁} D] [Preadditive D] [Linear R D]
   (C : Type u₂) [Category.{v₂} C] [Preadditive C] [Linear R C]
 
-/-- The category of `R`-central `(D, C)`-bimodules, contravariant in `D` and covariant in `C`. -/
+/-- The category of {lean}`R`-central $`(D, C)`-bimodules, contravariant in {lean}`D` and covariant
+in {lean}`C`. -/
 abbrev LinearBimod := ModCat.{w} (LinearTensor R D Cᵒᵖ)
 
 omit [Linear R D] [Linear R C] in
-/-- The category of `(D, C)`-bimodules over preadditive categories. -/
+/-- The category of $`(D, C)`-bimodules over preadditive categories. -/
 abbrev Bimod := LinearBimod.{w} ℤ D C
 
 namespace LinearBimod
@@ -74,22 +77,22 @@ abbrev restrict {A : Type*} [Category* A] [Preadditive A]
       (additiveFunctor_iff (L.op ⋙ M.obj)).2 inferInstance
 
 -- Expose the object evaluation so the component formulas have the original source and target.
-/-- Restrict a bimodule and its morphisms to the left variable by fixing `c : C`. -/
+/-- Restrict a bimodule and its morphisms to the left variable by fixing $`c : C`. -/
 @[expose]
 def sliceLeftFunctor (c : C) : LinearBimod.{w} R D C ⥤ ModCat.{w} D :=
   restrict (LinearTensor.bifunctor R D Cᵒᵖ ⋙ (evaluation Cᵒᵖ _).obj (op c))
 
 -- Expose the object evaluation so the component formulas have the original source and target.
-/-- Restrict a bimodule and its morphisms to the right variable by fixing `d : D`. -/
+/-- Restrict a bimodule and its morphisms to the right variable by fixing $`d : D`. -/
 @[expose]
 def sliceRightFunctor (d : D) : LinearBimod.{w} R D C ⥤ ModCat.{w} Cᵒᵖ :=
   restrict ((LinearTensor.bifunctor R D Cᵒᵖ).obj d)
 
-/-- The left `D`-module obtained by fixing the right argument of `M`. -/
+/-- The left {lean}`D`-module obtained by fixing the right argument of {lean}`M`. -/
 abbrev sliceLeft (M : LinearBimod.{w} R D C) (c : C) : ModCat.{w} D :=
   (sliceLeftFunctor (R := R) (D := D) c).obj M
 
-/-- The right `C`-module obtained by fixing the left argument of `M`. -/
+/-- The right {lean}`C`-module obtained by fixing the left argument of {lean}`M`. -/
 abbrev sliceRight (M : LinearBimod.{w} R D C) (d : D) : ModCat.{w} Cᵒᵖ :=
   (sliceRightFunctor (R := R) (C := C) d).obj M
 
@@ -101,14 +104,14 @@ theorem sliceLeft_obj_obj (M : LinearBimod.{w} R D C) (c : C) (d : Dᵒᵖ) :
 theorem sliceRight_obj_obj (M : LinearBimod.{w} R D C) (d : D) (c : Cᵒᵖᵒᵖ) :
     (M.sliceRight d).obj.obj c = M.eval d c.unop.unop := (rfl)
 
-/-- The left slice applies the bimodule to the opposite of `f.unop` tensored with the
+/-- The left slice applies the bimodule to the opposite of {lean}`f.unop` tensored with the
 identity in the right slot. -/
 @[simp]
 theorem sliceLeft_obj_map (M : LinearBimod.{w} R D C) (c : C) {d d' : Dᵒᵖ} (f : d ⟶ d') :
     (M.sliceLeft c).obj.map f = M.obj.map (LinearTensor.tmul f.unop (𝟙 (op c))).op := (rfl)
 
 /-- The right slice applies the bimodule to the opposite of the tensor of the identity in the
-left slot with `f.unop`. -/
+left slot with {lean}`f.unop`. -/
 @[simp]
 theorem sliceRight_obj_map (M : LinearBimod.{w} R D C) (d : D) {c c' : Cᵒᵖᵒᵖ} (f : c ⟶ c') :
     (M.sliceRight d).obj.map f = M.obj.map (LinearTensor.tmul (𝟙 d) f.unop).op := (rfl)
@@ -140,7 +143,7 @@ theorem obj_map_tmul_op_eq_sliceLeft_comp_sliceRight (M : LinearBimod.{w} R D C)
       simp only [sliceLeft_obj_map, sliceRight_obj_map, Quiver.Hom.unop_op]
       rfl
 
-/-- A scalar acts in the same way in either slice at the shared value `M(d, c)`. -/
+/-- A scalar acts in the same way in either slice at the shared value $`M(d, c)`. -/
 theorem sliceLeft_obj_map_smul_id_eq_sliceRight_obj_map_smul_id
     (M : LinearBimod.{w} R D C) (d : D) (c : C) (r : R) :
     (M.sliceLeft c).obj.map (r • 𝟙 (op d)) =
@@ -202,7 +205,7 @@ variable {D : Type u₁} [Category.{v₁} D] [Preadditive D]
   {C : Type u₂} [Category.{v₂} C] [Preadditive C]
   {E : Type u₃} [Category.{v₃} E] [Preadditive E]
 
-/-- Two morphisms of bimodules agree if their components at every `(d, c)` agree. -/
+/-- Two morphisms of bimodules agree if their components at every $`(d, c)` agree. -/
 theorem hom_ext {M N : Bimod.{w} D C} {f g : M ⟶ N}
     (h : ∀ (d : D) (c : C), f.hom.app (op ⟨d, op c⟩) = g.hom.app (op ⟨d, op c⟩)) : f = g := by
   apply ObjectProperty.hom_ext
@@ -217,19 +220,20 @@ theorem isZero_of_isZero_eval (M : Bimod.{w} D C) (h : ∀ d c, IsZero (M.eval d
   IsZero.of_full_of_faithful_of_isZero (additiveFunctor _ _).ι M
     (Functor.isZero _ fun ⟨⟨d, ⟨c⟩⟩⟩ ↦ h d c)
 
-/-- The right slices `M(d, -)` of a `(D, C)`-bimodule `M`, as a functor in the left
-variable `d`, obtained by currying the underlying two-variable functor. -/
+/-- The right slices $`M(d, -)` of a $`(D, C)`-bimodule {lean}`M`, as a functor in the left
+variable $`d`, obtained by currying the underlying two-variable functor. -/
 -- Expose the construction so the component formulas have the original source and target.
 @[expose]
 def rightSlices (M : Bimod.{w} D C) : Dᵒᵖ ⥤ ModCat.{w} Cᵒᵖ :=
   ((LinearTensor.curryLeft D Cᵒᵖ AddCommGrpCat).obj M).obj
 
-/-- The value of the right slices functor at `d` is the right slice of `M` at `d`. -/
+/-- The value of the right slices functor at {lean}`d` is the right slice of {lean}`M` at {lean}`d`.
+-/
 @[simp]
 theorem rightSlices_obj (M : Bimod.{w} D C) (d : Dᵒᵖ) :
     (rightSlices M).obj d = M.sliceRight d.unop := (rfl)
 
-/-- A morphism of `D` acts on the right slices through the first variable of `M`. -/
+/-- A morphism of {lean}`D` acts on the right slices through the first variable of {lean}`M`. -/
 @[simp]
 theorem rightSlices_map_hom_app (M : Bimod.{w} D C) {d d' : Dᵒᵖ} (f : d ⟶ d') (c : Cᵒᵖᵒᵖ) :
     ((rightSlices M).map f).hom.app c = M.obj.map (LinearTensor.tmul f.unop (𝟙 c.unop)).op :=
@@ -238,8 +242,8 @@ theorem rightSlices_map_hom_app (M : Bimod.{w} D C) {d d' : Dᵒᵖ} (f : d ⟶ 
 instance (M : Bimod.{w} D C) : (rightSlices M).Additive :=
   inferInstanceAs ((LinearTensor.curryLeft D Cᵒᵖ AddCommGrpCat).obj M).obj.Additive
 
-/-- The left slices `N(-, e)` of a `(C, E)`-bimodule `N`, as a functor in the right
-variable `e`, obtained by flipping the underlying two-variable functor. -/
+/-- The left slices $`N(-, e)` of a $`(C, E)`-bimodule {lean}`N`, as a functor in the right
+variable $`e`, obtained by flipping the underlying two-variable functor. -/
 -- Expose the construction so the component formulas have the original source and target.
 @[expose]
 def leftSlices (N : Bimod.{w} C E) : Eᵒᵖᵒᵖ ⥤ ModCat.{w} C :=
@@ -251,13 +255,14 @@ def leftSlices (N : Bimod.{w} C E) : Eᵒᵖᵒᵖ ⥤ ModCat.{w} C :=
 theorem leftSlices_obj (N : Bimod.{w} C E) (e : E) :
     (leftSlices N).obj (op (op e)) = N.sliceLeft e := (rfl)
 
-/-- A morphism of `E` acts on the left slices through the second variable of `N`. -/
+/-- A morphism of {lean}`E` acts on the left slices through the second variable of {lean}`N`. -/
 @[simp]
 theorem leftSlices_map_hom_app (N : Bimod.{w} C E) {e e' : Eᵒᵖᵒᵖ} (g : e ⟶ e') (c : Cᵒᵖ) :
     ((leftSlices N).map g).hom.app c = N.obj.map (LinearTensor.tmul (𝟙 c.unop) g.unop).op :=
   (rfl)
 
-/-- At `c`, a morphism of `E` acts on the left slices as on the right slice of `N` at `c`. -/
+/-- At {lean}`c`, a morphism of {lean}`E` acts on the left slices as on the right slice of {lean}`N`
+at {lean}`c`. -/
 theorem leftSlices_map_hom_app_eq_sliceRight_obj_map (N : Bimod.{w} C E) {e e' : Eᵒᵖᵒᵖ}
     (g : e ⟶ e') (c : Cᵒᵖ) :
     ((leftSlices N).map g).hom.app c = (N.sliceRight c.unop).obj.map g :=
@@ -274,8 +279,8 @@ section OfLeftSlices
 
 variable (Φ : C ⥤ ModCat.{w} D) [Φ.Additive]
 
-/-- The bifunctor `(d, c) ↦ Φ(c)(d)` with arrows reversed in the target, whose extension to
-`LinearTensor ℤ D Cᵒᵖ` is `ofLeftSlices Φ`. -/
+/-- The bifunctor $`(d, c) \mapsto \Phi(c)(d)` with arrows reversed in the target, whose extension
+to {lean}`LinearTensor ℤ D Cᵒᵖ` is {forward_lean}`ofLeftSlices Φ`. -/
 @[expose]
 def ofLeftSlicesBifunctor : D ⥤ Cᵒᵖ ⥤ AddCommGrpCat.{w}ᵒᵖ where
   obj d :=
@@ -304,10 +309,10 @@ instance : (ofLeftSlicesBifunctor Φ).Additive where
     -- `ofLeftSlicesBifunctor Φ`.
     exact ((congrArg Quiver.Hom.unop (NatTrans.app_add c _ _)).trans (unop_add _ _ _)).symm
 
-/-- The `(D, C)`-bimodule `(d, c) ↦ Φ(c)(d)` whose left slices are the values of
-`Φ : C ⥤ ModCat D`: a morphism of `D` acts through the values of `Φ`, and a morphism of `C`
-acts through `Φ`. The value at `(d, c)` is definitionally `Φ(c)(d)`, so that elements of
-`Φ(c)(d)` can be used as elements of the bimodule. -/
+/-- The $`(D, C)`-bimodule $`(d, c) \mapsto \Phi(c)(d)` whose left slices are the values of
+{lean}`Φ : C ⥤ ModCat D`: a morphism of {lean}`D` acts through the values of {lean}`Φ`, and a
+morphism of {lean}`C` acts through {lean}`Φ`. The value at $`(d, c)` is definitionally
+$`\Phi(c)(d)`, so that elements of $`\Phi(c)(d)` can be used as elements of the bimodule. -/
 @[expose]
 def ofLeftSlices : Bimod.{w} D C :=
   AdditiveFunctor.of (LinearTensor.lift ℤ (ofLeftSlicesBifunctor Φ)).leftOp
@@ -316,7 +321,7 @@ def ofLeftSlices : Bimod.{w} D C :=
 theorem ofLeftSlices_eval (d : D) (c : C) :
     (ofLeftSlices Φ).eval d c = (Φ.obj c).obj.obj (op d) := (rfl)
 
-/-- A morphism of `C` acts on `ofLeftSlices Φ` through `Φ`. -/
+/-- A morphism of {lean}`C` acts on {lean}`ofLeftSlices Φ` through {lean}`Φ`. -/
 @[simp]
 theorem ofLeftSlices_obj_map_id_tmul_op (d : D) {c c' : Cᵒᵖ} (g : c ⟶ c') :
     (ofLeftSlices Φ).obj.map (LinearTensor.tmul (𝟙 d) g).op = (Φ.map g.unop).hom.app (op d) := by
@@ -328,7 +333,7 @@ theorem ofLeftSlices_obj_map_id_tmul_op (d : D) {c c' : Cᵒᵖ} (g : c ⟶ c') 
   -- The two sides have the same value of `ofLeftSlices Φ` only up to unfolding it.
   exact Quiver.Hom.unop_op _
 
-/-- A morphism of `D` acts on `ofLeftSlices Φ` through the values of `Φ`. -/
+/-- A morphism of {lean}`D` acts on {lean}`ofLeftSlices Φ` through the values of {lean}`Φ`. -/
 @[simp]
 theorem ofLeftSlices_obj_map_tmul_id_op (c : C) {d d' : D} (h : d ⟶ d') :
     (ofLeftSlices Φ).obj.map (LinearTensor.tmul h (𝟙 (op c))).op = (Φ.obj c).obj.map h.op := by
@@ -340,17 +345,18 @@ theorem ofLeftSlices_obj_map_tmul_id_op (c : C) {d d' : D} (h : d ⟶ d') :
   -- The two sides have the same value of `ofLeftSlices Φ` only up to unfolding it.
   exact Quiver.Hom.unop_op _
 
-/-- The right slices of `ofLeftSlices Φ` are acted on through `Φ`. -/
+/-- The right slices of {lean}`ofLeftSlices Φ` are acted on through {lean}`Φ`. -/
 theorem ofLeftSlices_sliceRight_obj_map (d : D) {c c' : Cᵒᵖᵒᵖ} (g : c ⟶ c') :
     ((ofLeftSlices Φ).sliceRight d).obj.map g = (Φ.map g.unop.unop).hom.app (op d) :=
   ofLeftSlices_obj_map_id_tmul_op Φ d g.unop
 
-/-- The left slices of `ofLeftSlices Φ` are the values of `Φ`, as modules. -/
+/-- The left slices of {lean}`ofLeftSlices Φ` are the values of {lean}`Φ`, as modules. -/
 theorem ofLeftSlices_sliceLeft_obj_map (c : C) {d d' : Dᵒᵖ} (h : d ⟶ d') :
     ((ofLeftSlices Φ).sliceLeft c).obj.map h = (Φ.obj c).obj.map h :=
   ofLeftSlices_obj_map_tmul_id_op Φ c h.unop
 
-/-- The left slice of `ofLeftSlices Φ` at `c` is `Φ(c)`, through the identity of its values. -/
+/-- The left slice of {lean}`ofLeftSlices Φ` at {lean}`c` is $`\Phi(c)`, through the identity of its
+values. -/
 def ofLeftSlicesSliceLeftIso (c : C) : (ofLeftSlices Φ).sliceLeft c ≅ Φ.obj c :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun _ ↦ Iso.refl _) fun h ↦
     (Category.comp_id _).trans ((ofLeftSlices_sliceLeft_obj_map Φ c h).trans
@@ -364,8 +370,8 @@ theorem ofLeftSlicesSliceLeftIso_hom_hom_app (c : C) (d : Dᵒᵖ) :
 theorem ofLeftSlicesSliceLeftIso_inv_hom_app (c : C) (d : Dᵒᵖ) :
     (ofLeftSlicesSliceLeftIso Φ c).inv.hom.app d = 𝟙 ((Φ.obj c).obj.obj d) := (rfl)
 
-/-- The left slices of `ofLeftSlices Φ` are the values of `Φ`, naturally in the right
-variable: `ofLeftSlices` is a converse of `leftSlices`. -/
+/-- The left slices of {lean}`ofLeftSlices Φ` are the values of {lean}`Φ`, naturally in the right
+variable: {name}`ofLeftSlices` is a converse of {name}`leftSlices`. -/
 def leftSlicesOfLeftSlicesIso : leftSlices (ofLeftSlices Φ) ≅ unopUnop C ⋙ Φ :=
   NatIso.ofComponents (fun c ↦ ofLeftSlicesSliceLeftIso Φ c.unop.unop) fun g ↦ by
     apply ObjectProperty.hom_ext
@@ -389,8 +395,8 @@ theorem leftSlicesOfLeftSlicesIso_inv_app (c : Cᵒᵖᵒᵖ) :
 
 variable {Φ} {Φ' : C ⥤ ModCat.{w} D} [Φ'.Additive]
 
-/-- An isomorphism `Φ ≅ Φ'` gives an isomorphism `ofLeftSlices Φ ≅ ofLeftSlices Φ'` whose
-component at `(d, c)` is that of `Φ(c) ≅ Φ'(c)` at `d`. -/
+/-- An isomorphism $`\Phi \cong \Phi'` gives an isomorphism {lean}`ofLeftSlices Φ ≅ ofLeftSlices Φ'`
+whose component at $`(d, c)` is that of $`\Phi(c) \cong \Phi'(c)` at $`d`. -/
 def ofLeftSlicesMapIso (α : Φ ≅ Φ') : ofLeftSlices Φ ≅ ofLeftSlices Φ' :=
   ObjectProperty.isoMk _ (NatIso.ofComponents
     (fun p ↦ ((ObjectProperty.ι _).mapIso (α.app p.unop.snd.unop)).app (op p.unop.fst))
@@ -435,9 +441,10 @@ variable (R : Type*) [CommSemiring R] (C : Type u₂) [Category.{v₂} C]
 -- `TensorProduct.lift` extends the action to all tensor morphisms using the `R`-linearity of
 -- precomposition and postcomposition.
 -- Expose the carrier so that subgroups of its values can be used with morphism membership.
-/-- The regular `R`-central bimodule assigns the additive group `X ⟶ Y` to `(X, Y)`.
-For `f : X ⟶ X'` and `g : Y ⟶ Y'`, the pure tensor of `f` and `g.op` acts on
-`h : X' ⟶ Y` by `h ↦ f ≫ h ≫ g`. -/
+/-- The regular {lean}`R`-central bimodule assigns the additive group $`X \longrightarrow Y` to
+$`(X, Y)`. For $`f : X \longrightarrow X'` and $`g : Y \longrightarrow Y'`, the pure tensor of $`f`
+and {name}`Quiver.Hom.op` of $`g` acts on $`h : X' \longrightarrow Y` by $`h \mapsto f \gg h \gg g`.
+-/
 @[expose]
 def linearRegularBimod : LinearBimod.{v₂} R C C := by
   let action (P Q : LinearTensor R C Cᵒᵖ) :
@@ -486,7 +493,7 @@ def linearRegularBimod : LinearBimod.{v₂} R C C := by
     rfl⟩
   exact AdditiveFunctor.of F.leftOp
 
-/-- The regular bimodule of a preadditive category, using the tensor product over `ℤ`. -/
+/-- The regular bimodule of a preadditive category, using the tensor product over $`\mathbb{Z}`. -/
 abbrev regularBimod : Bimod.{v₂} C C := linearRegularBimod ℤ C
 
 @[simp]

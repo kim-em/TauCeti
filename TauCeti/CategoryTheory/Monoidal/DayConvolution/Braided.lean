@@ -8,41 +8,52 @@ module
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution.Braided
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution.DayFunctor
 public import TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The braided and symmetric Day convolution monoidal structures on `C ⊛⥤ V`
+# The braided and symmetric Day convolution monoidal structures on $`C \circledast\!\!\Rightarrow V`
 
-For braided monoidal categories `C` and `V`, Mathlib constructs the Day convolution braiding
-`DayConvolution.braiding F G : F ⊛ G ≅ G ⊛ F` of two functors `F G : C ⥤ V` admitting Day
-convolutions, and proves its naturality, both hexagon identities and, when `C` and `V` are
-symmetric, its symmetry. Mathlib also equips the type synonym `C ⊛⥤ V` of `C ⥤ V` with the Day
-convolution monoidal structure. This file combines the two: under the same existence and
-colimit-preservation hypotheses as Mathlib's `MonoidalCategory (C ⊛⥤ V)`, it makes `C ⊛⥤ V` a
-braided monoidal category when `C` and `V` are braided, and a symmetric monoidal category when
-they are symmetric.
+For braided monoidal categories $`C` and $`V`, Mathlib constructs the Day convolution braiding
+{name (full := CategoryTheory.MonoidalCategory.DayConvolution.braiding)}`DayConvolution.braiding`
+$`F` $`G`, an isomorphism $`F \circledast G \cong G \circledast F` of two functors
+$`F, G \colon C \to V` admitting Day convolutions, and proves its naturality, both hexagon
+identities and, when $`C` and $`V` are symmetric, its symmetry. Mathlib also equips the type synonym
+$`C \circledast\!\!\Rightarrow V` of $`C \to V` with the Day convolution monoidal structure. This
+file combines the two: under the same existence and colimit-preservation hypotheses as Mathlib's
+{name (full := CategoryTheory.MonoidalCategory)}`MonoidalCategory` instance on
+$`C \circledast\!\!\Rightarrow V`, it makes $`C \circledast\!\!\Rightarrow V` a braided monoidal
+category when $`C` and $`V` are braided, and a symmetric monoidal category when they are symmetric.
 
-The transfer goes through the faithful functor `ι : (C ⊛⥤ V) ⥤ C ⥤ V` of a lawful Day
-convolution monoidal structure, which Mathlib proves carries tensor products of morphisms and
-associators to their Day convolution counterparts; the corresponding statements for whiskerings
-and inverse associators are in `TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`.
+The transfer goes through the faithful functor
+$`\iota \colon (C \circledast\!\!\Rightarrow V) \to (C \to V)` of a lawful Day convolution monoidal
+structure, which Mathlib proves carries tensor products of morphisms and associators to their Day
+convolution counterparts; the corresponding statements for whiskerings and inverse associators are
+in {module}`TauCeti.CategoryTheory.Monoidal.DayConvolution.Basic`.
 
 The main application is the symmetric monoidal category of symmetric sequences, Day convolution
 along the block sum of the finite-bijection groupoid, over which symmetric spectra are modules.
 
 ## Main definitions
 
-* `DayFunctor.braiding F G`: the Day convolution braiding `F ⊗ G ≅ G ⊗ F` in `C ⊛⥤ V`.
-* The instances `BraidedCategory (C ⊛⥤ V)` and `SymmetricCategory (C ⊛⥤ V)`.
+* {forward}`CategoryTheory.DayFunctor.braiding` $`F` $`G`: the Day convolution braiding
+  $`F \otimes G \cong G \otimes F` in $`C \circledast\!\!\Rightarrow V`.
+* The instances {forward}`CategoryTheory.MonoidalCategory.DayFunctor.braidedCategory` and
+  {forward}`CategoryTheory.MonoidalCategory.DayFunctor.symmetricCategory` of
+  {name (full := CategoryTheory.BraidedCategory)}`BraidedCategory` and
+  {name (full := CategoryTheory.SymmetricCategory)}`SymmetricCategory` on
+  $`C \circledast\!\!\Rightarrow V`.
 
 ## Main statements
 
-* `DayFunctor.η_app_comp_braiding_hom_natTrans_app`: the braiding is characterised by its
-  restriction along the Day convolution unit `η F G`, where it is the braiding of `V` followed by
-  `η G F` and the braiding of `C`.
+* {forward (full := CategoryTheory.MonoidalCategory.DayFunctor.η_app_comp_braiding_hom_natTrans_app)}`DayFunctor.η_app_comp_braiding_hom_natTrans_app`:
+  the braiding is characterised by its restriction along the Day convolution unit $`\eta F G`, where
+  it is the braiding of $`V` followed by $`\eta G F` and the braiding of $`C`.
 
 ## References
 
-* B. Day, *On closed categories of functors*, Reports of the Midwest Category Seminar IV,
+* B. Day, _On closed categories of functors_, Reports of the Midwest Category Seminar IV,
   Lecture Notes in Math. 137 (1970), 1-38.
 -/
 
@@ -84,8 +95,8 @@ section Braided
 
 variable [BraidedCategory C] [BraidedCategory V]
 
-/-- The Day convolution braiding `F ⊗ G ≅ G ⊗ F` of Day functors: Mathlib's
-`DayConvolution.braiding` of the underlying functors. -/
+/-- The Day convolution braiding $`F \otimes G \cong G \otimes F` of Day functors: Mathlib's
+{name}`DayConvolution.braiding` of the underlying functors. -/
 def braiding (F G : C ⊛⥤ V) : F ⊗ G ≅ G ⊗ F :=
   (equiv C V).inverse.mapIso
     (DayConvolution.braiding ((ι C V (C ⊛⥤ V)).obj F) ((ι C V (C ⊛⥤ V)).obj G))
@@ -113,25 +124,25 @@ instance braidedCategory : BraidedCategory (C ⊛⥤ V) where
       ι_map_whiskerRight_eq_tensorHom, ι_map_associator_inv_eq_associator_inv]
     exact DayConvolution.hexagon_reverse _ _ _
 
-/-- The braiding of the instance `BraidedCategory (C ⊛⥤ V)` is `DayFunctor.braiding`. -/
+/-- The braiding of the instance {lean}`BraidedCategory (C ⊛⥤ V)` is {name}`DayFunctor.braiding`. -/
 lemma braiding_eq (F G : C ⊛⥤ V) : β_ F G = braiding F G := (rfl)
 
-/-- `ι` carries the braiding of Day functors to Mathlib's Day convolution braiding. -/
+/-- {name}`ι` carries the braiding of Day functors to Mathlib's Day convolution braiding. -/
 lemma ι_map_braiding_hom (F G : C ⊛⥤ V) :
     (ι C V (C ⊛⥤ V)).map (β_ F G).hom =
       (DayConvolution.braiding ((ι C V (C ⊛⥤ V)).obj F) ((ι C V (C ⊛⥤ V)).obj G)).hom :=
   (rfl)
 
-/-- `ι` carries the inverse braiding of Day functors to Mathlib's inverse Day convolution
+/-- {name}`ι` carries the inverse braiding of Day functors to Mathlib's inverse Day convolution
 braiding. -/
 lemma ι_map_braiding_inv (F G : C ⊛⥤ V) :
     (ι C V (C ⊛⥤ V)).map (β_ F G).inv =
       (DayConvolution.braiding ((ι C V (C ⊛⥤ V)).obj F) ((ι C V (C ⊛⥤ V)).obj G)).inv :=
   (rfl)
 
-/-- The braiding of Day functors restricted along the Day convolution unit `η F G`: at `(x, y)`
-it is the braiding of `V`, followed by `η G F` at `(y, x)` and the action of `G ⊗ F` on the
-braiding of `C`. -/
+/-- The braiding of Day functors restricted along the Day convolution unit {lean}`η F G`: at
+$`(x, y)` it is the braiding of {lean}`V`, followed by {lean}`η G F` at $`(y, x)` and the action of
+$`G \otimes F` on the braiding of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma η_app_comp_braiding_hom_natTrans_app (F G : C ⊛⥤ V) (x y : C) :
     (η F G).app (x, y) ≫ (β_ F G).hom.natTrans.app (x ⊗ y) =
@@ -139,7 +150,7 @@ lemma η_app_comp_braiding_hom_natTrans_app (F G : C ⊛⥤ V) (x y : C) :
   DayConvolution.unit_app_braiding_hom_app ((ι C V (C ⊛⥤ V)).obj F)
     ((ι C V (C ⊛⥤ V)).obj G) x y
 
-/-- The inverse braiding of Day functors restricted along the Day convolution unit `η G F`. -/
+/-- The inverse braiding of Day functors restricted along the Day convolution unit {lean}`η G F`. -/
 @[reassoc (attr := simp)]
 lemma η_app_comp_braiding_inv_natTrans_app (F G : C ⊛⥤ V) (x y : C) :
     (η G F).app (x, y) ≫ (β_ F G).inv.natTrans.app (x ⊗ y) =

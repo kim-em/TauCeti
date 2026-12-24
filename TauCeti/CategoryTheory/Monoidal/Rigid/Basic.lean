@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact pairings in rigid monoidal categories
@@ -15,52 +18,60 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 This file records evaluation and coevaluation formulas for the self-pairing of the unit, for
 transported exact pairings, and for the adjunction associated to an exact pairing, and registers
 the resulting adjoints of tensoring with a dualizable object as instances. It also
-computes the loop obtained by closing up a tensor product `f ⊗ₘ g` of morphisms with the
-tensor product pairings: in string diagrams, the loop of `f` sits inside the loop of `g`.
+computes the loop obtained by closing up a tensor product $`f \otimes g` of morphisms with the
+tensor product pairings: in string diagrams, the loop of $`f` sits inside the loop of $`g`.
 
 ## Main declarations
 
-* `TauCeti.ExactPairing.unit_evaluation` and `TauCeti.ExactPairing.unit_coevaluation`: the
-  evaluation and coevaluation of Mathlib's self-pairing of the unit;
-* `TauCeti.exactPairingCongrLeft_evaluation` and
-  `TauCeti.exactPairingCongrLeft_coevaluation`: transport in the left argument;
-* `TauCeti.exactPairingCongrRight_evaluation` and
-  `TauCeti.exactPairingCongrRight_coevaluation`: transport in the right argument;
-* `TauCeti.exactPairingCongr_evaluation` and
-  `TauCeti.exactPairingCongr_coevaluation`: simultaneous transport in both arguments;
-* `TauCeti.ExactPairing.coevaluation_whiskerLeft_tensorHom_evaluation` and
-  `TauCeti.ExactPairing.coevaluation_tensorHom_whiskerRight_evaluation`: closing up `f ⊗ₘ g`
-  with the tensor product pairings nests the loop of one factor inside the loop of the other;
-* `Quiver.Hom.coevaluation_evaluation_tensorHom` and
-  `Quiver.Hom.evaluation_coevaluation_tensorHom`: the zigzag identities with morphisms inserted on
-  the outer factors;
-* `TauCeti.tensorLeftAdjunction_unit_app` and `TauCeti.tensorLeftAdjunction_counit_app`: the unit
-  and counit of the adjunction associated to an exact pairing;
-* `TauCeti.isRightAdjoint_tensorLeft`, `TauCeti.isLeftAdjoint_tensorLeft`,
-  `TauCeti.isLeftAdjoint_tensorRight` and `TauCeti.isRightAdjoint_tensorRight`: tensoring with an
-  object having a right (resp. left) dual is a right (resp. left) adjoint on the left and a left
-  (resp. right) adjoint on the right, so in a rigid category tensoring on either side preserves all
-  limits and colimits;
-* `TauCeti.whiskerLeft_zero_of_hasLeftDual`, `TauCeti.whiskerLeft_zero_of_hasRightDual`,
-  `TauCeti.zero_whiskerRight_of_hasRightDual`, and `TauCeti.zero_whiskerRight_of_hasLeftDual`:
-  whiskering on either side by an object with a left or right dual preserves zero morphisms;
-* `TauCeti.coevaluation_ne_zero` and `TauCeti.evaluation_ne_zero`: the coevaluation `η_ X Y` and
-  the evaluation `ε_ X Y` of an exact pairing are nonzero when `X` is not a zero object;
-* `TauCeti.coevaluation_eq_zero_of_isZero_left` and `TauCeti.evaluation_eq_zero_of_isZero_right`:
-  the coevaluation (resp. evaluation) of an exact pairing vanishes when its left (resp. right)
-  object is a zero object;
-* `TauCeti.isZero_right_of_isZero_left` and `TauCeti.isZero_left_of_isZero_right`: the right and
-  left duals of a zero object are zero objects;
-* `TauCeti.ExactPairing.homUnitEquiv`: for an exact pairing of `X` and `Y`, morphisms `X ⟶ 𝟙_ C`
-  correspond to morphisms `𝟙_ C ⟶ Y`;
-* `TauCeti.tensorRightHomEquiv_whiskerRight_comp`, `TauCeti.tensorRightHomEquiv_symm_comp`, and
-  `TauCeti.tensorRightHomEquiv_whiskerLeft_comp`: naturality and dinaturality of
-  `CategoryTheory.tensorRightHomEquiv`;
-* `TauCeti.coevaluation_whiskerRight_tensorLeftHomEquiv`: the two Frobenius reciprocities
-  `CategoryTheory.tensorLeftHomEquiv` and `CategoryTheory.tensorRightHomEquiv` of a morphism
-  `S ⊗ T' ⟶ U` agree after inserting coevaluations;
-* `TauCeti.whiskerLeft_rightAdjointMate_comp_evaluation`: for `φ : R ≅ 𝟙_ C` and a normalized
-  pairing of `Rᘁ` and `R`, contracting `R` with the right adjoint mate of `φ.hom` is `φ`.
+* {forward}`TauCeti.ExactPairing.unit_evaluation` and
+  {forward}`TauCeti.ExactPairing.unit_coevaluation`: the evaluation and coevaluation of Mathlib's
+  self-pairing of the unit;
+* {forward}`TauCeti.exactPairingCongrLeft_evaluation` and
+  {forward}`TauCeti.exactPairingCongrLeft_coevaluation`: transport in the left argument;
+* {forward}`TauCeti.exactPairingCongrRight_evaluation` and
+  {forward}`TauCeti.exactPairingCongrRight_coevaluation`: transport in the right argument;
+* {forward}`TauCeti.exactPairingCongr_evaluation` and
+  {forward}`TauCeti.exactPairingCongr_coevaluation`: simultaneous transport in both arguments;
+* {forward}`TauCeti.ExactPairing.coevaluation_whiskerLeft_tensorHom_evaluation` and
+  {forward}`TauCeti.ExactPairing.coevaluation_tensorHom_whiskerRight_evaluation`: closing up
+  $`f \otimes g` with the tensor product pairings nests the loop of one factor inside the loop of
+  the other;
+* {forward}`Quiver.Hom.coevaluation_evaluation_tensorHom` and
+  {forward}`Quiver.Hom.evaluation_coevaluation_tensorHom`: the zigzag identities with morphisms
+  inserted on the outer factors;
+* {forward}`TauCeti.tensorLeftAdjunction_unit_app` and
+  {forward}`TauCeti.tensorLeftAdjunction_counit_app`: the unit and counit of the adjunction
+  associated to an exact pairing;
+* {forward}`TauCeti.isRightAdjoint_tensorLeft`, {forward}`TauCeti.isLeftAdjoint_tensorLeft`,
+  {forward}`TauCeti.isLeftAdjoint_tensorRight` and {forward}`TauCeti.isRightAdjoint_tensorRight`:
+  tensoring with an object having a right (resp. left) dual is a right (resp. left) adjoint on the
+  left and a left (resp. right) adjoint on the right, so in a rigid category tensoring on either
+  side preserves all limits and colimits;
+* {forward}`TauCeti.whiskerLeft_zero_of_hasLeftDual`,
+  {forward}`TauCeti.whiskerLeft_zero_of_hasRightDual`,
+  {forward}`TauCeti.zero_whiskerRight_of_hasRightDual`, and
+  {forward}`TauCeti.zero_whiskerRight_of_hasLeftDual`: whiskering on either side by an object with a
+  left or right dual preserves zero morphisms;
+* {forward}`TauCeti.coevaluation_ne_zero` and {forward}`TauCeti.evaluation_ne_zero`: the
+  coevaluation $`\eta_X Y` and the evaluation $`\varepsilon_X Y` of an exact pairing are nonzero
+  when $`X` is not a zero object;
+* {forward}`TauCeti.coevaluation_eq_zero_of_isZero_left` and
+  {forward}`TauCeti.evaluation_eq_zero_of_isZero_right`: the coevaluation (resp. evaluation) of an
+  exact pairing vanishes when its left (resp. right) object is a zero object;
+* {forward}`TauCeti.isZero_right_of_isZero_left` and {forward}`TauCeti.isZero_left_of_isZero_right`:
+  the right and left duals of a zero object are zero objects;
+* {forward}`TauCeti.ExactPairing.homUnitEquiv`: for an exact pairing of $`X` and $`Y`, morphisms
+  $`X \longrightarrow 𝟙_C` correspond to morphisms $`𝟙_C \longrightarrow Y`;
+* {forward}`TauCeti.tensorRightHomEquiv_whiskerRight_comp`,
+  {forward}`TauCeti.tensorRightHomEquiv_symm_comp`, and
+  {forward}`TauCeti.tensorRightHomEquiv_whiskerLeft_comp`: naturality and dinaturality of
+  {name}`CategoryTheory.tensorRightHomEquiv`;
+* {forward}`TauCeti.coevaluation_whiskerRight_tensorLeftHomEquiv`: the two Frobenius reciprocities
+  {name}`CategoryTheory.tensorLeftHomEquiv` and {name}`CategoryTheory.tensorRightHomEquiv` of a
+  morphism $`S \otimes T' \longrightarrow U` agree after inserting coevaluations;
+* {forward}`TauCeti.whiskerLeft_rightAdjointMate_comp_evaluation`: for $`\varphi : R \cong 𝟙_C` and
+  a normalized pairing of the right dual $`R^\vee` and $`R`, contracting $`R` with the right adjoint
+  mate of the forward morphism of $`\varphi` is $`\varphi`.
 -/
 
 public section
@@ -89,17 +100,17 @@ end ExactPairing
 
 /-- The evaluation of an exact pairing transported across an isomorphism in its left argument.
 
-This is not a `simp` lemma: `CategoryTheory.exactPairingCongrLeft` is how a transported pairing
-is *built*, so rewriting with it would unfold the evaluation of every such pairing and rob the
-transported instance of its own normal form. -/
+This is not a {tactic}`simp` lemma: {name}`CategoryTheory.exactPairingCongrLeft` is how a
+transported pairing is _built_, so rewriting with it would unfold the evaluation of every such
+pairing and rob the transported instance of its own normal form. -/
 @[reassoc]
 theorem exactPairingCongrLeft_evaluation {X X' Y : C} [ExactPairing X' Y] (i : X ≅ X') :
     @ExactPairing.evaluation C _ _ X Y (exactPairingCongrLeft i) = Y ◁ i.hom ≫ ε_ X' Y :=
   rfl
 
 /-- The coevaluation of an exact pairing transported across an isomorphism in its left
-argument. Not a `simp` lemma, for the reason given on
-`TauCeti.exactPairingCongrLeft_evaluation`. -/
+argument. Not a {tactic}`simp` lemma, for the reason given on
+{name}`TauCeti.exactPairingCongrLeft_evaluation`. -/
 @[reassoc]
 theorem exactPairingCongrLeft_coevaluation {X X' Y : C} [ExactPairing X' Y] (i : X ≅ X') :
     @ExactPairing.coevaluation C _ _ X Y (exactPairingCongrLeft i) = η_ X' Y ≫ i.inv ▷ Y :=
@@ -140,10 +151,10 @@ theorem exactPairingCongr_coevaluation {X X' Y Y' : C} [ExactPairing X' Y']
 
 namespace ExactPairing
 
-/-- Closing up `f ⊗ₘ g` between the coevaluation of the tensor product pairing of `(B, Y)` and
-`(A, X)` and the evaluation of the tensor product pairing of `(X', A)` and `(Y', B)`: the result is
-the loop of `g`, with the loop `η_ A X ≫ A ◁ f ≫ ε_ X' A` of `f` acting on `Y` from the left,
-inside it. -/
+/-- Closing up {lean}`f ⊗ₘ g` between the coevaluation of the tensor product pairing of $`(B, Y)`
+and $`(A, X)` and the evaluation of the tensor product pairing of $`(X', A)` and $`(Y', B)`: the
+result is the loop of {lean}`g`, with the loop {lean}`η_ A X ≫ A ◁ f ≫ ε_ X' A` of {lean}`f` acting
+on {lean}`Y` from the left, inside it. -/
 theorem coevaluation_whiskerLeft_tensorHom_evaluation {A B X X' Y Y' : C}
     [ExactPairing A X] [ExactPairing X' A] [ExactPairing B Y] [ExactPairing Y' B]
     (f : X ⟶ X') (g : Y ⟶ Y') :
@@ -160,10 +171,10 @@ theorem coevaluation_whiskerLeft_tensorHom_evaluation {A B X X' Y Y' : C}
         rw [whisker_exchange]
     _ = _ := by monoidal
 
-/-- Closing up `f ⊗ₘ g` between the coevaluation of the tensor product pairing of `(X, A)` and
-`(Y, B)` and the evaluation of the tensor product pairing of `(B, Y')` and `(A, X')`: the result is
-the loop of `f`, with the loop `η_ Y B ≫ g ▷ B ≫ ε_ B Y'` of `g` acting on `X'` from the right,
-inside it. -/
+/-- Closing up {lean}`f ⊗ₘ g` between the coevaluation of the tensor product pairing of $`(X, A)`
+and $`(Y, B)` and the evaluation of the tensor product pairing of $`(B, Y')` and $`(A, X')`: the
+result is the loop of {lean}`f`, with the loop {lean}`η_ Y B ≫ g ▷ B ≫ ε_ B Y'` of {lean}`g` acting
+on {lean}`X'` from the right, inside it. -/
 theorem coevaluation_tensorHom_whiskerRight_evaluation {A B X X' Y Y' : C}
     [ExactPairing A X'] [ExactPairing X A] [ExactPairing B Y'] [ExactPairing Y B]
     (f : X ⟶ X') (g : Y ⟶ Y') :
@@ -184,8 +195,8 @@ end ExactPairing
 
 section Naturality
 
-/-- The first zigzag identity of an exact pairing, with morphisms `c` and `b` inserted on the outer
-factors. -/
+/-- The first zigzag identity of an exact pairing, with morphisms {lean}`c` and {lean}`b` inserted
+on the outer factors. -/
 theorem _root_.Quiver.Hom.coevaluation_evaluation_tensorHom {Z X Y W : C} [ExactPairing X Y]
     (c : Z ⟶ Y) (b : Y ⟶ W) :
     Z ◁ η_ X Y ≫ (α_ Z X Y).inv ≫ ((c ⊗ₘ 𝟙 X) ⊗ₘ b) ≫ ε_ X Y ▷ W =
@@ -195,8 +206,8 @@ theorem _root_.Quiver.Hom.coevaluation_evaluation_tensorHom {Z X Y W : C} [Exact
     ExactPairing.coevaluation_evaluation_assoc, rightUnitor_naturality_assoc,
     leftUnitor_inv_naturality]
 
-/-- The second zigzag identity of an exact pairing, with morphisms `d` and `a` inserted on the
-outer factors. -/
+/-- The second zigzag identity of an exact pairing, with morphisms {lean}`d` and {lean}`a` inserted
+on the outer factors. -/
 theorem _root_.Quiver.Hom.evaluation_coevaluation_tensorHom {Z X Y W : C} [ExactPairing X Y]
     (a : X ⟶ W) (d : Z ⟶ X) :
     η_ X Y ▷ Z ≫ (α_ X Y Z).hom ≫ (a ⊗ₘ (𝟙 Y ⊗ₘ d)) ≫ W ◁ ε_ X Y =
@@ -212,15 +223,15 @@ section Adjunction
 
 variable (D Y : C) [ExactPairing D Y]
 
-/-- The unit of the adjunction `tensorLeft Y ⊣ tensorLeft D` attached to an exact pairing
-`ExactPairing D Y` inserts the coevaluation. -/
+/-- The unit of the adjunction {lean}`tensorLeft Y ⊣ tensorLeft D` attached to an exact pairing
+{lean}`ExactPairing D Y` inserts the coevaluation. -/
 @[reassoc]
 theorem tensorLeftAdjunction_unit_app (Z : C) :
     (tensorLeftAdjunction D Y).unit.app Z = (λ_ Z).inv ≫ η_ D Y ▷ Z ≫ (α_ D Y Z).hom := by
   simp [tensorLeftAdjunction, tensorLeftHomEquiv]
 
-/-- The counit of the adjunction `tensorLeft Y ⊣ tensorLeft D` attached to an exact pairing
-`ExactPairing D Y` contracts the evaluation. -/
+/-- The counit of the adjunction {lean}`tensorLeft Y ⊣ tensorLeft D` attached to an exact pairing
+{lean}`ExactPairing D Y` contracts the evaluation. -/
 @[reassoc]
 theorem tensorLeftAdjunction_counit_app (Z : C) :
     (tensorLeftAdjunction D Y).counit.app Z = (α_ Y D Z).inv ≫ ε_ D Y ▷ Z ≫ (λ_ Z).hom := by
@@ -286,7 +297,8 @@ theorem zero_whiskerRight_of_hasLeftDual (W : C) [HasLeftDual W] {X Y : C} :
     (0 : X ⟶ Y) ▷ W = 0 :=
   (tensorRight W).map_zero X Y
 
-/-- The coevaluation of an exact pairing of `X` with `Y` is nonzero when `X` is nonzero. -/
+/-- The coevaluation of an exact pairing of {lean}`X` with {lean}`Y` is nonzero when {lean}`X` is
+nonzero. -/
 theorem coevaluation_ne_zero {X Y : C} [ExactPairing X Y] (hX : ¬IsZero X) : η_ X Y ≠ 0 := by
   intro h
   have hz := ExactPairing.evaluation_coevaluation X Y
@@ -294,7 +306,8 @@ theorem coevaluation_ne_zero {X Y : C} [ExactPairing X Y] (hX : ¬IsZero X) : η
   rw [h, zero_whiskerRight_of_hasRightDual, zero_comp] at hz
   exact hX ((IsZero.of_mono_eq_zero _ hz.symm).of_iso (λ_ X).symm)
 
-/-- The evaluation of an exact pairing of `X` with `Y` is nonzero when `X` is nonzero. -/
+/-- The evaluation of an exact pairing of {lean}`X` with {lean}`Y` is nonzero when {lean}`X` is
+nonzero. -/
 theorem evaluation_ne_zero {X Y : C} [ExactPairing X Y] (hX : ¬IsZero X) : ε_ X Y ≠ 0 := by
   intro h
   have hz := ExactPairing.evaluation_coevaluation X Y
@@ -302,13 +315,13 @@ theorem evaluation_ne_zero {X Y : C} [ExactPairing X Y] (hX : ¬IsZero X) : ε_ 
   rw [h, whiskerLeft_zero_of_hasRightDual, comp_zero, comp_zero] at hz
   exact hX ((IsZero.of_mono_eq_zero _ hz.symm).of_iso (λ_ X).symm)
 
-/-- The coevaluation of an exact pairing of a zero object `X` with `Y` is zero. -/
+/-- The coevaluation of an exact pairing of a zero object {lean}`X` with {lean}`Y` is zero. -/
 theorem coevaluation_eq_zero_of_isZero_left {X Y : C} [ExactPairing X Y] (hX : IsZero X) :
     η_ X Y = 0 :=
   have := (tensorRightAdjunction X Y).isRightAdjoint
   ((tensorRight Y).map_isZero hX).eq_of_tgt _ _
 
-/-- The evaluation of an exact pairing of `X` with a zero object `Y` is zero. -/
+/-- The evaluation of an exact pairing of {lean}`X` with a zero object {lean}`Y` is zero. -/
 theorem evaluation_eq_zero_of_isZero_right {X Y : C} [ExactPairing X Y] (hY : IsZero Y) :
     ε_ X Y = 0 :=
   have := (tensorRightAdjunction X Y).isLeftAdjoint
@@ -341,22 +354,24 @@ namespace ExactPairing
 
 variable (X Y : C) [ExactPairing X Y]
 
-/-- For an exact pairing of `X` and `Y`, morphisms `X ⟶ 𝟙_ C` correspond to morphisms
-`𝟙_ C ⟶ Y`: a functional `φ` on `X` goes to the coevaluation followed by `φ`, and a morphism
-`s : 𝟙_ C ⟶ Y` goes to evaluation against `s`. It is Mathlib's
-`CategoryTheory.tensorRightHomEquiv` with both outer objects the unit, up to the unitors. -/
+/-- For an exact pairing of {lean}`X` and {lean}`Y`, morphisms $`X \longrightarrow 𝟙_C` correspond
+to morphisms $`𝟙_C \longrightarrow Y`: a functional $`\varphi` on {lean}`X` goes to the coevaluation
+followed by $`\varphi`, and a morphism $`s : 𝟙_C \longrightarrow Y` goes to evaluation against $`s`.
+It is Mathlib's {name}`CategoryTheory.tensorRightHomEquiv` with both outer objects the unit, up to
+the unitors. -/
 def homUnitEquiv : (X ⟶ 𝟙_ C) ≃ (𝟙_ C ⟶ Y) :=
   ((λ_ X).homCongr (Iso.refl _)).symm.trans
     ((tensorRightHomEquiv (𝟙_ C) X Y (𝟙_ C)).trans ((Iso.refl _).homCongr (λ_ Y)))
 
-/-- The morphism `𝟙_ C ⟶ Y` of a functional `φ : X ⟶ 𝟙_ C` applies `φ` after the
-coevaluation. -/
+/-- The morphism $`𝟙_C \longrightarrow Y` of a functional $`\varphi : X \longrightarrow 𝟙_C` applies
+{lean}`φ` after the coevaluation. -/
 @[simp]
 theorem homUnitEquiv_apply (φ : X ⟶ 𝟙_ C) :
     homUnitEquiv X Y φ = η_ X Y ≫ φ ▷ Y ≫ (λ_ Y).hom := by
   simp [homUnitEquiv, tensorRightHomEquiv, unitors_equal, unitors_inv_equal]
 
-/-- The functional `X ⟶ 𝟙_ C` of a morphism `s : 𝟙_ C ⟶ Y` is evaluation against `s`. -/
+/-- The functional $`X \longrightarrow 𝟙_C` of a morphism $`s : 𝟙_C \longrightarrow Y` is evaluation
+against {lean}`s`. -/
 @[simp]
 theorem homUnitEquiv_symm_apply (s : 𝟙_ C ⟶ Y) :
     (homUnitEquiv X Y).symm s = (λ_ X).inv ≫ s ▷ X ≫ ε_ X Y := by
@@ -366,7 +381,7 @@ end ExactPairing
 
 section HomEquiv
 
-/-- Naturality of `CategoryTheory.tensorRightHomEquiv` in its first argument. -/
+/-- Naturality of {name}`CategoryTheory.tensorRightHomEquiv` in its first argument. -/
 @[reassoc]
 theorem tensorRightHomEquiv_whiskerRight_comp {X X' Y Y' Z : C} [ExactPairing Y Y']
     (f : X ⟶ X') (g : X' ⊗ Y ⟶ Z) :
@@ -374,7 +389,8 @@ theorem tensorRightHomEquiv_whiskerRight_comp {X X' Y Y' Z : C} [ExactPairing Y 
   apply (tensorRightHomEquiv X Y Y' Z).symm.injective
   rw [Equiv.symm_apply_apply, tensorRightHomEquiv_symm_naturality, Equiv.symm_apply_apply]
 
-/-- Naturality of `(CategoryTheory.tensorRightHomEquiv _ _ _ _).symm` in its target argument. -/
+/-- Naturality of the inverse of {name}`CategoryTheory.tensorRightHomEquiv` in its target
+argument. -/
 @[reassoc]
 theorem tensorRightHomEquiv_symm_comp {X Y Y' Z Z' : C} [ExactPairing Y Y']
     (f : X ⟶ Z ⊗ Y') (g : Z ⟶ Z') :
@@ -383,9 +399,9 @@ theorem tensorRightHomEquiv_symm_comp {X Y Y' Z Z' : C} [ExactPairing Y Y']
   apply (tensorRightHomEquiv X Y Y' Z').injective
   rw [tensorRightHomEquiv_naturality, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- Dinaturality of `CategoryTheory.tensorRightHomEquiv` in the dualized object: precomposing
-`g : X ⊗ Y' ⟶ Z` with `X ◁ f` corresponds under `tensorRightHomEquiv` to postcomposing with
-`Z ◁ fᘁ`. -/
+/-- Dinaturality of {name}`CategoryTheory.tensorRightHomEquiv` in the dualized object: precomposing
+$`g : X \otimes Y' \longrightarrow Z` with {lean}`X ◁ f` corresponds under
+{name}`tensorRightHomEquiv` to postcomposing with {lean}`Z ◁ fᘁ`. -/
 @[reassoc]
 theorem tensorRightHomEquiv_whiskerLeft_comp {X Y Y' Z : C} [HasRightDual Y] [HasRightDual Y']
     (f : Y ⟶ Y') (g : X ⊗ Y' ⟶ Z) :
@@ -399,9 +415,10 @@ theorem tensorRightHomEquiv_whiskerLeft_comp {X Y Y' Z : C} [HasRightDual Y] [Ha
     _ = 𝟙 _ ⊗≫ X ◁ η_ Y' Y'ᘁ ⊗≫ ((X ⊗ Y') ◁ fᘁ ≫ g ▷ Yᘁ) := by monoidal
     _ = _ := by rw [whisker_exchange]; monoidal
 
-/-- Inserting the coevaluation of `T'` and `T` before the Frobenius reciprocity
-`CategoryTheory.tensorLeftHomEquiv` through `S'` is inserting the coevaluation of `S'` and `S`
-before the Frobenius reciprocity `CategoryTheory.tensorRightHomEquiv` through `T'`. -/
+/-- Inserting the coevaluation of {lean}`T'` and {lean}`T` before the Frobenius reciprocity
+{name}`CategoryTheory.tensorLeftHomEquiv` through {lean}`S'` is inserting the coevaluation of
+{lean}`S'` and {lean}`S` before the Frobenius reciprocity {name}`CategoryTheory.tensorRightHomEquiv`
+through {lean}`T'`. -/
 @[reassoc]
 theorem coevaluation_whiskerRight_tensorLeftHomEquiv {S S' T T' U : C} [ExactPairing S' S]
     [ExactPairing T' T] (h : S ⊗ T' ⟶ U) :
@@ -420,8 +437,9 @@ theorem coevaluation_whiskerRight_tensorLeftHomEquiv {S S' T T' U : C} [ExactPai
 
 end HomEquiv
 
-/-- For `φ : R ≅ 𝟙_ C` and a pairing of `Rᘁ` and `R` normalized by `η_ Rᘁ R ≫ ε_ R Rᘁ = 𝟙`,
-contracting `R` with the right adjoint mate `φ.homᘁ : 𝟙_ C ⟶ Rᘁ` through the pairing is `φ`. -/
+/-- For $`\varphi : R \cong 𝟙_C` and a pairing of {lean}`Rᘁ` and {lean}`R` normalized by
+{lean}`η_ (Rᘁ : C) R ≫ ε_ R Rᘁ = 𝟙 _`, contracting {lean}`R` with the right adjoint mate
+{lean}`φ.homᘁ : 𝟙_ C ⟶ Rᘁ` through the pairing is {lean}`φ`. -/
 @[reassoc]
 theorem whiskerLeft_rightAdjointMate_comp_evaluation {R : C} [HasRightDual R]
     [P : ExactPairing Rᘁ R] (φ : R ≅ 𝟙_ C) (hP : η_ (Rᘁ : C) R ≫ ε_ R Rᘁ = 𝟙 (𝟙_ C)) :

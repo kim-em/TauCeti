@@ -10,36 +10,41 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Lazard
 import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Colimits
 import TauCeti.CategoryTheory.Preadditive.ModCat.Grothendieck
 import TauCeti.CategoryTheory.Preadditive.ModCat.Presentable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure epimorphisms and the Lazard–Govorov characterization of flat modules
 
-A morphism `p : L ⟶ M` of modules over a preadditive category is a pure epimorphism
-(`TauCeti.ModCat.IsPureEpi`) if every morphism from a finitely presented module to `M` lifts
-along `p`. Lifting from representables makes `p` an epimorphism. A pure epimorphism with flat
-source has flat target, and every epimorphism onto a flat module is pure, because maps from
+A morphism $`p : L \longrightarrow M` of modules over a preadditive category is a pure epimorphism
+({forward}`TauCeti.ModCat.IsPureEpi`) if every morphism from a finitely presented module to $`M`
+lifts along $`p`. Lifting from representables makes $`p` an epimorphism. A pure epimorphism with
+flat source has flat target, and every epimorphism onto a flat module is pure, because maps from
 finitely presented modules into a flat module factor through finite free modules. Over an
-essentially small source this characterizes flatness, using an epimorphism from a projective
-module.
+essentially small source this characterizes flatness, using an epimorphism from a projective module.
 
-For a short exact sequence `0 ⟶ K ⟶ L ⟶ M ⟶ 0`, the map `L ⟶ M` is a pure epimorphism exactly
-when `K ⟶ L` is `ℵ₀`-pure in the sense of Mathlib's `IsCardinalPure`. Over an essentially small
-source the finitely presentable modules are those with a finite presentation by representables,
-so both conditions are lifting conditions against finite presentations.
+For a short exact sequence
+$`0 \longrightarrow K \longrightarrow L \longrightarrow M \longrightarrow 0`, the map
+$`L \longrightarrow M` is a pure epimorphism exactly when $`K \longrightarrow L` is
+{forward_lean}`ℵ₀`-pure in the sense of Mathlib's {name}`CategoryTheory.IsCardinalPure`. Over an
+essentially small source the finitely presentable modules are those with a finite presentation by
+representables, so both conditions are lifting conditions against finite presentations.
 
-Finally, `TauCeti.ModCat.flat_lazard_tfae` collects the characterizations of flatness by
-finite-free factorization, filteredness of `FiniteFreeOver F`, small filtered colimits of finite
-free modules, and purity of epimorphisms.
+Finally, {forward}`TauCeti.ModCat.flat_lazard_tfae` collects the characterizations of flatness by
+finite-free factorization, filteredness of
+{forward_lean (ns := TauCeti.ModCat)}`FiniteFreeOver F`, small filtered colimits of finite free
+modules, and purity of epimorphisms.
 
 ## References
 
-* D. Lazard, *Autour de la platitude*, Bull. Soc. Math. France 97 (1969), 81–128, Chapter I,
+* D. Lazard, _Autour de la platitude_, Bull. Soc. Math. France 97 (1969), 81–128, Chapter I,
   Théorème 1.2 and Corollaire 1.3, pp. 84–85 (finite-free factorization, filtered colimits and
   purity of surjections onto a flat module), and Lemme 2.2 and Théorème 2.3 (i) ⇔ (ii),
   pp. 86–87 (purity of the injection and lifting from finitely presented modules).
-* B. Stenström, *Purity in functor categories*, J. Algebra 8 (1968), 352–361, §2, Definition of
+* B. Stenström, _Purity in functor categories_, J. Algebra 8 (1968), 352–361, §2, Definition of
   pure sequences and flat objects and Lemma 8 (a) ⇔ (c), p. 354.
-* W. Crawley-Boevey, *Locally finitely presented additive categories*, Comm. Algebra 22 (1994),
+* W. Crawley-Boevey, _Locally finitely presented additive categories_, Comm. Algebra 22 (1994),
   1641–1674, §1.3, p. 1646.
 -/
 
@@ -53,11 +58,11 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A morphism `p : L ⟶ M` of modules is a *pure epimorphism* if every morphism from a finitely
-presented module to `M` lifts along `p`. Such a morphism is an epimorphism
-(`TauCeti.ModCat.IsPureEpi.epi`). -/
+/-- A morphism $`p : L \longrightarrow M` of modules is a _pure epimorphism_ if every morphism from
+a finitely presented module to {lean}`M` lifts along {lean}`p`. Such a morphism is an epimorphism
+({forward}`TauCeti.ModCat.IsPureEpi.epi`). -/
 structure IsPureEpi {L M : ModCat.{v} C} (p : L ⟶ M) : Prop where
-  /-- Every morphism from a finitely presented module lifts along `p`. -/
+  /-- Every morphism from a finitely presented module lifts along {lean}`p`. -/
   exists_lift ⦃P : ModCat.{v} C⦄ (hP : IsFinitelyPresentedFunctor P.obj) (φ : P ⟶ M) :
     ∃ ψ : P ⟶ L, ψ ≫ p = φ
 
@@ -77,9 +82,9 @@ theorem epi (hp : IsPureEpi p) : Epi p := by
 theorem of_isSplitEpi [IsSplitEpi p] : IsPureEpi p :=
   ⟨fun _ _ φ ↦ ⟨φ ≫ section_ p, by simp⟩⟩
 
-/-- A morphism `φ` from a finitely presented module that vanishes on a morphism `t` from a
-finitely generated module lifts along a pure epimorphism to a morphism that still vanishes on
-`t`. -/
+/-- A morphism {lean}`φ` from a finitely presented module that vanishes on a morphism {lean}`t` from
+a finitely generated module lifts along a pure epimorphism to a morphism that still vanishes on
+{lean}`t`. -/
 theorem exists_lift_of_comp_eq_zero (hp : IsPureEpi p) {X Y : ModCat.{v} C}
     (hX : IsFinitelyGeneratedFunctor X.obj) (hY : IsFinitelyPresentedFunctor Y.obj) (t : X ⟶ Y)
     (φ : Y ⟶ M) (h : t ≫ φ = 0) : ∃ ψ : Y ⟶ L, ψ ≫ p = φ ∧ t ≫ ψ = 0 := by
@@ -117,7 +122,7 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0
 variable {S : ShortComplex (ModCat.{v} C)}
 
 /-- In a short exact sequence over an essentially small preadditive category, if the second map
-is a pure epimorphism, then the first map is `ℵ₀`-pure. -/
+is a pure epimorphism, then the first map is {forward_lean}`ℵ₀`-pure. -/
 theorem IsPureEpi.isCardinalPure [EssentiallySmall.{v} C] (hS : S.ShortExact)
     (hp : IsPureEpi S.g) : IsCardinalPure Cardinal.aleph0.{v} S.f where
   exists_of_commSq {X' Y' t l r} hX' hY' sq := by
@@ -129,8 +134,8 @@ theorem IsPureEpi.isCardinalPure [EssentiallySmall.{v} C] (hS : S.ShortExact)
     refine ⟨hS.exact.lift (r - ψ) (by simp [hψ]), (cancel_mono S.f).mp ?_⟩
     simp [sq.w, htψ]
 
-/-- If the first map of an exact sequence with epimorphic second map is `ℵ₀`-pure, then the
-second map is a pure epimorphism. -/
+/-- If the first map of an exact sequence with epimorphic second map is {forward_lean}`ℵ₀`-pure,
+then the second map is a pure epimorphism. -/
 theorem isPureEpi_of_isCardinalPure (hS : S.Exact) [Epi S.g]
     [IsCardinalPure Cardinal.aleph0.{v} S.f] : IsPureEpi S.g := by
   refine ⟨fun P hP φ ↦ ?_⟩
@@ -153,7 +158,7 @@ theorem isPureEpi_of_isCardinalPure (hS : S.Exact) [Epi S.g]
     S.zero, comp_zero, sub_zero]
 
 /-- In a short exact sequence over an essentially small preadditive category, the second map is a
-pure epimorphism exactly when the first map is `ℵ₀`-pure. -/
+pure epimorphism exactly when the first map is {forward_lean}`ℵ₀`-pure. -/
 theorem isPureEpi_iff_isCardinalPure [EssentiallySmall.{v} C] (hS : S.ShortExact) :
     IsPureEpi S.g ↔ IsCardinalPure Cardinal.aleph0.{v} S.f := by
   have := hS.epi_g
@@ -161,11 +166,11 @@ theorem isPureEpi_iff_isCardinalPure [EssentiallySmall.{v} C] (hS : S.ShortExact
 
 end CardinalPure
 
-/-- **Lazard–Govorov theorem and purity.** Over an essentially small preadditive category, the
-following conditions on a module `F` are equivalent: `F` is flat; every morphism from a finitely
-presented module to `F` factors through a finite free module; the category of finite free modules
-over `F` is filtered; `F` is a small filtered colimit of finite free modules; and every
-epimorphism onto `F` is pure. -/
+/-- *Lazard–Govorov theorem and purity.* Over an essentially small preadditive category, the
+following conditions on a module {lean}`F` are equivalent: {lean}`F` is flat; every morphism from a
+finitely presented module to {lean}`F` factors through a finite free module; the category of finite
+free modules over {lean}`F` is filtered; {lean}`F` is a small filtered colimit of finite free
+modules; and every epimorphism onto {lean}`F` is pure. -/
 theorem flat_lazard_tfae [EssentiallySmall.{v} C] (F : ModCat.{v} C) :
     List.TFAE
       [F.Flat,

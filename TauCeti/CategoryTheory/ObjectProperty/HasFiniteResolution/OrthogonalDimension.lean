@@ -11,16 +11,18 @@ public import TauCeti.CategoryTheory.ObjectProperty.HasFiniteResolution.ExtOrtho
 
 import TauCeti.CategoryTheory.Abelian.Injective.Dimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite resolutions by Ext orthogonals and homological dimension
 
-Suppose each object of `W` has projective dimension at most `n` and every object embeds in
-an object of the positive right Ext orthogonal of `W`. Then every object admits a length-`n`
+Suppose each object of $`W` has projective dimension at most $`n` and every object embeds in
+an object of the positive right Ext orthogonal of $`W`. Then every object admits a length-$`n`
 coresolution by objects of that orthogonal.
 
-If every object admits a length-`n` coresolution by `W`, then every object in the positive
-left Ext orthogonal of `W` has projective dimension at most `n`. Combining the two results,
-the projective dimension bound on `W` passes to the left orthogonal of its right
+If every object admits a length-$`n` coresolution by $`W`, then every object in the positive
+left Ext orthogonal of $`W` has projective dimension at most $`n`. Combining the two results,
+the projective dimension bound on $`W` passes to the left orthogonal of its right
 orthogonal under the embedding hypothesis. We also prove the dual statements for
 injective dimension and resolutions.
 -/
@@ -36,9 +38,9 @@ namespace CategoryTheory.ObjectProperty
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   (W : ObjectProperty C) {n : ℕ}
 
-/-- If objects satisfying `W` have injective dimension at most `n` and every object is a
-quotient of an object in the positive left Ext orthogonal of `W`, then every object has a
-length-`n` resolution in that orthogonal. -/
+/-- If objects satisfying {lean}`W` have injective dimension at most {lean}`n` and every object is a
+quotient of an object in the positive left Ext orthogonal of {lean}`W`, then every object has a
+length-{lean}`n` resolution in that orthogonal. -/
 theorem hasFiniteResolutionOfLength_positiveExtLeftOrthogonal
     (hepi : ∀ M : C, ∃ (Y : C) (p : Y ⟶ M), W.positiveExtLeftOrthogonal.{w} Y ∧ Epi p)
     (hd : ∀ X : C, W X → HasInjectiveDimensionLE X n) (M : C) :
@@ -65,9 +67,9 @@ theorem hasFiniteResolutionOfLength_positiveExtLeftOrthogonal
           (positiveExtLeftOrthogonal_iff.1 hY j)
           (hM (j + 1) (Nat.succ_le_succ hj))
 
-/-- If objects satisfying `W` have projective dimension at most `n` and every object embeds in
-the positive right Ext orthogonal of `W`, then every object has a length-`n` coresolution in that
-orthogonal. -/
+/-- If objects satisfying {lean}`W` have projective dimension at most {lean}`n` and every object
+embeds in the positive right Ext orthogonal of {lean}`W`, then every object has a length-{lean}`n`
+coresolution in that orthogonal. -/
 theorem hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal
     (hmono : ∀ M : C, ∃ (Y : C) (i : M ⟶ Y), W.positiveExtRightOrthogonal.{w} Y ∧ Mono i)
     (hd : ∀ X : C, W X → HasProjectiveDimensionLE X n) (M : C) :
@@ -81,8 +83,9 @@ theorem hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal
     rwa [W.positiveExtLeftOrthogonal_op.{w}, op_iff, Opposite.unop_op]
   · exact fun X hX ↦ (hasInjectiveDimensionLE_op_iff X.unop n).2 (hd X.unop hX)
 
-/-- If every object has a length-`n` resolution by objects satisfying `W`, then each object
-in the positive right Ext orthogonal of `W` has injective dimension at most `n`. -/
+/-- If every object has a length-{lean}`n` resolution by objects satisfying {lean}`W`, then each
+object in the positive right Ext orthogonal of {lean}`W` has injective dimension at most {lean}`n`.
+-/
 theorem hasInjectiveDimensionLE_of_hasFiniteResolutionOfLength
     (h : ∀ M : C, W.hasFiniteResolutionOfLength n M)
     {X : C} (hX : W.positiveExtRightOrthogonal.{w} X) : HasInjectiveDimensionLE X n :=
@@ -90,8 +93,9 @@ theorem hasInjectiveDimensionLE_of_hasFiniteResolutionOfLength
     (W.positiveExtRightOrthogonal.extLeftOrthogonal_of_hasFiniteResolutionOfLength (h M)
       W.le_positiveExtLeftOrthogonal_positiveExtRightOrthogonal hj) hX e
 
-/-- If every object has a length-`n` coresolution by objects satisfying `W`, then each object
-in the positive left Ext orthogonal of `W` has projective dimension at most `n`. -/
+/-- If every object has a length-{lean}`n` coresolution by objects satisfying {lean}`W`, then each
+object in the positive left Ext orthogonal of {lean}`W` has projective dimension at most {lean}`n`.
+-/
 theorem hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength
     (h : ∀ M : C, W.op.hasFiniteResolutionOfLength n (op M))
     {X : C} (hX : W.positiveExtLeftOrthogonal.{w} X) : HasProjectiveDimensionLE X n := by
@@ -100,7 +104,7 @@ theorem hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength
     W.op.hasInjectiveDimensionLE_of_hasFiniteResolutionOfLength (fun M ↦ h M.unop) ?_
   rwa [W.positiveExtRightOrthogonal_op.{w}, op_iff, Opposite.unop_op]
 
-/-- A projective dimension bound on `W` passes to the left orthogonal of its right orthogonal
+/-- A projective dimension bound on {lean}`W` passes to the left orthogonal of its right orthogonal
 if every object embeds in an object of the right orthogonal. -/
 theorem hasProjectiveDimensionLE_of_positiveExtLeftOrthogonal_positiveExtRightOrthogonal
     (hmono : ∀ M : C, ∃ (Y : C) (i : M ⟶ Y), W.positiveExtRightOrthogonal.{w} Y ∧ Mono i)
@@ -110,7 +114,7 @@ theorem hasProjectiveDimensionLE_of_positiveExtLeftOrthogonal_positiveExtRightOr
   W.positiveExtRightOrthogonal.{w}.hasProjectiveDimensionLE_of_hasFiniteCoresolutionOfLength.{w}
     (W.hasFiniteCoresolutionOfLength_positiveExtRightOrthogonal hmono hd) hX
 
-/-- An injective dimension bound on `W` passes to the right orthogonal of its left orthogonal
+/-- An injective dimension bound on {lean}`W` passes to the right orthogonal of its left orthogonal
 if every object is a quotient of an object of the left orthogonal. -/
 theorem hasInjectiveDimensionLE_of_positiveExtRightOrthogonal_positiveExtLeftOrthogonal
     (hepi : ∀ M : C, ∃ (Y : C) (p : Y ⟶ M), W.positiveExtLeftOrthogonal.{w} Y ∧ Epi p)

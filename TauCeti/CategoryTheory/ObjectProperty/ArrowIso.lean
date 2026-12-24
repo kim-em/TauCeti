@@ -7,16 +7,21 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of isomorphic arrows
 
-Let `S` be a property of objects closed under isomorphisms. If two arrows `f` and `f'` are
-isomorphic, then the kernel of `f` satisfies `S` exactly when the kernel of `f'` does, and likewise
-for the cokernels (`CategoryTheory.ObjectProperty.prop_kernel_of_arrowIso`,
-`CategoryTheory.ObjectProperty.prop_cokernel_of_arrowIso`): the isomorphism of arrows induces
-isomorphisms `kernel f ≅ kernel f'` and `cokernel f ≅ cokernel f'` (`kernel.mapIso`,
-`cokernel.mapIso`).
+Let $`S` be a property of objects closed under isomorphisms. If two arrows $`f` and $`f'` are
+isomorphic, then the kernel of $`f` satisfies $`S` exactly when the kernel of $`f'` does, and
+likewise for the cokernels ({forward}`CategoryTheory.ObjectProperty.prop_kernel_of_arrowIso`,
+{forward}`CategoryTheory.ObjectProperty.prop_cokernel_of_arrowIso`): the isomorphism of arrows
+induces isomorphisms $`\operatorname{kernel}(f) \cong \operatorname{kernel}(f')` and
+$`\operatorname{cokernel}(f) \cong \operatorname{cokernel}(f')`
+({name (full := CategoryTheory.Limits.kernel.mapIso)}`kernel.mapIso`,
+{name (full := CategoryTheory.Limits.cokernel.mapIso)}`cokernel.mapIso`).
 -/
 
 public section

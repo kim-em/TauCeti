@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import TauCeti.CategoryTheory.Monoidal.Mod.InternalHom
 
+set_option doc.verso true
+
 /-!
 # Tensor actions on internal module categories
 
@@ -18,7 +20,7 @@ braiding. Passing to the monoidal opposite gives the left action on right intern
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §7.8.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §7.8.
 -/
 
 public section

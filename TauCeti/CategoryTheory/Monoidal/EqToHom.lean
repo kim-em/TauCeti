@@ -6,37 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of transports along object equalities
 
-The tensor product of two morphisms `eqToHom h` and `eqToHom h'` is the transport along the induced
-equality of tensor products, and whiskering by a morphism commutes with such transports of the
-tensor factors. This complements Mathlib's `MonoidalCategory.whiskerLeft_eqToHom` and
-`MonoidalCategory.eqToHom_whiskerRight`, which treat whiskering by a transport.
+The tensor product of two morphisms $`\operatorname{eqToHom}(h)` and $`\operatorname{eqToHom}(h')`
+is the transport along the induced equality of tensor products, and whiskering by a morphism
+commutes with such transports of the tensor factors. This complements Mathlib's
+{name (full := CategoryTheory.MonoidalCategory.whiskerLeft_eqToHom)}`MonoidalCategory.whiskerLeft_eqToHom`
+and
+{name (full := CategoryTheory.MonoidalCategory.eqToHom_whiskerRight)}`MonoidalCategory.eqToHom_whiskerRight`,
+which treat whiskering by a transport.
 
-The inverse tensor comparison of an oplax monoidal functor `F`, followed by the image under `F` of
+The inverse tensor comparison of an oplax monoidal functor $`F`, followed by the image under $`F` of
 a morphism out of a tensor product, is unchanged when the factors and the target are transported
-along object equalities. In particular, the inverse of an invertible tensor comparison `δ F a b`
-followed by `F` applied to a transport of `a ⊗ b` is the transport of `F a ⊗ F b` followed by the
-inverse tensor comparison at the transported factors.
+along object equalities. In particular, the inverse of an invertible tensor comparison
+$`\delta F a b` followed by $`F` applied to a transport of $`a \otimes b` is the transport of
+$`F a \otimes F b` followed by the inverse tensor comparison at the transported factors.
 
 ## Main results
 
-* `TauCeti.tensorHom_heq`: tensoring morphisms respects object equalities and heterogeneous
+* {forward}`TauCeti.tensorHom_heq`: tensoring morphisms respects object equalities and heterogeneous
   equalities of morphisms.
-* `TauCeti.eqToHom_tensorHom_eqToHom`: `eqToHom h ⊗ₘ eqToHom h' = eqToHom _`.
-* `TauCeti.eqToIso_tensorIso_eqToIso`: `eqToIso h ⊗ᵢ eqToIso h' = eqToIso _`.
-* `TauCeti.whiskerRight_comp_tensorHom_eqToHom` and `TauCeti.whiskerLeft_comp_tensorHom_eqToHom`:
-  whiskering by a morphism commutes with transports of the tensor factors.
-* `CategoryTheory.Functor.eqToHom_conjugate_inv_δ_comp_map`: transporting
-  `inv (δ F M N) ≫ F.map φ` along equalities `M = M'`, `N = N'` and `P = P'` gives
-  `inv (δ F M' N') ≫ F.map ψ`, where `ψ` is the transport of `φ`;
-* `CategoryTheory.Functor.inv_δ_comp_map_eqToHom`: transporting `inv (δ F a b)` along `a = a'`
-  and `b = b'`;
-* `CategoryTheory.Functor.map_comp_eq_iff_of_eqToHom_conjugate_tensor`: along an oplax monoidal
-  functor with invertible `δ`, a square between `eqToHom`-conjugated binary morphisms commutes if
-  and only if the corresponding square of images under the functor does.
+* {forward}`TauCeti.eqToHom_tensorHom_eqToHom`:
+  $`\operatorname{eqToHom}(h) \otimes_m \operatorname{eqToHom}(h') = \operatorname{eqToHom}(\_)`.
+* {forward}`TauCeti.eqToIso_tensorIso_eqToIso`:
+  $`\operatorname{eqToIso}(h) \otimes_i \operatorname{eqToIso}(h') = \operatorname{eqToIso}(\_)`.
+* {forward}`TauCeti.whiskerRight_comp_tensorHom_eqToHom` and
+  {forward}`TauCeti.whiskerLeft_comp_tensorHom_eqToHom`: whiskering by a morphism commutes with
+  transports of the tensor factors.
+* {forward}`CategoryTheory.Functor.eqToHom_conjugate_inv_δ_comp_map`: transporting
+  $`\operatorname{inv}(\delta(F, M, N)) \gg F(\varphi)` along equalities $`M = M'`, $`N = N'` and
+  $`P = P'` gives $`\operatorname{inv}(\delta(F, M', N')) \gg F(\psi)`, where $`\psi` is the
+  transport of $`\varphi`;
+* {forward}`CategoryTheory.Functor.inv_δ_comp_map_eqToHom`: transporting
+  $`\operatorname{inv}(\delta(F, a, b))` along $`a = a'` and $`b = b'`;
+* {forward}`CategoryTheory.Functor.map_comp_eq_iff_of_eqToHom_conjugate_tensor`: along an oplax
+  monoidal functor with invertible $`\delta`, a square between
+  {name}`CategoryTheory.eqToHom`-conjugated binary morphisms commutes if and only if the
+  corresponding square of images under the functor does.
 -/
 
 public section
@@ -77,8 +88,8 @@ theorem eqToIso_tensorIso_eqToIso {X X' Y Y' : C} (h : X = X') (h' : Y = Y') :
     (eqToIso h ⊗ᵢ eqToIso h') = eqToIso (congrArg₂ (· ⊗ ·) h h') :=
   Iso.ext (eqToHom_tensorHom_eqToHom h h')
 
-/-- Whiskering a morphism `g : A ⟶ B` on the right commutes with transports of the tensor factors
-along equalities of objects. -/
+/-- Whiskering a morphism $`g : A \longrightarrow B` on the right commutes with transports of the
+tensor factors along equalities of objects. -/
 theorem whiskerRight_comp_tensorHom_eqToHom {A A' B B' K K' : C} (hA : A = A') (hB : B = B')
     (hK : K = K') (g : A ⟶ B) :
     g ▷ K ≫ (eqToHom hB ⊗ₘ eqToHom hK) =
@@ -86,8 +97,8 @@ theorem whiskerRight_comp_tensorHom_eqToHom {A A' B B' K K' : C} (hA : A = A') (
   subst hA hB hK
   simp
 
-/-- Whiskering a morphism `g : A ⟶ B` on the left commutes with transports of the tensor factors
-along equalities of objects. -/
+/-- Whiskering a morphism $`g : A \longrightarrow B` on the left commutes with transports of the
+tensor factors along equalities of objects. -/
 theorem whiskerLeft_comp_tensorHom_eqToHom {L L' A A' B B' : C} (hL : L = L') (hA : A = A')
     (hB : B = B') (g : A ⟶ B) :
     L ◁ g ≫ (eqToHom hL ⊗ₘ eqToHom hB) =
@@ -101,10 +112,12 @@ namespace CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The inverse tensor comparison of an oplax monoidal functor `F`, followed by the image under `F`
-of a morphism `φ : M ⊗ N ⟶ P`, is unchanged when `M`, `N` and `P` are transported along object
-equalities: transporting `φ` to `ψ : M' ⊗ N' ⟶ P'` transports `inv (δ F M N) ≫ F.map φ` to
-`inv (δ F M' N') ≫ F.map ψ`. -/
+/-- The inverse tensor comparison of an oplax monoidal functor {lean}`F`, followed by the image
+under {lean}`F` of a morphism $`\varphi : M \otimes N \longrightarrow P`, is unchanged when
+{lean}`M`, {lean}`N` and {lean}`P` are transported along object equalities: transporting {lean}`φ`
+to $`\psi : M' \otimes N' \longrightarrow P'` transports
+$`\operatorname{inv}(\delta(F, M, N)) \gg F(\varphi)` to
+$`\operatorname{inv}(\delta(F, M', N')) \gg F(\psi)`. -/
 theorem eqToHom_conjugate_inv_δ_comp_map {D : Type*} [Category* D] [MonoidalCategory D]
     (F : C ⥤ D) [F.OplaxMonoidal] {M M' N N' P P' : C} (hM : M = M') (hN : N = N') (hP : P = P')
     [IsIso (δ F M N)] [IsIso (δ F M' N')] (φ : M ⊗ N ⟶ P) (ψ : M' ⊗ N' ⟶ P')
@@ -126,10 +139,11 @@ theorem inv_δ_comp_map_eqToHom {D : Type*} [Category* D] [MonoidalCategory D] (
   subst ha hb
   simp
 
-/-- For an oplax monoidal functor `F` with invertible tensor comparison `δ`, consider
-`eqToHom`-conjugated images `μB`, `μA` of binary morphisms `mB : B₁ ⊗ B₂ ⟶ B₃` and
-`mA : A₁ ⊗ A₂ ⟶ A₃` and `ψᵢ` of morphisms `fᵢ`. Then `F.map (mB ≫ f₃) = F.map ((f₁ ⊗ₘ f₂) ≫ mA)`
-if and only if the square `μB ≫ ψ₃ = (ψ₁ ⊗ₘ ψ₂) ≫ μA` commutes. -/
+/-- For an oplax monoidal functor {lean}`F` with invertible tensor comparison {name}`δ`, consider
+{name}`eqToHom`-conjugated images {lean}`μB`, {lean}`μA` of binary morphisms
+{lean}`mB : B₁ ⊗ B₂ ⟶ B₃` and {lean}`mA : A₁ ⊗ A₂ ⟶ A₃` and $`\psi_i` of morphisms $`f_i`. Then
+{lean}`F.map (mB ≫ f₃) = F.map ((f₁ ⊗ₘ f₂) ≫ mA)` if and only if the square
+{lean}`μB ≫ ψ₃ = (ψ₁ ⊗ₘ ψ₂) ≫ μA` commutes. -/
 theorem map_comp_eq_iff_of_eqToHom_conjugate_tensor {D : Type*} [Category* D]
     [MonoidalCategory D] (F : C ⥤ D) [F.OplaxMonoidal]
     {B₁ B₂ B₃ A₁ A₂ A₃ : C}

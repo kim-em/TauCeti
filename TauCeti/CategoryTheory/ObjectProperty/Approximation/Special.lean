@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
 public import TauCeti.CategoryTheory.ObjectProperty.Approximation
 import TauCeti.Algebra.Homology.Ext.Realization
 
+set_option doc.verso true
+
 /-!
 # Special approximations and double Ext orthogonals
 
@@ -28,7 +30,7 @@ The dual statements concern relative cogenerators.
 
 ## References
 
-* Henning Krause, *Homological Theory of Representations* (2021), Lemma 7.1.14.
+* Henning Krause, _Homological Theory of Representations_ (2021), Lemma 7.1.14.
 -/
 
 public section
@@ -68,8 +70,9 @@ section Relative
 
 variable (W : ObjectProperty C) [W.IsStableUnderRetracts]
 
-/-- If every object of `Q` is a quotient of an object of the retract-closed class `W` with
-kernel in `P`, then every object of `Q` left orthogonal to `P` in degree one belongs to `W`. -/
+/-- If every object of {lean}`Q` is a quotient of an object of the retract-closed class {lean}`W`
+with kernel in {lean}`P`, then every object of {lean}`Q` left orthogonal to {lean}`P` in degree one
+belongs to {lean}`W`. -/
 theorem extLeftOrthogonal_one_inf_le_of_exists_epi {P Q : ObjectProperty C}
     (hstep : ∀ ⦃Y⦄, Q Y → ∃ (B : C) (p : B ⟶ Y), W B ∧ Epi p ∧ P (kernel p)) :
     P.extLeftOrthogonal.{w} 1 ⊓ Q ≤ W := by
@@ -79,8 +82,9 @@ theorem extLeftOrthogonal_one_inf_le_of_exists_epi {P Q : ObjectProperty C}
     (extLeftOrthogonal_iff.1 hX hK _)
   exact W.prop_of_retract ⟨s, p, hs⟩ hB
 
-/-- If every object of `Q` embeds in an object of the retract-closed class `W` with
-cokernel in `P`, then every object of `Q` right orthogonal to `P` in degree one belongs to `W`. -/
+/-- If every object of {lean}`Q` embeds in an object of the retract-closed class {lean}`W` with
+cokernel in {lean}`P`, then every object of {lean}`Q` right orthogonal to {lean}`P` in degree one
+belongs to {lean}`W`. -/
 theorem extRightOrthogonal_one_inf_le_of_exists_mono {P Q : ObjectProperty C}
     (hstep : ∀ ⦃Y⦄, Q Y → ∃ (B : C) (i : Y ⟶ B), W B ∧ Mono i ∧ P (cokernel i)) :
     P.extRightOrthogonal.{w} 1 ⊓ Q ≤ W := by

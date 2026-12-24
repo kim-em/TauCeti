@@ -7,34 +7,40 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.AdditiveGenerator
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.AdditiveClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive generators of Krull-Schmidt categories
 
-In a Krull-Schmidt category, `G` is an additive generator exactly when every indecomposable object
-is a direct summand of `G`: by `TauCeti.additiveClosure_iff_forall_indecomposable`, an object lies
-in `add G` exactly when its indecomposable direct summands are direct summands of `G`. A biproduct
-of objects representing every indecomposable object is then an additive generator, and a
-Krull-Schmidt category has an additive generator exactly when it has finitely many indecomposable
-objects up to isomorphism.
+In a Krull-Schmidt category, $`G` is an additive generator exactly when every indecomposable object
+is a direct summand of $`G`: by {name}`TauCeti.additiveClosure_iff_forall_indecomposable`, an object
+lies in $`\operatorname{add}(G)` exactly when its indecomposable direct summands are direct summands
+of $`G`. A biproduct of objects representing every indecomposable object is then an additive
+generator, and a Krull-Schmidt category has an additive generator exactly when it has finitely many
+indecomposable objects up to isomorphism.
 
-Outside Krull-Schmidt categories neither condition implies the other. In a nonzero category with
-no indecomposable objects, `0` has every indecomposable object as a direct summand but is not an
-additive generator. Among the finitely generated projective modules over `ℤ[√-5]`, the ring is an
-additive generator, but a non-principal ideal is indecomposable and not a direct summand of it.
+Outside Krull-Schmidt categories neither condition implies the other. In a nonzero category with no
+indecomposable objects, $`0` has every indecomposable object as a direct summand but is not an
+additive generator. Among the finitely generated projective modules over $`\mathbb{Z}[\sqrt{-}5]`,
+the ring is an additive generator, but a non-principal ideal is indecomposable and not a direct
+summand of it.
 
 ## Main results
 
-* `TauCeti.isAdditiveGenerator_iff_forall_indecomposable`: in a Krull-Schmidt category, `G` is an
-  additive generator exactly when every indecomposable object is a direct summand of `G`.
-* `TauCeti.isAdditiveGenerator_biproduct`: in a Krull-Schmidt category, a biproduct of objects
-  representing every indecomposable object is an additive generator.
-* `TauCeti.exists_isAdditiveGenerator_iff`: a Krull-Schmidt category has an additive generator
-  exactly when finitely many objects represent every indecomposable object up to isomorphism.
+* {forward}`TauCeti.isAdditiveGenerator_iff_forall_indecomposable`: in a Krull-Schmidt category,
+  $`G` is an additive generator exactly when every indecomposable object is a direct summand of
+  $`G`.
+* {forward}`TauCeti.isAdditiveGenerator_biproduct`: in a Krull-Schmidt category, a biproduct of
+  objects representing every indecomposable object is an additive generator.
+* {forward}`TauCeti.exists_isAdditiveGenerator_iff`: a Krull-Schmidt category has an additive
+  generator exactly when finitely many objects represent every indecomposable object up to
+  isomorphism.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995).
 -/
 
@@ -57,15 +63,15 @@ theorem IsAdditiveGenerator.nonempty_retract [IsKrullSchmidt C] {G : C}
   have := (IsKrullSchmidt.indecomposable_iff_isLocalRing_end X).1 hX
   additiveClosure_iff_nonempty_retract.1 (hG.additiveClosure X)
 
-/-- **Additive generators of a Krull-Schmidt category**: `G` is an additive generator exactly when
-every indecomposable object is a direct summand of `G`. -/
+/-- *Additive generators of a Krull-Schmidt category*: {lean}`G` is an additive generator exactly
+when every indecomposable object is a direct summand of {lean}`G`. -/
 theorem isAdditiveGenerator_iff_forall_indecomposable [IsKrullSchmidt C] {G : C} :
     IsAdditiveGenerator G ↔ ∀ X : C, Indecomposable X → Nonempty (Retract X G) :=
   ⟨fun hG _ hX ↦ hG.nonempty_retract hX, fun hG ↦ isAdditiveGenerator_def.2 fun _ ↦
     additiveClosure_iff_forall_indecomposable.2 fun Y hY _ ↦ hG Y hY⟩
 
-/-- **Representatives of the indecomposable objects give an additive generator**: in a
-Krull-Schmidt category, if every indecomposable object is isomorphic to one of the objects `P i`,
+/-- *Representatives of the indecomposable objects give an additive generator*: in a
+Krull-Schmidt category, if every indecomposable object is isomorphic to one of the objects $`P(i)`,
 their biproduct is an additive generator. -/
 theorem isAdditiveGenerator_biproduct [IsKrullSchmidt C] {ι : Type w} (P : ι → C)
     [HasBiproduct P] (hP : ∀ X : C, Indecomposable X → ∃ i, Nonempty (X ≅ P i)) :
@@ -74,8 +80,8 @@ theorem isAdditiveGenerator_biproduct [IsKrullSchmidt C] {ι : Type w} (P : ι �
     obtain ⟨i, ⟨e⟩⟩ := hP X hX
     exact ⟨(Retract.ofIso e).trans ⟨biproduct.ι P i, biproduct.π P i, by simp⟩⟩
 
-/-- **A Krull-Schmidt category has an additive generator exactly when it has finitely many
-indecomposable objects up to isomorphism.** -/
+/-- *A Krull-Schmidt category has an additive generator exactly when it has finitely many
+indecomposable objects up to isomorphism.* -/
 theorem exists_isAdditiveGenerator_iff [IsKrullSchmidt C] :
     (∃ G : C, IsAdditiveGenerator G) ↔
       ∃ (n : ℕ) (P : Fin n → C), ∀ X : C, Indecomposable X → ∃ i, Nonempty (X ≅ P i) := by

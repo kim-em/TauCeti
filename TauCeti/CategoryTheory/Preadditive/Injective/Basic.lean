@@ -7,21 +7,27 @@ module
 
 public import Mathlib.CategoryTheory.Generator.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting monomorphisms and epimorphisms by maps to injective objects
 
 In a category with enough injective objects, the injective objects detect monomorphisms and
-epimorphisms through the maps `g ↦ f ≫ g` that precompose with a morphism `f : X ⟶ Y`:
+epimorphisms through the maps $`g \mapsto f \gg g` that precompose with a morphism
+$`f : X \longrightarrow Y`:
 
-* `f` is a monomorphism exactly when, for every injective object `I`, every morphism `X ⟶ I`
-  extends along `f`, that is, `g ↦ f ≫ g` from `Y ⟶ I` to `X ⟶ I` is surjective
-  (`CategoryTheory.Injective.mono_iff_forall_surjective_comp`);
-* the injective objects are coseparating (`CategoryTheory.Injective.isCoseparating_isInjective`):
-  two morphisms `Y ⟶ Z` agree once they agree after the embedding of `Z` into an injective object.
-  So, by Mathlib's `CategoryTheory.ObjectProperty.IsCoseparating.epi_iff`, `f` is an epimorphism
-  exactly when, for every injective object `I`, a morphism `Y ⟶ I` is determined by its composite
-  with `f`.
+* $`f` is a monomorphism exactly when, for every injective object $`I`, every morphism
+  $`X \longrightarrow I` extends along $`f`, that is, $`g \mapsto f \gg g` from
+  $`Y \longrightarrow I` to $`X \longrightarrow I` is surjective
+  ({forward}`CategoryTheory.Injective.mono_iff_forall_surjective_comp`);
+* the injective objects are coseparating
+  ({forward}`CategoryTheory.Injective.isCoseparating_isInjective`): two morphisms
+  $`Y \longrightarrow Z` agree once they agree after the embedding of $`Z` into an injective object.
+  So, by Mathlib's {name}`CategoryTheory.ObjectProperty.IsCoseparating.epi_iff`, $`f` is an
+  epimorphism exactly when, for every injective object $`I`, a morphism $`Y \longrightarrow I` is
+  determined by its composite with $`f`.
 
 This is how a map of modules is shown bijective from the bijectivity of its transposes with
 injective coefficients, for instance through the universal coefficient theorem with injective
@@ -55,14 +61,15 @@ namespace Injective
 
 variable [EnoughInjectives C]
 
-/-- **The injective objects are coseparating**: in a category with enough injectives, two morphisms
+/-- *The injective objects are coseparating*: in a category with enough injectives, two morphisms
 with the same composites with every morphism to an injective object are equal. -/
 theorem isCoseparating_isInjective : (isInjective C).IsCoseparating :=
   fun _ Y _ _ h ↦ (cancel_mono (ι Y)).1 (h (under Y) inferInstance (ι Y))
 
-/-- **Monomorphisms are detected by injective objects**: in a category with enough injectives, a
-morphism `f : X ⟶ Y` is a monomorphism exactly when, for every injective object `I`, every morphism
-`X ⟶ I` is the composite of `f` with a morphism `Y ⟶ I`. -/
+/-- *Monomorphisms are detected by injective objects*: in a category with enough injectives, a
+morphism $`f : X \longrightarrow Y` is a monomorphism exactly when, for every injective object $`I`,
+every morphism $`X \longrightarrow I` is the composite of {lean}`f` with a morphism
+$`Y \longrightarrow I`. -/
 theorem mono_iff_forall_surjective_comp {X Y : C} (f : X ⟶ Y) :
     Mono f ↔ ∀ (I : C) [Injective I], Function.Surjective fun g : Y ⟶ I ↦ f ≫ g := by
   refine ⟨fun _ I _ g ↦ ⟨factorThru g f, comp_factorThru g f⟩, fun h ↦ ?_⟩
