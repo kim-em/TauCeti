@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms and kernels into preadditive categories
 
 A functor to a preadditive category that preserves zero morphisms and kernels preserves
-monomorphisms (`CategoryTheory.Functor.preservesMonomorphisms_of_preservesKernels`). In
+monomorphisms ({forward}`CategoryTheory.Functor.preservesMonomorphisms_of_preservesKernels`). In
 particular, a monomorphism of functors to a preadditive category with equalizers is a
-monomorphism at each object (`CategoryTheory.NatTrans.mono_app_of_hasEqualizers`).
+monomorphism at each object ({forward}`CategoryTheory.NatTrans.mono_app_of_hasEqualizers`).
 -/
 
 public section

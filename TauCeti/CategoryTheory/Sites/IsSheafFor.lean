@@ -9,41 +9,47 @@ public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Sites.Coverage
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible families over a terminal object and a meet-semilattice, and local sheaf conditions
 
-For a family of maps `π i : X i ⟶ B` to a terminal object `B`, every pair of maps into two members
-of the family agrees after composing with `π`. So a family of elements `x i ∈ P(X i)` of a presheaf
-of types `P` is compatible exactly when, for every pair `k : Fin 2 → I`, the restrictions of
-`x (k 0)` and `x (k 1)` to the product of `X (k 0)` and `X (k 1)` agree. This is the form the
-compatibility condition takes in degree `1` of the Čech complex.
+For a family of maps $`\pi i : X i \longrightarrow B` to a terminal object $`B`, every pair of maps
+into two members of the family agrees after composing with $`\pi`. So a family of elements
+$`x i \in P(X i)` of a presheaf of types $`P` is compatible exactly when, for every pair
+$`k : \operatorname{Fin} 2 \to I`, the restrictions of $`x(k(0))` and $`x(k(1))` to the product of
+$`X(k(0))` and $`X(k(1))` agree. This is the form the compatibility condition takes in degree $`1`
+of the Čech complex.
 
 In a meet-semilattice, such as the opens of a topological space, there is at most one morphism
-between two objects, and two members `X i`, `X j` of a family have the greatest lower bound
-`X i ⊓ X j`. So a family of elements is compatible exactly when the restrictions of `x i` and
-`x j` to `X i ⊓ X j` agree.
+between two objects, and two members $`X i`, $`X j` of a family have the greatest lower bound
+$`X i \sqcap X j`. So a family of elements is compatible exactly when the restrictions of $`x i` and
+$`x j` to $`X i \sqcap X j` agree.
 
-Every natural transformation `P ⟶ P'` carries compatible families for a presieve `R` on `X` to
-compatible families. So it carries the sheaf condition for `R` from `P'` back to `P` as soon as it
-is bijective at `X` and injective at the sources of the arrows of `R`, whatever it does at other
-objects. This is how a sheaf condition on an open subspace is compared with one on the ambient
-space.
+Every natural transformation $`P \longrightarrow P'` carries compatible families for a presieve $`R`
+on $`X` to compatible families. So it carries the sheaf condition for $`R` from $`P'` back to $`P`
+as soon as it is bijective at $`X` and injective at the sources of the arrows of $`R`, whatever it
+does at other objects. This is how a sheaf condition on an open subspace is compared with one on the
+ambient space.
 
 ## Main results
 
-* `CategoryTheory.Presieve.Arrows.compatible_iff_of_isTerminal`: the characterisation above.
-* `CategoryTheory.Presieve.Arrows.compatible_homOfLE_iff`: compatibility in a meet-semilattice is
-  agreement on pairwise meets.
-* `CategoryTheory.Presieve.isSheafFor_of_bijective_app`: the sheaf condition for a presieve `R` on
-  `X` passes back along a natural transformation that is bijective at `X` and injective at the
-  sources of the arrows of `R`.
-* `CategoryTheory.Presieve.isSheafFor_ofArrows_of_factorsThru`: the sheaf condition for a family of
-  arrows follows from that of a finer presieve `S` (one factoring through the arrows), once
-  separated presieves on the sources of the arrows refine `S` along them.
-* `CategoryTheory.Presieve.IsSheaf.hom_ext_ofArrows` and
-  `CategoryTheory.Presieve.IsSheaf.exists_ofArrows_comp_eq`: when `yoneda.obj S` is a sheaf,
-  morphisms to `S` are determined by, and glue from, their restrictions to a covering family.
+* {forward}`CategoryTheory.Presieve.Arrows.compatible_iff_of_isTerminal`: the characterisation
+  above.
+* {forward}`CategoryTheory.Presieve.Arrows.compatible_homOfLE_iff`: compatibility in a
+  meet-semilattice is agreement on pairwise meets.
+* {forward}`CategoryTheory.Presieve.isSheafFor_of_bijective_app`: the sheaf condition for a presieve
+  $`R` on $`X` passes back along a natural transformation that is bijective at $`X` and injective at
+  the sources of the arrows of $`R`.
+* {forward}`CategoryTheory.Presieve.isSheafFor_ofArrows_of_factorsThru`: the sheaf condition for a
+  family of arrows follows from that of a finer presieve $`S` (one factoring through the arrows),
+  once separated presieves on the sources of the arrows refine $`S` along them.
+* {forward}`CategoryTheory.Presieve.IsSheaf.hom_ext_ofArrows` and
+  {forward}`CategoryTheory.Presieve.IsSheaf.exists_ofArrows_comp_eq`: when
+  $`\operatorname{yoneda}(S)` is a sheaf, morphisms to $`S` are determined by, and glue from, their
+  restrictions to a covering family.
 -/
 
 public section
@@ -57,10 +63,12 @@ namespace CategoryTheory.Presieve.Arrows
 variable {C : Type u} [Category.{v} C] [HasProductsOfShape (Fin 2) C] {P : Cᵒᵖ ⥤ Type w}
   {I : Type t} {X : I → C} {B : C}
 
-/-- A family of elements indexed by maps `π i : X i ⟶ B` to a terminal object is compatible
-exactly when its restrictions agree on the product `∏ᶜ fun j ↦ X (k j)` of every pair of members
-`k : Fin 2 → I`. Unlike `Presieve.Arrows.pullbackCompatible_iff`, it needs only products of two
-objects, and the products are indexed as in the Čech complex `CategoryTheory.cechComplexFunctor`. -/
+/-- A family of elements indexed by maps $`\pi i : X i \longrightarrow B` to a terminal object is
+compatible exactly when its restrictions agree on the product $`\prod_{j} X(k(j))` of every pair of
+members $`k : \operatorname{Fin} 2 \to I`. Unlike {name}`Presieve.Arrows.pullbackCompatible_iff`, it
+needs only products of two objects, and the products are indexed as in the Čech complex
+{name (scope := "Mathlib.CategoryTheory.Sites.SheafCohomology.Cech")}`CategoryTheory.cechComplexFunctor`.
+-/
 theorem compatible_iff_of_isTerminal (hB : IsTerminal B) (π : ∀ i, X i ⟶ B)
     (x : ∀ i, P.obj (op (X i))) :
     Compatible P π x ↔ ∀ k : Fin 2 → I, P.map (Pi.π (fun j ↦ X (k j)) 1).op (x (k 1)) =
@@ -75,10 +83,10 @@ section SemilatticeInf
 
 variable {X : Type u} [SemilatticeInf X] {P : Xᵒᵖ ⥤ Type w} {I : Type t} {Y : I → X} {B : X}
 
-/-- **Compatibility in a meet-semilattice is agreement on pairwise meets.** For members `Y i ≤ B`
+/-- *Compatibility in a meet-semilattice is agreement on pairwise meets.* For members $`Y i \le B`
 of a meet-semilattice, such as opens of a topological space, a family of elements
-`x i ∈ P(Y i)` of a presheaf of types is compatible exactly when, for all `i` and `j`, the
-restrictions of `x i` and `x j` to `Y i ⊓ Y j` agree. -/
+$`x i \in P(Y i)` of a presheaf of types is compatible exactly when, for all $`i` and $`j`, the
+restrictions of $`x i` and $`x j` to $`Y i \sqcap Y j` agree. -/
 theorem compatible_homOfLE_iff (hY : ∀ i, Y i ≤ B) (x : ∀ i, P.obj (op (Y i))) :
     Compatible P (fun i ↦ homOfLE (hY i)) x ↔ ∀ i j,
       P.map (homOfLE inf_le_left : Y i ⊓ Y j ⟶ Y i).op (x i) =
@@ -98,10 +106,11 @@ namespace CategoryTheory.Presieve
 
 variable {C : Type u} [Category.{v} C] {P P' : Cᵒᵖ ⥤ Type w}
 
-/-- **Transferring the sheaf condition along a natural transformation.** If a natural
-transformation `α : P ⟶ P'` is bijective at `X` and injective at the source of every arrow of a
-presieve `R` on `X`, then `P` satisfies the sheaf condition for `R` whenever `P'` does. Unlike
-`CategoryTheory.Presieve.isSheafFor_of_nat_equiv`, nothing is assumed at other objects. -/
+/-- *Transferring the sheaf condition along a natural transformation.* If a natural transformation
+$`\alpha : P \longrightarrow P'` is bijective at {lean}`X` and injective at the source of every
+arrow of a presieve {lean}`R` on {lean}`X`, then {lean}`P` satisfies the sheaf condition for
+{lean}`R` whenever {lean}`P'` does. Unlike {name}`CategoryTheory.Presieve.isSheafFor_of_nat_equiv`,
+nothing is assumed at other objects. -/
 theorem isSheafFor_of_bijective_app (α : P ⟶ P') {X : C} {R : Presieve X}
     (hX : Function.Bijective (α.app (op X)))
     (hR : ∀ ⦃Y : C⦄ ⦃f : Y ⟶ X⦄, R f → Function.Injective (α.app (op Y)))
@@ -113,11 +122,12 @@ theorem isSheafFor_of_bijective_app (α : P ⟶ P') {X : C} {R : Presieve X}
   rw [NatTrans.naturality_apply]
   exact ht' f hf
 
-/-- **The sheaf condition for a family of arrows from a refining presieve.** Let `f i : X i ⟶ W`
-be arrows, `S` a presieve on `W` for which `P` satisfies the sheaf condition and which factors
-through the arrows `f i`, and `T i` a presieve on `X i` for which `P` is separated and which
-factors through `S` along `f i`. Then `P` satisfies the sheaf condition for the family
-`f`. This is `Presieve.isSheafFor_of_factorsThru` for `Presieve.ofArrows X f`. -/
+/-- *The sheaf condition for a family of arrows from a refining presieve.* Let
+$`f i : X i \longrightarrow W` be arrows, {lean}`S` a presieve on {lean}`W` for which {lean}`P`
+satisfies the sheaf condition and which factors through the arrows $`f i`, and $`T i` a presieve on
+$`X i` for which {lean}`P` is separated and which factors through {lean}`S` along $`f i`. Then
+{lean}`P` satisfies the sheaf condition for the family {lean}`f`. This is
+{name}`Presieve.isSheafFor_of_factorsThru` for {lean}`Presieve.ofArrows X f`. -/
 theorem isSheafFor_ofArrows_of_factorsThru {W : C} {ι : Type*} {X : ι → C} (f : ∀ i, X i ⟶ W)
     (T : ∀ i, Presieve (X i)) (hsep : ∀ i, (T i).IsSeparatedFor P) {S : Presieve W}
     (hS : S.IsSheafFor P) (hfac : S.FactorsThru (ofArrows X f))
@@ -130,16 +140,18 @@ namespace IsSheaf
 variable {J : GrothendieckTopology C} {S : C} {I : Type t} {U : C} {X : I → C}
   (f : ∀ i, X i ⟶ U)
 
-/-- **Morphisms to a sheaf-represented object are determined on a covering family.** Two morphisms
-`U ⟶ S` that agree after composition with every member of a family `f i : X i ⟶ U` generating a
-covering sieve are equal, when `yoneda.obj S` is a sheaf. -/
+/-- *Morphisms to a sheaf-represented object are determined on a covering family.* Two morphisms
+$`U \longrightarrow S` that agree after composition with every member of a family
+$`f i : X i \longrightarrow U` generating a covering sieve are equal, when {lean}`yoneda.obj S` is a
+sheaf. -/
 theorem hom_ext_ofArrows (hS : IsSheaf J (yoneda.obj S)) (hf : Sieve.ofArrows X f ∈ J U)
     {a b : U ⟶ S} (h : ∀ i, f i ≫ a = f i ≫ b) : a = b :=
   ((isSheafFor_iff_generate _).2 (hS _ hf)).isSeparatedFor.ext fun _ _ ⟨i⟩ ↦ h i
 
-/-- **Morphisms to a sheaf-represented object glue along a covering family.** Morphisms
-`b i : X i ⟶ S` that agree on the overlaps of a family `f i : X i ⟶ U` generating a covering sieve
-glue to a morphism `a : U ⟶ S` with `f i ≫ a = b i`, when `yoneda.obj S` is a sheaf. -/
+/-- *Morphisms to a sheaf-represented object glue along a covering family.* Morphisms
+$`b i : X i \longrightarrow S` that agree on the overlaps of a family $`f i : X i \longrightarrow U`
+generating a covering sieve glue to a morphism $`a : U \longrightarrow S` with $`f i \gg a = b i`,
+when {lean}`yoneda.obj S` is a sheaf. -/
 theorem exists_ofArrows_comp_eq (hS : IsSheaf J (yoneda.obj S)) (hf : Sieve.ofArrows X f ∈ J U)
     (b : ∀ i, X i ⟶ S) (hb : ∀ i j (Z : C) (g₁ : Z ⟶ X i) (g₂ : Z ⟶ X j),
       g₁ ≫ f i = g₂ ≫ f j → g₁ ≫ b i = g₂ ≫ b j) :

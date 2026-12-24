@@ -7,21 +7,24 @@ module
 
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative squares from lattice functors
 
-For a functor `Q : P ⥤ 𝒜` from a lattice `P` into an arbitrary category `𝒜`, the binary
-intersection-union square `(A ⊓ B, A, B, A ⊔ B)` commutes
-(`CategoryTheory.Functor.commSq_map_homOfLE_inf_sup`).
+For a functor $`Q : P \to \mathcal{A}` from a lattice $`P` into an arbitrary category
+$`\mathcal{A}`, the binary intersection-union square $`(A \sqcap B, A, B, A \sqcup B)` commutes
+({forward}`CategoryTheory.Functor.commSq_map_homOfLE_inf_sup`).
 -/
 
 public section
 
 namespace CategoryTheory.Functor
 
-/-- The commutative square `Q(A ⊓ B) → Q(A), Q(B) → Q(A ⊔ B)` induced by a functor `Q : P ⥤ 𝒜`
-from a lattice `P`. -/
+/-- The commutative square $`Q(A \sqcap B) \to Q(A), Q(B) \to Q(A \sqcup B)` induced by a functor
+{lean}`Q : P ⥤ 𝒜` from a lattice {lean}`P`. -/
 theorem commSq_map_homOfLE_inf_sup {P : Type*} [Lattice P] {𝒜 : Type*} [Category* 𝒜]
     (Q : P ⥤ 𝒜) (A B : P) :
     CommSq (Q.map (homOfLE (inf_le_left : A ⊓ B ≤ A)))

@@ -8,13 +8,18 @@ module
 public import Mathlib.Algebra.Category.Ring.Adjunctions
 public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves of commutative rings are sheaves of rings
 
-On any site, composing a sheaf of commutative rings with `forget₂ CommRingCat RingCat` gives a sheaf
-of rings (`CategoryTheory.GrothendieckTopology.hasSheafCompose_forget₂_commRingCat`). This includes
-large sites such as the big sites of schemes, on which `forget₂ CommRingCat RingCat` is not known
+On any site, composing a sheaf of commutative rings with
+{forward_lean (ns := CategoryTheory.GrothendieckTopology)}`forget₂ CommRingCat RingCat` gives a
+sheaf of rings ({forward}`CategoryTheory.GrothendieckTopology.hasSheafCompose_forget₂_commRingCat`).
+This includes large sites such as the big sites of schemes, on which
+{forward_lean (ns := CategoryTheory.GrothendieckTopology)}`forget₂ CommRingCat RingCat` is not known
 to preserve the limits that the sheaf condition involves.
 -/
 
@@ -25,8 +30,8 @@ open CategoryTheory Limits
 universe u
 
 /-- Sheaves of commutative rings are sheaves of rings, on any site. This includes large sites such
-as the big sites of schemes, on which `forget₂ CommRingCat RingCat` is not known to preserve the
-limits that the sheaf condition involves. -/
+as the big sites of schemes, on which {lean}`forget₂ CommRingCat RingCat` is not known to preserve
+the limits that the sheaf condition involves. -/
 instance CategoryTheory.GrothendieckTopology.hasSheafCompose_forget₂_commRingCat {C : Type*}
     [Category* C] (J : GrothendieckTopology C) :
     J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u}) where

@@ -6,38 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a group object on the lifts along the projection to a quotient
 
-Let a group object `G` act on `X` in a cartesian monoidal category with a topology `J`, and let
-`π : X ⟶ [X/G]` be the projection to the quotient. For an object `a` of `[X/G]` over `T`, a
-*lift* of `a` is a map `x : T ⟶ X` with an isomorphism from the point of `x` to `a`
-(`ModObj.actionQuotient.Lift`); through `πAppIso`, these are the objects of the fibre over `T`
-of the 2-fibre product of `π` with `a`.
+Let a group object $`G` act on $`X` in a cartesian monoidal category with a topology $`J`, and let
+$`\pi : X \longrightarrow [X/G]` be the projection to the quotient. For an object $`a` of $`[X/G]`
+over $`T`, a _lift_ of $`a` is a map $`x : T \longrightarrow X` with an isomorphism from the point
+of {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.x)}`x` to $`a`
+({forward (full := CategoryTheory.ModObj.actionQuotient.Lift)}`ModObj.actionQuotient.Lift`); through
+{name (full := CategoryTheory.ModObj.actionQuotient.πAppIso)}`πAppIso`, these are the objects of the
+fibre over $`T` of the 2-fibre product of $`\pi` with $`a`.
 
-This file proves the torsor properties of the lifts along `π`: the sections of `G` over `T` act
-on the lifts of `a` (`g • (x, e) = (g • x, e')`, where `e'` precomposes `e` with the arrow
-labelled `g⁻¹`), simply transitively (`Lift.bijective_smul_prod`), compatibly with restriction
-along a single map (`Lift.pullback_smul`), and every object of `[X/G]` has lifts locally
-(`exists_covering_nonempty_lift`). These are the ingredients of the statement that `π` is a
-`G`-torsor (Stacks, Lemma 78.22.2 (04M9) for the groupoid of the action). The functoriality of
-`Lift.pullback` and the presheaf of lifts are in `Lift/Presheaf.lean`, its sheaf property is in
-`Lift/Sheaf.lean` (`isSheaf_liftPresheaf`, `liftSheaf`), and its packaging as a torsor under the
-sheaf of points of `G` on the slice is in `Lift/Torsor.lean` (`liftTorsor`).
+This file proves the torsor properties of the lifts along $`\pi`: the sections of $`G` over $`T` act
+on the lifts of $`a` ($`g \cdot (x, e) = (g \cdot x, e')`, where $`e'` precomposes $`e` with the
+arrow labelled $`g^{-1}`), simply transitively
+({forward (full := CategoryTheory.ModObj.actionQuotient.Lift.bijective_smul_prod)}`Lift.bijective_smul_prod`),
+compatibly with restriction along a single map
+({forward (full := CategoryTheory.ModObj.actionQuotient.Lift.pullback_smul)}`Lift.pullback_smul`),
+and every object of $`[X/G]` has lifts locally
+({forward (full := CategoryTheory.ModObj.actionQuotient.exists_covering_nonempty_lift)}`exists_covering_nonempty_lift`).
+These are the ingredients of the statement that $`\pi` is a $`G`-torsor (Stacks, Lemma 78.22.2
+(04M9) for the groupoid of the action). The functoriality of
+{forward (full := CategoryTheory.ModObj.actionQuotient.Lift.pullback)}`Lift.pullback` and the
+presheaf of lifts are in
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Presheaf`, its sheaf
+property is in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Sheaf`
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Sheaf")}`CategoryTheory.ModObj.actionQuotient.isSheaf_liftPresheaf`,
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Sheaf")}`CategoryTheory.ModObj.actionQuotient.liftSheaf`),
+and its packaging as a torsor under the sheaf of points of $`G` on the slice is in
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Torsor`
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Torsor")}`CategoryTheory.ModObj.actionQuotient.liftTorsor`).
 
 ## Main definitions and results
 
-* `ModObj.actionQuotient.Lift`: the lifts of an object of `[X/G]` along `π`.
-* `ModObj.actionQuotient.Lift.label`, `Lift.label_eq_iff`: the section of `G` taking one lift
-  to another.
-* `ModObj.actionQuotient.Lift.instMulAction`: the action of the sections of `G` on lifts, which
-  is free (`IsCancelSMul`).
-* `ModObj.actionQuotient.Lift.bijective_smul_prod`, `Lift.equivOfLift`: the action is simply
-  transitive, so a lift identifies the sections of `G` with all lifts.
-* `ModObj.actionQuotient.Lift.pullback`, `Lift.pullback_smul`: restriction of lifts is
-  equivariant.
-* `ModObj.actionQuotient.exists_covering_nonempty_lift`: lifts exist locally.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift)}`ModObj.actionQuotient.Lift`: the
+  lifts of an object of $`[X/G]` along $`\pi`.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.label)}`ModObj.actionQuotient.Lift.label`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.label_eq_iff)}`Lift.label_eq_iff`: the
+  section of $`G` taking one lift to another.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.instMulAction)}`ModObj.actionQuotient.Lift.instMulAction`:
+  the action of the sections of $`G` on lifts, which is free ({name}`IsCancelSMul`).
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.bijective_smul_prod)}`ModObj.actionQuotient.Lift.bijective_smul_prod`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.equivOfLift)}`Lift.equivOfLift`: the
+  action is simply transitive, so a lift identifies the sections of $`G` with all lifts.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.pullback)}`ModObj.actionQuotient.Lift.pullback`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.pullback_smul)}`Lift.pullback_smul`:
+  restriction of lifts is equivariant.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.exists_covering_nonempty_lift)}`ModObj.actionQuotient.exists_covering_nonempty_lift`:
+  lifts exist locally.
 
 ## References
 
@@ -59,12 +79,14 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbac
   {G X : C} [GrpObj G] [ModObj G X] (J : GrothendieckTopology C)
   [(actionCategory G X).IsPrestack J] {T V : C}
 
-/-- A lift of an object `a` of `[X/G]` over `T` along the projection `π`: a map `x : T ⟶ X`
-with an isomorphism from the point of `x` to `a`. -/
+/-- A lift of an object {lean}`a` of $`[X/G]` over {lean}`T` along the projection {name}`π`: a map
+$`x : T \longrightarrow X` with an isomorphism from the point of
+{forward (full := CategoryTheory.ModObj.actionQuotient.Lift.x)}`x` to {lean}`a`. -/
 structure Lift (a : (actionQuotient G X J).obj (.mk (op T))) where
-  /-- The map to `X`. -/
+  /-- The map to {lean}`X`. -/
   x : T ⟶ X
-  /-- The isomorphism from the point of `x` to `a`. -/
+  /-- The isomorphism from the point of
+  {name (full := CategoryTheory.ModObj.actionQuotient.Lift.x)}`x` to {lean}`a`. -/
   iso : point J (G := G) x ≅ a
 
 namespace Lift
@@ -82,7 +104,7 @@ theorem ext {l l' : Lift J a} (h : l.x = l'.x)
   rw [eqToHom_refl, Category.id_comp] at he
   rw [Iso.ext he]
 
-/-- Equal lifts have the same isomorphism, compared at a common point `y` of their maps. -/
+/-- Equal lifts have the same isomorphism, compared at a common point {lean}`y` of their maps. -/
 theorem iso_hom_congr {l l' : Lift J a} (hl : l = l') {y : T ⟶ X} (hy : y = l.x)
     (hy' : y = l'.x) :
     eqToHom (congrArg (point J (G := G)) hy) ≫ l.iso.hom =
@@ -90,15 +112,16 @@ theorem iso_hom_congr {l l' : Lift J a} (hl : l = l') {y : T ⟶ X} (hy : y = l.
   subst hl
   rfl
 
-/-- The section of `G` taking a lift `l` to a lift `l'`: the label of `l.iso ≪≫ l'.iso.symm`. -/
+/-- The section of {lean}`G` taking a lift {lean}`l` to a lift {lean}`l'`: the label of
+{lean}`l.iso ≪≫ l'.iso.symm`. -/
 def label (l l' : Lift J a) : T ⟶ G :=
   (homEquiv J l.x l'.x (l.iso.hom ≫ l'.iso.inv)).val
 
 theorem label_smul_x (l l' : Lift J a) : label l l' • l.x = l'.x :=
   (homEquiv J l.x l'.x (l.iso.hom ≫ l'.iso.inv)).property
 
-/-- The sections of `G` act on lifts: `g • (x, e) = (g • x, e')`, where `e'` precomposes `e`
-with the arrow labelled `g⁻¹`. -/
+/-- The sections of {lean}`G` act on lifts: $`g \cdot (x, e) = (g \cdot x, e')`, where $`e'`
+precomposes $`e` with the arrow labelled $`g^{-1}`. -/
 instance : SMul (T ⟶ G) (Lift J a) where
   smul g l := ⟨g • l.x, (smulIso J g l.x).symm ≪≫ l.iso⟩
 
@@ -110,7 +133,7 @@ theorem smul_x (g : T ⟶ G) (l : Lift J a) : (g • l).x = g • l.x :=
 theorem smul_iso (g : T ⟶ G) (l : Lift J a) : (g • l).iso = (smulIso J g l.x).symm ≪≫ l.iso :=
   (rfl)
 
-/-- The action of the sections of `G` on the lifts of an object of `[X/G]`. -/
+/-- The action of the sections of {lean}`G` on the lifts of an object of $`[X/G]`. -/
 instance instMulAction : MulAction (T ⟶ G) (Lift J a) where
   one_smul l := by
     refine ext (_root_.one_smul (T ⟶ G) l.x) ?_
@@ -135,7 +158,7 @@ theorem label_smul (g : T ⟶ G) (l : Lift J a) : label l (g • l) = g := by
   rw [label, this]
   exact homEquiv_smulIso_hom J g l.x
 
-/-- The action of the sections of `G` on lifts is free. -/
+/-- The action of the sections of {lean}`G` on lifts is free. -/
 instance : IsCancelSMul (T ⟶ G) (Lift J a) :=
   isCancelSMul_iff_eq_one_of_smul_eq.2 fun g l h ↦ by
     rw [← label_smul g l, h, ← label_smul 1 l, _root_.one_smul]
@@ -151,7 +174,8 @@ theorem label_smul_self (l l' : Lift J a) : label l l' • l = l' := by
   rw [← key]
   simp
 
-/-- The label of `l` and `l'` is the unique section of `G` taking `l` to `l'`. -/
+/-- The label of {lean}`l` and {lean}`l'` is the unique section of {lean}`G` taking {lean}`l` to
+{lean}`l'`. -/
 theorem label_eq_iff {l l' : Lift J a} {g : T ⟶ G} : label l l' = g ↔ g • l = l' := by
   constructor
   · rintro rfl
@@ -159,8 +183,8 @@ theorem label_eq_iff {l l' : Lift J a} {g : T ⟶ G} : label l l' = g ↔ g • 
   · rintro rfl
     exact label_smul g l
 
-/-- The action of the sections of `G` on lifts is simply transitive: `(g, l) ↦ (g • l, l)` is a
-bijection. -/
+/-- The action of the sections of {lean}`G` on lifts is simply transitive:
+$`(g, l) \mapsto (g \cdot l, l)` is a bijection. -/
 theorem bijective_smul_prod :
     Function.Bijective fun p : (T ⟶ G) × Lift J a ↦ (p.1 • p.2, p.2) := by
   refine ⟨fun p q h ↦ ?_, fun q ↦ ⟨(label q.2 q.1, q.2), by simp⟩⟩
@@ -170,7 +194,8 @@ theorem bijective_smul_prod :
     _ = label q.2 (q.1 • q.2) := by rw [h₁, h₂]
     _ = q.1 := label_smul _ _
 
-/-- A lift `l` identifies the sections of `G` with the lifts, by `g ↦ g • l`. -/
+/-- A lift {lean}`l` identifies the sections of {lean}`G` with the lifts, by $`g \mapsto g \cdot l`.
+-/
 def equivOfLift (l : Lift J a) : (T ⟶ G) ≃ Lift J a where
   toFun g := g • l
   invFun l' := label l l'
@@ -185,7 +210,8 @@ theorem equivOfLift_apply (l : Lift J a) (g : T ⟶ G) : equivOfLift l g = g •
 theorem equivOfLift_symm_apply (l l' : Lift J a) : (equivOfLift l).symm l' = label l l' :=
   (rfl)
 
-/-- The restriction of a lift of `a` along `f : V ⟶ T`, a lift of the restriction of `a`. -/
+/-- The restriction of a lift of {lean}`a` along $`f : V \longrightarrow T`, a lift of the
+restriction of {lean}`a`. -/
 @[expose] def pullback (f : V ⟶ T) (l : Lift J a) :
     Lift J (((actionQuotient G X J).map f.op.toLoc).toFunctor.obj a) where
   x := f ≫ l.x
@@ -202,8 +228,8 @@ theorem pullback_iso (f : V ⟶ T) (l : Lift J a) :
       ((actionQuotient G X J).map f.op.toLoc).toFunctor.mapIso l.iso :=
   (rfl)
 
-/-- Restriction of lifts is equivariant: restricting `g • l` along `f` gives `(f ≫ g)` acting
-on the restriction of `l`. -/
+/-- Restriction of lifts is equivariant: restricting $`g \cdot l` along {lean}`f` gives $`(f \gg g)`
+acting on the restriction of {lean}`l`. -/
 theorem pullback_smul (f : V ⟶ T) (g : T ⟶ G) (l : Lift J a) :
     pullback f (g • l) = (f ≫ g) • pullback f l := by
   let M := ((actionQuotient G X J).map f.op.toLoc).toFunctor
@@ -225,8 +251,8 @@ theorem pullback_smul (f : V ⟶ T) (g : T ⟶ G) (l : Lift J a) :
 
 end Lift
 
-/-- Every object of `[X/G]` has lifts along `π` locally: they exist after restriction along the
-arrows of a covering sieve. -/
+/-- Every object of $`[X/G]` has lifts along {name}`π` locally: they exist after restriction along
+the arrows of a covering sieve. -/
 theorem exists_covering_nonempty_lift (a : (actionQuotient G X J).obj (.mk (op T))) :
     ∃ R ∈ J T, ∀ ⦃V : C⦄ (f : V ⟶ T), R f →
       Nonempty (Lift J (((actionQuotient G X J).map f.op.toLoc).toFunctor.obj a)) := by

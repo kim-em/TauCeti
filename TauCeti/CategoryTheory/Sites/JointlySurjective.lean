@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Sites.JointlySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint surjectivity under isomorphic functors to types
 
-Mathlib's `Types.jointlySurjectivePrecoverage.comap F` declares a family of maps covering when
-it is jointly surjective after applying a functor `F : C ⥤ Type u`
-(`Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff`). This file shows that joint
-surjectivity of a family under `F` depends on `F` only up to natural isomorphism
-(`CategoryTheory.Iso.forall_exists_mem_range_map_iff`).
+Mathlib's {name (full := CategoryTheory.Precoverage.comap)}`comap` of $`F` applied to
+{name (full := CategoryTheory.Types.jointlySurjectivePrecoverage)}`Types.jointlySurjectivePrecoverage`
+declares a family of maps covering when it is jointly surjective after applying a functor
+$`F : C \to \operatorname{Type} u`
+({name (full := CategoryTheory.Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff)}`Presieve.ofArrows_mem_comap_jointlySurjectivePrecoverage_iff`).
+This file shows that joint surjectivity of a family under $`F` depends on $`F` only up to natural
+isomorphism ({forward}`CategoryTheory.Iso.forall_exists_mem_range_map_iff`).
 -/
 
 public section

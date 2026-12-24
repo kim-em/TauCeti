@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import Mathlib.SetTheory.Cardinal.Finite
 
 import Mathlib.CategoryTheory.Adjunction.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic structures on product categories
@@ -22,17 +25,20 @@ This file supplies componentwise smallness, countability, zero morphisms, and ze
 Cartesian product categories. These structures let additive constructions and invariants apply to
 products.
 
-It also shows that pushout and pullback squares in a product category are detected
-componentwise: a square in `C × D` is a pushout (resp. pullback) exactly when both of its
-projected squares are (`CategoryTheory.IsPushout.fst`, `CategoryTheory.IsPushout.snd`,
-`CategoryTheory.IsPushout.prod`, and their pullback counterparts). Epimorphisms and monomorphisms
-in `C × D` are likewise characterized componentwise (`CategoryTheory.Prod.epi_iff`,
-`CategoryTheory.Prod.mono_iff`), and the projections `Prod.fst C D` and `Prod.snd C D` preserve
-epimorphisms, monomorphisms, limits of arbitrary size, and colimits of arbitrary size.
+It also shows that pushout and pullback squares in a product category are detected componentwise: a
+square in $`C \times D` is a pushout (resp. pullback) exactly when both of its projected squares are
+({forward}`CategoryTheory.IsPushout.fst`, {forward}`CategoryTheory.IsPushout.snd`,
+{forward}`CategoryTheory.IsPushout.prod`, and their pullback counterparts). Epimorphisms and
+monomorphisms in $`C \times D` are likewise characterized componentwise
+({forward}`CategoryTheory.Prod.epi_iff`, {forward}`CategoryTheory.Prod.mono_iff`), and the
+projections {name (full := CategoryTheory.Prod.fst)}`Prod.fst` $`C` $`D` and
+{name (full := CategoryTheory.Prod.snd)}`Prod.snd` $`C` $`D` preserve epimorphisms, monomorphisms,
+limits of arbitrary size, and colimits of arbitrary size.
 
-Finally, an isomorphism of pairs is a pair of isomorphisms (`CategoryTheory.Prod.isoEquiv`), so
-the automorphism group of a pair `(x, y)` has cardinality `#Aut x * #Aut y`
-(`TauCeti.natCard_aut_prod`).
+Finally, an isomorphism of pairs is a pair of isomorphisms
+({forward}`CategoryTheory.Prod.isoEquiv`), so the automorphism group of a pair $`(x, y)` has
+cardinality $`\#\operatorname{Aut}(x) \cdot \#\operatorname{Aut}(y)`
+({forward}`TauCeti.natCard_aut_prod`).
 -/
 
 public section
@@ -162,13 +168,15 @@ namespace Prod
 
 universe w w'
 
-/-- Precomposing `ψ × 𝟭` with `Prod.sectR l D` agrees with `Prod.sectR (ψ.obj l) D` on arrows. -/
+/-- Precomposing $`\psi \times 𝟭` with {lean}`Prod.sectR l D` agrees with
+{lean}`Prod.sectR (ψ.obj l) D` on arrows. -/
 lemma sectR_comp_prod_id_map {Λ : Type*} [Category* Λ] (ψ : Λ ⥤ C)
     (l : Λ) {a b : D} (f : a ⟶ b) :
     (Prod.sectR l D ⋙ ψ.prod (𝟭 D)).map f = (Prod.sectR (ψ.obj l) D).map f :=
   Prod.hom_ext (ψ.map_id l) rfl
 
-/-- Precomposing `ψ × 𝟭` with `Prod.sectR l D` equals `Prod.sectR (ψ.obj l) D`. -/
+/-- Precomposing $`\psi \times 𝟭` with {lean}`Prod.sectR l D` equals {lean}`Prod.sectR (ψ.obj l) D`.
+-/
 lemma sectR_comp_prod_id_eq {Λ : Type*} [Category* Λ] (ψ : Λ ⥤ C)
     (l : Λ) :
     Prod.sectR l D ⋙ ψ.prod (𝟭 D) = Prod.sectR (ψ.obj l) D :=
@@ -198,23 +206,23 @@ theorem mono_iff {X Y : C × D} (f : X ⟶ Y) : Mono f ↔ Mono f.1 ∧ Mono f.2
   · have h' : (𝟙 X.1 ×ₘ g₁) ≫ f = (𝟙 X.1 ×ₘ g₂) ≫ f := Prod.hom_ext rfl h
     exact congrArg _root_.Prod.snd ((cancel_mono f).1 h')
 
-/-- The first projection `C × D ⥤ C` preserves epimorphisms. -/
+/-- The first projection {lean}`C × D ⥤ C` preserves epimorphisms. -/
 instance preservesEpimorphisms_fst : (Prod.fst C D).PreservesEpimorphisms where
   preserves f _ := ((epi_iff f).1 ‹_›).1
 
-/-- The second projection `C × D ⥤ D` preserves epimorphisms. -/
+/-- The second projection {lean}`C × D ⥤ D` preserves epimorphisms. -/
 instance preservesEpimorphisms_snd : (Prod.snd C D).PreservesEpimorphisms where
   preserves f _ := ((epi_iff f).1 ‹_›).2
 
-/-- The first projection `C × D ⥤ C` preserves monomorphisms. -/
+/-- The first projection {lean}`C × D ⥤ C` preserves monomorphisms. -/
 instance preservesMonomorphisms_fst : (Prod.fst C D).PreservesMonomorphisms where
   preserves f _ := ((mono_iff f).1 ‹_›).1
 
-/-- The second projection `C × D ⥤ D` preserves monomorphisms. -/
+/-- The second projection {lean}`C × D ⥤ D` preserves monomorphisms. -/
 instance preservesMonomorphisms_snd : (Prod.snd C D).PreservesMonomorphisms where
   preserves f _ := ((mono_iff f).1 ‹_›).2
 
-/-- The first projection `C × D ⥤ C` preserves limits of any size. -/
+/-- The first projection {lean}`C × D ⥤ C` preserves limits of any size. -/
 instance preservesLimitsOfSize_fst : Limits.PreservesLimitsOfSize.{w', w} (Prod.fst C D) where
   preservesLimitsOfShape {_} _ :=
     { preservesLimit {F} := ⟨fun {c} hc ↦
@@ -230,12 +238,12 @@ instance preservesLimitsOfSize_fst : Limits.PreservesLimitsOfSize.{w', w} (Prod.
              hc.uniq (cone s) (m ×ₘ 𝟙 c.pt.2) fun k ↦
                Prod.hom_ext (hm k) (Category.id_comp _) }⟩⟩ }
 
-/-- The second projection `C × D ⥤ D` preserves limits of any size. -/
+/-- The second projection {lean}`C × D ⥤ D` preserves limits of any size. -/
 instance preservesLimitsOfSize_snd : Limits.PreservesLimitsOfSize.{w', w} (Prod.snd C D) :=
   Limits.preservesLimits_of_natIso (F := Prod.swap C D ⋙ Prod.fst D C)
     (NatIso.ofComponents fun _ ↦ Iso.refl _)
 
-/-- The first projection `C × D ⥤ C` preserves colimits of any size. -/
+/-- The first projection {lean}`C × D ⥤ C` preserves colimits of any size. -/
 instance preservesColimitsOfSize_fst : Limits.PreservesColimitsOfSize.{w', w} (Prod.fst C D) where
   preservesColimitsOfShape {_} _ :=
     { preservesColimit {F} := ⟨fun {c} hc ↦
@@ -251,7 +259,7 @@ instance preservesColimitsOfSize_fst : Limits.PreservesColimitsOfSize.{w', w} (P
              hc.uniq (cocone s) (m ×ₘ 𝟙 c.pt.2) fun k ↦
                Prod.hom_ext (hm k) (Category.comp_id _) }⟩⟩ }
 
-/-- The second projection `C × D ⥤ D` preserves colimits of any size. -/
+/-- The second projection {lean}`C × D ⥤ D` preserves colimits of any size. -/
 instance preservesColimitsOfSize_snd : Limits.PreservesColimitsOfSize.{w', w} (Prod.snd C D) :=
   Limits.preservesColimits_of_natIso (F := Prod.swap C D ⋙ Prod.fst D C)
     (NatIso.ofComponents fun _ ↦ Iso.refl _)
@@ -290,7 +298,8 @@ universe v₁ v₂ u₁ u₂
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
-/-- The automorphism group of a pair `(x, y)` has cardinality `#Aut x * #Aut y`. -/
+/-- The automorphism group of a pair $`(x, y)` has cardinality
+$`\#\operatorname{Aut}(x) \cdot \#\operatorname{Aut}(y)`. -/
 @[simp]
 theorem natCard_aut_prod (x : C) (y : D) :
     Nat.card (Aut (x, y)) = Nat.card (Aut x) * Nat.card (Aut y) := by

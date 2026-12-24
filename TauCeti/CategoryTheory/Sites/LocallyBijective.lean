@@ -9,40 +9,44 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of locally injective and locally surjective morphisms
 
-For presheaves of types on a site, the cartesian product `f ⊗ₘ g` of two locally injective
+For presheaves of types on a site, the cartesian product $`f \otimes g` of two locally injective
 (resp. locally surjective) morphisms is locally injective (resp. locally surjective): two
 sections of a product presheaf agree on the intersection of the sieves on which their two
 components agree, and a section of a product lifts on the intersection of the sieves on which
 its two components lift.
 
-Through Mathlib's `CategoryTheory.GrothendieckTopology.W_iff_isLocallyBijective`, such products
-are inverted by sheafification; this is how the action of a sheaf of groups on a presheaf is
-extended to its sheafification.
+Through Mathlib's {name}`CategoryTheory.GrothendieckTopology.W_iff_isLocallyBijective`, such
+products are inverted by sheafification; this is how the action of a sheaf of groups on a presheaf
+is extended to its sheafification.
 
-The file also records that sections of a sheaf of sets are determined by their restrictions
-along the sieve on which a given section lifts through a locally surjective morphism
-(`CategoryTheory.Presheaf.ext_of_isLocallySurjective`), and that at an object whose only
-covering sieve is the maximal one, such as the terminal object of a local site, a locally
-injective (resp. locally surjective) morphism is injective (resp. surjective) on sections.
-A locally injective morphism out of a constant presheaf is injective on sections over every
-object that the empty sieve does not cover
-(`CategoryTheory.Presheaf.injective_app_of_isLocallyInjective_const`).
+The file also records that sections of a sheaf of sets are determined by their restrictions along
+the sieve on which a given section lifts through a locally surjective morphism
+({forward}`CategoryTheory.Presheaf.ext_of_isLocallySurjective`), and that at an object whose only
+covering sieve is the maximal one, such as the terminal object of a local site, a locally injective
+(resp. locally surjective) morphism is injective (resp. surjective) on sections. A locally injective
+morphism out of a constant presheaf is injective on sections over every object that the empty sieve
+does not cover ({forward}`CategoryTheory.Presheaf.injective_app_of_isLocallyInjective_const`).
 Lifting the universe of presheaves of types does not change whether a morphism is locally injective
-or locally surjective (`CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor_iff`,
-`CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor_iff`).
-For coefficients in any universe at least as large as the site, sheafification inverts precisely
-the locally bijective morphisms
-(`CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type_max`); in every universe, it
-inverts the locally bijective morphisms
-(`CategoryTheory.GrothendieckTopology.W_of_isLocallyBijective_type`). Consequently a locally
-bijective morphism from a presheaf `P` to a sheaf `F` exhibits `F` as the sheafification of `P`:
-the induced morphism of sheaves is an isomorphism (`CategoryTheory.isIso_homMk_sheafifyLift`). This
-is how a constant sheaf, defined as the sheafification of a constant presheaf, is identified with a
-concrete sheaf of locally constant functions.
+or locally surjective
+({forward}`CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor_iff`,
+{forward}`CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor_iff`). For
+coefficients in any universe at least as large as the site, sheafification inverts precisely the
+locally bijective morphisms
+({forward}`CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_type_max`); in every
+universe, it inverts the locally bijective morphisms
+({forward}`CategoryTheory.GrothendieckTopology.W_of_isLocallyBijective_type`). Consequently a
+locally bijective morphism from a presheaf $`P` to a sheaf $`F` exhibits $`F` as the sheafification
+of $`P`: the induced morphism of sheaves is an isomorphism
+({forward}`CategoryTheory.isIso_homMk_sheafifyLift`). This is how a constant sheaf, defined as the
+sheafification of a constant presheaf, is identified with a concrete sheaf of locally constant
+functions.
 -/
 
 public section
@@ -78,9 +82,10 @@ instance isLocallySurjective_tensorHom [IsLocallySurjective J f] [IsLocallySurje
     rintro V a ⟨⟨x₁, hx₁⟩, ⟨x₂, hx₂⟩⟩
     exact ⟨(x₁, x₂), Prod.ext hx₁ hx₂⟩
 
-/-- Two sections `a`, `b` of a sheaf of sets over `U` agree as soon as they agree after
-restriction along every `f : V ⟶ U` along which a given section `q` of `Q` over `U` lifts
-through a locally surjective morphism `η : F ⟶ Q`. -/
+/-- Two sections {lean}`a`, {lean}`b` of a sheaf of sets over {lean}`U` agree as soon as they agree
+after restriction along every $`f : V \longrightarrow U` along which a given section {lean}`q` of
+{lean}`Q` over {lean}`U` lifts through a locally surjective morphism $`\eta : F \longrightarrow Q`.
+-/
 lemma ext_of_isLocallySurjective {F Q : Cᵒᵖ ⥤ Type w} (η : F ⟶ Q)
     [IsLocallySurjective J η] {Z : Sheaf J (Type w)} {U : Cᵒᵖ} (q : Q.obj U)
     {a b : Z.obj.obj U}
@@ -109,8 +114,8 @@ lemma injective_app_of_isLocallyInjective {F G : Cᵒᵖ ⥤ Type w} (η : F ⟶
     Function.Injective (η.app (op X)) := fun x y hxy ↦
   (equalizerSieve_eq_top_iff (F := F) x y).mp (hX _ (equalizerSieve_mem J η x y hxy))
 
-/-- At an object `X` that is not covered by the empty sieve, a locally injective morphism out of
-a constant presheaf is injective on sections: two distinct sections of a constant presheaf agree
+/-- At an object {lean}`X` that is not covered by the empty sieve, a locally injective morphism out
+of a constant presheaf is injective on sections: two distinct sections of a constant presheaf agree
 after restriction along no morphism, so their equalizer sieve is empty. -/
 lemma injective_app_of_isLocallyInjective_const {A : Type*} [Category* A] {FA : A → A → Type*}
     {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA] {N : A}
@@ -152,15 +157,15 @@ namespace CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
-/-- For presheaves with values in a universe `Type (max w v u)` at least as large as those of the
-site, the morphisms that sheafification inverts are the locally bijective ones. -/
+/-- For presheaves with values in a universe {lean}`Type (max w v u)` at least as large as those of
+the site, the morphisms that sheafification inverts are the locally bijective ones. -/
 instance wEqualsLocallyBijective_type_max : J.WEqualsLocallyBijective (Type (max w v u)) :=
   have : EssentiallySmall.{max w v u} C := essentiallySmallSelf.{w} C
   .ofEssentiallySmall J
 
 /-- A locally bijective morphism of presheaves of types is inverted by sheafification. Unlike
-`GrothendieckTopology.W_of_isLocallyBijective`, this needs no comparison between the universe of the
-presheaves and that of the site: it is checked after lifting universes. -/
+{name}`GrothendieckTopology.W_of_isLocallyBijective`, this needs no comparison between the universe
+of the presheaves and that of the site: it is checked after lifting universes. -/
 lemma W_of_isLocallyBijective_type {P Q : Cᵒᵖ ⥤ Type w} (f : P ⟶ Q)
     [Presheaf.IsLocallyInjective J f] [Presheaf.IsLocallySurjective J f] : J.W f := by
   intro Z hZ
@@ -185,10 +190,11 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {A : Type*} 
   {FA : A → A → Type*} {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
   [ConcreteCategory A FA] [HasWeakSheafify J A] [J.WEqualsLocallyBijective A]
 
-/-- **A locally bijective morphism to a sheaf is its sheafification.** If sheafification inverts
+/-- *A locally bijective morphism to a sheaf is its sheafification.* If sheafification inverts
 exactly the locally bijective morphisms, then for a locally injective and locally surjective
-morphism `φ : P ⟶ F` from a presheaf to a sheaf, the induced morphism `sheafifyLift J φ` from the
-sheafification of `P` to `F` is an isomorphism of sheaves. -/
+morphism $`\varphi : P \longrightarrow F` from a presheaf to a sheaf, the induced morphism
+{lean}`sheafifyLift J φ` from the sheafification of {lean}`P` to {lean}`F` is an isomorphism of
+sheaves. -/
 theorem isIso_homMk_sheafifyLift {P : Cᵒᵖ ⥤ A} {F : Sheaf J A} (φ : P ⟶ F.obj)
     [Presheaf.IsLocallyInjective J φ] [Presheaf.IsLocallySurjective J φ] :
     IsIso (ObjectProperty.homMk (sheafifyLift J φ F.property) :

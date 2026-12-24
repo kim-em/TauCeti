@@ -12,49 +12,58 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 -- Non-public: the dimension–cardinality comparison is used only inside proofs.
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.CategoryTheory.Adjunction.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quiver of irreducible morphisms of a linear category
 
-Let `C` be a `k`-linear category over a division ring `k`, and let `P` be a property of objects
-of `C`, such as finite generation or pointwise finite dimensionality. The vertices of
-`TauCeti.IrreducibleMorphismQuiver k P` are the isomorphism classes of indecomposable objects
-satisfying `P`. For each pair of vertices, choose representatives and a `k`-basis of their space
-`rad / rad²` of irreducible morphisms, `TauCeti.irreducibleMorphismSpace`; the arrows index that
-basis.
+Let $`C` be a $`k`-linear category over a division ring $`k`, and let $`P` be a property of objects
+of $`C`, such as finite generation or pointwise finite dimensionality. The vertices of
+{forward}`TauCeti.IrreducibleMorphismQuiver`, taken at $`k` and $`P`, are the isomorphism classes
+of indecomposable objects satisfying $`P`. For each pair of vertices, choose representatives and
+a $`k`-basis of their space $`\operatorname{rad} / \operatorname{rad}^2` of irreducible morphisms,
+{name}`TauCeti.irreducibleMorphismSpace`; the arrows index that basis.
 
-The number of arrows is independent of the representatives (`card_arrows_of`, `mk_arrows_of`).
-Between objects with local endomorphism rings, in a category with binary biproducts, every basis
-vector is represented by an irreducible morphism
-(`exists_isIrreducibleMorphism_irreducibleMorphismMk_eq_arrowBasis`), and an arrow exists exactly
-when an irreducible morphism exists (`nonempty_arrows_of_iff`). No finiteness of the morphism
-spaces is needed for these statements; it is needed only for finiteness of the arrow sets.
+The number of arrows is independent of the representatives
+({forward (full := TauCeti.IrreducibleMorphismQuiver.card_arrows_of)}`card_arrows_of`,
+{forward (full := TauCeti.IrreducibleMorphismQuiver.mk_arrows_of)}`mk_arrows_of`). Between objects
+with local endomorphism rings, in a category with binary biproducts, every basis vector is
+represented by an irreducible morphism
+({forward (full := TauCeti.IrreducibleMorphismQuiver.exists_isIrreducibleMorphism_irreducibleMorphismMk_eq_arrowBasis)}`exists_isIrreducibleMorphism_irreducibleMorphismMk_eq_arrowBasis`),
+and an arrow exists exactly when an irreducible morphism exists
+({forward (full := TauCeti.IrreducibleMorphismQuiver.nonempty_arrows_of_iff)}`nonempty_arrows_of_iff`).
+No finiteness of the morphism spaces is needed for these statements; it is needed only for
+finiteness of the arrow sets.
 
-When every indecomposable has endomorphism ring with residue division ring `k`, as over an
+When every indecomposable has endomorphism ring with residue division ring $`k`, as over an
 algebraically closed field for finite-dimensional objects, this is the underlying quiver of the
 Auslander–Reiten quiver. Over other fields the arrows index a basis over the ground field, not
 over the residue division rings, so the valuations of the Auslander–Reiten quiver are not
 recorded.
 
-Let `C` and `D` be preadditive categories with binary biproducts, and let `E : C ≌ D` be an
-equivalence that identifies object properties `P` and `P'`, with `P'` closed under isomorphisms.
-Then `E` identifies the vertices of the two quivers
-(`CategoryTheory.Equivalence.irreducibleMorphismQuiverVertexEquiv`), and if `E` is `k`-linear over
-the division ring `k`, corresponding pairs of vertices are joined by arrow sets of the same
-cardinality (`CategoryTheory.Equivalence.lift_mk_arrows_irreducibleMorphismQuiverVertexEquiv`,
-and `CategoryTheory.Equivalence.card_arrows_irreducibleMorphismQuiverVertexEquiv` for
-`Nat.card`).
+Let $`C` and $`D` be preadditive categories with binary biproducts, and let $`E \colon C \simeq D`
+be an equivalence that identifies object properties $`P` and $`P'`, with $`P'` closed under
+isomorphisms. Then $`E` identifies the vertices of the two quivers
+({forward}`CategoryTheory.Equivalence.irreducibleMorphismQuiverVertexEquiv`), and if $`E` is
+$`k`-linear over the division ring $`k`, corresponding pairs of vertices are joined by arrow sets of
+the same cardinality
+({forward}`CategoryTheory.Equivalence.lift_mk_arrows_irreducibleMorphismQuiverVertexEquiv`, and
+{forward}`CategoryTheory.Equivalence.card_arrows_irreducibleMorphismQuiverVertexEquiv` for
+{name}`Nat.card`).
 
-The vertex type is a structure wrapping Mathlib's `CategoryTheory.Skeleton` of the full
-subcategory, identified with it by `IrreducibleMorphismQuiver.equivSkeleton`, so that the ground
-ring `k` determining the arrows is part of the type. The choices of representatives and bases
-are noncomputable.
+The vertex type is a structure wrapping Mathlib's {name}`CategoryTheory.Skeleton` of the full
+subcategory, identified with it by
+{forward (full := TauCeti.IrreducibleMorphismQuiver.equivSkeleton)}`IrreducibleMorphismQuiver.equivSkeleton`,
+so that the ground ring $`k` determining the arrows is part of the type. The choices of
+representatives and bases are noncomputable.
 
 ## References
 
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras*, Vol. I (2006), IV.1.
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), VII.1.
 -/
 
@@ -68,9 +77,9 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Limits.HasBinaryBiproducts C]
 
-/-- The isomorphism classes of indecomposable objects satisfying `P`. Its quiver structure, over
-a division ring `k` acting linearly on `C`, has as arrows a chosen `k`-basis of `rad / rad²`
-between representatives. -/
+/-- The isomorphism classes of indecomposable objects satisfying {lean}`P`. Its quiver structure,
+over a division ring {lean}`k` acting linearly on {lean}`C`, has as arrows a chosen {lean}`k`-basis
+of $`\operatorname{rad} / \operatorname{rad}^2` between representatives. -/
 @[ext]
 structure IrreducibleMorphismQuiver (k : Type w) (P : ObjectProperty C) where
   /-- The isomorphism class, as an element of Mathlib's skeleton of the full subcategory. -/
@@ -80,26 +89,26 @@ namespace IrreducibleMorphismQuiver
 
 variable {k : Type w} {P : ObjectProperty C}
 
-/-- The vertices are the skeleton of the indecomposable objects satisfying `P`. -/
+/-- The vertices are the skeleton of the indecomposable objects satisfying {lean}`P`. -/
 def equivSkeleton : IrreducibleMorphismQuiver k P ≃
     Skeleton (ObjectProperty.FullSubcategory fun X : C ↦ P X ∧ Indecomposable X) where
   toFun a := a.isoClass
   invFun a := ⟨a⟩
 
-/-- `equivSkeleton` reads off the skeleton class. -/
+/-- {name}`equivSkeleton` reads off the skeleton class. -/
 @[simp]
 theorem equivSkeleton_apply (a : IrreducibleMorphismQuiver k P) :
     equivSkeleton a = a.isoClass :=
   (rfl)
 
-/-- The inverse of `equivSkeleton` wraps a skeleton class. -/
+/-- The inverse of {name}`equivSkeleton` wraps a skeleton class. -/
 @[simp]
 theorem isoClass_equivSkeleton_symm
     (a : Skeleton (ObjectProperty.FullSubcategory fun X : C ↦ P X ∧ Indecomposable X)) :
     (equivSkeleton.symm a : IrreducibleMorphismQuiver k P).isoClass = a :=
   (rfl)
 
-/-- The vertex represented by an indecomposable object satisfying `P`. -/
+/-- The vertex represented by an indecomposable object satisfying {lean}`P`. -/
 def of (k : Type w) {M : C} (hM : P M) (hI : Indecomposable M) : IrreducibleMorphismQuiver k P :=
   ⟨toSkeleton ⟨M, hM, hI⟩⟩
 
@@ -130,7 +139,7 @@ theorem of_eq_of_iff {M N : C} (hM : P M) (hI : Indecomposable M)
 noncomputable def representative (a : IrreducibleMorphismQuiver k P) : C :=
   ((fromSkeleton _).obj a.isoClass).obj
 
-/-- A representative satisfies `P` and is indecomposable. -/
+/-- A representative satisfies {lean}`P` and is indecomposable. -/
 theorem representative_property (a : IrreducibleMorphismQuiver k P) :
     P a.representative ∧ Indecomposable a.representative :=
   ((fromSkeleton _).obj a.isoClass).property
@@ -155,7 +164,8 @@ noncomputable instance : Quiver (IrreducibleMorphismQuiver k P) where
   Hom a b := Module.Free.ChooseBasisIndex k
     (irreducibleMorphismSpace k a.representative b.representative)
 
-/-- The basis of `rad / rad²` indexed by the arrows of the quiver. -/
+/-- The basis of $`\operatorname{rad} / \operatorname{rad}^2` indexed by the arrows of the quiver.
+-/
 noncomputable def arrowBasis (a b : IrreducibleMorphismQuiver k P) :
     Module.Basis (a ⟶ b) k (irreducibleMorphismSpace k a.representative b.representative) :=
   Module.Free.chooseBasis k _
@@ -180,7 +190,7 @@ theorem mk_arrows_of {M N : C} (hM : P M) (hI : Indecomposable M)
   exact (irreducibleMorphismSpaceCongr k (representativeIso k hM hI)
     (representativeIso k hN hJ)).rank_eq
 
-/-- The arrow count is the dimension of the irreducible morphism space. Both sides are `0` when
+/-- The arrow count is the dimension of the irreducible morphism space. Both sides are $`0` when
 that space is infinite-dimensional. -/
 theorem card_arrows (a b : IrreducibleMorphismQuiver k P) :
     Nat.card (a ⟶ b) =
@@ -239,11 +249,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {P : ObjectProperty C} {P' : ObjectProperty D} [P'.IsClosedUnderIsomorphisms]
   (E : C ≌ D) (k : Type w) (h : ∀ M : C, P' (E.functor.obj M) ↔ P M)
 
-/-- Let the categories be preadditive with binary biproducts, and let `P'` be closed under
-isomorphisms. An equivalence of categories that identifies the
-object properties `P` and `P'` identifies the vertices of their quivers of irreducible morphisms:
-the isomorphism class of an indecomposable object `M` is sent to the isomorphism class of its
-image. -/
+/-- Let the categories be preadditive with binary biproducts, and let {lean}`P'` be closed under
+isomorphisms. An equivalence of categories that identifies the object properties {lean}`P` and
+{lean}`P'` identifies the vertices of their quivers of irreducible morphisms: the isomorphism class
+of an indecomposable object $`M` is sent to the isomorphism class of its image. -/
 noncomputable def irreducibleMorphismQuiverVertexEquiv :
     IrreducibleMorphismQuiver k P ≃ IrreducibleMorphismQuiver k P' :=
   equivSkeleton.trans <|
@@ -265,8 +274,8 @@ theorem irreducibleMorphismQuiverVertexEquiv_of {M : C} (hM : P M) (hI : Indecom
 
 variable [DivisionRing k] [Linear k C] [Linear k D] [E.functor.Linear k]
 
-/-- Over a division ring `k`, a `k`-linear equivalence preserves the cardinality of the set of
-arrows between two vertices of the quiver of irreducible morphisms, as cardinals lifted to a
+/-- Over a division ring {lean}`k`, a {lean}`k`-linear equivalence preserves the cardinality of the
+set of arrows between two vertices of the quiver of irreducible morphisms, as cardinals lifted to a
 common universe. No additivity hypothesis is needed: the functor of an equivalence between
 categories with binary biproducts is additive. -/
 theorem lift_mk_arrows_irreducibleMorphismQuiverVertexEquiv
@@ -283,10 +292,10 @@ theorem lift_mk_arrows_irreducibleMorphismQuiverVertexEquiv
   rw [ha, hb, mk_arrows_of, mk_arrows]
   exact (E.irreducibleMorphismSpaceEquiv k a.representative b.representative).lift_rank_eq.symm
 
-/-- Over a division ring `k`, a `k`-linear equivalence preserves the `Nat.card` of the set of
-arrows between two vertices of the quiver of irreducible morphisms. Here `Nat.card` of an infinite
-set is `0`, so the statement compares actual numbers of arrows only where the arrow sets are
-finite, that is, where the spaces of irreducible morphisms are finite-dimensional. -/
+/-- Over a division ring {lean}`k`, a {lean}`k`-linear equivalence preserves the {name}`Nat.card` of
+the set of arrows between two vertices of the quiver of irreducible morphisms. Here {name}`Nat.card`
+of an infinite set is $`0`, so the statement compares actual numbers of arrows only where the arrow
+sets are finite, that is, where the spaces of irreducible morphisms are finite-dimensional. -/
 @[simp]
 theorem card_arrows_irreducibleMorphismQuiverVertexEquiv (a b : IrreducibleMorphismQuiver k P) :
     Nat.card (E.irreducibleMorphismQuiverVertexEquiv k h a ⟶

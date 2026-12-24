@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Functor
 public import TauCeti.CategoryTheory.Preadditive.Mat
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Morphism ideals in the additive envelope
 
@@ -18,7 +20,7 @@ ideal, and every ideal in the matrix category is obtained this way. Thus passing
 envelope introduces no new morphism ideals.
 
 The entrywise characterization for an arbitrary ideal uses the inclusions and projections of
-Mathlib's `CategoryTheory.Mat_.isoBiproductEmbedding`. Each entry is obtained by composing
+Mathlib's {name}`CategoryTheory.Mat_.isoBiproductEmbedding`. Each entry is obtained by composing
 with an inclusion and a projection, and a matrix is the sum of these entrywise contributions.
 -/
 

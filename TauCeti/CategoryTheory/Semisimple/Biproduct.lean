@@ -7,12 +7,15 @@ module
 
 public import TauCeti.CategoryTheory.Semisimple.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Simple multiplicities of finite biproducts
 
 Simple decomposition multiplicities are additive on arbitrary finite biproducts. This extends the
-binary additivity of `simpleMultiplicities_biprod` and provides the finite-sum formula needed to
-construct additive invariants from simple multiplicities.
+binary additivity of
+{name (full := TauCeti.simpleMultiplicities_biprod)}`simpleMultiplicities_biprod` and provides the
+finite-sum formula needed to construct additive invariants from simple multiplicities.
 -/
 
 public section

@@ -14,6 +14,8 @@ public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 import Mathlib.CategoryTheory.Filtered.Final
 
+set_option doc.verso true
+
 /-!
 # Hom weights of an inverse system of fibres
 
@@ -21,12 +23,13 @@ For a pseudofunctor to categories and an object in one stage, base change along 
 gives a cocone of Hom weights on the slice over that stage. The pointwise colimit criterion
 uses descent of morphisms and descent of equality at a common later stage.
 
-For a fixed source stage `i`, reindexing this cocone along the equivalence
-`(Over.opEquivOpUnder i).symm.rightOp : Under i ≌ (Over (op i))ᵒᵖ` gives the Hom cocone on
-`Under i`, the row of arrows leaving `i`. Weighting it by one fixed
-coefficient presheaf gives a cocone of weighted colimits on that row, and it is colimiting
-whenever the row Hom cocone is pointwise colimiting. This fixed-source row is an ingredient
-of the varying-stage section comparison of Lemma 7.18.4 below, not that comparison itself.
+For a fixed source stage $`i`, reindexing this cocone along the equivalence
+{lean}`fun {C : Type} [CategoryTheory.Category C] (i : C) => ((CategoryTheory.Over.opEquivOpUnder i).symm.rightOp : CategoryTheory.Under i ≌ (CategoryTheory.Over (Opposite.op i))ᵒᵖ)`
+gives the Hom cocone on {name}`CategoryTheory.Under` $`i`, the row of arrows leaving $`i`. Weighting
+it by one fixed coefficient presheaf gives a cocone of weighted colimits on that row, and it is
+colimiting whenever the row Hom cocone is pointwise colimiting. This fixed-source row is an
+ingredient of the varying-stage section comparison of Lemma 7.18.4 below, not that comparison
+itself.
 
 * [Stacks Project, Lemma 7.18.3](https://stacks.math.columbia.edu/tag/0A35)
 * [Stacks Project, Lemma 7.18.4](https://stacks.math.columbia.edu/tag/09YN)
@@ -44,7 +47,8 @@ variable {C : Type u} [Category.{v} C] {I : Type u'} [Category.{v'} I]
   (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{w, w'}) (D : I ⥤ C) {i : I}
   (U : F.obj (.mk (op (D.obj i))))
 
-/-- The Hom functors between the base changes of an object at stage `i` and other stage objects. -/
+/-- The Hom functors between the base changes of an object at stage {lean}`i` and other stage
+objects. -/
 abbrev stageHomDiagram :
     (Over i)ᵒᵖ ⥤ (F.obj (.mk (op (D.obj i)))) ⥤ Type w :=
   (Over.post (X := i) D).op ⋙ (F.presheafHomFunctor U).flip
@@ -60,7 +64,7 @@ theorem stageHomDiagram_map_apply (V : F.obj (.mk (op (D.obj i)))) {a b : (Over 
         (D.map b.unop.hom) (D.map b.unop.hom)
         (Over.w ((Over.post D).map p.unop)) (Over.w ((Over.post D).map p.unop)) := rfl
 
-/-- The Hom functor from the base change of `U` to the base changes of the other objects. -/
+/-- The Hom functor from the base change of {lean}`U` to the base changes of the other objects. -/
 abbrev coneHomWeight (c : Cone D) :
     (F.obj (.mk (op (D.obj i)))) ⥤ Type w :=
   (F.map (c.π.app i).op.toLoc).toFunctor ⋙
@@ -186,7 +190,8 @@ def stageHomInSourceCocone (c : Cone D) : Cocone (F.stageHomInSource D (i := i))
         exact ConcreteCategory.congr_hom
           (NatTrans.congr_app ((F.stageHomComparison D U.unop c).naturality q) V) g }
 
-/-- At an index over `i`, the corresponding Hom weight is given by base change along that index. -/
+/-- At an index over {lean}`i`, the corresponding Hom weight is given by base change along that
+index. -/
 def stageHomDiagramObjIso (a : (Over i)ᵒᵖ) :
     (F.stageHomDiagram D U).obj a ≅
       (F.map (D.map a.unop.hom).op.toLoc).toFunctor ⋙
@@ -251,7 +256,7 @@ theorem stageHomInSourceObjIso_inv_app_apply (a : (Over i)ᵒᵖ)
   (rfl)
 
 /-- Descent of morphisms and of their same-stage equality make the Hom cocone pointwise
-colimiting. The index is the cofiltered category of stages over `i`, taken oppositely. -/
+colimiting. The index is the cofiltered category of stages over {lean}`i`, taken oppositely. -/
 noncomputable def isColimitStageHomCoconeAt [IsCofilteredOrEmpty I] (c : Cone D)
     (V : F.obj (.mk (op (D.obj i))))
     (descends : ∀ g : (F.coneHomWeight D U c).obj V,
@@ -386,7 +391,7 @@ theorem ι_stageWeightedPresheafPointIso_hom_app (c : Cone D)
 
 end Natural
 
-/-- The presheaf colimit diagram on the stages over `i`. Evaluation at a stage is the
+/-- The presheaf colimit diagram on the stages over {lean}`i`. Evaluation at a stage is the
 colimit of sections over the stage's Hom weight, as for a pointwise left Kan extension. -/
 noncomputable abbrev stagePresheafPullbackDiagram (c : Cone D)
     (P : (F.obj (.mk (op (D.obj i))))ᵒᵖ ⥤ A) : (Over i)ᵒᵖ ⥤ A :=
@@ -601,8 +606,8 @@ theorem sourceRowHomCocone_ι_app_app_apply (a : Under i) (W : F.obj (.mk (D.obj
   F.stageHomComparison_app_apply (i := op i) D.leftOp V (coneLeftOpOfCocone c)
     ((Over.opEquivOpUnder i).symm.rightOp.functor.obj a) W g
 
-/-- If the fixed-stage Hom cocone is colimiting at `W`, so is the source-row Hom cocone, by
-reindexing along `(Over.opEquivOpUnder i).symm.rightOp`. -/
+/-- If the fixed-stage Hom cocone is colimiting at {lean}`W`, so is the source-row Hom cocone, by
+reindexing along {lean}`(Over.opEquivOpUnder i).symm.rightOp`. -/
 def isColimitSourceRowHomCoconeAt (W : F.obj (.mk (D.obj i)))
     (h : IsColimit (((evaluation _ _).obj W).mapCocone
       (F.stageHomCocone (i := op i) D.leftOp V (coneLeftOpOfCocone c)))) :
@@ -634,8 +639,8 @@ theorem ι_sourceRowHomDiagram_comp_colimitWithWeight_map {a b : Under i} (f : a
   -- by unfolding the stage Hom transition.
   rfl
 
-/-- Reassociated form of `ι_sourceRowHomDiagram_comp_colimitWithWeight_map`, stated with the
-row expressions so that `simp` can rewrite it before unfolding the weighted map. -/
+/-- Reassociated form of {name}`ι_sourceRowHomDiagram_comp_colimitWithWeight_map`, stated with the
+row expressions so that {tactic}`simp` can rewrite it before unfolding the weighted map. -/
 @[simp↓]
 theorem ι_sourceRowHomDiagram_comp_colimitWithWeight_map_assoc {a b : Under i} (f : a ⟶ b)
     (x : ((F.sourceRowHomDiagram D V).obj a).Elementsᵒᵖ) {Z : A}
@@ -678,8 +683,8 @@ theorem ι_sourceRowWeightedHomCocone_ι_app (a : Under i)
   -- by unfolding the stage Hom comparison.
   rfl
 
-/-- Reassociated form of `ι_sourceRowWeightedHomCocone_ι_app`, stated with the row
-expressions so that `simp` can rewrite it before unfolding the weighted map. -/
+/-- Reassociated form of {name}`ι_sourceRowWeightedHomCocone_ι_app`, stated with the row
+expressions so that {tactic}`simp` can rewrite it before unfolding the weighted map. -/
 @[simp↓]
 theorem ι_sourceRowWeightedHomCocone_ι_app_assoc (a : Under i)
     (x : ((F.sourceRowHomDiagram D V).obj a).Elementsᵒᵖ) {Z : A}

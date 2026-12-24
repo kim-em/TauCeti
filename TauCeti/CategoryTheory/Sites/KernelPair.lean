@@ -8,18 +8,23 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel pairs of covering morphisms become coequalizers of sheaves
 
-Let `J` be a subcanonical Grothendieck topology on a category `C`, and let `q : X ⟶ Y` be a
-morphism which generates a covering sieve of `Y`, with kernel pair `p₁ p₂ : R ⟶ X`. A `J`-sheaf of
-types `P` satisfies the sheaf condition for the single morphism `q`, so `P(Y) ⟶ P(X) ⇉ P(R)` is an
-equalizer. By the Yoneda lemma for sheaves, this says that the image of `R ⇉ X ⟶ Y` under the
-Yoneda embedding `J.yoneda` into `J`-sheaves is a coequalizer
-(`IsKernelPair.isColimitYonedaCofork`).
+Let $`J` be a subcanonical Grothendieck topology on a category $`C`, and let
+$`q : X \longrightarrow Y` be a morphism which generates a covering sieve of $`Y`, with kernel pair
+$`p_1 p_2 : R \longrightarrow X`. A $`J`-sheaf of types $`P` satisfies the sheaf condition for the
+single morphism $`q`, so $`P(Y) \longrightarrow P(X) \rightrightarrows P(R)` is an equalizer. By the
+Yoneda lemma for sheaves, this says that the image of $`R \rightrightarrows X \longrightarrow Y`
+under the Yoneda embedding {name}`CategoryTheory.GrothendieckTopology.yoneda` of $`J` into
+$`J`-sheaves is a coequalizer
+({forward (full := CategoryTheory.IsKernelPair.isColimitYonedaCofork)}`IsKernelPair.isColimitYonedaCofork`).
 
-In other words, `Y` represents the quotient sheaf of `X` by the equivalence relation `R`. For
+In other words, $`Y` represents the quotient sheaf of $`X` by the equivalence relation $`R`. For
 schemes and the fppf topology, this says that the base of an fppf covering morphism represents the
 fppf quotient sheaf of its source by its kernel pair. This is how quotients of schemes by finite
 group actions and by finite locally free equivalence relations are shown to represent fppf
@@ -27,14 +32,14 @@ quotient sheaves.
 
 ## Main definitions
 
-* `CategoryTheory.IsKernelPair.isColimitYonedaCofork`: the Yoneda image of the cofork
-  `R ⇉ X ⟶ Y` is a colimit in `J`-sheaves.
-* `CategoryTheory.Presieve.IsSheaf.existsUnique_restriction_of_covering_singleton`:
+* {forward}`CategoryTheory.IsKernelPair.isColimitYonedaCofork`: the Yoneda image of the cofork
+  $`R \rightrightarrows X \longrightarrow Y` is a colimit in $`J`-sheaves.
+* {forward}`CategoryTheory.Presieve.IsSheaf.existsUnique_restriction_of_covering_singleton`:
   descent of sections along a covering singleton via its self-pullback.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé IV, §3, and Exposé V,
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé IV, §3, and Exposé V,
   §4.
 -/
 
@@ -49,9 +54,10 @@ namespace CategoryTheory.IsKernelPair
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [J.Subcanonical]
   {R X Y : C} {p₁ p₂ : R ⟶ X} {q : X ⟶ Y}
 
-/-- If `q : X ⟶ Y` generates a covering sieve of `Y` and `p₁ p₂ : R ⟶ X` is its kernel pair, the
-Yoneda embedding into `J`-sheaves sends `R ⇉ X ⟶ Y` to a coequalizer. Thus `Y` represents the
-quotient sheaf of `X` by the equivalence relation `R`. -/
+/-- If $`q : X \longrightarrow Y` generates a covering sieve of {lean}`Y` and
+$`p_1 p_2 : R \longrightarrow X` is its kernel pair, the Yoneda embedding into {lean}`J`-sheaves
+sends $`R \rightrightarrows X \longrightarrow Y` to a coequalizer. Thus {lean}`Y` represents the
+quotient sheaf of {lean}`X` by the equivalence relation {lean}`R`. -/
 noncomputable def isColimitYonedaCofork (h : IsKernelPair q p₁ p₂)
     (hq : Sieve.generate (Presieve.singleton q) ∈ J Y) :
     IsColimit (Cofork.ofπ (J.yoneda.map q) (by simp only [← Functor.map_comp, h.w]) :

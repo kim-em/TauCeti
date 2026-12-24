@@ -15,25 +15,30 @@ public import TauCeti.CategoryTheory.ObjectProperty.Presented
 public import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 public import TauCeti.CategoryTheory.Preadditive.Projective.FiniteProducts
 import TauCeti.CategoryTheory.Idempotents.Karoubi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated projectives over a preadditive category
 
-The finitely generated projective modules over a preadditive category `C` are precisely the
+The finitely generated projective modules over a preadditive category $`C` are precisely the
 retracts of finite sums of representables. The extension of Yoneda to the matrix category
-`Mat_ C` sends a finite family to the biproduct of its representables. Passing to the Karoubi
-envelope yields an equivalence with the category of finitely generated projective modules.
-For an idempotent-complete `C` with finite biproducts, Yoneda already gives the equivalence.
-If `C` has hom universe `v`, the ambient category is `ModCat.{v} C`, with the value
-universe of Yoneda. A morphism between finitely generated projectives is a presentation, and
-`ModCat.presentationCokernel` takes it, functorially, to its finitely presented cokernel.
-When `C` is `R`-linear, Yoneda into the finitely generated projectives and the equivalence with
-`Karoubi (Mat_ C)` are `R`-linear, for the `R`-linear structure on modules induced by `C`
-(`TauCeti.ModCat.linear`).
+$`\operatorname{Mat}_C` sends a finite family to the biproduct of its representables. Passing to the
+Karoubi envelope yields an equivalence with the category of finitely generated projective modules.
+For an idempotent-complete $`C` with finite biproducts, Yoneda already gives the equivalence. If
+$`C` has hom universe $`v`, the ambient category is {name}`TauCeti.ModCat` of $`C` at universe $`v`,
+with the value universe of Yoneda. A morphism between finitely generated projectives is a
+presentation, and
+{forward (full := TauCeti.ModCat.presentationCokernel)}`ModCat.presentationCokernel` takes it,
+functorially, to its finitely presented cokernel. When $`C` is $`R`-linear, Yoneda into the finitely
+generated projectives and the equivalence with $`\operatorname{Karoubi}(\operatorname{Mat}_C)` are
+$`R`-linear, for the $`R`-linear structure on modules induced by $`C`
+({name}`TauCeti.ModCat.linear`).
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §1, pp. 10–12
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §1, pp. 10–12
   (idempotent and additive completions) and §3, pp. 17–18 (finite generation, finite free
   functors and the Yoneda description of the finitely generated projectives).
 -/
@@ -51,19 +56,19 @@ namespace TauCeti.ModCat
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 variable (C) in
-/-- The object property of finitely generated projectives in `ModCat.{v} C`, where `v` is
-the hom universe of `C` and hence the value universe of Yoneda. -/
+/-- The object property of finitely generated projectives in {lean}`ModCat.{v} C`, where $`v` is
+the hom universe of {lean}`C` and hence the value universe of Yoneda. -/
 def proj : ObjectProperty (ModCat.{v} C) :=
   fun F ↦ Projective F ∧ IsFinitelyGeneratedFunctor F.obj
 
-/-- Membership in `ModCat.proj C` means projectivity and finite generation. -/
+/-- Membership in {lean}`ModCat.proj C` means projectivity and finite generation. -/
 @[simp]
 theorem proj_iff {F : ModCat.{v} C} :
     proj C F ↔ Projective F ∧ IsFinitelyGeneratedFunctor F.obj :=
   Iff.rfl
 
 /-- The underlying module of a finitely generated projective is projective in
-the ambient category `ModCat.{v} C`. -/
+the ambient category {lean}`ModCat.{v} C`. -/
 instance (P : (proj C).FullSubcategory) : Projective P.obj :=
   (proj_iff.1 P.property).1
 
@@ -211,7 +216,7 @@ def projInMod : ObjectProperty (isFinitelyPresentedFunctor C).FullSubcategory :=
   (proj C).inverseImage (ofFinitelyPresented C)
 
 variable (C) in
-/-- A finitely presented functor is in `projInMod C` exactly when its associated module is
+/-- A finitely presented functor is in {lean}`projInMod C` exactly when its associated module is
 projective. -/
 @[simp]
 theorem projInMod_iff (X : (isFinitelyPresentedFunctor C).FullSubcategory) :
@@ -276,7 +281,7 @@ instance : (proj C).IsStableUnderRetracts where
     obtain ⟨P, hP, ⟨s⟩⟩ := proj_iff_exists_retract_finiteFree.1 h
     exact proj_iff_exists_retract_finiteFree.2 ⟨P, hP, ⟨r.trans s⟩⟩
 
-/-- Finitely generated projectives are closed under finite products. In `Mod C` these are
+/-- Finitely generated projectives are closed under finite products. In {lean}`Mod C` these are
 also finite coproducts. -/
 instance : (proj C).IsClosedUnderFiniteProducts where
   isClosedUnderLimitsOfShape J _ := by
@@ -325,10 +330,10 @@ private def matToProjFullyFaithful : (matToProj C).FullyFaithful :=
     ((proj C).lift ((yoneda C).liftToBiproducts) proj_liftToBiproducts_yoneda_obj)
 
 variable (C) in
-/-- The Karoubi envelope of the matrix category is equivalent to the category of finitely
-generated projective modules. On objects embedded by `toKaroubi`, the forward functor recovers
-the finite sum of representables up to `karoubiMatEquivProjRestrictIso` after inclusion into the
-ambient module category. -/
+/-- The Karoubi envelope of the matrix category is equivalent to the category of finitely generated
+projective modules. On objects embedded by {name}`toKaroubi`, the forward functor recovers the
+finite sum of representables up to {forward}`karoubiMatEquivProjRestrictIso` after inclusion into
+the ambient module category. -/
 def karoubiMatEquivProj : Karoubi (Mat_ C) ≌ (proj C).FullSubcategory := by
   let G := (functorExtension (Mat_ C) (proj C).FullSubcategory).obj (matToProj C)
   let hG : G.FullyFaithful := (matToProjFullyFaithful (C := C)).functorExtension
@@ -347,15 +352,15 @@ def karoubiMatEquivProj : Karoubi (Mat_ C) ≌ (proj C).FullSubcategory := by
   exact G.asEquivalence
 
 variable (C) in
-/-- The forward functor of `karoubiMatEquivProj C` is the extension to `Karoubi (Mat_ C)` of
-`matToProj C`. -/
+/-- The forward functor of {lean}`karoubiMatEquivProj C` is the extension to
+{lean}`Karoubi (Mat_ C)` of {lean}`matToProj C`. -/
 private theorem karoubiMatEquivProj_functor :
     (karoubiMatEquivProj C).functor =
       (functorExtension (Mat_ C) (proj C).FullSubcategory).obj (matToProj C) :=
   rfl
 
 variable (C) in
-/-- Restricting the equivalence along `toKaroubi` and including into the ambient module
+/-- Restricting the equivalence along {name}`toKaroubi` and including into the ambient module
 category gives a functor naturally isomorphic to the biproduct extension of Yoneda. -/
 def karoubiMatEquivProjRestrictIso :
     (toKaroubi (Mat_ C) ⋙ (karoubiMatEquivProj C).functor) ⋙ (proj C).ι ≅
@@ -402,7 +407,7 @@ theorem embeddingCompKaroubiMatEquivProjIso_hom_app_hom (X : C) :
 
 variable (C) in
 /-- The category of finitely generated projective modules is equivalent to
-`Karoubi (Mat_ C)`. -/
+{lean}`Karoubi (Mat_ C)`. -/
 theorem nonempty_projEquivKaroubiMat :
     Nonempty ((proj C).FullSubcategory ≌ Karoubi (Mat_ C)) :=
   ⟨(karoubiMatEquivProj C).symm⟩
@@ -426,13 +431,15 @@ open scoped TauCeti.ModCat
 
 variable (R : Type*) [Ring R] [Linear R C]
 
-/-- For an `R`-linear category `C`, Yoneda with codomain the finitely generated projectives is
-`R`-linear, for the structure on modules induced by `C` (`TauCeti.ModCat.linear`). -/
+/-- For an {lean}`R`-linear category {lean}`C`, Yoneda with codomain the finitely generated
+projectives is {lean}`R`-linear, for the structure on modules induced by {lean}`C`
+({name}`TauCeti.ModCat.linear`). -/
 instance projYoneda_linear : (projYoneda C).Linear R where
   map_smul f r := ObjectProperty.hom_ext _ ((yoneda C).map_smul r f)
 
-/-- For an `R`-linear category `C`, the equivalence `Karoubi (Mat_ C) ≌ proj C` is
-`R`-linear. -/
+/-- For an {lean}`R`-linear category {lean}`C`, the equivalence
+$`\operatorname{Karoubi}(\operatorname{Mat}_C) \simeq \operatorname{proj}(C)` is {lean}`R`-linear.
+-/
 instance karoubiMatEquivProj_functor_linear : (karoubiMatEquivProj C).functor.Linear R :=
   haveI : (matToProj C).Linear R :=
     ⟨fun f r ↦ ObjectProperty.hom_ext _ ((yoneda C).liftToBiproducts.map_smul r f)⟩

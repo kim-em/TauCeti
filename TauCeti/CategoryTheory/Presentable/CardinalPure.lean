@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Presentable.CardinalPure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pure morphisms and equivalences of categories
 
-For a regular cardinal `κ`, a `κ`-pure morphism (Mathlib's `CategoryTheory.IsCardinalPure`) is
-defined by a lifting property against commutative squares whose corners are `κ`-presentable.
-An equivalence of categories preserves and reflects `κ`-presentable objects
-(`CategoryTheory.isCardinalPresentable_iff_of_isEquivalence`), and therefore preserves and
-reflects `κ`-pure morphisms (`CategoryTheory.isCardinalPure_map_iff_of_isEquivalence`). This
-transports purity statements between equivalent categories, such as left modules over a ring and
-additive functors on the corresponding one-object category.
+For a regular cardinal $`\kappa`, a $`\kappa`-pure morphism (Mathlib's
+{name}`CategoryTheory.IsCardinalPure`) is defined by a lifting property against commutative squares
+whose corners are $`\kappa`-presentable. An equivalence of categories preserves and reflects
+$`\kappa`-presentable objects ({name}`CategoryTheory.isCardinalPresentable_iff_of_isEquivalence`),
+and therefore preserves and reflects $`\kappa`-pure morphisms
+({forward}`CategoryTheory.isCardinalPure_map_iff_of_isEquivalence`). This transports purity
+statements between equivalent categories, such as left modules over a ring and additive functors on
+the corresponding one-object category.
 -/
 
 public section
@@ -27,7 +31,8 @@ namespace CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D] (κ : Cardinal.{w}) [Fact κ.IsRegular]
 
-/-- The functor of an equivalence of categories maps `κ`-pure morphisms to `κ`-pure morphisms. -/
+/-- The functor of an equivalence of categories maps {lean}`κ`-pure morphisms to {lean}`κ`-pure
+morphisms. -/
 private theorem IsCardinalPure.map_equivalence_functor (e : C ≌ D) {X Y : C} (f : X ⟶ Y)
     [IsCardinalPure κ f] : IsCardinalPure κ (e.functor.map f) where
   exists_of_commSq {X' Y' t l r _ _} sq := by
@@ -46,7 +51,7 @@ private theorem IsCardinalPure.map_equivalence_functor (e : C ≌ D) {X Y : C} (
     rw [reassoc_of% ht, h, ← reassoc_of% hl]
     simp
 
-/-- An equivalence of categories preserves and reflects `κ`-pure morphisms. -/
+/-- An equivalence of categories preserves and reflects {lean}`κ`-pure morphisms. -/
 theorem isCardinalPure_map_iff_of_isEquivalence (F : C ⥤ D) [F.IsEquivalence] {X Y : C}
     (f : X ⟶ Y) : IsCardinalPure κ (F.map f) ↔ IsCardinalPure κ f := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ IsCardinalPure.map_equivalence_functor κ F.asEquivalence f⟩

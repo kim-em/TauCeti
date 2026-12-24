@@ -14,43 +14,48 @@ public import Mathlib.CategoryTheory.Sites.EpiMono
 public import TauCeti.CategoryTheory.Sites.AbelianSheafToGrpSheaf
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Connecting
 public import TauCeti.GroupTheory.FreeAbelianGroup.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsors under abelian sheaves and injective embeddings
 
-An abelian sheaf `F` on a site `(C, J)` is in particular a sheaf of groups, so it has torsors and
-a pointed set `NonabelianH1` of torsor classes. This file shows that these classes are computed
-by an embedding of `F` into an injective abelian sheaf, as the derived functor cohomology
-`Sheaf.H F 1` is.
+An abelian sheaf $`F` on a site $`(C, J)` is in particular a sheaf of groups, so it has torsors and
+a pointed set {name}`CategoryTheory.Sheaf.NonabelianH1` of torsor classes. This file shows that
+these classes are computed by an embedding of $`F` into an injective abelian sheaf, as the derived
+functor cohomology $`H^1(F)` is.
 
-The key construction: for an `F`-torsor `P` and a morphism `ι : F ⟶ I` to an injective abelian
-sheaf, there is a morphism of sheaves of sets `u : P → I` with `u (a • p) = ι a + u p`. Over each
-object `U`, the formal sums `∑ nᵢ [pᵢ]` of degree zero of sections of `P` map to `F(U)` by
-`∑ nᵢ [pᵢ] ↦ ∑ nᵢ (pᵢ - p₀)`, which does not depend on the section `p₀`. The composite with `ι`
-extends, by injectivity of `I`, from the sheafified formal sums of degree zero to the free abelian
-sheaf on `P`, and `u p` is the image of `[p]`.
+The key construction: for an $`F`-torsor $`P` and a morphism $`\iota : F \longrightarrow I` to an
+injective abelian sheaf, there is a morphism of sheaves of sets $`u : P \to I` with
+$`u (a \cdot p) = \iota a + u p`. Over each object $`U`, the formal sums $`\sum n_i [p_i]` of degree
+zero of sections of $`P` map to $`F(U)` by $`\sum n_i [p_i] \mapsto \sum n_i (p_i - p_0)`, which
+does not depend on the section $`p_0`. The composite with $`\iota` extends, by injectivity of $`I`,
+from the sheafified formal sums of degree zero to the free abelian sheaf on $`P`, and $`u(p)` is the
+image of $`[p]`.
 
 Two consequences follow.
 
 * A torsor under an injective abelian sheaf is trivial.
-* For a short exact sequence `0 → F → I → Q → 0` of abelian sheaves with `I` injective, every
-  `F`-torsor is the torsor of lifts of a global section of `Q`, so the connecting map
-  `Q(C) → H¹(F)` is surjective. Together with
-  `CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_iff`, this identifies the torsor
-  classes of `F` with the orbits of the global sections of `I` acting on those of `Q`.
+* For a short exact sequence $`0 \to F \to I \to Q \to 0` of abelian sheaves with $`I` injective,
+  every $`F`-torsor is the torsor of lifts of a global section of $`Q`, so the connecting map
+  $`Q(C) \to H^1(F)` is surjective. Together with
+  {name}`CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_iff`, this identifies the torsor
+  classes of $`F` with the orbits of the global sections of $`I` acting on those of $`Q`.
 
-The functor `CategoryTheory.abelianSheafToGrpSheaf` viewing an abelian sheaf as a sheaf of groups is
-in `TauCeti.CategoryTheory.Sites.AbelianSheafToGrpSheaf`.
+The functor {name}`CategoryTheory.abelianSheafToGrpSheaf` viewing an abelian sheaf as a sheaf of
+groups is in {module}`TauCeti.CategoryTheory.Sites.AbelianSheafToGrpSheaf`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.Torsor.exists_hom_smul_eq_of_injective`: the morphism `u : P → I` above.
-* `CategoryTheory.Sheaf.NonabelianH1.subsingleton_of_injective`: torsors under an injective
+* {forward}`CategoryTheory.Sheaf.Torsor.exists_hom_smul_eq_of_injective`: the morphism
+  $`u : P \to I` above.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.subsingleton_of_injective`: torsors under an injective
   abelian sheaf are trivial.
-* `CategoryTheory.ShortComplex.ShortExact.isGroupExtension`: a short exact sequence of abelian
-  sheaves is an extension of sheaves of groups.
-* `CategoryTheory.Sheaf.NonabelianH1.connecting_surjective_of_injective`: the surjectivity of the
-  connecting map for an injective middle term.
+* {forward}`CategoryTheory.ShortComplex.ShortExact.isGroupExtension`: a short exact sequence of
+  abelian sheaves is an extension of sheaves of groups.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting_surjective_of_injective`: the surjectivity
+  of the connecting map for an injective middle term.
 
 ## References
 
@@ -74,7 +79,7 @@ namespace Sheaf.Torsor
 variable {F : Sheaf J AddCommGrpCat.{w}} (P : Torsor ((abelianSheafToGrpSheaf J).obj F))
 
 /-- The difference of two sections of a torsor under an abelian sheaf, written additively: the
-difference `Torsor.sdiv` of `p` and `q`. -/
+difference {name}`Torsor.sdiv` of {lean}`p` and {lean}`q`. -/
 private def vsub {U : Cᵒᵖ} (p q : P.sheaf.obj.obj U) : F.obj.obj U :=
   ((abelianSheafToGrpSheafObjEquiv F U).symm (P.sdiv p q)).toAdd
 
@@ -132,8 +137,8 @@ private instance : Mono (degZeroι P) :=
   NatTrans.mono_of_mono_app _
 
 open scoped Classical in
-/-- The difference map on formal sums of degree zero: `∑ nᵢ pᵢ ↦ ∑ nᵢ (pᵢ - p₀)`, which does not
-depend on the base section `p₀`. -/
+/-- The difference map on formal sums of degree zero: $`\sum n_i p_i \mapsto \sum n_i (p_i - p_0)`,
+which does not depend on the base section $`p_0`. -/
 private def diffHom (U : Cᵒᵖ) : (degree (P.sheaf.obj.obj U)).ker →+ F.obj.obj U :=
   if h : Nonempty (P.sheaf.obj.obj U) then
     (FreeAddCommGroup.lift (vsub P · h.some)).comp (degree _).ker.subtype
@@ -168,8 +173,9 @@ private def degZeroDiff : degZero P ⟶ F.obj where
 
 variable [HasSheafify J AddCommGrpCat.{w}]
 
-/-- A torsor `P` under an abelian sheaf `F` admits, for every morphism `ι : F ⟶ I` to an injective
-abelian sheaf, a morphism `u : P → I` with `u (a • p) = ι a + u p`. -/
+/-- A torsor {lean}`P` under an abelian sheaf {lean}`F` admits, for every morphism
+$`\iota : F \longrightarrow I` to an injective abelian sheaf, a morphism $`u : P \to I` with
+$`u (a \cdot p) = \iota a + u p`. -/
 theorem exists_hom_smul_eq_of_injective {I : Sheaf J AddCommGrpCat.{w}} [Injective I]
     (ι : F ⟶ I) :
     ∃ u : P.sheaf ⟶ (trivial ((abelianSheafToGrpSheaf J).obj I)).sheaf,
@@ -237,8 +243,8 @@ namespace ShortComplex.ShortExact
 variable [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
 
-/-- A short exact sequence `0 → S.X₁ → S.X₂ → S.X₃ → 0` of abelian sheaves is an extension of the
-underlying sheaves of groups. -/
+/-- A short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0` of abelian sheaves is an extension of
+the underlying sheaves of groups. -/
 theorem isGroupExtension (hS : S.ShortExact) :
     Sheaf.IsGroupExtension ((abelianSheafToGrpSheaf J).map S.f)
       ((abelianSheafToGrpSheaf J).map S.g) where
@@ -261,10 +267,10 @@ namespace Sheaf.NonabelianH1
 variable [HasSheafify J AddCommGrpCat.{w}] {F I Q : Sheaf J AddCommGrpCat.{w}} [Injective I]
   {ι : F ⟶ I} {π : I ⟶ Q}
 
-/-- For an extension `0 → F → I → Q → 0` of abelian sheaves with `I` injective, every `F`-torsor
-is the torsor of lifts of a global section of `Q`: the connecting map `Q(C) → H¹(F)` is
-surjective. Short exact sequences of abelian sheaves are such extensions by
-`CategoryTheory.ShortComplex.ShortExact.isGroupExtension`. -/
+/-- For an extension $`0 \to F \to I \to Q \to 0` of abelian sheaves with {lean}`I` injective, every
+{lean}`F`-torsor is the torsor of lifts of a global section of {lean}`Q`: the connecting map
+$`Q(C) \to H^1(F)` is surjective. Short exact sequences of abelian sheaves are such extensions by
+{name}`CategoryTheory.ShortComplex.ShortExact.isGroupExtension`. -/
 theorem connecting_surjective_of_injective
     (hE : IsGroupExtension ((abelianSheafToGrpSheaf J).map ι) ((abelianSheafToGrpSheaf J).map π)) :
     Function.Surjective (connecting hE) := by

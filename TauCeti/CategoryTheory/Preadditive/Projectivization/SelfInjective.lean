@@ -12,14 +12,16 @@ import TauCeti.Algebra.Module.Injective.SelfInjective
 import TauCeti.CategoryTheory.Abelian.Injective.Basic
 import TauCeti.CategoryTheory.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Splitting ambient epimorphisms between objects of an additive closure
 
-If `End M` is left self-injective, every epimorphism in `C` with source and target in
-`add M` splits.
-Contravariant projectivization sends it to a monomorphism with finitely generated projective
-source. This source is injective, so the monomorphism splits and full faithfulness lifts the
-retraction. This gives the splitting obstruction used for nonsemisimple Auslander algebras.
+If $`\operatorname{End} M` is left self-injective, every epimorphism in $`C` with source and target
+in $`\operatorname{add}(M)` splits. Contravariant projectivization sends it to a monomorphism with
+finitely generated projective source. This source is injective, so the monomorphism splits and full
+faithfulness lifts the retraction. This gives the splitting obstruction used for nonsemisimple
+Auslander algebras.
 -/
 
 public section
@@ -28,8 +30,8 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace TauCeti
 
-/-- If `End M` is left self-injective, an epimorphism in `C` with source and target in
-`add M` splits. -/
+/-- If {lean}`End M` is left self-injective, an epimorphism in {lean}`C` with source and target in
+$`\operatorname{add}(M)` splits. -/
 theorem isSplitEpi_of_selfInjective_end {C : Type*} [Category* C] [Preadditive C]
     [HasFiniteBiproducts C] {M X Y : C} (hX : additiveClosure M X) (hY : additiveClosure M Y)
     (hEnd : Module.Injective (End M) (End M)) (f : X ⟶ Y) [Epi f] : IsSplitEpi f := by

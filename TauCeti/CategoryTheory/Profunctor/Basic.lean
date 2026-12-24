@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Profunctor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and vertical framed morphisms of profunctors
 
-A framed cell with frames `(F, G)` is a natural transformation `P ⟶ Q.whiskerLeft₂ F G`.
-This file supplies restriction functoriality, vertical identity and composition and their laws,
-and the functor unit cell `CategoryTheory.Functor.profunctorUnitMap`. The framed Yoneda
-equivalence `CategoryTheory.Functor.idHomWhiskerLeft₂Equiv` identifies cells between identity
-profunctors with natural transformations `G ⟶ F`.
+A framed cell with frames $`(F, G)` is a natural transformation
+$`P \longrightarrow \operatorname{whiskerLeft_2}(Q, F, G)`. This file supplies restriction
+functoriality, vertical identity and composition and their laws, and the functor unit cell
+{forward}`CategoryTheory.Functor.profunctorUnitMap`. The framed Yoneda equivalence
+{forward}`CategoryTheory.Functor.idHomWhiskerLeft₂Equiv` identifies cells between identity
+profunctors with natural transformations $`G \longrightarrow F`.
 
-Horizontal composition and its coherence laws are in `Profunctor.Framed`.
+Horizontal composition and its coherence laws are in the module Profunctor.Framed.
 -/
 
 public section
@@ -33,7 +37,7 @@ variable {A : Type*} [Category* A] {B : Type*} [Category* B]
   {C : Type*} [Category* C] {D : Type*} [Category* D]
   {E : Type*} [Category* E] {F' : Type*} [Category* F']
 
-/-- Action of `Profunctor.whiskerLeft₂` on natural transformations of profunctors. -/
+/-- Action of {name}`Profunctor.whiskerLeft₂` on natural transformations of profunctors. -/
 def whiskerLeft₂Map {P Q : Profunctor.{w} C D} (α : P ⟶ Q) (F : A ⥤ C) (G : B ⥤ D) :
     P.whiskerLeft₂ F G ⟶ Q.whiskerLeft₂ F G :=
   (((Functor.whiskeringLeft₂ _).obj F).obj G.op).map α
@@ -171,7 +175,7 @@ variable {A : Type*} [Category* A] {B : Type*} [Category* B]
   {E : Type*} [Category* E] {F' : Type*} [Category* F']
   {A' : Type*} [Category* A'] {B' : Type*} [Category* B']
 
-/-- The vertical identity framed cell of a profunctor `P`. -/
+/-- The vertical identity framed cell of a profunctor {lean}`P`. -/
 def framedId (P : Profunctor.{w} C D) : P ⟶ P.whiskerLeft₂ (𝟭 C) (𝟭 D) :=
   P.whiskerLeft₂IdIso.inv
 
@@ -307,8 +311,8 @@ theorem toProfunctorRev_id (C : Type*) [Category.{v} C] :
     (𝟭 C).toProfunctorRev = Profunctor.id :=
   whiskerLeft₂_id (Profunctor.id (C := C))
 
-/-- The unit cell of a functor `F : C ⥤ D` as a framed morphism
-`Profunctor.id (C := C) ⟶ (Profunctor.id (C := D)).whiskerLeft₂ F F`. -/
+/-- The unit cell of a functor {lean}`F : C ⥤ D` as a framed morphism
+{lean}`Profunctor.id (C := C) ⟶ (Profunctor.id (C := D)).whiskerLeft₂ F F`. -/
 def profunctorUnitMap {C : Type*} [Category.{v} C] {D : Type*} [Category.{v} D] (F : C ⥤ D) :
     Profunctor.id (C := C) ⟶ (Profunctor.id (C := D)).whiskerLeft₂ F F where
   app X :=
@@ -344,8 +348,8 @@ lemma framedVComp_profunctorUnitMap {C : Type*} [Category.{v} C] {D : Type*} [Ca
   ext X Y f
   exact Profunctor.framedVComp_app_app_apply F.profunctorUnitMap G.profunctorUnitMap rfl rfl X Y f
 
-/-- The underlying natural transformation `F.profunctorUnitMap` to the restricted identity
-profunctor is an isomorphism if and only if `F.map` is
+/-- The underlying natural transformation {lean}`F.profunctorUnitMap` to the restricted identity
+profunctor is an isomorphism if and only if {lean}`F.map` is
 bijective on every hom set. -/
 theorem isIso_profunctorUnitMap_iff_map_bijective {C : Type u₁} [Category.{v} C]
     {D : Type u₂} [Category.{v} D] (F : C ⥤ D) :
@@ -366,17 +370,17 @@ theorem isIso_profunctorUnitMap_iff_map_bijective {C : Type u₁} [Category.{v} 
     rw [isIso_iff_bijective, heq X Y]
     exact hbij Y X
 
-/-- The underlying natural transformation `F.profunctorUnitMap` to the restricted identity
-profunctor is an isomorphism if and only if `F` admits a
-`Functor.FullyFaithful` witness. -/
+/-- The underlying natural transformation {lean}`F.profunctorUnitMap` to the restricted identity
+profunctor is an isomorphism if and only if {lean}`F` admits a
+{name}`Functor.FullyFaithful` witness. -/
 theorem isIso_profunctorUnitMap_iff_nonempty_fullyFaithful {C : Type u₁} [Category.{v} C]
     {D : Type u₂} [Category.{v} D] (F : C ⥤ D) :
     IsIso F.profunctorUnitMap ↔ Nonempty F.FullyFaithful :=
   (isIso_profunctorUnitMap_iff_map_bijective F).trans
     (Functor.FullyFaithful.nonempty_iff_map_bijective F).symm
 
-/-- The underlying natural transformation `F.profunctorUnitMap` to the restricted identity
-profunctor is an isomorphism if and only if `F` is full and
+/-- The underlying natural transformation {lean}`F.profunctorUnitMap` to the restricted identity
+profunctor is an isomorphism if and only if {lean}`F` is full and
 faithful. -/
 theorem isIso_profunctorUnitMap_iff {C : Type u₁} [Category.{v} C] {D : Type u₂} [Category.{v} D]
     (F : C ⥤ D) :
@@ -391,8 +395,8 @@ namespace CategoryTheory.Functor
 
 open _root_.CategoryTheory _root_.CategoryTheory.Profunctor Opposite
 
-/-- Framed cells between identity profunctors from `C` to `D` with frames `(F, G)` are in
-bijection with natural transformations `G ⟶ F`. -/
+/-- Framed cells between identity profunctors from {lean}`C` to {lean}`D` with frames $`(F, G)` are
+in bijection with natural transformations $`G \longrightarrow F`. -/
 def idHomWhiskerLeft₂Equiv {C : Type*} [Category.{v} C] {D : Type*} [Category.{v} D]
     (F G : C ⥤ D) :
     (_root_.CategoryTheory.Profunctor.id (C := C) ⟶

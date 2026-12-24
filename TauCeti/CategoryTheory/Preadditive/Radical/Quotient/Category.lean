@@ -8,34 +8,38 @@ module
 public import TauCeti.CategoryTheory.Preadditive.Endomorphism
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical of a quotient category
 
-For an ideal `I` of a preadditive category `C` contained in the radical `J(C)`, the quotient
-functor `C ⥤ C ⧸ I` reflects isomorphisms, and a morphism lies in the radical of `C ⧸ I` exactly
-when it is the class of a radical morphism of `C`. In particular the quotient `C ⧸ J(C)` by the
+For an ideal $`I` of a preadditive category $`C` contained in the radical $`J(C)`, the quotient
+functor $`C \to C / I` reflects isomorphisms, and a morphism lies in the radical of $`C / I` exactly
+when it is the class of a radical morphism of $`C`. In particular the quotient $`C / J(C)` by the
 radical itself has zero radical, and its endomorphism rings are the radical quotients
-`End X ⧸ Ring.jacobson (End X)`. These are the categorical forms of the facts that units lift
-modulo an ideal inside the Jacobson radical of a ring, and that the Jacobson radical of such a
-quotient is the image of the Jacobson radical.
+$`\operatorname{End}(X) / J(\operatorname{End}(X))`. These are the categorical forms of the facts
+that units lift modulo an ideal inside the Jacobson radical of a ring, and that the Jacobson radical
+of such a quotient is the image of the Jacobson radical.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.isIso_quotientFunctor_map_iff_of_le_jacobsonRadicalIdeal`: modulo an
-  ideal inside the radical, a morphism is invertible exactly when its class is.
-* `TauCeti.MorphismIdeal.reflectsIsomorphisms_quotientFunctor_of_le_jacobsonRadicalIdeal`:
+* {forward}`TauCeti.MorphismIdeal.isIso_quotientFunctor_map_iff_of_le_jacobsonRadicalIdeal`: modulo
+  an ideal inside the radical, a morphism is invertible exactly when its class is.
+* {forward}`TauCeti.MorphismIdeal.reflectsIsomorphisms_quotientFunctor_of_le_jacobsonRadicalIdeal`:
   the quotient functor by an ideal inside the radical reflects isomorphisms.
-* `TauCeti.MorphismIdeal.quotientFunctor_map_mem_jacobsonRadical_iff`: the radical of `C ⧸ I`
-  consists of the classes of radical morphisms.
-* `TauCeti.jacobsonRadicalIdeal_quotient_jacobsonRadicalIdeal`: `J(C ⧸ J(C)) = 0`.
-* `TauCeti.quotientJacobsonEndRingEquiv`: the endomorphism ring of an object of `C ⧸ J(C)` is
-  the radical quotient of its endomorphism ring in `C`.
+* {forward}`TauCeti.MorphismIdeal.quotientFunctor_map_mem_jacobsonRadical_iff`: the radical of
+  $`C / I` consists of the classes of radical morphisms.
+* {forward}`TauCeti.jacobsonRadicalIdeal_quotient_jacobsonRadicalIdeal`: $`J(C / J(C)) = 0`.
+* {forward}`TauCeti.quotientJacobsonEndRingEquiv`: the endomorphism ring of an object of $`C / J(C)`
+  is the radical quotient of its endomorphism ring in $`C`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Proposition (4.6), the ring case
-  `rad (R ⧸ 𝔄) = rad R ⧸ 𝔄` for an ideal `𝔄 ⊆ rad R`.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Proposition (4.6), the ring case
+  $`\operatorname{rad} (R / \mathfrak{A}) = \operatorname{rad} R / \mathfrak{A}` for an ideal
+  $`\mathfrak{A} \subseteq \operatorname{rad} R`.
 -/
 
 public section
@@ -52,8 +56,8 @@ namespace MorphismIdeal
 
 variable (I : MorphismIdeal C)
 
-/-- **Isomorphisms lift modulo an ideal inside the radical**: if `I ≤ J(C)`, a morphism of `C`
-is invertible exactly when its class in `C ⧸ I` is. -/
+/-- *Isomorphisms lift modulo an ideal inside the radical*: if $`I \le J(C)`, a morphism of
+{lean}`C` is invertible exactly when its class in $`C / I` is. -/
 theorem isIso_quotientFunctor_map_iff_of_le_jacobsonRadicalIdeal
     (hI : I ≤ jacobsonRadicalIdeal C) {X Y : C} (f : X ⟶ Y) :
     IsIso (I.quotientFunctor.map f) ↔ IsIso f := by
@@ -75,8 +79,8 @@ lemma reflectsIsomorphisms_quotientFunctor_of_le_jacobsonRadicalIdeal
     (hI : I ≤ jacobsonRadicalIdeal C) : I.quotientFunctor.ReflectsIsomorphisms where
   reflects f hf := (I.isIso_quotientFunctor_map_iff_of_le_jacobsonRadicalIdeal hI f).1 hf
 
-/-- **The radical of a quotient by an ideal inside the radical**: if `I ≤ J(C)`, the class of `f`
-in `C ⧸ I` is radical exactly when `f` is radical in `C`. -/
+/-- *The radical of a quotient by an ideal inside the radical*: if $`I \le J(C)`, the class of
+{lean}`f` in $`C / I` is radical exactly when {lean}`f` is radical in {lean}`C`. -/
 theorem quotientFunctor_map_mem_jacobsonRadical_iff (hI : I ≤ jacobsonRadicalIdeal C) {X Y : C}
     {f : X ⟶ Y} :
     I.quotientFunctor.map f ∈ jacobsonRadical (I.quotientFunctor.obj X) (I.quotientFunctor.obj Y)
@@ -90,7 +94,7 @@ end MorphismIdeal
 instance : (jacobsonRadicalIdeal C).quotientFunctor.ReflectsIsomorphisms :=
   (jacobsonRadicalIdeal C).reflectsIsomorphisms_quotientFunctor_of_le_jacobsonRadicalIdeal le_rfl
 
-/-- **The quotient by the radical has zero radical**: `J(C ⧸ J(C)) = 0`. -/
+/-- *The quotient by the radical has zero radical*: $`J(C / J(C)) = 0`. -/
 @[simp]
 theorem jacobsonRadicalIdeal_quotient_jacobsonRadicalIdeal :
     jacobsonRadicalIdeal (jacobsonRadicalIdeal C).Quotient = ⊥ := by
@@ -106,7 +110,8 @@ theorem jacobsonRadicalIdeal_quotient_jacobsonRadicalIdeal :
     (Y := Y.as)).1 hf
   rwa [MorphismIdeal.quotientFunctor_map_eq_zero_iff, jacobsonRadicalIdeal_hom]
 
-/-- The kernel of the ring map `End X →+* End_{C ⧸ J(C)} X` is the Jacobson radical of `End X`. -/
+/-- The kernel of the ring map from {lean}`End X` to $`\operatorname{End}_{C / J(C)}(X)` is the
+Jacobson radical of {lean}`End X`. -/
 theorem ker_mapEndRingHom_quotientFunctor_jacobsonRadicalIdeal (X : C) :
     RingHom.ker ((jacobsonRadicalIdeal C).quotientFunctor.mapEndRingHom X) =
       Ring.jacobson (End X) := by
@@ -115,8 +120,8 @@ theorem ker_mapEndRingHom_quotientFunctor_jacobsonRadicalIdeal (X : C) :
     Functor.mapEndRingHom_apply_asHom, End.zero_asHom,
     MorphismIdeal.quotientFunctor_map_eq_zero_iff, jacobsonRadicalIdeal_hom]
 
-/-- **The endomorphism rings of `C ⧸ J(C)`** are the radical quotients of the endomorphism rings
-of `C`. -/
+/-- *The endomorphism rings of $`C / J(C)`* are the radical quotients of the endomorphism rings
+of {lean}`C`. -/
 noncomputable def quotientJacobsonEndRingEquiv (X : C) :
     End X ⧸ Ring.jacobson (End X) ≃+* End ((jacobsonRadicalIdeal C).quotientFunctor.obj X) :=
   (Ideal.quotEquivOfEq (ker_mapEndRingHom_quotientFunctor_jacobsonRadicalIdeal X).symm).trans

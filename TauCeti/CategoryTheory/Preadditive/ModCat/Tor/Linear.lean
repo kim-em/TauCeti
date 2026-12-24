@@ -17,32 +17,42 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Basic
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import TauCeti.Algebra.Category.ModuleCat.Basic
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-linear Tor over a linear preadditive category
 
-For an essentially small `R`-linear preadditive category `C`, `TauCeti.ModCat.linearTor R n`
-is the degree-`n` left derived functor of the scalar-linear coend tensor product
-`TauCeti.ModCat.linearTensor R`, taking values in `ModuleCat R`.
+For an essentially small $`R`-linear preadditive category $`C`, {forward}`TauCeti.ModCat.linearTor`
+applied to $`R` and $`n` is the degree-$`n` left derived functor of the scalar-linear coend tensor
+product {name}`TauCeti.ModCat.linearTensor` over $`R`, taking values in {name}`ModuleCat` over $`R`.
 
-Forgetting the `R`-module structure recovers `TauCeti.ModCat.tor n` naturally in both module
-variables (`TauCeti.ModCat.linearTorForgetIso`); in particular the two vanish together
-(`TauCeti.ModCat.isZero_linearTor_iff`). As for `ModCat.tor`, deriving in the right
-module instead yields a naturally isomorphic bifunctor
-(`TauCeti.ModCat.linearTorIsoLinearTorRightFlip`), so `linearTor` can be computed from any
-projective resolution of the right module (`TauCeti.ModCat.linearTorIsoHomologyRight`).
+Forgetting the $`R`-module structure recovers {name}`TauCeti.ModCat.tor` in degree $`n` naturally in
+both module variables ({forward}`TauCeti.ModCat.linearTorForgetIso`); in particular the two vanish
+together ({forward}`TauCeti.ModCat.isZero_linearTor_iff`). As for
+{name (full := TauCeti.ModCat.tor)}`ModCat.tor`, deriving in the right module instead yields a
+naturally isomorphic bifunctor ({forward}`TauCeti.ModCat.linearTorIsoLinearTorRightFlip`), so
+{forward (full := TauCeti.ModCat.linearTor)}`linearTor` can be computed from any projective
+resolution of the right module ({forward}`TauCeti.ModCat.linearTorIsoHomologyRight`).
 
-The `R`-scalar action on both `linearTor` and `linearTorRight` agrees with the action induced by
-`smulEnd R r` in either module variable (`linearTor_map_smulEnd_right`,
-`linearTor_map_smulEnd_left`, `linearTorForgetIso_hom_smul_right`,
-`linearTorForgetIso_hom_smul_left`, `linearTorRight_map_smulEnd_left`,
-`linearTorRight_map_smulEnd_right`). When `R` is commutative, both `linearTor` and
-`linearTorRight` are `R`-linear in both variables.
+The $`R`-scalar action on both {forward (full := TauCeti.ModCat.linearTor)}`linearTor` and
+{forward (full := TauCeti.ModCat.linearTorRight)}`linearTorRight` agrees with the action induced by
+$`\operatorname{smulEnd}(R, r)` in either module variable
+({forward (full := TauCeti.ModCat.linearTor_map_smulEnd_right)}`linearTor_map_smulEnd_right`,
+{forward (full := TauCeti.ModCat.linearTor_map_smulEnd_left)}`linearTor_map_smulEnd_left`,
+{forward (full := TauCeti.ModCat.linearTorForgetIso_hom_smul_right)}`linearTorForgetIso_hom_smul_right`,
+{forward (full := TauCeti.ModCat.linearTorForgetIso_hom_smul_left)}`linearTorForgetIso_hom_smul_left`,
+{forward (full := TauCeti.ModCat.linearTorRight_map_smulEnd_left)}`linearTorRight_map_smulEnd_left`,
+{forward (full := TauCeti.ModCat.linearTorRight_map_smulEnd_right)}`linearTorRight_map_smulEnd_right`).
+When $`R` is commutative, both {forward (full := TauCeti.ModCat.linearTor)}`linearTor` and
+{forward (full := TauCeti.ModCat.linearTorRight)}`linearTorRight` are $`R`-linear in both variables.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §§6, 10–11.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 2.7.2 (balance of `Tor`).
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §§6, 10–11.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 2.7.2 (balance of
+  $`\operatorname{Tor}`).
 -/
 
 public section
@@ -59,18 +69,21 @@ namespace TauCeti.ModCat
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 variable (R : Type*) [Ring R] [Linear R C]
 
-/-- The `R`-linear Tor bifunctor `Mod Cᵒᵖ ⥤ Mod C ⥤ ModuleCat R`, obtained by deriving the
-scalar-linear coend tensor product in the left module. -/
+/-- The {lean}`R`-linear Tor bifunctor
+$`\operatorname{Mod} C^{\mathrm{op}} \to \operatorname{Mod} C \to \operatorname{ModuleCat} R`,
+obtained by deriving the scalar-linear coend tensor product in the left module. -/
 def linearTor (n : ℕ) : ModCat.{w} Cᵒᵖ ⥤ ModCat.{w} C ⥤ ModuleCat.{w} R :=
   (linearTensor (C := C) R).leftDerivedLeft n
 
-/-- On a fixed right module, `linearTor` is the left derived functor of `linearTensor.obj G`. -/
+/-- On a fixed right module, {name}`linearTor` is the left derived functor of
+{lean}`(linearTensor (C := C) R).obj G`.
+-/
 @[simp]
 theorem linearTor_obj (n : ℕ) (G : ModCat.{w} Cᵒᵖ) :
     (linearTor (C := C) R n).obj G = ((linearTensor (C := C) R).obj G).leftDerived n :=
   (linearTensor (C := C) R).leftDerivedLeft_obj n G
 
-/-- A map of right modules acts on `linearTor` by the left derived natural transformation. -/
+/-- A map of right modules acts on {name}`linearTor` by the left derived natural transformation. -/
 @[simp]
 theorem linearTor_map (n : ℕ) {G G' : ModCat.{w} Cᵒᵖ} (g : G ⟶ G') :
     (linearTor (C := C) R n).map g =
@@ -78,16 +91,16 @@ theorem linearTor_map (n : ℕ) {G G' : ModCat.{w} Cᵒᵖ} (g : G ⟶ G') :
         eqToHom (linearTor_obj R n G').symm :=
   (linearTensor (C := C) R).eqToHom_comp_leftDerivedLeft_map n g
 
-/-- For a fixed right module, `linearTor` is additive in the left module. -/
+/-- For a fixed right module, {name}`linearTor` is additive in the left module. -/
 instance (n : ℕ) (G : ModCat.{w} Cᵒᵖ) : ((linearTor (C := C) R n).obj G).Additive :=
   inferInstanceAs (((linearTensor (C := C) R).leftDerivedLeft n).obj G).Additive
 
-/-- `linearTor` is additive in the right module. -/
+/-- {name}`linearTor` is additive in the right module. -/
 instance (n : ℕ) : (linearTor (C := C) R n).Additive :=
   inferInstanceAs ((linearTensor (C := C) R).leftDerivedLeft n).Additive
 
-/-- Forgetting the `R`-module structure on `linearTor` recovers the abelian-group-valued
-`ModCat.tor`, naturally in both module variables. -/
+/-- Forgetting the {lean}`R`-module structure on {name}`linearTor` recovers the abelian-group-valued
+{name}`ModCat.tor`, naturally in both module variables. -/
 def linearTorForgetIso (n : ℕ) :
     linearTor (C := C) R n ⋙
         (Functor.whiskeringRight _ _ _).obj (forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}) ≅
@@ -110,8 +123,8 @@ def linearTorForgetIso (n : ℕ) :
         assoc]
       exact congrArg (eqToHom _ ≫ ·) hnat
 
-/-- On each right module `G`, `linearTorForgetIso` is `Functor.leftDerivedCompIso` applied to
-`linearTensorForgetIso`. -/
+/-- On each right module {lean}`G`, {name}`linearTorForgetIso` is {name}`Functor.leftDerivedCompIso`
+applied to {name}`linearTensorForgetIso`. -/
 @[simp]
 theorem linearTorForgetIso_app (n : ℕ) (G : ModCat.{w} Cᵒᵖ) :
     (linearTorForgetIso (C := C) R n).app G =
@@ -122,8 +135,9 @@ theorem linearTorForgetIso_app (n : ℕ) (G : ModCat.{w} Cᵒᵖ) :
           ((linearTensorForgetIso R).app G) n :=
   (rfl)
 
-/-- On any projective resolution `P` of `F`, `linearTorForgetIso` conjugates the homology
-comparison of the forgetful functor and `linearTensorForgetIso` by `isoLeftDerivedObj`. -/
+/-- On any projective resolution {lean}`P` of {lean}`F`, {name}`linearTorForgetIso` conjugates the
+homology comparison of the forgetful functor and {name}`linearTensorForgetIso` by
+{name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj)}`isoLeftDerivedObj`. -/
 theorem linearTorForgetIso_hom_app_app_comp_isoLeftDerivedObj_hom (n : ℕ)
     (G : ModCat.{w} Cᵒᵖ) {F : ModCat.{w} C} (P : ProjectiveResolution F) :
     ((linearTorForgetIso (C := C) R n).hom.app G).app F ≫
@@ -155,7 +169,7 @@ theorem linearTorForgetIso_hom_app_app_comp_isoLeftDerivedObj_hom (n : ℕ)
     Functor.whiskeringRight_obj_obj] at h0 ⊢
   rw [h0, assoc, Functor.leftDerivedCompIso_hom_app_projectiveResolution, U.map_comp_assoc]
 
-/-- `linearTor` vanishes exactly where the abelian-group-valued `ModCat.tor` does. -/
+/-- {name}`linearTor` vanishes exactly where the abelian-group-valued {name}`ModCat.tor` does. -/
 theorem isZero_linearTor_iff (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) :
     IsZero (((linearTor (C := C) R n).obj G).obj F) ↔ IsZero (((tor n).obj G).obj F) := by
   let U := forget₂ (ModuleCat.{w} R) AddCommGrpCat.{w}
@@ -170,14 +184,15 @@ left module. -/
 def linearTorRight (n : ℕ) : ModCat.{w} C ⥤ ModCat.{w} Cᵒᵖ ⥤ ModuleCat.{w} R :=
   (linearTensor (C := C) R).flip.leftDerivedLeft n
 
-/-- On a fixed left module, `linearTorRight` is the left derived functor of
-`(linearTensor R).flip.obj F`. -/
+/-- On a fixed left module, {name}`linearTorRight` is the left derived functor of
+{lean}`(linearTensor R).flip.obj F`. -/
 @[simp]
 theorem linearTorRight_obj (n : ℕ) (F : ModCat.{w} C) :
     (linearTorRight (C := C) R n).obj F = ((linearTensor (C := C) R).flip.obj F).leftDerived n :=
   (linearTensor (C := C) R).flip.leftDerivedLeft_obj n F
 
-/-- A map of left modules acts on `linearTorRight` by the left derived natural transformation. -/
+/-- A map of left modules acts on {name}`linearTorRight` by the left derived natural transformation.
+-/
 @[simp]
 theorem linearTorRight_map (n : ℕ) {F F' : ModCat.{w} C} (f : F ⟶ F') :
     (linearTorRight (C := C) R n).map f =
@@ -186,7 +201,7 @@ theorem linearTorRight_map (n : ℕ) {F F' : ModCat.{w} C} (f : F ⟶ F') :
         eqToHom (linearTorRight_obj R n F').symm :=
   (linearTensor (C := C) R).flip.eqToHom_comp_leftDerivedLeft_map n f
 
-/-- For a fixed left module, `linearTorRight` is additive in the right module. -/
+/-- For a fixed left module, {name}`linearTorRight` is additive in the right module. -/
 instance (n : ℕ) (F : ModCat.{w} C) : ((linearTorRight (C := C) R n).obj F).Additive :=
   inferInstanceAs (((linearTensor (C := C) R).flip.leftDerivedLeft n).obj F).Additive
 
@@ -198,7 +213,7 @@ private theorem linearTorRight_eq_leftDerivedLeft (n : ℕ) :
     linearTorRight (C := C) R n = (linearTensor (C := C) R).flip.leftDerivedLeft n :=
   rfl
 
-/-- `linearTorRight` is additive in the left module. -/
+/-- {name}`linearTorRight` is additive in the left module. -/
 instance (n : ℕ) : (linearTorRight (C := C) R n).Additive := by
   have := (linearTensor (C := C) R).flip.additive_of_flip_obj
   rw [linearTorRight_eq_leftDerivedLeft]
@@ -304,15 +319,16 @@ private theorem modCatLeftDerivedIsoHomologyRight_hom_naturality_right
   subst hL
   exact P.leftDerivedLeftIsoHomologyFst_hom_naturality_fst g P' φ hφ T h₁ h₂ F n
 
-/-- The two partial derived functors of `linearTensor` agree naturally in both modules. -/
+/-- The two partial derived functors of {name}`linearTensor` agree naturally in both modules. -/
 def linearTorIsoLinearTorRightFlip (n : ℕ) :
     linearTor (C := C) R n ≅ (linearTorRight (C := C) R n).flip :=
   modCatLeftDerivedBalanceNatIso R (linearTor (C := C) R n) (linearTorRight (C := C) R n)
     (linearTensor (C := C) R) (fun _ _ ↦ inferInstance) (fun _ _ ↦ inferInstance) n
     (linearTor_eq_leftDerivedLeft R n) (linearTorRight_eq_leftDerivedLeft R n)
 
-/-- The `linearTor` balance comparison is `leftDerivedBalanceIso` on the chosen projective
-resolutions. -/
+/-- The {name}`linearTor` balance comparison is
+{name (full := CategoryTheory.ProjectiveResolution.leftDerivedBalanceIso)}`leftDerivedBalanceIso` on
+the chosen projective resolutions. -/
 @[simp]
 theorem linearTorIsoLinearTorRightFlip_app_app (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) :
     ((linearTorIsoLinearTorRightFlip (C := C) R n).app G).app F =
@@ -326,8 +342,8 @@ theorem linearTorIsoLinearTorRightFlip_app_app (n : ℕ) (G : ModCat.{w} Cᵒᵖ
     (linearTor_eq_leftDerivedLeft R n) (linearTorRight_eq_leftDerivedLeft R n) G F
     (linearTor_obj R n G) (linearTorRight_obj R n F)
 
-/-- Compute `linearTor` using any projective resolution of the right module and tensoring it with
-the fixed left module. -/
+/-- Compute {name}`linearTor` using any projective resolution of the right module and tensoring it
+with the fixed left module. -/
 def linearTorIsoHomologyRight {G : ModCat.{w} Cᵒᵖ} (P : ProjectiveResolution G) (F : ModCat.{w} C)
     (n : ℕ) :
     ((linearTor (C := C) R n).obj G).obj F ≅
@@ -337,8 +353,8 @@ def linearTorIsoHomologyRight {G : ModCat.{w} Cᵒᵖ} (P : ProjectiveResolution
     (fun _ _ ↦ inferInstance) (fun _ _ ↦ inferInstance) P F n
     (linearTor_eq_leftDerivedLeft R n)
 
-/-- The right-resolution computation of `linearTor` first applies balance and then computes the
-derived functor on the chosen resolution. -/
+/-- The right-resolution computation of {name}`linearTor` first applies balance and then computes
+the derived functor on the chosen resolution. -/
 theorem linearTorIsoHomologyRight_hom {G : ModCat.{w} Cᵒᵖ} (P : ProjectiveResolution G)
     (F : ModCat.{w} C) (n : ℕ) :
     (linearTorIsoHomologyRight (C := C) R P F n).hom =
@@ -350,7 +366,7 @@ theorem linearTorIsoHomologyRight_hom {G : ModCat.{w} Cᵒᵖ} (P : ProjectiveRe
     (linearTor_eq_leftDerivedLeft R n) (linearTorRight_eq_leftDerivedLeft R n)
     (linearTorRight_obj R n F)
 
-/-- A morphism of left modules acts on the right-resolution computation of `linearTor` by the
+/-- A morphism of left modules acts on the right-resolution computation of {name}`linearTor` by the
 induced map on the homology of the tensor complexes. -/
 @[reassoc]
 theorem linearTorIsoHomologyRight_hom_naturality_left {G : ModCat.{w} Cᵒᵖ}
@@ -363,7 +379,7 @@ theorem linearTorIsoHomologyRight_hom_naturality_left {G : ModCat.{w} Cᵒᵖ}
     (linearTensor (C := C) R) (fun _ _ ↦ inferInstance) (fun _ _ ↦ inferInstance) P f n
     (linearTor_eq_leftDerivedLeft R n)
 
-/-- A morphism of right modules acts on the right-resolution computation of `linearTor` by the
+/-- A morphism of right modules acts on the right-resolution computation of {name}`linearTor` by the
 induced map on homology for any lift to a map of projective resolutions. -/
 @[reassoc]
 theorem linearTorIsoHomologyRight_hom_naturality_right {G G' : ModCat.{w} Cᵒᵖ} (g : G ⟶ G')
@@ -376,12 +392,12 @@ theorem linearTorIsoHomologyRight_hom_naturality_right {G G' : ModCat.{w} Cᵒ�
     (linearTensor (C := C) R) (fun _ _ ↦ inferInstance) (fun _ _ ↦ inferInstance) g P P' φ hφ F n
     (linearTor_eq_leftDerivedLeft R n)
 
-/-- Positive-degree `linearTor` vanishes when the left module is projective. -/
+/-- Positive-degree {name}`linearTor` vanishes when the left module is projective. -/
 theorem isZero_linearTor_succ_of_projective (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C)
     [Projective F] (n : ℕ) : IsZero (((linearTor (C := C) R (n + 1)).obj G).obj F) :=
   (linearTensor (C := C) R).isZero_leftDerivedLeft_succ_of_projective G F n
 
-/-- Positive-degree `linearTor` vanishes when the right module is projective. -/
+/-- Positive-degree {name}`linearTor` vanishes when the right module is projective. -/
 theorem isZero_linearTor_succ_of_projective_right (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C)
     [Projective G] (n : ℕ) : IsZero (((linearTor (C := C) R (n + 1)).obj G).obj F) :=
   (linearTensor (C := C) R).isZero_leftDerivedLeft_succ_of_projective_fst
@@ -393,8 +409,8 @@ section ScalarAction
 -- does not apply; we compute the scalar actions from `HomologicalComplex.homologyMap_apply_eq_smul`
 -- and transport them across isomorphisms with `ModuleCat.apply_eq_smul_of_iso`.
 
-/-- On `linearTor`, the scalar endomorphism `smulEnd R r` of the left module acts as scalar
-multiplication by `r`. -/
+/-- On {name}`linearTor`, the scalar endomorphism $`\operatorname{smulEnd}(R, r)` of the left module
+acts as scalar multiplication by {lean}`r`. -/
 theorem linearTor_map_smulEnd_right (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (r : R)
     (z : ((linearTor (C := C) R n).obj G).obj F) :
     ((linearTor (C := C) R n).obj G).map (smulEnd R r F) z = r • z := by
@@ -423,8 +439,8 @@ theorem linearTor_map_smulEnd_right (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModC
   exact ModuleCat.apply_eq_smul_of_iso iso hnat
     (HomologicalComplex.homologyMap_apply_eq_smul _ n _ r hdeg) z
 
-/-- On `linearTor`, the scalar endomorphism `smulEnd R r` of the right module acts as scalar
-multiplication by `r`. -/
+/-- On {name}`linearTor`, the scalar endomorphism $`\operatorname{smulEnd}(R, r)` of the right
+module acts as scalar multiplication by {lean}`r`. -/
 theorem linearTor_map_smulEnd_left (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (r : R)
     (z : ((linearTor (C := C) R n).obj G).obj F) :
     ((linearTor (C := C) R n).map (smulEnd R r G)).app F z = r • z := by
@@ -450,8 +466,9 @@ theorem linearTor_map_smulEnd_left (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCa
   exact ModuleCat.apply_eq_smul_of_iso iso hnat
     (HomologicalComplex.homologyMap_apply_eq_smul _ n _ r hdeg) z
 
-/-- Through `linearTorForgetIso`, scalar multiplication by `r` on `linearTor` corresponds to the
-action of `smulEnd R r` on the left module variable of `ModCat.tor`. -/
+/-- Through {name}`linearTorForgetIso`, scalar multiplication by {lean}`r` on {name}`linearTor`
+corresponds to the action of $`\operatorname{smulEnd}(R, r)` on the left module variable of
+{name}`ModCat.tor`. -/
 theorem linearTorForgetIso_hom_smul_right (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (r : R)
     (z : ((linearTor (C := C) R n).obj G).obj F) :
     ((linearTorForgetIso (C := C) R n).hom.app G).app F (r • z) =
@@ -461,8 +478,9 @@ theorem linearTorForgetIso_hom_smul_right (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F 
   exact ConcreteCategory.congr_hom
     (((linearTorForgetIso (C := C) R n).hom.app G).naturality (smulEnd R r F)) z
 
-/-- Through `linearTorForgetIso`, scalar multiplication by `r` on `linearTor` corresponds to the
-action of `smulEnd R r` on the right module variable of `ModCat.tor`. -/
+/-- Through {name}`linearTorForgetIso`, scalar multiplication by {lean}`r` on {name}`linearTor`
+corresponds to the action of $`\operatorname{smulEnd}(R, r)` on the right module variable of
+{name}`ModCat.tor`. -/
 theorem linearTorForgetIso_hom_smul_left (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (r : R)
     (z : ((linearTor (C := C) R n).obj G).obj F) :
     ((linearTorForgetIso (C := C) R n).hom.app G).app F (r • z) =
@@ -472,8 +490,8 @@ theorem linearTorForgetIso_hom_smul_left (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F :
   exact ConcreteCategory.congr_hom
     (NatTrans.congr_app ((linearTorForgetIso (C := C) R n).hom.naturality (smulEnd R r G)) F) z
 
-/-- On `linearTorRight`, the scalar endomorphism `smulEnd R r` of the right module acts as scalar
-multiplication by `r`. -/
+/-- On {name}`linearTorRight`, the scalar endomorphism $`\operatorname{smulEnd}(R, r)` of the right
+module acts as scalar multiplication by {lean}`r`. -/
 theorem linearTorRight_map_smulEnd_left (n : ℕ) (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ) (r : R)
     (z : ((linearTorRight (C := C) R n).obj F).obj G) :
     ((linearTorRight (C := C) R n).obj F).map (smulEnd R r G) z = r • z := by
@@ -486,8 +504,8 @@ theorem linearTorRight_map_smulEnd_left (n : ℕ) (F : ModCat.{w} C) (G : ModCat
     simpa only [e, Iso.app_hom, NatTrans.comp_app, Functor.flip_map_app] using h.symm
   exact ModuleCat.apply_eq_smul_of_iso e.symm hnat (linearTor_map_smulEnd_left R n G F r) z
 
-/-- On `linearTorRight`, the scalar endomorphism `smulEnd R r` of the left module acts as scalar
-multiplication by `r`. -/
+/-- On {name}`linearTorRight`, the scalar endomorphism $`\operatorname{smulEnd}(R, r)` of the left
+module acts as scalar multiplication by {lean}`r`. -/
 theorem linearTorRight_map_smulEnd_right (n : ℕ) (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ) (r : R)
     (z : ((linearTorRight (C := C) R n).obj F).obj G) :
     ((linearTorRight (C := C) R n).map (smulEnd R r F)).app G z = r • z := by
@@ -507,19 +525,19 @@ variable (S : Type*) [CommRing S] [Linear S C]
 
 attribute [local instance] AdditiveFunctor.sourceLinear
 
-/-- For a fixed right module, `linearTor` is `S`-linear in the left module. -/
+/-- For a fixed right module, {name}`linearTor` is {lean}`S`-linear in the left module. -/
 instance (n : ℕ) (G : ModCat.{w} Cᵒᵖ) : ((linearTor (C := C) S n).obj G).Linear S :=
   inferInstanceAs ((((linearTensor (C := C) S).leftDerivedLeft n).obj G).Linear S)
 
-/-- `linearTor` is `S`-linear in the right module. -/
+/-- {name}`linearTor` is {lean}`S`-linear in the right module. -/
 instance (n : ℕ) : (linearTor (C := C) S n).Linear S :=
   inferInstanceAs (((linearTensor (C := C) S).leftDerivedLeft n).Linear S)
 
-/-- For a fixed left module, `linearTorRight` is `S`-linear in the right module. -/
+/-- For a fixed left module, {name}`linearTorRight` is {lean}`S`-linear in the right module. -/
 instance (n : ℕ) (F : ModCat.{w} C) : ((linearTorRight (C := C) S n).obj F).Linear S :=
   inferInstanceAs ((((linearTensor (C := C) S).flip.leftDerivedLeft n).obj F).Linear S)
 
-/-- `linearTorRight` is `S`-linear in the left module. -/
+/-- {name}`linearTorRight` is {lean}`S`-linear in the left module. -/
 instance (n : ℕ) : (linearTorRight (C := C) S n).Linear S :=
   inferInstanceAs (((linearTensor (C := C) S).flip.leftDerivedLeft n).Linear S)
 

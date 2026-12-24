@@ -11,50 +11,59 @@ public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neutralizations of a pseudofunctor
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `S` an object of `C`. A
-neutralization of `F` over `S` is an object of the fibre of `F` over `S`; neutralizations over
-`S` form a category, equivalent to that fibre, and a groupoid when `F` is a gerbe. A
-neutralization over `S` pulls back to a neutralization over every `V` with an arrow `V ⟶ S`.
+Let $`F` from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}` be a
+pseudofunctor and $`S` an object of $`C`. A neutralization of $`F` over $`S` is an object of the
+fibre of $`F` over $`S`; neutralizations over $`S` form a category, equivalent to that fibre, and a
+groupoid when $`F` is a gerbe. A neutralization over $`S` pulls back to a neutralization over every
+$`V` with an arrow $`V \longrightarrow S`.
 
-When `S` is a terminal object of `C`, `F` is neutral if it has a neutralization over `S` (Olsson,
-Remark 31.5); for an `A`-gerbe this is the condition under which it is equivalent to the
-classifying stack of `A`-torsors. This file shows that a neutral pseudofunctor has objects over
-every object of `C`, and that neutrality does not depend on the chosen terminal object. A
-neutralization over an object that is not terminal only gives objects over the objects of `C`
-with an arrow to it.
+When $`S` is a terminal object of $`C`, $`F` is neutral if it has a neutralization over $`S`
+(Olsson, Remark 31.5); for an $`A`-gerbe this is the condition under which it is equivalent to the
+classifying stack of $`A`-torsors. This file shows that a neutral pseudofunctor has objects over
+every object of $`C`, and that neutrality does not depend on the chosen terminal object. A
+neutralization over an object that is not terminal only gives objects over the objects of $`C` with
+an arrow to it.
 
-Neutralizations are compatible with restriction to a slice: the neutralizations of the
-restriction `F.over U` over `V : Over U` are those of `F` over `V.left`, compatibly with pullback.
-Since `Over U` has the terminal object `Over.mk (𝟙 U)`, `F.over U` is neutral exactly when the
-fibre of `F` over `U` is nonempty: an object over an arbitrary object `U` of `C` is a
-neutralization of `F` on the slice over `U`, and a neutral `F` restricts to a neutral `F.over U`.
+Neutralizations are compatible with restriction to a slice: the neutralizations of the restriction
+{name}`CategoryTheory.Pseudofunctor.over` of $`F` at $`U` over $`V` in {name}`CategoryTheory.Over`
+$`U` are those of $`F` over {name}`CategoryTheory.Comma.left` of $`V`, compatibly with pullback.
+Since {name}`CategoryTheory.Over` $`U` has the terminal object {name}`CategoryTheory.Over.mk` of
+the identity of $`U`, {name}`CategoryTheory.Pseudofunctor.over` of $`F` at $`U` is neutral exactly
+when the fibre of $`F` over $`U` is nonempty: an object over an arbitrary object $`U` of $`C` is a
+neutralization of $`F` on the slice over $`U`, and a neutral $`F` restricts to a neutral
+{name}`CategoryTheory.Pseudofunctor.over` of $`F` at $`U`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.Neutralization`: the neutralizations of `F` over `S`.
-* `CategoryTheory.Pseudofunctor.Neutralization.equivFiber`: neutralizations over `S` are
-  equivalent to the fibre of `F` over `S`.
-* `CategoryTheory.Pseudofunctor.Neutralization.pullback`: the pullback of a neutralization along an
-  arrow `V ⟶ S`.
-* `CategoryTheory.Pseudofunctor.IsNeutral`: the property of having a neutralization over a
+* {forward}`CategoryTheory.Pseudofunctor.Neutralization`: the neutralizations of $`F` over $`S`.
+* {forward}`CategoryTheory.Pseudofunctor.Neutralization.equivFiber`: neutralizations over $`S` are
+  equivalent to the fibre of $`F` over $`S`.
+* {forward}`CategoryTheory.Pseudofunctor.Neutralization.pullback`: the pullback of a neutralization
+  along an arrow $`V \longrightarrow S`.
+* {forward}`CategoryTheory.Pseudofunctor.IsNeutral`: the property of having a neutralization over a
   terminal object.
-* `CategoryTheory.Pseudofunctor.IsNeutral.nonempty_obj`: a neutral pseudofunctor has objects over
-  every object of `C`.
-* `CategoryTheory.Pseudofunctor.isNeutral_iff_of_isTerminal`: neutrality does not depend on the
-  terminal object.
-* `CategoryTheory.Pseudofunctor.Neutralization.overEquiv`: neutralizations of `F.over U` over
-  `V : Over U` are equivalent to neutralizations of `F` over `V.left`.
-* `CategoryTheory.Pseudofunctor.isNeutral_over_iff`: `F.over U` is neutral if and only if the
-  fibre of `F` over `U` is nonempty.
+* {forward}`CategoryTheory.Pseudofunctor.IsNeutral.nonempty_obj`: a neutral pseudofunctor has
+  objects over every object of $`C`.
+* {forward}`CategoryTheory.Pseudofunctor.isNeutral_iff_of_isTerminal`: neutrality does not depend on
+  the terminal object.
+* {forward}`CategoryTheory.Pseudofunctor.Neutralization.overEquiv`: neutralizations of
+  $`\operatorname{over}(F, U)` over $`V` in {name}`CategoryTheory.Over` $`U` are equivalent to
+  neutralizations of $`F` over {name}`CategoryTheory.Comma.left` of $`V`.
+* {forward}`CategoryTheory.Pseudofunctor.isNeutral_over_iff`:
+  {name}`CategoryTheory.Pseudofunctor.over` of $`F` at $`U` is neutral if and only if the fibre of
+  $`F` over $`U` is nonempty.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Remark 31.5
 -/
 
 public section
@@ -67,11 +76,12 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A neutralization of a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` over an object `S` of
-`C`: an object of the fibre of `F` over `S`. Its morphisms are the morphisms of the fibre. -/
+/-- A neutralization of a pseudofunctor {lean}`F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` over an object
+{lean}`S` of {lean}`C`: an object of the fibre of {lean}`F` over {lean}`S`. Its morphisms are the
+morphisms of the fibre. -/
 @[ext]
 structure Neutralization (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) (S : C) where
-  /-- The object of the fibre over `S`. -/
+  /-- The object of the fibre over {lean}`S`. -/
   obj : F.obj (.mk (op S))
 
 namespace Neutralization
@@ -110,8 +120,9 @@ abbrev isoMk {x y : Neutralization F S} (e : x.obj ≅ y.obj) : x ≅ y :=
   InducedCategory.isoMk e
 
 variable (F S) in
-/-- Neutralizations of `F` over `S` are equivalent to the fibre of `F` over `S`. Its body is
-exposed because the statements of its `simps` lemmas need its functors to reduce on objects. -/
+/-- Neutralizations of {lean}`F` over {lean}`S` are equivalent to the fibre of {lean}`F` over
+{lean}`S`. Its body is exposed because the statements of its {attr}`simps` lemmas need its functors
+to reduce on objects. -/
 @[expose, simps]
 def equivFiber : Neutralization F S ≌ F.obj (.mk (op S)) where
   functor.obj x := x.obj
@@ -124,9 +135,10 @@ def equivFiber : Neutralization F S ≌ F.obj (.mk (op S)) where
 
 variable {V W : C}
 
-/-- The pullback of a neutralization over `S` along an arrow `f : V ⟶ S`. Its body is exposed
-because the statements of the characterization lemmas of `pullbackId` and `pullbackComp` need
-`(pullback f x).obj` to reduce to `(F.map f.op.toLoc).toFunctor.obj x.obj`. -/
+/-- The pullback of a neutralization over {lean}`S` along an arrow $`f : V \longrightarrow S`. Its
+body is exposed because the statements of the characterization lemmas of {forward}`pullbackId` and
+{forward}`pullbackComp` need {lean}`(pullback f x).obj` to reduce to
+{lean}`(F.map f.op.toLoc).toFunctor.obj x.obj`. -/
 @[expose] def pullback (f : V ⟶ S) (x : Neutralization F S) : Neutralization F V :=
   ⟨(F.map f.op.toLoc).toFunctor.obj x.obj⟩
 
@@ -135,8 +147,9 @@ lemma pullback_obj (f : V ⟶ S) (x : Neutralization F S) :
     (pullback f x).obj = (F.map f.op.toLoc).toFunctor.obj x.obj :=
   (rfl)
 
-/-- The pullback of neutralizations along an arrow `f : V ⟶ S`, as a functor. Its body is
-exposed because the statement of `pullbackFunctor_map_hom` needs it to reduce on objects. -/
+/-- The pullback of neutralizations along an arrow $`f : V \longrightarrow S`, as a functor. Its
+body is exposed because the statement of {forward}`pullbackFunctor_map_hom` needs it to reduce on
+objects. -/
 @[expose] def pullbackFunctor (f : V ⟶ S) : Neutralization F S ⥤ Neutralization F V where
   obj := pullback f
   map g := homMk ((F.map f.op.toLoc).toFunctor.map g.hom)
@@ -167,8 +180,8 @@ lemma pullbackId_inv_hom (x : Neutralization F S) :
     (pullbackId x).inv.hom = (F.mapId (.mk (op S))).inv.toNatTrans.app x.obj :=
   (rfl)
 
-/-- The pullback of a neutralization along a composite `g ≫ f` is isomorphic to the pullback along
-`g` of its pullback along `f`. -/
+/-- The pullback of a neutralization along a composite $`g \gg f` is isomorphic to the pullback
+along {lean}`g` of its pullback along {lean}`f`. -/
 def pullbackComp (f : V ⟶ S) (g : W ⟶ V) (x : Neutralization F S) :
     pullback (g ≫ f) x ≅ pullback g (pullback f x) :=
   isoMk ((Cat.Hom.toNatIso (F.mapComp f.op.toLoc g.op.toLoc)).app x.obj)
@@ -187,16 +200,18 @@ section Over
 
 variable {U : C}
 
-/-- Neutralizations of the restriction `F.over U` over an object `V` of `Over U` are equivalent to
-neutralizations of `F` over `V.left`: both are objects of the fibre of `F` over `V.left`, and the
-functors keep the objects and the morphisms. Its body is exposed because the statements of its
-`simps` lemmas need its functors to reduce on objects. -/
+/-- Neutralizations of the restriction {lean}`F.over U` over an object {lean}`V` of {lean}`Over U`
+are equivalent to neutralizations of {lean}`F` over {lean}`V.left`: both are objects of the fibre of
+{lean}`F` over {lean}`V.left`, and the functors keep the objects and the morphisms. Its body is
+exposed because the statements of its {attr}`simps` lemmas need its functors to reduce on objects.
+-/
 @[expose, simps! functor_obj_obj inverse_obj_obj functor_map_hom inverse_map_hom]
 def overEquiv (V : Over U) : Neutralization (F.over U) V ≌ Neutralization F V.left :=
   (equivFiber (F.over U) V).trans (equivFiber F V.left).symm
 
-/-- The equivalence `overEquiv` is compatible with pullback: pulling back a neutralization of
-`F.over U` along a morphism `g` of `Over U` corresponds to pulling back along `g.left`. -/
+/-- The equivalence {name}`overEquiv` is compatible with pullback: pulling back a neutralization of
+{lean}`F.over U` along a morphism {lean}`g` of {lean}`Over U` corresponds to pulling back along
+{lean}`g.left`. -/
 @[simp]
 lemma overEquiv_functor_obj_pullback {V W : Over U} (g : W ⟶ V)
     (x : Neutralization (F.over U) V) :
@@ -207,8 +222,9 @@ end Over
 
 end Neutralization
 
-/-- A pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` is neutral, relative to a terminal object `S`
-of `C` with terminality witness `hS`, if it has a neutralization over `S` (Olsson, Remark 31.5). -/
+/-- A pseudofunctor {lean}`F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` is neutral, relative to a terminal object
+{lean}`S` of {lean}`C` with terminality witness {lean}`hS`, if it has a neutralization over
+{lean}`S` (Olsson, Remark 31.5). -/
 structure IsNeutral (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) (S : C) (hS : IsTerminal S) :
     Prop where
   /-- There is a neutralization over the terminal object. -/
@@ -216,11 +232,11 @@ structure IsNeutral (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) (S : C) (h
 
 variable {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {S : C} {hS : IsTerminal S}
 
-/-- `F` is neutral if and only if its fibre over the terminal object is nonempty. -/
+/-- {lean}`F` is neutral if and only if its fibre over the terminal object is nonempty. -/
 lemma isNeutral_iff : IsNeutral F S hS ↔ Nonempty (F.obj (.mk (op S))) :=
   ⟨fun ⟨⟨x⟩⟩ ↦ ⟨x.obj⟩, fun ⟨x⟩ ↦ ⟨⟨⟨x⟩⟩⟩⟩
 
-/-- A neutral pseudofunctor has an object over every object of `C`, the pullback of a
+/-- A neutral pseudofunctor has an object over every object of {lean}`C`, the pullback of a
 neutralization along the arrow to the terminal object. -/
 lemma IsNeutral.nonempty_obj (h : IsNeutral F S hS) (U : C) : Nonempty (F.obj (.mk (op U))) :=
   h.nonempty.map fun x ↦ (x.pullback (hS.from U)).obj
@@ -235,8 +251,9 @@ lemma isNeutral_iff_of_isTerminal {S' : C} (hS' : IsTerminal S') :
     IsNeutral F S hS ↔ IsNeutral F S' hS' :=
   ⟨fun h ↦ h.of_isTerminal hS', fun h ↦ h.of_isTerminal hS⟩
 
-/-- The restriction `F.over U` of `F` to the slice over `U` is neutral, relative to any terminal
-object of `Over U`, if and only if the fibre of `F` over `U` is nonempty. -/
+/-- The restriction {lean}`F.over U` of {lean}`F` to the slice over {lean}`U` is neutral, relative
+to any terminal object of {lean}`Over U`, if and only if the fibre of {lean}`F` over {lean}`U` is
+nonempty. -/
 lemma isNeutral_over_iff {U : C} {T : Over U} (hT : IsTerminal T) :
     IsNeutral (F.over U) T hT ↔ Nonempty (F.obj (.mk (op U))) := by
   rw [isNeutral_iff_of_isTerminal Over.mkIdTerminal, isNeutral_iff]

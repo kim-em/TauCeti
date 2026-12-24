@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
 
+set_option doc.verso true
+
 /-!
 # Descent of relative gerbes
 
@@ -32,7 +34,7 @@ variable {C : Type u} [Category.{v} C]
   (α : StrongTrans F H) (β : StrongTrans G H) {J : GrothendieckTopology C}
 
 /-- If the second projection of the canonical 2-fibre product is locally essentially surjective,
-then so is `α`, provided that `β` is locally essentially surjective. -/
+then so is {lean}`α`, provided that {lean}`β` is locally essentially surjective. -/
 private theorem isLocallyEssSurj_of_twoFiberProduct_snd [β.IsLocallyEssSurj J]
     [(twoFiberProduct.snd α β).IsLocallyEssSurj J] : α.IsLocallyEssSurj J where
   exists_covering_lift {U} z := by

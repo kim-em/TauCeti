@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Banding.LocallyEssSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of an abelian banding
@@ -13,7 +16,7 @@ public import TauCeti.CategoryTheory.Sites.Descent.Banding.LocallyEssSurj
 A strong transformation with fully faithful components, locally essentially surjective into a
 prestack, transports an abelian banding to its target. This supplies the band in the construction
 of change of
-band in Olsson, *Stacks*, Theorem 31.7.
+band in Olsson, _Stacks_, Theorem 31.7.
 
 On the local-image sieve of an object, full faithfulness and conjugation identify each local
 automorphism group with the coefficients. These identifications are independent of the lifts.
@@ -21,20 +24,26 @@ Their automorphisms descend through the fully faithful prestack descent functor;
 the coefficients of any automorphism glue in the coefficient sheaf. No gerbe, groupoid or
 effective object descent assumption is used.
 
-* `AbelianBanding.descend` constructs the transported band, with its formula on any object
-  isomorphic to an image and `existsUnique_bandPreserving`.
-* `AbelianBanding.descend_id` and `AbelianBanding.descend_comp` compute descent along the identity
-  and along a composite.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.descend)}`AbelianBanding.descend`
+  constructs the transported band, with its formula on any object isomorphic to an image and
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.existsUnique_bandPreserving)}`existsUnique_bandPreserving`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.descend_id)}`AbelianBanding.descend_id`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.descend_comp)}`AbelianBanding.descend_comp`
+  compute descent along the identity and along a composite.
 
 The formal precedents for the local automorphism descent are
-`GerbeAutTransport.conjugateCoverAut` in `Gerbe/AutTransport.lean` and
-`IntrinsicBandSections.coverAut` in `BandCenter/Cover.lean`. Here the local automorphisms come
-from a specified coefficient band rather than local conjugating isomorphisms or central sections.
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Gerbe.AutTransport")}`CategoryTheory.GerbeAutTransport.conjugateCoverAut`
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Gerbe.AutTransport` and
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.BandCenter.Cover")}`CategoryTheory.IntrinsicBandSections.coverAut`
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.BandCenter.Cover`. Here the local
+automorphisms come from a specified coefficient band rather than local conjugating isomorphisms or
+central sections.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1 and Theorem 31.7
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1 and Theorem 31.7
 -/
 
 public section

@@ -7,17 +7,22 @@ module
 
 public import TauCeti.CategoryTheory.Profunctor.Basic
 public import TauCeti.CategoryTheory.Profunctor.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal framed morphisms of profunctors
 
-This file develops horizontal composition `framedHComp` of framed cells, its interchange law
-with the vertical composition from `Profunctor.Basic`, and naturality of the profunctor unitors
-and associator against arbitrary framed cells.
+This file develops horizontal composition
+{forward (full := CategoryTheory.Profunctor.framedHComp)}`framedHComp` of framed cells, its
+interchange law with the vertical composition from
+{module}`TauCeti.CategoryTheory.Profunctor.Basic`, and naturality of the profunctor unitors and
+associator against arbitrary framed cells.
 
 ## References
 
-* M. Shulman, *Framed bicategories and monoidal fibrations*, Theory and Applications of
+* M. Shulman, _Framed bicategories and monoidal fibrations_, Theory and Applications of
   Categories 20 (2008), no. 18, 650–738, Examples 2.5 and 4.15.
 -/
 
@@ -207,7 +212,7 @@ lemma framedHComp_framedVComp {A : Type*} [Category* A] {B : Type u} [Category* 
   -- Reflexive frame casts and `unop (op Y.unop)` reduce definitionally to the same generator.
   rfl
 
-/-- Naturality of `Profunctor.leftUnitor` against an arbitrary framed morphism. -/
+/-- Naturality of {name}`Profunctor.leftUnitor` against an arbitrary framed morphism. -/
 lemma leftUnitor_naturality_framed {A B C D : Type u}
     [Category.{u} A] [Category* B] [Category.{u} C] [Category* D]
     {P : Profunctor.{u} A B} {Q : Profunctor.{u} C D} {F : A ⥤ C} {G : B ⥤ D}
@@ -221,7 +226,7 @@ lemma leftUnitor_naturality_framed {A B C D : Type u}
     leftUnitor_hom_app_app_ι, leftUnitor_hom_app_app_ι]
   exact (types_congr_hom (NatTrans.congr_app (α.naturality f) Y) p).symm
 
-/-- Naturality of `Profunctor.leftUnitor` phrased via `framedVComp`. -/
+/-- Naturality of {name}`Profunctor.leftUnitor` phrased via {name}`framedVComp`. -/
 lemma framedVComp_leftUnitor_naturality {A B C D : Type u}
     [Category.{u} A] [Category* B] [Category.{u} C] [Category* D]
     {P : Profunctor.{u} A B} {Q : Profunctor.{u} C D} {F : A ⥤ C} {G : B ⥤ D}
@@ -233,7 +238,7 @@ lemma framedVComp_leftUnitor_naturality {A B C D : Type u}
   rw [framedVComp_globular_right, framedVComp_globular_left]
   exact leftUnitor_naturality_framed α
 
-/-- Naturality of `Profunctor.rightUnitor` against an arbitrary framed morphism. -/
+/-- Naturality of {name}`Profunctor.rightUnitor` against an arbitrary framed morphism. -/
 lemma rightUnitor_naturality_framed {A B C D : Type u}
     [Category* A] [Category.{u} B] [Category* C] [Category.{u} D]
     {P : Profunctor.{u} A B} {Q : Profunctor.{u} C D} {F : A ⥤ C} {G : B ⥤ D}
@@ -247,7 +252,7 @@ lemma rightUnitor_naturality_framed {A B C D : Type u}
     rightUnitor_hom_app_app_ι, rightUnitor_hom_app_app_ι]
   exact (types_congr_hom ((α.app X).naturality g.op) p).symm
 
-/-- Naturality of `Profunctor.rightUnitor` phrased via `framedVComp`. -/
+/-- Naturality of {name}`Profunctor.rightUnitor` phrased via {name}`framedVComp`. -/
 lemma framedVComp_rightUnitor_naturality {A B C D : Type u}
     [Category* A] [Category.{u} B] [Category* C] [Category.{u} D]
     {P : Profunctor.{u} A B} {Q : Profunctor.{u} C D} {F : A ⥤ C} {G : B ⥤ D}
@@ -259,7 +264,7 @@ lemma framedVComp_rightUnitor_naturality {A B C D : Type u}
   rw [framedVComp_globular_right, framedVComp_globular_left]
   exact rightUnitor_naturality_framed α
 
-/-- Naturality of `Profunctor.associator` against arbitrary framed morphisms. -/
+/-- Naturality of {name}`Profunctor.associator` against arbitrary framed morphisms. -/
 lemma associator_naturality_framed {A B C D A' B' C' D' : Type u}
     [Category* A] [Category* B] [Category* C] [Category* D]
     [Category* A'] [Category* B'] [Category* C'] [Category* D']
@@ -279,7 +284,7 @@ lemma associator_naturality_framed {A B C D A' B' C' D' : Type u}
     associator_hom_app_app_ι, associator_hom_app_app_ι,
     framedHComp_app_app_ι.{max u w}, framedHComp_app_app_ι.{max u w}]
 
-/-- Naturality of `Profunctor.associator` phrased via `framedVComp`. -/
+/-- Naturality of {name}`Profunctor.associator` phrased via {name}`framedVComp`. -/
 lemma framedVComp_associator_naturality {A B C D A' B' C' D' : Type u}
     [Category* A] [Category* B] [Category* C] [Category* D]
     [Category* A'] [Category* B'] [Category* C'] [Category* D']

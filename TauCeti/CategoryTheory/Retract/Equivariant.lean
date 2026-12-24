@@ -6,25 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Retract.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant retracts
 
-An `EquivariantRetract` models a direct summand stable under a family of endomorphisms:
-its inclusion and projection intertwine the operators on the summand and the ambient object.
-`EquivariantRetract.refl a` is the identity retract with the family `a` on both sides.
-`EquivariantRetract.trans` composes equivariant retracts, using `Retract.trans`.
-`EquivariantRetract.map` transports equivariant retracts along functors, using `Retract.map`.
-`EquivariantRetract.i_comp_comp_r` recovers each operator on the summand as the compression
-`i ≫ b j ≫ r` of the corresponding ambient operator.
-For any `Retract`, `Retract.r_comp_i_idempotent` gives the associated idempotent on the ambient
-object. For an `EquivariantRetract`, this idempotent commutes with the ambient operators.
+An {forward (full := TauCeti.EquivariantRetract)}`EquivariantRetract` models a direct summand stable
+under a family of endomorphisms: its inclusion and projection intertwine the operators on the
+summand and the ambient object.
+{forward (full := TauCeti.EquivariantRetract.refl)}`EquivariantRetract.refl` applied to $`a` is the
+identity retract with the family $`a` on both sides.
+{forward (full := TauCeti.EquivariantRetract.trans)}`EquivariantRetract.trans` composes equivariant
+retracts, using {name (full := CategoryTheory.Retract.trans)}`Retract.trans`.
+{forward (full := TauCeti.EquivariantRetract.map)}`EquivariantRetract.map` transports equivariant
+retracts along functors, using {name (full := CategoryTheory.Retract.map)}`Retract.map`.
+{forward (full := TauCeti.EquivariantRetract.i_comp_comp_r)}`EquivariantRetract.i_comp_comp_r`
+recovers each operator on the summand as the compression $`i \gg b j \gg r` of the corresponding
+ambient operator. For any {name (full := CategoryTheory.Retract)}`Retract`,
+{name (full := CategoryTheory.Retract.r_comp_i_idempotent)}`Retract.r_comp_i_idempotent` gives the
+associated idempotent on the ambient object. For an
+{forward (full := TauCeti.EquivariantRetract)}`EquivariantRetract`, this idempotent commutes with
+the ambient operators.
 
 ## References
 
 * P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
-  §4.2, p. 969 (after Theorem 4.2.1), for the notion of an `R`-equivariant direct summand.
+  R. Taylor and J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
+  §4.2, p. 969 (after Theorem 4.2.1), for the notion of an $`R`-equivariant direct summand.
 -/
 
 public section
@@ -35,8 +45,8 @@ namespace TauCeti
 
 variable {C : Type*} [Category* C] {ι : Type*} {X Y : C}
 
-/-- A `Retract X Y` whose inclusion and projection intertwine the operators `a j` and `b j`
-for every index `j`. No algebraic laws on the families are required. -/
+/-- A {lean}`Retract X Y` whose inclusion and projection intertwine the operators $`a(j)` and
+$`b(j)` for every index $`j`. No algebraic laws on the families are required. -/
 structure EquivariantRetract (a : ι → (X ⟶ X)) (b : ι → (Y ⟶ Y)) extends Retract X Y where
   /-- The inclusion intertwines each pair of operators. -/
   i_w (j : ι) : a j ≫ i = i ≫ b j
@@ -69,17 +79,18 @@ and the projection. -/
 theorem i_comp_comp_r (e : EquivariantRetract a b) (j : ι) : e.i ≫ b j ≫ e.r = a j := by
   rw [← e.i_w_assoc, Retract.retract, Category.comp_id]
 
-/-- The identity inclusion and projection give an `EquivariantRetract` for `a`. -/
+/-- The identity inclusion and projection give an {name}`EquivariantRetract` for {lean}`a`. -/
 def refl (a : ι → (X ⟶ X)) : EquivariantRetract a a where
   toRetract := Retract.refl X
   i_w j := by simp
   r_w j := by simp
 
-/-- The underlying retract of `EquivariantRetract.refl` is `Retract.refl`. -/
+/-- The underlying retract of {name}`EquivariantRetract.refl` is {name}`Retract.refl`. -/
 @[simp]
 theorem toRetract_refl (a : ι → (X ⟶ X)) : (refl a).toRetract = Retract.refl X := by rfl
 
-/-- The composite of an equivariant retract of `Y` onto `X` and one of `Z` onto `Y`. -/
+/-- The composite of an equivariant retract of {lean}`Y` onto {lean}`X` and one of {lean}`Z` onto
+{lean}`Y`. -/
 def trans {Z : C} {c : ι → (Z ⟶ Z)} (e : EquivariantRetract a b) (e' : EquivariantRetract b c) :
     EquivariantRetract a c where
   toRetract := e.toRetract.trans e'.toRetract

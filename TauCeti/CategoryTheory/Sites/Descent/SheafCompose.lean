@@ -7,26 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 public import TauCeti.CategoryTheory.Sites.PseudofunctorSheafOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing descent data of sheaves on slices with a functor
 
-Let `(C, J)` be a site and `F : A ⥤ B` a functor sending `A`-valued sheaves on every slice site
-`J.over X` to sheaves (`GrothendieckTopology.HasSheafCompose`). Composing with `F` commutes on the
-nose with the pullback functors of Mathlib's pseudofunctor `J.pseudofunctorOver`, which precompose
-with `Over.map`. So composing the sheaves and gluing morphisms of a descent datum of `A`-valued
-sheaves with `F` gives a descent datum of `B`-valued sheaves
-(`GrothendieckTopology.pseudofunctorOver.sheafComposeDescentData`), and this is compatible with
-the descent data of sheaves on `J.over S` up to identity isomorphisms
-(`GrothendieckTopology.pseudofunctorOver.toDescentDataCompSheafComposeDescentDataIso`). The
-general functor on descent data along a strong transformation,
-`Pseudofunctor.StrongTrans.mapDescentData`, conjugates by the naturality isomorphisms of the
-transformation; here these are identities, and the direct definition keeps the sheaves and gluing
-morphisms of the image definitionally the composites with `F`.
+Let $`(C, J)` be a site and $`F : A \to B` a functor sending $`A`-valued sheaves on every slice site
+{name (full := CategoryTheory.GrothendieckTopology.over)}`GrothendieckTopology.over` of $`J` and
+$`X` to sheaves
+({name (full := CategoryTheory.GrothendieckTopology.HasSheafCompose)}`GrothendieckTopology.HasSheafCompose`).
+Composing with $`F` commutes on the nose with the pullback functors of Mathlib's pseudofunctor
+{name (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver)}`GrothendieckTopology.pseudofunctorOver`
+of $`J`, which precompose with {name (full := CategoryTheory.Over.map)}`Over.map`. So composing the
+sheaves and gluing morphisms of a descent datum of $`A`-valued sheaves with $`F` gives a descent
+datum of $`B`-valued sheaves
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.sheafComposeDescentData)}`GrothendieckTopology.pseudofunctorOver.sheafComposeDescentData`),
+and this is compatible with the descent data of sheaves on
+{name (full := CategoryTheory.GrothendieckTopology.over)}`GrothendieckTopology.over` of $`J` and
+$`S` up to identity isomorphisms
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.toDescentDataCompSheafComposeDescentDataIso)}`GrothendieckTopology.pseudofunctorOver.toDescentDataCompSheafComposeDescentDataIso`).
+The general functor on descent data along a strong transformation,
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.StrongTrans")}`CategoryTheory.Pseudofunctor.StrongTrans.mapDescentData`,
+conjugates by the naturality isomorphisms of the transformation; here these are identities, and the
+direct definition keeps the sheaves and gluing morphisms of the image definitionally the composites
+with $`F`.
 
 For the forgetful functor of abelian groups, this is how descent data of sheaves of abelian groups
 are compared with descent data of sheaves of types, in
-`TauCeti.CategoryTheory.Sites.Descent.AbelianSheaf`.
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.AbelianSheaf`.
 
 Adapted from the formalizations by roed-math and loefflerd in TauCetiProject/TauCeti
 #48796 and #63209.
@@ -42,8 +52,8 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
   {A : Type*} [Category* A] {B : Type*} [Category* B] (F : A ⥤ B)
   [∀ X : C, (J.over X).HasSheafCompose F] {ι : Type*} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
 
-/-- The functor on descent data of sheaves on slices induced by a functor `F : A ⥤ B`: it
-composes the sheaves and the gluing morphisms of a descent datum with `F`. -/
+/-- The functor on descent data of sheaves on slices induced by a functor {lean}`F : A ⥤ B`: it
+composes the sheaves and the gluing morphisms of a descent datum with {lean}`F`. -/
 -- Exposed so that the sheaves of the image are the composite sheaves by definition, which the
 -- identity components of `toDescentDataCompSheafComposeDescentDataIso` need.
 @[expose, simps]
@@ -79,9 +89,9 @@ def sheafComposeDescentData :
   map_id D := DescentData.hom_ext fun i ↦ (sheafCompose (J.over (X i)) F).map_id _
   map_comp φ ψ := DescentData.hom_ext fun i ↦ (sheafCompose (J.over (X i)) F).map_comp _ _
 
-/-- Composing with `F` commutes with the functors from sheaves on `J.over S` to descent data
-along `f`. The components are identities, as composing with `F` commutes on the nose with the
-pullbacks of sheaves along `Over.map`. -/
+/-- Composing with {lean}`F` commutes with the functors from sheaves on {lean}`J.over S` to descent
+data along {lean}`f`. The components are identities, as composing with {lean}`F` commutes on the
+nose with the pullbacks of sheaves along {name}`Over.map`. -/
 def toDescentDataCompSheafComposeDescentDataIso :
     (J.pseudofunctorOver A).toDescentData f ⋙ sheafComposeDescentData F f ≅
       sheafCompose (J.over S) F ⋙ (J.pseudofunctorOver B).toDescentData f :=

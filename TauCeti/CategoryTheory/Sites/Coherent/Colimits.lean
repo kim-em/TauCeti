@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Coherent.SheafComparison
 public import Mathlib.CategoryTheory.Sites.Limits
 
+set_option doc.verso true
+
 /-!
 # Pointwise colimits on a coherent site
 
@@ -15,7 +17,7 @@ On a finitary extensive, preregular site, the coherent sheaf condition consists 
 finite product preservation and the kernel-pair equalizer condition. Thus colimits
 whose colimit functor preserves finite limits can be computed on presheaves.
 This extends the pointwise colimit argument of Mathlib's
-`Mathlib.CategoryTheory.Sites.Coherent.ExtensiveColimits` to the coherent topology.
+{module -checked}`Mathlib.CategoryTheory.Sites.Coherent.ExtensiveColimits` to the coherent topology.
 -/
 
 public section
@@ -30,7 +32,7 @@ variable {C A J : Type*} [Category* C] [Category* A] [Category* J]
 
 /-- A colimit of coherent sheaves is computed pointwise when the colimit functor
 in the coefficient category preserves finite limits. If only kernel pairs of effective
-epimorphisms are available, supply them explicitly as `hpb`. -/
+epimorphisms are available, supply them explicitly as {lean}`hpb`. -/
 noncomputable instance createsColimitsOfShapeCoherent
     [PreservesFiniteLimits (colim (J := J) (C := A))] :
     CreatesColimitsOfShape J (sheafToPresheaf (coherentTopology C) A) where

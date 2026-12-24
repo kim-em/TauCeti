@@ -7,34 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.AlmostSplit.RadicalQuotient
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrow counts from almost-split sequences
 
-Let `0 ⟶ A ⟶ B ⟶ C ⟶ 0` be an almost-split sequence in a balanced linear category over a
-division ring `k`. The endomorphism rings of `A` and `C` are local by almost-splitness.
-In the quiver of irreducible
-morphisms `TauCeti.IrreducibleMorphismQuiver k P`, the number of arrows `[X] ⟶ [C]` is the
-dimension of `(X ⟶ B)` modulo the radical, and the number of arrows `[A] ⟶ [X]` is the dimension
-of `(B ⟶ X)` modulo the radical
-(`CategoryTheory.ShortComplex.IsAlmostSplit.rightRadicalQuotientEquiv` and
-`CategoryTheory.ShortComplex.IsAlmostSplit.leftRadicalQuotientEquiv`). So the two counts agree as
-soon as these two dimensions agree; in a Krull–Schmidt setting this is
-`TauCeti.finrank_quotient_jacobsonRadicalSubmodule_comm_of_iso_biproduct`.
+Let $`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0` be an almost-split
+sequence in a balanced linear category over a division ring $`k`. The endomorphism rings of $`A` and
+$`C` are local by almost-splitness. In the quiver of irreducible morphisms
+{name}`TauCeti.IrreducibleMorphismQuiver` of $`k` and $`P`, the number of arrows
+$`[X] \longrightarrow [C]` is the dimension of $`(X \longrightarrow B)` modulo the radical, and the
+number of arrows $`[A] \longrightarrow [X]` is the dimension of $`(B \longrightarrow X)` modulo the
+radical ({name}`CategoryTheory.ShortComplex.IsAlmostSplit.rightRadicalQuotientEquiv` and
+{name}`CategoryTheory.ShortComplex.IsAlmostSplit.leftRadicalQuotientEquiv`). So the two counts agree
+as soon as these two dimensions agree; in a Krull–Schmidt setting this is
+{name (scope := "TauCeti.CategoryTheory.Preadditive.Radical.Multiplicity")}`TauCeti.finrank_quotient_jacobsonRadicalSubmodule_comm_of_iso_biproduct`.
 This is the multiplicity relation of the mesh of an almost-split sequence, before identifying its
 initial term with an Auslander–Reiten translate of its final term.
 
 ## Main results
 
-* `TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_right` and
-  `TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_left`: the arrows into the final
-  term and out of the initial term, counted through the middle term.
-* `TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_right_eq_left`: equally many
-  arrows `[X] ⟶ [C]` and `[A] ⟶ [X]`.
+* {forward}`TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_right` and
+  {forward}`TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_left`: the arrows into the
+  final term and out of the initial term, counted through the middle term.
+* {forward}`TauCeti.IrreducibleMorphismQuiver.card_arrows_of_almostSplit_right_eq_left`: equally
+  many arrows $`[X] \longrightarrow [C]` and $`[A] \longrightarrow [X]`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), V.5 and VII.1.
 -/
 
@@ -67,9 +70,10 @@ theorem card_arrows_of_almostSplit_left (hS : S.IsAlmostSplit) (hA : P S.X₁) {
   rw [card_arrows_of]
   exact (hS.leftRadicalQuotientEquiv k X).finrank_eq.symm
 
-/-- **The mesh multiplicities of an almost-split sequence** `0 ⟶ A ⟶ B ⟶ C ⟶ 0`: there are
-equally many arrows `[X] ⟶ [C]` and `[A] ⟶ [X]` whenever morphisms `X ⟶ B` and `B ⟶ X` have
-the same dimension modulo the radical. -/
+/-- *The mesh multiplicities of an almost-split sequence*
+$`0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0`: there are equally many
+arrows $`[X] \longrightarrow [C]` and $`[A] \longrightarrow [X]` whenever morphisms
+$`X \longrightarrow B` and $`B \longrightarrow X` have the same dimension modulo the radical. -/
 theorem card_arrows_of_almostSplit_right_eq_left (hS : S.IsAlmostSplit) (hA : P S.X₁)
     (hC : P S.X₃) {X : C} (hX : P X) (hI : Indecomposable X)
     (hcomm : Module.finrank k ((X ⟶ S.X₂) ⧸ jacobsonRadicalSubmodule k X S.X₂) =

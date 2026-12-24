@@ -8,29 +8,33 @@ module
 public import TauCeti.Algebra.Module.Injective.Cogenerator.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear forms on the top of a local endomorphism ring
 
-Let `C` be an `R`-linear category and `X` an object with local endomorphism ring, so that the
-non-isomorphisms `X ⟶ X` form the radical `rad(X, X)`. Let `Q` be an injective `R`-module
-receiving a nonzero map from every `R ⧸ 𝔪`, so that `Q` separates points. Then there is an
-`R`-linear form on `End(X)` vanishing on `rad(X, X)` but not at the identity: a functional on the
-top `End(X) / rad(X, X)`.
+Let $`C` be an $`R`-linear category and $`X` an object with local endomorphism ring, so that the
+non-isomorphisms $`X \longrightarrow X` form the radical $`\operatorname{rad}(X, X)`. Let $`Q` be an
+injective $`R`-module receiving a nonzero map from every $`R / \mathfrak{m}`, so that $`Q` separates
+points. Then there is an $`R`-linear form on $`\operatorname{End}(X)` vanishing on
+$`\operatorname{rad}(X, X)` but not at the identity: a functional on the top
+$`\operatorname{End}(X) / \operatorname{rad}(X, X)`.
 
-The same holds after passing to the quotient `C/I` by an ideal not containing `𝟙 X`, as such an
-ideal contains no isomorphism and so lies in the radical at `X`. This is the form in which the
-dual of the top of a local endomorphism ring produces almost-split classes in Auslander–Reiten
-theory, where `I` is an ideal of projectively or injectively trivial morphisms.
+The same holds after passing to the quotient $`C/I` by an ideal not containing $`\mathbb{1}_X`, as
+such an ideal contains no isomorphism and so lies in the radical at $`X`. This is the form in which
+the dual of the top of a local endomorphism ring produces almost-split classes in Auslander–Reiten
+theory, where $`I` is an ideal of projectively or injectively trivial morphisms.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.exists_linearMap_quotient_end`: on `(C/I)(X, X)`, a linear form into
-  `Q` that is nonzero at the identity and vanishes on the classes of the non-isomorphisms.
+* {forward}`TauCeti.MorphismIdeal.exists_linearMap_quotient_end`: on $`(C/I)(X, X)`, a linear form
+  into $`Q` that is nonzero at the identity and vanishes on the classes of the non-isomorphisms.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section V.1.
 -/
 
@@ -45,10 +49,10 @@ universe w v u
 variable {C : Type u} [Category.{v} C] [Preadditive C] {R : Type*} [CommRing R] [Linear R C]
   {Q : Type w} [AddCommGroup Q] [Module R Q] [Module.Injective R Q] [Small.{w} R]
 
-/-- **A linear form on the top of a local endomorphism ring.** If `End X` is local and the ideal
-`I` does not contain `𝟙 X`, there is a linear form on `(C/I)(X, X)` with values in `Q` that is
-nonzero at the identity and vanishes on the classes of the non-isomorphisms, whenever `Q` is
-injective and receives a nonzero map from every `R ⧸ 𝔪`. -/
+/-- *A linear form on the top of a local endomorphism ring.* If {lean}`End X` is local and the ideal
+{lean}`I` does not contain {lean}`𝟙 X`, there is a linear form on $`(C/I)(X, X)` with values in
+{lean}`Q` that is nonzero at the identity and vanishes on the classes of the non-isomorphisms,
+whenever {lean}`Q` is injective and receives a nonzero map from every $`R / \mathfrak{m}`. -/
 theorem exists_linearMap_quotient_end
     (hQ : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] Q)) (I : MorphismIdeal C)
     (X : C) [IsLocalRing (End X)] (hX : 𝟙 X ∉ I.hom X X) :

@@ -8,39 +8,42 @@ module
 public import Mathlib.Data.Finsupp.Weight
 public import TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
 public import TauCeti.CategoryTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split monomorphisms and finite semisimplicity
 
 Every monomorphism of a finite semisimple category splits
-(`TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`). Conversely, splitting of monomorphisms
-is how finite semisimplicity is recognised in practice. Let `F : D ⥤ C` be a faithful additive
-functor from an abelian category to a finite semisimple category. If every monomorphism of `D`
-splits, then `D` is finite semisimple: an object which is neither zero nor simple has a nonzero
-proper subobject, which splits off as a biproduct summand, and the total simple multiplicity of
-the image under `F` of each summand is strictly smaller.
+({name}`TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`). Conversely, splitting of
+monomorphisms is how finite semisimplicity is recognised in practice. Let $`F \colon D \to C` be a
+faithful additive functor from an abelian category to a finite semisimple category. If every
+monomorphism of $`D` splits, then $`D` is finite semisimple: an object which is neither zero nor
+simple has a nonzero proper subobject, which splits off as a biproduct summand, and the total simple
+multiplicity of the image under $`F` of each summand is strictly smaller.
 
-The splitting hypothesis is supplied by a Maschke-type averaging argument. If `F` is an additive
-functor preserving monomorphisms, and the identity functor of `D` maps into `F ⋙ G` for some
-`G : C ⥤ D` by a natural transformation whose components are split monomorphisms, then `F` is
-faithful, and a retraction of `F.map m` for a monomorphism `m` of `D` transports along `G` to a
-retraction of `m`. So `D` is finite semisimple (`TauCeti.IsFiniteSemisimpleCategory.of_natTrans`).
-This is the shape of the proof that the Drinfeld centre of a fusion category of nonzero global
-dimension is semisimple, where `F` forgets the half-braiding and `G` is the induction functor. It
-is also the shape of the classical proof of Maschke's theorem, with `G` coinduction from the
-trivial group.
+The splitting hypothesis is supplied by a Maschke-type averaging argument. If $`F` is an additive
+functor preserving monomorphisms, and the identity functor of $`D` maps into $`F \ggg G` for some
+$`G \colon C \to D` by a natural transformation whose components are split monomorphisms, then $`F`
+is faithful, and a retraction of $`F(m)` for a monomorphism $`m` of $`D` transports along $`G` to a
+retraction of $`m`. So $`D` is finite semisimple
+({forward}`TauCeti.IsFiniteSemisimpleCategory.of_natTrans`). This is the shape of the proof that the
+Drinfeld centre of a fusion category of nonzero global dimension is semisimple, where $`F` forgets
+the half-braiding and $`G` is the induction functor. It is also the shape of the classical proof of
+Maschke's theorem, with $`G` coinduction from the trivial group.
 
 ## Main results
 
-* `TauCeti.IsFiniteSemisimpleCategory.of_faithful`: an abelian category in which every
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.of_faithful`: an abelian category in which every
   monomorphism splits, with a faithful additive functor to a finite semisimple category, is
   finite semisimple.
-* `TauCeti.IsFiniteSemisimpleCategory.of_natTrans`: the Maschke-type criterion above.
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.of_natTrans`: the Maschke-type criterion above.
 
 ## References
 
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005), §2
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§1.8, 9.3
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005), §2
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§1.8, 9.3
 -/
 
 public section
@@ -103,10 +106,10 @@ theorem of_faithful [IsFiniteSemisimpleCategory C] [SplitMonoCategory D] (F : D 
       (ih _ (by have := hF hZ; omega) Y rfl) (ih _ (by have := hF hY; omega) Z rfl)
     exact ⟨ι, hι, g, hg, hbg, ⟨e ≪≫ d⟩⟩
 
-/-- A Maschke-type criterion for finite semisimplicity. Let `F : D ⥤ C` be an additive functor
+/-- A Maschke-type criterion for finite semisimplicity. Let {lean}`F : D ⥤ C` be an additive functor
 which preserves monomorphisms, from an abelian category to a finite semisimple category. If the
-identity functor of `D` maps into `F ⋙ G`, for some `G : C ⥤ D`, by a natural transformation
-whose components are split monomorphisms, then `D` is finite semisimple. -/
+identity functor of {lean}`D` maps into {lean}`F ⋙ G`, for some {lean}`G : C ⥤ D`, by a natural
+transformation whose components are split monomorphisms, then {lean}`D` is finite semisimple. -/
 theorem of_natTrans [IsFiniteSemisimpleCategory C] (F : D ⥤ C) [F.Additive]
     [F.PreservesMonomorphisms] (G : C ⥤ D) (i : 𝟭 D ⟶ F ⋙ G)
     [∀ X, IsSplitMono (i.app X)] : IsFiniteSemisimpleCategory D := by

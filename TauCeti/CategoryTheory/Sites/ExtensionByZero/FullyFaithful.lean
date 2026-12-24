@@ -10,30 +10,35 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Functor.KanExtension.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero along a fully faithful functor with downward closed image
 
-The essential image of `G : C ⥤ D` is downward closed if every arrow `d ⟶ G.obj c` has source
-in the essential image. Examples include `Over.forget U` for a subterminal object `U` and the
-inclusion of the small étale site of an open subscheme.
+The essential image of $`G : C \to D` is downward closed if every arrow $`d \to G(c)` has source in
+the essential image. Examples include {name}`CategoryTheory.Over.forget` of $`U` for a subterminal
+object $`U` and the inclusion of the small étale site of an open subscheme.
 
-In `TauCeti.CategoryTheory.Functor.KanExtension.Adjunction` we show that for fully faithful
-`G` with this property, the pointwise left Kan extension along `G.op` of a
-presheaf `F : Cᵒᵖ ⥤ A` exists whenever `A` has an initial object. Its value at `op (G.obj c)` is
-isomorphic to `F.obj (op c)`, and its value off the essential image is initial. If `A` has a zero
-object, this extension by zero preserves limits of any shape computed pointwise in `Cᵒᵖ ⥤ A`.
+In {module}`TauCeti.CategoryTheory.Functor.KanExtension.Adjunction` we show that for fully faithful
+$`G` with this property, the pointwise left Kan extension along $`G^{\mathrm{op}}` of a presheaf
+$`F : C^{\mathrm{op}} \to A` exists whenever $`A` has an initial object. Its value at
+$`\operatorname{op}(G(c))` is isomorphic to $`F(\operatorname{op}(c))`, and its value off the
+essential image is initial. If $`A` has a zero object, this extension by zero preserves limits of
+any shape computed pointwise in $`C^{\mathrm{op}} \to A`.
 
-For continuous `G` between sites, extension by zero followed by sheafification gives the left
-adjoint `G.sheafPullback` of restriction. This functor preserves finite limits when `A` has a zero
-object and finite limits and the target site admits left exact sheafification. For a lower
-interval of a preorder, see `TauCeti.CategoryTheory.SheafExtensionByZero`.
+For continuous $`G` between sites, extension by zero followed by sheafification gives the left
+adjoint {name (full := CategoryTheory.Functor.sheafPullback)}`Functor.sheafPullback` of restriction.
+This functor preserves finite limits when $`A` has a zero object and finite limits and the target
+site admits left exact sheafification. For a lower interval of a preorder, see the module on sheaf
+extension by zero.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.preservesLimitsOfShape_lan_op_of_fullyFaithful` and
-  `CategoryTheory.Functor.preservesFiniteLimits_sheafPullback_of_fullyFaithful` give preservation
-  of limits for presheaves and sheaves respectively.
+* {forward}`CategoryTheory.Functor.preservesLimitsOfShape_lan_op_of_fullyFaithful` and
+  {forward}`CategoryTheory.Functor.preservesFiniteLimits_sheafPullback_of_fullyFaithful` give
+  preservation of limits for presheaves and sheaves respectively.
 
 ## References
 
@@ -72,8 +77,9 @@ lemma preservesLimitsOfShape_lan_op_of_fullyFaithful (J : Type*) [Category* J]
     have h := G.op.isPointwiseLeftKanExtensionLeftKanExtensionUnit F d
     exact (h.isInitialOfNotEssImage hclosed hd).isZero
 
-/-- For a continuous fully faithful functor `G` with downward closed essential image, the left
-adjoint `G.sheafPullback` of restriction of sheaves (extension by zero) preserves finite limits. -/
+/-- For a continuous fully faithful functor {lean}`G` with downward closed essential image, the left
+adjoint {lean}`G.sheafPullback` of restriction of sheaves (extension by zero) preserves finite
+limits. -/
 lemma preservesFiniteLimits_sheafPullback_of_fullyFaithful [HasFiniteLimits A]
     (J : GrothendieckTopology C) (K : GrothendieckTopology D) [G.IsContinuous J K]
     [HasSheafify K A] :

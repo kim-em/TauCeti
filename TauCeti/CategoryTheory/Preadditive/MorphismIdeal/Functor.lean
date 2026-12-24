@@ -7,12 +7,15 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of quotients by morphism ideals
 
-An additive functor `F : C ⥤ D` pulls a morphism ideal of `D` back to one of `C`. Consequently,
-if `F` carries an ideal `I` into an ideal `J`, it induces an additive functor `C/I ⥤ D/J`.
+An additive functor $`F : C \to D` pulls a morphism ideal of $`D` back to one of $`C`. Consequently,
+if $`F` carries an ideal $`I` into an ideal $`J`, it induces an additive functor $`C/I \to D/J`.
 Natural transformations descend to these quotient functors, and the construction respects
 identities and composition.
 
@@ -22,29 +25,30 @@ a functor between stable categories.
 
 ## Main definitions
 
-* `TauCeti.MorphismIdeal.comap`: the inverse image of a morphism ideal under an additive functor.
-* `TauCeti.MorphismIdeal.map`: the functor induced between quotient categories.
-* `TauCeti.MorphismIdeal.mapNatTrans` and `TauCeti.MorphismIdeal.mapNatIso`: the natural
-  transformation and natural isomorphism induced between quotient functors.
+* {forward}`TauCeti.MorphismIdeal.comap`: the inverse image of a morphism ideal under an additive
+  functor.
+* {forward}`TauCeti.MorphismIdeal.map`: the functor induced between quotient categories.
+* {forward}`TauCeti.MorphismIdeal.mapNatTrans` and {forward}`TauCeti.MorphismIdeal.mapNatIso`: the
+  natural transformation and natural isomorphism induced between quotient functors.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.comap_eq_of_iso`: naturally isomorphic functors pull back an ideal to the
-  same ideal.
-* `TauCeti.MorphismIdeal.mul_comap_le_comap_mul`: a product of pulled-back ideals lies in the
-  pullback of the product.
-* `TauCeti.MorphismIdeal.map_id` and `TauCeti.MorphismIdeal.map_comp`: quotient functors preserve
-  identities and composition.
-* `TauCeti.MorphismIdeal.kerIdeal_comp_quotientFunctor` and
-  `TauCeti.MorphismIdeal.map_eq_lift`: the kernel of the composite with a quotient functor and
-  the expression of `map` as a lift.
-* `TauCeti.MorphismIdeal.mapNatTrans_id` and
-  `TauCeti.MorphismIdeal.comp_mapNatTrans`: descent of natural transformations preserves
+* {forward}`TauCeti.MorphismIdeal.comap_eq_of_iso`: naturally isomorphic functors pull back an ideal
+  to the same ideal.
+* {forward}`TauCeti.MorphismIdeal.mul_comap_le_comap_mul`: a product of pulled-back ideals lies in
+  the pullback of the product.
+* {forward}`TauCeti.MorphismIdeal.map_id` and {forward}`TauCeti.MorphismIdeal.map_comp`: quotient
+  functors preserve identities and composition.
+* {forward}`TauCeti.MorphismIdeal.kerIdeal_comp_quotientFunctor` and
+  {forward}`TauCeti.MorphismIdeal.map_eq_lift`: the kernel of the composite with a quotient functor
+  and the expression of {forward (full := TauCeti.MorphismIdeal.map)}`map` as a lift.
+* {forward}`TauCeti.MorphismIdeal.mapNatTrans_id` and
+  {forward}`TauCeti.MorphismIdeal.comp_mapNatTrans`: descent of natural transformations preserves
   identities and vertical composition.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995),
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995),
   Chapter IV, Section 1.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, LMS Lecture Note Series 119, CUP (1988), Section I.2.
@@ -67,7 +71,7 @@ variable {E : Type u''} [Category.{v''} E] [Preadditive E]
 /-! ### Pullback of ideals -/
 
 /-- The inverse image of a morphism ideal under an additive functor. A morphism belongs to
-`J.comap F` precisely when its image under `F` belongs to `J`. -/
+{lean}`J.comap F` precisely when its image under {lean}`F` belongs to {lean}`J`. -/
 def comap (J : MorphismIdeal D) (F : C ⥤ D) [F.Additive] : MorphismIdeal C where
   hom X Y := J.hom (F.obj X) (F.obj Y) |>.comap F.mapAddHom
   comp_mem_left := by
@@ -117,8 +121,8 @@ theorem comap_eq_of_iso (J : MorphismIdeal D) {F G : C ⥤ D} [F.Additive] [G.Ad
   · rw [← NatIso.naturality_2 α f]
     exact J.comp_mem_left _ (J.comp_mem_right _ h)
 
-/-- If `F` carries `I` into `J` and `G` carries `J` into `K`, then `F ⋙ G` carries `I` into
-`K`. -/
+/-- If {lean}`F` carries {lean}`I` into {lean}`J` and {lean}`G` carries {lean}`J` into {lean}`K`,
+then {lean}`F ⋙ G` carries {lean}`I` into {lean}`K`. -/
 theorem le_comap_comp (I : MorphismIdeal C) (J : MorphismIdeal D) (K : MorphismIdeal E)
     (F : C ⥤ D) (G : D ⥤ E) [F.Additive] [G.Additive]
     (hF : I ≤ J.comap F) (hG : J ≤ K.comap G) : I ≤ K.comap (F ⋙ G) := by
@@ -138,7 +142,8 @@ theorem kerIdeal_comp_quotientFunctor (J : MorphismIdeal D) (F : C ⥤ D) [F.Add
   simp only [Functor.mem_kerIdeal_hom, Functor.comp_map, J.quotientFunctor_map_eq_zero_iff,
     mem_comap_hom]
 
-/-- An additive functor carrying `I` into `J` induces a functor from `C/I` to `D/J`. -/
+/-- An additive functor carrying {lean}`I` into {lean}`J` induces a functor from $`C/I` to $`D/J`.
+-/
 noncomputable def map (I : MorphismIdeal C) (J : MorphismIdeal D) (F : C ⥤ D) [F.Additive]
     (hF : I ≤ J.comap F) : I.Quotient ⥤ J.Quotient :=
   I.lift (F ⋙ J.quotientFunctor) <| by

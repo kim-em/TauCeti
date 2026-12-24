@@ -8,22 +8,28 @@ module
 public import TauCeti.CategoryTheory.Linear.Free
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 public import TauCeti.CategoryTheory.Preadditive.VonNeumannRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical of the linearization of a preorder
 
-Let `α` be a preorder. Over any commutative ring `R`, a morphism `X ⟶ Y` of `Free R α` is
-radical when it vanishes or `Y ≤ X` fails (`TauCeti.mem_jacobsonRadical_free_of_imp`): there is
-then no nonzero morphism `Y ⟶ X` to compose it with. In particular the embedded arrow `X ⟶ Y` of a
-strict inequality `X < Y` is radical (`TauCeti.embedding_map_mem_jacobsonRadical_free`). As the
-radical of a von Neumann regular category vanishes, `Free R α` is not von Neumann regular as soon
-as `α` has elements `X < Y` and `R` is nontrivial
-(`TauCeti.not_isVonNeumannRegularCategory_free`).
+Let $`\alpha` be a preorder. Over any commutative ring $`R`, a morphism $`X \longrightarrow Y` of
+{name (full := CategoryTheory.Free)}`Free` R α (the free $`R`-linear category on $`\alpha`) is
+radical when it vanishes or $`Y \le X` fails ({forward}`TauCeti.mem_jacobsonRadical_free_of_imp`):
+there is then no nonzero morphism $`Y \longrightarrow X` to compose it with. In particular the
+embedded arrow $`X \longrightarrow Y` of a strict inequality $`X < Y` is radical
+({forward}`TauCeti.embedding_map_mem_jacobsonRadical_free`). As the radical of a von Neumann regular
+category vanishes, {name (full := CategoryTheory.Free)}`Free` R α (the free $`R`-linear category on
+$`\alpha`) is not von Neumann regular as soon as $`\alpha` has elements $`X < Y` and $`R` is
+nontrivial ({forward}`TauCeti.not_isVonNeumannRegularCategory_free`).
 
-Over a field `k` the converse holds, so the radical of `Free k α` consists exactly of the
-morphisms `X ⟶ Y` that vanish or for which `Y ≤ X` fails
-(`TauCeti.mem_jacobsonRadical_free_iff`), and a nonzero radical morphism `X ⟶ Y` forces `X < Y`
-(`TauCeti.lt_of_mem_jacobsonRadical_free`).
+Over a field $`k` the converse holds, so the radical of {name (full := CategoryTheory.Free)}`Free` k
+α (the free $`k`-linear category on $`\alpha`) consists exactly of the morphisms
+$`X \longrightarrow Y` that vanish or for which $`Y \le X` fails
+({forward}`TauCeti.mem_jacobsonRadical_free_iff`), and a nonzero radical morphism
+$`X \longrightarrow Y` forces $`X < Y` ({forward}`TauCeti.lt_of_mem_jacobsonRadical_free`).
 -/
 
 public section
@@ -38,8 +44,8 @@ section CommRing
 
 variable (R : Type*) [CommRing R] {α : Type u} [Preorder α]
 
-/-- A morphism `X ⟶ Y` of the linearization of a preorder that vanishes whenever `Y ≤ X` is
-radical. -/
+/-- A morphism $`X \longrightarrow Y` of the linearization of a preorder that vanishes whenever
+$`Y \le X` is radical. -/
 theorem mem_jacobsonRadical_free_of_imp {X Y : α}
     {f : (Free.embedding R α).obj X ⟶ (Free.embedding R α).obj Y} (h : Y ≤ X → f = 0) :
     f ∈ jacobsonRadical ((Free.embedding R α).obj X) ((Free.embedding R α).obj Y) := by
@@ -52,15 +58,15 @@ theorem mem_jacobsonRadical_free_of_imp {X Y : α}
   rw [this, sub_zero]
   infer_instance
 
-/-- The embedded arrow `X ⟶ Y` of a strict inequality `X < Y` is radical in the linearization of
-a preorder. -/
+/-- The embedded arrow $`X \longrightarrow Y` of a strict inequality $`X < Y` is radical in the
+linearization of a preorder. -/
 theorem embedding_map_mem_jacobsonRadical_free {X Y : α} (h : X < Y) :
     (Free.embedding R α).map (homOfLE h.le) ∈
       jacobsonRadical ((Free.embedding R α).obj X) ((Free.embedding R α).obj Y) :=
   mem_jacobsonRadical_free_of_imp R fun hYX ↦ absurd hYX h.not_ge
 
-/-- The linearization of a preorder with elements `a < b` over a nontrivial ring is not von
-Neumann regular: the embedded arrow `a ⟶ b` is a nonzero radical morphism. -/
+/-- The linearization of a preorder with elements $`a < b` over a nontrivial ring is not von
+Neumann regular: the embedded arrow $`a \longrightarrow b` is a nonzero radical morphism. -/
 theorem not_isVonNeumannRegularCategory_free [Nontrivial R] {a b : α} (hab : a < b) :
     ¬ IsVonNeumannRegularCategory (Free R α) := fun _ ↦
   Free.embedding_map_ne_zero R _ <| by
@@ -71,9 +77,9 @@ end CommRing
 
 variable (k : Type*) [Field k] {α : Type u} [Preorder α]
 
-/-- **The radical of the linearization of a preorder** consists of the morphisms `X ⟶ Y` that
-vanish or for which `Y ≤ X` fails. For a partial order, the radical morphisms are those between
-distinct objects together with zero. -/
+/-- *The radical of the linearization of a preorder* consists of the morphisms
+$`X \longrightarrow Y` that vanish or for which $`Y \le X` fails. For a partial order, the radical
+morphisms are those between distinct objects together with zero. -/
 theorem mem_jacobsonRadical_free_iff {X Y : α}
     (f : (Free.embedding k α).obj X ⟶ (Free.embedding k α).obj Y) :
     f ∈ jacobsonRadical ((Free.embedding k α).obj X) ((Free.embedding k α).obj Y) ↔
@@ -92,7 +98,8 @@ theorem mem_jacobsonRadical_free_iff {X Y : α}
     rw [(Free.embedding k α).map_id]
     exact id_eq_zero_of_isIso_of_mem_jacobsonRadical h1
 
-/-- A nonzero radical morphism `X ⟶ Y` of the linearization of a preorder forces `X < Y`. -/
+/-- A nonzero radical morphism $`X \longrightarrow Y` of the linearization of a preorder forces
+$`X < Y`. -/
 theorem lt_of_mem_jacobsonRadical_free {X Y : α}
     {f : (Free.embedding k α).obj X ⟶ (Free.embedding k α).obj Y}
     (hf : f ∈ jacobsonRadical ((Free.embedding k α).obj X) ((Free.embedding k α).obj Y))

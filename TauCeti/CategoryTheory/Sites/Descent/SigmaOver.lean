@@ -9,27 +9,40 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.SigmaOver
 public import TauCeti.CategoryTheory.Sites.Descent.Over
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 public import TauCeti.CategoryTheory.Sites.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension of a stack on a slice is a stack
 
-Let `F` be a pseudofunctor on `LocallyDiscrete (Over S)ᵒᵖ` and let `sigmaOver F` be its extension
-to `C` (`CategoryTheory.Pseudofunctor.sigmaOver`), whose fibre over `U` consists of a morphism
-`a : U ⟶ S` and an object of `F` over `Over.mk a`. For a Grothendieck topology `J` on `C` for which
-`yoneda.obj S` is a sheaf, if `F` is a prestack (resp. a stack) for the induced topology
-`J.over S`, then `sigmaOver F` is a prestack (resp. a stack) for `J`
-(`CategoryTheory.Pseudofunctor.isPrestack_sigmaOver`,
-`CategoryTheory.Pseudofunctor.isStack_sigmaOver`).
+Let $`F` be a pseudofunctor on
+$`\operatorname{LocallyDiscrete}(\operatorname{Over}(S)^{\mathrm{op}})` and let
+$`\operatorname{sigmaOver}(F)` be its extension to $`C`
+({name}`CategoryTheory.Pseudofunctor.sigmaOver`), whose fibre over $`U` consists of a morphism
+$`a : U \longrightarrow S` and an object of $`F` over $`\operatorname{Over.mk}(a)`. For a
+Grothendieck topology $`J` on $`C` for which $`\operatorname{yoneda.obj}(S)` is a sheaf, if $`F` is
+a prestack (resp. a stack) for the induced topology
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` and $`S`, then
+$`\operatorname{sigmaOver}(F)` is a prestack (resp. a stack) for $`J`
+({forward}`CategoryTheory.Pseudofunctor.isPrestack_sigmaOver`,
+{forward}`CategoryTheory.Pseudofunctor.isStack_sigmaOver`).
 
-The proof works with a family `f i : X i ⟶ U` that generates a covering sieve. The morphisms to
-`S` of a descent datum for `sigmaOver F` agree on the overlaps, so they glue to a morphism
-`a : U ⟶ S`, since `yoneda.obj S` is a sheaf. Over the morphism `a`, descent data for
-`sigmaOver F` along `f` are descent data for `F` along the lifts `Over.mk (f i ≫ a) ⟶ Over.mk a`
-of the `f i`: the inclusions `sigmaOver.ι` form the strong transformation
-`sigmaOver.ιStrongTrans` from `F` to the restriction of `sigmaOver F` to `Over S`, with fully
-faithful components, and `Pseudofunctor.DescentData.overEquivalence` compares the descent data
-for the restriction with those for `sigmaOver F`. No new descent argument is needed: the
-statement follows from the descent for `F`.
+The proof works with a family $`f i : X i \longrightarrow U` that generates a covering sieve. The
+morphisms to $`S` of a descent datum for $`\operatorname{sigmaOver}(F)` agree on the overlaps, so
+they glue to a morphism $`a : U \longrightarrow S`, since $`\operatorname{yoneda.obj}(S)` is a
+sheaf. Over the morphism $`a`, descent data for $`\operatorname{sigmaOver}(F)` along $`f` are
+descent data for $`F` along the lifts
+$`\operatorname{Over.mk}(f(i) \gg a) \longrightarrow \operatorname{Over.mk}(a)` of the $`f(i)`: the
+inclusions
+{name (full := CategoryTheory.Pseudofunctor.sigmaOver.ι)}`sigmaOver.ι` form the strong
+transformation
+{name (full := CategoryTheory.Pseudofunctor.sigmaOver.ιStrongTrans)}`sigmaOver.ιStrongTrans` from
+$`F` to the restriction of $`\operatorname{sigmaOver}(F)` to $`\operatorname{Over}(S)`, with fully
+faithful components, and
+{name (full := CategoryTheory.Pseudofunctor.DescentData.overEquivalence)}`Pseudofunctor.DescentData.overEquivalence`
+compares the descent data for the restriction with those for $`\operatorname{sigmaOver}(F)`. No new
+descent argument is needed: the statement follows from the descent for $`F`.
 -/
 
 public section
@@ -47,15 +60,16 @@ namespace sigmaOver
 
 variable {I : Type t} {U : C} {X : I → C} (f : ∀ i, X i ⟶ U)
 
-/-- The lift of a family `f i : X i ⟶ U` to `Over S` along `a : U ⟶ S`: the morphisms
-`Over.mk (f i ≫ a) ⟶ Over.mk a` with underlying morphisms `f i`. -/
+/-- The lift of a family {lean}`f i : X i ⟶ U` to {lean}`Over S` along $`a : U \longrightarrow S`:
+the morphisms {lean}`Over.mk (f i ≫ a) ⟶ Over.mk a` with underlying morphisms {lean}`f i`. -/
 abbrev overFamily (a : U ⟶ S) (i : I) : Over.mk (f i ≫ a) ⟶ Over.mk a :=
   lift (f i) a
 
-/-- Over a morphism `a : U ⟶ S`, the descent functor of `sigmaOver F` along `f` is the descent
-functor of `F` along the lifted family `sigmaOver.overFamily f a`, followed by the image under
-the inclusions `sigmaOver.ι` and the comparison of descent data for the restriction of
-`sigmaOver F` to `Over S` with those for `sigmaOver F`. -/
+/-- Over a morphism $`a : U \longrightarrow S`, the descent functor of {lean}`sigmaOver F` along
+{lean}`f` is the descent functor of {lean}`F` along the lifted family
+{lean}`sigmaOver.overFamily f a`, followed by the image under the inclusions {name}`sigmaOver.ι` and
+the comparison of descent data for the restriction of {lean}`sigmaOver F` to {lean}`Over S` with
+those for {lean}`sigmaOver F`. -/
 noncomputable def ιCompToDescentDataIso (a : U ⟶ S) :
     ι F a ⋙ (sigmaOver F).toDescentData f ≅
       F.toDescentData (overFamily f a) ⋙ (ιStrongTrans F).mapDescentData (overFamily f a) ⋙
@@ -69,16 +83,16 @@ noncomputable def ιCompToDescentDataIso (a : U ⟶ S) :
 
 variable {J : GrothendieckTopology C}
 
-/-- The lifted family `sigmaOver.overFamily f a` generates a covering sieve for `J.over S` if `f`
-generates a covering sieve for `J`. -/
+/-- The lifted family {lean}`sigmaOver.overFamily f a` generates a covering sieve for
+{lean}`J.over S` if {lean}`f` generates a covering sieve for {lean}`J`. -/
 lemma ofArrows_overFamily_mem (a : U ⟶ S) (hf : Sieve.ofArrows X f ∈ J U) :
     Sieve.ofArrows _ (overFamily f a) ∈ J.over S (Over.mk a) :=
   (J.ofArrows_mem_over_iff _ _).2 hf
 
 variable [F.IsPrestack (J.over S)]
 
-/-- Over a morphism `a : U ⟶ S`, the descent functor of `sigmaOver F` along a covering family is
-fully faithful on the objects over `a`. -/
+/-- Over a morphism $`a : U \longrightarrow S`, the descent functor of {lean}`sigmaOver F` along a
+covering family is fully faithful on the objects over {lean}`a`. -/
 noncomputable def fullyFaithfulιCompToDescentData (a : U ⟶ S) (hf : Sieve.ofArrows X f ∈ J U) :
     (ι F a ⋙ (sigmaOver F).toDescentData f).FullyFaithful :=
   (((F.fullyFaithfulToDescentData _ (ofArrows_overFamily_mem f a hf)).comp
@@ -86,7 +100,7 @@ noncomputable def fullyFaithfulιCompToDescentData (a : U ⟶ S) (hf : Sieve.ofA
     (DescentData.overEquivalence (sigmaOver F) (overFamily f a)).fullyFaithfulFunctor).ofIso
     (ιCompToDescentDataIso F f a).symm
 
-/-- The descent functor of `sigmaOver F` along a covering family is fully faithful. -/
+/-- The descent functor of {lean}`sigmaOver F` along a covering family is fully faithful. -/
 noncomputable def fullyFaithfulToDescentData (hS : Presieve.IsSheaf J (yoneda.obj S))
     (hf : Sieve.ofArrows X f ∈ J U) : ((sigmaOver F).toDescentData f).FullyFaithful :=
   have : ((sigmaOver F).toDescentData f).Faithful := ⟨fun {P Q} φ ψ h ↦ by
@@ -106,9 +120,9 @@ end sigmaOver
 
 variable {J : GrothendieckTopology C}
 
-/-- **The extension of a prestack on a slice is a prestack.** If `F` is a prestack for the
-topology `J.over S` on `Over S` and `yoneda.obj S` is a sheaf for `J`, then `sigmaOver F` is a
-prestack for `J`. -/
+/-- *The extension of a prestack on a slice is a prestack.* If {lean}`F` is a prestack for the
+topology {lean}`J.over S` on {lean}`Over S` and {lean}`yoneda.obj S` is a sheaf for {lean}`J`, then
+{lean}`sigmaOver F` is a prestack for {lean}`J`. -/
 theorem isPrestack_sigmaOver [F.IsPrestack (J.over S)] (hS : Presieve.IsSheaf J (yoneda.obj S)) :
     (sigmaOver F).IsPrestack J :=
   .of_isPrestackFor fun _ R hR ↦ by
@@ -119,7 +133,7 @@ namespace sigmaOver
 
 variable {I : Type t} {U : C} {X : I → C} (f : ∀ i, X i ⟶ U) [F.IsStack (J.over S)]
 
-/-- Every descent datum for `sigmaOver F` along a covering family is effective. -/
+/-- Every descent datum for {lean}`sigmaOver F` along a covering family is effective. -/
 lemma essSurj_toDescentData (hS : Presieve.IsSheaf J (yoneda.obj S))
     (hf : Sieve.ofArrows X f ∈ J U) : ((sigmaOver F).toDescentData f).EssSurj where
   mem_essImage D := by
@@ -139,7 +153,7 @@ lemma essSurj_toDescentData (hS : Presieve.IsSheaf J (yoneda.obj S))
           ((F.toDescentData (overFamily f a)).objObjPreimageIso D') ≪≫
           (ιStrongTrans F).mapDescentDataLiftDescentDataIso _ _ _ _) ≪≫ e.counitIso.app D⟩⟩
 
-/-- The descent functor of `sigmaOver F` along a covering family is an equivalence. -/
+/-- The descent functor of {lean}`sigmaOver F` along a covering family is an equivalence. -/
 lemma isEquivalence_toDescentData (hS : Presieve.IsSheaf J (yoneda.obj S))
     (hf : Sieve.ofArrows X f ∈ J U) : ((sigmaOver F).toDescentData f).IsEquivalence :=
   have hff := fullyFaithfulToDescentData F f hS hf
@@ -150,9 +164,9 @@ lemma isEquivalence_toDescentData (hS : Presieve.IsSheaf J (yoneda.obj S))
 
 end sigmaOver
 
-/-- **The extension of a stack on a slice is a stack.** If `F` is a stack for the topology
-`J.over S` on `Over S` and `yoneda.obj S` is a sheaf for `J`, then `sigmaOver F` is a stack for
-`J`. -/
+/-- *The extension of a stack on a slice is a stack.* If {lean}`F` is a stack for the topology
+{lean}`J.over S` on {lean}`Over S` and {lean}`yoneda.obj S` is a sheaf for {lean}`J`, then
+{lean}`sigmaOver F` is a stack for {lean}`J`. -/
 theorem isStack_sigmaOver [F.IsStack (J.over S)] (hS : Presieve.IsSheaf J (yoneda.obj S)) :
     (sigmaOver F).IsStack J :=
   .of_isStackFor fun _ R hR ↦ by

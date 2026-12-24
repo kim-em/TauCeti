@@ -9,42 +9,48 @@ public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Basic
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 import TauCeti.CategoryTheory.ComposableArrows.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the radical and chains of non-isomorphisms
 
-A chain of `n` composable morphisms `X₀ ⟶ X₁ ⟶ ⋯ ⟶ Xₙ` is encoded as Mathlib's
-`CategoryTheory.ComposableArrows C n`. Between objects with local endomorphism rings the radical
-morphisms are the non-isomorphisms, so the composite of a chain of `n` non-isomorphisms between such
-objects lies in the `n`-th power of the radical
-(`CategoryTheory.ComposableArrows.hom_mem_jacobsonRadicalIdeal_pow`).
+A chain of $`n` composable morphisms
+$`X_0 \longrightarrow X_1 \longrightarrow \cdots \longrightarrow X_n` is encoded as Mathlib's
+{name}`CategoryTheory.ComposableArrows` applied to $`C` and $`n`. Between objects with local
+endomorphism rings the radical morphisms are the non-isomorphisms, so the composite of a chain of
+$`n` non-isomorphisms between such objects lies in the $`n`-th power of the radical
+({forward}`CategoryTheory.ComposableArrows.hom_mem_jacobsonRadicalIdeal_pow`).
 
-In a Krull-Schmidt category these composites detect the powers of the radical: `radⁿ` vanishes
-exactly when every composite of a chain of `n` non-isomorphisms between objects with local
-endomorphism rings vanishes (`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`). This is the form in
-which the Harada–Sai lemma, a statement about such chains between objects of bounded length in an
-abelian category, bounds the nilpotency index of the radical
-(`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`).
+In a Krull-Schmidt category these composites detect the powers of the radical:
+$`\operatorname{rad}^n` vanishes exactly when every composite of a chain of $`n` non-isomorphisms
+between objects with local endomorphism rings vanishes
+({forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`). This is the form in which the Harada–Sai
+lemma, a statement about such chains between objects of bounded length in an abelian category,
+bounds the nilpotency index of the radical
+({name (scope := "TauCeti.CategoryTheory.Abelian.HaradaSai")}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_length_le`).
 
 ## Main results
 
-* `CategoryTheory.ComposableArrows.hom_mem_jacobsonRadicalIdeal_pow`: a chain of `n`
-  non-isomorphisms between objects with local endomorphism rings has its composite in `radⁿ`.
-* `TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`: in a Krull-Schmidt category, `radⁿ = 0` exactly
-  when all such composites of length `n` vanish.
+* {forward}`CategoryTheory.ComposableArrows.hom_mem_jacobsonRadicalIdeal_pow`: a chain of $`n`
+  non-isomorphisms between objects with local endomorphism rings has its composite in
+  $`\operatorname{rad}^n`.
+* {forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`: in a Krull-Schmidt category,
+  $`\operatorname{rad}^n = 0` exactly when all such composites of length $`n` vanish.
 
 ## Implementation notes
 
-For the converse direction, decompose the target of a morphism of `radⁿ` into objects with local
-endomorphism rings, and prove by induction on `j` that a morphism of `radʲ` followed by the
-composite of a chain of `n - j` non-isomorphisms vanishes. A generator `g ≫ h` of `radʲ⁺¹` with
-`h` radical splits, along a decomposition of the middle object into objects with local
-endomorphism rings, as a sum of composites `gₖ ≫ hₖ` with `hₖ` a non-isomorphism, which is
-prepended to the chain.
+For the converse direction, decompose the target of a morphism of $`\operatorname{rad}^n` into
+objects with local endomorphism rings, and prove by induction on $`j` that a morphism of
+$`\operatorname{rad}^j` followed by the composite of a chain of $`n - j` non-isomorphisms vanishes.
+A generator $`g \gg h` of $`\operatorname{rad}^{j+1}` with $`h` radical splits, along a
+decomposition of the middle object into objects with local endomorphism rings, as a sum of
+composites $`g_k \gg h_k` with $`h_k` a non-isomorphism, which is prepended to the chain.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Chapter V, Section 7 and Chapter VI, Section 1.
 -/
 
@@ -58,9 +64,9 @@ open TauCeti
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **A chain of non-isomorphisms lies in a power of the radical**: the composite of a chain of `n`
-morphisms that are not isomorphisms, between objects with local endomorphism rings, lies in the
-`n`-th power of the radical. -/
+/-- *A chain of non-isomorphisms lies in a power of the radical*: the composite of a chain of
+{lean}`n` morphisms that are not isomorphisms, between objects with local endomorphism rings, lies
+in the {lean}`n`-th power of the radical. -/
 theorem hom_mem_jacobsonRadicalIdeal_pow :
     ∀ {n : ℕ} (F : ComposableArrows C n), (∀ i, IsLocalRing (End (F.obj i))) →
       (∀ (i : ℕ) (hi : i < n), ¬ IsIso (F.map' i (i + 1))) →
@@ -88,10 +94,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 variable [HasFiniteBiproducts C] [IsKrullSchmidt C]
 
-/-- The induction behind `TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`. If every composite of a
-chain of `n` non-isomorphisms between objects with local endomorphism rings vanishes, then a
-morphism of `radʲ` followed by the composite of such a chain of `m` links vanishes whenever
-`j + m = n`. -/
+/-- The induction behind {forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_iff`. If every composite
+of a chain of {lean}`n` non-isomorphisms between objects with local endomorphism rings vanishes,
+then a morphism of $`\operatorname{rad}^j` followed by the composite of such a chain of {lean}`m`
+links vanishes whenever $`j + m = n`. -/
 private theorem comp_hom_eq_zero_of_mem_pow {n : ℕ}
     (hn : ∀ F : ComposableArrows C n, (∀ i, IsLocalRing (End (F.obj i))) →
       (∀ (i : ℕ) (hi : i < n), ¬ IsIso (F.map' i (i + 1))) → F.hom = 0) :
@@ -134,9 +140,10 @@ private theorem comp_hom_eq_zero_of_mem_pow {n : ℕ}
         exact (jacobsonRadicalIdeal C).comp_mem_left _ ((jacobsonRadicalIdeal C).comp_mem_left _ hh)
       · exact hl i (by omega)
 
-/-- **The powers of the radical are detected by chains of non-isomorphisms.** In a Krull-Schmidt
-category, the `n`-th power of the radical vanishes exactly when the composite of every chain of `n`
-morphisms that are not isomorphisms, between objects with local endomorphism rings, vanishes. -/
+/-- *The powers of the radical are detected by chains of non-isomorphisms.* In a Krull-Schmidt
+category, the {lean}`n`-th power of the radical vanishes exactly when the composite of every chain
+of {lean}`n` morphisms that are not isomorphisms, between objects with local endomorphism rings,
+vanishes. -/
 theorem jacobsonRadicalIdeal_pow_eq_bot_iff (n : ℕ) :
     jacobsonRadicalIdeal C ^ n = ⊥ ↔
       ∀ F : ComposableArrows C n, (∀ i, IsLocalRing (End (F.obj i))) →

@@ -7,40 +7,58 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Local
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting automorphisms to central sections of a gerbe with abelian inertia
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a gerbe for a Grothendieck topology `J` all of whose
-automorphism groups are commutative, and `ZF(U)` its group of intrinsic central sections over `U`
-(`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
+Let $`F`, a pseudofunctor from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\mathrm{Cat}`, be a gerbe for a Grothendieck topology $`J` all of whose automorphism groups are
+commutative, and $`ZF(U)` its group of intrinsic central sections over $`U`
+({name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
 
 Transport of automorphisms between objects over one base
-(`GerbeAutTransport.isomCoverTransport`, `Gerbe/Transport.lean`) is canonical. For an object `x`
-over `U` and `a ∈ Aut x`, the transports of `f^* a` to all objects `y` over `V`, for all
-`f : V ⟶ U`, form a central section `L_x(a) ∈ ZF(U)` (`IntrinsicBandSections.lift`):
-naturality in `y` comes from naturality of transport, and compatibility with pullback from its
-base change and the composition isomorphisms of `F`. The evaluation of `L_x(a)` at `(𝟙, x)` is
-`a` (`IntrinsicBandSections.evaluation_lift_id`), so evaluation at an object of a gerbe with
-abelian inertia is surjective, and with the injectivity of
-`IntrinsicBandSections.evaluation_injective` (`BandCenter/Local.lean`) it is a group isomorphism
-`ZF(U) ≃* Aut x` (`IntrinsicBandSections.evaluationMulEquiv`). This is the local-conjugation step
-of the Stacks Project, Lemma 8.11.8 (tag 0CJY), with the varying-base verification.
+({name (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport)}`GerbeAutTransport.isomCoverTransport`,
+{module}`TauCeti.CategoryTheory.Sites.Descent.Gerbe.Transport`) is canonical. For an object $`x`
+over $`U` and $`a \in \operatorname{Aut} x`, the transports of $`f^* a` to all objects $`y` over
+$`V`, for all $`f : V \longrightarrow U`, form a central section $`L_x(a) \in ZF(U)`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift)}`IntrinsicBandSections.lift`):
+naturality in $`y` comes from naturality of transport, and compatibility with pullback from its base
+change and the composition isomorphisms of $`F`. The evaluation of $`L_x(a)` at $`(𝟙, x)` is $`a`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_lift_id)}`IntrinsicBandSections.evaluation_lift_id`),
+so evaluation at an object of a gerbe with abelian inertia is surjective, and with the injectivity
+of
+{name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_injective)}`IntrinsicBandSections.evaluation_injective`
+({module}`TauCeti.CategoryTheory.Sites.Descent.BandCenter.Local`) it is a group isomorphism
+$`ZF(U) \simeq_{*} \operatorname{Aut}(x)`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluationMulEquiv)}`IntrinsicBandSections.evaluationMulEquiv`).
+This is the local-conjugation step of the Stacks Project, Lemma 8.11.8 (tag 0CJY), with the
+varying-base verification.
 
 ## Main definitions
 
-* `IntrinsicBandSections.lift`: the homomorphism `L_x : Aut x →* ZF(U)`.
-* `IntrinsicBandSections.evaluationMulEquiv`: evaluation `ZF(U) ≃* Aut x`, with inverse `L_x`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift)}`IntrinsicBandSections.lift`:
+  the homomorphism $`L_x : \operatorname{Aut}(x) \to_{*} ZF(U)`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluationMulEquiv)}`IntrinsicBandSections.evaluationMulEquiv`:
+  evaluation $`ZF(U) \simeq_{*} \operatorname{Aut}(x)`, with inverse $`L_x`.
 
 ## Main results
 
-* `IntrinsicBandSections.evaluation_lift`: the evaluation at `(f, y)` is the transport of `f^* a`;
-  `IntrinsicBandSections.evaluation_lift_of_iso` for a global isomorphism `f^* x ≅ y`.
-* `IntrinsicBandSections.evaluation_lift_id`, `IntrinsicBandSections.lift_evaluation_id`: the
-  two inverse laws; `IntrinsicBandSections.lift_injective`, `IntrinsicBandSections.lift_surjective`.
-* `IntrinsicBandSections.restrict_lift`, `IntrinsicBandSections.lift_autMulEquivOfIso`: the lift
-  commutes with pullback and with isomorphisms of objects.
-* `IntrinsicBandSections.evaluation_surjective`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_lift)}`IntrinsicBandSections.evaluation_lift`:
+  the evaluation at $`(f, y)` is the transport of $`f^* a`;
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_lift_of_iso)}`IntrinsicBandSections.evaluation_lift_of_iso`
+  for a global isomorphism $`f^* x \cong y`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_lift_id)}`IntrinsicBandSections.evaluation_lift_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift_evaluation_id)}`IntrinsicBandSections.lift_evaluation_id`:
+  the two inverse laws;
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift_injective)}`IntrinsicBandSections.lift_injective`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift_surjective)}`IntrinsicBandSections.lift_surjective`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict_lift)}`IntrinsicBandSections.restrict_lift`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.lift_autMulEquivOfIso)}`IntrinsicBandSections.lift_autMulEquivOfIso`:
+  the lift commutes with pullback and with isomorphisms of objects.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_surjective)}`IntrinsicBandSections.evaluation_surjective`.
 
 ## References
 
@@ -65,8 +83,8 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
 
 variable {U : C}
 
-/-- The unit of the categorical centre of the fibre over `V` whose component at `y` is the
-transport of `f^* a` from `f^* x` to `y`. -/
+/-- The unit of the categorical centre of the fibre over {lean}`V` whose component at $`y` is the
+transport of $`f^* a` from $`f^* x` to $`y`. -/
 noncomputable def liftCenter (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U) :
     (CatCenter (F.obj (.mk (op V))))ˣ :=
   (Aut.unitsEndEquivAut (𝟭 _)).symm
@@ -82,7 +100,7 @@ theorem liftCenter_app (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U
         ((F.map f.op.toLoc).toFunctor.mapAut x a)).asIso.hom :=
   (rfl)
 
-/-- The units `liftCenter x a f` are compatible with pullback. -/
+/-- The units {name}`liftCenter` applied to $`x`, $`a` and $`f` are compatible with pullback. -/
 theorem isPullbackCompatible_liftCenter (x : F.obj (.mk (op U))) (a : Aut x) :
     F.IsPullbackCompatible fun _ f ↦ liftCenter J hF x a f := by
   refine (isPullbackCompatible_iff _).2 fun V W f g y ↦ ?_
@@ -91,22 +109,23 @@ theorem isPullbackCompatible_liftCenter (x : F.obj (.mk (op U))) (a : Aut x) :
     ((F.map f.op.toLoc).toFunctor.mapAut x a))
   simpa using h
 
-/-- **The lift** `L_x : Aut x →* ZF(U)` of a gerbe with abelian inertia: the component of `L_x(a)`
-at `f : V ⟶ U` and `y` over `V` is the transport of `f^* a` from `f^* x` to `y`. -/
+/-- *The lift* $`L_x`, a group homomorphism from $`\operatorname{Aut}(x)` to $`ZF(U)`, of a gerbe
+with abelian inertia: the component of $`L_x(a)` at $`f : V \longrightarrow U` and $`y` over $`V` is
+the transport of $`f^* a` from $`f^* x` to $`y`. -/
 noncomputable def lift (x : F.obj (.mk (op U))) : Aut x →* IntrinsicBandSections F U where
   toFun a :=
     ofCompatible (fun _ f ↦ liftCenter J hF x a f) (isPullbackCompatible_liftCenter J hF x a)
   map_one' := ext fun V f y ↦ by simp
   map_mul' a b := ext fun V f y ↦ by simp [CatCenter.mul_app']
 
-/-- The component of `L_x(a)` at `f` is `liftCenter x a f`. -/
+/-- The component of $`L_x(a)` at {lean}`f` is {lean}`liftCenter J hF x a f`. -/
 @[simp]
 theorem val_lift (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U) :
     (lift J hF x a).val V f = liftCenter J hF x a f :=
   val_ofCompatible _ _ V f
 
-/-- The evaluation of `L_x(a)` at `f : V ⟶ U` and `y` is the transport of `f^* a` from `f^* x` to
-`y`. -/
+/-- The evaluation of $`L_x(a)` at $`f : V \longrightarrow U` and {lean}`y` is the transport of
+$`f^* a` from $`f^* x` to {lean}`y`. -/
 theorem evaluation_lift (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U)
     (y : F.obj (.mk (op V))) :
     evaluation f y (lift J hF x a) =
@@ -114,15 +133,15 @@ theorem evaluation_lift (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ 
         ((F.map f.op.toLoc).toFunctor.mapAut x a) :=
   Aut.ext (Iso.ext (by rw [evaluation_asIso_hom, val_lift, liftCenter_app]))
 
-/-- Given a global isomorphism `d : f^* x ≅ y`, the evaluation of `L_x(a)` at `(f, y)` is the
-conjugate of `f^* a` along `d`. -/
+/-- Given a global isomorphism $`d : f^* x \cong y`, the evaluation of $`L_x(a)` at $`(f, y)` is the
+conjugate of $`f^* a` along {lean}`d`. -/
 theorem evaluation_lift_of_iso (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U)
     {y : F.obj (.mk (op V))} (d : (F.map f.op.toLoc).toFunctor.obj x ≅ y) :
     evaluation f y (lift J hF x a) =
       Aut.autMulEquivOfIso d ((F.map f.op.toLoc).toFunctor.mapAut x a) := by
   rw [evaluation_lift, isomCoverTransport_of_iso J hF d]
 
-/-- **Evaluation of the lift at the identity**: `ev_(𝟙, x)(L_x(a)) = a`. -/
+/-- *Evaluation of the lift at the identity*: $`ev_{𝟙, x}(L_x(a)) = a`. -/
 @[simp]
 theorem evaluation_lift_id (x : F.obj (.mk (op U))) (a : Aut x) :
     evaluation (𝟙 U) x (lift J hF x a) = a := by
@@ -132,7 +151,7 @@ theorem evaluation_lift_id (x : F.obj (.mk (op U))) (a : Aut x) :
   exact (Functor.mapAut_eq_autMulEquivOfIso_app α x a).symm.trans (Aut.ext (Iso.ext (by
     rw [Functor.mapAut_apply_asIso, Functor.mapIso_hom, Cat.Hom.id_map])))
 
-/-- **Lift of the evaluation at the identity**: `L_x(ev_(𝟙, x)(s)) = s`. -/
+/-- *Lift of the evaluation at the identity*: $`L_x(ev_{𝟙, x}(s)) = s`. -/
 @[simp]
 theorem lift_evaluation_id (x : F.obj (.mk (op U))) (s : IntrinsicBandSections F U) :
     lift J hF x (evaluation (𝟙 U) x s) = s :=
@@ -142,18 +161,19 @@ theorem lift_evaluation_id (x : F.obj (.mk (op U))) (s : IntrinsicBandSections F
 theorem lift_injective (x : F.obj (.mk (op U))) : Function.Injective (lift J hF x) :=
   Function.LeftInverse.injective (g := evaluation (𝟙 U) x) (evaluation_lift_id J hF x)
 
-/-- The lift is surjective: every central section is the lift of its evaluation at `(𝟙, x)`. -/
+/-- The lift is surjective: every central section is the lift of its evaluation at $`(𝟙, x)`. -/
 theorem lift_surjective (x : F.obj (.mk (op U))) : Function.Surjective (lift J hF x) :=
   Function.LeftInverse.surjective (lift_evaluation_id J hF x)
 
-/-- **Invariance of the lift under isomorphisms**: for `e : x ≅ x'`, `L_x'(e a e⁻¹) = L_x(a)`. -/
+/-- *Invariance of the lift under isomorphisms*: for $`e : x \cong x'`,
+$`L_x'(e a e^{-1}) = L_x(a)`. -/
 @[simp]
 theorem lift_autMulEquivOfIso {x x' : F.obj (.mk (op U))} (e : x ≅ x') (a : Aut x) :
     lift J hF x' (Aut.autMulEquivOfIso e a) = lift J hF x a :=
   evaluation_injective (J := J) x' (by
     rw [evaluation_lift_id, ← autMulEquivOfIso_evaluation (𝟙 U) e, evaluation_lift_id])
 
-/-- **Restriction of the lift**: `r_f(L_x(a)) = L_(f^* x)(f^* a)`. -/
+/-- *Restriction of the lift*: $`r_f(L_x(a)) = L_{f^* x}(f^* a)`. -/
 theorem restrict_lift (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U) :
     restrict f (lift J hF x a) =
       lift J hF ((F.map f.op.toLoc).toFunctor.obj x) ((F.map f.op.toLoc).toFunctor.mapAut x a) :=
@@ -161,13 +181,13 @@ theorem restrict_lift (x : F.obj (.mk (op U))) (a : Aut x) {V : C} (f : V ⟶ U)
     rw [evaluation_restrict, evaluation_lift, evaluation_lift, isomCoverTransport_mapAut_comp]
 
 include J hF in
-/-- **Evaluation at an object of a gerbe with abelian inertia is surjective.** -/
+/-- *Evaluation at an object of a gerbe with abelian inertia is surjective.* -/
 theorem evaluation_surjective (x : F.obj (.mk (op U))) :
     Function.Surjective (evaluation (F := F) (𝟙 U) x) :=
   fun a ↦ ⟨lift J hF x a, evaluation_lift_id J hF x a⟩
 
-/-- **Evaluation at an object `x` of a gerbe with abelian inertia is a group isomorphism**
-`ZF(U) ≃* Aut x`, with inverse the lift `L_x`. -/
+/-- *Evaluation at an object {lean}`x` of a gerbe with abelian inertia is a group isomorphism*
+$`ZF(U) \simeq_{*} \operatorname{Aut}(x)`, with inverse the lift $`L_x`. -/
 noncomputable def evaluationMulEquiv (x : F.obj (.mk (op U))) :
     IntrinsicBandSections F U ≃* Aut x where
   toFun := evaluation (𝟙 U) x

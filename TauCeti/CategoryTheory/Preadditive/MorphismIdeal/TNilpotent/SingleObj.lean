@@ -9,12 +9,15 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.SingleObj
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.TNilpotent.Basic
 public import TauCeti.RingTheory.Jacobson.TNilpotent
 
+set_option doc.verso true
+
 /-!
 # T-nilpotence over a one-object category
 
-The correspondence between left ideals of a ring `A` and left morphism ideals of
-`SingleObj Aᵐᵒᵖ` identifies their T-nilpotence conditions. For the ring convention see
-F. W. Anderson and K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., §28, p. 314.
+The correspondence between left ideals of a ring $`A` and left morphism ideals of
+{forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ` identifies their T-nilpotence conditions. For
+the ring convention see F. W. Anderson and K. R. Fuller, _Rings and Categories of Modules_, 2nd ed.,
+§28, p. 314.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace TauCeti.LeftMorphismIdeal
 
 variable {A : Type*} [Ring A]
 
-/-- An ideal of `A` is left T-nilpotent exactly when its corresponding left morphism ideal
-of `SingleObj Aᵐᵒᵖ` is T-nilpotent. -/
+/-- An ideal of {lean}`A` is left T-nilpotent exactly when its corresponding left morphism ideal
+of {lean}`SingleObj Aᵐᵒᵖ` is T-nilpotent. -/
 @[simp]
 theorem isTNilpotent_singleObjOrderIso_iff (I : Ideal A) :
     (singleObjOrderIso A I).IsTNilpotent ↔ IsLeftTNilpotent (I : Set A) := by

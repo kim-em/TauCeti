@@ -10,30 +10,37 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
 import Mathlib.CategoryTheory.Functor.OfSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The telescope short complex of a sequential diagram
 
-Let `D : ℕ ⥤ C` be a sequential diagram in a preadditive category whose stages have a coproduct.
-The *telescope map* `∐ D.obj ⟶ ∐ D.obj` (`CategoryTheory.Functor.telescopeMap`) is the identity
-minus the successor transition on each summand. For a cocone `c` over `D`, the *telescope* is the
-short complex `∐ D.obj ⟶ ∐ D.obj ⟶ c.pt` (`CategoryTheory.Functor.telescopeShortComplex`). Its first
-map is the telescope map, and its second map is induced by the legs of `c`.
+Let $`D \colon \mathbb{N} \to C` be a sequential diagram in a preadditive category whose stages have
+a coproduct. The _telescope map_ $`\coprod_i D(i) \to \coprod_i D(i)`
+({forward}`CategoryTheory.Functor.telescopeMap`) is the identity minus the successor transition on
+each summand. For a cocone $`c` over $`D`, the _telescope_ is the short complex
+$`\coprod_i D(i) \to \coprod_i D(i) \to \operatorname{pt}(c)`
+({forward}`CategoryTheory.Functor.telescopeShortComplex`). Its first map is the telescope map, and
+its second map is induced by the legs of $`c`.
 
 The telescope map determines the components of a map to the coproduct one after the other
-(`CategoryTheory.Functor.comp_π_eq_zero_of_comp_telescopeMap`). If the composite of the telescope
-map with a map `p : ∐ D.obj ⟶ H` is zero, then the components of `p` are compatible with all
-transition maps of `D` (`CategoryTheory.Functor.map_comp_ι_comp_of_telescopeMap_comp_eq_zero`).
+({forward}`CategoryTheory.Functor.comp_π_eq_zero_of_comp_telescopeMap`). If the composite of the
+telescope map with a map $`p \colon \coprod_i D(i) \to H` is zero, then the components of $`p` are
+compatible with all transition maps of $`D`
+({forward}`CategoryTheory.Functor.map_comp_ι_comp_of_telescopeMap_comp_eq_zero`).
 
-When `c` is a colimit cocone the telescope is short exact in many categories: for modules this is
-`ModuleCat.shortExact_telescopeShortComplex`, and it transfers along additive functors to modules
-that preserve the relevant colimits (`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`).
-This is the sequence used to pass from the stages to their colimit in a triangulated category, as
-in Stacks, Lemma 13.33.7 (Tag 0949).
+When $`c` is a colimit cocone the telescope is short exact in many categories: for modules this is
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Colimits")}`ModuleCat.shortExact_telescopeShortComplex`,
+and it transfers along additive functors to modules that preserve the relevant colimits
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.Telescope")}`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`).
+This is the sequence used to pass from the stages to their colimit in a triangulated category, as in
+Stacks, Lemma 13.33.7 (Tag 0949).
 
 ## References
 
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
 * [Stacks: Derived Categories, Lemma 13.33.7, Tag 0949](https://stacks.math.columbia.edu/tag/0949)
 -/
 
@@ -86,9 +93,9 @@ theorem telescopeMap_π_succ (m : ℕ) : D.telescopeMap ≫ Sigma.π D.obj (m + 
 
 variable (c : Cocone D)
 
-/-- The telescope short complex `∐ D.obj ⟶ ∐ D.obj ⟶ c.pt` of a cocone `c` over a sequential
-diagram `D`. Its first map is the telescope map of `D`, and its second map is induced by the legs of
-`c`. -/
+/-- The telescope short complex $`\coprod_i D(i) \to \coprod_i D(i) \to \operatorname{pt}(c)` of a
+cocone {lean}`c` over a sequential diagram {lean}`D`. Its first map is the telescope map of
+{lean}`D`, and its second map is induced by the legs of {lean}`c`. -/
 def telescopeShortComplex : ShortComplex C :=
   ShortComplex.mk (X₃ := c.pt) D.telescopeMap
     (Sigma.desc fun i ↦ c.ι.app i) (by
@@ -146,8 +153,8 @@ theorem ι_telescopeShortComplex_g (i : ℕ) :
 
 variable {D}
 
-/-- If the components of `u ≫ D.telescopeMap` at the stages `i ≤ j` are zero, then the component of
-`u` at the stage `j` is zero. -/
+/-- If the components of {lean}`u ≫ D.telescopeMap` at the stages $`i \le j` are zero, then the
+component of {lean}`u` at the stage {lean}`j` is zero. -/
 theorem comp_π_eq_zero_of_comp_telescopeMap {K : C} {u : K ⟶ ∐ D.obj} {j : ℕ}
     (h : ∀ i ≤ j, u ≫ D.telescopeMap ≫ Sigma.π D.obj i = 0) : u ≫ Sigma.π D.obj j = 0 := by
   induction j with
@@ -155,15 +162,15 @@ theorem comp_π_eq_zero_of_comp_telescopeMap {K : C} {u : K ⟶ ∐ D.obj} {j : 
   | succ m ih =>
     simpa [reassoc_of% ih fun i hi ↦ h i (hi.trans m.le_succ)] using h (m + 1) le_rfl
 
-/-- If the maps from `K` to the coproduct of the stages are determined by their components, then
-composition with the telescope map is injective on these maps. -/
+/-- If the maps from {lean}`K` to the coproduct of the stages are determined by their components,
+then composition with the telescope map is injective on these maps. -/
 theorem eq_zero_of_comp_telescopeMap_eq_zero {K : C}
     (hK : ∀ u : K ⟶ ∐ D.obj, (∀ j, u ≫ Sigma.π D.obj j = 0) → u = 0) {u : K ⟶ ∐ D.obj}
     (h : u ≫ D.telescopeMap = 0) : u = 0 :=
   hK u fun _ ↦ comp_π_eq_zero_of_comp_telescopeMap fun _ _ ↦ by rw [reassoc_of% h, zero_comp]
 
-/-- If the composite of the telescope map with `p` is zero, then the components of `p` are
-compatible with the transition maps. -/
+/-- If the composite of the telescope map with {lean}`p` is zero, then the components of {lean}`p`
+are compatible with the transition maps. -/
 @[reassoc]
 theorem map_comp_ι_comp_of_telescopeMap_comp_eq_zero {H : C} {p : ∐ D.obj ⟶ H}
     (hp : D.telescopeMap ≫ p = 0) {n m : ℕ} (hnm : n ≤ m) :

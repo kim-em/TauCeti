@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Triangulated.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shift compatibility of natural transformations and of shift functors
 
-For integral shifts, a natural transformation between functors commuting with shifts is
-compatible with every shift as soon as it is compatible with the shift by one. Compatibility
-is closed under addition by Mathlib's `NatTrans.CommShiftCore.add`; cancellation of a shift
-gives compatibility with negative integers. Compatibility of a natural transformation between
-functors out of the target of an essentially surjective functor, such as a localization functor,
-can be checked after precomposition with that functor
-(`TauCeti.natTrans_commShift_of_whiskerLeft`).
+For integral shifts, a natural transformation between functors commuting with shifts is compatible
+with every shift as soon as it is compatible with the shift by one. Compatibility is closed under
+addition by Mathlib's
+{name (full := CategoryTheory.NatTrans.CommShiftCore.add)}`NatTrans.CommShiftCore.add`; cancellation
+of a shift gives compatibility with negative integers. Compatibility of a natural transformation
+between functors out of the target of an essentially surjective functor, such as a localization
+functor, can be checked after precomposition with that functor
+({forward}`TauCeti.natTrans_commShift_of_whiskerLeft`).
 
-In a preadditive category with an additive shift by `ℤ`, each shift functor `⟦n⟧` commutes with
-the shifts through the isomorphisms `X⟦a⟧⟦n⟧ ≅ X⟦n⟧⟦a⟧` of `shiftFunctorComm` multiplied by the
-sign `(-1)^(a * n)` (`TauCeti.shiftFunctorCommShift`). The sign is a homomorphism in `a`, so the
-twisted isomorphisms still satisfy the coherence conditions of `Functor.CommShift`. For this
-structure, the image of a triangle by `⟦n⟧` is isomorphic to its shift by `n` in the category of
-triangles (`TauCeti.shiftFunctorMapTriangleIso`). With `n = -1`, these are used to make the
-shifted mapping cocone `(mappingCone φ)⟦-1⟧` of a morphism of cochain complexes commute with the
-shifts compatibly with its projection to the source of `φ`.
+In a preadditive category with an additive shift by $`\mathbb{Z}`, each shift functor
+{forward_lean}`⟦n⟧` commutes with the shifts through the isomorphisms $`X[a][n] \cong X[n][a]` of
+{name (full := CategoryTheory.shiftFunctorComm)}`shiftFunctorComm` multiplied by the sign
+$`(-1)^{a \cdot n}` ({forward}`TauCeti.shiftFunctorCommShift`). The sign is a homomorphism in $`a`,
+so the twisted isomorphisms still satisfy the coherence conditions of
+{name (full := CategoryTheory.Functor.CommShift)}`Functor.CommShift`. For this structure, the image
+of a triangle by {forward_lean}`⟦n⟧` is isomorphic to its shift by $`n` in the category of triangles
+({forward}`TauCeti.shiftFunctorMapTriangleIso`). With $`n = -1`, these are used to make the shifted
+mapping cocone $`\operatorname{mappingCone}(\varphi)[-1]` of a morphism of cochain complexes commute
+with the shifts compatibly with its projection to the source of $`\varphi`.
 -/
 
 public section
@@ -40,9 +46,9 @@ variable {C D : Type*} [Category* C] [Category* D]
 variable {A : Type*} [AddMonoid A] [HasShift C A] [HasShift D A]
 variable {F G : C ⥤ D} [F.CommShift A] [G.CommShift A] {τ : F ⟶ G}
 
-/-- Compatibility with shifts by `b` and `a + b` is equivalent to compatibility with shifts
-by `b` and `a`. It suffices that the target shift by `b` is faithful; in particular this holds
-for group shifts. -/
+/-- Compatibility with shifts by {lean}`b` and $`a + b` is equivalent to compatibility with shifts
+by {lean}`b` and {lean}`a`. It suffices that the target shift by {lean}`b` is faithful; in
+particular this holds for group shifts. -/
 lemma natTrans_commShiftCore_add_right_iff {a b : A} [(shiftFunctor D b).Faithful] :
     CommShiftCore τ b ∧ CommShiftCore τ (a + b) ↔ CommShiftCore τ b ∧ CommShiftCore τ a := by
   refine ⟨fun ⟨hb, hab⟩ ↦ ⟨hb, ⟨?_⟩⟩, fun ⟨hb, ha⟩ ↦ ⟨hb, ha.add hb⟩⟩
@@ -68,9 +74,9 @@ lemma natTrans_commShift_iff_one {F G : C ⥤ D} [HasShift C ℤ] [HasShift D �
   | succ n ih => exact ih.add h
   | pred n ih => simpa only [sub_eq_add_neg] using ih.add hneg
 
-/-- A natural transformation between functors out of the target of an essentially surjective
-functor `L` is compatible with the shifts as soon as its precomposition with `L` is. This applies
-to localization functors. -/
+/-- A natural transformation between functors out of the target of an essentially surjective functor
+{lean}`L` is compatible with the shifts as soon as its precomposition with {lean}`L` is. This
+applies to localization functors. -/
 lemma natTrans_commShift_of_whiskerLeft {E : Type*} [Category* E] [HasShift E A] (L : C ⥤ D)
     [L.EssSurj] [L.CommShift A] {G₁ G₂ : D ⥤ E} [G₁.CommShift A] [G₂.CommShift A]
     {σ : G₁ ⟶ G₂} [CommShift (Functor.whiskerLeft L σ) A] : CommShift σ A where
@@ -89,7 +95,8 @@ section ShiftFunctor
 
 variable (C : Type*) [Category* C]
 
-/-- The isomorphism `X⟦a + b⟧⟦n⟧ ≅ X⟦n⟧⟦a + b⟧` is obtained from those for `a` and `b`. -/
+/-- The isomorphism {lean}`X⟦a + b⟧⟦n⟧ ≅ X⟦n⟧⟦a + b⟧` is obtained from those for {lean}`a` and
+{lean}`b`. -/
 lemma shiftFunctorComm_hom_app_add {M : Type*} [AddCommMonoid M] [HasShift C M] (a b n : M)
     (X : C) :
     (shiftFunctorComm C (a + b) n).hom.app X =
@@ -102,9 +109,9 @@ lemma shiftFunctorComm_hom_app_add {M : Type*} [AddCommMonoid M] [HasShift C M] 
 
 variable [Preadditive C] [HasShift C ℤ] [∀ a : ℤ, (shiftFunctor C a).Additive]
 
-/-- The shift functor `⟦n⟧` commutes with the shifts through the isomorphisms
-`X⟦a⟧⟦n⟧ ≅ X⟦n⟧⟦a⟧` of `shiftFunctorComm` multiplied by the sign `(-1)^(a * n)`. This is not an
-instance: without the sign, `shiftFunctorComm` gives another such structure. -/
+/-- The shift functor {lean}`⟦n⟧` commutes with the shifts through the isomorphisms
+$`X[a][n] \cong X[n][a]` of {name}`shiftFunctorComm` multiplied by the sign $`(-1)^{a \cdot n}`.
+This is not an instance: without the sign, {name}`shiftFunctorComm` gives another such structure. -/
 @[instance_reducible]
 noncomputable def shiftFunctorCommShift (n : ℤ) : (shiftFunctor C n).CommShift ℤ where
   commShiftIso a := (a * n).negOnePow • shiftFunctorComm C a n
@@ -123,10 +130,10 @@ lemma shiftFunctorCommShift_commShiftIso_hom_app (n a : ℤ) (X : C) :
   (rfl)
 
 open Pretriangulated in
-/-- With the commutation with the shifts `TauCeti.shiftFunctorCommShift`, the image of a
-triangle by `⟦n⟧` is isomorphic to its shift `Triangle.shiftFunctor C n`, in which the three
-morphisms carry the sign `(-1)^n`. The isomorphism is the identity on the first and third objects
-and `(-1)^n` on the second. -/
+/-- With the commutation with the shifts {name}`TauCeti.shiftFunctorCommShift`, the image of a
+triangle by {lean}`⟦n⟧` is isomorphic to its shift {lean}`Triangle.shiftFunctor C n`, in which the
+three morphisms carry the sign $`(-1)^n`. The isomorphism is the identity on the first and third
+objects and $`(-1)^n` on the second. -/
 noncomputable def shiftFunctorMapTriangleIso (n : ℤ) (T : Triangle C) :
     letI := shiftFunctorCommShift C n
     (shiftFunctor C n).mapTriangle.obj T ≅ (Triangle.shiftFunctor C n).obj T :=

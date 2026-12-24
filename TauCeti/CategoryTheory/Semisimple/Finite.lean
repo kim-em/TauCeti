@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Semisimple.Multiplicity
 public import Mathlib.CategoryTheory.Adjunction.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of simple classes
@@ -26,14 +29,14 @@ rings is needed.
 
 ## Main results
 
-* `TauCeti.finite_simpleClasses_of_forall_simple_exists_hom_ne_zero`: a finite family receiving
-  a nonzero morphism from every simple object forces finiteness of simple classes.
-* `CategoryTheory.Functor.finite_simpleClasses_of_faithful_leftAdjoint`: finiteness transfers
-  along a faithful left adjoint between finite semisimple categories.
+* {forward}`TauCeti.finite_simpleClasses_of_forall_simple_exists_hom_ne_zero`: a finite family
+  receiving a nonzero morphism from every simple object forces finiteness of simple classes.
+* {forward}`CategoryTheory.Functor.finite_simpleClasses_of_faithful_leftAdjoint`: finiteness
+  transfers along a faithful left adjoint between finite semisimple categories.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§1.8, 9.3.
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§1.8, 9.3.
 -/
 
 public section

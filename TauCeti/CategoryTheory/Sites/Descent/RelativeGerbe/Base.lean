@@ -7,33 +7,41 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete.Moduli
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe.Moduli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base of a relative gerbe over a sheaf
 
-Let `X` be a `Cat`-valued pseudofunctor on a site `(C, J)` and `P` a presheaf of types. A strong
-transformation `q : X ⟶ ofPresheaf P` to the discrete pseudofunctor of `P` amounts to a natural map
-`StrongTrans.moduliToPresheaf q` from the presheaf of isomorphism classes of `X` to `P`. When `q` is
-a relative gerbe, this map is locally injective and locally surjective.
+Let $`X` be a {forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans)}`Cat`-valued
+pseudofunctor on a site $`(C, J)` and $`P` a presheaf of types. A strong transformation
+$`q : X \longrightarrow \operatorname{ofPresheaf}(P)` to the discrete pseudofunctor of $`P` amounts
+to a natural map
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.moduliToPresheaf)}`StrongTrans.moduliToPresheaf`
+of $`q` from the presheaf of isomorphism classes of $`X` to $`P`. When $`q` is a relative gerbe,
+this map is locally injective and locally surjective.
 
-Hence the sheafification of the base `P` of a relative gerbe is determined by `X` alone, and so is
-`P` itself when it is a sheaf. Every transformation from `X` to the discrete pseudofunctor of a
-sheaf factors through `q`, uniquely up to isomorphism
-(`StrongTrans.existsUnique_nonempty_comp_ofPresheafMap_iso`); two relative gerbes from `X` over
-sheaves are identified by a unique isomorphism of their bases
-(`StrongTrans.existsUnique_iso_nonempty_comp_ofPresheafMap_iso`); and a base which is a sheaf is
-the sheafification of the presheaf of isomorphism classes of `X`, up to a change of universe
-(`StrongTrans.moduliSheafIsoOfIsRelativeGerbe`). This is how the base of a gerbe over an algebraic
-space is attached to the gerbe (Stacks, Lemma 101.28.2).
+Hence the sheafification of the base $`P` of a relative gerbe is determined by $`X` alone, and so is
+$`P` itself when it is a sheaf. Every transformation from $`X` to the discrete pseudofunctor of a
+sheaf factors through $`q`, uniquely up to isomorphism
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_nonempty_comp_ofPresheafMap_iso)}`StrongTrans.existsUnique_nonempty_comp_ofPresheafMap_iso`);
+two relative gerbes from $`X` over sheaves are identified by a unique isomorphism of their bases
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_iso_nonempty_comp_ofPresheafMap_iso)}`StrongTrans.existsUnique_iso_nonempty_comp_ofPresheafMap_iso`);
+and a base which is a sheaf is the sheafification of the presheaf of isomorphism classes of $`X`, up
+to a change of universe
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafIsoOfIsRelativeGerbe)}`StrongTrans.moduliSheafIsoOfIsRelativeGerbe`).
+This is how the base of a gerbe over an algebraic space is attached to the gerbe (Stacks, Lemma
+101.28.2).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_nonempty_comp_ofPresheafMap_iso`: the
-  universal property of the base of a relative gerbe.
-* `CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_iso_nonempty_comp_ofPresheafMap_iso`:
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_nonempty_comp_ofPresheafMap_iso`:
+  the universal property of the base of a relative gerbe.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.existsUnique_iso_nonempty_comp_ofPresheafMap_iso`:
   uniqueness of the base of a relative gerbe.
-* `CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafIsoOfIsRelativeGerbe`: the moduli sheaf of
-  `X` is the base of a relative gerbe from `X`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafIsoOfIsRelativeGerbe`: the moduli
+  sheaf of $`X` is the base of a relative gerbe from $`X`.
 
 ## References
 
@@ -58,9 +66,10 @@ instance isLocallyInjective_moduliToPresheaf (q : X ⟶ ofPresheaf.{w'} P)
   rw [moduliToPresheaf_def]
   infer_instance
 
-/-- **Universal property of the base of a relative gerbe.** If `q : X ⟶ ofPresheaf P` is a
-relative gerbe, every transformation `g` from `X` to the discrete pseudofunctor of a sheaf `Q`
-factors through `q`: there is a unique morphism `φ : P ⟶ Q` with `q ≫ ofPresheafMap φ ≅ g`. -/
+/-- *Universal property of the base of a relative gerbe.* If {lean}`q : X ⟶ ofPresheaf P` is a
+relative gerbe, every transformation {lean}`g` from {lean}`X` to the discrete pseudofunctor of a
+sheaf {lean}`Q` factors through {lean}`q`: there is a unique morphism
+$`\varphi : P \longrightarrow Q` with $`q \gg \operatorname{ofPresheafMap}(\varphi) \cong g`. -/
 theorem existsUnique_nonempty_comp_ofPresheafMap_iso (q : X ⟶ ofPresheaf.{w'} P)
     [hq : q.IsRelativeGerbe J] (hQ : Presheaf.IsSheaf J Q) (g : X ⟶ ofPresheaf.{w'} Q) :
     ∃! φ : P ⟶ Q, Nonempty (q ≫ ofPresheafMap.{w'} φ ≅ g) := by
@@ -75,9 +84,9 @@ theorem existsUnique_nonempty_comp_ofPresheafMap_iso (q : X ⟶ ofPresheaf.{w'} 
   · exact (congrArg (q.moduliToPresheaf ≫ ·) (L.map_preimage ψ)).trans hψ
   · exact hφ.trans (hψ.symm.trans (congrArg (q.moduliToPresheaf ≫ ·) (L.map_preimage ψ).symm))
 
-/-- **Uniqueness of the base of a relative gerbe.** Two relative gerbes `q : X ⟶ ofPresheaf P`
-and `q' : X ⟶ ofPresheaf Q` over sheaves are identified by a unique isomorphism `e : P ≅ Q` with
-`q ≫ ofPresheafMap e.hom ≅ q'`. -/
+/-- *Uniqueness of the base of a relative gerbe.* Two relative gerbes {lean}`q : X ⟶ ofPresheaf P`
+and {lean}`q' : X ⟶ ofPresheaf Q` over sheaves are identified by a unique isomorphism
+$`e : P \cong Q` with $`q \gg \operatorname{ofPresheafMap}(e) \cong q'`. -/
 theorem existsUnique_iso_nonempty_comp_ofPresheafMap_iso
     (q : X ⟶ ofPresheaf.{w'} P) (q' : X ⟶ ofPresheaf.{w'} Q) [hq : q.IsRelativeGerbe J]
     [hq' : q'.IsRelativeGerbe J] (hP : Presheaf.IsSheaf J P) (hQ : Presheaf.IsSheaf J Q) :
@@ -101,9 +110,10 @@ theorem existsUnique_iso_nonempty_comp_ofPresheafMap_iso
   refine ⟨⟨φ, ψ, hφψ, hψφ⟩, (nonempty_comp_ofPresheafMap_iso_iff q φ q').2 hφ,
     fun e he ↦ Iso.ext (hφu e.hom he)⟩
 
-/-- **The base of a relative gerbe is its moduli sheaf.** If `q : X ⟶ ofPresheaf F` is a
-relative gerbe over a sheaf `F`, the map induced by `q` identifies the sheafified isomorphism
-classes of `X` with `F`, lifted to the universe of the objects of the fibres of `X`. -/
+/-- *The base of a relative gerbe is its moduli sheaf.* If
+$`q : X \longrightarrow \operatorname{ofPresheaf}(F)` is a relative gerbe over a sheaf {lean}`F`,
+the map induced by {lean}`q` identifies the sheafified isomorphism classes of {lean}`X` with
+{lean}`F`, lifted to the universe of the objects of the fibres of {lean}`X`. -/
 noncomputable def moduliSheafIsoOfIsRelativeGerbe [HasWeakSheafify J (Type (max w w'))]
     {F : Sheaf J (Type w)} (q : X ⟶ ofPresheaf.{w'} F.obj) [hq : q.IsRelativeGerbe J] :
     X.moduliSheaf J ≅ (sheafCompose J uliftFunctor.{w', w}).obj F :=
@@ -118,8 +128,8 @@ noncomputable def moduliSheafIsoOfIsRelativeGerbe [HasWeakSheafify J (Type (max 
       exact J.W_of_isLocallyBijective_type _
   asIso φ
 
-/-- The isomorphism `StrongTrans.moduliSheafIsoOfIsRelativeGerbe` extends the map induced by `q`
-on isomorphism classes along the sheafification map. -/
+/-- The isomorphism {name}`StrongTrans.moduliSheafIsoOfIsRelativeGerbe` extends the map induced by
+{lean}`q` on isomorphism classes along the sheafification map. -/
 @[reassoc (attr := simp)]
 lemma toSheafify_moduliSheafIsoOfIsRelativeGerbe_hom_hom [HasWeakSheafify J (Type (max w w'))]
     {F : Sheaf J (Type w)} (q : X ⟶ ofPresheaf.{w'} F.obj) [hq : q.IsRelativeGerbe J] :

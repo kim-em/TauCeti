@@ -9,40 +9,63 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 import TauCeti.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent data utilities
 
-For a descent datum `D` for a pseudofunctor `F` along a family `f : ∀ i, X i ⟶ S`, Mathlib's
-morphisms `D.hom q f₁ f₂ hf₁ hf₂` carry the common composite `q : Y ⟶ S` of `f₁ ≫ f i₁` and
-`f₂ ≫ f i₂` as an argument. This file records that they do not depend on `q`
-(`DescentData.hom_congr`), states the cocycle condition `DescentData.hom_comp` for two morphisms
-whose common composites are only propositionally equal (`DescentData.hom_comp_hom`), extracts
-component isomorphisms from an isomorphism of descent data (`DescentData.isoApp`,
-`DescentData.isoApp_hom_comm`, `DescentData.isoApp_isoMk`), and expresses transition maps and
-compatibility squares of `toDescentData` and `pullFunctor` in terms of `Pseudofunctor.compIso`
-and flexible factorizations (`DescentData.toDescentData_obj_hom`,
-`DescentData.hom_toDescentData_obj_iff`, `DescentData.pullFunctor_obj_hom_eq`), and compares the
-restrictions by `pullHom` of two components of a family of morphisms between canonical descent
-data related by the gluing morphisms (`DescentData.pullHom_eq_comp_pullHom`). It also states the
-identity, cocycle and symmetry laws of the gluing isomorphisms `DescentData.iso`
-(`DescentData.iso_self`, `DescentData.iso_trans`, `DescentData.iso_symm`); the inverse law is
-Mathlib's `DescentData.iso_inv`.
+For a descent datum $`D` for a pseudofunctor $`F` along a family
+$`f : \forall i,\ X(i) \longrightarrow S`, Mathlib's morphisms
+$`\operatorname{hom}_D(q, f_1, f_2, hf_1, hf_2)` carry the common composite
+$`q : Y \longrightarrow S` of $`f_1 \gg f i_1` and $`f_2 \gg f i_2` as an argument. This file
+records that they do not depend on $`q`
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.hom_congr)}`DescentData.hom_congr`),
+states the cocycle condition
+{name (full := CategoryTheory.Pseudofunctor.DescentData.hom_comp)}`DescentData.hom_comp` for two
+morphisms whose common composites are only propositionally equal
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.hom_comp_hom)}`DescentData.hom_comp_hom`),
+extracts component isomorphisms from an isomorphism of descent data
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.isoApp)}`DescentData.isoApp`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.isoApp_hom_comm)}`DescentData.isoApp_hom_comm`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.isoApp_isoMk)}`DescentData.isoApp_isoMk`),
+and expresses transition maps and compatibility squares of
+{name (full := CategoryTheory.Pseudofunctor.toDescentData)}`toDescentData` and
+{name (full := CategoryTheory.Pseudofunctor.DescentData.pullFunctor)}`pullFunctor` in terms of
+{name (full := CategoryTheory.Pseudofunctor.compIso)}`Pseudofunctor.compIso` and flexible
+factorizations
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.toDescentData_obj_hom)}`DescentData.toDescentData_obj_hom`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.hom_toDescentData_obj_iff)}`DescentData.hom_toDescentData_obj_iff`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.pullFunctor_obj_hom_eq)}`DescentData.pullFunctor_obj_hom_eq`),
+and compares the restrictions by
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` of two
+components of a family of morphisms between canonical descent data related by the gluing morphisms
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.pullHom_eq_comp_pullHom)}`DescentData.pullHom_eq_comp_pullHom`).
+It also states the identity, cocycle and symmetry laws of the gluing isomorphisms
+{name (full := CategoryTheory.Pseudofunctor.DescentData.iso)}`DescentData.iso`
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.iso_self)}`DescentData.iso_self`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.iso_trans)}`DescentData.iso_trans`,
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.iso_symm)}`DescentData.iso_symm`); the
+inverse law is Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData.iso_inv)}`DescentData.iso_inv`.
 
 Descent data form a groupoid when each fibre over the cover is a groupoid
-(`Pseudofunctor.descentData_isGroupoid`).
+({forward (full := CategoryTheory.Pseudofunctor.descentData_isGroupoid)}`Pseudofunctor.descentData_isGroupoid`).
 
-A morphism of Mathlib's descent data `D₁ ⟶ D₂` along `f` is a family of morphisms
-`φ i : D₁.obj i ⟶ D₂.obj i` commuting with the gluing morphisms over every `Y` mapping to two of
-the `X i` compatibly with the maps to `S`. When the pairs `X i₁ ×_S X i₂` have pullbacks, it is
-enough to check this on the pullbacks themselves: every other `Y` maps to one of them, and the
-gluing morphisms over `Y` are pulled back from those over the pullback
-(`CategoryTheory.Pseudofunctor.DescentData.homMkOfIsPullback`). This is the form of the
-compatibility condition used when descent data are compared with coalgebras.
+A morphism of Mathlib's descent data $`D_1 \longrightarrow D_2` along $`f` is a family of morphisms
+$`\varphi(i) : D_1(i) \longrightarrow D_2(i)` commuting with the gluing morphisms over every $`Y`
+mapping to two of the $`X(i)` compatibly with the maps to $`S`. When the pairs
+$`X(i_1) \times_S X(i_2)` have pullbacks, it is enough to check this on the pullbacks themselves:
+every other $`Y` maps to one of them, and the gluing morphisms over $`Y` are pulled back from those
+over the pullback ({forward}`CategoryTheory.Pseudofunctor.DescentData.homMkOfIsPullback`). This is
+the form of the compatibility condition used when descent data are compared with coalgebras.
 
-The argument for `homMkOfIsPullback` is that of Mathlib's
-`CategoryTheory.Pseudofunctor.DescentData'.comm`, which proves the same compatibility for descent
-data stated on chosen pullbacks.
+The argument for
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.homMkOfIsPullback)}`homMkOfIsPullback` is
+that of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime")}`CategoryTheory.Pseudofunctor.DescentData'.comm`,
+which proves the same compatibility for descent data stated on chosen pullbacks.
 -/
 
 public section
@@ -62,8 +85,8 @@ namespace CategoryTheory.Pseudofunctor.DescentData
 variable {C : Type*} [Category* C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat} {ι : Type*}
   {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S} (D : F.DescentData f)
 
-/-- Extract the component isomorphism `D₁.obj i ≅ D₂.obj i` from an isomorphism of descent data
-`e : D₁ ≅ D₂`. -/
+/-- Extract the component isomorphism {lean}`D₁.obj i ≅ D₂.obj i` from an isomorphism of descent
+data $`e : D_1 \cong D_2`. -/
 def isoApp {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) :
     D₁.obj i ≅ D₂.obj i where
   hom := e.hom.hom i
@@ -75,38 +98,43 @@ def isoApp {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) :
     simpa only [DescentData.comp_hom, DescentData.id_hom] using
       congrArg (fun φ : D₂ ⟶ D₂ ↦ φ.hom i) e.inv_hom_id
 
-/-- The forward morphism of `DescentData.isoApp e i` is the `i`-th component of `e.hom`. -/
+/-- The forward morphism of {lean}`DescentData.isoApp e i` is the {lean}`i`-th component of
+{lean}`e.hom`. -/
 @[simp]
 lemma isoApp_hom {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) :
     (isoApp e i).hom = e.hom.hom i :=
   (rfl)
 
-/-- The inverse morphism of `DescentData.isoApp e i` is the `i`-th component of `e.inv`. -/
+/-- The inverse morphism of {lean}`DescentData.isoApp e i` is the {lean}`i`-th component of
+{lean}`e.inv`. -/
 @[simp]
 lemma isoApp_inv {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) :
     (isoApp e i).inv = e.inv.hom i :=
   (rfl)
 
-/-- Extracting the `i`-th component isomorphism from `Iso.refl D` gives `Iso.refl (D.obj i)`. -/
+/-- Extracting the {lean}`i`-th component isomorphism from {lean}`Iso.refl D` gives
+{lean}`Iso.refl (D.obj i)`. -/
 @[simp]
 lemma isoApp_refl (D : F.DescentData f) (i : ι) :
     isoApp (Iso.refl D) i = Iso.refl (D.obj i) :=
   Iso.ext rfl
 
-/-- Extracting the `i`-th component isomorphism from `e.symm` gives `(isoApp e i).symm`. -/
+/-- Extracting the {lean}`i`-th component isomorphism from {lean}`e.symm` gives
+{lean}`(isoApp e i).symm`. -/
 @[simp]
 lemma isoApp_symm {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) (i : ι) :
     isoApp e.symm i = (isoApp e i).symm :=
   Iso.ext rfl
 
-/-- Extracting the `i`-th component isomorphism from `e₁ ≪≫ e₂` gives
-`isoApp e₁ i ≪≫ isoApp e₂ i`. -/
+/-- Extracting the {lean}`i`-th component isomorphism from $`e_1 \ll\gg e_2` gives
+{lean}`isoApp e₁ i ≪≫ isoApp e₂ i`. -/
 @[simp]
 lemma isoApp_trans {D₁ D₂ D₃ : F.DescentData f} (e₁ : D₁ ≅ D₂) (e₂ : D₂ ≅ D₃) (i : ι) :
     isoApp (e₁ ≪≫ e₂) i = isoApp e₁ i ≪≫ isoApp e₂ i :=
   Iso.ext rfl
 
-/-- The component morphisms `(isoApp e i).hom` commute with the descent-data transition maps. -/
+/-- The component morphisms {lean}`fun i => (isoApp e i).hom` commute with the descent-data
+transition maps. -/
 @[reassoc]
 lemma isoApp_hom_comm {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q := by cat_disch)
@@ -115,7 +143,8 @@ lemma isoApp_hom_comm {D₁ D₂ : F.DescentData f} (e : D₁ ≅ D₂) ⦃Y : C
       D₁.hom q f₁ f₂ ≫ (F.map f₂.op.toLoc).toFunctor.map (isoApp e i₂).hom := by
   simpa only [isoApp_hom] using e.hom.comm q f₁ f₂ hf₁ hf₂
 
-/-- Extracting the `i`-th component isomorphism from `DescentData.isoMk e comm` recovers `e i`. -/
+/-- Extracting the {lean}`i`-th component isomorphism from {lean}`DescentData.isoMk e comm` recovers
+{lean}`e i`. -/
 @[simp]
 lemma isoApp_isoMk {D₁ D₂ : F.DescentData f} (e : ∀ i, D₁.obj i ≅ D₂.obj i)
     (comm : ∀ ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
@@ -125,15 +154,15 @@ lemma isoApp_isoMk {D₁ D₂ : F.DescentData f} (e : ∀ i, D₁.obj i ≅ D₂
     isoApp (DescentData.isoMk e comm) i = e i :=
   Iso.ext (by simp only [isoApp_hom, isoMk_hom_hom])
 
-/-- The morphisms `D.hom q f₁ f₂` do not depend on the common composite `q`, which is determined
-by `f₁`. -/
+/-- The morphisms {lean}`D.hom q f₁ f₂` do not depend on the common composite {lean}`q`, which is
+determined by {lean}`f₁`. -/
 lemma hom_congr ⦃Y : C⦄ ⦃i₁ i₂ : ι⦄ (q q' : Y ⟶ S) (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) (hq : q = q') :
     D.hom q f₁ f₂ hf₁ hf₂ = D.hom q' f₁ f₂ (hf₁.trans hq) (hf₂.trans hq) := by
   subst hq
   rfl
 
-/-- The cocycle condition `DescentData.hom_comp` for possibly different common composites. -/
+/-- The cocycle condition {name}`DescentData.hom_comp` for possibly different common composites. -/
 @[reassoc]
 lemma hom_comp_hom ⦃Y : C⦄ ⦃i₁ i₂ i₃ : ι⦄ (q q' : Y ⟶ S) (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (f₃ : Y ⟶ X i₃) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) (hf₂' : f₂ ≫ f i₂ = q')
@@ -143,28 +172,28 @@ lemma hom_comp_hom ⦃Y : C⦄ ⦃i₁ i₂ i₃ : ι⦄ (q q' : Y ⟶ S) (f₁ 
   obtain rfl : q' = q := hf₂'.symm.trans hf₂
   exact D.hom_comp _ _ _ _ _ _ _
 
-/-- On the diagonal, the gluing isomorphism `DescentData.iso` is the identity. -/
+/-- On the diagonal, the gluing isomorphism {name}`DescentData.iso` is the identity. -/
 @[simp]
 lemma iso_self ⦃Y : C⦄ (q : Y ⟶ S) ⦃i : ι⦄ (g : Y ⟶ X i) (hg : g ≫ f i = q) :
     D.iso q g g hg hg = Iso.refl _ :=
   Iso.ext (D.hom_self q g hg)
 
-/-- **The cocycle condition** for the gluing isomorphisms `DescentData.iso`. -/
+/-- *The cocycle condition* for the gluing isomorphisms {name}`DescentData.iso`. -/
 @[simp]
 lemma iso_trans ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ i₃ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (f₃ : Y ⟶ X i₃) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) (hf₃ : f₃ ≫ f i₃ = q) :
     D.iso q f₁ f₂ hf₁ hf₂ ≪≫ D.iso q f₂ f₃ hf₂ hf₃ = D.iso q f₁ f₃ hf₁ hf₃ :=
   Iso.ext (D.hom_comp q f₁ f₂ f₃ hf₁ hf₂ hf₃)
 
-/-- Interchanging the two maps inverts the gluing isomorphism `DescentData.iso`. -/
+/-- Interchanging the two maps inverts the gluing isomorphism {name}`DescentData.iso`. -/
 @[simp]
 lemma iso_symm ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) :
     (D.iso q f₁ f₂ hf₁ hf₂).symm = D.iso q f₂ f₁ hf₂ hf₁ :=
   rfl
 
-/-- The transition morphisms of `(F.toDescentData f).obj M` expressed in terms of
-`Pseudofunctor.compIso`. -/
+/-- The transition morphisms of {lean}`(F.toDescentData f).obj M` expressed in terms of
+{name}`Pseudofunctor.compIso`. -/
 lemma toDescentData_obj_hom {M : F.obj (.mk (op S))} ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) :
     ((F.toDescentData f).obj M).hom q f₁ f₂ hf₁ hf₂ =
@@ -200,8 +229,9 @@ lemma toDescentDataCompPullFunctorIso_inv_app_hom
       (Cat.Hom.toNatIso (F.isoMapOfCommSq (CommSq.mk (w j)).op.toLoc)).hom.app M :=
   rfl
 
-/-- A compatibility square with `((F.toDescentData f).obj M).hom` on the right-hand side reduces,
-after cancelling the left `compIso`, to matching `compIso.hom` components on both sides. -/
+/-- A compatibility square with {lean}`((F.toDescentData f).obj M).hom` on the right-hand side
+reduces, after cancelling the left {name}`compIso`, to matching {name}`compIso`
+{name (full := CategoryTheory.Iso.hom)}`hom` components on both sides. -/
 lemma hom_toDescentData_obj_iff {M : F.obj (.mk (op S))} ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q)
     {T₁ T₂ : F.obj (.mk (op Y))}
@@ -215,8 +245,8 @@ lemma hom_toDescentData_obj_iff {M : F.obj (.mk (op S))} ⦃Y : C⦄ (q : Y ⟶ 
     ?_
   rw [Category.assoc, ← Iso.eq_inv_comp]
 
-/-- The transition morphisms of `(pullFunctor F w).obj D`, rewritten to an arbitrary common
-composite `q'` and factored morphisms `f₁'`, `f₂'`. -/
+/-- The transition morphisms of {lean}`(pullFunctor F w).obj D`, rewritten to an arbitrary common
+composite {lean}`q'` and factored morphisms {lean}`f₁'`, {lean}`f₂'`. -/
 @[reassoc]
 lemma pullFunctor_obj_hom_eq {S' : C} {p : S' ⟶ S} {ι' : Type*} {X' : ι' → C}
     {f' : ∀ j, X' j ⟶ S'} {α : ι' → ι} {p' : ∀ j, X' j ⟶ X (α j)}
@@ -240,11 +270,12 @@ lemma pullFunctor_obj_hom_eq {S' : C} {p : S' ⟶ S} {ι' : Type*} {X' : ι' →
 
 open LocallyDiscreteOpToCat
 
-/-- Let `ψ` be a family of morphisms `(f i)^* N ⟶ (f i)^* M` and `σ'` an endomorphism of `q^* N`,
-corresponding to the endomorphism `σ` of `f₁^* (f i₁)^* N` for some `f₁ : Y ⟶ X i₁` and
-`f₂ : Y ⟶ X i₂` over `q : Y ⟶ S`. If `ψ i₁` and `ψ i₂` commute with the gluing morphisms of the
-canonical descent data of `N` and `M` up to `σ`, then their restrictions to `q` satisfy
-`pullHom (ψ i₁) = σ' ≫ pullHom (ψ i₂)`. -/
+/-- Let {lean}`ψ` be a family of morphisms $`f(i)^* N \longrightarrow f(i)^* M` and {lean}`σ'` an
+endomorphism of $`q^* N`, corresponding to the endomorphism {lean}`σ` of $`f_1^* f(i_1)^* N` for
+some {lean}`f₁ : Y ⟶ X i₁` and {lean}`f₂ : Y ⟶ X i₂` over $`q : Y \longrightarrow S`. If
+{lean}`ψ i₁` and {lean}`ψ i₂` commute with the gluing morphisms of the canonical descent data of
+{lean}`N` and {lean}`M` up to {lean}`σ`, then their restrictions to {lean}`q` satisfy
+$`\operatorname{pullHom}(\psi(i_1)) = \sigma' \gg \operatorname{pullHom}(\psi(i_2))`. -/
 lemma pullHom_eq_comp_pullHom {N M : F.obj (.mk (op S))}
     (ψ : ∀ i, ((F.toDescentData f).obj N).obj i ⟶ ((F.toDescentData f).obj M).obj i)
     {Y : C} (q : Y ⟶ S) {i₁ i₂ : ι} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
@@ -309,10 +340,10 @@ end SectionPullback
 
 variable {D₁ D₂ : F.DescentData f}
 
-/-- **Morphisms of descent data are checked on pullbacks.** Given, for all `i j`, a pullback square
-`P i j` of `f i` and `f j` with projections `p₁ i j` and `p₂ i j`, a family of morphisms
-`φ i : D₁.obj i ⟶ D₂.obj i` which commutes with the gluing morphisms over every `P i j` is a
-morphism of descent data. -/
+/-- *Morphisms of descent data are checked on pullbacks.* Given, for all $`i, j`, a pullback square
+$`P(i, j)` of $`f(i)` and $`f(j)` with projections $`p_1 i j` and $`p_2 i j`, a family of morphisms
+$`\varphi(i) : D_1(i) \longrightarrow D_2(i)` which commutes with the gluing morphisms over every
+$`P(i, j)` is a morphism of descent data. -/
 def homMkOfIsPullback (φ : ∀ i, D₁.obj i ⟶ D₂.obj i) {P : ι → ι → C}
     {p₁ : ∀ i j, P i j ⟶ X i} {p₂ : ∀ i j, P i j ⟶ X j}
     (h : ∀ i j, IsPullback (p₁ i j) (p₂ i j) (f i) (f j))
@@ -338,7 +369,7 @@ def homMkOfIsPullback (φ : ∀ i, D₁.obj i ⟶ D₂.obj i) {P : ι → ι →
       mapComp'_inv_naturality]
     simp only [Category.assoc]
 
-/-- The components of `homMkOfIsPullback φ h comm` are the given morphisms `φ i`. -/
+/-- The components of {lean}`homMkOfIsPullback φ h comm` are the given morphisms {lean}`φ i`. -/
 @[simp]
 lemma homMkOfIsPullback_hom (φ : ∀ i, D₁.obj i ⟶ D₂.obj i) {P : ι → ι → C}
     {p₁ : ∀ i j, P i j ⟶ X i} {p₂ : ∀ i j, P i j ⟶ X j}

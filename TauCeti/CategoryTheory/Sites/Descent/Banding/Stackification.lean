@@ -9,18 +9,21 @@ public import TauCeti.CategoryTheory.Sites.Descent.Banding.Descent
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.IsStack
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.Universal
 
+set_option doc.verso true
+
 /-!
 # Abelian bandings on stackification
 
 An abelian banding of a prestack extends uniquely along the stackification unit, by the general
-construction `AbelianBanding.descend`. Compatibility with a morphism of coefficients is detected
-on the original prestack. This supplies the band and compatibility criteria for change of band
-in Olsson, *Stacks*, Theorem 31.7.
+construction
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.descend)}`AbelianBanding.descend`.
+Compatibility with a morphism of coefficients is detected on the original prestack. This supplies
+the band and compatibility criteria for change of band in Olsson, _Stacks_, Theorem 31.7.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1 and Theorem 31.7
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1 and Theorem 31.7
 -/
 
 public section

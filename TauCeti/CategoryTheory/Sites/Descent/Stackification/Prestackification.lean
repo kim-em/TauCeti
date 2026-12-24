@@ -12,60 +12,84 @@ public import TauCeti.CategoryTheory.Sites.Descent.Stackification.HomSheafificat
 
 import TauCeti.CategoryTheory.Limits.Shapes.IsTerminal
 import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom-sheafification of a pseudofunctor
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `J` a Grothendieck topology on `C`.
-The stackification of `F` is obtained by Hom-sheafification followed by adjoining descent data
-(Stacks, Section 02ZM and Lemma 02ZN); the second step, for prestacks, is
-`TauCeti.Stack.stackification`. This file makes the fibres `Fiber J F U` of
-`TauCeti.CategoryTheory.Sites.Descent.Stackification.HomSheafification`, whose morphisms
-`M ⟶ N` are the sections over the terminal object of the sheafification of `F.presheafHom M N`,
-into a pseudofunctor `prestackification J F`, the Hom-sheafification of `F`, and proves that it
-is a prestack whose presheaves of morphisms are the sheafifications of those of `F`.
+Let $`F` from {name}`CategoryTheory.LocallyDiscrete` $`C^{\mathrm{op}}` to
+{name}`CategoryTheory.Cat` be a pseudofunctor and $`J` a Grothendieck topology on $`C`. The
+stackification of $`F` is obtained by Hom-sheafification followed by adjoining descent data (Stacks,
+Section 02ZM and Lemma 02ZN); the second step, for prestacks, is
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Pseudofunctor")}`TauCeti.Stack.stackification`.
+This file makes the fibres $`\operatorname{Fiber}(J, F, U)` of
+{module}`TauCeti.CategoryTheory.Sites.Descent.Stackification.HomSheafification`, whose morphisms
+$`M \longrightarrow N` are the sections over the terminal object of the sheafification of
+$`\operatorname{presheafHom}(F, M, N)`, into a pseudofunctor
+{forward (full := TauCeti.Stack.Prestackification.prestackification)}`prestackification` of $`J` and
+$`F`, the Hom-sheafification of $`F`, and proves that it is a prestack whose presheaves of morphisms
+are the sheafifications of those of $`F`.
 
-The pullback of a morphism along `f : V ⟶ U` restricts the corresponding section to
-the terminal object of `Over V` (`CategoryTheory.GrothendieckTopology.restrictSections`, which
-needs that the morphisms inverted by sheafification are the locally bijective ones, on the slice
-sites involved: the pullback constructions assume this only on those slices, and the
-pseudofunctor on every slice site), and
+The pullback of a morphism along $`f : V \longrightarrow U` restricts the corresponding section to
+the terminal object of {name}`CategoryTheory.Over` $`V`
+({name}`CategoryTheory.GrothendieckTopology.restrictSections`, which needs that the morphisms
+inverted by sheafification are the locally bijective ones, on the slice sites involved: the pullback
+constructions assume this only on those slices, and the pseudofunctor on every slice site), and
 identifies the restricted presheaf of morphisms with that of the pullbacks (Mathlib's
-`Pseudofunctor.overMapCompPresheafHomIso`). This pullback is functorial
-(`Fiber.pullbackHom_comp`) because the restriction of sections is a natural transformation between
-functors preserving finite products, hence monoidal. More generally, the sections over any
-`T : Over U` of the sheafified presheaf of morphisms are the morphisms between the pullbacks to
-`T.left` (`sheafifyPresheafHomEquiv`, through
-`CategoryTheory.GrothendieckTopology.restrictSectionsOver`), compatibly with pullbacks and with
-the comparison isomorphisms of `F` (`toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp`,
-`sheafifyPresheafHomEquiv_mkId`). This gives the naturality of the unit and composition
-isomorphisms, which are the images under `toFiber` of those of `F`, and the isomorphism of
-presheaves of morphisms; the coherence conditions follow from those of `F`, as `toFiber` is
-essentially surjective (`CategoryTheory.Pseudofunctor.EssSurjExtension`).
+{name (full := CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso)}`Pseudofunctor.overMapCompPresheafHomIso`).
+This pullback is functorial
+({forward (full := TauCeti.Stack.Prestackification.Fiber.pullbackHom_comp)}`Fiber.pullbackHom_comp`)
+because the restriction of sections is a natural transformation between functors preserving finite
+products, hence monoidal. More generally, the sections over any $`T` in {name}`CategoryTheory.Over`
+$`U` of the sheafified presheaf of morphisms are the morphisms between the pullbacks to
+{name}`CategoryTheory.Comma.left` of $`T`
+({forward (full := TauCeti.Stack.Prestackification.sheafifyPresheafHomEquiv)}`sheafifyPresheafHomEquiv`,
+through {name}`CategoryTheory.GrothendieckTopology.restrictSectionsOver`), compatibly with pullbacks
+and with the comparison isomorphisms of $`F`
+({forward (full := TauCeti.Stack.Prestackification.toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp)}`toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp`,
+{forward (full := TauCeti.Stack.Prestackification.sheafifyPresheafHomEquiv_mkId)}`sheafifyPresheafHomEquiv_mkId`).
+This gives the naturality of the unit and composition isomorphisms, which are the images under
+{forward}`TauCeti.Stack.Prestackification.toFiber` of those of $`F`, and the isomorphism of
+presheaves of morphisms; the coherence conditions follow from those of $`F`, as
+{forward}`TauCeti.Stack.Prestackification.toFiber` is essentially surjective
+({name}`CategoryTheory.Pseudofunctor.EssSurjExtension`).
 
-The comparison functors `toFiber` form a strong transformation `toPrestackification` from `F`,
-whose naturality isomorphisms are identities. For a prestack `F` it is an equivalence of
-pseudofunctors (`toPrestackificationEquivalence`). In general it is locally fully faithful and
-locally essentially surjective (`isLocallyFull_toPrestackification`,
-`isLocallyFaithful_toPrestackification`, `isLocallyEssSurj_toPrestackification`). The
-Hom-sheafification takes values in the universes of `F`, so no universe lift is needed. The
-hypotheses `HasSheafify` and `WEqualsLocallyBijective` on the slice sites hold automatically when
-the morphisms of `F` lie in `Type (max u v)` for `C : Type u` with `Category.{v} C`.
+The comparison functors {forward}`TauCeti.Stack.Prestackification.toFiber` form a strong
+transformation
+{forward (full := TauCeti.Stack.Prestackification.toPrestackification)}`toPrestackification` from
+$`F`, whose naturality isomorphisms are identities. For a prestack $`F` it is an equivalence of
+pseudofunctors
+({forward (full := TauCeti.Stack.Prestackification.toPrestackificationEquivalence)}`toPrestackificationEquivalence`).
+In general it is locally fully faithful and locally essentially surjective
+({forward (full := TauCeti.Stack.Prestackification.isLocallyFull_toPrestackification)}`isLocallyFull_toPrestackification`,
+{forward (full := TauCeti.Stack.Prestackification.isLocallyFaithful_toPrestackification)}`isLocallyFaithful_toPrestackification`,
+{forward (full := TauCeti.Stack.Prestackification.isLocallyEssSurj_toPrestackification)}`isLocallyEssSurj_toPrestackification`).
+The Hom-sheafification takes values in the universes of $`F`, so no universe lift is needed. The
+hypotheses {name}`CategoryTheory.HasSheafify` and
+{name}`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective` on the slice sites hold
+automatically when the morphisms of $`F` lie in {forward_lean}`Type (max u v)` for $`C` in
+{forward_lean}`Type u` with {forward_lean}`CategoryTheory.Category.{v} C`.
 
 ## Main declarations
 
-* `TauCeti.Stack.Prestackification.Fiber.pullback`: the pullback functors between the fibres.
-* `TauCeti.Stack.Prestackification.sheafifyPresheafHomEquiv`: sections over `T` of the sheafified
-  presheaf of morphisms as morphisms between pullbacks.
-* `TauCeti.Stack.Prestackification.essSurjExtension`: the fibres and pullback functors as an
-  extension of `F` along essentially surjective functors
-  (`CategoryTheory.Pseudofunctor.EssSurjExtension`), which gives the pseudofunctor and the
-  comparison from `F`.
-* `TauCeti.Stack.Prestackification.prestackification`: the Hom-sheafification of `F`.
-* `TauCeti.Stack.Prestackification.prestackificationPresheafHomIso`: its presheaves of morphisms
-  are the sheafifications of those of `F`, and `isPrestack_prestackification`.
-* `TauCeti.Stack.Prestackification.toPrestackification`: the strong transformation from `F` with
-  components `toFiber`, and `toPrestackificationEquivalence`, an equivalence for a prestack `F`.
+* {forward}`TauCeti.Stack.Prestackification.Fiber.pullback`: the pullback functors between the
+  fibres.
+* {forward}`TauCeti.Stack.Prestackification.sheafifyPresheafHomEquiv`: sections over $`T` of the
+  sheafified presheaf of morphisms as morphisms between pullbacks.
+* {forward}`TauCeti.Stack.Prestackification.essSurjExtension`: the fibres and pullback functors as
+  an extension of $`F` along essentially surjective functors
+  ({name}`CategoryTheory.Pseudofunctor.EssSurjExtension`), which gives the pseudofunctor and the
+  comparison from $`F`.
+* {forward}`TauCeti.Stack.Prestackification.prestackification`: the Hom-sheafification of $`F`.
+* {forward}`TauCeti.Stack.Prestackification.prestackificationPresheafHomIso`: its presheaves of
+  morphisms are the sheafifications of those of $`F`, and
+  {forward (full := TauCeti.Stack.Prestackification.isPrestack_prestackification)}`isPrestack_prestackification`.
+* {forward}`TauCeti.Stack.Prestackification.toPrestackification`: the strong transformation from
+  $`F` with components {forward}`TauCeti.Stack.Prestackification.toFiber`, and
+  {forward (full := TauCeti.Stack.Prestackification.toPrestackificationEquivalence)}`toPrestackificationEquivalence`,
+  an equivalence for a prestack $`F`.
 
 ## References
 
@@ -92,11 +116,12 @@ variable {J} {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {U V : C} [HasShe
   [(J.over U).WEqualsLocallyBijective (Type v')] [HasSheafify (J.over V) (Type v')]
   [(J.over V).WEqualsLocallyBijective (Type v')]
 
-/-- The pullback along `f : V ⟶ U` of a morphism of the fibre over `U` of the Hom-sheafification
-of `F`: the restriction of the corresponding section of the sheafified presheaf of morphisms
-(`restrictSections`), transported along Mathlib's identification
-`Pseudofunctor.overMapCompPresheafHomIso` of the restricted presheaf of morphisms with the
-presheaf of morphisms between the pullbacks. -/
+/-- The pullback along $`f : V \longrightarrow U` of a morphism of the fibre over {lean}`U` of the
+Hom-sheafification of {lean}`F`: the restriction of the corresponding section of the sheafified
+presheaf of morphisms
+({name (full := CategoryTheory.GrothendieckTopology.restrictSections)}`restrictSections`),
+transported along Mathlib's identification {name}`Pseudofunctor.overMapCompPresheafHomIso` of the
+restricted presheaf of morphisms with the presheaf of morphisms between the pullbacks. -/
 def Fiber.pullbackHom (f : V ⟶ U) {M N : Fiber J F U} (s : M ⟶ N) :
     Fiber.mk (J := J) ((F.map f.op.toLoc).toFunctor.obj M.obj) ⟶
       Fiber.mk ((F.map f.op.toLoc).toFunctor.obj N.obj) :=
@@ -111,8 +136,8 @@ lemma Fiber.homEquiv_pullbackHom (f : V ⟶ U) {M N : Fiber J F U} (s : M ⟶ N)
         ((J.restrictSections f).app _ (Fiber.homEquiv M N s)) :=
   Equiv.apply_symm_apply _ _
 
-/-- The pullback of the morphism given by a local morphism `x` is the morphism given by the
-pullback of `x`. -/
+/-- The pullback of the morphism given by a local morphism {lean}`x` is the morphism given by the
+pullback of {lean}`x`. -/
 @[simp]
 lemma Fiber.pullbackHom_homMk (f : V ⟶ U) {M N : Fiber J F U}
     (x : (F.presheafHom M.obj N.obj).obj (op (Over.mk (𝟙 U)))) :
@@ -208,8 +233,9 @@ lemma Fiber.pullbackHom_id (f : V ⟶ U) (M : Fiber J F U) :
   exact ConcreteCategory.congr_hom H PUnit.unit
 
 variable (J F) in
-/-- The pullback functor along `f : V ⟶ U` between the fibres of the Hom-sheafification of `F`. On
-objects it is the pullback functor of `F`, and on morphisms it is `Fiber.pullbackHom`. -/
+/-- The pullback functor along $`f : V \longrightarrow U` between the fibres of the
+Hom-sheafification of {lean}`F`. On objects it is the pullback functor of {lean}`F`, and on
+morphisms it is {name}`Fiber.pullbackHom`. -/
 -- The body is exposed so that the pullback functor is that of `F` on objects by definition.
 @[expose] def Fiber.pullback (f : V ⟶ U) : Fiber J F U ⥤ Fiber J F V where
   obj M := Fiber.mk ((F.map f.op.toLoc).toFunctor.obj M.obj)
@@ -226,9 +252,9 @@ lemma Fiber.pullback_map (f : V ⟶ U) {M N : Fiber J F U} (s : M ⟶ N) :
     (Fiber.pullback J F f).map s = Fiber.pullbackHom f s := (rfl)
 
 variable (J) in
-/-- The sections over `T : Over U` of the sheafification of the presheaf of morphisms from `M` to
-`N` are the morphisms between the pullbacks of `M` and `N` to `T.left` in the fibre of the
-Hom-sheafification. -/
+/-- The sections over {lean}`T : Over U` of the sheafification of the presheaf of morphisms from
+{lean}`M` to {lean}`N` are the morphisms between the pullbacks of {lean}`M` and {lean}`N` to
+{lean}`T.left` in the fibre of the Hom-sheafification. -/
 def sheafifyPresheafHomEquiv (M N : F.obj (.mk (op U))) (T : Over U)
     [HasSheafify (J.over T.left) (Type v')] [(J.over T.left).WEqualsLocallyBijective (Type v')] :
     (sheafify (J.over U) (F.presheafHom M N)).obj (op T) ≃
@@ -249,8 +275,8 @@ lemma Fiber.homEquiv_sheafifyPresheafHomEquiv (M N : F.obj (.mk (op U))) (T : Ov
       (F.overMapCompPresheafHomIso M N T.hom).hom ((J.restrictSectionsOver T).app _ t) :=
   Equiv.apply_symm_apply _ _
 
-/-- The morphism corresponding to the image of a local morphism `x` in the sheafification is the
-image of `x` under the comparison functor `toFiber`. -/
+/-- The morphism corresponding to the image of a local morphism {lean}`x` in the sheafification is
+the image of {lean}`x` under the comparison functor {name}`toFiber`. -/
 lemma sheafifyPresheafHomEquiv_toSheafify (M N : F.obj (.mk (op U))) (T : Over U)
     [HasSheafify (J.over T.left) (Type v')] [(J.over T.left).WEqualsLocallyBijective (Type v')]
     (x : (F.presheafHom M N).obj (op T)) :
@@ -265,8 +291,8 @@ lemma sheafifyPresheafHomEquiv_toSheafify (M N : F.obj (.mk (op U))) (T : Over U
     (F.overMapCompPresheafHomIso_hom_app_map_mapObjMkIdHom M N T x)).trans
       (Fiber.homEquiv_homMk _).symm
 
-/-- The pullback along `f` of a morphism of the fibre over `U` corresponds to the restriction of
-the corresponding section to `Over.mk f`. -/
+/-- The pullback along {lean}`f` of a morphism of the fibre over {lean}`U` corresponds to the
+restriction of the corresponding section to {lean}`Over.mk f`. -/
 lemma Fiber.pullbackHom_eq_sheafifyPresheafHomEquiv (f : V ⟶ U) {M N : Fiber J F U}
     (s : M ⟶ N) :
     Fiber.pullbackHom f s = sheafifyPresheafHomEquiv J M.obj N.obj (Over.mk f)
@@ -280,9 +306,10 @@ lemma Fiber.pullbackHom_eq_sheafifyPresheafHomEquiv (f : V ⟶ U) {M N : Fiber J
       (GrothendieckTopology.restrictSections_app J f _)).trans
         (Fiber.homEquiv_sheafifyPresheafHomEquiv M.obj N.obj (Over.mk f) _).symm)
 
-/-- Pulling back the morphism of the fibre over `T.left` corresponding to a section over `T`
-along `p.left`, for `p : T' ⟶ T` in `Over U`, gives the morphism corresponding to the restricted
-section over `T'`, up to the comparison isomorphisms of `F`. -/
+/-- Pulling back the morphism of the fibre over {lean}`T.left` corresponding to a section over
+{lean}`T` along {lean}`p.left`, for $`p : T' \longrightarrow T` in {lean}`Over U`, gives the
+morphism corresponding to the restricted section over {lean}`T'`, up to the comparison isomorphisms
+of {lean}`F`. -/
 lemma toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp (M N : F.obj (.mk (op U)))
     {T T' : Over U} [HasSheafify (J.over T.left) (Type v')]
     [(J.over T.left).WEqualsLocallyBijective (Type v')] [HasSheafify (J.over T'.left) (Type v')]
@@ -315,8 +342,9 @@ lemma toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp (M N : F.obj (.
   exact ConcreteCategory.congr_hom key' _
 
 variable (J) in
-/-- The morphism of the fibre over `U` corresponding to a section over the terminal object
-`Over.mk (𝟙 U)` is the morphism given by that section, up to the unit isomorphisms of `F`. -/
+/-- The morphism of the fibre over {lean}`U` corresponding to a section over the terminal object
+{lean}`Over.mk (𝟙 U)` is the morphism given by that section, up to the unit isomorphisms of
+{lean}`F`. -/
 lemma sheafifyPresheafHomEquiv_mkId (M N : F.obj (.mk (op U)))
     (s : (sheafify (J.over U) (F.presheafHom M N)).obj (op (Over.mk (𝟙 U)))) :
     sheafifyPresheafHomEquiv J M N (Over.mk (𝟙 U)) s =
@@ -344,7 +372,7 @@ lemma sheafifyPresheafHomEquiv_mkId (M N : F.obj (.mk (op U)))
   -- over `U`, which are the same object.
   rfl
 
-/-- The pullback functors are compatible with the comparison functors `toFiber`. -/
+/-- The pullback functors are compatible with the comparison functors {name}`toFiber`. -/
 lemma Fiber.pullbackHom_toFiber_map (f : V ⟶ U) {M N : F.obj (.mk (op U))} (φ : M ⟶ N) :
     Fiber.pullbackHom f ((toFiber J F U).map φ) =
       (toFiber J F V).map ((F.map f.op.toLoc).toFunctor.map φ) :=
@@ -353,7 +381,7 @@ lemma Fiber.pullbackHom_toFiber_map (f : V ⟶ U) {M N : F.obj (.mk (op U))} (φ
 
 variable (J F) in
 /-- The unit isomorphisms of the pullback functors of the Hom-sheafification, given by the unit
-isomorphisms of `F`. -/
+isomorphisms of {lean}`F`. -/
 def Fiber.pullbackId (U : C) [HasSheafify (J.over U) (Type v')]
     [(J.over U).WEqualsLocallyBijective (Type v')] : Fiber.pullback J F (𝟙 U) ≅ 𝟭 (Fiber J F U) :=
   NatIso.ofComponents (fun M ↦ (toFiber J F U).mapIso
@@ -382,7 +410,7 @@ lemma Fiber.pullbackId_inv_app (U : C) [HasSheafify (J.over U) (Type v')]
 
 variable (J F) in
 /-- The composition isomorphisms of the pullback functors of the Hom-sheafification, given by the
-composition isomorphisms of `F`. -/
+composition isomorphisms of {lean}`F`. -/
 def Fiber.pullbackComp {W : C} [HasSheafify (J.over W) (Type v')]
     [(J.over W).WEqualsLocallyBijective (Type v')] (f : V ⟶ U) (g : W ⟶ V) (gf : W ⟶ U)
     (h : g ≫ f = gf) :
@@ -425,9 +453,10 @@ section pseudofunctor
 variable [∀ U : C, HasSheafify (J.over U) (Type v')]
   [∀ U : C, (J.over U).WEqualsLocallyBijective (Type v')] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'})
 
-/-- The fibres of the Hom-sheafification of `F`, with their pullback functors and the comparison
-functors `toFiber`, as an extension of `F` along essentially surjective functors. The unit and
-composition isomorphisms are the images under `toFiber` of those of `F`. -/
+/-- The fibres of the Hom-sheafification of {lean}`F`, with their pullback functors and the
+comparison functors {name}`toFiber`, as an extension of {lean}`F` along essentially surjective
+functors. The unit and composition isomorphisms are the images under {name}`toFiber` of those of
+{lean}`F`. -/
 -- The body is exposed so that the fibres and pullback functors are definitionally `Fiber J F U`
 -- and `Fiber.pullback`, as needed to state the component formulas below.
 @[expose] def essSurjExtension : F.EssSurjExtension :=
@@ -445,31 +474,31 @@ composition isomorphisms are the images under `toFiber` of those of `F`. -/
     (fun _ _ _ f g fg h x ↦ heq_of_eq
       (Fiber.pullbackComp_hom_app f.unop g.unop fg.unop (by rw [← h]; rfl) (Fiber.mk x)))
 
-/-- The values of `essSurjExtension` are the fibres `Fiber`. -/
+/-- The values of {name}`essSurjExtension` are the fibres {name}`Fiber`. -/
 @[simp]
 lemma essSurjExtension_obj (U : Cᵒᵖ) :
     (essSurjExtension J F).obj U = Cat.of (Fiber J F U.unop) :=
   Pseudofunctor.EssSurjExtension.ofStrict_obj ..
 
-/-- The functors from the fibres of `F` are the comparison functors. -/
+/-- The functors from the fibres of {lean}`F` are the comparison functors. -/
 @[simp]
 lemma essSurjExtension_toObj (U : Cᵒᵖ) :
     (essSurjExtension J F).toObj U = toFiber J F U.unop :=
   Pseudofunctor.EssSurjExtension.ofStrict_toObj ..
 
-/-- The functors of `essSurjExtension` are the pullback functors. -/
+/-- The functors of {name}`essSurjExtension` are the pullback functors. -/
 @[simp]
 lemma essSurjExtension_map {U V : Cᵒᵖ} (f : U ⟶ V) :
     (essSurjExtension J F).map f = Fiber.pullback J F f.unop :=
   Pseudofunctor.EssSurjExtension.ofStrict_map ..
 
-/-- The unit isomorphisms of `essSurjExtension` are those of the pullback functors. -/
+/-- The unit isomorphisms of {name}`essSurjExtension` are those of the pullback functors. -/
 @[simp]
 lemma essSurjExtension_mapId (U : Cᵒᵖ) :
     (essSurjExtension J F).mapId U = Fiber.pullbackId J F U.unop :=
   Pseudofunctor.EssSurjExtension.ofStrict_mapId ..
 
-/-- The composition isomorphisms of `essSurjExtension` are those of the pullback functors. -/
+/-- The composition isomorphisms of {name}`essSurjExtension` are those of the pullback functors. -/
 @[simp]
 lemma essSurjExtension_mapComp {U V W : Cᵒᵖ} (f : U ⟶ V) (g : V ⟶ W) (fg : U ⟶ W)
     (h : f ≫ g = fg) :
@@ -477,41 +506,43 @@ lemma essSurjExtension_mapComp {U V W : Cᵒᵖ} (f : U ⟶ V) (g : V ⟶ W) (fg
       Fiber.pullbackComp J F f.unop g.unop fg.unop (by rw [← h]; rfl) :=
   Pseudofunctor.EssSurjExtension.ofStrict_mapComp ..
 
-/-- The comparison isomorphisms of `essSurjExtension` are identities. -/
+/-- The comparison isomorphisms of {name}`essSurjExtension` are identities. -/
 @[simp]
 lemma essSurjExtension_toObjIso_hom_app {U V : Cᵒᵖ} (f : U ⟶ V) (x : F.obj (.mk U)) :
     ((essSurjExtension J F).toObjIso f).hom.app x = 𝟙 _ :=
   (Pseudofunctor.EssSurjExtension.ofStrict_toObjIso_hom_app ..).trans (eqToHom_refl _ _)
 
-/-- The inverse comparison isomorphisms of `essSurjExtension` are identities. -/
+/-- The inverse comparison isomorphisms of {name}`essSurjExtension` are identities. -/
 @[simp]
 lemma essSurjExtension_toObjIso_inv_app {U V : Cᵒᵖ} (f : U ⟶ V) (x : F.obj (.mk U)) :
     ((essSurjExtension J F).toObjIso f).inv.app x = 𝟙 _ :=
   (Pseudofunctor.EssSurjExtension.ofStrict_toObjIso_inv_app ..).trans (eqToHom_refl _ _)
 
-/-- The Hom-sheafification of a pseudofunctor `F` for a Grothendieck topology `J`: its fibre over
-`U` is `Fiber J F U`, whose morphisms are the sections over the terminal object of the
-sheafifications of the presheaves of morphisms of `F`. Its pullback functors are those of `F`
-on objects and restrict sheafified sections on morphisms (`Fiber.pullback`). The unit and
-composition isomorphisms are the images under `toFiber` of those of `F` (`Fiber.pullbackId`,
-`Fiber.pullbackComp`). It is a prestack (`isPrestack_prestackification`), and its presheaves of
-morphisms are the sheafifications of those of `F` (`prestackificationPresheafHomIso`). -/
+/-- The Hom-sheafification of a pseudofunctor {lean}`F` for a Grothendieck topology {lean}`J`: its
+fibre over $`U` is {name (full := TauCeti.Stack.Prestackification.Fiber)}`Fiber` of $`J`, $`F` and
+$`U`, whose morphisms are the sections over the terminal object of the sheafifications of the
+presheaves of morphisms of {lean}`F`. Its pullback functors are those of {lean}`F` on objects and
+restrict sheafified sections on morphisms ({name}`Fiber.pullback`). The unit and composition
+isomorphisms are the images under {name}`toFiber` of those of {lean}`F` ({name}`Fiber.pullbackId`,
+{name}`Fiber.pullbackComp`). It is a prestack ({forward}`isPrestack_prestackification`), and its
+presheaves of morphisms are the sheafifications of those of {lean}`F`
+({forward}`prestackificationPresheafHomIso`). -/
 @[expose] def prestackification : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'} :=
   (essSurjExtension J F).pseudofunctor
 
-/-- The fibre of the Hom-sheafification over `U` is `Fiber J F U.as.unop`. -/
+/-- The fibre of the Hom-sheafification over {lean}`U` is {lean}`Fiber J F U.as.unop`. -/
 @[simp]
 lemma prestackification_obj (U : LocallyDiscrete Cᵒᵖ) :
     (prestackification J F).obj U = Cat.of (Fiber J F U.as.unop) :=
   ((essSurjExtension J F).pseudofunctor_obj U).trans (essSurjExtension_obj ..)
 
-/-- The pullback functors of the Hom-sheafification are the functors `Fiber.pullback`. -/
+/-- The pullback functors of the Hom-sheafification are the functors {name}`Fiber.pullback`. -/
 @[simp]
 lemma prestackification_map_toFunctor {U V : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V) :
     ((prestackification J F).map f).toFunctor = Fiber.pullback J F f.as.unop :=
   ((essSurjExtension J F).pseudofunctor_map_toFunctor f).trans (essSurjExtension_map ..)
 
-/-- The unit isomorphisms of the Hom-sheafification are the images of those of `F`. -/
+/-- The unit isomorphisms of the Hom-sheafification are the images of those of {lean}`F`. -/
 @[simp]
 lemma prestackification_mapId_hom_toNatTrans_app (U : LocallyDiscrete Cᵒᵖ)
     (M : Fiber J F U.as.unop) :
@@ -522,7 +553,7 @@ lemma prestackification_mapId_hom_toNatTrans_app (U : LocallyDiscrete Cᵒᵖ)
     ((congrArg (fun e : Fiber.pullback J F (𝟙 U.as.unop) ≅ 𝟭 _ ↦ e.hom.app M)
       (essSurjExtension_mapId J F U.as)).trans (Fiber.pullbackId_hom_app U.as.unop M))
 
-/-- The inverse unit isomorphisms of the Hom-sheafification are the images of those of `F`. -/
+/-- The inverse unit isomorphisms of the Hom-sheafification are the images of those of {lean}`F`. -/
 @[simp]
 lemma prestackification_mapId_inv_toNatTrans_app (U : LocallyDiscrete Cᵒᵖ)
     (M : Fiber J F U.as.unop) :
@@ -533,8 +564,8 @@ lemma prestackification_mapId_inv_toNatTrans_app (U : LocallyDiscrete Cᵒᵖ)
     ((congrArg (fun e : Fiber.pullback J F (𝟙 U.as.unop) ≅ 𝟭 _ ↦ e.inv.app M)
       (essSurjExtension_mapId J F U.as)).trans (Fiber.pullbackId_inv_app U.as.unop M))
 
-/-- The comparison isomorphisms `mapComp'` of the Hom-sheafification are the images of those of
-`F`. -/
+/-- The comparison isomorphisms {name}`mapComp'` of the Hom-sheafification are the images of those
+of {lean}`F`. -/
 @[simp]
 lemma prestackification_mapComp'_hom_toNatTrans_app {U V W : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V)
     (g : V ⟶ W) (fg : U ⟶ W) (h : f ≫ g = fg) (M : Fiber J F U.as.unop) :
@@ -542,8 +573,8 @@ lemma prestackification_mapComp'_hom_toNatTrans_app {U V W : LocallyDiscrete C�
       (toFiber J F W.as.unop).map ((F.mapComp' f g fg h).hom.toNatTrans.app M.obj) :=
   (essSurjExtension J F).pseudofunctor_mapComp'_hom_toNatTrans_app f g fg h M
 
-/-- The inverse comparison isomorphisms `mapComp'` of the Hom-sheafification are the images of
-those of `F`. -/
+/-- The inverse comparison isomorphisms {name}`mapComp'` of the Hom-sheafification are the images of
+those of {lean}`F`. -/
 @[simp]
 lemma prestackification_mapComp'_inv_toNatTrans_app {U V W : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V)
     (g : V ⟶ W) (fg : U ⟶ W) (h : f ≫ g = fg) (M : Fiber J F U.as.unop) :
@@ -551,32 +582,34 @@ lemma prestackification_mapComp'_inv_toNatTrans_app {U V W : LocallyDiscrete C�
       (toFiber J F W.as.unop).map ((F.mapComp' f g fg h).inv.toNatTrans.app M.obj) :=
   (essSurjExtension J F).pseudofunctor_mapComp'_inv_toNatTrans_app f g fg h M
 
-/-- The strong transformation from `F` to its Hom-sheafification, with components the comparison
-functors `toFiber` and identity naturality isomorphisms. -/
+/-- The strong transformation from {lean}`F` to its Hom-sheafification, with components the
+comparison functors {name}`toFiber` and identity naturality isomorphisms. -/
 @[expose] def toPrestackification : StrongTrans F (prestackification J F) :=
   (essSurjExtension J F).strongTrans
 
-/-- The component of `toPrestackification` at `U` is the comparison functor `toFiber`. -/
+/-- The component of {name}`toPrestackification` at $`U` is the comparison functor {name}`toFiber`.
+-/
 @[simp]
 lemma toPrestackification_app_toFunctor (a : LocallyDiscrete Cᵒᵖ) :
     ((toPrestackification J F).app a).toFunctor = toFiber J F a.as.unop :=
   ((essSurjExtension J F).strongTrans_app_toFunctor a).trans (essSurjExtension_toObj ..)
 
-/-- The naturality isomorphisms of `toPrestackification` are identities. -/
+/-- The naturality isomorphisms of {name}`toPrestackification` are identities. -/
 @[simp]
 lemma toPrestackification_naturality_hom_toNatTrans_app {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
     (M : F.obj a) : ((toPrestackification J F).naturality f).hom.toNatTrans.app M = 𝟙 _ :=
   ((essSurjExtension J F).strongTrans_naturality_hom_toNatTrans_app f M).trans
     (essSurjExtension_toObjIso_hom_app ..)
 
-/-- The inverse naturality isomorphisms of `toPrestackification` are identities. -/
+/-- The inverse naturality isomorphisms of {name}`toPrestackification` are identities. -/
 @[simp]
 lemma toPrestackification_naturality_inv_toNatTrans_app {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
     (M : F.obj a) : ((toPrestackification J F).naturality f).inv.toNatTrans.app M = 𝟙 _ :=
   ((essSurjExtension J F).strongTrans_naturality_inv_toNatTrans_app f M).trans
     (essSurjExtension_toObjIso_inv_app ..)
 
-/-- On morphisms between pullbacks, `toPrestackification` is the comparison functor `toFiber`. -/
+/-- On morphisms between pullbacks, {name}`toPrestackification` is the comparison functor
+{name}`toFiber`. -/
 @[simp]
 lemma toPrestackification_mapPullHom
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄ ⦃Y : C⦄
@@ -589,24 +622,24 @@ lemma toPrestackification_mapPullHom
   -- with the pullbacks in the Hom-sheafification.
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-/-- The presheaves of morphisms of the Hom-sheafification of `F` are the sheafifications of the
-presheaves of morphisms of `F`. -/
+/-- The presheaves of morphisms of the Hom-sheafification of {lean}`F` are the sheafifications of
+the presheaves of morphisms of {lean}`F`. -/
 def prestackificationPresheafHomIso {U : C} (M N : F.obj (.mk (op U))) :
     sheafify (J.over U) (F.presheafHom M N) ≅
       (prestackification J F).presheafHom (S := U) (Fiber.mk (J := J) M) (Fiber.mk (J := J) N) :=
   (essSurjExtension J F).presheafHomIso _ _ _ (fun T ↦ sheafifyPresheafHomEquiv J M N T)
     fun p t ↦ toFiber_map_comp_pullbackHom_sheafifyPresheafHomEquiv_comp M N p t
 
-/-- The components of `prestackificationPresheafHomIso` are the bijections
-`sheafifyPresheafHomEquiv`. -/
+/-- The components of {name}`prestackificationPresheafHomIso` are the bijections
+{name}`sheafifyPresheafHomEquiv`. -/
 @[simp]
 lemma prestackificationPresheafHomIso_hom_app_apply {U : C} (M N : F.obj (.mk (op U)))
     (T : (Over U)ᵒᵖ) (t : (sheafify (J.over U) (F.presheafHom M N)).obj T) :
     (prestackificationPresheafHomIso J F M N).hom.app T t =
       sheafifyPresheafHomEquiv J M N T.unop t := (rfl)
 
-/-- The components of the inverse of `prestackificationPresheafHomIso` are the inverses of the
-bijections `sheafifyPresheafHomEquiv`. -/
+/-- The components of the inverse of {name}`prestackificationPresheafHomIso` are the inverses of the
+bijections {name}`sheafifyPresheafHomEquiv`. -/
 @[simp]
 lemma prestackificationPresheafHomIso_inv_app_apply {U : C} (M N : F.obj (.mk (op U)))
     (T : (Over U)ᵒᵖ)
@@ -615,15 +648,15 @@ lemma prestackificationPresheafHomIso_inv_app_apply {U : C} (M N : F.obj (.mk (o
     (prestackificationPresheafHomIso J F M N).inv.app T φ =
       (sheafifyPresheafHomEquiv J M N T.unop).symm φ := (rfl)
 
-/-- The Hom-sheafification of `F` is a prestack for `J`: its presheaves of morphisms are
-sheafifications (`prestackificationPresheafHomIso`). -/
+/-- The Hom-sheafification of {lean}`F` is a prestack for {lean}`J`: its presheaves of morphisms are
+sheafifications ({name}`prestackificationPresheafHomIso`). -/
 instance isPrestack_prestackification : (prestackification J F).IsPrestack J :=
   (essSurjExtension J F).isPrestack J fun M N ↦
     (Presheaf.isSheaf_of_iso_iff (prestackificationPresheafHomIso J F M N)).1
       ((presheafToSheaf (J.over _) (Type v')).obj _).property
 
 /-- The comparison with the Hom-sheafification is locally full: the morphisms of the
-Hom-sheafification are locally given by morphisms of `F`. -/
+Hom-sheafification are locally given by morphisms of {lean}`F`. -/
 instance isLocallyFull_toPrestackification : (toPrestackification J F).IsLocallyFull J where
   exists_covering_lift {U M N} z := by
     obtain ⟨R, hR, h⟩ := J.exists_mem_forall_mkIdTerminal_from (Presheaf.imageSieve_mem (J.over U)
@@ -636,8 +669,8 @@ instance isLocallyFull_toPrestackification : (toPrestackification J F).IsLocally
         ((congrArg (sheafifyPresheafHomEquiv J M N (Over.mk f)) hy).trans
           (Fiber.pullbackHom_eq_sheafifyPresheafHomEquiv f z).symm))⟩
 
-/-- The comparison with the Hom-sheafification is locally faithful: morphisms of `F` with the same
-image in the Hom-sheafification agree locally. -/
+/-- The comparison with the Hom-sheafification is locally faithful: morphisms of {lean}`F` with the
+same image in the Hom-sheafification agree locally. -/
 instance isLocallyFaithful_toPrestackification :
     (toPrestackification J F).IsLocallyFaithful J where
   exists_covering_map_eq {U M N} y y' hy := by
@@ -666,8 +699,8 @@ instance isEquivalence_toPrestackification_app [F.IsPrestack J] (a : LocallyDisc
   exact (toFiberEquivalence J F a.as.unop).isEquivalence_functor
 
 open scoped Pseudofunctor.StrongTrans in
-/-- For a prestack `F`, the strong transformation from `F` to its Hom-sheafification is an
-equivalence of pseudofunctors, with components the equivalences `toFiberEquivalence`. -/
+/-- For a prestack {lean}`F`, the strong transformation from {lean}`F` to its Hom-sheafification is
+an equivalence of pseudofunctors, with components the equivalences {name}`toFiberEquivalence`. -/
 def toPrestackificationEquivalence [F.IsPrestack J] :
     Bicategory.Equivalence F (prestackification J F) :=
   (toPrestackification J F).equivalenceOfIsEquivalence

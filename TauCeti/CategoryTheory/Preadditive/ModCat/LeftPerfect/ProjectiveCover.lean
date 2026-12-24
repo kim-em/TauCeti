@@ -28,9 +28,10 @@ set_option doc.verso true
 /-!
 # Projective covers over left perfect categories
 
-Over an essentially small left perfect preadditive category $`C`, every module `M : ModCat C` has a
-projective cover. Write $`J(C)` for the radical of $`C`. Since $`J(C)` is T-nilpotent, Nakayama's
-lemma for all modules makes $`J(C) \cdot M` superfluous in $`M`, so the projection
+Over an essentially small left perfect preadditive category $`C`, every module
+{forward_lean (ns := TauCeti)}`(M : ModCat C)` has a projective cover. Write $`J(C)` for the radical
+of $`C`. Since $`J(C)` is T-nilpotent, Nakayama's lemma for all modules makes $`J(C) \cdot M`
+superfluous in $`M`, so the projection
 $`M \longrightarrow M / J(C) \cdot M` is an essential epimorphism and a projective cover of
 $`M / J(C) \cdot M` lifts to one of $`M`. As $`C` is semilocal, $`M / J(C) \cdot M` is a coproduct
 of simple modules $`S i`, and as $`C` is semiperfect each $`S i` has a projective cover
@@ -65,8 +66,9 @@ $`J(C) \cdot M = M` then shows $`M = 0`, which is T-nilpotence of $`J(C)`.
   semisimple module has a projective cover, then $`C` is left perfect.
 * {forward}`TauCeti.IsLeftPerfectRing.exists_isProjectiveCover`: every left module, in any universe,
   over a left perfect ring has a projective cover. This is the case of the one-object category
-  `SingleObj Aᵐᵒᵖ`, whose modules are the left $`A`-modules; to reach a module in a universe other
-  than that of $`A`, the ring and the module are both lifted to a common universe.
+  {forward_lean (ns := CategoryTheory)}`SingleObj Aᵐᵒᵖ`, whose modules are the left $`A`-modules; to
+  reach a module in a universe other than that of $`A`, the ring and the module are both lifted to a
+  common universe.
 
 ## References
 

@@ -9,83 +9,98 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.Tactic.Ring
 public import TauCeti.CategoryTheory.Shift.Periodicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit categories of integral shifts
 
-Let `D` be a preadditive category with an additive `ℤ`-shift and let `n : ℤ`. The orbit
-category `D/[n]` has the objects of `D` and hom groups
+Let $`D` be a preadditive category with an additive $`\mathbb{Z}`-shift and let $`n : \mathbb{Z}`.
+The orbit category $`D/[n]` has the objects of $`D` and hom groups
 
-`Hom_{D/[n]}(X, Y) = ⨁_{j : ℤ} Hom_D(X, Y⟦n * j⟧)`.
+$`\operatorname{Hom}_{D/[n]}(X, Y) = \bigoplus_{j \in \mathbb{Z}} \operatorname{Hom}_D(X, Y[n \cdot j])`.
 
-Homogeneous pieces `f : X ⟶ Y⟦n * i⟧` and `g : Y ⟶ Z⟦n * j⟧` compose to
-`f ≫ g⟦n * i⟧' ≫ (Z⟦n * j⟧⟦n * i⟧ ≅ Z⟦n * (i + j)⟧)`, which is the composition
-`ShiftedHom.comp` of shifted morphisms; composition is extended biadditively to the direct
-sums. The coherence of `shiftFunctorAdd'` makes this associative.
+Homogeneous pieces $`f \colon X \to Y[n \cdot i]` and $`g \colon Y \to Z[n \cdot j]` compose to
+$`f \gg g[n \cdot i]' \gg (Z[n \cdot j][n \cdot i] \cong Z[n \cdot (i + j)])`, which is the
+composition {name (full := CategoryTheory.ShiftedHom.comp)}`ShiftedHom.comp` of shifted morphisms;
+composition is extended biadditively to the direct sums. The coherence of
+{name (full := CategoryTheory.shiftFunctorAdd')}`shiftFunctorAdd'` makes this associative.
 
 This file constructs the orbit category with its preadditive structure, the additive and
-faithful projection `D ⥤ D/[n]` (the identity on objects and the degree-zero inclusion on
-morphisms), and the periodicity isomorphism `[n] ⋙ π ≅ π`. Its component at `X` is the
-identity of `X⟦n⟧`, read as a morphism `X⟦n⟧ ⟶ X` of degree `1`, with inverse in degree `-1`.
-More generally `X⟦n * i⟧ ≅ X` in `D/[n]` for every `i`.
+faithful projection $`D \to D/[n]` (the identity on objects and the degree-zero inclusion on
+morphisms), and the periodicity isomorphism $`[n] \ggg \pi \cong \pi`. Its component at $`X` is the
+identity of $`X[n]`, read as a morphism $`X[n] \to X` of degree $`1`, with inverse in degree $`-1`.
+More generally $`X[n \cdot i] \cong X` in $`D/[n]` for every $`i`.
 
 It also proves the existence and uniqueness-up-to-isomorphism parts of Keller's 2-universal
-property. An additive functor `G : D ⥤ E` to a preadditive category with a periodicity isomorphism
-`φ : [n] ⋙ G ≅ G` descends to `lift G φ : D/[n] ⥤ E`, which sends a homogeneous piece
-`f : X ⟶ Y⟦n * i⟧` to `G.map f` followed by the `i`-th power of `φ` at `Y`
-(`CategoryTheory.Iso.periodicityZPow`). The descent restricts to `G` along the projection and
-carries the periodicity isomorphism of the projection to `φ`, and every additive functor with
-these two properties is isomorphic to it.
+property. An additive functor $`G \colon D \to E` to a preadditive category with a periodicity
+isomorphism $`\varphi \colon [n] \ggg G \cong G` descends to
+{forward_lean (ns := TauCeti.OrbitCategory)}`lift G φ`, a functor $`D/[n] \to E`,, which sends a
+homogeneous piece $`f \colon X \to Y[n \cdot i]` to $`G(f)` followed by the $`i`-th power of
+$`\varphi` at $`Y` ({name}`CategoryTheory.Iso.periodicityZPow`). The descent restricts to $`G` along
+the projection and carries the periodicity isomorphism of the projection to $`\varphi`, and every
+additive functor with these two properties is isomorphic to it.
 
-Descent is compatible with composition. Postcomposing `lift G φ` with an additive functor `H`
-gives the descent of `G ⋙ H`. An additive functor `F : D ⥤ D'` commuting with the shifts induces
-`map F : D/[n] ⥤ D'/[n]`, the descent of `F ⋙ projection` along `mapPeriodicity F`; if `F ⋙ G' ≅ G`
-compatibly with periodicity isomorphisms, then `map F` followed by the descent of `G'` is the
-descent of `G`. This compares orbit functors defined on different categories, such as a homotopy
-category and its localization. On orbit hom groups `map F` is the direct sum of the maps
-`f ↦ f.map F` on homogeneous pieces, so it is bijective exactly when these are.
+Descent is compatible with composition. Postcomposing $`\operatorname{lift}(G, \varphi)` with an
+additive functor $`H` gives the descent of $`G \ggg H`. An additive functor $`F \colon D \to D'`
+commuting with the shifts induces {forward_lean (ns := TauCeti.OrbitCategory)}`map F`, a functor
+$`D/[n] \to D'/[n]`,, the descent of {forward}`TauCeti.OrbitCategory.projection` precomposed with
+$`F` along {forward}`TauCeti.OrbitCategory.mapPeriodicity` of $`F`; if $`F \ggg G' \cong G`
+compatibly with periodicity isomorphisms, then {forward}`TauCeti.OrbitCategory.map` of $`F` followed
+by the descent of $`G'` is the descent of $`G`. This compares orbit functors defined on different
+categories, such as a homotopy category and its localization. On orbit hom groups
+{forward}`TauCeti.OrbitCategory.map` of $`F` is the direct sum of the maps
+$`f \mapsto \operatorname{map}(f, F)` ({name}`CategoryTheory.ShiftedHom.map`) on homogeneous pieces,
+so it is bijective exactly when these are.
 
-The orbit category is constructed rather than axiomatized: its hom groups are the displayed
-direct sums, so additive maps out of them are determined by their values on homogeneous
-pieces (`DirectSum.addHom_ext`, with `TauCeti.OrbitCategory.homOf_def`). Keller and Stai use it
-to compare bounded derived categories with periodic derived categories.
+The orbit category is constructed rather than axiomatized: its hom groups are the displayed direct
+sums, so additive maps out of them are determined by their values on homogeneous pieces
+({name}`DirectSum.addHom_ext`, with {forward}`TauCeti.OrbitCategory.homOf_def`). Keller and Stai use
+it to compare bounded derived categories with periodic derived categories.
 
 ## Main definitions
 
-* `TauCeti.OrbitCategory D n`: the orbit category `D/[n]`.
-* `TauCeti.OrbitCategory.homOf`: the inclusion of a homogeneous piece into an orbit hom group.
-* `TauCeti.OrbitCategory.projection`: the projection functor `D ⥤ D/[n]`.
-* `TauCeti.OrbitCategory.shiftNatIso`: the isomorphism `[n * i] ⋙ π ≅ π`.
-* `TauCeti.OrbitCategory.periodicity`: the periodicity isomorphism `[n] ⋙ π ≅ π`.
-* `TauCeti.OrbitCategory.lift`: the descent of an additive functor with a periodicity
+* {forward}`TauCeti.OrbitCategory` $`D` $`n`: the orbit category $`D/[n]`.
+* {forward}`TauCeti.OrbitCategory.homOf`: the inclusion of a homogeneous piece into an orbit hom
+  group.
+* {forward}`TauCeti.OrbitCategory.projection`: the projection functor $`D \to D/[n]`.
+* {forward}`TauCeti.OrbitCategory.shiftNatIso`: the isomorphism $`[n \cdot i] \ggg \pi \cong \pi`.
+* {forward}`TauCeti.OrbitCategory.periodicity`: the periodicity isomorphism
+  $`[n] \ggg \pi \cong \pi`.
+* {forward}`TauCeti.OrbitCategory.lift`: the descent of an additive functor with a periodicity
   isomorphism.
-* `TauCeti.OrbitCategory.liftMap`: the additive action of the descent on orbit hom groups.
-* `TauCeti.OrbitCategory.projectionCompLift`: the descent restricts to the original functor.
-* `TauCeti.OrbitCategory.isoLift`: any additive functor restricting to `G` compatibly with the
-  periodicity isomorphisms is isomorphic to the descent.
-* `TauCeti.OrbitCategory.liftCompIso`: `lift G φ ⋙ H` is the descent of `G ⋙ H`.
-* `TauCeti.OrbitCategory.map`: the functor `D/[n] ⥤ D'/[n]` induced by a functor commuting
-  with the shifts.
-* `TauCeti.OrbitCategory.mapCompLiftIso`: descent along the induced functor `map F`.
+* {forward}`TauCeti.OrbitCategory.liftMap`: the additive action of the descent on orbit hom groups.
+* {forward}`TauCeti.OrbitCategory.projectionCompLift`: the descent restricts to the original
+  functor.
+* {forward}`TauCeti.OrbitCategory.isoLift`: any additive functor restricting to $`G` compatibly with
+  the periodicity isomorphisms is isomorphic to the descent.
+* {forward}`TauCeti.OrbitCategory.liftCompIso`: $`\operatorname{lift}(G, \varphi) \ggg H` is the
+  descent of $`G \ggg H`.
+* {forward}`TauCeti.OrbitCategory.map`: the functor $`D/[n] \to D'/[n]` induced by a functor
+  commuting with the shifts.
+* {forward}`TauCeti.OrbitCategory.mapCompLiftIso`: descent along the induced functor
+  {forward}`TauCeti.OrbitCategory.map` of $`F`.
 
 ## Main results
 
-* `TauCeti.OrbitCategory.homOf_comp_homOf`: homogeneous pieces compose by `ShiftedHom.comp`.
-* `TauCeti.OrbitCategory.lift_map_homOf`: the descent on homogeneous pieces.
-* `TauCeti.OrbitCategory.lift_map_periodicity_hom_app`: the descent carries the periodicity
-  isomorphism of the projection to `φ`.
-* `TauCeti.OrbitCategory.essImage_lift`: the descent has the same essential image as `G`.
-* `TauCeti.OrbitCategory.map_map_homOf`: the induced functor on homogeneous pieces.
-* `TauCeti.OrbitCategory.map_map_periodicity_hom_app`: the induced functor carries the
+* {forward}`TauCeti.OrbitCategory.homOf_comp_homOf`: homogeneous pieces compose by
+  {name (full := CategoryTheory.ShiftedHom.comp)}`ShiftedHom.comp`.
+* {forward}`TauCeti.OrbitCategory.lift_map_homOf`: the descent on homogeneous pieces.
+* {forward}`TauCeti.OrbitCategory.lift_map_periodicity_hom_app`: the descent carries the periodicity
+  isomorphism of the projection to $`\varphi`.
+* {forward}`TauCeti.OrbitCategory.essImage_lift`: the descent has the same essential image as $`G`.
+* {forward}`TauCeti.OrbitCategory.map_map_homOf`: the induced functor on homogeneous pieces.
+* {forward}`TauCeti.OrbitCategory.map_map_periodicity_hom_app`: the induced functor carries the
   periodicity isomorphism of the projection to the shift comparison followed by periodicity.
-* `TauCeti.OrbitCategory.map_map_bijective_iff`: the induced functor is bijective on orbit
-  morphisms exactly when `F` is bijective on shifted morphisms of every multiple of `n`.
+* {forward}`TauCeti.OrbitCategory.map_map_bijective_iff`: the induced functor is bijective on orbit
+  morphisms exactly when $`F` is bijective on shifted morphisms of every multiple of $`n`.
 
 ## References
 
-* B. Keller, *On triangulated orbit categories*, Documenta Mathematica **10** (2005),
+* B. Keller, _On triangulated orbit categories_, Documenta Mathematica *10* (2005),
   551–581, Section 1.
-* T. Stai, *The triangulated hull of periodic complexes*, Mathematical Research Letters **25**
+* T. Stai, _The triangulated hull of periodic complexes_, Mathematical Research Letters *25*
   (2018), 199–236, Section 3.3.
 -/
 
@@ -103,12 +118,12 @@ open CategoryTheory Category
 
 namespace TauCeti
 
-/-- The orbit category `D/[n]` of a category with an integral shift. Its objects are those of
-`D`; the wrapper keeps the orbit category and `D` apart for instance resolution. The morphisms
-are constructed in the `Category` instance below, when `D` is preadditive with an additive
-shift. -/
+/-- The orbit category $`D/[n]` of a category with an integral shift. Its objects are those of
+{lean}`D`; the wrapper keeps the orbit category and {lean}`D` apart for instance resolution. The
+morphisms are constructed in the {name}`Category` instance below, when {lean}`D` is preadditive with
+an additive shift. -/
 structure OrbitCategory (D : Type u) [Category.{v} D] (n : ℤ) where
-  /-- The underlying object of `D`. -/
+  /-- The underlying object of {lean}`D`. -/
   obj : D
 
 namespace OrbitCategory
@@ -116,7 +131,7 @@ namespace OrbitCategory
 variable {D : Type u} [Category.{v} D] [Preadditive D] [HasShift D ℤ]
   [∀ a : ℤ, (shiftFunctor D a).Additive] {n : ℤ}
 
-/-- The orbit hom group `⨁_{j : ℤ} Hom_D(X, Y⟦n * j⟧)`. -/
+/-- The orbit hom group $`\bigoplus_{j \in \mathbb{Z}} \operatorname{Hom}_D(X, Y[n \cdot j])`. -/
 abbrev Hom (X Y : OrbitCategory D n) : Type v :=
   DirectSum ℤ fun j : ℤ ↦ ShiftedHom X.obj Y.obj (n * j)
 
@@ -179,13 +194,14 @@ instance : Preadditive (OrbitCategory D n) where
   add_comp _ _ _ f f' g := by simp only [CategoryStruct.comp, map_add, AddMonoidHom.add_apply]
   comp_add _ _ _ f g g' := by simp only [CategoryStruct.comp, map_add]
 
-/-- The inclusion of the homogeneous piece of degree `i`, the morphisms `X ⟶ Y⟦n * i⟧` of `D`,
-into the orbit hom group from `X` to `Y`. -/
+/-- The inclusion of the homogeneous piece of degree {lean}`i`, the morphisms {lean}`X ⟶ Y⟦n * i⟧`
+of {lean}`D`, into the orbit hom group from {lean}`X` to {lean}`Y`. -/
 def homOf {X Y : D} (i : ℤ) :
     ShiftedHom X Y (n * i) →+ ((⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) :=
   DirectSum.of (fun j : ℤ ↦ ShiftedHom X Y (n * j)) i
 
-/-- `homOf i` is the inclusion `DirectSum.of` of the summand of degree `i`. -/
+/-- {lean}`homOf (n := n) (X := X) (Y := Y) i` is the inclusion {name}`DirectSum.of` of the summand
+of degree {lean}`i`. -/
 theorem homOf_def {X Y : D} (i : ℤ) :
     homOf (n := n) (X := X) (Y := Y) i = DirectSum.of (fun j : ℤ ↦ ShiftedHom X Y (n * j)) i := by
   rfl
@@ -198,7 +214,8 @@ theorem toAddMonoid_homOf {X Y : D} {A : Type*} [AddCommMonoid A]
     DirectSum.toAddMonoid φ (homOf i f) = φ i f := by
   rw [homOf_def, DirectSum.toAddMonoid_of]
 
-/-- Homogeneous pieces compose by `ShiftedHom.comp`, landing in any degree `k` with `i + j = k`. -/
+/-- Homogeneous pieces compose by {name}`ShiftedHom.comp`, landing in any degree {lean}`k` with
+$`i + j = k`. -/
 theorem homOf_comp_homOf_eq {X Y Z : D} {i j k : ℤ} (h : i + j = k)
     (f : ShiftedHom X Y (n * i)) (g : ShiftedHom Y Z (n * j)) :
     (homOf i f ≫ homOf j g : (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Z⟩) =
@@ -206,7 +223,7 @@ theorem homOf_comp_homOf_eq {X Y Z : D} {i j k : ℤ} (h : i + j = k)
   of_comp_of (X := ⟨X⟩) (Y := ⟨Y⟩) (Z := ⟨Z⟩) h f g
 
 /-- Homogeneous pieces compose by the composition of shifted morphisms, adding degrees. This has
-low priority so that the degree-zero special cases below, which avoid indices `0 + j`, apply
+low priority so that the degree-zero special cases below, which avoid indices $`0 + j`, apply
 first. -/
 @[simp low]
 theorem homOf_comp_homOf {X Y Z : D} {i j : ℤ}
@@ -219,7 +236,7 @@ theorem id_def (X : D) :
     𝟙 (⟨X⟩ : OrbitCategory D n) = homOf 0 (ShiftedHom.mk₀ (n * 0) (by simp) (𝟙 X)) := by
   rfl
 
-/-- Precomposition with a degree-zero piece is composition in `D`. -/
+/-- Precomposition with a degree-zero piece is composition in {lean}`D`. -/
 @[simp]
 theorem homOf_mk₀_comp_homOf {X Y Z : D} {j : ℤ} (f : X ⟶ Y) (g : ShiftedHom Y Z (n * j)) :
     (homOf 0 (ShiftedHom.mk₀ (n * 0) (by simp) f) ≫ homOf j g :
@@ -233,7 +250,7 @@ theorem homOf_comp_homOf_mk₀ {X Y Z : D} {i : ℤ} (f : ShiftedHom X Y (n * i)
       (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Z⟩) = homOf i (f ≫ g⟦n * i⟧') := by
   rw [homOf_comp_homOf_eq (add_zero i), ShiftedHom.comp_mk₀]
 
-/-- The projection `D ⥤ D/[n]`: the identity on objects and the degree-zero inclusion on
+/-- The projection $`D \to D/[n]`: the identity on objects and the degree-zero inclusion on
 morphisms. -/
 -- Reducible so that `projection.obj X` is reducibly `⟨X⟩`: morphisms between projected objects
 -- are then literally sums of the pieces `homOf i f`, and the lemmas about `homOf` apply to them.
@@ -256,9 +273,9 @@ instance : (projection (D := D) (n := n)).Faithful where
 instance : (projection (D := D) (n := n)).EssSurj :=
   Functor.essSurj_of_surj fun X ↦ ⟨X.obj, rfl⟩
 
-/-- For `m = n * i`, the objects `X⟦m⟧` and `X` are isomorphic in the orbit category: the
-identity of `X⟦m⟧` is a homogeneous morphism `X⟦m⟧ ⟶ X` of degree `i`. Its inverse has
-degree `-i`. -/
+/-- For $`m = n \cdot i`, the objects {lean}`X⟦m⟧` and {lean}`X` are isomorphic in the orbit
+category: the identity of {lean}`X⟦m⟧` is a homogeneous morphism {lean}`X⟦m⟧ ⟶ X` of degree
+{lean}`i`. Its inverse has degree $`-i`. -/
 def shiftIso (X : D) (m i : ℤ) (h : n * i = m) :
     (projection (n := n)).obj (X⟦m⟧) ≅ projection.obj X where
   hom := homOf i (eqToHom (by rw [h]))
@@ -296,8 +313,8 @@ theorem shiftIso_inv (X : D) (m i : ℤ) (h : n * i = m) :
       homOf (-i) ((shiftFunctorCompIsoId D m (n * -i) (by rw [← h]; ring)).inv.app X) := by
   rfl
 
-/-- For `m = n * i`, the shift by `m` becomes isomorphic to the identity in the orbit
-category, with components `shiftIso`. -/
+/-- For $`m = n \cdot i`, the shift by {lean}`m` becomes isomorphic to the identity in the orbit
+category, with components {name}`shiftIso`. -/
 def shiftNatIso (m i : ℤ) (h : n * i = m) :
     shiftFunctor D m ⋙ projection (n := n) ≅ projection :=
   NatIso.ofComponents (fun X ↦ shiftIso X m i h) fun f ↦ by
@@ -314,22 +331,23 @@ theorem shiftNatIso_inv_app (m i : ℤ) (h : n * i = m) (X : D) :
     (shiftNatIso m i h).inv.app X = (shiftIso X m i h).inv := by
   rfl
 
-/-- The periodicity isomorphism `[n] ⋙ π ≅ π` of the projection to the orbit category. Its
-component at `X` is the identity of `X⟦n⟧`, viewed as a morphism `X⟦n⟧ ⟶ X` of degree `1`. -/
+/-- The periodicity isomorphism $`[n] \ggg \pi \cong \pi` of the projection to the orbit category.
+Its component at $`X` is the identity of $`X[n]`, viewed as a morphism $`X[n] \to X` of degree $`1`.
+-/
 abbrev periodicity : shiftFunctor D n ⋙ projection (n := n) ≅ projection :=
   shiftNatIso n 1 (mul_one n)
 
-/-- A homogeneous piece `f : X ⟶ Y⟦n * i⟧` is the projection of `f` followed by the shift
-isomorphism `Y⟦n * i⟧ ≅ Y` of the orbit category. -/
+/-- A homogeneous piece {lean}`f : X ⟶ Y⟦n * i⟧` is the projection of {lean}`f` followed by the
+shift isomorphism {lean}`Y⟦n * i⟧ ≅ Y` of the orbit category. -/
 theorem homOf_eq_projection_map_comp_shiftIso_hom {X Y : D} (i : ℤ)
     (f : ShiftedHom X Y (n * i)) :
     (homOf i f : (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) =
       projection.map f ≫ (shiftIso Y (n * i) i rfl).hom := by
   simp
 
-/-- The shift isomorphism of `X⟦n * k⟧` in the orbit category, for `k = i + j`, is the composite
-of the projection of `X⟦n * k⟧ ≅ X⟦n * i⟧⟦n * j⟧` with the shift isomorphisms of `X⟦n * i⟧` and
-of `X`. -/
+/-- The shift isomorphism of {lean}`X⟦n * k⟧` in the orbit category, for $`k = i + j`, is the
+composite of the projection of {lean}`X⟦n * k⟧ ≅ X⟦n * i⟧⟦n * j⟧` with the shift isomorphisms of
+{lean}`X⟦n * i⟧` and of {lean}`X`. -/
 theorem shiftIso_hom_eq_comp (X : D) {m₁ m₂ m i j k : ℤ} (h₁ : n * i = m₁) (h₂ : n * j = m₂)
     (h : n * k = m) (hk : i + j = k) :
     (shiftIso X m k h).hom = projection.map ((shiftFunctorAdd' D m₁ m₂ m
@@ -341,8 +359,8 @@ theorem shiftIso_hom_eq_comp (X : D) {m₁ m₂ m i j k : ℤ} (h₁ : n * i = m
   congr 1
   simp [ShiftedHom.comp]
 
-/-- The shift isomorphism of degree `0` is the projection of the shift isomorphism `X⟦m⟧ ≅ X`
-of `D`, for any `m` with `n * 0 = m`. -/
+/-- The shift isomorphism of degree $`0` is the projection of the shift isomorphism {lean}`X⟦m⟧ ≅ X`
+of {lean}`D`, for any {lean}`m` with $`n \cdot 0 = m`. -/
 theorem shiftIso_zero_hom (X : D) {m : ℤ} (h : n * 0 = m) :
     (shiftIso (n := n) X m 0 h).hom =
       projection.map ((shiftFunctorZero' D m (by rw [← h, mul_zero])).hom.app X) := by
@@ -350,7 +368,7 @@ theorem shiftIso_zero_hom (X : D) {m : ℤ} (h : n * 0 = m) :
   simp [ShiftedHom.mk₀]
 
 /-- Induction principle for morphisms of the orbit category: a property of morphisms that holds
-for `0` and for every homogeneous piece, and is closed under addition, holds for every
+for $`0` and for every homogeneous piece, and is closed under addition, holds for every
 morphism. -/
 @[elab_as_elim]
 theorem hom_induction_on {X Y : OrbitCategory D n} {motive : (X ⟶ Y) → Prop} (f : X ⟶ Y)
@@ -364,22 +382,22 @@ section Lift
 variable {E : Type u'} [Category.{v'} E] [Preadditive E] (G : D ⥤ E) [G.Additive]
   (φ : shiftFunctor D n ⋙ G ≅ G)
 
-/-- The action on morphisms of the descent `lift G φ`: the additive map sending a homogeneous
-piece `f : X ⟶ Y⟦n * i⟧` of degree `i` to `G.map f` followed by the `i`-th power
-`φ.periodicityZPow i` of the periodicity isomorphism at `Y`. -/
+/-- The action on morphisms of the descent {lean}`lift G φ`: the additive map sending a homogeneous
+piece $`f \colon X \to Y[n \cdot i]` of degree $`i` to $`G(f)` followed by the $`i`-th power
+$`\varphi^{i}` of the periodicity isomorphism at {lean}`Y`. -/
 def liftMap (X Y : OrbitCategory D n) : (X ⟶ Y) →+ (G.obj X.obj ⟶ G.obj Y.obj) :=
   DirectSum.toAddMonoid fun i ↦ AddMonoidHom.mk'
     (fun f ↦ G.map f ≫ (φ.periodicityZPow i).hom.app Y.obj) (by simp)
 
-/-- The additive map `liftMap G φ` on a homogeneous piece. -/
+/-- The additive map {lean}`liftMap G φ` on a homogeneous piece. -/
 @[simp]
 theorem liftMap_homOf {X Y : D} (i : ℤ) (f : ShiftedHom X Y (n * i)) :
     liftMap G φ ⟨X⟩ ⟨Y⟩ (homOf i f) = G.map f ≫ (φ.periodicityZPow i).hom.app Y :=
   toAddMonoid_homOf _ i f
 
-/-- Keller's descent of an additive functor `G` with a periodicity isomorphism
-`φ : [n] ⋙ G ≅ G` to the orbit category `D/[n]`. It is `G` on objects, and acts on morphisms by
-`liftMap G φ`. -/
+/-- Keller's descent of an additive functor {lean}`G` with a periodicity isomorphism
+$`\varphi \colon [n] \ggg G \cong G` to the orbit category $`D/[n]`. It is {lean}`G` on objects, and
+acts on morphisms by {lean}`liftMap G φ`. -/
 -- Exposed so that `(lift G φ).obj X` is visibly `G.obj X.obj`: the statements comparing the
 -- descent with `G` (`projectionCompLift`, `lift_map_homOf`) need this to typecheck. Implicitly
 -- reducible, like `CategoryTheory.Quotient.lift`, so that unification of implicit arguments
@@ -415,8 +433,8 @@ def lift : OrbitCategory D n ⥤ E where
 theorem lift_obj (X : OrbitCategory D n) : (lift G φ).obj X = G.obj X.obj := by
   rfl
 
-/-- The descent sends a homogeneous piece `f : X ⟶ Y⟦n * i⟧` to `G.map f` followed by the
-`i`-th power of the periodicity isomorphism at `Y`. -/
+/-- The descent sends a homogeneous piece {lean}`f : X ⟶ Y⟦n * i⟧` to {lean}`G.map f` followed by
+the {lean}`i`-th power of the periodicity isomorphism at {lean}`Y`. -/
 @[simp]
 theorem lift_map_homOf {X Y : D} (i : ℤ) (f : ShiftedHom X Y (n * i)) :
     (lift G φ).map (homOf i f : (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) =
@@ -426,16 +444,16 @@ theorem lift_map_homOf {X Y : D} (i : ℤ) (f : ShiftedHom X Y (n * i)) :
 instance : (lift G φ).Additive where
   map_add {X Y f g} := map_add (liftMap G φ X Y) f g
 
-/-- The descent sends the projection of a morphism `f` of `D` to `G.map f`. -/
+/-- The descent sends the projection of a morphism {lean}`f` of {lean}`D` to {lean}`G.map f`. -/
 theorem lift_map_projection_map {X Y : D} (f : X ⟶ Y) :
     (lift G φ).map (projection.map f) = G.map f := by
   rw [projection_map, lift_map_homOf, Iso.periodicityZPow_zero_hom_app]
   simp only [ShiftedHom.mk₀, ← Functor.map_comp, Category.assoc, Iso.inv_hom_id_app,
     Functor.id_obj, Category.comp_id]
 
-/-- The descent sends a degree-zero piece `f : X ⟶ Y` to `G.map f`. This is
-`lift_map_projection_map` in the form `simp` sees, since `simp` unfolds the reducible
-`projection.map f` to this piece. -/
+/-- The descent sends a degree-zero piece $`f : X \longrightarrow Y` to {lean}`G.map f`. This is
+{name}`lift_map_projection_map` in the form {tactic}`simp` sees, since {tactic}`simp` unfolds the
+reducible {lean}`projection.map f` to this piece. -/
 -- High priority so that it fires before the general `lift_map_homOf`.
 @[simp high]
 theorem lift_map_homOf_mk₀ {X Y : D} (f : X ⟶ Y) :
@@ -443,7 +461,7 @@ theorem lift_map_homOf_mk₀ {X Y : D} (f : X ⟶ Y) :
       (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) = G.map f :=
   lift_map_projection_map G φ f
 
-/-- The descent restricts to `G` along the projection. -/
+/-- The descent restricts to {lean}`G` along the projection. -/
 def projectionCompLift : projection ⋙ lift G φ ≅ G :=
   NatIso.ofComponents (fun X ↦ Iso.refl (G.obj X)) fun {X Y} f ↦ by
     rw [Functor.comp_map, lift_map_projection_map]
@@ -459,14 +477,14 @@ theorem projectionCompLift_hom_app (X : D) : (projectionCompLift G φ).hom.app X
 theorem projectionCompLift_inv_app (X : D) : (projectionCompLift G φ).inv.app X = 𝟙 _ := by
   rfl
 
-/-- The descent has the same essential image as `G`: every object of `D/[n]` is the projection
-of an object of `D`, on which the descent is `G`. -/
+/-- The descent has the same essential image as {lean}`G`: every object of $`D/[n]` is the
+projection of an object of {lean}`D`, on which the descent is {lean}`G`. -/
 @[simp]
 theorem essImage_lift : (lift G φ).essImage = G.essImage := by
   rw [← Functor.essImage_comp_of_essSurj (F := projection)]
   exact Functor.essImage_eq_of_natIso (projectionCompLift G φ)
 
-/-- The descent carries the periodicity isomorphism of the projection to `φ`. -/
+/-- The descent carries the periodicity isomorphism of the projection to {lean}`φ`. -/
 theorem lift_map_periodicity_hom_app (X : D) :
     (lift G φ).map (periodicity.hom.app X) = φ.hom.app X := by
   rw [shiftNatIso_hom_app, shiftIso_hom, lift_map_homOf, Iso.periodicityZPow_one_hom_app]
@@ -477,7 +495,7 @@ section Uniqueness
 
 variable {G φ} (F : OrbitCategory D n ⥤ E) [F.Additive] (e : projection ⋙ F ≅ G)
 
-/-- The conjugate by `e` of the image under `F` of the shift isomorphisms of the orbit
+/-- The conjugate by {lean}`e` of the image under {lean}`F` of the shift isomorphisms of the orbit
 category. -/
 private def conjShiftNatIso (i : ℤ) : shiftFunctor D (n * i) ⋙ G ≅ G :=
   Functor.isoWhiskerLeft (shiftFunctor D (n * i)) e.symm ≪≫ (Functor.associator _ _ _).symm ≪≫
@@ -493,8 +511,8 @@ private theorem conjShiftNatIso_hom_app (i : ℤ) (X : D) :
     Category.id_comp]
 
 omit [Preadditive E] [G.Additive] [F.Additive] in
-/-- If `e` carries the periodicity isomorphism of the projection to `φ`, then the conjugated
-shift isomorphisms are the powers of `φ`. -/
+/-- If {lean}`e` carries the periodicity isomorphism of the projection to {lean}`φ`, then the
+conjugated shift isomorphisms are the powers of {lean}`φ`. -/
 private theorem conjShiftNatIso_eq
     (he : ∀ X : D, F.map (periodicity.hom.app X) ≫ e.hom.app X =
       e.hom.app (X⟦n⟧) ≫ φ.hom.app X) :
@@ -515,9 +533,10 @@ private theorem conjShiftNatIso_eq
     rw [← he', ← projection_map, ← Functor.comp_map, ← e.inv.naturality_assoc]
     simp only [Functor.comp_obj]
 
-/-- Uniqueness in Keller's universal property: an additive functor `F` out of the orbit
-category whose restriction along the projection is identified with `G` by `e`, compatibly with
-the periodicity isomorphisms, is isomorphic to the descent `lift G φ`, by `e` on components. -/
+/-- Uniqueness in Keller's universal property: an additive functor {lean}`F` out of the orbit
+category whose restriction along the projection is identified with {lean}`G` by {lean}`e`,
+compatibly with the periodicity isomorphisms, is isomorphic to the descent {lean}`lift G φ`, by
+{lean}`e` on components. -/
 def isoLift (he : ∀ X : D, F.map (periodicity.hom.app X) ≫ e.hom.app X =
     e.hom.app (X⟦n⟧) ≫ φ.hom.app X) : F ≅ lift G φ :=
   NatIso.ofComponents (fun X ↦ e.app X.obj) fun {X Y} f ↦ by
@@ -555,8 +574,8 @@ section Comp
 
 variable {E' : Type*} [Category E'] [Preadditive E'] (H : E ⥤ E') [H.Additive]
 
-/-- Postcomposing the descent `lift G φ` with an additive functor `H` gives the descent of
-`G ⋙ H` along the image of `φ` under `H`. -/
+/-- Postcomposing the descent {lean}`lift G φ` with an additive functor {lean}`H` gives the descent
+of {lean}`G ⋙ H` along the image of {lean}`φ` under {lean}`H`. -/
 def liftCompIso :
     lift G φ ⋙ H ≅ lift (G ⋙ H) ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight φ H) :=
   isoLift (lift G φ ⋙ H)
@@ -588,25 +607,25 @@ section Map
 variable {D' : Type u'} [Category.{v'} D'] [Preadditive D'] [HasShift D' ℤ]
   [∀ a : ℤ, (shiftFunctor D' a).Additive] (F : D ⥤ D') [F.Additive] [F.CommShift ℤ]
 
-/-- The periodicity isomorphism `[n] ⋙ F ⋙ π ≅ F ⋙ π` of a functor commuting with the shifts,
-followed by the projection to the orbit category: the shift comparison of `F` followed by the
-periodicity isomorphism of the projection. -/
+/-- The periodicity isomorphism $`[n] \ggg F \ggg \pi \cong F \ggg \pi` of a functor commuting with
+the shifts, followed by the projection to the orbit category: the shift comparison of {lean}`F`
+followed by the periodicity isomorphism of the projection. -/
 def mapPeriodicity :
     shiftFunctor D n ⋙ F ⋙ projection (n := n) ≅ F ⋙ projection :=
   (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (F.commShiftIso n) _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft F periodicity
 
 omit [Preadditive D] [∀ (a : ℤ), (shiftFunctor D a).Additive] [F.Additive] in
-/-- The component of `mapPeriodicity F` at `X`: the projected shift comparison of `F` followed by
-the periodicity isomorphism of the projection from `D'`. -/
+/-- The component of {lean}`mapPeriodicity F` at {lean}`X`: the projected shift comparison of
+{lean}`F` followed by the periodicity isomorphism of the projection from {lean}`D'`. -/
 @[simp]
 theorem mapPeriodicity_hom_app (X : D) :
     (mapPeriodicity (n := n) F).hom.app X =
       projection.map ((F.commShiftIso n).hom.app X) ≫ periodicity.hom.app (F.obj X) := by
   simp [mapPeriodicity]
 
-/-- The functor `D/[n] ⥤ D'/[n]` induced on orbit categories by an additive functor commuting
-with the shifts: the descent of `F ⋙ projection` along `mapPeriodicity F`. -/
+/-- The functor $`D/[n] \to D'/[n]` induced on orbit categories by an additive functor commuting
+with the shifts: the descent of {lean}`F ⋙ projection` along {lean}`mapPeriodicity F`. -/
 -- Exposed and implicitly reducible, like `lift`, so that `(map F).obj X` is visibly
 -- `⟨F.obj X.obj⟩`, which the statements comparing descents along `map F` need in order to
 -- typecheck and their proofs need in order to rewrite with lemmas about `map F`.
@@ -622,22 +641,23 @@ instance : (map (n := n) F).Additive := by
   dsimp only [map]
   infer_instance
 
-/-- The induced functor sends the projection of a morphism `f` to the projection of `F.map f`. -/
+/-- The induced functor sends the projection of a morphism {lean}`f` to the projection of
+{lean}`F.map f`. -/
 theorem map_map_projection_map {X Y : D} (f : X ⟶ Y) :
     (map (n := n) F).map (projection.map f) = projection.map (F.map f) :=
   lift_map_projection_map _ _ f
 
-/-- The induced functor sends the periodicity isomorphism of the projection from `D` to the
-projected shift comparison of `F` followed by the periodicity isomorphism of the projection
-from `D'`. -/
+/-- The induced functor sends the periodicity isomorphism of the projection from {lean}`D` to the
+projected shift comparison of {lean}`F` followed by the periodicity isomorphism of the projection
+from {lean}`D'`. -/
 theorem map_map_periodicity_hom_app (X : D) :
     (map (n := n) F).map (periodicity.hom.app X) =
       projection.map ((F.commShiftIso n).hom.app X) ≫ periodicity.hom.app (F.obj X) :=
   (lift_map_periodicity_hom_app _ _ X).trans (mapPeriodicity_hom_app F X)
 
 omit [Preadditive D] [∀ (a : ℤ), (shiftFunctor D a).Additive] [F.Additive] in
-/-- The powers of `mapPeriodicity F` are the projected shift comparisons of `F` followed by the
-shift isomorphisms of the orbit category of `D'`. -/
+/-- The powers of {lean}`mapPeriodicity F` are the projected shift comparisons of {lean}`F` followed
+by the shift isomorphisms of the orbit category of {lean}`D'`. -/
 private theorem mapPeriodicity_periodicityZPow_hom_app (i : ℤ) (X : D) :
     ((mapPeriodicity (n := n) F).periodicityZPow i).hom.app X =
       projection.map ((F.commShiftIso (n * i)).hom.app X) ≫
@@ -673,8 +693,9 @@ private theorem mapPeriodicity_periodicityZPow_hom_app (i : ℤ) (X : D) :
   rw [← key]
   simp
 
-/-- The induced functor sends a homogeneous piece `f : X ⟶ Y⟦n * i⟧` to the homogeneous piece
-`f.map F`, that is `F.map f` followed by the shift comparison of `F` at `Y`. -/
+/-- The induced functor sends a homogeneous piece {lean}`f : X ⟶ Y⟦n * i⟧` to the homogeneous piece
+{lean}`f.map F`, that is {lean}`F.map f` followed by the shift comparison of {lean}`F` at {lean}`Y`.
+-/
 @[simp]
 theorem map_map_homOf {X Y : D} (i : ℤ) (f : ShiftedHom X Y (n * i)) :
     (map F).map (homOf i f : (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) =
@@ -683,8 +704,9 @@ theorem map_map_homOf {X Y : D} (i : ℤ) (f : ShiftedHom X Y (n * i)) :
   rw [mapPeriodicity_periodicityZPow_hom_app, homOf_eq_projection_map_comp_shiftIso_hom,
     ShiftedHom.map, Functor.map_comp, Category.assoc, Functor.comp_map]
 
-/-- On the orbit hom group from `X` to `Y`, the induced functor is the direct sum, over the
-degrees `j`, of the maps `f ↦ f.map F` on the homogeneous pieces `f : X ⟶ Y⟦n * j⟧`. -/
+/-- On the orbit hom group from {lean}`X` to {lean}`Y`, the induced functor is the direct sum, over
+the degrees $`j`, of the maps $`f \mapsto \operatorname{map}(f, F)`
+({name}`CategoryTheory.ShiftedHom.map`) on the homogeneous pieces $`f \colon X \to Y[n \cdot j]`. -/
 theorem map_map_eq_directSumMap {X Y : D} (f : (⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) :
     (map F).map f = DirectSum.map (fun j ↦ AddMonoidHom.mk'
       (fun g : ShiftedHom X Y (n * j) ↦ g.map F) fun _ _ ↦ ShiftedHom.map_add _ _ F) f := by
@@ -694,8 +716,8 @@ theorem map_map_eq_directSumMap {X Y : D} (f : (⟨X⟩ : OrbitCategory D n) ⟶
   | add f₁ f₂ h₁ h₂ =>
     exact (Functor.map_add _).trans ((congrArg₂ _ h₁ h₂).trans (map_add _ _ _).symm)
 
-/-- The induced functor is bijective on the orbit morphisms from `X` to `Y` exactly when `F` is
-bijective on the shifted morphisms `X ⟶ Y⟦n * j⟧` of every degree `j`. -/
+/-- The induced functor is bijective on the orbit morphisms from {lean}`X` to {lean}`Y` exactly when
+{lean}`F` is bijective on the shifted morphisms $`X \to Y[n \cdot j]` of every degree $`j`. -/
 theorem map_map_bijective_iff {X Y : D} :
     Function.Bijective ((map (n := n) F).map : ((⟨X⟩ : OrbitCategory D n) ⟶ ⟨Y⟩) → _) ↔
       ∀ j : ℤ, Function.Bijective (fun f : ShiftedHom X Y (n * j) ↦ f.map F) := by
@@ -711,18 +733,18 @@ theorem map_map_bijective_iff {X Y : D} :
 variable {E : Type*} [Category E] [Preadditive E] {G : D ⥤ E} [G.Additive]
   {φ : shiftFunctor D n ⋙ G ≅ G} {G' : D' ⥤ E} [G'.Additive] {φ' : shiftFunctor D' n ⋙ G' ≅ G'}
 
-/-- The descent of `G'` sends the image under `map F` of the periodicity isomorphism of the
-projection from `D` to the shift comparison of `F` followed by `φ'`. -/
+/-- The descent of {lean}`G'` sends the image under {lean}`map F` of the periodicity isomorphism of
+the projection from {lean}`D` to the shift comparison of {lean}`F` followed by {lean}`φ'`. -/
 theorem lift_map_map_periodicity_hom_app (X : D) :
     (lift G' φ').map ((map F).map (periodicity.hom.app X)) =
       G'.map ((F.commShiftIso n).hom.app X) ≫ φ'.hom.app (F.obj X) := by
   rw [map_map_periodicity_hom_app, Functor.map_comp, lift_map_projection_map,
     lift_map_periodicity_hom_app]
 
-/-- Descent along the induced functor on orbit categories. If `e : F ⋙ G' ≅ G` carries the
-periodicity isomorphism `φ'` of `G'`, transported along the shift comparison of `F`, to the
-periodicity isomorphism `φ` of `G`, then the induced functor followed by the descent of `G'` is
-the descent of `G`, by `e` on components. -/
+/-- Descent along the induced functor on orbit categories. If {lean}`e : F ⋙ G' ≅ G` carries the
+periodicity isomorphism {lean}`φ'` of {lean}`G'`, transported along the shift comparison of
+{lean}`F`, to the periodicity isomorphism {lean}`φ` of {lean}`G`, then the induced functor followed
+by the descent of {lean}`G'` is the descent of {lean}`G`, by {lean}`e` on components. -/
 def mapCompLiftIso (e : F ⋙ G' ≅ G)
     (he : ∀ X : D, G'.map ((F.commShiftIso n).hom.app X) ≫ φ'.hom.app (F.obj X) ≫ e.hom.app X =
       e.hom.app (X⟦n⟧) ≫ φ.hom.app X) :

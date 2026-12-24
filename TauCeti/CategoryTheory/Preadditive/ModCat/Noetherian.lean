@@ -16,32 +16,36 @@ import TauCeti.CategoryTheory.Abelian.SerreClass.Noetherian
 import TauCeti.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.CategoryTheory.Preadditive.ModCat.CompactSubobjects
 import TauCeti.CategoryTheory.Subobject.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherian modules over a preadditive category
 
-A module `M : ModCat C` is Noetherian (Mathlib's `IsNoetherianObject`) when its subobjects satisfy
-the ascending chain condition, equivalently its concrete submodules do
-(`TauCeti.ModCat.isNoetherianObject_iff_wellFoundedGT_submodule`). As in any abelian category,
-Noetherian modules form a Serre class of `ModCat C`
-(`TauCeti.CategoryTheory.Abelian.SerreClass.Noetherian`).
+A module $`M : \operatorname{ModCat}(C)` is Noetherian (Mathlib's
+{name}`CategoryTheory.IsNoetherianObject`) when its subobjects satisfy the ascending chain
+condition, equivalently its concrete submodules do
+({forward}`TauCeti.ModCat.isNoetherianObject_iff_wellFoundedGT_submodule`). As in any abelian
+category, Noetherian modules form a Serre class of $`\operatorname{ModCat}(C)`
+({module}`TauCeti.CategoryTheory.Abelian.SerreClass.Noetherian`).
 
-A Noetherian module is finitely generated, because `⊤` is a compact element of its subobject
-lattice. Suppose every representable module `Hom(-, X)` is Noetherian. Then the finite free
-modules are Noetherian, as finite coproducts of representables, and so a module is Noetherian
-exactly when it is finitely generated
-(`TauCeti.ModCat.isNoetherianObject_iff_isFinitelyGeneratedFunctor`). In this situation every
-finitely generated module has a projective resolution by finite free modules
-(`TauCeti.ModCat.exists_projectiveResolution_isFiniteFree`): cover the module by a finite free
-module, and continue with the kernel, which is again Noetherian and hence finitely generated.
+A Noetherian module is finitely generated, because $`\top` is a compact element of its subobject
+lattice. Suppose every representable module $`\operatorname{Hom}(-, X)` is Noetherian. Then the
+finite free modules are Noetherian, as finite coproducts of representables, and so a module is
+Noetherian exactly when it is finitely generated
+({forward}`TauCeti.ModCat.isNoetherianObject_iff_isFinitelyGeneratedFunctor`). In this situation
+every finitely generated module has a projective resolution by finite free modules
+({forward}`TauCeti.ModCat.exists_projectiveResolution_isFiniteFree`): cover the module by a finite
+free module, and continue with the kernel, which is again Noetherian and hence finitely generated.
 Such resolutions are the input of the comparison between flat and projective dimension.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological algebra*, Princeton University Press, 1956,
+* H. Cartan and S. Eilenberg, _Homological algebra_, Princeton University Press, 1956,
   Chapter V, Proposition 1.3, p. 78, for resolutions by finitely generated free modules of a
   finitely generated module over a left Noetherian ring.
-* M. Auslander, *On the dimension of modules and algebras III. Global dimension*,
+* M. Auslander, _On the dimension of modules and algebras III. Global dimension_,
   Nagoya Math. J. 9 (1955), 67–77, Theorem 4, p. 70, where such resolutions give the equality of
   left global and weak global dimension of a left Noetherian ring.
 -/
@@ -89,7 +93,7 @@ private theorem isFiniteFree_cover (M : {M : ModCat.{v} C // IsFinitelyGenerated
     isFiniteFree C (cover M) :=
   (isFinitelyGeneratedFunctor_iff_exists_epi_finiteFree.1 M.property).choose_spec.1
 
-/-- The chosen epimorphism from `cover M` onto `M`. -/
+/-- The chosen epimorphism from {lean}`cover M` onto {lean}`M`. -/
 private def coverπ (M : {M : ModCat.{v} C // IsFinitelyGeneratedFunctor M.obj}) :
     cover M ⟶ M.val :=
   (isFinitelyGeneratedFunctor_iff_exists_epi_finiteFree.1 M.property).choose_spec.2.choose
@@ -120,7 +124,7 @@ theorem isNoetherianObject_iff_isFinitelyGeneratedFunctor (M : ModCat.{v} C) :
   have := isNoetherianObject_of_isFiniteFree hP
   exact isNoetherianObject_of_epi p
 
-/-- The kernel of `coverπ M`, finitely generated as a subobject of a Noetherian module. -/
+/-- The kernel of {lean}`coverπ M`, finitely generated as a subobject of a Noetherian module. -/
 private def syzygy (M : {M : ModCat.{v} C // IsFinitelyGeneratedFunctor M.obj}) :
     {M : ModCat.{v} C // IsFinitelyGeneratedFunctor M.obj} :=
   ⟨kernel (coverπ M), by

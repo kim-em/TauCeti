@@ -8,14 +8,17 @@ module
 public import Mathlib.CategoryTheory.Preadditive.HomOrthogonal
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Skeletal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism classes of simple objects
 
-For a category with zero morphisms, `TauCeti.SimpleClasses C` is the subtype of the skeleton of
-`C` consisting of the classes represented by simple objects.  Using the skeleton makes equality
-in this type exactly isomorphism of representatives, while retaining a chosen representative in
-`C` for constructions indexed by simple classes.
+For a category with zero morphisms, {forward}`TauCeti.SimpleClasses` of $`C` is the subtype of the
+skeleton of $`C` consisting of the classes represented by simple objects. Using the skeleton makes
+equality in this type exactly isomorphism of representatives, while retaining a chosen
+representative in $`C` for constructions indexed by simple classes.
 
 The type is invariant under equivalence of categories.  This lets finiteness assumptions and sums
 over simple classes be transported without choosing a separate indexing family of objects.
@@ -24,29 +27,29 @@ distinct simple classes hom orthogonal.
 
 ## Main declarations
 
-* `TauCeti.SimpleClasses`: the type of isomorphism classes of simple objects;
-* `TauCeti.SimpleClasses.classOf`: the class of a simple object;
-* `TauCeti.SimpleClasses.eq_iff_nonempty_iso`: two classes are equal exactly when their
+* {forward}`TauCeti.SimpleClasses`: the type of isomorphism classes of simple objects;
+* {forward}`TauCeti.SimpleClasses.classOf`: the class of a simple object;
+* {forward}`TauCeti.SimpleClasses.eq_iff_nonempty_iso`: two classes are equal exactly when their
   representatives are isomorphic;
-* `TauCeti.SimpleClasses.equivOfFamily` identifies the indices of a complete family of pairwise
-  nonisomorphic simple objects with the simple classes.
-* `TauCeti.SimpleClasses.equiv`: an equivalence of categories induces an equivalence between their
-  types of simple classes;
-* `TauCeti.SimpleClasses.homOrthogonal_repr`: in a preadditive category with kernels, the chosen
-  representatives of distinct simple classes are hom orthogonal (Schur's lemma);
-* `TauCeti.SimpleClasses.classOf_eq_iff_exists_ne_zero`: two simple objects have the same class
-  exactly when there is a nonzero morphism between them (Schur's lemma);
-* `TauCeti.SimpleClasses.decompProj`, `TauCeti.SimpleClasses.decompIncl`,
-  `TauCeti.SimpleClasses.decompProj_def`, `TauCeti.SimpleClasses.decompIncl_def`,
-  `TauCeti.SimpleClasses.decompIncl_comp_decompProj_self`,
-  `TauCeti.SimpleClasses.decompIncl_comp_decompProj_ne`,
-  `TauCeti.SimpleClasses.sum_decompProj_comp_decompIncl_eq_id`,
-  `TauCeti.SimpleClasses.decompBicone`,
-  `TauCeti.SimpleClasses.isBilimitDecompBicone`,
-  `TauCeti.SimpleClasses.hom_eq_sum_comp_decompProj_comp_decompIncl`, and
-  `TauCeti.SimpleClasses.hom_eq_sum_decompProj_comp_decompIncl_comp`: projections and inclusions
-  through the chosen representatives of a biproduct decomposition into simple objects, their
-  orthogonality, the resulting bilimit bicone, and the resolution of the identity.
+* {forward}`TauCeti.SimpleClasses.equivOfFamily` identifies the indices of a complete family of
+  pairwise nonisomorphic simple objects with the simple classes.
+* {forward}`TauCeti.SimpleClasses.equiv`: an equivalence of categories induces an equivalence
+  between their types of simple classes;
+* {forward}`TauCeti.SimpleClasses.homOrthogonal_repr`: in a preadditive category with kernels, the
+  chosen representatives of distinct simple classes are hom orthogonal (Schur's lemma);
+* {forward}`TauCeti.SimpleClasses.classOf_eq_iff_exists_ne_zero`: two simple objects have the same
+  class exactly when there is a nonzero morphism between them (Schur's lemma);
+* {forward}`TauCeti.SimpleClasses.decompProj`, {forward}`TauCeti.SimpleClasses.decompIncl`,
+  {forward}`TauCeti.SimpleClasses.decompProj_def`, {forward}`TauCeti.SimpleClasses.decompIncl_def`,
+  {forward}`TauCeti.SimpleClasses.decompIncl_comp_decompProj_self`,
+  {forward}`TauCeti.SimpleClasses.decompIncl_comp_decompProj_ne`,
+  {forward}`TauCeti.SimpleClasses.sum_decompProj_comp_decompIncl_eq_id`,
+  {forward}`TauCeti.SimpleClasses.decompBicone`,
+  {forward}`TauCeti.SimpleClasses.isBilimitDecompBicone`,
+  {forward}`TauCeti.SimpleClasses.hom_eq_sum_comp_decompProj_comp_decompIncl`, and
+  {forward}`TauCeti.SimpleClasses.hom_eq_sum_decompProj_comp_decompIncl_comp`: projections and
+  inclusions through the chosen representatives of a biproduct decomposition into simple objects,
+  their orthogonality, the resulting bilimit bicone, and the resolution of the identity.
 -/
 
 public section
@@ -60,7 +63,7 @@ universe v₁ v₂ u₁ u₂
 variable (C : Type u₁) [_root_.CategoryTheory.Category.{v₁} C]
   [_root_.CategoryTheory.Limits.HasZeroMorphisms C]
 
-/-- The isomorphism classes of simple objects of `C`, realized as the simple part of its
+/-- The isomorphism classes of simple objects of {lean}`C`, realized as the simple part of its
 skeleton. -/
 abbrev SimpleClasses := {X : Skeleton C // Simple X.out}
 
@@ -68,7 +71,7 @@ namespace SimpleClasses
 
 variable {C}
 
-/-- The chosen representative in `C` of a simple isomorphism class. -/
+/-- The chosen representative in {lean}`C` of a simple isomorphism class. -/
 noncomputable abbrev repr (S : SimpleClasses C) : C := S.val.out
 
 /-- The chosen representative of a simple class is simple. -/
@@ -108,9 +111,10 @@ variable {ι : Type*} (S : ι → C) [∀ i, Simple (S i)]
   (complete : ∀ (X : C) [Simple X], ∃ i, Nonempty (X ≅ S i))
   (distinct : ∀ i j, Nonempty (S i ≅ S j) → i = j)
 
-/-- A complete family of pairwise nonisomorphic simple objects indexes the simple classes.
-This abstracts the construction for split simple families in
-`TauCeti.IsSplitSimpleFamily.simpleClassesEquiv`. -/
+/-- A complete family of pairwise nonisomorphic simple objects indexes the simple classes. This
+abstracts the construction for split simple families in
+{name (scope := "TauCeti.CategoryTheory.Semisimple.SplitSimpleFamily")}`TauCeti.IsSplitSimpleFamily.simpleClassesEquiv`.
+-/
 noncomputable def equivOfFamily : ι ≃ SimpleClasses C :=
   Equiv.ofBijective (fun i ↦ classOf (S i)) <| by
     refine ⟨fun i j h ↦ distinct i j ((classOf_eq_iff_nonempty_iso _ _).mp h), fun T ↦ ?_⟩
@@ -207,48 +211,50 @@ theorem classOf_eq_iff_exists_ne_zero {D : Type u₁} [Category.{v₁} D] [Pread
     have := isIso_of_hom_simple hf
     exact ⟨asIso f⟩
 
-/-- Projection from `Y` onto the chosen representative `(classOf (a i)).repr` of the `i`-th
-summand in a biproduct decomposition `e : Y ≅ ⨁ a` into simple objects. -/
+/-- Projection from {lean}`Y` onto the chosen representative {lean}`(classOf (a i)).repr` of the
+{lean}`i`-th summand in a biproduct decomposition $`e : Y \cong \bigoplus a` into simple objects. -/
 noncomputable def decompProj {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) (i : ι) : Y ⟶ (classOf (a i)).repr :=
   e.hom ≫ biproduct.π a i ≫ (classOfReprIso (a i)).inv
 
-/-- Inclusion from the chosen representative `(classOf (a i)).repr` of the `i`-th summand into
-`Y` in a biproduct decomposition `e : Y ≅ ⨁ a` into simple objects. -/
+/-- Inclusion from the chosen representative {lean}`(classOf (a i)).repr` of the {lean}`i`-th
+summand into {lean}`Y` in a biproduct decomposition $`e : Y \cong \bigoplus a` into simple objects.
+-/
 noncomputable def decompIncl {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) (i : ι) : (classOf (a i)).repr ⟶ Y :=
   (classOfReprIso (a i)).hom ≫ biproduct.ι a i ≫ e.inv
 
-/-- Defining equation of `TauCeti.SimpleClasses.decompProj`. -/
+/-- Defining equation of {name}`TauCeti.SimpleClasses.decompProj`. -/
 theorem decompProj_def {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) (i : ι) :
     decompProj a e i = e.hom ≫ biproduct.π a i ≫ (classOfReprIso (a i)).inv := by
   rfl
 
-/-- Defining equation of `TauCeti.SimpleClasses.decompIncl`. -/
+/-- Defining equation of {name}`TauCeti.SimpleClasses.decompIncl`. -/
 theorem decompIncl_def {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) (i : ι) :
     decompIncl a e i = (classOfReprIso (a i)).hom ≫ biproduct.ι a i ≫ e.inv := by
   rfl
 
-/-- Composing the `i`-th decomposition inclusion with the `i`-th decomposition projection gives
-the identity of `(classOf (a i)).repr`. -/
+/-- Composing the {lean}`i`-th decomposition inclusion with the {lean}`i`-th decomposition
+projection gives the identity of {lean}`(classOf (a i)).repr`. -/
 @[reassoc (attr := simp)]
 theorem decompIncl_comp_decompProj_self {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) (i : ι) :
     decompIncl a e i ≫ decompProj a e i = 𝟙 (classOf (a i)).repr := by
   simp [decompIncl_def, decompProj_def]
 
-/-- Composing the `i`-th decomposition inclusion with the `j`-th decomposition projection vanishes
-for `i ≠ j`. -/
+/-- Composing the {lean}`i`-th decomposition inclusion with the {lean}`j`-th decomposition
+projection vanishes for $`i \ne j`. -/
 @[reassoc (attr := simp)]
 theorem decompIncl_comp_decompProj_ne {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) {i j : ι} (h : i ≠ j) :
     decompIncl a e i ≫ decompProj a e j = 0 := by
   simp [decompIncl_def, decompProj_def, biproduct.ι_π_ne_assoc a h]
 
-/-- A biproduct decomposition `e : Y ≅ ⨁ a` into simple objects resolves `𝟙 Y` through the chosen
-representatives `(classOf (a i)).repr` of their isomorphism classes. -/
+/-- A biproduct decomposition $`e : Y \cong \bigoplus a` into simple objects resolves {lean}`𝟙 Y`
+through the chosen representatives {lean}`fun i ↦ (classOf (a i)).repr` of their isomorphism
+classes. -/
 theorem sum_decompProj_comp_decompIncl_eq_id {D : Type u₁} [Category.{v₁} D] [Preadditive D]
     {Y : D} {ι : Type*} [Fintype ι] (a : ι → D) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) :
@@ -259,8 +265,9 @@ theorem sum_decompProj_comp_decompIncl_eq_id {D : Type u₁} [Category.{v₁} D]
           simp only [Preadditive.sum_comp, Preadditive.comp_sum, Category.assoc]
     _ = 𝟙 Y := by rw [biproduct.total, Category.id_comp, e.hom_inv_id]
 
-/-- The bicone on `Y` over the chosen simple representatives `(classOf (a i)).repr` induced by a
-simple biproduct decomposition `e : Y ≅ ⨁ a`. -/
+/-- The bicone on {lean}`Y` over the chosen simple representatives
+{lean}`fun i ↦ (classOf (a i)).repr` induced by a simple biproduct decomposition
+$`e : Y \cong \bigoplus a`. -/
 @[expose] noncomputable def decompBicone {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)]
     [HasBiproduct a] (e : Y ≅ ⨁ a) : Bicone (fun i ↦ (classOf (a i)).repr) where
   pt := Y
@@ -271,32 +278,33 @@ simple biproduct decomposition `e : Y ≅ ⨁ a`. -/
     · subst h; simp
     · simp [h]
 
-/-- The cone point of `decompBicone a e` is `Y`. -/
+/-- The cone point of {lean}`decompBicone a e` is {lean}`Y`. -/
 @[simp]
 theorem decompBicone_pt {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) : (decompBicone a e).pt = Y :=
   (rfl)
 
-/-- The `i`-th projection of `decompBicone a e` is `decompProj a e i`. -/
+/-- The {lean}`i`-th projection of {lean}`decompBicone a e` is {lean}`decompProj a e i`. -/
 @[simp]
 theorem decompBicone_π {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) (i : ι) : (decompBicone a e).π i = decompProj a e i :=
   (rfl)
 
-/-- The `i`-th inclusion of `decompBicone a e` is `decompIncl a e i`. -/
+/-- The {lean}`i`-th inclusion of {lean}`decompBicone a e` is {lean}`decompIncl a e i`. -/
 @[simp]
 theorem decompBicone_ι {Y : C} {ι : Type*} (a : ι → C) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) (i : ι) : (decompBicone a e).ι i = decompIncl a e i :=
   (rfl)
 
-/-- `decompBicone a e` is a bilimit bicone. -/
+/-- {lean}`decompBicone a e` is a bilimit bicone. -/
 noncomputable def isBilimitDecompBicone {D : Type u₁} [Category.{v₁} D] [Preadditive D]
     {Y : D} {ι : Type*} [Fintype ι] (a : ι → D) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) : (decompBicone a e).IsBilimit :=
   isBilimitOfTotal _ (sum_decompProj_comp_decompIncl_eq_id a e)
 
-/-- Factoring a morphism `f : Z ⟶ Y` through the chosen representatives `(classOf (a i)).repr`
-of a simple biproduct decomposition `e : Y ≅ ⨁ a`. -/
+/-- Factoring a morphism $`f : Z \longrightarrow Y` through the chosen representatives
+{lean}`fun i ↦ (classOf (a i)).repr` of a simple biproduct decomposition $`e : Y \cong \bigoplus a`.
+-/
 theorem hom_eq_sum_comp_decompProj_comp_decompIncl {D : Type u₁} [Category.{v₁} D] [Preadditive D]
     {Z Y : D} {ι : Type*} [Fintype ι] (a : ι → D) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) (f : Z ⟶ Y) :
@@ -304,8 +312,9 @@ theorem hom_eq_sum_comp_decompProj_comp_decompIncl {D : Type u₁} [Category.{v�
   simp only [Category.assoc, ← Preadditive.comp_sum, sum_decompProj_comp_decompIncl_eq_id,
     Category.comp_id]
 
-/-- Factoring a morphism `f : Y ⟶ Z` through the chosen representatives `(classOf (a i)).repr`
-of a simple biproduct decomposition `e : Y ≅ ⨁ a`. -/
+/-- Factoring a morphism $`f : Y \longrightarrow Z` through the chosen representatives
+{lean}`fun i ↦ (classOf (a i)).repr` of a simple biproduct decomposition $`e : Y \cong \bigoplus a`.
+-/
 theorem hom_eq_sum_decompProj_comp_decompIncl_comp {D : Type u₁} [Category.{v₁} D] [Preadditive D]
     {Y Z : D} {ι : Type*} [Fintype ι] (a : ι → D) [∀ i, Simple (a i)] [HasBiproduct a]
     (e : Y ≅ ⨁ a) (f : Y ⟶ Z) :

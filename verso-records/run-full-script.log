@@ -34835,3 +34835,1153 @@ TauCeti/Examples/NumberTheory/ArithmeticProbability/Moments.lean: {'todo': 3, 'm
 TauCeti/Examples/NumberTheory/ArithmeticProbability/Residues.lean: {'todo': 1, 'math': 24} tables=0 remaining=0 todo=1 long=0
 TauCeti/Examples/NumberTheory/ArithmeticProbability/RepeatedFactors.lean: {'math': 25, 'lean': 1, 'todo': 2} tables=0 remaining=1 todo=2 long=0
 TauCeti/Examples/NumberTheory/ArithmeticProbability/Laws.lean: {'math': 16, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/ArithmeticStatistics/LocalConditions.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/CuspTruncationSet.lean: {'math': 9, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/NumberTheory/BinaryQuartic/Action.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ArithmeticStatistics/ArithmeticFamily/Density.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Computational/Phi/NewtonSide.lean: {'math': 17, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/Chebyshev/WeightedPrimeMellin.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/BinaryQuartic/Eligible.lean: {'math': 38} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ArithmeticStatistics/LocalDiscriminant/PMaximal.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Bianchi/LevelIndex.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/BinaryQuartic/FiniteField.lean: {'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ArithmeticStatistics/ArithmeticFamily/PiecewiseRescale.lean: {'math': 14, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/Completion/Basic.lean: {'math': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/Completion/Five.lean: {'todo': 1, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/CoprimeCompositum.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Dioph/NormalForm.lean: {'name': 2, 'math': 21, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/Tower.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/DirichletCharacter/BoundaryZeros.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/DirichletCharacter/PrincipalPrimePowers.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/ImaginaryQuadratic.lean: {'math': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/Exceptional.lean: {'math': 14, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/DirichletCharacter/Quadratic.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/DedekindSum/Cotangent.lean: {'todo': 7, 'math': 21, 'name': 6} tables=0 remaining=1 todo=7 long=0
+TauCeti/Examples/NumberTheory/DirichletCharacter/GaloisCharacter.lean: {'math': 14, 'name': 3, 'todo': 11, 'lean': 1} tables=0 remaining=1 todo=11 long=0
+TauCeti/Examples/NumberTheory/EulerProduct/SymPower.lean: {'math': 11, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/FactorialFactorization.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Cyclotomic/Completion/Seven.lean: {'math': 45, 'todo': 1, 'lean': 19} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/GaugeChart/Approximation.lean: {'name': 1, 'math': 24} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/TateTwist.lean: {'math': 12, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/TateTwist/ComplexConjugation.lean: {'math': 13, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/FrobeniusDensity.lean: {'name': 2, 'math': 7, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/TateTwist/RootsOfUnity.lean: {'math': 7, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/Unramified/Basic.lean: {'math': 15, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/FrobeniusRecognition/Identity.lean: {'math': 24, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/Unramified/WeilCharacter.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/Unramified/Character.lean: {'todo': 6, 'math': 17, 'name': 2} tables=0 remaining=0 todo=6 long=0
+TauCeti/Examples/NumberTheory/Goldbach.lean: {'forward_lean': 5, 'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/HeckePolynomial.lean: {'math': 25, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/HeckePolynomial/Satake/Strings.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/GeometryOfNumbers/BoxMinima.lean: {'name': 5, 'math': 46} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HabiroNahmSeries/SquareGauss.lean: {'math': 9, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/DiscreteValuationRing.lean: {'math': 30, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/GaloisRepresentation/FrobeniusDensity/Cyclotomic.lean: {'math': 38, 'name': 3, 'todo': 8, 'lean': 9} tables=0 remaining=4 todo=8 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/Padic/Localization.lean: {'math': 6, 'todo': 4, 'name': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/Padic/Comparison.lean: {'math': 33, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/Padic/Cosets.lean: {'math': 13, 'todo': 6, 'name': 2} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/PositiveParahoric.lean: {'math': 13, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/Padic/PolynomialRing.lean: {'math': 23, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/PolynomialRing.lean: {'math': 40, 'todo': 1, 'name': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Height/TateLimit.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Height/FamilyOverPairs.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Height/Class.lean: {'math': 19, 'todo': 3, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/NumberTheory/Height/LinearForm.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/HeckeRing/GLn/PositiveParahoric/MonoidAlgebra.lean: {'math': 14, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/Dictionary.lean: {'todo': 14, 'math': 6} tables=0 remaining=14 todo=14 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/CyclotomicData.lean: {'todo': 14, 'math': 14} tables=0 remaining=13 todo=14 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/GammaVector.lean: {'todo': 19, 'math': 18} tables=0 remaining=16 todo=19 long=0
+TauCeti/Examples/NumberTheory/Height/Arakelov/Subspace/Covolume.lean: {'math': 12, 'todo': 7, 'name': 2} tables=0 remaining=2 todo=7 long=0
+TauCeti/Examples/NumberTheory/Height/GeneralizedGlobalField.lean: {'math': 33, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/KTheory/AdamsSignSlot.lean: {'math': 18} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/Zigzag.lean: {'math': 25} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/Specialization.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/Parameters.lean: {'math': 12, 'todo': 8, 'name': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/Examples/NumberTheory/Hypergeometric/HodgeVector.lean: {'math': 21, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/Height/Arakelov/KernelBasis.lean: {'math': 42, 'module': 3, 'todo': 8, 'name': 3, 'lean': 1, 'forward_lean': 2} tables=0 remaining=7 todo=8 long=0
+TauCeti/Examples/NumberTheory/LFunctions/Zeros/Certificate.lean: {'todo': 3, 'math': 16, 'name': 9, 'forward': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/NumberTheory/LFunctions/Zeros/OneSidedBound/Parameters.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/LFunctions/Zeros/OneSidedBound/HeightTwistSelection.lean: {'name': 1, 'math': 9, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/LcmUpto.lean: {'name': 2, 'todo': 2, 'lean': 4, 'math': 6, 'forward_lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/ModularForms/AdelicComponentGroup.lean: {'math': 30, 'todo': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Height/Arakelov/BombieriVaaler.lean: {'math': 112, 'todo': 11, 'forward': 13} tables=0 remaining=7 todo=11 long=0
+TauCeti/Examples/NumberTheory/LocalField/EtaleMassFormula/OddResidueCharacteristic.lean: {'math': 32, 'name': 5, 'module-unchecked': 1, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Derivative/IndicialRecurrence.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/CongruenceSubgroups/CongruenceClasses.lean: {'todo': 2, 'math': 15} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/LocalField/EtaleMassFormula/PadicTwo.lean: {'math': 45, 'name': 6, 'forward': 3, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/LocalField/EtaleMassFormula/UnramifiedPart.lean: {'math': 53, 'name': 3, 'todo': 2, 'forward': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/LocalField/WeilIndex/Dyadic.lean: {'math': 47, 'name': 8, 'todo': 17, 'lean': 2} tables=0 remaining=1 todo=17 long=0
+TauCeti/Examples/NumberTheory/ModularForms/CongruenceSubgroups/LevelSubgroup.lean: {'math': 48, 'forward_lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/CongruenceSubgroups/Obstructions.lean: {'todo': 17, 'math': 34} tables=0 remaining=9 todo=17 long=0
+TauCeti/Examples/NumberTheory/IntegralLattice/TwoAdicSymbol.lean: {'math': 109, 'lean': 3, 'name': 3, 'todo': 5, 'forward': 14, 'module': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/NumberTheory/ModularForms/HeckeSlash/UpperTri/Depletion.lean: {'math': 6, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/EisensteinSeries/ConstantTerm.lean: {'math': 25, 'name': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Fricke/LevelOne.lean: {'math': 24, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Integral/EtaTwentyThree.lean: {'math': 28, 'lean': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Integral/Discriminant.lean: {'math': 21, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Integral/ScalarDescent.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Fricke/Hecke.lean: {'math': 42, 'name': 3, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/CongruenceSubgroups/AuxiliaryLevel.lean: {'math': 92, 'name': 4, 'forward': 9, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/Conjugate.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Integral/Lattice.lean: {'math': 24, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Integral/Span.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/OffAxis.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/Abscissa.lean: {'math': 31, 'name': 7, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/Depletion.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/Incomplete.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LevelOne/DiscriminantEigenform.lean: {'math': 7, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LFunction/Sign.lean: {'math': 64, 'todo': 3, 'name': 4, 'forward': 2, 'lean': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LevelOne/RootParameter.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Hecke/Charpoly.lean: {'math': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/StrongMultiplicityOne/CrossLevel.lean: {'math': 3, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/SelfDual.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Conductor.lean: {'math': 8, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ModularForms/ModularSymbols/Coefficients.lean: {'math': 18, 'name': 4, 'todo': 3, 'forward_lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/NumberTheory/ModularForms/LevelOne/WeightSixty.lean: {'math': 9, 'forward_lean': 1, 'name': 2, 'todo': 1, 'forward': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Satake.lean: {'math': 15, 'name': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/ModularForms/ModularSymbols/WeightTwo.lean: {'math': 36, 'name': 8, 'todo': 5, 'forward': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Label/Orbit.lean: {'todo': 5, 'math': 9, 'name': 3} tables=0 remaining=4 todo=5 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Twist.lean: {'math': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NahmSeries/AnalyticSum/ResidueMajorant.lean: {'math': 16, 'name': 1, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Nahm/GaussFactor.lean: {'math': 23, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Nahm/Clearing.lean: {'todo': 6, 'math': 44} tables=0 remaining=6 todo=6 long=0
+TauCeti/Examples/NumberTheory/ModularForms/TrivialNebentypus.lean: {'math': 12, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Multiquadratic/SignCondition.lean: {'name': 2, 'math': 27, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Dimension.lean: {'math': 76, 'name': 5, 'forward': 5, 'module': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Convergence.lean: {'math': 61, 'name': 2, 'todo': 18, 'forward_lean': 1, 'lean': 19} tables=0 remaining=7 todo=18 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Eisenstein.lean: {'math': 57, 'todo': 4, 'lean': 31} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Exponential.lean: {'math': 73, 'todo': 3, 'forward_lean': 1, 'module': 1, 'forward': 9, 'lean': 15, 'name': 7} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Factorization.lean: {'math': 59, 'todo': 2, 'lean': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Norm/Projective.lean: {'math': 92, 'name': 13, 'forward': 7, 'todo': 3, 'lean': 5} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Irreducible.lean: {'math': 61, 'name': 4, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/BoundaryZeros.lean: {'math': 74, 'todo': 17, 'forward': 10, 'lean': 33} tables=0 remaining=8 todo=17 long=0
+TauCeti/Examples/NumberTheory/ModularForms/Newforms/Nebentypus.lean: {'math': 111, 'name': 5, 'forward': 12, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/ArakelovDivisor.lean: {'math': 10, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/Products.lean: {'math': 81, 'todo': 27, 'name': 4, 'lean': 2} tables=0 remaining=14 todo=27 long=0
+TauCeti/Examples/NumberTheory/NumberField/ArakelovDivisor/Height.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/AbsoluteGaloisGroup/GaussianDecomposition.lean: {'math': 37, 'todo': 5, 'name': 1, 'lean': 4} tables=0 remaining=3 todo=5 long=0
+TauCeti/Examples/NumberTheory/NumberField/ArakelovDivisor/LineDegree.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/AbsoluteGaloisGroup/GaussianInertia.lean: {'math': 37, 'todo': 2, 'name': 2, 'lean': 4} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/ArakelovDivisor/Rat.lean: {'math': 14, 'todo': 1, 'forward': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/ArakelovDivisor/HermitianLine.lean: {'math': 39, 'todo': 5, 'name': 3} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/NumberTheory/NewtonPolygon/RamifiedQuadratic.lean: {'math': 122, 'lean': 58, 'todo': 9, 'name': 1, 'forward': 13} tables=0 remaining=3 todo=9 long=0
+TauCeti/Examples/NumberTheory/NumberField/AbsoluteGaloisGroup/CubeRootTwoDecomposition.lean: {'math': 83, 'todo': 22, 'name': 1, 'forward': 2, 'lean': 10} tables=0 remaining=9 todo=22 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/ReflexOrder.lean: {'math': 28, 'name': 2, 'todo': 6, 'forward': 6, 'lean': 1} tables=0 remaining=2 todo=6 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/EighthCyclotomic.lean: {'math': 58, 'name': 15, 'forward': 22, 'lean': 2, 'todo': 2, 'tactic': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/Prod.lean: {'math': 19, 'name': 9, 'todo': 13, 'forward': 12} tables=0 remaining=6 todo=13 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/NonGaloisQuartic/DoubleReflex.lean: {'math': 23, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/Prod.lean: {'math': 11, 'name': 1, 'lean': 2, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/Critical.lean: {'math': 44, 'name': 3, 'todo': 10, 'forward': 9, 'forward_lean': 1, 'lean': 1} tables=0 remaining=1 todo=10 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/NonGaloisQuartic/ReflexiveClosure.lean: {'math': 18, 'todo': 1, 'forward': 1, 'name': 7} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/SqrtTwo.lean: {'math': 47, 'name': 4, 'todo': 3, 'forward': 6} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/Basic.lean: {'math': 57, 'name': 9, 'lean': 2, 'forward': 15, 'todo': 12} tables=0 remaining=0 todo=12 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/GaussianRationals/PolarizedLattice.lean: {'name': 1, 'math': 71, 'todo': 8, 'forward': 8, 'lean': 1} tables=0 remaining=3 todo=8 long=0
+TauCeti/Examples/NumberTheory/NumberField/ComplexConjugation/Friendly.lean: {'math': 20} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/ComplexConjugation/ConjugatePlace.lean: {'math': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/CMType/NonGaloisQuartic/Basic.lean: {'math': 98, 'forward': 57, 'forward_lean': 1, 'todo': 1, 'name': 35, 'lean': 7} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Adeles/GLOne.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/Determinant.lean: {'math': 6, 'name': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/Basic.lean: {'todo': 1, 'math': 7} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Adeles/BorelSpace.lean: {'math': 2, 'todo': 1, 'module': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/Discrete.lean: {'math': 7, 'name': 1, 'todo': 1, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/NeatLevel.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Adeles/ComplexPlaceHaar.lean: {'name': 4, 'math': 13, 'lean': 10, 'forward': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/NormOne.lean: {'math': 24, 'name': 1, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Adeles/NormalizedHaar.lean: {'math': 22, 'name': 3, 'forward': 4, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/Squares.lean: {'math': 21, 'todo': 7, 'name': 3, 'forward': 2, 'lean': 4} tables=0 remaining=0 todo=7 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/AdelicPoints/SquaresClosed.lean: {'math': 4, 'todo': 3, 'name': 1, 'forward': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/NumberTheory/NumberField/ComplexConjugation/HalfWeight.lean: {'math': 44, 'todo': 12, 'name': 4, 'lean': 7} tables=0 remaining=4 todo=12 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/BaseChange/Dual.lean: {'math': 10, 'name': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/BaseChange/Prod.lean: {'math': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Adeles/HaarCharacter.lean: {'name': 1, 'math': 43, 'forward': 7, 'todo': 2, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle.lean: {'todo': 9, 'math': 14} tables=0 remaining=4 todo=9 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Ideles/Haar/Basic.lean: {'todo': 4, 'name': 1, 'math': 20} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/BaseChange/TensorProduct.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/Global/Ideles/Haar/Dyadic.lean: {'math': 31, 'todo': 2, 'name': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Det/Prod.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/BaseChange.lean: {'math': 13, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Det/Basic.lean: {'math': 14, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Line.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Basic.lean: {'todo': 5, 'name': 2, 'math': 29, 'forward_lean': 1, 'lean': 1} tables=0 remaining=4 todo=5 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Dual.lean: {'math': 10, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/ExteriorPower.lean: {'todo': 2, 'math': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/Degree/Tensor.lean: {'math': 11, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/HermitianBundle/ExteriorPower/Prod.lean: {'todo': 3, 'math': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/NumberTheory/NumberField/LocalDepthOrder.lean: {'math': 20} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification.lean: {'math': 11, 'name': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/Cyclotomic.lean: {'math': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/Hermite/Basic.lean: {'name': 1, 'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/SexticResidueSymbol.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/HermiteAllPlaces.lean: {'math': 24, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/CubeRootTwo.lean: {'math': 50, 'todo': 2, 'name': 1, 'lean': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/RingOfIntegers/Norm.lean: {'math': 38} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/SqrtThree.lean: {'math': 33, 'name': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/SpecialInert.lean: {'name': 1, 'math': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/Hermite/Two.lean: {'math': 57, 'name': 4, 'todo': 4, 'module': 1, 'forward': 3, 'lean': 6} tables=0 remaining=1 todo=4 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/Roots.lean: {'math': 42, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/NumberField/RestrictedRamification/QuadraticCharacter.lean: {'math': 42, 'todo': 2, 'name': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/Units/Completion.lean: {'math': 20, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/NumberField/TraceInversion.lean: {'math': 24, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/NumberTheory/NumberField/Units/SUnit/Integer.lean: {'math': 18, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/Padics/ContinuousMapLattice.lean: {'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/Coupling/Sharpness.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/DenominatorColouring.lean: {'math': 19, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/Padics/MaxSquareNorm.lean: {'todo': 1, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Padics/SpecialLinearGroup/PeterWeyl.lean: {'math': 5, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Padics/Multiplier.lean: {'math': 13, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/SpecialLinearGroup/FirstCongruence.lean: {'math': 18} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/SpecialLinearGroup/SymmetricPower.lean: {'math': 7, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/QuadraticOrder/ReductionAndEmbeddings.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/SpecialLinearGroup/Lifting.lean: {'math': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Padics/SpecialLinearGroup/AlgebraicFunctions.lean: {'math': 7, 'todo': 6} tables=0 remaining=2 todo=6 long=0
+TauCeti/Examples/NumberTheory/ThetaLift/UpOperator.lean: {'math': 25, 'todo': 4, 'name': 3} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/NumberTheory/Padics/PadicInt/LocalizationAway.lean: {'math': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/ThetaLift/SinglePlace.lean: {'todo': 1, 'link': 2, 'forward_lean': 1, 'math': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/NumberTheory/Quaternion/Fuchsian/RealSplitting.lean: {'math': 17, 'lean': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/NumberTheory/SerreWeight.lean: {'name': 2, 'math': 42, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/Order/PFilter/Map.lean: {'name': 1, 'todo': 1, 'math': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/NumberTheory/Transcendental/SchneiderLang/Auxiliary.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumberTheory/Transcendental/AuxiliaryFunction.lean: {'name': 1, 'math': 15, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/Probability/Distributions/BetaGas.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Combinatorics/BinomialRandomGraph/Basic.lean: {'lean': 2, 'math': 15, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/NumberTheory/WeilNumber.lean: {'math': 18, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/NumericalAnalysis/FiniteElement/CiarletElement.lean: {'lean': 2, 'todo': 3, 'math': 19, 'forward': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Probability/DeFinetti.lean: {'module': 1, 'todo': 4, 'name': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/NumberTheory/ThueSiegel.lean: {'todo': 11, 'math': 51, 'name': 8, 'forward_lean': 5, 'lean': 3} tables=0 remaining=10 todo=11 long=0
+TauCeti/Examples/Probability/Combinatorics/BinomialRandomGraph/ExtensionWitness.lean: {'math': 15, 'todo': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Examples/Probability/Combinatorics/BinomialRandomGraph/Extension.lean: {'math': 20, 'todo': 6, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/Examples/Order/SymmetricChainDecomposition.lean: {'name': 4, 'todo': 40, 'math': 13, 'lean': 4, 'forward': 2, 'forward_lean': 1} tables=0 remaining=28 todo=40 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/IntervalShift.lean: {'math': 27, 'name': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Conditional/Diagonal.lean: {'math': 22, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/MeanValue.lean: {'math': 20, 'todo': 1, 'name': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Isoperimetry/Decimal.lean: {'math': 27, 'name': 5, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Probability/Distributions/Gibbs/Metropolis.lean: {'math': 7, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Tails.lean: {'math': 22, 'todo': 7, 'name': 3} tables=0 remaining=0 todo=7 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Isoperimetry/Basic.lean: {'math': 23, 'name': 1, 'todo': 4, 'forward_lean': 1} tables=0 remaining=1 todo=4 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Stein/IndependentSum.lean: {'math': 12, 'todo': 4, 'name': 1} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Stein/Solution.lean: {'math': 21, 'todo': 7} tables=0 remaining=1 todo=7 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Stein/Wasserstein.lean: {'math': 17, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Probability/Distributions/MultivariateHypergeometric/Sampling.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Exchangeability/RelationalLaw.lean: {'math': 3, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Stein/Characterization.lean: {'math': 51, 'name': 1, 'todo': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/Probability/Ergodic/Bernoulli/Block.lean: {'todo': 4, 'math': 10, 'name': 3, 'forward': 3, 'module': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/Examples/Probability/GaltonWatson/Immigration.lean: {'name': 1, 'math': 14, 'todo': 5} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge.lean: {'forward': 4, 'name': 1, 'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge/Corner.lean: {'math': 22, 'todo': 8, 'forward': 5, 'lean': 1, 'name': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge/Torus/Slope.lean: {'math': 29, 'forward': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Distributions/Gaussian/Stein/LocalDependence.lean: {'math': 64, 'todo': 28, 'name': 2, 'forward': 1, 'lean': 6} tables=0 remaining=13 todo=28 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Basic.lean: {'math': 45, 'forward': 17, 'todo': 15, 'lean': 6, 'name': 4} tables=0 remaining=6 todo=15 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Invariant.lean: {'math': 26, 'todo': 21, 'name': 8, 'forward': 6} tables=0 remaining=20 todo=21 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge/Frozen/Mixture.lean: {'math': 26, 'name': 4, 'todo': 13, 'forward': 9, 'forward_lean': 1} tables=0 remaining=6 todo=13 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge/Slope.lean: {'math': 50, 'forward': 6, 'todo': 10, 'name': 1, 'lean': 4} tables=0 remaining=2 todo=10 long=0
+TauCeti/Examples/Probability/Gibbs/Dimer/Lozenge/Frozen/Basic.lean: {'math': 39, 'forward_lean': 7, 'todo': 8, 'name': 8, 'forward': 14, 'lean': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/Examples/Probability/ImportanceSampling/OptimalProposal.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/LocalLimit/MaximalSpan/One.lean: {'todo': 6, 'math': 8} tables=0 remaining=5 todo=6 long=0
+TauCeti/Examples/Probability/LocalLimit/MaximalSpan/Basic.lean: {'math': 12, 'todo': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/Probability/MDP/LinearProgram.lean: {'math': 9, 'todo': 3, 'name': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Probability/MarkovChain/Absorbing.lean: {'forward_lean': 1, 'name': 4, 'math': 17, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Probability/LocalLimit/Lattice.lean: {'todo': 2, 'name': 2, 'math': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/Probability/GraphicalModel/CondIndep.lean: {'name': 7, 'math': 17, 'forward': 5, 'todo': 15, 'forward_lean': 3, 'lean': 9} tables=0 remaining=5 todo=15 long=0
+TauCeti/Examples/Probability/LocalLimit/Smoothing.lean: {'name': 1, 'math': 3, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Gibbs/Specification.lean: {'lean': 4, 'math': 9, 'forward': 2, 'todo': 3, 'name': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/Probability/MDP/Return.lean: {'math': 17, 'todo': 3, 'forward_lean': 1, 'tactic': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Probability/Gibbs/Extreme.lean: {'math': 8, 'forward': 5, 'lean': 1, 'name': 12, 'todo': 6} tables=0 remaining=5 todo=6 long=0
+TauCeti/Examples/Probability/Kernel/CountableSampler.lean: {'name': 5, 'math': 36, 'todo': 4, 'forward': 1, 'lean': 2} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/Probability/MarkovChain/Exchange.lean: {'lean': 1, 'todo': 1, 'name': 3, 'math': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Probability/MarkovChain/IntegerWalk.lean: {'forward_lean': 1, 'math': 10, 'todo': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/Probability/MarkovChain/ErgodicTheorem.lean: {'name': 1, 'math': 12, 'lean': 1, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/Probability/MarkovChain/LazyIntegerWalk.lean: {'name': 1, 'math': 8, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Probability/MarkovChain/MeanHittingTime.lean: {'math': 9, 'name': 5, 'todo': 9, 'forward_lean': 1} tables=0 remaining=5 todo=9 long=0
+TauCeti/Examples/Probability/MarkovChain/Cycle.lean: {'math': 20, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/MarkovChain/Cylinder.lean: {'name': 1, 'math': 22, 'lean': 1, 'todo': 6} tables=0 remaining=6 todo=6 long=0
+TauCeti/Examples/Probability/MarkovChain/AsymptoticVariance.lean: {'name': 13, 'todo': 3, 'math': 38, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/Probability/MarkovChain/HardCoreEdge.lean: {'name': 4, 'forward': 1, 'lean': 3, 'todo': 42, 'math': 7} tables=0 remaining=25 todo=42 long=0
+TauCeti/Examples/Probability/MarkovChain/Occupation.lean: {'name': 9, 'math': 22, 'todo': 3, 'lean': 2, 'forward_lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Probability/MarkovChain/SpectralRadius.lean: {'math': 9, 'todo': 4, 'name': 1} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/Probability/MarkovChain/Balance.lean: {'name': 5, 'math': 39, 'todo': 19} tables=0 remaining=13 todo=19 long=0
+TauCeti/Examples/Probability/MarkovChain/TwoState.lean: {'name': 7, 'math': 14, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/Probability/MarkovChain/SwitchingChain.lean: {'todo': 5, 'math': 15} tables=0 remaining=1 todo=5 long=0
+TauCeti/Examples/Probability/MarkovChain/TimeAverage.lean: {'name': 2, 'todo': 4, 'math': 14} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/Probability/PointProcess/PoissonProcess.lean: {'math': 17, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/Probability/RandomClosedSet/SelectionExpectation.lean: {'name': 3, 'math': 2, 'todo': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Examples/Probability/Process/Poisson/Microscopic.lean: {'name': 1, 'math': 14, 'todo': 6, 'lean': 3} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/Probability/PopulationSampling/Collision.lean: {'math': 35, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/Probability/RandomMatrices/GaussianEnsemble/Eigenvalues.lean: {'name': 2, 'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/ProductExtension.lean: {'math': 22, 'todo': 8, 'name': 7, 'forward': 2, 'lean': 5} tables=0 remaining=8 todo=8 long=0
+TauCeti/Examples/Probability/RandomWalk.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/RandomMatrix/CircularUnitaryKernel.lean: {'math': 8, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/Probability/RandomMatrix/CircularLaw.lean: {'name': 3, 'math': 17, 'todo': 2, 'lean': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/Probability/PopulationSampling/Ties.lean: {'module': 1, 'name': 2, 'math': 57, 'todo': 7, 'forward_lean': 1, 'lean': 16} tables=0 remaining=7 todo=7 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/Basic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/CertifiedRadius.lean: {'todo': 3, 'math': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/HalfSpace.lean: {'lean': 1, 'math': 4, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/ClopperPearson.lean: {'math': 22, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/Probability/RandomMatrix/LeastSingularValue.lean: {'name': 1, 'math': 30, 'todo': 3, 'lean': 4} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/Lipschitz.lean: {'math': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/Sharpness.lean: {'todo': 6, 'math': 2} tables=0 remaining=6 todo=6 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/ShiftInequality.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Renewal/Bernoulli.lean: {'math': 26, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Probability/RandomizedSmoothing/MonteCarlo.lean: {'math': 38} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/PopulationSampling/RepeatedValues.lean: {'module': 3, 'math': 166, 'todo': 7, 'lean': 29, 'forward_lean': 7} tables=0 remaining=7 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/ArthurParameter/DeterminantSignKernel.lean: {'math': 2, 'lean': 1, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/BaseChange/Invariants.lean: {'math': 2, 'lean': 1, 'todo': 1, 'module-unchecked': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/ArtinAlgebra/RealComplexTriangular.lean: {'math': 6, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/ArtinAlgebra/ZModPrimeSq.lean: {'math': 8, 'todo': 5, 'name': 4} tables=0 remaining=2 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/ArtinAlgebra/UpperTriangular/Nakayama.lean: {'math': 10, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Renewal/KeyTheorem.lean: {'math': 14, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Renewal/Dichotomy.lean: {'name': 1, 'math': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/ArtinAlgebra/UpperTriangular/Basic.lean: {'math': 8, 'name': 14, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Probability/Renewal/Exponential.lean: {'math': 20, 'todo': 3} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/Probability/Renewal/Lattice.lean: {'name': 3, 'math': 25, 'todo': 16} tables=0 remaining=13 todo=16 long=0
+TauCeti/Examples/Probability/Renewal/Deterministic.lean: {'math': 44, 'name': 6, 'todo': 5, 'lean': 7} tables=0 remaining=1 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/Character/Charpoly.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/ArtinAlgebra/UpperTriangular/Defect.lean: {'math': 66, 'todo': 10, 'name': 1, 'lean': 8} tables=0 remaining=0 todo=10 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/FiniteFieldSplitting.lean: {'name': 3, 'forward': 8, 'math': 16, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/BrauerNesbitt.lean: {'math': 57, 'todo': 4, 'name': 2, 'lean': 8} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Automorphism.lean: {'name': 7, 'math': 14, 'forward_lean': 4, 'forward': 3, 'todo': 5} tables=0 remaining=3 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/Permutation.lean: {'math': 45, 'todo': 4, 'name': 7, 'lean': 3} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/CentralIdempotent/Split.lean: {'math': 34, 'todo': 3, 'forward_lean': 2, 'lean': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Degree/Center.lean: {'name': 2, 'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/SymmetricBaseChange.lean: {'math': 41, 'forward_lean': 1, 'name': 5, 'todo': 2, 'forward': 3, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Dixon/ClassData/Fusion.lean: {'attr': 1, 'name': 1, 'module': 1, 'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Automorphism/Noncyclic.lean: {'name': 30, 'todo': 2, 'math': 41, 'forward': 6, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Degree/SpecialLinearTwoThree.lean: {'math': 17, 'name': 2, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/Basic.lean: {'name': 1, 'math': 84, 'todo': 1, 'lean': 8, 'forward_lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/Symmetric.lean: {'math': 57, 'forward_lean': 1, 'todo': 3, 'name': 14, 'forward': 4, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Dixon/ClassData/PowerMap.lean: {'attr': 1, 'module': 1, 'math': 10, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Gallagher/Basic.lean: {'name': 4, 'math': 25, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/NormalizedExtension.lean: {'name': 1, 'math': 14, 'todo': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/BrauerCharacter/NonSplit.lean: {'math': 78, 'forward': 15, 'todo': 2, 'name': 31, 'lean': 12} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/CanonicalExtension.lean: {'name': 2, 'math': 13, 'todo': 1, 'lean': 1, 'forward_lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/SameBlock.lean: {'name': 1, 'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Gallagher/Quaternion.lean: {'math': 21, 'todo': 6, 'forward': 3, 'name': 5, 'lean': 2} tables=0 remaining=2 todo=6 long=0
+TauCeti/Examples/RepresentationTheory/ClassicalGroups/GL2Coefficient.lean: {'todo': 3, 'math': 3, 'module': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/Invariant.lean: {'name': 9, 'todo': 9, 'math': 24, 'forward': 1, 'forward_lean': 1} tables=0 remaining=6 todo=9 long=0
+TauCeti/Examples/RepresentationTheory/ClassicalGroups/SymmetricPower/TensorHighestVector.lean: {'module': 1, 'todo': 2, 'math': 13, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/ClassicalGroups/SymmetricPower/Form.lean: {'module': 1, 'todo': 6, 'math': 13} tables=0 remaining=6 todo=6 long=0
+TauCeti/Examples/RepresentationTheory/Compact/LocallyConvex.lean: {'name': 2, 'math': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/Invariant/Quaternion.lean: {'math': 35, 'forward_lean': 10, 'todo': 5, 'module-unchecked': 1, 'forward': 1, 'lean': 12, 'name': 8} tables=0 remaining=5 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/CanonicalExtension/Quaternion.lean: {'math': 43, 'forward': 3, 'name': 18, 'forward_lean': 2, 'todo': 12, 'lean': 4} tables=0 remaining=2 todo=12 long=0
+TauCeti/Examples/RepresentationTheory/ClassicalGroups/SymmetricPower/Polynomial.lean: {'module': 3, 'todo': 8, 'math': 20, 'lean': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/BoundedVectors.lean: {'math': 23, 'name': 1, 'forward': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/ContinuousRep/Charpoly.lean: {'math': 13, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Gallagher/SpecialLinearTwoThree.lean: {'math': 64, 'name': 15, 'forward': 10, 'lean': 5, 'todo': 7, 'forward_lean': 3} tables=0 remaining=0 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/BanachRep/Exact.lean: {'name': 4, 'math': 25, 'forward': 2, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/Determinant.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/CharacterTable/Glauberman/NormalizedExtension/Quaternion.lean: {'math': 76, 'name': 14, 'forward_lean': 4, 'todo': 4, 'lean': 8} tables=0 remaining=2 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/ContinuousRep/Induced.lean: {'math': 11, 'todo': 10, 'name': 3} tables=0 remaining=8 todo=10 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/ContinuousRep/DenseRecognition.lean: {'todo': 5, 'math': 65, 'name': 2, 'lean': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/DualTwist.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/LpKoopman/Pullback.lean: {'lean': 9, 'math': 6, 'todo': 2, 'name': 1, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/KFinite.lean: {'math': 16, 'name': 1, 'forward': 1, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/Framed.lean: {'math': 7, 'todo': 3, 'name': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/ContractionTransfer.lean: {'math': 17, 'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/LpKoopman/Measurable.lean: {'name': 2, 'math': 13, 'lean': 2, 'todo': 4, 'forward_lean': 1} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/OneParameter/Smooth.lean: {'name': 1, 'math': 14, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/MarkedLift.lean: {'math': 13, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/OneParameter/Derivative.lean: {'todo': 11, 'name': 3, 'math': 32, 'forward': 4, 'lean': 1} tables=0 remaining=2 todo=11 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/FormalDegree.lean: {'todo': 4, 'math': 13, 'forward': 5, 'name': 1, 'lean': 1} tables=0 remaining=2 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/LpKoopman.lean: {'math': 62, 'name': 1, 'todo': 13, 'lean': 12} tables=0 remaining=1 todo=13 long=0
+TauCeti/Examples/RepresentationTheory/Cyclic/ZPowers.lean: {'name': 2, 'math': 16, 'forward_lean': 1, 'lean': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GrothendieckGroup/Quiver/A2Numerical.lean: {'math': 4, 'todo': 3, 'name': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Defect/Cyclic.lean: {'math': 22, 'todo': 1, 'lean': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Continuous/Reduction.lean: {'math': 57, 'name': 4, 'todo': 17, 'forward': 2, 'lean': 11} tables=0 remaining=8 todo=17 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Brauer/Correspondent/Bot.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Induction.lean: {'math': 44, 'todo': 1, 'name': 5, 'forward': 2, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Defect/Symmetric.lean: {'math': 52, 'name': 2, 'forward_lean': 1, 'lean': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GrothendieckGroup/DualNumbers.lean: {'math': 65, 'name': 7, 'todo': 4, 'forward': 6, 'lean': 10} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Split.lean: {'math': 27, 'forward': 3, 'name': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/DefectGroup/Principal.lean: {'math': 20, 'name': 2, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Brauer/Projection.lean: {'math': 45, 'forward_lean': 1, 'name': 12, 'forward': 8, 'lean': 2, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Brauer/Correspondent/Normal.lean: {'math': 40, 'todo': 2, 'name': 5} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Defect/Class.lean: {'name': 12, 'math': 96, 'todo': 19, 'lean': 3} tables=0 remaining=10 todo=19 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/PrincipalBlock.lean: {'name': 1, 'math': 33} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/PRegularClasses.lean: {'math': 30, 'todo': 1, 'name': 3, 'lean': 7} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/DefectZero/Symmetric.lean: {'math': 56, 'forward_lean': 1, 'name': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Split/RatFunc.lean: {'math': 17, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/DefectZero/Splitting.lean: {'math': 67, 'name': 4, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/ProjectiveLift.lean: {'math': 40, 'forward': 3, 'name': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/ScalarExtension.lean: {'math': 113, 'todo': 7, 'name': 4, 'lean': 13} tables=0 remaining=7 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/HeckeAlgebra/Level.lean: {'math': 10, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/Coefficients/Localization/Padic.lean: {'name': 3, 'math': 8, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/TraceMinimality.lean: {'math': 49, 'name': 4, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/Nonabelian/PointwiseProduct.lean: {'math': 12, 'todo': 10, 'name': 1, 'lean': 3} tables=0 remaining=7 todo=10 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/Block/Basic.lean: {'name': 28, 'math': 219, 'forward': 3, 'lean': 12, 'forward_lean': 1, 'todo': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/TateLimit.lean: {'math': 9, 'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Heisenberg/Schroedinger/Real.lean: {'math': 22, 'name': 5, 'todo': 11, 'forward': 4} tables=0 remaining=2 todo=11 long=0
+TauCeti/Examples/RepresentationTheory/GroupAlgebra/PRegularClasses/Symmetric.lean: {'math': 83, 'name': 17, 'forward_lean': 1, 'lean': 7, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/SplittingTorsor/FinitelyGenerated.lean: {'math': 49, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/ImageAlgebra.lean: {'math': 30, 'forward': 2, 'todo': 1, 'module-unchecked': 1, 'lean': 3, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/DiscreteTransgression.lean: {'name': 10, 'math': 63, 'forward': 8, 'lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Heisenberg/Schroedinger/CompactInduction.lean: {'math': 59, 'name': 7, 'todo': 7, 'forward_lean': 1, 'forward': 1, 'lean': 5} tables=0 remaining=4 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/Homological/ContCohomology/EvenSubgroupTransgression.lean: {'math': 117, 'name': 7, 'forward': 5, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Induction/Clifford/DegreeRatio/Quaternion.lean: {'math': 25, 'todo': 3, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/LinearCharacter/CircleWeights.lean: {'math': 47, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Induction/Clifford/DegreeRatio/SpecialLinearTwoThree.lean: {'math': 39, 'todo': 1, 'name': 14, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/ImageAlgebra/Quaternion.lean: {'math': 59, 'name': 4, 'forward': 6, 'todo': 2, 'lean': 6, 'forward_lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/LinearCharacter/Filtration/Lattice.lean: {'math': 9, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Rep/DirectSum/AsModule.lean: {'name': 1, 'math': 22} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/RankTwo.lean: {'math': 14, 'name': 1, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/SU2/MatrixElement.lean: {'math': 1, 'name': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/SU2/ClebschGordan.lean: {'math': 12, 'name': 2, 'todo': 7} tables=0 remaining=0 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/PowerSeriesDeformation.lean: {'math': 17, 'todo': 9, 'forward': 4, 'name': 1} tables=0 remaining=2 todo=9 long=0
+TauCeti/Examples/RepresentationTheory/SU2/HaarAveraging.lean: {'name': 1, 'forward': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Mirabolic/FiniteVectors.lean: {'math': 25, 'name': 5, 'todo': 10} tables=0 remaining=3 todo=10 long=0
+TauCeti/Examples/RepresentationTheory/OfMulAction/Hecke/Unramified.lean: {'todo': 10, 'math': 37, 'forward': 4, 'name': 3, 'lean': 1} tables=0 remaining=6 todo=10 long=0
+TauCeti/Examples/RepresentationTheory/SU2/SixJ.lean: {'name': 1, 'math': 6, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/SU2/UnitaryModel.lean: {'math': 3, 'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Averaging.lean: {'todo': 1, 'math': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Semisimplification.lean: {'math': 9, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/ProjectiveRepresentation/KleinFour/Basic.lean: {'math': 59, 'name': 8, 'lean': 2, 'forward': 4, 'todo': 8} tables=0 remaining=7 todo=8 long=0
+TauCeti/Examples/RepresentationTheory/Semisimple/RestrictionInduction.lean: {'math': 11, 'todo': 1, 'name': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Admissible.lean: {'math': 15, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/BaseChange.lean: {'math': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Category.lean: {'todo': 1, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Character.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/CoeffTwist.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/CoefficientChange.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Center.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Colimits.lean: {'todo': 3, 'math': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Basic.lean: {'math': 25, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/DiscreteComparison.lean: {'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/CompactSupport.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/ProjectiveRepresentation/KleinFour/Lift.lean: {'math': 93, 'todo': 25, 'forward': 12, 'name': 14, 'lean': 8} tables=0 remaining=17 todo=25 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Dual/Basic.lean: {'math': 26, 'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Exact.lean: {'math': 8, 'todo': 1, 'name': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/FinitelyGenerated.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Invariants.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Transpose.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/SU2/DoubleCoverRankOne.lean: {'math': 89, 'name': 15, 'todo': 18, 'forward': 10, 'lean': 1} tables=0 remaining=6 todo=18 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Induction/KlingenLevel.lean: {'todo': 7, 'math': 10} tables=0 remaining=2 todo=7 long=0
+TauCeti/Examples/RepresentationTheory/Smooth/Unipotent.lean: {'math': 25, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/SocleJordanBlock.lean: {'todo': 2, 'math': 27, 'name': 3, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/Symmetric/Specht/StandardBasis.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Spin/Polarization/TypeD/Serre/Equiv.lean: {'math': 13, 'lean': 2, 'todo': 2, 'name': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RepresentationTheory/WeilDeligne/Operations.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/Symmetric/Specht/ConjugateTable.lean: {'math': 15, 'name': 2, 'module': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/WeilDeligne/Rescale.lean: {'todo': 1, 'math': 17, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/Symmetric/Three/Split.lean: {'math': 20, 'name': 3, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RepresentationTheory/WeilDeligne/Special.lean: {'todo': 5, 'math': 9} tables=0 remaining=3 todo=5 long=0
+TauCeti/Examples/RepresentationTheory/Tensor/NotExternal.lean: {'math': 29, 'todo': 2, 'lean': 3, 'name': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/DerivedComplete.lean: {'math': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RepresentationTheory/SU2/RankOne.lean: {'math': 122, 'todo': 17, 'name': 16, 'forward': 13, 'forward_lean': 1, 'lean': 2} tables=0 remaining=9 todo=17 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/FactorialPower.lean: {'lean': 5, 'math': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/FactorialPower/RootSelector.lean: {'math': 29, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/Principal.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdicRing/CompletedTensorProduct/IdealIndependence.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Affinoid/LaurentSubdomain.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/Noetherian.lean: {'math': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/Newton.lean: {'math': 7, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/AdicRing/CompletedTensorProduct/Restricted.lean: {'todo': 1, 'math': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/AffineGrassmannian/JetAction.lean: {'todo': 3, 'math': 6} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/Localization.lean: {'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdicCompletion/FactorialPower/TaylorWiles.lean: {'math': 28} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdjoinRoot/Signature.lean: {'math': 23, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Affinoid/MinimalPolynomial.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AdjoinRoot/StandardTameCover/Basic.lean: {'math': 26, 'name': 2} tables=0 remaining=2 todo=0 long=0
+TauCeti/Examples/RingTheory/Affinoid/Polyradius.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Closed.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/AlgebraicIndependent/Topological.lean: {'name': 2, 'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Algebra.lean: {'todo': 7, 'math': 8} tables=0 remaining=5 todo=7 long=0
+TauCeti/Examples/RingTheory/Almost/BasicSetup.lean: {'math': 10, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/AdjoinRoot/StandardTameCover/KummerSplit.lean: {'module': 1, 'todo': 12, 'math': 31, 'name': 8, 'forward_lean': 3, 'lean': 8} tables=0 remaining=8 todo=12 long=0
+TauCeti/Examples/RingTheory/Almost/Elements.lean: {'todo': 11, 'math': 10} tables=0 remaining=5 todo=11 long=0
+TauCeti/Examples/RingTheory/Almost/Flat.lean: {'name': 2, 'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Hom.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Firm.lean: {'todo': 11, 'math': 6, 'name': 3} tables=0 remaining=4 todo=11 long=0
+TauCeti/Examples/RingTheory/Almost/LinearFunctor.lean: {'name': 2, 'math': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Almost/Finiteness.lean: {'name': 1, 'todo': 3, 'math': 19, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/Almost/Monoidal.lean: {'todo': 4, 'math': 14} tables=0 remaining=1 todo=4 long=0
+TauCeti/Examples/RingTheory/Almost/ProZero.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Module.lean: {'todo': 4, 'math': 11} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/Almost/Projective/Presentation.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Projective/Category.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Projective/Basic.lean: {'name': 1, 'math': 9, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/Invert.lean: {'name': 7, 'math': 28, 'todo': 6} tables=0 remaining=4 todo=6 long=0
+TauCeti/Examples/RingTheory/Almost/SerreClass.lean: {'math': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/RootSetup.lean: {'math': 14, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Binomial/FilteredSpan.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/UniformProZero.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Artinian/Socle.lean: {'name': 1, 'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/ValuationRing.lean: {'name': 1, 'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Almost/ShriekShriek.lean: {'todo': 10, 'name': 2, 'math': 10} tables=0 remaining=6 todo=10 long=0
+TauCeti/Examples/RingTheory/BlochGroup/Exterior.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/ArtinApproximation.lean: {'module': 1, 'name': 1, 'math': 19, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/CohenMacaulay/Ring.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/CohenMacaulay/MiracleFlatness.lean: {'math': 13, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/CohenMacaulay/Secant.lean: {'math': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/BlochGroup/RefinedCrossRatio.lean: {'math': 28, 'forward': 2, 'todo': 1, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Coherent.lean: {'math': 9, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/CongruenceModule.lean: {'math': 17, 'todo': 5, 'lean': 5} tables=0 remaining=2 todo=5 long=0
+TauCeti/Examples/RingTheory/CubicRing/IndexForm.lean: {'todo': 4, 'math': 18, 'name': 4, 'lean': 2} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/RingTheory/BlochGroup/LectureKernel.lean: {'todo': 7, 'math': 60, 'name': 5} tables=0 remaining=4 todo=7 long=0
+TauCeti/Examples/RingTheory/Dagger/WeakCompletion.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Dagger/Completion.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Dagger/FringeTopology.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Dagger/Omega.lean: {'todo': 2, 'math': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/CyclicCohomology/Self.lean: {'math': 16, 'todo': 4, 'lean': 9, 'name': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/CyclicCohomology/HKR/Connes.lean: {'todo': 3, 'math': 7} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/DedekindDomain/FiniteAdeleRing/ModEq.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/CyclicCohomology/HKR/Plane.lean: {'math': 21, 'todo': 4, 'lean': 1} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/RingTheory/DedekindDomain/FiniteAdeleRing/Haar.lean: {'math': 9, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/DedekindDomain/FiniteAdeleRing/HaarDyadicBox.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Deformation/ArtinLocalAlg.lean: {'math': 13, 'name': 1, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Deformation/DeformationType.lean: {'math': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Basic.lean: {'math': 11, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Deformation/CompleteLocalAlg.lean: {'math': 8, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Deformation/Restriction.lean: {'math': 8, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/CyclicCohomology/HKR/DualNumbers.lean: {'math': 39, 'todo': 8, 'name': 1, 'lean': 1} tables=0 remaining=4 todo=8 long=0
+TauCeti/Examples/RingTheory/DedekindDomain/FiniteAdeleRing/CongruenceLevel.lean: {'math': 49, 'forward_lean': 1, 'name': 4, 'todo': 6, 'forward': 3, 'lean': 3} tables=0 remaining=4 todo=6 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Completion.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Free.lean: {'math': 20, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Localization.lean: {'math': 12} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/FreeAlgebra.lean: {'math': 20, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Distinguished.lean: {'math': 31, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/MonoidAlgebra.lean: {'math': 16, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/QDividedPower.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Depth/Bijectivity.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Quotient.lean: {'math': 26, 'name': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/DeltaRing/TrivSqZeroExt.lean: {'math': 25, 'todo': 4, 'lean': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/DividedPowers/Straightening.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DeltaRing/Torsion.lean: {'math': 32, 'name': 3, 'todo': 5, 'lean': 3} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/RingTheory/DividedPowers/Compatibility.lean: {'math': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/DeltaRing/WittVector.lean: {'math': 31, 'name': 3, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DiscreteValuationRing/Kummer.lean: {'math': 25, 'todo': 1, 'name': 1, 'module': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Etale/Deformation/Rigidity.lean: {'math': 19, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/FiniteEtaleSplit/Colimit.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/FiniteEtaleSplit/Basic.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/IndEtale.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/DominantDimension.lean: {'todo': 9, 'name': 1, 'math': 22, 'forward_lean': 1, 'lean': 3} tables=0 remaining=2 todo=9 long=0
+TauCeti/Examples/RingTheory/Etale/PiTensorProduct.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/Discriminant.lean: {'forward_lean': 1, 'math': 17, 'name': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Etale/JacobianOpen.lean: {'name': 1, 'math': 10} tables=0 remaining=1 todo=0 long=0
+TauCeti/Examples/RingTheory/DiscreteValuationRing/TamelyRamified.lean: {'math': 67, 'todo': 2, 'name': 3, 'lean': 18} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/DiscreteValuationRing/EigenvalueLifting.lean: {'name': 3, 'math': 57, 'todo': 1, 'lean': 31} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Etale/ProdResidueField.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/Basic.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/FrobeniusLift.lean: {'name': 1, 'math': 46, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/PiTensorProduct.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/GaloisMap.lean: {'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/Frame.lean: {'forward_lean': 1, 'todo': 3, 'lean': 2, 'math': 12, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/Tensor.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/Trivial.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Extension/SquareZero.lean: {'math': 17, 'todo': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Etale/Weakly.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Extension/SquareZero/BaerSum.lean: {'math': 15, 'todo': 3, 'forward': 2, 'name': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Flat/BassModule.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Filtration/Demazure.lean: {'math': 12, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Finiteness/Nakayama/Endomorphism.lean: {'math': 36, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Finiteness/LocallyFinite.lean: {'math': 28, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Flat/CompletelyFlat.lean: {'math': 24, 'todo': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Etale/Torsor/Splitting.lean: {'name': 3, 'forward_lean': 1, 'math': 28, 'todo': 3, 'lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/Henselian/Approximation/Completion.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Henselian/Approximation/Jacobian.lean: {'math': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/FittingIdeal/Submodule.lean: {'math': 39, 'todo': 12, 'name': 10, 'forward': 3, 'lean': 3} tables=0 remaining=1 todo=12 long=0
+TauCeti/Examples/RingTheory/Flat/Pi.lean: {'math': 15, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Henselian/DirectLimit.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Henselian/Approximation/Newton.lean: {'module': 1, 'math': 6, 'forward_lean': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Henselian/Ideal.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/GlobalDimension/Weak.lean: {'todo': 2, 'name': 1, 'math': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Grassmannian/Plucker.lean: {'math': 14, 'todo': 6, 'forward': 2, 'name': 4} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/RingTheory/GlobalDimension.lean: {'name': 2, 'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Henselian/Product.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Henselian/NonUnitalSubring.lean: {'todo': 1, 'math': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Henselian/Quotient.lean: {'todo': 3, 'math': 7} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Henselization/DirectLimit.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/BanachModule/SplitExact.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/HochschildCohomology/Matrix/Derivation.lean: {'math': 11, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Huber/BanachModule/CompletedTensor.lean: {'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/Huber/AdicHom.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Henselian/Teichmuller/Character.lean: {'math': 12, 'todo': 3, 'lean': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/Huber/Completion/Module.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/CompleteRankOneBase.lean: {'math': 11, 'name': 2, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/Completion/Noetherian.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/Kaehler.lean: {'todo': 1, 'math': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/Kaehler/Map.lean: {'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Huber/Henselian.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/ModuleTopology/CompletedScalars.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/NoetherianType/Quotient.lean: {'math': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/BanachModule/ProductSeminorm.lean: {'name': 9, 'math': 19, 'todo': 9, 'lean': 7, 'forward_lean': 1} tables=0 remaining=6 todo=9 long=0
+TauCeti/Examples/RingTheory/Huber/Padic/DualNumber.lean: {'forward': 1, 'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/NoetherianType/HuberStandard.lean: {'name': 2, 'math': 11, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/LocalizationTopology/Away.lean: {'math': 20, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/Pair/Complete.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/ResidueField.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/BaseChange.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/Pair/Invariant.lean: {'name': 1, 'math': 14, 'todo': 6} tables=0 remaining=2 todo=6 long=0
+TauCeti/Examples/RingTheory/Huber/Restricted/Comparison.lean: {'math': 13, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/Restricted.lean: {'math': 19, 'todo': 7} tables=0 remaining=2 todo=7 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Pushout.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Finite/Algebra.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/PlusRingCoordinates.lean: {'math': 19, 'todo': 2, 'forward': 1, 'lean': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Map.lean: {'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Pair.lean: {'todo': 1, 'math': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Completion.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Coherence.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Finite/Etale.lean: {'forward_lean': 1, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Polydisc/Coeff.lean: {'math': 5, 'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/DisjointFibres.lean: {'math': 9, 'lean': 1} tables=0 remaining=2 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Finite/Plus.lean: {'todo': 2, 'math': 9, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Symmetry.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Restricted.lean: {'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Unit.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Uniform.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Topology.lean: {'math': 9, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Idempotented/Basic.lean: {'math': 7, 'todo': 3, 'name': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Huber/WeightedEval/Newton.lean: {'math': 5, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Idempotented/Center.lean: {'math': 7, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/TopologicallyFiniteType/FinitePresentation.lean: {'math': 13, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Huber/TensorProduct/Polydisc/Basic.lean: {'math': 35, 'todo': 5, 'name': 10, 'lean': 4} tables=0 remaining=1 todo=5 long=0
+TauCeti/Examples/RingTheory/Huber/TopologicallyFiniteType/Saturated.lean: {'math': 24, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Idempotented/Grothendieck.lean: {'todo': 2, 'name': 1, 'math': 4} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/Idempotented/Unital.lean: {'math': 6, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Ideal/SchematicClosure.lean: {'math': 32, 'todo': 10, 'forward': 4, 'lean': 7} tables=0 remaining=6 todo=10 long=0
+TauCeti/Examples/RingTheory/IntegralClosure/Reflexive.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Idempotents/Projective.lean: {'math': 13, 'todo': 3, 'forward': 2, 'name': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/IntegralOrder/LocalMaximality.lean: {'math': 9, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Idempotented/TwoZ.lean: {'name': 6, 'math': 35, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/IntegralOrder/Toral.lean: {'math': 19, 'forward_lean': 1, 'forward': 2, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Invariant/ModuleDescent.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/IntegralClosure/PRootClosure.lean: {'math': 29} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Invariant/Etale.lean: {'math': 26, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Isocrystal/NewtonVector.lean: {'name': 3, 'math': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Isocrystal/SemistableComplex.lean: {'name': 3, 'math': 44} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Isocrystal/Monodromy/Transport.lean: {'name': 1, 'math': 30, 'forward_lean': 2, 'todo': 7} tables=0 remaining=6 todo=7 long=0
+TauCeti/Examples/RingTheory/Japanese.lean: {'math': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/IntegralOrder/Star.lean: {'math': 61, 'lean': 4, 'todo': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/Examples/RingTheory/Kaehler/Conormal/Inseparable.lean: {'math': 19, 'todo': 6, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=6 long=0
+TauCeti/Examples/RingTheory/Jacobson/LeftPerfect.lean: {'name': 1, 'math': 23, 'todo': 1, 'lean': 1} tables=0 remaining=2 todo=1 long=0
+TauCeti/Examples/RingTheory/KoszulComplex/SupportedGenerator.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Kaehler/Presentation.lean: {'todo': 17, 'math': 10, 'name': 2, 'lean': 1} tables=0 remaining=15 todo=17 long=0
+TauCeti/Examples/RingTheory/KrullDimension/PureDimension.lean: {'math': 15, 'forward_lean': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/KrullDimension/Secant.lean: {'todo': 1, 'math': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Kaehler/Conormal/RationalPoint.lean: {'name': 2, 'math': 44, 'todo': 1, 'forward': 6, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Kaehler/PBasis.lean: {'math': 19, 'todo': 13, 'name': 5, 'forward_lean': 8, 'lean': 3} tables=0 remaining=11 todo=13 long=0
+TauCeti/Examples/RingTheory/Jacobson/LamRing.lean: {'math': 63, 'todo': 15, 'forward': 9, 'lean': 15, 'name': 1} tables=0 remaining=15 todo=15 long=0
+TauCeti/Examples/RingTheory/LambdaRing.lean: {'math': 22, 'todo': 14} tables=0 remaining=0 todo=14 long=0
+TauCeti/Examples/RingTheory/Morita/RepresentationFinite.lean: {'math': 6, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/LocalProperties/Fiber/KernelBaseChange.lean: {'math': 7, 'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/MatlisDuality/SquareZero.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Morita/Auslander/Basic.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MilnorK/DifferentialSymbol.lean: {'math': 5, 'todo': 6} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/RingTheory/MarkedIdeal/Basic.lean: {'name': 4, 'math': 12, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/Localization/Away/LinearMap.lean: {'math': 23, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MarkedIdeal/NormalizedOrder.lean: {'name': 3, 'math': 28} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MilnorK/Transfer/BaseChange.lean: {'math': 39, 'todo': 4, 'name': 1} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/MilnorK/Transfer/WeilReciprocity.lean: {'todo': 27, 'math': 19, 'name': 5, 'lean': 1} tables=0 remaining=15 todo=27 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/HasseDeriv/JetEvaluation.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MennickeSymbol/Matrix.lean: {'math': 56, 'todo': 1, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/CoefficientSupport.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Morita/Auslander/Correspondence.lean: {'math': 39, 'name': 1, 'todo': 4} tables=0 remaining=3 todo=4 long=0
+TauCeti/Examples/RingTheory/Morita/Tachikawa.lean: {'math': 19, 'name': 3, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/PowerSubstitution.lean: {'lean': 3, 'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/MaximalContact.lean: {'math': 12, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Groebner/BaseChange.lean: {'todo': 11, 'math': 36, 'name': 1, 'forward': 4, 'lean': 2} tables=0 remaining=10 todo=11 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/JacobiTrudi.lean: {'math': 7, 'name': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Basic.lean: {'math': 25, 'name': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/Skew/CellSet.lean: {'name': 3, 'math': 16, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/Monomial.lean: {'name': 1, 'math': 17} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/Plethysm/PowerSum.lean: {'math': 13, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/ZeroDimensional/OneVariable.lean: {'math': 12, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MvPowerSeries/TateAlgebra/Expand.lean: {'math': 12, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/Symmetric/Stable/Specialization.lean: {'module': 1, 'math': 37, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Nagata.lean: {'forward_lean': 1, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/MvPowerSeries/TateAlgebra/Japanese.lean: {'todo': 6, 'math': 21, 'name': 4, 'lean': 6} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/ZeroDimensional/ShapeLemma.lean: {'todo': 15, 'math': 64, 'name': 4, 'lean': 1} tables=0 remaining=3 todo=15 long=0
+TauCeti/Examples/RingTheory/Perfectoid/AlmostSetup.lean: {'todo': 6, 'math': 7} tables=0 remaining=0 todo=6 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Away.lean: {'module': 1, 'math': 7, 'todo': 5, 'name': 4} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Complete.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Cyclotomic/PowerSeries.lean: {'todo': 2, 'math': 5} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Normal/GeometricallyNormal.lean: {'todo': 1, 'math': 27, 'forward': 5, 'name': 2, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/ZeroDimensional/Radical.lean: {'math': 131, 'todo': 1, 'name': 5, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/NoetherNormalization.lean: {'todo': 8, 'math': 38, 'forward': 2, 'name': 1, 'forward_lean': 1, 'lean': 2} tables=0 remaining=7 todo=8 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Plus.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Field.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Cyclotomic/Specialization/Dictionary.lean: {'todo': 3, 'math': 20} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/RingTheory/MvPowerSeries/TateAlgebra/Quotient.lean: {'todo': 26, 'module': 2, 'math': 45, 'forward': 8, 'name': 15, 'lean': 9} tables=0 remaining=10 todo=26 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Integral.lean: {'math': 24} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/Pair.lean: {'math': 16, 'todo': 7, 'name': 1} tables=0 remaining=2 todo=7 long=0
+TauCeti/Examples/RingTheory/MvPolynomial/ZeroDimensional/SquareRootsOfUnity.lean: {'math': 129, 'todo': 7, 'name': 6, 'forward': 12, 'lean': 10} tables=0 remaining=2 todo=7 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/CharP.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/RadicalQuotient.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/PrimitiveUntilt/Map.lean: {'math': 16, 'module': 1, 'todo': 9, 'name': 3} tables=0 remaining=4 todo=9 long=0
+TauCeti/Examples/RingTheory/Perfectoid/PrimitiveUntilt/Basic.lean: {'math': 29, 'todo': 15, 'lean': 6} tables=0 remaining=2 todo=15 long=0
+TauCeti/Examples/RingTheory/Perfectoid/PrimitiveUntilt/Perfectoid.lean: {'module': 2, 'math': 21, 'todo': 10, 'name': 5} tables=0 remaining=4 todo=10 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Closure.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Gauge.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/OfHom.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Tate.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Equiv.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/IntegralTopology.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Pair.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Field.lean: {'math': 4, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/IsAlgClosed.lean: {'math': 6, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Quotient.lean: {'todo': 13, 'math': 12, 'lean': 2} tables=0 remaining=0 todo=13 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Theta.lean: {'todo': 8, 'math': 14, 'lean': 3} tables=0 remaining=0 todo=8 long=0
+TauCeti/Examples/RingTheory/Perfectoid/UniformTilt/Plus.lean: {'todo': 13, 'math': 14, 'lean': 6} tables=0 remaining=0 todo=13 long=0
+TauCeti/Examples/RingTheory/Polynomial/AdicCompletion.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PiTensorProduct/Restricted.lean: {'math': 14, 'todo': 8, 'forward': 3, 'forward_lean': 1, 'lean': 2, 'name': 1} tables=0 remaining=3 todo=8 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Factorial/Graded.lean: {'math': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Factorial/Ideal.lean: {'math': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Adjacency.lean: {'math': 18, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Expand.lean: {'math': 42, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Laurent.lean: {'math': 15, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/FiniteSubset.lean: {'math': 19, 'forward': 1, 'lean': 4, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Comaximal.lean: {'math': 40, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Map.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Factorial/Taylor.lean: {'math': 47, 'name': 8, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Comaximal.lean: {'math': 50, 'todo': 8} tables=0 remaining=8 todo=8 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Reexpansion.lean: {'math': 5, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Fraction.lean: {'todo': 2, 'math': 55, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/NotAdic.lean: {'math': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/OrderAdic.lean: {'math': 26, 'todo': 2, 'lean': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Basic.lean: {'math': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Restrict/Injective.lean: {'math': 16, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Exp.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Restrict/Image.lean: {'math': 27, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Finite.lean: {'math': 13, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Module.lean: {'math': 60, 'todo': 10} tables=0 remaining=9 todo=10 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Image.lean: {'math': 10, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Graded.lean: {'math': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Restrict/Localization.lean: {'math': 38, 'todo': 5, 'name': 1, 'lean': 3} tables=0 remaining=5 todo=5 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Injective.lean: {'math': 21} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Joint.lean: {'math': 25} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Units.lean: {'math': 21, 'todo': 2} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Singleton.lean: {'math': 23, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/UniversalValues/Basic.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/UniversalValues/SelectedRoots.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/Taylor/Matrix.lean: {'math': 44, 'forward_lean': 1, 'name': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/DescentIndex.lean: {'math': 12, 'todo': 7} tables=0 remaining=7 todo=7 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/UniversalValues/Injective.lean: {'math': 26, 'lean': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Factorial.lean: {'name': 1, 'math': 23, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Completion/ValuationClass.lean: {'math': 99, 'todo': 1, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/TaylorProduct/Graded.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/HabiroComplete.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Factorial/DigitBasis.lean: {'math': 20} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Factorial/Taylor.lean: {'math': 24, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Resultant.lean: {'math': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Intersection.lean: {'math': 18, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/TaylorProduct.lean: {'math': 30} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/TaylorProduct/JetBasis.lean: {'math': 17} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/SignedControl.lean: {'math': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Transition.lean: {'math': 26, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/Polynomial/Cyclotomic/Remainder.lean: {'math': 41, 'todo': 1, 'lean': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/FamilyLimit/Module.lean: {'math': 51, 'name': 1, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/GaussianBinomial.lean: {'todo': 1, 'math': 17, 'lean': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Polynomial/RogersRamanujan.lean: {'math': 7, 'name': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/BlockSum.lean: {'math': 6, 'name': 1, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Resultant/Remainder.lean: {'math': 30} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Resultant/BinaryForm.lean: {'math': 20, 'forward': 3, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Monic/Separation.lean: {'math': 20, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/Mul.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/Resultant/LinearSubst.lean: {'math': 25, 'forward': 3, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/Comap.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Polynomial/HasseWronskian.lean: {'math': 43, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/Pseudocharacter.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/OneAddMul.lean: {'todo': 3, 'math': 9, 'name': 1} tables=0 remaining=2 todo=3 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Kernel.lean: {'math': 7, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PolynomialLaw/Determinant/Quotient/Refine.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PowerSeries/EntireResultant.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Weierstrass/DiscreteValuationRing.lean: {'math': 10, 'todo': 5, 'name': 2} tables=0 remaining=3 todo=5 long=0
+TauCeti/Examples/RingTheory/PowerSeries/TwistedTeichmuller.lean: {'math': 20, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Restricted.lean: {'math': 12, 'todo': 5} tables=0 remaining=1 todo=5 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Weierstrass/Formal.lean: {'math': 23, 'todo': 4, 'lean': 3} tables=0 remaining=1 todo=4 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Overconvergent.lean: {'math': 15, 'todo': 11} tables=0 remaining=6 todo=11 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Weierstrass.lean: {'math': 50, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Prismatic/BreuilKisin.lean: {'todo': 6, 'forward': 1, 'math': 18, 'name': 3, 'lean': 1} tables=0 remaining=0 todo=6 long=0
+TauCeti/Examples/RingTheory/PowerSeries/EvalAt.lean: {'math': 32, 'todo': 2, 'lean': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Prismatic/FrobeniusIdeal.lean: {'math': 18} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Prismatic/Crystalline.lean: {'math': 11, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Prismatic/Nygaard.lean: {'math': 14, 'todo': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Examples/RingTheory/PowerSeries/Weierstrass/Schwarz.lean: {'module': 1, 'math': 45, 'todo': 12, 'name': 10, 'forward_lean': 1} tables=0 remaining=8 todo=12 long=0
+TauCeti/Examples/RingTheory/Pseudocharacter/Basic.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Regular/DSequence.lean: {'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Pure.lean: {'math': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Prismatic/PrelogPrism.lean: {'math': 11, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/RationalSubring.lean: {'math': 22, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Prismatic/QDeRham.lean: {'forward': 2, 'todo': 5, 'math': 23, 'lean': 1} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/RingTheory/RootsOfUnity/Adjacency.lean: {'math': 15, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Semisimple/DetPoly.lean: {'math': 28, 'name': 3, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/RegularLocalRing/OfQuotient.lean: {'name': 2, 'math': 37, 'todo': 21, 'lean': 1} tables=0 remaining=3 todo=21 long=0
+TauCeti/Examples/RingTheory/Unramified/Section.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/UniversallyJapanese.lean: {'lean': 1, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/StableRange/Relative.lean: {'math': 11, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/WittVector/Big/Basic.lean: {'math': 5, 'todo': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/WittVector/Big/Identities.lean: {'math': 6, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/Valuation/ModelField.lean: {'math': 8, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/Valuation/PeriodTruncation.lean: {'math': 15, 'todo': 6, 'name': 1} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/RingTheory/Semisimple/PositiveInvolution/Center.lean: {'math': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Semisimple/PositiveInvolution/Real.lean: {'math': 8, 'name': 1, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/WittVector/Big/Verschiebung.lean: {'todo': 1, 'math': 7} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/RingTheory/Semisimple/PositiveInvolution.lean: {'math': 29, 'todo': 14, 'lean': 2} tables=0 remaining=5 todo=14 long=0
+TauCeti/Examples/SetTheory/Descriptive/Antichain.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/Smooth/FrobeniusLift.lean: {'name': 7, 'math': 52, 'todo': 2, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/RingTheory/WittVector/Coherent.lean: {'math': 5, 'todo': 4, 'name': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/RingTheory/WittVector/Quotient.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/WittVector/Congruence.lean: {'math': 15, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Cardinal/Partition.lean: {'todo': 10, 'math': 11} tables=0 remaining=6 todo=10 long=0
+TauCeti/Examples/RingTheory/WittVector/Primitive/Quotient.lean: {'math': 16, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/RingTheory/WittVector/Primitive/Torsion.lean: {'math': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/RingTheory/WittVector/KisinMap.lean: {'todo': 5, 'math': 21, 'lean': 1} tables=0 remaining=2 todo=5 long=0
+TauCeti/Examples/SetTheory/Descriptive/CantorScheme.lean: {'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/EZero.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/DescendingTree.lean: {'name': 2, 'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/BorelColoring.lean: {'math': 8, 'forward_lean': 1, 'todo': 4} tables=0 remaining=4 todo=4 long=0
+TauCeti/Examples/SetTheory/Descriptive/BorelReducibility.lean: {'math': 3, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/ClosedEquivalence.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/BorelAction.lean: {'todo': 4, 'lean': 2, 'math': 9} tables=0 remaining=0 todo=4 long=0
+TauCeti/Examples/SetTheory/Descriptive/PerfectSet.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/InvariantSeparation.lean: {'math': 7, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/SetTheory/Descriptive/Silver.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Descriptive/Vitali.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Forcing/Atomless.lean: {'math': 2, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Forcing/FinitePartialFunction.lean: {'math': 2, 'name': 1, 'todo': 7} tables=0 remaining=3 todo=7 long=0
+TauCeti/Examples/SetTheory/Forcing/FinitePartialFunction/Sequence/Basic.lean: {'todo': 2, 'math': 3, 'lean': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/Examples/SetTheory/Descriptive/WellFoundedTree.lean: {'math': 9, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/SetTheory/Forcing/FinitePartialFunction/Prod.lean: {'math': 2, 'todo': 8} tables=0 remaining=0 todo=8 long=0
+TauCeti/Examples/SetTheory/Forcing/LtPartialFunction.lean: {'math': 3, 'forward_lean': 1, 'lean': 1, 'todo': 3, 'name': 1} tables=0 remaining=1 todo=3 long=0
+TauCeti/Examples/Topology/Algebra/Group/Baire.lean: {'lean': 1} tables=0 remaining=1 todo=0 long=0
+TauCeti/Examples/RingTheory/Trace/Signature.lean: {'todo': 5, 'math': 133, 'name': 3, 'lean': 2} tables=0 remaining=0 todo=5 long=0
+TauCeti/Examples/Statistics/LinearModel/OneWay.lean: {'math': 21, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/Topology/Algebra/Group/OpenSubgroup/Compact.lean: {'math': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/Group/Perm.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Statistics/Learning/Online/MistakeBound.lean: {'name': 26, 'lean': 13, 'todo': 12, 'math': 23, 'forward_lean': 1} tables=0 remaining=12 todo=12 long=0
+TauCeti/Examples/Topology/Algebra/Group/DiscontinuousAutReal.lean: {'name': 6, 'forward_lean': 1, 'math': 11, 'forward': 3, 'todo': 12, 'lean': 4} tables=0 remaining=12 todo=12 long=0
+TauCeti/Examples/Topology/Algebra/Group/Powerful.lean: {'name': 1, 'math': 5, 'forward_lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Algebra/Group/Profinite/Section.lean: {'name': 2, 'math': 7, 'todo': 1, 'lean': 1, 'forward': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/Group/Profinite/Index/IsUnit.lean: {'math': 17} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Algebra/Group/Profinite/UnitProOrder.lean: {'name': 8, 'math': 9, 'todo': 10, 'forward_lean': 3, 'lean': 2} tables=0 remaining=10 todo=10 long=0
+TauCeti/Examples/Topology/Baire/Perfect.lean: {'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Algebra/MvPolynomial/Walls.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/DoubledOrigin.lean: {'math': 3, 'todo': 3, 'forward_lean': 1, 'name': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Topology/Algebra/Module/Complexification.lean: {'todo': 1, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/PointTopology/Basic.lean: {'todo': 1, 'math': 13} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/PointTopology/Scheme.lean: {'math': 13, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/Module/LinearPMap/Resolvent/SpectrumParts.lean: {'math': 14, 'todo': 2, 'forward': 3, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/Examples/Topology/Algebra/Group/SmoothCharacter.lean: {'math': 7, 'todo': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/Examples/Topology/Algebra/Module/Alternating/HermitianForm.lean: {'math': 10, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Algebra/Group/Profinite/ZHat/Pow/Extension.lean: {'math': 35, 'module': 1, 'todo': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Topology/Algebra/Module/LatticeTopology.lean: {'math': 14, 'name': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/FellTopology.lean: {'math': 8, 'name': 2, 'todo': 12} tables=0 remaining=12 todo=12 long=0
+TauCeti/Examples/Topology/Homotopy/AbelianSpace.lean: {'name': 5, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/LocallyConstant/CompactSupport/OpenClosed.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/LocallyConstant/CompactSupport.lean: {'name': 1, 'math': 13, 'lean': 2, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Topology/Homeomorph/FinitePuncturesCircle.lean: {'name': 6, 'forward_lean': 1, 'math': 9, 'todo': 5, 'forward': 3} tables=0 remaining=3 todo=5 long=0
+TauCeti/Examples/Topology/MetricSpace/Polish/Pi.lean: {'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Homotopy/MappingPath/Loop.lean: {'math': 11, 'name': 7, 'module-unchecked': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/MetricSpace/AntilipschitzWithFrom.lean: {'name': 1, 'math': 13, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Perfect.lean: {'lean': 2, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/MetricSpace/LinewiseContinuity.lean: {'forward': 3, 'math': 4, 'name': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/MetricSpace/Arclength/Pause.lean: {'math': 37, 'forward': 7, 'todo': 1, 'lean': 1, 'name': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Examples/Topology/Spectral/Limits.lean: {'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Spectral/InverseTopology.lean: {'lean': 3, 'todo': 3, 'name': 2} tables=0 remaining=3 todo=3 long=0
+TauCeti/Examples/Topology/Sheaves/Cohomology/Restriction.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Spectral/Limits/Descent.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Sheaves/ChangeOfRings.lean: {'math': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Sheaves/Cech/Homeomorph.lean: {'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Spectral/LocallyProConstructible.lean: {'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/MetricSpace/Arclength/CantorCircle.lean: {'math': 15, 'name': 8, 'todo': 6, 'forward': 2} tables=0 remaining=1 todo=6 long=0
+TauCeti/Examples/Topology/CellularSet/Sphere.lean: {'math': 45, 'todo': 18, 'name': 3} tables=0 remaining=16 todo=18 long=0
+TauCeti/Examples/Topology/Spectral/ProConstructible.lean: {'lean': 2, 'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/Spectral/Quotient.lean: {'module': 1, 'todo': 6, 'math': 5, 'name': 3, 'lean': 5} tables=0 remaining=3 todo=6 long=0
+TauCeti/Examples/Topology/Spectral/LocallySpectral.lean: {'name': 5, 'math': 12, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Spectral/SpecializationChain.lean: {'todo': 1, 'math': 2, 'lean': 2, 'name': 4} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/VectorBundle/FiniteRank/Glue/OpenCover.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/VectorBundle/Determinant/Prod.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/Spectral/WLocal.lean: {'module': 3, 'name': 8, 'lean': 6, 'math': 3, 'forward_lean': 3, 'todo': 2, 'forward': 1} tables=0 remaining=0 todo=2 long=0
+TauCeti/Examples/Topology/VectorBundle/Determinant/Conjugate.lean: {'math': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/VectorBundle/Projectivization/Basic.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/VectorBundle/FirstChernClass/Tensor.lean: {'math': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/Examples/Topology/VectorBundle/GrassmannBundle/Sphere.lean: {'math': 13, 'name': 3, 'forward': 3, 'todo': 4} tables=0 remaining=0 todo=4 long=0
+TauCeti/FieldTheory/AlgHom.lean: {'math': 22, 'forward': 2, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/AbelRuffini/PrimeDegree.lean: {'math': 15, 'name': 3, 'lean': 4, 'forward': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Examples/Topology/VectorBundle/GrassmannBundle/MetricChange.lean: {'math': 34, 'todo': 13, 'lean': 5, 'forward': 10, 'name': 7} tables=0 remaining=7 todo=13 long=0
+TauCeti/FieldTheory/ArtinSchreier/Additive.lean: {'math': 44, 'module': 1, 'module-unchecked': 2, 'forward': 5, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/AlgebraicClosure.lean: {'math': 71, 'todo': 2, 'name': 5, 'forward': 8, 'lean': 27} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/AbelRuffini.lean: {'module': 1, 'math': 78, 'todo': 1, 'forward': 8, 'lean': 32} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/Finite/ArtinSchreier.lean: {'math': 3, 'todo': 2, 'forward': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/Finite/FactorizationPattern.lean: {'math': 23, 'forward': 2, 'todo': 1, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/Finite/CharpolyMulLeft.lean: {'math': 16, 'todo': 5, 'forward': 1, 'link': 1, 'lean': 7} tables=0 remaining=4 todo=5 long=0
+TauCeti/FieldTheory/ArtinSchreier/Basic.lean: {'math': 19, 'forward_lean': 1, 'forward': 2, 'name': 3, 'module': 1, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Four.lean: {'math': 32, 'forward': 1, 'todo': 4, 'lean': 6, 'name': 1} tables=0 remaining=4 todo=4 long=0
+TauCeti/FieldTheory/ConjugateMatrix.lean: {'math': 31, 'todo': 7, 'forward': 2, 'lean': 19} tables=0 remaining=7 todo=7 long=0
+TauCeti/FieldTheory/Finite/Galois/Group.lean: {'math': 31, 'todo': 6, 'name': 1, 'forward': 3, 'lean': 14} tables=0 remaining=2 todo=6 long=0
+TauCeti/FieldTheory/Finite/Card.lean: {'math': 55, 'forward': 12, 'forward_lean': 2, 'todo': 14, 'name': 8, 'lean': 11} tables=0 remaining=0 todo=14 long=0
+TauCeti/FieldTheory/Finite/Hyperbola.lean: {'todo': 6, 'math': 15, 'forward_lean': 2, 'forward': 1, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/FieldTheory/Finite/InvolutionNorm.lean: {'math': 29, 'todo': 3, 'name': 1, 'forward': 1, 'lean': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/FieldTheory/Finite/EulerCriterion.lean: {'math': 71, 'name': 3, 'todo': 21, 'forward': 9, 'lean': 17} tables=0 remaining=1 todo=21 long=0
+TauCeti/FieldTheory/Finite/Irreducible.lean: {'math': 20, 'forward_lean': 1, 'forward': 6, 'todo': 2, 'name': 4, 'module': 2, 'lean': 13} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Asymptotics.lean: {'math': 21, 'module': 1, 'lean': 4, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Galois/ZHat.lean: {'math': 27, 'todo': 4, 'name': 7, 'forward': 6, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=0 todo=4 long=0
+TauCeti/FieldTheory/Finite/Irreducible/CycleType.lean: {'math': 2, 'forward': 1, 'forward_lean': 2, 'name': 3, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Frobenius.lean: {'math': 111, 'todo': 7, 'name': 9, 'forward': 19, 'forward_lean': 5, 'lean': 31} tables=0 remaining=7 todo=7 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Harmonic.lean: {'math': 33, 'name': 1, 'forward_lean': 1, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Rabin.lean: {'math': 33, 'name': 2, 'forward': 2, 'lean': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Order.lean: {'math': 17, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Lyndon.lean: {'math': 25, 'name': 10, 'forward_lean': 5, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Nonsquare.lean: {'math': 31, 'todo': 2, 'forward': 3, 'lean': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/ExtensionClass.lean: {'math': 67, 'forward_lean': 2, 'todo': 42, 'name': 6, 'forward': 15, 'lean': 94} tables=0 remaining=32 todo=42 long=0
+TauCeti/FieldTheory/Finite/Irreducible/Count.lean: {'math': 54, 'todo': 21, 'name': 11, 'forward': 6, 'lean': 9} tables=0 remaining=4 todo=21 long=0
+TauCeti/FieldTheory/Finite/NormOne.lean: {'math': 24, 'todo': 1, 'name': 3, 'module': 1, 'forward': 3, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/Finite/PowNeOne.lean: {'math': 18, 'forward_lean': 1, 'forward': 2, 'lean': 5, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Minpoly/BaseChange.lean: {'math': 64, 'forward': 15, 'todo': 30, 'lean': 21, 'name': 2} tables=0 remaining=17 todo=30 long=0
+TauCeti/FieldTheory/Finite/PrimitivePolynomial/Order.lean: {'math': 2, 'todo': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/Finite/PermutationPolynomial.lean: {'math': 63, 'todo': 12, 'name': 5, 'forward': 8, 'lean': 27} tables=0 remaining=4 todo=12 long=0
+TauCeti/FieldTheory/Finite/PrimitiveRootOrbit.lean: {'math': 26, 'name': 4, 'module': 3, 'forward': 1, 'todo': 3, 'lean': 7} tables=0 remaining=2 todo=3 long=0
+TauCeti/FieldTheory/Finite/PowerSums.lean: {'math': 33, 'todo': 23, 'name': 2, 'forward': 5, 'lean': 3} tables=0 remaining=18 todo=23 long=0
+TauCeti/FieldTheory/Finite/ProdXSubC.lean: {'math': 11, 'name': 1, 'forward': 1, 'todo': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/Finite/PowAddSelf.lean: {'math': 104, 'forward_lean': 2, 'name': 2, 'forward': 5, 'todo': 2, 'lean': 20} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/Finite/Polynomial.lean: {'math': 65, 'forward': 11, 'forward_lean': 5, 'todo': 8, 'name': 10, 'lean': 28, 'module': 1} tables=0 remaining=6 todo=8 long=0
+TauCeti/FieldTheory/Finite/Polylog.lean: {'math': 101, 'todo': 8, 'forward': 7, 'lean': 5} tables=0 remaining=3 todo=8 long=0
+TauCeti/FieldTheory/Finite/RingAut.lean: {'name': 1, 'math': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/QuadraticFrobenius.lean: {'math': 41, 'forward_lean': 3, 'todo': 9, 'forward': 6, 'name': 4, 'module': 2, 'link': 2, 'lean': 13} tables=0 remaining=8 todo=9 long=0
+TauCeti/FieldTheory/Finite/RootsOfUnity.lean: {'math': 20, 'name': 1, 'forward_lean': 2, 'module-unchecked': 1, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Trace/Auxiliary.lean: {'todo': 2, 'math': 14, 'lean': 6, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Trace/Derivative.lean: {'math': 5, 'lean': 6} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/Minpoly/Orbit.lean: {'math': 123, 'name': 5, 'todo': 22, 'forward': 31, 'module-unchecked': 1, 'lean': 64, 'forward_lean': 3} tables=0 remaining=16 todo=22 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Trace/Interpolation.lean: {'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/Finite/RegularFrobeniusOrbit.lean: {'math': 40, 'forward_lean': 1, 'todo': 23, 'forward': 16, 'lean': 38, 'name': 2} tables=0 remaining=23 todo=23 long=0
+TauCeti/FieldTheory/Finite/PrimitivePolynomial/Basic.lean: {'math': 47, 'todo': 24, 'name': 7, 'forward': 12, 'link': 1, 'lean': 37} tables=0 remaining=14 todo=24 long=0
+TauCeti/FieldTheory/Finite/SepClosedSubfield.lean: {'todo': 2, 'math': 61, 'forward_lean': 2, 'forward': 9, 'name': 5, 'lean': 24} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Interpolation.lean: {'math': 80, 'todo': 5, 'forward': 2, 'name': 2, 'module-unchecked': 2, 'lean': 11, 'forward_lean': 1} tables=0 remaining=2 todo=5 long=0
+TauCeti/FieldTheory/Finite/Stepanov/AuxiliaryPolynomial.lean: {'math': 94, 'forward': 4, 'todo': 13, 'name': 6, 'lean': 11} tables=0 remaining=6 todo=13 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Kummer.lean: {'math': 113, 'todo': 22, 'forward': 7, 'name': 5, 'lean': 23} tables=0 remaining=6 todo=22 long=0
+TauCeti/FieldTheory/Finite/FrobeniusFixed.lean: {'math': 172, 'todo': 15, 'forward': 27, 'name': 16, 'link': 7, 'lean': 65} tables=0 remaining=12 todo=15 long=0
+TauCeti/FieldTheory/Finite/Stepanov/Trace/PointCount.lean: {'math': 12, 'forward': 1, 'todo': 2, 'lean': 5} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/Frobenius/Range.lean: {'math': 39, 'name': 2, 'todo': 4, 'forward': 6, 'lean': 26} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/IntegrallyClosed.lean: {'math': 32, 'name': 4, 'forward': 2, 'lean': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/Overlap.lean: {'math': 38, 'name': 8, 'forward': 7, 'todo': 3, 'lean': 12} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/Finite/TensorProduct.lean: {'math': 63, 'todo': 11, 'forward': 6, 'name': 8, 'lean': 15} tables=0 remaining=5 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/Place.lean: {'math': 42, 'todo': 3, 'module-unchecked': 1, 'module': 1, 'forward': 11, 'name': 4, 'lean': 39} tables=0 remaining=2 todo=3 long=0
+TauCeti/FieldTheory/Frobenius/PIndependent.lean: {'math': 50, 'todo': 17, 'forward_lean': 2, 'forward': 7, 'lean': 48, 'name': 10} tables=0 remaining=12 todo=17 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/Prime.lean: {'math': 34, 'module': 2, 'name': 14, 'todo': 2, 'forward': 13, 'lean': 21} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/Kummer.lean: {'math': 59, 'module': 3, 'todo': 3, 'module-unchecked': 1, 'name': 2, 'forward': 5, 'lean': 31} tables=0 remaining=1 todo=3 long=0
+TauCeti/FieldTheory/Frobenius/PBasis.lean: {'math': 76, 'todo': 11, 'name': 5, 'module': 1, 'forward': 12, 'lean': 67} tables=0 remaining=9 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/ImperfectResidue.lean: {'math': 10, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/Additive/Basic.lean: {'math': 32, 'forward': 2, 'name': 3, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/PlaneCurve.lean: {'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/SInteger.lean: {'math': 39, 'name': 2, 'forward': 6, 'todo': 2, 'module-unchecked': 1, 'lean': 19} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/Additive/Genus.lean: {'math': 24, 'todo': 7, 'module': 2, 'forward': 2, 'lean': 7} tables=0 remaining=3 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/IntegralClosure.lean: {'math': 73, 'todo': 4, 'name': 3, 'forward': 11, 'lean': 42} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean: {'math': 71, 'module': 1, 'name': 10, 'forward': 11, 'todo': 3, 'lean': 67} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/Finite.lean: {'todo': 1, 'lean': 3, 'math': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/Genus.lean: {'math': 18, 'todo': 13, 'forward': 5, 'lean': 12, 'name': 2} tables=0 remaining=4 todo=13 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/FixedField.lean: {'math': 11, 'todo': 3, 'lean': 8, 'name': 2} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/WeierstrassGaps.lean: {'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/Rigidity.lean: {'math': 20, 'forward': 2, 'lean': 4, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/HurwitzBound.lean: {'math': 28, 'name': 5, 'todo': 6, 'forward': 4, 'lean': 5} tables=0 remaining=3 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/ArtinSchreier/Monomial.lean: {'math': 80, 'todo': 10, 'forward': 12, 'module-unchecked': 1, 'name': 1, 'lean': 16} tables=0 remaining=9 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/Elliptic.lean: {'math': 43, 'name': 10, 'todo': 4, 'forward': 14, 'lean': 11} tables=0 remaining=0 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/GeometricGenusOne.lean: {'math': 33, 'name': 3, 'forward': 2, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Basic.lean: {'name': 4, 'math': 27, 'forward': 1, 'lean': 32, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Automorphism/HigherGenus.lean: {'math': 27, 'todo': 4, 'name': 4, 'forward': 3, 'lean': 5} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Bundled.lean: {'todo': 5, 'math': 18, 'module-unchecked': 1, 'forward': 4, 'lean': 3, 'name': 2} tables=0 remaining=5 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/CoefficientDescent.lean: {'math': 25, 'todo': 1, 'forward': 7, 'name': 4, 'module-unchecked': 1, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/BaseChange.lean: {'math': 61, 'forward': 14, 'name': 3, 'lean': 17, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Embeddings.lean: {'math': 12, 'todo': 1, 'name': 2, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Conjugation.lean: {'todo': 3, 'math': 41, 'forward': 8, 'name': 3, 'lean': 23} tables=0 remaining=3 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/BranchPoints.lean: {'math': 83, 'lean': 41, 'todo': 9, 'module': 1, 'forward': 7, 'name': 1} tables=1 remaining=6 todo=9 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Basic.lean: {'math': 120, 'todo': 5, 'forward': 15, 'module-unchecked': 2, 'lean': 22, 'name': 1} tables=0 remaining=3 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Existence.lean: {'math': 60, 'name': 4, 'todo': 4, 'forward': 3, 'lean': 14} tables=0 remaining=4 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Invariants.lean: {'math': 20, 'name': 6, 'todo': 1, 'forward': 11, 'lean': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/FieldOfModuli.lean: {'math': 54, 'lean': 30, 'module': 2, 'name': 1, 'forward_lean': 2, 'todo': 1, 'forward': 9} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/LocalData.lean: {'math': 17, 'forward': 4, 'lean': 5, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Model/AdjoinSimple.lean: {'math': 25, 'todo': 10, 'forward': 5, 'lean': 8} tables=0 remaining=0 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/GaloisAction.lean: {'todo': 5, 'math': 49, 'name': 4, 'forward': 16, 'module': 1, 'lean': 49, 'forward_lean': 2} tables=0 remaining=4 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/FiniteDescent.lean: {'math': 72, 'forward_lean': 1, 'forward': 8, 'lean': 50, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/FundamentalGroup.lean: {'math': 109, 'name': 4, 'todo': 2, 'forward': 11, 'lean': 23} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/Basic.lean: {'math': 76, 'name': 2, 'forward': 6, 'todo': 4, 'lean': 15} tables=0 remaining=4 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Model/ModuliDescent.lean: {'math': 74, 'module': 2, 'todo': 12, 'name': 14, 'forward': 11, 'lean': 17} tables=0 remaining=7 todo=12 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Descent.lean: {'math': 146, 'todo': 8, 'forward': 26, 'forward_lean': 1, 'name': 5, 'lean': 91} tables=0 remaining=1 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Model/Basic.lean: {'math': 99, 'lean': 105, 'forward': 23, 'todo': 8, 'name': 2} tables=0 remaining=5 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/PointedStabilizer.lean: {'math': 163, 'todo': 3, 'forward': 13, 'name': 9, 'lean': 37} tables=0 remaining=1 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/Faithfulness.lean: {'math': 4, 'lean': 3, 'name': 2, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/FieldOfModuli.lean: {'math': 9, 'todo': 2, 'name': 1, 'lean': 2, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Category.lean: {'math': 11, 'todo': 6, 'forward': 3, 'lean': 15, 'name': 1, 'attr': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/Bundled.lean: {'math': 28, 'todo': 5, 'name': 3, 'forward': 7, 'lean': 7} tables=0 remaining=4 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/BasePointFree.lean: {'math': 39, 'forward': 7, 'lean': 6, 'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/Clifford.lean: {'math': 35, 'forward': 3, 'lean': 4, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/Model.lean: {'math': 59, 'todo': 8, 'forward': 6, 'module-unchecked': 2, 'lean': 16} tables=0 remaining=8 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/LinearSystemSeparation.lean: {'math': 14, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Polynomial/GaloisAction.lean: {'math': 73, 'todo': 7, 'forward': 9, 'name': 2, 'lean': 29} tables=0 remaining=7 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/GenusZero.lean: {'math': 28, 'name': 10, 'forward': 7, 'lean': 31} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/Conic.lean: {'name': 4, 'math': 57, 'forward': 4, 'lean': 15} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Rigidity.lean: {'math': 67, 'todo': 5, 'name': 5, 'forward': 9, 'lean': 30} tables=0 remaining=1 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/Nonspecial.lean: {'math': 39, 'forward': 3, 'lean': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/Radical.lean: {'math': 101, 'name': 5, 'forward': 9, 'todo': 1, 'lean': 16} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/HighDegree.lean: {'math': 29, 'todo': 11, 'forward': 7, 'lean': 15} tables=0 remaining=6 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/PointSeparation.lean: {'math': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/FirstPoleNumber.lean: {'math': 53, 'forward': 4, 'todo': 5, 'lean': 28, 'name': 1} tables=0 remaining=5 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Belyi/SinglePole.lean: {'math': 125, 'name': 3, 'todo': 2, 'forward': 6, 'lean': 28} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Algebraic.lean: {'math': 6, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/SeparablePlace.lean: {'math': 32, 'name': 2, 'forward': 3, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/PlaneModel.lean: {'math': 72, 'todo': 2, 'forward': 2, 'lean': 9} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Automorphism.lean: {'math': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/ArtinianFibre.lean: {'math': 19, 'module-unchecked': 1, 'name': 2, 'todo': 1, 'lean': 6} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/Castelnuovo.lean: {'math': 146, 'todo': 8, 'name': 1, 'forward': 3, 'lean': 73} tables=0 remaining=2 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/RiemannInequality.lean: {'math': 60, 'todo': 5, 'name': 2, 'module': 1, 'forward': 4, 'lean': 10} tables=0 remaining=2 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Conorm.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/StrongApproximation.lean: {'name': 5, 'math': 75, 'todo': 18, 'forward': 4, 'module': 1, 'lean': 15} tables=0 remaining=18 todo=18 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/FiniteDescent.lean: {'forward': 5, 'lean': 3, 'math': 11} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Basic.lean: {'todo': 7, 'math': 58, 'forward': 10, 'lean': 33, 'name': 1} tables=0 remaining=2 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/AlgHom.lean: {'math': 82, 'todo': 8, 'name': 7, 'forward': 10, 'lean': 27} tables=0 remaining=0 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Degree.lean: {'math': 67, 'forward': 9, 'lean': 19} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/CharTwoGenusDrop.lean: {'math': 78, 'name': 1, 'todo': 1, 'forward': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/WeierstrassGaps.lean: {'math': 109, 'todo': 15, 'forward': 17, 'lean': 33, 'name': 4, 'forward_lean': 2} tables=0 remaining=3 todo=15 long=0
+TauCeti/FieldTheory/FunctionField/Consequences/SeparatingElement.lean: {'math': 145, 'todo': 10, 'forward': 7, 'name': 4, 'lean': 48} tables=0 remaining=7 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/FractionField.lean: {'math': 47, 'name': 6, 'todo': 10, 'module-unchecked': 1, 'forward': 13, 'lean': 25} tables=0 remaining=4 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/IntermediateField.lean: {'math': 9, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/GaloisDescent.lean: {'math': 62, 'todo': 3, 'forward': 11, 'name': 3, 'lean': 24} tables=0 remaining=3 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Fibre.lean: {'math': 106, 'todo': 5, 'name': 1, 'forward': 6, 'lean': 19} tables=0 remaining=2 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Basis.lean: {'math': 108, 'forward': 11, 'name': 6, 'lean': 61, 'todo': 2, 'tactic': 3} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Genus/Basic.lean: {'math': 47, 'todo': 8, 'name': 4, 'forward': 11, 'lean': 15} tables=0 remaining=3 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Orbit.lean: {'math': 9} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/IntegralBasis.lean: {'math': 66, 'todo': 3, 'forward': 7, 'lean': 24} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/LinearDisjoint.lean: {'math': 37, 'todo': 11, 'name': 6, 'forward': 9, 'lean': 24} tables=0 remaining=11 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/MinpolyDescent.lean: {'math': 58, 'name': 2, 'todo': 1, 'forward': 1, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/InseparableGenusDrop.lean: {'todo': 1, 'math': 122, 'forward': 7, 'lean': 4, 'name': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Genus/Change.lean: {'math': 125, 'todo': 33, 'name': 3, 'forward': 17, 'module': 1, 'lean': 38} tables=0 remaining=10 todo=33 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/NonreducedTensorProduct.lean: {'math': 133, 'todo': 6, 'name': 4, 'forward': 9, 'lean': 38} tables=0 remaining=2 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Parameter.lean: {'math': 99, 'todo': 43, 'name': 41, 'forward': 22, 'lean': 131} tables=0 remaining=36 todo=43 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/SeparablyGenerated.lean: {'math': 5, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Unramified/SeparableAlgebraic.lean: {'name': 4, 'forward': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Unramified.lean: {'math': 38, 'todo': 4, 'name': 1, 'forward': 5, 'lean': 15} tables=0 remaining=3 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Place.lean: {'math': 27, 'name': 3, 'todo': 4, 'forward': 7, 'lean': 10} tables=0 remaining=1 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/TensorProduct.lean: {'math': 52, 'forward': 5, 'todo': 2, 'lean': 12} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/PurelyInseparable.lean: {'math': 69, 'todo': 3, 'name': 7, 'forward': 4, 'lean': 9} tables=0 remaining=3 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Regular.lean: {'math': 81, 'name': 9, 'forward': 13, 'lean': 20} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/SeparableResidueField.lean: {'math': 76, 'name': 7, 'todo': 1, 'forward': 4, 'lean': 16} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Different/ArtinSchreier/Additive.lean: {'math': 45, 'module-unchecked': 1, 'name': 2, 'forward': 4, 'lean': 23, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ConstantField.lean: {'math': 58, 'todo': 1, 'name': 8, 'forward': 13, 'lean': 29} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/Ramification.lean: {'math': 88, 'todo': 4, 'forward': 7, 'lean': 31, 'name': 2} tables=0 remaining=3 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/RatFunc.lean: {'math': 136, 'forward': 12, 'todo': 1, 'lean': 23, 'name': 9} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/RiemannRoch.lean: {'math': 92, 'todo': 21, 'name': 4, 'forward': 9, 'lean': 47} tables=0 remaining=14 todo=21 long=0
+TauCeti/FieldTheory/FunctionField/Different/ArtinSchreier/Basic.lean: {'math': 29, 'forward': 1, 'lean': 19, 'todo': 1, 'name': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Different/Derivative.lean: {'math': 46, 'forward': 6, 'lean': 18, 'name': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Different/Kaehler.lean: {'math': 12, 'todo': 5, 'forward': 1, 'lean': 2} tables=0 remaining=2 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Different/Hilbert.lean: {'math': 23, 'module': 1, 'name': 1, 'forward': 3, 'lean': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Different/Complementary.lean: {'math': 72, 'todo': 4, 'forward': 7, 'name': 3, 'lean': 18} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Different/Divisor.lean: {'math': 43, 'module': 1, 'todo': 7, 'name': 5, 'forward': 6, 'lean': 10} tables=0 remaining=3 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Different/Galois.lean: {'math': 46, 'name': 5, 'todo': 4, 'forward': 3, 'lean': 10} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Different/Hurwitz.lean: {'math': 32, 'todo': 10, 'name': 6, 'forward': 7, 'lean': 7} tables=0 remaining=1 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/Different/Completion.lean: {'math': 41, 'todo': 12, 'name': 2, 'tactic': 1, 'forward_lean': 2, 'forward': 15, 'lean': 14} tables=0 remaining=3 todo=12 long=0
+TauCeti/FieldTheory/FunctionField/Different/Basic.lean: {'math': 79, 'todo': 13, 'module': 2, 'forward': 11, 'name': 5, 'lean': 23} tables=0 remaining=5 todo=13 long=0
+TauCeti/FieldTheory/FunctionField/Different/Localization.lean: {'math': 37, 'todo': 6, 'forward': 3, 'lean': 18} tables=0 remaining=6 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/ConstantExtension/ResidueField.lean: {'math': 184, 'name': 7, 'todo': 1, 'forward': 14, 'lean': 70} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Different/Tower.lean: {'math': 21, 'todo': 1, 'name': 2, 'forward': 5, 'lean': 14} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Different/Separating.lean: {'math': 50, 'name': 1, 'forward': 6, 'todo': 2, 'lean': 24} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Different/Tame.lean: {'math': 40, 'todo': 5, 'name': 7, 'forward': 16, 'module': 1, 'lean': 26} tables=0 remaining=5 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Automorphism.lean: {'math': 55, 'name': 7, 'todo': 2, 'forward': 9, 'lean': 11, 'attr': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Dimension.lean: {'math': 45, 'name': 2, 'forward': 6, 'lean': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Different/Radical.lean: {'math': 105, 'forward': 8, 'lean': 39} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Differential/ConstantExtension.lean: {'todo': 9, 'math': 43, 'name': 1, 'forward': 2, 'lean': 6} tables=0 remaining=8 todo=9 long=0
+TauCeti/FieldTheory/FunctionField/Differential/CanonicalDivisor.lean: {'name': 10, 'math': 78, 'forward': 26, 'lean': 23, 'attr': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Different/PlaneCurve.lean: {'math': 156, 'name': 3, 'todo': 7, 'module-unchecked': 1, 'forward': 8, 'lean': 21} tables=0 remaining=0 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Equiv.lean: {'todo': 16, 'math': 21, 'name': 17, 'forward': 5, 'lean': 2} tables=0 remaining=4 todo=16 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Equivariance.lean: {'math': 22, 'todo': 5, 'name': 5, 'forward': 6, 'lean': 17} tables=0 remaining=5 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Differential/LocalNonvanishing.lean: {'math': 11, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Pluricanonical.lean: {'math': 26, 'todo': 3, 'lean': 4} tables=0 remaining=2 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Differential/LocalOrder.lean: {'math': 41, 'todo': 1, 'module-unchecked': 1, 'forward': 3, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Comparison.lean: {'math': 48, 'todo': 44, 'forward': 11, 'module-unchecked': 1, 'lean': 27} tables=0 remaining=36 todo=44 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Cotrace.lean: {'math': 82, 'todo': 29, 'module-unchecked': 1, 'name': 5, 'forward': 15, 'lean': 38} tables=0 remaining=8 todo=29 long=0
+TauCeti/FieldTheory/FunctionField/Differential/RatFunc/PolynomialFraction.lean: {'math': 19, 'todo': 2, 'forward': 4, 'lean': 11} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Differential/LocalComponent.lean: {'math': 48, 'todo': 11, 'module-unchecked': 1, 'module': 1, 'forward': 10, 'lean': 25, 'attr': 1, 'tactic': 1, 'name': 4} tables=0 remaining=6 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Pullback.lean: {'math': 19, 'todo': 12, 'name': 3, 'forward': 2, 'lean': 14} tables=0 remaining=10 todo=12 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Kaehler.lean: {'math': 51, 'todo': 47, 'name': 6, 'forward': 14, 'lean': 39} tables=0 remaining=45 todo=47 long=0
+TauCeti/FieldTheory/FunctionField/Differential/RatFunc/Basic.lean: {'math': 90, 'todo': 6, 'module-unchecked': 1, 'forward': 11, 'name': 4, 'attr': 1, 'lean': 1} tables=0 remaining=6 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Independence.lean: {'math': 61, 'todo': 25, 'name': 22, 'module': 1, 'forward': 15, 'lean': 45} tables=0 remaining=11 todo=25 long=0
+TauCeti/FieldTheory/FunctionField/Differential/RatFunc/Residue.lean: {'math': 50, 'todo': 27, 'name': 1, 'forward': 10, 'lean': 8} tables=0 remaining=13 todo=27 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Basic.lean: {'math': 7, 'name': 3, 'todo': 2, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Automorphism.lean: {'math': 16, 'name': 2, 'forward': 5, 'todo': 1, 'lean': 4} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Differential/TraceResidue.lean: {'math': 12, 'todo': 7, 'name': 2, 'lean': 3} tables=0 remaining=5 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Weierstrass/Count.lean: {'math': 48, 'name': 2, 'forward': 5, 'todo': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Wronskian.lean: {'module': 1, 'math': 23, 'forward': 4, 'lean': 22, 'todo': 8, 'name': 1} tables=0 remaining=8 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Weierstrass/Weight.lean: {'math': 46, 'name': 5, 'todo': 2, 'forward': 2, 'lean': 16} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Charpoly.lean: {'math': 55, 'name': 2, 'todo': 4, 'forward': 2, 'lean': 8} tables=0 remaining=3 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/AffineModel.lean: {'math': 35, 'module': 1, 'todo': 11, 'name': 8, 'forward': 12, 'lean': 12} tables=0 remaining=5 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Weierstrass/TotalWeight.lean: {'math': 44, 'name': 4, 'todo': 12, 'forward': 4, 'lean': 14} tables=0 remaining=5 todo=12 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/ConstantField.lean: {'math': 2, 'forward': 1, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Regular.lean: {'math': 29, 'todo': 14, 'forward': 6, 'name': 2, 'lean': 10} tables=0 remaining=14 todo=14 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/DisjointSupport.lean: {'math': 5, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Residue.lean: {'todo': 21, 'math': 63, 'name': 4, 'forward': 4, 'lean': 16} tables=0 remaining=10 todo=21 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Normalization.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Index.lean: {'math': 5, 'forward': 8} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Equiv.lean: {'todo': 6, 'math': 11, 'name': 9, 'forward': 4, 'lean': 3} tables=0 remaining=2 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/Differential/Weil.lean: {'math': 97, 'todo': 8, 'module-unchecked': 1, 'forward': 26, 'name': 11, 'tactic': 3, 'lean': 31} tables=0 remaining=4 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/ChartIdeal.lean: {'math': 46, 'name': 10, 'todo': 10, 'forward': 11, 'module-unchecked': 1, 'lean': 49} tables=0 remaining=4 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/SClassGroup.lean: {'forward': 6, 'math': 2, 'lean': 19, 'name': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Norm.lean: {'math': 50, 'todo': 8, 'name': 2, 'forward': 13, 'lean': 6} tables=0 remaining=2 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/RatFunc.lean: {'math': 46, 'module': 2, 'module-unchecked': 2, 'forward': 8, 'todo': 2, 'lean': 4, 'name': 6} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/TameReciprocity/Basic.lean: {'math': 26, 'todo': 7, 'name': 3, 'forward': 7, 'lean': 7} tables=0 remaining=5 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Principal.lean: {'math': 35, 'todo': 22, 'name': 4, 'module-unchecked': 1, 'module': 1, 'forward': 18, 'lean': 15} tables=0 remaining=13 todo=22 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/TameReciprocity/Disjoint.lean: {'math': 33, 'todo': 3, 'name': 4, 'forward': 1} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Conorm.lean: {'math': 93, 'todo': 24, 'forward': 22, 'name': 15, 'lean': 22} tables=0 remaining=15 todo=24 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/WeilReciprocity.lean: {'math': 18, 'todo': 2, 'name': 3, 'forward': 1, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/NormalForm.lean: {'math': 5, 'name': 2, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/TameReciprocity/RatFunc.lean: {'math': 46, 'todo': 5, 'name': 6, 'forward': 1, 'lean': 12} tables=0 remaining=4 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/VariableChange.lean: {'name': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/ProductFormula.lean: {'math': 70, 'forward': 25, 'name': 3, 'todo': 4, 'lean': 28} tables=0 remaining=3 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/Basic.lean: {'math': 32, 'forward': 12, 'name': 2, 'lean': 7} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Examples/FierceBiquadratic.lean: {'math': 15, 'forward': 3, 'name': 5} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/Nonsingular.lean: {'math': 53, 'todo': 5, 'name': 1, 'forward': 7, 'lean': 10} tables=0 remaining=1 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Divisor/Eval.lean: {'math': 69, 'todo': 11, 'name': 20, 'module': 1, 'forward': 37, 'lean': 22} tables=0 remaining=8 todo=11 long=0
+TauCeti/FieldTheory/FunctionField/Frobenius.lean: {'math': 30, 'todo': 1, 'name': 3, 'forward': 7, 'lean': 24} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/Weierstrass/Model.lean: {'math': 35, 'name': 3, 'module-unchecked': 1, 'forward': 6, 'lean': 25, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/Extension.lean: {'math': 31, 'name': 1, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/Geometric.lean: {'math': 32, 'forward': 3, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/ConstantField.lean: {'math': 52, 'forward': 4, 'todo': 4, 'lean': 9, 'name': 2} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/Weierstrass/Different.lean: {'math': 65, 'name': 1, 'todo': 13, 'forward': 7, 'lean': 13} tables=0 remaining=0 todo=13 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/Basic.lean: {'math': 62, 'forward': 18, 'todo': 2, 'lean': 12} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Elliptic/Weierstrass/Equation.lean: {'math': 79, 'todo': 2, 'forward': 13, 'lean': 51, 'name': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/Index.lean: {'math': 23, 'name': 1, 'todo': 1, 'forward': 7, 'lean': 3} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Hermitian/Existence.lean: {'math': 6, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Hermitian/Genus.lean: {'math': 12, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Hermitian/Basic.lean: {'math': 54, 'module-unchecked': 1, 'forward': 6, 'lean': 26} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Gonality/PointCount.lean: {'math': 89, 'todo': 15, 'name': 3, 'forward': 4, 'lean': 35} tables=0 remaining=0 todo=15 long=0
+TauCeti/FieldTheory/FunctionField/GeometricDegree.lean: {'math': 188, 'todo': 5, 'name': 14, 'forward': 32, 'module-unchecked': 1, 'lean': 141} tables=0 remaining=1 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Different.lean: {'math': 6, 'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Hermitian/HurwitzCounterexample.lean: {'math': 17, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Automorphism.lean: {'math': 24, 'name': 3, 'todo': 2, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Basic.lean: {'math': 29, 'name': 4, 'forward': 12, 'lean': 3, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/HolomorphyRing/Localization.lean: {'math': 52, 'name': 4, 'forward': 5, 'lean': 11, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/HolomorphyRing/Extension.lean: {'math': 51, 'todo': 2, 'name': 3, 'forward': 4, 'lean': 19} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/BranchPlaces.lean: {'math': 67, 'forward': 7, 'todo': 2, 'lean': 9} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/ArtinSchreier.lean: {'math': 65, 'name': 4, 'todo': 9, 'forward': 3, 'lean': 4} tables=0 remaining=5 todo=9 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Finite.lean: {'math': 30, 'forward': 6, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Hermitian/Translation.lean: {'math': 115, 'forward': 21, 'todo': 4, 'name': 4, 'forward_lean': 2, 'lean': 12} tables=0 remaining=2 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Genus/Two.lean: {'math': 64, 'todo': 14, 'forward': 7, 'lean': 5} tables=0 remaining=14 todo=14 long=0
+TauCeti/FieldTheory/FunctionField/HolomorphyRing/Unit.lean: {'math': 84, 'name': 6, 'todo': 8, 'forward': 8, 'lean': 31} tables=0 remaining=3 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/RationalPoint.lean: {'math': 45, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/HolomorphyRing/CompactUnitQuotient.lean: {'math': 91, 'forward': 4, 'todo': 21, 'name': 6, 'module': 1, 'lean': 22} tables=0 remaining=3 todo=21 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Genus/Basic.lean: {'math': 91, 'todo': 7, 'name': 4, 'forward': 11, 'lean': 17} tables=0 remaining=3 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/RationalSubfield.lean: {'math': 59, 'todo': 2, 'name': 7, 'forward': 7, 'lean': 10} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/Model.lean: {'math': 92, 'name': 4, 'forward': 7, 'lean': 10} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Idele/Basic.lean: {'math': 32, 'todo': 16, 'module-unchecked': 1, 'forward': 15, 'name': 6, 'lean': 3} tables=0 remaining=8 todo=16 long=0
+TauCeti/FieldTheory/FunctionField/HolomorphyRing/Basic.lean: {'math': 94, 'todo': 9, 'module-unchecked': 2, 'forward': 13, 'name': 13, 'lean': 68, 'tactic': 3} tables=0 remaining=3 todo=9 long=0
+TauCeti/FieldTheory/FunctionField/Idele/Degree.lean: {'name': 8, 'forward': 10, 'math': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/WeierstrassGaps.lean: {'math': 74, 'forward': 11, 'lean': 7, 'todo': 3, 'name': 2} tables=0 remaining=2 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Hyperelliptic/RegularDifferential.lean: {'math': 93, 'name': 5, 'todo': 10, 'forward': 5, 'lean': 8} tables=0 remaining=8 todo=10 long=0
+TauCeti/FieldTheory/FunctionField/Place/Adic.lean: {'math': 31, 'name': 3, 'forward': 7, 'todo': 2, 'module-unchecked': 1, 'module': 1, 'lean': 26} tables=0 remaining=2 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Place/BoundedDegree.lean: {'math': 17, 'name': 2, 'forward': 2, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Place/Approximation.lean: {'math': 29, 'forward': 14, 'todo': 14, 'name': 7, 'lean': 7} tables=0 remaining=12 todo=14 long=0
+TauCeti/FieldTheory/FunctionField/Idele/CentralLattice.lean: {'math': 75, 'todo': 8, 'forward': 8, 'name': 9, 'lean': 7} tables=0 remaining=0 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Place/ArtinSchreier.lean: {'math': 39, 'forward': 6, 'name': 5, 'lean': 23, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/Approximation.lean: {'todo': 12, 'math': 8, 'name': 2, 'forward': 1, 'lean': 1} tables=0 remaining=12 todo=12 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/Adic.lean: {'math': 9, 'todo': 1, 'forward': 3, 'name': 17, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/Congr.lean: {'todo': 6, 'math': 16, 'forward': 10, 'name': 12, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=5 todo=6 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/CoefficientField.lean: {'math': 36, 'name': 4, 'todo': 3, 'forward': 7, 'lean': 11} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Idele/SplitCentralLattice.lean: {'math': 43, 'todo': 65, 'name': 10, 'forward': 11, 'lean': 8} tables=0 remaining=2 todo=65 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/Basic.lean: {'todo': 8, 'math': 23, 'name': 18, 'lean': 21, 'attr': 2} tables=0 remaining=7 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/Extension.lean: {'math': 12, 'todo': 2, 'forward': 9, 'name': 3, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=1 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/ResidueExtension.lean: {'math': 2, 'name': 1, 'todo': 2} tables=0 remaining=0 todo=2 long=0
+TauCeti/FieldTheory/FunctionField/Place/ConstantField.lean: {'lean': 9, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Place/Equiv.lean: {'name': 2, 'forward': 3, 'lean': 7, 'math': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/IntegralClosure.lean: {'math': 44, 'forward': 7, 'name': 11, 'todo': 9, 'module-unchecked': 1, 'lean': 9} tables=0 remaining=3 todo=9 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/LocalField.lean: {'math': 17, 'todo': 4, 'name': 5, 'module-unchecked': 1, 'forward': 8, 'lean': 21} tables=0 remaining=4 todo=4 long=0
+TauCeti/FieldTheory/FunctionField/Place/Expansion/Basic.lean: {'math': 16, 'lean': 11, 'name': 1, 'forward': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Place/Existence.lean: {'math': 17, 'name': 5, 'forward': 9, 'todo': 3, 'lean': 16} tables=0 remaining=0 todo=3 long=0
+TauCeti/FieldTheory/FunctionField/Place/Expansion/Completion.lean: {'math': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/LocalDegree.lean: {'math': 86, 'name': 5, 'todo': 7, 'forward': 13, 'lean': 40} tables=0 remaining=6 todo=7 long=0
+TauCeti/FieldTheory/FunctionField/Place/Completion/InseparableResidueField.lean: {'math': 91, 'name': 4, 'todo': 8, 'forward': 6, 'lean': 31} tables=0 remaining=0 todo=8 long=0
+TauCeti/FieldTheory/FunctionField/Place/Degree.lean: {'math': 43, 'name': 5, 'forward': 12, 'module-unchecked': 1, 'module': 1, 'todo': 5, 'lean': 30} tables=0 remaining=3 todo=5 long=0
+TauCeti/FieldTheory/FunctionField/Place/Basic.lean: {'math': 117, 'todo': 18, 'forward': 40, 'name': 19, 'lean': 77} tables=0 remaining=14 todo=18 long=0

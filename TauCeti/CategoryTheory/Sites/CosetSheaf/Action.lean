@@ -7,37 +7,43 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Monoidal
 public import TauCeti.CategoryTheory.Sites.CosetSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left action of a group presheaf on its coset sheaves
 
-Let `i : N ⟶ G` be a morphism of presheaves of groups on a site `(C, J)`. Left multiplication of
-`G` on itself descends to an action morphism of presheaves
+Let $`i : N \longrightarrow G` be a morphism of presheaves of groups on a site $`(C, J)`. Left
+multiplication of $`G` on itself descends to an action morphism of presheaves
 
-```text
+```
 G × G/N ⟶ G/N,    (x, gN) ↦ xgN,
 ```
 
-where `G/N` is the coset sheaf `TauCeti.CategoryTheory.cosetSheaf J i`. On the presheaf of left
-cosets this is the usual action of `G(X)` on `G(X)/N(X)`. Sheafification inverts
-`G × (cosets) ⟶ G × G/N`, so the action on cosets extends uniquely to `G/N`. The sections of `G/N`
-over `X` become a `G(X)`-set, naturally in `X`.
+where $`G/N` is the coset sheaf {name}`TauCeti.CategoryTheory.cosetSheaf` applied to $`J` and $`i`.
+On the presheaf of left cosets this is the usual action of $`G(X)` on $`G(X)/N(X)`. Sheafification
+inverts $`G \times (\text{cosets}) \longrightarrow G \times G/N`, so the action on cosets extends
+uniquely to $`G/N`. The sections of $`G/N` over $`X` become a $`G(X)`-set, naturally in $`X`.
 
-That sheafification is compatible with products is the hypothesis that the class `J.W` is
-monoidal. Mathlib has it, for instance, when presheaves of types on `C` have internal homs.
+That sheafification is compatible with products is the hypothesis that the class
+{name}`CategoryTheory.GrothendieckTopology.W` of $`J` is monoidal. Mathlib has it, for instance,
+when presheaves of types on $`C` have internal homs.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.cosetPresheaf.action`: the action morphism on the coset presheaf.
-* `TauCeti.CategoryTheory.cosetSheaf.action`: the action morphism on the coset sheaf.
-* `TauCeti.CategoryTheory.cosetSheaf.instMulAction`: the action of `G(X)` on the sections of `G/N`
-  over `X`, with `x • gN = xgN` (`cosetSheaf.smul_π_app`).
-* `TauCeti.CategoryTheory.cosetSheaf.map_smul`: the action is natural in `X`.
-* `TauCeti.CategoryTheory.cosetSheaf.map_app_smul`: induced maps of coset sheaves are equivariant.
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.action`: the action morphism on the coset presheaf.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.action`: the action morphism on the coset sheaf.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.instMulAction`: the action of $`G(X)` on the sections
+  of $`G/N` over $`X`, with $`x \cdot gN = xgN`
+  ({forward (full := TauCeti.CategoryTheory.cosetSheaf.smul_π_app)}`cosetSheaf.smul_π_app`).
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.map_smul`: the action is natural in $`X`.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.map_app_smul`: induced maps of coset sheaves are
+  equivariant.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c, homogeneous spaces and quotient sheaves.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c, homogeneous spaces and quotient sheaves.
 -/
 
 public section
@@ -81,8 +87,8 @@ private theorem W_whiskerLeft_toSheafify (P : Cᵒᵖ ⥤ Type (max w w')) :
     J.W (P ◁ toSheafify J (cosetPresheaf.{w'} i)) :=
   MorphismProperty.IsMonoidal.whiskerLeft P _ (J.W_toSheafify _)
 
-/-- Two maps from `P × G/N` to a sheaf are equal as soon as they agree on the classes of sections
-of `G`. -/
+/-- Two maps from $`P \times G/N` to a sheaf are equal as soon as they agree on the classes of
+sections of {lean}`G`. -/
 theorem tensor_hom_ext {P : Cᵒᵖ ⥤ Type (max w w')} {F : Sheaf J (Type (max w w'))}
     {f f' : P ⊗ (cosetSheaf.{w'} J i).obj ⟶ F.obj}
     (h : ∀ (X : Cᵒᵖ) (p : P.obj X) (g : G.obj X),
@@ -96,8 +102,9 @@ theorem tensor_hom_ext {P : Cᵒᵖ ⥤ Type (max w w')} {F : Sheaf J (Type (max
     rw [π_app_up] at this
     exact this
 
-/-- Elementwise form of `tensor_hom_ext`: two natural families of operations of `P` on the
-sections of the coset sheaf agree as soon as they agree on the classes of sections of `G`. -/
+/-- Elementwise form of {name}`tensor_hom_ext`: two natural families of operations of {lean}`P` on
+the sections of the coset sheaf agree as soon as they agree on the classes of sections of {lean}`G`.
+-/
 private theorem eq_of_natural (P : Cᵒᵖ ⥤ Type (max w w')) (F : Sheaf J (Type (max w w')))
     (a b : ∀ X, P.obj X → (cosetSheaf.{w'} J i).obj.obj X → F.obj.obj X)
     (ha : ∀ ⦃X Y⦄ (f : X ⟶ Y) (p : P.obj X) (z : (cosetSheaf.{w'} J i).obj.obj X),
@@ -116,8 +123,9 @@ private theorem eq_of_natural (P : Cᵒᵖ ⥤ Type (max w w')) (F : Sheaf J (Ty
   have hαβ : α = β := tensor_hom_ext J i h
   exact congrArg (fun t ↦ t.app X (p, z)) hαβ
 
-/-- The left action `G × G/N ⟶ G/N` on the coset sheaf. It is the unique extension of left
-multiplication on cosets, `(x, gN) ↦ xgN`, along the sheafification of the coset presheaf. -/
+/-- The left action $`G \times G/N \longrightarrow G/N` on the coset sheaf. It is the unique
+extension of left multiplication on cosets, $`(x, gN) \mapsto xgN`, along the sheafification of the
+coset presheaf. -/
 def action :
     ((G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'}) ⊗ (cosetSheaf.{w'} J i).obj ⟶
       (cosetSheaf J i).obj :=
@@ -132,7 +140,7 @@ theorem whiskerLeft_toSheafify_comp_action :
       cosetPresheaf.action i ≫ toSheafify J (cosetPresheaf i) :=
   ((W_whiskerLeft_toSheafify J i _).homEquiv _ (cosetSheaf J i).property).apply_symm_apply _
 
-/-- The action of a section of `G` on the sections of the coset sheaf. -/
+/-- The action of a section of {lean}`G` on the sections of the coset sheaf. -/
 instance instSMul (X : Cᵒᵖ) : SMul (G.obj X) ((cosetSheaf.{w'} J i).obj.obj X) where
   smul x z := (action J i).app X (ULift.up x, z)
 
@@ -142,7 +150,8 @@ theorem action_app (X : Cᵒᵖ) (x : G.obj X) (z : (cosetSheaf.{w'} J i).obj.ob
     dsimp% (action J i).app X (ULift.up x, z) = x • z :=
   (rfl)
 
-/-- **The action on cosets.** A section `x` of `G` sends the class of `g` to the class of `xg`. -/
+/-- *The action on cosets.* A section {lean}`x` of {lean}`G` sends the class of {lean}`g` to the
+class of $`xg`. -/
 @[simp]
 theorem smul_π_app (X : Cᵒᵖ) (x g : G.obj X) :
     dsimp% x • (π.{w'} J i).app X (ULift.up g) = (π J i).app X (ULift.up (x * g)) := by
@@ -150,14 +159,14 @@ theorem smul_π_app (X : Cᵒᵖ) (x g : G.obj X) :
   exact congrArg (fun α ↦ α.app X (ULift.up x, cosetPresheaf.mk i X g))
     (whiskerLeft_toSheafify_comp_action J i)
 
-/-- **Naturality of the action.** Restriction commutes with the action, the acting section being
+/-- *Naturality of the action.* Restriction commutes with the action, the acting section being
 restricted as well. -/
 @[simp]
 theorem map_smul {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : G.obj X) (z : (cosetSheaf.{w'} J i).obj.obj X) :
     (cosetSheaf J i).obj.map f (x • z) = G.map f x • (cosetSheaf J i).obj.map f z :=
   (congrArg (fun t ↦ t (ULift.up x, z)) ((action J i).naturality f)).symm
 
-/-- **The action laws.** The sections of `G` act on the sections of the coset sheaf. -/
+/-- *The action laws.* The sections of {lean}`G` act on the sections of the coset sheaf. -/
 instance instMulAction (X : Cᵒᵖ) : MulAction (G.obj X) ((cosetSheaf.{w'} J i).obj.obj X) where
   -- The final `rfl` of each naturality proof restricts a lifted section of `G`, or a pair of them,
   -- componentwise.

@@ -9,16 +9,19 @@ public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.OfPseudofunctor
 import TauCeti.CategoryTheory.Sites.LocallyBijective
 import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stackification over an object covered only by its maximal sieve
 
-Let `U` be an object of a site `(C, J)` whose only covering sieve is the maximal one. Then the
-unit `toStackificationOfPseudofunctor J F` of the associated stack of an arbitrary
-category-valued pseudofunctor `F` is an equivalence on the fibres over `U`
-(`TauCeti.Stack.isEquivalence_toStackificationOfPseudofunctor_app`).
-No prestack or groupoid hypothesis is imposed on `F`: the fibre of the associated stack over `U`
-is the original fibre `F(U)`, even when `F(U)` is not a groupoid. On a one-point space, the whole
+Let $`U` be an object of a site $`(C, J)` whose only covering sieve is the maximal one. Then the
+unit $`\operatorname{toStackificationOfPseudofunctor}(J, F)` of the associated stack of an arbitrary
+category-valued pseudofunctor $`F` is an equivalence on the fibres over $`U`
+({forward}`TauCeti.Stack.isEquivalence_toStackificationOfPseudofunctor_app`).
+No prestack or groupoid hypothesis is imposed on $`F`: the fibre of the associated stack over $`U`
+is the original fibre $`F(U)`, even when $`F(U)` is not a groupoid. On a one-point space, the whole
 space is such an object of the site of open subsets.
 
 ## References
@@ -48,8 +51,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasPullback
 
 include hU
 
-/-- If every covering sieve of `U` is maximal, the unit of the associated stack is bijective on
-morphisms between objects over `U`. -/
+/-- If every covering sieve of {lean}`U` is maximal, the unit of the associated stack is bijective
+on morphisms between objects over {lean}`U`. -/
 theorem toStackificationOfPseudofunctor_app_map_bijective (M N : F.obj (.mk (op U))) :
     Function.Bijective (((toStackificationOfPseudofunctor.{w, v', u'} J F).app
       (.mk (op U))).toFunctor.map (X := M) (Y := N)) := by
@@ -78,8 +81,8 @@ theorem toStackificationOfPseudofunctor_app_map_bijective (M N : F.obj (.mk (op 
   rw [← hcomp] at hbij
   exact (Function.Bijective.of_comp_iff' (Equiv.bijective _) _).1 hbij
 
-/-- If every covering sieve of `U` is maximal, every object of the associated stack over `U` is
-isomorphic to the image of an object of `F` over `U`. -/
+/-- If every covering sieve of {lean}`U` is maximal, every object of the associated stack over
+{lean}`U` is isomorphic to the image of an object of {lean}`F` over {lean}`U`. -/
 theorem exists_iso_toStackificationOfPseudofunctor_app_obj
     (A : (stackificationOfPseudofunctor.{w} J F).obj (.mk (op U))) :
     ∃ M : F.obj (.mk (op U)), Nonempty (((toStackificationOfPseudofunctor.{w, v', u'} J F).app
@@ -88,9 +91,9 @@ theorem exists_iso_toStackificationOfPseudofunctor_app_obj
     rw [hU _ ((toStackificationOfPseudofunctor.{w, v', u'} J F).localImageSieve_mem J A)]
     trivial
 
-/-- **Stackification over an object covered only by its maximal sieve.** If every covering
-sieve of `U` is maximal, the unit of the associated stack of an arbitrary pseudofunctor `F` is
-an equivalence `F(U) ≌ (stackification F)(U)`. -/
+/-- *Stackification over an object covered only by its maximal sieve.* If every covering sieve of
+{lean}`U` is maximal, the unit of the associated stack of an arbitrary pseudofunctor {lean}`F` is an
+equivalence $`F(U) \simeq \operatorname{stackification}(F)(U)`. -/
 theorem isEquivalence_toStackificationOfPseudofunctor_app :
     ((toStackificationOfPseudofunctor.{w, v', u'} J F).app
       (.mk (op U))).toFunctor.IsEquivalence where

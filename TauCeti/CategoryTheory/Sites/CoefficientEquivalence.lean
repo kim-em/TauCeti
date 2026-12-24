@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Adjunction
 
+set_option doc.verso true
+
 /-!
 # Changing sheaf coefficients by an equivalence
 
@@ -15,11 +17,12 @@ fixed site. Both directions are ordinary postcomposition: opens are unchanged an
 maps are the images of the original restriction maps. This transports constructions on sheaves
 between equivalent coefficient models, in particular between modules over isomorphic rings.
 
-Sheafification can also be transported when it is only known to exist for one coefficient
-category. Once it exists on both sides, compatibility is supplied by Mathlib's
-`sheafifyComposeIso`: the coefficient functors are left adjoints and hence preserve
-sheafification. The transport follows the construction for equivalent sites in
-`CategoryTheory.Equivalence.transportAndSheafify`.
+Sheafification can also be transported when it is only known to exist for one coefficient category.
+Once it exists on both sides, compatibility is supplied by Mathlib's
+{name (full := CategoryTheory.sheafifyComposeIso)}`sheafifyComposeIso`: the coefficient functors are
+left adjoints and hence preserve sheafification. The transport follows the construction for
+equivalent sites in
+{name (scope := "Mathlib.CategoryTheory.Sites.Equivalence")}`CategoryTheory.Equivalence.transportAndSheafify`.
 -/
 
 public section

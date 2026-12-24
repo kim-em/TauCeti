@@ -8,35 +8,39 @@ module
 public import TauCeti.Algebra.Category.Grp.Limits
 public import TauCeti.CategoryTheory.CofilteredSystem
 public import TauCeti.CategoryTheory.Pro.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofiltered systems of finite sets or finite groups with finite limit are pro-constant
 
-Let `F` be a cofiltered diagram of finite sets whose limit `L` is finite. Then the comparison from
-the constant pro-set on `L` to the pro-set presented by `F` is an isomorphism of pro-objects. No
-transition map need be surjective, and the stages and `L` may be empty. The same holds for
+Let $`F` be a cofiltered diagram of finite sets whose limit $`L` is finite. Then the comparison from
+the constant pro-set on $`L` to the pro-set presented by $`F` is an isomorphism of pro-objects. No
+transition map need be surjective, and the stages and $`L` may be empty. The same holds for
 cofiltered diagrams of finite groups, as pro-groups, and of finite commutative groups, together with
 the additive versions.
 
-The inverse is represented at one stage `i` by the map `F.obj i ⟶ L` sending `y` to the point of
-`L` whose value at a stage `k₀`, where the projection from `L` is injective, is the image of `y`;
-the stage `i` is one whose image in `F.obj k₀` is that of `L`. For groups this map is a
+The inverse is represented at one stage $`i` by the map $`F(i) \to L` sending $`y` to the point of
+$`L` whose value at a stage $`k_0`, where the projection from $`L` is injective, is the image of
+$`y`; the stage $`i` is one whose image in $`F(k_0)` is that of $`L`. For groups this map is a
 homomorphism. Being represented at a single stage, the inverse is compatible with any functor
-applied to the system (`TauCeti.Pro.isIso_lift_mapCone_mapCone`); for instance a direct sum of
+applied to the system ({name}`TauCeti.Pro.isIso_lift_mapCone_mapCone`); for instance a direct sum of
 copies of such a comparison of abelian groups is again a pro-isomorphism.
 
 ## Main results
 
-* `TauCeti.Pro.isIso_lift_mapCone_of_finite`: cofiltered systems of finite sets.
-* `TauCeti.Pro.isIso_lift_mapCone_of_finite_grpCat`,
-  `TauCeti.Pro.isIso_lift_mapCone_of_finite_addGrpCat`: cofiltered systems of finite groups.
-* `TauCeti.Pro.isIso_lift_mapCone_of_finite_commGrpCat`,
-  `TauCeti.Pro.isIso_lift_mapCone_of_finite_addCommGrpCat`: cofiltered systems of finite
+* {forward}`TauCeti.Pro.isIso_lift_mapCone_of_finite`: cofiltered systems of finite sets.
+* {forward}`TauCeti.Pro.isIso_lift_mapCone_of_finite_grpCat`,
+  {forward}`TauCeti.Pro.isIso_lift_mapCone_of_finite_addGrpCat`: cofiltered systems of finite
+  groups.
+* {forward}`TauCeti.Pro.isIso_lift_mapCone_of_finite_commGrpCat`,
+  {forward}`TauCeti.Pro.isIso_lift_mapCone_of_finite_addCommGrpCat`: cofiltered systems of finite
   commutative groups.
 
 ## References
 
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018), no. 2,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018), no. 2,
   203–409, Lemma III.1.8.
 -/
 
@@ -52,9 +56,10 @@ universe u
 
 variable {I : Type u} [SmallCategory I] [IsCofiltered I]
 
-/-- **A cofiltered system of finite sets with finite limit is pro-constant.** If `F` is a
-cofiltered diagram of finite sets and `c` is a limit cone over `F` with finite vertex, then the
-comparison from the constant pro-set on `c.pt` to the pro-set presented by `F` is an isomorphism.
+/-- *A cofiltered system of finite sets with finite limit is pro-constant.* If {lean}`F` is a
+cofiltered diagram of finite sets and {lean}`c` is a limit cone over {lean}`F` with finite vertex,
+then the comparison from the constant pro-set on {lean}`c.pt` to the pro-set presented by {lean}`F`
+is an isomorphism.
 -/
 theorem isIso_lift_mapCone_of_finite {F : I ⥤ Type u} [∀ i, Finite (F.obj i)] {c : Cone F}
     (hc : IsLimit c) [Finite c.pt] : IsIso (lift (const.mapCone c)) := by
@@ -77,14 +82,14 @@ theorem isIso_lift_mapCone_of_finite {F : I ⥤ Type u} [∀ i, Finite (F.obj i)
     refine ⟨k, a, b', ConcreteCategory.hom_ext _ _ fun y ↦ ?_⟩
     simp [e, h]
 
-/-- **A cofiltered system of finite groups with finite limit is pro-constant.** If `F` is a
-cofiltered diagram of finite groups and `c` is a limit cone over `F` with finite vertex, then the
-comparison from the constant pro-group on `c.pt` to the pro-group presented by `F` is an
-isomorphism. -/
-@[to_additive /-- **A cofiltered system of finite additive groups with finite limit is
-pro-constant.** If `F` is a cofiltered diagram of finite additive groups and `c` is a limit cone
-over `F` with finite vertex, then the comparison from the constant pro-object on `c.pt` to the
-pro-object presented by `F` is an isomorphism. -/]
+/-- *A cofiltered system of finite groups with finite limit is pro-constant.* If {lean}`F` is a
+cofiltered diagram of finite groups and {lean}`c` is a limit cone over {lean}`F` with finite vertex,
+then the comparison from the constant pro-group on {lean}`c.pt` to the pro-group presented by
+{lean}`F` is an isomorphism. -/
+@[to_additive /-- *A cofiltered system of finite additive groups with finite limit is pro-constant.*
+If {lean}`F` is a cofiltered diagram of finite additive groups and {lean}`c` is a limit cone over
+{lean}`F` with finite vertex, then the comparison from the constant pro-object on {lean}`c.pt` to
+the pro-object presented by {lean}`F` is an isomorphism. -/]
 theorem isIso_lift_mapCone_of_finite_grpCat {F : I ⥤ GrpCat.{u}} [∀ i, Finite (F.obj i)]
     {c : Cone F} (hc : IsLimit c) [Finite c.pt] : IsIso (lift (const.mapCone c)) := by
   let U := F ⋙ forget GrpCat
@@ -129,14 +134,14 @@ theorem isIso_lift_mapCone_of_finite_grpCat {F : I ⥤ GrpCat.{u}} [∀ i, Finit
     -- The leg of `d` at `j` sends `F.map a y` to the value at `j` of `g (F.map a y)`.
     simpa [d, U] using h y
 
-/-- **A cofiltered system of finite commutative groups with finite limit is pro-constant.** If `F`
-is a cofiltered diagram of finite commutative groups and `c` is a limit cone over `F` with finite
-vertex, then the comparison from the constant pro-object on `c.pt` to the pro-object presented by
-`F` is an isomorphism. -/
-@[to_additive /-- **A cofiltered system of finite abelian groups with finite limit is
-pro-constant.** If `F` is a cofiltered diagram of finite abelian groups and `c` is a limit cone
-over `F` with finite vertex, then the comparison from the constant pro-abelian group on `c.pt` to
-the pro-abelian group presented by `F` is an isomorphism. -/]
+/-- *A cofiltered system of finite commutative groups with finite limit is pro-constant.* If
+{lean}`F` is a cofiltered diagram of finite commutative groups and {lean}`c` is a limit cone over
+{lean}`F` with finite vertex, then the comparison from the constant pro-object on {lean}`c.pt` to
+the pro-object presented by {lean}`F` is an isomorphism. -/
+@[to_additive /-- *A cofiltered system of finite abelian groups with finite limit is pro-constant.*
+If {lean}`F` is a cofiltered diagram of finite abelian groups and {lean}`c` is a limit cone over
+{lean}`F` with finite vertex, then the comparison from the constant pro-abelian group on
+{lean}`c.pt` to the pro-abelian group presented by {lean}`F` is an isomorphism. -/]
 theorem isIso_lift_mapCone_of_finite_commGrpCat {F : I ⥤ CommGrpCat.{u}} [∀ i, Finite (F.obj i)]
     {c : Cone F} (hc : IsLimit c) [Finite c.pt] : IsIso (lift (const.mapCone c)) := by
   -- `forget₂ CommGrpCat GrpCat` does not change the underlying types.

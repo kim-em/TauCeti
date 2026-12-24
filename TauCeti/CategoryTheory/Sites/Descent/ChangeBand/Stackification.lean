@@ -11,42 +11,59 @@ public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Lift
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.IsStack
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of band of an abelian gerbe
 
-Let `F` be a gerbe on a site, banded by a sheaf of abelian groups `A`, and let `φ : A ⟶ B` be a
-homomorphism of sheaves of abelian groups. The *change of band* `φ_* F` is the stackification of
-the change-of-band prestack `changeBandPrestack`, with the stackified `B`-banding, and with the
-morphism `toChangeBand : F ⟶ φ_* F` compatible with `φ`.
+Let $`F` be a gerbe on a site, banded by a sheaf of abelian groups $`A`, and let
+$`\varphi : A \longrightarrow B` be a homomorphism of sheaves of abelian groups. The _change of
+band_ $`\varphi_* F` is the stackification of the change-of-band prestack
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestack)}`changeBandPrestack`,
+with the stackified $`B`-banding, and with the morphism
+$`\operatorname{toChangeBand} : F \longrightarrow \varphi_* F` compatible with $`\varphi`.
 
-It is a gerbe (`isGerbe_changeBand`) when the stackification is a stack, and it is universal among
-`B`-banded gerbes under `F` (`changeBandUniversal`): for every `B`-banded stack in groupoids `G`,
-in particular every `B`-banded gerbe, precomposition with `toChangeBand` is an equivalence from the
-groupoid of band-preserving morphisms `φ_* F ⟶ G` to the groupoid of morphisms `F ⟶ G` compatible
-with `φ`.
+It is a gerbe
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.isGerbe_changeBand)}`isGerbe_changeBand`)
+when the stackification is a stack, and it is universal among $`B`-banded gerbes under $`F`
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandUniversal)}`changeBandUniversal`):
+for every $`B`-banded stack in groupoids $`G`, in particular every $`B`-banded gerbe, precomposition
+with {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBand)}`toChangeBand` is
+an equivalence from the groupoid of band-preserving morphisms $`\varphi_* F \longrightarrow G` to
+the groupoid of morphisms $`F \longrightarrow G` compatible with $`\varphi`.
 
 The universal property combines the one of the stackification with the extension
-`changeBandLift` of compatible transformations to the change-of-band prestack. A modification
-between restrictions to `F` extends uniquely, because the arrows of the change-of-band prestack are
-locally translates of arrows of `F` and band-preserving transformations commute with translation.
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift` of
+compatible transformations to the change-of-band prestack. A modification between restrictions to
+$`F` extends uniquely, because the arrows of the change-of-band prestack are locally translates of
+arrows of $`F` and band-preserving transformations commute with translation.
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.AbelianBanding`:
+In the namespace {name}`CategoryTheory.Pseudofunctor.AbelianBanding`:
 
-* `changeBand`: the change of band `φ_* F`, with its banding `changeBandBanding`.
-* `toChangeBand`: the morphism `F ⟶ φ_* F`, with `bandCompatible_toChangeBand`.
-* `isGerbe_changeBand`: the change of band is a gerbe.
-* `changeBandPrecomp`, `changeBandUniversal`: the universal property.
-* `changeBandDesc`: the extension of a compatible transformation, with the restriction isomorphism
-  `toChangeBandCompChangeBandDescIso`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBand)}`changeBand`: the change
+  of band $`\varphi_* F`, with its banding
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandBanding)}`changeBandBanding`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBand)}`toChangeBand`: the
+  morphism $`F \longrightarrow \varphi_* F`, with
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.bandCompatible_toChangeBand)}`bandCompatible_toChangeBand`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.isGerbe_changeBand)}`isGerbe_changeBand`:
+  the change of band is a gerbe.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrecomp)}`changeBandPrecomp`,
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandUniversal)}`changeBandUniversal`:
+  the universal property.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandDesc)}`changeBandDesc`:
+  the extension of a compatible transformation, with the restriction isomorphism
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandCompChangeBandDescIso)}`toChangeBandCompChangeBandDescIso`.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Theorem 31.7.
-* J. Giraud, *Cohomologie non abélienne*, Chapitre IV, §2.3.
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Theorem 31.7.
+* J. Giraud, _Cohomologie non abélienne_, Chapitre IV, §2.3.
 -/
 
 public noncomputable section
@@ -69,10 +86,10 @@ variable [HasPullbacks C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{t, max (t + 1
   [∀ U : C, HasWeakSheafify (J.over U) (Type t)]
   [∀ U : C, (J.over U).WEqualsLocallyBijective (Type t)]
 
-/-- **The change of band** `φ_* F` of an `A`-banded gerbe `F` along `φ : A ⟶ B`: the
-stackification of the change-of-band prestack with its `B`-banding (`changeBandBanding`).
-It is a gerbe when every covering sieve contains a `Type t`-indexed covering family
-(`isGerbe_changeBand`). -/
+/-- *The change of band* $`\varphi_* F` of an {lean}`A`-banded gerbe {lean}`F` along
+$`\varphi : A \longrightarrow B`: the stackification of the change-of-band prestack with its
+{lean}`B`-banding ({forward}`changeBandBanding`). It is a gerbe when every covering sieve contains a
+{lean}`Type t`-indexed covering family ({forward}`isGerbe_changeBand`). -/
 -- An abbreviation, so that instances about the stackification, and about its unit, apply.
 abbrev changeBand : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{t, max (t + 1) u v} :=
   TauCeti.Stack.stackification.{t, t, max (t + 1) u v} J (b.changeBandPrestack φ)
@@ -84,12 +101,13 @@ instance isGroupoid_changeBand_obj (U : LocallyDiscrete Cᵒᵖ) :
     IsGroupoid ((b.changeBand φ).obj U) :=
   isGroupoid_stackification_obj.{t} J _ U
 
-/-- The `B`-banding of the change of band: the stackification of `changeBandPrestackBanding`. -/
+/-- The {lean}`B`-banding of the change of band: the stackification of
+{name}`changeBandPrestackBanding`. -/
 def changeBandBanding : (b.changeBand φ).AbelianBanding J B :=
   (b.changeBandPrestackBanding φ).stackification.{t, v, u, t, t, t}
 
-/-- The morphism `F ⟶ φ_* F` from a gerbe to its change of band: the comparison with the
-change-of-band prestack followed by the unit of the stackification. -/
+/-- The morphism $`F \longrightarrow \varphi_* F` from a gerbe to its change of band: the comparison
+with the change-of-band prestack followed by the unit of the stackification. -/
 def toChangeBand : F ⟶ b.changeBand φ :=
   b.toChangeBandPrestack φ ≫ toStackification.{t, t, t} J (b.changeBandPrestack φ)
 
@@ -104,7 +122,7 @@ instance bandPreserving_toStackification_changeBandPrestack :
       (toStackification.{t, t, t} J (b.changeBandPrestack φ)) :=
   bandPreserving_toStackification.{t, v, u, t, t, t} _
 
-/-- The morphism to the change of band is compatible with `φ`. -/
+/-- The morphism to the change of band is compatible with {lean}`φ`. -/
 instance bandCompatible_toChangeBand :
     BandCompatible φ b (b.changeBandBanding φ) (b.toChangeBand φ) := by
   have := BandCompatible.comp (bF := b) (b.changeBandPrestackBanding φ) φ (𝟙 B)
@@ -122,8 +140,8 @@ instance isLocallyEssSurj_toChangeBand : (b.toChangeBand φ).IsLocallyEssSurj J 
       exact b.essSurj_toChangeBandFiber φ
   StrongTrans.isLocallyEssSurj_comp _ _
 
-/-- **The change of band of a gerbe is a gerbe**, when every covering sieve contains a covering
-sieve generated by a family indexed by a type in `Type t`, so that the stackification is a
+/-- *The change of band of a gerbe is a gerbe*, when every covering sieve contains a covering
+sieve generated by a family indexed by a type in {lean}`Type t`, so that the stackification is a
 stack. -/
 theorem isGerbe_changeBand
     (hJ : ∀ ⦃U : C⦄, ∀ R ∈ J U, ∃ (ι : Type t) (X : ι → C) (f : ∀ i, X i ⟶ U),
@@ -141,8 +159,8 @@ section Universal
 variable {G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{t, max (t + 1) u v}}
   (bG : G.AbelianBanding J B)
 
-/-- Precomposition with `toChangeBand`, from band-preserving morphisms out of the change of band
-to morphisms out of `F` compatible with `φ`. -/
+/-- Precomposition with {name}`toChangeBand`, from band-preserving morphisms out of the change of
+band to morphisms out of {lean}`F` compatible with {lean}`φ`. -/
 -- The body is exposed so that the functor is precomposition with `toChangeBand` by definition.
 @[expose] def changeBandPrecomp :
     BandedMorphism.HomCategory (b.changeBandBanding φ) bG ⥤
@@ -161,8 +179,9 @@ lemma changeBandPrecomp_map_hom {θ θ' : BandedMorphism.HomCategory (b.changeBa
 
 variable [G.IsStack J]
 
-/-- The extension of a `φ`-compatible transformation `ψ : F ⟶ G` to the change of band,
-obtained by extending to the change-of-band prestack and then to its stackification. -/
+/-- The extension of a {lean}`φ`-compatible transformation $`\psi : F \longrightarrow G` to the
+change of band, obtained by extending to the change-of-band prestack and then to its stackification.
+-/
 def changeBandDesc (ψ : F ⟶ G) [BandCompatible φ b bG ψ] : b.changeBand φ ⟶ G :=
   stackificationLift.{t, t, t} J (b.changeBandLift φ bG ψ)
 
@@ -232,10 +251,11 @@ instance essSurj_changeBandPrecomp : (b.changeBandPrecomp φ bG).EssSurj where
 
 instance isEquivalence_changeBandPrecomp : (b.changeBandPrecomp φ bG).IsEquivalence where
 
-/-- **The universal property of the change of band** (Olsson, Theorem 31.7): for every `B`-banded
-stack in groupoids `G`, in particular every `B`-banded gerbe, precomposition with
-`toChangeBand : F ⟶ φ_* F` is an equivalence from the groupoid of band-preserving morphisms
-`φ_* F ⟶ G` to the groupoid of morphisms `F ⟶ G` compatible with `φ`. -/
+/-- *The universal property of the change of band* (Olsson, Theorem 31.7): for every
+{lean}`B`-banded stack in groupoids {lean}`G`, in particular every {lean}`B`-banded gerbe,
+precomposition with $`\operatorname{toChangeBand} : F \longrightarrow \varphi_* F` is an equivalence
+from the groupoid of band-preserving morphisms $`\varphi_* F \longrightarrow G` to the groupoid of
+morphisms $`F \longrightarrow G` compatible with {lean}`φ`. -/
 def changeBandUniversal :
     BandedMorphism.HomCategory (b.changeBandBanding φ) bG ≌
       BandedMorphism.CompatibleHomCategory φ b bG :=

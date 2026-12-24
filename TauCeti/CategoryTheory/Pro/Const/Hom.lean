@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Pro.Reindex
 public import Mathlib.CategoryTheory.Limits.Final.Type
 public import Mathlib.CategoryTheory.Limits.Types.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Maps from constant pro-objects
 

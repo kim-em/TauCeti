@@ -7,74 +7,80 @@ module
 
 public import TauCeti.CategoryTheory.Semisimple.Character
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius–Perron character and dimension of a fusion category
 
-The Grothendieck ring `TauCeti.SplitK0 C` of a finite semisimple monoidal category has the basis
-`TauCeti.SplitK0.simpleBasis C` of simple classes, and its structure constants in that basis are
-multiplicities, hence nonnegative: it is a ℤ₊-ring. For a fusion category (rigid, with simple
-unit, over an algebraically closed field `k` with finite-dimensional morphism spaces) it is
-moreover transitive (`TauCeti.sum_fusionCoeff_pos_right`). So the Perron–Frobenius argument of
-`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Character.lean` applies: there is exactly one ring
-homomorphism `SplitK0 C →+* ℝ` taking nonnegative values on the simple classes. This is the
-**Frobenius–Perron character** `TauCeti.SplitK0.frobeniusPerronChar k C`. Its values on the
-simple classes are positive, and its value on a simple class `S` is the spectral radius of the
-fusion matrix of `S`. Its value at the class of an object is the Frobenius–Perron dimension of
-that object.
+The Grothendieck ring {name}`TauCeti.SplitK0` $`C` of a finite semisimple monoidal category has the
+basis {name}`TauCeti.SplitK0.simpleBasis` $`C` of simple classes, and its structure constants in
+that basis are multiplicities, hence nonnegative: it is a ℤ₊-ring. For a fusion category (rigid,
+with simple unit, over an algebraically closed field $`k` with finite-dimensional morphism spaces)
+it is moreover transitive ({name}`TauCeti.sum_fusionCoeff_pos_right`). So the Perron–Frobenius
+argument of {module}`TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Character` applies: there is
+exactly one ring homomorphism from {name (full := TauCeti.SplitK0)}`SplitK0` $`C` to $`\mathbb{R}`
+taking nonnegative values on the simple classes. This is the *Frobenius–Perron character*
+{forward}`TauCeti.SplitK0.frobeniusPerronChar` $`k` $`C`. Its values on the simple classes are
+positive, and its value on a simple class $`S` is the spectral radius of the fusion matrix of $`S`.
+Its value at the class of an object is the Frobenius–Perron dimension of that object.
 
 Every complex character is bounded in norm on simple classes by the Frobenius–Perron character,
 since its values are eigenvalues of the fusion matrices. The triangle inequality extends this
 comparison to the class of every object.
 
-By uniqueness, the character does not depend on `k`: any two fields for which `C` satisfies the
-hypotheses give the same ring homomorphism (`TauCeti.SplitK0.eq_frobeniusPerronChar`).
+By uniqueness, the character does not depend on $`k`: any two fields for which $`C` satisfies the
+hypotheses give the same ring homomorphism ({forward}`TauCeti.SplitK0.eq_frobeniusPerronChar`).
 
-The **Frobenius–Perron dimension** `TauCeti.frobeniusPerronDim k X` of an object `X` is the value
-of the character at the class of `X`. It is multiplicative on tensor products, additive on
-biproducts, `1` on the tensor unit, and invariant under taking duals, since the character is
-real and characters of the Grothendieck ring intertwine duality with complex conjugation
-(`TauCeti.SplitK0.ringHom_apply_dual`). It is the sum of the dimensions of the simple summands of
-`X`, counted with multiplicity, so it is nonnegative and monotone along monomorphisms and
-epimorphisms. A nonzero object `X` has Frobenius–Perron dimension at least `1`, because the
-coevaluation embeds the unit into `X ⊗ Xᘁ`, whose dimension is the square of that of `X`. So the
-Frobenius–Perron dimension vanishes exactly on zero objects.
+The *Frobenius–Perron dimension* {forward}`TauCeti.frobeniusPerronDim` $`k` $`X` of an object $`X`
+is the value of the character at the class of $`X`. It is multiplicative on tensor products,
+additive on biproducts, $`1` on the tensor unit, and invariant under taking duals, since the
+character is real and characters of the Grothendieck ring intertwine duality with complex
+conjugation ({name}`TauCeti.SplitK0.ringHom_apply_dual`). It is the sum of the dimensions of the
+simple summands of $`X`, counted with multiplicity, so it is nonnegative and monotone along
+monomorphisms and epimorphisms. A nonzero object $`X` has Frobenius–Perron dimension at least $`1`,
+because the coevaluation embeds the unit into $`X \otimes X^\vee`, whose dimension is the square of
+that of $`X`. So the Frobenius–Perron dimension vanishes exactly on zero objects.
 
-The **Frobenius–Perron dimension of the category**, `TauCeti.frobeniusPerronGlobalDim k C`, is the
-sum of the squared Frobenius–Perron dimensions of the simple classes. It is the Frobenius–Perron
-counterpart of the global dimension of a pivotal structure, which it bounds in absolute value over
-`ℂ`; the two agree exactly for pseudo-unitary categories.
+The *Frobenius–Perron dimension of the category*, {forward}`TauCeti.frobeniusPerronGlobalDim` $`k`
+$`C`, is the sum of the squared Frobenius–Perron dimensions of the simple classes. It is the
+Frobenius–Perron counterpart of the global dimension of a pivotal structure, which it bounds in
+absolute value over $`\mathbb{C}`; the two agree exactly for pseudo-unitary categories.
 
 ## Main declarations
 
-* `TauCeti.SplitK0.frobeniusPerronChar k C`: the Frobenius–Perron character.
-* `TauCeti.SplitK0.frobeniusPerronChar_simpleBasis_pos`: it is positive on the simple classes.
-* `TauCeti.SplitK0.eq_frobeniusPerronChar`: it is the only ring homomorphism to `ℝ` which is
-  nonnegative on the simple classes.
-* `TauCeti.SplitK0.spectralRadius_fusionMatrix`: its value on a simple class is the spectral
-  radius of the fusion matrix.
-* `TauCeti.frobeniusPerronDim k X`: the Frobenius–Perron dimension of an object.
-* `TauCeti.frobeniusPerronDim_tensorObj`, `TauCeti.frobeniusPerronDim_tensorUnit` and
-  `TauCeti.frobeniusPerronDim_biprod`: it is multiplicative, normalized and additive.
-* `TauCeti.frobeniusPerronDim_biproduct`: additivity on finite biproducts.
-* `CategoryTheory.Functor.frobeniusPerronDim_obj`: additive strong monoidal functors preserve it.
-* `TauCeti.frobeniusPerronDim_rightDual` and `TauCeti.frobeniusPerronDim_leftDual`: it is
-  invariant under duality.
-* `TauCeti.frobeniusPerronDim_eq_sum`: it is the sum over the simple summands.
-* `TauCeti.SplitK0.norm_ringHom_of_le_frobeniusPerronDim`: the value of any complex character
-  on an object is bounded in norm by its Frobenius–Perron dimension.
-* `TauCeti.frobeniusPerronDim_le_of_mono` and `TauCeti.frobeniusPerronDim_le_of_epi`: it is
-  monotone along monomorphisms and epimorphisms.
-* `TauCeti.one_le_frobeniusPerronDim`, `TauCeti.frobeniusPerronDim_eq_zero_iff` and
-  `TauCeti.frobeniusPerronDim_pos_iff`: it is at least one on nonzero objects, and vanishes
-  exactly on zero objects.
-* `TauCeti.frobeniusPerronGlobalDim k C`: the Frobenius–Perron dimension of the category, the sum
-  of the squared Frobenius–Perron dimensions of the simple classes.
+* {forward}`TauCeti.SplitK0.frobeniusPerronChar` $`k` $`C`: the Frobenius–Perron character.
+* {forward}`TauCeti.SplitK0.frobeniusPerronChar_simpleBasis_pos`: it is positive on the simple
+  classes.
+* {forward}`TauCeti.SplitK0.eq_frobeniusPerronChar`: it is the only ring homomorphism to
+  $`\mathbb{R}` which is nonnegative on the simple classes.
+* {forward}`TauCeti.SplitK0.spectralRadius_fusionMatrix`: its value on a simple class is the
+  spectral radius of the fusion matrix.
+* {forward}`TauCeti.frobeniusPerronDim` $`k` $`X`: the Frobenius–Perron dimension of an object.
+* {forward}`TauCeti.frobeniusPerronDim_tensorObj`, {forward}`TauCeti.frobeniusPerronDim_tensorUnit`
+  and {forward}`TauCeti.frobeniusPerronDim_biprod`: it is multiplicative, normalized and additive.
+* {forward}`TauCeti.frobeniusPerronDim_biproduct`: additivity on finite biproducts.
+* {forward}`CategoryTheory.Functor.frobeniusPerronDim_obj`: additive strong monoidal functors
+  preserve it.
+* {forward}`TauCeti.frobeniusPerronDim_rightDual` and
+  {forward}`TauCeti.frobeniusPerronDim_leftDual`: it is invariant under duality.
+* {forward}`TauCeti.frobeniusPerronDim_eq_sum`: it is the sum over the simple summands.
+* {forward}`TauCeti.SplitK0.norm_ringHom_of_le_frobeniusPerronDim`: the value of any complex
+  character on an object is bounded in norm by its Frobenius–Perron dimension.
+* {forward}`TauCeti.frobeniusPerronDim_le_of_mono` and
+  {forward}`TauCeti.frobeniusPerronDim_le_of_epi`: it is monotone along monomorphisms and
+  epimorphisms.
+* {forward}`TauCeti.one_le_frobeniusPerronDim`, {forward}`TauCeti.frobeniusPerronDim_eq_zero_iff`
+  and {forward}`TauCeti.frobeniusPerronDim_pos_iff`: it is at least one on nonzero objects, and
+  vanishes exactly on zero objects.
+* {forward}`TauCeti.frobeniusPerronGlobalDim` $`k` $`C`: the Frobenius–Perron dimension of the
+  category, the sum of the squared Frobenius–Perron dimensions of the simple classes.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
-  Monographs **205**, AMS (2015), Sections 3.3 (Frobenius–Perron dimensions of transitive
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
+  Monographs *205*, AMS (2015), Sections 3.3 (Frobenius–Perron dimensions of transitive
   ℤ₊-rings) and 4.5 (Frobenius–Perron dimensions in a fusion category).
 -/
 
@@ -100,7 +106,7 @@ variable (k : Type w') [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [
   [EssentiallySmall.{w} C]
 
 include k in
-/-- **Transitivity** of the Grothendieck ring of a fusion category, in coordinates: every simple
+/-- *Transitivity* of the Grothendieck ring of a fusion category, in coordinates: every simple
 class occurs in the product of any basis element with the sum of all simple classes. -/
 theorem sum_simpleBasis_repr_simpleBasis_mul_simpleBasis_pos [Fintype (SimpleClasses C)]
     (T U : SimpleClasses C) :
@@ -113,8 +119,8 @@ section Finite
 variable [Finite (SimpleClasses C)]
 
 include k in
-/-- The Grothendieck ring of a fusion category has exactly one ring homomorphism to `ℝ` which is
-nonnegative on the simple classes. -/
+/-- The Grothendieck ring of a fusion category has exactly one ring homomorphism to $`\mathbb{R}`
+which is nonnegative on the simple classes. -/
 theorem existsUnique_ringHom_simpleBasis_nonneg :
     ∃! χ : SplitK0 C →+* ℝ, ∀ S, 0 ≤ χ (simpleBasis C S) :=
   have := Fintype.ofFinite (SimpleClasses C)
@@ -123,14 +129,14 @@ theorem existsUnique_ringHom_simpleBasis_nonneg :
     (sum_simpleBasis_repr_simpleBasis_mul_simpleBasis_pos k)
 
 variable (C) in
-/-- The **Frobenius–Perron character** of a fusion category: the unique ring homomorphism from
-the Grothendieck ring to `ℝ` which is nonnegative on the simple classes
-(`TauCeti.SplitK0.eq_frobeniusPerronChar`). Its value at the class of an object is the
+/-- The *Frobenius–Perron character* of a fusion category: the unique ring homomorphism from
+the Grothendieck ring to $`\mathbb{R}` which is nonnegative on the simple classes
+({forward}`TauCeti.SplitK0.eq_frobeniusPerronChar`). Its value at the class of an object is the
 Frobenius–Perron dimension of that object. -/
 def frobeniusPerronChar : SplitK0 C →+* ℝ :=
   (existsUnique_ringHom_simpleBasis_nonneg k).exists.choose
 
-/-- A ring homomorphism from the Grothendieck ring of a fusion category to `ℝ` which is
+/-- A ring homomorphism from the Grothendieck ring of a fusion category to $`\mathbb{R}` which is
 nonnegative on the simple classes is the Frobenius–Perron character. -/
 theorem eq_frobeniusPerronChar {χ : SplitK0 C →+* ℝ} (hχ : ∀ S, 0 ≤ χ (simpleBasis C S)) :
     χ = frobeniusPerronChar k C :=
@@ -147,8 +153,8 @@ theorem frobeniusPerronChar_simpleBasis_pos (S : SimpleClasses C) :
 
 end Finite
 
-/-- The value of the Frobenius–Perron character on a simple class `S` is the spectral radius of
-the fusion matrix of `S`. -/
+/-- The value of the Frobenius–Perron character on a simple class {lean}`S` is the spectral radius
+of the fusion matrix of {lean}`S`. -/
 theorem spectralRadius_fusionMatrix [Fintype (SimpleClasses C)] (S : SimpleClasses C) :
     spectralRadius ℂ ((fusionMatrix k S).map (Nat.cast : ℕ → ℂ)) =
       ENNReal.ofReal (frobeniusPerronChar k C (simpleBasis C S)) := by
@@ -195,8 +201,9 @@ variable (k : Type w') [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [
   [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)] [Simple (𝟙_ C)]
   [EssentiallySmall.{w} C] [Finite (SimpleClasses C)]
 
-/-- The **Frobenius–Perron dimension** of an object of a fusion category: the value of the
-Frobenius–Perron character `TauCeti.SplitK0.frobeniusPerronChar` at the class of the object. -/
+/-- The *Frobenius–Perron dimension* of an object of a fusion category: the value of the
+Frobenius–Perron character {name}`TauCeti.SplitK0.frobeniusPerronChar` at the class of the object.
+-/
 def frobeniusPerronDim (X : C) : ℝ :=
   SplitK0.frobeniusPerronChar k C (SplitK0.of X)
 
@@ -307,15 +314,15 @@ theorem frobeniusPerronDim_nonneg (X : C) : 0 ≤ frobeniusPerronDim k X := by
   exact Finset.sum_nonneg fun S _ ↦
     mul_nonneg (Nat.cast_nonneg _) (frobeniusPerronDim_pos_of_simple k S.repr).le
 
-/-- The Frobenius–Perron dimension of an object is the sum, over the simple classes `S`, of the
-dimension of the morphisms from `S` to the object times the Frobenius–Perron dimension of `S`. -/
+/-- The Frobenius–Perron dimension of an object is the sum, over the simple classes $`S`, of the
+dimension of the morphisms from $`S` to the object times the Frobenius–Perron dimension of $`S`. -/
 private theorem frobeniusPerronDim_eq_sum_finrank_hom [Fintype (SimpleClasses C)] (X : C) :
     frobeniusPerronDim k X =
       ∑ S : SimpleClasses C, (Module.finrank k (S.repr ⟶ X) : ℝ) * frobeniusPerronDim k S.repr := by
   simp [frobeniusPerronDim_eq_sum k X]
 
-/-- The Frobenius–Perron dimension of an object is the sum, over the simple classes `S`, of the
-dimension of the morphisms from the object to `S` times the Frobenius–Perron dimension of `S`. -/
+/-- The Frobenius–Perron dimension of an object is the sum, over the simple classes $`S`, of the
+dimension of the morphisms from the object to $`S` times the Frobenius–Perron dimension of $`S`. -/
 private theorem frobeniusPerronDim_eq_sum_finrank_homTo [Fintype (SimpleClasses C)] (X : C) :
     frobeniusPerronDim k X =
       ∑ S : SimpleClasses C, (Module.finrank k (X ⟶ S.repr) : ℝ) * frobeniusPerronDim k S.repr := by
@@ -406,7 +413,7 @@ variable (k : Type w') [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [
   [EssentiallySmall.{w} C] [Fintype (SimpleClasses C)]
 
 variable (C) in
-/-- The **Frobenius–Perron dimension of a fusion category**: the sum, over the simple classes, of
+/-- The *Frobenius–Perron dimension of a fusion category*: the sum, over the simple classes, of
 the squared Frobenius–Perron dimensions of their chosen representatives. -/
 def frobeniusPerronGlobalDim : ℝ :=
   ∑ S : SimpleClasses C, frobeniusPerronDim k S.repr ^ 2
@@ -417,7 +424,7 @@ theorem frobeniusPerronGlobalDim_def :
   (rfl)
 
 /-- The Frobenius–Perron dimension of a fusion category is at least one: the class of the tensor
-unit contributes `1`. -/
+unit contributes $`1`. -/
 theorem one_le_frobeniusPerronGlobalDim :
     1 ≤ frobeniusPerronGlobalDim k C := by
   have h := Finset.single_le_sum (f := fun S : SimpleClasses C ↦ frobeniusPerronDim k S.repr ^ 2)

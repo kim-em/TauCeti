@@ -8,50 +8,57 @@ module
 public import TauCeti.Combinatorics.Quiver.ValuedTranslation
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Translation
 public import TauCeti.CategoryTheory.Preadditive.Radical.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valued quiver of irreducible morphisms
 
-Let `C` be a `k`-linear category with binary biproducts and `P` a property of its objects. The
-vertices of `TauCeti.IrreducibleMorphismQuiver k P` are the isomorphism classes of indecomposable
-objects satisfying `P`. This file equips them with the structure of a *valued* quiver in the sense
-of `TauCeti/Combinatorics/Quiver/ValuedTranslation.lean`: the pair `(a_{MN}, b_{MN})` of
-dimensions of the space `Irr(M, N)` of irreducible morphisms between representatives over the
-residue division rings of `N` and of `M` (`TauCeti.irreducibleMorphismValuation`) values one arrow
-`[M] ⟶ [N]` when both of its entries are positive, and there is no arrow otherwise. When the
-representatives have local endomorphism rings and `Irr(M, N)` is finite-dimensional, this means
-there is an arrow exactly when an irreducible morphism `M ⟶ N` exists
-(`TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`). This is the valued quiver
-`TauCeti.ValuedQuiver (TauCeti.IrreducibleMorphismQuiver.valuationMatrix k P)`; the vertex of the
-valued quiver at a class `a` is `TauCeti.ValuedQuiver.of a`.
+Let $`C` be a $`k`-linear category with binary biproducts and $`P` a property of its objects. The
+vertices of {name}`TauCeti.IrreducibleMorphismQuiver` for $`k` and $`P` are the isomorphism classes
+of indecomposable objects satisfying $`P`. This file equips them with the structure of a _valued_
+quiver in the sense of {module}`TauCeti.Combinatorics.Quiver.ValuedTranslation`: the pair
+$`(a_{MN}, b_{MN})` of dimensions of the space $`\operatorname{Irr}(M, N)` of irreducible morphisms
+between representatives over the residue division rings of $`N` and of $`M`
+({name}`TauCeti.irreducibleMorphismValuation`) values one arrow $`[M] \longrightarrow [N]` when both
+of its entries are positive, and there is no arrow otherwise. When the representatives have local
+endomorphism rings and
+$`\operatorname{Irr}(M, N)` is finite-dimensional, this means there is an arrow exactly when an
+irreducible morphism $`M \longrightarrow N` exists
+({forward}`TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`). This is the valued quiver
+{name}`TauCeti.ValuedQuiver` of {forward}`TauCeti.IrreducibleMorphismQuiver.valuationMatrix` for
+$`k` and $`P`; the vertex of the valued quiver at a class $`a` is
+{forward_lean}`TauCeti.ValuedQuiver.of a`.
 
-An Auslander-Reiten translation `T` on the objects satisfying `P` defines a partial translation
-`TauCeti.ARTranslation.valuedTranslation T` of this valued quiver: it is defined exactly at the
-non-projective classes and is injective there. The final result,
-`TauCeti.ARTranslation.isValuedTranslationQuiver_iff`, reduces the condition of a valued
+An Auslander-Reiten translation $`T` on the objects satisfying $`P` defines a partial translation
+{forward}`TauCeti.ARTranslation.valuedTranslation` of $`T` of this valued quiver: it is defined
+exactly at the non-projective classes and is injective there. The final result,
+{forward}`TauCeti.ARTranslation.isValuedTranslationQuiver_iff`, reduces the condition of a valued
 translation quiver to an identity of valuation matrices along the translation, which is how the
-valued Auslander-Reiten quiver of a finite-dimensional algebra is shown to be a valued
-translation quiver in `TauCeti/Algebra/Category/ModuleCat/AuslanderReiten/ValuedQuiver.lean`.
+valued Auslander-Reiten quiver of a finite-dimensional algebra is shown to be a valued translation
+quiver in {module -checked}`TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.ValuedQuiver`.
 
 ## Main definitions
 
-* `TauCeti.IrreducibleMorphismQuiver.valuationMatrix k P`: the valuation of `Irr(M, N)` between
-  representatives, when both of its entries are positive.
-* `TauCeti.ARTranslation.valuedTranslation T`: the partial translation of the valued quiver.
+* {forward}`TauCeti.IrreducibleMorphismQuiver.valuationMatrix` for $`k` and $`P`: the valuation of
+  $`\operatorname{Irr}(M, N)` between representatives, when both of its entries are positive.
+* {forward}`TauCeti.ARTranslation.valuedTranslation` of $`T`: the partial translation of the valued
+  quiver.
 
 ## Main results
 
-* `TauCeti.IrreducibleMorphismQuiver.valuationMatrix_eq_some_iff`: the valuation matrix records
-  the valuation of `Irr(M, N)`.
-* `TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`: between classes with local
-  endomorphism rings and finite-dimensional `Irr(M, N)`, there is an arrow exactly when an
-  irreducible morphism exists.
-* `TauCeti.ARTranslation.isValuedTranslationQuiver_iff`: the condition of a valued translation
-  quiver for the translation of `T`.
+* {forward}`TauCeti.IrreducibleMorphismQuiver.valuationMatrix_eq_some_iff`: the valuation matrix
+  records the valuation of $`\operatorname{Irr}(M, N)`.
+* {forward}`TauCeti.IrreducibleMorphismQuiver.isSome_valuationMatrix_iff`: between classes with
+  local endomorphism rings and finite-dimensional $`\operatorname{Irr}(M, N)`, there is an arrow
+  exactly when an irreducible morphism exists.
+* {forward}`TauCeti.ARTranslation.isValuedTranslationQuiver_iff`: the condition of a valued
+  translation quiver for the translation of $`T`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section VII.1.
 -/
 
@@ -69,9 +76,9 @@ namespace IrreducibleMorphismQuiver
 
 variable (k : Type w) [Ring k] [Linear k C] (P : ObjectProperty C)
 
-/-- **The valuation matrix of the quiver of irreducible morphisms**: at a pair of classes, the
-valuation `(a, b)` of the space of irreducible morphisms between their representatives, as a pair
-of positive integers, when both entries are positive, and `none` otherwise. -/
+/-- *The valuation matrix of the quiver of irreducible morphisms*: at a pair of classes, the
+valuation $`(a, b)` of the space of irreducible morphisms between their representatives, as a pair
+of positive integers, when both entries are positive, and {name}`none` otherwise. -/
 noncomputable def valuationMatrix (a b : IrreducibleMorphismQuiver k P) : Option (ℕ+ × ℕ+) :=
   if h : 0 < (irreducibleMorphismValuation k a.representative b.representative).1 ∧
       0 < (irreducibleMorphismValuation k a.representative b.representative).2 then
@@ -80,8 +87,8 @@ noncomputable def valuationMatrix (a b : IrreducibleMorphismQuiver k P) : Option
 
 variable {k P}
 
-/-- **The valuation matrix records the valuation**: it takes the value `p` exactly when the
-valuation of the space of irreducible morphisms between representatives is `p`. -/
+/-- *The valuation matrix records the valuation*: it takes the value {lean}`p` exactly when the
+valuation of the space of irreducible morphisms between representatives is {lean}`p`. -/
 theorem valuationMatrix_eq_some_iff {a b : IrreducibleMorphismQuiver k P} {p : ℕ+ × ℕ+} :
     valuationMatrix k P a b = some p ↔
       irreducibleMorphismValuation k a.representative b.representative =
@@ -104,7 +111,7 @@ theorem valuationMatrix_eq_none_iff {a b : IrreducibleMorphismQuiver k P} :
   · exact iff_of_false (by simp) (not_not.2 h)
   · exact iff_of_true rfl h
 
-/-- If the valuation at `(a', b')` is the valuation at `(a, b)` with its two entries exchanged,
+/-- If the valuation at $`(a', b')` is the valuation at $`(a, b)` with its two entries exchanged,
 so is the valuation matrix. -/
 theorem valuationMatrix_eq_map_swap {a b a' b' : IrreducibleMorphismQuiver k P}
     (h : irreducibleMorphismValuation k a'.representative b'.representative =
@@ -120,7 +127,7 @@ theorem valuationMatrix_eq_map_swap {a b a' b' : IrreducibleMorphismQuiver k P}
     rw [Option.map_some, valuationMatrix_eq_some_iff, h, hab]
     rfl
 
-/-- **There is an arrow exactly when an irreducible morphism exists**, between classes whose
+/-- *There is an arrow exactly when an irreducible morphism exists*, between classes whose
 representatives have local endomorphism rings and a finite-dimensional space of irreducible
 morphisms. -/
 theorem isSome_valuationMatrix_iff {k : Type w} [CommRing k] [Linear k C]
@@ -140,8 +147,8 @@ open IrreducibleMorphismQuiver
 
 variable {k : Type w} [Ring k] [Linear k C] {P : ObjectProperty C} (T : ARTranslation P)
 
-/-- **The translation of the valued quiver of irreducible morphisms** defined by an
-Auslander-Reiten translation: the partial translation `TauCeti.ARTranslation.translate` of the
+/-- *The translation of the valued quiver of irreducible morphisms* defined by an
+Auslander-Reiten translation: the partial translation {name}`TauCeti.ARTranslation.translate` of the
 isomorphism classes, defined exactly at the non-projective classes and injective there. -/
 noncomputable def valuedTranslation :
     ValuedQuiver (valuationMatrix k P) ≃. ValuedQuiver (valuationMatrix k P) where
@@ -169,18 +176,18 @@ theorem valuedTranslation_apply (z : ValuedQuiver (valuationMatrix k P)) :
     T.valuedTranslation z = (T.translate z.vertex).map ValuedQuiver.of :=
   (rfl)
 
-/-- The translation of the valued quiver sends `z` to `x` exactly when the Auslander-Reiten
-translation sends the class of `z` to that of `x`. -/
+/-- The translation of the valued quiver sends {lean}`z` to {lean}`x` exactly when the
+Auslander-Reiten translation sends the class of {lean}`z` to that of {lean}`x`. -/
 @[simp]
 theorem valuedTranslation_eq_some_iff {z x : ValuedQuiver (valuationMatrix k P)} :
     T.valuedTranslation z = some x ↔ T.translate z.vertex = some x.vertex := by
   rw [valuedTranslation_apply, Option.map_eq_some_iff]
   exact ⟨fun ⟨_, hy, hyx⟩ ↦ hyx ▸ hy, fun h ↦ ⟨x.vertex, h, rfl⟩⟩
 
-/-- **The condition of a valued translation quiver for an Auslander-Reiten translation**: the
-valued quiver of irreducible morphisms is a valued translation quiver for the translation of `T`
-exactly when, whenever `T` translates the class `m` to `t`, the valuation from `t` to every class
-`x` is the valuation from `x` to `m` with its two entries exchanged. -/
+/-- *The condition of a valued translation quiver for an Auslander-Reiten translation*: the valued
+quiver of irreducible morphisms is a valued translation quiver for the translation of {lean}`T`
+exactly when, whenever {lean}`T` translates the class $`m` to $`t`, the valuation from $`t` to every
+class $`x` is the valuation from $`x` to $`m` with its two entries exchanged. -/
 theorem isValuedTranslationQuiver_iff :
     IsValuedTranslationQuiver (ValuedQuiver.valuation (valuationMatrix k P)) T.valuedTranslation ↔
       ∀ ⦃m t : IrreducibleMorphismQuiver k P⦄, T.translate m = some t →

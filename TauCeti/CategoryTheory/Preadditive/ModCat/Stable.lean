@@ -8,31 +8,40 @@ module
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Proj
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented functors modulo projectives
 
-For a preadditive category `C`, the stable category of finitely presented functors is the
-quotient by maps factoring through finitely generated projectives. The inclusion
-`ModCat.ofFinitelyPresented` induces a fully faithful functor to the projective stable category
-of `ModCat.{v} C`, where the value universe `v` is the hom universe of `C`. A factorization
-through a projective lifts along a finite free epimorphism onto the target by
-`ExactStructure.mem_projectiveStableIdeal_iff_of_isDeflation`. The comparison then uses
-`MorphismIdeal.map`. The ring analogue is `FGModuleCat.projectiveStableIdeal_eq_comap`.
+For a preadditive category $`C`, the stable category of finitely presented functors is the quotient
+by maps factoring through finitely generated projectives. The inclusion
+{name (full := TauCeti.ModCat.ofFinitelyPresented)}`ModCat.ofFinitelyPresented` induces a fully
+faithful functor to the projective stable category of $`\operatorname{ModCat}_{v}(C)`, where the
+value universe $`v` is the hom universe of $`C`. A factorization through a projective lifts along a
+finite free epimorphism onto the target by
+{name (full := TauCeti.ExactStructure.mem_projectiveStableIdeal_iff_of_isDeflation)}`ExactStructure.mem_projectiveStableIdeal_iff_of_isDeflation`.
+The comparison then uses {name (full := TauCeti.MorphismIdeal.map)}`MorphismIdeal.map`. The ring
+analogue is
+{name (scope := "TauCeti.Algebra.Category.FGModuleCat.Stable.Comparison")}`TauCeti.FGModuleCat.projectiveStableIdeal_eq_comap`.
 
-A morphism between finitely generated projectives determines an object of the finite stable
-category by taking its cokernel. The construction uses the cokernel closure from
-`IsFinitelyPresentedFunctor.cokernel`, and
-`ModCat.isFinitelyPresentedFunctor_iff_exists_finiteFree_presentation` supplies such a
-representative for every object. These objects are the inputs to stable transpose duality.
-Functorially in the presentation, `ModCat.StableFP.ofPresentationFunctor` is full and
-essentially surjective, and `ModCat.StableFP.ofPresentationFunctor_map_eq_zero_iff` describes
-its kernel: a morphism `a : f ⟶ g` of presentations vanishes stably exactly when
-`f ≫ a.right = f ≫ s ≫ g` for some `s`.
+A morphism between finitely generated projectives determines an object of the finite stable category
+by taking its cokernel. The construction uses the cokernel closure from
+{name (full := TauCeti.IsFinitelyPresentedFunctor.cokernel)}`IsFinitelyPresentedFunctor.cokernel`,
+and
+{name (full := TauCeti.ModCat.isFinitelyPresentedFunctor_iff_exists_finiteFree_presentation)}`ModCat.isFinitelyPresentedFunctor_iff_exists_finiteFree_presentation`
+supplies such a representative for every object. These objects are the inputs to stable transpose
+duality. Functorially in the presentation,
+{forward (full := TauCeti.ModCat.StableFP.ofPresentationFunctor)}`ModCat.StableFP.ofPresentationFunctor`
+is full and essentially surjective, and
+{forward (full := TauCeti.ModCat.StableFP.ofPresentationFunctor_map_eq_zero_iff)}`ModCat.StableFP.ofPresentationFunctor_map_eq_zero_iff`
+describes its kernel: a morphism $`a : f \longrightarrow g` of presentations vanishes stably exactly
+when $`f \gg a_{\mathrm{right}} = f \gg s \gg g` for some $`s`.
 
 ## References
 
-* M. Auslander and M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969),
+* M. Auslander and M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969),
   Definition 1.43 and Lemma 2.2, for the projective stabilization and the finite projective
   factorization over rings.
 -/
@@ -103,8 +112,8 @@ theorem projInMod_factorIdeal_eq_comap :
     exact E.isDeflation_comp _ _ (E.deflations.of_isIso e.hom)
       ((ExactStructure.abelian_isDeflation_iff p).2 hp)
 
-/-- The inclusion of finitely presented functors induces a functor to the projective stable
-category of `ModCat.{v} C`, where the module value universe `v` is the hom universe of `C`. -/
+/-- The inclusion of finitely presented functors induces a functor to the projective stable category
+of {lean}`ModCat.{v} C`, where the module value universe $`v` is the hom universe of {lean}`C`. -/
 def stableFPToProjectiveStable :
     StableFP C ⥤ (ExactStructure.abelian (ModCat.{v} C)).ProjectiveStableCategory :=
   (projInMod C).factorIdeal.map _ (ofFinitelyPresented C)
@@ -196,12 +205,12 @@ theorem StableFP.exists_iso_ofPresentation (X : StableFP C) :
 namespace StableFP
 
 variable (C) in
-/-- The class in the finite stable category `underline{mod C}` of the cokernel of a
+/-- The class in the finite stable category $`\underline{\operatorname{mod} C}` of the cokernel of a
 presentation by finitely generated projectives. -/
 def ofPresentationFunctor : Arrow (proj C).FullSubcategory ⥤ StableFP C :=
   presentationCokernel C ⋙ stableFPFunctor C
 
-/-- The functor `ofPresentationFunctor` is the cokernel followed by the stable quotient. -/
+/-- The functor {name}`ofPresentationFunctor` is the cokernel followed by the stable quotient. -/
 theorem ofPresentationFunctor_eq :
     ofPresentationFunctor C = presentationCokernel C ⋙ stableFPFunctor C := by
   rw [ofPresentationFunctor]
@@ -210,7 +219,7 @@ instance : (ofPresentationFunctor C).Additive := by
   rw [ofPresentationFunctor_eq]
   infer_instance
 
-/-- The functor `ofPresentationFunctor` takes a presentation to the class of its cokernel. -/
+/-- The functor {name}`ofPresentationFunctor` takes a presentation to the class of its cokernel. -/
 @[simp]
 theorem ofPresentationFunctor_obj (f : Arrow (proj C).FullSubcategory) :
     (ofPresentationFunctor C).obj f = ofPresentation f.hom := by
@@ -248,9 +257,9 @@ instance : (ofPresentationFunctor C).EssSurj where
     obtain ⟨P₁, P₀, f, ⟨e⟩⟩ := exists_iso_ofPresentation X
     exact ⟨Arrow.mk f, ⟨eqToIso (ofPresentationFunctor_obj (Arrow.mk f)) ≪≫ e⟩⟩
 
-/-- A morphism `a : f ⟶ g` of presentations vanishes in the finite stable category exactly when
-`f ≫ a.right` factors as `f ≫ s ≫ g`, that is, when `a` is homotopic to a morphism whose right
-component kills `f`. -/
+/-- A morphism $`a : f \longrightarrow g` of presentations vanishes in the finite stable category
+exactly when {lean}`f.hom ≫ a.right` factors as $`f \gg s \gg g`, that is, when {lean}`a` is
+homotopic to a morphism whose right component kills {lean}`f`. -/
 theorem ofPresentationFunctor_map_eq_zero_iff {f g : Arrow (proj C).FullSubcategory}
     (a : f ⟶ g) :
     (ofPresentationFunctor C).map a = 0 ↔

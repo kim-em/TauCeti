@@ -6,42 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.LocallyFullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Precomposition with a locally essentially surjective strong transformation
 
-Let `η : F ⟶ P` be a strong transformation of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` which is
-locally essentially surjective for a Grothendieck topology `J` (`StrongTrans.IsLocallyEssSurj`):
-every object of `P` over `U` is isomorphic to an image under `η` after pullback along every arrow
-of some covering sieve of `U`. For a prestack `G` for `J`, precomposition with `η`,
-`Bicategory.precomp G η : (P ⟶ G) ⥤ (F ⟶ G)`, sends a modification `Δ : Φ ⟶ Φ'` to its
-restriction `η ◁ Δ`. This file shows that it is faithful (`StrongTrans.faithful_precomp`), and
-full when `η` is also locally full (`StrongTrans.full_precomp`), for instance when its components
-are full.
+Let $`\eta : F \longrightarrow P` be a strong transformation of pseudofunctors
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` which is locally essentially
+surjective for a Grothendieck topology $`J`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyEssSurj)}`StrongTrans.IsLocallyEssSurj`):
+every object of $`P` over $`U` is isomorphic to an image under $`\eta` after pullback along every
+arrow of some covering sieve of $`U`. For a prestack $`G` for $`J`, precomposition with $`\eta`,
+$`\operatorname{precomp}(G, \eta) : (P \longrightarrow G) \to (F \longrightarrow G)`, sends a
+modification $`\Delta : \Phi \longrightarrow \Phi'` to its restriction $`\eta \triangleleft \Delta`.
+This file shows that it is faithful
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.faithful_precomp)}`StrongTrans.faithful_precomp`),
+and full when $`\eta` is also locally full
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.full_precomp)}`StrongTrans.full_precomp`),
+for instance when its components are full.
 
-A component of `Δ` at an object `A` of `P` over `U` is determined by its pullbacks along a covering
-sieve of `U`, as `G` is a prestack; along the arrows `g` of the sieve on which `g^* A` is in the
-essential image of `η`, these pullbacks are determined by the naturality of `Δ` and by its values
-at images under `η`, that is, by `η ◁ Δ`. Conversely, when `η` is locally full, the components of a
-modification `Γ : η ≫ Φ ⟶ η ≫ Φ'` are natural with respect to all morphisms between images under
-`η`, as this may be checked locally in the prestack `G`. So they extend to the objects in the
-essential image of `η`, and these extensions glue along the covering sieves to a modification
-`Φ ⟶ Φ'` restricting to `Γ`.
+A component of $`\Delta` at an object $`A` of $`P` over $`U` is determined by its pullbacks along a
+covering sieve of $`U`, as $`G` is a prestack; along the arrows $`g` of the sieve on which $`g^* A`
+is in the essential image of $`\eta`, these pullbacks are determined by the naturality of $`\Delta`
+and by its values at images under $`\eta`, that is, by $`\eta \triangleleft \Delta`. Conversely,
+when $`\eta` is locally full, the components of a modification
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'` are natural with respect to all morphisms
+between images under $`\eta`, as this may be checked locally in the prestack $`G`. So they extend to
+the objects in the essential image of $`\eta`, and these extensions glue along the covering sieves
+to a modification $`\Phi \longrightarrow \Phi'` restricting to $`\Gamma`.
 
-Applied to the unit of the stackification of a prestack, which has fully faithful components and
-is locally essentially surjective, this gives the full faithfulness part of the universal property
-of the stackification (`TauCeti.Stack.stackificationUniversal`).
+Applied to the unit of the stackification of a prestack, which has fully faithful components and is
+locally essentially surjective, this gives the full faithfulness part of the universal property of
+the stackification
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Universal")}`TauCeti.Stack.stackificationUniversal`).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyEssSurj`: local essential surjectivity
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyEssSurj`: local essential surjectivity
   of a strong transformation for a Grothendieck topology.
-* `CategoryTheory.Pseudofunctor.StrongTrans.localImageSieve`: the sieve of arrows along which an
-  object of `G` lifts along `η` up to isomorphism; `η` is locally essentially surjective exactly
-  when these sieves are covering (`isLocallyEssSurj_iff_localImageSieve_mem`).
-* `CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_comp`: closure under composition.
-* `CategoryTheory.Pseudofunctor.StrongTrans.faithful_precomp`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.full_precomp`: precomposition with a locally
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.localImageSieve`: the sieve of arrows along
+  which an object of $`G` lifts along $`\eta` up to isomorphism; $`\eta` is locally essentially
+  surjective exactly when these sieves are covering
+  ({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_iff_localImageSieve_mem)}`isLocallyEssSurj_iff_localImageSieve_mem`).
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_comp`: closure under
+  composition.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.faithful_precomp`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.full_precomp`: precomposition with a locally
   essentially surjective strong transformation, respectively one which is also locally full,
   is faithful, respectively full, on strong transformations into a prestack.
 
@@ -62,12 +74,12 @@ namespace CategoryTheory.Pseudofunctor.StrongTrans
 
 variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- A strong transformation `η : F ⟶ G` is *locally essentially surjective* for a Grothendieck
-topology `J` if every object of `G` over `U` lifts along `η` up to isomorphism after pullback
-along every arrow of some `J`-covering sieve of `U`. -/
+/-- A strong transformation $`\eta : F \longrightarrow G` is _locally essentially surjective_ for a
+Grothendieck topology {lean}`J` if every object of {lean}`G` over $`U` lifts along {lean}`η` up to
+isomorphism after pullback along every arrow of some {lean}`J`-covering sieve of $`U`. -/
 class IsLocallyEssSurj (η : StrongTrans F G) (J : GrothendieckTopology C) : Prop where
-  /-- Every object `y` of `G` over `U` lifts along `η`, up to isomorphism, after pullback along
-  every arrow of some covering sieve of `U`. -/
+  /-- Every object {lean}`y` of {lean}`G` over {lean}`U` lifts along {lean}`η`, up to isomorphism,
+  after pullback along every arrow of some covering sieve of {lean}`U`. -/
   exists_covering_lift {U : C} (y : G.obj (.mk (op U))) :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f → ∃ x : F.obj (.mk (op V)),
       Nonempty ((η.app (.mk (op V))).toFunctor.obj x ≅ (G.map f.op.toLoc).toFunctor.obj y)
@@ -85,9 +97,10 @@ theorem isLocallyEssSurj_of_essSurj (hη : ∀ U : C, (η.app (.mk (op U))).toFu
     ⟨(η.app (.mk (op V))).toFunctor.objPreimage ((G.map f.op.toLoc).toFunctor.obj y),
       ⟨(η.app (.mk (op V))).toFunctor.objObjPreimageIso _⟩⟩⟩
 
-/-- An isomorphism `e : G(g)(η_V x) ≅ G(g)(G(f) z)` between the restrictions along `g : W ⟶ V`
-of `η_V x` and `G(f) z` gives an isomorphism `η_W (F(g) x) ≅ G(g ≫ f) z`, through `c_g(x)` and
-the composition isomorphism of `G`. -/
+/-- An isomorphism $`e : G(g)(\eta_V x) \cong G(g)(G(f) z)` between the restrictions along
+$`g : W \longrightarrow V` of $`\eta_V x` and $`G(f) z` gives an isomorphism
+$`\eta_W (F(g) x) \cong G(g \gg f) z`, through $`c_g(x)` and the composition isomorphism of
+{lean}`G`. -/
 noncomputable def restrictImageIso {U V W : C} {z : G.obj (.mk (op U))} {f : V ⟶ U}
     {x : F.obj (.mk (op V))} (g : W ⟶ V)
     (e : (G.map g.op.toLoc).toFunctor.obj ((η.app (.mk (op V))).toFunctor.obj x) ≅
@@ -97,7 +110,7 @@ noncomputable def restrictImageIso {U V W : C} {z : G.obj (.mk (op U))} {f : V �
   η.naturalityObjIso g.op.toLoc x ≪≫ e ≪≫
     ((Cat.Hom.toNatIso (G.mapComp' f.op.toLoc g.op.toLoc (g ≫ f).op.toLoc)).app z).symm
 
-/-- The forward arrow of `restrictImageIso`, as the composite of its three factors. -/
+/-- The forward arrow of {name}`restrictImageIso`, as the composite of its three factors. -/
 theorem restrictImageIso_hom {U V W : C} {z : G.obj (.mk (op U))} {f : V ⟶ U}
     {x : F.obj (.mk (op V))} (g : W ⟶ V)
     (e : (G.map g.op.toLoc).toFunctor.obj ((η.app (.mk (op V))).toFunctor.obj x) ≅
@@ -107,9 +120,9 @@ theorem restrictImageIso_hom {U V W : C} {z : G.obj (.mk (op U))} {f : V ⟶ U}
         (G.mapComp' f.op.toLoc g.op.toLoc (g ≫ f).op.toLoc).inv.toNatTrans.app z := by
   simp [restrictImageIso]
 
-/-- The **local-image sieve** of `z` over `U`: the arrows `f : V ⟶ U` such that `G(f) z` is
-isomorphic to the image `η_V x` of some object `x` over `V`, that is, lies in the essential image
-of `η_V`. -/
+/-- The *local-image sieve* of {lean}`z` over {lean}`U`: the arrows $`f : V \longrightarrow U` such
+that $`G(f) z` is isomorphic to the image $`\eta_V x` of some object $`x` over $`V`, that is, lies
+in the essential image of $`\eta_V`. -/
 def localImageSieve {U : C} (z : G.obj (.mk (op U))) : Sieve U where
   arrows V f := (η.app (.mk (op V))).toFunctor.essImage ((G.map f.op.toLoc).toFunctor.obj z)
   downward_closed := fun ⟨_, ⟨e⟩⟩ g ↦
@@ -120,8 +133,8 @@ theorem mem_localImageSieve_iff {U V : C} (z : G.obj (.mk (op U))) (f : V ⟶ U)
       Nonempty ((η.app (.mk (op V))).toFunctor.obj x ≅ (G.map f.op.toLoc).toFunctor.obj z) :=
   Iff.rfl
 
-/-- The identity of `U` lies in the local-image sieve of `z` exactly when `z` is isomorphic to
-`η_U y` for some `y` over `U`. -/
+/-- The identity of {lean}`U` lies in the local-image sieve of {lean}`z` exactly when {lean}`z` is
+isomorphic to $`\eta_U y` for some $`y` over {lean}`U`. -/
 theorem id_mem_localImageSieve_iff {U : C} (z : G.obj (.mk (op U))) :
     η.localImageSieve z (𝟙 U) ↔
       ∃ y : F.obj (.mk (op U)), Nonempty ((η.app (.mk (op U))).toFunctor.obj y ≅ z) := by
@@ -129,7 +142,7 @@ theorem id_mem_localImageSieve_iff {U : C} (z : G.obj (.mk (op U))) :
   exact ⟨fun ⟨y, ⟨e⟩⟩ ↦ ⟨y, ⟨e ≪≫ d⟩⟩, fun ⟨y, ⟨e⟩⟩ ↦ ⟨y, ⟨e ≪≫ d.symm⟩⟩⟩
 
 /-- A strong transformation is locally essentially surjective exactly when the local-image sieve
-of every object of `G` is covering. -/
+of every object of {lean}`G` is covering. -/
 theorem isLocallyEssSurj_iff_localImageSieve_mem :
     η.IsLocallyEssSurj J ↔ ∀ {U : C} (z : G.obj (.mk (op U))), η.localImageSieve z ∈ J U :=
   ⟨fun _ _ z ↦
@@ -138,8 +151,10 @@ theorem isLocallyEssSurj_iff_localImageSieve_mem :
     fun h ↦ ⟨fun z ↦ ⟨_, h z, fun _ _ hf ↦ hf⟩⟩⟩
 
 variable (J) in
-/-- **The local-image sieve is covering** when `η` is locally essentially surjective, in
-particular when `F` and `G` are gerbes (`StrongTrans.isLocallyEssSurj_of_isGerbe`). -/
+/-- *The local-image sieve is covering* when {lean}`η` is locally essentially surjective, in
+particular when {lean}`F` and {lean}`G` are gerbes
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe") (full := CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_of_isGerbe)}`StrongTrans.isLocallyEssSurj_of_isGerbe`).
+-/
 theorem localImageSieve_mem [η.IsLocallyEssSurj J] {U : C} (z : G.obj (.mk (op U))) :
     η.localImageSieve z ∈ J U :=
   (η.isLocallyEssSurj_iff_localImageSieve_mem.1 inferInstance) z
@@ -175,14 +190,16 @@ instance isLocallyEssSurj_comp {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 variable {P : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   {η : F ⟶ P} {Φ Φ' : P ⟶ G} (Γ : η ≫ Φ ⟶ η ≫ Φ')
 
-/-- The component at `M` of a modification `Γ : η ≫ Φ ⟶ η ≫ Φ'`, with its source and target
-written as images of `η M`. -/
+/-- The component at {lean}`M` of a modification
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`, with its source and target written as
+images of $`\eta M`. -/
 private def appObj {a : LocallyDiscrete Cᵒᵖ} (M : F.obj a) :
     (Φ.app a).toFunctor.obj ((η.app a).toFunctor.obj M) ⟶
       (Φ'.app a).toFunctor.obj ((η.app a).toFunctor.obj M) :=
   (Γ.as.app a).toNatTrans.app M
 
-/-- The naturality square of a modification `Γ : η ≫ Φ ⟶ η ≫ Φ'` along `f`, on an object. -/
+/-- The naturality square of a modification $`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`
+along {lean}`f`, on an object. -/
 private lemma appObj_comp_naturalityObjIso_hom {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
     (M : F.obj a) :
     appObj Γ ((F.map f).toFunctor.obj M) ≫ (Φ'.app b).toFunctor.map (η.naturalityObjIso f M).hom ≫
@@ -196,7 +213,8 @@ private lemma appObj_comp_naturalityObjIso_hom {a b : LocallyDiscrete Cᵒᵖ} (
   -- `h` is the claim, up to unfolding `appObj` and the composites in `Cat`.
   exact h.trans (Category.assoc _ _ _)
 
-/-- The pullback along `f` of a component of a modification `Γ : η ≫ Φ ⟶ η ≫ Φ'`. -/
+/-- The pullback along {lean}`f` of a component of a modification
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`. -/
 private lemma map_appObj {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (M : F.obj a) :
     (G.map f).toFunctor.map (appObj Γ M) =
       (Φ.naturalityObjIso f ((η.app a).toFunctor.obj M)).inv ≫
@@ -207,8 +225,8 @@ private lemma map_appObj {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (M : F.ob
   rw [appObj_comp_naturalityObjIso_hom, ← Functor.map_comp_assoc, Iso.inv_hom_id,
     Functor.map_id, Category.id_comp, Iso.inv_hom_id_assoc]
 
-/-- The value at an object in the essential image of `η` of the modification `Φ ⟶ Φ'` extending
-`Γ : η ≫ Φ ⟶ η ≫ Φ'`. -/
+/-- The value at an object in the essential image of {lean}`η` of the modification
+$`\Phi \longrightarrow \Phi'` extending $`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`. -/
 private def localApp {a : LocallyDiscrete Cᵒᵖ} {B : P.obj a}
     (hB : (η.app a).toFunctor.essImage B) :
     (Φ.app a).toFunctor.obj B ⟶ (Φ'.app a).toFunctor.obj B :=
@@ -221,8 +239,9 @@ variable (J : GrothendieckTopology C) [η.IsLocallyFull J] [G.IsPrestack J]
 
 include J
 
-/-- The components of a modification `Γ : η ≫ Φ ⟶ η ≫ Φ'` are natural with respect to all
-morphisms between objects in the image of `η`, not only images of morphisms. -/
+/-- The components of a modification $`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'` are
+natural with respect to all morphisms between objects in the image of {lean}`η`, not only images of
+morphisms. -/
 private lemma appObj_naturality {a : LocallyDiscrete Cᵒᵖ} {M M' : F.obj a}
     (z : (η.app a).toFunctor.obj M ⟶ (η.app a).toFunctor.obj M') :
     (Φ.app a).toFunctor.map z ≫ appObj Γ M' = appObj Γ M ≫ (Φ'.app a).toFunctor.map z := by
@@ -235,7 +254,8 @@ private lemma appObj_naturality {a : LocallyDiscrete Cᵒᵖ} {M M' : F.obj a}
   rw [Functor.map_comp, Functor.map_comp]
   exact hΓ.symm
 
-/-- `localApp` may be computed from any presentation of its object as an image under `η`. -/
+/-- {name}`localApp` may be computed from any presentation of its object as an image under
+{lean}`η`. -/
 private lemma localApp_eq {a : LocallyDiscrete Cᵒᵖ} {B : P.obj a}
     (hB : (η.app a).toFunctor.essImage B) {M : F.obj a} (e : (η.app a).toFunctor.obj M ≅ B) :
     localApp Γ hB = (Φ.app a).toFunctor.map e.inv ≫ appObj Γ M ≫
@@ -245,7 +265,7 @@ private lemma localApp_eq {a : LocallyDiscrete Cᵒᵖ} {B : P.obj a}
   rw [localApp, he, Functor.map_comp, Category.assoc, reassoc_of% h, ← Functor.map_comp,
     Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The values `localApp` are natural. -/
+/-- The values {name}`localApp` are natural. -/
 private lemma localApp_naturality {a : LocallyDiscrete Cᵒᵖ} {B B' : P.obj a}
     (hB : (η.app a).toFunctor.essImage B) (hB' : (η.app a).toFunctor.essImage B') (x : B ⟶ B') :
     (Φ.app a).toFunctor.map x ≫ localApp Γ hB' = localApp Γ hB ≫ (Φ'.app a).toFunctor.map x := by
@@ -255,7 +275,7 @@ private lemma localApp_naturality {a : LocallyDiscrete Cᵒᵖ} {B B' : P.obj a}
     reassoc_of% h]
   simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, Category.comp_id]
 
-/-- The values `localApp` are compatible with pullbacks. -/
+/-- The values {name}`localApp` are compatible with pullbacks. -/
 private lemma map_localApp {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) {B : P.obj a}
     (hB : (η.app a).toFunctor.essImage B) :
     (G.map f).toFunctor.map (localApp Γ hB) =
@@ -278,7 +298,8 @@ section Glue
 variable (J : GrothendieckTopology C) [η.IsLocallyFull J] [G.IsPrestack J]
 
 include J in
-/-- The local values `localApp` along the arrows of `η.localImageSieve A` are compatible. -/
+/-- The local values {name}`localApp` along the arrows of {lean}`η.localImageSieve A` are
+compatible. -/
 private lemma pullHom_localApp {U T T' : C} (A : P.obj (.mk (op U))) (g : T ⟶ U)
     (hg : η.localImageSieve A g) (h : T' ⟶ T) :
     pullHom ((Φ.naturalityObjIso g.op.toLoc A).inv ≫ localApp Γ hg ≫
@@ -294,8 +315,9 @@ private lemma pullHom_localApp {U T T' : C} (A : P.obj (.mk (op U))) (g : T ⟶ 
 
 variable (η) in
 include J in
-/-- The component at `A` of the modification `Φ ⟶ Φ'` extending `Γ : η ≫ Φ ⟶ η ≫ Φ'`, glued from
-the local values `localApp`. -/
+/-- The component at {lean}`A` of the modification $`\Phi \longrightarrow \Phi'` extending
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`, glued from the local values
+{name}`localApp`. -/
 private lemma exists_glueApp [η.IsLocallyEssSurj J] {U : C} (A : P.obj (.mk (op U))) :
     ∃ φ : (Φ.app _).toFunctor.obj A ⟶ (Φ'.app _).toFunctor.obj A,
       ∀ ⦃T : C⦄ (g : T ⟶ U) (hg : η.localImageSieve A g),
@@ -310,19 +332,20 @@ private lemma exists_glueApp [η.IsLocallyEssSurj J] {U : C} (A : P.obj (.mk (op
 
 variable [η.IsLocallyEssSurj J]
 
-/-- The component at `A` of the modification `Φ ⟶ Φ'` extending `Γ : η ≫ Φ ⟶ η ≫ Φ'`. -/
+/-- The component at {lean}`A` of the modification $`\Phi \longrightarrow \Phi'` extending
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`. -/
 private def glueApp {U : C} (A : P.obj (.mk (op U))) :
     (Φ.app _).toFunctor.obj A ⟶ (Φ'.app _).toFunctor.obj A :=
   (exists_glueApp η Γ J A).choose
 
-/-- The pullbacks of the glued component are the local values `localApp`. -/
+/-- The pullbacks of the glued component are the local values {name}`localApp`. -/
 private lemma map_glueApp {U T : C} (A : P.obj (.mk (op U))) (g : T ⟶ U)
     (hg : η.localImageSieve A g) :
     (G.map g.op.toLoc).toFunctor.map (glueApp Γ J A) = (Φ.naturalityObjIso g.op.toLoc A).inv ≫
       localApp Γ hg ≫ (Φ'.naturalityObjIso g.op.toLoc A).hom :=
   (exists_glueApp η Γ J A).choose_spec g hg
 
-/-- At an object in the essential image of `η`, the glued component is `localApp`. -/
+/-- At an object in the essential image of {lean}`η`, the glued component is {name}`localApp`. -/
 private lemma glueApp_eq_localApp {U : C} {A : P.obj (.mk (op U))}
     (hA : (η.app _).toFunctor.essImage A) : glueApp Γ J A = localApp Γ hA :=
   IsPrestack.hom_ext (η.localImageSieve_mem J A) fun _ g hg ↦
@@ -338,7 +361,8 @@ private lemma glueApp_naturality {U : C} {A A' : P.obj (.mk (op U))} (x : A ⟶ 
         naturalityObjIso_inv_naturality_assoc, reassoc_of% (localApp_naturality Γ J hg hg'),
         Category.assoc, Category.assoc, naturalityObjIso_hom_naturality]
 
-/-- The glued components are compatible with the naturality isomorphisms of `Φ` and `Φ'`. -/
+/-- The glued components are compatible with the naturality isomorphisms of {lean}`Φ` and
+{lean}`Φ'`. -/
 private lemma glueApp_comp_naturalityObjIso_hom {U V : C} (q : V ⟶ U) (A : P.obj (.mk (op U))) :
     glueApp Γ J ((P.map q.op.toLoc).toFunctor.obj A) ≫ (Φ'.naturalityObjIso q.op.toLoc A).hom =
       (Φ.naturalityObjIso q.op.toLoc A).hom ≫
@@ -378,8 +402,9 @@ private lemma glueApp_comp_naturalityObjIso_hom {U V : C} (q : V ⟶ U) (A : P.o
   rw [map_glueApp Γ J _ r hr, h₃]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The modification `Φ ⟶ Φ'` extending `Γ : η ≫ Φ ⟶ η ≫ Φ'`, glued from its values at the
-objects in the essential image of `η`. -/
+/-- The modification $`\Phi \longrightarrow \Phi'` extending
+$`\Gamma : \eta \gg \Phi \longrightarrow \eta \gg \Phi'`, glued from its values at the objects in
+the essential image of {lean}`η`. -/
 private def glue : Φ ⟶ Φ' where
   as :=
     { app a := ⟨{ app A := glueApp Γ J (U := a.as.unop) A
@@ -390,7 +415,7 @@ private def glue : Φ ⟶ Φ' where
         -- `h` is the claim, up to unfolding the components of `glue`.
         exact h }
 
-/-- The glued modification extends `Γ`. -/
+/-- The glued modification extends {lean}`Γ`. -/
 private lemma whiskerLeft_glue : η ◁ glue Γ J = Γ := by
   ext ⟨⟨U⟩⟩ : 2
   refine NatTrans.ext (funext fun M ↦ ?_)
@@ -404,8 +429,9 @@ private lemma whiskerLeft_glue : η ◁ glue Γ J = Γ := by
 
 end Glue
 
-/-- The pullback of a component of a modification `Δ : Φ ⟶ Φ'` to an object in the essential
-image of `η` is determined by the whiskered modification `η ◁ Δ`. -/
+/-- The pullback of a component of a modification $`\Delta : \Phi \longrightarrow \Phi'` to an
+object in the essential image of {lean}`η` is determined by the whiskered modification
+{lean}`η ◁ Δ`. -/
 private lemma map_app_eq (Δ : Φ ⟶ Φ') {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (A : P.obj a)
     {M : F.obj b} (e : (η.app b).toFunctor.obj M ≅ (P.map f).toFunctor.obj A) :
     (G.map f).toFunctor.map ((Δ.as.app a).toNatTrans.app A) =
@@ -417,10 +443,11 @@ private lemma map_app_eq (Δ : Φ ⟶ Φ') {a b : LocallyDiscrete Cᵒᵖ} (f : 
     ← Functor.map_comp_assoc, Iso.inv_hom_id, Functor.map_id, Category.id_comp]
 
 variable (G η) in
-/-- **Precomposition with a locally essentially surjective transformation is faithful** on
-strong transformations into a prestack: a modification `Δ : Φ ⟶ Φ'` between strong
-transformations `P ⟶ G` is determined by its restriction `η ◁ Δ` along a locally essentially
-surjective `η : F ⟶ P`, when `G` is a prestack. -/
+/-- *Precomposition with a locally essentially surjective transformation is faithful* on strong
+transformations into a prestack: a modification $`\Delta : \Phi \longrightarrow \Phi'` between
+strong transformations $`P \longrightarrow G` is determined by its restriction
+$`\eta \triangleleft \Delta` along a locally essentially surjective $`\eta : F \longrightarrow P`,
+when {lean}`G` is a prestack. -/
 theorem faithful_precomp (J : GrothendieckTopology C) [η.IsLocallyEssSurj J] [G.IsPrestack J] :
     (precomp G η).Faithful where
   map_injective {Φ Φ'} Δ Δ' h := by
@@ -436,11 +463,12 @@ theorem faithful_precomp (J : GrothendieckTopology C) [η.IsLocallyEssSurj J] [G
     rw [map_app_eq Δ g.op.toLoc A hg.getIso, map_app_eq Δ' g.op.toLoc A hg.getIso, hM]
 
 variable (G η) in
-/-- **Precomposition with a locally essentially surjective and locally full transformation is
-full** on strong transformations into a prestack: if `η : F ⟶ P` is locally full and locally
-essentially surjective, every modification `η ≫ Φ ⟶ η ≫ Φ'` between strong transformations `P ⟶ G`
-into a prestack `G` is the restriction of a modification `Φ ⟶ Φ'`. In particular this applies when
-the components of `η` are full. -/
+/-- *Precomposition with a locally essentially surjective and locally full transformation is full*
+on strong transformations into a prestack: if $`\eta : F \longrightarrow P` is locally full and
+locally essentially surjective, every modification $`\eta \gg \Phi \longrightarrow \eta \gg \Phi'`
+between strong transformations $`P \longrightarrow G` into a prestack {lean}`G` is the restriction
+of a modification $`\Phi \longrightarrow \Phi'`. In particular this applies when the components of
+{lean}`η` are full. -/
 theorem full_precomp (J : GrothendieckTopology C) [η.IsLocallyFull J]
     [η.IsLocallyEssSurj J] [G.IsPrestack J] : (precomp G η).Full where
   map_surjective Γ := ⟨glue Γ J, whiskerLeft_glue Γ J⟩

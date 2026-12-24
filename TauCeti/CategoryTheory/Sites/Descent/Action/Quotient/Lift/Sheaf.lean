@@ -8,32 +8,44 @@ module
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Presheaf
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.IsStack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of lifts along the projection to a quotient
 
-Let a group object `G` act on `X` in a cartesian monoidal category with a subcanonical topology
-`J`, let `π : X ⟶ [X/G]` be the projection to the quotient, and let `a` be an object of `[X/G]`
-over `T`. `Lift/Presheaf.lean` assembles the lifts of `a` along `π` into a presheaf of sets
-`liftPresheaf J a` on the slice over `T`. This file proves that it is a sheaf for `J.over T`.
+Let a group object $`G` act on $`X` in a cartesian monoidal category with a subcanonical topology
+$`J`, let $`\pi : X \longrightarrow [X/G]` be the projection to the quotient, and let $`a` be an
+object of $`[X/G]` over $`T`.
+{module}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Presheaf` assembles the lifts of
+$`a` along $`\pi` into a presheaf of sets $`\operatorname{liftPresheaf}(J, a)` on the slice over
+$`T`. This file proves that it is a sheaf for {name}`CategoryTheory.GrothendieckTopology.over`
+applied to $`J` and $`T`.
 
-Separatedness comes from the simply transitive action of the sections of `G`: two lifts differ
-by a section of `G`, which is trivial locally and hence trivial since `G` is a sheaf. Gluing
-glues the maps to `X` in the sheaf represented by `X`, and the isomorphisms to `a` in the
-prestack `[X/G]` (Mathlib's `Pseudofunctor.IsPrestack`, through
-`Pseudofunctor.IsPrestack.exists_map_eq`); the glued morphism is an isomorphism because the
-fibres of `[X/G]` are groupoids. Together with the action of `G` on the lifts
-(`liftPresheaf_bijective_smul_prod`, `exists_covering_nonempty_liftPresheaf`) this is the
-torsor property of `π` (Stacks, Lemma 78.22.2 (04M9) for the groupoid of the action);
-`Lift/Torsor.lean` packages it as a torsor under the sheaf of points of `G` on the slice.
+Separatedness comes from the simply transitive action of the sections of $`G`: two lifts differ by a
+section of $`G`, which is trivial locally and hence trivial since $`G` is a sheaf. Gluing glues the
+maps to $`X` in the sheaf represented by $`X`, and the isomorphisms to $`a` in the prestack $`[X/G]`
+(Mathlib's {name (full := CategoryTheory.Pseudofunctor.IsPrestack)}`Pseudofunctor.IsPrestack`,
+through
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack.exists_map_eq)}`Pseudofunctor.IsPrestack.exists_map_eq`);
+the glued morphism is an isomorphism because the fibres of $`[X/G]` are groupoids. Together with the
+action of $`G` on the lifts
+({name (full := CategoryTheory.ModObj.actionQuotient.liftPresheaf_bijective_smul_prod)}`liftPresheaf_bijective_smul_prod`,
+{name (full := CategoryTheory.ModObj.actionQuotient.exists_covering_nonempty_liftPresheaf)}`exists_covering_nonempty_liftPresheaf`)
+this is the torsor property of $`\pi` (Stacks, Lemma 78.22.2 (04M9) for the groupoid of the action);
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Torsor` packages it as a
+torsor under the sheaf of points of $`G` on the slice.
 
 ## Main definitions and results
 
-* `ModObj.actionQuotient.Lift.ext_of_pullback`: lifts that agree locally are equal.
-* `ModObj.actionQuotient.Lift.exists_pullback_eq`: a family of lifts over a covering sieve that
-  is compatible under restriction glues to a lift.
-* `ModObj.actionQuotient.isSheaf_liftPresheaf`, `ModObj.actionQuotient.liftSheaf`: the presheaf
-  of lifts is a sheaf on the slice.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.ext_of_pullback)}`ModObj.actionQuotient.Lift.ext_of_pullback`:
+  lifts that agree locally are equal.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.Lift.exists_pullback_eq)}`ModObj.actionQuotient.Lift.exists_pullback_eq`:
+  a family of lifts over a covering sieve that is compatible under restriction glues to a lift.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.isSheaf_liftPresheaf)}`ModObj.actionQuotient.isSheaf_liftPresheaf`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.liftSheaf)}`ModObj.actionQuotient.liftSheaf`:
+  the presheaf of lifts is a sheaf on the slice.
 
 ## References
 
@@ -75,9 +87,9 @@ theorem ext_of_pullback {c : (actionQuotient G X J).obj (.mk (op T))} {R : Sieve
   refine IsCancelSMul.eq_one_of_smul (x := pullback g l) ?_
   rw [← pullback_smul, label_smul_self, h g hg]
 
-/-- **Gluing of lifts.** A family of lifts of the restrictions of `b` along the arrows of a
+/-- *Gluing of lifts.* A family of lifts of the restrictions of {lean}`b` along the arrows of a
 covering sieve which is compatible under restriction (up to the composition isomorphisms of
-`[X/G]`) is the family of restrictions of a lift of `b`. -/
+$`[X/G]`) is the family of restrictions of a lift of {lean}`b`. -/
 theorem exists_pullback_eq {b : (actionQuotient G X J).obj (.mk (op Y))} {R : Sieve Y}
     (hR : R ∈ J Y)
     (l : ∀ ⦃V : C⦄ (g : V ⟶ Y), R g →
@@ -131,8 +143,9 @@ theorem exists_pullback_eq {b : (actionQuotient G X J).obj (.mk (op Y))} {R : Si
 
 end Lift
 
-/-- Restriction in the presheaf of lifts along `Over.homMk g`, transported along the composition
-isomorphism of `[X/G]`, is restriction of lifts along `g`. -/
+/-- Restriction in the presheaf of lifts along {lean}`(Over.homMk g : Over.mk (g ≫ U.hom) ⟶ U)`,
+transported along the composition isomorphism of $`[X/G]`, is restriction of lifts along {lean}`g`.
+-/
 private theorem map_liftPresheaf_map_homMk (a : (actionQuotient G X J).obj (.mk (op T)))
     (U : Over T) {V : C} (g : V ⟶ U.left)
     (L : (liftPresheaf J a).obj (op U)) :
@@ -142,9 +155,9 @@ private theorem map_liftPresheaf_map_homMk (a : (actionQuotient G X J).obj (.mk 
   rw [liftPresheaf_map_apply]
   exact Lift.map_symm_map _ _
 
-/-- Restricting a section of the presheaf of lifts over `g ≫ U.hom` along `h` and transporting
-it to a lift of the restriction of `U.hom^* a` is the same as transporting first and then
-restricting. -/
+/-- Restricting a section of the presheaf of lifts over {lean}`g ≫ U.hom` along {lean}`h` and
+transporting it to a lift of the restriction of {lean}`a` pulled back along {lean}`U.hom` is the
+same as transporting first and then restricting. -/
 private theorem map_pullback_map_mapComp' (a : (actionQuotient G X J).obj (.mk (op T)))
     (U : Over T) {V W : C} (g : V ⟶ U.left) (h : W ⟶ V)
     (L : (liftPresheaf J a).obj (op (Over.mk (g ≫ U.hom)))) :
@@ -166,7 +179,7 @@ private theorem map_pullback_map_mapComp' (a : (actionQuotient G X J).obj (.mk (
 
 variable [J.Subcanonical]
 
-/-- The presheaf of lifts of an object of `[X/G]` is a sheaf on the slice. -/
+/-- The presheaf of lifts of an object of $`[X/G]` is a sheaf on the slice. -/
 theorem isSheaf_liftPresheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
     Presheaf.IsSheaf (J.over T) (liftPresheaf J a) := by
   rw [isSheaf_iff_isSheaf_of_type]
@@ -213,8 +226,8 @@ theorem isSheaf_liftPresheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
     rw [← map_liftPresheaf_map_homMk J a U g L, ← map_liftPresheaf_map_homMk J a U g L',
       hL' _ (hS' g hg), hLx g hg]
 
-/-- The sheaf of lifts of an object `a` of `[X/G]` over `T` on the slice over `T`, see
-`liftPresheaf`. -/
+/-- The sheaf of lifts of an object {lean}`a` of $`[X/G]` over {lean}`T` on the slice over
+{lean}`T`, see {name}`liftPresheaf`. -/
 @[expose] def liftSheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
     Sheaf (J.over T) (Type v) where
   obj := liftPresheaf J a

@@ -10,19 +10,22 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Lattice
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite intersections of covering sieves and transport of covering families
 
-For a Grothendieck topology `J`, the intersection of finitely many sieves on `X` covers `X` if
-and only if each of them does (`CategoryTheory.GrothendieckTopology.finset_inf_mem_iff`). This
-extends Mathlib's `CategoryTheory.GrothendieckTopology.intersection_covering_iff` from two sieves
-to the infimum of a finite family; for a family indexed by a finite type this is
-`CategoryTheory.GrothendieckTopology.iInf_mem_iff`.
+For a Grothendieck topology $`J`, the intersection of finitely many sieves on $`X` covers $`X` if
+and only if each of them does ({forward}`CategoryTheory.GrothendieckTopology.finset_inf_mem_iff`).
+This extends Mathlib's {name}`CategoryTheory.GrothendieckTopology.intersection_covering_iff` from
+two sieves to the infimum of a finite family; for a family indexed by a finite type this is
+{forward}`CategoryTheory.GrothendieckTopology.iInf_mem_iff`.
 
 A family of arrows generates a covering sieve exactly when its transport through commuting
 isomorphisms of its target and sources does
-(`CategoryTheory.GrothendieckTopology.ofArrows_mem_iff_of_iso`).
+({forward}`CategoryTheory.GrothendieckTopology.ofArrows_mem_iff_of_iso`).
 -/
 
 public section

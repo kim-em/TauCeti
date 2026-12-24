@@ -7,50 +7,64 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Proj.Dual
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander–Bridger transpose duality over a preadditive category
 
-For a preadditive category `C`, let `underline{mod C}` be the category `ModCat.StableFP C` of
-finitely presented left `C`-modules modulo maps factoring through finitely generated projectives.
-Every object is the cokernel of a presentation `f : P₁ ⟶ P₀` in `proj C`, and the
-Auslander–Bridger transpose of `coker f` is the cokernel of the dual presentation
-`f^∨ : P₀^∨ ⟶ P₁^∨` in `proj Cᵒᵖ`. This file shows that transposition is an equivalence
-`(underline{mod C})ᵒᵖ ≌ underline{mod Cᵒᵖ}`, with no smallness, additivity or coherence
-hypothesis on `C`. The transpose is the first argument of `Tor₁` in the Auslander–Bridger formula
-`stable Hom(X, N) ≅ Tor₁(Tr X, N)`.
+For a preadditive category $`C`, let $`\underline{\operatorname{mod}}\, C` be the category
+{name (full := TauCeti.ModCat.StableFP)}`ModCat.StableFP` $`C` of finitely presented left
+$`C`-modules modulo maps factoring through finitely generated projectives. Every object is the
+cokernel of a presentation $`f : P_1 \longrightarrow P_0` in $`\operatorname{proj}(C)`, and the
+Auslander–Bridger transpose of $`\operatorname{coker}(f)` is the cokernel of the dual presentation
+$`f^\vee : P_0^\vee \longrightarrow P_1^\vee` in $`\operatorname{proj}(C^{\mathrm{op}})`. This file
+shows that transposition is an equivalence
+$`(\underline{\operatorname{mod}}\, C)^{\mathrm{op}} \simeq \underline{\operatorname{mod}}\, C^{\mathrm{op}}`,
+with no smallness, additivity or coherence hypothesis on $`C`. The transpose is the first argument
+of $`\operatorname{Tor}_1` in the Auslander–Bridger formula
+$`\underline{\operatorname{Hom}}(X, N) \cong \operatorname{Tor}_1(\operatorname{Tr}(X), N)` (stable
+$`\operatorname{Hom}`).
 
 ## Main definitions
 
-* `TauCeti.ModCat.stableTransposeEquivalence`: the transpose duality
-  `(underline{mod C})ᵒᵖ ≌ underline{mod Cᵒᵖ}`.
-* `TauCeti.ModCat.ofPresentationFunctorOpCompStableTransposeIso`: the transpose duality takes
-  the class of `coker f` to the class of `coker f^∨`, naturally in the presentation `f`.
+* {forward}`TauCeti.ModCat.stableTransposeEquivalence`: the transpose duality
+  $`(\underline{\operatorname{mod}}\, C)^{\mathrm{op}} \simeq \underline{\operatorname{mod}}\, C^{\mathrm{op}}`.
+* {forward}`TauCeti.ModCat.ofPresentationFunctorOpCompStableTransposeIso`: the transpose duality
+  takes the class of $`\operatorname{coker}(f)` to the class of $`\operatorname{coker}(f^\vee)`,
+  naturally in the presentation $`f`.
 
 ## Main results
 
-* `TauCeti.ModCat.ofPresentationFunctor_map_projDualArrow_map_eq_zero_iff`: a morphism of
+* {forward}`TauCeti.ModCat.ofPresentationFunctor_map_projDualArrow_map_eq_zero_iff`: a morphism of
   presentations vanishes stably exactly when its dual does.
-* `TauCeti.ModCat.exists_stableTransposeEquivalence`: the transpose duality as one equivalence
-  with these values.
+* {forward}`TauCeti.ModCat.exists_stableTransposeEquivalence`: the transpose duality as one
+  equivalence with these values.
 
 ## Implementation notes
 
-Presentations are the objects of `Arrow (proj C).FullSubcategory`, and
-`StableFP.ofPresentationFunctor` is full and essentially surjective. The condition
-`∃ s, f ≫ a.right = f ≫ s ≫ g` describing its kernel
-(`StableFP.ofPresentationFunctor_map_eq_zero_iff`) is self-dual, so dualizing presentations by
-the equivalence `projDualArrow` preserves and reflects it. Hence `underline{mod C}ᵒᵖ` and
-`underline{mod Cᵒᵖ}` are both the quotient of `(Arrow (proj C).FullSubcategory)ᵒᵖ` by the same
-ideal (`MorphismIdeal.isEquivalence_lift`). Callers need not supply presentations: the
-equivalence is built once, and `ofPresentationFunctorOpCompStableTransposeIso` identifies its
-value on the class of every presentation.
+Presentations are the objects of $`\operatorname{Arrow}(\operatorname{proj}(C))`, and
+{name (full := TauCeti.ModCat.StableFP.ofPresentationFunctor)}`StableFP.ofPresentationFunctor` is
+full and essentially surjective. The condition
+$`\exists s,\ f \gg a_{\mathrm{right}} = f \gg s \gg g` describing its kernel
+({name (full := TauCeti.ModCat.StableFP.ofPresentationFunctor_map_eq_zero_iff)}`StableFP.ofPresentationFunctor_map_eq_zero_iff`)
+is self-dual, so dualizing presentations by the equivalence
+{forward_lean (ns := TauCeti.ModCat)}`projDualArrow` preserves and reflects it. Hence
+$`(\underline{\operatorname{mod}}\, C)^{\mathrm{op}}` and
+$`\underline{\operatorname{mod}}\, C^{\mathrm{op}}` are both the quotient of
+$`\operatorname{Arrow}(\operatorname{proj}(C))^{\mathrm{op}}` by the same ideal
+({name (full := TauCeti.MorphismIdeal.isEquivalence_lift)}`MorphismIdeal.isEquivalence_lift`).
+Callers need not supply presentations: the equivalence is built once, and
+{forward (full := TauCeti.ModCat.ofPresentationFunctorOpCompStableTransposeIso)}`ofPresentationFunctorOpCompStableTransposeIso`
+identifies its value on the class of every presentation.
 
 ## References
 
-* M. Auslander and M. Bridger, *Stable module theory*, Mem. Amer. Math. Soc. 94 (1969),
-  Chapter 2, §1, (2.5) and Proposition (2.6), pp. 51–52, for the transpose functor on the stable
-  category of finitely generated modules over a noetherian ring and `Tr ∘ Tr ≅ 𝟭`.
+* M. Auslander and M. Bridger, _Stable module theory_, Mem. Amer. Math. Soc. 94 (1969), Chapter 2,
+  §1, (2.5) and Proposition (2.6), pp. 51–52, for the transpose functor on the stable category of
+  finitely generated modules over a noetherian ring and
+  $`\operatorname{Tr} \circ \operatorname{Tr} \cong 𝟭`.
 -/
 
 public section
@@ -104,7 +118,7 @@ private theorem kerIdeal_projDualArrow_comp_ofPresentationFunctor :
 
 variable (C) in
 /-- The opposite of the finite stable category is the quotient of the opposite category of
-presentations by the kernel of `ofPresentationFunctor C`. -/
+presentations by the kernel of {lean}`ofPresentationFunctor C`. -/
 private def kerQuotientEquivStableFPOp :
     (ofPresentationFunctor C).op.kerIdeal.Quotient ≌ (StableFP C)ᵒᵖ :=
   have := MorphismIdeal.isEquivalence_lift (ofPresentationFunctor C).op.kerIdeal
@@ -112,7 +126,8 @@ private def kerQuotientEquivStableFPOp :
   (MorphismIdeal.lift _ _ le_rfl).asEquivalence
 
 variable (C) in
-/-- The finite stable category over `Cᵒᵖ` is the same quotient, through the dual presentations. -/
+/-- The finite stable category over $`C^{\mathrm{op}}` is the same quotient, through the dual
+presentations. -/
 private def kerQuotientEquivStableFPOfOp :
     (ofPresentationFunctor C).op.kerIdeal.Quotient ≌ StableFP Cᵒᵖ :=
   have h := kerIdeal_projDualArrow_comp_ofPresentationFunctor (C := C)
@@ -120,10 +135,10 @@ private def kerQuotientEquivStableFPOfOp :
   (MorphismIdeal.lift _ _ h.ge).asEquivalence
 
 variable (C) in
-/-- **Auslander–Bridger transpose duality**: the anti-equivalence between finitely presented
-left modules over `C` and over `Cᵒᵖ`, modulo maps through finitely generated projectives. It
-takes the class of the cokernel of a presentation to the class of the cokernel of the dual
-presentation (`ofPresentationFunctorOpCompStableTransposeIso`). -/
+/-- *Auslander–Bridger transpose duality*: the anti-equivalence between finitely presented left
+modules over {lean}`C` and over $`C^{\mathrm{op}}`, modulo maps through finitely generated
+projectives. It takes the class of the cokernel of a presentation to the class of the cokernel of
+the dual presentation ({forward}`ofPresentationFunctorOpCompStableTransposeIso`). -/
 def stableTransposeEquivalence : (StableFP C)ᵒᵖ ≌ StableFP Cᵒᵖ :=
   (kerQuotientEquivStableFPOp C).symm.trans (kerQuotientEquivStableFPOfOp C)
 
@@ -141,8 +156,9 @@ def ofPresentationFunctorOpCompStableTransposeIso :
       (kerQuotientEquivStableFPOfOp C).functor ≪≫
     Quotient.lift.isLift _ _ fun _ _ _ _ h' ↦ L.map_eq_of_rel _ h.ge h'
 
-/-- The transpose duality takes the class of `coker f` to the class of `coker f^∨`, where
-`f^∨ = (projDual C).functor.map f.op` is the dual presentation. -/
+/-- The transpose duality takes the class of $`\operatorname{coker}(f)` to the class of
+$`\operatorname{coker}(f^\vee)`, where $`f^\vee =` {lean}`(projDual C).functor.map f.op` is the dual
+presentation. -/
 def stableTransposeEquivalenceObjOfPresentationIso {P₁ P₀ : (proj C).FullSubcategory}
     (f : P₁ ⟶ P₀) :
     (stableTransposeEquivalence C).functor.obj (op (ofPresentation f)) ≅
@@ -156,9 +172,10 @@ def stableTransposeEquivalenceObjOfPresentationIso {P₁ P₀ : (proj C).FullSub
       eqToIso (by rw [Functor.comp_obj, ofPresentationFunctor_obj, projDual_functor]; rfl)
 
 variable (C) in
-/-- **Auslander–Bridger transpose duality**: one equivalence
-`(underline{mod C})ᵒᵖ ≌ underline{mod Cᵒᵖ}` sending the class of every presented cokernel to the
-class of the cokernel of its dual presentation. -/
+/-- *Auslander–Bridger transpose duality*: one equivalence
+$`(\underline{\operatorname{mod}}\, C)^{\mathrm{op}} \simeq \underline{\operatorname{mod}}\, C^{\mathrm{op}}`
+sending the class of every presented cokernel to the class of the cokernel of its dual presentation.
+-/
 theorem exists_stableTransposeEquivalence :
     ∃ E : (StableFP C)ᵒᵖ ≌ StableFP Cᵒᵖ,
       ∀ {P₁ P₀ : (proj C).FullSubcategory} (f : P₁ ⟶ P₀),

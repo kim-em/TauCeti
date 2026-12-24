@@ -9,26 +9,30 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 import Mathlib.CategoryTheory.Presentable.Dense
 import TauCeti.CategoryTheory.Functor.KanExtension.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally presentable categories are complete
 
-A `κ`-accessible category `C` with all small colimits (for instance a locally `κ`-presentable
-category) has all small limits. The inclusion of the full subcategory of `κ`-presentable
-objects is dense, and that subcategory is essentially small, so `C` is a reflective
-subcategory of the category of presheaves on a small model of its `κ`-presentable objects,
-and inherits limits from it.
+A $`\kappa`-accessible category $`C` with all small colimits (for instance a locally
+$`\kappa`-presentable category) has all small limits. The inclusion of the full subcategory of
+$`\kappa`-presentable objects is dense, and that subcategory is essentially small, so $`C` is a
+reflective subcategory of the category of presheaves on a small model of its $`\kappa`-presentable
+objects, and inherits limits from it.
 
 ## Main results
 
-* `CategoryTheory.IsCardinalAccessibleCategory.hasLimitsOfSize`: a `κ`-accessible category with
-  all small colimits, in particular a locally `κ`-presentable category, has all small limits.
-* `CategoryTheory.hasLimitsOfSize_of_isLocallyPresentable`: the same for a locally presentable
-  category, as an instance.
+* {forward}`CategoryTheory.IsCardinalAccessibleCategory.hasLimitsOfSize`: a $`\kappa`-accessible
+  category with all small colimits, in particular a locally $`\kappa`-presentable category, has all
+  small limits.
+* {forward}`CategoryTheory.hasLimitsOfSize_of_isLocallyPresentable`: the same for a locally
+  presentable category, as an instance.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, London Math. Soc.
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, London Math. Soc.
   Lecture Note Series 189, Cambridge Univ. Press (1994), Corollary 1.28.
 -/
 
@@ -42,8 +46,8 @@ open Limits
 
 variable {C : Type u} [Category.{v} C]
 
-/-- A `κ`-accessible category with all small colimits has all small limits. In particular, a
-locally `κ`-presentable category has all small limits. -/
+/-- A {lean}`κ`-accessible category with all small colimits has all small limits. In particular, a
+locally {lean}`κ`-presentable category has all small limits. -/
 theorem IsCardinalAccessibleCategory.hasLimitsOfSize (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalAccessibleCategory C κ] [HasColimitsOfSize.{w, w} C] :
     HasLimitsOfSize.{w, w} C :=

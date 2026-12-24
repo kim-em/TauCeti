@@ -9,46 +9,58 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Pi
 public import TauCeti.CategoryTheory.Pi.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.Banding
 public import TauCeti.CategoryTheory.Sites.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of bandings
 
-Let `F i`, for `i : I`, be a family of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` on a site
-`(C, J)` and `TauCeti.Stack.pi F` their product, whose fibre over `U` is the product of the fibres
-of the `F i`. If `b i` is an `A i`-banding of `F i` and `hc` exhibits a fan `c` as a limit of the
-sheaves of abelian groups `A i` (for instance `limit.isLimit` for the product `∏ᶜ A`, or, for two
-factors indexed by `WalkingPair`, for `A ⨯ B`), then the product carries the `c.pt`-banding
-`CategoryTheory.Pseudofunctor.AbelianBanding.pi b hc`: the band automorphism of a section `a` of
-`c.pt` at a family `x` of objects is the family of the band automorphisms of the projections of `a`
-at the `x i`. With it:
+Let $`F(i)`, for $`i : I`, be a family of pseudofunctors
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \longrightarrow \operatorname{Cat}` on a site
+$`(C, J)` and {name}`TauCeti.Stack.pi` of $`F` their product, whose fibre over $`U` is the product
+of the fibres of the $`F(i)`. If $`b(i)` is an $`A(i)`-banding of $`F(i)` and $`hc` exhibits a fan
+$`c` as a limit of the sheaves of abelian groups $`A(i)` (for instance
+{name (full := CategoryTheory.Limits.limit.isLimit)}`limit.isLimit` for the product $`\prod A`, or,
+for two factors indexed by {name (full := CategoryTheory.Limits.WalkingPair)}`WalkingPair`, for
+$`A \times B`), then the product carries the $`c.\mathrm{pt}`-banding
+{forward}`CategoryTheory.Pseudofunctor.AbelianBanding.pi` applied to $`b` and $`hc`: the band
+automorphism of a section $`a` of $`c.\mathrm{pt}` at a family $`x` of objects is the family of
+the band automorphisms of the projections of $`a` at the $`x(i)`. With it:
 
-* the projections `π F i : pi F ⟶ F i` are compatible with the projections `c.proj i` of the fan
-  (`TauCeti.Stack.pi.bandCompatible_π`), and a transformation into the product is compatible with
-  a morphism into `c.pt` if and only if its projections are compatible with the projections of the
-  morphism (`TauCeti.Stack.pi.bandCompatible_iff_comp_π`);
-* the strong transformation into the product induced by transformations `a i : K ⟶ F i`
-  compatible with morphisms `φ i : B ⟶ A i` is compatible with the induced morphism `B ⟶ c.pt`
-  (`TauCeti.Stack.pi.bandCompatible_lift`);
+* the projections $`\pi F i : pi F \longrightarrow F i` are compatible with the projections
+  $`c.\mathrm{proj}(i)` of the fan ({forward}`TauCeti.Stack.pi.bandCompatible_π`), and a
+  transformation into the product is compatible with a morphism into the point
+  {name (full := CategoryTheory.Limits.Cone.pt)}`pt` of $`c` if and only if its projections are
+  compatible with the projections of the morphism
+  ({forward}`TauCeti.Stack.pi.bandCompatible_iff_comp_π`);
+* the strong transformation into the product induced by transformations
+  $`a i : K \longrightarrow F i` compatible with morphisms $`\varphi i : B \longrightarrow A i` is
+  compatible with the induced morphism $`B \longrightarrow c.\mathrm{pt}`
+  ({forward}`TauCeti.Stack.pi.bandCompatible_lift`);
 * the product of band-preserving transformations preserves the product bands
-  (`TauCeti.Stack.pi.bandPreserving_piMap`), and more generally the product of transformations
-  compatible with morphisms `φ i : A i ⟶ A' i` is compatible with the product of the `φ i`
-  (`TauCeti.Stack.pi.bandCompatible_piMap`).
+  ({forward}`TauCeti.Stack.pi.bandPreserving_piMap`), and more generally the product of
+  transformations compatible with morphisms $`\varphi i : A i \longrightarrow A' i` is compatible
+  with the product of the $`\varphi i` ({forward}`TauCeti.Stack.pi.bandCompatible_piMap`).
 
-When `I` is finite and the `F i` are gerbes, the product is a gerbe
-(`TauCeti.Stack.pi.isGerbe`, in `TauCeti.CategoryTheory.Sites.Descent.Gerbe.Product`).
+When $`I` is finite and the $`F(i)` are gerbes, the product is a gerbe
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Gerbe.Product")}`TauCeti.Stack.pi.isGerbe`,
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Gerbe.Product`).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.AbelianBanding.pi`: the product banding.
-* `TauCeti.Stack.pi.bandCompatible_π`, `TauCeti.Stack.pi.bandCompatible_iff_comp_π`,
-  `TauCeti.Stack.pi.bandCompatible_lift`, `TauCeti.Stack.pi.bandCompatible_piMap`,
-  `TauCeti.Stack.pi.bandPreserving_piMap`: compatibility of the projections, of transformations
-  into the product, of induced transformations and of products of transformations with the bands.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.pi`: the product banding.
+* {forward}`TauCeti.Stack.pi.bandCompatible_π`,
+  {forward}`TauCeti.Stack.pi.bandCompatible_iff_comp_π`,
+  {forward}`TauCeti.Stack.pi.bandCompatible_lift`, {forward}`TauCeti.Stack.pi.bandCompatible_piMap`,
+  {forward}`TauCeti.Stack.pi.bandPreserving_piMap`: compatibility of the projections, of
+  transformations into the product, of induced transformations and of products of transformations
+  with the bands.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1
 -/
 
 public section
@@ -67,8 +79,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {I : Type w}
   {A : I → Sheaf J AddCommGrpCat.{max w t}} (b : ∀ i, (F i).AbelianBanding J (A i))
   {c : Fan A} (hc : IsLimit c)
 
-/-- The band isomorphisms of the product banding: sections of `c.pt` are families of sections of
-the `A i`, which the `b i` identify with families of automorphisms of the components. -/
+/-- The band isomorphisms of the product banding: sections of {lean}`c.pt` are families of sections
+of the $`A(i)`, which the $`b(i)` identify with families of automorphisms of the components. -/
 private noncomputable def piMulEquiv (U : C) (x : (TauCeti.Stack.pi F).obj (.mk (op U))) :
     Multiplicative (c.pt.obj.obj (op U)) ≃* Aut x :=
   -- Viewing `x` as a family makes the product structure of `Aut x` available to elaboration.
@@ -89,9 +101,10 @@ private lemma piMulEquiv_asIso_hom (U : C) (x : (TauCeti.Stack.pi F).obj (.mk (o
     (congrArg (fun s ↦ ((b i).mulEquiv U (x i) (.ofAdd s)).asIso.hom)
       (Sheaf.fanSectionsAddEquiv_apply hc (op U) a.toAdd i))
 
-/-- The product of bandings: for `A i`-bandings `b i` of the `F i` and a limit fan `c` of the
-`A i`, the `c.pt`-banding of the product `pi F` whose band automorphism of a section `a` at a
-family `x` has as components the band automorphisms of the projections of `a` at the `x i`. -/
+/-- The product of bandings: for $`A(i)`-bandings $`b(i)` of the $`F(i)` and a limit fan {lean}`c`
+of the $`A(i)`, the {lean}`c.pt`-banding of the product {lean}`TauCeti.Stack.pi F` whose band
+automorphism of a section $`a` at a family $`x` has as components the band automorphisms of the
+projections of $`a` at the $`x(i)`. -/
 noncomputable def pi : (TauCeti.Stack.pi F).AbelianBanding J c.pt where
   mulEquiv := piMulEquiv b hc
   mapAut_mulEquiv f x a := Aut.ext <| Iso.ext <| funext fun i ↦ by
@@ -132,8 +145,9 @@ instance bandCompatible_π (i : I) :
   (bandCompatible_iff_map_mulEquiv_hom (b i) _ _).2 fun U x a ↦
     AbelianBanding.pi_mulEquiv_asIso_hom b hc U x a i
 
-/-- A strong transformation `η : K ⟶ pi F` is compatible with a morphism `u : B ⟶ c.pt` if and
-only if each of its projections `η ≫ π F i` is compatible with the projection `u ≫ c.proj i`. -/
+/-- A strong transformation {lean}`η : K ⟶ pi F` is compatible with a morphism {lean}`u : B ⟶ c.pt`
+if and only if each of its projections $`\eta \gg \pi F i` is compatible with the projection
+{lean}`u` composed with {name}`CategoryTheory.Limits.Fan.proj` of {lean}`c` at $`i`. -/
 theorem bandCompatible_iff_comp_π
     {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
     {B : Sheaf J AddCommGrpCat.{max w t}} (bK : K.AbelianBanding J B) (u : B ⟶ c.pt)
@@ -148,9 +162,9 @@ theorem bandCompatible_iff_comp_π
       -- section of `u`.
       exact BandCompatible.map_mulEquiv_hom (b i) (u ≫ c.proj i) (η ≫ π F i) U x s⟩
 
-/-- The strong transformation `lift a : K ⟶ pi F` induced by transformations `a i : K ⟶ F i`
-compatible with morphisms `φ i : B ⟶ A i` is compatible with the morphism `B ⟶ c.pt` induced by
-the `φ i`. -/
+/-- The strong transformation {lean}`lift a : K ⟶ pi F` induced by transformations
+$`a i : K \longrightarrow F i` compatible with morphisms $`\varphi i : B \longrightarrow A i` is
+compatible with the morphism {lean}`B ⟶ c.pt` induced by the $`\varphi i`. -/
 theorem bandCompatible_lift {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
     {B : Sheaf J AddCommGrpCat.{max w t}} (bK : K.AbelianBanding J B) (φ : ∀ i, B ⟶ A i)
     (a : ∀ i, K ⟶ F i) [∀ i, BandCompatible (φ i) bK (b i) (a i)] :
@@ -161,9 +175,10 @@ theorem bandCompatible_lift {K : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{ma
 
 variable {G : I → Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{max w v', max w u'}}
 
-/-- The product of transformations `η i : F i ⟶ G i` compatible with morphisms
-`φ i : A i ⟶ A' i` is compatible with the product of the `φ i`, the morphism between the points
-of limit fans of the `A i` and of the `A' i` induced by the `c.proj i ≫ φ i`. -/
+/-- The product of transformations $`\eta i : F i \longrightarrow G i` compatible with morphisms
+$`\varphi i : A i \longrightarrow A' i` is compatible with the product of the $`\varphi i`, the
+morphism between the points of limit fans of the $`A(i)` and of the $`A'(i)` induced by the
+{lean}`fun i ↦ c.proj i ≫ φ i`. -/
 theorem bandCompatible_piMap {A' : I → Sheaf J AddCommGrpCat.{max w t}}
     (bG : ∀ i, (G i).AbelianBanding J (A' i)) {c' : Fan A'} (hc' : IsLimit c')
     (φ : ∀ i, A i ⟶ A' i) (η : ∀ i, F i ⟶ G i) [∀ i, BandCompatible (φ i) (b i) (bG i) (η i)] :

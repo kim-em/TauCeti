@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.CategoryTheory.Sites.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of sites from continuity and cocontinuity
 
-For an equivalence `e : C ≌ D` and Grothendieck topologies `J` on `C` and `K` on `D`, Mathlib's
-`CategoryTheory.Equivalence.isDenseSubsite_functor_of_isCocontinuous` makes `e.functor` a dense
-subsite when both functors of `e` are cocontinuous. This file replaces the cocontinuity of
-`e.inverse` by the continuity of `e.functor`: the inverse is left adjoint to `e.functor`, so it is
-cocontinuous as soon as `e.functor` is continuous.
+For an equivalence $`e : C \simeq D` and Grothendieck topologies $`J` on $`C` and $`K` on $`D`,
+Mathlib's {name}`CategoryTheory.Equivalence.isDenseSubsite_functor_of_isCocontinuous` makes
+{name}`CategoryTheory.Equivalence.functor` of $`e` a dense subsite when both functors of $`e` are
+cocontinuous. This file replaces the cocontinuity of {name}`CategoryTheory.Equivalence.inverse`
+of $`e` by the continuity of {name}`CategoryTheory.Equivalence.functor` of $`e`: the inverse is
+left adjoint to {name}`CategoryTheory.Equivalence.functor` of $`e`, so it is cocontinuous
+as soon as {name}`CategoryTheory.Equivalence.functor` of $`e` is continuous.
 
 ## Main results
 
-* `CategoryTheory.Equivalence.isDenseSubsite_functor_of_isContinuous_of_isCocontinuous`: a
+* {forward}`CategoryTheory.Equivalence.isDenseSubsite_functor_of_isContinuous_of_isCocontinuous`: a
   continuous and cocontinuous functor of an equivalence gives a dense subsite.
 -/
 

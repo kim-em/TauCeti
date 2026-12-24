@@ -9,46 +9,69 @@ public import Mathlib.Algebra.Category.Grp.Limits
 public import TauCeti.CategoryTheory.Bicategory.Functor.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Cover
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing central sections: the sheaf of intrinsic central sections of a prestack
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a prestack for a Grothendieck topology `J` and `ZF(U)` its
-group of intrinsic central sections over `U` (`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
-For a covering sieve `R` of `U` and a compatible family `z` on `R`
-(`IntrinsicBandSections.IsCompatible`), the descended centre unit
-`IntrinsicBandSections.coverCenter` lives over `U` only. Pulling `R` back along an arbitrary arrow
-`a : V ⟶ U` and descending the family `h ↦ z_(h ≫ a)` gives a unit `c_(R, z, a)` of the
-categorical centre of the fibre over `V` (`IntrinsicBandSections.coverCenterAt`). These units are
-compatible with pullback along every arrow `g : W ⟶ V`, whether or not `g ≫ a` lies in `R`
-(`IntrinsicBandSections.coverCenterAt_compatible`); the proof transports the local formula along
-the composition isomorphisms of `F` (`Pseudofunctor.map_map_eq_catCenter_app`). So they form a
-central section `glue(R, z) ∈ ZF(U)` (`IntrinsicBandSections.glue`), the unique one restricting to
-`z_i` along every arrow `i` of `R` (`IntrinsicBandSections.restrict_glue`,
-`IntrinsicBandSections.glue_unique`).
+Let $`F`, a pseudofunctor from $`\operatorname{LocallyDiscrete}(C^{op})` to $`\operatorname{Cat}`,
+be a prestack for a Grothendieck topology $`J` and $`ZF(U)` its group of intrinsic central sections
+over $`U` ({name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`). For a covering sieve $`R` of
+$`U` and a compatible family $`z` on $`R`
+({name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.IsCompatible)}`IntrinsicBandSections.IsCompatible`),
+the descended centre unit
+{name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter)}`IntrinsicBandSections.coverCenter`
+lives over $`U` only. Pulling $`R` back along an arbitrary arrow $`a : V \longrightarrow U` and
+descending the family $`h \mapsto z_{h \gg a}` gives a unit $`c_{R, z, a}` of the categorical centre
+of the fibre over $`V`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt)}`IntrinsicBandSections.coverCenterAt`).
+These units are compatible with pullback along every arrow $`g : W \longrightarrow V`, whether or
+not $`g \gg a` lies in $`R`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt_compatible)}`IntrinsicBandSections.coverCenterAt_compatible`);
+the proof transports the local formula along the composition isomorphisms of $`F`
+({name (full := CategoryTheory.Pseudofunctor.map_map_eq_catCenter_app)}`Pseudofunctor.map_map_eq_catCenter_app`).
+So they form a central section $`\operatorname{glue}(R, z) \in ZF(U)`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.glue)}`IntrinsicBandSections.glue`),
+the unique one restricting to $`z_i` along every arrow $`i` of $`R`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict_glue)}`IntrinsicBandSections.restrict_glue`,
+{forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.glue_unique)}`IntrinsicBandSections.glue_unique`).
 
-Consequently the presheaf of abelian groups `U ↦ Additive ZF(U)`
-(`IntrinsicBandSections.presheaf`) is a sheaf for `J` (`IntrinsicBandSections.isSheaf_of_prestack`).
+Consequently the presheaf of abelian groups $`U \mapsto \operatorname{Additive}(ZF(U))`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.presheaf)}`IntrinsicBandSections.presheaf`)
+is a sheaf for $`J`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.isSheaf_of_prestack)}`IntrinsicBandSections.isSheaf_of_prestack`).
 Neither groupoid fibres, gerbe locality nor commutativity of the automorphism groups is needed. This
 is the varying-base conclusion of the Stacks Project, Lemma 8.11.8 (0CJY), with morphism sheaves as
 in Definition 8.4.1 (026F).
 
 ## Main definitions
 
-* `IntrinsicBandSections.coverCenterAt`: the descended centre unit over an arbitrary `a : V ⟶ U`.
-* `IntrinsicBandSections.glue`: the glued central section.
-* `IntrinsicBandSections.presheaf`: the presheaf of abelian groups `U ↦ Additive ZF(U)`.
-* `IntrinsicBandSections.sheaf`: `IntrinsicBandSections.presheaf` as an object of
-  `Sheaf J AddCommGrpCat`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt)}`IntrinsicBandSections.coverCenterAt`:
+  the descended centre unit over an arbitrary $`a : V \longrightarrow U`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.glue)}`IntrinsicBandSections.glue`:
+  the glued central section.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.presheaf)}`IntrinsicBandSections.presheaf`:
+  the presheaf of abelian groups $`U \mapsto \operatorname{Additive}(ZF(U))`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.sheaf)}`IntrinsicBandSections.sheaf`:
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.presheaf)}`IntrinsicBandSections.presheaf`
+  as an object of {name}`CategoryTheory.Sheaf` $`J` {name}`AddCommGrpCat`.
 
 ## Main results
 
-* `IntrinsicBandSections.coverCenterAt_unique`, `IntrinsicBandSections.coverCenterAt_compatible`,
-  `IntrinsicBandSections.coverCenterAt_of_mem`.
-* `IntrinsicBandSections.restrict_glue`, `IntrinsicBandSections.glue_unique`,
-  `IntrinsicBandSections.glue_restrict`.
-* `IntrinsicBandSections.isSheaf_of_prestack`: `U ↦ Additive ZF(U)` is a sheaf for `J`.
-* `IntrinsicBandSections.sheaf_obj`: the underlying presheaf of `sheaf` is `presheaf`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt_unique)}`IntrinsicBandSections.coverCenterAt_unique`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt_compatible)}`IntrinsicBandSections.coverCenterAt_compatible`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenterAt_of_mem)}`IntrinsicBandSections.coverCenterAt_of_mem`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict_glue)}`IntrinsicBandSections.restrict_glue`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.glue_unique)}`IntrinsicBandSections.glue_unique`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.glue_restrict)}`IntrinsicBandSections.glue_restrict`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.isSheaf_of_prestack)}`IntrinsicBandSections.isSheaf_of_prestack`:
+  $`U \mapsto \operatorname{Additive}(ZF(U))` is a sheaf for $`J`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.sheaf_obj)}`IntrinsicBandSections.sheaf_obj`:
+  the underlying presheaf of
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.sheaf)}`sheaf` is
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.presheaf)}`presheaf`.
 
 ## References
 
@@ -75,13 +98,14 @@ theorem congr_categoryMk {Y : C} {q q' : Y ⟶ U} (h : q = q') (hq : R.arrows q)
   subst h
   rfl
 
-/-- The family `h ↦ z_(h ≫ a)` on the pullback of `R` along `a : V ⟶ U`. -/
+/-- The family $`h \mapsto z_{h \gg a}` on the pullback of {lean}`R` along
+$`a : V \longrightarrow U`. -/
 def pullbackFamily (z : ∀ i : R.arrows.category, IntrinsicBandSections F i.obj.left)
     {V : C} (a : V ⟶ U) (i : (R.pullback a).arrows.category) :
     IntrinsicBandSections F i.obj.left :=
   z (Presieve.categoryMk R.arrows (i.obj.hom ≫ a) i.property)
 
-/-- Unfolding of `IntrinsicBandSections.pullbackFamily`. -/
+/-- Unfolding of {name}`IntrinsicBandSections.pullbackFamily`. -/
 @[simp]
 theorem pullbackFamily_apply {V : C} (a : V ⟶ U) (i : (R.pullback a).arrows.category) :
     pullbackFamily z a i = z (Presieve.categoryMk R.arrows (i.obj.hom ≫ a) i.property) :=
@@ -97,14 +121,14 @@ theorem IsCompatible.pullback (hz : IsCompatible z) {V : C} (a : V ⟶ U) :
 
 variable {J : GrothendieckTopology C} [F.IsPrestack J]
 
-/-- **The descended centre unit over `a : V ⟶ U`**: descend the family `h ↦ z_(h ≫ a)` along the
-pullback of the covering sieve `R` along `a`. -/
+/-- *The descended centre unit over $`a : V \longrightarrow U`*: descend the family
+$`h \mapsto z_{h \gg a}` along the pullback of the covering sieve {lean}`R` along {lean}`a`. -/
 noncomputable def coverCenterAt (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a : V ⟶ U) :
     (CatCenter (F.obj (.mk (op V))))ˣ :=
   coverCenter (J.pullback_stable a hR) (hz.pullback a)
 
-/-- Pulled back along an arrow `h : X ⟶ V` of the pullback sieve, `c_(R, z, a)` is the component
-at the identity of `z_(h ≫ a)`. -/
+/-- Pulled back along an arrow $`h : X \longrightarrow V` of the pullback sieve, $`c_{R, z, a}` is
+the component at the identity of $`z_{h \gg a}`. -/
 theorem map_coverCenterAt_app (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a : V ⟶ U)
     (x : F.obj (.mk (op V))) (i : (R.pullback a).arrows.category) :
     (F.map i.obj.hom.op.toLoc).toFunctor.map ((coverCenterAt hR hz a).val.app x) =
@@ -112,9 +136,9 @@ theorem map_coverCenterAt_app (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a 
         (𝟙 _)).val.app ((F.map i.obj.hom.op.toLoc).toFunctor.obj x) := by
   rw [coverCenterAt, map_coverCenter_app, pullbackFamily_apply]
 
-/-- **Uniqueness of `c_(R, z, a)`.** A unit of the categorical centre over `V` whose pullback along
-every arrow `h` of the pullback sieve at every object `x` is the component of `z_(h ≫ a)` at the
-identity is `c_(R, z, a)`. -/
+/-- *Uniqueness of $`c_{R, z, a}`.* A unit of the categorical centre over {lean}`V` whose pullback
+along every arrow $`h` of the pullback sieve at every object $`x` is the component of $`z_{h \gg a}`
+at the identity is $`c_{R, z, a}`. -/
 theorem coverCenterAt_unique (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a : V ⟶ U)
     (c : (CatCenter (F.obj (.mk (op V))))ˣ)
     (hc : ∀ (x : F.obj (.mk (op V))) (i : (R.pullback a).arrows.category),
@@ -124,34 +148,36 @@ theorem coverCenterAt_unique (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a :
     c = coverCenterAt hR hz a :=
   coverCenter_unique _ _ c fun x i ↦ by rw [pullbackFamily_apply]; exact hc x i
 
-/-- The identity family gives the identity centre unit over every `a`. -/
+/-- The identity family gives the identity centre unit over every {lean}`a`. -/
 @[simp]
 theorem coverCenterAt_one (hR : R ∈ J U) {V : C} (a : V ⟶ U) :
     coverCenterAt (F := F) hR isCompatible_one a = 1 :=
   coverCenter_one _
 
-/-- The inverse family gives the inverse centre unit over every `a`. -/
+/-- The inverse family gives the inverse centre unit over every {lean}`a`. -/
 @[simp]
 theorem coverCenterAt_inv (hR : R ∈ J U) (hz : IsCompatible z) {V : C} (a : V ⟶ U) :
     coverCenterAt hR hz.inv a = (coverCenterAt hR hz a)⁻¹ :=
   coverCenter_inv _ (hz.pullback a)
 
-/-- The product family gives the product centre unit over every `a`. -/
+/-- The product family gives the product centre unit over every {lean}`a`. -/
 @[simp]
 theorem coverCenterAt_mul (hR : R ∈ J U) (hz : IsCompatible z) (hw : IsCompatible w) {V : C}
     (a : V ⟶ U) :
     coverCenterAt hR (hz.mul hw) a = coverCenterAt hR hz a * coverCenterAt hR hw a :=
   coverCenter_mul _ (hz.pullback a) (hw.pullback a)
 
-/-- The restrictions of a section `s ∈ ZF(U)` give its component `s(V, a)` over every `a`. -/
+/-- The restrictions of a section $`s \in ZF(U)` give its component $`s(V, a)` over every {lean}`a`.
+-/
 @[simp]
 theorem coverCenterAt_restrict (hR : R ∈ J U) (s : IntrinsicBandSections F U) {V : C}
     (a : V ⟶ U) :
     coverCenterAt hR (isCompatible_restrict s) a = s.val V a :=
   (coverCenterAt_unique hR _ a _ fun x i ↦ by simp [map_app]).symm
 
-/-- **Compatibility with pullback along any arrow.** For every `g : W ⟶ V`, whether or not
-`g ≫ a` lies in `R`, `g^*` carries `c_(R, z, a)` at `x` to `c_(R, z, g ≫ a)` at `g^* x`. -/
+/-- *Compatibility with pullback along any arrow.* For every $`g : W \longrightarrow V`, whether or
+not $`g \gg a` lies in {lean}`R`, $`g^*` carries $`c_{R, z, a}` at {lean}`x` to $`c_{R, z, g \gg a}`
+at $`g^* x`. -/
 theorem coverCenterAt_compatible (hR : R ∈ J U) (hz : IsCompatible z) {V W : C} (a : V ⟶ U)
     (g : W ⟶ V) (x : F.obj (.mk (op V))) :
     (F.map g.op.toLoc).toFunctor.map ((coverCenterAt hR hz a).val.app x) =
@@ -167,16 +193,16 @@ theorem coverCenterAt_compatible (hR : R ∈ J U) (hz : IsCompatible z) {V W : C
       ((F.map h.op.toLoc).toFunctor.obj ((F.map g.op.toLoc).toFunctor.obj x)))
     (congr_categoryMk (Category.assoc h g a) _ _)
 
-/-- **Value on the arrows of `R`.** For `i` in `R` and any `a : V ⟶ V_i`,
-`c_(R, z, a ≫ i) = z_i(V, a)`. -/
+/-- *Value on the arrows of {lean}`R`.* For {lean}`i` in {lean}`R` and any
+$`a : V \longrightarrow V_i`, $`c_{R, z, a \gg i} = z_i(V, a)`. -/
 theorem coverCenterAt_of_mem (hR : R ∈ J U) (hz : IsCompatible z) (i : R.arrows.category)
     {V : C} (a : V ⟶ i.obj.left) :
     coverCenterAt hR hz (a ≫ i.obj.hom) = (z i).val V a := by
   refine (coverCenterAt_unique hR hz _ _ fun x j ↦ ?_).symm
   rw [map_app, hz.val_eq (j.obj.hom ≫ a ≫ i.obj.hom) i (j.obj.hom ≫ a) (Category.assoc _ _ _)]
 
-/-- **The glued central section** of a compatible family on a covering sieve of a prestack: its
-component at `a : V ⟶ U` is `c_(R, z, a)`. -/
+/-- *The glued central section* of a compatible family on a covering sieve of a prestack: its
+component at $`a : V \longrightarrow U` is $`c_{R, z, a}`. -/
 noncomputable def glue (hR : R ∈ J U) (hz : IsCompatible z) : IntrinsicBandSections F U :=
   ofCompatible (fun _ a ↦ coverCenterAt hR hz a) ((isPullbackCompatible_iff _).2 fun _ _ a g x ↦
     coverCenterAt_compatible hR hz a g x)
@@ -186,22 +212,22 @@ theorem val_glue (hR : R ∈ J U) (hz : IsCompatible z) (V : C) (a : V ⟶ U) :
     (glue hR hz).val V a = coverCenterAt hR hz a :=
   val_ofCompatible _ _ V a
 
-/-- The glued section restricts to `z_i` along every arrow `i` of `R`. -/
+/-- The glued section restricts to $`z_i` along every arrow {lean}`i` of {lean}`R`. -/
 @[simp]
 theorem restrict_glue (hR : R ∈ J U) (hz : IsCompatible z) (i : R.arrows.category) :
     restrict i.obj.hom (glue hR hz) = z i := by
   ext W b x
   rw [val_restrict, val_glue, coverCenterAt_of_mem]
 
-/-- **Uniqueness of the glued section.** A section restricting to `z_i` along every arrow `i` of
-`R` is the glued section. -/
+/-- *Uniqueness of the glued section.* A section restricting to $`z_i` along every arrow $`i` of
+{lean}`R` is the glued section. -/
 theorem glue_unique (hR : R ∈ J U) (hz : IsCompatible z) {s : IntrinsicBandSections F U}
     (hs : ∀ i : R.arrows.category, restrict i.obj.hom s = z i) :
     s = glue hR hz :=
   eq_of_restrict_eq hR fun _ f hf ↦
     (hs (Presieve.categoryMk _ f hf)).trans (restrict_glue hR hz (Presieve.categoryMk _ f hf)).symm
 
-/-- Gluing the restrictions of a section `s ∈ ZF(U)` gives `s`. -/
+/-- Gluing the restrictions of a section $`s \in ZF(U)` gives {lean}`s`. -/
 @[simp]
 theorem glue_restrict (hR : R ∈ J U) (s : IntrinsicBandSections F U) :
     glue hR (isCompatible_restrict s) = s :=
@@ -224,8 +250,8 @@ theorem glue_mul (hR : R ∈ J U) (hz : IsCompatible z) (hw : IsCompatible w) :
   (glue_unique hR _ fun i ↦ by rw [map_mul, restrict_glue, restrict_glue]).symm
 
 variable (F) in
-/-- The presheaf of abelian groups `U ↦ Additive ZF(U)`, with restriction along `f : V ⟶ U` as
-transition map. -/
+/-- The presheaf of abelian groups $`U \mapsto \operatorname{Additive}(ZF(U))`, with restriction
+along $`f : V \longrightarrow U` as transition map. -/
 @[expose, simps obj]
 def presheaf : Cᵒᵖ ⥤ AddCommGrpCat.{max u v u' v'} where
   obj U := .of (Additive (IntrinsicBandSections F U.unop))
@@ -234,15 +260,16 @@ def presheaf : Cᵒᵖ ⥤ AddCommGrpCat.{max u v u' v'} where
   map_comp f g := AddCommGrpCat.ext fun s ↦
     congrArg Additive.ofMul (restrict_comp f.unop g.unop s.toMul).symm
 
-/-- The restriction map of `presheaf F` along `f` is `restrict f.unop` through the `Additive`
-wrapper. -/
+/-- The restriction map of {lean}`presheaf F` along {lean}`f` is {lean}`restrict f.unop` through the
+{name}`Additive` wrapper. -/
 @[simp]
 theorem presheaf_map_apply {V W : Cᵒᵖ} (f : V ⟶ W) (s : (presheaf F).obj V) :
     (presheaf F).map f s = Additive.ofMul (restrict f.unop (Additive.toMul s)) :=
   rfl
 
-/-- **The intrinsic central sections of a prestack form a sheaf**: `U ↦ Additive ZF(U)` is a sheaf
-of abelian groups for `J`. No groupoid, gerbe or commutativity hypothesis is needed. -/
+/-- *The intrinsic central sections of a prestack form a sheaf*:
+$`U \mapsto \operatorname{Additive}(ZF(U))` is a sheaf of abelian groups for {lean}`J`. No groupoid,
+gerbe or commutativity hypothesis is needed. -/
 theorem isSheaf_of_prestack : Presheaf.IsSheaf J (presheaf F) := by
   refine Presheaf.isSheaf_of_isSheaf_comp J _ (forget AddCommGrpCat) ?_
   rw [isSheaf_iff_isSheaf_of_type]
@@ -273,13 +300,14 @@ section Sheaf
 
 variable (F) (J : GrothendieckTopology C) [F.IsPrestack J]
 
-/-- **The sheaf of intrinsic central sections** of a prestack: `U ↦ Additive ZF(U)`, with
-restriction along `f : V ⟶ U` as transition map. -/
+/-- *The sheaf of intrinsic central sections* of a prestack:
+$`U \mapsto \operatorname{Additive}(ZF(U))`, with restriction along $`f : V \longrightarrow U` as
+transition map. -/
 @[expose]
 def sheaf : Sheaf J AddCommGrpCat.{max u v u' v'} :=
   ⟨presheaf F, isSheaf_of_prestack⟩
 
-/-- The underlying presheaf of `sheaf F J` is `presheaf F`. -/
+/-- The underlying presheaf of {lean}`sheaf F J` is {lean}`presheaf F`. -/
 theorem sheaf_obj : (sheaf F J).obj = presheaf F :=
   rfl
 

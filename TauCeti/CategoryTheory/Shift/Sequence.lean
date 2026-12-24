@@ -7,28 +7,32 @@ module
 
 public import Mathlib.CategoryTheory.Shift.Adjunction
 public import TauCeti.CategoryTheory.Shift.Autoequivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer sequences from an existing shift
 
-A category with an integral shift has a canonical sequence `n ↦ X⟦n⟧` for each object.
-These sequences are linked by the shift by one. This realizes the category as the sequence
-model of its generating autoequivalence, compatibly with all integral shifts. It lets one
-compare a shift constructed from an autoequivalence with an already installed shift, without
-replacing the latter.
+A category with an integral shift has a canonical sequence $`n \mapsto X[\![ n ]\!]` for each
+object. These sequences are linked by the shift by one. This realizes the category as the sequence
+model of its generating autoequivalence, compatibly with all integral shifts. It lets one compare a
+shift constructed from an autoequivalence with an already installed shift, without replacing the
+latter.
 
 The sequence model and its evaluation equivalence are those of
-`CategoryTheory.Equivalence.IntSequence`.
+{name}`CategoryTheory.Equivalence.IntSequence`.
 
 ## Main definitions
 
-* `TauCeti.Shift.sequenceFunctor`: the sequence of existing shifts of an object.
-* `TauCeti.Shift.evalCommShiftOfHasShift`: evaluation respects the existing shift.
+* {forward}`TauCeti.Shift.sequenceFunctor`: the sequence of existing shifts of an object.
+* {forward}`TauCeti.Shift.evalCommShiftOfHasShift`: evaluation respects the existing shift.
 
 ## Main results
 
-* `TauCeti.Shift.sequenceFunctorCompEvalIso_commShift`: evaluation's counit respects shifts.
-* `TauCeti.Shift.evalCommShiftOfHasShift_iso_one`: evaluation's degree-one comparison is
+* {forward}`TauCeti.Shift.sequenceFunctorCompEvalIso_commShift`: evaluation's counit respects
+  shifts.
+* {forward}`TauCeti.Shift.evalCommShiftOfHasShift_iso_one`: evaluation's degree-one comparison is
   the linking isomorphism of the sequence.
 -/
 
@@ -109,7 +113,7 @@ noncomputable def sequenceFunctorShiftIso (k : ℤ) :
       erw [intSequenceIsoMk_hom_f, intSequenceIsoMk_hom_f]
       exact (shiftFunctorAdd' C k n (n + k) (add_comm _ _)).inv.naturality f)
 
-/-- The forward shift comparison in degree `n` is the inverse addition constraint. -/
+/-- The forward shift comparison in degree {lean}`n` is the inverse addition constraint. -/
 @[simp]
 theorem sequenceFunctorShiftIso_hom_app_f (k : ℤ) (X : C) (n : ℤ) :
     ((sequenceFunctorShiftIso C k).hom.app X).f n =
@@ -118,7 +122,7 @@ theorem sequenceFunctorShiftIso_hom_app_f (k : ℤ) (X : C) (n : ℤ) :
   dsimp only [NatIso.ofComponents_hom_app]
   exact intSequenceIsoMk_hom_f _ _ _
 
-/-- The inverse shift comparison in degree `n` is the addition constraint. -/
+/-- The inverse shift comparison in degree {lean}`n` is the addition constraint. -/
 @[simp]
 theorem sequenceFunctorShiftIso_inv_app_f (k : ℤ) (X : C) (n : ℤ) :
     ((sequenceFunctorShiftIso C k).inv.app X).f n =

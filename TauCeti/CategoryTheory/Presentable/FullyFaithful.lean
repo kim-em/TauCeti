@@ -7,12 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Basic
 
+set_option doc.verso true
+
 /-!
 # Reflection of presentability by fully faithful functors
 
-A fully faithful functor preserving `κ`-filtered colimits reflects `κ`-presentability.
-In particular, generators that are `κ`-presentable in the ambient category remain so in a
-full subcategory whose inclusion preserves `κ`-filtered colimits.
+A fully faithful functor preserving $`\kappa`-filtered colimits reflects $`\kappa`-presentability.
+In particular, generators that are $`\kappa`-presentable in the ambient category remain so in a
+full subcategory whose inclusion preserves $`\kappa`-filtered colimits.
 -/
 
 public section
@@ -21,7 +23,7 @@ universe w v v' u u'
 
 namespace CategoryTheory.Functor.FullyFaithful
 
-/-- A fully faithful `κ`-accessible functor reflects `κ`-presentability. -/
+/-- A fully faithful {lean}`κ`-accessible functor reflects {lean}`κ`-presentability. -/
 theorem isCardinalPresentable_of_obj {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
     {κ : Cardinal.{w}} [Fact κ.IsRegular] {F : C ⥤ D} (hF : F.FullyFaithful)
     [F.IsCardinalAccessible κ] {X : C} (hX : IsCardinalPresentable (F.obj X) κ) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Sites.Coverage
 import Mathlib.Basic.Finite.Sigma
 
+set_option doc.verso true
+
 /-!
 # Finite refinements in a generated topology
 
@@ -23,9 +25,9 @@ namespace CategoryTheory.Coverage
 
 variable {C : Type*} [Category* C]
 
-/-- If generators over objects in `P` admit finite covering refinements with sources in `P`,
-then every covering sieve over an object in `P` admits such a refinement. The index universe
-of the finite families can be chosen independently of the category's universes. -/
+/-- If generators over objects in {lean}`P` admit finite covering refinements with sources in
+{lean}`P`, then every covering sieve over an object in {lean}`P` admits such a refinement. The index
+universe of the finite families can be chosen independently of the category's universes. -/
 theorem exists_finite_refinement_of_mem_toGrothendieck (K : Coverage C) (P : C → Prop)
     (refineGen : ∀ {X : C} {R : Presieve X}, R ∈ K X → P X →
       ∃ (ι : Type w) (_ : Finite ι) (Y : ι → C) (f : ∀ i, Y i ⟶ X),

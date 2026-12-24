@@ -10,12 +10,14 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.Transfer
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # The preadditive structure on a small model
 
 The equivalence from a small model to its preadditive source transports the preadditive
 structure and finite biproducts and is additive. Enable these instances with
-`open scoped SmallModel`.
+{syntax command}`open scoped SmallModel`.
 -/
 
 public section
@@ -26,19 +28,19 @@ namespace CategoryTheory.SmallModel
 
 variable (C : Type u) [Category.{v} C] [Preadditive C] [EssentiallySmall.{s} C]
 
-/-- The small model inherits its preadditive structure along the equivalence to `C`. -/
+/-- The small model inherits its preadditive structure along the equivalence to {lean}`C`. -/
 noncomputable scoped instance preadditive : Preadditive (SmallModel.{s} C) :=
   Preadditive.ofFullyFaithful (equivSmallModel.{s} C).fullyFaithfulInverse
 
-/-- The equivalence from the small model to `C` is additive for the transported structure. -/
+/-- The equivalence from the small model to {lean}`C` is additive for the transported structure. -/
 scoped instance : (equivSmallModel.{s} C).symm.functor.Additive :=
   (equivSmallModel.{s} C).symm.fullyFaithfulFunctor.additive_ofFullyFaithful
 
-/-- The equivalence from `C` to its small model is additive for the transported structure. -/
+/-- The equivalence from {lean}`C` to its small model is additive for the transported structure. -/
 scoped instance : (equivSmallModel.{s} C).functor.Additive :=
   inferInstanceAs (equivSmallModel.{s} C).symm.inverse.Additive
 
-/-- The small model inherits finite biproducts along the equivalence to `C`. -/
+/-- The small model inherits finite biproducts along the equivalence to {lean}`C`. -/
 scoped instance hasFiniteBiproducts [Limits.HasFiniteBiproducts C] :
     Limits.HasFiniteBiproducts (SmallModel.{s} C) := by
   have : Limits.HasFiniteCoproducts (SmallModel.{s} C) :=

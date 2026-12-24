@@ -10,51 +10,92 @@ public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Glue
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Component.Center
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
 public import TauCeti.CategoryTheory.Sites.Descent.IsStack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central sections of the one-object diagram of a presheaf of commutative groups
 
-Let `P : Cᵒᵖ ⥤ CommGrpCat` be a presheaf of commutative groups on any category `C`, not
-necessarily constant. Composing with `MonCat.toCat` gives the pseudofunctor
-`RestrictionBandFixtures.groupDiagram P` whose fibre over `U` is the one-object category
-`SingleObj P(U)` and whose pullback along `f : V ⟶ U` is `SingleObj.mapHom (P.map f.op)`.
+Let $`P : C^{\mathrm{op}} \longrightarrow \mathrm{CommGrpCat}` be a presheaf of commutative groups
+on any category $`C`, not necessarily constant. Composing with {name}`MonCat.toCat` gives the
+pseudofunctor
+{forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram)}`RestrictionBandFixtures.groupDiagram`
+of $`P` whose fibre over $`U` is the one-object category
+{name (full := CategoryTheory.SingleObj)}`SingleObj` $`P(U)` and whose pullback along
+$`f : V \longrightarrow U` is $`\operatorname{mapHom}(P(f^{\mathrm{op}}))`.
 
-A coefficient `g` of a commutative group `G` is a unit of the categorical centre of `SingleObj G`
-(`BandFixtures.singleCenterUnit`), and a coefficient `g ∈ P(U)` is the compatible
-central section with value `P(f)(g)` at `f : V ⟶ U` (`RestrictionBandFixtures.groupSection`). This
-identifies `P(U)` with the intrinsic central sections over `U`
-(`RestrictionBandFixtures.groupSectionsEquiv`), compatibly with restriction, with no topology and no
-terminal object. Over a small category the additive presheaf of `P` is therefore isomorphic to the
-presheaf of intrinsic central sections, and so are the corresponding sheaves for the bottom
-topology (`RestrictionBandFixtures.groupBandSheafIso`). For the bottom topology `groupDiagram P` is
-a stack (`Pseudofunctor.isStack_bot`) and a gerbe
-(`RestrictionBandFixtures.groupDiagram_gerbe`), any two objects of a fibre being isomorphic by
-every coefficient (`RestrictionBandFixtures.groupIso`).
+A coefficient $`g` of a commutative group $`G` is a unit of the categorical centre of
+{forward_lean (ns := CategoryTheory.Pseudofunctor.RestrictionBandFixtures)}`SingleObj G`
+({name (full := CategoryTheory.Pseudofunctor.BandFixtures.singleCenterUnit)}`BandFixtures.singleCenterUnit`),
+and a coefficient $`g \in P(U)` is the compatible central section with value $`P(f)(g)` at
+$`f : V \longrightarrow U`
+({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupSection)}`RestrictionBandFixtures.groupSection`).
+This identifies $`P(U)` with the intrinsic central sections over $`U`
+({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupSectionsEquiv)}`RestrictionBandFixtures.groupSectionsEquiv`),
+compatibly with restriction, with no topology and no terminal object. Over a small category the
+additive presheaf of $`P` is therefore isomorphic to the presheaf of intrinsic central sections, and
+so are the corresponding sheaves for the bottom topology
+({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupBandSheafIso)}`RestrictionBandFixtures.groupBandSheafIso`).
+For the bottom topology
+{forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram)}`groupDiagram`
+of $`P` is a stack
+({name (full := CategoryTheory.Pseudofunctor.isStack_bot)}`Pseudofunctor.isStack_bot`) and a gerbe
+({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_gerbe)}`RestrictionBandFixtures.groupDiagram_gerbe`),
+any two objects of a fibre being isomorphic by every coefficient
+({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupIso)}`RestrictionBandFixtures.groupIso`).
 
 These are the varying fixtures for the intrinsic band of the Stacks Project, Lemma 8.11.8 (0CJY).
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.RestrictionBandFixtures`:
+In the namespace CategoryTheory.Pseudofunctor.RestrictionBandFixtures:
 
-* `groupDiagram P`: the one-object diagram of a presheaf of commutative groups.
-* `groupIso P U x y g : x ≅ y`, with inverse coefficient `g⁻¹`.
-* `groupSection P U : P(U) →* ZF(U)` and `groupSectionsEquiv P U : P(U) ≃* ZF(U)`.
-* `groupSectionsPresheafIso P`, `groupBandSheaf P`, `groupBandSheafIso P`, for a small base.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram)}`groupDiagram`
+  of $`P`: the one-object diagram of a presheaf of commutative groups.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupIso)}`groupIso`
+  applied to $`P`, $`U`, $`x`, $`y`, $`g`, an isomorphism $`x \cong y`, with inverse coefficient
+  $`g^{-1}`.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupSection)}`groupSection`
+  applied to $`P`, $`U`, a group homomorphism from $`P(U)` to $`ZF(U)`, and
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.RestrictionBandFixtures)}`groupSectionsEquiv P U`,
+  a multiplicative isomorphism $`P(U) \simeq_{*} ZF(U)`.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupSectionsPresheafIso)}`groupSectionsPresheafIso`
+  of $`P`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupBandSheaf)}`groupBandSheaf`
+  of $`P`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupBandSheafIso)}`groupBandSheafIso`
+  of $`P`, for a small base.
 
 ## Main results
 
-* `groupDiagram_id`, `groupDiagram_eqToHom`, `groupDiagram_comp`: in a fibre of `groupDiagram P`,
-  identities and `eqToHom`s are the unit coefficient and composition is reversed multiplication.
-* `groupDiagram_mapId_hom_app`, `groupDiagram_mapComp_hom_app`,
-  `groupDiagram_mapComp'_hom_app` and their `_inv_app` forms: the comparison isomorphisms of
-  `groupDiagram P` have the unit coefficient; hence `groupDiagram_ofObj_hom` (the transitions of
-  the descent datum of an object are the unit) and `groupDiagram_pullHom` (`pullHom` is the
-  restriction `P(g)` of the coefficient).
-* `restrict_groupSection`: restriction along `f` sends the section of `g` to the section of
-  `P(f)(g)`.
-* `groupDiagram_gerbe`: `groupDiagram P` is a gerbe for the bottom topology, with no terminal
-  object.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_id)}`groupDiagram_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_eqToHom)}`groupDiagram_eqToHom`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_comp)}`groupDiagram_comp`:
+  in a fibre of
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.RestrictionBandFixtures)}`groupDiagram P`,
+  identities and {name (full := CategoryTheory.eqToHom)}`eqToHom`s are the unit
+  coefficient and composition is reversed multiplication.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapId_hom_app)}`groupDiagram_mapId_hom_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapComp_hom_app)}`groupDiagram_mapComp_hom_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapComp'_hom_app)}`groupDiagram_mapComp'_hom_app`
+  and their inverse
+  ({forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapId_inv_app)}`groupDiagram_mapId_inv_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapComp_inv_app)}`groupDiagram_mapComp_inv_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_mapComp'_inv_app)}`groupDiagram_mapComp'_inv_app`)
+  forms: the comparison isomorphisms of
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.RestrictionBandFixtures)}`groupDiagram P`
+  have the unit coefficient; hence
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_ofObj_hom)}`groupDiagram_ofObj_hom`
+  (the transitions of the descent datum of an object are the unit) and
+  {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_pullHom)}`groupDiagram_pullHom`
+  ({name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` is the
+  restriction $`P(g)` of the coefficient).
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.restrict_groupSection)}`restrict_groupSection`:
+  restriction along $`f` sends the section of $`g` to the section of $`P(f)(g)`.
+* {forward (full := CategoryTheory.Pseudofunctor.RestrictionBandFixtures.groupDiagram_gerbe)}`groupDiagram_gerbe`:
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.RestrictionBandFixtures)}`groupDiagram P`
+  is a gerbe for the bottom topology, with no terminal object.
 
 ## References
 
@@ -73,20 +114,21 @@ open IntrinsicBandSections BandFixtures
 
 variable {C : Type u} [Category.{v} C]
 
-/-- The **one-object diagram** of a presheaf of commutative groups `P`: the pseudofunctor with
-fibre `SingleObj P(U)` over `U` and pullback `SingleObj.mapHom (P.map f.op)` along `f`. -/
+/-- The *one-object diagram* of a presheaf of commutative groups {lean}`P`: the pseudofunctor with
+fibre {name (full := CategoryTheory.SingleObj)}`SingleObj` $`P(U)` over $`U` and pullback
+$`\operatorname{mapHom}(P(f^{\mathrm{op}}))` along $`f`. -/
 abbrev groupDiagram (P : Cᵒᵖ ⥤ CommGrpCat.{w}) : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{w, 0} :=
   (P ⋙ forget₂ CommGrpCat GrpCat ⋙ forget₂ GrpCat MonCat ⋙ MonCat.toCat).toPseudofunctor'
 
-/-- Pulling back a morphism of `groupDiagram P` along `f` applies `P.map f.op`. -/
+/-- Pulling back a morphism of {lean}`groupDiagram P` along {lean}`f` applies {lean}`P.map f.op`. -/
 @[simp]
 theorem groupDiagram_map_map (P : Cᵒᵖ ⥤ CommGrpCat.{w}) {U V : C} (f : V ⟶ U)
     {x y : (groupDiagram P).obj (.mk (op U))} (m : x ⟶ y) :
     ((groupDiagram P).map f.op.toLoc).toFunctor.map m = (P.map f.op (m : P.obj (op U)) :) :=
   (rfl)
 
-/-- Any coefficient `g ∈ P(U)` is an isomorphism between any two objects of the one-object fibre
-of `groupDiagram P` over `U`, with inverse coefficient `g⁻¹`. -/
+/-- Any coefficient $`g \in P(U)` is an isomorphism between any two objects of the one-object fibre
+of {lean}`groupDiagram P` over {lean}`U`, with inverse coefficient $`g^{-1}`. -/
 def groupIso (P : Cᵒᵖ ⥤ CommGrpCat.{w}) (U : C) (x y : (groupDiagram P).obj (.mk (op U)))
     (g : P.obj (op U)) : x ≅ y where
   hom := (g : P.obj (op U))
@@ -104,10 +146,10 @@ theorem groupIso_inv (P : Cᵒᵖ ⥤ CommGrpCat.{w}) (U : C) (x y : (groupDiagr
     (g : P.obj (op U)) : (groupIso P U x y g).inv = (g⁻¹ : P.obj (op U)) :=
   (rfl)
 
-/-! ### Coherence of the one-object diagram
+/-! # Coherence of the one-object diagram
 
-The comparison isomorphisms of `groupDiagram P` are identities of the one-object fibres, so all
-their components have the unit coefficient. -/
+The comparison isomorphisms of {forward_lean}`groupDiagram P` are identities of the one-object
+fibres, so all their components have the unit coefficient. -/
 
 section Coherence
 
@@ -117,51 +159,51 @@ variable (P : Cᵒᵖ ⥤ CommGrpCat.{w})
 -- `MonCat.toCat`, so Mathlib's `SingleObj` lemmas apply to it by definition but do not rewrite
 -- it; the next three lemmas restate them for the fibres.
 
-/-- An identity in a fibre of `groupDiagram P` is the unit coefficient. -/
+/-- An identity in a fibre of {lean}`groupDiagram P` is the unit coefficient. -/
 theorem groupDiagram_id {a : LocallyDiscrete Cᵒᵖ} (x : (groupDiagram P).obj a) :
     𝟙 x = (1 : P.obj a.as) :=
   SingleObj.id_as_one (P.obj a.as) x
 
-/-- An `eqToHom` in a fibre of `groupDiagram P` is the unit coefficient. -/
+/-- An {name}`eqToHom` in a fibre of {lean}`groupDiagram P` is the unit coefficient. -/
 theorem groupDiagram_eqToHom {a : LocallyDiscrete Cᵒᵖ} {x y : (groupDiagram P).obj a}
     (h : x = y) : eqToHom h = (1 : P.obj a.as) := by
   subst h
   exact groupDiagram_id P x
 
-/-- Composition in a fibre of `groupDiagram P` is multiplication of the coefficients, in the
+/-- Composition in a fibre of {lean}`groupDiagram P` is multiplication of the coefficients, in the
 reverse order. -/
 theorem groupDiagram_comp {a : LocallyDiscrete Cᵒᵖ} {x y z : (groupDiagram P).obj a}
     (m : x ⟶ y) (n : y ⟶ z) :
     @Eq (P.obj a.as) (m ≫ n) (HMul.hMul (α := P.obj a.as) (β := P.obj a.as) n m) :=
   SingleObj.comp_as_mul (P.obj a.as) m n
 
-/-- The identity comparison of `groupDiagram P` has the unit coefficient. -/
+/-- The identity comparison of {lean}`groupDiagram P` has the unit coefficient. -/
 theorem groupDiagram_mapId_hom_app (a : LocallyDiscrete Cᵒᵖ) (x : (groupDiagram P).obj a) :
     ((groupDiagram P).mapId a).hom.toNatTrans.app x = (1 : P.obj a.as) := by
   rw [Functor.toPseudofunctor'_mapId, eqToIso.hom]
   exact (Cat.eqToHom_app _ _ _ x).trans (groupDiagram_eqToHom P _)
 
-/-- The inverse identity comparison of `groupDiagram P` has the unit coefficient. -/
+/-- The inverse identity comparison of {lean}`groupDiagram P` has the unit coefficient. -/
 theorem groupDiagram_mapId_inv_app (a : LocallyDiscrete Cᵒᵖ) (x : (groupDiagram P).obj a) :
     ((groupDiagram P).mapId a).inv.toNatTrans.app x = (1 : P.obj a.as) := by
   rw [Functor.toPseudofunctor'_mapId, eqToIso.inv]
   exact (Cat.eqToHom_app _ _ _ x).trans (groupDiagram_eqToHom P _)
 
-/-- The composition comparison of `groupDiagram P` has the unit coefficient. -/
+/-- The composition comparison of {lean}`groupDiagram P` has the unit coefficient. -/
 theorem groupDiagram_mapComp_hom_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
     (x : (groupDiagram P).obj a) :
     ((groupDiagram P).mapComp f g).hom.toNatTrans.app x = (1 : P.obj c.as) := by
   rw [Functor.toPseudofunctor'_mapComp, eqToIso.hom]
   exact (Cat.eqToHom_app _ _ _ x).trans (groupDiagram_eqToHom P _)
 
-/-- The inverse composition comparison of `groupDiagram P` has the unit coefficient. -/
+/-- The inverse composition comparison of {lean}`groupDiagram P` has the unit coefficient. -/
 theorem groupDiagram_mapComp_inv_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
     (x : (groupDiagram P).obj a) :
     ((groupDiagram P).mapComp f g).inv.toNatTrans.app x = (1 : P.obj c.as) := by
   rw [Functor.toPseudofunctor'_mapComp, eqToIso.inv]
   exact (Cat.eqToHom_app _ _ _ x).trans (groupDiagram_eqToHom P _)
 
-/-- The composition comparison of `groupDiagram P` with a specified composite has the unit
+/-- The composition comparison of {lean}`groupDiagram P` with a specified composite has the unit
 coefficient. -/
 @[simp]
 theorem groupDiagram_mapComp'_hom_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
@@ -170,7 +212,7 @@ theorem groupDiagram_mapComp'_hom_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a �
   subst h
   rw [mapComp'_eq_mapComp, groupDiagram_mapComp_hom_app]
 
-/-- The inverse composition comparison of `groupDiagram P` with a specified composite has the
+/-- The inverse composition comparison of {lean}`groupDiagram P` with a specified composite has the
 unit coefficient. -/
 @[simp]
 theorem groupDiagram_mapComp'_inv_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
@@ -179,7 +221,8 @@ theorem groupDiagram_mapComp'_inv_app {a b c : LocallyDiscrete Cᵒᵖ} (f : a �
   subst h
   rw [mapComp'_eq_mapComp, groupDiagram_mapComp_inv_app]
 
-/-- **`pullHom` on the one-object diagram** is the restriction `P(g)` of the coefficient. -/
+/-- *{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` on the
+one-object diagram* is the restriction $`P(g)` of the coefficient. -/
 @[simp]
 theorem groupDiagram_pullHom {X₁ X₂ Y Y' : C} {M₁ : (groupDiagram P).obj (.mk (op X₁))}
     {M₂ : (groupDiagram P).obj (.mk (op X₂))} {f₁ : Y ⟶ X₁} {f₂ : Y ⟶ X₂}
@@ -192,7 +235,7 @@ theorem groupDiagram_pullHom {X₁ X₂ Y Y' : C} {M₁ : (groupDiagram P).obj (
     groupDiagram_mapComp'_hom_app, groupDiagram_mapComp'_inv_app, groupDiagram_map_map, one_mul,
     mul_one]
 
-/-- Every transition of the descent datum of an object of `groupDiagram P` has the unit
+/-- Every transition of the descent datum of an object of {lean}`groupDiagram P` has the unit
 coefficient. -/
 theorem groupDiagram_ofObj_hom {ι : Type*} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
     (M : (groupDiagram P).obj (.mk (op S))) {Y : C} (q : Y ⟶ S) {i₁ i₂ : ι} (f₁ : Y ⟶ X i₁)
@@ -204,12 +247,12 @@ theorem groupDiagram_ofObj_hom {ι : Type*} {S : C} {X : ι → C} (f : ∀ i, X
 
 end Coherence
 
-/-! ### The central sections of `groupDiagram P` -/
+/-! # The central sections of {forward_lean}`groupDiagram P` -/
 
 variable (P : Cᵒᵖ ⥤ CommGrpCat.{w})
 
-/-- The compatible central section of a coefficient `g ∈ P(U)`, as a function; see
-`groupSection`. -/
+/-- The compatible central section of a coefficient $`g \in P(U)`, as a function; see
+{forward}`groupSection`. -/
 private def groupSectionFun (U : C) (g : P.obj (op U)) :
     IntrinsicBandSections (groupDiagram P) U :=
   ofCompatible (fun V f ↦ singleCenterUnit (G := P.obj (op V)) (P.map f.op g))
@@ -224,9 +267,9 @@ private theorem val_groupSectionFun (U : C) (g : P.obj (op U)) {V : C} (f : V �
     (groupSectionFun P U g).val V f = singleCenterUnit (G := P.obj (op V)) (P.map f.op g) :=
   val_ofCompatible _ _ V f
 
-/-- The **compatible section of a coefficient** `g ∈ P(U)`: the intrinsic central section of
-`groupDiagram P` whose centre coefficient at `f : V ⟶ U` is `P(f)(g)`, as a group homomorphism
-`P(U) →* ZF(U)`. -/
+/-- The *compatible section of a coefficient* $`g \in P(U)`: the intrinsic central section of
+{lean}`groupDiagram P` whose centre coefficient at $`f : V \longrightarrow U` is $`P(f)(g)`, as a
+group homomorphism from $`P(U)` to $`ZF(U)`. -/
 def groupSection (U : C) : P.obj (op U) →* IntrinsicBandSections (groupDiagram P) U where
   toFun := groupSectionFun P U
   -- In both fields the two sides are units of the centres of `SingleObj P(V)` and of the fibre
@@ -240,14 +283,15 @@ def groupSection (U : C) : P.obj (op U) →* IntrinsicBandSections (groupDiagram
       val_groupSectionFun]
     rfl)
 
-/-- The centre coefficient of `groupSection P U g` at `f : V ⟶ U` is `P(f)(g)`. -/
+/-- The centre coefficient of {lean}`groupSection P U g` at $`f : V \longrightarrow U` is
+$`P(f)(g)`. -/
 @[simp]
 theorem val_groupSection (U : C) (g : P.obj (op U)) {V : C} (f : V ⟶ U) :
     (groupSection P U g).val V f = singleCenterUnit (G := P.obj (op V)) (P.map f.op g) :=
   val_groupSectionFun P U g f
 
-/-- **Restriction of the section of a coefficient**: restricting `groupSection P U g` along
-`f : V ⟶ U` gives the section of `P(f)(g)`. -/
+/-- *Restriction of the section of a coefficient*: restricting {lean}`groupSection P U g` along
+$`f : V \longrightarrow U` gives the section of $`P(f)(g)`. -/
 @[simp]
 theorem restrict_groupSection {U V : C} (f : V ⟶ U) (g : P.obj (op U)) :
     restrict f (groupSection P U g) = groupSection P V (P.map f.op g) :=
@@ -255,9 +299,9 @@ theorem restrict_groupSection {U V : C} (f : V ⟶ U) (g : P.obj (op U)) :
     rw [val_restrict, val_groupSection, val_groupSection, op_comp, Functor.map_comp,
       ConcreteCategory.comp_apply]
 
-/-- **The central sections of `groupDiagram P` are the coefficients**: the forward map is
-`groupSection P U`, the inverse reads the centre coefficient at the identity of `U`. No topology
-or terminal object is used. -/
+/-- *The central sections of {lean}`groupDiagram P` are the coefficients*: the forward map is
+{lean}`groupSection P U`, the inverse reads the centre coefficient at the identity of {lean}`U`. No
+topology or terminal object is used. -/
 def groupSectionsEquiv (U : C) : P.obj (op U) ≃* IntrinsicBandSections (groupDiagram P) U where
   toFun := groupSection P U
   invFun s := ((s.val U (𝟙 U)).val.app (SingleObj.star (P.obj (op U))) : P.obj (op U))
@@ -283,16 +327,17 @@ theorem groupSectionsEquiv_symm_apply (U : C) (s : IntrinsicBandSections (groupD
       ((s.val U (𝟙 U)).val.app (SingleObj.star (P.obj (op U))) : P.obj (op U)) :=
   (rfl)
 
-/-- Restriction along `f : V ⟶ U` corresponds to `P(f)` under `groupSectionsEquiv`. -/
+/-- Restriction along $`f : V \longrightarrow U` corresponds to $`P(f)` under
+{name}`groupSectionsEquiv`. -/
 theorem groupSectionsEquiv_restrict {U V : C} (f : V ⟶ U) (g : P.obj (op U)) :
     restrict f (groupSectionsEquiv P U g) = groupSectionsEquiv P V (P.map f.op g) :=
   restrict_groupSection P f g
 
-/-! ### Stack and gerbe for the bottom topology -/
+/-! # Stack and gerbe for the bottom topology -/
 
-/-- **The one-object diagram is a gerbe for the bottom topology**, on any category and without a
-terminal object: every pseudofunctor is a stack for `⊥`, the fibres are nonempty one-object
-groupoids, and any two objects of a fibre are isomorphic. -/
+/-- *The one-object diagram is a gerbe for the bottom topology*, on any category and without a
+terminal object: every pseudofunctor is a stack for {lean}`(⊥ : GrothendieckTopology C)`, the fibres
+are nonempty one-object groupoids, and any two objects of a fibre are isomorphic. -/
 instance groupDiagram_gerbe : (groupDiagram P).IsGerbe ⊥ where
   isGroupoid U := inferInstanceAs (IsGroupoid (SingleObj (P.obj (op U))))
   exists_covering_nonempty U :=
@@ -300,14 +345,14 @@ instance groupDiagram_gerbe : (groupDiagram P).IsGerbe ⊥ where
   exists_covering_iso {U} _ _ :=
     ⟨⊤, (⊥ : GrothendieckTopology C).top_mem U, fun V _ _ ↦ ⟨groupIso P V _ _ 1⟩⟩
 
-/-! ### Presheaves and sheaves over a small base -/
+/-! # Presheaves and sheaves over a small base -/
 
 section Small
 
 variable {B : Type} [SmallCategory B] (P : Bᵒᵖ ⥤ CommGrpCat.{w})
 
-/-- Over a small category, the **additive presheaf of `P` is the presheaf of intrinsic central
-sections** of `groupDiagram P`, with components `groupSectionsEquiv`. -/
+/-- Over a small category, the *additive presheaf of {lean}`P` is the presheaf of intrinsic central
+sections* of {lean}`groupDiagram P`, with components {name}`groupSectionsEquiv`. -/
 def groupSectionsPresheafIso :
     P ⋙ CommGrpCat.toAddCommGrp ≅ IntrinsicBandSections.presheaf (groupDiagram P) :=
   NatIso.ofComponents (fun U ↦ (MulEquiv.toAdditive (groupSectionsEquiv P U.unop)).toAddCommGrpIso)
@@ -327,20 +372,21 @@ theorem groupSectionsPresheafIso_inv_app_apply (U : Bᵒᵖ)
         P.obj U) :=
   (rfl)
 
-/-- The **sheaf of intrinsic central sections** of `groupDiagram P` for the bottom topology, on a
-small base. -/
+/-- The *sheaf of intrinsic central sections* of {lean}`groupDiagram P` for the bottom topology, on
+a small base. -/
 @[expose]
 def groupBandSheaf : Sheaf (⊥ : GrothendieckTopology B) AddCommGrpCat.{w} :=
   ⟨IntrinsicBandSections.presheaf (groupDiagram P), Presheaf.isSheaf_bot _⟩
 
-/-- The underlying presheaf of `groupBandSheaf P` is the presheaf of intrinsic central sections. -/
+/-- The underlying presheaf of {lean}`groupBandSheaf P` is the presheaf of intrinsic central
+sections. -/
 @[simp]
 theorem groupBandSheaf_obj :
     (groupBandSheaf P).obj = IntrinsicBandSections.presheaf (groupDiagram P) :=
   (rfl)
 
-/-- Over a small category, the **coefficient sheaf of `P` for the bottom topology is the sheaf of
-intrinsic central sections** of `groupDiagram P`. -/
+/-- Over a small category, the *coefficient sheaf of {lean}`P` for the bottom topology is the sheaf
+of intrinsic central sections* of {lean}`groupDiagram P`. -/
 def groupBandSheafIso :
     (⟨P ⋙ CommGrpCat.toAddCommGrp, Presheaf.isSheaf_bot _⟩ :
       Sheaf (⊥ : GrothendieckTopology B) AddCommGrpCat.{w}) ≅ groupBandSheaf P :=

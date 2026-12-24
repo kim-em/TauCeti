@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of relative gerbes
 
 For a fixed Grothendieck topology, it suffices to check the relative-gerbe property on the two
-factors to conclude that their composite is a relative gerbe. Conversely, if `α ≫ β` is a relative
-gerbe and `β` has fully faithful components, then `α` is a relative gerbe.
+factors to conclude that their composite is a relative gerbe. Conversely, if $`\alpha \gg \beta` is
+a relative gerbe and $`\beta` has fully faithful components, then $`\alpha` is a relative gerbe.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_comp`: composites.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_comp`: cancellation.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_comp`: composites.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_comp`: cancellation.
 
 ## References
 
@@ -77,8 +80,8 @@ theorem isRelativeGerbe_comp [α.IsRelativeGerbe J] [β.IsRelativeGerbe J] :
     rw [hα, mapPullHom_pullHom, hy, pullHom_map]
     rfl
 
-/-- If a composite `α ≫ β` is a relative gerbe and the components of `β` are fully faithful, then
-`α` is a relative gerbe. -/
+/-- If a composite $`\alpha \gg \beta` is a relative gerbe and the components of {lean}`β` are fully
+faithful, then {lean}`α` is a relative gerbe. -/
 theorem isRelativeGerbe_of_comp [(α ≫ β).IsRelativeGerbe J]
     (hβ : ∀ U : C, (β.app (.mk (op U))).toFunctor.FullyFaithful) : α.IsRelativeGerbe J where
   exists_covering_lift {U} y := by

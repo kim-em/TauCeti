@@ -8,38 +8,52 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Glue
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Lift
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Banding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic band of a gerbe with abelian inertia
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a prestack for a Grothendieck topology `J` and `ZF(U)` its
-group of intrinsic central sections over `U` (`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
-The presheaf `U ↦ Additive ZF(U)` with restriction as transition maps is a sheaf of abelian groups
-(`IntrinsicBandSections.isSheaf_of_prestack`), packaged as the object `IntrinsicBandSections.sheaf`
-of `Sheaf J AddCommGrpCat` (both in `BandCenter/Glue.lean`).
+Let $`F`, a pseudofunctor from {name}`CategoryTheory.LocallyDiscrete` $`C^{\mathrm{op}}` to
+{name}`CategoryTheory.Cat`, be a prestack for a Grothendieck topology $`J` and $`ZF(U)` its group of
+intrinsic central sections over $`U` ({name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
+The presheaf $`U \mapsto \operatorname{Additive}(ZF(U))` with restriction as transition maps is a
+sheaf of abelian groups
+({name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.isSheaf_of_prestack)}`IntrinsicBandSections.isSheaf_of_prestack`),
+packaged as the object
+{name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.sheaf)}`IntrinsicBandSections.sheaf`
+of $`\operatorname{Sheaf}(J, \operatorname{AddCommGrpCat})` (both in
+{module}`TauCeti.CategoryTheory.Sites.Descent.BandCenter.Glue`).
 
-If `F` is moreover a gerbe all of whose automorphism groups are commutative, evaluation at an object
-`x` over `U` is a group isomorphism `ZF(U) ≃* Aut x` (`IntrinsicBandSections.evaluationMulEquiv`,
-`BandCenter/Lift.lean`). These isomorphisms are compatible with pullback and with conjugation along
-isomorphisms of objects, so they form an abelian banding of `F` by the sheaf of central sections
-(`IntrinsicBandSections.banding`): the intrinsic band of `F`. It is defined over every `U` at once,
-including those over which the fibre of `F` is empty, and uses no terminal object, no fibre products
-and no global object. This is the varying-base step of the Stacks Project, Lemma 8.11.8 (0CJY).
+If $`F` is moreover a gerbe all of whose automorphism groups are commutative, evaluation at an
+object $`x` over $`U` is a group isomorphism $`ZF(U) \simeq_{*} \operatorname{Aut}(x)`
+({name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluationMulEquiv)}`IntrinsicBandSections.evaluationMulEquiv`,
+{module}`TauCeti.CategoryTheory.Sites.Descent.BandCenter.Lift`). These isomorphisms are compatible
+with pullback and with conjugation along isomorphisms of objects, so they form an abelian banding of
+$`F` by the sheaf of central sections
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.banding)}`IntrinsicBandSections.banding`):
+the intrinsic band of $`F`. It is defined over every $`U` at once, including those over which the
+fibre of $`F` is empty, and uses no terminal object, no fibre products and no global object. This is
+the varying-base step of the Stacks Project, Lemma 8.11.8 (0CJY).
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.IntrinsicBandSections`:
+In the namespace {name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`:
 
-* `banding`: the abelian banding of a gerbe with abelian inertia by `sheaf`, whose band
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.banding)}`banding`: the
+  abelian banding of a gerbe with abelian inertia by
+  {name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.sheaf)}`sheaf`, whose band
   automorphisms are evaluations.
 
 ## Main results
 
-* `banding_mulEquiv_apply`: the band automorphism of a section `s` at `x` over `U` is the
-  evaluation `ev_(𝟙, x)(s)`.
-* `banding_mulEquiv_symm_apply`: its inverse is the lift `L_x`.
-* `centerFromBanding_banding`: the central section of a coefficient `s` of the intrinsic banding
-  is `s`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.banding_mulEquiv_apply)}`banding_mulEquiv_apply`:
+  the band automorphism of a section $`s` at $`x` over $`U` is the evaluation $`ev_{𝟙, x}(s)`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.banding_mulEquiv_symm_apply)}`banding_mulEquiv_symm_apply`:
+  its inverse is the lift $`L_x`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.centerFromBanding_banding)}`centerFromBanding_banding`:
+  the central section of a coefficient $`s` of the intrinsic banding is $`s`.
 
 ## References
 
@@ -61,9 +75,9 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
 
 variable [F.IsGerbe J] (hF : ∀ (V : C) (z : F.obj (.mk (op V))) (a b : Aut z), a * b = b * a)
 
-/-- **The intrinsic band of a gerbe with abelian inertia**: the abelian banding of `F` by the sheaf
-of intrinsic central sections whose band automorphism of a section `s` at `x` over `U` is the
-evaluation `ev_(𝟙, x)(s)`. -/
+/-- *The intrinsic band of a gerbe with abelian inertia*: the abelian banding of {lean}`F` by the
+sheaf of intrinsic central sections whose band automorphism of a section $`s` at $`x` over $`U` is
+the evaluation $`ev_{𝟙, x}(s)`. -/
 noncomputable def banding : F.AbelianBanding J (sheaf F J) where
   mulEquiv U x :=
     (MulEquiv.multiplicativeAdditive (IntrinsicBandSections F U)).trans (evaluationMulEquiv J hF x)
@@ -83,14 +97,15 @@ noncomputable def banding : F.AbelianBanding J (sheaf F J) where
       evaluationMulEquiv J hF y (Additive.toMul a.toAdd)
     rw [evaluationMulEquiv_apply, evaluationMulEquiv_apply, autMulEquivOfIso_evaluation]
 
-/-- The band automorphism of a section `s` at `x` over `U` is its evaluation at `(𝟙, x)`. -/
+/-- The band automorphism of a section {lean}`s` at {lean}`x` over {lean}`U` is its evaluation at
+$`(𝟙, x)`. -/
 @[simp]
 theorem banding_mulEquiv_apply {U : C} (x : F.obj (.mk (op U))) (s : IntrinsicBandSections F U) :
     (banding J hF).mulEquiv U x (Multiplicative.ofAdd (Additive.ofMul s)) =
       evaluation (𝟙 U) x s :=
   evaluationMulEquiv_apply J hF x s
 
-/-- The inverse of the band isomorphism at `x` is the lift `L_x`. -/
+/-- The inverse of the band isomorphism at {lean}`x` is the lift $`L_x`. -/
 @[simp]
 theorem banding_mulEquiv_symm_apply {U : C} (x : F.obj (.mk (op U))) (a : Aut x) :
     ((banding J hF).mulEquiv U x).symm a =
@@ -98,9 +113,9 @@ theorem banding_mulEquiv_symm_apply {U : C} (x : F.obj (.mk (op U))) (a : Aut x)
   congrArg (fun s ↦ Multiplicative.ofAdd (Additive.ofMul s))
     (evaluationMulEquiv_symm_apply J hF x a)
 
-/-- **The central sections of the intrinsic band are the sections themselves**: the central
-section `c_b(U)(s)` attached by `AbelianBanding.centerFromBanding` to a coefficient `s` of the
-intrinsic banding is `s`. -/
+/-- *The central sections of the intrinsic band are the sections themselves*: the central section
+$`c_b(U)(s)` attached by {name}`AbelianBanding.centerFromBanding` to a coefficient {lean}`s` of the
+intrinsic banding is {lean}`s`. -/
 @[simp]
 theorem centerFromBanding_banding {U : C} (s : IntrinsicBandSections F U) :
     (banding J hF).centerFromBanding U (Multiplicative.ofAdd (Additive.ofMul s)) = s := by

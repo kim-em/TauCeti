@@ -9,25 +9,32 @@ public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 public import TauCeti.CategoryTheory.ObjectProperty.Presented
 public import TauCeti.CategoryTheory.Preadditive.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted Yoneda functor on presentations by projective objects
 
-Let `P` be a property of objects of `C` satisfied only by projective objects, and consider the
-functor `X ↦ (-, X)|_P`, `P.restrictedPreadditiveYoneda : C ⥤ P.FullSubcategoryᵒᵖ ⥤ AddCommGrpCat`.
-It is fully faithful on morphisms out of an object with a presentation by objects of `P`. When `C`
-is abelian, `Hom(Q, -)` is exact for `Q` projective, so the functor preserves exactness of short
-complexes and sends a presentation `A ⟶ B ⟶ X ⟶ 0` of `X` by objects of `P` to a presentation
-`(-, A) ⟶ (-, B) ⟶ (-, X)|_P ⟶ 0` by representable functors.
+Let $`P` be a property of objects of $`C` satisfied only by projective objects, and consider the
+functor $`X \mapsto (-, X)|_P`, {name}`CategoryTheory.ObjectProperty.restrictedPreadditiveYoneda`,
+from $`C` to the functors from the opposite of the full subcategory of $`P` to
+{name}`AddCommGrpCat`. It is fully faithful on morphisms out of an object with a presentation by
+objects of $`P`. When $`C` is abelian,
+$`\operatorname{Hom}(Q, -)` is exact for $`Q` projective, so the functor preserves exactness of
+short complexes and sends a presentation $`A \longrightarrow B \longrightarrow X \longrightarrow 0`
+of $`X` by objects of $`P` to a presentation
+$`(-, A) \longrightarrow (-, B) \longrightarrow (-, X)|_P \longrightarrow 0` by representable
+functors.
 
 ## Main declarations
 
-* `CategoryTheory.ObjectProperty.bijective_restrictedPreadditiveYoneda_map`: the functor
-  `X ↦ (-, X)|_P` is fully faithful on morphisms out of a `P`-presented object.
-* `CategoryTheory.ObjectProperty.exact_map_restrictedPreadditiveYoneda`: restriction to projective
-  objects preserves exactness of short complexes.
-* `CategoryTheory.ObjectProperty.isColimitRestrictedPreadditiveYoneda`: a presentation by objects of
-  `P` gives a presentation of `(-, X)|_P` by representable functors on `P`.
+* {forward}`CategoryTheory.ObjectProperty.bijective_restrictedPreadditiveYoneda_map`: the functor
+  $`X \mapsto (-, X)|_P` is fully faithful on morphisms out of a $`P`-presented object.
+* {forward}`CategoryTheory.ObjectProperty.exact_map_restrictedPreadditiveYoneda`: restriction to
+  projective objects preserves exactness of short complexes.
+* {forward}`CategoryTheory.ObjectProperty.isColimitRestrictedPreadditiveYoneda`: a presentation by
+  objects of $`P` gives a presentation of $`(-, X)|_P` by representable functors on $`P`.
 -/
 
 public section
@@ -44,9 +51,10 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- The functor `X ↦ (-, X)|_P` is fully faithful on morphisms out of a `P`-presented object: a
-natural transformation `θ : (-, X)|_P ⟶ (-, Y)|_P` is `(-, g)` for the unique `g : X ⟶ Y` extending
-`θ π : B ⟶ Y` along the epimorphism `π : B ⟶ X`, where `B` is an object of `P`. -/
+/-- The functor $`X \mapsto (-, X)|_P` is fully faithful on morphisms out of a {lean}`P`-presented
+object: a natural transformation $`\theta : (-, X)|_P \longrightarrow (-, Y)|_P` is $`(-, g)` for
+the unique $`g : X \longrightarrow Y` extending $`\theta \pi : B \longrightarrow Y` along the
+epimorphism $`\pi : B \longrightarrow X`, where $`B` is an object of {lean}`P`. -/
 theorem bijective_restrictedPreadditiveYoneda_map (hP : P ≤ isProjective C) {X : C}
     (hX : P.presented X) (Y : C) :
     Function.Bijective (P.restrictedPreadditiveYoneda.map : (X ⟶ Y) → _) := by
@@ -90,8 +98,10 @@ theorem exact_map_restrictedPreadditiveYoneda (hP : P ≤ isProjective C) {S : S
   exact ⟨hS.liftFromProjective (P := Q.unop.obj) v hv,
     hS.liftFromProjective_comp (P := Q.unop.obj) v hv⟩
 
-/-- A presentation `A ⟶ B ⟶ X ⟶ 0` by objects of `P`, which are projective, gives a presentation
-`(-, A) ⟶ (-, B) ⟶ (-, X)|_P ⟶ 0` of `(-, X)|_P` by representable functors on `P`. -/
+/-- A presentation $`A \longrightarrow B \longrightarrow X \longrightarrow 0` by objects of
+{lean}`P`, which are projective, gives a presentation
+$`(-, A) \longrightarrow (-, B) \longrightarrow (-, X)|_P \longrightarrow 0` of $`(-, X)|_P` by
+representable functors on {lean}`P`. -/
 noncomputable def isColimitRestrictedPreadditiveYoneda (hP : P ≤ isProjective C)
     {A B : P.FullSubcategory} (f : A ⟶ B) {X : C} {π : B.obj ⟶ X} {w : f.hom ≫ π = 0}
     (hc : IsColimit (CokernelCofork.ofπ π w)) :

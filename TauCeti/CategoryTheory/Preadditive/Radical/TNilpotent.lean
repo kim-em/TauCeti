@@ -9,12 +9,14 @@ public import TauCeti.CategoryTheory.Functor.Factorizable
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.TNilpotent.Basic
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 
+set_option doc.verso true
+
 /-!
 # T-nilpotence of the Jacobson radical
 
 Eventual factorizability of sequences of radical arrows forces the Jacobson radical
 to be T-nilpotent. This is the T-nilpotence part of (5) implying (6) in D. Simson,
-*On pure global dimension of locally finitely presented Grothendieck categories*,
+_On pure global dimension of locally finitely presented Grothendieck categories_,
 Fund. Math. 96 (1977), Theorem 5.4, with arrows reversed.
 -/
 

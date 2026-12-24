@@ -21,8 +21,9 @@ set_option doc.verso true
 # Bass's Theorem P for preadditive categories
 
 Let $`C` be an essentially small preadditive category, with radical $`J(C)`, and consider the left
-modules `ModCat.{v} C`, the contravariant additive functors to abelian groups. This file proves that
-the following conditions are equivalent ({forward}`TauCeti.isLeftPerfectCategory_tfae`):
+modules $`\operatorname{ModCat}(C)`, the contravariant additive functors to abelian groups. This
+file proves that the following conditions are equivalent
+({forward}`TauCeti.isLeftPerfectCategory_tfae`):
 
 1. $`C` is left perfect: every endomorphism ring is semilocal and $`J(C)` is T-nilpotent, so that
    $`C / J(C)` is a semisimple category;
@@ -36,14 +37,15 @@ the following conditions are equivalent ({forward}`TauCeti.isLeftPerfectCategory
    factors from its initial stage: for some $`n`, the composite $`c_0 \longrightarrow c_n` factors
    through $`c_0 \longrightarrow c_m` for every $`m \ge n`;
 9. no endomorphism ring has an infinite family of nonzero orthogonal idempotents, and every
-   nonzero right module `N : ModCat.{v} Cᵒᵖ` has a simple subobject;
+   nonzero right module $`N \in \operatorname{ModCat}(C^{\mathrm{op}})` has a simple subobject;
 10. every module has equal flat and projective dimensions;
 11. for every $`n : \mathbb{N}`, small filtered colimits of modules of projective dimension $`\le n`
     have projective dimension $`\le n`;
 12. small filtered colimits of projective modules are projective.
 
-For the one-object category `SingleObj Aᵐᵒᵖ` of a ring $`A`, whose modules are the left
-$`A`-modules, these conditions specialize to those of Bass's Theorem P for $`A`.
+For the one-object category $`\operatorname{SingleObj}(A^{\mathrm{mop}})` of a ring $`A`, whose
+modules are the left $`A`-modules, these conditions specialize to those of Bass's Theorem P for
+$`A`.
 
 The individual implications are proved in the neighbouring files: 1 ⇒ 2 constructs projective covers
 ({name}`TauCeti.IsLeftPerfectCategory.hasProjectiveCover`); 3 ⇒ 1 recovers left perfectness from
@@ -90,8 +92,9 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- *Left perfectness from simple subobjects of right modules.* If no endomorphism ring of {lean}`C`
-has an infinite family of nonzero orthogonal idempotents and every nonzero right module
-`N : ModCat.{v} Cᵒᵖ` has a simple subobject, then {lean}`C` is left perfect. -/
+has an infinite family of nonzero orthogonal idempotents and every nonzero right module $`N` in
+{name}`ModCat` of $`C^{\mathrm{op}}` (at universe level $`v`) has a simple subobject, then {lean}`C`
+is left perfect. -/
 theorem IsLeftPerfectCategory.of_forall_exists_simple
     (hfin : ∀ (X : C) (e : ℕ → End X), OrthogonalIdempotents e → ∃ n, e n = 0)
     (h : ∀ N : ModCat.{v} Cᵒᵖ, ¬ IsZero N → ∃ S : Subobject N, Simple (S : ModCat.{v} Cᵒᵖ)) :

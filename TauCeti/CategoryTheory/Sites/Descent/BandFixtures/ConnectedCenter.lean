@@ -11,41 +11,65 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.Subgroup.Center
 public import TauCeti.CategoryTheory.Center.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central sections of a connected constant fixture
 
-Let `G` be a group and `I` a type. The groupoid `Codiscrete I × SingleObj G` is connected: its
-objects are the `(i, ⋆)`, any two of them are isomorphic (`ConnectedBandFixtures.connectedIso`),
-and the automorphisms of each are the elements of `G` (`ConnectedBandFixtures.connectedAut`). A
-central element `a` of `G` gives the central endomorphism of the identity functor acting by `a` on
-every object (`ConnectedBandFixtures.connectedCenter`), a unit of the categorical centre
-(`ConnectedBandFixtures.connectedCenterUnit`). When `I` is nonempty, every centre unit arises from
-a unique central element: the units of the centre are the centre of `G`
-(`ConnectedBandFixtures.connectedCenterEquiv`). The chosen element of `I` is needed: for empty `I`
-the categorical centre is trivial.
+Let $`G` be a group and $`I` a type. The groupoid
+{forward_lean (ns := CategoryTheory.Pseudofunctor.ConnectedBandFixtures)}`Codiscrete I × SingleObj G`
+is connected: its objects are the $`(i, \star)`, any two of them are isomorphic
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedIso)}`ConnectedBandFixtures.connectedIso`),
+and the automorphisms of each are the elements of $`G`
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedAut)}`ConnectedBandFixtures.connectedAut`).
+A central element $`a` of $`G` gives the central endomorphism of the identity functor acting by $`a`
+on every object
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenter)}`ConnectedBandFixtures.connectedCenter`),
+a unit of the categorical centre
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenterUnit)}`ConnectedBandFixtures.connectedCenterUnit`).
+When $`I` is nonempty, every centre unit arises from a unique central element: the units of the
+centre are the centre of $`G`
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenterEquiv)}`ConnectedBandFixtures.connectedCenterEquiv`).
+The chosen element of $`I` is needed: for empty $`I` the categorical centre is trivial.
 
-So the central sections of the constant pseudofunctor with this fibre, over any object `U` of any
-category, are the centre of `G` (`ConnectedBandFixtures.connectedSectionsEquiv`). Evaluation of
-central sections at an object is injective (`ConnectedBandFixtures.connected_eval_injective`), with
-image the automorphisms whose group component is central
-(`ConnectedBandFixtures.connected_eval_image`); it is surjective exactly when the centre of `G` is
-all of `G` (`ConnectedBandFixtures.connected_eval_surjective_iff`).
-For `G = S₃` evaluation is injective but not surjective, the nonabelian obstruction to banding a
+So the central sections of the constant pseudofunctor with this fibre, over any object $`U` of any
+category, are the centre of $`G`
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedSectionsEquiv)}`ConnectedBandFixtures.connectedSectionsEquiv`).
+Evaluation of central sections at an object is injective
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_injective)}`ConnectedBandFixtures.connected_eval_injective`),
+with image the automorphisms whose group component is central
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_image)}`ConnectedBandFixtures.connected_eval_image`);
+it is surjective exactly when the centre of $`G` is all of $`G`
+({forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_surjective_iff)}`ConnectedBandFixtures.connected_eval_surjective_iff`).
+For $`G = S_3` evaluation is injective but not surjective, the nonabelian obstruction to banding a
 connected gerbe. No topology or terminal object is used.
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.ConnectedBandFixtures`:
+In the namespace CategoryTheory.Pseudofunctor.ConnectedBandFixtures:
 
-* `connectedCenter a`, `connectedCenterUnit a`: the central endomorphism `(𝟙, a)` of a central `a`.
-* `connectedCenterEquiv i : Subgroup.center G ≃* (CatCenter (Codiscrete I × SingleObj G))ˣ`.
-* `connectedSectionsEquiv C i U`: the central sections of the constant pseudofunctor over `U`.
-* `connectedAut x g`, `connectedIso x y`: the automorphism `(𝟙, g)` and the isomorphism `(⋆, 1)`.
+* {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenter)}`connectedCenter`
+  $`a`,
+  {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenterUnit)}`connectedCenterUnit`
+  $`a`: the central endomorphism $`(𝟙, a)` of a central $`a`.
+* {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedCenterEquiv)}`connectedCenterEquiv`
+  $`i`: the multiplicative isomorphism ({name}`MulEquiv`) from {name}`Subgroup.center` $`G` to the
+  units of {name}`CategoryTheory.CatCenter` of
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.ConnectedBandFixtures)}`Codiscrete I × SingleObj G`.
+* {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedSectionsEquiv)}`connectedSectionsEquiv`
+  $`C`, $`i`, $`U`: the central sections of the constant pseudofunctor over $`U`.
+* {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedAut)}`connectedAut`
+  $`x` $`g`,
+  {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connectedIso)}`connectedIso`
+  $`x` $`y`: the automorphism $`(𝟙, g)` and the isomorphism $`(\star, 1)`.
 
 ## Main results
 
-* `connected_eval_injective`, `connected_eval_image`, `connected_eval_surjective_iff`.
+* {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_injective)}`connected_eval_injective`,
+  {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_image)}`connected_eval_image`,
+  {forward (full := CategoryTheory.Pseudofunctor.ConnectedBandFixtures.connected_eval_surjective_iff)}`connected_eval_surjective_iff`.
 
 ## References
 
@@ -63,9 +87,9 @@ namespace CategoryTheory.Pseudofunctor.ConnectedBandFixtures
 
 variable {I : Type u'} {G : Type v'} [Group G]
 
-/-- The **centre of a central element** `a` of `G`: the natural endomorphism of the identity of
-`Codiscrete I × SingleObj G` with component `(𝟙, a)` at every object. It is natural because `a`
-commutes with every element of `G`. -/
+/-- The *centre of a central element* {lean}`a` of {lean}`G`: the natural endomorphism of the
+identity of {lean}`Codiscrete I × SingleObj G` with component $`(𝟙, a)` at every object. It is
+natural because {lean}`a` commutes with every element of {lean}`G`. -/
 def connectedCenter (a : Subgroup.center G) : CatCenter (Codiscrete I × SingleObj G) :=
   .of
     { app x := (𝟙 x.1, ((a : G) : SingleObj.star G ⟶ SingleObj.star G))
@@ -74,12 +98,12 @@ def connectedCenter (a : Subgroup.center G) : CatCenter (Codiscrete I × SingleO
         simp only [Functor.id_obj, Functor.id_map, prod_comp, SingleObj.comp_as_mul]
         exact (Subgroup.mem_center_iff.1 a.property _).symm }
 
-/-- The component of the centre of a central element at every object is `(𝟙, a)`. -/
+/-- The component of the centre of a central element at every object is $`(𝟙, a)`. -/
 theorem connectedCenter_app (a : Subgroup.center G) (x : Codiscrete I × SingleObj G) :
     (connectedCenter a).app x = (𝟙 x.1, ((a : G) : SingleObj.star G ⟶ SingleObj.star G)) :=
   (rfl)
 
-/-- The group component of the centre of a central element at every object is `a`. -/
+/-- The group component of the centre of a central element at every object is {lean}`a`. -/
 @[simp]
 theorem connectedCenter_app_snd (a : Subgroup.center G) (x : Codiscrete I × SingleObj G) :
     ((connectedCenter a).app x).2 = ((a : G) : SingleObj.star G ⟶ SingleObj.star G) :=
@@ -98,7 +122,7 @@ theorem connectedCenter_mul (a b : Subgroup.center G) :
 theorem connectedCenter_one : connectedCenter (I := I) (1 : Subgroup.center G) = 1 :=
   CatCenter.ext_prod_singleObj fun _ ↦ by simp [CatCenter.app_one, SingleObj.id_as_one]
 
-/-- The **centre unit of a central element** `a`, with inverse the centre of `a⁻¹`. -/
+/-- The *centre unit of a central element* {lean}`a`, with inverse the centre of $`a^{-1}`. -/
 def connectedCenterUnit (a : Subgroup.center G) : (CatCenter (Codiscrete I × SingleObj G))ˣ :=
   MonoidHom.toHomUnits
     { toFun := connectedCenter, map_one' := connectedCenter_one,
@@ -109,7 +133,7 @@ theorem val_connectedCenterUnit (a : Subgroup.center G) :
     (connectedCenterUnit (I := I) a).val = connectedCenter a :=
   (rfl)
 
-/-- The inverse value of the centre unit of `a` is the centre of `a⁻¹`. -/
+/-- The inverse value of the centre unit of {lean}`a` is the centre of $`a^{-1}`. -/
 theorem val_inv_connectedCenterUnit (a : Subgroup.center G) :
     (connectedCenterUnit (I := I) a)⁻¹.val = connectedCenter a⁻¹ :=
   (rfl)
@@ -125,7 +149,7 @@ theorem connectedCenterUnit_mul (a b : Subgroup.center G) :
 theorem connectedCenterUnit_one : connectedCenterUnit (I := I) (1 : Subgroup.center G) = 1 :=
   Units.ext connectedCenter_one
 
-/-- The inverse of the centre unit of `a` is the centre unit of `a⁻¹`. -/
+/-- The inverse of the centre unit of {lean}`a` is the centre unit of $`a^{-1}`. -/
 @[simp]
 theorem connectedCenterUnit_inv (a : Subgroup.center G) :
     (connectedCenterUnit (I := I) a)⁻¹ = connectedCenterUnit a⁻¹ :=
@@ -153,8 +177,8 @@ theorem app_snd_eq (z : CatCenter (Codiscrete I × SingleObj G))
   exact h.symm
 
 variable (I G) in
-/-- **The centre units of `Codiscrete I × SingleObj G` are the centre of `G`**, for nonempty
-`I`. The inverse reads the group component of a centre unit at `(i, ⋆)`. -/
+/-- *The centre units of {lean}`Codiscrete I × SingleObj G` are the centre of {lean}`G`*, for
+nonempty {lean}`I`. The inverse reads the group component of a centre unit at $`(i, \star)`. -/
 def connectedCenterEquiv (i : I) :
     Subgroup.center G ≃* (CatCenter (Codiscrete I × SingleObj G))ˣ where
   toFun := connectedCenterUnit
@@ -169,7 +193,7 @@ theorem connectedCenterEquiv_apply (i : I) (a : Subgroup.center G) :
     connectedCenterEquiv I G i a = connectedCenterUnit a :=
   (rfl)
 
-/-- The inverse of `connectedCenterEquiv` reads the group component at `(i, ⋆)`. -/
+/-- The inverse of {name}`connectedCenterEquiv` reads the group component at $`(i, \star)`. -/
 @[simp]
 theorem coe_connectedCenterEquiv_symm_apply (i : I)
     (z : (CatCenter (Codiscrete I × SingleObj G))ˣ) :
@@ -179,16 +203,17 @@ theorem coe_connectedCenterEquiv_symm_apply (i : I)
 
 /-! ### Automorphisms and isomorphisms of the fibre -/
 
-/-- The automorphism `(𝟙, g)` of an object `x` of `Codiscrete I × SingleObj G`, with inverse
-`(𝟙, g⁻¹)`, as a group homomorphism `G →* Aut x`: the automorphism `Units.toAut` of the unique
-object of `SingleObj G`, carried to `x` by `Functor.mapAut` along `Prod.sectR x.1`. The product in
-`Aut x` composes in the order of `Function.comp` and composition in `SingleObj G` multiplies in
-the opposite order, so the two reversals cancel. -/
+/-- The automorphism $`(𝟙, g)` of an object {lean}`x` of {lean}`Codiscrete I × SingleObj G`, with
+inverse $`(𝟙, g^{-1})`, as a group homomorphism {lean}`G →* Aut x`: the automorphism
+{name}`Units.toAut` of the unique object of {lean}`SingleObj G`, carried to {lean}`x` by
+{name}`Functor.mapAut` along {lean}`Prod.sectR x.1`. The product in {lean}`Aut x` composes in the
+order of {name}`Function.comp` and composition in {lean}`SingleObj G` multiplies in the opposite
+order, so the two reversals cancel. -/
 def connectedAut (x : Codiscrete I × SingleObj G) : G →* Aut x :=
   ((Prod.sectR x.1 (SingleObj G)).mapAut (SingleObj.star G)).comp
     ((Units.toAut G).toMonoidHom.comp (toUnits : G ≃* Gˣ).toMonoidHom)
 
-/-- The forward arrow of `connectedAut x g` is `(𝟙, g)`. -/
+/-- The forward arrow of {lean}`connectedAut x g` is $`(𝟙, g)`. -/
 @[simp]
 theorem connectedAut_asIso_hom (x : Codiscrete I × SingleObj G) (g : G) :
     (connectedAut x g).asIso.hom = (𝟙 x.1, (g : SingleObj.star G ⟶ SingleObj.star G)) := by
@@ -198,7 +223,7 @@ theorem connectedAut_asIso_hom (x : Codiscrete I × SingleObj G) (g : G) :
   simp only [Functor.mapAut_apply_asIso, Functor.mapIso_hom, Units.toAut_apply_asIso_hom,
     Prod.sectR_map, val_toUnits_apply, SingleObj.toEnd_def, prod_Hom]
 
-/-- The inverse arrow of `connectedAut x g` is `(𝟙, g⁻¹)`. -/
+/-- The inverse arrow of {lean}`connectedAut x g` is $`(𝟙, g^{-1})`. -/
 @[simp]
 theorem connectedAut_asIso_inv (x : Codiscrete I × SingleObj G) (g : G) :
     (connectedAut x g).asIso.inv = (𝟙 x.1, (g⁻¹ : SingleObj.star G ⟶ SingleObj.star G)) := by
@@ -209,23 +234,23 @@ theorem connectedAut_asIso_inv (x : Codiscrete I × SingleObj G) (g : G) :
     Prod.sectR_map, Units.coe_mapEquiv, val_toUnits_apply, ← map_inv,
     SingleObj.toEnd_def, prod_Hom]
 
-/-- `connectedAut x` is injective: an automorphism determines its group component. -/
+/-- {lean}`connectedAut x` is injective: an automorphism determines its group component. -/
 theorem connectedAut_injective (x : Codiscrete I × SingleObj G) :
     Function.Injective (connectedAut x) := fun _ _ h ↦
   congrArg (fun e : Aut x ↦ (e.asIso.hom.2 : G)) h
 
-/-- The group component of `connectedAut x g` is `g`. -/
+/-- The group component of {lean}`connectedAut x g` is {lean}`g`. -/
 theorem connectedAut_asIso_hom_snd (x : Codiscrete I × SingleObj G) (g : G) :
     ((connectedAut x g).asIso.hom.2 : G) = g := by
   rw [connectedAut_asIso_hom]
 
-/-- Every automorphism of an object of `Codiscrete I × SingleObj G` is `connectedAut` of its
-group component. -/
+/-- Every automorphism of an object of {lean}`Codiscrete I × SingleObj G` is {name}`connectedAut` of
+its group component. -/
 theorem connectedAut_snd_asIso_hom (x : Codiscrete I × SingleObj G) (e : Aut x) :
     connectedAut x (e.asIso.hom.2 : G) = e :=
   Aut.ext <| Iso.ext <| Prod.hom_ext (Subsingleton.elim _ _) (connectedAut_asIso_hom_snd x _)
 
-/-- The isomorphism between two objects of `Codiscrete I × SingleObj G`: the codiscrete
+/-- The isomorphism between two objects of {lean}`Codiscrete I × SingleObj G`: the codiscrete
 isomorphism on the first factor and the identity of the unique object on the second. -/
 def connectedIso (x y : Codiscrete I × SingleObj G) : x ≅ y :=
   (Codiscrete.iso x.1 y.1).prod (eqToIso (Subsingleton.elim (α := SingleObj G) x.2 y.2))
@@ -256,8 +281,8 @@ theorem connectedIso_inv_snd_eq_one (x y : Codiscrete I × SingleObj G) :
 
 variable (C : Type u) [Category.{v} C]
 
-/-- **The central sections of the connected constant fixture** over `U` are the centre of `G`:
-`connectedCenterEquiv` followed by `BandFixtures.constantSectionsEquiv`. -/
+/-- *The central sections of the connected constant fixture* over {lean}`U` are the centre of
+{lean}`G`: {name}`connectedCenterEquiv` followed by {name}`BandFixtures.constantSectionsEquiv`. -/
 def connectedSectionsEquiv (i : I) (U : C) :
     Subgroup.center G ≃*
       IntrinsicBandSections (constant C (Codiscrete I × SingleObj G)) U :=
@@ -265,7 +290,8 @@ def connectedSectionsEquiv (i : I) (U : C) :
 
 variable {C}
 
-/-- The section of a central element `a` has value the centre unit of `a` at every arrow. -/
+/-- The section of a central element {lean}`a` has value the centre unit of {lean}`a` at every
+arrow. -/
 @[simp]
 theorem val_connectedSectionsEquiv (i : I) (U : C) (a : Subgroup.center G) {V : C}
     (f : V ⟶ U) :
@@ -273,7 +299,7 @@ theorem val_connectedSectionsEquiv (i : I) (U : C) (a : Subgroup.center G) {V : 
   rw [connectedSectionsEquiv, MulEquiv.trans_apply, BandFixtures.constantSectionsEquiv_apply,
     BandFixtures.val_constantSection, connectedCenterEquiv_apply]
 
-/-- The central element of a section is the group component at `(i, ⋆)` of its value at the
+/-- The central element of a section is the group component at $`(i, \star)` of its value at the
 identity arrow. -/
 @[simp]
 theorem coe_connectedSectionsEquiv_symm_apply (i : I) (U : C)
@@ -284,7 +310,7 @@ theorem coe_connectedSectionsEquiv_symm_apply (i : I) (U : C)
     BandFixtures.constantSectionsEquiv_symm_apply]
   exact coe_connectedCenterEquiv_symm_apply i _
 
-/-- Restriction along any arrow carries the section of `a` to the section of `a`. -/
+/-- Restriction along any arrow carries the section of {lean}`a` to the section of {lean}`a`. -/
 @[simp]
 theorem restrict_connectedSectionsEquiv (i : I) {U V : C} (f : V ⟶ U) (a : Subgroup.center G) :
     IntrinsicBandSections.restrict f (connectedSectionsEquiv C i U a) =
@@ -292,7 +318,8 @@ theorem restrict_connectedSectionsEquiv (i : I) {U V : C} (f : V ⟶ U) (a : Sub
   simp only [connectedSectionsEquiv, MulEquiv.trans_apply, BandFixtures.constantSectionsEquiv_apply,
     BandFixtures.restrict_constantSection]
 
-/-- The evaluation of the section of `a` at any arrow and object is the automorphism `(𝟙, a)`. -/
+/-- The evaluation of the section of {lean}`a` at any arrow and object is the automorphism
+$`(𝟙, a)`. -/
 @[simp]
 theorem evaluation_connectedSectionsEquiv (i : I) {U V : C} (f : V ⟶ U)
     (x : Codiscrete I × SingleObj G) (a : Subgroup.center G) :
@@ -303,8 +330,8 @@ theorem evaluation_connectedSectionsEquiv (i : I) {U V : C} (f : V ⟶ U)
     rewrite [val_connectedSectionsEquiv i U a f, val_connectedCenterUnit]
     exact (connectedCenter_app a x).trans (connectedAut_asIso_hom x a).symm)
 
-/-- **Evaluation is injective** on the central sections of the connected constant fixture, at
-every object, for an arbitrary group `G`. -/
+/-- *Evaluation is injective* on the central sections of the connected constant fixture, at
+every object, for an arbitrary group {lean}`G`. -/
 theorem connected_eval_injective (U : C) (x : Codiscrete I × SingleObj G) :
     Function.Injective
       (IntrinsicBandSections.evaluation (F := constant C (Codiscrete I × SingleObj G)) (𝟙 U)
@@ -315,7 +342,7 @@ theorem connected_eval_injective (U : C) (x : Codiscrete I × SingleObj G) :
   rw [evaluation_connectedSectionsEquiv, evaluation_connectedSectionsEquiv] at hst
   rw [Subtype.ext (connectedAut_injective x hst)]
 
-/-- **The image of evaluation**: an automorphism `e` of an object is the evaluation of a central
+/-- *The image of evaluation*: an automorphism {lean}`e` of an object is the evaluation of a central
 section exactly when its group component is central. -/
 theorem connected_eval_image (U : C) (x : Codiscrete I × SingleObj G) (e : Aut x) :
     (∃ s, IntrinsicBandSections.evaluation (F := constant C (Codiscrete I × SingleObj G)) (𝟙 U) x
@@ -329,8 +356,8 @@ theorem connected_eval_image (U : C) (x : Codiscrete I × SingleObj G) (e : Aut 
   · rw [evaluation_connectedSectionsEquiv]
     exact connectedAut_snd_asIso_hom x e
 
-/-- **Evaluation is surjective** onto the automorphisms of an object exactly when the centre of
-`G` is all of `G`. -/
+/-- *Evaluation is surjective* onto the automorphisms of an object exactly when the centre of
+{lean}`G` is all of {lean}`G`. -/
 theorem connected_eval_surjective_iff (U : C) (x : Codiscrete I × SingleObj G) :
     Function.Surjective
       (IntrinsicBandSections.evaluation (F := constant C (Codiscrete I × SingleObj G)) (𝟙 U) x) ↔

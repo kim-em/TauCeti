@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.LocalRing.Basic
 public import TauCeti.CategoryTheory.Projective.Cover
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective covers and local endomorphism rings
@@ -21,13 +24,13 @@ case an endomorphism of the projective cover is invertible exactly when its comp
 with the cover is nonzero.
 
 A finite biproduct of projective covers is a projective cover
-(`TauCeti.isEssentialEpi_biproduct_map`): an endomorphism of the biproduct fixing the biproduct of
-the covers differs from the identity by a matrix whose entries are killed by the covers, and such
-entries lie in the radical of the category.
+({forward}`TauCeti.isEssentialEpi_biproduct_map`): an endomorphism of the biproduct fixing the
+biproduct of the covers differs from the identity by a matrix whose entries are killed by the
+covers, and such entries lie in the radical of the category.
 
 ## References
 
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Lemmas 3.2, 3.4 and 3.6 (Lemma 3.2 is the statement on biproducts of essential
   epimorphisms in an abelian category).
 -/
@@ -100,8 +103,9 @@ theorem IsEssentialEpi.isLocalRing_end_of_simple [HasEqualizers C] [HasImages C]
     simpa [Preadditive.sub_comp, h] using hne
   · exact Or.inl h
 
-/-- **A finite biproduct of projective covers is a projective cover.** If every `h j : P j ⟶ T j`
-is an essential epimorphism from a projective object, then so is `biproduct.map h`. -/
+/-- *A finite biproduct of projective covers is a projective cover.* If every
+$`h j : P j \longrightarrow T j` is an essential epimorphism from a projective object, then so is
+{lean}`biproduct.map h`. -/
 theorem isEssentialEpi_biproduct_map {J : Type*} [Finite J] {P T : J → C} [HasBiproduct P]
     [HasBiproduct T] [∀ j, Projective (P j)] {h : ∀ j, P j ⟶ T j}
     (hh : ∀ j, IsEssentialEpi (h j)) : IsEssentialEpi (biproduct.map h) := by

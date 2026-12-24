@@ -12,25 +12,30 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective objects of functor categories
 
-For an object `X` of `C`, Mathlib's `evaluationLeftAdjoint A X` sends `V : A` to the free
-corepresentable functor `c ↦ ∐_{X ⟶ c} V`, left adjoint to evaluation at `X`. When evaluation at
-`X` preserves epimorphisms, for instance when `A` has pushouts, it preserves projective objects
-(`CategoryTheory.preservesProjectiveObjects_evaluationLeftAdjoint`).
+For an object $`X` of $`C`, Mathlib's $`\operatorname{evaluationLeftAdjoint}(A, X)` sends $`V : A`
+to the free corepresentable functor $`c \mapsto \coprod_{X \to c} V`, left adjoint to evaluation at
+$`X`. When evaluation at $`X` preserves epimorphisms, for instance when $`A` has pushouts, it
+preserves projective objects
+({forward}`CategoryTheory.preservesProjectiveObjects_evaluationLeftAdjoint`).
 
-Every functor `M : C ⥤ A` is a quotient of the coproduct, over the objects `X` of `C`, of these
-functors at projective presentations of `M.obj X`
-(`CategoryTheory.epi_sigmaDescEvaluationLeftAdjoint`). So if `A` has enough
-projectives and pushouts, so does `C ⥤ A` (`CategoryTheory.functorCategoryEnoughProjectives`); for
-abelian `A` this gives projective resolutions of functors by coproducts of free corepresentable
-functors, for instance of coefficient systems for the homology of a small category.
+Every functor $`M : C \to A` is a quotient of the coproduct, over the objects $`X` of $`C`, of these
+functors at projective presentations of $`M(X)`
+({forward}`CategoryTheory.epi_sigmaDescEvaluationLeftAdjoint`). So if $`A` has enough projectives
+and pushouts, so does the functor category $`C \to A`
+({forward}`CategoryTheory.functorCategoryEnoughProjectives`); for abelian $`A` this gives projective
+resolutions of functors by coproducts of free corepresentable functors, for instance of coefficient
+systems for the homology of a small category.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91.
 -/
 
 public section
@@ -48,8 +53,8 @@ section
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
   [∀ a b : C, HasCoproductsOfShape (a ⟶ b) A]
 
-/-- The free corepresentable functor `c ↦ ∐_{X ⟶ c} V` on a projective object `V` is projective,
-when evaluation at `X` preserves epimorphisms. -/
+/-- The free corepresentable functor $`c \mapsto \coprod_{X \to c} V` on a projective object $`V` is
+projective, when evaluation at {lean}`X` preserves epimorphisms. -/
 instance preservesProjectiveObjects_evaluationLeftAdjoint (X : C)
     [((evaluation C A).obj X).PreservesEpimorphisms] :
     (evaluationLeftAdjoint A X).PreservesProjectiveObjects :=
@@ -58,8 +63,8 @@ instance preservesProjectiveObjects_evaluationLeftAdjoint (X : C)
 
 variable [HasColimitsOfShape (Discrete C) A]
 
-/-- The map from the coproduct of free corepresentables on `V X` to `M` whose component on
-`X` is adjoint to `f X : V X ⟶ M.obj X`. -/
+/-- The map from the coproduct of free corepresentables on $`V(X)` to {lean}`M` whose component on
+$`X` is adjoint to {lean}`fun X => (f X : V X ⟶ M.obj X)`. -/
 def sigmaDescEvaluationLeftAdjoint {M : C ⥤ A} {V : C → A} (f : ∀ X, V X ⟶ M.obj X) :
     (∐ fun X : C ↦ (evaluationLeftAdjoint A X).obj (V X)) ⟶ M :=
   Sigma.desc fun X ↦ ((evaluationAdjunctionRight A X).homEquiv _ _).symm (f X)
@@ -84,8 +89,9 @@ instance epi_sigmaDescEvaluationLeftAdjoint {M : C ⥤ A} {V : C → A}
   exact ((evaluationAdjunctionRight A c).homEquiv_unit _ _ _).symm.trans
     (Equiv.apply_symm_apply _ _)
 
-/-- If `A` has enough projectives and pushouts, then so has the functor category `C ⥤ A`: every
-functor is a quotient of a coproduct of free corepresentable functors on projective objects. -/
+/-- If {lean}`A` has enough projectives and pushouts, then so has the functor category
+{lean}`C ⥤ A`: every functor is a quotient of a coproduct of free corepresentable functors on
+projective objects. -/
 instance functorCategoryEnoughProjectives [EnoughProjectives A] [HasPushouts A] :
     EnoughProjectives (C ⥤ A) where
   presentation M := ⟨{
@@ -98,7 +104,7 @@ end
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
 
 /-- An abelian functor category admits projective resolutions when the coefficient category
-has enough projectives and coproducts of size `max u v`. -/
+has enough projectives and coproducts of size $`\max(u, v)`. -/
 instance functorCategoryHasProjectiveResolutions [Abelian A] [EnoughProjectives A]
     [HasCoproducts.{max u v} A] : HasProjectiveResolutions (C ⥤ A) := by
   have : HasCoproducts.{u} A := hasCoproducts_shrink.{u, v}

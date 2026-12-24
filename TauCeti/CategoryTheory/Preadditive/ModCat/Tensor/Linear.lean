@@ -11,17 +11,19 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Basic
 
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Scalar-linear tensor products of modules over a linear category
 
-For an `R`-linear category `C`, a scalar acts on `G ⊗_C F` by applying the tensor functor to
-the corresponding scalar endomorphism of `F`. Balancing at the scalar identity of each
-object shows that the endomorphism of `G` gives the same action. The resulting tensor functor
-takes values in `ModuleCat R` and is `R`-linear in both module variables when `R` is commutative.
+For an $`R`-linear category $`C`, a scalar acts on $`G \otimes_C F` by applying the tensor functor
+to the corresponding scalar endomorphism of $`F`. Balancing at the scalar identity of each object
+shows that the endomorphism of $`G` gives the same action. The resulting tensor functor takes values
+in {name}`ModuleCat` $`R` and is $`R`-linear in both module variables when $`R` is commutative.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §6, pp. 26–27 (balanced
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §6, pp. 26–27 (balanced
   tensor product), and §11, pp. 50–51 (the scalar action from the center on additive functors).
 -/
 
@@ -47,9 +49,9 @@ theorem tensor_map_app_smulEnd (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (r : 
   simpa only [tensor_map_app_tmul, tensor_obj_map_tmul, AdditiveFunctor.smulEnd_hom_app,
     Linear.op_smul, op_id] using tmul_balance (G := G) (F := F) (r • 𝟙 X) x y
 
-/-- The tensor product over an `R`-linear category, with values in `R`-modules. The lift keeps
-the underlying abelian groups and maps of `tensor`, so `tmul` can be used directly in the lifted
-module. -/
+/-- The tensor product over an {lean}`R`-linear category, with values in {lean}`R`-modules. The lift
+keeps the underlying abelian groups and maps of {name}`tensor`, so {name}`tmul` can be used directly
+in the lifted module. -/
 @[expose]
 noncomputable def linearTensor : ModCat.{w} Cᵒᵖ ⥤ ModCat.{w} C ⥤ ModuleCat.{w} R :=
   (additiveFunctor (ModCat.{w} C) AddCommGrpCat.{w}).lift tensor
@@ -146,7 +148,7 @@ theorem linearTensor_obj_map_hom_apply (G : ModCat.{w} Cᵒᵖ) {F F' : ModCat.{
     congrArg ((tensor.obj G).map f) (linearTensorForgetIso_hom_app_app_apply R G F z)
   exact hl.symm.trans (h.trans hr)
 
-/-- On a pure tensor, `(linearTensor R).obj G` maps a morphism of left modules on the second
+/-- On a pure tensor, {lean}`(linearTensor R).obj G` maps a morphism of left modules on the second
 factor. -/
 @[simp]
 theorem linearTensor_obj_map_tmul (G : ModCat.{w} Cᵒᵖ) {F F' : ModCat.{w} C}
@@ -204,12 +206,12 @@ section CommRing
 variable (S : Type*) [CommRing S] [Linear S C]
 
 /-- The tensor functor in the second variable is linear for the scalar action induced by
-`C` on its modules. -/
+{lean}`C` on its modules. -/
 instance (G : ModCat.{w} Cᵒᵖ) : ((linearTensor S).obj G).Linear S :=
   (inferInstance : ((AdditiveFunctor.of (tensor.obj G)).liftToModuleCat S).Linear S)
 
 /-- The tensor functor in the first variable is linear for the scalar action induced by
-`C` on its right modules. -/
+{lean}`C` on its right modules. -/
 instance (F : ModCat.{w} C) : ((linearTensor S).flip.obj F).Linear S :=
   (Functor.linear_iff S _).2 fun G r ↦ by
     apply ModuleCat.hom_ext
@@ -220,8 +222,8 @@ instance (F : ModCat.{w} C) : ((linearTensor S).flip.obj F).Linear S :=
       ModuleCat.hom_smul, LinearMap.smul_apply, ModuleCat.hom_id, LinearMap.id_apply]
     exact (linearTensor_smul S G F r z).symm
 
-/-- The curried tensor bifunctor is linear for the scalar action induced by `C` on its
-right modules. The flipped bifunctor is linear by `Functor.flip_linear`. -/
+/-- The curried tensor bifunctor is linear for the scalar action induced by {lean}`C` on its
+right modules. The flipped bifunctor is linear by {name}`Functor.flip_linear`. -/
 instance : (linearTensor S (C := C)).Linear S :=
   Functor.flip_linear S (linearTensor S).flip
 

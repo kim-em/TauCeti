@@ -9,29 +9,37 @@ public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import TauCeti.CategoryTheory.Bicategory.Functor.Pi
 public import TauCeti.CategoryTheory.Pi.Basic
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of stacks
 
-Let `F i`, for `i : I`, be a family of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` and
-`TauCeti.Stack.pi F` their product. Descent data for the product along a family of morphisms
-`f j : X j ⟶ S` are families of descent data for the `F i` (`pi.descentDataEquiv`), compatibly
-with the descent functors (`pi.toDescentDataCompDescentDataEquivIso`). Hence, for a Grothendieck
-topology `J` on `C`, the product of prestacks is a prestack (`pi.isPrestack`) and the product of
-stacks is a stack (`pi.isStack`); in particular the terminal pseudofunctor is a stack
-(`terminal.isStack`). With the 2-fiber products of stacks
-(`TauCeti.Stack.twoFiberProduct.isStack`), stacks are closed under products, 2-fiber products
-and the terminal object. These three constructions do not generate all finite weighted 2-limits
-(inserters, for instance, are not among them), so closure under general finite 2-limits is not
-claimed here.
+Let $`F(i)`, for $`i : I`, be a family of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}` and
+{forward}`TauCeti.Stack.pi` applied to $`F` their product. Descent data for the product along a
+family of morphisms $`f j : X j \longrightarrow S` are families of descent data for the $`F(i)`
+({forward (full := TauCeti.Stack.pi.descentDataEquiv)}`pi.descentDataEquiv`), compatibly with the
+descent functors
+({forward (full := TauCeti.Stack.pi.toDescentDataCompDescentDataEquivIso)}`pi.toDescentDataCompDescentDataEquivIso`).
+Hence, for a Grothendieck topology $`J` on $`C`, the product of prestacks is a prestack
+({forward (full := TauCeti.Stack.pi.isPrestack)}`pi.isPrestack`) and the product of stacks is a
+stack ({forward (full := TauCeti.Stack.pi.isStack)}`pi.isStack`); in particular the terminal
+pseudofunctor is a stack ({forward (full := TauCeti.Stack.terminal.isStack)}`terminal.isStack`).
+With the 2-fiber products of stacks
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.TwoFiberProduct")}`TauCeti.Stack.twoFiberProduct.isStack`),
+stacks are closed under products, 2-fiber products and the terminal object. These three
+constructions do not generate all finite weighted 2-limits (inserters, for instance, are not among
+them), so closure under general finite 2-limits is not claimed here.
 
 ## Main declarations
 
-* `TauCeti.Stack.pi.descentDataEquiv`: the equivalence between descent data for the product and
-  families of descent data for the factors.
-* `TauCeti.Stack.pi.isPrestack`, `TauCeti.Stack.pi.isStack`: the product of prestacks
-  (respectively stacks) is a prestack (respectively stack).
-* `TauCeti.Stack.terminal.isStack`: the terminal pseudofunctor is a stack.
+* {forward}`TauCeti.Stack.pi.descentDataEquiv`: the equivalence between descent data for the product
+  and families of descent data for the factors.
+* {forward}`TauCeti.Stack.pi.isPrestack`, {forward}`TauCeti.Stack.pi.isStack`: the product of
+  prestacks (respectively stacks) is a prestack (respectively stack).
+* {forward}`TauCeti.Stack.terminal.isStack`: the terminal pseudofunctor is a stack.
 -/
 
 open CategoryTheory Bicategory Opposite
@@ -61,7 +69,7 @@ lemma pullHom_apply ⦃X₁ X₂ : C⦄ ⦃M₁ : (pi F).obj (.mk (op X₁))⦄ 
 
 variable {ι : Type t} {S : C} {X : ι → C} (f : ∀ j, X j ⟶ S)
 
-/-- The `i`-th projection of descent data for the product. -/
+/-- The {lean}`i`-th projection of descent data for the product. -/
 @[simps]
 def descentDataπ (i : I) : (pi F).DescentData f ⥤ (F i).DescentData f where
   obj D :=
@@ -132,7 +140,7 @@ lemma toDescentData_obj_hom_apply (M : (pi F).obj (.mk (op S))) ⦃Y : C⦄ (q :
   rw [comp_apply', mapComp'_inv_app_apply, mapComp'_hom_app_apply]
   rfl
 
-/-- Under `descentDataEquiv`, the descent functor of the product is the product of the descent
+/-- Under {name}`descentDataEquiv`, the descent functor of the product is the product of the descent
 functors of the factors. -/
 @[simps!]
 def toDescentDataCompDescentDataEquivIso :
@@ -151,14 +159,14 @@ def toDescentDataCompDescentDataEquivIso :
 
 variable {f}
 
-/-- If the descent functors of all the `F i` along a family of morphisms are fully faithful, so
+/-- If the descent functors of all the $`F(i)` along a family of morphisms are fully faithful, so
 is the descent functor of the product. -/
 noncomputable def fullyFaithfulToDescentData (hF : ∀ i, ((F i).toDescentData f).FullyFaithful) :
     ((pi F).toDescentData f).FullyFaithful :=
   ((Functor.FullyFaithful.pi hF).comp (descentDataEquiv f).fullyFaithfulInverse).ofIso
     (Iso.isoCompInverse (toDescentDataCompDescentDataEquivIso f)).symm
 
-/-- If the descent functors of all the `F i` along a family of morphisms are essentially
+/-- If the descent functors of all the $`F(i)` along a family of morphisms are essentially
 surjective, so is the descent functor of the product. -/
 lemma essSurj_toDescentData [∀ i, ((F i).toDescentData f).EssSurj] :
     ((pi F).toDescentData f).EssSurj :=

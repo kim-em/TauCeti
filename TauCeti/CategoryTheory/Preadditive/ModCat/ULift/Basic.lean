@@ -9,18 +9,24 @@ public import Mathlib.Algebra.Category.Grp.Ulift
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Restriction
 
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe lifting for modules over a preadditive category
 
-The universe lift of a module applies Mathlib's additive group universe lift at every object.
-The values of a lifted module are identified with the original values by
-`TauCeti.ModCat.uliftFunctorObjEquiv`, which intertwines the two actions.
-The essential image of the lift consists of the modules whose values fit in the smaller universe
-and is closed under quotients. Restricting a lifted representable along `AsSmall.down`
-gives the corresponding representable over `AsSmall`.
-Mathlib's `Functor.essImage.liftFunctor` assembles these small values into a module, and
-`Functor.essImage.liftFunctorCompIso` identifies its lift with the original module.
+The universe lift of a module applies Mathlib's additive group universe lift at every object. The
+values of a lifted module are identified with the original values by
+{forward}`TauCeti.ModCat.uliftFunctorObjEquiv`, which intertwines the two actions. The essential
+image of the lift consists of the modules whose values fit in the smaller universe and is closed
+under quotients. Restricting a lifted representable along
+{name (full := CategoryTheory.AsSmall.down)}`AsSmall.down` gives the corresponding representable
+over {forward_lean (ns := CategoryTheory.Equivalence)}`AsSmall`. Mathlib's
+{name (full := CategoryTheory.Functor.essImage.liftFunctor)}`Functor.essImage.liftFunctor` assembles
+these small values into a module, and
+{name (full := CategoryTheory.Functor.essImage.liftFunctorCompIso)}`Functor.essImage.liftFunctorCompIso`
+identifies its lift with the original module.
 -/
 
 public section
@@ -101,7 +107,7 @@ def uliftFunctorCompιIso :
   unfold uliftFunctor
   exact ObjectProperty.liftCompιIso _ _ _
 
-/-- Replacing the lift parameter `t` by `max t w`, where `w` is the original module-value
+/-- Replacing the lift parameter $`t` by $`\max(t, w)`, where $`w` is the original module-value
 universe, gives a naturally isomorphic lift. The comparison acts by down and then up. -/
 def uliftFunctorMaxIso :
     uliftFunctor.{w, v, u, max t w} (C := C) ≅ uliftFunctor.{w, v, u, t} :=
@@ -216,8 +222,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- Restricting the lift of a representable to `AsSmall` gives the representable at
-the corresponding object. Its inverse lifts the hom-set map of `AsSmall.down`. -/
+/-- Restricting the lift of a representable to {name}`AsSmall` gives the representable at
+the corresponding object. Its inverse lifts the hom-set map of {name}`AsSmall.down`. -/
 noncomputable def restrictAsSmallUliftYonedaIso :
     (AsSmall.down : AsSmall.{t} C ⥤ C) ⋙
         (yoneda C ⋙ uliftFunctor.{v, v, u, max t u} ⋙
@@ -234,7 +240,8 @@ noncomputable def restrictAsSmallUliftYonedaIso :
     (fun f ↦ ObjectProperty.hom_ext _ (NatTrans.ext (funext fun _ ↦
       AddCommGrpCat.ext fun g ↦ congrArg ULift.up (AsSmall.down.map_comp g f))))).symm
 
-/-- In the pointwise lift, the inverse comparison applies `AsSmall.down` and lifts the result. -/
+/-- In the pointwise lift, the inverse comparison applies {name}`AsSmall.down` and lifts the result.
+-/
 @[simp, reassoc]
 theorem restrictAsSmallUliftYonedaIso_inv_hom_app_comp_uliftFunctorCompιIso
     (X : AsSmall.{t} C) (Y : (AsSmall.{t} C)ᵒᵖ) :

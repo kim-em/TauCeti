@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian bandings of gerbes and band-preserving transformations
@@ -60,10 +63,11 @@ the restriction of a transformation compatible with `φ` is compatible with the 
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1, Remark 31.2 and Theorem 31.7
-* [Michael Groechenig, Dimitri Wyss and Paul Ziegler, *Mirror symmetry for moduli of Higgs
-  bundles via p-adic integration*](https://doi.org/10.1007/s00222-020-00957-8),
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1, Remark 31.2 and
+  Theorem 31.7
+* [Michael Groechenig, Dimitri Wyss and Paul Ziegler, _Mirror symmetry for moduli of Higgs
+  bundles via p-adic integration_](https://doi.org/10.1007/s00222-020-00957-8),
   Definition 2.6 and Section 2.2.1
 -/
 
@@ -77,23 +81,24 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An `A`-banding of a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, for a sheaf of abelian
-groups `A` on `(C, J)`: group isomorphisms `A(U) ≃* Aut x` for every object `U` of `C` and every
-object `x` of the fibre of `F` over `U`, compatible with pullback along every arrow `V ⟶ U` and
-with conjugation along every isomorphism `x ≅ y` (Olsson, Definition 31.1 and Remark 31.2). The
-additive group `A(U)` enters through `Multiplicative`. -/
+/-- An {lean}`A`-banding of a pseudofunctor {lean}`F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, for a sheaf of
+abelian groups {lean}`A` on $`(C, J)`: group isomorphisms $`A(U) \simeq_{*} \operatorname{Aut} x`
+for every object $`U` of {lean}`C` and every object $`x` of the fibre of {lean}`F` over $`U`,
+compatible with pullback along every arrow $`V \longrightarrow U` and with conjugation along every
+isomorphism $`x \cong y` (Olsson, Definition 31.1 and Remark 31.2). The additive group $`A(U)`
+enters through {name}`Multiplicative`. -/
 structure AbelianBanding (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) (J : GrothendieckTopology C)
     (A : Sheaf J AddCommGrpCat.{w}) where
-  /-- The identification of the coefficients over `U` with the automorphisms of `x`. -/
+  /-- The identification of the coefficients over {lean}`U` with the automorphisms of {lean}`x`. -/
   mulEquiv (U : C) (x : F.obj (.mk (op U))) : Multiplicative (A.obj.obj (op U)) ≃* Aut x
-  /-- Pullback along `f : V ⟶ U` sends the band automorphism of `a` to the band automorphism of
-  the restriction of `a` to `V`. -/
+  /-- Pullback along $`f : V \longrightarrow U` sends the band automorphism of {lean}`a` to the band
+  automorphism of the restriction of {lean}`a` to {lean}`V`. -/
   mapAut_mulEquiv {U V : C} (f : V ⟶ U) (x : F.obj (.mk (op U)))
       (a : Multiplicative (A.obj.obj (op U))) :
     (F.map f.op.toLoc).toFunctor.mapAut x (mulEquiv U x a) =
       mulEquiv V ((F.map f.op.toLoc).toFunctor.obj x) (.ofAdd (A.obj.map f.op a.toAdd))
-  /-- Conjugation along an isomorphism `x ≅ y` sends the band automorphism of `a` at `x` to the
-  band automorphism of `a` at `y`. -/
+  /-- Conjugation along an isomorphism $`x \cong y` sends the band automorphism of {lean}`a` at
+  {lean}`x` to the band automorphism of {lean}`a` at {lean}`y`. -/
   autMulEquivOfIso_mulEquiv {U : C} {x y : F.obj (.mk (op U))} (e : x ≅ y)
       (a : Multiplicative (A.obj.obj (op U))) :
     Aut.autMulEquivOfIso e (mulEquiv U x a) = mulEquiv U y a
@@ -117,8 +122,8 @@ lemma ext {b b' : F.AbelianBanding J A}
     exact MulEquiv.ext (h U x)
   rfl
 
-/-- Pullback along `f : V ⟶ U` sends the band automorphism of `a` to the band automorphism of the
-restriction of `a`, stated on the underlying morphisms. -/
+/-- Pullback along $`f : V \longrightarrow U` sends the band automorphism of {lean}`a` to the band
+automorphism of the restriction of {lean}`a`, stated on the underlying morphisms. -/
 @[simp, reassoc]
 lemma map_mulEquiv_hom {U V : C} (f : V ⟶ U) (x : F.obj (.mk (op U)))
     (a : Multiplicative (A.obj.obj (op U))) :
@@ -127,9 +132,9 @@ lemma map_mulEquiv_hom {U V : C} (f : V ⟶ U) (x : F.obj (.mk (op U)))
         (.ofAdd (A.obj.map f.op a.toAdd))).asIso.hom :=
   congr($(b.mapAut_mulEquiv f x a).asIso.hom)
 
-/-- The band automorphisms commute with every isomorphism of the fibre: for `e : x ≅ y`, the
-band automorphism of `a` at `x` followed by `e` is `e` followed by the band automorphism of `a`
-at `y`. -/
+/-- The band automorphisms commute with every isomorphism of the fibre: for $`e : x \cong y`, the
+band automorphism of {lean}`a` at {lean}`x` followed by {lean}`e` is {lean}`e` followed by the band
+automorphism of {lean}`a` at {lean}`y`. -/
 @[reassoc]
 lemma mulEquiv_hom_comp {U : C} {x y : F.obj (.mk (op U))} (e : x ≅ y)
     (a : Multiplicative (A.obj.obj (op U))) :
@@ -139,16 +144,16 @@ lemma mulEquiv_hom_comp {U : C} {x y : F.obj (.mk (op U))} (e : x ≅ y)
   rw [← h]
   simp
 
-/-- **Band automorphisms are natural** when the fibres are groupoids: for every fibre arrow
-`f : x ⟶ y`, `f ≫ b(U, y)(a) = b(U, x)(a) ≫ f`. -/
+/-- *Band automorphisms are natural* when the fibres are groupoids: for every fibre arrow
+$`f : x \longrightarrow y`, $`f \gg b(U, y)(a) = b(U, x)(a) \gg f`. -/
 @[reassoc]
 lemma mulEquiv_hom_naturality {U : C} [IsGroupoid (F.obj (.mk (op U)))]
     {x y : F.obj (.mk (op U))} (f : x ⟶ y) (a : Multiplicative (A.obj.obj (op U))) :
     f ≫ (b.mulEquiv U y a).asIso.hom = (b.mulEquiv U x a).asIso.hom ≫ f :=
   (b.mulEquiv_hom_comp (asIso f) a).symm
 
-/-- Conjugation by an isomorphism `e : x ≅ y` sends the band automorphism of `a` at `x` to the
-band automorphism of `a` at `y`, stated on the underlying morphisms. -/
+/-- Conjugation by an isomorphism $`e : x \cong y` sends the band automorphism of {lean}`a` at
+{lean}`x` to the band automorphism of {lean}`a` at {lean}`y`, stated on the underlying morphisms. -/
 @[reassoc (attr := simp)]
 lemma inv_comp_mulEquiv_hom_comp {U : C} {x y : F.obj (.mk (op U))} (e : x ≅ y)
     (a : Multiplicative (A.obj.obj (op U))) :
@@ -179,15 +184,18 @@ theorem aut_ext {U : C} {x : F.obj (.mk (op U))} {R : Sieve U} (hR : R ∈ J U)
   rw [b.mapAut_mulEquiv, b.mapAut_mulEquiv] at h'
   exact congrArg Multiplicative.toAdd ((b.mulEquiv V _).injective h')
 
-/-- The restriction of an `A`-banding of `F` to the slice site `(Over U, J.over U)`: the
-`A.over U`-banding of the restriction `F.over U` that identifies, for `X : Over U` and an object
-`x` of the fibre of `F` over `X.left`, the coefficients `A(X.left)` with `Aut x` through `b`. -/
+/-- The restriction of an {lean}`A`-banding of {lean}`F` to the slice site
+{lean}`(Over U, J.over U)`: the {lean}`A.over U`-banding of the restriction {lean}`F.over U` that
+identifies, for $`X` an object of {lean}`Over U` and an object $`x` of the fibre of {lean}`F` over
+{name}`CategoryTheory.Comma.left` of $`X`, the coefficients of $`A` at
+{name}`CategoryTheory.Comma.left` of $`X` with $`\operatorname{Aut} x` through {lean}`b`. -/
 def over (U : C) : (F.over U).AbelianBanding (J.over U) (A.over U) where
   mulEquiv X x := b.mulEquiv X.left x
   mapAut_mulEquiv g x a := b.mapAut_mulEquiv g.left x a
   autMulEquivOfIso_mulEquiv e a := b.autMulEquivOfIso_mulEquiv e a
 
-/-- The restricted banding `b.over U` at `X : Over U` is the banding `b` at `X.left`. -/
+/-- The restricted banding {lean}`b.over U` at {lean}`X : Over U` is the banding {lean}`b` at
+{lean}`X.left`. -/
 @[simp]
 lemma over_mulEquiv (U : C) (X : Over U) (x : (F.over U).obj (.mk (op X))) :
     (b.over U).mulEquiv X x = b.mulEquiv X.left x :=
@@ -195,13 +203,14 @@ lemma over_mulEquiv (U : C) (X : Over U) (x : (F.over U).obj (.mk (op X))) :
 
 end AbelianBanding
 
-/-- A strong transformation `η : F ⟶ G` between pseudofunctors with `A`-bandings `bF` and `bG`
-preserves the bands if each component functor `η_U` sends the band automorphism of a
-coefficient `a` at `x` to the band automorphism of `a` at `η_U x` (Olsson, Definition 31.1). -/
+/-- A strong transformation $`\eta : F \longrightarrow G` between pseudofunctors with
+{lean}`A`-bandings {lean}`bF` and {lean}`bG` preserves the bands if each component functor $`\eta_U`
+sends the band automorphism of a coefficient $`a` at $`x` to the band automorphism of $`a` at
+$`\eta_U x` (Olsson, Definition 31.1). -/
 class BandPreserving {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {J : GrothendieckTopology C}
     {A : Sheaf J AddCommGrpCat.{w}} (bF : F.AbelianBanding J A) (bG : G.AbelianBanding J A)
     (η : StrongTrans F G) : Prop where
-  /-- The component functors carry the band of `F` to the band of `G`. -/
+  /-- The component functors carry the band of {lean}`F` to the band of {lean}`G`. -/
   mapAut_mulEquiv (U : C) (x : F.obj (.mk (op U))) (a : Multiplicative (A.obj.obj (op U))) :
     (η.app (.mk (op U))).toFunctor.mapAut x (bF.mulEquiv U x a) =
       bG.mulEquiv U ((η.app (.mk (op U))).toFunctor.obj x) a
@@ -230,23 +239,26 @@ instance id : BandPreserving bF bF (StrongTrans.id F) where
     rfl
 
 open scoped Pseudofunctor.StrongTrans in
-/-- The restriction of a band-preserving transformation `η` to the slice site over `U`, the
-whiskering of `η` by `(Over.forget U).op`, preserves the restricted bands. -/
+/-- The restriction of a band-preserving transformation {lean}`η` to the slice site over {lean}`U`,
+the whiskering of {lean}`η` by {lean}`(Over.forget U).op`, preserves the restricted bands. -/
 instance over (η : F ⟶ G) [BandPreserving bF bG η] (U : C) :
     BandPreserving (bF.over U) (bG.over U) ((Over.forget U).op.toPseudofunctor.whiskerLeft η) where
   mapAut_mulEquiv X x a := BandPreserving.mapAut_mulEquiv (bG := bG) (η := η) X.left x a
 
 end BandPreserving
 
-/-- A strong transformation `η : F ⟶ G` from a pseudofunctor with an `A`-banding `bF` to one with
-a `B`-banding `bG` is compatible with a morphism `φ : A ⟶ B` of sheaves of abelian groups if each
-component functor `η_U` sends the band automorphism of a coefficient `a` at `x` to the band
-automorphism of `φ a` at `η_U x`; these are the morphisms along which the band is changed in
-Olsson, Theorem 31.7. For `φ` the identity this is `BandPreserving` (`bandCompatible_id_iff`). -/
+/-- A strong transformation $`\eta : F \longrightarrow G` from a pseudofunctor with an
+{lean}`A`-banding {lean}`bF` to one with a {lean}`B`-banding {lean}`bG` is compatible with a
+morphism $`\varphi : A \longrightarrow B` of sheaves of abelian groups if each component functor
+$`\eta_U` sends the band automorphism of a coefficient $`a` at $`x` to the band automorphism of
+$`\varphi a` at $`\eta_U x`; these are the morphisms along which the band is changed in Olsson,
+Theorem 31.7. For {lean}`φ` the identity this is {name}`BandPreserving`
+({forward}`bandCompatible_id_iff`). -/
 class BandCompatible {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {J : GrothendieckTopology C}
     {A B : Sheaf J AddCommGrpCat.{w}} (φ : A ⟶ B) (bF : F.AbelianBanding J A)
     (bG : G.AbelianBanding J B) (η : StrongTrans F G) : Prop where
-  /-- The component functors carry the band of `F` to the band of `G` along `φ`. -/
+  /-- The component functors carry the band of {lean}`F` to the band of {lean}`G` along {lean}`φ`.
+-/
   mapAut_mulEquiv (U : C) (x : F.obj (.mk (op U))) (a : Multiplicative (A.obj.obj (op U))) :
     (η.app (.mk (op U))).toFunctor.mapAut x (bF.mulEquiv U x a) =
       bG.mulEquiv U ((η.app (.mk (op U))).toFunctor.obj x) (.ofAdd (φ.hom.app (op U) a.toAdd))
@@ -257,8 +269,8 @@ variable {F G H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {J : Grothendieck
   {A B D : Sheaf J AddCommGrpCat.{w}} {bF : F.AbelianBanding J A}
 
 variable (bG : G.AbelianBanding J B) in
-/-- A transformation compatible with `φ` carries band automorphisms to band automorphisms along
-`φ`, stated on the underlying morphisms. -/
+/-- A transformation compatible with {lean}`φ` carries band automorphisms to band automorphisms
+along {lean}`φ`, stated on the underlying morphisms. -/
 @[reassoc]
 lemma BandCompatible.map_mulEquiv_hom (φ : A ⟶ B) (η : StrongTrans F G)
     [BandCompatible φ bF bG η] (U : C) (x : F.obj (.mk (op U)))
@@ -269,9 +281,9 @@ lemma BandCompatible.map_mulEquiv_hom (φ : A ⟶ B) (η : StrongTrans F G)
   congr($(BandCompatible.mapAut_mulEquiv (bG := bG) (φ := φ) (η := η) U x a).asIso.hom)
 
 variable (bG : G.AbelianBanding J B) in
-/-- A transformation is compatible with `φ` if and only if its component functors carry the
+/-- A transformation is compatible with {lean}`φ` if and only if its component functors carry the
 underlying morphisms of band automorphisms to the underlying morphisms of the band automorphisms
-of their images along `φ`. -/
+of their images along {lean}`φ`. -/
 lemma bandCompatible_iff_map_mulEquiv_hom (φ : A ⟶ B) (η : StrongTrans F G) :
     BandCompatible φ bF bG η ↔ ∀ (U : C) (x : F.obj (.mk (op U)))
       (a : Multiplicative (A.obj.obj (op U))),
@@ -282,7 +294,7 @@ lemma bandCompatible_iff_map_mulEquiv_hom (φ : A ⟶ B) (η : StrongTrans F G) 
     rw [Functor.mapAut_apply_asIso]
     exact h U x a⟩⟩
 
-/-- A transformation is compatible with the identity of `A` if and only if it preserves the
+/-- A transformation is compatible with the identity of {lean}`A` if and only if it preserves the
 bands. -/
 @[simp]
 lemma bandCompatible_id_iff {bG : G.AbelianBanding J A} (η : StrongTrans F G) :
@@ -306,8 +318,8 @@ instance BandPreserving.bandCompatible {bG : G.AbelianBanding J A} (η : StrongT
 
 open scoped Pseudofunctor.StrongTrans in
 variable (bG : G.AbelianBanding J B) {bH : H.AbelianBanding J D} in
-/-- The composite of a transformation compatible with `φ` and one compatible with `ψ` is
-compatible with `φ ≫ ψ`. -/
+/-- The composite of a transformation compatible with {lean}`φ` and one compatible with {lean}`ψ` is
+compatible with $`\varphi \gg \psi`. -/
 lemma BandCompatible.comp (φ : A ⟶ B) (ψ : B ⟶ D) (η : F ⟶ G) (θ : G ⟶ H)
     [BandCompatible φ bF bG η] [BandCompatible ψ bG bH θ] :
     BandCompatible (φ ≫ ψ) bF bH (η ≫ θ) where
@@ -321,8 +333,8 @@ lemma BandCompatible.comp (φ : A ⟶ B) (ψ : B ⟶ D) (η : F ⟶ G) (θ : G �
 open scoped Pseudofunctor.StrongTrans in
 variable {bG : G.AbelianBanding J B} (bH : H.AbelianBanding J D) in
 /-- Compatibility with morphisms of bands is reflected by postcomposition with faithful components:
-if `θ` has faithful components and is compatible with `ψ`, and `η ≫ θ` is compatible with `φ ≫ ψ`,
-then `η` is compatible with `φ`. -/
+if {lean}`θ` has faithful components and is compatible with {lean}`ψ`, and $`\eta \gg \theta` is
+compatible with $`\varphi \gg \psi`, then {lean}`η` is compatible with {lean}`φ`. -/
 lemma BandCompatible.of_comp_faithful (φ : A ⟶ B) (ψ : B ⟶ D) (η : F ⟶ G) (θ : G ⟶ H)
     (hθ : ∀ U : C, (θ.app (.mk (op U))).toFunctor.Faithful)
     [BandCompatible ψ bG bH θ] [BandCompatible (φ ≫ ψ) bF bH (η ≫ θ)] :
@@ -348,9 +360,9 @@ lemma BandPreserving.comp (η : F ⟶ G) (θ : G ⟶ H) [BandPreserving bF bG η
 
 open scoped Pseudofunctor.StrongTrans in
 variable {bG : G.AbelianBanding J B} in
-/-- Compatibility with `φ` transfers along an isomorphism of strong transformations: the
-components of an isomorphism `η ≅ θ` conjugate the images of band automorphisms under `η` to those
-under `θ`, and band automorphisms are invariant under conjugation. -/
+/-- Compatibility with {lean}`φ` transfers along an isomorphism of strong transformations: the
+components of an isomorphism $`\eta \cong \theta` conjugate the images of band automorphisms under
+{lean}`η` to those under {lean}`θ`, and band automorphisms are invariant under conjugation. -/
 lemma BandCompatible.of_iso {φ : A ⟶ B} {η θ : F ⟶ G} (e : η ≅ θ) [BandCompatible φ bF bG η] :
     BandCompatible φ bF bG θ where
   mapAut_mulEquiv U x a := by
@@ -372,8 +384,9 @@ lemma bandCompatible_iff_of_iso {φ : A ⟶ B} {η θ : F ⟶ G} (e : η ≅ θ)
 
 open scoped Pseudofunctor.StrongTrans in
 variable {bG : G.AbelianBanding J B} in
-/-- The restriction of a transformation `η` compatible with `φ` to the slice site over `U`, the
-whiskering of `η` by `(Over.forget U).op`, is compatible with the restriction of `φ`. -/
+/-- The restriction of a transformation {lean}`η` compatible with {lean}`φ` to the slice site over
+{lean}`U`, the whiskering of {lean}`η` by {lean}`(Over.forget U).op`, is compatible with the
+restriction of {lean}`φ`. -/
 instance BandCompatible.over (φ : A ⟶ B) (η : F ⟶ G) [BandCompatible φ bF bG η] (U : C) :
     BandCompatible ((J.overPullback _ U).map φ) (bF.over U) (bG.over U)
       ((Over.forget U).op.toPseudofunctor.whiskerLeft η) where

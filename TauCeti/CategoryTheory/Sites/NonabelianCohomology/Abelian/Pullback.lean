@@ -7,22 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian sheaves as sheaves of groups under pullback
 
-Viewing an abelian sheaf as a sheaf of groups (`CategoryTheory.abelianSheafToGrpSheaf`) commutes
-with pushforward along a continuous functor `u : C ⥤ D`
-(`CategoryTheory.abelianSheafToGrpSheafPushforwardIso`). When the pushforward of abelian sheaves
-has a left adjoint `u^*`, the unit `F ⟶ u_* u^* F` therefore gives a morphism from the sheaf of
-groups underlying `F` to the pushforward of the sheaf of groups underlying `u^* F`, natural in
-`F`. Pulling back torsors along it compares torsor classes of `F` and of `u^* F`.
+Viewing an abelian sheaf as a sheaf of groups ({name}`CategoryTheory.abelianSheafToGrpSheaf`)
+commutes with pushforward along a continuous functor $`u : C \to D`
+({name}`CategoryTheory.abelianSheafToGrpSheafPushforwardIso`). When the pushforward of abelian
+sheaves has a left adjoint $`u^*`, the unit $`F \to u_* u^* F` therefore gives a morphism from the
+sheaf of groups underlying $`F` to the pushforward of the sheaf of groups underlying $`u^* F`,
+natural in $`F`. Pulling back torsors along it compares torsor classes of $`F` and of $`u^* F`.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.abelianSheafToGrpSheafUnit u J K`: the unit `F ⟶ u_* u^* F` on the
-  underlying sheaves of groups, as a natural transformation, with
-  `CategoryTheory.Functor.abelianSheafToGrpSheafUnit_app_hom_app` computing it on sections.
+* {forward}`CategoryTheory.Functor.abelianSheafToGrpSheafUnit` applied to $`u`, $`J` and $`K`: the
+  unit $`F \to u_* u^* F` on the underlying sheaves of groups, as a natural transformation, with
+  {forward}`CategoryTheory.Functor.abelianSheafToGrpSheafUnit_app_hom_app` computing it on sections.
 -/
 
 public noncomputable section
@@ -41,11 +44,11 @@ namespace Functor
 variable (u : C ⥤ D) [u.IsContinuous J K]
   [(u.sheafPushforwardContinuous AddCommGrpCat.{w} J K).IsRightAdjoint]
 
-/-- The unit `F ⟶ u_* u^* F` of the adjunction `u^* ⊣ u_*` on abelian sheaves, as a natural
-transformation from the sheaf of groups underlying `F` to the pushforward of the sheaf of groups
-underlying `u^* F`: the image of the unit under `abelianSheafToGrpSheaf J`, followed by
-`abelianSheafToGrpSheafPushforwardIso`. Use `abelianSheafToGrpSheafUnit_app_hom_app` to compute
-it. -/
+/-- The unit $`F \to u_* u^* F` of the adjunction $`u^* \dashv u_*` on abelian sheaves, as a natural
+transformation from the sheaf of groups underlying $`F` to the pushforward of the sheaf of groups
+underlying $`u^* F`: the image of the unit under {lean}`abelianSheafToGrpSheaf J`, followed by
+{name}`abelianSheafToGrpSheafPushforwardIso`. Use {forward}`abelianSheafToGrpSheafUnit_app_hom_app`
+to compute it. -/
 def abelianSheafToGrpSheafUnit :
     abelianSheafToGrpSheaf J ⟶ u.sheafPullback AddCommGrpCat.{w} J K ⋙
       abelianSheafToGrpSheaf K ⋙ u.sheafPushforwardContinuous GrpCat.{w} J K :=
@@ -54,8 +57,10 @@ def abelianSheafToGrpSheafUnit :
     whiskerLeft (u.sheafPullback AddCommGrpCat.{w} J K)
       (abelianSheafToGrpSheafPushforwardIso J K u).hom
 
-/-- The unit `F ⟶ u_* u^* F` on the underlying sheaves of groups applies the unit to sections.
-(Not `@[simp]`: `simp` rewrites the type of the section through `Functor.comp_obj`.) -/
+/-- The unit $`F \to u_* u^* F` on the underlying sheaves of groups applies the unit to sections.
+(Not {attr}`@[simp]`: {tactic}`simp` rewrites the type of the section through
+{name}`Functor.comp_obj`.)
+-/
 lemma abelianSheafToGrpSheafUnit_app_hom_app (F : Sheaf J AddCommGrpCat.{w}) (U : Cᵒᵖ)
     (a : Multiplicative (F.obj.obj U)) :
     ((u.abelianSheafToGrpSheafUnit J K).app F).hom.app U (abelianSheafToGrpSheafObjEquiv F U a) =

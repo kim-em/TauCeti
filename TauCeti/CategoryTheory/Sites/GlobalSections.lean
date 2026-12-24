@@ -11,22 +11,25 @@ public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import TauCeti.CategoryTheory.Sites.ConstantSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections: additivity, linearity and the terminal restriction
 
 Global sections are additive for abelian coefficients: constant sheaves are additive and
-additivity passes to the right adjoint (`CategoryTheory.Sheaf.additive_Γ`). The canonical
+additivity passes to the right adjoint ({forward}`CategoryTheory.Sheaf.additive_Γ`). The canonical
 identification with sections at a terminal object is the actual global-section restriction map,
 with its inverse cancellation formula.
 
-For a linear category `A` of coefficients, the category of `A`-valued sheaves on a site is linear,
-as a full subcategory of the linear category of presheaves. On a site with a terminal object `T`,
-the global sections functor `Sheaf.Γ` is isomorphic to evaluation at `T`
-(`CategoryTheory.Sheaf.ΓNatIsoSheafSections`), so it is linear
-(`CategoryTheory.Sheaf.linear_Γ`). For sheaves of `R`-modules this says that the `R`-module
-structure on global sections is the one induced by the scalar endomorphisms of the sheaf, and it
-makes the right derived functors of global sections `R`-linear.
+For a linear category $`A` of coefficients, the category of $`A`-valued sheaves on a site is linear,
+as a full subcategory of the linear category of presheaves. On a site with a terminal object $`T`,
+the global sections functor {name (full := CategoryTheory.Sheaf.Γ)}`Sheaf.Γ` is isomorphic to
+evaluation at $`T` ({name}`CategoryTheory.Sheaf.ΓNatIsoSheafSections`), so it is linear
+({forward}`CategoryTheory.Sheaf.linear_Γ`). For sheaves of $`R`-modules this says that the
+$`R`-module structure on global sections is the one induced by the scalar endomorphisms of the
+sheaf, and it makes the right derived functors of global sections $`R`-linear.
 -/
 
 public noncomputable section

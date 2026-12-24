@@ -16,98 +16,118 @@ public import TauCeti.CategoryTheory.Sites.Descent.TwoFiberProduct
 public import TauCeti.CategoryTheory.Sites.Descent.Yoneda
 
 import TauCeti.CategoryTheory.Sites.Descent.Gerbe.MorphismPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative gerbes
 
-Let `η : F ⟶ G` be a strong transformation of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` and `J`
-a Grothendieck topology on `C`. Following Stacks, Lemma 8.11.3 and Definition 8.11.4 (06NY), `η`
-is a *relative gerbe* for `J` (`StrongTrans.IsRelativeGerbe`) if
+Let $`\eta : F \longrightarrow G` be a strong transformation of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}` and $`J` a Grothendieck
+topology on $`C`. Following Stacks, Lemma 8.11.3 and Definition 8.11.4 (06NY), $`\eta` is a
+_relative gerbe_ for $`J`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe)}`StrongTrans.IsRelativeGerbe`)
+if
 
-* every object `y` of `G` over `U` lifts along `η` up to isomorphism after pullback along every
-  arrow of some `J`-covering sieve of `U`: `η` is *locally essentially surjective*
-  (`StrongTrans.IsLocallyEssSurj`), and
-* for objects `x`, `x'` of `F` over `U`, every isomorphism `b : η x ≅ η x'` lifts after pullback
-  along every arrow `f : V ⟶ U` of some `J`-covering sieve of `U` to an isomorphism
-  `F(f) x ≅ F(f) x'` whose image under `η` is the pullback `G(f) b`, read through the naturality
-  isomorphisms of `η`. In other words, the maps that `η` induces on the presheaves of
-  isomorphisms are locally surjective.
+* every object $`y` of $`G` over $`U` lifts along $`\eta` up to isomorphism after pullback along
+  every arrow of some $`J`-covering sieve of $`U`: $`\eta` is _locally essentially surjective_
+  ({name (full := CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyEssSurj)}`StrongTrans.IsLocallyEssSurj`),
+  and
+* for objects $`x`, $`x'` of $`F` over $`U`, every isomorphism $`b : \eta x \cong \eta x'` lifts
+  after pullback along every arrow $`f : V \longrightarrow U` of some $`J`-covering sieve of $`U` to
+  an isomorphism $`F(f) x \cong F(f) x'` whose image under $`\eta` is the pullback $`G(f) b`, read
+  through the naturality isomorphisms of $`\eta`. In other words, the maps that $`\eta` induces on
+  the presheaves of isomorphisms are locally surjective.
 
 Local essential surjectivity alone does not suffice: on a nonempty category with the trivial
-topology `⊥`, in which only maximal sieves cover, a relative gerbe is a transformation whose
+topology $`\bot`, in which only maximal sieves cover, a relative gerbe is a transformation whose
 components are essentially surjective and surjective on isomorphisms
-(`StrongTrans.isRelativeGerbe_bot_iff`), and for the inclusion of a proper subgroup `H < G` the
-induced transformation of constant pseudofunctors with fibres the one-object groupoids of `H` and
-of `G` is locally essentially surjective but no relative gerbe
-(`TauCeti.not_isRelativeGerbe_bot_constSingleObjMap_subtype`).
-Every transformation whose components are equivalences, in particular every identity, is a
-relative gerbe.
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_bot_iff)}`StrongTrans.isRelativeGerbe_bot_iff`),
+and for the inclusion of a proper subgroup $`H < G` the induced transformation of constant
+pseudofunctors with fibres the one-object groupoids of $`H` and of $`G` is locally essentially
+surjective but no relative gerbe
+({forward}`TauCeti.not_isRelativeGerbe_bot_constSingleObjMap_subtype`). Every transformation whose
+components are equivalences, in particular every identity, is a relative gerbe.
 
-Conversely, if `F` is a stack, `G` a prestack and the components of `η` are fully faithful, then
-local essential surjectivity descends: `η` is locally essentially surjective exactly when its
-components are essentially surjective, and then they are equivalences of categories
-(`StrongTrans.isLocallyEssSurj_iff_essSurj`, `StrongTrans.isEquivalence_of_isLocallyEssSurj`).
+Conversely, if $`F` is a stack, $`G` a prestack and the components of $`\eta` are fully faithful,
+then local essential surjectivity descends: $`\eta` is locally essentially surjective exactly when
+its components are essentially surjective, and then they are equivalences of categories
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_iff_essSurj)}`StrongTrans.isLocallyEssSurj_iff_essSurj`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_of_isLocallyEssSurj)}`StrongTrans.isEquivalence_of_isLocallyEssSurj`).
 
-Stacks states the equivalent form that the projection of the iso-comma stack of `η` to `G` is a
-gerbe over `G`, for the topology induced from `C`. Here this is tested on each object `y` of `G`
-over `U`: the *relative fibre* `StrongTrans.relativeFiber η y` is the 2-fibre product
-`TauCeti.Stack.twoFiberProduct` of the restriction of `η` to the slice `Over U` with the strong
-transformation `ofPresheaf (yoneda.obj (Over.mk (𝟙 U))) ⟶ G.over U` that the 2-Yoneda lemma
-attaches to `y`. Its objects over `V ⟶ U` are, up to the unique morphism `V ⟶ Over.mk (𝟙 U)`,
-pairs of an object `x` of `F` over `V` and an isomorphism `η x ≅ y|_V`: in the language of fibred
-categories, the 2-fibre product of `η` with the morphism `y : U ⟶ G`, which is the fibre over `y` of
-that projection. When `F` is a stack with groupoid fibres and `G` is a prestack, `η` is a relative
-gerbe exactly when every relative fibre is a gerbe for `J.over U`
-(`StrongTrans.isRelativeGerbe_iff_isGerbe_relativeFiber`). The iso-comma stack itself is not
-constructed here.
+Stacks states the equivalent form that the projection of the iso-comma stack of $`\eta` to $`G` is a
+gerbe over $`G`, for the topology induced from $`C`. Here this is tested on each object $`y` of $`G`
+over $`U`: the _relative fibre_
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.relativeFiber)}`StrongTrans.relativeFiber`
+η y is the 2-fibre product {name}`TauCeti.Stack.twoFiberProduct` of the restriction of $`\eta` to
+the slice $`\operatorname{Over}(U)` with the strong transformation
+$`\operatorname{ofPresheaf}(\operatorname{yoneda}(\operatorname{Over.mk}(\mathbb{1}_U))) \longrightarrow G.\operatorname{over}(U)`
+that the 2-Yoneda lemma attaches to $`y`. Its objects over $`V \longrightarrow U` are, up to the
+unique morphism $`V \longrightarrow \operatorname{Over.mk}(\mathbb{1}_U)`, pairs of an
+object $`x` of $`F` over $`V` and an isomorphism $`\eta x \cong y|_V`: in the language of fibred
+categories, the 2-fibre product of $`\eta` with the morphism $`y : U \longrightarrow G`, which is
+the fibre over $`y` of that projection. When $`F` is a stack with groupoid fibres and $`G` is a
+prestack, $`\eta` is a relative gerbe exactly when every relative fibre is a gerbe for
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` and $`U`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_iff_isGerbe_relativeFiber)}`StrongTrans.isRelativeGerbe_iff_isGerbe_relativeFiber`).
+The iso-comma stack itself is not constructed here.
 
-The relative fibre uses the 2-Yoneda lemma, which needs the morphisms of the fibres of `G` to lie in
-the universe `v` of the morphisms of `C`; this holds for pseudofunctors with values in
-`Cat.{u, u + 1}` on the big site `Over S` of a scheme `S : Scheme.{u}`.
+The relative fibre uses the 2-Yoneda lemma, which needs the morphisms of the fibres of $`G` to lie
+in the universe $`v` of the morphisms of $`C`; this holds for pseudofunctors with values in
+{forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe)}`Cat.{u, u + 1}` on
+the big site $`\operatorname{Over}(S)` of a scheme $`S` in universe $`u`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe`: relative gerbes, extending
-  `StrongTrans.IsLocallyEssSurj` from `Descent/LocallyEssSurj.lean` with the local lifting statement
-  `exists_covering_liftIso`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_of_isGerbe`: every transformation
-  between gerbes is locally essentially surjective.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isGerbe_of_isLocallyEssSurj`: a stack in groupoids
-  receiving a locally essentially surjective transformation from a locally nonempty and locally
-  connected pseudofunctor is a gerbe.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_fullyFaithful`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_isEquivalence`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_id`: locally essentially surjective
-  transformations with fully faithful components, in particular transformations whose components
-  are equivalences, and identities, are relative gerbes.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_iso`: being a relative gerbe is
-  invariant under invertible modifications.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_terminal_lift_of_isLocallyEssSurj`: a
-  pseudofunctor which locally comes from a presheaf with exactly one section over every object is a
-  relative gerbe over the terminal pseudofunctor.
-* `CategoryTheory.Pseudofunctor.StrongTrans.essSurj_of_isLocallyEssSurj`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_iff_essSurj`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_of_isLocallyEssSurj`: for a
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe`: relative gerbes, extending
+  {name (full := CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyEssSurj)}`StrongTrans.IsLocallyEssSurj`
+  from {module}`TauCeti.CategoryTheory.Sites.Descent.LocallyEssSurj` with the local lifting
+  statement
+  {forward (full := CategoryTheory.Pseudofunctor.StrongTrans.IsRelativeGerbe.exists_covering_liftIso)}`exists_covering_liftIso`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_of_isGerbe`: every
+  transformation between gerbes is locally essentially surjective.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isGerbe_of_isLocallyEssSurj`: a stack in
+  groupoids receiving a locally essentially surjective transformation from a locally nonempty and
+  locally connected pseudofunctor is a gerbe.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_fullyFaithful`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_isEquivalence`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_id`: locally essentially
+  surjective transformations with fully faithful components, in particular transformations whose
+  components are equivalences, and identities, are relative gerbes.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_of_iso`: being a relative gerbe
+  is invariant under invertible modifications.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_terminal_lift_of_isLocallyEssSurj`:
+  a pseudofunctor which locally comes from a presheaf with exactly one section over every object is
+  a relative gerbe over the terminal pseudofunctor.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.essSurj_of_isLocallyEssSurj`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_iff_essSurj`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isEquivalence_of_isLocallyEssSurj`: for a
   transformation with fully faithful components from a stack to a prestack, local essential
   surjectivity is essential surjectivity of the components.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_twoFiberProduct_snd`:
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_twoFiberProduct_snd`:
   relative gerbes are stable under arbitrary base change.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_bot_iff`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_bot_iff`: the two notions for the
-  trivial topology.
-* `CategoryTheory.Pseudofunctor.StrongTrans.relativeFiber`: the relative fibre over an object,
-  unfolded to a 2-fibre product by `relativeFiber_def`; it is a stack when `F` is a stack and `G`
-  a prestack (`isStack_relativeFiber`), and its fibre over `V` is a groupoid when that of `F` over
-  `V.left` is (`isGroupoid_relativeFiber_obj`).
-* `CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_iff_isGerbe_relativeFiber`: for `F` a
-  stack with groupoid fibres and `G` a prestack, `η` is a relative gerbe if and only if its
-  relative fibres are gerbes.
-* `MonoidHom.isLocallyEssSurj_constSingleObjMap`,
-  `MonoidHom.isRelativeGerbe_bot_constSingleObjMap_iff`,
-  `TauCeti.not_isRelativeGerbe_bot_constSingleObjMap_subtype`: the transformation
-  `TauCeti.constSingleObjMap` of constant pseudofunctors with one-object fibres induced by a
-  monoid homomorphism `φ` is locally essentially surjective for every topology; for groups and the
-  trivial topology on a nonempty category it is a relative gerbe if and only if `φ` is surjective.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallyEssSurj_bot_iff`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_bot_iff`: the two notions for
+  the trivial topology.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.relativeFiber`: the relative fibre over an
+  object, unfolded to a 2-fibre product by
+  {forward (full := CategoryTheory.Pseudofunctor.StrongTrans.relativeFiber_def)}`relativeFiber_def`;
+  it is a stack when $`F` is a stack and $`G` a prestack
+  ({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isStack_relativeFiber)}`isStack_relativeFiber`),
+  and its fibre over $`V` is a groupoid when that of $`F` over {name}`CategoryTheory.Comma.left` of
+  $`V` is
+  ({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isGroupoid_relativeFiber_obj)}`isGroupoid_relativeFiber_obj`).
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isRelativeGerbe_iff_isGerbe_relativeFiber`: for
+  $`F` a stack with groupoid fibres and $`G` a prestack, $`\eta` is a relative gerbe if and only if
+  its relative fibres are gerbes.
+* {forward}`MonoidHom.isLocallyEssSurj_constSingleObjMap`,
+  {forward}`MonoidHom.isRelativeGerbe_bot_constSingleObjMap_iff`,
+  {forward}`TauCeti.not_isRelativeGerbe_bot_constSingleObjMap_subtype`: the transformation
+  {name}`TauCeti.constSingleObjMap` of constant pseudofunctors with one-object fibres induced by a
+  monoid homomorphism $`\varphi` is locally essentially surjective for every topology; for groups
+  and the trivial topology on a nonempty category it is a relative gerbe if and only if $`\varphi`
+  is surjective.
 
 ## References
 
@@ -126,15 +146,17 @@ namespace CategoryTheory.Pseudofunctor.StrongTrans
 
 variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- A strong transformation `η : F ⟶ G` is a *relative gerbe* for a Grothendieck topology `J`
-(Stacks, Lemma 8.11.3 (2) and Definition 8.11.4 (06NY)) if it is locally essentially surjective
-and, for objects `x`, `x'` of `F` over `U`, every isomorphism `η x ≅ η x'` lifts to an isomorphism
-`F(f) x ≅ F(f) x'` after pullback along every arrow `f` of some covering sieve of `U`. -/
+/-- A strong transformation $`\eta : F \longrightarrow G` is a _relative gerbe_ for a Grothendieck
+topology {lean}`J` (Stacks, Lemma 8.11.3 (2) and Definition 8.11.4 (06NY)) if it is locally
+essentially surjective and, for objects $`x`, $`x'` of {lean}`F` over $`U`, every isomorphism
+$`\eta x \cong \eta x'` lifts to an isomorphism $`F(f) x \cong F(f) x'` after pullback along every
+arrow $`f` of some covering sieve of $`U`. -/
 class IsRelativeGerbe (η : StrongTrans F G) (J : GrothendieckTopology C) : Prop
     extends η.IsLocallyEssSurj J where
-  /-- Every isomorphism `b : η x ≅ η x'` lifts after pullback along every arrow `f : V ⟶ U` of
-  some covering sieve of `U`: there is an isomorphism `a : F(f) x ≅ F(f) x'` whose image under
-  `η` is the pullback `G(f) b`, read through the naturality isomorphisms of `η` at `f`. -/
+  /-- Every isomorphism $`b : \eta x \cong \eta x'` lifts after pullback along every arrow
+  $`f : V \longrightarrow U` of some covering sieve of {lean}`U`: there is an isomorphism
+  $`a : F(f) x \cong F(f) x'` whose image under {lean}`η` is the pullback $`G(f) b`, read through
+  the naturality isomorphisms of {lean}`η` at $`f`. -/
   exists_covering_liftIso {U : C} {x x' : F.obj (.mk (op U))}
     (b : (η.app (.mk (op U))).toFunctor.obj x ≅ (η.app (.mk (op U))).toFunctor.obj x') :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
@@ -145,7 +167,7 @@ class IsRelativeGerbe (η : StrongTrans F G) (J : GrothendieckTopology C) : Prop
 
 variable {J : GrothendieckTopology C} (η : StrongTrans F G)
 
-/-- Local lifting of isomorphisms expressed using `mapPullHom`. -/
+/-- Local lifting of isomorphisms expressed using {name}`mapPullHom`. -/
 theorem exists_covering_liftIso_mapPullHom [η.IsRelativeGerbe J] {U : C}
     {x x' : F.obj (.mk (op U))}
     (b : (η.app (.mk (op U))).toFunctor.obj x ≅ (η.app (.mk (op U))).toFunctor.obj x') :
@@ -157,8 +179,9 @@ theorem exists_covering_liftIso_mapPullHom [η.IsRelativeGerbe J] {U : C}
   obtain ⟨a, ha⟩ := h f hf
   exact ⟨a, (η.mapPullHom_eq_map_iff a.hom ((G.map f.op.toLoc).toFunctor.map b.hom)).2 ha⟩
 
-/-- A strong transformation between gerbes is locally essentially surjective: `F` has objects
-locally, and their images become isomorphic to the restrictions of any object of `G` locally. -/
+/-- A strong transformation between gerbes is locally essentially surjective: {lean}`F` has objects
+locally, and their images become isomorphic to the restrictions of any object of {lean}`G` locally.
+-/
 instance isLocallyEssSurj_of_isGerbe [F.IsGerbe J] [G.IsGerbe J] : η.IsLocallyEssSurj J where
   exists_covering_lift {U} z := by
     obtain ⟨R, hR, hne⟩ := IsGerbe.exists_covering_nonempty (F := F) (J := J) U
@@ -169,8 +192,8 @@ instance isLocallyEssSurj_of_isGerbe [F.IsGerbe J] [G.IsGerbe J] : η.IsLocallyE
     obtain ⟨e⟩ := hiso hf g hg
     exact ⟨_, ⟨η.restrictImageIso g e⟩⟩
 
-/-- **A stack in groupoids receiving a locally essentially surjective transformation from a
-locally nonempty and locally connected pseudofunctor is a gerbe.** The source need not be a stack
+/-- *A stack in groupoids receiving a locally essentially surjective transformation from a
+locally nonempty and locally connected pseudofunctor is a gerbe.* The source need not be a stack
 nor have groupoid fibres; this applies to the unit of a stackification. -/
 theorem isGerbe_of_isLocallyEssSurj [G.IsStack J] [∀ U : C, IsGroupoid (G.obj (.mk (op U)))]
     [η.IsLocallyEssSurj J]
@@ -240,9 +263,10 @@ instance isRelativeGerbe_id (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) :
     (StrongTrans.id F).IsRelativeGerbe J :=
   isRelativeGerbe_of_isEquivalence _ fun _ ↦ Functor.isEquivalence_refl
 
-/-- If a presheaf `P` with exactly one section over every object maps to `F` by a locally
-essentially surjective strong transformation, then `F` is a relative gerbe over the terminal
-pseudofunctor: locally, any two objects of `F` come from the unique section of `P`. -/
+/-- If a presheaf {lean}`P` with exactly one section over every object maps to {lean}`F` by a
+locally essentially surjective strong transformation, then {lean}`F` is a relative gerbe over the
+terminal pseudofunctor: locally, any two objects of {lean}`F` come from the unique section of
+{lean}`P`. -/
 theorem isRelativeGerbe_terminal_lift_of_isLocallyEssSurj {P : Cᵒᵖ ⥤ Type w}
     {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{w, max w w'}} (η : ofPresheaf.{w'} P ⟶ F)
     [η.IsLocallyEssSurj J] [∀ U, Nonempty (P.obj U)] [∀ U, Subsingleton (P.obj U)] :
@@ -323,7 +347,7 @@ theorem isLocallyEssSurj_bot_iff :
 
 /-- For the trivial topology, in which only maximal sieves cover, a strong transformation is a
 relative gerbe if and only if its components are essentially surjective and every isomorphism
-`η x ≅ η x'` is the image of an isomorphism `x ≅ x'`. -/
+$`\eta x \cong \eta x'` is the image of an isomorphism $`x \cong x'`. -/
 theorem isRelativeGerbe_bot_iff :
     η.IsRelativeGerbe ⊥ ↔ (∀ U : C, (η.app (.mk (op U))).toFunctor.EssSurj) ∧
       ∀ (U : C) (x x' : F.obj (.mk (op U)))
@@ -354,10 +378,11 @@ variable [F.IsStack J] [G.IsPrestack J]
   (hη : ∀ U : C, (η.app (.mk (op U))).toFunctor.FullyFaithful)
 include hη
 
-/-- **Local essential surjectivity descends.** If `F` is a stack, `G` a prestack and the
-components of `η : F ⟶ G` are fully faithful, then a locally essentially surjective `η` has
-essentially surjective components: an object of `G` over `U` whose pullbacks along a covering
-sieve are images under `η` is an image under `η` up to isomorphism. -/
+/-- *Local essential surjectivity descends.* If {lean}`F` is a stack, {lean}`G` a prestack and the
+components of $`\eta : F \longrightarrow G` are fully faithful, then a locally essentially
+surjective {lean}`η` has essentially surjective components: an object of {lean}`G` over {lean}`U`
+whose pullbacks along a covering sieve are images under {lean}`η` is an image under {lean}`η` up to
+isomorphism. -/
 theorem essSurj_of_isLocallyEssSurj [η.IsLocallyEssSurj J] (U : C) :
     (η.app (.mk (op U))).toFunctor.EssSurj where
   mem_essImage z := by
@@ -366,14 +391,16 @@ theorem essSurj_of_isLocallyEssSurj [η.IsLocallyEssSurj J] (U : C) :
     exact η.mem_essImage_of_toDescentData _ hη (G.isPrestackFor' R hR).fullyFaithful z
       fun i ↦ h _ i.property
 
-/-- If `F` is a stack, `G` a prestack and the components of `η : F ⟶ G` are fully faithful, then
-`η` is locally essentially surjective if and only if its components are essentially surjective. -/
+/-- If {lean}`F` is a stack, {lean}`G` a prestack and the components of
+$`\eta : F \longrightarrow G` are fully faithful, then {lean}`η` is locally essentially surjective
+if and only if its components are essentially surjective. -/
 theorem isLocallyEssSurj_iff_essSurj :
     η.IsLocallyEssSurj J ↔ ∀ U : C, (η.app (.mk (op U))).toFunctor.EssSurj :=
   ⟨fun _ ↦ essSurj_of_isLocallyEssSurj (J := J) η hη, isLocallyEssSurj_of_essSurj η⟩
 
-/-- If `F` is a stack, `G` a prestack and the components of `η : F ⟶ G` are fully faithful, then
-the components of a locally essentially surjective `η` are equivalences of categories. -/
+/-- If {lean}`F` is a stack, {lean}`G` a prestack and the components of
+$`\eta : F \longrightarrow G` are fully faithful, then the components of a locally essentially
+surjective {lean}`η` are equivalences of categories. -/
 theorem isEquivalence_of_isLocallyEssSurj [η.IsLocallyEssSurj J] (U : C) :
     (η.app (.mk (op U))).toFunctor.IsEquivalence :=
   have := (hη U).full
@@ -392,20 +419,21 @@ variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
 
 attribute [local instance] uliftCategory
 
-/-- The *relative fibre* of `η : F ⟶ G` over an object `y` of `G` over `U`: the 2-fibre product,
-on the slice `Over U`, of the restriction of `η` with the strong transformation
-`ofPresheaf (yoneda.obj (Over.mk (𝟙 U))) ⟶ G.over U` attached to `y` by the 2-Yoneda lemma. Its
-objects over `V : Over U` are triples of an object `x` of `F` over `V.left`, the unique morphism
-`g : V ⟶ Over.mk (𝟙 U)` and an isomorphism `η x ≅ G(g) y`: in the language of fibred categories,
-the 2-fibre product of `η` with the morphism `y : U ⟶ G`. -/
+/-- The _relative fibre_ of $`\eta : F \longrightarrow G` over an object {lean}`y` of {lean}`G` over
+{lean}`U`: the 2-fibre product, on the slice {lean}`Over U`, of the restriction of {lean}`η` with
+the strong transformation {lean}`ofPresheaf (yoneda.obj (Over.mk (𝟙 U))) ⟶ G.over U` attached to
+{lean}`y` by the 2-Yoneda lemma. Its objects over $`V` in {lean}`Over U` are triples of an object
+$`x` of {lean}`F` over {name}`CategoryTheory.Comma.left` of $`V`, the unique morphism $`g` from $`V`
+to {lean}`Over.mk (𝟙 U)` and an isomorphism $`\eta x \cong G(g) y`: in the language of fibred
+categories, the 2-fibre product of {lean}`η` with the morphism $`y : U \longrightarrow G`. -/
 def relativeFiber {U : C} (y : G.obj (.mk (op U))) :
     LocallyDiscrete (Over U)ᵒᵖ ⥤ᵖ Cat.{v, max w' v} :=
   TauCeti.Stack.twoFiberProduct.{w'} ((Over.forget U).op.toPseudofunctor.whiskerLeft η)
     ((G.over U).yonedaPullbackObj (Over.mk (𝟙 U)) y)
 
-/-- The relative fibre of `η` over `y` is the 2-fibre product of the restriction of `η` to the
-slice `Over U` with the strong transformation attached to `y` by the 2-Yoneda lemma; this
-equation gives access to the API of `TauCeti.Stack.twoFiberProduct`. -/
+/-- The relative fibre of {lean}`η` over {lean}`y` is the 2-fibre product of the restriction of
+{lean}`η` to the slice {lean}`Over U` with the strong transformation attached to {lean}`y` by the
+2-Yoneda lemma; this equation gives access to the API of {name}`TauCeti.Stack.twoFiberProduct`. -/
 lemma relativeFiber_def {U : C} (y : G.obj (.mk (op U))) :
     η.relativeFiber y =
       TauCeti.Stack.twoFiberProduct.{w'} ((Over.forget U).op.toPseudofunctor.whiskerLeft η)
@@ -414,8 +442,8 @@ lemma relativeFiber_def {U : C} (y : G.obj (.mk (op U))) :
 
 variable {η} {J : GrothendieckTopology C}
 
-/-- The fibre over `V : Over U` of a relative fibre of a transformation out of `F` is a groupoid
-when the fibre of `F` over `V.left` is. -/
+/-- The fibre over {lean}`V : Over U` of a relative fibre of a transformation out of {lean}`F` is a
+groupoid when the fibre of {lean}`F` over {name}`CategoryTheory.Comma.left` of $`V` is. -/
 instance isGroupoid_relativeFiber_obj {U : C} (y : G.obj (.mk (op U)))
     (V : LocallyDiscrete (Over U)ᵒᵖ) [IsGroupoid (F.obj (.mk (op V.as.unop.left)))] :
     IsGroupoid ((η.relativeFiber y).obj V) :=
@@ -435,7 +463,7 @@ instance isStack_relativeFiber [F.IsStack J] [G.IsPrestack J] {U : C} (y : G.obj
   exact TauCeti.Stack.twoFiberProduct.isStack _ _
 
 /-- A strong transformation whose relative fibres are gerbes is locally essentially surjective:
-the lifts of an object `y` are the local objects of its relative fibre. -/
+the lifts of an object $`y` are the local objects of its relative fibre. -/
 theorem isLocallyEssSurj_of_isGerbe_relativeFiber
     (h : ∀ (U : C) (y : G.obj (.mk (op U))), (η.relativeFiber y).IsGerbe (J.over U)) :
     η.IsLocallyEssSurj J where
@@ -448,8 +476,9 @@ theorem isLocallyEssSurj_of_isGerbe_relativeFiber
     have hg : g.down.as.left = f := by simpa using Over.w g.down.as
     exact ⟨x, ⟨e ≪≫ eqToIso (congrArg (fun k : V ⟶ U ↦ (G.map k.op.toLoc).toFunctor.obj y) hg)⟩⟩
 
-/-- If the relative fibre of `η` over `η x'` is a gerbe, an isomorphism `b : η x ≅ η x'` lifts
-locally, along the local isomorphisms between the objects `(x, b)` and `(x', 𝟙)` of that fibre. -/
+/-- If the relative fibre of {lean}`η` over $`\eta x'` is a gerbe, an isomorphism
+$`b : \eta x \cong \eta x'` lifts locally, along the local isomorphisms between the objects
+$`(x, b)` and $`(x', 𝟙)` of that fibre. -/
 private lemma exists_covering_liftIso_of_isGerbe_relativeFiber {U : C}
     {x x' : F.obj (.mk (op U))}
     [(η.relativeFiber ((η.app (.mk (op U))).toFunctor.obj x')).IsGerbe (J.over U)]
@@ -526,9 +555,10 @@ instance isGerbe_relativeFiber [η.IsRelativeGerbe J] [F.IsStack J] [G.IsPrestac
     obtain ⟨a, ha⟩ := hR' h.left ((Sieve.overEquiv_symm_iff R h).1 hh)
     exact ⟨TauCeti.Stack.twoFiberProduct.mapObjIsoMk _ _ h.op e e' a ha⟩
 
-/-- A strong transformation `η : F ⟶ G` from a stack with groupoid fibres to a prestack is a
-relative gerbe if and only if its relative fibre over every object of `G` is a gerbe (Stacks,
-Lemma 8.11.3 (06NY), with the gerbe condition on the iso-comma stack tested over each object). -/
+/-- A strong transformation $`\eta : F \longrightarrow G` from a stack with groupoid fibres to a
+prestack is a relative gerbe if and only if its relative fibre over every object of {lean}`G` is a
+gerbe (Stacks, Lemma 8.11.3 (06NY), with the gerbe condition on the iso-comma stack tested over each
+object). -/
 theorem isRelativeGerbe_iff_isGerbe_relativeFiber [F.IsStack J] [G.IsPrestack J]
     [∀ U : C, IsGroupoid (F.obj (.mk (op U)))] :
     η.IsRelativeGerbe J ↔
@@ -559,9 +589,9 @@ end Monoid
 
 variable {C : Type u} [Category.{v} C] {M N : Type w} [Group M] [Group N]
 
-/-- On a nonempty category with the trivial topology, the transformation of constant
-pseudofunctors with one-object fibres induced by a group homomorphism `φ` is a relative gerbe if
-and only if `φ` is surjective. -/
+/-- On a nonempty category with the trivial topology, the transformation of constant pseudofunctors
+with one-object fibres induced by a group homomorphism {lean}`φ` is a relative gerbe if and only if
+{lean}`φ` is surjective. -/
 theorem isRelativeGerbe_bot_constSingleObjMap_iff [Nonempty C] (φ : M →* N) :
     StrongTrans.IsRelativeGerbe (constSingleObjMap C φ) ⊥ ↔ Function.Surjective φ := by
   rw [StrongTrans.isRelativeGerbe_bot_iff]
@@ -582,10 +612,10 @@ open CategoryTheory Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- On a nonempty category with the trivial topology, for instance the category with one object
-and only the maximal cover, the transformation of constant pseudofunctors with one-object fibres
-induced by the inclusion of a proper subgroup `H` of `G` is no relative gerbe, although it is
-locally essentially surjective (`MonoidHom.isLocallyEssSurj_constSingleObjMap`). -/
+/-- On a nonempty category with the trivial topology, for instance the category with one object and
+only the maximal cover, the transformation of constant pseudofunctors with one-object fibres induced
+by the inclusion of a proper subgroup {lean}`H` of {lean}`G` is no relative gerbe, although it is
+locally essentially surjective ({name}`MonoidHom.isLocallyEssSurj_constSingleObjMap`). -/
 theorem not_isRelativeGerbe_bot_constSingleObjMap_subtype [Nonempty C] {G : Type w} [Group G]
     {H : Subgroup G} (hH : H ≠ ⊤) :
     ¬ StrongTrans.IsRelativeGerbe (constSingleObjMap C H.subtype) ⊥ := by

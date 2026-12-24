@@ -7,32 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import TauCeti.CategoryTheory.Sites.Hypercover.One
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checking sheaves on a system of stages
 
-Let `F i : C i ⥤ D` be a family of functors from sites `(C i, J i)` to a site `(D, K)`. Suppose
-that every `K`-covering sieve of `X` is refined by the image of a `J i`-`1`-hypercover of some
-`U` that `F i` preserves, after identifying `(F i).obj U` with `X` by an isomorphism. Then a
-presheaf `P` on `D` is a `K`-sheaf as soon as every restriction `(F i).op ⋙ P` is a `J i`-sheaf.
-This is a sufficient criterion, not an equivalence.
+Let $`F(i) : C(i) \to D` be a family of functors from sites $`(C(i), J(i))` to a site $`(D, K)`.
+Suppose that every $`K`-covering sieve of $`X` is refined by the image of a $`J(i)`-$`1`-hypercover
+of some $`U` that $`F(i)` preserves, after identifying $`F(i)(U)` with $`X` by an isomorphism. Then
+a presheaf $`P` on $`D` is a $`K`-sheaf as soon as every restriction $`F(i)^{\mathrm{op}} \ggg P` is
+a $`J(i)`-sheaf. This is a sufficient criterion, not an equivalence.
 
-When the refining covering family has pairwise pullbacks at its stage, its Čech `1`-hypercover
+When the refining covering family has pairwise pullbacks at its stage, its Čech $`1`-hypercover
 supplies the degree-one terms, so it is enough to descend degree-zero covering families whose
-Čech `1`-hypercovers are preserved.
+Čech $`1`-hypercovers are preserved.
 
 ## Main results
 
-* `CategoryTheory.GrothendieckTopology.isSheaf_of_stageOneHypercovers`: the criterion for
-  refining stage `1`-hypercovers.
-* `CategoryTheory.GrothendieckTopology.isSheaf_of_stageCovers`: the criterion for refining stage
-  covering families with pairwise pullbacks.
+* {forward}`CategoryTheory.GrothendieckTopology.isSheaf_of_stageOneHypercovers`: the criterion for
+  refining stage $`1`-hypercovers.
+* {forward}`CategoryTheory.GrothendieckTopology.isSheaf_of_stageCovers`: the criterion for refining
+  stage covering families with pairwise pullbacks.
 
 ## Implementation notes
 
-The proof adapts Mathlib's generating-family criterion `OneHypercoverFamily.isSheaf_iff` and its
-mapped multifork comparison `PreOneHypercover.isLimitMapMultiforkEquiv`, which Mathlib uses for
-`Functor.op_comp_isSheaf_of_preservesOneHypercovers`.
+The proof adapts Mathlib's generating-family criterion
+{name (full := CategoryTheory.GrothendieckTopology.OneHypercoverFamily.isSheaf_iff)}`OneHypercoverFamily.isSheaf_iff`
+and its mapped multifork comparison
+{name (full := CategoryTheory.PreOneHypercover.isLimitMapMultiforkEquiv)}`PreOneHypercover.isLimitMapMultiforkEquiv`,
+which Mathlib uses for
+{name (full := CategoryTheory.Functor.op_comp_isSheaf_of_preservesOneHypercovers)}`Functor.op_comp_isSheaf_of_preservesOneHypercovers`.
 
 ## References
 
@@ -52,11 +58,12 @@ variable {S : Type*} {C : S → Type u} [∀ i, Category.{v} (C i)]
   (K : GrothendieckTopology D) (J : ∀ i, GrothendieckTopology (C i)) (F : ∀ i, C i ⥤ D)
   (P : Dᵒᵖ ⥤ A)
 
-/-- Suppose that for every `K`-covering sieve `R` of `X` there are a stage `i`, an object `U` of
-`C i`, an isomorphism `e : (F i).obj U ≅ X` and a `J i`-`1`-hypercover `E` of `U` that `F i`
-sends to a `K`-`1`-hypercover, such that the degree-zero sieve of the image of `E` lies in the
-pullback of `R` along `e.hom`. If every restriction `(F i).op ⋙ P` is a `J i`-sheaf, then `P` is
-a `K`-sheaf. -/
+/-- Suppose that for every {lean}`K`-covering sieve $`R` of {lean}`X` there are a stage $`i`, an
+object $`U` of $`C(i)`, an isomorphism $`e : F(i)(U) \cong X` and a $`J(i)`-$`1`-hypercover
+{lean}`E` of $`U` that $`F(i)` sends to a {lean}`K`-$`1`-hypercover, such that the degree-zero sieve
+of the image of {lean}`E` lies in the pullback of $`R` along {name}`CategoryTheory.Iso.hom` of $`e`.
+If every restriction $`F(i)^{\mathrm{op}} \ggg P` is a $`J(i)`-sheaf, then {lean}`P` is a
+{lean}`K`-sheaf. -/
 theorem isSheaf_of_stageOneHypercovers
     (covers : ∀ ⦃X : D⦄ (R : Sieve X), R ∈ K X →
       ∃ (i : S) (U : C i) (e : (F i).obj U ≅ X) (E : (J i).OneHypercover.{w} U),
@@ -85,16 +92,18 @@ theorem isSheaf_of_stageOneHypercovers
     ((E.toPreOneHypercover.isLimitMapMultiforkEquiv (F i) P).symm
       (E.isLimitMultifork ⟨_, sheaves i⟩))⟩
 
-/-- Suppose that for every `K`-covering sieve `R` of `X` there are a stage `i`, an object `U` of
-`C i`, an isomorphism `e : (F i).obj U ≅ X` and a `J i`-covering family `E` of `U` with pairwise
-pullbacks, such that `F i` preserves the Čech `1`-hypercover `E.toOneHypercover hE` and the
-image of `E` refines `R` after identifying `(F i).obj U` with `X` along `e`. If every restriction
-`(F i).op ⋙ P` is a `J i`-sheaf, then `P` is a `K`-sheaf. The covering families need not be
-finite.
+/-- Suppose that for every {lean}`K`-covering sieve $`R` of {lean}`X` there are a stage $`i`, an
+object $`U` of $`C(i)`, an isomorphism $`e : F(i)(U) \cong X` and a $`J(i)`-covering family
+{lean}`E` of $`U` with pairwise pullbacks, such that $`F(i)` preserves the Čech $`1`-hypercover
+of {lean}`E` given by {name}`PreZeroHypercover.toOneHypercover` and the image of {lean}`E` refines
+$`R` after identifying $`F(i)(U)` with {lean}`X` along $`e`. If every restriction
+$`F(i)^{\mathrm{op}} \ggg P` is a $`J(i)`-sheaf, then {lean}`P` is a {lean}`K`-sheaf. The covering
+families need not be finite.
 
-This specializes `isSheaf_of_stageOneHypercovers` to the Čech `1`-hypercovers built by
-`PreZeroHypercover.toOneHypercover`, as in the finite affine étale hypercovers of
-`AlgebraicGeometry.Scheme.AffineEtale.finiteOneHypercoverFamily`. -/
+This specializes {name}`isSheaf_of_stageOneHypercovers` to the Čech $`1`-hypercovers built by
+{name}`PreZeroHypercover.toOneHypercover`, as in the finite affine étale hypercovers of
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Etale.Affine.FiniteHypercovers")}`AlgebraicGeometry.Scheme.AffineEtale.finiteOneHypercoverFamily`.
+-/
 theorem isSheaf_of_stageCovers
     (covers : ∀ ⦃X : D⦄ (R : Sieve X), R ∈ K X →
       ∃ (i : S) (U : C i) (e : (F i).obj U ≅ X) (E : PreZeroHypercover.{w} U)

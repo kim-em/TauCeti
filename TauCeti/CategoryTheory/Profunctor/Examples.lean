@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Nat.Defs
 public import TauCeti.CategoryTheory.Profunctor.Center
 
+set_option doc.verso true
+
 /-!
 # A non-flatness witness for profunctors
 
@@ -21,8 +23,8 @@ namespace TauCeti.CategoryTheory.Profunctor
 
 open _root_.CategoryTheory Opposite
 
-/-- The globular endomorphisms of `Profunctor.id` on `SingleObj (Multiplicative ℕ)` do not form a
-subsingleton. -/
+/-- The globular endomorphisms of {name}`Profunctor.id` on {lean}`SingleObj (Multiplicative ℕ)` do
+not form a subsingleton. -/
 theorem not_subsingleton_id_hom_singleObj_multiplicative_nat :
     ¬ Subsingleton (_root_.CategoryTheory.Profunctor.id (C := SingleObj (Multiplicative ℕ)) ⟶
       _root_.CategoryTheory.Profunctor.id) := by

@@ -17,52 +17,65 @@ import TauCeti.CategoryTheory.Exact.Abelian
 import TauCeti.CategoryTheory.Exact.Projective
 import TauCeti.CategoryTheory.Linear.LinearFunctor
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Tor` of the Auslander–Bridger transpose
+# $`\operatorname{Tor}` of the Auslander–Bridger transpose
 
-For a morphism `f : P₁ ⟶ P₀` between finitely generated projective left modules over a
-preadditive category `C` that is essentially small in its hom universe, this file proves the
+For a morphism $`f : P_1 \longrightarrow P_0` between finitely generated projective left modules
+over a preadditive category $`C` that is essentially small in its hom universe, this file proves the
 Auslander–Bridger formula
 
-  `stable Hom(coker f, N) ≃ Tor₁(Tr f, N)`,
+  stable
+  $`\operatorname{Hom}(\operatorname{coker}(f), N) \simeq \operatorname{Tor}_1(\operatorname{Tr} f, N)`,
 
-naturally in the left module `N` (`TauCeti.ModCat.stableHomAddEquivTorTranspose` and
-`TauCeti.ModCat.stableHomAddEquivTorTranspose_naturality`), where `Tr f` is the Auslander–Bridger
-transpose `TauCeti.ModCat.transpose`. Here the stable Hom group is the group of morphisms in the
-projective stable category of `ModCat C`, that is, morphisms modulo those factoring through a
-projective module. Consequently, a finitely presented module `X = coker f` with
-`Tor₁(Tr f, X) = 0` is projective (`TauCeti.ModCat.projective_of_isZero_tor_transpose`): its stable
-endomorphism group vanishes, so `𝟙 X` factors through a projective.
+naturally in the left module $`N` ({forward}`TauCeti.ModCat.stableHomAddEquivTorTranspose` and
+{forward}`TauCeti.ModCat.stableHomAddEquivTorTranspose_naturality`), where $`\operatorname{Tr} f` is
+the Auslander–Bridger transpose {name}`TauCeti.ModCat.transpose`. Here the stable Hom group is the
+group of morphisms in the projective stable category of $`\operatorname{ModCat}(C)`, that is,
+morphisms modulo those factoring through a projective module. Consequently, a finitely presented
+module $`X = \operatorname{coker}(f)` with $`\operatorname{Tor}_1(\operatorname{Tr} f, X) = 0` is
+projective ({forward}`TauCeti.ModCat.projective_of_isZero_tor_transpose`): its stable endomorphism
+group vanishes, so $`\mathbb{1}_X` factors through a projective.
 
-When `C` is linear over a ring `R`, the isomorphism is `R`-linear, with `Tor₁(Tr f, N)`
-computed by the `R`-linear `TauCeti.ModCat.linearTor`
-(`TauCeti.ModCat.stableHomLinearEquivLinearTorTranspose`): both sides are functors of `N`, and on
-each a scalar acts through the image of a scalar multiple of the identity of `N`, so naturality
-gives linearity.
+When $`C` is linear over a ring $`R`, the isomorphism is $`R`-linear, with
+$`\operatorname{Tor}_1(\operatorname{Tr} f, N)` computed by the $`R`-linear
+{name}`TauCeti.ModCat.linearTor` ({forward}`TauCeti.ModCat.stableHomLinearEquivLinearTorTranspose`):
+both sides are functors of $`N`, and on each a scalar acts through the image of a scalar multiple of
+the identity of $`N`, so naturality gives linearity.
 
 ## Proof
 
-Following Krause, choose a short exact sequence `0 ⟶ K ⟶ P ⟶ N ⟶ 0` with `P` projective, and write
-`H(M) = coker(Hom(P₀, M) ⟶ Hom(P₁, M))`. The snake lemma for the three exact rows
-`0 ⟶ Hom(coker f, M) ⟶ Hom(P₀, M) ⟶ Hom(P₁, M) ⟶ H(M) ⟶ 0` (for `M = K, P, N`) gives the
-connecting map `Hom(coker f, N) ⟶ H(K)`, constructed here directly: a map `φ` lifts along
-`P ⟶ N` after composing with `P₀ ⟶ coker f`, and the lift restricted along `f` factors through
-`K`. Its kernel consists of the maps factoring through `P ⟶ N`, that is, through a projective,
-and its image is the kernel of `H(K) ⟶ H(P)`. Since `H(M) ≅ Tr f ⊗_C M` and `Tor₁(Tr f, P) = 0`,
-the long exact sequence of `Tor` in the left module identifies that kernel with `Tor₁(Tr f, N)`
-(`CategoryTheory.ShortComplex.ShortExact.torOneIsoTensorObjKernel`), where the identification
-`H(M) ≅ Tr f ⊗_C M` is `TauCeti.ModCat.transposeTensorObjAddEquiv`.
+Following Krause, choose a short exact sequence
+$`0 \longrightarrow K \longrightarrow P \longrightarrow N \longrightarrow 0` with $`P` projective,
+and write
+$`H(M) = \operatorname{coker}(\operatorname{Hom}(P_0, M) \longrightarrow \operatorname{Hom}(P_1, M))`.
+The snake lemma for the three exact rows
+$`0 \longrightarrow \operatorname{Hom}(\operatorname{coker}(f), M) \longrightarrow \operatorname{Hom}(P_0, M) \longrightarrow \operatorname{Hom}(P_1, M) \longrightarrow H(M) \longrightarrow 0`
+(for $`M = K, P, N`) gives the connecting map
+$`\operatorname{Hom}(\operatorname{coker}(f), N) \longrightarrow H(K)`, constructed here directly: a
+map $`\varphi` lifts along $`P \longrightarrow N` after composing with
+$`P_0 \longrightarrow \operatorname{coker}(f)`, and the lift restricted along $`f` factors through
+$`K`. Its kernel consists of the maps factoring through $`P \longrightarrow N`, that is, through a
+projective, and its image is the kernel of $`H(K) \longrightarrow H(P)`. Since
+$`H(M) \cong \operatorname{Tr} f \otimes_C M` and
+$`\operatorname{Tor}_1(\operatorname{Tr} f, P) = 0`, the long exact sequence of
+$`\operatorname{Tor}` in the left module identifies that kernel with
+$`\operatorname{Tor}_1(\operatorname{Tr} f, N)`
+({name}`CategoryTheory.ShortComplex.ShortExact.torOneIsoTensorObjKernel`), where the identification
+$`H(M) \cong \operatorname{Tr} f \otimes_C M` is {name}`TauCeti.ModCat.transposeTensorObjAddEquiv`.
 
 ## References
 
-* M. Auslander, *Functors and morphisms determined by objects*, in: Representation theory of
+* M. Auslander, _Functors and morphisms determined by objects_, in: Representation theory of
   algebras (Philadelphia, 1976), Lecture Notes in Pure Appl. Math. 37, Dekker, 1978, 1–244,
   Part I, Proposition 3.2, for modules over a ring, and the observation after Proposition 3.3
-  that these isomorphisms are linear over every ring acting on `Tr X`.
-* H. Krause, *A short proof for Auslander's defect formula*, Linear Algebra Appl. 365 (2003),
+  that these isomorphisms are linear over every ring acting on $`\operatorname{Tr} X`.
+* H. Krause, _A short proof for Auslander's defect formula_, Linear Algebra Appl. 365 (2003),
   267–270, proof of the Theorem, pp. 268–269, for the snake lemma argument.
-* W. Crawley-Boevey, *Locally finitely presented additive categories*, Comm. Algebra 22 (1994),
+* W. Crawley-Boevey, _Locally finitely presented additive categories_, Comm. Algebra 22 (1994),
   1641–1674, §1.3, p. 1646, for the formula over functor categories and the projectivity test.
 -/
 
@@ -84,7 +97,8 @@ section Connecting
 
 variable {S S' : ShortComplex (ModCat.{v} C)}
 
-/-- A lift of `P₀ ⟶ coker f ⟶ S.X₃` along the epimorphism `S.g`. -/
+/-- A lift of $`P_0 \longrightarrow \operatorname{coker}(f) \longrightarrow` {lean}`S.X₃` along the
+epimorphism {lean}`S.g`. -/
 private def connectingLift (hS : S.ShortExact) (φ : cokernel f.hom ⟶ S.X₃) : P₀.obj ⟶ S.X₂ :=
   have := hS.epi_g
   Projective.factorThru (cokernel.π f.hom ≫ φ) S.g
@@ -95,7 +109,8 @@ private theorem connectingLift_comp (hS : S.ShortExact) (φ : cokernel f.hom ⟶
   have := hS.epi_g
   Projective.factorThru_comp _ _
 
-/-- The restriction of `connectingLift` along `f`, factored through the kernel `S.f`. -/
+/-- The restriction of {name}`connectingLift` along {lean}`f`, factored through the kernel
+{lean}`S.f`. -/
 private def connectingKer (hS : S.ShortExact) (φ : cokernel f.hom ⟶ S.X₃) : P₁.obj ⟶ S.X₁ :=
   have := hS.mono_f
   hS.exact.lift (f.hom ≫ connectingLift f hS φ) (by simp [connectingLift_comp])
@@ -119,8 +134,9 @@ private theorem mk_connectingKer_eq (hS : S.ShortExact) (φ : cokernel f.hom ⟶
   rw [← cancel_mono S.f]
   simp [Preadditive.leftComp, l, connectingKer_comp, hκ, Preadditive.comp_sub]
 
-/-- The connecting homomorphism of the snake lemma from `Hom(coker f, S.X₃)` to the cokernel of
-precomposition with `f` on `Hom(-, S.X₁)`. -/
+/-- The connecting homomorphism of the snake lemma from
+$`\operatorname{Hom}(\operatorname{coker}(f), X_3)` (with $`X_3` the object {lean}`S.X₃`) to the
+cokernel of precomposition with {lean}`f` on morphisms into {lean}`S.X₁`. -/
 private def connecting (hS : S.ShortExact) :
     (cokernel f.hom ⟶ S.X₃) →+ (P₁.obj ⟶ S.X₁) ⧸ (Preadditive.leftComp S.X₁ f.hom).range where
   toFun φ := connectingKer f hS φ
@@ -137,7 +153,7 @@ private theorem connecting_apply (hS : S.ShortExact) (φ : cokernel f.hom ⟶ S.
     connecting f hS φ = κ :=
   mk_connectingKer_eq f hS φ ψ hψ κ hκ
 
-/-- The kernel of the connecting map consists of the maps lifting along `S.g`. -/
+/-- The kernel of the connecting map consists of the maps lifting along {lean}`S.g`. -/
 private theorem connecting_eq_zero_iff (hS : S.ShortExact) (φ : cokernel f.hom ⟶ S.X₃) :
     connecting f hS φ = 0 ↔ ∃ t : cokernel f.hom ⟶ S.X₂, t ≫ S.g = φ := by
   constructor
@@ -155,7 +171,7 @@ private theorem connecting_eq_zero_iff (hS : S.ShortExact) (φ : cokernel f.hom 
     rw [connecting_apply f hS _ (cokernel.π f.hom ≫ t) (by simp) 0 (by simp),
       QuotientAddGroup.mk_zero]
 
-/-- Every class whose image under `S.f` vanishes is in the image of the connecting map. -/
+/-- Every class whose image under {lean}`S.f` vanishes is in the image of the connecting map. -/
 private theorem exists_connecting_eq (hS : S.ShortExact) (κ : P₁.obj ⟶ S.X₁)
     (hκ : ((κ ≫ S.f : P₁.obj ⟶ S.X₂) :
       (P₁.obj ⟶ S.X₂) ⧸ (Preadditive.leftComp S.X₂ f.hom).range) = 0) :
@@ -195,7 +211,9 @@ private theorem tensor_map_symm_connecting (hS : S.ShortExact) (φ : cokernel f.
     transposeTensorObjAddEquiv_map_symm_mk, connectingKer_comp, QuotientAddGroup.eq_zero_iff]
   exact ⟨connectingLift f hS φ, by simp only [Preadditive.leftComp, AddMonoidHom.mk'_apply]⟩
 
-/-- The map `Hom(coker f, S.X₃) ⟶ Tor₁(Tr f, S.X₃)` whose boundary is the connecting map. -/
+/-- The map from $`\operatorname{Hom}(\operatorname{coker}(f), X_3)` to
+$`\operatorname{Tor}_1(\operatorname{Tr} f, X_3)`, with $`X_3` the object {lean}`S.X₃`, whose
+boundary is the connecting map. -/
 private def toTorTranspose (hS : S.ShortExact) [Projective S.X₂] :
     (cokernel f.hom ⟶ S.X₃) →+ ((tor 1).obj (transpose f)).obj S.X₃ :=
   ((AddCommGrpCat.kernelIsoKer _).inv ≫
@@ -283,9 +301,10 @@ private theorem toTorTranspose_comp (hS : S.ShortExact) (hS' : S'.ShortExact) [P
   rw [connecting_apply f hS φ _ (connectingLift_comp f hS φ) _ (connectingKer_comp f hS φ),
     transposeTensorObjAddEquiv_map_symm_mk, AddEquiv.apply_symm_apply]
 
-/-- **The Auslander–Bridger formula.** For a morphism `f : P₁ ⟶ P₀` of finitely generated
-projective left modules and any left module `N`, the group of morphisms from `coker f` to `N` in
-the projective stable category is isomorphic to `Tor₁(Tr f, N)`. -/
+/-- *The Auslander–Bridger formula.* For a morphism $`f : P_1 \longrightarrow P_0` of finitely
+generated projective left modules and any left module {lean}`N`, the group of morphisms from
+$`\operatorname{coker}(f)` to {lean}`N` in the projective stable category is isomorphic to
+$`\operatorname{Tor}_1(\operatorname{Tr} f, N)`. -/
 def stableHomAddEquivTorTranspose (N : ModCat.{v} C) :
     ((ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj (cokernel f.hom) ⟶
       (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj N) ≃+
@@ -311,11 +330,16 @@ private theorem stableHomAddEquivTorTranspose_map (hS : S.ShortExact) [Projectiv
   rw [Category.comp_id, CategoryTheory.Functor.map_id, AddCommGrpCat.id_apply] at h
   rw [stableHomAddEquivTorTranspose, stableHomAddEquivTorTransposeOfShortExact_map, h]
 
-/-- The Auslander–Bridger isomorphism, followed by the boundary `Tor₁(Tr f, S.X₃) ⟶ Tr f ⊗_C S.X₁`
-of a short exact sequence `0 ⟶ S.X₁ ⟶ S.X₂ ⟶ S.X₃ ⟶ 0` with `S.X₂` projective and by
-`Tr f ⊗_C S.X₁ ≃ coker(Hom(P₀, S.X₁) ⟶ Hom(P₁, S.X₁))`, sends the class of `φ : coker f ⟶ S.X₃`
-to the class of `κ`, for any lift `ψ : P₀ ⟶ S.X₂` of `P₀ ⟶ coker f ⟶ S.X₃` and any
-`κ : P₁ ⟶ S.X₁` with `κ ≫ S.f = f ≫ ψ`. -/
+/-- The Auslander–Bridger isomorphism, followed by the boundary
+$`\operatorname{Tor}_1(\operatorname{Tr} f, X_3) \longrightarrow \operatorname{Tr} f \otimes_C X_1`
+of a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`
+with {lean}`S.X₂` projective and by
+$`\operatorname{Tr} f \otimes_C X_1 \simeq \operatorname{coker}(\operatorname{Hom}(P_0, X_1) \longrightarrow \operatorname{Hom}(P_1, X_1))`,
+sends the class of $`\varphi : \operatorname{coker}(f) \longrightarrow X_3` to the class of
+{lean}`κ`, for any lift {lean}`(ψ : P₀.obj ⟶ S.X₂)` of
+$`P_0 \longrightarrow \operatorname{coker}(f) \longrightarrow` {lean}`S.X₃` and any
+{lean}`(κ : P₁.obj ⟶ S.X₁)` with {lean}`κ ≫ S.f = f.hom ≫ ψ`. -/
 theorem transposeTensorObjAddEquiv_stableHomAddEquivTorTranspose (hS : S.ShortExact)
     [Projective S.X₂] (φ : cokernel f.hom ⟶ S.X₃) (ψ : P₀.obj ⟶ S.X₂)
     (hψ : ψ ≫ S.g = cokernel.π f.hom ≫ φ) (κ : P₁.obj ⟶ S.X₁) (hκ : κ ≫ S.f = f.hom ≫ ψ) :
@@ -349,7 +373,8 @@ theorem stableHomAddEquivTorTranspose_naturality {N N' : ModCat.{v} C} (g : N �
     stableHomAddEquivTorTransposeOfShortExact_map, stableHomAddEquivTorTransposeOfShortExact_map]
   exact toTorTranspose_comp f _ _ α φ
 
-/-- **Projectivity test.** If `Tor₁(Tr f, coker f)` vanishes, then `coker f` is projective. -/
+/-- *Projectivity test.* If $`\operatorname{Tor}_1(\operatorname{Tr} f, \operatorname{coker}(f))`
+vanishes, then $`\operatorname{coker}(f)` is projective. -/
 theorem projective_of_isZero_tor_transpose
     (h : IsZero (((tor 1).obj (transpose f)).obj (cokernel f.hom))) :
     Projective (cokernel f.hom) := by
@@ -366,8 +391,8 @@ variable [EssentiallySmall.{v} C] (R : Type*) [Ring R] [Linear R C]
 
 open scoped TauCeti.ModCat
 
-/-- The Auslander–Bridger isomorphism with values in the `R`-linear `Tor`, as an additive
-isomorphism. -/
+/-- The Auslander–Bridger isomorphism with values in the {lean}`R`-linear $`\operatorname{Tor}`, as
+an additive isomorphism. -/
 private def stableHomAddEquivLinearTorTranspose (N : ModCat.{v} C) :
     ((ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj (cokernel f.hom) ⟶
       (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj N) ≃+
@@ -386,12 +411,13 @@ private theorem stableHomAddEquivLinearTorTranspose_naturality {N N' : ModCat.{v
     stableHomAddEquivTorTranspose_naturality]
   exact NatTrans.naturality_apply ((linearTorForgetIso R 1).app (transpose f)).inv g _
 
-/-- **The Auslander–Bridger formula, `R`-linearly.** For an `R`-linear category `C`, a morphism
-`f : P₁ ⟶ P₀` of finitely generated projective left modules and any left module `N`, the
-`R`-module of morphisms from `coker f` to `N` in the projective stable category is isomorphic to
-the `R`-module `Tor₁(Tr f, N)`. Forgetting the scalars recovers
-`TauCeti.ModCat.stableHomAddEquivTorTranspose`
-(`TauCeti.ModCat.linearTorForgetIso_stableHomLinearEquivLinearTorTranspose`). -/
+/-- *The Auslander–Bridger formula, {lean}`R`-linearly.* For an {lean}`R`-linear category {lean}`C`,
+a morphism $`f : P_1 \longrightarrow P_0` of finitely generated projective left modules and any left
+module {lean}`N`, the {lean}`R`-module of morphisms from $`\operatorname{coker}(f)` to {lean}`N` in
+the projective stable category is isomorphic to the {lean}`R`-module
+$`\operatorname{Tor}_1(\operatorname{Tr} f, N)`. Forgetting the scalars recovers
+{name}`TauCeti.ModCat.stableHomAddEquivTorTranspose`
+({forward}`TauCeti.ModCat.linearTorForgetIso_stableHomLinearEquivLinearTorTranspose`). -/
 def stableHomLinearEquivLinearTorTranspose (N : ModCat.{v} C) :
     ((ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj (cokernel f.hom) ⟶
       (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj N) ≃ₗ[R]
@@ -405,13 +431,14 @@ def stableHomLinearEquivLinearTorTranspose (N : ModCat.{v} C) :
       (fun N ↦ (stableHomAddEquivLinearTorTranspose f R N).toAddMonoidHom)
       (stableHomAddEquivLinearTorTranspose_naturality f R) r φ
 
-/-- The `R`-linear Auslander–Bridger isomorphism has the additive one as underlying function. -/
+/-- The {lean}`R`-linear Auslander–Bridger isomorphism has the additive one as underlying function.
+-/
 private theorem coe_stableHomLinearEquivLinearTorTranspose (N : ModCat.{v} C) :
     ⇑(stableHomLinearEquivLinearTorTranspose f R N) = stableHomAddEquivLinearTorTranspose f R N :=
   AddEquiv.coe_toLinearEquiv _ _
 
-/-- Forgetting the `R`-module structure, the `R`-linear Auslander–Bridger isomorphism is
-`TauCeti.ModCat.stableHomAddEquivTorTranspose`. -/
+/-- Forgetting the {lean}`R`-module structure, the {lean}`R`-linear Auslander–Bridger isomorphism is
+{name}`TauCeti.ModCat.stableHomAddEquivTorTranspose`. -/
 theorem linearTorForgetIso_stableHomLinearEquivLinearTorTranspose (N : ModCat.{v} C)
     (φ : (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj (cokernel f.hom) ⟶
       (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj N) :
@@ -423,7 +450,7 @@ theorem linearTorForgetIso_stableHomLinearEquivLinearTorTranspose (N : ModCat.{v
     Iso.addCommGroupIsoToAddEquiv_symm_apply]
   exact (((linearTorForgetIso R 1).app (transpose f)).app N).inv_hom_id_apply _
 
-/-- The `R`-linear Auslander–Bridger isomorphism is natural in the left module. -/
+/-- The {lean}`R`-linear Auslander–Bridger isomorphism is natural in the left module. -/
 theorem stableHomLinearEquivLinearTorTranspose_naturality {N N' : ModCat.{v} C} (g : N ⟶ N')
     (φ : (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj (cokernel f.hom) ⟶
       (ExactStructure.abelian (ModCat.{v} C)).projectiveStableFunctor.obj N) :

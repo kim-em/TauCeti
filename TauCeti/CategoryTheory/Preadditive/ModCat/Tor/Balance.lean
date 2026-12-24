@@ -10,17 +10,19 @@ public import TauCeti.CategoryTheory.Abelian.LeftDerived.Balance
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Projective
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Basic
 
+set_option doc.verso true
+
 /-!
 # Computing Tor from a projective resolution of the right module
 
-For an essentially small preadditive category, `Tor⁽ᶜ⁾ₙ(G, F)` can be computed using a
-projective resolution of either the right module `G` or the left module `F`. The comparison
-between the two partial derived functors is natural in both modules.
+For an essentially small preadditive category, $`\operatorname{Tor}^{(c)}_n(G, F)` can be computed
+using a projective resolution of either the right module $`G` or the left module $`F`. The
+comparison between the two partial derived functors is natural in both modules.
 
 Tensoring with a projective preserves homology by the preservation of monomorphisms and
-cokernels. This is the exactness used in Mitchell, *Rings with several objects*,
+cokernels. This is the exactness used in Mitchell, _Rings with several objects_,
 Proposition 10.1 and Corollary 10.2. The balance comparison then specializes the generic bifunctor
-balance of `TauCeti.CategoryTheory.Abelian.LeftDerived.Balance` (Weibel, *An Introduction to
+balance of {module}`TauCeti.CategoryTheory.Abelian.LeftDerived.Balance` (Weibel, *An Introduction to
 Homological Algebra*, Theorem 2.7.2).
 -/
 
@@ -120,8 +122,9 @@ theorem torIsoHomologyRight_hom_naturality_left {G : ModCat.{w} Cᵒᵖ}
   P.leftDerivedLeftIsoHomologyFst_hom_naturality_snd (tensor (C := C))
     (fun _ _ ↦ inferInstance) (fun _ _ ↦ inferInstance) f n
 
-/-- Compute `Tor_n(G, -)` with a projective resolution `P` of the right module `G`: the left
-module `F` goes to the homology of the complex `P ⊗_C F`, naturally in `F`. -/
+/-- Compute $`\operatorname{Tor}_n(G, -)` with a projective resolution {lean}`P` of the right module
+{lean}`G`: the left module $`F` goes to the homology of the complex $`P \otimes_C F`, naturally in
+$`F`. -/
 @[expose, simps! hom_app]
 def torObjIsoHomologyRight {G : ModCat.{w} Cᵒᵖ} (P : ProjectiveResolution G) (n : ℕ) :
     (tor n).obj G ≅ ((tensor.mapHomologicalComplex _).obj P.complex).asFunctor ⋙

@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical morphisms as sums of composites of irreducible morphisms
 
 A composite of irreducible morphisms between objects with local endomorphism rings
-(`TauCeti.IsIrreducibleComposite`) is radical. Conversely, suppose the radical of a preadditive
-category with binary biproducts is nilpotent and every object is a direct summand of a finite sum
-of objects with local endomorphism rings. Then every radical morphism between two objects with local
-endomorphism rings is a sum of such composites
-(`TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`). Between objects with local
-endomorphism rings (for example indecomposable modules of finite length) the radical morphisms are
-the non-isomorphisms (`TauCeti.mem_jacobsonRadical_iff_not_isIso`), so every non-isomorphism between
-such objects is a sum of composites of irreducible morphisms.
+({forward}`TauCeti.IsIrreducibleComposite`) is radical. Conversely, suppose the radical of a
+preadditive category with binary biproducts is nilpotent and every object is a direct summand of a
+finite sum of objects with local endomorphism rings. Then every radical morphism between two objects
+with local endomorphism rings is a sum of such composites
+({forward}`TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`). Between objects with
+local endomorphism rings (for example indecomposable modules of finite length) the radical morphisms
+are the non-isomorphisms ({name}`TauCeti.mem_jacobsonRadical_iff_not_isIso`), so every
+non-isomorphism between such objects is a sum of composites of irreducible morphisms.
 
-The proof shows by induction on `n` that every radical morphism agrees with a sum of composites of
-irreducible morphisms modulo `radⁿ⁺¹`. A radical morphism outside `rad²` is irreducible
-(`TauCeti.isIrreducibleMorphism_iff_mem_jacobsonRadical_and_notMem_jacobsonRadicalSq`). One in
-`rad²` factors through some object, which is split into objects with local endomorphism rings, and
-the induction hypothesis applies to both factors.
+The proof shows by induction on $`n` that every radical morphism agrees with a sum of composites of
+irreducible morphisms modulo $`\operatorname{rad}^{n+1}`. A radical morphism outside
+$`\operatorname{rad}^2` is irreducible
+({name}`TauCeti.isIrreducibleMorphism_iff_mem_jacobsonRadical_and_notMem_jacobsonRadicalSq`). One in
+$`\operatorname{rad}^2` factors through some object, which is split into objects with local
+endomorphism rings, and the induction hypothesis applies to both factors.
 
 This applies to the module category of a representation-finite algebra, where the radical is
 nilpotent.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -45,8 +49,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- `f` is a composite `f₁ ≫ ⋯ ≫ fₙ`, with `n ≥ 1`, of irreducible morphisms between objects with
-local endomorphism rings: a path in the quiver of irreducible morphisms. -/
+/-- $`f` is a composite $`f_1 \gg \cdots \gg f_n`, with $`n \ge 1`, of irreducible morphisms between
+objects with local endomorphism rings: a path in the quiver of irreducible morphisms. -/
 inductive IsIrreducibleComposite : ∀ {X Y : C}, (X ⟶ Y) → Prop
   /-- An irreducible morphism between objects with local endomorphism rings. -/
   | of {X Y : C} (hX : IsLocalRing (End X)) (hY : IsLocalRing (End Y)) {f : X ⟶ Y}
@@ -97,9 +101,10 @@ theorem closure_isIrreducibleComposite_le_jacobsonRadical (X Y : C) :
 
 variable [Limits.HasBinaryBiproducts C]
 
-/-- Under the hypotheses of `TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`,
-every radical morphism between objects with local endomorphism rings agrees with a sum of
-composites of irreducible morphisms modulo `radⁿ⁺¹`. -/
+/-- Under the hypotheses of
+{forward}`TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`, every radical morphism
+between objects with local endomorphism rings agrees with a sum of composites of irreducible
+morphisms modulo $`\operatorname{rad}^{n+1}`. -/
 theorem exists_mem_closure_isIrreducibleComposite_sub_mem_pow
     (hC : ∀ Z : C, ∃ (n : ℕ) (W : Fin n → C) (a : ∀ j, Z ⟶ W j) (b : ∀ j, W j ⟶ Z),
       (∀ j, IsLocalRing (End (W j))) ∧ ∑ j, a j ≫ b j = 𝟙 Z) (n : ℕ) :
@@ -148,7 +153,7 @@ theorem exists_mem_closure_isIrreducibleComposite_sub_mem_pow
         isIrreducibleMorphism_iff_mem_jacobsonRadical_and_notMem_jacobsonRadicalSq.mpr ⟨hf, hsq⟩
       exact ⟨f, AddSubgroup.subset_closure (.of ‹_› ‹_› hirr), by simp⟩
 
-/-- **Radical morphisms are sums of composites of irreducible morphisms.** Suppose the radical of
+/-- *Radical morphisms are sums of composites of irreducible morphisms.* Suppose the radical of
 a preadditive category with binary biproducts is nilpotent, and every object is a direct summand of
 a finite sum of objects with local endomorphism rings. Then every radical morphism between two
 objects with local endomorphism rings is a sum of composites of irreducible morphisms between

@@ -6,19 +6,25 @@ Authors: Tau Ceti Contributors
 module
 
 public import TauCeti.CategoryTheory.Profunctor.Framed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Companion and conjoint framed identities
 
-With loose arrows oriented as `Profunctor C D`, `F.toProfunctor` is the companion of `F` and
-`F.toProfunctorRev` is its conjoint. Their unit cells are `F.profunctorUnitMap` with the
-appropriate frames, and their counit cells are identity transformations. The laws below state
-these frames explicitly.
+With loose arrows oriented as {name}`CategoryTheory.Profunctor` applied to $`C` and $`D`,
+{name}`CategoryTheory.Functor.toProfunctor` of $`F` is the companion of $`F` and
+{name}`CategoryTheory.Functor.toProfunctorRev` of $`F` is its conjoint. Their unit cells are
+{name}`CategoryTheory.Functor.profunctorUnitMap` of $`F` with the appropriate frames, and their
+counit cells are identity transformations. The laws below state these frames explicitly.
 
-The isomorphisms `toProfunctorCompIso` and `compToProfunctorRevIso` identify composition
-with a companion on the left or a conjoint on the right with restriction along the functor,
-using Mathlib's left and right unitors respectively. Their combination
-`toProfunctorCompCompToProfunctorRevIso` gives simultaneous restriction at both endpoints.
+The isomorphisms {forward (full := CategoryTheory.Functor.toProfunctorCompIso)}`toProfunctorCompIso`
+and {forward (full := CategoryTheory.Profunctor.compToProfunctorRevIso)}`compToProfunctorRevIso`
+identify composition with a companion on the left or a conjoint on the right with restriction along
+the functor, using Mathlib's left and right unitors respectively. Their combination
+{forward (full := CategoryTheory.Functor.toProfunctorCompCompToProfunctorRevIso)}`toProfunctorCompCompToProfunctorRevIso`
+gives simultaneous restriction at both endpoints.
 -/
 
 public section
@@ -29,7 +35,7 @@ namespace CategoryTheory.Functor
 
 open Limits Types Profunctor Opposite
 
-/-- Vertical companion identity for `F.toProfunctor`. -/
+/-- Vertical companion identity for {lean}`F.toProfunctor`. -/
 lemma framedVComp_profunctorUnitMap_id_toProfunctor {C : Type u₁} [Category.{v} C]
     {D : Type u₂} [Category.{v} D] (F : C ⥤ D) :
     framedVComp (F₁ := 𝟭 C) (G₁ := F) (F₂ := F) (G₂ := 𝟭 D)
@@ -39,7 +45,7 @@ lemma framedVComp_profunctorUnitMap_id_toProfunctor {C : Type u₁} [Category.{v
   exact framedVComp_app_app_apply (F₁ := 𝟭 C) (G₁ := F) (F₂ := F) (G₂ := 𝟭 D)
     F.profunctorUnitMap (𝟙 F.toProfunctor) (Functor.id_comp F) (Functor.comp_id F) X Y f
 
-/-- Vertical conjoint identity for `F.toProfunctorRev`. -/
+/-- Vertical conjoint identity for {lean}`F.toProfunctorRev`. -/
 lemma framedVComp_profunctorUnitMap_id_toProfunctorRev {C : Type u₁} [Category.{v} C]
     {D : Type u₂} [Category.{v} D] (F : C ⥤ D) :
     framedVComp (F₁ := F) (G₁ := 𝟭 C) (F₂ := 𝟭 D) (G₂ := F)
@@ -50,7 +56,7 @@ lemma framedVComp_profunctorUnitMap_id_toProfunctorRev {C : Type u₁} [Category
   exact framedVComp_app_app_apply (F₁ := F) (G₁ := 𝟭 C) (F₂ := 𝟭 D) (G₂ := F)
     F.profunctorUnitMap (𝟙 F.toProfunctorRev) (Functor.comp_id F) (Functor.id_comp F) X Y f
 
-/-- Horizontal companion identity for `F.toProfunctor`. -/
+/-- Horizontal companion identity for {lean}`F.toProfunctor`. -/
 lemma framedHComp_profunctorUnitMap_id_toProfunctor_comp {C D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     framedHComp (F := 𝟭 C) (G := F) (H := 𝟭 D)
@@ -66,7 +72,7 @@ lemma framedHComp_profunctorUnitMap_id_toProfunctor_comp {C D : Type u}
     framedHComp_app_app_ι, profunctorUnitMap_app_app_apply,
     rightUnitor_hom_app_app_ι]
 
-/-- Horizontal conjoint identity for `F.toProfunctorRev`. -/
+/-- Horizontal conjoint identity for {lean}`F.toProfunctorRev`. -/
 lemma framedHComp_id_toProfunctorRev_profunctorUnitMap_comp {C D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     framedHComp (F := 𝟭 D) (G := F) (H := 𝟭 C)
@@ -83,8 +89,8 @@ lemma framedHComp_id_toProfunctorRev_profunctorUnitMap_comp {C D : Type u}
     leftUnitor_hom_app_app_ι]
 
 /-- Composing a companion with a conjoint over their common target recovers the identity
-profunctor restricted along the two functors. On a coend generator `(g, h)`, the
-isomorphism sends its class to `h ≫ g`. -/
+profunctor restricted along the two functors. On a coend generator $`(g, h)`, the
+isomorphism sends its class to $`h \gg g`. -/
 def toProfunctorCompToProfunctorRevIso {C E : Type*} [Category* C] [Category* E]
     {D : Type u} [Category.{u} D] (F : C ⥤ D) (G : E ⥤ D) :
     F.toProfunctor.comp G.toProfunctorRev ≅ (Profunctor.id (C := D)).whiskerLeft₂ F G :=

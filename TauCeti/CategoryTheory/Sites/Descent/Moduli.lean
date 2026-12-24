@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import TauCeti.CategoryTheory.Bicategory.Functor.ModuliFunctor
 public import TauCeti.CategoryTheory.Sites.Descent.LocallyEssSurj
 
+set_option doc.verso true
+
 /-!
 # Moduli sheaves of category-valued pseudofunctors
 
@@ -19,16 +21,19 @@ when the strong transformation is locally essentially surjective.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.moduliSheaf`: the sheafified moduli presheaf.
-* `CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafMap`: the induced map of moduli sheaves.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isLocallySurjective_moduliFunctorMap_iff`: the
+* {forward}`CategoryTheory.Pseudofunctor.moduliSheaf`: the sheafified moduli presheaf.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafMap`: the induced map of
+  moduli sheaves.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallySurjective_moduliFunctorMap_iff`: the
   characterization of local essential surjectivity on isomorphism classes.
 
 ## References
 
 * [Stacks Project, Tag 06QD](https://stacks.math.columbia.edu/tag/06QD).
 * The passage from local essential surjectivity to local surjectivity on classes adapts
-  [Axiom Math's `isLocallySurjective_isoClassMap`](https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/CategoryTheory/Sites/Gerbe/IsoClasses.lean#L130).
+  [Axiom Math's isLocallySurjective\_isoClassMap][IsoClasses-130].
+
+[IsoClasses-130]: https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/CategoryTheory/Sites/Gerbe/IsoClasses.lean#L130
 -/
 
 public section
@@ -52,8 +57,8 @@ namespace StrongTrans
 variable {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} (η : StrongTrans F G)
   {J : GrothendieckTopology C}
 
-/-- The arrows where the class of `y` is in the image are exactly those where `y` lifts up to
-an isomorphism. -/
+/-- The arrows where the class of {lean}`y` is in the image are exactly those where {lean}`y` lifts
+up to an isomorphism. -/
 theorem imageSieve_moduliFunctorMap_moduliClass {U : C} (y : G.obj (.mk (op U))) :
     Presheaf.imageSieve η.moduliFunctorMap (G.moduliClass y) = η.localImageSieve y := by
   ext V f

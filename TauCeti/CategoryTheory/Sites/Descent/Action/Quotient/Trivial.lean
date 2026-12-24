@@ -9,18 +9,25 @@ public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.IsStack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient by a trivial monoid
 
-Let `G` be a monoid object acting on `X` whose sections over every object are trivial, for
-instance the terminal monoid. Then the arrows of `[X/G]` between the points of two maps
-`x, y : T ⟶ X` are the sections `g` of `G` with `g • x = y`; there is at most one, and there is
-one exactly when `x = y` (`ModObj.actionQuotient.eq_of_hom_point`). So the projection
-`π : X ⟶ [X/G]` has fully faithful components (`ModObj.actionQuotient.fullyFaithfulπApp`).
-It is also locally essentially surjective (`ModObj.actionQuotient.isLocallyEssSurj_π`), and its
-source, the discrete stack of `X`, is a stack when the topology is subcanonical. Hence `π` is an
-equivalence of pseudofunctors: `[X/1] = X` (`ModObj.actionQuotient.equivalenceOfSubsingleton`).
+Let $`G` be a monoid object acting on $`X` whose sections over every object are trivial, for
+instance the terminal monoid. Then the arrows of $`[X/G]` between the points of two maps
+$`x, y : T \longrightarrow X` are the sections $`g` of $`G` with $`g \cdot x = y`; there is at most
+one, and there is one exactly when $`x = y`
+({forward (full := CategoryTheory.ModObj.actionQuotient.eq_of_hom_point)}`ModObj.actionQuotient.eq_of_hom_point`).
+So the projection $`\pi : X \longrightarrow [X/G]` has fully faithful components
+({forward (full := CategoryTheory.ModObj.actionQuotient.fullyFaithfulπApp)}`ModObj.actionQuotient.fullyFaithfulπApp`).
+It is also locally essentially surjective
+({name (full := CategoryTheory.ModObj.actionQuotient.isLocallyEssSurj_π)}`ModObj.actionQuotient.isLocallyEssSurj_π`),
+and its source, the discrete stack of $`X`, is a stack when the topology is subcanonical. Hence
+$`\pi` is an equivalence of pseudofunctors: $`[X/1] = X`
+({forward (full := CategoryTheory.ModObj.actionQuotient.equivalenceOfSubsingleton)}`ModObj.actionQuotient.equivalenceOfSubsingleton`).
 -/
 
 public noncomputable section
@@ -38,21 +45,22 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbac
 
 include hG
 
-/-- For a monoid with trivial sections, the points of two maps to `X` are connected by an arrow
-of `[X/G]` only if the maps are equal: the arrow is a section `g` with `g • x = y`, and `g = 1`. -/
+/-- For a monoid with trivial sections, the points of two maps to {lean}`X` are connected by an
+arrow of $`[X/G]` only if the maps are equal: the arrow is a section $`g` with $`g \cdot x = y`, and
+$`g = 1`. -/
 theorem eq_of_hom_point {T : C} {x y : T ⟶ X} (a : point J (G := G) x ⟶ point J y) : x = y := by
   obtain ⟨g, hg⟩ := homEquiv J x y a
   rw [← hg, Subsingleton.elim g 1, _root_.one_smul]
 
 /-- For a monoid with trivial sections, there is at most one arrow between two points of
-`[X/G]`. -/
+$`[X/G]`. -/
 instance subsingleton_hom_point {T : C} (x y : T ⟶ X) :
     Subsingleton (point J (G := G) x ⟶ point J y) :=
   (homEquiv J x y).subsingleton
 
-/-- For a monoid with trivial sections, the projection `π : X ⟶ [X/G]` has fully faithful
-components: the arrows between the points of `x` and `y` are a point when `x = y` and empty
-otherwise, as in the discrete category of maps to `X`. -/
+/-- For a monoid with trivial sections, the projection $`\pi : X \longrightarrow [X/G]` has fully
+faithful components: the arrows between the points of $`x` and $`y` are a point when $`x = y` and
+empty otherwise, as in the discrete category of maps to {lean}`X`. -/
 def fullyFaithfulπApp (U : C) :
     ((π J (G := G) (X := X)).app (.mk (op U))).toFunctor.FullyFaithful := by
   let e := Pseudofunctor.ofPresheaf.objEquiv.{max (v + 1) u} (P := yoneda.obj X) (op U)
@@ -73,9 +81,9 @@ def fullyFaithfulπApp (U : C) :
 
 variable [J.Subcanonical]
 
-/-- **The quotient by a trivial monoid is the space itself**, componentwise: for a monoid with
+/-- *The quotient by a trivial monoid is the space itself*, componentwise: for a monoid with
 trivial sections and a subcanonical topology, the components of the projection
-`π : X ⟶ [X/G]` are equivalences of categories. -/
+$`\pi : X \longrightarrow [X/G]` are equivalences of categories. -/
 instance isEquivalence_π_app (U : LocallyDiscrete Cᵒᵖ) :
     ((π J (G := G) (X := X)).app U).toFunctor.IsEquivalence :=
   have : (Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj X)).IsStack J :=
@@ -83,14 +91,16 @@ instance isEquivalence_π_app (U : LocallyDiscrete Cᵒᵖ) :
       (GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable (yoneda.obj X))
   isEquivalence_of_isLocallyEssSurj (J := J) (π J) (fullyFaithfulπApp J) U.as.unop
 
-/-- **`[X/1] = X`.** For a monoid with trivial sections and a subcanonical topology, the
-projection `π : X ⟶ [X/G]` from the discrete stack of `X` is an equivalence of pseudofunctors. -/
+/-- *$`[X/1] = X`.* For a monoid with trivial sections and a subcanonical topology, the projection
+$`\pi : X \longrightarrow [X/G]` from the discrete stack of {lean}`X` is an equivalence of
+pseudofunctors. -/
 def equivalenceOfSubsingleton :
     Bicategory.Equivalence (Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj X))
       (actionQuotient G X J) :=
   (π J (G := G) (X := X)).equivalenceOfIsEquivalence
 
-/-- The forward strong transformation of `equivalenceOfSubsingleton` is the projection `π`. -/
+/-- The forward strong transformation of {name}`equivalenceOfSubsingleton` is the projection
+{name}`π`. -/
 @[simp]
 theorem equivalenceOfSubsingleton_hom :
     (equivalenceOfSubsingleton J (G := G) (X := X)).hom = π J := (rfl)

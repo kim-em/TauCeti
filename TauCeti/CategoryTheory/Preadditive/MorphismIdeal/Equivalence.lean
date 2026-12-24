@@ -6,25 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of quotients by morphism ideals
 
-Let `F : C ⥤ D` be an additive functor carrying a morphism ideal `I` of `C` into a morphism ideal
-`J` of `D`, so that `F` induces `I.map J F hF : C/I ⥤ D/J`. This file records how the properties
-of `F` pass to the induced functor:
+Let $`F \colon C \to D` be an additive functor carrying a morphism ideal $`I` of $`C` into a
+morphism ideal $`J` of $`D`, so that $`F` induces the functor $`C/I \to D/J` given by
+{name}`TauCeti.MorphismIdeal.map` applied to $`I`, $`J`, $`F` and $`hF`. This file records how the
+properties of $`F` pass to the induced functor:
 
-* the induced functor is faithful exactly when `I` contains every morphism that `F` sends into
-  `J`, that is when `J.comap F ≤ I`; no faithfulness of `F` itself is needed;
-* it is full when `F ⋙ J.quotientFunctor` is full, and essentially surjective when this
-  composite is; in particular, these properties descend from `F` itself;
-* a full, essentially surjective `F ⋙ J.quotientFunctor` with `J.comap F ≤ I` induces an
-  equivalence of quotients, without requiring `F` to be faithful;
-* consequently an equivalence `e : C ≌ D` with `I = J.comap e.functor` induces an equivalence
-  `C/I ≌ D/J`, whose inverse is the functor induced by `e.inverse`.
+* the induced functor is faithful exactly when $`I` contains every morphism that $`F` sends into
+  $`J`, that is when the pullback {name}`TauCeti.MorphismIdeal.comap` of $`J` along $`F` is
+  contained in $`I`; no faithfulness of $`F` itself is needed;
+* it is full when the composite of $`F` with {name}`TauCeti.MorphismIdeal.quotientFunctor` of $`J`
+  is full, and essentially surjective when this composite is; in particular, these properties
+  descend from $`F` itself;
+* a full, essentially surjective $`F \ggg \operatorname{quotientFunctor}(J)` with the pullback
+  {name}`TauCeti.MorphismIdeal.comap` of $`J` along $`F` is contained in $`I` induces an equivalence
+  of quotients, without requiring $`F` to be faithful;
+* consequently an equivalence $`e \colon C \simeq D` with $`I` equal to the pullback
+  {name}`TauCeti.MorphismIdeal.comap` of $`J` along {name}`CategoryTheory.Equivalence.functor` of
+  $`e` induces an equivalence $`C/I \simeq D/J`, whose inverse is the functor induced by
+  {name}`CategoryTheory.Equivalence.inverse` of $`e`.
 
 Pulling back along an equivalence is inverse to pulling back along its inverse, so the hypothesis
-`I = J.comap e.functor` says precisely that `e` carries `I` onto `J`.
+$`I` equal to the pullback {name}`TauCeti.MorphismIdeal.comap` of $`J` along
+{name}`CategoryTheory.Equivalence.functor` of $`e` says precisely that $`e` carries $`I` onto $`J`.
 
 This is the mechanism by which an equivalence of additive categories matching two ideals, such as
 an exact equivalence matching projective-injective objects, identifies the corresponding
@@ -32,31 +42,35 @@ quotient categories.
 
 ## Main definitions
 
-* `TauCeti.MorphismIdeal.mapEquivalence`: the equivalence `C/I ≌ D/J` induced by an equivalence
-  `C ≌ D` carrying `I` onto `J`.
+* {forward}`TauCeti.MorphismIdeal.mapEquivalence`: the equivalence $`C/I \simeq D/J` induced by an
+  equivalence $`C \simeq D` carrying $`I` onto $`J`.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.comap_mul_of_equivalence`: pullback along an equivalence commutes with
-  products of ideals.
-* `TauCeti.MorphismIdeal.faithful_lift_iff`, `full_lift`, `essSurj_lift`, and
-  `isEquivalence_lift`: faithfulness, fullness, essential surjectivity, and equivalence for a
-  functor lifted through the quotient by an ideal in its kernel.
-* `TauCeti.MorphismIdeal.map_map_quotientFunctor_map_eq_iff`: two morphisms become equal under
-  the induced functor exactly when `F` sends their difference into `J`.
-* `TauCeti.MorphismIdeal.faithful_map_iff`: the induced functor is faithful if and only if
-  `J.comap F ≤ I`.
-* `TauCeti.MorphismIdeal.full_map` and `TauCeti.MorphismIdeal.essSurj_map`: fullness and
-  essential surjectivity descend from the composite with the target quotient functor.
-* `TauCeti.MorphismIdeal.isEquivalence_map`: a full, essentially surjective composite with
-  the target quotient functor induces an equivalence when `J.comap F ≤ I`.
-* `TauCeti.MorphismIdeal.comap_inverse_comap_functor` and
-  `TauCeti.MorphismIdeal.comap_functor_comap_inverse`: pullback along an equivalence and along
-  its inverse are mutually inverse.
+* {forward}`TauCeti.MorphismIdeal.comap_mul_of_equivalence`: pullback along an equivalence commutes
+  with products of ideals.
+* {forward}`TauCeti.MorphismIdeal.faithful_lift_iff`,
+  {forward (full := TauCeti.MorphismIdeal.full_lift)}`full_lift`,
+  {forward (full := TauCeti.MorphismIdeal.essSurj_lift)}`essSurj_lift`, and
+  {forward (full := TauCeti.MorphismIdeal.isEquivalence_lift)}`isEquivalence_lift`: faithfulness,
+  fullness, essential surjectivity, and equivalence for a functor lifted through the quotient by an
+  ideal in its kernel.
+* {forward}`TauCeti.MorphismIdeal.map_map_quotientFunctor_map_eq_iff`: two morphisms become equal
+  under the induced functor exactly when $`F` sends their difference into $`J`.
+* {forward}`TauCeti.MorphismIdeal.faithful_map_iff`: the induced functor is faithful if and only if
+  the pullback {name}`TauCeti.MorphismIdeal.comap` of $`J` along $`F` is contained in $`I`.
+* {forward}`TauCeti.MorphismIdeal.full_map` and {forward}`TauCeti.MorphismIdeal.essSurj_map`:
+  fullness and essential surjectivity descend from the composite with the target quotient functor.
+* {forward}`TauCeti.MorphismIdeal.isEquivalence_map`: a full, essentially surjective composite with
+  the target quotient functor induces an equivalence when the pullback
+  {name}`TauCeti.MorphismIdeal.comap` of $`J` along $`F` is contained in $`I`.
+* {forward}`TauCeti.MorphismIdeal.comap_inverse_comap_functor` and
+  {forward}`TauCeti.MorphismIdeal.comap_functor_comap_inverse`: pullback along an equivalence and
+  along its inverse are mutually inverse.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995),
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995),
   Chapter IV, Section 1.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, LMS Lecture Note Series 119, CUP (1988), Section I.2.
@@ -130,8 +144,8 @@ section map
 variable (I : MorphismIdeal C) (J : MorphismIdeal D) (F : C ⥤ D) [F.Additive]
   (hF : I ≤ J.comap F)
 
-/-- Two morphisms of `C` have the same image under the quotient functor followed by the induced
-functor exactly when `F` sends their difference into `J`. -/
+/-- Two morphisms of {lean}`C` have the same image under the quotient functor followed by the
+induced functor exactly when {lean}`F` sends their difference into {lean}`J`. -/
 theorem map_map_quotientFunctor_map_eq_iff {X Y : C} (f g : X ⟶ Y) :
     (I.map J F hF).map (I.quotientFunctor.map f) = (I.map J F hF).map (I.quotientFunctor.map g) ↔
       f - g ∈ (J.comap F).hom X Y := by
@@ -144,27 +158,27 @@ theorem map_map_quotientFunctor_map_eq_iff {X Y : C} (f g : X ⟶ Y) :
   rw [Functor.comp_map, Functor.comp_map, J.quotientFunctor_map_eq_iff, ← Functor.map_sub,
     mem_comap_hom]
 
-/-- The functor induced on quotients is faithful exactly when every morphism that `F` sends into
-`J` already lies in `I`. -/
+/-- The functor induced on quotients is faithful exactly when every morphism that {lean}`F` sends
+into {lean}`J` already lies in {lean}`I`. -/
 theorem faithful_map_iff : (I.map J F hF).Faithful ↔ J.comap F ≤ I := by
   rw [map_eq_lift I J F hF]
   rw [I.faithful_lift_iff, kerIdeal_comp_quotientFunctor]
 
 /-- The induced functor on quotients is full when the composite with the target quotient functor
-is full. In particular, this holds when `F` is full. -/
+is full. In particular, this holds when {lean}`F` is full. -/
 instance full_map [(F ⋙ J.quotientFunctor).Full] : (I.map J F hF).Full := by
   rw [map_eq_lift I J F hF]
   infer_instance
 
 /-- The induced functor on quotients is essentially surjective when the composite with the target
-quotient functor is essentially surjective. In particular, this holds when `F` is essentially
+quotient functor is essentially surjective. In particular, this holds when {lean}`F` is essentially
 surjective. -/
 instance essSurj_map [(F ⋙ J.quotientFunctor).EssSurj] : (I.map J F hF).EssSurj := by
   rw [map_eq_lift I J F hF]
   infer_instance
 
 /-- If the composite with the target quotient functor is full and essentially surjective, and
-`J.comap F ≤ I`, then `F` induces an equivalence of quotients. -/
+{lean}`J.comap F ≤ I`, then {lean}`F` induces an equivalence of quotients. -/
 theorem isEquivalence_map [(F ⋙ J.quotientFunctor).Full]
     [(F ⋙ J.quotientFunctor).EssSurj] (h : J.comap F ≤ I) :
     (I.map J F hF).IsEquivalence := by
@@ -195,13 +209,14 @@ theorem comap_functor_comap_inverse (I : MorphismIdeal C) :
 
 variable (I : MorphismIdeal C) (J : MorphismIdeal D)
 
-/-- If `e` carries `I` onto `J`, then its inverse carries `J` into `I`. -/
+/-- If {lean}`e` carries {lean}`I` onto {lean}`J`, then its inverse carries {lean}`J` into
+{lean}`I`. -/
 theorem le_comap_inverse (h : I = J.comap e.functor) : J ≤ I.comap e.inverse := by
   rw [h, comap_inverse_comap_functor]
 
-/-- An equivalence `e : C ≌ D` carrying the ideal `I` onto the ideal `J` induces an equivalence
-of the quotient categories `C/I ≌ D/J`. Its functor and inverse are the functors induced by
-`e.functor` and `e.inverse`. -/
+/-- An equivalence {lean}`e : C ≌ D` carrying the ideal {lean}`I` onto the ideal {lean}`J` induces
+an equivalence of the quotient categories $`C/I \simeq D/J`. Its functor and inverse are the
+functors induced by {lean}`e.functor` and {lean}`e.inverse`. -/
 noncomputable def mapEquivalence (h : I = J.comap e.functor) : I.Quotient ≌ J.Quotient :=
   CategoryTheory.Equivalence.mk (I.map J e.functor h.le)
     (J.map I e.inverse (le_comap_inverse e I J h))
@@ -213,7 +228,7 @@ noncomputable def mapEquivalence (h : I = J.comap e.functor) : I.Quotient ≌ J.
         (by simp) e.counitIso ≪≫
       eqToIso J.map_id)
 
-/-- The functor of the induced equivalence is the functor induced by `e.functor`. -/
+/-- The functor of the induced equivalence is the functor induced by {lean}`e.functor`. -/
 @[simp]
 theorem mapEquivalence_functor (h : I = J.comap e.functor) :
     (mapEquivalence e I J h).functor = I.map J e.functor h.le :=
@@ -224,7 +239,7 @@ instance mapEquivalence_functor_additive (h : I = J.comap e.functor) :
     (mapEquivalence e I J h).functor.Additive :=
   inferInstanceAs (I.map J e.functor h.le).Additive
 
-/-- The inverse of the induced equivalence is the functor induced by `e.inverse`. -/
+/-- The inverse of the induced equivalence is the functor induced by {lean}`e.inverse`. -/
 @[simp]
 theorem mapEquivalence_inverse (h : I = J.comap e.functor) :
     (mapEquivalence e I J h).inverse = J.map I e.inverse (le_comap_inverse e I J h) :=
@@ -232,9 +247,10 @@ theorem mapEquivalence_inverse (h : I = J.comap e.functor) :
 
 end equivalence
 
-/-- **Pullback along an equivalence commutes with products of ideals.** Writing `G` for the
-inverse, `I * J` is the pullback along `G` of the pulled-back ideals, so the inclusion
-`mul_comap_le_comap_mul` for `G`, pulled back along the functor, gives the reverse inclusion. -/
+/-- *Pullback along an equivalence commutes with products of ideals.* Writing $`G` for the inverse,
+$`I \cdot J` is the pullback along $`G` of the pulled-back ideals, so the inclusion
+{name}`mul_comap_le_comap_mul` for $`G`, pulled back along the functor, gives the reverse inclusion.
+-/
 theorem comap_mul_of_equivalence (I J : MorphismIdeal D) (e : C ≌ D) [e.functor.Additive] :
     (I * J).comap e.functor = I.comap e.functor * J.comap e.functor := by
   refine le_antisymm ?_ (I.mul_comap_le_comap_mul J e.functor)

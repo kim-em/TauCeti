@@ -6,44 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local covers of a gerbe
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor. This file names the three canonical
-sieves behind the locality conditions of a gerbe (Stacks, Definition 8.11.1 (06NY)):
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \operatorname{Cat}` be a
+pseudofunctor. This file names the three canonical sieves behind the locality conditions of a gerbe
+(Stacks, Definition 8.11.1 (06NY)):
 
-* `GerbeLocalCovers.objectCover F U`: the arrows `f : V ⟶ U` whose source fibre `F(V)` is
-  nonempty;
-* `GerbeLocalCovers.isomCover F x y`, for objects `x y` over `U`: the arrows `f : V ⟶ U` along
-  which `x` and `y` become isomorphic, `F(f) x ≅ F(f) y`;
-* `GerbeLocalCovers.overlapCover F i j x y`, for `i : T ⟶ V`, `j : T ⟶ W` and local objects `x`
-  over `V`, `y` over `W`: the sieve on `T` on which `F(i) x` and `F(j) y` become isomorphic. No
-  fibre products or terminal object are needed.
+* {forward}`CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover` applied to $`F` and $`U`: the
+  arrows $`f : V \longrightarrow U` whose source fibre $`F(V)` is nonempty;
+* {forward}`CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover` applied to $`F`, $`x` and $`y`,
+  for objects $`x`, $`y` over $`U`: the arrows $`f : V \longrightarrow U` along which $`x` and $`y`
+  become isomorphic, $`F(f) x \cong F(f) y`;
+* {forward}`CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapCover` applied to $`F`, $`i`, $`j`,
+  $`x` and $`y`, for $`i : T \longrightarrow V`, $`j : T \longrightarrow W` and local objects $`x`
+  over $`V`, $`y` over $`W`: the sieve on $`T` on which $`F(i) x` and $`F(j) y` become isomorphic.
+  No fibre products or terminal object are needed.
 
 They are sieves for any pseudofunctor; the transport along composites uses the comparison
-isomorphisms `F.mapComp'`, so `F` need not be strict. They are stable under pullback, and
-when `F` is a gerbe for `J` they are `J`-covering. The covering conclusion for `objectCover`
-does not produce an object over `U`: if `F(U)` is empty, the identity of `U` is not in it.
+isomorphisms {name}`CategoryTheory.Pseudofunctor.mapComp'` of $`F`, so $`F` need not be strict. They
+are stable under pullback, and when $`F` is a gerbe for $`J` they are $`J`-covering. The covering
+conclusion for
+{forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover)}`objectCover` does not
+produce an object over $`U`: if $`F(U)` is empty, the identity of $`U` is not in it.
 
-These covers are where the local objects of a gerbe live: two local objects over different bases
-are compared on their overlap cover. A member `q : S ⟶ T` of the overlap cover gives a chosen
-isomorphism `F(q ≫ i) x ≅ F(q ≫ j) y` of the direct restrictions (`overlapIso`), and so the overlap
-cover of the refined charts `q ≫ i`, `q ≫ j` is the maximal sieve.
+These covers are where the local objects of a gerbe live: two local objects over different bases are
+compared on their overlap cover. A member $`q : S \longrightarrow T` of the overlap cover gives a
+chosen isomorphism $`F(q \gg i) x \cong F(q \gg j) y` of the direct restrictions
+({forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapIso)}`overlapIso`), and so
+the overlap cover of the refined charts $`q \gg i`, $`q \gg j` is the maximal sieve.
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.GerbeLocalCovers`:
+In the namespace CategoryTheory.Pseudofunctor.GerbeLocalCovers:
 
-* `objectCover`, `objectCover_eq_top_iff`, `objectCover_eq_bot_iff`, `pullback_objectCover`,
-  `objectCover_mem`, `inf_objectCover_mem`, `id_notMem_objectCover`.
-* `isomCover`, `isomCover_comm`, `isomCover_congr`, `isomCover_self`, `isomCover_eq_top_of_iso`,
-  `pullback_isomCover`, `isomCover_mem`, `inf_isomCover_mem`.
-* `overlapCover`, `overlapCover_comm`, `pullback_overlapCover`, `overlapCover_mem`,
-  `inf_overlapCover_mem`, `pullback_overlapCover_mem`.
-* `iteratedOverlapIso`, `overlapIso`, `overlapIso_hom`, `overlapIso_inv`: the chosen
-  isomorphisms on a member of the overlap cover.
-* `overlapCover_comp_eq_top`: the overlap cover of the refined charts is maximal.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover)}`objectCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover_eq_top_iff)}`objectCover_eq_top_iff`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover_eq_bot_iff)}`objectCover_eq_bot_iff`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.pullback_objectCover)}`pullback_objectCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.objectCover_mem)}`objectCover_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.inf_objectCover_mem)}`inf_objectCover_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.id_notMem_objectCover)}`id_notMem_objectCover`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover)}`isomCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_comm)}`isomCover_comm`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_congr)}`isomCover_congr`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_self)}`isomCover_self`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_eq_top_of_iso)}`isomCover_eq_top_of_iso`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.pullback_isomCover)}`pullback_isomCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_mem)}`isomCover_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.inf_isomCover_mem)}`inf_isomCover_mem`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapCover)}`overlapCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapCover_comm)}`overlapCover_comm`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.pullback_overlapCover)}`pullback_overlapCover`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapCover_mem)}`overlapCover_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.inf_overlapCover_mem)}`inf_overlapCover_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.pullback_overlapCover_mem)}`pullback_overlapCover_mem`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.iteratedOverlapIso)}`iteratedOverlapIso`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapIso)}`overlapIso`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapIso_hom)}`overlapIso_hom`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapIso_inv)}`overlapIso_inv`:
+  the chosen isomorphisms on a member of the overlap cover.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.overlapCover_comp_eq_top)}`overlapCover_comp_eq_top`:
+  the overlap cover of the refined charts is maximal.
 
 ## References
 
@@ -63,8 +91,8 @@ variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
 
 /-! ### The object cover -/
 
-/-- The **object cover** of `U`: the sieve of arrows `f : V ⟶ U` whose source fibre `F(V)` is
-nonempty. -/
+/-- The *object cover* of {lean}`U`: the sieve of arrows $`f : V \longrightarrow U` whose source
+fibre $`F(V)` is nonempty. -/
 def objectCover (U : C) : Sieve U where
   arrows V _ := Nonempty (F.obj (.mk (op V)))
   downward_closed := fun ⟨x⟩ g ↦ ⟨(F.map g.op.toLoc).toFunctor.obj x⟩
@@ -76,24 +104,25 @@ theorem mem_objectCover_iff {U V : C} (f : V ⟶ U) :
     objectCover F U f ↔ Nonempty (F.obj (.mk (op V))) :=
   Iff.rfl
 
-/-- The object cover of `U` is maximal exactly when the fibre over `U` is nonempty. -/
+/-- The object cover of {lean}`U` is maximal exactly when the fibre over {lean}`U` is nonempty. -/
 theorem objectCover_eq_top_iff {U : C} : objectCover F U = ⊤ ↔ Nonempty (F.obj (.mk (op U))) :=
   Sieve.id_mem_iff_eq_top.symm
 
-/-- The object cover of `U` is empty exactly when the fibre over every `V` mapping to `U` is
-empty. -/
+/-- The object cover of {lean}`U` is empty exactly when the fibre over every $`V` mapping to
+{lean}`U` is empty. -/
 theorem objectCover_eq_bot_iff {U : C} :
     objectCover F U = ⊥ ↔ ∀ ⦃V : C⦄ (_ : V ⟶ U), IsEmpty (F.obj (.mk (op V))) :=
   ⟨fun h _ f ↦ ⟨fun x ↦ by simpa [h] using (mem_objectCover_iff f).2 ⟨x⟩⟩,
     fun h ↦ eq_bot_iff.2 fun _ f ⟨x⟩ ↦ (h f).false x⟩
 
-/-- The pullback of the object cover of `U` along `f : V ⟶ U` is the object cover of `V`. -/
+/-- The pullback of the object cover of {lean}`U` along $`f : V \longrightarrow U` is the object
+cover of {lean}`V`. -/
 @[simp]
 theorem pullback_objectCover {U V : C} (f : V ⟶ U) :
     (objectCover F U).pullback f = objectCover F V :=
   Sieve.ext fun _ _ ↦ Iff.rfl
 
-/-- For a gerbe, the object cover is covering. This does not produce an object over `U`. -/
+/-- For a gerbe, the object cover is covering. This does not produce an object over {lean}`U`. -/
 theorem objectCover_mem [F.IsGerbe J] (U : C) : objectCover F U ∈ J U := by
   obtain ⟨R, hR, h⟩ := IsGerbe.exists_covering_nonempty (F := F) (J := J) U
   exact J.superset_covering (fun _ f hf ↦ h f hf) hR
@@ -104,7 +133,7 @@ theorem inf_objectCover_mem [F.IsGerbe J] {U : C} {R : Sieve U} (hR : R ∈ J U)
     R ⊓ objectCover F U ∈ J U :=
   J.intersection_covering hR (objectCover_mem U)
 
-/-- If the fibre over `U` is empty, the identity of `U` is not in the object cover. -/
+/-- If the fibre over {lean}`U` is empty, the identity of {lean}`U` is not in the object cover. -/
 theorem id_notMem_objectCover {U : C} (h : IsEmpty (F.obj (.mk (op U)))) :
     ¬ objectCover F U (𝟙 U) :=
   fun ⟨x⟩ ↦ h.false x
@@ -112,8 +141,8 @@ theorem id_notMem_objectCover {U : C} (h : IsEmpty (F.obj (.mk (op U)))) :
 /-! ### The isomorphism cover -/
 
 variable (F) in
-/-- The **isomorphism cover** of objects `x y` over `U`: the sieve of arrows `f : V ⟶ U` along
-which `x` and `y` become isomorphic. -/
+/-- The *isomorphism cover* of objects $`x`, $`y` over {lean}`U`: the sieve of arrows
+$`f : V \longrightarrow U` along which {lean}`x` and {lean}`y` become isomorphic. -/
 def isomCover {U : C} (x y : F.obj (.mk (op U))) : Sieve U where
   arrows _ f := Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y)
   downward_closed {_ _} f := fun ⟨e⟩ g ↦
@@ -148,8 +177,8 @@ theorem isomCover_eq_top_of_iso {U : C} {x y : F.obj (.mk (op U))} (e : x ≅ y)
     isomCover F x y = ⊤ :=
   (isomCover_congr (Iso.refl x) e.symm).trans (isomCover_self x)
 
-/-- The pullback of the isomorphism cover of `x` and `y` along `f : V ⟶ U` is the isomorphism
-cover of their pullbacks. -/
+/-- The pullback of the isomorphism cover of {lean}`x` and {lean}`y` along
+$`f : V \longrightarrow U` is the isomorphism cover of their pullbacks. -/
 @[simp]
 theorem pullback_isomCover {U V : C} (x y : F.obj (.mk (op U))) (f : V ⟶ U) :
     (isomCover F x y).pullback f =
@@ -158,7 +187,7 @@ theorem pullback_isomCover {U V : C} (x y : F.obj (.mk (op U))) (f : V ⟶ U) :
     let c := Cat.Hom.toNatIso (F.mapComp' f.op.toLoc g.op.toLoc (g ≫ f).op.toLoc)
     ⟨fun ⟨e⟩ ↦ ⟨(c.app x).symm ≪≫ e ≪≫ c.app y⟩, fun ⟨e⟩ ↦ ⟨c.app x ≪≫ e ≪≫ (c.app y).symm⟩⟩
 
-/-- For a gerbe, the isomorphism cover of any two objects over `U` is covering; no global
+/-- For a gerbe, the isomorphism cover of any two objects over {lean}`U` is covering; no global
 isomorphism is assumed. -/
 theorem isomCover_mem [F.IsGerbe J] {U : C} (x y : F.obj (.mk (op U))) :
     isomCover F x y ∈ J U := by
@@ -174,9 +203,9 @@ theorem inf_isomCover_mem [F.IsGerbe J] {U : C} {R : Sieve U} (hR : R ∈ J U)
 /-! ### The overlap cover -/
 
 variable (F) in
-/-- The **overlap cover** of local objects `x` over `V` and `y` over `W`, along `i : T ⟶ V` and
-`j : T ⟶ W`: the sieve on `T` of arrows `q : S ⟶ T` along which `F(i) x` and `F(j) y` become
-isomorphic. -/
+/-- The *overlap cover* of local objects {lean}`x` over {lean}`V` and {lean}`y` over {lean}`W`,
+along $`i : T \longrightarrow V` and $`j : T \longrightarrow W`: the sieve on {lean}`T` of arrows
+$`q : S \longrightarrow T` along which $`F(i) x` and $`F(j) y` become isomorphic. -/
 def overlapCover {T V W : C} (i : T ⟶ V) (j : T ⟶ W) (x : F.obj (.mk (op V)))
     (y : F.obj (.mk (op W))) : Sieve T :=
   isomCover F ((F.map i.op.toLoc).toFunctor.obj x) ((F.map j.op.toLoc).toFunctor.obj y)
@@ -194,8 +223,8 @@ theorem overlapCover_comm {T V W : C} (i : T ⟶ V) (j : T ⟶ W) (x : F.obj (.m
     (y : F.obj (.mk (op W))) : overlapCover F j i y x = overlapCover F i j x y :=
   isomCover_comm _ _
 
-/-- The pullback of an overlap cover along `q : S ⟶ T` is the overlap cover of the restricted
-charts `q ≫ i` and `q ≫ j`. -/
+/-- The pullback of an overlap cover along $`q : S \longrightarrow T` is the overlap cover of the
+restricted charts $`q \gg i` and $`q \gg j`. -/
 @[simp]
 theorem pullback_overlapCover {S T V W : C} (i : T ⟶ V) (j : T ⟶ W) (x : F.obj (.mk (op V)))
     (y : F.obj (.mk (op W))) (q : S ⟶ T) :
@@ -216,7 +245,8 @@ theorem inf_overlapCover_mem [F.IsGerbe J] {T V W : C} {R : Sieve T} (hR : R ∈
     R ⊓ overlapCover F i j x y ∈ J T :=
   J.intersection_covering hR (overlapCover_mem i j x y)
 
-/-- For a gerbe, the pullback of an overlap cover along any `q : S ⟶ T` is covering. -/
+/-- For a gerbe, the pullback of an overlap cover along any $`q : S \longrightarrow T` is covering.
+-/
 theorem pullback_overlapCover_mem [F.IsGerbe J] {S T V W : C} (i : T ⟶ V) (j : T ⟶ W)
     (x : F.obj (.mk (op V))) (y : F.obj (.mk (op W))) (q : S ⟶ T) :
     (overlapCover F i j x y).pullback q ∈ J S :=
@@ -224,8 +254,8 @@ theorem pullback_overlapCover_mem [F.IsGerbe J] {S T V W : C} (i : T ⟶ V) (j :
 
 /-! ### The chosen isomorphism on an overlap -/
 
-/-- The chosen isomorphism `F(q) (F(i) x) ≅ F(q) (F(j) y)` of the iterated restrictions, on a
-member `q` of the overlap cover. -/
+/-- The chosen isomorphism $`F(q) (F(i) x) \cong F(q) (F(j) y)` of the iterated restrictions, on a
+member {lean}`q` of the overlap cover. -/
 noncomputable def iteratedOverlapIso {S T V W : C} {i : T ⟶ V} {j : T ⟶ W}
     {x : F.obj (.mk (op V))} {y : F.obj (.mk (op W))} {q : S ⟶ T}
     (hq : overlapCover F i j x y q) :
@@ -233,10 +263,11 @@ noncomputable def iteratedOverlapIso {S T V W : C} {i : T ⟶ V} {j : T ⟶ W}
       (F.map q.op.toLoc).toFunctor.obj ((F.map j.op.toLoc).toFunctor.obj y) :=
   ((mem_overlapCover_iff i j x y q).1 hq).some
 
-/-- The **overlap isomorphism** on a member `q : S ⟶ T` of the overlap cover: the isomorphism
-`F(q ≫ i) x ≅ F(q ≫ j) y` of the direct restrictions obtained from a chosen isomorphism
-`F(q) (F(i) x) ≅ F(q) (F(j) y)` of the iterated restrictions (`iteratedOverlapIso`) through the
-comparison isomorphisms of `F` for `q ≫ i` and `q ≫ j`. -/
+/-- The *overlap isomorphism* on a member $`q : S \longrightarrow T` of the overlap cover: the
+isomorphism $`F(q \gg i) x \cong F(q \gg j) y` of the direct restrictions obtained from a chosen
+isomorphism $`F(q) (F(i) x) \cong F(q) (F(j) y)` of the iterated restrictions
+({name}`iteratedOverlapIso`) through the comparison isomorphisms of {lean}`F` for $`q \gg i` and
+$`q \gg j`. -/
 noncomputable def overlapIso {S T V W : C} {i : T ⟶ V} {j : T ⟶ W} {x : F.obj (.mk (op V))}
     {y : F.obj (.mk (op W))} {q : S ⟶ T} (hq : overlapCover F i j x y q) :
     (F.map (q ≫ i).op.toLoc).toFunctor.obj x ≅ (F.map (q ≫ j).op.toLoc).toFunctor.obj y :=
@@ -244,8 +275,8 @@ noncomputable def overlapIso {S T V W : C} {i : T ⟶ V} {j : T ⟶ W} {x : F.ob
     iteratedOverlapIso hq ≪≫
       ((Cat.Hom.toNatIso (F.mapComp' j.op.toLoc q.op.toLoc (q ≫ j).op.toLoc)).app y).symm
 
-/-- The forward arrow of the overlap isomorphism: the `i`-side comparison, the chosen isomorphism
-of the iterated restrictions, then the inverse of the `j`-side comparison. -/
+/-- The forward arrow of the overlap isomorphism: the {lean}`i`-side comparison, the chosen
+isomorphism of the iterated restrictions, then the inverse of the {lean}`j`-side comparison. -/
 theorem overlapIso_hom {S T V W : C} {i : T ⟶ V} {j : T ⟶ W} {x : F.obj (.mk (op V))}
     {y : F.obj (.mk (op W))} {q : S ⟶ T} (hq : overlapCover F i j x y q) :
     (overlapIso hq).hom =
@@ -264,9 +295,9 @@ theorem overlapIso_inv {S T V W : C} {i : T ⟶ V} {j : T ⟶ W} {x : F.obj (.mk
           ((Cat.Hom.toNatIso (F.mapComp' i.op.toLoc q.op.toLoc (q ≫ i).op.toLoc)).app x).inv := by
   simp [overlapIso]
 
-/-- **Refined charts.** If `q` is a member of the overlap cover, the overlap cover of the refined
-charts `q ≫ i` and `q ≫ j` is the maximal sieve: every further `r : R ⟶ S` is a member, through
-the image of `overlapIso` under `F(r)`. -/
+/-- *Refined charts.* If {lean}`q` is a member of the overlap cover, the overlap cover of the
+refined charts $`q \gg i` and $`q \gg j` is the maximal sieve: every further
+$`r : R \longrightarrow S` is a member, through the image of {name}`overlapIso` under $`F(r)`. -/
 theorem overlapCover_comp_eq_top {S T V W : C} {i : T ⟶ V} {j : T ⟶ W} {x : F.obj (.mk (op V))}
     {y : F.obj (.mk (op W))} {q : S ⟶ T} (hq : overlapCover F i j x y q) :
     overlapCover F (q ≫ i) (q ≫ j) x y = ⊤ :=

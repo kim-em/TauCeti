@@ -7,31 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluations of central sections are determined locally
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a prestack for a Grothendieck topology `J` and
-`ZF(U)` its group of intrinsic central sections over `U`
-(`CategoryTheory.Pseudofunctor.IntrinsicBandSections`). The evaluation `ev_(a, x)(s)` of a section
-at `a : V ⟶ U` and `x` over `V` is an automorphism of `x`, and morphisms of the fibre are
-determined by their pullbacks along a covering sieve. Since the pullback of `ev_(a, x)(s)` along
-`g : W ⟶ V` is `ev_(g ≫ a, g^* x)(s)`, two sections with the same evaluations at the pulled-back
-objects along a covering sieve of `V` have the same evaluation at `(a, x)`
-(`IntrinsicBandSections.evaluation_eq_of_cover`). No groupoid, gerbe or commutativity hypothesis
-is needed.
+Let $`F`, a pseudofunctor from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\operatorname{Cat}`, be a prestack for a Grothendieck topology $`J` and $`ZF(U)` its group of
+intrinsic central sections over $`U` ({name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`).
+The evaluation $`ev_{a, x}(s)` of a section at $`a : V \longrightarrow U` and $`x` over $`V` is an
+automorphism of $`x`, and morphisms of the fibre are determined by their pullbacks along a covering
+sieve. Since the pullback of $`ev_{a, x}(s)` along $`g : W \longrightarrow V` is
+$`ev_{g \gg a, g^* x}(s)`, two sections with the same evaluations at the pulled-back objects along a
+covering sieve of $`V` have the same evaluation at $`(a, x)`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_eq_of_cover)}`IntrinsicBandSections.evaluation_eq_of_cover`).
+No groupoid, gerbe or commutativity hypothesis is needed.
 
-If `F` is a gerbe, evaluation at a single object `x` over `U` is injective on `ZF(U)`
-(`IntrinsicBandSections.evaluation_injective`), without any commutativity of the automorphism
-groups: equality at `x` pulls back to equality at every `a^* x`; any `y` over `V` is locally
-isomorphic to `a^* x`, conjugation along a local isomorphism carries the evaluations at the
-pullbacks of `a^* x` to those at the pullbacks of `y`, and the previous result glues.
+If $`F` is a gerbe, evaluation at a single object $`x` over $`U` is injective on $`ZF(U)`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_injective)}`IntrinsicBandSections.evaluation_injective`),
+without any commutativity of the automorphism groups: equality at $`x` pulls back to equality at
+every $`a^* x`; any $`y` over $`V` is locally isomorphic to $`a^* x`, conjugation along a local
+isomorphism carries the evaluations at the pullbacks of $`a^* x` to those at the pullbacks of $`y`,
+and the previous result glues.
 
 ## Main results
 
-* `IntrinsicBandSections.evaluation_eq_of_cover`: evaluations agreeing on a covering sieve agree.
-* `IntrinsicBandSections.evaluation_injective`: on a gerbe, evaluation at one object is
-  injective.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_eq_of_cover)}`IntrinsicBandSections.evaluation_eq_of_cover`:
+  evaluations agreeing on a covering sieve agree.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_injective)}`IntrinsicBandSections.evaluation_injective`:
+  on a gerbe, evaluation at one object is injective.
 
 ## References
 
@@ -49,9 +55,9 @@ namespace CategoryTheory.Pseudofunctor.IntrinsicBandSections
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   {J : GrothendieckTopology C} {U : C}
 
-/-- **Evaluations are determined on a cover.** For a prestack, if two central sections have the
-same evaluations at `(g ≫ a, g^* x)` for every arrow `g` of a covering sieve of `V`, they have the
-same evaluation at `(a, x)`. -/
+/-- *Evaluations are determined on a cover.* For a prestack, if two central sections have the same
+evaluations at $`(g \gg a, g^* x)` for every arrow $`g` of a covering sieve of {lean}`V`, they have
+the same evaluation at $`(a, x)`. -/
 theorem evaluation_eq_of_cover [F.IsPrestack J] {V : C} (a : V ⟶ U) (x : F.obj (.mk (op V)))
     {s t : IntrinsicBandSections F U} {R : Sieve V} (hR : R ∈ J V)
     (h : ∀ ⦃W : C⦄ (g : W ⟶ V), R g →
@@ -62,9 +68,9 @@ theorem evaluation_eq_of_cover [F.IsPrestack J] {V : C} (a : V ⟶ U) (x : F.obj
   have hg' := congrArg (fun e : Aut _ ↦ e.asIso.hom) (h g hg)
   simpa only [evaluation_asIso_hom, map_app] using hg'
 
-/-- **Evaluation at one object of a gerbe is injective**: two central sections over `U` with the
-same evaluation at an object `x` over `U` are equal. No commutativity of the automorphism groups is
-needed. -/
+/-- *Evaluation at one object of a gerbe is injective*: two central sections over {lean}`U` with the
+same evaluation at an object {lean}`x` over {lean}`U` are equal. No commutativity of the
+automorphism groups is needed. -/
 theorem evaluation_injective [F.IsGerbe J] (x : F.obj (.mk (op U))) :
     Function.Injective (evaluation (𝟙 U) x) := by
   intro s t hst

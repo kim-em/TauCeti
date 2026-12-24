@@ -13,26 +13,29 @@ import Mathlib.CategoryTheory.Presentable.StrongGenerator
 import TauCeti.CategoryTheory.Functor.LocallySmall
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Finite presentability of modules over a preadditive category
 
-Evaluation preserves filtered colimits, so representables are finitely presentable.
-Finite colimits then give finite presentability for modules presented by finite sums of
-representables. For an essentially small source, a small family of representables is a strong
-generator, so the module category is locally finitely presentable, and every finitely
-presentable module has a finite presentation. The argument specializes the construction in
-Tau Ceti PR [#47257](https://github.com/TauCetiProject/TauCeti/pull/47257) to finite
-presentability. It uses Mathlib's
-`IsCardinalLocallyPresentable.iff_exists_isStrongGenerator` for local presentability
-(Adámek and Rosický, Theorem 1.20) and
-`IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable` for the converse.
+Evaluation preserves filtered colimits, so representables are finitely presentable. Finite colimits
+then give finite presentability for modules presented by finite sums of representables. For an
+essentially small source, a small family of representables is a strong generator, so the module
+category is locally finitely presentable, and every finitely presentable module has a finite
+presentation. The argument specializes the construction in Tau Ceti PR
+[#47257](https://github.com/TauCetiProject/TauCeti/pull/47257) to finite presentability. It uses
+Mathlib's
+{name (full := CategoryTheory.IsCardinalLocallyPresentable.iff_exists_isStrongGenerator)}`IsCardinalLocallyPresentable.iff_exists_isStrongGenerator`
+for local presentability (Adámek and Rosický, Theorem 1.20) and
+{name (full := CategoryTheory.IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable)}`IsStrongGenerator.colimitsCardinalClosure_eq_isCardinalPresentable`
+for the converse.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, Cambridge
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, Cambridge
   University Press (1994), Theorem 1.20.
 
-* W. Crawley-Boevey, *Locally finitely presented additive categories*, Comm. Algebra 22 (1994),
+* W. Crawley-Boevey, _Locally finitely presented additive categories_, Comm. Algebra 22 (1994),
   1641–1674, §1.2, p. 1645.
 -/
 
@@ -128,7 +131,7 @@ theorem isFinitelyPresentedFunctor_tfae [EssentiallySmall.{v} C] (F : ModCat.{v}
 
 /-- Over an essentially small preadditive category, the finitely generated projectives are
 exactly the projective modules that are finitely presentable in the module category. This
-describes `ModCat.proj C` intrinsically in terms of the category `ModCat.{v} C`. -/
+describes {lean}`ModCat.proj C` intrinsically in terms of the category {lean}`ModCat.{v} C`. -/
 theorem proj_iff_projective_and_isFinitelyPresentable [EssentiallySmall.{v} C]
     {F : ModCat.{v} C} : proj C F ↔ Projective F ∧ IsFinitelyPresentable.{v} F := by
   rw [proj_iff_projective_and_isFinitelyPresentedFunctor,

@@ -7,40 +7,49 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Sites.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves for comparable topologies
 
-Let `J ≤ K` be Grothendieck topologies on a category `C`, so that `K` is finer than `J`. Every
-`K`-sheaf is a `J`-sheaf, so the identity functor of `C` is continuous from `J` to `K`
-(`TauCeti.CategoryTheory.isContinuous_id_of_le`), and Mathlib's pushforward
-`(𝟭 C).sheafPushforwardContinuous A J K : Sheaf K A ⥤ Sheaf J A` regards a `K`-sheaf as a
-`J`-sheaf. This file shows that this pushforward is fully faithful, and that when
-`K`-sheafification exists its left adjoint is `K`-sheafification of the underlying presheaf,
-`sheafToPresheaf J A ⋙ presheafToSheaf K A`
-(`TauCeti.CategoryTheory.sheafifyAdjunctionPushforwardId`), so the pushforward is reflective.
-This identifies Mathlib's abstract pullback `(𝟭 C).sheafPullback A J K` with sheafification
-(`TauCeti.CategoryTheory.sheafPullbackIdIso`).
+Let $`J \le K` be Grothendieck topologies on a category $`C`, so that $`K` is finer than $`J`. Every
+$`K`-sheaf is a $`J`-sheaf, so the identity functor of $`C` is continuous from $`J` to $`K`
+({forward}`TauCeti.CategoryTheory.isContinuous_id_of_le`), and Mathlib's pushforward
+{forward_lean (ns := TauCeti.CategoryTheory)}`(𝟭 C).sheafPushforwardContinuous A J K`, a functor
+from $`\operatorname{Sheaf}(K, A)` to $`\operatorname{Sheaf}(J, A)`, regards a $`K`-sheaf as a
+$`J`-sheaf. This file shows that this pushforward is fully faithful, and that when
+$`K`-sheafification exists its left adjoint is $`K`-sheafification of the underlying presheaf,
+{name}`CategoryTheory.sheafToPresheaf` $`J` $`A` composed with
+{name}`CategoryTheory.presheafToSheaf` $`K` $`A`
+({forward}`TauCeti.CategoryTheory.sheafifyAdjunctionPushforwardId`), so the pushforward is
+reflective. This identifies Mathlib's abstract pullback
+{forward_lean (ns := TauCeti.CategoryTheory)}`(𝟭 C).sheafPullback A J K` with
+sheafification ({forward}`TauCeti.CategoryTheory.sheafPullbackIdIso`).
 
-For `A = Type _`, this is the morphism of topoi `Sh(C, K) → Sh(C, J)` induced by the identity of
-`C`: the pushforward is its direct image and sheafification its inverse image. More generally, the
-inverse image preserves finite limits when `A` has finite limits and `K`-sheafification preserves
-them (`[HasFiniteLimits A] [HasSheafify K A]`).
+For {forward_lean}`A = Type _`, this is the morphism of topoi
+$`\operatorname{Sh}(C, K) \to \operatorname{Sh}(C, J)` induced by the identity of $`C`: the
+pushforward is its direct image and sheafification its inverse image. More generally, the inverse
+image preserves finite limits when $`A` has finite limits and $`K`-sheafification preserves them
+({name}`CategoryTheory.Limits.HasFiniteLimits` $`A` and {name}`CategoryTheory.HasSheafify` $`K`
+$`A`).
 
 For instance, the small Nisnevich topology of a scheme is coarser than its small étale topology,
 and this gives the comparison morphism of topoi from étale sheaves to Nisnevich sheaves.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.isContinuous_id_of_le`: for `J ≤ K`, the identity is continuous.
-* `TauCeti.CategoryTheory.fullyFaithfulSheafPushforwardContinuousId`: the pushforward of sheaves
-  along the identity is fully faithful.
-* `TauCeti.CategoryTheory.sheafifyAdjunctionPushforwardId`: `K`-sheafification of `J`-sheaves is
-  left adjoint to the pushforward along the identity.
+* {forward}`TauCeti.CategoryTheory.isContinuous_id_of_le`: for $`J \le K`, the identity is
+  continuous.
+* {forward}`TauCeti.CategoryTheory.fullyFaithfulSheafPushforwardContinuousId`: the pushforward of
+  sheaves along the identity is fully faithful.
+* {forward}`TauCeti.CategoryTheory.sheafifyAdjunctionPushforwardId`: $`K`-sheafification of
+  $`J`-sheaves is left adjoint to the pushforward along the identity.
 
 ## References
 
-* A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IV, §4, for morphisms of topoi.
+* A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IV, §4, for morphisms of topoi.
 -/
 
 public section
@@ -53,16 +62,16 @@ namespace TauCeti.CategoryTheory
 
 variable {C : Type u} [Category.{v} C] {J K : GrothendieckTopology C}
 
-/-- For topologies `J ≤ K`, every `K`-sheaf is a `J`-sheaf, so the identity functor is continuous
-from `J` to `K`. -/
+/-- For topologies $`J \le K`, every {lean}`K`-sheaf is a {lean}`J`-sheaf, so the identity functor
+is continuous from {lean}`J` to {lean}`K`. -/
 theorem isContinuous_id_of_le (h : J ≤ K) : (𝟭 C).IsContinuous J K where
   op_comp_isSheaf_of_types G :=
     Presieve.isSheaf_of_le _ h ((isSheaf_iff_isSheaf_of_type _ _).1 G.property)
 
 variable (J K) (A : Type u') [Category.{v'} A] [(𝟭 C).IsContinuous J K]
 
-/-- The pushforward of sheaves along the identity functor, which regards a `K`-sheaf as a
-`J`-sheaf, is fully faithful. -/
+/-- The pushforward of sheaves along the identity functor, which regards a {lean}`K`-sheaf as a
+{lean}`J`-sheaf, is fully faithful. -/
 def fullyFaithfulSheafPushforwardContinuousId :
     ((𝟭 C).sheafPushforwardContinuous A J K).FullyFaithful where
   preimage f := ⟨f.hom⟩
@@ -76,11 +85,12 @@ instance faithfulSheafPushforwardContinuousId :
 
 variable [HasWeakSheafify K A]
 
-/-- `K`-sheafification of the presheaf underlying a `J`-sheaf is left adjoint to the pushforward
-of sheaves along the identity, which regards a `K`-sheaf as a `J`-sheaf. It is the restriction of
-the sheafification adjunction for `K` to `J`-sheaves. For `A = Type _`, this is the morphism of
-topoi `Sh(C, K) → Sh(C, J)` induced by the identity of `C`, with inverse image
-`sheafToPresheaf J A ⋙ presheafToSheaf K A`. -/
+/-- {lean}`K`-sheafification of the presheaf underlying a {lean}`J`-sheaf is left adjoint to the
+pushforward of sheaves along the identity, which regards a {lean}`K`-sheaf as a {lean}`J`-sheaf. It
+is the restriction of the sheafification adjunction for {lean}`K` to {lean}`J`-sheaves. For
+{forward_lean}`A = Type _`, this is the morphism of topoi
+$`\operatorname{Sh}(C, K) \to \operatorname{Sh}(C, J)` induced by the identity of {lean}`C`, with
+inverse image {lean}`sheafToPresheaf J A ⋙ presheafToSheaf K A`. -/
 noncomputable def sheafifyAdjunctionPushforwardId :
     sheafToPresheaf J A ⋙ presheafToSheaf K A ⊣ (𝟭 C).sheafPushforwardContinuous A J K :=
   (sheafificationAdjunction K A).restrictFullyFaithful (fullyFaithfulSheafToPresheaf J A)
@@ -118,7 +128,7 @@ noncomputable instance reflectiveSheafPushforwardContinuousId :
   adj := sheafifyAdjunctionPushforwardId J K A
 
 /-- Mathlib's pullback of sheaves along the identity functor, defined abstractly as the left
-adjoint of the pushforward, is `K`-sheafification of the underlying presheaf. -/
+adjoint of the pushforward, is {lean}`K`-sheafification of the underlying presheaf. -/
 noncomputable def sheafPullbackIdIso :
     (𝟭 C).sheafPullback A J K ≅ sheafToPresheaf J A ⋙ presheafToSheaf K A :=
   ((𝟭 C).sheafAdjunctionContinuous A J K).leftAdjointUniq (sheafifyAdjunctionPushforwardId J K A)

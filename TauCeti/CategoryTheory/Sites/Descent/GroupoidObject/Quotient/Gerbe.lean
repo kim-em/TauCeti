@@ -9,6 +9,9 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Pi
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject.Functoriality
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject.Quotient
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient stacks and relative gerbes
@@ -16,23 +19,24 @@ public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe.Composition
 This file studies when strong transformations between quotient stacks of groupoid objects are
 relative gerbes.
 
-* If the presheaf of objects `X` has exactly one section over every object, then `[X/R]` is a
+* If the presheaf of objects $`X` has exactly one section over every object, then $`[X/R]` is a
   relative gerbe over the terminal pseudofunctor.
-* A morphism `F : (X, R) ⟶ (X', R')` of groupoid objects induces a strong transformation
-  `[X/R] ⟶ [X'/R']`. It is locally essentially surjective if `X ⟶ X'` is locally surjective, and
-  if it is a relative gerbe, so is the strong transformation induced by `F` between the
-  prestacks.
+* A morphism $`F : (X, R) \longrightarrow (X', R')` of groupoid objects induces a strong
+  transformation $`[X/R] \longrightarrow [X'/R']`. It is locally essentially surjective if
+  $`X \longrightarrow X'` is locally surjective, and if it is a relative gerbe, so is the strong
+  transformation induced by $`F` between the prestacks.
 
 ## Main declarations
 
-* `TauCeti.Stack.quotient.map J F`: the strong transformation `[X/R] ⟶ [X'/R']`, compatible with
-  identities and composites (`TauCeti.Stack.quotient.mapId`, `TauCeti.Stack.quotient.mapComp`).
-* `TauCeti.Stack.quotient.isLocallyEssSurj_map`: it is locally essentially surjective if `X ⟶ X'` is
-  locally surjective.
-* `TauCeti.Stack.quotient.isRelativeGerbe_toPseudofunctorMap`: being a relative gerbe descends from
-  the quotient stacks to the prestacks.
-* `TauCeti.Stack.quotient.isRelativeGerbe_terminal_lift`: `[X/R]` is a relative gerbe over the
-  terminal pseudofunctor if `X` has exactly one section over every object.
+* {forward}`TauCeti.Stack.quotient.map` applied to $`J` and $`F`: the strong transformation
+  $`[X/R] \longrightarrow [X'/R']`, compatible with identities and composites
+  ({forward}`TauCeti.Stack.quotient.mapId`, {forward}`TauCeti.Stack.quotient.mapComp`).
+* {forward}`TauCeti.Stack.quotient.isLocallyEssSurj_map`: it is locally essentially surjective if
+  $`X \longrightarrow X'` is locally surjective.
+* {forward}`TauCeti.Stack.quotient.isRelativeGerbe_toPseudofunctorMap`: being a relative gerbe
+  descends from the quotient stacks to the prestacks.
+* {forward}`TauCeti.Stack.quotient.isRelativeGerbe_terminal_lift`: $`[X/R]` is a relative gerbe over
+  the terminal pseudofunctor if $`X` has exactly one section over every object.
 
 ## References
 
@@ -57,12 +61,13 @@ section Map
 variable {G G' : GroupoidObject.{w} C} [(toPseudofunctor.{max (w + 1) u v} G).IsPrestack J]
   [(toPseudofunctor.{max (w + 1) u v} G').IsPrestack J] (F : Hom G G')
 
-/-- The strong transformation `[X/R] ⟶ [X'/R']` induced by a morphism of groupoid objects. -/
+/-- The strong transformation $`[X/R] \longrightarrow [X'/R']` induced by a morphism of groupoid
+objects. -/
 def map : quotient J G ⟶ quotient J G' :=
   stackificationMap.{w} J F.toPseudofunctorMap
 
-/-- The strong transformation `[X/R] ⟶ [X'/R']` is the stackification of the strong transformation
-between the prestacks. -/
+/-- The strong transformation $`[X/R] \longrightarrow [X'/R']` is the stackification of the strong
+transformation between the prestacks. -/
 lemma map_def : map J F = stackificationMap.{w} J F.toPseudofunctorMap :=
   (rfl)
 
@@ -83,14 +88,15 @@ def mapComp {G'' : GroupoidObject.{w} C} [(toPseudofunctor.{max (w + 1) u v} G''
 def unitCompMapIso : unit J G ≫ map J F ≅ F.toPseudofunctorMap ≫ unit J G' :=
   toStackificationCompStackificationMapIso.{w, w, w} J F.toPseudofunctorMap
 
-/-- If `X ⟶ X'` is locally surjective, then `[X/R] ⟶ [X'/R']` is locally essentially surjective. -/
+/-- If $`X \longrightarrow X'` is locally surjective, then $`[X/R] \longrightarrow [X'/R']` is
+locally essentially surjective. -/
 instance isLocallyEssSurj_map [Presheaf.IsLocallySurjective J F.homX] :
     (map J F).IsLocallyEssSurj J :=
   have := F.isLocallyEssSurj_toPseudofunctorMap.{max (w + 1) u v} J
   isLocallyEssSurj_stackificationMap.{w} J F.toPseudofunctorMap
 
-/-- If `[X/R] ⟶ [X'/R']` is a relative gerbe, then the strong transformation between the prestacks
-is a relative gerbe. -/
+/-- If $`[X/R] \longrightarrow [X'/R']` is a relative gerbe, then the strong transformation between
+the prestacks is a relative gerbe. -/
 theorem isRelativeGerbe_toPseudofunctorMap [(map J F).IsRelativeGerbe J] :
     (F.toPseudofunctorMap : toPseudofunctor.{max (w + 1) u v} G ⟶ _).IsRelativeGerbe J :=
   have : (unit J G ≫ map J F).IsRelativeGerbe J := StrongTrans.isRelativeGerbe_comp _ _
@@ -104,8 +110,8 @@ section Terminal
 
 variable (G : GroupoidObject.{w} C) [(toPseudofunctor.{max (w + 1) u v} G).IsPrestack J]
 
-/-- If `X` has exactly one section over every object, then `[X/R]` is a relative gerbe over the
-terminal pseudofunctor. -/
+/-- If {name}`X` has exactly one section over every object, then $`[X/R]` is a relative gerbe over
+the terminal pseudofunctor. -/
 theorem isRelativeGerbe_terminal_lift [∀ U, Nonempty (G.X.obj U)] [∀ U, Subsingleton (G.X.obj U)] :
     (terminal.lift (quotient J G)).IsRelativeGerbe J :=
   StrongTrans.isRelativeGerbe_terminal_lift_of_isLocallyEssSurj (π J G)

@@ -9,35 +9,39 @@ public import Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
 public import Mathlib.CategoryTheory.Sites.CoversTop.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.SheafHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common refinements and joint faithfulness for covering families
 
-Given two families of objects `X₁` and `X₂` that cover the terminal object of a site, this file
-constructs a third covering family each of whose members maps to a member of `X₁` and to a member
-of `X₂`. It also shows that for any family `Y` covering the terminal object of `(C, J)`, the
-restriction functors `J.overPullback A (Y i) : Sheaf J A ⥤ Sheaf (J.over (Y i)) A` are jointly
-faithful (and therefore jointly reflect epimorphisms) for any coefficient category `A`. Finally,
-a cocone of sheaves is a colimit cocone as soon as its restrictions to the slice sites over all
-objects mapping to a member of `Y` are colimit cocones, because the local descending morphisms
-glue as sections of `sheafHom`.
+Given two families of objects $`X_1` and $`X_2` that cover the terminal object of a site, this file
+constructs a third covering family each of whose members maps to a member of $`X_1` and to a member
+of $`X_2`. It also shows that for any family $`Y` covering the terminal object of $`(C, J)`, the
+restriction functors
+$`\operatorname{overPullback}(J, A, Y(i)) : \operatorname{Sheaf}(J, A) \to \operatorname{Sheaf}(\operatorname{over}(J, Y(i)), A)`
+are jointly faithful (and therefore jointly reflect epimorphisms) for any coefficient category $`A`.
+Finally, a cocone of sheaves is a colimit cocone as soon as its restrictions to the slice sites over
+all objects mapping to a member of $`Y` are colimit cocones, because the local descending morphisms
+glue as sections of {name}`CategoryTheory.sheafHom`.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.CoversTop.CommonRefinement`: a covering family together
-  with arrows from each of its members to a member of each of two given families.
-* `CategoryTheory.GrothendieckTopology.CoversTop.commonRefinement`: a common refinement of two
-  families covering the terminal object.
-* `CategoryTheory.GrothendieckTopology.CoversTop.jointlyFaithful_overPullback` and
-  `CategoryTheory.GrothendieckTopology.CoversTop.jointlyReflectEpimorphisms_overPullback`:
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.CommonRefinement`: a covering family
+  together with arrows from each of its members to a member of each of two given families.
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.commonRefinement`: a common refinement of
+  two families covering the terminal object.
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.jointlyFaithful_overPullback` and
+  {forward}`CategoryTheory.GrothendieckTopology.CoversTop.jointlyReflectEpimorphisms_overPullback`:
   restrictions to slice sites over a covering family are jointly faithful and jointly reflect
   epimorphisms.
-* `CategoryTheory.GrothendieckTopology.CoversTop.isColimitOfOverPullback`: being a colimit cocone
-  of sheaves is local over a covering family.
-* `CategoryTheory.GrothendieckTopology.CoversTop.of_isCocontinuous`: local nonemptiness of a
-  presheaf of types is preserved by precomposition with a cocontinuous functor.
-* `CategoryTheory.GrothendieckTopology.CoversTop.ext_of_sheaf`: two sections of a sheaf of types
-  over any object are equal once they agree on all objects mapping to a member of the family.
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.isColimitOfOverPullback`: being a colimit
+  cocone of sheaves is local over a covering family.
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.of_isCocontinuous`: local nonemptiness of
+  a presheaf of types is preserved by precomposition with a cocontinuous functor.
+* {forward}`CategoryTheory.GrothendieckTopology.CoversTop.ext_of_sheaf`: two sections of a sheaf of
+  types over any object are equal once they agree on all objects mapping to a member of the family.
 -/
 
 public section
@@ -73,7 +77,7 @@ structure CommonRefinement (J : GrothendieckTopology C) {I₁ I₂ : Type*}
 /-- A common refinement of two families covering the terminal object.
 
 The refined family consists of all objects admitting an arrow to a member of each original
-family, so it is indexed by a type in the universe of the objects of `C`. -/
+family, so it is indexed by a type in the universe of the objects of {lean}`C`. -/
 noncomputable def commonRefinement {I₁ I₂ : Type*} {X₁ : I₁ → C} {X₂ : I₂ → C}
     {J : GrothendieckTopology C} (h₁ : J.CoversTop X₁) (h₂ : J.CoversTop X₂) :
     CommonRefinement.{u} J X₁ X₂ where
@@ -86,9 +90,9 @@ noncomputable def commonRefinement {I₁ I₂ : Type*} {X₁ : I₁ → C} {X₂
   coversTop A := J.superset_covering (fun Z _ hZ ↦ ⟨⟨Z, hZ⟩, ⟨𝟙 Z⟩⟩)
     (J.intersection_covering (h₁ A) (h₂ A))
 
-/-- If `Y : I → C` covers the terminal object for `J`, then the restriction functors
-`J.overPullback A (Y i) : Sheaf J A ⥤ Sheaf (J.over (Y i)) A` are jointly faithful for any
-coefficient category `A`. -/
+/-- If $`Y : I \to C` covers the terminal object for {lean}`J`, then the restriction functors
+{lean}`fun i ↦ (J.overPullback A (Y i) : Sheaf J A ⥤ Sheaf (J.over (Y i)) A)` are jointly faithful
+for any coefficient category {lean}`A`. -/
 theorem jointlyFaithful_overPullback {I : Type*} {Y : I → C} {J : GrothendieckTopology C}
     (hY : J.CoversTop Y) (A : Type*) [Category* A] :
     JointlyFaithful (fun i ↦ J.overPullback A (Y i)) where
@@ -100,18 +104,19 @@ theorem jointlyFaithful_overPullback {I : Type*} {Y : I → C} {J : Grothendieck
       congr(($(h i)).hom.app (Opposite.op (Over.mk b)))
     rw [← φ.hom.naturality, ← ψ.hom.naturality, hi]
 
-/-- If `Y : I → C` covers the terminal object for `J`, then the restriction functors
-`J.overPullback A (Y i) : Sheaf J A ⥤ Sheaf (J.over (Y i)) A` jointly reflect epimorphisms for any
-coefficient category `A`. -/
+/-- If $`Y : I \to C` covers the terminal object for {lean}`J`, then the restriction functors
+{lean}`fun i ↦ (J.overPullback A (Y i) : Sheaf J A ⥤ Sheaf (J.over (Y i)) A)` jointly reflect
+epimorphisms for any coefficient category {lean}`A`. -/
 theorem jointlyReflectEpimorphisms_overPullback {I : Type*} {Y : I → C}
     {J : GrothendieckTopology C} (hY : J.CoversTop Y) (A : Type*) [Category* A] :
     JointlyReflectEpimorphisms (fun i ↦ J.overPullback A (Y i)) :=
   (hY.jointlyFaithful_overPullback A).jointlyReflectEpimorphisms
 
-/-- If `Y : I → C` covers the terminal object for `J`, a cocone `c` of sheaves is a colimit cocone
-as soon as its restriction to `J.over X` is one for every object `X` mapping to a member of `Y`.
-The colimit need not be known to exist: the morphisms out of the restricted cocone points glue as
-sections of `sheafHom`. -/
+/-- If $`Y : I \to C` covers the terminal object for {lean}`J`, a cocone {lean}`c` of sheaves is a
+colimit cocone as soon as its restriction to {lean}`J.over` of $`X` is one for every object
+{name (full := CategoryTheory.GrothendieckTopology.CoversTop.CommonRefinement.X)}`X` mapping to a
+member of {lean}`Y`. The colimit need not be known to exist: the morphisms out of the restricted
+cocone points glue as sections of {name}`sheafHom`. -/
 noncomputable def isColimitOfOverPullback {I : Type*} {Y : I → C} {J : GrothendieckTopology C}
     (hY : J.CoversTop Y) {A : Type*} [Category* A] {K : Type*} [Category* K] {G : K ⥤ Sheaf J A}
     (c : Cocone G)
@@ -149,10 +154,10 @@ noncomputable def isColimitOfOverPullback {I : Type*} {Y : I → C} {J : Grothen
     exact (hc (Y i) i (𝟙 _)).uniq ((J.overPullback A (Y i)).mapCocone s) _ fun j ↦ by
       simp [← Functor.map_comp, hd j]
 
-/-- If the objects over which a presheaf of types `F` on `C` has a section cover the terminal
-object for `J`, then for a cocontinuous functor `u : D ⥤ C` the objects `Z` such that `F` has a
-section over `u Z` cover the terminal object for `K`. This restricts locally nonempty sheaves,
-such as torsors, along `u`. -/
+/-- If the objects over which a presheaf of types {lean}`F` on {lean}`C` has a section cover the
+terminal object for {lean}`J`, then for a cocontinuous functor {lean}`u : D ⥤ C` the objects $`Z`
+such that {lean}`F` has a section over $`u(Z)` cover the terminal object for {lean}`K`. This
+restricts locally nonempty sheaves, such as torsors, along {lean}`u`. -/
 theorem of_isCocontinuous {D : Type*} [Category* D] {J : GrothendieckTopology C}
     {K : GrothendieckTopology D} (u : D ⥤ C) [u.IsCocontinuous K J] (F : Cᵒᵖ ⥤ Type*)
     (h : J.CoversTop fun X : {X : C // Nonempty (F.obj (Opposite.op X))} ↦ X.val) :
@@ -162,10 +167,10 @@ theorem of_isCocontinuous {D : Type*} [Category* D] {J : GrothendieckTopology C}
   rintro Z' - ⟨⟨_, ⟨x⟩⟩, ⟨b⟩⟩
   exact ⟨⟨Z', ⟨F.map b.op x⟩⟩, ⟨𝟙 Z'⟩⟩
 
-/-- If `Y : I → C` covers the terminal object for `J`, two sections of a sheaf of types `F` over
-any object `U` are equal as soon as their restrictions along every `g : V ⟶ U` with `V` mapping to
-some `Y i` agree. This is the version over an arbitrary object of Mathlib's `CoversTop.sections_ext`
-for global sections. -/
+/-- If $`Y : I \to C` covers the terminal object for {lean}`J`, two sections of a sheaf of types
+{lean}`F` over any object {lean}`U` are equal as soon as their restrictions along every
+$`g : V \longrightarrow U` with $`V` mapping to some $`Y(i)` agree. This is the version over an
+arbitrary object of Mathlib's {name}`CoversTop.sections_ext` for global sections. -/
 theorem ext_of_sheaf {I : Type*} {Y : I → C} {J : GrothendieckTopology C} (hY : J.CoversTop Y)
     (F : Sheaf J (Type*)) {U : C} {x y : F.obj.obj (Opposite.op U)}
     (h : ∀ ⦃V : C⦄ (g : V ⟶ U) (i : I) (_ : V ⟶ Y i),

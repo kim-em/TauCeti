@@ -10,11 +10,13 @@ public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Composition
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.RestrictionComparison
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Restrict
 
+set_option doc.verso true
+
 /-!
 # Restriction of extended isomorphism torsors
 
 Extension of an abelian band commutes with restriction to a smaller slice site.
-The comparison takes a representative `[p, c]` to `[p|, c]`, where `p|` includes the
+The comparison takes a representative $`[p, c]` to $`[p|, c]`, where $`p|` includes the
 composition constraints of the original pseudofunctor. It is an isomorphism of sheaves
 and preserves the coefficient action, composition and identity sections. These comparisons
 allow the fixed-slice
@@ -22,15 +24,17 @@ changed-band groupoids to be related along arrows of the site. They are coherent
 for the identity, and that for a composite of two arrows of the site, are determined by the unit
 and composition isomorphisms of the pseudofunctor at the two endpoints.
 
-The construction combines `Sheaf.Torsor.mapRestrictIso`, the torsor extension/restriction
-comparison, with Mathlib's `Pseudofunctor.overMapCompPresheafHomIso`. The latter identifies
-the original restricted Hom sheaf with the Hom sheaf of the pulled-back objects; its
-equivariance supplies the actual restricted torsor needed by the former.
+The construction combines
+{name (full := CategoryTheory.Sheaf.Torsor.mapRestrictIso)}`Sheaf.Torsor.mapRestrictIso`, the torsor
+extension/restriction comparison, with Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso)}`Pseudofunctor.overMapCompPresheafHomIso`.
+The latter identifies the original restricted Hom sheaf with the Hom sheaf of the pulled-back
+objects; its equivariance supplies the actual restricted torsor needed by the former.
 
 ## References
 
-* Martin Olsson, *Stacks* (lecture notes), Theorem 31.7.
-* J. Giraud, *Cohomologie non abélienne*, III, §1.3.
+* Martin Olsson, _Stacks_ (lecture notes), Theorem 31.7.
+* J. Giraud, _Cohomologie non abélienne_, III, §1.3.
 -/
 
 public noncomputable section
@@ -79,7 +83,7 @@ def changeBandHomRestrictionTorsorIso :
           (F.map f.op.toLoc).toFunctor.obj y) :=
   (b.restrictionComparison φ f x y).symm
 
-/-- Restricting an extended isomorphism sheaf to `Over V` is the extended isomorphism
+/-- Restricting an extended isomorphism sheaf to {lean}`Over V` is the extended isomorphism
 sheaf of the pulled-back objects. -/
 def changeBandHomRestrictionIso :
     (J.overMapPullback (Type v') f).obj
@@ -95,7 +99,8 @@ def changeBandHomRestrictionIso :
       (b.changeBandHomRestrictionTorsorIso φ f x y).inv_hom_id }
 
 /-- The underlying sheaf morphism of the torsor comparison is the forward comparison
-`changeBandHomRestrictionIso`, so the `changeBandHomRestrictionIso` lemmas apply to it. -/
+{name}`changeBandHomRestrictionIso`, so the {name}`changeBandHomRestrictionIso` lemmas apply to it.
+-/
 @[simp]
 lemma changeBandHomRestrictionTorsorIso_hom_hom :
     (b.changeBandHomRestrictionTorsorIso φ f x y).hom.hom =
@@ -103,7 +108,7 @@ lemma changeBandHomRestrictionTorsorIso_hom_hom :
   rfl
 
 /-- The underlying sheaf morphism of the inverse torsor comparison is the inverse
-comparison `changeBandHomRestrictionIso`. -/
+comparison {name}`changeBandHomRestrictionIso`. -/
 @[simp]
 lemma changeBandHomRestrictionTorsorIso_inv_hom :
     (b.changeBandHomRestrictionTorsorIso φ f x y).inv.hom =
@@ -420,9 +425,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify (J.over U) (Type v')] [(J.over U).WEqualsLocallyBijective (Type v')]
   (x y : F.obj (.mk (op U)))
 
-/-- The comparison of the restriction of an extended Hom sheaf along the identity with the
-extended Hom sheaf of the pulled-back objects is transport along the unit isomorphism of `F` at
-the endpoints. -/
+/-- The comparison of the restriction of an extended Hom sheaf along the identity with the extended
+Hom sheaf of the pulled-back objects is transport along the unit isomorphism of {lean}`F` at the
+endpoints. -/
 lemma changeBandHomRestrictionIso_hom_hom_mapId' :
     (b.changeBandHomRestrictionIso φ (𝟙 U) x y).hom.hom =
       Functor.whiskerRight (NatTrans.op (Over.mapId U).inv)
@@ -481,9 +486,9 @@ private lemma changeBandHomRestriction_comp_hom_ext {V W : C} (f : V ⟶ U) (g :
   rw [b.changeBandHomPairing_hom_app φ x y ((Over.map f).op.obj ((Over.map g).op.obj T)) p c]
   exact h T p c
 
-/-- Restricting an extended Hom sheaf along `f : V ⟶ U` and then along `g : W ⟶ V` is restricting it
-along their composite `gf`, up to transport along the composition isomorphisms of `F` at the
-endpoints. -/
+/-- Restricting an extended Hom sheaf along $`f : V \longrightarrow U` and then along
+$`g : W \longrightarrow V` is restricting it along their composite {lean}`gf`, up to transport along
+the composition isomorphisms of {lean}`F` at the endpoints. -/
 lemma changeBandHomRestrictionIso_hom_hom_mapComp' {V W : C}
     [HasWeakSheafify (J.over V) (Type v')] [(J.over V).WEqualsLocallyBijective (Type v')]
     [HasWeakSheafify (J.over W) (Type v')] [(J.over W).WEqualsLocallyBijective (Type v')]

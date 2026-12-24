@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.Map
 
+set_option doc.verso true
+
 /-!
 # Morphisms of action quotients
 

@@ -17,38 +17,44 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Comma.Over.KanExtension
 public import TauCeti.CategoryTheory.Comma.Over.Preorder
 import TauCeti.CategoryTheory.Sites.ExtensionByZero.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero on a lower interval
 
-Let `U` be a subterminal object, so the forgetful functor `Over.forget U` is full.
-Restriction of presheaves to `Over U` has a left adjoint when the coefficient category has
-an initial object (see `TauCeti.CategoryTheory.hasPointwiseLeftKanExtension_overForget_op`).
-With sheafification on the ambient site, restriction of sheaves also has a left adjoint.
-This applies in particular to sheaves of sets.
+Let $`U` be a subterminal object, so the forgetful functor {name}`CategoryTheory.Over.forget` $`U`
+is full. Restriction of presheaves to {name}`CategoryTheory.Over` $`U` has a left adjoint when the
+coefficient category has an initial object (see
+{name}`TauCeti.CategoryTheory.hasPointwiseLeftKanExtension_overForget_op`). With sheafification on
+the ambient site, restriction of sheaves also has a left adjoint. This applies in particular to
+sheaves of sets.
 
-Every object of a preordered set `P` is subterminal. For coefficients with a zero object and
+Every object of a preordered set $`P` is subterminal. For coefficients with a zero object and
 zero morphisms we also give an explicit presheaf model, assigning zero outside the lower
-interval of `U`. It preserves colimits and, when the coefficients have finite limits, preserves
+interval of $`U`. It preserves colimits and, when the coefficients have finite limits, preserves
 finite limits as well. For the open subsets of a space, sheafifying this construction gives
 extension by zero along an open inclusion.
 
 The sheaf exactness instance supports the comparison of cohomology on an open with cohomology
-of the restricted sheaf in `TauCeti.CategoryTheory.Sites.SheafCohomology.Over`.
+of the restricted sheaf in {module -checked}`TauCeti.CategoryTheory.Sites.SheafCohomology.Over`.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.PresheafExtensionByZero.functor`: extension by zero of presheaves.
-* `TauCeti.CategoryTheory.PresheafExtensionByZero.adjunction`: its adjunction to restriction.
-* `TauCeti.CategoryTheory.SheafExtensionByZero.sheafPullbackIsoSheafify`: Mathlib's canonical
-  left adjoint to restriction is the sheafification of the presheaf extension by zero.
-* `TauCeti.CategoryTheory.SheafExtensionByZero.preservesFiniteLimits_sheafPullback`: left
+* {forward}`TauCeti.CategoryTheory.PresheafExtensionByZero.functor`: extension by zero of
+  presheaves.
+* {forward}`TauCeti.CategoryTheory.PresheafExtensionByZero.adjunction`: its adjunction to
+  restriction.
+* {forward}`TauCeti.CategoryTheory.SheafExtensionByZero.sheafPullbackIsoSheafify`: Mathlib's
+  canonical left adjoint to restriction is the sheafification of the presheaf extension by zero.
+* {forward}`TauCeti.CategoryTheory.SheafExtensionByZero.preservesFiniteLimits_sheafPullback`: left
   exactness of Mathlib's canonical extension functor for sheaves with values in a category with
   a zero object and finite limits, assuming left exact sheafification.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.19.
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.19.
 -/
 
 public section
@@ -81,7 +87,7 @@ private def obj (F : (Over U)ᵒᵖ ⥤ D) (V : Pᵒᵖ) : D := by
   classical
   exact if h : V.unop ≤ U then F.obj (op (Over.mk (homOfLE h))) else 0
 
-/-- On an object below `U`, extension by zero recovers the original presheaf. -/
+/-- On an object below {lean}`U`, extension by zero recovers the original presheaf. -/
 private def objIso (F : (Over U)ᵒᵖ ⥤ D) {V : Pᵒᵖ} (h : V.unop ≤ U) :
     obj U F V ≅ F.obj (op (Over.mk (homOfLE h))) :=
   eqToIso (dite_eq_left h)
@@ -103,7 +109,7 @@ private def map (F : (Over U)ᵒᵖ ⥤ D) {V W : Pᵒᵖ} (f : V ⟶ W) :
       (objIso U F (le_trans (leOfHom f.unop) hV)).inv
   else 0
 
-/-- Extension by zero of a presheaf on the lower interval of `U`. -/
+/-- Extension by zero of a presheaf on the lower interval of {lean}`U`. -/
 private def presheaf (F : (Over U)ᵒᵖ ⥤ D) : Pᵒᵖ ⥤ D where
   obj := obj U F
   map := map U F
@@ -154,7 +160,7 @@ def functor : ((Over U)ᵒᵖ ⥤ D) ⥤ (Pᵒᵖ ⥤ D) where
     ext V
     by_cases h : V.unop ≤ U <;> simp [presheaf, mapApp, h]
 
-/-- Evaluating the extension below `U` is naturally isomorphic to evaluating the original
+/-- Evaluating the extension below {lean}`U` is naturally isomorphic to evaluating the original
 presheaf. -/
 def evaluationIso {V : P} (h : V ≤ U) :
     functor (D := D) U ⋙ (evaluation Pᵒᵖ D).obj (op V) ≅
@@ -166,7 +172,7 @@ private lemma evaluationIso_hom_app (F : (Over U)ᵒᵖ ⥤ D) {V : P} (h : V �
     (evaluationIso U h).hom.app F = (objIso U F h).hom :=
   rfl
 
-/-- The identification `evaluationIso` is compatible with restriction maps below `U`. -/
+/-- The identification {name}`evaluationIso` is compatible with restriction maps below {lean}`U`. -/
 @[reassoc]
 theorem map_comp_evaluationIso_hom_app (F : (Over U)ᵒᵖ ⥤ D) {V W : P} (hWV : W ≤ V)
     (hV : V ≤ U) :

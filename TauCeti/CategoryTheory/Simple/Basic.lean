@@ -7,25 +7,28 @@ module
 
 public import Mathlib.CategoryTheory.Simple
 public import Mathlib.CategoryTheory.Subobject.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple objects: non-simplicity witnesses and simple summands
 
-Mathlib's `CategoryTheory.Simple X` says that a monomorphism into `X` is an isomorphism exactly
-when it is nonzero. This file records the contrapositive used to split a non-simple object: a
-nonzero object which is not simple receives a nonzero monomorphism that is not an isomorphism,
+Mathlib's {name}`CategoryTheory.Simple` $`X` says that a monomorphism into $`X` is an isomorphism
+exactly when it is nonzero. This file records the contrapositive used to split a non-simple object:
+a nonzero object which is not simple receives a nonzero monomorphism that is not an isomorphism,
 that is, it has a nonzero proper subobject. It also shows that a nonzero object decomposed as a
-coproduct of simple objects receives a nonzero morphism from one of the summands. Finally, the
-image subobject of a morphism from a simple object is an atom exactly when the morphism is nonzero.
+coproduct of simple objects receives a nonzero morphism from one of the summands. Finally, the image
+subobject of a morphism from a simple object is an atom exactly when the morphism is nonzero.
 
 ## Main results
 
-* `TauCeti.exists_mono_ne_zero_not_isIso_of_not_simple`: a nonzero object which is not simple is
-  the target of a nonzero monomorphism which is not an isomorphism.
-* `TauCeti.exists_simple_hom_ne_zero_of_iso_sigma`: a nonzero object that decomposes as a
+* {forward}`TauCeti.exists_mono_ne_zero_not_isIso_of_not_simple`: a nonzero object which is not
+  simple is the target of a nonzero monomorphism which is not an isomorphism.
+* {forward}`TauCeti.exists_simple_hom_ne_zero_of_iso_sigma`: a nonzero object that decomposes as a
   coproduct of simple objects receives a nonzero morphism from a simple object.
-* `TauCeti.isAtom_imageSubobject_iff_ne_zero_from_simple`: the image of a morphism from a simple
-  object is an atom of the subobject lattice exactly when the morphism is nonzero.
+* {forward}`TauCeti.isAtom_imageSubobject_iff_ne_zero_from_simple`: the image of a morphism from a
+  simple object is an atom of the subobject lattice exactly when the morphism is nonzero.
 -/
 
 public section

@@ -9,63 +9,72 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import TauCeti.CategoryTheory.Limits.Final
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant sheaves: restriction, vanishing, pullback and change of coefficients
 
-On any site, the constant sheaf with value `A` is the sheafification of the constant presheaf,
-whose restriction maps are identities; so restricting the image of `A` in the sections over `U`
-gives its image over `V`.
+On any site, the constant sheaf with value $`A` is the sheafification of the constant presheaf,
+whose restriction maps are identities; so restricting the image of $`A` in the sections over $`U`
+gives its image over $`V`.
 
-Let `u : C ⥤ D` be a continuous functor from a site `(C, J)` to a site `(D, K)`, whose sheaf
-pushforward `u_* : Sheaf K A ⥤ Sheaf J A` has the left adjoint `u^* = u.sheafPullback A J K`.
-For every `X : A` there is a canonical comparison `u^* (X_J) ⟶ X_K` between the pullback of the
-constant sheaf on `(C, J)` and the constant sheaf on `(D, K)`: it is adjoint to the map of
-presheaves `X ⟶ (X_K)(u -)` induced by sheafification.
+Let $`u : C \to D` be a continuous functor from a site $`(C, J)` to a site $`(D, K)`, whose sheaf
+pushforward $`u_* : \operatorname{Sheaf}(K, A) \to \operatorname{Sheaf}(J, A)` has the left adjoint
+$`u^*`, given by {name}`CategoryTheory.Functor.sheafPullback` applied to $`u`, $`A`, $`J` and $`K`.
+For every $`X : A` there is a canonical comparison $`u^*(X_J) \longrightarrow X_K` between the
+pullback of the constant sheaf on $`(C, J)` and the constant sheaf on $`(D, K)`: it is adjoint to
+the map of presheaves $`X \longrightarrow (X_K)(u -)` induced by sheafification.
 
-When `u` is final, which holds for instance when `u` is representably flat
-(`CategoryTheory.Functor.final_of_representablyFlat`), so in particular for a morphism of sites,
-this comparison is an isomorphism: maps out of either side into a sheaf `F` on `(D, K)` are cones
-with apex `X` over `F`, restricted along `u` in the first case. Its inverse is described by the
-unit of the adjunction `u^* ⊣ u_*`, on sections over the objects `u(U)` and, through the
-adjunctions between constant sheaves and sections over terminal objects, on global sections.
+When $`u` is final, which holds for instance when $`u` is representably flat
+({name (scope := "Mathlib.CategoryTheory.Functor.Flat")}`CategoryTheory.Functor.final_of_representablyFlat`),
+so in particular for a morphism of sites, this comparison is an isomorphism: maps out of either side
+into a sheaf $`F` on $`(D, K)` are cones with apex $`X` over $`F`, restricted along $`u` in the
+first case. Its inverse is described by the unit of the adjunction $`u^* \dashv u_*`, on sections
+over the objects $`u(U)` and, through the adjunctions between constant sheaves and sections over
+terminal objects, on global sections.
 
-For a functor `G : A ⥤ B` preserving sheafification, the sheafified composite with `G` sends the
-constant sheaf with value `X` to the constant sheaf with value `G X`, on any site.
+For a functor $`G : A \to B` preserving sheafification, the sheafified composite with $`G` sends the
+constant sheaf with value $`X` to the constant sheaf with value $`G(X)`, on any site.
 
 Separately, since the constant sheaf functor is left adjoint to sections over a terminal object
-`T`, a constant sheaf whose sections over `T` vanish is zero
-(`CategoryTheory.Sheaf.isZero_of_isConstant_of_isZero_obj`); for the same reason, the constant
-sheaf with value a zero object is zero (`CategoryTheory.Sheaf.isZero_constantSheaf_obj`).
+$`T`, a constant sheaf whose sections over $`T` vanish is zero
+({forward}`CategoryTheory.Sheaf.isZero_of_isConstant_of_isZero_obj`); for the same reason, the
+constant sheaf with value a zero object is zero
+({forward}`CategoryTheory.Sheaf.isZero_constantSheaf_obj`).
 
 ## Main declarations
 
-* `CategoryTheory.toSheafify_app_const_comp_map`: restricting the image of `A` in the sections
-  of the constant sheaf over `U` to `V` gives its image over `V`; its elementwise form is
-  `CategoryTheory.toSheafify_app_const_map_apply`.
-* `CategoryTheory.toSheafify_comp_constantSheaf_map_hom`: the constant sheaf functor on a
+* {forward}`CategoryTheory.toSheafify_app_const_comp_map`: restricting the image of $`A` in the
+  sections of the constant sheaf over $`U` to $`V` gives its image over $`V`; its elementwise form
+  is {forward}`CategoryTheory.toSheafify_app_const_map_apply`.
+* {forward}`CategoryTheory.toSheafify_comp_constantSheaf_map_hom`: the constant sheaf functor on a
   morphism commutes with the canonical maps from the constant presheaves.
-* `CategoryTheory.constantSheaf_hom_ext`: morphisms out of a constant sheaf are determined by
-  their composites with the canonical map from the constant presheaf.
-* `CategoryTheory.Sheaf.isZero_of_isConstant_of_isZero_obj`: a constant sheaf with vanishing
-  sections over a terminal object is zero.
-* `CategoryTheory.Sheaf.isZero_constantSheaf_obj`: on a site with a terminal object, the constant
-  sheaf with value a zero object is zero.
-* `CategoryTheory.Functor.sheafPullbackConstantSheafHom`: the comparison `u^* (X_J) ⟶ X_K`.
-* `CategoryTheory.Functor.homEquiv_sheafPullbackConstantSheafHom`: the comparison is adjoint to
-  the canonical map into the sheafification.
-* `CategoryTheory.Functor.sheafPullbackConstantSheafHom_naturality`: the comparison is natural
-  in `X`.
-* `CategoryTheory.Functor.sheafPullbackConstantSheafIso`: the comparison as an isomorphism, for
-  `u` final.
-* `CategoryTheory.Functor.whiskerLeft_toSheafify_comp_sheafPullbackConstantSheafIso_inv`: the
-  inverse comparison `X_K ⟶ u^* (X_J)`, read on sections over objects `u(U)`, is the unit of the
-  adjunction `u^* ⊣ u_*` on the constant section `X ⟶ X_J(U)`.
-* `CategoryTheory.Functor.constantSheafAdj_homEquiv_sheafPullbackConstantSheafIso_inv_comp_map`:
-  under the adjunctions `constantSheafAdj` at a terminal object `T` and at `u(T)`, precomposition
-  with the inverse comparison is the unit of `u^* ⊣ u_*` on sections over `T`.
-* `CategoryTheory.Sheaf.constantSheafCompComposeAndSheafifyIso`: `Sheaf.composeAndSheafify J G`
-  sends the constant sheaf with value `X` to the constant sheaf with value `G X`.
+* {forward}`CategoryTheory.constantSheaf_hom_ext`: morphisms out of a constant sheaf are determined
+  by their composites with the canonical map from the constant presheaf.
+* {forward}`CategoryTheory.Sheaf.isZero_of_isConstant_of_isZero_obj`: a constant sheaf with
+  vanishing sections over a terminal object is zero.
+* {forward}`CategoryTheory.Sheaf.isZero_constantSheaf_obj`: on a site with a terminal object, the
+  constant sheaf with value a zero object is zero.
+* {forward}`CategoryTheory.Functor.sheafPullbackConstantSheafHom`: the comparison
+  $`u^*(X_J) \longrightarrow X_K`.
+* {forward}`CategoryTheory.Functor.homEquiv_sheafPullbackConstantSheafHom`: the comparison is
+  adjoint to the canonical map into the sheafification.
+* {forward}`CategoryTheory.Functor.sheafPullbackConstantSheafHom_naturality`: the comparison is
+  natural in $`X`.
+* {forward}`CategoryTheory.Functor.sheafPullbackConstantSheafIso`: the comparison as an isomorphism,
+  for $`u` final.
+* {forward}`CategoryTheory.Functor.whiskerLeft_toSheafify_comp_sheafPullbackConstantSheafIso_inv`:
+  the inverse comparison $`X_K \longrightarrow u^*(X_J)`, read on sections over objects $`u(U)`, is
+  the unit of the adjunction $`u^* \dashv u_*` on the constant section $`X \longrightarrow X_J(U)`.
+* {forward}`CategoryTheory.Functor.constantSheafAdj_homEquiv_sheafPullbackConstantSheafIso_inv_comp_map`:
+  under the adjunctions {name}`CategoryTheory.constantSheafAdj` at a terminal object $`T` and at
+  $`u(T)`, precomposition with the inverse comparison is the unit of $`u^* \dashv u_*` on sections
+  over $`T`.
+* {forward}`CategoryTheory.Sheaf.constantSheafCompComposeAndSheafifyIso`:
+  {name}`CategoryTheory.Sheaf.composeAndSheafify` for $`J` and $`G` sends the constant sheaf with
+  value $`X` to the constant sheaf with value $`G(X)`.
 -/
 
 public section
@@ -79,9 +88,9 @@ section ConstantPresheafRestriction
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C) {D : Type*} [Category* D]
   [HasWeakSheafify J D]
 
-/-- On any site, restricting the image of `A` in the sections of the constant sheaf over `U`
-along `i : U ⟶ V` gives the image of `A` over `V`, since the constant presheaf has identity
-restrictions. -/
+/-- On any site, restricting the image of {lean}`A` in the sections of the constant sheaf over
+{lean}`U` along $`i : U \longrightarrow V` gives the image of {lean}`A` over {lean}`V`, since the
+constant presheaf has identity restrictions. -/
 @[reassoc (attr := simp)]
 theorem toSheafify_app_const_comp_map (A : D) {U V : Cᵒᵖ} (i : U ⟶ V) :
     (toSheafify J ((Functor.const _).obj A)).app U ≫ ((constantSheaf J D).obj A).obj.map i =
@@ -90,8 +99,9 @@ theorem toSheafify_app_const_comp_map (A : D) {U V : Cᵒᵖ} (i : U ⟶ V) :
   -- presheaf, whose restriction maps are identities.
   ((toSheafify J ((Functor.const _).obj A)).naturality i).symm.trans (by simp)
 
-/-- The elementwise form of `toSheafify_app_const_comp_map`: restricting the image of `a : A` in
-the sections of the constant sheaf over `U` along `i : U ⟶ V` gives the image of `a` over `V`. -/
+/-- The elementwise form of {name}`toSheafify_app_const_comp_map`: restricting the image of $`a : A`
+in the sections of the constant sheaf over {lean}`U` along $`i : U \longrightarrow V` gives the
+image of {lean}`a` over {lean}`V`. -/
 @[simp]
 theorem toSheafify_app_const_map_apply {FD : D → D → Type*} {CD : D → Type*}
     [∀ X Y, FunLike (FD X Y) (CD X) (CD Y)] [ConcreteCategory D FD]
@@ -100,8 +110,9 @@ theorem toSheafify_app_const_map_apply {FD : D → D → Type*} {CD : D → Type
       (toSheafify J ((Functor.const _).obj A)).app V a := by
   rw [← ConcreteCategory.comp_apply, toSheafify_app_const_comp_map]
 
-/-- On any site, the constant sheaf functor sends `f : A ⟶ B` to the sheafification of the
-constant presheaf map, so it commutes with the canonical maps from the constant presheaves. -/
+/-- On any site, the constant sheaf functor sends $`f : A \longrightarrow B` to the sheafification
+of the constant presheaf map, so it commutes with the canonical maps from the constant presheaves.
+-/
 @[reassoc]
 theorem toSheafify_comp_constantSheaf_map_hom {A B : D} (f : A ⟶ B) :
     toSheafify J ((Functor.const _).obj A) ≫ ((constantSheaf J D).map f).hom =
@@ -110,7 +121,7 @@ theorem toSheafify_comp_constantSheaf_map_hom {A B : D} (f : A ⟶ B) :
   -- sheafification.
   (toSheafify_naturality J ((Functor.const _).map f)).symm
 
-/-- Two morphisms out of the constant sheaf with value `A` are equal if they agree after
+/-- Two morphisms out of the constant sheaf with value {lean}`A` are equal if they agree after
 composing with the canonical map from the constant presheaf. -/
 theorem constantSheaf_hom_ext {A : D} {F : Sheaf J D} {f g : (constantSheaf J D).obj A ⟶ F}
     (h : toSheafify J ((Functor.const _).obj A) ≫ f.hom =
@@ -130,11 +141,12 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] (u : C ⥤ D)
 
 noncomputable section
 
-/-- The canonical comparison `u^* (X_J) ⟶ X_K` from the pullback of the constant sheaf with value
-`X` on `(C, J)` to the constant sheaf with value `X` on `(D, K)`, both written as
-sheafifications of constant presheaves (Mathlib's `constantSheaf` is by definition this
-sheafification). It is adjoint, for the composite of sheafification and `u^* ⊣ u_*`, to the map
-of presheaves `X ⟶ (X_K)(u -)` given by the canonical map to the sheafification. -/
+/-- The canonical comparison $`u^*(X_J) \longrightarrow X_K` from the pullback of the constant sheaf
+with value {lean}`X` on $`(C, J)` to the constant sheaf with value {lean}`X` on $`(D, K)`, both
+written as sheafifications of constant presheaves (Mathlib's {name}`constantSheaf` is by definition
+this sheafification). It is adjoint, for the composite of sheafification and $`u^* \dashv u_*`, to
+the map of presheaves $`X \longrightarrow (X_K)(u -)` given by the canonical map to the
+sheafification. -/
 def sheafPullbackConstantSheafHom (X : A) :
     (u.sheafPullback A J K).obj ((presheafToSheaf J A).obj ((Functor.const Cᵒᵖ).obj X)) ⟶
       (presheafToSheaf K A).obj ((Functor.const Dᵒᵖ).obj X) :=
@@ -143,9 +155,9 @@ def sheafPullbackConstantSheafHom (X : A) :
       ((whiskeringLeft _ _ A).obj u.op).map (toSheafify K ((Functor.const Dᵒᵖ).obj X)) ≫
       (u.sheafPushforwardContinuousCompSheafToPresheafIso A J K).inv.app _)
 
-/-- Maps out of `X_K` and out of `u^* (X_J)` into a sheaf `F` on `(D, K)` correspond to cones with
-apex `X` over `F` and over `F(u -)` respectively; precomposition with
-`sheafPullbackConstantSheafHom` is restriction of cones along `u`. -/
+/-- Maps out of $`X_K` and out of $`u^*(X_J)` into a sheaf {lean}`F` on $`(D, K)` correspond to
+cones with apex {lean}`X` over {lean}`F` and over $`F(u -)` respectively; precomposition with
+{name}`sheafPullbackConstantSheafHom` is restriction of cones along {lean}`u`. -/
 lemma homEquiv_sheafPullbackConstantSheafHom_comp (X : A) {F : Sheaf K A}
     (g : (presheafToSheaf K A).obj ((Functor.const Dᵒᵖ).obj X) ⟶ F) :
     ((sheafificationAdjunction J A).comp (u.sheafAdjunctionContinuous A J K)).homEquiv _ _
@@ -164,8 +176,9 @@ lemma homEquiv_sheafPullbackConstantSheafHom_comp (X : A) {F : Sheaf K A}
   -- type `simp` does not match against `Category.id_comp` syntactically.
   exact congrArg _ (Category.id_comp _)
 
-/-- The comparison `u^* (X_J) ⟶ X_K` corresponds, for the composite of sheafification and
-`u^* ⊣ u_*`, to the canonical map `X ⟶ (X_K)(u -)` into the sheafification. -/
+/-- The comparison $`u^*(X_J) \longrightarrow X_K` corresponds, for the composite of sheafification
+and $`u^* \dashv u_*`, to the canonical map $`X \longrightarrow (X_K)(u -)` into the sheafification.
+-/
 lemma homEquiv_sheafPullbackConstantSheafHom (X : A) :
     ((sheafificationAdjunction J A).comp (u.sheafAdjunctionContinuous A J K)).homEquiv _ _
       (u.sheafPullbackConstantSheafHom A J K X) =
@@ -174,7 +187,7 @@ lemma homEquiv_sheafPullbackConstantSheafHom (X : A) :
   rw [Category.comp_id, Adjunction.homEquiv_id, sheafificationAdjunction_unit_app] at h
   exact h
 
-/-- The comparison `u^* (X_J) ⟶ X_K` is natural in `X`. -/
+/-- The comparison $`u^*(X_J) \longrightarrow X_K` is natural in {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma sheafPullbackConstantSheafHom_naturality {X Y : A} (f : X ⟶ Y) :
     (u.sheafPullback A J K).map ((presheafToSheaf J A).map ((Functor.const Cᵒᵖ).map f)) ≫
@@ -211,8 +224,8 @@ instance [u.Final] (X : A) : IsIso (u.sheafPullbackConstantSheafHom A J K X) := 
   exact (adj.homEquiv _ _).symm.bijective.comp ((Initial.constHomEquiv u.op F.obj X).bijective.comp
     ((sheafificationAdjunction K A).homEquiv _ _).bijective)
 
-/-- For `u` final, the pullback of the constant sheaf with value `X` on `(C, J)` is the constant
-sheaf with value `X` on `(D, K)`, through `sheafPullbackConstantSheafHom`. -/
+/-- For {lean}`u` final, the pullback of the constant sheaf with value {lean}`X` on $`(C, J)` is the
+constant sheaf with value {lean}`X` on $`(D, K)`, through {name}`sheafPullbackConstantSheafHom`. -/
 def sheafPullbackConstantSheafIso [u.Final] (X : A) :
     (u.sheafPullback A J K).obj ((constantSheaf J A).obj X) ≅ (constantSheaf K A).obj X :=
   -- `constantSheaf J A` is by definition `Functor.const Cᵒᵖ ⋙ presheafToSheaf J A`; elaborating
@@ -224,7 +237,8 @@ lemma sheafPullbackConstantSheafIso_hom [u.Final] (X : A) :
     (u.sheafPullbackConstantSheafIso A J K X).hom = u.sheafPullbackConstantSheafHom A J K X :=
   (rfl)
 
-/-- For `u` final, the inverse comparison `X_K ⟶ u^* (X_J)` is natural in `X`. -/
+/-- For {lean}`u` final, the inverse comparison $`X_K \longrightarrow u^*(X_J)` is natural in
+{lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma sheafPullbackConstantSheafIso_inv_naturality [u.Final] {X Y : A} (f : X ⟶ Y) :
     (constantSheaf K A).map f ≫ (u.sheafPullbackConstantSheafIso A J K Y).inv =
@@ -233,9 +247,9 @@ lemma sheafPullbackConstantSheafIso_inv_naturality [u.Final] {X Y : A} (f : X �
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
   exact (sheafPullbackConstantSheafHom_naturality u A J K f).symm
 
-/-- The inverse comparison `X_K ⟶ u^* (X_J)`, restricted to the objects `u(U)`, is the unit of the
-adjunction `u^* ⊣ u_*` on the constant sections: on sections over `u(U)` it sends the constant
-section to the image of the constant section of `X_J` over `U`. -/
+/-- The inverse comparison $`X_K \longrightarrow u^*(X_J)`, restricted to the objects $`u(U)`, is
+the unit of the adjunction $`u^* \dashv u_*` on the constant sections: on sections over $`u(U)` it
+sends the constant section to the image of the constant section of $`X_J` over $`U`. -/
 lemma whiskerLeft_toSheafify_comp_sheafPullbackConstantSheafIso_inv [u.Final] (X : A) :
     Functor.whiskerLeft u.op (toSheafify K ((Functor.const Dᵒᵖ).obj X) ≫
       (u.sheafPullbackConstantSheafIso A J K X).inv.hom) =
@@ -269,8 +283,8 @@ lemma constantSheafAdj_homEquiv_apply {T : C} (hT : IsTerminal T) (M : A) (F : S
   change 𝟙 M ≫ _ = _
   exact Category.id_comp _
 
-/-- The unit of the constant-sheaf adjunction at `M` is the sheafification map of the constant
-presheaf with value `M`, at the terminal object `T`. -/
+/-- The unit of the constant-sheaf adjunction at {lean}`M` is the sheafification map of the constant
+presheaf with value {lean}`M`, at the terminal object {lean}`T`. -/
 lemma constantSheafAdj_unit_app {T : C} (hT : IsTerminal T) (M : A) :
     (constantSheafAdj J A hT).unit.app M =
       (toSheafify J ((Functor.const Cᵒᵖ).obj M)).app (Opposite.op T) := by
@@ -298,10 +312,11 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] (u : C ⥤ D)
   [u.IsContinuous J K] [(u.sheafPushforwardContinuous A J K).IsRightAdjoint]
   [HasWeakSheafify J A] [HasWeakSheafify K A] [u.Final]
 
-/-- Under the adjunctions between constant sheaves and sections over a terminal object `T` of `C`
-and over its image `u(T)`, assumed terminal in `D`, precomposing with the inverse comparison
-`X_K ⟶ u^* (X_J)` of `sheafPullbackConstantSheafIso` corresponds to composing with the unit
-`F ⟶ u_* u^* F` of `u^* ⊣ u_*` on sections over `T`. -/
+/-- Under the adjunctions between constant sheaves and sections over a terminal object {lean}`T` of
+{lean}`C` and over its image $`u(T)`, assumed terminal in {lean}`D`, precomposing with the inverse
+comparison $`X_K \longrightarrow u^*(X_J)` of {name}`sheafPullbackConstantSheafIso` corresponds to
+composing with the unit $`F \longrightarrow u_* u^* F` of $`u^* \dashv u_*` on sections over
+{lean}`T`. -/
 lemma constantSheafAdj_homEquiv_sheafPullbackConstantSheafIso_inv_comp_map {T : C}
     (hT : IsTerminal T) (huT : IsTerminal (u.obj T)) {X : A} {F : Sheaf J A}
     (a : (constantSheaf J A).obj X ⟶ F) :
@@ -333,17 +348,17 @@ variable {C : Type*} [Category* C] (J : GrothendieckTopology C) {A B : Type*} [C
   [Category* B] (G : A ⥤ B) [HasWeakSheafify J A] [HasWeakSheafify J B]
   [J.PreservesSheafification G]
 
-/-- The sheafified composite with a functor `G` that preserves sheafification sends the constant
-sheaf with value `X` to the constant sheaf with value `G X`. -/
+/-- The sheafified composite with a functor {lean}`G` that preserves sheafification sends the
+constant sheaf with value $`X` to the constant sheaf with value $`G(X)`. -/
 noncomputable def constantSheafCompComposeAndSheafifyIso :
     constantSheaf J A ⋙ composeAndSheafify J G ≅ G ⋙ constantSheaf J B :=
   Functor.isoWhiskerLeft (Functor.const Cᵒᵖ) (presheafToSheafCompComposeAndSheafifyIso J G) ≪≫
     Functor.isoWhiskerRight (Functor.compConstIso Cᵒᵖ G).symm (presheafToSheaf J B)
 
-/-- The component of `constantSheafCompComposeAndSheafifyIso` at `X` is the comparison
-`presheafToSheafCompComposeAndSheafifyIso` at the constant presheaf with value `X`, followed by
-the identification of the composite of that presheaf with `G` with the constant presheaf with
-value `G X`. -/
+/-- The component of {name}`constantSheafCompComposeAndSheafifyIso` at {lean}`X` is the comparison
+{name}`presheafToSheafCompComposeAndSheafifyIso` at the constant presheaf with value {lean}`X`,
+followed by the identification of the composite of that presheaf with {lean}`G` with the constant
+presheaf with value $`G(X)`. -/
 @[simp, reassoc]
 lemma constantSheafCompComposeAndSheafifyIso_hom_app (X : A) :
     (constantSheafCompComposeAndSheafifyIso J G).hom.app X =
@@ -351,8 +366,8 @@ lemma constantSheafCompComposeAndSheafifyIso_hom_app (X : A) :
         (presheafToSheaf J B).map ((Functor.compConstIso Cᵒᵖ G).inv.app X) :=
   (rfl)
 
-/-- The inverse component of `constantSheafCompComposeAndSheafifyIso` at `X`; see
-`constantSheafCompComposeAndSheafifyIso_hom_app`. -/
+/-- The inverse component of {name}`constantSheafCompComposeAndSheafifyIso` at {lean}`X`; see
+{name}`constantSheafCompComposeAndSheafifyIso_hom_app`. -/
 @[simp, reassoc]
 lemma constantSheafCompComposeAndSheafifyIso_inv_app (X : A) :
     (constantSheafCompComposeAndSheafifyIso J G).inv.app X =
@@ -367,9 +382,9 @@ section
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C) {D : Type*} [Category* D]
   [Preadditive D] [HasWeakSheafify J D]
 
-/-- A constant sheaf whose sections over a terminal object `T` vanish is zero: by the adjunction
-`constantSheafAdj`, endomorphisms of the constant sheaf on `N` are maps from `N` to its sections
-over `T`. -/
+/-- A constant sheaf whose sections over a terminal object {lean}`T` vanish is zero: by the
+adjunction {name}`constantSheafAdj`, endomorphisms of the constant sheaf on $`N` are maps from $`N`
+to its sections over {lean}`T`. -/
 theorem isZero_of_isConstant_of_isZero_obj {T : C} (hT : IsTerminal T) (F : Sheaf J D)
     [F.IsConstant J] (hF : IsZero (F.obj.obj (Opposite.op T))) : IsZero F := by
   obtain ⟨N, ⟨e⟩⟩ := F.mem_essImage_of_isConstant
@@ -378,9 +393,9 @@ theorem isZero_of_isConstant_of_isZero_obj {T : C} (hT : IsTerminal T) (F : Shea
     (a₁ := e.hom ≫ 𝟙 F) (a₂ := e.hom ≫ 0) (hF.eq_of_tgt _ _)
   simpa using congr(e.inv ≫ $h)
 
-/-- On a site with a terminal object `T`, the constant sheaf with value a zero object is zero: the
-constant sheaf functor is left adjoint to sections over `T` (`constantSheafAdj`), so it preserves
-zero objects. -/
+/-- On a site with a terminal object {lean}`T`, the constant sheaf with value a zero object is zero:
+the constant sheaf functor is left adjoint to sections over {lean}`T` ({name}`constantSheafAdj`), so
+it preserves zero objects. -/
 theorem isZero_constantSheaf_obj {T : C} (hT : IsTerminal T) {Z : D} (hZ : IsZero Z) :
     IsZero ((constantSheaf J D).obj Z) :=
   haveI := (constantSheafAdj J D hT).isLeftAdjoint

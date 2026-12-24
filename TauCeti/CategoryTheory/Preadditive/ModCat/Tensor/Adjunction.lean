@@ -12,6 +12,8 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Basic
 -- Currying and tensor descent compute through `AddCommGrpCat.homLinearEquiv`.
 import all TauCeti.Algebra.Category.Grp.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Tensor–Hom adjunctions for modules over a preadditive category
 
@@ -21,9 +23,9 @@ on classes of pure tensors. In particular, both partial tensor functors preserve
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §6, equation (2), p. 26.
-* The pointwise Hom functors use Markus Himmel's `CategoryTheory.preadditiveYoneda` in Mathlib.
-  The adjunctions use Joël Riou's `CategoryTheory.ParametrizedAdjunction` in Mathlib.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §6, equation (2), p. 26.
+* The pointwise Hom functors use Markus Himmel's {name}`CategoryTheory.preadditiveYoneda` in
+  Mathlib. The adjunctions use Joël Riou's {name}`CategoryTheory.ParametrizedAdjunction` in Mathlib.
 -/
 
 public section

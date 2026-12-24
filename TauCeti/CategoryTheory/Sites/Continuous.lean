@@ -12,27 +12,34 @@ public import Mathlib.CategoryTheory.Sites.Continuous
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness properties of the pushforward along a continuous functor
 
-Let `u : C ⥤ D` be a continuous functor from a site `(C, J)` to a site `(D, K)`. The pushforward
-`u.sheafPushforwardContinuous A J K`, sending a sheaf `F` on `D` to `F ∘ u` on `C`, is additive
-when `A` is preadditive, and preserves limits of any shape `I` that `A` has (in particular finite
-limits and sequential limits), since limits of sheaves are computed on the underlying presheaves.
+Let $`u \colon C \to D` be a continuous functor from a site $`(C, J)` to a site $`(D, K)`. The
+pushforward {name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`u` for $`A`, $`J` and
+$`K`, sending a sheaf $`F` on $`D` to $`F \circ u` on $`C`, is additive when $`A` is preadditive,
+and preserves limits of any shape $`I` that $`A` has (in particular finite limits and sequential
+limits), since limits of sheaves are computed on the underlying presheaves.
 
-When `u` is moreover cocontinuous (`u.IsCocontinuous J K`), precomposition with `u.op` preserves
-locally surjective morphisms (`CategoryTheory.Presheaf.isLocallySurjective_whisker`), so
-`u.sheafPushforwardContinuous` preserves local surjectivity, and hence preserves epimorphisms of
-`Type w`-valued sheaves when `K` admits sheafification (`[HasSheafify K (Type w)]`), and of
-`A`-valued sheaves under `[J.HasSheafCompose (forget A)]` and the standard hypotheses on `(D, K)`
-and `A` identifying epimorphisms in `Sheaf K A` with locally surjective morphisms.
+When $`u` is moreover cocontinuous ({name}`CategoryTheory.Functor.IsCocontinuous` for $`u`, $`J` and
+$`K`), precomposition with {name}`CategoryTheory.Functor.op` of $`u` preserves locally surjective
+morphisms ({name}`CategoryTheory.Presheaf.isLocallySurjective_whisker`), so
+{name}`CategoryTheory.Functor.sheafPushforwardContinuous` of $`u` preserves local surjectivity, and
+hence preserves epimorphisms of {forward_lean}`Type w`-valued sheaves when $`K` admits
+sheafification ({name}`CategoryTheory.HasSheafify` for $`K` and {forward_lean}`Type w`), and of
+$`A`-valued sheaves under {name}`CategoryTheory.GrothendieckTopology.HasSheafCompose` for $`J` and
+the forgetful functor of $`A`, and the standard hypotheses on $`(D, K)` and $`A` identifying
+epimorphisms in {name}`CategoryTheory.Sheaf` for $`K` and $`A` with locally surjective morphisms.
 
 Pushforward along natural transformations of continuous functors is contravariant
-(`CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp`). For adjunctions of continuous
-functors, the mate of a transformation of sheaf pushforwards can be computed by taking the mate on
-the underlying sites and then precomposing
-(`CategoryTheory.Adjunction.mateEquiv_sheafPushforwardContinuousNatTrans`); precomposition
+({forward}`CategoryTheory.Functor.sheafPushforwardContinuousNatTrans_comp`). For adjunctions of
+continuous functors, the mate of a transformation of sheaf pushforwards can be computed by taking
+the mate on the underlying sites and then precomposing
+({forward}`CategoryTheory.Adjunction.mateEquiv_sheafPushforwardContinuousNatTrans`); precomposition
 reverses the order of the two adjunctions.
 -/
 
@@ -52,8 +59,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] (u : C ⥤ D)
 instance [Preadditive A] : (u.sheafPushforwardContinuous A J K).Additive where
   map_add := rfl
 
-/-- The pushforward of sheaves along a continuous functor preserves limits of any shape that `A`
-has, since limits of sheaves are computed on the underlying presheaves. -/
+/-- The pushforward of sheaves along a continuous functor preserves limits of any shape that
+{lean}`A` has, since limits of sheaves are computed on the underlying presheaves. -/
 instance preservesLimitsOfShape_sheafPushforwardContinuous {I : Type*} [Category* I]
     [HasLimitsOfShape I A] :
     PreservesLimitsOfShape I (u.sheafPushforwardContinuous A J K) := by
@@ -66,8 +73,8 @@ of sheaves are computed on the underlying presheaves. -/
 instance [HasFiniteLimits A] : PreservesFiniteLimits (u.sheafPushforwardContinuous A J K) :=
   ⟨fun _ _ _ ↦ inferInstance⟩
 
-/-- If `u : C ⥤ D` is both continuous and cocontinuous, then `u.sheafPushforwardContinuous A J K`
-preserves locally surjective morphisms of sheaves. -/
+/-- If {lean}`u : C ⥤ D` is both continuous and cocontinuous, then
+{lean}`u.sheafPushforwardContinuous A J K` preserves locally surjective morphisms of sheaves. -/
 instance isLocallySurjective_sheafPushforwardContinuous_map
     {FA : A → A → Type*} {CA : A → Type*} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
     [ConcreteCategory A FA] [u.IsCocontinuous J K] {F G : Sheaf K A} (φ : F ⟶ G)
@@ -83,8 +90,8 @@ instance isLocallySurjective_sheafPushforwardContinuous_map
     (Sheaf.isLocallySurjective_sheafToPresheaf_map_iff φ).2 ‹_›
   exact Presheaf.isLocallySurjective_whisker J K u ((sheafToPresheaf K A).map φ)
 
-/-- If `u : C ⥤ D` is both continuous and cocontinuous and `K` admits sheafification of
-`Type w`-valued presheaves, then `u.sheafPushforwardContinuous (Type w) J K` preserves
+/-- If {lean}`u : C ⥤ D` is both continuous and cocontinuous and {lean}`K` admits sheafification of
+{lean}`Type w`-valued presheaves, then {lean}`u.sheafPushforwardContinuous (Type w) J K` preserves
 epimorphisms. -/
 instance preservesEpimorphisms_sheafPushforwardContinuous_types
     [u.IsCocontinuous J K] [HasSheafify K (Type w)] :
@@ -93,10 +100,10 @@ instance preservesEpimorphisms_sheafPushforwardContinuous_types
     have : Sheaf.IsLocallySurjective φ := (Sheaf.isLocallySurjective_iff_epi φ).2 ‹_›
     infer_instance
 
-/-- If `u : C ⥤ D` is both continuous and cocontinuous, then `u.sheafPushforwardContinuous A J K`
-preserves epimorphisms of `A`-valued sheaves under `[J.HasSheafCompose (forget A)]` and the
-standard hypotheses on `(D, K)` and `A` identifying epimorphisms in `Sheaf K A` with locally
-surjective morphisms. -/
+/-- If {lean}`u : C ⥤ D` is both continuous and cocontinuous, then
+{lean}`u.sheafPushforwardContinuous A J K` preserves epimorphisms of {lean}`A`-valued sheaves under
+{lean}`[J.HasSheafCompose (forget A)]` and the standard hypotheses on $`(D, K)` and {lean}`A`
+identifying epimorphisms in {lean}`Sheaf K A` with locally surjective morphisms. -/
 instance preservesEpimorphisms_sheafPushforwardContinuous
     {FA : A → A → Type*} {CA : A → Type w} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
     [ConcreteCategory.{w} A FA] [u.IsCocontinuous J K]

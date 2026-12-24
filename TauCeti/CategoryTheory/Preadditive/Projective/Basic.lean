@@ -10,27 +10,31 @@ public import Mathlib.CategoryTheory.ObjectProperty.Retract
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective objects: closure properties and coproducts
 
-The object property `CategoryTheory.isProjective C` of being projective is closed under
-isomorphisms, so it can serve as the resolving property of finite resolutions, which are
-transported along isomorphisms. It is also stable under retracts, contains a zero object, and,
-in a category with binary biproducts, is closed under binary products. These are the closure
-properties under which the ideal of morphisms factoring through a projective object has an
-elementwise description (`CategoryTheory.ObjectProperty.mem_factorIdeal_iff`).
+The object property {name}`CategoryTheory.isProjective` of being projective is closed under
+isomorphisms, so it can serve as the resolving property of finite resolutions, which are transported
+along isomorphisms. It is also stable under retracts, contains a zero object, and, in a category
+with binary biproducts, is closed under binary products. These are the closure properties under
+which the ideal of morphisms factoring through a projective object has an elementwise description
+({name (scope := "TauCeti.CategoryTheory.Preadditive.MorphismIdeal.FactorThrough")}`CategoryTheory.ObjectProperty.mem_factorIdeal_iff`).
 
-The point of any colimit cofan of a family of projective objects is projective. Mathlib's
-instance for the chosen coproduct `∐ X` requires the index type to live in the universe of the
+The point of any colimit cofan of a family of projective objects is projective. Mathlib's instance
+for the chosen coproduct $`\coprod X` requires the index type to live in the universe of the
 morphisms of the category; the version here accepts any colimit cofan with any index type, for
-instance a coproduct of a sequence of modules indexed by `ℕ` in `ModuleCat.{v} R`.
+instance a coproduct of a sequence of modules indexed by $`\mathbb{N}` in the category
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Basic")}`ModuleCat` of $`R`-modules.
 
 In a category with enough projectives, a class containing every projective gives an epimorphism
 onto each object.
 
 Objects that are both projective and injective are closed under binary biproducts
-(`CategoryTheory.projective_and_injective_biprod`).
+({forward}`CategoryTheory.projective_and_injective_biprod`).
 -/
 
 public section

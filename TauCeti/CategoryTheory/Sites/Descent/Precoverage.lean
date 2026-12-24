@@ -13,39 +13,62 @@ import Mathlib.CategoryTheory.Limits.Shapes.Connected
 import Mathlib.CategoryTheory.Sites.Coverage
 import Mathlib.CategoryTheory.Sites.Descent.Precoverage
 import TauCeti.CategoryTheory.Sites.Descent.IsStack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characterization of (pre)stacks for a small precoverage
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `J : Precoverage C` a `t`-small
-precoverage (`Precoverage.Small.{t} J`) satisfying `J.HasPullbacks` and
-`J.IsStableUnderBaseChange`. This file proves that to show `F` is a prestack (resp. a stack) for
-`J.toGrothendieck`, it suffices to check `F.IsPrestackFor E.presieve₀` (resp.
-`F.IsStackFor E.presieve₀`) on `t`-small `0`-hypercovers `E` of `J`.
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathbf{Cat}` be a pseudofunctor and
+$`J` : {name}`CategoryTheory.Precoverage` $`C` a $`t`-small precoverage
+({name}`CategoryTheory.Precoverage.Small` at universe $`t` for $`J`) satisfying
+{name}`CategoryTheory.Precoverage.HasPullbacks` for $`J` and
+{name}`CategoryTheory.Precoverage.IsStableUnderBaseChange` for $`J`. This file proves that to show
+$`F` is a prestack (resp. a stack) for {name}`CategoryTheory.Precoverage.toGrothendieck` of $`J`, it
+suffices to check {name}`CategoryTheory.Pseudofunctor.IsPrestackFor` for $`F` and the presieve
+{name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E` (resp.
+{name}`CategoryTheory.Pseudofunctor.IsStackFor` for $`F` and the presieve
+{name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E`) on $`t`-small $`0`-hypercovers $`E` of
+$`J`.
 
 These are the prestack and stack versions of Christian Merten's sheaf criterion
-`Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small`
-(`Mathlib.CategoryTheory.Sites.Coverage`), and refine Joël Riou's `IsPrestack.of_precoverage` and
-`IsStack.of_precoverage` (`Mathlib.CategoryTheory.Sites.Descent.Precoverage`) both to `t`-small
-`0`-hypercovers and by dropping the `[HasPullbacks C]`, `[J.HasIsos]`, and
-`[J.IsStableUnderComposition]` assumptions.
+{name (full := CategoryTheory.Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small)}`Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small`
+({module}`Mathlib.CategoryTheory.Sites.Coverage`), and refine Joël Riou's
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack.of_precoverage)}`IsPrestack.of_precoverage`
+and {name (full := CategoryTheory.Pseudofunctor.IsStack.of_precoverage)}`IsStack.of_precoverage`
+({module}`Mathlib.CategoryTheory.Sites.Descent.Precoverage`) both to $`t`-small $`0`-hypercovers and
+by dropping the {name}`CategoryTheory.Limits.HasPullbacks` on $`C`,
+{name}`CategoryTheory.Precoverage.HasIsos` on $`J`, and
+{name}`CategoryTheory.Precoverage.IsStableUnderComposition` on $`J` assumptions.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.IsPrestack.of_precoverage_of_small`: for a `t`-small precoverage
-  `J` with `J.HasPullbacks` and `J.IsStableUnderBaseChange`, checking `F.IsPrestackFor E.presieve₀`
-  on `t`-small `0`-hypercovers `E` of `J` implies `F.IsPrestack J.toGrothendieck`.
-* `CategoryTheory.Pseudofunctor.IsStack.of_precoverage_of_small`: for a `t`-small precoverage `J`
-  with `J.HasPullbacks` and `J.IsStableUnderBaseChange`, checking `F.IsStackFor E.presieve₀` on
-  `t`-small `0`-hypercovers `E` of `J` implies `F.IsStack J.toGrothendieck`.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestack.of_precoverage_of_small`: for a $`t`-small
+  precoverage $`J` with {name}`CategoryTheory.Precoverage.HasPullbacks` for $`J` and
+  {name}`CategoryTheory.Precoverage.IsStableUnderBaseChange` for $`J`, checking
+  {name}`CategoryTheory.Pseudofunctor.IsPrestackFor` for $`F` and the presieve
+  {name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E` on $`t`-small $`0`-hypercovers $`E` of
+  $`J` implies {name}`CategoryTheory.Pseudofunctor.IsPrestack` for $`F` and
+  {name}`CategoryTheory.Precoverage.toGrothendieck` of $`J`.
+* {forward}`CategoryTheory.Pseudofunctor.IsStack.of_precoverage_of_small`: for a $`t`-small
+  precoverage $`J` with {name}`CategoryTheory.Precoverage.HasPullbacks` for $`J` and
+  {name}`CategoryTheory.Precoverage.IsStableUnderBaseChange` for $`J`, checking
+  {name}`CategoryTheory.Pseudofunctor.IsStackFor` for $`F` and the presieve
+  {name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E` on $`t`-small $`0`-hypercovers $`E` of
+  $`J` implies {name}`CategoryTheory.Pseudofunctor.IsStack` for $`F` and
+  {name}`CategoryTheory.Precoverage.toGrothendieck` of $`J`.
 
 ## References
 
-* Christian Merten, `Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small`
-  in `Mathlib.CategoryTheory.Sites.Coverage`.
-* Joël Riou, `IsPrestack.of_precoverage` and `IsStack.of_precoverage` in
-  `Mathlib.CategoryTheory.Sites.Descent.Precoverage`.
-* The Stacks Project, Section 8.4, *Stacks*, Tag 026F.
+* Christian Merten,
+  {name (full := CategoryTheory.Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small)}`Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange_of_small`
+  in {module}`Mathlib.CategoryTheory.Sites.Coverage`.
+* Joël Riou,
+  {name (full := CategoryTheory.Pseudofunctor.IsPrestack.of_precoverage)}`IsPrestack.of_precoverage`
+  and {name (full := CategoryTheory.Pseudofunctor.IsStack.of_precoverage)}`IsStack.of_precoverage`
+  in {module}`Mathlib.CategoryTheory.Sites.Descent.Precoverage`.
+* The Stacks Project, Section 8.4, _Stacks_, Tag 026F.
 -/
 
 public section
@@ -58,9 +81,11 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- If `J` is a `t`-small precoverage satisfying `J.HasPullbacks` and `J.IsStableUnderBaseChange`,
-then to show that `F` is a prestack for `J.toGrothendieck` it suffices to check
-`F.IsPrestackFor E.presieve₀` on `t`-small `0`-hypercovers `E` of `J`. -/
+/-- If {lean}`J` is a $`t`-small precoverage satisfying {lean}`J.HasPullbacks` and
+{lean}`J.IsStableUnderBaseChange`, then to show that {lean}`F` is a prestack for
+{lean}`J.toGrothendieck` it suffices to check {name}`CategoryTheory.Pseudofunctor.IsPrestackFor` for
+$`F` and the presieve {name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E` on $`t`-small
+$`0`-hypercovers $`E` of {lean}`J`. -/
 theorem IsPrestack.of_precoverage_of_small {J : Precoverage C}
     [J.HasPullbacks] [J.IsStableUnderBaseChange] [Precoverage.Small.{t} J]
     (hF : ∀ (X : C) (E : Precoverage.ZeroHypercover.{t} J X), F.IsPrestackFor E.presieve₀) :
@@ -75,9 +100,11 @@ theorem IsPrestack.of_precoverage_of_small {J : Precoverage C}
       Sieve.ofArrows, IsPrestackFor_generate_iff]
     exact hF X.left (E.map (Over.forget S) le_rfl)
 
-/-- If `J` is a `t`-small precoverage satisfying `J.HasPullbacks` and `J.IsStableUnderBaseChange`,
-then to show that `F` is a stack for `J.toGrothendieck` it suffices to check
-`F.IsStackFor E.presieve₀` on `t`-small `0`-hypercovers `E` of `J`. -/
+/-- If {lean}`J` is a $`t`-small precoverage satisfying {lean}`J.HasPullbacks` and
+{lean}`J.IsStableUnderBaseChange`, then to show that {lean}`F` is a stack for
+{lean}`J.toGrothendieck` it suffices to check {name}`CategoryTheory.Pseudofunctor.IsStackFor` for
+$`F` and the presieve {name}`CategoryTheory.PreZeroHypercover.presieve₀` of $`E` on $`t`-small
+$`0`-hypercovers $`E` of {lean}`J`. -/
 theorem IsStack.of_precoverage_of_small {J : Precoverage C}
     [J.HasPullbacks] [J.IsStableUnderBaseChange] [Precoverage.Small.{t} J]
     (hF : ∀ (X : C) (E : Precoverage.ZeroHypercover.{t} J X), F.IsStackFor E.presieve₀) :

@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Presentable.Finite
 import Mathlib.Algebra.Category.Grp.Colimits
 import Mathlib.Algebra.Category.Grp.FilteredColimits
 
+set_option doc.verso true
+
 /-!
 # Finite presentability in preadditive categories
 

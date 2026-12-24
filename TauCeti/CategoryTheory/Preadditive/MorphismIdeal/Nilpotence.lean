@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Mul
 import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+
 /-!
 # Detecting nilpotence of morphism ideals
 
@@ -27,8 +29,9 @@ namespace TauCeti.MorphismIdeal
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- In a linear category with a separator `G` and a coseparator `D`, an ideal is nilpotent
-if the intersection of its powers on `Hom(G, D)` is zero and this hom module is Artinian. -/
+/-- In a linear category with a separator {lean}`G` and a coseparator {lean}`D`, an ideal is
+nilpotent if the intersection of its powers on $`\operatorname{Hom}(G, D)` is zero and this hom
+module is Artinian. -/
 theorem exists_pow_eq_bot_of_forall_mem_pow (I : MorphismIdeal C) (R : Type*) [Semiring R]
     [Linear R C] {G D : C} [IsArtinian R (G ⟶ D)] (hG : IsSeparator G) (hD : IsCoseparator D)
     (h : ∀ f : G ⟶ D, (∀ n : ℕ, f ∈ (I ^ n).hom G D) → f = 0) :

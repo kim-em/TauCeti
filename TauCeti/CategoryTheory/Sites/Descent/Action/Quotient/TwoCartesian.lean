@@ -7,38 +7,49 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Cartesian
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-cartesian square of the quotient by a group action
 
-Let a group object `G` act on `X` in a cartesian monoidal category with a topology `J`, and let
-`π : X ⟶ [X/G]` be the projection to the quotient. The fibre over `T` of the 2-fibre product
-`X ×_{[X/G]} X` is the discrete category on the pairs `(g, x)` of sections of `G` and of `X`
-(`ModObj.actionQuotient.twoFiberProductObjEquiv`). This file shows that these identifications
-are compatible with pullback, and so assemble into an equivalence of pseudofunctors
-`G × X ≃ X ×_{[X/G]} X`, the 2-cartesian square of the quotient (Stacks, Lemma 78.22.2 (04M9),
-for the groupoid of the action).
+Let a group object $`G` act on $`X` in a cartesian monoidal category with a topology $`J`, and let
+$`\pi : X \longrightarrow [X/G]` be the projection to the quotient. The fibre over $`T` of the
+2-fibre product $`X \times_{[X/G]} X` is the discrete category on the pairs $`(g, x)` of sections of
+$`G` and of $`X`
+({name (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductObjEquiv)}`ModObj.actionQuotient.twoFiberProductObjEquiv`).
+This file shows that these identifications are compatible with pullback, and so assemble into an
+equivalence of pseudofunctors $`G \times X \simeq X \times_{[X/G]} X`, the 2-cartesian square of the
+quotient (Stacks, Lemma 78.22.2 (04M9), for the groupoid of the action).
 
-The key input is the compatibility of the identifications `πAppIso x : π(x) ≅ point x` with the
-naturality isomorphisms of `π` and the restriction isomorphisms `pointPullbackIso`
-(`ModObj.actionQuotient.π_naturality_hom_app_comp_map_πAppIso_hom`). It comes from the
-compatibility of the unit of the stackification with composition,
-`TauCeti.Stack.toStackificationNatIso_hom_app_comp_pullFunctorComp_hom_app`. Hence restricting an
-object of `X ×_{[X/G]} X` along `f` precomposes its label with `f`
-(`ModObj.actionQuotient.twoFiberProductLabel_map`).
+The key input is the compatibility of the identifications
+$`\pi\mathrm{AppIso}(x) : \pi(x) \cong \operatorname{point}(x)` with the naturality isomorphisms of
+$`\pi` and the restriction isomorphisms
+{name (full := CategoryTheory.ModObj.actionQuotient.pointPullbackIso)}`pointPullbackIso`
+({name (full := CategoryTheory.ModObj.actionQuotient.π_naturality_hom_app_comp_map_πAppIso_hom)}`ModObj.actionQuotient.π_naturality_hom_app_comp_map_πAppIso_hom`).
+It comes from the compatibility of the unit of the stackification with composition,
+{name}`TauCeti.Stack.toStackificationNatIso_hom_app_comp_pullFunctorComp_hom_app`. Hence restricting
+an object of $`X \times_{[X/G]} X` along $`f` precomposes its label with $`f`
+({forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductLabel_map)}`ModObj.actionQuotient.twoFiberProductLabel_map`).
 
 ## Main definitions and results
 
-* `ModObj.actionQuotient.twoFiberProductLabel_map`, `twoFiberProductObjEquiv_map`: the label and
-  the point of a restricted object are restricted.
-* `ModObj.actionQuotient.πHomEquiv_map`: restricting a morphism between the images of two points
-  precomposes the corresponding section of `G`.
-* `ModObj.actionQuotient.toTwoFiberProduct`: the strong transformation `G × X ⟶ X ×_{[X/G]} X`
-  sending `p : T ⟶ G ⊗ X` to the object labelled by `(p ≫ fst, p ≫ snd)`
-  (`twoFiberProductObjEquiv_toTwoFiberProduct_app_obj`), an equivalence on every fibre
-  (`isEquivalence_toTwoFiberProduct_app`).
-* `ModObj.actionQuotient.twoFiberProductEquivalence`: the equivalence of pseudofunctors
-  `G × X ≃ X ×_{[X/G]} X`.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductLabel_map)}`ModObj.actionQuotient.twoFiberProductLabel_map`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductObjEquiv_map)}`twoFiberProductObjEquiv_map`:
+  the label and the point of a restricted object are restricted.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.πHomEquiv_map)}`ModObj.actionQuotient.πHomEquiv_map`:
+  restricting a morphism between the images of two points precomposes the corresponding section of
+  $`G`.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.toTwoFiberProduct)}`ModObj.actionQuotient.toTwoFiberProduct`:
+  the strong transformation $`G \times X \longrightarrow X \times_{[X/G]} X` sending
+  $`p : T \longrightarrow G \otimes X` to the object labelled by
+  $`(p \gg \operatorname{fst}, p \gg \operatorname{snd})`
+  ({forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductObjEquiv_toTwoFiberProduct_app_obj)}`twoFiberProductObjEquiv_toTwoFiberProduct_app_obj`),
+  an equivalence on every fibre
+  ({forward (full := CategoryTheory.ModObj.actionQuotient.isEquivalence_toTwoFiberProduct_app)}`isEquivalence_toTwoFiberProduct_app`).
+* {forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductEquivalence)}`ModObj.actionQuotient.twoFiberProductEquivalence`:
+  the equivalence of pseudofunctors $`G \times X \simeq X \times_{[X/G]} X`.
 
 ## References
 
@@ -73,8 +84,8 @@ private lemma conj_of_comp_eq {D D' : Type*} [Category D] [Category D'] (Qf : D 
   obtain rfl : iFY = natB ≪≫ Qf.mapIso iY ≪≫ pY := Iso.ext (by simpa using hY.symm)
   simp
 
-/-- Restricting an object of the fibre of `X ×_{[X/G]} X` along `f` precomposes its label with
-`f`. -/
+/-- Restricting an object of the fibre of $`X \times_{[X/G]} X` along {lean}`f` precomposes its
+label with {lean}`f`. -/
 @[simp]
 theorem twoFiberProductLabel_map (f : V ⟶ T) (o : TwoFiberProductFiber J (G := G) (X := X) T) :
     (twoFiberProductLabel J ((twoFiberProduct.map (π J) (π J) f.op).obj o)).val =
@@ -99,7 +110,8 @@ theorem twoFiberProductLabel_map (f : V ⟶ T) (o : TwoFiberProductFiber J (G :=
     -- Fold the label of `e`.
     _ = _ := congrArg (f ≫ ·) (congrArg Subtype.val (πIsoEquiv_apply J _ _ e).symm)
 
-/-- Restriction of morphisms along `f : V ⟶ T` corresponds to composition with `f`. -/
+/-- Restriction of morphisms along $`f : V \longrightarrow T` corresponds to composition with
+{lean}`f`. -/
 lemma πHomEquiv_map (f : V ⟶ T) {x y : T ⟶ X} (φ : πObj J (G := G) x ⟶ πObj J y)
     (φ' : πObj J (G := G) (f ≫ x) ⟶ πObj J (f ≫ y))
     (h : φ' ≫ (objAppIso (π J (G := G)) f.op.toLoc y).hom =
@@ -117,7 +129,8 @@ lemma πHomEquiv_map (f : V ⟶ T) {x y : T ⟶ X} (φ : πObj J (G := G) x ⟶ 
     exact (TauCeti.Stack.twoFiberProduct.mapIso_hom _ _ f.op o).symm
   · exact congrArg (f ≫ ·) (congrArg Subtype.val (πHomEquiv_hom J x y (asIso φ))).symm
 
-/-- The lemma `πHomEquiv_map` for points that are equal to the restrictions of `x` and `y`. -/
+/-- The lemma {name}`πHomEquiv_map` for points that are equal to the restrictions of {lean}`x` and
+{lean}`y`. -/
 lemma πHomEquiv_map_of_eq (f : V ⟶ T) {x y : T ⟶ X} {x' y' : V ⟶ X} (hx : x' = f ≫ x)
     (hy : y' = f ≫ y) (φ : πObj J (G := G) x ⟶ πObj J y) (φ' : πObj J (G := G) x' ⟶ πObj J y')
     (h : φ' ≫ objAppMap (π J (G := G)) (a := .mk (op V)) hy ≫
@@ -131,8 +144,8 @@ lemma πHomEquiv_map_of_eq (f : V ⟶ T) {x y : T ⟶ X} {x' y' : V ⟶ X} (hx :
   exact πHomEquiv_map J f φ φ' (((congrArg (φ' ≫ ·) (Category.id_comp _)).symm.trans h).trans
     (Category.id_comp _))
 
-/-- Restricting an object of the fibre of `X ×_{[X/G]} X` along `f` restricts its label and its
-point. -/
+/-- Restricting an object of the fibre of $`X \times_{[X/G]} X` along {lean}`f` restricts its label
+and its point. -/
 theorem twoFiberProductObjEquiv_map (f : V ⟶ T)
     (o : TwoFiberProductFiber J (G := G) (X := X) T) :
     twoFiberProductObjEquiv J ((twoFiberProduct.map (π J) (π J) f.op).obj o) =
@@ -142,20 +155,23 @@ theorem twoFiberProductObjEquiv_map (f : V ⟶ T)
 open MonoidalCategory CartesianMonoidalCategory
 
 variable (G X) in
-/-- The object of the fibre of `X ×_{[X/G]} X` over `G ⊗ X` labelled by the projections:
-`(snd, fst • snd, e)` with `e` labelled by `fst`. -/
+/-- The object of the fibre of $`X \times_{[X/G]} X` over $`G \otimes X` labelled by the
+projections: $`(\operatorname{snd}, \operatorname{fst} \bullet \operatorname{snd}, e)` with $`e`
+labelled by {name}`fst`. -/
 abbrev universalObj : TwoFiberProductFiber J (G := G) (X := X) (G ⊗ X) :=
   (twoFiberProductObjEquiv J).symm (fst G X, snd G X)
 
-/-- The comparison `G × X ⟶ X ×_{[X/G]} X`, the 2-Yoneda transformation of `universalObj`: it
-sends `p : T ⟶ G ⊗ X` to the pullback of `universalObj` along `p`. -/
+/-- The comparison $`G \times X \longrightarrow X \times_{[X/G]} X`, the 2-Yoneda transformation of
+{name}`universalObj`: it sends $`p : T \longrightarrow G \otimes X` to the pullback of
+{name}`universalObj` along $`p`. -/
 def toTwoFiberProduct : Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj (G ⊗ X)) ⟶
     twoFiberProduct.{max u (v + 1), v} (π J (G := G) (X := X)) (π J) :=
   Pseudofunctor.yonedaPullbackObj.{max (v + 1) u}
     (twoFiberProduct.{max u (v + 1), v} (π J (G := G) (X := X)) (π J)) (G ⊗ X)
     (universalObj G X J)
 
-/-- The comparison sends `p : T ⟶ G ⊗ X` to the object labelled by `(p ≫ fst, p ≫ snd)`. -/
+/-- The comparison sends $`p : T \longrightarrow G \otimes X` to the object labelled by
+$`(p \gg \operatorname{fst}, p \gg \operatorname{snd})`. -/
 theorem twoFiberProductObjEquiv_toTwoFiberProduct_app_obj
     (a : (Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj (G ⊗ X))).obj (.mk (op T))) :
     twoFiberProductObjEquiv J (((toTwoFiberProduct J).app (.mk (op T))).toFunctor.obj a) =
@@ -168,7 +184,8 @@ theorem twoFiberProductObjEquiv_toTwoFiberProduct_app_obj
   · exact congrArg (Pseudofunctor.ofPresheaf.objEquiv (op T) a ≫ ·)
       (discreteObjEquiv_twoFiberProductObjEquiv_symm_apply_fst J (fst G X, snd G X))
 
-/-- The comparison `G × X ⟶ X ×_{[X/G]} X` is an equivalence on the fibre over every object. -/
+/-- The comparison $`G \times X \longrightarrow X \times_{[X/G]} X` is an equivalence on the fibre
+over every object. -/
 instance isEquivalence_toTwoFiberProduct_app (T : LocallyDiscrete Cᵒᵖ) :
     ((toTwoFiberProduct J (G := G) (X := X)).app T).toFunctor.IsEquivalence := by
   obtain ⟨⟨T⟩⟩ := T
@@ -188,15 +205,15 @@ instance isEquivalence_toTwoFiberProduct_app (T : LocallyDiscrete Cᵒᵖ) :
     simp⟩
   exact { }
 
-/-- **The 2-cartesian square of a quotient.** The 2-fibre product `X ×_{[X/G]} X` of the
-projection with itself is equivalent to `G × X`, through `toTwoFiberProduct` (Stacks, Lemma
-78.22.2 (04M9), for the groupoid of the action). -/
+/-- *The 2-cartesian square of a quotient.* The 2-fibre product $`X \times_{[X/G]} X` of the
+projection with itself is equivalent to $`G \times X`, through {name}`toTwoFiberProduct` (Stacks,
+Lemma 78.22.2 (04M9), for the groupoid of the action). -/
 noncomputable def twoFiberProductEquivalence :
     Bicategory.Equivalence (Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj (G ⊗ X)))
       (twoFiberProduct.{max u (v + 1), v} (π J (G := G) (X := X)) (π J)) :=
   (toTwoFiberProduct J (G := G) (X := X)).equivalenceOfIsEquivalence
 
-/-- The forward map of `twoFiberProductEquivalence` is `toTwoFiberProduct`. -/
+/-- The forward map of {name}`twoFiberProductEquivalence` is {name}`toTwoFiberProduct`. -/
 @[simp]
 theorem twoFiberProductEquivalence_hom :
     (twoFiberProductEquivalence J (G := G) (X := X)).hom = toTwoFiberProduct J :=

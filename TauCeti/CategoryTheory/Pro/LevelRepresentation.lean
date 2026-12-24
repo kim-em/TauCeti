@@ -10,6 +10,9 @@ public import TauCeti.CategoryTheory.Pro.Reindex
 public import TauCeti.CategoryTheory.Filtered.CofiniteDirected
 public import Mathlib.CategoryTheory.Comma.Final
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level representations of morphisms and chains of pro-objects
@@ -18,43 +21,53 @@ A morphism of pro-objects is in general only a compatible family of germs of sta
 need not come from a natural transformation of the given presentations. This file shows that,
 after reindexing both presentations along initial functors from one common index, it does.
 
-For small cofiltered diagrams `Y : I ⥤ C`, `Z : J ⥤ C` and a morphism `f : mk Y ⟶ mk Z`, the
-*level index* `Pro.LevelIndex f` is the category of triples `(i, j, g)` with
-`g : Y.obj i ⟶ Z.obj j` a stage representative of `f`, that is,
-`π Y i ≫ const.map g = f ≫ π Z j`. It is the comma category of
-`Pro.toStructuredArrow Y : I ⥤ StructuredArrow (mk Y) const` and the analogous functor for `Z`
-followed by precomposition with `f`. The first functor is initial (`Pro.initial_toStructuredArrow`),
-so the level index is cofiltered and both projections to `I` and `J` are initial. The chosen
-representatives form a natural transformation `Pro.levelMap f`, and reindexing identifies `f`
-with the induced pro-morphism (`Pro.levelArrowIso`).
+For small cofiltered diagrams $`Y : I \to C`, $`Z : J \to C` and a morphism
+$`f : mk Y \longrightarrow mk Z`, the _level index_ {forward}`TauCeti.Pro.LevelIndex` of $`f` is the
+category of triples $`(i, j, g)` with $`g : Y(i) \longrightarrow Z(j)` a stage representative of
+$`f`, that is, $`\pi(Y, i) \gg \operatorname{const}(g) = f \gg \pi(Z, j)`. It is the comma category
+of {forward}`TauCeti.Pro.toStructuredArrow`
+$`Y : I \to \operatorname{StructuredArrow}(\operatorname{mk}(Y), \operatorname{const})` and the
+analogous functor for $`Z` followed by precomposition with $`f`. The first functor is initial
+({forward (full := TauCeti.Pro.initial_toStructuredArrow)}`Pro.initial_toStructuredArrow`), so the
+level index is cofiltered and both projections to $`I` and $`J` are initial. The chosen
+representatives form a natural transformation {forward}`TauCeti.Pro.levelMap` of $`f`, and
+reindexing identifies $`f` with the induced pro-morphism
+({forward (full := TauCeti.Pro.levelArrowIso)}`Pro.levelArrowIso`).
 
-Every pro-object has a presentation by a small cofiltered diagram (`Pro.exists_nonempty_iso_mk`,
-in `TauCeti.CategoryTheory.Pro.Basic`). Combining the two facts, every finite chain of composable
-morphisms of pro-objects is isomorphic to the image of a chain of natural transformations of
-diagrams over one small cofiltered index (`Pro.exists_nonempty_iso_comp_lim`), and that index may
-be taken to be the opposite of a cofinite directed partial order
-(`Pro.exists_cofinite_directed_nonempty_iso_comp_lim`). The case of a single morphism is
-`Pro.exists_nonempty_arrow_mk_iso_lim_map`.
+Every pro-object has a presentation by a small cofiltered diagram
+({name (full := TauCeti.Pro.exists_nonempty_iso_mk)}`Pro.exists_nonempty_iso_mk`, in
+{module}`TauCeti.CategoryTheory.Pro.Basic`). Combining the two facts, every finite chain of
+composable morphisms of pro-objects is isomorphic to the image of a chain of natural transformations
+of diagrams over one small cofiltered index
+({forward (full := TauCeti.Pro.exists_nonempty_iso_comp_lim)}`Pro.exists_nonempty_iso_comp_lim`),
+and that index may be taken to be the opposite of a cofinite directed partial order
+({forward (full := TauCeti.Pro.exists_cofinite_directed_nonempty_iso_comp_lim)}`Pro.exists_cofinite_directed_nonempty_iso_comp_lim`).
+The case of a single morphism is
+{forward (full := TauCeti.Pro.exists_nonempty_arrow_mk_iso_lim_map)}`Pro.exists_nonempty_arrow_mk_iso_lim_map`.
 
 ## Main definitions
 
-* `TauCeti.Pro.toStructuredArrow Y`: the stages of `Y`, as morphisms out of `mk Y`.
-* `TauCeti.Pro.LevelIndex f`: the category of stage representatives of `f`.
-* `TauCeti.Pro.levelMap f`: the natural transformation of chosen representatives.
-* `TauCeti.Pro.levelArrowIso f`: the isomorphism of arrows from `f` to `lim.map (levelMap f)`.
+* {forward}`TauCeti.Pro.toStructuredArrow` of $`Y`: the stages of $`Y`, as morphisms out of
+  $`\operatorname{mk}(Y)`.
+* {forward}`TauCeti.Pro.LevelIndex` of $`f`: the category of stage representatives of $`f`.
+* {forward}`TauCeti.Pro.levelMap` of $`f`: the natural transformation of chosen representatives.
+* {forward}`TauCeti.Pro.levelArrowIso` of $`f`: the isomorphism of arrows from $`f` to the image
+  under {name (full := CategoryTheory.Limits.lim)}`lim` of {forward}`TauCeti.Pro.levelMap` of $`f`.
 
 ## Main results
 
-* `TauCeti.Pro.exists_nonempty_iso_comp_lim`: composable chains have level representations.
-* `TauCeti.Pro.exists_cofinite_directed_nonempty_iso_comp_lim`: with a cofinite directed index.
+* {forward}`TauCeti.Pro.exists_nonempty_iso_comp_lim`: composable chains have level representations.
+* {forward}`TauCeti.Pro.exists_cofinite_directed_nonempty_iso_comp_lim`: with a cofinite directed
+  index.
 
 ## References
 
-* M. Artin and B. Mazur, *Étale homotopy*, Lecture Notes in Math. 100, Appendix, §3.
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, Proposition 6.1.13, by duality.
-* D. C. Isaksen, *Calculating limits and colimits in pro-categories*, Fund. Math. 175 (2002), §3.
-* Mathlib's `Ind.exists_nonempty_arrow_mk_iso_ind_lim`, whose comma-category argument this file
-  dualizes and refines to chains.
+* M. Artin and B. Mazur, _Étale homotopy_, Lecture Notes in Math. 100, Appendix, §3.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, Proposition 6.1.13, by duality.
+* D. C. Isaksen, _Calculating limits and colimits in pro-categories_, Fund. Math. 175 (2002), §3.
+* Mathlib's
+  {name (full := CategoryTheory.Ind.exists_nonempty_arrow_mk_iso_ind_lim)}`Ind.exists_nonempty_arrow_mk_iso_ind_lim`,
+  whose comma-category argument this file dualizes and refines to chains.
 -/
 
 public section
@@ -77,8 +90,8 @@ section ToStructuredArrow
 
 variable (Y : I ⥤ C)
 
-/-- The stages of a presentation, as morphisms out of the presented pro-object: the stage `i` is
-the projection `π Y i : mk Y ⟶ const.obj (Y.obj i)`. -/
+/-- The stages of a presentation, as morphisms out of the presented pro-object: the stage $`i` is
+the projection $`\pi(Y, i) : \operatorname{mk}(Y) \longrightarrow \operatorname{const}(Y(i))`. -/
 -- Exposed so that the right components of the stage objects are `Y.obj` by definition, which
 -- is how `levelMap` is typed.
 @[expose, simps! obj_right obj_hom map_right]
@@ -108,34 +121,35 @@ section LevelIndex
 
 variable {Y : I ⥤ C} {Z : J ⥤ C} (f : mk Y ⟶ mk Z)
 
-/-- The level index of a morphism `f : mk Y ⟶ mk Z` of presented pro-objects. Its objects are
-triples `(i, j, g)` with `g : Y.obj i ⟶ Z.obj j` a stage representative of `f`, meaning
-`π Y i ≫ const.map g = f ≫ π Z j`; its morphisms `(i, j, g) ⟶ (i', j', g')` are pairs of index
-maps `u : i ⟶ i'` and `v : j ⟶ j'` with `Y.map u ≫ g' = g ≫ Z.map v`. -/
+/-- The level index of a morphism {lean}`f : mk Y ⟶ mk Z` of presented pro-objects. Its objects are
+triples $`(i, j, g)` with $`g : Y(i) \longrightarrow Z(j)` a stage representative of {lean}`f`,
+meaning $`\pi(Y, i) \gg \operatorname{const}(g) = f \gg \pi(Z, j)`; its morphisms
+$`(i, j, g) \longrightarrow (i', j', g')` are pairs of index maps $`u : i \longrightarrow i'` and
+$`v : j \longrightarrow j'` with $`Y(u) \gg g' = g \gg Z(v)`. -/
 abbrev LevelIndex : Type v :=
   Comma (toStructuredArrow Y) (toStructuredArrow Z ⋙ StructuredArrow.map f)
 
 /-- The level index of a morphism of presented pro-objects is cofiltered. -/
 instance : IsCofiltered (LevelIndex f) := Comma.isCofiltered_of_initial _ _
 
-/-- The chosen stage representatives of `f`, as a natural transformation between the
+/-- The chosen stage representatives of {lean}`f`, as a natural transformation between the
 restrictions of the two presentations to the level index. -/
 def levelMap : Comma.fst _ _ ⋙ Y ⟶ (Comma.snd _ _ ⋙ Z : LevelIndex f ⥤ C) where
   app k := k.hom.right
   naturality _ _ u := congrArg CommaMorphism.right u.w
 
-/-- The component of `levelMap f` at `(i, j, g)` is the stage representative `g`. -/
+/-- The component of {lean}`levelMap f` at $`(i, j, g)` is the stage representative $`g`. -/
 @[simp]
 theorem levelMap_app (k : LevelIndex f) : (levelMap f).app k = k.hom.right := (rfl)
 
-/-- Each component of `levelMap f` is a stage representative of `f`. -/
+/-- Each component of {lean}`levelMap f` is a stage representative of {lean}`f`. -/
 @[reassoc]
 theorem π_comp_const_map_levelMap_app (k : LevelIndex f) :
     π Y k.left ≫ const.map ((levelMap f).app k) = f ≫ π Z k.right :=
   StructuredArrow.w k.hom
 
-/-- Reindexing the source and target presentations to the level index turns `f` into the
-pro-morphism induced by `levelMap f`. -/
+/-- Reindexing the source and target presentations to the level index turns {lean}`f` into the
+pro-morphism induced by {lean}`levelMap f`. -/
 @[reassoc]
 theorem reindex_fst_comp_lim_map_levelMap :
     reindex (Comma.fst _ _) Y ≫ lim.map (levelMap f) = f ≫ reindex (Comma.snd _ _) Z :=
@@ -143,31 +157,31 @@ theorem reindex_fst_comp_lim_map_levelMap :
     simp only [Category.assoc, lim_map_π, reindex_π_assoc, reindex_π]
     exact π_comp_const_map_levelMap_app f k
 
-/-- **Level representation of a morphism.** After reindexing the presentations along the
-(initial) projections from the level index, the morphism `f` is the pro-morphism induced by the
-natural transformation `levelMap f`. -/
+/-- *Level representation of a morphism.* After reindexing the presentations along the (initial)
+projections from the level index, the morphism {lean}`f` is the pro-morphism induced by the natural
+transformation {lean}`levelMap f`. -/
 def levelArrowIso : Arrow.mk f ≅ Arrow.mk (lim.map (levelMap f)) :=
   Arrow.isoMk (asIso (reindex (Comma.fst _ _) Y)) (asIso (reindex (Comma.snd _ _) Z))
     (reindex_fst_comp_lim_map_levelMap f)
 
-/-- The source component of `levelArrowIso f` is reindexing along the first projection. -/
+/-- The source component of {lean}`levelArrowIso f` is reindexing along the first projection. -/
 @[simp]
 theorem levelArrowIso_hom_left :
     (levelArrowIso f).hom.left = reindex (Comma.fst _ _) Y := (rfl)
 
-/-- The target component of `levelArrowIso f` is reindexing along the second projection. -/
+/-- The target component of {lean}`levelArrowIso f` is reindexing along the second projection. -/
 @[simp]
 theorem levelArrowIso_hom_right :
     (levelArrowIso f).hom.right = reindex (Comma.snd _ _) Z := (rfl)
 
-/-- The source component of the inverse of `levelArrowIso f` is the inverse of reindexing along
-the first projection. -/
+/-- The source component of the inverse of {lean}`levelArrowIso f` is the inverse of reindexing
+along the first projection. -/
 @[simp]
 theorem levelArrowIso_inv_left :
     (levelArrowIso f).inv.left = inv (reindex (Comma.fst _ _) Y) := (rfl)
 
-/-- The target component of the inverse of `levelArrowIso f` is the inverse of reindexing along
-the second projection. -/
+/-- The target component of the inverse of {lean}`levelArrowIso f` is the inverse of reindexing
+along the second projection. -/
 @[simp]
 theorem levelArrowIso_inv_right :
     (levelArrowIso f).inv.right = inv (reindex (Comma.snd _ _) Z) := (rfl)
@@ -176,8 +190,8 @@ end LevelIndex
 
 section Chains
 
-/-- **Level representations of composable chains.** Every chain of `n` composable morphisms of
-pro-objects is isomorphic to the image under `lim` of a chain of natural transformations of
+/-- *Level representations of composable chains.* Every chain of {lean}`n` composable morphisms of
+pro-objects is isomorphic to the image under {name}`lim` of a chain of natural transformations of
 diagrams indexed by one small cofiltered category. -/
 theorem exists_nonempty_iso_comp_lim {n : ℕ} (X : ComposableArrows (Pro C) n) :
     ∃ (K : Type v) (_ : SmallCategory K) (_ : IsCofiltered K) (F : ComposableArrows (K ⥤ C) n),
@@ -210,10 +224,10 @@ theorem exists_nonempty_iso_comp_lim {n : ℕ} (X : ComposableArrows (Pro C) n) 
     -- `ComposableArrows.precomp` and `Iso.trans`.
     exact w
 
-/-- **Level representations of composable chains, cofinite directed form.** Every chain of `n`
-composable morphisms of pro-objects is isomorphic to the image under `lim` of a chain of natural
-transformations of diagrams indexed by the opposite of a nonempty directed partial order in which
-every element has only finitely many elements below it. -/
+/-- *Level representations of composable chains, cofinite directed form.* Every chain of {lean}`n`
+composable morphisms of pro-objects is isomorphic to the image under {name}`lim` of a chain of
+natural transformations of diagrams indexed by the opposite of a nonempty directed partial order in
+which every element has only finitely many elements below it. -/
 theorem exists_cofinite_directed_nonempty_iso_comp_lim {n : ℕ} (X : ComposableArrows (Pro C) n) :
     ∃ (α : Type v) (_ : PartialOrder α) (_ : LocallyFiniteOrderBot α)
       (_ : IsDirected α (· ≤ ·)) (_ : Nonempty α) (F : ComposableArrows (αᵒᵖ ⥤ C) n),
@@ -224,7 +238,7 @@ theorem exists_cofinite_directed_nonempty_iso_comp_lim {n : ℕ} (X : Composable
     F ⋙ (Functor.whiskeringLeft _ _ C).obj G,
     ⟨e ≪≫ Functor.isoWhiskerLeft F (asIso (reindexNatTrans G))⟩⟩
 
-/-- **Level representation of a morphism.** Every morphism of pro-objects is isomorphic, as an
+/-- *Level representation of a morphism.* Every morphism of pro-objects is isomorphic, as an
 arrow, to the pro-morphism induced by a natural transformation of diagrams indexed by one small
 cofiltered category. -/
 theorem exists_nonempty_arrow_mk_iso_lim_map {X X' : Pro C} (f : X ⟶ X') :

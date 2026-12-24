@@ -7,33 +7,48 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Sheaf
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsor of lifts along the projection to a quotient
 
-Let a group object `G` act on `X` in a cartesian monoidal category with a subcanonical topology
-`J`, let `π : X ⟶ [X/G]` be the projection to the quotient, and let `a` be an object of `[X/G]`
-over `T`. `Lift/Sheaf.lean` shows that the lifts of `a` along `π` form a sheaf of sets
-`liftSheaf J a` on the slice over `T`, and `Lift/Presheaf.lean` that the sections of `G` act on
-it simply transitively and that it is locally nonempty. This file packages these facts as a
-torsor (Tau Ceti's `Sheaf.Torsor`) under the restriction `G_T` of the sheaf of points of `G` to
-the slice over `T`, together with the `G`-equivariant map from it to the restriction of the
-sheaf of points of `X`, which sends a lift to its map to `X` (Stacks, Lemma 78.22.2 (04M9) for
-the groupoid of the action). An isomorphism of objects of `[X/G]` over `T` induces a morphism of
-these torsors compatible with the maps to `X`, functorially in the isomorphism.
+Let a group object $`G` act on $`X` in a cartesian monoidal category with a subcanonical topology
+$`J`, let $`\pi : X \longrightarrow [X/G]` be the projection to the quotient, and let $`a` be an
+object of $`[X/G]` over $`T`.
+{module}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Sheaf` shows that the lifts of
+$`a` along $`\pi` form a sheaf of sets $`\operatorname{liftSheaf}(J, a)` on the slice over $`T`, and
+{module}`TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Lift.Presheaf` that the sections of
+$`G` act on it simply transitively and that it is locally nonempty. This file packages these facts
+as a torsor (Tau Ceti's {name (full := CategoryTheory.Sheaf.Torsor)}`Sheaf.Torsor`) under the
+restriction $`G_T` of the sheaf of points of $`G` to the slice over $`T`, together with the
+$`G`-equivariant map from it to the restriction of the sheaf of points of $`X`, which sends a lift
+to its map to $`X` (Stacks, Lemma 78.22.2 (04M9) for the groupoid of the action). An isomorphism of
+objects of $`[X/G]` over $`T` induces a morphism of these torsors compatible with the maps to $`X`,
+functorially in the isomorphism.
 
 This is the assignment underlying the description of the objects of a quotient stack as
-torsors with an equivariant map to `X` (Stacks, Lemma 78.24.1 (044X)); that it is an
+torsors with an equivariant map to $`X` (Stacks, Lemma 78.24.1 (044X)); that it is an
 equivalence is not proved here.
 
 ## Main definitions and results
 
-* `ModObj.actionQuotient.liftTorsor J a`: the sheaf of lifts of `a` as a `G_T`-torsor.
-* `ModObj.actionQuotient.liftTorsorToPoints J a`: the map from the torsor of lifts to the sheaf
-  of points of `X` on the slice, with `liftTorsorToPoints_smul` (it is `G`-equivariant).
-* `ModObj.actionQuotient.liftTorsorMap J e`: the morphism of torsors of lifts induced by an
-  isomorphism `e` of objects of `[X/G]`, with `liftTorsorMap_refl`, `liftTorsorMap_trans` and
-  `liftTorsorMap_hom_comp_liftTorsorToPoints` (it commutes with the maps to `X`).
+* {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsor)}`ModObj.actionQuotient.liftTorsor`
+  applied to $`J` and $`a`: the sheaf of lifts of $`a` as a $`G_T`-torsor.
+* {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorToPoints)}`ModObj.actionQuotient.liftTorsorToPoints`
+  applied to $`J` and $`a`: the map from the torsor of lifts to the sheaf of points of $`X` on the
+  slice, with
+  {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorToPoints_smul)}`liftTorsorToPoints_smul`
+  (it is $`G`-equivariant).
+* {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorMap)}`ModObj.actionQuotient.liftTorsorMap`
+  applied to $`J` and $`e`: the morphism of torsors of lifts induced by an isomorphism $`e` of
+  objects of $`[X/G]`, with
+  {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorMap_refl)}`liftTorsorMap_refl`,
+  {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorMap_trans)}`liftTorsorMap_trans`
+  and
+  {forward (full := CategoryTheory.ModObj.actionQuotient.liftTorsorMap_hom_comp_liftTorsorToPoints)}`liftTorsorMap_hom_comp_liftTorsorToPoints`
+  (it commutes with the maps to $`X`).
 
 ## References
 
@@ -56,15 +71,16 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbac
   {G X : C} [GrpObj G] [ModObj G X] (J : GrothendieckTopology C)
   [(actionCategory G X).IsPrestack J] [J.Subcanonical] {T : C}
 
-/-- The sections over `U` of the sheaf of points `G_T` of `G` on the slice over `T` act on the
-lifts over `U` through `uliftYonedaGrpOverObjEquiv`. -/
+/-- The sections over {lean}`U` of the sheaf of points $`G_T` of {lean}`G` on the slice over
+{lean}`T` act on the lifts over {lean}`U` through {name}`uliftYonedaGrpOverObjEquiv`. -/
 instance instMulActionUliftYonedaGrpOverLiftPresheaf
     (a : (actionQuotient G X J).obj (.mk (op T))) (U : (Over T)ᵒᵖ) :
     MulAction (((J.uliftYonedaGrp.{0}.obj (Grp.mk G)).over T).obj.obj U)
       ((liftPresheaf J a).obj U) :=
   MulAction.compHom _ (uliftYonedaGrpOverObjEquiv (Grp.mk G) U).toMonoidHom
 
-/-- A section `g` of `G_T` acts on lifts as the morphism `uliftYonedaGrpOverObjEquiv _ U g`. -/
+/-- A section {lean}`g` of $`G_T` acts on lifts as the morphism
+{lean}`uliftYonedaGrpOverObjEquiv _ U g`. -/
 theorem uliftYonedaGrpOver_smul_lift (a : (actionQuotient G X J).obj (.mk (op T)))
     {U : (Over T)ᵒᵖ} (g : ((J.uliftYonedaGrp.{0}.obj (Grp.mk G)).over T).obj.obj U)
     (l : (liftPresheaf J a).obj U) :
@@ -72,8 +88,8 @@ theorem uliftYonedaGrpOver_smul_lift (a : (actionQuotient G X J).obj (.mk (op T)
   (rfl)
 
 omit [J.Subcanonical] in
-/-- The presheaf of lifts of `a` is locally nonempty: the objects of the slice over which it has
-a section cover the slice. -/
+/-- The presheaf of lifts of {lean}`a` is locally nonempty: the objects of the slice over which it
+has a section cover the slice. -/
 theorem coversTop_liftPresheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
     (J.over T).CoversTop
       fun U : {U : Over T // Nonempty ((liftPresheaf J a).obj (op U))} ↦ U.val := by
@@ -87,9 +103,9 @@ theorem coversTop_liftPresheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
   -- `𝟙`.
   exact ⟨⟨V, ⟨(liftPresheaf J a).map (Over.mapMkIso f.left (Over.w f)).inv.op l⟩⟩, ⟨𝟙 V⟩⟩
 
-/-- **The torsor of lifts.** The sheaf of lifts of an object `a` of `[X/G]` over `T` along the
-projection `π : X ⟶ [X/G]` is a torsor under the sheaf of points `G_T` of `G` on the slice over
-`T` (Stacks, Lemma 78.22.2 (04M9)). -/
+/-- *The torsor of lifts.* The sheaf of lifts of an object {lean}`a` of $`[X/G]` over {lean}`T`
+along the projection $`\pi : X \longrightarrow [X/G]` is a torsor under the sheaf of points $`G_T`
+of {lean}`G` on the slice over {lean}`T` (Stacks, Lemma 78.22.2 (04M9)). -/
 @[expose] def liftTorsor (a : (actionQuotient G X J).obj (.mk (op T))) :
     Sheaf.Torsor ((J.uliftYonedaGrp.{0}.obj (Grp.mk G)).over T) where
   sheaf := liftSheaf J a
@@ -101,14 +117,15 @@ projection `π : X ⟶ [X/G]` is a torsor under the sheaf of points `G_T` of `G`
   bijective U := (liftPresheaf_bijective_smul_prod J a U).comp
     (Equiv.prodCongr (uliftYonedaGrpOverObjEquiv (Grp.mk G) U).toEquiv (Equiv.refl _)).bijective
 
-/-- The underlying sheaf of the torsor of lifts is the sheaf of lifts `liftSheaf J a`. -/
+/-- The underlying sheaf of the torsor of lifts is the sheaf of lifts {lean}`liftSheaf J a`. -/
 @[simp]
 theorem liftTorsor_sheaf (a : (actionQuotient G X J).obj (.mk (op T))) :
     (liftTorsor J a).sheaf = liftSheaf J a :=
   (rfl)
 
-/-- The map from the torsor of lifts of `a` to the sheaf of points of `X` on the slice, sending
-a lift to its map to `X`. It is `G`-equivariant, see `liftTorsorToPoints_smul`. -/
+/-- The map from the torsor of lifts of {lean}`a` to the sheaf of points of {lean}`X` on the slice,
+sending a lift to its map to {lean}`X`. It is {lean}`G`-equivariant, see
+{forward}`liftTorsorToPoints_smul`. -/
 def liftTorsorToPoints (a : (actionQuotient G X J).obj (.mk (op T))) :
     (liftTorsor J a).sheaf ⟶ (J.uliftYoneda.{0}.obj X).over T where
   hom :=
@@ -121,11 +138,13 @@ def liftTorsorToPoints (a : (actionQuotient G X J).obj (.mk (op T))) :
         exact congrArg ULift.up ((congrArg Lift.x (liftPresheaf_map_apply J a f l)).trans
           ((Lift.map_x _ _).trans (Lift.pullback_x _ _))) }
 
-/-- The map from the torsor of lifts to the points of `X` sends a lift to its map to `X`.
+/-- The map from the torsor of lifts to the points of {lean}`X` sends a lift to its map to
+{lean}`X`.
 
-A section `l` of `(liftTorsor J a).sheaf` over `U` is by definition a lift of the restriction of
-`a` to `U` (`liftTorsor_sheaf`, `liftSheaf_obj`, `liftPresheaf_obj`, all `rfl`); the `show` in
-the statement exhibits it as a `Lift` so that its field `x` applies. -/
+A section {lean}`l` of {lean}`(liftTorsor J a).sheaf` over {lean}`U` is by definition a lift of the
+restriction of {lean}`a` to {lean}`U` ({name}`liftTorsor_sheaf`, {name}`liftSheaf_obj`,
+{name}`liftPresheaf_obj`, all {name}`rfl`); the {tactic}`show` in the statement exhibits it as a
+{name}`Lift` so that its field $`x` applies. -/
 @[simp]
 theorem uliftYonedaOverObjEquiv_liftTorsorToPoints_hom_app
     (a : (actionQuotient G X J).obj (.mk (op T))) (U : (Over T)ᵒᵖ)
@@ -135,8 +154,8 @@ theorem uliftYonedaOverObjEquiv_liftTorsorToPoints_hom_app
         from l).x :=
   uliftYonedaOverObjEquiv_apply X U _
 
-/-- The map from the torsor of lifts to the points of `X` is equivariant: `g • l` is sent to
-`g • l.x`. -/
+/-- The map from the torsor of lifts to the points of {lean}`X` is equivariant: $`g \cdot l` is sent
+to $`g \cdot x`, where $`x` is the point of $`X` underlying $`l`. -/
 theorem liftTorsorToPoints_smul (a : (actionQuotient G X J).obj (.mk (op T)))
     {U : (Over T)ᵒᵖ} (g : ((J.uliftYonedaGrp.{0}.obj (Grp.mk G)).over T).obj.obj U)
     (l : (liftTorsor J a).sheaf.obj.obj U) :
@@ -148,8 +167,8 @@ theorem liftTorsorToPoints_smul (a : (actionQuotient G X J).obj (.mk (op T)))
   exact Lift.smul_x _ _
 
 omit [J.Subcanonical] in
-/-- Restriction in the presheaf of lifts commutes with transport along an isomorphism `a ≅ b`
-of objects of `[X/G]`, restricted to the slice. -/
+/-- Restriction in the presheaf of lifts commutes with transport along an isomorphism $`a \cong b`
+of objects of $`[X/G]`, restricted to the slice. -/
 theorem liftPresheaf_map_liftMap {a b : (actionQuotient G X J).obj (.mk (op T))} (e : a ≅ b)
     {U U' : (Over T)ᵒᵖ} (f : U ⟶ U') (l : (liftPresheaf J a).obj U) :
     (liftPresheaf J b).map f
@@ -163,9 +182,9 @@ theorem liftPresheaf_map_liftMap {a b : (actionQuotient G X J).obj (.mk (op T))}
     f.unop.left.op.toLoc U'.unop.hom.op.toLoc
       (congrArg (fun k ↦ k.op.toLoc) (Over.w f.unop)))).inv.naturality e.hom
 
-/-- **Functoriality of the torsor of lifts.** An isomorphism `e : a ≅ b` of objects of `[X/G]`
-over `T` induces a morphism of `G_T`-torsors from the lifts of `a` to the lifts of `b`,
-transporting lifts along the restrictions of `e`. -/
+/-- *Functoriality of the torsor of lifts.* An isomorphism $`e : a \cong b` of objects of $`[X/G]`
+over {lean}`T` induces a morphism of $`G_T`-torsors from the lifts of {lean}`a` to the lifts of
+{lean}`b`, transporting lifts along the restrictions of {lean}`e`. -/
 def liftTorsorMap {a b : (actionQuotient G X J).obj (.mk (op T))} (e : a ≅ b) :
     liftTorsor J a ⟶ liftTorsor J b where
   hom :=
@@ -177,10 +196,12 @@ def liftTorsorMap {a b : (actionQuotient G X J).obj (.mk (op T))} (e : a ≅ b) 
           exact (liftPresheaf_map_liftMap J e f l).symm } }
   map_smul _ _ _ := Lift.map_smul _ _ _
 
-/-- The morphism of torsors induced by `e` transports a lift along the restriction of `e` to `U`.
+/-- The morphism of torsors induced by {lean}`e` transports a lift along the restriction of
+{lean}`e` to {lean}`U`.
 
-As in `uliftYonedaOverObjEquiv_liftTorsorToPoints_hom_app`, the `show` exhibits the section `l`
-of `(liftTorsor J a).sheaf` as the `Lift` it is by definition, so that `Lift.map` applies. -/
+As in {name}`uliftYonedaOverObjEquiv_liftTorsorToPoints_hom_app`, the {tactic}`show` exhibits the
+section {lean}`l` of {lean}`(liftTorsor J a).sheaf` as the {name}`Lift` it is by definition, so that
+{name}`Lift.map` applies. -/
 @[simp]
 theorem liftTorsorMap_hom_hom_app {a b : (actionQuotient G X J).obj (.mk (op T))} (e : a ≅ b)
     (U : (Over T)ᵒᵖ) (l : (liftTorsor J a).sheaf.obj.obj U) :
@@ -189,8 +210,8 @@ theorem liftTorsorMap_hom_hom_app {a b : (actionQuotient G X J).obj (.mk (op T))
         (show Lift J _ from l) :=
   (rfl)
 
-/-- The morphism of torsors induced by an isomorphism of objects of `[X/G]` commutes with the
-maps to the points of `X`. -/
+/-- The morphism of torsors induced by an isomorphism of objects of $`[X/G]` commutes with the
+maps to the points of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem liftTorsorMap_hom_comp_liftTorsorToPoints
     {a b : (actionQuotient G X J).obj (.mk (op T))} (e : a ≅ b) :

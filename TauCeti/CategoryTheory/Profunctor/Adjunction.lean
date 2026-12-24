@@ -8,23 +8,30 @@ module
 public import TauCeti.CategoryTheory.Profunctor.Companion
 public import TauCeti.CategoryTheory.Bicategory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Profunctor.Bicategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The companion–conjoint adjunction for profunctors
 
-With loose arrows oriented as `Profunctor C D`, `F.toProfunctor` is the companion of `F` and
-`F.toProfunctorRev` is its conjoint. Their framed cells, identities, and composition comparison
-are supplied by `TauCeti.CategoryTheory.Profunctor.Companion`.
+With loose arrows oriented as $`\operatorname{Profunctor}(C, D)`,
+{name}`CategoryTheory.Functor.toProfunctor` of $`F` is the companion of $`F` and
+{name}`CategoryTheory.Functor.toProfunctorRev` of $`F` is its conjoint. Their framed cells,
+identities, and composition comparison are supplied by
+{module}`TauCeti.CategoryTheory.Profunctor.Companion`.
 
-This file constructs `CategoryTheory.Functor.toProfunctorAdjunction` in `ProfCat.{u, u}` and
-identifies its unit and counit with horizontal composites of the framed cells. The unit is an
-isomorphism exactly when `F` is fully faithful, by comparison with the underlying natural
-transformation `F.profunctorUnitMap` to the restricted identity profunctor. The corresponding
-criteria for that natural transformation are in `Profunctor.Basic`.
+This file constructs {forward}`CategoryTheory.Functor.toProfunctorAdjunction` in
+{forward_lean (ns := CategoryTheory.Functor)}`ProfCat.{u, u}` and identifies its unit and counit
+with horizontal composites of the framed cells. The unit is an isomorphism exactly when $`F` is
+fully faithful, by comparison with the underlying natural transformation
+{name}`CategoryTheory.Functor.profunctorUnitMap` of $`F` to the restricted identity profunctor. The
+corresponding criteria for that natural transformation are in
+{module}`TauCeti.CategoryTheory.Profunctor.Basic`.
 
 ## References
 
-* Michael Shulman, *Framed bicategories and monoidal fibrations*,
+* Michael Shulman, _Framed bicategories and monoidal fibrations_,
   Theory and Applications of Categories 20 (2008), 650–738.
 -/
 
@@ -40,7 +47,9 @@ namespace Functor
 
 section BicategoryAdjunction
 
-/-- The unit 2-morphism of the adjunction `F.toProfunctor ⊣ F.toProfunctorRev` in `ProfCat`. -/
+/-- The unit 2-morphism of the adjunction {lean}`F.toProfunctor` ⊣ {lean}`F.toProfunctorRev` in
+{name}`ProfCat`.
+-/
 def toProfunctorAdjunctionUnit {C : Type*} {D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     Profunctor.id (C := C) ⟶ F.toProfunctor.comp F.toProfunctorRev :=
@@ -139,9 +148,10 @@ private lemma toProfunctorAdjunction_right_triangle {C D : Type u} [Category.{u}
     rightUnitor_hom_app_app_ι F.toProfunctorRev]
   exact congrArg (fun h ↦ F.map g ≫ h) (Category.id_comp p)
 
-/-- For any functor `F : C ⥤ D`, `F.toProfunctor` is left adjoint to `F.toProfunctorRev` in the
-profunctor bicategory `ProfCat.{u, u}`, corresponding to the companion and conjoint framed
-cells given by `F.profunctorUnitMap` and the typed identity transformations. -/
+/-- For any functor {lean}`F : C ⥤ D`, {lean}`F.toProfunctor` is left adjoint to
+{lean}`F.toProfunctorRev` in the profunctor bicategory {lean}`ProfCat.{u, u}`, corresponding to the
+companion and conjoint framed cells given by {lean}`F.profunctorUnitMap` and the typed identity
+transformations. -/
 def toProfunctorAdjunction {C D : Type u} [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     @Bicategory.Adjunction ProfCat.{u, u} _ (ProfCat.of.{u, u} C) (ProfCat.of.{u, u} D)
       F.toProfunctor F.toProfunctorRev where
@@ -202,24 +212,25 @@ end BicategoryAdjunction
 
 section FullFaithful
 
-/-- The unit of the profunctor adjunction `F.toProfunctor ⊣ F.toProfunctorRev` in `ProfCat` is
-an isomorphism if and only if `F.profunctorUnitMap` is an isomorphism. -/
+/-- The unit of the profunctor adjunction {lean}`F.toProfunctor` ⊣ {lean}`F.toProfunctorRev` in
+{name}`ProfCat` is an isomorphism if and only if {lean}`F.profunctorUnitMap` is an isomorphism. -/
 theorem isIso_toProfunctorAdjunction_unit_iff_isIso_profunctorUnitMap {C D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     IsIso F.toProfunctorAdjunction.unit ↔ IsIso F.profunctorUnitMap := by
   rw [toProfunctorAdjunction_unit, toProfunctorAdjunctionUnit]
   exact isIso_comp_right_iff _ _
 
-/-- The unit of the profunctor adjunction `F.toProfunctor ⊣ F.toProfunctorRev` in `ProfCat` is
-an isomorphism if and only if `F` admits a `Functor.FullyFaithful` witness. -/
+/-- The unit of the profunctor adjunction {lean}`F.toProfunctor` ⊣ {lean}`F.toProfunctorRev` in
+{name}`ProfCat` is an isomorphism if and only if {lean}`F` admits a {name}`Functor.FullyFaithful`
+witness. -/
 theorem isIso_toProfunctorAdjunction_unit_iff_nonempty_fullyFaithful {C D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     IsIso F.toProfunctorAdjunction.unit ↔ Nonempty F.FullyFaithful :=
   (isIso_toProfunctorAdjunction_unit_iff_isIso_profunctorUnitMap F).trans
     (isIso_profunctorUnitMap_iff_nonempty_fullyFaithful F)
 
-/-- The unit of the profunctor adjunction `F.toProfunctor ⊣ F.toProfunctorRev` in `ProfCat` is
-an isomorphism if and only if `F` is full and faithful. -/
+/-- The unit of the profunctor adjunction {lean}`F.toProfunctor` ⊣ {lean}`F.toProfunctorRev` in
+{name}`ProfCat` is an isomorphism if and only if {lean}`F` is full and faithful. -/
 theorem isIso_toProfunctorAdjunction_unit_iff {C D : Type u} [Category.{u} C] [Category.{u} D]
     (F : C ⥤ D) :
     IsIso F.toProfunctorAdjunction.unit ↔ F.Full ∧ F.Faithful :=

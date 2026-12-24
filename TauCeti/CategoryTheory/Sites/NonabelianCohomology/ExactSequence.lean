@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact sequence of nonabelian cohomology
 
-Let `1 → A → B → Q → 1` be a short exact sequence of sheaves of groups on a site `(C, J)`, given
-by `i : A ⟶ B` and `π : B ⟶ Q`. This file proves that the sequence of pointed sets
-`1 → A(C) → B(C) → Q(C) → H¹(A) → H¹(B) → H¹(Q)` is exact, where `Q(C) → H¹(A)` is the
-connecting map `NonabelianH1.connecting` sending a global section of `Q` to its torsor of lifts.
-Exactness at `A(C)` and `B(C)` is `GrpCat.existsUnique_sections_iff` and exactness
-at `Q(C)` is `NonabelianH1.connecting_eq_one_iff`; this file adds the other positions.
+Let $`1 \to A \to B \to Q \to 1` be a short exact sequence of sheaves of groups on a site $`(C, J)`,
+given by $`i : A \longrightarrow B` and $`\pi : B \longrightarrow Q`. This file proves that the
+sequence of pointed sets $`1 \to A(C) \to B(C) \to Q(C) \to H^1(A) \to H^1(B) \to H^1(Q)` is exact,
+where $`Q(C) \to H^1(A)` is the connecting map
+{name (full := CategoryTheory.Sheaf.NonabelianH1.connecting)}`NonabelianH1.connecting` sending a
+global section of $`Q` to its torsor of lifts. Exactness at $`A(C)` and $`B(C)` is
+`GrpCat.existsUnique_sections_iff` and exactness at $`Q(C)` is
+{name (full := CategoryTheory.Sheaf.NonabelianH1.connecting_eq_one_iff)}`NonabelianH1.connecting_eq_one_iff`;
+this file adds the other positions.
 
-* At `H¹(A)`: an `A`-torsor `P` becomes trivial as a `B`-torsor if and only if it is a torsor of
-  lifts. A trivialisation of `P ×^A B` is an `i`-equivariant morphism `u : P → B`, and `π ∘ u`
-  is constant on `P`, so it is a global section `q` of `Q`; then `u` identifies `P` with the
-  torsor of lifts of `q`.
-* At `H¹(B)`: a `B`-torsor `P` becomes trivial as a `Q`-torsor if and only if it comes from an
-  `A`-torsor. A trivialisation of `P ×^B Q` is a `π`-equivariant morphism `u : P → Q`, and the
-  fibre `u⁻¹(1)` is an `A`-torsor whose contracted product along `i` is `P`.
+* At $`H^1(A)`: an $`A`-torsor $`P` becomes trivial as a $`B`-torsor if and only if it is a torsor
+  of lifts. A trivialisation of `P ×^A B` is an $`i`-equivariant morphism $`u : P \to B`, and
+  $`\pi \circ u` is constant on $`P`, so it is a global section $`q` of $`Q`; then $`u` identifies
+  $`P` with the torsor of lifts of $`q`.
+* At $`H^1(B)`: a $`B`-torsor $`P` becomes trivial as a $`Q`-torsor if and only if it comes from an
+  $`A`-torsor. A trivialisation of `P ×^B Q` is a $`\pi`-equivariant morphism $`u : P \to Q`, and
+  the fibre $`u^{-1}(1)` is an $`A`-torsor whose contracted product along $`i` is $`P`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.NonabelianH1.map_eq_one_iff_mem_range_connecting`: exactness at
-  `H¹(A)`.
-* `CategoryTheory.Sheaf.NonabelianH1.map_eq_one_iff_mem_range_map`: exactness at `H¹(B)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.map_eq_one_iff_mem_range_connecting`: exactness at
+  $`H^1(A)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.map_eq_one_iff_mem_range_map`: exactness at $`H^1(B)`.
 
 ## References
 
-* J.-P. Serre, *Galois cohomology*, Chapter I, §5.5, Proposition 38, for the analogous exact
+* J.-P. Serre, _Galois cohomology_, Chapter I, §5.5, Proposition 38, for the analogous exact
   sequence in the nonabelian cohomology of profinite groups.
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §3.3, for the exact sequence of an
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §3.3, for the exact sequence of an
   extension of sheaves of groups.
 -/
 
@@ -54,8 +60,8 @@ namespace Torsor
 
 variable {P : Torsor B}
 
-/-- The subpresheaf of a `B`-torsor `P` of the sections `p` with `u p = 1`, for a
-`π`-equivariant morphism `u` from `P` to `Q`. -/
+/-- The subpresheaf of a {lean}`B`-torsor {lean}`P` of the sections $`p` with `u p = 1`, for a
+$`\pi`-equivariant morphism {lean}`u` from {lean}`P` to {lean}`Q`. -/
 private def fibreSubfunctor (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf) :
     Subfunctor P.sheaf.obj where
   obj U := {p | u.hom.app U p = (1 : Q.obj.obj U)}
@@ -63,13 +69,14 @@ private def fibreSubfunctor (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf) :
     (NatTrans.naturality_apply u.hom f p).trans
       ((congrArg _ (Set.mem_ofPred.1 hp)).trans (map_one (Q.obj.map f).hom))
 
-/-- Membership in the fibre over `1`. -/
+/-- Membership in the fibre over $`1`. -/
 private lemma mem_fibreSubfunctor_iff (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf) {U : Cᵒᵖ}
     (p : P.sheaf.obj.obj U) :
     p ∈ (fibreSubfunctor u).obj U ↔ u.hom.app U p = (1 : Q.obj.obj U) :=
   Iff.rfl
 
-/-- The fibre over `1` of a morphism to the sheaf `Q` is a sheaf, because `Q` is separated. -/
+/-- The fibre over $`1` of a morphism to the sheaf {lean}`Q` is a sheaf, because {lean}`Q` is
+separated. -/
 private lemma isSheaf_fibreSubfunctor (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf) :
     Presheaf.IsSheaf J (fibreSubfunctor u).toFunctor := by
   have hP := (isSheaf_iff_isSheaf_of_type J _).1 P.sheaf.property
@@ -82,8 +89,9 @@ private lemma isSheaf_fibreSubfunctor (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf)
 
 variable (hE : IsGroupExtension i π)
 
-/-- The reduction of a `B`-torsor `P` to an `A`-torsor along a `π`-equivariant morphism
-`u : P → Q`: the fibre of `u` over `1`, on which `A` acts through `i`. -/
+/-- The reduction of a {lean}`B`-torsor {lean}`P` to an {lean}`A`-torsor along a
+{lean}`π`-equivariant morphism $`u : P \to Q`: the fibre of {lean}`u` over $`1`, on which {lean}`A`
+acts through {lean}`i`. -/
 private def reduction (u : P.sheaf ⟶ (Torsor.trivial Q).sheaf)
     (hu : ∀ (U : Cᵒᵖ) (b : B.obj.obj U) (p : P.sheaf.obj.obj U),
       u.hom.app U (b • p) = π.hom.app U b • u.hom.app U p) : Torsor A where
@@ -132,8 +140,9 @@ namespace NonabelianH1
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
   (hE : IsGroupExtension i π)
 
-/-- Exactness of `Q(C) → H¹(A) → H¹(B)` at `H¹(A)`: an `A`-torsor becomes trivial as a
-`B`-torsor if and only if it is isomorphic to the torsor of lifts of a global section of `Q`. -/
+/-- Exactness of $`Q(C) \to H^1(A) \to H^1(B)` at $`H^1(A)`: an {lean}`A`-torsor becomes trivial as
+a {lean}`B`-torsor if and only if it is isomorphic to the torsor of lifts of a global section of
+{lean}`Q`. -/
 theorem map_eq_one_iff_mem_range_connecting (x : NonabelianH1 A) :
     map i x = 1 ↔ x ∈ Set.range (connecting hE) := by
   refine ⟨fun h ↦ ?_, fun ⟨q, hq⟩ ↦ hq ▸ map_connecting hE q⟩
@@ -142,8 +151,8 @@ theorem map_eq_one_iff_mem_range_connecting (x : NonabelianH1 A) :
   exact mk_mem_range_connecting hE u hu
 
 include hE in
-/-- Exactness of `H¹(A) → H¹(B) → H¹(Q)` at `H¹(B)`: a `B`-torsor becomes trivial as a
-`Q`-torsor if and only if it comes from an `A`-torsor. -/
+/-- Exactness of $`H^1(A) \to H^1(B) \to H^1(Q)` at $`H^1(B)`: a {lean}`B`-torsor becomes trivial as
+a {lean}`Q`-torsor if and only if it comes from an {lean}`A`-torsor. -/
 theorem map_eq_one_iff_mem_range_map (y : NonabelianH1 B) :
     map π y = 1 ↔ y ∈ Set.range (map i) := by
   refine ⟨fun h ↦ ?_, fun ⟨x, hx⟩ ↦ hx ▸ (map_map i π x).trans

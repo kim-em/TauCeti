@@ -10,73 +10,88 @@ public import TauCeti.CategoryTheory.Functor.MapBijective
 public import TauCeti.CategoryTheory.ObjectProperty.Retract
 public import TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic
 public import TauCeti.CategoryTheory.Preadditive.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivization
 
-Let `C` be a preadditive category with finite biproducts, `M` an object of `C` and
-`Γ = End M`. The **additive closure** `add M` (`TauCeti.additiveClosure M`, in
-`TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic`) consists of the direct summands of
-finite biproducts `Mⁿ`. The functor `Hom(M, -)` takes values in right
-`Γ`-modules, that is in `Γᵐᵒᵖ`-modules (Mathlib's `CategoryTheory.preadditiveCoyonedaObj M`), and
-**projectivization** says that it identifies `add M` with the finitely generated projective right
-`Γ`-modules:
+Let $`C` be a preadditive category with finite biproducts, $`M` an object of $`C` and
+$`\Gamma = \operatorname{End} M`. The *additive closure* $`\operatorname{add}(M)`
+({name}`TauCeti.additiveClosure` applied to $`M`, in
+{module}`TauCeti.CategoryTheory.Preadditive.AdditiveClosure.Basic`) consists of the direct summands
+of finite biproducts $`M^n`. The functor $`\operatorname{Hom}(M, -)` takes values in right
+$`\Gamma`-modules, that is in $`\Gamma^{mop}`-modules (Mathlib's
+{name}`CategoryTheory.preadditiveCoyonedaObj` applied to $`M`), and *projectivization* says that it
+identifies $`\operatorname{add}(M)` with the finitely generated projective right $`\Gamma`-modules:
 
-* `Hom(M, -)` is fully faithful on `add M`
-  (`TauCeti.fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure`): for `X` in `add M`, every
-  `Γ`-linear map `Hom(M, X) → Hom(M, Y)` is composition with a unique morphism `X ⟶ Y`
-  (`TauCeti.preadditiveCoyonedaObj_map_bijective`). For `X = M` this is the Yoneda argument
-  `φ(f) = φ(f ≫ 𝟙) = f ≫ φ(𝟙)` (`CategoryTheory.preadditiveCoyonedaObj_map_bijective_self`),
-  and the general case follows by passing to finite biproducts
-  and retracts;
-* `Hom(M, Mⁿ)` is the free module `Γᵐᵒᵖⁿ` (`TauCeti.preadditiveCoyonedaObjBiproductIso`), so
-  `Hom(M, X)` is finitely generated and projective for `X` in `add M`;
-* if idempotents split in `C`, every finitely generated projective right `Γ`-module is
-  `Hom(M, X)` for some `X` in `add M`: it is a direct summand of some `Γᵐᵒᵖⁿ = Hom(M, Mⁿ)`, and
-  the corresponding idempotent of `Mⁿ` splits.
+* $`\operatorname{Hom}(M, -)` is fully faithful on $`\operatorname{add}(M)`
+  ({forward}`TauCeti.fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure`): for $`X` in
+  $`\operatorname{add}(M)`, every $`\Gamma`-linear map
+  $`\operatorname{Hom}(M, X) \to \operatorname{Hom}(M, Y)` is composition with a unique morphism
+  $`X \longrightarrow Y` ({forward}`TauCeti.preadditiveCoyonedaObj_map_bijective`). For $`X = M`
+  this is the Yoneda argument $`\varphi(f) = \varphi(f \gg 𝟙) = f \gg \varphi(𝟙)`
+  ({name}`CategoryTheory.preadditiveCoyonedaObj_map_bijective_self`), and the general case follows
+  by passing to finite biproducts and retracts;
+* $`\operatorname{Hom}(M, M^n)` is the free module $`\Gamma^{mopn}`
+  ({forward}`TauCeti.preadditiveCoyonedaObjBiproductIso`), so $`\operatorname{Hom}(M, X)` is
+  finitely generated and projective for $`X` in $`\operatorname{add}(M)`;
+* if idempotents split in $`C`, every finitely generated projective right $`\Gamma`-module is
+  $`\operatorname{Hom}(M, X)` for some $`X` in $`\operatorname{add}(M)`: it is a direct summand of
+  some $`\Gamma^{mopn} = \operatorname{Hom}(M, M^n)`, and the corresponding idempotent of $`M^n`
+  splits.
 
-Together these make `Hom(M, -)` an equivalence `TauCeti.projectivizationFunctor M` between
-`add M` and the finitely generated projective `Γᵐᵒᵖ`-modules when idempotents split in `C`. For
-the module category of a ring `A`, which is abelian and hence idempotent complete, and an
-`A`-module `M`, this identifies the direct summands of the modules `Mⁿ` with the finitely
-generated projective right modules over `End_A(M)`.
+Together these make $`\operatorname{Hom}(M, -)` an equivalence
+{forward}`TauCeti.projectivizationFunctor` applied to $`M` between $`\operatorname{add}(M)` and the
+finitely generated projective $`\Gamma^{mop}`-modules when idempotents split in $`C`. For the module
+category of a ring $`A`, which is abelian and hence idempotent complete, and an $`A`-module $`M`,
+this identifies the direct summands of the modules $`M^n` with the finitely generated projective
+right modules over $`\operatorname{End}_A(M)`.
 
-Dually, `Hom(-, M)` takes values in left `Γ`-modules (Mathlib's
-`CategoryTheory.preadditiveYonedaObj M`), and the same three steps, run through morphisms *into*
-`M` and its finite biproducts, make it an anti-equivalence
-`TauCeti.contravariantProjectivizationFunctor M` between `add M` and the finitely generated
-projective left `Γ`-modules when idempotents split in `C`.
+Dually, $`\operatorname{Hom}(-, M)` takes values in left $`\Gamma`-modules (Mathlib's
+{name}`CategoryTheory.preadditiveYonedaObj` applied to $`M`), and the same three steps, run through
+morphisms _into_ $`M` and its finite biproducts, make it an anti-equivalence
+{forward}`TauCeti.contravariantProjectivizationFunctor` applied to $`M` between
+$`\operatorname{add}(M)` and the finitely generated projective left $`\Gamma`-modules when
+idempotents split in $`C`.
 
 ## Main definitions
 
-* `TauCeti.fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure M`: `Hom(M, -)` is fully faithful
-  on `add M`.
-* `TauCeti.preadditiveCoyonedaObjBiproductIso M n`: `Hom(M, Mⁿ) ≅ Γᵐᵒᵖⁿ`.
-* `TauCeti.projectivizationFunctor M`: `Hom(M, -)` from `add M` to the finitely generated
-  projective `Γᵐᵒᵖ`-modules; it is an equivalence in an idempotent-complete category.
-* `TauCeti.fullyFaithfulPreadditiveYonedaObjAdditiveClosure M`: `Hom(-, M)` is fully faithful on
-  the opposite of `add M`.
-* `TauCeti.preadditiveYonedaObjBiproductIso M n`: `Hom(Mⁿ, M) ≅ Γⁿ`.
-* `TauCeti.contravariantProjectivizationFunctor M`: `Hom(-, M)` from the opposite of `add M` to the
-  finitely generated projective `Γ`-modules; it is an equivalence in an idempotent-complete
-  category.
+* {forward}`TauCeti.fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure` applied to $`M`:
+  $`\operatorname{Hom}(M, -)` is fully faithful on $`\operatorname{add}(M)`.
+* {forward}`TauCeti.preadditiveCoyonedaObjBiproductIso` applied to $`M` and $`n`:
+  $`\operatorname{Hom}(M, M^n) \cong \Gamma^{mopn}`.
+* {forward}`TauCeti.projectivizationFunctor` applied to $`M`: $`\operatorname{Hom}(M, -)` from
+  $`\operatorname{add}(M)` to the finitely generated projective $`\Gamma^{mop}`-modules; it is an
+  equivalence in an idempotent-complete category.
+* {forward}`TauCeti.fullyFaithfulPreadditiveYonedaObjAdditiveClosure` applied to $`M`:
+  $`\operatorname{Hom}(-, M)` is fully faithful on the opposite of $`\operatorname{add}(M)`.
+* {forward}`TauCeti.preadditiveYonedaObjBiproductIso` applied to $`M` and $`n`:
+  $`\operatorname{Hom}(M^n, M) \cong \Gamma^n`.
+* {forward}`TauCeti.contravariantProjectivizationFunctor` applied to $`M`:
+  $`\operatorname{Hom}(-, M)` from the opposite of $`\operatorname{add}(M)` to the finitely
+  generated projective $`\Gamma`-modules; it is an equivalence in an idempotent-complete category.
 
 ## Main results
 
-* `TauCeti.preadditiveCoyonedaObj_map_bijective`: for `X` in `add M`, composition identifies
-  `X ⟶ Y` with the `Γᵐᵒᵖ`-linear maps `Hom(M, X) → Hom(M, Y)`.
-* `TauCeti.finiteProjectiveModules_preadditiveCoyonedaObj_obj`: `Hom(M, X)` is finitely
-  generated and projective for `X` in `add M`.
-* `TauCeti.finiteProjectiveModules_le_essImage`: in an idempotent-complete category, every
-  finitely generated projective `Γᵐᵒᵖ`-module is `Hom(M, X)` for some `X` in `add M`.
-* `TauCeti.preadditiveYonedaObj_map_bijective`,
-  `TauCeti.finiteProjectiveModules_preadditiveYonedaObj_obj` and
-  `TauCeti.finiteProjectiveModules_le_essImage_preadditiveYonedaObj`: the same three statements for
-  `Hom(-, M)` and the finitely generated projective `Γ`-modules.
+* {forward}`TauCeti.preadditiveCoyonedaObj_map_bijective`: for $`X` in $`\operatorname{add}(M)`,
+  composition identifies $`X \longrightarrow Y` with the $`\Gamma^{mop}`-linear maps
+  $`\operatorname{Hom}(M, X) \to \operatorname{Hom}(M, Y)`.
+* {forward}`TauCeti.finiteProjectiveModules_preadditiveCoyonedaObj_obj`: $`\operatorname{Hom}(M, X)`
+  is finitely generated and projective for $`X` in $`\operatorname{add}(M)`.
+* {forward}`TauCeti.finiteProjectiveModules_le_essImage`: in an idempotent-complete category, every
+  finitely generated projective $`\Gamma^{mop}`-module is $`\operatorname{Hom}(M, X)` for some $`X`
+  in $`\operatorname{add}(M)`.
+* {forward}`TauCeti.preadditiveYonedaObj_map_bijective`,
+  {forward}`TauCeti.finiteProjectiveModules_preadditiveYonedaObj_obj` and
+  {forward}`TauCeti.finiteProjectiveModules_le_essImage_preadditiveYonedaObj`: the same three
+  statements for $`\operatorname{Hom}(-, M)` and the finitely generated projective
+  $`\Gamma`-modules.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Proposition II.2.1.
 -/
 
@@ -92,10 +107,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 
 variable {M : C}
 
-/-! ### `Hom(M, -)` is fully faithful on the additive closure -/
+/-! ### $`\operatorname{Hom}(M, -)` is fully faithful on the additive closure -/
 
-/-- For `X` in the additive closure of `M`, composition identifies the morphisms `X ⟶ Y` with the
-`Γᵐᵒᵖ`-linear maps `Hom(M, X) → Hom(M, Y)`, where `Γ = End M`. -/
+/-- For {lean}`X` in the additive closure of {lean}`M`, composition identifies the morphisms
+$`X \longrightarrow Y` with the $`\Gamma^{mop}`-linear maps
+$`\operatorname{Hom}(M, X) \to \operatorname{Hom}(M, Y)`, where $`\Gamma = \operatorname{End} M`. -/
 theorem preadditiveCoyonedaObj_map_bijective {X : C} (hX : additiveClosure M X) (Y : C) :
     Function.Bijective ((preadditiveCoyonedaObj M).map : (X ⟶ Y) → _) := by
   obtain ⟨n, ⟨e⟩⟩ := additiveClosure_iff.mp hX
@@ -113,7 +129,7 @@ instance : ((additiveClosure M).ι ⋙ preadditiveCoyonedaObj M).Faithful where
     ObjectProperty.hom_ext _ ((preadditiveCoyonedaObj_map_bijective X.property Y.obj).1 h)
 
 variable (M) in
-/-- `Hom(M, -)` is fully faithful on the additive closure of `M`. -/
+/-- $`\operatorname{Hom}(M, -)` is fully faithful on the additive closure of {lean}`M`. -/
 noncomputable def fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure :
     ((additiveClosure M).ι ⋙ preadditiveCoyonedaObj M).FullyFaithful :=
   .ofFullyFaithful _
@@ -121,15 +137,16 @@ noncomputable def fullyFaithfulPreadditiveCoyonedaObjAdditiveClosure :
 /-! ### The image consists of the finitely generated projective modules -/
 
 variable (M) in
-/-- `Hom(M, Mⁿ)` is the free `Γᵐᵒᵖ`-module of rank `n`, where `Γ = End M`. -/
+/-- $`\operatorname{Hom}(M, M^n)` is the free $`\Gamma^{mop}`-module of rank {lean}`n`, where
+$`\Gamma = \operatorname{End} M`. -/
 noncomputable def preadditiveCoyonedaObjBiproductIso (n : ℕ) :
     (preadditiveCoyonedaObj M).obj (⨁ fun _ : Fin n ↦ M) ≅
       ModuleCat.of (End M)ᵐᵒᵖ (Fin n → (End M)ᵐᵒᵖ) :=
   (preadditiveCoyonedaObj M).mapBiproduct _ ≪≫ ModuleCat.biproductIsoPi _ ≪≫
     (LinearEquiv.piCongrRight fun _ ↦ Preadditive.homSelfLinearEquivEndMulOpposite M).toModuleIso
 
-/-- `TauCeti.preadditiveCoyonedaObjBiproductIso` sends `f : M ⟶ Mⁿ` to its components
-`f ≫ biproduct.π _ j`, viewed in `Γᵐᵒᵖ`. -/
+/-- {name}`TauCeti.preadditiveCoyonedaObjBiproductIso` sends $`f : M \longrightarrow M^n` to its
+components {lean}`f ≫ biproduct.π _ j`, viewed in $`\Gamma^{mop}`. -/
 @[simp]
 theorem preadditiveCoyonedaObjBiproductIso_hom_apply {n : ℕ} (f : M ⟶ ⨁ fun _ : Fin n ↦ M)
     (j : Fin n) :
@@ -149,8 +166,10 @@ theorem preadditiveCoyonedaObjBiproductIso_hom_apply {n : ℕ} (f : M ⟶ ⨁ fu
   exact congr(Preadditive.homSelfLinearEquivEndMulOpposite M (ModuleCat.Hom.hom
     $(biproduct.lift_π (fun j ↦ (preadditiveCoyonedaObj M).map (biproduct.π _ j)) j) f))
 
-/-- The inverse of `TauCeti.preadditiveCoyonedaObjBiproductIso` sends a vector `v` of elements
-of `Γᵐᵒᵖ` to the morphism `M ⟶ Mⁿ` with components `(v j).unop`. -/
+/-- The inverse of {name}`TauCeti.preadditiveCoyonedaObjBiproductIso` sends a vector {lean}`v` of
+elements of $`\Gamma^{mop}` to the morphism $`M \longrightarrow M^n` with components
+{lean}`fun j => (v j).unop`.
+-/
 @[simp]
 theorem preadditiveCoyonedaObjBiproductIso_inv_apply {n : ℕ} (v : Fin n → (End M)ᵐᵒᵖ) :
     (preadditiveCoyonedaObjBiproductIso M n).inv.hom v =
@@ -163,8 +182,8 @@ theorem preadditiveCoyonedaObjBiproductIso_inv_apply {n : ℕ} (v : Fin n → (E
   conv_lhs => rw [hv]
   exact ModuleCat.inv_hom_apply _ _
 
-/-- For `X` in the additive closure of `M`, `Hom(M, X)` is a finitely generated projective
-`Γᵐᵒᵖ`-module, where `Γ = End M`. -/
+/-- For {lean}`X` in the additive closure of {lean}`M`, $`\operatorname{Hom}(M, X)` is a finitely
+generated projective $`\Gamma^{mop}`-module, where $`\Gamma = \operatorname{End} M`. -/
 theorem finiteProjectiveModules_preadditiveCoyonedaObj_obj {X : C} (hX : additiveClosure M X) :
     finiteProjectiveModules (End M)ᵐᵒᵖ ((preadditiveCoyonedaObj M).obj X) := by
   obtain ⟨n, ⟨e⟩⟩ := additiveClosure_iff.mp hX
@@ -172,8 +191,9 @@ theorem finiteProjectiveModules_preadditiveCoyonedaObj_obj {X : C} (hX : additiv
   exact (finiteProjectiveModules _).prop_of_iso (preadditiveCoyonedaObjBiproductIso M n).symm
     (finiteProjectiveModules_iff.mpr ⟨inferInstance, inferInstance⟩)
 
-/-- In an idempotent-complete category, every finitely generated projective `Γᵐᵒᵖ`-module is
-isomorphic to `Hom(M, X)` for some `X` in the additive closure of `M`, where `Γ = End M`. -/
+/-- In an idempotent-complete category, every finitely generated projective $`\Gamma^{mop}`-module
+is isomorphic to $`\operatorname{Hom}(M, X)` for some $`X` in the additive closure of {lean}`M`,
+where $`\Gamma = \operatorname{End} M`. -/
 theorem finiteProjectiveModules_le_essImage [IsIdempotentComplete C] :
     finiteProjectiveModules (End M)ᵐᵒᵖ ≤
       ((additiveClosure M).ι ⋙ preadditiveCoyonedaObj M).essImage := by
@@ -191,8 +211,8 @@ theorem finiteProjectiveModules_le_essImage [IsIdempotentComplete C] :
 /-! ### Projectivization -/
 
 variable (M) in
-/-- `Hom(M, -)` on the additive closure of `M`, as a functor to the finitely generated projective
-`Γᵐᵒᵖ`-modules, where `Γ = End M`. -/
+/-- $`\operatorname{Hom}(M, -)` on the additive closure of {lean}`M`, as a functor to the finitely
+generated projective $`\Gamma^{mop}`-modules, where $`\Gamma = \operatorname{End} M`. -/
 @[expose] noncomputable def projectivizationFunctor :
     (additiveClosure M).FullSubcategory ⥤ (finiteProjectiveModules (End M)ᵐᵒᵖ).FullSubcategory :=
   (finiteProjectiveModules (End M)ᵐᵒᵖ).lift ((additiveClosure M).ι ⋙ preadditiveCoyonedaObj M)
@@ -208,8 +228,8 @@ theorem projectivizationFunctor_map_hom {X Y : (additiveClosure M).FullSubcatego
     ((projectivizationFunctor M).map f).hom = (preadditiveCoyonedaObj M).map f.hom :=
   (rfl)
 
-/-- `TauCeti.projectivizationFunctor M` followed by the inclusion of the finitely generated
-projective modules is `Hom(M, -)` on the additive closure. -/
+/-- {lean}`TauCeti.projectivizationFunctor M` followed by the inclusion of the finitely generated
+projective modules is $`\operatorname{Hom}(M, -)` on the additive closure. -/
 noncomputable def projectivizationFunctorCompιIso :
     projectivizationFunctor M ⋙ (finiteProjectiveModules (End M)ᵐᵒᵖ).ι ≅
       (additiveClosure M).ι ⋙ preadditiveCoyonedaObj M :=
@@ -231,10 +251,10 @@ instance : (projectivizationFunctor M).Full :=
 instance : (projectivizationFunctor M).Faithful :=
   inferInstanceAs (ObjectProperty.lift _ _ _).Faithful
 
-/-- **Projectivization.** In an idempotent-complete preadditive category with finite biproducts,
-`Hom(M, -)` is an equivalence between the additive closure `add M` and the finitely generated
-projective `Γᵐᵒᵖ`-modules, that is the finitely generated projective right `Γ`-modules, where
-`Γ = End M`. -/
+/-- *Projectivization.* In an idempotent-complete preadditive category with finite biproducts,
+$`\operatorname{Hom}(M, -)` is an equivalence between the additive closure $`\operatorname{add}(M)`
+and the finitely generated projective $`\Gamma^{mop}`-modules, that is the finitely generated
+projective right $`\Gamma`-modules, where $`\Gamma = \operatorname{End} M`. -/
 instance [IsIdempotentComplete C] : (projectivizationFunctor M).IsEquivalence :=
   have : (projectivizationFunctor M).EssSurj :=
     (ObjectProperty.essSurj_lift_iff _ _ _).mpr finiteProjectiveModules_le_essImage
@@ -242,9 +262,10 @@ instance [IsIdempotentComplete C] : (projectivizationFunctor M).IsEquivalence :=
 
 /-! ### The contravariant projectivization -/
 
-/-- For `X` in the additive closure of `M`, composition identifies the morphisms `Y ⟶ X`, the
-morphisms `op X ⟶ op Y` of `Cᵒᵖ`, with the `Γ`-linear maps `Hom(X, M) → Hom(Y, M)`, where
-`Γ = End M`. -/
+/-- For {lean}`X` in the additive closure of {lean}`M`, composition identifies the morphisms
+$`Y \longrightarrow X`, the morphisms {lean}`op X ⟶ op Y` of $`C^{\mathrm{op}}`, with the
+$`\Gamma`-linear maps $`\operatorname{Hom}(X, M) \to \operatorname{Hom}(Y, M)`, where
+$`\Gamma = \operatorname{End} M`. -/
 theorem preadditiveYonedaObj_map_bijective {X : C} (hX : additiveClosure M X) (Y : C) :
     Function.Bijective ((preadditiveYonedaObj M).map : (op X ⟶ op Y) → _) := by
   obtain ⟨n, ⟨e⟩⟩ := additiveClosure_iff.mp hX
@@ -263,14 +284,16 @@ instance : ((additiveClosure M).ι.op ⋙ preadditiveYonedaObj M).Faithful where
       ((preadditiveYonedaObj_map_bijective X.unop.property Y.unop.obj).1 h)))
 
 variable (M) in
-/-- `Hom(-, M)` is fully faithful on the opposite of the additive closure of `M`. -/
+/-- $`\operatorname{Hom}(-, M)` is fully faithful on the opposite of the additive closure of
+{lean}`M`. -/
 noncomputable def fullyFaithfulPreadditiveYonedaObjAdditiveClosure :
     ((additiveClosure M).ι.op ⋙ preadditiveYonedaObj M).FullyFaithful :=
   .ofFullyFaithful _
 
 variable (M) in
-/-- `Hom(Mⁿ, M)` is the free `Γ`-module of rank `n`, where `Γ = End M`: a morphism `Mⁿ ⟶ M` is
-determined by its components on the summands. -/
+/-- $`\operatorname{Hom}(M^n, M)` is the free $`\Gamma`-module of rank {lean}`n`, where
+$`\Gamma = \operatorname{End} M`: a morphism $`M^n \longrightarrow M` is determined by its
+components on the summands. -/
 noncomputable def preadditiveYonedaObjBiproductIso (n : ℕ) :
     (preadditiveYonedaObj M).obj (op (⨁ fun _ : Fin n ↦ M)) ≅
       ModuleCat.of (End M) (Fin n → End M) :=
@@ -288,23 +311,24 @@ noncomputable def preadditiveYonedaObjBiproductIso (n : ℕ) :
         ext j
         simp }
 
-/-- `TauCeti.preadditiveYonedaObjBiproductIso` sends `f : Mⁿ ⟶ M` to its components
-`biproduct.ι _ j ≫ f`, viewed in `Γ`. -/
+/-- {name}`TauCeti.preadditiveYonedaObjBiproductIso` sends $`f : M^n \longrightarrow M` to its
+components {lean}`biproduct.ι _ j ≫ f`, viewed in $`\Gamma`. -/
 @[simp]
 theorem preadditiveYonedaObjBiproductIso_hom_apply {n : ℕ} (f : (⨁ fun _ : Fin n ↦ M) ⟶ M)
     (j : Fin n) :
     (preadditiveYonedaObjBiproductIso M n).hom.hom f j = End.of (biproduct.ι _ j ≫ f) :=
   (rfl)
 
-/-- The inverse of `TauCeti.preadditiveYonedaObjBiproductIso` sends a vector `v` of elements of
-`Γ` to the morphism `Mⁿ ⟶ M` with components `(v j).asHom`. -/
+/-- The inverse of {name}`TauCeti.preadditiveYonedaObjBiproductIso` sends a vector {lean}`v` of
+elements of $`\Gamma` to the morphism $`M^n \longrightarrow M` with components
+{lean}`fun j => (v j).asHom`. -/
 @[simp]
 theorem preadditiveYonedaObjBiproductIso_inv_apply {n : ℕ} (v : Fin n → End M) :
     (preadditiveYonedaObjBiproductIso M n).inv.hom v = biproduct.desc fun j ↦ (v j).asHom :=
   (rfl)
 
-/-- For `X` in the additive closure of `M`, `Hom(X, M)` is a finitely generated projective
-`Γ`-module, where `Γ = End M`. -/
+/-- For {lean}`X` in the additive closure of {lean}`M`, $`\operatorname{Hom}(X, M)` is a finitely
+generated projective $`\Gamma`-module, where $`\Gamma = \operatorname{End} M`. -/
 theorem finiteProjectiveModules_preadditiveYonedaObj_obj {X : C} (hX : additiveClosure M X) :
     finiteProjectiveModules (End M) ((preadditiveYonedaObj M).obj (op X)) := by
   obtain ⟨n, ⟨e⟩⟩ := additiveClosure_iff.mp hX
@@ -312,8 +336,9 @@ theorem finiteProjectiveModules_preadditiveYonedaObj_obj {X : C} (hX : additiveC
   exact (finiteProjectiveModules _).prop_of_iso (preadditiveYonedaObjBiproductIso M n).symm
     (finiteProjectiveModules_iff.mpr ⟨inferInstance, inferInstance⟩)
 
-/-- In an idempotent-complete category, every finitely generated projective `Γ`-module is
-isomorphic to `Hom(X, M)` for some `X` in the additive closure of `M`, where `Γ = End M`. -/
+/-- In an idempotent-complete category, every finitely generated projective $`\Gamma`-module is
+isomorphic to $`\operatorname{Hom}(X, M)` for some $`X` in the additive closure of {lean}`M`, where
+$`\Gamma = \operatorname{End} M`. -/
 theorem finiteProjectiveModules_le_essImage_preadditiveYonedaObj [IsIdempotentComplete C] :
     finiteProjectiveModules (End M) ≤
       ((additiveClosure M).ι.op ⋙ preadditiveYonedaObj M).essImage := by
@@ -329,8 +354,8 @@ theorem finiteProjectiveModules_le_essImage_preadditiveYonedaObj [IsIdempotentCo
     ⟨op ⟨_, additiveClosure_biproduct n⟩, ⟨Iso.refl _⟩⟩
 
 variable (M) in
-/-- `Hom(-, M)` on the opposite of the additive closure of `M`, as a functor to the finitely
-generated projective `Γ`-modules, where `Γ = End M`. -/
+/-- $`\operatorname{Hom}(-, M)` on the opposite of the additive closure of {lean}`M`, as a functor
+to the finitely generated projective $`\Gamma`-modules, where $`\Gamma = \operatorname{End} M`. -/
 @[expose] noncomputable def contravariantProjectivizationFunctor :
     (additiveClosure M).FullSubcategoryᵒᵖ ⥤ (finiteProjectiveModules (End M)).FullSubcategory :=
   (finiteProjectiveModules (End M)).lift ((additiveClosure M).ι.op ⋙ preadditiveYonedaObj M)
@@ -349,8 +374,9 @@ theorem contravariantProjectivizationFunctor_map_hom
       (preadditiveYonedaObj M).map f.unop.hom.op :=
   (rfl)
 
-/-- `TauCeti.contravariantProjectivizationFunctor M` followed by the inclusion of the finitely
-generated projective modules is `Hom(-, M)` on the opposite of the additive closure. -/
+/-- {lean}`TauCeti.contravariantProjectivizationFunctor M` followed by the inclusion of the finitely
+generated projective modules is $`\operatorname{Hom}(-, M)` on the opposite of the additive closure.
+-/
 noncomputable def contravariantProjectivizationFunctorCompιIso :
     contravariantProjectivizationFunctor M ⋙ (finiteProjectiveModules (End M)).ι ≅
       (additiveClosure M).ι.op ⋙ preadditiveYonedaObj M :=
@@ -374,9 +400,10 @@ instance : (contravariantProjectivizationFunctor M).Full :=
 instance : (contravariantProjectivizationFunctor M).Faithful :=
   inferInstanceAs (ObjectProperty.lift _ _ _).Faithful
 
-/-- **Contravariant projectivization.** In an idempotent-complete preadditive category with finite
-biproducts, `Hom(-, M)` is an anti-equivalence between the additive closure `add M` and the
-finitely generated projective left `Γ`-modules, where `Γ = End M`. -/
+/-- *Contravariant projectivization.* In an idempotent-complete preadditive category with finite
+biproducts, $`\operatorname{Hom}(-, M)` is an anti-equivalence between the additive closure
+$`\operatorname{add}(M)` and the finitely generated projective left $`\Gamma`-modules, where
+$`\Gamma = \operatorname{End} M`. -/
 instance [IsIdempotentComplete C] : (contravariantProjectivizationFunctor M).IsEquivalence :=
   have : (contravariantProjectivizationFunctor M).EssSurj :=
     (ObjectProperty.essSurj_lift_iff _ _ _).mpr

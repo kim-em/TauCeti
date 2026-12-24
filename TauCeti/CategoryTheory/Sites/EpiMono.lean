@@ -11,43 +11,54 @@ public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.CategoryTheory.Sites.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms and monomorphisms of sheaves: preservation and base-change stability
 
-For a concrete category `A`, the functor `sheafCompose J (forget A) : Sheaf J A ⥤ Sheaf J (Type w)`
-preserves epimorphisms (`CategoryTheory.Sheaf.preservesEpimorphisms_sheafCompose_forget`) and
-reflects them, so a morphism of `A`-valued sheaves is an epimorphism if and only if its underlying
-morphism of sheaves of types is (`CategoryTheory.Functor.epi_map_iff_epi`): in both categories the
-epimorphisms are the locally surjective morphisms, and local surjectivity of an `A`-valued presheaf
-map is a condition on its underlying map of presheaves of types
-(`CategoryTheory.Presheaf.isLocallySurjective_iff_whisker_forget`).
+For a concrete category $`A`, the functor {name (full := CategoryTheory.sheafCompose)}`sheafCompose`
+$`J`
+$`(\operatorname{forget}(A)) : \operatorname{Sheaf}(J, A) \to \operatorname{Sheaf}(J, \operatorname{Type} w)`
+preserves epimorphisms ({forward}`CategoryTheory.Sheaf.preservesEpimorphisms_sheafCompose_forget`)
+and reflects them, so a morphism of $`A`-valued sheaves is an epimorphism if and only if its
+underlying morphism of sheaves of types is ({name}`CategoryTheory.Functor.epi_map_iff_epi`): in both
+categories the epimorphisms are the locally surjective morphisms, and local surjectivity of an
+$`A`-valued presheaf map is a condition on its underlying map of presheaves of types
+({name}`CategoryTheory.Presheaf.isLocallySurjective_iff_whisker_forget`).
 
-This generalizes Mathlib's `PreservesEpimorphisms` instance for `LightCondensed.forget` in
-`Mathlib.Condensed.Light.Epi` (Dagur Asgeirsson), with the same proof, from light condensed modules
-to arbitrary sites. Reflection of epimorphisms needs no separate instance:
-`sheafCompose J (forget A)` is faithful, so Mathlib's `Functor.reflectsEpimorphisms_of_faithful`
+This generalizes Mathlib's
+{name (full := CategoryTheory.Functor.PreservesEpimorphisms)}`PreservesEpimorphisms` instance for
+{name (scope := "Mathlib.Condensed.Light.Module")}`LightCondensed.forget` in
+{module -checked}`Mathlib.Condensed.Light.Epi` (Dagur Asgeirsson), with the same proof, from light
+condensed modules to arbitrary sites. Reflection of epimorphisms needs no separate instance:
+$`\operatorname{sheafCompose}(J, \operatorname{forget}(A))` is faithful, so Mathlib's
+{name (full := CategoryTheory.Functor.reflectsEpimorphisms_of_faithful)}`Functor.reflectsEpimorphisms_of_faithful`
 applies.
 
 This file also proves that local surjectivity of presheaves and sheaves valued in a concrete
-category `A` that has pullbacks and whose forgetful functor preserves pullbacks (including
-`Type w`) is stable under pullback
-(`CategoryTheory.Presheaf.isLocallySurjective_of_isPullback`,
-`CategoryTheory.Sheaf.isLocallySurjective_of_isPullback`,
-`CategoryTheory.Sheaf.isStableUnderBaseChange_locallySurjective`), and consequently that
-epimorphisms in `Sheaf J (Type w)` (when `J` admits sheafification of `Type w`-valued presheaves)
-and in `Sheaf J A` (when `A` has pullbacks, `forget A` preserves pullbacks, and under the standard
-hypotheses including `[J.HasSheafCompose (forget A)]` identifying epimorphisms in `Sheaf J A` with
-locally surjective morphisms) satisfy `MorphismProperty.IsStableUnderBaseChange`
-(`CategoryTheory.Sheaf.isStableUnderBaseChange_epimorphisms_types`,
-`CategoryTheory.Sheaf.isStableUnderBaseChange_epimorphisms`). Together with
-`TauCeti.IsReplete.of_over_epi`, `TauCeti.IsReplete.epi_limMap`, and
-`TauCeti.IsReplete.epi_pi_map`, this makes base-change stability of epimorphisms automatic on
-sheaf topoi.
+category $`A` that has pullbacks and whose forgetful functor preserves pullbacks (including
+{forward_lean}`Type w`) is stable under pullback
+({forward}`CategoryTheory.Presheaf.isLocallySurjective_of_isPullback`,
+{forward}`CategoryTheory.Sheaf.isLocallySurjective_of_isPullback`,
+{forward}`CategoryTheory.Sheaf.isStableUnderBaseChange_locallySurjective`), and consequently that
+epimorphisms in $`\operatorname{Sheaf}(J, \operatorname{Type} w)` (when $`J` admits sheafification
+of {forward_lean}`Type w`-valued presheaves) and in $`\operatorname{Sheaf}(J, A)` (when $`A` has
+pullbacks, $`\operatorname{forget}(A)` preserves pullbacks, and under the standard hypotheses
+including the instance {forward_lean (ns := CategoryTheory)}`J.HasSheafCompose (forget A)`
+identifying epimorphisms in $`\operatorname{Sheaf}(J, A)` with locally surjective morphisms) satisfy
+{name (full := CategoryTheory.MorphismProperty.IsStableUnderBaseChange)}`MorphismProperty.IsStableUnderBaseChange`
+({forward}`CategoryTheory.Sheaf.isStableUnderBaseChange_epimorphisms_types`,
+{forward}`CategoryTheory.Sheaf.isStableUnderBaseChange_epimorphisms`). Together with
+{name (scope := "TauCeti.CategoryTheory.Comma.Over.Replete")}`TauCeti.IsReplete.of_over_epi`,
+{name (scope := "TauCeti.CategoryTheory.Limits.Replete")}`TauCeti.IsReplete.epi_limMap`, and
+{name (scope := "TauCeti.CategoryTheory.Limits.Replete")}`TauCeti.IsReplete.epi_pi_map`, this makes
+base-change stability of epimorphisms automatic on sheaf topoi.
 
 Finally, a monomorphism of sheaves with values in a concrete category whose forgetful functor
 preserves pullbacks is injective on the sections over every object
-(`CategoryTheory.Sheaf.injective_app_of_mono`).
+({forward}`CategoryTheory.Sheaf.injective_app_of_mono`).
 -/
 
 public section
@@ -58,10 +69,10 @@ open CategoryTheory Limits
 
 namespace CategoryTheory.Presheaf
 
-/-- Local surjectivity of morphisms of presheaves valued in a concrete category `A` that has
-pullbacks and whose forgetful functor preserves pullbacks is stable under pullback: in any
-pullback square `IsPullback f' g' g f` in `Cᵒᵖ ⥤ A`, if `g` is locally surjective for `J`, then
-so is `g'`. -/
+/-- Local surjectivity of morphisms of presheaves valued in a concrete category {lean}`A` that has
+pullbacks and whose forgetful functor preserves pullbacks is stable under pullback: in any pullback
+square {lean}`IsPullback f' g' g f` in {lean}`Cᵒᵖ ⥤ A`, if {lean}`g` is locally surjective for
+{lean}`J`, then so is {lean}`g'`. -/
 theorem isLocallySurjective_of_isPullback {C : Type*} [Category* C] (J : GrothendieckTopology C)
     {A : Type*} [Category* A] {FA : A → A → Type*} {CA : A → Type w}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory.{w} A FA]
@@ -107,8 +118,8 @@ section BaseChange
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C)
 
 variable {J} in
-/-- Local surjectivity of morphisms of sheaves valued in a concrete category `A` that has pullbacks
-and whose forgetful functor preserves pullbacks is stable under pullback. -/
+/-- Local surjectivity of morphisms of sheaves valued in a concrete category {lean}`A` that has
+pullbacks and whose forgetful functor preserves pullbacks is stable under pullback. -/
 theorem isLocallySurjective_of_isPullback {A : Type*} [Category* A] {FA : A → A → Type*}
     {CA : A → Type w} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory.{w} A FA]
     [HasPullbacks A] [PreservesLimitsOfShape WalkingCospan (forget A)]
@@ -120,8 +131,8 @@ theorem isLocallySurjective_of_isPullback {A : Type*} [Category* A] {FA : A → 
   rw [← isLocallySurjective_sheafToPresheaf_map_iff]
   exact Presheaf.isLocallySurjective_of_isPullback J (sq.map (sheafToPresheaf J A))
 
-/-- Locally surjective morphisms of sheaves valued in a concrete category `A` that has pullbacks
-and whose forgetful functor preserves pullbacks are stable under base change. -/
+/-- Locally surjective morphisms of sheaves valued in a concrete category {lean}`A` that has
+pullbacks and whose forgetful functor preserves pullbacks are stable under base change. -/
 instance isStableUnderBaseChange_locallySurjective {A : Type*} [Category* A]
     {FA : A → A → Type*} {CA : A → Type w} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
     [ConcreteCategory.{w} A FA] [HasPullbacks A]
@@ -131,8 +142,8 @@ instance isStableUnderBaseChange_locallySurjective {A : Type*} [Category* A]
     have : IsLocallySurjective _ := hg
     isLocallySurjective_of_isPullback sq
 
-/-- Epimorphisms in a Grothendieck topos `Sheaf J (Type w)` are stable under base change when `J`
-admits sheafification of `Type w`-valued presheaves. -/
+/-- Epimorphisms in a Grothendieck topos {lean}`Sheaf J (Type w)` are stable under base change when
+{lean}`J` admits sheafification of {lean}`Type w`-valued presheaves. -/
 instance isStableUnderBaseChange_epimorphisms_types [HasSheafify J (Type w)] :
     (MorphismProperty.epimorphisms (Sheaf J (Type w))).IsStableUnderBaseChange where
   of_isPullback sq hg := by
@@ -141,10 +152,10 @@ instance isStableUnderBaseChange_epimorphisms_types [HasSheafify J (Type w)] :
     have := isLocallySurjective_of_isPullback sq
     infer_instance
 
-/-- Epimorphisms of sheaves valued in a concrete category `A` that has pullbacks and whose
-forgetful functor preserves pullbacks (under `[J.HasSheafCompose (forget A)]` and the standard
-hypotheses identifying epimorphisms in `Sheaf J A` with locally surjective morphisms) are stable
-under base change. -/
+/-- Epimorphisms of sheaves valued in a concrete category {lean}`A` that has pullbacks and whose
+forgetful functor preserves pullbacks (under {lean}`[J.HasSheafCompose (forget A)]` and the standard
+hypotheses identifying epimorphisms in {lean}`Sheaf J A` with locally surjective morphisms) are
+stable under base change. -/
 instance isStableUnderBaseChange_epimorphisms {A : Type*} [Category* A]
     {FA : A → A → Type*} {CA : A → Type w} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
     [ConcreteCategory.{w} A FA] [HasPullbacks A]

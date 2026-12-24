@@ -8,45 +8,66 @@ module
 public import Mathlib.CategoryTheory.Enriched.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.PresheafHomMap
 public import TauCeti.CategoryTheory.Sites.Over.SheafifySections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of the Hom-sheafification of a pseudofunctor
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `J` a Grothendieck topology on `C`.
-The stackification of `F` is obtained by Hom-sheafification followed by adjoining descent data
-(Stacks, Section 02ZM). The second step, for prestacks, is
-`TauCeti.CategoryTheory.Sites.Descent.Stackification.Basic`. This file constructs the fibres of
-the first step for an arbitrary `F`, whose presheaves of morphisms `F.presheafHom M N` need not
-be sheaves.
+Let $`F`, from {name}`CategoryTheory.LocallyDiscrete` $`C^{\mathrm{op}}` to
+{name}`CategoryTheory.Cat`, be a pseudofunctor and $`J` a Grothendieck topology on $`C`. The
+stackification of $`F` is obtained by Hom-sheafification followed by adjoining descent data (Stacks,
+Section 02ZM). The second step, for prestacks, is
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Stackification.Basic`. This file constructs
+the fibres of the first step for an arbitrary $`F`, whose presheaves of morphisms
+{name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of $`F` at $`M`
+and $`N` need not be sheaves.
 
-The fibre over `U` has the objects of `F` over `U`, and its morphisms from `M` to `N` are the
-sections over the terminal object `Over.mk (𝟙 U)` of the sheafification of `F.presheafHom M N`
-for `J.over U`. Composition is induced by composition of local morphisms, through the
-compatibility of sheafification with finite products. Concretely, the presheaves
-`F.presheafHom M N` enrich the fibre of `F` over `U` in presheaves of types on `Over U`
-(`HomEnriched`), the functor `J.sheafifySections U` (sheafify, then take sections over the
-terminal object, `CategoryTheory.GrothendieckTopology.sheafifySections`) preserves finite products
-and so is monoidal, and the fibre `Fiber J F U` is the category obtained by transporting the
-enrichment along it (Mathlib's `TransportEnrichment`).
+The fibre over $`U` has the objects of $`F` over $`U`, and its morphisms from $`M` to $`N` are the
+sections over the terminal object $`\operatorname{Over.mk}(\mathbb{1}_U)` of the sheafification of
+$`\operatorname{presheafHom}_F(M, N)` for the topology
+{name (full := CategoryTheory.GrothendieckTopology.over)}`GrothendieckTopology.over` of $`J` at
+$`U`. Composition is induced by composition of local morphisms, through the compatibility of
+sheafification with finite products. Concretely, the presheaves
+{name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of $`F` at $`M`
+and $`N` enrich the fibre of $`F` over $`U` in presheaves of types on
+{name (full := CategoryTheory.Over)}`Over` $`U`
+({forward (full := TauCeti.Stack.Prestackification.HomEnriched)}`HomEnriched`), the functor
+{name (full := CategoryTheory.GrothendieckTopology.sheafifySections)}`GrothendieckTopology.sheafifySections`
+of $`J` at $`U` (sheafify, then take sections over the terminal object,
+{name}`CategoryTheory.GrothendieckTopology.sheafifySections`) preserves finite products and so is
+monoidal, and the fibre {forward (full := TauCeti.Stack.Prestackification.Fiber)}`Fiber` of $`J`,
+$`F`, $`U` is the category obtained by transporting the enrichment along it (Mathlib's
+{name (full := CategoryTheory.TransportEnrichment)}`TransportEnrichment`).
 
-The comparison functor `toFiber J F U` from the fibre of `F` is the identity on objects and sends
-a morphism to its image in the sheafification. For a prestack it is an equivalence
-(`toFiberEquivalence`). These fibres form a pseudofunctor, the Hom-sheafification of `F`, in
-`TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification`.
+The comparison functor {forward (full := TauCeti.Stack.Prestackification.toFiber)}`toFiber` of $`J`,
+$`F`, $`U` from the fibre of $`F` is the identity on objects and sends a morphism to its image in
+the sheafification. For a prestack it is an equivalence
+({forward (full := TauCeti.Stack.Prestackification.toFiberEquivalence)}`toFiberEquivalence`). These
+fibres form a pseudofunctor, the Hom-sheafification of $`F`, in
+{module -checked}`TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification`.
 
 ## Main declarations
 
-* `TauCeti.Stack.Prestackification.HomEnriched`: the fibre of `F` over `U`, enriched in
-  presheaves of types on `Over U` by `F.presheafHom`.
-* `TauCeti.Stack.Prestackification.Fiber`: the fibre over `U` of the Hom-sheafification of `F`.
-* `TauCeti.Stack.Prestackification.Fiber.homMk`: the morphism given by a local morphism, and
-  `Fiber.homMk_comp`, `Fiber.homMk_id`, which compute composition and identities.
-* `TauCeti.Stack.Prestackification.Fiber.homEquiv_comp_toFiber_map` and
-  `Fiber.homEquiv_toFiber_map_comp`: composing with the image of a morphism of `F` is induced by
-  composing local morphisms with its pullbacks (`Pseudofunctor.presheafHomPostcomp`,
-  `Pseudofunctor.presheafHomPrecomp`).
-* `TauCeti.Stack.Prestackification.toFiber`: the comparison functor from the fibre of `F`, and
-  `toFiberEquivalence`, the equivalence it gives for a prestack.
+* {forward}`TauCeti.Stack.Prestackification.HomEnriched`: the fibre of $`F` over $`U`, enriched in
+  presheaves of types on {name (full := CategoryTheory.Over)}`Over` $`U` by
+  {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of $`F`.
+* {forward}`TauCeti.Stack.Prestackification.Fiber`: the fibre over $`U` of the Hom-sheafification of
+  $`F`.
+* {forward}`TauCeti.Stack.Prestackification.Fiber.homMk`: the morphism given by a local morphism,
+  and {forward (full := TauCeti.Stack.Prestackification.Fiber.homMk_comp)}`Fiber.homMk_comp`,
+  {forward (full := TauCeti.Stack.Prestackification.Fiber.homMk_id)}`Fiber.homMk_id`, which compute
+  composition and identities.
+* {forward}`TauCeti.Stack.Prestackification.Fiber.homEquiv_comp_toFiber_map` and
+  {forward (full := TauCeti.Stack.Prestackification.Fiber.homEquiv_toFiber_map_comp)}`Fiber.homEquiv_toFiber_map_comp`:
+  composing with the image of a morphism of $`F` is induced by composing local morphisms with its
+  pullbacks
+  ({name (full := CategoryTheory.Pseudofunctor.presheafHomPostcomp)}`Pseudofunctor.presheafHomPostcomp`,
+  {name (full := CategoryTheory.Pseudofunctor.presheafHomPrecomp)}`Pseudofunctor.presheafHomPrecomp`).
+* {forward}`TauCeti.Stack.Prestackification.toFiber`: the comparison functor from the fibre of $`F`,
+  and {forward (full := TauCeti.Stack.Prestackification.toFiberEquivalence)}`toFiberEquivalence`,
+  the equivalence it gives for a prestack.
 
 ## References
 
@@ -67,8 +88,8 @@ namespace TauCeti.Stack.Prestackification
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'})
 
-/-- The fibre of `F` over `U`, as a type synonym carrying the enrichment in presheaves of types
-on `Over U` given by the presheaves of morphisms `F.presheafHom`. -/
+/-- The fibre of {lean}`F` over {lean}`U`, as a type synonym carrying the enrichment in presheaves
+of types on {lean}`Over U` given by the presheaves of morphisms {lean}`F.presheafHom`. -/
 -- The body is exposed so that objects of `HomEnriched F U` are objects of `F` over `U`.
 @[expose] def HomEnriched (U : C) : Type u' := F.obj (.mk (op U))
 
@@ -102,9 +123,9 @@ instance instEnrichedCategoryHomEnriched (U : C) :
         rw [presheafHomComp_app_apply N P Q T (g, h)]
       _ = _ := (presheafHomComp_app_apply M N Q T (f, _)).symm
 
-/-- The fibre over `U` of the Hom-sheafification of `F`: its objects are those of `F` over `U`,
-and its morphisms from `M` to `N` are the sections over the terminal object of the
-sheafification of `F.presheafHom M N`. -/
+/-- The fibre over {lean}`U` of the Hom-sheafification of {lean}`F`: its objects are those of
+{lean}`F` over {lean}`U`, and its morphisms from $`M` to $`N` are the sections over the terminal
+object of the sheafification of $`\operatorname{presheafHom}_F(M, N)`. -/
 -- The body is exposed so that the enriched category structure of `TransportEnrichment` and the
 -- objects of `F` over `U` can be used for it.
 @[expose] def Fiber (U : C) [HasSheafify (J.over U) (Type v')] : Type u' :=
@@ -121,11 +142,11 @@ instance instCategoryFiber (U : C) [HasSheafify (J.over U) (Type v')] :
 
 variable {J F} {U : C} [HasSheafify (J.over U) (Type v')]
 
-/-- An object of `F` over `U` as an object of the fibre of the Hom-sheafification. -/
+/-- An object of {lean}`F` over {lean}`U` as an object of the fibre of the Hom-sheafification. -/
 -- This and `Fiber.obj` are exposed so that they are the identity by definition.
 @[expose] def Fiber.mk (M : F.obj (.mk (op U))) : Fiber J F U := M
 
-/-- The object of `F` underlying an object of the fibre of the Hom-sheafification. -/
+/-- The object of {lean}`F` underlying an object of the fibre of the Hom-sheafification. -/
 @[expose] def Fiber.obj (M : Fiber J F U) : F.obj (.mk (op U)) := M
 
 @[simp]
@@ -137,7 +158,7 @@ lemma Fiber.mk_obj (M : Fiber J F U) : Fiber.mk M.obj = M := (rfl)
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 /-- The morphisms of the fibre of the Hom-sheafification are the sections over the terminal
-object of the sheafified presheaves of morphisms of `F`. -/
+object of the sheafified presheaves of morphisms of {lean}`F`. -/
 def Fiber.homEquiv (M N : Fiber J F U) :
     (M ⟶ N) ≃ (J.sheafifySections U).obj (F.presheafHom M.obj N.obj) :=
   Equiv.refl _
@@ -147,9 +168,9 @@ lemma Fiber.homEquiv_comp {M N P : Fiber J F U} (f : M ⟶ N) (g : N ⟶ P) :
       (presheafHomComp M.obj N.obj P.obj)) ((Fiber.homEquiv M N f, Fiber.homEquiv N P g) :
         (_ ⊗ _)) := (rfl)
 
-/-- The identity of `M` in the fibre of the Hom-sheafification is the image of `PUnit.unit` under
-the unit morphism `ε` of the monoidal functor `J.sheafifySections U` followed by the image of the
-identities of local morphisms. -/
+/-- The identity of {lean}`M` in the fibre of the Hom-sheafification is the image of
+{name}`PUnit.unit` under the unit morphism {name}`ε` of the monoidal functor
+{lean}`J.sheafifySections U` followed by the image of the identities of local morphisms. -/
 -- This holds by definition of the category obtained by transporting the enrichment
 -- (`TransportEnrichment`) and of the category of a type-enriched category
 -- (`categoryOfEnrichedCategoryType`).
@@ -163,8 +184,8 @@ lemma Fiber.hom_ext {M N : Fiber J F U} {f g : M ⟶ N}
     (h : Fiber.homEquiv M N f = Fiber.homEquiv M N g) : f = g :=
   (Fiber.homEquiv M N).injective h
 
-/-- The morphism of the fibre of the Hom-sheafification given by a morphism `x` of `F` over `U`,
-written as a section over the terminal object of `F.presheafHom M N`. -/
+/-- The morphism of the fibre of the Hom-sheafification given by a morphism {lean}`x` of {lean}`F`
+over {lean}`U`, written as a section over the terminal object of {lean}`F.presheafHom M N`. -/
 def Fiber.homMk {M N : Fiber J F U} (x : (F.presheafHom M.obj N.obj).obj (op (Over.mk (𝟙 U)))) :
     M ⟶ N :=
   (Fiber.homEquiv M N).symm ((J.toSheafifySections U).app _ x)
@@ -176,8 +197,8 @@ lemma Fiber.homEquiv_homMk {M N : Fiber J F U}
       (J.toSheafifySections U).app (F.presheafHom M.obj N.obj) x :=
   Equiv.apply_symm_apply _ _
 
-/-- The composite of the morphisms given by local morphisms `x` and `y` is the morphism given by
-`x ≫ y`. -/
+/-- The composite of the morphisms given by local morphisms {lean}`x` and {lean}`y` is the morphism
+given by $`x \gg y`. -/
 @[simp, reassoc]
 lemma Fiber.homMk_comp {M N P : Fiber J F U}
     (x : (F.presheafHom M.obj N.obj).obj (op (Over.mk (𝟙 U))))
@@ -202,7 +223,7 @@ lemma Fiber.homMk_id (M : Fiber J F U) : Fiber.homMk (𝟙 _) = 𝟙 M := by
     (ConcreteCategory.congr_hom ((J.toSheafifySections U).naturality (presheafHomId M.obj)) _)
 
 variable (J F U) in
-/-- The comparison functor from the fibre of `F` over `U` to the fibre of its
+/-- The comparison functor from the fibre of {lean}`F` over {lean}`U` to the fibre of its
 Hom-sheafification. It is the identity on objects. -/
 -- The body is exposed so that the comparison functor is the identity on objects by definition.
 @[expose] def toFiber : F.obj (.mk (op U)) ⥤ Fiber J F U where
@@ -222,8 +243,8 @@ lemma toFiber_obj (M : F.obj (.mk (op U))) : (toFiber J F U).obj M = Fiber.mk M 
 lemma toFiber_map {M N : F.obj (.mk (op U))} (φ : M ⟶ N) :
     (toFiber J F U).map φ = Fiber.homMk (F.presheafHomObjHomEquiv φ) := (rfl)
 
-/-- Composing with the image under `toFiber` of a morphism `ψ` of `F` is induced by
-postcomposition of local morphisms with the pullbacks of `ψ`. -/
+/-- Composing with the image under {name}`toFiber` of a morphism {lean}`ψ` of {lean}`F` is induced
+by postcomposition of local morphisms with the pullbacks of {lean}`ψ`. -/
 lemma Fiber.homEquiv_comp_toFiber_map {M : Fiber J F U} {N P : F.obj (.mk (op U))}
     (x : M ⟶ Fiber.mk N) (ψ : N ⟶ P) :
     Fiber.homEquiv M (Fiber.mk P) (x ≫ (toFiber J F U).map ψ) =
@@ -240,8 +261,8 @@ lemma Fiber.homEquiv_comp_toFiber_map {M : Fiber J F U} {N P : F.obj (.mk (op U)
             (congrArg _ ((presheafHomGlobalSection_app_apply ψ _ _).trans
               (presheafHomObjHomEquiv_eq_map F ψ).symm))).symm))
 
-/-- Composing on the left with the image under `toFiber` of a morphism `φ` of `F` is induced by
-precomposition of local morphisms with the pullbacks of `φ`. -/
+/-- Composing on the left with the image under {name}`toFiber` of a morphism {lean}`φ` of {lean}`F`
+is induced by precomposition of local morphisms with the pullbacks of {lean}`φ`. -/
 lemma Fiber.homEquiv_toFiber_map_comp {M M' : F.obj (.mk (op U))} {N : Fiber J F U}
     (φ : M' ⟶ M) (x : Fiber.mk M ⟶ N) :
     Fiber.homEquiv (Fiber.mk M') N ((toFiber J F U).map φ ≫ x) =
@@ -278,8 +299,8 @@ instance faithful_toFiber [F.IsPrestack J] : (toFiber J F U).Faithful where
   map_injective h := (toFiber_map_bijective _ _).1 h
 
 variable (J F U) in
-/-- For a prestack `F`, the comparison functor from the fibre of `F` over `U` to the fibre of
-its Hom-sheafification is an equivalence. -/
+/-- For a prestack {lean}`F`, the comparison functor from the fibre of {lean}`F` over {lean}`U` to
+the fibre of its Hom-sheafification is an equivalence. -/
 def toFiberEquivalence [F.IsPrestack J] : F.obj (.mk (op U)) ≌ Fiber J F U :=
   have : (toFiber J F U).IsEquivalence := { }
   (toFiber J F U).asEquivalence

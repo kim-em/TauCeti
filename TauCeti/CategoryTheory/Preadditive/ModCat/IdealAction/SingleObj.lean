@@ -16,9 +16,9 @@ set_option doc.verso true
 # Ideal action over one-object categories
 
 The equivalence $`\operatorname{moduleCatEquivModCat}(A)` identifies left $`A`-modules with
-{name}`TauCeti.ModCat` over the one-object category
-{name}`CategoryTheory.SingleObj` of $`A^{\mathrm{op}}`. The action of the corresponding left morphism ideal
-evaluates to the usual ideal multiple of the ring module.
+{name}`TauCeti.ModCat` over the one-object category {name}`CategoryTheory.SingleObj` of
+$`A^{\mathrm{op}}`. The action of the corresponding left morphism ideal evaluates to
+the usual ideal multiple of the ring module.
 -/
 
 public section

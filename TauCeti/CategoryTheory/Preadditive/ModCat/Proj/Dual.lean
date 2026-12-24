@@ -12,23 +12,27 @@ import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.MorphismProperty.Retract
 import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
 import TauCeti.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of finitely generated projective modules
 
-For a finitely generated projective left module `P` over a preadditive category `C`,
-its dual is the right module with values `Hom(P, Hom(-, X))`. These groups fit in
-the hom universe of `C`, since a map out of `P` is determined by its values on
-finitely many generators. The regular dual exchanges left and right finitely generated
-projectives, and exchanges the two Yoneda embeddings. When `C` is essentially small
-in its hom universe, the tensor of the dual with a left module `M` is canonically
-identified with `Hom(P, M)`. Dualizing both ends of a presentation `P₁ ⟶ P₀` gives the dual
-presentation `P₀^∨ ⟶ P₁^∨`, and `ModCat.projDualArrow` is the resulting contravariant
-equivalence between presentations over `C` and over `Cᵒᵖ`.
+For a finitely generated projective left module $`P` over a preadditive category $`C`, its dual is
+the right module with values $`\operatorname{Hom}(P, \operatorname{Hom}(-, X))`. These groups fit in
+the hom universe of $`C`, since a map out of $`P` is determined by its values on finitely many
+generators. The regular dual exchanges left and right finitely generated projectives, and exchanges
+the two Yoneda embeddings. When $`C` is essentially small in its hom universe, the tensor of the
+dual with a left module $`M` is canonically identified with $`\operatorname{Hom}(P, M)`. Dualizing
+both ends of a presentation $`P_1 \longrightarrow P_0` gives the dual presentation
+$`P_0^\vee \longrightarrow P_1^\vee`, and
+{forward (full := TauCeti.ModCat.projDualArrow)}`ModCat.projDualArrow` is the resulting
+contravariant equivalence between presentations over $`C` and over $`C^{\mathrm{op}}`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161,
   §6, pp. 31–32, equation (8), the biduality discussion, and the tensor–Hom comparison.
 -/
 
@@ -231,7 +235,7 @@ private theorem proj_rightDual_obj (P : (proj C).FullSubcategoryᵒᵖ) :
 
 variable (C) in
 /-- Contravariant duality on finitely generated projectives, with values
-`Hom(P, Hom(-, X))` at `X`. -/
+$`\operatorname{Hom}(P, \operatorname{Hom}(-, X))` at $`X`. -/
 def projDualFunctor : (proj C).FullSubcategoryᵒᵖ ⥤ (proj Cᵒᵖ).FullSubcategory :=
   (proj Cᵒᵖ).lift rightDual proj_rightDual_obj
 
@@ -291,8 +295,8 @@ instance : (projDualFunctor C).IsEquivalence := by
   exact Functor.isEquivalence_of_comp_left F (projDualFunctor C)
 
 variable (C) in
-/-- Finitely generated projectives over `C` and `Cᵒᵖ` are contravariantly equivalent
-by the regular dual. This construction works in the hom universe of `C`. -/
+/-- Finitely generated projectives over {lean}`C` and $`C^{\mathrm{op}}` are contravariantly
+equivalent by the regular dual. This construction works in the hom universe of {lean}`C`. -/
 def projDual : (proj C).FullSubcategoryᵒᵖ ≌ (proj Cᵒᵖ).FullSubcategory :=
   (projDualFunctor C).asEquivalence
 
@@ -301,9 +305,10 @@ def projDual : (proj C).FullSubcategoryᵒᵖ ≌ (proj Cᵒᵖ).FullSubcategory
 theorem projDual_functor : (projDual C).functor = projDualFunctor C := (rfl)
 
 variable (C) in
-/-- Dualizing presentations: a presentation `P₁ ⟶ P₀` in `proj C` goes to the dual presentation
-`P₀^∨ ⟶ P₁^∨` in `proj Cᵒᵖ`, contravariantly in the presentation. It reverses the arrow
-(`Comma.opFunctor`) and applies the duality `projDualFunctor C` to the result. -/
+/-- Dualizing presentations: a presentation $`P_1 \longrightarrow P_0` in {lean}`proj C` goes to the
+dual presentation $`P_0^\vee \longrightarrow P_1^\vee` in {lean}`proj Cᵒᵖ`, contravariantly in the
+presentation. It reverses the arrow ({name}`Comma.opFunctor`) and applies the duality
+{lean}`projDualFunctor C` to the result. -/
 @[expose]
 def projDualArrow :
     (Arrow (proj C).FullSubcategory)ᵒᵖ ⥤ Arrow (proj Cᵒᵖ).FullSubcategory :=
@@ -344,13 +349,14 @@ instance : (projDualArrow C).Additive where
   -- addition of `Arrow` morphisms componentwise with that of the full subcategory.
   map_add {f g a b} := Arrow.hom_ext _ _ (by simp; rfl) (by simp; rfl)
 
-/-- Dualizing presentations is an equivalence: it reverses arrows by `Comma.opEquiv`, then
-applies the arrow equivalence induced by the duality `projDualFunctor C`. -/
+/-- Dualizing presentations is an equivalence: it reverses arrows by {name}`Comma.opEquiv`, then
+applies the arrow equivalence induced by the duality {lean}`projDualFunctor C`. -/
 instance : (projDualArrow C).IsEquivalence :=
   ((Comma.opEquiv (𝟭 (proj C).FullSubcategory) (𝟭 _)).leftOp.trans
     (Functor.mapArrowEquivalence (projDualFunctor C).asEquivalence)).isEquivalence_functor
 
-/-- At `X`, the dual is the additive group of maps from `P` to the left representable at `X`. -/
+/-- At {lean}`X`, the dual is the additive group of maps from {lean}`P` to the left representable at
+{lean}`X`. -/
 def projDualValueEquiv (P : (proj C).FullSubcategory) (X : C) :
     ((projDualFunctor C).obj (op P)).obj.obj.obj (op (op X)) ≃+
       (P.obj ⟶ (yoneda C).obj X) :=

@@ -10,43 +10,50 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import TauCeti.CategoryTheory.Semisimple.Rigid
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of the Grothendieck ring of a fusion category are ⋆-characters
 
-Let `C` be a rigid monoidal category which is `k`-linear abelian and finite semisimple, over an
-algebraically closed field `k`, with finite-dimensional morphism spaces and finitely many simple
-classes. Its Grothendieck ring `TauCeti.SplitK0 C` carries the duality `[X] ↦ [Xᘁ]`. This file
-shows that every ring homomorphism `ψ` from the Grothendieck ring to `ℝ` or `ℂ` intertwines the
-duality with complex conjugation: `ψ [Xᘁ] = conj (ψ [X])`.
+Let $`C` be a rigid monoidal category which is $`k`-linear abelian and finite semisimple, over an
+algebraically closed field $`k`, with finite-dimensional morphism spaces and finitely many simple
+classes. Its Grothendieck ring {name}`TauCeti.SplitK0` $`C` carries the duality
+$`[X] \mapsto [X^\vee]`. This file shows that every ring homomorphism $`\psi` from the Grothendieck
+ring to $`\mathbb{R}` or $`\mathbb{C}` intertwines the duality with complex conjugation:
+$`\psi([X^\vee]) = \operatorname{conj}(\psi([X]))`.
 
 The proof is the common-eigenvector argument of Etingof–Gelaki–Nikshych–Ostrik. The vector
-`v = (ψ [T])_T` of values of `ψ` on the simple classes is nonzero, since `ψ 1 = 1`, and it is an
-eigenvector of the fusion matrix `N_S` of every simple class `S`, with eigenvalue `ψ [S]`
-(`TauCeti.SplitK0.fusionMatrix_map_mulVec_ringHom`). Frobenius reciprocity says that the fusion
-matrix of the dual class is the transpose, `N_{Sᘁ} = N_Sᵀ` (`TauCeti.fusionMatrix_dual`), and
-since `N_S` has real entries this is its conjugate transpose. Pairing with `v` in the standard
-Hermitian form gives `ψ [S] ‖v‖² = ⟨N_S v, v⟩ = ⟨v, N_{Sᘁ} v⟩ = conj (ψ [Sᘁ]) ‖v‖²`.
+$`v = (\psi [T])_T` of values of $`\psi` on the simple classes is nonzero, since $`\psi 1 = 1`, and
+it is an eigenvector of the fusion matrix $`N_S` of every simple class $`S`, with eigenvalue
+$`\psi [S]` ({name}`TauCeti.SplitK0.fusionMatrix_map_mulVec_ringHom`). Frobenius reciprocity says
+that the fusion matrix of the dual class is the transpose, $`N_{S^\vee} = N_S^{T}`
+({name}`TauCeti.fusionMatrix_dual`), and since $`N_S` has real entries this is its conjugate
+transpose. Pairing with $`v` in the standard Hermitian form gives
+$`\psi([S]) \|v\|^2 = \langle N_S v, v\rangle = \langle v, N_{S^\vee} v\rangle = \operatorname{conj}(\psi([S^\vee])) \|v\|^2`.
 
 No pivotal structure and no simplicity of the tensor unit is needed: the duality is formed with
 right duals, and Frobenius reciprocity holds for them in any rigid category.
 
-For instance, a real-valued character takes the same value on `[X]` and on `[Xᘁ]`; and for a
-complex-valued character `ψ (x * dual x) = ψ x * conj (ψ x)` is the squared absolute value of
-`ψ x`, the input to the nonvanishing of the global dimension of a fusion category in
-characteristic zero (Etingof–Nikshych–Ostrik).
+For instance, a real-valued character takes the same value on $`[X]` and on $`[X^\vee]`; and for a
+complex-valued character
+$`\psi(x \cdot \operatorname{dual}(x)) = \psi(x) \cdot \operatorname{conj}(\psi(x))` is the squared
+absolute value of $`\psi x`, the input to the nonvanishing of the global dimension of a fusion
+category in characteristic zero (Etingof–Nikshych–Ostrik).
 
 ## Main declarations
 
-* `TauCeti.SplitK0.ringHom_apply_dual`: a ring homomorphism `ψ` from the Grothendieck ring to
-  `ℝ` or `ℂ` satisfies `ψ (dual x) = conj (ψ x)`.
-* `TauCeti.SplitK0.ringHom_apply_simpleBasis_dual`: the same identity on the basis of simple
-  classes.
+* {forward}`TauCeti.SplitK0.ringHom_apply_dual`: a ring homomorphism $`\psi` from the Grothendieck
+  ring to $`\mathbb{R}` or $`\mathbb{C}` satisfies
+  $`\psi(\operatorname{dual}(x)) = \operatorname{conj}(\psi(x))`.
+* {forward}`TauCeti.SplitK0.ringHom_apply_simpleBasis_dual`: the same identity on the basis of
+  simple classes.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§3.3, 4.5
-* P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. **162** (2005),
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§3.3, 4.5
+* P. Etingof, D. Nikshych, V. Ostrik, _On fusion categories_, Ann. of Math. *162* (2005),
   proof of Theorem 2.3
 -/
 
@@ -73,8 +80,10 @@ include k
 
 -- The order on `𝕜` makes the standard Hermitian form positive definite.
 open scoped ComplexOrder in
-/-- A ring homomorphism `ψ` from the Grothendieck ring of a fusion category to `ℝ` or `ℂ` takes
-the dual of a simple class to the complex conjugate: `ψ [Sᘁ] = conj (ψ [S])`. -/
+/-- A ring homomorphism {lean}`ψ` from the Grothendieck ring of a fusion category to $`\mathbb{R}`
+or $`\mathbb{C}` takes the dual of a simple class to the complex conjugate:
+$`\psi([S^\vee]) = \operatorname{conj}(\psi([S]))`.
+-/
 theorem ringHom_apply_simpleBasis_dual (ψ : SplitK0 C →+* 𝕜) (S : SimpleClasses C) :
     ψ (simpleBasis C S.dual) = conj (ψ (simpleBasis C S)) := by
   have := Fintype.ofFinite (SimpleClasses C)
@@ -102,9 +111,9 @@ theorem ringHom_apply_simpleBasis_dual (ψ : SplitK0 C →+* 𝕜) (S : SimpleCl
   rw [mul_left_inj' (mt dotProduct_star_self_eq_zero.1 hv)] at key
   rw [key, RCLike.conj_conj]
 
-/-- **Characters of the Grothendieck ring are ⋆-characters.** A ring homomorphism `ψ` from the
-Grothendieck ring of a fusion category to `ℝ` or `ℂ` intertwines the duality `[X] ↦ [Xᘁ]` with
-complex conjugation. -/
+/-- *Characters of the Grothendieck ring are ⋆-characters.* A ring homomorphism {lean}`ψ` from the
+Grothendieck ring of a fusion category to $`\mathbb{R}` or $`\mathbb{C}` intertwines the duality
+$`[X] \mapsto [X^\vee]` with complex conjugation. -/
 theorem ringHom_apply_dual (ψ : SplitK0 C →+* 𝕜) (x : SplitK0 C) :
     ψ (dual x) = conj (ψ x) := by
   have h : ((ψ : SplitK0 C →+ 𝕜).comp dual).toIntLinearMap =

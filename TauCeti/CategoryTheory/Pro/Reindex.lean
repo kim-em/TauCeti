@@ -6,37 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Pro.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing presented pro-objects
 
-Let `F : I ⥤ C` be a small cofiltered diagram and `G : K ⥤ I` a functor from another small
-cofiltered category. The stage projections `π F (G.obj k)` of `Pro.mk F` form a cone over
-`G ⋙ F`, so they induce a comparison map `Pro.reindex G F : Pro.mk F ⟶ Pro.mk (G ⋙ F)`
-whose `k`-th stage projection is `π F (G.obj k)`. It is natural in the diagram `F`, and
-compatible with identities and composites of index functors.
+Let $`F \colon I \to C` be a small cofiltered diagram and $`G \colon K \to I` a functor from another
+small cofiltered category. The stage projections $`\pi(F, G(k))` of
+{forward_lean (ns := TauCeti.Pro)}`Pro.mk F` form a cone over $`G \ggg F`, so they induce a
+comparison map {forward (full := TauCeti.Pro.reindex)}`Pro.reindex` of
+$`G` and $`F`, a morphism from {forward_lean (ns := TauCeti.Pro)}`Pro.mk F` to
+{forward_lean (ns := TauCeti.Pro)}`Pro.mk (G ⋙ F)` whose $`k`-th stage projection is
+$`\pi(F, G(k))`. It is natural in the diagram $`F`, and compatible with identities and composites of
+index functors.
 
-When `G` is initial (the inverse-system form of cofinality), restricting the cone along `G`
-does not change its limit property, so `Pro.reindex G F` is an isomorphism. In particular a
-pro-object may be presented by any initial subdiagram of a presentation. Combined with
-`TauCeti.IsCofiltered.exists_cofinite_directed`, every presented pro-object is isomorphic,
-through `Pro.reindex`, to one indexed by the opposite of a cofinite directed partial order.
-The inverse comparison is computed on stages by `Pro.inv_reindex_π` and
-`Pro.inv_reindex_π_eq_π_comp_const_map`.
+When $`G` is initial (the inverse-system form of cofinality), restricting the cone along $`G` does
+not change its limit property, so {forward (full := TauCeti.Pro.reindex)}`Pro.reindex` of $`G` and
+$`F` is an isomorphism. In particular a pro-object may be presented by any initial subdiagram of a
+presentation. Combined with
+{name (scope := "TauCeti.CategoryTheory.Filtered.CofiniteDirected")}`TauCeti.IsCofiltered.exists_cofinite_directed`,
+every presented pro-object is isomorphic, through
+{forward (full := TauCeti.Pro.reindex)}`Pro.reindex`, to one indexed by the opposite of a cofinite
+directed partial order. The inverse comparison is computed on stages by
+{forward (full := TauCeti.Pro.inv_reindex_π)}`Pro.inv_reindex_π` and
+{forward (full := TauCeti.Pro.inv_reindex_π_eq_π_comp_const_map)}`Pro.inv_reindex_π_eq_π_comp_const_map`.
 
 ## Main declarations
 
-* `TauCeti.Pro.reindex`: the comparison map along a functor of index categories.
-* `TauCeti.Pro.reindex_π`: its stage projections.
-* `TauCeti.Pro.reindexNatTrans`: the comparison as a natural transformation of functors on
+* {forward}`TauCeti.Pro.reindex`: the comparison map along a functor of index categories.
+* {forward}`TauCeti.Pro.reindex_π`: its stage projections.
+* {forward}`TauCeti.Pro.reindexNatTrans`: the comparison as a natural transformation of functors on
   diagrams.
-* `TauCeti.Pro.isIso_reindex`: the comparison along an initial functor is an isomorphism.
-* `TauCeti.Pro.inv_reindex_π_eq_π_comp_const_map`: the stage projections of its inverse.
+* {forward}`TauCeti.Pro.isIso_reindex`: the comparison along an initial functor is an isomorphism.
+* {forward}`TauCeti.Pro.inv_reindex_π_eq_π_comp_const_map`: the stage projections of its inverse.
 
 ## References
 
-* M. Artin and B. Mazur, *Étale homotopy*, Lecture Notes in Math. 100, Appendix, §§1–2.
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, Proposition 6.1.8, by duality.
+* M. Artin and B. Mazur, _Étale homotopy_, Lecture Notes in Math. 100, Appendix, §§1–2.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, Proposition 6.1.8, by duality.
 -/
 
 public section
@@ -55,9 +64,9 @@ variable {C : Type u} [Category.{v} C]
 variable {I K L : Type v} [SmallCategory I] [IsCofiltered I] [SmallCategory K] [IsCofiltered K]
   [SmallCategory L] [IsCofiltered L]
 
-/-- The comparison map from the pro-object presented by `F` to the one presented by its
-restriction `G ⋙ F` along a functor of index categories. Its stage at `k` is the projection
-of `Pro.mk F` to the stage `G.obj k`. -/
+/-- The comparison map from the pro-object presented by {lean}`F` to the one presented by its
+restriction {lean}`G ⋙ F` along a functor of index categories. Its stage at $`k` is the projection
+of {lean}`Pro.mk F` to the stage {lean}`G.obj` of $`k`. -/
 def reindex (G : K ⥤ I) (F : I ⥤ C) : mk F ⟶ mk (G ⋙ F) :=
   lift (F := G ⋙ F) ((mkCone F).whisker G)
 
@@ -68,7 +77,7 @@ theorem reindex_π (G : K ⥤ I) (F : I ⥤ C) (k : K) :
     reindex G F ≫ π (G ⋙ F) k = π F (G.obj k) :=
   lift_π (F := G ⋙ F) _ k
 
-/-- The universal map into `mk F`, followed by reindexing, is the universal map of the
+/-- The universal map into {lean}`mk F`, followed by reindexing, is the universal map of the
 whiskered cone. -/
 @[reassoc (attr := simp)]
 theorem lift_reindex (G : K ⥤ I) {F : I ⥤ C} (c : Cone (F ⋙ const)) :
@@ -97,19 +106,19 @@ theorem lim_map_reindex (G : K ⥤ I) {F F' : I ⥤ C} (α : F ⟶ F') :
     lim.map α ≫ reindex G F' = reindex G F ≫ lim.map (Functor.whiskerLeft G α) :=
   hom_ext fun k ↦ by simp
 
-/-- The reindexing comparisons along `G`, as a natural transformation from the presentation
-functor to its precomposition with restriction along `G`. -/
+/-- The reindexing comparisons along {lean}`G`, as a natural transformation from the presentation
+functor to its precomposition with restriction along {lean}`G`. -/
 def reindexNatTrans (G : K ⥤ I) :
     (lim : (I ⥤ C) ⥤ Pro C) ⟶ (Functor.whiskeringLeft K I C).obj G ⋙ lim where
   app F := reindex G F
   naturality _ _ α := lim_map_reindex G α
 
-/-- The components of `reindexNatTrans G` are the reindexing comparisons. -/
+/-- The components of {lean}`reindexNatTrans (C := C) G` are the reindexing comparisons. -/
 @[simp]
 theorem reindexNatTrans_app (G : K ⥤ I) (F : I ⥤ C) :
     (reindexNatTrans G).app F = reindex G F := (rfl)
 
-/-- **Cofinal invariance of pro-objects.** Restricting a presentation along an initial functor
+/-- *Cofinal invariance of pro-objects.* Restricting a presentation along an initial functor
 of index categories gives an isomorphic pro-object: the reindexing comparison is an
 isomorphism. -/
 instance isIso_reindex (G : K ⥤ I) [G.Initial] (F : I ⥤ C) : IsIso (reindex G F) := by
@@ -126,15 +135,15 @@ instance isIso_reindexNatTrans (G : K ⥤ I) [G.Initial] :
   NatIso.isIso_of_isIso_app _
 
 /-- The inverse of the reindexing comparison along an initial functor projects each stage
-`G.obj k` to the stage `k` of the restricted presentation. -/
+{lean}`G.obj k` to the stage {lean}`k` of the restricted presentation. -/
 @[reassoc (attr := simp)]
 theorem inv_reindex_π (G : K ⥤ I) [G.Initial] (F : I ⥤ C) (k : K) :
     inv (reindex G F) ≫ π F (G.obj k) = π (G ⋙ F) k := by
   rw [IsIso.inv_comp_eq, reindex_π]
 
-/-- The inverse of the reindexing comparison along an initial functor projects an arbitrary
-stage `i` through any stage `k` of the restricted presentation with a map `G.obj k ⟶ i`; since
-`G` is initial, such a map exists for every `i`. -/
+/-- The inverse of the reindexing comparison along an initial functor projects an arbitrary stage
+{lean}`i` through any stage {lean}`k` of the restricted presentation with a map {lean}`G.obj k ⟶ i`;
+since {lean}`G` is initial, such a map exists for every {lean}`i`. -/
 theorem inv_reindex_π_eq_π_comp_const_map (G : K ⥤ I) [G.Initial] (F : I ⥤ C) {i : I} {k : K}
     (f : G.obj k ⟶ i) :
     inv (reindex G F) ≫ π F i = π (G ⋙ F) k ≫ const.map (F.map f) := by

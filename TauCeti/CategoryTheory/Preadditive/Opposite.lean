@@ -7,16 +7,19 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Additivity of opposite equivalences
 
 An equivalence with an additive forward functor induces an equivalence with an additive forward
 functor between the opposite categories.
 
-The double-opposite functors `CategoryTheory.unopUnop` and `CategoryTheory.opOp` are additive
-by Mathlib's `CategoryTheory.unop_add` and `CategoryTheory.op_add`. The two directions of
-`CategoryTheory.opOpEquivalence` are additive as well, using
-`CategoryTheory.opOpEquivalence_functor` and `CategoryTheory.Equivalence.inverse_additive`.
+The double-opposite functors {name}`CategoryTheory.unopUnop` and {name}`CategoryTheory.opOp` are
+additive by Mathlib's {name}`CategoryTheory.unop_add` and {name}`CategoryTheory.op_add`. The two
+directions of {name}`CategoryTheory.opOpEquivalence` are additive as well, using
+{name}`CategoryTheory.opOpEquivalence_functor` and
+{name}`CategoryTheory.Equivalence.inverse_additive`.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Center.Basic
 public import Mathlib.CategoryTheory.Profunctor.Basic
 
+set_option doc.verso true
+
 /-!
 # Centers and endomorphisms of identity profunctors
 
@@ -23,8 +25,8 @@ namespace TauCeti.CategoryTheory.Profunctor
 
 open _root_.CategoryTheory Opposite
 
-/-- The monoid of endomorphisms of `Profunctor.id (C := C)` is isomorphic to the center
-`CatCenter C` of `C`. -/
+/-- The monoid of endomorphisms of {lean}`Profunctor.id (C := C)` is isomorphic to the center
+{lean}`CatCenter C` of {lean}`C`. -/
 noncomputable def idEndMulEquiv (C : Type u) [Category.{v} C] :
     End (_root_.CategoryTheory.Profunctor.id (C := C)) ≃* CatCenter C :=
   ((Yoneda.fullyFaithful.whiskeringRight C).mulEquivEnd (𝟭 C)).symm
@@ -45,8 +47,8 @@ lemma idEndMulEquiv_symm_apply_asHom_app_app_apply {C : Type u} [Category.{v} C]
   dsimp only [idEndMulEquiv]
   rfl
 
-/-- For a monoid `M`, the endomorphisms of `Profunctor.id` on `SingleObj M` are isomorphic as a
-monoid to the center `Submonoid.center M`. -/
+/-- For a monoid {lean}`M`, the endomorphisms of {name}`Profunctor.id` on {lean}`SingleObj M` are
+isomorphic as a monoid to the center {lean}`Submonoid.center M`. -/
 noncomputable def singleObjIdEndMulEquiv (M : Type u) [Monoid M] :
     End (_root_.CategoryTheory.Profunctor.id (C := SingleObj M)) ≃* Submonoid.center M :=
   (idEndMulEquiv (SingleObj M)).trans (CatCenter.singleObjMulEquiv M)
@@ -69,8 +71,8 @@ lemma singleObjIdEndMulEquiv_symm_apply_asHom_app_app_apply {M : Type u} [Monoid
     idEndMulEquiv_symm_apply_asHom_app_app_apply, CatCenter.singleObjMulEquiv_symm_apply_app]
   rw [SingleObj.comp_as_mul]
 
-/-- Whenever the center of a monoid `M` is nontrivial, the globular endomorphisms of
-`Profunctor.id (C := SingleObj M)` do not form a subsingleton. -/
+/-- Whenever the center of a monoid {lean}`M` is nontrivial, the globular endomorphisms of
+{lean}`Profunctor.id (C := SingleObj M)` do not form a subsingleton. -/
 theorem not_subsingleton_id_hom_singleObj_of_nontrivial_center (M : Type u) [Monoid M]
     [Nontrivial (Submonoid.center M)] :
     ¬ Subsingleton (_root_.CategoryTheory.Profunctor.id (C := SingleObj M) ⟶

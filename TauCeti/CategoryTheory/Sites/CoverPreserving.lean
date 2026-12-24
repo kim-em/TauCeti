@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
+set_option doc.verso true
+
 /-!
 # Preserving covers of a coverage-generated topology
 

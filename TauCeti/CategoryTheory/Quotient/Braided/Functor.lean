@@ -8,12 +8,14 @@ module
 public import TauCeti.CategoryTheory.Quotient.Braided
 public import TauCeti.CategoryTheory.Monoidal.Braided.Functor
 
+set_option doc.verso true
+
 /-!
 # Braided functors out of quotient categories
 
 Precomposition with a braided quotient functor is fully faithful on strong braided functors
 and monoidal natural transformations. The inverse on morphisms is Mathlib's
-`CategoryTheory.Quotient.natTransLift`; its monoidality descends through the quotient.
+{name}`CategoryTheory.Quotient.natTransLift`; its monoidality descends through the quotient.
 This allows universal properties of braided presentations to retain the natural
 transformations between interpretations, rather than only classifying functors individually.
 -/

@@ -8,38 +8,42 @@ module
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.Topology.Category.TopCat.Opens
 import TauCeti.CategoryTheory.Sites.IsSheafFor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity and transport of the sheaf condition for covers of opens
 
-Let `W` be an open set, `Y i ≤ W` opens for which a presheaf of types `F` satisfies the sheaf
-condition, and `S` a sieve on `W` whose members each lie in some `Y i`. If `F` is a sheaf for the
-restriction of `S` to each `Y i` and separated for the restriction of `S` to each `Y i ⊓ Y j`,
-then `F` is a sheaf for `S`: sections over the members of `S` glue first over each `Y i`, the
-gluings agree on the overlaps `Y i ⊓ Y j`, and so glue over `W`.
+Let $`W` be an open set, $`Y i \le W` opens for which a presheaf of types $`F` satisfies the sheaf
+condition, and $`S` a sieve on $`W` whose members each lie in some $`Y i`. If $`F` is a sheaf for
+the restriction of $`S` to each $`Y i` and separated for the restriction of $`S` to each
+$`Y i \sqcap Y j`, then $`F` is a sheaf for $`S`: sections over the members of $`S` glue first over
+each $`Y i`, the gluings agree on the overlaps $`Y i \sqcap Y j`, and so glue over $`W`.
 
-Mathlib's `CategoryTheory.Presieve.isSheafFor_trans` proves a transitivity statement of this
-kind for sieves on an arbitrary category, but it asks for the sheaf condition of `S` restricted to
-*every* open contained in some `Y i`. Since there is at most one morphism between two opens, two
-sections over `Y i` and `Y j` are compatible as soon as they agree on `Y i ⊓ Y j`, so here the
-hypotheses concern only the opens `Y i` and `Y i ⊓ Y j`. This makes the statement usable when the
-sheaf condition is known only on a basis of opens closed under finite intersections, such as the
-rational subsets of an adic spectrum, where a cover is refined by covering each of its members.
+Mathlib's {name}`CategoryTheory.Presieve.isSheafFor_trans` proves a transitivity statement of this
+kind for sieves on an arbitrary category, but it asks for the sheaf condition of $`S` restricted to
+_every_ open contained in some $`Y i`. Since there is at most one morphism between two opens, two
+sections over $`Y i` and $`Y j` are compatible as soon as they agree on $`Y i \sqcap Y j`, so here
+the hypotheses concern only the opens $`Y i` and $`Y i \sqcap Y j`. This makes the statement usable
+when the sheaf condition is known only on a basis of opens closed under finite intersections, such
+as the rational subsets of an adic spectrum, where a cover is refined by covering each of its
+members.
 
-The sheaf condition can also be transported between presheaves on different spaces. Let `φ` be a
-monotone map of opens preserving binary meets, and suppose that sections of `F` over the opens in
-a family `S` closed under binary meets correspond bijectively, compatibly with restriction, to
-sections of `G` over their images under `φ`. Then `F` satisfies the sheaf condition for a family
-of opens in `S` exactly when `G` does for the images. This reduces the sheaf condition over an open
-such as the rational subset `R(T/s)` of an adic spectrum to the corresponding condition on another
-space, along a meet-preserving map of opens.
+The sheaf condition can also be transported between presheaves on different spaces. Let $`\varphi`
+be a monotone map of opens preserving binary meets, and suppose that sections of $`F` over the opens
+in a family $`S` closed under binary meets correspond bijectively, compatibly with restriction, to
+sections of $`G` over their images under $`\varphi`. Then $`F` satisfies the sheaf condition for a
+family of opens in $`S` exactly when $`G` does for the images. This reduces the sheaf condition over
+an open such as the rational subset $`R(T/s)` of an adic spectrum to the corresponding condition on
+another space, along a meet-preserving map of opens.
 
 ## Main results
 
-* `TauCeti.TopologicalSpace.Opens.isSheafFor_trans` : the transitivity statement.
-* `TauCeti.TopologicalSpace.Opens.isSheafFor_ofArrows_iff_of_equiv` : the sheaf condition for a
-  cover holds exactly when it holds for the transported cover, along bijections of sections that
-  commute with restriction and a meet-preserving map of opens.
+* {forward}`TauCeti.TopologicalSpace.Opens.isSheafFor_trans` : the transitivity statement.
+* {forward}`TauCeti.TopologicalSpace.Opens.isSheafFor_ofArrows_iff_of_equiv` : the sheaf condition
+  for a cover holds exactly when it holds for the transported cover, along bijections of sections
+  that commute with restriction and a meet-preserving map of opens.
 -/
 
 public section
@@ -52,14 +56,15 @@ namespace TauCeti.TopologicalSpace.Opens
 
 variable {X : Type u} [_root_.TopologicalSpace X] {F : (Opens X)ᵒᵖ ⥤ Type w}
 
-/-- **Transitivity of the sheaf condition along a cover of an open set.** Let `Y i ≤ W` be opens
-covering `W` in the sense that `F` is a sheaf for the family of inclusions `Y i ⟶ W`, and let `S`
-be a sieve on `W` each of whose members lies in some `Y i`. If `F` is a sheaf for the restriction
-of `S` to every `Y i`, and separated for the restriction of `S` to every `Y i ⊓ Y j`, then `F` is
-a sheaf for `S`.
+/-- *Transitivity of the sheaf condition along a cover of an open set.* Let $`Y i \le W` be opens
+covering {lean}`W` in the sense that {lean}`F` is a sheaf for the family of inclusions
+$`Y i \longrightarrow W`, and let {lean}`S` be a sieve on {lean}`W` each of whose members lies in
+some $`Y i`. If {lean}`F` is a sheaf for the restriction of {lean}`S` to every $`Y i`, and separated
+for the restriction of {lean}`S` to every $`Y i \sqcap Y j`, then {lean}`F` is a sheaf for
+{lean}`S`.
 
-Compare `CategoryTheory.Presieve.isSheafFor_trans`, which instead asks for the sheaf condition of
-the restriction of `S` to every open contained in some `Y i`. -/
+Compare {name}`CategoryTheory.Presieve.isSheafFor_trans`, which instead asks for the sheaf condition
+of the restriction of {lean}`S` to every open contained in some $`Y i`. -/
 theorem isSheafFor_trans {W : Opens X} {ι : Type*} (Y : ι → Opens X) (hY : ∀ i, Y i ≤ W)
     (S : Sieve W) (hR : (Presieve.ofArrows Y fun i ↦ homOfLE (hY i)).IsSheafFor F)
     (hS : ∀ i, (S.pullback (homOfLE (hY i))).arrows.IsSheafFor F)
@@ -94,13 +99,14 @@ theorem isSheafFor_trans {W : Opens X} {ι : Type*} (Y : ι → Opens X) (hY : �
     -- `FamilyOfElements.pullback` evaluates `x` at the composite arrow
     rfl
 
-/-- **The sheaf condition for a cover transports along compatible bijections of sections.** Let
-`φ` be a monotone map of opens preserving binary meets, `F` a presheaf of types on `X` and `G` one
-on `Y`, `S` a family of opens of `X` closed under binary meets and containing `W` and every `U i`,
-and `U i ≤ W` a family of opens of `X`. If sections of `F` over each `V ∈ S` below `W` correspond
-bijectively to sections of `G` over `φ V`, compatibly with restriction, then `F` satisfies the
-sheaf condition for the family `U i ≤ W` exactly when `G` satisfies it for the family
-`φ (U i) ≤ φ W`. -/
+/-- *The sheaf condition for a cover transports along compatible bijections of sections.* Let
+{lean}`φ` be a monotone map of opens preserving binary meets, {lean}`F` a presheaf of types on
+{lean}`X` and {lean}`G` one on {lean}`Y`, {lean}`S` a family of opens of {lean}`X` closed under
+binary meets and containing {lean}`W` and every $`U i`, and $`U i \le W` a family of opens of
+{lean}`X`. If sections of {lean}`F` over each $`V \in S` below {lean}`W` correspond bijectively to
+sections of {lean}`G` over $`\varphi V`, compatibly with restriction, then {lean}`F` satisfies the
+sheaf condition for the family $`U i \le W` exactly when {lean}`G` satisfies it for the family
+$`\varphi(U i) \le \varphi W`. -/
 theorem isSheafFor_ofArrows_iff_of_equiv {Y : Type*} [_root_.TopologicalSpace Y]
     {G : (Opens Y)ᵒᵖ ⥤ Type w} (φ : Opens X → Opens Y) (hφ : Monotone φ)
     (hφinf : ∀ V V', φ (V ⊓ V') = φ V ⊓ φ V') {S : Set (Opens X)}

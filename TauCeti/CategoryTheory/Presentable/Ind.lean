@@ -9,32 +9,40 @@ public import Mathlib.CategoryTheory.Limits.Indization.Category
 public import Mathlib.CategoryTheory.Presentable.Dense
 public import Mathlib.CategoryTheory.Presentable.Finite
 import Mathlib.CategoryTheory.Presentable.Retracts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentability in categories of ind-objects
 
-For a category `C` with morphisms in `Type v`, the ind-object `Ind.yoneda.obj X` represented by
-an object `X : C` is finitely presentable: maps out of it commute with filtered colimits indexed
-by categories in `Type v`. Indeed, by the Yoneda lemma such maps are the elements at `X` of the
-underlying presheaf, and both the inclusion of ind-objects into presheaves and evaluation at `X`
-preserve these colimits.
+For a category $`C` with morphisms in {forward_lean}`Type v`, the ind-object
+{forward_lean (ns := CategoryTheory)}`(Ind.yoneda (C := Type)).obj X` represented by an object
+$`X : C` is finitely presentable: maps out of it commute with filtered colimits indexed by
+categories in {forward_lean}`Type v`. Indeed, by the Yoneda lemma such maps are the elements at $`X`
+of the underlying presheaf, and both the inclusion of ind-objects into presheaves and evaluation at
+$`X` preserve these colimits.
 
-Concretely (`IsFinitelyPresentable.exists_hom_of_isColimit` and
-`IsFinitelyPresentable.exists_eq_of_isColimit`), every map from `Ind.yoneda.obj X` to a filtered
-colimit of ind-objects factors through a stage, and two such factorizations agree at a later
-stage. Dually, maps from a cofiltered limit of pro-objects to a constant pro-object factor
-through a stage; this is the basis of the double-limit formula for morphisms of pro-objects.
+Concretely
+({name (full := CategoryTheory.IsFinitelyPresentable.exists_hom_of_isColimit)}`IsFinitelyPresentable.exists_hom_of_isColimit`
+and
+{name (full := CategoryTheory.IsFinitelyPresentable.exists_eq_of_isColimit)}`IsFinitelyPresentable.exists_eq_of_isColimit`),
+every map from {forward_lean (ns := CategoryTheory)}`(Ind.yoneda (C := Type)).obj X` to a filtered
+colimit of ind-objects factors through a stage, and two such factorizations agree at a later stage.
+Dually, maps from a cofiltered limit of pro-objects to a constant pro-object factor through a stage;
+this is the basis of the double-limit formula for morphisms of pro-objects.
 
-Representable ind-objects form an `ℵ₀`-filtered generator of `Ind C`
-(`CategoryTheory.Ind.isCardinalFilteredGenerator_ofObj_yoneda`), so the finitely presentable
-objects of `Ind C` are precisely the retracts of representable ind-objects
-(`CategoryTheory.Ind.isFinitelyPresentable_iff`). When `C` is essentially small, `Ind C` is
-finitely accessible (`CategoryTheory.Ind.instIsFinitelyAccessibleCategory`).
+Representable ind-objects form an {forward_lean}`ℵ₀`-filtered generator of $`\operatorname{Ind} C`
+({forward}`CategoryTheory.Ind.isCardinalFilteredGenerator_ofObj_yoneda`), so the finitely
+presentable objects of $`\operatorname{Ind} C` are precisely the retracts of representable
+ind-objects ({forward}`CategoryTheory.Ind.isFinitelyPresentable_iff`). When $`C` is essentially
+small, $`\operatorname{Ind} C` is finitely accessible
+({forward}`CategoryTheory.Ind.instIsFinitelyAccessibleCategory`).
 
 ## References
 
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, §6.1.
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, London Math. Soc.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, §6.1.
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, London Math. Soc.
   Lecture Note Series 189, Cambridge Univ. Press (1994), Theorem 2.26 and Remark (1), pp. 83–84.
 -/
 
@@ -71,7 +79,7 @@ instance (X : C) : IsFinitelyPresentable.{v} (Ind.yoneda.obj X) := by
   rw [isFinitelyPresentable_iff_preservesFilteredColimits]
   exact ⟨fun J _ _ ↦ preservesColimitsOfShape_of_natIso e.symm⟩
 
-/-- Representable ind-objects form an `ℵ₀`-filtered generator of `Ind C`. -/
+/-- Representable ind-objects form an {lean}`ℵ₀`-filtered generator of {lean}`Ind C`. -/
 theorem isCardinalFilteredGenerator_ofObj_yoneda :
     (ObjectProperty.ofObj (Ind.yoneda (C := C)).obj).IsCardinalFilteredGenerator
       (ℵ₀ : Cardinal.{v}) where
@@ -97,7 +105,8 @@ theorem isFinitelyPresentable_iff (X : Ind C) :
   · rintro ⟨Y, ⟨r⟩⟩
     exact ⟨_, ⟨Y⟩, ⟨r⟩⟩
 
-/-- When `C` is essentially small, the class of representable ind-objects is essentially small. -/
+/-- When {lean}`C` is essentially small, the class of representable ind-objects is essentially
+small. -/
 instance instEssentiallySmallOfObjYoneda [EssentiallySmall.{v} C] :
     ObjectProperty.EssentiallySmall.{v} (ObjectProperty.ofObj (Ind.yoneda (C := C)).obj) :=
   ObjectProperty.EssentiallySmall.of_le (Q := (Ind.yoneda (C := C)).essImage) (by

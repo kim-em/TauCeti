@@ -9,18 +9,21 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Algebra.Category.Grp.Coend
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor products over a preadditive category
 
-For a right module `G : ModCat Cᵒᵖ` and a left module `F : ModCat C`, the tensor product
-`ModCat.tensorObj G F` is the coend of the ordinary abelian-group tensor products of their
-values. Its morphisms out are given by families of bilinear maps that are balanced with
-respect to the maps of `C`. The tensor product is additive in each module variable. Tensoring
-with a representable in either slot is naturally isomorphic to evaluation.
+For a right module $`G` in {name}`TauCeti.ModCat` of $`C^{\mathrm{op}}` and a left module $`F` in
+{name}`TauCeti.ModCat` of $`C`, the tensor product {forward}`TauCeti.ModCat.tensorObj` of $`G` and
+$`F` is the coend of the ordinary abelian-group tensor products of their values. Its morphisms out
+are given by families of bilinear maps that are balanced with respect to the maps of $`C`. The
+tensor product is additive in each module variable. Tensoring with a representable in either slot is
+naturally isomorphic to evaluation.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §6, pp. 26–27.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §6, pp. 26–27.
 -/
 
 public section
@@ -39,32 +42,32 @@ section CoendTensor
 
 variable [EssentiallySmall.{w} C]
 
-/-- The diagram whose coend is the tensor product: `(X, Y) ↦ G(X) ⊗ F(Y)`. -/
+/-- The diagram whose coend is the tensor product: $`(X, Y) \mapsto G(X) \otimes F(Y)`. -/
 noncomputable abbrev tensorDiagram (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) :=
   (tensorBifunctor Cᵒᵖ).obj (G.obj, F.obj)
 
-/-- The tensor product over `C`, as a bifunctor with the right module first. -/
+/-- The tensor product over {lean}`C`, as a bifunctor with the right module first. -/
 @[expose] noncomputable def tensor : ModCat.{w} Cᵒᵖ ⥤ ModCat.{w} C ⥤ AddCommGrpCat.{w} :=
   Functor.curryObj (((additiveFunctor _ _).ι.prod (additiveFunctor _ _).ι) ⋙
     tensorBifunctor Cᵒᵖ ⋙ coendFunctor Cᵒᵖ AddCommGrpCat.{w})
 
-/-- The tensor product of a right `C`-module and a left `C`-module. -/
+/-- The tensor product of a right {lean}`C`-module and a left {lean}`C`-module. -/
 noncomputable abbrev tensorObj (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) : AddCommGrpCat.{w} :=
   (tensor.obj G).obj F
 
 variable {G G' : ModCat.{w} Cᵒᵖ} {F F' : ModCat.{w} C}
 
-/-- The bilinear map sending two elements at `X` to the class of their pure tensor. -/
+/-- The bilinear map sending two elements at {lean}`X` to the class of their pure tensor. -/
 noncomputable def tmulLinear (X : C) :
     G.obj.obj (op (op X)) →ₗ[ℤ] F.obj.obj (op X) →ₗ[ℤ] tensorObj G F :=
   (TensorProduct.mk ℤ _ _).compr₂ (coend.ι (tensorDiagram G F) (op X)).hom.toIntLinearMap
 
-/-- The class of a pure tensor of elements in the two module values at `X`. -/
+/-- The class of a pure tensor of elements in the two module values at {lean}`X`. -/
 noncomputable abbrev tmul (X : C) (x : G.obj.obj (op (op X))) (y : F.obj.obj (op X)) :
     tensorObj G F :=
   tmulLinear X x y
 
-/-- The tensor product over `C` is the coend of its tensor diagram. -/
+/-- The tensor product over {lean}`C` is the coend of its tensor diagram. -/
 noncomputable def tensorObjIsoCoend (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) :
     tensorObj G F ≅ coend (tensorDiagram G F) :=
   Iso.refl _
@@ -120,7 +123,7 @@ lemma sub_tmul (X : C) (x y : G.obj.obj (op (op X))) (z : F.obj.obj (op X)) :
     tmul (G := G) (F := F) X (x - y) z = tmul X x z - tmul X y z :=
   map_sub ((tmulLinear X).flip z) x y
 
-/-- A morphism of `C` can be moved between the two factors of a pure tensor. -/
+/-- A morphism of {lean}`C` can be moved between the two factors of a pure tensor. -/
 lemma tmul_balance {X Y : C} (f : X ⟶ Y) (x : G.obj.obj (op (op X)))
     (y : F.obj.obj (op Y)) :
     tmul (G := G) (F := F) Y (G.obj.map f.op.op x) y = tmul X x (F.obj.map f.op y) := by
@@ -133,7 +136,7 @@ lemma tmul_balance {X Y : C} (f : X ⟶ Y) (x : G.obj.obj (op (op X)))
   rw [tmul_eq_coend_ι, tmul_eq_coend_ι]
   exact h
 
-/-- Homomorphisms from the tensor product over `C` are determined by pure tensors. -/
+/-- Homomorphisms from the tensor product over {lean}`C` are determined by pure tensors. -/
 @[ext]
 lemma tensorObj_hom_ext {A : AddCommGrpCat.{w}} {p q : tensorObj G F ⟶ A}
     (h : ∀ (X : C) (x : G.obj.obj (op (op X))) (y : F.obj.obj (op X)),
@@ -206,7 +209,8 @@ private lemma tensorDesc_condition {A : AddCommGrpCat.{w}}
   simp only [tensorBifunctor_map_app_tmul, tensorBifunctor_obj_map_tmul, TensorProduct.lift.tmul]
   exact hb f.unop x y
 
-/-- Extend a family of balanced bilinear maps to a homomorphism on the tensor product over `C`. -/
+/-- Extend a family of balanced bilinear maps to a homomorphism on the tensor product over
+{lean}`C`. -/
 noncomputable def tensorDesc {A : AddCommGrpCat.{w}}
     (b : ∀ X : C, G.obj.obj (op (op X)) →ₗ[ℤ] F.obj.obj (op X) →ₗ[ℤ] A)
     (hb : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) (x : G.obj.obj (op (op X))) (y : F.obj.obj (op Y)),
@@ -315,7 +319,8 @@ private lemma yonedaRightPairing_balance (G : ModCat.{v} Cᵒᵖ) (X : C)
   rw [yonedaRightPairing_apply, yonedaRightPairing_apply]
   exact (ConcreteCategory.congr_hom (G.obj.map_comp f.op.op g.op.op) x).symm
 
-/-- Tensoring a right module with the representable left module at `X` evaluates it at `X`. -/
+/-- Tensoring a right module with the representable left module at {lean}`X` evaluates it at
+{lean}`X`. -/
 noncomputable def tensorObjYonedaIso (G : ModCat.{v} Cᵒᵖ) (X : C) :
     tensorObj G ((yoneda C).obj X) ≅ G.obj.obj (op (op X)) where
   hom := tensorDesc (yonedaRightPairing G X) (fun _ _ f x g ↦ yonedaRightPairing_balance G X f x g)
@@ -366,7 +371,8 @@ private lemma yonedaLeftPairing_balance (X : C) (F : ModCat.{v} C)
   rw [yonedaLeftPairing_apply, yonedaLeftPairing_apply]
   exact ConcreteCategory.congr_hom (F.obj.map_comp f.op g) y
 
-/-- Tensoring the representable right module at `X` with a left module evaluates it at `X`. -/
+/-- Tensoring the representable right module at {lean}`X` with a left module evaluates it at
+{lean}`X`. -/
 noncomputable def yonedaTensorObjIso (X : C) (F : ModCat.{v} C) :
     tensorObj ((yoneda Cᵒᵖ).obj (op X)) F ≅ F.obj.obj (op X) where
   hom := tensorDesc (fun Y ↦ yonedaLeftPairing X Y F)
@@ -424,7 +430,7 @@ private lemma tensorObjYonedaIso_naturality {G G' : ModCat.{v} Cᵒᵖ} (α : G 
     (ConcreteCategory.congr_hom (α.hom.naturality f.op.op) x).symm
 
 /-- Under the Yoneda evaluation isomorphism, tensoring the representable map induced by
-`f` acts as `F.map f.op`. -/
+{lean}`f` acts as {lean}`F.obj.map f.op`. -/
 @[simp↓]
 lemma yonedaTensorObjIso_hom_map_inv {V W : C} (f : W ⟶ V) (F : ModCat.{v} C)
     (y : F.obj.obj (op V)) :

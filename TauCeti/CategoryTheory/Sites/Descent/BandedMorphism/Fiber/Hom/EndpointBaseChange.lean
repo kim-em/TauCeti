@@ -7,36 +7,46 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.BaseChange
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.EndpointTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the fibre morphism sheaves commutes with endpoint transport
 
-Let `F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` carry `A`-bandings `bF`, `bG`, with `G` a prestack, and let
-`X : F ⟶ G` be a band-preserving transformation. For `x` over `U` in `F` and `y` over `U` in `G`
-write `H_U(x, y; X) = G.sheafHom J y (X_U x)` (`BandedMorphism.fiberHomSheafFunctor`). For
-`f : V ⟶ U` and isomorphisms `e : x ≅ x'`, `d : y ≅ y'`, restricting the endpoint transport
-`T_X(e, d) : H_U(x, y; X) ⟶ H_U(x', y'; X)` (`BandedMorphism.fiberHomEndpointTransport`) to
-`Over V` and comparing with `H_V(F(f) x', G(f) y'; X)` (`BandedMorphism.fiberHomBaseChangeIso`) is
-comparing with `H_V(F(f) x, G(f) y; X)` and then transporting along `F(f) e` and `G(f) d`
-(`BandedMorphism.fiberHomEndpointBaseChange_square`). The two endpoint isomorphisms are
-independent, so this generalizes the diagonal square
-`BandedMorphism.selfHomBaseChangeTransport_square`. The squares are natural in `X`
-(`BandedMorphism.fiberHomEndpointBaseChangeNatIso_square`) (Olsson, Lemmas 31.3 and 31.4,
-Remark 31.5).
+Let $`F, G : \operatorname{LocallyDiscrete}(C^{op}) \to \operatorname{Cat}` (pseudofunctors) carry
+$`A`-bandings $`b_F`, $`b_G`, with $`G` a prestack, and let $`X : F \longrightarrow G` be a
+band-preserving transformation. For $`x` over $`U` in $`F` and $`y` over $`U` in $`G` write
+$`H_U(x, y; X) = \operatorname{sheafHom}_G(J, y, X_U(x))`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomSheafFunctor)}`BandedMorphism.fiberHomSheafFunctor`).
+For $`f : V \longrightarrow U` and isomorphisms $`e : x \cong x'`, $`d : y \cong y'`, restricting
+the endpoint transport $`T_X(e, d) : H_U(x, y; X) \longrightarrow H_U(x', y'; X)`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointTransport)}`BandedMorphism.fiberHomEndpointTransport`)
+to $`\operatorname{Over}(V)` and comparing with $`H_V(F(f)(x'), G(f)(y'); X)`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso)}`BandedMorphism.fiberHomBaseChangeIso`)
+is comparing with $`H_V(F(f)(x), G(f)(y); X)` and then transporting along $`F(f)(e)` and $`G(f)(d)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChange_square)}`BandedMorphism.fiberHomEndpointBaseChange_square`).
+The two endpoint isomorphisms are independent, so this generalizes the diagonal square
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.SelfHom.BaseChange")}`CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeTransport_square`.
+The squares are natural in $`X`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChangeNatIso_square)}`BandedMorphism.fiberHomEndpointBaseChangeNatIso_square`)
+(Olsson, Lemmas 31.3 and 31.4, Remark 31.5).
 
 ## Main results
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `fiberHomEndpointBaseChange_square`: base change commutes with endpoint transport.
-* `fiberHomEndpointBaseChangeIso_square`: the same square for the isomorphisms.
-* `fiberHomEndpointBaseChangeNatIso_square`: the same square for the natural isomorphisms of
-  functors of the band-preserving transformation.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChange_square)}`fiberHomEndpointBaseChange_square`:
+  base change commutes with endpoint transport.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChangeIso_square)}`fiberHomEndpointBaseChangeIso_square`:
+  the same square for the isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChangeNatIso_square)}`fiberHomEndpointBaseChangeNatIso_square`:
+  the same square for the natural isomorphisms of functors of the band-preserving transformation.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Lemmas 31.3 and 31.4, Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Lemmas 31.3 and 31.4, Remark 31.5
 -/
 
 public section
@@ -52,8 +62,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Sheaf J AddCommGrpCat.{w}} {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   {bF : F.AbelianBanding J A} {bG : G.AbelianBanding J A} {U V : C}
 
-/-- The morphism identity behind `fiberHomEndpointBaseChange_square`, for a plain morphism `q`
-over `t ≫ f`. -/
+/-- The morphism identity behind {forward}`fiberHomEndpointBaseChange_square`, for a plain morphism
+{lean}`q` over $`t \gg f`. -/
 private theorem fiberHomEndpointBaseChange_square_aux (f : V ⟶ U) {T : C} (t : T ⟶ V)
     (X : F ⟶ G) {x x' : F.obj (.mk (op U))} {y y' : G.obj (.mk (op U))} (e : x ≅ x')
     (d : y ≅ y')
@@ -84,10 +94,11 @@ private theorem fiberHomEndpointBaseChange_square_aux (f : V ⟶ U) {T : C} (t :
 
 variable [G.IsPrestack J]
 
-/-- **Base change commutes with endpoint transport**: for `f : V ⟶ U`, `e : x ≅ x'` and
-`d : y ≅ y'`, restricting `T_X(e, d) : H_U(x, y; X) ⟶ H_U(x', y'; X)` to `Over V` and comparing
-with `H_V(F(f) x', G(f) y'; X)` is comparing with `H_V(F(f) x, G(f) y; X)` and then transporting
-along `F(f) e` and `G(f) d`. -/
+/-- *Base change commutes with endpoint transport*: for $`f : V \longrightarrow U`,
+$`e : x \cong x'` and $`d : y \cong y'`, restricting
+$`T_X(e, d) : H_U(x, y; X) \longrightarrow H_U(x', y'; X)` to {lean}`Over V` and comparing with
+$`H_V(F(f)(x'), G(f)(y'); X)` is comparing with $`H_V(F(f)(x), G(f)(y); X)` and then transporting
+along $`F(f)(e)` and $`G(f)(d)`. -/
 @[reassoc]
 theorem fiberHomEndpointBaseChange_square (f : V ⟶ U) (X : HomCategory bF bG)
     {x x' : F.obj (.mk (op U))} {y y' : G.obj (.mk (op U))} (e : x ≅ x') (d : y ≅ y') :
@@ -113,8 +124,8 @@ theorem fiberHomEndpointBaseChange_square (f : V ⟶ U) (X : HomCategory bF bG)
     ((fiberHomEndpointBaseChange_square_aux f T.unop.hom X.obj e d p).trans
       (congrArg (_ ≫ · ≫ _) (fiberHomBaseChangeIso_hom_app f x y X T p).symm))
 
-/-- **Base change commutes with endpoint transport**, as an equality of isomorphisms of
-sheaves on `Over V`. -/
+/-- *Base change commutes with endpoint transport*, as an equality of isomorphisms of
+sheaves on {lean}`Over V`. -/
 theorem fiberHomEndpointBaseChangeIso_square (f : V ⟶ U) (X : HomCategory bF bG)
     {x x' : F.obj (.mk (op U))} {y y' : G.obj (.mk (op U))} (e : x ≅ x') (d : y ≅ y') :
     (J.overMapPullback (Type v') f).mapIso (fiberHomEndpointTransportIso X e d) ≪≫
@@ -124,8 +135,8 @@ theorem fiberHomEndpointBaseChangeIso_square (f : V ⟶ U) (X : HomCategory bF b
           ((G.map f.op.toLoc).toFunctor.mapIso d) :=
   Iso.ext (fiberHomEndpointBaseChange_square f X e d)
 
-/-- **Base change commutes with endpoint transport naturally in the band-preserving
-transformation**: the square of natural isomorphisms of functors of `X`. -/
+/-- *Base change commutes with endpoint transport naturally in the band-preserving
+transformation*: the square of natural isomorphisms of functors of $`X`. -/
 theorem fiberHomEndpointBaseChangeNatIso_square (f : V ⟶ U) {x x' : F.obj (.mk (op U))}
     {y y' : G.obj (.mk (op U))} (e : x ≅ x') (d : y ≅ y') :
     Functor.isoWhiskerRight (fiberHomEndpointTransportNatIso (bF := bF) (bG := bG) (J := J) e d)

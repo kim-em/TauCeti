@@ -8,35 +8,43 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-fiber product of discrete pseudofunctors
 
-For presheaves of types, the 2-fiber product of the induced discrete pseudofunctors is the
-discrete pseudofunctor of their fiber product. Precisely, let `f : P ⟶ F`, `g : P ⟶ G`,
-`α : F ⟶ H` and `β : G ⟶ H` be morphisms of presheaves of types on `C` and let
-`e : ofPresheafMap f ≫ ofPresheafMap α ≅ ofPresheafMap g ≫ ofPresheafMap β` be an invertible
-modification (one exists exactly when `f ≫ α = g ≫ β`, see
-`CategoryTheory.Pseudofunctor.ofPresheafMapCompIsoOfEq`). The square is a pullback of presheaves
-exactly when the induced strong transformation
-`twoFiberProduct.lift _ _ (ofPresheafMap f) (ofPresheafMap g) e` from `ofPresheaf P` to
-`twoFiberProduct (ofPresheafMap α) (ofPresheafMap β)` is an equivalence on every fiber.
+For presheaves of types, the 2-fiber product of the induced discrete pseudofunctors is the discrete
+pseudofunctor of their fiber product. Precisely, let $`f : P \longrightarrow F`,
+$`g : P \longrightarrow G`, $`\alpha : F \longrightarrow H` and $`\beta : G \longrightarrow H` be
+morphisms of presheaves of types on $`C` and let
+$`e : \operatorname{ofPresheafMap}(f) \gg \operatorname{ofPresheafMap}(\alpha) \cong \operatorname{ofPresheafMap}(g) \gg \operatorname{ofPresheafMap}(\beta)`
+be an invertible modification (one exists exactly when $`f \gg \alpha = g \gg \beta`, see
+{name}`CategoryTheory.Pseudofunctor.ofPresheafMapCompIsoOfEq`). The square is a pullback of
+presheaves exactly when the induced strong transformation
+{name}`TauCeti.Stack.twoFiberProduct.lift` of $`\operatorname{ofPresheafMap}(f)`,
+$`\operatorname{ofPresheafMap}(g)` and $`e`, from
+$`\operatorname{ofPresheaf}(P)` to
+$`\operatorname{twoFiberProduct}(\operatorname{ofPresheafMap}(\alpha), \operatorname{ofPresheafMap}(\beta))`
+is an equivalence on every fiber.
 
-The fiber of the 2-fiber product over `X` has as objects the triples `(x, y, α x ≅ β y)` with
-`x ∈ F(X)` and `y ∈ G(X)`; since the fibers of `ofPresheaf H` are discrete, the isomorphism is
-the equality `α x = β y`, and a morphism of triples is a pair of equalities. So the fiber is the
-discrete category on `F(X) ×_{H(X)} G(X)`, and the comparison is an equivalence exactly when
-`P(X) → F(X) ×_{H(X)} G(X)` is bijective (Stacks, Section 4.31 (003O)). This is how sheaves of
-sets, and in particular algebraic spaces and schemes, have their fiber products computed inside
+The fiber of the 2-fiber product over $`X` has as objects the triples
+$`(x, y, \alpha x \cong \beta y)` with $`x \in F(X)` and $`y \in G(X)`; since the fibers of
+$`\operatorname{ofPresheaf}(H)` are discrete, the isomorphism is the equality $`\alpha x = \beta y`,
+and a morphism of triples is a pair of equalities. So the fiber is the discrete category on
+$`F(X) \times_{H(X)} G(X)`, and the comparison is an equivalence exactly when
+$`P(X) \to F(X) \times_{H(X)} G(X)` is bijective (Stacks, Section 4.31 (003O)). This is how sheaves
+of sets, and in particular algebraic spaces and schemes, have their fiber products computed inside
 the 2-category of stacks in setoids.
 
 ## Main declarations
 
-* `TauCeti.Stack.twoFiberProduct.isEquivalence_lift_ofPresheafMap_app`: for a pullback square of
-  presheaves of types, the comparison from the discrete pseudofunctor of `P` to the 2-fiber
-  product is an equivalence on every fiber.
-* `TauCeti.Stack.twoFiberProduct.isPullback_iff_isEquivalence_lift_ofPresheafMap_app`: the square
-  is a pullback exactly when the comparison is an equivalence on every fiber.
+* {forward}`TauCeti.Stack.twoFiberProduct.isEquivalence_lift_ofPresheafMap_app`: for a pullback
+  square of presheaves of types, the comparison from the discrete pseudofunctor of $`P` to the
+  2-fiber product is an equivalence on every fiber.
+* {forward}`TauCeti.Stack.twoFiberProduct.isPullback_iff_isEquivalence_lift_ofPresheafMap_app`: the
+  square is a pullback exactly when the comparison is an equivalence on every fiber.
 
 ## References
 
@@ -57,8 +65,8 @@ variable {C : Type u} [Category.{v} C] {P F G H : Cᵒᵖ ⥤ Type w}
   (e : Iso (C := ofPresheaf.{w'} P ⟶ ofPresheaf.{w'} H)
     ((ofPresheafMap f).vcomp (ofPresheafMap α)) ((ofPresheafMap g).vcomp (ofPresheafMap β)))
 
-/-- For a pullback square of presheaves of types, the comparison from the discrete
-pseudofunctor of `P` to the 2-fiber product of `ofPresheafMap α` and `ofPresheafMap β` is an
+/-- For a pullback square of presheaves of types, the comparison from the discrete pseudofunctor of
+{lean}`P` to the 2-fiber product of {lean}`ofPresheafMap α` and {lean}`ofPresheafMap β` is an
 equivalence on every fiber. -/
 theorem isEquivalence_lift_ofPresheafMap_app (h : IsPullback f g α β)
     (X : LocallyDiscrete Cᵒᵖ) :
@@ -82,9 +90,10 @@ theorem isEquivalence_lift_ofPresheafMap_app (h : IsPullback f g α β)
       (ofPresheaf.isoMk (X := X.as) hg) (Subsingleton.elim _ _)⟩⟩⟩
   exact { }
 
-/-- A square of presheaves of types `f ≫ α = g ≫ β`, witnessed by an invertible modification
-`e`, is a pullback exactly when the comparison from the discrete pseudofunctor of `P` to the
-2-fiber product of `ofPresheafMap α` and `ofPresheafMap β` is an equivalence on every fiber. -/
+/-- A square of presheaves of types $`f \gg \alpha = g \gg \beta`, witnessed by an invertible
+modification {lean}`e`, is a pullback exactly when the comparison from the discrete pseudofunctor of
+{lean}`P` to the 2-fiber product of {lean}`ofPresheafMap α` and {lean}`ofPresheafMap β` is an
+equivalence on every fiber. -/
 theorem isPullback_iff_isEquivalence_lift_ofPresheafMap_app :
     IsPullback f g α β ↔ ∀ X : LocallyDiscrete Cᵒᵖ,
       ((lift (ofPresheafMap α) (ofPresheafMap β) (ofPresheafMap f) (ofPresheafMap g) e).app

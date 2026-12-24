@@ -8,44 +8,53 @@ module
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.CategoryTheory.Shift.Basic
 public import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated periodicity isomorphisms
 
-Let `C` be a category with a shift by an additive monoid `A` and let `G : C ⥤ E` be a functor.
-An isomorphism `α : shiftFunctor C a ⋙ G ≅ G` says that `G` does not see the shift by `a`.
-Two such isomorphisms `α` (in degree `a`) and `β` (in degree `b`) compose to one in degree
-`a + b`, whose component at `X` is
+Let $`C` be a category with a shift by an additive monoid $`A` and let $`G : C \to E` be a functor.
+An isomorphism $`\alpha : G \circ \operatorname{shiftFunctor}(C, a) \cong G` says that $`G` does not
+see the shift by $`a`. Two such isomorphisms $`\alpha` (in degree $`a`) and $`\beta` (in degree
+$`b`) compose to one in degree $`a + b`, whose component at $`X` is
 
-`G (X⟦a + b⟧) ≅ G (X⟦a⟧⟦b⟧) ≅ G (X⟦a⟧) ≅ G X`,
+$`G(X[a + b]) \cong G(X[a][b]) \cong G(X[a]) \cong G(X)`,
 
-the first map being `shiftFunctorAdd'` and the other two `β` at `X⟦a⟧` and `α` at `X`.
-This composition `CategoryTheory.Iso.shiftComp` is associative, has the isomorphisms coming from
-`shiftFunctorZero'` as two-sided units, and over an additive group every such isomorphism has a
-two-sided inverse `CategoryTheory.Iso.shiftInv` in the opposite degree.
+the first map being {forward_lean (ns := CategoryTheory.Iso)}`shiftFunctorAdd'` and the other two
+$`\beta` at $`X[a]` and $`\alpha` at $`X`. This composition {forward}`CategoryTheory.Iso.shiftComp`
+is associative, has the isomorphisms coming from
+{forward_lean (ns := CategoryTheory.Iso)}`shiftFunctorZero'` as two-sided units, and over an
+additive group every such isomorphism has a two-sided inverse {forward}`CategoryTheory.Iso.shiftInv`
+in the opposite degree.
 
-A single periodicity isomorphism `φ : shiftFunctor C n ⋙ G ≅ G` for an integral shift therefore
-has well-defined integral powers `φ.periodicityZPow i : shiftFunctor C (n * i) ⋙ G ≅ G`, and
-these satisfy the cocycle law `φ.periodicityZPow_add_hom_app`. They are the coherence data
-needed to descend `G` to the orbit category `C/[n]` (Keller's universal property), where a
-morphism `X ⟶ Y⟦n * i⟧` is sent to `G.map f` followed by the `i`-th power of `φ` at `Y`.
+A single periodicity isomorphism $`\varphi : G \circ \operatorname{shiftFunctor}(C, n) \cong G` for
+an integral shift therefore has well-defined integral powers
+$`\varphi^i : G \circ \operatorname{shiftFunctor}(C, n \cdot i) \cong G`, and these satisfy the
+cocycle law {forward}`CategoryTheory.Iso.periodicityZPow_add_hom_app`. They are the coherence data
+needed to descend $`G` to the orbit category $`C/[n]` (Keller's universal property), where a
+morphism $`X \to Y[n \cdot i]` is sent to $`G(f)`
+followed by the $`i`-th power of $`\varphi` at $`Y`.
 
 ## Main definitions
 
-* `CategoryTheory.Iso.shiftComp`: composition of shift-invariance isomorphisms, adding degrees.
-* `CategoryTheory.Iso.shiftInv`: the inverse of a shift-invariance isomorphism.
-* `CategoryTheory.Iso.periodicityZPow`: the integral powers of a periodicity isomorphism.
+* {forward}`CategoryTheory.Iso.shiftComp`: composition of shift-invariance isomorphisms, adding
+  degrees.
+* {forward}`CategoryTheory.Iso.shiftInv`: the inverse of a shift-invariance isomorphism.
+* {forward}`CategoryTheory.Iso.periodicityZPow`: the integral powers of a periodicity isomorphism.
 
 ## Main results
 
-* `CategoryTheory.Iso.shiftComp_assoc`: associativity of `shiftComp`.
-* `CategoryTheory.Iso.periodicityZPow_add_hom_app`: the cocycle law of the powers.
-* `CategoryTheory.Iso.periodicityZPow_unique`: the powers are the only family that starts with
-  the unit and is built by composing with `φ`.
+* {forward}`CategoryTheory.Iso.shiftComp_assoc`: associativity of
+  {forward (full := CategoryTheory.Iso.shiftComp)}`shiftComp`.
+* {forward}`CategoryTheory.Iso.periodicityZPow_add_hom_app`: the cocycle law of the powers.
+* {forward}`CategoryTheory.Iso.periodicityZPow_unique`: the powers are the only family that starts
+  with the unit and is built by composing with $`\varphi`.
 
 ## References
 
-* B. Keller, *On triangulated orbit categories*, Documenta Mathematica **10** (2005),
+* B. Keller, _On triangulated orbit categories_, Documenta Mathematica *10* (2005),
   551–581, Section 1.
 -/
 
@@ -64,8 +73,8 @@ section AddMonoid
 
 variable [AddMonoid A] [HasShift C A]
 
-/-- The composition of shift-invariance isomorphisms of degrees `a` and `b`, in degree
-`c = a + b`. Its component at `X` is `G (X⟦c⟧) ≅ G (X⟦a⟧⟦b⟧) ≅ G (X⟦a⟧) ≅ G X`. -/
+/-- The composition of shift-invariance isomorphisms of degrees {lean}`a` and {lean}`b`, in degree
+$`c = a + b`. Its component at $`X` is $`G(X[c]) \cong G(X[a][b]) \cong G(X[a]) \cong G(X)`. -/
 def shiftComp {a b c : A} (α : shiftFunctor C a ⋙ G ≅ G) (β : shiftFunctor C b ⋙ G ≅ G)
     (h : a + b = c) : shiftFunctor C c ⋙ G ≅ G :=
   isoWhiskerRight (shiftFunctorAdd' C a b c h) G ≪≫ Functor.associator _ _ _ ≪≫
@@ -90,8 +99,8 @@ theorem shiftComp_assoc {a b c ab bc abc : A} (α : shiftFunctor C a ⋙ G ≅ G
   simp only [Functor.comp_map, Functor.map_comp] at hγ hs
   simp only [shiftComp_hom_app, Category.assoc, ← reassoc_of% hγ, reassoc_of% hs]
 
-/-- The shift-invariance isomorphism in a degree `a = 0` coming from `shiftFunctorZero'` is a
-left unit for `shiftComp`. -/
+/-- The shift-invariance isomorphism in a degree $`a = 0` coming from {name}`shiftFunctorZero'` is a
+left unit for {name}`shiftComp`. -/
 theorem shiftComp_zero_left {a b : A} (ha : a = 0) (β : shiftFunctor C b ⋙ G ≅ G) :
     (isoWhiskerRight (shiftFunctorZero' C a ha) G ≪≫ G.leftUnitor).shiftComp β
       (by rw [ha, zero_add]) = β := by
@@ -102,8 +111,8 @@ theorem shiftComp_zero_left {a b : A} (ha : a = 0) (β : shiftFunctor C b ⋙ G 
   simp [shiftFunctorZero'_eq_shiftFunctorZero, shiftFunctorAdd'_zero_add_hom_app,
     reassoc_of% hβ]
 
-/-- The shift-invariance isomorphism in a degree `b = 0` coming from `shiftFunctorZero'` is a
-right unit for `shiftComp`. -/
+/-- The shift-invariance isomorphism in a degree $`b = 0` coming from {name}`shiftFunctorZero'` is a
+right unit for {name}`shiftComp`. -/
 theorem shiftComp_zero_right {a b : A} (α : shiftFunctor C a ⋙ G ≅ G) (hb : b = 0) :
     α.shiftComp (isoWhiskerRight (shiftFunctorZero' C b hb) G ≪≫ G.leftUnitor)
       (by rw [hb, add_zero]) = α := by
@@ -111,8 +120,8 @@ theorem shiftComp_zero_right {a b : A} (α : shiftFunctor C a ⋙ G ≅ G) (hb :
   ext X
   simp [shiftFunctorZero'_eq_shiftFunctorZero, shiftFunctorAdd'_add_zero_hom_app]
 
-/-- The inverse of a shift-invariance isomorphism `α` of degree `a`, in a degree `b` with
-`b + a = 0`. Its component at `X` is `G (X⟦b⟧) ≅ G (X⟦b⟧⟦a⟧) ≅ G X`. -/
+/-- The inverse of a shift-invariance isomorphism {lean}`α` of degree {lean}`a`, in a degree
+{lean}`b` with $`b + a = 0`. Its component at $`X` is $`G(X[b]) \cong G(X[b][a]) \cong G(X)`. -/
 def shiftInv {a : A} (α : shiftFunctor C a ⋙ G ≅ G) (b : A) (h : b + a = 0) :
     shiftFunctor C b ⋙ G ≅ G :=
   isoWhiskerLeft (shiftFunctor C b) α.symm ≪≫ (Functor.associator _ _ _).symm ≪≫
@@ -124,7 +133,7 @@ theorem shiftInv_hom_app {a : A} (α : shiftFunctor C a ⋙ G ≅ G) (b : A) (h 
       α.inv.app (X⟦b⟧) ≫ G.map ((shiftFunctorCompIsoId C b a h).hom.app X) := by
   simp [shiftInv]
 
-/-- `α.shiftInv b` is a left inverse of `α` for `shiftComp`. -/
+/-- {lean}`α.shiftInv b` is a left inverse of {lean}`α` for {name}`shiftComp`. -/
 theorem shiftInv_shiftComp {a b c : A} (α : shiftFunctor C a ⋙ G ≅ G) (h : b + a = c)
     (hc : c = 0) :
     (α.shiftInv b (h.trans hc)).shiftComp α h =
@@ -139,7 +148,7 @@ section AddGroup
 
 variable [AddGroup A] [HasShift C A]
 
-/-- `α.shiftInv b` is a right inverse of `α` for `shiftComp`. -/
+/-- {lean}`α.shiftInv b` is a right inverse of {lean}`α` for {name}`shiftComp`. -/
 theorem shiftComp_shiftInv {a b c : A} (α : shiftFunctor C a ⋙ G ≅ G) (h : a + b = c)
     (hc : c = 0) :
     α.shiftComp (α.shiftInv b (by rw [← neg_eq_of_add_eq_zero_left (h.trans hc),
@@ -182,15 +191,16 @@ private def periodicityNegPow : (k : ℕ) → shiftFunctor C (n * Int.negSucc k)
   | k + 1 => (φ.shiftInv (-n) (neg_add_cancel n)).shiftComp (periodicityNegPow k)
       (by rw [Int.negSucc_eq, Int.negSucc_eq]; push_cast; ring)
 
-/-- The integral powers `φ^i : shiftFunctor C (n * i) ⋙ G ≅ G` of a periodicity isomorphism
-`φ : shiftFunctor C n ⋙ G ≅ G`, for the composition `shiftComp`. They are characterised by
-`periodicityZPow_zero` and `periodicityZPow_succ`, and satisfy the cocycle law
-`periodicityZPow_add`. -/
+/-- The integral powers $`\varphi^i : G \circ \operatorname{shiftFunctor}(C, n \cdot i) \cong G` of
+a periodicity isomorphism {lean}`φ : shiftFunctor C n ⋙ G ≅ G`, for the composition
+{name}`shiftComp`. They are characterised by {forward}`periodicityZPow_zero` and
+{forward}`periodicityZPow_succ`, and satisfy the cocycle law {forward}`periodicityZPow_add`. -/
 def periodicityZPow : (i : ℤ) → shiftFunctor C (n * i) ⋙ G ≅ G
   | Int.ofNat k => periodicityNatPow φ k
   | Int.negSucc k => periodicityNegPow φ k
 
-/-- The zeroth power of a periodicity isomorphism is the unit coming from `shiftFunctorZero'`. -/
+/-- The zeroth power of a periodicity isomorphism is the unit coming from {name}`shiftFunctorZero'`.
+-/
 theorem periodicityZPow_zero : φ.periodicityZPow 0 =
     isoWhiskerRight (shiftFunctorZero' C (n * 0) (mul_zero n)) G ≪≫ G.leftUnitor := by
   rfl
@@ -201,7 +211,7 @@ theorem periodicityZPow_zero_hom_app (X : C) :
       G.map ((shiftFunctorZero' C (n * 0) (mul_zero n)).hom.app X) := by
   simp [periodicityZPow_zero]
 
-/-- The power `φ^(i + 1)` is `φ` composed with `φ^i`. -/
+/-- The power $`\varphi^{i + 1}` is {lean}`φ` composed with $`\varphi^i`. -/
 theorem periodicityZPow_succ (i j : ℤ) (h : i + 1 = j) :
     φ.periodicityZPow j = φ.shiftComp (φ.periodicityZPow i) (by rw [← h]; ring) := by
   match i with
@@ -219,7 +229,7 @@ theorem periodicityZPow_succ (i j : ℤ) (h : i + 1 = j) :
       shiftComp_shiftInv φ (add_neg_cancel n) rfl, shiftComp_zero_left]
     ring
 
-/-- The cocycle law: `φ^(i + j)` is `φ^i` composed with `φ^j`. -/
+/-- The cocycle law: $`\varphi^{i + j}` is $`\varphi^i` composed with $`\varphi^j`. -/
 theorem periodicityZPow_add (i j k : ℤ) (h : i + j = k) :
     φ.periodicityZPow k =
       (φ.periodicityZPow i).shiftComp (φ.periodicityZPow j) (by rw [← h]; ring) := by
@@ -258,7 +268,7 @@ theorem periodicityZPow_one_hom_app (X : C) :
   simp [← Functor.map_comp_assoc, key]
 
 /-- The powers of a periodicity isomorphism are the only family of shift-invariance
-isomorphisms that starts with the unit and is built by composing with `φ`. -/
+isomorphisms that starts with the unit and is built by composing with {lean}`φ`. -/
 theorem periodicityZPow_unique (ψ : (i : ℤ) → shiftFunctor C (n * i) ⋙ G ≅ G)
     (h₀ : ψ 0 = isoWhiskerRight (shiftFunctorZero' C (n * 0) (mul_zero n)) G ≪≫ G.leftUnitor)
     (hsucc : ∀ i j (h : i + 1 = j), ψ j = φ.shiftComp (ψ i) (by rw [← h]; ring)) :

@@ -12,38 +12,46 @@ import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 import Mathlib.CategoryTheory.Generator.Preadditive
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive generators from global dimension at most two
 
-Let `M` be an object of an abelian category `C` and `Γ = End M`. The functor `Hom(M, -)`, with
-values in right `Γ`-modules, is left exact and identifies `add M` with the finitely generated
-projective right `Γ`-modules (projectivization, `TauCeti.finiteProjectiveModules_le_essImage`).
-When the right global dimension of `Γ` is at most two, this forces `add M` to be closed under
-kernels: for a morphism `d : Q₀ ⟶ Q₁` in `add M`, the module `Hom(M, ker d)` is the kernel of a
-morphism between projective modules whose cokernel has projective dimension at most two, so it is
-projective. If moreover `Γ` is right Noetherian and `M` is a separator, then `Hom(M, ker d)` is
-`Hom(M, Q')` for some `Q'` in `add M`, the isomorphism is composition with a morphism
-`Q' ⟶ ker d`, and this morphism is an isomorphism since `Hom(M, -)` is faithful and `C` is
-balanced.
+Let $`M` be an object of an abelian category $`C` and $`\Gamma = \operatorname{End} M`. The functor
+$`\operatorname{Hom}(M, -)`, with values in right $`\Gamma`-modules, is left exact and identifies
+$`\operatorname{add}(M)` with the finitely generated projective right $`\Gamma`-modules
+(projectivization, {name}`TauCeti.finiteProjectiveModules_le_essImage`). When the right global
+dimension of $`\Gamma` is at most two, this forces $`\operatorname{add}(M)` to be closed under
+kernels: for a morphism $`d : Q_0 \longrightarrow Q_1` in $`\operatorname{add}(M)`, the module
+$`\operatorname{Hom}(M, \ker d)` is the kernel of a morphism between projective modules whose
+cokernel has projective dimension at most two, so it is projective. If moreover $`\Gamma` is right
+Noetherian and $`M` is a separator, then $`\operatorname{Hom}(M, \ker d)` is
+$`\operatorname{Hom}(M, Q')` for some $`Q'` in $`\operatorname{add}(M)`, the isomorphism is
+composition with a morphism $`Q' \longrightarrow \ker d`, and this morphism is an isomorphism since
+$`\operatorname{Hom}(M, -)` is faithful and $`C` is balanced.
 
-So if every object embeds into an object of `add M`, every object `X` is the kernel of a morphism
-`Q₀ ⟶ Q₁` in `add M`, and `M` is an additive generator. This is the key step of the converse of
-the Auslander correspondence, with `M` a generator-cogenerator of `mod B` for an Artin algebra `B`.
+So if every object embeds into an object of $`\operatorname{add}(M)`, every object $`X` is the
+kernel of a morphism $`Q_0 \longrightarrow Q_1` in $`\operatorname{add}(M)`, and $`M` is an additive
+generator. This is the key step of the converse of the Auslander correspondence, with $`M` a
+generator-cogenerator of $`\operatorname{mod}(B)` for an Artin algebra $`B`.
 
 ## Main results
 
-* `TauCeti.projective_preadditiveCoyonedaObj_obj_kernel`: if `End M` has right global dimension
-  at most two, `Hom(M, ker d)` is projective for every morphism `d` in `add M`.
-* `CategoryTheory.IsSeparator.additiveClosure_kernel`: for a separator `M` with `End M` right
-  Noetherian of right global dimension at most two, `ker d` lies in `add M` for every morphism `d`
-  in `add M`.
-* `CategoryTheory.IsSeparator.isAdditiveGenerator_of_globalDimension_le_two`: such a separator is
-  an additive generator if every object embeds into an object of `add M`.
+* {forward}`TauCeti.projective_preadditiveCoyonedaObj_obj_kernel`: if $`\operatorname{End} M` has
+  right global dimension at most two, $`\operatorname{Hom}(M, \ker d)` is projective for every
+  morphism $`d` in $`\operatorname{add}(M)`.
+* {forward}`CategoryTheory.IsSeparator.additiveClosure_kernel`: for a separator $`M` with
+  $`\operatorname{End} M` right Noetherian of right global dimension at most two, $`\ker d` lies in
+  $`\operatorname{add}(M)` for every morphism $`d` in $`\operatorname{add}(M)`.
+* {forward}`CategoryTheory.IsSeparator.isAdditiveGenerator_of_globalDimension_le_two`: such a
+  separator is an additive generator if every object embeds into an object of
+  $`\operatorname{add}(M)`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), Proposition VI.5.6.
 -/
 
@@ -59,9 +67,10 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 namespace TauCeti
 
-/-- Let `M` be an object of an abelian category whose endomorphism ring has right global dimension
-at most two, and let `d : Q₀ ⟶ Q₁` be a morphism in `add M`. Then `Hom(M, ker d)` is a projective
-right `End M`-module. -/
+/-- Let {lean}`M` be an object of an abelian category whose endomorphism ring has right global
+dimension at most two, and let $`d : Q_0 \longrightarrow Q_1` be a morphism in
+$`\operatorname{add}(M)`. Then $`\operatorname{Hom}(M, \ker d)` is a projective right
+{lean}`End M`-module. -/
 theorem projective_preadditiveCoyonedaObj_obj_kernel
     (hgl : globalDimension.{v} (End M)ᵐᵒᵖ ≤ 2) {Q₀ Q₁ : C} (h₀ : additiveClosure M Q₀)
     (h₁ : additiveClosure M Q₁) (d : Q₀ ⟶ Q₁) :
@@ -83,9 +92,9 @@ namespace CategoryTheory
 
 open TauCeti
 
-/-- Let `M` be a separator of an abelian category whose endomorphism ring is right Noetherian of
-right global dimension at most two. Then the kernel of every morphism `d : Q₀ ⟶ Q₁` in `add M` lies
-in `add M`. -/
+/-- Let {lean}`M` be a separator of an abelian category whose endomorphism ring is right Noetherian
+of right global dimension at most two. Then the kernel of every morphism
+$`d : Q_0 \longrightarrow Q_1` in $`\operatorname{add}(M)` lies in $`\operatorname{add}(M)`. -/
 theorem IsSeparator.additiveClosure_kernel [IsNoetherianRing (End M)ᵐᵒᵖ] (hM : IsSeparator M)
     (hgl : globalDimension.{v} (End M)ᵐᵒᵖ ≤ 2) {Q₀ Q₁ : C} (h₀ : additiveClosure M Q₀)
     (h₁ : additiveClosure M Q₁) (d : Q₀ ⟶ Q₁) : additiveClosure M (kernel d) := by
@@ -105,9 +114,10 @@ theorem IsSeparator.additiveClosure_kernel [IsNoetherianRing (End M)ᵐᵒᵖ] (
   have : IsIso h := isIso_of_reflects_iso h F
   exact (additiveClosure M).prop_of_iso (asIso h) Q'.property
 
-/-- **Additive generators from global dimension at most two.** Let `M` be a separator of an abelian
-category whose endomorphism ring is right Noetherian of right global dimension at most two. If every
-object embeds into an object of `add M`, then `M` is an additive generator. -/
+/-- *Additive generators from global dimension at most two.* Let {lean}`M` be a separator of an
+abelian category whose endomorphism ring is right Noetherian of right global dimension at most two.
+If every object embeds into an object of $`\operatorname{add}(M)`, then {lean}`M` is an additive
+generator. -/
 theorem IsSeparator.isAdditiveGenerator_of_globalDimension_le_two
     [IsNoetherianRing (End M)ᵐᵒᵖ] (hM : IsSeparator M)
     (hgl : globalDimension.{v} (End M)ᵐᵒᵖ ≤ 2)

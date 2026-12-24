@@ -8,41 +8,59 @@ module
 public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting the universes of the fibres of a stack
 
-Let `F : LocallyDiscrete B₀ ⥤ᵖ Cat.{v', u'}` be a pseudofunctor. Replacing every fibre `F(b)` by
-the equivalent category `ULiftHom.{w} (ULift.{w'} F(b))`, whose objects live in
-`Type (max u' w')` and whose morphisms live in `Type (max v' w)`, gives a pseudofunctor
-`F.ulift : LocallyDiscrete B₀ ⥤ᵖ Cat.{max v' w, max u' w'}` (`Pseudofunctor.ulift`). Its pullback
-functors and its unit and composition isomorphisms are those of `F`, conjugated by the
-equivalences `Pseudofunctor.ulift.equivalence b : F(b) ≌ F.ulift(b)`.
+Let $`F \colon \operatorname{LocallyDiscrete}(B_0) \to \mathrm{Cat}_{v', u'}` be a pseudofunctor.
+Replacing every fibre $`F(b)` by the equivalent category
+$`\operatorname{ULiftHom}_{w}(\operatorname{ULift}_{w'}(F(b)))`, whose objects live in
+{forward_lean}`Type (max u' w')` and whose morphisms live in {forward_lean}`Type (max v' w)`, gives
+a pseudofunctor
+$`\operatorname{ulift}(F) \colon \operatorname{LocallyDiscrete}(B_0) \to \mathrm{Cat}_{\max(v', w), \max(u', w')}`
+({forward (full := CategoryTheory.Pseudofunctor.ulift)}`Pseudofunctor.ulift`). Its pullback functors
+and its unit and composition isomorphisms are those of $`F`, conjugated by the equivalences
+$`F(b) \simeq \operatorname{ulift}(F)(b)` ({forward}`CategoryTheory.Pseudofunctor.ulift.equivalence`
+$`b`).
 
-For a category `C`, a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` and a family of morphisms
-`f i : X i ⟶ S`, the descent data for `F` and for `F.ulift` relative to `f` are equivalent
-(`Pseudofunctor.ulift.descentDataEquivalence`), compatibly with the functors from the fibres over
-`S` (`Pseudofunctor.ulift.toDescentDataIso`). Hence `F.ulift` is a prestack, respectively a stack,
-for a Grothendieck topology `J` if and only if `F` is (`Pseudofunctor.isPrestack_ulift_iff`,
-`Pseudofunctor.isStack_ulift_iff`).
+For a category $`C`, a pseudofunctor
+$`F \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` and a family of
+morphisms $`f i : X i \longrightarrow S`, the descent data for $`F` and for
+$`\operatorname{ulift}(F)` relative to $`f` are equivalent
+({forward (full := CategoryTheory.Pseudofunctor.ulift.descentDataEquivalence)}`Pseudofunctor.ulift.descentDataEquivalence`),
+compatibly with the functors from the fibres over $`S`
+({forward (full := CategoryTheory.Pseudofunctor.ulift.toDescentDataIso)}`Pseudofunctor.ulift.toDescentDataIso`).
+Hence $`\operatorname{ulift}(F)` is a prestack, respectively a stack, for a Grothendieck topology
+$`J` if and only if $`F` is
+({forward (full := CategoryTheory.Pseudofunctor.isPrestack_ulift_iff)}`Pseudofunctor.isPrestack_ulift_iff`,
+{forward (full := CategoryTheory.Pseudofunctor.isStack_ulift_iff)}`Pseudofunctor.isStack_ulift_iff`).
 
-Strong transformations only relate pseudofunctors with values in the same `Cat.{v', u'}`, so
-`Pseudofunctor.isStack_iff_of_isEquivalence` cannot directly compare `F` with a pseudofunctor
-whose fibres live in larger universes. To transfer the stack property in that situation, one
-compares `F.ulift` with the other pseudofunctor instead, and `isStack_ulift_iff` brings the stack
-property back to `F`.
+Strong transformations only relate pseudofunctors with values in the same
+{forward_lean (ns := CategoryTheory.Pseudofunctor.ulift)}`Cat.{v', u'}`, so
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.StrongTrans")}`CategoryTheory.Pseudofunctor.isStack_iff_of_isEquivalence`
+cannot directly compare $`F` with a pseudofunctor whose fibres live in larger universes. To transfer
+the stack property in that situation, one compares $`\operatorname{ulift}(F)` with the other
+pseudofunctor instead, and
+{forward (full := CategoryTheory.Pseudofunctor.isStack_ulift_iff)}`isStack_ulift_iff` brings the
+stack property back to $`F`.
 
-The descent data, prestacks and stacks are Mathlib's `Pseudofunctor.DescentData`,
-`Pseudofunctor.IsPrestack` and `Pseudofunctor.IsStack`, by Joël Riou and Christian Merten.
+The descent data, prestacks and stacks are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData`,
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack)}`Pseudofunctor.IsPrestack` and
+{name (full := CategoryTheory.Pseudofunctor.IsStack)}`Pseudofunctor.IsStack`, by Joël Riou and
+Christian Merten.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.ulift`: the pseudofunctor with lifted fibres.
-* `CategoryTheory.Pseudofunctor.ulift.descentDataEquivalence`: descent data for `F` and for
-  `F.ulift` are equivalent.
-* `CategoryTheory.Pseudofunctor.isPrestack_ulift_iff`,
-  `CategoryTheory.Pseudofunctor.isStack_ulift_iff`: `F.ulift` is a prestack, respectively a stack,
-  if and only if `F` is.
+* {forward}`CategoryTheory.Pseudofunctor.ulift`: the pseudofunctor with lifted fibres.
+* {forward}`CategoryTheory.Pseudofunctor.ulift.descentDataEquivalence`: descent data for $`F` and
+  for $`\operatorname{ulift}(F)` are equivalent.
+* {forward}`CategoryTheory.Pseudofunctor.isPrestack_ulift_iff`,
+  {forward}`CategoryTheory.Pseudofunctor.isStack_ulift_iff`: $`\operatorname{ulift}(F)` is a
+  prestack, respectively a stack, if and only if $`F` is.
 -/
 
 public section
@@ -60,10 +78,11 @@ section
 variable {B₀ : Type*} [Category B₀] (F : LocallyDiscrete B₀ ⥤ᵖ Cat.{v', u'})
 
 open ULiftHomULiftCategory in
-/-- The pseudofunctor `F` with fibres `ULiftHom.{w} (ULift.{w'} F(b))`: its pullback functors and
-its unit and composition isomorphisms are those of `F`, conjugated by the equivalences
-`ULiftHomULiftCategory.equiv`. In `F.ulift.{w, w'}` the universe `w` lifts the morphisms and `w'`
-the objects, as in `Cat.{max v' w, max u' w'}`. -/
+/-- The pseudofunctor {lean}`F` with fibres
+$`\operatorname{ULiftHom}_{w}(\operatorname{ULift}_{w'}(F(b)))`: its pullback functors and its unit
+and composition isomorphisms are those of {lean}`F`, conjugated by the equivalences
+{name}`ULiftHomULiftCategory.equiv`. In {lean}`F.ulift.{w, w'}` the universe $`w` lifts the
+morphisms and $`w'` the objects, as in {lean}`Cat.{max v' w, max u' w'}`. -/
 @[expose] def ulift : LocallyDiscrete B₀ ⥤ᵖ Cat.{max v' w, max u' w'} :=
   -- A morphism of `ULiftHom (ULift F(b))` is by definition `ULift.up` of a morphism of `F(b)`,
   -- and `(equiv _).functor.map` is `ULift.up`. So each naturality and coherence field below is
@@ -92,25 +111,26 @@ the objects, as in `Cat.{max v' w, max u' w'}`. -/
       (F.mapComp'_hom_app_comp_mapId'_hom_app (𝟙 _).toLoc rfl f.toLoc
         (by rw [← Quiver.Hom.comp_toLoc, Category.comp_id]) ((equiv.{w, w'} _).inverse.obj x)))
 
-/-- The equivalence `ULiftHomULiftCategory.equiv` between a fibre of `F` and the corresponding
-fibre of `F.ulift`. -/
+/-- The equivalence {name}`ULiftHomULiftCategory.equiv` between a fibre of {lean}`F` and the
+corresponding fibre of {lean}`F.ulift`. -/
 abbrev ulift.equivalence (b : LocallyDiscrete B₀) : F.obj b ≌ (F.ulift.{w, w'}).obj b :=
   ULiftHomULiftCategory.equiv.{w, w'} _
 
-/-- The fibre of `F.ulift` over `b` is `ULiftHom.{w} (ULift.{w'} F(b))`. -/
+/-- The fibre of {lean}`F.ulift` over {lean}`b` is
+$`\operatorname{ULiftHom}_{w}(\operatorname{ULift}_{w'}(F(b)))`. -/
 lemma ulift_obj (b : LocallyDiscrete B₀) :
     (F.ulift.{w, w'}).obj b = Cat.of (ULiftHom.{w} (ULift.{w'} (F.obj b))) :=
   rfl
 
-/-- The pullback functors of `F.ulift` are those of `F`, conjugated by the equivalences
-`ulift.equivalence`. -/
+/-- The pullback functors of {lean}`F.ulift` are those of {lean}`F`, conjugated by the equivalences
+{name}`ulift.equivalence`. -/
 @[simp]
 lemma ulift_map_toFunctor {b b' : LocallyDiscrete B₀} (f : b ⟶ b') :
     (F.ulift.{w, w'}.map f).toFunctor = (ulift.equivalence.{w, w'} F b).inverse ⋙
       (F.map f).toFunctor ⋙ (ulift.equivalence.{w, w'} F b').functor :=
   rfl
 
-/-- The unit isomorphisms of `F.ulift` are those of `F`. -/
+/-- The unit isomorphisms of {lean}`F.ulift` are those of {lean}`F`. -/
 @[simp]
 lemma ulift_mapId_hom_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.ulift.{w, w'}).obj b) :
     (F.ulift.{w, w'}.mapId b).hom.toNatTrans.app x = (ulift.equivalence.{w, w'} F b).functor.map
@@ -120,7 +140,7 @@ lemma ulift_mapId_hom_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.ulift.{w
   rw [← F.mapId'_eq_mapId]
   rfl
 
-/-- The inverses of the unit isomorphisms of `F.ulift` are those of `F`. -/
+/-- The inverses of the unit isomorphisms of {lean}`F.ulift` are those of {lean}`F`. -/
 @[simp]
 lemma ulift_mapId_inv_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.ulift.{w, w'}).obj b) :
     (F.ulift.{w, w'}.mapId b).inv.toNatTrans.app x = (ulift.equivalence.{w, w'} F b).functor.map
@@ -128,7 +148,8 @@ lemma ulift_mapId_inv_toNatTrans_app (b : LocallyDiscrete B₀) (x : (F.ulift.{w
   rw [← F.mapId'_eq_mapId]
   rfl
 
-/-- The composition isomorphisms of `F.ulift`, at arbitrary factorizations, are those of `F`. -/
+/-- The composition isomorphisms of {lean}`F.ulift`, at arbitrary factorizations, are those of
+{lean}`F`. -/
 @[simp]
 lemma ulift_mapComp'_hom_toNatTrans_app {b₀ b₁ b₂ : LocallyDiscrete B₀} (f : b₀ ⟶ b₁)
     (g : b₁ ⟶ b₂) (fg : b₀ ⟶ b₂) (h : f ≫ g = fg) (x : (F.ulift.{w, w'}).obj b₀) :
@@ -141,8 +162,8 @@ lemma ulift_mapComp'_hom_toNatTrans_app {b₀ b₁ b₂ : LocallyDiscrete B₀} 
   -- the composite of `f.as` and `g.as`, which is `f ≫ g`.
   rfl
 
-/-- The inverses of the composition isomorphisms of `F.ulift`, at arbitrary factorizations, are
-those of `F`. -/
+/-- The inverses of the composition isomorphisms of {lean}`F.ulift`, at arbitrary factorizations,
+are those of {lean}`F`. -/
 @[simp]
 lemma ulift_mapComp'_inv_toNatTrans_app {b₀ b₁ b₂ : LocallyDiscrete B₀} (f : b₀ ⟶ b₁)
     (g : b₁ ⟶ b₂) (fg : b₀ ⟶ b₂) (h : f ≫ g = fg) (x : (F.ulift.{w, w'}).obj b₀) :
@@ -161,8 +182,8 @@ section Descent
 
 variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'})
 
-/-- The pullback `LocallyDiscreteOpToCat.pullHom` of a morphism for `F.ulift` is the pullback of
-the underlying morphism for `F`. -/
+/-- The pullback {name}`LocallyDiscreteOpToCat.pullHom` of a morphism for {lean}`F.ulift` is the
+pullback of the underlying morphism for {lean}`F`. -/
 lemma ulift_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : (F.ulift.{w, w'}).obj (.mk (op X₁))⦄
     ⦃M₂ : (F.ulift.{w, w'}).obj (.mk (op X₂))⦄ ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
     (φ : ((F.ulift.{w, w'}).map f₁.op.toLoc).toFunctor.obj M₁ ⟶
@@ -181,8 +202,8 @@ variable {ι : Type t} {S : C} {X : ι → C} (f : ∀ i, X i ⟶ S)
 
 namespace ulift
 
-/-- A descent datum for `F` gives a descent datum for `F.ulift`, with the lifted objects and
-compatibility morphisms. -/
+/-- A descent datum for {lean}`F` gives a descent datum for {lean}`F.ulift`, with the lifted objects
+and compatibility morphisms. -/
 @[expose, simps]
 def descentDataFunctor : F.DescentData f ⥤ (F.ulift.{w, w'}).DescentData f where
   obj D :=
@@ -203,8 +224,8 @@ def descentDataFunctor : F.DescentData f ⥤ (F.ulift.{w, w'}).DescentData f whe
         ((congrArg (equivalence.{w, w'} F _).functor.map (φ.comm q f₁ f₂ hf₁ hf₂)).trans
           (Functor.map_comp _ _ _)) }
 
-/-- A descent datum for `F.ulift` gives a descent datum for `F`, with the underlying objects and
-compatibility morphisms. -/
+/-- A descent datum for {lean}`F.ulift` gives a descent datum for {lean}`F`, with the underlying
+objects and compatibility morphisms. -/
 @[expose, simps]
 def descentDataInverse : (F.ulift.{w, w'}).DescentData f ⥤ F.DescentData f where
   obj D :=
@@ -225,7 +246,8 @@ def descentDataInverse : (F.ulift.{w, w'}).DescentData f ⥤ F.DescentData f whe
         ((congrArg (equivalence.{w, w'} F _).inverse.map (φ.comm q f₁ f₂ hf₁ hf₂)).trans
           (Functor.map_comp _ _ _)) }
 
-/-- Descent data for `F` and for `F.ulift` relative to a family of morphisms are equivalent. -/
+/-- Descent data for {lean}`F` and for {lean}`F.ulift` relative to a family of morphisms are
+equivalent. -/
 @[expose, simps]
 def descentDataEquivalence : F.DescentData f ≌ (F.ulift.{w, w'}).DescentData f where
   functor := descentDataFunctor F f
@@ -236,8 +258,8 @@ def descentDataEquivalence : F.DescentData f ≌ (F.ulift.{w, w'}).DescentData f
     ext; exact (Category.comp_id _).trans (Category.id_comp _).symm
   functor_unitIso_comp _ := by ext; exact Category.id_comp _
 
-/-- The equivalence `ulift.descentDataEquivalence` is compatible with the functors from the
-fibres over `S` to descent data, through the identities of the lifted objects. -/
+/-- The equivalence {name}`ulift.descentDataEquivalence` is compatible with the functors from the
+fibres over {lean}`S` to descent data, through the identities of the lifted objects. -/
 def toDescentDataIso :
     F.toDescentData f ⋙ (descentDataEquivalence.{w, w'} F f).functor ≅
       (equivalence.{w, w'} F _).functor ⋙ (F.ulift.{w, w'}).toDescentData f :=
@@ -261,8 +283,8 @@ end ulift
 
 variable {F f}
 
-/-- The functor from the fibre of `F.ulift` over `S` to descent data relative to `f` is fully
-faithful if and only if that of `F` is. -/
+/-- The functor from the fibre of {lean}`F.ulift` over {lean}`S` to descent data relative to
+{lean}`f` is fully faithful if and only if that of {lean}`F` is. -/
 lemma nonempty_fullyFaithful_toDescentData_ulift_iff :
     Nonempty ((F.ulift.{w, w'}).toDescentData f).FullyFaithful ↔
       Nonempty (F.toDescentData f).FullyFaithful := by
@@ -278,8 +300,8 @@ lemma nonempty_fullyFaithful_toDescentData_ulift_iff :
         (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight e.counitIso _ ≪≫
         Functor.leftUnitor _)
 
-/-- The functor from the fibre of `F.ulift` over `S` to descent data relative to `f` is an
-equivalence if and only if that of `F` is. -/
+/-- The functor from the fibre of {lean}`F.ulift` over {lean}`S` to descent data relative to
+{lean}`f` is an equivalence if and only if that of {lean}`F` is. -/
 lemma isEquivalence_toDescentData_ulift_iff :
     ((F.ulift.{w, w'}).toDescentData f).IsEquivalence ↔ (F.toDescentData f).IsEquivalence := by
   let e := ulift.equivalence.{w, w'} F (.mk (op S))
@@ -293,13 +315,14 @@ lemma isEquivalence_toDescentData_ulift_iff :
 
 variable (F)
 
-/-- `F.ulift` satisfies the descent of morphisms along a presieve if and only if `F` does. -/
+/-- {lean}`F.ulift` satisfies the descent of morphisms along a presieve if and only if {lean}`F`
+does. -/
 lemma isPrestackFor_ulift_iff (R : Presieve S) :
     (F.ulift.{w, w'}).IsPrestackFor R ↔ F.IsPrestackFor R := by
   simp only [isPrestackFor_iff]
   exact nonempty_fullyFaithful_toDescentData_ulift_iff
 
-/-- `F.ulift` has effective descent along a presieve if and only if `F` does. -/
+/-- {lean}`F.ulift` has effective descent along a presieve if and only if {lean}`F` does. -/
 lemma isStackFor_ulift_iff (R : Presieve S) :
     (F.ulift.{w, w'}).IsStackFor R ↔ F.IsStackFor R := by
   simp only [isStackFor_iff]
@@ -307,15 +330,15 @@ lemma isStackFor_ulift_iff (R : Presieve S) :
 
 variable {J : GrothendieckTopology C}
 
-/-- `F.ulift` is a prestack for `J` if and only if `F` is. -/
+/-- {lean}`F.ulift` is a prestack for {lean}`J` if and only if {lean}`F` is. -/
 theorem isPrestack_ulift_iff : (F.ulift.{w, w'}).IsPrestack J ↔ F.IsPrestack J :=
   ⟨fun _ ↦ .of_isPrestackFor fun _ R hR ↦
       (isPrestackFor_ulift_iff F R.arrows).1 ((F.ulift.{w, w'}).isPrestackFor' R hR),
     fun _ ↦ .of_isPrestackFor fun _ R hR ↦
       (isPrestackFor_ulift_iff F R.arrows).2 (F.isPrestackFor' R hR)⟩
 
-/-- **Lifting the universes of the fibres preserves stacks**: `F.ulift` is a stack for `J` if
-and only if `F` is. -/
+/-- *Lifting the universes of the fibres preserves stacks*: {lean}`F.ulift` is a stack for {lean}`J`
+if and only if {lean}`F` is. -/
 theorem isStack_ulift_iff : (F.ulift.{w, w'}).IsStack J ↔ F.IsStack J :=
   ⟨fun _ ↦ .of_isStackFor fun _ R hR ↦
       (isStackFor_ulift_iff F R.arrows).1 ((F.ulift.{w, w'}).isStackFor' R hR),

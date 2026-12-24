@@ -17,6 +17,8 @@ import TauCeti.CategoryTheory.Simple.Basic
 import TauCeti.CategoryTheory.Subobject.IndependentCoproduct
 import TauCeti.CategoryTheory.Subobject.Limits
 
+set_option doc.verso true
+
 /-!
 # Semisimple objects in abelian categories
 
@@ -25,15 +27,15 @@ coproduct of simple objects if and only if its subobject lattice is complemented
 supremum-independent family of subobjects embeds as a coproduct, by exactness of the
 filtered colimit of finite subsums.
 
-If the simple subobjects of each member of a detecting family have least upper bound `⊤`,
+If the simple subobjects of each member of a detecting family have least upper bound $`\top`,
 then so do the simple subobjects of every object: pulling an upper bound of the simple
 subobjects back along a map from a member of the family gives an upper bound of the simple
-subobjects of that member. The statement uses `IsLUB` rather than `sSup`, so it needs no
+subobjects of that member. The statement uses {name}`IsLUB` rather than {name}`sSup`, so it needs no
 complete lattice structure on subobjects.
 
-See B. Mitchell, *Rings with several objects*, §4, p. 19, for semisimple objects defined
+See B. Mitchell, _Rings with several objects_, §4, p. 19, for semisimple objects defined
 by coproduct decompositions. The ring-module criterion is in R. Wisbauer,
-*Foundations of Module and Ring Theory*, §§20.1–20.2.
+_Foundations of Module and Ring Theory_, §§20.1–20.2.
 -/
 
 public section
@@ -48,8 +50,8 @@ open CategoryTheory.Subobject
 
 variable {D : Type u} [Category.{v} D] {X : D}
 
-/-- If the simple subobjects of each member of a detecting family have least upper bound `⊤`,
-then the simple subobjects of every object have least upper bound `⊤`. -/
+/-- If the simple subobjects of each member of a detecting family have least upper bound $`\top`,
+then the simple subobjects of every object have least upper bound $`\top`. -/
 theorem _root_.CategoryTheory.ObjectProperty.IsDetecting.isLUB_atoms
     [Preadditive D] [HasZeroObject D] [HasKernels D] [HasImages D] [HasPullbacks D]
     {P : ObjectProperty D} (hP : P.IsDetecting)

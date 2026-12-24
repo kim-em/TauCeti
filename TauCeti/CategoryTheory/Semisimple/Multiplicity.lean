@@ -9,23 +9,34 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.Semisimple.Basic
 public import TauCeti.CategoryTheory.Simple.Classes
 public import Mathlib.Data.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicities in finite simple decompositions
 
 The simple multiplicities of an object in a finite semisimple abelian category form a finitely
-supported function on `SimpleClasses C`. They count summands up to isomorphism, independently of
-the chosen decomposition. No coefficient field, splitness, or finiteness of the endomorphism
-division rings is required. Equal multiplicities characterize isomorphic objects, and the
-multiplicities are additive on binary biproducts and vanish exactly on zero objects. A simple
-object has nonzero multiplicity precisely when it maps nontrivially into the given object.
+supported function on {name (full := TauCeti.SimpleClasses)}`SimpleClasses` of $`C`. They count
+summands up to isomorphism, independently of the chosen decomposition. No coefficient field,
+splitness, or finiteness of the endomorphism division rings is required. Equal multiplicities
+characterize isomorphic objects, and the multiplicities are additive on binary biproducts and vanish
+exactly on zero objects. A simple object has nonzero multiplicity precisely when it maps
+nontrivially into the given object.
 
-Uniqueness uses Mathlib's `HomOrthogonal.equiv_of_iso`: Schur's lemma makes the chosen simple
-representatives hom orthogonal and their endomorphism rings division rings. For an object in
-`IsFiniteSemisimpleCategory C`, the chosen simple decomposition of a simple object has a unique
-summand (`uniqueChosenSimpleIndex`), and `chosenSimpleDecompIso` identifies that simple object
-with the chosen representative of its summand's class (`classOf_chosenSimpleFamily`,
-`chosenSimpleDecompIso_hom`, `chosenSimpleDecompIso_inv`).
+Uniqueness uses Mathlib's
+{name (full := CategoryTheory.HomOrthogonal.equiv_of_iso)}`HomOrthogonal.equiv_of_iso`: Schur's
+lemma makes the chosen simple representatives hom orthogonal and their endomorphism rings division
+rings. For an object in
+{name (full := TauCeti.IsFiniteSemisimpleCategory)}`IsFiniteSemisimpleCategory` of $`C`, the chosen
+simple decomposition of a simple object has a unique summand
+({forward (full := TauCeti.IsFiniteSemisimpleCategory.uniqueChosenSimpleIndex)}`uniqueChosenSimpleIndex`),
+and
+{forward (full := TauCeti.IsFiniteSemisimpleCategory.chosenSimpleDecompIso)}`chosenSimpleDecompIso`
+identifies that simple object with the chosen representative of its summand's class
+({forward (full := TauCeti.IsFiniteSemisimpleCategory.classOf_chosenSimpleFamily)}`classOf_chosenSimpleFamily`,
+{forward (full := TauCeti.IsFiniteSemisimpleCategory.chosenSimpleDecompIso_hom)}`chosenSimpleDecompIso_hom`,
+{forward (full := TauCeti.IsFiniteSemisimpleCategory.chosenSimpleDecompIso_inv)}`chosenSimpleDecompIso_inv`).
 -/
 
 public section
@@ -246,30 +257,31 @@ theorem simpleMultiplicities_apply_classOf_ne_zero_iff (X S : C) [Simple S] :
 
 namespace IsFiniteSemisimpleCategory
 
-/-- For a simple object `S`, the chosen simple decomposition of `S` has a unique index. -/
+/-- For a simple object {lean}`S`, the chosen simple decomposition of {lean}`S` has a unique index.
+-/
 instance uniqueChosenSimpleIndex (S : C) [Simple S] : Unique (chosenSimpleIndex S) :=
   (exists_equiv_of_iso_biproduct_simples (chosenSimpleFamily S)
     (fun _ : Unit ↦ S) ((chosenSimpleIso S).symm ≪≫
       (biproductUniqueIso (fun _ : Unit ↦ S)).symm)).choose.unique
 
-/-- For a simple object `S`, the decomposition projection and inclusion at the unique index of its
-chosen simple decomposition form an isomorphism
-`S ≅ (SimpleClasses.classOf (chosenSimpleFamily S default)).repr`. -/
+/-- For a simple object {lean}`S`, the decomposition projection and inclusion at the unique index of
+its chosen simple decomposition form an isomorphism
+{lean}`S ≅ (SimpleClasses.classOf (chosenSimpleFamily S default)).repr`. -/
 def chosenSimpleDecompIso (S : C) [Simple S] :
     S ≅ (SimpleClasses.classOf (chosenSimpleFamily S default)).repr :=
   chosenSimpleIso S ≪≫ biproductUniqueIso (chosenSimpleFamily S) ≪≫
     (SimpleClasses.classOfReprIso _).symm
 
-/-- The unique simple summand in the chosen simple decomposition of a simple object `S` has
-the same simple class as `S`. -/
+/-- The unique simple summand in the chosen simple decomposition of a simple object {lean}`S` has
+the same simple class as {lean}`S`. -/
 @[simp]
 theorem classOf_chosenSimpleFamily (S : C) [Simple S] :
     SimpleClasses.classOf (chosenSimpleFamily S default) = SimpleClasses.classOf S :=
   (SimpleClasses.classOf_eq_iff_nonempty_iso _ _).2
     ⟨(SimpleClasses.classOfReprIso _).symm ≪≫ (chosenSimpleDecompIso S).symm⟩
 
-/-- The forward morphism of `chosenSimpleDecompIso` is the decomposition projection at the unique
-index. -/
+/-- The forward morphism of {name}`chosenSimpleDecompIso` is the decomposition projection at the
+unique index. -/
 @[simp]
 theorem chosenSimpleDecompIso_hom (S : C) [Simple S] :
     (chosenSimpleDecompIso S).hom =
@@ -280,8 +292,8 @@ theorem chosenSimpleDecompIso_hom (S : C) [Simple S] :
   simp only [Finset.univ_unique, limitBiconeOfUnique_bicone_ι, Finset.sum_singleton, eqToHom_refl]
   exact Category.comp_id _
 
-/-- The inverse morphism of `chosenSimpleDecompIso` is the decomposition inclusion at the unique
-index. -/
+/-- The inverse morphism of {name}`chosenSimpleDecompIso` is the decomposition inclusion at the
+unique index. -/
 @[simp]
 theorem chosenSimpleDecompIso_inv (S : C) [Simple S] :
     (chosenSimpleDecompIso S).inv =

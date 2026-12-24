@@ -12,30 +12,37 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.Category.Preorder
 import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Algebra.Homology.ShortComplex.Ab
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris exactness for preorder functors
 
-For a functor `F : P ⥤ AddCommGrpCat` from a preorder `P` and a commutative square
-`a ≤ b₁ ≤ c`, `a ≤ b₂ ≤ c` in `P`, this file defines the pointwise exactness predicate
-`CategoryTheory.Functor.IsMayerVietorisExact F l₁ l₂ h₁ h₂` and proves its equivalence with
-exactness of the canonical short complex `(F.map_commSq …).shortComplex'`
-(`CategoryTheory.Functor.shortExact_map_commSq_shortComplex'_iff`).
+For a functor $`F` into {name}`AddCommGrpCat` from a preorder $`P` and a commutative square
+$`a \le b_1 \le c`, $`a \le b_2 \le c` in $`P`, this file defines the pointwise exactness predicate
+{forward}`CategoryTheory.Functor.IsMayerVietorisExact` F l₁ l₂ h₁ h₂ and proves its equivalence with
+exactness of the canonical short complex {name}`CategoryTheory.CommSq.shortComplex'` of the square
+{name}`CategoryTheory.Functor.map_commSq` for $`F`
+({forward}`CategoryTheory.Functor.shortExact_map_commSq_shortComplex'_iff`).
 
 ## Main definitions
 
-* `CategoryTheory.Functor.IsMayerVietorisExact`: pointwise exactness of
-  `0 → F a → F b₁ × F b₂ → F c → 0` for a functor `F : P ⥤ AddCommGrpCat` from a preorder.
+* {forward}`CategoryTheory.Functor.IsMayerVietorisExact`: pointwise exactness of
+  $`0 \to F a \to F b_1 \times F b_2 \to F c \to 0` for a functor $`F` into {name}`AddCommGrpCat`
+  from a preorder.
 
 ## Main results
 
-* `CategoryTheory.Functor.shortExact_map_commSq_shortComplex'_iff`:
-  `(F.map_commSq …).shortComplex'.ShortExact` is equivalent to `IsMayerVietorisExact`.
+* {forward}`CategoryTheory.Functor.shortExact_map_commSq_shortComplex'_iff`:
+  {name}`CategoryTheory.ShortComplex.ShortExact` for the {name}`CategoryTheory.CommSq.shortComplex'`
+  of the square {name}`CategoryTheory.Functor.map_commSq` for $`F` is equivalent to
+  {forward (full := CategoryTheory.Functor.IsMayerVietorisExact)}`IsMayerVietorisExact`.
 
 ## Provenance
 
-Adapted from `New.Variety.IsMayerVietorisExact` in
-`src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean` of `grh-lean`
+Adapted from the source's structure New.Variety.IsMayerVietorisExact in
+the source file src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -45,21 +52,22 @@ namespace CategoryTheory.Functor
 
 universe u v
 
-/-- Exactness of the Mayer–Vietoris sequence `0 → F a → F b₁ × F b₂ → F c → 0` for a functor
-`F : P ⥤ AddCommGrpCat` from a preorder `P` and `a ≤ b₁ ≤ c`, `a ≤ b₂ ≤ c`. -/
+/-- Exactness of the Mayer–Vietoris sequence $`0 \to F a \to F b_1 \times F b_2 \to F c \to 0` for a
+functor {lean}`F : P ⥤ AddCommGrpCat` from a preorder {lean}`P` and $`a \le b_1 \le c`,
+$`a \le b_2 \le c`. -/
 structure IsMayerVietorisExact {P : Type v} [Preorder P] (F : P ⥤ AddCommGrpCat.{u})
     {a b₁ b₂ c : P} (l₁ : a ≤ b₁) (l₂ : a ≤ b₂) (h₁ : b₁ ≤ c) (h₂ : b₂ ≤ c) : Prop where
-  /-- Injectivity on the left: an element vanishing in `F b₁` and `F b₂` is zero. -/
+  /-- Injectivity on the left: an element vanishing in $`F b_1` and $`F b_2` is zero. -/
   eq_zero (f : F.obj a) (hf₁ : F.map l₁.hom f = 0) (hf₂ : F.map l₂.hom f = 0) : f = 0
-  /-- Exactness in the middle: compatible elements of `F b₁` and `F b₂` come from `F a`. -/
+  /-- Exactness in the middle: compatible elements of $`F b_1` and $`F b_2` come from $`F a`. -/
   exists_glue (x : F.obj b₁) (y : F.obj b₂) (hxy : F.map h₁.hom x = F.map h₂.hom y) :
     ∃ f : F.obj a, F.map l₁.hom f = x ∧ F.map l₂.hom f = y
-  /-- Surjectivity on the right: every element of `F c` is a difference. -/
+  /-- Surjectivity on the right: every element of $`F c` is a difference. -/
   exists_eq_sub (z : F.obj c) :
     ∃ (x : F.obj b₁) (y : F.obj b₂), z = F.map h₁.hom x - F.map h₂.hom y
 
-/-- Under `biprodIsoProd`, the left map of the Mayer–Vietoris short complex is
-`z ↦ (F.map l₁.hom z, F.map l₂.hom z)`. -/
+/-- Under {name}`AddCommGrpCat.biprodIsoProd`, the left map of the Mayer–Vietoris short complex is
+{lean}`fun z => (F.map l₁.hom z, F.map l₂.hom z)`. -/
 private theorem map_commSq_shortComplex'_f_apply {P : Type v} [Preorder P]
     (F : P ⥤ AddCommGrpCat.{u}) {a b₁ b₂ c : P}
     (l₁ : a ≤ b₁) (l₂ : a ≤ b₂) (h₁ : b₁ ≤ c) (h₂ : b₂ ≤ c) (z : F.obj a) :
@@ -80,8 +88,8 @@ private theorem map_commSq_shortComplex'_f_apply {P : Type v} [Preorder P]
   · simpa [S, e, AddCommGrpCat.biprodIsoProd_inv_comp_snd] using
       hproj Limits.biprod.snd (by simp [S, CommSq.shortComplex'])
 
-/-- Under `biprodIsoProd`, the right map of the Mayer–Vietoris short complex is
-`(x, y) ↦ F.map h₁.hom x - F.map h₂.hom y`. -/
+/-- Under {name}`AddCommGrpCat.biprodIsoProd`, the right map of the Mayer–Vietoris short complex is
+{lean}`fun ((x, y) : F.obj b₁ × F.obj b₂) => F.map h₁.hom x - F.map h₂.hom y`. -/
 private theorem map_commSq_shortComplex'_g_apply {P : Type v} [Preorder P]
     (F : P ⥤ AddCommGrpCat.{u}) {a b₁ b₂ c : P}
     (l₁ : a ≤ b₁) (l₂ : a ≤ b₂) (h₁ : b₁ ≤ c) (h₂ : b₂ ≤ c) (p : F.obj b₁ × F.obj b₂) :
@@ -99,8 +107,9 @@ private theorem map_commSq_shortComplex'_g_apply {P : Type v} [Preorder P]
   have h := congrArg (fun φ : AddCommGrpCat.of (F.obj b₁ × F.obj b₂) ⟶ F.obj c ↦ φ p) hcomp
   simpa [S, e, ConcreteCategory.comp_apply, sub_eq_add_neg] using h
 
-/-- The Mayer–Vietoris short complex `(F.map_commSq …).shortComplex'` of a preorder square is
-short exact if and only if `IsMayerVietorisExact` holds. -/
+/-- The Mayer–Vietoris short complex of a preorder square, that is {name}`CommSq.shortComplex'`
+applied to the image of the square under {name}`Functor.map_commSq`, is short exact if and only if
+{name}`IsMayerVietorisExact` holds. -/
 theorem shortExact_map_commSq_shortComplex'_iff {P : Type v} [Preorder P]
     (F : P ⥤ AddCommGrpCat.{u}) {a b₁ b₂ c : P}
     (l₁ : a ≤ b₁) (l₂ : a ≤ b₂) (h₁ : b₁ ≤ c) (h₂ : b₂ ≤ c) :

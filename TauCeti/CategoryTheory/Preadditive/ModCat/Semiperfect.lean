@@ -15,56 +15,63 @@ import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Uniqueness
 import TauCeti.CategoryTheory.Preadditive.ModCat.Projective.Cover
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 import TauCeti.CategoryTheory.Preadditive.Projective.Semiperfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over semiperfect preadditive categories
 
-A preadditive category `C` is semiperfect (`TauCeti.IsSemiperfectCategory`) when every endomorphism
-ring `End X` is semiperfect. Through Yoneda, `End X` is the endomorphism ring of the representable
-module `Hom(-, X)`, so this is a statement about the finitely generated projective modules over
-`C`, and it can be read off from them in three ways:
+A preadditive category $`C` is semiperfect ({name}`TauCeti.IsSemiperfectCategory`) when every
+endomorphism ring $`\operatorname{End} X` is semiperfect. Through Yoneda, $`\operatorname{End} X` is
+the endomorphism ring of the representable module $`\operatorname{Hom}(-, X)`, so this is a
+statement about the finitely generated projective modules over $`C`, and it can be read off from
+them in three ways:
 
-* every representable `Hom(-, X)` is a finite biproduct of projective modules with local
-  endomorphism rings (`TauCeti.ModCat.isSemiperfectCategory_iff_forall_exists_iso_biproduct`);
-* the category `proj C` of finitely generated projective modules is Krull-Schmidt
-  (`TauCeti.ModCat.isSemiperfectCategory_iff_isKrullSchmidt_proj`);
-* every simple module has a projective cover, and conversely this makes `C` semiperfect; equally,
+* every representable $`\operatorname{Hom}(-, X)` is a finite biproduct of projective modules with
+  local endomorphism rings
+  ({forward}`TauCeti.ModCat.isSemiperfectCategory_iff_forall_exists_iso_biproduct`);
+* the category $`\operatorname{proj}(C)` of finitely generated projective modules is Krull-Schmidt
+  ({forward}`TauCeti.ModCat.isSemiperfectCategory_iff_isKrullSchmidt_proj`);
+* every simple module has a projective cover, and conversely this makes $`C` semiperfect; equally,
   every finitely generated module has a projective cover
-  (`TauCeti.ModCat.isSemiperfectCategory_tfae`).
+  ({forward}`TauCeti.ModCat.isSemiperfectCategory_tfae`).
 
-For the second characterization, a finitely generated projective module is a retract of a finite
-sum of representables, hence of a finite biproduct of modules with local endomorphism rings, and
-such retracts are again finite biproducts of modules with local endomorphism rings
-(`TauCeti.exists_iso_biproduct_of_retract`, as idempotents split in `Mod C`). For the third, a
-finitely generated module whose simple quotients have projective covers has a projective cover by
-a finite biproduct of modules with local endomorphism rings
-(`TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`). Applied to a
-representable module, which is projective and so is its own projective cover, this decomposes it
-as in the first characterization.
+For the second characterization, a finitely generated projective module is a retract of a finite sum
+of representables, hence of a finite biproduct of modules with local endomorphism rings, and such
+retracts are again finite biproducts of modules with local endomorphism rings
+({name}`TauCeti.exists_iso_biproduct_of_retract`, as idempotents split in {forward_lean}`Mod C`).
+For the third, a finitely generated module whose simple quotients have projective covers has a
+projective cover by a finite biproduct of modules with local endomorphism rings
+({name}`TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`). Applied to a
+representable module, which is projective and so is its own projective cover, this decomposes it as
+in the first characterization.
 
-All modules take values in the morphism universe of `C`, the universe of Yoneda.
+All modules take values in the morphism universe of $`C`, the universe of Yoneda.
 
 ## Main results
 
-* `TauCeti.ModCat.isSemiperfectCategory_iff_forall_exists_iso_biproduct`: `C` is semiperfect iff
-  every representable is a finite biproduct of projectives with local endomorphism rings.
-* `TauCeti.ModCat.isSemiperfectCategory_iff_isKrullSchmidt_proj`: `C` is semiperfect iff `proj C`
-  is Krull-Schmidt.
-* `TauCeti.ModCat.hasProjectiveCover_of_simple`: over a semiperfect category every simple module
-  has a projective cover.
-* `TauCeti.ModCat.isSemiperfectCategory_tfae`: `C` is semiperfect iff every representable is a
-  finite biproduct of projectives with local endomorphism rings, iff every finitely generated
-  module has a projective cover, iff every simple module has a projective cover, iff `proj C` is
-  Krull-Schmidt.
+* {forward}`TauCeti.ModCat.isSemiperfectCategory_iff_forall_exists_iso_biproduct`: $`C` is
+  semiperfect iff every representable is a finite biproduct of projectives with local endomorphism
+  rings.
+* {forward}`TauCeti.ModCat.isSemiperfectCategory_iff_isKrullSchmidt_proj`: $`C` is semiperfect iff
+  $`\operatorname{proj}(C)` is Krull-Schmidt.
+* {forward}`TauCeti.ModCat.hasProjectiveCover_of_simple`: over a semiperfect category every simple
+  module has a projective cover.
+* {forward}`TauCeti.ModCat.isSemiperfectCategory_tfae`: $`C` is semiperfect iff every representable
+  is a finite biproduct of projectives with local endomorphism rings, iff every finitely generated
+  module has a projective cover, iff every simple module has a projective cover, iff
+  $`\operatorname{proj}(C)` is Krull-Schmidt.
 
 ## References
 
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Lemma 3.6, Proposition 4.1 and Corollary 4.4. The construction of covers of simple
   modules uses a representable in place of the regular module.
-* D. Simson, *On pure global dimension of locally finitely presented Grothendieck categories*,
-  Fund. Math. 96 (1977), 91–116, Theorem 5.6, p. 110, gives the semiperfectness criterion for
-  covariant modules over a small additive category. Here `ModCat C` uses contravariant modules.
+* D. Simson, _On pure global dimension of locally finitely presented Grothendieck categories_, Fund.
+  Math. 96 (1977), 91–116, Theorem 5.6, p. 110, gives the semiperfectness criterion for covariant
+  modules over a small additive category. Here {forward}`CategoryTheory.ModCat` of $`C` uses
+  contravariant modules.
 -/
 
 public section
@@ -77,9 +84,9 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **Representables over a semiperfect category**: `C` is semiperfect exactly when every
-representable module `Hom(-, X)` is a finite biproduct of projective modules with local
-endomorphism rings. -/
+/-- *Representables over a semiperfect category*: {lean}`C` is semiperfect exactly when every
+representable module $`\operatorname{Hom}(-, X)` is a finite biproduct of projective modules with
+local endomorphism rings. -/
 theorem isSemiperfectCategory_iff_forall_exists_iso_biproduct :
     IsSemiperfectCategory C ↔ ∀ X : C, ∃ (n : ℕ) (P : Fin n → ModCat.{v} C),
       (∀ i, Projective (P i)) ∧ (∀ i, IsLocalRing (End (P i))) ∧
@@ -91,8 +98,8 @@ theorem isSemiperfectCategory_iff_forall_exists_iso_biproduct :
     have := isSemiperfectRing_end_of_iso_biproduct P hP φ
     exact ((Functor.FullyFaithful.ofFullyFaithful (yoneda C)).ringEquivEnd X).symm.isSemiperfectRing
 
-/-- **Finitely generated projectives over a semiperfect category**: `C` is semiperfect exactly when
-the category `proj C` of finitely generated projective modules is Krull-Schmidt. -/
+/-- *Finitely generated projectives over a semiperfect category*: {lean}`C` is semiperfect exactly
+when the category {lean}`proj C` of finitely generated projective modules is Krull-Schmidt. -/
 theorem isSemiperfectCategory_iff_isKrullSchmidt_proj :
     IsSemiperfectCategory C ↔ IsKrullSchmidt (proj C).FullSubcategory := by
   refine ⟨fun h ↦ (proj C).isKrullSchmidt_fullSubcategory_of_exists_iso_biproduct
@@ -122,14 +129,14 @@ theorem hasProjectiveCover_of_simple [IsSemiperfectCategory C] (S : ModCat.{v} C
   obtain ⟨P, ⟨r⟩, p, hp⟩ := exists_retract_isEssentialEpi_of_ne_zero hf
   exact (hasProjectiveCover_iff S).2 ⟨P, p, r.projective, hp⟩
 
-/-- **Semiperfect categories by projective covers.** For a preadditive category `C`, the following
-are equivalent:
-1. `C` is semiperfect: every `End X` is a semiperfect ring;
-2. every representable module `Hom(-, X)` is a finite biproduct of projective modules with local
-   endomorphism rings;
+/-- *Semiperfect categories by projective covers.* For a preadditive category {lean}`C`, the
+following are equivalent:
+1. {lean}`C` is semiperfect: every $`\operatorname{End} X` is a semiperfect ring;
+2. every representable module $`\operatorname{Hom}(-, X)` is a finite biproduct of projective
+   modules with local endomorphism rings;
 3. every finitely generated module has a projective cover;
 4. every simple module has a projective cover;
-5. the category `proj C` of finitely generated projective modules is Krull-Schmidt. -/
+5. the category {lean}`proj C` of finitely generated projective modules is Krull-Schmidt. -/
 theorem isSemiperfectCategory_tfae : List.TFAE [
     IsSemiperfectCategory C,
     ∀ X : C, ∃ (n : ℕ) (P : Fin n → ModCat.{v} C), (∀ i, Projective (P i)) ∧

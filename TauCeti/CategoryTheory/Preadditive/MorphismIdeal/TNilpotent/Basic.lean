@@ -9,13 +9,15 @@ public import TauCeti.CategoryTheory.Functor.OfSequence
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.OneSided
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Mul
 
+set_option doc.verso true
+
 /-!
 # T-nilpotent left morphism ideals
 
 A left morphism ideal is T-nilpotent if every sequence of its arrows has a zero
 initial composite. Nilpotent two-sided ideals satisfy this condition, and the
 endomorphisms in any T-nilpotent left ideal are nilpotent. See D. Simson,
-*On pure global dimension of locally finitely presented Grothendieck categories*,
+_On pure global dimension of locally finitely presented Grothendieck categories_,
 Fund. Math. 96 (1977), the definition preceding Lemma 5.3, with arrows reversed.
 -/
 
@@ -28,7 +30,7 @@ namespace TauCeti.LeftMorphismIdeal
 variable {C : Type*} [Category* C] [Preadditive C]
 
 /-- A left morphism ideal is T-nilpotent if every sequence of its arrows
-`c₀ ⟶ c₁ ⟶ ⋯` has a zero initial composite. -/
+$`c_0 \longrightarrow c_1 \longrightarrow \cdots` has a zero initial composite. -/
 def IsTNilpotent (I : LeftMorphismIdeal C) : Prop :=
   ∀ (c : ℕ → C) (f : ∀ i, c i ⟶ c (i + 1)), (∀ i, f i ∈ I.hom (c i) (c (i + 1))) →
     ∃ n : ℕ, (Functor.ofSequence f).map (homOfLE (Nat.zero_le n)) = 0

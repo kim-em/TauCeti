@@ -8,27 +8,32 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
 public import TauCeti.CategoryTheory.Sites.Descent.Pi
 public import TauCeti.CategoryTheory.Sites.Grothendieck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of gerbes
 
-Let `F i`, for `i : I`, be a family of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` on a site
-`(C, J)` and `TauCeti.Stack.pi F` their product, whose fibre over `U` is the product of the fibres
-of the `F i`. When `I` is finite and every `F i` is a gerbe, so is the product
-(`TauCeti.Stack.pi.isGerbe`): objects and isomorphisms exist on the intersection of the finitely
-many covering sieves on which they exist for the factors. In particular the terminal pseudofunctor,
-the product of the empty family, is a gerbe (`TauCeti.Stack.terminal.isGerbe`). The intersection
-of infinitely many covering sieves need not be covering, which is why `I` is finite here.
+Let $`F(i)`, for $`i : I`, be a family of pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{op})` to $`\operatorname{Cat}` on a site $`(C, J)` and
+{forward}`TauCeti.Stack.pi` of the family $`F` their product, whose fibre over $`U` is the product
+of the fibres of the $`F(i)`. When $`I` is finite and every $`F(i)` is a gerbe, so is the product
+({forward}`TauCeti.Stack.pi.isGerbe`): objects and isomorphisms exist on the intersection of the
+finitely many covering sieves on which they exist for the factors. In particular the terminal
+pseudofunctor, the product of the empty family, is a gerbe
+({forward}`TauCeti.Stack.terminal.isGerbe`). The intersection of infinitely many covering sieves
+need not be covering, which is why $`I` is finite here.
 
 Bandings of the factors induce a banding of the product
-(`CategoryTheory.Pseudofunctor.AbelianBanding.pi`, in
-`TauCeti.CategoryTheory.Sites.Descent.Banding.Product`), so products of banded gerbes are banded
-gerbes.
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.Banding.Product")}`CategoryTheory.Pseudofunctor.AbelianBanding.pi`,
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Banding.Product`), so products of banded
+gerbes are banded gerbes.
 
 ## Main declarations
 
-* `TauCeti.Stack.pi.isGerbe`: the product of a finite family of gerbes is a gerbe.
-* `TauCeti.Stack.terminal.isGerbe`: the terminal pseudofunctor is a gerbe.
+* {forward}`TauCeti.Stack.pi.isGerbe`: the product of a finite family of gerbes is a gerbe.
+* {forward}`TauCeti.Stack.terminal.isGerbe`: the terminal pseudofunctor is a gerbe.
 
 ## References
 

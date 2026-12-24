@@ -8,41 +8,56 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Component.Center
 public import TauCeti.CategoryTheory.Sites.Descent.BandFixtures.Constant
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Central sections of a constant diagram of disjoint copies of `B G`
+# Central sections of a constant diagram of disjoint copies of $`B G`
 
-For a type `I` and a commutative group `G`, consider the constant pseudofunctor on a category `C`
-with fibre the groupoid `Discrete I × SingleObj G`: `I` disjoint copies of the one-object groupoid
-`B G`. Its central sections over every `U` are the profiles `I → G`
-(`BandFixtures.componentSectionsEquiv`): the section of a profile `a` evaluates at every arrow and
-at an object over the label `i` to the automorphism `(𝟙, a i)`, and restricts to the section of
-the same profile.
+For a type $`I` and a commutative group $`G`, consider the constant pseudofunctor on a category $`C`
+with fibre the groupoid
+{forward_lean (ns := CategoryTheory.Pseudofunctor.BandFixtures)}`Discrete I × SingleObj G`: $`I`
+disjoint copies of the one-object groupoid $`B G`. Its central sections over every $`U` are the
+profiles $`I \to G`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentSectionsEquiv)}`BandFixtures.componentSectionsEquiv`):
+the section of a profile $`a` evaluates at every arrow and at an object over the label $`i` to the
+automorphism $`(\mathbb{1}, a(i))`, and restricts to the section of the same profile.
 
-With one label, evaluation at the canonical object over `U` is a bijection from central sections
-to automorphisms (`BandFixtures.component_eval_bijective`). With two labels it is not injective
-(`BandFixtures.component_eval_not_injective`): the profiles `(1, g)` and `(1, 1)` have the same
-evaluation on the `false` component. The two canonical objects are not isomorphic
-(`BandFixtures.fibre_no_cross_iso`), so the two-component diagram is not a gerbe for the bottom
-topology (`BandFixtures.constant_two_components_not_gerbe`). These are the disconnected fixtures
-for the intrinsic band of the Stacks Project, Lemma 8.11.8 (0CJY), which needs the gerbe
-hypothesis.
+With one label, evaluation at the canonical object over $`U` is a bijection from central sections to
+automorphisms
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.component_eval_bijective)}`BandFixtures.component_eval_bijective`).
+With two labels it is not injective
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.component_eval_not_injective)}`BandFixtures.component_eval_not_injective`):
+the profiles $`(1, g)` and $`(1, 1)` have the same evaluation on the {name}`false` component. The
+two canonical objects are not isomorphic
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.fibre_no_cross_iso)}`BandFixtures.fibre_no_cross_iso`),
+so the two-component diagram is not a gerbe for the bottom topology
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constant_two_components_not_gerbe)}`BandFixtures.constant_two_components_not_gerbe`).
+These are the disconnected fixtures for the intrinsic band of the Stacks Project, Lemma 8.11.8
+(0CJY), which needs the gerbe hypothesis.
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.BandFixtures`:
+In the namespace BandFixtures under {name}`CategoryTheory.Pseudofunctor`:
 
-* `componentObj V i`: the object `(i, ⋆)` of the fibre over `V`; its automorphisms are determined
-  by their group component (`componentObj_aut_ext`).
-* `componentSectionsEquiv C I G U`: the profiles `I → G` as the central sections over `U`.
+* $`\operatorname{componentObj}(V, i)`: the object $`(i, \star)` of the fibre over $`V`; its
+  automorphisms are determined by their group component
+  ({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentObj_aut_ext)}`componentObj_aut_ext`).
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentSectionsEquiv)}`componentSectionsEquiv`
+  applied to $`C`, $`I`, $`G`, $`U`: the profiles $`I \to G` as the central sections over $`U`.
 
 ## Main results
 
-* `val_componentSectionsEquiv`, `evaluation_componentSectionsEquiv`,
-  `evaluation_componentSectionsEquiv_snd`,
-  `restrict_componentSectionsEquiv`, `componentSectionsEquiv_symm_apply`.
-* `component_eval_bijective`, `component_eval_not_injective`.
-* `fibre_no_cross_iso`, `constant_two_components_not_gerbe`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.val_componentSectionsEquiv)}`val_componentSectionsEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.evaluation_componentSectionsEquiv)}`evaluation_componentSectionsEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.evaluation_componentSectionsEquiv_snd)}`evaluation_componentSectionsEquiv_snd`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.restrict_componentSectionsEquiv)}`restrict_componentSectionsEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentSectionsEquiv_symm_apply)}`componentSectionsEquiv_symm_apply`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.component_eval_bijective)}`component_eval_bijective`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.component_eval_not_injective)}`component_eval_not_injective`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.fibre_no_cross_iso)}`fibre_no_cross_iso`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constant_two_components_not_gerbe)}`constant_two_components_not_gerbe`.
 
 ## References
 
@@ -59,28 +74,28 @@ namespace CategoryTheory.Pseudofunctor.BandFixtures
 
 variable {C : Type u} [Category.{v} C] {I : Type u'} {G : Type v'}
 
-/-- The object `(i, ⋆)` of the fibre over `V` of the constant diagram with fibre
-`Discrete I × SingleObj G`. -/
+/-- The object $`(i, \star)` of the fibre over {lean}`V` of the constant diagram with fibre
+{lean}`Discrete I × SingleObj G`. -/
 @[expose]
 def componentObj [Monoid G] (V : C) (i : I) :
     (constant C (Discrete I × SingleObj G)).obj (.mk (op V)) :=
   (⟨i⟩, SingleObj.star G)
 
-/-- An automorphism of `componentObj V i` is determined by its group component. -/
+/-- An automorphism of $`\operatorname{componentObj}(V, i)` is determined by its group component. -/
 theorem componentObj_aut_ext [Monoid G] {V : C} {i : I} {a b : Aut (componentObj (G := G) V i)}
     (h : a.asIso.hom.2 = b.asIso.hom.2) : a = b :=
   Aut.ext (Iso.ext (Prod.hom_ext (Subsingleton.elim _ _) h))
 
-/-- **No isomorphism between components**: the canonical objects of the `false` and `true`
-components of `Discrete Bool × SingleObj G` are not isomorphic. -/
+/-- *No isomorphism between components*: the canonical objects of the {name}`false` and {name}`true`
+components of {lean}`Discrete Bool × SingleObj G` are not isomorphic. -/
 theorem fibre_no_cross_iso [Monoid G] :
     IsEmpty (((⟨false⟩, SingleObj.star G) : Discrete Bool × SingleObj G) ≅
       (⟨true⟩, SingleObj.star G)) :=
   ⟨fun e ↦ Bool.false_ne_true (Discrete.eq_of_hom e.hom.1)⟩
 
-/-- **Two components do not form a gerbe**: on any category with an object `U`, the constant
-diagram with fibre `Discrete Bool × SingleObj G` is not a gerbe for the bottom topology, whose
-only covering sieve is the maximal one, since its two canonical objects over `U` are not
+/-- *Two components do not form a gerbe*: on any category with an object {lean}`U`, the constant
+diagram with fibre {lean}`Discrete Bool × SingleObj G` is not a gerbe for the bottom topology, whose
+only covering sieve is the maximal one, since its two canonical objects over {lean}`U` are not
 isomorphic. -/
 theorem constant_two_components_not_gerbe [Monoid G] (U : C) :
     ¬ (constant C (Discrete Bool × SingleObj G)).IsGerbe ⊥ := by
@@ -93,9 +108,9 @@ theorem constant_two_components_not_gerbe [Monoid G] (U : C) :
 variable [CommGroup G]
 
 variable (C I G) in
-/-- **The central sections of the constant diagram of `I` copies of `B G` are the profiles**
-`I → G`: the profile `a` gives the constant section of the centre unit acting by `a i` on the
-component `i`. -/
+/-- *The central sections of the constant diagram of {lean}`I` copies of $`B G` are the profiles*
+$`I \to G`: the profile $`a` gives the constant section of the centre unit acting by $`a(i)` on the
+component $`i`. -/
 def componentSectionsEquiv (U : C) :
     (I → G) ≃* IntrinsicBandSections (constant C (Discrete I × SingleObj G)) U :=
   (componentCenterEquiv I G).trans (constantSectionsEquiv C _ U)
@@ -105,14 +120,15 @@ theorem componentSectionsEquiv_apply (U : C) (a : I → G) :
   rw [componentSectionsEquiv, MulEquiv.trans_apply, componentCenterEquiv_apply,
     constantSectionsEquiv_apply]
 
-/-- The value of the section of a profile `a` at every arrow is the centre unit of `a`. -/
+/-- The value of the section of a profile {lean}`a` at every arrow is the centre unit of {lean}`a`.
+-/
 @[simp]
 theorem val_componentSectionsEquiv (U : C) (a : I → G) (V : C) (f : V ⟶ U) :
     (componentSectionsEquiv C I G U a).val V f = componentCenterUnit a := by
   rw [componentSectionsEquiv_apply, val_constantSection]
 
-/-- The inverse of `componentSectionsEquiv` reads the group component at `(i, ⋆)` of the value at
-the identity of `U`. -/
+/-- The inverse of {name}`componentSectionsEquiv` reads the group component at $`(i, \star)` of the
+value at the identity of {lean}`U`. -/
 @[simp]
 theorem componentSectionsEquiv_symm_apply (U : C)
     (s : IntrinsicBandSections (constant C (Discrete I × SingleObj G)) U) (i : I) :
@@ -121,8 +137,8 @@ theorem componentSectionsEquiv_symm_apply (U : C)
   rw [componentSectionsEquiv, MulEquiv.symm_trans_apply, constantSectionsEquiv_symm_apply]
   exact componentCenterEquiv_symm_apply (s.val U (𝟙 U)) i
 
-/-- The evaluation of the section of a profile `a` at any arrow `f` and any object `x` is the
-component of the centre of `a` at `x`. -/
+/-- The evaluation of the section of a profile {lean}`a` at any arrow {lean}`f` and any object
+{lean}`x` is the component of the centre of {lean}`a` at {lean}`x`. -/
 theorem evaluation_componentSectionsEquiv {U V : C} (f : V ⟶ U) (a : I → G)
     (x : (constant C (Discrete I × SingleObj G)).obj (.mk (op V))) :
     (IntrinsicBandSections.evaluation f x (componentSectionsEquiv C I G U a)).asIso.hom =
@@ -130,8 +146,8 @@ theorem evaluation_componentSectionsEquiv {U V : C} (f : V ⟶ U) (a : I → G)
   rw [IntrinsicBandSections.evaluation_asIso_hom, val_componentSectionsEquiv,
     val_componentCenterUnit]
 
-/-- **Band evaluation of a profile**: the group component of the evaluation of the section of `a`
-at any arrow and at `(i, ⋆)` is `a i`. -/
+/-- *Band evaluation of a profile*: the group component of the evaluation of the section of
+{lean}`a` at any arrow and at $`(i, \star)` is {lean}`a i`. -/
 theorem evaluation_componentSectionsEquiv_snd {U V : C} (f : V ⟶ U) (a : I → G) (i : I) :
     ((IntrinsicBandSections.evaluation f (componentObj V i)
       (componentSectionsEquiv C I G U a)).asIso.hom).2 =
@@ -146,17 +162,17 @@ theorem restrict_componentSectionsEquiv {U V : C} (f : V ⟶ U) (a : I → G) :
       componentSectionsEquiv C I G V a := by
   rw [componentSectionsEquiv_apply, componentSectionsEquiv_apply, restrict_constantSection]
 
-/-- The profile of a central section `s` at `i` is the group component of its evaluation at the
-identity of `U` and `(i, ⋆)`. -/
+/-- The profile of a central section {lean}`s` at {lean}`i` is the group component of its evaluation
+at the identity of {lean}`U` and $`(i, \star)`. -/
 theorem componentSectionsEquiv_symm_apply_eq_evaluation (U : C)
     (s : IntrinsicBandSections (constant C (Discrete I × SingleObj G)) U) (i : I) :
     (componentSectionsEquiv C I G U).symm s i =
       ((IntrinsicBandSections.evaluation (𝟙 U) (componentObj U i) s).asIso.hom).2 := by
   rw [componentSectionsEquiv_symm_apply, IntrinsicBandSections.evaluation_asIso_hom]
 
-/-- **One component: evaluation is bijective.** If `I` has at most one element, evaluation at the
-identity of `U` and the canonical object over a label `i` is a bijection from the central
-sections to the automorphisms of that object. -/
+/-- *One component: evaluation is bijective.* If {lean}`I` has at most one element, evaluation at
+the identity of {lean}`U` and the canonical object over a label {lean}`i` is a bijection from the
+central sections to the automorphisms of that object. -/
 theorem component_eval_bijective [Subsingleton I] (U : C) (i : I) :
     Function.Bijective (IntrinsicBandSections.evaluation
       (F := constant C (Discrete I × SingleObj G)) (𝟙 U) (componentObj U i)) := by
@@ -167,9 +183,9 @@ theorem component_eval_bijective [Subsingleton I] (U : C) (i : I) :
       componentSectionsEquiv_symm_apply_eq_evaluation, h]
   · exact componentObj_aut_ext (evaluation_componentSectionsEquiv_snd (𝟙 U) _ i)
 
-/-- **Two components: evaluation on one component is not injective.** For `g ≠ 1`, the profiles
-`(1, g)` and `(1, 1)` give distinct central sections with the same evaluation at the identity of
-`U` and the canonical object of the `false` component. -/
+/-- *Two components: evaluation on one component is not injective.* For $`g \ne 1`, the profiles
+$`(1, g)` and $`(1, 1)` give distinct central sections with the same evaluation at the identity of
+{lean}`U` and the canonical object of the {name}`false` component. -/
 theorem component_eval_not_injective (U : C) {g : G} (hg : g ≠ 1) :
     ¬ Function.Injective (IntrinsicBandSections.evaluation
       (F := constant C (Discrete Bool × SingleObj G)) (𝟙 U) (componentObj U false)) := by

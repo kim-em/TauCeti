@@ -7,26 +7,37 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-fibre product of the projection to a quotient with itself
 
-Let a group object `G` act on `X` in a cartesian monoidal category with a topology `J`, and let
-`π : X ⟶ [X/G]` be the projection to the quotient. The isomorphisms between the points of two
-maps `x, y : T ⟶ X` in `[X/G]` are the sections `g` of `G` with `g • x = y`
-(`ModObj.actionQuotient.isoEquiv`); inverses have inverse labels (`homEquiv_inv`), and
-`ModObj.actionQuotient.smulIso` is the isomorphism `point x ≅ point (g • x)` labelled by `g`.
-Hence an object of the fibre over `T` of the 2-fibre product `X ×_{[X/G]} X`, a triple of `x`,
-`y` and an isomorphism `π x ≅ π y`, is a pair `(g, x)` of sections of `G` and of `X`
-(`ModObj.actionQuotient.twoFiberProductObjEquiv`), and the fibre is the discrete category on
-these pairs (`ModObj.actionQuotient.twoFiberProductFiberEquivalence`). This is the fibre over `T`
-of the 2-cartesian square identifying `G × X` with `X ×_{[X/G]} X` (Stacks, Lemma 78.22.2
-(04M9), for the groupoid of the action). For `X` the terminal object it says that
-`pt ×_{BG} pt` has fibre the discrete category on the sections of `G`
-(`ModObj.actionQuotient.twoFiberProductFiberEquivalenceOfUnique`).
+Let a group object $`G` act on $`X` in a cartesian monoidal category with a topology $`J`, and let
+$`\pi : X \longrightarrow [X/G]` be the projection to the quotient. The isomorphisms between the
+points of two maps $`x, y : T \longrightarrow X` in $`[X/G]` are the sections $`g` of $`G` with
+$`g \cdot x = y`
+({forward (full := CategoryTheory.ModObj.actionQuotient.isoEquiv)}`ModObj.actionQuotient.isoEquiv`);
+inverses have inverse labels
+({forward (full := CategoryTheory.ModObj.actionQuotient.homEquiv_inv)}`homEquiv_inv`), and
+{forward (full := CategoryTheory.ModObj.actionQuotient.smulIso)}`ModObj.actionQuotient.smulIso` is
+the isomorphism $`\operatorname{point}(x) \cong \operatorname{point}(g \cdot x)` labelled by $`g`.
+Hence an object of the fibre over $`T` of the 2-fibre product $`X \times_{[X/G]} X`, a triple of
+$`x`, $`y` and an isomorphism $`\pi x \cong \pi y`, is a pair $`(g, x)` of sections of $`G` and of
+$`X`
+({forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductObjEquiv)}`ModObj.actionQuotient.twoFiberProductObjEquiv`),
+and the fibre is the discrete category on these pairs
+({forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductFiberEquivalence)}`ModObj.actionQuotient.twoFiberProductFiberEquivalence`).
+This is the fibre over $`T` of the 2-cartesian square identifying $`G \times X` with
+$`X \times_{[X/G]} X` (Stacks, Lemma 78.22.2 (04M9), for the groupoid of the action). For $`X` the
+terminal object it says that $`\mathrm{pt} \times_{BG} \mathrm{pt}` has fibre the discrete category
+on the sections of $`G`
+({forward (full := CategoryTheory.ModObj.actionQuotient.twoFiberProductFiberEquivalenceOfUnique)}`ModObj.actionQuotient.twoFiberProductFiberEquivalenceOfUnique`).
 
 The morphisms between the images of two points under the projection are described in the same way,
-compatibly with composition (`ModObj.actionQuotient.πHomEquiv`).
+compatibly with composition
+({forward (full := CategoryTheory.ModObj.actionQuotient.πHomEquiv)}`ModObj.actionQuotient.πHomEquiv`).
 
 ## References
 
@@ -48,9 +59,9 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbac
   {G X : C} [GrpObj G] [ModObj G X] (J : GrothendieckTopology C)
   [(actionCategory G X).IsPrestack J] {T : C}
 
-/-- The isomorphisms between the points of two maps `x, y : T ⟶ X` in `[X/G]` are the sections
-`g` of the group object `G` with `g • x = y`: the fibres of `[X/G]` are groupoids, so this is
-`homEquiv` on the underlying morphisms. -/
+/-- The isomorphisms between the points of two maps $`x, y : T \longrightarrow X` in $`[X/G]` are
+the sections $`g` of the group object {lean}`G` with $`g \cdot x = y`: the fibres of $`[X/G]` are
+groupoids, so this is {name}`homEquiv` on the underlying morphisms. -/
 def isoEquiv (x y : T ⟶ X) :
     (point J (G := G) x ≅ point J y) ≃ {g : T ⟶ G // g • x = y} :=
   letI := Groupoid.ofIsGroupoid (C := (actionQuotient G X J).obj (.mk (op T)))
@@ -74,7 +85,8 @@ theorem homEquiv_inv {x y : T ⟶ X} (e : point J (G := G) x ≅ point J y) :
   rw [e.hom_inv_id, homEquiv_id] at h
   exact eq_inv_of_mul_eq_one_left h.symm
 
-/-- The isomorphism `point x ≅ point (g • x)` labelled by `g`. -/
+/-- The isomorphism $`\operatorname{point}(x) \cong \operatorname{point}(g \cdot x)` labelled by
+{lean}`g`. -/
 def smulIso (g : T ⟶ G) (x : T ⟶ X) : point J (G := G) x ≅ point J (g • x) :=
   (isoEquiv J x (g • x)).symm ⟨g, rfl⟩
 
@@ -87,17 +99,20 @@ theorem homEquiv_smulIso_inv (g : T ⟶ G) (x : T ⟶ X) :
     (homEquiv J (g • x) x (smulIso J g x).inv).val = g⁻¹ := by
   simp
 
-/-- The objects of the fibre over `T` of the discrete stack of `X` are the maps `T ⟶ X`. -/
+/-- The objects of the fibre over {lean}`T` of the discrete stack of {lean}`X` are the maps
+$`T \longrightarrow X`. -/
 abbrev discreteObjEquiv (T : C) :
     (Pseudofunctor.ofPresheaf.{max (v + 1) u} (yoneda.obj X)).obj (.mk (op T)) ≃ (T ⟶ X) :=
   Pseudofunctor.ofPresheaf.objEquiv (op T)
 
-/-- The fibre over `T` of the 2-fibre product `X ×_{[X/G]} X` of the projection with itself. -/
+/-- The fibre over {lean}`T` of the 2-fibre product $`X \times_{[X/G]} X` of the projection with
+itself.
+-/
 abbrev TwoFiberProductFiber (T : C) :=
   twoFiberProduct.Fiber.{max u (v + 1), v} (π J (G := G) (X := X)) (π J) (op T)
 
-/-- The isomorphisms between the images under `π` of two maps `x, y : T ⟶ X` are the sections
-`g` of `G` with `g • x = y`. -/
+/-- The isomorphisms between the images under {name}`π` of two maps $`x, y : T \longrightarrow X`
+are the sections $`g` of {lean}`G` with $`g \cdot x = y`. -/
 def πIsoEquiv (x y : T ⟶ X) :
     (((π J (G := G) (X := X)).app (.mk (op T))).toFunctor.obj ((discreteObjEquiv T).symm x) ≅
       ((π J (G := G) (X := X)).app (.mk (op T))).toFunctor.obj ((discreteObjEquiv T).symm y)) ≃
@@ -117,17 +132,17 @@ theorem πIsoEquiv_symm_apply_hom (x y : T ⟶ X) (g : {g : T ⟶ G // g • x =
       (πAppIso J x).hom ≫ (homEquiv J x y).symm g ≫ (πAppIso J y).inv :=
   (rfl)
 
-/-- The image of a point `x : T ⟶ X` in `[X/G]`. -/
+/-- The image of a point $`x : T \longrightarrow X` in $`[X/G]`. -/
 abbrev πObj (x : T ⟶ X) : (actionQuotient G X J).obj (.mk (op T)) :=
   ((π J (G := G)).app (.mk (op T))).toFunctor.obj ((discreteObjEquiv T).symm x)
 
-/-- The morphisms between the images of two points `x y : T ⟶ X` in `[X/G]` are the points `g` of
-`G` with `g • x = y`. -/
+/-- The morphisms between the images of two points $`x y : T \longrightarrow X` in $`[X/G]` are the
+points $`g` of {lean}`G` with $`g \cdot x = y`. -/
 def πHomEquiv (x y : T ⟶ X) :
     (πObj J (G := G) x ⟶ πObj J y) ≃ {g : T ⟶ G // g • x = y} :=
   ((πAppIso J x).homCongr (πAppIso J y)).trans (homEquiv J x y)
 
-/-- On isomorphisms, `πHomEquiv` is `πIsoEquiv`. -/
+/-- On isomorphisms, {name}`πHomEquiv` is {name}`πIsoEquiv`. -/
 lemma πHomEquiv_hom (x y : T ⟶ X) (e : πObj J (G := G) x ≅ πObj J y) :
     πHomEquiv J x y e.hom = πIsoEquiv J x y e :=
   (πIsoEquiv_apply J x y e).symm
@@ -146,18 +161,18 @@ lemma πHomEquiv_id (x : T ⟶ X) : (πHomEquiv J x x (𝟙 (πObj J (G := G) x)
   simp only [πHomEquiv, Equiv.trans_apply, Iso.homCongr_apply, Category.id_comp, Iso.inv_hom_id,
     homEquiv_id]
 
-/-- The section of `G` labelling an object `(x, y, e)` of the fibre of `X ×_{[X/G]} X`: the
-section `g` with `g • x = y` corresponding to `e`. -/
+/-- The section of {lean}`G` labelling an object $`(x, y, e)` of the fibre of $`X \times_{[X/G]} X`:
+the section $`g` with $`g \cdot x = y` corresponding to $`e`. -/
 def twoFiberProductLabel (o : TwoFiberProductFiber J (G := G) (X := X) T) :
     {g : T ⟶ G // g • discreteObjEquiv T o.fst = discreteObjEquiv T o.snd} :=
   πIsoEquiv J _ _ o.iso
 
-/-- The label of an object `(x, y, e)` is the label of `e` under `πIsoEquiv`. -/
+/-- The label of an object $`(x, y, e)` is the label of $`e` under {name}`πIsoEquiv`. -/
 theorem twoFiberProductLabel_apply (o : TwoFiberProductFiber J (G := G) (X := X) T) :
     twoFiberProductLabel J o = πIsoEquiv J _ _ o.iso :=
   (rfl)
 
-/-- An object of the fibre of `X ×_{[X/G]} X` is determined by its first component and its
+/-- An object of the fibre of $`X \times_{[X/G]} X` is determined by its first component and its
 label. -/
 theorem twoFiberProduct_obj_ext {o o' : TwoFiberProductFiber J (G := G) (X := X) T}
     (h₁ : discreteObjEquiv T o.fst = discreteObjEquiv T o'.fst)
@@ -171,8 +186,9 @@ theorem twoFiberProduct_obj_ext {o o' : TwoFiberProductFiber J (G := G) (X := X)
   obtain rfl := (πIsoEquiv J _ _).injective (Subtype.ext h₂)
   rfl
 
-/-- The objects of the fibre over `T` of `X ×_{[X/G]} X` are the pairs `(g, x)` of sections of
-`G` and of `X`: the object `(x, g • x, e)`, with `e` labelled by `g`, corresponds to `(g, x)`. -/
+/-- The objects of the fibre over {lean}`T` of $`X \times_{[X/G]} X` are the pairs $`(g, x)` of
+sections of {lean}`G` and of {lean}`X`: the object $`(x, g \cdot x, e)`, with $`e` labelled by $`g`,
+corresponds to $`(g, x)`. -/
 def twoFiberProductObjEquiv :
     TwoFiberProductFiber J (G := G) (X := X) T ≃ (T ⟶ G) × (T ⟶ X) where
   toFun o := ((twoFiberProductLabel J o).val, discreteObjEquiv T o.fst)
@@ -203,47 +219,47 @@ theorem twoFiberProductLabel_twoFiberProductObjEquiv_symm_apply (p : (T ⟶ G) �
     (twoFiberProductLabel J ((twoFiberProductObjEquiv J (G := G) (X := X)).symm p)).val = p.1 :=
   congrArg Subtype.val ((πIsoEquiv J p.2 (p.1 • p.2)).apply_symm_apply ⟨p.1, rfl⟩)
 
-/-- The fibre over `T` of `X ×_{[X/G]} X` is the discrete category on the pairs `(g, x)` of
-sections of `G` and of `X`: the 2-fibre product is `G × X` over `T` (Stacks, Lemma 78.22.2
-(04M9)). -/
+/-- The fibre over {lean}`T` of $`X \times_{[X/G]} X` is the discrete category on the pairs
+$`(g, x)` of sections of {lean}`G` and of {lean}`X`: the 2-fibre product is $`G \times X` over
+{lean}`T` (Stacks, Lemma 78.22.2 (04M9)). -/
 def twoFiberProductFiberEquivalence :
     Discrete ((T ⟶ G) × (T ⟶ X)) ≌ TwoFiberProductFiber J (G := G) (X := X) T :=
   IsDiscrete.equivalenceOfEquiv (twoFiberProductObjEquiv J).symm
 
-/-- The equivalence `twoFiberProductFiberEquivalence` sends `(g, x)` to the object
-`(x, g • x, e)` with `e` labelled by `g`. -/
+/-- The equivalence {name}`twoFiberProductFiberEquivalence` sends $`(g, x)` to the object
+$`(x, g \cdot x, e)` with $`e` labelled by $`g`. -/
 @[simp]
 theorem twoFiberProductFiberEquivalence_functor_obj (p : (T ⟶ G) × (T ⟶ X)) :
     (twoFiberProductFiberEquivalence J).functor.obj ⟨p⟩ =
       (twoFiberProductObjEquiv J (G := G) (X := X) (T := T)).symm p :=
   (rfl)
 
-/-- The inverse of `twoFiberProductFiberEquivalence` sends an object `(x, y, e)` to the pair of
-its label and `x`. -/
+/-- The inverse of {name}`twoFiberProductFiberEquivalence` sends an object $`(x, y, e)` to the pair
+of its label and $`x`. -/
 @[simp]
 theorem twoFiberProductFiberEquivalence_inverse_obj
     (o : TwoFiberProductFiber J (G := G) (X := X) T) :
     (twoFiberProductFiberEquivalence J).inverse.obj o = ⟨twoFiberProductObjEquiv J o⟩ :=
   (rfl)
 
-/-- **`pt ×_{BG} pt = G`, fibrewise.** When `X` has a unique map from `T`, for instance when `X`
-is terminal, the fibre over `T` of `X ×_{[X/G]} X` is the discrete category on the sections of
-`G`. -/
+/-- *$`\mathrm{pt} \times_{BG} \mathrm{pt} = G`, fibrewise.* When {lean}`X` has a unique map from
+{lean}`T`, for instance when {lean}`X` is terminal, the fibre over {lean}`T` of
+$`X \times_{[X/G]} X` is the discrete category on the sections of {lean}`G`. -/
 def twoFiberProductFiberEquivalenceOfUnique [Unique (T ⟶ X)] :
     Discrete (T ⟶ G) ≌ TwoFiberProductFiber J (G := G) (X := X) T :=
   (Discrete.equivalence (Equiv.prodUnique (T ⟶ G) (T ⟶ X)).symm).trans
     (twoFiberProductFiberEquivalence J)
 
-/-- The equivalence `twoFiberProductFiberEquivalenceOfUnique` sends `g` to the object
-`(x, g • x, e)` with `e` labelled by `g`, for the unique `x : T ⟶ X`. -/
+/-- The equivalence {name}`twoFiberProductFiberEquivalenceOfUnique` sends {lean}`g` to the object
+$`(x, g \cdot x, e)` with $`e` labelled by {lean}`g`, for the unique $`x : T \longrightarrow X`. -/
 @[simp]
 theorem twoFiberProductFiberEquivalenceOfUnique_functor_obj [Unique (T ⟶ X)] (g : T ⟶ G) :
     (twoFiberProductFiberEquivalenceOfUnique J).functor.obj ⟨g⟩ =
       (twoFiberProductObjEquiv J (G := G) (X := X) (T := T)).symm (g, default) :=
   (rfl)
 
-/-- The inverse of `twoFiberProductFiberEquivalenceOfUnique` sends an object `(x, y, e)` to its
-label. -/
+/-- The inverse of {name}`twoFiberProductFiberEquivalenceOfUnique` sends an object $`(x, y, e)` to
+its label. -/
 @[simp]
 theorem twoFiberProductFiberEquivalenceOfUnique_inverse_obj [Unique (T ⟶ X)]
     (o : TwoFiberProductFiber J (G := G) (X := X) T) :

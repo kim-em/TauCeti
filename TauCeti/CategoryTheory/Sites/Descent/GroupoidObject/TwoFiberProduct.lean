@@ -7,21 +7,26 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject.Cocone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arrows of a groupoid object as a 2-fibre product
 
-Let `G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category `C` and
-`ψ : (X, R) ⟶ H` a strong transformation from its pseudofunctor. The source, the target and the
-tautological arrow define a comparison `R ⟶ X ×_H X`. It is fibrewise an equivalence if `ψ` has
-fully faithful components: then an isomorphism between the images of `x` and `y` in `H` is an arrow
-from `x` to `y`. For the projection to the quotient stack this is Stacks, Lemma 78.22.2 (04M9).
+Let $`G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category $`C` and
+$`\psi : (X, R) \longrightarrow H` a strong transformation from its pseudofunctor. The source, the
+target and the tautological arrow define a comparison $`R \longrightarrow X \times_H X`. It is
+fibrewise an equivalence if $`\psi` has fully faithful components: then an isomorphism between the
+images of $`x` and $`y` in $`H` is an arrow from $`x` to $`y`. For the projection to the quotient
+stack this is Stacks, Lemma 78.22.2 (04M9).
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.GroupoidObject.toTwoFiberProduct ψ`: the comparison `R ⟶ X ×_H X`.
-* `TauCeti.CategoryTheory.GroupoidObject.isEquivalence_toTwoFiberProduct_app`: it is fibrewise an
-  equivalence if the components of `ψ` are fully faithful.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.toTwoFiberProduct`, applied to $`\psi`:
+  the comparison $`R \longrightarrow X \times_H X`.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.isEquivalence_toTwoFiberProduct_app`: it is
+  fibrewise an equivalence if the components of $`\psi` are fully faithful.
 
 ## References
 
@@ -41,16 +46,17 @@ namespace TauCeti.CategoryTheory.GroupoidObject
 variable {C : Type u} [Category.{v} C] {G : GroupoidObject.{w} C}
   {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{w, max w w'}} (ψ : toPseudofunctor.{w'} G ⟶ H)
 
-/-- The comparison `R ⟶ X ×_H X` sending an arrow `r` to its source, its target and the image of `r`
-under `ψ`.
+/-- The comparison $`R \longrightarrow X \times_H X` sending an arrow $`r` to its source, its target
+and the image of $`r` under {lean}`ψ`.
 
 The body is exposed so that the components of the image of an arrow can be stated
-(`toTwoFiberProduct_obj_fst`, `toTwoFiberProduct_obj_snd`, `toTwoFiberProduct_obj_iso_hom`). -/
+({forward}`toTwoFiberProduct_obj_fst`, {forward}`toTwoFiberProduct_obj_snd`,
+{forward}`toTwoFiberProduct_obj_iso_hom`). -/
 @[expose] def toTwoFiberProduct :
     ofPresheaf.{w'} G.R ⟶ twoFiberProduct (ofObjects G ≫ ψ) (ofObjects G ≫ ψ) :=
   twoFiberProduct.lift _ _ (ofPresheafMap G.s) (ofPresheafMap G.t) (Cocone.whiskerArrowIso ψ)
 
-/-- The definition of `toTwoFiberProduct`. -/
+/-- The definition of {name}`toTwoFiberProduct`. -/
 lemma toTwoFiberProduct_def :
     toTwoFiberProduct ψ = twoFiberProduct.lift _ _ (ofPresheafMap G.s) (ofPresheafMap G.t)
       (Cocone.whiskerArrowIso ψ) :=
@@ -58,21 +64,22 @@ lemma toTwoFiberProduct_def :
 
 variable (a : LocallyDiscrete Cᵒᵖ)
 
-/-- The first component of the image of an arrow `r` is its source. -/
+/-- The first component of the image of an arrow {lean}`r` is its source. -/
 @[simp]
 lemma toTwoFiberProduct_obj_fst (r : G.R.obj a.as) :
     (((toTwoFiberProduct ψ).app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm r)).fst =
       ((ofPresheafMap.{w'} G.s).app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm r) :=
   (rfl)
 
-/-- The second component of the image of an arrow `r` is its target. -/
+/-- The second component of the image of an arrow {lean}`r` is its target. -/
 @[simp]
 lemma toTwoFiberProduct_obj_snd (r : G.R.obj a.as) :
     (((toTwoFiberProduct ψ).app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm r)).snd =
       ((ofPresheafMap.{w'} G.t).app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm r) :=
   (rfl)
 
-/-- The identification carried by the image of an arrow `r` is the image of `r` under `ψ`. -/
+/-- The identification carried by the image of an arrow {lean}`r` is the image of {lean}`r` under
+{lean}`ψ`. -/
 @[simp]
 lemma toTwoFiberProduct_obj_iso_hom (r : G.R.obj a.as) :
     (((toTwoFiberProduct ψ).app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm r)).iso.hom =
@@ -82,7 +89,7 @@ lemma toTwoFiberProduct_obj_iso_hom (r : G.R.obj a.as) :
 instance faithful_toTwoFiberProduct_app : ((toTwoFiberProduct ψ).app a).toFunctor.Faithful :=
   ⟨fun _ ↦ Subsingleton.elim _ _⟩
 
-/-- The comparison `R ⟶ X ×_H X` is full on fibres if `ψ` is faithful. -/
+/-- The comparison $`R \longrightarrow X \times_H X` is full on fibres if {lean}`ψ` is faithful. -/
 lemma full_toTwoFiberProduct_app [(ψ.app a).toFunctor.Faithful] :
     ((toTwoFiberProduct ψ).app a).toFunctor.Full where
   map_surjective {r r'} φ := by
@@ -109,7 +116,8 @@ lemma full_toTwoFiberProduct_app [(ψ.app a).toFunctor.Faithful] :
         (h.trans (toPseudofunctor_comp_arr_of_right _ (ofObjectsFunctor_map_arr _)))).symm.trans
           (arrowObjIso_hom_arr _)
 
-/-- The comparison `R ⟶ X ×_H X` is essentially surjective on fibres if `ψ` is full. -/
+/-- The comparison $`R \longrightarrow X \times_H X` is essentially surjective on fibres if
+{lean}`ψ` is full. -/
 lemma essSurj_toTwoFiberProduct_app [(ψ.app a).toFunctor.Full] :
     ((toTwoFiberProduct ψ).app a).toFunctor.EssSurj where
   mem_essImage z := by
@@ -134,8 +142,8 @@ lemma essSurj_toTwoFiberProduct_app [(ψ.app a).toFunctor.Full] :
       (congrArg (ψ.app a).toFunctor.map h).trans <| ((ψ.app a).toFunctor.map_comp _ _).trans
         (congrArg (· ≫ _) (toTwoFiberProduct_obj_iso_hom ψ a _).symm)
 
-/-- **The arrows are the 2-fibre product of the objects**: the comparison `R ⟶ X ×_H X` is an
-equivalence on fibres if `ψ` is fully faithful. -/
+/-- *The arrows are the 2-fibre product of the objects*: the comparison
+$`R \longrightarrow X \times_H X` is an equivalence on fibres if {lean}`ψ` is fully faithful. -/
 theorem isEquivalence_toTwoFiberProduct_app [(ψ.app a).toFunctor.Full]
     [(ψ.app a).toFunctor.Faithful] : ((toTwoFiberProduct ψ).app a).toFunctor.IsEquivalence where
   faithful := inferInstance

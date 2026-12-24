@@ -13,20 +13,26 @@ public import TauCeti.CategoryTheory.Preadditive.SmallModel
 
 import TauCeti.CategoryTheory.Linear.LinearFunctor
 import TauCeti.CategoryTheory.Preadditive.AdditiveFunctor.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting modules along an additive equivalence
 
-An additive equivalence `e : S ≌ C` of preadditive categories induces an equivalence
-`CategoryTheory.Equivalence.restrictModCat` from left `C`-modules to left `S`-modules
-by precomposition with `e.op.functor`. Apply the same construction to `e.op` to restrict
-right modules. When `e` is `R`-linear, so is restriction, for the `R`-linear structures on modules
-induced by the sources.
+An additive equivalence $`e : S \simeq C` of preadditive categories induces an equivalence
+{forward}`CategoryTheory.Equivalence.restrictModCat` from left $`C`-modules to left $`S`-modules by
+precomposition with {name}`CategoryTheory.Equivalence.functor` of
+{name}`CategoryTheory.Equivalence.op` of $`e`. Apply the same construction to
+{name}`CategoryTheory.Equivalence.op` of $`e` to restrict right modules. When $`e` is $`R`-linear,
+so is restriction, for the $`R`-linear structures on modules induced by the sources.
 
-`TauCeti.ModCat.restrictAsSmall` applies this equivalence to `AsSmall.down`.
-For an essentially small source, `TauCeti.ModCat.restrictSmallModel` restricts modules to its
-small model. Both constructions allow an independent module-value universe. Use
-`open scoped SmallModel` for the transported preadditive structure on the small model.
+{forward}`TauCeti.ModCat.restrictAsSmall` applies this equivalence to
+{name (full := CategoryTheory.AsSmall.down)}`AsSmall.down`. For an essentially small source,
+{forward}`TauCeti.ModCat.restrictSmallModel` restricts modules to its small model. Both
+constructions allow an independent module-value universe. Use
+{syntax command}`open scoped SmallModel` for the transported preadditive structure on the small
+model.
 -/
 
 public section
@@ -40,12 +46,12 @@ namespace CategoryTheory.Equivalence
 variable {C : Type u} [Category.{v} C] [Preadditive C] {S : Type*} [Category* S] [Preadditive S]
   (e : S ≌ C) [e.functor.Additive]
 
-/-- Restriction of left `C`-modules to left `S`-modules along an additive equivalence
-`e : S ≌ C`. -/
+/-- Restriction of left {lean}`C`-modules to left {lean}`S`-modules along an additive equivalence
+{lean}`e : S ≌ C`. -/
 @[expose] noncomputable def restrictModCat : TauCeti.ModCat.{w} C ≌ TauCeti.ModCat.{w} S :=
   e.op.additiveCongrLeft.symm
 
-/-- Restriction of a left module precomposes its underlying functor with `e.op.functor`. -/
+/-- Restriction of a left module precomposes its underlying functor with {lean}`e.op.functor`. -/
 @[simp]
 lemma restrictModCat_functor_obj_obj (F : TauCeti.ModCat.{w} C) :
     (e.restrictModCat.functor.obj F).obj = e.op.functor ⋙ F.obj :=
@@ -64,7 +70,8 @@ lemma restrictModCat_functor_map_hom {F F' : TauCeti.ModCat.{w} C} (f : F ⟶ F'
     (e.restrictModCat.functor.map f).hom = Functor.whiskerLeft e.op.functor f.hom :=
   (rfl)
 
-/-- The inverse of restriction precomposes the underlying module functor with `e.op.inverse`. -/
+/-- The inverse of restriction precomposes the underlying module functor with {lean}`e.op.inverse`.
+-/
 @[simp]
 lemma restrictModCat_inverse_obj_obj (F : TauCeti.ModCat.{w} S) :
     (e.restrictModCat.inverse.obj F).obj = e.op.inverse ⋙ F.obj :=
@@ -77,25 +84,26 @@ lemma restrictModCat_inverse_obj_map_apply (F : TauCeti.ModCat.{w} S) {X Y : C} 
     (e.restrictModCat.inverse.obj F).obj.map g.op x = F.obj.map (e.inverse.map g).op x :=
   (rfl)
 
-/-- The inverse of restriction whiskers the underlying natural transformation by `e.op.inverse`. -/
+/-- The inverse of restriction whiskers the underlying natural transformation by
+{lean}`e.op.inverse`. -/
 @[simp]
 lemma restrictModCat_inverse_map_hom {F F' : TauCeti.ModCat.{w} S} (f : F ⟶ F') :
     (e.restrictModCat.inverse.map f).hom = Functor.whiskerLeft e.op.inverse f.hom :=
   (rfl)
 
 /-- Restriction of modules is additive, as the inverse of the additive equivalence
-`e.op.additiveCongrLeft`. -/
+{name}`CategoryTheory.Equivalence.additiveCongrLeft` of {lean}`e.op`. -/
 instance : (e.restrictModCat.{w}).functor.Additive :=
   inferInstanceAs (e.op.additiveCongrLeft (E := AddCommGrpCat.{w})).inverse.Additive
 
 open scoped TauCeti.ModCat in
-/-- Restriction of modules along an `R`-linear additive equivalence is `R`-linear for the
-structures `TauCeti.ModCat.linear` induced by the sources. -/
+/-- Restriction of modules along an {lean}`R`-linear additive equivalence is {lean}`R`-linear for
+the structures {name}`TauCeti.ModCat.linear` induced by the sources. -/
 instance restrictModCat_functor_linear (R : Type*) [Ring R] [Linear R C] [Linear R S]
     [e.functor.Linear R] : (e.restrictModCat.{w}).functor.Linear R :=
   inferInstanceAs ((e.op.functor.additiveWhiskeringLeft AddCommGrpCat.{w}).Linear R)
 
-/-- Restricting modules along `e : S ≌ C` commutes with taking underlying presheaves. -/
+/-- Restricting modules along {lean}`e : S ≌ C` commutes with taking underlying presheaves. -/
 noncomputable def restrictModCatFunctorCompToPresheafIso :
     e.restrictModCat.functor ⋙ TauCeti.ModCat.toPresheaf.{w} S ≅
       TauCeti.ModCat.toPresheaf.{w} C ⋙
@@ -116,7 +124,7 @@ lemma restrictModCatFunctorCompToPresheafIso_inv_app (F : TauCeti.ModCat.{w} C) 
     e.restrictModCatFunctorCompToPresheafIso.inv.app F = 𝟙 _ :=
   (rfl)
 
-/-- The inverse of `restrictModCat` commutes with taking underlying presheaves. -/
+/-- The inverse of {name}`restrictModCat` commutes with taking underlying presheaves. -/
 noncomputable def restrictModCatInverseCompToPresheafIso :
     e.restrictModCat.inverse ⋙ TauCeti.ModCat.toPresheaf.{w} C ≅
       TauCeti.ModCat.toPresheaf.{w} S ⋙
@@ -141,7 +149,7 @@ end CategoryTheory.Equivalence
 
 namespace TauCeti.ModCat
 
-/-- Restrict modules along `AsSmall.down`, leaving their value universe unchanged. -/
+/-- Restrict modules along {name}`AsSmall.down`, leaving their value universe unchanged. -/
 noncomputable abbrev restrictAsSmall {C : Type u} [Category.{v} C] [Preadditive C] :
     ModCat.{w} C ≌ ModCat.{w} (AsSmall.{s} C) :=
   let e : AsSmall.{s} C ≌ C := AsSmall.equiv.symm

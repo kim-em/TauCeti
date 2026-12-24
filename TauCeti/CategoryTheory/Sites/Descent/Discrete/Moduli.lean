@@ -7,30 +7,36 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
 public import TauCeti.CategoryTheory.Sites.Descent.Moduli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism classes and transformations to discrete pseudofunctors
 
-The isomorphism classes of the fibres of the discrete pseudofunctor `ofPresheaf P` of a presheaf of
-types `P` are the sections of `P` (`ofPresheaf.moduliFunctorIso`). Consequently a strong
-transformation `q : X ⟶ ofPresheaf P` from a `Cat`-valued pseudofunctor `X`, which sends isomorphic
-objects to the same section of `P`, amounts to a natural map from the presheaf of isomorphism
-classes of `X` to `P` (`StrongTrans.moduliToPresheaf`): two such transformations are isomorphic
-exactly when these maps agree, and composing with the transformation induced by a morphism of
-presheaves composes these maps with it. This is how morphisms from a stack to a sheaf, such as the
-morphism from a gerbe to its base, are compared.
+The isomorphism classes of the fibres of the discrete pseudofunctor $`\operatorname{ofPresheaf}(P)`
+of a presheaf of types $`P` are the sections of $`P`
+({forward (full := CategoryTheory.Pseudofunctor.ofPresheaf.moduliFunctorIso)}`ofPresheaf.moduliFunctorIso`).
+Consequently a strong transformation $`q : X \longrightarrow \operatorname{ofPresheaf}(P)` from a
+{forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans)}`Cat`-valued pseudofunctor $`X`,
+which sends isomorphic objects to the same section of $`P`, amounts to a natural map from the
+presheaf of isomorphism classes of $`X` to $`P`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.moduliToPresheaf)}`StrongTrans.moduliToPresheaf`):
+two such transformations are isomorphic exactly when these maps agree, and composing with the
+transformation induced by a morphism of presheaves composes these maps with it. This is how
+morphisms from a stack to a sheaf, such as the morphism from a gerbe to its base, are compared.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.ofPresheaf.moduliFunctorIso`: the isomorphism classes of the
-  fibres of `ofPresheaf P` are the sections of `P`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.moduliToPresheaf`: the map from isomorphism classes
-  of `X` to `P` induced by `q : X ⟶ ofPresheaf P`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.nonempty_iso_iff_moduliToPresheaf_eq`: two
+* {forward}`CategoryTheory.Pseudofunctor.ofPresheaf.moduliFunctorIso`: the isomorphism classes of
+  the fibres of $`\operatorname{ofPresheaf}(P)` are the sections of $`P`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.moduliToPresheaf`: the map from isomorphism
+  classes of $`X` to $`P` induced by $`q : X \longrightarrow \operatorname{ofPresheaf}(P)`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.nonempty_iso_iff_moduliToPresheaf_eq`: two
   transformations to a discrete pseudofunctor are isomorphic iff they induce the same map.
-* `CategoryTheory.Pseudofunctor.StrongTrans.nonempty_comp_ofPresheafMap_iso_iff`: a factorisation
-  through the transformation induced by a morphism of presheaves, up to isomorphism, is a
-  factorisation of the induced maps.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.nonempty_comp_ofPresheafMap_iso_iff`: a
+  factorisation through the transformation induced by a morphism of presheaves, up to isomorphism,
+  is a factorisation of the induced maps.
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace ofPresheaf
 
 variable (P : Cᵒᵖ ⥤ Type w)
 
-/-- The isomorphism classes of the fibre over `U` of the discrete pseudofunctor of `P` are the
-sections of `P` over `U`, lifted to the universe of the objects of the fibre. -/
+/-- The isomorphism classes of the fibre over {lean}`U` of the discrete pseudofunctor of {lean}`P`
+are the sections of {lean}`P` over {lean}`U`, lifted to the universe of the objects of the fibre. -/
 def moduliFunctorObjEquiv (U : Cᵒᵖ) :
     (ofPresheaf.{w'} P).moduliFunctor.obj U ≃ ULift.{w'} (P.obj U) where
   toFun := (ofPresheaf.{w'} P).moduliLift (fun M ↦ ULift.up (objEquiv U M))
@@ -61,15 +67,15 @@ def moduliFunctorObjEquiv (U : Cᵒᵖ) :
     simp
   right_inv _ := by simp
 
-/-- The equivalence `ofPresheaf.moduliFunctorObjEquiv` sends the class of an object to its
+/-- The equivalence {name}`ofPresheaf.moduliFunctorObjEquiv` sends the class of an object to its
 underlying section. -/
 @[simp]
 lemma moduliFunctorObjEquiv_moduliClass {U : Cᵒᵖ} (M : (ofPresheaf.{w'} P).obj (.mk U)) :
     moduliFunctorObjEquiv P U ((ofPresheaf.{w'} P).moduliClass M) = ULift.up (objEquiv U M) := by
   simp [moduliFunctorObjEquiv]
 
-/-- The isomorphism classes of the fibres of the discrete pseudofunctor of `P` are the sections
-of `P`, lifted to the universe of the objects of the fibres. -/
+/-- The isomorphism classes of the fibres of the discrete pseudofunctor of {lean}`P` are the
+sections of {lean}`P`, lifted to the universe of the objects of the fibres. -/
 def moduliFunctorIso : (ofPresheaf.{w'} P).moduliFunctor ≅ P ⋙ uliftFunctor.{w'} :=
   NatIso.ofComponents (fun U ↦ (moduliFunctorObjEquiv P U).toIso) fun {U V} f ↦ by
     apply ConcreteCategory.hom_ext
@@ -80,9 +86,9 @@ def moduliFunctorIso : (ofPresheaf.{w'} P).moduliFunctor ≅ P ⋙ uliftFunctor.
     rw [moduliFunctorObjEquiv_moduliClass, moduliFunctorObjEquiv_moduliClass]
     exact congrArg ULift.up (objEquiv_map_toFunctor_obj f.toLoc M)
 
-/-- The isomorphism `ofPresheaf.moduliFunctorIso` sends the class of an object to its underlying
-section. The codomain is written as `ULift (P.obj U)`, the simp normal form of
-`(P ⋙ uliftFunctor).obj U`. -/
+/-- The isomorphism {name}`ofPresheaf.moduliFunctorIso` sends the class of an object to its
+underlying section. The codomain is written as {lean}`ULift (P.obj U)`, the simp normal form of
+{lean}`(P ⋙ uliftFunctor).obj U`. -/
 @[simp]
 lemma moduliFunctorIso_hom_app_moduliClass {U : Cᵒᵖ} (M : (ofPresheaf.{w'} P).obj (.mk U)) :
     ConcreteCategory.hom (Y := ULift.{w'} (P.obj U)) ((moduliFunctorIso P).hom.app U)
@@ -97,19 +103,21 @@ namespace StrongTrans
 
 variable {X : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{w, max w w'}} {P Q : Cᵒᵖ ⥤ Type w}
 
-/-- The map from isomorphism classes of objects of `X` to sections of `P` induced by a strong
-transformation `q : X ⟶ ofPresheaf P`: the class of `x` goes to the section underlying `q x`. -/
+/-- The map from isomorphism classes of objects of {lean}`X` to sections of {lean}`P` induced by a
+strong transformation {lean}`q : X ⟶ ofPresheaf P`: the class of $`x` goes to the section underlying
+$`q(x)`. -/
 def moduliToPresheaf (q : X ⟶ ofPresheaf.{w'} P) : X.moduliFunctor ⟶ P ⋙ uliftFunctor.{w'} :=
   q.moduliFunctorMap ≫ (moduliFunctorIso P).hom
 
-/-- The map induced by `q` is the map `q.moduliFunctorMap` of isomorphism classes followed by the
-identification of the isomorphism classes of `ofPresheaf P` with `P`. -/
+/-- The map induced by {lean}`q` is the map {lean}`q.moduliFunctorMap` of isomorphism classes
+followed by the identification of the isomorphism classes of {lean}`ofPresheaf P` with {lean}`P`. -/
 lemma moduliToPresheaf_def (q : X ⟶ ofPresheaf.{w'} P) :
     q.moduliToPresheaf = q.moduliFunctorMap ≫ (moduliFunctorIso P).hom :=
   (rfl)
 
-/-- The map induced by `q` sends the class of `x` to the section underlying `q x`. The codomain is
-written as `ULift (P.obj U)`, the simp normal form of `(P ⋙ uliftFunctor).obj U`. -/
+/-- The map induced by {lean}`q` sends the class of {lean}`x` to the section underlying $`q(x)`. The
+codomain is written as {lean}`ULift (P.obj U)`, the simp normal form of
+{lean}`(P ⋙ uliftFunctor).obj U`. -/
 @[simp]
 lemma moduliToPresheaf_app_moduliClass (q : X ⟶ ofPresheaf.{w'} P) {U : Cᵒᵖ}
     (x : X.obj (.mk U)) :
@@ -118,8 +126,8 @@ lemma moduliToPresheaf_app_moduliClass (q : X ⟶ ofPresheaf.{w'} P) {U : Cᵒ�
   rw [moduliToPresheaf_def, NatTrans.comp_app, types_comp_apply, moduliFunctorMap_app_moduliClass]
   exact moduliFunctorIso_hom_app_moduliClass P _
 
-/-- Composing with the transformation induced by a morphism of presheaves `φ` composes the
-induced map with `φ`. -/
+/-- Composing with the transformation induced by a morphism of presheaves {lean}`φ` composes the
+induced map with {lean}`φ`. -/
 @[simp]
 lemma moduliToPresheaf_comp_ofPresheafMap (q : X ⟶ ofPresheaf.{w'} P) (φ : P ⟶ Q) :
     (q ≫ ofPresheafMap.{w'} φ).moduliToPresheaf =
@@ -168,9 +176,9 @@ instance isLocallySurjective_moduliToPresheaf (q : X ⟶ ofPresheaf.{w'} P)
   rw [moduliToPresheaf_def]
   infer_instance
 
-/-- A transformation `g` to the discrete pseudofunctor of `Q` factors as `q` followed by the
-transformation induced by `φ : P ⟶ Q`, up to isomorphism, exactly when the maps they induce on
-isomorphism classes factor through `φ`. -/
+/-- A transformation {lean}`g` to the discrete pseudofunctor of {lean}`Q` factors as {lean}`q`
+followed by the transformation induced by $`\varphi : P \longrightarrow Q`, up to isomorphism,
+exactly when the maps they induce on isomorphism classes factor through {lean}`φ`. -/
 theorem nonempty_comp_ofPresheafMap_iso_iff (q : X ⟶ ofPresheaf.{w'} P) (φ : P ⟶ Q)
     (g : X ⟶ ofPresheaf.{w'} Q) :
     Nonempty (q ≫ ofPresheafMap.{w'} φ ≅ g) ↔

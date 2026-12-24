@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.Algebra.Category.Grp.FilteredColimits
 
+set_option doc.verso true
+
 /-!
 # Underlying presheaves of modules
 
@@ -29,8 +31,8 @@ namespace TauCeti.ModCat
 variable (C : Type u) [Category.{v} C] [Preadditive C]
 
 /-- Forget the additive group structure at each object of a module.
-The equality `yoneda C ⋙ toPresheaf C = CategoryTheory.yoneda` is
-`CategoryTheory.whiskering_preadditiveYoneda`. -/
+The equality {lean}`yoneda C ⋙ toPresheaf C = CategoryTheory.yoneda` is
+{name}`CategoryTheory.whiskering_preadditiveYoneda`. -/
 abbrev toPresheaf : ModCat.{w} C ⥤ Cᵒᵖ ⥤ Type w :=
   (additiveFunctor Cᵒᵖ AddCommGrpCat.{w}).ι ⋙
     (Functor.whiskeringRight Cᵒᵖ AddCommGrpCat.{w} (Type w)).obj (forget AddCommGrpCat.{w})

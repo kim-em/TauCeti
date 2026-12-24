@@ -10,53 +10,59 @@ public import TauCeti.CategoryTheory.Semisimple.Basic
 public import TauCeti.CategoryTheory.VonNeumannRegular
 import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Semiperfect
 import TauCeti.RingTheory.Semisimple.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite semisimplicity from endomorphism rings
 
-Let `C` be an additive category in which idempotents split. If the endomorphism ring of every
-object is semisimple, then `C` is abelian, with the given addition of morphisms
-(`TauCeti.abelianOfIsSemisimpleRingEnd`), and every object is a finite biproduct of simple objects
-(`TauCeti.exists_biproduct_simples_of_isSemisimpleRing_end`), so `C` is a finite semisimple
-category (`TauCeti.isFiniteSemisimpleCategory_abelianOfIsSemisimpleRingEnd`). Conversely, every
-endomorphism ring of a finite semisimple category is semisimple
-(`TauCeti.IsFiniteSemisimpleCategory.isSemisimpleRing_end`), and in an abelian category in which
-monomorphisms split, an object with Artinian endomorphism ring has a semisimple endomorphism ring
-(`TauCeti.isSemisimpleRing_end_of_splitMonoCategory`).
+Let $`C` be an additive category in which idempotents split. If the endomorphism ring of every
+object is semisimple, then $`C` is abelian, with the given addition of morphisms
+({forward}`TauCeti.abelianOfIsSemisimpleRingEnd`), and every object is a finite biproduct of simple
+objects ({forward}`TauCeti.exists_biproduct_simples_of_isSemisimpleRing_end`), so $`C` is a finite
+semisimple category ({forward}`TauCeti.isFiniteSemisimpleCategory_abelianOfIsSemisimpleRingEnd`).
+Conversely, every endomorphism ring of a finite semisimple category is semisimple
+({forward}`TauCeti.IsFiniteSemisimpleCategory.isSemisimpleRing_end`), and in an abelian category in
+which monomorphisms split, an object with Artinian endomorphism ring has a semisimple endomorphism
+ring ({forward}`TauCeti.isSemisimpleRing_end_of_splitMonoCategory`).
 
 This is Jannsen's criterion: it is how one shows that a category of motives modulo numerical
 equivalence is abelian and semisimple, knowing only that its endomorphism algebras are
 finite-dimensional and semisimple.
 
-The construction rests on von Neumann regularity. A semisimple ring has `a * b * a = a` for some
-`b` given any `a`, so every morphism `f : X ⟶ Y` has some `g : Y ⟶ X` with `f ≫ g ≫ f = f`
-(`TauCeti.exists_comp_comp_eq_self_of_isSemisimpleRing_end`, applied in the endomorphism ring of
-`X ⊞ Y`). Then `𝟙 X - f ≫ g` and `𝟙 Y - g ≫ f` are idempotents, and their splittings are a kernel
-and a cokernel of `f` (`TauCeti.hasKernel_of_comp_comp_eq_self`,
-`TauCeti.hasCokernel_of_comp_comp_eq_self`). The comparison from the coimage to the image of `f`
-has inverse induced by `g` (`TauCeti.isIso_coimageImageComparison_of_comp_comp_eq_self`).
+The construction rests on von Neumann regularity. A semisimple ring has $`a \cdot b \cdot a = a` for
+some $`b` given any $`a`, so every morphism $`f : X \longrightarrow Y` has some
+$`g : Y \longrightarrow X` with $`f \gg g \gg f = f`
+({forward}`TauCeti.exists_comp_comp_eq_self_of_isSemisimpleRing_end`, applied in the endomorphism
+ring of $`X \boxplus Y`). Then $`𝟙 X - f \gg g` and $`𝟙 Y - g \gg f` are idempotents, and their
+splittings are a kernel and a cokernel of $`f` ({forward}`TauCeti.hasKernel_of_comp_comp_eq_self`,
+{forward}`TauCeti.hasCokernel_of_comp_comp_eq_self`). The comparison from the coimage to the image
+of $`f` has inverse induced by $`g`
+({forward}`TauCeti.isIso_coimageImageComparison_of_comp_comp_eq_self`).
 
-For the decomposition, a nonzero object with no idempotent endomorphism besides `0` and `𝟙` is
-simple, because a nonzero monomorphism `f` into it with `f ≫ g ≫ f = f` has the idempotent
-`g ≫ f`, which must be `𝟙` (`TauCeti.simple_of_idempotent_eq_zero_or_id`). Semisimple rings are
-semiperfect, so the category is Krull–Schmidt (`TauCeti.isKrullSchmidt_of_isSemiperfectRing_end`),
-and its indecomposable summands, having local endomorphism rings, are simple.
+For the decomposition, a nonzero object with no idempotent endomorphism besides $`0` and $`𝟙` is
+simple, because a nonzero monomorphism $`f` into it with $`f \gg g \gg f = f` has the idempotent
+$`g \gg f`, which must be $`𝟙` ({forward}`TauCeti.simple_of_idempotent_eq_zero_or_id`). Semisimple
+rings are semiperfect, so the category is Krull–Schmidt
+({name}`TauCeti.isKrullSchmidt_of_isSemiperfectRing_end`), and its indecomposable summands, having
+local endomorphism rings, are simple.
 
 ## Main results
 
-* `TauCeti.abelianOfIsSemisimpleRingEnd`: an additive category with split idempotents and
+* {forward}`TauCeti.abelianOfIsSemisimpleRingEnd`: an additive category with split idempotents and
   semisimple endomorphism rings is abelian.
-* `TauCeti.exists_biproduct_simples_of_isSemisimpleRing_end`: every object of such a category is a
-  finite biproduct of simple objects.
-* `TauCeti.isFiniteSemisimpleCategory_abelianOfIsSemisimpleRingEnd`: Jannsen's criterion.
-* `TauCeti.isFiniteSemisimpleCategory_iff_isSemisimpleRing_end`: an abelian category is finite
-  semisimple if and only if its endomorphism rings are semisimple.
-* `TauCeti.isVonNeumannRegularCategory_of_splitMonoCategory`: an abelian category in which
+* {forward}`TauCeti.exists_biproduct_simples_of_isSemisimpleRing_end`: every object of such a
+  category is a finite biproduct of simple objects.
+* {forward}`TauCeti.isFiniteSemisimpleCategory_abelianOfIsSemisimpleRingEnd`: Jannsen's criterion.
+* {forward}`TauCeti.isFiniteSemisimpleCategory_iff_isSemisimpleRing_end`: an abelian category is
+  finite semisimple if and only if its endomorphism rings are semisimple.
+* {forward}`TauCeti.isVonNeumannRegularCategory_of_splitMonoCategory`: an abelian category in which
   monomorphisms split is von Neumann regular, so its radical vanishes.
 
 ## References
 
-* U. Jannsen, *Motives, numerical equivalence, and semi-simplicity*, Invent. Math. **107** (1992),
+* U. Jannsen, _Motives, numerical equivalence, and semi-simplicity_, Invent. Math. *107* (1992),
   447–452, Lemma 2.
 -/
 
@@ -72,8 +78,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C]
 
-/-- **A nonzero object whose only idempotent endomorphisms are `0` and `𝟙` is simple**, when every
-monomorphism `f` into it has some `g` with `f ≫ g ≫ f = f`. -/
+/-- *A nonzero object whose only idempotent endomorphisms are $`0` and $`𝟙` is simple*, when every
+monomorphism $`f` into it has some $`g` with $`f \gg g \gg f = f`. -/
 theorem simple_of_idempotent_eq_zero_or_id [HasZeroMorphisms C] {X : C} (hX : ¬ IsZero X)
     (h : ∀ e : X ⟶ X, e ≫ e = e → e = 0 ∨ e = 𝟙 X)
     (hreg : ∀ ⦃Y : C⦄ (f : Y ⟶ X), Mono f → ∃ g : X ⟶ Y, f ≫ g ≫ f = f) : Simple X where
@@ -91,8 +97,9 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- **Semisimple endomorphism rings make morphisms von Neumann regular**: if the endomorphism ring
-of `X ⊞ Y` is semisimple, every morphism `f : X ⟶ Y` has some `g` with `f ≫ g ≫ f = f`. -/
+/-- *Semisimple endomorphism rings make morphisms von Neumann regular*: if the endomorphism ring of
+{lean}`X ⊞ Y` is semisimple, every morphism $`f : X \longrightarrow Y` has some $`g` with
+$`f \gg g \gg f = f`. -/
 theorem exists_comp_comp_eq_self_of_isSemisimpleRing_end {X Y : C} [HasBinaryBiproduct X Y]
     [IsSemisimpleRing (End (X ⊞ Y))] (f : X ⟶ Y) : ∃ g : Y ⟶ X, f ≫ g ≫ f = f := by
   obtain ⟨φ, hφ⟩ := IsSemisimpleRing.exists_mul_mul_eq_self (End.of (biprod.fst ≫ f ≫ biprod.inr))
@@ -103,7 +110,8 @@ section Kernels
 
 variable [IsIdempotentComplete C] {X Y : C} {f : X ⟶ Y} {g : Y ⟶ X}
 
-/-- If `f ≫ g ≫ f = f`, then `f` has a kernel, a splitting of the idempotent `𝟙 X - f ≫ g`. -/
+/-- If $`f \gg g \gg f = f`, then {lean}`f` has a kernel, a splitting of the idempotent
+$`𝟙 X - f \gg g`. -/
 theorem hasKernel_of_comp_comp_eq_self (h : f ≫ g ≫ f = f) : HasKernel f := by
   obtain ⟨K, i, r, hir, hri⟩ := IsIdempotentComplete.idempotents_split X (𝟙 X - f ≫ g) (by
     simp [Preadditive.sub_comp, Preadditive.comp_sub, reassoc_of% h])
@@ -114,7 +122,8 @@ theorem hasKernel_of_comp_comp_eq_self (h : f ≫ g ≫ f = f) : HasKernel f := 
   exact ⟨⟨⟨KernelFork.ofι i hi, KernelFork.IsLimit.ofι' i hi fun a ha ↦
     ⟨a ≫ r, by simp [hri, Preadditive.comp_sub, reassoc_of% ha]⟩⟩⟩⟩
 
-/-- If `f ≫ g ≫ f = f`, then `f` has a cokernel, a splitting of the idempotent `𝟙 Y - g ≫ f`. -/
+/-- If $`f \gg g \gg f = f`, then {lean}`f` has a cokernel, a splitting of the idempotent
+$`𝟙 Y - g \gg f`. -/
 theorem hasCokernel_of_comp_comp_eq_self (h : f ≫ g ≫ f = f) : HasCokernel f := by
   obtain ⟨Q, s, e, hse, hes⟩ := IsIdempotentComplete.idempotents_split Y (𝟙 Y - g ≫ f) (by
     simp [Preadditive.sub_comp, Preadditive.comp_sub, h])
@@ -127,8 +136,8 @@ theorem hasCokernel_of_comp_comp_eq_self (h : f ≫ g ≫ f = f) : HasCokernel f
 
 end Kernels
 
-/-- If `f ≫ g ≫ f = f`, the comparison from the coimage of `f` to its image is an isomorphism,
-with inverse induced by `g`. -/
+/-- If $`f \gg g \gg f = f`, the comparison from the coimage of {lean}`f` to its image is an
+isomorphism, with inverse induced by {lean}`g`. -/
 theorem isIso_coimageImageComparison_of_comp_comp_eq_self {X Y : C} {f : X ⟶ Y} {g : Y ⟶ X}
     [HasKernel f] [HasCokernel f] [HasKernel (cokernel.π f)] [HasCokernel (kernel.ι f)]
     (h : f ≫ g ≫ f = f) : IsIso (Abelian.coimageImageComparison f) := by
@@ -149,7 +158,7 @@ theorem isIso_coimageImageComparison_of_comp_comp_eq_self {X Y : C} {f : X ⟶ Y
   · exact (cancel_mono (Abelian.image.ι f)).1 (by simpa using hι)
 
 
-/-- **Jannsen's decomposition**: in an additive category with split idempotents and semisimple
+/-- *Jannsen's decomposition*: in an additive category with split idempotents and semisimple
 endomorphism rings, every object is a finite biproduct of simple objects. -/
 theorem exists_biproduct_simples_of_isSemisimpleRing_end [HasFiniteBiproducts C]
     [IsIdempotentComplete C] [∀ X : C, IsSemisimpleRing (End X)] (X : C) :
@@ -166,9 +175,9 @@ theorem exists_biproduct_simples_of_isSemisimpleRing_end [HasFiniteBiproducts C]
     fun _ f _ ↦ exists_comp_comp_eq_self_of_isSemisimpleRing_end f
 
 variable (C) in
-/-- **An additive category with split idempotents and semisimple endomorphism rings is abelian.**
+/-- *An additive category with split idempotents and semisimple endomorphism rings is abelian.*
 The abelian structure has the given addition of morphisms
-(`TauCeti.abelianOfIsSemisimpleRingEnd_toPreadditive`). Its body is exposed so that this
+({forward}`TauCeti.abelianOfIsSemisimpleRingEnd_toPreadditive`). Its body is exposed so that this
 agreement holds by unfolding, which is what lets instances stated over the given preadditive
 structure, such as a linear structure, be used together with it. -/
 @[expose, instance_reducible]
@@ -184,7 +193,7 @@ def abelianOfIsSemisimpleRingEnd [HasFiniteBiproducts C] [IsIdempotentComplete C
       fun _ h ↦ isIso_coimageImageComparison_of_comp_comp_eq_self h
   Abelian.ofCoimageImageComparisonIsIso
 
-/-- The abelian structure `TauCeti.abelianOfIsSemisimpleRingEnd` has the given addition of
+/-- The abelian structure {name}`TauCeti.abelianOfIsSemisimpleRingEnd` has the given addition of
 morphisms. -/
 theorem abelianOfIsSemisimpleRingEnd_toPreadditive [HasFiniteBiproducts C]
     [IsIdempotentComplete C] [∀ X : C, IsSemisimpleRing (End X)] :
@@ -197,9 +206,9 @@ section Abelian
 
 variable [Abelian C]
 
-/-- **An abelian category in which monomorphisms split is von Neumann regular**, for instance a
-finite semisimple category such as finite-dimensional vector spaces: every `f : X ⟶ Y` has some
-`g` with `f ≫ g ≫ f = f`. -/
+/-- *An abelian category in which monomorphisms split is von Neumann regular*, for instance a finite
+semisimple category such as finite-dimensional vector spaces: every $`f : X \longrightarrow Y` has
+some $`g` with $`f \gg g \gg f = f`. -/
 instance (priority := 100) isVonNeumannRegularCategory_of_splitMonoCategory [SplitMonoCategory C] :
     IsVonNeumannRegularCategory C := ⟨fun X Y f ↦ by
   -- A retraction of the kernel of `f` gives a section `s` of its coimage, and a retraction of the
@@ -215,22 +224,22 @@ instance (priority := 100) isVonNeumannRegularCategory_of_splitMonoCategory [Spl
   rw [Category.assoc, Category.assoc, ← Category.assoc f (retraction _), ← hf]
   simp [s, Preadditive.sub_comp]⟩
 
-/-- **An abelian category with semisimple endomorphism rings is finite semisimple.** -/
+/-- *An abelian category with semisimple endomorphism rings is finite semisimple.* -/
 theorem IsFiniteSemisimpleCategory.of_isSemisimpleRing_end [∀ X : C, IsSemisimpleRing (End X)] :
     IsFiniteSemisimpleCategory C :=
   have := Abelian.hasFiniteBiproducts (C := C)
   ⟨exists_biproduct_simples_of_isSemisimpleRing_end⟩
 
-/-- **Artinian endomorphism rings in an abelian category where monomorphisms split are
-semisimple.** This applies in particular to a finite semisimple category
-(`TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`). -/
+/-- *Artinian endomorphism rings in an abelian category where monomorphisms split are
+semisimple.* This applies in particular to a finite semisimple category
+({name}`TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`). -/
 theorem isSemisimpleRing_end_of_splitMonoCategory [SplitMonoCategory C] (X : C)
     [IsArtinianRing (End X)] : IsSemisimpleRing (End X) := by
   refine IsArtinianRing.isSemisimpleRing_of_forall_exists_mul_mul_eq_self fun a ↦ ?_
   obtain ⟨g, hg⟩ := IsVonNeumannRegularCategory.exists_comp_comp_eq_self a.asHom
   exact ⟨End.of g, End.ext (by simpa using hg)⟩
 
-/-- **Endomorphism rings in a finite semisimple category are semisimple.** -/
+/-- *Endomorphism rings in a finite semisimple category are semisimple.* -/
 instance IsFiniteSemisimpleCategory.isSemisimpleRing_end [IsFiniteSemisimpleCategory C] (X : C) :
     IsSemisimpleRing (End X) := by
   obtain ⟨ι, _, S, _, _, ⟨e⟩⟩ := IsFiniteSemisimpleCategory.exists_biproduct_simples X
@@ -266,8 +275,8 @@ instance IsFiniteSemisimpleCategory.isSemisimpleRing_end [IsFiniteSemisimpleCate
     exact Submodule.sum_mem _ fun i _ ↦
       Submodule.mem_iSup_of_mem i (Ideal.mul_mem_left _ a (Ideal.mem_span_singleton_self _))
 
-/-- **An abelian category is finite semisimple if and only if its endomorphism rings are
-semisimple.** -/
+/-- *An abelian category is finite semisimple if and only if its endomorphism rings are
+semisimple.* -/
 theorem isFiniteSemisimpleCategory_iff_isSemisimpleRing_end :
     IsFiniteSemisimpleCategory C ↔ ∀ X : C, IsSemisimpleRing (End X) :=
   ⟨fun _ ↦ IsFiniteSemisimpleCategory.isSemisimpleRing_end,
@@ -275,9 +284,9 @@ theorem isFiniteSemisimpleCategory_iff_isSemisimpleRing_end :
 
 end Abelian
 
-/-- **Jannsen's criterion.** Let `C` be an additive category in which idempotents split. If every
-endomorphism ring is semisimple, then `C` is abelian with the given addition
-(`TauCeti.abelianOfIsSemisimpleRingEnd`), and every object is a finite biproduct of simple
+/-- *Jannsen's criterion.* Let {lean}`C` be an additive category in which idempotents split. If
+every endomorphism ring is semisimple, then {lean}`C` is abelian with the given addition
+({name}`TauCeti.abelianOfIsSemisimpleRingEnd`), and every object is a finite biproduct of simple
 objects. -/
 theorem isFiniteSemisimpleCategory_abelianOfIsSemisimpleRingEnd [Preadditive C]
     [HasFiniteBiproducts C] [IsIdempotentComplete C] [∀ X : C, IsSemisimpleRing (End X)] :

@@ -12,75 +12,86 @@ public import TauCeti.CategoryTheory.Linear.SplitSimpleFamily
 public import TauCeti.CategoryTheory.Preadditive.Schur
 public import TauCeti.CategoryTheory.Semisimple.SplitSimpleFamily
 public import TauCeti.CategoryTheory.Simple.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual bases of morphisms out of simple objects
 
-Let `S` be a simple object of a `k`-linear category over an algebraically closed field `k`, with
-finite-dimensional endomorphisms. By Schur's lemma every endomorphism of `S` is a scalar, so for
-every object `X` composition defines a bilinear pairing (see
-`TauCeti.CategoryTheory.Preadditive.Schur`)
+Let $`S` be a simple object of a $`k`-linear category over an algebraically closed field $`k`, with
+finite-dimensional endomorphisms. By Schur's lemma every endomorphism of $`S` is a scalar, so for
+every object $`X` composition defines a bilinear pairing (see
+{module}`TauCeti.CategoryTheory.Preadditive.Schur`)
 
-`TauCeti.homPairing k S X : (S ⟶ X) × (X ⟶ S) → k`,  `f ≫ g = homPairing k S X f g • 𝟙 S`.
+{forward}`TauCeti.homPairing` $`k, S, X : (S \longrightarrow X) \times (X \longrightarrow S) \to k`,
+$`f \gg g = \operatorname{homPairing}(k, S, X, f, g) \cdot 𝟙 S`.
 
-In a finite semisimple abelian category this pairing is perfect: a nonzero morphism out of `S`
-is a split monomorphism, and a nonzero morphism into `S` is a split epimorphism. Hence every
-basis `b` of `S ⟶ X` has a dual basis `b.homDual` of `X ⟶ S`, characterized by
-`b i ≫ b.homDual j = if i = j then 𝟙 S else 0`.
+In a finite semisimple abelian category this pairing is perfect: a nonzero morphism out of $`S` is a
+split monomorphism, and a nonzero morphism into $`S` is a split epimorphism. Hence every basis $`b`
+of $`S \longrightarrow X` has a dual basis $`\operatorname{homDual}(b)` of $`X \longrightarrow S`,
+characterized by
+$`b(i) \gg \operatorname{homDual}(b, j) = \begin{cases} \mathbb{1}_S & i = j \\ 0 & \text{otherwise} \end{cases}`.
 
-These dual bases satisfy the **completeness relation**: choosing for each simple class `S` a
-basis `b S` of morphisms from its representative into `X`,
+These dual bases satisfy the *completeness relation*: choosing for each simple class $`S` a
+basis $`b(S)` of morphisms from its representative into $`X`,
 
-`∑ S, ∑ i, (b S).homDual i ≫ b S i = 𝟙 X`,
+$`\sum_S \sum_i \operatorname{homDual}(b(S), i) \gg b(S, i) = \mathbb{1}_X`,
 
 and likewise for any finite family of simple objects in which every simple class occurs exactly
 once.
 
-The element `∑ i, b.homDual i ⊗ b i` of `(X ⟶ S) ⊗ (S ⟶ X)` does not depend on the basis, and
-it is natural in `X`: for `h : A ⟶ A'` and any bilinear map `β`,
+The element $`\sum_i \operatorname{homDual}(b, i) \otimes b(i)` of
+$`(X \longrightarrow S) \otimes (S \longrightarrow X)` does not depend on the basis, and it is
+natural in $`X`: for $`h : A \longrightarrow A'` and any bilinear map $`\beta`,
 
-`∑ i, β (a.homDual i) (a i ≫ h) = ∑ j, β (h ≫ a'.homDual j) (a' j)`.
+$`\sum_i \beta(\operatorname{homDual}(a, i), a(i) \gg h) = \sum_j \beta(h \gg \operatorname{homDual}(a', j), a'(j))`.
 
-Combining the two, a sum over a basis of `S ⟶ F.obj B`, for an additive functor `F`, can be
-computed through the simple constituents `T` of `B`, using bases of `S ⟶ F.obj T` and `T ⟶ B`.
-In a monoidal category, taking `F = Y ⊗ -` computes a sum over a basis of `S ⟶ (Y ⊗ Z) ⊗ R`
-through the simple constituents of `Z ⊗ R`.
+Combining the two, a sum over a basis of $`S \longrightarrow F(B)`, for an additive functor $`F`,
+can be computed through the simple constituents $`T` of $`B`, using bases of
+$`S \longrightarrow F(T)` and $`T \longrightarrow B`. In a monoidal category, taking
+$`F = Y \otimes -` computes a sum over a basis of $`S \longrightarrow (Y \otimes Z) \otimes R`
+through the simple constituents of $`Z \otimes R`.
 
 The representatives of the simple classes form a split simple family in the sense of
-`TauCeti.IsSplitSimpleFamily`, and `TauCeti.homPairing` is the composition pairing
-`TauCeti.homPairingOfBijective` of an object with scalar endomorphisms, so the general results
-over a commutative semiring of `TauCeti.CategoryTheory.Linear.SplitSimpleFamily` apply here.
+{name}`TauCeti.IsSplitSimpleFamily`, and {name}`TauCeti.homPairing` is the composition pairing
+{name}`TauCeti.homPairingOfBijective` of an object with scalar endomorphisms, so the general results
+over a commutative semiring of {module}`TauCeti.CategoryTheory.Linear.SplitSimpleFamily` apply here.
 
-These identities are the linear algebra behind sums of the shape `∑ i, b i ⊗ … ⊗ b.homDual i`
-in a fusion category, such as the half-braiding of the object `⨁ S, S ⊗ X ⊗ Sᘁ` of the Drinfeld
-centre: naturality of the canonical element gives naturality in the braided object, and the
-factorization through simple constituents gives compatibility with tensor products.
+These identities are the linear algebra behind sums of the shape
+$`\sum_i b(i) \otimes \cdots \otimes \operatorname{homDual}(b, i)` in a fusion category, such as the
+half-braiding of the object $`\bigoplus_S S \otimes X \otimes S^{\vee}` of the Drinfeld centre:
+naturality of the canonical element gives naturality in the braided object, and the factorization
+through simple constituents gives compatibility with tensor products.
 
 ## Main declarations
 
-* `TauCeti.isPerfPair_homPairing`: in a finite semisimple category the pairing is perfect;
-* `Module.Basis.homDual`: the dual basis of `X ⟶ S` of a basis of `S ⟶ X`, characterized by
-  `Module.Basis.apply_comp_homDual` and `Module.Basis.eq_homDual_iff`, with coordinates computed
-  by `Module.Basis.comp_homDual` and `Module.Basis.homDual_repr`;
-* `TauCeti.sum_sum_homDual_comp_eq_id`: the completeness relation, and
-  `TauCeti.sum_sum_homDual_comp_eq_id_of_bijective` its version for any finite family of simple
-  objects containing each simple class exactly once, such as the right duals of the
+* {forward}`TauCeti.isPerfPair_homPairing`: in a finite semisimple category the pairing is perfect;
+* {forward}`Module.Basis.homDual`: the dual basis of $`X \longrightarrow S` of a basis of
+  $`S \longrightarrow X`, characterized by {forward}`Module.Basis.apply_comp_homDual` and
+  {forward}`Module.Basis.eq_homDual_iff`, with coordinates computed by
+  {forward}`Module.Basis.comp_homDual` and {forward}`Module.Basis.homDual_repr`;
+* {forward}`TauCeti.sum_sum_homDual_comp_eq_id`: the completeness relation, and
+  {forward}`TauCeti.sum_sum_homDual_comp_eq_id_of_bijective` its version for any finite family of
+  simple objects containing each simple class exactly once, such as the right duals of the
   representatives;
-* `Module.Basis.sum_homDual_comp`: naturality of the canonical element,
-  `Module.Basis.sum_homDual_eq` its independence of the basis, and
-  `Module.Basis.sum_homDual_eq_of_iso` its value `e.inv ⊗ e.hom` for an isomorphism `e : S ≅ X`,
-  and `Module.Basis.sum_homDual_eq_zero_of_iso` its vanishing when `X` has no nonzero morphisms
-  from `S`;
-* `TauCeti.sum_homDual_eq_sum_map_homDual`: the canonical element computed through the simple
-  constituents of an object, and `TauCeti.sum_homDual_tensor_eq_sum_whiskerLeft_homDual` its
-  version for `S ⟶ (Y ⊗ Z) ⊗ R` through the simple constituents of `Z ⊗ R`;
-* `TauCeti.homPairing_eq_homPairingOfBijective` and `TauCeti.isSplitSimpleFamily_simpleClasses`:
-  the comparison with the split simple families of
-  `TauCeti.CategoryTheory.Linear.SplitSimpleFamily`.
+* {forward}`Module.Basis.sum_homDual_comp`: naturality of the canonical element,
+  {forward}`Module.Basis.sum_homDual_eq` its independence of the basis, and
+  {forward}`Module.Basis.sum_homDual_eq_of_iso` its value
+  $`\operatorname{inv}(e) \otimes \operatorname{hom}(e)` for an isomorphism $`e : S \cong X`, and
+  {forward}`Module.Basis.sum_homDual_eq_zero_of_iso` its vanishing when $`X` has no nonzero
+  morphisms from $`S`;
+* {forward}`TauCeti.sum_homDual_eq_sum_map_homDual`: the canonical element computed through the
+  simple constituents of an object, and
+  {forward}`TauCeti.sum_homDual_tensor_eq_sum_whiskerLeft_homDual` its version for
+  $`S \longrightarrow (Y \otimes Z) \otimes R` through the simple constituents of $`Z \otimes R`;
+* {forward}`TauCeti.homPairing_eq_homPairingOfBijective` and
+  {forward}`TauCeti.isSplitSimpleFamily_simpleClasses`: the comparison with the split simple
+  families of {module}`TauCeti.CategoryTheory.Linear.SplitSimpleFamily`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §§1.8, 7.13
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §§1.8, 7.13
 -/
 
 public section
@@ -131,9 +142,9 @@ theorem homPairing_eq_homPairingOfBijective {C : Type u} [Category.{v} C] [Pread
   ext f g
   rw [eq_comm, homPairingOfBijective_eq_iff, homPairing_smul_id]
 
-/-- **The field case.** In a finite semisimple category over an algebraically closed field, with
+/-- *The field case.* In a finite semisimple category over an algebraically closed field, with
 finite-dimensional endomorphisms of simple objects, the representatives of the simple classes
-form a split simple family. No finiteness of `SimpleClasses C` is needed. -/
+form a split simple family. No finiteness of {lean}`SimpleClasses C` is needed. -/
 theorem isSplitSimpleFamily_simpleClasses {C : Type u} [Category.{v} C] [Abelian C]
     [HasFiniteBiproducts C] [Linear k C] [IsFiniteSemisimpleCategory C]
     [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)] :
@@ -157,8 +168,9 @@ section Dual
 
 variable {ι : Type*} [Finite ι] [DecidableEq ι] (b : Basis ι k (S ⟶ X))
 
-/-- The basis of `X ⟶ S` dual to a basis `b` of `S ⟶ X` under the composition pairing:
-`b i ≫ b.homDual j` is `𝟙 S` if `i = j` and `0` otherwise. -/
+/-- The basis of $`X \longrightarrow S` dual to a basis {lean}`b` of $`S \longrightarrow X` under
+the composition pairing: $`b(i) \gg \operatorname{homDual}(b, j)` is {lean}`𝟙 S` if $`i = j` and
+$`0` otherwise. -/
 def homDual : Basis ι k (X ⟶ S) :=
   have : FiniteDimensional k (S ⟶ X) := Module.Finite.of_basis b
   b.dualBasis.map (homPairing k S X).flip.toPerfPair.symm
@@ -181,7 +193,8 @@ theorem apply_comp_homDual (i j : ι) : b i ≫ b.homDual j = if i = j then 𝟙
   simp only [@eq_comm _ j]
   split_ifs <;> simp
 
-/-- The coordinates of a morphism into `S` in the dual basis are its pairings with the basis. -/
+/-- The coordinates of a morphism into {lean}`S` in the dual basis are its pairings with the basis.
+-/
 @[simp]
 theorem homDual_repr (g : X ⟶ S) (i : ι) : b.homDual.repr g i = homPairing k S X (b i) g := by
   have : FiniteDimensional k (S ⟶ X) := Module.Finite.of_basis b
@@ -204,9 +217,11 @@ section Naturality
 variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {A A' : C}
 variable {M : Type*} [AddCommGroup M] [Module k M]
 
-/-- The canonical element `∑ i, a.homDual i ⊗ a i` of `(A ⟶ S) ⊗ (S ⟶ A)` is natural in `A`:
-for `h : A ⟶ A'`, bases `a` of `S ⟶ A` and `a'` of `S ⟶ A'`, and a bilinear map `β`, moving `h`
-from the basis of `S ⟶ A` to the dual basis of `A' ⟶ S` does not change the sum. -/
+/-- The canonical element $`\sum_i \operatorname{homDual}(a, i) \otimes a(i)` of
+$`(A \longrightarrow S) \otimes (S \longrightarrow A)` is natural in {lean}`A`: for
+$`h : A \longrightarrow A'`, bases {lean}`a` of $`S \longrightarrow A` and {lean}`a'` of
+$`S \longrightarrow A'`, and a bilinear map {lean}`β`, moving {lean}`h` from the basis of
+$`S \longrightarrow A` to the dual basis of $`A' \longrightarrow S` does not change the sum. -/
 theorem sum_homDual_comp (a : Basis ι k (S ⟶ A)) (a' : Basis ι' k (S ⟶ A')) (h : A ⟶ A')
     (β : (A ⟶ S) →ₗ[k] (S ⟶ A') →ₗ[k] M) :
     ∑ i, β (a.homDual i) (a i ≫ h) = ∑ j, β (h ≫ a'.homDual j) (a' j) := by
@@ -216,14 +231,16 @@ theorem sum_homDual_comp (a : Basis ι k (S ⟶ A)) (a' : Basis ι' k (S ⟶ A')
     infer_instance
   exact a.sum_dual_comp hp a.apply_comp_homDual a' a'.apply_comp_homDual h β
 
-/-- The canonical element `∑ i, b.homDual i ⊗ b i` does not depend on the basis `b`. -/
+/-- The canonical element $`\sum_i \operatorname{homDual}(b, i) \otimes b(i)` does not depend on the
+basis $`b`. -/
 theorem sum_homDual_eq (a : Basis ι k (S ⟶ X)) (a' : Basis ι' k (S ⟶ X))
     (β : (X ⟶ S) →ₗ[k] (S ⟶ X) →ₗ[k] M) :
     ∑ i, β (a.homDual i) (a i) = ∑ j, β (a'.homDual j) (a' j) := by
   simpa using a.sum_homDual_comp a' (𝟙 X) β
 
-/-- If `e : S ≅ X`, the canonical element `∑ i, b.homDual i ⊗ b i` is `e.inv ⊗ e.hom`: by Schur's
-lemma `e.hom` alone is a basis of `S ⟶ X`, with dual basis `e.inv`. -/
+/-- If $`e : S \cong X`, the canonical element $`\sum_i \operatorname{homDual}(b, i) \otimes b(i)`
+is $`\operatorname{inv}(e) \otimes \operatorname{hom}(e)`: by Schur's lemma {lean}`e.hom` alone is a
+basis of $`S \longrightarrow X`, with dual basis {lean}`e.inv`. -/
 theorem sum_homDual_eq_of_iso (b : Basis ι k (S ⟶ X)) (e : S ≅ X)
     (β : (X ⟶ S) →ₗ[k] (S ⟶ X) →ₗ[k] M) :
     ∑ i, β (b.homDual i) (b i) = β e.inv e.hom := by
@@ -238,8 +255,8 @@ theorem sum_homDual_eq_of_iso (b : Basis ι k (S ⟶ X)) (e : S ≅ X)
     ((b'.eq_homDual_iff _ 0).2 fun i ↦ by simp [b', Fin.fin_one_eq_zero i]).symm
   rw [b.sum_homDual_eq b' β, Fin.sum_univ_one, hd, Basis.mk_apply]
 
-/-- If `X` is isomorphic to an object `Y` with no nonzero morphisms from `S`, the canonical element
-`∑ i, b.homDual i ⊗ b i` vanishes. -/
+/-- If {lean}`X` is isomorphic to an object {lean}`Y` with no nonzero morphisms from {lean}`S`, the
+canonical element $`\sum_i \operatorname{homDual}(b, i) \otimes b(i)` vanishes. -/
 theorem sum_homDual_eq_zero_of_iso {Y : C} [Subsingleton (S ⟶ Y)] (b : Basis ι k (S ⟶ X))
     (e : X ≅ Y) (β : (X ⟶ S) →ₗ[k] (S ⟶ X) →ₗ[k] M) :
     ∑ i, β (b.homDual i) (b i) = 0 :=
@@ -260,11 +277,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [IsFiniteSemisim
   [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)]
 
 omit [∀ S : SimpleClasses C, FiniteDimensional k (S.repr ⟶ S.repr)] in
-/-- **The completeness relation for a family of simple objects.** In a finite semisimple
-category, let `Y` be a finite family of simple objects in which every simple class occurs exactly
-once, and choose for every `j` a basis `b j` of the morphisms from `Y j` into `X`. Then the
-identity of `X` is the sum, over the family and the basis elements, of the composites of the dual
-basis elements with the basis elements. -/
+/-- *The completeness relation for a family of simple objects.* In a finite semisimple category, let
+{lean}`Y` be a finite family of simple objects in which every simple class occurs exactly once, and
+choose for every $`j` a basis $`b(j)` of the morphisms from $`Y(j)` into {lean}`X`. Then the
+identity of {lean}`X` is the sum, over the family and the basis elements, of the composites of the
+dual basis elements with the basis elements. -/
 theorem sum_sum_homDual_comp_eq_id_of_bijective {κ : Type*} [Fintype κ] (Y : κ → C)
     [∀ j, Simple (Y j)] [∀ j, FiniteDimensional k (Y j ⟶ Y j)]
     (hY : Function.Bijective fun j ↦ classOf (Y j)) (X : C)
@@ -293,10 +310,10 @@ theorem sum_sum_homDual_comp_eq_id_of_bijective {κ : Type*} [Fintype κ] (Y : �
     rw [← Category.assoc, h0, zero_comp]
   · simp
 
-/-- **The completeness relation.** In a finite semisimple category with finitely many simple
-classes, choose for every simple class `S` a basis `b S` of the morphisms from its representative
-into `X`. Then the identity of `X` is the sum, over the simple classes and the basis elements,
-of the composites of the dual basis elements with the basis elements. -/
+/-- *The completeness relation.* In a finite semisimple category with finitely many simple classes,
+choose for every simple class $`S` a basis $`b(S)` of the morphisms from its representative into
+{lean}`X`. Then the identity of {lean}`X` is the sum, over the simple classes and the basis
+elements, of the composites of the dual basis elements with the basis elements. -/
 theorem sum_sum_homDual_comp_eq_id [Fintype (SimpleClasses C)] (X : C)
     {ι : SimpleClasses C → Type*} [∀ S, Fintype (ι S)] [∀ S, DecidableEq (ι S)]
     (b : ∀ S : SimpleClasses C, Basis (ι S) k (S.repr ⟶ X)) :
@@ -309,10 +326,11 @@ theorem sum_sum_homDual_comp_eq_id [Fintype (SimpleClasses C)] (X : C)
 variable {D : Type u'} [Category.{v'} D] [Abelian D] [Linear k D] [IsFiniteSemisimpleCategory D]
 variable {M : Type*} [AddCommGroup M] [Module k M]
 
-/-- The canonical element of a simple object `S` of `D` and the image `F.obj B` of an object
-under an additive functor, computed through the simple constituents of `B`: the sum over a basis
-of `S ⟶ F.obj B` equals the sum over the simple classes `T` of `C` and bases of `T ⟶ B` and
-`S ⟶ F.obj T` of the composite basis elements and their composite duals. -/
+/-- The canonical element of a simple object {lean}`S` of {lean}`D` and the image {lean}`F.obj B` of
+an object under an additive functor, computed through the simple constituents of {lean}`B`: the sum
+over a basis of {lean}`S ⟶ F.obj B` equals the sum over the simple classes $`T` of {lean}`C` and
+bases of $`T \longrightarrow B` and $`S \longrightarrow F(T)` of the composite basis elements and
+their composite duals. -/
 theorem sum_homDual_eq_sum_map_homDual [Fintype (SimpleClasses C)] (F : C ⥤ D) [F.Additive]
     (B : C) (S : D) [Simple S] [FiniteDimensional k (S ⟶ S)]
     {κ : Type*} [Fintype κ] [DecidableEq κ] (c : Basis κ k (S ⟶ F.obj B))
@@ -339,11 +357,11 @@ theorem sum_homDual_eq_sum_map_homDual [Fintype (SimpleClasses C)] (F : C ⥤ D)
       (β.compl₂ (Linear.rightComp k S (F.map (b T l))))
 
 open MonoidalCategory in
-/-- The canonical element of a simple object `S` and `(Y ⊗ Z) ⊗ R` in a monoidal category,
-computed through the simple constituents `T` of `Z ⊗ R`: the sum over a basis of
-`S ⟶ (Y ⊗ Z) ⊗ R` equals the sum over the simple classes `T` and bases of `T ⟶ Z ⊗ R` and
-`S ⟶ Y ⊗ T` of the composite basis elements and their composite duals, transported along the
-associator. -/
+/-- The canonical element of a simple object {lean}`S` and $`(Y \otimes Z) \otimes R` in a monoidal
+category, computed through the simple constituents $`T` of $`Z \otimes R`: the sum over a basis of
+$`S \longrightarrow (Y \otimes Z) \otimes R` equals the sum over the simple classes $`T` and bases
+of $`T \longrightarrow Z \otimes R` and $`S \longrightarrow Y \otimes T` of the composite basis
+elements and their composite duals, transported along the associator. -/
 theorem sum_homDual_tensor_eq_sum_whiskerLeft_homDual [Fintype (SimpleClasses C)]
     [MonoidalCategory C] [MonoidalPreadditive C] (Y Z R : C) {S : C} [Simple S]
     [FiniteDimensional k (S ⟶ S)] {κ : Type*} [Fintype κ] [DecidableEq κ]

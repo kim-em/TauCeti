@@ -8,52 +8,61 @@ module
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 import TauCeti.CategoryTheory.Functor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure on a quotient category
 
-Let `C` be a monoidal category and `r : HomRel C` a relation on its morphisms. When `r` is
-*monoidal*, that is stable under whiskering by arbitrary objects on either side
-(`HomRel.IsMonoidal`), the monoidal structure of `C` descends to Mathlib's quotient category
-`CategoryTheory.Quotient r`: the tensor product of objects is that of `C`, whiskering by an object
-is induced by whiskering in `C`, and the associator and unitors are the classes of those of `C`.
-No additivity is needed, and `r` need not be an equivalence relation or stable under composition:
-the quotient category is formed by the congruence that `r` generates.
+Let $`C` be a monoidal category and $`r : \operatorname{HomRel}(C)` a relation on its morphisms.
+When $`r` is _monoidal_, that is stable under whiskering by arbitrary objects on either side
+({forward}`HomRel.IsMonoidal`), the monoidal structure of $`C` descends to Mathlib's quotient
+category {name}`CategoryTheory.Quotient` $`r`: the tensor product of objects is that of $`C`,
+whiskering by an object is induced by whiskering in $`C`, and the associator and unitors are the
+classes of those of $`C`. No additivity is needed, and $`r` need not be an equivalence relation or
+stable under composition: the quotient category is formed by the congruence that $`r` generates.
 
-With this structure the quotient functor `C ⥤ Quotient r` is strong monoidal with identity
-structure morphisms, the factorization `CategoryTheory.Quotient.lift` of a lax, oplax or strong
-monoidal functor is lax, oplax or strong monoidal with the structure morphisms of that functor,
-and monoidal natural
+With this structure the quotient functor {name}`CategoryTheory.Quotient.functor`, from $`C` to
+{name}`CategoryTheory.Quotient` $`r`, is strong monoidal with identity structure morphisms, the
+factorization {name}`CategoryTheory.Quotient.lift` of a lax, oplax or strong monoidal functor is
+lax, oplax or strong monoidal with the structure morphisms of that functor, and monoidal natural
 transformations descend along the quotient functor.
 
-An arbitrary relation `r` generates a least monoidal relation, `HomRel.MonoidalClosure r`, and a
-strong monoidal functor identifies the morphisms related by `r` exactly when it identifies those
-related by `HomRel.MonoidalClosure r`. The quotient by `HomRel.MonoidalClosure r` is therefore
-the monoidal category obtained from `C` by imposing the equations `r`; this is how monoidal
-categories presented by generators and relations are built from free ones, and the quotient of a
-monoidal preadditive category by a tensor ideal (`TauCeti.MonoidalQuotient`) is a special case.
+An arbitrary relation $`r` generates a least monoidal relation, {forward}`HomRel.MonoidalClosure`
+$`r`, and a strong monoidal functor identifies the morphisms related by $`r` exactly when it
+identifies those related by {forward}`HomRel.MonoidalClosure` $`r`. The quotient by
+{forward}`HomRel.MonoidalClosure` $`r` is therefore the monoidal category obtained from $`C` by
+imposing the equations $`r`; this is how monoidal categories presented by generators and relations
+are built from free ones, and the quotient of a monoidal preadditive category by a tensor ideal
+({name (scope := "TauCeti.CategoryTheory.Monoidal.Envelope.Quotient.Basic")}`TauCeti.MonoidalQuotient`)
+is a special case.
 
 ## Main definitions and results
 
-* `HomRel.IsMonoidal r`: the relation `r` is stable under whiskering on both sides. Strong
-  monoidal functors induce monoidal relations (`HomRel.isMonoidal_homRel`).
-* `HomRel.MonoidalClosure r`: the least monoidal relation containing `r`, with
-  `HomRel.MonoidalClosure.imp` and `HomRel.monoidalClosure_iff_self`.
-* the instance `MonoidalCategory (CategoryTheory.Quotient r)` for monoidal `r`, characterized by
-  `CategoryTheory.Quotient.whiskerLeft_map`, `CategoryTheory.Quotient.map_whiskerRight`,
-  `CategoryTheory.Quotient.map_tensorHom_map` and the corresponding lemmas for the associator and
-  unitors;
-* the instance `(CategoryTheory.Quotient.functor r).Monoidal`, with identity structure morphisms
-  (`CategoryTheory.Quotient.functor_μ` and its companions);
-* the instances `(CategoryTheory.Quotient.lift r F H).LaxMonoidal`, `.OplaxMonoidal` and
-  `.Monoidal` for a lax, oplax or strong monoidal functor `F`, whose structure morphisms are those
-  of `F` (`CategoryTheory.Quotient.lift_μ` and its companions), together with the instance saying
-  that `CategoryTheory.Quotient.lift.isLift` is a monoidal natural isomorphism for lax monoidal
-  `F`;
-* `CategoryTheory.Quotient.exists_monoidal_functor_comp_iso_iff`: a strong monoidal functor
-  factors monoidally through the quotient functor exactly when it identifies `r`-related
+* {forward}`HomRel.IsMonoidal` $`r`: the relation $`r` is stable under whiskering on both sides.
+  Strong monoidal functors induce monoidal relations ({forward}`HomRel.isMonoidal_homRel`).
+* {forward}`HomRel.MonoidalClosure` $`r`: the least monoidal relation containing $`r`, with
+  {forward}`HomRel.MonoidalClosure.imp` and {forward}`HomRel.monoidalClosure_iff_self`.
+* the instance {name}`CategoryTheory.MonoidalCategory` on {name}`CategoryTheory.Quotient` $`r` for
+  monoidal $`r`, characterized by {forward}`CategoryTheory.Quotient.whiskerLeft_map`,
+  {forward}`CategoryTheory.Quotient.map_whiskerRight`,
+  {forward}`CategoryTheory.Quotient.map_tensorHom_map` and the corresponding lemmas for the
+  associator and unitors;
+* the instance {name}`CategoryTheory.Functor.Monoidal` of {name}`CategoryTheory.Quotient.functor`
+  $`r`, with identity structure morphisms ({forward}`CategoryTheory.Quotient.functor_μ` and its
+  companions);
+* the instances {name}`CategoryTheory.Functor.LaxMonoidal` of {name}`CategoryTheory.Quotient.lift`
+  $`r` $`F` $`H`, {name}`CategoryTheory.Functor.OplaxMonoidal` and
+  {name}`CategoryTheory.Functor.Monoidal` for a lax, oplax or strong monoidal functor $`F`, whose
+  structure morphisms are those of $`F` ({forward}`CategoryTheory.Quotient.lift_μ` and its
+  companions), together with the instance saying that {name}`CategoryTheory.Quotient.lift.isLift` is
+  a monoidal natural isomorphism for lax monoidal $`F`;
+* {forward}`CategoryTheory.Quotient.exists_monoidal_functor_comp_iso_iff`: a strong monoidal functor
+  factors monoidally through the quotient functor exactly when it identifies $`r`-related
   morphisms;
-* the instance saying that `CategoryTheory.Quotient.natTransLift r τ` is monoidal when `τ` is.
+* the instance saying that {name}`CategoryTheory.Quotient.natTransLift` applied to $`r` and $`τ` is
+  monoidal when $`\tau` is.
 -/
 
 public section
@@ -66,7 +75,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 namespace HomRel
 
-/-- A relation on the morphisms of a monoidal category is **monoidal** when it is stable under
+/-- A relation on the morphisms of a monoidal category is *monoidal* when it is stable under
 whiskering by arbitrary objects on either side. -/
 class IsMonoidal (r : HomRel C) : Prop where
   /-- Left whiskering preserves the relation. -/
@@ -84,7 +93,7 @@ instance isMonoidal_homRel {D : Type u'} [Category.{v'} D] [MonoidalCategory D] 
     simp only [Functor.homRel_iff, Functor.Monoidal.map_whiskerRight] at h ⊢
     rw [h]
 
-/-- The **monoidal closure** of a relation: the least relation containing `r` which is stable
+/-- The *monoidal closure* of a relation: the least relation containing {lean}`r` which is stable
 under whiskering on both sides. -/
 inductive MonoidalClosure (r : HomRel C) : HomRel C
   | of {X Y : C} {f g : X ⟶ Y} : r f g → MonoidalClosure r f g
@@ -99,7 +108,8 @@ instance (r : HomRel C) : (MonoidalClosure r).IsMonoidal where
   whiskerLeft X _ _ _ _ := .whiskerLeft X
   whiskerRight Z := .whiskerRight Z
 
-/-- The monoidal closure of `r` is contained in every monoidal relation containing `r`. -/
+/-- The monoidal closure of {lean}`r` is contained in every monoidal relation containing {lean}`r`.
+-/
 theorem MonoidalClosure.imp {s : HomRel C} [s.IsMonoidal]
     (h : ∀ ⦃X Y : C⦄ ⦃f g : X ⟶ Y⦄, r f g → s f g) {X Y : C} {f g : X ⟶ Y}
     (hfg : MonoidalClosure r f g) : s f g := by
@@ -113,8 +123,8 @@ theorem monoidalClosure_iff_self [r.IsMonoidal] {X Y : C} (f g : X ⟶ Y) :
     MonoidalClosure r f g ↔ r f g :=
   ⟨MonoidalClosure.imp fun _ _ _ _ h ↦ h, MonoidalClosure.of⟩
 
-/-- A strong monoidal functor identifies the morphisms related by the monoidal closure of `r` as
-soon as it identifies those related by `r`. -/
+/-- A strong monoidal functor identifies the morphisms related by the monoidal closure of {lean}`r`
+as soon as it identifies those related by {lean}`r`. -/
 theorem MonoidalClosure.map_eq {D : Type u'} [Category.{v'} D] [MonoidalCategory D] {F : C ⥤ D}
     [F.Monoidal] (h : ∀ ⦃X Y : C⦄ ⦃f g : X ⟶ Y⦄, r f g → F.map f = F.map g) {X Y : C}
     {f g : X ⟶ Y} (hfg : MonoidalClosure r f g) : F.map f = F.map g :=
@@ -126,10 +136,10 @@ namespace CategoryTheory.Quotient
 
 variable (r : HomRel C) [r.IsMonoidal]
 
-/-- The monoidal data descended to the quotient by a monoidal relation: tensor products,
-associator and unitors are the classes of those of `C`, and whiskering by the class of `W` is the
-factorization `CategoryTheory.Quotient.lift` of `tensorLeft W` or `tensorRight W` followed by the
-quotient functor. -/
+/-- The monoidal data descended to the quotient by a monoidal relation: tensor products, associator
+and unitors are the classes of those of {lean}`C`, and whiskering by the class of $`W` is the
+factorization {name}`CategoryTheory.Quotient.lift` of $`\operatorname{tensorLeft}(W)` or
+$`\operatorname{tensorRight}(W)` followed by the quotient functor. -/
 instance monoidalCategoryStruct : MonoidalCategoryStruct (Quotient r) where
   tensorObj X Y := (functor r).obj (X.as ⊗ Y.as)
   whiskerLeft X _ _ f :=
@@ -144,7 +154,7 @@ instance monoidalCategoryStruct : MonoidalCategoryStruct (Quotient r) where
   rightUnitor X := (functor r).mapIso (ρ_ X.as)
 
 /-- The monoidal category structure on the quotient by a monoidal relation, descended from that
-of `C`. -/
+of {lean}`C`. -/
 -- Each structure morphism of the quotient is, by construction, the class of the corresponding
 -- morphism of `C`, and composition of classes is the class of the composite; so once the objects
 -- and morphisms are written as classes, each axiom is definitionally the image of the axiom of `C`
@@ -309,8 +319,8 @@ section lift
 variable {D : Type u'} [Category.{v'} D] [MonoidalCategory D] (F : C ⥤ D)
   (H : ∀ (X Y : C) (f₁ f₂ : X ⟶ Y), r f₁ f₂ → F.map f₁ = F.map f₂)
 
-/-- The factorization `CategoryTheory.Quotient.lift` through the quotient by a monoidal relation
-of a lax monoidal functor is lax monoidal, with the unit morphism and tensorator of that
+/-- The factorization {name}`CategoryTheory.Quotient.lift` through the quotient by a monoidal
+relation of a lax monoidal functor is lax monoidal, with the unit morphism and tensorator of that
 functor. -/
 instance liftLaxMonoidal [F.LaxMonoidal] : (lift r F H).LaxMonoidal where
   ε := Functor.LaxMonoidal.ε F
@@ -325,9 +335,9 @@ instance liftLaxMonoidal [F.LaxMonoidal] : (lift r F H).LaxMonoidal where
   left_unitality X := Functor.LaxMonoidal.left_unitality F X.as
   right_unitality X := Functor.LaxMonoidal.right_unitality F X.as
 
-/-- The factorization `CategoryTheory.Quotient.lift` through the quotient by a monoidal relation
-of an oplax monoidal functor is oplax monoidal, with the counit morphism and inverse tensorator
-of that functor. -/
+/-- The factorization {name}`CategoryTheory.Quotient.lift` through the quotient by a monoidal
+relation of an oplax monoidal functor is oplax monoidal, with the counit morphism and inverse
+tensorator of that functor. -/
 instance liftOplaxMonoidal [F.OplaxMonoidal] : (lift r F H).OplaxMonoidal where
   η := Functor.OplaxMonoidal.η F
   δ X Y := Functor.OplaxMonoidal.δ F X.as Y.as
@@ -341,8 +351,8 @@ instance liftOplaxMonoidal [F.OplaxMonoidal] : (lift r F H).OplaxMonoidal where
   oplax_left_unitality X := Functor.OplaxMonoidal.left_unitality F X.as
   oplax_right_unitality X := Functor.OplaxMonoidal.right_unitality F X.as
 
-/-- The factorization `CategoryTheory.Quotient.lift` through the quotient by a monoidal relation
-of a strong monoidal functor is strong monoidal, with the structure isomorphisms of that
+/-- The factorization {name}`CategoryTheory.Quotient.lift` through the quotient by a monoidal
+relation of a strong monoidal functor is strong monoidal, with the structure isomorphisms of that
 functor. -/
 instance liftMonoidal [F.Monoidal] : (lift r F H).Monoidal where
   toLaxMonoidal := liftLaxMonoidal F H
@@ -352,33 +362,33 @@ instance liftMonoidal [F.Monoidal] : (lift r F H).Monoidal where
   μ_δ X Y := Functor.Monoidal.μ_δ F X.as Y.as
   δ_μ X Y := Functor.Monoidal.δ_μ F X.as Y.as
 
-/-- The unit morphism of the factorization of `F` is that of `F`. -/
+/-- The unit morphism of the factorization of {lean}`F` is that of {lean}`F`. -/
 @[simp]
 theorem lift_ε [F.LaxMonoidal] : Functor.LaxMonoidal.ε (lift r F H) = Functor.LaxMonoidal.ε F :=
   (rfl)
 
-/-- The counit morphism of the factorization of `F` is that of `F`. -/
+/-- The counit morphism of the factorization of {lean}`F` is that of {lean}`F`. -/
 @[simp]
 theorem lift_η [F.OplaxMonoidal] :
     Functor.OplaxMonoidal.η (lift r F H) = Functor.OplaxMonoidal.η F :=
   (rfl)
 
-/-- On classes, the tensorator of the factorization of `F` is that of `F`. -/
+/-- On classes, the tensorator of the factorization of {lean}`F` is that of {lean}`F`. -/
 @[simp]
 theorem lift_μ [F.LaxMonoidal] (X Y : C) :
     Functor.LaxMonoidal.μ (lift r F H) ((functor r).obj X) ((functor r).obj Y) =
       Functor.LaxMonoidal.μ F X Y :=
   (rfl)
 
-/-- On classes, the inverse tensorator of the factorization of `F` is that of `F`. -/
+/-- On classes, the inverse tensorator of the factorization of {lean}`F` is that of {lean}`F`. -/
 @[simp]
 theorem lift_δ [F.OplaxMonoidal] (X Y : C) :
     Functor.OplaxMonoidal.δ (lift r F H) ((functor r).obj X) ((functor r).obj Y) =
       Functor.OplaxMonoidal.δ F X Y :=
   (rfl)
 
-/-- The identification `CategoryTheory.Quotient.lift.isLift` of the quotient functor followed by
-the factorization of `F` with `F` is a monoidal natural isomorphism. -/
+/-- The identification {name}`CategoryTheory.Quotient.lift.isLift` of the quotient functor followed
+by the factorization of {lean}`F` with {lean}`F` is a monoidal natural isomorphism. -/
 instance [F.LaxMonoidal] : (lift.isLift r F H).hom.IsMonoidal where
   unit := by
     simp only [Functor.comp_obj, Functor.LaxMonoidal.comp_ε, lift_ε, functor_ε,
@@ -393,9 +403,9 @@ instance [F.LaxMonoidal] : (lift.isLift r F H).hom.IsMonoidal where
 end lift
 
 variable (r) in
-/-- A strong monoidal functor `F : C ⥤ D` factors through the quotient functor as a strong
+/-- A strong monoidal functor {lean}`F : C ⥤ D` factors through the quotient functor as a strong
 monoidal functor, up to monoidal natural isomorphism, if and only if it identifies every pair of
-morphisms related by `r`. -/
+morphisms related by {lean}`r`. -/
 theorem exists_monoidal_functor_comp_iso_iff {D : Type u'} [Category.{v'} D] [MonoidalCategory D]
     (F : C ⥤ D) [F.Monoidal] :
     (∃ (G : Quotient r ⥤ D) (_ : G.Monoidal) (e : functor r ⋙ G ≅ F),

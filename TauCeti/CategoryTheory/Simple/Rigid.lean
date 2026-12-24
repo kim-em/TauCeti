@@ -7,29 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Simple
 public import TauCeti.CategoryTheory.Simple.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality on simple classes
 
-In a rigid monoidal abelian category with additive tensor product the right dual of a simple
-object is simple (`TauCeti.simple_rightDual`), so duality acts on the simple isomorphism classes:
-`TauCeti.SimpleClasses.dual` sends the class of `X` to the class of `Xᘁ`. In a finite semisimple
-rigid category with simple tensor unit this action is an involution
-(`TauCeti.SimpleClasses.dual_dual`, in `TauCeti/CategoryTheory/Semisimple/Rigid.lean`).
+In a rigid monoidal abelian category with additive tensor product the right dual of a simple object
+is simple ({name}`TauCeti.simple_rightDual`), so duality acts on the simple isomorphism classes:
+{forward}`TauCeti.SimpleClasses.dual` sends the class of $`X` to the class of $`X^{\vee}`. In a
+finite semisimple rigid category with simple tensor unit this action is an involution
+({name (scope := "TauCeti.CategoryTheory.Semisimple.Rigid")}`TauCeti.SimpleClasses.dual_dual`, in
+{module -checked}`TauCeti.CategoryTheory.Semisimple.Rigid`).
 
 ## Main declarations
 
-* `TauCeti.SimpleClasses.dual`: the dual simple class;
-* `TauCeti.SimpleClasses.dualReprIso`: its representative is isomorphic to the right dual of the
-  representative;
-* `TauCeti.SimpleClasses.dual_classOf` and `TauCeti.SimpleClasses.eq_dual_iff`: characterizations
-  of the dual class;
-* `TauCeti.SimpleClasses.hom_rightDual_eq_zero`: the unit object maps nontrivially to the right
-  dual of a simple object only if its class is that of the unit.
+* {forward}`TauCeti.SimpleClasses.dual`: the dual simple class;
+* {forward}`TauCeti.SimpleClasses.dualReprIso`: its representative is isomorphic to the right dual
+  of the representative;
+* {forward}`TauCeti.SimpleClasses.dual_classOf` and {forward}`TauCeti.SimpleClasses.eq_dual_iff`:
+  characterizations of the dual class;
+* {forward}`TauCeti.SimpleClasses.hom_rightDual_eq_zero`: the unit object maps nontrivially to the
+  right dual of a simple object only if its class is that of the unit.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.8
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.8
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
 
 namespace SimpleClasses
 
-/-- The **dual** of a simple class: the class of the right dual of its representative. -/
+/-- The *dual* of a simple class: the class of the right dual of its representative. -/
 def dual (S : SimpleClasses C) : SimpleClasses C :=
   classOf S.reprᘁ
 
@@ -60,8 +64,8 @@ def dualReprIso (S : SimpleClasses C) : S.dual.repr ≅ S.reprᘁ :=
 theorem dual_classOf (X : C) [Simple X] : (classOf X).dual = classOf Xᘁ :=
   (classOf_eq_iff_nonempty_iso _ _).2 ⟨(classOfReprIso X).rightAdjointMate.symm⟩
 
-/-- A simple class is the dual of `S` exactly when its representative is isomorphic to the right
-dual of the representative of `S`. -/
+/-- A simple class is the dual of {lean}`S` exactly when its representative is isomorphic to the
+right dual of the representative of {lean}`S`. -/
 theorem eq_dual_iff (S T : SimpleClasses C) : T = S.dual ↔ Nonempty (T.repr ≅ S.reprᘁ) := by
   rw [eq_iff_nonempty_iso]
   exact ⟨fun ⟨e⟩ ↦ ⟨e ≪≫ dualReprIso S⟩, fun ⟨e⟩ ↦ ⟨e ≪≫ (dualReprIso S).symm⟩⟩

@@ -6,45 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Pro.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prolongation of functors to pro-objects
 
-A functor `G : C ⥤ D` prolongs to a functor `G.mapPro : Pro C ⥤ Pro D` between the
+A functor $`G : C \to D` prolongs to a functor
+$`\operatorname{mapPro}(G) : \operatorname{Pro}(C) \to \operatorname{Pro}(D)` between the
 pro-categories, computed levelwise: the pro-object presented by a small cofiltered diagram
-`F : I ⥤ C` goes to the pro-object presented by `F ⋙ G`
-(`CategoryTheory.Functor.limCompMapProIso`), and constant pro-objects go to constant pro-objects
-(`CategoryTheory.Functor.constCompMapProIso`). On morphisms, `G.mapPro` applies `G` to stage
-representatives: by the double-limit formula a morphism `mk Y ⟶ mk Z` is a compatible family of
-germs of stage maps `Y.obj i ⟶ Z.obj j`, and its image is the family of germs of their images
-under `G`. The two comparison isomorphisms are compatible with the stage projections
-(`CategoryTheory.Functor.limCompMapProIso_hom_app_π`), which determines `limCompMapProIso` from
-`constCompMapProIso`.
+$`F : I \to C` goes to the pro-object presented by $`F \ggg G`
+({forward}`CategoryTheory.Functor.limCompMapProIso`), and constant pro-objects go to constant
+pro-objects ({forward}`CategoryTheory.Functor.constCompMapProIso`). On morphisms,
+{forward}`CategoryTheory.Functor.mapPro` of $`G` applies $`G` to stage representatives: by the
+double-limit formula a morphism $`mk Y \longrightarrow mk Z` is a compatible family of germs of
+stage maps $`Y(i) \longrightarrow Z(j)`, and its image is the family of germs of their images under
+$`G`. The two comparison isomorphisms are compatible with the stage projections
+({forward}`CategoryTheory.Functor.limCompMapProIso_hom_app_π`), which determines
+{forward (full := CategoryTheory.Functor.limCompMapProIso)}`limCompMapProIso` from
+{forward (full := CategoryTheory.Functor.constCompMapProIso)}`constCompMapProIso`.
 
 This is how levelwise invariants of pro-objects are formed: applying the path-component functor
 or a homotopy-group functor to every stage of a pro-simplicial set gives a pro-set or a pro-group,
 functorially in morphisms of pro-objects, and a constant pro-object has the constant invariant.
 
-The prolongation is functorial in `G` (`CategoryTheory.Functor.mapProIdIso`,
-`CategoryTheory.Functor.mapProCompIso`), and it is faithful, full, or fully faithful when `G` is
-faithful, full and faithful, or fully faithful.
+The prolongation is functorial in $`G` ({forward}`CategoryTheory.Functor.mapProIdIso`,
+{forward}`CategoryTheory.Functor.mapProCompIso`), and it is faithful, full, or fully faithful when
+$`G` is faithful, full and faithful, or fully faithful.
 
-The pro-category of `C` is formed with index categories in the universe of the morphisms of `C`,
-so `C` and `D` share that universe here.
+The pro-category of $`C` is formed with index categories in the universe of the morphisms of $`C`,
+so $`C` and $`D` share that universe here.
 
 ## Main definitions
 
-* `CategoryTheory.Functor.mapPro G`: the prolongation `Pro C ⥤ Pro D` of `G : C ⥤ D`.
-* `CategoryTheory.Functor.constCompMapProIso G`: `Pro.const ⋙ G.mapPro ≅ G ⋙ Pro.const`.
-* `CategoryTheory.Functor.limCompMapProIso G`: `Pro.lim ⋙ G.mapPro ≅ (G ∘ -) ⋙ Pro.lim`.
-* `CategoryTheory.Functor.mapProIdIso`, `CategoryTheory.Functor.mapProCompIso`: functoriality
-  in the functor.
-* `CategoryTheory.Functor.FullyFaithful.mapPro`: the prolongation of a fully faithful functor.
+* {forward}`CategoryTheory.Functor.mapPro` $`G`: the prolongation
+  $`\operatorname{Pro}(C) \to \operatorname{Pro}(D)` of $`G : C \to D`.
+* {forward}`CategoryTheory.Functor.constCompMapProIso` $`G`:
+  $`\operatorname{const} \ggg \operatorname{mapPro}(G) \cong G \ggg \operatorname{const}`.
+* {forward}`CategoryTheory.Functor.limCompMapProIso` $`G`:
+  $`\operatorname{lim} \ggg \operatorname{mapPro}(G) \cong (G \circ -) \ggg \operatorname{lim}`.
+* {forward}`CategoryTheory.Functor.mapProIdIso`, {forward}`CategoryTheory.Functor.mapProCompIso`:
+  functoriality in the functor.
+* {forward}`CategoryTheory.Functor.FullyFaithful.mapPro`: the prolongation of a fully faithful
+  functor.
 
 ## References
 
-* M. Artin and B. Mazur, *Étale homotopy*, Lecture Notes in Math. 100, Appendix, §§1–2.
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, §6.1, by duality.
+* M. Artin and B. Mazur, _Étale homotopy_, Lecture Notes in Math. 100, Appendix, §§1–2.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, §6.1, by duality.
 -/
 
 public section
@@ -68,8 +78,8 @@ section Presented
 
 variable {Y : I ⥤ C} {Z : J ⥤ C} {W : K ⥤ C} {A B : C}
 
-/-- The image under `G` of a morphism to a constant pro-object: the stage representative
-`g : Y.obj i ⟶ A` goes to `G.map g`. -/
+/-- The image under {lean}`G` of a morphism to a constant pro-object: the stage representative
+$`g : Y(i) \to A` goes to $`G(g)`. -/
 private def mapConst (f : mk Y ⟶ const.obj A) : mk (Y ⋙ G) ⟶ const.obj (G.obj A) :=
   (homConstEquiv (Y ⋙ G) (G.obj A)).symm
     (colimMap (Functor.whiskerLeft Y.op (yonedaMap G A) :
@@ -87,8 +97,8 @@ private theorem mapConst_comp_const_map (f : mk Y ⟶ const.obj A) (h : A ⟶ B)
   rw [Category.assoc, ← const.map_comp, mapConst_π_comp_const_map, mapConst_π_comp_const_map,
     G.map_comp, const.map_comp, Category.assoc]
 
-/-- The image under `G` of a morphism of presented pro-objects, assembled from the images of its
-stages `f ≫ π Z j`. -/
+/-- The image under {lean}`G` of a morphism of presented pro-objects, assembled from the images of
+its stages $`f \gg \pi Z j`. -/
 private def mapHom (f : mk Y ⟶ mk Z) : mk (Y ⋙ G) ⟶ mk (Z ⋙ G) :=
   lift (F := Z ⋙ G)
     { pt := mk (Y ⋙ G)
@@ -130,7 +140,7 @@ private theorem mapHom_lim_map {Y' : I ⥤ C} (α : Y ⟶ Y') :
   refine hom_ext fun i ↦ ?_
   rw [mapHom_comp_π_of_comp_π_eq G (lim_map_π α i), lim_map_π, Functor.whiskerRight_app]
 
-/-- The isomorphism of presented pro-objects induced by an isomorphism `e`. -/
+/-- The isomorphism of presented pro-objects induced by an isomorphism {lean}`e`. -/
 private def mapHomIso (e : mk Y ≅ mk Z) : mk (Y ⋙ G) ≅ mk (Z ⋙ G) where
   hom := mapHom G e.hom
   inv := mapHom G e.inv
@@ -150,7 +160,7 @@ private theorem isIso_mapConst (f : mk Y ⟶ const.obj A) [IsIso f] : IsIso (map
   rw [h]
   infer_instance
 
-/-- The isomorphism to a constant pro-object induced by an isomorphism `e`. -/
+/-- The isomorphism to a constant pro-object induced by an isomorphism {lean}`e`. -/
 private def mapConstIso (e : mk Y ≅ const.obj A) : mk (Y ⋙ G) ≅ const.obj (G.obj A) :=
   have := isIso_mapConst G e.hom
   asIso (mapConst G e.hom)
@@ -167,7 +177,7 @@ private theorem mapHom_mapHom (H : D ⥤ E) (f : mk Y ⟶ mk Z) :
   exact (mapHom_comp_π_of_comp_π_eq (G ⋙ H) h.symm).symm
 
 /-- The naturality square of the compatibility of prolongation with composition, for arbitrary
-presentations `e`, `e'` of the images under `G`. -/
+presentations {lean}`e`, {lean}`e'` of the images under {lean}`G`. -/
 private theorem mapHom_comp_mapHom_inv {Y' : K ⥤ D} {Z' : K' ⥤ D} (H : D ⥤ E)
     (f : mk Y ⟶ mk Z) (e : mk Y' ≅ mk (Y ⋙ G)) (e' : mk Z' ≅ mk (Z ⋙ G)) :
     mapHom (G ⋙ H) f ≫ mapHom H e'.inv =
@@ -175,7 +185,7 @@ private theorem mapHom_comp_mapHom_inv {Y' : K ⥤ D} {Z' : K' ⥤ D} (H : D ⥤
   rw [← mapHom_mapHom, ← mapHom_comp, ← mapHom_comp, e.inv_hom_id_assoc]
 
 /-- The component of the compatibility of prolongation with composition, for arbitrary
-presentations `e₁`, `e₂` of the images under `G`. -/
+presentations {lean}`e₁`, {lean}`e₂` of the images under {lean}`G`. -/
 private theorem mapHom_inv_eq {Y' : K ⥤ D} {Z' : K' ⥤ D} (H : D ⥤ E) (e : mk Y ≅ mk Z)
     (e₁ : mk Y' ≅ mk (Y ⋙ G)) (e₂ : mk Z' ≅ mk (Z ⋙ G)) :
     mapHom H e₁.inv =
@@ -249,18 +259,18 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v} D]
   {E : Type u''} [Category.{v} E] (G : C ⥤ D) {I : Type v} [SmallCategory I] [IsCofiltered I]
   {J : Type v} [SmallCategory J] [IsCofiltered J]
 
-/-- The prolongation of a functor `G : C ⥤ D` to pro-objects. It sends the pro-object presented
-by a cofiltered diagram `F` to the pro-object presented by `F ⋙ G`
-(`CategoryTheory.Functor.limCompMapProIso`), and acts on stage representatives of morphisms by
-`G`. -/
+/-- The prolongation of a functor {lean}`G : C ⥤ D` to pro-objects. It sends the pro-object
+presented by a cofiltered diagram $`F` to the pro-object presented by $`F \ggg G`
+({forward}`CategoryTheory.Functor.limCompMapProIso`), and acts on stage representatives of morphisms
+by {lean}`G`. -/
 def mapPro : Pro C ⥤ Pro D where
   obj X := Pro.mk (X.diagram ⋙ G)
   map {X X'} f := mapHom G (X.mkDiagramIso.hom ≫ f ≫ X'.mkDiagramIso.inv)
   map_id X := by simp [mapHom_id]
   map_comp f f' := by simp [← mapHom_comp]
 
-/-- The prolongation of `G` sends a pro-object to the pro-object presented by the image under `G`
-of its chosen diagram. -/
+/-- The prolongation of {lean}`G` sends a pro-object to the pro-object presented by the image under
+{lean}`G` of its chosen diagram. -/
 theorem mapPro_obj (X : Pro C) : G.mapPro.obj X = Pro.mk (X.diagram ⋙ G) := (rfl)
 
 -- `mapPro` is not exposed, so the public `mapPro_obj` cannot be a `dsimp` lemma; this copy is, and
@@ -270,7 +280,7 @@ private theorem mapPro_obj_eq (X : Pro C) : G.mapPro.obj X = Pro.mk (X.diagram �
 private theorem mapPro_map {X X' : Pro C} (f : X ⟶ X') :
     G.mapPro.map f = mapHom G (X.mkDiagramIso.hom ≫ f ≫ X'.mkDiagramIso.inv) := rfl
 
-/-- The prolongation of `G` sends constant pro-objects to constant pro-objects. -/
+/-- The prolongation of {lean}`G` sends constant pro-objects to constant pro-objects. -/
 def constCompMapProIso : Pro.const ⋙ G.mapPro ≅ G ⋙ Pro.const :=
   NatIso.ofComponents (fun A ↦ mapConstIso G (Pro.const.obj A).mkDiagramIso) fun h ↦ by
     dsimp only [comp_obj, comp_map, mapPro_obj_eq, mapPro_map]
@@ -280,8 +290,8 @@ def constCompMapProIso : Pro.const ⋙ G.mapPro ≅ G ⋙ Pro.const :=
 private theorem constCompMapProIso_hom_app (A : C) :
     G.constCompMapProIso.hom.app A = mapConst G (Pro.const.obj A).mkDiagramIso.hom := (rfl)
 
-/-- The prolongation of `G` is computed levelwise: it sends the pro-object presented by a
-cofiltered diagram `F` to the pro-object presented by `F ⋙ G`, naturally in `F`. -/
+/-- The prolongation of {lean}`G` is computed levelwise: it sends the pro-object presented by a
+cofiltered diagram $`F` to the pro-object presented by $`F \ggg G`, naturally in $`F`. -/
 def limCompMapProIso :
     (Pro.lim : (I ⥤ C) ⥤ Pro C) ⋙ G.mapPro ≅ (whiskeringRight I C D).obj G ⋙ Pro.lim :=
   NatIso.ofComponents (fun F ↦ mapHomIso G (Pro.mk F).mkDiagramIso) fun α ↦ by
@@ -293,9 +303,10 @@ def limCompMapProIso :
 private theorem limCompMapProIso_hom_app (F : I ⥤ C) :
     G.limCompMapProIso.hom.app F = mapHom G (Pro.mk F).mkDiagramIso.hom := (rfl)
 
-/-- The levelwise comparison `limCompMapProIso` is compatible with the stage projections: the
-image under `G.mapPro` of the projection of `Pro.mk F` to its stage `i` is, after composing with
-`limCompMapProIso` and `constCompMapProIso`, the projection of `Pro.mk (F ⋙ G)` to its stage `i`. -/
+/-- The levelwise comparison {name}`limCompMapProIso` is compatible with the stage projections: the
+image under {lean}`G.mapPro` of the projection of {lean}`Pro.mk F` to its stage {lean}`i` is, after
+composing with {name}`limCompMapProIso` and {name}`constCompMapProIso`, the projection of
+{lean}`Pro.mk (F ⋙ G)` to its stage {lean}`i`. -/
 @[reassoc (attr := simp)]
 theorem limCompMapProIso_hom_app_π (F : I ⥤ C) (i : I) :
     (G.limCompMapProIso.hom.app F : G.mapPro.obj (Pro.mk F) ⟶ Pro.mk (F ⋙ G)) ≫
@@ -305,8 +316,8 @@ theorem limCompMapProIso_hom_app_π (F : I ⥤ C) (i : I) :
   rw [limCompMapProIso_hom_app, mapHom_π, constCompMapProIso_hom_app,
     ← mapConst_comp, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The inverse of `limCompMapProIso`, followed by the image of a stage projection, is the stage
-projection of `Pro.mk (F ⋙ G)`. -/
+/-- The inverse of {name}`limCompMapProIso`, followed by the image of a stage projection, is the
+stage projection of {lean}`Pro.mk (F ⋙ G)`. -/
 @[reassoc (attr := simp)]
 theorem limCompMapProIso_inv_app_mapPro_map_π (F : I ⥤ C) (i : I) :
     (G.limCompMapProIso.inv.app F : Pro.mk (F ⋙ G) ⟶ G.mapPro.obj (Pro.mk F)) ≫
@@ -314,9 +325,10 @@ theorem limCompMapProIso_inv_app_mapPro_map_π (F : I ⥤ C) (i : I) :
       Pro.π (F ⋙ G) i := by
   rw [← limCompMapProIso_hom_app_π, Iso.inv_hom_id_app_assoc]
 
-/-- **The prolongation acts on stage representatives by `G`.** If `g : Y.obj i ⟶ Z.obj j`
-represents the morphism `f : Pro.mk Y ⟶ Pro.mk Z` at the stage `j` of `Z`, then `G.map g`
-represents `G.mapPro.map f`, read through `limCompMapProIso`, at the stage `j` of `Z ⋙ G`. -/
+/-- *The prolongation acts on stage representatives by {lean}`G`.* If {lean}`g : Y.obj i ⟶ Z.obj j`
+represents the morphism {lean}`f : Pro.mk Y ⟶ Pro.mk Z` at the stage {lean}`j` of {lean}`Z`, then
+{lean}`G.map g` represents {lean}`G.mapPro.map f`, read through {name}`limCompMapProIso`, at the
+stage {lean}`j` of {lean}`Z ⋙ G`. -/
 @[reassoc]
 theorem mapPro_map_limCompMapProIso_hom_app_π {Y : I ⥤ C} {Z : J ⥤ C}
     {f : Pro.mk Y ⟶ Pro.mk Z} {i : I} {j : J} {g : Y.obj i ⟶ Z.obj j}
@@ -339,7 +351,7 @@ def mapProIdIso : (𝟭 C).mapPro ≅ 𝟭 (Pro C) :=
     rw [mapHom_id_functor, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 /-- On a presented pro-object, the identification of the prolongation of the identity functor
-with the identity is the levelwise comparison `limCompMapProIso`. -/
+with the identity is the levelwise comparison {name}`limCompMapProIso`. -/
 @[reassoc, simp]
 theorem mapProIdIso_hom_app_mk (F : I ⥤ C) :
     (mapProIdIso.hom.app (Pro.mk F) : (𝟭 C).mapPro.obj (Pro.mk F) ⟶ Pro.mk F) =
@@ -360,7 +372,7 @@ def mapProCompIso (H : D ⥤ E) : (G ⋙ H).mapPro ≅ G.mapPro ⋙ H.mapPro :=
       (G.mapPro.obj X').mkDiagramIso
 
 /-- On a presented pro-object, the compatibility of prolongation with composition is determined
-by the levelwise comparisons `limCompMapProIso` of `G`, `H` and `G ⋙ H`. -/
+by the levelwise comparisons {name}`limCompMapProIso` of {lean}`G`, {lean}`H` and {lean}`G ⋙ H`. -/
 @[reassoc, simp]
 theorem mapProCompIso_hom_app_mk (H : D ⥤ E) (F : I ⥤ C) :
     (G.mapProCompIso H).hom.app (Pro.mk F) =

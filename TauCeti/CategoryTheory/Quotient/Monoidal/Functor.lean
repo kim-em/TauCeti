@@ -8,15 +8,17 @@ module
 public import TauCeti.CategoryTheory.Quotient.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso true
+
 /-!
 # Strong monoidal functors out of quotient categories
 
-Precomposition with a monoidal quotient functor is fully faithful on strong monoidal functors
-and monoidal natural transformations. The inverse on morphisms is Mathlib's
-`CategoryTheory.Quotient.natTransLift`; its monoidality descends through the quotient.
-This allows universal properties of monoidal presentations to retain the natural
-transformations between interpretations, rather than only classifying functors individually.
-The braided analogue is `CategoryTheory.Quotient.fullyFaithfulBraidedWhiskeringLeft`.
+Precomposition with a monoidal quotient functor is fully faithful on strong monoidal functors and
+monoidal natural transformations. The inverse on morphisms is Mathlib's
+{name}`CategoryTheory.Quotient.natTransLift`; its monoidality descends through the quotient. This
+allows universal properties of monoidal presentations to retain the natural transformations between
+interpretations, rather than only classifying functors individually. The braided analogue is
+{name (scope := "TauCeti.CategoryTheory.Quotient.Braided.Functor")}`CategoryTheory.Quotient.fullyFaithfulBraidedWhiskeringLeft`.
 -/
 
 public section

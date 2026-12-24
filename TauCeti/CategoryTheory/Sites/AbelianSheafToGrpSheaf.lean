@@ -12,25 +12,30 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import TauCeti.Algebra.Category.Grp.ForgetCorepresentable
 public import TauCeti.Algebra.Category.Grp.Limits
 public import TauCeti.CategoryTheory.Sites.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian sheaves as sheaves of groups
 
-An abelian sheaf on a site `(C, J)` is in particular a sheaf of groups, with its sections written
-multiplicatively. This file defines the resulting functor `abelianSheafToGrpSheaf J` and compares
-sections, restriction maps, kernels and pushforwards on the two sides. It concerns coefficient
-sheaves only; torsors under abelian sheaves are in
-`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Basic`.
+An abelian sheaf on a site $`(C, J)` is in particular a sheaf of groups, with its sections written
+multiplicatively. This file defines the resulting functor
+{forward}`CategoryTheory.abelianSheafToGrpSheaf` applied to $`J` and compares sections, restriction
+maps, kernels and pushforwards on the two sides. It concerns coefficient sheaves only; torsors under
+abelian sheaves are in
+{module -checked}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Basic`.
 
 ## Main declarations
 
-* `CategoryTheory.abelianSheafToGrpSheaf J`: an abelian sheaf as a sheaf of groups, with
-  `CategoryTheory.abelianSheafToGrpSheafObjEquiv` identifying its sections, and
-  `CategoryTheory.abelianSheafToGrpSheafPushforwardIso` and
-  `CategoryTheory.abelianSheafToGrpSheafUliftIso` commuting it with pushforward and universe lifts.
-* `CategoryTheory.Sheaf.constIntHomMulEquivSections F`: morphisms from the constant integer
-  presheaf to `F` are its global sections.
-* `CategoryTheory.ShortComplex.Exact.abelianSheafToGrpSheaf_range_eq_ker`: a monic exact
+* {forward}`CategoryTheory.abelianSheafToGrpSheaf` applied to $`J`: an abelian sheaf as a sheaf of
+  groups, with {forward}`CategoryTheory.abelianSheafToGrpSheafObjEquiv` identifying its sections,
+  and {forward}`CategoryTheory.abelianSheafToGrpSheafPushforwardIso` and
+  {forward}`CategoryTheory.abelianSheafToGrpSheafUliftIso` commuting it with pushforward and
+  universe lifts.
+* {forward}`CategoryTheory.Sheaf.constIntHomMulEquivSections` applied to $`F`: morphisms from the
+  constant integer presheaf to $`F` are its global sections.
+* {forward}`CategoryTheory.ShortComplex.Exact.abelianSheafToGrpSheaf_range_eq_ker`: a monic exact
   sequence of abelian sheaves is exact on sections, written multiplicatively.
 -/
 
@@ -53,8 +58,8 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 variable {J}
 
-/-- The sections of the sheaf of groups underlying an abelian sheaf `F` are the sections of `F`,
-written multiplicatively. -/
+/-- The sections of the sheaf of groups underlying an abelian sheaf {lean}`F` are the sections of
+{lean}`F`, written multiplicatively. -/
 @[expose] def abelianSheafToGrpSheafObjEquiv (F : Sheaf J AddCommGrpCat.{w}) (U : Cᵒᵖ) :
     Multiplicative (F.obj.obj U) ≃* ((abelianSheafToGrpSheaf J).obj F).obj.obj U :=
   MulEquiv.refl _
@@ -99,7 +104,7 @@ instance isLocallySurjective_abelianSheafToGrpSheaf_map {F G : Sheaf J AddCommGr
   ⟨fun s ↦ Presheaf.imageSieve_mem J φ.hom s⟩
 
 /-- Forgetting the addition on an abelian sheaf agrees with forgetting its multiplicative
-underlying group sheaf. The comparison sends `a` to its multiplicative presentation. -/
+underlying group sheaf. The comparison sends $`a` to its multiplicative presentation. -/
 def abelianSheafToGrpSheafForgetIso (F : Sheaf J AddCommGrpCat.{w}) :
     (sheafCompose J (forget AddCommGrpCat.{w})).obj F ≅
       (sheafCompose J (forget GrpCat.{w})).obj ((abelianSheafToGrpSheaf J).obj F) :=
@@ -129,13 +134,13 @@ variable {D : Type u'} [Category.{v'} D] (J) (K : GrothendieckTopology D) (F : C
   [F.IsContinuous J K]
 
 /-- Viewing abelian sheaves as sheaves of groups commutes with pushforward along a continuous
-functor. Use `abelianSheafToGrpSheafPushforwardIso_hom_app_hom_app` to compute it. -/
+functor. Use {forward}`abelianSheafToGrpSheafPushforwardIso_hom_app_hom_app` to compute it. -/
 def abelianSheafToGrpSheafPushforwardIso :
     F.sheafPushforwardContinuous AddCommGrpCat.{w} J K ⋙ abelianSheafToGrpSheaf J ≅
       abelianSheafToGrpSheaf K ⋙ F.sheafPushforwardContinuous GrpCat.{w} J K :=
   Iso.refl _
 
-/-- The isomorphism `abelianSheafToGrpSheafPushforwardIso` is the identity on sections. -/
+/-- The isomorphism {name}`abelianSheafToGrpSheafPushforwardIso` is the identity on sections. -/
 lemma abelianSheafToGrpSheafPushforwardIso_hom_app_hom_app (G : Sheaf K AddCommGrpCat.{w})
     (U : Cᵒᵖ) (a : Multiplicative (G.obj.obj (F.op.obj U))) :
     (((abelianSheafToGrpSheafPushforwardIso J K F).hom.app G).hom.app U).hom
@@ -271,8 +276,8 @@ lemma map_abelianSheafToGrpSheafObjEquiv_symm_toAdd (F : Sheaf J AddCommGrpCat.{
   rw [MulEquiv.apply_symm_apply] at h
   rw [h, MulEquiv.symm_apply_apply, toAdd_ofAdd]
 
-/-- A global section of the sheaf of groups underlying an abelian sheaf `F` is compatible with the
-restriction maps of `F`. -/
+/-- A global section of the sheaf of groups underlying an abelian sheaf {lean}`F` is compatible with
+the restriction maps of {lean}`F`. -/
 private lemma map_toAdd_symm_sections (F : Sheaf J AddCommGrpCat.{w})
     (s : (((abelianSheafToGrpSheaf J).obj F).obj ⋙ forget GrpCat).sections) {U V : Cᵒᵖ}
     (f : U ⟶ V) :
@@ -281,8 +286,8 @@ private lemma map_toAdd_symm_sections (F : Sheaf J AddCommGrpCat.{w})
   rw [map_abelianSheafToGrpSheafObjEquiv_symm_toAdd]
   exact congrArg (fun g ↦ ((abelianSheafToGrpSheafObjEquiv F V).symm g).toAdd) (s.property f)
 
-/-- Morphisms from the constant presheaf `ℤ` to an abelian sheaf `F` are the global sections of
-`F`, through the image of `1`. -/
+/-- Morphisms from the constant presheaf $`\mathbb{Z}` to an abelian sheaf {lean}`F` are the global
+sections of {lean}`F`, through the image of $`1`. -/
 def constIntHomMulEquivSections (F : Sheaf J AddCommGrpCat.{w}) :
     Multiplicative ((Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ F.obj) ≃*
       (((abelianSheafToGrpSheaf J).obj F).obj ⋙ forget GrpCat).sections where
@@ -315,7 +320,7 @@ def constIntHomMulEquivSections (F : Sheaf J AddCommGrpCat.{w}) :
     rw [← map_mul, ← ofAdd_add, NatTrans.app_add, AddCommGrpCat.hom_add_apply])
 
 /-- The section corresponding to a morphism from the constant integer presheaf is its value
-at `1`. -/
+at $`1`. -/
 @[simp]
 lemma constIntHomMulEquivSections_apply_coe (F : Sheaf J AddCommGrpCat.{w})
     (ψ : Multiplicative ((Functor.const Cᵒᵖ).obj (AddCommGrpCat.of (ULift ℤ)) ⟶ F.obj))
@@ -324,8 +329,9 @@ lemma constIntHomMulEquivSections_apply_coe (F : Sheaf J AddCommGrpCat.{w})
       abelianSheafToGrpSheafObjEquiv F U (.ofAdd (ψ.toAdd.app U ⟨1⟩)) :=
   (rfl)
 
-/-- The morphism from the constant integer presheaf corresponding to a global section `s` is, over
-each `U`, the morphism from `ℤ` sending `1` to the value of `s` over `U`. -/
+/-- The morphism from the constant integer presheaf corresponding to a global section {lean}`s` is,
+over each {lean}`U`, the morphism from $`\mathbb{Z}` sending $`1` to the value of {lean}`s` over
+{lean}`U`. -/
 @[simp]
 lemma constIntHomMulEquivSections_symm_apply_app (F : Sheaf J AddCommGrpCat.{w})
     (s : (((abelianSheafToGrpSheaf J).obj F).obj ⋙ forget GrpCat).sections) (U : Cᵒᵖ) :

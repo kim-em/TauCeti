@@ -15,113 +15,148 @@ import Mathlib.CategoryTheory.Sites.Coverage
 import Mathlib.CategoryTheory.Sites.Hypercover.SheafOfTypes
 import TauCeti.CategoryTheory.Sites.Over.Basic
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prestack restriction, gluing, and closure properties
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `M`, `N` objects of `F` over `S`.
-Mathlib's presheaf of morphisms `Pseudofunctor.presheafHom M N` on `Over S` has value
-`f^* M ⟶ f^* N` at `(Y, f)`, and its value at the terminal object `Over.mk (𝟙 S)` is identified with
-`M ⟶ N` by `Pseudofunctor.presheafHomObjHomEquiv`. This file shows that restricting the element
-given by `φ : M ⟶ N` to `(Y, f)` gives `f^* φ`
-(`CategoryTheory.Pseudofunctor.presheafHom_map_presheafHomObjHomEquiv`). So a morphism `φ` is an
-amalgamation of a family of local morphisms exactly when its pullbacks are the members of the
-family, which is how the sheaf condition of `presheafHom M N` (the prestack condition) is checked.
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` be a pseudofunctor and
+$`M`, $`N` objects of $`F` over $`S`. Mathlib's presheaf of morphisms
+{name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of $`M` and
+$`N` on {name (full := CategoryTheory.Over)}`Over` $`S` has value $`f^* M \longrightarrow f^* N` at
+$`(Y, f)`, and its value at the terminal object $`(S, \mathrm{id}_S)` is identified with
+$`M \longrightarrow N` by
+{name (full := CategoryTheory.Pseudofunctor.presheafHomObjHomEquiv)}`Pseudofunctor.presheafHomObjHomEquiv`.
+This file shows that restricting the element given by $`\varphi : M \longrightarrow N` to $`(Y, f)`
+gives $`f^* \varphi`
+({forward}`CategoryTheory.Pseudofunctor.presheafHom_map_presheafHomObjHomEquiv`). So a morphism
+$`\varphi` is an amalgamation of a family of local morphisms exactly when its pullbacks are the
+members of the family, which is how the sheaf condition of $`\operatorname{presheafHom}(M, N)` (the
+prestack condition) is checked.
 
-The restriction maps of `presheafHom` are Mathlib's `Pseudofunctor.LocallyDiscreteOpToCat.pullHom`.
-This file also shows that `pullHom` is compatible with composition and identities
-(`CategoryTheory.Pseudofunctor.pullHom_comp`, `CategoryTheory.Pseudofunctor.pullHom_id_self`),
-hence sends isomorphisms to isomorphisms
-(`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.inv_pullHom`), and that it sends the
-pullback `f^* φ` of a morphism `φ` to its pullback along the composite
-(`CategoryTheory.Pseudofunctor.pullHom_map`).
-Composition and identities of local morphisms are
-therefore morphisms of presheaves on `Over S`
-(`CategoryTheory.Pseudofunctor.presheafHomComp`, `CategoryTheory.Pseudofunctor.presheafHomId`), and
-so are pre- and postcomposition with the pullbacks of a morphism
-(`CategoryTheory.Pseudofunctor.presheafHomPrecomp`,
-`CategoryTheory.Pseudofunctor.presheafHomPostcomp`), which are composition with the global section
-of pullbacks of that morphism (`CategoryTheory.Pseudofunctor.presheafHomGlobalSection`).
-Mathlib's identification `Pseudofunctor.overMapCompPresheafHomIso` of the restriction of a presheaf
-of morphisms with the presheaf of morphisms between pullbacks conjugates by the comparison
-isomorphisms of `F` (`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app`), and its
-inverse conjugates by their inverses
-(`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_inv_app`), so it is compatible with
-composition and identities.
-Conjugating a local morphism by composites of comparison isomorphisms of `F` is conjugating its
-pullback along an identity by a single comparison isomorphism
-(`CategoryTheory.Pseudofunctor.mapComp'_conj_eq_pullHom`,
-`CategoryTheory.Pseudofunctor.mapComp'_conj_eq_mapId'_conj_pullHom`).
-Postcomposition also makes `presheafHom M N` and, for a prestack, `sheafHom J M N` functors
-of `N` (`CategoryTheory.Pseudofunctor.presheafHomFunctor`,
-`CategoryTheory.Pseudofunctor.sheafHomFunctor`).
+The restriction maps of {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`presheafHom` are
+Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`Pseudofunctor.LocallyDiscreteOpToCat.pullHom`.
+This file also shows that
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` is compatible
+with composition and identities ({forward}`CategoryTheory.Pseudofunctor.pullHom_comp`,
+{forward}`CategoryTheory.Pseudofunctor.pullHom_id_self`), hence sends isomorphisms to isomorphisms
+({forward}`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.inv_pullHom`), and that it sends the
+pullback $`f^* \varphi` of a morphism $`\varphi` to its pullback along the composite
+({forward}`CategoryTheory.Pseudofunctor.pullHom_map`). Composition and identities of local morphisms
+are therefore morphisms of presheaves on {name (full := CategoryTheory.Over)}`Over` $`S`
+({forward}`CategoryTheory.Pseudofunctor.presheafHomComp`,
+{forward}`CategoryTheory.Pseudofunctor.presheafHomId`), and so are pre- and postcomposition with the
+pullbacks of a morphism
+({name (scope := "TauCeti.CategoryTheory.Sites.Descent.PresheafHomMap")}`CategoryTheory.Pseudofunctor.presheafHomPrecomp`,
+{forward}`CategoryTheory.Pseudofunctor.presheafHomPostcomp`), which are composition with the global
+section of pullbacks of that morphism
+({forward}`CategoryTheory.Pseudofunctor.presheafHomGlobalSection`). Mathlib's identification
+{name (full := CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso)}`Pseudofunctor.overMapCompPresheafHomIso`
+of the restriction of a presheaf of morphisms with the presheaf of morphisms between pullbacks
+conjugates by the comparison isomorphisms of $`F`
+({forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app`), and its inverse
+conjugates by their inverses
+({forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_inv_app`), so it is compatible
+with composition and identities. Conjugating a local morphism by composites of comparison
+isomorphisms of $`F` is conjugating its pullback along an identity by a single comparison
+isomorphism ({forward}`CategoryTheory.Pseudofunctor.mapComp'_conj_eq_pullHom`,
+{forward}`CategoryTheory.Pseudofunctor.mapComp'_conj_eq_mapId'_conj_pullHom`). Postcomposition also
+makes $`\operatorname{presheafHom}(M, N)` and, for a prestack, $`\operatorname{sheafHom}(J, M, N)`
+functors of $`N` ({forward}`CategoryTheory.Pseudofunctor.presheafHomFunctor`,
+{forward}`CategoryTheory.Pseudofunctor.sheafHomFunctor`).
 
-It also shows that pulling back morphisms between pullbacks commutes with restricting `F` along a
-functor `p : D ⥤ C`: for the pseudofunctor `p.op.toPseudofunctor.comp F`, pulling back along `g`
-is pulling back along `p.map g` for `F`
-(`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_toPseudofunctor_comp`).
+It also shows that pulling back morphisms between pullbacks commutes with restricting $`F` along a
+functor $`p : D \to C`: for the pseudofunctor
+{name (full := CategoryTheory.Pseudofunctor.comp)}`comp` of
+{name (full := CategoryTheory.Functor.toPseudofunctor)}`toPseudofunctor` of
+{name (full := CategoryTheory.Functor.op)}`op` of $`p`, with $`F`, pulling back along $`g` is
+pulling back along $`p(g)` for $`F`
+({forward}`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_toPseudofunctor_comp`).
 
-If `M` and `N` admit morphisms after pullback along the arrows of a covering sieve, the objects of
-`Over S` over which `presheafHom M N` has a section cover the slice site
-(`CategoryTheory.Pseudofunctor.coversTop_presheafHom`).
+If $`M` and $`N` admit morphisms after pullback along the arrows of a covering sieve, the objects of
+{name (full := CategoryTheory.Over)}`Over` $`S` over which $`\operatorname{presheafHom}(M, N)` has a
+section cover the slice site ({forward}`CategoryTheory.Pseudofunctor.coversTop_presheafHom`).
 
-For a prestack `F` for a Grothendieck topology `J`, this gives the descent of morphisms along a
+For a prestack $`F` for a Grothendieck topology $`J`, this gives the descent of morphisms along a
 covering sieve in the form used to build descent data by hand: a morphism is determined by its
-pullbacks to the members of a covering sieve (`IsPrestack.hom_ext`, `IsPrestack.pullHom_ext`),
+pullbacks to the members of a covering sieve
+({forward (full := CategoryTheory.Pseudofunctor.IsPrestack.hom_ext)}`IsPrestack.hom_ext`,
+{forward (full := CategoryTheory.Pseudofunctor.IsPrestack.pullHom_ext)}`IsPrestack.pullHom_ext`),
 and a family of local morphisms compatible under pullback glues to a morphism
-(`IsPrestack.glue`, `IsPrestack.pullHom_glue`). The local morphisms are written with Mathlib's
-`LocallyDiscreteOpToCat.pullHom`, whose composition is computed by `pullHom_comp`. It also
-establishes general gluing and closure properties for `IsPrestack` and `IsPrestackFor` by lifting
-Mathlib's sheaf criteria (`Presieve.isSheafFor_trans`, `Presieve.isSheafFor_of_factorsThru`, and
-`GrothendieckTopology.OneHypercover.isSheafFor_sieve_of_pullback` by Christian Merten) to
-`F.presheafHom`.
+({forward (full := CategoryTheory.Pseudofunctor.IsPrestack.glue)}`IsPrestack.glue`,
+{forward (full := CategoryTheory.Pseudofunctor.IsPrestack.pullHom_glue)}`IsPrestack.pullHom_glue`).
+The local morphisms are written with Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`LocallyDiscreteOpToCat.pullHom`,
+whose composition is computed by
+{forward (full := CategoryTheory.Pseudofunctor.pullHom_comp)}`pullHom_comp`. It also establishes
+general gluing and closure properties for
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack)}`IsPrestack` and
+{name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` by lifting Mathlib's
+sheaf criteria
+({name (full := CategoryTheory.Presieve.isSheafFor_trans)}`Presieve.isSheafFor_trans`,
+{name (full := CategoryTheory.Presieve.isSheafFor_of_factorsThru)}`Presieve.isSheafFor_of_factorsThru`,
+and
+{name (full := CategoryTheory.GrothendieckTopology.OneHypercover.isSheafFor_sieve_of_pullback)}`GrothendieckTopology.OneHypercover.isSheafFor_sieve_of_pullback`
+by Christian Merten) to {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`presheafHom` of
+$`F`.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.presheafHom_map_presheafHomObjHomEquiv`: restricting the element
-  of `F.presheafHom M N` given by `φ : M ⟶ N` to `(Y, f)` gives `f^* φ`.
-* `CategoryTheory.Pseudofunctor.isSeparatedFor_presheafHom_of_hom_ext`: joint injectivity of
-  restriction on morphisms in `F(Y.left)` along a sieve `R` implies separation of
-  `F.presheafHom M N` for the corresponding sieve on `Y : Over S₀`.
-* `CategoryTheory.Pseudofunctor.pullHom_eq_compIso`,
-  `CategoryTheory.Pseudofunctor.pullHom_comp`,
-  `CategoryTheory.Pseudofunctor.pullHom_id_self`,
-  `CategoryTheory.Pseudofunctor.pullHom_map`,
-  `CategoryTheory.Pseudofunctor.pullHom_mapComp'_hom`,
-  `CategoryTheory.Pseudofunctor.pullHom_mapComp'_inv`,
-  `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_toPseudofunctor_comp`,
-  `CategoryTheory.Functor.pullHom_toPseudofunctor'_eq`:
-  composition, identity, comparison, and restriction laws for `pullHom`.
-* `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app`,
-  `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_inv_app`: the components of Mathlib's
-  comparison `overMapCompPresheafHomIso`.
-* `CategoryTheory.Pseudofunctor.IsPrestack.hom_ext`,
-  `CategoryTheory.Pseudofunctor.IsPrestack.pullHom_ext`,
-  `CategoryTheory.Pseudofunctor.IsPrestack.glue`,
-  `CategoryTheory.Pseudofunctor.IsPrestack.pullHom_glue`: separation and gluing of morphisms
-  over covering sieves of a prestack.
-* `CategoryTheory.Pseudofunctor.IsPrestack.isIso_of_isIso_map`: in a prestack, a morphism which is
-  locally an isomorphism is an isomorphism.
-* `CategoryTheory.Pseudofunctor.IsPrestack.of_le`: a prestack for a finer Grothendieck topology
-  is a prestack for any coarser topology.
-* `CategoryTheory.Pseudofunctor.isPrestackFor_top`: every pseudofunctor satisfies descent of
-  morphisms for the maximal presieve `⊤`.
-* `CategoryTheory.Pseudofunctor.IsPrestackFor.hom_ext`,
-  `CategoryTheory.Pseudofunctor.IsPrestackFor.existsUnique_map_eq`: separation and gluing of
-  morphisms over a presieve or sieve satisfying `F.IsPrestackFor`.
-* `CategoryTheory.Pseudofunctor.IsPrestackFor.comp`: transitivity of `IsPrestackFor` along
-  `J`-covering compositions when `F` is a `J`-prestack.
-* `CategoryTheory.Pseudofunctor.IsPrestackFor.of_le`,
-  `CategoryTheory.Pseudofunctor.IsPrestackFor.of_le'`: refinement for `IsPrestackFor` along an
-  inclusion of presieves or sieves `R₁ ≤ R₂` whose pullbacks along arrows of `R₂` satisfy
-  joint injectivity of restriction on morphisms.
-* `CategoryTheory.Pseudofunctor.IsPrestackFor.of_pullback`,
-  `CategoryTheory.Pseudofunctor.IsPrestackFor.of_pullback'`: base-change locality of
-  `IsPrestackFor` along a `J`-`1`-hypercover when `F` is a `J`-prestack.
+* {forward}`CategoryTheory.Pseudofunctor.presheafHom_map_presheafHomObjHomEquiv`: restricting the
+  element of $`\operatorname{presheafHom}(M, N)` given by $`\varphi : M \longrightarrow N` to
+  $`(Y, f)` gives $`f^* \varphi`.
+* {forward}`CategoryTheory.Pseudofunctor.isSeparatedFor_presheafHom_of_hom_ext`: joint injectivity
+  of restriction on morphisms in $`F` at the {name (full := CategoryTheory.Comma.left)}`left`
+  component of $`Y` along a sieve $`R` implies separation of $`\operatorname{presheafHom}(M, N)` for
+  the corresponding sieve on $`Y`, an object of {name (full := CategoryTheory.Over)}`Over` $`S_0`.
+* {forward}`CategoryTheory.Pseudofunctor.pullHom_eq_compIso`,
+  {forward}`CategoryTheory.Pseudofunctor.pullHom_comp`,
+  {forward}`CategoryTheory.Pseudofunctor.pullHom_id_self`,
+  {forward}`CategoryTheory.Pseudofunctor.pullHom_map`,
+  {forward}`CategoryTheory.Pseudofunctor.pullHom_mapComp'_hom`,
+  {forward}`CategoryTheory.Pseudofunctor.pullHom_mapComp'_inv`,
+  {forward}`CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_toPseudofunctor_comp`,
+  {forward}`CategoryTheory.Functor.pullHom_toPseudofunctor'_eq`: composition, identity, comparison,
+  and restriction laws for
+  {name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom`.
+* {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app`,
+  {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_inv_app`: the components of
+  Mathlib's comparison
+  {name (full := CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso)}`overMapCompPresheafHomIso`.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestack.hom_ext`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestack.pullHom_ext`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestack.glue`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestack.pullHom_glue`: separation and gluing of
+  morphisms over covering sieves of a prestack.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestack.isIso_of_isIso_map`: in a prestack, a morphism
+  which is locally an isomorphism is an isomorphism.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestack.of_le`: a prestack for a finer Grothendieck
+  topology is a prestack for any coarser topology.
+* {forward}`CategoryTheory.Pseudofunctor.isPrestackFor_top`: every pseudofunctor satisfies descent
+  of morphisms for the maximal presieve $`\top`.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.hom_ext`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.existsUnique_map_eq`: separation and gluing
+  of morphisms over a presieve or sieve satisfying
+  {name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` for $`F`.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.comp`: transitivity of
+  {name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` along $`J`-covering
+  compositions when $`F` is a $`J`-prestack.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.of_le`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.of_le'`: refinement for
+  {name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` along an inclusion of
+  presieves or sieves $`R_1 \le R_2` whose pullbacks along arrows of $`R_2` satisfy joint
+  injectivity of restriction on morphisms.
+* {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.of_pullback`,
+  {forward}`CategoryTheory.Pseudofunctor.IsPrestackFor.of_pullback'`: base-change locality of
+  {name (full := CategoryTheory.Pseudofunctor.IsPrestackFor)}`IsPrestackFor` along a
+  $`J`-$`1`-hypercover when $`F` is a $`J`-prestack.
 
 ## References
 
-* Jean Giraud, *Cohomologie non abélienne*, Chapter II, §1.2.
+* Jean Giraud, _Cohomologie non abélienne_, Chapter II, §1.2.
 * [Stacks Project, Definition 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
@@ -139,8 +174,8 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type*} [Category* C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat) {S : C}
 
-/-- The restriction of the element of `F.presheafHom M N` over the terminal object given by
-`φ : M ⟶ N` to an object `(Y, f)` of `Over S` is `f^* φ`. -/
+/-- The restriction of the element of {lean}`F.presheafHom M N` over the terminal object given by
+$`\varphi : M \longrightarrow N` to an object $`(Y, f)` of {lean}`Over S` is $`f^* \varphi`. -/
 lemma presheafHom_map_presheafHomObjHomEquiv {M N : F.obj (.mk (op S))} (φ : M ⟶ N)
     {Y : Over S} (g : Y ⟶ Over.mk (𝟙 S)) :
     (F.presheafHom M N).map g.op (F.presheafHomObjHomEquiv φ) =
@@ -153,8 +188,9 @@ lemma presheafHom_map_presheafHomObjHomEquiv {M N : F.obj (.mk (op S))} (φ : M 
     $(DescentData.subtypeCompatibleHomEquiv_toCompatible_presheafHomObjHomEquiv F
       (fun _ : PUnit.{1} ↦ y) φ) PUnit.unit)
 
-/-- Joint injectivity of restriction on morphisms in `F(Y.left)` along a sieve `R` implies that
-`F.presheafHom M N` is separated for the corresponding sieve on `Y : Over S₀`. -/
+/-- Joint injectivity of restriction on morphisms in $`F` at the
+{name (full := CategoryTheory.Comma.left)}`left` component of $`Y` along a sieve {lean}`R` implies
+that {lean}`F.presheafHom M N` is separated for the corresponding sieve on {lean}`Y : Over S₀`. -/
 lemma isSeparatedFor_presheafHom_of_hom_ext {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat} {S₀ : C}
     (M N : F.obj (.mk (op S₀))) (Y : Over S₀) (R : Sieve Y.left)
     (hR : ∀ {φ ψ : (F.map Y.hom.op.toLoc).toFunctor.obj M ⟶
@@ -175,7 +211,7 @@ lemma isSeparatedFor_presheafHom_of_hom_ext {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ 
 
 namespace LocallyDiscreteOpToCat
 
-/-- For a category-valued presheaf, `pullHom` is the restriction functor on morphisms
+/-- For a category-valued presheaf, {name}`pullHom` is the restriction functor on morphisms
 transported along the two equalities of iterated and composite restrictions. -/
 lemma _root_.CategoryTheory.Functor.pullHom_toPseudofunctor'_eq (K : Cᵒᵖ ⥤ Cat.{v', u'})
     {U₁ U₂ V W : C} {M : K.obj (op U₁)} {N : K.obj (op U₂)}
@@ -196,9 +232,9 @@ lemma _root_.CategoryTheory.Functor.pullHom_toPseudofunctor'_eq (K : Cᵒᵖ ⥤
 
 variable {D : Type*} [Category* D] (p : D ⥤ C)
 
-/-- Pulling back a morphism between pullbacks along a morphism `g` of `D`, for the restriction
-`p.op.toPseudofunctor.comp F` of `F` along `p : D ⥤ C`, is pulling it back along `p.map g` for
-`F`. -/
+/-- Pulling back a morphism between pullbacks along a morphism {lean}`g` of {lean}`D`, for the
+restriction {lean}`p.op.toPseudofunctor.comp F` of {lean}`F` along {lean}`p : D ⥤ C`, is pulling it
+back along {lean}`p.map g` for {lean}`F`. -/
 lemma pullHom_toPseudofunctor_comp ⦃X₁ X₂ : D⦄
     ⦃M₁ : (p.op.toPseudofunctor.comp F).obj (.mk (op X₁))⦄
     ⦃M₂ : (p.op.toPseudofunctor.comp F).obj (.mk (op X₂))⦄ ⦃Y : D⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
@@ -219,16 +255,16 @@ lemma pullHom_toPseudofunctor_comp ⦃X₁ X₂ : D⦄
 
 end LocallyDiscreteOpToCat
 
-/-- The element of `F.presheafHom M N` over the terminal object given by `φ : M ⟶ N` is
-`(𝟙 S)^* φ`. -/
+/-- The element of {lean}`F.presheafHom M N` over the terminal object given by
+$`\varphi : M \longrightarrow N` is $`(𝟙_S)^* \varphi`. -/
 lemma presheafHomObjHomEquiv_eq_map {M N : F.obj (.mk (op S))} (φ : M ⟶ N) :
     F.presheafHomObjHomEquiv φ = (F.map (𝟙 S).op.toLoc).toFunctor.map φ := by
   have := presheafHom_map_presheafHomObjHomEquiv F φ (𝟙 (Over.mk (𝟙 S)))
   rw [op_id, CategoryTheory.Functor.map_id] at this
   exact this
 
-/-- The pullback along `a` of the morphism `M ⟶ N` corresponding to a local morphism
-`x : (𝟙 S)^* M ⟶ (𝟙 S)^* N` is the pullback of `x` along `a`. -/
+/-- The pullback along {lean}`a` of the morphism $`M \longrightarrow N` corresponding to a local
+morphism $`x : (𝟙_S)^* M \longrightarrow (𝟙_S)^* N` is the pullback of {lean}`x` along {lean}`a`. -/
 lemma map_presheafHomObjHomEquiv_symm {M N : F.obj (.mk (op S))}
     (x : (F.map (𝟙 S).op.toLoc).toFunctor.obj M ⟶ (F.map (𝟙 S).op.toLoc).toFunctor.obj N)
     {Y : C} (a : Y ⟶ S) :
@@ -240,14 +276,14 @@ lemma map_presheafHomObjHomEquiv_symm {M N : F.obj (.mk (op S))}
   rw [Equiv.apply_symm_apply] at this
   exact this.symm
 
-/-- The identification of morphisms of `F` over `S` with sections of `F.presheafHom` over the
-terminal object sends identities to identities. -/
+/-- The identification of morphisms of {lean}`F` over {lean}`S` with sections of
+{lean}`F.presheafHom` over the terminal object sends identities to identities. -/
 lemma presheafHomObjHomEquiv_id (M : F.obj (.mk (op S))) :
     F.presheafHomObjHomEquiv (𝟙 M) = 𝟙 _ :=
   (Iso.homCongr_apply _ _ _).trans (by simp)
 
-/-- The identification of morphisms of `F` over `S` with sections of `F.presheafHom` over the
-terminal object is compatible with composition. -/
+/-- The identification of morphisms of {lean}`F` over {lean}`S` with sections of
+{lean}`F.presheafHom` over the terminal object is compatible with composition. -/
 lemma presheafHomObjHomEquiv_comp {M N P : F.obj (.mk (op S))} (φ : M ⟶ N) (ψ : N ⟶ P) :
     F.presheafHomObjHomEquiv (φ ≫ ψ) =
       F.presheafHomObjHomEquiv φ ≫ F.presheafHomObjHomEquiv ψ :=
@@ -255,7 +291,7 @@ lemma presheafHomObjHomEquiv_comp {M N P : F.obj (.mk (op S))} (φ : M ⟶ N) (�
 
 variable {F}
 
-/-- Express `LocallyDiscreteOpToCat.pullHom` in terms of `Pseudofunctor.compIso`. -/
+/-- Express {name}`LocallyDiscreteOpToCat.pullHom` in terms of {name}`Pseudofunctor.compIso`. -/
 lemma pullHom_eq_compIso ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
@@ -288,7 +324,7 @@ lemma pullHom_id_self ⦃X : C⦄ ⦃M : F.obj (.mk (op X))⦄ ⦃Y : C⦄ (f : 
   simp [pullHom]
 
 open MonoidalCategory in
-/-- Composition of local morphisms, as a morphism of presheaves on `Over S`. -/
+/-- Composition of local morphisms, as a morphism of presheaves on {lean}`Over S`. -/
 def presheafHomComp (M N P : F.obj (.mk (op S))) :
     F.presheafHom M N ⊗ F.presheafHom N P ⟶ F.presheafHom M P where
   app T := TypeCat.ofHom fun p ↦ p.1 ≫ p.2
@@ -297,7 +333,7 @@ def presheafHomComp (M N P : F.obj (.mk (op S))) :
     exact (pullHom_comp _ _ _ _ _ _).symm
 
 open MonoidalCategory in
-/-- Identities of local morphisms, as a morphism of presheaves on `Over S`. -/
+/-- Identities of local morphisms, as a morphism of presheaves on {lean}`Over S`. -/
 def presheafHomId (M : F.obj (.mk (op S))) :
     𝟙_ ((Over S)ᵒᵖ ⥤ Type _) ⟶ F.presheafHom M M where
   app T := TypeCat.ofHom fun _ ↦ 𝟙 _
@@ -315,9 +351,10 @@ lemma presheafHomId_app_apply (M : F.obj (.mk (op S))) (T : (Over S)ᵒᵖ)
     (p : (𝟙_ ((Over S)ᵒᵖ ⥤ Type _)).obj T) :
     (presheafHomId M).app T p = 𝟙 _ := (rfl)
 
-/-- The component of Mathlib's comparison `overMapCompPresheafHomIso M N q` at `T` over `S'`, for
-`q : S' ⟶ S`: a local morphism `p` over `t ≫ q` goes to `k(M)⁻¹ ≫ p ≫ k(N)`, where `k` is the
-composition isomorphism `F(t ≫ q) ≅ F(t) ∘ F(q)`. -/
+/-- The component of Mathlib's comparison $`\operatorname{overMapCompPresheafHomIso}(M, N, q)` at
+{lean}`T` over {lean}`S'`, for $`q : S' \longrightarrow S`: a local morphism {lean}`p` over
+$`t \gg q` goes to $`k(M)^{-1} \gg p \gg k(N)`, where $`k` is the composition isomorphism
+$`F(t \gg q) \cong F(t) \circ F(q)`. -/
 lemma overMapCompPresheafHomIso_hom_app (M N : F.obj (.mk (op S))) {S' : C} (q : S' ⟶ S)
     (T : (Over S')ᵒᵖ) (p : (F.presheafHom M N).obj (op ((Over.map q).obj T.unop))) :
     (F.overMapCompPresheafHomIso M N q).hom.app T p =
@@ -329,8 +366,8 @@ lemma overMapCompPresheafHomIso_hom_app (M N : F.obj (.mk (op S))) {S' : C} (q :
   dsimp [overMapCompPresheafHomIso]
   exact Category.assoc _ _ _
 
-/-- The components of `Pseudofunctor.overMapCompPresheafHomIso` are compatible with composition
-of local morphisms. -/
+/-- The components of {name}`Pseudofunctor.overMapCompPresheafHomIso` are compatible with
+composition of local morphisms. -/
 lemma overMapCompPresheafHomIso_hom_app_comp {M N P : F.obj (.mk (op S))} {S' : C} (q : S' ⟶ S)
     (T : (Over S')ᵒᵖ) (a : (F.presheafHom M N).obj (op ((Over.map q).obj T.unop)))
     (b : (F.presheafHom N P).obj (op ((Over.map q).obj T.unop))) :
@@ -340,14 +377,15 @@ lemma overMapCompPresheafHomIso_hom_app_comp {M N P : F.obj (.mk (op S))} {S' : 
   simp only [overMapCompPresheafHomIso_hom_app, Category.assoc,
     Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
 
-/-- The components of `Pseudofunctor.overMapCompPresheafHomIso` send identities to identities. -/
+/-- The components of {name}`Pseudofunctor.overMapCompPresheafHomIso` send identities to identities.
+-/
 lemma overMapCompPresheafHomIso_hom_app_id (M : F.obj (.mk (op S))) {S' : C} (q : S' ⟶ S)
     (T : (Over S')ᵒᵖ) :
     (F.overMapCompPresheafHomIso M M q).hom.app T (𝟙 _) = 𝟙 _ := by
   rw [overMapCompPresheafHomIso_hom_app]
   exact (congrArg (_ ≫ ·) (Category.id_comp _)).trans (Cat.Hom.inv_hom_id_toNatTrans_app _ _)
 
-/-- The pullback of `f^* φ` is `(g ≫ f)^* φ`. -/
+/-- The pullback of $`f^* \varphi` is $`(g \gg f)^* \varphi`. -/
 @[simp]
 lemma pullHom_map ⦃X : C⦄ ⦃M N : F.obj (.mk (op X))⦄ (φ : M ⟶ N) ⦃Y : C⦄ (f : Y ⟶ X) ⦃Y' : C⦄
     (g : Y' ⟶ Y) (gf : Y' ⟶ X) (hgf : g ≫ f = gf) :
@@ -356,9 +394,9 @@ lemma pullHom_map ⦃X : C⦄ ⦃M N : F.obj (.mk (op X))⦄ (φ : M ⟶ N) ⦃Y
   simp [pullHom]
 
 variable (F) in
-/-- **Postcomposition with a morphism `φ : N ⟶ N'`** as a morphism of presheaves of morphisms
-`F.presheafHom M N ⟶ F.presheafHom M N'`: at `(Y, f)` a local morphism `p : f^* M ⟶ f^* N` goes
-to `p ≫ f^* φ`. -/
+/-- *Postcomposition with a morphism $`\varphi : N \longrightarrow N'`* as a morphism of presheaves
+of morphisms {lean}`F.presheafHom M N ⟶ F.presheafHom M N'`: at $`(Y, f)` a local morphism
+$`p : f^* M \longrightarrow f^* N` goes to $`p \gg f^* \varphi`. -/
 def presheafHomPostcomp (M : F.obj (.mk (op S))) {N N' : F.obj (.mk (op S))} (φ : N ⟶ N') :
     F.presheafHom M N ⟶ F.presheafHom M N' where
   app T := TypeCat.ofHom fun p ↦ p ≫ (F.map T.unop.hom.op.toLoc).toFunctor.map φ
@@ -374,8 +412,8 @@ lemma presheafHomPostcomp_app_apply (M : F.obj (.mk (op S))) {N N' : F.obj (.mk 
   (rfl)
 
 open MonoidalCategory in
-/-- The global section `T ↦ T.hom^* ψ` of the presheaf of morphisms from `N` to `P` given by a
-morphism `ψ : N ⟶ P`. -/
+/-- The global section $`T \mapsto \operatorname{hom}(T)^* \psi` of the presheaf of morphisms from
+{lean}`N` to {lean}`P` given by a morphism $`\psi : N \longrightarrow P`. -/
 def presheafHomGlobalSection {N P : F.obj (.mk (op S))} (ψ : N ⟶ P) :
     𝟙_ ((Over S)ᵒᵖ ⥤ Type _) ⟶ F.presheafHom N P where
   app T := TypeCat.ofHom fun _ ↦ (F.map T.unop.hom.op.toLoc).toFunctor.map ψ
@@ -388,8 +426,8 @@ lemma presheafHomGlobalSection_app_apply {N P : F.obj (.mk (op S))} (ψ : N ⟶ 
     (T : (Over S)ᵒᵖ) (p : (𝟙_ ((Over S)ᵒᵖ ⥤ Type _)).obj T) :
     (presheafHomGlobalSection ψ).app T p = (F.map T.unop.hom.op.toLoc).toFunctor.map ψ := (rfl)
 
-/-- Postcomposition with the pullbacks of `ψ` is composition of local morphisms with the global
-section `presheafHomGlobalSection ψ`. -/
+/-- Postcomposition with the pullbacks of {lean}`ψ` is composition of local morphisms with the
+global section {lean}`presheafHomGlobalSection ψ`. -/
 lemma presheafHomPostcomp_eq_lift_comp_presheafHomComp {M N P : F.obj (.mk (op S))}
     (ψ : N ⟶ P) :
     F.presheafHomPostcomp M ψ = CartesianMonoidalCategory.lift (𝟙 _)
@@ -400,8 +438,8 @@ lemma presheafHomPostcomp_eq_lift_comp_presheafHomComp {M N P : F.obj (.mk (op S
     (presheafHomComp_app_apply M N P T ((CartesianMonoidalCategory.lift (𝟙 _)
       (CartesianMonoidalCategory.toUnit _ ≫ presheafHomGlobalSection ψ)).app T a)).symm
 
-/-- The pullback of the comparison isomorphism `f^* (p^* N) ⟶ k^* N` (for `f ≫ p = k`) is the
-comparison isomorphism. -/
+/-- The pullback of the comparison isomorphism $`f^* (p^* N) \longrightarrow k^* N` (for
+$`f \gg p = k`) is the comparison isomorphism. -/
 @[simp]
 lemma pullHom_mapComp'_inv ⦃Z X : C⦄ (p : X ⟶ Z) (N : F.obj (.mk (op Z))) ⦃Y : C⦄ (f : Y ⟶ X)
     (k : Y ⟶ Z) (hk : f ≫ p = k) ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf : Y' ⟶ X) (gk : Y' ⟶ Z)
@@ -418,8 +456,8 @@ lemma pullHom_mapComp'_inv ⦃Z X : C⦄ (p : X ⟶ Z) (N : F.obj (.mk (op Z))) 
     (hf := by simp [← Quiver.Hom.comp_toLoc, ← op_comp])]
   simp [pullHom]
 
-/-- The pullback of the comparison isomorphism `k^* N ⟶ f^* (p^* N)` (for `f ≫ p = k`) is the
-comparison isomorphism. -/
+/-- The pullback of the comparison isomorphism $`k^* N \longrightarrow f^* (p^* N)` (for
+$`f \gg p = k`) is the comparison isomorphism. -/
 @[simp]
 lemma pullHom_mapComp'_hom ⦃Z X : C⦄ (p : X ⟶ Z) (N : F.obj (.mk (op Z))) ⦃Y : C⦄ (f : Y ⟶ X)
     (k : Y ⟶ Z) (hk : f ≫ p = k) ⦃Y' : C⦄ (g : Y' ⟶ Y) (gf : Y' ⟶ X) (gk : Y' ⟶ Z)
@@ -436,10 +474,12 @@ lemma pullHom_mapComp'_hom ⦃Z X : C⦄ (p : X ⟶ Z) (N : F.obj (.mk (op Z))) 
     (hf := by simp [← Quiver.Hom.comp_toLoc, ← op_comp])]
   simp [pullHom]
 
-/-- Conjugating a local morphism `w : y₁^* M ⟶ y₁^* N`, for `y₁ = (z ≫ q) ≫ x`, by the comparison
-isomorphisms of `F` along `x` and `z ≫ q`, then along `q` and `z`, and then by the pullback along
-`z` of the comparison isomorphism along `x` and `q` (with `q ≫ x = x'`), is conjugating its
-pullback `pullHom w g` along `g = 𝟙` by the comparison isomorphism along `x'` and `z`. -/
+/-- Conjugating a local morphism $`w : y_1^* M \longrightarrow y_1^* N`, for
+$`y_1 = (z \gg q) \gg x`, by the comparison isomorphisms of {lean}`F` along {lean}`x` and
+$`z \gg q`, then along {lean}`q` and {lean}`z`, and then by the pullback along {lean}`z` of the
+comparison isomorphism along {lean}`x` and {lean}`q` (with $`q \gg x = x'`), is conjugating its
+pullback $`\operatorname{pullHom}(w, g)` along $`g = 𝟙` by the comparison isomorphism along
+{lean}`x'` and {lean}`z`. -/
 lemma mapComp'_conj_eq_pullHom {X₀ X₁ X₂ Y : C} (x : X₁ ⟶ X₀) (q : X₂ ⟶ X₁) (x' : X₂ ⟶ X₀)
     (hx' : q ≫ x = x') (z : Y ⟶ X₂) (y₁ y₂ : Y ⟶ X₀) (h₁ : (z ≫ q) ≫ x = y₁)
     (h₂ : z ≫ x' = y₂) (g : Y ⟶ Y) (hg : g = 𝟙 Y) (M N : F.obj (.mk (op X₀)))
@@ -483,9 +523,10 @@ lemma mapComp'_conj_eq_pullHom {X₀ X₁ X₂ Y : C} (x : X₁ ⟶ X₀) (q : X
   simp only [Category.assoc]
   rw [reassoc_of% hM', hN']
 
-/-- Conjugating a local morphism `w : y₁^* M ⟶ y₁^* N`, for `y₁ = z ≫ 𝟙`, by the comparison
-isomorphism of `F` along `𝟙` and `z` is conjugating its pullback `pullHom w g` along `g = 𝟙` by the
-pullback along `z` of the unit isomorphism of `F`. -/
+/-- Conjugating a local morphism $`w : y_1^* M \longrightarrow y_1^* N`, for $`y_1 = z \gg 𝟙`, by
+the comparison isomorphism of {lean}`F` along $`𝟙` and {lean}`z` is conjugating its pullback
+$`\operatorname{pullHom}(w, g)` along $`g = 𝟙` by the pullback along {lean}`z` of the unit
+isomorphism of {lean}`F`. -/
 lemma mapComp'_conj_eq_mapId'_conj_pullHom {X₀ Y : C} (z : Y ⟶ X₀) (y₁ : Y ⟶ X₀)
     (h₁ : z ≫ 𝟙 X₀ = y₁) (g : Y ⟶ Y) (hg : g = 𝟙 Y) (M N : F.obj (.mk (op X₀)))
     (w : (F.map y₁.op.toLoc).toFunctor.obj M ⟶ (F.map y₁.op.toLoc).toFunctor.obj N) :
@@ -512,8 +553,9 @@ lemma mapComp'_conj_eq_mapId'_conj_pullHom {X₀ Y : C} (z : Y ⟶ X₀) (y₁ :
       F.mapComp'_id_comp_hom_app y₁.op.toLoc N
   rw [hM', hN']
 variable (F) in
-/-- The presheaves of morphisms out of `M`, as a functor of the target: `N ↦ F.presheafHom M N`,
-with `φ : N ⟶ N'` acting by postcomposition (`Pseudofunctor.presheafHomPostcomp`). -/
+/-- The presheaves of morphisms out of {lean}`M`, as a functor of the target:
+{lean}`fun N ↦ F.presheafHom M N`, with $`\varphi : N \longrightarrow N'` acting by postcomposition
+({name}`Pseudofunctor.presheafHomPostcomp`). -/
 @[expose, simps]
 def presheafHomFunctor (M : F.obj (.mk (op S))) :
     F.obj (.mk (op S)) ⥤ (Over S)ᵒᵖ ⥤ Type _ where
@@ -527,8 +569,8 @@ def presheafHomFunctor (M : F.obj (.mk (op S))) :
     simp [presheafHomPostcomp]
 
 variable (F) in
-/-- For a prestack, the sheaves of morphisms out of `M`, as a functor of the target:
-`N ↦ F.sheafHom J M N`, with morphisms acting by postcomposition. -/
+/-- For a prestack, the sheaves of morphisms out of {lean}`M`, as a functor of the target:
+{lean}`fun N ↦ F.sheafHom J M N`, with morphisms acting by postcomposition. -/
 @[expose]
 def sheafHomFunctor (J : GrothendieckTopology C) [F.IsPrestack J] (M : F.obj (.mk (op S))) :
     F.obj (.mk (op S)) ⥤ Sheaf (J.over S) (Type _) :=
@@ -545,9 +587,10 @@ lemma sheafHomFunctor_map_hom (J : GrothendieckTopology C) [F.IsPrestack J]
     ((F.sheafHomFunctor J M).map φ).hom = F.presheafHomPostcomp M φ :=
   (rfl)
 
-/-- The inverse of Mathlib's comparison `overMapCompPresheafHomIso M N q` at `T` over `S'`: a local
-morphism `p` from `t^* (q^* M)` to `t^* (q^* N)` goes to `k(M) ≫ p ≫ k(N)⁻¹`, where `k` is the
-composition isomorphism `F(t ≫ q) ≅ F(t) ∘ F(q)`. -/
+/-- The inverse of Mathlib's comparison $`\operatorname{overMapCompPresheafHomIso}(M, N, q)` at
+{lean}`T` over {lean}`S'`: a local morphism {lean}`p` from $`t^* (q^* M)` to $`t^* (q^* N)` goes to
+$`k(M) \gg p \gg k(N)^{-1}`, where $`k` is the composition isomorphism
+$`F(t \gg q) \cong F(t) \circ F(q)`. -/
 lemma overMapCompPresheafHomIso_inv_app (M N : F.obj (.mk (op S))) {S' : C} (q : S' ⟶ S)
     (T : (Over S')ᵒᵖ)
     (p : (F.presheafHom ((F.map q.op.toLoc).toFunctor.obj M)
@@ -563,7 +606,7 @@ lemma overMapCompPresheafHomIso_inv_app (M N : F.obj (.mk (op S))) {S' : C} (q :
 
 namespace LocallyDiscreteOpToCat
 
-/-- `pullHom` sends an isomorphism to an isomorphism. -/
+/-- {name}`pullHom` sends an isomorphism to an isomorphism. -/
 instance isIso_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂) [IsIso φ]
@@ -571,7 +614,8 @@ instance isIso_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ �
     (hgf₂ : g ≫ f₂ = gf₂) : IsIso (pullHom φ g gf₁ gf₂ hgf₁ hgf₂) :=
   ⟨pullHom (inv φ) g gf₂ gf₁ hgf₂ hgf₁, by simp [← pullHom_comp], by simp [← pullHom_comp]⟩
 
-/-- `pullHom φ g` is an isomorphism exactly when the pullback `g^* φ` is. -/
+/-- $`\operatorname{pullHom}(\varphi, g)` is an isomorphism exactly when the pullback $`g^* \varphi`
+is. -/
 lemma isIso_pullHom_iff ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
@@ -581,7 +625,7 @@ lemma isIso_pullHom_iff ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ �
   rw [map_eq_pullHom φ g gf₁ gf₂ hgf₁ hgf₂]
   simp only [isIso_comp_left_iff, isIso_comp_right_iff]
 
-/-- `pullHom` commutes with taking inverses. -/
+/-- {name}`pullHom` commutes with taking inverses. -/
 @[simp]
 lemma inv_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
@@ -593,9 +637,9 @@ lemma inv_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂
 
 end LocallyDiscreteOpToCat
 
-/-- If there are morphisms from `M` to `N` after pullback along every arrow of a covering sieve of
-`S`, the objects of `Over S` over which the presheaf of morphisms from `M` to `N` has a section
-cover the slice site `(Over S, J.over S)`. -/
+/-- If there are morphisms from {lean}`M` to {lean}`N` after pullback along every arrow of a
+covering sieve of {lean}`S`, the objects of {lean}`Over S` over which the presheaf of morphisms from
+{lean}`M` to {lean}`N` has a section cover the slice site {lean}`(Over S, J.over S)`. -/
 lemma coversTop_presheafHom {J : GrothendieckTopology C} {M N : F.obj (.mk (op S))}
     (h : ∃ R ∈ J S, ∀ ⦃V : C⦄ (f : V ⟶ S), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj M ⟶ (F.map f.op.toLoc).toFunctor.obj N)) :
@@ -608,8 +652,9 @@ lemma coversTop_presheafHom {J : GrothendieckTopology C} {M N : F.obj (.mk (op S
   rw [Sieve.overEquiv_iff]
   exact ⟨⟨Over.mk (g ≫ T.hom), (hMN _ hg)⟩, ⟨𝟙 _⟩⟩
 
-/-- If `F` satisfies descent of morphisms for a presieve `R`, two morphisms `M₁ ⟶ M₂` in
-`F.obj (.mk (op W))` are equal if their pullbacks along every morphism in `R` agree. -/
+/-- If {lean}`F` satisfies descent of morphisms for a presieve {lean}`R`, two morphisms
+$`M_1 \longrightarrow M_2` in {lean}`F.obj (.mk (op W))` are equal if their pullbacks along every
+morphism in {lean}`R` agree. -/
 lemma IsPrestackFor.hom_ext {W : C} {M₁ M₂ : F.obj (.mk (op W))} {R : Presieve W}
     (hR : F.IsPrestackFor R) {φ ψ : M₁ ⟶ M₂}
     (h : ∀ ⦃Z : C⦄ (r : Z ⟶ W), R r →
@@ -617,9 +662,9 @@ lemma IsPrestackFor.hom_ext {W : C} {M₁ M₂ : F.obj (.mk (op W))} {R : Presie
     φ = ψ :=
   hR.fullyFaithful.map_injective (DescentData.hom_ext fun r ↦ h r.obj.hom r.property)
 
-/-- If `F` satisfies descent of morphisms for a sieve `R`, a family of morphisms
-`r^* M₁ ⟶ r^* M₂` over `R` that is compatible with `pullHom` descends to a unique morphism
-`M₁ ⟶ M₂`. -/
+/-- If {lean}`F` satisfies descent of morphisms for a sieve {lean}`R`, a family of morphisms
+$`r^* M_1 \longrightarrow r^* M_2` over {lean}`R` that is compatible with {name}`pullHom` descends
+to a unique morphism $`M_1 \longrightarrow M_2`. -/
 lemma IsPrestackFor.existsUnique_map_eq {W : C} {M₁ M₂ : F.obj (.mk (op W))} {R : Sieve W}
     (hR : F.IsPrestackFor R.arrows)
     (m : ∀ ⦃Z : C⦄ (r : Z ⟶ W), R r →
@@ -714,8 +759,8 @@ lemma isIso_of_isIso_map {Y : C} {M N : F.obj (.mk (op Y))} {R : Sieve Y} (hR : 
 variable ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
   ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
 
-/-- In a prestack, a local morphism `f₁^* M₁ ⟶ f₂^* M₂` is determined by its pullbacks to the
-members of a covering sieve. -/
+/-- In a prestack, a local morphism $`f_1^* M_1 \longrightarrow f_2^* M_2` is determined by its
+pullbacks to the members of a covering sieve. -/
 lemma pullHom_ext {R : Sieve Y} (hR : R ∈ J Y)
     {φ φ' : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂}
     (h : ∀ ⦃T : C⦄ (g : T ⟶ Y), R g →
@@ -723,9 +768,10 @@ lemma pullHom_ext {R : Sieve Y} (hR : R ∈ J Y)
     φ = φ' :=
   hom_ext hR fun T g hg ↦ by simpa [pullHom, cancel_epi, cancel_mono] using h g hg
 
-/-- In a prestack, a family of local morphisms `gf₁^* M₁ ⟶ gf₂^* M₂` indexed by the members `g`
-of a covering sieve of `Y` (with `gf₁ = g ≫ f₁` and `gf₂ = g ≫ f₂`) which is compatible under
-pullback is the family of pullbacks of a local morphism `f₁^* M₁ ⟶ f₂^* M₂`. -/
+/-- In a prestack, a family of local morphisms $`gf_1^* M_1 \longrightarrow gf_2^* M_2` indexed by
+the members $`g` of a covering sieve of {lean}`Y` (with $`gf_1 = g \gg f_1` and $`gf_2 = g \gg f_2`)
+which is compatible under pullback is the family of pullbacks of a local morphism
+$`f_1^* M_1 \longrightarrow f_2^* M_2`. -/
 lemma exists_pullHom_eq {R : Sieve Y} (hR : R ∈ J Y)
     (s : ∀ ⦃T : C⦄ (g : T ⟶ Y) (gf₁ : T ⟶ X₁) (gf₂ : T ⟶ X₂), g ≫ f₁ = gf₁ → g ≫ f₂ = gf₂ →
       R g → ((F.map gf₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map gf₂.op.toLoc).toFunctor.obj M₂))
@@ -756,8 +802,9 @@ lemma exists_pullHom_eq {R : Sieve Y} (hR : R ∈ J Y)
   simp only [Category.assoc, Cat.Hom.hom_inv_id_toNatTrans_app, Category.comp_id,
     Cat.Hom.hom_inv_id_toNatTrans_app_assoc]
 
-/-- In a prestack, the local morphism `f₁^* M₁ ⟶ f₂^* M₂` glued from a compatible family of local
-morphisms over the members of a covering sieve, see `IsPrestack.exists_pullHom_eq`. -/
+/-- In a prestack, the local morphism $`f_1^* M_1 \longrightarrow f_2^* M_2` glued from a compatible
+family of local morphisms over the members of a covering sieve, see
+{name}`IsPrestack.exists_pullHom_eq`. -/
 noncomputable def glue {R : Sieve Y} (hR : R ∈ J Y)
     (s : ∀ ⦃T : C⦄ (g : T ⟶ Y) (gf₁ : T ⟶ X₁) (gf₂ : T ⟶ X₂), g ≫ f₁ = gf₁ → g ≫ f₂ = gf₂ →
       R g → ((F.map gf₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map gf₂.op.toLoc).toFunctor.obj M₂))
@@ -793,24 +840,25 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- A prestack for a Grothendieck topology `J₂` is a prestack for any coarser topology `J₁ ≤ J₂`.
+/-- A prestack for a Grothendieck topology {lean}`J₂` is a prestack for any coarser topology
+$`J_1 \le J_2`.
 -/
 lemma IsPrestack.of_le {J₁ J₂ : GrothendieckTopology C} (h : J₁ ≤ J₂) [F.IsPrestack J₂] :
     F.IsPrestack J₁ :=
   .of_isPrestackFor fun _ R hR ↦ F.isPrestackFor' R (h _ hR)
 
 variable (F) in
-/-- Every pseudofunctor satisfies descent of morphisms for the maximal presieve `⊤`. -/
+/-- Every pseudofunctor satisfies descent of morphisms for the maximal presieve $`\top`. -/
 @[simp]
 lemma isPrestackFor_top (S : C) : F.IsPrestackFor (⊤ : Presieve S) := by
   rw [← IsPrestackFor_generate_iff, Sieve.generate_top, isPrestackFor_iff_isSheafFor]
   intro M N
   simpa using Presieve.isSheafFor_top (F.presheafHom M N)
 
-/-- **Transitivity of `IsPrestackFor` along `J`-covering compositions.** If `F` is a prestack for
-`J`, `F` satisfies descent of morphisms for `p : ∀ j, Y j ⟶ S`, and each `u j : ∀ k, X j k ⟶ Y j`
-is a `J`-covering family, then `F` satisfies descent of morphisms for the composite family
-`u j k ≫ p j`. -/
+/-- *Transitivity of {name}`IsPrestackFor` along {lean}`J`-covering compositions.* If {lean}`F` is a
+prestack for {lean}`J`, {lean}`F` satisfies descent of morphisms for {lean}`p : ∀ j, Y j ⟶ S`, and
+each {lean}`fun j ↦ (u j : ∀ k, X j k ⟶ Y j)` is a {lean}`J`-covering family, then {lean}`F`
+satisfies descent of morphisms for the composite family $`u j k \gg p j`. -/
 theorem IsPrestackFor.comp {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {κ : Type t} {Y : κ → C} {p : ∀ j, Y j ⟶ S} (hp : F.IsPrestackFor (.ofArrows Y p))
     {ι : κ → Type t'} {X : ∀ j, ι j → C} (u : ∀ j k, X j k ⟶ Y j)
@@ -841,9 +889,10 @@ theorem IsPrestackFor.comp {J : GrothendieckTopology C} [F.IsPrestack J]
     rw [Sieve.overEquiv_pullback, OrderIso.apply_symm_apply]
     exact F.isPrestackFor' _ hmem
 
-/-- **Refinement for `IsPrestackFor`.** If `R₁ ≤ R₂` are presieves on `S`, `F` satisfies descent of
-morphisms for `R₁`, and restriction along `(Sieve.generate R₁).pullback g` is jointly injective on
-morphisms for every arrow `g` in `R₂`, then `F` satisfies descent of morphisms for `R₂`. -/
+/-- *Refinement for {name}`IsPrestackFor`.* If $`R_1 \le R_2` are presieves on {lean}`S`, {lean}`F`
+satisfies descent of morphisms for {lean}`R₁`, and restriction along
+{lean}`fun {Y : C} (g : Y ⟶ S) ↦ (Sieve.generate R₁).pullback g` is jointly injective on morphisms
+for every arrow $`g` in {lean}`R₂`, then {lean}`F` satisfies descent of morphisms for {lean}`R₂`. -/
 theorem IsPrestackFor.of_le {S : C} {R₁ R₂ : Presieve S}
     (h₁ : F.IsPrestackFor R₁) (h : R₁ ≤ R₂)
     (h₂ : ∀ ⦃Y : C⦄ (g : Y ⟶ S), R₂ g →
@@ -869,9 +918,10 @@ theorem IsPrestackFor.of_le {S : C} {R₁ R₂ : Presieve S}
       simpa using congrArg (f.left ≫ ·) (Over.w g)),
     Over.homMk b (Category.comp_id b), hb, Over.OverMorphism.ext hab⟩
 
-/-- **Refinement for `IsPrestackFor` (sieve form).** If `R₁ ≤ R₂` are sieves on `S`, `F` satisfies
-descent of morphisms for `R₁`, and restriction along `R₁.pullback g` is jointly injective on
-morphisms for every arrow `g` in `R₂`, then `F` satisfies descent of morphisms for `R₂`. -/
+/-- *Refinement for {name}`IsPrestackFor` (sieve form).* If $`R_1 \le R_2` are sieves on {lean}`S`,
+{lean}`F` satisfies descent of morphisms for {lean}`R₁`, and restriction along
+{lean}`fun {Y : C} (g : Y ⟶ S) ↦ R₁.pullback g` is jointly injective on morphisms for every arrow
+$`g` in {lean}`R₂`, then {lean}`F` satisfies descent of morphisms for {lean}`R₂`. -/
 theorem IsPrestackFor.of_le' {S : C} {R₁ R₂ : Sieve S}
     (h₁ : F.IsPrestackFor R₁.arrows) (h : R₁ ≤ R₂)
     (h₂ : ∀ ⦃Y : C⦄ (g : Y ⟶ S), R₂ g →
@@ -881,10 +931,11 @@ theorem IsPrestackFor.of_le' {S : C} {R₁ R₂ : Sieve S}
     F.IsPrestackFor R₂.arrows :=
   h₁.of_le h fun Y g hg M N φ ψ hφ ↦ h₂ g hg fun Z r hr ↦ hφ r (by simpa using hr)
 
-/-- **Base-change locality for `IsPrestackFor` along a `1`-hypercover (sieve form).** If `F` is a
-prestack for `J`, `E` is a `J`-`1`-hypercover of `S`, and a sieve `R` on `S` satisfies
-`IsPrestackFor` after pullback along every `E.f i` and joint injectivity of restriction after
-pullback along every `E.p₁ k ≫ E.f i`, then `F.IsPrestackFor R.arrows`. -/
+/-- *Base-change locality for {name}`IsPrestackFor` along a $`1`-hypercover (sieve form).* If
+{lean}`F` is a prestack for {lean}`J`, {lean}`E` is a {lean}`J`-$`1`-hypercover of {lean}`S`, and a
+sieve {lean}`R` on {lean}`S` satisfies {name}`IsPrestackFor` after pullback along every {lean}`E.f`
+at $`i` and joint injectivity of restriction after pullback along every
+{lean}`fun i j (k : E.I₁ i j) ↦ E.p₁ k ≫ E.f i`, then {lean}`F.IsPrestackFor R.arrows`. -/
 theorem IsPrestackFor.of_pullback' {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {R : Sieve S} (E : J.OneHypercover.{t} S)
     (h₁ : ∀ i, F.IsPrestackFor (R.pullback (E.f i)).arrows)
@@ -903,10 +954,11 @@ theorem IsPrestackFor.of_pullback' {J : GrothendieckTopology C} [F.IsPrestack J]
   · rw [← Sieve.overEquiv_symm_pullback]
     exact isSeparatedFor_presheafHom_of_hom_ext M N _ _ fun {φ ψ} h ↦ h₂ k h
 
-/-- **Base-change locality for `IsPrestackFor` along a `1`-hypercover.** If `F` is a prestack for
-`J`, `E` is a `J`-`1`-hypercover of `S`, and a presieve `R` on `S` satisfies `IsPrestackFor` after
-pullback of `Sieve.generate R` along every `E.f i` and joint injectivity of restriction after
-pullback along every `E.p₁ k ≫ E.f i`, then `F.IsPrestackFor R`. -/
+/-- *Base-change locality for {name}`IsPrestackFor` along a $`1`-hypercover.* If {lean}`F` is a
+prestack for {lean}`J`, {lean}`E` is a {lean}`J`-$`1`-hypercover of {lean}`S`, and a presieve
+{lean}`R` on {lean}`S` satisfies {name}`IsPrestackFor` after pullback of {lean}`Sieve.generate R`
+along every {lean}`E.f` at $`i` and joint injectivity of restriction after pullback along every
+{lean}`fun i j (k : E.I₁ i j) ↦ E.p₁ k ≫ E.f i`, then {lean}`F.IsPrestackFor R`. -/
 theorem IsPrestackFor.of_pullback {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {R : Presieve S} (E : J.OneHypercover.{t} S)
     (h₁ : ∀ i, F.IsPrestackFor ((Sieve.generate R).pullback (E.f i)).arrows)

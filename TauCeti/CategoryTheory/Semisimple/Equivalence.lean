@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple multiplicities under equivalences
@@ -17,9 +20,10 @@ equivalent presentation.
 
 ## Main results
 
-* `TauCeti.simpleMultiplicities_map_equivalence`: the whole finitely supported multiplicity
+* {forward}`TauCeti.simpleMultiplicities_map_equivalence`: the whole finitely supported multiplicity
   function is transported along an equivalence.
-* `TauCeti.simpleMultiplicities_map_equivalence_apply`: the corresponding pointwise formula.
+* {forward}`TauCeti.simpleMultiplicities_map_equivalence_apply`: the corresponding pointwise
+  formula.
 -/
 
 public section

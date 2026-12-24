@@ -16,34 +16,40 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 import TauCeti.CategoryTheory.Functor.EpiMono
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring with projective modules over preadditive categories
 
-Let `C` be a preadditive category that is essentially small in the universe `w` of the module
-values, `EssentiallySmall.{w} C`; this is the condition under which the coend tensor product on
-`ModCat.{w}` is defined. Tensoring with a projective module then preserves monomorphisms in the
-other variable and, since it also preserves cokernels, preserves homology.
+Let $`C` be a preadditive category that is essentially small in the universe $`w` of the module
+values, {name (full := CategoryTheory.EssentiallySmall)}`EssentiallySmall` in universe $`w` for
+$`C`; this is the condition under which the coend tensor product on
+{forward_lean (ns := TauCeti.ModCat)}`ModCat.{w}` is defined. Tensoring with a projective module
+then preserves monomorphisms in the other variable and, since it also preserves cokernels, preserves
+homology.
 
-Tensoring with a representable computes evaluation (`TauCeti.ModCat.yonedaTensorIso` and
-`TauCeti.ModCat.tensorYonedaIso`), which preserves monomorphisms. The tensor product is a left
-adjoint in each variable (`TauCeti.ModCat.tensorHomRightAdjunction` and
-`TauCeti.ModCat.tensorHomLeftAdjunction`), so it preserves coproducts. Since coproducts of
+Tensoring with a representable computes evaluation ({name}`TauCeti.ModCat.yonedaTensorIso` and
+{name}`TauCeti.ModCat.tensorYonedaIso`), which preserves monomorphisms. The tensor product is a left
+adjoint in each variable ({name}`TauCeti.ModCat.tensorHomRightAdjunction` and
+{name}`TauCeti.ModCat.tensorHomLeftAdjunction`), so it preserves coproducts. Since coproducts of
 monomorphisms of abelian groups are monomorphisms, this passes to the coproduct of the
 representables, a separator of the modules over a small category. A projective module is a
 retract of a coproduct of copies of this separator
-(`CategoryTheory.Functor.preservesMonomorphisms_obj_of_projective`). For an essentially small
+({name}`CategoryTheory.Functor.preservesMonomorphisms_obj_of_projective`). For an essentially small
 category, restriction to a small model preserves the tensor product
-(`CategoryTheory.Equivalence.tensorRestrictIso`, which rests on
-`CategoryTheory.Limits.Cowedge.isColimitOfWhiskerEquivalence`), so the argument applies in the
+({name}`CategoryTheory.Equivalence.tensorRestrictIso`, which rests on
+{name}`CategoryTheory.Limits.Cowedge.isColimitOfWhiskerEquivalence`), so the argument applies in the
 full module-value universe.
 
-The same exactness lifts to the scalar-linear tensor product `TauCeti.ModCat.linearTensor R` over
-an `R`-linear preadditive category, since forgetting the scalar action recovers `tensor`.
+The same exactness lifts to the scalar-linear tensor product
+{name}`TauCeti.ModCat.linearTensor` over an $`R`-linear preadditive category, since forgetting the
+scalar action recovers {forward}`TauCeti.ModCat.tensor`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161,
   Proposition 10.1 and Corollary 10.2.
 -/
 
@@ -94,7 +100,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 open scoped SmallModel
 
 /-- Tensoring with a projective right module preserves monomorphisms of left modules, over a
-preadditive category that is essentially small in the universe `w` of the module values. -/
+preadditive category that is essentially small in the universe $`w` of the module values. -/
 instance preservesMonomorphisms_tensor_obj_of_projective (G : ModCat.{w} Cᵒᵖ) [Projective G] :
     (tensor.obj G).PreservesMonomorphisms := by
   let e := (equivSmallModel.{w} C).symm
@@ -106,7 +112,7 @@ instance preservesMonomorphisms_tensor_obj_of_projective (G : ModCat.{w} Cᵒᵖ
     (e.tensorRestrictIso.app G)
 
 /-- Tensoring with a projective left module preserves monomorphisms of right modules, over a
-preadditive category that is essentially small in the universe `w` of the module values. -/
+preadditive category that is essentially small in the universe $`w` of the module values. -/
 instance preservesMonomorphisms_tensor_flip_obj_of_projective (F : ModCat.{w} C) [Projective F] :
     (tensor.flip.obj F).PreservesMonomorphisms := by
   let e := (equivSmallModel.{w} C).symm
@@ -128,7 +134,8 @@ instance preservesHomology_tensor_flip_obj_of_projective (F : ModCat.{w} C) [Pro
     (tensor.flip.obj F).PreservesHomology :=
   (tensor.flip.obj F).preservesHomology_of_preservesMonos_and_cokernels
 
-/-- Tensoring over an `R`-linear category with a projective right module preserves homology. -/
+/-- Tensoring over an {lean}`R`-linear category with a projective right module preserves homology.
+-/
 instance preservesHomology_linearTensor_obj_of_projective {R : Type*} [Ring R] [Linear R C]
     (G : ModCat.{w} Cᵒᵖ) [Projective G] :
     ((linearTensor (C := C) R).obj G).PreservesHomology := by
@@ -140,7 +147,7 @@ instance preservesHomology_linearTensor_obj_of_projective {R : Type*} [Ring R] [
     (linearTensorForgetIso R).app G
   exact ShortComplex.exact_of_iso (S.mapNatIso he).symm (hS.map (tensor.obj G))
 
-/-- Tensoring over an `R`-linear category with a projective left module preserves homology. -/
+/-- Tensoring over an {lean}`R`-linear category with a projective left module preserves homology. -/
 instance preservesHomology_linearTensor_flip_obj_of_projective {R : Type*} [Ring R] [Linear R C]
     (F : ModCat.{w} C) [Projective F] :
     ((linearTensor (C := C) R).flip.obj F).PreservesHomology := by

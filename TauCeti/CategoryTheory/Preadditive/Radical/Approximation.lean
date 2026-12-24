@@ -11,10 +11,12 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Basic.Finite.Sigma
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite approximations of the categorical radical
 
-For a finite family of objects whose radical morphism spaces into `Y` are finite-dimensional,
+For a finite family of objects whose radical morphism spaces into $`Y` are finite-dimensional,
 one radical morphism from a finite biproduct absorbs every radical morphism from that family.
 Take one copy of each object for each vector of a basis of its radical space. The resulting
 evaluation morphism is the first step in constructing right almost-split morphisms in categories
@@ -24,7 +26,7 @@ the left almost-split construction.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, V.1.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, V.1.
 -/
 
 public section
@@ -63,7 +65,7 @@ theorem exists_jacobsonRadical_biproduct_factorization {ι : Type*} [Finite ι] 
     simpa only [map_sum, map_smul, Submodule.subtype_apply] using
       congrArg (jacobsonRadicalSubmodule k (X i) Y).subtype ((b i).sum_repr g')
 
-/-- A finite family with finite-dimensional radical spaces out of `Y` admits a single radical
+/-- A finite family with finite-dimensional radical spaces out of {lean}`Y` admits a single radical
 morphism through which all those maps factor. Its target is a finite biproduct of copies of
 the given objects. -/
 theorem exists_jacobsonRadical_biproduct_left_factorization {ι : Type*} [Finite ι]

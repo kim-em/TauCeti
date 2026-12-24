@@ -7,52 +7,83 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band-preserving transformations on isomorphisms and automorphisms
 
-Let `bF` and `bG` be `A`-bandings of pseudofunctors `F` and `G`, for one sheaf of abelian groups
-`A`, and let `η : F ⟶ G` be a strong transformation preserving the bands. Write `η_U` for its
-component functor over `U`. Since `η_U` carries band automorphisms to band automorphisms, it is
-compatible with the action of the coefficients `A(U)` on the isomorphisms `x ≅ y` of the fibre
-(`BandedMorphism.map_act`) and leaves their differences unchanged
-(`BandedMorphism.map_difference`). As the action is free, `η_U` is injective on isomorphisms
-(`BandedMorphism.mapIso_injective`), hence faithful when the fibre of `F` over `U` is a groupoid,
-for instance when `F` is a gerbe (`BandedMorphism.faithful`).
+Let $`bF` and $`bG` be $`A`-bandings of pseudofunctors $`F` and $`G`, for one sheaf of abelian
+groups $`A`, and let $`\eta : F \longrightarrow G` be a strong transformation preserving the bands.
+Write $`\eta_U` for its component functor over $`U`. Since $`\eta_U` carries band automorphisms to
+band automorphisms, it is compatible with the action of the coefficients $`A(U)` on the isomorphisms
+$`x \cong y` of the fibre
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_act)}`BandedMorphism.map_act`)
+and leaves their differences unchanged
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_difference)}`BandedMorphism.map_difference`).
+As the action is free, $`\eta_U` is injective on isomorphisms
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.mapIso_injective)}`BandedMorphism.mapIso_injective`),
+hence faithful when the fibre of $`F` over $`U` is a groupoid, for instance when $`F` is a gerbe
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.faithful)}`BandedMorphism.faithful`).
 
-Given an isomorphism `p : x ≅ y` (an anchor; it is data, never inferred from local
-nonemptiness), every isomorphism `q : η_U x ≅ η_U y` has the preimage
-`p • (q - η_U p)` (`BandedMorphism.preimageIso`), independent of the anchor. So `η_U` is a bijection
-`(x ≅ y) ≃ (η_U x ≅ η_U y)` as soon as `x ≅ y` is inhabited (`BandedMorphism.isomEquiv`), and full
-on that pair when the fibre of `G` over `U` is a groupoid
-(`BandedMorphism.hom_surjective_of_anchor`). On automorphisms, `η_U` is the composite of the two
-band identifications (`BandedMorphism.autEquiv`).
+Given an isomorphism $`p : x \cong y` (an anchor; it is data, never inferred from local
+nonemptiness), every isomorphism $`q : \eta_U x \cong \eta_U y` has the preimage
+$`p \cdot (q - \eta_U p)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso)}`BandedMorphism.preimageIso`),
+independent of the anchor. So $`\eta_U` is a bijection
+$`(x \cong y) \simeq (\eta_U x \cong \eta_U y)` as soon as $`x \cong y` is inhabited
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isomEquiv)}`BandedMorphism.isomEquiv`),
+and full on that pair when the fibre of $`G` over $`U` is a groupoid
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.hom_surjective_of_anchor)}`BandedMorphism.hom_surjective_of_anchor`).
+On automorphisms, $`\eta_U` is the composite of the two band identifications
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.autEquiv)}`BandedMorphism.autEquiv`).
 
 Composition of band-preserving transformations is
-`CategoryTheory.Pseudofunctor.BandPreserving.comp`. For the identity transformation the anchored
-inverse is the identity (`BandedMorphism.preimageIso_id`), and for a composite `η ≫ θ` it is the
-anchored inverse of `η` after that of `θ` at the image anchor (`BandedMorphism.preimageIso_comp`);
+{name}`CategoryTheory.Pseudofunctor.BandPreserving.comp`. For the identity transformation the
+anchored inverse is the identity
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_id)}`BandedMorphism.preimageIso_id`),
+and for a composite $`\eta \gg \theta` it is the anchored inverse of $`\eta` after that of $`\theta`
+at the image anchor
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_comp)}`BandedMorphism.preimageIso_comp`);
 the same holds for the bijections on isomorphisms and the equivalences on automorphisms.
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `map_act`, `map_difference`: compatibility with the action and the difference.
-* `mapIso_injective`, `faithful`: injectivity on isomorphisms and faithfulness.
-* `preimageIso`, `map_preimageIso`, `preimageIso_map`, `preimageIso_eq`, `preimageIso_act`: the
-  anchored inverse on isomorphisms.
-* `isomEquiv`: the bijection `(x ≅ y) ≃ (η_U x ≅ η_U y)` given an anchor.
-* `hom_surjective_of_anchor`: fullness on a pair with an anchor.
-* `autEquiv`, `autEquiv_apply`: the multiplicative equivalence `Aut x ≃* Aut (η_U x)`, equal to
-  `η_U.mapAut`.
-* `preimageIso_id`, `preimageIso_comp`, `isomEquiv_id`, `isomEquiv_comp`, `autEquiv_id`,
-  `autEquiv_comp`: the identity transformation and composites.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_act)}`map_act`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_difference)}`map_difference`:
+  compatibility with the action and the difference.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.mapIso_injective)}`mapIso_injective`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.faithful)}`faithful`: injectivity on
+  isomorphisms and faithfulness.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso)}`preimageIso`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_preimageIso)}`map_preimageIso`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_map)}`preimageIso_map`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_eq)}`preimageIso_eq`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_act)}`preimageIso_act`:
+  the anchored inverse on isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isomEquiv)}`isomEquiv`: the
+  bijection $`(x \cong y) \simeq (\eta_U x \cong \eta_U y)` given an anchor.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.hom_surjective_of_anchor)}`hom_surjective_of_anchor`:
+  fullness on a pair with an anchor.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.autEquiv)}`autEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.autEquiv_apply)}`autEquiv_apply`:
+  the multiplicative equivalence $`\operatorname{Aut}(x) \simeq_{*} \operatorname{Aut}(\eta_U(x))`,
+  equal to the map induced by $`\eta_U` on automorphisms ({name}`CategoryTheory.Functor.mapAut`).
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_id)}`preimageIso_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.preimageIso_comp)}`preimageIso_comp`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isomEquiv_id)}`isomEquiv_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isomEquiv_comp)}`isomEquiv_comp`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.autEquiv_id)}`autEquiv_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.autEquiv_comp)}`autEquiv_comp`: the
+  identity transformation and composites.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1 and Lemma 31.3
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1 and Lemma 31.3
 -/
 
 public section
@@ -68,8 +99,8 @@ section BandCompatible
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {A B : Sheaf J AddCommGrpCat.{w}}
 
-/-- A transformation compatible with `φ` carries the action of a coefficient `a` on a local
-morphism to the action of `φ a` on its image. -/
+/-- A transformation compatible with {lean}`φ` carries the action of a coefficient {lean}`a` on a
+local morphism to the action of $`\varphi a` on its image. -/
 lemma BandCompatible.mapPullHom_homAct {bF : F.AbelianBanding J A} (bG : G.AbelianBanding J B)
     (φ : A ⟶ B) (η : StrongTrans F G) [BandCompatible φ bF bG η]
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄ ⦃Y : C⦄
@@ -95,7 +126,7 @@ variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
   (bG : G.AbelianBanding J A) (η : StrongTrans F G) [BandPreserving bF bG η] {U : C}
   {x y : F.obj (.mk (op U))}
 
-/-- **Compatibility with the action.** The component functor `η_U` carries the action of a
+/-- *Compatibility with the action.* The component functor $`\eta_U` carries the action of a
 coefficient on an isomorphism to the action of the same coefficient on its image. -/
 theorem map_act (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     (η.app (.mk (op U))).toFunctor.mapIso (bF.act p a) =
@@ -103,16 +134,16 @@ theorem map_act (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
   ext
   simp [BandPreserving.map_mulEquiv_hom bG η]
 
-/-- **Compatibility with the difference.** The difference of the images of `p` and `q` under `η_U`
-is the difference of `p` and `q`. -/
+/-- *Compatibility with the difference.* The difference of the images of {lean}`p` and {lean}`q`
+under $`\eta_U` is the difference of {lean}`p` and {lean}`q`. -/
 theorem map_difference (p q : x ≅ y) :
     bG.difference ((η.app (.mk (op U))).toFunctor.mapIso p)
         ((η.app (.mk (op U))).toFunctor.mapIso q) = bF.difference p q := by
   rw [AbelianBanding.difference_eq_iff, ← map_act bF bG η, AbelianBanding.act_difference]
 
 include bF bG in
-/-- **Injectivity on isomorphisms.** Isomorphisms with the same image under `η_U` are equal: their
-difference is `1`. -/
+/-- *Injectivity on isomorphisms.* Isomorphisms with the same image under $`\eta_U` are equal: their
+difference is $`1`. -/
 theorem mapIso_injective :
     Function.Injective fun p : x ≅ y ↦ (η.app (.mk (op U))).toFunctor.mapIso p := by
   intro p q h
@@ -122,8 +153,9 @@ theorem mapIso_injective :
   rw [← bF.act_difference p q, ← hd, AbelianBanding.act_one]
 
 include bF bG in
-/-- **Faithfulness.** When the fibre of `F` over `U` is a groupoid, for instance when `F` is a
-gerbe, the component functor `η_U` of a band-preserving transformation is faithful. -/
+/-- *Faithfulness.* When the fibre of {lean}`F` over {lean}`U` is a groupoid, for instance when
+{lean}`F` is a gerbe, the component functor $`\eta_U` of a band-preserving transformation is
+faithful. -/
 theorem faithful [IsGroupoid (F.obj (.mk (op U)))] :
     (η.app (.mk (op U))).toFunctor.Faithful where
   map_injective {x y} f g h := by
@@ -131,8 +163,9 @@ theorem faithful [IsGroupoid (F.obj (.mk (op U)))] :
         (η.app (.mk (op U))).toFunctor.mapIso (asIso g) := Iso.ext (by simpa using h)
     simpa using congrArg Iso.hom (mapIso_injective bF bG η h')
 
-/-- **The anchored inverse on isomorphisms.** Given an isomorphism `p : x ≅ y`, the preimage of
-`q : η_U x ≅ η_U y` is the action on `p` of the difference of `η_U p` and `q`. -/
+/-- *The anchored inverse on isomorphisms.* Given an isomorphism $`p : x \cong y`, the preimage of
+$`q : \eta_U x \cong \eta_U y` is the action on {lean}`p` of the difference of $`\eta_U p` and
+{lean}`q`. -/
 def preimageIso (p : x ≅ y)
     (q : (η.app (.mk (op U))).toFunctor.obj x ≅ (η.app (.mk (op U))).toFunctor.obj y) : x ≅ y :=
   bF.act p (bG.difference ((η.app (.mk (op U))).toFunctor.mapIso p) q)
@@ -144,14 +177,14 @@ theorem preimageIso_def (p : x ≅ y)
       bF.act p (bG.difference ((η.app (.mk (op U))).toFunctor.mapIso p) q) :=
   (rfl)
 
-/-- `η_U` maps the preimage of `q` to `q`. -/
+/-- $`\eta_U` maps the preimage of {lean}`q` to {lean}`q`. -/
 @[simp]
 theorem map_preimageIso (p : x ≅ y)
     (q : (η.app (.mk (op U))).toFunctor.obj x ≅ (η.app (.mk (op U))).toFunctor.obj y) :
     (η.app (.mk (op U))).toFunctor.mapIso (preimageIso bF bG η p q) = q := by
   rw [preimageIso_def, map_act bF bG η, AbelianBanding.act_difference]
 
-/-- The preimage of the image of `q` is `q`. -/
+/-- The preimage of the image of {lean}`q` is {lean}`q`. -/
 @[simp]
 theorem preimageIso_map (p q : x ≅ y) :
     preimageIso bF bG η p ((η.app (.mk (op U))).toFunctor.mapIso q) = q := by
@@ -170,8 +203,9 @@ theorem preimageIso_act (p : x ≅ y)
     preimageIso bF bG η p (bG.act q a) = bF.act (preimageIso bF bG η p q) a :=
   mapIso_injective bF bG η (by simp only [map_preimageIso, map_act bF bG η])
 
-/-- **The anchored bijection on isomorphisms.** Given an isomorphism `p : x ≅ y`, the component
-functor `η_U` is a bijection `(x ≅ y) ≃ (η_U x ≅ η_U y)`, with inverse `preimageIso p`. -/
+/-- *The anchored bijection on isomorphisms.* Given an isomorphism $`p : x \cong y`, the component
+functor $`\eta_U` is a bijection $`(x \cong y) \simeq (\eta_U x \cong \eta_U y)`, with inverse
+{lean}`preimageIso bF bG η p`. -/
 def isomEquiv (p : x ≅ y) :
     (x ≅ y) ≃ ((η.app (.mk (op U))).toFunctor.obj x ≅ (η.app (.mk (op U))).toFunctor.obj y) where
   toFun q := (η.app (.mk (op U))).toFunctor.mapIso q
@@ -195,16 +229,18 @@ theorem isomEquiv_eq (p p' : x ≅ y) : isomEquiv bF bG η p = isomEquiv bF bG �
   Equiv.ext fun _ ↦ rfl
 
 include bF bG in
-/-- **Fullness on an anchored pair.** When the fibre of `G` over `U` is a groupoid and `x ≅ y` is
-inhabited, every morphism `η_U x ⟶ η_U y` is the image of a morphism `x ⟶ y`. -/
+/-- *Fullness on an anchored pair.* When the fibre of {lean}`G` over {lean}`U` is a groupoid and
+$`x \cong y` is inhabited, every morphism $`\eta_U x \longrightarrow \eta_U y` is the image of a
+morphism $`x \longrightarrow y`. -/
 theorem hom_surjective_of_anchor [IsGroupoid (G.obj (.mk (op U)))] (p : x ≅ y) :
     Function.Surjective fun f : x ⟶ y ↦ (η.app (.mk (op U))).toFunctor.map f := by
   intro q
   refine ⟨(preimageIso bF bG η p (asIso q)).hom, ?_⟩
   exact congrArg Iso.hom (map_preimageIso bF bG η p (asIso q))
 
-/-- **Automorphisms.** The composite of the band identifications `Aut x ≃* A(U) ≃* Aut (η_U x)`. It
-is the map `η_U.mapAut` (`BandedMorphism.autEquiv_apply`). -/
+/-- *Automorphisms.* The composite of the band identifications
+$`\operatorname{Aut}(x) \simeq_{*} A(U) \simeq_{*} \operatorname{Aut}(\eta_U(x))`. It is the map
+{lean}`(η.app (.mk (op U))).toFunctor.mapAut` ({forward}`BandedMorphism.autEquiv_apply`). -/
 def autEquiv (x : F.obj (.mk (op U))) : Aut x ≃* Aut ((η.app (.mk (op U))).toFunctor.obj x) :=
   (bF.mulEquiv U x).symm.trans (bG.mulEquiv U ((η.app (.mk (op U))).toFunctor.obj x))
 
@@ -222,7 +258,8 @@ theorem autEquiv_symm_mulEquiv (x : F.obj (.mk (op U))) (a : Multiplicative (A.o
       bF.mulEquiv U x a := by
   rw [MulEquiv.symm_apply_eq, autEquiv_mulEquiv]
 
-/-- The automorphism equivalence is `η_U.mapAut`, by band preservation. -/
+/-- The automorphism equivalence is {lean}`(η.app (.mk (op U))).toFunctor.mapAut`,
+by band preservation. -/
 theorem autEquiv_apply (x : F.obj (.mk (op U))) (g : Aut x) :
     autEquiv bF bG η x g = (η.app (.mk (op U))).toFunctor.mapAut x g := by
   obtain ⟨a, rfl⟩ := (bF.mulEquiv U x).surjective g
@@ -248,7 +285,8 @@ theorem isomEquiv_id (p : x ≅ y) : isomEquiv bF bF (StrongTrans.id F) p = Equi
   -- through this reduction, which is why it cannot be reached by rewriting.
   Equiv.ext fun _ ↦ rfl
 
-/-- For the identity transformation, the anchored inverse of `q` is `q`, for every anchor. -/
+/-- For the identity transformation, the anchored inverse of {lean}`q` is {lean}`q`, for every
+anchor. -/
 @[simp]
 theorem preimageIso_id (p q : x ≅ y) : preimageIso bF bF (StrongTrans.id F) p q = q :=
   -- `q` is its own image under the identity functor (`Cat.Hom.id_toFunctor`) by `rfl`, so this is
@@ -264,8 +302,8 @@ theorem autEquiv_id (x : F.obj (.mk (op U))) :
     -- The identity functor fixes `x` by `rfl` (`Cat.Hom.id_obj`).
     exact autEquiv_mulEquiv bF bF (StrongTrans.id F) x a
 
-/-- **Composites, on isomorphisms.** The anchored bijection of `η ≫ θ` at `p` is that of `η` at
-`p` followed by that of `θ` at `η_U p`. -/
+/-- *Composites, on isomorphisms.* The anchored bijection of $`\eta \gg \theta` at {lean}`p` is that
+of {lean}`η` at {lean}`p` followed by that of {lean}`θ` at $`\eta_U p`. -/
 theorem isomEquiv_comp (η : F ⟶ G) (θ : G ⟶ H) [BandPreserving bF bG η] [BandPreserving bG bH θ]
     (p : x ≅ y) :
     haveI : BandPreserving bF bH (η ≫ θ) := BandPreserving.comp bG η θ
@@ -276,8 +314,9 @@ theorem isomEquiv_comp (η : F ⟶ G) (θ : G ⟶ H) [BandPreserving bF bG η] [
   -- type-checks through these reductions, which is why it cannot be reached by rewriting.
   Equiv.ext fun _ ↦ rfl
 
-/-- **Composites, anchored inverse.** The anchored inverse of `η ≫ θ` at `p` is the anchored
-inverse of `η` at `p` applied to the anchored inverse of `θ` at `η_U p`. -/
+/-- *Composites, anchored inverse.* The anchored inverse of $`\eta \gg \theta` at {lean}`p` is the
+anchored inverse of {lean}`η` at {lean}`p` applied to the anchored inverse of {lean}`θ` at
+$`\eta_U p`. -/
 theorem preimageIso_comp (η : F ⟶ G) (θ : G ⟶ H) [BandPreserving bF bG η]
     [BandPreserving bG bH θ] (p : x ≅ y)
     (q : ((η ≫ θ).app (.mk (op U))).toFunctor.obj x ≅ ((η ≫ θ).app (.mk (op U))).toFunctor.obj y) :
@@ -290,8 +329,8 @@ theorem preimageIso_comp (η : F ⟶ G) (θ : G ⟶ H) [BandPreserving bF bG η]
   -- `rw [Equiv.symm_trans_apply]` fails: the codomains agree only up to `StrongTrans.comp_app`.
   exact Equiv.symm_trans_apply _ _ q
 
-/-- **Composites, on automorphisms.** The equivalence on automorphisms of `η ≫ θ` is that of `η`
-followed by that of `θ`. -/
+/-- *Composites, on automorphisms.* The equivalence on automorphisms of $`\eta \gg \theta` is that
+of {lean}`η` followed by that of {lean}`θ`. -/
 theorem autEquiv_comp (η : F ⟶ G) (θ : G ⟶ H) (x : F.obj (.mk (op U))) :
     autEquiv bF bH (η ≫ θ) x =
       (autEquiv bF bG η x).trans (autEquiv bG bH θ ((η.app (.mk (op U))).toFunctor.obj x)) :=

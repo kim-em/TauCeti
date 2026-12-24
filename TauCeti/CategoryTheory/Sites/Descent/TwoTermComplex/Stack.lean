@@ -7,51 +7,57 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.Equivalence
 public import TauCeti.CategoryTheory.Sites.Descent.TwoTermComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stack `h¹/h⁰` of a presheaf of two-term complexes
+# The stack $`h^1/h^0` of a presheaf of two-term complexes
 
-Let `K : Cᵒᵖ ⥤ Arrow AddCommGrpCat` be a presheaf of two-term complexes `d : E⁰ ⟶ E¹` of abelian
-groups on a site `(C, J)`. Deligne's stack `h¹/h⁰(K) = [E¹/E⁰]` is the stackification of the
-prestack `Pseudofunctor.quotientGroupoid K` of quotient groupoids
-(`CategoryTheory.Pseudofunctor.quotientGroupoidStack`). A morphism `φ : K ⟶ K'` induces a strong
-transformation between these stacks, the stackification of `quotientGroupoidMap φ`
-(`CategoryTheory.Pseudofunctor.quotientGroupoidStackMap`), and a chain homotopy induces an
+Let $`K : C^{\mathrm{op}} \to \operatorname{Arrow}(\operatorname{AddCommGrpCat})` be a presheaf of
+two-term complexes $`d : E^0 \longrightarrow E^1` of abelian groups on a site $`(C, J)`. Deligne's
+stack $`h^1/h^0(K) = [E^1/E^0]` is the stackification of the prestack
+$`\operatorname{quotientGroupoid}(K)` of quotient groupoids
+({forward}`CategoryTheory.Pseudofunctor.quotientGroupoidStack`). A morphism
+$`\varphi : K \longrightarrow K'` induces a strong transformation between these stacks, the
+stackification of $`\operatorname{quotientGroupoidMap}(\varphi)`
+({forward}`CategoryTheory.Pseudofunctor.quotientGroupoidStackMap`), and a chain homotopy induces an
 invertible modification between two such transformations, the stackification of
-`Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`
-(`CategoryTheory.Pseudofunctor.quotientGroupoidStackMapIsoOfHomotopy`).
+{name (full := CategoryTheory.Pseudofunctor.quotientGroupoidMapIsoOfHomotopy)}`Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`
+({forward}`CategoryTheory.Pseudofunctor.quotientGroupoidStackMapIsoOfHomotopy`).
 
 This file proves that a quasi-isomorphism of complexes of sheaves induces an equivalence of the
-stacks `h¹/h⁰`
-(`TauCeti.TwoTermComplex.IsLocalQuasiIso.isEquivalence_quotientGroupoidStackMap_app`).
-Quasi-isomorphisms of complexes of sheaves are tested locally: `φ` is a *local quasi-isomorphism*
-(`TauCeti.TwoTermComplex.IsLocalQuasiIso`) when
+stacks $`h^1/h^0`
+({forward}`TauCeti.TwoTermComplex.IsLocalQuasiIso.isEquivalence_quotientGroupoidStackMap_app`).
+Quasi-isomorphisms of complexes of sheaves are tested locally: $`\varphi` is a _local
+quasi-isomorphism_ ({forward}`TauCeti.TwoTermComplex.IsLocalQuasiIso`) when
 
-* `φ⁰` restricts to a bijection `H⁰ = ker d → ker d'` over every object, and
-* the map `H¹ = E¹ ⧸ range d → E'¹ ⧸ range d'` induced by `φ¹` is locally injective and locally
-  surjective: an element of `E¹(U)` whose image lies in `range d'` lies in `range d` locally on
-  `U`, and every element of `E'¹(U)` is locally congruent modulo `range d'` to an image under
-  `φ¹`.
+* $`\varphi^0` restricts to a bijection $`H^0 = \ker d \to \ker d'` over every object, and
+* the map $`H^1 = E^1 / \operatorname{range} d \to E'^1 / \operatorname{range} d'` induced by
+  $`\varphi^1` is locally injective and locally surjective: an element of $`E^1(U)` whose image lies
+  in $`\operatorname{range} d'` lies in $`\operatorname{range} d` locally on $`U`, and every element
+  of $`E'^1(U)` is locally congruent modulo $`\operatorname{range} d'` to an image under
+  $`\varphi^1`.
 
-For complexes of sheaves these say that `φ` induces isomorphisms of the cohomology sheaves `H⁰`
-and `H¹` (the latter being the sheafification of the presheaf cokernel). A quasi-isomorphism over
-every object is a local quasi-isomorphism
-(`TauCeti.TwoTermComplex.IsLocalQuasiIso.of_isEquivalence`).
+For complexes of sheaves these say that $`\varphi` induces isomorphisms of the cohomology sheaves
+$`H^0` and $`H^1` (the latter being the sheafification of the presheaf cokernel). A
+quasi-isomorphism over every object is a local quasi-isomorphism
+({forward}`TauCeti.TwoTermComplex.IsLocalQuasiIso.of_isEquivalence`).
 
 Over a single object the functor induced by a local quasi-isomorphism need not be an equivalence,
-because `H¹` is only locally surjective. It is fully faithful when `quotientGroupoid K` is a
-prestack: local injectivity on `H¹` together with the bijection on `H⁰` makes the local arrows
-labelled by preimages of a given label unique, so they glue
-(`TauCeti.TwoTermComplex.IsLocalQuasiIso.mem_range_of_apply_mem_range`). The strong transformation
-`quotientGroupoidMap φ` is moreover locally essentially surjective
-(`TauCeti.TwoTermComplex.IsLocalQuasiIso.isLocallyEssSurj_quotientGroupoidMap`). Its
-stackification is therefore an equivalence on every fibre
-(`TauCeti.Stack.isEquivalence_stackificationMap_app`).
+because $`H^1` is only locally surjective. It is fully faithful when
+$`\operatorname{quotientGroupoid}(K)` is a prestack: local injectivity on $`H^1` together with the
+bijection on $`H^0` makes the local arrows labelled by preimages of a given label unique, so they
+glue ({forward}`TauCeti.TwoTermComplex.IsLocalQuasiIso.mem_range_of_apply_mem_range`). The strong
+transformation $`\operatorname{quotientGroupoidMap}(\varphi)` is moreover locally essentially
+surjective ({forward}`TauCeti.TwoTermComplex.IsLocalQuasiIso.isLocallyEssSurj_quotientGroupoidMap`).
+Its stackification is therefore an equivalence on every fibre
+({name}`TauCeti.Stack.isEquivalence_stackificationMap_app`).
 
 ## References
 
-* P. Deligne, *La formule de dualité globale*, SGA 4, Exposé XVIII, §1.4.
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §2,
+* P. Deligne, _La formule de dualité globale_, SGA 4, Exposé XVIII, §1.4.
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §2,
   Proposition 2.1.
 -/
 
@@ -68,19 +74,21 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C]
 
-/-- Deligne's stack `h¹/h⁰(K) = [E¹/E⁰]` of a presheaf `K` of two-term complexes `d : E⁰ ⟶ E¹` of
-abelian groups: the stackification of the prestack of quotient groupoids `quotientGroupoid K`,
-adjoining descent data along `v`-small covering families. It is a stack when every covering sieve
-contains a covering sieve generated by a `v`-small family (`TauCeti.Stack.isStack_stackification`),
-for instance on the big fppf and étale sites of a scheme; `quotientGroupoid K` is a prestack when
-`E⁰` is a sheaf and `E¹` is separated (`Pseudofunctor.isPrestack_quotientGroupoid`). -/
+/-- Deligne's stack $`h^1/h^0(K) = [E^1/E^0]` of a presheaf {lean}`K` of two-term complexes
+$`d : E^0 \longrightarrow E^1` of abelian groups: the stackification of the prestack of quotient
+groupoids {lean}`quotientGroupoid K`, adjoining descent data along $`v`-small covering families. It
+is a stack when every covering sieve contains a covering sieve generated by a $`v`-small family
+({name}`TauCeti.Stack.isStack_stackification`), for instance on the big fppf and étale sites of a
+scheme; {lean}`quotientGroupoid K` is a prestack when $`E^0` is a sheaf and $`E^1` is separated
+({name}`Pseudofunctor.isPrestack_quotientGroupoid`). -/
 abbrev quotientGroupoidStack (K : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}) (J : GrothendieckTopology C)
     [HasPullbacks C] [(quotientGroupoid K).IsPrestack J] :=
   TauCeti.Stack.stackification.{v} J (quotientGroupoid K)
 
 open scoped StrongTrans in
-/-- The strong transformation `h¹/h⁰(K) ⟶ h¹/h⁰(K')` induced by a morphism `φ : K ⟶ K'` of
-presheaves of two-term complexes: the stackification of `quotientGroupoidMap φ`. -/
+/-- The strong transformation $`h^1/h^0(K) \longrightarrow h^1/h^0(K')` induced by a morphism
+$`\varphi : K \longrightarrow K'` of presheaves of two-term complexes: the stackification of
+{lean}`quotientGroupoidMap φ`. -/
 abbrev quotientGroupoidStackMap {K K' : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}} (φ : K ⟶ K')
     (J : GrothendieckTopology C) [HasPullbacks C] [(quotientGroupoid K).IsPrestack J]
     [(quotientGroupoid K').IsPrestack J] :
@@ -88,10 +96,11 @@ abbrev quotientGroupoidStackMap {K K' : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}} (φ
   TauCeti.Stack.stackificationMap.{v} J (quotientGroupoidMap φ)
 
 open scoped StrongTrans in
-/-- A chain homotopy `s` between morphisms `φ ψ : K ⟶ K'` of presheaves of two-term complexes
-induces an invertible modification `quotientGroupoidStackMap φ J ≅ quotientGroupoidStackMap ψ J`
-between the induced strong transformations of the stacks `h¹/h⁰`: the stackification of
-`quotientGroupoidMapIsoOfHomotopy s h₀ h₁`. -/
+/-- A chain homotopy {lean}`s` between morphisms $`\varphi \psi : K \longrightarrow K'` of
+presheaves of two-term complexes induces an invertible modification
+{lean}`quotientGroupoidStackMap φ J ≅ quotientGroupoidStackMap ψ J` between the induced strong
+transformations of the stacks $`h^1/h^0`: the stackification of
+{lean}`quotientGroupoidMapIsoOfHomotopy s h₀ h₁`. -/
 abbrev quotientGroupoidStackMapIsoOfHomotopy {K K' : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}}
     (J : GrothendieckTopology C) [HasPullbacks C] [(quotientGroupoid K).IsPrestack J]
     [(quotientGroupoid K').IsPrestack J] {φ ψ : K ⟶ K'}
@@ -109,24 +118,28 @@ namespace TauCeti.TwoTermComplex
 
 variable {C : Type u} [Category.{v} C] {K K' : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}}
 
-/-- A morphism `φ : K ⟶ K'` of presheaves of two-term complexes `d : E⁰ ⟶ E¹` and
-`d' : E'⁰ ⟶ E'¹` of abelian groups is a *local quasi-isomorphism* for a Grothendieck topology `J`
-if `φ⁰` restricts to a bijection `H⁰ = ker d → ker d'` over every object, and the map
-`H¹ = E¹ ⧸ range d → E'¹ ⧸ range d'` induced by `φ¹` is locally injective and locally surjective
-for `J`. For complexes of sheaves, this says that `φ` induces isomorphisms of the cohomology
-sheaves `H⁰` and `H¹`. -/
+/-- A morphism $`\varphi : K \longrightarrow K'` of presheaves of two-term complexes
+$`d : E^0 \longrightarrow E^1` and $`d' : E'^0 \longrightarrow E'^1` of abelian groups is a _local
+quasi-isomorphism_ for a Grothendieck topology {lean}`J` if $`\varphi^0` restricts to a bijection
+$`H^0 = \ker d \to \ker d'` over every object, and the map
+$`H^1 = E^1 / \operatorname{range} d \to E'^1 / \operatorname{range} d'` induced by $`\varphi^1` is
+locally injective and locally surjective for {lean}`J`. For complexes of sheaves, this says that
+{lean}`φ` induces isomorphisms of the cohomology sheaves $`H^0` and $`H^1`.
+-/
 structure IsLocalQuasiIso (J : GrothendieckTopology C) (φ : K ⟶ K') : Prop where
-  /-- `φ⁰` restricts to a bijection `ker d → ker d'` over every object. -/
+  /-- $`\varphi^0` restricts to a bijection $`\ker d \to \ker d'` over every object. -/
   bijOn_ker (U : Cᵒᵖ) :
     Set.BijOn (φ.app U).left.hom (K.obj U).hom.hom.ker (K'.obj U).hom.hom.ker
-  /-- The map induced on `H¹` is locally injective: if `φ¹ x` lies in `range d'`, then `x` lies
-  in `range d` after restriction along every arrow of a covering sieve. -/
+  /-- The map induced on $`H^1` is locally injective: if $`\varphi^1 x` lies in
+  $`\operatorname{range} d'`, then {lean}`x` lies in $`\operatorname{range} d` after restriction
+  along every arrow of a covering sieve. -/
   exists_covering_mem_range {U : C} (x : (K.obj (op U)).right)
     (hx : (φ.app (op U)).right.hom x ∈ (K'.obj (op U)).hom.hom.range) :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       (K.map f.op).right.hom x ∈ (K.obj (op V)).hom.hom.range
-  /-- The map induced on `H¹` is locally surjective: after restriction along every arrow of a
-  covering sieve, `y` is congruent modulo `range d'` to an image under `φ¹`. -/
+  /-- The map induced on $`H^1` is locally surjective: after restriction along every arrow of a
+  covering sieve, {lean}`y` is congruent modulo $`\operatorname{range} d'` to an image under
+  $`\varphi^1`. -/
   exists_covering_sub_mem_range {U : C} (y : (K'.obj (op U)).right) :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f → ∃ x : (K.obj (op V)).right,
       (K'.map f.op).right.hom y - (φ.app (op V)).right.hom x ∈ (K'.obj (op V)).hom.hom.range
@@ -137,7 +150,7 @@ variable {J : GrothendieckTopology C} {φ : K ⟶ K'}
 
 /-- A morphism of presheaves of two-term complexes which is a quasi-isomorphism over every
 object, that is, induces an equivalence of quotient groupoids over every object
-(`Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`), is a local quasi-isomorphism for
+({name}`Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`), is a local quasi-isomorphism for
 every Grothendieck topology. -/
 theorem of_isEquivalence
     (h : ∀ X, ((quotientGroupoidMap φ).app X).toFunctor.IsEquivalence) : IsLocalQuasiIso J φ where
@@ -162,11 +175,12 @@ theorem of_isEquivalence
     rw [objEquiv_symm_quotientGroupoidMap_app_obj, Equiv.symm_apply_apply] at he
     exact eq_sub_of_add_eq he
 
-/-- **Injectivity on `H¹` globalizes.** If `quotientGroupoid K` is a prestack, for instance if
-`E⁰` is a sheaf and `E¹` is separated, then a local quasi-isomorphism `φ` induces an injection on
-`H¹ = E¹ ⧸ range d` over every object: an element `x` with `φ¹ x ∈ range d'` lies in `range d`.
-Locally `x` is the boundary of a section whose image under `φ⁰` is the restriction of a given
-`a'` with `d' a' = φ¹ x`; such sections are unique, so they glue. -/
+/-- *Injectivity on $`H^1` globalizes.* If {lean}`quotientGroupoid K` is a prestack, for instance if
+$`E^0` is a sheaf and $`E^1` is separated, then a local quasi-isomorphism {lean}`φ` induces an
+injection on $`H^1 = E^1 / \operatorname{range} d` over every object: an element {lean}`x` with
+$`\varphi^1 x \in \operatorname{range} d'` lies in $`\operatorname{range} d`. Locally {lean}`x` is
+the boundary of a section whose image under $`\varphi^0` is the restriction of a given $`a'` with
+$`d' a' = \varphi^1 x`; such sections are unique, so they glue. -/
 theorem mem_range_of_apply_mem_range [(quotientGroupoid K).IsPrestack J]
     (hφ : IsLocalQuasiIso J φ) {U : C} {x : (K.obj (op U)).right}
     (hx : (φ.app (op U)).right.hom x ∈ (K'.obj (op U)).hom.hom.range) :
@@ -213,8 +227,8 @@ theorem mem_range_of_apply_mem_range [(quotientGroupoid K).IsPrestack J]
         simp))
   exact ⟨label ψ, by simpa using apply_label_add ψ⟩
 
-/-- If `quotientGroupoid K` is a prestack, a local quasi-isomorphism `φ` induces fully faithful
-functors between the fibres of the quotient groupoids. -/
+/-- If {lean}`quotientGroupoid K` is a prestack, a local quasi-isomorphism {lean}`φ` induces fully
+faithful functors between the fibres of the quotient groupoids. -/
 def fullyFaithfulQuotientGroupoidMapApp [(quotientGroupoid K).IsPrestack J]
     (hφ : IsLocalQuasiIso J φ) (U : C) :
     ((quotientGroupoidMap φ).app (.mk (op U))).toFunctor.FullyFaithful :=
@@ -223,9 +237,9 @@ def fullyFaithfulQuotientGroupoidMapApp [(quotientGroupoid K).IsPrestack J]
     ⟨(hφ.bijOn_ker _).surjOn, fun _ hx ↦ hφ.mem_range_of_apply_mem_range hx⟩
   .ofFullyFaithful _
 
-/-- A local quasi-isomorphism `φ` induces a locally essentially surjective strong transformation
-between the prestacks of quotient groupoids: an element `y` of `E'¹(U)` is locally isomorphic to
-the image of an element of `E¹`, by an arrow labelled by an element of `E'⁰`. -/
+/-- A local quasi-isomorphism {lean}`φ` induces a locally essentially surjective strong
+transformation between the prestacks of quotient groupoids: an element $`y` of $`E'^1(U)` is locally
+isomorphic to the image of an element of $`E^1`, by an arrow labelled by an element of $`E'^0`. -/
 theorem isLocallyEssSurj_quotientGroupoidMap (hφ : IsLocalQuasiIso J φ) :
     (quotientGroupoidMap φ).IsLocallyEssSurj J where
   exists_covering_lift {U} N := by
@@ -238,10 +252,11 @@ theorem isLocallyEssSurj_quotientGroupoidMap (hφ : IsLocalQuasiIso J φ) :
       -- The two sides restrict along `f.op` and `f.op.toLoc.as`, which is `f.op` by definition.
       rfl)⟩⟩
 
-/-- **Quasi-isomorphism invariance of `h¹/h⁰`.** A local quasi-isomorphism `φ : K ⟶ K'` of
-presheaves of two-term complexes induces an equivalence between the fibres of the stacks
-`h¹/h⁰(K)` and `h¹/h⁰(K')` over every object, provided `quotientGroupoid K` and
-`quotientGroupoid K'` are prestacks and the stackification of the former is a stack. -/
+/-- *Quasi-isomorphism invariance of $`h^1/h^0`.* A local quasi-isomorphism
+$`\varphi : K \longrightarrow K'` of presheaves of two-term complexes induces an equivalence between
+the fibres of the stacks $`h^1/h^0(K)` and $`h^1/h^0(K')` over every object, provided
+{lean}`quotientGroupoid K` and {lean}`quotientGroupoid K'` are prestacks and the stackification of
+the former is a stack. -/
 theorem isEquivalence_quotientGroupoidStackMap_app [HasPullbacks C]
     [(quotientGroupoid K).IsPrestack J] [(quotientGroupoid K').IsPrestack J]
     [(quotientGroupoidStack K J).IsStack J] (hφ : IsLocalQuasiIso J φ) (U : C) :

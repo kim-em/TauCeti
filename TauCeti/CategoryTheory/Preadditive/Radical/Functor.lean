@@ -7,30 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical under full functors and equivalences
 
-A full additive functor `F` carries radical morphisms to radical morphisms. If `F` also
+A full additive functor $`F` carries radical morphisms to radical morphisms. If $`F` also
 reflects isomorphisms, the radical of the source is the pullback of the radical of the target.
-Indeed, every morphism `F.obj Y ⟶ F.obj X` is `F.map g`, and in this case
-`𝟙 - F.map f ≫ F.map g` is invertible exactly when `𝟙 - f ≫ g` is.
+Indeed, every morphism $`F(Y) \longrightarrow F(X)` is $`F(g)`, and in this case
+$`𝟙 - F(f) \gg F(g)` is invertible exactly when $`𝟙 - f \gg g` is.
 
 For an equivalence of categories the same holds for every power of the radical ideal, since the
 pullback along an equivalence commutes with products of arbitrary ideals
-(`TauCeti.MorphismIdeal.comap_mul_of_equivalence`).
+({name}`TauCeti.MorphismIdeal.comap_mul_of_equivalence`).
 
 ## Main results
 
-* `CategoryTheory.Functor.map_mem_jacobsonRadical` shows that full additive functors preserve
-  radical morphisms.
-* `CategoryTheory.Functor.jacobsonRadicalIdeal_le_kerIdeal` shows that such a functor kills the
-  radical if the target has zero radical.
-* `CategoryTheory.Functor.jacobsonRadicalIdeal_comap` identifies the source radical with the
-  pullback of the target radical when the functor also reflects isomorphisms.
-* `CategoryTheory.Equivalence.jacobsonRadicalIdeal_pow_comap`: an equivalence carries each power
-  of the radical ideal to the corresponding power, by
-  `TauCeti.MorphismIdeal.comap_mul_of_equivalence` for products of arbitrary ideals.
+* {forward}`CategoryTheory.Functor.map_mem_jacobsonRadical` shows that full additive functors
+  preserve radical morphisms.
+* {forward}`CategoryTheory.Functor.jacobsonRadicalIdeal_le_kerIdeal` shows that such a functor kills
+  the radical if the target has zero radical.
+* {forward}`CategoryTheory.Functor.jacobsonRadicalIdeal_comap` identifies the source radical with
+  the pullback of the target radical when the functor also reflects isomorphisms.
+* {forward}`CategoryTheory.Equivalence.jacobsonRadicalIdeal_pow_comap`: an equivalence carries each
+  power of the radical ideal to the corresponding power, by
+  {name}`TauCeti.MorphismIdeal.comap_mul_of_equivalence` for products of arbitrary ideals.
 -/
 
 public section
@@ -87,7 +90,7 @@ theorem Functor.jacobsonRadicalIdeal_comap (F : C ⥤ D) [F.Additive] [F.Full]
   rw [MorphismIdeal.mem_comap_hom, jacobsonRadicalIdeal_hom, jacobsonRadicalIdeal_hom,
     F.map_mem_jacobsonRadical_iff]
 
-/-- **An equivalence carries each power of the radical ideal to the corresponding power.** -/
+/-- *An equivalence carries each power of the radical ideal to the corresponding power.* -/
 @[simp]
 theorem Equivalence.jacobsonRadicalIdeal_pow_comap (e : C ≌ D) [e.functor.Additive] (n : ℕ) :
     (jacobsonRadicalIdeal D ^ n).comap e.functor = jacobsonRadicalIdeal C ^ n := by

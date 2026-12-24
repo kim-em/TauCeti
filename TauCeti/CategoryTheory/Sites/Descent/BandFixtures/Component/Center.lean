@@ -11,33 +11,48 @@ public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.CategoryTheory.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a disjoint union of copies of a one-object groupoid
 
-Let `G` be a commutative group and `I` a type. The groupoid `Discrete I × SingleObj G` is a
-disjoint union, indexed by `I`, of copies of the one-object groupoid of `G`. A profile
-`a : I → G` gives the central endomorphism of its identity functor acting by `a i` on the object
-`(i, ⋆)` (`BandFixtures.componentCenter`); it is a unit of the categorical centre, with inverse the
-pointwise inverse profile (`BandFixtures.componentCenterUnit`), and every centre unit arises from a
-unique profile: the units of the centre are the profiles (`BandFixtures.componentCenterEquiv`).
-For a single copy, a coefficient `g` is the central endomorphism of `SingleObj G` acting by `g`
-(`BandFixtures.singleCenter`), a unit of the centre with inverse `g⁻¹`
-(`BandFixtures.singleCenterUnit`).
+Let $`G` be a commutative group and $`I` a type. The groupoid
+{forward_lean (ns := CategoryTheory.Pseudofunctor.BandFixtures)}`Discrete I × SingleObj G` is a
+disjoint union, indexed by $`I`, of copies of the one-object groupoid of $`G`. A profile
+$`a : I \to G` gives the central endomorphism of its identity functor acting by $`a(i)` on the
+object $`(i, \star)`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenter)}`BandFixtures.componentCenter`);
+it is a unit of the categorical centre, with inverse the pointwise inverse profile
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenterUnit)}`BandFixtures.componentCenterUnit`),
+and every centre unit arises from a unique profile: the units of the centre are the profiles
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenterEquiv)}`BandFixtures.componentCenterEquiv`).
+For a single copy, a coefficient $`g` is the central endomorphism of
+{forward_lean (ns := CategoryTheory.Pseudofunctor.BandFixtures)}`SingleObj G` acting by $`g`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.singleCenter)}`BandFixtures.singleCenter`),
+a unit of the centre with inverse $`g^{-1}`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.singleCenterUnit)}`BandFixtures.singleCenterUnit`).
 
 These are the fibres of the constant pseudofunctors used to test central sections of gerbes: for
-`I = Bool` the profile `(1, 2)` of `C₃` acts differently on the two components, so no single
-coefficient represents it.
+{forward_lean}`I = Bool` the profile $`(1, 2)` of $`C_3` acts differently on the two components, so
+no single coefficient represents it.
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.BandFixtures`:
+In the namespace CategoryTheory.Pseudofunctor.BandFixtures:
 
-* `singleCenter g`, `singleCenterUnit g`: a coefficient as a central endomorphism and a central
-  unit of `SingleObj G`.
-* `componentCenter a`: the central endomorphism with component `(𝟙, a i)` at `(i, ⋆)`.
-* `componentCenterUnit a`: the corresponding unit of the centre.
-* `componentCenterEquiv I G : (I → G) ≃* (CatCenter (Discrete I × SingleObj G))ˣ`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.singleCenter)}`singleCenter` $`g`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.singleCenterUnit)}`singleCenterUnit`
+  $`g`: a coefficient as a central endomorphism and a central unit of
+  {forward_lean (ns := CategoryTheory.Pseudofunctor.BandFixtures)}`SingleObj G`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenter)}`componentCenter`
+  $`a`: the central endomorphism with component $`(\mathbb{1}, a(i))` at $`(i, \star)`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenterUnit)}`componentCenterUnit`
+  $`a`: the corresponding unit of the centre.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.componentCenterEquiv)}`componentCenterEquiv`
+  $`I` $`G`: the multiplicative isomorphism
+  $`(I \to G) \simeq_{*} \operatorname{CatCenter}(\operatorname{Discrete} I \times \operatorname{SingleObj} G)^\times`.
 
 ## References
 
@@ -61,8 +76,8 @@ variable [CommMonoid G]
 
 -- Exposed so that central sections of one-object diagrams can be compared with it by unfolding
 -- `MonCat.toCat`.
-/-- A coefficient `g` of a commutative monoid `G` as a natural endomorphism of the identity functor
-of `SingleObj G`. It is natural because `G` is commutative. -/
+/-- A coefficient {lean}`g` of a commutative monoid {lean}`G` as a natural endomorphism of the
+identity functor of {lean}`SingleObj G`. It is natural because {lean}`G` is commutative. -/
 @[expose] def singleCenter (g : G) : CatCenter (SingleObj G) :=
   .of
     { app _ := (g : SingleObj.star G ⟶ SingleObj.star G)
@@ -81,9 +96,9 @@ theorem singleCenter_mul (g h : G) : singleCenter (g * h) = singleCenter g * sin
 theorem singleCenter_one : singleCenter (1 : G) = 1 :=
   CatCenter.ext _ _ fun _ ↦ rfl
 
-/-- The **centre of a profile** `a : I → G`: the natural endomorphism of the identity of
-`Discrete I × SingleObj G` with component `(𝟙, a i)` at an object over the label `i`. It is natural
-because `G` is commutative. -/
+/-- The *centre of a profile* $`a : I \to G`: the natural endomorphism of the identity of
+{lean}`Discrete I × SingleObj G` with component $`(\mathbb{1}, a(i))` at an object over the label
+$`i`. It is natural because {lean}`G` is commutative. -/
 def componentCenter (a : I → G) : CatCenter (Discrete I × SingleObj G) :=
   .of
     { app x := (𝟙 x.1, (a x.1.as : SingleObj.star G ⟶ SingleObj.star G))
@@ -95,12 +110,13 @@ def componentCenter (a : I → G) : CatCenter (Discrete I × SingleObj G) :=
         simp only [Functor.id_obj, Functor.id_map, prod_comp, SingleObj.comp_as_mul]
         exact mul_comm _ _ }
 
-/-- The component of the centre of a profile at an object over the label `i` is `(𝟙, a i)`. -/
+/-- The component of the centre of a profile at an object over the label $`i` is
+$`(\mathbb{1}, a(i))`. -/
 theorem componentCenter_app (a : I → G) (x : Discrete I × SingleObj G) :
     (componentCenter a).app x = (𝟙 x.1, (a x.1.as : SingleObj.star G ⟶ SingleObj.star G)) :=
   (rfl)
 
-/-- The group component of the centre of a profile at an object over `i` is `a i`. -/
+/-- The group component of the centre of a profile at an object over $`i` is $`a(i)`. -/
 @[simp]
 theorem componentCenter_app_snd (a : I → G) (x : Discrete I × SingleObj G) :
     ((componentCenter a).app x).2 = (a x.1.as : SingleObj.star G ⟶ SingleObj.star G) :=
@@ -126,8 +142,8 @@ section CommGroup
 variable [CommGroup G]
 
 -- Exposed for the same reason as `singleCenter`.
-/-- A coefficient `g` of a commutative group `G` as a unit of the categorical centre of
-`SingleObj G`, with inverse coefficient `g⁻¹`. -/
+/-- A coefficient {lean}`g` of a commutative group {lean}`G` as a unit of the categorical centre of
+{lean}`SingleObj G`, with inverse coefficient $`g^{-1}`. -/
 @[expose] def singleCenterUnit (g : G) : (CatCenter (SingleObj G))ˣ :=
   MonoidHom.toHomUnits
     { toFun := singleCenter, map_one' := singleCenter_one, map_mul' := singleCenter_mul } g
@@ -136,11 +152,11 @@ variable [CommGroup G]
 theorem val_singleCenterUnit (g : G) : (singleCenterUnit g).val = singleCenter g :=
   (rfl)
 
-/-- The inverse of the central unit of `g` is the central endomorphism of `g⁻¹`. -/
+/-- The inverse of the central unit of {lean}`g` is the central endomorphism of $`g^{-1}`. -/
 theorem val_inv_singleCenterUnit (g : G) : (singleCenterUnit g)⁻¹.val = singleCenter g⁻¹ :=
   (rfl)
 
-/-- The inverse of the central unit of `g` is the central unit of `g⁻¹`. -/
+/-- The inverse of the central unit of {lean}`g` is the central unit of $`g^{-1}`. -/
 @[simp]
 theorem singleCenterUnit_inv (g : G) : (singleCenterUnit g)⁻¹ = singleCenterUnit g⁻¹ :=
   Units.ext (val_inv_singleCenterUnit g)
@@ -154,7 +170,7 @@ theorem singleCenterUnit_mul (g h : G) :
 theorem singleCenterUnit_one : singleCenterUnit (1 : G) = 1 :=
   Units.ext singleCenter_one
 
-/-- The **centre unit of a profile** `a`, with inverse the centre of the pointwise inverse
+/-- The *centre unit of a profile* {lean}`a`, with inverse the centre of the pointwise inverse
 profile. -/
 def componentCenterUnit (a : I → G) : (CatCenter (Discrete I × SingleObj G))ˣ :=
   MonoidHom.toHomUnits
@@ -186,8 +202,9 @@ theorem componentCenterUnit_one : componentCenterUnit (1 : I → G) = 1 :=
   Units.ext componentCenter_one
 
 variable (I G) in
-/-- **The centre units of `Discrete I × SingleObj G` are the profiles** `I → G`, for a commutative
-group `G`. The inverse reads the group component of a centre unit at each object `(i, ⋆)`. -/
+/-- *The centre units of {lean}`Discrete I × SingleObj G` are the profiles* $`I \to G`, for a
+commutative group {lean}`G`. The inverse reads the group component of a centre unit at each object
+$`(i, \star)`. -/
 def componentCenterEquiv : (I → G) ≃* (CatCenter (Discrete I × SingleObj G))ˣ where
   toFun := componentCenterUnit
   invFun z i := (z.val.app (⟨i⟩, SingleObj.star G)).2
@@ -200,7 +217,7 @@ theorem componentCenterEquiv_apply (a : I → G) :
     componentCenterEquiv I G a = componentCenterUnit a :=
   (rfl)
 
-/-- The inverse of `componentCenterEquiv` reads the group component at `(i, ⋆)`. -/
+/-- The inverse of {name}`componentCenterEquiv` reads the group component at $`(i, \star)`. -/
 @[simp]
 theorem componentCenterEquiv_symm_apply (z : (CatCenter (Discrete I × SingleObj G))ˣ) (i : I) :
     (componentCenterEquiv I G).symm z i = (z.val.app (⟨i⟩, SingleObj.star G)).2 :=

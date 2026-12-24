@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.VonNeumannRegular
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Von Neumann regular preadditive categories
 
@@ -38,8 +40,8 @@ namespace IsVonNeumannRegularCategory
 variable {C : Type u} [Category.{v} C]
 variable [Preadditive C] [IsVonNeumannRegularCategory C]
 
-/-- A finite row `β` in a von Neumann regular category admits an endomorphism of its
-common source, of the form `∑ j, β j ≫ γ j`, that acts as the identity on the row. -/
+/-- A finite row {lean}`β` in a von Neumann regular category admits an endomorphism of its
+common source, of the form $`\sum_j \beta_j \gg \gamma_j`, that acts as the identity on the row. -/
 theorem exists_sum_comp_comp_eq_self {X : C} {n : ℕ} {Y : Fin n → C}
     (β : ∀ j, X ⟶ Y j) : ∃ γ : ∀ j, Y j ⟶ X, ∀ k, (∑ j, β j ≫ γ j) ≫ β k = β k := by
   induction n with
@@ -86,7 +88,7 @@ namespace IsVonNeumannRegularCategory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- **A category with zero radical and semisimple endomorphism rings is von Neumann regular.** -/
+/-- *A category with zero radical and semisimple endomorphism rings is von Neumann regular.* -/
 theorem of_jacobsonRadicalIdeal_eq_bot
     (h : jacobsonRadicalIdeal C = ⊥) [∀ X : C, IsSemisimpleRing (End X)] :
     IsVonNeumannRegularCategory C where

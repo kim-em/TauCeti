@@ -18,33 +18,38 @@ public import TauCeti.CategoryTheory.Sites.Limits
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.CategoryTheory.Sites.LocallyConstant.Basic
 import TauCeti.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of locally constant sheaves of modules
 
-Let `(C, J)` be a site and `Λ` a ring. A sheaf of `Λ`-modules is locally constant of finite type
-if it is locally isomorphic to the constant sheaf on a finitely generated `Λ`-module
-(`CategoryTheory.Sheaf.IsLocallyConstantIn J fun M ↦ Module.Finite Λ M`).
+Let $`(C, J)` be a site and $`\Lambda` a ring. A sheaf of $`\Lambda`-modules is locally constant of
+finite type if it is locally isomorphic to the constant sheaf on a finitely generated
+$`\Lambda`-module ({name}`CategoryTheory.Sheaf.IsLocallyConstantIn` for the property
+{name}`Module.Finite` of modules).
 
 The key point is that a morphism between such sheaves is locally constant as well: locally, up to
 isomorphisms of its source and target, it is the constant morphism on a linear map of finitely
-generated modules (`CategoryTheory.Sheaf.locallyConstantMapSieve`,
-`CategoryTheory.Sheaf.IsLocallyConstantIn.locallyConstantMapSieve_mem`). Indeed, a morphism `ψ`
-out of a sheaf that is locally constant on `M` is determined, over an object `Y`, by the images of
-the constant sections `m : M` over `Y` (`CategoryTheory.Sheaf.hom_app_eq_of_comp_app_eq`); since
-`M` is finitely generated, these images are locally constant sections, given by a linear map
-`M ⟶ N` (`CategoryTheory.Presheaf.exists_mem_comp_app_eq`).
+generated modules ({forward}`CategoryTheory.Sheaf.locallyConstantMapSieve`,
+{forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.locallyConstantMapSieve_mem`). Indeed, a morphism
+$`\psi` out of a sheaf that is locally constant on $`M` is determined, over an object $`Y`, by the
+images of the constant sections $`m : M` over $`Y`
+({forward}`CategoryTheory.Sheaf.hom_app_eq_of_comp_app_eq`); since $`M` is finitely generated, these
+images are locally constant sections, given by a linear map $`M \longrightarrow N`
+({forward}`CategoryTheory.Presheaf.exists_mem_comp_app_eq`).
 
-Consequently kernels and cokernels of morphisms of sheaves of `Λ`-modules that are locally
-constant of finite type are again locally constant of finite type, for kernels when `Λ` is
-Noetherian (`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`,
-`CategoryTheory.Sheaf.IsLocallyConstantIn.cokernel`). The cokernel statement assumes that
-restricting sheaves to the slices `Over Y` preserves cokernels, which holds on the small étale site
-of a scheme.
+Consequently kernels and cokernels of morphisms of sheaves of $`\Lambda`-modules that are locally
+constant of finite type are again locally constant of finite type, for kernels when $`\Lambda` is
+Noetherian ({forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.kernel`,
+{forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.cokernel`). The cokernel statement assumes that
+restricting sheaves to the slices {name}`CategoryTheory.Over` $`Y` preserves cokernels, which holds
+on the small étale site of a scheme.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.64, Locally constant sheaves.
 -/
 
@@ -60,10 +65,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {Λ : Type w
 
 namespace Presheaf
 
-/-- **Morphisms between locally constant presheaves are locally constant.** Let `p : M ⟶ F` and
-`q : N ⟶ G` be morphisms from constant presheaves of `Λ`-modules, with `M` finitely generated and
-`q` locally bijective. Then every morphism `ψ : F ⟶ G` is locally, over the members of a covering
-sieve of `Y`, given on the sections `p m` by a linear map `g : M ⟶ N`. -/
+/-- *Morphisms between locally constant presheaves are locally constant.* Let
+$`p : M \longrightarrow F` and $`q : N \longrightarrow G` be morphisms from constant presheaves of
+{lean}`Λ`-modules, with {lean}`M` finitely generated and {lean}`q` locally bijective. Then every
+morphism $`\psi : F \longrightarrow G` is locally, over the members of a covering sieve of
+{lean}`Y`, given on the sections $`p(m)` by a linear map $`g : M \longrightarrow N`. -/
 theorem exists_mem_comp_app_eq {M N : ModuleCat.{w} Λ} [Module.Finite Λ M]
     {F G : Cᵒᵖ ⥤ ModuleCat.{w} Λ} (p : (Functor.const Cᵒᵖ).obj M ⟶ F)
     (q : (Functor.const Cᵒᵖ).obj N ⟶ G) [Presheaf.IsLocallySurjective J q]
@@ -114,10 +120,11 @@ namespace Sheaf
 
 section Local
 
-/-- **Morphisms out of locally constant sheaves are determined by constant sections.** Let
-`p : M ⟶ F` be a locally surjective morphism from the constant presheaf on a `Λ`-module `M` to a
-sheaf `F`, and let `a b : F ⟶ H` be morphisms of sheaves that agree on the sections `p m` over `Y`.
-Then `a` and `b` agree over every object mapping to `Y`. -/
+/-- *Morphisms out of locally constant sheaves are determined by constant sections.* Let
+$`p : M \longrightarrow F` be a locally surjective morphism from the constant presheaf on a
+{lean}`Λ`-module {lean}`M` to a sheaf {lean}`F`, and let $`a b : F \longrightarrow H` be morphisms
+of sheaves that agree on the sections $`p(m)` over {lean}`Y`. Then {lean}`a` and {lean}`b` agree
+over every object mapping to {lean}`Y`. -/
 theorem hom_app_eq_of_comp_app_eq {M : ModuleCat.{w} Λ} {F H : Sheaf J (ModuleCat.{w} Λ)}
     (p : (Functor.const Cᵒᵖ).obj M ⟶ F.obj) [Presheaf.IsLocallySurjective J p] {a b : F ⟶ H}
     {Y : C} (h : p.app (op Y) ≫ a.hom.app (op Y) = p.app (op Y) ≫ b.hom.app (op Y))
@@ -141,10 +148,11 @@ section Constant
 
 variable [HasWeakSheafify J (ModuleCat.{w} Λ)] [J.WEqualsLocallyBijective (ModuleCat.{w} Λ)]
 
-/-- **Morphisms between constant sheaves are locally constant.** Let `φ : F ⟶ G` be a morphism of
-sheaves of `Λ`-modules whose restrictions to `Over Y` are isomorphic to the restrictions of the
-constant sheaves on `M` and `N`, with `M` finitely generated. Over the members of a covering sieve
-of `Y`, `φ` is, up to these isomorphisms, the constant morphism on a linear map `g : M ⟶ N`. -/
+/-- *Morphisms between constant sheaves are locally constant.* Let $`\varphi : F \longrightarrow G`
+be a morphism of sheaves of {lean}`Λ`-modules whose restrictions to {lean}`Over Y` are isomorphic to
+the restrictions of the constant sheaves on {lean}`M` and {lean}`N`, with {lean}`M` finitely
+generated. Over the members of a covering sieve of {lean}`Y`, {lean}`φ` is, up to these
+isomorphisms, the constant morphism on a linear map $`g : M \longrightarrow N`. -/
 theorem exists_mem_overPullback_map_eq_of_iso {F G : Sheaf J (ModuleCat.{w} Λ)} (φ : F ⟶ G)
     {Y : C} {M N : ModuleCat.{w} Λ} [Module.Finite Λ M]
     (eF : F.over Y ≅ ((constantSheaf J (ModuleCat.{w} Λ)).obj M).over Y)
@@ -180,9 +188,9 @@ theorem exists_mem_overPullback_map_eq_of_iso {F G : Sheaf J (ModuleCat.{w} Λ)}
   -- The terms now agree; the stated objects differ by unfolding `Functor.const` and `Sheaf.over`.
   exact hη
 
-/-- The sieve of morphisms `Y ⟶ X` over which a morphism `φ : F ⟶ G` of sheaves of `Λ`-modules is,
-up to isomorphisms of its source and target, the constant morphism on a linear map of finitely
-generated `Λ`-modules. -/
+/-- The sieve of morphisms $`Y \longrightarrow X` over which a morphism
+$`\varphi : F \longrightarrow G` of sheaves of {lean}`Λ`-modules is, up to isomorphisms of its
+source and target, the constant morphism on a linear map of finitely generated {lean}`Λ`-modules. -/
 def locallyConstantMapSieve {F G : Sheaf J (ModuleCat.{w} Λ)} (φ : F ⟶ G) (X : C) : Sieve X where
   arrows Y _ := ∃ (M N : ModuleCat.{w} Λ) (_ : Module.Finite Λ M) (_ : Module.Finite Λ N)
     (g : M ⟶ N) (eF : F.over Y ≅ ((constantSheaf J (ModuleCat.{w} Λ)).obj M).over Y)
@@ -214,17 +222,17 @@ lemma locallyConstantMapSieve_apply {F G : Sheaf J (ModuleCat.{w} Λ)} (φ : F �
   Iff.rfl
 
 omit [J.WEqualsLocallyBijective (ModuleCat.{w} Λ)] in
-/-- Whether a morphism is constant over `Y ⟶ X` does not depend on `X`, so these sieves are
-stable under pullback. -/
+/-- Whether a morphism is constant over $`Y \longrightarrow X` does not depend on {lean}`X`, so
+these sieves are stable under pullback. -/
 @[simp]
 lemma pullback_locallyConstantMapSieve {F G : Sheaf J (ModuleCat.{w} Λ)} (φ : F ⟶ G) {X Z : C}
     (g : Z ⟶ X) : (locallyConstantMapSieve φ X).pullback g = locallyConstantMapSieve φ Z :=
   Sieve.ext fun _ _ ↦ Iff.rfl
 
-/-- **Morphisms of locally constant sheaves are locally constant.** A morphism between sheaves of
-`Λ`-modules that are locally constant of finite type is, locally on the site and up to
+/-- *Morphisms of locally constant sheaves are locally constant.* A morphism between sheaves of
+{lean}`Λ`-modules that are locally constant of finite type is, locally on the site and up to
 isomorphisms of its source and target, the constant morphism on a linear map of finitely
-generated `Λ`-modules. -/
+generated {lean}`Λ`-modules. -/
 theorem IsLocallyConstantIn.locallyConstantMapSieve_mem {F G : Sheaf J (ModuleCat.{w} Λ)}
     (hF : F.IsLocallyConstantIn J fun M : ModuleCat.{w} Λ ↦ Module.Finite Λ M)
     (hG : G.IsLocallyConstantIn J fun M : ModuleCat.{w} Λ ↦ Module.Finite Λ M) (φ : F ⟶ G)
@@ -244,9 +252,9 @@ section Closure
 
 variable [J.WEqualsLocallyBijective (ModuleCat.{w} Λ)]
 
-/-- **Kernels of locally constant sheaves.** Over a Noetherian ring `Λ`, the kernel of a morphism
-between sheaves of `Λ`-modules that are locally constant of finite type is locally constant of
-finite type. -/
+/-- *Kernels of locally constant sheaves.* Over a Noetherian ring {lean}`Λ`, the kernel of a
+morphism between sheaves of {lean}`Λ`-modules that are locally constant of finite type is locally
+constant of finite type. -/
 theorem IsLocallyConstantIn.kernel [HasSheafify J (ModuleCat.{w} Λ)] [IsNoetherianRing Λ]
     {F G : Sheaf J (ModuleCat.{w} Λ)}
     (hF : F.IsLocallyConstantIn J fun M : ModuleCat.{w} Λ ↦ Module.Finite Λ M)
@@ -262,9 +270,9 @@ theorem IsLocallyConstantIn.kernel [HasSheafify J (ModuleCat.{w} Λ)] [IsNoether
       (J.overPullback (ModuleCat.{w} Λ) Y).mapIso
         (PreservesKernel.iso (constantSheaf J (ModuleCat.{w} Λ)) g).symm⟩⟩
 
-/-- **Cokernels of locally constant sheaves.** If restricting sheaves to the slices `Over Y`
-preserves cokernels, the cokernel of a morphism between sheaves of `Λ`-modules that are locally
-constant of finite type is locally constant of finite type. -/
+/-- *Cokernels of locally constant sheaves.* If restricting sheaves to the slices
+{name}`CategoryTheory.Over` $`Y` preserves cokernels, the cokernel of a morphism between sheaves of
+{lean}`Λ`-modules that are locally constant of finite type is locally constant of finite type. -/
 theorem IsLocallyConstantIn.cokernel [HasWeakSheafify J (ModuleCat.{w} Λ)]
     [∀ Y : C, PreservesColimitsOfShape WalkingParallelPair (J.overPullback (ModuleCat.{w} Λ) Y)]
     {F G : Sheaf J (ModuleCat.{w} Λ)}

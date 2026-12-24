@@ -10,23 +10,28 @@ public import TauCeti.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 public import TauCeti.CategoryTheory.Sites.Descent.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stacks transported along equivalences of their fibres
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and let `e U : F(U) ≌ P U` be equivalences
-of categories, whose objects and morphisms may live in other universes than those of the fibres of
-`F`. The transported pseudofunctor `F.transport e` (`CategoryTheory.Pseudofunctor.transport`) is
-a stack for a Grothendieck topology `J` if and only if `F` is
-(`CategoryTheory.Pseudofunctor.isStack_transport_iff`), and likewise for prestacks
-(`CategoryTheory.Pseudofunctor.isPrestack_transport_iff`).
+Let $`F \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \operatorname{Cat}` be a
+pseudofunctor and let $`e(U) \colon F(U) \simeq P(U)` be equivalences of categories, whose objects
+and morphisms may live in other universes than those of the fibres of $`F`. The transported
+pseudofunctor $`\operatorname{transport}(F, e)` ({name}`CategoryTheory.Pseudofunctor.transport`) is
+a stack for a Grothendieck topology $`J` if and only if $`F` is
+({forward}`CategoryTheory.Pseudofunctor.isStack_transport_iff`), and likewise for prestacks
+({forward}`CategoryTheory.Pseudofunctor.isPrestack_transport_iff`).
 
-Strong transformations only relate pseudofunctors with values in the same `Cat.{v, u}`, so the
-proof compares the lifts `F.ulift` and `(F.transport e).ulift`
-(`CategoryTheory.Pseudofunctor.ulift`) to the common universes: the equivalences `e U` give a
-strong transformation between them whose components are equivalences, and
-`CategoryTheory.Pseudofunctor.isStack_iff_of_isEquivalence` and
-`CategoryTheory.Pseudofunctor.isStack_ulift_iff` apply.
+Strong transformations only relate pseudofunctors with values in the same
+{forward_lean (ns := CategoryTheory.Pseudofunctor.transport)}`Cat.{v, u}`, so the proof compares the
+lifts $`\operatorname{ulift}(F)` and $`\operatorname{ulift}(\operatorname{transport}(F, e))`
+({name}`CategoryTheory.Pseudofunctor.ulift`) to the common universes: the equivalences $`e(U)` give
+a strong transformation between them whose components are equivalences, and
+{name}`CategoryTheory.Pseudofunctor.isStack_iff_of_isEquivalence` and
+{name}`CategoryTheory.Pseudofunctor.isStack_ulift_iff` apply.
 -/
 
 public section
@@ -42,16 +47,17 @@ variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
 
 namespace transport
 
-/-- The equivalence between the fibres of the lifts of `F` and of `F.transport e` to common
-universes, from `e`. -/
+/-- The equivalence between the fibres of the lifts of {lean}`F` and of {lean}`F.transport e` to
+common universes, from {lean}`e`. -/
 private abbrev uliftEquivalence (U : LocallyDiscrete Cᵒᵖ) :
     CategoryTheory.Equivalence ((F.ulift.{v'', u''}).obj U)
       (((F.transport e).ulift.{v', u'}).obj U) :=
   (ulift.equivalence F U).symm.trans
     ((transport.equivalence F e U).trans (ulift.equivalence (F.transport e) U))
 
-/-- The naturality isomorphisms of `uliftStrongTrans`: the unit of `e` inserted between the
-pullback functor of `F` and the equivalence `e`. -/
+/-- The naturality isomorphisms of
+{forward}`CategoryTheory.Pseudofunctor.transport.uliftStrongTrans`: the unit of {lean}`e` inserted
+between the pullback functor of {lean}`F` and the equivalence {lean}`e`. -/
 private def uliftNatIso {U V : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V) :
     (F.ulift.{v'', u''}.map f).toFunctor ⋙ (uliftEquivalence F e V).functor ≅
       (uliftEquivalence F e U).functor ⋙ ((F.transport e).ulift.{v', u'}.map f).toFunctor :=
@@ -62,9 +68,10 @@ private def uliftNatIso {U V : LocallyDiscrete Cᵒᵖ} (f : U ⟶ V) :
       ((F.map f).toFunctor ⋙ (transport.equivalence F e V).functor ⋙
         (ulift.equivalence (F.transport e) V).functor))
 
-/-- The unit law of `uliftStrongTrans`, componentwise and before lifting the universes: the unit
-isomorphism of `F.transport e` at the image of `y`, after the unit of `e`, is the image of the
-unit isomorphism of `F` at `y`. -/
+/-- The unit law of {forward}`CategoryTheory.Pseudofunctor.transport.uliftStrongTrans`,
+componentwise and before lifting the universes: the unit isomorphism of {lean}`F.transport e` at the
+image of {lean}`y`, after the unit of {lean}`e`, is the image of the unit isomorphism of {lean}`F`
+at {lean}`y`. -/
 private lemma map_unit_comp_mapId'_hom (U : LocallyDiscrete Cᵒᵖ) (y : F.obj U) :
     (transport.equivalence F e U).functor.map
         ((F.map (𝟙 U)).toFunctor.map ((transport.equivalence F e U).unit.app y)) ≫
@@ -80,7 +87,8 @@ private lemma map_unit_comp_mapId'_hom (U : LocallyDiscrete Cᵒᵖ) (y : F.obj 
   exact (congrArg (_ ≫ ·) ((transport.equivalence F e U).functor_unit_comp y)).trans
     (Category.comp_id _)
 
-/-- The composition law of `uliftStrongTrans`, componentwise and before lifting the universes. -/
+/-- The composition law of {forward}`CategoryTheory.Pseudofunctor.transport.uliftStrongTrans`,
+componentwise and before lifting the universes. -/
 private lemma map_unit_comp_mapComp'_hom {U₀ U₁ U₂ : LocallyDiscrete Cᵒᵖ} (f : U₀ ⟶ U₁)
     (g : U₁ ⟶ U₂) (y : F.obj U₀) :
     (transport.equivalence F e U₂).functor.map
@@ -103,8 +111,8 @@ private lemma map_unit_comp_mapComp'_hom {U₀ U₁ U₂ : LocallyDiscrete Cᵒ�
   exact (Functor.map_comp _ _ _).symm.trans
     (congrArg _ (mapComp'_hom_naturality_assoc F f g (f ≫ g) rfl _ _))
 
-/-- The strong transformation from the lift of `F` to the lift of `F.transport e`, whose
-components are the equivalences `e`. -/
+/-- The strong transformation from the lift of {lean}`F` to the lift of {lean}`F.transport e`, whose
+components are the equivalences {lean}`e`. -/
 private def uliftStrongTrans :
     StrongTrans (F.ulift.{v'', u''}) ((F.transport e).ulift.{v', u'}) where
   app U := (uliftEquivalence F e U).functor.toCatHom
@@ -124,7 +132,7 @@ private def uliftStrongTrans :
       congrArg (ulift.equivalence.{v', u'} (F.transport e) _).functor.map
         (map_unit_comp_mapComp'_hom F e f g _)
 
-/-- The components of `uliftStrongTrans` are equivalences. -/
+/-- The components of {name}`uliftStrongTrans` are equivalences. -/
 private lemma isEquivalence_uliftStrongTrans_app (U : LocallyDiscrete Cᵒᵖ) :
     ((uliftStrongTrans F e).app U).toFunctor.IsEquivalence :=
   (uliftEquivalence F e U).isEquivalence_functor
@@ -133,15 +141,16 @@ end transport
 
 variable {J : GrothendieckTopology C}
 
-/-- **Transport preserves prestacks**: `F.transport e` is a prestack for `J` if and only if `F`
-is. -/
+/-- *Transport preserves prestacks*: {lean}`F.transport e` is a prestack for {lean}`J` if and only
+if {lean}`F` is. -/
 theorem isPrestack_transport_iff : (F.transport e).IsPrestack J ↔ F.IsPrestack J :=
   (isPrestack_ulift_iff.{v', u'} (F.transport e)).symm.trans
     ((isPrestack_iff_of_isEquivalence (transport.uliftStrongTrans F e)
       fun _ ↦ transport.isEquivalence_uliftStrongTrans_app F e _).symm.trans
         (isPrestack_ulift_iff.{v'', u''} F))
 
-/-- **Transport preserves stacks**: `F.transport e` is a stack for `J` if and only if `F` is. -/
+/-- *Transport preserves stacks*: {lean}`F.transport e` is a stack for {lean}`J` if and only if
+{lean}`F` is. -/
 theorem isStack_transport_iff : (F.transport e).IsStack J ↔ F.IsStack J :=
   (isStack_ulift_iff.{v', u'} (F.transport e)).symm.trans
     ((isStack_iff_of_isEquivalence (transport.uliftStrongTrans F e)

@@ -7,47 +7,73 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Prestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of compatible transformations to the change-of-band prestack
 
-Let `F` be a gerbe banded by a sheaf of abelian groups `A`, let `φ : A ⟶ B` be a homomorphism of
-sheaves of abelian groups, and let `G` be a prestack with a `B`-banding `bG`. This file proves the
-universal property of the change-of-band prestack `changeBandPrestack` before stackification.
+Let $`F` be a gerbe banded by a sheaf of abelian groups $`A`, let $`\varphi : A \longrightarrow B`
+be a homomorphism of sheaves of abelian groups, and let $`G` be a prestack with a $`B`-banding
+$`bG`. This file proves the universal property of the change-of-band prestack
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestack)}`changeBandPrestack`
+before stackification.
 
-Every strong transformation `ψ : F ⟶ G` compatible with `φ` extends to a band-preserving
-transformation `changeBandLift ψ` out of the change-of-band prestack, restricting to `ψ` along
-`toChangeBandPrestack` (`toChangeBandPrestackCompChangeBandLiftIso`). An arrow `z` of the
-changed-band fibre is locally a translate `a • p` of an arrow `p` of `F`, because `F` is a gerbe
-and the coefficients act simply transitively; the extension `changeBandLiftHom ψ z` is glued in
-the prestack `G` from the translates `a • ψ p`, which agree on overlaps by compatibility of `ψ`
-with `φ`.
+Every strong transformation $`\psi : F \longrightarrow G` compatible with $`\varphi` extends to a
+band-preserving transformation
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift` of ψ out
+of the change-of-band prestack, restricting to $`\psi` along
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandPrestack)}`toChangeBandPrestack`
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandPrestackCompChangeBandLiftIso)}`toChangeBandPrestackCompChangeBandLiftIso`).
+An arrow $`z` of the changed-band fibre is locally a translate $`a \cdot p` of an arrow $`p` of
+$`F`, because $`F` is a gerbe and the coefficients act simply transitively; the extension
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom)}`changeBandLiftHom` of
+ψ and z is glued in the prestack $`G` from the translates $`a \cdot \psi p`, which agree on overlaps
+by compatibility of $`\psi` with $`\varphi`.
 
-The extension is unique: a band-preserving transformation `θ` out of the change-of-band prestack
-is `changeBandLiftHom` of its restriction on arrows
-(`changeBandLiftHom_toChangeBandPrestack_comp`). Hence, when `G` has groupoid fibres, every
-modification between the restrictions to `F` of band-preserving transformations extends
-(`changeBandPrestackHomMk`).
+The extension is unique: a band-preserving transformation $`\theta` out of the change-of-band
+prestack is
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom)}`changeBandLiftHom`
+of its restriction on arrows
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom_toChangeBandPrestack_comp)}`changeBandLiftHom_toChangeBandPrestack_comp`).
+Hence, when $`G` has groupoid fibres, every modification between the restrictions to $`F` of
+band-preserving transformations extends
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestackHomMk)}`changeBandPrestackHomMk`).
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.AbelianBanding`:
+In the namespace {name}`CategoryTheory.Pseudofunctor.AbelianBanding`:
 
-* `changeBandLiftHom`: the extension of `ψ` on arrows, with `map_changeBandLiftHom`,
-  `changeBandLiftHom_eq`, `changeBandLiftHom_smul` and `changeBandLiftHom_pullbackHom`.
-* `changeBandLift`: the extension of `ψ` as a strong transformation, with
-  `toChangeBandPrestackCompChangeBandLiftIso` and `bandPreserving_changeBandLift`.
-* `changeBandLiftHom_toChangeBandPrestack_comp`: uniqueness of the extension.
-* `changeBandPrestackHomMk`: the extension of modifications.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom)}`changeBandLiftHom`:
+  the extension of $`\psi` on arrows, with
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.map_changeBandLiftHom)}`map_changeBandLiftHom`,
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom_eq)}`changeBandLiftHom_eq`,
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom_smul)}`changeBandLiftHom_smul`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom_pullbackHom)}`changeBandLiftHom_pullbackHom`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift`:
+  the extension of $`\psi` as a strong transformation, with
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandPrestackCompChangeBandLiftIso)}`toChangeBandPrestackCompChangeBandLiftIso`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.bandPreserving_changeBandLift)}`bandPreserving_changeBandLift`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLiftHom_toChangeBandPrestack_comp)}`changeBandLiftHom_toChangeBandPrestack_comp`:
+  uniqueness of the extension.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandPrestackHomMk)}`changeBandPrestackHomMk`:
+  the extension of modifications.
 
 ## References
 
-The construction of `changeBandLift` and `toChangeBandPrestackCompChangeBandLiftIso` follows
-`TauCeti.Stack.Prestackification.prestackificationLift` and
-`TauCeti.Stack.Prestackification.toPrestackificationCompLiftIso`.
+The construction of
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift` and
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandPrestackCompChangeBandLiftIso)}`toChangeBandPrestackCompChangeBandLiftIso`
+follows
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification.Universal")}`TauCeti.Stack.Prestackification.prestackificationLift`
+and
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification.Universal")}`TauCeti.Stack.Prestackification.toPrestackificationCompLiftIso`.
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Theorem 31.7.
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Theorem 31.7.
 -/
 
 public noncomputable section
@@ -74,8 +100,8 @@ variable {G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} (bG : G.AbelianBandin
 
 omit [G.IsPrestack J] in
 include b in
-/-- Two representatives `a • p` and `a' • p'` of the same arrow of the changed-band fibre have
-the same image under a transformation compatible with `φ`. -/
+/-- Two representatives $`a \cdot p` and $`a' \cdot p'` of the same arrow of the changed-band fibre
+have the same image under a transformation compatible with {lean}`φ`. -/
 private lemma homAct_mapPullHom_eq {U V : C} (f : V ⟶ U) {x y : F.obj (.mk (op U))}
     {p p' : (F.map f.op.toLoc).toFunctor.obj x ⟶ (F.map f.op.toLoc).toFunctor.obj y}
     {a a' : Multiplicative (B.obj.obj (op V))}
@@ -114,15 +140,16 @@ private lemma exists_changeBandLiftHom {U : C} {x y : b.ChangeBandFiber φ U} (z
     exact pullbackHom_eq_smul_pullHom f g (g ≫ f) rfl z p c hpc
   rw [map_eq_pullHom _ g (g ≫ f) (g ≫ f) rfl rfl, e, ← map_eq_pullHom]
 
-/-- The extension of a transformation `ψ : F ⟶ G` compatible with `φ` to an arrow `z` of the
-changed-band fibre: the arrow of the prestack `G` glued from the translates `a • ψ p` of the
-images of the local representatives `a • p` of `z`. -/
+/-- The extension of a transformation $`\psi : F \longrightarrow G` compatible with {lean}`φ` to an
+arrow {lean}`z` of the changed-band fibre: the arrow of the prestack {lean}`G` glued from the
+translates $`a \cdot \psi p` of the images of the local representatives $`a \cdot p` of {lean}`z`.
+-/
 def changeBandLiftHom {U : C} {x y : b.ChangeBandFiber φ U} (z : x ⟶ y) :
     (ψ.app (.mk (op U))).toFunctor.obj x.obj ⟶ (ψ.app (.mk (op U))).toFunctor.obj y.obj :=
   (exists_changeBandLiftHom b φ bG ψ z).choose
 
-/-- The pullback of `changeBandLiftHom ψ z` along `f` is `a • ψ p` for every local representative
-`a • p` of `z` over `f`. -/
+/-- The pullback of {lean}`b.changeBandLiftHom φ bG ψ z` along {lean}`f` is $`a \cdot \psi p` for
+every local representative $`a \cdot p` of {lean}`z` over {lean}`f`. -/
 lemma map_changeBandLiftHom {U V : C} {x y : b.ChangeBandFiber φ U} (z : x ⟶ y) (f : V ⟶ U)
     (p : (F.map f.op.toLoc).toFunctor.obj x.obj ⟶ (F.map f.op.toLoc).toFunctor.obj y.obj)
     (a : Multiplicative (B.obj.obj (op V)))
@@ -131,8 +158,9 @@ lemma map_changeBandLiftHom {U V : C} {x y : b.ChangeBandFiber φ U} (z : x ⟶ 
       bG.homAct (ψ.mapPullHom p) a :=
   (exists_changeBandLiftHom b φ bG ψ z).choose_spec f p a h
 
-/-- `changeBandLiftHom ψ z` is the only arrow whose pullbacks along the arrows of a covering sieve
-are the translates `a • ψ p` of the images of local representatives `a • p` of `z`. -/
+/-- {name}`changeBandLiftHom` of ψ and z, that is {lean}`b.changeBandLiftHom φ bG ψ z`, is the only
+arrow whose pullbacks along the arrows of a covering sieve are the translates $`a \cdot \psi p` of
+the images of local representatives $`a \cdot p` of {lean}`z`. -/
 lemma changeBandLiftHom_eq {U : C} {x y : b.ChangeBandFiber φ U} {z : x ⟶ y}
     {t : (ψ.app (.mk (op U))).toFunctor.obj x.obj ⟶ (ψ.app (.mk (op U))).toFunctor.obj y.obj}
     {R : Sieve U} (hR : R ∈ J U)
@@ -146,7 +174,8 @@ lemma changeBandLiftHom_eq {U : C} {x y : b.ChangeBandFiber φ U} {z : x ⟶ y}
     let ⟨p, a, hp, ht⟩ := h f hf
     (b.map_changeBandLiftHom φ bG ψ z f p a hp).trans ht.symm
 
-/-- On the translate `a • p` of the image of an arrow `p` of `F`, the extension is `a • ψ p`. -/
+/-- On the translate $`a \cdot p` of the image of an arrow {lean}`p` of {lean}`F`, the extension is
+$`a \cdot \psi p`. -/
 lemma changeBandLiftHom_smul_map {U : C} {x y : F.obj (.mk (op U))} (p : x ⟶ y)
     (a : Multiplicative (B.obj.obj (op U))) :
     b.changeBandLiftHom φ bG ψ (a • (b.toChangeBandFiber φ).map p) =
@@ -156,7 +185,7 @@ lemma changeBandLiftHom_smul_map {U : C} {x y : F.obj (.mk (op U))} (p : x ⟶ y
       (pullbackHom_smul f a _).trans (congrArg _ (pullbackHom_toChangeBandFiber_map f p)),
       (bG.map_homAct f _ a).trans (congrArg (bG.homAct · _) (ψ.mapPullHom_map p f).symm)⟩
 
-/-- On images of arrows of `F`, the extension is `ψ`. -/
+/-- On images of arrows of {lean}`F`, the extension is {lean}`ψ`. -/
 @[simp]
 lemma changeBandLiftHom_map {U : C} {x y : F.obj (.mk (op U))} (p : x ⟶ y) :
     b.changeBandLiftHom φ bG ψ ((b.toChangeBandFiber φ).map p) =
@@ -169,7 +198,7 @@ lemma changeBandLiftHom_id {U : C} (x : b.ChangeBandFiber φ U) :
   (congrArg (b.changeBandLiftHom φ bG ψ) ((b.toChangeBandFiber φ).map_id x.obj).symm).trans
     ((b.changeBandLiftHom_map φ bG ψ (𝟙 x.obj)).trans (Functor.map_id _ _))
 
-/-- The extension carries the translation by a coefficient to the band action of `G`. -/
+/-- The extension carries the translation by a coefficient to the band action of {lean}`G`. -/
 lemma changeBandLiftHom_smul {U : C} {x y : b.ChangeBandFiber φ U}
     (a : Multiplicative (B.obj.obj (op U))) (z : x ⟶ y) :
     b.changeBandLiftHom φ bG ψ (a • z) = bG.homAct (b.changeBandLiftHom φ bG ψ z) a := by
@@ -200,8 +229,8 @@ lemma changeBandLiftHom_comp {U : C} {x y z : b.ChangeBandFiber φ U} (s : x ⟶
       b.map_changeBandLiftHom φ bG ψ t f q c' hc'.symm, ψ.mapPullHom_comp,
       bG.comp_homAct, bG.homAct_comp, ← homAct_mul, mul_comm]
 
-/-- The extension commutes with pullback along `q : V ⟶ U`, through the naturality isomorphisms
-of `ψ`. -/
+/-- The extension commutes with pullback along $`q : V \longrightarrow U`, through the naturality
+isomorphisms of {lean}`ψ`. -/
 lemma changeBandLiftHom_pullbackHom {U V : C} (q : V ⟶ U) {x y : b.ChangeBandFiber φ U}
     (z : x ⟶ y) :
     b.changeBandLiftHom φ bG ψ (pullbackHom q z) =
@@ -233,8 +262,8 @@ lemma changeBandLiftHom_pullbackHom {U V : C} (q : V ⟶ U) {x y : b.ChangeBandF
           ((Cat.Hom.toNatIso (ψ.naturality q.op.toLoc)).app y.obj).symm)
 
 variable (U : C) in
-/-- The functor between the fibres over `U` underlying `changeBandLift`: it is `ψ` on objects
-and `changeBandLiftHom` on arrows. -/
+/-- The functor between the fibres over {lean}`U` underlying {forward}`changeBandLift`: it is
+{lean}`ψ` on objects and {name}`changeBandLiftHom` on arrows. -/
 -- The body is exposed so that the functor is `ψ` on objects by definition.
 @[expose] def changeBandLiftFunctor : b.ChangeBandFiber φ U ⥤ G.obj (.mk (op U)) where
   obj x := (ψ.app (.mk (op U))).toFunctor.obj x.obj
@@ -250,8 +279,8 @@ lemma changeBandLiftFunctor_obj {U : C} (x : b.ChangeBandFiber φ U) :
 lemma changeBandLiftFunctor_map {U : C} {x y : b.ChangeBandFiber φ U} (z : x ⟶ y) :
     (b.changeBandLiftFunctor φ bG ψ U).map z = b.changeBandLiftHom φ bG ψ z := (rfl)
 
-/-- The functors `changeBandLiftFunctor` commute with the pullback functors, through the
-naturality isomorphisms of `ψ`. -/
+/-- The functors {name}`changeBandLiftFunctor` commute with the pullback functors, through the
+naturality isomorphisms of {lean}`ψ`. -/
 def changeBandLiftNatIso {U V : C} (q : V ⟶ U) :
     pullback b φ q ⋙ b.changeBandLiftFunctor φ bG ψ V ≅
       b.changeBandLiftFunctor φ bG ψ U ⋙ (G.map q.op.toLoc).toFunctor :=
@@ -300,11 +329,12 @@ private lemma changeBandLiftComparison_naturality {a c : LocallyDiscrete Cᵒᵖ
   -- The target endpoint is the value of the composite functor `ψ.app a ≫ G.map f`.
   exact (Category.comp_id _).symm
 
-/-- **The extension of a compatible transformation to the change-of-band prestack.** A strong
-transformation `ψ : F ⟶ G` into a `B`-banded prestack that is compatible with `φ : A ⟶ B` extends
-to `changeBandPrestack φ ⟶ G`: it is `ψ` on objects, with the naturality isomorphisms of `ψ`, and
-it sends an arrow that is locally `a • p` for arrows `p` of `F` to the arrow glued from the
-`a • ψ p`. -/
+/-- *The extension of a compatible transformation to the change-of-band prestack.* A strong
+transformation $`\psi : F \longrightarrow G` into a {lean}`B`-banded prestack that is compatible
+with $`\varphi : A \longrightarrow B` extends to
+$`\operatorname{changeBandPrestack}(\varphi) \longrightarrow G`: it is {lean}`ψ` on objects, with
+the naturality isomorphisms of {lean}`ψ`, and it sends an arrow that is locally $`a \cdot p` for
+arrows $`p` of {lean}`F` to the arrow glued from the $`a \cdot \psi p`. -/
 -- The body is exposed so that the components are `changeBandLiftFunctor` by definition.
 @[expose] def changeBandLift : b.changeBandPrestack φ ⟶ G :=
   (b.changeBandEssSurjExtension φ).lift
@@ -313,13 +343,14 @@ it sends an arrow that is locally `a • p` for arrows `p` of `F` to the arrow g
     (by exact ⟨ψ, changeBandLiftComparison b φ bG ψ,
       fun {_ _} f x ↦ changeBandLiftComparison_naturality b φ bG ψ f x⟩)
 
-/-- The components of `changeBandLift ψ` are the functors `changeBandLiftFunctor`. -/
+/-- The components of {lean}`b.changeBandLift φ bG ψ` are the functors
+{name}`changeBandLiftFunctor`. -/
 @[simp]
 lemma changeBandLift_app_toFunctor (a : LocallyDiscrete Cᵒᵖ) :
     ((b.changeBandLift φ bG ψ).app a).toFunctor = b.changeBandLiftFunctor φ bG ψ a.as.unop :=
   EssSurjExtension.lift_app_toFunctor ..
 
-/-- The naturality isomorphisms of `changeBandLift ψ` are those of `ψ`. -/
+/-- The naturality isomorphisms of {lean}`b.changeBandLift φ bG ψ` are those of {lean}`ψ`. -/
 @[simp]
 lemma changeBandLift_naturality_hom_toNatTrans_app {a c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ c)
     (x : b.ChangeBandFiber φ a.as.unop) :
@@ -327,7 +358,8 @@ lemma changeBandLift_naturality_hom_toNatTrans_app {a c : LocallyDiscrete Cᵒ�
       (ψ.naturality f).hom.toNatTrans.app x.obj :=
   EssSurjExtension.lift_naturality_hom_toNatTrans_app ..
 
-/-- The inverse naturality isomorphisms of `changeBandLift ψ` are those of `ψ`. -/
+/-- The inverse naturality isomorphisms of {lean}`b.changeBandLift φ bG ψ` are those of
+{lean}`ψ`. -/
 @[simp]
 lemma changeBandLift_naturality_inv_toNatTrans_app {a c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ c)
     (x : b.ChangeBandFiber φ a.as.unop) :
@@ -335,8 +367,9 @@ lemma changeBandLift_naturality_inv_toNatTrans_app {a c : LocallyDiscrete Cᵒ�
       (ψ.naturality f).inv.toNatTrans.app x.obj :=
   EssSurjExtension.lift_naturality_inv_toNatTrans_app ..
 
-/-- The extension `changeBandLift ψ` restricts to `ψ` along `toChangeBandPrestack`, through
-identities on objects. -/
+/-- The extension
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift` of ψ
+restricts to {lean}`ψ` along {name}`toChangeBandPrestack`, through identities on objects. -/
 def toChangeBandPrestackCompChangeBandLiftIso :
     b.toChangeBandPrestack φ ≫ b.changeBandLift φ bG ψ ≅ ψ :=
   (b.changeBandEssSurjExtension φ).strongTransCompLiftIso ψ
@@ -357,8 +390,9 @@ lemma toChangeBandPrestackCompChangeBandLiftIso_inv_as_app_toNatTrans_app
     ((b.toChangeBandPrestackCompChangeBandLiftIso φ bG ψ).inv.as.app a).toNatTrans.app x = 𝟙 _ :=
   EssSurjExtension.strongTransCompLiftIso_inv_app ..
 
-/-- The extension `changeBandLift ψ` carries the induced banding of the change-of-band prestack
-to the banding of `G`. -/
+/-- The extension
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandLift)}`changeBandLift` of ψ
+carries the induced banding of the change-of-band prestack to the banding of {lean}`G`. -/
 instance bandPreserving_changeBandLift :
     BandPreserving (b.changeBandPrestackBanding φ) bG (b.changeBandLift φ bG ψ) :=
   (bandPreserving_iff_map_mulEquiv_hom _).2 fun U x a ↦ by
@@ -370,8 +404,8 @@ instance bandPreserving_changeBandLift :
     -- On objects the component of the lift applies `ψ` to the underlying object.
     rfl
 
-/-- `changeBandLiftHom` is natural in modifications `Γ : ψ ⟶ ψ'` into a prestack with groupoid
-fibres. -/
+/-- {name}`changeBandLiftHom` is natural in modifications $`\Gamma : \psi \longrightarrow \psi'`
+into a prestack with groupoid fibres. -/
 @[reassoc]
 lemma changeBandLiftHom_comp_app [∀ U : C, IsGroupoid (G.obj (.mk (op U)))] {ψ' : F ⟶ G}
     [BandCompatible φ b bG ψ'] (Γ : ψ ⟶ ψ') {U : C} {x y : b.ChangeBandFiber φ U} (z : x ⟶ y) :
@@ -385,17 +419,17 @@ lemma changeBandLiftHom_comp_app [∀ U : C, IsGroupoid (G.obj (.mk (op U)))] {�
     StrongTrans.map_app_comp_mapPullHom]
 
 variable {bG} in
-/-- The composite of `toChangeBandPrestack` with a band-preserving transformation is compatible
-with `φ`. -/
+/-- The composite of {name}`toChangeBandPrestack` with a band-preserving transformation is
+compatible with {lean}`φ`. -/
 instance bandCompatible_toChangeBandPrestack_comp (θ : b.changeBandPrestack φ ⟶ G)
     [BandPreserving (b.changeBandPrestackBanding φ) bG θ] :
     BandCompatible φ b bG (b.toChangeBandPrestack φ ≫ θ) := by
   simpa using BandCompatible.comp (b.changeBandPrestackBanding φ) φ (𝟙 B)
     (b.toChangeBandPrestack φ) θ
 
-/-- **Uniqueness of the extension**: a band-preserving transformation `θ` out of the
-change-of-band prestack is determined on arrows by its restriction to `F`, through
-`changeBandLiftHom`. -/
+/-- *Uniqueness of the extension*: a band-preserving transformation {lean}`θ` out of the
+change-of-band prestack is determined on arrows by its restriction to {lean}`F`, through
+{name}`changeBandLiftHom`. -/
 lemma changeBandLiftHom_toChangeBandPrestack_comp (θ : b.changeBandPrestack φ ⟶ G)
     [BandPreserving (b.changeBandPrestackBanding φ) bG θ] {U : C} {x y : b.ChangeBandFiber φ U}
     (z : x ⟶ y) :
@@ -430,10 +464,10 @@ variable [∀ U : C, IsGroupoid (G.obj (.mk (op U)))] {bG} {θ θ' : b.changeBan
   [BandPreserving (b.changeBandPrestackBanding φ) bG θ']
 
 variable (bG) in
-/-- **Extension of modifications** along `toChangeBandPrestack`: a modification between the
-restrictions to `F` of band-preserving transformations `θ θ'` out of the change-of-band prestack,
-into a prestack with groupoid fibres, extends to a modification `θ ⟶ θ'` with the same
-components. -/
+/-- *Extension of modifications* along {name}`toChangeBandPrestack`: a modification between the
+restrictions to {lean}`F` of band-preserving transformations $`\theta \theta'` out of the
+change-of-band prestack, into a prestack with groupoid fibres, extends to a modification
+$`\theta \longrightarrow \theta'` with the same components. -/
 -- The fullness proof computes the components directly. Stating a separate component formula
 -- with this dependent application exceeds the default elaboration heartbeat limit.
 @[expose] def changeBandPrestackHomMk

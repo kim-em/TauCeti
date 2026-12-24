@@ -9,42 +9,51 @@ public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
 import TauCeti.CategoryTheory.Sites.Coverage
 import TauCeti.CategoryTheory.Sites.CoverPreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a generated Grothendieck topology
 
-Let `K` be a coverage on the ambient category `D` and `F : C ⥤ D` a functor.
+Let $`K` be a coverage on the ambient category $`D` and $`F \colon C \to D` a functor.
 The refinement membership criterion itself only needs a precoverage.
-Two independent conditions on generators at objects in the image of `F` suffice for
+Two independent conditions on generators at objects in the image of $`F` suffice for
 comparison with the generated comap topology. Covering of their pullbacks in the generated
-comap topology gives equality with the restricted topology for fully faithful `F`.
+comap topology gives equality with the restricted topology for fully faithful $`F`.
 Covering of their pullbacks' pushforwards in the ambient topology gives local cover density.
 Together these conditions give cover detection by pushforward.
 
-The comap `K.toPrecoverage.comap F` is a precoverage. The comparison concerns generated
-Grothendieck topologies: `K` need not be stable under composition, and the comap precoverage
-need not itself be a coverage. When every ambient generator at an image object has a refining
-comap generator, `Coverage.comapOfRefineGenerators` supplies a coverage with this precoverage.
+The comap {name}`CategoryTheory.Precoverage.comap` $`F` of the precoverage
+{name}`CategoryTheory.Coverage.toPrecoverage` underlying $`K` is a precoverage. The comparison
+concerns generated Grothendieck topologies: $`K` need not be stable under composition, and the comap
+precoverage need not itself be a coverage. When every ambient generator at an image object has a
+refining comap generator,
+{forward (full := CategoryTheory.Coverage.comapOfRefineGenerators)}`Coverage.comapOfRefineGenerators`
+supplies a coverage with this precoverage.
 
 The comparison and local cover density criteria extend Mathlib's
-`Precoverage.toGrothendieck_comap_eq_restrictedTopology` and
-`Precoverage.locallyCoverDense_of_map_functorPullback_mem`, respectively. Both Mathlib theorems
-assume stability under composition.
+{name (full := CategoryTheory.Precoverage.toGrothendieck_comap_eq_restrictedTopology)}`Precoverage.toGrothendieck_comap_eq_restrictedTopology`
+and
+{name (full := CategoryTheory.Precoverage.locallyCoverDense_of_map_functorPullback_mem)}`Precoverage.locallyCoverDense_of_map_functorPullback_mem`,
+respectively. Both Mathlib theorems assume stability under composition.
 
 ## Main results
 
-* `Coverage.comapOfRefineGenerators`: the comap coverage under generator refinements.
-* `Precoverage.functorPullback_mem_and_functorPushforward_mem_of_refinement`: a comap generator
-  refining an ambient sieve gives covering pullback and pushforward.
-* `Coverage.functorPullback_mem_toGrothendieck_comap_of_functorPullback_mem`: a pulled-back
-  ambient cover is covering for the generated comap topology.
-* `Coverage.locallyCoverDense_of_functorPushforward_functorPullback_mem`: covering pushforwards
-  of pulled-back generators imply local cover density for the generated topology.
-* `Coverage.toGrothendieck_comap_eq_restrictedTopology_of_functorPullback_mem`: covering
-  pullbacks of generators give the comparison with the restricted topology.
+* {forward (full := CategoryTheory.Coverage.comapOfRefineGenerators)}`Coverage.comapOfRefineGenerators`:
+  the comap coverage under generator refinements.
+* {forward (full := CategoryTheory.Precoverage.functorPullback_mem_and_functorPushforward_mem_of_refinement)}`Precoverage.functorPullback_mem_and_functorPushforward_mem_of_refinement`:
+  a comap generator refining an ambient sieve gives covering pullback and pushforward.
+* {forward (full := CategoryTheory.Coverage.functorPullback_mem_toGrothendieck_comap_of_functorPullback_mem)}`Coverage.functorPullback_mem_toGrothendieck_comap_of_functorPullback_mem`:
+  a pulled-back ambient cover is covering for the generated comap topology.
+* {forward (full := CategoryTheory.Coverage.locallyCoverDense_of_functorPushforward_functorPullback_mem)}`Coverage.locallyCoverDense_of_functorPushforward_functorPullback_mem`:
+  covering pushforwards of pulled-back generators imply local cover density for the generated
+  topology.
+* {forward (full := CategoryTheory.Coverage.toGrothendieck_comap_eq_restrictedTopology_of_functorPullback_mem)}`Coverage.toGrothendieck_comap_eq_restrictedTopology_of_functorPullback_mem`:
+  covering pullbacks of generators give the comparison with the restricted topology.
 
 The theorem
-`mem_toGrothendieck_comap_iff_of_functorPullback_mem_of_functorPushforward_functorPullback_mem`
+{forward (full := CategoryTheory.Coverage.mem_toGrothendieck_comap_iff_of_functorPullback_mem_of_functorPushforward_functorPullback_mem)}`mem_toGrothendieck_comap_iff_of_functorPullback_mem_of_functorPushforward_functorPullback_mem`
 gives the resulting cover detection criterion by pushforward of sieves.
 -/
 
@@ -144,9 +153,9 @@ private lemma functorPullback_property_of_generators
     rw [← Sieve.functorPullback_pullback, ← Sieve.pullback_comp]
     simpa only [Sieve.pullback_id] using ihT hg' W (𝟙 _)
 
-/-- An ambient covering sieve pulled back along an arrow from `F.obj X` and then along `F`
-covers for the generated comap topology if the pullbacks of generators at image objects cover.
-No fullness or faithfulness assumption on `F` is required. -/
+/-- An ambient covering sieve pulled back along an arrow from {lean}`F.obj X` and then along
+{lean}`F` covers for the generated comap topology if the pullbacks of generators at image objects
+cover. No fullness or faithfulness assumption on {lean}`F` is required. -/
 theorem functorPullback_mem_toGrothendieck_comap_of_functorPullback_mem
     (pullbackGen : ∀ {X : C} {R : Presieve (F.obj X)}, R ∈ K (F.obj X) →
       (Sieve.generate R).functorPullback F ∈ (K.toPrecoverage.comap F).toGrothendieck X)

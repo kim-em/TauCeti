@@ -10,25 +10,28 @@ public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 import TauCeti.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso true
+
 /-!
 # The radical criterion for minimal morphisms
 
-In a preadditive category, right minimality of `g : Y ⟶ Z` means that every endomorphism
-`b : Y ⟶ Y` with `b ≫ g = g` is invertible. If `X ⟶ Y ⟶ Z` induces an exact sequence
-on applying `Hom(Y, -)`, this is equivalent to the first map lying in the radical. The dual
-criterion tests left minimality of the first map using `Hom(-, Y)`.
+In a preadditive category, right minimality of $`g : Y \longrightarrow Z` means that every
+endomorphism $`b : Y \longrightarrow Y` with $`b \gg g = g` is invertible. If
+$`X \longrightarrow Y \longrightarrow Z` induces an exact sequence on applying
+$`\operatorname{Hom}(Y, -)`, this is equivalent to the first map lying in the radical. The dual
+criterion tests left minimality of the first map using $`\operatorname{Hom}(-, Y)`.
 
-The underlying criterion for `p : F.obj Y ⟶ T` tests the endomorphisms of `Y` killed by
-`F.map (-) ≫ p`, where `F` is additive. It generalizes the proof of
-`TauCeti.isRepresentableProjectiveCover_iff` for representable projective covers from the Yoneda
-embedding to an arbitrary additive functor.
+The underlying criterion for $`p : F(Y) \to T` tests the endomorphisms of $`Y` killed by
+$`F(-) \gg p`, where $`F` is additive. It generalizes the proof of
+{name (scope := "TauCeti.CategoryTheory.FinitelyPresentedFunctor.ProjectiveCover")}`TauCeti.isRepresentableProjectiveCover_iff`
+for representable projective covers from the Yoneda embedding to an arbitrary additive functor.
 
 The kernel and cokernel forms apply to conflations in an exact category.
 
 ## References
 
-* G. Jasso and S. Kvamme, *An introduction to higher Auslander–Reiten theory*,
-  Bull. Lond. Math. Soc. **51** (2019), 1–24, Lemma 1.1.
+* G. Jasso and S. Kvamme, _An introduction to higher Auslander–Reiten theory_,
+  Bull. Lond. Math. Soc. *51* (2019), 1–24, Lemma 1.1.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace TauCeti
 variable {C : Type*} [Category* C] [Preadditive C] {X Y Z : C}
   {f : X ⟶ Y} {g : Y ⟶ Z}
 
-/-- All endomorphisms of `Y` fixing `p` under `F.map (-) ≫ p` are invertible exactly when
-all endomorphisms killed by this operation lie in the radical. -/
+/-- All endomorphisms of {lean}`Y` fixing {lean}`p` under $`F(-) \gg p` are invertible exactly
+when all endomorphisms killed by this operation lie in the radical. -/
 theorem _root_.CategoryTheory.Functor.isIso_of_map_comp_eq_self_iff_forall_mem_jacobsonRadical
     {D : Type*} [Category* D] [Preadditive D] (F : C ⥤ D) [F.Additive]
     {T : D} (p : F.obj Y ⟶ T) :
@@ -63,8 +66,9 @@ theorem _root_.Quiver.Hom.right_minimal_iff_forall_mem_jacobsonRadical (g : Y �
   simpa only [Functor.id_map] using
     (𝟭 C).isIso_of_map_comp_eq_self_iff_forall_mem_jacobsonRadical g
 
-/-- If `Hom(Y, X) ⟶ Hom(Y, Y) ⟶ Hom(Y, Z)` is exact, then `g` is right minimal
-exactly when `f` lies in the radical. -/
+/-- If
+$`\operatorname{Hom}(Y, X) \longrightarrow \operatorname{Hom}(Y, Y) \longrightarrow \operatorname{Hom}(Y, Z)`
+is exact, then {lean}`g` is right minimal exactly when {lean}`f` lies in the radical. -/
 theorem _root_.Function.Exact.right_minimal_iff_mem_jacobsonRadical
     (h : Function.Exact (fun a : Y ⟶ X ↦ a ≫ f) (fun b : Y ⟶ Y ↦ b ≫ g)) :
     (∀ b : Y ⟶ Y, b ≫ g = g → IsIso b) ↔ f ∈ jacobsonRadical X Y := by
@@ -90,8 +94,9 @@ theorem _root_.Quiver.Hom.left_minimal_iff_forall_mem_jacobsonRadical (f : X ⟶
     Quiver.Hom.unop_op, unop_zero, mem_jacobsonRadical_iff_unop] using
     (𝟭 Cᵒᵖ).isIso_of_map_comp_eq_self_iff_forall_mem_jacobsonRadical f.op
 
-/-- If `Hom(Z, Y) ⟶ Hom(Y, Y) ⟶ Hom(X, Y)` is exact, then `f` is left minimal
-exactly when `g` lies in the radical. -/
+/-- If
+$`\operatorname{Hom}(Z, Y) \longrightarrow \operatorname{Hom}(Y, Y) \longrightarrow \operatorname{Hom}(X, Y)`
+is exact, then {lean}`f` is left minimal exactly when {lean}`g` lies in the radical. -/
 theorem _root_.Function.Exact.left_minimal_iff_mem_jacobsonRadical
     (h : Function.Exact (fun a : Z ⟶ Y ↦ g ≫ a) (fun b : Y ⟶ Y ↦ f ≫ b)) :
     (∀ b : Y ⟶ Y, f ≫ b = f → IsIso b) ↔ g ∈ jacobsonRadical Y Z := by

@@ -9,14 +9,17 @@ public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback
 import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent along a pair of monomorphisms
 
-An isomorphism on the overlap of two subobjects gives descent data. The self-comparisons
-are identities, and the comparison in the other direction is the inverse isomorphism.
-The lemma `comm_of_isPullback_of_pair` shows that component morphisms which commute on the
-overlap commute with all transitions.
+An isomorphism on the overlap of two subobjects gives descent data. The self-comparisons are
+identities, and the comparison in the other direction is the inverse isomorphism. The lemma
+{forward (full := CategoryTheory.Pseudofunctor.DescentData.comm_of_isPullback_of_pair)}`comm_of_isPullback_of_pair`
+shows that component morphisms which commute on the overlap commute with all transitions.
 -/
 
 public section
@@ -31,7 +34,7 @@ open WalkingPair
 
 variable {C : Type u} [Category.{v} C] {S U V : C}
 
-/-- The family of arrows on a walking pair, with components `f` and `g`. -/
+/-- The family of arrows on a walking pair, with components {lean}`f` and {lean}`g`. -/
 @[expose]
 def pairArrows (f : U ⟶ S) (g : V ⟶ S) : ∀ j, pairFunction U V j ⟶ S :=
   fun j ↦ WalkingPair.casesOn j f g

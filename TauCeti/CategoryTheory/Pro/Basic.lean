@@ -9,26 +9,32 @@ public import Mathlib.CategoryTheory.Limits.Indization.Category
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Filtered
 import Mathlib.CategoryTheory.Limits.Connected
 import Mathlib.CategoryTheory.Filtered.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pro-objects and their cofiltered presentations
 
-The category `TauCeti.Pro C` is the opposite of `Ind Cᵒᵖ`. The fully faithful
-constant-object functor embeds `C` in it. A small cofiltered diagram `F` in `C`
-determines a pro-object `Pro.mk F`, with canonical projections to its stages;
-these projections exhibit it as the limit of the corresponding constant objects.
-Every pro-object is isomorphic to one of this form: `Pro.mkDiagramIso X` presents `X` by the
-diagram `Pro.diagram X`, chosen from Mathlib's `Ind.presentation` (`Pro.exists_nonempty_iso_mk`).
+The category {forward}`TauCeti.Pro` of $`C` is the opposite of
+$`\operatorname{Ind} C^{\mathrm{op}}`. The fully faithful constant-object functor embeds $`C` in it.
+A small cofiltered diagram $`F` in $`C` determines a pro-object {forward}`TauCeti.Pro.mk` of $`F`,
+with canonical projections to its stages; these projections exhibit it as the limit of the
+corresponding constant objects. Every pro-object is isomorphic to one of this form:
+{forward}`TauCeti.Pro.mkDiagramIso` of $`X` presents $`X` by the diagram
+{forward}`TauCeti.Pro.diagram` of $`X`, chosen from Mathlib's
+{name (full := CategoryTheory.Ind.presentation)}`Ind.presentation`
+({forward (full := TauCeti.Pro.exists_nonempty_iso_mk)}`Pro.exists_nonempty_iso_mk`).
 
-This construction uses Mathlib's `Ind.lim` and its filtered colimits, rather than
-introducing a second category of formal diagrams. In particular, presentations
-carry no extra choices of morphisms. The limit property permits maps into a
-pro-object to be constructed, and compared, on all its stages.
+This construction uses Mathlib's {name (full := CategoryTheory.Ind.lim)}`Ind.lim` and its filtered
+colimits, rather than introducing a second category of formal diagrams. In particular, presentations
+carry no extra choices of morphisms. The limit property permits maps into a pro-object to be
+constructed, and compared, on all its stages.
 
 ## References
 
-* M. Kashiwara and P. Schapira, *Categories and Sheaves*, Chapter 6, by duality.
-* P. Scholze, *Étale cohomology of diamonds*, §7, Proposition 7.10.
+* M. Kashiwara and P. Schapira, _Categories and Sheaves_, Chapter 6, by duality.
+* P. Scholze, _Étale cohomology of diamonds_, §7, Proposition 7.10.
 -/
 
 public section
@@ -41,7 +47,8 @@ namespace TauCeti
 
 universe v u
 
-/-- The pro-category of `C`, realized as the opposite of the ind-category of `Cᵒᵖ`. -/
+/-- The pro-category of {lean}`C`, realized as the opposite of the ind-category of
+$`C^{\mathrm{op}}`. -/
 abbrev Pro (C : Type u) [Category.{v} C] := (Ind Cᵒᵖ)ᵒᵖ
 
 namespace Pro
@@ -70,7 +77,8 @@ variable {I : Type v} [SmallCategory I] [IsCofiltered I]
 
 attribute [local instance] IsCofiltered.isConnected
 
-/-- The functor sending a cofiltered diagram in `C` to its pro-object, dual to `Ind.lim`. -/
+/-- The functor sending a cofiltered diagram in {lean}`C` to its pro-object, dual to
+{name}`Ind.lim`. -/
 @[expose]
 def lim : (I ⥤ C) ⥤ Pro C := (Functor.opHom I C ⋙ Ind.lim Iᵒᵖ).rightOp
 
@@ -98,7 +106,7 @@ theorem π_naturality (F : I ⥤ C) {i j : I} (a : i ⟶ j) :
   exact congrArg Quiver.Hom.op (colimit.w (F.op ⋙ Ind.yoneda) a.op)
 
 /-- The stage projections form a cone. The body is exposed so that the vertex in
-`mkCone_π_app` is definitionally `mk F`, without equality transports. -/
+{forward}`mkCone_π_app` is definitionally {lean}`mk F`, without equality transports. -/
 @[expose]
 def mkCone (F : I ⥤ C) : Cone (F ⋙ const) where
   pt := mk F
@@ -172,7 +180,7 @@ theorem lim_map_mkConstIso_hom {X Y : C} (f : X ⟶ Y) :
     lim_map_π ((Functor.const I).map f) i
 
 /-- The index category of the chosen presentation of a pro-object, the opposite of the index of
-Mathlib's chosen presentation `Ind.presentation` of the corresponding ind-object. -/
+Mathlib's chosen presentation {name}`Ind.presentation` of the corresponding ind-object. -/
 def Index (X : Pro C) : Type v := (Ind.presentation X.unop).Iᵒᵖ
 
 instance (X : Pro C) : SmallCategory X.Index :=
@@ -191,8 +199,8 @@ def mkDiagramIso (X : Pro C) : mk X.diagram ≅ X :=
   ((colimit.isColimit ((Ind.presentation X.unop).F ⋙ Ind.yoneda)).op.conePointUniqueUpToIso
     (mkConeIsLimit X.diagram)).symm ≪≫ (Ind.colimitPresentationCompYoneda X.unop).op.symm
 
-/-- **Every pro-object is presented.** Each object of `Pro C` is isomorphic to the pro-object
-presented by a small cofiltered diagram in `C`. -/
+/-- *Every pro-object is presented.* Each object of {lean}`Pro C` is isomorphic to the pro-object
+presented by a small cofiltered diagram in {lean}`C`. -/
 theorem exists_nonempty_iso_mk (X : Pro C) :
     ∃ (I : Type v) (_ : SmallCategory I) (_ : IsCofiltered I) (F : I ⥤ C),
       Nonempty (X ≅ mk F) :=

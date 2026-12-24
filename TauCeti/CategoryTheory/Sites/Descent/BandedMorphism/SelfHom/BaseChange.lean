@@ -9,51 +9,78 @@ public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Action
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.EndpointBaseChange
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.Transport
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.SelfHom.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the self-morphism sheaves and transport along isomorphisms
 
-Let `b` be an `A`-banding of a prestack `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, and let `X : F ⟶ F` be a
-band-preserving self-transformation. For `x` over `U` write `H_x(X) = F.sheafHom J x (X_U x)`.
-For `f : V ⟶ U` and an isomorphism `e : x ≅ x'`, restricting the transport
-`T_e : H_x(X) ⟶ H_{x'}(X)` (`BandedMorphism.selfHomSheafTransport`) to `Over V` and comparing with
-`H_{F(f) x'}(X)` (`BandedMorphism.fiberHomBaseChangeIso`) is comparing with `H_{F(f) x}(X)` and
-then transporting along `F(f) e` (`BandedMorphism.selfHomBaseChangeTransport_square`), the
-diagonal case of `BandedMorphism.fiberHomEndpointBaseChange_square`.
+Let $`b` be an $`A`-banding of a prestack pseudofunctor
+$`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}`, and let
+$`X : F \longrightarrow F` be a band-preserving self-transformation. For $`x` over $`U` write
+$`H_x(X) = \operatorname{sheafHom}(F, J, x, X_U(x))`. For $`f : V \longrightarrow U` and an
+isomorphism $`e : x \cong x'`, restricting the transport $`T_e : H_x(X) \longrightarrow H_{x'}(X)`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomSheafTransport)}`BandedMorphism.selfHomSheafTransport`)
+to $`\operatorname{Over}(V)` and comparing with $`H_{F(f) x'}(X)`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso)}`BandedMorphism.fiberHomBaseChangeIso`)
+is comparing with $`H_{F(f) x}(X)` and then transporting along $`F(f) e`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeTransport_square)}`BandedMorphism.selfHomBaseChangeTransport_square`),
+the diagonal case of
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomEndpointBaseChange_square)}`BandedMorphism.fiberHomEndpointBaseChange_square`.
 
-When the fibres are groupoids, sections of `H_x(X)` over `t : T ⟶ U` are isomorphisms
-`F(t) x ≅ X_T (F(t) x)` (`BandedMorphism.fiberHomTransportIsoEquiv`). For two equal arrows
-`h = k : T ⟶ U`, restricting a section over `h` to `k` along `Over.homMk (𝟙 T)` is, on these
-isomorphisms, the fibre transport `BandedMorphism.selfTransportActionIso` along any isomorphism
-`F(h) x ≅ F(k) x` (`BandedMorphism.selfHomTransport_over_eq`). Consequently base change is coherent
-with the identity and composition isomorphisms of `F`: the comparison along `𝟙 U` followed by the
-transport along `F(𝟙 U) x ≅ x` is the component of `overMapPullbackId`
-(`BandedMorphism.selfHomBaseChangeIso_id`), and the comparison along `g ≫ f` after
-`overMapPullbackComp g f` and followed by the transport along `F(g ≫ f) x ≅ F(g) (F(f) x)` is the
-restricted comparison along `f` followed by the comparison along `g`
-(`BandedMorphism.selfHomBaseChangeIso_comp`). Any connecting isomorphism may replace the
-pseudofunctor's (`BandedMorphism.selfHomBaseChangeIso_id_of_iso`,
-`BandedMorphism.selfHomBaseChangeIso_comp_of_iso`), and both laws hold as equalities of natural
-isomorphisms of functors of `X` (`BandedMorphism.selfHomBaseChangeNatIso_id`,
-`BandedMorphism.selfHomBaseChangeNatIso_comp`) (Olsson, Remark 31.5).
+When the fibres are groupoids, sections of $`H_x(X)` over $`t : T \longrightarrow U` are
+isomorphisms $`F(t) x \cong X_T (F(t) x)`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomTransportIsoEquiv)}`BandedMorphism.fiberHomTransportIsoEquiv`).
+For two equal arrows $`h = k : T \longrightarrow U`, restricting a section over $`h` to $`k` along
+$`\operatorname{homMk}(\mathbb{1}_T)` is, on these isomorphisms, the fibre transport
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso)}`BandedMorphism.selfTransportActionIso`
+along any isomorphism $`F(h) x \cong F(k) x`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomTransport_over_eq)}`BandedMorphism.selfHomTransport_over_eq`).
+Consequently base change is coherent with the identity and composition isomorphisms of $`F`: the
+comparison along $`\mathbb{1}_U` followed by the transport along $`F(𝟙 U) x \cong x` is the
+component of
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullbackId)}`overMapPullbackId`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_id)}`BandedMorphism.selfHomBaseChangeIso_id`),
+and the comparison along $`g \gg f` after $`\operatorname{overMapPullbackComp}(g, f)` and followed
+by the transport along $`F(g \gg f) x \cong F(g) (F(f) x)` is the restricted comparison along $`f`
+followed by the comparison along $`g`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_comp)}`BandedMorphism.selfHomBaseChangeIso_comp`).
+Any connecting isomorphism may replace the pseudofunctor's
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_id_of_iso)}`BandedMorphism.selfHomBaseChangeIso_id_of_iso`,
+{forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_comp_of_iso)}`BandedMorphism.selfHomBaseChangeIso_comp_of_iso`),
+and both laws hold as equalities of natural isomorphisms of functors of $`X`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_id)}`BandedMorphism.selfHomBaseChangeNatIso_id`,
+{forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_comp)}`BandedMorphism.selfHomBaseChangeNatIso_comp`)
+(Olsson, Remark 31.5).
 
 ## Main results
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `selfHomBaseChangeTransport_square`: base change commutes with transport along isomorphisms.
-* `selfHomTransport_over_eq`: restriction along an equality of arrows is transport along any
-  connecting isomorphism.
-* `selfHomBaseChangeIso_id`, `selfHomBaseChangeIso_comp`, with `selfHomBaseChangeIso_id_of_iso`
-  and `selfHomBaseChangeIso_comp_of_iso`: coherence of base change with the identity and
-  composition isomorphisms.
-* `selfHomBaseChangeNatIso_id`, `selfHomBaseChangeNatIso_comp`, with their `_of_iso` forms: the
-  same laws for natural isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeTransport_square)}`selfHomBaseChangeTransport_square`:
+  base change commutes with transport along isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomTransport_over_eq)}`selfHomTransport_over_eq`:
+  restriction along an equality of arrows is transport along any connecting isomorphism.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_id)}`selfHomBaseChangeIso_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_comp)}`selfHomBaseChangeIso_comp`,
+  with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_id_of_iso)}`selfHomBaseChangeIso_id_of_iso`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_comp_of_iso)}`selfHomBaseChangeIso_comp_of_iso`:
+  coherence of base change with the identity and composition isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_id)}`selfHomBaseChangeNatIso_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_comp)}`selfHomBaseChangeNatIso_comp`,
+  with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_id_of_iso)}`selfHomBaseChangeNatIso_id_of_iso`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeNatIso_comp_of_iso)}`selfHomBaseChangeNatIso_comp_of_iso`:
+  the same laws for natural isomorphisms.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Remark 31.5
 -/
 
 public section
@@ -69,9 +96,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A : Sheaf J AddCommGrpCat.{w}} {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   {b : F.AbelianBanding J A} [F.IsPrestack J] {U V : C}
 
-/-- **Base change commutes with transport along isomorphisms**: for `f : V ⟶ U` and `e : x ≅ x'`,
-restricting `T_e : H_x(X) ⟶ H_{x'}(X)` to `Over V` and comparing with `H_{F(f) x'}(X)` is comparing
-with `H_{F(f) x}(X)` and then transporting along `F(f) e`. -/
+/-- *Base change commutes with transport along isomorphisms*: for $`f : V \longrightarrow U` and
+$`e : x \cong x'`, restricting $`T_e : H_x(X) \longrightarrow H_{x'}(X)` to {lean}`Over V` and
+comparing with $`H_{F(f) x'}(X)` is comparing with $`H_{F(f) x}(X)` and then transporting along
+$`F(f) e`. -/
 @[reassoc]
 theorem selfHomBaseChangeTransport_square (f : V ⟶ U) (X : HomCategory b b)
     {x x' : F.obj (.mk (op U))} (e : x ≅ x') :
@@ -83,10 +111,10 @@ theorem selfHomBaseChangeTransport_square (f : V ⟶ U) (X : HomCategory b b)
   rwa [fiberHomEndpointTransport, fiberHomEndpointTransport, fiberHomEndpointTransportIso_self,
     fiberHomEndpointTransportIso_self] at h
 
-/-- **Restriction along an equality of arrows is transport**: for `h = k : T ⟶ U`, a section `p`
-over `h`, and any isomorphism `e : F(h) x ≅ F(k) x`, the isomorphism of the restriction of `p`
-along `Over.homMk (𝟙 T) : Over.mk k ⟶ Over.mk h` is the fibre transport along `e` of the
-isomorphism of `p`. -/
+/-- *Restriction along an equality of arrows is transport*: for $`h = k : T \longrightarrow U`, a
+section {lean}`p` over {lean}`h`, and any isomorphism $`e : F(h) x \cong F(k) x`, the isomorphism of
+the restriction of {lean}`p` along {lean}`Over.homMk (𝟙 T) : Over.mk k ⟶ Over.mk h` is the fibre
+transport along {lean}`e` of the isomorphism of {lean}`p`. -/
 theorem selfHomTransport_over_eq [∀ W : C, IsGroupoid (F.obj (.mk (op W)))]
     (X : HomCategory b b) (x : F.obj (.mk (op U))) {T : C} {h k : T ⟶ U} (hk : h = k)
     (p : ((fiberHomSheafFunctor b b J U x x).obj X).obj.obj (op (Over.mk h)))
@@ -108,9 +136,10 @@ section Coherence
 
 variable [∀ W : C, IsGroupoid (F.obj (.mk (op W)))]
 
-/-- **Base change along the identity**, for any connecting isomorphism: for
-`e : F(𝟙 U) x ≅ x`, the comparison `(𝟙 U)^* H_x(X) ≅ H_{F(𝟙 U) x}(X)` followed by the transport
-along `e` is the component at `H_x(X)` of `overMapPullbackId`. -/
+/-- *Base change along the identity*, for any connecting isomorphism: for $`e : F(𝟙 U) x \cong x`,
+the comparison $`(\mathbb{1}_U)^* H_x(X) \cong H_{F(\mathbb{1}_U) x}(X)` followed by the transport
+along {lean}`e` is the component at $`H_x(X)` of
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullbackId)}`overMapPullbackId`. -/
 theorem selfHomBaseChangeIso_id_of_iso (X : HomCategory b b) (x : F.obj (.mk (op U)))
     (e : (F.map (𝟙 U).op.toLoc).toFunctor.obj x ≅ x) :
     fiberHomBaseChangeIso (𝟙 U) x x X ≪≫ selfHomSheafTransportIso X e =
@@ -135,19 +164,21 @@ theorem selfHomBaseChangeIso_id_of_iso (X : HomCategory b b) (x : F.obj (.mk (op
         (F.map T.hom.op.toLoc).toFunctor.mapIso e)).symm
   exact selfTransportActionIso_hom_hom_trans X _ _ _
 
-/-- **Base change along the identity**: the comparison `(𝟙 U)^* H_x(X) ≅ H_{F(𝟙 U) x}(X)`
-followed by the transport along `F.mapId` at `x` is the component at `H_x(X)` of
-`overMapPullbackId`. -/
+/-- *Base change along the identity*: the comparison
+$`(\mathbb{1}_U)^* H_x(X) \cong H_{F(\mathbb{1}_U) x}(X)` followed by the transport along
+{lean}`F.mapId` at {lean}`x` is the component at $`H_x(X)` of
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullbackId)}`overMapPullbackId`. -/
 theorem selfHomBaseChangeIso_id (X : HomCategory b b) (x : F.obj (.mk (op U))) :
     fiberHomBaseChangeIso (𝟙 U) x x X ≪≫
         selfHomSheafTransportIso X ((Cat.Hom.toNatIso (F.mapId' (𝟙 U).op.toLoc)).app x) =
       (J.overMapPullbackId (Type v') U).app ((fiberHomSheafFunctor b b J U x x).obj X) :=
   selfHomBaseChangeIso_id_of_iso X x _
 
-/-- **Base change along a composite**, for any connecting isomorphism: for `f : V ⟶ U`,
-`g : W ⟶ V` and `e : F(g ≫ f) x ≅ F(g) (F(f) x)`, the component of `overMapPullbackComp g f`
-followed by the comparison along `g ≫ f` and the transport along `e` is the restriction along
-`g` of the comparison along `f` followed by the comparison along `g` at `F(f) x`. -/
+/-- *Base change along a composite*, for any connecting isomorphism: for $`f : V \longrightarrow U`,
+$`g : W \longrightarrow V` and $`e : F(g \gg f) x \cong F(g) (F(f) x)`, the component of
+$`\operatorname{overMapPullbackComp}(g, f)` followed by the comparison along $`g \gg f` and the
+transport along {lean}`e` is the restriction along {lean}`g` of the comparison along {lean}`f`
+followed by the comparison along {lean}`g` at $`F(f) x`. -/
 theorem selfHomBaseChangeIso_comp_of_iso {W : C} (f : V ⟶ U) (g : W ⟶ V) (X : HomCategory b b)
     (x : F.obj (.mk (op U)))
     (e : (F.map (g ≫ f).op.toLoc).toFunctor.obj x ≅
@@ -184,10 +215,10 @@ theorem selfHomBaseChangeIso_comp_of_iso {W : C} (f : V ⟶ U) (g : W ⟶ V) (X 
   -- `Over.mk ((T.hom ≫ g) ≫ f) = (Over.map f).obj ((Over.map g).obj T)`, which `rfl` closes.
   exact (selfTransportActionIso_independent X _ _).symm ▸ rfl
 
-/-- **Base change along a composite**: the component of `overMapPullbackComp g f` followed by
-the comparison along `g ≫ f` and the transport along the composition isomorphism
-`F(g ≫ f) x ≅ F(g) (F(f) x)` is the restriction along `g` of the comparison along `f` followed
-by the comparison along `g` at `F(f) x`. -/
+/-- *Base change along a composite*: the component of $`\operatorname{overMapPullbackComp}(g, f)`
+followed by the comparison along $`g \gg f` and the transport along the composition isomorphism
+$`F(g \gg f) x \cong F(g) (F(f) x)` is the restriction along {lean}`g` of the comparison along
+{lean}`f` followed by the comparison along {lean}`g` at $`F(f) x`. -/
 theorem selfHomBaseChangeIso_comp {W : C} (f : V ⟶ U) (g : W ⟶ V) (X : HomCategory b b)
     (x : F.obj (.mk (op U))) :
     (J.overMapPullbackComp (Type v') g f).app ((fiberHomSheafFunctor b b J U x x).obj X) ≪≫
@@ -198,9 +229,11 @@ theorem selfHomBaseChangeIso_comp {W : C} (f : V ⟶ U) (g : W ⟶ V) (X : HomCa
           ((F.map f.op.toLoc).toFunctor.obj x) X :=
   selfHomBaseChangeIso_comp_of_iso f g X x _
 
-/-- **Base change along the identity, naturally in the self-transformation**, for any connecting
-isomorphism `e : F(𝟙 U) x ≅ x`: the comparison followed by the transport along `e` is the
-whiskering of `overMapPullbackId` followed by the right unitor. -/
+/-- *Base change along the identity, naturally in the self-transformation*, for any connecting
+isomorphism $`e : F(𝟙 U) x \cong x`: the comparison followed by the transport along {lean}`e` is the
+whiskering of
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullbackId)}`overMapPullbackId` followed
+by the right unitor. -/
 theorem selfHomBaseChangeNatIso_id_of_iso (x : F.obj (.mk (op U)))
     (e : (F.map (𝟙 U).op.toLoc).toFunctor.obj x ≅ x) :
     fiberHomBaseChangeNatIso (bF := b) (bG := b) (𝟙 U) x x ≪≫ selfHomSheafTransportNatIso e =
@@ -212,9 +245,10 @@ theorem selfHomBaseChangeNatIso_id_of_iso (x : F.obj (.mk (op U)))
   rw [← Iso.app_hom (selfHomSheafTransportNatIso e), selfHomSheafTransportNatIso_app]
   exact congrArg Iso.hom (selfHomBaseChangeIso_id_of_iso X x e)
 
-/-- **Base change along the identity, naturally in the self-transformation**: the comparison
-followed by the transport along `F.mapId` at `x` is the whiskering of `overMapPullbackId`
-followed by the right unitor. -/
+/-- *Base change along the identity, naturally in the self-transformation*: the comparison followed
+by the transport along {lean}`F.mapId` at {lean}`x` is the whiskering of
+{name (full := CategoryTheory.GrothendieckTopology.overMapPullbackId)}`overMapPullbackId` followed
+by the right unitor. -/
 theorem selfHomBaseChangeNatIso_id (x : F.obj (.mk (op U))) :
     fiberHomBaseChangeNatIso (bF := b) (bG := b) (𝟙 U) x x ≪≫
         selfHomSheafTransportNatIso ((Cat.Hom.toNatIso (F.mapId' (𝟙 U).op.toLoc)).app x) =
@@ -222,10 +256,11 @@ theorem selfHomBaseChangeNatIso_id (x : F.obj (.mk (op U))) :
           (J.overMapPullbackId (Type v') U) ≪≫ Functor.rightUnitor _ :=
   selfHomBaseChangeNatIso_id_of_iso x _
 
-/-- **Base change along a composite, naturally in the self-transformation**, for any connecting
-isomorphism `e : F(g ≫ f) x ≅ F(g) (F(f) x)`: the associator, the whiskered
-`overMapPullbackComp g f`, the comparison along `g ≫ f` and the transport along `e` compose to
-the right whiskering of the comparison along `f` followed by the comparison along `g`. -/
+/-- *Base change along a composite, naturally in the self-transformation*, for any connecting
+isomorphism $`e : F(g \gg f) x \cong F(g) (F(f) x)`: the associator, the whiskered
+$`\operatorname{overMapPullbackComp}(g, f)`, the comparison along $`g \gg f` and the transport along
+{lean}`e` compose to the right whiskering of the comparison along {lean}`f` followed by the
+comparison along {lean}`g`. -/
 theorem selfHomBaseChangeNatIso_comp_of_iso {W : C} (f : V ⟶ U) (g : W ⟶ V)
     (x : F.obj (.mk (op U)))
     (e : (F.map (g ≫ f).op.toLoc).toFunctor.obj x ≅
@@ -245,8 +280,8 @@ theorem selfHomBaseChangeNatIso_comp_of_iso {W : C} (f : V ⟶ U) (g : W ⟶ V)
   rw [← Iso.app_hom (selfHomSheafTransportNatIso e), selfHomSheafTransportNatIso_app]
   exact congrArg Iso.hom (selfHomBaseChangeIso_comp_of_iso f g X x e)
 
-/-- **Base change along a composite, naturally in the self-transformation**: as
-`selfHomBaseChangeNatIso_comp_of_iso`, with the composition isomorphism of `F`. -/
+/-- *Base change along a composite, naturally in the self-transformation*: as
+{name}`selfHomBaseChangeNatIso_comp_of_iso`, with the composition isomorphism of {lean}`F`. -/
 theorem selfHomBaseChangeNatIso_comp {W : C} (f : V ⟶ U) (g : W ⟶ V)
     (x : F.obj (.mk (op U))) :
     Functor.associator (fiberHomSheafFunctor b b J U x x) (J.overMapPullback (Type v') f)

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Action
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Restriction
 
+set_option doc.verso true
+
 /-!
 # Restriction of fibre isomorphisms as a natural transformation
 
@@ -36,10 +38,11 @@ In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1, Remark 31.2 and Remark 31.5
-* [Michael Groechenig, Dimitri Wyss and Paul Ziegler, *Mirror symmetry for moduli of Higgs
-  bundles via p-adic integration*](https://doi.org/10.1007/s00222-020-00957-8),
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1, Remark 31.2 and Remark
+  31.5
+* [Michael Groechenig, Dimitri Wyss and Paul Ziegler, _Mirror symmetry for moduli of Higgs
+  bundles via p-adic integration_](https://doi.org/10.1007/s00222-020-00957-8),
   Definition 2.6 and §2.2.1
 -/
 
@@ -61,11 +64,12 @@ variable {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   [∀ U : C, IsGroupoid (G.obj (.mk (op U)))] (bF : F.AbelianBanding J A)
   (bG : G.AbelianBanding J A)
 
-/-- **Restriction of fibre isomorphisms, naturally in the transformation.** For `f : V ⟶ U` and
-objects `x` of `F` and `y` of `G` over `U`, the maps `fiberIsomRestriction f bG X x y` from
-`y ≅ X_U x` to `G(f) y ≅ X_V (F(f) x)` form a natural transformation from the fibre action
-functor at `U` to the fibre action functor at `V` followed by restriction of the action along
-`A(U) → A(V)`. -/
+/-- *Restriction of fibre isomorphisms, naturally in the transformation.* For
+$`f : V \longrightarrow U` and objects {lean}`x` of {lean}`F` and {lean}`y` of {lean}`G` over
+{lean}`U`, the maps {name}`fiberIsomRestriction` applied to $`f`, $`bG`, $`X`, $`x` and $`y` from
+$`y \cong X_U x` to $`G(f) y \cong X_V (F(f) x)` form a natural transformation from the fibre action
+functor at {lean}`U` to the fibre action functor at {lean}`V` followed by restriction of the action
+along $`A(U) \to A(V)`. -/
 noncomputable def fiberIsomRestrictionNatTrans (x : F.obj (.mk (op U)))
     (y : G.obj (.mk (op U))) :
     fiberIsomActionFunctor bF bG U x y ⟶
@@ -85,7 +89,8 @@ noncomputable def fiberIsomRestrictionNatTrans (x : F.obj (.mk (op U)))
     rw [fiberIsomActionFunctor_map_hom_apply, fiberIsomRestriction_hom_apply, Functor.mapIso_trans,
       Iso.trans_assoc, restrictionIso_modification, Iso.trans_assoc]
 
-/-- The component of `fiberIsomRestrictionNatTrans` at `X` is `fiberIsomRestriction`. -/
+/-- The component of {name}`fiberIsomRestrictionNatTrans` at {lean}`X` is
+{name}`fiberIsomRestriction`. -/
 @[simp]
 theorem fiberIsomRestrictionNatTrans_app (x : F.obj (.mk (op U))) (y : G.obj (.mk (op U)))
     (X : HomCategory bF bG) :
@@ -99,9 +104,9 @@ section Self
 variable {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {b : F.AbelianBanding J A}
   {x x' : F.obj (.mk (op U))}
 
-/-- **Self transport commutes with restriction.** For `e : x ≅ x'`, transporting along `e` and
-then restricting along `f` is restricting along `f` and then transporting along the pullback
-`F(f) e`. -/
+/-- *Self transport commutes with restriction.* For $`e : x \cong x'`, transporting along {lean}`e`
+and then restricting along {lean}`f` is restricting along {lean}`f` and then transporting along the
+pullback $`F(f)(e)`. -/
 @[reassoc]
 theorem selfTransportActionIso_restriction (X : HomCategory b b) (e : x ≅ x') :
     (selfTransportActionIso X e).hom ≫ fiberIsomRestriction f b X.obj x' x' =
@@ -123,10 +128,10 @@ theorem selfTransportActionIso_restriction (X : HomCategory b b) (e : x ≅ x') 
 
 variable [∀ U : C, IsGroupoid (F.obj (.mk (op U)))]
 
-/-- **Natural self transport commutes with restriction.** For `e : x ≅ x'`, the natural self
-transport along `e` followed by the restriction transformation at `x'` is the restriction
-transformation at `x` followed by the natural self transport along `F(f) e`, restricted along
-`A(U) → A(V)`. -/
+/-- *Natural self transport commutes with restriction.* For $`e : x \cong x'`, the natural self
+transport along {lean}`e` followed by the restriction transformation at {lean}`x'` is the
+restriction transformation at {lean}`x` followed by the natural self transport along $`F(f)(e)`,
+restricted along $`A(U) \to A(V)`. -/
 @[reassoc]
 theorem selfTransportNatIso_restriction (e : x ≅ x') :
     (selfTransportNatIso e).hom ≫ fiberIsomRestrictionNatTrans f b b x' x' =

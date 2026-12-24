@@ -9,40 +9,50 @@ public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import TauCeti.CategoryTheory.Bicategory.Functor.Cat
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-Yoneda lemma for representable presheaves
 
-Let `C` be a category, `X : C`, and `F` a `Cat`-valued pseudofunctor on `LocallyDiscrete Cᵒᵖ`,
-for instance a prestack. The representable presheaf `yoneda.obj X` defines the discrete
-pseudofunctor `Pseudofunctor.ofPresheaf (yoneda.obj X)`, whose fibre over `Y` is the set of
-morphisms `Y ⟶ X`. This file proves the 2-Yoneda lemma: strong transformations
-`ofPresheaf (yoneda.obj X) ⟶ F`, with modifications as morphisms, form a category equivalent to
-the fibre `F(X)`.
+Let $`C` be a category, $`X : C`, and $`F` a
+{forward_lean (ns := CategoryTheory.Pseudofunctor)}`Cat`-valued pseudofunctor on
+{forward_lean (ns := CategoryTheory)}`LocallyDiscrete Cᵒᵖ`, for instance a prestack. The
+representable presheaf {forward_lean (ns := CategoryTheory)}`yoneda.obj X` defines the discrete
+pseudofunctor {forward_lean (ns := CategoryTheory)}`Pseudofunctor.ofPresheaf (yoneda.obj X)`, whose
+fibre over $`Y` is the set of morphisms $`Y \longrightarrow X`. This file proves the 2-Yoneda
+lemma: strong transformations
+$`\operatorname{ofPresheaf}(\operatorname{yoneda}(X)) \longrightarrow F`, with modifications as
+morphisms, form a category equivalent to the fibre $`F(X)`.
 
-The equivalence `Pseudofunctor.yonedaEquiv` sends a strong transformation `η` to the image
-`η_X(𝟙 X)` of the identity of `X`. Its inverse `Pseudofunctor.yonedaPullback` sends an object `x`
-of `F(X)` to the strong transformation `Pseudofunctor.yonedaPullbackObj` whose component at `Y`
-sends `f : Y ⟶ X` to the pullback `F(f)(x)`, with naturality isomorphisms the composition
-comparisons of `F`.
+The equivalence
+{forward (full := CategoryTheory.Pseudofunctor.yonedaEquiv)}`Pseudofunctor.yonedaEquiv` sends a
+strong transformation $`\eta` to the image $`\eta_X(𝟙 X)` of the identity of $`X`. Its inverse
+{forward (full := CategoryTheory.Pseudofunctor.yonedaPullback)}`Pseudofunctor.yonedaPullback` sends
+an object $`x` of $`F(X)` to the strong transformation
+{forward (full := CategoryTheory.Pseudofunctor.yonedaPullbackObj)}`Pseudofunctor.yonedaPullbackObj`
+whose component at $`Y` sends $`f : Y \longrightarrow X` to the pullback $`F(f)(x)`, with naturality
+isomorphisms the composition comparisons of $`F`.
 
 For the pseudofunctor underlying a stack in groupoids over schemes this is the identification of
-morphisms `h_T → 𝒳` with objects of `𝒳(T)` (Stacks, Lemma 004B), retaining automorphisms.
+morphisms $`h_T \to \mathcal{X}` with objects of $`\mathcal{X}(T)` (Stacks, Lemma 004B), retaining
+automorphisms.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.yonedaPullbackObj`: the strong transformation
-  `f ↦ F(f)(x)` attached to an object `x` of `F(X)`.
-* `CategoryTheory.Pseudofunctor.yonedaPullback`: the functor
-  `F(X) ⥤ (ofPresheaf (yoneda.obj X) ⟶ F)`.
-* `CategoryTheory.Pseudofunctor.yonedaEvaluation`: evaluation at the identity of `X`.
-* `CategoryTheory.Pseudofunctor.yonedaEquiv`: the 2-Yoneda equivalence
-  `(ofPresheaf (yoneda.obj X) ⟶ F) ≌ F(X)`.
+* {forward}`CategoryTheory.Pseudofunctor.yonedaPullbackObj`: the strong transformation
+  $`f \mapsto F(f)(x)` attached to an object $`x` of $`F(X)`.
+* {forward}`CategoryTheory.Pseudofunctor.yonedaPullback`: the functor
+  $`F(X) \rightsquigarrow (\operatorname{ofPresheaf}(\operatorname{yoneda}(X)) \longrightarrow F)`.
+* {forward}`CategoryTheory.Pseudofunctor.yonedaEvaluation`: evaluation at the identity of $`X`.
+* {forward}`CategoryTheory.Pseudofunctor.yonedaEquiv`: the 2-Yoneda equivalence
+  $`(\operatorname{ofPresheaf}(\operatorname{yoneda}(X)) \longrightarrow F) \simeq F(X)`.
 
 ## References
 
 * [Stacks Project, Lemma 004B](https://stacks.math.columbia.edu/tag/004B)
-* Niles Johnson and Donald Yau, *2-Dimensional Categories*, Oxford University Press (2021),
+* Niles Johnson and Donald Yau, _2-Dimensional Categories_, Oxford University Press (2021),
   [arXiv:2002.06055](https://arxiv.org/abs/2002.06055), Section 8.3, for the bicategorical
   Yoneda lemma.
 -/
@@ -67,8 +77,8 @@ private lemma eqToHom_comp_eqToHom_comp {D : Type*} [Category* D] {X Y Z : D} (p
 variable {C : Type u} [Category.{v} C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v, max v w'})
   (X : C)
 
-/-- Pulling back a morphism `f : Y ⟶ X` along `g` corresponds to composing the corresponding
-`1`-morphism `⟨op X⟩ ⟶ Y` of `LocallyDiscrete Cᵒᵖ` with `g`. -/
+/-- Pulling back a morphism $`f : Y \longrightarrow X` along {lean}`g` corresponds to composing the
+corresponding $`1`-morphism {lean}`⟨op X⟩ ⟶ Y` of {lean}`LocallyDiscrete Cᵒᵖ` with {lean}`g`. -/
 lemma toLoc_op_ofPresheaf_objEquiv_comp {Y Y' : LocallyDiscrete Cᵒᵖ}
     (a : (ofPresheaf.{w'} (yoneda.obj X)).obj Y) (g : Y ⟶ Y') :
     (objEquiv Y.as a).op.toLoc ≫ g =
@@ -76,8 +86,9 @@ lemma toLoc_op_ofPresheaf_objEquiv_comp {Y Y' : LocallyDiscrete Cᵒᵖ}
         (((ofPresheaf.{w'} (yoneda.obj X)).map g).toFunctor.obj a)).op.toLoc :=
   rfl
 
-/-- Pulling back a morphism `f : Y ⟶ X` along `g₁` and then along `g₂` corresponds to the same
-`1`-morphism `⟨op X⟩ ⟶ Y''` as pulling it back along `g₁ ≫ g₂`. -/
+/-- Pulling back a morphism $`f : Y \longrightarrow X` along {lean}`g₁` and then along {lean}`g₂`
+corresponds to the same $`1`-morphism {lean}`⟨op X⟩ ⟶ Y''` as pulling it back along $`g_1 \gg g_2`.
+-/
 lemma toLoc_op_ofPresheaf_objEquiv_map_map {Y Y' Y'' : LocallyDiscrete Cᵒᵖ}
     (a : (ofPresheaf.{w'} (yoneda.obj X)).obj Y) (g₁ : Y ⟶ Y') (g₂ : Y' ⟶ Y'') :
     (objEquiv Y''.as (((ofPresheaf.{w'} (yoneda.obj X)).map g₂).toFunctor.obj
@@ -87,8 +98,9 @@ lemma toLoc_op_ofPresheaf_objEquiv_map_map {Y Y' Y'' : LocallyDiscrete Cᵒᵖ}
   simp only [objEquiv_map_toFunctor_obj]
   simp
 
-/-- The component at `Y` of `yonedaPullbackObj F X x`: the functor from the discrete category on
-the morphisms `f : Y ⟶ X` to `F(Y)` sending `f` to the pullback `F(f)(x)`. -/
+/-- The component at {lean}`Y` of {lean}`yonedaPullbackObj F X x`: the functor from the discrete
+category on the morphisms $`f : Y \longrightarrow X` to $`F(Y)` sending $`f` to the pullback
+$`F(f)(x)`. -/
 def yonedaPullbackApp (x : F.obj (.mk (op X))) (Y : LocallyDiscrete Cᵒᵖ) :
     (ofPresheaf.{w'} (yoneda.obj X)).obj Y ⟶ F.obj Y :=
   (ULift.downFunctor ⋙ Discrete.functor
@@ -109,9 +121,9 @@ lemma yonedaPullbackApp_toFunctor_map (x : F.obj (.mk (op X))) (Y : LocallyDiscr
   obtain rfl := IsDiscrete.eq_of_hom φ
   rw [Subsingleton.elim φ (𝟙 a), Functor.map_id, eqToHom_refl]
 
-/-- The naturality isomorphism of `yonedaPullbackObj F X x` at `g : Y ⟶ Y'`: at `f : Y ⟶ X` it is
-the composition comparison `F(f ≫ g)(x) ≅ F(g)(F(f)(x))` of `F`, written in
-`LocallyDiscrete Cᵒᵖ`. -/
+/-- The naturality isomorphism of {lean}`yonedaPullbackObj F X x` at $`g : Y \longrightarrow Y'`: at
+$`f : Y \longrightarrow X` it is the composition comparison $`F(f \gg g)(x) \cong F(g)(F(f)(x))` of
+{lean}`F`, written in {lean}`LocallyDiscrete Cᵒᵖ`. -/
 def yonedaPullbackNaturality (x : F.obj (.mk (op X))) {Y Y' : LocallyDiscrete Cᵒᵖ} (g : Y ⟶ Y') :
     (ofPresheaf.{w'} (yoneda.obj X)).map g ≫ yonedaPullbackApp F X x Y' ≅
       yonedaPullbackApp F X x Y ≫ F.map g :=
@@ -140,9 +152,9 @@ lemma yonedaPullbackNaturality_inv_toNatTrans_app (x : F.obj (.mk (op X)))
         (toLoc_op_ofPresheaf_objEquiv_comp X a g)).inv.toNatTrans.app x :=
   rfl
 
-/-- The strong transformation `ofPresheaf (yoneda.obj X) ⟶ F` attached to an object `x` of
-`F(X)`: its component at `Y` sends `f : Y ⟶ X` to `F(f)(x)`, and its naturality isomorphisms are
-the composition comparisons of `F`. -/
+/-- The strong transformation {lean}`ofPresheaf (yoneda.obj X) ⟶ F` attached to an object {lean}`x`
+of $`F(X)`: its component at $`Y` sends $`f : Y \longrightarrow X` to $`F(f)(x)`, and its naturality
+isomorphisms are the composition comparisons of {lean}`F`. -/
 def yonedaPullbackObj (x : F.obj (.mk (op X))) : ofPresheaf.{w'} (yoneda.obj X) ⟶ F where
   app Y := yonedaPullbackApp F X x Y
   naturality g := yonedaPullbackNaturality F X x g
@@ -185,8 +197,8 @@ lemma yonedaPullbackObj_naturality (x : F.obj (.mk (op X))) {Y Y' : LocallyDiscr
     (yonedaPullbackObj F X x).naturality g = yonedaPullbackNaturality F X x g :=
   rfl
 
-/-- The component at `Y` of `yonedaPullbackMap F X φ`: the natural transformation with components
-`F(f)(φ)`. -/
+/-- The component at {lean}`Y` of {lean}`yonedaPullbackMap F X φ`: the natural transformation with
+components $`F(f)(\varphi)`. -/
 def yonedaPullbackMapApp {x y : F.obj (.mk (op X))} (φ : x ⟶ y) (Y : LocallyDiscrete Cᵒᵖ) :
     yonedaPullbackApp F X x Y ⟶ yonedaPullbackApp F X y Y where
   toNatTrans :=
@@ -202,8 +214,8 @@ lemma yonedaPullbackMapApp_toNatTrans_app {x y : F.obj (.mk (op X))} (φ : x ⟶
       (F.map (objEquiv Y.as a).op.toLoc).toFunctor.map φ :=
   rfl
 
-/-- The modification `yonedaPullbackObj F X x ⟶ yonedaPullbackObj F X y` induced by a morphism
-`φ : x ⟶ y` of `F(X)`, with components `F(f)(φ)`. -/
+/-- The modification {lean}`yonedaPullbackObj F X x ⟶ yonedaPullbackObj F X y` induced by a morphism
+$`\varphi : x \longrightarrow y` of $`F(X)`, with components $`F(f)(\varphi)`. -/
 def yonedaPullbackMap {x y : F.obj (.mk (op X))} (φ : x ⟶ y) :
     yonedaPullbackObj F X x ⟶ yonedaPullbackObj F X y :=
   ⟨{ app Y := yonedaPullbackMapApp F X φ Y
@@ -218,8 +230,10 @@ lemma yonedaPullbackMap_as_app {x y : F.obj (.mk (op X))} (φ : x ⟶ y) (Y : Lo
     (yonedaPullbackMap F X φ).as.app Y = yonedaPullbackMapApp F X φ Y :=
   rfl
 
-/-- The functor `F(X) ⥤ (ofPresheaf (yoneda.obj X) ⟶ F)` sending `x` to the strong transformation
-`f ↦ F(f)(x)`; it is the inverse of the 2-Yoneda equivalence `yonedaEquiv F X`. -/
+/-- The functor
+$`F(X) \rightsquigarrow (\operatorname{ofPresheaf}(\operatorname{yoneda}(X)) \longrightarrow F)`
+sending $`x` to the strong transformation $`f \mapsto F(f)(x)`; it is the inverse of the 2-Yoneda
+equivalence {lean}`yonedaEquiv F X`. -/
 def yonedaPullback : F.obj (.mk (op X)) ⥤ (ofPresheaf.{w'} (yoneda.obj X) ⟶ F) where
   obj := yonedaPullbackObj F X
   map := yonedaPullbackMap F X
@@ -240,8 +254,8 @@ lemma yonedaPullback_map {x y : F.obj (.mk (op X))} (φ : x ⟶ y) :
     (yonedaPullback F X).map φ = yonedaPullbackMap F X φ :=
   rfl
 
-/-- Evaluation of a strong transformation `ofPresheaf (yoneda.obj X) ⟶ F` at the identity of `X`;
-it is the functor of the 2-Yoneda equivalence `yonedaEquiv F X`. -/
+/-- Evaluation of a strong transformation {lean}`ofPresheaf (yoneda.obj X) ⟶ F` at the identity of
+{lean}`X`; it is the functor of the 2-Yoneda equivalence {lean}`yonedaEquiv F X`. -/
 def yonedaEvaluation : (ofPresheaf.{w'} (yoneda.obj X) ⟶ F) ⥤ F.obj (.mk (op X)) where
   obj η := (η.app (.mk (op X))).toFunctor.obj
     ((objEquiv.{w'} (P := yoneda.obj X) (op X)).symm (𝟙 X))
@@ -262,8 +276,8 @@ lemma yonedaEvaluation_map {η θ : ofPresheaf.{w'} (yoneda.obj X) ⟶ F} (Γ : 
         ((objEquiv.{w'} (P := yoneda.obj X) (op X)).symm (𝟙 X)) :=
   rfl
 
-/-- The counit of the 2-Yoneda equivalence: evaluating `f ↦ F(f)(x)` at `𝟙 X` gives
-`F(𝟙)(x) ≅ x`, the unit comparison of `F`. -/
+/-- The counit of the 2-Yoneda equivalence: evaluating $`f \mapsto F(f)(x)` at {lean}`𝟙 X` gives
+$`F(𝟙)(x) \cong x`, the unit comparison of {lean}`F`. -/
 def yonedaCounitIso : yonedaPullback F X ⋙ yonedaEvaluation F X ≅ 𝟭 _ :=
   NatIso.ofComponents (fun x ↦ (Cat.Hom.toNatIso (F.mapId (.mk (op X)))).app x)
     (fun φ ↦ (F.mapId (.mk (op X))).hom.toNatTrans.naturality φ)
@@ -278,8 +292,8 @@ lemma yonedaCounitIso_inv_app (x : F.obj (.mk (op X))) :
     (yonedaCounitIso F X).inv.app x = (F.mapId (.mk (op X))).inv.toNatTrans.app x :=
   rfl
 
-/-- Every object of the fibre of `ofPresheaf (yoneda.obj X)` over `Y` is the pullback of the
-identity of `X` along the corresponding `1`-morphism `⟨op X⟩ ⟶ Y`. -/
+/-- Every object of the fibre of {lean}`ofPresheaf (yoneda.obj X)` over {lean}`Y` is the pullback of
+the identity of {lean}`X` along the corresponding $`1`-morphism {lean}`⟨op X⟩ ⟶ Y`. -/
 lemma eq_map_obj_ofPresheaf_objEquiv_symm_id {Y : LocallyDiscrete Cᵒᵖ}
     (a : (ofPresheaf.{w'} (yoneda.obj X)).obj Y) :
     a = ((ofPresheaf.{w'} (yoneda.obj X)).map (objEquiv Y.as a).op.toLoc).toFunctor.obj
@@ -288,8 +302,9 @@ lemma eq_map_obj_ofPresheaf_objEquiv_symm_id {Y : LocallyDiscrete Cᵒᵖ}
     simp only [objEquiv_map_toFunctor_obj, Equiv.apply_symm_apply]
     simp)
 
-/-- The component at `Y` of the unit of the 2-Yoneda equivalence at `η`: at `f : Y ⟶ X` it is
-the naturality isomorphism `η_Y(f) ≅ F(f)(η_X(𝟙 X))` of `η` at `f`. -/
+/-- The component at {lean}`Y` of the unit of the 2-Yoneda equivalence at {lean}`η`: at
+$`f : Y \longrightarrow X` it is the naturality isomorphism $`\eta_Y(f) \cong F(f)(\eta_X(𝟙 X))` of
+{lean}`η` at $`f`. -/
 def yonedaUnitApp (η : ofPresheaf.{w'} (yoneda.obj X) ⟶ F) (Y : LocallyDiscrete Cᵒᵖ) :
     η.app Y ≅ yonedaPullbackApp F X
       ((η.app (.mk (op X))).toFunctor.obj
@@ -317,8 +332,9 @@ lemma yonedaUnitApp_inv_toNatTrans_app (η : ofPresheaf.{w'} (yoneda.obj X) ⟶ 
         (η.app Y).toFunctor.map (eqToHom (eq_map_obj_ofPresheaf_objEquiv_symm_id X a).symm) :=
   rfl
 
-/-- The unit of the 2-Yoneda equivalence at `η`: the invertible modification from `η` to the
-strong transformation `f ↦ F(f)(η_X(𝟙 X))`, with components `yonedaUnitApp F X η`. -/
+/-- The unit of the 2-Yoneda equivalence at {lean}`η`: the invertible modification from {lean}`η` to
+the strong transformation $`f \mapsto F(f)(\eta_X(𝟙 X))`, with components
+{lean}`yonedaUnitApp F X η`. -/
 def yonedaUnitIsoApp (η : ofPresheaf.{w'} (yoneda.obj X) ⟶ F) :
     η ≅ yonedaPullbackObj F X ((yonedaEvaluation F X).obj η) :=
   isoMk (yonedaUnitApp F X η) fun {Y Y'} g ↦ by
@@ -384,10 +400,10 @@ lemma yonedaUnitIso_inv_app (η : ofPresheaf.{w'} (yoneda.obj X) ⟶ F) :
     (yonedaUnitIso F X).inv.app η = (yonedaUnitIsoApp F X η).inv :=
   rfl
 
-/-- The 2-Yoneda lemma (Stacks, Lemma 004B): evaluation at the identity of `X` is an equivalence
-between the category of strong transformations `ofPresheaf (yoneda.obj X) ⟶ F`, with
-modifications as morphisms, and the fibre `F(X)`. Its inverse sends `x` to the strong
-transformation `f ↦ F(f)(x)`. -/
+/-- The 2-Yoneda lemma (Stacks, Lemma 004B): evaluation at the identity of {lean}`X` is an
+equivalence between the category of strong transformations {lean}`ofPresheaf (yoneda.obj X) ⟶ F`,
+with modifications as morphisms, and the fibre $`F(X)`. Its inverse sends $`x` to the strong
+transformation $`f \mapsto F(f)(x)`. -/
 @[stacks 004B]
 def yonedaEquiv : (ofPresheaf.{w'} (yoneda.obj X) ⟶ F) ≌ F.obj (.mk (op X)) :=
   Equivalence.mk (yonedaEvaluation F X) (yonedaPullback F X) (yonedaUnitIso F X)

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Coverage
 
+set_option doc.verso true
+
 /-!
 # Coverage pullback refinements
 

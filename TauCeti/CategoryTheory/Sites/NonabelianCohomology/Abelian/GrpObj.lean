@@ -7,38 +7,45 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of torsor classes under a commutative group object
 
-Let `(C, J)` be a subcanonical site, where `C` is cartesian monoidal, and let `G` be a commutative
-group object of `C`, for instance a commutative group scheme over `S` in `Over S` with the fppf
-topology. The sheaf of points `h_G` is then a sheaf of commutative groups
-(`CategoryTheory.GrothendieckTopology.isMulCommutative_uliftYonedaGrp_obj_obj`), so the classes of
-`h_G`-torsors form a commutative monoid under the contracted product
-(`CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`).
+Let $`(C, J)` be a subcanonical site, where $`C` is cartesian monoidal, and let $`G` be a
+commutative group object of $`C`, for instance a commutative group scheme over $`S` in
+{name}`CategoryTheory.Over` $`S` with the fppf topology. The sheaf of points $`h_G` is then a sheaf
+of commutative groups
+({name}`CategoryTheory.GrothendieckTopology.isMulCommutative_uliftYonedaGrp_obj_obj`), so the
+classes of $`h_G`-torsors form a commutative monoid under the contracted product
+({name}`CategoryTheory.Sheaf.NonabelianH1.mk_mul_mk`).
 
-For torsors `X`, `Y` and `Z` of `C` under `G`, this file computes the product of the classes of
-`X` and `Y` by morphisms in `C`: it is the class of `Z` exactly when there is a morphism
-`m : X ⊗ Y ⟶ Z` which is `G`-equivariant in each variable,
-`m (g • x, y) = g • m (x, y) = m (x, g • y)`. Such an `m` induces a morphism of torsors from the
-contracted product `X ∧ Y` to `Z`, hence an isomorphism. Conversely, a morphism of torsors
-`X ∧ Y ⟶ Z` is determined by its composite with `X × Y ⟶ X ∧ Y`, a bi-equivariant morphism of
-sheaves, which by the Yoneda lemma is represented by a morphism `X ⊗ Y ⟶ Z`. For instance, the
-tensor product of line bundles `Picᵈ ×_S Picᵉ ⟶ Picᵈ⁺ᵉ` is such a morphism between components of
-a Picard scheme.
+For torsors $`X`, $`Y` and $`Z` of $`C` under $`G`, this file computes the product of the classes of
+$`X` and $`Y` by morphisms in $`C`: it is the class of $`Z` exactly when there is a morphism
+$`m : X \otimes Y \longrightarrow Z` which is $`G`-equivariant in each variable,
+$`m (g \cdot x, y) = g \cdot m (x, y) = m (x, g \cdot y)`. Such an $`m` induces a morphism of
+torsors from the contracted product $`X \land Y` to $`Z`, hence an isomorphism. Conversely, a
+morphism of torsors $`X \land Y \longrightarrow Z` is determined by its composite with
+$`X \times Y \longrightarrow X \land Y`, a bi-equivariant morphism of sheaves, which by the Yoneda
+lemma is represented by a morphism $`X \otimes Y \longrightarrow Z`. For instance, the tensor
+product of line bundles
+$`\operatorname{Pic}^d \times_S \operatorname{Pic}^e \longrightarrow \operatorname{Pic}^{d+e}` is
+such a morphism between components of a Picard scheme.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_mul_mk_toTorsor_iff`: the product of
-  the classes of `X` and `Y` is the class of `Z` if and only if there is a bi-equivariant morphism
-  `X ⊗ Y ⟶ Z`;
-* `CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_mul_mk_toTorsor`: a bi-equivariant
-  morphism `X ⊗ Y ⟶ Z` identifies the product of the classes of `X` and `Y` with the class of `Z`.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_mul_mk_toTorsor_iff`: the
+  product of the classes of $`X` and $`Y` is the class of $`Z` if and only if there is a
+  bi-equivariant morphism $`X \otimes Y \longrightarrow Z`;
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_mul_mk_toTorsor`: a
+  bi-equivariant morphism $`X \otimes Y \longrightarrow Z` identifies the product of the classes of
+  $`X` and $`Y` with the class of $`Z`.
 
 ## References
 
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §1.3, for the contracted product of
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §1.3, for the contracted product of
   torsors under a commutative group.
 -/
 
@@ -62,7 +69,8 @@ variable [HasWeakSheafify J (Type (max v w))] [J.WEqualsLocallyBijective (Type (
 
 omit [BraidedCategory C] [IsCommMonObj G.X] [HasWeakSheafify J (Type (max v w))]
   [J.WEqualsLocallyBijective (Type (max v w))] in
-/-- The morphism of sheaves of points `(x, y) ↦ m (x, y)` induced by `m : X ⊗ Y ⟶ Z`. -/
+/-- The morphism of sheaves of points $`(x, y) \mapsto m (x, y)` induced by
+$`m : X \otimes Y \longrightarrow Z`. -/
 private noncomputable def sheafLift (m : X ⊗ Y ⟶ Z) :
     (toTorsor.{w} hX).sheaf ⊗ (toTorsor.{w} hY).sheaf ⟶ (toTorsor.{w} hZ).sheaf :=
   ObjectProperty.homMk
@@ -81,16 +89,19 @@ private noncomputable def sheafLift (m : X ⊗ Y ⟶ Z) :
 
 omit [BraidedCategory C] [IsCommMonObj G.X] [HasWeakSheafify J (Type (max v w))]
   [J.WEqualsLocallyBijective (Type (max v w))] in
-/-- The morphism of sheaves induced by `m : X ⊗ Y ⟶ Z` sends `(x, y)` to `m (x, y)`. -/
+/-- The morphism of sheaves induced by $`m : X \otimes Y \longrightarrow Z` sends $`(x, y)` to
+$`m(x, y)`. -/
 private lemma toTorsorSectionEquiv_sheafLift_hom_app (m : X ⊗ Y ⟶ Z) {T : Cᵒᵖ}
     (x : (toTorsor.{w} hX).sheaf.obj.obj T) (y : (toTorsor.{w} hY).sheaf.obj.obj T) :
     hZ.toTorsorSectionEquiv T ((sheafLift hX hY hZ m).hom.app T (x, y)) =
       lift (hX.toTorsorSectionEquiv T x) (hY.toTorsorSectionEquiv T y) ≫ m :=
   Equiv.apply_symm_apply _ _
 
-/-- A morphism of torsors `X ∧ Y ⟶ Z` from the contracted product is given on classes `[x, y]` of
-points `x : T ⟶ X` and `y : T ⟶ Y` by `lift x y ≫ m` for the morphism `m : X ⊗ Y ⟶ Z` it assigns
-to the universal pair of points `(fst, snd)`. -/
+/-- A morphism of torsors $`X \land Y \longrightarrow Z` from the contracted product is given on
+classes $`[x, y]` of points $`x : T \longrightarrow X` and $`y : T \longrightarrow Y` by
+{lean}`lift x y` composed with $`m` for the morphism $`m : X \otimes Y \longrightarrow Z` it assigns
+to the universal pair of points ({name (full := CategoryTheory.CartesianMonoidalCategory.fst)}`fst`,
+{name (full := CategoryTheory.CartesianMonoidalCategory.snd)}`snd`). -/
 private lemma lift_comp_eq_toTorsorSectionEquiv_hom_app
     (F : (toTorsor.{w} hX).mul (toTorsor.{w} hY) ⟶ toTorsor.{w} hZ) {T : C} (x : T ⟶ X)
     (y : T ⟶ Y) :
@@ -104,10 +115,10 @@ private lemma lift_comp_eq_toTorsorSectionEquiv_hom_app
     ← NatTrans.naturality_apply F.hom.hom, Sheaf.Torsor.map_mulMk, toTorsorSectionEquiv_symm_map,
     toTorsorSectionEquiv_symm_map, Quiver.Hom.unop_op, lift_fst, lift_snd]
 
-/-- **Products of torsor classes under a commutative group object.** For torsors `X`, `Y` and `Z`
-under a commutative group object `G`, the product of the classes of `X` and `Y` under the
-contracted product is the class of `Z` if and only if there is a morphism `m : X ⊗ Y ⟶ Z` which is
-`G`-equivariant in each variable. -/
+/-- *Products of torsor classes under a commutative group object.* For torsors {lean}`X`, {lean}`Y`
+and {lean}`Z` under a commutative group object {lean}`G`, the product of the classes of {lean}`X`
+and {lean}`Y` under the contracted product is the class of {lean}`Z` if and only if there is a
+morphism $`m : X \otimes Y \longrightarrow Z` which is {lean}`G`-equivariant in each variable. -/
 theorem mk_toTorsor_mul_mk_toTorsor_iff :
     Sheaf.NonabelianH1.mk (toTorsor.{w} hX) * Sheaf.NonabelianH1.mk (toTorsor.{w} hY) =
         Sheaf.NonabelianH1.mk (toTorsor.{w} hZ) ↔
@@ -134,8 +145,9 @@ theorem mk_toTorsor_mul_mk_toTorsor_iff :
     -- The first obligation is equivariance in the left factor, the second in the right one.
     exacts [(hm _ _ _ _).1, (hm _ _ _ _).2]
 
-/-- A morphism `m : X ⊗ Y ⟶ Z` which is `G`-equivariant in each variable identifies the product of
-the classes of the torsors `X` and `Y` under a commutative group object `G` with the class of `Z`.
+/-- A morphism $`m : X \otimes Y \longrightarrow Z` which is {lean}`G`-equivariant in each variable
+identifies the product of the classes of the torsors {lean}`X` and {lean}`Y` under a commutative
+group object {lean}`G` with the class of {lean}`Z`.
 -/
 theorem mk_toTorsor_mul_mk_toTorsor (m : X ⊗ Y ⟶ Z)
     (hl : ∀ (T : C) (g : T ⟶ G.X) (x : T ⟶ X) (y : T ⟶ Y),

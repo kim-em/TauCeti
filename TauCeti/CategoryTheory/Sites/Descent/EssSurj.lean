@@ -7,23 +7,34 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.EssSurj
 public import TauCeti.CategoryTheory.Sites.Descent.PresheafHomMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presheaves of morphisms of an extension along essentially surjective functors
 
-Let `D : F.EssSurjExtension` extend a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` along
-essentially surjective functors out of its fibres. A presheaf on `Over U` whose sections over
-`t : T ⟶ U` are the new arrows between the pullbacks of two objects along `t`, compatibly with
-restriction, is the presheaf of morphisms of `D.pseudofunctor`. If these presheaves are sheaves for
-objects coming from `F`, then `D.pseudofunctor` is a prestack.
+Let $`D`, a
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.EssSurj")}`CategoryTheory.Pseudofunctor.EssSurjExtension`
+of $`F`, extend a pseudofunctor
+$`F \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` along essentially
+surjective functors out of its fibres. A presheaf on {name}`CategoryTheory.Over` $`U` whose sections
+over $`t : T \longrightarrow U` are the new arrows between the pullbacks of two objects along $`t`,
+compatibly with restriction, is the presheaf of morphisms of
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.EssSurj") (full := CategoryTheory.Pseudofunctor.EssSurjExtension.pseudofunctor)}`pseudofunctor`
+of $`D`. If these presheaves are sheaves for objects coming from $`F`, then
+{name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.EssSurj")}`CategoryTheory.Pseudofunctor.EssSurjExtension.pseudofunctor`
+of $`D` is a prestack.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.pullHom_eq`: the restriction maps of the presheaves
-  of morphisms of `D.pseudofunctor`.
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.presheafHomIso`: the identification of these
-  presheaves.
-* `CategoryTheory.Pseudofunctor.EssSurjExtension.isPrestack`: the prestack criterion.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.pullHom_eq`: the restriction maps of the
+  presheaves of morphisms of
+  {name (scope := "TauCeti.CategoryTheory.Bicategory.NaturalTransformation.EssSurj") (full := CategoryTheory.Pseudofunctor.EssSurjExtension.pseudofunctor)}`pseudofunctor`
+  of $`D`.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.presheafHomIso`: the identification of
+  these presheaves.
+* {forward}`CategoryTheory.Pseudofunctor.EssSurjExtension.isPrestack`: the prestack criterion.
 -/
 
 public section
@@ -39,8 +50,8 @@ open LocallyDiscreteOpToCat
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   (D : F.EssSurjExtension)
 
-/-- The pullback `pullHom` in `D.pseudofunctor` of an arrow along `g` is its image under `D.map`,
-composed with the composition isomorphisms of `D`. -/
+/-- The pullback {name}`pullHom` in {lean}`D.pseudofunctor` of an arrow along {lean}`g` is its image
+under {lean}`D.map`, composed with the composition isomorphisms of {lean}`D`. -/
 lemma pullHom_eq {U U' T V : C} {x : D.obj (op U)} {y : D.obj (op U')} {t : T ⟶ U} {s : T ⟶ U'}
     (ψ : (D.map t.op).obj x ⟶ (D.map s.op).obj y) (g : V ⟶ T) (gt : V ⟶ U) (gs : V ⟶ U')
     (hgt : g ≫ t = gt) (hgs : g ≫ s = gs) :
@@ -62,9 +73,9 @@ variable {U : C} (x y : D.obj (op U)) (P : (Over U)ᵒᵖ ⥤ Type v')
           (D.mapComp T.hom.op p.left.op T'.hom.op (by rw [← Over.w p]; rfl)).inv.app y =
       e T' (P.map p.op t))
 
-/-- A presheaf `P` whose sections over `T` correspond to the arrows between the pullbacks of `x` and
-`y` to `T`, compatibly with restriction, is the presheaf of morphisms from `x` to `y` in
-`D.pseudofunctor`. -/
+/-- A presheaf {lean}`P` whose sections over $`T` correspond to the arrows between the pullbacks of
+{lean}`x` and {lean}`y` to $`T`, compatibly with restriction, is the presheaf of morphisms from
+{lean}`x` to {lean}`y` in {lean}`D.pseudofunctor`. -/
 -- The body is exposed so that its components are definitionally the bijections `e T`.
 @[expose] def presheafHomIso : P ≅ D.pseudofunctor.presheafHom (S := U) x y :=
   NatIso.ofComponents (fun T ↦ (e T.unop).toIso) fun p ↦
@@ -82,8 +93,8 @@ lemma presheafHomIso_inv_app_apply (T : (Over U)ᵒᵖ)
 
 end presheafHomIso
 
-/-- `D.pseudofunctor` is a prestack if its presheaves of morphisms between objects coming from `F`
-are sheaves. -/
+/-- {lean}`D.pseudofunctor` is a prestack if its presheaves of morphisms between objects coming from
+{lean}`F` are sheaves. -/
 lemma isPrestack (J : GrothendieckTopology C)
     (h : ∀ {U : C} (x y : F.obj (.mk (op U))), Presheaf.IsSheaf (J.over U)
       (D.pseudofunctor.presheafHom (S := U) ((D.toObj (op U)).obj x) ((D.toObj (op U)).obj y))) :

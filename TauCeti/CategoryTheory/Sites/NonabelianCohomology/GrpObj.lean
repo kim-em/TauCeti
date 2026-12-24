@@ -11,81 +11,100 @@ public import TauCeti.CategoryTheory.Monoidal.Cartesian.Action
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Mod
 public import TauCeti.CategoryTheory.Sites.Canonical
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsors under a group object of a site
 
-Let `(C, J)` be a site whose topology is subcanonical, where `C` is cartesian monoidal, and let `G`
-be a group object of `C`, for instance a group scheme over a base scheme `S` in `Over S` with the
-fppf topology. The functor of points `T ↦ (T ⟶ G)` is a sheaf of groups on `C`, the sheaf of
-points `h_G`. This file compares the torsors of `C` itself with the torsors under `h_G` in the
-sense of `CategoryTheory.Sheaf.Torsor`.
+Let $`(C, J)` be a site whose topology is subcanonical, where $`C` is cartesian monoidal, and let
+$`G` be a group object of $`C`, for instance a group scheme over a base scheme $`S` in `Over S` with
+the fppf topology. The functor of points $`T \mapsto (T \longrightarrow G)` is a sheaf of groups on
+$`C`, the sheaf of points $`h_G`. This file compares the torsors of $`C` itself with the torsors
+under $`h_G` in the sense of {name}`CategoryTheory.Sheaf.Torsor`.
 
-An object `X` of `C` with an action of `G` is a `G`-torsor for `J`, `J.IsTorsor G X`, when the
-morphism `(g, x) ↦ (g • x, x)` from `G ⊗ X` to `X ⊗ X` is an isomorphism and `X` has sections
-locally for `J`. Its functor of points is then a torsor under `h_G`, `IsTorsor.toTorsor`, and this
-assignment is fully faithful: morphisms of torsors of sheaves are exactly the equivariant
-morphisms in `C`. Consequently the classes in `NonabelianH1 h_G` detect isomorphism of torsors of
-`C`, the class of `X` is the base point exactly when `X` has a global section, and an equivariant
-morphism of torsors is an isomorphism in `C`. The `G`-torsors of `C` form a full subcategory of
-the `G`-module objects, and the functor of points `toTorsorFunctor` from it is fully faithful.
-Conversely, a torsor `P` under `h_G` whose underlying sheaf is represented by an object `X` comes
-from a `G`-torsor structure on `X`: the action of `G` on `X` corresponds by the Yoneda lemma to the
-action on `P`, and `P` is isomorphic to the torsor of points of `X`. So the essential image of the
-functor of points consists of the torsors whose underlying sheaf is representable.
+An object $`X` of $`C` with an action of $`G` is a $`G`-torsor for $`J`, `J.IsTorsor G X`, when the
+morphism $`(g, x) \mapsto (g \cdot x, x)` from $`G \otimes X` to $`X \otimes X` is an isomorphism
+and $`X` has sections locally for $`J`. Its functor of points is then a torsor under $`h_G`,
+{forward (full := CategoryTheory.GrothendieckTopology.IsTorsor.toTorsor)}`IsTorsor.toTorsor`, and
+this assignment is fully faithful: morphisms of torsors of sheaves are exactly the equivariant
+morphisms in $`C`. Consequently the classes in `NonabelianH1 h_G` detect isomorphism of torsors of
+$`C`, the class of $`X` is the base point exactly when $`X` has a global section, and an equivariant
+morphism of torsors is an isomorphism in $`C`. The $`G`-torsors of $`C` form a full subcategory of
+the $`G`-module objects, and the functor of points
+{forward (full := CategoryTheory.GrothendieckTopology.toTorsorFunctor)}`toTorsorFunctor` from it is
+fully faithful. Conversely, a torsor $`P` under $`h_G` whose underlying sheaf is represented by an
+object $`X` comes from a $`G`-torsor structure on $`X`: the action of $`G` on $`X` corresponds by
+the Yoneda lemma to the action on $`P`, and $`P` is isomorphic to the torsor of points of $`X`. So
+the essential image of the functor of points consists of the torsors whose underlying sheaf is
+representable.
 
-The sheaf of points is taken with values in groups of a universe `max v w` for an arbitrary `w`,
-so that its torsors can be sheafified in a large site such as the big fppf site of a scheme;
-this is what the functoriality `NonabelianH1.map` along homomorphisms requires.
+The sheaf of points is taken with values in groups of a universe $`\max(v, w)` for an arbitrary
+$`w`, so that its torsors can be sheafified in a large site such as the big fppf site of a scheme;
+this is what the functoriality
+{name (full := CategoryTheory.Sheaf.NonabelianH1.map)}`NonabelianH1.map` along homomorphisms
+requires.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.uliftYonedaGrp`: the functor sending a group object to its
-  sheaf of points, whose underlying sheaf of sets is represented by the group object
-  (`uliftYonedaGrpObjRepresentableBy`). Its sections over `U`, and those of its restriction to
-  the slice over `T` (`uliftYonedaGrpOverObjEquiv`), are the morphisms `U ⟶ G`.
-* `CategoryTheory.GrothendieckTopology.isMulCommutative_uliftYonedaGrp_obj_obj`: the sheaf of
-  points of a commutative group object has commutative groups of sections.
-* `CategoryTheory.GrothendieckTopology.uliftYonedaMulActionSheaf`: the sheaf of points of an
-  object with an action of `G`, with the action of the sheaf of points of `G`, represented by the
-  object (`uliftYonedaMulActionSheafRepresentableBy`).
-* `CategoryTheory.GrothendieckTopology.IsTorsor`: a torsor of `C` under a group object.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.toTorsor`: its functor of points, a torsor under
-  the sheaf of points.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.toTorsorSectionEquiv`: its sections are the
-  morphisms into the torsor, and `IsTorsor.toTorsorMulActionSheafSectionEquiv` identifies them
-  equivariantly with the sections of `uliftYonedaMulActionSheaf`.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.toTorsorHomEquiv`: morphisms of these sheaf
+* {forward}`CategoryTheory.GrothendieckTopology.uliftYonedaGrp`: the functor sending a group object
+  to its sheaf of points, whose underlying sheaf of sets is represented by the group object
+  ({forward (full := CategoryTheory.GrothendieckTopology.uliftYonedaGrpObjRepresentableBy)}`uliftYonedaGrpObjRepresentableBy`).
+  Its sections over $`U`, and those of its restriction to the slice over $`T`
+  ({forward (full := CategoryTheory.GrothendieckTopology.uliftYonedaGrpOverObjEquiv)}`uliftYonedaGrpOverObjEquiv`),
+  are the morphisms $`U \longrightarrow G`.
+* {forward}`CategoryTheory.GrothendieckTopology.isMulCommutative_uliftYonedaGrp_obj_obj`: the sheaf
+  of points of a commutative group object has commutative groups of sections.
+* {forward}`CategoryTheory.GrothendieckTopology.uliftYonedaMulActionSheaf`: the sheaf of points of
+  an object with an action of $`G`, with the action of the sheaf of points of $`G`, represented by
+  the object
+  ({forward (full := CategoryTheory.GrothendieckTopology.uliftYonedaMulActionSheafRepresentableBy)}`uliftYonedaMulActionSheafRepresentableBy`).
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor`: a torsor of $`C` under a group object.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.toTorsor`: its functor of points, a torsor
+  under the sheaf of points.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.toTorsorSectionEquiv`: its sections are the
+  morphisms into the torsor, and
+  {forward (full := CategoryTheory.GrothendieckTopology.IsTorsor.toTorsorMulActionSheafSectionEquiv)}`IsTorsor.toTorsorMulActionSheafSectionEquiv`
+  identifies them equivariantly with the sections of
+  {forward (full := CategoryTheory.GrothendieckTopology.uliftYonedaMulActionSheaf)}`uliftYonedaMulActionSheaf`.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.toTorsorHomEquiv`: morphisms of these sheaf
   torsors are the equivariant morphisms.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.isIso_of_isModHom`: equivariant morphisms of
-  torsors are isomorphisms.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_eq_one_iff`: a torsor is trivial if
-  and only if it has a global section.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_eq_mk_toTorsor_iff`: two torsors have
-  the same class if and only if there is an equivariant morphism between them.
-* `CategoryTheory.GrothendieckTopology.IsTorsor.map_mk_toTorsor_eq_mk_toTorsor_iff`: the map on
-  torsor classes induced by a homomorphism `φ` of group objects, computed by `φ`-equivariant
-  morphisms.
-* `CategoryTheory.GrothendieckTopology.isTorsor_self`: a group object is a torsor under itself,
-  with the trivial class (`mk_toTorsor_isTorsor_self`); a torsor is equivariantly isomorphic to it
-  if and only if it has a global section (`IsTorsor.exists_iso_isModHom_iff`).
-* `CategoryTheory.GrothendieckTopology.subsingleton_nonabelianH1_of_isTerminal`: the trivial group
-  object has a single torsor class.
-* `CategoryTheory.GrothendieckTopology.toTorsorFunctor`: the functor of points from the category
-  of `G`-torsors of `C` to the category of torsors under the sheaf of points, fully faithful by
-  `fullyFaithfulToTorsorFunctor`.
-* `CategoryTheory.Sheaf.Torsor.modObjOfRepresentableBy`, `Sheaf.Torsor.isTorsor_of_representableBy`
-  and `Sheaf.Torsor.toTorsorIsoOfRepresentableBy`: an object representing a torsor under the sheaf
-  of points is a `G`-torsor whose torsor of points is the given torsor.
-* `CategoryTheory.Sheaf.Torsor.toTorsorFunctor_essImage_iff`: a torsor under the sheaf of points
-  lies in the essential image of the functor of points if and only if its underlying sheaf is
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.isIso_of_isModHom`: equivariant morphisms
+  of torsors are isomorphisms.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_eq_one_iff`: a torsor is
+  trivial if and only if it has a global section.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.mk_toTorsor_eq_mk_toTorsor_iff`: two
+  torsors have the same class if and only if there is an equivariant morphism between them.
+* {forward}`CategoryTheory.GrothendieckTopology.IsTorsor.map_mk_toTorsor_eq_mk_toTorsor_iff`: the
+  map on torsor classes induced by a homomorphism $`\varphi` of group objects, computed by
+  $`\varphi`-equivariant morphisms.
+* {forward}`CategoryTheory.GrothendieckTopology.isTorsor_self`: a group object is a torsor under
+  itself, with the trivial class
+  ({forward (full := CategoryTheory.GrothendieckTopology.mk_toTorsor_isTorsor_self)}`mk_toTorsor_isTorsor_self`);
+  a torsor is equivariantly isomorphic to it if and only if it has a global section
+  ({forward (full := CategoryTheory.GrothendieckTopology.IsTorsor.exists_iso_isModHom_iff)}`IsTorsor.exists_iso_isModHom_iff`).
+* {forward}`CategoryTheory.GrothendieckTopology.subsingleton_nonabelianH1_of_isTerminal`: the
+  trivial group object has a single torsor class.
+* {forward}`CategoryTheory.GrothendieckTopology.toTorsorFunctor`: the functor of points from the
+  category of $`G`-torsors of $`C` to the category of torsors under the sheaf of points, fully
+  faithful by
+  {forward (full := CategoryTheory.GrothendieckTopology.fullyFaithfulToTorsorFunctor)}`fullyFaithfulToTorsorFunctor`.
+* {forward}`CategoryTheory.Sheaf.Torsor.modObjOfRepresentableBy`,
+  {forward (full := CategoryTheory.Sheaf.Torsor.isTorsor_of_representableBy)}`Sheaf.Torsor.isTorsor_of_representableBy`
+  and
+  {forward (full := CategoryTheory.Sheaf.Torsor.toTorsorIsoOfRepresentableBy)}`Sheaf.Torsor.toTorsorIsoOfRepresentableBy`:
+  an object representing a torsor under the sheaf of points is a $`G`-torsor whose torsor of points
+  is the given torsor.
+* {forward}`CategoryTheory.Sheaf.Torsor.toTorsorFunctor_essImage_iff`: a torsor under the sheaf of
+  points lies in the essential image of the functor of points if and only if its underlying sheaf is
   representable.
 
 ## References
 
 * [The Stacks project, Section 21.4 (03AG)](https://stacks.math.columbia.edu/tag/03AG).
 * [The Stacks project, Definition 78.9.3 (04TY)](https://stacks.math.columbia.edu/tag/04TY).
-* B. Poonen, *Rational points on varieties*, Section 5.12 and Section 6.5.
+* B. Poonen, _Rational points on varieties_, Section 5.12 and Section 6.5.
 -/
 
 public section
@@ -109,10 +128,10 @@ theorem isSheaf_yonedaGrp_obj_comp_uliftFunctor (G : Grp C) :
   Presheaf.isSheaf_of_isSheaf_comp J _ (forget GrpCat.{max v w})
     (J.uliftYoneda.{w}.obj G.X).property
 
-/-- The sheaf of points of a group object `G` of a subcanonical site: the sheaf of groups
-`T ↦ (T ⟶ G)`, lifted to the universe `max v w`.
+/-- The sheaf of points of a group object $`G` of a subcanonical site: the sheaf of groups
+$`T \mapsto (T \longrightarrow G)`, lifted to the universe $`\max(v, w)`.
 
-Use `uliftYonedaGrpObjEquiv` to identify its sections with morphisms into `G`. -/
+Use {forward}`uliftYonedaGrpObjEquiv` to identify its sections with morphisms into $`G`. -/
 noncomputable def uliftYonedaGrp : Grp C ⥤ Sheaf J GrpCat.{max v w} :=
   ObjectProperty.lift _
     (yonedaGrp ⋙ (Functor.whiskeringRight _ _ _).obj GrpCat.uliftFunctor.{w, v})
@@ -120,8 +139,8 @@ noncomputable def uliftYonedaGrp : Grp C ⥤ Sheaf J GrpCat.{max v w} :=
 
 variable {J}
 
-/-- The group of sections of the sheaf of points of `G` over `T` is the group of morphisms
-`T ⟶ G`. -/
+/-- The group of sections of the sheaf of points of {lean}`G` over {lean}`T` is the group of
+morphisms $`T \longrightarrow G`. -/
 noncomputable def uliftYonedaGrpObjEquiv (G : Grp C) (T : Cᵒᵖ) :
     (J.uliftYonedaGrp.{w}.obj G).obj.obj T ≃* (unop T ⟶ G.X) :=
   MulEquiv.ulift
@@ -150,16 +169,18 @@ lemma uliftYonedaGrpObjEquiv_map_hom_app {G H : Grp C} (φ : G ⟶ H) (T : Cᵒ�
       uliftYonedaGrpObjEquiv G T g ≫ φ.hom.hom :=
   (rfl)
 
-/-- The group of sections over `U` of the restriction `(J.uliftYonedaGrp.obj G).over T` of the
-sheaf of points of `G` to the slice over `T` is the group of morphisms `U.left ⟶ G`. -/
+/-- The group of sections over {lean}`U` of the restriction {lean}`(J.uliftYonedaGrp.obj G).over T`
+of the sheaf of points of {lean}`G` to the slice over {lean}`T` is the group of morphisms
+`U.left ⟶ G`. -/
 noncomputable def uliftYonedaGrpOverObjEquiv (G : Grp C) {T : C} (U : (Over T)ᵒᵖ) :
     ((J.uliftYonedaGrp.{w}.obj G).over T).obj.obj U ≃* (U.unop.left ⟶ G.X) :=
   uliftYonedaGrpObjEquiv (J := J) G (op U.unop.left)
 
-/-- Restriction of sections of the sheaf of points of `G` on the slice over `T` is
-precomposition. It is a pre-simp lemma (`↓`): otherwise `simp` first rewrites the restriction
-in the slice into a restriction in `C` (`Functor.sheafPushforwardContinuous_obj_obj_map`), and the
-result no longer matches this lemma. -/
+/-- Restriction of sections of the sheaf of points of {lean}`G` on the slice over {lean}`T` is
+precomposition. It is a pre-simp lemma (`↓`): otherwise {tactic}`simp` first rewrites the
+restriction in the slice into a restriction in {lean}`C`
+({name}`Functor.sheafPushforwardContinuous_obj_obj_map`), and the result no longer matches this
+lemma. -/
 @[simp↓]
 lemma uliftYonedaGrpOverObjEquiv_map (G : Grp C) {T : C} {U U' : (Over T)ᵒᵖ} (f : U ⟶ U')
     (g : ((J.uliftYonedaGrp.{w}.obj G).over T).obj.obj U) :
@@ -167,28 +188,30 @@ lemma uliftYonedaGrpOverObjEquiv_map (G : Grp C) {T : C} {U U' : (Over T)ᵒᵖ}
       f.unop.left ≫ uliftYonedaGrpOverObjEquiv G U g :=
   (rfl)
 
-/-- The underlying presheaf of sets of the sheaf of points of `G` is represented by `G`. -/
+/-- The underlying presheaf of sets of the sheaf of points of {lean}`G` is represented by {lean}`G`.
+-/
 noncomputable def uliftYonedaGrpObjRepresentableBy (G : Grp C) :
     ((J.uliftYonedaGrp.{w}.obj G).obj ⋙ forget GrpCat).RepresentableBy G.X where
   homEquiv {T} := (uliftYonedaGrpObjEquiv (J := J) G (op T)).symm.toEquiv
   homEquiv_comp _ _ := (rfl)
 
-/-- The representation `uliftYonedaGrpObjRepresentableBy` sends a morphism `T ⟶ G` to the
-corresponding section of the sheaf of points. -/
+/-- The representation {name}`uliftYonedaGrpObjRepresentableBy` sends a morphism
+$`T \longrightarrow G` to the corresponding section of the sheaf of points. -/
 lemma uliftYonedaGrpObjRepresentableBy_homEquiv (G : Grp C) {T : C} (g : T ⟶ G.X) :
     (uliftYonedaGrpObjRepresentableBy.{w} (J := J) G).homEquiv g =
       (uliftYonedaGrpObjEquiv.{w} (J := J) G (op T)).symm g :=
   (rfl)
 
 variable (J) in
-/-- The sheaf of points of an object `X` with an action of a group object `G`, with the action of
-the sheaf of points of `G`: a point `g : T ⟶ G` acts on a point `x : T ⟶ X` by `g • x`. Its
-contracted products with torsors under the sheaf of points of `G` twist `X` by these torsors.
+/-- The sheaf of points of an object {lean}`X` with an action of a group object {lean}`G`, with the
+action of the sheaf of points of {lean}`G`: a point $`g : T \longrightarrow G` acts on a point
+$`x : T \longrightarrow X` by $`g \cdot x`. Its contracted products with torsors under the sheaf of
+points of {lean}`G` twist {lean}`X` by these torsors.
 
-Use `uliftYonedaMulActionSheafSectionEquiv` to identify its sections with morphisms into `X`,
-`uliftYonedaMulActionSheafSectionEquiv_map` and `uliftYonedaMulActionSheafSectionEquiv_smul` for
-restriction and the action, and `uliftYonedaMulActionSheafRepresentableBy` for its
-representation by `X`. -/
+Use {forward}`uliftYonedaMulActionSheafSectionEquiv` to identify its sections with morphisms into
+{lean}`X`, {forward}`uliftYonedaMulActionSheafSectionEquiv_map` and
+{forward}`uliftYonedaMulActionSheafSectionEquiv_smul` for restriction and the action, and
+{forward}`uliftYonedaMulActionSheafRepresentableBy` for its representation by {lean}`X`. -/
 noncomputable def uliftYonedaMulActionSheaf (G : Grp C) (X : C) [ModObj G.X X] :
     Sheaf.MulActionSheaf (J.uliftYonedaGrp.{w}.obj G) where
   sheaf := J.uliftYoneda.{w}.obj X
@@ -204,12 +227,13 @@ section uliftYonedaMulActionSheaf
 
 variable (G : Grp C) (X : C) [ModObj G.X X]
 
-/-- The sections over `T` of the sheaf of points of `X` are the morphisms `T ⟶ X`. -/
+/-- The sections over {lean}`T` of the sheaf of points of {lean}`X` are the morphisms
+$`T \longrightarrow X`. -/
 noncomputable def uliftYonedaMulActionSheafSectionEquiv (T : Cᵒᵖ) :
     (J.uliftYonedaMulActionSheaf.{w} G X).sheaf.obj.obj T ≃ (unop T ⟶ X) :=
   Equiv.ulift
 
-/-- Restriction of sections of the sheaf of points of `X` is precomposition. -/
+/-- Restriction of sections of the sheaf of points of {lean}`X` is precomposition. -/
 @[simp]
 lemma uliftYonedaMulActionSheafSectionEquiv_map {T T' : Cᵒᵖ} (f : T ⟶ T')
     (x : (J.uliftYonedaMulActionSheaf.{w} G X).sheaf.obj.obj T) :
@@ -218,8 +242,8 @@ lemma uliftYonedaMulActionSheafSectionEquiv_map {T T' : Cᵒᵖ} (f : T ⟶ T')
       f.unop ≫ uliftYonedaMulActionSheafSectionEquiv G X T x :=
   (rfl)
 
-/-- A point `g : T ⟶ G` acts on a point `x : T ⟶ X` of the sheaf of points of `X` by the action
-of `G` on `X`. -/
+/-- A point $`g : T \longrightarrow G` acts on a point $`x : T \longrightarrow X` of the sheaf of
+points of {lean}`X` by the action of {lean}`G` on {lean}`X`. -/
 @[simp]
 lemma uliftYonedaMulActionSheafSectionEquiv_smul {T : Cᵒᵖ}
     (g : (J.uliftYonedaGrp.{w}.obj G).obj.obj T)
@@ -228,14 +252,14 @@ lemma uliftYonedaMulActionSheafSectionEquiv_smul {T : Cᵒᵖ}
       uliftYonedaGrpObjEquiv G T g • uliftYonedaMulActionSheafSectionEquiv G X T x :=
   (rfl)
 
-/-- The underlying sheaf of sets of the sheaf of points of `X` is represented by `X`. -/
+/-- The underlying sheaf of sets of the sheaf of points of {lean}`X` is represented by {lean}`X`. -/
 noncomputable def uliftYonedaMulActionSheafRepresentableBy :
     (J.uliftYonedaMulActionSheaf.{w} G X).sheaf.obj.RepresentableBy X where
   homEquiv {T} := (uliftYonedaMulActionSheafSectionEquiv G X (op T)).symm
   homEquiv_comp _ _ := (rfl)
 
-/-- The representation `uliftYonedaMulActionSheafRepresentableBy` sends a morphism `T ⟶ X` to the
-corresponding section. -/
+/-- The representation {name}`uliftYonedaMulActionSheafRepresentableBy` sends a morphism
+$`T \longrightarrow X` to the corresponding section. -/
 lemma uliftYonedaMulActionSheafRepresentableBy_homEquiv {T : C} (x : T ⟶ X) :
     (uliftYonedaMulActionSheafRepresentableBy.{w} (J := J) G X).homEquiv x =
       (uliftYonedaMulActionSheafSectionEquiv G X (op T)).symm x :=
@@ -243,8 +267,8 @@ lemma uliftYonedaMulActionSheafRepresentableBy_homEquiv {T : C} (x : T ⟶ X) :
 
 end uliftYonedaMulActionSheaf
 
-/-- For the trivial group object, a terminal object of `C`, every torsor under its sheaf of points
-is trivial: the torsor classes form a point. -/
+/-- For the trivial group object, a terminal object of {lean}`C`, every torsor under its sheaf of
+points is trivial: the torsor classes form a point. -/
 lemma subsingleton_nonabelianH1_of_isTerminal {G : Grp C} (hG : Limits.IsTerminal G.X) :
     Subsingleton (Sheaf.NonabelianH1 (J.uliftYonedaGrp.{w}.obj G)) :=
   have (T : Cᵒᵖ) : Subsingleton ((J.uliftYonedaGrp.{w}.obj G).obj.obj T) :=
@@ -252,13 +276,14 @@ lemma subsingleton_nonabelianH1_of_isTerminal {G : Grp C} (hG : Limits.IsTermina
   inferInstance
 
 variable (J) in
-/-- An object `X` of `C` with an action of a group object `G` is a `G`-torsor for the topology
-`J` if the morphism `(g, x) ↦ (g • x, x)` from `G ⊗ X` to `X ⊗ X` is an isomorphism and `X` has
-sections locally for `J` (Stacks, Definition 78.9.3 (04TY)). -/
+/-- An object {lean}`X` of {lean}`C` with an action of a group object {lean}`G` is a
+{lean}`G`-torsor for the topology {lean}`J` if the morphism $`(g, x) \mapsto (g \cdot x, x)` from
+$`G \otimes X` to $`X \otimes X` is an isomorphism and {lean}`X` has sections locally for {lean}`J`
+(Stacks, Definition 78.9.3 (04TY)). -/
 structure IsTorsor (G : Grp C) (X : C) [ModObj G.X X] : Prop where
   /-- The action is simply transitive on points with values in every object. -/
   isIso_leftSMul : IsIso (ModObj.leftSMul G.X X)
-  /-- The objects over which `X` has a point cover the site. -/
+  /-- The objects over which {lean}`X` has a point cover the site. -/
   coversTop : J.CoversTop fun T : {T : C // Nonempty (T ⟶ X)} ↦ T.val
 
 namespace IsTorsor
@@ -266,18 +291,19 @@ namespace IsTorsor
 variable {G : Grp C} {X Y : C} [ModObj G.X X] [ModObj G.X Y]
 
 omit [J.Subcanonical] in
-/-- On a torsor, any point is carried to any other point by a unique point of `G`. -/
+/-- On a torsor, any point is carried to any other point by a unique point of {lean}`G`. -/
 lemma existsUnique_smul_eq (h : J.IsTorsor G X) {T : C} (x y : T ⟶ X) :
     ∃! g : T ⟶ G.X, g • x = y :=
   (ModObj.isIso_leftSMul_iff (M := G.X) (X := X)).1 h.isIso_leftSMul T x y
 
-/-- The functor of points of a torsor `X` under `G`, a torsor under the sheaf of points of `G`:
-the sections over `T` are the morphisms `T ⟶ X`, on which `T ⟶ G` acts through the action of
-`G` on `X`.
+/-- The functor of points of a torsor {lean}`X` under {lean}`G`, a torsor under the sheaf of points
+of {lean}`G`: the sections over $`T` are the morphisms $`T \longrightarrow X`, on which
+$`T \longrightarrow G` acts through the action of {lean}`G` on {lean}`X`.
 
-Use `toTorsorSectionEquiv` to identify its sections with morphisms into `X`, and
-`toTorsorSectionEquiv_map` and `toTorsorSectionEquiv_smul` (or `toTorsorSectionEquiv_symm_map` and
-`toTorsorSectionEquiv_symm_smul`) for restriction and the action. -/
+Use {forward}`toTorsorSectionEquiv` to identify its sections with morphisms into {lean}`X`, and
+{forward}`toTorsorSectionEquiv_map` and {forward}`toTorsorSectionEquiv_smul` (or
+{forward}`toTorsorSectionEquiv_symm_map` and {forward}`toTorsorSectionEquiv_symm_smul`) for
+restriction and the action. -/
 noncomputable def toTorsor (h : J.IsTorsor G X) :
     Sheaf.Torsor (J.uliftYonedaGrp.{w}.obj G) where
   sheaf := J.uliftYoneda.{w}.obj X
@@ -297,11 +323,13 @@ noncomputable def toTorsor (h : J.IsTorsor G X) :
 
 variable (h : J.IsTorsor G X)
 
-/-- The underlying sheaf of the torsor of points of `X` is the sheaf represented by `X`. -/
+/-- The underlying sheaf of the torsor of points of {lean}`X` is the sheaf represented by {lean}`X`.
+-/
 lemma toTorsor_sheaf : h.toTorsor.sheaf = J.uliftYoneda.{w}.obj X :=
   (rfl)
 
-/-- The sections over `T` of the torsor of points of `X` are the morphisms `T ⟶ X`. -/
+/-- The sections over {lean}`T` of the torsor of points of {lean}`X` are the morphisms
+$`T \longrightarrow X`. -/
 noncomputable def toTorsorSectionEquiv (T : Cᵒᵖ) :
     (toTorsor.{w} h).sheaf.obj.obj T ≃ (unop T ⟶ X) :=
   uliftYonedaMulActionSheafSectionEquiv G X T
@@ -313,15 +341,16 @@ lemma toTorsorSectionEquiv_map {T T' : Cᵒᵖ} (f : T ⟶ T') (x : (toTorsor.{w
       f.unop ≫ h.toTorsorSectionEquiv T x :=
   uliftYonedaMulActionSheafSectionEquiv_map G X f x
 
-/-- A point `g : T ⟶ G` acts on a point `x : T ⟶ X` by the action of `G` on `X`. -/
+/-- A point $`g : T \longrightarrow G` acts on a point $`x : T \longrightarrow X` by the action of
+{lean}`G` on {lean}`X`. -/
 @[simp]
 lemma toTorsorSectionEquiv_smul {T : Cᵒᵖ} (g : (J.uliftYonedaGrp.{w}.obj G).obj.obj T)
     (x : (toTorsor.{w} h).sheaf.obj.obj T) :
     h.toTorsorSectionEquiv T (g • x) = uliftYonedaGrpObjEquiv G T g • h.toTorsorSectionEquiv T x :=
   uliftYonedaMulActionSheafSectionEquiv_smul G X g x
 
-/-- The section of the torsor of points given by `f ≫ x` is the restriction along `f` of the
-section given by `x`. -/
+/-- The section of the torsor of points given by $`f \gg x` is the restriction along {lean}`f` of
+the section given by {lean}`x`. -/
 @[simp]
 lemma toTorsorSectionEquiv_symm_map {T T' : Cᵒᵖ} (f : T ⟶ T') (x : unop T ⟶ X) :
     (toTorsor.{w} h).sheaf.obj.map f ((h.toTorsorSectionEquiv T).symm x) =
@@ -329,9 +358,9 @@ lemma toTorsorSectionEquiv_symm_map {T T' : Cᵒᵖ} (f : T ⟶ T') (x : unop T 
   (h.toTorsorSectionEquiv T').injective (by
     rw [toTorsorSectionEquiv_map, Equiv.apply_symm_apply, Equiv.apply_symm_apply])
 
-/-- The section of the torsor of points given by `g • x`, for points `g : T ⟶ G` and `x : T ⟶ X`,
-is the action of the section of the sheaf of points of `G` given by `g` on the section given by
-`x`. -/
+/-- The section of the torsor of points given by $`g \cdot x`, for points $`g : T \longrightarrow G`
+and $`x : T \longrightarrow X`, is the action of the section of the sheaf of points of {lean}`G`
+given by {lean}`g` on the section given by {lean}`x`. -/
 @[simp]
 lemma toTorsorSectionEquiv_symm_smul {T : Cᵒᵖ} (g : unop T ⟶ G.X) (x : unop T ⟶ X) :
     (toTorsorSectionEquiv.{w} h T).symm (g • x) =
@@ -340,23 +369,24 @@ lemma toTorsorSectionEquiv_symm_smul {T : Cᵒᵖ} (g : unop T ⟶ G.X) (x : uno
     rw [toTorsorSectionEquiv_smul, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
       MulEquiv.apply_symm_apply])
 
-/-- The sections over `T` of the torsor of points of `X` are those of the sheaf of points of `X`
-with its action; on morphisms into `X` this is the identity. It commutes with restriction
-(`toTorsorMulActionSheafSectionEquiv_map`) and with the action
-(`toTorsorMulActionSheafSectionEquiv_smul`). -/
+/-- The sections over {lean}`T` of the torsor of points of {lean}`X` are those of the sheaf of
+points of {lean}`X` with its action; on morphisms into {lean}`X` this is the identity. It commutes
+with restriction ({forward}`toTorsorMulActionSheafSectionEquiv_map`) and with the action
+({forward}`toTorsorMulActionSheafSectionEquiv_smul`). -/
 noncomputable def toTorsorMulActionSheafSectionEquiv (T : Cᵒᵖ) :
     (toTorsor.{w} h).sheaf.obj.obj T ≃ (J.uliftYonedaMulActionSheaf.{w} G X).sheaf.obj.obj T :=
   (h.toTorsorSectionEquiv T).trans (uliftYonedaMulActionSheafSectionEquiv G X T).symm
 
-/-- The identification `toTorsorMulActionSheafSectionEquiv` sends the section of the torsor of
-points given by a morphism `x : T ⟶ X` to the section of the sheaf of points given by `x`. -/
+/-- The identification {name}`toTorsorMulActionSheafSectionEquiv` sends the section of the torsor of
+points given by a morphism $`x : T \longrightarrow X` to the section of the sheaf of points given by
+{lean}`x`. -/
 @[simp]
 lemma toTorsorMulActionSheafSectionEquiv_toTorsorSectionEquiv_symm {T : Cᵒᵖ} (x : unop T ⟶ X) :
     h.toTorsorMulActionSheafSectionEquiv T ((h.toTorsorSectionEquiv T).symm x) =
       (uliftYonedaMulActionSheafSectionEquiv G X T).symm x := by
   rw [toTorsorMulActionSheafSectionEquiv, Equiv.trans_apply, Equiv.apply_symm_apply]
 
-/-- The identification `toTorsorMulActionSheafSectionEquiv` commutes with restriction. -/
+/-- The identification {name}`toTorsorMulActionSheafSectionEquiv` commutes with restriction. -/
 @[simp]
 lemma toTorsorMulActionSheafSectionEquiv_map {T T' : Cᵒᵖ} (f : T ⟶ T')
     (x : (toTorsor.{w} h).sheaf.obj.obj T) :
@@ -367,8 +397,8 @@ lemma toTorsorMulActionSheafSectionEquiv_map {T T' : Cᵒᵖ} (f : T ⟶ T')
   simp only [toTorsorMulActionSheafSectionEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
     uliftYonedaMulActionSheafSectionEquiv_map, toTorsorSectionEquiv_map]
 
-/-- The identification `toTorsorMulActionSheafSectionEquiv` commutes with the action of the sheaf
-of points of `G`. -/
+/-- The identification {name}`toTorsorMulActionSheafSectionEquiv` commutes with the action of the
+sheaf of points of {lean}`G`. -/
 @[simp]
 lemma toTorsorMulActionSheafSectionEquiv_smul {T : Cᵒᵖ}
     (g : (J.uliftYonedaGrp.{w}.obj G).obj.obj T) (x : (toTorsor.{w} h).sheaf.obj.obj T) :
@@ -380,8 +410,8 @@ lemma toTorsorMulActionSheafSectionEquiv_smul {T : Cᵒᵖ}
 
 variable (h' : J.IsTorsor G Y)
 
-/-- Morphisms between the torsors of points of two torsors `X` and `Y` under `G` are the
-`G`-equivariant morphisms `X ⟶ Y`. -/
+/-- Morphisms between the torsors of points of two torsors {lean}`X` and {lean}`Y` under {lean}`G`
+are the {lean}`G`-equivariant morphisms $`X \longrightarrow Y`. -/
 noncomputable def toTorsorHomEquiv :
     (toTorsor.{w} h ⟶ h'.toTorsor) ≃ {f : X ⟶ Y // IsModHom G.X f} where
   toFun F := ⟨J.fullyFaithfulUliftYoneda.preimage F.hom, (TauCeti.isModHom_iff_map_smul _).2
@@ -397,8 +427,8 @@ noncomputable def toTorsorHomEquiv :
     exact J.fullyFaithfulUliftYoneda.map_preimage F.hom
   right_inv f := Subtype.ext (J.fullyFaithfulUliftYoneda.{w}.preimage_map f.val)
 
-/-- The morphism of torsors of points coming from an equivariant morphism `f` acts on sections
-by composition with `f`. -/
+/-- The morphism of torsors of points coming from an equivariant morphism {lean}`f` acts on sections
+by composition with {lean}`f`. -/
 @[simp]
 lemma toTorsorSectionEquiv_toTorsorHomEquiv_symm_apply (f : {f : X ⟶ Y // IsModHom G.X f})
     {T : Cᵒᵖ} (x : (toTorsor.{w} h).sheaf.obj.obj T) :
@@ -406,23 +436,23 @@ lemma toTorsorSectionEquiv_toTorsorHomEquiv_symm_apply (f : {f : X ⟶ Y // IsMo
       h.toTorsorSectionEquiv T x ≫ f.val :=
   (rfl)
 
-/-- A morphism `F` of torsors of points acts on sections by composition with the equivariant
-morphism `toTorsorHomEquiv h h' F` it comes from. -/
+/-- A morphism {lean}`F` of torsors of points acts on sections by composition with the equivariant
+morphism {lean}`toTorsorHomEquiv h h' F` it comes from. -/
 lemma toTorsorSectionEquiv_hom_app (F : toTorsor.{w} h ⟶ h'.toTorsor) {T : Cᵒᵖ}
     (x : (toTorsor.{w} h).sheaf.obj.obj T) :
     h'.toTorsorSectionEquiv T (F.hom.hom.app T x) =
       h.toTorsorSectionEquiv T x ≫ (toTorsorHomEquiv h h' F).val :=
   down_hom_app_up_eq_comp_preimage F.hom (h.toTorsorSectionEquiv T x)
 
-/-- A `G`-equivariant morphism of torsors under `G` is an isomorphism. -/
+/-- A {lean}`G`-equivariant morphism of torsors under {lean}`G` is an isomorphism. -/
 lemma isIso_of_isModHom (h : J.IsTorsor G X) (h' : J.IsTorsor G Y) (f : X ⟶ Y)
     [IsModHom G.X f] : IsIso f := by
   have : IsIso (J.uliftYoneda.{0}.map f) :=
     Sheaf.Torsor.isIso_hom ((toTorsorHomEquiv.{0} h h').symm ⟨f, ‹_›⟩)
   exact isIso_of_fully_faithful J.uliftYoneda.{0} f
 
-/-- Two torsors under `G` have the same class if and only if there is a `G`-equivariant
-morphism between them, which is then an isomorphism by `isIso_of_isModHom`. -/
+/-- Two torsors under {lean}`G` have the same class if and only if there is a {lean}`G`-equivariant
+morphism between them, which is then an isomorphism by {name}`isIso_of_isModHom`. -/
 lemma mk_toTorsor_eq_mk_toTorsor_iff :
     Sheaf.NonabelianH1.mk (toTorsor.{w} h) = Sheaf.NonabelianH1.mk h'.toTorsor ↔
       ∃ f : X ⟶ Y, IsModHom G.X f := by
@@ -430,7 +460,7 @@ lemma mk_toTorsor_eq_mk_toTorsor_iff :
   exact ⟨fun ⟨e⟩ ↦ ⟨_, (toTorsorHomEquiv h h' e.hom).property⟩,
     fun ⟨f, hf⟩ ↦ ⟨asIso ((toTorsorHomEquiv h h').symm ⟨f, hf⟩)⟩⟩
 
-/-- A torsor under `G` has the trivial class if and only if it has a global section
+/-- A torsor under {lean}`G` has the trivial class if and only if it has a global section
 (Stacks, Lemma 21.4.2 (03AI)). -/
 lemma mk_toTorsor_eq_one_iff :
     Sheaf.NonabelianH1.mk (toTorsor.{w} h) = 1 ↔ Nonempty (𝟙_ C ⟶ X) :=
@@ -442,10 +472,11 @@ section Functoriality
 variable {H : Grp C} {Y : C} [ModObj H.X Y]
   [HasWeakSheafify J (Type (max v w))] [J.WEqualsLocallyBijective (Type (max v w))]
 
-/-- Let `φ : G ⟶ H` be a homomorphism of group objects, `X` a torsor under `G` and `Y` a torsor
-under `H`. The map induced by `φ` on torsor classes sends the class of `X` to the class of `Y`
-if and only if there is a `φ`-equivariant morphism `X ⟶ Y`, that is, the class of the
-contracted product `X ×^G H` is that of `Y` exactly when `Y` receives such a morphism. -/
+/-- Let $`\varphi : G \longrightarrow H` be a homomorphism of group objects, {lean}`X` a torsor
+under {lean}`G` and {lean}`Y` a torsor under {lean}`H`. The map induced by {lean}`φ` on torsor
+classes sends the class of {lean}`X` to the class of {lean}`Y` if and only if there is a
+{lean}`φ`-equivariant morphism $`X \longrightarrow Y`, that is, the class of the contracted product
+`X ×^G H` is that of {lean}`Y` exactly when {lean}`Y` receives such a morphism. -/
 lemma map_mk_toTorsor_eq_mk_toTorsor_iff (φ : G ⟶ H) (hY : J.IsTorsor H Y) :
     Sheaf.NonabelianH1.map (J.uliftYonedaGrp.{w}.map φ) (Sheaf.NonabelianH1.mk (toTorsor.{w} h)) =
         Sheaf.NonabelianH1.mk (toTorsor.{w} hY) ↔
@@ -458,8 +489,9 @@ lemma map_mk_toTorsor_eq_mk_toTorsor_iff (φ : G ⟶ H) (hY : J.IsTorsor H Y) :
     (hu (op T) ((uliftYonedaGrpObjEquiv G (op T)).symm g) (ULift.up x))).trans
       (congrArg ((g ≫ φ.hom.hom) • ·) (down_hom_app_up_eq_comp_preimage u x))
 
-/-- A `φ`-equivariant morphism from a torsor `X` under `G` to a torsor `Y` under `H` identifies
-the image of the class of `X` under the map induced by `φ` with the class of `Y`. -/
+/-- A {lean}`φ`-equivariant morphism from a torsor {lean}`X` under {lean}`G` to a torsor {lean}`Y`
+under {lean}`H` identifies the image of the class of {lean}`X` under the map induced by {lean}`φ`
+with the class of {lean}`Y`. -/
 lemma map_mk_toTorsor_eq_mk_toTorsor (φ : G ⟶ H) (hY : J.IsTorsor H Y) (f : X ⟶ Y)
     (hf : ∀ (T : C) (g : T ⟶ G.X) (x : T ⟶ X), (g • x) ≫ f = (g ≫ φ.hom.hom) • (x ≫ f)) :
     Sheaf.NonabelianH1.map (J.uliftYonedaGrp.{w}.map φ) (Sheaf.NonabelianH1.mk (toTorsor.{w} h)) =
@@ -491,9 +523,10 @@ lemma mk_toTorsor_isTorsor_self (G : Grp C) :
   (IsTorsor.mk_toTorsor_eq_one_iff _).2 ⟨η⟩
 
 omit [J.Subcanonical] in
-/-- A torsor `X` under `G` is isomorphic to `G` acting on itself by a `G`-equivariant
-isomorphism if and only if `X` has a global section `x`; the isomorphism is then the orbit
-morphism `g ↦ g • x`. This holds for every topology `J`. -/
+/-- A torsor {lean}`X` under {lean}`G` is isomorphic to {lean}`G` acting on itself by a
+{lean}`G`-equivariant isomorphism if and only if {lean}`X` has a global section $`x`; the
+isomorphism is then the orbit morphism $`g \mapsto g \cdot x`. This holds for every topology
+{lean}`J`. -/
 lemma IsTorsor.exists_iso_isModHom_iff {G : Grp C} {X : C} [ModObj G.X X]
     (h : J.IsTorsor G X) :
     (∃ e : G.X ≅ X, IsModHom G.X e.hom) ↔ Nonempty (𝟙_ C ⟶ X) := by
@@ -512,16 +545,18 @@ end Self
 section TorsorFunctor
 
 variable (J) in
-/-- The `G`-module objects of `C` which are `G`-torsors for the topology `J`. The full subcategory
-of these, with the `G`-equivariant morphisms, is the category of `G`-torsors of `C`. -/
+/-- The {lean}`G`-module objects of {lean}`C` which are {lean}`G`-torsors for the topology
+{lean}`J`. The full subcategory of these, with the {lean}`G`-equivariant morphisms, is the category
+of {lean}`G`-torsors of {lean}`C`. -/
 abbrev torsorProperty (G : Grp C) : ObjectProperty (Mod C G.X) :=
   fun X ↦ J.IsTorsor G X.X
 
 variable (J) in
-/-- The functor of points from the category of `G`-torsors of `C` to the category of torsors under
-the sheaf of points of `G`, sending a torsor to its torsor of points `IsTorsor.toTorsor` and an
-equivariant morphism to the morphism `IsTorsor.toTorsorHomEquiv` assigns to it. It is fully
-faithful (`fullyFaithfulToTorsorFunctor`). -/
+/-- The functor of points from the category of {lean}`G`-torsors of {lean}`C` to the category of
+torsors under the sheaf of points of {lean}`G`, sending a torsor to its torsor of points
+{name}`IsTorsor.toTorsor` and an equivariant morphism to the morphism
+{name}`IsTorsor.toTorsorHomEquiv` assigns to it. It is fully faithful
+({forward}`fullyFaithfulToTorsorFunctor`). -/
 -- The body is exposed so that `toTorsorFunctor_map` can be stated: its right-hand side is a
 -- morphism between torsors of points, which must be seen to be the images of `X` and `Y`. The
 -- functor laws are tactic proofs, which can still use the hidden body of `toTorsorHomEquiv`.
@@ -532,23 +567,23 @@ faithful (`fullyFaithfulToTorsorFunctor`). -/
   map_id _ := by exact Sheaf.Torsor.hom_ext (J.uliftYoneda.map_id _)
   map_comp _ _ := by exact Sheaf.Torsor.hom_ext (J.uliftYoneda.map_comp _ _)
 
-/-- The functor of points sends a torsor to its torsor of points `IsTorsor.toTorsor`. -/
+/-- The functor of points sends a torsor to its torsor of points {name}`IsTorsor.toTorsor`. -/
 @[simp]
 lemma toTorsorFunctor_obj (G : Grp C) (X : (J.torsorProperty G).FullSubcategory) :
     (J.toTorsorFunctor.{w} G).obj X = IsTorsor.toTorsor X.property :=
   (rfl)
 
 /-- The functor of points sends an equivariant morphism to the morphism of torsors of points
-`IsTorsor.toTorsorHomEquiv` assigns to it. -/
+{name}`IsTorsor.toTorsorHomEquiv` assigns to it. -/
 @[simp]
 lemma toTorsorFunctor_map (G : Grp C) {X Y : (J.torsorProperty G).FullSubcategory} (f : X ⟶ Y) :
     (J.toTorsorFunctor.{w} G).map f =
       (IsTorsor.toTorsorHomEquiv X.property Y.property).symm ⟨f.hom.hom, inferInstance⟩ :=
   (rfl)
 
-/-- The functor of points from `G`-torsors of `C` to torsors under the sheaf of points of `G` is
-fully faithful: morphisms of torsors of points are the `G`-equivariant morphisms
-(`IsTorsor.toTorsorHomEquiv`). -/
+/-- The functor of points from {lean}`G`-torsors of {lean}`C` to torsors under the sheaf of points
+of {lean}`G` is fully faithful: morphisms of torsors of points are the {lean}`G`-equivariant
+morphisms ({name}`IsTorsor.toTorsorHomEquiv`). -/
 noncomputable def fullyFaithfulToTorsorFunctor (G : Grp C) :
     (J.toTorsorFunctor.{w} G).FullyFaithful where
   preimage {X Y} f :=
@@ -578,17 +613,19 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
   {J : GrothendieckTopology C} [J.Subcanonical] {G : Grp C}
   (P : Torsor (J.uliftYonedaGrp.{w}.obj G)) {X : C} (e : P.sheaf.obj.RepresentableBy X)
 
-/-- The action of `G` on an object `X` representing a torsor `P` under the sheaf of points of `G`:
-the action morphism `G ⊗ X ⟶ X` corresponds to the section `fst • snd` of `P` over `G ⊗ X`. The
-representation `e` is then equivariant (`homEquiv_smul_modObjOfRepresentableBy`). -/
+/-- The action of {lean}`G` on an object {lean}`X` representing a torsor {lean}`P` under the sheaf
+of points of {lean}`G`: the action morphism $`G \otimes X \longrightarrow X` corresponds to the
+section `fst • snd` of {lean}`P` over $`G \otimes X`. The representation {lean}`e` is then
+equivariant ({forward}`homEquiv_smul_modObjOfRepresentableBy`). -/
 @[instance_reducible]
 noncomputable def modObjOfRepresentableBy : ModObj G.X X :=
   letI (T : C) : MulAction (T ⟶ G.X) (P.sheaf.obj.obj (op T)) :=
     MulAction.compHom _ (uliftYonedaGrpObjEquiv (J := J) G (op T)).symm.toMonoidHom
   TauCeti.ModObj.ofRepresentableBy G.X (fun _ _ f _ x ↦ P.map_smul f.op _ x) e
 
-/-- For the action `modObjOfRepresentableBy`, the representation `e` sends `g • x` to the
-action on `e.homEquiv x` of the section of the sheaf of points corresponding to `g`. -/
+/-- For the action {name}`modObjOfRepresentableBy`, the representation {lean}`e` sends $`g \cdot x`
+to the action on {lean}`e.homEquiv x` of the section of the sheaf of points corresponding to
+{lean}`g`. -/
 lemma homEquiv_smul_modObjOfRepresentableBy {T : C} (g : T ⟶ G.X) (x : T ⟶ X) :
     letI := P.modObjOfRepresentableBy e
     e.homEquiv (g • x) = (uliftYonedaGrpObjEquiv (J := J) G (op T)).symm g • e.homEquiv x :=
@@ -596,8 +633,8 @@ lemma homEquiv_smul_modObjOfRepresentableBy {T : C} (g : T ⟶ G.X) (x : T ⟶ X
     MulAction.compHom _ (uliftYonedaGrpObjEquiv (J := J) G (op T)).symm.toMonoidHom
   TauCeti.ModObj.homEquiv_smul_ofRepresentableBy (fun _ _ f _ x ↦ P.map_smul f.op _ x) e g x
 
-/-- An object `X` representing a torsor `P` under the sheaf of points of `G` is a `G`-torsor for
-the action `modObjOfRepresentableBy`. -/
+/-- An object {lean}`X` representing a torsor {lean}`P` under the sheaf of points of {lean}`G` is a
+{lean}`G`-torsor for the action {name}`modObjOfRepresentableBy`. -/
 lemma isTorsor_of_representableBy :
     letI := P.modObjOfRepresentableBy e
     J.IsTorsor G X := by
@@ -617,8 +654,9 @@ lemma isTorsor_of_representableBy :
       rintro T a ⟨⟨T', ⟨x⟩⟩, ⟨b⟩⟩
       exact ⟨⟨T', ⟨e.homEquiv.symm x⟩⟩, ⟨b⟩⟩) (P.coversTop Z)
 
-/-- A torsor `P` under the sheaf of points of `G` whose underlying sheaf is represented by `X` is
-isomorphic to the torsor of points of `X`, for the action `modObjOfRepresentableBy`. -/
+/-- A torsor {lean}`P` under the sheaf of points of {lean}`G` whose underlying sheaf is represented
+by {lean}`X` is isomorphic to the torsor of points of {lean}`X`, for the action
+{name}`modObjOfRepresentableBy`. -/
 noncomputable def toTorsorIsoOfRepresentableBy :
     letI := P.modObjOfRepresentableBy e
     (P.isTorsor_of_representableBy e).toTorsor ≅ P :=
@@ -628,8 +666,8 @@ noncomputable def toTorsorIsoOfRepresentableBy :
     { hom := ObjectProperty.homMk (Functor.RepresentableBy.equivUliftYonedaIso _ _ e).hom
       map_smul _ _ x := P.homEquiv_smul_modObjOfRepresentableBy e _ x.down }
 
-/-- The isomorphism `toTorsorIsoOfRepresentableBy` sends a point `x : T ⟶ X` of the torsor of
-points of `X` to the section `e.homEquiv x` of `P`. -/
+/-- The isomorphism {name}`toTorsorIsoOfRepresentableBy` sends a point $`x : T \longrightarrow X` of
+the torsor of points of {lean}`X` to the section `e.homEquiv x` of {lean}`P`. -/
 lemma toTorsorIsoOfRepresentableBy_hom_app (T : Cᵒᵖ) :
     letI := P.modObjOfRepresentableBy e
     ∀ x : (P.isTorsor_of_representableBy e).toTorsor.sheaf.obj.obj T,
@@ -637,8 +675,8 @@ lemma toTorsorIsoOfRepresentableBy_hom_app (T : Cᵒᵖ) :
         e.homEquiv ((P.isTorsor_of_representableBy e).toTorsorSectionEquiv T x) :=
   fun _ ↦ (rfl)
 
-/-- A torsor under the sheaf of points of `G` lies in the essential image of the functor of points
-`toTorsorFunctor` if and only if its underlying sheaf of sets is representable. -/
+/-- A torsor under the sheaf of points of {lean}`G` lies in the essential image of the functor of
+points {name}`toTorsorFunctor` if and only if its underlying sheaf of sets is representable. -/
 lemma toTorsorFunctor_essImage_iff :
     (J.toTorsorFunctor.{w} G).essImage P ↔ P.sheaf.obj.IsRepresentable := by
   refine ⟨fun ⟨Y, ⟨i⟩⟩ ↦ ?_, fun ⟨X, ⟨e⟩⟩ ↦ ?_⟩

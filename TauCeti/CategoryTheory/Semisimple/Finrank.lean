@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Linear.Biproduct
 public import TauCeti.CategoryTheory.Semisimple.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Hom dimensions in a split finite semisimple category
 

@@ -10,36 +10,42 @@ public import Mathlib.CategoryTheory.Sites.Hypercover.One
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import TauCeti.AlgebraicTopology.SimplicialObject.Hypercover
 public import TauCeti.CategoryTheory.Sites.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `1`-hypercover of a site given by a simplicial hypercover of sheaves
+# The $`1`-hypercover of a site given by a simplicial hypercover of sheaves
 
-Let `U` be a simplicial object in the category of sheaves of types on a site `(C, J)`, which is a
-hypercover of the terminal sheaf (`CategoryTheory.SimplicialObject.IsHypercover`). Its degrees `0`
-and `1` determine, for every `S : C`, a `1`-hypercover of `S` in the sense of Mathlib
-(`CategoryTheory.GrothendieckTopology.OneHypercover`), with representable covering objects.
+Let $`U` be a simplicial object in the category of sheaves of types on a site $`(C, J)`, which is a
+hypercover of the terminal sheaf ({name}`CategoryTheory.SimplicialObject.IsHypercover`). Its degrees
+$`0` and $`1` determine, for every $`S : C`, a $`1`-hypercover of $`S` in the sense of Mathlib
+({name}`CategoryTheory.GrothendieckTopology.OneHypercover`), with representable covering objects.
 
-* `CategoryTheory.SimplicialObject.preOneHypercover`: the covering family of `S` consists of all
-  sections `x` of `U _⦋0⦌` over objects `T` over `S`. For two such sections `x₁` over `T₁` and
-  `x₂` over `T₂`, the covering family of `T₁ ×_S T₂` consists of all sections `y` of `U _⦋1⦌`
-  over objects `W` with maps `W ⟶ T₁` and `W ⟶ T₂` over `S` along which `x₁` and `x₂` restrict
-  to the vertices `δ 1 y` and `δ 0 y`. This needs no hypothesis on `U`.
-* `CategoryTheory.SimplicialObject.IsHypercover.oneHypercover`: when `U` is a hypercover, these
-  families are covering, so they form a `1`-hypercover of `S`.
+* {forward}`CategoryTheory.SimplicialObject.preOneHypercover`: the covering family of $`S` consists
+  of all sections $`x` of $`U_{[0]}` over objects $`T` over $`S`. For two such sections $`x_1` over
+  $`T_1` and $`x_2` over $`T_2`, the covering family of $`T_1 \times_S T_2` consists of all sections
+  $`y` of $`U_{[1]}` over objects $`W` with maps $`W \longrightarrow T_1` and
+  $`W \longrightarrow T_2` over $`S` along which $`x_1` and $`x_2` restrict to the vertices
+  $`\delta 1 y` and $`\delta 0 y`. This needs no hypothesis on $`U`.
+* {forward}`CategoryTheory.SimplicialObject.IsHypercover.oneHypercover`: when $`U` is a hypercover,
+  these families are covering, so they form a $`1`-hypercover of $`S`.
 
-The two covering conditions come from the two conditions in degrees `0` and `1` of a hypercover,
-read through local surjectivity of epimorphisms of sheaves (`Sheaf.isLocallySurjective_iff_epi`).
-The objects carrying a section of `U _⦋0⦌` cover the terminal object
-(`CategoryTheory.SimplicialObject.IsHypercover.coversTop`). Locally, any two sections of
-`U _⦋0⦌` are the two vertices of a section of `U _⦋1⦌`
-(`CategoryTheory.SimplicialObject.IsHypercover.locally_exists_δ_eq`), because the degree-one
-matching object is `U _⦋0⦌ ⨯ U _⦋0⦌` (`CategoryTheory.SimplicialObject.matchingObjectZeroIso`).
+The two covering conditions come from the two conditions in degrees $`0` and $`1` of a hypercover,
+read through local surjectivity of epimorphisms of sheaves
+({name (full := CategoryTheory.Sheaf.isLocallySurjective_iff_epi)}`Sheaf.isLocallySurjective_iff_epi`).
+The objects carrying a section of $`U_{[0]}` cover the terminal object
+({forward}`CategoryTheory.SimplicialObject.IsHypercover.coversTop`). Locally, any two sections of
+$`U_{[0]}` are the two vertices of a section of $`U_{[1]}`
+({forward}`CategoryTheory.SimplicialObject.IsHypercover.locally_exists_δ_eq`), because the
+degree-one matching object is $`U_{[0]} \times U_{[0]}`
+({name}`CategoryTheory.SimplicialObject.matchingObjectZeroIso`).
 
 ## References
 
 * M. Artin, A. Grothendieck and J.-L. Verdier, *Théorie des topos et cohomologie étale des
   schémas* (SGA 4), Lecture Notes in Mathematics 270, Springer, 1972, Exposé V, §7.
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015), 99–201,
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015), 99–201,
   Proposition 3.3.6 and the notation following it.
 -/
 
@@ -56,11 +62,12 @@ namespace CategoryTheory.SimplicialObject
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (U : SimplicialObject (Sheaf J (Type w)))
 
-/-- The pre-`1`-hypercover of `S : C` given by the sections of a simplicial sheaf `U` in degrees `0`
-and `1`. Its covering family consists of the sections of `U _⦋0⦌` over objects over `S`. For two
-of them, `x₁` over `T₁` and `x₂` over `T₂`, the covering family of their fibre product consists
-of the sections `y` of `U _⦋1⦌` over objects `W` with maps `W ⟶ T₁` and `W ⟶ T₂` over `S` along
-which `x₁` and `x₂` restrict to `δ 1 y` and `δ 0 y`. -/
+/-- The pre-$`1`-hypercover of $`S : C` given by the sections of a simplicial sheaf {lean}`U` in
+degrees $`0` and $`1`. Its covering family consists of the sections of {lean}`U _⦋0⦌` over objects
+over {lean}`S`. For two of them, $`x_1` over $`T_1` and $`x_2` over $`T_2`, the covering family of
+their fibre product consists of the sections $`y` of {lean}`U _⦋1⦌` over objects $`W` with maps
+$`W \longrightarrow T_1` and $`W \longrightarrow T_2` over {lean}`S` along which $`x_1` and $`x_2`
+restrict to $`\delta 1 y` and $`\delta 0 y`. -/
 @[expose, simps]
 def preOneHypercover (S : C) : PreOneHypercover.{max u v w} S where
   I₀ := Σ T : Over S, (U _⦋0⦌).obj.obj (op T.left)
@@ -77,7 +84,7 @@ def preOneHypercover (S : C) : PreOneHypercover.{max u v w} S where
 
 variable [HasSheafify J (Type w)] [U.IsHypercover]
 
-/-- The objects of `C` over which `U _⦋0⦌` has a section cover the terminal object. -/
+/-- The objects of {lean}`C` over which {lean}`U _⦋0⦌` has a section cover the terminal object. -/
 theorem IsHypercover.coversTop :
     J.CoversTop (fun i : Σ T : C, (U _⦋0⦌).obj.obj (op T) ↦ i.1) := by
   intro S
@@ -91,8 +98,8 @@ theorem IsHypercover.coversTop :
   rintro T g ⟨x, -⟩
   exact ⟨⟨T, x⟩, ⟨𝟙 T⟩⟩
 
-/-- Locally on `W`, any two sections `a` and `b` of `U _⦋0⦌` over `W` are the vertices `δ 1` and
-`δ 0` of a section of `U _⦋1⦌`. -/
+/-- Locally on {lean}`W`, any two sections {lean}`a` and {lean}`b` of {lean}`U _⦋0⦌` over {lean}`W`
+are the vertices $`\delta 1` and $`\delta 0` of a section of {lean}`U _⦋1⦌`. -/
 theorem IsHypercover.locally_exists_δ_eq {W : C} (a b : (U _⦋0⦌).obj.obj (op W)) :
     ∃ R ∈ J W, ∀ ⦃Z : C⦄ (g : Z ⟶ W), R g → ∃ y : (U _⦋1⦌).obj.obj (op Z),
       (U.δ 1).hom.app (op Z) y = (U _⦋0⦌).obj.map g.op a ∧
@@ -109,8 +116,9 @@ theorem IsHypercover.locally_exists_δ_eq {W : C} (a b : (U _⦋0⦌).obj.obj (o
     simp [hy, NatTrans.naturality_apply]
   exact ⟨y, by simpa [φ, he₁] using h prod.fst, by simpa [φ, he₂] using h prod.snd⟩
 
-/-- The `1`-hypercover of `S : C` given by the sections in degrees `0` and `1` of a hypercover `U`
-of the terminal sheaf, with underlying pre-`1`-hypercover `U.preOneHypercover S`. -/
+/-- The $`1`-hypercover of $`S : C` given by the sections in degrees $`0` and $`1` of a hypercover
+{lean}`U` of the terminal sheaf, with underlying pre-$`1`-hypercover {lean}`U.preOneHypercover S`.
+-/
 noncomputable def IsHypercover.oneHypercover (S : C) : J.OneHypercover S where
   toPreOneHypercover := U.preOneHypercover S
   mem₀ := by
@@ -130,8 +138,8 @@ noncomputable def IsHypercover.oneHypercover (S : C) : J.OneHypercover S where
     · exact hy₁.trans (Functor.map_comp_apply (U _⦋0⦌).obj p₁.op g.op i₁.2).symm
     · exact hy₂.trans (Functor.map_comp_apply (U _⦋0⦌).obj p₂.op g.op i₂.2).symm
 
-/-- The underlying pre-`1`-hypercover of `IsHypercover.oneHypercover U S` is
-`U.preOneHypercover S`. -/
+/-- The underlying pre-$`1`-hypercover of {lean}`IsHypercover.oneHypercover U S` is
+{lean}`U.preOneHypercover S`. -/
 @[simp]
 theorem IsHypercover.oneHypercover_toPreOneHypercover (S : C) :
     (IsHypercover.oneHypercover U S).toPreOneHypercover = U.preOneHypercover S := (rfl)

@@ -8,48 +8,51 @@ module
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map of an extension of sheaves of groups
 
-Let `1 → A → B → Q → 1` be a short exact sequence of sheaves of groups on a site `(C, J)`:
-`A → B` is injective on sections, its image is the kernel of `B → Q`, and `B → Q` is locally
-surjective. A global section `q` of `Q` has a sheaf of lifts `U ↦ {b ∈ B(U) | b ↦ q|_U}`, on
-which `A` acts by left multiplication. It is an `A`-torsor, and its class is the value of the
-connecting map `Q(C) → H¹(A)` at `q`.
+Let $`1 \to A \to B \to Q \to 1` be a short exact sequence of sheaves of groups on a site $`(C, J)`:
+$`A \to B` is injective on sections, its image is the kernel of $`B \to Q`, and $`B \to Q` is
+locally surjective. A global section $`q` of $`Q` has a sheaf of lifts `U ↦ {b ∈ B(U) | b ↦ q|_U}`,
+on which $`A` acts by left multiplication. It is an $`A`-torsor, and its class is the value of the
+connecting map $`Q(C) \to H^1(A)` at $`q`.
 
 This file constructs the connecting map and proves two statements about it:
 
-* exactness at `Q(C)`: the class of `q` is trivial if and only if `q` lifts to a global section
-  of `B`;
-* its fibres are the orbits of the global sections of `B`, acting on those of `Q` by right
-  multiplication through `B → Q`.
+* exactness at $`Q(C)`: the class of $`q` is trivial if and only if $`q` lifts to a global section
+  of $`B`;
+* its fibres are the orbits of the global sections of $`B`, acting on those of $`Q` by right
+  multiplication through $`B \to Q`.
 
-Exactness at `A(C)` and `B(C)` is `GrpCat.existsUnique_sections_iff` in
-`TauCeti.Algebra.Category.Grp.Limits`.
+Exactness at $`A(C)` and $`B(C)` is `GrpCat.existsUnique_sections_iff` in
+{module -checked}`TauCeti.Algebra.Category.Grp.Limits`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.IsGroupExtension i π`: the sequence `1 → A → B → Q → 1` given by
-  `i : A ⟶ B` and `π : B ⟶ Q` is exact.
-* `CategoryTheory.Sheaf.IsGroupExtension.lifts`: the `A`-torsor of local lifts of a global
-  section of `Q`.
-* `CategoryTheory.Sheaf.IsGroupExtension.liftsObjEquiv`: the sections of the torsor of lifts are
-  the lifts to `B`.
-* `CategoryTheory.Sheaf.NonabelianH1.connecting`: the connecting map `Q(C) → H¹(A)`.
-* `CategoryTheory.Sheaf.NonabelianH1.connecting_eq_one_iff`: exactness at `Q(C)`.
-* `CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_iff`: the fibres of the connecting
-  map are the orbits of `B(C)`.
-* `CategoryTheory.Sheaf.NonabelianH1.mk_mem_range_connecting`: an `A`-torsor with an
-  `i`-equivariant morphism to `B` is a torsor of lifts.
-* `CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_of_comp_eq`: the connecting map is
-  natural in morphisms of extensions of `A` which are the identity on `A`.
+* `CategoryTheory.Sheaf.IsGroupExtension i π`: the sequence $`1 \to A \to B \to Q \to 1` given by
+  $`i : A \longrightarrow B` and $`\pi : B \longrightarrow Q` is exact.
+* {forward}`CategoryTheory.Sheaf.IsGroupExtension.lifts`: the $`A`-torsor of local lifts of a global
+  section of $`Q`.
+* {forward}`CategoryTheory.Sheaf.IsGroupExtension.liftsObjEquiv`: the sections of the torsor of
+  lifts are the lifts to $`B`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting`: the connecting map $`Q(C) \to H^1(A)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting_eq_one_iff`: exactness at $`Q(C)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_iff`: the fibres of the
+  connecting map are the orbits of $`B(C)`.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.mk_mem_range_connecting`: an $`A`-torsor with an
+  $`i`-equivariant morphism to $`B` is a torsor of lifts.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting_eq_connecting_of_comp_eq`: the connecting
+  map is natural in morphisms of extensions of $`A` which are the identity on $`A`.
 
 ## References
 
-* J.-P. Serre, *Galois cohomology*, Chapter I, §5.5, Proposition 38, for the analogous
+* J.-P. Serre, _Galois cohomology_, Chapter I, §5.5, Proposition 38, for the analogous
   statements in the nonabelian cohomology of profinite groups.
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §3.3, for the connecting map of an
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §3.3, for the connecting map of an
   extension of sheaves of groups.
 -/
 
@@ -64,15 +67,15 @@ namespace CategoryTheory.Sheaf
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {A B Q : Sheaf J GrpCat.{w}}
 
-/-- The sequence `1 → A → B → Q → 1` of sheaves of groups given by `i` and `π` is exact: `i` is
-injective on sections, its image is the kernel of `π` on sections, and `π` is locally
-surjective. -/
+/-- The sequence $`1 \to A \to B \to Q \to 1` of sheaves of groups given by {lean}`i` and {lean}`π`
+is exact: {lean}`i` is injective on sections, its image is the kernel of {lean}`π` on sections, and
+{lean}`π` is locally surjective. -/
 structure IsGroupExtension (i : A ⟶ B) (π : B ⟶ Q) : Prop where
-  /-- The map `A → B` is injective on sections. -/
+  /-- The map $`A \to B` is injective on sections. -/
   injective (U : Cᵒᵖ) : Function.Injective (i.hom.app U)
-  /-- On sections, the image of `A → B` is the kernel of `B → Q`. -/
+  /-- On sections, the image of $`A \to B` is the kernel of $`B \to Q`. -/
   range_eq_ker (U : Cᵒᵖ) : (i.hom.app U).hom.range = (π.hom.app U).hom.ker
-  /-- The map `B → Q` is locally surjective. -/
+  /-- The map $`B \to Q` is locally surjective. -/
   isLocallySurjective : IsLocallySurjective π
 
 namespace IsGroupExtension
@@ -80,20 +83,21 @@ namespace IsGroupExtension
 variable {i : A ⟶ B} {π : B ⟶ Q} (hE : IsGroupExtension i π)
 
 include hE in
-/-- The composite `A → B → Q` is trivial on sections. -/
+/-- The composite $`A \to B \to Q` is trivial on sections. -/
 @[simp]
 lemma app_app_eq_one {U : Cᵒᵖ} (a : A.obj.obj U) : π.hom.app U (i.hom.app U a) = 1 :=
   (hE.range_eq_ker U).le ⟨a, rfl⟩
 
 include hE in
-/-- A section of `B` in the kernel of `π` comes from a section of `A`. -/
+/-- A section of {lean}`B` in the kernel of {lean}`π` comes from a section of {lean}`A`. -/
 lemma exists_app_eq {U : Cᵒᵖ} {b : B.obj.obj U} (hb : π.hom.app U b = 1) :
     ∃ a, i.hom.app U a = b :=
   (hE.range_eq_ker U).ge hb
 
 variable (π) in
-/-- The subpresheaf of `B`, viewed as a presheaf of sets, of lifts of a global section `q` of `Q`:
-its sections over `U` are the sections `b` of `B` over `U` with `π b = q|_U`. -/
+/-- The subpresheaf of {lean}`B`, viewed as a presheaf of sets, of lifts of a global section
+{lean}`q` of {lean}`Q`: its sections over $`U` are the sections $`b` of {lean}`B` over $`U` with
+$`\pi b = q|_U`. -/
 private def liftsSubfunctor (q : (Q.obj ⋙ forget GrpCat).sections) :
     Subfunctor (B.obj ⋙ forget GrpCat) where
   obj U := {b | π.hom.app U b = q.val U}
@@ -102,14 +106,14 @@ private def liftsSubfunctor (q : (Q.obj ⋙ forget GrpCat).sections) :
         (q.property f))
 
 variable (π) in
-/-- The presheaf of lifts of a global section `q` of `Q`: its sections over `U` are the sections
-`b` of `B` over `U` with `π b = q|_U`. -/
+/-- The presheaf of lifts of a global section {lean}`q` of {lean}`Q`: its sections over $`U` are the
+sections $`b` of {lean}`B` over $`U` with $`\pi b = q|_U`. -/
 def liftsPresheaf (q : (Q.obj ⋙ forget GrpCat).sections) : Cᵒᵖ ⥤ Type w :=
   (liftsSubfunctor π q).toFunctor
 
 variable (π) in
-/-- The sections over `U` of the presheaf of lifts of `q` are the sections of `B` over `U` lifting
-`q`. -/
+/-- The sections over {lean}`U` of the presheaf of lifts of {lean}`q` are the sections of {lean}`B`
+over {lean}`U` lifting {lean}`q`. -/
 def liftsPresheafObjEquiv (q : (Q.obj ⋙ forget GrpCat).sections) (U : Cᵒᵖ) :
     (liftsPresheaf π q).obj U ≃ {b : B.obj.obj U // π.hom.app U b = q.val U} :=
   Equiv.refl _
@@ -123,8 +127,8 @@ lemma liftsPresheafObjEquiv_map (q : (Q.obj ⋙ forget GrpCat).sections) {U V : 
   (rfl)
 
 variable (π) in
-/-- The presheaf of lifts is a sheaf: a section of `B` is a lift of `q` as soon as it is one
-locally, because `Q` is separated. -/
+/-- The presheaf of lifts is a sheaf: a section of {lean}`B` is a lift of {lean}`q` as soon as it is
+one locally, because {lean}`Q` is separated. -/
 lemma isSheaf_liftsPresheaf (q : (Q.obj ⋙ forget GrpCat).sections) :
     Presheaf.IsSheaf J (liftsPresheaf π q) := by
   have hB := (isSheaf_iff_isSheaf_of_type J _).1
@@ -136,9 +140,9 @@ lemma isSheaf_liftsPresheaf (q : (Q.obj ⋙ forget GrpCat).sections) :
   refine (hQ.isSeparated _ hb).ext fun V f hf ↦ ?_
   exact (NatTrans.naturality_apply π.hom f.op b).symm.trans (hf.trans (q.property f.op).symm)
 
-/-- The `A`-torsor of lifts of a global section `q` of `Q`: the sheaf `liftsPresheaf π q`, on
-which a section `a` of `A` acts by `b ↦ i a * b`. Use `liftsObjEquiv` to identify its sections
-with lifts of `q` to `B`. -/
+/-- The {lean}`A`-torsor of lifts of a global section {lean}`q` of {lean}`Q`: the sheaf
+{lean}`liftsPresheaf π q`, on which a section $`a` of {lean}`A` acts by `b ↦ i a * b`. Use
+{forward}`liftsObjEquiv` to identify its sections with lifts of {lean}`q` to {lean}`B`. -/
 def lifts (q : (Q.obj ⋙ forget GrpCat).sections) : Torsor A where
   sheaf := ⟨liftsPresheaf π q, isSheaf_liftsPresheaf π q⟩
   mulAction U :=
@@ -171,8 +175,8 @@ variable (q : (Q.obj ⋙ forget GrpCat).sections)
 lemma lifts_sheaf_obj : (hE.lifts q).sheaf.obj = liftsPresheaf π q :=
   (rfl)
 
-/-- The sections over `U` of the torsor of lifts of `q` are the sections of `B` over `U` lifting
-`q`. -/
+/-- The sections over {lean}`U` of the torsor of lifts of {lean}`q` are the sections of {lean}`B`
+over {lean}`U` lifting {lean}`q`. -/
 def liftsObjEquiv (U : Cᵒᵖ) :
     (hE.lifts q).sheaf.obj.obj U ≃ {b : B.obj.obj U // π.hom.app U b = q.val U} :=
   liftsPresheafObjEquiv π q U
@@ -196,7 +200,8 @@ variable {A' B' Q' : Sheaf J GrpCat.{w}} {i' : A' ⟶ B'} {π' : B' ⟶ Q'}
   (hq : ∀ U, γ.hom.app U (q.val U) = q'.val U)
 
 /-- A commuting square between the projections of two group extensions sends local lifts of
-`q` to local lifts of its image `q'`, by applying the map `β` of middle sheaves. -/
+{lean}`q` to local lifts of its image {lean}`q'`, by applying the map {lean}`β` of middle sheaves.
+-/
 def liftsMap : (hE.lifts q).sheaf ⟶ (hE'.lifts q').sheaf :=
   ObjectProperty.homMk
     { app U := ↾fun b ↦ (hE'.liftsObjEquiv q' U).symm
@@ -209,7 +214,7 @@ def liftsMap : (hE.lifts q).sheaf ⟶ (hE'.lifts q').sheaf :=
         refine (hE'.liftsObjEquiv q' V).injective (Subtype.ext ?_)
         simp [NatTrans.naturality_apply] }
 
-/-- On local lifts, `liftsMap` applies `β` to the underlying section. -/
+/-- On local lifts, {name}`liftsMap` applies {lean}`β` to the underlying section. -/
 @[simp]
 lemma liftsObjEquiv_liftsMap_hom_app (U : Cᵒᵖ) (b : (hE.lifts q).sheaf.obj.obj U) :
     (hE'.liftsObjEquiv q' U ((hE.liftsMap q hE' β γ hγ q' hq).hom.app U b)).val =
@@ -217,7 +222,7 @@ lemma liftsObjEquiv_liftsMap_hom_app (U : Cᵒᵖ) (b : (hE.lifts q).sheaf.obj.o
   (rfl)
 
 /-- If the square on kernels also commutes, the map on local lifts is equivariant for the
-corresponding map `α` of kernels. -/
+corresponding map {lean}`α` of kernels. -/
 lemma liftsMap_smul (α : A ⟶ A') (hα : i ≫ β = α ≫ i')
     (U : Cᵒᵖ) (a : A.obj.obj U) (b : (hE.lifts q).sheaf.obj.obj U) :
     (hE.liftsMap q hE' β γ hγ q' hq).hom.app U (a • b) =
@@ -229,7 +234,8 @@ lemma liftsMap_smul (α : A ⟶ A') (hα : i ≫ β = α ≫ i')
 
 end Naturality
 
-/-- Global sections of the torsor of lifts of `q` are the global sections of `B` lifting `q`. -/
+/-- Global sections of the torsor of lifts of {lean}`q` are the global sections of {lean}`B` lifting
+{lean}`q`. -/
 def liftsSectionsEquiv : (hE.lifts q).sheaf.obj.sections ≃
     {b : (B.obj ⋙ forget GrpCat).sections // ∀ U, π.hom.app U (b.val U) = q.val U} where
   toFun s := ⟨⟨fun U ↦ (s.val U).val, fun f ↦ congrArg Subtype.val (s.property f)⟩, fun U ↦
@@ -249,8 +255,8 @@ lemma liftsObjEquiv_liftsSectionsEquiv_symm_apply
   (rfl)
 
 variable {q} in
-/-- Right multiplication by a global section `c` of `B` is a morphism from the torsor of lifts of
-`q` to the torsor of lifts of `q'` when `π c = q⁻¹ q'`. -/
+/-- Right multiplication by a global section {lean}`c` of {lean}`B` is a morphism from the torsor of
+lifts of {lean}`q` to the torsor of lifts of {lean}`q'` when $`\pi c = q^{-1} q'`. -/
 private def liftsMulRight (q' : (Q.obj ⋙ forget GrpCat).sections)
     (c : (B.obj ⋙ forget GrpCat).sections) (h : ∀ U, π.hom.app U (c.val U) =
         (q.val U)⁻¹ * q'.val U) :
@@ -268,7 +274,8 @@ private def liftsMulRight (q' : (Q.obj ⋙ forget GrpCat).sections)
   map_smul U a b := Subtype.ext (mul_assoc _ _ _)
 
 variable {q} in
-/-- For a morphism `f` of torsors of lifts, `b⁻¹ * f b` does not depend on the lift `b`. -/
+/-- For a morphism {lean}`f` of torsors of lifts, $`b^{-1} \cdot f(b)` does not depend on the lift
+{lean}`b`. -/
 private lemma inv_mul_hom_app_eq {q' : (Q.obj ⋙ forget GrpCat).sections}
     (f : hE.lifts q ⟶ hE.lifts q') {U : Cᵒᵖ} (b b' : (hE.lifts q).sheaf.obj.obj U) :
     (hE.liftsObjEquiv q U b).val⁻¹ * (hE.liftsObjEquiv q' U (f.hom.hom.app U b)).val =
@@ -278,7 +285,8 @@ private lemma inv_mul_hom_app_eq {q' : (Q.obj ⋙ forget GrpCat).sections}
     inv_mul_cancel_left]
 
 variable {q} in
-/-- Restricting `b⁻¹ * f b` along `g` gives the same expression for the restriction of `b`. -/
+/-- Restricting $`b^{-1} \cdot f(b)` along {lean}`g` gives the same expression for the restriction
+of {lean}`b`. -/
 private lemma map_inv_mul_hom_app {q' : (Q.obj ⋙ forget GrpCat).sections}
     (f : hE.lifts q ⟶ hE.lifts q') {U V : Cᵒᵖ} (g : U ⟶ V) (b : (hE.lifts q).sheaf.obj.obj U) :
     B.obj.map g ((hE.liftsObjEquiv q U b).val⁻¹ * (hE.liftsObjEquiv q' U (f.hom.hom.app U b)).val) =
@@ -293,8 +301,9 @@ namespace NonabelianH1
 
 variable {i : A ⟶ B} {π : B ⟶ Q}
 
-/-- The connecting map `Q(C) → H¹(A)` of a short exact sequence `1 → A → B → Q → 1` of sheaves of
-groups: a global section of `Q` is sent to the class of its torsor of lifts to `B`. -/
+/-- The connecting map $`Q(C) \to H^1(A)` of a short exact sequence $`1 \to A \to B \to Q \to 1` of
+sheaves of groups: a global section of {lean}`Q` is sent to the class of its torsor of lifts to
+{lean}`B`. -/
 def connecting (hE : IsGroupExtension i π) (q : (Q.obj ⋙ forget GrpCat).sections) :
     NonabelianH1 A :=
   mk (hE.lifts q)
@@ -305,8 +314,8 @@ lemma connecting_def (q : (Q.obj ⋙ forget GrpCat).sections) :
     connecting hE q = mk (hE.lifts q) :=
   (rfl)
 
-/-- Exactness of `B(C) → Q(C) → H¹(A)` at `Q(C)`: the connecting map sends a global section of
-`Q` to the base point if and only if it lifts to a global section of `B`. -/
+/-- Exactness of $`B(C) \to Q(C) \to H^1(A)` at $`Q(C)`: the connecting map sends a global section
+of {lean}`Q` to the base point if and only if it lifts to a global section of {lean}`B`. -/
 theorem connecting_eq_one_iff (q : (Q.obj ⋙ forget GrpCat).sections) :
     connecting hE q = 1 ↔
       ∃ b : (B.obj ⋙ forget GrpCat).sections, ∀ U, π.hom.app U (b.val U) = q.val U := by
@@ -319,9 +328,10 @@ theorem connecting_eq_one_iff (q : (Q.obj ⋙ forget GrpCat).sections) :
 lemma connecting_one : connecting hE 1 = 1 :=
   (connecting_eq_one_iff hE 1).2 ⟨1, fun _ ↦ map_one _⟩
 
-/-- The fibres of the connecting map `Q(C) → H¹(A)` are the orbits of `B(C)` acting on `Q(C)` by
-right multiplication through `π`: two global sections `q`, `q'` of `Q` have isomorphic torsors
-of lifts if and only if `q' = q * π c` for a global section `c` of `B`. -/
+/-- The fibres of the connecting map $`Q(C) \to H^1(A)` are the orbits of $`B(C)` acting on $`Q(C)`
+by right multiplication through {lean}`π`: two global sections {lean}`q`, {lean}`q'` of {lean}`Q`
+have isomorphic torsors of lifts if and only if $`q' = q \cdot \pi(c)` for a global section $`c` of
+{lean}`B`. -/
 theorem connecting_eq_connecting_iff (q q' : (Q.obj ⋙ forget GrpCat).sections) :
     connecting hE q = connecting hE q' ↔
       ∃ c : (B.obj ⋙ forget GrpCat).sections, ∀ U, π.hom.app U (c.val U) = (q.val U)⁻¹ * q'.val U
@@ -348,9 +358,9 @@ theorem connecting_eq_connecting_iff (q q' : (Q.obj ⋙ forget GrpCat).sections)
     -- Multiplication and inversion of global sections are computed objectwise.
     rfl
 
-/-- An `A`-torsor `P` with an `i`-equivariant morphism `u : P → B` is a torsor of lifts: `π ∘ u`
-is constant on `P`, so it is a global section `q` of `Q`, and `u` identifies `P` with the torsor of
-lifts of `q`. -/
+/-- An {lean}`A`-torsor {lean}`P` with an {lean}`i`-equivariant morphism $`u : P \to B` is a torsor
+of lifts: $`\pi \circ u` is constant on {lean}`P`, so it is a global section $`q` of {lean}`Q`, and
+{lean}`u` identifies {lean}`P` with the torsor of lifts of $`q`. -/
 theorem mk_mem_range_connecting {P : Torsor A} (u : P.sheaf ⟶ (Torsor.trivial B).sheaf)
     (hu : ∀ (U : Cᵒᵖ) (a : A.obj.obj U) (p : P.sheaf.obj.obj U),
       u.hom.app U (a • p) = i.hom.app U a • u.hom.app U p) :
@@ -380,10 +390,11 @@ theorem mk_mem_range_connecting {P : Torsor A} (u : P.sheaf ⟶ (Torsor.trivial 
   -- The action of `B` on the trivial torsor is multiplication.
   exact hu U a p
 
-/-- The connecting map is natural in extensions of `A`: for a morphism from the extension
-`1 → A → B → Q → 1` to an extension `1 → A → B' → Q' → 1` which is the identity on `A`, given by
-`β : B ⟶ B'` and `γ : Q ⟶ Q'`, the torsor of lifts of a global section `q` of `Q` is isomorphic
-to the torsor of lifts of its image in `Q'`, through `b ↦ β b`. -/
+/-- The connecting map is natural in extensions of {lean}`A`: for a morphism from the extension
+$`1 \to A \to B \to Q \to 1` to an extension $`1 \to A \to B' \to Q' \to 1` which is the identity on
+{lean}`A`, given by $`\beta : B \longrightarrow B'` and $`\gamma : Q \longrightarrow Q'`, the torsor
+of lifts of a global section {lean}`q` of {lean}`Q` is isomorphic to the torsor of lifts of its
+image in {lean}`Q'`, through $`b \mapsto \beta b`. -/
 theorem connecting_eq_connecting_of_comp_eq {B' Q' : Sheaf J GrpCat.{w}} {i' : A ⟶ B'}
     {π' : B' ⟶ Q'} (hE' : IsGroupExtension i' π') (β : B ⟶ B') (γ : Q ⟶ Q') (hβ : i ≫ β = i')
     (hγ : β ≫ π' = π ≫ γ) (q : (Q.obj ⋙ forget GrpCat).sections)

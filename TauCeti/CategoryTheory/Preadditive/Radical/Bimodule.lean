@@ -12,85 +12,97 @@ public import TauCeti.RingTheory.LocalRing.Residue
 -- `Module.rank` and Mathlib's `Ring.jacobson` of an opposite ring.
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.RingTheory.Jacobson.MulOpposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The irreducible morphisms as a bimodule over the residue rings
 
-`TauCeti.irreducibleMorphismSpace k X Y` is the quotient `rad(X, Y) / rad²(X, Y)`, whose nonzero
-classes between objects with local endomorphism rings are the irreducible morphisms `X ⟶ Y`. It
-carries more structure than the `k`-module structure it is built with: composing on the left with
-an endomorphism of `X` and on the right with one of `Y` preserves the radical and its square, and
-an endomorphism lying in `rad(End X)` or `rad(End Y)` pushes a radical morphism into `rad²`. So the
-two actions descend to the residue rings `End X ⧸ rad(End X)` and `End Y ⧸ rad(End Y)`, and this
-file builds them.
+{name}`TauCeti.irreducibleMorphismSpace` applied to $`k`, $`X` and $`Y` is the quotient
+$`\operatorname{rad}(X, Y) / \operatorname{rad}^2(X, Y)`, whose nonzero classes between objects with
+local endomorphism rings are the irreducible morphisms $`X \longrightarrow Y`. It carries more
+structure than the $`k`-module structure it is built with: composing on the left with an
+endomorphism of $`X` and on the right with one of $`Y` preserves the radical and its square, and an
+endomorphism lying in $`\operatorname{rad}(\operatorname{End} X)` or
+$`\operatorname{rad}(\operatorname{End} Y)` pushes a radical morphism into $`\operatorname{rad}^2`.
+So the two actions descend to the residue rings
+$`\operatorname{End} X / \operatorname{rad}(\operatorname{End} X)` and
+$`\operatorname{End} Y / \operatorname{rad}(\operatorname{End} Y)`, and this file builds them.
 
-Between objects with local endomorphism rings both residue rings are **division** rings
-(`TauCeti.IsLocalRing.instDivisionRingQuotientJacobson`), so the space of irreducible morphisms has
-a rank over each of them. These are two genuinely different invariants of it, and neither is the
-`k`-dimension computed in `TauCeti/CategoryTheory/Preadditive/Radical/Quotient/Basic.lean`: all
-three agree when the two residue division rings are `k` itself, as happens for instance over an
-algebraically closed `k` when the two endomorphism algebras are finite-dimensional over it, and
-also, vacuously, whenever `Irr(X, Y)` vanishes. The textbook convention recalled in the references
-below puts a single arrow `X → Y` in a *valued* Auslander-Reiten quiver exactly when `Irr(X, Y)` is
-nonzero and takes the pair of these two ranks as the valuation of that arrow; nothing is proved
-here about the value of either rank. What is proved is their positivity: each of the two ranks is
-positive exactly when an irreducible morphism `X ⟶ Y` exists.
+Between objects with local endomorphism rings both residue rings are *division* rings
+({name}`TauCeti.IsLocalRing.instDivisionRingQuotientJacobson`), so the space of irreducible
+morphisms has a rank over each of them. These are two genuinely different invariants of it, and
+neither is the $`k`-dimension computed in
+{module}`TauCeti.CategoryTheory.Preadditive.Radical.Quotient.Basic`: all three agree when the two
+residue division rings are $`k` itself, as happens for instance over an algebraically closed $`k`
+when the two endomorphism algebras are finite-dimensional over it, and also, vacuously, whenever
+$`\operatorname{Irr}(X, Y)` vanishes. The textbook convention recalled in the references below puts
+a single arrow $`X \to Y` in a _valued_ Auslander-Reiten quiver exactly when
+$`\operatorname{Irr}(X, Y)` is nonzero and takes the pair of these two ranks as the valuation of
+that arrow; nothing is proved here about the value of either rank. What is proved is their
+positivity: each of the two ranks is positive exactly when an irreducible morphism
+$`X \longrightarrow Y` exists.
 
-The left action is antimultiplicative — `(a₁ ≫ a₂) ≫ f` is `a₁` applied after `a₂` — so it is
-recorded as an action of `(End X)ᵐᵒᵖ`, and it descends to `(End X)ᵐᵒᵖ ⧸ rad((End X)ᵐᵒᵖ)`, which is
-again a division ring because the opposite of a local ring is local
-(`IsLocalRing.instMulOpposite`).
+The left action is antimultiplicative — $`(a_1 \gg a_2) \gg f` is $`a_1` applied after $`a_2` — so
+it is recorded as an action of $`(\operatorname{End} X)^{mop}`, and it descends to
+$`(\operatorname{End} X)^{mop} / \operatorname{rad}((\operatorname{End} X)^{mop})`, which is again a
+division ring because the opposite of a local ring is local ({name}`IsLocalRing.instMulOpposite`).
 
 ## Main definitions
 
-* `TauCeti.irreducibleMorphismPostcomp` and `TauCeti.irreducibleMorphismPrecomp`: composing with an
-  endomorphism of the target, resp. of the source, as a `k`-linear endomorphism of the space of
-  irreducible morphisms.
-* `TauCeti.irreducibleMorphismPostcompHom` and `TauCeti.irreducibleMorphismPrecompHom`: those two
-  operations as ring homomorphisms out of `End Y` and out of `(End X)ᵐᵒᵖ`.
-* `TauCeti.irreducibleMorphismResiduePostcompHom` and
-  `TauCeti.irreducibleMorphismResiduePrecompHom`: their descents to the residue rings, and the
-  module structures `TauCeti.instModuleResiduePostcomp` and `TauCeti.instModuleResiduePrecomp`
-  they induce.
+* {forward}`TauCeti.irreducibleMorphismPostcomp` and {forward}`TauCeti.irreducibleMorphismPrecomp`:
+  composing with an endomorphism of the target, resp. of the source, as a $`k`-linear endomorphism
+  of the space of irreducible morphisms.
+* {forward}`TauCeti.irreducibleMorphismPostcompHom` and
+  {forward}`TauCeti.irreducibleMorphismPrecompHom`: those two operations as ring homomorphisms out
+  of $`\operatorname{End} Y` and out of $`(\operatorname{End} X)^{mop}`.
+* {forward}`TauCeti.irreducibleMorphismResiduePostcompHom` and
+  {forward}`TauCeti.irreducibleMorphismResiduePrecompHom`: their descents to the residue rings, and
+  the module structures {forward}`TauCeti.instModuleResiduePostcomp` and
+  {forward}`TauCeti.instModuleResiduePrecomp` they induce.
 
 ## Main results
 
-* `TauCeti.irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson` and
-  `TauCeti.irreducibleMorphismPrecomp_eq_zero_of_mem_jacobson`: a radical endomorphism of either
-  end acts by zero, which is what lets the two actions descend.
-* `TauCeti.instSMulCommClassResidue`: **the two actions commute**, so the space of irreducible
-  morphisms is a genuine bimodule; `TauCeti.instSMulCommClassResiduePostcomp` and
-  `TauCeti.instSMulCommClassResiduePrecomp` record that each of them commutes with the base
-  scalars.
-* `TauCeti.irreducibleMorphismSpace_residue_smul_eq` and
-  `TauCeti.irreducibleMorphismSpace_residueOp_smul_eq`: the two residue actions are postcomposition
-  and precomposition by a representative, on every element of the space.
-* `TauCeti.residue_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff` and
-  `TauCeti.residueOp_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff`: a residue class
-  sends the class of `f` to the class of `u` exactly when the corresponding composite with `f`
-  differs from `u` by an element of the square of the radical.
-* `TauCeti.instIsScalarTowerResiduePostcomp` and `TauCeti.instIsScalarTowerResiduePrecomp`: over
-  a commutative base ring `k`, both residue actions are compatible with the scalars of `k`, so
-  `k → End Y / rad(End Y) → Irr(X, Y)` and its mirror image are scalar towers. This is what
-  compares dimensions over the residue rings with dimensions over `k`
-  (`TauCeti/CategoryTheory/Preadditive/Radical/Valuation.lean`).
-* `TauCeti.rank_irreducibleMorphismSpace_pos_iff`: **the target-side rank is positive exactly
-  when an irreducible morphism exists** — the rank of the space of irreducible morphisms over the
-  residue division ring of the target is positive exactly when there is an irreducible morphism
-  `X ⟶ Y`.
-* `TauCeti.rank_irreducibleMorphismSpace_op_pos_iff`: the same criterion for the source-side rank.
-  The two theorems record the same positivity condition on two ranks that need not be equal, not
-  an equality of ranks.
+* {forward}`TauCeti.irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson` and
+  {forward}`TauCeti.irreducibleMorphismPrecomp_eq_zero_of_mem_jacobson`: a radical endomorphism of
+  either end acts by zero, which is what lets the two actions descend.
+* {forward}`TauCeti.instSMulCommClassResidue`: *the two actions commute*, so the space of
+  irreducible morphisms is a genuine bimodule; {forward}`TauCeti.instSMulCommClassResiduePostcomp`
+  and {forward}`TauCeti.instSMulCommClassResiduePrecomp` record that each of them commutes with the
+  base scalars.
+* {forward}`TauCeti.irreducibleMorphismSpace_residue_smul_eq` and
+  {forward}`TauCeti.irreducibleMorphismSpace_residueOp_smul_eq`: the two residue actions are
+  postcomposition and precomposition by a representative, on every element of the space.
+* {forward}`TauCeti.residue_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff` and
+  {forward}`TauCeti.residueOp_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff`: a residue
+  class sends the class of $`f` to the class of $`u` exactly when the corresponding composite with
+  $`f` differs from $`u` by an element of the square of the radical.
+* {forward}`TauCeti.instIsScalarTowerResiduePostcomp` and
+  {forward}`TauCeti.instIsScalarTowerResiduePrecomp`: over a commutative base ring $`k`, both
+  residue actions are compatible with the scalars of $`k`, so
+  $`k \to \operatorname{End} Y / \operatorname{rad}(\operatorname{End} Y) \to \operatorname{Irr}(X, Y)`
+  and its mirror image are scalar towers. This is what compares dimensions over the residue rings
+  with dimensions over $`k`
+  ({module -checked}`TauCeti.CategoryTheory.Preadditive.Radical.Valuation`).
+* {forward}`TauCeti.rank_irreducibleMorphismSpace_pos_iff`: *the target-side rank is positive
+  exactly when an irreducible morphism exists* — the rank of the space of irreducible morphisms over
+  the residue division ring of the target is positive exactly when there is an irreducible morphism
+  $`X \longrightarrow Y`.
+* {forward}`TauCeti.rank_irreducibleMorphismSpace_op_pos_iff`: the same criterion for the
+  source-side rank. The two theorems record the same positivity condition on two ranks that need not
+  be equal, not an equality of ranks.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), V.7 and VII.1, the source of the valued Auslander-Reiten quiver whose
-  arrows are valued by the pair of ranks of `rad / rad²` over the two residue division rings.
+  arrows are valued by the pair of ranks of $`\operatorname{rad} / \operatorname{rad}^2` over the
+  two residue division rings.
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, LMS Student Texts 65, CUP (2006), IV.1, which works over an algebraically
-  closed field and counts the arrows of the Auslander-Reiten quiver by the `k`-dimension of
-  `rad / rad²` instead.
+  closed field and counts the arrows of the Auslander-Reiten quiver by the $`k`-dimension of
+  $`\operatorname{rad} / \operatorname{rad}^2` instead.
 -/
 
 public section
@@ -109,7 +121,8 @@ variable (k : Type*) [Ring k] [Linear k C] (X Y : C)
 
 /-! ### Composing with an endomorphism of the target -/
 
-/-- **Postcomposition by an endomorphism of the target**, on the radical morphisms `X ⟶ Y`. -/
+/-- *Postcomposition by an endomorphism of the target*, on the radical morphisms
+$`X \longrightarrow Y`. -/
 def jacobsonRadicalPostcomp (g : End Y) :
     jacobsonRadicalSubmodule k X Y →ₗ[k] jacobsonRadicalSubmodule k X Y :=
   (Linear.rightComp k X g.asHom).restrict fun _ hf => mem_jacobsonRadicalSubmodule.mpr
@@ -120,7 +133,7 @@ theorem coe_jacobsonRadicalPostcomp (g : End Y) (f : jacobsonRadicalSubmodule k 
     (jacobsonRadicalPostcomp k X Y g f : X ⟶ Y) = (f : X ⟶ Y) ≫ g.asHom :=
   (rfl)
 
-/-- **Postcomposition by an endomorphism of the target**, on the space of irreducible morphisms.
+/-- *Postcomposition by an endomorphism of the target*, on the space of irreducible morphisms.
 It is well defined because postcomposition preserves the square of the radical. -/
 def irreducibleMorphismPostcomp (g : End Y) :
     irreducibleMorphismSpace k X Y →ₗ[k] irreducibleMorphismSpace k X Y :=
@@ -135,8 +148,10 @@ theorem irreducibleMorphismPostcomp_irreducibleMorphismMk (g : End Y)
       irreducibleMorphismMk k X Y (jacobsonRadicalPostcomp k X Y g f) :=
   irreducibleMorphismLift_irreducibleMorphismMk _ _ f
 
-/-- **Postcomposition as a ring homomorphism** `End Y →+* Module.End k (rad / rad²)`. The
-multiplication of `CategoryTheory.End` composes in the opposite order to the arrows, so
+/-- *Postcomposition as a ring homomorphism*
+{lean}`End Y →+* Module.End k (irreducibleMorphismSpace k X Y)`, where
+{name}`irreducibleMorphismSpace` is $`\operatorname{rad} / \operatorname{rad}^2`. The
+multiplication of {name}`CategoryTheory.End` composes in the opposite order to the arrows, so
 postcomposition is multiplicative and not antimultiplicative. -/
 def irreducibleMorphismPostcompHom :
     End Y →+* Module.End k (irreducibleMorphismSpace k X Y) where
@@ -173,9 +188,9 @@ theorem irreducibleMorphismPostcompHom_apply (g : End Y) :
     irreducibleMorphismPostcompHom k X Y g = irreducibleMorphismPostcomp k X Y g :=
   (rfl)
 
-/-- **A radical endomorphism of the target acts by zero**: a radical morphism followed by a radical
-endomorphism is a composite of two radical morphisms, hence lies in `rad²`. This is what lets
-postcomposition descend to the residue ring of `End Y`. -/
+/-- *A radical endomorphism of the target acts by zero*: a radical morphism followed by a radical
+endomorphism is a composite of two radical morphisms, hence lies in $`\operatorname{rad}^2`. This is
+what lets postcomposition descend to the residue ring of {lean}`End Y`. -/
 theorem irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson {g : End Y}
     (hg : g ∈ Ring.jacobson (End Y)) : irreducibleMorphismPostcomp k X Y g = 0 := by
   ext f
@@ -184,7 +199,8 @@ theorem irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson {g : End Y}
 
 /-! ### Composing with an endomorphism of the source -/
 
-/-- **Precomposition by an endomorphism of the source**, on the radical morphisms `X ⟶ Y`. -/
+/-- *Precomposition by an endomorphism of the source*, on the radical morphisms
+$`X \longrightarrow Y`. -/
 def jacobsonRadicalPrecomp (a : End X) :
     jacobsonRadicalSubmodule k X Y →ₗ[k] jacobsonRadicalSubmodule k X Y :=
   (Linear.leftComp k Y a.asHom).restrict fun _ hf => mem_jacobsonRadicalSubmodule.mpr
@@ -195,7 +211,7 @@ theorem coe_jacobsonRadicalPrecomp (a : End X) (f : jacobsonRadicalSubmodule k X
     (jacobsonRadicalPrecomp k X Y a f : X ⟶ Y) = a.asHom ≫ (f : X ⟶ Y) :=
   (rfl)
 
-/-- **Precomposition by an endomorphism of the source**, on the space of irreducible morphisms. -/
+/-- *Precomposition by an endomorphism of the source*, on the space of irreducible morphisms. -/
 def irreducibleMorphismPrecomp (a : End X) :
     irreducibleMorphismSpace k X Y →ₗ[k] irreducibleMorphismSpace k X Y :=
   irreducibleMorphismLift ((irreducibleMorphismMk k X Y).comp (jacobsonRadicalPrecomp k X Y a))
@@ -209,9 +225,11 @@ theorem irreducibleMorphismPrecomp_irreducibleMorphismMk (a : End X)
       irreducibleMorphismMk k X Y (jacobsonRadicalPrecomp k X Y a f) :=
   irreducibleMorphismLift_irreducibleMorphismMk _ _ f
 
-/-- **Precomposition as a ring homomorphism** `(End X)ᵐᵒᵖ →+* Module.End k (rad / rad²)`. The
-opposite is needed because precomposing by `a₁` and then by `a₂` is precomposing by `a₂ ≫ a₁`,
-which is `a₁ * a₂` in `CategoryTheory.End`. -/
+/-- *Precomposition as a ring homomorphism*
+{lean}`(End X)ᵐᵒᵖ →+* Module.End k (irreducibleMorphismSpace k X Y)`, where
+{name}`irreducibleMorphismSpace` is $`\operatorname{rad} / \operatorname{rad}^2`. The opposite
+is needed because precomposing by $`a_1` and then by $`a_2` is precomposing by $`a_2 \gg a_1`, which
+is $`a_1 \cdot a_2` in {name}`CategoryTheory.End`. -/
 def irreducibleMorphismPrecompHom :
     (End X)ᵐᵒᵖ →+* Module.End k (irreducibleMorphismSpace k X Y) where
   toFun a := irreducibleMorphismPrecomp k X Y a.unop
@@ -247,15 +265,15 @@ theorem irreducibleMorphismPrecompHom_apply (a : (End X)ᵐᵒᵖ) :
     irreducibleMorphismPrecompHom k X Y a = irreducibleMorphismPrecomp k X Y a.unop :=
   (rfl)
 
-/-- **A radical endomorphism of the source acts by zero**, the mirror image of
-`TauCeti.irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson`. -/
+/-- *A radical endomorphism of the source acts by zero*, the mirror image of
+{name}`TauCeti.irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson`. -/
 theorem irreducibleMorphismPrecomp_eq_zero_of_mem_jacobson {a : End X}
     (ha : a ∈ Ring.jacobson (End X)) : irreducibleMorphismPrecomp k X Y a = 0 := by
   ext f
   simpa using comp_mem_jacobsonRadicalSq
     (mem_jacobsonRadical_self_iff_mem_jacobson.mpr ha) (mem_jacobsonRadicalSubmodule.mp f.property)
 
-/-- The two actions commute: `a ≫ (f ≫ g)` and `(a ≫ f) ≫ g` are the same morphism. -/
+/-- The two actions commute: $`a \gg (f \gg g)` and $`(a \gg f) \gg g` are the same morphism. -/
 theorem irreducibleMorphismPrecomp_comp_postcomp (a : End X) (g : End Y) :
     (irreducibleMorphismPrecomp k X Y a).comp (irreducibleMorphismPostcomp k X Y g) =
       (irreducibleMorphismPostcomp k X Y g).comp (irreducibleMorphismPrecomp k X Y a) := by
@@ -270,20 +288,20 @@ section Residue
 
 variable (k : Type*) [Ring k] [Linear k C] (X Y : C)
 
-/-- **Postcomposition, descended to the residue ring of the target.** -/
+/-- *Postcomposition, descended to the residue ring of the target.* -/
 def irreducibleMorphismResiduePostcompHom :
     (End Y ⧸ Ring.jacobson (End Y)) →+* Module.End k (irreducibleMorphismSpace k X Y) :=
   Ideal.Quotient.lift _ (irreducibleMorphismPostcompHom k X Y) fun _ hg =>
     irreducibleMorphismPostcomp_eq_zero_of_mem_jacobson k X Y hg
 
-/-- **Postcomposition by a residue class** is postcomposition by any representative of it. -/
+/-- *Postcomposition by a residue class* is postcomposition by any representative of it. -/
 @[simp]
 theorem irreducibleMorphismResiduePostcompHom_mk (g : End Y) :
     irreducibleMorphismResiduePostcompHom k X Y (Ideal.Quotient.mk (Ring.jacobson (End Y)) g) =
       irreducibleMorphismPostcomp k X Y g :=
   (rfl)
 
-/-- **Precomposition, descended to the residue ring of the source**, which is the opposite
+/-- *Precomposition, descended to the residue ring of the source*, which is the opposite
 endomorphism ring because the action is antimultiplicative. -/
 def irreducibleMorphismResiduePrecompHom :
     ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ) →+*
@@ -292,7 +310,7 @@ def irreducibleMorphismResiduePrecompHom :
     irreducibleMorphismPrecomp_eq_zero_of_mem_jacobson k X Y
       (Ring.mem_jacobson_mulOpposite_iff.mp ha)
 
-/-- **Precomposition by a residue class** is precomposition by any representative of it. -/
+/-- *Precomposition by a residue class* is precomposition by any representative of it. -/
 @[simp]
 theorem irreducibleMorphismResiduePrecompHom_mk (a : (End X)ᵐᵒᵖ) :
     irreducibleMorphismResiduePrecompHom k X Y
@@ -313,14 +331,14 @@ instance instModuleResiduePrecomp :
 
 variable {k X Y}
 
-/-- **The residue action of the target is postcomposition**, on every element of the space and
+/-- *The residue action of the target is postcomposition*, on every element of the space and
 not only on the class of a radical morphism. -/
 @[simp]
 theorem irreducibleMorphismSpace_residue_smul_eq (g : End Y) (m : irreducibleMorphismSpace k X Y) :
     (Ideal.Quotient.mk (Ring.jacobson (End Y)) g) • m = irreducibleMorphismPostcomp k X Y g m :=
   (rfl)
 
-/-- **The residue action of the source is precomposition**, on every element of the space and not
+/-- *The residue action of the source is precomposition*, on every element of the space and not
 only on the class of a radical morphism. -/
 @[simp]
 theorem irreducibleMorphismSpace_residueOp_smul_eq (a : (End X)ᵐᵒᵖ)
@@ -329,8 +347,9 @@ theorem irreducibleMorphismSpace_residueOp_smul_eq (a : (End X)ᵐᵒᵖ)
       irreducibleMorphismPrecomp k X Y a.unop m :=
   (rfl)
 
-/-- **The residue action of the target on a class**: the class of `g` sends the class of `f` to
-the class of `u` exactly when `f ≫ g - u` lies in the square of the radical. -/
+/-- *The residue action of the target on a class*: the class of {lean}`g` sends the class of
+{lean}`f` to the class of {lean}`u` exactly when $`f \gg g - u` lies in the square of the radical.
+-/
 theorem residue_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff (g : End Y)
     (f u : jacobsonRadicalSubmodule k X Y) :
     (Ideal.Quotient.mk (Ring.jacobson (End Y)) g) • irreducibleMorphismMk k X Y f =
@@ -339,8 +358,9 @@ theorem residue_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff (g : End
   rw [irreducibleMorphismSpace_residue_smul_eq, irreducibleMorphismPostcomp_irreducibleMorphismMk,
     irreducibleMorphismMk_eq_iff, coe_jacobsonRadicalPostcomp]
 
-/-- **The residue action of the source on a class**: the class of `a` sends the class of `f` to
-the class of `u` exactly when `a ≫ f - u` lies in the square of the radical. -/
+/-- *The residue action of the source on a class*: the class of {lean}`a` sends the class of
+{lean}`f` to the class of {lean}`u` exactly when $`a \gg f - u` lies in the square of the radical.
+-/
 theorem residueOp_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff (a : (End X)ᵐᵒᵖ)
     (f u : jacobsonRadicalSubmodule k X Y) :
     (Ideal.Quotient.mk (Ring.jacobson (End X)ᵐᵒᵖ) a) • irreducibleMorphismMk k X Y f =
@@ -352,20 +372,20 @@ theorem residueOp_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff (a : (
 variable (k X Y)
 
 /-- The residue action of the target commutes with the base scalars, postcomposition being
-`k`-linear. -/
+{lean}`k`-linear. -/
 instance instSMulCommClassResiduePostcomp :
     SMulCommClass k (End Y ⧸ Ring.jacobson (End Y)) (irreducibleMorphismSpace k X Y) where
   smul_comm c g m := ((irreducibleMorphismResiduePostcompHom k X Y g).map_smul c m).symm
 
 /-- The residue action of the source commutes with the base scalars, precomposition being
-`k`-linear. -/
+{lean}`k`-linear. -/
 instance instSMulCommClassResiduePrecomp :
     SMulCommClass k ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ)
       (irreducibleMorphismSpace k X Y) where
   smul_comm c a m := ((irreducibleMorphismResiduePrecompHom k X Y a).map_smul c m).symm
 
-/-- **The two residue actions commute**, so the space of irreducible morphisms is a bimodule over
-the residue ring of the source and that of the target: `a ≫ (f ≫ g)` and `(a ≫ f) ≫ g` are the
+/-- *The two residue actions commute*, so the space of irreducible morphisms is a bimodule over the
+residue ring of the source and that of the target: $`a \gg (f \gg g)` and $`(a \gg f) \gg g` are the
 same morphism. -/
 instance instSMulCommClassResidue :
     SMulCommClass ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ) (End Y ⧸ Ring.jacobson (End Y))
@@ -407,8 +427,8 @@ theorem irreducibleMorphismPrecomp_smul (c : k) (a : End X) :
   ext
   simp [End.smul_asHom]
 
-/-- The residue action of the target is compatible with the base scalars: `k → F_Y → Irr(X, Y)`
-is a scalar tower. -/
+/-- The residue action of the target is compatible with the base scalars:
+$`k \to F_Y \to \operatorname{Irr}(X, Y)` is a scalar tower. -/
 instance instIsScalarTowerResiduePostcomp :
     IsScalarTower k (End Y ⧸ Ring.jacobson (End Y)) (irreducibleMorphismSpace k X Y) where
   smul_assoc c G m := by
@@ -418,8 +438,8 @@ instance instIsScalarTowerResiduePostcomp :
       irreducibleMorphismSpace_residue_smul_eq, irreducibleMorphismPostcomp_smul,
       LinearMap.smul_apply]
 
-/-- The residue action of the source is compatible with the base scalars: `k → F_X → Irr(X, Y)`
-is a scalar tower. -/
+/-- The residue action of the source is compatible with the base scalars:
+$`k \to F_X \to \operatorname{Irr}(X, Y)` is a scalar tower. -/
 instance instIsScalarTowerResiduePrecomp :
     IsScalarTower k ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ)
       (irreducibleMorphismSpace k X Y) where
@@ -439,24 +459,24 @@ section Rank
 variable {k : Type*} [Ring k] [Linear k C] [Limits.HasBinaryBiproducts C]
 variable {X Y : C} [IsLocalRing (End X)] [IsLocalRing (End Y)]
 
-/-- **The target-side rank is positive exactly when an irreducible morphism exists.**
+/-- *The target-side rank is positive exactly when an irreducible morphism exists.*
 
 The residue ring of a local endomorphism ring is a division ring, so the space of irreducible
 morphisms is a vector space over the residue ring of the target and has a rank there. That is one
 of the two ranks the textbook convention recalled in the module docstring takes as the valuation of
-a valued arrow `X → Y` of the Auslander-Reiten quiver. Nothing is claimed here about the value of
+a valued arrow $`X \to Y` of the Auslander-Reiten quiver. Nothing is claimed here about the value of
 the rank: what is proved is that it is positive exactly when there is an irreducible morphism
-`X ⟶ Y`. -/
+$`X \longrightarrow Y`. -/
 theorem rank_irreducibleMorphismSpace_pos_iff :
     0 < Module.rank (End Y ⧸ Ring.jacobson (End Y)) (irreducibleMorphismSpace k X Y) ↔
       ∃ f : X ⟶ Y, IsIrreducibleMorphism f := by
   rw [rank_pos_iff_nontrivial]
   exact nontrivial_irreducibleMorphismSpace_iff
 
-/-- **The source-side rank of the space of irreducible morphisms.** The residue ring of the
+/-- *The source-side rank of the space of irreducible morphisms.* The residue ring of the
 opposite of a local endomorphism ring is again a division ring, so the space of irreducible
 morphisms has a rank over it too. That rank is a different invariant from the target-side rank of
-`TauCeti.rank_irreducibleMorphismSpace_pos_iff` — the two residue division rings need not
+{name}`TauCeti.rank_irreducibleMorphismSpace_pos_iff` — the two residue division rings need not
 agree — but it is positive under exactly the same condition. -/
 theorem rank_irreducibleMorphismSpace_op_pos_iff :
     0 < Module.rank ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ)

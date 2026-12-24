@@ -8,16 +8,19 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Opposite
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Basic
 
+set_option doc.verso true
+
 /-!
 # Swapping the factors of a tensor product over a category
 
 Exchanging the two factors and passing to the opposite category induces an isomorphism
-`G ⊗_C F ≅ F ⊗_{Cᵒᵖ} G`, natural in both modules. The left module `F` on the right-hand
-side is viewed as a right module over `Cᵒᵖ` via `ModCat.opOpEquiv`.
+$`G \otimes_C F \cong F \otimes_{C^{\mathrm{op}}} G`, natural in both modules. The left module $`F`
+on the right-hand side is viewed as a right module over $`C^{\mathrm{op}}` via
+{name (full := TauCeti.ModCat.opOpEquiv)}`ModCat.opOpEquiv`.
 
 ## References
 
-* U. Oberst and H. Röhrl, *Flat and coherent functors*, J. Algebra 14 (1970), 91–105,
+* U. Oberst and H. Röhrl, _Flat and coherent functors_, J. Algebra 14 (1970), 91–105,
   §1, pp. 93–94. The contravariant factor is written first there.
 -/
 
@@ -35,8 +38,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 
 variable (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C)
 
-/-- Interchanging the two modules is an isomorphism from the tensor product over `C`
-to the tensor product over `Cᵒᵖ`. -/
+/-- Interchanging the two modules is an isomorphism from the tensor product over {lean}`C`
+to the tensor product over $`C^{\mathrm{op}}`. -/
 def tensorObjSwapIso : tensorObj G F ≅ tensorObj ((opOpEquiv C).functor.obj F) G where
   hom := tensorDesc
     (fun X ↦ (tmulLinear (G := (opOpEquiv C).functor.obj F) (F := G) (op X)).flip)
@@ -64,7 +67,7 @@ lemma tensorObjSwapIso_hom_tmul (X : C) (x : G.obj.obj (op (op X))) (y : F.obj.o
       tmul (G := (opOpEquiv C).functor.obj F) (F := G) (op X) y x :=
   tensorDesc_tmul (G := G) (F := F) _ _ X x y
 
-/-- The inverse swap interchanges the entries of a pure tensor over `Cᵒᵖ`. -/
+/-- The inverse swap interchanges the entries of a pure tensor over $`C^{\mathrm{op}}`. -/
 @[simp]
 lemma tensorObjSwapIso_inv_tmul (X : Cᵒᵖ) (y : F.obj.obj X) (x : G.obj.obj (op X)) :
     (tensorObjSwapIso G F).inv (tmul (G := (opOpEquiv C).functor.obj F) (F := G) X y x) =

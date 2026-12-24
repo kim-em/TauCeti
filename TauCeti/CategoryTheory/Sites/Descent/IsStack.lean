@@ -11,34 +11,39 @@ import Mathlib.CategoryTheory.Sites.Descent.Precoverage
 import TauCeti.CategoryTheory.Sites.Descent.DescentData
 import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity and base-change locality of effective descent
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `J` a Grothendieck topology on `C`.
-This file establishes closure properties for stacks and the local effective-descent condition
-`F.IsStackFor`.
+Let $`F` from {name}`CategoryTheory.LocallyDiscrete` $`C^{\mathrm{op}}` to
+{name}`CategoryTheory.Cat` be a pseudofunctor and $`J` a Grothendieck topology on $`C`. This file
+establishes closure properties for stacks and the local effective-descent condition
+{name}`CategoryTheory.Pseudofunctor.IsStackFor` for $`F`.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.IsStack.of_le`: a stack for a finer Grothendieck topology is a
-  stack for any coarser topology.
-* `CategoryTheory.Pseudofunctor.isStackFor_top`: every pseudofunctor has effective descent for
-  the maximal presieve `⊤`.
-* `CategoryTheory.Pseudofunctor.isStack_bot`: every pseudofunctor is a stack for the bottom
-  topology `⊥`, whose only covering sieves are maximal.
-* `CategoryTheory.Pseudofunctor.IsStackFor.comp`: transitivity of effective descent along
-  `J`-covering compositions when `F` is a `J`-prestack.
-* `CategoryTheory.Pseudofunctor.IsStackFor.of_pullback'`,
-  `CategoryTheory.Pseudofunctor.IsStackFor.of_pullback`: base-change locality of effective
-  descent for a `J`-covering sieve (resp. family with pointwise pullbacks) along a `J`-covering
-  family `v` for which `F` has effective descent, when `F` is a `J`-prestack, deduced from
-  `IsStackFor.comp` and Mathlib's `IsStackFor.of_le'`.
+* {forward}`CategoryTheory.Pseudofunctor.IsStack.of_le`: a stack for a finer Grothendieck topology
+  is a stack for any coarser topology.
+* {forward}`CategoryTheory.Pseudofunctor.isStackFor_top`: every pseudofunctor has effective descent
+  for the maximal presieve $`\top`.
+* {forward}`CategoryTheory.Pseudofunctor.isStack_bot`: every pseudofunctor is a stack for the bottom
+  topology $`\bot`, whose only covering sieves are maximal.
+* {forward}`CategoryTheory.Pseudofunctor.IsStackFor.comp`: transitivity of effective descent along
+  $`J`-covering compositions when $`F` is a $`J`-prestack.
+* {forward}`CategoryTheory.Pseudofunctor.IsStackFor.of_pullback'`,
+  {forward}`CategoryTheory.Pseudofunctor.IsStackFor.of_pullback`: base-change locality of effective
+  descent for a $`J`-covering sieve (resp. family with pointwise pullbacks) along a $`J`-covering
+  family $`v` for which $`F` has effective descent, when $`F` is a $`J`-prestack, deduced from
+  {forward (full := CategoryTheory.Pseudofunctor.IsStackFor.comp)}`IsStackFor.comp` and Mathlib's
+  {name (full := CategoryTheory.Pseudofunctor.IsStackFor.of_le')}`IsStackFor.of_le'`.
 
 ## References
 
-* Jean Giraud, *Cohomologie non abélienne*, Chapter II, §1.2.
-* The Stacks Project, Section 8.4, *Stacks*, Tag 026F.
+* Jean Giraud, _Cohomologie non abélienne_, Chapter II, §1.2.
+* The Stacks Project, Section 8.4, _Stacks_, Tag 026F.
 -/
 
 public section
@@ -53,13 +58,14 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- A stack for a Grothendieck topology `J₂` is a stack for any coarser topology `J₁ ≤ J₂`. -/
+/-- A stack for a Grothendieck topology {lean}`J₂` is a stack for any coarser topology
+$`J_1 \le J_2`. -/
 lemma IsStack.of_le {J₁ J₂ : GrothendieckTopology C} (h : J₁ ≤ J₂) [F.IsStack J₂] :
     F.IsStack J₁ :=
   .of_isStackFor fun _ R hR ↦ F.isStackFor' R (h _ hR)
 
 variable (F) in
-/-- Every pseudofunctor has effective descent for the maximal presieve `⊤`. -/
+/-- Every pseudofunctor has effective descent for the maximal presieve $`\top`. -/
 @[simp]
 lemma isStackFor_top (S : C) : F.IsStackFor (⊤ : Presieve S) := by
   have hsieve : Sieve.generate (⊤ : Presieve S) =
@@ -84,8 +90,8 @@ lemma isStackFor_top (S : C) : F.IsStackFor (⊤ : Presieve S) := by
           Category.comp_id, Category.id_comp]⟩⟩⟩
   exact {}
 
-/-- **Every pseudofunctor is a stack for the bottom topology**, whose only covering sieves are
-the maximal ones (`isStackFor_top`). -/
+/-- *Every pseudofunctor is a stack for the bottom topology*, whose only covering sieves are
+the maximal ones ({name}`isStackFor_top`). -/
 instance isStack_bot : F.IsStack (⊥ : GrothendieckTopology C) :=
   .of_isStackFor fun S R hR ↦ by
     rw [GrothendieckTopology.bot_covering] at hR
@@ -98,8 +104,8 @@ variable {J : GrothendieckTopology C} [F.IsPrestack J]
   {S : C} {κ : Type t} {Y : κ → C} {p : ∀ j, Y j ⟶ S}
   {ι : κ → Type t'} {X : ∀ j, ι j → C} {u : ∀ j k, X j k ⟶ Y j}
 
-/-- Restrict a descent datum along the composite family `u j k ≫ p j` to the covering `u j` of
-`Y j` via Mathlib's `DescentData.pullFunctor`. -/
+/-- Restrict a descent datum along the composite family $`u j k \gg p j` to the covering {lean}`u j`
+of {lean}`Y j` via Mathlib's {name}`DescentData.pullFunctor`. -/
 private abbrev restrictDatum (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (j : κ) : F.DescentData (u j) :=
   (DescentData.pullFunctor F (p := p j) (α := fun k ↦ ⟨j, k⟩) (p' := fun _ ↦ 𝟙 _)
@@ -121,8 +127,9 @@ private lemma restrictDatum_hom (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk
       (r ≫ q) b₁ b₂ hb₁ hb₂ (by rw [Category.assoc, ha]) (Category.comp_id b₁)
       (Category.comp_id b₂)
 
-/-- Component isomorphism `(u j k)^* (M j) ≅ (𝟙 (X j k))^* (D.obj ⟨j, k⟩)` extracted from
-`α j`. -/
+/-- Component isomorphism
+$`(u(j, k))^*(M(j)) \cong (\mathbb{1}_{X(j, k)})^*(D(\langle j, k \rangle))` extracted from
+{lean}`α j`. -/
 private def αAppIso (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
     (α : ∀ j, (F.toDescentData (u j)).obj (M j) ≅ restrictDatum D j) (j : κ) (k : ι j) :
@@ -130,8 +137,8 @@ private def αAppIso (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫
       (F.map (𝟙 (X j k)).op.toLoc).toFunctor.obj (D.obj ⟨j, k⟩) :=
   DescentData.isoApp (α j) k
 
-/-- The component isomorphism `(u j k)^* (M j) ≅ D.obj ⟨j, k⟩` obtained from `αAppIso` and
-`F.idIso`. -/
+/-- The component isomorphism $`(u(j, k))^*(M(j)) \cong D(\langle j, k \rangle)` obtained from
+{name}`αAppIso` and {lean}`F.idIso`. -/
 private def αIso (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
     (α : ∀ j, (F.toDescentData (u j)).obj (M j) ≅ restrictDatum D j) (j : κ) (k : ι j) :
@@ -152,8 +159,9 @@ private lemma αIso_inv (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 
       (F.idIso (D.obj ⟨j, k⟩)).inv ≫ (αAppIso D M α j k).inv :=
   rfl
 
-/-- The conjugated transition map `ra₁^* (M j₁) ⟶ ra₂^* (M j₂)` over `Z` induced by
-factorizations `b₁ ≫ u j₁ k₁ = ra₁` and `b₂ ≫ u j₂ k₂ = ra₂`. -/
+/-- The conjugated transition map $`\mathrm{ra}_1^*(M(j_1)) \longrightarrow \mathrm{ra}_2^*(M(j_2))`
+over {lean}`Z` induced by factorizations {lean}`b₁ ≫ u j₁ k₁ = ra₁` and {lean}`b₂ ≫ u j₂ k₂ = ra₂`.
+-/
 private def localTrans (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
     (α : ∀ j, (F.toDescentData (u j)).obj (M j) ≅ restrictDatum D j)
@@ -209,8 +217,8 @@ private lemma localTrans_comp_αIso
   simp only [Category.assoc, Iso.inv_hom_id_assoc, ← Functor.map_comp, Iso.inv_hom_id,
     Functor.map_id, Category.comp_id]
 
-/-- Pulling back `localTrans` along `g : Z' ⟶ Z` corresponds to precomposing the factorizations
-`b₁` and `b₂` with `g`. -/
+/-- Pulling back {name}`localTrans` along $`g : Z' \longrightarrow Z` corresponds to precomposing
+the factorizations {lean}`b₁` and {lean}`b₂` with {lean}`g`. -/
 private lemma pullHom_localTrans (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
     (α : ∀ j, (F.toDescentData (u j)).obj (M j) ≅ restrictDatum D j)
@@ -316,8 +324,9 @@ private lemma localTrans_unique (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk
       (by rw [Category.assoc, ha₂]) b₁' b₂' b₂ hb₁' hb₂' hb₂,
     localTrans_lift_eq_id D M α ha₂ r b₂' b₂ hb₂' hb₂, Category.comp_id]
 
-/-- The glued transition morphism `a₁^* (M j₁) ⟶ a₂^* (M j₂)` on `W`, obtained by gluing
-`localTrans` along the covering intersection sieve of `a₁^* (u j₁)` and `a₂^* (u j₂)`. -/
+/-- The glued transition morphism $`a_1^*(M(j_1)) \longrightarrow a_2^*(M(j_2))` on {lean}`W`,
+obtained by gluing {name}`localTrans` along the covering intersection sieve of $`a_1^*(u(j_1))` and
+$`a_2^*(u(j_2))`. -/
 private noncomputable def gluedHom (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -345,7 +354,8 @@ private noncomputable def gluedHom (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J
         (Category.assoc h r q).symm]
       exact localTrans_unique D M α ha₁ ha₂ (h ≫ r) _ _ _ _ _ _ _ _)
 
-/-- Pulling back `gluedHom` along a morphism `r : Z ⟶ W` gives `localTrans`. -/
+/-- Pulling back {name}`gluedHom` along a morphism $`r : Z \longrightarrow W` gives
+{name}`localTrans`. -/
 private lemma pullHom_gluedHom_eq_localTrans
     (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
@@ -367,7 +377,7 @@ private lemma pullHom_gluedHom_eq_localTrans
   rw [gluedHom, IsPrestack.pullHom_glue _ _ _ r (r ≫ a₁) (r ≫ a₂) rfl rfl hr]
   exact localTrans_unique D M α ha₁ ha₂ r _ b₁ _ b₂ _ hb₁ _ hb₂
 
-/-- Compatibility of `gluedHom` with pullback along `g : W' ⟶ W`. -/
+/-- Compatibility of {name}`gluedHom` with pullback along $`g : W' \longrightarrow W`. -/
 private lemma pullHom_gluedHom (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -395,8 +405,8 @@ private lemma pullHom_gluedHom (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y 
     pullHom_gluedHom_eq_localTrans hu D M α (g ≫ q) (g ≫ a₁) (g ≫ a₂) _ _ r _ _ _
       b₁ b₂ hb₁ hb₂ rfl rfl rfl]
 
-/-- The descent datum along `p` assembled from the descended objects `M j` and transition
-isomorphisms `gluedHom`. -/
+/-- The descent datum along {lean}`p` assembled from the descended objects $`M(j)` and transition
+isomorphisms {name}`gluedHom`. -/
 @[simps]
 private noncomputable def gluedDatum (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
@@ -431,8 +441,8 @@ private noncomputable def gluedDatum (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈
       pullHom_gluedHom_eq_localTrans hu D M α q a₁ a₃ ha₁ ha₃ r _ _ _ b₁ b₃ hb₁ hb₃ rfl rfl rfl,
       localTrans_comp]
 
-/-- Explicit formula for `gluedHom` evaluated on morphisms already factored as `f₁ ≫ u j₁ k₁` and
-`f₂ ≫ u j₂ k₂`. -/
+/-- Explicit formula for {name}`gluedHom` evaluated on morphisms already factored as
+$`f_1 \gg u j_1 k_1` and $`f_2 \gg u j_2 k_2`. -/
 private lemma gluedHom_comp (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -450,7 +460,7 @@ private lemma gluedHom_comp (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
       _ _ (𝟙 W) _ _ _ f₁ f₂ (by simp) (by simp)
       (Category.id_comp _) (Category.id_comp _) (Category.id_comp _)]
 
-/-- The component isomorphism `(p j)^* N ≅ M j` extracted from `β`. -/
+/-- The component isomorphism $`(p(j))^*(N) \cong M(j)` extracted from {lean}`β`. -/
 private noncomputable def βIso (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -460,7 +470,8 @@ private noncomputable def βIso (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y
     (F.map (p j).op.toLoc).toFunctor.obj N ≅ M j :=
   DescentData.isoApp β j
 
-/-- The component isomorphism `(u ≫ p)^* N ≅ D.obj jk` for `descendIso`. -/
+/-- The component isomorphism $`(u \gg p)^*(N) \cong D(\mathit{jk})` for
+{forward}`CategoryTheory.Pseudofunctor.Comp.descendIso`. -/
 private noncomputable def descendComponentIso
     (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
@@ -474,8 +485,9 @@ private noncomputable def descendComponentIso
     (F.map (u jk.1 jk.2).op.toLoc).toFunctor.mapIso (βIso hu D M α N β jk.1) ≪≫
     αIso D M α jk.1 jk.2
 
-/-- Reassociate the `descendIso` component along a single factorization `f ≫ u ≫ p = q` from
-`f^* (u ≫ p)^* N ⟶ f^* (D.obj jk)` to `(f ≫ u)^* p^* N ⟶ f^* (D.obj jk)`. -/
+/-- Reassociate the {forward}`CategoryTheory.Pseudofunctor.Comp.descendIso` component along a single
+factorization $`f \gg u \gg p = q` from $`f^* (u \gg p)^* N \longrightarrow f^*(D(\mathit{jk}))` to
+$`(f \gg u)^* p^* N \longrightarrow f^*(D(\mathit{jk}))`. -/
 @[reassoc]
 private lemma descendIso_component_eq (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
@@ -500,7 +512,8 @@ private lemma descendIso_component_eq (hu : ∀ j, Sieve.ofArrows (X j) (u j) �
     ← F.compIso_hom_naturality_assoc (u jk.1 jk.2).op f.op (f ≫ u jk.1 jk.2).op
       op_comp.symm (βIso hu D M α N β jk.1).hom]
 
-/-- Transition compatibility for `βIso` evaluated on factored morphisms `f₁ ≫ u` and `f₂ ≫ u`. -/
+/-- Transition compatibility for {name}`βIso` evaluated on factored morphisms $`f_1 \gg u` and
+$`f_2 \gg u`. -/
 @[reassoc]
 private lemma βIso_comm (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
@@ -527,7 +540,8 @@ private lemma βIso_comm (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
   rw [gluedDatum_hom, gluedHom_comp hu D M α q f₁ f₂ hf₁ hf₂] at h
   exact h
 
-/-- Component-wise transition compatibility for `descendIso`. -/
+/-- Component-wise transition compatibility for
+{forward}`CategoryTheory.Pseudofunctor.Comp.descendIso`. -/
 private lemma descendIso_comm (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -569,9 +583,10 @@ private lemma descendIso_comm (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j
           (F.map f₂.op.toLoc).toFunctor.map (descendComponentIso hu D M α N β jk₂).hom := by
         rw [descendIso_component_eq hu D M α N β q jk₂ f₂ hf₂]
 
-/-- Combining the descent isomorphism `β : toDescentData p N ≅ gluedDatum ...` with the local
-isomorphisms `α j : toDescentData (u j) (M j) ≅ restrictDatum D j` produces an isomorphism
-`(toDescentData (u j k ≫ p j)).obj N ≅ D`. -/
+/-- Combining the descent isomorphism {lean}`β` of type
+{lean}`(F.toDescentData p).obj N ≅ gluedDatum hu D M α` with the local isomorphisms
+$`\alpha(j) : \operatorname{toDescentData}(u(j), M(j)) \cong \operatorname{restrictDatum}(D, j)`
+produces an isomorphism $`\operatorname{toDescentData}(u(j, k) \gg p(j))(N) \cong D`. -/
 private noncomputable def descendIso (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈ J (Y j))
     (D : F.DescentData (fun jk : Σ j, ι j ↦ u jk.1 jk.2 ≫ p jk.1))
     (M : ∀ j, F.obj (.mk (op (Y j))))
@@ -585,10 +600,11 @@ private noncomputable def descendIso (hu : ∀ j, Sieve.ofArrows (X j) (u j) ∈
 
 end Comp
 
-/-- **Transitivity of effective descent (`IsStackFor`) along `J`-covering compositions.** If `F`
-is a prestack for `J`, `F` has effective descent for `p : ∀ j, Y j ⟶ S`, and each
-`u j : ∀ k, X j k ⟶ Y j` is a `J`-covering family for which `F` has effective descent, then `F`
-has effective descent for the composite family `u j k ≫ p j`. -/
+/-- *Transitivity of effective descent ({name}`IsStackFor`) along {lean}`J`-covering compositions.*
+If {lean}`F` is a prestack for {lean}`J`, {lean}`F` has effective descent for
+{lean}`p : ∀ j, Y j ⟶ S`, and each $`u(j) : \forall k,\; X(j, k) \longrightarrow Y(j)` is a
+{lean}`J`-covering family for which {lean}`F` has effective descent, then {lean}`F` has effective
+descent for the composite family $`u j k \gg p j`. -/
 theorem IsStackFor.comp {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {κ : Type t} {Y : κ → C} {p : ∀ j, Y j ⟶ S} (hp : F.IsStackFor (.ofArrows Y p))
     {ι : κ → Type t'} {X : ∀ j, ι j → C} (u : ∀ j k, X j k ⟶ Y j)
@@ -612,10 +628,11 @@ theorem IsStackFor.comp {J : GrothendieckTopology C} [F.IsPrestack J]
     exact ⟨N, ⟨Comp.descendIso hu D M α N β⟩⟩⟩
   exact {}
 
-/-- **Base-change locality of effective descent (sieve form).** If `F` is a prestack for `J`, `R`
-is a `J`-covering sieve on `S`, `v` is a `J`-covering family of `S` for which `F` has effective
-descent, and `F` has effective descent for `R.pullback (v a)` for every `a`, then `F` has
-effective descent for `R`. -/
+/-- *Base-change locality of effective descent (sieve form).* If {lean}`F` is a prestack for
+{lean}`J`, {lean}`R` is a {lean}`J`-covering sieve on {lean}`S`, {lean}`v` is a {lean}`J`-covering
+family of {lean}`S` for which {lean}`F` has effective descent, and {lean}`F` has effective descent
+for {name}`CategoryTheory.Sieve.pullback` of {lean}`R` along $`v(a)` for every $`a`, then {lean}`F`
+has effective descent for {lean}`R`. -/
 theorem IsStackFor.of_pullback' {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {R : Sieve S} (hR : R ∈ J S)
     {κ : Type t} {V : κ → C} {v : ∀ a, V a ⟶ S} (hv : Sieve.ofArrows V v ∈ J S)
@@ -639,10 +656,10 @@ theorem IsStackFor.of_pullback' {J : GrothendieckTopology C} [F.IsPrestack J]
   rw [← IsStackFor_generate_iff] at hcomp
   exact hcomp.of_le' F hmem hle
 
-/-- **Base-change locality of effective descent.** If `F` is a prestack for `J`, `f` and `v` are
-`J`-covering families of `S` whose pointwise pullbacks exist, `F` has effective descent for `v`,
-and `F` has effective descent for the pullback of `f` along every `v a`, then `F` has effective
-descent for `f`. -/
+/-- *Base-change locality of effective descent.* If {lean}`F` is a prestack for {lean}`J`, {lean}`f`
+and {lean}`v` are {lean}`J`-covering families of {lean}`S` whose pointwise pullbacks exist,
+{lean}`F` has effective descent for {lean}`v`, and {lean}`F` has effective descent for the pullback
+of {lean}`f` along every $`v(a)`, then {lean}`F` has effective descent for {lean}`f`. -/
 theorem IsStackFor.of_pullback {J : GrothendieckTopology C} [F.IsPrestack J]
     {S : C} {ι : Type t} {X : ι → C} {f : ∀ i, X i ⟶ S} (hf : Sieve.ofArrows X f ∈ J S)
     {κ : Type t'} {V : κ → C} {v : ∀ a, V a ⟶ S} (hv : Sieve.ofArrows V v ∈ J S)

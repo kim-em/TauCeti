@@ -8,32 +8,36 @@ module
 public import TauCeti.Algebra.Category.Grp.Limits
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Connecting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map of a central extension is a homomorphism
 
-Let `1 → A → B → Q → 1` be a short exact sequence of sheaves of groups on a site `(C, J)` whose
-kernel `A` is central in `B`: the sections of `A` commute with those of `B`. Then `A` is a sheaf
-of commutative groups, so its torsor classes `NonabelianH1 A` form a commutative monoid under the
-contracted product. The connecting map `Q(C) → H¹(A)`, sending a global section `q` of `Q` to the
-class of its torsor of lifts, is a homomorphism for this structure: multiplying local lifts,
-`(b, b') ↦ b * b'`, sends lifts of `q` and of `q'` to lifts of `q * q'`, and is equivariant in
-each variable because `A` is central, so it induces an isomorphism from the contracted product of
-the torsors of lifts of `q` and `q'` to the torsor of lifts of `q * q'`.
+Let $`1 \to A \to B \to Q \to 1` be a short exact sequence of sheaves of groups on a site $`(C, J)`
+whose kernel $`A` is central in $`B`: the sections of $`A` commute with those of $`B`. Then $`A` is
+a sheaf of commutative groups, so its torsor classes {name}`CategoryTheory.Sheaf.NonabelianH1` of
+$`A` form a commutative monoid under the contracted product. The connecting map $`Q(C) \to H^1(A)`,
+sending a global section $`q` of $`Q` to the class of its torsor of lifts, is a homomorphism for
+this structure: multiplying local lifts, $`(b, b') \mapsto b \cdot b'`, sends lifts of $`q` and of
+$`q'` to lifts of $`q \cdot q'`, and is equivariant in each variable because $`A` is central, so it
+induces an isomorphism from the contracted product of the torsors of lifts of $`q` and $`q'` to the
+torsor of lifts of $`q \cdot q'`.
 
 For a short exact sequence of abelian sheaves this says that the contracted product of torsors
-corresponds to the sum in sheaf cohomology `H¹`, since every torsor class is the class of a
-torsor of lifts for an injective embedding
-(`CategoryTheory.Sheaf.NonabelianH1.equivSheafH_mul`).
+corresponds to the sum in sheaf cohomology $`H^1`, since every torsor class is the class of a torsor
+of lifts for an injective embedding
+({name (scope := "TauCeti.CategoryTheory.Sites.NonabelianCohomology.SheafH.Basic")}`CategoryTheory.Sheaf.NonabelianH1.equivSheafH_mul`).
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.NonabelianH1.connecting_mul`: the connecting map of a central extension
-  sends products of global sections to contracted products of torsor classes.
+* {forward}`CategoryTheory.Sheaf.NonabelianH1.connecting_mul`: the connecting map of a central
+  extension sends products of global sections to contracted products of torsor classes.
 
 ## References
 
-* J.-P. Serre, *Galois cohomology*, Chapter I, §5.7, for the cohomology sequence of a central
+* J.-P. Serre, _Galois cohomology_, Chapter I, §5.7, for the cohomology sequence of a central
   subgroup in the nonabelian cohomology of profinite groups.
 -/
 
@@ -52,8 +56,8 @@ namespace IsGroupExtension
 
 variable (hE : IsGroupExtension i π) (q q' : (Q.obj ⋙ forget GrpCat).sections)
 
-/-- Multiplication of local lifts, `(b, b') ↦ b * b'`, sends local lifts of `q` and of `q'` to
-local lifts of `q * q'`. -/
+/-- Multiplication of local lifts, $`(b, b') \mapsto b \cdot b'`, sends local lifts of {lean}`q` and
+of {lean}`q'` to local lifts of $`q \cdot q'`. -/
 private def liftsMul : (hE.lifts q).sheaf ⊗ (hE.lifts q').sheaf ⟶ (hE.lifts (q * q')).sheaf :=
   ObjectProperty.homMk
     { app U := ↾fun x ↦ (hE.liftsObjEquiv (q * q') U).symm
@@ -68,7 +72,7 @@ private def liftsMul : (hE.lifts q).sheaf ⊗ (hE.lifts q').sheaf ⟶ (hE.lifts 
         -- The restriction maps of a product of sheaves restrict both components.
         exact congrArg₂ (· * ·) (hE.liftsObjEquiv_map q f x.1) (hE.liftsObjEquiv_map q' f x.2) }
 
-/-- On local lifts, `liftsMul` multiplies the underlying sections of `B`. -/
+/-- On local lifts, {name}`liftsMul` multiplies the underlying sections of {lean}`B`. -/
 private lemma liftsObjEquiv_liftsMul_hom_app {U : Cᵒᵖ}
     (x : ((hE.lifts q).sheaf ⊗ (hE.lifts q').sheaf).obj.obj U) :
     (hE.liftsObjEquiv (q * q') U ((liftsMul hE q q').hom.app U x)).val =
@@ -83,9 +87,10 @@ namespace NonabelianH1
 variable [HasWeakSheafify J (Type w)] [J.WEqualsLocallyBijective (Type w)]
   [∀ U, IsMulCommutative (A.obj.obj U)]
 
-/-- The connecting map `Q(C) → H¹(A)` of a central extension `1 → A → B → Q → 1` of sheaves of
-groups is a homomorphism: the torsor of lifts of a product `q * q'` of global sections of `Q` is
-the contracted product of the torsors of lifts of `q` and of `q'`. -/
+/-- The connecting map $`Q(C) \to H^1(A)` of a central extension $`1 \to A \to B \to Q \to 1` of
+sheaves of groups is a homomorphism: the torsor of lifts of a product $`q \cdot q'` of global
+sections of {lean}`Q` is the contracted product of the torsors of lifts of {lean}`q` and of
+{lean}`q'`. -/
 theorem connecting_mul (hE : IsGroupExtension i π)
     (hc : ∀ (U : Cᵒᵖ) (a : A.obj.obj U) (b : B.obj.obj U), i.hom.app U a * b = b * i.hom.app U a)
     (q q' : (Q.obj ⋙ forget GrpCat).sections) :

@@ -7,41 +7,51 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of a simple object are scalars
 
-Let `k` be an algebraically closed field and `X` a simple object of a `k`-linear preadditive
-category with kernels, whose endomorphisms form a finite-dimensional `k`-vector space. Schur's
-lemma (`CategoryTheory.endomorphism_simple_eq_smul_id`) says that every endomorphism of `X` is a
-scalar multiple `c • 𝟙 X` of the identity. We package this as a `k`-algebra isomorphism
-`TauCeti.endAlgEquivOfSimple k X : End X ≃ₐ[k] k`, the inverse of the structure map
-`algebraMap k (End X)`, which sends `c` to `c • 𝟙 X`.
+Let $`k` be an algebraically closed field and $`X` a simple object of a $`k`-linear preadditive
+category with kernels, whose endomorphisms form a finite-dimensional $`k`-vector space. Schur's
+lemma ({name}`CategoryTheory.endomorphism_simple_eq_smul_id`) says that every endomorphism of $`X`
+is a scalar multiple $`c \cdot 𝟙 X` of the identity. We package this as a $`k`-algebra isomorphism
+{forward}`TauCeti.endAlgEquivOfSimple` $`\operatorname{End}(X) \simeq_{k\text{-alg}} k`,
+the inverse of the structure map {name}`algebraMap` from $`k` to $`\operatorname{End}(X)`,
+which sends $`c` to $`c \cdot 𝟙 X`.
 
-Applied to a simple monoidal unit, this identifies the scalars `𝟙_ C ⟶ 𝟙_ C` of a fusion
-category with elements of `k`, which is how traces and dimensions are read as numbers.
+Applied to a simple monoidal unit, this identifies the scalars $`𝟙_C \longrightarrow 𝟙_C` of a
+fusion category with elements of $`k`, which is how traces and dimensions are read as numbers.
 
 The finite-dimensionality assumption cannot be dropped: finite-dimensional vector spaces over
-the rational function field `k(t)`, viewed as a `k`-linear category, have a simple unit whose
-endomorphism algebra is `k(t)`.
+the rational function field $`k(t)`, viewed as a $`k`-linear category, have a simple unit whose
+endomorphism algebra is $`k(t)`.
 
 ## Main declarations
 
-* `TauCeti.endAlgEquivOfSimple`: the isomorphism `End X ≃ₐ[k] k`, whose inverse is
-  `algebraMap k (End X)` by `TauCeti.endAlgEquivOfSimple_symm_apply` and
-  `TauCeti.algebraMap_endAlgEquivOfSimple`;
-* `TauCeti.endAlgEquivOfSimple_smul_id`: every endomorphism `f` is `endAlgEquivOfSimple k X f`
-  times the identity, and `TauCeti.endAlgEquivOfSimple_apply_eq_iff` characterizes the scalar;
-* `CategoryTheory.End.of_id`, `CategoryTheory.End.of_comp`, … of
-  `TauCeti.CategoryTheory.Linear.Endomorphism` are `simp` lemmas pushing `End.of` inside
-  expressions built from morphisms `f : X ⟶ X`, after which `map_mul`, `map_add`, … let `simp`
+* {forward}`TauCeti.endAlgEquivOfSimple`: the isomorphism
+  $`\operatorname{End}(X) \simeq_{k\text{-alg}} k`, whose inverse is {name}`algebraMap` from $`k` to
+  $`\operatorname{End}(X)` by {forward}`TauCeti.endAlgEquivOfSimple_symm_apply` and
+  {forward}`TauCeti.algebraMap_endAlgEquivOfSimple`;
+* {forward}`TauCeti.endAlgEquivOfSimple_smul_id`: every endomorphism $`f` is
+  $`\operatorname{endAlgEquivOfSimple}(k, X, f)` times the identity, and
+  {forward}`TauCeti.endAlgEquivOfSimple_apply_eq_iff` characterizes the scalar;
+* {name}`CategoryTheory.End.of_id`, {name}`CategoryTheory.End.of_comp`, … of
+  {module}`TauCeti.CategoryTheory.Linear.Endomorphism` are {tactic}`simp` lemmas pushing
+  {name (full := CategoryTheory.End.of)}`End.of` inside expressions built from morphisms
+  $`f : X \longrightarrow X`, after which {name}`map_mul`, {name}`map_add`, … let {tactic}`simp`
   compute scalars of composites, sums and multiples;
-* `TauCeti.homPairing`: the composition pairing `(S ⟶ X) × (X ⟶ S) → k` of a simple object `S`,
-  with `f ≫ g = homPairing k S X f g • 𝟙 S` by `TauCeti.homPairing_smul_id`.
+* {forward}`TauCeti.homPairing`: the composition pairing
+  $`(S \longrightarrow X) \times (X \longrightarrow S) \to k` of a simple object $`S`, with
+  $`f \gg g = \operatorname{homPairing}(k, S, X, f, g) \cdot 𝟙 S` by
+  {forward}`TauCeti.homPairing_smul_id`.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], for Schur's lemma
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], for Schur's
+  lemma
 -/
 
 public section
@@ -55,17 +65,18 @@ namespace TauCeti
 variable (k : Type w) [Field k] [IsAlgClosed k]
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [HasKernels C]
 
-/-- The structure map `k → End X` of a simple object `X` with finite-dimensional endomorphisms
-over an algebraically closed field is bijective: this is Schur's lemma. -/
+/-- The structure map {lean}`k → End X` of a simple object {lean}`X` with finite-dimensional
+endomorphisms over an algebraically closed field is bijective: this is Schur's lemma. -/
 theorem bijective_algebraMap_end_of_simple (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     Function.Bijective (algebraMap k (End X)) := by
   refine ⟨(algebraMap k (End X)).injective, fun f ↦ ?_⟩
   obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id k f.asHom
   exact ⟨c, End.ext (by simpa [Algebra.algebraMap_eq_smul_one] using hc)⟩
 
-/-- **Schur's lemma** as an identification of algebras: the endomorphisms of a simple object `X`
-with finite-dimensional endomorphisms over an algebraically closed field `k` are the scalars
-`k`. This is the inverse of the structure map `algebraMap k (End X)`, `c ↦ c • 𝟙 X`. -/
+/-- *Schur's lemma* as an identification of algebras: the endomorphisms of a simple object {lean}`X`
+with finite-dimensional endomorphisms over an algebraically closed field {lean}`k` are the scalars
+{lean}`k`. This is the inverse of the structure map {lean}`algebraMap k (End X)`,
+$`c \mapsto c \cdot 𝟙 X`. -/
 noncomputable def endAlgEquivOfSimple (X : C) [Simple X] [FiniteDimensional k (X ⟶ X)] :
     End X ≃ₐ[k] k :=
   (AlgEquiv.ofBijective (Algebra.ofId k (End X)) <| by
@@ -77,14 +88,14 @@ section Scalar
 variable {k}
 variable {X : C} [Simple X] [FiniteDimensional k (X ⟶ X)]
 
-/-- The inverse of `endAlgEquivOfSimple` is the structure map `algebraMap k (End X)`. -/
+/-- The inverse of {name}`endAlgEquivOfSimple` is the structure map {lean}`algebraMap k (End X)`. -/
 @[simp]
 theorem endAlgEquivOfSimple_symm_apply (c : k) :
     (endAlgEquivOfSimple k X).symm c = algebraMap k (End X) c := by
   rw [endAlgEquivOfSimple, AlgEquiv.symm_symm, AlgEquiv.ofBijective_apply, Algebra.ofId_apply]
 
-/-- The structure map `algebraMap k (End X)` sends the scalar of an endomorphism `f` back to
-`f`. -/
+/-- The structure map {lean}`algebraMap k (End X)` sends the scalar of an endomorphism {lean}`f`
+back to {lean}`f`. -/
 theorem algebraMap_endAlgEquivOfSimple (f : End X) :
     algebraMap k (End X) (endAlgEquivOfSimple k X f) = f := by
   rw [← endAlgEquivOfSimple_symm_apply, AlgEquiv.symm_apply_apply]
@@ -94,7 +105,7 @@ theorem algebraMap_endAlgEquivOfSimple (f : End X) :
 theorem endAlgEquivOfSimple_smul_id (f : End X) : endAlgEquivOfSimple k X f • 𝟙 X = f.asHom := by
   rw [← End.algebraMap_asHom, algebraMap_endAlgEquivOfSimple]
 
-/-- The scalar of an endomorphism `f` is the unique `c` with `f = c • 𝟙 X`. -/
+/-- The scalar of an endomorphism {lean}`f` is the unique {lean}`c` with $`f = c \cdot 𝟙 X`. -/
 theorem endAlgEquivOfSimple_apply_eq_iff (f : End X) (c : k) :
     endAlgEquivOfSimple k X f = c ↔ f.asHom = c • 𝟙 X := by
   rw [← AlgEquiv.eq_symm_apply, End.ext_iff, endAlgEquivOfSimple_symm_apply, End.algebraMap_asHom]
@@ -116,9 +127,9 @@ theorem _root_.CategoryTheory.Iso.endAlgEquivOfSimple_conj {X Y : C} [Simple X] 
 
 section Pairing
 
-/-- The composition pairing between morphisms out of and into a simple object `S`: the scalar
-`homPairing k S X f g` is the one with `f ≫ g = homPairing k S X f g • 𝟙 S`, which exists by
-Schur's lemma. -/
+/-- The composition pairing between morphisms out of and into a simple object {lean}`S`: the scalar
+$`\operatorname{homPairing}(k, S, X, f, g)` is the one with
+$`f \gg g = \operatorname{homPairing}(k, S, X, f, g) \cdot 𝟙 S`, which exists by Schur's lemma. -/
 noncomputable def homPairing (S X : C) [Simple S] [FiniteDimensional k (S ⟶ S)] :
     (S ⟶ X) →ₗ[k] (X ⟶ S) →ₗ[k] k :=
   LinearMap.mk₂ k (fun f g ↦ endAlgEquivOfSimple k S (End.of (f ≫ g)))
@@ -136,7 +147,8 @@ by the composition pairing. -/
 theorem homPairing_smul_id (f : S ⟶ X) (g : X ⟶ S) : homPairing k S X f g • 𝟙 S = f ≫ g :=
   endAlgEquivOfSimple_smul_id (End.of (f ≫ g))
 
-/-- The composition pairing takes the value `c` exactly when the composite is `c • 𝟙 S`. -/
+/-- The composition pairing takes the value {lean}`c` exactly when the composite is $`c \cdot 𝟙 S`.
+-/
 theorem homPairing_eq_iff (f : S ⟶ X) (g : X ⟶ S) (c : k) :
     homPairing k S X f g = c ↔ f ≫ g = c • 𝟙 S :=
   endAlgEquivOfSimple_apply_eq_iff (End.of (f ≫ g)) c

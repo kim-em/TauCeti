@@ -8,52 +8,65 @@ module
 public import Mathlib.Algebra.Torsor.Defs
 public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
 public import TauCeti.CategoryTheory.Sites.Descent.Banding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsor of isomorphisms of a banded pseudofunctor
 
-Let `b` be an `A`-banding of a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`, and let `x` and
-`y` be objects of the fibre of `F` over `U`. The coefficients `A(U)` act on the isomorphisms
-`x ≅ y` by postcomposition with the band automorphisms of `y`; since the band automorphisms commute
-with every isomorphism, this is also precomposition with the band automorphisms of `x`. The action
-is free and transitive: any two isomorphisms `p q : x ≅ y` differ by a unique coefficient, their
-difference. Hence the isomorphisms `x ≅ y`, when there is one, form an `A(U)`-torsor, and choosing
-one identifies them with `A(U)` (Olsson, Lemma 31.3 and Remark 31.5). The action and the difference
-are compatible with pullback along arrows `V ⟶ U`, and the action on morphisms `homAct` is
-compatible with Mathlib's restriction maps `pullHom` of the presheaves of morphisms
-`Pseudofunctor.presheafHom x y`. The torsor structure is built over each object `U` separately; the
-sheaf-level torsor of isomorphisms is in `TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Sheaf`.
+Let $`b` be an $`A`-banding of a pseudofunctor
+$`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}`, and let $`x` and $`y` be
+objects of the fibre of $`F` over $`U`. The coefficients $`A(U)` act on the isomorphisms
+$`x \cong y` by postcomposition with the band automorphisms of $`y`; since the band automorphisms
+commute with every isomorphism, this is also precomposition with the band automorphisms of $`x`. The
+action is free and transitive: any two isomorphisms $`p q : x \cong y` differ by a unique
+coefficient, their difference. Hence the isomorphisms $`x \cong y`, when there is one, form an
+$`A(U)`-torsor, and choosing one identifies them with $`A(U)` (Olsson, Lemma 31.3 and Remark 31.5).
+The action and the difference are compatible with pullback along arrows $`V \longrightarrow U`, and
+the action on morphisms
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.homAct)}`homAct` is compatible with
+Mathlib's restriction maps
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom` of the
+presheaves of morphisms
+{name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of $`x` and
+$`y`. The torsor structure is built over each object $`U` separately; the sheaf-level torsor of
+isomorphisms is in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Sheaf`.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.AbelianBanding.act`: the action of a coefficient on an
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.act`: the action of a coefficient on an
   isomorphism.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.difference`: the coefficient carrying one
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.difference`: the coefficient carrying one
   isomorphism to another.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.principalEquiv`: the bijection
-  `(x ≅ y) × A(U) ≃ (x ≅ y) × (x ≅ y)`, `(p, a) ↦ (p, p • a)`, which needs no isomorphism to
-  exist.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.isomMulAction`: the action of `A(U)` on the
-  isomorphisms `x ≅ y`, which needs no isomorphism to exist.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.isomTorsor`: the isomorphisms `x ≅ y` form a
-  torsor under `A(U)` when they are nonempty.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.coordinateEquiv`: the identification of `A(U)` with
-  the isomorphisms `x ≅ y` given by a chosen isomorphism.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.mapIso_act`,
-  `CategoryTheory.Pseudofunctor.AbelianBanding.difference_mapIso`: compatibility with pullback.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.pullHom_homAct`,
-  `CategoryTheory.Pseudofunctor.AbelianBanding.map_homAct`: compatibility of the action on
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.principalEquiv`: the bijection
+  $`(x \cong y) \times A(U) \simeq (x \cong y) \times (x \cong y)`,
+  $`(p, a) \mapsto (p, p \cdot a)`, which needs no isomorphism to exist.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.isomMulAction`: the action of $`A(U)` on the
+  isomorphisms $`x \cong y`, which needs no isomorphism to exist.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.isomTorsor`: the isomorphisms $`x \cong y`
+  form a torsor under $`A(U)` when they are nonempty.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.coordinateEquiv`: the identification of
+  $`A(U)` with the isomorphisms $`x \cong y` given by a chosen isomorphism.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.mapIso_act`,
+  {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.difference_mapIso`: compatibility with
+  pullback.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.pullHom_homAct`,
+  {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.map_homAct`: compatibility of the action on
   morphisms with the restriction maps of the presheaves of morphisms and with pullback.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.overMapCompPresheafHomIso_hom_app_homAct`: the
-  identification of the restriction of `presheafHom x y` to `Over V` with `presheafHom` of the
-  pullbacks of `x` and `y` to `V` respects the actions.
-* `CategoryTheory.Pseudofunctor.AbelianBanding.homPrincipalEquiv`: the principal comparison
-  `(x ⟶ y) × A(U) ≃ (x ⟶ y) × (x ⟶ y)` on morphisms of a groupoid fibre.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.overMapCompPresheafHomIso_hom_app_homAct`:
+  the identification of the restriction of $`\operatorname{presheafHom}(x, y)` to
+  {name (full := CategoryTheory.Over)}`Over` $`V` with
+  {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`presheafHom` of the pullbacks of $`x`
+  and $`y` to $`V` respects the actions.
+* {forward}`CategoryTheory.Pseudofunctor.AbelianBanding.homPrincipalEquiv`: the principal comparison
+  $`(x \longrightarrow y) \times A(U) \simeq (x \longrightarrow y) \times (x \longrightarrow y)` on
+  morphisms of a groupoid fibre.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Lemma 31.3 and Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Lemma 31.3 and Remark 31.5
 -/
 
 public section
@@ -72,8 +85,8 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
 
 section Act
 
-/-- The action of a coefficient `a` of `A(U)` on an isomorphism `p : x ≅ y`: the composite of
-`p` with the band automorphism of `a` at `y`. -/
+/-- The action of a coefficient {lean}`a` of $`A(U)` on an isomorphism $`p : x \cong y`: the
+composite of {lean}`p` with the band automorphism of {lean}`a` at {lean}`y`. -/
 def act (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) : x ≅ y :=
   p ≪≫ (b.mulEquiv U y a).asIso
 
@@ -82,14 +95,15 @@ lemma act_hom (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     (b.act p a).hom = p.hom ≫ (b.mulEquiv U y a).asIso.hom :=
   (rfl)
 
-/-- The action of `a` on `p` is also the composite of the band automorphism of `a` at `x` with
-`p`. -/
+/-- The action of {lean}`a` on {lean}`p` is also the composite of the band automorphism of {lean}`a`
+at {lean}`x` with {lean}`p`. -/
 lemma act_eq_trans (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     b.act p a = (b.mulEquiv U x a).asIso ≪≫ p := by
   ext
   simp [b.mulEquiv_hom_comp p]
 
-/-- The action of `a` on the identity of `x` is the band automorphism of `a` at `x`. -/
+/-- The action of {lean}`a` on the identity of {lean}`x` is the band automorphism of {lean}`a` at
+{lean}`x`. -/
 @[simp]
 lemma act_refl (a : Multiplicative (A.obj.obj (op U))) :
     b.act (Iso.refl x) a = (b.mulEquiv U x a).asIso := by
@@ -101,15 +115,15 @@ lemma act_one (p : x ≅ y) : b.act p 1 = p := by
   ext
   simp
 
-/-- The action is a left action for the composition convention of `Aut`, in which `a * c` is
-`c` followed by `a`. -/
+/-- The action is a left action for the composition convention of {name}`Aut`, in which $`a \cdot c`
+is {lean}`c` followed by {lean}`a`. -/
 lemma act_mul (p : x ≅ y) (a c : Multiplicative (A.obj.obj (op U))) :
     b.act p (a * c) = b.act (b.act p c) a := by
   ext
   simp
 
-/-- The action commutes with postcomposition: acting on `p` and then composing with `q` is acting
-on `p ≪≫ q`. -/
+/-- The action commutes with postcomposition: acting on {lean}`p` and then composing with {lean}`q`
+is acting on $`p \ll\gg q`. -/
 @[simp]
 lemma act_trans (p : x ≅ y) (q : y ≅ z) (a : Multiplicative (A.obj.obj (op U))) :
     b.act p a ≪≫ q = b.act (p ≪≫ q) a := by
@@ -123,7 +137,8 @@ lemma trans_act (p : x ≅ y) (q : y ≅ z) (a : Multiplicative (A.obj.obj (op U
   ext
   simp
 
-/-- The inverse of the action of `a` on `p` is the action of `a⁻¹` on the inverse of `p`. -/
+/-- The inverse of the action of {lean}`a` on {lean}`p` is the action of $`a^{-1}` on the inverse of
+{lean}`p`. -/
 @[simp]
 lemma act_symm (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     (b.act p a).symm = b.act p.symm a⁻¹ := by
@@ -135,12 +150,13 @@ end Act
 
 section Difference
 
-/-- The difference of two isomorphisms `p q : x ≅ y`: the coefficient whose band automorphism at
-`y` is `p⁻¹ ≫ q`. -/
+/-- The difference of two isomorphisms $`p q : x \cong y`: the coefficient whose band automorphism
+at {lean}`y` is $`p^{-1} \gg q`. -/
 def difference (p q : x ≅ y) : Multiplicative (A.obj.obj (op U)) :=
   (b.mulEquiv U y).symm (.of (p.symm ≪≫ q))
 
-/-- The band automorphism at `y` of the difference of `p` and `q` is `p⁻¹ ≫ q`. -/
+/-- The band automorphism at {lean}`y` of the difference of {lean}`p` and {lean}`q` is
+$`p^{-1} \gg q`. -/
 @[simp]
 lemma mulEquiv_difference (p q : x ≅ y) :
     b.mulEquiv U y (b.difference p q) = .of (p.symm ≪≫ q) := by
@@ -158,7 +174,8 @@ lemma difference_act (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
   ext
   simp
 
-/-- The difference of `p` and `q` is the unique coefficient carrying `p` to `q`. -/
+/-- The difference of {lean}`p` and {lean}`q` is the unique coefficient carrying {lean}`p` to
+{lean}`q`. -/
 lemma difference_eq_iff (p q : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     b.difference p q = a ↔ b.act p a = q :=
   ⟨fun h ↦ h ▸ b.act_difference p q, fun h ↦ h ▸ b.difference_act p a⟩
@@ -190,9 +207,9 @@ end Difference
 section Equivalences
 
 variable (x y) in
-/-- The principal comparison `(x ≅ y) × A(U) ≃ (x ≅ y) × (x ≅ y)`, sending `(p, a)` to
-`(p, p • a)`. Its inverse sends `(p, q)` to `(p, q - p)`; neither needs an isomorphism `x ≅ y`
-to exist. -/
+/-- The principal comparison $`(x \cong y) \times A(U) \simeq (x \cong y) \times (x \cong y)`,
+sending $`(p, a)` to $`(p, p \cdot a)`. Its inverse sends $`(p, q)` to $`(p, q - p)`; neither needs
+an isomorphism $`x \cong y` to exist. -/
 def principalEquiv :
     (x ≅ y) × Multiplicative (A.obj.obj (op U)) ≃ (x ≅ y) × (x ≅ y) where
   toFun pa := (pa.1, b.act pa.1 pa.2)
@@ -211,8 +228,9 @@ lemma principalEquiv_symm_apply (pq : (x ≅ y) × (x ≅ y)) :
   (rfl)
 
 variable (x y) in
-/-- The action of `A(U)` on the isomorphisms `x ≅ y`: `a • p = act p a`, the composite of `p` with
-the band automorphism of `a` at `y`. It needs no isomorphism `x ≅ y` to exist. -/
+/-- The action of $`A(U)` on the isomorphisms $`x \cong y`: $`a \cdot p = \operatorname{act}(p, a)`,
+the composite of $`p` with the band automorphism of $`a` at {lean}`y`. It needs no isomorphism
+$`x \cong y` to exist. -/
 @[expose, reducible]
 def isomMulAction : MulAction (Multiplicative (A.obj.obj (op U))) (x ≅ y) where
   smul a p := b.act p a
@@ -225,9 +243,9 @@ lemma isomMulAction_smul (a : Multiplicative (A.obj.obj (op U))) (p : x ≅ y) :
   (rfl)
 
 variable (x y) in
-/-- When there is an isomorphism `x ≅ y`, the isomorphisms `x ≅ y` form a torsor under the
-coefficients `A(U)`, acting by `AbelianBanding.isomMulAction` (Olsson, Lemma 31.3 and
-Remark 31.5). The division of `p` by `q` is the difference of `q` and `p`. -/
+/-- When there is an isomorphism $`x \cong y`, the isomorphisms $`x \cong y` form a torsor under the
+coefficients $`A(U)`, acting by {name}`AbelianBanding.isomMulAction` (Olsson, Lemma 31.3 and
+Remark 31.5). The division of $`p` by $`q` is the difference of $`q` and $`p`. -/
 @[implicit_reducible]
 def isomTorsor (h : Nonempty (x ≅ y)) : Torsor (Multiplicative (A.obj.obj (op U))) (x ≅ y) where
   __ := b.isomMulAction x y
@@ -247,9 +265,9 @@ lemma isomTorsor_sdiv (h : Nonempty (x ≅ y)) (p q : x ≅ y) :
     p /ₛ q = b.difference q p :=
   (rfl)
 
-/-- The identification of the coefficients `A(U)` with the isomorphisms `x ≅ y` given by a chosen
-isomorphism `p`, sending `a` to `p • a`: the map `Equiv.smulConst p` of the torsor
-`AbelianBanding.isomTorsor`. -/
+/-- The identification of the coefficients $`A(U)` with the isomorphisms $`x \cong y` given by a
+chosen isomorphism {lean}`p`, sending $`a` to $`p \cdot a`: the map {name}`Equiv.smulConst` at
+{lean}`p` of the torsor {name}`AbelianBanding.isomTorsor`. -/
 def coordinateEquiv (p : x ≅ y) : Multiplicative (A.obj.obj (op U)) ≃ (x ≅ y) :=
   letI := b.isomTorsor x y ⟨p⟩
   Equiv.smulConst p
@@ -267,8 +285,8 @@ lemma coordinateEquiv_symm_apply (p q : x ≅ y) :
 lemma coordinateEquiv_one (p : x ≅ y) : b.coordinateEquiv p 1 = p :=
   b.act_one p
 
-/-- Changing the chosen isomorphism from `p` to `q` multiplies the coordinates by the difference
-of `p` and `q`. -/
+/-- Changing the chosen isomorphism from {lean}`p` to {lean}`q` multiplies the coordinates by the
+difference of {lean}`p` and {lean}`q`. -/
 lemma coordinateEquiv_apply_eq (p q : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     b.coordinateEquiv q a = b.coordinateEquiv p (a * b.difference p q) := by
   simp [act_mul]
@@ -279,16 +297,16 @@ section Pullback
 
 variable {V : C} (f : V ⟶ U)
 
-/-- Pullback along `f : V ⟶ U` carries the action of `a` on `p` to the action of the restriction
-of `a` to `V` on the pullback of `p`. -/
+/-- Pullback along $`f : V \longrightarrow U` carries the action of {lean}`a` on {lean}`p` to the
+action of the restriction of {lean}`a` to {lean}`V` on the pullback of {lean}`p`. -/
 lemma mapIso_act (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
     (F.map f.op.toLoc).toFunctor.mapIso (b.act p a) =
       b.act ((F.map f.op.toLoc).toFunctor.mapIso p) (.ofAdd (A.obj.map f.op a.toAdd)) := by
   ext
   simp
 
-/-- The difference of the pullbacks of `p` and `q` along `f : V ⟶ U` is the restriction of the
-difference of `p` and `q`. -/
+/-- The difference of the pullbacks of {lean}`p` and {lean}`q` along $`f : V \longrightarrow U` is
+the restriction of the difference of {lean}`p` and {lean}`q`. -/
 lemma difference_mapIso (p q : x ≅ y) :
     b.difference ((F.map f.op.toLoc).toFunctor.mapIso p) ((F.map f.op.toLoc).toFunctor.mapIso q) =
       .ofAdd (A.obj.map f.op (b.difference p q).toAdd) := by
@@ -298,9 +316,9 @@ end Pullback
 
 section Hom
 
-/-- The action of a coefficient `a` of `A(U)` on a morphism `p : x ⟶ y` of the fibre over `U`:
-the composite of `p` with the band automorphism of `a` at `y`. On isomorphisms it is
-`AbelianBanding.act`. -/
+/-- The action of a coefficient {lean}`a` of $`A(U)` on a morphism $`p : x \longrightarrow y` of the
+fibre over {lean}`U`: the composite of {lean}`p` with the band automorphism of {lean}`a` at
+{lean}`y`. On isomorphisms it is {name}`AbelianBanding.act`. -/
 def homAct (p : x ⟶ y) (a : Multiplicative (A.obj.obj (op U))) : x ⟶ y :=
   p ≫ (b.mulEquiv U y a).asIso.hom
 
@@ -317,8 +335,8 @@ lemma homAct_hom (p : x ≅ y) (a : Multiplicative (A.obj.obj (op U))) :
 lemma homAct_one (p : x ⟶ y) : b.homAct p 1 = p := by
   simp [homAct]
 
-/-- The action on morphisms is a left action for the composition convention of `Aut`, in which
-`a * c` is `c` followed by `a`. -/
+/-- The action on morphisms is a left action for the composition convention of {name}`Aut`, in which
+$`a \cdot c` is {lean}`c` followed by {lean}`a`. -/
 lemma homAct_mul (p : x ⟶ y) (a c : Multiplicative (A.obj.obj (op U))) :
     b.homAct p (a * c) = b.homAct (b.homAct p c) a := by
   simp [homAct]
@@ -341,8 +359,9 @@ lemma homAct_comp (p : x ⟶ y) (q : y ⟶ z) [IsIso q] (a : Multiplicative (A.o
     b.homAct p a ≫ q = b.homAct (p ≫ q) a :=
   b.homAct_comp_hom p (asIso q) a
 
-/-- The restriction maps `pullHom` of the presheaves of morphisms carry the action of `a` on a
-morphism `φ` to the action of the restriction of `a` on the restriction of `φ`. -/
+/-- The restriction maps {name}`pullHom` of the presheaves of morphisms carry the action of
+{lean}`a` on a morphism {lean}`φ` to the action of the restriction of {lean}`a` on the restriction
+of {lean}`φ`. -/
 lemma pullHom_homAct ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
@@ -355,15 +374,16 @@ lemma pullHom_homAct ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M
   congr 2
   exact b.mulEquiv_hom_comp (e.app M₂).symm _
 
-/-- Pullback along `f : V ⟶ U` carries the action of a coefficient `a` on a morphism `m` to the
-action of the restriction of `a` on the pulled-back morphism. -/
+/-- Pullback along $`f : V \longrightarrow U` carries the action of a coefficient {lean}`a` on a
+morphism {lean}`m` to the action of the restriction of {lean}`a` on the pulled-back morphism. -/
 lemma map_homAct {V : C} (f : V ⟶ U) (m : x ⟶ y) (a : Multiplicative (A.obj.obj (op U))) :
     (F.map f.op.toLoc).toFunctor.map (b.homAct m a) =
       b.homAct ((F.map f.op.toLoc).toFunctor.map m) (.ofAdd (A.obj.map f.op a.toAdd)) := by
   rw [homAct_def, homAct_def, Functor.map_comp, map_mulEquiv_hom]
 
-/-- Restriction along `q : V ⟶ U` identifies the restriction of `Isom(x, y)` to `Over V` with
-`Isom` of the pullbacks of `x` and `y` to `V` (`Pseudofunctor.overMapCompPresheafHomIso`), and this
+/-- Restriction along $`q : V \longrightarrow U` identifies the restriction of
+$`\operatorname{Isom}(x, y)` to {lean}`Over V` with $`\operatorname{Isom}` of the pullbacks of
+{lean}`x` and {lean}`y` to {lean}`V` ({name}`Pseudofunctor.overMapCompPresheafHomIso`), and this
 identification commutes with the actions of the coefficients. -/
 lemma overMapCompPresheafHomIso_hom_app_homAct {V : C} (q : V ⟶ U) (T : (Over V)ᵒᵖ)
     (p : (F.presheafHom x y).obj (op ((Over.map q).obj T.unop)))
@@ -393,28 +413,31 @@ section HomPrincipal
 
 variable [IsGroupoid (F.obj (.mk (op U)))]
 
-/-- In a groupoid fibre, the isomorphism underlying the action of `a` on a morphism `p` is the
-action of `a` on the isomorphism underlying `p`. -/
+/-- In a groupoid fibre, the isomorphism underlying the action of {lean}`a` on a morphism {lean}`p`
+is the action of {lean}`a` on the isomorphism underlying {lean}`p`. -/
 @[simp]
 lemma asIso_homAct (p : x ⟶ y) (a : Multiplicative (A.obj.obj (op U))) :
     asIso (b.homAct p a) = b.act (asIso p) a := by
   ext
   simp [homAct_def]
 
-/-- In a groupoid fibre, the difference of `p` and `q` carries `p` to `q`. -/
+/-- In a groupoid fibre, the difference of {lean}`p` and {lean}`q` carries {lean}`p` to {lean}`q`.
+-/
 @[simp]
 lemma homAct_difference_asIso (p q : x ⟶ y) :
     b.homAct p (b.difference (asIso p) (asIso q)) = q :=
   (b.homAct_hom (asIso p) _).trans (congrArg Iso.hom (b.act_difference _ _))
 
 variable (x y) in
-/-- The principal comparison `(x ⟶ y) × A(U) ≃ (x ⟶ y) × (x ⟶ y)` of a groupoid fibre, sending
-`(p, a)` to `(p, p • a)`; its inverse sends `(p, q)` to `(p, q - p)`. It is
-`AbelianBanding.principalEquiv` on the isomorphisms underlying the morphisms, and needs no morphism
-`x ⟶ y` to exist.
+/-- The principal comparison
+$`(x \longrightarrow y) \times A(U) \simeq (x \longrightarrow y) \times (x \longrightarrow y)` of a
+groupoid fibre, sending $`(p, a)` to $`(p, p \cdot a)`; its inverse sends $`(p, q)` to
+$`(p, q - p)`. It is {name}`AbelianBanding.principalEquiv` on the isomorphisms underlying the
+morphisms, and needs no morphism $`x \longrightarrow y` to exist.
 
 The body is exposed because it is the component of the sheaf-level principal comparison
-`AbelianBanding.principalSheafIso`, whose component lemmas hold by definition. -/
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Sheaf")}`CategoryTheory.Pseudofunctor.AbelianBanding.principalSheafIso`,
+whose component lemmas hold by definition. -/
 @[expose] noncomputable def homPrincipalEquiv :
     (x ⟶ y) × Multiplicative (A.obj.obj (op U)) ≃ (x ⟶ y) × (x ⟶ y) where
   toFun pa := (pa.1, b.homAct pa.1 pa.2)

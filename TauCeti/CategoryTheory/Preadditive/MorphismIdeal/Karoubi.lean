@@ -8,16 +8,22 @@ module
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Functor
 public import Mathlib.CategoryTheory.Idempotents.Karoubi
 
+set_option doc.verso true
+
 /-!
 # Morphism ideals in the idempotent completion
 
 An ideal extends to the Karoubi envelope by testing the underlying morphism in the original
-category. Extension and restriction along `toKaroubi` are mutually inverse: every formal summand
-is a retract of its ambient object, and ideal membership is preserved by composition with the
-retraction maps. In particular, idempotent completion introduces no new morphism ideals.
+category. Extension and restriction along
+{name (full := CategoryTheory.Idempotents.toKaroubi)}`toKaroubi` are mutually inverse: every formal
+summand is a retract of its ambient object, and ideal membership is preserved by composition with
+the retraction maps. In particular, idempotent completion introduces no new morphism ideals.
 
-The construction uses Mathlib's `Karoubi.inclusionHom` and its canonical retractions
-`Karoubi.decompId_i` and `Karoubi.decompId_p`.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Idempotents.Karoubi.inclusionHom)}`Karoubi.inclusionHom` and its
+canonical retractions
+{name (full := CategoryTheory.Idempotents.Karoubi.decompId_i)}`Karoubi.decompId_i` and
+{name (full := CategoryTheory.Idempotents.Karoubi.decompId_p)}`Karoubi.decompId_p`.
 -/
 
 public section

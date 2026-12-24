@@ -10,57 +10,88 @@ public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.Shea
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Fiber.Hom.Transport
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.Restriction
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the fibre morphism sheaves
 
-Let `F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` carry `A`-bandings `bF`, `bG`, let `G` be a prestack, and let
-`X : F ⟶ G` be a band-preserving transformation. For `x` in the fibre of `F` and `y` in the fibre
-of `G` over `U`, write `H_U(x, y; X) = G.sheafHom J y (X_U x)` on `(Over U, J.over U)`
-(`BandedMorphism.fiberHomSheafFunctor`). Along `f : V ⟶ U`, the restriction of `H_U(x, y; X)` to
-`Over V` is `H_V(F(f) x, G(f) y; X)` (`BandedMorphism.fiberHomBaseChangeIso`): Mathlib's
-`Pseudofunctor.overMapCompPresheafHomIso` identifies the restriction with the sheaf of local
-morphisms from `G(f) y` to `G(f) (X_U x)`, and the restriction comparison
-`BandedMorphism.restrictionIso f X x : G(f) (X_U x) ≅ X_V (F(f) x)` identifies the target. On a
-section `p` over `t ≫ f` the comparison is `k(y)⁻¹ ≫ p ≫ k(X_U x) ≫ G(t) (restrictionIso f X x)`,
-where `k` is the composition isomorphism `G(t ≫ f) ≅ G(t) ∘ G(f)`
-(`BandedMorphism.fiberHomBaseChangeIso_hom_app`, with the inverse in
-`BandedMorphism.fiberHomBaseChangeIso_inv_app`). It commutes with modifications
-(`BandedMorphism.fiberHomBaseChangeIso_modification`, from the tail formula
-`BandedMorphism.mapComp'_hom_restrictionIso_hom_modification`), giving a
-natural isomorphism of functors of `X` (`BandedMorphism.fiberHomBaseChangeNatIso`), and with the
-action of the band on sections (`BandedMorphism.fiberHomBaseChangeIso_equivariant`) (Olsson,
-Remark 31.5).
+Let pseudofunctors $`F, G` from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\operatorname{Cat}` carry $`A`-bandings $`bF`, $`bG`, let $`G` be a prestack, and let
+$`X : F \longrightarrow G` be a band-preserving transformation. For $`x` in the fibre of $`F` and
+$`y` in the fibre of $`G` over $`U`, write
+$`H_U(x, y; X) = \operatorname{sheafHom}(G, J, y, X_U(x))` on
+$`(\operatorname{Over}(U), \operatorname{over}(J, U))`
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomSheafFunctor)}`BandedMorphism.fiberHomSheafFunctor`).
+Along $`f : V \longrightarrow U`, the restriction of $`H_U(x, y; X)` to $`\operatorname{Over}(V)` is
+$`H_V(F(f)(x), G(f)(y); X)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso)}`BandedMorphism.fiberHomBaseChangeIso`):
+Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso)}`Pseudofunctor.overMapCompPresheafHomIso`
+identifies the restriction with the sheaf of local morphisms from $`G(f)(y)` to $`G(f) (X_U x)`, and
+the restriction comparison
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.restrictionIso)}`BandedMorphism.restrictionIso`
+$`(f, X, x) : G(f)(X_U(x)) \cong X_V(F(f)(x))` identifies the target. On a section $`p` over
+$`t \gg f` the comparison is
+$`k(y)^{-1} \gg p \gg k(X_U(x)) \gg G(t)(\operatorname{restrictionIso}(f, X, x))`, where $`k` is the
+composition isomorphism $`G(t \gg f) \cong G(t) \circ G(f)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_hom_app)}`BandedMorphism.fiberHomBaseChangeIso_hom_app`,
+with the inverse in
+{forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_inv_app)}`BandedMorphism.fiberHomBaseChangeIso_inv_app`).
+It commutes with modifications
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_modification)}`BandedMorphism.fiberHomBaseChangeIso_modification`,
+from the tail formula
+{forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.mapComp'_hom_restrictionIso_hom_modification)}`BandedMorphism.mapComp'_hom_restrictionIso_hom_modification`),
+giving a natural isomorphism of functors of $`X`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeNatIso)}`BandedMorphism.fiberHomBaseChangeNatIso`),
+and with the action of the band on sections
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_equivariant)}`BandedMorphism.fiberHomBaseChangeIso_equivariant`)
+(Olsson, Remark 31.5).
 
-When the fibres of `G` are groupoids, sections are isomorphisms
-(`BandedMorphism.fiberHomTransportIsoEquiv`), and the comparison sends the isomorphism
-`q : G(t ≫ f) y ≅ X_T (F(t ≫ f) x)` of a section over `t ≫ f` to
-`c_G(y)⁻¹ ≪≫ q ≪≫ X_T (c_F(x))`, where `c_F`, `c_G` are the composition isomorphisms
-`F(t ≫ f) ≅ F(t) ∘ F(f)` and `G(t ≫ f) ≅ G(t) ∘ G(f)`
-(`BandedMorphism.fiberHomBaseChangeIso_transport`). For `F = G` this is the fibre transport
-`BandedMorphism.selfTransportActionIso` along `c_F(x)`
-(`BandedMorphism.selfHomBaseChangeIso_transport`), and any isomorphism
-`F(t ≫ f) x ≅ F(t) (F(f) x)` may replace `c_F(x)` there
-(`BandedMorphism.selfHomBaseChangeIso_transport_of_iso`).
+When the fibres of $`G` are groupoids, sections are isomorphisms
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomTransportIsoEquiv)}`BandedMorphism.fiberHomTransportIsoEquiv`),
+and the comparison sends the isomorphism $`q : G(t \gg f) y \cong X_T (F(t \gg f) x)` of a section
+over $`t \gg f` to $`c_G(y)^{-1} \ll\gg q \ll\gg X_T (c_F(x))`, where $`c_F`, $`c_G` are the
+composition isomorphisms $`F(t \gg f) \cong F(t) \circ F(f)` and $`G(t \gg f) \cong G(t) \circ G(f)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_transport)}`BandedMorphism.fiberHomBaseChangeIso_transport`).
+For $`F = G` this is the fibre transport
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso)}`BandedMorphism.selfTransportActionIso`
+along $`c_F(x)`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_transport)}`BandedMorphism.selfHomBaseChangeIso_transport`),
+and any isomorphism $`F(t \gg f) x \cong F(t) (F(f) x)` may replace $`c_F(x)` there
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_transport_of_iso)}`BandedMorphism.selfHomBaseChangeIso_transport_of_iso`).
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `mapComp'_hom_restrictionIso_hom_modification`: modifications of strong transformations
-  commute with the comparison `k(X_U x) ≫ G(t) (restrictionIso f X x)` after `p`.
-* `fiberHomBaseChangeIso f x y X`, with `fiberHomBaseChangeIso_hom_app`,
-  `fiberHomBaseChangeIso_inv_app`, `fiberHomBaseChangeIso_modification` and
-  `fiberHomBaseChangeIso_equivariant`.
-* `fiberHomBaseChangeNatIso f x y`, with `fiberHomBaseChangeNatIso_app`,
-  `fiberHomBaseChangeNatIso_hom_app` and `fiberHomBaseChangeNatIso_inv_app`.
-* `fiberHomBaseChangeIso_transport`, `selfHomBaseChangeIso_transport` and
-  `selfHomBaseChangeIso_transport_of_iso`, for groupoid fibres.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.mapComp'_hom_restrictionIso_hom_modification)}`mapComp'_hom_restrictionIso_hom_modification`:
+  modifications of strong transformations commute with the comparison
+  $`k(X_U(x)) \gg G(t)(\operatorname{restrictionIso}(f, X, x))` after $`p`.
+* {forward}`CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso` applied to
+  $`f, x, y, X`, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_hom_app)}`fiberHomBaseChangeIso_hom_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_inv_app)}`fiberHomBaseChangeIso_inv_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_modification)}`fiberHomBaseChangeIso_modification`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_equivariant)}`fiberHomBaseChangeIso_equivariant`.
+* {forward}`CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeNatIso` applied to
+  $`f, x, y`, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeNatIso_app)}`fiberHomBaseChangeNatIso_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeNatIso_hom_app)}`fiberHomBaseChangeNatIso_hom_app`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeNatIso_inv_app)}`fiberHomBaseChangeNatIso_inv_app`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberHomBaseChangeIso_transport)}`fiberHomBaseChangeIso_transport`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_transport)}`selfHomBaseChangeIso_transport`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfHomBaseChangeIso_transport_of_iso)}`selfHomBaseChangeIso_transport_of_iso`,
+  for groupoid fibres.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Remark 31.5
 -/
 
 public section
@@ -77,11 +108,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {bF : F.AbelianBanding J A} {bG : G.AbelianBanding J A}
   {U V : C} (f : V ⟶ U) (x : F.obj (.mk (op U))) (y : G.obj (.mk (op U)))
 
-/-- **Modifications commute with the comparison after a section**: for a modification `Γ : X ⟶ Y`
-of strong transformations and `t : W ⟶ V`, pulling back `Γ_U x` along `t ≫ f` and then applying
-`k(Y_U x)` and `G(t) (restrictionIso f Y x)` is applying `k(X_U x)` and
-`G(t) (restrictionIso f X x)` and then pulling back `Γ_V (F(f) x)` along `t`, where `k` is the
-composition isomorphism `G(t ≫ f) ≅ G(t) ∘ G(f)`. -/
+/-- *Modifications commute with the comparison after a section*: for a modification
+$`\Gamma : X \longrightarrow Y` of strong transformations and $`t : W \longrightarrow V`, pulling
+back $`\Gamma_U x` along $`t \gg f` and then applying $`k(Y_U x)` and $`G(t)` applied to
+{lean}`restrictionIso f Y x` is applying $`k(X_U x)` and $`G(t)` applied to
+{lean}`restrictionIso f X x` and then pulling back $`\Gamma_V (F(f) x)` along {lean}`t`, where $`k`
+is the composition isomorphism $`G(t \gg f) \cong G(t) \circ G(f)`. -/
 @[reassoc]
 theorem mapComp'_hom_restrictionIso_hom_modification {W : C} (t : W ⟶ V) {X Y : F ⟶ G}
     (Γ : X ⟶ Y) :
@@ -100,10 +132,10 @@ theorem mapComp'_hom_restrictionIso_hom_modification {W : C} (t : W ⟶ V) {X Y 
 
 variable [G.IsPrestack J]
 
-/-- **Base change of the fibre morphism sheaf** along `f : V ⟶ U`: the restriction of
-`H_U(x, y; X) = G.sheafHom J y (X_U x)` to `Over V` is `H_V(F(f) x, G(f) y; X)`, by Mathlib's
-`overMapCompPresheafHomIso` followed by postcomposition with the restriction comparison
-`restrictionIso f X x`. -/
+/-- *Base change of the fibre morphism sheaf* along $`f : V \longrightarrow U`: the restriction of
+$`H_U(x, y; X) = \operatorname{sheafHom}(G, J, y, X_U(x))` to {lean}`Over V` is
+$`H_V(F(f)(x), G(f)(y); X)`, by Mathlib's {name}`overMapCompPresheafHomIso` followed by
+postcomposition with the restriction comparison $`\operatorname{restrictionIso}(f, X, x)`. -/
 noncomputable def fiberHomBaseChangeIso (X : HomCategory bF bG) :
     (J.overMapPullback (Type v') f).obj ((fiberHomSheafFunctor bF bG J U x y).obj X) ≅
       (fiberHomSheafFunctor bF bG J V ((F.map f.op.toLoc).toFunctor.obj x)
@@ -114,9 +146,9 @@ noncomputable def fiberHomBaseChangeIso (X : HomCategory bF bG) :
     (G.overMapCompPresheafHomIso y ((X.obj.app (.mk (op U))).toFunctor.obj x) f) ≪≫
     (G.sheafHomFunctor J ((G.map f.op.toLoc).toFunctor.obj y)).mapIso (restrictionIso f X.obj x)
 
-/-- **The section formula of the base change**: a section `p` over `t ≫ f` goes to
-`k(y)⁻¹ ≫ p ≫ k(X_U x) ≫ G(t) (restrictionIso f X x)`, where `k` is the composition isomorphism
-`G(t ≫ f) ≅ G(t) ∘ G(f)`. -/
+/-- *The section formula of the base change*: a section {lean}`p` over $`t \gg f` goes to
+$`k(y)^{-1} \gg p \gg k(X_U(x)) \gg G(t)(\operatorname{restrictionIso}(f, X, x))`, where $`k` is the
+composition isomorphism $`G(t \gg f) \cong G(t) \circ G(f)`. -/
 theorem fiberHomBaseChangeIso_hom_app (X : HomCategory bF bG) (T : (Over V)ᵒᵖ)
     (p : ((fiberHomSheafFunctor bF bG J U x y).obj X).obj.obj (op ((Over.map f).obj T.unop))) :
     (fiberHomBaseChangeIso f x y X).hom.hom.app T p =
@@ -139,9 +171,9 @@ theorem fiberHomBaseChangeIso_hom_app (X : HomCategory bF bG) (T : (Over V)ᵒ�
   exact (congrArg (· ≫ _) (G.overMapCompPresheafHomIso_hom_app y _ f T p)).trans <|
     (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _))
 
-/-- **The section formula of the inverse base change**: a section `q` over `t` goes to
-`k(y) ≫ q ≫ G(t) (restrictionIso f X x)⁻¹ ≫ k(X_U x)⁻¹`, where `k` is the composition
-isomorphism `G(t ≫ f) ≅ G(t) ∘ G(f)`. -/
+/-- *The section formula of the inverse base change*: a section {lean}`q` over $`t` goes to
+$`k(y) \gg q \gg G(t)(\operatorname{restrictionIso}(f, X, x))^{-1} \gg k(X_U(x))^{-1}`, where $`k`
+is the composition isomorphism $`G(t \gg f) \cong G(t) \circ G(f)`. -/
 theorem fiberHomBaseChangeIso_inv_app (X : HomCategory bF bG) (T : (Over V)ᵒᵖ)
     (q : ((fiberHomSheafFunctor bF bG J V ((F.map f.op.toLoc).toFunctor.obj x)
         ((G.map f.op.toLoc).toFunctor.obj y)).obj X).obj.obj T) :
@@ -161,8 +193,9 @@ theorem fiberHomBaseChangeIso_inv_app (X : HomCategory bF bG) (T : (Over V)ᵒ�
   exact congrArg (_ ≫ ·) ((congrArg (· ≫ _) (G.presheafHomPostcomp_app_apply _ _ T q)).trans
     (Category.assoc _ _ _))
 
-/-- **Base change commutes with modifications**: for `m : X ⟶ Y`, restricting the action of `m`
-on `H_U` and comparing with `Y` is comparing with `X` and then acting by `m` on `H_V`. -/
+/-- *Base change commutes with modifications*: for $`m : X \longrightarrow Y`, restricting the
+action of {lean}`m` on $`H_U` and comparing with {lean}`Y` is comparing with {lean}`X` and then
+acting by {lean}`m` on $`H_V`. -/
 @[reassoc]
 theorem fiberHomBaseChangeIso_modification {X Y : HomCategory bF bG} (m : X ⟶ Y) :
     (J.overMapPullback (Type v') f).map ((fiberHomSheafFunctor bF bG J U x y).map m) ≫
@@ -191,8 +224,9 @@ theorem fiberHomBaseChangeIso_modification {X Y : HomCategory bF bG} (m : X ⟶ 
       (congrArg (p ≫ ·) (Category.assoc _ _ _).symm).trans (Category.assoc _ _ _).symm)).trans
     (Category.assoc _ _ _).symm
 
-/-- **Base change commutes with the action of the band**: for a section `p` over `t ≫ f` and
-`a ∈ A(T)`, the comparison carries `p` acted on by `a` to its image acted on by the same `a`. -/
+/-- *Base change commutes with the action of the band*: for a section {lean}`p` over $`t \gg f` and
+$`a \in A(T)`, the comparison carries {lean}`p` acted on by {lean}`a` to its image acted on by the
+same {lean}`a`. -/
 theorem fiberHomBaseChangeIso_equivariant (X : HomCategory bF bG) (T : (Over V)ᵒᵖ)
     (p : (G.presheafHom y ((componentFunctor bF bG U x).obj X)).obj
       (op ((Over.map f).obj T.unop)))
@@ -209,8 +243,9 @@ theorem fiberHomBaseChangeIso_equivariant (X : HomCategory bF bG) (T : (Over V)�
     (bG.homAct_comp_hom _
       ((G.map T.unop.hom.op.toLoc).toFunctor.mapIso (restrictionIso f X.obj x)) a)
 
-/-- **The base change comparisons form a natural isomorphism** between the functors
-`X ↦ f^* H_U(x, y; X)` and `X ↦ H_V(F(f) x, G(f) y; X)` of the band-preserving transformation. -/
+/-- *The base change comparisons form a natural isomorphism* between the functors
+$`X \mapsto f^* H_U(x, y; X)` and $`X \mapsto H_V(F(f)(x), G(f)(y); X)` of the band-preserving
+transformation. -/
 noncomputable def fiberHomBaseChangeNatIso :
     fiberHomSheafFunctor bF bG J U x y ⋙ J.overMapPullback (Type v') f ≅
       fiberHomSheafFunctor bF bG J V ((F.map f.op.toLoc).toFunctor.obj x)
@@ -239,9 +274,10 @@ section Transport
 
 variable [∀ U : C, IsGroupoid (G.obj (.mk (op U)))]
 
-/-- **Base change of transported isomorphisms**: over `t : T ⟶ V`, the isomorphism of the image
-of a section `p` over `t ≫ f` is `c_G(y)⁻¹ ≪≫ q ≪≫ X_T (c_F(x))`, where `q` is the isomorphism of
-`p` and `c_F`, `c_G` are the composition isomorphisms of `F` and `G` along `f` and `t`. -/
+/-- *Base change of transported isomorphisms*: over $`t : T \longrightarrow V`, the isomorphism of
+the image of a section {lean}`p` over $`t \gg f` is $`c_G(y)^{-1} \ll\gg q \ll\gg X_T (c_F(x))`,
+where $`q` is the isomorphism of {lean}`p` and $`c_F`, $`c_G` are the composition isomorphisms of
+{lean}`F` and {lean}`G` along {lean}`f` and $`t`. -/
 theorem fiberHomBaseChangeIso_transport (X : HomCategory bF bG) (T : Over V)
     (p : ((fiberHomSheafFunctor bF bG J U x y).obj X).obj.obj (op ((Over.map f).obj T))) :
     fiberHomTransportIsoEquiv ((F.map f.op.toLoc).toFunctor.obj x)
@@ -271,9 +307,9 @@ section Self
 
 variable {b : F.AbelianBanding J A} [F.IsPrestack J] [∀ U : C, IsGroupoid (F.obj (.mk (op U)))]
 
-/-- **Base change of transported self-isomorphisms**: for `F = G`, the isomorphism of the image
-of a section `p` over `t ≫ f` is the fibre transport along the composition isomorphism
-`c_F(x) : F(t ≫ f) x ≅ F(t) (F(f) x)` of the isomorphism of `p`. -/
+/-- *Base change of transported self-isomorphisms*: for $`F = G`, the isomorphism of the image
+of a section {lean}`p` over $`t \gg f` is the fibre transport along the composition isomorphism
+$`c_F(x) : F(t \gg f) x \cong F(t) (F(f) x)` of the isomorphism of {lean}`p`. -/
 theorem selfHomBaseChangeIso_transport (X : HomCategory b b) (T : Over V)
     (p : ((fiberHomSheafFunctor b b J U x x).obj X).obj.obj (op ((Over.map f).obj T))) :
     fiberHomTransportIsoEquiv ((F.map f.op.toLoc).toFunctor.obj x)
@@ -284,9 +320,9 @@ theorem selfHomBaseChangeIso_transport (X : HomCategory b b) (T : Over V)
         (fiberHomTransportIsoEquiv x x X ((Over.map f).obj T) p) := by
   rw [fiberHomBaseChangeIso_transport, selfTransportActionIso_hom_hom]
 
-/-- In `selfHomBaseChangeIso_transport`, any isomorphism `e : F(t ≫ f) x ≅ F(t) (F(f) x)`
-may replace the composition isomorphism, since the fibre transport does not depend on the
-isomorphism. -/
+/-- In {name}`selfHomBaseChangeIso_transport`, any isomorphism
+$`e : F(t \gg f) x \cong F(t) (F(f) x)` may replace the composition isomorphism, since the fibre
+transport does not depend on the isomorphism. -/
 theorem selfHomBaseChangeIso_transport_of_iso (X : HomCategory b b) (T : Over V)
     (p : ((fiberHomSheafFunctor b b J U x x).obj X).obj.obj (op ((Over.map f).obj T)))
     (e : (F.map ((Over.map f).obj T).hom.op.toLoc).toFunctor.obj x ≅

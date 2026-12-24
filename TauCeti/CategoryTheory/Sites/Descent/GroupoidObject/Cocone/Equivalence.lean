@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject.Cocone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong transformations from a groupoid object are cocones
 
-Let `G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category `C`. The
-pseudofunctor `U ↦ (X(U), R(U))` is the bicategorical colimit of the groupoid diagram `G` among
-pseudofunctors: for every pseudofunctor `H`, restriction along `X ⟶ (X, R)` is an equivalence from
-the category of strong transformations to `H` to the category of cocones under `G` with values in
-`H`. The invertible modification `h ∘ s ≅ h ∘ t` of a cocone is required to be compatible with the
-composition of arrows, so this is not the universal property of the parallel pair `s t : R ⟶ X`
-alone.
+Let $`G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category $`C`. The
+pseudofunctor $`U \mapsto (X(U), R(U))` is the bicategorical colimit of the groupoid diagram $`G`
+among pseudofunctors: for every pseudofunctor $`H`, restriction along $`X \longrightarrow (X, R)` is
+an equivalence from the category of strong transformations to $`H` to the category of cocones under
+$`G` with values in $`H`. The invertible modification $`h \circ s \cong h \circ t` of a cocone is
+required to be compatible with the composition of arrows, so this is not the universal property of
+the parallel pair $`s t : R \longrightarrow X` alone.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.GroupoidObject.Cocone.Hom`: morphisms of cocones, the modifications
-  compatible with the two invertible modifications.
-* `TauCeti.CategoryTheory.GroupoidObject.Cocone.ofStrongTransFunctor G H`: the functor from strong
-  transformations to cocones, an equivalence of categories by `isEquivalence_ofStrongTransFunctor`.
-* `TauCeti.CategoryTheory.GroupoidObject.Cocone.ofObjectsCompToStrongTransIso`: the strong
-  transformation of a cocone `(h, β)` restricts to `h`.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.Cocone.Hom`: morphisms of cocones, the
+  modifications compatible with the two invertible modifications.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.Cocone.ofStrongTransFunctor` applied to $`G` and
+  $`H`: the functor from strong transformations to cocones, an equivalence of categories by
+  {forward (full := TauCeti.CategoryTheory.GroupoidObject.Cocone.isEquivalence_ofStrongTransFunctor)}`isEquivalence_ofStrongTransFunctor`.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.Cocone.ofObjectsCompToStrongTransIso`: the strong
+  transformation of a cocone $`(h, \beta)` restricts to $`h`.
 
 ## References
 
@@ -47,8 +51,9 @@ variable {C : Type u} [Category.{v} C] {G : GroupoidObject.{w} C}
 
 namespace Cocone
 
-/-- A morphism of cocones `(h, β) ⟶ (h', β')`: a modification `m : h ⟶ h'` with
-`β r ≫ m (t r) = m (s r) ≫ β' r` for every arrow `r`. -/
+/-- A morphism of cocones $`(h, \beta) \longrightarrow (h', \beta')`: a modification
+$`m : h \longrightarrow h'` with $`\beta(r) \gg m(t(r)) = m(s(r)) \gg \beta'(r)` for every arrow
+$`r`. -/
 @[ext]
 structure Hom (c c' : Cocone.{w'} G H) where
   /-- The underlying modification. -/
@@ -118,7 +123,8 @@ section ofStrongTrans
 variable {ψ ψ' : toPseudofunctor.{w'} G ⟶ H}
 
 variable (G H) in
-/-- The functor sending a strong transformation from the pseudofunctor of `G` to its cocone. -/
+/-- The functor sending a strong transformation from the pseudofunctor of {lean}`G` to its cocone.
+-/
 @[expose, simps]
 def ofStrongTransFunctor : (toPseudofunctor.{w'} G ⟶ H) ⥤ Cocone.{w'} G H where
   obj ψ := ofStrongTrans ψ
@@ -140,7 +146,7 @@ def homNatTrans (m : ofStrongTrans ψ ⟶ ofStrongTrans ψ') (a : LocallyDiscret
     exact (arrowApp_comp_modApp m φ.arr φ.s_arr φ.t_arr).trans
       (congrArg (_ ≫ ·) (arrowApp_whiskerArrowIso_hom ψ' φ))
 
-/-- The components of `homNatTrans` are compatible with restriction. -/
+/-- The components of {name}`homNatTrans` are compatible with restriction. -/
 lemma homNatTrans_app_comp_naturality_hom_app (m : ofStrongTrans ψ ⟶ ofStrongTrans ψ')
     {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (x : (toPseudofunctor.{w'} G).obj a) :
     (homNatTrans m b).app (((toPseudofunctor.{w'} G).map f).toFunctor.obj x) ≫
@@ -171,8 +177,8 @@ def strongTransHom (m : ofStrongTrans ψ ⟶ ofStrongTrans ψ') : ψ ⟶ ψ' whe
         (homNatTrans_app_comp_naturality_hom_app m f) }
 
 variable (G H) in
-/-- Modifications between strong transformations from the pseudofunctor of `G` are the morphisms
-between their cocones. -/
+/-- Modifications between strong transformations from the pseudofunctor of {lean}`G` are the
+morphisms between their cocones. -/
 def fullyFaithfulOfStrongTransFunctor :
     (ofStrongTransFunctor.{w'} G H).FullyFaithful where
   preimage m := strongTransHom m
@@ -185,15 +191,15 @@ section
 
 variable (c : Cocone.{w'} G H) {a b : LocallyDiscrete Cᵒᵖ}
 
-/-- On the images of morphisms of the discrete pseudofunctor of `X`, a cocone is given by its
+/-- On the images of morphisms of the discrete pseudofunctor of {name}`X`, a cocone is given by its
 underlying strong transformation. -/
 lemma map_ofObjectsFunctor_map {x y : (ofPresheaf.{w'} G.X).obj a} (φ : x ⟶ y) :
     c.map ((ofObjectsFunctor G a).map φ) = (c.hom.app a).toFunctor.map φ :=
   (c.map_eq_objAppMap (ofObjectsFunctor_map_arr φ)).trans
     (StrongTrans.map_eq_objAppMap c.hom φ).symm
 
-/-- The restriction of `c.toStrongTrans` to the objects has the naturality isomorphisms of
-`c.hom`. -/
+/-- The restriction of {lean}`c.toStrongTrans` to the objects has the naturality isomorphisms of
+{lean}`c.hom`. -/
 lemma ofObjects_comp_toStrongTrans_naturality_hom_app (f : a ⟶ b)
     (x : (ofPresheaf.{w'} G.X).obj a) :
     ((ofObjects G ≫ c.toStrongTrans).naturality f).hom.toNatTrans.app x =
@@ -218,7 +224,7 @@ def ofObjectsCompToStrongTransIso : ofObjects G ≫ c.toStrongTrans ≅ c.hom :=
       (Category.id_comp _).trans (Eq.symm ((congrArg (_ ≫ ·) ((H.map f).toFunctor.map_id _)).trans
         ((Category.comp_id _).trans (c.ofObjects_comp_toStrongTrans_naturality_hom_app f x)))))
 
-/-- The cocone of the strong transformation of a cocone `c` is isomorphic to `c`. -/
+/-- The cocone of the strong transformation of a cocone {name}`c` is isomorphic to {name}`c`. -/
 def ofStrongTransToStrongTransIso : ofStrongTrans c.toStrongTrans ≅ c :=
   -- The cell of `ofStrongTrans c.toStrongTrans` at `r` is the image of the arrow `r` under
   -- `c.toStrongTrans` (`cellApp_whiskerArrowIso_hom`), that is `c.map` of it
@@ -231,9 +237,10 @@ def ofStrongTransToStrongTransIso : ofStrongTrans c.toStrongTrans ≅ c :=
 
 end
 
-/-- **The pseudofunctor of `G` is the bicategorical colimit of the groupoid diagram `G` among
-pseudofunctors**: strong transformations from it are the same as cocones under `G`, whose invertible
-modification `h ∘ s ≅ h ∘ t` is compatible with the composition of arrows. -/
+/-- *The pseudofunctor of {lean}`G` is the bicategorical colimit of the groupoid diagram {lean}`G`
+among pseudofunctors*: strong transformations from it are the same as cocones under {lean}`G`, whose
+invertible modification $`h \circ s \cong h \circ t` is compatible with the composition of arrows.
+-/
 instance isEquivalence_ofStrongTransFunctor : (ofStrongTransFunctor.{w'} G H).IsEquivalence where
   faithful := (fullyFaithfulOfStrongTransFunctor G H).faithful
   full := (fullyFaithfulOfStrongTransFunctor G H).full

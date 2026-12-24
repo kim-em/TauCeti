@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Internal
 
 import Mathlib.CategoryTheory.Abelian.Exact
 
+set_option doc.verso true
+
 /-!
 # Internally projective objects
 

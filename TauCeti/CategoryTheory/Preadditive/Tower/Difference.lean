@@ -12,46 +12,52 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 public import TauCeti.CategoryTheory.Functor.ProZero
 import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.CategoryTheory.Functor.InverseSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product–difference map of a tower
 
-Let `F : ℕᵒᵖ ⥤ C` be a tower `F₀ ← F₁ ← F₂ ← ⋯` in a preadditive category whose terms have a
-product. The *product–difference map* is the endomorphism `1 - s` of `∏ₙ Fₙ`, where the `n`-th
-component of `s` is the projection to `Fₙ₊₁` followed by the transition `Fₙ₊₁ ⟶ Fₙ`. Its kernel is
-the limit of the tower. Its cokernel is what we call `lim¹` of the tower; this agrees with the first
-right derived functor of `lim` in an abelian category with exact countable products, such as a
-category of modules, but not in general (for instance for sheaves). Likewise, the derived limit of
-a tower of complexes is the fibre of the same map only when the products used compute derived
-products, as products in the derived category do. Under such hypotheses this presentation is what
-the Milnor sequence, relating `lim` and `lim¹` of cohomology to the cohomology of a derived limit,
-is built on.
+Let $`F : \mathbb{N}^{\mathrm{op}} \to C` be a tower
+$`F_0 \leftarrow F_1 \leftarrow F_2 \leftarrow \cdots` in a preadditive category whose terms have a
+product. The _product–difference map_ is the endomorphism $`1 - s` of $`\prod_n F_n`, where the
+$`n`-th component of $`s` is the projection to $`F_{n+1}` followed by the transition
+$`F_{n+1} \longrightarrow F_n`. Its kernel is the limit of the tower. Its cokernel is what we call
+$`\lim^1` of the tower; this agrees with the first right derived functor of $`\lim` in an abelian
+category with exact countable products, such as a category of modules, but not in general (for
+instance for sheaves). Likewise, the derived limit of a tower of complexes is the fibre of the same
+map only when the products used compute derived products, as products in the derived category do.
+Under such hypotheses this presentation is what the Milnor sequence, relating $`\lim` and $`\lim^1`
+of cohomology to the cohomology of a derived limit, is built on.
 
-For a pro-zero tower the product–difference map is an isomorphism: since every term `Fₙ` is killed
-by some composite transition `Fₙ₊ₖ ⟶ Fₙ`, the formal inverse `∑ₖ sᵏ` has only finitely many nonzero
-terms in each component. Hence the kernel and the cokernel of the product–difference map of a
-pro-zero tower vanish, in every preadditive category with the relevant product; no exactness of
-products is needed for this.
+For a pro-zero tower the product–difference map is an isomorphism: since every term $`F_n` is killed
+by some composite transition $`F_{n+k} \longrightarrow F_n`, the formal inverse $`\sum_k s^k` has
+only finitely many nonzero terms in each component. Hence the kernel and the cokernel of the
+product–difference map of a pro-zero tower vanish, in every preadditive category with the relevant
+product; no exactness of products is needed for this.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.towerDifference`: the product–difference map `1 - s` of a tower.
-* `CategoryTheory.Functor.towerDifference_naturality`: it is natural in morphisms of towers.
-* `CategoryTheory.Functor.coneOfTowerDifference`: a morphism into the product killed by the
+* {forward}`CategoryTheory.Functor.towerDifference`: the product–difference map $`1 - s` of a tower.
+* {forward}`CategoryTheory.Functor.towerDifference_naturality`: it is natural in morphisms of
+  towers.
+* {forward}`CategoryTheory.Functor.coneOfTowerDifference`: a morphism into the product killed by the
   product–difference map is a cone over the tower.
-* `CategoryTheory.Functor.isLimitConeOfTowerDifference`,
-  `CategoryTheory.Functor.isLimitKernelForkOfIsLimit`: a kernel of the product–difference map is a
-  limit of the tower, and a limit of the tower is a kernel of the product–difference map.
-* `CategoryTheory.Functor.towerSum`: the finite sums `∑_{a ≤ k < b} πₖ ≫ (Fₖ ⟶ Fₙ)`, which the
-  product–difference map telescopes (`CategoryTheory.Functor.towerDifference_comp_towerSum`).
-* `CategoryTheory.Functor.IsProZero.isIso_towerDifference`: the product–difference map of a
+* {forward}`CategoryTheory.Functor.isLimitConeOfTowerDifference`,
+  {forward}`CategoryTheory.Functor.isLimitKernelForkOfIsLimit`: a kernel of the product–difference
+  map is a limit of the tower, and a limit of the tower is a kernel of the product–difference map.
+* {forward}`CategoryTheory.Functor.towerSum`: the finite sums
+  $`\sum_{a \le k < b} \pi_k \gg (F_k \longrightarrow F_n)`, which the product–difference map
+  telescopes ({forward}`CategoryTheory.Functor.towerDifference_comp_towerSum`).
+* {forward}`CategoryTheory.Functor.IsProZero.isIso_towerDifference`: the product–difference map of a
   pro-zero tower is an isomorphism.
 
 ## References
 
 * [Stacks: Derived Categories, Section 13.34, Tag 08TB](https://stacks.math.columbia.edu/tag/08TB)
-* C. A. Weibel, *An introduction to homological algebra*, §3.5.
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212 (2018),
+* C. A. Weibel, _An introduction to homological algebra_, §3.5.
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212 (2018),
   Lemma 3.4 (pro-zero towers, in their almost form).
 -/
 
@@ -73,10 +79,11 @@ section Difference
 
 variable (F : ℕᵒᵖ ⥤ C) [HasProduct fun n : ℕ ↦ F.obj (op n)]
 
-/-- The *product–difference map* `1 - s` of a tower `F₀ ← F₁ ← ⋯`: the endomorphism of `∏ₙ Fₙ` whose
-`n`-th component is the projection to `Fₙ` minus the projection to `Fₙ₊₁` followed by the
-transition `Fₙ₊₁ ⟶ Fₙ` (`towerDifference_π`). Its kernel is the limit of the tower
-(`isLimitConeOfTowerDifference`). -/
+/-- The _product–difference map_ $`1 - s` of a tower $`F_0 \leftarrow F_1 \leftarrow \cdots`: the
+endomorphism of $`\prod_n F_n` whose $`n`-th component is the projection to $`F_n` minus the
+projection to $`F_{n+1}` followed by the transition $`F_{n+1} \longrightarrow F_n`
+({forward}`towerDifference_π`). Its kernel is the limit of the tower
+({forward}`isLimitConeOfTowerDifference`). -/
 def towerDifference : ∏ᶜ (fun n : ℕ ↦ F.obj (op n)) ⟶ ∏ᶜ (fun n : ℕ ↦ F.obj (op n)) :=
   Pi.lift fun n ↦ Pi.π _ n - Pi.π _ (n + 1) ≫ F.map (homOfLE (Nat.le_add_right n 1)).op
 
@@ -86,8 +93,8 @@ lemma towerDifference_π (n : ℕ) :
       Pi.π _ n - Pi.π _ (n + 1) ≫ F.map (homOfLE (Nat.le_add_right n 1)).op := by
   simp [towerDifference]
 
-/-- A morphism `ι` into `∏ₙ Fₙ` is killed by the product–difference map exactly when its components
-are compatible with the transitions `Fₙ₊₁ ⟶ Fₙ`. -/
+/-- A morphism {lean}`ι` into $`\prod_n F_n` is killed by the product–difference map exactly when
+its components are compatible with the transitions $`F_{n+1} \longrightarrow F_n`. -/
 lemma comp_towerDifference_eq_zero_iff {X : C} (ι : X ⟶ ∏ᶜ fun n : ℕ ↦ F.obj (op n)) :
     ι ≫ F.towerDifference = 0 ↔
       ∀ n, ι ≫ Pi.π _ (n + 1) ≫ F.map (homOfLE (Nat.le_add_right n 1)).op = ι ≫ Pi.π _ n := by
@@ -98,8 +105,8 @@ lemma comp_towerDifference_eq_zero_iff {X : C} (ι : X ⟶ ∏ᶜ fun n : ℕ �
   · simp [Preadditive.comp_sub, h n]
 
 variable {F} in
-/-- A morphism into `∏ₙ Fₙ` killed by the product–difference map is a cone over the tower, with the
-components of the morphism as its projections. -/
+/-- A morphism into $`\prod_n F_n` killed by the product–difference map is a cone over the tower,
+with the components of the morphism as its projections. -/
 @[simps pt]
 abbrev coneOfTowerDifference {X : C} (ι : X ⟶ ∏ᶜ fun n : ℕ ↦ F.obj (op n))
     (w : ι ≫ F.towerDifference = 0) : Cone F where
@@ -147,8 +154,9 @@ def isLimitKernelForkOfIsLimit {c : Cone F} (hc : IsLimit c) :
 
 end Difference
 
-/-- The product–difference map is natural: a morphism of towers `α : F ⟶ G` induces a morphism
-of the products of their terms that intertwines the two product–difference maps. -/
+/-- The product–difference map is natural: a morphism of towers $`\alpha : F \longrightarrow G`
+induces a morphism of the products of their terms that intertwines the two product–difference maps.
+-/
 @[reassoc]
 lemma towerDifference_naturality {F G : ℕᵒᵖ ⥤ C} [HasProduct fun n : ℕ ↦ F.obj (op n)]
     [HasProduct fun n : ℕ ↦ G.obj (op n)] (α : F ⟶ G) :
@@ -160,8 +168,8 @@ section Sum
 
 variable (F : ℕᵒᵖ ⥤ C)
 
-/-- The transition `Fₖ ⟶ Fₙ` of a tower when `n ≤ k` (`towerTransition_of_le`), and `0`
-otherwise (`towerTransition_of_lt`). -/
+/-- The transition $`F_k \longrightarrow F_n` of a tower when $`n \le k`
+({forward}`towerTransition_of_le`), and $`0` otherwise ({forward}`towerTransition_of_lt`). -/
 def towerTransition (n k : ℕ) : F.obj (op k) ⟶ F.obj (op n) :=
   if h : n ≤ k then F.map (homOfLE h).op else 0
 
@@ -180,17 +188,18 @@ lemma towerTransition_comp {n m k : ℕ} (hnm : n ≤ m) (hmk : m ≤ k) :
 
 variable [HasProduct fun n : ℕ ↦ F.obj (op n)]
 
-/-- The finite sum `∑_{a ≤ k < b} πₖ ≫ (Fₖ ⟶ Fₙ)` of components of `∏ₖ Fₖ` pushed down to `Fₙ`,
-used for `n ≤ a`. The product–difference map telescopes it (`towerDifference_comp_towerSum`). -/
+/-- The finite sum $`\sum_{a \le k < b} \pi_k \gg (F_k \longrightarrow F_n)` of components of
+$`\prod_k F_k` pushed down to $`F_n`, used for $`n \le a`. The product–difference map telescopes it
+({forward}`towerDifference_comp_towerSum`). -/
 def towerSum (n a b : ℕ) : (∏ᶜ fun n : ℕ ↦ F.obj (op n)) ⟶ F.obj (op n) :=
   ∑ k ∈ Finset.Ico a b, Pi.π _ k ≫ F.towerTransition n k
 
-/-- The empty sum `∑_{a ≤ k < a}` vanishes. -/
+/-- The empty sum $`\sum_{a \le k < a}` vanishes. -/
 @[simp]
 lemma towerSum_self (n a : ℕ) : F.towerSum n a a = 0 := by
   simp [towerSum]
 
-/-- The product–difference map telescopes the sums `towerSum`. -/
+/-- The product–difference map telescopes the sums {name}`towerSum`. -/
 @[reassoc]
 lemma towerDifference_comp_towerSum {n a b : ℕ} (hna : n ≤ a) (hab : a ≤ b) :
     F.towerDifference ≫ F.towerSum n a b =
@@ -209,19 +218,19 @@ lemma towerSum_add {n a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
     F.towerSum n a b + F.towerSum n b c = F.towerSum n a c :=
   Finset.sum_Ico_consecutive _ hab hbc
 
-/-- Pushing `towerSum` further down the tower. -/
+/-- Pushing {name}`towerSum` further down the tower. -/
 lemma towerSum_comp {n m a b : ℕ} (hnm : n ≤ m) (hma : m ≤ a) :
     F.towerSum m a b ≫ F.towerTransition n m = F.towerSum n a b := by
   rw [towerSum, towerSum, Preadditive.sum_comp]
   refine Finset.sum_congr rfl fun k hk ↦ ?_
   rw [Category.assoc, towerTransition_comp F hnm (hma.trans (Finset.mem_Ico.1 hk).1)]
 
-/-- The one-term sum `∑_{n ≤ k < n + 1}` is the projection `πₙ`. -/
+/-- The one-term sum $`\sum_{n \le k < n + 1}` is the projection $`\pi_n`. -/
 @[simp]
 lemma towerSum_self_succ (n : ℕ) : F.towerSum n n (n + 1) = Pi.π _ n := by
   simp [towerSum, towerTransition_of_le F le_rfl]
 
-/-- Splitting `∑_{n ≤ k < b}` at `n + 1` and at `a`. -/
+/-- Splitting $`\sum_{n \le k < b}` at $`n + 1` and at {lean}`a`. -/
 lemma towerSum_sub_towerSum_comp {n a b : ℕ} (hna : n ≤ a) (hab : a ≤ b)
     (hnb : n + 1 ≤ b) :
     F.towerSum n n a - F.towerSum (n + 1) (n + 1) b ≫ F.map (homOfLE (Nat.le_succ n)).op =
@@ -234,7 +243,7 @@ lemma towerSum_sub_towerSum_comp {n a b : ℕ} (hna : n ≤ a) (hab : a ≤ b)
   rw [sub_eq_sub_iff_add_eq_add, hsplit₁, ← hsplit₂]
 
 variable {F} in
-/-- `towerSum` is natural in morphisms of towers. -/
+/-- {name}`towerSum` is natural in morphisms of towers. -/
 @[reassoc]
 lemma towerSum_naturality {G : ℕᵒᵖ ⥤ C} [HasProduct fun n : ℕ ↦ G.obj (op n)]
     (α : F ⟶ G) (n a b : ℕ) :
@@ -252,11 +261,12 @@ section ProZero
 
 variable {F : ℕᵒᵖ ⥤ C}
 
-/-- **Pro-zero towers have invertible product–difference map.** If every term of a tower is killed
-by some composite transition, then `1 - s` is an isomorphism of `∏ₙ Fₙ`: its inverse is `∑ₖ sᵏ`,
-whose `n`-th component is a finite sum because the composites `Fₙ₊ₖ ⟶ Fₙ` vanish for large `k`.
-Consequently the kernel of the product–difference map, which is the limit of the tower, and its
-cokernel, which is what we call `lim¹` of the tower, both vanish. -/
+/-- *Pro-zero towers have invertible product–difference map.* If every term of a tower is killed by
+some composite transition, then $`1 - s` is an isomorphism of $`\prod_n F_n`: its inverse is
+$`\sum_k s^k`, whose $`n`-th component is a finite sum because the composites
+$`F_{n+k} \longrightarrow F_n` vanish for large $`k`. Consequently the kernel of the
+product–difference map, which is the limit of the tower, and its cokernel, which is what we call
+$`\lim^1` of the tower, both vanish. -/
 theorem IsProZero.isIso_towerDifference (hF : F.IsProZero)
     [HasProduct fun n : ℕ ↦ F.obj (op n)] : IsIso F.towerDifference := by
   -- Choose `N n ≥ n` with `F_{N n} ⟶ Fₙ` zero. Then every transition `Fₖ ⟶ Fₙ` with `N n ≤ k`

@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Split images of maps to projective objects
 

@@ -12,44 +12,67 @@ public import Mathlib.CategoryTheory.Sites.CartesianMonoidal
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Basic
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of isomorphisms of a banded gerbe is a torsor
 
-Let `b` be an `A`-banding of a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` whose fibres are
-groupoids, for instance a gerbe, and let `x y` be objects over `U`. Mathlib's presheaf of
-morphisms `F.presheafHom x y` on `Over U` is then the presheaf of isomorphisms `Isom(x, y)`, and
-`A|_U` acts on it by `homAct`. This file shows that the action is principal at the level of
-presheaves and of sheaves: the map `(p, a) ↦ (p, p · a)` is an isomorphism from
-`Hom(x, y) × A|_U` onto `Hom(x, y) × Hom(x, y)` (`AbelianBanding.principalPresheafIso`), with
-inverse `(p, q) ↦ (p, q - p)`, and for a prestack both sides are sheaves for `J.over U`
-(`AbelianBanding.principalSheafIso`); its components are `AbelianBanding.homPrincipalEquiv`. This
-needs no isomorphism between `x` and `y`, local or global.
+Let $`b` be an $`A`-banding of a pseudofunctor $`F` from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\mathbf{Cat}` whose fibres are groupoids,
+for instance a gerbe, and let $`x` and $`y` be objects over $`U`. Mathlib's presheaf of morphisms
+{name}`CategoryTheory.Pseudofunctor.presheafHom` of $`F`, applied to $`x` and $`y`, on
+$`\operatorname{Over}(U)` is then the presheaf of isomorphisms $`\operatorname{Isom}(x, y)`, and
+$`A|_U` acts on it by {name (full := CategoryTheory.Pseudofunctor.AbelianBanding.homAct)}`homAct`.
+This file shows that the action is principal at the level of presheaves and of sheaves: the map
+$`(p, a) \mapsto (p, p \cdot a)` is an isomorphism from $`\operatorname{Hom}(x, y) \times A|_U` onto
+$`\operatorname{Hom}(x, y) \times \operatorname{Hom}(x, y)`
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.principalPresheafIso)}`AbelianBanding.principalPresheafIso`),
+with inverse $`(p, q) \mapsto (p, q - p)`, and for a prestack both sides are sheaves for the
+topology {name}`CategoryTheory.GrothendieckTopology.over` induced by $`J` over $`U`
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.principalSheafIso)}`AbelianBanding.principalSheafIso`);
+its components are
+{name (full := CategoryTheory.Pseudofunctor.AbelianBanding.homPrincipalEquiv)}`AbelianBanding.homPrincipalEquiv`.
+This needs no isomorphism between $`x` and $`y`, local or global.
 
-If moreover `x` and `y` are locally isomorphic, as any two objects of a gerbe are, `Isom(x, y)` is
-a torsor under the restriction of `A` to `Over U` (Olsson, Lemma 31.3 and Remark 31.5): the local
-isomorphisms make it locally nonempty (`Pseudofunctor.coversTop_presheafHom`), and the action is
-simply transitive on sections over every `T` because the action of the band on isomorphisms is.
-The torsor is trivial exactly when `x` and `y` are isomorphic over `U`.
+If moreover $`x` and $`y` are locally isomorphic, as any two objects of a gerbe are,
+$`\operatorname{Isom}(x, y)` is a torsor under the restriction of $`A` to $`\operatorname{Over}(U)`
+(Olsson, Lemma 31.3 and Remark 31.5): the local isomorphisms make it locally nonempty
+({name (full := CategoryTheory.Pseudofunctor.coversTop_presheafHom)}`Pseudofunctor.coversTop_presheafHom`),
+and the action is simply transitive on sections over every $`T` because the action of the band on
+isomorphisms is. The torsor is trivial exactly when $`x` and $`y` are isomorphic over $`U`.
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.AbelianBanding`:
+In the namespace {name}`CategoryTheory.Pseudofunctor.AbelianBanding`:
 
-* `coefficientPresheaf`, `actionPresheaf`, `pairPresheaf`: the presheaves `A|_U`,
-  `Hom(x, y) × A|_U` and `Hom(x, y) × Hom(x, y)` on `Over U`.
-* `principalPresheafIso`: the principal comparison of presheaves.
-* `coefficientSheaf`: the sheaf `A|_U` on `J.over U`.
-* `principalSheafIso`: the same comparison for the tensor products of sheaves on `J.over U`.
-* `sheafHomTorsor`: `Isom(x, y)` as a torsor under the restriction of `A` to `Over U`.
-* `sheafHomTorsorEquiv`: local morphisms as torsor sections, compatible with restriction and action.
-* `mk_sheafHomTorsor_eq_one_iff`: this torsor is trivial if and only if `x` and `y` are
-  isomorphic.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.coefficientPresheaf)}`coefficientPresheaf`,
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.actionPresheaf)}`actionPresheaf`,
+  {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.pairPresheaf)}`pairPresheaf`: the
+  presheaves $`A|_U`, $`\operatorname{Hom}(x, y) \times A|_U` and
+  $`\operatorname{Hom}(x, y) \times \operatorname{Hom}(x, y)` on $`\operatorname{Over}(U)`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.principalPresheafIso)}`principalPresheafIso`:
+  the principal comparison of presheaves.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.coefficientSheaf)}`coefficientSheaf`:
+  the sheaf $`A|_U` on the topology {name}`CategoryTheory.GrothendieckTopology.over` induced by $`J`
+  over $`U`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.principalSheafIso)}`principalSheafIso`:
+  the same comparison for the tensor products of sheaves on the topology
+  {name}`CategoryTheory.GrothendieckTopology.over` induced by $`J` over $`U`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.sheafHomTorsor)}`sheafHomTorsor`:
+  $`\operatorname{Isom}(x, y)` as a torsor under the restriction of $`A` to
+  $`\operatorname{Over}(U)`.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.sheafHomTorsorEquiv)}`sheafHomTorsorEquiv`:
+  local morphisms as torsor sections, compatible with restriction and action.
+* {forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.mk_sheafHomTorsor_eq_one_iff)}`mk_sheafHomTorsor_eq_one_iff`:
+  this torsor is trivial if and only if $`x` and $`y` are isomorphic.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1, Lemma 31.3 and Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1, Lemma 31.3 and Remark
+  31.5
 -/
 
 public section
@@ -66,26 +89,28 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
   {J : GrothendieckTopology C} {A : Sheaf J AddCommGrpCat.{v'}} (b : F.AbelianBanding J A)
   {U : C} {x y : F.obj (.mk (op U))}
 
-/-! ### Presheaves on `Over U` -/
+/-! ### Presheaves on $`\operatorname{Over}(U)` -/
 
 variable (A U) in
-/-- The coefficient presheaf `A|_U` on `Over U`, with values in types. -/
+/-- The coefficient presheaf $`A|_U` on {lean}`Over U`, with values in types. -/
 abbrev coefficientPresheaf : (Over U)ᵒᵖ ⥤ Type v' :=
   (Over.forget U).op ⋙ A.obj ⋙ forget AddCommGrpCat
 
 variable (F x y) in
-/-- The presheaf `Hom(x, y) × Hom(x, y)` of pairs of local morphisms. -/
+/-- The presheaf $`\operatorname{Hom}(x, y) \times \operatorname{Hom}(x, y)` of pairs of local
+morphisms. -/
 abbrev pairPresheaf : (Over U)ᵒᵖ ⥤ Type v' :=
   F.presheafHom x y ⊗ F.presheafHom x y
 
 variable (A x y) in
-/-- The presheaf `Hom(x, y) × A|_U` of local morphisms with a coefficient. -/
+/-- The presheaf $`\operatorname{Hom}(x, y) \times A|_U` of local morphisms with a coefficient. -/
 abbrev actionPresheaf : (Over U)ᵒᵖ ⥤ Type v' :=
   F.presheafHom x y ⊗ coefficientPresheaf A U
 
 variable (x y) in
-/-- **The principal comparison of presheaves** `Hom(x, y) × A|_U ≅ Hom(x, y) × Hom(x, y)`,
-`(p, a) ↦ (p, homAct p a)`, when every fibre is a groupoid. -/
+/-- *The principal comparison of presheaves*
+$`\operatorname{Hom}(x, y) \times A|_U \cong \operatorname{Hom}(x, y) \times \operatorname{Hom}(x, y)`,
+$`(p, a) \mapsto (p, \operatorname{homAct}(p, a))`, when every fibre is a groupoid. -/
 noncomputable def principalPresheafIso [∀ V : C, IsGroupoid (F.obj (.mk (op V)))] :
     actionPresheaf A x y ≅ pairPresheaf F x y :=
   NatIso.ofComponents
@@ -103,24 +128,25 @@ noncomputable def principalPresheafIso [∀ V : C, IsGroupoid (F.obj (.mk (op V)
       exact Prod.ext rfl (b.pullHom_homAct p (.ofAdd a) g.unop.left T₂.unop.hom T₂.unop.hom
         (Over.w g.unop) (Over.w g.unop)).symm)
 
-/-- The principal comparison sends `(p, a)` to `(p, homAct p a)`. -/
+/-- The principal comparison sends $`(p, a)` to $`(p, \operatorname{homAct}(p, a))`. -/
 theorem principalPresheafIso_hom_app [∀ V : C, IsGroupoid (F.obj (.mk (op V)))]
     (T : (Over U)ᵒᵖ) (pa : (actionPresheaf A x y).obj T) :
     (b.principalPresheafIso x y).hom.app T pa =
       (pa.1, b.homAct pa.1 (.ofAdd pa.2)) :=
   b.homPrincipalEquiv_apply (pa.1, .ofAdd pa.2)
 
-/-- The inverse comparison sends `(p, q)` to `(p, difference p q)`. -/
+/-- The inverse comparison sends $`(p, q)` to $`(p, \operatorname{difference}(p, q))`. -/
 theorem principalPresheafIso_inv_app [∀ V : C, IsGroupoid (F.obj (.mk (op V)))]
     (T : (Over U)ᵒᵖ) (pq : (pairPresheaf F x y).obj T) :
     (b.principalPresheafIso x y).inv.app T pq =
       (pq.1, (b.difference (asIso pq.1) (asIso pq.2)).toAdd) :=
   congrArg (Prod.map _root_.id Multiplicative.toAdd) (b.homPrincipalEquiv_symm_apply pq)
 
-/-! ### Sheaves on `J.over U` -/
+/-! ### Sheaves on the topology {name}`CategoryTheory.GrothendieckTopology.over` induced by $`J`
+over $`U` -/
 
 variable (J A U) in
-/-- The coefficient sheaf `A|_U` on `J.over U`, with values in types. -/
+/-- The coefficient sheaf $`A|_U` on {lean}`J.over U`, with values in types. -/
 abbrev coefficientSheaf : Sheaf (J.over U) (Type v') :=
   (sheafCompose (J.over U) (forget AddCommGrpCat.{v'})).obj
     ((J.overPullback AddCommGrpCat U).obj A)
@@ -128,8 +154,9 @@ abbrev coefficientSheaf : Sheaf (J.over U) (Type v') :=
 variable [F.IsPrestack J]
 
 variable (x y) in
-/-- **The principal comparison of sheaves** `Hom(x, y) × A|_U ≅ Hom(x, y) × Hom(x, y)` on
-`J.over U`, whose underlying morphism of presheaves is `principalPresheafIso`. -/
+/-- *The principal comparison of sheaves*
+$`\operatorname{Hom}(x, y) \times A|_U \cong \operatorname{Hom}(x, y) \times \operatorname{Hom}(x, y)`
+on {lean}`J.over U`, whose underlying morphism of presheaves is {name}`principalPresheafIso`. -/
 noncomputable def principalSheafIso [∀ V : C, IsGroupoid (F.obj (.mk (op V)))] :
     F.sheafHom J x y ⊗ coefficientSheaf J A U ≅ F.sheafHom J x y ⊗ F.sheafHom J x y :=
   (fullyFaithfulSheafToPresheaf (J.over U) (Type v')).preimageIso (b.principalPresheafIso x y)
@@ -147,9 +174,10 @@ theorem principalSheafIso_inv_hom [∀ V : C, IsGroupoid (F.obj (.mk (op V)))] :
 /-! ### The torsor of isomorphisms -/
 
 variable (x y) in
-/-- The action of the sections over `T` of the restriction of `A` to `Over U`, viewed as a sheaf of
-groups, on the sections over `T` of `Isom(x, y)`: the action `AbelianBanding.homAct` of the
-corresponding coefficient of `A(T.left)`. -/
+/-- The action of the sections over {lean}`T` of the restriction of {lean}`A` to {lean}`Over U`,
+viewed as a sheaf of groups, on the sections over {lean}`T` of $`\operatorname{Isom}(x, y)`: the
+action {name}`AbelianBanding.homAct` of the corresponding coefficient of
+{lean}`A.obj.obj (op T.unop.left)`. -/
 @[implicit_reducible]
 noncomputable def sheafHomMulAction (T : (Over U)ᵒᵖ) :
     MulAction (((abelianSheafToGrpSheaf (J.over U)).obj
@@ -158,7 +186,8 @@ noncomputable def sheafHomMulAction (T : (Over U)ᵒᵖ) :
   one_smul p := (congrArg (b.homAct p) (map_one _)).trans (b.homAct_one p)
   mul_smul a c p := (congrArg (b.homAct p) (map_mul _ a c)).trans (b.homAct_mul p _ _)
 
-/-- A coefficient acts on a section of `Isom(x, y)` by `AbelianBanding.homAct`. -/
+/-- A coefficient acts on a section of $`\operatorname{Isom}(x, y)` by
+{name}`AbelianBanding.homAct`. -/
 @[simp]
 lemma sheafHomMulAction_smul {T : (Over U)ᵒᵖ}
     (a : ((abelianSheafToGrpSheaf (J.over U)).obj
@@ -170,16 +199,18 @@ lemma sheafHomMulAction_smul {T : (Over U)ᵒᵖ}
 variable [∀ V : C, IsGroupoid (F.obj (.mk (op V)))]
 
 variable (x y) in
-/-- If `x` and `y` become isomorphic after pullback along every arrow of a covering sieve of `U`,
-as any two objects of a gerbe do, the sheaf `Isom(x, y)` on the slice site `J.over U` is a torsor
-under the restriction of `A` to `Over U`, acting by `AbelianBanding.homAct` (Olsson, Lemma 31.3
-and Remark 31.5). For a gerbe, `IsGerbe.exists_covering_iso x y` supplies the hypothesis.
+/-- If {lean}`x` and {lean}`y` become isomorphic after pullback along every arrow of a covering
+sieve of {lean}`U`, as any two objects of a gerbe do, the sheaf $`\operatorname{Isom}(x, y)` on the
+slice site {lean}`J.over U` is a torsor under the restriction of {lean}`A` to {lean}`Over U`, acting
+by {name}`AbelianBanding.homAct` (Olsson, Lemma 31.3 and Remark 31.5). For a gerbe,
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.IsGerbe")}`IsGerbe.exists_covering_iso`
+applied to {lean}`x` and {lean}`y` supplies the hypothesis.
 
 The body is exposed because the sections of this torsor are, by definition, the sections of
-`F.sheafHom J x y`, that is morphisms of fibres; statements about its action apply
-`AbelianBanding.homAct` to them. Use `sheafHomTorsorEquiv` to identify sections explicitly,
-and `sheafHomTorsor_sheaf` and `sheafHomTorsor_smul` for the sheaf and its action, rather than
-unfolding it. -/
+{lean}`F.sheafHom J x y`, that is morphisms of fibres; statements about its action apply
+{name}`AbelianBanding.homAct` to them. Use {forward}`sheafHomTorsorEquiv` to identify sections
+explicitly, and {forward}`sheafHomTorsor_sheaf` and {forward}`sheafHomTorsor_smul` for the sheaf and
+its action, rather than unfolding it. -/
 @[expose] noncomputable def sheafHomTorsor
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y)) :
@@ -205,7 +236,8 @@ unfolding it. -/
     -- `homPrincipalEquiv`, whose body is exposed.
     exact E.bijective
 
-/-- The underlying sheaf of the torsor `Isom(x, y)` is Mathlib's sheaf of morphisms. -/
+/-- The underlying sheaf of the torsor $`\operatorname{Isom}(x, y)` is Mathlib's sheaf of morphisms.
+-/
 @[simp]
 lemma sheafHomTorsor_sheaf
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
@@ -213,7 +245,8 @@ lemma sheafHomTorsor_sheaf
     (b.sheafHomTorsor x y h).sheaf = F.sheafHom J x y :=
   (rfl)
 
-/-- A coefficient acts on a section of the torsor `Isom(x, y)` by `AbelianBanding.homAct`. -/
+/-- A coefficient acts on a section of the torsor $`\operatorname{Isom}(x, y)` by
+{name}`AbelianBanding.homAct`. -/
 @[simp]
 lemma sheafHomTorsor_smul
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
@@ -245,7 +278,7 @@ lemma overMapCompPresheafHomIso_inv_app_smul {V : C} (f : V ⟶ U)
       ((b.overMapCompPresheafHomIso_inv_app_homAct f T _ p).trans
         (b.sheafHomTorsor_smul (T := (Over.map f).op.obj T) h a _).symm)
 
-/-- An additive band coefficient acts on the Isom torsor by `homAct`. -/
+/-- An additive band coefficient acts on the Isom torsor by {name}`homAct`. -/
 lemma sheafHomTorsor_smul_ofAdd
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y))
@@ -257,7 +290,7 @@ lemma sheafHomTorsor_smul_ofAdd
     (congrArg (b.homAct p) ((abelianSheafToGrpSheafObjEquiv _ T).symm_apply_apply _))
 
 /-- Local morphisms as sections of the isomorphism torsor. Restriction and the band action
-are respected by `sheafHomTorsorEquiv_map` and `sheafHomTorsorEquiv_smul`. -/
+are respected by {forward}`sheafHomTorsorEquiv_map` and {forward}`sheafHomTorsorEquiv_smul`. -/
 def sheafHomTorsorEquiv
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y))
@@ -323,8 +356,8 @@ lemma sheafHomTorsor_smul_comp_smul {z : F.obj (.mk (op U))}
       ((map_mul (abelianSheafToGrpSheafObjEquiv _ T).symm h g).symm.trans
         (congrArg (abelianSheafToGrpSheafObjEquiv _ T).symm (mul_comm h g)))
 
-/-- The torsor `Isom(x, y)` is trivial, that is has a global section, if and only if `x` and `y`
-are isomorphic over `U`. -/
+/-- The torsor $`\operatorname{Isom}(x, y)` is trivial, that is has a global section, if and only if
+{lean}`x` and {lean}`y` are isomorphic over {lean}`U`. -/
 theorem mk_sheafHomTorsor_eq_one_iff
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y)) :

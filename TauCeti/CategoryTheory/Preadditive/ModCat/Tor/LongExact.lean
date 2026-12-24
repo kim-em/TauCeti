@@ -15,35 +15,41 @@ import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequences for Tor
 
-Tensoring a short exact sequence of right modules with a projective resolution of a left
-module gives a degreewise short exact sequence of complexes
-(`TauCeti.ModCat.shortExact_map_tensorChainComplex`, with the mirror statement for left modules
-`TauCeti.ModCat.shortExact_map_tensorComplex`). Its homology sequence yields
-`CategoryTheory.ShortComplex.ShortExact.torConnecting`, natural in the short exact sequence
+Tensoring a short exact sequence of right modules with a projective resolution of a left module
+gives a degreewise short exact sequence of complexes
+({forward}`TauCeti.ModCat.shortExact_map_tensorChainComplex`, with the mirror statement for left
+modules {forward}`TauCeti.ModCat.shortExact_map_tensorComplex`). Its homology sequence yields
+{forward}`CategoryTheory.ShortComplex.ShortExact.torConnecting`, natural in the short exact sequence
 and the left module. The degree-zero comparison with tensor identifies the end of the sequence,
-which gives the usual kernel description of `Tor₁` when `Tor₁(S.X₂, F)` vanishes for the
-middle right module `S.X₂` and the left module `F`. Dimension shifting along projective
-presentations gives `TauCeti.ModCat.isZero_tor_succ_of_le`: if `Tor_{n+1}(-, F)` vanishes, so does
-`Tor_{m+1}(-, F)` for every `m ≥ n`.
+which gives the usual kernel description of $`\operatorname{Tor}_1` when
+$`\operatorname{Tor}_1(X_2, F)` vanishes for the middle right module $`X_2` of $`S` and the left
+module $`F`. Dimension shifting along projective presentations gives
+{forward}`TauCeti.ModCat.isZero_tor_succ_of_le`: if $`\operatorname{Tor}_{n+1}(-, F)` vanishes, so
+does $`\operatorname{Tor}_{m+1}(-, F)` for every $`m \ge n`.
 
-In the left module, `Tor` is computed by tensoring a projective resolution of the right module `G`
-(by balance), so a short exact sequence of left modules has the connecting map
-`CategoryTheory.ShortComplex.ShortExact.torConnectingObj`, natural in the short exact sequence and
-the right module. It is an isomorphism `Tor_{n+1}(G, S.X₃) ≅ Tor_n(G, S.X₁)` when
-`Tor_{n+1}(G, S.X₂)` vanishes and `Tor_n(G, S.f)` is zero
-(`CategoryTheory.ShortComplex.ShortExact.isIso_torConnectingObj`). In degree one this gives
-`CategoryTheory.ShortComplex.ShortExact.torOneIsoTensorObjKernel`: if `Tor₁(G, S.X₂)` vanishes,
-then `Tor₁(G, S.X₃)` is the kernel of `G ⊗_C S.X₁ ⟶ G ⊗_C S.X₂`.
+In the left module, $`\operatorname{Tor}` is computed by tensoring a projective resolution of the
+right module $`G` (by balance), so a short exact sequence of left modules has the connecting map
+{forward}`CategoryTheory.ShortComplex.ShortExact.torConnectingObj`, natural in the short exact
+sequence and the right module. It is an isomorphism
+$`\operatorname{Tor}_{n+1}(G, X_3) \cong \operatorname{Tor}_n(G, X_1)` when
+$`\operatorname{Tor}_{n+1}(G, X_2)` vanishes and $`\operatorname{Tor}_n(G, f)` is zero
+({forward}`CategoryTheory.ShortComplex.ShortExact.isIso_torConnectingObj`). In degree one this gives
+{forward}`CategoryTheory.ShortComplex.ShortExact.torOneIsoTensorObjKernel`: if
+$`\operatorname{Tor}_1(G, X_2)` vanishes, then $`\operatorname{Tor}_1(G, X_3)` is the kernel of
+$`G \otimes_C X_1 \to G \otimes_C X_2`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161,
   §6 and Corollary 10.2, for the coend tensor and exactness with projective factors.
-* U. Oberst and H. Röhrl, *Flat and coherent functors*, J. Algebra 14 (1970), 91–105,
+* U. Oberst and H. Röhrl, _Flat and coherent functors_, J. Algebra 14 (1970), 91–105,
   Theorem 3.2(3), for the use of degree-one Tor with quotient representables.
 -/
 
@@ -61,8 +67,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 
 -- The value at `G` is definitionally the complex used by `ProjectiveResolution.isoLeftDerivedObj`,
 -- allowing the comparison maps in `torConnecting_eq` to compose directly with the boundary.
-/-- The functor sending a right module `G` to the chain complex obtained by tensoring `G`
-with each term and differential of `K`. -/
+/-- The functor sending a right module $`G` to the chain complex obtained by tensoring $`G`
+with each term and differential of {lean}`K`. -/
 @[expose]
 def tensorChainComplex (K : ChainComplex (ModCat.{w} C) ℕ) :
     ModCat.{w} Cᵒᵖ ⥤ ChainComplex AddCommGrpCat.{w} ℕ :=
@@ -200,7 +206,7 @@ theorem torConnecting_naturality_shortComplex (hS : S.ShortExact) (hS' : S'.Shor
       (shortExact_map_tensorChainComplex P.complex P.projective hS') (n + 1) n rfl).symm
 
 open ComposableArrows in
-/-- The six consecutive terms of the Tor sequence in degrees `n + 1` and `n` are exact. -/
+/-- The six consecutive terms of the Tor sequence in degrees $`n + 1` and {lean}`n` are exact. -/
 theorem tor_exact (hS : S.ShortExact) (F : ModCat.{w} C) (n : ℕ) :
     (mk₅ (((tor (n + 1)).map S.f).app F) (((tor (n + 1)).map S.g).app F)
       (torConnecting hS F n) (((tor n).map S.f).app F) (((tor n).map S.g).app F)).Exact := by
@@ -268,7 +274,8 @@ theorem torConnectingToTensor_exact (hS : S.ShortExact) (F : ModCat.{w} C) :
     simp only [NatTrans.comp_app] at h
     exact h.symm
 
-/-- If `Tor₁(S.X₃, F)` vanishes, then tensoring with `F` preserves the monomorphism `S.f`. -/
+/-- If $`\operatorname{Tor}_1(X_3, F)` vanishes, then tensoring with {lean}`F` preserves the
+monomorphism {lean}`S.f`. -/
 theorem mono_tensor_map_app_of_isZero_tor_one (hS : S.ShortExact) (F : ModCat.{w} C)
     (h₃ : IsZero (((tor 1).obj S.X₃).obj F)) : Mono ((tensor.map S.f).app F) :=
   (torConnectingToTensor_exact hS F).mono_g (h₃.eq_of_src _ _)
@@ -280,8 +287,8 @@ private theorem mono_torConnectingToTensor (hS : S.ShortExact) (F : ModCat.{w} C
   rw [torConnectingToTensor_def]
   infer_instance
 
-/-- If the middle right module has zero `Tor₁` against `F`, then the boundary identifies
-`Tor₁(S.X₃, F)` with the kernel of the tensor of the inclusion. -/
+/-- If the middle right module has zero $`\operatorname{Tor}_1` against {lean}`F`, then the boundary
+identifies $`\operatorname{Tor}_1(X_3, F)` with the kernel of the tensor of the inclusion. -/
 def torOneIsoTensorKernel (hS : S.ShortExact) (F : ModCat.{w} C)
     (h₂ : IsZero (((tor 1).obj S.X₂).obj F)) :
     ((tor 1).obj S.X₃).obj F ≅ kernel ((tensor.map S.f).app F) :=
@@ -343,9 +350,9 @@ private def torConnectingObjOfResolution (hS : S.ShortExact) (P : ProjectiveReso
     (shortExact_map_tensorComplex P.complex P.projective hS).δ (n + 1) n rfl ≫
     ((torObjIsoHomologyRight P n).app S.X₁).inv
 
-/-- The connecting map in the long exact sequence of `Tor` for a short exact sequence of left
-modules, computed by tensoring the short exact sequence with the projective resolution of the
-right module `G` chosen by `projectiveResolution`. -/
+/-- The connecting map in the long exact sequence of $`\operatorname{Tor}` for a short exact
+sequence of left modules, computed by tensoring the short exact sequence with the projective
+resolution of the right module {lean}`G` chosen by {name}`projectiveResolution`. -/
 def torConnectingObj (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) (n : ℕ) :
     ((tor (n + 1)).obj G).obj S.X₃ ⟶ ((tor n).obj G).obj S.X₁ :=
   torConnectingObjOfResolution hS (CategoryTheory.projectiveResolution G) n
@@ -426,8 +433,8 @@ private theorem torConnectingObj_comp_torObjIsoHomologyRight_hom (hS : S.ShortEx
   exact _ ≫= Category.comp_id _
 
 open ComposableArrows in
-/-- The six consecutive terms of the `Tor` sequence in the left module in degrees `n + 1` and `n`
-are exact. -/
+/-- The six consecutive terms of the $`\operatorname{Tor}` sequence in the left module in degrees
+$`n + 1` and {lean}`n` are exact. -/
 theorem tor_obj_exact (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) (n : ℕ) :
     (mk₅ (((tor (n + 1)).obj G).map S.f) (((tor (n + 1)).obj G).map S.g)
       (hS.torConnectingObj G n) (((tor n).obj G).map S.f) (((tor n).obj G).map S.g)).Exact := by
@@ -443,16 +450,18 @@ theorem tor_obj_exact (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) (n : ℕ) :
     (torConnectingObj_comp_torObjIsoHomologyRight_hom hS G n) (e'.hom.naturality S.f)
     (e'.hom.naturality S.g)
 
-/-- **Dimension shifting in the left module.** If `Tor_{n+1}(G, S.X₂)` vanishes and
-`Tor_n(G, S.f)` is zero, then the connecting map `Tor_{n+1}(G, S.X₃) ⟶ Tor_n(G, S.X₁)` is an
-isomorphism. Both hypotheses hold for every `n ≥ 1` when `S.X₂` is projective. -/
+/-- *Dimension shifting in the left module.* If $`\operatorname{Tor}_{n+1}(G, X_2)` vanishes and
+$`\operatorname{Tor}_n(G, f)` is zero, then the connecting map
+$`\operatorname{Tor}_{n+1}(G, X_3) \to \operatorname{Tor}_n(G, X_1)` is an isomorphism. Both
+hypotheses hold for every $`n \ge 1` when {lean}`S.X₂` is projective. -/
 theorem isIso_torConnectingObj (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) (n : ℕ)
     (h₂ : IsZero (((tor (n + 1)).obj G).obj S.X₂)) (hf : ((tor n).obj G).map S.f = 0) :
     IsIso (hS.torConnectingObj G n) :=
   (hS.tor_obj_exact G n).isIso_map' 1 (by decide) (h₂.eq_of_src _ _) hf
 
-/-- The degree-one boundary of `Tor` in the left module, with codomain written as the coend tensor
-product: the connecting map `Tor₁(G, S.X₃) ⟶ Tor₀(G, S.X₁) ≅ G ⊗_C S.X₁`. -/
+/-- The degree-one boundary of $`\operatorname{Tor}` in the left module, with codomain written as
+the coend tensor product: the connecting map
+$`\operatorname{Tor}_1(G, X_3) \to \operatorname{Tor}_0(G, X_1) \cong G \otimes_C X_1`. -/
 def torConnectingToTensorObj (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) :
     ((tor 1).obj G).obj S.X₃ ⟶ tensorObj G S.X₁ :=
   hS.torConnectingObj G 0 ≫ (fromTorZero.app G).app S.X₁
@@ -482,7 +491,7 @@ theorem torConnectingToTensorObj_naturality_shortComplex (hS : S.ShortExact)
     torConnectingObj_naturality_shortComplex_assoc hS hS' φ G 0, Category.assoc,
     (fromTorZero.app G).naturality]
 
-/-- The degree-one boundary followed by `G ⊗_C S.f` is zero. -/
+/-- The degree-one boundary followed by $`G \otimes_C f` is zero. -/
 @[reassoc (attr := simp)]
 theorem torConnectingToTensorObj_comp (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) :
     hS.torConnectingToTensorObj G ≫ (tensor.obj G).map S.f = 0 := by
@@ -491,7 +500,7 @@ theorem torConnectingToTensorObj_comp (hS : S.ShortExact) (G : ModCat.{w} Cᵒ�
   rw [torConnectingToTensorObj_def, Category.assoc, ← (fromTorZero.app G).naturality,
     reassoc_of% hz, zero_comp]
 
-/-- The `Tor` sequence in the left module is exact at the first tensor product. -/
+/-- The $`\operatorname{Tor}` sequence in the left module is exact at the first tensor product. -/
 theorem torConnectingToTensorObj_exact (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ) :
     (ShortComplex.mk (hS.torConnectingToTensorObj G) ((tensor.obj G).map S.f)
       (hS.torConnectingToTensorObj_comp G)).Exact := by
@@ -504,8 +513,8 @@ theorem torConnectingToTensorObj_exact (hS : S.ShortExact) (G : ModCat.{w} Cᵒ�
   · rw [asIso_hom, asIso_hom]
     exact ((fromTorZero.app G).naturality S.f).symm
 
-/-- If `Tor₁(G, S.X₂)` vanishes for the middle left module, then the degree-one boundary
-`Tor₁(G, S.X₃) ⟶ G ⊗_C S.X₁` is a monomorphism. -/
+/-- If $`\operatorname{Tor}_1(G, X_2)` vanishes for the middle left module, then the degree-one
+boundary $`\operatorname{Tor}_1(G, X_3) \to G \otimes_C X_1` is a monomorphism. -/
 theorem mono_torConnectingToTensorObj (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ)
     (h₂ : IsZero (((tor 1).obj G).obj S.X₂)) : Mono (hS.torConnectingToTensorObj G) := by
   have : Mono (hS.torConnectingObj G 0) :=
@@ -513,16 +522,17 @@ theorem mono_torConnectingToTensorObj (hS : S.ShortExact) (G : ModCat.{w} Cᵒ�
   rw [torConnectingToTensorObj_def]
   infer_instance
 
-/-- If the middle left module has zero `Tor₁` against `G`, then the boundary of the long exact
-sequence of `Tor` in the left module identifies `Tor₁(G, S.X₃)` with the kernel of
-`G ⊗_C S.f`. -/
+/-- If the middle left module has zero $`\operatorname{Tor}_1` against {lean}`G`, then the boundary
+of the long exact sequence of $`\operatorname{Tor}` in the left module identifies
+$`\operatorname{Tor}_1(G, X_3)` with the kernel of $`G \otimes_C f`. -/
 def torOneIsoTensorObjKernel (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ)
     (h₂ : IsZero (((tor 1).obj G).obj S.X₂)) :
     ((tor 1).obj G).obj S.X₃ ≅ kernel ((tensor.obj G).map S.f) :=
   have := hS.mono_torConnectingToTensorObj G h₂
   (hS.torConnectingToTensorObj_exact G).fIsKernel.conePointUniqueUpToIso (limit.isLimit _)
 
-/-- Composing the `Tor₁` kernel isomorphism with the kernel inclusion recovers the boundary. -/
+/-- Composing the $`\operatorname{Tor}_1` kernel isomorphism with the kernel inclusion recovers the
+boundary. -/
 @[reassoc (attr := simp)]
 theorem torOneIsoTensorObjKernel_hom_comp_ι (hS : S.ShortExact) (G : ModCat.{w} Cᵒᵖ)
     (h₂ : IsZero (((tor 1).obj G).obj S.X₂)) :
@@ -532,7 +542,8 @@ theorem torOneIsoTensorObjKernel_hom_comp_ι (hS : S.ShortExact) (G : ModCat.{w}
   exact IsLimit.conePointUniqueUpToIso_hom_comp
     (hS.torConnectingToTensorObj_exact G).fIsKernel (limit.isLimit _) WalkingParallelPair.zero
 
-/-- The degree-one `Tor` kernel isomorphism in the left module is natural in the right module. -/
+/-- The degree-one $`\operatorname{Tor}` kernel isomorphism in the left module is natural in the
+right module. -/
 @[reassoc]
 theorem torOneIsoTensorObjKernel_hom_naturality (hS : S.ShortExact) (g : G ⟶ G')
     (h₂ : IsZero (((tor 1).obj G).obj S.X₂)) (h₂' : IsZero (((tor 1).obj G').obj S.X₂)) :
@@ -544,8 +555,8 @@ theorem torOneIsoTensorObjKernel_hom_naturality (hS : S.ShortExact) (g : G ⟶ G
   simpa only [Category.assoc, kernel.lift_ι, torOneIsoTensorObjKernel_hom_comp_ι,
     torOneIsoTensorObjKernel_hom_comp_ι_assoc] using hS.torConnectingToTensorObj_naturality g
 
-/-- The degree-one `Tor` kernel isomorphism in the left module is natural in maps of short exact
-sequences. -/
+/-- The degree-one $`\operatorname{Tor}` kernel isomorphism in the left module is natural in maps of
+short exact sequences. -/
 @[reassoc]
 theorem torOneIsoTensorObjKernel_hom_naturality_shortComplex (hS : S.ShortExact)
     (hS' : S'.ShortExact) (φ : S ⟶ S') (G : ModCat.{w} Cᵒᵖ)
@@ -566,8 +577,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 
-/-- Dimension shifting: if `Tor_{n+1}(G, F)` vanishes for every right module `G`, then so does
-`Tor_{m+1}(G, F)` for every `m ≥ n`. -/
+/-- Dimension shifting: if $`\operatorname{Tor}_{n+1}(G, F)` vanishes for every right module
+{lean}`G`, then so does $`\operatorname{Tor}_{m+1}(G, F)` for every $`m \ge n`. -/
 theorem isZero_tor_succ_of_le {F : ModCat.{w} C} {n : ℕ}
     (h : ∀ G : ModCat.{w} Cᵒᵖ, IsZero (((tor (n + 1)).obj G).obj F)) {m : ℕ} (hnm : n ≤ m)
     (G : ModCat.{w} Cᵒᵖ) : IsZero (((tor (m + 1)).obj G).obj F) := by

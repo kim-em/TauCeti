@@ -13,37 +13,48 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 import Mathlib.CategoryTheory.ObjectProperty.FiniteLimits
 import TauCeti.CategoryTheory.Abelian.LeftDerived
 import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tor over a preadditive category
 
-For an essentially small preadditive category `C`, `ModCat.tor n` sends a right module `G`
-and a left module `F` to the degree-`n` left derived functor of `G ⊗_C -` at `F`. Thus
-any projective resolution `P` of `F` computes Tor as the homology of its tensor with `G`, through
-Mathlib's `P.isoLeftDerivedObj (tensor.obj G) n`; this is natural in `G`
-(`TauCeti.ModCat.tor_map_app_comp_isoLeftDerivedObj_hom`) and, by Mathlib's
-`ProjectiveResolution.isoLeftDerivedObj_hom_naturality`, in maps of resolutions of `F`.
+For an essentially small preadditive category $`C`, {forward}`TauCeti.ModCat.tor` in degree $`n`
+sends a right module $`G` and a left module $`F` to the degree-$`n` left derived functor of
+$`G \otimes_C -` at $`F`. Thus any projective resolution $`P` of $`F` computes Tor as the homology
+of its tensor with $`G`, through Mathlib's
+{name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj)}`ProjectiveResolution.isoLeftDerivedObj`
+applied to {name (full := TauCeti.ModCat.tensor)}`tensor` at $`G` in degree $`n`; this is natural
+in $`G` ({forward}`TauCeti.ModCat.tor_map_app_comp_isoLeftDerivedObj_hom`) and, by Mathlib's
+{name (full := CategoryTheory.ProjectiveResolution.isoLeftDerivedObj_hom_naturality)}`ProjectiveResolution.isoLeftDerivedObj_hom_naturality`,
+in maps of resolutions of $`F`.
 
-The comparison `TauCeti.ModCat.fromTorZero` from degree-zero Tor to the coend tensor product is a
-natural isomorphism. Positive-degree Tor vanishes when the left module is projective
-(`TauCeti.ModCat.isZero_tor_succ_of_projective`).
+The comparison {forward}`TauCeti.ModCat.fromTorZero` from degree-zero Tor to the coend tensor
+product is a natural isomorphism. Positive-degree Tor vanishes when the left module is projective
+({forward}`TauCeti.ModCat.isZero_tor_succ_of_projective`).
 
-For modules in the hom universe `v` over an essentially `v`-small `C`, Tor against a
+For modules in the hom universe $`v` over an essentially $`v`-small $`C`, Tor against a
 representable is computed by evaluation, in either variable:
 
-* `TauCeti.ModCat.torZeroYonedaIso`: `Tor_0(G, Hom_C(-, X)) ≅ G(X)`, naturally in `G`;
-* `TauCeti.ModCat.yonedaTorZeroIso`: `Tor_0(Hom_C(X, -), F) ≅ F(X)`, naturally in `F`;
-* `TauCeti.ModCat.isZero_tor_succ_obj_yoneda_obj`: `Tor_{n+1}(Hom_C(X, -), F)` vanishes. Since
-  representables are projective, `Tor_{n+1}(G, Hom_C(-, X))` vanishes by
-  `TauCeti.ModCat.isZero_tor_succ_of_projective`.
+* {forward}`TauCeti.ModCat.torZeroYonedaIso`:
+  $`\operatorname{Tor}_0(G, \operatorname{Hom}_C(-, X)) \cong G(X)`, naturally in $`G`;
+* {forward}`TauCeti.ModCat.yonedaTorZeroIso`:
+  $`\operatorname{Tor}_0(\operatorname{Hom}_C(X, -), F) \cong F(X)`, naturally in $`F`;
+* {forward}`TauCeti.ModCat.isZero_tor_succ_obj_yoneda_obj`:
+  $`\operatorname{Tor}_{n+1}(\operatorname{Hom}_C(X, -), F)` vanishes. Since representables are
+  projective, $`\operatorname{Tor}_{n+1}(G, \operatorname{Hom}_C(-, X))` vanishes by
+  {forward}`TauCeti.ModCat.isZero_tor_succ_of_projective`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), §6: the isomorphism
-  `F ⊗ Hom(-, p) ≅ F(p)` (formula (1), p. 26) and the definition of Tor (p. 32).
-* J. L. Fisher, *The tensor product of functors, satellites, and derived functors*,
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), §6: the isomorphism
+  $`F \otimes \operatorname{Hom}(-, p) \cong F(p)` (formula (1), p. 26) and the definition of Tor
+  (p. 32).
+* J. L. Fisher, _The tensor product of functors, satellites, and derived functors_,
   J. Algebra 8 (1968), 277–294, §2, (2.5.1). Fisher uses covariant functors in the first slot.
-* The bifunctor follows the construction of `CategoryTheory.Tor` for monoidal abelian
+* The bifunctor follows the construction of
+  {name (scope := "Mathlib.CategoryTheory.Monoidal.Tor")}`CategoryTheory.Tor` for monoidal abelian
   categories, with the coend tensor product in place of the monoidal tensor.
 -/
 
@@ -59,8 +70,8 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [EssentiallySmall.{w} C]
 
-/-- The Tor bifunctor over `C`, obtained by deriving the coend tensor product in the left module.
-Its slices reduce to the corresponding left derived functors, so their morphisms can be used
+/-- The Tor bifunctor over {lean}`C`, obtained by deriving the coend tensor product in the left
+module. Its slices reduce to the corresponding left derived functors, so their morphisms can be used
 directly with the projective resolution API. -/
 @[expose]
 def tor (n : ℕ) : ModCat.{w} Cᵒᵖ ⥤ ModCat.{w} C ⥤ AddCommGrpCat.{w} :=
@@ -124,8 +135,8 @@ omit [EssentiallySmall.{w} C]
 variable [EssentiallySmall.{v} C]
 
 /-- Positive-degree Tor vanishes when the right module is the standard representable
-`Hom_C(X, -)` in the hom universe `v` (with `C` essentially `v`-small), since tensoring with it is
-naturally isomorphic to the exact evaluation functor. -/
+$`\operatorname{Hom}_C(X, -)` in the hom universe $`v` (with {lean}`C` essentially $`v`-small),
+since tensoring with it is naturally isomorphic to the exact evaluation functor. -/
 theorem isZero_tor_succ_obj_yoneda_obj (X : C) (F : ModCat.{v} C) (n : ℕ) :
     IsZero (((tor (n + 1)).obj ((yoneda Cᵒᵖ).obj (op X))).obj F) := by
   let T := tensor.obj ((yoneda Cᵒᵖ).obj (op X))
@@ -134,30 +145,32 @@ theorem isZero_tor_succ_obj_yoneda_obj (X : C) (F : ModCat.{v} C) (n : ℕ) :
   rw [tor_obj]
   exact T.isZero_leftDerived_succ F n
 
-/-- Degree-zero Tor against the representable left module `Hom_C(-, X)` is evaluation at `X`,
-naturally in the right module: `Tor_0(G, Hom_C(-, X)) ≅ G(X)`. -/
+/-- Degree-zero Tor against the representable left module $`\operatorname{Hom}_C(-, X)` is
+evaluation at {lean}`X`, naturally in the right module:
+$`\operatorname{Tor}_0(G, \operatorname{Hom}_C(-, X)) \cong G(X)`. -/
 def torZeroYonedaIso (X : C) :
     (tor 0).flip.obj ((yoneda C).obj X) ≅
       (additiveFunctor _ _).ι ⋙ (CategoryTheory.evaluation _ _).obj (op (op X)) :=
   ((flipFunctor _ _ _).mapIso (asIso fromTorZero)).app ((yoneda C).obj X) ≪≫ tensorYonedaIso X
 
-/-- The comparison `torZeroYonedaIso` is the degree-zero comparison `fromTorZero` followed by
-Yoneda evaluation of the tensor product. -/
+/-- The comparison {name}`torZeroYonedaIso` is the degree-zero comparison {name}`fromTorZero`
+followed by Yoneda evaluation of the tensor product. -/
 @[simp]
 theorem torZeroYonedaIso_hom_app (X : C) (G : ModCat.{v} Cᵒᵖ) :
     (torZeroYonedaIso X).hom.app G =
       (fromTorZero.app G).app ((yoneda C).obj X) ≫ (tensorObjYonedaIso G X).hom := by
   simp [torZeroYonedaIso, ← tensorYonedaIso_app]
 
-/-- Degree-zero Tor against the representable right module `Hom_C(X, -)` is evaluation at `X`,
-naturally in the left module: `Tor_0(Hom_C(X, -), F) ≅ F(X)`. -/
+/-- Degree-zero Tor against the representable right module $`\operatorname{Hom}_C(X, -)` is
+evaluation at {lean}`X`, naturally in the left module:
+$`\operatorname{Tor}_0(\operatorname{Hom}_C(X, -), F) \cong F(X)`. -/
 def yonedaTorZeroIso (X : C) :
     (tor 0).obj ((yoneda Cᵒᵖ).obj (op X)) ≅
       (additiveFunctor _ _).ι ⋙ (CategoryTheory.evaluation _ _).obj (op X) :=
   (asIso fromTorZero).app _ ≪≫ yonedaTensorIso X
 
-/-- The comparison `yonedaTorZeroIso` is the degree-zero comparison `fromTorZero` followed by
-Yoneda evaluation of the tensor product. -/
+/-- The comparison {name}`yonedaTorZeroIso` is the degree-zero comparison {name}`fromTorZero`
+followed by Yoneda evaluation of the tensor product. -/
 @[simp]
 theorem yonedaTorZeroIso_hom_app (X : C) (F : ModCat.{v} C) :
     (yonedaTorZeroIso X).hom.app F =

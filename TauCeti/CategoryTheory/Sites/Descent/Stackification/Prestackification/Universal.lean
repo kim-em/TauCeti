@@ -6,29 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.Prestackification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the Hom-sheafification
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor, `J` a Grothendieck topology on `C`, and
-`toPrestackification J F : F ⟶ prestackification J F` the comparison of `F` with its
-Hom-sheafification. For every prestack `G`, precomposition with this comparison is an equivalence
-from the category of strong transformations `prestackification J F ⟶ G` and their modifications to
-the category of strong transformations `F ⟶ G` and their modifications
-(`prestackificationUniversal`): the Hom-sheafification is the associated prestack of `F`.
+Let $`F`, from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}`, be a
+pseudofunctor, $`J` a Grothendieck topology on $`C`, and
+$`\operatorname{toPrestackification}(J, F) : F \longrightarrow \operatorname{prestackification}(J, F)`
+the comparison of $`F` with its Hom-sheafification. For every prestack $`G`, precomposition with
+this comparison is an equivalence from the category of strong transformations
+$`\operatorname{prestackification}(J, F) \longrightarrow G` and their modifications to the category
+of strong transformations $`F \longrightarrow G` and their modifications
+({forward (full := TauCeti.Stack.Prestackification.prestackificationUniversal)}`prestackificationUniversal`):
+the Hom-sheafification is the associated prestack of $`F`.
 
-The extension `prestackificationLift J ψ` of `ψ : F ⟶ G` is `ψ` on objects. The comparison is
-locally fully faithful, so a morphism of the Hom-sheafification is locally given by morphisms of
-`F`, and its image is glued in the prestack `G` from the images of these under `ψ`
-(`StrongTrans.liftHom`). If `ψ` itself is locally fully faithful, then the components of its
-extension are fully faithful (`fullyFaithfulPrestackificationLift`).
+The extension $`\operatorname{prestackificationLift}(J, \psi)` of $`\psi : F \longrightarrow G` is
+$`\psi` on objects. The comparison is locally fully faithful, so a morphism of the
+Hom-sheafification is locally given by morphisms of $`F`, and its image is glued in the prestack
+$`G` from the images of these under $`\psi`
+({name (full := CategoryTheory.Pseudofunctor.StrongTrans.liftHom)}`StrongTrans.liftHom`). If $`\psi`
+itself is locally fully faithful, then the components of its extension are fully faithful
+({forward (full := TauCeti.Stack.Prestackification.fullyFaithfulPrestackificationLift)}`fullyFaithfulPrestackificationLift`).
 
 ## Main declarations
 
-* `TauCeti.Stack.Prestackification.prestackificationLift` and
-  `TauCeti.Stack.Prestackification.toPrestackificationCompLiftIso`: the extension of a strong
-  transformation into a prestack.
-* `TauCeti.Stack.Prestackification.prestackificationUniversal`: the universal property.
+* {forward}`TauCeti.Stack.Prestackification.prestackificationLift` and
+  {forward}`TauCeti.Stack.Prestackification.toPrestackificationCompLiftIso`: the extension of a
+  strong transformation into a prestack.
+* {forward}`TauCeti.Stack.Prestackification.prestackificationUniversal`: the universal property.
 
 ## References
 
@@ -51,9 +59,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [∀ U : C, (J.over U).WEqualsLocallyBijective (Type v')]
   {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [G.IsPrestack J]
 
-/-- The functor between the fibres over `U` underlying `prestackificationLift J ψ`: it is `ψ` on
-objects, and sends a morphism of the Hom-sheafification, which is locally given by morphisms of
-`F`, to the morphism glued from the images of these under `ψ`. -/
+/-- The functor between the fibres over {lean}`U` underlying {lean}`prestackificationLift J ψ`: it
+is {lean}`ψ` on objects, and sends a morphism of the Hom-sheafification, which is locally given by
+morphisms of {lean}`F`, to the morphism glued from the images of these under {lean}`ψ`. -/
 -- The body is exposed so that the functor is `ψ` on objects by definition.
 @[expose] def Fiber.lift (ψ : F ⟶ G) (U : C) : Fiber J F U ⥤ G.obj (.mk (op U)) where
   obj M := (ψ.app (.mk (op U))).toFunctor.obj M.obj
@@ -70,7 +78,7 @@ lemma Fiber.lift_map (ψ : F ⟶ G) {U : C} {M N : F.obj (.mk (op U))}
     (z : Fiber.mk (J := J) M ⟶ Fiber.mk N) :
     (Fiber.lift J ψ U).map z = (toPrestackification J F).liftHom J ψ z := (rfl)
 
-/-- On the images of morphisms of `F`, the functor `Fiber.lift J ψ U` is `ψ`. -/
+/-- On the images of morphisms of {lean}`F`, the functor {lean}`Fiber.lift J ψ U` is {lean}`ψ`. -/
 -- A pre-lemma (`simp↓`), so that it applies before `toFiber_map` rewrites the argument: the simp
 -- normal form of the argument, `Fiber.homMk (F.presheafHomObjHomEquiv y)`, has its implicit
 -- arguments and the type arguments of the coercion rewritten too, which no fixed left side matches.
@@ -79,8 +87,8 @@ lemma Fiber.lift_map_toFiber_map (ψ : F ⟶ G) {U : C} {M N : F.obj (.mk (op U)
     (Fiber.lift J ψ U).map ((toFiber J F U).map y) = (ψ.app (.mk (op U))).toFunctor.map y :=
   liftHom_map (toPrestackification J F) J ψ y
 
-/-- The functors `Fiber.lift J ψ` commute with the pullback functors, through the naturality
-isomorphisms of `ψ`. -/
+/-- The functors {lean}`Fiber.lift J ψ` commute with the pullback functors, through the naturality
+isomorphisms of {lean}`ψ`. -/
 def Fiber.liftNatIso (ψ : F ⟶ G) {U V : C} (q : V ⟶ U) :
     Fiber.pullback J F q ⋙ Fiber.lift J ψ V ≅ Fiber.lift J ψ U ⋙ (G.map q.op.toLoc).toFunctor :=
   NatIso.ofComponents (fun M ↦ (Cat.Hom.toNatIso (ψ.naturality q.op.toLoc)).app M.obj)
@@ -127,22 +135,23 @@ private lemma liftComparison_naturality (ψ : F ⟶ G) {a b : LocallyDiscrete C�
   -- The identity endpoints use the lifted fibre functor and the composite `ψ.app a ≫ G.map f`.
   erw [h₁, h₂, Category.id_comp, Category.id_comp, Category.comp_id]
 
-/-- The extension along `toPrestackification J F` of a strong transformation `ψ : F ⟶ G` into a
-prestack. It is `ψ` on objects, with the naturality isomorphisms of `ψ`, and its value on a morphism
-of the Hom-sheafification is glued from the images under `ψ` of local morphisms of `F`. -/
+/-- The extension along {lean}`toPrestackification J F` of a strong transformation
+$`\psi : F \longrightarrow G` into a prestack. It is {lean}`ψ` on objects, with the naturality
+isomorphisms of {lean}`ψ`, and its value on a morphism of the Hom-sheafification is glued from the
+images under {lean}`ψ` of local morphisms of {lean}`F`. -/
 -- The body is exposed so that the components are `Fiber.lift` by definition.
 @[expose] def prestackificationLift (ψ : F ⟶ G) : prestackification J F ⟶ G :=
   (essSurjExtension J F).lift (fun a ↦ Fiber.lift J ψ a.as.unop)
     (fun {_ _} f ↦ Fiber.liftNatIso J ψ f.as.unop)
     (by exact ⟨ψ, liftComparison J ψ, fun {_ _} f x ↦ liftComparison_naturality J ψ f x⟩)
 
-/-- The components of `prestackificationLift J ψ` are the functors `Fiber.lift J ψ`. -/
+/-- The components of {lean}`prestackificationLift J ψ` are the functors {lean}`Fiber.lift J ψ`. -/
 @[simp]
 lemma prestackificationLift_app_toFunctor (ψ : F ⟶ G) (a : LocallyDiscrete Cᵒᵖ) :
     ((prestackificationLift J ψ).app a).toFunctor = Fiber.lift J ψ a.as.unop :=
   EssSurjExtension.lift_app_toFunctor ..
 
-/-- The naturality isomorphisms of `prestackificationLift J ψ` are those of `ψ`. -/
+/-- The naturality isomorphisms of {lean}`prestackificationLift J ψ` are those of {lean}`ψ`. -/
 @[simp]
 lemma prestackificationLift_naturality_hom_toNatTrans_app (ψ : F ⟶ G) {a b : LocallyDiscrete Cᵒᵖ}
     (f : a ⟶ b) (M : Fiber J F a.as.unop) :
@@ -150,7 +159,8 @@ lemma prestackificationLift_naturality_hom_toNatTrans_app (ψ : F ⟶ G) {a b : 
       (ψ.naturality f).hom.toNatTrans.app M.obj :=
   EssSurjExtension.lift_naturality_hom_toNatTrans_app ..
 
-/-- The inverse naturality isomorphisms of `prestackificationLift J ψ` are those of `ψ`. -/
+/-- The inverse naturality isomorphisms of {lean}`prestackificationLift J ψ` are those of {lean}`ψ`.
+-/
 @[simp]
 lemma prestackificationLift_naturality_inv_toNatTrans_app (ψ : F ⟶ G) {a b : LocallyDiscrete Cᵒᵖ}
     (f : a ⟶ b) (M : Fiber J F a.as.unop) :
@@ -158,8 +168,8 @@ lemma prestackificationLift_naturality_inv_toNatTrans_app (ψ : F ⟶ G) {a b : 
       (ψ.naturality f).inv.toNatTrans.app M.obj :=
   EssSurjExtension.lift_naturality_inv_toNatTrans_app ..
 
-/-- The extension `prestackificationLift J ψ` restricts to `ψ` along `toPrestackification J F`,
-through identities on objects. -/
+/-- The extension {lean}`prestackificationLift J ψ` restricts to {lean}`ψ` along
+{lean}`toPrestackification J F`, through identities on objects. -/
 def toPrestackificationCompLiftIso (ψ : F ⟶ G) :
     toPrestackification J F ≫ prestackificationLift J ψ ≅ ψ :=
   (essSurjExtension J F).strongTransCompLiftIso ψ (fun a ↦ Fiber.lift J ψ a.as.unop)
@@ -179,7 +189,7 @@ lemma toPrestackificationCompLiftIso_inv_as_app_toNatTrans_app (ψ : F ⟶ G)
   EssSurjExtension.strongTransCompLiftIso_inv_app ..
 
 variable (F G) in
-/-- Precomposition with the comparison of `F` with its Hom-sheafification is an equivalence on
+/-- Precomposition with the comparison of {lean}`F` with its Hom-sheafification is an equivalence on
 strong transformations into a prestack. -/
 instance isEquivalence_precomp_toPrestackification :
     (precomp G (toPrestackification J F)).IsEquivalence where
@@ -188,10 +198,10 @@ instance isEquivalence_precomp_toPrestackification :
   essSurj := ⟨fun ψ ↦ ⟨prestackificationLift J ψ, ⟨toPrestackificationCompLiftIso J ψ⟩⟩⟩
 
 variable (F G) in
-/-- **The universal property of the Hom-sheafification**: for a prestack `G`, precomposition with
-`toPrestackification J F` is an equivalence from the category of strong transformations
-`prestackification J F ⟶ G` and their modifications to the category of strong transformations
-`F ⟶ G` and their modifications. -/
+/-- *The universal property of the Hom-sheafification*: for a prestack {lean}`G`, precomposition
+with {lean}`toPrestackification J F` is an equivalence from the category of strong transformations
+{lean}`prestackification J F ⟶ G` and their modifications to the category of strong transformations
+$`F \longrightarrow G` and their modifications. -/
 def prestackificationUniversal : (prestackification J F ⟶ G) ≌ (F ⟶ G) :=
   (precomp G (toPrestackification J F)).asEquivalence
 
@@ -199,16 +209,16 @@ def prestackificationUniversal : (prestackification J F ⟶ G) ≌ (F ⟶ G) :=
 lemma prestackificationUniversal_functor :
     (prestackificationUniversal J F G).functor = precomp G (toPrestackification J F) := (rfl)
 
-/-- The inverse of `prestackificationUniversal` sends `ψ : F ⟶ G` to its extension
-`prestackificationLift J ψ`, up to an invertible modification. -/
+/-- The inverse of {name}`prestackificationUniversal` sends $`\psi : F \longrightarrow G` to its
+extension {lean}`prestackificationLift J ψ`, up to an invertible modification. -/
 def prestackificationUniversalInverseObjIso (ψ : F ⟶ G) :
     (prestackificationUniversal J F G).inverse.obj ψ ≅ prestackificationLift J ψ :=
   (prestackificationUniversal J F G).fullyFaithfulFunctor.preimageIso
     ((prestackificationUniversal J F G).counitIso.app ψ ≪≫
       (toPrestackificationCompLiftIso J ψ).symm)
 
-/-- If `ψ : F ⟶ G` is locally fully faithful, the components of its extension to the
-Hom-sheafification are fully faithful. -/
+/-- If $`\psi : F \longrightarrow G` is locally fully faithful, the components of its extension to
+the Hom-sheafification are fully faithful. -/
 def fullyFaithfulPrestackificationLift (ψ : F ⟶ G) [ψ.IsLocallyFull J] [ψ.IsLocallyFaithful J]
     (U : C) : ((prestackificationLift J ψ).app (.mk (op U))).toFunctor.FullyFaithful where
   preimage {M N} t :=
@@ -218,8 +228,8 @@ def fullyFaithfulPrestackificationLift (ψ : F ⟶ G) [ψ.IsLocallyFull J] [ψ.I
   preimage_map {M N} z :=
     (toPrestackification J F).liftHom_liftHom J ψ (M := Fiber.obj M) (N := Fiber.obj N) z
 
-/-- If `ψ : F ⟶ G` is locally essentially surjective, so is its extension to the
-Hom-sheafification, which is `ψ` on objects. -/
+/-- If $`\psi : F \longrightarrow G` is locally essentially surjective, so is its extension to the
+Hom-sheafification, which is {lean}`ψ` on objects. -/
 instance isLocallyEssSurj_prestackificationLift (ψ : F ⟶ G) [ψ.IsLocallyEssSurj J] :
     (prestackificationLift J ψ).IsLocallyEssSurj J where
   exists_covering_lift A := IsLocallyEssSurj.exists_covering_lift (η := ψ) (J := J) A

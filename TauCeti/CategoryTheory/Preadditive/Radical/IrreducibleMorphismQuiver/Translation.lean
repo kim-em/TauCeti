@@ -8,29 +8,35 @@ module
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Basic
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partial translation on the quiver of irreducible morphisms
 
-An Auslander–Reiten translate on a class `P` of objects of a category is recorded by
-`TauCeti.ARTranslation P`: an operation `τ` on the objects satisfying `P` that preserves `P` and
-isomorphism, is indecomposable on an indecomposable object exactly when that object is not
-projective, is injective exactly on projectives, reflects isomorphism on non-projective
-indecomposables, and reaches every non-injective indecomposable. These are the properties of
-`D Tr` on finitely generated modules over a finite-dimensional algebra
-(`ModuleCat.arTranslate`) and on finite-dimensional quiver representations
-(`TauCeti.arTranslate`).
+An Auslander–Reiten translate on a class $`P` of objects of a category is recorded by
+{forward}`TauCeti.ARTranslation` applied to $`P`: an operation $`\tau` on the objects satisfying
+$`P` that preserves $`P` and isomorphism, is indecomposable on an indecomposable object exactly when
+that object is not projective, is injective exactly on projectives, reflects isomorphism on
+non-projective indecomposables, and reaches every non-injective indecomposable. These are the
+properties of $`D \operatorname{Tr}` on finitely generated modules over a finite-dimensional algebra
+({name (scope := "TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Translate")}`ModuleCat.arTranslate`)
+and on finite-dimensional quiver representations
+({name (scope := "TauCeti.RepresentationTheory.Quiver.Representation.Translate")}`TauCeti.arTranslate`).
 
-Such a translate descends to a partial map `ARTranslation.translate` on the vertices of
-`TauCeti.IrreducibleMorphismQuiver k P`, undefined exactly at the projective vertices. Its values
-are non-injective vertices, it is injective where defined, and every non-injective vertex is a
-value (`ARTranslation.existsUnique_translate_eq_some_iff`). So it is a bijection from the
-non-projective vertices onto the non-injective ones, the partial translation of the
-Auslander–Reiten quiver.
+Such a translate descends to a partial map
+{forward (full := TauCeti.ARTranslation.translate)}`ARTranslation.translate` on the vertices of
+the quiver {name}`TauCeti.IrreducibleMorphismQuiver` of $`P` over $`k`, undefined exactly at the
+projective vertices. Its values are non-injective vertices, it is injective where defined, and every
+non-injective vertex is a value
+({forward (full := TauCeti.ARTranslation.existsUnique_translate_eq_some_iff)}`ARTranslation.existsUnique_translate_eq_some_iff`).
+So it is a bijection from the non-projective vertices onto the non-injective ones, the partial
+translation of the Auslander–Reiten quiver.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995), Sections IV.1 and VII.1.
 -/
 
@@ -44,14 +50,14 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Limits.HasBinaryBiproducts C]
 
-/-- An Auslander–Reiten translate on the objects satisfying `P`: an operation preserving `P` and
-isomorphism, indecomposable exactly away from projectives, injective exactly on projectives,
-reflecting isomorphism on non-projective indecomposables, and reaching every non-injective
-indecomposable. -/
+/-- An Auslander–Reiten translate on the objects satisfying {lean}`P`: an operation preserving
+{lean}`P` and isomorphism, indecomposable exactly away from projectives, injective exactly on
+projectives, reflecting isomorphism on non-projective indecomposables, and reaching every
+non-injective indecomposable. -/
 structure ARTranslation (P : ObjectProperty C) where
-  /-- The translate of an object satisfying `P`. -/
+  /-- The translate of an object satisfying {lean}`P`. -/
   obj (M : C) (hM : P M) : C
-  /-- The translate satisfies `P`. -/
+  /-- The translate satisfies {lean}`P`. -/
   prop_obj (M : C) (hM : P M) : P (obj M hM)
   /-- Isomorphic objects have isomorphic translates. -/
   nonempty_iso_obj_of_iso {M N : C} (hM : P M) (hN : P N) (e : M ≅ N) :
@@ -76,7 +82,7 @@ variable {k : Type w} {P : ObjectProperty C} (T : ARTranslation P)
 open IrreducibleMorphismQuiver
 
 /-- The partial translation on isomorphism classes: the translate away from projectives, and
-`none` on projectives. -/
+{name}`none` on projectives. -/
 noncomputable def translate (a : IrreducibleMorphismQuiver k P) :
     Option (IrreducibleMorphismQuiver k P) := by
   classical

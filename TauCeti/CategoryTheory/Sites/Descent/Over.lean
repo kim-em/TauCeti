@@ -8,42 +8,60 @@ module
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 public import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a pseudofunctor to a slice site
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `U : C`. Its restriction
-`F.over U : LocallyDiscrete (Over U)ᵒᵖ ⥤ᵖ Cat` (`Pseudofunctor.over`, defined in
-`TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete`) is `F` precomposed with
-`(Over.forget U).op`: its fibre over `X : Over U` is the fibre of `F` over `X.left`, and its
-pullback along a morphism `g` of `Over U` is the pullback of `F` along `g.left`. This is the
-restriction of a stack on the site `(C, J)` to the slice site `(Over U, J.over U)`, the operation
-along which local properties of stacks, such as being a gerbe or carrying a banding, are
-restricted from `C` to `C/U`.
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` be a pseudofunctor and
+$`U : C`. Its restriction
+$`\operatorname{over}(F, U) : \operatorname{LocallyDiscrete}(\operatorname{Over}(U)^{\mathrm{op}}) \to \mathrm{Cat}`
+({name (full := CategoryTheory.Pseudofunctor.over)}`Pseudofunctor.over`, defined in
+{module}`TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete`) is $`F` precomposed with
+$`\operatorname{Over.forget}(U)^{\mathrm{op}}`: its fibre over $`X : \operatorname{Over}(U)` is the
+fibre of $`F` over the {name}`CategoryTheory.Comma.left` component of $`X`, and its
+pullback along a morphism $`g` of {name (full := CategoryTheory.Over)}`Over` $`U` is
+the pullback of $`F` along the {name}`CategoryTheory.CommaMorphism.left` component of $`g`.
+This is the restriction of a stack on the site $`(C, J)` to the slice site
+$`(\operatorname{Over}(U), \operatorname{over}(J, U))`, the operation along which local properties
+of stacks, such as being a gerbe or carrying a banding, are restricted from $`C` to $`C/U`.
 
-The main results are that the restriction of a prestack, respectively a stack, for `J` is a
-prestack, respectively a stack, for `J.over U` (`Pseudofunctor.isPrestack_over`,
-`Pseudofunctor.isStack_over`). Both are deduced from the comparison of descent data: for a family
-`f i : X i ⟶ S` of morphisms of `Over U`, descent data for `F.over U` relative to `f` are
-equivalent to descent data for `F` relative to the underlying family `(f i).left` of morphisms
-of `C` (`Pseudofunctor.DescentData.overEquivalence`), compatibly with the functors from the fibre
-over `S` (`Pseudofunctor.DescentData.toDescentDataCompOverFunctorIso`). The equivalence rests on
-the fact that a compatibility morphism of a descent datum for `F.over U`, over `q : Y ⟶ S`, is
-unchanged when `Y` is replaced by `Over.mk (q.left ≫ S.hom)` and the underlying morphisms of `C`
-are kept fixed (`Pseudofunctor.DescentData.hom_eq_hom_homMk`).
+The main results are that the restriction of a prestack, respectively a stack, for $`J` is a
+prestack, respectively a stack, for $`\operatorname{over}(J, U)`
+({forward (full := CategoryTheory.Pseudofunctor.isPrestack_over)}`Pseudofunctor.isPrestack_over`,
+{forward (full := CategoryTheory.Pseudofunctor.isStack_over)}`Pseudofunctor.isStack_over`). Both are
+deduced from the comparison of descent data: for a family $`f i : X i \longrightarrow S` of
+morphisms of {name (full := CategoryTheory.Over)}`Over` $`U`, descent data for
+$`\operatorname{over}(F, U)` relative to $`f` are equivalent to descent data for $`F` relative to
+the underlying family $`(f\,i).\mathrm{left}` of morphisms of $`C`
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.overEquivalence)}`Pseudofunctor.DescentData.overEquivalence`),
+compatibly with the functors from the fibre over $`S`
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompOverFunctorIso)}`Pseudofunctor.DescentData.toDescentDataCompOverFunctorIso`).
+The equivalence rests on the fact that a compatibility morphism of a descent datum for
+$`\operatorname{over}(F, U)`, over $`q : Y \longrightarrow S`, is unchanged when $`Y` is replaced by
+$`\operatorname{Over.mk}(S.\mathrm{hom} \circ q.\mathrm{left})` and the underlying morphisms of
+$`C` are kept fixed
+({forward (full := CategoryTheory.Pseudofunctor.DescentData.hom_eq_hom_homMk)}`Pseudofunctor.DescentData.hom_eq_hom_homMk`).
 
-Strong transformations and modifications restrict along the same functor, by the precomposition
-pseudofunctor `Pseudofunctor.precomp Cat (Over.forget U).op.toPseudofunctor` of
-`TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomp`: the restriction of `η : F ⟶ G` is
-the whiskering `(Over.forget U).op.toPseudofunctor.whiskerLeft η : F.over U ⟶ G.over U`, with the
-same components, and a modification restricts to the modification with the same components.
+Strong transformations and modifications restrict along the same functor, by the
+precomposition pseudofunctor
+$`\operatorname{Pseudofunctor.precomp}(\mathrm{Cat}, \operatorname{Over.forget}(U)^{\mathrm{op}})`
+of {module -checked}`TauCeti.CategoryTheory.Bicategory.FunctorBicategory.Precomp`: the restriction
+of $`\eta : F \longrightarrow G` is the whiskering
+$`\operatorname{whiskerLeft}(\operatorname{Over.forget}(U)^{\mathrm{op}}, \eta) : \operatorname{over}(F, U) \longrightarrow \operatorname{over}(G, U)`,
+with the same components, and a modification restricts to the modification with the same components.
 
-The descent data, prestacks and stacks used here are Mathlib's `Pseudofunctor.DescentData`,
-`Pseudofunctor.IsPrestack` and `Pseudofunctor.IsStack`, by Joël Riou and Christian Merten.
+The descent data, prestacks and stacks used here are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData`,
+{name (full := CategoryTheory.Pseudofunctor.IsPrestack)}`Pseudofunctor.IsPrestack` and
+{name (full := CategoryTheory.Pseudofunctor.IsStack)}`Pseudofunctor.IsStack`, by Joël Riou and
+Christian Merten.
 
 ## References
 
-* [Jean Giraud, *Cohomologie non abélienne*][giraud1971], for prestacks and stacks.
+* {cite "giraud1971"}[Jean Giraud, _Cohomologie non abélienne_], for prestacks and stacks.
 -/
 
 public section
@@ -61,9 +79,10 @@ namespace DescentData
 variable {ι : Type t} {S : Over U} {X : ι → Over U} (f : ∀ i, X i ⟶ S)
 
 variable {F f} in
-/-- A compatibility morphism of a descent datum for `F.over U`, over `q : Y ⟶ S`, is unchanged
-when `Y` is replaced by the object `Over.mk (q.left ≫ S.hom)`, which has the same underlying
-object, and the underlying morphisms `q.left`, `f₁.left` and `f₂.left` of `C` are kept fixed. -/
+/-- A compatibility morphism of a descent datum for {lean}`F.over U`, over
+$`q : Y \longrightarrow S`, is unchanged when {lean}`Y` is replaced by the object
+{lean}`Over.mk (q.left ≫ S.hom)`, which has the same underlying object, and the underlying morphisms
+{lean}`q.left`, {lean}`f₁.left` and {lean}`f₂.left` of {lean}`C` are kept fixed. -/
 lemma hom_eq_hom_homMk (D : (F.over U).DescentData f) ⦃Y : Over U⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄
     (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) :
     D.hom q f₁ f₂ hf₁ hf₂ = D.hom (Y := Over.mk (q.left ≫ S.hom)) (Over.homMk q.left)
@@ -77,10 +96,10 @@ lemma hom_eq_hom_homMk (D : (F.over U).DescentData f) ⦃Y : Over U⦄ (q : Y �
   -- the pullback along an identity.
   exact (pullHom_id (F := F) _).symm
 
-/-- The functor from descent data for `F.over U` relative to `f` to descent data for `F`
-relative to the underlying family `(f i).left`. It keeps the objects; over `q : Y ⟶ S.left`, the
-morphisms of the image are those of the given descent datum over the object
-`Over.mk (q ≫ S.hom)` of `Over U`. -/
+/-- The functor from descent data for {lean}`F.over U` relative to {lean}`f` to descent data for
+{lean}`F` relative to the underlying family {lean}`fun i ↦ (f i).left`. It keeps the objects; over
+$`q` from $`Y` to {lean}`S.left`, the morphisms of the image are those of the given descent datum
+over the object $`\operatorname{Over.mk}(S.\mathrm{hom} \circ q)` of {lean}`Over U`. -/
 @[expose, simps]
 def overFunctor : (F.over U).DescentData f ⥤ F.DescentData (fun i ↦ (f i).left) where
   obj D :=
@@ -105,9 +124,10 @@ def overFunctor : (F.over U).DescentData f ⥤ F.DescentData (fun i ↦ (f i).le
         (Over.homMk f₁ (by simp [← hf₁])) (Over.homMk f₂ (by simp [← hf₂])) (by ext; exact hf₁)
         (by ext; exact hf₂) }
 
-/-- The functor from descent data for `F` relative to the underlying family `(f i).left` to
-descent data for `F.over U` relative to `f`. It keeps the objects; over `q : Y ⟶ S` in `Over U`,
-the morphisms of the image are those of the given descent datum over `q.left`. -/
+/-- The functor from descent data for {lean}`F` relative to the underlying family
+{lean}`fun i ↦ (f i).left` to descent data for {lean}`F.over U` relative to {lean}`f`. It keeps the
+objects; over $`q : Y \longrightarrow S` in {lean}`Over U`, the morphisms of the image are those of
+the given descent datum over the {name}`CategoryTheory.CommaMorphism.left` component of $`q`. -/
 @[expose, simps]
 def overInverse : F.DescentData (fun i ↦ (f i).left) ⥤ (F.over U).DescentData f where
   obj D :=
@@ -130,10 +150,10 @@ def overInverse : F.DescentData (fun i ↦ (f i).left) ⥤ (F.over U).DescentDat
       comm _ q _ _ f₁ f₂ hf₁ hf₂ := φ.comm q.left f₁.left f₂.left
         (by rw [← hf₁, Over.comp_left]) (by rw [← hf₂, Over.comp_left]) }
 
-/-- Descent data for `F.over U` relative to a family `f` of morphisms of `Over U` are
-equivalent to descent data for `F` relative to the underlying family `(f i).left` of morphisms of
-`C`. Both functors keep the objects and the morphisms of descent data, and the unit and counit
-have identity components. -/
+/-- Descent data for {lean}`F.over U` relative to a family {lean}`f` of morphisms of {lean}`Over U`
+are equivalent to descent data for {lean}`F` relative to the underlying family
+{lean}`fun i ↦ (f i).left` of morphisms of {lean}`C`. Both functors keep the objects and the
+morphisms of descent data, and the unit and counit have identity components. -/
 @[expose, simps! functor inverse counitIso_hom_app_hom counitIso_inv_app_hom]
 def overEquivalence : (F.over U).DescentData f ≌ F.DescentData (fun i ↦ (f i).left) where
   functor := overFunctor F f
@@ -155,21 +175,21 @@ def overEquivalence : (F.over U).DescentData f ≌ F.DescentData (fun i ↦ (f i
     ext
     exact Category.id_comp _
 
-/-- The unit of `overEquivalence` has identity components. -/
+/-- The unit of {name}`overEquivalence` has identity components. -/
 @[simp]
 lemma overEquivalence_unitIso_hom_app_hom (D : (F.over U).DescentData f) (i : ι) :
     ((overEquivalence F f).unitIso.hom.app D).hom i = 𝟙 (D.obj i) :=
   rfl
 
-/-- The inverse of the unit of `overEquivalence` has identity components. -/
+/-- The inverse of the unit of {name}`overEquivalence` has identity components. -/
 @[simp]
 lemma overEquivalence_unitIso_inv_app_hom (D : (F.over U).DescentData f) (i : ι) :
     ((overEquivalence F f).unitIso.inv.app D).hom i = 𝟙 (D.obj i) :=
   rfl
 
-/-- Pulling back an object of `F` over `S.left` along the family `f`, then passing to descent
-data for `F`, is pulling it back along the underlying family of `f`. The isomorphism has identity
-components. -/
+/-- Pulling back an object of {lean}`F` over {lean}`S.left` along the family {lean}`f`, then passing
+to descent data for {lean}`F`, is pulling it back along the underlying family of {lean}`f`. The
+isomorphism has identity components. -/
 @[expose]
 def toDescentDataCompOverFunctorIso :
     (F.over U).toDescentData f ⋙ overFunctor F f ≅ F.toDescentData (fun i ↦ (f i).left) :=
@@ -195,14 +215,15 @@ def toDescentDataCompOverFunctorIso :
       ext
       exact (Category.comp_id _).trans (Category.id_comp _).symm)
 
-/-- The isomorphism `toDescentDataCompOverFunctorIso` has identity components. -/
+/-- The isomorphism {name}`toDescentDataCompOverFunctorIso` has identity components. -/
 @[simp]
 lemma toDescentDataCompOverFunctorIso_hom_app_hom (M : (F.over U).obj (.mk (op S))) (i : ι) :
     ((toDescentDataCompOverFunctorIso F f).hom.app M).hom i =
       𝟙 (((F.over U).map (f i).op.toLoc).toFunctor.obj M) :=
   rfl
 
-/-- The inverse of the isomorphism `toDescentDataCompOverFunctorIso` has identity components. -/
+/-- The inverse of the isomorphism {name}`toDescentDataCompOverFunctorIso` has identity components.
+-/
 @[simp]
 lemma toDescentDataCompOverFunctorIso_inv_app_hom (M : (F.over U).obj (.mk (op S))) (i : ι) :
     ((toDescentDataCompOverFunctorIso F f).inv.app M).hom i =
@@ -213,7 +234,8 @@ end DescentData
 
 variable (U) (J : GrothendieckTopology C)
 
-/-- The restriction to `Over U` of a prestack for `J` is a prestack for `J.over U`. -/
+/-- The restriction to {lean}`Over U` of a prestack for {lean}`J` is a prestack for
+{lean}`J.over U`. -/
 instance isPrestack_over [F.IsPrestack J] : (F.over U).IsPrestack (J.over U) :=
   .of_isPrestackFor fun _ R hR ↦ by
     rw [isPrestackFor_iff]
@@ -222,7 +244,7 @@ instance isPrestack_over [F.IsPrestack J] : (F.over U).IsPrestack (J.over U) :=
     exact ⟨((F.fullyFaithfulToDescentData _ hR').comp e.fullyFaithfulInverse).ofIso
       (DescentData.toDescentDataCompOverFunctorIso F _).symm.compInverseIso⟩
 
-/-- The restriction to `Over U` of a stack for `J` is a stack for `J.over U`. -/
+/-- The restriction to {lean}`Over U` of a stack for {lean}`J` is a stack for {lean}`J.over U`. -/
 instance isStack_over [F.IsStack J] : (F.over U).IsStack (J.over U) where
   essSurj_of_sieve R hR := by
     have hR' := (J.ofArrows_mem_over_iff _ _).1 (by rwa [Sieve.ofArrows_category])

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Equivalence
 public import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Linear hom spaces of ideal quotients
 
@@ -23,11 +25,11 @@ and the equivalences they induce, remain linear after taking ideal quotients.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Chapter IV, Section 1.
 
-The hom-space equivalence uses Mathlib's `LinearMap.quotKerEquivOfSurjective`, applied to
-the quotient functor's `Functor.mapLinearMap`.
+The hom-space equivalence uses Mathlib's {name}`LinearMap.quotKerEquivOfSurjective`, applied to
+the quotient functor's {name (full := CategoryTheory.Functor.mapLinearMap)}`Functor.mapLinearMap`.
 -/
 
 public section
@@ -66,7 +68,7 @@ theorem ker_quotientFunctor_mapLinearMap (I : MorphismIdeal C) (X Y : C) :
 variable [Linear R D]
 
 /-- The containment of ideals is exactly the containment required to map their hom-space
-quotients using Mathlib's `Submodule.mapQ`. -/
+quotients using Mathlib's {name}`Submodule.mapQ`. -/
 theorem homSubmodule_le_comap (I : MorphismIdeal C) (J : MorphismIdeal D) (F : C ⥤ D)
     [F.Additive] [F.Linear R] (hF : I ≤ J.comap F) {X Y : C} :
     I.homSubmodule R X Y ≤

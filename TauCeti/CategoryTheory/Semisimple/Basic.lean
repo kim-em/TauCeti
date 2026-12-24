@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import TauCeti.CategoryTheory.Abelian.Injective.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 public import TauCeti.CategoryTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite semisimple categories
@@ -27,36 +30,38 @@ finite-dimensionality of morphism spaces are separate hypotheses when they are n
 
 ## Main results
 
-* `TauCeti.IsFiniteSemisimpleCategory`: every object is a finite biproduct of simple objects.
-* `TauCeti.IsFiniteSemisimpleCategory.SimpleDecomp`,
-  `TauCeti.IsFiniteSemisimpleCategory.chosenSimpleDecomp`,
-  `TauCeti.IsFiniteSemisimpleCategory.chosenSimpleIndex`,
-  `TauCeti.IsFiniteSemisimpleCategory.chosenSimpleFamily`, and
-  `TauCeti.IsFiniteSemisimpleCategory.chosenSimpleIso`: the chosen finite biproduct decomposition
-  of an object into simple objects.
-* `TauCeti.IsFiniteSemisimpleCategory.of_equivalence`: transport finite semisimplicity across an
-  equivalence.
-* `TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_of_isZero`,
-  `TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_of_simple` and
-  `TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_biprod`: zero objects and simple
-  objects are finite biproducts of simple objects, and such decompositions combine along `⊞`.
-* `TauCeti.isSplitMono_of_nonzero_from_simple` and `TauCeti.isSplitEpi_of_nonzero_to_simple`: a
-  nonzero morphism out of (resp. into) a simple object is a split monomorphism (resp. split
-  epimorphism).
-* `TauCeti.exists_nonzero_from_simple_iff_exists_nonzero_to_simple`: a simple object maps
-  nontrivially to an object exactly when the object maps nontrivially to it.
-* `TauCeti.exists_simple_hom_ne_zero`: a nonzero object of a finite semisimple category receives
-  a nonzero morphism from a simple object.
-* `TauCeti.IsFiniteSemisimpleCategory.injective`: every object of a finite semisimple category is
-  injective.
-* `TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`: every monomorphism of a finite
-  semisimple category splits.
-* `CategoryTheory.Functor.hom_ext_of_simple`: a morphism out of the image of an object under an
-  additive functor is determined by its composites with the images of morphisms from simple
+* {forward}`TauCeti.IsFiniteSemisimpleCategory`: every object is a finite biproduct of simple
   objects.
-* `TauCeti.exists_simple_isSplitMono_comp_of_ne_zero`: a nonzero morphism is a split
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.SimpleDecomp`,
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.chosenSimpleDecomp`,
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.chosenSimpleIndex`,
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.chosenSimpleFamily`, and
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.chosenSimpleIso`: the chosen finite biproduct
+  decomposition of an object into simple objects.
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.of_equivalence`: transport finite semisimplicity
+  across an equivalence.
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_of_isZero`,
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_of_simple` and
+  {forward}`TauCeti.IsFiniteSemisimpleCategory.exists_biproduct_simples_biprod`: zero objects and
+  simple objects are finite biproducts of simple objects, and such decompositions combine along
+  $`\boxplus`.
+* {forward}`TauCeti.isSplitMono_of_nonzero_from_simple` and
+  {forward}`TauCeti.isSplitEpi_of_nonzero_to_simple`: a nonzero morphism out of (resp. into) a
+  simple object is a split monomorphism (resp. split epimorphism).
+* {forward}`TauCeti.exists_nonzero_from_simple_iff_exists_nonzero_to_simple`: a simple object maps
+  nontrivially to an object exactly when the object maps nontrivially to it.
+* {forward}`TauCeti.exists_simple_hom_ne_zero`: a nonzero object of a finite semisimple category
+  receives a nonzero morphism from a simple object.
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.injective`: every object of a finite semisimple
+  category is injective.
+* {forward}`TauCeti.IsFiniteSemisimpleCategory.splitMonoCategory`: every monomorphism of a finite
+  semisimple category splits.
+* {forward}`CategoryTheory.Functor.hom_ext_of_simple`: a morphism out of the image of an object
+  under an additive functor is determined by its composites with the images of morphisms from simple
+  objects.
+* {forward}`TauCeti.exists_simple_isSplitMono_comp_of_ne_zero`: a nonzero morphism is a split
   monomorphism after precomposition with some nonzero morphism from a simple object.
-* `TauCeti.natTrans_ext_of_simple`: a natural transformation out of an additive functor is
+* {forward}`TauCeti.natTrans_ext_of_simple`: a natural transformation out of an additive functor is
   determined by its components at the simple objects.
 -/
 
@@ -123,8 +128,8 @@ theorem exists_biproduct_simples_of_simple (X : C) [Simple X] :
   ⟨Unit, inferInstance, fun _ ↦ X, fun _ ↦ inferInstance, inferInstance,
     ⟨(biproductUniqueIso fun _ : Unit ↦ X).symm⟩⟩
 
-/-- Decompositions of `X` and `Y` into finite biproducts of simple objects combine to one of
-`X ⊞ Y`. -/
+/-- Decompositions of {lean}`X` and {lean}`Y` into finite biproducts of simple objects combine to
+one of {lean}`X ⊞ Y`. -/
 theorem exists_biproduct_simples_biprod {X Y : C} [HasBinaryBiproduct X Y]
     (hX : ∃ (ι : Type) (_ : Fintype ι) (f : ι → C) (_ : ∀ i, Simple (f i)) (_ : HasBiproduct f),
       Nonempty (X ≅ ⨁ f))
@@ -208,14 +213,16 @@ structure SimpleDecomp (Y : C) where
   fintype : Fintype index
   /-- Family of objects indexing the biproduct summands. -/
   family : index → C
-  /-- Simplicity witness for each summand in `family`. -/
+  /-- Simplicity witness for each summand in
+  {name (full := TauCeti.IsFiniteSemisimpleCategory.SimpleDecomp.family)}`family`. -/
   simple : ∀ i, Simple (family i)
-  /-- Existence witness for the biproduct of `family`. -/
+  /-- Existence witness for the biproduct of
+  {name (full := TauCeti.IsFiniteSemisimpleCategory.SimpleDecomp.family)}`family`. -/
   hasBiproduct : HasBiproduct family
-  /-- Isomorphism between `Y` and `⨁ family`. -/
+  /-- Isomorphism between {lean}`Y` and $`\bigoplus_i \operatorname{family}(i)`. -/
   iso : Y ≅ ⨁ family
 
-/-- Opaque chosen finite simple biproduct decomposition of `Y`. -/
+/-- Opaque chosen finite simple biproduct decomposition of {lean}`Y`. -/
 def chosenSimpleDecomp (Y : C) : SimpleDecomp Y :=
   let h := exists_biproduct_simples Y
   ⟨h.choose, h.choose_spec.choose, h.choose_spec.choose_spec.choose,
@@ -223,14 +230,14 @@ def chosenSimpleDecomp (Y : C) : SimpleDecomp Y :=
     h.choose_spec.choose_spec.choose_spec.choose_spec.choose,
     h.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.some⟩
 
-/-- Index type of the chosen simple biproduct decomposition of `Y`. -/
+/-- Index type of the chosen simple biproduct decomposition of {lean}`Y`. -/
 @[expose] def chosenSimpleIndex (Y : C) : Type :=
   (chosenSimpleDecomp Y).index
 
 instance (Y : C) : Fintype (chosenSimpleIndex Y) :=
   (chosenSimpleDecomp Y).fintype
 
-/-- Family of simple objects in the chosen biproduct decomposition of `Y`. -/
+/-- Family of simple objects in the chosen biproduct decomposition of {lean}`Y`. -/
 def chosenSimpleFamily (Y : C) : chosenSimpleIndex Y → C :=
   (chosenSimpleDecomp Y).family
 
@@ -240,8 +247,8 @@ instance (Y : C) (i : chosenSimpleIndex Y) : Simple (chosenSimpleFamily Y i) :=
 instance (Y : C) : HasBiproduct (chosenSimpleFamily Y) :=
   (chosenSimpleDecomp Y).hasBiproduct
 
-/-- Isomorphism `Y ≅ ⨁ chosenSimpleFamily Y` of the chosen simple biproduct decomposition of
-`Y`. -/
+/-- Isomorphism {lean}`Y ≅ ⨁ chosenSimpleFamily Y` of the chosen simple biproduct decomposition of
+{lean}`Y`. -/
 def chosenSimpleIso (Y : C) : Y ≅ ⨁ chosenSimpleFamily Y :=
   (chosenSimpleDecomp Y).iso
 
@@ -263,8 +270,9 @@ instance splitMonoCategory : SplitMonoCategory C :=
 end IsFiniteSemisimpleCategory
 
 /-- In a finite semisimple category, the images under an additive functor of the morphisms from
-simple objects into `X` are jointly epimorphic: two morphisms out of `F.obj X` agreeing after
-precomposition with every `F.map s`, for `s : S ⟶ X` with `S` simple, are equal. -/
+simple objects into {lean}`X` are jointly epimorphic: two morphisms out of {lean}`F.obj X` agreeing
+after precomposition with every {lean}`F.map` applied to $`s`, for $`s : S \longrightarrow X` with
+$`S` simple, are equal. -/
 theorem _root_.CategoryTheory.Functor.hom_ext_of_simple {C : Type u} [Category.{v} C] [Abelian C]
     [IsFiniteSemisimpleCategory C] {D : Type u'} [Category.{v'} D] [Preadditive D]
     (F : C ⥤ D) [F.Additive] {X : C} {Z : D} {f g : F.obj X ⟶ Z}
@@ -280,9 +288,9 @@ theorem _root_.CategoryTheory.Functor.hom_ext_of_simple {C : Type u} [Category.{
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [F.map_comp, Category.assoc, Category.assoc, h]
 
-/-- In a finite semisimple category, a nonzero morphism `f : X ⟶ Y` stays nonzero on some simple
-object mapping to `X`: there is a nonzero `a : S ⟶ X` with `S` simple and `a ≫ f` a split
-monomorphism. -/
+/-- In a finite semisimple category, a nonzero morphism $`f : X \longrightarrow Y` stays nonzero on
+some simple object mapping to {lean}`X`: there is a nonzero $`a : S \longrightarrow X` with $`S`
+simple and $`a \gg f` a split monomorphism. -/
 theorem exists_simple_isSplitMono_comp_of_ne_zero {C : Type u} [Category.{v} C] [Abelian C]
     [IsFiniteSemisimpleCategory C] {X Y : C} {f : X ⟶ Y} (hf : f ≠ 0) :
     ∃ (S : C) (_ : Simple S) (a : S ⟶ X), a ≠ 0 ∧ IsSplitMono (a ≫ f) := by

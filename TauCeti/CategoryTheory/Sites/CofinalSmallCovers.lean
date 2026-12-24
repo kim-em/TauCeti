@@ -9,42 +9,48 @@ public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.ShrinkYoneda
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafification of presheaves of small sets on large sites
 
-Let `(C, J)` be a site with objects in `Type u` and morphisms in `Type v`. Presheaves with values in
-`Type (max u v)` always have a sheafification, but presheaves with values in a smaller universe
-`Type w` need not: the plus construction takes a colimit over all covering sieves. We say that `J`
-*has cofinal `w`-small covers* (`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers`) if
-every object `X` has a `w`-small family of morphisms to `X` such that, for every covering sieve `R`
-of `X`, the members of the family that lie in `R` generate a covering sieve. The big étale and fppf
-sites of a scheme in `Scheme.{u}` have cofinal `u`-small covers. This property can fail for big fpqc
-sites.
+Let $`(C, J)` be a site with objects in {forward_lean}`Type u` and morphisms in
+{forward_lean}`Type v`. Presheaves with values in {forward_lean}`Type (max u v)` always have a
+sheafification, but presheaves with values in a smaller universe {forward_lean}`Type w` need not:
+the plus construction takes a colimit over all covering sieves. We say that $`J` _has cofinal
+$`w`-small covers_ ({forward}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers`) if every
+object $`X` has a $`w`-small family of morphisms to $`X` such that, for every covering sieve $`R` of
+$`X`, the members of the family that lie in $`R` generate a covering sieve. The big étale and fppf
+sites of a scheme in $`\operatorname{Scheme}_u` have cofinal $`u`-small covers. This property can
+fail for big fpqc sites.
 
-Under this condition, presheaves with values in `Type w` have a left exact sheafification, and the
-morphisms that it inverts are the locally bijective ones. The sheafification is the one in
-`Type (max u v w)`: a section `s` of it over `X` is determined by the sections of the presheaf on
-the members of the family that represent the restrictions of `s`, so these sections form a
-`w`-small set.
+Under this condition, presheaves with values in {forward_lean}`Type w` have a left exact
+sheafification, and the morphisms that it inverts are the locally bijective ones. The sheafification
+is the one in {forward_lean}`Type (max u v w)`: a section $`s` of it over $`X` is determined by the
+sections of the presheaf on the members of the family that represent the restrictions of $`s`, so
+these sections form a $`w`-small set.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers`: every object has a `w`-small family
-  of morphisms that generates a cofinal set of covering sieves.
-* `CategoryTheory.GrothendieckTopology.hasCofinalSmallCovers_over`: the property passes to slices.
-* `CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.small_obj`: a separated presheaf with a
-  locally surjective morphism from a presheaf with `w`-small sections has `w`-small sections.
-* `CategoryTheory.Sheaf.essImage_sheafCompose_uliftFunctor_iff`: a sheaf of types comes from a
-  smaller universe if and only if its sections are small.
-* `CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.hasSheafify` and
-  `CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.wEqualsLocallyBijective`: the
-  sheafification of presheaves with values in `Type w`. The universe lift preserves it
-  (`HasCofinalSmallCovers.preservesSheafification_uliftFunctor`).
+* {forward}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers`: every object has a
+  $`w`-small family of morphisms that generates a cofinal set of covering sieves.
+* {forward}`CategoryTheory.GrothendieckTopology.hasCofinalSmallCovers_over`: the property passes to
+  slices.
+* {forward}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.small_obj`: a separated
+  presheaf with a locally surjective morphism from a presheaf with $`w`-small sections has
+  $`w`-small sections.
+* {forward}`CategoryTheory.Sheaf.essImage_sheafCompose_uliftFunctor_iff`: a sheaf of types comes
+  from a smaller universe if and only if its sections are small.
+* {forward}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.hasSheafify` and
+  {forward}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.wEqualsLocallyBijective`: the
+  sheafification of presheaves with values in {forward_lean}`Type w`. The universe lift preserves it
+  ({forward (full := CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers.preservesSheafification_uliftFunctor)}`HasCofinalSmallCovers.preservesSheafification_uliftFunctor`).
 
 ## References
 
-* W. C. Waterhouse, *Basically bounded functors and flat sheaves*, Pacific J. Math. 57 (1975), for
+* W. C. Waterhouse, _Basically bounded functors and flat sheaves_, Pacific J. Math. 57 (1975), for
   a presheaf without fpqc sheafification.
 -/
 
@@ -59,8 +65,8 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 variable {J} in
-/-- A sheaf of types comes from a sheaf with values in the smaller universe `Type w` if and only if
-its sections are `w`-small. -/
+/-- A sheaf of types comes from a sheaf with values in the smaller universe {lean}`Type w` if and
+only if its sections are $`w`-small. -/
 theorem Sheaf.essImage_sheafCompose_uliftFunctor_iff (F : Sheaf J (Type (max w w'))) :
     (sheafCompose J uliftFunctor.{w', w}).essImage F ↔ ∀ X, Small.{w} (F.obj.obj X) := by
   refine ⟨fun ⟨G, ⟨e⟩⟩ X ↦ ?_, fun _ ↦ ?_⟩
@@ -75,14 +81,14 @@ theorem Sheaf.essImage_sheafCompose_uliftFunctor_iff (F : Sheaf J (Type (max w w
 
 namespace GrothendieckTopology
 
-/-- The Grothendieck topology `J` has cofinal `w`-small covers if every object `X` has a family of
-morphisms to `X`, indexed by a type in `Type w`, such that for every covering sieve `R` of `X` the
-members of the family that lie in `R` generate a covering sieve. -/
+/-- The Grothendieck topology {lean}`J` has cofinal $`w`-small covers if every object $`X` has a
+family of morphisms to $`X`, indexed by a type in {lean}`Type w`, such that for every covering sieve
+$`R` of $`X` the members of the family that lie in $`R` generate a covering sieve. -/
 class HasCofinalSmallCovers : Prop where
   exists_ofArrows_mem (X : C) : ∃ (ι : Type w) (Y : ι → C) (f : ∀ i, Y i ⟶ X), ∀ R ∈ J X,
     Sieve.ofArrows (fun i : { i // R (f i) } ↦ Y i) (fun i ↦ f i) ∈ J X
 
-/-- If `J` has cofinal `w`-small covers, so have its slices. -/
+/-- If {lean}`J` has cofinal $`w`-small covers, so have its slices. -/
 instance hasCofinalSmallCovers_over [HasCofinalSmallCovers.{w} J] (U : C) :
     HasCofinalSmallCovers.{w} (J.over U) where
   exists_ofArrows_mem (X : Over U) := by
@@ -93,8 +99,9 @@ instance hasCofinalSmallCovers_over [HasCofinalSmallCovers.{w} J] (U : C) :
     rw [mem_over_iff, Sieve.overEquiv_ofArrows]
     exact h R hR
 
-/-- If `J` has cofinal `w`-small covers and `φ : P ⟶ F` is a locally surjective morphism to a
-separated presheaf, then `F` has `w`-small sections when `P` has. -/
+/-- If {lean}`J` has cofinal $`w`-small covers and $`\varphi : P \longrightarrow F` is a locally
+surjective morphism to a separated presheaf, then {lean}`F` has $`w`-small sections when {lean}`P`
+has. -/
 theorem HasCofinalSmallCovers.small_obj [HasCofinalSmallCovers.{w} J] {P F : Cᵒᵖ ⥤ Type w'}
     (φ : P ⟶ F) [Presheaf.IsLocallySurjective J φ] (hF : Presieve.IsSeparated J F)
     [∀ X, Small.{w} (P.obj X)] (X : Cᵒᵖ) : Small.{w} (F.obj X) := by
@@ -112,8 +119,8 @@ namespace HasCofinalSmallCovers
 
 variable [HasCofinalSmallCovers.{w} J]
 
-/-- The sheafification in `Type (max w v u)` of a presheaf with values in `Type w` comes from a
-sheaf with values in `Type w`. -/
+/-- The sheafification in {lean}`Type (max w v u)` of a presheaf with values in {lean}`Type w` comes
+from a sheaf with values in {lean}`Type w`. -/
 private theorem essImage_presheafToSheaf (P : Cᵒᵖ ⥤ Type w) :
     (sheafCompose J uliftFunctor.{max v u, w}).essImage
       ((presheafToSheaf J (Type (max w v u))).obj (P ⋙ uliftFunctor.{max v u})) := by
@@ -123,30 +130,31 @@ private theorem essImage_presheafToSheaf (P : Cᵒᵖ ⥤ Type w) :
     small_obj.{w} J (CategoryTheory.toSheafify J (P ⋙ uliftFunctor.{max v u}))
       ((isSheaf_iff_isSheaf_of_type J _).1 (presheafToSheaf J _ |>.obj _).property).isSeparated
 
-/-- The sheafification functor for presheaves with values in `Type w`, obtained from the one in
-`Type (max w v u)`. -/
+/-- The sheafification functor for presheaves with values in {lean}`Type w`, obtained from the one
+in {lean}`Type (max w v u)`. -/
 private noncomputable def sheafification : (Cᵒᵖ ⥤ Type w) ⥤ Sheaf J (Type w) :=
   Functor.essImage.liftFunctor
     ((Functor.whiskeringRight _ _ _).obj uliftFunctor.{max v u, w} ⋙
       presheafToSheaf J (Type (max w v u)))
     (sheafCompose J uliftFunctor.{max v u, w}) (essImage_presheafToSheaf J)
 
-/-- `sheafification J` is the sheafification in `Type (max w v u)`, up to the universe lift. -/
+/-- {lean}`sheafification J` is the sheafification in {lean}`Type (max w v u)`, up to the universe
+lift. -/
 private noncomputable def sheafificationCompIso :
     sheafification J ⋙ sheafCompose J uliftFunctor.{max v u, w} ≅
       (Functor.whiskeringRight _ _ _).obj uliftFunctor.{max v u, w} ⋙
         presheafToSheaf J (Type (max w v u)) :=
   Functor.essImage.liftFunctorCompIso _ _ _
 
-/-- `sheafification J` is left adjoint to the inclusion of sheaves, as the universe lifts are fully
-faithful. -/
+/-- {lean}`sheafification J` is left adjoint to the inclusion of sheaves, as the universe lifts are
+fully faithful. -/
 private noncomputable def adjunction : sheafification.{w} J ⊣ sheafToPresheaf J (Type w) :=
   (sheafificationAdjunction J (Type (max w v u))).restrictFullyFaithful
     (fullyFaithfulULiftFunctor.whiskeringRight _) (.ofFullyFaithful _)
     (sheafificationCompIso J).symm (Iso.refl _)
 
-/-- If `J` has cofinal `w`-small covers, presheaves with values in `Type w` have a left exact
-sheafification. -/
+/-- If {lean}`J` has cofinal $`w`-small covers, presheaves with values in {lean}`Type w` have a left
+exact sheafification. -/
 instance hasSheafify : HasSheafify J (Type w) :=
   have : PreservesFiniteLimits (sheafification.{w} J ⋙ sheafCompose J uliftFunctor.{max v u, w}) :=
     preservesFiniteLimits_of_natIso (sheafificationCompIso J).symm
@@ -154,8 +162,9 @@ instance hasSheafify : HasSheafify J (Type w) :=
     (sheafCompose J uliftFunctor.{max v u, w})
   .mk' J _ (adjunction J)
 
-/-- If `J` has cofinal `w`-small covers, a morphism of presheaves with values in `Type w` becomes an
-isomorphism after sheafification if and only if it is locally bijective. -/
+/-- If {lean}`J` has cofinal $`w`-small covers, a morphism of presheaves with values in
+{lean}`Type w` becomes an isomorphism after sheafification if and only if it is locally bijective.
+-/
 instance wEqualsLocallyBijective : J.WEqualsLocallyBijective (Type w) where
   iff f := by
     rw [← Presheaf.isLocallyInjective_whiskerRight_uliftFunctor_iff.{w, max v u},
@@ -166,8 +175,8 @@ instance wEqualsLocallyBijective : J.WEqualsLocallyBijective (Type w) where
       ← isIso_iff_of_reflects_iso _ (sheafCompose J uliftFunctor.{max v u, w})]
     exact NatIso.isIso_map_iff (sheafificationCompIso J) f
 
-/-- If `J` has cofinal `w`-small covers, the universe lift from `Type w` to `Type (max w v u)`
-preserves sheafification. -/
+/-- If {lean}`J` has cofinal $`w`-small covers, the universe lift from {lean}`Type w` to
+{lean}`Type (max w v u)` preserves sheafification. -/
 instance preservesSheafification_uliftFunctor :
     J.PreservesSheafification uliftFunctor.{max v u, w} where
   le P Q f hf := by

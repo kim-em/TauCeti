@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Quotient.Monoidal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braiding on quotients by monoidal relations
@@ -18,7 +21,7 @@ original hexagons. No faithfulness of the quotient functor is required.
 
 The quotient functor is braided. A lax braided or braided functor identifying related morphisms
 factors as a lax braided or braided functor through the quotient, using the existing monoidal
-structure on `CategoryTheory.Quotient.lift`. Symmetry also descends when the original braiding
+structure on {name}`CategoryTheory.Quotient.lift`. Symmetry also descends when the original braiding
 is symmetric.
 
 In particular, these constructions give the descended braiding for quotients by tensor ideals,
@@ -26,22 +29,24 @@ including quotients of braided diagram categories by negligible morphisms.
 
 ## Main results
 
-* `CategoryTheory.Quotient.braidedCategory` and `CategoryTheory.Quotient.symmetricCategory`:
-  braided and symmetric structures descend through monoidal relations.
-* `CategoryTheory.Quotient.braiding_hom` and `CategoryTheory.Quotient.braiding_inv`:
-  the braiding and its inverse on classes are the images of the original morphisms.
-* `CategoryTheory.Quotient.functorBraided`: the quotient functor is braided.
-* `CategoryTheory.Quotient.liftLaxBraided` and `CategoryTheory.Quotient.liftBraided`: a lax
-  braided or braided functor identifying related morphisms factors through a lax braided or
-  braided functor.
+* {forward}`CategoryTheory.Quotient.braidedCategory` and
+  {forward}`CategoryTheory.Quotient.symmetricCategory`: braided and symmetric structures descend
+  through monoidal relations.
+* {forward}`CategoryTheory.Quotient.braiding_hom` and
+  {forward}`CategoryTheory.Quotient.braiding_inv`: the braiding and its inverse on classes are the
+  images of the original morphisms.
+* {forward}`CategoryTheory.Quotient.functorBraided`: the quotient functor is braided.
+* {forward}`CategoryTheory.Quotient.liftLaxBraided` and
+  {forward}`CategoryTheory.Quotient.liftBraided`: a lax braided or braided functor identifying
+  related morphisms factors through a lax braided or braided functor.
 
 ## References
 
 For the application to tensor ideals:
 
-* J. W. Barrett and B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375.
-* F. M. Goodman and H. Wenzl, *Ideals in the Temperley–Lieb category*, appendix to
-  M. H. Freedman, *A magnetic model with a possible Chern–Simons phase*, Comm. Math. Phys. 234
+* J. W. Barrett and B. W. Westbury, _Spherical categories_, Adv. Math. 143 (1999), 357–375.
+* F. M. Goodman and H. Wenzl, _Ideals in the Temperley–Lieb category_, appendix to
+  M. H. Freedman, _A magnetic model with a possible Chern–Simons phase_, Comm. Math. Phys. 234
   (2003), 129–183.
 -/
 

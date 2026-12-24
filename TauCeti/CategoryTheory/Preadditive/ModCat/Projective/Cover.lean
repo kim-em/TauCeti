@@ -10,45 +10,48 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
 public import TauCeti.CategoryTheory.Projective.Cover
 import TauCeti.CategoryTheory.Preadditive.Projective.Cover
 import TauCeti.Order.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective covers of modules from covers of their simple quotients
 
-Let `M` be a module over a preadditive category whose submodule lattice has a compact top
-element, for instance a finitely generated module. If every simple quotient `M ⧸ N` of `M` has a
-projective cover, then so does `M`, and its source is a finite biproduct of covers of simple
-quotients of `M`, which have local endomorphism rings
-(`TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`).
+Let $`M` be a module over a preadditive category whose submodule lattice has a compact top
+element, for instance a finitely generated module. If every simple quotient $`M / N` of $`M` has a
+projective cover, then so does $`M`, and its source is a finite biproduct of covers of simple
+quotients of $`M`, which have local endomorphism rings
+({forward}`TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`).
 
 This is the categorical form of the construction behind the characterization of semiperfect rings
 by projective covers, and it is the input to the same characterization of semiperfect preadditive
-categories in `TauCeti/CategoryTheory/Preadditive/ModCat/Semiperfect.lean`.
+categories in {module -checked}`TauCeti.CategoryTheory.Preadditive.ModCat.Semiperfect`.
 
 ## The construction
 
-* **Generation.** The images of maps `P → M` lifting covers `P → M ⧸ N` of simple quotients
-  generate `M`: otherwise they lie in a maximal submodule `L`, and the lift of the cover of
-  `M ⧸ L` would vanish. As `⊤` is compact, an irredundant finite family of these images, the
-  images of lifts `fᵢ : Pᵢ → M`, generates `M`
-  (`IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`).
-* **Essentiality.** Let `Vᵢ` be the sum of the images of the `fⱼ` with `j ≠ i`. By irredundancy
-  `M ⧸ Vᵢ ≠ 0`, so `Pᵢ → M ⧸ Vᵢ` is a nonzero epimorphism from a projective module with local
-  endomorphism ring, hence a projective cover. The sum `f : ⨁ Pᵢ → M` of the lifts, followed by
-  the map `M → ⨁ (M ⧸ Vᵢ)`, is the biproduct of these covers, which is a projective cover
-  (`TauCeti.isEssentialEpi_biproduct_map`); hence `f` is essential
-  (`TauCeti.IsEssentialEpi.of_comp`).
+* *Generation.* The images of maps $`P \to M` lifting covers $`P \to M / N` of simple quotients
+  generate $`M`: otherwise they lie in a maximal submodule $`L`, and the lift of the cover of
+  $`M / L` would vanish. As $`\top` is compact, an irredundant finite family of these images, the
+  images of lifts $`f_i : P_i \to M`, generates $`M`
+  ({name}`IsCompactElement.exists_fin_iSup_eq_of_sSup_eq`).
+* *Essentiality.* Let $`V_i` be the sum of the images of the $`f_j` with $`j \ne i`. By irredundancy
+  $`M / V_i \ne 0`, so $`P_i \to M / V_i` is a nonzero epimorphism from a projective module with
+  local endomorphism ring, hence a projective cover. The sum $`f : \bigoplus P_i \to M` of the
+  lifts, followed by the map $`M \to \bigoplus (M / V_i)`, is the biproduct of these covers, which
+  is a projective cover ({name}`TauCeti.isEssentialEpi_biproduct_map`); hence $`f` is essential
+  ({name}`TauCeti.IsEssentialEpi.of_comp`).
 
 ## Main results
 
-* `TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`: a module with compact
-  top submodule whose simple quotients have projective covers has a projective cover by a finite
-  biproduct of projective modules with local endomorphism rings.
+* {forward}`TauCeti.ModCat.exists_isEssentialEpi_biproduct_of_isCompactElement_top`: a module with
+  compact top submodule whose simple quotients have projective covers has a projective cover by a
+  finite biproduct of projective modules with local endomorphism rings.
 
 ## References
 
-* R. Wisbauer, *Foundations of Module and Ring Theory*, Gordon and Breach (1991), 18.5(1), proof
+* R. Wisbauer, _Foundations of Module and Ring Theory_, Gordon and Breach (1991), 18.5(1), proof
   of (c) ⇒ (a) (the generation argument: a trace contained in a maximal submodule).
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. **33** (2015),
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. *33* (2015),
   535–549, Lemmas 3.1, 3.2 and Proposition 4.1.
 -/
 
@@ -62,14 +65,15 @@ namespace TauCeti.ModCat
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {M : ModCat.{w} C}
 
-/-- The images of the lifts to `M` of projective covers of the simple quotients of `M`. -/
+/-- The images of the lifts to {lean}`M` of projective covers of the simple quotients of {lean}`M`.
+-/
 private def coverImages (M : ModCat.{w} C) : Set (Submodule M) :=
   {U | ∃ (N : Submodule M) (_ : IsCoatom N) (P : ModCat.{w} C) (p : P ⟶ cokernel N.ι)
     (f : P ⟶ M), Projective P ∧ IsEssentialEpi p ∧ f ≫ cokernel.π N.ι = p ∧
       Submodule.range f = U}
 
-/-- If the simple quotients of `M` have projective covers, the images of their lifts generate
-`M`. -/
+/-- If the simple quotients of {lean}`M` have projective covers, the images of their lifts generate
+{lean}`M`. -/
 private theorem sSup_coverImages (hM : IsCompactElement (⊤ : Submodule M))
     (h : ∀ N : Submodule M, IsCoatom N → HasProjectiveCover (cokernel N.ι)) :
     sSup (coverImages M) = ⊤ := by
@@ -88,10 +92,10 @@ private theorem sSup_coverImages (hM : IsCompactElement (⊤ : Submodule M))
   rw [← hfp]
   exact Submodule.comp_cokernel_π_eq_zero_of_range_le hfL
 
-/-- **Projective covers from covers of simple quotients.** If the top submodule of `M` is compact,
-for instance if `M` is finitely generated, and every simple quotient `M ⧸ N` of `M` has a
-projective cover, then `M` has a projective cover whose source is a finite biproduct of projective
-modules with local endomorphism rings. -/
+/-- *Projective covers from covers of simple quotients.* If the top submodule of {lean}`M` is
+compact, for instance if {lean}`M` is finitely generated, and every simple quotient $`M / N` of
+{lean}`M` has a projective cover, then {lean}`M` has a projective cover whose source is a finite
+biproduct of projective modules with local endomorphism rings. -/
 theorem exists_isEssentialEpi_biproduct_of_isCompactElement_top
     (hM : IsCompactElement (⊤ : Submodule M))
     (h : ∀ N : Submodule M, IsCoatom N → HasProjectiveCover (cokernel N.ι)) :

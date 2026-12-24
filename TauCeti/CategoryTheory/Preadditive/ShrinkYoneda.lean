@@ -10,18 +10,23 @@ public import Mathlib.Algebra.Group.Shrink
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrunk Hom groups in a locally small preadditive category
 
-In a `w`-locally small preadditive category `𝒜`, every Hom group has a model in `Type w`.
-Composing with such models gives the bifunctor
-`TauCeti.shrinkPreadditiveCoyoneda : 𝒜ᵒᵖ ⥤ 𝒜 ⥤ AddCommGrpCat.{w}`, sending `(X, Y)` to the
-group `Shrink.{w} (X ⟶ Y)`, with morphisms acting by pre- and postcomposition. The additive
-equivalence `TauCeti.shrinkPreadditiveCoyonedaObjObjEquiv` identifies its values with the Hom
-groups, and the bifunctor is additive in each variable. It is the additive counterpart of
-Mathlib's `CategoryTheory.shrinkCoyoneda`, and it lets Hom groups of large categories, such as
-categories of modules over an essentially small category, serve as values of modules.
+In a $`w`-locally small preadditive category $`\mathcal{A}`, every Hom group has a model in
+{forward_lean}`Type w`. Composing with such models gives the bifunctor
+{forward}`TauCeti.shrinkPreadditiveCoyoneda`, a functor from $`\mathcal{A}^{\mathrm{op}}` to
+functors from $`\mathcal{A}` to {name}`AddCommGrpCat` in universe $`w`, sending $`(X, Y)` to the
+group {name}`Shrink` $`(X \longrightarrow Y)` in universe $`w`, with morphisms acting by pre- and
+postcomposition. The additive equivalence {forward}`TauCeti.shrinkPreadditiveCoyonedaObjObjEquiv`
+identifies its values with the Hom groups, and the bifunctor is additive in each variable. It is the
+additive counterpart of Mathlib's {name}`CategoryTheory.shrinkCoyoneda`, and it lets Hom groups of
+large categories, such as categories of modules over an essentially small category, serve as values
+of modules.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace TauCeti
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [LocallySmall.{w} 𝒜]
 
-/-- The preadditive coYoneda bifunctor of a `w`-locally small preadditive category, with values
-the `w`-small models `Shrink.{w} (X ⟶ Y)` of its Hom groups. -/
+/-- The preadditive coYoneda bifunctor of a $`w`-locally small preadditive category, with values
+the $`w`-small models {name}`Shrink` $`(X \longrightarrow Y)` in universe $`w` of its Hom groups. -/
 @[pp_with_univ]
 def shrinkPreadditiveCoyoneda : 𝒜ᵒᵖ ⥤ 𝒜 ⥤ AddCommGrpCat.{w} where
   obj X :=
@@ -53,8 +58,8 @@ def shrinkPreadditiveCoyoneda : 𝒜ᵒᵖ ⥤ 𝒜 ⥤ AddCommGrpCat.{w} where
   map_id X := by ext; simp
   map_comp f g := by ext; simp
 
-/-- The value of `shrinkPreadditiveCoyoneda` at `(X, Y)` is additively equivalent to the Hom
-group `X.unop ⟶ Y`. -/
+/-- The value of {name}`shrinkPreadditiveCoyoneda` at $`(X, Y)` is additively equivalent to the Hom
+group {lean}`X.unop ⟶ Y`. -/
 def shrinkPreadditiveCoyonedaObjObjEquiv {X : 𝒜ᵒᵖ} {Y : 𝒜} :
     (shrinkPreadditiveCoyoneda.{w}.obj X).obj Y ≃+ (X.unop ⟶ Y) :=
   Shrink.addEquiv

@@ -8,19 +8,24 @@ module
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import TauCeti.CategoryTheory.Sites.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact sequences of abelian sheaves lift kernel sections locally
 
-Let `F₁ ⟶ F₂ ⟶ F₃` be an exact sequence of sheaves of abelian groups on a site `(C, J)` admitting
-sheafification. A section of `F₂` over `U` killed by `F₂ ⟶ F₃` comes from `F₁` locally: the
-sieve of morphisms `V ⟶ U` along which its restriction lies in the image of `F₁` covers `U`.
-The proof factors `F₁ ⟶ F₂` through the kernel of `F₂ ⟶ F₃`, which is computed on sections, and
-uses that the epimorphism `F₁ ⟶ ker (F₂ ⟶ F₃)` of sheaves is locally surjective.
+Let $`F_1 \longrightarrow F_2 \longrightarrow F_3` be an exact sequence of sheaves of abelian groups
+on a site $`(C, J)` admitting sheafification. A section of $`F_2` over $`U` killed by
+$`F_2 \longrightarrow F_3` comes from $`F_1` locally: the sieve of morphisms $`V \longrightarrow U`
+along which its restriction lies in the image of $`F_1` covers $`U`. The proof factors
+$`F_1 \longrightarrow F_2` through the kernel of $`F_2 \longrightarrow F_3`, which is computed on
+sections, and uses that the epimorphism $`F_1 \longrightarrow \ker (F_2 \longrightarrow F_3)` of
+sheaves is locally surjective.
 
 ## Main declarations
 
-* `CategoryTheory.ShortComplex.Exact.imageSieve_mem`: for an exact short complex of abelian
+* {forward}`CategoryTheory.ShortComplex.Exact.imageSieve_mem`: for an exact short complex of abelian
   sheaves, the image sieve of a section of the middle term killed by the second map is covering.
 -/
 
@@ -36,9 +41,10 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{w}] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-/-- **Exact sequences of sheaves lift kernel sections locally.** For an exact short complex
-`F₁ ⟶ F₂ ⟶ F₃` of sheaves of abelian groups, a section `x` of `F₂` over `U` with image zero in
-`F₃` lifts to `F₁` locally on `U`: its image sieve under `F₁ ⟶ F₂` is a covering sieve. -/
+/-- *Exact sequences of sheaves lift kernel sections locally.* For an exact short complex
+$`F_1 \longrightarrow F_2 \longrightarrow F_3` of sheaves of abelian groups, a section {lean}`x` of
+$`F_2` over {lean}`U` with image zero in $`F_3` lifts to $`F_1` locally on {lean}`U`: its image
+sieve under $`F_1 \longrightarrow F_2` is a covering sieve. -/
 theorem Exact.imageSieve_mem {S : ShortComplex (Sheaf J AddCommGrpCat.{w})} (hS : S.Exact)
     {U : C} (x : S.X₂.obj.obj (Opposite.op U)) (hx : S.g.hom.app (Opposite.op U) x = 0) :
     Presheaf.imageSieve S.f.hom x ∈ J U := by

@@ -7,21 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import TauCeti.CategoryTheory.Semisimple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple constituents of tensor products
 
-In a finite semisimple monoidal category, a simple constituent of an object `Y` is a simple object
-with a nonzero morphism to `Y`. This file relates the simple constituents of a tensor product
-`X ⊗ Y` to those of its factors.
+In a finite semisimple monoidal category, a simple constituent of an object $`Y` is a simple object
+with a nonzero morphism to $`Y`. This file relates the simple constituents of a tensor product
+$`X \otimes Y` to those of its factors.
 
 ## Main results
 
-* `TauCeti.comp_whiskerRight_ne_zero` and `TauCeti.comp_whiskerLeft_ne_zero`: a nonzero morphism
-  into `X ⊗ Y` stays nonzero after whiskering a nonzero morphism out of a simple factor onto it.
-* `TauCeti.exists_simple_of_nonzero_to_tensor_left` and
-  `TauCeti.exists_simple_of_nonzero_to_tensor_right`: a nonzero morphism into `X ⊗ Y` gives a
-  nonzero morphism into `W ⊗ Y` (resp. `X ⊗ W`) for a simple constituent `W` of `X` (resp. `Y`).
+* {forward}`TauCeti.comp_whiskerRight_ne_zero` and {forward}`TauCeti.comp_whiskerLeft_ne_zero`: a
+  nonzero morphism into $`X \otimes Y` stays nonzero after whiskering a nonzero morphism out of a
+  simple factor onto it.
+* {forward}`TauCeti.exists_simple_of_nonzero_to_tensor_left` and
+  {forward}`TauCeti.exists_simple_of_nonzero_to_tensor_right`: a nonzero morphism into
+  $`X \otimes Y` gives a nonzero morphism into $`W \otimes Y` (resp. $`X \otimes W`) for a simple
+  constituent $`W` of $`X` (resp. $`Y`).
 -/
 
 public section
@@ -37,15 +42,15 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Abelian C] [IsFiniteSemisimpleCategory C]
   [MonoidalCategory C]
 
-/-- A nonzero morphism into `X ⊗ Y`, with `X` simple, stays nonzero after whiskering a nonzero
-morphism out of `X` onto it. -/
+/-- A nonzero morphism into $`X \otimes Y`, with {lean}`X` simple, stays nonzero after whiskering a
+nonzero morphism out of {lean}`X` onto it. -/
 theorem comp_whiskerRight_ne_zero {U X X' Y : C} [Simple X] {f : U ⟶ X ⊗ Y} (hf : f ≠ 0)
     {g : X ⟶ X'} (hg : g ≠ 0) : f ≫ g ▷ Y ≠ 0 := fun h ↦ by
   have := isSplitMono_of_nonzero_from_simple hg
   exact hf (by simpa [← comp_whiskerRight] using h =≫ retraction g ▷ Y)
 
-/-- A nonzero morphism into `X ⊗ Y`, with `Y` simple, stays nonzero after whiskering a nonzero
-morphism out of `Y` onto it. -/
+/-- A nonzero morphism into $`X \otimes Y`, with {lean}`Y` simple, stays nonzero after whiskering a
+nonzero morphism out of {lean}`Y` onto it. -/
 theorem comp_whiskerLeft_ne_zero {U X Y Y' : C} [Simple Y] {f : U ⟶ X ⊗ Y} (hf : f ≠ 0)
     {g : Y ⟶ Y'} (hg : g ≠ 0) : f ≫ X ◁ g ≠ 0 := fun h ↦ by
   have := isSplitMono_of_nonzero_from_simple hg
@@ -53,8 +58,9 @@ theorem comp_whiskerLeft_ne_zero {U X Y Y' : C} [Simple Y] {f : U ⟶ X ⊗ Y} (
 
 variable [MonoidalPreadditive C]
 
-/-- A nonzero morphism into `X ⊗ Y` gives a nonzero morphism into `W ⊗ Y` for some simple
-constituent `W` of `X`: a summand of a decomposition of `X` into simple objects. -/
+/-- A nonzero morphism into $`X \otimes Y` gives a nonzero morphism into $`W \otimes Y` for some
+simple constituent $`W` of {lean}`X`: a summand of a decomposition of {lean}`X` into simple objects.
+-/
 theorem exists_simple_of_nonzero_to_tensor_left {U X Y : C} {f : U ⟶ X ⊗ Y} (hf : f ≠ 0) :
     ∃ (W : C) (_ : Simple W) (g : U ⟶ W ⊗ Y) (j : W ⟶ X), g ≠ 0 ∧ j ≠ 0 := by
   obtain ⟨ι, hι, a, ha, hba, ⟨e⟩⟩ := IsFiniteSemisimpleCategory.exists_biproduct_simples X
@@ -68,8 +74,9 @@ theorem exists_simple_of_nonzero_to_tensor_left {U X Y : C} {f : U ⟶ X ⊗ Y} 
   exact ⟨a i, ha i, _, biproduct.ι a i ≫ e.inv, hi,
     fun h ↦ Simple.not_isZero (a i) (.of_mono_eq_zero _ h)⟩
 
-/-- A nonzero morphism into `X ⊗ Y` gives a nonzero morphism into `X ⊗ W` for some simple
-constituent `W` of `Y`: a summand of a decomposition of `Y` into simple objects. -/
+/-- A nonzero morphism into $`X \otimes Y` gives a nonzero morphism into $`X \otimes W` for some
+simple constituent $`W` of {lean}`Y`: a summand of a decomposition of {lean}`Y` into simple objects.
+-/
 theorem exists_simple_of_nonzero_to_tensor_right {U X Y : C} {f : U ⟶ X ⊗ Y} (hf : f ≠ 0) :
     ∃ (W : C) (_ : Simple W) (g : U ⟶ X ⊗ W) (j : W ⟶ Y), g ≠ 0 ∧ j ≠ 0 := by
   obtain ⟨ι, hι, a, ha, hba, ⟨e⟩⟩ := IsFiniteSemisimpleCategory.exists_biproduct_simples Y

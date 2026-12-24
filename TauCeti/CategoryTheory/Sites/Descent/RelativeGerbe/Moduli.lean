@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Sites.Descent.Moduli
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso true
+
 /-!
 # Sheafified isomorphism classes of relative gerbes
 
@@ -18,16 +20,18 @@ Sheafification therefore identifies the moduli sheaves of the source and target.
 
 ## Main results
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.isLocallyInjective_moduliFunctorMap`: a relative gerbe
-  is locally injective on the moduli presheaf.
-* `CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafIso`: the induced isomorphism of moduli
-  sheaves.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isLocallyInjective_moduliFunctorMap`: a
+  relative gerbe is locally injective on the moduli presheaf.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.moduliSheafIso`: the induced isomorphism of
+  moduli sheaves.
 
 ## References
 
 * Stacks Project, Tags 06NY and 06QD.
 * The local injectivity argument adapts the proof for categories fibred in groupoids in
-  [Axiom Math's `isLocallyInjective_isoClassMap`](https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/CategoryTheory/Sites/Gerbe/IsoClasses.lean#L155).
+  [Axiom Math's isLocallyInjective\_isoClassMap][IsoClasses-155].
+
+[IsoClasses-155]: https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/CategoryTheory/Sites/Gerbe/IsoClasses.lean#L155
 -/
 
 public section

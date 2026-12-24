@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Presentable.Directed
 public import TauCeti.CategoryTheory.Countable
 
+set_option doc.verso true
+
 /-!
 # Countability of Deligne's finite diagrams
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # Representables modulo a morphism ideal
 
@@ -40,7 +42,7 @@ theorem mem_yonedaSubmodule {Y : Cᵒᵖ} (f : Y.unop ⟶ X) :
     f ∈ (I.yonedaSubmodule X).carrier Y ↔ f ∈ I.hom Y.unop X :=
   (Iff.rfl)
 
-/-- The representable at `X` in the quotient category, restricted to a module on `C`. -/
+/-- The representable at {lean}`X` in the quotient category, restricted to a module on {lean}`C`. -/
 @[expose] noncomputable def quotientYoneda : ModCat.{v} C :=
   ⟨I.quotientFunctor.op ⋙ preadditiveYoneda.obj (I.quotientFunctor.obj X),
     (additiveFunctor_iff _).2 inferInstance⟩
@@ -52,7 +54,7 @@ theorem quotientYoneda_obj_map_apply {Y Z : Cᵒᵖ} (f : Y ⟶ Z)
     (I.quotientYoneda X).obj.map f g = I.quotientFunctor.map f.unop ≫ g :=
   preadditiveYoneda_obj_map_apply (I.quotientFunctor.op.map f) g
 
-/-- The map from the representable on `X` to the restricted quotient representable. -/
+/-- The map from the representable on {lean}`X` to the restricted quotient representable. -/
 noncomputable def yonedaToQuotientYoneda : (ModCat.yoneda C).obj X ⟶ I.quotientYoneda X :=
   ObjectProperty.homMk (preadditiveYonedaMap I.quotientFunctor X)
 
@@ -76,8 +78,8 @@ theorem yonedaToQuotientYoneda_hom_app_eq_zero_iff {Y : Cᵒᵖ} (f : Y.unop ⟶
   (congrArg (· = 0) (I.yonedaToQuotientYoneda_hom_app_apply X Y f)).to_iff.trans
     (I.quotientFunctor_map_eq_zero_iff.trans (I.mem_yonedaSubmodule X f).symm)
 
-/-- The restricted quotient representable on `X` is zero exactly when the identity of `X` lies
-in the ideal, that is, when `X` becomes zero in the quotient category. -/
+/-- The restricted quotient representable on {lean}`X` is zero exactly when the identity of
+{lean}`X` lies in the ideal, that is, when {lean}`X` becomes zero in the quotient category. -/
 @[simp]
 theorem isZero_quotientYoneda_iff : Limits.IsZero (I.quotientYoneda X) ↔ 𝟙 X ∈ I.hom X X := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩

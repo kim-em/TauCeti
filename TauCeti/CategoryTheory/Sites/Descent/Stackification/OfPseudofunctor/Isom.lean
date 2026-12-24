@@ -7,18 +7,21 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.LocalIsomorphisms
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.OfPseudofunctor.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Isom sheaves of the associated stack
 
-For objects `M` and `N` of the fibre over `U` of a pseudofunctor `F`, the sheaf of isomorphisms
-between their images in the associated stack of `F` is the sheafification, on the slice site, of the
-presheaf of isomorphisms `Isom(M, N)`. This is the analogue for isomorphisms of
-`stackificationOfPseudofunctorPresheafHomIso`.
+For objects $`M` and $`N` of the fibre over $`U` of a pseudofunctor $`F`, the sheaf of isomorphisms
+between their images in the associated stack of $`F` is the sheafification, on the slice site, of
+the presheaf of isomorphisms $`\operatorname{Isom}(M, N)`. This is the analogue for isomorphisms of
+{name}`TauCeti.Stack.stackificationOfPseudofunctorPresheafHomIso`.
 
 ## Main declarations
 
-* `TauCeti.Stack.stackificationOfPseudofunctorIsomIso`: the comparison isomorphism.
+* {forward}`TauCeti.Stack.stackificationOfPseudofunctorIsomIso`: the comparison isomorphism.
 
 ## References
 

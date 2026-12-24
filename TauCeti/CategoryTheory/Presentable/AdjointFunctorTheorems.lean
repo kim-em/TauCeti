@@ -11,43 +11,46 @@ import Mathlib.CategoryTheory.Presentable.Dense
 import Mathlib.CategoryTheory.Presentable.Uniformization
 import TauCeti.CategoryTheory.Functor.KanExtension.Dense
 import TauCeti.CategoryTheory.Generator.StrongGenerator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint functor theorems for locally presentable categories
 
-A functor `F : C ⥤ D` from a locally presentable category to a locally small category is a left
-adjoint exactly when it preserves small colimits. The `κ`-presentable objects of `C` form a
-small dense subcategory, so this is an instance of the left adjoint functor theorem for categories
-with a small dense subcategory,
-`CategoryTheory.Functor.IsDense.isLeftAdjoint_of_preservesColimits`.
+A functor $`F \colon C \to D` from a locally presentable category to a locally small category is a
+left adjoint exactly when it preserves small colimits. The $`\kappa`-presentable objects of $`C`
+form a small dense subcategory, so this is an instance of the left adjoint functor theorem for
+categories with a small dense subcategory,
+{name}`CategoryTheory.Functor.IsDense.isLeftAdjoint_of_preservesColimits`.
 
-A functor `G : D ⥤ C` between accessible categories, with `D` complete, is a right adjoint
+A functor $`G \colon D \to C` between accessible categories, with $`D` complete, is a right adjoint
 exactly when it is accessible and preserves small limits. Accessible functors between accessible
 categories satisfy the solution set condition, which gives one direction by the general adjoint
-functor theorem. For the other, a right adjoint between accessible categories is accessible: if
-the left adjoint `F` sends `κ`-presentable objects to `κ`-presentable objects and `C` is
-`κ`-accessible, then `G` preserves `κ`-filtered colimits, because morphisms from a
-`κ`-presentable object `X` into `G` of such a colimit are morphisms from the `κ`-presentable object
-`F.obj X` into the colimit, and the `κ`-presentable objects of `C` detect isomorphisms. The
-uniformization theorem provides such a `κ`.
+functor theorem. For the other, a right adjoint between accessible categories is accessible: if the
+left adjoint $`F` sends $`\kappa`-presentable objects to $`\kappa`-presentable objects and $`C` is
+$`\kappa`-accessible, then $`G` preserves $`\kappa`-filtered colimits, because morphisms from a
+$`\kappa`-presentable object $`X` into $`G` of such a colimit are morphisms from the
+$`\kappa`-presentable object $`F(X)` into the colimit, and the $`\kappa`-presentable objects of $`C`
+detect isomorphisms. The uniformization theorem provides such a $`\kappa`.
 
 ## Main results
 
-* `CategoryTheory.Functor.isLeftAdjoint_iff_preservesColimits`: a functor from a locally
+* {forward}`CategoryTheory.Functor.isLeftAdjoint_iff_preservesColimits`: a functor from a locally
   presentable category to a locally small one is a left adjoint if and only if it preserves
   small colimits.
-* `CategoryTheory.Adjunction.isCardinalAccessible_of_preservesCardinalPresentable`: if `F ⊣ G`,
-  the source of `F` is `κ`-accessible and `F` preserves `κ`-presentable objects, then `G` is
-  `κ`-accessible.
-* `CategoryTheory.Functor.isAccessible_of_isRightAdjoint`: a right adjoint between accessible
-  categories is accessible.
-* `CategoryTheory.Functor.isRightAdjoint_iff_isAccessible_and_preservesLimits`: a functor
+* {forward}`CategoryTheory.Adjunction.isCardinalAccessible_of_preservesCardinalPresentable`: if
+  $`F \dashv G`, the source of $`F` is $`\kappa`-accessible and $`F` preserves $`\kappa`-presentable
+  objects, then $`G` is $`\kappa`-accessible.
+* {forward}`CategoryTheory.Functor.isAccessible_of_isRightAdjoint`: a right adjoint between
+  accessible categories is accessible.
+* {forward}`CategoryTheory.Functor.isRightAdjoint_iff_isAccessible_and_preservesLimits`: a functor
   between accessible categories with complete source is a right adjoint if and only if it is
   accessible and preserves small limits.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, London Math. Soc.
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, London Math. Soc.
   Lecture Note Series 189, Cambridge Univ. Press (1994), Theorem 1.66 and Proposition 2.23.
 -/
 
@@ -86,8 +89,8 @@ namespace Adjunction
 
 variable {F : C ⥤ D} {G : D ⥤ C}
 
-/-- If `F ⊣ G`, the category `C` is `κ`-accessible and `F` preserves `κ`-presentable objects,
-then `G` preserves `κ`-filtered colimits. -/
+/-- If {lean}`F ⊣ G`, the category {lean}`C` is {lean}`κ`-accessible and {lean}`F` preserves
+{lean}`κ`-presentable objects, then {lean}`G` preserves {lean}`κ`-filtered colimits. -/
 lemma isCardinalAccessible_of_preservesCardinalPresentable (adj : F ⊣ G) (κ : Cardinal.{w})
     [Fact κ.IsRegular] [IsCardinalAccessibleCategory C κ] [F.PreservesCardinalPresentable κ] :
     G.IsCardinalAccessible κ where

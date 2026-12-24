@@ -15,32 +15,38 @@ import Mathlib.CategoryTheory.Functor.KanExtension.DenseIff
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Presentable.Adjunction
 import Mathlib.CategoryTheory.Presentable.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely accessible categories and ind-completions
 
-Every finitely accessible category `𝒜` is equivalent via the restricted Yoneda functor to the
-ind-completion of a small model of its full subcategory `TauCeti.FinitelyPresented 𝒜` of finitely
-presentable objects (`TauCeti.equivIndFinitelyPresented`).
+Every finitely accessible category $`\mathcal{A}` is equivalent via the restricted Yoneda functor to
+the ind-completion of a small model of its full subcategory
+{forward}`TauCeti.FinitelyPresented` $`\mathcal{A}` of finitely presentable objects
+({forward}`TauCeti.equivIndFinitelyPresented`).
 
 We also record general presentability helpers used along the way:
 * finitely presentable objects are closed under finite coproducts
-  (`CategoryTheory.isClosedUnderFiniteCoproducts_isFinitelyPresentable`);
-* `Presheaf.restrictedShrinkYoneda F` preserves filtered colimits when every `F.obj c` is
-  finitely presentable (`CategoryTheory.Functor.preservesFilteredColimits_restrictedShrinkYoneda`),
-  and satisfies `F ⋙ Presheaf.restrictedShrinkYoneda F ≅ yoneda` when `F` is fully faithful
-  (`CategoryTheory.Functor.compRestrictedShrinkYonedaIso`).
+  ({forward}`CategoryTheory.isClosedUnderFiniteCoproducts_isFinitelyPresentable`);
+* {name}`CategoryTheory.Presheaf.restrictedShrinkYoneda` applied to $`F` preserves filtered colimits
+  when every $`F(c)` is finitely presentable
+  ({forward}`CategoryTheory.Functor.preservesFilteredColimits_restrictedShrinkYoneda`), and
+  satisfies $`F \ggg \operatorname{restrictedShrinkYoneda}(F) \cong \operatorname{yoneda}` when $`F`
+  is fully faithful ({forward}`CategoryTheory.Functor.compRestrictedShrinkYonedaIso`).
 
 ## Main definitions
 
-* `TauCeti.FinitelyPresented`: the full subcategory of finitely presentable objects of a
+* {forward}`TauCeti.FinitelyPresented`: the full subcategory of finitely presentable objects of a
   category (with finite biproducts when the ambient category is additive).
-* `TauCeti.equivIndFinitelyPresented`: the equivalence
-  `𝒜 ≌ Ind (SmallModel (FinitelyPresented 𝒜))` for a finitely accessible category `𝒜`.
+* {forward}`TauCeti.equivIndFinitelyPresented`: the equivalence
+  $`\mathcal{A} \simeq \operatorname{Ind}(\operatorname{SmallModel}(\operatorname{FinitelyPresented}(\mathcal{A})))`
+  for a finitely accessible category $`\mathcal{A}`.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally Presentable and Accessible Categories*, London Math. Soc.
+* J. Adámek and J. Rosický, _Locally Presentable and Accessible Categories_, London Math. Soc.
   Lecture Note Series 189, Cambridge Univ. Press (1994), Theorem 2.26 and Remark (1), pp. 83–84.
 -/
 
@@ -91,16 +97,16 @@ instance preservesFilteredColimits_restrictedShrinkYoneda {C : Type*} [Category*
           (shrinkCoyonedaObjCompUliftFunctorIso.{w} (op (F.obj c))).symm
       exact preservesColimitsOfShape_of_reflects_of_preserves _ uliftFunctor.{v, w}
 
-/-- For a fully faithful functor `F : C ⥤ D` out of a category with `w`-small morphisms into a
-locally `w`-small category, composing `F` with `Presheaf.restrictedShrinkYoneda F` recovers
-`CategoryTheory.yoneda`. -/
+/-- For a fully faithful functor {lean}`F : C ⥤ D` out of a category with $`w`-small morphisms into
+a locally $`w`-small category, composing {lean}`F` with {lean}`Presheaf.restrictedShrinkYoneda F`
+recovers {name}`CategoryTheory.yoneda`. -/
 noncomputable def compRestrictedShrinkYonedaIso {C : Type*} [Category.{w} C]
     {D : Type u} [Category.{v} D] [LocallySmall.{w} D] (F : C ⥤ D) [F.Full] [F.Faithful] :
     F ⋙ Presheaf.restrictedShrinkYoneda.{w} F ≅ CategoryTheory.yoneda :=
   (asIso (shrinkYonedaMap₂.{w} F)).symm ≪≫ shrinkYonedaIsoYoneda
 
-/-- Whiskering the restricted shrunk Yoneda functor along an equivalence `e : C ≌ C'` cancels
-`e.inverse`. -/
+/-- Whiskering the restricted shrunk Yoneda functor along an equivalence {lean}`e : C ≌ C'` cancels
+{lean}`e.inverse`. -/
 noncomputable def restrictedShrinkYonedaCompWhiskeringLeftIso {C : Type*} [Category* C]
     {C' : Type*} [Category* C'] {D : Type u} [Category.{v} D] [LocallySmall.{w} D]
     (F : C ⥤ D) (e : C ≌ C') :
@@ -231,9 +237,9 @@ noncomputable def equivIndFinitelyPresented :
   letI : (toIndFinitelyPresented.{w} 𝒜).IsEquivalence := {}
   (toIndFinitelyPresented.{w} 𝒜).asEquivalence
 
-/-- The equivalence `equivIndFinitelyPresented 𝒜` followed by the inclusion into presheaves is
+/-- The equivalence {lean}`equivIndFinitelyPresented 𝒜` followed by the inclusion into presheaves is
 naturally isomorphic to the restricted shrunk Yoneda functor along a small model of
-`FinitelyPresented 𝒜`. -/
+{lean}`FinitelyPresented 𝒜`. -/
 noncomputable def equivIndFinitelyPresentedCompInclusion :
     (equivIndFinitelyPresented.{w} 𝒜).functor ⋙
         Ind.inclusion (SmallModel.{w} (FinitelyPresented.{w} 𝒜)) ≅

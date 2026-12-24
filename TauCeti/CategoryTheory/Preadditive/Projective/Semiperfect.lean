@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Semiperfect
 public import TauCeti.CategoryTheory.Preadditive.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Projective objects with semiperfect endomorphism rings
 
@@ -17,7 +19,7 @@ restricts to a projective cover on one of the summands.
 
 ## References
 
-* H. Krause, *Krull-Schmidt categories and projective covers*, Expo. Math. 33 (2015),
+* H. Krause, _Krull-Schmidt categories and projective covers_, Expo. Math. 33 (2015),
   535–549, Proposition 4.1, (2) implies (3).
 -/
 

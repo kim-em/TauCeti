@@ -7,41 +7,63 @@ module
 
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the presheaves of morphisms in both variables
 
-For a pseudofunctor `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` and objects `M N` of its fibre over `S`,
-Mathlib's presheaf of local morphisms `F.presheafHom M N` on `Over S` is contravariant in `M` and
-covariant in `N`: morphisms `φ : M' ⟶ M` and `ψ : N ⟶ N'` act on a local morphism
-`p : t^* M ⟶ t^* N` over `t : T ⟶ S` by `t^* φ ≫ p ≫ t^* ψ`
-(`Pseudofunctor.presheafHomMap`), precomposition with `φ` (`Pseudofunctor.presheafHomPrecomp`)
-followed by postcomposition with `ψ` (`Pseudofunctor.presheafHomPostcomp`). This is compatible
-with identities and composition, and for isomorphisms `e : M ≅ M'` and `e' : N ≅ N'` it gives an
-isomorphism of presheaves `F.presheafHom M N ≅ F.presheafHom M' N'`
-(`Pseudofunctor.presheafHomIso`), and of sheaves when `F` is a prestack
-(`Pseudofunctor.sheafHomIso`), compatible with identities, composites and inverses of
-isomorphisms. The functors `presheafHomBifunctor` and `sheafHomBifunctor` package this action
-in both endpoints.
+For a pseudofunctor $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` and
+objects $`M` and $`N` of its fibre over $`S`, Mathlib's presheaf of local morphisms
+{name}`CategoryTheory.Pseudofunctor.presheafHom` of $`F`, $`M` and $`N` on
+{name (full := CategoryTheory.Over)}`Over` $`S` is contravariant in $`M` and covariant in $`N`:
+morphisms $`\varphi : M' \longrightarrow M` and $`\psi : N \longrightarrow N'` act on a local
+morphism $`p : t^* M \longrightarrow t^* N` over $`t : T \longrightarrow S` by
+$`t^* \varphi \gg p \gg t^* \psi`
+({forward (full := CategoryTheory.Pseudofunctor.presheafHomMap)}`Pseudofunctor.presheafHomMap`),
+precomposition with $`\varphi`
+({forward (full := CategoryTheory.Pseudofunctor.presheafHomPrecomp)}`Pseudofunctor.presheafHomPrecomp`)
+followed by postcomposition with $`\psi`
+({name (full := CategoryTheory.Pseudofunctor.presheafHomPostcomp)}`Pseudofunctor.presheafHomPostcomp`).
+This is compatible with identities and composition, and for isomorphisms $`e : M \cong M'` and
+$`e' : N \cong N'` it gives an isomorphism of presheaves
+$`\operatorname{presheafHom}_F(M, N) \cong \operatorname{presheafHom}_F(M', N')`
+({forward (full := CategoryTheory.Pseudofunctor.presheafHomIso)}`Pseudofunctor.presheafHomIso`), and
+of sheaves when $`F` is a prestack
+({forward (full := CategoryTheory.Pseudofunctor.sheafHomIso)}`Pseudofunctor.sheafHomIso`),
+compatible with identities, composites and inverses of isomorphisms. The functors
+{forward (full := CategoryTheory.Pseudofunctor.presheafHomBifunctor)}`presheafHomBifunctor` and
+{forward (full := CategoryTheory.Pseudofunctor.sheafHomBifunctor)}`sheafHomBifunctor` package this
+action in both endpoints.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.presheafHomBifunctor` and
-  `CategoryTheory.Pseudofunctor.sheafHomBifunctor`: the functors of both endpoints.
-* `CategoryTheory.Pseudofunctor.presheafHomPrecomp φ N`, with `presheafHomPrecomp_app_apply` and
-  `presheafHomPrecomp_id`.
-* `CategoryTheory.Pseudofunctor.presheafHomMap φ ψ`, with `presheafHomMap_app_apply`,
-  `presheafHomMap_id`, `presheafHomMap_comp` and `presheafHomMap_id_left`.
-* `CategoryTheory.Pseudofunctor.presheafHomIso e e'` and
-  `CategoryTheory.Pseudofunctor.sheafHomIso J e e'`, with their `_refl`, `_trans` and `_symm`
-  lemmas.
-* `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_comp` and
-  `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_id`: the identification of the
-  restricted presheaf of morphisms with that of the pullbacks is coherent for composites and
-  identities of the base, through the comparison isomorphisms of `F` in both variables.
-* `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app_map_mapObjMkIdHom` and
-  `CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app_presheafHomObjHomEquiv`: the same
-  identification on sections over the terminal object of the smaller slice.
+* {forward}`CategoryTheory.Pseudofunctor.presheafHomBifunctor` and
+  {forward}`CategoryTheory.Pseudofunctor.sheafHomBifunctor`: the functors of both endpoints.
+* {forward}`CategoryTheory.Pseudofunctor.presheafHomPrecomp`, with
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomPrecomp_app_apply)}`presheafHomPrecomp_app_apply`
+  and {forward (full := CategoryTheory.Pseudofunctor.presheafHomPrecomp_id)}`presheafHomPrecomp_id`.
+* {forward}`CategoryTheory.Pseudofunctor.presheafHomMap`, with
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomMap_app_apply)}`presheafHomMap_app_apply`,
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomMap_id)}`presheafHomMap_id`,
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomMap_comp)}`presheafHomMap_comp` and
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomMap_id_left)}`presheafHomMap_id_left`.
+* {forward}`CategoryTheory.Pseudofunctor.presheafHomIso` and
+  {forward}`CategoryTheory.Pseudofunctor.sheafHomIso`, with their lemmas
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomIso_refl)}`presheafHomIso_refl`,
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomIso_trans)}`presheafHomIso_trans`,
+  {forward (full := CategoryTheory.Pseudofunctor.presheafHomIso_symm)}`presheafHomIso_symm`,
+  {forward (full := CategoryTheory.Pseudofunctor.sheafHomIso_refl)}`sheafHomIso_refl`,
+  {forward (full := CategoryTheory.Pseudofunctor.sheafHomIso_trans)}`sheafHomIso_trans` and
+  {forward (full := CategoryTheory.Pseudofunctor.sheafHomIso_symm)}`sheafHomIso_symm`.
+* {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_comp` and
+  {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_id`: the identification of
+  the restricted presheaf of morphisms with that of the pullbacks is coherent for composites and
+  identities of the base, through the comparison isomorphisms of $`F` in both variables.
+* {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app_map_mapObjMkIdHom` and
+  {forward}`CategoryTheory.Pseudofunctor.overMapCompPresheafHomIso_hom_app_presheafHomObjHomEquiv`:
+  the same identification on sections over the terminal object of the smaller slice.
 -/
 
 public section
@@ -56,9 +78,9 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) {S : C}
 
-/-- **Precomposition with a morphism `φ : M' ⟶ M`** as a morphism of presheaves of morphisms
-`F.presheafHom M N ⟶ F.presheafHom M' N`: at `(T, t)` a local morphism `p : t^* M ⟶ t^* N` goes
-to `t^* φ ≫ p`. -/
+/-- *Precomposition with a morphism $`\varphi : M' \longrightarrow M`* as a morphism of presheaves
+of morphisms {lean}`F.presheafHom M N ⟶ F.presheafHom M' N`: at $`(T, t)` a local morphism
+$`p : t^* M \longrightarrow t^* N` goes to $`t^* \varphi \gg p`. -/
 def presheafHomPrecomp {M M' : F.obj (.mk (op S))} (φ : M' ⟶ M) (N : F.obj (.mk (op S))) :
     F.presheafHom M N ⟶ F.presheafHom M' N where
   app T := TypeCat.ofHom fun p ↦ (F.map T.unop.hom.op.toLoc).toFunctor.map φ ≫ p
@@ -74,8 +96,8 @@ theorem presheafHomPrecomp_app_apply {M M' : F.obj (.mk (op S))} (φ : M' ⟶ M)
   (rfl)
 
 variable {F} in
-/-- Precomposition with the pullbacks of `φ` is composition of the global section
-`presheafHomGlobalSection φ` with local morphisms. -/
+/-- Precomposition with the pullbacks of {lean}`φ` is composition of the global section
+{lean}`presheafHomGlobalSection φ` with local morphisms. -/
 lemma presheafHomPrecomp_eq_lift_comp_presheafHomComp {M' M N : F.obj (.mk (op S))}
     (φ : M' ⟶ M) :
     F.presheafHomPrecomp φ N = CartesianMonoidalCategory.lift
@@ -97,10 +119,12 @@ theorem presheafHomPrecomp_id (M N : F.obj (.mk (op S))) :
   ext T p
   simp [presheafHomPrecomp]
 
-/-- **The action of morphisms on presheaves of morphisms**: for `φ : M' ⟶ M` and `ψ : N ⟶ N'`,
-the morphism of presheaves `F.presheafHom M N ⟶ F.presheafHom M' N'` sending a local morphism
-`p : t^* M ⟶ t^* N` over `t : T ⟶ S` to `t^* φ ≫ p ≫ t^* ψ`, precomposition with `φ` followed by
-postcomposition with `ψ`. -/
+/-- *The action of morphisms on presheaves of morphisms*: for $`\varphi : M' \longrightarrow M` and
+$`\psi : N \longrightarrow N'`, the morphism of presheaves
+{lean}`F.presheafHom M N ⟶ F.presheafHom M' N'` sending a local morphism
+$`p : t^* M \longrightarrow t^* N` over $`t : T \longrightarrow S` to
+$`t^* \varphi \gg p \gg t^* \psi`, precomposition with {lean}`φ` followed by postcomposition with
+{lean}`ψ`. -/
 def presheafHomMap {M M' N N' : F.obj (.mk (op S))} (φ : M' ⟶ M) (ψ : N ⟶ N') :
     F.presheafHom M N ⟶ F.presheafHom M' N' :=
   F.presheafHomPrecomp φ N ≫ F.presheafHomPostcomp M' ψ
@@ -120,8 +144,8 @@ theorem presheafHomMap_id (M N : F.obj (.mk (op S))) :
   rw [presheafHomMap_app_apply]
   simp
 
-/-- `presheafHomMap` is compatible with composition, contravariantly in the source and covariantly
-in the target. -/
+/-- {name}`presheafHomMap` is compatible with composition, contravariantly in the source and
+covariantly in the target. -/
 theorem presheafHomMap_comp {M M' M'' N N' N'' : F.obj (.mk (op S))} (φ : M' ⟶ M)
     (φ' : M'' ⟶ M') (ψ : N ⟶ N') (ψ' : N' ⟶ N'') :
     F.presheafHomMap (φ' ≫ φ) (ψ ≫ ψ') = F.presheafHomMap φ ψ ≫ F.presheafHomMap φ' ψ' := by
@@ -130,14 +154,14 @@ theorem presheafHomMap_comp {M M' M'' N N' N'' : F.obj (.mk (op S))} (φ : M' �
     presheafHomMap_app_apply, presheafHomMap_app_apply]
   simp
 
-/-- With the identity in the source, `presheafHomMap` is postcomposition. -/
+/-- With the identity in the source, {name}`presheafHomMap` is postcomposition. -/
 theorem presheafHomMap_id_left (M : F.obj (.mk (op S))) {N N' : F.obj (.mk (op S))}
     (ψ : N ⟶ N') : F.presheafHomMap (𝟙 M) ψ = F.presheafHomPostcomp M ψ := by
   rw [presheafHomMap, presheafHomPrecomp_id, Category.id_comp]
 
-/-- **Isomorphisms act on presheaves of morphisms by isomorphisms**: for `e : M ≅ M'` and
-`e' : N ≅ N'`, the isomorphism `F.presheafHom M N ≅ F.presheafHom M' N'` sending `p` over `t` to
-`t^* e⁻¹ ≫ p ≫ t^* e'`. -/
+/-- *Isomorphisms act on presheaves of morphisms by isomorphisms*: for $`e : M \cong M'` and
+$`e' : N \cong N'`, the isomorphism {lean}`F.presheafHom M N ≅ F.presheafHom M' N'` sending $`p`
+over $`t` to $`t^* e^{-1} \gg p \gg t^* e'`. -/
 def presheafHomIso {M M' N N' : F.obj (.mk (op S))} (e : M ≅ M') (e' : N ≅ N') :
     F.presheafHom M N ≅ F.presheafHom M' N' where
   hom := F.presheafHomMap e.inv e'.hom
@@ -161,7 +185,7 @@ theorem presheafHomIso_refl (M N : F.obj (.mk (op S))) :
   ext1
   exact presheafHomMap_id F M N
 
-/-- `presheafHomIso` is compatible with composition of isomorphisms. -/
+/-- {name}`presheafHomIso` is compatible with composition of isomorphisms. -/
 theorem presheafHomIso_trans {M M' M'' N N' N'' : F.obj (.mk (op S))} (e : M ≅ M')
     (f : M' ≅ M'') (e' : N ≅ N') (f' : N' ≅ N'') :
     F.presheafHomIso (e ≪≫ f) (e' ≪≫ f') = F.presheafHomIso e e' ≪≫ F.presheafHomIso f f' := by
@@ -173,8 +197,8 @@ theorem presheafHomIso_symm {M M' N N' : F.obj (.mk (op S))} (e : M ≅ M') (e' 
     (F.presheafHomIso e e').symm = F.presheafHomIso e.symm e'.symm :=
   (rfl)
 
-/-- **Isomorphisms act on sheaves of morphisms by isomorphisms**: for a prestack `F`, the
-isomorphism `F.sheafHom J M N ≅ F.sheafHom J M' N'` of `presheafHomIso e e'`. -/
+/-- *Isomorphisms act on sheaves of morphisms by isomorphisms*: for a prestack {lean}`F`, the
+isomorphism {lean}`F.sheafHom J M N ≅ F.sheafHom J M' N'` of {lean}`F.presheafHomIso e e'`. -/
 def sheafHomIso (J : GrothendieckTopology C) [F.IsPrestack J] {M M' N N' : F.obj (.mk (op S))}
     (e : M ≅ M') (e' : N ≅ N') : F.sheafHom J M N ≅ F.sheafHom J M' N' :=
   (fullyFaithfulSheafToPresheaf (J.over S) (Type _)).preimageIso (F.presheafHomIso e e')
@@ -197,7 +221,7 @@ theorem sheafHomIso_refl (J : GrothendieckTopology C) [F.IsPrestack J] (M N : F.
   ext1
   exact Sheaf.hom_ext (presheafHomMap_id F M N)
 
-/-- `sheafHomIso` is compatible with composition of isomorphisms. -/
+/-- {name}`sheafHomIso` is compatible with composition of isomorphisms. -/
 theorem sheafHomIso_trans (J : GrothendieckTopology C) [F.IsPrestack J]
     {M M' M'' N N' N'' : F.obj (.mk (op S))} (e : M ≅ M') (f : M' ≅ M'') (e' : N ≅ N')
     (f' : N' ≅ N'') :
@@ -247,7 +271,7 @@ lemma sheafHomBifunctor_obj (J : GrothendieckTopology C) [F.IsPrestack J]
     (p : (F.obj (.mk (op S)))ᵒᵖ × F.obj (.mk (op S))) :
     (F.sheafHomBifunctor J S).obj p = F.sheafHom J p.1.unop p.2 := (rfl)
 
-/-- The map of local Hom sheaves sends `h` to `e|_T ≫ h ≫ f|_T`. -/
+/-- The map of local Hom sheaves sends {lean}`h` to $`e|_T \gg h \gg f|_T`. -/
 @[simp]
 lemma sheafHomBifunctor_map_hom_app (J : GrothendieckTopology C) [F.IsPrestack J]
     {p q : (F.obj (.mk (op S)))ᵒᵖ × F.obj (.mk (op S))} (f : p ⟶ q)
@@ -257,8 +281,9 @@ lemma sheafHomBifunctor_map_hom_app (J : GrothendieckTopology C) [F.IsPrestack J
         (F.map T.unop.hom.op.toLoc).toFunctor.map f.2 :=
   F.presheafHomBifunctor_map_app f T h
 
-/-- A local morphism `p` over `T : Over S`, restricted to the terminal object of `Over T.left`, is
-the section over that object given by `p` as a morphism between the pullbacks of `M` and `N`. -/
+/-- A local morphism {lean}`p` over {lean}`T : Over S`, restricted to the terminal object of
+{lean}`Over T.left`, is the section over that object given by {lean}`p` as a morphism between the
+pullbacks of {lean}`M` and {lean}`N`. -/
 theorem overMapCompPresheafHomIso_hom_app_map_mapObjMkIdHom (M N : F.obj (.mk (op S))) (T : Over S)
     (p : (F.presheafHom M N).obj (op T)) :
     (F.overMapCompPresheafHomIso M N T.hom).hom.app (op (Over.mk (𝟙 T.left)))
@@ -273,8 +298,8 @@ theorem overMapCompPresheafHomIso_hom_app_map_mapObjMkIdHom (M N : F.obj (.mk (o
   rw [overMapCompPresheafHomIso_hom_app, presheafHomObjHomEquiv_eq_map, hp]
   simp [pullHom]
 
-/-- Restricting the section over the terminal object given by `φ : M ⟶ N` along `f : S' ⟶ S` gives
-the section over the terminal object given by `f^* φ`. -/
+/-- Restricting the section over the terminal object given by $`\varphi : M \longrightarrow N` along
+$`f : S' \longrightarrow S` gives the section over the terminal object given by $`f^* \varphi`. -/
 theorem overMapCompPresheafHomIso_hom_app_presheafHomObjHomEquiv {M N : F.obj (.mk (op S))}
     {S' : C} (f : S' ⟶ S) (φ : M ⟶ N) :
     (F.overMapCompPresheafHomIso M N f).hom.app (op (Over.mk (𝟙 S'))) ((F.presheafHom M N).map
@@ -286,9 +311,9 @@ theorem overMapCompPresheafHomIso_hom_app_presheafHomObjHomEquiv {M N : F.obj (.
   erw [mapComp'_naturality_1]
   exact (presheafHomObjHomEquiv_eq_map F _).symm
 
-/-- Restricting the presheaf of morphisms along `T.hom` and then along `p.left`, for `p : T' ⟶ T`
-in `Over S`, is restricting it along `T'.hom`, up to the comparison isomorphisms of `F` at the
-endpoints. -/
+/-- Restricting the presheaf of morphisms along {lean}`T.hom` and then along {lean}`p.left`, for
+$`p : T' \longrightarrow T` in {lean}`Over S`, is restricting it along {lean}`T'.hom`, up to the
+comparison isomorphisms of {lean}`F` at the endpoints. -/
 theorem overMapCompPresheafHomIso_hom_comp (M N : F.obj (.mk (op S))) {T T' : Over S}
     (p : T' ⟶ T) :
     (Functor.whiskerLeft (Over.map p.left).op (F.overMapCompPresheafHomIso M N T.hom).hom ≫
@@ -314,7 +339,7 @@ theorem overMapCompPresheafHomIso_hom_comp (M N : F.obj (.mk (op S))) {T T' : Ov
   exact h
 
 /-- The identification of the restriction of the presheaf of morphisms along the identity is
-conjugation by the unit isomorphism of `F` at the endpoints. -/
+conjugation by the unit isomorphism of {lean}`F` at the endpoints. -/
 theorem overMapCompPresheafHomIso_hom_id (M N : F.obj (.mk (op S))) :
     (F.overMapCompPresheafHomIso M N (𝟙 S)).hom =
       Functor.whiskerRight (NatTrans.op (Over.mapId S).inv) (F.presheafHom M N) ≫

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 
+set_option doc.verso true
+
 /-!
 # Equivalences with full subcategories of ideal quotients
 

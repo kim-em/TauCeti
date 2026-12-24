@@ -16,74 +16,86 @@ import TauCeti.CategoryTheory.Preadditive.Endomorphism
 import TauCeti.RingTheory.Jacobson.Quotient
 import TauCeti.RingTheory.Length.Free
 import TauCeti.RingTheory.Semisimple.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation of a space of irreducible morphisms
 
-Let `X` and `Y` be objects with local endomorphism rings in a `k`-linear category with binary
-biproducts. The space `Irr(X, Y) = rad(X, Y) / rad²(X, Y)` of irreducible morphisms is a bimodule
-over the residue division rings `F_Y = End Y / rad(End Y)` and `F_X = End X / rad(End X)`
-(`TauCeti/CategoryTheory/Preadditive/Radical/Bimodule.lean`; the source acts through the opposite
-ring, the action being antimultiplicative). The pair of its dimensions over these two division
-rings is the **valuation** `(a, b)` of the arrow `X → Y` of the valued Auslander-Reiten quiver:
-`a` is the dimension over the residue ring `F_Y` of the target and `b` the dimension over the
-residue ring `F_X` of the source (`TauCeti.irreducibleMorphismValuation`).
+Let $`X` and $`Y` be objects with local endomorphism rings in a $`k`-linear category with binary
+biproducts. The space
+$`\operatorname{Irr}(X, Y) = \operatorname{rad}(X, Y) / \operatorname{rad}^2(X, Y)` of irreducible
+morphisms is a bimodule over the residue division rings
+$`F_Y = \operatorname{End} Y / \operatorname{rad}(\operatorname{End} Y)` and
+$`F_X = \operatorname{End} X / \operatorname{rad}(\operatorname{End} X)`
+({module}`TauCeti.CategoryTheory.Preadditive.Radical.Bimodule`; the source acts through the opposite
+ring, the action being antimultiplicative). The pair of its dimensions over these two division rings
+is the *valuation* $`(a, b)` of the arrow $`X \to Y` of the valued Auslander-Reiten quiver: $`a` is
+the dimension over the residue ring $`F_Y` of the target and $`b` the dimension over the residue
+ring $`F_X` of the source ({forward}`TauCeti.irreducibleMorphismValuation`).
 
-This file makes the valuation usable. Over any base ring `k`, without finiteness assumptions, an
-entry of the valuation is one exactly when one irreducible morphism generates `Irr(X, Y)` over the
-corresponding residue ring, which is how valuations of explicit arrows are computed.
+This file makes the valuation usable. Over any base ring $`k`, without finiteness assumptions, an
+entry of the valuation is one exactly when one irreducible morphism generates
+$`\operatorname{Irr}(X, Y)` over the corresponding residue ring, which is how valuations of explicit
+arrows are computed.
 
-Over a commutative base ring `k`, both residue actions are compatible with the scalars of `k`
-(`TauCeti.instIsScalarTowerResiduePostcomp` and `TauCeti.instIsScalarTowerResiduePrecomp`), so
-`k → F_Y → Irr(X, Y)` and `k → F_X → Irr(X, Y)` are scalar towers. Consequently:
+Over a commutative base ring $`k`, both residue actions are compatible with the scalars of $`k`
+({name}`TauCeti.instIsScalarTowerResiduePostcomp` and
+{name}`TauCeti.instIsScalarTowerResiduePrecomp`), so $`k \to F_Y \to \operatorname{Irr}(X, Y)` and
+$`k \to F_X \to \operatorname{Irr}(X, Y)` are scalar towers. Consequently:
 
-* **finiteness**: when `Irr(X, Y)` is finitely generated over `k` it is finite-dimensional over
-  both residue division rings. This is the case for finitely generated modules over an Artin
-  algebra, whose morphism spaces are finitely generated over the commutative Artinian base, and
-  `Irr(X, Y)` inherits that by the Noetherian instance of
-  `TauCeti/CategoryTheory/Preadditive/Radical/Quotient/Basic.lean`;
-* **positivity**: in that case both entries of the valuation are positive exactly when an
-  irreducible morphism `X ⟶ Y` exists, so a nonzero `Irr(X, Y)` is valued by a pair of positive
-  integers;
-* **the tower law over a field**: `dim_k Irr(X, Y) = dim_k F_Y · a = dim_k F_X · b`. The two residue
-  division rings need not have the same `k`-dimension, which is how asymmetric valuations arise;
-* **algebraically closed fields**: when `k` is algebraically closed and the endomorphism algebras
-  are finite-dimensional, both residue division rings are `k` itself, and the valuation is
-  `(n, n)` with `n = dim_k Irr(X, Y)`.
+* *finiteness*: when $`\operatorname{Irr}(X, Y)` is finitely generated over $`k` it is
+  finite-dimensional over both residue division rings. This is the case for finitely generated
+  modules over an Artin algebra, whose morphism spaces are finitely generated over the commutative
+  Artinian base, and $`\operatorname{Irr}(X, Y)` inherits that by the Noetherian instance of
+  {module}`TauCeti.CategoryTheory.Preadditive.Radical.Quotient.Basic`;
+* *positivity*: in that case both entries of the valuation are positive exactly when an irreducible
+  morphism $`X \longrightarrow Y` exists, so a nonzero $`\operatorname{Irr}(X, Y)` is valued by a
+  pair of positive integers;
+* *the tower law over a field*:
+  $`\dim_k \operatorname{Irr}(X, Y) = \dim_k F_Y \cdot a = \dim_k F_X \cdot b`. The two residue
+  division rings need not have the same $`k`-dimension, which is how asymmetric valuations arise;
+* *algebraically closed fields*: when $`k` is algebraically closed and the endomorphism algebras
+  are finite-dimensional, both residue division rings are $`k` itself, and the valuation is
+  $`(n, n)` with $`n = \dim_k \operatorname{Irr}(X, Y)`.
 
 ## Main definitions
 
-* `TauCeti.irreducibleMorphismValuation k X Y`: the pair of dimensions of `Irr(X, Y)` over the
-  residue division rings of the target and of the source.
+* {forward}`TauCeti.irreducibleMorphismValuation` applied to $`k`, $`X` and $`Y`: the pair of
+  dimensions of $`\operatorname{Irr}(X, Y)` over the residue division rings of the target and of the
+  source.
 
 ## Main results
 
-* `TauCeti.instFiniteResiduePostcomp` and `TauCeti.instFiniteResiduePrecomp`: finiteness over the
-  base gives finiteness over each residue division ring.
-* `TauCeti.irreducibleMorphismValuation_fst_pos_iff` and
-  `TauCeti.irreducibleMorphismValuation_snd_pos_iff`: the entries of the valuation are positive
-  exactly when an irreducible morphism exists.
-* `TauCeti.irreducibleMorphismValuation_fst_eq_one_iff` and
-  `TauCeti.irreducibleMorphismValuation_snd_eq_one_iff`: an entry of the valuation is one exactly
-  when the class of one irreducible morphism generates over the corresponding residue ring;
-  `TauCeti.irreducibleMorphismValuation_eq_one_one_of_forall_sub_smul_mem` gives the valuation
-  `(1, 1)` when it already generates over a ring of scalars acting linearly on the category.
-* `TauCeti.finrank_residue_mul_irreducibleMorphismValuation_fst` and
-  `TauCeti.finrank_residueOp_mul_irreducibleMorphismValuation_snd`: **the tower law**
-  `dim_k F_Y · a = dim_k Irr(X, Y) = dim_k F_X · b` over a field.
-* `TauCeti.irreducibleMorphismValuation_eq_one_one_of_finrank_eq_one`: over a field, when `X`
-  and `Y` have local endomorphism rings, a one-dimensional `Irr(X, Y)` has valuation `(1, 1)`.
-* `TauCeti.toNat_length_irreducibleMorphismSpace_eq_fst_mul` and
-  `TauCeti.toNat_length_irreducibleMorphismSpace_eq_snd_mul`: the corresponding tower laws for
-  module lengths converted to natural numbers over a commutative base ring.
-* `TauCeti.irreducibleMorphismValuation_eq_of_isAlgClosed`: over an algebraically closed field
-  the valuation is `(dim_k Irr(X, Y), dim_k Irr(X, Y))`.
+* {forward}`TauCeti.instFiniteResiduePostcomp` and {forward}`TauCeti.instFiniteResiduePrecomp`:
+  finiteness over the base gives finiteness over each residue division ring.
+* {forward}`TauCeti.irreducibleMorphismValuation_fst_pos_iff` and
+  {forward}`TauCeti.irreducibleMorphismValuation_snd_pos_iff`: the entries of the valuation are
+  positive exactly when an irreducible morphism exists.
+* {forward}`TauCeti.irreducibleMorphismValuation_fst_eq_one_iff` and
+  {forward}`TauCeti.irreducibleMorphismValuation_snd_eq_one_iff`: an entry of the valuation is one
+  exactly when the class of one irreducible morphism generates over the corresponding residue ring;
+  {forward}`TauCeti.irreducibleMorphismValuation_eq_one_one_of_forall_sub_smul_mem` gives the
+  valuation $`(1, 1)` when it already generates over a ring of scalars acting linearly on the
+  category.
+* {forward}`TauCeti.finrank_residue_mul_irreducibleMorphismValuation_fst` and
+  {forward}`TauCeti.finrank_residueOp_mul_irreducibleMorphismValuation_snd`: *the tower law*
+  $`\dim_k F_Y \cdot a = \dim_k \operatorname{Irr}(X, Y) = \dim_k F_X \cdot b` over a field.
+* {forward}`TauCeti.irreducibleMorphismValuation_eq_one_one_of_finrank_eq_one`: over a field, when
+  $`X` and $`Y` have local endomorphism rings, a one-dimensional $`\operatorname{Irr}(X, Y)` has
+  valuation $`(1, 1)`.
+* {forward}`TauCeti.toNat_length_irreducibleMorphismSpace_eq_fst_mul` and
+  {forward}`TauCeti.toNat_length_irreducibleMorphismSpace_eq_snd_mul`: the corresponding tower laws
+  for module lengths converted to natural numbers over a commutative base ring.
+* {forward}`TauCeti.irreducibleMorphismValuation_eq_of_isAlgClosed`: over an algebraically closed
+  field the valuation is $`(\dim_k \operatorname{Irr}(X, Y), \dim_k \operatorname{Irr}(X, Y))`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Section VII.1, for the valuation of an arrow of the Auslander-Reiten
-  quiver by the two dimensions of `Irr(X, Y)` over the residue division rings.
+  quiver by the two dimensions of $`\operatorname{Irr}(X, Y)` over the residue division rings.
 -/
 
 public section
@@ -102,13 +114,13 @@ section Finite
 
 variable (k : Type*) [CommRing k] [Linear k C] (X Y : C)
 
-/-- **Finiteness over the residue ring of the target**: a space of irreducible morphisms that is
+/-- *Finiteness over the residue ring of the target*: a space of irreducible morphisms that is
 finitely generated over the base ring is finitely generated over the residue ring of the target. -/
 instance instFiniteResiduePostcomp [Module.Finite k (irreducibleMorphismSpace k X Y)] :
     Module.Finite (End Y ⧸ Ring.jacobson (End Y)) (irreducibleMorphismSpace k X Y) :=
   .of_restrictScalars_finite k _ _
 
-/-- **Finiteness over the residue ring of the source**: a space of irreducible morphisms that is
+/-- *Finiteness over the residue ring of the source*: a space of irreducible morphisms that is
 finitely generated over the base ring is finitely generated over the residue ring of the source. -/
 instance instFiniteResiduePrecomp [Module.Finite k (irreducibleMorphismSpace k X Y)] :
     Module.Finite ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ) (irreducibleMorphismSpace k X Y) :=
@@ -122,12 +134,13 @@ section Valuation
 
 variable (k : Type*) [Ring k] [Linear k C] (X Y : C)
 
-/-- **The valuation of the space of irreducible morphisms** `X ⟶ Y`: its dimension over the
-residue ring `End Y / rad(End Y)` of the target, and its dimension over the residue ring
-`End X / rad(End X)` of the source (acting through the opposite ring). Between objects with local
-endomorphism rings both residue rings are division rings, and when the space is nonzero and finite
-over the base ring this is the pair of positive integers labelling the arrow `X → Y` of the valued
-Auslander-Reiten quiver. -/
+/-- *The valuation of the space of irreducible morphisms* $`X \longrightarrow Y`: its dimension over
+the residue ring $`\operatorname{End} Y / \operatorname{rad}(\operatorname{End} Y)` of the target,
+and its dimension over the residue ring
+$`\operatorname{End} X / \operatorname{rad}(\operatorname{End} X)` of the source (acting through the
+opposite ring). Between objects with local endomorphism rings both residue rings are division rings,
+and when the space is nonzero and finite over the base ring this is the pair of positive integers
+labelling the arrow $`X \to Y` of the valued Auslander-Reiten quiver. -/
 noncomputable def irreducibleMorphismValuation : ℕ × ℕ :=
   (finrank (End Y ⧸ Ring.jacobson (End Y)) (irreducibleMorphismSpace k X Y),
     finrank ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ) (irreducibleMorphismSpace k X Y))
@@ -148,7 +161,7 @@ theorem irreducibleMorphismValuation_snd :
 
 variable [Limits.HasBinaryBiproducts C] [IsLocalRing (End X)] [IsLocalRing (End Y)]
 
-/-- **The first entry of the valuation is positive exactly when an irreducible morphism exists**,
+/-- *The first entry of the valuation is positive exactly when an irreducible morphism exists*,
 for a space of irreducible morphisms that is finitely generated over the residue ring of the
 target. -/
 theorem irreducibleMorphismValuation_fst_pos_iff
@@ -157,7 +170,7 @@ theorem irreducibleMorphismValuation_fst_pos_iff
   rw [irreducibleMorphismValuation_fst, finrank_pos_iff_of_free,
     nontrivial_irreducibleMorphismSpace_iff]
 
-/-- **The second entry of the valuation is positive exactly when an irreducible morphism exists**,
+/-- *The second entry of the valuation is positive exactly when an irreducible morphism exists*,
 for a space of irreducible morphisms that is finitely generated over the residue ring of the
 source. -/
 theorem irreducibleMorphismValuation_snd_pos_iff
@@ -166,9 +179,10 @@ theorem irreducibleMorphismValuation_snd_pos_iff
   rw [irreducibleMorphismValuation_snd, finrank_pos_iff_of_free,
     nontrivial_irreducibleMorphismSpace_iff]
 
-/-- **The first entry of the valuation is one exactly when one irreducible morphism generates
-over the target**: there is an irreducible `f : X ⟶ Y` such that every radical morphism
-`X ⟶ Y` is, modulo the square of the radical, `f` followed by an endomorphism of `Y`. -/
+/-- *The first entry of the valuation is one exactly when one irreducible morphism generates over
+the target*: there is an irreducible $`f : X \longrightarrow Y` such that every radical morphism
+$`X \longrightarrow Y` is, modulo the square of the radical, $`f` followed by an endomorphism of
+{lean}`Y`. -/
 theorem irreducibleMorphismValuation_fst_eq_one_iff :
     (irreducibleMorphismValuation k X Y).1 = 1 ↔ ∃ f : X ⟶ Y, IsIrreducibleMorphism f ∧
       ∀ u ∈ jacobsonRadical X Y, ∃ g : Y ⟶ Y, u - f ≫ g ∈ jacobsonRadicalSq X Y := by
@@ -191,9 +205,10 @@ theorem irreducibleMorphismValuation_fst_eq_one_iff :
     rw [residue_smul_irreducibleMorphismMk_eq_irreducibleMorphismMk_iff]
     simpa using neg_mem hg
 
-/-- **The second entry of the valuation is one exactly when one irreducible morphism generates
-over the source**: there is an irreducible `f : X ⟶ Y` such that every radical morphism
-`X ⟶ Y` is, modulo the square of the radical, an endomorphism of `X` followed by `f`. -/
+/-- *The second entry of the valuation is one exactly when one irreducible morphism generates over
+the source*: there is an irreducible $`f : X \longrightarrow Y` such that every radical morphism
+$`X \longrightarrow Y` is, modulo the square of the radical, an endomorphism of {lean}`X` followed
+by $`f`. -/
 theorem irreducibleMorphismValuation_snd_eq_one_iff :
     (irreducibleMorphismValuation k X Y).2 = 1 ↔ ∃ f : X ⟶ Y, IsIrreducibleMorphism f ∧
       ∀ u ∈ jacobsonRadical X Y, ∃ a : X ⟶ X, u - a ≫ f ∈ jacobsonRadicalSq X Y := by
@@ -217,10 +232,10 @@ theorem irreducibleMorphismValuation_snd_eq_one_iff :
     simpa using neg_mem ha
 
 variable {X Y} in
-/-- **The valuation is `(1, 1)` when one irreducible morphism spans over scalars**: if every
-radical morphism `X ⟶ Y` is, modulo the square of the radical, a scalar multiple of one
-irreducible `f : X ⟶ Y`, for any ring `A` acting linearly on the category, then both entries of
-the valuation are one. -/
+/-- *The valuation is $`(1, 1)` when one irreducible morphism spans over scalars*: if every radical
+morphism $`X \longrightarrow Y` is, modulo the square of the radical, a scalar multiple of one
+irreducible $`f : X \longrightarrow Y`, for any ring {lean}`A` acting linearly on the category, then
+both entries of the valuation are one. -/
 theorem irreducibleMorphismValuation_eq_one_one_of_forall_sub_smul_mem {A : Type*} [Ring A]
     [Linear A C] {f : X ⟶ Y} (hf : IsIrreducibleMorphism f)
     (h : ∀ u ∈ jacobsonRadical X Y, ∃ c : A, u - c • f ∈ jacobsonRadicalSq X Y) :
@@ -307,26 +322,26 @@ section Field
 
 variable (k : Type*) [Field k] [Linear k C] (X Y : C)
 
-/-- **The tower law for the target**: over a field `k`, the `k`-dimension of the space of
-irreducible morphisms is the `k`-dimension of the residue division ring of the target times the
-first entry of the valuation. -/
+/-- *The tower law for the target*: over a field {lean}`k`, the {lean}`k`-dimension of the space of
+irreducible morphisms is the {lean}`k`-dimension of the residue division ring of the target times
+the first entry of the valuation. -/
 theorem finrank_residue_mul_irreducibleMorphismValuation_fst [IsLocalRing (End Y)] :
     finrank k (End Y ⧸ Ring.jacobson (End Y)) * (irreducibleMorphismValuation k X Y).1 =
       finrank k (irreducibleMorphismSpace k X Y) :=
   finrank_mul_finrank _ _ _
 
-/-- **The tower law for the source**: over a field `k`, the `k`-dimension of the space of
-irreducible morphisms is the `k`-dimension of the residue division ring of the source times the
-second entry of the valuation. -/
+/-- *The tower law for the source*: over a field {lean}`k`, the {lean}`k`-dimension of the space of
+irreducible morphisms is the {lean}`k`-dimension of the residue division ring of the source times
+the second entry of the valuation. -/
 theorem finrank_residueOp_mul_irreducibleMorphismValuation_snd [IsLocalRing (End X)] :
     finrank k ((End X)ᵐᵒᵖ ⧸ Ring.jacobson (End X)ᵐᵒᵖ) * (irreducibleMorphismValuation k X Y).2 =
       finrank k (irreducibleMorphismSpace k X Y) :=
   finrank_mul_finrank _ _ _
 
 variable {k X Y} in
-/-- **A one-dimensional space of irreducible morphisms has valuation `(1, 1)`**: over a field `k`,
-when `X` and `Y` have local endomorphism rings, each entry of the valuation divides the dimension
-over `k` by the two tower laws. -/
+/-- *A one-dimensional space of irreducible morphisms has valuation $`(1, 1)`*: over a field
+{lean}`k`, when {lean}`X` and {lean}`Y` have local endomorphism rings, each entry of the valuation
+divides the dimension over {lean}`k` by the two tower laws. -/
 theorem irreducibleMorphismValuation_eq_one_one_of_finrank_eq_one [IsLocalRing (End X)]
     [IsLocalRing (End Y)] (h : finrank k (irreducibleMorphismSpace k X Y) = 1) :
     irreducibleMorphismValuation k X Y = (1, 1) :=
@@ -338,8 +353,8 @@ theorem irreducibleMorphismValuation_eq_one_one_of_finrank_eq_one [IsLocalRing (
 
 variable [IsAlgClosed k]
 
-/-- Over an algebraically closed field, the first entry of the valuation is the `k`-dimension of
-the space of irreducible morphisms, when the endomorphism algebra of the target is local and
+/-- Over an algebraically closed field, the first entry of the valuation is the {lean}`k`-dimension
+of the space of irreducible morphisms, when the endomorphism algebra of the target is local and
 finite-dimensional. -/
 theorem irreducibleMorphismValuation_fst_of_isAlgClosed [IsLocalRing (End Y)]
     [FiniteDimensional k (End Y)] :
@@ -349,8 +364,8 @@ theorem irreducibleMorphismValuation_fst_of_isAlgClosed [IsLocalRing (End Y)]
   rw [← finrank_residue_mul_irreducibleMorphismValuation_fst, e.toLinearEquiv.finrank_eq,
     finrank_self, one_mul]
 
-/-- Over an algebraically closed field, the second entry of the valuation is the `k`-dimension of
-the space of irreducible morphisms, when the endomorphism algebra of the source is local and
+/-- Over an algebraically closed field, the second entry of the valuation is the {lean}`k`-dimension
+of the space of irreducible morphisms, when the endomorphism algebra of the source is local and
 finite-dimensional. -/
 theorem irreducibleMorphismValuation_snd_of_isAlgClosed [IsLocalRing (End X)]
     [FiniteDimensional k (End X)] :
@@ -360,9 +375,9 @@ theorem irreducibleMorphismValuation_snd_of_isAlgClosed [IsLocalRing (End X)]
   rw [← finrank_residueOp_mul_irreducibleMorphismValuation_snd, e.toLinearEquiv.finrank_eq,
     finrank_self, one_mul]
 
-/-- **Over an algebraically closed field the valuation is symmetric**: between objects with local
+/-- *Over an algebraically closed field the valuation is symmetric*: between objects with local
 finite-dimensional endomorphism algebras, the valuation of the space of irreducible morphisms is
-`(n, n)` with `n` its `k`-dimension. -/
+$`(n, n)` with $`n` its {lean}`k`-dimension. -/
 theorem irreducibleMorphismValuation_eq_of_isAlgClosed [IsLocalRing (End X)]
     [IsLocalRing (End Y)] [FiniteDimensional k (End X)] [FiniteDimensional k (End Y)] :
     irreducibleMorphismValuation k X Y =

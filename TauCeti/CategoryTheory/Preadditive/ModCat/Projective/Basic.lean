@@ -10,12 +10,14 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.FiniteFree
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
 
+set_option doc.verso true
+
 /-!
 # Projective modules over a preadditive category
 
-Over an essentially small preadditive category, a map from a finitely generated module into
-a projective module is fixed by an endomorphism factoring through a finite free module.
-The proof uses `ModCat.exists_retract_coproduct_yoneda`.
+Over an essentially small preadditive category, a map from a finitely generated module into a
+projective module is fixed by an endomorphism factoring through a finite free module. The proof uses
+{name (full := TauCeti.ModCat.exists_retract_coproduct_yoneda)}`ModCat.exists_retract_coproduct_yoneda`.
 -/
 
 public section

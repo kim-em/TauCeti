@@ -7,21 +7,26 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # Additive structure of morphism-ideal quotients
 
-Quotienting an additive category by a two-sided morphism ideal preserves zero objects and
-finite biproducts. These instances allow the quotient to be used as an additive category, not
-just as a category with additive hom groups. The quotient functor preserves these biproducts
-by Mathlib's `Functor.preservesFiniteBiproductsOfAdditive`; its standard biproduct comparison
-isomorphisms therefore apply without a separate choice of sums in the quotient.
+Quotienting an additive category by a two-sided morphism ideal preserves zero objects and finite
+biproducts. These instances allow the quotient to be used as an additive category, not just as a
+category with additive hom groups. The quotient functor preserves these biproducts by Mathlib's
+{name (full := CategoryTheory.Functor.preservesFiniteBiproductsOfAdditive)}`Functor.preservesFiniteBiproductsOfAdditive`;
+its standard biproduct comparison isomorphisms therefore apply without a separate choice of sums in
+the quotient.
 
-The constructions reuse Mathlib's `Functor.hasZeroObject_of_additive`,
-`Functor.hasFiniteProducts_of_additive_of_essSurj`, and biproduct preservation API.
+The constructions reuse Mathlib's
+{name (full := CategoryTheory.Functor.hasZeroObject_of_additive)}`Functor.hasZeroObject_of_additive`,
+{name (full := CategoryTheory.Functor.hasFiniteProducts_of_additive_of_essSurj)}`Functor.hasFiniteProducts_of_additive_of_essSurj`,
+and biproduct preservation API.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_,
   Chapter IV, Section 1.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Section I.2.

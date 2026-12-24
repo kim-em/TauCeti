@@ -9,35 +9,51 @@ public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.CategoryTheory.Functor.OfSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-object categories of opposite monoids
 
-For a monoid `M`, the one-object category `SingleObj M` has the elements of `M` as endomorphisms
-of its object `∗`, composed by `f ≫ g = g * f`. Reversing the multiplication is the same as
-reversing the composition: `SingleObj Mᵐᵒᵖ` is isomorphic to the opposite category
-`(SingleObj M)ᵒᵖ`, a morphism `op a` going to `a.op`. The category `SingleObj M` is also
-essentially small as soon as `M` is small, since it has one object.
+For a monoid $`M`, the one-object category
+{forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj M` has the elements of $`M` as
+endomorphisms of its object $`\ast`, composed by $`f \gg g = g \cdot f`. Reversing the
+multiplication is the same as reversing the composition:
+{forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj Mᵐᵒᵖ` is isomorphic to the opposite
+category {forward_lean (ns := CategoryTheory.SingleObj)}`(SingleObj M)ᵒᵖ`, a morphism
+$`\operatorname{op} a` going to {name}`Quiver.Hom.op` of $`a`. The category
+{forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj M` is also essentially small as soon as
+$`M` is small, since it has one object.
 
-In `SingleObj Mᵐᵒᵖ` composition is multiplication in `M` in the written order, so the composite
-`c₀ ⟶ cₙ` of a sequence of arrows `fᵢ : cᵢ ⟶ cᵢ₊₁` is the product `f₀ ⋯ fₙ₋₁` in `M`
-(`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`). This is how sequence conditions on
-the one-object category of left modules over a ring, such as T-nilpotence, become conditions on
-products in the ring.
+In {forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj Mᵐᵒᵖ` composition is multiplication in
+$`M` in the written order, so the composite $`c_0 \longrightarrow c_n` of a sequence of arrows
+$`f_i : c_i \longrightarrow c_{i+1}` is the product $`f_0 \cdots f_{n-1}` in $`M`
+({forward}`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`). This is how sequence
+conditions on the one-object category of left modules over a ring, such as T-nilpotence, become
+conditions on products in the ring.
 
 ## Main definitions
 
-* `CategoryTheory.SingleObj.mulOppositeEquiv M : SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ`, with the
-  computation lemmas `mulOppositeEquiv_functor_obj`, `mulOppositeEquiv_functor_map`,
-  `mulOppositeEquiv_inverse_obj` and `mulOppositeEquiv_inverse_map`, and identity unit and counit
-  components.
+* {forward}`CategoryTheory.SingleObj.mulOppositeEquiv` $`M` of type
+  {forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ`, with the
+  computation lemmas
+  {forward (full := CategoryTheory.SingleObj.mulOppositeEquiv_functor_obj)}`mulOppositeEquiv_functor_obj`,
+  {forward (full := CategoryTheory.SingleObj.mulOppositeEquiv_functor_map)}`mulOppositeEquiv_functor_map`,
+  {forward (full := CategoryTheory.SingleObj.mulOppositeEquiv_inverse_obj)}`mulOppositeEquiv_inverse_obj`
+  and
+  {forward (full := CategoryTheory.SingleObj.mulOppositeEquiv_inverse_map)}`mulOppositeEquiv_inverse_map`,
+  and identity unit and counit components.
 
 ## Main results
 
-* The instance `EssentiallySmall.{w} (SingleObj M)` for a `w`-small monoid `M`.
-* `CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`: in `SingleObj Mᵐᵒᵖ`, the composite
-  of the first `n` arrows of a sequence is the product of the arrows in `M`, in order, and
-  `CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero_comp` follows it by one more arrow.
+* The instance {name}`CategoryTheory.EssentiallySmall` (at universe $`w`) of
+  {forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj M` for a $`w`-small monoid $`M`.
+* {forward}`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero`: in
+  {forward_lean (ns := CategoryTheory.SingleObj)}`SingleObj Mᵐᵒᵖ`, the composite of the first $`n`
+  arrows of a sequence is the product of the arrows in $`M`, in order, and
+  {forward}`CategoryTheory.SingleObj.unop_ofSequence_map_homOfLE_zero_comp` follows it by one more
+  arrow.
 -/
 
 public section
@@ -50,8 +66,8 @@ namespace CategoryTheory.SingleObj
 
 variable (M : Type*) [Monoid M]
 
-/-- The isomorphism of categories `SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ`: a morphism `op a` goes to
-`a.op`. -/
+/-- The isomorphism of categories {lean}`SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ`: a morphism
+$`\operatorname{op} a` goes to {name}`Quiver.Hom.op` of $`a`. -/
 def mulOppositeEquiv : SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ where
   functor :=
     { obj _ := op (SingleObj.star M)
@@ -68,58 +84,60 @@ def mulOppositeEquiv : SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ where
 
 variable {M}
 
-/-- The functor of `mulOppositeEquiv M` sends the object to `op ∗`. -/
+/-- The functor of {lean}`mulOppositeEquiv M` sends the object to $`op *`. -/
 @[simp]
 theorem mulOppositeEquiv_functor_obj (X : SingleObj Mᵐᵒᵖ) :
     (mulOppositeEquiv M).functor.obj X = op (SingleObj.star M) :=
   (rfl)
 
-/-- The functor of `mulOppositeEquiv M` sends `op a` to `a.op`. -/
+/-- The functor of {lean}`mulOppositeEquiv M` sends $`\operatorname{op} a` to {name}`Quiver.Hom.op`
+of $`a`. -/
 @[simp]
 theorem mulOppositeEquiv_functor_map {X Y : SingleObj Mᵐᵒᵖ} (f : X ⟶ Y) :
     (mulOppositeEquiv M).functor.map f =
       Quiver.Hom.op (X := SingleObj.star M) (Y := SingleObj.star M) (MulOpposite.unop f) :=
   (rfl)
 
-/-- The inverse of `mulOppositeEquiv M` sends the object to `∗`. -/
+/-- The inverse of {lean}`mulOppositeEquiv M` sends the object to $`\ast`. -/
 @[simp]
 theorem mulOppositeEquiv_inverse_obj (X : (SingleObj M)ᵒᵖ) :
     (mulOppositeEquiv M).inverse.obj X = SingleObj.star Mᵐᵒᵖ :=
   (rfl)
 
-/-- The inverse of `mulOppositeEquiv M` sends `a.op` to `op a`. -/
+/-- The inverse of {lean}`mulOppositeEquiv M` sends {name}`Quiver.Hom.op` of $`a` to
+$`\operatorname{op} a`. -/
 @[simp]
 theorem mulOppositeEquiv_inverse_map {X Y : (SingleObj M)ᵒᵖ} (f : X ⟶ Y) :
     (mulOppositeEquiv M).inverse.map f = (MulOpposite.op f.unop : Mᵐᵒᵖ) :=
   (rfl)
 
-/-- The unit of `mulOppositeEquiv M` is the identity. -/
+/-- The unit of {lean}`mulOppositeEquiv M` is the identity. -/
 @[simp]
 theorem mulOppositeEquiv_unitIso_hom_app (X : SingleObj Mᵐᵒᵖ) :
     (mulOppositeEquiv M).unitIso.hom.app X = 𝟙 X :=
   (rfl)
 
-/-- The inverse unit of `mulOppositeEquiv M` is the identity. -/
+/-- The inverse unit of {lean}`mulOppositeEquiv M` is the identity. -/
 @[simp]
 theorem mulOppositeEquiv_unitIso_inv_app (X : SingleObj Mᵐᵒᵖ) :
     (mulOppositeEquiv M).unitIso.inv.app X = 𝟙 X :=
   (rfl)
 
-/-- The counit of `mulOppositeEquiv M` is the identity. -/
+/-- The counit of {lean}`mulOppositeEquiv M` is the identity. -/
 @[simp]
 theorem mulOppositeEquiv_counitIso_hom_app (X : (SingleObj M)ᵒᵖ) :
     (mulOppositeEquiv M).counitIso.hom.app X = 𝟙 X :=
   (rfl)
 
-/-- The inverse counit of `mulOppositeEquiv M` is the identity. -/
+/-- The inverse counit of {lean}`mulOppositeEquiv M` is the identity. -/
 @[simp]
 theorem mulOppositeEquiv_counitIso_inv_app (X : (SingleObj M)ᵒᵖ) :
     (mulOppositeEquiv M).counitIso.inv.app X = 𝟙 X :=
   (rfl)
 
-/-- **Composites of sequences in `SingleObj Mᵐᵒᵖ`.** The composite `c₀ ⟶ cₙ` of a sequence of
-arrows `fᵢ : cᵢ ⟶ cᵢ₊₁` is the product `f₀ ⋯ fₙ₋₁` in `M`: passing through the multiplicative
-opposite puts the newest factor on the right. -/
+/-- *Composites of sequences in {lean}`SingleObj Mᵐᵒᵖ`.* The composite $`c_0 \longrightarrow c_n` of
+a sequence of arrows $`f_i : c_i \longrightarrow c_{i+1}` is the product $`f_0 \cdots f_{n-1}` in
+{lean}`M`: passing through the multiplicative opposite puts the newest factor on the right. -/
 theorem unop_ofSequence_map_homOfLE_zero {c : ℕ → SingleObj Mᵐᵒᵖ} (f : ∀ i, c i ⟶ c (i + 1))
     (n : ℕ) :
     MulOpposite.unop ((Functor.ofSequence f).map (homOfLE (Nat.zero_le n))) =
@@ -130,8 +148,9 @@ theorem unop_ofSequence_map_homOfLE_zero {c : ℕ → SingleObj Mᵐᵒᵖ} (f :
     rw [Functor.ofSequence_map_homOfLE_le_succ f (Nat.zero_le n), SingleObj.comp_as_mul,
       MulOpposite.unop_mul, ih, List.prod_range_succ]
 
-/-- In `SingleObj Mᵐᵒᵖ`, following the composite `c₀ ⟶ cₘ` of a sequence of arrows by `t`
-multiplies the product `f₀ ⋯ fₘ₋₁` in `M` by `t` on the right. -/
+/-- In {lean}`SingleObj Mᵐᵒᵖ`, following the composite $`c_0 \longrightarrow c_m` of a sequence of
+arrows by {lean}`t` multiplies the product $`f_0 \cdots f_{m-1}` in {lean}`M` by {lean}`t` on the
+right. -/
 theorem unop_ofSequence_map_homOfLE_zero_comp {c : ℕ → SingleObj Mᵐᵒᵖ}
     (f : ∀ i, c i ⟶ c (i + 1)) (m : ℕ) {X : SingleObj Mᵐᵒᵖ}
     (t : (Functor.ofSequence f).obj m ⟶ X) :

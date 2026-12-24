@@ -7,12 +7,16 @@ module
 
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients of products of torsor classes
 
-Extending the structure group along a homomorphism of commutative group sheaves preserves
-products of torsor classes. An isomorphism of such sheaves induces `NonabelianH1.mapMulEquiv`.
+Extending the structure group along a homomorphism of commutative group sheaves preserves products
+of torsor classes. An isomorphism of such sheaves induces
+{forward (full := CategoryTheory.Sheaf.NonabelianH1.mapMulEquiv)}`NonabelianH1.mapMulEquiv`.
 -/
 
 public noncomputable section

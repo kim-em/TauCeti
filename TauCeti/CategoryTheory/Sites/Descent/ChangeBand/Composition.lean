@@ -6,31 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.ChangeBand.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition after extension of an abelian band
 
-For an abelian banding and a homomorphism of coefficient sheaves, composition of local
-isomorphisms descends to their extended torsors on a fixed slice site. Locally the formula is
-`([p, a], [q, c]) ↦ [p ≫ q, a * c]`, with the multiplicative notation for additive coefficients.
+For an abelian banding and a homomorphism of coefficient sheaves, composition of local isomorphisms
+descends to their extended torsors on a fixed slice site. Locally the formula is
+$`([p, a], [q, c]) \mapsto [p \gg q, a \cdot c]`, with the multiplicative notation for additive
+coefficients.
 
 The construction uses the existing isomorphism torsors and extension of structure group.
-Composition, identity and inversion are morphisms of sheaves; their laws hold on every object
-of the slice. Evaluation at its terminal object gives `ChangeBandFiber`, a groupoid with the
-positive coefficient action, simply transitive on parallel arrows, and the comparison functor
-`toChangeBandFiber`. Translation of the identity identifies the coefficients with every automorphism
-group (`changeBandFiberAutEquiv`). The comparison functor is essentially surjective, and fully
-faithful along an isomorphism of coefficient sheaves (`fullyFaithfulToChangeBandFiber`).
-Transport of the extended sheaves in their endpoints (`changeBandHomMap`) is
-composition with the images of the transporting arrows.
+Composition, identity and inversion are morphisms of sheaves; their laws hold on every object of the
+slice. Evaluation at its terminal object gives
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.ChangeBandFiber)}`ChangeBandFiber`, a
+groupoid with the positive coefficient action, simply transitive on parallel arrows, and the
+comparison functor
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandFiber)}`toChangeBandFiber`.
+Translation of the identity identifies the coefficients with every automorphism group
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandFiberAutEquiv)}`changeBandFiberAutEquiv`).
+The comparison functor is essentially surjective, and fully faithful along an isomorphism of
+coefficient sheaves
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.fullyFaithfulToChangeBandFiber)}`fullyFaithfulToChangeBandFiber`).
+Transport of the extended sheaves in their endpoints
+({forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.changeBandHomMap)}`changeBandHomMap`)
+is composition with the images of the transporting arrows.
 
-The object and arrow universes of the site and the fibres remain independent. In particular
-the construction admits site objects in `Type (u+1)`, site arrows in `Type u`, and fibres in
-`Cat.{u, u+1}`. Sheafification is required in the coefficient universe, as for `Torsor.map`.
+The object and arrow universes of the site and the fibres remain independent. In particular the
+construction admits site objects in {forward_lean}`Type (u+1)`, site arrows in
+{forward_lean}`Type u`, and fibres in
+{forward_lean (ns := CategoryTheory.Pseudofunctor.AbelianBanding.ChangeBandFiber)}`Cat.{u, u+1}`.
+Sheafification is required in the coefficient universe, as for
+{name (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map`.
 
 ## References
 
-* [Martin Olsson, *Stacks*](https://stacky.net/files/written/Stacks/Stacks.pdf),
+* [Martin Olsson, _Stacks_](https://stacky.net/files/written/Stacks/Stacks.pdf),
   Theorem 31.7 (reverse construction).
 -/
 
@@ -506,7 +519,7 @@ private lemma compSection_smul {x y z : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
   exact b.compSection_smul_charts φ _ _ _ _ d e
 
 /-- Composition on the extended isomorphism sheaves on the fixed slice site.
-In local trivializations it sends `([p, a], [q, c])` to `[p ≫ q, a * c]`. -/
+In local trivializations it sends $`([p, a], [q, c])` to $`[p \gg q, a \cdot c]`. -/
 def changeBandComp (x y z : F.obj (.mk (op U))) :
     ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf ⊗
       ((b.changeBandHomFunctor φ U).obj (op y, z)).sheaf ⟶
@@ -517,7 +530,7 @@ def changeBandComp (x y z : F.obj (.mk (op U))) :
         ext p
         exact (b.compSection_map φ f p.1 p.2).symm }
 
-/-- The identity section of an extended isomorphism sheaf, represented by `[𝟙, 1]`. -/
+/-- The identity section of an extended isomorphism sheaf, represented by $`[𝟙, 1]`. -/
 def changeBandId (x : F.obj (.mk (op U))) :
     𝟙_ (Sheaf (J.over U) (Type v')) ⟶ ((b.changeBandHomFunctor φ U).obj (op x, x)).sheaf :=
   ObjectProperty.homMk
@@ -526,7 +539,7 @@ def changeBandId (x : F.obj (.mk (op U))) :
         ext _
         exact (b.idSection_map φ x f).symm }
 
-/-- Inversion on extended isomorphism sheaves, locally `[p, a] ↦ [p⁻¹, a⁻¹]`. -/
+/-- Inversion on extended isomorphism sheaves, locally $`[p, a] \mapsto [p^{-1}, a^{-1}]`. -/
 def changeBandInv (x y : F.obj (.mk (op U))) :
     ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf ⟶
       ((b.changeBandHomFunctor φ U).obj (op y, x)).sheaf :=
@@ -669,9 +682,9 @@ lemma changeBandInv_smul (x y : F.obj (.mk (op U))) (T : (Over U)ᵒᵖ)
   · rw [compSection_smul, inv_mul_cancel, one_smul]
     exact b.changeBandInv_comp φ x y T s
 
-/-- Transport of an extended Hom sheaf along arrows `u : x' ⟶ x` and `w : y ⟶ y'` of the original
-fibre: the action of `changeBandHomFunctor` on the pair `(u, w)`, locally
-`[p, c] ↦ [u ≫ p ≫ w, c]`. -/
+/-- Transport of an extended Hom sheaf along arrows $`u : x' \longrightarrow x` and
+$`w : y \longrightarrow y'` of the original fibre: the action of {name}`changeBandHomFunctor` on the
+pair $`(u, w)`, locally $`[p, c] \mapsto [u \gg p \gg w, c]`. -/
 abbrev changeBandHomMap {x x' y y' : F.obj (.mk (op U))} (u : x' ⟶ x) (w : y ⟶ y') :
     ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf ⟶
       ((b.changeBandHomFunctor φ U).obj (op x', y')).sheaf :=
@@ -738,7 +751,7 @@ lemma changeBandHomMap_hom_app {x x' y y' : F.obj (.mk (op U))} (u : x' ⟶ x) (
   -- Both representatives are `F(T) u ≫ p ≫ F(T) w`, by definition of `presheafHom`.
   rfl
 
-/-- The objects of the changed-band fibre over `U`. Morphisms are the sections over the
+/-- The objects of the changed-band fibre over {lean}`U`. Morphisms are the sections over the
 terminal slice object of the extended isomorphism torsors. -/
 @[ext]
 structure ChangeBandFiber (b : F.AbelianBanding J A) (φ : A ⟶ B) (U : C) where
@@ -803,7 +816,7 @@ end ChangeBandFiber
     exact (congrArg _ (F.presheafHomObjHomEquiv_comp p q)).trans
       (b.changeBandComp_toMap_toMap φ _ _ _).symm
 
-/-- The positive action of `B(U)` on the arrows of the changed-band fibre. -/
+/-- The positive action of $`B(U)` on the arrows of the changed-band fibre. -/
 instance changeBandFiberMulAction (x y : b.ChangeBandFiber φ U) :
     MulAction (Multiplicative (B.obj.obj (op U))) (x ⟶ y) :=
   let T := op (Over.mk (𝟙 U))
@@ -868,8 +881,8 @@ instance isPretransitive_changeBandFiber (x y : b.ChangeBandFiber φ U) :
     exact ⟨a, (ChangeBandFiber.homEquiv b φ x y).injective
       ((ChangeBandFiber.homEquiv_smul b φ a s).trans hg)⟩
 
-/-- The automorphisms of an object of the changed-band fibre over `U` are the coefficients `B(U)`,
-acting by translation of the identity. -/
+/-- The automorphisms of an object of the changed-band fibre over {lean}`U` are the coefficients
+$`B(U)`, acting by translation of the identity. -/
 def changeBandFiberAutEquiv (x : b.ChangeBandFiber φ U) :
     Multiplicative (B.obj.obj (op U)) ≃* Aut x :=
   MulEquiv.ofBijective

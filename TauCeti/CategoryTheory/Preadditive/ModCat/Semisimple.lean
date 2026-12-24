@@ -11,22 +11,25 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.IdealAction.Reduction
 public import TauCeti.CategoryTheory.Semisimple.Coproduct
 
 import Mathlib.Order.Bounds.OrderIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple modules over a preadditive category
 
-A module over a preadditive category is semisimple (`TauCeti.ModCat.IsSemisimple`) when its
+A module over a preadditive category is semisimple ({forward}`TauCeti.ModCat.IsSemisimple`) when its
 subobject lattice is complemented. Over an essentially small preadditive category, a module is
 semisimple exactly when it is a coproduct of simple modules, by the decomposition theorem for
 compactly generated subobject lattices. Without any smallness assumption, a module is
-semisimple exactly when its simple subobjects have least upper bound `⊤`, since its subobjects
+semisimple exactly when its simple subobjects have least upper bound $`\top`, since its subobjects
 are order-isomorphic to the complete lattice of concrete submodules. Consequently every module
 is semisimple as soon as every representable module is. Restriction along the quotient functor
-`C ⥤ C ⧸ I` by a two-sided ideal preserves and reflects semisimplicity, as it identifies the
+$`C \to C / I` by a two-sided ideal preserves and reflects semisimplicity, as it identifies the
 submodule lattices.
 
-See B. Mitchell, *Rings with several objects*, §4, p. 19, and D. Simson,
-*On pure global dimension of locally finitely presented Grothendieck categories*, §1, p. 93,
+See B. Mitchell, _Rings with several objects_, §4, p. 19, and D. Simson,
+_On pure global dimension of locally finitely presented Grothendieck categories_, §1, p. 93,
 for the criterion on representables. Here modules are contravariant.
 -/
 
@@ -57,8 +60,8 @@ theorem isSemisimple_iff_exists_iso_sigma [EssentiallySmall.{w} C] (M : ModCat.{
       ∃ (ι : Type w) (A : ι → ModCat.{w} C), (∀ i, Simple (A i)) ∧ Nonempty (M ≅ ∐ A) :=
   complementedLattice_iff_exists_iso_sigma M
 
-/-- A module is semisimple if and only if its simple subobjects have least upper bound `⊤`.
-This holds in every value universe, with no smallness assumption on `C`. -/
+/-- A module is semisimple if and only if its simple subobjects have least upper bound $`\top`.
+This holds in every value universe, with no smallness assumption on {lean}`C`. -/
 theorem isSemisimple_iff_isLUB_atoms (M : ModCat.{w} C) :
     M.IsSemisimple ↔ IsLUB {A : Subobject M | IsAtom A} ⊤ := by
   -- Concrete submodules form a complete lattice, order-isomorphic to the subobjects.
@@ -81,8 +84,8 @@ namespace TauCeti.MorphismIdeal
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A module over the quotient `C ⧸ I` by a two-sided ideal is semisimple exactly when its
-restriction to `C` is. -/
+/-- A module over the quotient $`C / I` by a two-sided ideal is semisimple exactly when its
+restriction to {lean}`C` is. -/
 @[simp]
 theorem isSemisimple_restrictModCat_obj_iff (I : MorphismIdeal C) (G : ModCat.{w} I.Quotient) :
     (I.restrictModCat.obj G).IsSemisimple ↔ G.IsSemisimple := by

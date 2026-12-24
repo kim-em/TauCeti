@@ -7,38 +7,54 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central sections of a constant pseudofunctor
 
-For a category `D`, the constant pseudofunctor `Pseudofunctor.constant C D` on `C` has every
-fibre `D` and every pullback functor the identity. A unit `z` of the categorical centre of `D` is
-then a central section over every `U`, with value `z` at every arrow `V ⟶ U`
-(`BandFixtures.constantSection`), and every central section is of this form: the units of the
-centre of `D` are the central sections over `U` (`BandFixtures.constantSectionsEquiv`), the
-inverse evaluating a section at the identity of `U`.
-Restriction along any arrow keeps the centre unit. No topology or terminal object is used.
+For a category $`D`, the constant pseudofunctor
+{name (full := CategoryTheory.Pseudofunctor.constant)}`Pseudofunctor.constant` of $`C` and $`D` on
+$`C` has every fibre $`D` and every pullback functor the identity. A unit $`z` of the categorical
+centre of $`D` is then a central section over every $`U`, with value $`z` at every arrow
+$`V \longrightarrow U`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSection)}`BandFixtures.constantSection`),
+and every central section is of this form: the units of the centre of $`D` are the central sections
+over $`U`
+({forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSectionsEquiv)}`BandFixtures.constantSectionsEquiv`),
+the inverse evaluating a section at the identity of $`U`. Restriction along any arrow keeps the
+centre unit. No topology or terminal object is used.
 
 ## Main definitions
 
-In the namespace `CategoryTheory.Pseudofunctor.BandFixtures`:
+In the namespace CategoryTheory.Pseudofunctor.BandFixtures:
 
-* `constantSection U z`: the central section over `U` with value `z` at every arrow.
-* `constantSectionsEquiv C D U : (CatCenter D)ˣ ≃* IntrinsicBandSections (constant C D) U`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSection)}`constantSection`
+  applied to $`U` and $`z`: the central section over $`U` with value $`z` at every arrow.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSectionsEquiv)}`constantSectionsEquiv`
+  applied to $`C`, $`D` and $`U`: the multiplicative equivalence ({name}`MulEquiv`) between the
+  units of {name (full := CategoryTheory.CatCenter)}`CatCenter` of $`D` and
+  {name (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections)}`IntrinsicBandSections` of the
+  constant pseudofunctor over $`U`.
 
 ## Main results
 
-* `val_constantSection`, `restrict_constantSection`: the value at every arrow is `z`, and
-  restriction gives the constant section of the same `z`.
-* `val_eq_val_id_of_constant`: a central section has the same value at every arrow as at the
-  identity.
-* `constantSectionsEquiv_apply`, `constantSectionsEquiv_symm_apply`: the forward map is
-  `constantSection`, the inverse is the value at the identity arrow.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.val_constantSection)}`val_constantSection`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.restrict_constantSection)}`restrict_constantSection`:
+  the value at every arrow is $`z`, and restriction gives the constant section of the same $`z`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.val_eq_val_id_of_constant)}`val_eq_val_id_of_constant`:
+  a central section has the same value at every arrow as at the identity.
+* {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSectionsEquiv_apply)}`constantSectionsEquiv_apply`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSectionsEquiv_symm_apply)}`constantSectionsEquiv_symm_apply`:
+  the forward map is
+  {forward (full := CategoryTheory.Pseudofunctor.BandFixtures.constantSection)}`constantSection`,
+  the inverse is the value at the identity arrow.
 
 ## References
 
 * [The Stacks Project, Lemma 8.11.8 (0CJY)](https://stacks.math.columbia.edu/tag/0CJY): the
-  central sections `ZF(U)` computed here for the constant pseudofunctor are those of this lemma.
+  central sections $`ZF(U)` computed here for the constant pseudofunctor are those of this lemma.
 -/
 
 public section
@@ -51,8 +67,9 @@ namespace CategoryTheory.Pseudofunctor.BandFixtures
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 
-/-- The **constant section** over `U` of a unit `z` of the centre of `D`: the central section of
-the constant pseudofunctor with value `z` at every arrow `V ⟶ U`. -/
+/-- The *constant section* over {lean}`U` of a unit {lean}`z` of the centre of {lean}`D`: the
+central section of the constant pseudofunctor with value {lean}`z` at every arrow
+$`V \longrightarrow U`. -/
 def constantSection (U : C) (z : (CatCenter D)ˣ) : IntrinsicBandSections (constant C D) U :=
   IntrinsicBandSections.ofCompatible (fun _ _ ↦ z)
     -- every pullback functor of `constant C D` is `𝟭 D` by definition (`constant_map`), and the
@@ -73,8 +90,8 @@ theorem restrict_constantSection {U V : C} (f : V ⟶ U) (z : (CatCenter D)ˣ) :
   IntrinsicBandSections.ext fun W a x ↦ by
     simp only [IntrinsicBandSections.val_restrict, val_constantSection]
 
-/-- A central section of the constant pseudofunctor has the same value at every arrow `V ⟶ U` as
-at the identity of `U`. -/
+/-- A central section of the constant pseudofunctor has the same value at every arrow
+$`V \longrightarrow U` as at the identity of {lean}`U`. -/
 theorem val_eq_val_id_of_constant {U : C} (s : IntrinsicBandSections (constant C D) U) {V : C}
     (f : V ⟶ U) : s.val V f = s.val U (𝟙 U) :=
   Units.ext <| CatCenter.ext _ _ fun x ↦ by
@@ -86,8 +103,9 @@ theorem val_eq_val_id_of_constant {U : C} (s : IntrinsicBandSections (constant C
     exact h.symm
 
 variable (C D) in
-/-- **The central sections of a constant pseudofunctor** over `U` are the units of the centre of
-its fibre: the forward map is `constantSection`, the inverse evaluates at the identity of `U`. -/
+/-- *The central sections of a constant pseudofunctor* over {lean}`U` are the units of the centre of
+its fibre: the forward map is {name}`constantSection`, the inverse evaluates at the identity of
+{lean}`U`. -/
 def constantSectionsEquiv (U : C) : (CatCenter D)ˣ ≃* IntrinsicBandSections (constant C D) U where
   toFun := constantSection U
   invFun s := s.val U (𝟙 U)

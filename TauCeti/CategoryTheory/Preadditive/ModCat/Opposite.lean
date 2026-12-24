@@ -8,12 +8,14 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Basic
 public import TauCeti.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Modules over the double opposite category
 
-Restriction along the double-opposite equivalence transports modules between `C` and
-`Cᵒᵖᵒᵖ`. This identifies a left `C`-module with a right `Cᵒᵖ`-module when reversing
-the factors of a tensor product.
+Restriction along the double-opposite equivalence transports modules between $`C` and $`C^{opop}`.
+This identifies a left $`C`-module with a right $`C^{\mathrm{op}}`-module when reversing the factors
+of a tensor product.
 -/
 
 public section
@@ -24,7 +26,7 @@ universe w v u
 
 namespace TauCeti.ModCat
 
-/-- Restriction along `Cᵒᵖᵒᵖᵒᵖ ⥤ Cᵒᵖ` identifies modules over `C` and `Cᵒᵖᵒᵖ`,
+/-- Restriction along {lean}`Cᵒᵖᵒᵖᵒᵖ ⥤ Cᵒᵖ` identifies modules over {lean}`C` and $`C^{opop}`,
 with the same values at corresponding objects. -/
 abbrev opOpEquiv (C : Type u) [Category.{v} C] [Preadditive C] :
     ModCat.{w} C ≌ ModCat.{w} Cᵒᵖᵒᵖ :=

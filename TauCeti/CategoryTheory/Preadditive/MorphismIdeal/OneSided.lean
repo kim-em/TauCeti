@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Submodule
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Opposite
 
+set_option doc.verso true
+
 /-!
 # One-sided ideals of a preadditive category
 
@@ -19,14 +21,14 @@ exchanges the two operations.
 Forgetting either closure condition of a two-sided ideal gives its corresponding one-sided ideal.
 Left ideals pull back along additive functors, by testing the image of each morphism.
 
-A submodule of `Hom(X, -)` extends to a right ideal family with zero components at sources other
-than `X`. In particular, the principal right ideal of `f : X ⟶ Y` has components at source `X`
-consisting of the composites `f ≫ g`.
+A submodule of $`\operatorname{Hom}(X, -)` extends to a right ideal family with zero components at
+sources other than $`X`. In particular, the principal right ideal of $`f : X \longrightarrow Y` has
+components at source $`X` consisting of the composites $`f \gg g`.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §3, p. 18.
-* U. Oberst and H. Röhrl, *Flat and coherent functors*, J. Algebra 14 (1970),
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §3, p. 18.
+* U. Oberst and H. Röhrl, _Flat and coherent functors_, J. Algebra 14 (1970),
   91–105, §1, pp. 93–94.
 -/
 
@@ -40,17 +42,17 @@ namespace TauCeti
 
 variable (C : Type u) [Category.{v} C] [Preadditive C]
 
-/-- A left ideal of `C` is a submodule of `Hom(-, Y)` for each `Y`. -/
+/-- A left ideal of {lean}`C` is a submodule of $`\operatorname{Hom}(-, Y)` for each $`Y`. -/
 abbrev LeftMorphismIdeal := ModCat.LinearBimod.LeftSubmodule (ModCat.regularBimod C)
 
-/-- A right ideal of `C` is a submodule of `Hom(X, -)` for each `X`. -/
+/-- A right ideal of {lean}`C` is a submodule of $`\operatorname{Hom}(X, -)` for each $`X`. -/
 abbrev RightMorphismIdeal := ModCat.LinearBimod.RightSubmodule (ModCat.regularBimod C)
 
 variable {C}
 
 namespace LeftMorphismIdeal
 
-/-- The subgroup of maps `X ⟶ Y` belonging to a left ideal. -/
+/-- The subgroup of maps $`X \longrightarrow Y` belonging to a left ideal. -/
 abbrev hom (I : LeftMorphismIdeal C) (X Y : C) : AddSubgroup (X ⟶ Y) :=
   (I Y).carrier (op X)
 
@@ -117,7 +119,7 @@ theorem sSup_hom (S : Set (LeftMorphismIdeal C)) (X Y : C) :
   rfl
 
 /-- The inverse image of a left ideal under an additive functor. A morphism belongs to
-`J.comap F` precisely when its image under `F` belongs to `J`. -/
+{lean}`J.comap F` precisely when its image under {lean}`F` belongs to {lean}`J`. -/
 def comap {D : Type*} [Category* D] [Preadditive D] (J : LeftMorphismIdeal D) (F : C ⥤ D)
     [F.Additive] : LeftMorphismIdeal C :=
   ofHom (fun X Y ↦ (J.hom (F.obj X) (F.obj Y)).comap F.mapAddHom) (by
@@ -155,7 +157,7 @@ end LeftMorphismIdeal
 
 namespace RightMorphismIdeal
 
-/-- The subgroup of maps `X ⟶ Y` belonging to a right ideal. -/
+/-- The subgroup of maps $`X \longrightarrow Y` belonging to a right ideal. -/
 abbrev hom (I : RightMorphismIdeal C) (X Y : C) : AddSubgroup (X ⟶ Y) :=
   (I X).carrier (op (op Y))
 
@@ -221,7 +223,7 @@ theorem sSup_hom (S : Set (RightMorphismIdeal C)) (X Y : C) :
   -- The two sides differ only by unfolding the abbreviation `RightMorphismIdeal`.
   rfl
 
-/-- Taking opposites sends a right ideal of `C` to a left ideal of `Cᵒᵖ`. -/
+/-- Taking opposites sends a right ideal of {lean}`C` to a left ideal of $`C^{\mathrm{op}}`. -/
 def op (I : RightMorphismIdeal C) : LeftMorphismIdeal Cᵒᵖ :=
   LeftMorphismIdeal.ofHom (fun X Y ↦ (I.hom Y.unop X.unop).comap (unopHom X Y))
     (by
@@ -230,8 +232,8 @@ def op (I : RightMorphismIdeal C) : LeftMorphismIdeal Cᵒᵖ :=
       rw [unop_comp]
       exact I.comp_mem f.unop hg)
 
-/-- A morphism `f : X ⟶ Y` of `Cᵒᵖ` belongs to `I.op` exactly when `f.unop : Y.unop ⟶ X.unop`,
-with source and target exchanged, belongs to `I`. -/
+/-- A morphism $`f : X \longrightarrow Y` of $`C^{\mathrm{op}}` belongs to {lean}`I.op` exactly when
+{lean}`f.unop : Y.unop ⟶ X.unop`, with source and target exchanged, belongs to {lean}`I`. -/
 @[simp]
 theorem mem_op_hom (I : RightMorphismIdeal C) {X Y : Cᵒᵖ} (f : X ⟶ Y) :
     f ∈ I.op.hom X Y ↔ f.unop ∈ I.hom Y.unop X.unop := by
@@ -241,7 +243,7 @@ end RightMorphismIdeal
 
 namespace LeftMorphismIdeal
 
-/-- Taking unopposites sends a left ideal of `Cᵒᵖ` to a right ideal of `C`. -/
+/-- Taking unopposites sends a left ideal of $`C^{\mathrm{op}}` to a right ideal of {lean}`C`. -/
 def unop (I : LeftMorphismIdeal Cᵒᵖ) : RightMorphismIdeal C :=
   RightMorphismIdeal.ofHom (fun X Y ↦ (I.hom (op Y) (op X)).comap (opHom X Y))
     (by
@@ -250,8 +252,8 @@ def unop (I : LeftMorphismIdeal Cᵒᵖ) : RightMorphismIdeal C :=
       rw [op_comp]
       exact I.comp_mem g.op hf)
 
-/-- A morphism `f : X ⟶ Y` of `C` belongs to `I.unop` exactly when `f.op : op Y ⟶ op X`,
-with source and target exchanged, belongs to `I`. -/
+/-- A morphism $`f : X \longrightarrow Y` of {lean}`C` belongs to {lean}`I.unop` exactly when
+{lean}`f.op : op Y ⟶ op X`, with source and target exchanged, belongs to {lean}`I`. -/
 @[simp]
 theorem mem_unop_hom (I : LeftMorphismIdeal Cᵒᵖ) {X Y : C} (f : X ⟶ Y) :
     f ∈ I.unop.hom X Y ↔ f.op ∈ I.hom (op Y) (op X) := by
@@ -261,7 +263,8 @@ end LeftMorphismIdeal
 
 namespace RightMorphismIdeal
 
-/-- Reversing morphisms identifies right ideals of `C` with left ideals of `Cᵒᵖ`. -/
+/-- Reversing morphisms identifies right ideals of {lean}`C` with left ideals of $`C^{\mathrm{op}}`.
+-/
 def opOrderIso (C : Type u) [Category.{v} C] [Preadditive C] :
     RightMorphismIdeal C ≃o LeftMorphismIdeal Cᵒᵖ where
   toFun := op
@@ -292,7 +295,8 @@ theorem unop_op (I : RightMorphismIdeal C) : I.op.unop = I :=
 theorem op_le_op_iff {I J : RightMorphismIdeal C} : I.op ≤ J.op ↔ I ≤ J :=
   (opOrderIso C).le_iff_le
 
-/-- Extend a submodule of `Hom(X, -)` by zero at every source other than `X`. -/
+/-- Extend a submodule of $`\operatorname{Hom}(X, -)` by zero at every source other than {lean}`X`.
+-/
 noncomputable def ofSubmodule {X : C}
     (S : ModCat.Submodule ((ModCat.regularBimod C).sliceRight X)) : RightMorphismIdeal C := by
   classical
@@ -311,7 +315,7 @@ theorem ofSubmodule_apply_ne {X Y : C}
   classical
   simp [ofSubmodule, h]
 
-/-- Extension by zero is left adjoint, in the order sense, to taking the slice at `X`. -/
+/-- Extension by zero is left adjoint, in the order sense, to taking the slice at {lean}`X`. -/
 @[simp]
 theorem ofSubmodule_le_iff {X : C} {S : ModCat.Submodule ((ModCat.regularBimod C).sliceRight X)}
     {I : RightMorphismIdeal C} : ofSubmodule S ≤ I ↔ S ≤ I X := by
@@ -334,7 +338,7 @@ private theorem principalMap_app {X Y Z : C} (f : X ⟶ Y) (h : Y ⟶ Z) :
   change (h.op ≫ f.op).unop = f ≫ h
   rw [unop_comp, Quiver.Hom.unop_op, Quiver.Hom.unop_op]
 
-/-- The right ideal generated by `f : X ⟶ Y` in the right slice at `X`. -/
+/-- The right ideal generated by $`f : X \longrightarrow Y` in the right slice at {lean}`X`. -/
 noncomputable def principal {X Y : C} (f : X ⟶ Y) : RightMorphismIdeal C :=
   ofSubmodule (ModCat.Submodule.range (principalMap f))
 
@@ -423,7 +427,8 @@ theorem toRightMorphismIdeal_le_toRightMorphismIdeal_iff {I J : MorphismIdeal C}
   simp only [RightMorphismIdeal.le_def, toRightMorphismIdeal_hom, MorphismIdeal.le_def]
   rfl
 
-/-- The opposite of the right ideal underlying `I` is the left ideal underlying `I.op`. -/
+/-- The opposite of the right ideal underlying {lean}`I` is the left ideal underlying {lean}`I.op`.
+-/
 @[simp]
 theorem op_toRightMorphismIdeal (I : MorphismIdeal C) :
     (I : RightMorphismIdeal C).op = (I.op : LeftMorphismIdeal Cᵒᵖ) := by
@@ -431,7 +436,8 @@ theorem op_toRightMorphismIdeal (I : MorphismIdeal C) :
   intro X Y f
   simp
 
-/-- The unopposite of the left ideal underlying `J` is the right ideal underlying `J.unop`. -/
+/-- The unopposite of the left ideal underlying {lean}`J` is the right ideal underlying
+{lean}`J.unop`. -/
 @[simp]
 theorem unop_toLeftMorphismIdeal (J : MorphismIdeal Cᵒᵖ) :
     (J : LeftMorphismIdeal Cᵒᵖ).unop = (J.unop : RightMorphismIdeal C) := by

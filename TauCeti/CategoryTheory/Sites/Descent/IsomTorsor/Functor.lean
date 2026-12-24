@@ -9,18 +9,20 @@ public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Sheaf
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
 public import TauCeti.CategoryTheory.Sites.Descent.PresheafHomMap
 
+set_option doc.verso true
+
 /-!
 # Functoriality of Isom torsors in both endpoints
 
 The Isom torsors of an abelian-banded gerbe form a functor, contravariant in the source and
 covariant in the target. Precomposition and postcomposition commute with the band action, so
-transport is equivariant. The underlying sheaf map sends `p` to `e|_T ≫ p ≫ f|_T`.
+transport is equivariant. The underlying sheaf map sends $`p` to $`e|_T \gg p \gg f|_T`.
 This allows constructions on torsors, such as extension of the structure group, to be applied
 functorially to the local isomorphisms of a gerbe.
 
 ## References
 
-* Martin Olsson, *Stacks* (lecture notes), Lemma 31.3 and Remark 31.5.
+* Martin Olsson, _Stacks_ (lecture notes), Lemma 31.3 and Remark 31.5.
 -/
 
 public section
@@ -36,7 +38,7 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
   (b : F.AbelianBanding J A) [F.IsGerbe J] {U : C}
 
 /-- The Isom torsors of a gerbe, contravariant in their source and covariant in their target.
-An arrow `(e, f)` sends a local isomorphism `p` to `e|_T ≫ p ≫ f|_T`. -/
+An arrow $`(e, f)` sends a local isomorphism $`p` to $`e|_T \gg p \gg f|_T`. -/
 -- Exposed so that the sections of its values are the existing local morphisms of `F`, and
 -- the action is the existing `sheafHomTorsor` action.
 @[expose] noncomputable def sheafHomTorsorFunctor (U : C) :

@@ -8,35 +8,48 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.AutTransport
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.LocalCovers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of automorphisms between objects of a gerbe with abelian inertia
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a gerbe for a Grothendieck topology `J` all of whose
-automorphism groups are commutative. Any two objects `x y` over `V` are isomorphic on their
-isomorphism cover, a covering sieve (`GerbeLocalCovers.isomCover_mem`), so transport of
-automorphisms along local isomorphisms (`GerbeAutTransport.conjugateCoverAut`) on that cover gives
-a homomorphism `Aut x →* Aut y` (`GerbeAutTransport.isomCoverTransport`). It is independent of the
-covering sieve and of the local isomorphisms used
-(`GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut`), so it is canonical. This is the
-identification of all automorphism groups of a gerbe with abelian inertia in the Stacks Project,
-Lemma 8.11.8 (tag 0CJY).
+Let $`F` a pseudofunctor from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\operatorname{Cat}` be a gerbe for a Grothendieck topology $`J` all of whose automorphism groups
+are commutative. Any two objects $`x, y` over $`V` are isomorphic on their isomorphism cover, a
+covering sieve
+({name (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCover_mem)}`GerbeLocalCovers.isomCover_mem`),
+so transport of automorphisms along local isomorphisms
+({name (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.conjugateCoverAut)}`GerbeAutTransport.conjugateCoverAut`)
+on that cover gives a homomorphism from $`\operatorname{Aut}(x)` to $`\operatorname{Aut}(y)`
+({forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport)}`GerbeAutTransport.isomCoverTransport`).
+It is independent of the covering sieve and of the local isomorphisms used
+({forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut)}`GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut`),
+so it is canonical. This is the identification of all automorphism groups of a gerbe with abelian
+inertia in the Stacks Project, Lemma 8.11.8 (tag 0CJY).
 
 ## Main definitions
 
-* `GerbeLocalCovers.isomCoverIsos`: chosen local isomorphisms on the isomorphism cover.
-* `GerbeAutTransport.isomCoverTransport`: transport `Aut x →* Aut y` between objects over one
-  base.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeLocalCovers.isomCoverIsos)}`GerbeLocalCovers.isomCoverIsos`:
+  chosen local isomorphisms on the isomorphism cover.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport)}`GerbeAutTransport.isomCoverTransport`:
+  transport from $`\operatorname{Aut}(x)` to $`\operatorname{Aut}(y)` between objects over one base.
 
 ## Main results
 
-* `GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut`: any cover and local isomorphisms.
-* `GerbeAutTransport.isomCoverTransport_of_iso`: conjugation along a global isomorphism.
-* `GerbeAutTransport.isomCoverTransport_self`, `GerbeAutTransport.isomCoverTransport_comp`: the
-  identity and composition laws.
-* `GerbeAutTransport.isomCoverTransport_naturality`, `GerbeAutTransport.mapAut_isomCoverTransport`
-  (base change) and `GerbeAutTransport.isomCoverTransport_mapAut_comp` (across the composite
-  pullback isomorphism `(g ≫ f)^* ≅ g^* f^*`).
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut)}`GerbeAutTransport.isomCoverTransport_eq_conjugateCoverAut`:
+  any cover and local isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_of_iso)}`GerbeAutTransport.isomCoverTransport_of_iso`:
+  conjugation along a global isomorphism.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_self)}`GerbeAutTransport.isomCoverTransport_self`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_comp)}`GerbeAutTransport.isomCoverTransport_comp`:
+  the identity and composition laws.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_naturality)}`GerbeAutTransport.isomCoverTransport_naturality`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.mapAut_isomCoverTransport)}`GerbeAutTransport.mapAut_isomCoverTransport`
+  (base change) and
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeAutTransport.isomCoverTransport_mapAut_comp)}`GerbeAutTransport.isomCoverTransport_mapAut_comp`
+  (across the composite pullback isomorphism $`(g \gg f)^* \cong g^* f^*`).
 
 ## References
 
@@ -55,8 +68,8 @@ namespace GerbeLocalCovers
 
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- Chosen isomorphisms `i^* x ≅ i^* y` on the arrows `i` of the isomorphism cover of `x` and
-`y`. -/
+/-- Chosen isomorphisms $`i^* x \cong i^* y` on the arrows {lean}`i` of the isomorphism cover of
+{lean}`x` and {lean}`y`. -/
 noncomputable def isomCoverIsos {V : C} (x y : F.obj (.mk (op V))) :
     GerbeAutTransport.LocalIsos (isomCover F x y) x y :=
   fun i ↦ ((mem_isomCover_iff x y i.obj.hom).1 i.property).some
@@ -71,12 +84,12 @@ variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{
   (J : GrothendieckTopology C) [F.IsGerbe J]
   (hF : ∀ (V : C) (z : F.obj (.mk (op V))) (a b : Aut z), a * b = b * a)
 
-/-- **Transport** of automorphisms from `x` to `y` over the same base: transport along chosen local
-isomorphisms on the isomorphism cover of `x` and `y`. -/
+/-- *Transport* of automorphisms from {lean}`x` to {lean}`y` over the same base: transport along
+chosen local isomorphisms on the isomorphism cover of {lean}`x` and {lean}`y`. -/
 noncomputable def isomCoverTransport {V : C} (x y : F.obj (.mk (op V))) : Aut x →* Aut y :=
   conjugateCoverHom hF (isomCover_mem (J := J) x y) (isomCoverIsos x y)
 
-/-- Unfolding of `GerbeAutTransport.isomCoverTransport`. -/
+/-- Unfolding of {name}`GerbeAutTransport.isomCoverTransport`. -/
 theorem isomCoverTransport_apply {V : C} (x y : F.obj (.mk (op V))) (a : Aut x) :
     isomCoverTransport J hF x y a =
       conjugateCoverAut hF (isomCover_mem (J := J) x y) (isomCoverIsos x y) a :=
@@ -89,21 +102,21 @@ theorem isomCoverTransport_eq_conjugateCoverAut {V : C} {x y : F.obj (.mk (op V)
   rw [isomCoverTransport_apply]
   exact conjugateCoverAut_cover_independent hF _ hR _ e a
 
-/-- Transport along a global isomorphism `d : x ≅ y` is conjugation along `d`. -/
+/-- Transport along a global isomorphism $`d : x \cong y` is conjugation along {lean}`d`. -/
 theorem isomCoverTransport_of_iso {V : C} {x y : F.obj (.mk (op V))} (d : x ≅ y) (a : Aut x) :
     isomCoverTransport J hF x y a = Aut.autMulEquivOfIso d a := by
   rw [isomCoverTransport_apply]
   exact conjugateCoverAut_of_iso hF _ _ d a
 
-/-- Transport from `x` to itself is the identity. -/
+/-- Transport from {lean}`x` to itself is the identity. -/
 @[simp]
 theorem isomCoverTransport_self {V : C} (x : F.obj (.mk (op V))) (a : Aut x) :
     isomCoverTransport J hF x x a = a := by
   rw [isomCoverTransport_apply]
   exact conjugateCoverAut_self hF _ _ a
 
-/-- **Composition of transports.** Transport from `x` to `y` followed by transport from `y` to `z`
-is transport from `x` to `z`. -/
+/-- *Composition of transports.* Transport from {lean}`x` to {lean}`y` followed by transport from
+{lean}`y` to {lean}`z` is transport from {lean}`x` to {lean}`z`. -/
 @[simp]
 theorem isomCoverTransport_comp {V : C} (x y z : F.obj (.mk (op V))) (a : Aut x) :
     isomCoverTransport J hF y z (isomCoverTransport J hF x y a) =
@@ -118,8 +131,8 @@ theorem isomCoverTransport_comp {V : C} (x y z : F.obj (.mk (op V))) (a : Aut x)
     isomCoverTransport_eq_conjugateCoverAut J hF hR fun i ↦ e i ≪≫ d i]
   exact conjugateCoverAut_comp hF hR e d _ a
 
-/-- **Naturality of transport.** For `c : x₁ ≅ x₂`, `d : y₁ ≅ y₂` and automorphisms `a₁`, `a₂`
-related by `c`, the transports are related by `d`. -/
+/-- *Naturality of transport.* For $`c : x_1 \cong x_2`, $`d : y_1 \cong y_2` and automorphisms
+{lean}`a₁`, {lean}`a₂` related by {lean}`c`, the transports are related by {lean}`d`. -/
 theorem isomCoverTransport_naturality {V : C} {x₁ x₂ y₁ y₂ : F.obj (.mk (op V))} (c : x₁ ≅ x₂)
     (d : y₁ ≅ y₂) (a₁ : Aut x₁) (a₂ : Aut x₂)
     (ha : a₁.asIso.hom ≫ c.hom = c.hom ≫ a₂.asIso.hom) :
@@ -128,8 +141,8 @@ theorem isomCoverTransport_naturality {V : C} {x₁ x₂ y₁ y₂ : F.obj (.mk 
   rw [isomCoverTransport_apply, isomCoverTransport_apply]
   exact conjugateCoverAut_naturality hF _ _ _ _ c d a₁ a₂ ha
 
-/-- **Base change of transport.** Pullback along `g : W ⟶ V` carries the transport from `x` to `y`
-to the transport from `g^* x` to `g^* y`. -/
+/-- *Base change of transport.* Pullback along $`g : W \longrightarrow V` carries the transport from
+{lean}`x` to {lean}`y` to the transport from $`g^* x` to $`g^* y`. -/
 theorem mapAut_isomCoverTransport {V W : C} (g : W ⟶ V) (x y : F.obj (.mk (op V))) (a : Aut x) :
     (F.map g.op.toLoc).toFunctor.mapAut y (isomCoverTransport J hF x y a) =
       isomCoverTransport J hF ((F.map g.op.toLoc).toFunctor.obj x)
@@ -137,8 +150,8 @@ theorem mapAut_isomCoverTransport {V W : C} (g : W ⟶ V) (x y : F.obj (.mk (op 
   rw [isomCoverTransport_apply, isomCoverTransport_apply]
   exact conjugateCoverAut_baseChange hF g _ _ _ _ a
 
-/-- **Transport across a composite pullback.** Transporting `(g ≫ f)^* a` from `(g ≫ f)^* x` and
-`g^* (f^* a)` from `g^* (f^* x)` to the same object `y` gives the same automorphism. -/
+/-- *Transport across a composite pullback.* Transporting $`(g \gg f)^* a` from $`(g \gg f)^* x` and
+$`g^* (f^* a)` from $`g^* (f^* x)` to the same object {lean}`y` gives the same automorphism. -/
 theorem isomCoverTransport_mapAut_comp {U V W : C} (f : V ⟶ U) (g : W ⟶ V)
     (x : F.obj (.mk (op U))) (y : F.obj (.mk (op W))) (a : Aut x) :
     isomCoverTransport J hF ((F.map (g ≫ f).op.toLoc).toFunctor.obj x) y

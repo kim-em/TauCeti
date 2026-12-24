@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of projective objects
 
 In a category with zero morphisms and finite biproducts, the projective objects are closed under
-finite products (`CategoryTheory.isClosedUnderFiniteProducts_isProjective`). This combines the
-closure of `CategoryTheory.isProjective C` under isomorphisms, zero objects and binary products,
-since a finite product is built from binary products and a terminal object.
+finite products ({forward}`CategoryTheory.isClosedUnderFiniteProducts_isProjective`). This combines
+the closure of {name}`CategoryTheory.isProjective` for $`C` under isomorphisms, zero objects and
+binary products, since a finite product is built from binary products and a terminal object.
 -/
 
 public section

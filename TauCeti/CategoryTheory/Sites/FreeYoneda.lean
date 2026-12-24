@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections represented by a free Yoneda sheaf
@@ -17,10 +20,10 @@ A left adjoint from types supplies free objects in a coefficient category. The
 sheafification of the free presheaf on a representable then corepresents sections
 of coefficient sheaves, naturally in the site object and in the coefficient sheaf.
 
-The same holds for the free presheaf on the universe lift `uliftYoneda.{t}` of a representable,
-for a left adjoint from types of the larger universe `max t v`: this is
-`CategoryTheory.Adjunction.uliftFreeYonedaSectionsEquiv`, with Mathlib's
-`CategoryTheory.uliftYonedaEquiv` in place of the Yoneda equivalence.
+The same holds for the free presheaf on the universe lift {name}`CategoryTheory.uliftYoneda` (at
+universe $`t`) of a representable, for a left adjoint from types of the larger universe
+$`\max(t, v)`: this is {forward}`CategoryTheory.Adjunction.uliftFreeYonedaSectionsEquiv`, with
+Mathlib's {name}`CategoryTheory.uliftYonedaEquiv` in place of the Yoneda equivalence.
 -/
 
 public section
@@ -85,7 +88,7 @@ variable [Preadditive D] {A : D ⥤ AddCommGrpCat.{v}} [A.Additive]
 
 /-- The free Yoneda equivalence is additive when the underlying-type functor comes from an
 additive functor to abelian groups. The coefficient adjunction itself has a type-valued right
-adjoint, so additivity is imposed on its abelian-group lift `A`. -/
+adjoint, so additivity is imposed on its abelian-group lift {lean}`A`. -/
 noncomputable def freeYonedaSectionsAddEquiv (X : C) (M : Sheaf J D) :
     ((yoneda ⋙ (Functor.whiskeringRight _ _ _).obj L ⋙ presheafToSheaf J D).obj X ⟶ M) ≃+
       A.obj (M.obj.obj (op X)) where
@@ -131,7 +134,7 @@ end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Adjunction
 
-/-! ### Universe-lifted representables -/
+/-! ## Universe-lifted representables -/
 
 variable {C : Type u} [Category.{v} C] {D : Type w} [Category.{z} D]
   {L : Type (max t v) ⥤ D} {U : D ⥤ Type (max t v)} (adj : L ⊣ U)
@@ -147,7 +150,7 @@ noncomputable def uliftFreeYonedaSectionsEquiv (X : C) (M : Sheaf J D) :
     (((adj.whiskerRight Cᵒᵖ).homEquiv _ _).trans uliftYonedaEquiv)
 
 /-- The comparison is sheafification adjunction followed by the coefficient adjunction
-and evaluation at the canonical element `ULift.up (𝟙 X)`. -/
+and evaluation at the canonical element {lean}`ULift.up (𝟙 X)`. -/
 lemma uliftFreeYonedaSectionsEquiv_apply (X : C) (M : Sheaf J D)
     (g : (uliftYoneda.{t} ⋙ (Functor.whiskeringRight _ _ _).obj L ⋙
       presheafToSheaf J D).obj X ⟶ M) :

@@ -8,6 +8,9 @@ module
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.Algebra.Group.Subgroup.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphism ideals and finite biproducts
@@ -17,16 +20,16 @@ the summands: a morphism out of a finite biproduct lies in the ideal exactly whe
 restrictions to a summand does, dually for a morphism into a finite biproduct, and a morphism
 between two finite biproducts lies in the ideal exactly when every component of its matrix does.
 The proof writes the morphism as the finite sum of its components, using
-`CategoryTheory.Limits.biproduct.total`, and uses that an ideal is an additive subgroup closed
+{name}`CategoryTheory.Limits.biproduct.total`, and uses that an ideal is an additive subgroup closed
 under composition on both sides.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.mem_biproduct_left_iff` and
-  `TauCeti.MorphismIdeal.mem_biproduct_right_iff`: a morphism out of (into) a finite biproduct lies
-  in an ideal exactly when its restrictions to (projections onto) the summands do.
-* `TauCeti.MorphismIdeal.mem_biproduct_iff`: a morphism between finite biproducts lies in an
-  ideal exactly when all components of its matrix do.
+* {forward}`TauCeti.MorphismIdeal.mem_biproduct_left_iff` and
+  {forward}`TauCeti.MorphismIdeal.mem_biproduct_right_iff`: a morphism out of (into) a finite
+  biproduct lies in an ideal exactly when its restrictions to (projections onto) the summands do.
+* {forward}`TauCeti.MorphismIdeal.mem_biproduct_iff`: a morphism between finite biproducts lies in
+  an ideal exactly when all components of its matrix do.
 -/
 
 public section
@@ -61,7 +64,7 @@ theorem mem_biproduct_right_iff {J : Type*} [Finite J] (P : J → C) [HasBiprodu
   rw [heq]
   exact (I.hom Y (⨁ P)).sum_mem fun j _ ↦ I.comp_mem_right _ (hf j)
 
-/-- **The matrix criterion**: a morphism between finite biproducts lies in an ideal exactly when
+/-- *The matrix criterion*: a morphism between finite biproducts lies in an ideal exactly when
 every component of its matrix does. -/
 theorem mem_biproduct_iff {J K : Type*} [Finite J] [Finite K] (P : J → C) (Q : K → C)
     [HasBiproduct P] [HasBiproduct Q] {f : ⨁ P ⟶ ⨁ Q} :

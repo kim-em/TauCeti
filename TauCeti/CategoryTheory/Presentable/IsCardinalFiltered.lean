@@ -7,21 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Preorder
 public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinal filtered preorders
 
-For a regular cardinal `κ`, a preorder `J` is a `κ`-filtered category exactly when every subset
-of `J` with fewer than `κ` elements is bounded above
-(`CategoryTheory.isCardinalFiltered_preorder_iff`): a cocone on a diagram in `J` is an upper bound
-of its objects. This complements Mathlib's
-`CategoryTheory.isCardinalFiltered_preorder`, which gives one direction for preorders in the
-universe of `κ`; it is the comparison through which `κ`-filtered simplicial sets and `κ`-filtered
-colimits in nerves of preorders are compared with Mathlib's `κ`-filtered categories.
+For a regular cardinal $`\kappa`, a preorder $`J` is a $`\kappa`-filtered category exactly when
+every subset of $`J` with fewer than $`\kappa` elements is bounded above
+({forward}`CategoryTheory.isCardinalFiltered_preorder_iff`): a cocone on a diagram in $`J` is an
+upper bound of its objects. This complements Mathlib's
+{name}`CategoryTheory.isCardinalFiltered_preorder`, which gives one direction for preorders in the
+universe of $`\kappa`; it is the comparison through which $`\kappa`-filtered simplicial sets and
+$`\kappa`-filtered colimits in nerves of preorders are compared with Mathlib's $`\kappa`-filtered
+categories.
 
 ## References
 
-* J. Adámek and J. Rosický, *Locally presentable and accessible categories*, Chapter 1.
+* J. Adámek and J. Rosický, _Locally presentable and accessible categories_, Chapter 1.
 -/
 
 public section
@@ -30,8 +34,8 @@ universe w u
 
 namespace CategoryTheory
 
-/-- For a regular cardinal `κ`, a preorder is `κ`-filtered exactly when every subset with fewer
-than `κ` elements is bounded above. -/
+/-- For a regular cardinal {lean}`κ`, a preorder is {lean}`κ`-filtered exactly when every subset
+with fewer than {lean}`κ` elements is bounded above. -/
 lemma isCardinalFiltered_preorder_iff (J : Type u) [Preorder J] (κ : Cardinal.{w})
     [Fact κ.IsRegular] :
     IsCardinalFiltered J κ ↔ ∀ s : Set J, HasCardinalLT s κ → BddAbove s := by

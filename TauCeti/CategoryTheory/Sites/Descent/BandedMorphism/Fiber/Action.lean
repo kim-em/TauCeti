@@ -7,46 +7,74 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.HomGroupoid
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre actions of band-preserving transformations
 
-Let `F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` carry `A`-bandings `bF`, `bG`, with groupoid fibres of
-`G`. For an object `U` of `C`, objects `x` of the fibre of `F` and `y` of the fibre of `G` over
-`U`, sending a band-preserving transformation `X : F ⟶ G` to the `A(U)`-set of isomorphisms
-`y ≅ X_U x` is a functor `BandedMorphism.fiberIsomActionFunctor` from the groupoid
-`BandedMorphism.HomCategory bF bG` to `A(U)`-sets: an arrow `m : X ⟶ Y` acts by postcomposition
-with its component `X_U x ≅ Y_U x`.
+Let pseudofunctors $`F, G` from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\operatorname{Cat}` carry $`A`-bandings $`bF`, $`bG`, with groupoid fibres of $`G`. For an object
+$`U` of $`C`, objects $`x` of the fibre of $`F` and $`y` of the fibre of $`G` over $`U`, sending a
+band-preserving transformation $`X : F \longrightarrow G` to the $`A(U)`-set of isomorphisms
+$`y \cong X_U x` is a functor
+{forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor)}`BandedMorphism.fiberIsomActionFunctor`
+from the groupoid
+{name (full := CategoryTheory.Pseudofunctor.BandedMorphism.HomCategory)}`BandedMorphism.HomCategory`
+of $`bF` and $`bG` to $`A(U)`-sets: an arrow $`m : X \longrightarrow Y` acts by postcomposition with
+its component $`X_U x \cong Y_U x`.
 
-In the self case `F = G`, `bF = bG = b`, an isomorphism `e : x ≅ x'` of the fibre over `U`
-transports the `A(U)`-set `x ≅ X_U x` to `x' ≅ X_U x'` by `p ↦ e⁻¹ ≫ p ≫ X_U e`
-(`BandedMorphism.selfTransportActionIso`), naturally in `X`
-(`BandedMorphism.selfTransportNatIso`). Because `X` preserves the band, the transport does not
-depend on `e` (`BandedMorphism.selfTransportActionIso_independent`): any two isomorphisms
-`x ≅ x'` differ by a band automorphism of `x`, which `X_U` carries to the band automorphism of
-`X_U x`, and band automorphisms commute with every isomorphism (Olsson, Definition 31.1,
-Remark 31.2, Lemma 31.3 and Remark 31.5).
+In the self case $`F = G`, $`bF = bG = b`, an isomorphism $`e : x \cong x'` of the fibre over $`U`
+transports the $`A(U)`-set $`x \cong X_U x` to $`x' \cong X_U x'` by
+$`p \mapsto e^{-1} \gg p \gg X_U e`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso)}`BandedMorphism.selfTransportActionIso`),
+naturally in $`X`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso)}`BandedMorphism.selfTransportNatIso`).
+Because $`X` preserves the band, the transport does not depend on $`e`
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_independent)}`BandedMorphism.selfTransportActionIso_independent`):
+any two isomorphisms $`x \cong x'` differ by a band automorphism of $`x`, which $`X_U` carries to
+the band automorphism of $`X_U x`, and band automorphisms commute with every isomorphism (Olsson,
+Definition 31.1, Remark 31.2, Lemma 31.3 and Remark 31.5).
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace CategoryTheory.Pseudofunctor.BandedMorphism:
 
-* `fiberIsomActionFunctor`: the functor `X ↦ (y ≅ X_U x)` from `HomCategory bF bG` to `A(U)`-sets,
-  with `fiberIsomActionFunctor_obj`, `fiberIsomActionFunctor_obj_V`,
-  `fiberIsomActionFunctor_map`, `fiberIsomActionFunctor_map_hom_apply` and
-  `fiberIsomActionFunctor_map_homIso_inv`.
-* `selfTransportActionIso`: transport along `e : x ≅ x'`, with
-  `selfTransportActionIso_hom_hom`, `selfTransportActionIso_inv_hom`,
-  `selfTransportActionIso_refl`, `selfTransportActionIso_trans`,
-  `selfTransportActionIso_hom_hom_trans` and `selfTransportActionIso_independent`.
-* `selfTransportNatIso`: the natural transport, with `selfTransportNatIso_app`,
-  `selfTransportNatIso_hom_app`, `selfTransportNatIso_inv_app`, `selfTransportNatIso_refl`,
-  `selfTransportNatIso_trans` and `selfTransportNatIso_independent`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor)}`fiberIsomActionFunctor`:
+  the functor $`X \mapsto (y \cong X_U x)` from
+  {name (full := CategoryTheory.Pseudofunctor.BandedMorphism.HomCategory)}`HomCategory` of $`bF` and
+  $`bG` to $`A(U)`-sets, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor_obj)}`fiberIsomActionFunctor_obj`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor_obj_V)}`fiberIsomActionFunctor_obj_V`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor_map)}`fiberIsomActionFunctor_map`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor_map_hom_apply)}`fiberIsomActionFunctor_map_hom_apply`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.fiberIsomActionFunctor_map_homIso_inv)}`fiberIsomActionFunctor_map_homIso_inv`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso)}`selfTransportActionIso`:
+  transport along $`e : x \cong x'`, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_hom_hom)}`selfTransportActionIso_hom_hom`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_inv_hom)}`selfTransportActionIso_inv_hom`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_refl)}`selfTransportActionIso_refl`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_trans)}`selfTransportActionIso_trans`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_hom_hom_trans)}`selfTransportActionIso_hom_hom_trans`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportActionIso_independent)}`selfTransportActionIso_independent`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso)}`selfTransportNatIso`:
+  the natural transport, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_app)}`selfTransportNatIso_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_hom_app)}`selfTransportNatIso_hom_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_inv_app)}`selfTransportNatIso_inv_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_refl)}`selfTransportNatIso_refl`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_trans)}`selfTransportNatIso_trans`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.selfTransportNatIso_independent)}`selfTransportNatIso_independent`.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Definition 31.1, Remark 31.2, Lemma 31.3 and Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Definition 31.1, Remark 31.2, Lemma
+  31.3 and Remark 31.5
 -/
 
 public section
@@ -68,9 +96,10 @@ variable {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   {bG : G.AbelianBanding J A}
 
 variable (bF bG) in
-/-- **The fibre action functor**: for objects `x` over `U` of `F` and `y` over `U` of `G`, the
-functor from band-preserving transformations to `A(U)`-sets sending `X` to the isomorphisms
-`y ≅ X_U x` and an arrow `m : X ⟶ Y` to postcomposition with its component `X_U x ≅ Y_U x`. -/
+/-- *The fibre action functor*: for objects {lean}`x` over {lean}`U` of {lean}`F` and {lean}`y` over
+{lean}`U` of {lean}`G`, the functor from band-preserving transformations to $`A(U)`-sets sending
+$`X` to the isomorphisms $`y \cong X_U x` and an arrow $`m : X \longrightarrow Y` to postcomposition
+with its component $`X_U x \cong Y_U x`. -/
 @[expose]
 noncomputable def fiberIsomActionFunctor (U : C) (x : F.obj (.mk (op U)))
     (y : G.obj (.mk (op U))) :
@@ -88,7 +117,7 @@ noncomputable def fiberIsomActionFunctor (U : C) (x : F.obj (.mk (op U)))
     exact Iso.trans_hom _ _
 
 variable (bF bG) in
-/-- `fiberIsomActionFunctor` sends `X` to the `A(U)`-set `y ≅ X_U x`. -/
+/-- {name}`fiberIsomActionFunctor` sends {lean}`X` to the $`A(U)`-set $`y \cong X_U x`. -/
 theorem fiberIsomActionFunctor_obj (U : C) (x : F.obj (.mk (op U))) (y : G.obj (.mk (op U)))
     (X : HomCategory bF bG) :
     (fiberIsomActionFunctor bF bG U x y).obj X =
@@ -96,23 +125,24 @@ theorem fiberIsomActionFunctor_obj (U : C) (x : F.obj (.mk (op U))) (y : G.obj (
   (rfl)
 
 variable (bF bG) in
-/-- The `A(U)`-set assigned to `X` by `fiberIsomActionFunctor` is the set of isomorphisms
-`y ≅ X_U x`. -/
+/-- The $`A(U)`-set assigned to {lean}`X` by {name}`fiberIsomActionFunctor` is the set of
+isomorphisms $`y \cong X_U x`. -/
 theorem fiberIsomActionFunctor_obj_V (U : C) (x : F.obj (.mk (op U))) (y : G.obj (.mk (op U)))
     (X : HomCategory bF bG) :
     ((fiberIsomActionFunctor bF bG U x y).obj X).V =
       (y ≅ (X.obj.app (.mk (op U))).toFunctor.obj x) :=
   (rfl)
 
-/-- `fiberIsomActionFunctor` sends an arrow `m : X ⟶ Y` to postcomposition with its component
-`X_U x ≅ Y_U x`. -/
+/-- {name}`fiberIsomActionFunctor` sends an arrow $`m : X \longrightarrow Y` to postcomposition with
+its component $`X_U x \cong Y_U x`. -/
 theorem fiberIsomActionFunctor_map (U : C) (x : F.obj (.mk (op U))) (y : G.obj (.mk (op U)))
     {X Y : HomCategory bF bG} (m : X ⟶ Y) :
     (fiberIsomActionFunctor bF bG U x y).map m =
       (bG.postcomposeActionIso (componentIso m U x)).hom :=
   (rfl)
 
-/-- An arrow `m : X ⟶ Y` acts on `p : y ≅ X_U x` by postcomposition with its component. -/
+/-- An arrow $`m : X \longrightarrow Y` acts on $`p : y \cong X_U x` by postcomposition with its
+component. -/
 @[simp]
 theorem fiberIsomActionFunctor_map_hom_apply (U : C) (x : F.obj (.mk (op U)))
     (y : G.obj (.mk (op U))) {X Y : HomCategory bF bG} (m : X ⟶ Y)
@@ -120,8 +150,8 @@ theorem fiberIsomActionFunctor_map_hom_apply (U : C) (x : F.obj (.mk (op U)))
     ((fiberIsomActionFunctor bF bG U x y).map m).hom p = p ≪≫ componentIso m U x :=
   bG.postcomposeActionIso_hom_hom _ p
 
-/-- The inverse `homIso m` of an arrow `m` acts by the inverse of postcomposition with the
-component of `m`. -/
+/-- The inverse {lean}`homIso m` of an arrow {lean}`m` acts by the inverse of postcomposition with
+the component of {lean}`m`. -/
 theorem fiberIsomActionFunctor_map_homIso_inv (U : C) (x : F.obj (.mk (op U)))
     (y : G.obj (.mk (op U))) {X Y : HomCategory bF bG} (m : X ⟶ Y) :
     (fiberIsomActionFunctor bF bG U x y).map (homIso m).inv =
@@ -137,11 +167,12 @@ section Self
 variable {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {b : F.AbelianBanding J A} {U : C}
   {x x' x'' : F.obj (.mk (op U))}
 
-/-- **Self transport** along `e : x ≅ x'`: the isomorphism of `A(U)`-sets from `x ≅ X_U x` to
-`x' ≅ X_U x'` sending `p` to `e⁻¹ ≫ p ≫ X_U e`, the composite of precomposition with `e⁻¹` and
-postcomposition with `X_U e`. When the fibres are groupoids, its source and target are the
-objects `(fiberIsomActionFunctor b b U x x).obj X` and `(fiberIsomActionFunctor b b U x' x').obj X`
-(`fiberIsomActionFunctor_obj`). -/
+/-- *Self transport* along $`e : x \cong x'`: the isomorphism of $`A(U)`-sets from $`x \cong X_U x`
+to $`x' \cong X_U x'` sending $`p` to $`e^{-1} \gg p \gg X_U e`, the composite of precomposition
+with $`e^{-1}` and postcomposition with $`X_U e`. When the fibres are groupoids, its source and
+target are the objects $`\operatorname{fiberIsomActionFunctor}(b, b, U, x, x)(X)` and
+$`\operatorname{fiberIsomActionFunctor}(b, b, U, x', x')(X)` ({name}`fiberIsomActionFunctor_obj`).
+-/
 noncomputable def selfTransportActionIso (X : HomCategory b b) (e : x ≅ x') :
     b.fiberAction x ((X.obj.app (.mk (op U))).toFunctor.obj x) ≅
       b.fiberAction x' ((X.obj.app (.mk (op U))).toFunctor.obj x') :=
@@ -176,7 +207,8 @@ theorem selfTransportActionIso_refl (X : HomCategory b b) :
   simp only [selfTransportActionIso, AbelianBanding.precomposeActionIso_refl,
     Functor.mapIso_refl, AbelianBanding.postcomposeActionIso_refl, Iso.refl_trans]
 
-/-- Transport along `e ≪≫ f` is transport along `e` followed by transport along `f`. -/
+/-- Transport along $`e \ll\gg f` is transport along {lean}`e` followed by transport along
+{lean}`f`. -/
 @[simp]
 theorem selfTransportActionIso_trans (X : HomCategory b b) (e : x ≅ x') (f : x' ≅ x'') :
     selfTransportActionIso X (e ≪≫ f) =
@@ -190,8 +222,8 @@ theorem selfTransportActionIso_trans (X : HomCategory b b) (e : x ≅ x') (f : x
   refine Iso.ext ?_
   simp
 
-/-- Transport along `e` followed by transport along `f`, applied to an isomorphism `p`, is
-transport along `e ≪≫ f` applied to `p`. -/
+/-- Transport along {lean}`e` followed by transport along {lean}`f`, applied to an isomorphism
+{lean}`p`, is transport along $`e \ll\gg f` applied to {lean}`p`. -/
 theorem selfTransportActionIso_hom_hom_trans (X : HomCategory b b) (e : x ≅ x') (f : x' ≅ x'')
     (p : x ≅ (X.obj.app (.mk (op U))).toFunctor.obj x) :
     (selfTransportActionIso X f).hom.hom ((selfTransportActionIso X e).hom.hom p) =
@@ -201,10 +233,10 @@ theorem selfTransportActionIso_hom_hom_trans (X : HomCategory b b) (e : x ≅ x'
   refine Iso.ext ?_
   simp
 
-/-- **Independence of the transport**: for a band-preserving `X`, transport along `e : x ≅ x'`
-does not depend on `e`. The isomorphism `f` is `e` preceded by the band automorphism of a
-coefficient `a` at `x`; `X_U` carries it to the band automorphism of `a` at `X_U x`, and band
-automorphisms commute with every isomorphism. -/
+/-- *Independence of the transport*: for a band-preserving {lean}`X`, transport along
+$`e : x \cong x'` does not depend on {lean}`e`. The isomorphism {lean}`f` is {lean}`e` preceded by
+the band automorphism of a coefficient $`a` at {lean}`x`; $`X_U` carries it to the band automorphism
+of $`a` at $`X_U x`, and band automorphisms commute with every isomorphism. -/
 theorem selfTransportActionIso_independent (X : HomCategory b b) (e f : x ≅ x') :
     selfTransportActionIso X e = selfTransportActionIso X f := by
   ext (p : x ≅ (X.obj.app (.mk (op U))).toFunctor.obj x)
@@ -219,8 +251,8 @@ theorem selfTransportActionIso_independent (X : HomCategory b b) (e f : x ≅ x'
 
 variable [∀ U : C, IsGroupoid (F.obj (.mk (op U)))]
 
-/-- **The natural self transport** along `e : x ≅ x'`: the natural isomorphism of fibre action
-functors with components `selfTransportActionIso X e`. -/
+/-- *The natural self transport* along $`e : x \cong x'`: the natural isomorphism of fibre action
+functors with components {name}`selfTransportActionIso` applied to $`X` and $`e`. -/
 noncomputable def selfTransportNatIso (e : x ≅ x') :
     fiberIsomActionFunctor b b U x x ≅ fiberIsomActionFunctor b b U x' x' :=
   NatIso.ofComponents (selfTransportActionIso · e) fun {X Y} m ↦ by
@@ -243,15 +275,15 @@ theorem selfTransportNatIso_app (e : x ≅ x') (X : HomCategory b b) :
     (selfTransportNatIso e).app X = selfTransportActionIso X e :=
   (rfl)
 
-/-- The forward component of `selfTransportNatIso e` at `X` is that of
-`selfTransportActionIso X e`. -/
+/-- The forward component of {lean}`selfTransportNatIso e` at {lean}`X` is that of
+{lean}`selfTransportActionIso X e`. -/
 @[simp]
 theorem selfTransportNatIso_hom_app (e : x ≅ x') (X : HomCategory b b) :
     (selfTransportNatIso e).hom.app X = (selfTransportActionIso X e).hom :=
   (rfl)
 
-/-- The inverse component of `selfTransportNatIso e` at `X` is that of
-`selfTransportActionIso X e`. -/
+/-- The inverse component of {lean}`selfTransportNatIso e` at {lean}`X` is that of
+{lean}`selfTransportActionIso X e`. -/
 @[simp]
 theorem selfTransportNatIso_inv_app (e : x ≅ x') (X : HomCategory b b) :
     (selfTransportNatIso e).inv.app X = (selfTransportActionIso X e).inv :=
@@ -263,14 +295,14 @@ theorem selfTransportNatIso_refl :
     selfTransportNatIso (b := b) (Iso.refl x) = Iso.refl _ :=
   Iso.ext (NatTrans.ext (funext fun X ↦ congrArg Iso.hom (selfTransportActionIso_refl X)))
 
-/-- Natural transport along `e ≪≫ f` is natural transport along `e` followed by natural
-transport along `f`. -/
+/-- Natural transport along $`e \ll\gg f` is natural transport along {lean}`e` followed by natural
+transport along {lean}`f`. -/
 @[simp]
 theorem selfTransportNatIso_trans (e : x ≅ x') (f : x' ≅ x'') :
     selfTransportNatIso (b := b) (e ≪≫ f) = selfTransportNatIso e ≪≫ selfTransportNatIso f :=
   Iso.ext (NatTrans.ext (funext fun X ↦ congrArg Iso.hom (selfTransportActionIso_trans X e f)))
 
-/-- The natural transport along `e : x ≅ x'` does not depend on `e`. -/
+/-- The natural transport along $`e : x \cong x'` does not depend on {lean}`e`. -/
 theorem selfTransportNatIso_independent (e f : x ≅ x') :
     selfTransportNatIso (b := b) e = selfTransportNatIso f :=
   Iso.ext (NatTrans.ext (funext fun X ↦

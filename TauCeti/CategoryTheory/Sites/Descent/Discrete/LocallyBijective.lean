@@ -8,12 +8,15 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
 public import TauCeti.CategoryTheory.Sites.Descent.LocallyEssSurj
 
+set_option doc.verso true
+
 /-!
 # Locally bijective morphisms of presheaves and discrete pseudofunctors
 
-Let `α : P ⟶ Q` be a morphism of presheaves of types. The strong transformation `ofPresheafMap α`
-between the discrete pseudofunctors of `P` and `Q` is always faithful. It is locally full if `α` is
-locally injective, and locally essentially surjective if `α` is locally surjective.
+Let $`\alpha : P \longrightarrow Q` be a morphism of presheaves of types. The strong transformation
+$`\operatorname{ofPresheafMap}(\alpha)` between the discrete pseudofunctors of $`P` and $`Q` is
+always faithful. It is locally full if $`\alpha` is locally injective, and locally essentially
+surjective if $`\alpha` is locally surjective.
 -/
 
 public section

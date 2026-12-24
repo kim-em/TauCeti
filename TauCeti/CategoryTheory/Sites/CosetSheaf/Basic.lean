@@ -7,46 +7,56 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.CategoryTheory.CosetPresheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient sheaf of a group presheaf by a subgroup presheaf
 
-Let `J` be a Grothendieck topology on `C` and let `i : N ⟶ G` be a morphism of presheaves of
-groups on `C`. The *coset sheaf* `G/N` is the `J`-sheafification of the presheaf of left cosets
-`X ↦ G(X)/i(N(X))`, with its projection `π : G ⟶ G/N`. Neither normality of the image nor
-injectivity of `i` is needed. Maps from `G/N` to a sheaf are the natural maps from `G` that are
-invariant under right multiplication by `N`, and every section of `G/N` lifts to `G` locally.
+Let $`J` be a Grothendieck topology on $`C` and let $`i : N \longrightarrow G` be a morphism of
+presheaves of groups on $`C`. The _coset sheaf_ $`G/N` is the $`J`-sheafification of the presheaf of
+left cosets $`X \mapsto G(X)/i(N(X))`, with its projection $`\pi : G \longrightarrow G/N`. Neither
+normality of the image nor injectivity of $`i` is needed. Maps from $`G/N` to a sheaf are the
+natural maps from $`G` that are invariant under right multiplication by $`N`, and every section of
+$`G/N` lifts to $`G` locally.
 
-Two sections of `G` have the same image in `G/N` exactly when they differ, locally, by a section
-of `N`. If membership in the image of `N` is a local property, then the coset presheaf is
-separated and the word "locally" can be dropped. An invariant map from `G` to a sheaf `F` that is
-locally surjective, and whose fibres are the left cosets, identifies `G/N` with `F`.
+Two sections of $`G` have the same image in $`G/N` exactly when they differ, locally, by a section
+of $`N`. If membership in the image of $`N` is a local property, then the coset presheaf is
+separated and the word "locally" can be dropped. An invariant map from $`G` to a sheaf $`F` that is
+locally surjective, and whose fibres are the left cosets, identifies $`G/N` with $`F`.
 
-The construction applies to the homogeneous quotient of an affine group by a closed subgroup for
-the fppf topology (`CommHopfAlgCat.fppfHomogeneousQuotient`). It differs from
-`TauCeti.CategoryTheory.quotientSheaf` in that `G` and `N` need not be representable.
+The construction applies to the homogeneous quotient of an affine group by a closed subgroup for the
+fppf topology
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Fppf.Quotient.Homogeneous.Basic")}`CommHopfAlgCat.fppfHomogeneousQuotient`).
+It differs from
+{name (scope := "TauCeti.CategoryTheory.Sites.QuotientSheaf")}`TauCeti.CategoryTheory.quotientSheaf`
+in that $`G` and $`N` need not be representable.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.cosetSheaf J i`: the sheaf `G/N`, with the projection `cosetSheaf.π`.
-* `TauCeti.CategoryTheory.cosetSheaf.homEquiv`: the universal property.
-* `TauCeti.CategoryTheory.cosetSheaf.map`: the map induced by a morphism `G ⟶ G'` that carries
-  the image of `N` into the image of `N'`.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf` applied to $`J` and $`i`: the sheaf $`G/N`, with the
+  projection {forward (full := TauCeti.CategoryTheory.cosetSheaf.π)}`cosetSheaf.π`.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.homEquiv`: the universal property.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.map`: the map induced by a morphism
+  $`G \longrightarrow G'` that carries the image of $`N` into the image of $`N'`.
 
 ## Main results
 
-* `TauCeti.CategoryTheory.cosetSheaf.isLocallySurjective_π`: `π` is locally surjective.
-* `TauCeti.CategoryTheory.cosetSheaf.eq_of_forall_map_eq_π`: identities between sections of a
-  sheaf can be checked where a given section of `G/N` is a coset.
-* `TauCeti.CategoryTheory.cosetSheaf.π_app_eq_iff_equalizerSieve_mem` and
-  `TauCeti.CategoryTheory.cosetSheaf.π_app_eq_iff`: the fibres of `π`.
-* `TauCeti.CategoryTheory.cosetPresheaf.isSeparated_iff`: the coset presheaf is separated exactly
-  when membership in the image of `N` is local.
-* `TauCeti.CategoryTheory.cosetSheaf.isIso_homEquiv_symm`: recognition of the quotient.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.isLocallySurjective_π`:
+  {forward (full := TauCeti.CategoryTheory.cosetSheaf.π)}`π` is locally surjective.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.eq_of_forall_map_eq_π`: identities between sections of
+  a sheaf can be checked where a given section of $`G/N` is a coset.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.π_app_eq_iff_equalizerSieve_mem` and
+  {forward}`TauCeti.CategoryTheory.cosetSheaf.π_app_eq_iff`: the fibres of
+  {forward (full := TauCeti.CategoryTheory.cosetSheaf.π)}`π`.
+* {forward}`TauCeti.CategoryTheory.cosetPresheaf.isSeparated_iff`: the coset presheaf is separated
+  exactly when membership in the image of $`N` is local.
+* {forward}`TauCeti.CategoryTheory.cosetSheaf.isIso_homEquiv_symm`: recognition of the quotient.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5.c, homogeneous spaces and quotient sheaves.
+* J. S. Milne, _Algebraic Groups_ (2017), §5.c, homogeneous spaces and quotient sheaves.
 -/
 
 public section
@@ -62,8 +72,8 @@ noncomputable section
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {N G : Cᵒᵖ ⥤ GrpCat.{w}} (i : N ⟶ G)
 
-/-- **Separatedness of the coset presheaf.** The presheaf of left cosets is separated exactly when
-membership in the image of `N` is a local property. -/
+/-- *Separatedness of the coset presheaf.* The presheaf of left cosets is separated exactly when
+membership in the image of {lean}`N` is a local property. -/
 theorem cosetPresheaf.isSeparated_iff :
     Presieve.IsSeparated J (cosetPresheaf.{w'} i) ↔
       ∀ ⦃X : C⦄ (S : Sieve X), S ∈ J X → ∀ g : G.obj (op X),
@@ -87,14 +97,14 @@ theorem cosetPresheaf.isSeparated_iff :
 
 variable [HasWeakSheafify J (Type (max w w'))]
 
-/-- The coset sheaf `G/N`: the `J`-sheafification of the presheaf of left cosets of the image of
-`i : N ⟶ G`. -/
+/-- The coset sheaf $`G/N`: the {lean}`J`-sheafification of the presheaf of left cosets of the image
+of $`i : N \longrightarrow G`. -/
 abbrev cosetSheaf : Sheaf J (Type (max w w')) :=
   (presheafToSheaf J (Type (max w w'))).obj (cosetPresheaf.{w'} i)
 
 namespace cosetSheaf
 
-/-- The projection `G ⟶ G/N`, sending a section to its class. -/
+/-- The projection $`G \longrightarrow G/N`, sending a section to its class. -/
 def π : (G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'} ⟶ (cosetSheaf.{w'} J i).obj :=
   cosetPresheaf.π i ≫ toSheafify J (cosetPresheaf i)
 
@@ -115,13 +125,13 @@ theorem map_π_app {X Y : Cᵒᵖ} (f : X ⟶ Y) (g : G.obj X) :
       (π J i).app Y (ULift.up (G.map f g)) :=
   (congrArg (fun t ↦ t (ULift.up g)) ((π J i).naturality f)).symm
 
-/-- Multiplying a section on the right by the image of `N` does not change its class. -/
+/-- Multiplying a section on the right by the image of {lean}`N` does not change its class. -/
 theorem π_app_mul_of_mem {X : Cᵒᵖ} (g : G.obj X) {n : G.obj X} (hn : n ∈ (i.app X).hom.range) :
     (π.{w'} J i).app X (ULift.up (g * n)) = (π J i).app X (ULift.up g) := by
   rw [π_app_up, π_app_up, cosetPresheaf.mk_mul_of_mem i g hn]
 
-/-- **The universal property of the coset sheaf.** Maps from `G/N` to a sheaf are the natural maps
-from `G` that are invariant under right multiplication by the image of `N`. -/
+/-- *The universal property of the coset sheaf.* Maps from $`G/N` to a sheaf are the natural maps
+from {lean}`G` that are invariant under right multiplication by the image of {lean}`N`. -/
 def homEquiv (F : Sheaf J (Type (max w w'))) :
     (cosetSheaf.{w'} J i ⟶ F) ≃
       {f : (G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'} ⟶ F.obj //
@@ -137,7 +147,7 @@ theorem homEquiv_apply (F : Sheaf J (Type (max w w'))) (f : cosetSheaf.{w'} J i 
   rw [homEquiv, Equiv.trans_apply, cosetPresheaf.homEquiv_apply, Adjunction.homEquiv_unit,
     sheafificationAdjunction_unit_app, π_def, Category.assoc, ObjectProperty.ι_map]
 
-/-- A map out of the coset sheaf is determined by its restriction to `G`. -/
+/-- A map out of the coset sheaf is determined by its restriction to {lean}`G`. -/
 theorem hom_ext {F : Sheaf J (Type (max w w'))} {f f' : cosetSheaf.{w'} J i ⟶ F}
     (h : π J i ≫ f.hom = π J i ≫ f'.hom) : f = f' :=
   (homEquiv J i F).injective (Subtype.ext (by simpa only [homEquiv_apply] using h))
@@ -167,8 +177,8 @@ section map
 
 variable {N' G' N'' G'' : Cᵒᵖ ⥤ GrpCat.{w}} {i} {i' : N' ⟶ G'} {i'' : N'' ⟶ G''}
 
-/-- The map of coset sheaves induced by a morphism `β : G ⟶ G'` that carries the image of `N`
-into the image of `N'`. -/
+/-- The map of coset sheaves induced by a morphism $`\beta : G \longrightarrow G'` that carries the
+image of {lean}`N` into the image of {lean}`N'`. -/
 def map (β : G ⟶ G')
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, β.app X n ∈ (i'.app X).hom.range) :
     cosetSheaf.{w'} J i ⟶ cosetSheaf.{w'} J i' :=
@@ -190,7 +200,7 @@ theorem π_map (β : G ⟶ G')
       Functor.whiskerRight (Functor.whiskerRight β (forget GrpCat)) uliftFunctor ≫ π J i' := by
   rw [π_def, Category.assoc, toSheafify_map, cosetPresheaf.π_map_assoc, π_def]
 
-/-- The induced map of coset sheaves applies `β` to a section representing a class. -/
+/-- The induced map of coset sheaves applies {lean}`β` to a section representing a class. -/
 @[simp]
 theorem map_app_π_app (β : G ⟶ G')
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, β.app X n ∈ (i'.app X).hom.range)
@@ -199,7 +209,7 @@ theorem map_app_π_app (β : G ⟶ G')
       (π J i').app X (ULift.up (β.app X g)) :=
   congrArg (fun t ↦ t.app X (ULift.up g)) (π_map J β h)
 
-/-- The identity of `G` induces the identity of the coset sheaf. -/
+/-- The identity of {lean}`G` induces the identity of the coset sheaf. -/
 @[simp]
 theorem map_id
     (h : ∀ X, ∀ n ∈ (i.app X).hom.range, NatTrans.app (𝟙 G) X n ∈ (i.app X).hom.range) :
@@ -219,15 +229,15 @@ end map
 
 variable [J.WEqualsLocallyBijective (Type (max w w'))]
 
-/-- Every section of the coset sheaf lifts to `G` locally. -/
+/-- Every section of the coset sheaf lifts to {lean}`G` locally. -/
 instance isLocallySurjective_π : Presheaf.IsLocallySurjective J (π.{w'} J i) := by
   have := Presheaf.isLocallySurjective_of_surjective J _ (cosetPresheaf.π_app_surjective.{w'} i)
   rw [π_def]
   infer_instance
 
-/-- **Sections are determined on cosets.** Let `z` be a section of `G/N` over `X`. Two sections
-over `X` of a sheaf `F` are equal as soon as they agree after every restriction along which `z`
-becomes the class of a section of `G`. -/
+/-- *Sections are determined on cosets.* Let {lean}`z` be a section of $`G/N` over {lean}`X`. Two
+sections over {lean}`X` of a sheaf {lean}`F` are equal as soon as they agree after every restriction
+along which {lean}`z` becomes the class of a section of {lean}`G`. -/
 theorem eq_of_forall_map_eq_π (F : Sheaf J (Type (max w w'))) {X : Cᵒᵖ}
     (z : (cosetSheaf.{w'} J i).obj.obj X) {t t' : F.obj.obj X}
     (h : ∀ (Y : Cᵒᵖ) (f : X ⟶ Y) (g : G.obj Y),
@@ -239,9 +249,10 @@ theorem eq_of_forall_map_eq_π (F : Sheaf J (Type (max w w'))) {X : Cᵒᵖ}
   rintro Y f ⟨⟨g⟩, hg⟩
   exact h _ f.op g hg.symm
 
-/-- **Fibres of the projection.** Two sections of `G` have the same class in `G/N` exactly when
-they have the same coset locally; by `cosetPresheaf.map_mk` and `cosetPresheaf.mk_eq_mk_iff` this
-means that they differ on the right by local sections of the image of `N`. -/
+/-- *Fibres of the projection.* Two sections of {lean}`G` have the same class in $`G/N` exactly when
+they have the same coset locally; by {name}`cosetPresheaf.map_mk` and
+{name}`cosetPresheaf.mk_eq_mk_iff` this means that they differ on the right by local sections of the
+image of {lean}`N`. -/
 theorem π_app_eq_iff_equalizerSieve_mem (X : Cᵒᵖ) (g g' : G.obj X) :
     (π.{w'} J i).app X (ULift.up g) = (π J i).app X (ULift.up g') ↔
       Presheaf.equalizerSieve (F := cosetPresheaf.{w'} i)
@@ -253,10 +264,10 @@ theorem π_app_eq_iff_equalizerSieve_mem (X : Cᵒᵖ) (g g' : G.obj X) :
   rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
   exact congrArg _ hf
 
-/-- **Fibres of the projection, when the cosets are separated.** If the coset presheaf is
-separated, which by `cosetPresheaf.isSeparated_iff` means that membership in the image of `N` is
-local, then two sections of `G` have the same class in `G/N` exactly when they differ on the right
-by a section of the image of `N`. -/
+/-- *Fibres of the projection, when the cosets are separated.* If the coset presheaf is separated,
+which by {name}`cosetPresheaf.isSeparated_iff` means that membership in the image of {lean}`N` is
+local, then two sections of {lean}`G` have the same class in $`G/N` exactly when they differ on the
+right by a section of the image of {lean}`N`. -/
 theorem π_app_eq_iff (hi : Presieve.IsSeparated J (cosetPresheaf.{w'} i)) (X : Cᵒᵖ)
     (g g' : G.obj X) :
     (π.{w'} J i).app X (ULift.up g) = (π J i).app X (ULift.up g') ↔
@@ -266,9 +277,9 @@ theorem π_app_eq_iff (hi : Presieve.IsSeparated J (cosetPresheaf.{w'} i)) (X : 
   rw [h, Presheaf.equalizerSieve_self_eq_top]
   exact J.top_mem _
 
-/-- **Recognising the coset sheaf.** A natural map from `G` to a sheaf `F` which is invariant
-under right multiplication by the image of `N`, locally surjective, and whose fibres are the left
-cosets, descends to an isomorphism `G/N ≅ F`. -/
+/-- *Recognising the coset sheaf.* A natural map from {lean}`G` to a sheaf {lean}`F` which is
+invariant under right multiplication by the image of {lean}`N`, locally surjective, and whose fibres
+are the left cosets, descends to an isomorphism $`G/N \cong F`. -/
 theorem isIso_homEquiv_symm (F : Sheaf J (Type (max w w')))
     (f : {f : (G ⋙ forget GrpCat.{w}) ⋙ uliftFunctor.{w'} ⟶ F.obj //
       ∀ (X : Cᵒᵖ) (g : G.obj X) (n : (i.app X).hom.range),

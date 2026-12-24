@@ -9,67 +9,88 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
 public import Mathlib.CategoryTheory.Sites.Descent.IsPrestack
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.TwoTermComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prestack of quotient groupoids of a presheaf of two-term complexes
 
-A presheaf of two-term complexes of abelian groups on a category `C` is a functor
-`K : Cᵒᵖ ⥤ Arrow AddCommGrpCat`: over `U` it is a homomorphism `d_U : E⁰(U) ⟶ E¹(U)`, and the
-restriction maps form commutative squares. Taking the quotient groupoid `[E¹(U)/E⁰(U)]` of each
-`d_U` (`AddMonoidHom.QuotientGroupoid`) gives a pseudofunctor `Pseudofunctor.quotientGroupoid K`
-on `C`. Its fibre over `U` has the elements of `E¹(U)` as objects, and an arrow `x ⟶ y` is an
-element `a` of `E⁰(U)` with `d_U a + x = y`, its label; pulling back along `V ⟶ U` restricts
-elements and labels.
+A presheaf of two-term complexes of abelian groups on a category $`C` is a functor
+$`K : C^{\mathrm{op}} \longrightarrow \operatorname{Arrow}(\operatorname{AddCommGrpCat})`: over $`U`
+it is a homomorphism $`d_U : E^0(U) \longrightarrow E^1(U)`, and the restriction maps form
+commutative squares. Taking the quotient groupoid $`[E^1(U)/E^0(U)]` of each $`d_U`
+({name}`AddMonoidHom.QuotientGroupoid`) gives a pseudofunctor
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid)}`Pseudofunctor.quotientGroupoid`
+$`K` on $`C`. Its fibre over $`U` has the elements of $`E^1(U)` as objects, and an arrow
+$`x \longrightarrow y` is an element $`a` of $`E^0(U)` with $`d_U a + x = y`, its label; pulling
+back along $`V \longrightarrow U` restricts elements and labels.
 
-This is the prestack which Deligne's construction `h¹/h⁰` stackifies: for a two-term complex of
-abelian sheaves, the associated stack of `Pseudofunctor.quotientGroupoid K` is the strictly
-commutative Picard stack `h¹/h⁰(E) = [E¹/E⁰]`. The stackification of a prestack is
-`TauCeti.Stack.stackification`, in
-`TauCeti.CategoryTheory.Sites.Descent.Stackification.Pseudofunctor`; this file supplies the
-prestack itself. The stack and its invariance under quasi-isomorphisms of complexes of sheaves are
-in `TauCeti.CategoryTheory.Sites.Descent.TwoTermComplex.Stack`.
+This is the prestack which Deligne's construction $`h^1/h^0` stackifies: for a two-term complex of
+abelian sheaves, the associated stack of
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid)}`Pseudofunctor.quotientGroupoid`
+$`K` is the strictly commutative Picard stack $`h^1/h^0(E) = [E^1/E^0]`. The stackification of a
+prestack is
+{name (scope := "TauCeti.CategoryTheory.Sites.Descent.Stackification.Pseudofunctor")}`TauCeti.Stack.stackification`,
+in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.Stackification.Pseudofunctor`; this file
+supplies the prestack itself. The stack and its invariance under quasi-isomorphisms of complexes of
+sheaves are in {module -checked}`TauCeti.CategoryTheory.Sites.Descent.TwoTermComplex.Stack`.
 
-* Morphisms of the prestack glue: `Pseudofunctor.isPrestack_quotientGroupoid` proves that it is a
-  prestack for a Grothendieck topology `J` as soon as `E⁰` is a sheaf and `E¹` is separated. The
-  presheaf of arrows `x ⟶ y` over `U` is the presheaf of labels `a` with `d a + x = y`, a
-  subpresheaf of `E⁰` cut out by an equation in `E¹`.
-* A morphism `φ : K ⟶ K'` of presheaves of two-term complexes induces a strong transformation
-  `Pseudofunctor.quotientGroupoidMap φ`, which is an equivalence on the fibre over `U` exactly when
-  `φ` is a quasi-isomorphism over `U` (`Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`).
-* A chain homotopy between two such morphisms induces an invertible modification between the
-  induced strong transformations (`Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`).
+* Morphisms of the prestack glue:
+  {forward (full := CategoryTheory.Pseudofunctor.isPrestack_quotientGroupoid)}`Pseudofunctor.isPrestack_quotientGroupoid`
+  proves that it is a prestack for a Grothendieck topology $`J` as soon as $`E^0` is a sheaf and
+  $`E^1` is separated. The presheaf of arrows $`x \longrightarrow y` over $`U` is the presheaf of
+  labels $`a` with $`d(a) + x = y`, a subpresheaf of $`E^0` cut out by an equation in $`E^1`.
+* A morphism $`\varphi : K \longrightarrow K'` of presheaves of two-term complexes induces a strong
+  transformation
+  {forward (full := CategoryTheory.Pseudofunctor.quotientGroupoidMap)}`Pseudofunctor.quotientGroupoidMap`
+  applied to φ, which is an equivalence on the fibre over $`U` exactly when $`\varphi` is a
+  quasi-isomorphism over $`U`
+  ({forward (full := CategoryTheory.Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff)}`Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`).
+* A chain homotopy between two such morphisms induces an invertible modification between the induced
+  strong transformations
+  ({forward (full := CategoryTheory.Pseudofunctor.quotientGroupoidMapIsoOfHomotopy)}`Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`).
 
-The fibres are the quotient groupoids of `AddMonoidHom.QuotientGroupoid`, but only up to
+The fibres are the quotient groupoids of {name}`AddMonoidHom.QuotientGroupoid`, but only up to
 unfolding the pseudofunctor, so the lemmas about quotient groupoids do not apply to them by
-rewriting. The API in the namespace `Pseudofunctor.quotientGroupoid` (`objEquiv`, `label`,
-`homMk`, `isoMk`) therefore restates the description of objects and arrows with the fibre types of
-the pseudofunctor, and computes pullbacks, the comparison isomorphisms of the pseudofunctor and
-Mathlib's `LocallyDiscreteOpToCat.pullHom` on labels.
+rewriting. The API in the namespace
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid)}`Pseudofunctor.quotientGroupoid`
+({forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid.objEquiv)}`objEquiv`,
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid.label)}`label`,
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid.homMk)}`homMk`,
+{forward (full := CategoryTheory.Pseudofunctor.quotientGroupoid.isoMk)}`isoMk`) therefore restates
+the description of objects and arrows with the fibre types of the pseudofunctor, and computes
+pullbacks, the comparison isomorphisms of the pseudofunctor and Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`LocallyDiscreteOpToCat.pullHom`
+on labels.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.quotientGroupoid`: the pseudofunctor of quotient groupoids of a
-  presheaf of two-term complexes of abelian groups.
-* `CategoryTheory.Pseudofunctor.quotientGroupoid.objEquiv`,
-  `CategoryTheory.Pseudofunctor.quotientGroupoid.label`,
-  `CategoryTheory.Pseudofunctor.quotientGroupoid.homMk`: objects are elements of `E¹`, arrows are
-  labelled by elements of `E⁰`.
-* `CategoryTheory.Pseudofunctor.quotientGroupoid.objEquiv_symm_map_obj`,
-  `CategoryTheory.Pseudofunctor.quotientGroupoid.label_pullHom`: pullback restricts elements and
-  labels.
-* `CategoryTheory.Pseudofunctor.isPrestack_quotientGroupoid`: the prestack condition.
-* `CategoryTheory.Pseudofunctor.quotientGroupoidMap`: the strong transformation induced by a
-  morphism of presheaves of two-term complexes.
-* `CategoryTheory.Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`: it is an equivalence
-  over `U` exactly when it is a quasi-isomorphism over `U`; `faithful_quotientGroupoidMap_app_iff`
-  and `full_quotientGroupoidMap_app_iff` give the separate conditions.
-* `CategoryTheory.Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`: the invertible modification
-  induced by a chain homotopy.
+* {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid`: the pseudofunctor of quotient groupoids
+  of a presheaf of two-term complexes of abelian groups.
+* {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid.objEquiv`,
+  {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid.label`,
+  {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid.homMk`: objects are elements of $`E^1`,
+  arrows are labelled by elements of $`E^0`.
+* {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid.objEquiv_symm_map_obj`,
+  {forward}`CategoryTheory.Pseudofunctor.quotientGroupoid.label_pullHom`: pullback restricts
+  elements and labels.
+* {forward}`CategoryTheory.Pseudofunctor.isPrestack_quotientGroupoid`: the prestack condition.
+* {forward}`CategoryTheory.Pseudofunctor.quotientGroupoidMap`: the strong transformation induced by
+  a morphism of presheaves of two-term complexes.
+* {forward}`CategoryTheory.Pseudofunctor.isEquivalence_quotientGroupoidMap_app_iff`: it is an
+  equivalence over $`U` exactly when it is a quasi-isomorphism over $`U`;
+  {forward (full := CategoryTheory.Pseudofunctor.faithful_quotientGroupoidMap_app_iff)}`faithful_quotientGroupoidMap_app_iff`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.full_quotientGroupoidMap_app_iff)}`full_quotientGroupoidMap_app_iff`
+  give the separate conditions.
+* {forward}`CategoryTheory.Pseudofunctor.quotientGroupoidMapIsoOfHomotopy`: the invertible
+  modification induced by a chain homotopy.
 
 ## References
 
-* P. Deligne, *La formule de dualité globale*, SGA 4, Exposé XVIII, §1.4.
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §2.
+* P. Deligne, _La formule de dualité globale_, SGA 4, Exposé XVIII, §1.4.
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §2.
 * [Stacks Project, Definition 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
@@ -89,17 +110,17 @@ lemma map_right_apply_hom (K : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}) (f : U ⟶ V
     (K.map f).right.hom ((K.obj U).hom.hom a) = (K.obj V).hom.hom ((K.map f).left.hom a) :=
   congr($((K.map f).w).hom a).symm
 
-/-- `φ¹` commutes with the differentials. -/
+/-- $`\varphi^1` commutes with the differentials. -/
 lemma app_right_apply_hom (φ : K ⟶ K') (U : Cᵒᵖ) (a : (K.obj U).left) :
     (φ.app U).right.hom ((K.obj U).hom.hom a) = (K'.obj U).hom.hom ((φ.app U).left.hom a) :=
   congr($((φ.app U).w).hom a).symm
 
-/-- `φ⁰` commutes with restriction. -/
+/-- $`\varphi^0` commutes with restriction. -/
 lemma app_left_map_left (φ : K ⟶ K') (f : U ⟶ V) (a : (K.obj U).left) :
     (φ.app V).left.hom ((K.map f).left.hom a) = (K'.map f).left.hom ((φ.app U).left.hom a) :=
   congr($(congrArg Arrow.Hom.left (φ.naturality f)).hom a)
 
-/-- `φ¹` commutes with restriction. -/
+/-- $`\varphi^1` commutes with restriction. -/
 lemma app_right_map_right (φ : K ⟶ K') (f : U ⟶ V) (x : (K.obj U).right) :
     (φ.app V).right.hom ((K.map f).right.hom x) = (K'.map f).right.hom ((φ.app U).right.hom x) :=
   congr($(congrArg Arrow.Hom.right (φ.naturality f)).hom x)
@@ -112,11 +133,12 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C] (K : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w})
 
-/-- The pseudofunctor of quotient groupoids of a presheaf `K` of two-term complexes of abelian
-groups: its fibre over `U` is the quotient groupoid `[E¹(U)/E⁰(U)]` of the complex `K(U)`, and its
-pullback functors are induced by the restriction maps of `K`. It is a prestack for `J` when `E⁰`
-is a sheaf and `E¹` is separated (`Pseudofunctor.isPrestack_quotientGroupoid`); its associated
-stack is then Deligne's Picard stack `h¹/h⁰`. -/
+/-- The pseudofunctor of quotient groupoids of a presheaf {lean}`K` of two-term complexes of abelian
+groups: its fibre over $`U` is the quotient groupoid $`[E^1(U)/E^0(U)]` of the complex $`K(U)`, and
+its pullback functors are induced by the restriction maps of {lean}`K`. It is a prestack for $`J`
+when $`E^0` is a sheaf and $`E^1` is separated
+({forward}`Pseudofunctor.isPrestack_quotientGroupoid`); its associated stack is then Deligne's
+Picard stack $`h^1/h^0`. -/
 -- The body is exposed: the fibre API below (`objEquiv`, `label`, `homMk`, `isoMk`) is defined by
 -- unfolding the fibres to `AddMonoidHom.QuotientGroupoid`, and without exposure the compiler
 -- rejects these definitions because their compilation types would differ in other modules.
@@ -129,47 +151,49 @@ namespace quotientGroupoid
 variable {K} {X : LocallyDiscrete Cᵒᵖ}
 
 variable (X) in
-/-- The objects of the fibre of `quotientGroupoid K` over `X` are the elements of `E¹(X)`. -/
+/-- The objects of the fibre of {lean}`quotientGroupoid K` over {lean}`X` are the elements of
+$`E^1(X)`. -/
 def objEquiv : (K.obj X.as).right ≃ (quotientGroupoid K).obj X :=
   AddMonoidHom.QuotientGroupoid.objEquiv (K.obj X.as).hom.hom
 
-/-- The label of an arrow `x ⟶ y` of the fibre of `quotientGroupoid K` over `X`: the element `a`
-of `E⁰(X)` with `d a + x = y` (`quotientGroupoid.apply_label_add`). -/
+/-- The label of an arrow $`x \longrightarrow y` of the fibre of {lean}`quotientGroupoid K` over
+{lean}`X`: the element $`a` of $`E^0(X)` with $`d(a) + x = y`
+({forward}`quotientGroupoid.apply_label_add`). -/
 def label {M N : (quotientGroupoid K).obj X} (φ : M ⟶ N) : (K.obj X.as).left :=
   AddMonoidHom.QuotientGroupoid.label (d := (K.obj X.as).hom.hom) φ
 
-/-- An arrow of a fibre of `quotientGroupoid K` translates its source to its target by the image
-of its label. -/
+/-- An arrow of a fibre of {lean}`quotientGroupoid K` translates its source to its target by the
+image of its label. -/
 theorem apply_label_add {M N : (quotientGroupoid K).obj X} (φ : M ⟶ N) :
     (K.obj X.as).hom.hom (label φ) + (objEquiv X).symm M = (objEquiv X).symm N :=
   AddMonoidHom.QuotientGroupoid.apply_label_add (d := (K.obj X.as).hom.hom) φ
 
-/-- The arrow `x ⟶ y` of the fibre of `quotientGroupoid K` over `X` labelled by `a`, for `a` with
-`d a + x = y`. -/
+/-- The arrow $`x \longrightarrow y` of the fibre of {lean}`quotientGroupoid K` over {lean}`X`
+labelled by {lean}`a`, for {lean}`a` with $`d(a) + x = y`. -/
 def homMk {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
     (h : (K.obj X.as).hom.hom a + (objEquiv X).symm M = (objEquiv X).symm N) : M ⟶ N :=
   AddMonoidHom.QuotientGroupoid.homMk (d := (K.obj X.as).hom.hom) a h
 
-/-- The arrow `homMk a h` is labelled by `a`. -/
+/-- The arrow {lean}`homMk a h` is labelled by {lean}`a`. -/
 @[simp]
 theorem label_homMk {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
     (h : (K.obj X.as).hom.hom a + (objEquiv X).symm M = (objEquiv X).symm N) :
     label (homMk a h) = a :=
   AddMonoidHom.QuotientGroupoid.label_homMk (d := (K.obj X.as).hom.hom) a h
 
-/-- Arrows of the fibres of `quotientGroupoid K` are determined by their labels. -/
+/-- Arrows of the fibres of {lean}`quotientGroupoid K` are determined by their labels. -/
 @[ext]
 theorem hom_ext {M N : (quotientGroupoid K).obj X} {φ ψ : M ⟶ N} (h : label φ = label ψ) :
     φ = ψ :=
   AddMonoidHom.QuotientGroupoid.hom_ext (d := (K.obj X.as).hom.hom) h
 
-/-- An arrow is the arrow `homMk` given by its label. -/
+/-- An arrow is the arrow {name}`homMk` given by its label. -/
 @[simp]
 theorem homMk_label {M N : (quotientGroupoid K).obj X} (φ : M ⟶ N) :
     homMk (label φ) (apply_label_add φ) = φ :=
   hom_ext (label_homMk _ _)
 
-/-- Identities are labelled by `0`. -/
+/-- Identities are labelled by $`0`. -/
 @[simp]
 theorem label_id (M : (quotientGroupoid K).obj X) : label (𝟙 M) = 0 :=
   AddMonoidHom.QuotientGroupoid.label_id (d := (K.obj X.as).hom.hom) M
@@ -180,7 +204,7 @@ theorem label_comp {M N P : (quotientGroupoid K).obj X} (φ : M ⟶ N) (ψ : N �
     label (φ ≫ ψ) = label φ + label ψ :=
   AddMonoidHom.QuotientGroupoid.label_comp (d := (K.obj X.as).hom.hom) φ ψ
 
-/-- The arrows `eqToHom h` are labelled by `0`. -/
+/-- The arrows {lean}`eqToHom h` are labelled by $`0`. -/
 @[simp]
 theorem label_eqToHom {M N : (quotientGroupoid K).obj X} (h : M = N) : label (eqToHom h) = 0 :=
   AddMonoidHom.QuotientGroupoid.label_eqToHom (d := (K.obj X.as).hom.hom) h
@@ -191,8 +215,8 @@ theorem label_inv {M N : (quotientGroupoid K).obj X} (φ : M ⟶ N) [IsIso φ] :
     label (inv φ) = -label φ :=
   eq_neg_of_add_eq_zero_right (by rw [← label_comp, IsIso.hom_inv_id, label_id])
 
-/-- The isomorphism `x ≅ y` of the fibre of `quotientGroupoid K` over `X` labelled by `a`, for `a`
-with `d a + x = y`; its inverse is labelled by `-a`. -/
+/-- The isomorphism $`x \cong y` of the fibre of {lean}`quotientGroupoid K` over {lean}`X` labelled
+by {lean}`a`, for {lean}`a` with $`d(a) + x = y`; its inverse is labelled by $`-a`. -/
 def isoMk {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
     (h : (K.obj X.as).hom.hom a + (objEquiv X).symm M = (objEquiv X).symm N) : M ≅ N where
   hom := homMk a h
@@ -200,21 +224,21 @@ def isoMk {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
   hom_inv_id := hom_ext (by simp)
   inv_hom_id := hom_ext (by simp)
 
-/-- The isomorphism `isoMk a h` has underlying arrow `homMk a h`. -/
+/-- The isomorphism {lean}`isoMk a h` has underlying arrow {lean}`homMk a h`. -/
 @[simp]
 theorem isoMk_hom {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
     (h : (K.obj X.as).hom.hom a + (objEquiv X).symm M = (objEquiv X).symm N) :
     (isoMk a h).hom = homMk a h := (rfl)
 
-/-- The inverse of the isomorphism `isoMk a h` is labelled by `-a`. -/
+/-- The inverse of the isomorphism {lean}`isoMk a h` is labelled by $`-a`. -/
 @[simp]
 theorem label_isoMk_inv {M N : (quotientGroupoid K).obj X} (a : (K.obj X.as).left)
     (h : (K.obj X.as).hom.hom a + (objEquiv X).symm M = (objEquiv X).symm N) :
     label (isoMk a h).inv = -a :=
   label_homMk _ _
 
-/-- Pulling back an object of `quotientGroupoid K` along `f` restricts the underlying element of
-`E¹` along `f`. -/
+/-- Pulling back an object of {lean}`quotientGroupoid K` along {lean}`f` restricts the underlying
+element of $`E^1` along {lean}`f`. -/
 @[simp]
 theorem objEquiv_symm_map_obj {Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y)
     (M : (quotientGroupoid K).obj X) :
@@ -222,15 +246,16 @@ theorem objEquiv_symm_map_obj {Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y)
       (K.map f.as).right.hom ((objEquiv X).symm M) :=
   AddMonoidHom.QuotientGroupoid.objEquiv_symm_map_obj _ _ _ _
 
-/-- Pulling back the object of `quotientGroupoid K` given by an element of `E¹` restricts that
-element along `f`. -/
+/-- Pulling back the object of {lean}`quotientGroupoid K` given by an element of $`E^1` restricts
+that element along {lean}`f`. -/
 @[simp]
 theorem map_obj_objEquiv {Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (x : (K.obj X.as).right) :
     ((quotientGroupoid K).map f).toFunctor.obj (objEquiv X x) =
       objEquiv Y ((K.map f.as).right.hom x) :=
   (objEquiv Y).symm.injective (by simp)
 
-/-- Pulling back an arrow of `quotientGroupoid K` along `f` restricts its label along `f`. -/
+/-- Pulling back an arrow of {lean}`quotientGroupoid K` along {lean}`f` restricts its label along
+{lean}`f`. -/
 @[simp]
 theorem label_map_map {Y : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y)
     {M N : (quotientGroupoid K).obj X} (φ : M ⟶ N) :
@@ -258,36 +283,36 @@ private theorem mapId_eq (X : LocallyDiscrete Cᵒᵖ) :
     (quotientGroupoid K).mapId X = eqToIso (map_id_eq X) :=
   Functor.toPseudofunctor'_mapId _ X
 
-/-- The unit comparison isomorphisms of `quotientGroupoid K` are labelled by `0`. -/
+/-- The unit comparison isomorphisms of {lean}`quotientGroupoid K` are labelled by $`0`. -/
 @[simp]
 theorem label_mapId_hom_app (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoid K).mapId X).hom.toNatTrans.app M) = 0 := by
   rw [mapId_eq, eqToIso.hom, Cat.eqToHom_app, label_eqToHom]
 
-/-- The inverses of the unit comparison isomorphisms of `quotientGroupoid K` are labelled by
-`0`. -/
+/-- The inverses of the unit comparison isomorphisms of {lean}`quotientGroupoid K` are labelled by
+$`0`. -/
 @[simp]
 theorem label_mapId_inv_app (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoid K).mapId X).inv.toNatTrans.app M) = 0 := by
   rw [mapId_eq, eqToIso.inv, Cat.eqToHom_app, label_eqToHom]
 
-/-- The composition comparison isomorphisms of `quotientGroupoid K` are labelled by `0`. -/
+/-- The composition comparison isomorphisms of {lean}`quotientGroupoid K` are labelled by $`0`. -/
 @[simp]
 theorem label_mapComp_hom_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoid K).mapComp f g).hom.toNatTrans.app M) = 0 := by
   rw [mapComp_eq, eqToIso.hom, Cat.eqToHom_app, label_eqToHom]
 
-/-- The inverses of the composition comparison isomorphisms of `quotientGroupoid K` are labelled
-by `0`. -/
+/-- The inverses of the composition comparison isomorphisms of {lean}`quotientGroupoid K` are
+labelled by $`0`. -/
 @[simp]
 theorem label_mapComp_inv_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoid K).mapComp f g).inv.toNatTrans.app M) = 0 := by
   rw [mapComp_eq, eqToIso.inv, Cat.eqToHom_app, label_eqToHom]
 
-/-- The comparison isomorphisms `Pseudofunctor.mapComp'` of `quotientGroupoid K` are labelled by
-`0`. -/
+/-- The comparison isomorphisms {name}`Pseudofunctor.mapComp'` of {lean}`quotientGroupoid K` are
+labelled by $`0`. -/
 @[simp]
 theorem label_mapComp'_hom_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z)
     (fg : X ⟶ Z) (h : f ≫ g = fg) (M : (quotientGroupoid K).obj X) :
@@ -295,8 +320,8 @@ theorem label_mapComp'_hom_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g 
   subst h
   rw [mapComp'_eq_mapComp, label_mapComp_hom_app]
 
-/-- The inverses of the comparison isomorphisms `Pseudofunctor.mapComp'` of `quotientGroupoid K`
-are labelled by `0`. -/
+/-- The inverses of the comparison isomorphisms {name}`Pseudofunctor.mapComp'` of
+{lean}`quotientGroupoid K` are labelled by $`0`. -/
 @[simp]
 theorem label_mapComp'_inv_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g : Y ⟶ Z)
     (fg : X ⟶ Z) (h : f ≫ g = fg) (M : (quotientGroupoid K).obj X) :
@@ -305,9 +330,9 @@ theorem label_mapComp'_inv_app {Y Z : LocallyDiscrete Cᵒᵖ} (f : X ⟶ Y) (g 
   rw [mapComp'_eq_mapComp, label_mapComp_inv_app]
 
 open LocallyDiscreteOpToCat in
-/-- Mathlib's pullback `pullHom φ g` of a local arrow `φ` of `quotientGroupoid K` along `g`
-restricts its label along `g`. These are the restriction maps of the presheaves of arrows
-`Pseudofunctor.presheafHom`. -/
+/-- Mathlib's pullback $`\operatorname{pullHom}(\varphi, g)` of a local arrow {lean}`φ` of
+{lean}`quotientGroupoid K` along {lean}`g` restricts its label along {lean}`g`. These are the
+restriction maps of the presheaves of arrows {name}`Pseudofunctor.presheafHom`. -/
 @[simp]
 theorem label_pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : (quotientGroupoid K).obj (.mk (op X₁))⦄
     ⦃M₂ : (quotientGroupoid K).obj (.mk (op X₂))⦄ ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
@@ -321,9 +346,10 @@ end quotientGroupoid
 
 open quotientGroupoid
 
-/-- **The prestack condition.** If `E⁰` is a sheaf and `E¹` is separated for `J`, then arrows of
-the quotient groupoids glue: `quotientGroupoid K` is a prestack for `J`. Over `(T ⟶ S)`, the
-arrows `x ⟶ y` are the sections `a` of `E⁰` with `d a + x = y`. -/
+/-- *The prestack condition.* If $`E^0` is a sheaf and $`E^1` is separated for {lean}`J`, then
+arrows of the quotient groupoids glue: {lean}`quotientGroupoid K` is a prestack for {lean}`J`. Over
+$`(T \longrightarrow S)`, the arrows $`x \longrightarrow y` are the sections $`a` of $`E^0` with
+$`d(a) + x = y`. -/
 theorem isPrestack_quotientGroupoid (J : GrothendieckTopology C)
     (h₀ : Presieve.IsSheaf J (K ⋙ Arrow.leftFunc ⋙ forget AddCommGrpCat))
     (h₁ : Presieve.IsSeparated J (K ⋙ Arrow.rightFunc ⋙ forget AddCommGrpCat)) :
@@ -371,7 +397,7 @@ section Map
 
 variable {K} {K' : Cᵒᵖ ⥤ Arrow AddCommGrpCat.{w}}
 
-/-- The functor between the fibres over `X` induced by `φ : K ⟶ K'`. -/
+/-- The functor between the fibres over {lean}`X` induced by $`\varphi : K \longrightarrow K'`. -/
 private abbrev mapApp (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ) :
     (quotientGroupoid K).obj X ⥤ (quotientGroupoid K').obj X :=
   AddMonoidHom.QuotientGroupoid.map (φ.app X.as).left.hom (φ.app X.as).right.hom
@@ -387,10 +413,11 @@ private theorem label_mapApp_map (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ)
     label ((mapApp φ X).map g) = (φ.app X.as).left.hom (label g) :=
   AddMonoidHom.QuotientGroupoid.label_map_map _ _ _ _
 
-/-- The strong transformation `quotientGroupoid K ⟶ quotientGroupoid K'` induced by a morphism
-`φ : K ⟶ K'` of presheaves of two-term complexes: over `U` it is the functor of quotient groupoids
-induced by the chain map `φ_U`, sending `x` to `φ¹_U x` and the arrow labelled `a` to the arrow
-labelled `φ⁰_U a`. Its naturality isomorphisms are labelled by `0`. -/
+/-- The strong transformation {lean}`StrongTrans (quotientGroupoid K) (quotientGroupoid K')` induced
+by a morphism $`\varphi : K \longrightarrow K'` of presheaves of two-term complexes: over $`U` it is
+the functor of quotient groupoids induced by the chain map $`\varphi_U`, sending $`x` to
+$`\varphi^1_U x` and the arrow labelled $`a` to the arrow labelled $`\varphi^0_U a`. Its naturality
+isomorphisms are labelled by $`0`. -/
 def quotientGroupoidMap (φ : K ⟶ K') : StrongTrans (quotientGroupoid K) (quotientGroupoid K') where
   app X := (mapApp φ X).toCatHom
   naturality {X Y} f := Cat.Hom.isoMk <| NatIso.ofComponents
@@ -414,7 +441,8 @@ def quotientGroupoidMap (φ : K ⟶ K') : StrongTrans (quotientGroupoid K) (quot
     ext M
     simp [label_mapApp_map]
 
-/-- The strong transformation induced by `φ` applies `φ¹` to the underlying elements. -/
+/-- The strong transformation induced by {lean}`φ` applies $`\varphi^1` to the underlying elements.
+-/
 @[simp]
 theorem objEquiv_symm_quotientGroupoidMap_app_obj (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ)
     (M : (quotientGroupoid K).obj X) :
@@ -422,32 +450,33 @@ theorem objEquiv_symm_quotientGroupoidMap_app_obj (φ : K ⟶ K') (X : LocallyDi
       (φ.app X.as).right.hom ((objEquiv X).symm M) :=
   objEquiv_symm_mapApp_obj φ X M
 
-/-- The strong transformation induced by `φ` applies `φ⁰` to labels. -/
+/-- The strong transformation induced by {lean}`φ` applies $`\varphi^0` to labels. -/
 @[simp]
 theorem label_quotientGroupoidMap_app_map (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ)
     {M N : (quotientGroupoid K).obj X} (g : M ⟶ N) :
     label (((quotientGroupoidMap φ).app X).toFunctor.map g) = (φ.app X.as).left.hom (label g) :=
   label_mapApp_map φ X g
 
-/-- The naturality isomorphisms of the strong transformation induced by `φ` are labelled by
-`0`. -/
+/-- The naturality isomorphisms of the strong transformation induced by {lean}`φ` are labelled by
+$`0`. -/
 @[simp]
 theorem label_quotientGroupoidMap_naturality_hom_app (φ : K ⟶ K') {X Y : LocallyDiscrete Cᵒᵖ}
     (f : X ⟶ Y) (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoidMap φ).naturality f).hom.toNatTrans.app M) = 0 := by
   simp [quotientGroupoidMap]
 
-/-- The inverses of the naturality isomorphisms of the strong transformation induced by `φ` are
-labelled by `0`. -/
+/-- The inverses of the naturality isomorphisms of the strong transformation induced by {lean}`φ`
+are labelled by $`0`. -/
 @[simp]
 theorem label_quotientGroupoidMap_naturality_inv_app (φ : K ⟶ K') {X Y : LocallyDiscrete Cᵒᵖ}
     (f : X ⟶ Y) (M : (quotientGroupoid K).obj X) :
     label (((quotientGroupoidMap φ).naturality f).inv.toNatTrans.app M) = 0 := by
   simp [quotientGroupoidMap]
 
-/-- **Quasi-isomorphism invariance.** The functor between the fibres over `X` induced by `φ` is an
-equivalence exactly when `φ` is a quasi-isomorphism over `X`: `φ⁰` restricts to a bijection
-`H⁰ = ker d → ker d'` and `φ¹` induces a bijection `H¹ = E¹ ⧸ range d → E'¹ ⧸ range d'`. -/
+/-- *Quasi-isomorphism invariance.* The functor between the fibres over {lean}`X` induced by
+{lean}`φ` is an equivalence exactly when {lean}`φ` is a quasi-isomorphism over {lean}`X`:
+$`\varphi^0` restricts to a bijection $`H^0 = \ker d \to \ker d'` and $`\varphi^1` induces a
+bijection $`H^1 = E^1 / \operatorname{range}(d) \to E'^1 / \operatorname{range}(d')`. -/
 theorem isEquivalence_quotientGroupoidMap_app_iff (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ) :
     ((quotientGroupoidMap φ).app X).toFunctor.IsEquivalence ↔
       Set.BijOn (φ.app X.as).left.hom (K.obj X.as).hom.hom.ker (K'.obj X.as).hom.hom.ker ∧
@@ -456,24 +485,25 @@ theorem isEquivalence_quotientGroupoidMap_app_iff (φ : K ⟶ K') (X : LocallyDi
             (congrArg AddCommGrpCat.Hom.hom (φ.app X.as).w).symm)) :=
   AddMonoidHom.QuotientGroupoid.isEquivalence_map_iff _ _ _
 
-/-- The functor between the fibres over `X` induced by `φ` is faithful exactly when `φ⁰` is
-injective on `H⁰ = ker d`. -/
+/-- The functor between the fibres over {lean}`X` induced by {lean}`φ` is faithful exactly when
+$`\varphi^0` is injective on $`H^0 = \ker d`. -/
 theorem faithful_quotientGroupoidMap_app_iff (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ) :
     ((quotientGroupoidMap φ).app X).toFunctor.Faithful ↔
       Set.InjOn (φ.app X.as).left.hom (K.obj X.as).hom.hom.ker :=
   AddMonoidHom.QuotientGroupoid.faithful_map_iff _ _ _
 
-/-- The functor between the fibres over `X` induced by `φ` is full exactly when `φ⁰` maps
-`H⁰ = ker d` onto `ker d'` and `φ¹` induces an injection on `H¹`: an element of `E¹(X)` whose
-image under `φ¹` lies in `range d'` lies in `range d`. -/
+/-- The functor between the fibres over {lean}`X` induced by {lean}`φ` is full exactly when
+$`\varphi^0` maps $`H^0 = \ker d` onto $`\ker d'` and $`\varphi^1` induces an injection on $`H^1`:
+an element of $`E^1(X)` whose image under $`\varphi^1` lies in $`\operatorname{range}(d')` lies in
+$`\operatorname{range}(d)`. -/
 theorem full_quotientGroupoidMap_app_iff (φ : K ⟶ K') (X : LocallyDiscrete Cᵒᵖ) :
     ((quotientGroupoidMap φ).app X).toFunctor.Full ↔
       Set.SurjOn (φ.app X.as).left.hom (K.obj X.as).hom.hom.ker (K'.obj X.as).hom.hom.ker ∧
         (K'.obj X.as).hom.hom.range.comap (φ.app X.as).right.hom ≤ (K.obj X.as).hom.hom.range :=
   AddMonoidHom.QuotientGroupoid.full_map_iff _ _ _
 
-/-- The component at `x` over `X` of the isomorphism of functors between fibres induced by a
-chain homotopy `s` is labelled by `-s x`. -/
+/-- The component at $`x` over {lean}`X` of the isomorphism of functors between fibres induced by a
+chain homotopy {lean}`s` is labelled by $`-s(x)`. -/
 private theorem label_mapIsoOfHomotopy_hom_app {φ ψ : K ⟶ K'}
     (s : K ⋙ Arrow.rightFunc ⟶ K' ⋙ Arrow.leftFunc)
     (h₀ : ∀ U, (φ.app U).left.hom - (ψ.app U).left.hom = (s.app U).hom.comp (K.obj U).hom.hom)
@@ -487,10 +517,11 @@ private theorem label_mapIsoOfHomotopy_hom_app {φ ψ : K ⟶ K'}
   AddMonoidHom.QuotientGroupoid.label_mapIsoOfHomotopy_hom_app _ _ _ _ _ _
 
 open scoped StrongTrans in
-/-- A chain homotopy `s : E¹ ⟶ E'⁰` between morphisms `φ` and `ψ` of presheaves of two-term
-complexes, that is `φ⁰ - ψ⁰ = s ∘ d` and `φ¹ - ψ¹ = d' ∘ s` over every `U`, induces an invertible
-modification between the induced strong transformations. Its component at `x` over `U` is the
-arrow `φ¹ x ⟶ ψ¹ x` labelled `-s x`. -/
+/-- A chain homotopy $`s : E^1 \longrightarrow E'^0` between morphisms {lean}`φ` and {lean}`ψ` of
+presheaves of two-term complexes, that is $`\varphi^0 - \psi^0 = s \circ d` and
+$`\varphi^1 - \psi^1 = d' \circ s` over every $`U`, induces an invertible modification between the
+induced strong transformations. Its component at $`x` over $`U` is the arrow
+$`\varphi^1 x \longrightarrow \psi^1 x` labelled $`-s(x)`. -/
 def quotientGroupoidMapIsoOfHomotopy {φ ψ : K ⟶ K'}
     (s : K ⋙ Arrow.rightFunc ⟶ K' ⋙ Arrow.leftFunc)
     (h₀ : ∀ U, (φ.app U).left.hom - (ψ.app U).left.hom = (s.app U).hom.comp (K.obj U).hom.hom)
@@ -513,8 +544,8 @@ def quotientGroupoidMapIsoOfHomotopy {φ ψ : K ⟶ K'}
       exact congrArg Neg.neg congr($(s.naturality f.as).hom ((objEquiv X).symm M)))
 
 open scoped StrongTrans in
-/-- The component at `x` over `X` of the modification induced by a chain homotopy `s` is labelled
-by `-s x`. -/
+/-- The component at $`x` over {lean}`X` of the modification induced by a chain homotopy {lean}`s`
+is labelled by $`-s(x)`. -/
 @[simp]
 theorem label_quotientGroupoidMapIsoOfHomotopy_hom_app {φ ψ : K ⟶ K'}
     (s : K ⋙ Arrow.rightFunc ⟶ K' ⋙ Arrow.leftFunc)
@@ -530,8 +561,8 @@ theorem label_quotientGroupoidMapIsoOfHomotopy_hom_app {φ ψ : K ⟶ K'}
   exact label_mapIsoOfHomotopy_hom_app s h₀ h₁ X M
 
 open scoped StrongTrans in
-/-- The component at `x` over `X` of the inverse of the modification induced by a chain homotopy
-`s` is labelled by `s x`. -/
+/-- The component at $`x` over {lean}`X` of the inverse of the modification induced by a chain
+homotopy {lean}`s` is labelled by $`s(x)`. -/
 @[simp]
 theorem label_quotientGroupoidMapIsoOfHomotopy_inv_app {φ ψ : K ⟶ K'}
     (s : K ⋙ Arrow.rightFunc ⟶ K' ⋙ Arrow.leftFunc)

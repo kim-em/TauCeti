@@ -9,34 +9,37 @@ public import TauCeti.CategoryTheory.AlmostSplit.Sequence
 public import TauCeti.CategoryTheory.Preadditive.Radical.IrreducibleMorphismQuiver.Translation
 import TauCeti.CategoryTheory.AlmostSplit.Equivalence
 import TauCeti.CategoryTheory.AlmostSplit.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander–Reiten translation along an equivalence of categories
 
-Let `E : C ≌ D` be an equivalence of preadditive categories with binary biproducts, and let `P`
-and `P'` be properties of the objects of `C` and `D` that `E` identifies: an object `M` of `C`
-satisfies `P` exactly when `E M` satisfies `P'`, and `P'` is closed under isomorphisms. Then `E`
-identifies the vertices of the quivers of irreducible morphisms
-`TauCeti.IrreducibleMorphismQuiver k P` and `TauCeti.IrreducibleMorphismQuiver k P'`
-(`CategoryTheory.Equivalence.irreducibleMorphismQuiverVertexEquiv`), and for a `k`-linear
-equivalence over a division ring `k` it preserves the cardinalities of the arrow sets.
+Let $`E : C \simeq D` be an equivalence of preadditive categories with binary biproducts, and let
+$`P` and $`P'` be properties of the objects of $`C` and $`D` that $`E` identifies: an object $`M` of
+$`C` satisfies $`P` exactly when $`E(M)` satisfies $`P'`, and $`P'` is closed under isomorphisms.
+Then $`E` identifies the vertices of the quivers of irreducible morphisms
+({name}`TauCeti.IrreducibleMorphismQuiver`) over $`k` on $`P` and on $`P'`
+({name}`CategoryTheory.Equivalence.irreducibleMorphismQuiverVertexEquiv`), and for a $`k`-linear
+equivalence over a division ring $`k` it preserves the cardinalities of the arrow sets.
 
-This file adds the compatibility with Auslander–Reiten translation. Suppose `D` is balanced and
-two translations on `P` and `P'` are both realized by almost-split sequences. Then the vertex
-correspondence commutes with the partial translations, because `E` preserves almost-split
-sequences (`CategoryTheory.ShortComplex.isAlmostSplit_map_iff`) and the left-hand end of an
+This file adds the compatibility with Auslander–Reiten translation. Suppose $`D` is balanced and
+two translations on $`P` and $`P'` are both realized by almost-split sequences. Then the vertex
+correspondence commutes with the partial translations, because $`E` preserves almost-split
+sequences ({name}`CategoryTheory.ShortComplex.isAlmostSplit_map_iff`) and the left-hand end of an
 almost-split sequence is determined by its right-hand end
-(`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso_X₁`).
+({name}`CategoryTheory.ShortComplex.IsAlmostSplit.nonempty_iso_X₁`).
 
 ## Main results
 
-* `CategoryTheory.Equivalence.map_irreducibleMorphismQuiverVertexEquiv_translate`: for a balanced
-  target category, the vertex correspondence commutes with Auslander–Reiten translations realized
-  by almost-split sequences.
+* {forward}`CategoryTheory.Equivalence.map_irreducibleMorphismQuiverVertexEquiv_translate`: for a
+  balanced target category, the vertex correspondence commutes with Auslander–Reiten translations
+  realized by almost-split sequences.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), Sections V.1 and VII.1.
 -/
 
@@ -85,12 +88,12 @@ private theorem map_irreducibleMorphismQuiverVertexEquiv_translate_of {M : C} (h
     exact ⟨d'.symm ≪≫ j ≪≫ E.functor.mapIso d⟩
 
 include hT hT' in
-/-- **An equivalence commutes with Auslander–Reiten translation.** Suppose `D` is balanced, `P'`
-is closed under isomorphisms, `E` identifies the object properties `P` and `P'`, and translations
-`T` on `P` and `T'` on `P'` are realized by almost-split sequences: every non-projective
-indecomposable object satisfying the property is the right-hand end of an almost-split sequence
-whose left-hand end is its translate. Then the vertex correspondence of `E` carries the partial
-translation of `T` to that of `T'`. -/
+/-- *An equivalence commutes with Auslander–Reiten translation.* Suppose {lean}`D` is balanced,
+{lean}`P'` is closed under isomorphisms, {lean}`E` identifies the object properties {lean}`P` and
+{lean}`P'`, and translations {lean}`T` on {lean}`P` and {lean}`T'` on {lean}`P'` are realized by
+almost-split sequences: every non-projective indecomposable object satisfying the property is the
+right-hand end of an almost-split sequence whose left-hand end is its translate. Then the vertex
+correspondence of {lean}`E` carries the partial translation of {lean}`T` to that of {lean}`T'`. -/
 theorem map_irreducibleMorphismQuiverVertexEquiv_translate (a : IrreducibleMorphismQuiver k P) :
     (T.translate a).map (E.irreducibleMorphismQuiverVertexEquiv k h) =
       T'.translate (E.irreducibleMorphismQuiverVertexEquiv k h a) := by

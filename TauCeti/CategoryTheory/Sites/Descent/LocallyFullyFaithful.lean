@@ -6,38 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally fully faithful strong transformations
 
-Let `J` be a Grothendieck topology on `C` and `η : F ⟶ P` a strong transformation of `Cat`-valued
-pseudofunctors on `LocallyDiscrete Cᵒᵖ`. It is *locally full* for `J` if every morphism
-`η M ⟶ η N` over `U` is, after pullback along the arrows of a covering sieve of `U`, the image of a
-morphism between the pullbacks of `M` and `N`; and *locally faithful* if two morphisms `M ⟶ N` with
-the same image under `η` agree after pullback along the arrows of a covering sieve. Transformations
-with full, respectively faithful, components have these properties for every topology, and so does
-the comparison of a pseudofunctor with its Hom-sheafification, whose components are neither full
-nor faithful in general. On the presheaves of local morphisms, a locally full, respectively locally
-faithful, transformation is locally surjective, respectively locally injective.
+Let $`J` be a Grothendieck topology on $`C` and $`\eta : F \longrightarrow P` a strong
+transformation of
+{forward_lean (ns := CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyFaithful)}`Cat`-valued
+pseudofunctors on $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})`. It is _locally full_ for $`J`
+if every morphism $`\eta M \longrightarrow \eta N` over $`U` is, after pullback along the arrows of
+a covering sieve of $`U`, the image of a morphism between the pullbacks of $`M` and $`N`; and
+_locally faithful_ if two morphisms $`M \longrightarrow N` with the same image under $`\eta` agree
+after pullback along the arrows of a covering sieve. Transformations with full, respectively
+faithful, components have these properties for every topology, and so does the comparison of a
+pseudofunctor with its Hom-sheafification, whose components are neither full nor faithful in
+general. On the presheaves of local morphisms, a locally full, respectively locally faithful,
+transformation is locally surjective, respectively locally injective.
 
-A strong transformation `ψ : F ⟶ G` into a prestack extends to the morphisms between images under a
-locally fully faithful `η : F ⟶ P`: for `z : η M ⟶ η N` there is a unique morphism
-`η.liftHom J ψ z : ψ M ⟶ ψ N` whose pullback along `f` is the image under `ψ` of every morphism
-`f^* M ⟶ f^* N` that `η` sends to the pullback of `z`. When `ψ` is locally fully faithful and `P`
-is a prestack as well, this is a bijection (`StrongTrans.liftHomEquiv`).
+A strong transformation $`\psi : F \longrightarrow G` into a prestack extends to the morphisms
+between images under a locally fully faithful $`\eta : F \longrightarrow P`: for
+$`z : \eta M \longrightarrow \eta N` there is a unique morphism
+$`\operatorname{liftHom}_\eta(J, \psi, z) : \psi M \longrightarrow \psi N`
+({forward}`CategoryTheory.Pseudofunctor.StrongTrans.liftHom`) whose pullback along $`f` is the image
+under $`\psi` of every morphism $`f^* M \longrightarrow f^* N` that $`\eta` sends to the pullback of
+$`z`. When $`\psi` is locally fully faithful and $`P` is a prestack as well, this is a bijection
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.liftHomEquiv)}`StrongTrans.liftHomEquiv`).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyFull`,
-  `CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyFaithful`, and their stability under
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyFull`,
+  {forward}`CategoryTheory.Pseudofunctor.StrongTrans.IsLocallyFaithful`, and their stability under
   composition.
-* `CategoryTheory.Pseudofunctor.StrongTrans.exists_covering_isIso_map`: a locally fully faithful
-  strong transformation locally reflects isomorphisms.
-* `CategoryTheory.Pseudofunctor.StrongTrans.liftHom`: the extension of a strong transformation into
-  a prestack to morphisms between images under `η`, characterized by `StrongTrans.map_liftHom` and
-  `StrongTrans.liftHom_eq`, and compatible with composition and pullback.
-* `CategoryTheory.Pseudofunctor.StrongTrans.liftHomEquiv`: the bijection between the morphisms
-  `η M ⟶ η N` and `ψ M ⟶ ψ N` for locally fully faithful `η` and `ψ` into prestacks.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.exists_covering_isIso_map`: a locally fully
+  faithful strong transformation locally reflects isomorphisms.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.liftHom`: the extension of a strong
+  transformation into a prestack to morphisms between images under $`\eta`, characterized by
+  {forward (full := CategoryTheory.Pseudofunctor.StrongTrans.map_liftHom)}`StrongTrans.map_liftHom`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.StrongTrans.liftHom_eq)}`StrongTrans.liftHom_eq`,
+  and compatible with composition and pullback.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.liftHomEquiv`: the bijection between the
+  morphisms $`\eta M \longrightarrow \eta N` and $`\psi M \longrightarrow \psi N` for locally fully
+  faithful $`\eta` and $`\psi` into prestacks.
 
 ## References
 
@@ -56,24 +69,25 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] {F G P : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
 
-/-- A strong transformation `η : F ⟶ G` is *locally full* for a Grothendieck topology `J` if every
-morphism `η M ⟶ η N` over `U` is the image of a morphism `f^* M ⟶ f^* N` after pullback along every
-arrow `f` of some `J`-covering sieve of `U`. -/
+/-- A strong transformation $`\eta : F \longrightarrow G` is _locally full_ for a Grothendieck
+topology {lean}`J` if every morphism $`\eta M \longrightarrow \eta N` over $`U` is the image of a
+morphism $`f^* M \longrightarrow f^* N` after pullback along every arrow $`f` of some
+{lean}`J`-covering sieve of $`U`. -/
 class IsLocallyFull (η : StrongTrans F G) (J : GrothendieckTopology C) : Prop where
-  /-- Every morphism between images under `η` lifts along `η` after pullback along every arrow of
-  some covering sieve. -/
+  /-- Every morphism between images under {lean}`η` lifts along {lean}`η` after pullback along every
+  arrow of some covering sieve. -/
   exists_covering_lift {U : C} {M N : F.obj (.mk (op U))}
     (z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N) :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       ∃ y : (F.map f.op.toLoc).toFunctor.obj M ⟶ (F.map f.op.toLoc).toFunctor.obj N,
         η.mapPullHom y = (G.map f.op.toLoc).toFunctor.map z
 
-/-- A strong transformation `η : F ⟶ G` is *locally faithful* for a Grothendieck topology `J` if
-any two morphisms `M ⟶ N` over `U` with the same image under `η` have the same pullback along every
-arrow of some `J`-covering sieve of `U`. -/
+/-- A strong transformation $`\eta : F \longrightarrow G` is _locally faithful_ for a Grothendieck
+topology {lean}`J` if any two morphisms $`M \longrightarrow N` over $`U` with the same image under
+{lean}`η` have the same pullback along every arrow of some {lean}`J`-covering sieve of $`U`. -/
 class IsLocallyFaithful (η : StrongTrans F G) (J : GrothendieckTopology C) : Prop where
-  /-- Two morphisms with the same image under `η` agree after pullback along every arrow of some
-  covering sieve. -/
+  /-- Two morphisms with the same image under {lean}`η` agree after pullback along every arrow of
+  some covering sieve. -/
   exists_covering_map_eq {U : C} {M N : F.obj (.mk (op U))} (y y' : M ⟶ N)
     (h : (η.app (.mk (op U))).toFunctor.map y = (η.app (.mk (op U))).toFunctor.map y') :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
@@ -173,8 +187,8 @@ instance isLocallyInjective_presheafHomMap [η.IsLocallyFaithful J] :
 
 variable {M N} in
 /-- A locally fully faithful strong transformation locally reflects isomorphisms: if the image of
-`y` is an isomorphism, then the pullbacks of `y` along the arrows of a covering sieve are
-isomorphisms. -/
+{lean}`y` is an isomorphism, then the pullbacks of {lean}`y` along the arrows of a covering sieve
+are isomorphisms. -/
 lemma exists_covering_isIso_map [η.IsLocallyFull J] [η.IsLocallyFaithful J] (y : M ⟶ N)
     [IsIso ((η.app (.mk (op U))).toFunctor.map y)] :
     ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f → IsIso ((F.map f.op.toLoc).toFunctor.map y) := by
@@ -255,16 +269,17 @@ private lemma exists_liftHom
     exact mapPullHom_eq_of_mapPullHom_eq η J ψ ((hy _ hg).trans (key f x hx g _ rfl).symm)
   rw [map_eq_pullHom _ g (g ≫ f) (g ≫ f) rfl rfl, e, ← map_eq_pullHom]
 
-/-- The extension of a strong transformation `ψ : F ⟶ G` into a prestack to the morphisms between
-images under a locally fully faithful `η : F ⟶ P`: the morphism `ψ M ⟶ ψ N` glued from the images
-under `ψ` of the local lifts of `z : η M ⟶ η N` along `η`. -/
+/-- The extension of a strong transformation $`\psi : F \longrightarrow G` into a prestack to the
+morphisms between images under a locally fully faithful $`\eta : F \longrightarrow P`: the morphism
+$`\psi M \longrightarrow \psi N` glued from the images under {lean}`ψ` of the local lifts of
+$`z : \eta M \longrightarrow \eta N` along {lean}`η`. -/
 noncomputable def liftHom
     (z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N) :
     (ψ.app (.mk (op U))).toFunctor.obj M ⟶ (ψ.app (.mk (op U))).toFunctor.obj N :=
   (exists_liftHom η J ψ z).choose
 
-/-- The pullback of `η.liftHom J ψ z` along `f` is the image under `ψ` of every local lift of `z`
-over `f`. -/
+/-- The pullback of {lean}`η.liftHom J ψ z` along {lean}`f` is the image under {lean}`ψ` of every
+local lift of {lean}`z` over {lean}`f`. -/
 lemma map_liftHom
     (z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N)
     {V : C} (f : V ⟶ U)
@@ -273,8 +288,8 @@ lemma map_liftHom
     (G.map f.op.toLoc).toFunctor.map (η.liftHom J ψ z) = ψ.mapPullHom y :=
   (exists_liftHom η J ψ z).choose_spec f y hy
 
-/-- `η.liftHom J ψ z` is the only morphism whose pullbacks along the arrows of a covering sieve are
-the images under `ψ` of local lifts of `z`. -/
+/-- {lean}`η.liftHom J ψ z` is the only morphism whose pullbacks along the arrows of a covering
+sieve are the images under {lean}`ψ` of local lifts of {lean}`z`. -/
 lemma liftHom_eq
     {z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N}
     {t : (ψ.app (.mk (op U))).toFunctor.obj M ⟶ (ψ.app (.mk (op U))).toFunctor.obj N}
@@ -288,7 +303,7 @@ lemma liftHom_eq
     let ⟨y, hy, ht⟩ := h f hf
     (map_liftHom η J ψ z f y hy).trans ht.symm
 
-/-- On images of morphisms of `F`, the extension is `ψ`. -/
+/-- On images of morphisms of {lean}`F`, the extension is {lean}`ψ`. -/
 @[simp]
 lemma liftHom_map (y : M ⟶ N) :
     η.liftHom J ψ ((η.app (.mk (op U))).toFunctor.map y) =
@@ -314,8 +329,8 @@ lemma liftHom_comp
     rw [Functor.map_comp, map_liftHom η J ψ z f y hy, map_liftHom η J ψ z' f y' hy',
       mapPullHom_comp]⟩
 
-/-- The extension is compatible with pullback along `q : V ⟶ U`, through the naturality
-isomorphisms of `η` and of `ψ`. -/
+/-- The extension is compatible with pullback along $`q : V \longrightarrow U`, through the
+naturality isomorphisms of {lean}`η` and of {lean}`ψ`. -/
 lemma liftHom_naturality {V : C} (q : V ⟶ U)
     (z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N) :
     η.liftHom J ψ ((η.naturalityObjIso q.op.toLoc M).hom ≫
@@ -345,7 +360,7 @@ lemma liftHom_naturality {V : C} (q : V ⟶ U)
 
 variable [P.IsPrestack J] [ψ.IsLocallyFull J] [ψ.IsLocallyFaithful J]
 
-/-- Extending along `η` and then along `ψ` is the identity. -/
+/-- Extending along {lean}`η` and then along {lean}`ψ` is the identity. -/
 @[simp]
 lemma liftHom_liftHom
     (z : (η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N) :
@@ -356,8 +371,9 @@ lemma liftHom_liftHom
   exact ⟨y, (map_liftHom η J ψ z f y hy).symm, hy.symm⟩
 
 variable (M N) in
-/-- For two locally fully faithful strong transformations `η : F ⟶ P` and `ψ : F ⟶ G` into
-prestacks, the morphisms `η M ⟶ η N` are the morphisms `ψ M ⟶ ψ N`. -/
+/-- For two locally fully faithful strong transformations $`\eta : F \longrightarrow P` and
+$`\psi : F \longrightarrow G` into prestacks, the morphisms $`\eta M \longrightarrow \eta N` are the
+morphisms $`\psi M \longrightarrow \psi N`. -/
 noncomputable def liftHomEquiv :
     ((η.app (.mk (op U))).toFunctor.obj M ⟶ (η.app (.mk (op U))).toFunctor.obj N) ≃
       ((ψ.app (.mk (op U))).toFunctor.obj M ⟶ (ψ.app (.mk (op U))).toFunctor.obj N) where

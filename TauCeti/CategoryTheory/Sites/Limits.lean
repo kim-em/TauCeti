@@ -14,29 +14,33 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import Mathlib.CategoryTheory.Sites.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and the functor induced on sheaves
 
-If a functor `F : A ⥤ B` preserves limits of shape `K`, then so does the induced functor
-`sheafCompose J F : Sheaf J A ⥤ Sheaf J B`
-(`CategoryTheory.Sheaf.preservesLimitsOfShape_sheafCompose`), since limits of sheaves are computed
-on the underlying presheaves (Mathlib's `CategoryTheory.Sites.Limits`).
+If a functor $`F \colon A \to B` preserves limits of shape $`K`, then so does the induced functor
+$`\operatorname{sheafCompose}(J, F) : \operatorname{Sheaf}(J, A) \to \operatorname{Sheaf}(J, B)`
+({forward}`CategoryTheory.Sheaf.preservesLimitsOfShape_sheafCompose`), since limits of sheaves are
+computed on the underlying presheaves (Mathlib's {module}`Mathlib.CategoryTheory.Sites.Limits`).
 
-Sheafifying sectionwise composition also preserves finite limits when the coefficient functor
-does (`CategoryTheory.Sheaf.preservesFiniteLimits_composeAndSheafify`), and so does the constant
+Sheafifying sectionwise composition also preserves finite limits when the coefficient functor does
+({forward}`CategoryTheory.Sheaf.preservesFiniteLimits_composeAndSheafify`), and so does the constant
 sheaf functor when sheafification is left exact
-(`CategoryTheory.Sheaf.preservesFiniteLimits_constantSheaf`). The constant sheaf functor
-preserves all colimits (`CategoryTheory.Sheaf.preservesColimitsOfSize_constantSheaf`).
+({forward}`CategoryTheory.Sheaf.preservesFiniteLimits_constantSheaf`). The constant sheaf functor
+preserves all colimits ({forward}`CategoryTheory.Sheaf.preservesColimitsOfSize_constantSheaf`).
 
-For sheaves of types, the sections of a binary product `F ⨯ G` over `W` are pairs of sections:
-any sections `a` of `F` and `b` of `G` over `W` are the projections of a section of `F ⨯ G`
-(`CategoryTheory.Sheaf.exists_fst_eq_snd_eq`). On such pairs of sections, a tensor product of
-morphisms, the braiding and the associator of the cartesian monoidal structure act componentwise
-(`CategoryTheory.Sheaf.tensorHom_hom_app_apply`, `CategoryTheory.Sheaf.braiding_hom_app_apply`,
-`CategoryTheory.Sheaf.associator_hom_app_apply`). For sheaves of abelian groups, the sections of the
-point of a limit fan over `U` are the families of sections of the factors over `U`, through the
-projections of the fan (`CategoryTheory.Sheaf.fanSectionsAddEquiv`).
+For sheaves of types, the sections of a binary product $`F \times G` over $`W` are pairs of
+sections: any sections $`a` of $`F` and $`b` of $`G` over $`W` are the projections of a section of
+$`F \times G` ({forward}`CategoryTheory.Sheaf.exists_fst_eq_snd_eq`). On such pairs of sections, a
+tensor product of morphisms, the braiding and the associator of the cartesian monoidal structure act
+componentwise ({forward}`CategoryTheory.Sheaf.tensorHom_hom_app_apply`,
+{forward}`CategoryTheory.Sheaf.braiding_hom_app_apply`,
+{forward}`CategoryTheory.Sheaf.associator_hom_app_apply`). For sheaves of abelian groups, the
+sections of the point of a limit fan over $`U` are the families of sections of the factors over
+$`U`, through the projections of the fan ({forward}`CategoryTheory.Sheaf.fanSectionsAddEquiv`).
 -/
 
 public section
@@ -49,8 +53,8 @@ namespace CategoryTheory.Sheaf
 
 variable {C : Type*} [Category* C] (J : GrothendieckTopology C)
 
-/-- If `F` preserves limits of shape `K`, then so does the induced functor on sheaves, since limits
-of sheaves are computed on the underlying presheaves. -/
+/-- If {lean}`F` preserves limits of shape {lean}`K`, then so does the induced functor on sheaves,
+since limits of sheaves are computed on the underlying presheaves. -/
 instance preservesLimitsOfShape_sheafCompose {A B : Type*} [Category* A] [Category* B]
     (F : A ⥤ B) [J.HasSheafCompose F] (K : Type*) [Category* K] [HasLimitsOfShape K A]
     [PreservesLimitsOfShape K F] :
@@ -64,7 +68,7 @@ instance preservesLimitsOfShape_sheafCompose {A B : Type*} [Category* A] [Catego
       (PreservesLimitsOfShape K (sheafToPresheaf J A ⋙ (Functor.whiskeringRight _ _ _).obj F))
   exact preservesLimitsOfShape_of_reflects_of_preserves _ (sheafToPresheaf J B)
 
-/-- Applying a left exact functor `F` sectionwise to sheaves is left exact. -/
+/-- Applying a left exact functor {lean}`F` sectionwise to sheaves is left exact. -/
 instance preservesFiniteLimits_sheafCompose {A B : Type*} [Category* A] [Category* B]
     (F : A ⥤ B) [J.HasSheafCompose F] [HasFiniteLimits A] [PreservesFiniteLimits F] :
     PreservesFiniteLimits (sheafCompose J F) :=
@@ -91,7 +95,8 @@ instance preservesColimitsOfSize_constantSheaf (A : Type*) [Category* A] [HasWea
   inferInstanceAs (PreservesColimitsOfSize (Functor.const Cᵒᵖ ⋙ presheafToSheaf J A))
 
 variable {J} in
-/-- Sections `a` of `F` and `b` of `G` over `W` are the projections of a section of `F ⨯ G`. -/
+/-- Sections {lean}`a` of {lean}`F` and {lean}`b` of {lean}`G` over {lean}`W` are the projections of
+a section of {lean}`F ⨯ G`. -/
 theorem exists_fst_eq_snd_eq {F G : Sheaf J (Type w)} {W : C} (a : F.obj.obj (op W))
     (b : G.obj.obj (op W)) : ∃ e : (F ⨯ G).obj.obj (op W),
       (prod.fst : F ⨯ G ⟶ F).hom.app (op W) e = a ∧
@@ -139,9 +144,9 @@ section fanSections
 
 variable {J} {I : Type w} {A : I → Sheaf J AddCommGrpCat.{max w t}} {c : Fan A}
 
-/-- The sections over `U` of the point of a limit fan `c` of sheaves of abelian groups are the
-families of sections of the factors over `U`: a section goes to the family of its images under the
-projections of `c`. -/
+/-- The sections over {lean}`U` of the point of a limit fan {lean}`c` of sheaves of abelian groups
+are the families of sections of the factors over {lean}`U`: a section goes to the family of its
+images under the projections of {lean}`c`. -/
 noncomputable def fanSectionsAddEquiv (hc : IsLimit c) (U : Cᵒᵖ) :
     c.pt.obj.obj U ≃+ ∀ i, (A i).obj.obj U :=
   AddEquiv.ofBijective (AddMonoidHom.pi fun i ↦ ((c.proj i).hom.app U).hom) (by

@@ -7,40 +7,43 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Linear
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bifunctors on ideal quotients
 
-Let `F : C₁ ⥤ C₂ ⥤ D` be a bifunctor which is additive in each variable, and let `I₁`, `I₂`
-and `J` be morphism ideals of `C₁`, `C₂` and `D`. If `F` carries `I₁` into `J` in the first
-variable and `I₂` into `J` in the second, then it descends to a bifunctor
+Let $`F \colon C_1 \to C_2 \to D` be a bifunctor which is additive in each variable, and let $`I_1`,
+$`I_2` and $`J` be morphism ideals of $`C_1`, $`C_2` and $`D`. If $`F` carries $`I_1` into $`J` in
+the first variable and $`I_2` into $`J` in the second, then it descends to a bifunctor
 
-```text
+```
 I₁.map₂ I₂ J F h₁ h₂ : C₁/I₁ ⥤ C₂/I₂ ⥤ D/J
 ```
 
-on the ideal quotients. For a fixed object `X₁` of `C₁`, its partial functor on the class of
-`X₁` is the functor `I₂.map J (F.obj X₁)` induced by `F.obj X₁`; symmetrically, its partial
-functor on the class of an object `X₂` of `C₂` is `I₁.map J (F.flip.obj X₂)`. The descended
-bifunctor is additive, and linear, in each variable, and it is the unique bifunctor agreeing
-with `F` on representatives.
+on the ideal quotients. For a fixed object $`X_1` of $`C_1`, its partial functor on the class of
+$`X_1` is the functor $`\operatorname{map}(I_2, J, F(X_1))` induced by $`F(X_1)`; symmetrically, its
+partial functor on the class of an object $`X_2` of $`C_2` is
+$`\operatorname{map}(I_1, J, F^{\mathrm{flip}}(X_2))`. The descended bifunctor is additive, and
+linear, in each variable, and it is the unique bifunctor agreeing with $`F` on representatives.
 
-This is the descent that turns a tensor product preserving null-homotopic maps on either side
-into a tensor product on homotopy categories. It follows the construction of
-`CategoryTheory.Functor.map₂HomotopyCategory` for bifunctors on homotopy categories of
-complexes, using Mathlib's `CategoryTheory.Quotient.lift` and
-`CategoryTheory.Quotient.natTransLift`.
+This is the descent that turns a tensor product preserving null-homotopic maps on either side into a
+tensor product on homotopy categories. It follows the construction of
+{name (scope := "TauCeti.Algebra.Homology.HomotopyCategory.Bifunctor")}`CategoryTheory.Functor.map₂HomotopyCategory`
+for bifunctors on homotopy categories of complexes, using Mathlib's
+{name}`CategoryTheory.Quotient.lift` and {name}`CategoryTheory.Quotient.natTransLift`.
 
 ## Main definitions
 
-* `TauCeti.MorphismIdeal.map₂`: the bifunctor on ideal quotients induced by a bifunctor
+* {forward}`TauCeti.MorphismIdeal.map₂`: the bifunctor on ideal quotients induced by a bifunctor
   carrying the ideals into each other in each variable.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.quotientFunctor_comp_map₂_comp_whiskeringLeft`: the descended
-  bifunctor agrees with `F` on representatives.
-* `TauCeti.MorphismIdeal.map₂_unique`: it is the only bifunctor with this property.
+* {forward}`TauCeti.MorphismIdeal.quotientFunctor_comp_map₂_comp_whiskeringLeft`: the descended
+  bifunctor agrees with $`F` on representatives.
+* {forward}`TauCeti.MorphismIdeal.map₂_unique`: it is the only bifunctor with this property.
 -/
 
 public section
@@ -61,9 +64,9 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u₃}
   (h₁ : ∀ X₂, I₁ ≤ J.comap (F.flip.obj X₂)) (h₂ : ∀ X₁, I₂ ≤ J.comap (F.obj X₁))
 
 include h₁ in
-/-- The bifunctor on ideal quotients induced by a bifunctor `F`, additive in each variable,
-which carries `I₁` into `J` in the first variable and `I₂` into `J` in the second. On the
-classes of `X₁` and `X₂` it is the class of `(F.obj X₁).obj X₂`. -/
+/-- The bifunctor on ideal quotients induced by a bifunctor {lean}`F`, additive in each variable,
+which carries {lean}`I₁` into {lean}`J` in the first variable and {lean}`I₂` into {lean}`J` in the
+second. On the classes of $`X_1` and $`X_2` it is the class of $`F(X_1)(X_2)`. -/
 -- Expose the construction so that its values on classes of objects and morphisms have computed
 -- types, as in `CategoryTheory.Functor.map₂HomotopyCategory`.
 @[expose]
@@ -96,13 +99,13 @@ noncomputable def map₂ : I₁.Quotient ⥤ I₂.Quotient ⥤ J.Quotient :=
         ← Functor.map_sub]
       exact (mem_comap_hom J _).1 (le_def.1 (h₁ X₂) _ ((I₁.rel_iff).1 hfg)))
 
-/-- The partial functor of the descended bifunctor at the class of `X₁` is the functor induced
-on quotients by `F.obj X₁`. -/
+/-- The partial functor of the descended bifunctor at the class of {lean}`X₁` is the functor induced
+on quotients by {lean}`F.obj X₁`. -/
 theorem map₂_obj_quotientFunctor_obj (X₁ : C₁) :
     (I₁.map₂ I₂ J F h₁ h₂).obj (I₁.quotientFunctor.obj X₁) = I₂.map J (F.obj X₁) (h₂ X₁) :=
   (I₂.map_eq_lift J (F.obj X₁) (h₂ X₁)).symm
 
-/-- On classes of objects, the descended bifunctor is the class of the value of `F`. -/
+/-- On classes of objects, the descended bifunctor is the class of the value of {lean}`F`. -/
 @[simp]
 theorem map₂_obj_obj (X₁ : C₁) (X₂ : C₂) :
     ((I₁.map₂ I₂ J F h₁ h₂).obj (I₁.quotientFunctor.obj X₁)).obj (I₂.quotientFunctor.obj X₂) =
@@ -110,7 +113,7 @@ theorem map₂_obj_obj (X₁ : C₁) (X₂ : C₂) :
   (rfl)
 
 /-- On the class of a morphism in the second variable, the descended bifunctor is the class of
-the corresponding morphism of `F`. -/
+the corresponding morphism of {lean}`F`. -/
 @[simp]
 theorem map₂_obj_map (X₁ : C₁) {X₂ Y₂ : C₂} (g : X₂ ⟶ Y₂) :
     ((I₁.map₂ I₂ J F h₁ h₂).obj (I₁.quotientFunctor.obj X₁)).map (I₂.quotientFunctor.map g) =
@@ -118,23 +121,23 @@ theorem map₂_obj_map (X₁ : C₁) {X₂ Y₂ : C₂} (g : X₂ ⟶ Y₂) :
   (rfl)
 
 /-- On the class of a morphism in the first variable, the components of the descended bifunctor
-are the classes of the components of `F`. -/
+are the classes of the components of {lean}`F`. -/
 @[simp]
 theorem map₂_map_app {X₁ Y₁ : C₁} (f : X₁ ⟶ Y₁) (X₂ : C₂) :
     ((I₁.map₂ I₂ J F h₁ h₂).map (I₁.quotientFunctor.map f)).app (I₂.quotientFunctor.obj X₂) =
       J.quotientFunctor.map ((F.map f).app X₂) :=
   (rfl)
 
-/-- The descended bifunctor agrees with `F` on representatives: precomposing it with both
-quotient functors gives `F` followed by the quotient functor of `J`. -/
+/-- The descended bifunctor agrees with {lean}`F` on representatives: precomposing it with both
+quotient functors gives {lean}`F` followed by the quotient functor of {lean}`J`. -/
 theorem quotientFunctor_comp_map₂_comp_whiskeringLeft :
     I₁.quotientFunctor ⋙ I₁.map₂ I₂ J F h₁ h₂ ⋙
         (Functor.whiskeringLeft _ _ _).obj I₂.quotientFunctor =
       F ⋙ (Functor.whiskeringRight _ _ _).obj J.quotientFunctor :=
   (rfl)
 
-/-- The partial functor of the descended bifunctor in the first variable at the class of `X₂` is
-the functor induced on quotients by `F.flip.obj X₂`. -/
+/-- The partial functor of the descended bifunctor in the first variable at the class of {lean}`X₂`
+is the functor induced on quotients by {lean}`F.flip.obj X₂`. -/
 theorem map₂_flip_obj_quotientFunctor_obj (X₂ : C₂) :
     (I₁.map₂ I₂ J F h₁ h₂).flip.obj (I₂.quotientFunctor.obj X₂) =
       I₁.map J (F.flip.obj X₂) (h₁ X₂) := by
@@ -144,7 +147,7 @@ theorem map₂_flip_obj_quotientFunctor_obj (X₂ : C₂) :
   exact congrArg (fun G ↦ G.flip.obj X₂)
     (quotientFunctor_comp_map₂_comp_whiskeringLeft I₁ I₂ J F h₁ h₂)
 
-/-- A bifunctor on the quotients that agrees with `F` on representatives is the descended
+/-- A bifunctor on the quotients that agrees with {lean}`F` on representatives is the descended
 bifunctor. -/
 theorem map₂_unique (G : I₁.Quotient ⥤ I₂.Quotient ⥤ J.Quotient)
     (hG : I₁.quotientFunctor ⋙ G ⋙ (Functor.whiskeringLeft _ _ _).obj I₂.quotientFunctor =

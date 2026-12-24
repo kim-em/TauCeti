@@ -8,41 +8,61 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.MorphismPullback
 public import TauCeti.CategoryTheory.Sites.Descent.IsGerbe
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band-preserving morphisms of gerbes are isomorphisms on the sheaves of morphisms
 
-Let `η : F ⟶ G` be a strong transformation of pseudofunctors `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat`. For
-objects `x, y` over `U`, the transports `h_f` of `GerbeMorphismPullback.homMap` along the arrows
-`f : V ⟶ U` form a morphism of presheaves on `C/U` from the presheaf of morphisms
-`F.presheafHom x y` to `G.presheafHom (η_U x) (η_U y)` (`GerbeMorphismPullback.homPresheafMap`).
-Its naturality is the compatibility `homMap_pullHom` of the transports with `pullHom`, which
-follows from the composition law of the naturality isomorphisms of `η`
-(`StrongTrans.naturalityObjIso_hom_comp'`). At the identity slice it is `η_U.map`
-(`homPresheafMap_app_presheafHomObjHomEquiv`).
+Let $`\eta : F \longrightarrow G` be a strong transformation of pseudofunctors
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}`. For objects $`x, y` over $`U`,
+the transports $`h_f` of
+{name (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homMap)}`GerbeMorphismPullback.homMap`
+along the arrows $`f : V \longrightarrow U` form a morphism of presheaves on $`C/U` from the
+presheaf of morphisms {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`presheafHom` of $`F`
+at $`x` and $`y` to $`\operatorname{presheafHom}_G(\eta_U x, \eta_U y)`
+({forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap)}`GerbeMorphismPullback.homPresheafMap`).
+Its naturality is the compatibility
+{forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homMap_pullHom)}`homMap_pullHom`
+of the transports with
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`pullHom`, which follows
+from the composition law of the naturality isomorphisms of $`\eta`
+({name (full := CategoryTheory.Pseudofunctor.StrongTrans.naturalityObjIso_hom_comp')}`StrongTrans.naturalityObjIso_hom_comp'`).
+At the identity slice it is the action of $`\eta_U` on morphisms
+({forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap_app_presheafHomObjHomEquiv)}`homPresheafMap_app_presheafHomObjHomEquiv`).
 
-When `F` and `G` are prestacks this is a morphism of sheaves (`homSheafMap`). When moreover `F`
-and `G` are gerbes banded by the same sheaf `A` and `η` preserves the bands, it is injective (the
-fibres of `F` are groupoids) and locally surjective (local anchors exist by the gerbe condition),
-so it is an isomorphism of sheaves (`isIso_homSheafMap`, `homSheafIso`). Evaluating at the
-identity slice, `η_U.map : (x ⟶ y) → (η_U x ⟶ η_U y)` is bijective with no global anchor
-(`BandedMorphism.map_bijective`), so every component functor of `η` is full (`BandedMorphism.full`)
-(Olsson, Lemma 31.3).
+When $`F` and $`G` are prestacks this is a morphism of sheaves
+({forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafMap)}`homSheafMap`).
+When moreover $`F` and $`G` are gerbes banded by the same sheaf $`A` and $`\eta` preserves the
+bands, it is injective (the fibres of $`F` are groupoids) and locally surjective (local anchors
+exist by the gerbe condition), so it is an isomorphism of sheaves
+({forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.isIso_homSheafMap)}`isIso_homSheafMap`,
+{forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafIso)}`homSheafIso`).
+Evaluating at the identity slice, the action of $`\eta_U` on morphisms,
+$`(x \longrightarrow y) \to (\eta_U x \longrightarrow \eta_U y)`, is bijective with no global anchor
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_bijective)}`BandedMorphism.map_bijective`),
+so every component functor of $`\eta` is full
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.full)}`BandedMorphism.full`) (Olsson,
+Lemma 31.3).
 
 ## Main declarations
 
-* `GerbeMorphismPullback.homMap_pullHom`, `GerbeMorphismPullback.homPresheafMap`,
-  `GerbeMorphismPullback.homPresheafMap_app_presheafHomObjHomEquiv`,
-  `GerbeMorphismPullback.homSheafMap`.
-* `GerbeMorphismPullback.homPresheafMap_injective`,
-  `GerbeMorphismPullback.homPresheafMap_imageSieve_mem`,
-  `GerbeMorphismPullback.isIso_homSheafMap`, `GerbeMorphismPullback.homSheafIso`,
-  `BandedMorphism.map_bijective`, `BandedMorphism.full`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homMap_pullHom)}`GerbeMorphismPullback.homMap_pullHom`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap)}`GerbeMorphismPullback.homPresheafMap`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap_app_presheafHomObjHomEquiv)}`GerbeMorphismPullback.homPresheafMap_app_presheafHomObjHomEquiv`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafMap)}`GerbeMorphismPullback.homSheafMap`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap_injective)}`GerbeMorphismPullback.homPresheafMap_injective`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homPresheafMap_imageSieve_mem)}`GerbeMorphismPullback.homPresheafMap_imageSieve_mem`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.isIso_homSheafMap)}`GerbeMorphismPullback.isIso_homSheafMap`,
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafIso)}`GerbeMorphismPullback.homSheafIso`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.map_bijective)}`BandedMorphism.map_bijective`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.full)}`BandedMorphism.full`.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Lemma 31.3
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Lemma 31.3
 -/
 
 public section
@@ -60,9 +80,10 @@ open LocallyDiscreteOpToCat
 variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
   (η : StrongTrans F G) {U : C} {x y : F.obj (.mk (op U))}
 
-/-- **Transport commutes with `pullHom`.** For a local morphism `p : F(f) x ⟶ F(f) y` and
-`g : W ⟶ V` with `g ≫ f = fg`, transporting the pullback of `p` along `g` is pulling back the
-transport of `p`. The morphism `p` need not come from `U`. -/
+/-- *Transport commutes with {name}`pullHom`.* For a local morphism
+$`p : F(f) x \longrightarrow F(f) y` and $`g : W \longrightarrow V` with $`g \gg f = fg`,
+transporting the pullback of {lean}`p` along {lean}`g` is pulling back the transport of {lean}`p`.
+The morphism {lean}`p` need not come from {lean}`U`. -/
 @[simp]
 theorem homMap_pullHom {V W : C} (f : V ⟶ U)
     (p : (F.map f.op.toLoc).toFunctor.obj x ⟶ (F.map f.op.toLoc).toFunctor.obj y)
@@ -87,8 +108,9 @@ theorem homMap_pullHom {V W : C} (f : V ⟶ U)
     StrongTrans.naturalityObjIso_hom_naturality_assoc]
 
 variable (x y) in
-/-- **The map on presheaves of morphisms.** The transports `h_{T.hom}` form a morphism of
-presheaves on `C/U` from `F.presheafHom x y` to `G.presheafHom (η_U x) (η_U y)`. -/
+/-- *The map on presheaves of morphisms.* The transports $`h_f` (with $`f` the structure arrow of
+the slice $`T`) form a morphism of presheaves on $`C/U` from {lean}`F.presheafHom x y` to
+$`\operatorname{presheafHom}_G(\eta_U x, \eta_U y)`. -/
 noncomputable def homPresheafMap :
     F.presheafHom x y ⟶
       G.presheafHom ((η.app (.mk (op U))).toFunctor.obj x)
@@ -103,8 +125,8 @@ theorem homPresheafMap_app (T : (Over U)ᵒᵖ) (p : (F.presheafHom x y).obj T) 
     dsimp% (homPresheafMap η x y).app T p = homMap η T.unop.hom p :=
   (rfl)
 
-/-- **The identity slice.** At the identity slice `𝟙 U`, the map on presheaves of morphisms is
-`η_U.map`, read through `presheafHomObjHomEquiv`. -/
+/-- *The identity slice.* At the identity slice {lean}`𝟙 U`, the map on presheaves of morphisms is
+the action of $`\eta_U` on morphisms, read through {name}`presheafHomObjHomEquiv`. -/
 theorem homPresheafMap_app_presheafHomObjHomEquiv (p : x ⟶ y) :
     (homPresheafMap η x y).app (op (Over.mk (𝟙 U))) (F.presheafHomObjHomEquiv p) =
       G.presheafHomObjHomEquiv ((η.app (.mk (op U))).toFunctor.map p) := by
@@ -119,8 +141,9 @@ theorem homPresheafMap_id : homPresheafMap (StrongTrans.id F) x y = 𝟙 _ := by
 
 variable (J : GrothendieckTopology C)
 
-/-- **The map on sheaves of morphisms** of prestacks: `homPresheafMap` as a morphism
-`F.sheafHom J x y ⟶ G.sheafHom J (η_U x) (η_U y)` of sheaves on `J.over U`. -/
+/-- *The map on sheaves of morphisms* of prestacks: {name}`homPresheafMap` as a morphism
+$`\operatorname{sheafHom}_F(J, x, y) \longrightarrow \operatorname{sheafHom}_G(J, \eta_U x, \eta_U y)`
+of sheaves on {lean}`J.over U`. -/
 noncomputable def homSheafMap [F.IsPrestack J] [G.IsPrestack J] (x y : F.obj (.mk (op U))) :
     F.sheafHom J x y ⟶
       G.sheafHom J ((η.app (.mk (op U))).toFunctor.obj x)
@@ -138,14 +161,14 @@ variable {J} {A : Sheaf J AddCommGrpCat.{w}} (bF : F.AbelianBanding J A)
   (bG : G.AbelianBanding J A) [BandPreserving bF bG η]
 
 include bF bG in
-/-- **Injectivity.** For a band-preserving transformation whose source has groupoid fibres, every
+/-- *Injectivity.* For a band-preserving transformation whose source has groupoid fibres, every
 component of the map on presheaves of morphisms is injective, with no anchor. -/
 theorem homPresheafMap_injective [∀ V : C, IsGroupoid (F.obj (.mk (op V)))]
     (T : (Over U)ᵒᵖ) : Function.Injective ((homPresheafMap η x y).app T) := fun p q h ↦
   homMap_injective η T.unop.hom bF bG (by simpa using h)
 
 include bF bG in
-/-- **Local surjectivity.** For a band-preserving transformation from a gerbe to a pseudofunctor
+/-- *Local surjectivity.* For a band-preserving transformation from a gerbe to a pseudofunctor
 with groupoid fibres, the image sieve of every section of the target presheaf of morphisms is
 covering: local anchors exist by the gerbe condition. -/
 theorem homPresheafMap_imageSieve_mem [F.IsGerbe J] [∀ V : C, IsGroupoid (G.obj (.mk (op V)))]
@@ -181,14 +204,15 @@ theorem isLocallySurjective_homSheafMap (x y : F.obj (.mk (op U))) :
   imageSieve_mem s := homPresheafMap_imageSieve_mem η bF bG _ s
 
 include bF bG in
-/-- **The sheaves of morphisms are isomorphic.** For a band-preserving morphism of gerbes, the
+/-- *The sheaves of morphisms are isomorphic.* For a band-preserving morphism of gerbes, the
 map on sheaves of morphisms is an isomorphism (Olsson, Lemma 31.3). -/
 theorem isIso_homSheafMap (x y : F.obj (.mk (op U))) : IsIso (homSheafMap η J x y) :=
   (Sheaf.isLocallyBijective_iff_isIso _).1
     ⟨isLocallyInjective_homSheafMap η J bF bG x y, isLocallySurjective_homSheafMap η J bF bG x y⟩
 
-/-- **The isomorphism of sheaves of morphisms** `F.sheafHom J x y ≅ G.sheafHom J (η_U x) (η_U y)`
-of a band-preserving morphism of gerbes, with forward map `homSheafMap`. -/
+/-- *The isomorphism of sheaves of morphisms*
+$`\operatorname{sheafHom}_F(J, x, y) \cong \operatorname{sheafHom}_G(J, \eta_U x, \eta_U y)` of a
+band-preserving morphism of gerbes, with forward map {name}`homSheafMap`. -/
 noncomputable def homSheafIso (x y : F.obj (.mk (op U))) :
     F.sheafHom J x y ≅
       G.sheafHom J ((η.app (.mk (op U))).toFunctor.obj x)
@@ -201,9 +225,9 @@ theorem homSheafIso_hom (x y : F.obj (.mk (op U))) :
     (homSheafIso η J bF bG x y).hom = homSheafMap η J x y :=
   (rfl)
 
-/-- **The inverse through an anchor.** Given a local anchor `p : F(f) x ≅ F(f) y` at a slice
-`T` with structure arrow `f`, the inverse of the isomorphism of sheaves of morphisms sends `q.hom`
-to the anchored preimage `preimageIso p q`. -/
+/-- *The inverse through an anchor.* Given a local anchor $`p : F(f) x \cong F(f) y` at a slice
+{lean}`T` with structure arrow $`f`, the inverse of the isomorphism of sheaves of morphisms sends
+{lean}`q.hom` to the anchored preimage $`\operatorname{preimageIso}(p, q)`. -/
 theorem homSheafIso_inv_app (T : (Over U)ᵒᵖ)
     (p : (F.map T.unop.hom.op.toLoc).toFunctor.obj x ≅ (F.map T.unop.hom.op.toLoc).toFunctor.obj y)
     (q : (G.map T.unop.hom.op.toLoc).toFunctor.obj ((η.app (.mk (op U))).toFunctor.obj x) ≅
@@ -237,9 +261,11 @@ variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
   [F.IsGerbe J] [G.IsGerbe J]
 
 include bF bG in
-/-- **Fullness and faithfulness on fibres, with no anchor.** For a band-preserving morphism of
-gerbes, `η_U.map : (x ⟶ y) → (η_U x ⟶ η_U y)` is bijective for all `x, y` over `U`. In particular
-if there is no morphism `x ⟶ y` then there is no morphism `η_U x ⟶ η_U y`. -/
+/-- *Fullness and faithfulness on fibres, with no anchor.* For a band-preserving morphism of gerbes,
+the action of $`\eta_U` on morphisms,
+$`(x \longrightarrow y) \to (\eta_U x \longrightarrow \eta_U y)`, is bijective for all $`x, y` over
+{lean}`U`. In particular if there is no morphism $`x \longrightarrow y` then there is no morphism
+$`\eta_U x \longrightarrow \eta_U y`. -/
 theorem map_bijective {U : C} (x y : F.obj (.mk (op U))) :
     Function.Bijective
       fun p : x ⟶ y ↦ (η.app (.mk (op U))).toFunctor.map p := by
@@ -253,7 +279,7 @@ theorem map_bijective {U : C} (x y : F.obj (.mk (op U))) :
     (Equiv.symm_apply_apply _ _)).symm
 
 include bF bG in
-/-- **Fullness.** The component functors of a band-preserving morphism of gerbes are full
+/-- *Fullness.* The component functors of a band-preserving morphism of gerbes are full
 (Olsson, Lemma 31.3). -/
 theorem full (U : C) : (η.app (.mk (op U))).toFunctor.Full where
   map_surjective {x y} := (map_bijective bF bG η x y).2

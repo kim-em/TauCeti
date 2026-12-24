@@ -22,14 +22,13 @@ set_option doc.verso true
 # Module-valued lifts of additive functors
 
 For an additive functor from an $`R`-linear preadditive category to abelian groups, the
-endomorphisms `F.map (r • 𝟙 X)` give each value `F.obj X` an $`R`-module structure.
-This action lifts the functor and its natural transformations to `ModuleCat R`, compatibly with
-restriction along an $`R`-linear functor
-({forward}`CategoryTheory.AdditiveFunctor.liftToModuleCatWhiskeringLeftIso`).
-For a commutative ring, forgetting this structure gives an equivalence from the
-category of additive, $`R`-linear module-valued functors to the category of additive
-abelian-group-valued functors. Taking the source to be an opposite category applies
-this to modules over a linear category.
+endomorphisms $`F(r \cdot 𝟙_X)` give each value $`F(X)` an $`R`-module structure. This action lifts
+the functor and its natural transformations to {name}`ModuleCat` $`R`, compatibly with restriction
+along an $`R`-linear functor
+({forward}`CategoryTheory.AdditiveFunctor.liftToModuleCatWhiskeringLeftIso`). For a commutative
+ring, forgetting this structure gives an equivalence from the category of additive, $`R`-linear
+module-valued functors to the category of additive abelian-group-valued functors. Taking the source
+to be an opposite category applies this to modules over a linear category.
 
 ## References
 

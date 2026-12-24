@@ -10,13 +10,16 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.ULift.Basic
 
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Projectivity under universe lifting of modules
 
-Lifting module values preserves and reflects projectivity over a source that is essentially
-small in the original module-value universe. Over a small source, a lifted representable
-restricts to a representable along `AsSmall.down`. Over an essentially small source, restriction
-to `SmallModel` transfers projectivity to the small case.
+Lifting module values preserves and reflects projectivity over a source that is essentially small in
+the original module-value universe. Over a small source, a lifted representable restricts to a
+representable along {name (full := CategoryTheory.AsSmall.down)}`AsSmall.down`. Over an essentially
+small source, restriction to {name (full := CategoryTheory.SmallModel)}`SmallModel` transfers
+projectivity to the small case.
 -/
 
 public section

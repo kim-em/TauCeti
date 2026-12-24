@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Quotient.Rigid
 public import TauCeti.CategoryTheory.Monoidal.Pivotal.Functor.Basic
 
+set_option doc.verso true
+
 /-!
 # Pivotal and spherical quotients by monoidal relations
 
@@ -20,8 +22,8 @@ negligible quotients, without losing the trace and dimension operations.
 
 ## References
 
-* J. W. Barrett and B. W. Westbury, *Spherical categories*, Adv. Math. 143 (1999), 357–375.
-* F. M. Goodman and H. Wenzl, *Ideals in the Temperley–Lieb category*, Sections 1–3.
+* J. W. Barrett and B. W. Westbury, _Spherical categories_, Adv. Math. 143 (1999), 357–375.
+* F. M. Goodman and H. Wenzl, _Ideals in the Temperley–Lieb category_, Sections 1–3.
 -/
 
 public section

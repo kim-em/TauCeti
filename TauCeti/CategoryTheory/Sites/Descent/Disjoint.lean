@@ -7,31 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Pi.Basic
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent along disjoint families of monomorphisms
 
-Let `F` be a pseudofunctor from `(LocallyDiscrete Cᵒᵖ)` to `Cat` and `fᵢ : Xᵢ ⟶ S` a family of
-monomorphisms which is disjoint for `F`: whenever `Y` maps to both `Xᵢ` and `Xⱼ` over `S` for
-`i ≠ j`, the category `F(Y)` has at most one morphism between any two objects. The model case
-is the decomposition of an affine scheme `Spec (∏ Bᵢ)` into the open and closed pieces
-`Spec Bᵢ`, whose pairwise overlaps are empty.
+Let $`F` be a pseudofunctor from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+{forward_lean (ns := CategoryTheory.Pseudofunctor.DescentData)}`Cat` and
+$`f_i : X_i \longrightarrow S` a family of monomorphisms which is disjoint for $`F`: whenever $`Y`
+maps to both $`X_i` and $`X_j` over $`S` for $`i \ne j`, the category $`F(Y)` has at most one
+morphism between any two objects. The model case is the decomposition of an affine scheme
+$`\operatorname{Spec}(\prod_i B_i)` into the open and closed pieces $`\operatorname{Spec} B_i`,
+whose pairwise overlaps are empty.
 
-For such a family the gluing data of a descent datum carry no information: by the
-normalization law they are identities on the diagonal overlaps `Xᵢ ×_S Xᵢ = Xᵢ`, and the other
-overlaps are empty for `F`. So every family of morphisms between the local objects is a morphism
-of descent data (`CategoryTheory.Pseudofunctor.DescentData.homOfDisjoint`), and effective
-descent along `f` reduces to the statement that `F(S)` is the product of the categories `F(Xᵢ)`
-(`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`).
+For such a family the gluing data of a descent datum carry no information: by the normalization law
+they are identities on the diagonal overlaps $`X_i \times_S X_i = X_i`, and the other overlaps are
+empty for $`F`. So every family of morphisms between the local objects is a morphism of descent data
+({forward}`CategoryTheory.Pseudofunctor.DescentData.homOfDisjoint`), and effective descent along
+$`f` reduces to the statement that $`F(S)` is the product of the categories $`F(X_i)`
+({forward}`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.DescentData.homOfDisjoint`: a family of morphisms between the
-  local objects of two descent data along a disjoint family of monomorphisms is a morphism of
+* {forward}`CategoryTheory.Pseudofunctor.DescentData.homOfDisjoint`: a family of morphisms between
+  the local objects of two descent data along a disjoint family of monomorphisms is a morphism of
   descent data.
-* `CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`: if pulling
-  back along the `fᵢ` is an equivalence `F(S) ≌ ∀ i, F(Xᵢ)`, then `F` has effective descent along
-  the family.
+* {forward}`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`: if
+  pulling back along the $`f_i` is an equivalence $`F(S) \simeq \prod_i F(X_i)`, then $`F` has
+  effective descent along the family.
 -/
 
 public section
@@ -46,8 +51,9 @@ variable {C : Type u} [Category.{v} C] {F : Pseudofunctor (LocallyDiscrete Cᵒ�
   {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
 
 /-- A family of morphisms between the local objects of two descent data along a family of
-monomorphisms `fᵢ : Xᵢ ⟶ S` which is disjoint for `F` is a morphism of descent data: on the
-diagonal overlaps both gluing maps are identities, and the other overlaps are empty for `F`. -/
+monomorphisms $`f_i : X_i \longrightarrow S` which is disjoint for {lean}`F` is a morphism of
+descent data: on the diagonal overlaps both gluing maps are identities, and the other overlaps are
+empty for {lean}`F`. -/
 def DescentData.homOfDisjoint [∀ i, Mono (f i)]
     (hf : ∀ ⦃i j : ι⦄, i ≠ j → ∀ ⦃Y : C⦄ (a : Y ⟶ X i) (b : Y ⟶ X j), a ≫ f i = b ≫ f j →
       ∀ M N : F.obj (.mk (op Y)), Subsingleton (M ⟶ N))
@@ -68,11 +74,11 @@ lemma DescentData.homOfDisjoint_hom [∀ i, Mono (f i)]
     (DescentData.homOfDisjoint hf φ).hom i = φ i :=
   (rfl)
 
-/-- **Descent along a disjoint family of monomorphisms.** Let `fᵢ : Xᵢ ⟶ S` be monomorphisms
-such that `F(Y)` has at most one morphism between any two objects whenever `Y` maps to `Xᵢ` and
-`Xⱼ` over `S` with `i ≠ j`. If pulling back along the `fᵢ` is an equivalence
-`F(S) ≌ ∀ i, F(Xᵢ)`, then the functor from `F(S)` to descent data along the family is an
-equivalence. -/
+/-- *Descent along a disjoint family of monomorphisms.* Let $`f_i : X_i \longrightarrow S` be
+monomorphisms such that $`F(Y)` has at most one morphism between any two objects whenever $`Y` maps
+to $`X_i` and $`X_j` over {lean}`S` with $`i \ne j`. If pulling back along the $`f_i` is an
+equivalence $`F(S) \simeq \prod_i F(X_i)`, then the functor from $`F(S)` to descent data along the
+family is an equivalence. -/
 theorem isEquivalence_toDescentData_of_isEquivalence_pi' [∀ i, Mono (f i)]
     (hf : ∀ ⦃i j : ι⦄, i ≠ j → ∀ ⦃Y : C⦄ (a : Y ⟶ X i) (b : Y ⟶ X j), a ≫ f i = b ≫ f j →
       ∀ M N : F.obj (.mk (op Y)), Subsingleton (M ⟶ N))

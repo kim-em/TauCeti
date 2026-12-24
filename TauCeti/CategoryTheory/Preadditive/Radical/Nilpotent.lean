@@ -7,30 +7,35 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.Radical.Basic
 public import Mathlib.RingTheory.Jacobson.Semiprimary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence of the radical from an additive generator
 
-Suppose every object `X` of a preadditive category is a direct summand of a finite sum of copies of
-one object `G`, in the form of morphisms `a j : X ⟶ G` and `b j : G ⟶ X` with
-`∑ j, a j ≫ b j = 𝟙 X`. Then every power of the radical of the category is detected in the ring
-`End G`: if the `N`-th power of the Jacobson radical of `End G` vanishes, so does the `N`-th power
-of the radical of the category (`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_jacobson_pow_eq_bot`).
-In particular the radical is nilpotent when `End G` is semiprimary, for instance Artinian
-(`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot`).
+Suppose every object $`X` of a preadditive category is a direct summand of a finite sum of copies of
+one object $`G`, in the form of morphisms $`a j : X \longrightarrow G` and
+$`b j : G \longrightarrow X` with $`\sum_j a(j) \gg b(j) = \mathbb{1}_X`. Then every power of the
+radical of the category is detected in the ring $`\operatorname{End} G`: if the $`N`-th power of the
+Jacobson radical of $`\operatorname{End} G` vanishes, so does the $`N`-th power of the radical of
+the category ({forward}`TauCeti.jacobsonRadicalIdeal_pow_eq_bot_of_jacobson_pow_eq_bot`). In
+particular the radical is nilpotent when $`\operatorname{End} G` is semiprimary, for instance
+Artinian ({forward}`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot`).
 
-The proof composes a morphism `f : X ⟶ Y` with maps `a : G ⟶ X` and `b : Y ⟶ G`. For a radical
-`f` the composite `a ≫ f ≫ b` lies in the Jacobson radical of `End G`, and for a composite of `n`
-radical morphisms it lies in the `n`-th power, after inserting the decomposition of the identity
-at each intermediate object (`TauCeti.comp_comp_mem_jacobson_pow`). A morphism `f` with
-`a ≫ f ≫ b = 0` for all such `a` and `b` is zero (`TauCeti.eq_zero_of_forall_comp_comp_eq_zero`).
+The proof composes a morphism $`f : X \longrightarrow Y` with maps $`a : G \longrightarrow X` and
+$`b : Y \longrightarrow G`. For a radical $`f` the composite $`a \gg f \gg b` lies in the Jacobson
+radical of $`\operatorname{End} G`, and for a composite of $`n` radical morphisms it lies in the
+$`n`-th power, after inserting the decomposition of the identity at each intermediate object
+({forward}`TauCeti.comp_comp_mem_jacobson_pow`). A morphism $`f` with $`a \gg f \gg b = 0` for all
+such $`a` and $`b` is zero ({forward}`TauCeti.eq_zero_of_forall_comp_comp_eq_zero`).
 
 This is the form in which nilpotence of the radical is used for the module category of a
-representation-finite algebra, where `G` is the sum of the indecomposable modules.
+representation-finite algebra, where $`G` is the sum of the indecomposable modules.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -44,9 +49,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- A morphism `f : X ⟶ Y` in the `n`-th power of the radical, composed with maps `G ⟶ X`
-and `Y ⟶ G`, lies in the `n`-th power of the Jacobson radical of `End G`, provided every object
-is a direct summand of a finite sum of copies of `G`. -/
+/-- A morphism $`f : X \longrightarrow Y` in the {lean}`n`-th power of the radical, composed with
+maps $`G \longrightarrow X` and $`Y \longrightarrow G`, lies in the {lean}`n`-th power of the
+Jacobson radical of {lean}`End G`, provided every object is a direct summand of a finite sum of
+copies of {lean}`G`. -/
 theorem comp_comp_mem_jacobson_pow (G : C)
     (hG : ∀ X : C, ∃ (n : ℕ) (a : Fin n → (X ⟶ G)) (b : Fin n → (G ⟶ X)),
       ∑ j, a j ≫ b j = 𝟙 X) :
@@ -76,8 +82,9 @@ theorem comp_comp_mem_jacobson_pow (G : C)
     exact mem_jacobsonRadical_self_iff_mem_jacobson.mp
       (comp_mem_jacobsonRadical_left a (comp_mem_jacobsonRadical_right hg (a' j)))
 
-/-- If every object is a direct summand of a finite sum of copies of `G`, a morphism all of whose
-composites `a ≫ f ≫ b` with `a : G ⟶ X` and `b : Y ⟶ G` vanish is zero. -/
+/-- If every object is a direct summand of a finite sum of copies of {lean}`G`, a morphism all of
+whose composites $`a \gg f \gg b` with $`a : G \longrightarrow X` and $`b : Y \longrightarrow G`
+vanish is zero. -/
 theorem eq_zero_of_forall_comp_comp_eq_zero (G : C)
     (hG : ∀ X : C, ∃ (n : ℕ) (a : Fin n → (X ⟶ G)) (b : Fin n → (G ⟶ X)),
       ∑ j, a j ≫ b j = 𝟙 X)
@@ -91,9 +98,9 @@ theorem eq_zero_of_forall_comp_comp_eq_zero (G : C)
     _ = 0 := by
       simp only [hf, Limits.zero_comp, Limits.comp_zero, Finset.sum_const_zero]
 
-/-- **The radical is nilpotent with the exponent of `End G`**: if every object is a direct summand
-of a finite sum of copies of `G` and the `N`-th power of the Jacobson radical of `End G` vanishes,
-then the `N`-th power of the radical of the category vanishes. -/
+/-- *The radical is nilpotent with the exponent of {lean}`End G`*: if every object is a direct
+summand of a finite sum of copies of {lean}`G` and the {lean}`N`-th power of the Jacobson radical of
+{lean}`End G` vanishes, then the {lean}`N`-th power of the radical of the category vanishes. -/
 theorem jacobsonRadicalIdeal_pow_eq_bot_of_jacobson_pow_eq_bot (G : C)
     (hG : ∀ X : C, ∃ (n : ℕ) (a : Fin n → (X ⟶ G)) (b : Fin n → (G ⟶ X)),
       ∑ j, a j ≫ b j = 𝟙 X)
@@ -105,8 +112,8 @@ theorem jacobsonRadicalIdeal_pow_eq_bot_of_jacobson_pow_eq_bot (G : C)
   rw [hN, Ideal.mem_bot] at h
   exact congrArg End.asHom h
 
-/-- **The radical is nilpotent** when every object is a direct summand of a finite sum of copies
-of an object `G` whose endomorphism ring is semiprimary, for instance Artinian. -/
+/-- *The radical is nilpotent* when every object is a direct summand of a finite sum of copies
+of an object {lean}`G` whose endomorphism ring is semiprimary, for instance Artinian. -/
 theorem exists_jacobsonRadicalIdeal_pow_eq_bot (G : C) [IsSemiprimaryRing (End G)]
     (hG : ∀ X : C, ∃ (n : ℕ) (a : Fin n → (X ⟶ G)) (b : Fin n → (G ⟶ X)),
       ∑ j, a j ≫ b j = 𝟙 X) :

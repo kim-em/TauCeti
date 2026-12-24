@@ -7,42 +7,53 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 public import TauCeti.CategoryTheory.Sites.Descent.Stackification.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the stackification of prestacks
 
-A strong transformation `φ : F ⟶ G` of prestacks for a Grothendieck topology `J` on a category
-with pullbacks induces a strong transformation `TauCeti.Stack.stackificationMap J φ` between the
-pseudofunctors `stackification J F` and `stackification J G` of descent data along `w`-small
-covering families. Its component at `U` maps a descent datum along a covering family of `U` to the
-descent datum along the same family obtained by applying `φ`
-(`Stackification.Obj.mapFunctor`, built from `Pseudofunctor.StrongTrans.mapDescentData`), and its
-naturality isomorphisms (`TauCeti.Stack.stackificationMapNatIso`) compare the two ways of mapping
-and pulling back. As for the pseudofunctor structure of the stackification, everything is
-reduced to transports along pullback data: pullback data are mapped along `φ`
-(`Stackification.Obj.PullbackData.map`), and mapping commutes with transport
-(`Stackification.Obj.PullbackData.mapFunctor_map_transport`).
+A strong transformation $`\varphi : F \longrightarrow G` of prestacks for a Grothendieck topology
+$`J` on a category with pullbacks induces a strong transformation
+$`\operatorname{stackificationMap}(J, \varphi)` between the pseudofunctors
+$`\operatorname{stackification}(J, F)` and $`\operatorname{stackification}(J, G)` of descent data
+along $`w`-small covering families. Its component at $`U` maps a descent datum along a covering
+family of $`U` to the descent datum along the same family obtained by applying $`\varphi`
+({forward (full := TauCeti.Stack.Stackification.Obj.mapFunctor)}`Stackification.Obj.mapFunctor`,
+built from
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.mapDescentData)}`Pseudofunctor.StrongTrans.mapDescentData`),
+and its naturality isomorphisms ({forward}`TauCeti.Stack.stackificationMapNatIso`) compare the two
+ways of mapping and pulling back. As for the pseudofunctor structure of the stackification,
+everything is reduced to transports along pullback data: pullback data are mapped along $`\varphi`
+({forward (full := TauCeti.Stack.Stackification.Obj.PullbackData.map)}`Stackification.Obj.PullbackData.map`),
+and mapping commutes with transport
+({forward (full := TauCeti.Stack.Stackification.Obj.PullbackData.mapFunctor_map_transport)}`Stackification.Obj.PullbackData.mapFunctor_map_transport`).
 
-The construction is functorial: a modification `Γ : φ ⟶ φ'` induces a modification
-`stackificationMap₂ J Γ`, compatibly with identities and composites
-(`TauCeti.Stack.stackificationMapFunctor`), and `stackificationMap` preserves identities and
-composites up to invertible modifications (`TauCeti.Stack.stackificationMapId`,
-`TauCeti.Stack.stackificationMapComp`). The unit of the stackification is natural: for `F` and
-`G` valued in the universes of their stackifications, `toStackification J F ≫ stackificationMap J φ`
-and `φ ≫ toStackification J G` are isomorphic through an invertible modification
-(`TauCeti.Stack.toStackificationCompStackificationMapIso`), whose components identify the descent
-datum along the identity of `U` given by `M`, mapped along `φ`, with the descent datum given by
-`φ M`. This naturality of the unit is a step towards the universal property of the
-stackification among stacks (Stacks, Lemmas 02ZN and 0435), which is not proved here.
+The construction is functorial: a modification $`\Gamma : \varphi \longrightarrow \varphi'` induces
+a modification $`\operatorname{stackificationMap}_2(J, \Gamma)`, compatibly with identities and
+composites ({forward}`TauCeti.Stack.stackificationMapFunctor`), and
+{forward (full := TauCeti.Stack.stackificationMap)}`stackificationMap` preserves identities and
+composites up to invertible modifications ({forward}`TauCeti.Stack.stackificationMapId`,
+{forward}`TauCeti.Stack.stackificationMapComp`). The unit of the stackification is natural: for $`F`
+and $`G` valued in the universes of their stackifications,
+$`\operatorname{toStackification}(J, F) \gg \operatorname{stackificationMap}(J, \varphi)` and
+$`\varphi \gg \operatorname{toStackification}(J, G)` are isomorphic through an invertible
+modification ({forward}`TauCeti.Stack.toStackificationCompStackificationMapIso`), whose components
+identify the descent datum along the identity of $`U` given by $`M`, mapped along $`\varphi`, with
+the descent datum given by $`\varphi M`. This naturality of the unit is a step towards the universal
+property of the stackification among stacks (Stacks, Lemmas 02ZN and 0435), which is not proved
+here.
 
 ## Main declarations
 
-* `TauCeti.Stack.stackificationMap`: the strong transformation induced by `φ : F ⟶ G`.
-* `TauCeti.Stack.stackificationMap₂`, `TauCeti.Stack.stackificationMapFunctor`: the action on
-  modifications.
-* `TauCeti.Stack.stackificationMapId`, `TauCeti.Stack.stackificationMapComp`: compatibility with
-  identities and composites.
-* `TauCeti.Stack.toStackificationCompStackificationMapIso`: naturality of the unit.
+* {forward}`TauCeti.Stack.stackificationMap`: the strong transformation induced by
+  $`\varphi : F \longrightarrow G`.
+* {forward}`TauCeti.Stack.stackificationMap₂`, {forward}`TauCeti.Stack.stackificationMapFunctor`:
+  the action on modifications.
+* {forward}`TauCeti.Stack.stackificationMapId`, {forward}`TauCeti.Stack.stackificationMapComp`:
+  compatibility with identities and composites.
+* {forward}`TauCeti.Stack.toStackificationCompStackificationMapIso`: naturality of the unit.
 
 ## References
 
@@ -64,12 +75,12 @@ namespace TauCeti.Stack.Stackification.Obj
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [HasPullbacks C]
 
-/-- A descent datum for `F` along a covering family, mapped along a strong transformation
-`φ : F ⟶ G` to a descent datum for `G` along the same family. -/
+/-- A descent datum for {lean}`F` along a covering family, mapped along a strong transformation
+$`\varphi : F \longrightarrow G` to a descent datum for {lean}`G` along the same family. -/
 abbrev mapObj (φ : F ⟶ G) {U : C} (A : Obj.{w} J F U) : Obj.{w} J G U :=
   ⟨A.ι, A.X, A.f, A.mem, (φ.mapDescentData A.f).obj A.D⟩
 
-/-- A morphism of descent data, mapped along a strong transformation `φ`. -/
+/-- A morphism of descent data, mapped along a strong transformation {lean}`φ`. -/
 def Hom.map (φ : F ⟶ G) {U : C} {A B : Obj.{w} J F U} (ψ : Hom A B) :
     Hom (mapObj φ A) (mapObj φ B) where
   hom i j := φ.mapPullHom (ψ.hom i j)
@@ -94,13 +105,13 @@ lemma Hom.app_map (φ : F ⟶ G) {U : C} {A B : Obj.{w} J F U} (ψ : Hom A B) �
 
 variable [F.IsPrestack J] [G.IsPrestack J]
 
-/-- Mapping along `φ` preserves identities. -/
+/-- Mapping along {lean}`φ` preserves identities. -/
 lemma Hom.map_id (φ : F ⟶ G) {U : C} (A : Obj.{w} J F U) :
     Hom.map φ (𝟙 A) = 𝟙 (mapObj φ A) :=
   hom_ext fun T i j a b w ↦ by
     rw [Hom.app_map, id_app, id_app]
 
-/-- Mapping along `φ` preserves composition. -/
+/-- Mapping along {lean}`φ` preserves composition. -/
 lemma Hom.map_comp (φ : F ⟶ G) {U : C} {A B E : Obj.{w} J F U} (ψ : A ⟶ B) (χ : B ⟶ E) :
     Hom.map φ (ψ ≫ χ) = (Hom.map φ ψ).comp (Hom.map φ χ) := by
   refine Hom.ext_of_sieve _ B.mem fun T i k a c w h ↦ ?_
@@ -109,24 +120,24 @@ lemma Hom.map_comp (φ : F ⟶ G) {U : C} {A B E : Obj.{w} J F U} (ψ : A ⟶ B)
     Hom.app_map, Hom.app_map, comp_app ψ χ a b c w hb (hb.symm.trans w), mapPullHom_comp]
 
 variable (J) in
-/-- The functor between the categories of descent data along `w`-small covering families given by
-a strong transformation `φ : F ⟶ G` of prestacks: it maps descent data and their morphisms along
-`φ`. -/
+/-- The functor between the categories of descent data along $`w`-small covering families given by a
+strong transformation $`\varphi : F \longrightarrow G` of prestacks: it maps descent data and their
+morphisms along {lean}`φ`. -/
 abbrev mapFunctor (φ : F ⟶ G) (U : C) : Obj.{w} J F U ⥤ Obj.{w} J G U where
   obj := mapObj φ
   map ψ := Hom.map φ ψ
   map_id := Hom.map_id φ
   map_comp := Hom.map_comp φ
 
-/-- The local evaluations of the image of a morphism under `mapFunctor` are the mapped local
+/-- The local evaluations of the image of a morphism under {name}`mapFunctor` are the mapped local
 evaluations. -/
 lemma app_mapFunctor_map (φ : F ⟶ G) {U : C} {A B : Obj.{w} J F U} (ψ : A ⟶ B) ⦃T : C⦄
     ⦃i : A.ι⦄ ⦃j : B.ι⦄ (a : T ⟶ A.X i) (b : T ⟶ B.X j) (w : a ≫ A.f i = b ≫ B.f j) :
     Hom.app ((mapFunctor J φ U).map ψ) a b w = φ.mapPullHom (Hom.app ψ a b w) :=
   Hom.app_map φ ψ a b w
 
-/-- `mapFunctor` sends the morphism of descent data along a fixed covering family given by a
-morphism of descent data to the morphism given by its image under `mapDescentData`. -/
+/-- {name}`mapFunctor` sends the morphism of descent data along a fixed covering family given by a
+morphism of descent data to the morphism given by its image under {name}`mapDescentData`. -/
 lemma mapFunctor_map_ofDescentDataMap (φ : F ⟶ G) {U : C} {ι : Type w} {X : ι → C}
     {f : ∀ i, X i ⟶ U} {hf : Sieve.ofArrows X f ∈ J U} {D D' : F.DescentData f} (ψ : D ⟶ D') :
     (mapFunctor J φ U).map (ofDescentDataMap (hf := hf) ψ) =
@@ -136,8 +147,8 @@ lemma mapFunctor_map_ofDescentDataMap (φ : F ⟶ G) {U : C} {ι : Type w} {X : 
       mapPullHom_map]
 
 omit [HasPullbacks C] [F.IsPrestack J] [G.IsPrestack J] in
-/-- The identifications `toObjPullbackIso` of `F`, mapped along `φ`, are those of `G`, through the
-naturality isomorphisms of `φ` at `q` and at identities. -/
+/-- The identifications {name}`toObjPullbackIso` of {lean}`F`, mapped along {lean}`φ`, are those of
+{lean}`G`, through the naturality isomorphisms of {lean}`φ` at {lean}`q` and at identities. -/
 lemma mapPullHom_toObjPullbackIso_hom_comp (φ : F ⟶ G) {U V : C} (q : V ⟶ U)
     (M : F.obj (.mk (op U))) ⦃T : C⦄ (b : T ⟶ V) (c : T ⟶ U) (h : b ≫ q = c) :
     φ.mapPullHom (toObjPullbackIso q M b c h).hom ≫
@@ -168,8 +179,9 @@ lemma mapPullHom_toObjPullbackIso_hom_comp (φ : F ⟶ G) {U V : C} (q : V ⟶ U
       ((φ.naturality q.op.toLoc).hom.toNatTrans.app M))
 
 variable (J) in
-/-- Mapping the descent datum along the identity of `U` given by `M` gives the descent datum
-given by `φ M`, through the naturality isomorphism of `φ` at the identity of `U`. -/
+/-- Mapping the descent datum along the identity of {lean}`U` given by $`M` gives the descent datum
+given by $`\varphi M`, through the naturality isomorphism of {lean}`φ` at the identity of {lean}`U`.
+-/
 def toObjFunctorCompMapFunctorIso (φ : F ⟶ G) (U : C) :
     toObjFunctor.{w} J F U ⋙ mapFunctor.{w} J φ U ≅
       (φ.app (.mk (op U))).toFunctor ⋙ toObjFunctor.{w} J G U :=
@@ -186,9 +198,9 @@ def toObjFunctorCompMapFunctorIso (φ : F ⟶ G) (U : C) :
       erw [mapFunctor_map_ofDescentDataMap]
       exact h
 
-/-- The local evaluations of the components of `toObjFunctorCompMapFunctorIso` along a single
-morphism `b : T ⟶ U` are the pullbacks of the naturality isomorphism of `φ` at the identity of
-`U`. -/
+/-- The local evaluations of the components of {name}`toObjFunctorCompMapFunctorIso` along a single
+morphism $`b : T \longrightarrow U` are the pullbacks of the naturality isomorphism of {lean}`φ` at
+the identity of {lean}`U`. -/
 lemma app_toObjFunctorCompMapFunctorIso_hom_app_self (φ : F ⟶ G) {U : C}
     (M : F.obj (.mk (op U))) ⦃T : C⦄ (b : T ⟶ U) (w : b ≫ 𝟙 U = b ≫ 𝟙 U) :
     Hom.app ((toObjFunctorCompMapFunctorIso.{w} J φ U).hom.app M) (i := PUnit.unit)
@@ -201,8 +213,9 @@ lemma app_toObjFunctorCompMapFunctorIso_hom_app_self (φ : F ⟶ G) {U : C}
   rfl
 
 variable (J) in
-/-- The natural transformation between the functors `mapFunctor` induced by a modification
-`Γ : φ ⟶ φ'`: its component at a descent datum applies the components of `Γ` to its objects. -/
+/-- The natural transformation between the functors {name}`mapFunctor` induced by a modification
+$`\Gamma : \varphi \longrightarrow \varphi'`: its component at a descent datum applies the
+components of {lean}`Γ` to its objects. -/
 def mapFunctor₂ {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') (U : C) :
     mapFunctor.{w} J φ U ⟶ mapFunctor.{w} J φ' U where
   app A := ofDescentDataMap (hf := A.mem) ((mapDescentData₂ A.f Γ).app A.D)
@@ -211,14 +224,14 @@ def mapFunctor₂ {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') (U : C) :
       rw [Hom.app_map, Hom.app_map, mapDescentData₂_app_hom, mapDescentData₂_app_hom]
       exact (map_app_comp_mapPullHom Γ _).symm
 
-/-- The components of `mapFunctor₂ J Γ U` are the morphisms of descent data along the covering
-families given by the components of `mapDescentData₂`. -/
+/-- The components of {lean}`mapFunctor₂ J Γ U` are the morphisms of descent data along the covering
+families given by the components of {name}`mapDescentData₂`. -/
 lemma mapFunctor₂_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') {U : C} (A : Obj.{w} J F U) :
     (mapFunctor₂.{w} J Γ U).app A =
       ofDescentDataMap (hf := A.mem) ((mapDescentData₂ A.f Γ).app A.D) :=
   (rfl)
 
-/-- The local evaluations of the components of `mapFunctor₂ J Γ U`. -/
+/-- The local evaluations of the components of {lean}`mapFunctor₂ J Γ U`. -/
 lemma app_mapFunctor₂_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') {U : C} (A : Obj.{w} J F U) ⦃T : C⦄
     ⦃i i' : A.ι⦄ (a : T ⟶ A.X i) (a' : T ⟶ A.X i') (w : a ≫ A.f i = a' ≫ A.f i') :
     Hom.app ((mapFunctor₂.{w} J Γ U).app A) a a' w =
@@ -226,7 +239,7 @@ lemma app_mapFunctor₂_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') {U : C} (A : Ob
         φ'.mapPullHom (A.D.hom (a ≫ A.f i) a a' rfl w.symm) := by
   rw [mapFunctor₂_app, app_ofDescentDataMap, mapDescentData₂_app_hom]
 
-/-- `mapFunctor₂` sends identity modifications to identities. -/
+/-- {name}`mapFunctor₂` sends identity modifications to identities. -/
 @[simp]
 lemma mapFunctor₂_id (φ : F ⟶ G) (U : C) : mapFunctor₂.{w} J (𝟙 φ) U = 𝟙 _ := by
   ext A : 2
@@ -234,7 +247,7 @@ lemma mapFunctor₂_id (φ : F ⟶ G) (U : C) : mapFunctor₂.{w} J (𝟙 φ) U 
   rw [app_mapFunctor₂_app, NatTrans.id_app, id_app]
   simp
 
-/-- `mapFunctor₂` is compatible with composition of modifications. -/
+/-- {name}`mapFunctor₂` is compatible with composition of modifications. -/
 @[simp]
 lemma mapFunctor₂_comp {φ φ' φ'' : F ⟶ G} (Γ : φ ⟶ φ') (Δ : φ' ⟶ φ'') (U : C) :
     mapFunctor₂.{w} J (Γ ≫ Δ) U = mapFunctor₂.{w} J Γ U ≫ mapFunctor₂.{w} J Δ U := by
@@ -262,7 +275,8 @@ def mapFunctorIdIso (U : C) : mapFunctor.{w} J (𝟙 F) U ≅ 𝟭 (Obj.{w} J F 
       erw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
       exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- The local evaluations of the components of `mapFunctorIdIso` are the descent isomorphisms. -/
+/-- The local evaluations of the components of {name}`mapFunctorIdIso` are the descent isomorphisms.
+-/
 lemma app_mapFunctorIdIso_hom_app {U : C} (A : Obj.{w} J F U) ⦃T : C⦄ ⦃i i' : A.ι⦄
     (a : T ⟶ A.X i) (a' : T ⟶ A.X i') (w : a ≫ A.f i = a' ≫ A.f i') :
     Hom.app ((mapFunctorIdIso.{w} J F U).hom.app A) a a' w =
@@ -289,7 +303,8 @@ def mapFunctorCompIso {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [H.IsPre
         mapDescentDataComp_hom_app_hom, mapDescentDataComp_hom_app_hom]
       simp
 
-/-- The local evaluations of the components of `mapFunctorCompIso` are the descent isomorphisms. -/
+/-- The local evaluations of the components of {name}`mapFunctorCompIso` are the descent
+isomorphisms. -/
 lemma app_mapFunctorCompIso_hom_app {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [H.IsPrestack J]
     (φ : F ⟶ G) (ψ : G ⟶ H) {U : C} (A : Obj.{w} J F U) ⦃T : C⦄ ⦃i i' : A.ι⦄
     (a : T ⟶ A.X i) (a' : T ⟶ A.X i') (w : a ≫ A.f i = a' ≫ A.f i') :
@@ -307,8 +322,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [HasPullbacks C] {U V : C} {q : V ⟶ U}
   {A A' : Obj.{w} J F U} {B B' : Obj.{w} J F V}
 
-/-- Pullback data, mapped along a strong transformation `φ`: the identifications are mapped by
-`mapPullHom`. -/
+/-- Pullback data, mapped along a strong transformation {lean}`φ`: the identifications are mapped by
+{name}`mapPullHom`. -/
 abbrev map (φ : F ⟶ G) (P : PullbackData q A B) : PullbackData q (mapObj φ A) (mapObj φ B) where
   α := P.α
   β := P.β
@@ -325,14 +340,14 @@ abbrev map (φ : F ⟶ G) (P : PullbackData q A B) : PullbackData q (mapObj φ A
     rw [← P.hom_eq q' b b' hb hb' c c' h h']
 
 omit [HasPullbacks C] in
-/-- Mapping the pullback data `refl A` gives `refl` of the mapped descent datum. -/
+/-- Mapping the pullback data {lean}`refl A` gives {name}`refl` of the mapped descent datum. -/
 @[simp]
 lemma map_refl (φ : F ⟶ G) (A : Obj.{w} J F U) : (refl A).map φ = refl (mapObj φ A) :=
   (rfl)
 
 variable [F.IsPrestack J] [G.IsPrestack J]
 
-/-- `mapFunctor` commutes with transport along pullback data. -/
+/-- {name}`mapFunctor` commutes with transport along pullback data. -/
 lemma mapFunctor_map_transport (φ : F ⟶ G) (P : PullbackData q A B) (P' : PullbackData q A' B')
     (ψ : A ⟶ A') :
     (mapFunctor J φ V).map (transport P P' ψ) =
@@ -360,7 +375,7 @@ lemma transport_map_trans (φ : F ⟶ G) {W : C} {r : W ⟶ V} {E : Obj.{w} J G 
     -- `R.trans Q`, so the last step is definitional.
     rfl
 
-/-- The components of `mapFunctor₂ J Γ` are compatible with transport along mapped pullback
+/-- The components of {lean}`mapFunctor₂ J Γ` are compatible with transport along mapped pullback
 data. -/
 lemma transport_mapFunctor₂_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') (P : PullbackData q A B) :
     transport (P.map φ) (P.map φ') ((mapFunctor₂.{w} J Γ U).app A) =
@@ -372,7 +387,7 @@ lemma transport_mapFunctor₂_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') (P : Pull
     simp only [mapPullHom_comp, Category.assoc]
     rw [← map_app_comp_mapPullHom_assoc Γ]
 
-/-- The components of `mapFunctorIdIso` are compatible with transport along pullback data. -/
+/-- The components of {name}`mapFunctorIdIso` are compatible with transport along pullback data. -/
 lemma transport_mapFunctorIdIso_hom_app (P : PullbackData q A B) :
     transport (P.map (𝟙 F)) P ((mapFunctorIdIso.{w} J F U).hom.app A) =
       (mapFunctorIdIso.{w} J F V).hom.app B :=
@@ -385,7 +400,8 @@ lemma transport_mapFunctorIdIso_hom_app (P : PullbackData q A B) :
     simp only [id_mapPullHom]
     rfl
 
-/-- The components of `mapFunctorCompIso` are compatible with transport along pullback data. -/
+/-- The components of {name}`mapFunctorCompIso` are compatible with transport along pullback data.
+-/
 lemma transport_mapFunctorCompIso_hom_app {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
     [H.IsPrestack J] (φ : F ⟶ G) (ψ : G ⟶ H) (P : PullbackData q A B) :
     transport (P.map (φ ≫ ψ)) ((P.map φ).map ψ) ((mapFunctorCompIso.{w} J φ ψ U).hom.app A) =
@@ -408,9 +424,9 @@ open Stackification Obj PullbackData
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasPullbacks C]
   {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [F.IsPrestack J] [G.IsPrestack J]
 
-/-- The naturality isomorphisms of the functors `mapFunctor` between descent data along `w`-small
-covering families: for `q : V ⟶ U`, mapping the pullback of a descent datum along `φ` is
-isomorphic to pulling back the mapped descent datum. -/
+/-- The naturality isomorphisms of the functors {name}`mapFunctor` between descent data along
+{name}`w`-small covering families: for $`q : V \longrightarrow U`, mapping the pullback of a descent
+datum along {lean}`φ` is isomorphic to pulling back the mapped descent datum. -/
 def stackificationMapNatIso (φ : F ⟶ G) {U V : C} (q : V ⟶ U) :
     pullFunctor J F q ⋙ mapFunctor.{w} J φ V ≅ mapFunctor.{w} J φ U ⋙ pullFunctor J G q :=
   NatIso.ofComponents
@@ -422,19 +438,19 @@ def stackificationMapNatIso (φ : F ⟶ G) {U V : C} (q : V ⟶ U) :
       erw [mapFunctor_map_transport, pullFunctor_map]
       simp only [transport_comp, Category.comp_id, Category.id_comp]
 
-/-- The components of `stackificationMapNatIso` are transports of identities. -/
+/-- The components of {name}`stackificationMapNatIso` are transports of identities. -/
 lemma stackificationMapNatIso_hom_app (φ : F ⟶ G) {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U) :
     (stackificationMapNatIso.{w} J φ q).hom.app A =
       transport ((pullbackData q A).map φ) (pullbackData q (mapObj φ A)) (𝟙 _) := by
   simp only [stackificationMapNatIso, NatIso.ofComponents_hom_app, isoOfData_hom]
 
-/-- The inverse components of `stackificationMapNatIso` are transports of identities. -/
+/-- The inverse components of {name}`stackificationMapNatIso` are transports of identities. -/
 lemma stackificationMapNatIso_inv_app (φ : F ⟶ G) {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U) :
     (stackificationMapNatIso.{w} J φ q).inv.app A =
       transport (pullbackData q (mapObj φ A)) ((pullbackData q A).map φ) (𝟙 _) := by
   simp only [stackificationMapNatIso, NatIso.ofComponents_inv_app, isoOfData_inv]
 
-/-- The unit condition for the naturality isomorphisms `stackificationMapNatIso`. -/
+/-- The unit condition for the naturality isomorphisms {name}`stackificationMapNatIso`. -/
 lemma stackificationMapNatIso_hom_app_comp_pullFunctorId_hom_app (φ : F ⟶ G) {U : C}
     (A : Obj.{w} J F U) :
     (stackificationMapNatIso.{w} J φ (𝟙 U)).hom.app A ≫
@@ -444,7 +460,7 @@ lemma stackificationMapNatIso_hom_app_comp_pullFunctorId_hom_app (φ : F ⟶ G) 
     mapFunctor_map_transport, transport_comp, map_refl, CategoryTheory.Functor.map_id,
     Category.comp_id]
 
-/-- The composition condition for the naturality isomorphisms `stackificationMapNatIso`. -/
+/-- The composition condition for the naturality isomorphisms {name}`stackificationMapNatIso`. -/
 lemma stackificationMapNatIso_hom_app_comp_pullFunctorComp_hom_app (φ : F ⟶ G) {U V W : C}
     (q : V ⟶ U) (r : W ⟶ V) (A : Obj.{w} J F U) :
     (stackificationMapNatIso.{w} J φ (r ≫ q)).hom.app A ≫
@@ -463,9 +479,10 @@ lemma stackificationMapNatIso_hom_app_comp_pullFunctorComp_hom_app (φ : F ⟶ G
   -- so the last composite of transports is formed by unification.
   exact ((transport_comp _ _ _ _ _).trans (congrArg _ (Category.comp_id _))).symm
 
-/-- The strong transformation `stackification J F ⟶ stackification J G` induced by a strong
-transformation `φ : F ⟶ G` of prestacks: its component at `U` maps descent data along `w`-small
-covering families of `U` along `φ` (`Stackification.Obj.mapFunctor`). -/
+/-- The strong transformation {lean}`stackification J F ⟶ stackification J G` induced by a strong
+transformation $`\varphi : F \longrightarrow G` of prestacks: its component at $`U` maps descent
+data along {name}`w`-small covering families of $`U` along {lean}`φ`
+({name}`Stackification.Obj.mapFunctor`). -/
 -- The body is exposed so that the components and naturality isomorphisms are definitionally
 -- `mapFunctor` and `stackificationMapNatIso`: the statements of the component formulas below do
 -- not typecheck otherwise.
@@ -490,13 +507,14 @@ covering families of `U` along `φ` (`Stackification.Obj.mapFunctor`). -/
       -- `(stackification J F).mapComp f g` (`stackification_mapComp_hom_toNatTrans_app`).
       stackificationMapNatIso_hom_app_comp_pullFunctorComp_hom_app.{w} J φ f.as.unop g.as.unop A
 
-/-- The component of `stackificationMap J φ` at `U` is `mapFunctor`. -/
+/-- The component of {lean}`stackificationMap J φ` at $`U` is {name}`mapFunctor`. -/
 @[simp]
 lemma stackificationMap_app_toFunctor (φ : F ⟶ G) (a : LocallyDiscrete Cᵒᵖ) :
     ((stackificationMap.{w} J φ).app a).toFunctor = mapFunctor.{w} J φ a.as.unop :=
   (rfl)
 
-/-- The naturality isomorphisms of `stackificationMap J φ` are `stackificationMapNatIso`. -/
+/-- The naturality isomorphisms of {lean}`stackificationMap J φ` are
+{name}`stackificationMapNatIso`. -/
 @[simp]
 lemma stackificationMap_naturality_hom_toNatTrans_app (φ : F ⟶ G) {a b : LocallyDiscrete Cᵒᵖ}
     (f : a ⟶ b) (A : Obj.{w} J F a.as.unop) :
@@ -504,8 +522,8 @@ lemma stackificationMap_naturality_hom_toNatTrans_app (φ : F ⟶ G) {a b : Loca
       (stackificationMapNatIso.{w} J φ f.as.unop).hom.app A :=
   (rfl)
 
-/-- The inverse naturality isomorphisms of `stackificationMap J φ` are those of
-`stackificationMapNatIso`. -/
+/-- The inverse naturality isomorphisms of {lean}`stackificationMap J φ` are those of
+{name}`stackificationMapNatIso`. -/
 @[simp]
 lemma stackificationMap_naturality_inv_toNatTrans_app (φ : F ⟶ G) {a b : LocallyDiscrete Cᵒᵖ}
     (f : a ⟶ b) (A : Obj.{w} J F a.as.unop) :
@@ -513,9 +531,9 @@ lemma stackificationMap_naturality_inv_toNatTrans_app (φ : F ⟶ G) {a b : Loca
       (stackificationMapNatIso.{w} J φ f.as.unop).inv.app A :=
   (rfl)
 
-/-- The components of `toObjFunctorCompMapFunctorIso` are compatible with pullback along `q`: with
-the naturality isomorphism of `φ` at `q`, they are transports of one another along the pullback
-data `toObjPullbackData`. -/
+/-- The components of {name}`toObjFunctorCompMapFunctorIso` are compatible with pullback along
+{lean}`q`: with the naturality isomorphism of {lean}`φ` at {lean}`q`, they are transports of one
+another along the pullback data {name}`toObjPullbackData`. -/
 lemma toObjFunctorCompMapFunctorIso_hom_app_comp_map (φ : F ⟶ G) {U V : C} (q : V ⟶ U)
     (M : F.obj (.mk (op U))) :
     (toObjFunctorCompMapFunctorIso.{w} J φ V).hom.app ((F.map q.op.toLoc).toFunctor.obj M) ≫
@@ -543,8 +561,8 @@ lemma toObjFunctorCompMapFunctorIso_hom_app_comp_map (φ : F ⟶ G) {U V : C} (q
       simp [reassoc_of% h]
     exact alg _ (mapPullHom_toObjPullbackIso_hom_comp φ q M b (b ≫ q) rfl)
 
-/-- The components of `mapFunctor₂ J Γ` are compatible with the naturality isomorphisms
-`stackificationMapNatIso`. -/
+/-- The components of {lean}`mapFunctor₂ J Γ` are compatible with the naturality isomorphisms
+{name}`stackificationMapNatIso`. -/
 lemma mapFunctor₂_app_comp_stackificationMapNatIso_hom_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ')
     {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U) :
     (mapFunctor₂.{w} J Γ V).app (pullObj q A) ≫ (stackificationMapNatIso.{w} J φ' q).hom.app A =
@@ -554,9 +572,10 @@ lemma mapFunctor₂_app_comp_stackificationMapNatIso_hom_app {φ φ' : F ⟶ G} 
     ← transport_mapFunctor₂_app Γ (pullbackData q A), transport_comp, transport_comp,
     Category.comp_id, Category.id_comp]
 
-/-- The modification `stackificationMap J φ ⟶ stackificationMap J φ'` induced by a modification
-`Γ : φ ⟶ φ'` of strong transformations of prestacks: its components apply the components of `Γ`
-to the objects of descent data (`Stackification.Obj.mapFunctor₂`). -/
+/-- The modification {lean}`stackificationMap J φ ⟶ stackificationMap J φ'` induced by a
+modification $`\Gamma : \varphi \longrightarrow \varphi'` of strong transformations of prestacks:
+its components apply the components of {lean}`Γ` to the objects of descent data
+({name}`Stackification.Obj.mapFunctor₂`). -/
 def stackificationMap₂ {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') :
     stackificationMap.{w} J φ ⟶ stackificationMap.{w} J φ' where
   as :=
@@ -566,7 +585,7 @@ def stackificationMap₂ {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') :
         -- components of `stackificationMap` and `stackification`.
         mapFunctor₂_app_comp_stackificationMapNatIso_hom_app.{w} J Γ f.as.unop A }
 
-/-- The components of `stackificationMap₂ J Γ` are those of `mapFunctor₂`. -/
+/-- The components of {lean}`stackificationMap₂ J Γ` are those of {name}`mapFunctor₂`. -/
 @[simp]
 lemma stackificationMap₂_as_app_toNatTrans_app {φ φ' : F ⟶ G} (Γ : φ ⟶ φ')
     (a : LocallyDiscrete Cᵒᵖ) (A : Obj.{w} J F a.as.unop) :
@@ -592,20 +611,20 @@ modifications. -/
     ext a : 2
     exact mapFunctor₂_comp.{w} (J := J) Γ Δ a.as.unop
 
-/-- `stackificationMapFunctor` sends a strong transformation to its stackification. -/
+/-- {name}`stackificationMapFunctor` sends a strong transformation to its stackification. -/
 @[simp]
 lemma stackificationMapFunctor_obj (φ : F ⟶ G) :
     (stackificationMapFunctor.{w} J F G).obj φ = stackificationMap.{w} J φ :=
   (rfl)
 
-/-- `stackificationMapFunctor` sends a modification to its stackification. -/
+/-- {name}`stackificationMapFunctor` sends a modification to its stackification. -/
 @[simp]
 lemma stackificationMapFunctor_map {φ φ' : F ⟶ G} (Γ : φ ⟶ φ') :
     (stackificationMapFunctor.{w} J F G).map Γ = stackificationMap₂.{w} J Γ :=
   (rfl)
 
-/-- The components of `mapFunctorIdIso` are compatible with the naturality isomorphisms
-`stackificationMapNatIso`. -/
+/-- The components of {name}`mapFunctorIdIso` are compatible with the naturality isomorphisms
+{name}`stackificationMapNatIso`. -/
 lemma mapFunctorIdIso_hom_app_pullObj {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U) :
     (mapFunctorIdIso.{w} J F V).hom.app (pullObj q A) =
       (stackificationMapNatIso.{w} J (𝟙 F) q).hom.app A ≫
@@ -615,8 +634,8 @@ lemma mapFunctorIdIso_hom_app_pullObj {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U
   -- by definition.
   exact (transport_mapFunctorIdIso_hom_app (pullbackData q A)).symm
 
-/-- The components of `mapFunctorCompIso` are compatible with the naturality isomorphisms
-`stackificationMapNatIso`. -/
+/-- The components of {name}`mapFunctorCompIso` are compatible with the naturality isomorphisms
+{name}`stackificationMapNatIso`. -/
 lemma mapFunctorCompIso_hom_app_comp_stackificationMapNatIso_hom_app
     {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [H.IsPrestack J] (φ : F ⟶ G) (ψ : G ⟶ H)
     {U V : C} (q : V ⟶ U) (A : Obj.{w} J F U) :
@@ -638,7 +657,7 @@ lemma mapFunctorCompIso_hom_app_comp_stackificationMapNatIso_hom_app
 
 variable (F) in
 /-- The stackification of the identity strong transformation is the identity, up to the invertible
-modification with components `mapFunctorIdIso`. -/
+modification with components {name}`mapFunctorIdIso`. -/
 def stackificationMapId : stackificationMap.{w} J (𝟙 F) ≅ 𝟙 (stackification.{w} J F) :=
   isoMk (fun a ↦ Cat.Hom.isoMk (mapFunctorIdIso.{w} J F a.as.unop))
     fun f ↦ Cat.whiskerLeft_comp_eq_comp_whiskerRight _ _ _ _ fun A ↦ by
@@ -651,7 +670,7 @@ def stackificationMapId : stackificationMap.{w} J (𝟙 F) ≅ 𝟙 (stackificat
       exact ((congrArg (_ ≫ ·) (Category.id_comp _)).trans (Category.comp_id _)).trans
         (mapFunctorIdIso_hom_app_pullObj.{w} J f.as.unop A)
 
-/-- The components of `stackificationMapId` are those of `mapFunctorIdIso`. -/
+/-- The components of {name}`stackificationMapId` are those of {name}`mapFunctorIdIso`. -/
 @[simp]
 lemma stackificationMapId_hom_as_app_toNatTrans_app (a : LocallyDiscrete Cᵒᵖ)
     (A : Obj.{w} J F a.as.unop) :
@@ -659,7 +678,7 @@ lemma stackificationMapId_hom_as_app_toNatTrans_app (a : LocallyDiscrete Cᵒᵖ
       (mapFunctorIdIso.{w} J F a.as.unop).hom.app A :=
   (rfl)
 
-/-- The inverse components of `stackificationMapId` are those of `mapFunctorIdIso`. -/
+/-- The inverse components of {name}`stackificationMapId` are those of {name}`mapFunctorIdIso`. -/
 @[simp]
 lemma stackificationMapId_inv_as_app_toNatTrans_app (a : LocallyDiscrete Cᵒᵖ)
     (A : Obj.{w} J F a.as.unop) :
@@ -668,7 +687,7 @@ lemma stackificationMapId_inv_as_app_toNatTrans_app (a : LocallyDiscrete Cᵒᵖ
   (rfl)
 
 /-- The stackification of a composite of strong transformations is the composite of their
-stackifications, up to the invertible modification with components `mapFunctorCompIso`. -/
+stackifications, up to the invertible modification with components {name}`mapFunctorCompIso`. -/
 def stackificationMapComp {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [H.IsPrestack J]
     (φ : F ⟶ G) (ψ : G ⟶ H) :
     stackificationMap.{w} J (φ ≫ ψ) ≅ stackificationMap.{w} J φ ≫ stackificationMap.{w} J ψ :=
@@ -679,7 +698,7 @@ def stackificationMapComp {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} [H.I
       -- `Cat.Hom.isoMk` and the components of `stackificationMap` and `stackification`.
       exact mapFunctorCompIso_hom_app_comp_stackificationMapNatIso_hom_app.{w} J φ ψ f.as.unop A
 
-/-- The components of `stackificationMapComp` are those of `mapFunctorCompIso`. -/
+/-- The components of {name}`stackificationMapComp` are those of {name}`mapFunctorCompIso`. -/
 @[simp]
 lemma stackificationMapComp_hom_as_app_toNatTrans_app {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
     [H.IsPrestack J] (φ : F ⟶ G) (ψ : G ⟶ H) (a : LocallyDiscrete Cᵒᵖ)
@@ -688,7 +707,8 @@ lemma stackificationMapComp_hom_as_app_toNatTrans_app {H : LocallyDiscrete Cᵒ�
       (mapFunctorCompIso.{w} J φ ψ a.as.unop).hom.app A :=
   (rfl)
 
-/-- The inverse components of `stackificationMapComp` are those of `mapFunctorCompIso`. -/
+/-- The inverse components of {name}`stackificationMapComp` are those of {name}`mapFunctorCompIso`.
+-/
 @[simp]
 lemma stackificationMapComp_inv_as_app_toNatTrans_app {H : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
     [H.IsPrestack J] (φ : F ⟶ G) (ψ : G ⟶ H) (a : LocallyDiscrete Cᵒᵖ)
@@ -697,10 +717,11 @@ lemma stackificationMapComp_inv_as_app_toNatTrans_app {H : LocallyDiscrete Cᵒ�
       (mapFunctorCompIso.{w} J φ ψ a.as.unop).inv.app A :=
   (rfl)
 
-/-- The naturality square of the components `toObjFunctorCompMapFunctorIso` with respect to the
-naturality isomorphisms of `toObjFunctor` (`toStackificationNatIso`), of `mapFunctor`
-(`stackificationMapNatIso`) and of `φ`. For `F` and `G` valued in the universes of their
-stackifications, it is the naturality condition of `toStackificationCompStackificationMapIso`. -/
+/-- The naturality square of the components {name}`toObjFunctorCompMapFunctorIso` with respect to
+the naturality isomorphisms of {name}`toObjFunctor` ({name}`toStackificationNatIso`), of
+{name}`mapFunctor` ({name}`stackificationMapNatIso`) and of {lean}`φ`. For {lean}`F` and {lean}`G`
+valued in the universes of their stackifications, it is the naturality condition of
+{forward}`toStackificationCompStackificationMapIso`. -/
 lemma toObjFunctorCompMapFunctorIso_hom_app_naturality (φ : F ⟶ G) {U V : C} (q : V ⟶ U)
     (M : F.obj (.mk (op U))) :
     (toObjFunctorCompMapFunctorIso.{w} J φ V).hom.app ((F.map q.op.toLoc).toFunctor.obj M) ≫
@@ -732,8 +753,10 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [HasPullback
   [G.IsPrestack J]
 
 /-- The unit of the stackification is natural in strong transformations of prestacks: for
-`φ : F ⟶ G`, the invertible modification between `toStackification J F ≫ stackificationMap J φ`
-and `φ ≫ toStackification J G`, whose components are `toObjFunctorCompMapFunctorIso`. -/
+$`\varphi : F \longrightarrow G`, the invertible modification between
+$`\operatorname{toStackification}(J, F) \gg \operatorname{stackificationMap}(J, \varphi)` and
+$`\varphi \gg \operatorname{toStackification}(J, G)`, whose components are
+{name}`toObjFunctorCompMapFunctorIso`. -/
 def toStackificationCompStackificationMapIso (φ : F ⟶ G) :
     toStackification.{w, v', u'} J F ≫ stackificationMap.{w} J φ ≅
       φ ≫ toStackification.{w, v', u'} J G :=
@@ -746,8 +769,8 @@ def toStackificationCompStackificationMapIso (φ : F ⟶ G) :
       exact (toObjFunctorCompMapFunctorIso_hom_app_naturality.{w} J φ f.as.unop M).trans
         (Category.assoc _ _ _).symm
 
-/-- The components of `toStackificationCompStackificationMapIso` are those of
-`toObjFunctorCompMapFunctorIso`. -/
+/-- The components of {name}`toStackificationCompStackificationMapIso` are those of
+{name}`toObjFunctorCompMapFunctorIso`. -/
 @[simp]
 lemma toStackificationCompStackificationMapIso_hom_as_app_toNatTrans_app (φ : F ⟶ G)
     (a : LocallyDiscrete Cᵒᵖ) (M : F.obj a) :
@@ -755,8 +778,8 @@ lemma toStackificationCompStackificationMapIso_hom_as_app_toNatTrans_app (φ : F
       (toObjFunctorCompMapFunctorIso.{w} J φ a.as.unop).hom.app M :=
   (rfl)
 
-/-- The inverse components of `toStackificationCompStackificationMapIso` are those of
-`toObjFunctorCompMapFunctorIso`. -/
+/-- The inverse components of {name}`toStackificationCompStackificationMapIso` are those of
+{name}`toObjFunctorCompMapFunctorIso`. -/
 @[simp]
 lemma toStackificationCompStackificationMapIso_inv_as_app_toNatTrans_app (φ : F ⟶ G)
     (a : LocallyDiscrete Cᵒᵖ) (M : F.obj a) :

@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 import TauCeti.CategoryTheory.Functor.Basic
 
+set_option doc.verso true
+
 /-!
 # The groupoid core of a stack
 

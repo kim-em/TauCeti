@@ -8,14 +8,18 @@ module
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso true
+
 /-!
 # Epimorphisms of abelian sheaves are locally surjective
 
-The local image of a morphism of abelian sheaves is an abelian subsheaf of its target. Factoring
-an epimorphism through it shows local surjectivity. This argument works with arbitrary site and
-coefficient universes, without a comparison between local bijectivity and sheafification.
-Its underlying subsheaf is Mathlib's sheafification of `Subfunctor.range`, as in `Sheaf.image`
-for sheaves of types; closure under addition supplies the abelian group structure.
+The local image of a morphism of abelian sheaves is an abelian subsheaf of its target. Factoring an
+epimorphism through it shows local surjectivity. This argument works with arbitrary site and
+coefficient universes, without a comparison between local bijectivity and sheafification. Its
+underlying subsheaf is Mathlib's sheafification of
+{name (full := CategoryTheory.Subfunctor.range)}`Subfunctor.range`, as in
+{name (full := CategoryTheory.Sheaf.image)}`Sheaf.image` for sheaves of types; closure under
+addition supplies the abelian group structure.
 
 This supplies the exactness of restriction to a localized site.
 -/

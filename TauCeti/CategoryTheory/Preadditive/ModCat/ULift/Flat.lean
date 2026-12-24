@@ -7,14 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Flat.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.ULift.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness and universe lifting of modules over a preadditive category
 
 The universe lift of a module over a preadditive category is flat exactly when the module is
-(`TauCeti.ModCat.flat_uliftFunctor_obj_iff`). The relations in the lift are the lifts of the
-relations in the module, and their trivializations correspond through the value equivalence
-`TauCeti.ModCat.uliftFunctorObjEquiv`.
+({forward}`TauCeti.ModCat.flat_uliftFunctor_obj_iff`). The relations in the lift are the lifts of
+the relations in the module, and their trivializations correspond through the value equivalence
+{name}`TauCeti.ModCat.uliftFunctorObjEquiv`.
 -/
 
 public section

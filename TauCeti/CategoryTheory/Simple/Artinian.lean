@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Subobject.ArtinianObject
 public import TauCeti.CategoryTheory.Simple.Classes
 
+set_option doc.verso true
+
 /-!
 # Simple quotients of Artinian objects
 

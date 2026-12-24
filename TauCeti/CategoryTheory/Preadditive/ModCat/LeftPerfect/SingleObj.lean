@@ -23,10 +23,11 @@ set_option doc.verso true
 /-!
 # Bass's Theorem P for rings
 
-A ring $`A` is left perfect ({lean}`TauCeti.IsLeftPerfectRing A`) when it is semilocal and its Jacobson
-radical is left T-nilpotent. Bass's Theorem P characterizes these rings homologically. This file
-deduces it from the theorem for preadditive categories ({name}`TauCeti.isLeftPerfectCategory_tfae`),
-applied to the one-object category {lean}`CategoryTheory.SingleObj Aᵐᵒᵖ`, whose modules are the left $`A`-modules
+A ring $`A` is left perfect ({name}`TauCeti.IsLeftPerfectRing` $`A`) when it is semilocal and its
+Jacobson radical is left T-nilpotent. Bass's Theorem P characterizes these rings homologically. This
+file deduces it from the theorem for preadditive categories
+({name}`TauCeti.isLeftPerfectCategory_tfae`), applied to the one-object category
+$`\operatorname{SingleObj}(A^{\mathrm{mop}})`, whose modules are the left $`A`-modules
 ({name}`TauCeti.moduleCatEquivModCat`) and whose right modules are the right $`A`-modules
 ({name}`TauCeti.moduleCatMulOppositeEquivModCatOp`).
 
@@ -35,7 +36,8 @@ For a ring $`A` and left modules in the universe of $`A`, the following are equi
 
 1. $`A` is left perfect;
 2. every left module $`M` has a projective cover, written as a submodule $`P` of the free module
-   $`M \to_0 A` on which the canonical surjection $`M \to_0 A \to M` restricts to a projective cover;
+   $`M \to_0 A` on which the canonical surjection $`M \to_0 A \to M` restricts to a projective
+   cover;
 3. every semisimple left module has a projective cover;
 4. $`A` is semilocal and every nonzero left module has a maximal submodule;
 5. every flat left module ({name}`TauCeti.Module.BalancedFlat`) is projective;
@@ -53,10 +55,12 @@ The categorical theorem also characterizes left perfectness by equality of flat 
 dimensions; its ring form needs flat dimension of modules over a ring, which is not stated here.
 
 The modules are taken in the universe of $`A` because the categorical theorem concerns modules over
-{lean}`CategoryTheory.SingleObj Aᵐᵒᵖ` with values in the universe of its morphisms. The implication from 1 to 2 holds
-for left modules in any universe ({name}`TauCeti.IsLeftPerfectRing.exists_isProjectiveCover`).
+$`\operatorname{SingleObj}(A^{\mathrm{mop}})` with values in the universe of its morphisms. The
+implication from 1 to 2 holds for left modules in any universe
+({name}`TauCeti.IsLeftPerfectRing.exists_isProjectiveCover`).
 
-Each condition is translated across the equivalence {lean}`ModuleCat A ≌ TauCeti.ModCat (CategoryTheory.SingleObj Aᵐᵒᵖ)`:
+Each condition is translated across the equivalence
+$`\operatorname{ModuleCat}(A) \simeq \operatorname{ModCat}(\operatorname{SingleObj}(A^{\mathrm{mop}}))`:
 projective covers by {name}`CategoryTheory.Functor.hasProjectiveCover_obj_iff` and
 {name}`TauCeti.hasProjectiveCover_iff_exists_isProjectiveCover`, subobjects by
 {name}`CategoryTheory.Equivalence.submoduleOrderIsoSubobject` and
@@ -263,8 +267,8 @@ eventually stabilize; {lean}`A` has no infinite family of nonzero orthogonal ide
 nonzero right module has a nonzero socle; small filtered colimits preserve projective dimension
 $`\le n` for every $`n`; and small filtered colimits of projective left modules are projective.
 
-A projective cover of $`M` is written as a submodule $`P` of the free module $`M \to_0 A` on which the
-canonical surjection onto $`M` restricts to a projective cover. -/
+A projective cover of $`M` is written as a submodule $`P` of the free module $`M \to_0 A` on which
+the canonical surjection onto $`M` restricts to a projective cover. -/
 theorem isLeftPerfectRing_tfae :
     List.TFAE
       [IsLeftPerfectRing A,

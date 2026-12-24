@@ -9,6 +9,8 @@ public import TauCeti.CategoryTheory.Bicategory.Functor.Pi
 public import TauCeti.CategoryTheory.Sites.Descent.Action.Quotient.Basic
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
 
+set_option doc.verso true
+
 /-!
 # The quotient of a terminal object is a relative gerbe
 

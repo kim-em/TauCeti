@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong transformations from discrete presheaf pseudofunctors
@@ -15,12 +18,19 @@ A strong transformation out of the discrete pseudofunctor of a presheaf is descr
 its values at sections, their identifications at equal sections, and their comparison
 isomorphisms with restriction. Modifications are described by their components at sections.
 
-The declarations `objApp`, `objAppMap`, `objAppIso` and `modApp` provide these operations
-without requiring any groupoid object. For parallel morphisms of presheaves `s t : Q ⟶ P` and a
-strong transformation `h` out of the discrete pseudofunctor of `P`, a modification `h ∘ s ⟶ h ∘ t`
-is described by its components `cellApp` at the sections `r` of `Q`, or by the morphisms `arrowApp`
-when `r` is regarded as an arrow between given sections of `P`; `isoOfCells` builds an invertible
-modification from its components.
+The declarations {forward (full := CategoryTheory.Pseudofunctor.StrongTrans.objApp)}`objApp`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.objAppMap)}`objAppMap`,
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.objAppIso)}`objAppIso` and
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.modApp)}`modApp` provide these operations
+without requiring any groupoid object. For parallel morphisms of presheaves
+$`s t : Q \longrightarrow P` and a strong transformation $`h` out of the discrete pseudofunctor of
+$`P`, a modification $`h \circ s \longrightarrow h \circ t` is described by its components
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.cellApp)}`cellApp` at the sections $`r`
+of $`Q`, or by the morphisms
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.arrowApp)}`arrowApp` when $`r` is
+regarded as an arrow between given sections of $`P`;
+{forward (full := CategoryTheory.Pseudofunctor.StrongTrans.isoOfCells)}`isoOfCells` builds an
+invertible modification from its components.
 -/
 
 public noncomputable section
@@ -41,16 +51,16 @@ section Cell
 
 variable {P : Cᵒᵖ ⥤ Type w} (h : ofPresheaf.{w'} P ⟶ H) {a b c : LocallyDiscrete Cᵒᵖ}
 
-/-- The value of a strong transformation `h` out of the discrete pseudofunctor of `P` at a section
-`x` of `P`. -/
+/-- The value of a strong transformation {lean}`h` out of the discrete pseudofunctor of {lean}`P` at
+a section {lean}`x` of {lean}`P`. -/
 abbrev objApp (x : P.obj a.as) : H.obj a :=
   (h.app a).toFunctor.obj ((ofPresheaf.objEquiv a.as).symm x)
 
-/-- The identification of the values of `h` at equal sections. -/
+/-- The identification of the values of {lean}`h` at equal sections. -/
 def objAppMap {x y : P.obj a.as} (p : x = y) : objApp h x ⟶ objApp h y :=
   (h.app a).toFunctor.map (ofPresheaf.homMk (X := a.as) p)
 
-/-- The identification at `rfl` is the identity. -/
+/-- The identification at {name}`rfl` is the identity. -/
 @[simp]
 lemma objAppMap_rfl (x : P.obj a.as) : objAppMap h (rfl : x = x) = 𝟙 _ :=
   (congrArg (h.app a).toFunctor.map (Subsingleton.elim _ _)).trans
@@ -63,7 +73,7 @@ lemma objAppMap_trans {x y z : P.obj a.as} (p : x = y) (q : y = z) :
   subst p q
   simp
 
-/-- The identification of the values of `h` at equal sections, as an isomorphism. -/
+/-- The identification of the values of {lean}`h` at equal sections, as an isomorphism. -/
 @[expose, simps] def objAppMapIso {x y : P.obj a.as} (p : x = y) : objApp h x ≅ objApp h y where
   hom := objAppMap h p
   inv := objAppMap h p.symm
@@ -77,19 +87,22 @@ lemma map_eq_objAppMap {x y : P.obj a.as}
     (h.app a).toFunctor.map φ = objAppMap h (ofPresheaf.eq_of_hom (X := a.as) φ) :=
   congrArg (h.app a).toFunctor.map (Subsingleton.elim _ _)
 
-/-- The comparison of `h` with restriction, at a section `x`: the naturality isomorphism
-`naturalityObjIso` of `h` at the section of the discrete pseudofunctor given by `x`. -/
+/-- The comparison of {lean}`h` with restriction, at a section {lean}`x`: the naturality isomorphism
+{name}`naturalityObjIso` of {lean}`h` at the section of the discrete pseudofunctor given by
+{lean}`x`. -/
 def objAppIso (f : a ⟶ b) (x : P.obj a.as) :
     objApp h (P.map f.as x) ≅ (H.map f).toFunctor.obj (objApp h x) :=
   h.naturalityObjIso f ((ofPresheaf.objEquiv a.as).symm x)
 
-/-- The comparison `objAppIso` is the naturality isomorphism of `h` at the section `x`. -/
+/-- The comparison {name}`objAppIso` is the naturality isomorphism of {lean}`h` at the section
+{lean}`x`. -/
 lemma objAppIso_hom (f : a ⟶ b) (x : P.obj a.as) :
     (objAppIso h f x).hom =
       (h.naturality f).hom.toNatTrans.app ((ofPresheaf.objEquiv a.as).symm x) :=
   naturalityObjIso_hom h f _
 
-/-- The inverse of `objAppIso` is the inverse naturality isomorphism of `h` at the section `x`. -/
+/-- The inverse of {name}`objAppIso` is the inverse naturality isomorphism of {lean}`h` at the
+section {lean}`x`. -/
 lemma objAppIso_inv (f : a ⟶ b) (x : P.obj a.as) :
     (objAppIso h f x).inv =
       (h.naturality f).inv.toNatTrans.app ((ofPresheaf.objEquiv a.as).symm x) :=
@@ -103,7 +116,7 @@ lemma objAppMap_comp_objAppIso_hom (f : a ⟶ b) {x y : P.obj a.as} (p : x = y) 
   subst p
   simp
 
-/-- The unit coherence of `objAppIso`. -/
+/-- The unit coherence of {name}`objAppIso`. -/
 @[reassoc]
 lemma objAppIso_id_hom_comp_mapId (x : P.obj a.as) (p : P.map (𝟙 a : a ⟶ a).as x = x) :
     (objAppIso h (𝟙 a) x).hom ≫ (H.mapId a).hom.toNatTrans.app (objApp h x) = objAppMap h p := by
@@ -113,7 +126,7 @@ lemma objAppIso_id_hom_comp_mapId (x : P.obj a.as) (p : P.map (𝟙 a : a ⟶ a)
   rw [objAppIso_hom]
   exact this.trans (map_eq_objAppMap h _)
 
-/-- The composition coherence of `objAppIso`. -/
+/-- The composition coherence of {name}`objAppIso`. -/
 @[reassoc]
 lemma objAppIso_comp_hom_comp_mapComp (f : a ⟶ b) (g : b ⟶ c) (x : P.obj a.as)
     (p : P.map (f ≫ g).as x = P.map g.as (P.map f.as x)) :
@@ -128,8 +141,8 @@ lemma objAppIso_comp_hom_comp_mapComp (f : a ⟶ b) (g : b ⟶ c) (x : P.obj a.a
     ((Cat.Hom.toNatIso (H.mapComp f g)).inv_hom_id_app (objApp h x))).trans
       (congrArg (· ≫ _) (map_eq_objAppMap h _))
 
-/-- The comparison with restriction of the composite of `h` with the transformation induced by a
-morphism of presheaves. -/
+/-- The comparison with restriction of the composite of {lean}`h` with the transformation induced by
+a morphism of presheaves. -/
 lemma objAppIso_ofPresheafMap_comp_hom {Q : Cᵒᵖ ⥤ Type w} (q : Q ⟶ P) (f : a ⟶ b)
     (x : Q.obj a.as) :
     (objAppIso (ofPresheafMap.{w'} q ≫ h) f x).hom =
@@ -145,7 +158,7 @@ variable {P : Cᵒᵖ ⥤ Type w} {h h' : ofPresheaf.{w'} P ⟶ H} (m : h ⟶ h'
   {a b : LocallyDiscrete Cᵒᵖ}
 
 /-- The component of a modification between strong transformations out of the discrete
-pseudofunctor of `P` at a section of `P`. -/
+pseudofunctor of {lean}`P` at a section of {lean}`P`. -/
 abbrev modApp (x : P.obj a.as) : objApp h x ⟶ objApp h' x :=
   (m.as.app a).toNatTrans.app ((ofPresheaf.objEquiv a.as).symm x)
 
@@ -156,25 +169,26 @@ section Arrow
 variable {P Q : Cᵒᵖ ⥤ Type w} {s t : Q ⟶ P} {h : ofPresheaf.{w'} P ⟶ H}
   (β : ofPresheafMap.{w'} s ≫ h ⟶ ofPresheafMap.{w'} t ≫ h) {a b : LocallyDiscrete Cᵒᵖ}
 
-/-- The component of a modification `β : h ∘ s ⟶ h ∘ t` at a section `r` of `Q`, a morphism
-from `h (s r)` to `h (t r)`: the component `modApp β r`, with its source and target read as values
-of `h`. -/
+/-- The component of a modification $`\beta : h \circ s \longrightarrow h \circ t` at a section
+{lean}`r` of {lean}`Q`, a morphism from $`h(s(r))` to $`h(t(r))`: the component {lean}`modApp β r`,
+with its source and target read as values of {lean}`h`. -/
 def cellApp (r : Q.obj a.as) :
     objApp h (s.app a.as r) ⟶ objApp h (t.app a.as r) :=
   modApp β r
 
-/-- The definition of `cellApp`, whose body is not exposed. -/
+/-- The definition of {name}`cellApp`, whose body is not exposed. -/
 lemma cellApp_def (r : Q.obj a.as) :
     cellApp β r = (β.as.app a).toNatTrans.app ((ofPresheaf.objEquiv a.as).symm r) :=
   (rfl)
 
-/-- The morphism from `h x` to `h y` attached by a modification `β : h ∘ s ⟶ h ∘ t` to a
-section `r` of `Q` with `s r = x` and `t r = y`, regarded as an arrow from `x` to `y`. -/
+/-- The morphism from $`h(x)` to $`h(y)` attached by a modification
+$`\beta : h \circ s \longrightarrow h \circ t` to a section {lean}`r` of {lean}`Q` with $`s(r) = x`
+and $`t(r) = y`, regarded as an arrow from {lean}`x` to {lean}`y`. -/
 def arrowApp (r : Q.obj a.as) {x y : P.obj a.as} (hs : s.app a.as r = x)
     (ht : t.app a.as r = y) : objApp h x ⟶ objApp h y :=
   objAppMap h hs.symm ≫ cellApp β r ≫ objAppMap h ht
 
-/-- The definition of `arrowApp`, whose body is not exposed. -/
+/-- The definition of {name}`arrowApp`, whose body is not exposed. -/
 lemma arrowApp_def (r : Q.obj a.as) {x y : P.obj a.as} (hs : s.app a.as r = x)
     (ht : t.app a.as r = y) :
     arrowApp β r hs ht = objAppMap h hs.symm ≫ cellApp β r ≫ objAppMap h ht :=
@@ -193,7 +207,8 @@ instance isIso_arrowApp [IsIso β] (r : Q.obj a.as) {x y : P.obj a.as} (hs : s.a
   rw [arrowApp_def]
   infer_instance
 
-/-- Between the source and the target of `r` themselves, `arrowApp` is the component at `r`. -/
+/-- Between the source and the target of {lean}`r` themselves, {name}`arrowApp` is the component at
+{lean}`r`. -/
 @[simp]
 lemma arrowApp_rfl (r : Q.obj a.as) : arrowApp β r rfl rfl = cellApp β r := by
   simp [arrowApp]
@@ -205,14 +220,14 @@ lemma arrowApp_congr {r r' : Q.obj a.as} (hr : r = r') {x y : P.obj a.as}
   subst hr
   rfl
 
-/-- Identifications of the target are absorbed by `arrowApp`. -/
+/-- Identifications of the target are absorbed by {name}`arrowApp`. -/
 @[reassoc (attr := simp)]
 lemma arrowApp_comp_objAppMap (r : Q.obj a.as) {x y z : P.obj a.as}
     (hs : s.app a.as r = x) (ht : t.app a.as r = y) (p : y = z) :
     arrowApp β r hs ht ≫ objAppMap h p = arrowApp β r hs (ht.trans p) := by
   simp [arrowApp]
 
-/-- Identifications of the source are absorbed by `arrowApp`. -/
+/-- Identifications of the source are absorbed by {name}`arrowApp`. -/
 @[reassoc (attr := simp)]
 lemma objAppMap_comp_arrowApp (r : Q.obj a.as) {x y z : P.obj a.as}
     (hs : s.app a.as r = x) (ht : t.app a.as r = y) (p : z = x) :
@@ -232,7 +247,7 @@ lemma cellApp_map (f : a ⟶ b) (r : Q.obj a.as) :
   exact (congrArg (_ ≫ ·) (key t)).symm.trans <| hm.trans <|
     (congrArg (· ≫ _) (key s)).trans (Category.assoc _ _ _)
 
-/-- The morphisms `arrowApp` are compatible with restriction. -/
+/-- The morphisms {name}`arrowApp` are compatible with restriction. -/
 lemma arrowApp_map (f : a ⟶ b) (r : Q.obj a.as) {x y : P.obj a.as}
     (hs : s.app a.as r = x) (ht : t.app a.as r = y) :
     arrowApp β (a := b) (Q.map f.as r)
@@ -243,8 +258,8 @@ lemma arrowApp_map (f : a ⟶ b) (r : Q.obj a.as) {x y : P.obj a.as}
   subst hs ht
   simp [arrowApp, cellApp_map β f r]
 
-/-- Build an invertible modification `h ∘ s ≅ h ∘ t` from isomorphisms `h (s r) ≅ h (t r)` at the
-sections `r` of `Q` that are compatible with restriction. -/
+/-- Build an invertible modification $`h \circ s \cong h \circ t` from isomorphisms
+$`h(s(r)) \cong h(t(r))` at the sections $`r` of {lean}`Q` that are compatible with restriction. -/
 def isoOfCells (h : ofPresheaf.{w'} P ⟶ H)
     (cell : ∀ ⦃a : LocallyDiscrete Cᵒᵖ⦄ (r : Q.obj a.as),
       objApp h (s.app a.as r) ≅ objApp h (t.app a.as r))
@@ -280,7 +295,7 @@ def isoOfCells (h : ofPresheaf.{w'} P ⟶ H)
             (objAppIso_ofPresheafMap_comp_hom h s f (ofPresheaf.objEquiv _ r))).symm.trans <|
           congrArg (· ≫ _) (objAppIso_hom _ f (ofPresheaf.objEquiv _ r)))
 
-/-- The components of `isoOfCells` are the given isomorphisms. -/
+/-- The components of {name}`isoOfCells` are the given isomorphisms. -/
 @[simp]
 lemma cellApp_isoOfCells_hom (h : ofPresheaf.{w'} P ⟶ H)
     (cell : ∀ ⦃a : LocallyDiscrete Cᵒᵖ⦄ (r : Q.obj a.as),

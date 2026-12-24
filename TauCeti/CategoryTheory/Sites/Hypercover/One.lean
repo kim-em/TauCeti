@@ -7,30 +7,36 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Hypercover.One
 public import TauCeti.CategoryTheory.Sites.Hypercover.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Basic properties of `PreOneHypercover` and `OneHypercover`
+# Basic properties of {name (full := CategoryTheory.PreOneHypercover)}`PreOneHypercover` and
+{name (full := CategoryTheory.GrothendieckTopology.OneHypercover)}`OneHypercover`
 
-This file complements `Mathlib.CategoryTheory.Sites.Hypercover.One` by providing a pointwise
-extensionality lemma for pre-`1`-hypercovers sharing the same index types and injectivity of
-`OneHypercover.toPreOneHypercover`. It also pushes a pre-`1`-hypercover forward along a morphism
-of its apex, extending `PreZeroHypercover.pushforward`, and builds the Čech `1`-hypercover of a
-covering family whose pairwise pullbacks exist.
+This file complements {module}`Mathlib.CategoryTheory.Sites.Hypercover.One` by providing a pointwise
+extensionality lemma for pre-$`1`-hypercovers sharing the same index types and injectivity of
+{name (full := CategoryTheory.GrothendieckTopology.OneHypercover.toPreOneHypercover)}`OneHypercover.toPreOneHypercover`.
+It also pushes a pre-$`1`-hypercover forward along a morphism of its apex, extending
+{name (full := CategoryTheory.PreZeroHypercover.pushforward)}`PreZeroHypercover.pushforward`, and
+builds the Čech $`1`-hypercover of a covering family whose pairwise pullbacks exist.
 
 ## Main results
 
-* `CategoryTheory.PreOneHypercover.ext_sameIndex`: pointwise extensionality for two
-  `PreOneHypercover`s with equal index types `I₀` and `I₁`.
-* `CategoryTheory.GrothendieckTopology.OneHypercover.toPreOneHypercover_injective`: two
-  `J`-`1`-hypercovers with equal underlying pre-`1`-hypercovers are equal.
-* `CategoryTheory.PreOneHypercover.pushforward`: compose the augmentation with a morphism
-  `X ⟶ Y`, keeping the degree-one data.
-* `CategoryTheory.PreOneHypercover.isLimitMultiforkPushforwardEquiv`: along an isomorphism of
-  apices, the pushforward does not change whether the sheaf multifork is a limit.
-* `CategoryTheory.GrothendieckTopology.OneHypercover.pushforwardOfIso`: the pushforward of a
-  `1`-hypercover along an isomorphism of apices.
-* `CategoryTheory.PreZeroHypercover.toOneHypercover`: the Čech `1`-hypercover of a covering
-  pre-`0`-hypercover with pairwise pullbacks.
+* {forward}`CategoryTheory.PreOneHypercover.ext_sameIndex`: pointwise extensionality for two
+  {name (full := CategoryTheory.PreOneHypercover)}`PreOneHypercover`s with equal index types $`I_0`
+  and $`I_1`.
+* {forward}`CategoryTheory.GrothendieckTopology.OneHypercover.toPreOneHypercover_injective`: two
+  $`J`-$`1`-hypercovers with equal underlying pre-$`1`-hypercovers are equal.
+* {forward}`CategoryTheory.PreOneHypercover.pushforward`: compose the augmentation with a morphism
+  $`X \longrightarrow Y`, keeping the degree-one data.
+* {forward}`CategoryTheory.PreOneHypercover.isLimitMultiforkPushforwardEquiv`: along an isomorphism
+  of apices, the pushforward does not change whether the sheaf multifork is a limit.
+* {forward}`CategoryTheory.GrothendieckTopology.OneHypercover.pushforwardOfIso`: the pushforward of
+  a $`1`-hypercover along an isomorphism of apices.
+* {forward}`CategoryTheory.PreZeroHypercover.toOneHypercover`: the Čech $`1`-hypercover of a
+  covering pre-$`0`-hypercover with pairwise pullbacks.
 -/
 
 public section
@@ -39,8 +45,8 @@ universe w v u
 
 namespace CategoryTheory.PreOneHypercover
 
-/-- Pointwise extensionality for two `PreOneHypercover`s sharing the same index types `I₀` and
-`I₁`, discharging the commutativity field `w` by proof irrelevance. -/
+/-- Pointwise extensionality for two {name}`PreOneHypercover`s sharing the same index types
+{lean}`I₀` and {name}`I₁`, discharging the commutativity field {name}`w` by proof irrelevance. -/
 lemma ext_sameIndex {C : Type u} [Category.{v} C] {S : C}
     {I₀ : Type w} {X X' : I₀ → C} {f : ∀ i, X i ⟶ S} {f' : ∀ i, X' i ⟶ S}
     {I₁ : I₀ → I₀ → Type w}
@@ -69,7 +75,8 @@ end CategoryTheory.PreOneHypercover
 
 namespace CategoryTheory.GrothendieckTopology.OneHypercover
 
-/-- Two `J`-`1`-hypercovers of `S` with equal underlying pre-`1`-hypercovers are equal. -/
+/-- Two {lean}`J`-$`1`-hypercovers of {lean}`S` with equal underlying pre-$`1`-hypercovers are
+equal. -/
 lemma toPreOneHypercover_injective {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {S : C} :
     Function.Injective (toPreOneHypercover : J.OneHypercover.{w} S → PreOneHypercover.{w} S) :=
@@ -83,8 +90,8 @@ namespace CategoryTheory.PreOneHypercover
 
 variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
-/-- Compose the augmentation of a pre-`1`-hypercover with a morphism `f : X ⟶ Y`, keeping the
-degree-one data. This extends `PreZeroHypercover.pushforward`. -/
+/-- Compose the augmentation of a pre-$`1`-hypercover with a morphism $`f : X \longrightarrow Y`,
+keeping the degree-one data. This extends {name}`PreZeroHypercover.pushforward`. -/
 @[expose, simps toPreZeroHypercover I₁ Y p₁ p₂]
 def pushforward (f : X ⟶ Y) (E : PreOneHypercover.{w} X) : PreOneHypercover.{w} Y where
   toPreZeroHypercover := E.toPreZeroHypercover.pushforward f
@@ -96,7 +103,7 @@ def pushforward (f : X ⟶ Y) (E : PreOneHypercover.{w} X) : PreOneHypercover.{w
 
 variable (E : PreOneHypercover.{w} X)
 
-/-- The augmentation of the pushforward is the original augmentation followed by `f`. -/
+/-- The augmentation of the pushforward is the original augmentation followed by {lean}`f`. -/
 @[simp]
 lemma pushforward_f (f : X ⟶ Y) (i : (E.pushforward f).I₀) :
     (E.pushforward f).f i = E.f i ≫ f :=
@@ -121,8 +128,8 @@ lemma sieve₁_pushforward (f : X ⟶ Y) {i₁ i₂ : (E.pushforward f).I₀} {W
     (E.pushforward f).sieve₁ p₁ p₂ = E.sieve₁ (i₁ := i₁) (i₂ := i₂) p₁ p₂ :=
   rfl
 
-/-- Along an isomorphism `e : X ≅ Y`, the sheaf multifork of the pushforward is a limit exactly
-when the sheaf multifork of `E` is one. -/
+/-- Along an isomorphism $`e : X \cong Y`, the sheaf multifork of the pushforward is a limit exactly
+when the sheaf multifork of {lean}`E` is one. -/
 def isLimitMultiforkPushforwardEquiv {A : Type*} [Category* A] (e : X ≅ Y) (P : Cᵒᵖ ⥤ A) :
     IsLimit ((E.pushforward e.hom).multifork P) ≃ IsLimit (E.multifork P) :=
   -- The legs are `P.map (E.f i ≫ e.hom).op` and `P.map (E.f i).op`, and both multiforks share
@@ -135,7 +142,7 @@ namespace CategoryTheory.GrothendieckTopology.OneHypercover
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {X Y : C}
 
-/-- The pushforward of a `1`-hypercover along an isomorphism `e : X ≅ Y` of its apex. -/
+/-- The pushforward of a $`1`-hypercover along an isomorphism $`e : X \cong Y` of its apex. -/
 @[expose, simps toPreOneHypercover]
 def pushforwardOfIso (E : J.OneHypercover.{w} X) (e : X ≅ Y) : J.OneHypercover.{w} Y where
   toPreOneHypercover := E.toPreOneHypercover.pushforward e.hom
@@ -154,9 +161,9 @@ namespace CategoryTheory.PreZeroHypercover
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {X : C}
 
-/-- The Čech `1`-hypercover of a covering pre-`0`-hypercover whose pairwise pullbacks exist:
+/-- The Čech $`1`-hypercover of a covering pre-$`0`-hypercover whose pairwise pullbacks exist:
 the degree-one objects are the pairwise pullbacks themselves. This is the
-Grothendieck-topology form of `Precoverage.ZeroHypercover.toOneHypercover`. -/
+Grothendieck-topology form of {name}`Precoverage.ZeroHypercover.toOneHypercover`. -/
 @[expose, simps! toPreOneHypercover]
 noncomputable def toOneHypercover (E : PreZeroHypercover.{w} X) [E.HasPullbacks]
     (hE : E.sieve₀ ∈ J X) : J.OneHypercover.{w} X :=

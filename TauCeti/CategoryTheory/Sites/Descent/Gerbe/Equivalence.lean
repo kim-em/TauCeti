@@ -8,40 +8,57 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.BandedMorphism.BandEquivalence
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.HomSheaf
 public import TauCeti.CategoryTheory.Sites.Descent.RelativeGerbe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band-preserving morphisms of gerbes are equivalences
 
-Let `F` and `G` be gerbes on a site `(C, J)` banded by the same sheaf `A` of abelian groups, and let
-`η : F ⟶ G` be a band-preserving strong transformation. Its component functors are fully faithful
-(`BandedMorphism.fullyFaithful`). They are also essentially surjective (`BandedMorphism.essSurj`):
-an object `z` of `G` over `U` is, along the arrows of a covering sieve, isomorphic to images of
-objects of `F`, because `F` has objects locally and any two objects of `G` are locally isomorphic;
-full faithfulness lifts the descent datum of `z` to a descent datum for `F`, which descends since
-`F` is a stack, and the image of the descended object is isomorphic to `z` since `G` is a prestack
-(`StrongTrans.essSurj_of_isLocallyEssSurj`).
+Let $`F` and $`G` be gerbes on a site $`(C, J)` banded by the same sheaf $`A` of abelian groups, and
+let $`\eta : F \longrightarrow G` be a band-preserving strong transformation. Its component functors
+are fully faithful
+({name (full := CategoryTheory.Pseudofunctor.BandedMorphism.fullyFaithful)}`BandedMorphism.fullyFaithful`).
+They are also essentially surjective
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.essSurj)}`BandedMorphism.essSurj`):
+an object $`z` of $`G` over $`U` is, along the arrows of a covering sieve, isomorphic to images of
+objects of $`F`, because $`F` has objects locally and any two objects of $`G` are locally
+isomorphic; full faithfulness lifts the descent datum of $`z` to a descent datum for $`F`, which
+descends since $`F` is a stack, and the image of the descended object is isomorphic to $`z` since
+$`G` is a prestack
+({name (full := CategoryTheory.Pseudofunctor.StrongTrans.essSurj_of_isLocallyEssSurj)}`StrongTrans.essSurj_of_isLocallyEssSurj`).
 
-So every component functor is an equivalence of categories (`BandedMorphism.isEquivalence`), and
-`η` is an equivalence in the bicategory of pseudofunctors (`BandedMorphism.equivalence`), whose
-inverse has the chosen quasi-inverses of the components of `η` as components and whose unit and
-counit have their units and counits as components (`StrongTrans.equivalenceOfIsEquivalence`). The
-inverse is band-preserving (`BandedMorphism.bandPreserving_equivalence_inv`), by
-`GerbeBandEquivalence.inverse_preserving`. This is Olsson, Lemma 31.3.
+So every component functor is an equivalence of categories
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isEquivalence)}`BandedMorphism.isEquivalence`),
+and $`\eta` is an equivalence in the bicategory of pseudofunctors
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.equivalence)}`BandedMorphism.equivalence`),
+whose inverse has the chosen quasi-inverses of the components of $`\eta` as components and whose
+unit and counit have their units and counits as components
+({name (full := CategoryTheory.Pseudofunctor.StrongTrans.equivalenceOfIsEquivalence)}`StrongTrans.equivalenceOfIsEquivalence`).
+The inverse is band-preserving
+({forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.bandPreserving_equivalence_inv)}`BandedMorphism.bandPreserving_equivalence_inv`),
+by
+{name (full := CategoryTheory.Pseudofunctor.GerbeBandEquivalence.inverse_preserving)}`GerbeBandEquivalence.inverse_preserving`.
+This is Olsson, Lemma 31.3.
 
 ## Main declarations
 
-In the namespace `CategoryTheory.Pseudofunctor.BandedMorphism`:
+In the namespace {forward}`CategoryTheory.Pseudofunctor.BandedMorphism`:
 
-* `essSurj`, `isEquivalence`: the component functors of a band-preserving morphism of gerbes are
-  essentially surjective, hence equivalences of categories.
-* `equivalence`: a band-preserving morphism of gerbes is an equivalence of pseudofunctors, with
-  `equivalence_hom`.
-* `bandPreserving_equivalence_inv`: its inverse is band-preserving.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.essSurj)}`essSurj`,
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.isEquivalence)}`isEquivalence`: the
+  component functors of a band-preserving morphism of gerbes are essentially surjective, hence
+  equivalences of categories.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.equivalence)}`equivalence`: a
+  band-preserving morphism of gerbes is an equivalence of pseudofunctors, with
+  {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.equivalence_hom)}`equivalence_hom`.
+* {forward (full := CategoryTheory.Pseudofunctor.BandedMorphism.bandPreserving_equivalence_inv)}`bandPreserving_equivalence_inv`:
+  its inverse is band-preserving.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Lemma 31.3
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Lemma 31.3
 -/
 
 public section
@@ -59,7 +76,7 @@ variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
   [F.IsGerbe J] [G.IsGerbe J]
 
 include bF bG in
-/-- **Essential surjectivity.** The component functors of a band-preserving morphism of gerbes are
+/-- *Essential surjectivity.* The component functors of a band-preserving morphism of gerbes are
 essentially surjective (Olsson, Lemma 31.3). -/
 theorem essSurj (U : C) : (η.app (.mk (op U))).toFunctor.EssSurj :=
   -- A morphism of gerbes is locally essentially surjective: over a covering sieve on which `F`
@@ -85,10 +102,10 @@ theorem isEquivalence (U : C) : (η.app (.mk (op U))).toFunctor.IsEquivalence :=
   have := essSurj bF bG η U
   { }
 
-/-- **A band-preserving morphism of gerbes is an equivalence** of pseudofunctors (Olsson,
+/-- *A band-preserving morphism of gerbes is an equivalence* of pseudofunctors (Olsson,
 Lemma 31.3). The components of its inverse are the chosen quasi-inverses of the components of
-`η`, and the components of its unit and counit are their units and counits
-(`StrongTrans.equivalenceOfIsEquivalence`). -/
+{lean}`η`, and the components of its unit and counit are their units and counits
+({name}`StrongTrans.equivalenceOfIsEquivalence`). -/
 noncomputable def equivalence : Bicategory.Equivalence F G :=
   have (a : LocallyDiscrete Cᵒᵖ) : (η.app a).toFunctor.IsEquivalence := isEquivalence bF bG η _
   η.equivalenceOfIsEquivalence
@@ -99,7 +116,7 @@ transformation. -/
 theorem equivalence_hom : (equivalence bF bG η).hom = η :=
   (rfl)
 
-/-- **The inverse of a band-preserving morphism of gerbes preserves the band.** -/
+/-- *The inverse of a band-preserving morphism of gerbes preserves the band.* -/
 instance bandPreserving_equivalence_inv : BandPreserving bG bF (equivalence bF bG η).inv :=
   have (U : C) : (η.app (.mk (op U))).toFunctor.IsEquivalence := isEquivalence bF bG η U
   -- The components of the inverse are the quasi-inverses of the components of `η`

@@ -8,23 +8,26 @@ module
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
 public import TauCeti.CategoryTheory.Sites.Descent.GroupoidObject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong transformations to the pseudofunctor of a groupoid object
 
-Let `G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category `C`, and
-let `GroupoidObject.toPseudofunctor G` be the pseudofunctor `U ↦ (X(U), R(U))` of its groupoids of
-sections. All its coherence isomorphisms are identity arrows, that is, their underlying sections of
-`R` are of the form `e x`. This file uses this to build strong transformations to it from functors
-between the fibres that commute strictly with restriction, and applies it to the inclusion of the
-objects.
+Let $`G = (X, R, s, t, e, c, i)` be a groupoid object in presheaves of sets on a category $`C`, and
+let {name}`TauCeti.CategoryTheory.GroupoidObject.toPseudofunctor` of $`G` be the pseudofunctor
+$`U \mapsto (X(U), R(U))` of its groupoids of sections. All its coherence isomorphisms are identity
+arrows, that is, their underlying sections of $`R` are of the form $`e(x)`. This file uses this to
+build strong transformations to it from functors between the fibres that commute strictly with
+restriction, and applies it to the inclusion of the objects.
 
 ## Main declarations
 
-* `TauCeti.CategoryTheory.GroupoidObject.strongTransMk`: the strong transformation to the
-  pseudofunctor of `G` given by functors that commute strictly with restriction.
-* `TauCeti.CategoryTheory.GroupoidObject.ofObjects G`: the strong transformation from the discrete
-  pseudofunctor of `X` to the pseudofunctor of `G`, the identity on objects.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.strongTransMk`: the strong transformation to the
+  pseudofunctor of $`G` given by functors that commute strictly with restriction.
+* {forward}`TauCeti.CategoryTheory.GroupoidObject.ofObjects` of $`G`: the strong transformation from
+  the discrete pseudofunctor of $`X` to the pseudofunctor of $`G`, the identity on objects.
 
 ## References
 
@@ -42,7 +45,7 @@ namespace TauCeti.CategoryTheory.GroupoidObject
 
 variable {C : Type u} [Category.{v} C] {G : GroupoidObject.{w} C}
 
-/-- The unit comparisons of the pseudofunctor of `G` are identity arrows. -/
+/-- The unit comparisons of the pseudofunctor of {lean}`G` are identity arrows. -/
 @[simp]
 lemma toPseudofunctor_mapId_hom_app_arr {a : LocallyDiscrete Cᵒᵖ}
     (x : (toPseudofunctor.{w'} G).obj a) :
@@ -51,7 +54,7 @@ lemma toPseudofunctor_mapId_hom_app_arr {a : LocallyDiscrete Cᵒᵖ}
   rw [toPseudofunctor_mapId, eqToIso.hom]
   exact (congrArg Fiber.Hom.arr (Cat.eqToHom_app _ _ _ x)).trans (toPseudofunctor_eqToHom_arr _)
 
-/-- The composition comparisons of the pseudofunctor of `G` are identity arrows. -/
+/-- The composition comparisons of the pseudofunctor of {lean}`G` are identity arrows. -/
 @[simp]
 lemma toPseudofunctor_mapComp_hom_app_arr {a b c : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (g : b ⟶ c)
     (x : (toPseudofunctor.{w'} G).obj a) :
@@ -72,7 +75,7 @@ lemma toPseudofunctor_comp_arr_of_right {a : LocallyDiscrete Cᵒᵖ}
     (hψ : ψ.arr = G.e.app a.as y.as) : (φ ≫ ψ).arr = φ.arr := by
   simp [hψ]
 
-/-- The source and target of an identity arrow have the same underlying section of `X`. -/
+/-- The source and target of an identity arrow have the same underlying section of {name}`X`. -/
 lemma as_eq_of_arr_eq {a : LocallyDiscrete Cᵒᵖ} {x y : (toPseudofunctor.{w'} G).obj a} {φ : x ⟶ y}
     (hφ : φ.arr = G.e.app a.as x.as) : x.as = y.as := by
   rw [← φ.t_arr, hφ, G.t_e]
@@ -100,7 +103,7 @@ private lemma strongTransMk_obj_eq {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
       ((toPseudofunctor.{w'} G).map f).toFunctor.obj ((app a).obj M) :=
   Fiber.ext ((hobj f M).trans (toPseudofunctor_map_obj_as f ((app a).obj M)).symm)
 
-/-- The naturality isomorphisms of `strongTransMk`: identities between equal objects. -/
+/-- The naturality isomorphisms of {forward}`strongTransMk`: identities between equal objects. -/
 def strongTransMkNatIso {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) :
     (F.map f).toFunctor ⋙ app b ≅ app a ⋙ ((toPseudofunctor.{w'} G).map f).toFunctor :=
   NatIso.ofComponents (fun M ↦ eqToIso (strongTransMk_obj_eq app hobj f M)) (fun {M N} φ ↦
@@ -110,7 +113,7 @@ def strongTransMkNatIso {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) :
           (toPseudofunctor_comp_arr_of_left _ (toPseudofunctor_eqToHom_arr
             (strongTransMk_obj_eq app hobj f M))).symm)
 
-/-- The naturality isomorphisms used in `strongTransMk` are identity arrows. -/
+/-- The naturality isomorphisms used in {forward}`strongTransMk` are identity arrows. -/
 lemma strongTransMkNatIso_hom_app_arr {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (M : F.obj a) :
     ((strongTransMkNatIso app hobj hmap f).hom.app M).arr =
       G.e.app b.as ((app b).obj ((F.map f).toFunctor.obj M)).as :=
@@ -123,9 +126,9 @@ variable (hid : ∀ ⦃a : LocallyDiscrete Cᵒᵖ⦄ (M : F.obj a),
     ((app c).map ((F.mapComp f g).hom.toNatTrans.app M)).arr =
       G.e.app c.as ((app c).obj ((F.map (f ≫ g)).toFunctor.obj M)).as)
 
-/-- Build a strong transformation to the pseudofunctor of `G` from functors between the fibres that
-commute strictly with restriction, on objects and on morphisms, and send the comparison isomorphisms
-of the source to identity arrows. Its naturality isomorphisms are identity arrows. -/
+/-- Build a strong transformation to the pseudofunctor of {lean}`G` from functors between the fibres
+that commute strictly with restriction, on objects and on morphisms, and send the comparison
+isomorphisms of the source to identity arrows. Its naturality isomorphisms are identity arrows. -/
 -- The body is exposed so that the component formulas below typecheck.
 @[expose] def strongTransMk : F ⟶ toPseudofunctor.{w'} G where
   app a := (app a).toCatHom
@@ -153,13 +156,13 @@ of the source to identity arrows. Its naturality isomorphisms are identity arrow
                 (strongTransMkNatIso_hom_app_arr app hobj hmap g _).trans <|
                   congrArg _ (as_eq_of_arr_eq (hcomp f g M)).symm
 
-/-- The components of `strongTransMk` are the given functors. -/
+/-- The components of {name}`strongTransMk` are the given functors. -/
 @[simp]
 lemma strongTransMk_app_toFunctor (a : LocallyDiscrete Cᵒᵖ) :
     ((strongTransMk app hobj hmap hid hcomp).app a).toFunctor = app a :=
   (rfl)
 
-/-- The naturality isomorphisms of `strongTransMk` are identity arrows. -/
+/-- The naturality isomorphisms of {name}`strongTransMk` are identity arrows. -/
 @[simp]
 lemma strongTransMk_naturality_hom_toNatTrans_app_arr {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
     (M : F.obj a) :
@@ -170,8 +173,8 @@ lemma strongTransMk_naturality_hom_toNatTrans_app_arr {a b : LocallyDiscrete C�
 end StrongTransMk
 
 variable (G) in
-/-- The functor from the discrete category on the sections of `X` over `U` to the groupoid of
-sections of `G` over `U`, the identity on objects. -/
+/-- The functor from the discrete category on the sections of {name}`X` over $`U` to the groupoid of
+sections of {lean}`G` over $`U`, the identity on objects. -/
 @[expose] def ofObjectsFunctor (a : LocallyDiscrete Cᵒᵖ) :
     (ofPresheaf.{w'} G.X).obj a ⥤ (toPseudofunctor.{w'} G).obj a where
   obj M := ⟨ofPresheaf.objEquiv a.as M⟩
@@ -179,7 +182,7 @@ sections of `G` over `U`, the identity on objects. -/
   map_id _ := rfl
   map_comp _ _ := (eqToHom_trans _ _).symm
 
-/-- The functor `ofObjectsFunctor` sends morphisms to identity arrows. -/
+/-- The functor {name}`ofObjectsFunctor` sends morphisms to identity arrows. -/
 @[simp]
 lemma ofObjectsFunctor_map_arr {a : LocallyDiscrete Cᵒᵖ} {M N : (ofPresheaf.{w'} G.X).obj a}
     (φ : M ⟶ N) :
@@ -187,8 +190,9 @@ lemma ofObjectsFunctor_map_arr {a : LocallyDiscrete Cᵒᵖ} {M N : (ofPresheaf.
   toPseudofunctor_eqToHom_arr (congrArg Fiber.mk (ofPresheaf.eq_of_hom (X := a.as) φ))
 
 variable (G) in
-/-- The strong transformation from the discrete pseudofunctor of the presheaf of objects `X` to the
-pseudofunctor of `G`. It is the identity on objects and sends every morphism to an identity. -/
+/-- The strong transformation from the discrete pseudofunctor of the presheaf of objects {name}`X`
+to the pseudofunctor of {lean}`G`. It is the identity on objects and sends every morphism to an
+identity. -/
 @[expose] def ofObjects : ofPresheaf.{w'} G.X ⟶ toPseudofunctor.{w'} G :=
   strongTransMk (ofObjectsFunctor G) (fun _ _ _ _ ↦ rfl)
     (fun _ _ f _ _ φ ↦ (ofObjectsFunctor_map_arr _).trans <|
@@ -196,14 +200,14 @@ pseudofunctor of `G`. It is the identity on objects and sends every morphism to 
         (congrArg (G.R.map f.as) (ofObjectsFunctor_map_arr φ).symm))
     (fun _ _ ↦ ofObjectsFunctor_map_arr _) (fun _ _ _ _ _ _ ↦ ofObjectsFunctor_map_arr _)
 
-/-- The naturality isomorphisms of `ofObjects` are identity arrows. -/
+/-- The naturality isomorphisms of {name}`ofObjects` are identity arrows. -/
 lemma ofObjects_naturality_hom_app_arr {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b)
     (x : (ofPresheaf.{w'} G.X).obj a) :
     (((ofObjects G).naturality f).hom.toNatTrans.app x).arr =
       G.e.app b.as (G.X.map f.as (ofPresheaf.objEquiv a.as x)) :=
   strongTransMk_naturality_hom_toNatTrans_app_arr _ _ _ _ _ f x
 
-/-- The naturality isomorphisms of `ofPresheafMap q ≫ ofObjects G` are identity arrows. -/
+/-- The naturality isomorphisms of {lean}`ofPresheafMap q ≫ ofObjects G` are identity arrows. -/
 lemma ofPresheafMap_comp_ofObjects_naturality_hom_app_arr {Q : Cᵒᵖ ⥤ Type w} (q : Q ⟶ G.X)
     {a b : LocallyDiscrete Cᵒᵖ} (f : a ⟶ b) (r : (ofPresheaf.{w'} Q).obj a) :
     (((ofPresheafMap.{w'} q ≫ ofObjects G).naturality f).hom.toNatTrans.app r).arr =

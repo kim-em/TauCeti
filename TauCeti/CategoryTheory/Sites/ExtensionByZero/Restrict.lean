@@ -9,26 +9,30 @@ public import Mathlib.CategoryTheory.Adjunction.Triple
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting an extension by zero
 
-Let `U` be a subterminal object of a site. Suppose restriction to `Over U` has a left adjoint
-(extension by zero), and presheaves on `Over U` have pointwise right Kan extensions along
-`(Over.forget U).op`. Then restricting the extension by zero of a sheaf recovers it.
-The unit of the adjunction is an isomorphism
-(`TauCeti.CategoryTheory.SheafExtensionByZero.isIso_sheafAdjunctionContinuous_unit`),
-so extension by zero is fully faithful.
+Let $`U` be a subterminal object of a site. Suppose restriction to {name}`CategoryTheory.Over` $`U`
+has a left adjoint (extension by zero), and presheaves on {name}`CategoryTheory.Over` $`U` have
+pointwise right Kan extensions along the opposite of {name}`CategoryTheory.Over.forget` $`U`. Then
+restricting the extension by zero of a sheaf recovers it. The unit of the adjunction is an
+isomorphism
+({forward}`TauCeti.CategoryTheory.SheafExtensionByZero.isIso_sheafAdjunctionContinuous_unit`), so
+extension by zero is fully faithful.
 
-For example, let the site be a preordered set with binary infima, such as the open subsets
-of a topological space. The left adjoint exists when the coefficients have an initial object
-and admit sheafification on the ambient site. The right Kan extension at `V` is evaluation
-at `V ⊓ U`. For these instances see `TauCeti.CategoryTheory.Comma.Over.KanExtension` and
-`TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic`.
+For example, let the site be a preordered set with binary infima, such as the open subsets of a
+topological space. The left adjoint exists when the coefficients have an initial object and admit
+sheafification on the ambient site. The right Kan extension at $`V` is evaluation at $`V \sqcap U`.
+For these instances see {module -checked}`TauCeti.CategoryTheory.Comma.Over.KanExtension` and
+{module -checked}`TauCeti.CategoryTheory.Sites.ExtensionByZero.Basic`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.19.
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.19.
 -/
 
 public section
@@ -46,9 +50,9 @@ variable {C : Type u} [Category* C] (U : C) [(Over.forget U).Full]
   [(J.overPullback D U).IsRightAdjoint]
   [∀ F : (Over U)ᵒᵖ ⥤ D, (Over.forget U).op.HasPointwiseRightKanExtension F]
 
-/-- **Restricting the extension by zero of a sheaf recovers it.** The unit `F ⟶ (j_! F)|_U` of the
-adjunction between extension by zero and restriction to `Over U` is an isomorphism, so extension by
-zero of sheaves is fully faithful. -/
+/-- *Restricting the extension by zero of a sheaf recovers it.* The unit $`F \to (j_! F)|_U` of the
+adjunction between extension by zero and restriction to {lean}`Over U` is an isomorphism, so
+extension by zero of sheaves is fully faithful. -/
 instance isIso_sheafAdjunctionContinuous_unit :
     IsIso ((Over.forget U).sheafAdjunctionContinuous D (J.over U) J).unit := by
   refine (Adjunction.Triple.isIso_unit_iff_isIso_counit

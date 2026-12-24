@@ -8,25 +8,37 @@ module
 public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import TauCeti.CategoryTheory.Sites.Descent.LocallyFullyFaithful
 public import TauCeti.CategoryTheory.Sites.LocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presheaf of local isomorphisms
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `M`, `N` objects of its fibre over `U`.
-The presheaf `Isom(M, N)` on `Over U`, whose sections over `f : V ⟶ U` are the isomorphisms
-`f^* M ≅ f^* N`, is a subpresheaf of Mathlib's presheaf of morphisms `F.presheafHom M N`
-(`Pseudofunctor.isomSubfunctor`). It is a sheaf when `F` is a prestack, as a morphism which is
-locally an isomorphism is one.
+Let $`F \colon \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` be a pseudofunctor
+and $`M`, $`N` objects of its fibre over $`U`. The presheaf $`\operatorname{Isom}(M, N)` on
+$`\operatorname{Over}(U)`, whose sections over $`f : V \longrightarrow U` are the isomorphisms
+$`f^* M \cong f^* N`, is a subpresheaf of Mathlib's presheaf of morphisms
+{name}`CategoryTheory.Pseudofunctor.presheafHom` of $`F`, $`M` and $`N`
+({forward (full := CategoryTheory.Pseudofunctor.isomSubfunctor)}`Pseudofunctor.isomSubfunctor`). It
+is a sheaf when $`F` is a prestack, as a morphism which is locally an isomorphism is one.
 
-A locally fully faithful strong transformation `η : F ⟶ G` into a prestack exhibits
-`Isom(η M, η N)` as the sheafification of `Isom(M, N)` (`StrongTrans.sheafifyIsomIso`).
+A locally fully faithful strong transformation $`\eta : F \longrightarrow G` into a prestack
+exhibits $`\operatorname{Isom}(\eta M, \eta N)` as the sheafification of
+$`\operatorname{Isom}(M, N)`
+({forward (full := CategoryTheory.Pseudofunctor.StrongTrans.sheafifyIsomIso)}`StrongTrans.sheafifyIsomIso`).
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.isomSubfunctor`: the presheaf `Isom(M, N)`, with
-  `isomSubfunctorObjEquiv` for its sections and `isSheaf_isomSubfunctor` for a prestack.
-* `CategoryTheory.Pseudofunctor.StrongTrans.isomMap`: the morphism `Isom(M, N) ⟶ Isom(η M, η N)`.
-* `CategoryTheory.Pseudofunctor.StrongTrans.sheafifyIsomIso`: the comparison with the
+* {forward}`CategoryTheory.Pseudofunctor.isomSubfunctor`: the presheaf $`\operatorname{Isom}(M, N)`,
+  with
+  {forward (full := CategoryTheory.Pseudofunctor.isomSubfunctorObjEquiv)}`isomSubfunctorObjEquiv`
+  for its sections and
+  {forward (full := CategoryTheory.Pseudofunctor.isSheaf_isomSubfunctor)}`isSheaf_isomSubfunctor`
+  for a prestack.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.isomMap`: the morphism
+  $`\operatorname{Isom}(M, N) \longrightarrow \operatorname{Isom}(\eta M, \eta N)`.
+* {forward}`CategoryTheory.Pseudofunctor.StrongTrans.sheafifyIsomIso`: the comparison with the
   sheafification.
 
 ## References
@@ -46,8 +58,9 @@ open LocallyDiscreteOpToCat
 
 variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}) {U : C}
 
-/-- The subpresheaf `Isom(M, N)` of the presheaf of morphisms `F.presheafHom M N`, whose sections
-over `f : V ⟶ U` are the isomorphisms `f^* M ⟶ f^* N`. -/
+/-- The subpresheaf $`\operatorname{Isom}(M, N)` of the presheaf of morphisms
+{lean}`F.presheafHom M N`, whose sections over $`f : V \longrightarrow U` are the isomorphisms
+$`f^* M \longrightarrow f^* N`. -/
 def isomSubfunctor (M N : F.obj (.mk (op U))) : Subfunctor (F.presheafHom M N) where
   obj _ := {φ | IsIso φ}
   map {T T'} g φ hφ := by
@@ -60,7 +73,8 @@ lemma mem_isomSubfunctor_obj_iff {M N : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
       (F.map T.unop.hom.op.toLoc).toFunctor.obj N) :
     φ ∈ (F.isomSubfunctor M N).obj T ↔ IsIso φ := Iff.rfl
 
-/-- The sections of `Isom(M, N)` over `f : V ⟶ U` are the isomorphisms `f^* M ≅ f^* N`. -/
+/-- The sections of $`\operatorname{Isom}(M, N)` over $`f : V \longrightarrow U` are the
+isomorphisms $`f^* M \cong f^* N`. -/
 noncomputable def isomSubfunctorObjEquiv (M N : F.obj (.mk (op U))) (T : (Over U)ᵒᵖ) :
     (F.isomSubfunctor M N).toFunctor.obj T ≃
       ((F.map T.unop.hom.op.toLoc).toFunctor.obj M ≅
@@ -81,8 +95,8 @@ lemma coe_isomSubfunctorObjEquiv_symm_apply (M N : F.obj (.mk (op U))) (T : (Ove
       (F.map T.unop.hom.op.toLoc).toFunctor.obj N) :
     dsimp% ((F.isomSubfunctorObjEquiv M N T).symm e).val = e.hom := (rfl)
 
-/-- Restricting a section of `Isom(M, N)` along `g : T ⟶ T'` pulls its isomorphism back along
-`g`. -/
+/-- Restricting a section of $`\operatorname{Isom}(M, N)` along $`g : T \longrightarrow T'` pulls
+its isomorphism back along {lean}`g`. -/
 lemma isomSubfunctorObjEquiv_map_hom (M N : F.obj (.mk (op U))) {T T' : Over U} (g : T ⟶ T')
     (φ : (F.isomSubfunctor M N).toFunctor.obj (op T')) :
     (F.isomSubfunctorObjEquiv M N (op T) ((F.isomSubfunctor M N).toFunctor.map g.op φ)).hom =
@@ -91,7 +105,7 @@ lemma isomSubfunctorObjEquiv_map_hom (M N : F.obj (.mk (op U))) {T T' : Over U} 
   -- The restriction maps of `F.presheafHom M N` are `pullHom` by definition.
   (rfl)
 
-/-- The presheaf `Isom(M, N)` of a prestack is a sheaf. -/
+/-- The presheaf $`\operatorname{Isom}(M, N)` of a prestack is a sheaf. -/
 lemma isSheaf_isomSubfunctor (J : GrothendieckTopology C) [F.IsPrestack J]
     (M N : F.obj (.mk (op U))) : Presheaf.IsSheaf (J.over U) (F.isomSubfunctor M N).toFunctor := by
   refine (isSheaf_iff_isSheaf_of_type _ _).2 ((Subfunctor.isSheaf_iff _
@@ -104,7 +118,8 @@ namespace StrongTrans
 variable {F} {G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} (η : StrongTrans F G)
   (M N : F.obj (.mk (op U)))
 
-/-- The morphism `Isom(M, N) ⟶ Isom(η M, η N)` induced by a strong transformation `η`. -/
+/-- The morphism $`\operatorname{Isom}(M, N) \longrightarrow \operatorname{Isom}(\eta M, \eta N)`
+induced by a strong transformation {lean}`η`. -/
 def isomMap : (F.isomSubfunctor M N).toFunctor ⟶
     (G.isomSubfunctor ((η.app (.mk (op U))).toFunctor.obj M)
       ((η.app (.mk (op U))).toFunctor.obj N)).toFunctor :=
@@ -190,8 +205,9 @@ instance isLocallySurjective_isomMap [η.IsLocallyFull J] [η.IsLocallyFaithful 
 
 variable [G.IsPrestack J] [HasWeakSheafify (J.over U) (Type v')]
 
-/-- The morphism from the sheafification of `Isom(M, N)` to the sheaf `Isom(η M, η N)` induced by a
-locally fully faithful strong transformation `η` into a prestack is an isomorphism. -/
+/-- The morphism from the sheafification of $`\operatorname{Isom}(M, N)` to the sheaf
+$`\operatorname{Isom}(\eta M, \eta N)` induced by a locally fully faithful strong transformation
+{lean}`η` into a prestack is an isomorphism. -/
 instance isIso_sheafifyLift_isomMap [η.IsLocallyFull J] [η.IsLocallyFaithful J] :
     IsIso (sheafifyLift (J.over U) (η.isomMap M N) (G.isSheaf_isomSubfunctor J _ _)) := by
   let φ : (presheafToSheaf (J.over U) _).obj (F.isomSubfunctor M N).toFunctor ⟶
@@ -205,15 +221,15 @@ instance isIso_sheafifyLift_isomMap [η.IsLocallyFull J] [η.IsLocallyFaithful J
   -- `(sheafToPresheaf _ _).map φ` is `φ.hom`, which is the `sheafifyLift` above by definition.
   exact inferInstanceAs (IsIso ((sheafToPresheaf (J.over U) _).map φ))
 
-/-- A locally fully faithful strong transformation `η` into a prestack exhibits `Isom(η M, η N)` as
-the sheafification of `Isom(M, N)`. -/
+/-- A locally fully faithful strong transformation {lean}`η` into a prestack exhibits
+$`\operatorname{Isom}(\eta M, \eta N)` as the sheafification of $`\operatorname{Isom}(M, N)`. -/
 noncomputable def sheafifyIsomIso [η.IsLocallyFull J] [η.IsLocallyFaithful J] :
     sheafify (J.over U) (F.isomSubfunctor M N).toFunctor ≅
       (G.isomSubfunctor ((η.app (.mk (op U))).toFunctor.obj M)
         ((η.app (.mk (op U))).toFunctor.obj N)).toFunctor :=
   asIso (sheafifyLift (J.over U) (η.isomMap M N) (G.isSheaf_isomSubfunctor J _ _))
 
-/-- The comparison `sheafifyIsomIso` extends the action of `η` on local isomorphisms. -/
+/-- The comparison {name}`sheafifyIsomIso` extends the action of {lean}`η` on local isomorphisms. -/
 @[reassoc (attr := simp)]
 lemma toSheafify_sheafifyIsomIso_hom [η.IsLocallyFull J] [η.IsLocallyFaithful J] :
     toSheafify (J.over U) (F.isomSubfunctor M N).toFunctor ≫ (η.sheafifyIsomIso M N J).hom =

@@ -7,58 +7,86 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.CategoryTheory.Sites.Descent.BandCenter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending central sections along a covering sieve
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `ZF(U)` its group of intrinsic central
-sections over `U` (`CategoryTheory.Pseudofunctor.IntrinsicBandSections`). Let `R` be a sieve on
-`U` and `z` a **compatible family** on `R`: a section `z_i ∈ ZF(V_i)` for every arrow
-`i : V_i ⟶ U` of `R`, with `r_g(z_j) = z_i` for every morphism `g : i ⟶ j` of the category of
-arrows of `R` (`IntrinsicBandSections.IsCompatible`).
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \mathrm{Cat}` be a pseudofunctor and
+$`ZF(U)` its group of intrinsic central sections over $`U`
+({name}`CategoryTheory.Pseudofunctor.IntrinsicBandSections`). Let $`R` be a sieve on $`U` and $`z` a
+*compatible family* on $`R`: a section $`z_i \in ZF(V_i)` for every arrow
+$`i : V_i \longrightarrow U` of $`R`, with $`r_g(z_j) = z_i` for every morphism
+$`g : i \longrightarrow j` of the category of arrows of $`R`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.IsCompatible)}`IntrinsicBandSections.IsCompatible`).
 
-For an object `x` over `U`, the evaluated automorphisms `ev_(𝟙, i^* x)(z_i)` of the pullbacks
-`i^* x` commute with the gluing isomorphisms of the canonical descent datum of `x`
-(`IntrinsicBandSections.map_localAut_hom_comp_hom`): over a common refinement
-`q = f₁ ≫ i₁ = f₂ ≫ i₂` both pulled-back components are the component of `z_q`, and that component
-is natural. So they form an automorphism of the descent datum (`IntrinsicBandSections.coverIso`).
+For an object $`x` over $`U`, the evaluated automorphisms
+$`\operatorname{ev}_{(\mathbb{1},\, i^* x)}(z_i)` of the pullbacks $`i^* x` commute with the gluing
+isomorphisms of the canonical descent datum of $`x`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.map_localAut_hom_comp_hom)}`IntrinsicBandSections.map_localAut_hom_comp_hom`):
+over a common refinement $`q = f_1 \gg i_1 = f_2 \gg i_2` both pulled-back components are the
+component of $`z_q`, and that component is natural. So they form an automorphism of the descent
+datum
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverIso)}`IntrinsicBandSections.coverIso`).
 No cover or prestack hypothesis is needed for this.
 
-When `R` covers `U` and `F` is a prestack, the canonical descent functor is fully faithful, and
-lifting gives an automorphism `coverAut(R, z, x)` of `x`, the unique one restricting to
-`ev_(𝟙, i^* x)(z_i)` along every `i` (`IntrinsicBandSections.coverAut`,
-`IntrinsicBandSections.coverAut_unique`). It is natural in `x`
-(`IntrinsicBandSections.coverAut_naturality`), so these automorphisms form a unit `c_R(z)` of the
-categorical centre of the fibre over `U` (`IntrinsicBandSections.coverCenter`), again unique with
-its local components (`IntrinsicBandSections.coverCenter_unique`). The restrictions of a section
-`s ∈ ZF(U)` descend to its component `s(U, 𝟙)`. The same descent argument shows that `ZF` is
-separated for the topology (`IntrinsicBandSections.eq_of_restrict_eq`). This is the gluing step,
-on the fixed base `U`, of the varying-base part of the Stacks Project, Lemma 8.11.8 (06NY).
+When $`R` covers $`U` and $`F` is a prestack, the canonical descent functor is fully faithful, and
+lifting gives an automorphism $`\operatorname{coverAut}(R, z, x)` of $`x`, the unique one
+restricting to $`\operatorname{ev}_{(\mathbb{1},\, i^* x)}(z_i)` along every $`i`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut)}`IntrinsicBandSections.coverAut`,
+{forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_unique)}`IntrinsicBandSections.coverAut_unique`).
+It is natural in $`x`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_naturality)}`IntrinsicBandSections.coverAut_naturality`),
+so these automorphisms form a unit $`c_R(z)` of the categorical centre of the fibre over $`U`
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter)}`IntrinsicBandSections.coverCenter`),
+again unique with its local components
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_unique)}`IntrinsicBandSections.coverCenter_unique`).
+The restrictions of a section $`s \in ZF(U)` descend to its component $`s(U, 𝟙)`. The same descent
+argument shows that $`ZF` is separated for the topology
+({forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.eq_of_restrict_eq)}`IntrinsicBandSections.eq_of_restrict_eq`).
+This is the gluing step, on the fixed base $`U`, of the varying-base part of the Stacks Project,
+Lemma 8.11.8 (06NY).
 
 ## Main definitions
 
-* `IntrinsicBandSections.IsCompatible`: compatible families of central sections on a sieve.
-* `IntrinsicBandSections.coverIso`: the automorphism of the canonical descent datum of `x`.
-* `IntrinsicBandSections.coverAut`: the descended automorphism of `x`.
-* `IntrinsicBandSections.coverCenter`: the descended unit of the categorical centre.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.IsCompatible)}`IntrinsicBandSections.IsCompatible`:
+  compatible families of central sections on a sieve.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverIso)}`IntrinsicBandSections.coverIso`:
+  the automorphism of the canonical descent datum of $`x`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut)}`IntrinsicBandSections.coverAut`:
+  the descended automorphism of $`x`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter)}`IntrinsicBandSections.coverCenter`:
+  the descended unit of the categorical centre.
 
 ## Main results
 
-* `IntrinsicBandSections.map_localAut_hom_comp_hom`: the local evaluations commute with the gluing
-  isomorphisms.
-* `IntrinsicBandSections.coverIso_one`, `IntrinsicBandSections.coverIso_inv_eq_symm`,
-  `IntrinsicBandSections.coverIso_mul`: the identity family, inverse and product families.
-* `IntrinsicBandSections.map_coverAut_hom`, `IntrinsicBandSections.coverAut_unique`: the local
-  components and uniqueness of the descended automorphism.
-* `IntrinsicBandSections.coverAut_naturality`: the descended automorphisms are natural.
-* `IntrinsicBandSections.coverAut_one`, `IntrinsicBandSections.coverAut_inv`,
-  `IntrinsicBandSections.coverAut_mul`, `IntrinsicBandSections.coverAut_restrict`: the identity
-  family, inverse and product families, and restrictions of a global section.
-* `IntrinsicBandSections.coverCenter_app`, `IntrinsicBandSections.map_coverCenter_app`,
-  `IntrinsicBandSections.coverCenter_unique`, `IntrinsicBandSections.coverCenter_one`,
-  `IntrinsicBandSections.coverCenter_inv`, `IntrinsicBandSections.coverCenter_mul`,
-  `IntrinsicBandSections.coverCenter_restrict`.
-* `IntrinsicBandSections.eq_of_restrict_eq`: sections agreeing on a covering sieve are equal.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.map_localAut_hom_comp_hom)}`IntrinsicBandSections.map_localAut_hom_comp_hom`:
+  the local evaluations commute with the gluing isomorphisms.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverIso_one)}`IntrinsicBandSections.coverIso_one`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverIso_inv_eq_symm)}`IntrinsicBandSections.coverIso_inv_eq_symm`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverIso_mul)}`IntrinsicBandSections.coverIso_mul`:
+  the identity family, inverse and product families.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.map_coverAut_hom)}`IntrinsicBandSections.map_coverAut_hom`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_unique)}`IntrinsicBandSections.coverAut_unique`:
+  the local components and uniqueness of the descended automorphism.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_naturality)}`IntrinsicBandSections.coverAut_naturality`:
+  the descended automorphisms are natural.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_one)}`IntrinsicBandSections.coverAut_one`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_inv)}`IntrinsicBandSections.coverAut_inv`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_mul)}`IntrinsicBandSections.coverAut_mul`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverAut_restrict)}`IntrinsicBandSections.coverAut_restrict`:
+  the identity family, inverse and product families, and restrictions of a global section.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_app)}`IntrinsicBandSections.coverCenter_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.map_coverCenter_app)}`IntrinsicBandSections.map_coverCenter_app`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_unique)}`IntrinsicBandSections.coverCenter_unique`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_one)}`IntrinsicBandSections.coverCenter_one`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_inv)}`IntrinsicBandSections.coverCenter_inv`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_mul)}`IntrinsicBandSections.coverCenter_mul`,
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.coverCenter_restrict)}`IntrinsicBandSections.coverCenter_restrict`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.eq_of_restrict_eq)}`IntrinsicBandSections.eq_of_restrict_eq`:
+  sections agreeing on a covering sieve are equal.
 
 ## References
 
@@ -76,14 +104,15 @@ namespace CategoryTheory.Pseudofunctor.IntrinsicBandSections
 
 variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}} {U : C}
 
-/-- A family of central sections `z_i ∈ ZF(V_i)`, one for every arrow `i : V_i ⟶ U` of a sieve
-`R`, is **compatible** when `r_g(z_j) = z_i` for every morphism `g : i ⟶ j` of the category of
-arrows of `R` (compare `Presieve.FamilyOfElements.SieveCompatible`). -/
+/-- A family of central sections $`z_i \in ZF(V_i)`, one for every arrow
+$`i : V_i \longrightarrow U` of a sieve {lean}`R`, is *compatible* when $`r_g(z_j) = z_i` for every
+morphism $`g : i \longrightarrow j` of the category of arrows of {lean}`R` (compare
+{name}`Presieve.FamilyOfElements.SieveCompatible`). -/
 def IsCompatible {R : Sieve U} (z : ∀ i : R.arrows.category, IntrinsicBandSections F i.obj.left) :
     Prop :=
   ∀ ⦃i j : R.arrows.category⦄ (g : i ⟶ j), restrict g.hom.left (z j) = z i
 
-/-- Unfolding of `IntrinsicBandSections.IsCompatible`. -/
+/-- Unfolding of {name}`IntrinsicBandSections.IsCompatible`. -/
 theorem isCompatible_iff {R : Sieve U}
     (z : ∀ i : R.arrows.category, IntrinsicBandSections F i.obj.left) :
     IsCompatible z ↔ ∀ ⦃i j : R.arrows.category⦄ (g : i ⟶ j), restrict g.hom.left (z j) = z i :=
@@ -110,13 +139,15 @@ theorem IsCompatible.mul (hz : IsCompatible z) (hw : IsCompatible w) :
     IsCompatible fun i ↦ z i * w i :=
   fun _ _ g ↦ by rw [map_mul, hz g, hw g]
 
-/-- The restrictions `r_i(s)` of a section `s ∈ ZF(U)` along the arrows of `R` are compatible. -/
+/-- The restrictions $`r_i(s)` of a section $`s \in ZF(U)` along the arrows of {lean}`R` are
+compatible. -/
 theorem isCompatible_restrict (s : IntrinsicBandSections F U) :
     IsCompatible (R := R) fun i ↦ restrict i.obj.hom s :=
   fun _ _ g ↦ by rw [restrict_comp, Over.w g.hom]
 
-/-- For a compatible family, the component of `z_i` at `f : Y ⟶ V_i` is the component at the
-identity of the section `z_q` at the composite arrow `q = f ≫ i` of `R`. -/
+/-- For a compatible family, the component of $`z_i` at $`f : Y \longrightarrow V_i` is the
+component at the identity of the section $`z_q` at the composite arrow $`q = f \gg i` of {lean}`R`.
+-/
 theorem IsCompatible.val_eq (hz : IsCompatible z) {Y : C} (q : Y ⟶ U) (i : R.arrows.category)
     (f : Y ⟶ i.obj.left) (hf : f ≫ i.obj.hom = q) :
     (z i).val Y f =
@@ -126,15 +157,15 @@ theorem IsCompatible.val_eq (hz : IsCompatible z) {Y : C} (q : Y ⟶ U) (i : R.a
       Presieve.categoryMk R.arrows q (hf ▸ R.downward_closed i.property f) ⟶ i))
   simpa using h
 
-/-- The local automorphism `ev_(𝟙, i^* x)(z_i)` of the pullback of `x` along an arrow `i` of
-`R`. -/
+/-- The local automorphism $`\operatorname{ev}_{(\mathbb{1},\, i^* x)}(z_i)` of the pullback of
+{lean}`x` along an arrow {lean}`i` of {lean}`R`. -/
 abbrev localAut (z : ∀ i : R.arrows.category, IntrinsicBandSections F i.obj.left)
     (x : F.obj (.mk (op U))) (i : R.arrows.category) :
     Aut ((F.map i.obj.hom.op.toLoc).toFunctor.obj x) :=
   evaluation (𝟙 i.obj.left) _ (z i)
 
-/-- Pulled back along `f : Y ⟶ V_i`, the local evaluation at `i` is the component at the
-identity of `z_q` for the composite arrow `q = f ≫ i`. -/
+/-- Pulled back along $`f : Y \longrightarrow V_i`, the local evaluation at {lean}`i` is the
+component at the identity of $`z_q` for the composite arrow $`q = f \gg i`. -/
 theorem IsCompatible.map_localAut_hom (hz : IsCompatible z) (x : F.obj (.mk (op U))) {Y : C}
     (q : Y ⟶ U) (i : R.arrows.category) (f : Y ⟶ i.obj.left) (hf : f ≫ i.obj.hom = q) :
     (F.map f.op.toLoc).toFunctor.map (localAut z x i).asIso.hom =
@@ -143,8 +174,8 @@ theorem IsCompatible.map_localAut_hom (hz : IsCompatible z) (x : F.obj (.mk (op 
           ((F.map f.op.toLoc).toFunctor.obj ((F.map i.obj.hom.op.toLoc).toFunctor.obj x)) := by
   rw [evaluation_asIso_hom, map_app, Category.comp_id, hz.val_eq q i f hf]
 
-/-- **The local evaluations commute with the gluing isomorphisms** of the canonical descent datum
-of `x`, for a compatible family on any sieve. -/
+/-- *The local evaluations commute with the gluing isomorphisms* of the canonical descent datum
+of {lean}`x`, for a compatible family on any sieve. -/
 theorem map_localAut_hom_comp_hom (hz : IsCompatible z) (x : F.obj (.mk (op U))) ⦃Y : C⦄
     (q : Y ⟶ U) ⦃i₁ i₂ : R.arrows.category⦄ (f₁ : Y ⟶ i₁.obj.left) (f₂ : Y ⟶ i₂.obj.left)
     (hf₁ : f₁ ≫ i₁.obj.hom = q) (hf₂ : f₂ ≫ i₂.obj.hom = q) :
@@ -158,8 +189,8 @@ theorem map_localAut_hom_comp_hom (hz : IsCompatible z) (x : F.obj (.mk (op U)))
     ((CatCenter.naturality _ _).symm.trans
       (whisker_eq _ (hz.map_localAut_hom x q i₂ f₂ hf₂).symm))
 
-/-- The automorphism of the canonical descent datum of `x` on `R` with components the local
-evaluations `ev_(𝟙, i^* x)(z_i)`. -/
+/-- The automorphism of the canonical descent datum of {lean}`x` on {lean}`R` with components the
+local evaluations $`\operatorname{ev}_{(\mathbb{1},\, i^* x)}(z_i)`. -/
 def coverIso (hz : IsCompatible z) (x : F.obj (.mk (op U))) :
     (F.toDescentData fun i : R.arrows.category ↦ i.obj.hom).obj x ≅
       (F.toDescentData fun i : R.arrows.category ↦ i.obj.hom).obj x :=
@@ -208,15 +239,15 @@ theorem coverIso_mul (hz : IsCompatible z) (hw : IsCompatible w) (x : F.obj (.mk
 
 variable {J : GrothendieckTopology C} [F.IsPrestack J]
 
-/-- **The descended automorphism.** For a covering sieve `R` of a prestack and a compatible family
-`z`, the automorphism of `x` obtained by lifting `coverIso` through the fully faithful canonical
-descent functor. -/
+/-- *The descended automorphism.* For a covering sieve {lean}`R` of a prestack and a compatible
+family {lean}`z`, the automorphism of {lean}`x` obtained by lifting {name}`coverIso` through the
+fully faithful canonical descent functor. -/
 noncomputable def coverAut (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (op U))) :
     Aut x :=
   .of ((F.isPrestackFor' R hR).fullyFaithful.preimageIso (coverIso hz x))
 
-/-- Pulling the descended automorphism back along an arrow `i` of `R` gives the local evaluation
-`ev_(𝟙, i^* x)(z_i)`. -/
+/-- Pulling the descended automorphism back along an arrow {lean}`i` of {lean}`R` gives the local
+evaluation $`\operatorname{ev}_{(\mathbb{1},\, i^* x)}(z_i)`. -/
 @[simp]
 theorem map_coverAut_hom (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (op U)))
     (i : R.arrows.category) :
@@ -233,8 +264,8 @@ theorem mapAut_coverAut (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (
     (F.map i.obj.hom.op.toLoc).toFunctor.mapAut x (coverAut hR hz x) = localAut z x i :=
   Aut.ext (Iso.ext (map_coverAut_hom hR hz x i))
 
-/-- **Uniqueness.** An automorphism of `x` restricting to the local evaluations along every arrow
-of `R` is the descended automorphism. -/
+/-- *Uniqueness.* An automorphism of {lean}`x` restricting to the local evaluations along every
+arrow of {lean}`R` is the descended automorphism. -/
 theorem coverAut_unique (hR : R ∈ J U) (hz : IsCompatible z) {x : F.obj (.mk (op U))} (a : Aut x)
     (ha : ∀ i : R.arrows.category,
       (F.map i.obj.hom.op.toLoc).toFunctor.mapAut x a = localAut z x i) :
@@ -245,7 +276,8 @@ theorem coverAut_unique (hR : R ∈ J U) (hz : IsCompatible z) {x : F.obj (.mk (
   rw [Functor.mapAut_apply_asIso, Functor.mapIso_hom] at h
   rw [toDescentData_map_hom, toDescentData_map_hom, h, map_coverAut_hom]
 
-/-- **Naturality.** Every morphism `f : x ⟶ y` over `U` intertwines the descended automorphisms. -/
+/-- *Naturality.* Every morphism $`f : x \longrightarrow y` over {lean}`U` intertwines the descended
+automorphisms. -/
 @[reassoc]
 theorem coverAut_naturality (hR : R ∈ J U) (hz : IsCompatible z) {x y : F.obj (.mk (op U))}
     (f : x ⟶ y) :
@@ -277,45 +309,46 @@ theorem coverAut_mul (hR : R ∈ J U) (hz : IsCompatible z) (hw : IsCompatible w
     rw [map_mul, mapAut_coverAut, mapAut_coverAut]
     exact (map_mul (evaluation _ _) (z i) (w i)).symm).symm
 
-/-- The restrictions of a section `s ∈ ZF(U)` descend to its evaluation `ev_(𝟙, x)(s)`. -/
+/-- The restrictions of a section $`s \in ZF(U)` descend to its evaluation $`ev_{𝟙, x}(s)`. -/
 @[simp]
 theorem coverAut_restrict (hR : R ∈ J U) (s : IntrinsicBandSections F U)
     (x : F.obj (.mk (op U))) :
     coverAut hR (isCompatible_restrict s) x = evaluation (𝟙 U) x s :=
   (coverAut_unique hR (isCompatible_restrict s) _ fun i ↦ by simp).symm
 
-/-- **The descended centre unit.** For a covering sieve `R` of a prestack and a compatible family
-`z`, the unit of the categorical centre of the fibre over `U` with component `coverAut(R, z, x)`
-at every `x`. -/
+/-- *The descended centre unit.* For a covering sieve {lean}`R` of a prestack and a compatible
+family {lean}`z`, the unit of the categorical centre of the fibre over {lean}`U` with component
+$`\operatorname{coverAut}(R, z, x)` at every $`x`. -/
 noncomputable def coverCenter (hR : R ∈ J U) (hz : IsCompatible z) :
     (CatCenter (F.obj (.mk (op U))))ˣ :=
   (Aut.unitsEndEquivAut (𝟭 _)).symm
     (.of (NatIso.ofComponents (fun x ↦ (coverAut hR hz x).asIso)
       fun f ↦ coverAut_naturality hR hz f))
 
-/-- The component of the descended centre unit at `x` is the descended automorphism of `x`. -/
+/-- The component of the descended centre unit at {lean}`x` is the descended automorphism of
+{lean}`x`. -/
 @[simp]
 theorem coverCenter_app (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (op U))) :
     (coverCenter hR hz).val.app x = (coverAut hR hz x).asIso.hom :=
   (rfl)
 
-/-- The component of the inverse of the descended centre unit at `x` is the inverse of the
-descended automorphism of `x`. -/
+/-- The component of the inverse of the descended centre unit at {lean}`x` is the inverse of the
+descended automorphism of {lean}`x`. -/
 @[simp]
 theorem coverCenter_inv_app (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (op U))) :
     (coverCenter hR hz)⁻¹.val.app x = (coverAut hR hz x).asIso.inv :=
   (rfl)
 
-/-- Pulling the descended centre unit back along an arrow `i` of `R` gives the component of `z_i`
-at the identity. -/
+/-- Pulling the descended centre unit back along an arrow {lean}`i` of {lean}`R` gives the component
+of $`z_i` at the identity. -/
 theorem map_coverCenter_app (hR : R ∈ J U) (hz : IsCompatible z) (x : F.obj (.mk (op U)))
     (i : R.arrows.category) :
     (F.map i.obj.hom.op.toLoc).toFunctor.map ((coverCenter hR hz).val.app x) =
       ((z i).val i.obj.left (𝟙 _)).val.app ((F.map i.obj.hom.op.toLoc).toFunctor.obj x) := by
   rw [coverCenter_app, map_coverAut_hom, evaluation_asIso_hom]
 
-/-- **Uniqueness of the descended centre unit.** A unit of the categorical centre whose pullback
-along every arrow `i` of `R` at every object `x` is the component of `z_i` at the identity is the
+/-- *Uniqueness of the descended centre unit.* A unit of the categorical centre whose pullback along
+every arrow $`i` of {lean}`R` at every object $`x` is the component of $`z_i` at the identity is the
 descended centre unit. -/
 theorem coverCenter_unique (hR : R ∈ J U) (hz : IsCompatible z)
     (a : (CatCenter (F.obj (.mk (op U))))ˣ)
@@ -350,14 +383,14 @@ theorem coverCenter_mul (hR : R ∈ J U) (hz : IsCompatible z) (hw : IsCompatibl
   refine Units.ext (CatCenter.ext _ _ fun x ↦ ?_)
   simp [hz, hw, CatCenter.mul_app']
 
-/-- The restrictions of a section `s ∈ ZF(U)` descend to its component `s(U, 𝟙)`. -/
+/-- The restrictions of a section $`s \in ZF(U)` descend to its component $`s(U, 𝟙)`. -/
 @[simp]
 theorem coverCenter_restrict (hR : R ∈ J U) (s : IntrinsicBandSections F U) :
     coverCenter hR (isCompatible_restrict s) = s.val U (𝟙 U) := by
   refine Units.ext (CatCenter.ext _ _ fun x ↦ ?_)
   rw [coverCenter_app, coverAut_restrict, evaluation_asIso_hom]
 
-/-- **Separation.** Two central sections over `U` whose restrictions along every arrow of a
+/-- *Separation.* Two central sections over {lean}`U` whose restrictions along every arrow of a
 covering sieve agree are equal. No gerbe, groupoid or commutativity hypothesis is needed. -/
 theorem eq_of_restrict_eq (hR : R ∈ J U) {s t : IntrinsicBandSections F U}
     (h : ∀ ⦃V : C⦄ (f : V ⟶ U), R f → restrict f s = restrict f t) : s = t := by

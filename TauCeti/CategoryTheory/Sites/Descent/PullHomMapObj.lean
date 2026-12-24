@@ -6,43 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions of local morphisms, read on a pulled-back object
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor, `M` and `N` objects of `F` over `X`, and
-`φ : f₁^* M ⟶ f₂^* N` a local morphism over `P`, for `f₁ f₂ : P ⟶ X`. Its restriction along
-`k : Q ⟶ P` is Mathlib's `Pseudofunctor.LocallyDiscreteOpToCat.pullHom`, a morphism
-`(k ≫ f₁)^* M ⟶ (k ≫ f₂)^* N`. When `k ≫ f₁` and `k ≫ f₂` factor through a morphism
-`g : X₁ ⟶ X` as `a ≫ g` and `b ≫ g`, composing with the comparison isomorphisms
-`a^* (g^* M) ≅ (a ≫ g)^* M` and `(b ≫ g)^* N ≅ b^* (g^* N)` of `F` reads this restriction as a
-local morphism `a^* (g^* M) ⟶ b^* (g^* N)` between pullbacks of the objects `g^* M` and `g^* N`
-over `X₁` (`CategoryTheory.Pseudofunctor.pullHomMapObj`).
+Let $`F` from {name}`CategoryTheory.LocallyDiscrete` $`C^{\mathrm{op}}` to
+{name}`CategoryTheory.Cat` be a pseudofunctor, $`M` and $`N` objects of $`F` over $`X`, and
+$`\varphi : f_1^* M \longrightarrow f_2^* N` a local morphism over $`P`, for
+$`f_1 f_2 : P \longrightarrow X`. Its restriction along $`k : Q \longrightarrow P` is Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom)}`Pseudofunctor.LocallyDiscreteOpToCat.pullHom`,
+a morphism $`(k \gg f_1)^* M \longrightarrow (k \gg f_2)^* N`. When $`k \gg f_1` and $`k \gg f_2`
+factor through a morphism $`g : X_1 \longrightarrow X` as $`a \gg g` and $`b \gg g`, composing with
+the comparison isomorphisms $`a^* (g^* M) \cong (a \gg g)^* M` and
+$`(b \gg g)^* N \cong b^* (g^* N)` of $`F` reads this restriction as a local morphism
+$`a^* (g^* M) \longrightarrow b^* (g^* N)` between pullbacks of the objects $`g^* M` and $`g^* N`
+over $`X_1` ({forward}`CategoryTheory.Pseudofunctor.pullHomMapObj`).
 
-This is how a descent datum on an object pulls back along a morphism `g` of the objects that carry
-descent data: an isomorphism `φ` over the space of the original descent datum, restricted along the
-comparison `k` of the two such spaces, becomes an isomorphism over the space of the new one. The
-construction is compatible with composition and identities
-(`CategoryTheory.Pseudofunctor.pullHomMapObj_comp`, `CategoryTheory.Pseudofunctor.pullHomMapObj_id`)
-and with further restriction (`CategoryTheory.Pseudofunctor.pullHom_pullHomMapObj`), so cocycle and
-unit conditions on `φ` give cocycle and unit conditions on its restriction. An isomorphism `φ`
-gives an isomorphism (`CategoryTheory.Pseudofunctor.pullHomMapObjIso`).
+This is how a descent datum on an object pulls back along a morphism $`g` of the objects that carry
+descent data: an isomorphism $`\varphi` over the space of the original descent datum, restricted
+along the comparison $`k` of the two such spaces, becomes an isomorphism over the space of the new
+one. The construction is compatible with composition and identities
+({forward}`CategoryTheory.Pseudofunctor.pullHomMapObj_comp`,
+{forward}`CategoryTheory.Pseudofunctor.pullHomMapObj_id`) and with further restriction
+({forward}`CategoryTheory.Pseudofunctor.pullHom_pullHomMapObj`), so cocycle and unit conditions on
+$`\varphi` give cocycle and unit conditions on its restriction. An isomorphism $`\varphi` gives an
+isomorphism ({forward}`CategoryTheory.Pseudofunctor.pullHomMapObjIso`).
 
-The construction follows Mathlib's `CategoryTheory.Pseudofunctor.DescentData.pullFunctorObjHom`,
-the same composite of comparison isomorphisms around a restriction, which
-`CategoryTheory.Pseudofunctor.DescentData.pullFunctorObj` uses to transport the identity and
-composition conditions of a descent datum. The difference is that `pullFunctorObjHom` restricts
-the whole family of morphisms of a `CategoryTheory.Pseudofunctor.DescentData` along a map of
-covering families, whereas here a single local morphism `pullHom φ k` is restricted, with no
-family or cover in the statement.
+The construction follows Mathlib's
+{name}`CategoryTheory.Pseudofunctor.DescentData.pullFunctorObjHom`, the same composite of comparison
+isomorphisms around a restriction, which
+{name}`CategoryTheory.Pseudofunctor.DescentData.pullFunctorObj` uses to transport the identity and
+composition conditions of a descent datum. The difference is that
+{name (full := CategoryTheory.Pseudofunctor.DescentData.pullFunctorObjHom)}`pullFunctorObjHom`
+restricts the whole family of morphisms of a {name}`CategoryTheory.Pseudofunctor.DescentData` along
+a map of covering families, whereas here a single local morphism
+$`\operatorname{pullHom}(\varphi, k)` is restricted, with no family or cover in the statement.
 
 ## Main declarations
 
-* `CategoryTheory.Pseudofunctor.pullHomMapObj`: the restriction of `φ` along `k`, read on the
-  pullbacks of `M` and `N` along `g`.
-* `CategoryTheory.Pseudofunctor.pullHomMapObjIso`: the same construction for an isomorphism `φ`.
-* `CategoryTheory.Pseudofunctor.pullHom_pullHomMapObj`: restricting it further along `h` is
-  restricting `φ` along `h ≫ k`.
+* {forward}`CategoryTheory.Pseudofunctor.pullHomMapObj`: the restriction of $`\varphi` along $`k`,
+  read on the pullbacks of $`M` and $`N` along $`g`.
+* {forward}`CategoryTheory.Pseudofunctor.pullHomMapObjIso`: the same construction for an isomorphism
+  $`\varphi`.
+* {forward}`CategoryTheory.Pseudofunctor.pullHom_pullHomMapObj`: restricting it further along $`h`
+  is restricting $`\varphi` along $`h \gg k`.
 -/
 
 public section
@@ -56,10 +66,12 @@ open LocallyDiscreteOpToCat
 variable {C : Type*} [Category* C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat} {X X₁ P Q : C} (g : X₁ ⟶ X)
   {M N L : F.obj (.mk (op X))} {f₁ f₂ f₃ : P ⟶ X}
 
-/-- The restriction `pullHom φ k` of a local morphism `φ : f₁^* M ⟶ f₂^* N` along `k : Q ⟶ P`,
-read on the pullbacks of `M` and `N` along `g : X₁ ⟶ X` when `k ≫ f₁ = a ≫ g` and
-`k ≫ f₂ = b ≫ g`: the composite `a^* (g^* M) ≅ (a ≫ g)^* M ⟶ (b ≫ g)^* N ≅ b^* (g^* N)` of the
-restriction with the comparison isomorphisms of `F`. -/
+/-- The restriction $`\operatorname{pullHom}(\varphi, k)` of a local morphism
+$`\varphi : f_1^* M \longrightarrow f_2^* N` along $`k : Q \longrightarrow P`, read on the pullbacks
+of {lean}`M` and {lean}`N` along $`g : X_1 \longrightarrow X` when $`k \gg f_1 = a \gg g` and
+$`k \gg f_2 = b \gg g`: the composite
+$`a^* (g^* M) \cong (a \gg g)^* M \longrightarrow (b \gg g)^* N \cong b^* (g^* N)` of the
+restriction with the comparison isomorphisms of {lean}`F`. -/
 def pullHomMapObj
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M ⟶ (F.map f₂.op.toLoc).toFunctor.obj N)
     (k : Q ⟶ P) (a b : Q ⟶ X₁) (ha : k ≫ f₁ = a ≫ g) (hb : k ≫ f₂ = b ≫ g) :
@@ -69,7 +81,7 @@ def pullHomMapObj
     pullHom φ k (a ≫ g) (b ≫ g) ha hb ≫
     (F.mapComp' g.op.toLoc b.op.toLoc (b ≫ g).op.toLoc (by rfl)).hom.toNatTrans.app N
 
-/-- The defining formula of `CategoryTheory.Pseudofunctor.pullHomMapObj`. -/
+/-- The defining formula of {name}`CategoryTheory.Pseudofunctor.pullHomMapObj`. -/
 lemma pullHomMapObj_def
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M ⟶ (F.map f₂.op.toLoc).toFunctor.obj N)
     (k : Q ⟶ P) (a b : Q ⟶ X₁) (ha : k ≫ f₁ = a ≫ g) (hb : k ≫ f₂ = b ≫ g) :
@@ -98,8 +110,8 @@ lemma pullHomMapObj_id (k : Q ⟶ P) (a : Q ⟶ X₁) (ha : k ≫ f₁ = a ≫ g
     pullHomMapObj g (𝟙 ((F.map f₁.op.toLoc).toFunctor.obj M)) k a a ha ha = 𝟙 _ := by
   simp [pullHomMapObj]
 
-/-- Reading on a pulled-back object the restriction along `k` of a restriction along `k₀` is
-reading the restriction along `k ≫ k₀`. -/
+/-- Reading on a pulled-back object the restriction along {lean}`k` of a restriction along
+{lean}`k₀` is reading the restriction along $`k \gg k_0`. -/
 @[simp]
 lemma pullHomMapObj_pullHom {P₀ : C} {e₁ e₂ : P₀ ⟶ X}
     (φ : (F.map e₁.op.toLoc).toFunctor.obj M ⟶ (F.map e₂.op.toLoc).toFunctor.obj N)
@@ -110,8 +122,8 @@ lemma pullHomMapObj_pullHom {P₀ : C} {e₁ e₂ : P₀ ⟶ X}
         (by rw [Category.assoc, h₂, hb]) := by
   simp only [pullHomMapObj, pullHom_pullHom]
 
-/-- Restricting along `h` a restriction along `k` read on pulled-back objects is reading the
-restriction along `h ≫ k`. -/
+/-- Restricting along {lean}`h` a restriction along {lean}`k` read on pulled-back objects is reading
+the restriction along $`h \gg k`. -/
 @[simp]
 lemma pullHom_pullHomMapObj
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M ⟶ (F.map f₂.op.toLoc).toFunctor.obj N)
@@ -128,9 +140,11 @@ lemma pullHom_pullHomMapObj
     pullHom_mapComp'_inv (hk := rfl), pullHom_mapComp'_hom (hk := rfl), pullHom_pullHom,
     pullHomMapObj]
 
-/-- The restriction of an isomorphism `e : f₁^* M ≅ f₂^* N` along `k`, read on the pullbacks of
-`M` and `N` along `g`: the isomorphism `a^* (g^* M) ≅ b^* (g^* N)` with components
-`CategoryTheory.Pseudofunctor.pullHomMapObj` of `e.hom` and of `e.inv`. -/
+/-- The restriction of an isomorphism $`e : f_1^* M \cong f_2^* N` along {lean}`k`, read on the
+pullbacks of {lean}`M` and {lean}`N` along {lean}`g`: the isomorphism
+$`a^* (g^* M) \cong b^* (g^* N)` with components {name}`CategoryTheory.Pseudofunctor.pullHomMapObj`
+of {lean}`e.hom` and of {lean}`e.inv`.
+-/
 @[expose, simps]
 def pullHomMapObjIso
     (e : (F.map f₁.op.toLoc).toFunctor.obj M ≅ (F.map f₂.op.toLoc).toFunctor.obj N)

@@ -12,34 +12,39 @@ public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of complexes of sheaves
 
-With only zero morphisms in the coefficient category, `J.complexToPresheaf A c`
-regards a complex of sheaves of any shape as its presheaf of section complexes.
-The abbreviation `HomologicalComplex.sheafPresheaf` and its characteristic equations
-retain the caller's section functors and degreewise sheaves.
+With only zero morphisms in the coefficient category,
+{forward}`CategoryTheory.GrothendieckTopology.complexToPresheaf` applied to $`J`, $`A` and $`c`
+regards a complex of sheaves of any shape as its presheaf of section complexes. The abbreviation
+{forward}`HomologicalComplex.sheafPresheaf` and its characteristic equations retain the caller's
+section functors and degreewise sheaves.
 
-Let `A` be an abelian category and `(C, J)` a site on which `A`-valued presheaves can be
-sheafified. Homology in the abelian category of `A`-valued sheaves is not computed objectwise:
-the inclusion of sheaves into presheaves preserves kernels but not cokernels. It is computed by
+Let $`A` be an abelian category and $`(C, J)` a site on which $`A`-valued presheaves can be
+sheafified. Homology in the abelian category of $`A`-valued sheaves is not computed objectwise: the
+inclusion of sheaves into presheaves preserves kernels but not cokernels. It is computed by
 sheafifying the objectwise homology of the underlying complex of presheaves
-(`CategoryTheory.GrothendieckTopology.homologyFunctorIsoSheafify`), because sheafification is exact
-and a sheaf is the sheafification of its underlying presheaf.
+({forward}`CategoryTheory.GrothendieckTopology.homologyFunctorIsoSheafify`), because sheafification
+is exact and a sheaf is the sheafification of its underlying presheaf.
 
 This is how the cohomology sheaves of a complex of sheaves, for instance the higher direct images
 of a morphism of sites, are compared with presheaves defined object by object.
 
-In the same way, the last term of a short exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves is the
-sheafification of the presheaf cokernel of `F₁ ⟶ F₂`
-(`CategoryTheory.ShortComplex.ShortExact.isIso_presheafToSheaf_map_cokernelDesc`), although
-`F₂ ⟶ F₃` need not be surjective on sections.
+In the same way, the last term of a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves is the
+sheafification of the presheaf cokernel of $`F_1 \longrightarrow F_2`
+({forward}`CategoryTheory.ShortComplex.ShortExact.isIso_presheafToSheaf_map_cokernelDesc`), although
+$`F_2 \longrightarrow F_3` need not be surjective on sections.
 
 Conversely, the presheaf cokernel of a monomorphism and quasi-isomorphism of complexes of sheaves
 has homology presheaves with zero sheafification
-(`HomologicalComplex.isZero_presheafToSheaf_obj_homology_cokernel`), although it need not be
-acyclic.
+({forward}`HomologicalComplex.isZero_presheafToSheaf_obj_homology_cokernel`), although it need not
+be acyclic.
 -/
 
 public section
@@ -125,9 +130,10 @@ namespace CategoryTheory.ShortComplex.ShortExact
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
   {A : Type*} [Category* A] [Abelian A] [HasSheafify J A] {S : ShortComplex (Sheaf J A)}
 
-/-- **A short exact sequence of sheaves ends with a sheafified cokernel.** For a short exact
-sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of sheaves, the map from the presheaf cokernel of `F₁ ⟶ F₂` to
-`F₃` induced by `F₂ ⟶ F₃` becomes an isomorphism after sheafification. -/
+/-- *A short exact sequence of sheaves ends with a sheafified cokernel.* For a short exact sequence
+$`0 \longrightarrow F_1 \longrightarrow F_2 \longrightarrow F_3 \longrightarrow 0` of sheaves, the
+map from the presheaf cokernel of $`F_1 \longrightarrow F_2` to $`F_3` induced by
+$`F_2 \longrightarrow F_3` becomes an isomorphism after sheafification. -/
 theorem isIso_presheafToSheaf_map_cokernelDesc (hS : S.ShortExact) :
     IsIso ((presheafToSheaf J A).map
       (cokernel.desc S.f.hom S.g.hom (S.map (sheafToPresheaf J A)).zero)) := by
@@ -162,10 +168,10 @@ namespace HomologicalComplex
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
   {A : Type*} [Category* A] [Abelian A] [HasSheafify J A] {ι : Type*} {c : ComplexShape ι}
 
-/-- **The presheaf cokernel of a monic quasi-isomorphism of sheaf complexes is locally
-acyclic.** For a monomorphism and quasi-isomorphism `f` of complexes of sheaves, the cokernel of
-the underlying map of complexes of presheaves has homology presheaves with zero sheafification:
-sheafification is exact and recovers `f` from its underlying map of presheaves. -/
+/-- *The presheaf cokernel of a monic quasi-isomorphism of sheaf complexes is locally acyclic.* For
+a monomorphism and quasi-isomorphism {lean}`f` of complexes of sheaves, the cokernel of the
+underlying map of complexes of presheaves has homology presheaves with zero sheafification:
+sheafification is exact and recovers {lean}`f` from its underlying map of presheaves. -/
 theorem isZero_presheafToSheaf_obj_homology_cokernel {K L : HomologicalComplex (Sheaf J A) c}
     (f : K ⟶ L) [Mono f] [QuasiIso f] (i : ι) :
     IsZero ((presheafToSheaf J A).obj ((ShortComplex.cokernelSequence

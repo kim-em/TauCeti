@@ -9,17 +9,19 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Bimod.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Submodule
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # Two-sided morphism ideals as submodules of the regular bimodule
 
 A two-sided ideal of a linear category is an additive subfunctor of its two-variable Hom
 functor. The order isomorphism below identifies these ideals with submodules of the regular
-bimodule over the base semiring. Taking the base to be `ℤ` gives the comparison for any
+bimodule over the base semiring. Taking the base to be $`\mathbb{Z}` gives the comparison for any
 preadditive category.
 
 ## References
 
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161, §4, p. 21.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161, §4, p. 21.
 -/
 
 public section
@@ -73,15 +75,15 @@ def orderIsoSubmoduleRegularBimod :
     exact ⟨fun h X Y f hf ↦ h (Opposite.op ⟨X, Opposite.op Y⟩) hf,
       fun h P _ hf ↦ h _ hf⟩
 
-/-- At the tensor object with coordinates `(X, op Y)`, the carrier is the ideal subgroup
-of `X ⟶ Y`. -/
+/-- At the tensor object with coordinates $`(X, \operatorname{op} Y)`, the carrier is the ideal
+subgroup of $`X \longrightarrow Y`. -/
 @[simp]
 theorem orderIsoSubmoduleRegularBimod_apply_carrier (I : MorphismIdeal C)
     (P : (LinearTensor R C Cᵒᵖ)ᵒᵖ) :
     (orderIsoSubmoduleRegularBimod R C I).carrier P = I.hom P.unop.fst P.unop.snd.unop := (rfl)
 
-/-- The inverse comparison takes the subgroup of `X ⟶ Y` from the carrier at the tensor
-object with coordinates `(X, op Y)`. -/
+/-- The inverse comparison takes the subgroup of $`X \longrightarrow Y` from the carrier at the
+tensor object with coordinates {lean}`(X, op Y)`. -/
 @[simp]
 theorem orderIsoSubmoduleRegularBimod_symm_apply_hom
     (S : ModCat.Submodule (ModCat.linearRegularBimod R C)) (X Y : C) :

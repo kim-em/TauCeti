@@ -7,30 +7,33 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Functor
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.ContractedProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extended Isom torsors for change of band
 
-Let `b` be an `A`-banding of a gerbe `F` and let `φ : A ⟶ B` be a homomorphism of abelian
-sheaves. The Hom sheaves for change of band are obtained by extending the structure group of
-`b.sheafHomTorsor x y` along `φ|_U`. This file constructs them as a functor of both endpoints,
-using the existing `Sheaf.Torsor.map`. Their local representatives `[p, c]` are the sections
-`c • [p, 0]`. Transport in either endpoint keeps `c`, and acting on `p` by `a` adds `φ a` to `c`.
+Let $`b` be an $`A`-banding of a gerbe $`F` and let $`\varphi : A \longrightarrow B` be a
+homomorphism of abelian sheaves. The Hom sheaves for change of band are obtained by extending the
+structure group of $`\operatorname{sheafHomTorsor}(b, x, y)` along $`\varphi|_U`. This file
+constructs them as a functor of both endpoints, using the existing
+{name (full := CategoryTheory.Sheaf.Torsor.map)}`Sheaf.Torsor.map`. Their local representatives
+$`[p, c]` are the sections $`c \cdot [p, 0]`. Transport in either endpoint keeps $`c`, and acting on
+$`p` by $`a` adds $`\varphi a` to $`c`.
 
-Rules on pairs that commute with restriction and respect this relation descend uniquely to
-sheaf morphisms out of the extended Hom sheaf. For the identity homomorphism, these torsors
-are naturally isomorphic to the
-original Isom
-torsors, compatibly with their actions and endpoint transport. Along any isomorphism of coefficient
-sheaves the canonical morphism `toChangeBandHom` from the original Isom sheaf is an isomorphism.
-The construction is the
-Hom-sheaf part of change of band; composition and the pseudofunctor structure are not
-constructed here.
+Rules on pairs that commute with restriction and respect this relation descend uniquely to sheaf
+morphisms out of the extended Hom sheaf. For the identity homomorphism, these torsors are naturally
+isomorphic to the original Isom torsors, compatibly with their actions and endpoint transport. Along
+any isomorphism of coefficient sheaves the canonical morphism
+{forward (full := CategoryTheory.Pseudofunctor.AbelianBanding.toChangeBandHom)}`toChangeBandHom`
+from the original Isom sheaf is an isomorphism. The construction is the Hom-sheaf part of change of
+band; composition and the pseudofunctor structure are not constructed here.
 
 ## References
 
-* Martin Olsson, *Stacks* (lecture notes), Lemma 31.3 and Theorem 31.7.
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §1.3, for extension of the structure
+* Martin Olsson, _Stacks_ (lecture notes), Lemma 31.3 and Theorem 31.7.
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §1.3, for extension of the structure
   group of a torsor.
 -/
 
@@ -51,7 +54,7 @@ variable (φ : A ⟶ B) (U : C)
   [(J.over U).WEqualsLocallyBijective (Type v')]
 
 /-- The extended Isom torsors for change of band, contravariant in the source and covariant in
-the target. The coefficient group is the restriction of `B` to `J.over U`. -/
+the target. The coefficient group is the restriction of {lean}`B` to {lean}`J.over U`. -/
 -- Exposed so that section types reduce to those of the extended torsor; a definition keeps
 -- the composite object projection from simplifying inside the types of representative rules.
 @[expose] def changeBandHomFunctor :
@@ -65,7 +68,7 @@ the target. The coefficient group is the restriction of `B` to `J.over U`. -/
 variable {U}
 
 /-- The canonical morphism from the original Isom sheaf to the extended Hom sheaf, sending
-each local section `p` to `[p, 0]`. -/
+each local section $`p` to $`[p, 0]`. -/
 def toChangeBandHom (x y : F.obj (.mk (op U))) :
     F.sheafHom J x y ⟶ ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf :=
   (b.sheafHomTorsor x y (IsGerbe.exists_covering_iso _ _)).toMap _
@@ -83,7 +86,7 @@ instance isIso_toChangeBandHom [IsIso φ] (x y : F.obj (.mk (op U))) :
   rw [toChangeBandHom_def]
   exact Sheaf.Torsor.isIso_toMap _ _
 
-/-- A local contracted-product representative `[p, c]` in an extended Hom torsor. -/
+/-- A local contracted-product representative $`[p, c]` in an extended Hom torsor. -/
 def changeBandHomMk {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
     (p : (F.presheafHom x y).obj T) (c : B.obj.obj (op T.unop.left)) :
     ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf.obj.obj T :=
@@ -120,7 +123,7 @@ def changeBandHomEquiv {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
       ⟨((b.changeBandHomFunctor φ U).obj (op x, y)).smul_left_injective _,
         fun s ↦ MulAction.exists_smul_eq _ _ s⟩)
 
-/-- The coefficient equivalence sends `c` to the representative `[p, c]`. -/
+/-- The coefficient equivalence sends {lean}`c` to the representative $`[p, c]`. -/
 @[simp]
 lemma changeBandHomEquiv_apply {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
     (p : (F.presheafHom x y).obj T) (c : B.obj.obj (op T.unop.left)) :
@@ -173,7 +176,7 @@ lemma toChangeBandHom_homAct {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
     (abelianSheafToGrpSheaf_map_hom_app_abelianSheafToGrpSheafObjEquiv
       ((J.overPullback AddCommGrpCat.{v'} U).map φ) T (.ofAdd a))
 
-/-- The relation defining extension of the structure group: acting on `p` adds the image of
+/-- The relation defining extension of the structure group: acting on {lean}`p` adds the image of
 the acting coefficient to the new coefficient. -/
 @[simp]
 lemma changeBandHomMk_homAct {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
@@ -183,7 +186,7 @@ lemma changeBandHomMk_homAct {x y : F.obj (.mk (op U))} {T : (Over U)ᵒᵖ}
       b.changeBandHomMk φ p (c + φ.hom.app (op T.unop.left) a) := by
   rw [b.changeBandHomMk_add, changeBandHomMk, b.toChangeBandHom_homAct]
 
-/-- The morphism of sheaves taking `(p, c)` to the representative `[p, c]`. -/
+/-- The morphism of sheaves taking $`(p, c)` to the representative $`[p, c]`. -/
 def changeBandHomPairing (x y : F.obj (.mk (op U))) :
     F.sheafHom J x y ⊗ coefficientSheaf J B U ⟶
       ((b.changeBandHomFunctor φ U).obj (op x, y)).sheaf :=
@@ -209,7 +212,7 @@ lemma changeBandHomPairing_hom_app (x y : F.obj (.mk (op U))) (T : (Over U)ᵒ�
   erw [Sheaf.Torsor.mulRightPairing_hom_app, abelianSheafToGrpSheafForgetIso_hom_app]
   rfl
 
-/-- Every section of an extended Hom torsor is locally a representative `[p, c]`. -/
+/-- Every section of an extended Hom torsor is locally a representative $`[p, c]`. -/
 instance isLocallySurjective_changeBandHomPairing (x y : F.obj (.mk (op U))) :
     Sheaf.IsLocallySurjective (b.changeBandHomPairing φ x y) := by
   let P := b.sheafHomTorsor x y (IsGerbe.exists_covering_iso _ _)
@@ -279,7 +282,7 @@ private lemma coefficient_mulRight_smul (T : (Over U)ᵒᵖ)
 
 /-- A rule on pairs that commutes with restriction descends to the extended Hom sheaf when
 acting on the original isomorphism adds the image of the acting coefficient to the new
-coefficient. Compatibility with restriction is encoded by the sheaf morphism `u`. -/
+coefficient. Compatibility with restriction is encoded by the sheaf morphism {lean}`u`. -/
 def changeBandHomDesc {x y : F.obj (.mk (op U))} {Q : Sheaf (J.over U) (Type v')}
     (u : F.sheafHom J x y ⊗ coefficientSheaf J B U ⟶ Q)
     (hu : ∀ (T : (Over U)ᵒᵖ) (p : (F.presheafHom x y).obj T)
@@ -336,7 +339,7 @@ lemma changeBandHomPairing_desc {x y : F.obj (.mk (op U))}
   erw [Iso.hom_inv_id, MonoidalCategory.whiskerLeft_id]
   exact Category.id_comp (obj := Sheaf (J.over U) (Type v')) u
 
-/-- The descended morphism evaluates on `[p, c]` by the original rule on pairs. -/
+/-- The descended morphism evaluates on $`[p, c]` by the original rule on pairs. -/
 lemma changeBandHomDesc_hom_app_mk {x y : F.obj (.mk (op U))}
     {Q : Sheaf (J.over U) (Type v')}
     (u : F.sheafHom J x y ⊗ coefficientSheaf J B U ⟶ Q)

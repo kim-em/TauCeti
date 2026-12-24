@@ -8,17 +8,21 @@ module
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Retract
 import TauCeti.CategoryTheory.Retract.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of retracts of arrows via binary biproducts
 
-Let `F : C ⥤ D` be a fully faithful functor out of a preadditive category `C`.
+Let $`F : C \to D` be a fully faithful functor out of a preadditive category $`C`.
 
-* `CategoryTheory.Retract.biprodSwapIso`: given a common retract `Q : D` of `F.obj B` and
-  `F.obj B'`, the involution of `B ⊞ B'` exchanging the two copies of `Q`.
-* `CategoryTheory.RetractArrow.compBiprodPreimage`: if `i : P ⟶ Q` and `j : Q ⟶ R` are retracts
-  of `F.map a` and `F.map b`, then `i ≫ j` is a retract of the image under `F` of
-  `(a ⊞ 𝟙 B') ≫ θ ≫ (𝟙 B ⊞ b)`, where `θ` is `biprodSwapIso`.
+* {forward}`CategoryTheory.Retract.biprodSwapIso`: given a common retract $`Q : D` of $`F(B)` and
+  $`F(B')`, the involution of $`B \boxplus B'` exchanging the two copies of $`Q`.
+* {forward}`CategoryTheory.RetractArrow.compBiprodPreimage`: if $`i : P \longrightarrow Q` and
+  $`j : Q \longrightarrow R` are retracts of $`F(a)` and $`F(b)`, then $`i \gg j` is a retract of
+  the image under $`F` of $`(a \boxplus \mathbb{1}_{B'}) \gg \theta \gg (\mathbb{1}_B \boxplus b)`,
+  where $`\theta` is {forward (full := CategoryTheory.Retract.biprodSwapIso)}`biprodSwapIso`.
 -/
 
 public section
@@ -44,48 +48,49 @@ private theorem biprodSwap_comp_self :
     biprodSwap r₁ r₂ ≫ biprodSwap r₁ r₂ = 𝟙 (B ⊞ B') := by
   ext <;> simp [biprodSwap, Preadditive.comp_sub, Preadditive.sub_comp]
 
-/-- The involution of `B ⊞ B'` exchanging the two copies of the common retract `Q` of `F.obj B`
-and `F.obj B'`. Its off-diagonal entries lift the maps through `Q` by full faithfulness of `F`.
-The diagonal entries are the complementary idempotents in `C`. -/
+/-- The involution of {lean}`B ⊞ B'` exchanging the two copies of the common retract {lean}`Q` of
+{lean}`F.obj B` and {lean}`F.obj B'`. Its off-diagonal entries lift the maps through {lean}`Q` by
+full faithfulness of {lean}`F`. The diagonal entries are the complementary idempotents in {lean}`C`.
+-/
 noncomputable def biprodSwapIso : B ⊞ B' ≅ B ⊞ B' where
   hom := biprodSwap r₁ r₂
   inv := biprodSwap r₁ r₂
   hom_inv_id := biprodSwap_comp_self r₁ r₂
   inv_hom_id := biprodSwap_comp_self r₁ r₂
 
-/-- `biprodSwapIso` is an involution. -/
+/-- {name}`biprodSwapIso` is an involution. -/
 @[simp]
 theorem biprodSwapIso_inv : (r₁.biprodSwapIso r₂).inv = (r₁.biprodSwapIso r₂).hom :=
   (rfl)
 
-/-- `biprodSwapIso` is self-inverse. -/
+/-- {name}`biprodSwapIso` is self-inverse. -/
 @[reassoc (attr := simp)]
 theorem biprodSwapIso_hom_comp_self :
     (r₁.biprodSwapIso r₂).hom ≫ (r₁.biprodSwapIso r₂).hom = 𝟙 (B ⊞ B') :=
   biprodSwap_comp_self r₁ r₂
 
-/-- Action of `biprodSwapIso` on the first summand. -/
+/-- Action of {name}`biprodSwapIso` on the first summand. -/
 @[reassoc (attr := simp)]
 theorem inl_biprodSwapIso_hom :
     biprod.inl ≫ (r₁.biprodSwapIso r₂).hom =
       biprod.lift (𝟙 B - F.preimage (r₁.r ≫ r₁.i)) (F.preimage (r₁.r ≫ r₂.i)) := by
   simp [biprodSwapIso, biprodSwap]
 
-/-- Action of `biprodSwapIso` on the second summand. -/
+/-- Action of {name}`biprodSwapIso` on the second summand. -/
 @[reassoc (attr := simp)]
 theorem inr_biprodSwapIso_hom :
     biprod.inr ≫ (r₁.biprodSwapIso r₂).hom =
       biprod.lift (F.preimage (r₂.r ≫ r₁.i)) (𝟙 B' - F.preimage (r₂.r ≫ r₂.i)) := by
   simp [biprodSwapIso, biprodSwap]
 
-/-- First projection of `biprodSwapIso`. -/
+/-- First projection of {name}`biprodSwapIso`. -/
 @[reassoc (attr := simp)]
 theorem biprodSwapIso_hom_fst :
     (r₁.biprodSwapIso r₂).hom ≫ biprod.fst =
       biprod.desc (𝟙 B - F.preimage (r₁.r ≫ r₁.i)) (F.preimage (r₂.r ≫ r₁.i)) := by
   ext <;> simp
 
-/-- Second projection of `biprodSwapIso`. -/
+/-- Second projection of {name}`biprodSwapIso`. -/
 @[reassoc (attr := simp)]
 theorem biprodSwapIso_hom_snd :
     (r₁.biprodSwapIso r₂).hom ≫ biprod.snd =
@@ -153,9 +158,11 @@ private theorem compBiprodPreimage_r_w :
         simp only [F.map_comp, eR, F.map_preimage, Category.assoc]
         simp
 
-/-- Let `F : C ⥤ D` be a fully faithful functor out of a preadditive category. If `i : P ⟶ Q`
-and `j : Q ⟶ R` are retracts of `F.map a` and `F.map b`, then `i ≫ j` is a retract of the image
-under `F` of `(a ⊞ 𝟙 B') ≫ θ ≫ (𝟙 B ⊞ b)`, where `θ` is `Retract.biprodSwapIso`. -/
+/-- Let {lean}`F : C ⥤ D` be a fully faithful functor out of a preadditive category. If
+$`i : P \longrightarrow Q` and $`j : Q \longrightarrow R` are retracts of {lean}`F.map a` and
+{lean}`F.map b`, then $`i \gg j` is a retract of the image under {lean}`F` of
+$`(a \boxplus \mathbb{1}_{B'}) \gg \theta \gg (\mathbb{1}_B \boxplus b)`, where $`\theta` is
+{name}`Retract.biprodSwapIso`. -/
 noncomputable def compBiprodPreimage :
     RetractArrow (i ≫ j) (F.map (biprod.map a (𝟙 B') ≫
       (ri.right.biprodSwapIso rj.left).hom ≫ biprod.map (𝟙 B) b)) where

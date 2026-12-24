@@ -7,46 +7,59 @@ module
 
 public import TauCeti.CategoryTheory.Pro.Const.Hom
 public import TauCeti.CategoryTheory.Pro.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pro-objects of an under category
 
-For an object `c` of a category `C`, a pro-object of the under category `Under c` is the same as
-a pro-object of `C` under the constant pro-object on `c`:
-`TauCeti.Pro.underEquivalence c : Pro (Under c) ≌ Under (Pro.const.obj c)`.
+For an object $`c` of a category $`C`, a pro-object of the under category
+{name}`CategoryTheory.Under` $`c` is the same as a pro-object of $`C` under the constant pro-object
+on $`c`: {forward}`TauCeti.Pro.underEquivalence` $`c` is an equivalence
+of categories from $`\operatorname{Pro}(\operatorname{Under}(c))` to
+$`\operatorname{Under}(\operatorname{Pro.const}(c))`.
 
-The functor `TauCeti.Pro.toUnder c` forgets the structure maps levelwise, by the prolongation
-`(Under.forget c).mapPro`, and remembers them as a single point of the whole pro-object: the image
-of the unique morphism from the constant pro-object on the initial object `Under.mk (𝟙 c)`. On the
-pro-object presented by a cofiltered diagram `F : I ⥤ Under c` this point is
-`TauCeti.Pro.pointOfUnder F : Pro.const.obj c ⟶ Pro.mk (F ⋙ Under.forget c)`, the compatible
-family of structure maps `(F.obj i).hom` (`TauCeti.Pro.toUnderObjMkIso`).
+The functor {forward}`TauCeti.Pro.toUnder` $`c` forgets the structure maps levelwise, by the
+prolongation {name}`CategoryTheory.Functor.mapPro` of {name}`CategoryTheory.Under.forget` $`c`, and
+remembers them as a single point of the whole pro-object: the image of the unique morphism from the
+constant pro-object on the initial object $`\operatorname{Under.mk}(\mathrm{id}_c)`. On the
+pro-object presented by a cofiltered diagram $`F : I \to \operatorname{Under}(c)` this point is
+{forward}`TauCeti.Pro.pointOfUnder` $`F`, a morphism
+$`\operatorname{Pro.const}(c) \to \operatorname{Pro.mk}(\operatorname{Under.forget}(c) \circ F)`:
+the compatible family of structure maps $`c \to F(i)` ({forward}`TauCeti.Pro.toUnderObjMkIso`).
 
-The functor is an equivalence. It is faithful because `Under.forget c` is. Every point of
-`Pro.mk F` is a compatible family of maps `c ⟶ F.obj i` (`TauCeti.Pro.constHomEquiv`), so it lifts
-`F` to a diagram in `Under c`, which gives essential surjectivity. For fullness, a morphism of
-pro-objects respecting the points has, at each stage, a representative `F.obj i ⟶ G.obj j`
-that respects the structure maps; these are morphisms of `Under c`, and they are compatible
-because the faithful functor `Under.forget c` detects equality of stage representatives
-(`TauCeti.Pro.π_comp_const_map_map_eq_iff`).
+The functor is an equivalence. It is faithful because {name}`CategoryTheory.Under.forget` $`c` is.
+Every point of {name}`TauCeti.Pro.mk` $`F` is a compatible family of maps $`c \to F(i)`
+({name}`TauCeti.Pro.constHomEquiv`), so it lifts $`F` to a diagram in {name}`CategoryTheory.Under`
+$`c`, which gives essential surjectivity. For fullness, a morphism of pro-objects respecting the
+points has, at each stage, a representative $`F(i) \to G(j)` that respects the structure maps; these
+are morphisms of {name}`CategoryTheory.Under` $`c`, and they are compatible because the faithful
+functor {name}`CategoryTheory.Under.forget` $`c` detects equality of stage representatives
+({name}`TauCeti.Pro.π_comp_const_map_map_eq_iff`).
 
-For simplicial sets and `c = Δ[0]` this identifies pointed pro-simplicial sets, pointed by a
+For simplicial sets and $`c = \Delta[0]` this identifies pointed pro-simplicial sets, pointed by a
 morphism from the point into the whole pro-object, with pro-objects of pointed simplicial sets.
 Functors on pointed objects, such as homotopy groups, then prolong to pointed pro-objects by
-`CategoryTheory.Functor.mapPro`, functorially in pointed morphisms.
+{name}`CategoryTheory.Functor.mapPro`, functorially in pointed morphisms.
 
 ## Main definitions
 
-* `TauCeti.Pro.toUnder c`: the functor `Pro (Under c) ⥤ Under (Pro.const.obj c)`.
-* `TauCeti.Pro.pointOfUnder F`: the point of `Pro.mk (F ⋙ Under.forget c)` given by the structure
-  maps of `F : I ⥤ Under c`.
-* `TauCeti.Pro.toUnderObjMkIso F`: the image of `Pro.mk F` is `Pro.mk (F ⋙ Under.forget c)` with
-  the point `pointOfUnder F`.
-* `TauCeti.Pro.underEquivalence c`: the equivalence `Pro (Under c) ≌ Under (Pro.const.obj c)`.
+* {forward}`TauCeti.Pro.toUnder` $`c`: the functor
+  $`\operatorname{Pro}(\operatorname{Under}(c)) \to \operatorname{Under}(\operatorname{Pro.const}(c))`.
+* {forward}`TauCeti.Pro.pointOfUnder` $`F`: the point of
+  $`\operatorname{Pro.mk}(\operatorname{Under.forget}(c) \circ F)` given by the structure maps of
+  $`F : I \to \operatorname{Under}(c)`.
+* {forward}`TauCeti.Pro.toUnderObjMkIso` $`F`: the image of {name}`TauCeti.Pro.mk` $`F` is
+  $`\operatorname{Pro.mk}(\operatorname{Under.forget}(c) \circ F)` with the point
+  {forward}`TauCeti.Pro.pointOfUnder` $`F`.
+* {forward}`TauCeti.Pro.underEquivalence` $`c`: the equivalence of categories from
+  $`\operatorname{Pro}(\operatorname{Under}(c))` to
+  $`\operatorname{Under}(\operatorname{Pro.const}(c))`.
 
 ## References
 
-* D. C. Isaksen, *A model structure on the category of pro-simplicial sets*, Trans. Amer. Math.
+* D. C. Isaksen, _A model structure on the category of pro-simplicial sets_, Trans. Amer. Math.
   Soc. 353 (2001), §§4–6 (pointed pro-spaces).
 -/
 
@@ -63,9 +76,9 @@ universe v u
 variable {C : Type u} [Category.{v} C] (c : C)
   {I J : Type v} [SmallCategory I] [IsCofiltered I] [SmallCategory J] [IsCofiltered J]
 
-/-- The point of the image in `Pro C` of a pro-object of `Under c`: the image under
-`(Under.forget c).mapPro` of the unique morphism from the constant pro-object on the initial
-object `Under.mk (𝟙 c)`. It is natural because that constant pro-object is initial. -/
+/-- The point of the image in {lean}`Pro C` of a pro-object of {lean}`Under c`: the image under
+{lean}`(Under.forget c).mapPro` of the unique morphism from the constant pro-object on the initial
+object {lean}`Under.mk (𝟙 c)`. It is natural because that constant pro-object is initial. -/
 def underPoint :
     (Functor.const (Pro (Under c))).obj (const.obj c) ⟶ (Under.forget c).mapPro where
   app X := ((Under.forget c).constCompMapProIso.inv.app (Under.mk (𝟙 c)) :
@@ -76,15 +89,15 @@ def underPoint :
     congr 2
     exact Under.mkIdInitial.proConst.hom_ext _ _
 
-/-- The components of `underPoint` are images of the morphisms out of the initial constant
+/-- The components of {name}`underPoint` are images of the morphisms out of the initial constant
 pro-object. -/
 theorem underPoint_app (X : Pro (Under c)) :
     (underPoint c).app X = ((Under.forget c).constCompMapProIso.inv.app (Under.mk (𝟙 c)) :
       const.obj c ⟶ _) ≫ (Under.forget c).mapPro.map (Under.mkIdInitial.proConst.to X) :=
   (rfl)
 
-/-- On a presented pro-object, the point `underPoint` reads, at each stage, as the structure map
-of that stage. -/
+/-- On a presented pro-object, the point {name}`underPoint` reads, at each stage, as the structure
+map of that stage. -/
 @[reassoc (attr := simp)]
 theorem underPoint_app_mk_π (F : I ⥤ Under c) (i : I) :
     (underPoint c).app (mk F) ≫ (Under.forget c).mapPro.map (π F i) ≫
@@ -98,49 +111,51 @@ theorem underPoint_app_mk_π (F : I ⥤ Under c) (i : I) :
     Iso.inv_hom_id_app_assoc]
   simp
 
-/-- The functor from pro-objects of `Under c` to pro-objects of `C` under the constant pro-object
-on `c`. It forgets the structure maps levelwise and remembers them as the point `underPoint c`. -/
+/-- The functor from pro-objects of {lean}`Under c` to pro-objects of {lean}`C` under the constant
+pro-object on {lean}`c`. It forgets the structure maps levelwise and remembers them as the point
+{lean}`underPoint c`. -/
 -- Expose the underlying pro-objects and morphisms so pointed maps can be typed without equality
 -- transports.
 @[expose]
 def toUnder : Pro (Under c) ⥤ Under (const.obj c) :=
   Under.lift (Under.forget c).mapPro (underPoint c)
 
-/-- The underlying pro-object of the image under `toUnder` is the levelwise image under
-`Under.forget c`. -/
+/-- The underlying pro-object of the image under {name}`toUnder` is the levelwise image under
+{lean}`Under.forget c`. -/
 @[simp]
 theorem toUnder_obj_right (X : Pro (Under c)) :
     ((toUnder c).obj X).right = (Under.forget c).mapPro.obj X := (rfl)
 
-/-- The point of the image under `toUnder` is `underPoint`. -/
+/-- The point of the image under {name}`toUnder` is {name}`underPoint`. -/
 @[simp]
 theorem toUnder_obj_hom (X : Pro (Under c)) :
     ((toUnder c).obj X).hom = (underPoint c).app X := (rfl)
 
-/-- The underlying morphism of the image under `toUnder` is the levelwise image under
-`Under.forget c`. -/
+/-- The underlying morphism of the image under {name}`toUnder` is the levelwise image under
+{lean}`Under.forget c`. -/
 @[simp]
 theorem toUnder_map_right {X Y : Pro (Under c)} (f : X ⟶ Y) :
     ((toUnder c).map f).right = (Under.forget c).mapPro.map f := (rfl)
 
-/-- Forgetting the point of `toUnder` gives the prolongation of `Under.forget c`. -/
+/-- Forgetting the point of {name}`toUnder` gives the prolongation of {lean}`Under.forget c`. -/
 theorem toUnder_comp_forget : toUnder c ⋙ Under.forget _ = (Under.forget c).mapPro := (rfl)
 
 variable {c}
 
-/-- The point of the pro-object presented by `F ⋙ Under.forget c` given by the compatible
-family of structure maps `(F.obj i).hom : c ⟶ (F.obj i).right`. -/
+/-- The point of the pro-object presented by {lean}`F ⋙ Under.forget c` given by the compatible
+family of structure maps {lean}`fun i => ((F.obj i).hom : c ⟶ (F.obj i).right)`. -/
 def pointOfUnder (F : I ⥤ Under c) : const.obj c ⟶ mk (F ⋙ Under.forget c) :=
   (constHomEquiv c (F ⋙ Under.forget c)).symm ⟨fun i ↦ (F.obj i).hom, fun f ↦ Under.w (F.map f)⟩
 
-/-- At each stage, the point `pointOfUnder F` is the structure map of that stage. -/
+/-- At each stage, the point {lean}`pointOfUnder F` is the structure map of that stage. -/
 @[reassoc (attr := simp)]
 theorem pointOfUnder_π (F : I ⥤ Under c) (i : I) :
     pointOfUnder F ≫ π (F ⋙ Under.forget c) i = const.map (F.obj i).hom :=
   constHomEquiv_symm_π _ _ _ i
 
-/-- Read through the levelwise comparison `limCompMapProIso`, the point `underPoint` of a
-presented pro-object is `pointOfUnder`. -/
+/-- Read through the levelwise comparison
+{name (full := CategoryTheory.Functor.limCompMapProIso)}`limCompMapProIso`, the point
+{name}`underPoint` of a presented pro-object is {name}`pointOfUnder`. -/
 @[reassoc]
 theorem underPoint_app_mk_comp_limCompMapProIso_hom_app (F : I ⥤ Under c) :
     (underPoint c).app (mk F) ≫
@@ -148,25 +163,25 @@ theorem underPoint_app_mk_comp_limCompMapProIso_hom_app (F : I ⥤ Under c) :
       pointOfUnder F :=
   hom_ext fun i ↦ by simp
 
-/-- **`toUnder` on presented pro-objects.** The image of the pro-object presented by
-`F : I ⥤ Under c` is the pro-object presented by `F ⋙ Under.forget c`, pointed by the structure
-maps of `F`. -/
+/-- *{name}`toUnder` on presented pro-objects.* The image of the pro-object presented by
+{lean}`F : I ⥤ Under c` is the pro-object presented by {lean}`F ⋙ Under.forget c`, pointed by the
+structure maps of {lean}`F`. -/
 def toUnderObjMkIso (F : I ⥤ Under c) : (toUnder c).obj (mk F) ≅ Under.mk (pointOfUnder F) :=
   Under.isoMk ((Under.forget c).limCompMapProIso.app F)
     (underPoint_app_mk_comp_limCompMapProIso_hom_app F)
 
-/-- The underlying isomorphism of `toUnderObjMkIso` is the levelwise comparison. -/
+/-- The underlying isomorphism of {name}`toUnderObjMkIso` is the levelwise comparison. -/
 @[simp]
 theorem toUnderObjMkIso_hom_right (F : I ⥤ Under c) :
     (toUnderObjMkIso F).hom.right = (Under.forget c).limCompMapProIso.hom.app F := (rfl)
 
-/-- The underlying inverse of `toUnderObjMkIso` is the inverse levelwise comparison. -/
+/-- The underlying inverse of {name}`toUnderObjMkIso` is the inverse levelwise comparison. -/
 @[simp]
 theorem toUnderObjMkIso_inv_right (F : I ⥤ Under c) :
     (toUnderObjMkIso F).inv.right = (Under.forget c).limCompMapProIso.inv.app F := (rfl)
 
-/-- A pointed morphism between presented pro-objects has, at each stage `j` of the target, a
-representative `F.obj i ⟶ G.obj j` that respects the structure maps. -/
+/-- A pointed morphism between presented pro-objects has, at each stage {lean}`j` of the target, a
+representative $`F(i) \to G(j)` that respects the structure maps. -/
 private theorem exists_stage {F : I ⥤ Under c} {G : J ⥤ Under c}
     {g : mk (F ⋙ Under.forget c) ⟶ mk (G ⋙ Under.forget c)}
     (hg : pointOfUnder F ≫ g = pointOfUnder G) (j : J) : ∃ (i : I) (h : F.obj i ⟶ G.obj j),
@@ -178,7 +193,7 @@ private theorem exists_stage {F : I ⥤ Under c} {G : J ⥤ Under c}
   exact hw
 
 /-- Every pointed morphism between presented pro-objects comes from a morphism of pro-objects
-of `Under c`. -/
+of {lean}`Under c`. -/
 private theorem exists_lift {F : I ⥤ Under c} {G : J ⥤ Under c}
     {g : mk (F ⋙ Under.forget c) ⟶ mk (G ⋙ Under.forget c)}
     (hg : pointOfUnder F ≫ g = pointOfUnder G) :
@@ -242,8 +257,8 @@ instance : (toUnder c).EssSurj where
 instance : (toUnder c).IsEquivalence where
 
 variable (c) in
-/-- **Pro-objects of an under category.** Pro-objects of `Under c` are equivalent to pro-objects
-of `C` under the constant pro-object on `c`, by `toUnder c`. -/
+/-- *Pro-objects of an under category.* Pro-objects of {lean}`Under c` are equivalent to pro-objects
+of {lean}`C` under the constant pro-object on {lean}`c`, by {lean}`toUnder c`. -/
 -- Expose the functor, so that the counit can be compared with isomorphisms out of objects of the
 -- form `(toUnder c).obj _`.
 @[expose]
@@ -252,15 +267,16 @@ def underEquivalence : Pro (Under c) ≌ Under (const.obj c) := (toUnder c).asEq
 @[simp]
 theorem underEquivalence_functor : (underEquivalence c).functor = toUnder c := (rfl)
 
-/-- The pro-object of `Under c` corresponding to the pro-object presented by `F ⋙ Under.forget c`
-with the point given by the structure maps of `F` is `Pro.mk F`. -/
+/-- The pro-object of {lean}`Under c` corresponding to the pro-object presented by
+{lean}`F ⋙ Under.forget c` with the point given by the structure maps of {lean}`F` is
+{lean}`Pro.mk F`. -/
 def underEquivalenceInverseObjMkIso (F : I ⥤ Under c) :
     (underEquivalence c).inverse.obj (Under.mk (pointOfUnder F)) ≅ mk F :=
   (toUnder c).preimageIso
     ((underEquivalence c).counitIso.app (Under.mk (pointOfUnder F)) ≪≫ (toUnderObjMkIso F).symm)
 
-/-- Under `toUnder`, the comparison `underEquivalenceInverseObjMkIso F` is the counit of
-`underEquivalence c` followed by the inverse of `toUnderObjMkIso F`. -/
+/-- Under {name}`toUnder`, the comparison {lean}`underEquivalenceInverseObjMkIso F` is the counit of
+{lean}`underEquivalence c` followed by the inverse of {lean}`toUnderObjMkIso F`. -/
 @[simp]
 theorem toUnder_map_underEquivalenceInverseObjMkIso_hom (F : I ⥤ Under c) :
     (toUnder c).map (underEquivalenceInverseObjMkIso F).hom =
@@ -268,8 +284,8 @@ theorem toUnder_map_underEquivalenceInverseObjMkIso_hom (F : I ⥤ Under c) :
         (toUnder c).obj ((underEquivalence c).inverse.obj _) ⟶ _) ≫ (toUnderObjMkIso F).inv :=
   (toUnder c).map_preimage _
 
-/-- Under `toUnder`, the inverse comparison `underEquivalenceInverseObjMkIso F` is
-`toUnderObjMkIso F` followed by the inverse counit of `underEquivalence c`. -/
+/-- Under {name}`toUnder`, the inverse comparison {lean}`underEquivalenceInverseObjMkIso F` is
+{lean}`toUnderObjMkIso F` followed by the inverse counit of {lean}`underEquivalence c`. -/
 @[simp]
 theorem toUnder_map_underEquivalenceInverseObjMkIso_inv (F : I ⥤ Under c) :
     (toUnder c).map (underEquivalenceInverseObjMkIso F).inv =

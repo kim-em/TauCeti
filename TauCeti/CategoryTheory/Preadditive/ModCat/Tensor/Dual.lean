@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Category.ModuleCat.Ulift
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Dual
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-linear tensor–dual comparison
 
-Linear maps out of the coend tensor product correspond to maps into the pointwise scalar
-dual (`TauCeti.ModCat.linearTensorDualHomEquiv`), upgrading to an `R`-linear equivalence
-(`TauCeti.ModCat.linearTensorDualLinearEquiv`) and a natural isomorphism of representable
-functors (`TauCeti.ModCat.linearTensorDualNatIso`, natural in the left module via
-`TauCeti.ModCat.linearTensorDualNatIso_naturality_left`). The correspondence sends evaluation
-at a pure tensor to iterated evaluation. This is the scalar-linear form of the comparison in
-Stenström, *Purity in functor categories*, Theorem 1.
+Linear maps out of the coend tensor product correspond to maps into the pointwise scalar dual
+({forward}`TauCeti.ModCat.linearTensorDualHomEquiv`), upgrading to an $`R`-linear equivalence
+({forward}`TauCeti.ModCat.linearTensorDualLinearEquiv`) and a natural isomorphism of representable
+functors ({forward}`TauCeti.ModCat.linearTensorDualNatIso`, natural in the left module via
+{forward}`TauCeti.ModCat.linearTensorDualNatIso_naturality_left`). The correspondence sends
+evaluation at a pure tensor to iterated evaluation. This is the scalar-linear form of the comparison
+in Stenström, _Purity in functor categories_, Theorem 1.
 
 For an injective cogenerator of scalar modules, this comparison detects monomorphisms
 after tensoring by extension of maps into the pointwise dual, as in Lambek,
-*A module is flat if and only if its character module is injective*, pp. 239–241.
+_A module is flat if and only if its character module is injective_, pp. 239–241.
 -/
 
 public section
@@ -308,28 +311,30 @@ private noncomputable def dualToTensorLinearEquiv (F : ModCat.{w} C) (G : ModCat
     rw [RingHom.id_apply]
     exact linearTensorDualHomEquiv_symm_smul R E F G r k
 
-/-- The `R`-linear upgrade of `linearTensorDualHomEquiv`: linear maps out of the coend tensor
-correspond `R`-linearly to morphisms into the pointwise scalar dual. -/
+/-- The {lean}`R`-linear upgrade of {name}`linearTensorDualHomEquiv`: linear maps out of the coend
+tensor correspond {lean}`R`-linearly to morphisms into the pointwise scalar dual. -/
 noncomputable def linearTensorDualLinearEquiv (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ) :
     (((linearTensor (C := C) R).obj G).obj F ⟶ E) ≃ₗ[R]
       (G ⟶ (dual (C := C) R E).obj (op F)) :=
   (dualToTensorLinearEquiv R E F G).symm
 
-/-- `linearTensorDualLinearEquiv` has the same underlying map as `linearTensorDualHomEquiv`. -/
+/-- {name}`linearTensorDualLinearEquiv` has the same underlying map as
+{name}`linearTensorDualHomEquiv`. -/
 @[simp]
 theorem linearTensorDualLinearEquiv_apply (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ)
     (h : ((linearTensor (C := C) R).obj G).obj F ⟶ E) :
     linearTensorDualLinearEquiv R E F G h = linearTensorDualHomEquiv R E h :=
   (rfl)
 
-/-- The inverse of `linearTensorDualLinearEquiv` is `(linearTensorDualHomEquiv R E).symm`. -/
+/-- The inverse of {name}`linearTensorDualLinearEquiv` is
+{lean}`(linearTensorDualHomEquiv (C := C) R E).symm`. -/
 @[simp]
 theorem linearTensorDualLinearEquiv_symm_apply (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ)
     (k : G ⟶ (dual (C := C) R E).obj (op F)) :
     (linearTensorDualLinearEquiv R E F G).symm k = (linearTensorDualHomEquiv R E).symm k :=
   (rfl)
 
-/-- The tensor–dual correspondence is natural in the left module `F`. -/
+/-- The tensor–dual correspondence is natural in the left module {lean}`F`. -/
 @[simp↓]
 theorem linearTensorDualHomEquiv_naturality_left {F F' : ModCat.{w} C} (f : F ⟶ F')
     (G : ModCat.{w} Cᵒᵖ) (h : (((linearTensor (C := C) R).flip.obj F').obj G) ⟶ E) :
@@ -367,8 +372,9 @@ theorem linearTensorDualHomEquiv_naturality_left {F F' : ModCat.{w} C} (f : F �
       rw [← hcomp]
       exact (linearTensorDualHomEquiv_symm_tmul R E (k ≫ (dual R E).map f.op) X x y).symm
 
-/-- Natural isomorphism `Hom_R(- ⊗_C F, E) ≅ Hom(-, F^E)` (lifted to the hom universe of
-`ModCat Cᵒᵖ`) obtained from the `R`-linear tensor–dual adjunction. -/
+/-- Natural isomorphism $`\operatorname{Hom}_R(- \otimes_C F, E) \cong \operatorname{Hom}(-, F^E)`
+(lifted to the hom universe of {lean}`ModCat Cᵒᵖ`) obtained from the {lean}`R`-linear tensor–dual
+adjunction. -/
 noncomputable def linearTensorDualNatIso (F : ModCat.{w} C) :
     ((linearTensor (C := C) R).flip.obj F).op ⋙
         (linearYoneda R (ModuleCat.{w} R)).obj E ⋙
@@ -380,14 +386,15 @@ noncomputable def linearTensorDualNatIso (F : ModCat.{w} C) :
       ext ⟨h⟩
       exact linearTensorDualHomEquiv_naturality R E g.unop h
 
-/-- On each right module `G`, `linearTensorDualNatIso` applies `linearTensorDualHomEquiv`. -/
+/-- On each right module {lean}`G`, {name}`linearTensorDualNatIso` applies
+{name}`linearTensorDualHomEquiv`. -/
 theorem linearTensorDualNatIso_hom_app_apply (F : ModCat.{w} C) (G : ModCat.{w} Cᵒᵖ)
     (h : ((linearTensor (C := C) R).flip.obj F).obj G ⟶ E) :
     (linearTensorDualNatIso (C := C) R E F).hom.app (op G) (ULift.up h) =
       linearTensorDualHomEquiv R E h :=
   (rfl)
 
-/-- Naturality of `linearTensorDualNatIso` in the left module `F`. -/
+/-- Naturality of {name}`linearTensorDualNatIso` in the left module {lean}`F`. -/
 theorem linearTensorDualNatIso_naturality_left {F F' : ModCat.{w} C} (f : F ⟶ F') :
     Functor.whiskerRight (NatTrans.op ((linearTensor (C := C) R).flip.map f))
         ((linearYoneda R (ModuleCat.{w} R)).obj E ⋙ ModuleCat.uliftFunctor.{u, w} R) ≫

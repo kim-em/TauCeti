@@ -9,14 +9,20 @@ public import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 public import TauCeti.CategoryTheory.Preadditive.ModCat.ULift.Projective
 
 import TauCeti.CategoryTheory.Preadditive.ModCat.Grothendieck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension under universe lifting of modules
 
 For an essentially small source, the module-value lift preserves and reflects strict
-projective-dimension bounds (`hasProjectiveDimensionLT_uliftFunctor_obj_iff`), hence preserves
-projective dimension (`projectiveDimension_uliftFunctor_obj`). This lets us compare global
-dimensions by computing the projective dimensions of cyclic modules in either value universe.
+projective-dimension bounds
+({forward (full := TauCeti.ModCat.hasProjectiveDimensionLT_uliftFunctor_obj_iff)}`hasProjectiveDimensionLT_uliftFunctor_obj_iff`),
+hence preserves projective dimension
+({forward (full := TauCeti.ModCat.projectiveDimension_uliftFunctor_obj)}`projectiveDimension_uliftFunctor_obj`).
+This lets us compare global dimensions by computing the projective dimensions of cyclic modules in
+either value universe.
 -/
 
 public section

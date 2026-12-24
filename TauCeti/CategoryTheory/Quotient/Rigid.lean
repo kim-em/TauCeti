@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Quotient.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 
+set_option doc.verso true
+
 /-!
 # Duals in quotients by monoidal relations
 
@@ -16,22 +18,23 @@ right duals of its objects. Its evaluations and coevaluations are the classes of
 ones, and taking adjoint mates commutes with the quotient functor. In particular, left rigidity,
 right rigidity and rigidity descend to the quotient.
 
-The duals follow `CategoryTheory.Functor.mapHasLeftDual` and
-`CategoryTheory.Functor.mapHasRightDual` along the strong monoidal quotient functor. The
-pairings are defined directly by mapping evaluations and coevaluations, without identity
-comparison morphisms. These evaluations and coevaluations compute to the mapped source
-morphisms, as do exposed `CategoryTheory.rightDualIso` comparisons built directly from them,
-such as `TauCeti.drinfeldIso`.
-The per-object dual instances use the caller's dual of the underlying object `X.as`, so they
-need a dual only on the corresponding side, not rigidity of the whole source category.
+The duals follow {name}`CategoryTheory.Functor.mapHasLeftDual` and
+{name}`CategoryTheory.Functor.mapHasRightDual` along the strong monoidal quotient functor. The
+pairings are defined directly by mapping evaluations and coevaluations, without identity comparison
+morphisms. These evaluations and coevaluations compute to the mapped source morphisms, as do exposed
+{name}`CategoryTheory.rightDualIso` comparisons built directly from them, such as
+{name (scope := "TauCeti.CategoryTheory.Monoidal.Rigid.Drinfeld")}`TauCeti.drinfeldIso`. The
+per-object dual instances use the caller's dual of the underlying object
+{name}`CategoryTheory.Quotient.as` of $`X`, so they need a dual only on the corresponding side, not
+rigidity of the whole source category.
 
-The right-dual comparison of the quotient functor is the identity.
-The right-dual tensor comparison descends whenever the two objects and their tensor product
-have chosen right duals. For a right rigid source, the unit dual identification descends, as do
-the tensor and unit comparisons of the double-right-dual functor (`μ`, `δ`, `ε`, `η`). These
-equations supply the comparison data for descent of pivotal structures. The bidual
-comparison of the quotient functor is the identity, and factoring a strong monoidal functor
-through the quotient retains its dual and bidual comparisons.
+The right-dual comparison of the quotient functor is the identity. The right-dual tensor comparison
+descends whenever the two objects and their tensor product have chosen right duals. For a right
+rigid source, the unit dual identification descends, as do the tensor and unit comparisons of the
+double-right-dual functor ($`\mu`, $`\delta`, $`\varepsilon`, $`\eta`). These equations supply the
+comparison data for descent of pivotal structures. The bidual comparison of the quotient functor is
+the identity, and factoring a strong monoidal functor through the quotient retains its dual and
+bidual comparisons.
 
 In particular, this gives the rigid structure used in semisimplification of diagram categories
 by tensor ideals. For the Temperley–Lieb setting, see F. M. Goodman and H. Wenzl, *Ideals in the
@@ -154,7 +157,7 @@ theorem evaluation_rightDual_obj (X : C) [HasRightDual X] :
 
 /-- Evaluation on the image of an object with its descended right dual, through the identity
 tensor and unit comparisons of the quotient functor. This is the form of the evaluation
-hypotheses of `CategoryTheory.Functor.rightDualIso_eq_mapIso`. -/
+hypotheses of {name}`CategoryTheory.Functor.rightDualIso_eq_mapIso`. -/
 theorem evaluation_rightDual_obj_eq_μ_comp (X : C) [HasRightDual X] :
     ε_ ((functor r).obj X) ((functor r).obj X)ᘁ =
       μ (functor r) Xᘁ X ≫ (functor r).map (ε_ X Xᘁ) ≫ η (functor r) := by

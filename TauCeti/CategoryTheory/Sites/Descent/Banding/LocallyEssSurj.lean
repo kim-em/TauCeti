@@ -8,6 +8,8 @@ module
 public import TauCeti.CategoryTheory.Sites.Descent.Banding
 public import TauCeti.CategoryTheory.Sites.Descent.LocallyEssSurj
 
+set_option doc.verso true
+
 /-!
 # Bandings and locally essentially surjective transformations
 

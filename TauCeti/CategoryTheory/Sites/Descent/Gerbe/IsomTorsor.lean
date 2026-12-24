@@ -7,33 +7,47 @@ module
 
 public import TauCeti.CategoryTheory.Sites.Descent.Gerbe.HomSheaf
 public import TauCeti.CategoryTheory.Sites.Descent.IsomTorsor.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Band-preserving morphisms are isomorphisms of the torsors of isomorphisms
 
-Let `η : F ⟶ G` be a strong transformation of prestacks `LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` with
-groupoid fibres, preserving `A`-bandings `bF` and `bG`. For objects `x`, `y` over `U` that are
-locally isomorphic, as any two objects of a gerbe are, the sheaf `Isom(x, y)` on `J.over U` is a
-torsor under the restriction of `A` (`AbelianBanding.sheafHomTorsor`). So is
-`Isom(η_U x, η_U y)`, and the map of sheaves of morphisms `GerbeMorphismPullback.homSheafMap` is
-equivariant for these two torsor structures, because the transports `homMap` commute with the
-action of the band (`GerbeMorphismPullback.homMap_homAct`). It is therefore a morphism of torsors,
-and every morphism of torsors is an isomorphism, so it is an isomorphism of torsors
-(`GerbeMorphismPullback.sheafHomTorsorIso`). This needs no global anchor, and of the gerbe
-condition only the local isomorphy of `x` and `y`. For gerbes it is the equivariant form of the
-isomorphism of sheaves of morphisms `GerbeMorphismPullback.homSheafIso` (Olsson, Lemma 31.3 and
-Remark 31.5).
+Let $`\eta : F \longrightarrow G` be a strong transformation of prestacks (pseudofunctors from
+$`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to $`\operatorname{Cat}`) with groupoid fibres,
+preserving $`A`-bandings $`bF` and $`bG`. For objects $`x`, $`y` over $`U` that are locally
+isomorphic, as any two objects of a gerbe are, the sheaf $`\operatorname{Isom}(x, y)` on
+{name}`CategoryTheory.GrothendieckTopology.over` of $`J` and $`U` is a torsor under the restriction
+of $`A`
+({name (full := CategoryTheory.Pseudofunctor.AbelianBanding.sheafHomTorsor)}`AbelianBanding.sheafHomTorsor`).
+So is $`\operatorname{Isom}(\eta_U(x), \eta_U(y))`, and the map of sheaves of morphisms
+{name (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafMap)}`GerbeMorphismPullback.homSheafMap`
+is equivariant for these two torsor structures, because the transports
+{name (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homMap)}`homMap` commute with the
+action of the band
+({name (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homMap_homAct)}`GerbeMorphismPullback.homMap_homAct`).
+It is therefore a morphism of torsors, and every morphism of torsors is an isomorphism, so it is an
+isomorphism of torsors
+({forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.sheafHomTorsorIso)}`GerbeMorphismPullback.sheafHomTorsorIso`).
+This needs no global anchor, and of the gerbe condition only the local isomorphy of $`x` and $`y`.
+For gerbes it is the equivariant form of the isomorphism of sheaves of morphisms
+{name (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.homSheafIso)}`GerbeMorphismPullback.homSheafIso`
+(Olsson, Lemma 31.3 and Remark 31.5).
 
 ## Main declarations
 
-* `GerbeMorphismPullback.sheafHomTorsorIso`: the isomorphism of torsors
-  `Isom_F(x, y) ≅ Isom_G(η_U x, η_U y)`, with `sheafHomTorsorIso_hom_hom` and
-  `sheafHomTorsorIso_id`.
+* {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.sheafHomTorsorIso)}`GerbeMorphismPullback.sheafHomTorsorIso`:
+  the isomorphism of torsors
+  $`\operatorname{Isom}_F(x, y) \cong \operatorname{Isom}_G(\eta_U(x), \eta_U(y))`, with
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.sheafHomTorsorIso_hom_hom)}`sheafHomTorsorIso_hom_hom`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.GerbeMorphismPullback.sheafHomTorsorIso_id)}`sheafHomTorsorIso_id`.
 
 ## References
 
-* [Martin Olsson, *Stacks* (lecture notes, notes by A. Geraschenko et al.)](https://stacky.net/files/written/Stacks/Stacks.pdf),
-  Lemma 31.3 and Remark 31.5
+* [Martin Olsson, _Stacks_ (lecture notes, notes by A. Geraschenko et
+  al.)](https://stacky.net/files/written/Stacks/Stacks.pdf), Lemma 31.3 and Remark 31.5
 -/
 
 public section
@@ -50,11 +64,12 @@ variable {C : Type u} [Category.{v} C] {F G : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat
   [F.IsPrestack J] [G.IsPrestack J] [∀ V : C, IsGroupoid (F.obj (.mk (op V)))]
   [∀ V : C, IsGroupoid (G.obj (.mk (op V)))] {U : C} {x y : F.obj (.mk (op U))}
 
-/-- **The isomorphism of torsors of isomorphisms.** For a band-preserving transformation `η` of
-prestacks with groupoid fibres and locally isomorphic objects `x`, `y` over `U`, the map of
-sheaves of morphisms `homSheafMap` is an isomorphism of torsors
-`Isom_F(x, y) ≅ Isom_G(η_U x, η_U y)` under the restriction of `A` to `Over U`
-(Olsson, Lemma 31.3). For gerbes, `IsGerbe.exists_covering_iso x y` supplies `h`. -/
+/-- *The isomorphism of torsors of isomorphisms.* For a band-preserving transformation {lean}`η` of
+prestacks with groupoid fibres and locally isomorphic objects {lean}`x`, {lean}`y` over {lean}`U`,
+the map of sheaves of morphisms {name}`homSheafMap` is an isomorphism of torsors
+$`\operatorname{Isom}_F(x, y) \cong \operatorname{Isom}_G(\eta_U(x), \eta_U(y))` under the
+restriction of {lean}`A` to {lean}`Over U` (Olsson, Lemma 31.3). For gerbes,
+{name}`IsGerbe.exists_covering_iso` applied to {lean}`x` and {lean}`y` supplies {lean}`h`. -/
 noncomputable def sheafHomTorsorIso
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →
       Nonempty ((F.map f.op.toLoc).toFunctor.obj x ≅ (F.map f.op.toLoc).toFunctor.obj y)) :
@@ -68,7 +83,7 @@ noncomputable def sheafHomTorsorIso
         exact (homPresheafMap_app η T _).trans ((homMap_homAct η T.unop.hom bF bG p _).trans
           (congrArg (bG.homAct · _) (homPresheafMap_app η T p).symm)) }
 
-/-- The underlying morphism of sheaves of the isomorphism of torsors is `homSheafMap`. -/
+/-- The underlying morphism of sheaves of the isomorphism of torsors is {name}`homSheafMap`. -/
 @[simp]
 theorem sheafHomTorsorIso_hom_hom
     (h : ∃ R ∈ J U, ∀ ⦃V : C⦄ (f : V ⟶ U), R f →

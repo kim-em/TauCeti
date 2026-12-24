@@ -11,11 +11,13 @@ public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
 
 import Mathlib.Algebra.Category.Grp.Limits
 
+set_option doc.verso true
+
 /-!
 # The automorphism group sheaf of an object of a prestack
 
-An object of a prestack over `U` has a sheaf of automorphism groups on the
-slice site over `U`. Restriction pulls back automorphisms, using the pseudofunctor's
+An object of a prestack over $`U` has a sheaf of automorphism groups on the
+slice site over $`U`. Restriction pulls back automorphisms, using the pseudofunctor's
 composition comparison to identify the two iterated pullbacks. For groupoid fibres its underlying
 sheaf of sets is Mathlib's sheaf of morphisms from the object to itself.
 
@@ -39,7 +41,8 @@ variable {C : Type u} [Category.{v} C]
 variable (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', w})
 variable {U : C} (x : F.obj (.mk (op U)))
 
-/-- The presheaf of automorphisms of pullbacks of `x` to objects of the slice over `U`. -/
+/-- The presheaf of automorphisms of pullbacks of {lean}`x` to objects of the slice over {lean}`U`.
+-/
 -- Its object function is exposed so that the restriction formulas can mention actual automorphisms.
 @[expose]
 def automorphismPresheaf : (Over U)ᵒᵖ ⥤ GrpCat.{v'} where

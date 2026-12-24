@@ -13,27 +13,34 @@ public import TauCeti.CategoryTheory.Preadditive.ModCat.Tensor.Dual
 public import TauCeti.CategoryTheory.Preadditive.ModCat.Tor.Linear
 
 import Mathlib.Algebra.Category.ModuleCat.Ulift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bifunctorial Tor–Ext duality for modules over a linear category
 
-For an essentially small `R`-linear preadditive category `C` (with `R` commutative) and an
-injective `R`-module `E`, applying `Hom_R(-, E)` to `TauCeti.ModCat.linearTor R n` yields a
-bifunctor naturally isomorphic to `Extⁿ(-, (-)^E)` where `(-)^E = TauCeti.ModCat.dual R E` is
-the pointwise scalar dual (`TauCeti.ModCat.torExtDualityNatIso`). Its component at a pair
-`(G, F)` is the `R`-linear equivalence `Hom_R(Torₙ(G, F), E) ≃ₗ[R] Extⁿ(G, F^E)`
-(`TauCeti.ModCat.torExtDualityLinearEquiv`).
+For an essentially small $`R`-linear preadditive category $`C` (with $`R` commutative) and an
+injective $`R`-module $`E`, applying $`\operatorname{Hom}_R(-, E)` to the degree-$`n` Tor bifunctor
+$`\operatorname{Tor}_n` ({name}`TauCeti.ModCat.linearTor` at $`R` and $`n`) yields a bifunctor
+naturally isomorphic to $`\operatorname{Ext}^n(-, (-)^E)` where $`(-)^E` is the pointwise scalar
+dual ({name}`TauCeti.ModCat.dual` at $`R` and $`E`)
+({forward}`TauCeti.ModCat.torExtDualityNatIso`). Its component at a pair $`(G, F)` is the
+$`R`-linear equivalence
+$`\operatorname{Hom}_R(\operatorname{Tor}_n(G, F), E) \simeq_R \operatorname{Ext}^n(G, F^E)`
+({forward}`TauCeti.ModCat.torExtDualityLinearEquiv`).
 
-The construction computes `linearTor` from a projective resolution `P` of the right module `G`
-via `TauCeti.ModCat.linearTorIsoHomologyRight`, identifies `Hom_R(P ⊗_C F, E)` with
-`Hom(P, F^E)` via the `R`-linear tensor–dual adjunction (`TauCeti.ModCat.linearTensorDualHomEquiv`),
-and applies `CategoryTheory.ProjectiveResolution.homologyDualEquiv`.
+The construction computes {name (full := TauCeti.ModCat.linearTor)}`linearTor` from a projective
+resolution $`P` of the right module $`G` via {name}`TauCeti.ModCat.linearTorIsoHomologyRight`,
+identifies $`\operatorname{Hom}_R(P \otimes_C F, E)` with $`\operatorname{Hom}(P, F^E)` via the
+$`R`-linear tensor–dual adjunction ({name}`TauCeti.ModCat.linearTensorDualHomEquiv`), and applies
+{name}`CategoryTheory.ProjectiveResolution.homologyDualEquiv`.
 
 ## References
 
-* H. Cartan and S. Eilenberg, *Homological Algebra*, Princeton Univ. Press (1956),
+* H. Cartan and S. Eilenberg, _Homological Algebra_, Princeton Univ. Press (1956),
   Ch. VI, §5, Proposition 5.1, p. 120.
-* J. Lambek, *A module is flat if and only if its character module is injective*,
+* J. Lambek, _A module is flat if and only if its character module is injective_,
   Canad. Math. Bull. 7 (1964), 237–243, p. 241.
 -/
 
@@ -128,8 +135,9 @@ private theorem modCatDualityNatIso_hom_app_app_apply [Injective E] {n : ℕ}
   ProjectiveResolution.homologyDualNatIso_hom_app_app_apply E data.T data.M D n data.isoTor
     data.isoTor_nat_left data.isoTor_nat_right e e_nat G F h
 
-/-- Bifunctorial `Tor`–`Ext` duality: for an injective `R`-module `E`, applying `Hom_R(-, E)`
-to `linearTor R n` is naturally isomorphic to `Extⁿ(-, (-)^E)`. -/
+/-- Bifunctorial $`\operatorname{Tor}`–$`\operatorname{Ext}` duality: for an injective
+{lean}`R`-module {lean}`E`, applying $`\operatorname{Hom}_R(-, E)` to
+$`\operatorname{linearTor}(R, n)` is naturally isomorphic to $`\operatorname{Ext}^n(-, (-)^E)`. -/
 def torExtDualityNatIso [Injective E] (n : ℕ) :
     (linearTor (C := C) R n).op ⋙ Functor.opHom (ModCat.{w} C) (ModuleCat.{w} R) ⋙
         (Functor.whiskeringRight _ _ _).obj ((linearYoneda R (ModuleCat.{w} R)).obj E) ≅
@@ -139,9 +147,11 @@ def torExtDualityNatIso [Injective E] (n : ℕ) :
     (fun F ↦ linearTensorDualNatIso R E F.unop)
     (fun {_ _} f ↦ linearTensorDualNatIso_naturality_left R E f.unop)
 
-/-- On each pair `(G, F)`, `torExtDualityNatIso` sends a linear map `h : Torₙ(G, F) ⟶ E` to the
-`Extⁿ(G, F^E)` class computed by `homologyDualEquiv` via `linearTorIsoHomologyRight` and
-`linearTensorDualNatIso`. -/
+/-- On each pair $`(G, F)`, {name}`torExtDualityNatIso` sends a linear map
+$`h : \operatorname{Tor}_n(G, F) \longrightarrow E` to the $`\operatorname{Ext}^n(G, F^E)` class
+computed by
+{name (full := CategoryTheory.ProjectiveResolution.homologyDualEquiv)}`homologyDualEquiv` via
+{name}`linearTorIsoHomologyRight` and {name}`linearTensorDualNatIso`. -/
 theorem torExtDualityNatIso_hom_app_app_apply [Injective E] (n : ℕ)
     (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) (h : ((linearTor (C := C) R n).obj G).obj F ⟶ E) :
     ((torExtDualityNatIso (C := C) R E n).hom.app (op G)).app (op F) h =
@@ -153,8 +163,8 @@ theorem torExtDualityNatIso_hom_app_app_apply [Injective E] (n : ℕ)
     (fun F ↦ linearTensorDualNatIso R E F.unop)
     (fun {_ _} f ↦ linearTensorDualNatIso_naturality_left R E f.unop) G F h
 
-/-- Existence of the bifunctorial `Tor`–`Ext` duality isomorphism for an injective
-`R`-module `E`. -/
+/-- Existence of the bifunctorial $`\operatorname{Tor}`–$`\operatorname{Ext}` duality isomorphism
+for an injective {lean}`R`-module {lean}`E`. -/
 theorem nonempty_torExtDualityNatIso [Injective E] (n : ℕ) :
     Nonempty ((ModCat.linearTor (C := C) R n).op ⋙ Functor.opHom (ModCat.{w} C) (ModuleCat.{w} R) ⋙
         (Functor.whiskeringRight _ _ _).obj ((linearYoneda R (ModuleCat.{w} R)).obj E) ≅
@@ -162,13 +172,16 @@ theorem nonempty_torExtDualityNatIso [Injective E] (n : ℕ) :
         (Functor.whiskeringLeft _ _ _).obj (ModCat.dual (C := C) R E)) :=
   ⟨torExtDualityNatIso R E n⟩
 
-/-- Componentwise `Tor`–`Ext` duality: for an injective `R`-module `E`, the `R`-module
-`Hom_R(Torₙ(G, F), E)` is linearly equivalent to `Extⁿ(G, F^E)`. -/
+/-- Componentwise $`\operatorname{Tor}`–$`\operatorname{Ext}` duality: for an injective
+{lean}`R`-module {lean}`E`, the {lean}`R`-module
+$`\operatorname{Hom}_R(\operatorname{Tor}_n(G, F), E)` is linearly equivalent to
+$`\operatorname{Ext}^n(G, F^E)`. -/
 def torExtDualityLinearEquiv [Injective E] (n : ℕ) (G : ModCat.{w} Cᵒᵖ) (F : ModCat.{w} C) :
     (((linearTor (C := C) R n).obj G).obj F ⟶ E) ≃ₗ[R] Abelian.Ext G ((dual R E).obj (op F)) n :=
   (((torExtDualityNatIso (C := C) R E n).app (op G)).app (op F)).toLinearEquiv
 
-/-- `torExtDualityLinearEquiv` is the component of `torExtDualityNatIso` at `(G, F)`. -/
+/-- {name}`torExtDualityLinearEquiv` is the component of {name}`torExtDualityNatIso` at $`(G, F)`.
+-/
 @[simp]
 theorem torExtDualityLinearEquiv_apply [Injective E] (n : ℕ) (G : ModCat.{w} Cᵒᵖ)
     (F : ModCat.{w} C) (h : ((linearTor (C := C) R n).obj G).obj F ⟶ E) :

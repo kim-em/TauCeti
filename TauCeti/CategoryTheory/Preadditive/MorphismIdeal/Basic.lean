@@ -9,15 +9,18 @@ public import Mathlib.CategoryTheory.Quotient.Linear
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Order.BoundedOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided ideals of a preadditive category and their quotients
 
-A **two-sided ideal** `I` of a preadditive category `C` assigns to every pair of objects an
-additive subgroup `I(X, Y)` of the hom group `X ⟶ Y`, stable under composition with arbitrary
-morphisms on either side. Two parallel morphisms are congruent modulo `I` when their difference
-lies in `I`; this is a congruence, and the quotient category `C/I` has the objects of `C` and the
-hom groups `(X ⟶ Y) ⧸ I(X, Y)`.
+A *two-sided ideal* $`I` of a preadditive category $`C` assigns to every pair of objects an additive
+subgroup $`I(X, Y)` of the hom group $`X \longrightarrow Y`, stable under composition with arbitrary
+morphisms on either side. Two parallel morphisms are congruent modulo $`I` when their difference
+lies in $`I`; this is a congruence, and the quotient category $`C/I` has the objects of $`C` and the
+hom groups $`(X \longrightarrow Y) / I(X, Y)`.
 
 Such quotients are how stable categories arise: the stable category of a Frobenius exact category
 is the quotient by the ideal of morphisms factoring through a projective-injective object, and
@@ -25,51 +28,56 @@ the homotopy category of complexes is the quotient by the ideal of null-homotopi
 This file supplies the generic part of that construction, for an arbitrary ideal:
 
 * the quotient category is preadditive, the quotient functor is additive, full and essentially
-  surjective, and its hom groups are the quotient groups `(X ⟶ Y) ⧸ I(X, Y)`;
+  surjective, and its hom groups are the quotient groups $`(X \longrightarrow Y) / I(X, Y)`;
 * every ideal is the kernel of its quotient functor, and conversely the morphisms an additive
   functor sends to zero form an ideal;
-* an additive functor factors through `C/I` exactly when it kills `I`, and the factorization is
+* an additive functor factors through $`C/I` exactly when it kills $`I`, and the factorization is
   additive (and linear, when the functor is);
-* over an `R`-linear category every ideal is automatically stable under the scalar action, so the
-  quotient is `R`-linear with an `R`-linear quotient functor.
+* over an $`R`-linear category every ideal is automatically stable under the scalar action, so the
+  quotient is $`R`-linear with an $`R`-linear quotient functor.
 
-The quotient is Mathlib's `CategoryTheory.Quotient` by the congruence `TauCeti.MorphismIdeal.rel`,
-so its general API — uniqueness of factorizations (`CategoryTheory.Quotient.lift_unique'`),
-descent of natural transformations (`CategoryTheory.Quotient.natTransLift`), and fullness and
-faithfulness of precomposition with the quotient functor — applies to `C/I` unchanged.
+The quotient is Mathlib's {name}`CategoryTheory.Quotient` by the congruence
+{forward}`TauCeti.MorphismIdeal.rel`, so its general API — uniqueness of factorizations
+({name}`CategoryTheory.Quotient.lift_unique'`), descent of natural transformations
+({name}`CategoryTheory.Quotient.natTransLift`), and fullness and faithfulness of precomposition with
+the quotient functor — applies to $`C/I` unchanged.
 
 ## Main definitions
 
-* `TauCeti.MorphismIdeal C`: a two-sided ideal of the preadditive category `C`, ordered by
-  inclusion.
-* `CategoryTheory.Functor.kerIdeal F`: the ideal of morphisms an additive functor `F` sends to
-  zero.
-* `TauCeti.MorphismIdeal.rel I`: congruence modulo `I`.
-* `TauCeti.MorphismIdeal.Quotient I` and `TauCeti.MorphismIdeal.quotientFunctor I`: the quotient
-  category `C/I` and the quotient functor `C ⥤ C/I`.
-* `TauCeti.MorphismIdeal.homAddEquiv I X Y`: the identification of the hom group of `C/I` with
-  the quotient group `(X ⟶ Y) ⧸ I(X, Y)`.
-* `TauCeti.MorphismIdeal.lift I F hF`: the factorization through `C/I` of a functor killing `I`.
+* {forward}`TauCeti.MorphismIdeal` $`C`: a two-sided ideal of the preadditive category $`C`, ordered
+  by inclusion.
+* {forward}`CategoryTheory.Functor.kerIdeal` $`F`: the ideal of morphisms an additive functor $`F`
+  sends to zero.
+* {forward}`TauCeti.MorphismIdeal.rel` $`I`: congruence modulo $`I`.
+* {forward}`TauCeti.MorphismIdeal.Quotient` $`I` and
+  {forward}`TauCeti.MorphismIdeal.quotientFunctor` $`I`: the quotient category $`C/I` and the
+  quotient functor $`C \longrightarrow C/I`.
+* {forward}`TauCeti.MorphismIdeal.homAddEquiv` of $`I`, $`X` and $`Y`: the identification of the hom
+  group of $`C/I` with the quotient group $`(X \longrightarrow Y) / I(X, Y)`.
+* {forward}`TauCeti.MorphismIdeal.lift` of $`I`, $`F` and $`hF`: the factorization through $`C/I` of
+  a functor killing $`I`.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff`: a morphism becomes zero in `C/I`
-  exactly when it lies in `I`, and `TauCeti.MorphismIdeal.kerIdeal_quotientFunctor` the resulting
-  statement that `I` is the kernel of its quotient functor.
-* `TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff`: an additive functor factors through
-  `C/I` exactly when its kernel contains `I`.
-* `TauCeti.MorphismIdeal.smul_mem`: an ideal of an `R`-linear category is stable under scalars.
-* `⊤` and `⊥`: the ideal of all morphisms and the zero ideal, the top and bottom of the order.
-* `TauCeti.MorphismIdeal.isZero_quotientFunctor_obj_iff`: an object becomes zero in `C/I` exactly
-  when its identity belongs to `I`.
-* `TauCeti.MorphismIdeal.not_isSplitMono_of_mem`: an ideal not containing `𝟙 X` contains no split
-  monomorphism, in particular no isomorphism, out of `X`.
-* `TauCeti.MorphismIdeal.isIso_quotientFunctor_map_iff`: a morphism becomes invertible in `C/I`
-  exactly when it admits a two-sided inverse modulo `I`.
+* {forward}`TauCeti.MorphismIdeal.quotientFunctor_map_eq_zero_iff`: a morphism becomes zero in
+  $`C/I` exactly when it lies in $`I`, and {forward}`TauCeti.MorphismIdeal.kerIdeal_quotientFunctor`
+  the resulting statement that $`I` is the kernel of its quotient functor.
+* {forward}`TauCeti.MorphismIdeal.exists_quotientFunctor_comp_eq_iff`: an additive functor factors
+  through $`C/I` exactly when its kernel contains $`I`.
+* {forward}`TauCeti.MorphismIdeal.smul_mem`: an ideal of an $`R`-linear category is stable under
+  scalars.
+* $`\top` and $`\bot`: the ideal of all morphisms and the zero ideal, the top and bottom of the
+  order.
+* {forward}`TauCeti.MorphismIdeal.isZero_quotientFunctor_obj_iff`: an object becomes zero in $`C/I`
+  exactly when its identity belongs to $`I`.
+* {forward}`TauCeti.MorphismIdeal.not_isSplitMono_of_mem`: an ideal not containing $`\mathbb{1}_X`
+  contains no split monomorphism, in particular no isomorphism, out of $`X`.
+* {forward}`TauCeti.MorphismIdeal.isIso_quotientFunctor_map_iff`: a morphism becomes invertible in
+  $`C/I` exactly when it admits a two-sided inverse modulo $`I`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. Smalø, *Representation Theory of Artin Algebras*, CUP (1995),
+* M. Auslander, I. Reiten, S. Smalø, _Representation Theory of Artin Algebras_, CUP (1995),
   Chapter IV, Section 1 (ideals of an additive category and the associated quotient categories).
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, LMS Lecture Note Series 119, CUP (1988), Section I.2.
@@ -83,11 +91,12 @@ namespace TauCeti
 
 open CategoryTheory
 
-/-- A **two-sided ideal** of a preadditive category `C`: for every pair of objects an additive
-subgroup `hom X Y` of the morphisms `X ⟶ Y`, such that a composite of morphisms lies in the ideal
-as soon as one of its two factors does. -/
+/-- A *two-sided ideal* of a preadditive category {lean}`C`: for every pair of objects an additive
+subgroup $`\hom(X, Y)` of the morphisms $`X \longrightarrow Y`, such that a composite of morphisms
+lies in the ideal as soon as one of its two factors does. -/
 structure MorphismIdeal (C : Type u) [Category.{v} C] [Preadditive C] where
-  /-- The morphisms `X ⟶ Y` belonging to the ideal, an additive subgroup of the hom group. -/
+  /-- The morphisms $`X \longrightarrow Y` belonging to the ideal, an additive subgroup of the hom
+  group. -/
   hom (X Y : C) : AddSubgroup (X ⟶ Y)
   /-- Precomposing a member of the ideal with any morphism stays in the ideal. -/
   comp_mem_left {X Y Z : C} (f : X ⟶ Y) {g : Y ⟶ Z} : g ∈ hom Y Z → f ≫ g ∈ hom X Z
@@ -150,8 +159,8 @@ instance : OrderTop (MorphismIdeal C) where
 instance : OrderBot (MorphismIdeal C) where
   bot_le _ := le_def.mpr fun _ _ _ hf ↦ by simp [mem_bot.mp hf]
 
-/-- Over an `R`-linear category an ideal is automatically stable under the scalar action, since
-`a • f = (a • 𝟙 X) ≫ f`. -/
+/-- Over an {lean}`R`-linear category an ideal is automatically stable under the scalar action,
+since $`a \cdot f = (a \cdot 𝟙 X) \gg f`. -/
 theorem smul_mem {R : Type*} [Semiring R] [Linear R C] (I : MorphismIdeal C) (a : R) {X Y : C}
     {f : X ⟶ Y} (hf : f ∈ I.hom X Y) : a • f ∈ I.hom X Y := by
   simpa using I.comp_mem_left (a • 𝟙 X) hf
@@ -165,7 +174,8 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] [Preadditive C] {D : Type u'} [Category.{v'} D]
   [Preadditive D]
 
-/-- The **kernel** of an additive functor `F`: the ideal of morphisms that `F` sends to zero. -/
+/-- The *kernel* of an additive functor {lean}`F`: the ideal of morphisms that {lean}`F` sends to
+zero. -/
 def kerIdeal (F : C ⥤ D) [F.Additive] : TauCeti.MorphismIdeal C where
   hom _ _ := F.mapAddHom.ker
   comp_mem_left := fun _ _ hg ↦ by
@@ -192,8 +202,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] (I : MorphismIdeal C)
 
 /-! ### The congruence modulo an ideal -/
 
-/-- **Congruence modulo `I`**: two parallel morphisms are related when their difference lies in
-`I`. -/
+/-- *Congruence modulo {lean}`I`*: two parallel morphisms are related when their difference lies in
+{lean}`I`. -/
 def rel : HomRel C :=
   fun X Y f g ↦ f - g ∈ I.hom X Y
 
@@ -225,13 +235,13 @@ theorem rel_add {X Y : C} {f₁ f₂ g₁ g₂ : X ⟶ Y} (hf : I.rel f₁ f₂)
 
 /-! ### The quotient category -/
 
-/-- The **quotient category** `C/I`: the objects of `C`, with morphisms taken modulo `I`. It is
-Mathlib's quotient category by the congruence `I.rel`, whose API it inherits. -/
+/-- The *quotient category* $`C/I`: the objects of {lean}`C`, with morphisms taken modulo {lean}`I`.
+It is Mathlib's quotient category by the congruence {lean}`I.rel`, whose API it inherits. -/
 abbrev Quotient : Type u :=
   CategoryTheory.Quotient I.rel
 
-/-- The quotient functor `C ⥤ C/I`. It is full and essentially surjective by
-`CategoryTheory.Quotient.full_functor` and `CategoryTheory.Quotient.essSurj_functor`. -/
+/-- The quotient functor $`C \longrightarrow C/I`. It is full and essentially surjective by
+{name}`CategoryTheory.Quotient.full_functor` and {name}`CategoryTheory.Quotient.essSurj_functor`. -/
 abbrev quotientFunctor : C ⥤ I.Quotient :=
   CategoryTheory.Quotient.functor I.rel
 
@@ -280,8 +290,8 @@ theorem isIso_quotientFunctor_map_iff {X Y : C} (f : X ⟶ Y) :
   · rintro ⟨g, hfg, hgf⟩
     exact ⟨⟨I.quotientFunctor.map g, hfg, hgf⟩⟩
 
-/-- An ideal not containing the identity of `X` contains no split monomorphism out of `X`, in
-particular no isomorphism out of `X`. -/
+/-- An ideal not containing the identity of {lean}`X` contains no split monomorphism out of
+{lean}`X`, in particular no isomorphism out of {lean}`X`. -/
 theorem not_isSplitMono_of_mem {X Y : C} (hX : 𝟙 X ∉ I.hom X X) {f : X ⟶ Y}
     (hf : f ∈ I.hom X Y) : ¬ IsSplitMono f :=
   fun _ ↦ hX (by simpa using I.comp_mem_right (retraction f) hf)
@@ -292,8 +302,8 @@ theorem kerIdeal_quotientFunctor : I.quotientFunctor.kerIdeal = I := by
   ext
   simp
 
-/-- The hom group of the quotient category between the images of `X` and `Y` is the quotient
-group `(X ⟶ Y) ⧸ I(X, Y)`. -/
+/-- The hom group of the quotient category between the images of {lean}`X` and {lean}`Y` is the
+quotient group $`(X \longrightarrow Y) / I(X, Y)`. -/
 noncomputable def homAddEquiv (X Y : C) :
     (X ⟶ Y) ⧸ I.hom X Y ≃+ (I.quotientFunctor.obj X ⟶ I.quotientFunctor.obj Y) :=
   QuotientAddGroup.liftEquiv (I.hom X Y) (φ := I.quotientFunctor.mapAddHom)
@@ -317,8 +327,8 @@ namespace CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] [Preadditive C] {D : Type u'} [Category.{v'} D]
   [Preadditive D]
 
-/-- Congruence modulo the kernel of `F` is Mathlib's relation `F.homRel` of having the same image
-under `F`. -/
+/-- Congruence modulo the kernel of {lean}`F` is Mathlib's relation {lean}`F.homRel` of having the
+same image under {lean}`F`. -/
 theorem rel_kerIdeal_iff (F : C ⥤ D) [F.Additive] {X Y : C} {f g : X ⟶ Y} :
     F.kerIdeal.rel f g ↔ F.homRel f g := by
   rw [TauCeti.MorphismIdeal.rel_iff, mem_kerIdeal_hom, F.map_sub, sub_eq_zero, homRel_iff]
@@ -337,15 +347,15 @@ section lift
 
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] (F : C ⥤ D) [F.Additive]
 
-/-- A functor killing `I` sends morphisms congruent modulo `I` to the same morphism. -/
+/-- A functor killing {lean}`I` sends morphisms congruent modulo {lean}`I` to the same morphism. -/
 theorem map_eq_of_rel (hF : I ≤ F.kerIdeal) {X Y : C} {f g : X ⟶ Y} (h : I.rel f g) :
     F.map f = F.map g := by
   rw [← sub_eq_zero, ← F.map_sub]
   exact (Functor.mem_kerIdeal_hom F).1 (le_def.1 hF _ h)
 
-/-- The **factorization through the quotient category** of an additive functor killing `I`.
-It restricts to `F` along the quotient functor by `CategoryTheory.Quotient.lift_spec`, and is the
-unique such functor by `CategoryTheory.Quotient.lift_unique`. -/
+/-- The *factorization through the quotient category* of an additive functor killing {lean}`I`. It
+restricts to {lean}`F` along the quotient functor by {name}`CategoryTheory.Quotient.lift_spec`, and
+is the unique such functor by {name}`CategoryTheory.Quotient.lift_unique`. -/
 abbrev lift (hF : I ≤ F.kerIdeal) : I.Quotient ⥤ D :=
   CategoryTheory.Quotient.lift I.rel F fun _ _ _ _ h ↦ I.map_eq_of_rel F hF h
 
@@ -355,8 +365,8 @@ instance (hF : I ≤ F.kerIdeal) : (I.lift F hF).Additive :=
   have := Functor.additive_of_iso (CategoryTheory.Quotient.lift.isLift I.rel F _).symm
   Functor.additive_of_full_essSurj_comp I.quotientFunctor _
 
-/-- **An additive functor factors through the quotient category exactly when it kills the
-ideal.** -/
+/-- *An additive functor factors through the quotient category exactly when it kills the
+ideal.* -/
 theorem exists_quotientFunctor_comp_eq_iff :
     (∃ G : I.Quotient ⥤ D, I.quotientFunctor ⋙ G = F) ↔ I ≤ F.kerIdeal := by
   refine ⟨?_, fun hF ↦ ⟨I.lift F hF, CategoryTheory.Quotient.lift_spec _ _ _⟩⟩
@@ -376,14 +386,15 @@ theorem rel_smul (a : R) {X Y : C} {f g : X ⟶ Y} (h : I.rel f g) : I.rel (a �
   rw [rel_iff, ← smul_sub]
   exact I.smul_mem a h
 
-/-- Over an `R`-linear category, the quotient by any ideal is `R`-linear. -/
+/-- Over an {lean}`R`-linear category, the quotient by any ideal is {lean}`R`-linear. -/
 noncomputable instance : Linear R I.Quotient :=
   CategoryTheory.Quotient.linear R I.rel fun a _ _ _ _ h ↦ I.rel_smul R a h
 
 instance : I.quotientFunctor.Linear R :=
   CategoryTheory.Quotient.linear_functor R I.rel fun a _ _ _ _ h ↦ I.rel_smul R a h
 
-/-- The factorization of an `R`-linear functor through the quotient category is `R`-linear. -/
+/-- The factorization of an {lean}`R`-linear functor through the quotient category is
+{lean}`R`-linear. -/
 instance {D : Type u'} [Category.{v'} D] [Preadditive D] [Linear R D] {F : C ⥤ D} [F.Additive]
     [F.Linear R] (hF : I ≤ F.kerIdeal) : (I.lift F hF).Linear R :=
   have := Functor.linear_of_iso R (CategoryTheory.Quotient.lift.isLift I.rel F _).symm

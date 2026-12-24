@@ -8,26 +8,35 @@ module
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct
 public import TauCeti.CategoryTheory.Sites.Descent.DescentData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-fiber product of stacks
 
-Let `α : F ⟶ H`, `β : G ⟶ H` be strong transformations between pseudofunctors
-`LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` and `TauCeti.Stack.twoFiberProduct α β` their 2-fiber product. For a
-Grothendieck topology `J` on `C`, the 2-fiber product of two stacks over a prestack is a
-stack (`twoFiberProduct.isStack`), and that of two prestacks over a prestack is a prestack
-(`twoFiberProduct.isPrestack`) (Stacks, Lemma 8.4.6 (026G)). Both rest on statements about a single
-family of morphisms `f i : X i ⟶ S`: the descent functor of the 2-fiber product is fully faithful
-when those of `F` and `G` are and that of `H` is faithful
-(`twoFiberProduct.fullyFaithfulToDescentData`), and essentially surjective when those of `F` and `G`
-are and that of `H` is fully faithful (`twoFiberProduct.essSurj_toDescentData`).
+Let $`\alpha : F \longrightarrow H`, $`\beta : G \longrightarrow H` be strong transformations
+between pseudofunctors from $`\operatorname{LocallyDiscrete}(C^{\mathrm{op}})` to
+$`\operatorname{Cat}`, and {name}`TauCeti.Stack.twoFiberProduct` applied to $`\alpha` and $`\beta`
+their 2-fiber product. For a Grothendieck topology $`J` on $`C`, the 2-fiber product of two stacks
+over a prestack is a stack
+({forward (full := TauCeti.Stack.twoFiberProduct.isStack)}`twoFiberProduct.isStack`), and that of
+two prestacks over a prestack is a prestack
+({forward (full := TauCeti.Stack.twoFiberProduct.isPrestack)}`twoFiberProduct.isPrestack`) (Stacks,
+Lemma 8.4.6 (026G)). Both rest on statements about a single family of morphisms
+$`f i : X i \longrightarrow S`: the descent functor of the 2-fiber product is fully faithful when
+those of $`F` and $`G` are and that of $`H` is faithful
+({forward (full := TauCeti.Stack.twoFiberProduct.fullyFaithfulToDescentData)}`twoFiberProduct.fullyFaithfulToDescentData`),
+and essentially surjective when those of $`F` and $`G` are and that of $`H` is fully faithful
+({forward (full := TauCeti.Stack.twoFiberProduct.essSurj_toDescentData)}`twoFiberProduct.essSurj_toDescentData`).
 
 ## Main declarations
 
-* `TauCeti.Stack.twoFiberProduct.descentDataFst`, `TauCeti.Stack.twoFiberProduct.descentDataSnd`:
-  the projections of descent data.
-* `TauCeti.Stack.twoFiberProduct.isPrestack`, `TauCeti.Stack.twoFiberProduct.isStack`: the 2-fiber
-  product of prestacks (respectively stacks) over a prestack is a prestack (respectively stack).
+* {forward}`TauCeti.Stack.twoFiberProduct.descentDataFst`,
+  {forward}`TauCeti.Stack.twoFiberProduct.descentDataSnd`: the projections of descent data.
+* {forward}`TauCeti.Stack.twoFiberProduct.isPrestack`,
+  {forward}`TauCeti.Stack.twoFiberProduct.isStack`: the 2-fiber product of prestacks (respectively
+  stacks) over a prestack is a prestack (respectively stack).
 
 ## References
 
@@ -168,8 +177,9 @@ open Pseudofunctor Pseudofunctor.LocallyDiscreteOpToCat
 variable {C : Type u} [Category.{v} C]
   {F G H : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', max u' v'}} (α : F ⟶ H) (β : G ⟶ H)
 
-/-- A morphism of pullbacks in the 2-fiber product whose components are the pullbacks of `a` and
-`b` exhibits `(a, b)` as compatible with the structure isomorphisms after pulling back along `u`. -/
+/-- A morphism of pullbacks in the 2-fiber product whose components are the pullbacks of {lean}`a`
+and {lean}`b` exhibits $`(a, b)` as compatible with the structure isomorphisms after pulling back
+along {lean}`u`. -/
 private lemma map_map_comp_iso_hom {X Y : Cᵒᵖ} (u : X ⟶ Y) {x y : Fiber α β X} (a : x.fst ⟶ y.fst)
     (b : x.snd ⟶ y.snd) (φ : (map α β u).obj x ⟶ (map α β u).obj y)
     (h₁ : (F.map u.toLoc).toFunctor.map a = φ.fst) (h₂ : (G.map u.toLoc).toFunctor.map b = φ.snd) :
@@ -191,9 +201,9 @@ private lemma map_map_comp_iso_hom {X Y : Cᵒᵖ} (u : X ⟶ Y) {x y : Fiber α
 
 variable {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
 
-/-- If the descent functors of `F` and `G` along a family of morphisms are fully faithful and that
-of `H` is faithful, the descent functor of the 2-fiber product along this family is fully
-faithful. -/
+/-- If the descent functors of {lean}`F` and {lean}`G` along a family of morphisms are fully
+faithful and that of {lean}`H` is faithful, the descent functor of the 2-fiber product along this
+family is fully faithful. -/
 noncomputable def fullyFaithfulToDescentData (hF : (F.toDescentData f).FullyFaithful)
     (hG : (G.toDescentData f).FullyFaithful) [(H.toDescentData f).Faithful] :
     ((twoFiberProduct α β).toDescentData f).FullyFaithful where
@@ -218,15 +228,17 @@ noncomputable def fullyFaithfulToDescentData (hF : (F.toDescentData f).FullyFait
 
 section glue
 
-/-! The construction of the structure isomorphism of a glued object. Given objects `M₁` of `F` and
-`M₂` of `G` over `S`, local identifications of their pullbacks with the components of objects `d`
-of the 2-fiber product give local morphisms `p^* (α M₁) ⟶ p^* (β M₂)`; when these come from the
-pieces of a descent datum, they form a morphism of descent data for `H`. -/
+/-! The construction of the structure isomorphism of a glued object. Given objects $`M_1` of $`F`
+and $`M_2` of $`G` over $`S`, local identifications of their pullbacks with the components of
+objects $`d` of the 2-fiber product give local morphisms
+$`p^*(\alpha(M_1)) \longrightarrow p^*(\beta(M_2))`; when these come from the pieces of a descent
+datum, they form a morphism of descent data for $`H`. -/
 
 variable (M₁ : F.obj (.mk (op S))) (M₂ : G.obj (.mk (op S)))
 
-/-- The local comparison `p^* (α M₁) ⟶ p^* (β M₂)` through an object `d` of the 2-fiber product
-over `X` and morphisms `p^* M₁ ⟶ d.fst` and `d.snd ⟶ p^* M₂`. -/
+/-- The local comparison $`p^*(\alpha(M_1)) \longrightarrow p^*(\beta(M_2))` through an object
+{lean}`d` of the 2-fiber product over {lean}`X` and morphisms from $`p^*(M_1)` to {lean}`d.fst` and
+from {lean}`d.snd` to $`p^*(M_2)`. -/
 private def glueHom {X : C} (p : X ⟶ S) (d : Fiber α β (op X))
     (e₁ : (F.map p.op.toLoc).toFunctor.obj M₁ ⟶ d.fst)
     (e₂ : d.snd ⟶ (G.map p.op.toLoc).toFunctor.obj M₂) :
@@ -243,8 +255,8 @@ private lemma isIso_glueHom {X : C} (p : X ⟶ S) (d : Fiber α β (op X))
   dsimp only [glueHom]
   infer_instance
 
-/-- The pullback of `glueHom` along `f₁ : Y ⟶ X`, conjugated by the composition comparisons of
-`H`. -/
+/-- The pullback of {name}`glueHom` along $`f_1 : Y \longrightarrow X`, conjugated by the
+composition comparisons of {lean}`H`. -/
 private lemma pullHom_glueHom {X Y : C} (p : X ⟶ S) (d : Fiber α β (op X))
     (e₁ : (F.map p.op.toLoc).toFunctor.obj M₁ ⟶ d.fst)
     (e₂ : d.snd ⟶ (G.map p.op.toLoc).toFunctor.obj M₂) (f₁ : Y ⟶ X) (q : Y ⟶ S)
@@ -280,7 +292,7 @@ private lemma pullHom_glueHom {X Y : C} (p : X ⟶ S) (d : Fiber α β (op X))
 variable {M₁ M₂}
 
 /-- Local comparisons built from the pieces of a descent datum agree on overlaps, conjugated by the
-composition comparisons of `H`: they form a morphism of descent data for `H`. -/
+composition comparisons of {lean}`H`: they form a morphism of descent data for {lean}`H`. -/
 private lemma glueHom_comm {X₁ X₂ Y : C} {p₁ : X₁ ⟶ S} {p₂ : X₂ ⟶ S} {d₁ : Fiber α β (op X₁)}
     {d₂ : Fiber α β (op X₂)} {e₁₁ : (F.map p₁.op.toLoc).toFunctor.obj M₁ ⟶ d₁.fst}
     {e₁₂ : (F.map p₂.op.toLoc).toFunctor.obj M₁ ⟶ d₂.fst}
@@ -343,9 +355,9 @@ private lemma glueHom_comm {X₁ X₂ Y : C} {p₁ : X₁ ⟶ S} {p₂ : X₂ �
   rw [pullHom_glueHom α β M₁ M₂ p₁ d₁ e₁₁ e₂₁ f₁ q hq₁,
     pullHom_glueHom α β M₁ M₂ p₂ d₂ e₁₂ e₂₂ f₂ q hq₂, reassoc_of% hI]
 
-/-- An isomorphism `m : α M₁ ≅ β M₂` whose pullback along `p` is the local comparison through `d`
-makes the identifications of the components of `d` with the pullbacks of `M₁` and `M₂`
-compatible with the structure isomorphisms. -/
+/-- An isomorphism $`m : \alpha M_1 \cong \beta M_2` whose pullback along {lean}`p` is the local
+comparison through {lean}`d` makes the identifications of the components of {lean}`d` with the
+pullbacks of {lean}`M₁` and {lean}`M₂` compatible with the structure isomorphisms. -/
 private lemma glueHom_w {X : C} {p : X ⟶ S} {d : Fiber α β (op X)}
     {e₁ : (F.map p.op.toLoc).toFunctor.obj M₁ ⟶ d.fst}
     {e₂ : (G.map p.op.toLoc).toFunctor.obj M₂ ⟶ d.snd}
@@ -361,10 +373,11 @@ private lemma glueHom_w {X : C} {p : X ⟶ S} {d : Fiber α β (op X)}
 end glue
 
 variable {α β} in
-/-- If the descent functors of `F` and `G` along a family of morphisms are essentially surjective
-and that of `H` is fully faithful, the descent functor of the 2-fiber product along this family is
-essentially surjective: a descent datum glues to the triple of the gluings of its components and
-the isomorphism glued, in `H`, from the structure isomorphisms of its pieces. -/
+/-- If the descent functors of {lean}`F` and {lean}`G` along a family of morphisms are essentially
+surjective and that of {lean}`H` is fully faithful, the descent functor of the 2-fiber product along
+this family is essentially surjective: a descent datum glues to the triple of the gluings of its
+components and the isomorphism glued, in {lean}`H`, from the structure isomorphisms of its pieces.
+-/
 lemma essSurj_toDescentData [(F.toDescentData f).EssSurj] [(G.toDescentData f).EssSurj]
     (hH : (H.toDescentData f).FullyFaithful) :
     ((twoFiberProduct α β).toDescentData f).EssSurj where

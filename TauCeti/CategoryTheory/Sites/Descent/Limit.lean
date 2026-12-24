@@ -8,35 +8,44 @@ module
 public import TauCeti.CategoryTheory.Bicategory.Functor.Limit
 public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent for pseudo-limits
 
-The pseudo-limit `TauCeti.Stack.limit D` is computed fiberwise. Descent of morphisms can
-therefore be checked on its projections: morphisms descend in each factor, and faithfulness
-of descent in the target of each transition checks their compatibility. Objects are glued by
-descending their components and transition isomorphisms; faithfulness also checks the identity
-and composition laws of those transitions. Thus pseudo-limits of stacks are stacks.
+The pseudo-limit {forward}`TauCeti.Stack.limit` of $`D` is computed fiberwise. Descent of morphisms
+can therefore be checked on its projections: morphisms descend in each factor, and faithfulness of
+descent in the target of each transition checks their compatibility. Objects are glued by descending
+their components and transition isomorphisms; faithfulness also checks the identity and composition
+laws of those transitions. Thus pseudo-limits of stacks are stacks.
 
-This extends the componentwise descent constructions for `TauCeti.Stack.pi` and
-`TauCeti.Stack.twoFiberProduct` to diagrams of arbitrary shape, using the fibrewise pseudo-limit
-and its universal property from `TauCeti.CategoryTheory.Bicategory.Functor.Limit`. No pullbacks
-or smallness hypotheses on the site are needed. The universe of the index category must fit
-within the fibre hom universe; here both fibre universes include the index universe `w`.
-The descent projection is
-`StrongTrans.mapDescentData` applied to a limit projection. The comparison
-`StrongTrans.toDescentDataCompMapDescentDataIso` identifies canonical descent data under these
-projections and glues the transition isomorphisms. Taking the index category in universe `u`,
-the site to be `Over S` for `S : Scheme.{u}`, and values in `Cat.{u, u + 1}` gives the big-site
+This extends the componentwise descent constructions for
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.Pi")}`TauCeti.Stack.pi` and
+{name (scope := "TauCeti.CategoryTheory.Bicategory.Functor.TwoFiberProduct")}`TauCeti.Stack.twoFiberProduct`
+to diagrams of arbitrary shape, using the fibrewise pseudo-limit and its universal property from
+{module}`TauCeti.CategoryTheory.Bicategory.Functor.Limit`. No pullbacks or smallness hypotheses on
+the site are needed. The universe of the index category must fit within the fibre hom universe; here
+both fibre universes include the index universe $`w`. The descent projection is
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.mapDescentData)}`StrongTrans.mapDescentData`
+applied to a limit projection. The comparison
+{name (full := CategoryTheory.Pseudofunctor.StrongTrans.toDescentDataCompMapDescentDataIso)}`StrongTrans.toDescentDataCompMapDescentDataIso`
+identifies canonical descent data under these projections and glues the transition isomorphisms.
+Taking the index category in universe $`u`, the site to be
+{name (full := CategoryTheory.Over)}`Over` $`S` for $`S` a scheme in universe $`u`, and values in
+{name (full := CategoryTheory.Cat)}`Cat` with universe levels $`u` and $`u + 1` gives the big-site
 case.
 
 ## Main declarations
 
-* `TauCeti.Stack.limit.fullyFaithfulToDescentData`: descent of morphisms for a pseudo-limit.
-* `TauCeti.Stack.limit.descentDataTransitionIso`: transitions between projected descent data.
-* `TauCeti.Stack.limit.essSurj_toDescentData`: effectivity of descent for a pseudo-limit.
-* `TauCeti.Stack.limit.isPrestack`, `TauCeti.Stack.limit.isStack`: pseudo-limits of prestacks,
-  respectively stacks, are prestacks, respectively stacks.
+* {forward}`TauCeti.Stack.limit.fullyFaithfulToDescentData`: descent of morphisms for a
+  pseudo-limit.
+* {forward}`TauCeti.Stack.limit.descentDataTransitionIso`: transitions between projected descent
+  data.
+* {forward}`TauCeti.Stack.limit.essSurj_toDescentData`: effectivity of descent for a pseudo-limit.
+* {forward}`TauCeti.Stack.limit.isPrestack`, {forward}`TauCeti.Stack.limit.isStack`: pseudo-limits
+  of prestacks, respectively stacks, are prestacks, respectively stacks.
 -/
 
 open CategoryTheory Bicategory Opposite
@@ -159,8 +168,8 @@ noncomputable def fullyFaithfulToDescentData
     intro i
     simpa only [homπ_toDescentData_map] using (hD i).preimage_map (φ.hom i)
 
-/-- The component in the factor `i` of the descended morphism is the descent in that factor of
-the projection of `Φ`, transported along the comparison isomorphisms of the projection. -/
+/-- The component in the factor {lean}`i` of the descended morphism is the descent in that factor of
+the projection of {lean}`Φ`, transported along the comparison isomorphisms of the projection. -/
 @[simp]
 lemma fullyFaithfulToDescentData_preimage_hom
     (hD : ∀ i, ((D.obj (.mk i)).toDescentData f).FullyFaithful) {M N : (limit D).obj (.mk (op S))}

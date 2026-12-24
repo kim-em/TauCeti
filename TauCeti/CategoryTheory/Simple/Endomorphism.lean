@@ -7,42 +7,49 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Schur
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A converse to Schur's lemma when subobjects split
 
-In a preadditive category with kernels, an object `X` into which every monomorphism splits is
+In a preadditive category with kernels, an object $`X` into which every monomorphism splits is
 simple exactly when its endomorphism ring is nontrivial and every nonzero endomorphism is a
 unit. This criterion retains division endomorphism rings larger than the coefficient field,
 as occur for representations over nonsplitting fields. The splitting hypothesis concerns
-subobjects of `X` only; it holds, for instance, when every object is injective, or for
+subobjects of $`X` only; it holds, for instance, when every object is injective, or for
 semisimple modules over an arbitrary ring.
 
-The sufficiency (`CategoryTheory.simple_of_nontrivial_end_of_isUnit`) needs no kernels, nor do
-its consequences below. The nontriviality condition excludes zero objects. Splitting is essential
+The sufficiency ({forward}`CategoryTheory.simple_of_nontrivial_end_of_isUnit`) needs no kernels, nor
+do its consequences below. The nontriviality condition excludes zero objects. Splitting is essential
 for the converse: an arbitrary object with a division endomorphism ring need not be simple.
-`CategoryTheory.simple_of_mulEquiv_end` transports this criterion along a multiplicative
-isomorphism from a group with zero, such as a division ring. In a `k`-linear category, a
-one-dimensional endomorphism space suffices for simplicity of such an object over any division
-ring `k` (`CategoryTheory.simple_of_finrank_end_eq_one`); algebraic closure is not needed.
+{forward}`CategoryTheory.simple_of_mulEquiv_end` transports this criterion along a multiplicative
+isomorphism from a group with zero, such as a division ring. In a $`k`-linear category, a
+one-dimensional endomorphism space suffices for simplicity of such an object over any division ring
+$`k` ({forward}`CategoryTheory.simple_of_finrank_end_eq_one`); algebraic closure is not needed.
 
 ## Finite-dimensional representations
 
-After importing `Mathlib.RepresentationTheory.FinGroupCharZero`, apply
-`CategoryTheory.simple_iff_nontrivial_end_and_isUnit V` to `V : FDRep k G`,
-where `k` is a field, `G` is a finite group, and `[NeZero (Nat.card G : k)]`.
-Mathlib's Maschke instance supplies injectivity of every such representation, so every
-monomorphism `f` into `V` splits with retraction `Injective.factorThru (𝟙 _) f`. In particular,
-taking `V := TauCeti.indFDRep A` gives the endomorphism-division criterion for induction
-over arbitrary fields whose characteristic does not divide the group order; neither
+After importing {module -checked}`Mathlib.RepresentationTheory.FinGroupCharZero`, apply
+{name}`CategoryTheory.simple_iff_nontrivial_end_and_isUnit` with argument $`V` to $`V` in
+{name (scope := "Mathlib.RepresentationTheory.FinGroupCharZero")}`FDRep` over $`k` and $`G`, where
+$`k` is a field, $`G` is a finite group, and {name}`NeZero` holds for {name}`Nat.card` of $`G` cast
+into $`k`. Mathlib's Maschke instance supplies injectivity of every such representation, so every
+monomorphism $`f` into $`V` splits, with retraction
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Injective.Basic")}`CategoryTheory.Injective.factorThru`
+of the identity along $`f`. In particular,
+taking $`V` to be the induced representation of $`A` gives the endomorphism-division criterion for
+induction over arbitrary fields whose characteristic does not divide the group order; neither
 characteristic zero nor algebraic closure is needed.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2.2, Schur's lemma.
-* Mathlib's `CategoryTheory.isIso_of_hom_simple` supplies the forward implication.
-  The converse uses the retraction argument of `FDRep.simple_iff_end_is_rank_one`, replacing
-  its scalar-endomorphism hypothesis by invertibility of nonzero endomorphisms.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2.2, Schur's lemma.
+* Mathlib's {name}`CategoryTheory.isIso_of_hom_simple` supplies the forward implication. The
+  converse uses the retraction argument of
+  {name (scope := "Mathlib.RepresentationTheory.FinGroupCharZero")}`FDRep.simple_iff_end_is_rank_one`,
+  replacing its scalar-endomorphism hypothesis by invertibility of nonzero endomorphisms.
 -/
 
 public section
@@ -53,8 +60,8 @@ open Limits
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- If every monomorphism into `X` splits, an object whose endomorphism ring is nontrivial and in
-which every nonzero element is a unit is simple. -/
+/-- If every monomorphism into {lean}`X` splits, an object whose endomorphism ring is nontrivial and
+in which every nonzero element is a unit is simple. -/
 theorem simple_of_nontrivial_end_of_isUnit (X : C)
     (hsplit : ∀ ⦃Y : C⦄ (f : Y ⟶ X) [Mono f], IsSplitMono f)
     [Nontrivial (End X)] (hunit : ∀ f : End X, f ≠ 0 → IsUnit f) : Simple X := by
@@ -76,8 +83,8 @@ theorem simple_of_nontrivial_end_of_isUnit (X : C)
     have : Epi f := epi_of_epi (retraction f) f
     exact isIso_of_epi_of_isSplitMono f
 
-/-- If every monomorphism into `X` splits, simplicity of `X` is equivalent to having a nontrivial
-endomorphism ring in which every nonzero element is a unit. -/
+/-- If every monomorphism into {lean}`X` splits, simplicity of {lean}`X` is equivalent to having a
+nontrivial endomorphism ring in which every nonzero element is a unit. -/
 theorem simple_iff_nontrivial_end_and_isUnit [HasKernels C] (X : C)
     (hsplit : ∀ ⦃Y : C⦄ (f : Y ⟶ X) [Mono f], IsSplitMono f) :
     Simple X ↔ Nontrivial (End X) ∧ ∀ f : End X, f ≠ 0 → IsUnit f := by
@@ -87,7 +94,7 @@ theorem simple_iff_nontrivial_end_and_isUnit [HasKernels C] (X : C)
   · rintro ⟨_, hunit⟩
     exact simple_of_nontrivial_end_of_isUnit X hsplit hunit
 
-/-- If every monomorphism into `X` splits, an object whose endomorphism monoid is
+/-- If every monomorphism into {lean}`X` splits, an object whose endomorphism monoid is
 multiplicatively isomorphic to a group with zero, for instance a division ring, is simple. -/
 theorem simple_of_mulEquiv_end (X : C)
     (hsplit : ∀ ⦃Y : C⦄ (f : Y ⟶ X) [Mono f], IsSplitMono f) {D : Type*}
@@ -97,7 +104,7 @@ theorem simple_of_mulEquiv_end (X : C)
   have hne : e.symm f ≠ 0 := by simpa using hf
   simpa using (isUnit_iff_ne_zero.mpr hne).map e
 
-/-- If every monomorphism into `X` splits, a one-dimensional endomorphism space forces
+/-- If every monomorphism into {lean}`X` splits, a one-dimensional endomorphism space forces
 simplicity over any division ring. The converse requires a scalar-Schur hypothesis. -/
 theorem simple_of_finrank_end_eq_one (k : Type*) [DivisionRing k] [Linear k C] (X : C)
     (hsplit : ∀ ⦃Y : C⦄ (f : Y ⟶ X) [Mono f], IsSplitMono f)

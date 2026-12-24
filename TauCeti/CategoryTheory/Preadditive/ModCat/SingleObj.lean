@@ -20,70 +20,86 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import TauCeti.Algebra.Category.ModuleCat.Biproducts
 import TauCeti.Algebra.Category.ModuleCat.Noetherian
 import TauCeti.CategoryTheory.Subobject.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rings as preadditive categories with one object
 
-A ring `A` is a preadditive category `SingleObj A` with one object `∗`, whose endomorphisms are
-the elements of `A`, composed by `f ≫ g = g * f`. A left `A`-module `M` is then the additive
-functor on `(SingleObj Aᵐᵒᵖ)ᵒᵖ` with value `M`, on which `op a` acts as `a • -`
-([Mac Lane, IX.6]). This gives the equivalence
-`TauCeti.moduleCatEquivModCat A : ModuleCat A ≌ ModCat (SingleObj Aᵐᵒᵖ)`, which sends `A` to the
-representable module `Hom(-, ∗)`. Right `A`-modules are left `Aᵐᵒᵖ`-modules, and the
-isomorphism `CategoryTheory.SingleObj.mulOppositeEquiv : SingleObj Mᵐᵒᵖ ≌ (SingleObj M)ᵒᵖ`
-(`TauCeti/CategoryTheory/SingleObj.lean`), through
-`CategoryTheory.Equivalence.additiveCongrLeft`,
-turns them into covariant additive functors on `SingleObj Aᵐᵒᵖ`:
-`TauCeti.moduleCatMulOppositeEquivModCatOp A`.
+A ring $`A` is a preadditive category
+{forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj A` with one object $`*`, whose
+endomorphisms are the elements of $`A`, composed by $`f \gg g = g \cdot f`. A left $`A`-module $`M`
+is then the additive functor on
+{forward_lean (ns := CategoryTheory.ShortComplex)}`(SingleObj Aᵐᵒᵖ)ᵒᵖ` with value $`M`, on which
+$`\operatorname{op} a` acts as $`a \cdot -` (\[Mac Lane, IX.6\]). This gives the equivalence
+{forward}`TauCeti.moduleCatEquivModCat` $`A` from $`\operatorname{ModuleCat}(A)` to
+$`\operatorname{ModCat}(\operatorname{SingleObj}(A^{mop}))`, which sends $`A` to the
+representable module $`\operatorname{Hom}(-, *)`. Right $`A`-modules are left $`A^{mop}`-modules,
+and the isomorphism {name}`CategoryTheory.SingleObj.mulOppositeEquiv` $`M` from
+$`\operatorname{SingleObj}(M^{mop})` to $`\operatorname{SingleObj}(M)^{op}`
+({module}`TauCeti.CategoryTheory.SingleObj`), through
+{name}`CategoryTheory.Equivalence.additiveCongrLeft`, turns them into covariant additive functors on
+{forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj Aᵐᵒᵖ`:
+{forward}`TauCeti.moduleCatMulOppositeEquivModCatOp` $`A`.
 
-When `A` is an `R`-algebra, `SingleObj A` is `R`-linear by the instance
-`CategoryTheory.SingleObj.linear` (`TauCeti/CategoryTheory/Preadditive/SingleObj.lean`). When
-`R` is a commutative ring, after `open scoped TauCeti.ModCat` the scoped instance
-`TauCeti.ModCat.linear` makes `ModCat (SingleObj Aᵐᵒᵖ)` an `R`-linear category, with `r` acting
-through the source as in `CategoryTheory.AdditiveFunctor.sourceLinear`, and
-`TauCeti.moduleCatEquivModCat A` is `R`-linear for the action of `R` on `A`-modules through
-`algebraMap R A` (`TauCeti.moduleCatEquivModCat_functor_linear`). If `A` is `w`-small, then
-`SingleObj Aᵐᵒᵖ` is essentially `w`-small, by `TauCeti.small_mulOpposite`
-(`TauCeti/Logic/Small/Opposite.lean`).
+When $`A` is an $`R`-algebra, {forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj A` is
+$`R`-linear by the instance {name}`CategoryTheory.SingleObj.linear`
+({module}`TauCeti.CategoryTheory.Preadditive.SingleObj`). When $`R` is a commutative ring, after
+{syntax command}`open scoped TauCeti.ModCat` the scoped instance {name}`TauCeti.ModCat.linear` makes
+$`\operatorname{ModCat}(\operatorname{SingleObj}(A^{mop}))` an $`R`-linear category, with $`r`
+acting through the source as in {name}`CategoryTheory.AdditiveFunctor.sourceLinear`, and
+{forward}`TauCeti.moduleCatEquivModCat` $`A` is $`R`-linear for the action of $`R` on $`A`-modules
+through {name}`algebraMap` from $`R` to $`A`
+({forward}`TauCeti.moduleCatEquivModCat_functor_linear`). If $`A` is $`w`-small, then
+{forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj Aᵐᵒᵖ` is essentially $`w`-small, by
+{name}`TauCeti.small_mulOpposite` ({module}`TauCeti.Logic.Small.Opposite`).
 
-The equivalence transfers the notions of `TauCeti.ModCat`: projectivity, exactness of short
-complexes, finite generation, finite presentation and the Noetherian property. For finite
-generation and presentation, a finite free module `Aⁿ` corresponds to the finite sum of `n`
-copies of `Hom(-, ∗)`. In particular `A` is left Noetherian exactly when the representable module
-`Hom(-, ∗)` is a Noetherian object (`TauCeti.ModCat.isNoetherianObject_yoneda_obj_singleObj_iff`).
+The equivalence transfers the notions of {name}`TauCeti.ModCat`: projectivity, exactness of short
+complexes, finite generation, finite presentation and the Noetherian property. For finite generation
+and presentation, a finite free module $`A^n` corresponds to the finite sum of $`n` copies of
+$`\operatorname{Hom}(-, *)`. In particular $`A` is left Noetherian exactly when the representable
+module $`\operatorname{Hom}(-, *)` is a Noetherian object
+({forward}`TauCeti.ModCat.isNoetherianObject_yoneda_obj_singleObj_iff`).
 
 ## Main definitions
 
-* `TauCeti.moduleCatEquivModCat A : ModuleCat.{v} A ≌ ModCat.{v} (SingleObj Aᵐᵒᵖ)`.
-* `TauCeti.moduleCatMulOppositeEquivModCatOp A :
-  ModuleCat.{v} Aᵐᵒᵖ ≌ ModCat.{v} (SingleObj Aᵐᵒᵖ)ᵒᵖ`.
-* `TauCeti.moduleCatEquivModCatSmallModel A` and
-  `TauCeti.moduleCatMulOppositeEquivModCatSmallModelOp A`: for `A` small in the universe `v`, the
-  same equivalences with `SingleObj Aᵐᵒᵖ` replaced by its small model in `v`.
-* `TauCeti.ModCat.singleObjToEnd A F : A →+* End (F(∗))`: the action of `A` on the
-  value at `∗` of a module over `SingleObj Aᵐᵒᵖ`.
-* `TauCeti.moduleCatEquivModCatFreeIso A J`: for finite `J`, the free module `J → A` corresponds
-  to the coproduct of copies of `Hom(-, ∗)` indexed by `J`, with characteristic equations
-  `TauCeti.ι_moduleCatEquivModCatFreeIso_inv` and
-  `TauCeti.moduleCatEquivModCatFreeIso_hom_comp_π`.
+* {forward}`TauCeti.moduleCatEquivModCat` $`A`, an equivalence from $`\operatorname{ModuleCat}_v(A)`
+  to $`\operatorname{ModCat}_v(\operatorname{SingleObj}(A^{mop}))`.
+* {forward}`TauCeti.moduleCatMulOppositeEquivModCatOp` $`A`, an equivalence from
+  $`\operatorname{ModuleCat}_v(A^{mop})` to
+  $`\operatorname{ModCat}_v(\operatorname{SingleObj}(A^{mop})^{op})`.
+* {forward}`TauCeti.moduleCatEquivModCatSmallModel` $`A` and
+  {forward}`TauCeti.moduleCatMulOppositeEquivModCatSmallModelOp` $`A`: for $`A` small in the
+  universe $`v`, the same equivalences with
+  {forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj Aᵐᵒᵖ` replaced by its small model in
+  $`v`.
+* {forward}`TauCeti.ModCat.singleObjToEnd` $`A` $`F`, a ring homomorphism from $`A` to
+  $`\operatorname{End}(F(*))`: the action of $`A` on the value at $`*` of a module over
+  {forward_lean (ns := CategoryTheory.ShortComplex)}`SingleObj Aᵐᵒᵖ`.
+* {forward}`TauCeti.moduleCatEquivModCatFreeIso` $`A` $`J`: for finite $`J`, the free module
+  $`J \to A` corresponds to the coproduct of copies of $`\operatorname{Hom}(-, *)` indexed by $`J`,
+  with characteristic equations {forward}`TauCeti.ι_moduleCatEquivModCatFreeIso_inv` and
+  {forward}`TauCeti.moduleCatEquivModCatFreeIso_hom_comp_π`.
 
 ## Main results
 
-* `TauCeti.moduleCatEquivModCatSelfIso A`: `A` corresponds to `Hom(-, ∗)`.
-* `TauCeti.dualAddEquivHomYoneda A P`: linear forms on `P` correspond to morphisms from the image
-  of `P` to `Hom(-, ∗)`.
-* `TauCeti.moduleCatMulOppositeEquivModCatOpSelfIso A`: the regular right module corresponds to
-  `Hom(∗, -)`.
-* `ModuleCat.projective_moduleCatEquivModCat_functor_obj_iff`,
-  `CategoryTheory.ShortComplex.exact_map_moduleCatEquivModCat_functor_iff`,
-  `ModuleCat.isFinitelyGeneratedFunctor_moduleCatEquivModCat_iff`,
-  `ModuleCat.isFinitelyPresentedFunctor_moduleCatEquivModCat_iff`,
-  `ModuleCat.isNoetherianObject_moduleCatEquivModCat_iff`: the transfer lemmas.
+* {forward}`TauCeti.moduleCatEquivModCatSelfIso` $`A`: $`A` corresponds to
+  $`\operatorname{Hom}(-, *)`.
+* {forward}`TauCeti.dualAddEquivHomYoneda` $`A` $`P`: linear forms on $`P` correspond to morphisms
+  from the image of $`P` to $`\operatorname{Hom}(-, *)`.
+* {forward}`TauCeti.moduleCatMulOppositeEquivModCatOpSelfIso` $`A`: the regular right module
+  corresponds to $`\operatorname{Hom}(*, -)`.
+* {forward}`ModuleCat.projective_moduleCatEquivModCat_functor_obj_iff`,
+  {forward}`CategoryTheory.ShortComplex.exact_map_moduleCatEquivModCat_functor_iff`,
+  {forward}`ModuleCat.isFinitelyGeneratedFunctor_moduleCatEquivModCat_iff`,
+  {forward}`ModuleCat.isFinitelyPresentedFunctor_moduleCatEquivModCat_iff`,
+  {forward}`ModuleCat.isNoetherianObject_moduleCatEquivModCat_iff`: the transfer lemmas.
 
 ## References
 
-* S. Mac Lane, *Categories for the working mathematician*, 2nd ed., Springer, 1998, IX.6.
-* B. Mitchell, *Rings with several objects*, Adv. Math. 8 (1972), 1–161.
+* S. Mac Lane, _Categories for the working mathematician_, 2nd ed., Springer, 1998, IX.6.
+* B. Mitchell, _Rings with several objects_, Adv. Math. 8 (1972), 1–161.
 -/
 
 public section
@@ -127,8 +143,8 @@ private theorem mulOppositeEquiv_op_comp_unopUnop_map
       (MulOpposite.unop f.unop : A) :=
   congrArg Quiver.Hom.unop (SingleObj.mulOppositeEquiv_functor_map f.unop)
 
-/-- The action of `A` on the value at `∗` of a module over `SingleObj Aᵐᵒᵖ`: `a` acts by
-`F(op a)`. -/
+/-- The action of {lean}`A` on the value at $`*` of a module over {lean}`SingleObj Aᵐᵒᵖ`: $`a` acts
+by $`F(\operatorname{op} a)`. -/
 def ModCat.singleObjToEnd (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)) :
     A →+* End (F.obj.obj (op (SingleObj.star Aᵐᵒᵖ))) :=
   (F.obj.mapEndRingHom (op (SingleObj.star Aᵐᵒᵖ))).comp
@@ -139,7 +155,7 @@ def ModCat.singleObjToEnd (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)) :
       map_zero' := rfl
       map_add' _ _ := rfl }
 
-/-- `ModCat.singleObjToEnd A F` sends `a` to `F(op a)`. -/
+/-- {lean}`ModCat.singleObjToEnd A F` sends {lean}`a` to $`F(\operatorname{op} a)`. -/
 @[simp]
 theorem ModCat.singleObjToEnd_apply_asHom (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)) (a : A) :
     (ModCat.singleObjToEnd A F a).asHom = F.obj.map (Quiver.Hom.op (X := SingleObj.star Aᵐᵒᵖ)
@@ -160,8 +176,9 @@ private theorem mkOfSMul_singleObjToEnd_smul (F : ModCat.{v} (SingleObj Aᵐᵒ�
       (MulOpposite.op a))).hom x :=
   ConcreteCategory.congr_hom (ModCat.singleObjToEnd_apply_asHom A F a) x
 
-/-- **Left `A`-modules are modules over `SingleObj Aᵐᵒᵖ`** ([Mac Lane, IX.6]): a module `M`
-corresponds to the additive functor with value `M` on which `op a` acts as `a • -`. -/
+/-- *Left {lean}`A`-modules are modules over {lean}`SingleObj Aᵐᵒᵖ`* (\[Mac Lane, IX.6\]): a module
+$`M` corresponds to the additive functor with value $`M` on which $`\operatorname{op} a` acts as
+$`a \cdot -`. -/
 @[expose] def moduleCatEquivModCat : ModuleCat.{v} A ≌ ModCat.{v} (SingleObj Aᵐᵒᵖ) :=
   let S := (SingleObj.mulOppositeEquiv A).op.functor ⋙ unopUnop (SingleObj A)
   let toModCat : ModuleCat.{v} A ⥤ ModCat.{v} (SingleObj Aᵐᵒᵖ) :=
@@ -213,14 +230,16 @@ corresponds to the additive functor with value `M` on which `op a` acts as `a �
           ext
           rfl))
 
-/-- The functor of `moduleCatEquivModCat A` sends `M` to the functor with value `M`. -/
+/-- The functor of {lean}`moduleCatEquivModCat A` sends {lean}`M` to the functor with value
+{lean}`M`. -/
 @[simp]
 theorem moduleCatEquivModCat_functor_obj_obj_obj (M : ModuleCat.{v} A)
     (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ) :
     ((moduleCatEquivModCat A).functor.obj M).obj.obj X = AddCommGrpCat.of M :=
   rfl
 
-/-- The functor of `moduleCatEquivModCat A` makes `op a` act on `M` as `a • -`. -/
+/-- The functor of {lean}`moduleCatEquivModCat A` makes $`\operatorname{op} a` act on {lean}`M` as
+$`a \cdot -`. -/
 @[simp]
 theorem moduleCatEquivModCat_functor_obj_obj_map (M : ModuleCat.{v} A)
     {X Y : (SingleObj Aᵐᵒᵖ)ᵒᵖ} (f : X ⟶ Y) :
@@ -228,7 +247,7 @@ theorem moduleCatEquivModCat_functor_obj_obj_map (M : ModuleCat.{v} A)
       (DistribSMul.toAddMonoidHom M (MulOpposite.unop (α := A) f.unop)) :=
   singleObjFunctor_obj_map A M f
 
-/-- The functor of `moduleCatEquivModCat A` sends a linear map to itself at every object. -/
+/-- The functor of {lean}`moduleCatEquivModCat A` sends a linear map to itself at every object. -/
 @[simp]
 theorem moduleCatEquivModCat_functor_map_hom_app {M N : ModuleCat.{v} A} (φ : M ⟶ N)
     (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ) :
@@ -236,8 +255,8 @@ theorem moduleCatEquivModCat_functor_map_hom_app {M N : ModuleCat.{v} A} (φ : M
       AddCommGrpCat.ofHom φ.hom.toAddMonoidHom :=
   rfl
 
-/-- The inverse of `moduleCatEquivModCat A` sends `F` to its value at `∗`, on which `a` acts as
-`F(op a)`. -/
+/-- The inverse of {lean}`moduleCatEquivModCat A` sends {lean}`F` to its value at $`*`, on which
+{lean}`a` acts as $`F(\operatorname{op} a)`. -/
 @[simp]
 theorem moduleCatEquivModCat_inverse_obj_smul (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)) (a : A)
     (x : (moduleCatEquivModCat A).inverse.obj F) :
@@ -245,22 +264,23 @@ theorem moduleCatEquivModCat_inverse_obj_smul (F : ModCat.{v} (SingleObj Aᵐᵒ
       (MulOpposite.op a))).hom x :=
   mkOfSMul_singleObjToEnd_smul A F a x
 
-/-- The inverse of `moduleCatEquivModCat A` sends a morphism to its component at `∗`. -/
+/-- The inverse of {lean}`moduleCatEquivModCat A` sends a morphism to its component at $`*`. -/
 @[simp]
 theorem moduleCatEquivModCat_inverse_map_hom_apply {F G : ModCat.{v} (SingleObj Aᵐᵒᵖ)}
     (φ : F ⟶ G) (x : (moduleCatEquivModCat A).inverse.obj F) :
     ((moduleCatEquivModCat A).inverse.map φ).hom x = (φ.hom.app (op (SingleObj.star _))).hom x :=
   rfl
 
-/-- The forward functor of `moduleCatEquivModCat A` preserves addition of morphisms. -/
+/-- The forward functor of {lean}`moduleCatEquivModCat A` preserves addition of morphisms. -/
 instance : (moduleCatEquivModCat.{v} A).functor.Additive where
   map_add := rfl
 
 open scoped TauCeti.ModCat ModuleCat.Algebra in
-/-- For an algebra `A` over a commutative ring `R`, the forward functor of `moduleCatEquivModCat A`
-is `R`-linear, for the action of `r` on `A`-modules through `algebraMap R A r`
-(`ModuleCat.Algebra`) and the action on modules over `SingleObj Aᵐᵒᵖ` through the source
-(`TauCeti.ModCat.linear`). -/
+/-- For an algebra {lean}`A` over a commutative ring {lean}`R`, the forward functor of
+{lean}`moduleCatEquivModCat A` is {lean}`R`-linear, for the action of $`r` on {lean}`A`-modules
+through {lean}`algebraMap R A` applied to $`r`
+({module}`Mathlib.Algebra.Category.ModuleCat.Algebra`) and the action on modules over
+{lean}`SingleObj Aᵐᵒᵖ` through the source ({name}`TauCeti.ModCat.linear`). -/
 instance moduleCatEquivModCat_functor_linear (R : Type*) [CommRing R] [Algebra R A] :
     (moduleCatEquivModCat.{v} A).functor.Linear R where
   map_smul {M N} f r := by
@@ -273,8 +293,9 @@ instance moduleCatEquivModCat_functor_linear (R : Type*) [CommRing R] [Algebra R
     -- `r • 1 : A`.
     exact (smul_one_smul A r _).symm
 
-/-- **The module `A` corresponds to the representable module `Hom(-, ∗)`**: the isomorphism
-`MulOpposite.op : A ≃+ Aᵐᵒᵖ` turns left multiplication by `a` into precomposition with `op a`. -/
+/-- *The module {lean}`A` corresponds to the representable module $`\operatorname{Hom}(-, *)`*: the
+isomorphism {lean}`MulOpposite.op : A ≃+ Aᵐᵒᵖ` turns left multiplication by $`a` into precomposition
+with $`\operatorname{op} a`. -/
 def moduleCatEquivModCatSelfIso :
     (moduleCatEquivModCat.{u} A).functor.obj (ModuleCat.of A A) ≅
       (ModCat.yoneda (SingleObj Aᵐᵒᵖ)).obj (SingleObj.star Aᵐᵒᵖ) :=
@@ -284,8 +305,10 @@ def moduleCatEquivModCatSelfIso :
       rw [moduleCatEquivModCat_functor_obj_obj_map]
       rfl))
 
-/-- The isomorphism `moduleCatEquivModCatSelfIso A` sends `a` to `op a`, stated with the
-simp-normal source `AddCommGrpCat.of A` and target `(preadditiveYoneda.obj ∗).obj X`. -/
+/-- The isomorphism {lean}`moduleCatEquivModCatSelfIso A` sends {lean}`a` to {lean}`op a`, stated
+with the simp-normal source {lean}`AddCommGrpCat.of A` and target
+{lean}`(preadditiveYoneda.obj (SingleObj.star Aᵐᵒᵖ)).obj X`.
+-/
 @[simp]
 theorem moduleCatEquivModCatSelfIso_hom_hom_app_hom_apply (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ) (a : A) :
     ConcreteCategory.hom (X := AddCommGrpCat.of A)
@@ -293,7 +316,7 @@ theorem moduleCatEquivModCatSelfIso_hom_hom_app_hom_apply (X : (SingleObj Aᵐ�
       ((moduleCatEquivModCatSelfIso A).hom.hom.app X) a = MulOpposite.op a :=
   (rfl)
 
-/-- The inverse of `moduleCatEquivModCatSelfIso A` sends `op a` to `a`. -/
+/-- The inverse of {lean}`moduleCatEquivModCatSelfIso A` sends {lean}`op a` to {lean}`a`. -/
 @[simp]
 theorem moduleCatEquivModCatSelfIso_inv_hom_app_hom_apply (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ)
     (a : Aᵐᵒᵖ) :
@@ -302,8 +325,9 @@ theorem moduleCatEquivModCatSelfIso_inv_hom_app_hom_apply (X : (SingleObj Aᵐ�
       MulOpposite.unop a :=
   (rfl)
 
-/-- Under `moduleCatEquivModCatSelfIso A`, right multiplication by `b` on `A` becomes
-postcomposition with `op b` on the representable module `Hom(-, ∗)`. -/
+/-- Under {lean}`moduleCatEquivModCatSelfIso A`, right multiplication by {lean}`b` on {lean}`A`
+becomes postcomposition with {lean}`op b` on the representable module $`\operatorname{Hom}(-, *)`.
+-/
 @[reassoc]
 theorem moduleCatEquivModCat_functor_map_toSpanSingleton_comp_moduleCatEquivModCatSelfIso_hom
     (b : A) :
@@ -317,10 +341,11 @@ theorem moduleCatEquivModCat_functor_map_toSpanSingleton_comp_moduleCatEquivModC
   ext X x
   exact MulOpposite.op_mul (α := A) x b
 
-/-- Linear forms on a left `A`-module `P` are the morphisms from the corresponding module over
-`SingleObj Aᵐᵒᵖ` to the representable module `Hom(-, ∗)`: a form `φ : P → A` goes to its image
-under `moduleCatEquivModCat A`, followed by the identification `moduleCatEquivModCatSelfIso A` of
-the regular module with `Hom(-, ∗)`. -/
+/-- Linear forms on a left {lean}`A`-module {lean}`P` are the morphisms from the corresponding
+module over {lean}`SingleObj Aᵐᵒᵖ` to the representable module $`\operatorname{Hom}(-, *)`: a form
+$`\varphi : P \to A` goes to its image under {lean}`moduleCatEquivModCat A`, followed by the
+identification {lean}`moduleCatEquivModCatSelfIso A` of the regular module with
+$`\operatorname{Hom}(-, *)`. -/
 noncomputable def dualAddEquivHomYoneda (P : ModuleCat.{u} A) :
     Module.Dual A P ≃+ ((moduleCatEquivModCat A).functor.obj P ⟶
       (ModCat.yoneda (SingleObj Aᵐᵒᵖ)).obj (SingleObj.star Aᵐᵒᵖ)) where
@@ -332,7 +357,7 @@ noncomputable def dualAddEquivHomYoneda (P : ModuleCat.{u} A) :
   right_inv g := by simp
   map_add' φ ψ := by simp
 
-/-- The image of a linear form `φ` sends `p` to `op (φ p)`. -/
+/-- The image of a linear form {lean}`φ` sends {lean}`p` to {lean}`op (φ p)`. -/
 theorem dualAddEquivHomYoneda_apply_hom_app_apply (P : ModuleCat.{u} A) (φ : Module.Dual A P)
     (X : (SingleObj Aᵐᵒᵖ)ᵒᵖ) (p : ((moduleCatEquivModCat A).functor.obj P).obj.obj X) :
     ((dualAddEquivHomYoneda A P φ).hom.app X).hom p = MulOpposite.op (φ p) := by
@@ -341,8 +366,9 @@ theorem dualAddEquivHomYoneda_apply_hom_app_apply (P : ModuleCat.{u} A) (φ : Mo
     moduleCatEquivModCat_functor_map_hom_app]
   exact moduleCatEquivModCatSelfIso_hom_hom_app_hom_apply A X (φ p)
 
-/-- The right action of `b : Aᵐᵒᵖ` on linear forms, `(b • φ)(p) = φ(p) b`, corresponds to
-postcomposition with `b : ∗ ⟶ ∗` on the representable module `Hom(-, ∗)`. -/
+/-- The right action of $`b : A^{mop}` on linear forms, $`(b \cdot \varphi)(p) = \varphi(p) b`,
+corresponds to postcomposition with $`b : * \longrightarrow *` on the representable module
+$`\operatorname{Hom}(-, *)`. -/
 theorem dualAddEquivHomYoneda_smul (P : ModuleCat.{u} A) (b : Aᵐᵒᵖ) (φ : Module.Dual A P) :
     dualAddEquivHomYoneda A P (b • φ) = dualAddEquivHomYoneda A P φ ≫
       (ModCat.yoneda (SingleObj Aᵐᵒᵖ)).map (X := SingleObj.star Aᵐᵒᵖ) (Y := SingleObj.star Aᵐᵒᵖ)
@@ -354,30 +380,31 @@ theorem dualAddEquivHomYoneda_smul (P : ModuleCat.{u} A) (b : Aᵐᵒᵖ) (φ : 
   -- `SingleObj Aᵐᵒᵖ` are both multiplication in `Aᵐᵒᵖ`, definitionally.
   rfl
 
-/-- The image of a composite `φ ∘ u` is the image of `φ` precomposed with the image of `u`. -/
+/-- The image of a composite $`\varphi \circ u` is the image of {lean}`φ` precomposed with the image
+of {lean}`u`. -/
 theorem dualAddEquivHomYoneda_comp {P Q : ModuleCat.{u} A} (u : P ⟶ Q) (φ : Module.Dual A Q) :
     dualAddEquivHomYoneda A P (φ ∘ₗ u.hom) =
       (moduleCatEquivModCat A).functor.map u ≫ dualAddEquivHomYoneda A Q φ := by
   simp only [dualAddEquivHomYoneda, AddEquiv.coe_mk, Equiv.coe_fn_mk, ModuleCat.ofHom_comp,
     ModuleCat.ofHom_hom, Functor.map_comp, Category.assoc]
 
-/-- **Right `A`-modules are covariant additive functors on `SingleObj Aᵐᵒᵖ`**: a right
-`A`-module, that is, a left `Aᵐᵒᵖ`-module, is a module over `SingleObj Aᵐᵒᵖᵐᵒᵖ` by
-`moduleCatEquivModCat Aᵐᵒᵖ`, and `SingleObj Aᵐᵒᵖᵐᵒᵖ ≌ (SingleObj Aᵐᵒᵖ)ᵒᵖ`. -/
+/-- *Right {lean}`A`-modules are covariant additive functors on {lean}`SingleObj Aᵐᵒᵖ`*: a right
+{lean}`A`-module, that is, a left $`A^{mop}`-module, is a module over {lean}`SingleObj Aᵐᵒᵖᵐᵒᵖ` by
+{lean}`moduleCatEquivModCat Aᵐᵒᵖ`, and {lean}`SingleObj Aᵐᵒᵖᵐᵒᵖ ≌ (SingleObj Aᵐᵒᵖ)ᵒᵖ`. -/
 @[expose] def moduleCatMulOppositeEquivModCatOp :
     ModuleCat.{v} Aᵐᵒᵖ ≌ ModCat.{v} (SingleObj Aᵐᵒᵖ)ᵒᵖ :=
   let e := SingleObj.mulOppositeEquiv Aᵐᵒᵖ
   letI : e.op.functor.Additive := inferInstanceAs e.functor.op.Additive
   (moduleCatEquivModCat Aᵐᵒᵖ).trans e.op.additiveCongrLeft
 
-/-- The forward functor of `moduleCatMulOppositeEquivModCatOp A` preserves addition. -/
+/-- The forward functor of {lean}`moduleCatMulOppositeEquivModCatOp A` preserves addition. -/
 instance : (moduleCatMulOppositeEquivModCatOp.{v} A).functor.Additive := by
   let e := SingleObj.mulOppositeEquiv Aᵐᵒᵖ
   have : e.op.functor.Additive := inferInstanceAs e.functor.op.Additive
   rw [moduleCatMulOppositeEquivModCatOp, Equivalence.trans_functor]
   infer_instance
 
-/-- The functor of `moduleCatMulOppositeEquivModCatOp A` sends a right module to the covariant
+/-- The functor of {lean}`moduleCatMulOppositeEquivModCatOp A` sends a right module to the covariant
 functor with value its underlying abelian group. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_functor_obj_obj_obj (M : ModuleCat.{v} Aᵐᵒᵖ)
@@ -385,8 +412,9 @@ theorem moduleCatMulOppositeEquivModCatOp_functor_obj_obj_obj (M : ModuleCat.{v}
     ((moduleCatMulOppositeEquivModCatOp A).functor.obj M).obj.obj X = AddCommGrpCat.of M :=
   (rfl)
 
-/-- The functor of `moduleCatMulOppositeEquivModCatOp A` sends a right `A`-module `M` to the
-covariant functor with value `M` on which `a : Aᵐᵒᵖ` acts as `a • -`. -/
+/-- The functor of {lean}`moduleCatMulOppositeEquivModCatOp A` sends a right {lean}`A`-module
+{lean}`M` to the covariant functor with value {lean}`M` on which $`a : A^{mop}` acts as
+$`a \cdot -`. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_functor_obj_obj_map (M : ModuleCat.{v} Aᵐᵒᵖ)
     {X Y : (SingleObj Aᵐᵒᵖ)ᵒᵖᵒᵖ} (f : X ⟶ Y) :
@@ -395,7 +423,7 @@ theorem moduleCatMulOppositeEquivModCatOp_functor_obj_obj_map (M : ModuleCat.{v}
         (Quiver.Hom.unop (X := op (SingleObj.star Aᵐᵒᵖ)) (Y := op (SingleObj.star Aᵐᵒᵖ)) f.unop)) :=
   by simp [moduleCatMulOppositeEquivModCatOp]
 
-/-- The functor of `moduleCatMulOppositeEquivModCatOp A` takes a right-module morphism to its
+/-- The functor of {lean}`moduleCatMulOppositeEquivModCatOp A` takes a right-module morphism to its
 underlying group homomorphism at every object. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_functor_map_hom_app
@@ -404,7 +432,8 @@ theorem moduleCatMulOppositeEquivModCatOp_functor_map_hom_app
       AddCommGrpCat.ofHom φ.hom.toAddMonoidHom :=
   (rfl)
 
-/-- On the right module associated to `F`, the scalar `a` acts by the value of `F` on `a.op.op`. -/
+/-- On the right module associated to {lean}`F`, the scalar {lean}`a` acts by the value of {lean}`F`
+on {lean}`Quiver.Hom.op (Quiver.Hom.op (X := SingleObj.star Aᵐᵒᵖ) (Y := SingleObj.star Aᵐᵒᵖ) a)`. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_inverse_obj_smul
     (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)ᵒᵖ) (a : Aᵐᵒᵖ)
@@ -422,7 +451,7 @@ theorem moduleCatMulOppositeEquivModCatOp_inverse_obj_smul
     SingleObj.mulOppositeEquiv_functor_map, MulOpposite.unop_op, e] at h
   exact h
 
-/-- The inverse of `moduleCatMulOppositeEquivModCatOp A` evaluates morphisms at the unique
+/-- The inverse of {lean}`moduleCatMulOppositeEquivModCatOp A` evaluates morphisms at the unique
 object. -/
 @[simp]
 theorem moduleCatMulOppositeEquivModCatOp_inverse_map_hom_apply
@@ -432,7 +461,8 @@ theorem moduleCatMulOppositeEquivModCatOp_inverse_map_hom_apply
       (φ.hom.app (op (op (SingleObj.star Aᵐᵒᵖ)))).hom x :=
   (rfl)
 
-/-- The regular right `A`-module corresponds to the covariant representable `Hom(∗, -)`. -/
+/-- The regular right {lean}`A`-module corresponds to the covariant representable
+$`\operatorname{Hom}(*, -)`. -/
 def moduleCatMulOppositeEquivModCatOpSelfIso :
     (moduleCatMulOppositeEquivModCatOp.{u} A).functor.obj (ModuleCat.of Aᵐᵒᵖ Aᵐᵒᵖ) ≅
       (ModCat.yoneda (SingleObj Aᵐᵒᵖ)ᵒᵖ).obj (op (SingleObj.star Aᵐᵒᵖ)) := by
@@ -443,8 +473,9 @@ def moduleCatMulOppositeEquivModCatOpSelfIso :
   rw [moduleCatMulOppositeEquivModCatOp_functor_obj_obj_map]
   rfl
 
-/-- The right regular-module comparison sends `a` to `a.op` in
-`Hom(X.unop, op ∗)`. -/
+/-- The right regular-module comparison sends {lean}`a` to
+{lean}`Quiver.Hom.op (X := SingleObj.star Aᵐᵒᵖ) (Y := SingleObj.star Aᵐᵒᵖ) a` in
+$`\operatorname{Hom}(\operatorname{unop}(X), \operatorname{op}(*))`. -/
 @[simp↓]
 theorem moduleCatMulOppositeEquivModCatOpSelfIso_hom_hom_app_hom_apply
     (X : (SingleObj Aᵐᵒᵖ)ᵒᵖᵒᵖ) (a : Aᵐᵒᵖ) :
@@ -471,14 +502,14 @@ open scoped SmallModel
 
 variable (A : Type u) [Ring A] [Small.{v} A]
 
-/-- Left `A`-modules in a universe `v` in which `A` is small are modules over the small model in
-`v` of the one-object category `SingleObj Aᵐᵒᵖ`. -/
+/-- Left {lean}`A`-modules in a universe $`v` in which {lean}`A` is small are modules over the small
+model in $`v` of the one-object category {lean}`SingleObj Aᵐᵒᵖ`. -/
 noncomputable abbrev moduleCatEquivModCatSmallModel :
     ModuleCat.{v} A ≌ ModCat.{v} (SmallModel.{v} (SingleObj Aᵐᵒᵖ)) :=
   (moduleCatEquivModCat.{v} A).trans (ModCat.restrictSmallModel.{v} (SingleObj Aᵐᵒᵖ))
 
-/-- Right `A`-modules in a universe `v` in which `A` is small are right modules over the small
-model in `v` of the one-object category `SingleObj Aᵐᵒᵖ`. -/
+/-- Right {lean}`A`-modules in a universe $`v` in which {lean}`A` is small are right modules over
+the small model in $`v` of the one-object category {lean}`SingleObj Aᵐᵒᵖ`. -/
 noncomputable abbrev moduleCatMulOppositeEquivModCatSmallModelOp :
     ModuleCat.{v} Aᵐᵒᵖ ≌ ModCat.{v} (SmallModel.{v} (SingleObj Aᵐᵒᵖ))ᵒᵖ :=
   (moduleCatMulOppositeEquivModCatOp.{v} A).trans
@@ -495,8 +526,8 @@ variable (A : Type u) [Ring A]
 
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
-/-- **For finite `J`, the free module `J → A` corresponds to the coproduct of copies of
-`Hom(-, ∗)` indexed by `J`.** -/
+/-- *For finite {lean}`J`, the free module $`J \to A` corresponds to the coproduct of copies of
+$`\operatorname{Hom}(-, *)` indexed by {lean}`J`.* -/
 noncomputable def moduleCatEquivModCatFreeIso (J : Type) [Finite J] :
     ((moduleCatEquivModCat.{u} A).functor.obj (ModuleCat.of A (J → A))).obj ≅
       ∐ fun _ : J ↦ preadditiveYoneda.obj (SingleObj.star Aᵐᵒᵖ) :=
@@ -507,8 +538,9 @@ noncomputable def moduleCatEquivModCatFreeIso (J : Type) [Finite J] :
       (fun _ ↦ (additiveFunctor _ _).ι.mapIso (moduleCatEquivModCatSelfIso A)) ≪≫
     biproduct.isoCoproduct _
 
-/-- **The inverse of `moduleCatEquivModCatFreeIso A J` on the `i`-th summand** is the image of
-the inclusion `A ⟶ (J → A)` of the `i`-th coordinate, after `Hom(-, ∗) ≅ A`. -/
+/-- *The inverse of {lean}`moduleCatEquivModCatFreeIso A J` on the {lean}`i`-th summand* is the
+image of the inclusion $`A \longrightarrow (J \to A)` of the {lean}`i`-th coordinate, after
+$`\operatorname{Hom}(-, *) \cong A`. -/
 @[simp, reassoc (attr := simp)]
 theorem ι_moduleCatEquivModCatFreeIso_inv {J : Type} [Finite J] [DecidableEq J] (i : J) :
     Sigma.ι (fun _ : J ↦ preadditiveYoneda.obj (SingleObj.star Aᵐᵒᵖ)) i ≫
@@ -534,9 +566,10 @@ theorem ι_moduleCatEquivModCatFreeIso_inv {J : Type} [Finite J] [DecidableEq J]
     Φ.map (ModuleCat.biproductIsoPi P).hom = _
   rw [Functor.ι_biproductComparison'_assoc, ← Φ.map_comp, ModuleCat.ι_biproductIsoPi_hom]
 
-/-- **The `i`-th coordinate of `moduleCatEquivModCatFreeIso A J`** is the image of the projection
-`(J → A) ⟶ A` to the `i`-th coordinate, followed by `A ≅ Hom(-, ∗)`. The coordinate on the
-coproduct is its canonical projection `Sigma.π`, which is zero on the other summands. -/
+/-- *The {lean}`i`-th coordinate of {lean}`moduleCatEquivModCatFreeIso A J`* is the image of the
+projection $`(J \to A) \longrightarrow A` to the {lean}`i`-th coordinate, followed by
+$`A \cong \operatorname{Hom}(-, *)`. The coordinate on the coproduct is its canonical projection
+{name}`Sigma.π`, which is zero on the other summands. -/
 @[simp, reassoc (attr := simp)]
 theorem moduleCatEquivModCatFreeIso_hom_comp_π {J : Type} [Finite J] [DecidableEq J] (i : J) :
     (moduleCatEquivModCatFreeIso A J).hom ≫
@@ -567,8 +600,8 @@ section Transfer
 
 variable {A : Type u} [Ring A]
 
-/-- A linear map `p : Aⁿ ⟶ M` is surjective exactly when the corresponding morphism from a finite
-sum of copies of `Hom(-, ∗)` is an epimorphism. -/
+/-- A linear map $`p : A^n \longrightarrow M` is surjective exactly when the corresponding morphism
+from a finite sum of copies of $`\operatorname{Hom}(-, *)` is an epimorphism. -/
 private theorem epi_moduleCatEquivModCatFreeIso_inv_comp_iff {n : ℕ} {M : ModuleCat.{u} A}
     (p : ModuleCat.of A (Fin n → A) ⟶ M) :
     Epi ((moduleCatEquivModCatFreeIso A (Fin n)).inv ≫
@@ -578,8 +611,9 @@ private theorem epi_moduleCatEquivModCatFreeIso_inv_comp_iff {n : ℕ} {M : Modu
   rw [epi_comp_iff_of_epi, ← ModuleCat.epi_iff_surjective]
   exact ((moduleCatEquivModCat A).functor ⋙ (additiveFunctor _ _).ι).epi_map_iff_epi p
 
-/-- A complex `Aᵐ ⟶ Aⁿ ⟶ M` of left `A`-modules is exact exactly when the corresponding complex
-of finite sums of copies of `Hom(-, ∗)` is. -/
+/-- A complex $`A^m \longrightarrow A^n \longrightarrow M` of left {lean}`A`-modules is exact
+exactly when the corresponding complex of finite sums of copies of $`\operatorname{Hom}(-, *)` is.
+-/
 private theorem exact_moduleCatEquivModCatFreeIso_iff {m n : ℕ} {M : ModuleCat.{u} A}
     (f : ModuleCat.of A (Fin m → A) ⟶ ModuleCat.of A (Fin n → A))
     (p : ModuleCat.of A (Fin n → A) ⟶ M) (h : f ≫ p = 0)
@@ -612,14 +646,14 @@ open TauCeti
 
 variable {A : Type u} [Ring A]
 
-/-- **Transfer of projectivity**: a left `A`-module is projective exactly when the corresponding
-module over `SingleObj Aᵐᵒᵖ` is. -/
+/-- *Transfer of projectivity*: a left {lean}`A`-module is projective exactly when the corresponding
+module over {lean}`SingleObj Aᵐᵒᵖ` is. -/
 theorem projective_moduleCatEquivModCat_functor_obj_iff (M : ModuleCat.{v} A) :
     Projective ((moduleCatEquivModCat A).functor.obj M) ↔ Projective M :=
   (moduleCatEquivModCat A).map_projective_iff M
 
-/-- **Transfer of finite generation**: a left `A`-module is finitely generated exactly when the
-corresponding module over `SingleObj Aᵐᵒᵖ` is a quotient of a finite sum of representable
+/-- *Transfer of finite generation*: a left {lean}`A`-module is finitely generated exactly when the
+corresponding module over {lean}`SingleObj Aᵐᵒᵖ` is a quotient of a finite sum of representable
 functors. -/
 theorem isFinitelyGeneratedFunctor_moduleCatEquivModCat_iff (M : ModuleCat.{u} A) :
     IsFinitelyGeneratedFunctor ((moduleCatEquivModCat A).functor.obj M).obj ↔
@@ -637,9 +671,9 @@ theorem isFinitelyGeneratedFunctor_moduleCatEquivModCat_iff (M : ModuleCat.{u} A
     exact ⟨n, fun _ ↦ SingleObj.star Aᵐᵒᵖ, _,
       (epi_moduleCatEquivModCatFreeIso_inv_comp_iff (ModuleCat.ofHom f)).2 hf⟩
 
-/-- **Transfer of finite presentation**: a left `A`-module is finitely presented exactly when the
-corresponding module over `SingleObj Aᵐᵒᵖ` is the cokernel of a morphism between finite sums of
-representable functors. -/
+/-- *Transfer of finite presentation*: a left {lean}`A`-module is finitely presented exactly when
+the corresponding module over {lean}`SingleObj Aᵐᵒᵖ` is the cokernel of a morphism between finite
+sums of representable functors. -/
 theorem isFinitelyPresentedFunctor_moduleCatEquivModCat_iff (M : ModuleCat.{u} A) :
     IsFinitelyPresentedFunctor ((moduleCatEquivModCat A).functor.obj M).obj ↔
       Module.FinitePresentation A M := by
@@ -673,8 +707,8 @@ theorem isFinitelyPresentedFunctor_moduleCatEquivModCat_iff (M : ModuleCat.{u} A
       (epi_moduleCatEquivModCatFreeIso_inv_comp_iff (ModuleCat.ofHom f)).2 hf,
       (exact_moduleCatEquivModCatFreeIso_iff _ _ h₀ h).2 (LinearMap.exact_iff.1 hgf).symm⟩
 
-/-- **Transfer of the Noetherian property**: a left `A`-module is Noetherian exactly when the
-corresponding module over `SingleObj Aᵐᵒᵖ` is a Noetherian object. -/
+/-- *Transfer of the Noetherian property*: a left {lean}`A`-module is Noetherian exactly when the
+corresponding module over {lean}`SingleObj Aᵐᵒᵖ` is a Noetherian object. -/
 theorem isNoetherianObject_moduleCatEquivModCat_iff (M : ModuleCat.{v} A) :
     IsNoetherianObject ((moduleCatEquivModCat A).functor.obj M) ↔ IsNoetherian A M :=
   ((moduleCatEquivModCat A).isNoetherianObject_functor_obj_iff M).trans (isNoetherianObject_iff M)
@@ -685,15 +719,15 @@ namespace TauCeti
 
 variable {A : Type u} [Ring A] [Small.{v} A]
 
-/-- **Transfer of projectivity**, for a module type: a left `A`-module is projective exactly when
-the corresponding module over `SingleObj Aᵐᵒᵖ` is. -/
+/-- *Transfer of projectivity*, for a module type: a left {lean}`A`-module is projective exactly
+when the corresponding module over {lean}`SingleObj Aᵐᵒᵖ` is. -/
 theorem Module.projective_iff_projective_singleObj {M : Type v} [AddCommGroup M] [Module A M] :
     Module.Projective A M ↔
       Projective ((moduleCatEquivModCat A).functor.obj (ModuleCat.of A M)) := by
   rw [ModuleCat.projective_moduleCatEquivModCat_functor_obj_iff, IsProjective.iff_projective]
 
-/-- **Transfer of projectivity**, from the side of `SingleObj Aᵐᵒᵖ`: a module over `SingleObj Aᵐᵒᵖ`
-is projective exactly when the corresponding left `A`-module is. -/
+/-- *Transfer of projectivity*, from the side of {lean}`SingleObj Aᵐᵒᵖ`: a module over
+{lean}`SingleObj Aᵐᵒᵖ` is projective exactly when the corresponding left {lean}`A`-module is. -/
 theorem ModCat.projective_moduleCatEquivModCat_inverse_obj_iff (F : ModCat.{v} (SingleObj Aᵐᵒᵖ)) :
     Module.Projective A ((moduleCatEquivModCat A).inverse.obj F) ↔ Projective F :=
   (IsProjective.iff_projective _).trans ((moduleCatEquivModCat A).symm.map_projective_iff F)
@@ -704,8 +738,9 @@ namespace TauCeti.ModCat
 
 variable (A : Type u) [Ring A]
 
-/-- A ring `A` is left Noetherian exactly when the representable module `Hom(-, ∗)` over
-`SingleObj Aᵐᵒᵖ`, which corresponds to the left `A`-module `A`, is a Noetherian object. -/
+/-- A ring {lean}`A` is left Noetherian exactly when the representable module
+$`\operatorname{Hom}(-, *)` over {lean}`SingleObj Aᵐᵒᵖ`, which corresponds to the left
+{lean}`A`-module {lean}`A`, is a Noetherian object. -/
 theorem isNoetherianObject_yoneda_obj_singleObj_iff (X : SingleObj Aᵐᵒᵖ) :
     IsNoetherianObject ((yoneda (SingleObj Aᵐᵒᵖ)).obj X) ↔ IsNoetherianRing A := by
   obtain rfl : X = SingleObj.star Aᵐᵒᵖ := Quiver.SingleObj.ext
@@ -713,7 +748,7 @@ theorem isNoetherianObject_yoneda_obj_singleObj_iff (X : SingleObj Aᵐᵒᵖ) :
   refine Iff.trans ?_ (ModuleCat.isNoetherianObject_moduleCatEquivModCat_iff (ModuleCat.of A A))
   exact ⟨fun _ ↦ isNoetherianObject_of_mono e.hom, fun _ ↦ isNoetherianObject_of_mono e.inv⟩
 
-/-- Over a left Noetherian ring `A`, the representable modules over `SingleObj Aᵐᵒᵖ` are
+/-- Over a left Noetherian ring {lean}`A`, the representable modules over {lean}`SingleObj Aᵐᵒᵖ` are
 Noetherian objects. -/
 instance [IsNoetherianRing A] (X : SingleObj Aᵐᵒᵖ) :
     IsNoetherianObject ((yoneda (SingleObj Aᵐᵒᵖ)).obj X) :=
@@ -725,8 +760,8 @@ namespace CategoryTheory.ShortComplex
 
 open TauCeti
 
-/-- **Transfer of exactness**: a short complex of left `A`-modules is exact exactly when the
-corresponding short complex of modules over `SingleObj Aᵐᵒᵖ` is. -/
+/-- *Transfer of exactness*: a short complex of left {lean}`A`-modules is exact exactly when the
+corresponding short complex of modules over {lean}`SingleObj Aᵐᵒᵖ` is. -/
 theorem exact_map_moduleCatEquivModCat_functor_iff {A : Type u} [Ring A]
     (S : ShortComplex (ModuleCat.{v} A)) :
     (S.map (moduleCatEquivModCat A).functor).Exact ↔ S.Exact :=

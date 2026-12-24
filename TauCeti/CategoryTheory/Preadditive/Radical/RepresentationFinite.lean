@@ -16,34 +16,37 @@ import TauCeti.CategoryTheory.Preadditive.KrullSchmidt.Decomposition
 import TauCeti.CategoryTheory.Preadditive.Radical.Nilpotent
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Jacobson.Semiprimary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Categories with finitely many indecomposable objects
 
-Let `C` be a linear category over a commutative Artinian ring `R` with finite biproducts, in which
-idempotents split and the endomorphisms of every object are finitely generated over `R`; for
+Let $`C` be a linear category over a commutative Artinian ring $`R` with finite biproducts, in which
+idempotents split and the endomorphisms of every object are finitely generated over $`R`; for
 instance a Hom-finite idempotent-complete linear category over a field. Suppose that every
-indecomposable object is isomorphic to one of finitely many objects `P i`. Then:
+indecomposable object is isomorphic to one of finitely many objects $`P(i)`. Then:
 
-* the radical of `C` is nilpotent
-  (`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables`);
+* the radical of $`C` is nilpotent
+  ({forward}`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables`);
 * every morphism between indecomposable objects that is not an isomorphism is a sum of composites
   of irreducible morphisms between indecomposable objects
-  (`TauCeti.mem_closure_isIrreducibleComposite_of_finite_indecomposables`).
+  ({forward}`TauCeti.mem_closure_isIrreducibleComposite_of_finite_indecomposables`).
 
 Every object is a direct summand of a finite sum of objects with local endomorphism rings
-(`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`). These are indecomposable
-(`TauCeti.indecomposable_of_isLocalRing_end`), hence isomorphic to some `P i`, so every object is a
-direct summand of a finite sum of copies of `G = ⨁ i, P i`. The endomorphism ring of `G` is
-finitely generated over `R`, hence Artinian, and the radical is nilpotent by
-`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot`. By Fitting's lemma
-(`TauCeti.isLocalRing_end_of_indecomposable`) indecomposable objects have local endomorphism rings,
-between which the radical morphisms are the non-isomorphisms, and the second statement follows from
-`TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`.
+({name}`TauCeti.exists_isLocalRing_end_sum_comp_eq_id`). These are indecomposable
+({name}`TauCeti.indecomposable_of_isLocalRing_end`), hence isomorphic to some $`P(i)`, so every
+object is a direct summand of a finite sum of copies of $`G = \bigoplus i, P i`. The endomorphism
+ring of $`G` is finitely generated over $`R`, hence Artinian, and the radical is nilpotent by
+{name}`TauCeti.exists_jacobsonRadicalIdeal_pow_eq_bot`. By Fitting's lemma
+({name}`TauCeti.isLocalRing_end_of_indecomposable`) indecomposable objects have local endomorphism
+rings, between which the radical morphisms are the non-isomorphisms, and the second statement
+follows from {name}`TauCeti.mem_closure_isIrreducibleComposite_of_mem_jacobsonRadical`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Cambridge University Press (1995).
 -/
 
@@ -63,10 +66,10 @@ include R
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-/-- **The radical of a category with finitely many indecomposable objects is nilpotent**: in an
-idempotent-complete linear category over a commutative Artinian ring `R` with finite biproducts
-and endomorphisms finitely generated over `R`, in which every indecomposable object is isomorphic
-to some `P i`, some power of the radical vanishes. -/
+/-- *The radical of a category with finitely many indecomposable objects is nilpotent*: in an
+idempotent-complete linear category over a commutative Artinian ring {lean}`R` with finite
+biproducts and endomorphisms finitely generated over {lean}`R`, in which every indecomposable object
+is isomorphic to some $`P(i)`, some power of the radical vanishes. -/
 theorem exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables
     (hP : ∀ X : C, Indecomposable X → ∃ i, Nonempty (X ≅ P i)) :
     ∃ N : ℕ, jacobsonRadicalIdeal C ^ N = ⊥ := by
@@ -83,12 +86,13 @@ theorem exists_jacobsonRadicalIdeal_pow_eq_bot_of_finite_indecomposables
     fun j ↦ biproduct.π P (σ j) ≫ (e j).some.inv ≫ b j, ?_⟩
   simpa using hab
 
-/-- **In a category with finitely many indecomposable objects, every non-isomorphism between
-indecomposable objects is a sum of composites of irreducible morphisms** between objects with
-local endomorphism rings, that is, between indecomposable objects. The category is an
-idempotent-complete linear category over a commutative Artinian ring `R` with finite biproducts and
-endomorphisms finitely generated over `R`, in which every indecomposable object is isomorphic to
-some `P i`. -/
+/-- *In a category with finitely many indecomposable objects, every non-isomorphism between
+indecomposable objects is a sum of composites of irreducible morphisms* between objects with local
+endomorphism rings, that is, between indecomposable objects. The category is an idempotent-complete
+linear category over a commutative Artinian ring {lean}`R` with finite biproducts and endomorphisms
+finitely generated over {lean}`R`, in which every indecomposable object is isomorphic to some
+$`P(i)`.
+-/
 theorem mem_closure_isIrreducibleComposite_of_finite_indecomposables
     (hP : ∀ X : C, Indecomposable X → ∃ i, Nonempty (X ≅ P i)) {X Y : C} (hX : Indecomposable X)
     (hY : Indecomposable Y) {f : X ⟶ Y} (hf : ¬ IsIso f) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import TauCeti.CategoryTheory.Products.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of preadditive categories
@@ -16,7 +19,7 @@ This file equips product categories with componentwise binary biproducts and, wh
 are preadditive, a componentwise preadditive structure and additive projection and product
 functors. These constructions let additive invariants, including split Grothendieck groups,
 compare a product category with its factors. Every object of such a product is the biproduct of
-its two zero-padded components (`CategoryTheory.prod.biprodComponentsIso`).
+its two zero-padded components ({forward}`CategoryTheory.prod.biprodComponentsIso`).
 -/
 
 public section
@@ -245,12 +248,12 @@ noncomputable def biprodComponentsIso (X : C × D) : (X.1, (0 : D)) ⊞ ((0 : C)
         · simpa using congrArg (fun p => p.2) h₂)⟩
   (biprod.uniqueUpToIso A B hb).symm
 
-/-- The forward map of `biprodComponentsIso` is induced by the two coordinate inclusions. -/
+/-- The forward map of {name}`biprodComponentsIso` is induced by the two coordinate inclusions. -/
 @[simp]
 theorem biprodComponentsIso_hom (X : C × D) :
     (biprodComponentsIso X).hom = biprod.desc (𝟙 X.1, 0) (0, 𝟙 X.2) := (rfl)
 
-/-- The inverse of `biprodComponentsIso` is induced by the two coordinate projections. -/
+/-- The inverse of {name}`biprodComponentsIso` is induced by the two coordinate projections. -/
 @[simp]
 theorem biprodComponentsIso_inv (X : C × D) :
     (biprodComponentsIso X).inv = biprod.lift (𝟙 X.1, 0) (0, 𝟙 X.2) := (rfl)

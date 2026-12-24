@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Mul
 public import Mathlib.CategoryTheory.Preadditive.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposites of morphism ideals
@@ -22,16 +25,18 @@ the corresponding quotients defined using injective objects on the opposite cate
 
 ## Main definitions
 
-* `TauCeti.MorphismIdeal.op`: the opposite of a morphism ideal.
-* `TauCeti.MorphismIdeal.unop`: the inverse operation on ideals of an opposite category.
-* `TauCeti.MorphismIdeal.opQuotientFunctor`: the canonical functor from the quotient by the
+* {forward}`TauCeti.MorphismIdeal.op`: the opposite of a morphism ideal.
+* {forward}`TauCeti.MorphismIdeal.unop`: the inverse operation on ideals of an opposite category.
+* {forward}`TauCeti.MorphismIdeal.opQuotientFunctor`: the canonical functor from the quotient by the
   opposite ideal to the opposite quotient.
-* `TauCeti.MorphismIdeal.opQuotientEquivalence`: the resulting equivalence of categories.
+* {forward}`TauCeti.MorphismIdeal.opQuotientEquivalence`: the resulting equivalence of categories.
 
 ## Main results
 
-* `TauCeti.MorphismIdeal.op_mul`: `(I * J).op = J.op * I.op`, and `TauCeti.MorphismIdeal.unop_mul`.
-* `TauCeti.MorphismIdeal.op_pow`: `(I ^ n).op = I.op ^ n`, and `TauCeti.MorphismIdeal.unop_pow`.
+* {forward}`TauCeti.MorphismIdeal.op_mul`: $`(I J)^{\mathrm{op}} = J^{\mathrm{op}} I^{\mathrm{op}}`,
+  and {forward}`TauCeti.MorphismIdeal.unop_mul`.
+* {forward}`TauCeti.MorphismIdeal.op_pow`: $`(I^n)^{\mathrm{op}} = (I^{\mathrm{op}})^n`, and
+  {forward}`TauCeti.MorphismIdeal.unop_pow`.
 
 ## References
 
@@ -51,8 +56,8 @@ namespace MorphismIdeal
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The opposite ideal: a morphism of `Cᵒᵖ` belongs to `I.op` when its unopposite belongs to
-`I`. -/
+/-- The opposite ideal: a morphism of $`C^{\mathrm{op}}` belongs to {lean}`I.op` when its unopposite
+belongs to {lean}`I`. -/
 def op (I : MorphismIdeal C) : MorphismIdeal Cᵒᵖ where
   hom X Y := (I.hom Y.unop X.unop).comap (CategoryTheory.unopHom X Y)
   comp_mem_left := by
@@ -140,8 +145,9 @@ theorem op_top : (⊤ : MorphismIdeal C).op = ⊤ := by
   ext X Y f
   simp
 
-/-- **Opposites reverse products**: a composite `g ≫ f` with `g` in `J` and `f` in `I` becomes
-`f.op ≫ g.op` with `f.op` in `I.op` and `g.op` in `J.op`. -/
+/-- *Opposites reverse products*: a composite $`g \gg f` with $`g` in {lean}`J` and $`f` in
+{lean}`I` becomes $`f^{\mathrm{op}} \gg g^{\mathrm{op}}` with {name}`Quiver.Hom.op` of $`f` in
+{lean}`I.op` and {name}`Quiver.Hom.op` of $`g` in {lean}`J.op`. -/
 @[simp]
 theorem op_mul (I J : MorphismIdeal C) : (I * J).op = J.op * I.op := by
   refine le_antisymm ?_ (mul_le_iff.mpr fun _ _ _ g f hg hf ↦ ?_)
@@ -152,7 +158,7 @@ theorem op_mul (I J : MorphismIdeal C) : (I * J).op = J.op * I.op := by
   · rw [mem_op_hom, unop_comp]
     exact comp_mem_mul hf hg
 
-/-- **Opposites commute with powers** of a morphism ideal. -/
+/-- *Opposites commute with powers* of a morphism ideal. -/
 @[simp]
 theorem op_pow (I : MorphismIdeal C) (n : ℕ) : (I ^ n).op = I.op ^ n := by
   induction n with
@@ -169,12 +175,12 @@ theorem unop_bot : (⊥ : MorphismIdeal Cᵒᵖ).unop = ⊥ :=
 theorem unop_top : (⊤ : MorphismIdeal Cᵒᵖ).unop = ⊤ :=
   op_injective <| by rw [op_unop, op_top]
 
-/-- **Unopposites reverse products** of ideals of `Cᵒᵖ`. -/
+/-- *Unopposites reverse products* of ideals of $`C^{\mathrm{op}}`. -/
 @[simp]
 theorem unop_mul (I J : MorphismIdeal Cᵒᵖ) : (I * J).unop = J.unop * I.unop :=
   op_injective <| by rw [op_unop, op_mul, op_unop, op_unop]
 
-/-- **Unopposites commute with powers** of a morphism ideal of `Cᵒᵖ`. -/
+/-- *Unopposites commute with powers* of a morphism ideal of $`C^{\mathrm{op}}`. -/
 @[simp]
 theorem unop_pow (I : MorphismIdeal Cᵒᵖ) (n : ℕ) : (I ^ n).unop = I.unop ^ n :=
   op_injective <| by rw [op_unop, op_pow, op_unop]
@@ -194,7 +200,7 @@ theorem unop_rel_iff (I : MorphismIdeal Cᵒᵖ) {X Y : C} {f g : X ⟶ Y} :
   simp only [rel_iff, mem_unop_hom, CategoryTheory.op_sub]
 
 /-- The canonical functor from the quotient by the opposite ideal to the opposite of the quotient.
-It sends the class of `f` to the opposite of the class of `f.unop`. -/
+It sends the class of $`f` to the opposite of the class of $`f^{\mathrm{unop}}`. -/
 noncomputable def opQuotientFunctor (I : MorphismIdeal C) :
     CategoryTheory.Functor I.op.Quotient I.Quotientᵒᵖ :=
   I.op.lift I.quotientFunctor.op fun X Y f hf ↦ by

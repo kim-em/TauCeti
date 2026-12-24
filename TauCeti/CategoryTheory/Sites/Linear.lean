@@ -9,10 +9,12 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Sites.Sheafification
 
+set_option doc.verso true
+
 /-!
 # Linear sheafification
 
-Sheafification with coefficients in an `R`-linear category preserves scalar multiplication of
+Sheafification with coefficients in an $`R`-linear category preserves scalar multiplication of
 morphisms. The result applies whenever the inclusion of sheaves has a left adjoint.
 -/
 

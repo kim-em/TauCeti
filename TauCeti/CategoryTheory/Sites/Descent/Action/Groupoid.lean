@@ -10,24 +10,28 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import TauCeti.CategoryTheory.Bicategory.NaturalTransformation.LocallyDiscrete
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Map
 public import TauCeti.CategoryTheory.Sites.Descent.IsPrestack
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prestack of an internal group action
 
 For a group object acting on an object in a cartesian monoidal category,
-`CategoryTheory.ModObj.actionCategory` assembles Mathlib's `ActionCategory` of the
-actions on points into a pseudofunctor. The construction also works for a monoid object.
-`CategoryTheory.ModObj.actionCategory_map_obj_back` and
-`CategoryTheory.ModObj.actionCategory_pullHom_hom` describe restriction of points and labels.
-`CategoryTheory.ModObj.isPrestack_actionCategory_of_isSheaf` gives descent for morphisms when
-the representable presheaf of labels is a sheaf and that of points is separated.
-In particular, `CategoryTheory.ModObj.isPrestack_actionCategory` applies to subcanonical
-topologies, and `CategoryTheory.ModObj.isGroupoid_actionCategory_obj` gives groupoid fibres for a
-group object.
-Compatible maps of labels and points induce the strong transformation `actionCategoryMap`,
-whose components postcompose those labels and points.
-This gives the prestack whose stackification is the quotient stack of a group action,
-as in [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q).
+{forward}`CategoryTheory.ModObj.actionCategory` assembles Mathlib's
+{forward_lean (ns := CategoryTheory.ModObj)}`ActionCategory` of the actions on points into a
+pseudofunctor. The construction also works for a monoid object.
+{forward}`CategoryTheory.ModObj.actionCategory_map_obj_back` and
+{forward}`CategoryTheory.ModObj.actionCategory_pullHom_hom` describe restriction of points and
+labels. {forward}`CategoryTheory.ModObj.isPrestack_actionCategory_of_isSheaf` gives descent for
+morphisms when the representable presheaf of labels is a sheaf and that of points is separated. In
+particular, {forward}`CategoryTheory.ModObj.isPrestack_actionCategory` applies to subcanonical
+topologies, and {forward}`CategoryTheory.ModObj.isGroupoid_actionCategory_obj` gives groupoid fibres
+for a group object. Compatible maps of labels and points induce the strong transformation
+{forward (full := CategoryTheory.ModObj.actionCategoryMap)}`actionCategoryMap`, whose components
+postcompose those labels and points. This gives the prestack whose stackification is the quotient
+stack of a group action, as in [Stacks Project, Tag
+044Q](https://stacks.math.columbia.edu/tag/044Q).
 -/
 
 public section
@@ -43,7 +47,7 @@ variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C]
 variable (G X : C) [MonObj G] [ModObj G X]
 
 /-- The presheaf of action categories on points, whose restriction maps precompose
-points and arrow labels. Its promotion to a pseudofunctor is `actionCategory`. -/
+points and arrow labels. Its promotion to a pseudofunctor is {forward}`actionCategory`. -/
 abbrev actionCategoryFunctor : Cᵒᵖ ⥤ Cat.{v, v} where
   obj T := Cat.of (ActionCategory (unop T ⟶ G) (unop T ⟶ X))
   map f := (ActionCategory.map
@@ -71,8 +75,8 @@ abbrev actionCategoryFunctor : Cᵒᵖ ⥤ Cat.{v, v} where
       simp [Category.assoc]
 
 /-- The category-valued pseudofunctor of the action on points, induced by
-`ActionCategory.map`. Its arrows over `T` from `x` to `y` are maps `g : T ⟶ G`
-satisfying `g • x = y`. -/
+{name}`ActionCategory.map`. Its arrows over $`T` from $`x` to $`y` are maps
+$`g : T \longrightarrow G` satisfying $`g \cdot x = y`. -/
 abbrev actionCategory : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v, v} :=
   (actionCategoryFunctor G X).toPseudofunctor'
 
@@ -83,13 +87,14 @@ lemma actionCategory_map_obj_back {U V : C} (f : V ⟶ U)
     (((actionCategory G X).map f.op.toLoc).toFunctor.obj M).back = f ≫ M.back :=
   ActionCategory.back_map_obj _ _ M
 
-/-- Restricting the action object corresponding to `x` gives the action object of `f ≫ x`. -/
+/-- Restricting the action object corresponding to {lean}`x` gives the action object of $`f \gg x`.
+-/
 lemma actionCategory_map_obj_objEquiv {U V : C} {X : C} [ModObj G X] (x : U ⟶ X) (f : V ⟶ U) :
     ((actionCategory G X).map f.op.toLoc).toFunctor.obj (ActionCategory.objEquiv _ _ x) =
       ActionCategory.objEquiv (V ⟶ G) (V ⟶ X) (f ≫ x) :=
   ActionCategory.map_obj _ _ x
 
-/-- An arrow between the restrictions along `p` and `q` is restricted by
+/-- An arrow between the restrictions along {lean}`p` and {lean}`q` is restricted by
 precomposing its label. -/
 @[simp]
 lemma actionCategory_pullHom_hom {U V W : C} {M N : (actionCategory G X).obj (.mk (op U))}
@@ -210,7 +215,7 @@ def actionCategoryNatTrans : actionCategoryFunctor H A ⟶ actionCategoryFunctor
 def actionCategoryMap : actionCategory H A ⟶ actionCategory K Y :=
   Functor.toPseudofunctorNatTrans (actionCategoryNatTrans τ f hf)
 
-/-- Over each test object, the map of action categories sends the point `x` to `x ≫ f`. -/
+/-- Over each test object, the map of action categories sends the point {lean}`x` to $`x \gg f`. -/
 @[simp]
 theorem actionCategoryMap_app_obj {T : C} (x : T ⟶ A) :
     ((actionCategoryMap τ f hf).app (.mk (op T))).toFunctor.obj
@@ -221,7 +226,7 @@ theorem actionCategoryMap_app_obj {T : C} (x : T ⟶ A) :
   unfold actionCategoryNatTrans
   exact ActionCategory.map_obj _ _ _
 
-/-- Over each test object, the map of action categories postcomposes arrow labels with `τ`. -/
+/-- Over each test object, the map of action categories postcomposes arrow labels with {lean}`τ`. -/
 @[simp]
 theorem actionCategoryMap_app_map_hom {T : C}
     {x y : (actionCategory H A).obj (.mk (op T))} (a : x ⟶ y) :

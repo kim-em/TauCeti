@@ -8,45 +8,55 @@ module
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafification of a comparison into a restricted presheaf
 
-Let `G : C ⥤ D` be continuous and cocontinuous for topologies `J` on `C` and `K` on `D`, so that
-restriction along `G` commutes with sheafification
-(`Functor.pushforwardContinuousSheafificationCompatibility`). A morphism of presheaves
-`e : P ⟶ G.op ⋙ Q` then sheafifies to a morphism from the sheafification of `P` to the
-restriction of the sheafification of `Q`, and this sheafified comparison is compatible with the
-canonical maps of `P` and `Q` into their sheafifications.
+Let a functor $`G : C \to D` be continuous and cocontinuous for topologies $`J` on $`C` and $`K` on
+$`D`, so that restriction along $`G` commutes with sheafification
+({name (full := CategoryTheory.Functor.pushforwardContinuousSheafificationCompatibility)}`Functor.pushforwardContinuousSheafificationCompatibility`).
+A morphism of presheaves $`e : P \to Q \circ G^{\mathrm{op}}` then sheafifies to a morphism from the
+sheafification of $`P` to the restriction of the sheafification of $`Q`, and this sheafified
+comparison is compatible with the canonical maps of $`P` and $`Q` into their sheafifications.
 
-Mathlib's compatibility assumes that `G.op` has pointwise right Kan extensions. For a concrete
-category `A` in which the morphisms inverted by sheafification are the locally bijective ones, on
-both sites (`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective`), restriction along `G`
-also commutes with sheafification without that assumption, because restriction along a
-cocontinuous functor preserves local injectivity and local surjectivity
-(`CategoryTheory.Presheaf.isLocallyInjective_whisker`,
-`CategoryTheory.Presheaf.isLocallySurjective_whisker`). This applies for instance to
-`Over.forget U` on the small étale site with values in `ModuleCat Λ`, where the Kan extensions
-are not available.
+Mathlib's compatibility assumes that $`G^{\mathrm{op}}` has pointwise right Kan extensions. For a
+concrete category $`A` in which the morphisms inverted by sheafification are the locally bijective
+ones, on both sites ({name}`CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective`),
+restriction along $`G` also commutes with sheafification without that assumption, because
+restriction along a cocontinuous functor preserves local injectivity and local surjectivity
+({name}`CategoryTheory.Presheaf.isLocallyInjective_whisker`,
+{name}`CategoryTheory.Presheaf.isLocallySurjective_whisker`). This applies for instance to
+{name}`CategoryTheory.Over.forget` $`U` on the small étale site with values in
+$`\operatorname{ModuleCat}(\Lambda)`, where the Kan extensions are not available.
 
 ## Main results
 
-* `CategoryTheory.Functor.toSheafify_comp_sheafifyMap_comp_sheafificationCompatibility_hom`: the
-  canonical map of `P` followed by the sheafified comparison is `e` followed by the restriction of
-  the canonical map of `Q`.
-* `CategoryTheory.GrothendieckTopology.W.whiskerLeft_op`: restriction along a cocontinuous
+* {forward}`CategoryTheory.Functor.toSheafify_comp_sheafifyMap_comp_sheafificationCompatibility_hom`:
+  the canonical map of $`P` followed by the sheafified comparison is $`e` followed by the
+  restriction of the canonical map of $`Q`.
+* {forward}`CategoryTheory.GrothendieckTopology.W.whiskerLeft_op`: restriction along a cocontinuous
   functor sends morphisms inverted by sheafification to morphisms inverted by sheafification.
-* `CategoryTheory.Functor.sheafPushforwardContinuousPresheafToSheafIso`: the restriction along
-  `G` of the sheafification of `Q` is the sheafification of the restriction of `Q`, under the
-  locally bijective hypotheses above. Morphisms from the restriction of a sheafification to a
-  sheaf are determined on the restricted unit (`whiskerLeft_toSheafify_hom_ext`).
-* `CategoryTheory.Functor.opCompSheafifyIso`: the same isomorphism on underlying presheaves,
-  `G.op ⋙ sheafify K Q ≅ sheafify J (G.op ⋙ Q)`, characterized by the restricted unit
-  (`whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom`). It is natural in `Q`
-  (`whiskerLeft_sheafifyMap_comp_opCompSheafifyIso_hom`) and in the functor `G`
-  (`whiskerRight_op_comp_opCompSheafifyIso_hom`), the identity for the identity functor
-  (`opCompSheafifyIso_id_hom`), and compatible with composition of functors
-  (`whiskerLeft_opCompSheafifyIso_hom_comp_opCompSheafifyIso_hom`).
+* {forward}`CategoryTheory.Functor.sheafPushforwardContinuousPresheafToSheafIso`: the restriction
+  along $`G` of the sheafification of $`Q` is the sheafification of the restriction of $`Q`, under
+  the locally bijective hypotheses above. Morphisms from the restriction of a sheafification to a
+  sheaf are determined on the restricted unit
+  ({forward (full := CategoryTheory.Functor.whiskerLeft_toSheafify_hom_ext)}`whiskerLeft_toSheafify_hom_ext`).
+* {forward}`CategoryTheory.Functor.opCompSheafifyIso`: the same isomorphism on underlying
+  presheaves,
+  $`\operatorname{sheafify}_K(Q) \circ G^{\mathrm{op}} \cong \operatorname{sheafify}_J(Q \circ G^{\mathrm{op}})`,
+  characterized by the restricted unit
+  ({forward (full := CategoryTheory.Functor.whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom)}`whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom`).
+  It is natural in $`Q`
+  ({forward (full := CategoryTheory.Functor.whiskerLeft_sheafifyMap_comp_opCompSheafifyIso_hom)}`whiskerLeft_sheafifyMap_comp_opCompSheafifyIso_hom`)
+  and in the functor $`G`
+  ({forward (full := CategoryTheory.Functor.whiskerRight_op_comp_opCompSheafifyIso_hom)}`whiskerRight_op_comp_opCompSheafifyIso_hom`),
+  the identity for the identity functor
+  ({forward (full := CategoryTheory.Functor.opCompSheafifyIso_id_hom)}`opCompSheafifyIso_id_hom`),
+  and compatible with composition of functors
+  ({forward (full := CategoryTheory.Functor.whiskerLeft_opCompSheafifyIso_hom_comp_opCompSheafifyIso_hom)}`whiskerLeft_opCompSheafifyIso_hom_comp_opCompSheafifyIso_hom`).
 -/
 
 public section
@@ -61,9 +71,9 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] (G : C ⥤ D)
   [∀ (F : Cᵒᵖ ⥤ A), G.op.HasPointwiseRightKanExtension F]
   [HasWeakSheafify J A] [HasWeakSheafify K A]
 
-/-- Sheafifying a comparison `e : P ⟶ G.op ⋙ Q` and composing with the compatibility of
-restriction along `G` with sheafification sends the canonical map of `P` into its sheafification
-to `e` followed by the restriction of the canonical map of `Q`. -/
+/-- Sheafifying a comparison {lean}`e : P ⟶ G.op ⋙ Q` and composing with the compatibility of
+restriction along {lean}`G` with sheafification sends the canonical map of {lean}`P` into its
+sheafification to {lean}`e` followed by the restriction of the canonical map of {lean}`Q`. -/
 @[reassoc]
 lemma toSheafify_comp_sheafifyMap_comp_sheafificationCompatibility_hom {P : Cᵒᵖ ⥤ A}
     {Q : Dᵒᵖ ⥤ A} (e : P ⟶ G.op ⋙ Q) :
@@ -101,8 +111,8 @@ variable (G : C ⥤ D) (J : GrothendieckTopology C) (K : GrothendieckTopology D)
   [G.IsContinuous J K] [G.IsCocontinuous J K] [J.WEqualsLocallyBijective A]
   [K.WEqualsLocallyBijective A] [HasWeakSheafify J A] [HasWeakSheafify K A]
 
-/-- **Restriction of a sheafification.** The restriction along `G` of the sheafification of a
-presheaf `Q` is the sheafification of the restriction of `Q`. -/
+/-- *Restriction of a sheafification.* The restriction along {lean}`G` of the sheafification of a
+presheaf {lean}`Q` is the sheafification of the restriction of {lean}`Q`. -/
 noncomputable def sheafPushforwardContinuousPresheafToSheafIso (Q : Dᵒᵖ ⥤ A) :
     (G.sheafPushforwardContinuous A J K).obj ((presheafToSheaf K A).obj Q) ≅
       (presheafToSheaf J A).obj (G.op ⋙ Q) :=
@@ -112,9 +122,10 @@ noncomputable def sheafPushforwardContinuousPresheafToSheafIso (Q : Dᵒᵖ ⥤ 
       ((G.sheafPushforwardContinuousCompSheafToPresheafIso A J K).app _) ≪≫
     (asIso ((presheafToSheaf J A).map (whiskerLeft G.op (toSheafify K Q)))).symm
 
-/-- The inverse of `sheafPushforwardContinuousPresheafToSheafIso G J K Q` is the morphism induced
-on sheafifications by the restriction of the unit `Q ⟶ sheafify Q`: it sends the unit of the
-restriction of `Q` to the restriction of the unit of `Q`. -/
+/-- The inverse of {lean}`sheafPushforwardContinuousPresheafToSheafIso G J K Q` is the morphism
+induced on sheafifications by the restriction of the unit
+$`Q \longrightarrow \operatorname{sheafify}(Q)`: it sends the unit of the restriction of {lean}`Q`
+to the restriction of the unit of {lean}`Q`. -/
 @[reassoc (attr := simp)]
 theorem toSheafify_sheafPushforwardContinuousPresheafToSheafIso_inv_hom (Q : Dᵒᵖ ⥤ A) :
     toSheafify J (G.op ⋙ Q) ≫ (G.sheafPushforwardContinuousPresheafToSheafIso J K Q).inv.hom =
@@ -129,28 +140,30 @@ theorem toSheafify_sheafPushforwardContinuousPresheafToSheafIso_inv_hom (Q : D�
   exact Category.comp_id _
 
 omit [G.IsContinuous J K] [HasWeakSheafify J A] in
-/-- Morphisms from the restriction along `G` of the sheafification of `Q` to a sheaf are determined
-by their composites with the restriction of the unit `Q ⟶ sheafify Q`, which becomes an
-isomorphism after sheafification. -/
+/-- Morphisms from the restriction along {lean}`G` of the sheafification of {lean}`Q` to a sheaf are
+determined by their composites with the restriction of the unit
+$`Q \longrightarrow \operatorname{sheafify}(Q)`, which becomes an isomorphism after sheafification.
+-/
 theorem whiskerLeft_toSheafify_hom_ext {Q : Dᵒᵖ ⥤ A} {P : Cᵒᵖ ⥤ A} (hP : Presheaf.IsSheaf J P)
     {f g : G.op ⋙ sheafify K Q ⟶ P}
     (h : whiskerLeft G.op (toSheafify K Q) ≫ f = whiskerLeft G.op (toSheafify K Q) ≫ g) :
     f = g :=
   ((K.W_toSheafify Q).whiskerLeft_op G J P hP).1 h
 
-/-- The isomorphism `sheafPushforwardContinuousPresheafToSheafIso` on underlying presheaves: the
-restriction `G.op ⋙ sheafify K Q` of the sheafification of `Q` is the sheafification of the
-restriction of `Q`. The underlying presheaf of the restricted sheaf is identified with
-`G.op ⋙ sheafify K Q` by Mathlib's `sheafPushforwardContinuousCompSheafToPresheafIso`. -/
+/-- The isomorphism {name}`sheafPushforwardContinuousPresheafToSheafIso` on underlying presheaves:
+the restriction {lean}`G.op ⋙ sheafify K Q` of the sheafification of {lean}`Q` is the sheafification
+of the restriction of {lean}`Q`. The underlying presheaf of the restricted sheaf is identified with
+{lean}`G.op ⋙ sheafify K Q` by Mathlib's {name}`sheafPushforwardContinuousCompSheafToPresheafIso`.
+-/
 noncomputable def opCompSheafifyIso (Q : Dᵒᵖ ⥤ A) :
     G.op ⋙ sheafify K Q ≅ sheafify J (G.op ⋙ Q) :=
   (G.sheafPushforwardContinuousCompSheafToPresheafIso A J K).symm.app
       ((presheafToSheaf K A).obj Q) ≪≫
     (sheafToPresheaf J A).mapIso (G.sheafPushforwardContinuousPresheafToSheafIso J K Q)
 
-/-- The restriction along `G` of the unit `Q ⟶ sheafify Q`, followed by `opCompSheafifyIso`, is the
-unit of the restriction of `Q`. Together with `whiskerLeft_toSheafify_hom_ext` this characterizes
-`opCompSheafifyIso`. -/
+/-- The restriction along {lean}`G` of the unit $`Q \longrightarrow \operatorname{sheafify}(Q)`,
+followed by {name}`opCompSheafifyIso`, is the unit of the restriction of {lean}`Q`. Together with
+{name}`whiskerLeft_toSheafify_hom_ext` this characterizes {name}`opCompSheafifyIso`. -/
 @[reassoc (attr := simp)]
 theorem whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom (Q : Dᵒᵖ ⥤ A) :
     whiskerLeft G.op (toSheafify K Q) ≫ (G.opCompSheafifyIso J K Q).hom =
@@ -164,7 +177,7 @@ theorem whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom (Q : Dᵒᵖ ⥤ A) :
     toSheafify_sheafPushforwardContinuousPresheafToSheafIso_inv_hom_assoc, h]
   exact (Category.comp_id _).symm
 
-/-- The isomorphisms `opCompSheafifyIso G J K Q` are natural in `Q`. -/
+/-- The isomorphisms {lean}`opCompSheafifyIso G J K Q` are natural in {lean}`Q`. -/
 @[reassoc]
 theorem whiskerLeft_sheafifyMap_comp_opCompSheafifyIso_hom {Q Q' : Dᵒᵖ ⥤ A} (φ : Q ⟶ Q') :
     whiskerLeft G.op (sheafifyMap K φ) ≫ (G.opCompSheafifyIso J K Q').hom =
@@ -175,15 +188,16 @@ theorem whiskerLeft_sheafifyMap_comp_opCompSheafifyIso_hom {Q Q' : Dᵒᵖ ⥤ A
     whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom_assoc]
 
 omit [G.IsContinuous J K] [G.IsCocontinuous J K] in
-/-- For the identity functor, `opCompSheafifyIso` is the identity. -/
+/-- For the identity functor, {name}`opCompSheafifyIso` is the identity. -/
 theorem opCompSheafifyIso_id_hom (Q : Cᵒᵖ ⥤ A) : ((𝟭 C).opCompSheafifyIso J J Q).hom = 𝟙 _ :=
   whiskerLeft_toSheafify_hom_ext (𝟭 C) J J ((presheafToSheaf J A).obj _).property
     ((whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom (𝟭 C) J J Q).trans
       (Category.comp_id _).symm)
 
-/-- The isomorphisms `opCompSheafifyIso` are natural in the functor: a natural transformation
-`α : G ⟶ G'` gives a commutative square relating the restrictions along `G` and `G'` of the
-sheafification of `Q` to the sheafifications of the restrictions of `Q`. -/
+/-- The isomorphisms {name}`opCompSheafifyIso` are natural in the functor: a natural transformation
+$`\alpha : G \longrightarrow G'` gives a commutative square relating the restrictions along
+{lean}`G` and {lean}`G'` of the sheafification of {lean}`Q` to the sheafifications of the
+restrictions of {lean}`Q`. -/
 @[reassoc]
 theorem whiskerRight_op_comp_opCompSheafifyIso_hom {G' : C ⥤ D} [G'.IsContinuous J K]
     [G'.IsCocontinuous J K] (α : G ⟶ G') (Q : Dᵒᵖ ⥤ A) :
@@ -193,8 +207,8 @@ theorem whiskerRight_op_comp_opCompSheafifyIso_hom {G' : C ⥤ D} [G'.IsContinuo
   rw [whiskerLeft_comp_whiskerRight_assoc, whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom,
     toSheafify_naturality, whiskerLeft_toSheafify_comp_opCompSheafifyIso_hom_assoc]
 
-/-- The isomorphisms `opCompSheafifyIso` are compatible with composition of functors: restricting
-along `G` and then along `G'` is restricting along `G' ⋙ G`. -/
+/-- The isomorphisms {name}`opCompSheafifyIso` are compatible with composition of functors:
+restricting along {lean}`G` and then along {lean}`G'` is restricting along {lean}`G' ⋙ G`. -/
 theorem whiskerLeft_opCompSheafifyIso_hom_comp_opCompSheafifyIso_hom
     {C' : Type*} [Category* C'] (G' : C' ⥤ C) (J' : GrothendieckTopology C')
     [G'.IsContinuous J' J] [G'.IsCocontinuous J' J] [J'.WEqualsLocallyBijective A]

@@ -13,58 +13,71 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Center.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic central sections of a fibred category
 
-Let `F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat` be a pseudofunctor and `U` an object of `C`. The group
-`ZF(U)` of **intrinsic central sections** over `U` (`IntrinsicBandSections F U`) consists of the
-families `z = (z(V, f))`, indexed by the arrows `f : V ⟶ U`, of units `z(V, f)` of the categorical
-centre `CatCenter (F V)` (invertible natural endomorphisms of the identity of the fibre over `V`),
-that are compatible with pullback: for every `g : W ⟶ V` and every object `x` over `V`,
-`F(g)(z(V, f)_x) = z(W, g ≫ f)_{F(g) x}`. These are pullback-compatible families of central
-automorphisms of the fibres, defined without choosing objects; when `F` is a gerbe they give the
-sections over `U` of the centre of its band (Stacks, Lemma 8.11.8 (06NY), the varying-`U` step).
+Let $`F : \operatorname{LocallyDiscrete}(C^{\mathrm{op}}) \to \operatorname{Cat}` be a pseudofunctor
+and $`U` an object of $`C`. The group $`ZF(U)` of *intrinsic central sections* over $`U`
+({forward}`CategoryTheory.Pseudofunctor.IntrinsicBandSections` of $`F` and $`U`) consists of the
+families $`z = (z(V, f))`, indexed by the arrows $`f : V \longrightarrow U`, of units $`z(V, f)` of
+the categorical centre {name}`CategoryTheory.CatCenter` of $`F(V)` (invertible natural endomorphisms
+of the identity of the fibre over $`V`), that are compatible with pullback: for every
+$`g : W \longrightarrow V` and every object $`x` over $`V`,
+$`F(g)(z(V, f)_x) = z(W, g \gg f)_{F(g) x}`. These are pullback-compatible families of central
+automorphisms of the fibres, defined without choosing objects; when $`F` is a gerbe they give the
+sections over $`U` of the centre of its band (Stacks, Lemma 8.11.8 (06NY), the varying-$`U` step).
 
-`ZF(U)` is a subgroup of the product of the unit groups, with pointwise operations, and it is
-commutative because each categorical centre is. Restriction along `f : V ⟶ U` reindexes a
-section by composition with `f`; it is a group homomorphism `ZF(U) →* ZF(V)`, the identity for
-`f = 𝟙` and compatible with composition.
+$`ZF(U)` is a subgroup of the product of the unit groups, with pointwise operations, and it is
+commutative because each categorical centre is. Restriction along $`f : V \longrightarrow U`
+reindexes a section by composition with $`f`; it is a group homomorphism $`ZF(U) \to ZF(V)`, the
+identity for $`f = 𝟙` and compatible with composition.
 
-Evaluating a section at `a : V ⟶ U` and an object `x` over `V` gives a group homomorphism
-`ev_(a, x) : ZF(U) →* Aut x`. Conjugation by an isomorphism `x ≅ y` carries `ev_(a, x)` to
-`ev_(a, y)`, and the pullback functor `F(g)` carries it to `ev_(g ≫ a, F(g) x)`. Sections are
-determined by their evaluations. Evaluation is natural in `x`, so the automorphisms in the image
-are central: they commute with every endomorphism of `x`.
+Evaluating a section at $`a : V \longrightarrow U` and an object $`x` over $`V` gives a group
+homomorphism $`ev_{a, x} : ZF(U) \to \operatorname{Aut}(x)`. Conjugation by an isomorphism
+$`x \cong y` carries $`ev_{a, x}` to $`ev_{a, y}`, and the pullback functor $`F(g)` carries it to
+$`ev_{g \gg a, F(g) x}`. Sections are determined by their evaluations. Evaluation is natural in
+$`x`, so the automorphisms in the image are central: they commute with every endomorphism of $`x`.
 
 ## Main definitions
 
-* `CategoryTheory.Pseudofunctor.IntrinsicBandSections F U`: the group `ZF(U)`.
-* `CategoryTheory.Pseudofunctor.IntrinsicBandSections.ofCompatible`: the section with given
+* {forward}`CategoryTheory.Pseudofunctor.IntrinsicBandSections` of $`F` and $`U`: the group
+  $`ZF(U)`.
+* {forward}`CategoryTheory.Pseudofunctor.IntrinsicBandSections.ofCompatible`: the section with given
   compatible components.
-* `CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict`: restriction `ZF(U) →* ZF(V)`
-  along `f : V ⟶ U`.
-* `CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation`: evaluation
-  `ZF(U) →* Aut x` at `a : V ⟶ U` and `x` over `V`.
+* {forward}`CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict`: restriction
+  $`ZF(U) \to ZF(V)` along $`f : V \longrightarrow U`.
+* {forward}`CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation`: evaluation
+  $`ZF(U) \to \operatorname{Aut}(x)` at $`a : V \longrightarrow U` and $`x` over $`V`.
 
 ## Main results
 
-* `IntrinsicBandSections.map_app`: a section commutes with every pullback functor on every
-  object.
-* `IntrinsicBandSections.ext`: sections with the same component automorphisms are equal.
-* `IntrinsicBandSections.mul_comm` and the `CommGroup` instance: `ZF(U)` is commutative.
-* `IntrinsicBandSections.subsingleton_of_subsingleton_end`: when every object of every fibre has
-  only the identity endomorphism (for instance thin fibres), the group of central sections is
-  trivial.
-* `IntrinsicBandSections.restrict_id` and `IntrinsicBandSections.restrict_comp`: restriction along
-  the identity is the identity, and restriction is compatible with composition.
-* `IntrinsicBandSections.autMulEquivOfIso_evaluation`: conjugation by `x ≅ y` carries evaluation
-  at `x` to evaluation at `y`.
-* `IntrinsicBandSections.mapAut_evaluation`: `F(g)` carries evaluation at `(a, x)` to evaluation
-  at `(g ≫ a, F(g) x)`.
-* `IntrinsicBandSections.ext_evaluation`: sections with the same evaluations are equal.
-* `IntrinsicBandSections.evaluation_naturality`: morphisms `x ⟶ y` intertwine the evaluations.
-* `IntrinsicBandSections.evaluation_comm`: evaluations commute with every endomorphism of `x`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.map_app)}`IntrinsicBandSections.map_app`:
+  a section commutes with every pullback functor on every object.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.ext)}`IntrinsicBandSections.ext`:
+  sections with the same component automorphisms are equal.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.mul_comm)}`IntrinsicBandSections.mul_comm`
+  and the {name}`CommGroup` instance: $`ZF(U)` is commutative.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.subsingleton_of_subsingleton_end)}`IntrinsicBandSections.subsingleton_of_subsingleton_end`:
+  when every object of every fibre has only the identity endomorphism (for instance thin fibres),
+  the group of central sections is trivial.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict_id)}`IntrinsicBandSections.restrict_id`
+  and
+  {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.restrict_comp)}`IntrinsicBandSections.restrict_comp`:
+  restriction along the identity is the identity, and restriction is compatible with composition.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.autMulEquivOfIso_evaluation)}`IntrinsicBandSections.autMulEquivOfIso_evaluation`:
+  conjugation by $`x \cong y` carries evaluation at $`x` to evaluation at $`y`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.mapAut_evaluation)}`IntrinsicBandSections.mapAut_evaluation`:
+  $`F(g)` carries evaluation at $`(a, x)` to evaluation at $`(g \gg a, F(g) x)`.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.ext_evaluation)}`IntrinsicBandSections.ext_evaluation`:
+  sections with the same evaluations are equal.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_naturality)}`IntrinsicBandSections.evaluation_naturality`:
+  morphisms $`x \longrightarrow y` intertwine the evaluations.
+* {forward (full := CategoryTheory.Pseudofunctor.IntrinsicBandSections.evaluation_comm)}`IntrinsicBandSections.evaluation_comm`:
+  evaluations commute with every endomorphism of $`x`.
 
 ## References
 
@@ -81,18 +94,20 @@ namespace CategoryTheory.Pseudofunctor
 
 variable {C : Type u} [Category.{v} C] (F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'})
 
-/-- A family of units `z(V, f)` of the categorical centres of the fibres, indexed by the arrows
-`f : V ⟶ U`, is **compatible with pullback** when `F(g)(z(V, f)_x) = z(W, g ≫ f)_{F(g) x}` for
-every `g : W ⟶ V` and every object `x` over `V`. -/
+/-- A family of units $`z(V, f)` of the categorical centres of the fibres, indexed by the arrows
+$`f : V \longrightarrow U`, is *compatible with pullback* when
+$`F(g)(z(V, f)_x) = z(W, g \gg f)_{F(g) x}` for every $`g : W \longrightarrow V` and every object
+$`x` over $`V`. -/
 def IsPullbackCompatible {U : C} (z : ∀ (V : C) (_ : V ⟶ U), (CatCenter (F.obj (.mk (op V))))ˣ) :
     Prop :=
   ∀ ⦃V W : C⦄ (f : V ⟶ U) (g : W ⟶ V) (x : F.obj (.mk (op V))),
     (F.map g.op.toLoc).toFunctor.map ((z V f).val.app x) =
       (z W (g ≫ f)).val.app ((F.map g.op.toLoc).toFunctor.obj x)
 
-/-- The **intrinsic central sections** of `F` over `U`: the families of units `z(V, f)` of the
-categorical centres `CatCenter (F V)`, for `f : V ⟶ U`, compatible with pullback
-(`CategoryTheory.Pseudofunctor.IsPullbackCompatible`). -/
+/-- The *intrinsic central sections* of {lean}`F` over {lean}`U`: the families of units $`z(V, f)`
+of the categorical centres {name}`CategoryTheory.CatCenter` of $`F(V)`, for
+$`f : V \longrightarrow U`, compatible with pullback
+({name}`CategoryTheory.Pseudofunctor.IsPullbackCompatible`). -/
 def IntrinsicBandSections (U : C) :
     Subgroup (∀ (V : C) (_ : V ⟶ U), (CatCenter (F.obj (.mk (op V))))ˣ) where
   carrier := {z | F.IsPullbackCompatible z}
@@ -109,7 +124,7 @@ def IntrinsicBandSections (U : C) :
 
 variable {F}
 
-/-- Unfolding of `CategoryTheory.Pseudofunctor.IsPullbackCompatible`. -/
+/-- Unfolding of {name}`CategoryTheory.Pseudofunctor.IsPullbackCompatible`. -/
 theorem isPullbackCompatible_iff {U : C}
     (z : ∀ (V : C) (_ : V ⟶ U), (CatCenter (F.obj (.mk (op V))))ˣ) :
     F.IsPullbackCompatible z ↔ ∀ ⦃V W : C⦄ (f : V ⟶ U) (g : W ⟶ V) (x : F.obj (.mk (op V))),
@@ -125,15 +140,15 @@ theorem mem_iff (z : ∀ (V : C) (_ : V ⟶ U), (CatCenter (F.obj (.mk (op V))))
     z ∈ IntrinsicBandSections F U ↔ F.IsPullbackCompatible z :=
   Iff.rfl
 
-/-- **Compatibility with pullback.** The component of a section at `g ≫ f` is the pullback along
-`g` of its component at `f`. -/
+/-- *Compatibility with pullback.* The component of a section at $`g \gg f` is the pullback along
+{lean}`g` of its component at {lean}`f`. -/
 theorem map_app (s : IntrinsicBandSections F U) {V W : C} (f : V ⟶ U) (g : W ⟶ V)
     (x : F.obj (.mk (op V))) :
     (F.map g.op.toLoc).toFunctor.map ((s.val V f).val.app x) =
       (s.val W (g ≫ f)).val.app ((F.map g.op.toLoc).toFunctor.obj x) :=
   s.property f g x
 
-/-- The section with components `z(V, f)`, given their compatibility with pullback. -/
+/-- The section with components $`z(V, f)`, given their compatibility with pullback. -/
 def ofCompatible (z : ∀ (V : C) (_ : V ⟶ U), (CatCenter (F.obj (.mk (op V))))ˣ)
     (hz : F.IsPullbackCompatible z) : IntrinsicBandSections F U :=
   ⟨z, hz⟩
@@ -158,8 +173,8 @@ theorem val_inv (s : IntrinsicBandSections F U) (V : C) (f : V ⟶ U) :
     s⁻¹.val V f = (s.val V f)⁻¹ :=
   rfl
 
-/-- **Extensionality**: two sections with the same component automorphism at
-every arrow `f : V ⟶ U` and every object `x` over `V` are equal. -/
+/-- *Extensionality*: two sections with the same component automorphism at
+every arrow $`f : V \longrightarrow U` and every object $`x` over $`V` are equal. -/
 @[ext]
 theorem ext {s t : IntrinsicBandSections F U}
     (h : ∀ (V : C) (f : V ⟶ U) (x : F.obj (.mk (op V))),
@@ -167,9 +182,9 @@ theorem ext {s t : IntrinsicBandSections F U}
     s = t :=
   Subtype.ext <| funext fun V ↦ funext fun f ↦ Units.ext <| CatCenter.ext _ _ (h V f)
 
-/-- **Commutativity**: the intrinsic central sections commute, because the
+/-- *Commutativity*: the intrinsic central sections commute, because the
 categorical centre of each fibre is commutative. No commutativity of the automorphism groups of
-`F` is needed. -/
+{lean}`F` is needed. -/
 protected theorem mul_comm (s t : IntrinsicBandSections F U) : s * t = t * s := by
   ext V f x
   simp only [val_mul, Units.val_mul]
@@ -179,7 +194,7 @@ protected theorem mul_comm (s t : IntrinsicBandSections F U) : s * t = t * s := 
 instance : CommGroup (IntrinsicBandSections F U) where
   mul_comm := IntrinsicBandSections.mul_comm
 
-/-- **Restriction** along `f : V ⟶ U`: `(r_f s)(W, a) = s(W, a ≫ f)`. -/
+/-- *Restriction* along $`f : V \longrightarrow U`: $`(r_f s)(W, a) = s(W, a \gg f)`. -/
 def restrict {V : C} (f : V ⟶ U) : IntrinsicBandSections F U →* IntrinsicBandSections F V where
   toFun s := ofCompatible (fun W a ↦ s.val W (a ≫ f)) fun W T a g x ↦ by
     simp only [map_app, Category.assoc]
@@ -197,7 +212,7 @@ theorem restrict_id (s : IntrinsicBandSections F U) : restrict (𝟙 U) s = s :=
   ext W a x
   rw [val_restrict, Category.comp_id]
 
-/-- Restriction is compatible with composition: `r_g (r_f s) = r_{g ≫ f} s`. -/
+/-- Restriction is compatible with composition: $`r_g(r_f(s)) = r_{g \gg f}(s)`. -/
 @[simp]
 theorem restrict_comp {V W : C} (f : V ⟶ U) (g : W ⟶ V) (s : IntrinsicBandSections F U) :
     restrict g (restrict f s) = restrict (g ≫ f) s := by
@@ -213,9 +228,10 @@ theorem subsingleton_of_subsingleton_end
 
 /-! ### Evaluation -/
 
-/-- **Evaluation** of the central sections at `a : V ⟶ U` and an object `x` over `V`: the
-automorphism `z(V, a)_x` of `x`, as a group homomorphism `ZF(U) →* Aut x`. It is Mathlib's
-`Aut.unitsEndEquivAut` at the identity functor of the fibre, followed by the component at `x`. -/
+/-- *Evaluation* of the central sections at $`a : V \longrightarrow U` and an object {lean}`x` over
+{lean}`V`: the automorphism $`z(V, a)_x` of {lean}`x`, as a group homomorphism
+$`ZF(U) \to \operatorname{Aut}(x)`. It is Mathlib's {name}`Aut.unitsEndEquivAut` at the identity
+functor of the fibre, followed by the component at {lean}`x`. -/
 def evaluation {V : C} (a : V ⟶ U) (x : F.obj (.mk (op V))) : IntrinsicBandSections F U →* Aut x :=
   (NatTrans.unitsEndEval (𝟭 (F.obj (.mk (op V)))) x).comp
     ((Pi.evalMonoidHom (fun _ : V ⟶ U ↦ (CatCenter (F.obj (.mk (op V))))ˣ) a).comp
@@ -238,30 +254,30 @@ theorem evaluation_asIso_inv {V : C} (a : V ⟶ U) (x : F.obj (.mk (op V)))
   simp only [evaluation, MonoidHom.comp_apply, Subgroup.coe_subtype, Pi.evalMonoidHom_apply]
   exact NatTrans.unitsEndEval_asIso_inv x _
 
-/-- **Sections are determined by their evaluations.** -/
+/-- *Sections are determined by their evaluations.* -/
 theorem ext_evaluation {s t : IntrinsicBandSections F U}
     (h : ∀ (V : C) (a : V ⟶ U) (x : F.obj (.mk (op V))), evaluation a x s = evaluation a x t) :
     s = t :=
   ext fun V a x ↦ by simpa using congrArg (fun g : Aut x ↦ g.asIso.hom) (h V a x)
 
-/-- **Naturality of evaluation.** Every morphism `h : x ⟶ y` over `V` intertwines the
-evaluations at `x` and at `y`. -/
+/-- *Naturality of evaluation.* Every morphism $`h : x \longrightarrow y` over {lean}`V` intertwines
+the evaluations at {lean}`x` and at {lean}`y`. -/
 @[reassoc]
 theorem evaluation_naturality {V : C} (a : V ⟶ U) {x y : F.obj (.mk (op V))} (h : x ⟶ y)
     (s : IntrinsicBandSections F U) :
     h ≫ (evaluation a y s).asIso.hom = (evaluation a x s).asIso.hom ≫ h := by
   simpa using CatCenter.naturality (s.val V a).val h
 
-/-- **Evaluations are central.** The evaluated automorphism commutes with every endomorphism of
-`x`. -/
+/-- *Evaluations are central.* The evaluated automorphism commutes with every endomorphism of
+{lean}`x`. -/
 @[reassoc]
 theorem evaluation_comm {V : C} (a : V ⟶ U) (x : F.obj (.mk (op V)))
     (s : IntrinsicBandSections F U) (h : x ⟶ x) :
     h ≫ (evaluation a x s).asIso.hom = (evaluation a x s).asIso.hom ≫ h :=
   evaluation_naturality a h s
 
-/-- **Transport along an isomorphism.** Conjugation by `e : x ≅ y` carries the evaluation at `x`
-to the evaluation at `y`. -/
+/-- *Transport along an isomorphism.* Conjugation by $`e : x \cong y` carries the evaluation at
+{lean}`x` to the evaluation at {lean}`y`. -/
 @[simp]
 theorem autMulEquivOfIso_evaluation {V : C} (a : V ⟶ U) {x y : F.obj (.mk (op V))} (e : x ≅ y)
     (s : IntrinsicBandSections F U) :
@@ -272,8 +288,8 @@ theorem autMulEquivOfIso_evaluation {V : C} (a : V ⟶ U) {x y : F.obj (.mk (op 
   rw [Aut.autMulEquivOfIso_apply_asIso, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom,
     ← evaluation_naturality, Iso.inv_hom_id_assoc]
 
-/-- **Compatibility with pullback.** The pullback functor `F(g)` carries the evaluation at
-`(a, x)` to the evaluation at `(g ≫ a, F(g) x)`. -/
+/-- *Compatibility with pullback.* The pullback functor $`F(g)` carries the evaluation at
+$`(a, x)` to the evaluation at $`(g \gg a, F(g) x)`. -/
 @[simp]
 theorem mapAut_evaluation {V W : C} (a : V ⟶ U) (g : W ⟶ V) (x : F.obj (.mk (op V)))
     (s : IntrinsicBandSections F U) :

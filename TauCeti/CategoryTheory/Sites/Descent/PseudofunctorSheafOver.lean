@@ -9,48 +9,74 @@ public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import TauCeti.CategoryTheory.Sites.Descent.DescentData
 public import TauCeti.CategoryTheory.Sites.Over.Basic
 public import TauCeti.CategoryTheory.Sites.PseudofunctorSheafOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves on slices form a stack
 
-Let `(C, J)` be a site. Mathlib's pseudofunctor `J.pseudofunctorOver A`
-(`CategoryTheory.GrothendieckTopology.pseudofunctorOver`) sends `U : C` to the category of sheaves
-on the slice site `J.over U` with values in `A`, and a morphism `V ⟶ U` to the pullback of
-sheaves. This file proves that for sheaves of types it is a stack for `J`
-(`CategoryTheory.GrothendieckTopology.isStack_pseudofunctorOver`): morphisms of sheaves glue along
-a covering, and every descent datum of sheaves along a covering is effective. This is the stack of
-sheaves on which stacks of torsors and quotient stacks are built.
+Let $`(C, J)` be a site. Mathlib's pseudofunctor
+{name (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver)}`pseudofunctorOver` of $`J`
+with values in $`A` ({name}`CategoryTheory.GrothendieckTopology.pseudofunctorOver`) sends $`U : C`
+to the category of sheaves on the slice site
+{name (full := CategoryTheory.GrothendieckTopology.over)}`over` of $`J` at $`U` with values in $`A`,
+and a morphism $`V \longrightarrow U` to the pullback of sheaves. This file proves that for sheaves
+of types it is a stack for $`J`
+({forward}`CategoryTheory.GrothendieckTopology.isStack_pseudofunctorOver`): morphisms of sheaves
+glue along a covering, and every descent datum of sheaves along a covering is effective. This is the
+stack of sheaves on which stacks of torsors and quotient stacks are built.
 
-The proof constructs an inverse to the functor from sheaves to descent data. Let `f i : X i ⟶ S`
-be a family of morphisms and `D` a descent datum of sheaves along `f`. A *glued section* of `D`
-over `T : Over S` (`pseudofunctorOver.GlueSection`) is a family of sections of the sheaves
-`D.obj i` over the objects `Z` of `Over (X i)` with a morphism `Z.left ⟶ T.left` over `S`, natural
-in `Z` and compatible with the gluing morphisms of `D`.
+The proof constructs an inverse to the functor from sheaves to descent data. Let
+$`f i : X i \longrightarrow S` be a family of morphisms and $`D` a descent datum of sheaves along
+$`f`. A _glued section_ of $`D` over $`T` in {name (full := CategoryTheory.Over)}`Over` $`S`
+({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.GlueSection)}`pseudofunctorOver.GlueSection`)
+is a family of sections of the sheaves
+{name (full := CategoryTheory.Pseudofunctor.DescentData.obj)}`obj` $`i` of $`D` over the objects
+$`Z` of {name (full := CategoryTheory.Over)}`Over` $`X(i)` with a morphism from the left object of
+$`Z` to the left object of $`T` over $`S`, natural in $`Z` and compatible with the gluing morphisms
+of $`D`.
 
-* Glued sections form a sheaf on `J.over S`, for every family `f`
-  (`pseudofunctorOver.isSheaf_gluePresheaf`): this is the glued sheaf `pseudofunctorOver.glue`.
-* The restriction of the glued sheaf to `X i` is `D.obj i` (`pseudofunctorOver.glueRestrictIso`),
-  so the descent datum of the glued sheaf is `D` (`pseudofunctorOver.glueCompToDescentDataIso`).
-* When the family `f` generates a covering sieve, every sheaf on `J.over S` is the glued sheaf of
-  its descent datum (`pseudofunctorOver.toDescentDataCompGlueIso`), by the sheaf condition along
-  the morphisms `(Over.map (f i)).obj Z ⟶ T`.
+* Glued sections form a sheaf on {name (full := CategoryTheory.GrothendieckTopology.over)}`over` of
+  $`J` at $`S`, for every family $`f`
+  ({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.isSheaf_gluePresheaf)}`pseudofunctorOver.isSheaf_gluePresheaf`):
+  this is the glued sheaf
+  {forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.glue)}`pseudofunctorOver.glue`.
+* The restriction of the glued sheaf to $`X(i)` is
+  {name (full := CategoryTheory.Pseudofunctor.DescentData.obj)}`obj` $`i` of $`D`
+  ({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.glueRestrictIso)}`pseudofunctorOver.glueRestrictIso`),
+  so the descent datum of the glued sheaf is $`D`
+  ({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.glueCompToDescentDataIso)}`pseudofunctorOver.glueCompToDescentDataIso`).
+* When the family $`f` generates a covering sieve, every sheaf on
+  {name (full := CategoryTheory.GrothendieckTopology.over)}`over` of $`J` at $`S` is the glued sheaf
+  of its descent datum
+  ({forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.toDescentDataCompGlueIso)}`pseudofunctorOver.toDescentDataCompGlueIso`),
+  by the sheaf condition along the morphisms from the image of $`Z` under
+  {name}`CategoryTheory.Over.map` $`(f(i))` to $`T`.
 
-Together these give the equivalence `pseudofunctorOver.descentDataEquivalence` between sheaves on
-`J.over S` and descent data of sheaves along a covering family `f`. For a family indexed by a type
-in the universe `t`, it holds for sheaves with values in `Type (max t u v w)`. The families of
-morphisms of a covering sieve are indexed by its arrows, in `Type (max u v)`, so the stack property
-holds for sheaves with values in `Type (max u v w)`. For the big site `Over S` of a scheme
-`S : Scheme.{u}`, whose objects are in `Type (u + 1)` and morphisms in `Type u`, this covers
-sheaves with values in `Type (u + 1)`, for which an instance is provided.
+Together these give the equivalence
+{forward (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver.descentDataEquivalence)}`pseudofunctorOver.descentDataEquivalence`
+between sheaves on {name (full := CategoryTheory.GrothendieckTopology.over)}`over` of $`J` at $`S`
+and descent data of sheaves along a covering family $`f`. For a family indexed by a type in the
+universe $`t`, it holds for sheaves with values in {forward_lean}`Type (max t u v w)`. The families
+of morphisms of a covering sieve are indexed by its arrows, in {forward_lean}`Type (max u v)`, so
+the stack property holds for sheaves with values in {forward_lean}`Type (max u v w)`. For the big
+site {name (full := CategoryTheory.Over)}`Over` $`S` of a scheme $`S : \operatorname{Scheme}_u`,
+whose objects are in {forward_lean}`Type (u + 1)` and morphisms in {forward_lean}`Type u`, this
+covers sheaves with values in {forward_lean}`Type (u + 1)`, for which an instance is provided.
 
-The pseudofunctor `pseudofunctorOver` is Joël Riou's, and the descent data and stacks are
-Mathlib's `Pseudofunctor.DescentData` and `Pseudofunctor.IsStack`, by Joël Riou and Christian
-Merten.
+The pseudofunctor
+{name (full := CategoryTheory.GrothendieckTopology.pseudofunctorOver)}`pseudofunctorOver` is Joël
+Riou's, and the descent data and stacks are Mathlib's
+{name (full := CategoryTheory.Pseudofunctor.DescentData)}`Pseudofunctor.DescentData` and
+{name (full := CategoryTheory.Pseudofunctor.IsStack)}`Pseudofunctor.IsStack`, by Joël Riou and
+Christian Merten.
 
 ## References
 
-* [The Stacks Project, Lemmas 7.26.1 and 7.26.4, Tags 04TQ and 04TR][stacks-project], for the
-  stack of sheaves of sets on the slices of a site.
+* The Stacks Project, Lemmas 7.26.1 and 7.26.4, Tags [04TQ](https://stacks.math.columbia.edu/tag/04TQ)
+  and [04TR](https://stacks.math.columbia.edu/tag/04TR), for the stack of sheaves of sets on the
+  slices of a site.
 -/
 
 public section
@@ -69,25 +95,28 @@ variable {ι : Type t} {S : C} {X : ι → C} {f : ∀ i, X i ⟶ S}
 
 variable (D : (J.pseudofunctorOver (Type (max t u v w))).DescentData f)
 
-/-- The sheaf `D.obj i` of a descent datum, as a sheaf on the slice site `J.over (X i)`: the
-objects of the category of its presheaf are then those of `Over (X i)` on the nose, which the
-statements below use. -/
+/-- The sheaf {lean}`D.obj i` of a descent datum, as a sheaf on the slice site {lean}`J.over (X i)`:
+the objects of the category of its presheaf are then those of {lean}`Over (X i)` on the nose, which
+the statements below use. -/
 abbrev sheafObj (i : ι) : Sheaf (J.over (X i)) (Type (max t u v w)) := D.obj i
 
-/-- A *glued section* over `T : Over S` of a descent datum `D` of sheaves along `f` is a family
-of sections of the sheaves `D.obj i` over the objects `Z` of `Over (X i)` together with a
-morphism `g : Z.left ⟶ T.left` over `S`, natural in `Z` and compatible with the gluing morphisms
-of `D`. These are the sections over `T` of the glued sheaf of `D` (`pseudofunctorOver.glue`). -/
+/-- A _glued section_ over {lean}`T : Over S` of a descent datum {lean}`D` of sheaves along
+{lean}`f` is a family of sections of the sheaves
+{name (full := CategoryTheory.Pseudofunctor.DescentData.obj)}`obj` $`i` of $`D` over the objects
+$`Z` of {name (full := CategoryTheory.Over)}`Over` $`X(i)` together with a morphism
+$`g \colon Z.\mathrm{left} \to T.\mathrm{left}` over {lean}`S`, natural in $`Z` and compatible
+with the gluing morphisms of {lean}`D`. These are the sections over {lean}`T` of the glued sheaf
+of {lean}`D` ({forward}`pseudofunctorOver.glue`). -/
 @[ext]
 structure GlueSection (T : Over S) : Type (max t u v w) where
-  /-- The section of `D.obj i` over `Z` attached to `g : Z.left ⟶ T.left`. -/
+  /-- The section of {lean}`D.obj i` over {lean}`Z` attached to {lean}`g : Z.left ⟶ T.left`. -/
   val (i : ι) (Z : Over (X i)) (g : Z.left ⟶ T.left) (hg : g ≫ T.hom = Z.hom ≫ f i) :
     (sheafObj D i).obj.obj (op Z)
-  /-- The sections are natural in `Z`. -/
+  /-- The sections are natural in {lean}`Z`. -/
   map_val ⦃i : ι⦄ ⦃Z Z' : Over (X i)⦄ (a : Z' ⟶ Z) (g : Z.left ⟶ T.left)
     (hg : g ≫ T.hom = Z.hom ≫ f i) :
     (sheafObj D i).obj.map a.op (val i Z g hg) = val i Z' (a.left ≫ g) (by simp [hg])
-  /-- The sections are compatible with the gluing morphisms of `D`. -/
+  /-- The sections are compatible with the gluing morphisms of {lean}`D`. -/
   hom_val ⦃Y : C⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) (Z : Over Y) (g : Z.left ⟶ T.left)
     (hg : g ≫ T.hom = Z.hom ≫ q) :
@@ -106,14 +135,15 @@ namespace GlueSection
 
 variable {D} {T : Over S}
 
-/-- The section `s.val i Z g hg` depends on `g` only through its value. -/
+/-- The section {lean}`s.val i Z g hg` depends on {lean}`g` only through its value. -/
 lemma val_congr (s : GlueSection D T) {i : ι} {Z : Over (X i)} {g g' : Z.left ⟶ T.left}
     (h : g = g') (hg : g ≫ T.hom = Z.hom ≫ f i) :
     s.val i Z g hg = s.val i Z g' (h ▸ hg) := by
   subst h
   rfl
 
-/-- The restriction of a glued section along a morphism `r : T' ⟶ T` of `Over S`. -/
+/-- The restriction of a glued section along a morphism $`r : T' \longrightarrow T` of
+{lean}`Over S`. -/
 def restrict (s : GlueSection D T) {T' : Over S} (r : T' ⟶ T) : GlueSection D T' where
   val i Z g hg := s.val i Z (g ≫ r.left) (by simp [hg])
   map_val i Z Z' a g hg := by
@@ -129,7 +159,7 @@ lemma restrict_val (s : GlueSection D T) {T' : Over S} (r : T' ⟶ T) (i : ι) (
 
 end GlueSection
 
-/-- The presheaf on `Over S` of glued sections of `D`. -/
+/-- The presheaf on {lean}`Over S` of glued sections of {lean}`D`. -/
 -- Exposed so that the sections of the glued presheaf are glued sections by definition: the
 -- statements below take their values `s.val i Z g hg`.
 @[expose]
@@ -175,7 +205,7 @@ private lemma val_eq_val {T' T'' : Over S} (r : T' ⟶ T) (hr : R r) (u : T'' �
   rw [hx.to_sieveCompatible]
   rfl
 
-/-- The family on the sieve on `Z` whose amalgamation is the value at `(i, Z, g)`. -/
+/-- The family on the sieve on {lean}`Z` whose amalgamation is the value at $`(i, Z, g)`. -/
 private def amalgFamily (i : ι) (Z : Over (X i)) (g : Z.left ⟶ T.left)
     (hg : g ≫ T.hom = Z.hom ≫ f i) :
     Presieve.FamilyOfElements ((sheafObj D i).obj)
@@ -196,7 +226,7 @@ private lemma amalgFamily_compatible (i : ι) (Z : Over (X i)) (g : Z.left ⟶ T
     _ = (x _ h₂).val i W (b₂.left ≫ 𝟙 _) (by simp) := GlueSection.val_congr _ (by simp) _
     _ = _ := ((x _ h₂).map_val b₂ _ _).symm
 
-/-- The value at `(i, Z, g)` of the amalgamation of a compatible family of glued sections. -/
+/-- The value at $`(i, Z, g)` of the amalgamation of a compatible family of glued sections. -/
 private noncomputable def amalgVal (i : ι) (Z : Over (X i)) (g : Z.left ⟶ T.left)
     (hg : g ≫ T.hom = Z.hom ≫ f i) : (sheafObj D i).obj.obj (op Z) :=
   (isSheafFor_aux hR i Z g hg).amalgamate _ (amalgFamily_compatible hx i Z g hg)
@@ -267,7 +297,7 @@ private noncomputable def amalgamation : GlueSection D T where
 
 end IsSheaf
 
-/-- The glued sections of a descent datum of sheaves form a sheaf, for any family `f`. -/
+/-- The glued sections of a descent datum of sheaves form a sheaf, for any family {lean}`f`. -/
 theorem isSheaf_gluePresheaf : Presheaf.IsSheaf (J.over S) (gluePresheaf D) := by
   rw [isSheaf_iff_isSheaf_of_type]
   intro T R hR x hx
@@ -288,9 +318,10 @@ private lemma map_homMk_id {i : ι} {Z : Over (X i)} (h) (x : (sheafObj D i).obj
   simp
 
 variable (D) in
-/-- The value at `(j, Z', g)` of the glued section over `(Over.map (f i)).obj Z` determined by
-an element `d` of `D.obj i` over `Z`: the image of `d` under the gluing morphism of `D` over
-`Z'.left` for the morphisms `g ≫ Z.hom` and `Z'.hom`. -/
+/-- The value at $`(j, Z', g)` of the glued section over {lean}`(Over.map (f i)).obj Z` determined
+by an element {lean}`d` of {lean}`D.obj i` over {lean}`Z`: the image of {lean}`d` under the gluing
+morphism of {lean}`D` over {lean}`Z'.left` for the morphisms {lean}`g ≫ Z.hom` and {lean}`Z'.hom`.
+-/
 private def transportVal {i : ι} {Z : Over (X i)} (d : (sheafObj D i).obj.obj (op Z)) (j : ι)
     (Z' : Over (X j)) (g : Z'.left ⟶ Z.left) (hg : g ≫ Z.hom ≫ f i = Z'.hom ≫ f j) :
     (sheafObj D j).obj.obj (op Z') :=
@@ -373,16 +404,16 @@ private lemma transportVal_self {i : ι} {Z : Over (X i)} (d : (sheafObj D i).ob
     map_homMk_id]
 
 variable (D) in
-/-- The glued section over `(Over.map (f i)).obj Z` determined by an element of `D.obj i`
-over `Z`. -/
+/-- The glued section over {lean}`(Over.map (f i)).obj Z` determined by an element of
+{lean}`D.obj i` over {lean}`Z`. -/
 private def transport {i : ι} {Z : Over (X i)} (d : (sheafObj D i).obj.obj (op Z)) :
     GlueSection D ((Over.map (f i)).obj Z) where
   val := transportVal D d
   map_val _ _ _ a g hg := transportVal_map d a g hg
   hom_val _ q _ _ f₁ f₂ hf₁ hf₂ W g hg := transportVal_hom d q f₁ f₂ hf₁ hf₂ W g hg
 
-/-- A glued section over `(Over.map (f i)).obj Z` is the transport of its value at
-`(i, Z, 𝟙 Z.left)`. -/
+/-- A glued section over {lean}`(Over.map (f i)).obj Z` is the transport of its value at
+{lean}`(i, Z, 𝟙 Z.left)`. -/
 private lemma transport_val_id {i : ι} {Z : Over (X i)}
     (s : GlueSection D ((Over.map (f i)).obj Z)) :
     transport D (s.val i Z (𝟙 _) (by simp)) = s := by
@@ -399,8 +430,8 @@ private lemma transport_val_id {i : ι} {Z : Over (X i)}
       (h₃.trans (s.val_congr (by simp) _))
 
 variable (D) in
-/-- A glued section over `(Over.map (f i)).obj Z` is determined by its value at
-`(i, Z, 𝟙 Z.left)`, and every element of `D.obj i` over `Z` is such a value. -/
+/-- A glued section over {lean}`(Over.map (f i)).obj Z` is determined by its value at
+{lean}`(i, Z, 𝟙 Z.left)`, and every element of {lean}`D.obj i` over {lean}`Z` is such a value. -/
 def restrictEquiv (i : ι) (Z : Over (X i)) :
     GlueSection D ((Over.map (f i)).obj Z) ≃ (sheafObj D i).obj.obj (op Z) where
   toFun s := s.val i Z (𝟙 _) (by simp)
@@ -412,9 +443,10 @@ def restrictEquiv (i : ι) (Z : Over (X i)) :
 lemma restrictEquiv_apply (i : ι) (Z : Over (X i)) (s : GlueSection D ((Over.map (f i)).obj Z)) :
     restrictEquiv D i Z s = s.val i Z (𝟙 _) (by simp) := (rfl)
 
-/-- The value at `(j, Z', g)` of the glued section over `(Over.map (f i)).obj Z` determined by
-an element `d` of `D.obj i` over `Z` is the image of `d` under the gluing morphism of `D` over
-`Z'.left` for the morphisms `g ≫ Z.hom` and `Z'.hom`. -/
+/-- The value at $`(j, Z', g)` of the glued section over {lean}`(Over.map (f i)).obj Z` determined
+by an element {lean}`d` of {lean}`D.obj i` over {lean}`Z` is the image of {lean}`d` under the gluing
+morphism of {lean}`D` over {lean}`Z'.left` for the morphisms {lean}`g ≫ Z.hom` and {lean}`Z'.hom`.
+-/
 @[simp]
 lemma restrictEquiv_symm_apply_val (i : ι) (Z : Over (X i)) (d : (sheafObj D i).obj.obj (op Z))
     (j : ι) (Z' : Over (X j)) (g : Z'.left ⟶ ((Over.map (f i)).obj Z).left)
@@ -445,7 +477,7 @@ lemma val_map (φ : D ⟶ D') (s : GlueSection D T) (i : ι) (Z : Over (X i))
     (g : Z.left ⟶ T.left) (hg : g ≫ T.hom = Z.hom ≫ f i) :
     (s.map φ).val i Z g hg = (φ.hom i).hom.app (op Z) (s.val i Z g hg) := (rfl)
 
-/-- Restricting a glued section along a morphism over `X i` commutes with evaluation. -/
+/-- Restricting a glued section along a morphism over {lean}`X i` commutes with evaluation. -/
 lemma restrictEquiv_restrict (i : ι) {Z Z' : Over (X i)} (a : Z' ⟶ Z)
     (s : GlueSection D ((Over.map (f i)).obj Z)) :
     restrictEquiv D i Z' (s.restrict ((Over.map (f i)).map a)) =
@@ -456,7 +488,7 @@ lemma restrictEquiv_restrict (i : ι) {Z Z' : Over (X i)} (a : Z' ⟶ Z)
 end GlueSection
 
 variable (J f) in
-/-- Glued sections, as a functor from descent data to presheaves on `Over S`. -/
+/-- Glued sections, as a functor from descent data to presheaves on {lean}`Over S`. -/
 -- Exposed, like `gluePresheaf`, so that the objects of the image are glued presheaves.
 @[expose, simps]
 def gluePresheafFunctor : (J.pseudofunctorOver (Type (max t u v w))).DescentData f ⥤
@@ -465,7 +497,7 @@ def gluePresheafFunctor : (J.pseudofunctorOver (Type (max t u v w))).DescentData
   map φ := { app T := ↾(GlueSection.map φ) }
 
 variable (J f) in
-/-- **The glued sheaf of a descent datum**: the sheaf on `J.over S` of glued sections. -/
+/-- *The glued sheaf of a descent datum*: the sheaf on {lean}`J.over S` of glued sections. -/
 -- Exposed, like `gluePresheaf`, so that the sections of the glued sheaf are glued sections.
 @[expose, simps! obj_obj map_hom]
 def glue : (J.pseudofunctorOver (Type (max t u v w))).DescentData f ⥤
@@ -473,7 +505,7 @@ def glue : (J.pseudofunctorOver (Type (max t u v w))).DescentData f ⥤
   ObjectProperty.lift _ (gluePresheafFunctor J f) isSheaf_gluePresheaf
 
 variable (D) in
-/-- The restriction of the glued sheaf of `D` to `X i` is `D.obj i`. -/
+/-- The restriction of the glued sheaf of {lean}`D` to {lean}`X i` is {lean}`D.obj i`. -/
 def glueRestrictIso (i : ι) :
     ((J.pseudofunctorOver _).map (f i).op.toLoc).toFunctor.obj ((glue J f).obj D) ≅ D.obj i :=
   ObjectProperty.isoMk _ (NatIso.ofComponents (fun Z ↦ (restrictEquiv D i Z.unop).toIso)
@@ -517,9 +549,9 @@ lemma coversTop_glue (hf : Sieve.ofArrows X f ∈ J S)
       (mem_over_iff _ _).mp (hD i (Over.mk (𝟙 (X i))))
 
 -- The shared calculation below is adapted from TauCetiProject/TauCeti #48796 and #63209.
-/-- The gluing morphisms of `D` carry the value at the identity of a glued section over the
-image of `W` along `f₁` to the value at the identity of its restriction to the image of `W` along
-`f₂`. -/
+/-- The gluing morphisms of {lean}`D` carry the value at the identity of a glued section over the
+image of {name}`W` along {lean}`f₁` to the value at the identity of its restriction to the image of
+{name}`W` along {lean}`f₂`. -/
 lemma GlueSection.hom_app_restrictEquiv {Y : C} (q : Y ⟶ S) {i₁ i₂ : ι} (f₁ : Y ⟶ X i₁)
     (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q) (hf₂ : f₂ ≫ f i₂ = q) (W : Over Y)
     (s : GlueSection D ((Over.map (f i₁)).obj ((Over.map f₁).obj W))) :
@@ -533,7 +565,7 @@ lemma GlueSection.hom_app_restrictEquiv {Y : C} (q : Y ⟶ S) {i₁ i₂ : ι} (
   exact (s.hom_val q f₁ f₂ hf₁ hf₂ W (𝟙 _) (by simp [hf₁])).trans (s.val_congr (by simp) _)
 
 variable (D) in
-/-- The descent datum of the glued sheaf of `D` is `D`. -/
+/-- The descent datum of the glued sheaf of {lean}`D` is {lean}`D`. -/
 def toDescentDataGlueIso :
     ((J.pseudofunctorOver _).toDescentData f).obj ((glue J f).obj D) ≅ D :=
   DescentData.isoMk (fun i ↦ glueRestrictIso D i) (fun Y q i₁ i₂ f₁ f₂ hf₁ hf₂ ↦ by
@@ -554,8 +586,8 @@ section Unit
 
 variable (M : Sheaf (J.over S) (Type (max t u v w)))
 
-/-- The glued section of the descent datum of `M` determined by a section of `M`: its value
-at `(i, Z, g)` is the restriction of the section along `g`. -/
+/-- The glued section of the descent datum of {lean}`M` determined by a section of {lean}`M`: its
+value at $`(i, Z, g)` is the restriction of the section along $`g`. -/
 def toGlueSection {T : Over S} (m : M.obj.obj (op T)) :
     GlueSection (((J.pseudofunctorOver _).toDescentData f).obj M) T where
   val i Z g hg := M.obj.map (Over.homMk g (by simpa using hg) : (Over.map (f i)).obj Z ⟶ T).op m
@@ -579,7 +611,7 @@ lemma toGlueSection_val {T : Over S} (m : M.obj.obj (op T)) (i : ι) (Z : Over (
     (toGlueSection (f := f) M m).val i Z g hg =
       M.obj.map (Over.homMk g (by simpa using hg) : (Over.map (f i)).obj Z ⟶ T).op m := (rfl)
 
-/-- The comparison morphism from a sheaf `M` on `J.over S` to the glued presheaf of its
+/-- The comparison morphism from a sheaf {lean}`M` on {lean}`J.over S` to the glued presheaf of its
 descent datum, sending a section to the family of its restrictions. -/
 def toGlue : M.obj ⟶ gluePresheaf (((J.pseudofunctorOver _).toDescentData f).obj M) where
   app T := ↾(toGlueSection M)
@@ -595,8 +627,8 @@ lemma toGlue_app_apply {T : (Over S)ᵒᵖ} (m : M.obj.obj T) :
     (toGlue (f := f) M).app T m = toGlueSection M m := (rfl)
 
 variable {M} in
-/-- The values of a glued section of the descent datum of `M` are compatible sections of `M`
-over the objects `(Over.map (f i)).obj Z`. -/
+/-- The values of a glued section of the descent datum of {lean}`M` are compatible sections of
+{lean}`M` over the objects {lean}`(Over.map (f i)).obj Z`. -/
 private lemma GlueSection.map_val_eq_map_val {T : Over S}
     (s : GlueSection (((J.pseudofunctorOver _).toDescentData f).obj M) T)
     {i j : ι} {Z : Over (X i)} {Z' : Over (X j)} (g : Z.left ⟶ T.left) (g' : Z'.left ⟶ T.left)
@@ -635,9 +667,10 @@ private lemma GlueSection.map_val_eq_map_val {T : Over S}
     (Over.map (a'.left ≫ Z'.hom)).obj V ⟶ Z')) ε' a' (by ext; simp [ε']) _
 
 variable {M} in
-/-- When the family `f` generates a covering sieve, every section of `M` over `T` is
-determined by its restrictions along the morphisms `(Over.map (f i)).obj Z ⟶ T`, and every
-glued section comes from a section of `M`. -/
+/-- When the family {lean}`f` generates a covering sieve, every section of {lean}`M` over {lean}`T`
+is determined by its restrictions along the morphisms from the image of $`Z` under
+{name}`CategoryTheory.Over.map` $`(f(i))` to $`T`, and every glued section comes from a section of
+{lean}`M`. -/
 lemma bijective_toGlue_app (hf : Sieve.ofArrows X f ∈ J S) (T : (Over S)ᵒᵖ) :
     Function.Bijective ((toGlue (f := f) M).app T) := by
   obtain ⟨T⟩ := T
@@ -664,7 +697,7 @@ lemma bijective_toGlue_app (hf : Sieve.ofArrows X f ∈ J S) (T : (Over S)ᵒᵖ
 
 end Unit
 
-/-- For a covering family, the comparison morphism `toGlue M` is an isomorphism. -/
+/-- For a covering family, the comparison morphism {lean}`toGlue (f := f) M` is an isomorphism. -/
 lemma isIso_toGlue (hf : Sieve.ofArrows X f ∈ J S) (M : Sheaf (J.over S) (Type (max t u v w))) :
     IsIso (toGlue (f := f) M) := by
   have (T : (Over S)ᵒᵖ) : IsIso ((toGlue (f := f) M).app T) :=
@@ -693,7 +726,7 @@ lemma glueCompToDescentDataIso_inv_app
     (glueCompToDescentDataIso J f).inv.app D = (toDescentDataGlueIso D).inv := (rfl)
 
 variable (f) in
-/-- For a covering family, a sheaf on `J.over S` is the glued sheaf of its descent datum,
+/-- For a covering family, a sheaf on {lean}`J.over S` is the glued sheaf of its descent datum,
 naturally. -/
 noncomputable def toDescentDataCompGlueIso (hf : Sieve.ofArrows X f ∈ J S) :
     𝟭 _ ≅ (J.pseudofunctorOver (Type (max t u v w))).toDescentData f ⋙ glue J f :=
@@ -710,8 +743,8 @@ lemma toDescentDataCompGlueIso_hom_app_hom (hf : Sieve.ofArrows X f ∈ J S)
     ((toDescentDataCompGlueIso f hf).hom.app M).hom = toGlue (f := f) M := (rfl)
 
 variable (f) in
-/-- **Descent of sheaves.** For a family `f` generating a covering sieve, sheaves on `J.over S`
-are equivalent to descent data of sheaves along `f`. -/
+/-- *Descent of sheaves.* For a family {lean}`f` generating a covering sieve, sheaves on
+{lean}`J.over S` are equivalent to descent data of sheaves along {lean}`f`. -/
 noncomputable def descentDataEquivalence (hf : Sieve.ofArrows X f ∈ J S) :
     (J.pseudofunctorOver (Type (max t u v w))).obj (.mk (op S)) ≌
       (J.pseudofunctorOver (Type (max t u v w))).DescentData f :=
@@ -730,18 +763,18 @@ end pseudofunctorOver
 
 variable (J)
 
-/-- **Sheaves on slices form a stack** (Stacks Project, Lemmas 7.26.1 and 7.26.4, Tags 04TQ and
-04TR, for sheaves of sets): the pseudofunctor `U ↦ Sh(J.over U)` of sheaves of types on the slice
-sites is a stack for `J`. Morphisms of sheaves glue along a covering sieve, and every descent
-datum of sheaves along a covering sieve is effective. -/
+/-- *Sheaves on slices form a stack* (Stacks Project, Lemmas 7.26.1 and 7.26.4, Tags 04TQ and 04TR,
+for sheaves of sets): the pseudofunctor $`U \mapsto \operatorname{Sh}(\operatorname{over}(J, U))` of
+sheaves of types on the slice sites is a stack for {lean}`J`. Morphisms of sheaves glue along a
+covering sieve, and every descent datum of sheaves along a covering sieve is effective. -/
 theorem isStack_pseudofunctorOver : (J.pseudofunctorOver (Type (max u v w))).IsStack J :=
   IsStack.of_isStackFor fun _ R hR ↦ ⟨(pseudofunctorOver.descentDataEquivalence _
     (by rwa [Sieve.ofArrows_category])).isEquivalence_functor⟩
 
-/-- `isStack_pseudofunctorOver` for sheaves with values in `Type (max u v)`, as an instance:
-for the big site of a scheme `S : Scheme.{u}`, this is the stack of sheaves of types in
-`Type (u + 1)`. The universe of `isStack_pseudofunctorOver` cannot be inferred from
-`Type (max u v)` by instance search. -/
+/-- {name}`isStack_pseudofunctorOver` for sheaves with values in {lean}`Type (max u v)`, as an
+instance: for the big site of a scheme $`S : \operatorname{Scheme}_u`, this is the stack of sheaves
+of types in {lean}`Type (u + 1)`. The universe of {name}`isStack_pseudofunctorOver` cannot be
+inferred from {lean}`Type (max u v)` by instance search. -/
 instance : (J.pseudofunctorOver (Type (max u v))).IsStack J :=
   isStack_pseudofunctorOver.{0} J
 

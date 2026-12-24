@@ -16,28 +16,34 @@ import TauCeti.Algebra.Category.ModuleCat.Telescope
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 import TauCeti.CategoryTheory.Preadditive.ModCat.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential telescopes in module categories
 
-For any cocone `c` over a sequential diagram `D : ℕ ⥤ ModCat.{w} C`, the telescope short complex
-`∐ D.obj ⟶ ∐ D.obj ⟶ c.pt` (`CategoryTheory.Functor.telescopeShortComplex`) is short exact whenever
-`c` is a colimit cocone (`TauCeti.ModCat.shortExact_telescopeShortComplex`), proved pointwise by
-transferring `ModuleCat.shortExact_telescopeShortComplex` along the equivalence between abelian
-groups and `ℤ`-modules (`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`).
+For any cocone $`c` over a sequential diagram a functor $`D` from $`\mathbb{N}` to
+$`\operatorname{ModCat}_w(C)`, the telescope short complex
+$`\coprod_i D(i) \to \coprod_i D(i) \to \operatorname{pt}(c)`
+({name}`CategoryTheory.Functor.telescopeShortComplex`) is short exact whenever $`c` is a colimit
+cocone ({forward}`TauCeti.ModCat.shortExact_telescopeShortComplex`), proved pointwise by
+transferring {name}`ModuleCat.shortExact_telescopeShortComplex` along the equivalence between
+abelian groups and $`\mathbb{Z}`-modules
+({name}`CategoryTheory.Functor.shortExact_map_telescopeShortComplex`).
 
-Dimension shifting along the telescope gives projective dimension `< n + 1` on `c.pt` whenever
-`∐ D.obj` has projective dimension `< n`
-(`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit'`).
-When `ModCat.{w} C` has enough projectives and every stage `D.obj i` has projective dimension `< n`,
-the exactness of coproducts discharges the coproduct hypothesis
-(`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit`).
+Dimension shifting along the telescope gives projective dimension $`< n + 1` on the cocone point
+$`\operatorname{pt}(c)` whenever $`\coprod_i D(i)` has projective dimension $`< n`
+({forward}`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit'`). When
+$`\operatorname{ModCat}_w(C)` has enough projectives and every stage $`D(i)` has projective
+dimension $`< n`, the exactness of coproducts discharges the coproduct hypothesis
+({forward}`TauCeti.ModCat.hasProjectiveDimensionLT_succ_of_isColimit`).
 
 ## References
 
-* C. U. Jensen, *On homological dimensions of rings with countably generated ideals*,
+* C. U. Jensen, _On homological dimensions of rings with countably generated ideals_,
   Math. Scand. 18 (1966), 97–105, Lemma 2, pp. 98–100.
-* B. L. Osofsky, *Upper bounds on homological dimensions*,
+* B. L. Osofsky, _Upper bounds on homological dimensions_,
   Nagoya Math. J. 32 (1968), 315–322, §1, Lemma 1.2, p. 316.
 -/
 
@@ -68,8 +74,8 @@ theorem shortExact_telescopeShortComplex (D : ℕ ⥤ ModCat.{w} C) {c : Cocone 
   have : PreservesColimitsOfShape (Discrete ℕ) ((U ⋙ E) ⋙ A) := comp_preservesColimitsOfShape _ _
   exact D.shortExact_map_telescopeShortComplex hc ((U ⋙ E) ⋙ A)
 
-/-- If the coproduct of the stages of a sequential diagram has projective dimension `< n`, then
-the point of any colimit cocone has projective dimension `< n + 1`. -/
+/-- If the coproduct of the stages of a sequential diagram has projective dimension $`< n`, then
+the point of any colimit cocone has projective dimension $`< n + 1`. -/
 theorem hasProjectiveDimensionLT_succ_of_isColimit' (D : ℕ ⥤ ModCat.{w} C) {c : Cocone D}
     (hc : IsColimit c) (n : ℕ) [HasProjectiveDimensionLT (∐ D.obj) n] :
     HasProjectiveDimensionLT c.pt (n + 1) := by
@@ -80,9 +86,9 @@ theorem hasProjectiveDimensionLT_succ_of_isColimit' (D : ℕ ⥤ ModCat.{w} C) {
     (D.telescopeShortComplex_X₂ c ▸
       hasProjectiveDimensionLT_of_ge (∐ D.obj) n (n + 1) n.le_succ)
 
-/-- The colimit of a sequence of modules of projective dimension `< n` has projective dimension
-`< n + 1`. In terms of `HasProjectiveDimensionLE`, a sequential colimit of modules of projective
-dimension at most `d` has projective dimension at most `d + 1`. -/
+/-- The colimit of a sequence of modules of projective dimension $`< n` has projective dimension
+$`< n + 1`. In terms of {name}`HasProjectiveDimensionLE`, a sequential colimit of modules of
+projective dimension at most $`d` has projective dimension at most $`d + 1`. -/
 theorem hasProjectiveDimensionLT_succ_of_isColimit [EnoughProjectives (ModCat.{w} C)]
     (D : ℕ ⥤ ModCat.{w} C) {c : Cocone D} (hc : IsColimit c) (n : ℕ)
     (h : ∀ i, HasProjectiveDimensionLT (D.obj i) n) :

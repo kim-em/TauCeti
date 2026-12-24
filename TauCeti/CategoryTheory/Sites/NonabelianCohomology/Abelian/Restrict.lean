@@ -8,12 +8,17 @@ module
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Restrict
 import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.RestrictionComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of products of torsor classes
 
 Restricting torsors along a site functor preserves products of torsor classes. For a representably
-flat functor, `NonabelianH1.restrictMulEquiv` bundles this map as a multiplicative equivalence.
+flat functor,
+{forward (full := CategoryTheory.Sheaf.NonabelianH1.restrictMulEquiv)}`NonabelianH1.restrictMulEquiv`
+bundles this map as a multiplicative equivalence.
 -/
 
 public noncomputable section
