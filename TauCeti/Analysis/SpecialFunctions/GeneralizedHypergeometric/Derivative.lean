@@ -9,67 +9,77 @@ public import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.EulerI
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the principal branch of the generalized hypergeometric function
 
-Let `p = a.card` and `q = b.card` with `p ≤ q + 1`. The regularized function
-`𝐅(𝐚; 𝐛; ·) = Complex.regularizedGeneralizedHypergeometric a b` is holomorphic on its domain
-`Complex.hgDomain a b`: the cut plane `{z | 1 - z ∈ slitPlane}` when `p = q + 1`, and the whole
-plane when `p ≤ q`. On this domain its derivatives are again regularized functions, for all
-parameters (DLMF 16.3.1 in regularized form):
+Let $`p = \operatorname{card}(a)` and $`q = \operatorname{card}(b)` with $`p \le q + 1`. The
+regularized function $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` =
+{forward_lean (ns := Complex)}`regularizedGeneralizedHypergeometric a b` is holomorphic on its
+domain {forward_lean}`Complex.hgDomain a b`: the cut plane
+{forward_lean (ns := Complex)}`{z | 1 - z ∈ slitPlane}` when $`p = q + 1`, and the whole plane when
+$`p \le q`. On this domain its derivatives are again regularized functions, for all parameters (DLMF
+16.3.1 in regularized form):
 
-```text
+```
 dⁿ/dzⁿ 𝐅(𝐚; 𝐛; z) = (a₁)ₙ ⋯ (a_p)ₙ 𝐅(𝐚 + n; 𝐛 + n; z),
 ```
 
-and the operator `ϑ + c`, `ϑ = z d/dz` (`Complex.thetaShift c`), raises an upper parameter and
-lowers a lower one (Duverney (3.40)–(3.41)):
+and the operator $`\vartheta + c`, $`\vartheta = z d/dz` ({forward_lean}`Complex.thetaShift c`),
+raises an upper parameter and lowers a lower one (Duverney (3.40)–(3.41)):
 
-```text
+```
 (ϑ + a₀) 𝐅(a₀, 𝐚; 𝐛; z) = a₀ 𝐅(a₀ + 1, 𝐚; 𝐛; z),
 (ϑ + b₀ - 1) 𝐅(𝐚; b₀, 𝐛; z) = 𝐅(𝐚; b₀ - 1, 𝐛; z).
 ```
 
-The second relation gives the derivatives of `z^{γ-1} 𝐅(𝐚; γ, 𝐛; z)` on the slit plane
-(DLMF 16.3.4 in regularized form):
+The second relation gives the derivatives of
+$`z^{\gamma-1} \mathbf{F}(\mathbf{a}; \gamma, \mathbf{b}; z)` on the slit plane (DLMF 16.3.4 in
+regularized form):
 
-```text
+```
 dⁿ/dzⁿ (z^{γ-1} 𝐅(𝐚; γ, 𝐛; z)) = z^{γ-n-1} 𝐅(𝐚; γ - n, 𝐛; z).
 ```
 
 Each identity is a relation between the coefficients of Mathlib's series on the unit disk (from
-Mathlib's `Complex.mul_regularizedHGFunCoeff` and `Complex.mul_regularizedHGFunCoeff_of_mem_right`,
-and `Complex.mul_regularizedHGFunCoeff_cons_left`),
-and extends to the domain by the identity theorem, since both sides are holomorphic there. No
-parameter needs to avoid the poles of `Γ`, because the functions are regularized.
+Mathlib's {name}`Complex.mul_regularizedHGFunCoeff` and
+{name}`Complex.mul_regularizedHGFunCoeff_of_mem_right`, and
+{name}`Complex.mul_regularizedHGFunCoeff_cons_left`), and extends to the domain by the identity
+theorem, since both sides are holomorphic there. No parameter needs to avoid the poles of $`\Gamma`,
+because the functions are regularized.
 
 ## Main definitions
 
-* `Complex.thetaShift c g`: the function `z ↦ z g′(z) + c g(z)`, that is `(ϑ + c) g`.
+* {forward_lean}`Complex.thetaShift c g`: the function $`z \mapsto z g'(z) + c g(z)`, that is
+  $`(\vartheta + c) g`.
 
 ## Main results
 
-* `Complex.analyticOnNhd_regularizedGeneralizedHypergeometric`: `𝐅(𝐚; 𝐛; ·)` is holomorphic on
-  its domain.
-* `Complex.hasDerivAt_regularizedGeneralizedHypergeometric`: its derivative,
-  `𝐅′(𝐚; 𝐛; z) = a₁ ⋯ a_p 𝐅(𝐚 + 1; 𝐛 + 1; z)`.
-* `Complex.iteratedDeriv_regularizedGeneralizedHypergeometric`: DLMF 16.3.1 in regularized form.
-* `Complex.thetaShift_regularizedGeneralizedHypergeometric_top`,
-  `Complex.thetaShift_regularizedGeneralizedHypergeometric_bottom`: the first-order relations in
-  an upper and in a lower parameter.
-* `Complex.hasDerivAt_cpow_mul_regularizedGeneralizedHypergeometric`,
-  `Complex.iteratedDeriv_cpow_mul_16_3_4`: DLMF 16.3.4 in regularized form.
+* {forward}`Complex.analyticOnNhd_regularizedGeneralizedHypergeometric`:
+  $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is holomorphic on its domain.
+* {forward}`Complex.hasDerivAt_regularizedGeneralizedHypergeometric`: its derivative,
+  $`\mathbf{F}'(\mathbf{a}; \mathbf{b}; z) = a_1 \cdots a_p \mathbf{F}(\mathbf{a} + 1; \mathbf{b} + 1; z)`.
+* {forward}`Complex.iteratedDeriv_regularizedGeneralizedHypergeometric`: DLMF 16.3.1 in regularized
+  form.
+* {forward}`Complex.thetaShift_regularizedGeneralizedHypergeometric_top`,
+  {forward}`Complex.thetaShift_regularizedGeneralizedHypergeometric_bottom`: the first-order
+  relations in an upper and in a lower parameter.
+* {forward}`Complex.hasDerivAt_cpow_mul_regularizedGeneralizedHypergeometric`,
+  {forward}`Complex.iteratedDeriv_cpow_mul_16_3_4`: DLMF 16.3.4 in regularized form.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §16.3, equations 16.3.1 and 16.3.4,
-  <https://dlmf.nist.gov/16.3>.
-* D. Duverney, *An Introduction to Hypergeometric Functions*, Birkhäuser, 2024, Theorem 3.5,
+  {url}`https://dlmf.nist.gov/16.3`.
+* D. Duverney, _An Introduction to Hypergeometric Functions_, Birkhäuser, 2024, Theorem 3.5,
   p. 74, and (3.40)–(3.41), p. 81.
-* B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>, file
-  `DLMF/GeneralizedHypergeometric/Derivatives.lean`, whose formal proofs of DLMF 16.3.1 and 16.3.4
-  these proofs follow in outline: the identity on the unit disk, extended by the identity theorem.
+* B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`, file
+  [DLMF/GeneralizedHypergeometric/Derivatives.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/GeneralizedHypergeometric/Derivatives.lean),
+  whose formal proofs of DLMF 16.3.1 and 16.3.4 these proofs follow in outline: the identity on the
+  unit disk, extended by the identity theorem.
 -/
 
 public section
@@ -81,22 +91,23 @@ open scoped Topology
 
 namespace Complex
 
-/-- The operator `ϑ + c`, `ϑ = z d/dz`: the function `z ↦ z g′(z) + c g(z)`. -/
+/-- The operator $`\vartheta + c`, $`\vartheta = z d/dz`: the function
+$`z \mapsto z g'(z) + c g(z)`. -/
 def thetaShift (c : ℂ) (g : ℂ → ℂ) : ℂ → ℂ := fun z => z * deriv g z + c * g z
 
-/-- The defining formula of `Complex.thetaShift`. -/
+/-- The defining formula of {name}`Complex.thetaShift`. -/
 theorem thetaShift_def (c : ℂ) (g : ℂ → ℂ) :
     thetaShift c g = fun z => z * deriv g z + c * g z :=
   (rfl)
 
-/-- The value of `(ϑ + c) g` at `z`: `z g′(z) + c g(z)`. -/
+/-- The value of $`(\vartheta + c) g` at {lean}`z`: $`z g'(z) + c g(z)`. -/
 @[simp]
 theorem thetaShift_apply (c : ℂ) (g : ℂ → ℂ) (z : ℂ) :
     thetaShift c g z = z * deriv g z + c * g z :=
   (rfl)
 
-/-- When there is at most one more upper than lower parameter, `𝐅(𝐚; 𝐛; ·)` is holomorphic on
-its domain. -/
+/-- When there is at most one more upper than lower parameter,
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is holomorphic on its domain. -/
 theorem analyticOnNhd_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) :
     AnalyticOnNhd ℂ (regularizedGeneralizedHypergeometric a b) (hgDomain a b) := by
@@ -107,8 +118,10 @@ theorem analyticOnNhd_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     exact (isPrincipalContinuation_regularizedGeneralizedHypergeometric h.le).differentiableOn
       |>.analyticOnNhd isOpen_setOf_one_sub_mem_slitPlane
 
-/-- **The derivative of `𝐅(𝐚; 𝐛; ·)`** on its domain, for all parameters with at most one more
-upper than lower parameter: `𝐅′(𝐚; 𝐛; z) = a₁ ⋯ a_p 𝐅(𝐚 + 1; 𝐛 + 1; z)`. -/
+/-- *The derivative of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)`* on its domain, for all
+parameters with at most one more upper than lower parameter:
+$`\mathbf{F}'(\mathbf{a}; \mathbf{b}; z) = a_1 \cdots a_p \mathbf{F}(\mathbf{a} + 1; \mathbf{b} + 1; z)`.
+-/
 theorem hasDerivAt_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) {z : ℂ} (hz : z ∈ hgDomain a b) :
     HasDerivAt (regularizedGeneralizedHypergeometric a b)
@@ -127,9 +140,11 @@ theorem hasDerivAt_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
       (regularizedGeneralizedHypergeometric_eventuallyEq hw).eq_of_nhds]
   exact (hA z hz).differentiableAt.hasDerivAt.congr_deriv (heq hz)
 
-/-- **DLMF 16.3.1** in regularized form: on the domain of `𝐅(𝐚; 𝐛; ·)`, for all parameters with
-at most one more upper than lower parameter,
-`dⁿ/dzⁿ 𝐅(𝐚; 𝐛; z) = (a₁)ₙ ⋯ (a_p)ₙ 𝐅(𝐚 + n; 𝐛 + n; z)`. -/
+/-- *DLMF 16.3.1* in regularized form: on the domain of
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)`, for all parameters with at most one more upper than
+lower parameter,
+$`\frac{d^n}{dz^n} \mathbf{F}(\mathbf{a}; \mathbf{b}; z) = (a_1)_n \cdots (a_p)_n \mathbf{F}(\mathbf{a} + n; \mathbf{b} + n; z)`.
+-/
 theorem iteratedDeriv_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) (n : ℕ) {z : ℂ} (hz : z ∈ hgDomain a b) :
     iteratedDeriv n (regularizedGeneralizedHypergeometric a b) z =
@@ -154,8 +169,10 @@ theorem iteratedDeriv_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
       simp only [ascPochhammer_succ_eval]
   simpa using htower hz
 
-/-- A first-order relation `(ϑ + c) 𝐅(𝐚; 𝐛; ·) = d 𝐅(𝐚′; 𝐛′; ·)` on the domain, from the relation
-`(n + c) cₙ = d c′ₙ` between the coefficients of Mathlib's series. -/
+/-- A first-order relation
+$`(\vartheta + c) \mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot) = d \mathbf{F}(\mathbf{a}'; \mathbf{b}'; \cdot)`
+on the domain, from the relation $`(n + c) c_n = d c'_n` between the coefficients of Mathlib's
+series. -/
 private theorem thetaShift_regularizedGeneralizedHypergeometric_of_coeff {a b a' b' : Multiset ℂ}
     (h : a.card ≤ b.card + 1) (ha : a'.card = a.card) (hb : b'.card = b.card) {c d : ℂ}
     (hcoeff : ∀ n : ℕ, (n + c) * regularizedHGFunCoeff a b n = d * regularizedHGFunCoeff a' b' n)
@@ -180,8 +197,10 @@ private theorem thetaShift_regularizedGeneralizedHypergeometric_of_coeff {a b a'
     (((hasSum_regularizedHGFun_of_card_le_add_one h' hw).mul_left d).congr_fun fun n => ?_)
   linear_combination w ^ n * hcoeff n
 
-/-- **The first-order relation in an upper parameter**: on the domain, for all parameters with at
-most one more upper than lower parameter, `(ϑ + a₀) 𝐅(a₀, 𝐚; 𝐛; z) = a₀ 𝐅(a₀ + 1, 𝐚; 𝐛; z)`. -/
+/-- *The first-order relation in an upper parameter*: on the domain, for all parameters with at most
+one more upper than lower parameter,
+$`(\vartheta + a_0) \mathbf{F}(a_0, \mathbf{a}; \mathbf{b}; z) = a_0 \mathbf{F}(a_0 + 1, \mathbf{a}; \mathbf{b}; z)`.
+-/
 theorem thetaShift_regularizedGeneralizedHypergeometric_top {a₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card) {z : ℂ} (hz : z ∈ hgDomain (a₀ ::ₘ a) b) :
     thetaShift a₀ (regularizedGeneralizedHypergeometric (a₀ ::ₘ a) b) z =
@@ -189,8 +208,10 @@ theorem thetaShift_regularizedGeneralizedHypergeometric_top {a₀ : ℂ} {a b : 
   exact thetaShift_regularizedGeneralizedHypergeometric_of_coeff (by simpa using h) (by simp) rfl
     (mul_regularizedHGFunCoeff_cons_left a₀ a b) hz
 
-/-- **The first-order relation in a lower parameter**: on the domain, for all parameters with at
-most one more upper than lower parameter, `(ϑ + b₀ - 1) 𝐅(𝐚; b₀, 𝐛; z) = 𝐅(𝐚; b₀ - 1, 𝐛; z)`. -/
+/-- *The first-order relation in a lower parameter*: on the domain, for all parameters with at most
+one more upper than lower parameter,
+$`(\vartheta + b_0 - 1) \mathbf{F}(\mathbf{a}; b_0, \mathbf{b}; z) = \mathbf{F}(\mathbf{a}; b_0 - 1, \mathbf{b}; z)`.
+-/
 theorem thetaShift_regularizedGeneralizedHypergeometric_bottom {b₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 2) {z : ℂ} (hz : z ∈ hgDomain a (b₀ ::ₘ b)) :
     thetaShift (b₀ - 1) (regularizedGeneralizedHypergeometric a (b₀ ::ₘ b)) z =
@@ -202,9 +223,10 @@ theorem thetaShift_regularizedGeneralizedHypergeometric_bottom {b₀ : ℂ} {a b
     (Multiset.mem_cons_self b₀ b), Multiset.erase_cons_head]
   ring
 
-/-- The derivative of `z^{γ-1} 𝐅(𝐚; γ, 𝐛; z)` on the slit plane and the domain:
-`d/dz (z^{γ-1} 𝐅(𝐚; γ, 𝐛; z)) = z^{γ-2} 𝐅(𝐚; γ - 1, 𝐛; z)`, for all parameters with at most one
-more upper than lower parameter. -/
+/-- The derivative of $`z^{\gamma-1} \mathbf{F}(\mathbf{a}; \gamma, \mathbf{b}; z)` on the slit
+plane and the domain:
+$`\frac{d}{dz} \left(z^{\gamma-1} \mathbf{F}(\mathbf{a}; \gamma, \mathbf{b}; z)\right) = z^{\gamma-2} \mathbf{F}(\mathbf{a}; \gamma - 1, \mathbf{b}; z)`,
+for all parameters with at most one more upper than lower parameter. -/
 theorem hasDerivAt_cpow_mul_regularizedGeneralizedHypergeometric {γ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 2) {z : ℂ} (hz : z ∈ slitPlane) (hz' : z ∈ hgDomain a (γ ::ₘ b)) :
     HasDerivAt (fun w => w ^ (γ - 1) * regularizedGeneralizedHypergeometric a (γ ::ₘ b) w)
@@ -221,9 +243,10 @@ theorem hasDerivAt_cpow_mul_regularizedGeneralizedHypergeometric {γ : ℂ} {a b
   rw [id, hq, ← hθ]
   ring
 
-/-- **DLMF 16.3.4** in regularized form: on the slit plane and the domain, for all parameters with
-at most one more upper than lower parameter,
-`dⁿ/dzⁿ (z^{γ-1} 𝐅(𝐚; γ, 𝐛; z)) = z^{γ-n-1} 𝐅(𝐚; γ - n, 𝐛; z)`. -/
+/-- *DLMF 16.3.4* in regularized form: on the slit plane and the domain, for all parameters with at
+most one more upper than lower parameter,
+$`\frac{d^n}{dz^n} \left(z^{\gamma-1} \mathbf{F}(\mathbf{a}; \gamma, \mathbf{b}; z)\right) = z^{\gamma-n-1} \mathbf{F}(\mathbf{a}; \gamma - n, \mathbf{b}; z)`.
+-/
 theorem iteratedDeriv_cpow_mul_16_3_4 {γ : ℂ} {a b : Multiset ℂ} (h : a.card ≤ b.card + 2)
     (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) (hz' : z ∈ hgDomain a (γ ::ₘ b)) :
     iteratedDeriv n (fun w => w ^ (γ - 1) * regularizedGeneralizedHypergeometric a (γ ::ₘ b) w) z =

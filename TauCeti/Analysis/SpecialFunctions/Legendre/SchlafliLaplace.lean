@@ -13,45 +13,52 @@ import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.MeasureTheory.Integral.OddSymmetric
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schläfli's and Laplace's integrals for the Legendre polynomials
 
-The Legendre polynomial `Pₙ(z)` is Mathlib's shifted Legendre polynomial
-`Polynomial.shiftedLegendre n`, mapped to `ℂ` and evaluated at `(1 - z)/2`. Rodrigues' formula
-`(d/dz)ⁿ (z² - 1)ⁿ = 2ⁿ n! Pₙ(z)` (`Polynomial.iterate_derivative_X_sq_sub_one_pow`) and Cauchy's
-integral formula for derivatives give Schläfli's integral over every circle about `z`. On the
-circle of radius `|z² - 1|^{1/2}` it becomes Laplace's integral, which bounds `Pₙ` on `[-1, 1]`.
+The Legendre polynomial $`P_n(z)` is Mathlib's shifted Legendre polynomial
+{forward_lean}`Polynomial.shiftedLegendre n`, mapped to $`\mathbb{C}` and evaluated at $`(1 - z)/2`.
+Rodrigues' formula $`(d/dz)^n (z^2 - 1)^n = 2^n n! P_n(z)`
+({name}`Polynomial.iterate_derivative_X_sq_sub_one_pow`) and Cauchy's integral formula for
+derivatives give Schläfli's integral over every circle about $`z`. On the circle of radius
+$`|z^2 - 1|^{1/2}` it becomes Laplace's integral, which bounds $`P_n` on $`[-1, 1]`.
 
 ## Main results
 
-* `Complex.iteratedDeriv_sq_sub_one_pow`: `(d/dz)ⁿ (z² - 1)ⁿ = 2ⁿ n! Pₙ(z)` for every `z : ℂ`.
-* `Complex.legP_eq_circleIntegral`: **Schläfli's integral** (DLMF 14.12.8 at `m = 0`),
-  `∮_{|t - z| = r} (t² - 1)ⁿ / (2ⁿ (t - z)ⁿ⁺¹) dt = 2πi Pₙ(z)` for `r > 0`.
-* `Complex.legP_eq_inv_pi_mul_integral`: **Laplace's integral** (DLMF 14.12.7 at `m = 0`),
-  `Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ` for every `z : ℂ` and either square root `w` of `z² - 1`.
-* `Complex.norm_legP_le_one`: `|Pₙ(x)| ≤ 1` for `-1 ≤ x ≤ 1` (Temme (6.52)).
-* `Real.abs_legP_le_one`: the same bound in real arithmetic.
+* {forward}`Complex.iteratedDeriv_sq_sub_one_pow`: $`(d/dz)^n (z^2 - 1)^n = 2^n n! P_n(z)` for every
+  $`z : \mathbb{C}`.
+* {forward}`Complex.legP_eq_circleIntegral`: *Schläfli's integral* (DLMF 14.12.8 at $`m = 0`),
+  `∮_{|t - z| = r} (t² - 1)ⁿ / (2ⁿ (t - z)ⁿ⁺¹) dt = 2πi Pₙ(z)` for $`r > 0`.
+* {forward}`Complex.legP_eq_inv_pi_mul_integral`: *Laplace's integral* (DLMF 14.12.7 at $`m = 0`),
+  `Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ` for every $`z : \mathbb{C}` and either square root $`w` of
+  $`z^2 - 1`.
+* {forward}`Complex.norm_legP_le_one`: $`|P_n(x)| \le 1` for $`-1 \le x \le 1` (Temme (6.52)).
+* {forward}`Real.abs_legP_le_one`: the same bound in real arithmetic.
 
-In the theorem names, `legP` stands for `Pₙ(z)`, that is, for the evaluation
-`((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2)` displayed in the statements;
-it is not a separate definition. In the `Real` namespace, `legP` stands for the real evaluation
-`((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)`, which `Complex.ofReal_legP`
-in `TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre` relates to the complex one.
+In the theorem names, `legP` stands for $`P_n(z)`, that is, for the evaluation
+`((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2)` displayed in the statements; it
+is not a separate definition. In the {name}`Real` namespace, `legP` stands for the real evaluation
+`((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)`, which
+{name}`Complex.ofReal_legP` in {module}`TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre` relates
+to the complex one.
 
 ## Attribution
 
 Adapted from lean-DLMF, `DLMF/OrthogonalPolynomials/LegendreComplexLaplace.lean`
 (`iteratedDeriv_legendreRodrigues_numerator`, `legendrePolynomialP_eq_circleIntegral`) and
 `DLMF/OrthogonalPolynomials/Legendre.lean` (`norm_legendrePolynomialP_le_one`), rewritten for
-Mathlib's `Polynomial.shiftedLegendre`. lean-DLMF proves Laplace's integral by the three-term
+Mathlib's {name}`Polynomial.shiftedLegendre`. lean-DLMF proves Laplace's integral by the three-term
 recurrence; here it follows from Schläfli's integral, as in Whittaker–Watson §15·23.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §§15·12, 15·23.
-* N. M. Temme, *Special Functions*, (6.49), (6.50), (6.52).
-* DLMF, *NIST Digital Library of Mathematical Functions*, 14.7.13, 14.12.7, 14.12.8.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §§15·12, 15·23.
+* N. M. Temme, _Special Functions_, (6.49), (6.50), (6.52).
+* DLMF, _NIST Digital Library of Mathematical Functions_, 14.7.13, 14.12.7, 14.12.8.
 -/
 
 public section
@@ -62,7 +69,8 @@ open scoped Real
 namespace Complex
 
 /-- Rodrigues' formula for the Legendre polynomial in the complex variable:
-`(d/dz)ⁿ (z² - 1)ⁿ = 2ⁿ n! Pₙ(z)`, with `Pₙ(z)` the shifted Legendre polynomial at `(1 - z)/2`. -/
+$`(d/dz)^n (z^2 - 1)^n = 2^n n! P_n(z)`, with $`P_n(z)` the shifted Legendre polynomial at
+$`(1 - z)/2`. -/
 theorem iteratedDeriv_sq_sub_one_pow (n : ℕ) (z : ℂ) :
     iteratedDeriv n (fun t : ℂ => (t ^ 2 - 1) ^ n) z =
       2 ^ n * n.factorial * ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) := by
@@ -71,8 +79,8 @@ theorem iteratedDeriv_sq_sub_one_pow (n : ℕ) (z : ℂ) :
   rw [h, iterate_derivative_X_sq_sub_one_pow]
   simp [div_eq_inv_mul]
 
-/-- **Schläfli's integral** for the Legendre polynomial (DLMF 14.12.8 at `m = 0`): for every
-circle about `z`, `∮ (t² - 1)ⁿ / (2ⁿ (t - z)ⁿ⁺¹) dt = 2πi Pₙ(z)`. -/
+/-- *Schläfli's integral* for the Legendre polynomial (DLMF 14.12.8 at $`m = 0`): for every
+circle about {lean}`z`, `∮ (t² - 1)ⁿ / (2ⁿ (t - z)ⁿ⁺¹) dt = 2πi Pₙ(z)`. -/
 theorem legP_eq_circleIntegral (n : ℕ) (z : ℂ) {r : ℝ} (hr : 0 < r) :
     (∮ t in C(z, r), (t ^ 2 - 1) ^ n / (2 ^ n * (t - z) ^ (n + 1))) =
       2 * π * I * ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) := by
@@ -88,8 +96,8 @@ theorem legP_eq_circleIntegral (n : ℕ) (z : ℂ) {r : ℝ} (hr : 0 < r) :
     smul_eq_mul]
   field_simp
 
-/-- On the circle `t = z + w e^{iψ}` the integrand of Schläfli's integral is `i (z + w cos ψ)ⁿ`
-times the length element `dψ`, when `w² = z² - 1`. -/
+/-- On the circle `t = z + w e^{iψ}` the integrand of Schläfli's integral is
+$`i (z + w \cos \psi)^n` times the length element `dψ`, when $`w^2 = z^2 - 1`. -/
 private theorem schlafli_integrand_eq (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z ^ 2 - 1) (hw₀ : w ≠ 0)
     (ψ : ℝ) :
     (w * exp (ψ * I) * I) * (((z + w * exp (ψ * I)) ^ 2 - 1) ^ n /
@@ -106,8 +114,8 @@ private theorem schlafli_integrand_eq (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z ^ 2 
   field_simp
   ring
 
-/-- On the circle of radius `|w|` about `z`, with `w² = z² - 1` and `w ≠ 0`, Schläfli's integral is
-`2i ∫₀^π (z + w cos φ)ⁿ dφ`. -/
+/-- On the circle of radius $`|w|` about {lean}`z`, with $`w^2 = z^2 - 1` and $`w \ne 0`, Schläfli's
+integral is `2i ∫₀^π (z + w cos φ)ⁿ dφ`. -/
 private theorem circleIntegral_schlafli_eq (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z ^ 2 - 1)
     (hw₀ : w ≠ 0) :
     (∮ t in C(z, ‖w‖), (t ^ 2 - 1) ^ n / (2 ^ n * (t - z) ^ (n + 1))) =
@@ -135,8 +143,9 @@ private theorem circleIntegral_schlafli_eq (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z
   push_cast
   ring
 
-/-- **Laplace's integral** for the Legendre polynomial (DLMF 14.12.7 at `m = 0`): for every
-`z : ℂ` and either square root `w` of `z² - 1`, `Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ`. -/
+/-- *Laplace's integral* for the Legendre polynomial (DLMF 14.12.7 at $`m = 0`): for every
+$`z : \mathbb{C}` and either square root {lean}`w` of $`z^2 - 1`,
+`Pₙ(z) = π⁻¹ ∫₀^π (z + w cos φ)ⁿ dφ`. -/
 theorem legP_eq_inv_pi_mul_integral (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z ^ 2 - 1) :
     ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) =
       (π : ℂ)⁻¹ * ∫ φ in (0 : ℝ)..π, (z + w * Real.cos φ) ^ n := by
@@ -150,7 +159,7 @@ theorem legP_eq_inv_pi_mul_integral (n : ℕ) {z w : ℂ} (hw : w ^ 2 = z ^ 2 - 
     refine mul_left_cancel₀ (by simp : (2 * I : ℂ) ≠ 0) ?_
     linear_combination -h
 
-/-- **The bound** `|Pₙ(x)| ≤ 1` for `-1 ≤ x ≤ 1` (Temme (6.52)). -/
+/-- *The bound* $`|P_n(x)| \le 1` for $`-1 \le x \le 1` (Temme (6.52)). -/
 theorem norm_legP_le_one (n : ℕ) {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : x ≤ 1) :
     ‖((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - (x : ℂ)) / 2)‖ ≤ 1 := by
   set s := Real.sqrt (1 - x ^ 2)
@@ -179,7 +188,7 @@ end Complex
 
 namespace Real
 
-/-- **The bound** `|Pₙ(x)| ≤ 1` for `-1 ≤ x ≤ 1` (Temme (6.52)), in real arithmetic. -/
+/-- *The bound* $`|P_n(x)| \le 1` for $`-1 \le x \le 1` (Temme (6.52)), in real arithmetic. -/
 theorem abs_legP_le_one (n : ℕ) {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : x ≤ 1) :
     |((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)| ≤ 1 := by
   rw [← Real.norm_eq_abs, ← Complex.norm_real, Complex.ofReal_legP]

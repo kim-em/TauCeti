@@ -11,11 +11,13 @@ public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 import TauCeti.Analysis.OrthogonalPolynomials.Gaussian
 import TauCeti.Analysis.OrthogonalPolynomials.Zeros
 
+set_option doc.verso true
+
 /-!
 # Zeros of the Hermite polynomials
 
 Mathlib's probabilists' Hermite polynomials are monic for the standard Gaussian
-measure. Their roots in `ℝ` therefore give distinct Gauss–Hermite nodes for this
+measure. Their roots in $`\mathbb{R}` therefore give distinct Gauss–Hermite nodes for this
 normalization (DLMF §§18.2(vi), 18.3).
 -/
 
@@ -25,8 +27,8 @@ open TauCeti.OrthogonalPolynomials
 
 namespace Polynomial
 
-/-- The probabilists' Hermite polynomial `Heₙ`, mapped from `ℤ[X]` to `ℝ[X]`, has
-`n` simple real roots. -/
+/-- The probabilists' Hermite polynomial $`\operatorname{He}_n`, mapped from $`\mathbb{Z}[X]` to
+$`\mathbb{R}[X]`, has {lean}`n` simple real roots. -/
 theorem roots_hermite (n : ℕ) :
     ((hermite n).map (Int.castRingHom ℝ)).roots.Nodup ∧
       ((hermite n).map (Int.castRingHom ℝ)).roots.card = n := by

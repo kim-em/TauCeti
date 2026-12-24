@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # A lower bound for logarithmically weighted integrals
 
-For a nonnegative density bounded by `M` and a weight bounded below by `log |x| - C`,
-the weighted integral is at least `(log K - C)` times the mass minus `2 K M`.
-Indeed, only `[-K,K]` can contribute to the loss, and the integral there of
-`log K - log |x|` is exactly `2 K`. This gives a lower bound for logarithmic
+For a nonnegative density bounded by $`M` and a weight bounded below by $`\log |x| - C`,
+the weighted integral is at least $`(\log K - C)` times the mass minus $`2 K M`.
+Indeed, only $`[-K,K]` can contribute to the loss, and the integral there of
+$`\log K - \log |x|` is exactly $`2 K`. This gives a lower bound for logarithmic
 moments of densities with known mass and pointwise bound.
 -/
 
@@ -26,7 +28,7 @@ open intervalIntegral (intervalIntegrable_log')
 namespace TauCeti
 
 /-- A lower bound for a weighted integral in terms of the mass and an upper bound of
-its density, when the weight dominates `log |x| - C` almost everywhere. -/
+its density, when the weight dominates $`\log |x| - C` almost everywhere. -/
 theorem log_sub_mul_integral_sub_le_integral_mul {w f : ℝ → ℝ} {C M K : ℝ} (hK : 0 < K)
     (hw : ∀ᵐ x, log |x| - C ≤ w x) (hb : ∀ᵐ x, f x ∈ Icc 0 M)
     (hf : Integrable f) (hwf : Integrable fun x ↦ w x * f x) :

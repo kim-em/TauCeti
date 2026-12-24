@@ -9,37 +9,48 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ladder relations for the Hermite functions
 
-This file adds the **ladder relations** to the Hermite function object API
-(`TauCeti.hermiteFunction`, `ψₙ(x) = Hₙ(x√2) exp(-x²/2) / √(n!√π)`).
+This file adds the *ladder relations* to the Hermite function object API
+({name}`TauCeti.hermiteFunction`, $`\psi_n(x) = H_n(x\sqrt{2}) \exp(-x^2/2) / \sqrt{n!\sqrt{\pi}}`).
 
-The two relations expose how the position operator `x·` and the derivative `d/dx` shift the Hermite
-index:
+The two relations expose how the position operator $`x\cdot` and the derivative $`d/dx` shift the
+Hermite index:
 
-* `TauCeti.mul_hermiteFunction` — `x·ψₙ = √((n+1)/2)·ψ_{n+1} + √(n/2)·ψ_{n-1}`;
-* `TauCeti.hasDerivAt_hermiteFunction` (and its `deriv` form `TauCeti.deriv_hermiteFunction`) —
-  `ψₙ' = √(n/2)·ψ_{n-1} - √((n+1)/2)·ψ_{n+1}`.
+* {forward}`TauCeti.mul_hermiteFunction` —
+  $`x\cdot\psi_n = \sqrt{(n+1)/2}\cdot\psi_{n+1} + \sqrt{n/2}\cdot\psi_{n-1}`;
+* {forward}`TauCeti.hasDerivAt_hermiteFunction` (and its {name}`deriv` form
+  {forward}`TauCeti.deriv_hermiteFunction`) —
+  $`\psi_n' = \sqrt{n/2}\cdot\psi_{n-1} - \sqrt{(n+1)/2}\cdot\psi_{n+1}`.
 
 Adding and subtracting them yields the annihilation/creation identities for the ladder operators
-`a = (x + d/dx)/√2` and `a† = (x - d/dx)/√2`:
+$`a = (x + d/dx)/\sqrt{2}` and $`a^\dagger = (x - d/dx)/\sqrt{2}`:
 
-* `TauCeti.mul_add_deriv_hermiteFunction` — `x·ψₙ + ψₙ' = √(2n)·ψ_{n-1}` (the annihilation
-  identity, `a ψₙ = √n ψ_{n-1}`);
-* `TauCeti.mul_sub_deriv_hermiteFunction` — `x·ψₙ - ψₙ' = √(2(n+1))·ψ_{n+1}` (the creation
-  identity, `a† ψₙ = √(n+1) ψ_{n+1}`).
+* {forward}`TauCeti.mul_add_deriv_hermiteFunction` —
+  $`x\cdot\psi_n + \psi_n' = \sqrt{2n}\cdot\psi_{n-1}` (the annihilation identity,
+  $`a \psi_n = \sqrt{n} \psi_{n-1}`);
+* {forward}`TauCeti.mul_sub_deriv_hermiteFunction` —
+  $`x\cdot\psi_n - \psi_n' = \sqrt{2(n+1)}\cdot\psi_{n+1}` (the creation identity,
+  $`a^\dagger \psi_n = \sqrt{n+1} \psi_{n+1}`).
 
 All four relations are stated purely pointwise, with no integration involved; the Schwartz-space
-ladder operators `TauCeti.hermiteAnnihilationCLM` and `TauCeti.hermiteCreationCLM` reuse them.
+ladder operators
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.Operator")}`TauCeti.hermiteAnnihilationCLM`
+and
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.Operator")}`TauCeti.hermiteCreationCLM`
+reuse them.
 
-The `n = 0` boundary is covered by the `√(n/2) = 0` coefficient, which annihilates the (Nat-clamped)
-`ψ_{n-1}` term, so the relations hold uniformly for all `n : ℕ`.
+The $`n = 0` boundary is covered by the $`\sqrt{n/2} = 0` coefficient, which annihilates the
+(Nat-clamped) $`\psi_{n-1}` term, so the relations hold uniformly for all $`n : \mathbb{N}`.
 
-Summed over `k < n`, the position relation telescopes to the **Christoffel–Darboux formula**
-`TauCeti.sub_mul_sum_hermiteFunction_mul`:
-`(x - y) ∑_{k<n} ψₖ(x) ψₖ(y) = √(n/2) (ψₙ(x) ψ_{n-1}(y) - ψ_{n-1}(x) ψₙ(y))`.
+Summed over $`k < n`, the position relation telescopes to the *Christoffel–Darboux formula*
+{forward}`TauCeti.sub_mul_sum_hermiteFunction_mul`:
+$`(x - y) \sum_{k<n} \psi_k(x) \psi_k(y) = \sqrt{n/2} (\psi_n(x) \psi_{n-1}(y) - \psi_{n-1}(x) \psi_n(y))`.
 -/
 
 public section
@@ -48,7 +59,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The Hermite normalization `√(n!·√π)` at successor index: `√((n+1)!·√π) = √(n+1)·√(n!·√π)`. -/
+/-- The Hermite normalization $`\sqrt{n!\cdot\sqrt{\pi}}` at successor index:
+$`\sqrt{(n+1)!\cdot\sqrt{\pi}} = \sqrt{n+1}\cdot\sqrt{n!\cdot\sqrt{\pi}}`. -/
 private lemma normFactor_succ (n : ℕ) :
     Real.sqrt (((n + 1).factorial : ℝ) * Real.sqrt Real.pi)
       = Real.sqrt (n + 1) * Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi) := by
@@ -58,22 +70,24 @@ private lemma normFactor_succ (n : ℕ) :
   push_cast
   ring
 
-/-- `√4 = 2`, used to split the square factor out of `√(2k)`. -/
+/-- $`\sqrt{4} = 2`, used to split the square factor out of $`\sqrt{2k}`. -/
 private lemma sqrt_four : Real.sqrt 4 = 2 := by
   calc
     Real.sqrt 4 = Real.sqrt (2 ^ 2 : ℝ) := by norm_num
     _ = 2 := Real.sqrt_sq (by norm_num)
 
-/-- `2·√(k/2) = √(2k)`: the coefficient identity behind the ladder-operator normalizations.
-Regroup `2·k = 4·(k/2)` so the square factor `√4 = 2` splits off `√(k/2)`. -/
+/-- $`2\cdot\sqrt{k/2} = \sqrt{2k}`: the coefficient identity behind the ladder-operator
+normalizations. Regroup $`2\cdot k = 4\cdot(k/2)` so the square factor $`\sqrt{4} = 2` splits off
+$`\sqrt{k/2}`. -/
 private lemma two_mul_sqrt_half (k : ℝ) : 2 * Real.sqrt (k / 2) = Real.sqrt (2 * k) :=
   calc 2 * Real.sqrt (k / 2)
       = Real.sqrt 4 * Real.sqrt (k / 2) := by rw [sqrt_four]
     _ = Real.sqrt (4 * (k / 2)) := (Real.sqrt_mul (by norm_num) _).symm
     _ = Real.sqrt (2 * k) := by congr 1; ring
 
-/-- `√(1/2)·√2 = 1`: the coefficient collapsing the `n = 0` boundary of the ladder relations, where
-the `√((n+1)/2) = √(1/2)` prefactor meets the `√2` from the `x√2` argument of `H₀`. -/
+/-- $`\sqrt{1/2}\cdot\sqrt{2} = 1`: the coefficient collapsing the $`n = 0` boundary of the ladder
+relations, where the {forward_lean}`√((n+1)/2) = √(1/2)` prefactor meets the $`\sqrt{2}` from the
+$`x\sqrt{2}` argument of $`H_0`. -/
 private lemma sqrt_half_mul_sqrt_two : Real.sqrt (1 / 2) * Real.sqrt 2 = 1 := by
   calc
     Real.sqrt (1 / 2) * Real.sqrt 2 = Real.sqrt ((1 : ℝ) / 2 * 2) :=
@@ -82,10 +96,11 @@ private lemma sqrt_half_mul_sqrt_two : Real.sqrt (1 / 2) * Real.sqrt 2 = 1 := by
     _ = 1 := Real.sqrt_one
 
 /-- The Gaussian-weighted derivative factor produces the lower Hermite mode:
-`H'ₙ(x√2)·√2·e^{-x²/2} / √(n!√π) = √(2n)·ψ_{n-1}(x)`. This isolates the normalization bookkeeping
-that the derivative ladder relation shares with nothing else: it turns the `d/dx` of the polynomial
-part into a clean multiple of `ψ_{n-1}`, so `hasDerivAt_hermiteFunction` reduces to
-`mul_hermiteFunction` by pure algebra. At `n = 0` both sides vanish. -/
+$`H'_n(x\sqrt{2})\cdot\sqrt{2}\cdot e^{-x^2/2} / \sqrt{n!\sqrt{\pi}} = \sqrt{2n}\cdot\psi_{n-1}(x)`.
+This isolates the normalization bookkeeping that the derivative ladder relation shares with nothing
+else: it turns the $`d/dx` of the polynomial part into a clean multiple of $`\psi_{n-1}`, so
+{forward}`hasDerivAt_hermiteFunction` reduces to {forward}`mul_hermiteFunction` by pure algebra. At
+$`n = 0` both sides vanish. -/
 private lemma sqrt_two_mul_aeval_derivative_hermite (n : ℕ) (x : ℝ) :
     aeval (x * Real.sqrt 2) (derivative (hermite n)) * Real.sqrt 2 * Real.exp (-(x ^ 2 / 2))
         / Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi)
@@ -108,8 +123,8 @@ private lemma sqrt_two_mul_aeval_derivative_hermite (n : ℕ) (x : ℝ) :
     field_simp
     linear_combination (-(e * aeval (x * Real.sqrt 2) (hermite m))) * hsq
 
-/-- **Position ladder relation.** Multiplying `ψₙ` by `x` mixes the neighbouring modes:
-`x·ψₙ = √((n+1)/2)·ψ_{n+1} + √(n/2)·ψ_{n-1}`. -/
+/-- *Position ladder relation.* Multiplying $`\psi_n` by {lean}`x` mixes the neighbouring modes:
+$`x\cdot\psi_n = \sqrt{(n+1)/2}\cdot\psi_{n+1} + \sqrt{n/2}\cdot\psi_{n-1}`. -/
 @[grind =]
 theorem mul_hermiteFunction (n : ℕ) (x : ℝ) :
     x * hermiteFunction n x =
@@ -145,8 +160,8 @@ theorem mul_hermiteFunction (n : ℕ) (x : ℝ) :
     push_cast
     linear_combination e * hrec - e * aeval (x * Real.sqrt 2) (hermite m) * hsq
 
-/-- **Derivative ladder relation.** Differentiating `ψₙ` mixes the neighbouring modes:
-`ψₙ' = √(n/2)·ψ_{n-1} - √((n+1)/2)·ψ_{n+1}`. -/
+/-- *Derivative ladder relation.* Differentiating $`\psi_n` mixes the neighbouring modes:
+$`\psi_n' = \sqrt{n/2}\cdot\psi_{n-1} - \sqrt{(n+1)/2}\cdot\psi_{n+1}`. -/
 theorem hasDerivAt_hermiteFunction (n : ℕ) (x : ℝ) :
     HasDerivAt (hermiteFunction n)
       (Real.sqrt ((n : ℝ) / 2) * hermiteFunction (n - 1) x
@@ -180,7 +195,7 @@ theorem hasDerivAt_hermiteFunction (n : ℕ) (x : ℝ) :
   rw [hfun]
   exact key ▸ (hP.mul hE).div_const (Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi))
 
-/-- The `deriv` form of `hasDerivAt_hermiteFunction`. -/
+/-- The {name}`deriv` form of {name}`hasDerivAt_hermiteFunction`. -/
 @[simp, grind =]
 theorem deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     deriv (hermiteFunction n) x =
@@ -188,8 +203,9 @@ theorem deriv_hermiteFunction (n : ℕ) (x : ℝ) :
         - Real.sqrt (((n : ℝ) + 1) / 2) * hermiteFunction (n + 1) x :=
   (hasDerivAt_hermiteFunction n x).deriv
 
-/-- **Annihilation identity.** The combination `x·ψₙ + ψₙ' = √(2n)·ψ_{n-1}`; this is the ladder
-operator `a = (x + d/dx)/√2` acting as `a ψₙ = √n·ψ_{n-1}`. -/
+/-- *Annihilation identity.* The combination $`x\cdot\psi_n + \psi_n' = \sqrt{2n}\cdot\psi_{n-1}`;
+this is the ladder operator $`a = (x + d/dx)/\sqrt{2}` acting as
+$`a \psi_n = \sqrt{n}\cdot\psi_{n-1}`. -/
 @[grind =]
 theorem mul_add_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     x * hermiteFunction n x + deriv (hermiteFunction n) x
@@ -197,8 +213,9 @@ theorem mul_add_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
   rw [mul_hermiteFunction, deriv_hermiteFunction, ← two_mul_sqrt_half (n : ℝ)]
   ring
 
-/-- **Creation identity.** The combination `x·ψₙ - ψₙ' = √(2(n+1))·ψ_{n+1}`; this is the ladder
-operator `a† = (x - d/dx)/√2` acting as `a† ψₙ = √(n+1)·ψ_{n+1}`. -/
+/-- *Creation identity.* The combination $`x\cdot\psi_n - \psi_n' = \sqrt{2(n+1)}\cdot\psi_{n+1}`;
+this is the ladder operator $`a^\dagger = (x - d/dx)/\sqrt{2}` acting as
+$`a^\dagger \psi_n = \sqrt{n+1}\cdot\psi_{n+1}`. -/
 @[grind =]
 theorem mul_sub_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     x * hermiteFunction n x - deriv (hermiteFunction n) x
@@ -206,8 +223,10 @@ theorem mul_sub_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
   rw [mul_hermiteFunction, deriv_hermiteFunction, ← two_mul_sqrt_half ((n : ℝ) + 1)]
   ring
 
-/-- **The Christoffel–Darboux formula for the Hermite functions** (Anderson–Guionnet–Zeitouni,
-Lemma 3.2.7): `(x - y) ∑_{k<n} ψₖ(x) ψₖ(y) = √(n / 2) (ψₙ(x) ψ_{n-1}(y) - ψ_{n-1}(x) ψₙ(y))`. -/
+/-- *The Christoffel–Darboux formula for the Hermite functions* (Anderson–Guionnet–Zeitouni, Lemma
+3.2.7):
+$`(x - y) \sum_{k<n} \psi_k(x) \psi_k(y) = \sqrt{n / 2} (\psi_n(x) \psi_{n-1}(y) - \psi_{n-1}(x) \psi_n(y))`.
+-/
 theorem sub_mul_sum_hermiteFunction_mul (n : ℕ) (x y : ℝ) :
     (x - y) * ∑ k ∈ Finset.range n, hermiteFunction k x * hermiteFunction k y =
       Real.sqrt ((n : ℝ) / 2) * (hermiteFunction n x * hermiteFunction (n - 1) y -

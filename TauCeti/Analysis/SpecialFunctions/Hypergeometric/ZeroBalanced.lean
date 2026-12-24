@@ -17,66 +17,75 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import TauCeti.Analysis.SpecialFunctions.Gamma.SectorialDigamma
 import TauCeti.Analysis.SpecialFunctions.Gamma.SpecialValues
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-balanced logarithmic hypergeometric series
 
-For the zero-balanced parameters `(a, a; 2a)`, where `c - a - b = 0`, the Gauss function
-`₂F₁(a, a; 2a; z)` has a logarithmic singularity at `z = 1`. Writing `z = 1 - x`, its analytic
-continuation near `x = 0` is (DLMF 15.8.10 at `m = 0`, `b = a`)
+For the zero-balanced parameters $`(a, a; 2a)`, where $`c - a - b = 0`, the Gauss function
+$`{}_2F_1(a, a; 2a; z)` has a logarithmic singularity at $`z = 1`. Writing $`z = 1 - x`, its
+analytic continuation near $`x = 0` is (DLMF 15.8.10 at $`m = 0`, $`b = a`)
 
-`₂F₁(a, a; 2a; 1 - x) = Γ(2a) / Γ(a)² ∑ₖ (a)ₖ² / (k!)² xᵏ (-log x + 2 (ψ(k + 1) - ψ(k + a)))`,
+$`{}_2F_1(a, a; 2a; 1 - x) = \Gamma(2a) / \Gamma(a)^2 \sum_k (a)_k^2 / (k!)^2 x^k (-\log x + 2 (\psi(k + 1) - \psi(k + a)))`,
 
-with `ψ` the digamma function, whenever `2a` is not a nonpositive integer. This file defines the
-right-hand side with the principal logarithm, as `TauCeti.zeroBalancedSeries a x`, with `k`-th term
-`TauCeti.zeroBalancedTerm a x k`, and develops its analytic properties for every complex `a`.
-Outside the unit disc the sum is a junk value. The identity with the native Gauss series itself is
-not proved in this file.
+with $`\psi` the digamma function, whenever $`2a` is not a nonpositive integer. This file defines
+the right-hand side with the principal logarithm, as {forward_lean}`TauCeti.zeroBalancedSeries a x`,
+with $`k`-th term {forward_lean}`TauCeti.zeroBalancedTerm a x k`, and develops its analytic
+properties for every complex $`a`. Outside the unit disc the sum is a junk value. The identity with
+the native Gauss series itself is not proved in this file.
 
 Inside the unit disc the series converges, and it splits as
-`Γ(2a) / Γ(a)² (-log x · ₂F₁(a, a; 1; x) + ∑ₖ (a)ₖ² / (k!)² · 2 (ψ(k + 1) - ψ(k + a)) xᵏ)`.
-The second series has radius of convergence at least `1`, because `ψ(k + 1) - ψ(k + a)` grows at
-most linearly in `k`. Hence the zero-balanced series is analytic on the unit disc slit along the
-closed negative real axis, where the principal logarithm is analytic. Its `k = 0` term is
-`-log x - 2γ - 2ψ(a)`, by `ψ(1) = -γ`, and after removing the logarithmic singularity
-`-Γ(2a) / Γ(a)² · log x`, the series tends to `Γ(2a) / Γ(a)² (-2γ - 2ψ(a))` at `x = 0`. These
-are the analytic facts against which the native series `₂F₁(a, a; 2a; 1 - x)` is matched near
-`x = 0`, and from which the cusp asymptotics of ratios of zero-balanced series are read off.
+$`\Gamma(2a) / \Gamma(a)^2 (-\log x \cdot {}_2F_1(a, a; 1; x) + \sum_k (a)_k^2 / (k!)^2 \cdot 2 (\psi(k + 1) - \psi(k + a)) x^k)`.
+The second series has radius of convergence at least $`1`, because $`\psi(k + 1) - \psi(k + a)`
+grows at most linearly in $`k`. Hence the zero-balanced series is analytic on the unit disc slit
+along the closed negative real axis, where the principal logarithm is analytic. Its $`k = 0` term is
+$`-\log x - 2\gamma - 2\psi(a)`, by $`\psi(1) = -\gamma`, and after removing the logarithmic
+singularity $`-\Gamma(2a) / \Gamma(a)^2 \cdot \log x`, the series tends to
+$`\Gamma(2a) / \Gamma(a)^2 (-2\gamma - 2\psi(a))` at $`x = 0`. These are the analytic facts against
+which the native series $`{}_2F_1(a, a; 2a; 1 - x)` is matched near $`x = 0`, and from which the
+cusp asymptotics of ratios of zero-balanced series are read off.
 
-For those asymptotics the terms of index `k ≥ 1` are bounded uniformly in a real parameter
-`a ∈ [0, 1]`. There `|(a)ₖ / k!| ≤ 1` and `0 ≤ ψ(k + 1) - ψ(k + a) ≤ 1`, so their sum is at most
-`‖x‖ / (1 - ‖x‖) · (‖log x‖ + 2)`. Both factors are also Lipschitz in `a`, the Pochhammer quotient
-with constant `k` and digamma with constant `ψ′(1) = π² / 6`, so the sums at two parameters `a` and
-`b` differ by at most `2 (‖log x‖ + 4) |a - b| ‖x‖ / (1 - ‖x‖)²`. For `‖x‖` bounded away from `1`
-both bounds are `O(‖x‖ (1 + ‖log x‖))`, the second with the extra factor `|a - b|`; this is what
+For those asymptotics the terms of index $`k \ge 1` are bounded uniformly in a real parameter
+$`a \in [0, 1]`. There $`|(a)_k / k!| \le 1` and $`0 \le \psi(k + 1) - \psi(k + a) \le 1`, so their
+sum is at most $`\|x\| / (1 - \|x\|) \cdot (\|\log x\| + 2)`. Both factors are also Lipschitz in
+$`a`, the Pochhammer quotient with constant $`k` and digamma with constant $`\psi'(1) = \pi^2 / 6`,
+so the sums at two parameters $`a` and $`b` differ by at most
+$`2 (\|\log x\| + 4) |a - b| \|x\| / (1 - \|x\|)^2`. For $`\|x\|` bounded away from $`1` both bounds
+are $`O(\|x\| (1 + \|\log x\|))`, the second with the extra factor $`|a - b|`; this is what
 separates two zero-balanced series whose parameters are close.
 
 ## Main definitions
 
-* `TauCeti.zeroBalancedTerm a x k`: the term `(a)ₖ² / (k!)² xᵏ (-log x + 2 (ψ(k + 1) - ψ(k + a)))`.
-* `TauCeti.zeroBalancedSeries a x`: `Γ(2a) / Γ(a)²` times the sum of these terms.
+* {forward_lean}`TauCeti.zeroBalancedTerm a x k`: the term
+  $`(a)_k^2 / (k!)^2 x^k (-\log x + 2 (\psi(k + 1) - \psi(k + a)))`.
+* {forward_lean}`TauCeti.zeroBalancedSeries a x`: $`\Gamma(2a) / \Gamma(a)^2` times the sum of these
+  terms.
 
 ## Main results
 
-* `TauCeti.summable_zeroBalancedTerm`: the terms are summable for `‖x‖ < 1`.
-* `TauCeti.zeroBalancedSeries_eq_neg_log_mul_add_tsum`: the splitting into the logarithmic part
-  `-log x · ₂F₁(a, a; 1; x)` and a power series.
-* `TauCeti.zeroBalancedTerm_zero`, `TauCeti.zeroBalancedSeries_eq_add_tsum`: the constant term
-  `-log x - 2γ - 2ψ(a)`, and the series as that term plus the sum over `k ≥ 1`.
-* `TauCeti.analyticOnNhd_zeroBalancedSeries`: analyticity on `slitPlane ∩ ball 0 1`.
-* `TauCeti.tendsto_zeroBalancedSeries_add_log`: the limit at `x = 0` after removing the
+* {forward}`TauCeti.summable_zeroBalancedTerm`: the terms are summable for $`\|x\| < 1`.
+* {forward}`TauCeti.zeroBalancedSeries_eq_neg_log_mul_add_tsum`: the splitting into the logarithmic
+  part $`-\log x \cdot {}_2F_1(a, a; 1; x)` and a power series.
+* {forward}`TauCeti.zeroBalancedTerm_zero`, {forward}`TauCeti.zeroBalancedSeries_eq_add_tsum`: the
+  constant term $`-\log x - 2\gamma - 2\psi(a)`, and the series as that term plus the sum over
+  $`k \ge 1`.
+* {forward}`TauCeti.analyticOnNhd_zeroBalancedSeries`: analyticity on
+  {lean}`Complex.slitPlane ∩ Metric.ball (0 : ℂ) 1`.
+* {forward}`TauCeti.tendsto_zeroBalancedSeries_add_log`: the limit at $`x = 0` after removing the
   logarithmic singularity.
-* `TauCeti.norm_tsum_zeroBalancedTerm_succ_le`: for `a ∈ [0, 1]`, the sum over `k ≥ 1` is at most
-  `‖x‖ / (1 - ‖x‖) · (‖log x‖ + 2)`.
-* `TauCeti.norm_tsum_zeroBalancedTerm_succ_sub_le`: for `a, b ∈ [0, 1]`, the sums over `k ≥ 1`
-  differ by at most `2 (‖log x‖ + 4) |a - b| ‖x‖ / (1 - ‖x‖)²`.
+* {forward}`TauCeti.norm_tsum_zeroBalancedTerm_succ_le`: for $`a \in [0, 1]`, the sum over
+  $`k \ge 1` is at most $`\|x\| / (1 - \|x\|) \cdot (\|\log x\| + 2)`.
+* {forward}`TauCeti.norm_tsum_zeroBalancedTerm_succ_sub_le`: for $`a, b \in [0, 1]`, the sums over
+  $`k \ge 1` differ by at most $`2 (\|\log x\| + 4) |a - b| \|x\| / (1 - \|x\|)^2`.
 
 ## References
 
 * [NIST DLMF, equation 15.8.10](https://dlmf.nist.gov/15.8.E10), with the normalization of
   [15.2.2](https://dlmf.nist.gov/15.2.E2).
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.,
-  Lemma 5.1.20, and Lemma 5.2.9 for the uniform bounds on the terms of index `k ≥ 1`.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.,
+  Lemma 5.1.20, and Lemma 5.2.9 for the uniform bounds on the terms of index $`k \ge 1`.
 -/
 
 public section
@@ -86,32 +95,33 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The `k`-th term `(a)ₖ² / (k!)² xᵏ (-log x + 2 (ψ(k + 1) - ψ(k + a)))` of the zero-balanced
-logarithmic series, with the principal logarithm and the native digamma function. -/
+/-- The {lean}`k`-th term $`(a)_k^2 / (k!)^2 x^k (-\log x + 2 (\psi(k + 1) - \psi(k + a)))` of the
+zero-balanced logarithmic series, with the principal logarithm and the native digamma function. -/
 noncomputable def zeroBalancedTerm (a x : ℂ) (k : ℕ) : ℂ :=
   (Polynomial.eval a (ascPochhammer ℂ k)) ^ 2 / ((k ! : ℂ) ^ 2) * x ^ k *
     (-Complex.log x + 2 * (digamma (k + 1) - digamma (k + a)))
 
-/-- The defining formula of `TauCeti.zeroBalancedTerm`. -/
+/-- The defining formula of {name}`TauCeti.zeroBalancedTerm`. -/
 theorem zeroBalancedTerm_def (a x : ℂ) (k : ℕ) :
     zeroBalancedTerm a x k =
       (Polynomial.eval a (ascPochhammer ℂ k)) ^ 2 / ((k ! : ℂ) ^ 2) * x ^ k *
         (-Complex.log x + 2 * (digamma (k + 1) - digamma (k + a))) := (rfl)
 
 /-- The zero-balanced logarithmic series
-`Γ(2a) / Γ(a)² ∑ₖ (a)ₖ² / (k!)² xᵏ (-log x + 2 (ψ(k + 1) - ψ(k + a)))`. By DLMF 15.8.10 it is the
-continuation of `₂F₁(a, a; 2a; 1 - x)` near `x = 0` when `2a` is not a nonpositive integer. It
-uses the principal logarithm, so on the negative real axis it takes the limit from the upper
-half-plane. Outside the unit disc the sum is a junk value. -/
+$`\Gamma(2a) / \Gamma(a)^2 \sum_k (a)_k^2 / (k!)^2 x^k (-\log x + 2 (\psi(k + 1) - \psi(k + a)))`.
+By DLMF 15.8.10 it is the continuation of $`{}_2F_1(a, a; 2a; 1 - x)` near $`x = 0` when $`2a` is
+not a nonpositive integer. It uses the principal logarithm, so on the negative real axis it takes
+the limit from the upper half-plane. Outside the unit disc the sum is a junk value. -/
 noncomputable def zeroBalancedSeries (a x : ℂ) : ℂ :=
   Gamma (2 * a) / Gamma a ^ 2 * ∑' k : ℕ, zeroBalancedTerm a x k
 
-/-- The defining formula of `TauCeti.zeroBalancedSeries`. -/
+/-- The defining formula of {name}`TauCeti.zeroBalancedSeries`. -/
 theorem zeroBalancedSeries_def (a x : ℂ) :
     zeroBalancedSeries a x = Gamma (2 * a) / Gamma a ^ 2 * ∑' k : ℕ, zeroBalancedTerm a x k :=
   (rfl)
 
-/-- The term `k = 0` of the zero-balanced series is `-log x - 2γ - 2ψ(a)`, since `ψ(1) = -γ`. -/
+/-- The term $`k = 0` of the zero-balanced series is $`-\log x - 2\gamma - 2\psi(a)`, since
+$`\psi(1) = -\gamma`. -/
 @[simp]
 theorem zeroBalancedTerm_zero (a x : ℂ) :
     zeroBalancedTerm a x 0 =
@@ -122,15 +132,16 @@ theorem zeroBalancedTerm_zero (a x : ℂ) :
 
 /-! ### The power-series part -/
 
-/-- The squared Pochhammer coefficient `(a)ₖ² / (k!)²` is the Gauss coefficient of
-`₂F₁(a, a; 1; ·)`. -/
+/-- The squared Pochhammer coefficient $`(a)_k^2 / (k!)^2` is the Gauss coefficient of
+$`{}_2F_1(a, a; 1; \cdot)`. -/
 private theorem eval_ascPochhammer_sq_div_eq (a : ℂ) (k : ℕ) :
     (Polynomial.eval a (ascPochhammer ℂ k)) ^ 2 / ((k ! : ℂ) ^ 2) =
       ordinaryHypergeometricCoefficient a a 1 k := by
   rw [ordinaryHypergeometricCoefficient_eq_div, ascPochhammer_eval_one]
   ring
 
-/-- The coefficients `(a)ₖ² / (k!)² · 2 (ψ(k + 1) - ψ(k + a))` of the power-series part. -/
+/-- The coefficients $`(a)_k^2 / (k!)^2 \cdot 2 (\psi(k + 1) - \psi(k + a))` of the power-series
+part. -/
 private noncomputable def digammaCoeff (a : ℂ) (k : ℕ) : ℂ :=
   ordinaryHypergeometricCoefficient a a 1 k * (2 * (digamma (k + 1) - digamma (k + a)))
 
@@ -142,7 +153,7 @@ private theorem zeroBalancedTerm_eq (a x : ℂ) (k : ℕ) :
   rw [zeroBalancedTerm_def, eval_ascPochhammer_sq_div_eq, digammaCoeff]
   ring
 
-/-- The digamma factor `2 (ψ(k + 1) - ψ(k + a))` grows at most linearly in `k`. -/
+/-- The digamma factor $`2 (\psi(k + 1) - \psi(k + a))` grows at most linearly in $`k`. -/
 private theorem norm_two_mul_digamma_sub_le (a : ℂ) :
     ∃ C : ℝ, ∀ᶠ k : ℕ in atTop, ‖2 * (digamma (k + 1) - digamma (k + a))‖ ≤ 4 * k + C := by
   -- Far to the right, `ψ(k + b)` is at most logarithmic in `‖k + b‖`, hence linear in `k`.
@@ -165,7 +176,7 @@ private theorem norm_two_mul_digamma_sub_le (a : ℂ) :
   rw [norm_one] at h1
   linarith
 
-/-- The power-series part has radius of convergence at least `1`. -/
+/-- The power-series part has radius of convergence at least $`1`. -/
 private theorem one_le_radius_digammaCoeff (a : ℂ) :
     1 ≤ (FormalMultilinearSeries.ofScalars ℂ (digammaCoeff a)).radius := by
   refine ENNReal.le_of_forall_nnreal_lt fun r hr ↦ ?_
@@ -219,8 +230,8 @@ private theorem analyticOnNhd_digammaCoeff (a : ℂ) :
       (zero_lt_one.trans_le (one_le_radius_digammaCoeff a))).analyticAt_of_mem
         (mem_eball_digammaCoeff a (mem_ball_zero_iff.mp hx))
 
-/-- Inside the unit disc, the terms sum to `-log x · ₂F₁(a, a; 1; x)` plus the power-series
-part. -/
+/-- Inside the unit disc, the terms sum to $`-\log x \cdot {}_2F_1(a, a; 1; x)` plus the
+power-series part. -/
 private theorem hasSum_zeroBalancedTerm (a : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
     HasSum (zeroBalancedTerm a x)
       (-Complex.log x * ordinaryHypergeometric a a 1 x +
@@ -238,8 +249,9 @@ theorem summable_zeroBalancedTerm (a : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
   (hasSum_zeroBalancedTerm a hx).summable
 
 /-- Inside the unit disc the zero-balanced series splits into the logarithmic part
-`-log x · ₂F₁(a, a; 1; x)` and the power series `∑ₖ (a)ₖ² / (k!)² · 2 (ψ(k + 1) - ψ(k + a)) xᵏ`,
-both multiplied by `Γ(2a) / Γ(a)²`. -/
+$`-\log x \cdot {}_2F_1(a, a; 1; x)` and the power series
+$`\sum_k (a)_k^2 / (k!)^2 \cdot 2 (\psi(k + 1) - \psi(k + a)) x^k`, both multiplied by
+$`\Gamma(2a) / \Gamma(a)^2`. -/
 theorem zeroBalancedSeries_eq_neg_log_mul_add_tsum (a : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
     zeroBalancedSeries a x = Gamma (2 * a) / Gamma a ^ 2 *
       (-Complex.log x * ordinaryHypergeometric a a 1 x +
@@ -249,8 +261,9 @@ theorem zeroBalancedSeries_eq_neg_log_mul_add_tsum (a : ℂ) {x : ℂ} (hx : ‖
     (hasSum_digammaCoeff a hx).tsum_eq.symm]
   simp only [digammaCoeff, eval_ascPochhammer_sq_div_eq]
 
-/-- Inside the unit disc the zero-balanced series is its constant term `-log x - 2γ - 2ψ(a)`
-plus the sum of its terms of index `k ≥ 1`, all multiplied by `Γ(2a) / Γ(a)²`. -/
+/-- Inside the unit disc the zero-balanced series is its constant term
+$`-\log x - 2\gamma - 2\psi(a)` plus the sum of its terms of index $`k \ge 1`, all multiplied by
+$`\Gamma(2a) / \Gamma(a)^2`. -/
 theorem zeroBalancedSeries_eq_add_tsum (a : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
     zeroBalancedSeries a x =
       Gamma (2 * a) / Gamma a ^ 2 *
@@ -259,8 +272,8 @@ theorem zeroBalancedSeries_eq_add_tsum (a : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
   rw [zeroBalancedSeries_def, (summable_zeroBalancedTerm a hx).tsum_eq_zero_add,
     zeroBalancedTerm_zero, mul_add]
 
-/-- Inside the unit disc, `zeroBalancedSeries a` is `Γ(2a) / Γ(a)²` times
-`-log x · ₂F₁(a, a; 1; x)` plus an analytic function. -/
+/-- Inside the unit disc, {lean}`zeroBalancedSeries a` is $`\Gamma(2a) / \Gamma(a)^2` times
+$`-\log x \cdot {}_2F_1(a, a; 1; x)` plus an analytic function. -/
 private theorem eqOn_zeroBalancedSeries (a : ℂ) :
     EqOn (zeroBalancedSeries a)
       (fun x ↦ Gamma (2 * a) / Gamma a ^ 2 * (-Complex.log x * ordinaryHypergeometric a a 1 x +
@@ -269,7 +282,7 @@ private theorem eqOn_zeroBalancedSeries (a : ℂ) :
     rw [zeroBalancedSeries_def, (hasSum_zeroBalancedTerm a (mem_ball_zero_iff.mp hx)).tsum_eq]
 
 /-- The zero-balanced series is analytic on the unit disc slit along the closed negative real
-axis, for every complex `a`. -/
+axis, for every complex {lean}`a`. -/
 theorem analyticOnNhd_zeroBalancedSeries (a : ℂ) :
     AnalyticOnNhd ℂ (zeroBalancedSeries a) (slitPlane ∩ ball 0 1) := by
   intro x ⟨hxs, hxb⟩
@@ -278,9 +291,9 @@ theorem analyticOnNhd_zeroBalancedSeries (a : ℂ) :
   exact analyticAt_const.mul (((analyticAt_clog hxs).neg.mul
     (analyticOnNhd_ordinaryHypergeometric ℂ a a 1 x hxb)).add (analyticOnNhd_digammaCoeff a x hxb))
 
-/-- After the logarithmic singularity `-Γ(2a) / Γ(a)² · log x` is removed, the zero-balanced
-series tends to `Γ(2a) / Γ(a)² (-2γ - 2ψ(a))`, the constant part of its term `k = 0`, as `x → 0`
-from any direction. -/
+/-- After the logarithmic singularity $`-\Gamma(2a) / \Gamma(a)^2 \cdot \log x` is removed, the
+zero-balanced series tends to $`\Gamma(2a) / \Gamma(a)^2 (-2\gamma - 2\psi(a))`, the constant part
+of its term $`k = 0`, as $`x \to 0` from any direction. -/
 theorem tendsto_zeroBalancedSeries_add_log (a : ℂ) :
     Tendsto (fun x ↦ zeroBalancedSeries a x + Gamma (2 * a) / Gamma a ^ 2 * Complex.log x)
       (𝓝 0)
@@ -309,10 +322,10 @@ theorem tendsto_zeroBalancedSeries_add_log (a : ℂ) :
   rw [eqOn_zeroBalancedSeries a hx]
   linear_combination (Gamma (2 * a) / Gamma a ^ 2 * Complex.log x) * hFx
 
-/-! ### Uniform bounds on the terms of index `k ≥ 1` -/
+/-! ### Uniform bounds on the terms of index $`k \ge 1` -/
 
-/-- For real `a`, the digamma factor `ψ(n + 1) - ψ(n + a)` of `TauCeti.zeroBalancedTerm` is the
-coercion of its real counterpart. -/
+/-- For real {lean}`a`, the digamma factor $`\psi(n + 1) - \psi(n + a)` of
+{name}`TauCeti.zeroBalancedTerm` is the coercion of its real counterpart. -/
 private theorem digamma_natCast_add_one_sub_digamma_add (a : ℝ) (n : ℕ) :
     digamma ((n : ℂ) + 1) - digamma ((n : ℂ) + a) =
       ((Real.digamma (n + 1) - Real.digamma (n + a) : ℝ) : ℂ) := by
@@ -320,19 +333,21 @@ private theorem digamma_natCast_add_one_sub_digamma_add (a : ℝ) (n : ℕ) :
     show (n : ℂ) + a = ((n + a : ℝ) : ℂ) by push_cast; ring, digamma_ofReal, digamma_ofReal,
     ofReal_sub]
 
-/-- A real `a ∈ [0, 1]` has complex norm at most `1`. -/
+/-- A real $`a \in [0, 1]` has complex norm at most $`1`. -/
 private theorem norm_ofReal_le_one {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) : ‖(a : ℂ)‖ ≤ 1 := by
   rw [norm_real, Real.norm_of_nonneg ha₀]
   exact ha₁
 
-/-- For real `a ∈ [0, 1]`, the normalized Pochhammer coefficient satisfies `‖(a)ₙ / n!‖ ≤ 1`. -/
+/-- For real $`a \in [0, 1]`, the normalized Pochhammer coefficient satisfies
+$`\|(a)_n / n!\| \le 1`. -/
 private theorem norm_eval_ascPochhammer_ofReal_div_factorial_le_one {a : ℝ} (ha₀ : 0 ≤ a)
     (ha₁ : a ≤ 1) (n : ℕ) : ‖(ascPochhammer ℂ n).eval (a : ℂ) / (n ! : ℂ)‖ ≤ 1 :=
   (norm_eval_ascPochhammer_div_factorial_le (norm_ofReal_le_one ha₀ ha₁) n).trans_eq
     (Ring.multichoose_one _)
 
-/-- For real `a ∈ [0, 1]`, the logarithmic-digamma factor of the term of index `k + 1` of the
-zero-balanced series satisfies `‖-log x + 2 (ψ(k + 2) - ψ(k + 1 + a))‖ ≤ ‖log x‖ + 2`. -/
+/-- For real $`a \in [0, 1]`, the logarithmic-digamma factor of the term of index $`k + 1` of the
+zero-balanced series satisfies
+$`\|-\log x + 2 (\psi(k + 2) - \psi(k + 1 + a))\| \le \|\log x\| + 2`. -/
 private theorem norm_neg_log_add_two_mul_digamma_sub_le {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1)
     (x : ℂ) (k : ℕ) :
     ‖-Complex.log x + 2 * ((Real.digamma ((k + 1 : ℕ) + 1) -
@@ -343,16 +358,16 @@ private theorem norm_neg_log_add_two_mul_digamma_sub_le {a : ℝ} (ha₀ : 0 ≤
   rw [norm_neg, norm_mul, norm_real, Real.norm_eq_abs, Complex.norm_two]
   linarith
 
-/-- For real `a`, the term of index `n` of the zero-balanced series is
-`((a)ₙ / n!)² xⁿ (-log x + 2 (ψ(n + 1) - ψ(n + a)))` with a real digamma factor. -/
+/-- For real {lean}`a`, the term of index {lean}`n` of the zero-balanced series is
+$`((a)_n / n!)^2 x^n (-\log x + 2 (\psi(n + 1) - \psi(n + a)))` with a real digamma factor. -/
 private theorem zeroBalancedTerm_ofReal (a : ℝ) (x : ℂ) (n : ℕ) :
     zeroBalancedTerm a x n =
       ((ascPochhammer ℂ n).eval (a : ℂ) / (n ! : ℂ)) ^ 2 * x ^ n *
         (-Complex.log x + 2 * ((Real.digamma (n + 1) - Real.digamma (n + a) : ℝ) : ℂ)) := by
   rw [zeroBalancedTerm_def, div_pow, digamma_natCast_add_one_sub_digamma_add]
 
-/-- For `0 ≤ a ≤ 1`, the term of index `k + 1` of the zero-balanced series is bounded by
-`‖x‖ᵏ⁺¹ (‖log x‖ + 2)`. -/
+/-- For $`0 \le a \le 1`, the term of index $`k + 1` of the zero-balanced series is bounded by
+$`\|x\|^{k+1} (\|\log x\| + 2)`. -/
 private theorem norm_zeroBalancedTerm_succ_le {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (x : ℂ)
     (k : ℕ) :
     ‖zeroBalancedTerm a x (k + 1)‖ ≤ ‖x‖ ^ (k + 1) * (‖Complex.log x‖ + 2) := by
@@ -362,8 +377,8 @@ private theorem norm_zeroBalancedTerm_succ_le {a : ℝ} (ha₀ : 0 ≤ a) (ha₁
   calc _ ≤ 1 ^ 2 * ‖x‖ ^ (k + 1) * (‖Complex.log x‖ + 2) := by gcongr
     _ = _ := by ring
 
-/-- For `a, b ∈ [0, 1]`, the terms of index `k + 1` of the zero-balanced series at `a` and `b`
-differ by at most `2 (‖log x‖ + 4) |a - b| (k + 1) ‖x‖ᵏ⁺¹`. -/
+/-- For $`a, b \in [0, 1]`, the terms of index $`k + 1` of the zero-balanced series at {lean}`a` and
+{lean}`b` differ by at most $`2 (\|\log x\| + 4) |a - b| (k + 1) \|x\|^{k+1}`. -/
 private theorem norm_zeroBalancedTerm_succ_sub_le {a b : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1)
     (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1) (x : ℂ) (k : ℕ) :
     ‖zeroBalancedTerm a x (k + 1) - zeroBalancedTerm b x (k + 1)‖ ≤
@@ -408,10 +423,11 @@ private theorem norm_zeroBalancedTerm_succ_sub_le {a b : ℝ} (ha₀ : 0 ≤ a) 
   refine (norm_add_le _ _).trans ?_
   linarith
 
-/-- **Uniform bound on the terms of index `k ≥ 1`.** For real `a ∈ [0, 1]` and `‖x‖ < 1`, the sum
-`∑_{k ≥ 1} (a)ₖ² / (k!)² xᵏ (-log x + 2 (ψ(k + 1) - ψ(k + a)))` of the terms of the zero-balanced
-series after its constant term has norm at most `‖x‖ / (1 - ‖x‖) · (‖log x‖ + 2)`, uniformly in
-`a`. For `‖x‖` bounded away from `1` it is `O(‖x‖ (1 + ‖log x‖))`. -/
+/-- *Uniform bound on the terms of index $`k \ge 1`.* For real $`a \in [0, 1]` and $`\|x\| < 1`, the
+sum $`\sum_{k \ge 1} (a)_k^2 / (k!)^2 x^k (-\log x + 2 (\psi(k + 1) - \psi(k + a)))` of the terms of
+the zero-balanced series after its constant term has norm at most
+$`\|x\| / (1 - \|x\|) \cdot (\|\log x\| + 2)`, uniformly in {lean}`a`. For $`\|x\|` bounded away
+from $`1` it is $`O(\|x\| (1 + \|\log x\|))`. -/
 theorem norm_tsum_zeroBalancedTerm_succ_le {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) {x : ℂ}
     (hx : ‖x‖ < 1) :
     ‖∑' k : ℕ, zeroBalancedTerm a x (k + 1)‖ ≤ ‖x‖ / (1 - ‖x‖) * (‖Complex.log x‖ + 2) := by
@@ -424,12 +440,12 @@ theorem norm_tsum_zeroBalancedTerm_succ_le {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : 
     simpa only [← pow_succ', div_eq_mul_inv] using h
   exact hs.hasSum.norm_le_of_bounded hg fun k ↦ norm_zeroBalancedTerm_succ_le ha₀ ha₁ x k
 
-/-- **Uniform Lipschitz bound in the parameter.** For real `a, b ∈ [0, 1]` and `‖x‖ < 1`, the sums
-`∑_{k ≥ 1}` of the terms of the zero-balanced series at `a` and at `b` differ by at most
-`2 (‖log x‖ + 4) |a - b| ‖x‖ / (1 - ‖x‖)²`. This controls the variation of the sum in `a`
-uniformly, with the same size `O(‖x‖ (1 + ‖log x‖))` as the sum itself when `‖x‖` is bounded away
-from `1`; it is the form in which a bound on the `a`-derivative is applied, comparing two
-parameters at distance `|a - b|`. -/
+/-- *Uniform Lipschitz bound in the parameter.* For real $`a, b \in [0, 1]` and $`\|x\| < 1`, the
+sums $`\sum_{k \ge 1}` of the terms of the zero-balanced series at {lean}`a` and at {lean}`b` differ
+by at most $`2 (\|\log x\| + 4) |a - b| \|x\| / (1 - \|x\|)^2`. This controls the variation of the
+sum in {lean}`a` uniformly, with the same size $`O(\|x\| (1 + \|\log x\|))` as the sum itself when
+$`\|x\|` is bounded away from $`1`; it is the form in which a bound on the {lean}`a`-derivative is
+applied, comparing two parameters at distance $`|a - b|`. -/
 theorem norm_tsum_zeroBalancedTerm_succ_sub_le {a b : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1)
     (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1) {x : ℂ} (hx : ‖x‖ < 1) :
     ‖∑' k : ℕ, zeroBalancedTerm a x (k + 1) - ∑' k : ℕ, zeroBalancedTerm b x (k + 1)‖ ≤

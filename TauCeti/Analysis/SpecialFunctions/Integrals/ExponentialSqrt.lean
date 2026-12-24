@@ -10,14 +10,16 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # Exponential tails with a square-root exponent
 
-Polynomials in `v` are dominated by `exp (c √v)` for every `c > 0`. The square-root
-exponential `exp (-c √v)` is integrable on the positive ray, and its tail is an exponential
-times a linear factor in `√v`, hence at most `4 / c² · exp (-(c / 2) √v)`. With `v = log t`,
-this evaluates the tail of the majorant `t⁻¹ exp (-c √(log t))` for the error term in the
-classical prime number theorem, which is integrable on `(1, ∞)`.
+Polynomials in $`v` are dominated by $`\exp (c \sqrt{v})` for every $`c > 0`. The square-root
+exponential $`\exp (-c \sqrt{v})` is integrable on the positive ray, and its tail is an exponential
+times a linear factor in $`\sqrt{v}`, hence at most $`4 / c^2 \cdot \exp (-(c / 2) \sqrt{v})`. With
+$`v = \log t`, this evaluates the tail of the majorant $`t^{-1} \exp (-c \sqrt{\log t})` for the
+error term in the classical prime number theorem, which is integrable on $`(1, \infty)`.
 -/
 
 public section
@@ -27,7 +29,7 @@ open scoped Topology
 
 namespace Real
 
-/-- The square-root exponential `exp (-r √v)` is integrable on the positive ray. -/
+/-- The square-root exponential $`\exp (-r \sqrt{v})` is integrable on the positive ray. -/
 theorem integrableOn_Ioi_exp_neg_mul_sqrt {r : ℝ} (hr : 0 < r) :
     IntegrableOn (fun v : ℝ ↦ exp (-r * √v)) (Ioi 0) := by
   simpa [sqrt_eq_rpow] using integrableOn_rpow_mul_exp_neg_mul_rpow (s := 0) (p := 1 / 2)
@@ -37,7 +39,7 @@ end Real
 
 namespace TauCeti
 
-/-- A power of `1 + u` is dominated by `exp (c √u)`, uniformly in `u ≥ 0`. -/
+/-- A power of $`1 + u` is dominated by $`\exp (c \sqrt{u})`, uniformly in $`u \ge 0`. -/
 theorem exists_one_add_pow_le_mul_exp_mul_sqrt (n : ℕ) {c : ℝ} (hc : 0 < c) :
     ∃ K, ∀ u : ℝ, 0 ≤ u → (1 + u) ^ n ≤ K * exp (c * √u) := by
   refine ⟨(2 * n).factorial * exp c / c ^ (2 * n), fun u hu ↦ ?_⟩
@@ -100,16 +102,16 @@ theorem integral_Ioi_exp_neg_mul_sqrt_le {c V : ℝ} (hc : 0 < c) (hV : 0 ≤ V)
         mul_le_mul_of_nonneg_left (by linarith [add_one_le_exp w]) h₀
     _ = _ := by ring
 
-/-- The majorant `t⁻¹ exp (-c √(log t))` of the prime number theorem error is integrable on
-`(1, ∞)`. -/
+/-- The majorant $`t^{-1} \exp (-c \sqrt{\log t})` of the prime number theorem error is integrable
+on $`(1, \infty)`. -/
 theorem integrableOn_inv_mul_exp_neg_mul_sqrt_log {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun t : ℝ ↦ t⁻¹ * exp (-c * √(log t))) (Ioi 1) := by
   have h₀ := integrableOn_Ioi_exp_neg_mul_sqrt hc
   rw [← log_one] at h₀
   exact (integrableOn_comp_log_Ioi _ zero_lt_one).mpr h₀
 
-/-- The tail of the majorant `t⁻¹ exp (-c √(log t))` above `y ≥ 1` is at most
-`4 / c² · exp (-(c / 2) √(log y))`. -/
+/-- The tail of the majorant $`t^{-1} \exp (-c \sqrt{\log t})` above $`y \ge 1` is at most
+$`4 / c^2 \cdot \exp (-(c / 2) \sqrt{\log y})`. -/
 theorem integral_Ioi_inv_mul_exp_neg_mul_sqrt_log_le {c y : ℝ} (hc : 0 < c) (hy : 1 ≤ y) :
     (∫ t in Ioi y, t⁻¹ * exp (-c * √(log t))) ≤ 4 / c ^ 2 * exp (-(c / 2) * √(log y)) := by
   have h := integral_comp_log_Ioi (fun v ↦ exp (-c * √v)) (zero_lt_one.trans_le hy)

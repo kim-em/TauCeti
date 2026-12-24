@@ -13,42 +13,47 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial moments of the Gaussian
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, with its volume. This
-file evaluates the even radial moments of the Gaussian `exp (-b ‖x‖²)`, `b > 0`:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, with its volume. This
+file evaluates the even radial moments of the Gaussian $`\exp(-b \|x\|^2)`, $`b > 0`:
 
-`∫ ‖x‖^{2j} exp (-b ‖x‖²) dx = (π / b)^{n/2} (n/2)_j / b^j`
+$`\int \|x\|^{2j} \exp(-b \|x\|^2) \, dx = (\pi / b)^{n/2} (n/2)_j / b^j`
 
-(`TauCeti.integral_norm_pow_two_mul_mul_exp_neg_mul_norm_sq`), where
-`(n/2)_j = (n/2) (n/2 + 1) ⋯ (n/2 + j - 1)` is the rising factorial
-(`ascPochhammer ℝ j` evaluated at `n / 2`). For `j = 0` this is Mathlib's Gaussian integral
-`GaussianFourier.integral_rexp_neg_mul_sq_norm`, and on `ℝ` it is the one-dimensional moment
-`(2j)! √(π / b) / (4^j j! b^j)` of `TauCeti.integral_pow_two_mul_mul_exp_neg_mul_sq`. The formula
-also holds in dimension `0`, where both sides are `1` for `j = 0` and `0` otherwise.
+({forward}`TauCeti.integral_norm_pow_two_mul_mul_exp_neg_mul_norm_sq`), where
+$`(n/2)_j = (n/2) (n/2 + 1) \cdots (n/2 + j - 1)` is the rising factorial
+({forward_lean}`ascPochhammer ℝ j` evaluated at $`n / 2`). For $`j = 0` this is Mathlib's Gaussian
+integral {name}`GaussianFourier.integral_rexp_neg_mul_sq_norm`, and on $`\mathbb{R}` it is the
+one-dimensional moment $`(2j)! \sqrt{\pi / b} / (4^j j! b^j)` of
+{name}`TauCeti.integral_pow_two_mul_mul_exp_neg_mul_sq`. The formula also holds in dimension $`0`,
+where both sides are $`1` for $`j = 0` and $`0` otherwise.
 
 Expanding a binomial then gives the Gaussian integrals of the polynomial weights
-`(1 + c ‖x‖²)^k`:
+$`(1 + c \|x\|^2)^k`:
 
-`∫ (1 + c ‖x‖²)^k exp (-b ‖x‖²) dx = (π / b)^{n/2} ∑_{j ≤ k} (k choose j) (n/2)_j (c / b)^j`
+$`\int (1 + c \|x\|^2)^k \exp(-b \|x\|^2) \, dx = (\pi / b)^{n/2} \sum_{j \le k} \binom{k}{j} (n/2)_j (c / b)^j`
 
-(`TauCeti.integral_one_add_mul_norm_sq_pow_mul_exp_neg_mul_norm_sq`). These are the squared
-Sobolev norms of a Gaussian computed on the Fourier side, where `(1 + ‖ξ‖²)^k` is the weight of the
-Bessel-potential space `H^{k,2}`.
+({forward}`TauCeti.integral_one_add_mul_norm_sq_pow_mul_exp_neg_mul_norm_sq`). These are the squared
+Sobolev norms of a Gaussian computed on the Fourier side, where $`(1 + \|\xi\|^2)^k` is the weight
+of the Bessel-potential space $`H^{k,2}`.
 
 ## The argument
 
-In polar coordinates (`MeasureTheory.integral_fun_norm_addHaar`) the moment is
-`n |B| ∫_0^∞ r^{n - 1 + 2j} exp (-b r²) dr`, with `|B|` the volume of the unit ball, and the radial
-integral is `Γ (n/2 + j) / (2 b^{n/2 + j})` (`TauCeti.integral_Ioi_pow_mul_exp_neg_mul_sq`).
-Dividing by the case `j = 0`, which is Mathlib's Gaussian integral, removes `n |B|`, and
-`Γ (n/2 + j) = (n/2)_j Γ (n/2)` (`Real.Gamma_add_natCast_eq_ascPochhammer_eval_mul`).
+In polar coordinates ({name}`MeasureTheory.integral_fun_norm_addHaar`) the moment is
+$`n |B| \int_0^\infty r^{n - 1 + 2j} \exp(-b r^2) \, dr`, with $`|B|` the volume of the unit ball,
+and the radial integral is $`\Gamma (n/2 + j) / (2 b^{n/2 + j})`
+({name}`TauCeti.integral_Ioi_pow_mul_exp_neg_mul_sq`). Dividing by the case $`j = 0`, which is
+Mathlib's Gaussian integral, removes $`n |B|`, and $`\Gamma (n/2 + j) = (n/2)_j \Gamma (n/2)`
+({name}`Real.Gamma_add_natCast_eq_ascPochhammer_eval_mul`).
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., §2.7
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., §2.7
   (integration in polar coordinates and the Gaussian integral).
 -/
 
@@ -64,8 +69,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The even radial moments `x ↦ ‖x‖^{2j} exp (-b ‖x‖²)` of a Gaussian are integrable for
-`b > 0`. -/
+/-- The even radial moments $`x \mapsto \|x\|^{2j} \exp(-b \|x\|^2)` of a Gaussian are integrable
+for $`b > 0`. -/
 theorem integrable_norm_pow_two_mul_mul_exp_neg_mul_norm_sq {b : ℝ} (hb : 0 < b) (j : ℕ) :
     Integrable fun x : E ↦ ‖x‖ ^ (2 * j) * Real.exp (-b * ‖x‖ ^ 2) := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -78,8 +83,8 @@ theorem integrable_norm_pow_two_mul_mul_exp_neg_mul_norm_sq {b : ℝ} (hb : 0 < 
     simp only [smul_eq_mul, pow_add]
     ring
 
-/-- The radial integral `∫_0^∞ r^{n - 1} r^{2j} exp (-b r²) dr` of the `2j`-th moment, as a
-multiple of the one for `j = 0`, in dimension `n ≥ 1`. -/
+/-- The radial integral $`\int_0^\infty r^{n - 1} r^{2j} \exp(-b r^2) \, dr` of the $`2j`-th moment,
+as a multiple of the one for $`j = 0`, in dimension $`n \ge 1`. -/
 private theorem integral_Ioi_pow_mul_pow_two_mul_mul_exp_neg_mul_sq {n : ℕ} (hn : 1 ≤ n)
     {b : ℝ} (hb : 0 < b) (j : ℕ) :
     ∫ r in Ioi (0 : ℝ), r ^ (n - 1) * (r ^ (2 * j) * Real.exp (-b * r ^ 2)) =
@@ -100,10 +105,10 @@ private theorem integral_Ioi_pow_mul_pow_two_mul_mul_exp_neg_mul_sq {n : ℕ} (h
     Real.rpow_add hb, Real.rpow_natCast]
   field_simp
 
-/-- **The radial moments of a Gaussian.** On a real inner product space of dimension `n`, for
-`b > 0`,
-`∫ ‖x‖^{2j} exp (-b ‖x‖²) dx = (π / b)^{n/2} (n/2)_j / b^j`,
-where `(n/2)_j = (n/2) (n/2 + 1) ⋯ (n/2 + j - 1)` is the rising factorial. -/
+/-- *The radial moments of a Gaussian.* On a real inner product space of dimension $`n`, for
+$`b > 0`,
+$`\int \|x\|^{2j} \exp(-b \|x\|^2) \, dx = (\pi / b)^{n/2} (n/2)_j / b^j`,
+where $`(n/2)_j = (n/2) (n/2 + 1) \cdots (n/2 + j - 1)` is the rising factorial. -/
 theorem integral_norm_pow_two_mul_mul_exp_neg_mul_norm_sq {b : ℝ} (hb : 0 < b) (j : ℕ) :
     ∫ x : E, ‖x‖ ^ (2 * j) * Real.exp (-b * ‖x‖ ^ 2) =
       (π / b) ^ (finrank ℝ E / 2 : ℝ) * (ascPochhammer ℝ j).eval (finrank ℝ E / 2 : ℝ) /
@@ -139,10 +144,10 @@ theorem integral_norm_pow_two_mul_mul_exp_neg_mul_norm_sq {b : ℝ} (hb : 0 < b)
     simp only [mul_zero, pow_zero, one_mul]
     ring
 
-/-- **Gaussian integrals of polynomial weights.** On a real inner product space of dimension `n`,
-for `b > 0`, every `c` and every `k`,
-`∫ (1 + c ‖x‖²)^k exp (-b ‖x‖²) dx = (π / b)^{n/2} ∑_{j ≤ k} (k choose j) (n/2)_j (c / b)^j`,
-where `(n/2)_j` is the rising factorial. -/
+/-- *Gaussian integrals of polynomial weights.* On a real inner product space of dimension $`n`, for
+$`b > 0`, every {lean}`c` and every {lean}`k`,
+$`\int (1 + c \|x\|^2)^k \exp(-b \|x\|^2) \, dx = (\pi / b)^{n/2} \sum_{j \le k} \binom{k}{j} (n/2)_j (c / b)^j`,
+where $`(n/2)_j` is the rising factorial. -/
 theorem integral_one_add_mul_norm_sq_pow_mul_exp_neg_mul_norm_sq {b : ℝ} (hb : 0 < b) (c : ℝ)
     (k : ℕ) :
     ∫ x : E, (1 + c * ‖x‖ ^ 2) ^ k * Real.exp (-b * ‖x‖ ^ 2) =

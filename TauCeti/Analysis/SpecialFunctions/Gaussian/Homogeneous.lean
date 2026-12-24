@@ -10,38 +10,44 @@ public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian integrals of homogeneous functions
 
-Let `E` be a finite-dimensional real normed space of dimension `D` with an additive Haar measure
-`μ`, let `Q : E → ℝ` be positively homogeneous of degree `2` (`Q (c • x) = c ^ 2 * Q x` for
-`c > 0`), for instance the square of a norm or a positive definite quadratic form, and let
-`g : E → ℝ≥0∞` be positively homogeneous of degree `k`. Then:
+Let $`E` be a finite-dimensional real normed space of dimension $`D` with an additive Haar measure
+$`\mu`, let $`Q : E \to \mathbb{R}` be positively homogeneous of degree $`2`
+($`Q(c \cdot x) = c^2 \cdot Q(x)` for $`c > 0`), for instance the square of a norm or a positive
+definite quadratic form, and let $`g : E \to \mathbb{R}\ge0\infty` be positively homogeneous of
+degree $`k`. Then:
 
-* *scaling*: `∫ g exp (-t Q) dμ = t ^ (-(D + k) / 2) * ∫ g exp (-Q) dμ` for `t > 0`;
-* *integration by parts against the Gaussian*: if `E ≠ 0`, `Q` is positive away from `0` and
-  `D + k > 0`, then multiplication by `Q` acts on `g` as the scalar `(D + k) / 2`,
-  `∫ Q g exp (-Q) dμ = (D + k) / 2 * ∫ g exp (-Q) dμ`;
-* iterating, `∫ Q ^ m g exp (-Q) dμ = ∏_{j < m} ((D + k) / 2 + j) * ∫ g exp (-Q) dμ`, the rising
-  factorial of `(D + k) / 2`.
+* _scaling_: $`\int g \exp(-t Q) \, d\mu = t^{-(D + k) / 2} \int g \exp(-Q) \, d\mu` for $`t > 0`;
+* _integration by parts against the Gaussian_: if $`E \ne 0`, $`Q` is positive away from $`0` and
+  $`D + k > 0`, then multiplication by $`Q` acts on $`g` as the scalar $`(D + k) / 2`,
+  $`\int Q g \exp(-Q) \, d\mu = \frac{D + k}{2} \int g \exp(-Q) \, d\mu`;
+* iterating,
+  $`\int Q^m g \exp(-Q) \, d\mu = \prod_{j < m} \left(\frac{D + k}{2} + j\right) \int g \exp(-Q) \, d\mu`,
+  the rising factorial of $`(D + k) / 2`.
 
-For `Q = |x|²` on `ℝ^D` the second identity is the integration by parts
-`∫ g (x · ∇) e^{-|x|²} = -∫ div (g x) e^{-|x|²}` combined with Euler's identity
-`x · ∇g = k g`. It is proved here without derivatives: writing `exp (-Q x)` as
-`∫_{t > 1} Q x exp (-t Q x) dt` and exchanging the integrals, the scaling law for the
-`(k + 2)`-homogeneous function `Q g` reduces the identity to `∫_{t > 1} t ^ (-(D + k) / 2 - 1) dt`.
-All integrals are lower Lebesgue integrals, so no integrability hypothesis is needed.
+For $`Q = |x|^2` on $`\mathbb{R}^D` the second identity is the integration by parts
+$`\int g \, (x \cdot \nabla) e^{-|x|^2} = -\int \operatorname{div}(g x) \, e^{-|x|^2}` combined with
+Euler's identity $`x \cdot \nabla g = k g`. It is proved here without derivatives: writing
+$`\exp(-Q(x))` as $`\int_{t > 1} Q(x) \exp(-t Q(x)) \, dt` and exchanging the integrals, the scaling
+law for the $`(k + 2)`-homogeneous function $`Q g` reduces the identity to
+$`\int_{t > 1} t^{-(D + k) / 2 - 1} dt`. All integrals are lower Lebesgue integrals, so no
+integrability hypothesis is needed.
 
 These identities compute the Gaussian moments of homogeneous polynomials, for instance the
 weighted norms of the polynomial vectors of the Fock model.
 
 ## Main results
 
-* `MeasureTheory.Measure.lintegral_mul_ofReal_exp_neg_mul_of_homogeneous`: the scaling law.
-* `MeasureTheory.Measure.lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous`: integration by
-  parts.
-* `MeasureTheory.Measure.lintegral_ofReal_pow_mul_mul_ofReal_exp_neg_of_homogeneous`: the
+* {forward}`MeasureTheory.Measure.lintegral_mul_ofReal_exp_neg_mul_of_homogeneous`: the scaling law.
+* {forward}`MeasureTheory.Measure.lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous`:
+  integration by parts.
+* {forward}`MeasureTheory.Measure.lintegral_ofReal_pow_mul_mul_ofReal_exp_neg_of_homogeneous`: the
   moments.
 -/
 
@@ -56,9 +62,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {Q : E → ℝ}
   {g : E → ℝ≥0∞} {k : ℝ}
 
-/-- **Scaling of Gaussian integrals of homogeneous functions.** If `Q` is positively homogeneous
-of degree `2` and `g` positively homogeneous of degree `k`, then for `t > 0`,
-`∫ g exp (-t Q) dμ = t ^ (-(D + k) / 2) * ∫ g exp (-Q) dμ`, with `D` the dimension of `E`. -/
+/-- *Scaling of Gaussian integrals of homogeneous functions.* If {lean}`Q` is positively homogeneous
+of degree $`2` and {lean}`g` positively homogeneous of degree {lean}`k`, then for $`t > 0`,
+$`\int g \exp(-t Q) \, d\mu = t^{-(D + k) / 2} \int g \exp(-Q) \, d\mu`, with $`D` the dimension of
+{lean}`E`. -/
 theorem lintegral_mul_ofReal_exp_neg_mul_of_homogeneous
     (hQ : ∀ c : ℝ, 0 < c → ∀ x, Q (c • x) = c ^ 2 * Q x)
     (hg : ∀ c : ℝ, 0 < c → ∀ x, g (c • x) = ENNReal.ofReal (c ^ k) * g x) {t : ℝ} (ht : 0 < t) :
@@ -80,10 +87,11 @@ theorem lintegral_mul_ofReal_exp_neg_mul_of_homogeneous
   refine (ENNReal.mul_right_inj h_ne ENNReal.ofReal_ne_top).1 ?_
   rw [h_sub, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), h_pow]
 
-/-- **Integration by parts against the Gaussian.** Let `Q` be positively homogeneous of degree `2`
-and positive away from `0`, and `g` positively homogeneous of degree `k`, on a nonzero space `E`
-of dimension `D` with `D + k > 0`. Then multiplication by `Q` acts on `g` as `(D + k) / 2`:
-`∫ Q g exp (-Q) dμ = (D + k) / 2 * ∫ g exp (-Q) dμ`. -/
+/-- *Integration by parts against the Gaussian.* Let {lean}`Q` be positively homogeneous of degree
+$`2` and positive away from $`0`, and {lean}`g` positively homogeneous of degree {lean}`k`, on a
+nonzero space {lean}`E` of dimension $`D` with $`D + k > 0`. Then multiplication by {lean}`Q` acts
+on {lean}`g` as $`(D + k) / 2`:
+$`\int Q g \exp(-Q) \, d\mu = \frac{D + k}{2} \int g \exp(-Q) \, d\mu`. -/
 theorem lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous [Nontrivial E]
     (hQ_meas : AEMeasurable Q μ) (hQ : ∀ c : ℝ, 0 < c → ∀ x, Q (c • x) = c ^ 2 * Q x)
     (hQ_pos : ∀ x, x ≠ 0 → 0 < Q x) (hg_meas : AEMeasurable g μ)
@@ -129,10 +137,11 @@ theorem lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous [Nontrivial E]
     TauCeti.lintegral_Ioi_ofReal_rpow_of_lt (by linarith [half_pos hk]) one_pos, ← mul_assoc,
     ← ENNReal.ofReal_mul (half_pos hk).le, h_one, ENNReal.ofReal_one, one_mul]
 
-/-- **Gaussian moments of homogeneous functions.** Under the hypotheses of
-`MeasureTheory.Measure.lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous`, multiplication by
-`Q ^ m` acts on `g` as the rising factorial `∏_{j < m} ((D + k) / 2 + j)`:
-`∫ Q ^ m g exp (-Q) dμ = ∏_{j < m} ((D + k) / 2 + j) * ∫ g exp (-Q) dμ`. -/
+/-- *Gaussian moments of homogeneous functions.* Under the hypotheses of
+{name}`MeasureTheory.Measure.lintegral_ofReal_mul_mul_ofReal_exp_neg_of_homogeneous`, multiplication
+by $`Q^m` acts on {lean}`g` as the rising factorial $`\prod_{j < m} ((D + k) / 2 + j)`:
+$`\int Q^m g \exp(-Q) \, d\mu = \prod_{j < m} \left(\frac{D + k}{2} + j\right) \int g \exp(-Q) \, d\mu`.
+-/
 theorem lintegral_ofReal_pow_mul_mul_ofReal_exp_neg_of_homogeneous [Nontrivial E]
     (hQ_meas : AEMeasurable Q μ) (hQ : ∀ c : ℝ, 0 < c → ∀ x, Q (c • x) = c ^ 2 * Q x)
     (hQ_pos : ∀ x, x ≠ 0 → 0 < Q x) (hg_meas : AEMeasurable g μ)

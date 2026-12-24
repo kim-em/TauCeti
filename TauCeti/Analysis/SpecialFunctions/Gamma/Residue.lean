@@ -11,45 +11,50 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import TauCeti.Analysis.Contour.Residue.LogDeriv
 import TauCeti.Analysis.Contour.Residue.SimplePole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residues of the complex Gamma and digamma functions
 
-The complex Gamma function has simple poles at the nonpositive integers `-n` with residues
-`(-1)^n / n!`, as follows from `Complex.tendsto_add_natCast_mul_Gamma` and the simple-pole limit
-formula `TauCeti.Contour.residue_eq_of_tendsto_sub_mul`. Multiplying by a weight `w` analytic at
-`-n` scales the residue by `w (-n)`. The numerator `(z + n) Γ(z)`, extended by the residue at
-`-n`, is analytic there, and the affine change of variable `s = A - 2t` gives the residue
-`(-1)^(n+1) / (2 n!)` of `Γ(A - 2t)` at its pole `t = (A + n) / 2`.
+The complex Gamma function has simple poles at the nonpositive integers $`-n` with residues
+$`(-1)^n / n!`, as follows from {name}`Complex.tendsto_add_natCast_mul_Gamma` and the simple-pole
+limit formula {name}`TauCeti.Contour.residue_eq_of_tendsto_sub_mul`. Multiplying by a weight $`w`
+analytic at $`-n` scales the residue by $`w(-n)`. The numerator $`(z + n) \Gamma(z)`, extended by
+the residue at $`-n`, is analytic there, and the affine change of variable $`s = A - 2t` gives the
+residue $`(-1)^{n+1} / (2 n!)` of $`\Gamma(A - 2t)` at its pole $`t = (A + n) / 2`.
 
-The digamma function `ψ = Γ′/Γ` (`Complex.digamma`) also has simple poles at the nonpositive
-integers, but with residue `-1` at every one of them, independent of `n`: the residue of a
-logarithmic derivative is the order of the function
-(`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`), and `Γ` has order `-1` at `-n`.
-Equivalently `(z + n) ψ(z) → -1` as `z → -n`.
+The digamma function $`\psi = \Gamma'/\Gamma` ({name}`Complex.digamma`) also has simple poles at the
+nonpositive integers, but with residue $`-1` at every one of them, independent of $`n`: the residue
+of a logarithmic derivative is the order of the function
+({name}`TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`), and $`\Gamma` has order $`-1` at
+$`-n`. Equivalently $`(z + n) \psi(z) \to -1` as $`z \to -n`.
 
 ## Main results
 
-* `Complex.residue_Gamma_mul_neg_nat`: `residue (fun s ↦ Γ(s) w(s)) (-n) = ((-1)^n / n!) w(-n)`
-  for `w` analytic at `-n`.
-* `Complex.residue_Gamma_mul_zero`: `residue (fun s ↦ Γ(s) w(s)) 0 = w(0)` for `w` analytic at `0`.
-* `Complex.residue_Gamma_neg_nat`: `residue Γ (-n) = (-1)^n / n!`.
-* `Complex.residue_Gamma_zero`: `residue Γ 0 = 1`.
-* `Complex.analyticAt_update_add_natCast_mul_Gamma`: `(z + n) Γ(z)`, extended by `(-1)^n / n!` at
-  `-n`, is analytic at `-n`.
-* `Complex.tendsto_sub_mul_Gamma_sub_two_mul`: `(t - (A + n) / 2) Γ(A - 2t) → (-1)^(n+1) / (2 n!)`
-  as `t → (A + n) / 2`.
-* `Complex.meromorphicOrderAt_digamma_neg_nat`: `ψ` has a simple pole at `-n`.
-* `Complex.residue_digamma_neg_nat`, `Complex.tendsto_add_natCast_mul_digamma`: the residue of `ψ`
-  at `-n` is `-1`, that is, `(z + n) ψ(z) → -1` as `z → -n`.
-* `Complex.residue_digamma_mul_neg_nat`: `residue (fun s ↦ ψ(s) w(s)) (-n) = -w(-n)` for `w`
-  analytic at `-n`.
+* {forward}`Complex.residue_Gamma_mul_neg_nat`:
+  $`\operatorname{residue}(s \mapsto \Gamma(s) w(s), -n) = ((-1)^n / n!) w(-n)` for $`w` analytic at
+  $`-n`.
+* {forward}`Complex.residue_Gamma_mul_zero`:
+  $`\operatorname{residue}(s \mapsto \Gamma(s) w(s), 0) = w(0)` for $`w` analytic at $`0`.
+* {forward}`Complex.residue_Gamma_neg_nat`: $`\operatorname{residue}(\Gamma, -n) = (-1)^n / n!`.
+* {forward}`Complex.residue_Gamma_zero`: $`\operatorname{residue}(\Gamma, 0) = 1`.
+* {forward}`Complex.analyticAt_update_add_natCast_mul_Gamma`: $`(z + n) \Gamma(z)`, extended by
+  $`(-1)^n / n!` at $`-n`, is analytic at $`-n`.
+* {forward}`Complex.tendsto_sub_mul_Gamma_sub_two_mul`:
+  $`(t - (A + n) / 2) \Gamma(A - 2t) \to (-1)^{n+1} / (2 n!)` as $`t \to (A + n) / 2`.
+* {forward}`Complex.meromorphicOrderAt_digamma_neg_nat`: $`\psi` has a simple pole at $`-n`.
+* {forward}`Complex.residue_digamma_neg_nat`, {forward}`Complex.tendsto_add_natCast_mul_digamma`:
+  the residue of $`\psi` at $`-n` is $`-1`, that is, $`(z + n) \psi(z) \to -1` as $`z \to -n`.
+* {forward}`Complex.residue_digamma_mul_neg_nat`:
+  $`\operatorname{residue}(s \mapsto \psi(s) w(s), -n) = -w(-n)` for $`w` analytic at $`-n`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of Functions*, §4.41.
-* H. Iwaniec, E. Kowalski, *Analytic Number Theory*, §5.1.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 2, §2.1 (the poles of `ψ`).
+* E. C. Titchmarsh, _The Theory of Functions_, §4.41.
+* H. Iwaniec, E. Kowalski, _Analytic Number Theory_, §5.1.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Ch. 2, §2.1 (the poles of $`\psi`).
 -/
 
 public section
@@ -60,7 +65,7 @@ open Complex hiding exp continuous_exp
 
 namespace Complex
 
-/-- The residue of `Complex.Gamma` at the nonpositive integer `-n` is `(-1)^n / n!`. -/
+/-- The residue of {name}`Complex.Gamma` at the nonpositive integer $`-n` is $`(-1)^n / n!`. -/
 -- Deliberately not `@[simp]`: `simp` rewrites the LHS to `meromorphicTrailingCoeffAt Gamma (-n)`
 -- via `residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one` and
 -- `meromorphicOrderAt_Gamma_neg_nat`, then closes via `meromorphicTrailingCoeffAt_Gamma_neg_nat`.
@@ -69,26 +74,28 @@ theorem residue_Gamma_neg_nat (n : ℕ) :
   TauCeti.Contour.residue_eq_of_tendsto_sub_mul (Meromorphic.Gamma _)
     (by simpa only [sub_neg_eq_add] using tendsto_add_natCast_mul_Gamma n)
 
-/-- Multiplying `Complex.Gamma` by a function `w` analytic at `-n` scales the residue at `-n` by
-`w (-n)`. -/
+/-- Multiplying {name}`Complex.Gamma` by a function {lean}`w` analytic at $`-n` scales the residue
+at $`-n` by {lean}`w (-n)`. -/
 theorem residue_Gamma_mul_neg_nat (n : ℕ) {w : ℂ → ℂ} (hw : AnalyticAt ℂ w (-(n : ℂ))) :
     TauCeti.Contour.residue (fun s ↦ Gamma s * w s) (-(n : ℂ)) =
       (-1) ^ n / (n.factorial : ℂ) * w (-(n : ℂ)) := by
   rw [TauCeti.Contour.residue_mul_of_neg_one_le (Meromorphic.Gamma _)
     (meromorphicOrderAt_Gamma_neg_nat n).ge hw, residue_Gamma_neg_nat]
 
-/-- Multiplying `Complex.Gamma` by a function `w` analytic at `0` gives residue `w 0` at `0`. -/
+/-- Multiplying {name}`Complex.Gamma` by a function {lean}`w` analytic at $`0` gives residue
+{lean}`w 0` at $`0`. -/
 theorem residue_Gamma_mul_zero {w : ℂ → ℂ} (hw : AnalyticAt ℂ w 0) :
     TauCeti.Contour.residue (fun s ↦ Gamma s * w s) 0 = w 0 := by
   simpa using residue_Gamma_mul_neg_nat 0 (by simpa using hw)
 
-/-- The residue of `Complex.Gamma` at `0` is `1`. -/
+/-- The residue of {name}`Complex.Gamma` at $`0` is $`1`. -/
 @[simp]
 theorem residue_Gamma_zero : TauCeti.Contour.residue Gamma 0 = 1 := by
   simpa using residue_Gamma_neg_nat 0
 
-/-- The numerator `(z + n) Γ(z)` of the pole of `Γ` at `-n`, extended by its limit `(-1)^n / n!` at
-`-n`, is analytic there. Near `-n` this writes `Γ(z) = φ(z) / (z + n)` with `φ` analytic. -/
+/-- The numerator $`(z + n) \Gamma(z)` of the pole of $`\Gamma` at $`-n`, extended by its limit
+$`(-1)^n / n!` at $`-n`, is analytic there. Near $`-n` this writes
+$`\Gamma(z) = \varphi(z) / (z + n)` with $`\varphi` analytic. -/
 theorem analyticAt_update_add_natCast_mul_Gamma (n : ℕ) :
     AnalyticAt ℂ (Function.update (fun z : ℂ ↦ (z + n) * Gamma z) (-(n : ℂ))
       ((-1) ^ n / (n.factorial : ℂ))) (-(n : ℂ)) := by
@@ -101,8 +108,8 @@ theorem analyticAt_update_add_natCast_mul_Gamma (n : ℕ) :
   filter_upwards [isOpen_compl_singleton.mem_nhds hzn] with w hw
   exact Function.update_of_ne hw _ _
 
-/-- **The residue of `Γ(A - 2t)` at `t = (A + n) / 2`**:
-`(t - (A + n) / 2) Γ(A - 2t) → (-1)^(n+1) / (2 n!)`. -/
+/-- *The residue of $`\Gamma(A - 2t)` at $`t = (A + n) / 2`*:
+$`(t - (A + n) / 2) \Gamma(A - 2t) \to (-1)^{n+1} / (2 n!)`. -/
 -- The factor `-1/2` relative to `Complex.tendsto_add_natCast_mul_Gamma` comes from the affine
 -- change of variable `s = A - 2t`.
 theorem tendsto_sub_mul_Gamma_sub_two_mul (A : ℂ) (n : ℕ) :
@@ -137,7 +144,8 @@ theorem meromorphicOrderAt_digamma_neg_nat (n : ℕ) :
   rw [digamma_def]
   exact meromorphicOrderAt_logDeriv_eq_neg_one (by simp) (by simp)
 
-/-- The residue of `Complex.digamma` at the nonpositive integer `-n` is `-1`, for every `n`. -/
+/-- The residue of {name}`Complex.digamma` at the nonpositive integer $`-n` is $`-1`, for every
+{lean}`n`. -/
 -- Deliberately not `@[simp]`: `simp` proves it through
 -- `residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one`,
 -- `meromorphicOrderAt_digamma_neg_nat` and `meromorphicTrailingCoeffAt_digamma_neg_nat`.
@@ -147,39 +155,41 @@ theorem residue_digamma_neg_nat (n : ℕ) :
     (n := -1) (by simp)]
   simp
 
-/-- **The residue of `ψ` at `-n`**: `(z + n) ψ(z) → -1` as `z → -n`. Unlike the residue
-`(-1)^n / n!` of `Γ` (`Complex.tendsto_add_natCast_mul_Gamma`), it does not depend on `n`. -/
+/-- *The residue of $`\psi` at $`-n`*: $`(z + n) \psi(z) \to -1` as $`z \to -n`. Unlike the residue
+$`(-1)^n / n!` of $`\Gamma` ({name}`Complex.tendsto_add_natCast_mul_Gamma`), it does not depend on
+{lean}`n`. -/
 theorem tendsto_add_natCast_mul_digamma (n : ℕ) :
     Tendsto (fun z : ℂ ↦ (z + n) * digamma z) (𝓝[≠] (-(n : ℂ))) (𝓝 (-1)) := by
   simpa only [residue_digamma_neg_nat, sub_neg_eq_add] using
     TauCeti.Contour.tendsto_sub_mul_nhds_residue_of_order_eq_neg_one
       (meromorphicOrderAt_digamma_neg_nat n)
 
-/-- The leading Laurent coefficient of `Complex.digamma` at `-n` is `-1`. -/
+/-- The leading Laurent coefficient of {name}`Complex.digamma` at $`-n` is $`-1`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_digamma_neg_nat (n : ℕ) :
     meromorphicTrailingCoeffAt digamma (-(n : ℂ)) = -1 := by
   rw [← TauCeti.Contour.residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one
     (meromorphicOrderAt_digamma_neg_nat n), residue_digamma_neg_nat]
 
-/-- The leading Laurent coefficient of `Complex.digamma` at `0` is `-1`. -/
+/-- The leading Laurent coefficient of {name}`Complex.digamma` at $`0` is $`-1`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_digamma_zero : meromorphicTrailingCoeffAt digamma 0 = -1 := by
   simpa using meromorphicTrailingCoeffAt_digamma_neg_nat 0
 
-/-- Multiplying `Complex.digamma` by a function `w` analytic at `-n` gives residue `-w (-n)` at
-`-n`. -/
+/-- Multiplying {name}`Complex.digamma` by a function {lean}`w` analytic at $`-n` gives residue
+{lean}`-w (-n)` at $`-n`. -/
 theorem residue_digamma_mul_neg_nat (n : ℕ) {w : ℂ → ℂ} (hw : AnalyticAt ℂ w (-(n : ℂ))) :
     TauCeti.Contour.residue (fun s ↦ digamma s * w s) (-(n : ℂ)) = -w (-(n : ℂ)) := by
   rw [TauCeti.Contour.residue_mul_of_neg_one_le (meromorphic_digamma _)
     (meromorphicOrderAt_digamma_neg_nat n).ge hw, residue_digamma_neg_nat, neg_one_mul]
 
-/-- Multiplying `Complex.digamma` by a function `w` analytic at `0` gives residue `-w 0` at `0`. -/
+/-- Multiplying {name}`Complex.digamma` by a function {lean}`w` analytic at $`0` gives residue
+{lean}`-w 0` at $`0`. -/
 theorem residue_digamma_mul_zero {w : ℂ → ℂ} (hw : AnalyticAt ℂ w 0) :
     TauCeti.Contour.residue (fun s ↦ digamma s * w s) 0 = -w 0 := by
   simpa using residue_digamma_mul_neg_nat 0 (by simpa using hw)
 
-/-- The residue of `Complex.digamma` at `0` is `-1`. -/
+/-- The residue of {name}`Complex.digamma` at $`0` is $`-1`. -/
 @[simp]
 theorem residue_digamma_zero : TauCeti.Contour.residue digamma 0 = -1 := by
   simpa using residue_digamma_neg_nat 0

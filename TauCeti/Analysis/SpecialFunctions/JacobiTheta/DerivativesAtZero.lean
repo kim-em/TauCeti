@@ -14,54 +14,62 @@ import TauCeti.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Derivatives of Jacobi's theta functions at `z = 0`
+# Derivatives of Jacobi's theta functions at $`z = 0`
 
-With the nome `q = e^{iπτ}` and `0 < Im τ`, the ratios of the first nonvanishing higher
-derivatives of the four theta functions at `z = 0` are Lambert-type series in `q`
-(DLMF 20.4.8–20.4.11):
+With the nome $`q = e^{i\pi\tau}` and $`0 < \operatorname{Im} \tau`, the ratios of the first
+nonvanishing higher derivatives of the four theta functions at $`z = 0` are Lambert-type series in
+$`q` (DLMF 20.4.8–20.4.11):
 
-  `θ₁′′′(0)/θ₁′(0) = -1 + 24 ∑_{n ≥ 1} q^{2n} / (1 - q^{2n})²`,
-  `θ₂′′(0)/θ₂(0) = -1 - 8 ∑_{n ≥ 1} q^{2n} / (1 + q^{2n})²`,
-  `θ₃′′(0)/θ₃(0) = -8 ∑_{n ≥ 1} q^{2n-1} / (1 + q^{2n-1})²`,
-  `θ₄′′(0)/θ₄(0) = 8 ∑_{n ≥ 1} q^{2n-1} / (1 - q^{2n-1})²`,
+  $`\theta_1'''(0)/\theta_1'(0) = -1 + 24 \sum_{n \ge 1} q^{2n} / (1 - q^{2n})^2`,
+  $`\theta_2''(0)/\theta_2(0) = -1 - 8 \sum_{n \ge 1} q^{2n} / (1 + q^{2n})^2`,
+  $`\theta_3''(0)/\theta_3(0) = -8 \sum_{n \ge 1} q^{2n-1} / (1 + q^{2n-1})^2`,
+  $`\theta_4''(0)/\theta_4(0) = 8 \sum_{n \ge 1} q^{2n-1} / (1 - q^{2n-1})^2`,
 
-and they satisfy `θ₁′′′(0)/θ₁′(0) = θ₂′′(0)/θ₂(0) + θ₃′′(0)/θ₃(0) + θ₄′′(0)/θ₄(0)` (DLMF 20.4.12).
+and they satisfy
+$`\theta_1'''(0)/\theta_1'(0) = \theta_2''(0)/\theta_2(0) + \theta_3''(0)/\theta_3(0) + \theta_4''(0)/\theta_4(0)`
+(DLMF 20.4.12).
 
-Each theta function is an elementary factor (`sin z`, `cos z` or `1`) times a constant times a
-cosine product `F(z) = ∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)`
-(`TauCeti.jacobiThetaOne_eq_mul_sin_mul_tprod_cos`, …). Differentiating the series of the
-logarithmic derivative of `F` (`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`) term by term
-at `0` gives `F′′(0)/F(0) = 8 ∑_{k ≥ 0} b Qᵏ / (1 - b Qᵏ)²`, and the product rule gives the four
-series. The relation between the four ratios follows from the series, since
-`x / (1 - x)² - x / (1 + x)² = 4 x² / (1 - x²)²`.
+Each theta function is an elementary factor ($`\sin z`, $`\cos z` or $`1`) times a constant times a
+cosine product $`F(z) = \prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})`
+({name}`TauCeti.jacobiThetaOne_eq_mul_sin_mul_tprod_cos`, …). Differentiating the series of the
+logarithmic derivative of $`F` ({name}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`) term by
+term at $`0` gives $`F''(0)/F(0) = 8 \sum_{k \ge 0} b Q^k / (1 - b Q^k)^2`, and the product rule
+gives the four series. The relation between the four ratios follows from the series, since
+$`x / (1 - x)^2 - x / (1 + x)^2 = 4 x^2 / (1 - x^2)^2`.
 
 ## Main results
 
-* `TauCeti.hasSum_iteratedDeriv_two_tprod_cos_div`: the series of `F′′(0)/F(0)` for the cosine
-  product `F`.
-* `TauCeti.hasSum_iteratedDeriv_three_jacobiThetaOne`,
-  `TauCeti.hasSum_iteratedDeriv_two_jacobiThetaTwo`,
-  `TauCeti.hasSum_iteratedDeriv_two_jacobiThetaThree`,
-  `TauCeti.hasSum_iteratedDeriv_two_jacobiThetaFour`: the four series.
-* `TauCeti.iteratedDeriv_three_jacobiThetaOne_div_deriv_eq_add`: the relation between the four
-  ratios.
+* {forward}`TauCeti.hasSum_iteratedDeriv_two_tprod_cos_div`: the series of $`F''(0)/F(0)` for the
+  cosine product $`F`.
+* {forward}`TauCeti.hasSum_iteratedDeriv_three_jacobiThetaOne`,
+  {forward}`TauCeti.hasSum_iteratedDeriv_two_jacobiThetaTwo`,
+  {forward}`TauCeti.hasSum_iteratedDeriv_two_jacobiThetaThree`,
+  {forward}`TauCeti.hasSum_iteratedDeriv_two_jacobiThetaFour`: the four series.
+* {forward}`TauCeti.iteratedDeriv_three_jacobiThetaOne_div_deriv_eq_add`: the relation between the
+  four ratios.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §21.41, pp. 470–471.
-* D. F. Lawden, *Elliptic Functions and Applications*, Applied Mathematical Sciences 80,
+* D. F. Lawden, _Elliptic Functions and Applications_, Applied Mathematical Sciences 80,
   Springer, 1989, Ch. 1, Ex. 13–14, pp. 22–23.
-* NIST *Digital Library of Mathematical Functions*, §20.4(ii), 20.4.8–20.4.12.
+* NIST _Digital Library of Mathematical Functions_, §20.4(ii), 20.4.8–20.4.12.
 
-The proofs of the four series are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Theta/ZeroValues.lean`
-(`hasSum_iteratedDeriv_two_thetaCosProduct_div`, `jacobiThetaOne_third_deriv_ratio`,
-`jacobiThetaTwo_second_deriv_ratio`, `jacobiThetaThree_second_deriv_ratio`,
-`jacobiThetaFour_second_deriv_ratio`), with the cosine products of
-`TauCeti.Analysis.SpecialFunctions.JacobiTheta.LogDeriv` in place of the source's.
+The proofs of the four series are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Theta/ZeroValues.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Theta/ZeroValues.lean)
+(the source's lemma on the second derivative of the cosine product divided by the product, the
+source's third-derivative ratio for $`\theta_1`, the source's second-derivative ratio for
+$`\theta_2`, the source's second-derivative ratio for $`\theta_3`, the source's second-derivative
+ratio for $`\theta_4`), with the cosine products of
+{module}`TauCeti.Analysis.SpecialFunctions.JacobiTheta.LogDeriv` in place of the source's.
 -/
 
 public section
@@ -77,7 +85,7 @@ section CosProduct
 
 variable {b Q : ℂ}
 
-/-- The derivative at `0` of a term of the logarithmic derivative of the cosine product. -/
+/-- The derivative at $`0` of a term of the logarithmic derivative of the cosine product. -/
 private theorem hasDerivAt_four_mul_mul_sin_div_zero {c : ℂ} (hc : c ≠ 1) :
     HasDerivAt (fun w ↦ 4 * c * sin (2 * w) / (1 - 2 * c * cos (2 * w) + c ^ 2))
       (8 * c / (1 - c) ^ 2) 0 := by
@@ -93,7 +101,7 @@ private theorem hasDerivAt_four_mul_mul_sin_div_zero {c : ℂ} (hc : c ≠ 1) :
   field_simp
   ring
 
-/-- The value at `0` of the cosine product. -/
+/-- The value at $`0` of the cosine product. -/
 private theorem tprod_cos_zero (b Q : ℂ) :
     ∏' k : ℕ, (1 - 2 * (b * Q ^ k) * cos (2 * 0) + (b * Q ^ k) ^ 2) =
       ∏' k : ℕ, (1 - b * Q ^ k) ^ 2 :=
@@ -101,9 +109,10 @@ private theorem tprod_cos_zero (b Q : ℂ) :
     rw [mul_zero, cos_zero]
     ring
 
-/-- **The second derivative of the cosine product at `0`**: for `‖Q‖ < 1` and `b Qᵏ ≠ 1` for all
-`k`, the cosine product `F(z) = ∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` satisfies
-`F′′(0)/F(0) = 8 ∑_{k ≥ 0} b Qᵏ / (1 - b Qᵏ)²`, where `F(0) = ∏_{k ≥ 0} (1 - b Qᵏ)²`. -/
+/-- *The second derivative of the cosine product at $`0`*: for $`\|Q\| < 1` and $`b Q^k \ne 1` for
+all $`k`, the cosine product $`F(z) = \prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` satisfies
+$`F''(0)/F(0) = 8 \sum_{k \ge 0} b Q^k / (1 - b Q^k)^2`, where
+$`F(0) = \prod_{k \ge 0} (1 - b Q^k)^2`. -/
 theorem hasSum_iteratedDeriv_two_tprod_cos_div (hQ : ‖Q‖ < 1) (h : ∀ k : ℕ, b * Q ^ k ≠ 1) :
     HasSum (fun k : ℕ ↦ 8 * (b * Q ^ k) / (1 - b * Q ^ k) ^ 2)
       (iteratedDeriv 2
@@ -136,7 +145,7 @@ theorem hasSum_iteratedDeriv_two_tprod_cos_div (hQ : ‖Q‖ < 1) (h : ∀ k : �
   rw [← tprod_cos_zero, h2, mul_div_cancel_left₀ _ hF0]
   exact hS.congr_fun fun k ↦ (hasDerivAt_four_mul_mul_sin_div_zero (h k)).deriv.symm
 
-/-- The series of `F′′(0)/F(0)` for the cosine product `F`, with `F(0) ≠ 0` as hypothesis. -/
+/-- The series of $`F''(0)/F(0)` for the cosine product $`F`, with $`F(0) \ne 0` as hypothesis. -/
 private theorem hasSum_iteratedDeriv_two_tprod_cos_div_of_ne_zero (hQ : ‖Q‖ < 1)
     (h0 : ∏' k : ℕ, (1 - 2 * (b * Q ^ k) * cos (2 * 0) + (b * Q ^ k) ^ 2) ≠ 0) :
     HasSum (fun k : ℕ ↦ 8 * (b * Q ^ k) / (1 - b * Q ^ k) ^ 2)
@@ -149,13 +158,13 @@ private theorem hasSum_iteratedDeriv_two_tprod_cos_div_of_ne_zero (hQ : ‖Q‖ 
 
 end CosProduct
 
-/-! ### The product rule at `0` -/
+/-! ### The product rule at $`0` -/
 
 section ProductRule
 
 variable {F : ℂ → ℂ} {C : ℂ}
 
-/-- For `g(w) = C cos w · F(w)`: `g′′(0) / (C F(0)) + 1 = F′′(0)/F(0)`. -/
+/-- For $`g(w) = C \cos w \cdot F(w)`: $`g''(0) / (C F(0)) + 1 = F''(0)/F(0)`. -/
 private theorem iteratedDeriv_two_mul_cos_mul_div_add_one (hF : ContDiffAt ℂ 2 F 0) (hC : C ≠ 0)
     (hF0 : F 0 ≠ 0) :
     iteratedDeriv 2 (fun w ↦ C * (cos w * F w)) 0 / (C * F 0) + 1 =
@@ -166,7 +175,7 @@ private theorem iteratedDeriv_two_mul_cos_mul_div_add_one (hF : ContDiffAt ℂ 2
   field_simp
   ring
 
-/-- For `g(w) = C sin w · F(w)`: `g′′′(0) / g′(0) + 1 = 3 F′′(0)/F(0)`. -/
+/-- For $`g(w) = C \sin w \cdot F(w)`: $`g'''(0) / g'(0) + 1 = 3 F''(0)/F(0)`. -/
 private theorem iteratedDeriv_three_mul_sin_mul_div_add_one (hF : ContDiffAt ℂ 3 F 0)
     (hC : C ≠ 0) (hF0 : F 0 ≠ 0) :
     iteratedDeriv 3 (fun w ↦ C * (sin w * F w)) 0 / deriv (fun w ↦ C * (sin w * F w)) 0 + 1 =
@@ -190,8 +199,9 @@ section Theta
 
 variable {τ : ℂ}
 
-/-- **The third derivative of `θ₁` at `0`** (DLMF 20.4.8): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₁′′′(0|τ)/θ₁′(0|τ) = -1 + 24 ∑_{n ≥ 1} q^{2n} / (1 - q^{2n})²`. -/
+/-- *The third derivative of $`\theta_1` at $`0`* (DLMF 20.4.8): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_1'''(0|\tau)/\theta_1'(0|\tau) = -1 + 24 \sum_{n \ge 1} q^{2n} / (1 - q^{2n})^2`. -/
 theorem hasSum_iteratedDeriv_three_jacobiThetaOne (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 24 * cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - cexp (π * I * τ) ^ (2 * n + 2)) ^ 2)
@@ -211,8 +221,9 @@ theorem hasSum_iteratedDeriv_three_jacobiThetaOne (hτ : 0 < τ.im) :
     ring]
   ring
 
-/-- **The second derivative of `θ₂` at `0`** (DLMF 20.4.9): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₂′′(0|τ)/θ₂(0|τ) = -1 - 8 ∑_{n ≥ 1} q^{2n} / (1 + q^{2n})²`. -/
+/-- *The second derivative of $`\theta_2` at $`0`* (DLMF 20.4.9): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_2''(0|\tau)/\theta_2(0|\tau) = -1 - 8 \sum_{n \ge 1} q^{2n} / (1 + q^{2n})^2`. -/
 theorem hasSum_iteratedDeriv_two_jacobiThetaTwo (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ -8 * cexp (π * I * τ) ^ (2 * n + 2) /
         (1 + cexp (π * I * τ) ^ (2 * n + 2)) ^ 2)
@@ -230,8 +241,9 @@ theorem hasSum_iteratedDeriv_two_jacobiThetaTwo (hτ : 0 < τ.im) :
     -cexp (π * I * τ) ^ (2 * n + 2) by ring]
   ring
 
-/-- **The second derivative of `θ₃` at `0`** (DLMF 20.4.10): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₃′′(0|τ)/θ₃(0|τ) = -8 ∑_{n ≥ 1} q^{2n-1} / (1 + q^{2n-1})²`. -/
+/-- *The second derivative of $`\theta_3` at $`0`* (DLMF 20.4.10): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_3''(0|\tau)/\theta_3(0|\tau) = -8 \sum_{n \ge 1} q^{2n-1} / (1 + q^{2n-1})^2`. -/
 theorem hasSum_iteratedDeriv_two_jacobiThetaThree (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ -8 * cexp (π * I * τ) ^ (2 * n + 1) /
         (1 + cexp (π * I * τ) ^ (2 * n + 1)) ^ 2)
@@ -246,8 +258,9 @@ theorem hasSum_iteratedDeriv_two_jacobiThetaThree (hτ : 0 < τ.im) :
     ring]
   ring
 
-/-- **The second derivative of `θ₄` at `0`** (DLMF 20.4.11): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₄′′(0|τ)/θ₄(0|τ) = 8 ∑_{n ≥ 1} q^{2n-1} / (1 - q^{2n-1})²`. -/
+/-- *The second derivative of $`\theta_4` at $`0`* (DLMF 20.4.11): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_4''(0|\tau)/\theta_4(0|\tau) = 8 \sum_{n \ge 1} q^{2n-1} / (1 - q^{2n-1})^2`. -/
 theorem hasSum_iteratedDeriv_two_jacobiThetaFour (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 8 * cexp (π * I * τ) ^ (2 * n + 1) /
         (1 - cexp (π * I * τ) ^ (2 * n + 1)) ^ 2)
@@ -260,9 +273,9 @@ theorem hasSum_iteratedDeriv_two_jacobiThetaFour (hτ : 0 < τ.im) :
     (Periodic.norm_exp_pi_mul_I_mul_sq_lt_one hτ) (right_ne_zero_of_mul h0)).congr_fun fun n ↦ ?_
   rw [show cexp (π * I * τ) * (cexp (π * I * τ) ^ 2) ^ n = cexp (π * I * τ) ^ (2 * n + 1) by ring]
 
-/-- **The relation between the derivatives at `0`** (DLMF 20.4.12):
-`θ₁′′′(0|τ)/θ₁′(0|τ) = θ₂′′(0|τ)/θ₂(0|τ) + θ₃′′(0|τ)/θ₃(0|τ) + θ₄′′(0|τ)/θ₄(0|τ)`. For `τ.im ≤ 0`
-the four theta functions vanish identically and both sides are `0`. -/
+/-- *The relation between the derivatives at $`0`* (DLMF 20.4.12):
+$`\theta_1'''(0|\tau)/\theta_1'(0|\tau) = \theta_2''(0|\tau)/\theta_2(0|\tau) + \theta_3''(0|\tau)/\theta_3(0|\tau) + \theta_4''(0|\tau)/\theta_4(0|\tau)`.
+For {lean}`τ.im ≤ 0` the four theta functions vanish identically and both sides are $`0`. -/
 theorem iteratedDeriv_three_jacobiThetaOne_div_deriv_eq_add (τ : ℂ) :
     iteratedDeriv 3 (fun z ↦ jacobiThetaOne z τ) 0 / deriv (fun z ↦ jacobiThetaOne z τ) 0 =
       iteratedDeriv 2 (fun z ↦ jacobiThetaTwo z τ) 0 / jacobiThetaTwo 0 τ +

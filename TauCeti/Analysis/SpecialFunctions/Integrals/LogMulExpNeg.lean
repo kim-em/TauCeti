@@ -10,32 +10,40 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Exp.DividedDifference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability and integration by parts for the Gamma-derivative kernel
 
 This file collects elementary integrability, boundary-decay, and integration-by-parts identities
-for the Gamma-derivative kernel `log t * exp (-t)`:
+for the Gamma-derivative kernel $`\log t \cdot \exp (-t)`:
 
-* `t ↦ log t * exp (-t)` is integrable on `(0, ∞)` and tends to `0` as `t → ∞`.
-* `t ↦ (1 - exp (-t)) * log t` is continuous on `ℝ` and gives the integration-by-parts identity
-  `(1 - exp (-z)) * log z = ∫ t in Ioc 0 z, log t * exp (-t) + ∫ t in 0..z, (1 - exp (-t)) / t`
-  for `z ≥ 0`.
+* $`t \mapsto \log t \cdot \exp (-t)` is integrable on $`(0, \infty)` and tends to $`0` as
+  $`t \to \infty`.
+* $`t \mapsto (1 - \exp (-t)) \cdot \log t` is continuous on $`\mathbb{R}` and gives the
+  integration-by-parts identity
+  {forward_lean}`(1 - Real.exp (-z)) * Real.log z = (∫ t in Set.Ioc (0 : ℝ) z, Real.log t * Real.exp (-t)) + ∫ t in (0 : ℝ)..z, (1 - Real.exp (-t)) / t`
+  for $`z \ge 0`.
 
-Separating these lemmas from `TauCeti.Analysis.SpecialFunctions.ImproperIntegrals` avoids forcing
-consumers of `exp u / u` tail integrability to import Gamma differentiation and divided-difference
-machinery.
+Separating these lemmas from {module -checked}`TauCeti.Analysis.SpecialFunctions.ImproperIntegrals`
+avoids forcing consumers of $`\exp u / u` tail integrability to import Gamma differentiation and
+divided-difference machinery.
 
 ## Main results
 
-* `TauCeti.integrableOn_log_mul_exp_neg_Ioi`: `t ↦ log t * exp (-t)` is integrable on `(0, ∞)`.
-* `TauCeti.tendsto_log_mul_exp_neg_atTop`: `log t * exp (-t) → 0` as `t → ∞`.
-* `TauCeti.continuous_one_sub_exp_neg_mul_log`: `t ↦ (1 - exp (-t)) * log t` is continuous on `ℝ`.
-* `TauCeti.one_sub_exp_neg_mul_log_eq`: integration by parts on `[0, z]` for `z ≥ 0`.
+* {forward}`TauCeti.integrableOn_log_mul_exp_neg_Ioi`: $`t \mapsto \log t \cdot \exp (-t)` is
+  integrable on $`(0, \infty)`.
+* {forward}`TauCeti.tendsto_log_mul_exp_neg_atTop`: $`\log t \cdot \exp (-t) \to 0` as
+  $`t \to \infty`.
+* {forward}`TauCeti.continuous_one_sub_exp_neg_mul_log`: $`t \mapsto (1 - \exp (-t)) \cdot \log t`
+  is continuous on $`\mathbb{R}`.
+* {forward}`TauCeti.one_sub_exp_neg_mul_log_eq`: integration by parts on $`[0, z]` for $`z \ge 0`.
 
 ## References
 
-* F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions*, §5.9.
+* F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_, §5.9.
 -/
 
 public section
@@ -45,7 +53,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- `t ↦ log t * exp (-t)` is integrable on `(0, ∞)`. -/
+/-- $`t \mapsto \log t \cdot \exp (-t)` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_log_mul_exp_neg_Ioi :
     IntegrableOn (fun t : ℝ ↦ log t * exp (-t)) (Ioi 0) := by
   have h := integrableOn_log_log_mul_rpow one_lt_two
@@ -55,7 +63,7 @@ theorem integrableOn_log_mul_exp_neg_Ioi :
   rw [mul_left_comm, ← exp_add]
   ring_nf
 
-/-- `log t * exp (-t) → 0` as `t → ∞`. -/
+/-- $`\log t \cdot \exp (-t) \to 0` as $`t \to \infty`. -/
 theorem tendsto_log_mul_exp_neg_atTop :
     Tendsto (fun t : ℝ ↦ log t * exp (-t)) atTop (𝓝 0) := by
   have hle : Tendsto (fun t : ℝ ↦ exp (-t) * t) atTop (𝓝 0) := by
@@ -67,8 +75,8 @@ theorem tendsto_log_mul_exp_neg_atTop :
     abs_of_pos (exp_pos _), mul_comm (exp (-t)) t]
   exact mul_le_mul_of_nonneg_right (log_le_self (zero_le_one.trans ht)) (exp_pos _).le
 
-/-- The function `t ↦ (1 - exp (-t)) * log t` is continuous on `ℝ` (taking the value `0` at
-`t = 0`). -/
+/-- The function $`t \mapsto (1 - \exp (-t)) \cdot \log t` is continuous on $`\mathbb{R}` (taking
+the value $`0` at $`t = 0`). -/
 @[fun_prop]
 theorem continuous_one_sub_exp_neg_mul_log :
     Continuous fun t : ℝ ↦ (1 - exp (-t)) * log t := by
@@ -82,7 +90,7 @@ theorem continuous_one_sub_exp_neg_mul_log :
   rw [heq]
   exact (continuous_dslope_exp_zero.comp continuous_neg).mul continuous_mul_log
 
-/-- Integration by parts for `∫ t in 0..z, (1 - exp (-t)) / t` at `z ≥ 0`. -/
+/-- Integration by parts for {lean}`∫ t in 0..z, (1 - exp (-t)) / t` at $`z \ge 0`. -/
 theorem one_sub_exp_neg_mul_log_eq {z : ℝ} (hz : 0 ≤ z) :
     (1 - exp (-z)) * log z =
       (∫ t in Ioc 0 z, log t * exp (-t)) + ∫ t in (0 : ℝ)..z, (1 - exp (-t)) / t := by

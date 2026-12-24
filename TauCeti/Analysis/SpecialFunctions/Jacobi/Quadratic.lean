@@ -10,46 +10,54 @@ public import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Quadratic.Transformation
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.JacobiFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic transformation of Jacobi functions and the zonal `SU(1,1)` case
+# The quadratic transformation of Jacobi functions and the zonal $`\operatorname{SU}(1,1)` case
 
-The Jacobi function `φ_λ^{(α,β)}(t) = F((ρ + iλ)/2, (ρ − iλ)/2; α + 1; −sinh² t)`,
-`ρ = α + β + 1` (`Complex.jacobiFunction`), satisfies the quadratic transformation
+The Jacobi function
+$`\varphi_\lambda^{(\alpha,\beta)}(t) = F\left(\frac{\rho + i\lambda}{2}, \frac{\rho - i\lambda}{2}; \alpha + 1; -\sinh^2 t\right)`,
+$`\rho = \alpha + \beta + 1` ({name}`Complex.jacobiFunction`), satisfies the quadratic
+transformation
 
-`φ_λ^{(α,−1/2)}(t) = φ_{2λ}^{(α,α)}(t/2)`
+$`\varphi_\lambda^{(\alpha,-1/2)}(t) = \varphi_{2\lambda}^{(\alpha,\alpha)}(t/2)`
 
-for all complex `α`, `λ` and real `t` (`Complex.jacobiFunction_quadratic`). It is the quadratic
-transformation `F(a, b; a + b + 1/2; 4z(1 − z)) = F(2a, 2b; a + b + 1/2; z)` (DLMF 15.8.18) read at
-`z = −sinh²(t/2)`, where `4z(1 − z) = −sinh² t`. DLMF 15.8.18 holds as a germ identity near
-`z = 0` (`TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`), which gives the
-identity for small `t`, and both sides are real analytic in `t`, so it holds on the whole line.
-When `α + 1` is a pole of `Γ` both sides are the junk value `0`.
+for all complex $`\alpha`, $`\lambda` and real $`t` ({forward}`Complex.jacobiFunction_quadratic`).
+It is the quadratic transformation $`F(a, b; a + b + 1/2; 4z(1 - z)) = F(2a, 2b; a + b + 1/2; z)`
+(DLMF 15.8.18) read at $`z = -\sinh^2(t/2)`, where $`4z(1 - z) = -\sinh^2 t`. DLMF 15.8.18 holds as
+a germ identity near $`z = 0`
+({name}`TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`), which gives the identity
+for small $`t`, and both sides are real analytic in $`t`, so it holds on the whole line. When
+$`\alpha + 1` is a pole of $`\Gamma` both sides are the junk value $`0`.
 
-At `α = 0` the Jacobi function is a zonal matrix element of `SU(1,1)`:
-`φ_λ^{(0,0)}(t) = 𝔓^{−1/2+iλ/2}_{00}(cosh 2t)`
-(`Complex.jacobiFunction_zero_zero_eq_boostMatrixElement`, the case `m = n = 0` of
-`TauCeti.SU11.boostMatrixElement_eq_jacobiFunction`), and with the quadratic transformation
-`φ_λ^{(0,−1/2)}(t) = 𝔓^{−1/2+iλ}_{00}(cosh t)`, the conical function `P_{−1/2+iλ}(cosh t)`
-(`Complex.jacobiFunction_zero_neg_one_half_eq_boostMatrixElement`).
+At $`\alpha = 0` the Jacobi function is a zonal matrix element of $`\operatorname{SU}(1,1)`:
+$`\varphi_\lambda^{(0,0)}(t) = \mathfrak{P}^{-1/2+i\lambda/2}_{00}(\cosh 2t)`
+({name}`Complex.jacobiFunction_zero_zero_eq_boostMatrixElement`, the case $`m = n = 0` of
+{name}`TauCeti.SU11.boostMatrixElement_eq_jacobiFunction`), and with the quadratic transformation
+$`\varphi_\lambda^{(0,-1/2)}(t) = \mathfrak{P}^{-1/2+i\lambda}_{00}(\cosh t)`, the conical function
+$`P_{-1/2+i\lambda}(\cosh t)`
+({forward}`Complex.jacobiFunction_zero_neg_one_half_eq_boostMatrixElement`).
 
 ## Main results
 
-* `Complex.jacobiFunction_quadratic`: `φ_λ^{(α,−1/2)}(t) = φ_{2λ}^{(α,α)}(t/2)`.
-* `Complex.jacobiFunction_zero_neg_one_half_eq_boostMatrixElement`:
-  `φ_λ^{(0,−1/2)}(t) = 𝔓^{−1/2+iλ}_{00}(cosh t)`.
+* {forward}`Complex.jacobiFunction_quadratic`:
+  $`\varphi_\lambda^{(\alpha,-1/2)}(t) = \varphi_{2\lambda}^{(\alpha,\alpha)}(t/2)`.
+* {forward}`Complex.jacobiFunction_zero_neg_one_half_eq_boostMatrixElement`:
+  $`\varphi_\lambda^{(0,-1/2)}(t) = \mathfrak{P}^{-1/2+i\lambda}_{00}(\cosh t)`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.8.18 and 15.9.11.
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.8.18 and 15.9.11.
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §11.4.1.
 
-The proof of the quadratic transformation adapts `SFVK.RankOne.jacobiFunction_quadratic` of
-B. Braams, `lean-SFVK` (`SFVK/RankOne/JacobiIdentities.lean`),
-<https://github.com/bjbraams/lean-SFVK>.
+The proof of the quadratic transformation adapts the source's Jacobi-function quadratic
+transformation lemma of B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK) (file
+SFVK/RankOne/JacobiIdentities.lean), {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -58,9 +66,10 @@ open Filter Topology
 
 namespace Complex
 
-/-- **Quadratic transformation of Jacobi functions**: `φ_λ^{(α,−1/2)}(t) = φ_{2λ}^{(α,α)}(t/2)`
-for all complex `α`, `λ` and real `t`. When `α + 1` is a pole of `Γ` both sides are the junk
-value `0`. -/
+/-- *Quadratic transformation of Jacobi functions*:
+$`\varphi_\lambda^{(\alpha,-1/2)}(t) = \varphi_{2\lambda}^{(\alpha,\alpha)}(t/2)` for all complex
+{lean}`α`, $`\lambda` and real {lean}`t`. When $`\alpha + 1` is a pole of $`\Gamma` both sides are
+the junk value $`0`. -/
 theorem jacobiFunction_quadratic (α lam : ℂ) (t : ℝ) :
     jacobiFunction α (-1 / 2) lam t = jacobiFunction α α (2 * lam) (t / 2) := by
   by_cases hα : ∀ k : ℕ, α + 1 ≠ -k
@@ -104,8 +113,9 @@ theorem jacobiFunction_quadratic (α lam : ℂ) (t : ℝ) :
     Gamma_mul_regularizedGaussHGFun hα, Gamma_mul_regularizedGaussHGFun hα, ← harg, ← hab]
   convert hs using 2 <;> simp only [a, b] <;> ring
 
-/-- **The conical function as a Jacobi function**: `φ_λ^{(0,−1/2)}(t) = 𝔓^{−1/2+iλ}_{00}(cosh t)`,
-the zonal case combined with the quadratic transformation. -/
+/-- *The conical function as a Jacobi function*:
+$`\varphi_\lambda^{(0,-1/2)}(t) = \mathfrak{P}^{-1/2+i\lambda}_{00}(\cosh t)`, the zonal case
+combined with the quadratic transformation. -/
 theorem jacobiFunction_zero_neg_one_half_eq_boostMatrixElement (lam : ℂ) (t : ℝ) :
     jacobiFunction 0 (-1 / 2) lam t =
       TauCeti.SU11.boostMatrixElement (-1 / 2 + I * lam) 0 0 t := by

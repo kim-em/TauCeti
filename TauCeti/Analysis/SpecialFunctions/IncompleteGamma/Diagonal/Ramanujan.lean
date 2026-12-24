@@ -9,47 +9,55 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Regularized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ramanujan's remainder `θ(n)` and central exponential partial sums
+# Ramanujan's remainder $`\theta(n)` and central exponential partial sums
 
 Specializing the diagonal incomplete Gamma expansions of
-`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic` and
-`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Regularized` to positive integers
-`a = n` via the Erlang formula `TauCeti.regularizedGamma_natCast` identifies
-`n^{1 - n} e^n (γ(n, n) - Γ(n) / 2)` directly with Ramanujan's remainder `θ(n)` in
-`∑_{k < n} n^k / k! + (n^n / n!) θ(n) = e^n / 2`. This yields Ramanujan's four-term asymptotic
-expansion of `θ(n)` and the companion expansions and limits of the central exponential partial sums
-`e^{-n} ∑_{k ≤ n} n^k / k!` and `e^{-n} ∑_{k < n} n^k / k!` (DLMF 8.11.14–8.11.17).
+{module}`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic` and
+{module}`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Regularized` to positive
+integers $`a = n` via the Erlang formula {name}`TauCeti.regularizedGamma_natCast` identifies
+$`n^{1 - n} e^n (\gamma(n, n) - \Gamma(n) / 2)` directly with Ramanujan's remainder $`\theta(n)` in
+$`\sum_{k < n} n^k / k! + (n^n / n!) \theta(n) = e^n / 2`. This yields Ramanujan's four-term
+asymptotic expansion of $`\theta(n)` and the companion expansions and limits of the central
+exponential partial sums $`e^{-n} \sum_{k \le n} n^k / k!` and $`e^{-n} \sum_{k < n} n^k / k!` (DLMF
+8.11.14–8.11.17).
 
 ## Main definitions
 
-* `TauCeti.ramanujanTheta`: Ramanujan's remainder function `θ(n)` determined for every `n : ℕ` by
-  `∑_{k < n} n^k / k! + (n^n / n!) θ(n) = e^n / 2`.
+* {forward}`TauCeti.ramanujanTheta`: Ramanujan's remainder function $`\theta(n)` determined for
+  every $`n : \mathbb{N}` by $`\sum_{k < n} n^k / k! + (n^n / n!) \theta(n) = e^n / 2`.
 
 ## Main results
 
-* `TauCeti.sum_range_add_ramanujanTheta`, `TauCeti.exp_neg_mul_sum_range_eq_sub_ramanujanTheta`,
-  `TauCeti.exp_neg_mul_sum_range_succ_eq_add_sub_ramanujanTheta`,
-  `TauCeti.regularizedGamma_diag_natCast_eq_add_ramanujanTheta`, and
-  `TauCeti.ramanujanTheta_eq_mul_lowerIncompleteGamma_sub_half_Gamma`: Ramanujan's defining
+* {forward}`TauCeti.sum_range_add_ramanujanTheta`,
+  {forward}`TauCeti.exp_neg_mul_sum_range_eq_sub_ramanujanTheta`,
+  {forward}`TauCeti.exp_neg_mul_sum_range_succ_eq_add_sub_ramanujanTheta`,
+  {forward}`TauCeti.regularizedGamma_diag_natCast_eq_add_ramanujanTheta`, and
+  {forward}`TauCeti.ramanujanTheta_eq_mul_lowerIncompleteGamma_sub_half_Gamma`: Ramanujan's defining
   equation and incomplete-Gamma identities (DLMF 8.11.14–8.11.15).
-* `TauCeti.isBigO_ramanujanTheta_sub` and `TauCeti.tendsto_ramanujanTheta_atTop`: Ramanujan's
-  four-term expansion of `θ(n)` to `O(n^{-4})` and limit `θ(n) → 1 / 3` (DLMF 8.11.17).
-* `TauCeti.isBigO_exp_neg_mul_sum_range_succ_sub`, `TauCeti.isBigO_exp_neg_mul_sum_range_sub`,
-  `TauCeti.tendsto_exp_neg_mul_sum_range_atTop`, and
-  `TauCeti.tendsto_exp_neg_mul_sum_range_succ_atTop`: four-term expansions to `O(n^{-9/2})` and
-  limits `1 / 2` for the inclusive and strict central exponential partial sums (DLMF 8.11.16).
+* {forward}`TauCeti.isBigO_ramanujanTheta_sub` and {forward}`TauCeti.tendsto_ramanujanTheta_atTop`:
+  Ramanujan's four-term expansion of $`\theta(n)` to $`O(n^{-4})` and limit $`\theta(n) \to 1 / 3`
+  (DLMF 8.11.17).
+* {forward}`TauCeti.isBigO_exp_neg_mul_sum_range_succ_sub`,
+  {forward}`TauCeti.isBigO_exp_neg_mul_sum_range_sub`,
+  {forward}`TauCeti.tendsto_exp_neg_mul_sum_range_atTop`, and
+  {forward}`TauCeti.tendsto_exp_neg_mul_sum_range_succ_atTop`: four-term expansions to
+  $`O(n^{-9/2})` and limits $`1 / 2` for the inclusive and strict central exponential partial sums
+  (DLMF 8.11.16).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
+* _NIST Digital Library of Mathematical Functions_, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
   Eqs. 8.11.14–8.11.17.
-* S. Ramanujan, *Question 294*, J. Indian Math. Soc. **3** (1911), 128; *Collected Papers of
+* S. Ramanujan, _Question 294_, J. Indian Math. Soc. *3* (1911), 128; *Collected Papers of
   Srinivasa Ramanujan*, Cambridge Univ. Press (1927), 46–48 and 323–324.
-* E. T. Copson, *An approximation connected with $e^{-x}$*, Proc. Edinburgh Math. Soc. (2) **3**
+* E. T. Copson, _An approximation connected with $`e^{-x}`_, Proc. Edinburgh Math. Soc. (2) *3*
   (1933), 201–206.
-* J. D. Buckholtz, *Concerning an approximation of Copson*, Proc. Amer. Math. Soc. **14** (1963),
+* J. D. Buckholtz, _Concerning an approximation of Copson_, Proc. Amer. Math. Soc. *14* (1963),
   564–568.
 -/
 
@@ -62,27 +70,27 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- Ramanujan's remainder function `θ(n)` for the central partial sum of the exponential series
-(Ramanujan 1911; DLMF 8.11.14–8.11.15), uniquely determined for every `n : ℕ` by
-`∑ k < n, n ^ k / k! + (n ^ n / n!) * θ(n) = exp n / 2`. -/
+/-- Ramanujan's remainder function $`\theta(n)` for the central partial sum of the exponential
+series (Ramanujan 1911; DLMF 8.11.14–8.11.15), uniquely determined for every $`n : \mathbb{N}` by
+$`\sum_{k < n} \frac{n^k}{k!} + \frac{n^n}{n!} \theta(n) = \frac{\exp(n)}{2}`. -/
 def ramanujanTheta (n : ℕ) : ℝ :=
   (n ! : ℝ) / (n : ℝ) ^ n * (Real.exp n / 2 - ∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ))
 
-/-- Explicit formula unfolding `TauCeti.ramanujanTheta`. -/
+/-- Explicit formula unfolding {name}`TauCeti.ramanujanTheta`. -/
 theorem ramanujanTheta_def (n : ℕ) :
     ramanujanTheta n = (n ! : ℝ) / (n : ℝ) ^ n *
       (Real.exp n / 2 - ∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ)) := by rfl
 
-/-- At `n = 0`, `θ(0) = 1 / 2` under the convention `0 ^ 0 = 1`. -/
+/-- At $`n = 0`, $`\theta(0) = 1 / 2` under the convention $`0^0 = 1`. -/
 @[simp]
 theorem ramanujanTheta_zero : ramanujanTheta 0 = 1 / 2 := by simp [ramanujanTheta_def]
 
-/-- At `n = 1`, `θ(1) = e / 2 - 1`. -/
+/-- At $`n = 1`, $`\theta(1) = e / 2 - 1`. -/
 @[simp]
 theorem ramanujanTheta_one : ramanujanTheta 1 = Real.exp 1 / 2 - 1 := by simp [ramanujanTheta_def]
 
-/-- **DLMF 8.11.14 / Ramanujan's defining equation**: for every `n : ℕ`,
-`∑_{k < n} n^k / k! + (n^n / n!) θ(n) = e^n / 2`. -/
+/-- *DLMF 8.11.14 / Ramanujan's defining equation*: for every $`n : \mathbb{N}`,
+$`\sum_{k < n} n^k / k! + (n^n / n!) \theta(n) = e^n / 2`. -/
 theorem sum_range_add_ramanujanTheta (n : ℕ) :
     (∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ)) +
       (n : ℝ) ^ n / (n ! : ℝ) * ramanujanTheta n = Real.exp n / 2 := by
@@ -91,7 +99,8 @@ theorem sum_range_add_ramanujanTheta (n : ℕ) :
   have hp : (n : ℝ) ^ n ≠ 0 := by cases n <;> positivity
   field_simp [hf, hp]; ring
 
-/-- Normalized form of DLMF 8.11.14 for the strict partial sum `k < n`, valid for every `n : ℕ`. -/
+/-- Normalized form of DLMF 8.11.14 for the strict partial sum $`k < n`, valid for every
+$`n : \mathbb{N}`. -/
 theorem exp_neg_mul_sum_range_eq_sub_ramanujanTheta (n : ℕ) :
     Real.exp (-(n : ℝ)) * (∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ)) =
       1 / 2 - Real.exp (-(n : ℝ)) * (n : ℝ) ^ n / (n ! : ℝ) * ramanujanTheta n := by
@@ -100,26 +109,26 @@ theorem exp_neg_mul_sum_range_eq_sub_ramanujanTheta (n : ℕ) :
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   linear_combination h + 1 / 2 * he
 
-/-- Normalized form of DLMF 8.11.14 for the inclusive partial sum `k ≤ n`, valid for every
-`n : ℕ`. -/
+/-- Normalized form of DLMF 8.11.14 for the inclusive partial sum $`k \le n`, valid for every
+$`n : \mathbb{N}`. -/
 theorem exp_neg_mul_sum_range_succ_eq_add_sub_ramanujanTheta (n : ℕ) :
     Real.exp (-(n : ℝ)) * (∑ k ∈ Finset.range (n + 1), (n : ℝ) ^ k / (k ! : ℝ)) =
       1 / 2 + Real.exp (-(n : ℝ)) * (n : ℝ) ^ n / (n ! : ℝ) * (1 - ramanujanTheta n) := by
   rw [Finset.sum_range_succ, mul_add, exp_neg_mul_sum_range_eq_sub_ramanujanTheta]; ring
 
-/-- **DLMF 8.11.15**: for `n ≠ 0`, `P(n, n) = 1 / 2 + e^{-n} (n^n / n!) θ(n)`.
-The hypothesis `n ≠ 0` is necessary because `TauCeti.regularizedGamma 0 0 = 0`, whereas the
-right-hand side evaluates to `1` at `n = 0`. -/
+/-- *DLMF 8.11.15*: for $`n \ne 0`, $`P(n, n) = 1 / 2 + e^{-n} (n^n / n!) \theta(n)`.
+The hypothesis $`n \ne 0` is necessary because {lean}`TauCeti.regularizedGamma 0 0 = 0`, whereas the
+right-hand side evaluates to $`1` at $`n = 0`. -/
 theorem regularizedGamma_diag_natCast_eq_add_ramanujanTheta {n : ℕ} (hn : n ≠ 0) :
     regularizedGamma n n =
       1 / 2 + Real.exp (-(n : ℝ)) * (n : ℝ) ^ n / (n ! : ℝ) * ramanujanTheta n := by
   rw [regularizedGamma_natCast hn (Nat.cast_nonneg n), exp_neg_mul_sum_range_eq_sub_ramanujanTheta]
   ring
 
-/-- Exact incomplete-Gamma representation of `θ(n)` for `n ≠ 0`:
-`θ(n) = n^{1 - n} e^n (γ(n, n) - Γ(n) / 2)`.
-The hypothesis `n ≠ 0` is necessary because at `n = 0` the right-hand side is `0`, whereas
-`θ(0) = 1 / 2`. -/
+/-- Exact incomplete-Gamma representation of $`\theta(n)` for $`n \ne 0`:
+$`\theta(n) = n^{1 - n} e^n (\gamma(n, n) - \Gamma(n) / 2)`.
+The hypothesis $`n \ne 0` is necessary because at $`n = 0` the right-hand side is $`0`, whereas
+$`\theta(0) = 1 / 2`. -/
 theorem ramanujanTheta_eq_mul_lowerIncompleteGamma_sub_half_Gamma {n : ℕ} (hn : n ≠ 0) :
     ramanujanTheta n =
       (n : ℝ) ^ (1 - (n : ℝ)) * Real.exp n * (lowerIncompleteGamma n n - Real.Gamma n / 2) := by
@@ -146,8 +155,8 @@ theorem ramanujanTheta_eq_mul_lowerIncompleteGamma_sub_half_Gamma {n : ℕ} (hn 
             rw [hsub, hfact]; ring
     _ = ramanujanTheta n := by rw [hrpow, hexp, mul_one]; field_simp [hn_pos.ne', hG_pos.ne']
 
-/-- **DLMF 8.11.17 (Ramanujan's asymptotic expansion)**: four-term asymptotic expansion of
-`TauCeti.ramanujanTheta n` as `n → ∞`, with sharp remainder `O(n^{-4})`. -/
+/-- *DLMF 8.11.17 (Ramanujan's asymptotic expansion)*: four-term asymptotic expansion of
+{forward_lean}`TauCeti.ramanujanTheta n` as $`n \to \infty`, with sharp remainder $`O(n^{-4})`. -/
 theorem isBigO_ramanujanTheta_sub :
     (fun n : ℕ => ramanujanTheta n -
       (1 / 3 + 4 / (135 * (n : ℝ)) - 8 / (2835 * (n : ℝ) ^ 2) - 16 / (8505 * (n : ℝ) ^ 3)))
@@ -158,7 +167,7 @@ theorem isBigO_ramanujanTheta_sub :
   simp only [Function.comp_apply,
     ramanujanTheta_eq_mul_lowerIncompleteGamma_sub_half_Gamma (Nat.one_le_iff_ne_zero.mp hn)]
 
-/-- Ramanujan's limit `θ(n) → 1 / 3` as `n → ∞`. -/
+/-- Ramanujan's limit $`\theta(n) \to 1 / 3` as $`n \to \infty`. -/
 theorem tendsto_ramanujanTheta_atTop :
     Tendsto ramanujanTheta atTop (𝓝 (1 / 3)) := by
   have herr : Tendsto (fun n : ℕ => ramanujanTheta n -
@@ -179,8 +188,8 @@ theorem tendsto_ramanujanTheta_atTop :
   have hsum := (herr.add hmain).congr fun n => sub_add_cancel _ _
   rwa [zero_add] at hsum
 
-/-- **DLMF 8.11.16**: four-term asymptotic expansion of the central exponential partial sum
-`e^{-n} ∑_{k ≤ n} n^k / k!` as `n → ∞`, with remainder `O(n^{-9/2})`. -/
+/-- *DLMF 8.11.16*: four-term asymptotic expansion of the central exponential partial sum
+$`e^{-n} \sum_{k \le n} n^k / k!` as $`n \to \infty`, with remainder $`O(n^{-9/2})`. -/
 theorem isBigO_exp_neg_mul_sum_range_succ_sub :
     (fun n : ℕ => Real.exp (-(n : ℝ)) * (∑ k ∈ Finset.range (n + 1), (n : ℝ) ^ k / (k ! : ℝ)) -
       (1 / 2 + (Real.sqrt (2 * Real.pi * n))⁻¹ *
@@ -195,7 +204,7 @@ theorem isBigO_exp_neg_mul_sum_range_succ_sub :
     regularizedGamma_natCast (Nat.succ_ne_zero n) (Nat.cast_nonneg n)]; ring
 
 /-- Four-term asymptotic expansion of the strict central exponential partial sum
-`e^{-n} ∑_{k < n} n^k / k!` as `n → ∞`, with remainder `O(n^{-9/2})`. -/
+$`e^{-n} \sum_{k < n} n^k / k!` as $`n \to \infty`, with remainder $`O(n^{-9/2})`. -/
 theorem isBigO_exp_neg_mul_sum_range_sub :
     (fun n : ℕ => Real.exp (-(n : ℝ)) * (∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ)) -
       (1 / 2 - (Real.sqrt (2 * Real.pi * n))⁻¹ *
@@ -208,7 +217,7 @@ theorem isBigO_exp_neg_mul_sum_range_sub :
   simp only [Function.comp_apply,
     regularizedGamma_natCast (Nat.one_le_iff_ne_zero.mp hn) (Nat.cast_nonneg n)]; ring
 
-/-- Limit `e^{-n} ∑_{k < n} n^k / k! → 1 / 2` as `n → ∞`. -/
+/-- Limit $`e^{-n} \sum_{k < n} n^k / k! \to 1 / 2` as $`n \to \infty`. -/
 theorem tendsto_exp_neg_mul_sum_range_atTop :
     Tendsto (fun n : ℕ => Real.exp (-(n : ℝ)) * ∑ k ∈ Finset.range n, (n : ℝ) ^ k / (k ! : ℝ))
       atTop (𝓝 (1 / 2)) := by
@@ -217,7 +226,7 @@ theorem tendsto_exp_neg_mul_sum_range_atTop :
   simp only [Function.comp_apply,
     regularizedGamma_natCast (Nat.one_le_iff_ne_zero.mp hn) (Nat.cast_nonneg n)]; ring
 
-/-- Limit `e^{-n} ∑_{k ≤ n} n^k / k! → 1 / 2` as `n → ∞`. -/
+/-- Limit $`e^{-n} \sum_{k \le n} n^k / k! \to 1 / 2` as $`n \to \infty`. -/
 theorem tendsto_exp_neg_mul_sum_range_succ_atTop :
     Tendsto
       (fun n : ℕ => Real.exp (-(n : ℝ)) * ∑ k ∈ Finset.range (n + 1), (n : ℝ) ^ k / (k ! : ℝ))

@@ -11,49 +11,61 @@ import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Gaussian exponential reproduction
 
-The affine Gaussian integral on `ℂ` has independent holomorphic and antiholomorphic linear
-terms. Finite products give its diagonal version on `ι → ℂ`, with no restriction on the finite
-coordinate set. Conjugating any subset of the coordinates preserves the resulting exponential
-reproducing identity. These are the Gaussian calculations underlying coherent states and the
-Bargmann reproducing kernel; no space of holomorphic functions is constructed here.
+The affine Gaussian integral on $`\mathbb{C}` has independent holomorphic and antiholomorphic linear
+terms. Finite products give its diagonal version on $`\iota \to \mathbb{C}`, with no restriction on
+the finite coordinate set. Conjugating any subset of the coordinates preserves the resulting
+exponential reproducing identity. These are the Gaussian calculations underlying coherent states and
+the Bargmann reproducing kernel; no space of holomorphic functions is constructed here.
 
 ## Main results
 
-* `TauCeti.integral_cexp_neg_mul_norm_sq_add`: the scalar affine integral for `Re a > 0`.
-* `TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`: its finite-dimensional diagonal version.
-* `TauCeti.integrable_exp_neg_mul_sum_norm_sq`: the real Gaussian `exp (-c |z|²)`, `c > 0`, is
-  integrable on `ι → ℂ`.
-* `TauCeti.integral_cexp_coordinate_conj` and `TauCeti.integrable_cexp_coordinate_conj`:
-  integration and integrability after conjugating selected coordinates.
-* `TauCeti.integral_cexp_reproducing`: exponential reproduction at any positive Gaussian scale.
-* `TauCeti.integral_cexp_reproducing_pi`: reproduction in the `π` convention.
-* `TauCeti.integral_cexp_gaussian_convolution`: the coherent-state kernel projection identity.
+* {forward}`TauCeti.integral_cexp_neg_mul_norm_sq_add`: the scalar affine integral for
+  $`\operatorname{Re} a > 0`.
+* {forward}`TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`: its finite-dimensional diagonal version.
+* {forward}`TauCeti.integrable_exp_neg_mul_sum_norm_sq`: the real Gaussian $`\exp(-c |z|^2)`,
+  $`c > 0`, is integrable on $`\iota \to \mathbb{C}`.
+* {forward}`TauCeti.integral_cexp_coordinate_conj` and
+  {forward}`TauCeti.integrable_cexp_coordinate_conj`: integration and integrability after
+  conjugating selected coordinates.
+* {forward}`TauCeti.integral_cexp_reproducing`: exponential reproduction at any positive Gaussian
+  scale.
+* {forward}`TauCeti.integral_cexp_reproducing_pi`: reproduction in the $`\pi` convention.
+* {forward}`TauCeti.integral_cexp_gaussian_convolution`: the coherent-state kernel projection
+  identity.
 
 ## Normalization
 
-Write `N = Fintype.card ι` and `|z|² = ∑ i, ‖z i‖²`, the Euclidean square rather than the
-square of the sup norm on `ι → ℂ`. At scale `t > 0` the Gaussian probability weight is
-`(t/π)^N exp (-t |z|²) dz`. Thus `t = 1` uses `π^(-N) dz`, while `t = π` uses ordinary Lebesgue
-measure and the weight `exp (-π |z|²)`. Explicitly, the coordinate dilation `u = √π z` has real
-Jacobian `π^N`, so `π^(-N) du = dz` and `|u|² = π |z|²`. Dilation of the exponential parameters
-by `√π` gives the two factors of `π` in `integral_cexp_reproducing_pi`. Real dilation commutes
-with every coordinate conjugation. All integrals use Mathlib's native `MeasureTheory` measures.
+Write $`N = \operatorname{card}(\iota)` and $`|z|^2 = \sum_i \|z_i\|^2`, the Euclidean square rather
+than the square of the sup norm on $`\iota \to \mathbb{C}`. At scale $`t > 0` the Gaussian
+probability weight is $`(t/\pi)^N \exp(-t |z|^2)\, dz`. Thus $`t = 1` uses $`\pi^{-N} dz`, while
+$`t = \pi` uses ordinary Lebesgue measure and the weight $`\exp(-\pi |z|^2)`. Explicitly, the
+coordinate dilation $`u = \sqrt{\pi} z` has real Jacobian $`\pi^N`, so $`\pi^{-N} du = dz` and
+$`|u|^2 = \pi |z|^2`. Dilation of the exponential parameters by $`\sqrt{\pi}` gives the two factors
+of $`\pi` in {forward (full := TauCeti.integral_cexp_reproducing_pi)}`integral_cexp_reproducing_pi`.
+Real dilation commutes with every coordinate conjugation. All integrals use Mathlib's native
+measure-theory measures.
 
 ## Provenance
 
-`TauCeti.integral_cexp_neg_mul_norm_sq_add` adapts `New.Fock.integral_cexp_neg_star_mul`
-(file `src/Lib/General/Analysis/GaussianIntegral.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The independent linear terms and the diagonal finite-product formulation are new here.
-`TauCeti.integral_cexp_reproducing` and `TauCeti.integral_cexp_gaussian_convolution` adapt
-`New.Fock.integral_exp_holomorphicCoord` and the convolution calculation in
-`New.Fock.isVacuum_realVac` (file `src/Lib/Weil/Fock/Basic.lean`) in the same source.
-The arbitrary positive scale is new here. The proofs use Mathlib's real Gaussian integral and
-finite products in place of the source's general accretive-matrix theory.
+{forward}`TauCeti.integral_cexp_neg_mul_norm_sq_add` adapts the source's complex Gaussian integral
+lemma (file
+[src/Lib/General/Analysis/GaussianIntegral.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Analysis/GaussianIntegral.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+independent linear terms and the diagonal finite-product formulation are new here.
+{forward}`TauCeti.integral_cexp_reproducing` and
+{forward}`TauCeti.integral_cexp_gaussian_convolution` adapt the source's lemma on exponential
+integrals in holomorphic coordinates and the convolution calculation in the source's lemma that the
+real vacuum is a vacuum (file
+[src/Lib/Weil/Fock/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Weil/Fock/Basic.lean))
+in the same source. The arbitrary positive scale is new here. The proofs use Mathlib's real Gaussian
+integral and finite products in place of the source's general accretive-matrix theory.
 
 ## References
 
@@ -131,8 +143,8 @@ theorem integrable_cexp_neg_sum_mul_norm_sq_add {a : ι → ℂ}
     exp (-a i * (‖z‖ : ℂ) ^ 2 + b i * z + c i * conj z))
     (fun i ↦ integrable_cexp_neg_mul_norm_sq_add (ha i) (b i) (c i))
 
-/-- The real Gaussian `exp (-c |z|²)`, where `|z|² = ∑ i, ‖z i‖²`, is integrable on `ι → ℂ` for
-`c > 0`. -/
+/-- The real Gaussian $`\exp(-c |z|^2)`, where $`|z|^2 = \sum_i \|z_i\|^2`, is integrable on
+$`\iota \to \mathbb{C}` for $`c > 0`. -/
 theorem integrable_exp_neg_mul_sum_norm_sq {c : ℝ} (hc : 0 < c) :
     Integrable fun z : ι → ℂ ↦ Real.exp (-(c * ∑ i, ‖z i‖ ^ 2)) := by
   have h := (integrable_cexp_neg_sum_mul_norm_sq_add (ι := ι) (a := fun _ ↦ (c : ℂ))
@@ -141,7 +153,7 @@ theorem integrable_exp_neg_mul_sum_norm_sq {c : ℝ} (hc : 0 < c) :
   simp [Complex.norm_exp, ← Complex.ofReal_pow, Finset.mul_sum]
 
 /-- The exponential Gaussian integral is unchanged by conjugating any chosen coordinates.
-The Boolean function `e` marks the coordinates to conjugate. -/
+The Boolean function {lean}`e` marks the coordinates to conjugate. -/
 theorem integral_cexp_coordinate_conj {a : ℂ} (ha : 0 < a.re)
     (e : ι → Bool) (b c : ι → ℂ) :
     ∫ z : ι → ℂ,
@@ -183,8 +195,8 @@ theorem integrable_cexp_coordinate_conj {a : ℂ} (ha : 0 < a.re)
     (ne_of_apply_ne re (ne_of_gt ha)))) (exp_ne_zero _)
 
 /-- Gaussian integration reproduces exponentials in partially conjugated complex coordinates.
-The measure is `(t / π)^N` times Lebesgue measure; its Gaussian weight is `exp (-t |z|²)`.
-At `t = 1` this is the convention with Lebesgue measure divided by `π^N`. -/
+The measure is $`(t / \pi)^N` times Lebesgue measure; its Gaussian weight is $`\exp(-t |z|^2)`.
+At $`t = 1` this is the convention with Lebesgue measure divided by $`\pi^N`. -/
 theorem integral_cexp_reproducing {t : ℝ} (ht : 0 < t)
     (e : ι → Bool) (b w : ι → ℂ) :
     ∫ z : ι → ℂ,
@@ -208,8 +220,8 @@ theorem integral_cexp_reproducing {t : ℝ} (ht : 0 < t)
   simp only [mul_assoc, mul_div_cancel_left₀ _ ht0]
   rw [← mul_assoc, ofReal_pow, hscale, one_mul]
 
-/-- Exponential reproduction for the weight `exp (-π |z|²)` and ordinary Lebesgue measure,
-with the factor `π` in both linear exponents. -/
+/-- Exponential reproduction for the weight $`\exp(-\pi |z|^2)` and ordinary Lebesgue measure,
+with the factor $`\pi` in both linear exponents. -/
 theorem integral_cexp_reproducing_pi (e : ι → Bool) (b w : ι → ℂ) :
     ∫ z : ι → ℂ,
       exp ((Real.pi : ℂ) * ∑ i, b i * (if e i then conj (z i) else z i)) *
@@ -220,9 +232,9 @@ theorem integral_cexp_reproducing_pi (e : ι → Bool) (b w : ι → ℂ) :
     ENNReal.ofReal_one, one_smul, Finset.mul_sum, mul_assoc] using
     integral_cexp_reproducing Real.pi_pos e (fun i ↦ (Real.pi : ℂ) * b i) w
 
-/-- The Gaussian coherent-state kernel is idempotent under normalized convolution.
-Here `K(x,y) = exp (-t |x|²/2 - t |y|²/2 + t ∑ conj(yᵢ) xᵢ)`; the identity is
-`∫ K(x,z) K(z,y) (t/π)^N dz = K(x,y)`. -/
+/-- The Gaussian coherent-state kernel is idempotent under normalized convolution. Here
+$`K(x,y) = \exp\left(-t |x|^2/2 - t |y|^2/2 + t \sum_i \operatorname{conj}(y_i) x_i\right)`; the
+identity is $`\int K(x,z) K(z,y) (t/\pi)^N \, dz = K(x,y)`. -/
 theorem integral_cexp_gaussian_convolution {t : ℝ} (ht : 0 < t) (x y : ι → ℂ) :
     ∫ z : ι → ℂ,
       exp (-(t : ℂ) / 2 * ∑ i, (‖x i‖ : ℂ) ^ 2 -

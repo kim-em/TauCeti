@@ -9,39 +9,47 @@ public import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.Neville
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Modulus
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.RiemannFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic relations of the Jacobian elliptic functions
 
-With `k = thetaModulus τ` and `k′ = thetaComplModulus τ`, Neville's theta functions satisfy
-(DLMF 22.6.1, Whittaker–Watson §22.11)
+With {forward_lean (ns := TauCeti)}`k = thetaModulus τ` and
+$`k' = \operatorname{thetaComplModulus}(\tau)`, Neville's theta functions satisfy (DLMF 22.6.1,
+Whittaker–Watson §22.11)
 
-  `θ_s² + θ_c² = θ_n²`,  `θ_d² + k² θ_s² = θ_n²`,  `θ_d² − k² θ_c² = k′² θ_n²`,
+  $`\theta_s^2 + \theta_c^2 = \theta_n^2`, $`\theta_d^2 + k^2 \theta_s^2 = \theta_n^2`,
+  $`\theta_d^2 - k^2 \theta_c^2 = k'^2 \theta_n^2`,
 
-and hence, where `θ_n(u|τ) ≠ 0`,
+and hence, where $`\theta_n(u|\tau) \ne 0`,
 
-  `sn² + cn² = 1`,  `dn² + k² sn² = 1`,  `dn² − k² cn² = k′²`.
+  $`sn^2 + cn^2 = 1`,  $`dn^2 + k^2 sn^2 = 1`,  $`dn^2 - k^2 cn^2 = k'^2`.
 
-They are the quadratic relations of the theta functions at `ζ = u/θ₃²(0|τ)`, divided by theta
-constants, with Jacobi's derivative formula `θ₁′(0|τ) = θ₂(0|τ) θ₃(0|τ) θ₄(0|τ)` for the
-normalization of `θ_s`. The identity `k² + k′² = 1` is
-`TauCeti.thetaModulus_sq_add_thetaComplModulus_sq`.
+They are the quadratic relations of the theta functions at $`\zeta = u/\theta_3^2(0|\tau)`, divided
+by theta constants, with Jacobi's derivative formula
+$`\theta_1'(0|\tau) = \theta_2(0|\tau) \theta_3(0|\tau) \theta_4(0|\tau)` for the normalization of
+$`\theta_s`. The identity $`k^2 + k'^2 = 1` is
+{name}`TauCeti.thetaModulus_sq_add_thetaComplModulus_sq`.
 
-The proof follows `jacobi_sq_sum` in `DLMF/JacobiElliptic/ElementaryIdentities.lean` of
-lean-DLMF (https://github.com/bjbraams/lean-DLMF), rewritten for Tau Ceti's Neville thetas.
+The proof follows the source's Jacobi sum-of-squares lemma in the file
+DLMF/JacobiElliptic/ElementaryIdentities.lean of lean-DLMF (https://github.com/bjbraams/lean-DLMF),
+rewritten for Tau Ceti's Neville thetas.
 
 ## Main results
 
-* `TauCeti.nevilleTheta_sq_add_sq`: the three quadratic relations of the Neville thetas.
-* `TauCeti.jacobiSnTau_sq_add_jacobiCnTau_sq`: `sn² + cn² = 1`.
-* `TauCeti.jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq`: `dn² + k² sn² = 1`.
-* `TauCeti.jacobiDnTau_sq_sub_thetaModulus_sq_mul_jacobiCnTau_sq`: `dn² − k² cn² = k′²`.
+* {forward}`TauCeti.nevilleTheta_sq_add_sq`: the three quadratic relations of the Neville thetas.
+* {forward}`TauCeti.jacobiSnTau_sq_add_jacobiCnTau_sq`: $`sn^2 + cn^2 = 1`.
+* {forward}`TauCeti.jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq`: $`dn^2 + k^2 sn^2 = 1`.
+* {forward}`TauCeti.jacobiDnTau_sq_sub_thetaModulus_sq_mul_jacobiCnTau_sq`:
+  $`dn^2 - k^2 cn^2 = k'^2`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §22.11.
-* D. F. Lawden, *Elliptic Functions and Applications*, (2.1.9)–(2.1.11).
-* NIST *Digital Library of Mathematical Functions*, 22.6.1.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §22.11.
+* D. F. Lawden, _Elliptic Functions and Applications_, (2.1.9)–(2.1.11).
+* NIST _Digital Library of Mathematical Functions_, 22.6.1.
 -/
 
 public section
@@ -50,9 +58,10 @@ open Complex
 
 namespace TauCeti
 
-/-- **The quadratic relations of Neville's theta functions** (DLMF 22.6.1): with
-`k = thetaModulus τ` and `k′ = thetaComplModulus τ`, `θ_s² + θ_c² = θ_n²`,
-`θ_d² + k² θ_s² = θ_n²` and `θ_d² − k² θ_c² = k′² θ_n²`. For `τ.im ≤ 0` all of these are `0`. -/
+/-- *The quadratic relations of Neville's theta functions* (DLMF 22.6.1): with
+{forward_lean}`k = thetaModulus τ` and $`k' = \operatorname{thetaComplModulus}(\tau)`,
+$`\theta_s^2 + \theta_c^2 = \theta_n^2`, $`\theta_d^2 + k^2 \theta_s^2 = \theta_n^2` and
+$`\theta_d^2 - k^2 \theta_c^2 = k'^2 \theta_n^2`. For {lean}`τ.im ≤ 0` all of these are $`0`. -/
 theorem nevilleTheta_sq_add_sq (τ u : ℂ) :
     nevilleTheta .s τ u ^ 2 + nevilleTheta .c τ u ^ 2 = nevilleTheta .n τ u ^ 2 ∧
       nevilleTheta .d τ u ^ 2 + thetaModulus τ ^ 2 * nevilleTheta .s τ u ^ 2 =
@@ -72,7 +81,7 @@ theorem nevilleTheta_sq_add_sq (τ u : ℂ) :
   · linear_combination jacobiThetaThree_sq_mul_jacobiThetaFour_zero_sq ζ τ
   · linear_combination -jacobiThetaFour_sq_mul_jacobiThetaFour_zero_sq ζ τ
 
-/-- `sn²(u|τ) + cn²(u|τ) = 1` where `θ_n(u|τ) ≠ 0` (DLMF 22.6.1). -/
+/-- $`sn^2(u|\tau) + cn^2(u|\tau) = 1` where $`\theta_n(u|\tau) \ne 0` (DLMF 22.6.1). -/
 @[simp]
 theorem jacobiSnTau_sq_add_jacobiCnTau_sq {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     jacobiSnTau τ u ^ 2 + jacobiCnTau τ u ^ 2 = 1 := by
@@ -81,8 +90,8 @@ theorem jacobiSnTau_sq_add_jacobiCnTau_sq {τ u : ℂ} (hu : nevilleTheta .n τ 
   field_simp
   linear_combination h
 
-/-- `dn²(u|τ) + k² sn²(u|τ) = 1` where `θ_n(u|τ) ≠ 0`, with `k = thetaModulus τ`
-(DLMF 22.6.1). -/
+/-- $`dn^2(u|\tau) + k^2 sn^2(u|\tau) = 1` where $`\theta_n(u|\tau) \ne 0`, with
+{forward_lean}`k = thetaModulus τ` (DLMF 22.6.1). -/
 @[simp]
 theorem jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq {τ u : ℂ}
     (hu : nevilleTheta .n τ u ≠ 0) :
@@ -92,8 +101,9 @@ theorem jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq {τ u : ℂ}
   field_simp
   linear_combination h
 
-/-- `dn²(u|τ) − k² cn²(u|τ) = k′²` where `θ_n(u|τ) ≠ 0`, with `k = thetaModulus τ` and
-`k′ = thetaComplModulus τ` (DLMF 22.6.1). -/
+/-- $`dn^2(u|\tau) - k^2 cn^2(u|\tau) = k'^2` where $`\theta_n(u|\tau) \ne 0`, with
+{forward_lean}`k = thetaModulus τ` and $`k' = \operatorname{thetaComplModulus}(\tau)` (DLMF 22.6.1).
+-/
 theorem jacobiDnTau_sq_sub_thetaModulus_sq_mul_jacobiCnTau_sq {τ u : ℂ}
     (hu : nevilleTheta .n τ u ≠ 0) :
     jacobiDnTau τ u ^ 2 - thetaModulus τ ^ 2 * jacobiCnTau τ u ^ 2 = thetaComplModulus τ ^ 2 := by

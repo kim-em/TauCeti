@@ -9,34 +9,41 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import TauCeti.Analysis.Complex.GrowthOrder.Logarithmic
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Growth
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the reciprocal Gamma functions
 
-The reciprocals `1/Γ`, `1/Γ_ℝ` and `1/Γ_ℂ` are entire of order exactly one. The upper bounds are
-the explicit estimates `‖Γ(s)⁻¹‖ ≤ exp (C (1 + ‖s‖) log (2 + ‖s‖))` of
-`TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Growth`.
+The reciprocals $`1/\Gamma`, $`1/\Gamma_{\mathbb{R}}` and $`1/\Gamma_{\mathbb{C}}` are entire of
+order exactly one. The upper bounds are the explicit estimates
+$`\|\Gamma(s)^{-1}\| \le \exp (C (1 + \|s\|) \log (2 + \|s\|))` of
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Growth`.
 
-The order cannot be lowered, and `1/Γ` is not even of exponential type. Euler's reflection
-formula gives `‖Γ(-n - 1/2)⁻¹‖ = Γ(n + 3/2)/π ≥ n!/π`, which beats every `exp (C n)`; at the
-intervening points `-n` the reciprocal is `0`. The same half-integer points give the lower
-bounds for `1/Γ_ℝ` (at `-2n - 1`) and for `1/Γ_ℂ` (at `-n - 1/2`).
+The order cannot be lowered, and $`1/\Gamma` is not even of exponential type. Euler's reflection
+formula gives $`\|\Gamma(-n - 1/2)^{-1}\| = \Gamma(n + 3/2)/\pi \ge n!/\pi`, which beats every
+$`\exp(C(n))`; at the intervening points $`-n` the reciprocal is $`0`. The same half-integer points
+give the lower bounds for $`1/\Gamma_{\mathbb{R}}` (at $`-2n - 1`) and for $`1/\Gamma_{\mathbb{C}}`
+(at $`-n - 1/2`).
 
 ## Main results
 
-* `TauCeti.orderLE_inv_Gamma`, `TauCeti.orderLE_inv_Gammaℝ`, `TauCeti.orderLE_inv_Gammaℂ`:
-  the three reciprocals have order at most one.
-* `TauCeti.norm_inv_Gamma_neg_nat_sub_half`: `‖Γ(-n - 1/2)⁻¹‖ = Γ(n + 3/2)/π`.
-* `TauCeti.not_isBigO_inv_Gamma_exp_mul_norm`: `1/Γ` is not `O(exp (C ‖s‖))` for any `C`, and
-  likewise `TauCeti.not_isBigO_inv_Gammaℝ_exp_mul_norm` and
-  `TauCeti.not_isBigO_inv_Gammaℂ_exp_mul_norm`.
-* `TauCeti.orderLE_inv_Gamma_iff`, `TauCeti.orderLE_inv_Gammaℝ_iff`,
-  `TauCeti.orderLE_inv_Gammaℂ_iff`: each reciprocal has order at most `A` exactly when `1 ≤ A`.
+* {forward}`TauCeti.orderLE_inv_Gamma`, {forward}`TauCeti.orderLE_inv_Gammaℝ`,
+  {forward}`TauCeti.orderLE_inv_Gammaℂ`: the three reciprocals have order at most one.
+* {forward}`TauCeti.norm_inv_Gamma_neg_nat_sub_half`:
+  $`\|\Gamma(-n - 1/2)^{-1}\| = \Gamma(n + 3/2)/\pi`.
+* {forward}`TauCeti.not_isBigO_inv_Gamma_exp_mul_norm`: $`1/\Gamma` is not $`O(\exp (C \|s\|))` for
+  any $`C`, and likewise {forward}`TauCeti.not_isBigO_inv_Gammaℝ_exp_mul_norm` and
+  {forward}`TauCeti.not_isBigO_inv_Gammaℂ_exp_mul_norm`.
+* {forward}`TauCeti.orderLE_inv_Gamma_iff`, {forward}`TauCeti.orderLE_inv_Gammaℝ_iff`,
+  {forward}`TauCeti.orderLE_inv_Gammaℂ_iff`: each reciprocal has order at most $`A` exactly when
+  $`1 \le A`.
 
 ## References
 
 * DLMF 5.5.3 (reflection) and 5.11.1 (Stirling).
-* H. Davenport, *Multiplicative Number Theory*, §11.
+* H. Davenport, _Multiplicative Number Theory_, §11.
 -/
 
 public section
@@ -48,22 +55,22 @@ namespace TauCeti
 
 /-! ### Upper bounds -/
 
-/-- `1/Γ` has order at most one. -/
+/-- $`1/\Gamma` has order at most one. -/
 theorem orderLE_inv_Gamma : OrderLE (fun s ↦ (Gamma s)⁻¹) 1 :=
   orderLE_one_of_norm_le_exp_mul_log norm_inv_Gamma_le_exp_mul_log
 
-/-- `1/Γ_ℝ` has order at most one. -/
+/-- $`1/\Gamma_{\mathbb{R}}` has order at most one. -/
 theorem orderLE_inv_Gammaℝ : OrderLE (fun s ↦ (Gammaℝ s)⁻¹) 1 :=
   orderLE_one_of_norm_le_exp_mul_log norm_inv_Gammaℝ_le_exp_mul_log
 
-/-- `1/Γ_ℂ` has order at most one. -/
+/-- $`1/\Gamma_{\mathbb{C}}` has order at most one. -/
 theorem orderLE_inv_Gammaℂ : OrderLE (fun s ↦ (Gammaℂ s)⁻¹) 1 :=
   orderLE_one_of_norm_le_exp_mul_log norm_inv_Gammaℂ_le_exp_mul_log
 
 /-! ### Lower bounds at the negative half-integers -/
 
 /-- Euler's reflection formula at the negative half-integers:
-`‖Γ(-n - 1/2)⁻¹‖ = Γ(n + 3/2)/π`. -/
+$`\|\Gamma(-n - 1/2)^{-1}\| = \Gamma(n + 3/2)/\pi`. -/
 theorem norm_inv_Gamma_neg_nat_sub_half (n : ℕ) :
     ‖(Gamma (-n - 1 / 2))⁻¹‖ = Real.Gamma (n + 3 / 2) / π := by
   have h := congrArg norm (Int.inv_Gamma_one_half_sub ((n + 1 : ℕ) : ℤ))
@@ -76,7 +83,7 @@ theorem norm_inv_Gamma_neg_nat_sub_half (n : ℕ) :
     one_mul, Gamma_ofReal, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos,
     abs_of_pos Real.pi_pos] using h
 
-/-- `n! ≤ Γ(n + 3/2)` for `n ≥ 1`, by monotonicity of `Γ` on `[2, ∞)`. -/
+/-- $`n! \le \Gamma(n + 3/2)` for $`n \ge 1`, by monotonicity of $`\Gamma` on $`[2, \infty)`. -/
 private theorem factorial_le_Gamma_add_three_halves {n : ℕ} (hn : 1 ≤ n) :
     (n ! : ℝ) ≤ Real.Gamma (n + 3 / 2) := by
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -84,36 +91,36 @@ private theorem factorial_le_Gamma_add_three_halves {n : ℕ} (hn : 1 ≤ n) :
   exact Real.Gamma_strictMonoOn_Ici.monotoneOn (Set.mem_Ici.2 (by linarith))
     (Set.mem_Ici.2 (by linarith)) (by linarith)
 
-/-- `n! ≤ π ‖Γ(-n - 1/2)⁻¹‖` for `n ≥ 1`. -/
+/-- $`n! \le \pi \|\Gamma(-n - 1/2)^{-1}\|` for $`n \ge 1`. -/
 private theorem factorial_le_norm_inv_Gamma {n : ℕ} (hn : 1 ≤ n) :
     (n ! : ℝ) ≤ π * ‖(Gamma (-n - 1 / 2))⁻¹‖ := by
   rw [norm_inv_Gamma_neg_nat_sub_half, mul_div_cancel₀ _ Real.pi_ne_zero]
   exact factorial_le_Gamma_add_three_halves hn
 
-/-- The points `-n - 1/2` tend to infinity. -/
+/-- The points $`-n - 1/2` tend to infinity. -/
 private theorem tendsto_neg_nat_sub_half :
     Tendsto (fun n : ℕ ↦ -(n : ℂ) - 1 / 2) atTop (cobounded ℂ) :=
   (tendsto_sub_const_cobounded _).comp (tendsto_neg_cobounded.comp tendsto_natCast_atTop_cobounded)
 
-/-- `‖-n - 1/2‖ ≤ n + 1/2`. -/
+/-- $`\|-n - 1/2\| \le n + 1/2`. -/
 private theorem norm_neg_nat_sub_half_le (n : ℕ) : ‖-(n : ℂ) - 1 / 2‖ ≤ 1 * n + 1 / 2 := by
   calc ‖-(n : ℂ) - 1 / 2‖ ≤ ‖-(n : ℂ)‖ + ‖(1 / 2 : ℂ)‖ := norm_sub_le _ _
     _ = 1 * n + 1 / 2 := by simp
 
-/-- `1/Γ` is not of exponential type: it is not `O(exp (C ‖s‖))` for any `C`. -/
+/-- $`1/\Gamma` is not of exponential type: it is not $`O(\exp (C \|s\|))` for any {lean}`C`. -/
 theorem not_isBigO_inv_Gamma_exp_mul_norm (C : ℝ) :
     ¬ (fun s ↦ (Gamma s)⁻¹) =O[cobounded ℂ] fun s ↦ Real.exp (C * ‖s‖) :=
   not_isBigO_exp_mul_norm_of_factorial_le tendsto_neg_nat_sub_half norm_neg_nat_sub_half_le
     zero_le_one Real.pi_pos.le (fun n hn ↦ by simpa using factorial_le_norm_inv_Gamma hn) C
 
-/-- `1/Γ` has order at most `A` exactly when `1 ≤ A`. -/
+/-- $`1/\Gamma` has order at most {lean}`A` exactly when $`1 \le A`. -/
 @[simp]
 theorem orderLE_inv_Gamma_iff {A : ℝ} : OrderLE (fun s ↦ (Gamma s)⁻¹) A ↔ 1 ≤ A :=
   ⟨fun h ↦ h.one_le_of_not_isBigO_exp
     (by simpa using not_isBigO_inv_Gamma_exp_mul_norm 1),
     orderLE_inv_Gamma.mono⟩
 
-/-- `1/Γ_ℝ` is not of exponential type, by its values at `-2n - 1`. -/
+/-- $`1/\Gamma_{\mathbb{R}}` is not of exponential type, by its values at $`-2n - 1`. -/
 theorem not_isBigO_inv_Gammaℝ_exp_mul_norm (C : ℝ) :
     ¬ (fun s ↦ (Gammaℝ s)⁻¹) =O[cobounded ℂ] fun s ↦ Real.exp (C * ‖s‖) := by
   have hz : Tendsto (fun n : ℕ ↦ 2 * (-(n : ℂ) - 1 / 2)) atTop (cobounded ℂ) :=
@@ -130,14 +137,14 @@ theorem not_isBigO_inv_Gammaℝ_exp_mul_norm (C : ℝ) :
     simp only [Gammaℝ_def, hhalf, mul_inv, norm_mul, norm_inv, hpow]
     exact (factorial_le_norm_inv_Gamma hn).trans_eq (by rw [norm_inv]; field_simp)
 
-/-- `1/Γ_ℝ` has order at most `A` exactly when `1 ≤ A`. -/
+/-- $`1/\Gamma_{\mathbb{R}}` has order at most {lean}`A` exactly when $`1 \le A`. -/
 @[simp]
 theorem orderLE_inv_Gammaℝ_iff {A : ℝ} : OrderLE (fun s ↦ (Gammaℝ s)⁻¹) A ↔ 1 ≤ A :=
   ⟨fun h ↦ h.one_le_of_not_isBigO_exp
     (by simpa using not_isBigO_inv_Gammaℝ_exp_mul_norm 1),
     orderLE_inv_Gammaℝ.mono⟩
 
-/-- `1/Γ_ℂ` is not of exponential type, by its values at `-n - 1/2`. -/
+/-- $`1/\Gamma_{\mathbb{C}}` is not of exponential type, by its values at $`-n - 1/2`. -/
 theorem not_isBigO_inv_Gammaℂ_exp_mul_norm (C : ℝ) :
     ¬ (fun s ↦ (Gammaℂ s)⁻¹) =O[cobounded ℂ] fun s ↦ Real.exp (C * ‖s‖) := by
   refine not_isBigO_exp_mul_norm_of_factorial_le tendsto_neg_nat_sub_half
@@ -152,7 +159,7 @@ theorem not_isBigO_inv_Gammaℂ_exp_mul_norm (C : ℝ) :
   simp only [Gammaℂ_def, mul_inv, norm_mul, norm_inv, hpow, Complex.norm_two]
   exact (factorial_le_norm_inv_Gamma hn).trans_eq (by rw [norm_inv]; field_simp)
 
-/-- `1/Γ_ℂ` has order at most `A` exactly when `1 ≤ A`. -/
+/-- $`1/\Gamma_{\mathbb{C}}` has order at most {lean}`A` exactly when $`1 \le A`. -/
 @[simp]
 theorem orderLE_inv_Gammaℂ_iff {A : ℝ} : OrderLE (fun s ↦ (Gammaℂ s)⁻¹) A ↔ 1 ≤ A :=
   ⟨fun h ↦ h.one_le_of_not_isBigO_exp

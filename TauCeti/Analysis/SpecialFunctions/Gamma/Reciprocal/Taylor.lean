@@ -17,44 +17,48 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 import TauCeti.Analysis.SpecialFunctions.Gamma.Taylor.Series
 import TauCeti.RingTheory.PowerSeries.Derivative
 
+set_option doc.verso true
+
 /-!
 # The Maclaurin series of the reciprocal Gamma function
 
-The reciprocal Gamma function `1 / Γ` is entire, so it is the sum of its Maclaurin series on all
-of `ℂ`: `1 / Γ(z) = ∑ c_k z ^ k` with `c_k = (1 / Γ)^(k)(0) / k!` (`Complex.invGammaCoeff`). The
-first coefficients are `c₀ = 0`, `c₁ = 1` and `c₂ = γ`, Euler's constant, and the coefficients
-satisfy the recurrence
+The reciprocal Gamma function $`1 / \Gamma` is entire, so it is the sum of its Maclaurin series on
+all of $`\mathbb{C}`: $`1 / \Gamma(z) = \sum_k c_k z^k` with $`c_k = (1 / \Gamma)^{(k)}(0) / k!`
+({forward}`Complex.invGammaCoeff`). The first coefficients are $`c_0 = 0`, $`c_1 = 1` and
+$`c_2 = \gamma`, Euler's constant, and the coefficients satisfy the recurrence
 
-`(k - 1) c_k = γ c_{k-1} - ζ(2) c_{k-2} + ζ(3) c_{k-3} - ⋯ + (-1) ^ k ζ(k - 1) c₁`.
+$$`(k - 1) c_k = \gamma c_{k-1} - \zeta(2) c_{k-2} + \zeta(3) c_{k-3} - \cdots + (-1)^k \zeta(k - 1) c_1`.
 
-The recurrence is the comparison of Taylor coefficients at `0` in the identity
-`z (1 / Γ)'(z) = (1 - z ψ(1 + z)) / Γ(z)`, valid when `z` is not a negative integer, in which
-`1 - z ψ(1 + z) = 1 + γ z - ∑_{j ≥ 2} (-1) ^ j ζ(j) z ^ j` for `‖z‖ < 1` by the Maclaurin
-series of `ψ(1 + z)`.
+The recurrence is the comparison of Taylor coefficients at $`0` in the identity
+$`z (1 / \Gamma)'(z) = (1 - z \psi(1 + z)) / \Gamma(z)`, valid when $`z` is not a negative integer,
+in which $`1 - z \psi(1 + z) = 1 + \gamma z - \sum_{j \ge 2} (-1)^j \zeta(j) z^j` for $`\|z\| < 1`
+by the Maclaurin series of $`\psi(1 + z)`.
 
 ## Main definitions
 
-* `Complex.invGammaCoeff k`: the `k`-th Maclaurin coefficient of `1 / Γ`.
+* {forward_lean (ns := Complex)}`invGammaCoeff k`: the $`k`-th Maclaurin coefficient of
+  $`1 / \Gamma`.
 
 ## Main results
 
-* `Complex.hasSum_invGammaCoeff`: `1 / Γ(z) = ∑ c_k z ^ k` for every complex `z`.
-* `Complex.coeff_taylorSeries_inv_Gamma`: the `c_k` are the coefficients of the formal Taylor
-  series of `1 / Γ` at `0`.
-* `Complex.invGammaCoeff_zero`, `Complex.invGammaCoeff_one`, `Complex.invGammaCoeff_two`:
-  `c₀ = 0`, `c₁ = 1`, `c₂ = γ`.
-* `Complex.mul_deriv_inv_Gamma`: `z (1 / Γ)'(z) = (1 - z ψ(1 + z)) / Γ(z)` when `z` is not a
-  negative integer.
-* `Complex.invGammaCoeff_recurrence`: the recurrence for the coefficients.
+* {forward}`Complex.hasSum_invGammaCoeff`: $`1 / \Gamma(z) = \sum_k c_k z^k` for every complex $`z`.
+* {forward}`Complex.coeff_taylorSeries_inv_Gamma`: the $`c_k` are the coefficients of the formal
+  Taylor series of $`1 / \Gamma` at $`0`.
+* {forward}`Complex.invGammaCoeff_zero`, {forward}`Complex.invGammaCoeff_one`,
+  {forward}`Complex.invGammaCoeff_two`: $`c_0 = 0`, $`c_1 = 1`, $`c_2 = \gamma`.
+* {name}`Complex.mul_deriv_inv_Gamma`: $`z (1 / \Gamma)'(z) = (1 - z \psi(1 + z)) / \Gamma(z)` when
+  $`z` is not a negative integer.
+* {forward}`Complex.invGammaCoeff_recurrence`: the recurrence for the coefficients.
 
 ## References
 
 * [NIST Digital Library of Mathematical Functions, equations 5.7.1 and
   5.7.2](https://dlmf.nist.gov/5.7).
 
-The statements are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Gamma/SeriesExpansions.lean` (`recipGammaCoeff`, `hasSum_recipGammaCoeff`,
-`mul_deriv_recipGamma`, `recipGammaCoeff_recurrence`).
+The statements are adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Gamma/SeriesExpansions.lean (the
+source's coefficient definition, its series expansion, its derivative identity and its
+recurrence).
 -/
 
 public section
@@ -63,17 +67,18 @@ open Finset Topology
 
 namespace Complex
 
-/-- The Maclaurin coefficients `c_k = (1 / Γ)^(k)(0) / k!` of the reciprocal Gamma function. -/
+/-- The Maclaurin coefficients $`c_k = (1 / \Gamma)^k(0) / k!` of the reciprocal Gamma function. -/
 noncomputable def invGammaCoeff (k : ℕ) : ℂ :=
   iteratedDeriv k (fun z => (Gamma z)⁻¹) 0 / (k.factorial : ℂ)
 
-/-- The `k`-th Maclaurin coefficient of `1 / Γ` is its `k`-th derivative at `0` divided by
-`k!`. -/
+/-- The {lean}`k`-th Maclaurin coefficient of $`1 / \Gamma` is its {lean}`k`-th derivative at $`0`
+divided by $`k!`. -/
 theorem invGammaCoeff_def (k : ℕ) :
     invGammaCoeff k = iteratedDeriv k (fun z => (Gamma z)⁻¹) 0 / (k.factorial : ℂ) :=
   (rfl)
 
-/-- The coefficients of the formal Taylor series of `1 / Γ` at `0` are the `invGammaCoeff k`. -/
+/-- The coefficients of the formal Taylor series of $`1 / \Gamma` at $`0` are the
+{lean}`invGammaCoeff k`. -/
 @[simp high]
 theorem coeff_taylorSeries_inv_Gamma (k : ℕ) :
     PowerSeries.coeff k (TauCeti.taylorSeries (fun z : ℂ => (Gamma z)⁻¹) 0) =
@@ -81,8 +86,8 @@ theorem coeff_taylorSeries_inv_Gamma (k : ℕ) :
   rw [invGammaCoeff_def]
   exact (differentiable_one_div_Gamma.analyticAt 0).coeff_taylorSeries_eq_iteratedDeriv_div k
 
-/-- **The Maclaurin series of the reciprocal Gamma function** (DLMF 5.7.1): for every complex
-`z`, `1 / Γ(z) = ∑ c_k z ^ k`. -/
+/-- *The Maclaurin series of the reciprocal Gamma function* (DLMF 5.7.1): for every complex
+{lean}`z`, $`1 / \Gamma(z) = \sum_k c_k z^k`. -/
 theorem hasSum_invGammaCoeff (z : ℂ) :
     HasSum (fun k : ℕ => invGammaCoeff k * z ^ k) (Gamma z)⁻¹ := by
   have h := hasSum_taylorSeries_of_entire differentiable_one_div_Gamma 0 z
@@ -94,21 +99,21 @@ theorem hasSum_invGammaCoeff (z : ℂ) :
   rw [hterm]
   exact h
 
-/-- The constant Maclaurin coefficient of `1 / Γ` is `0`: the reciprocal Gamma function vanishes
-at `0`. -/
+/-- The constant Maclaurin coefficient of $`1 / \Gamma` is $`0`: the reciprocal Gamma function
+vanishes at $`0`. -/
 @[simp]
 theorem invGammaCoeff_zero : invGammaCoeff 0 = 0 := by
   simp [invGammaCoeff_def, Gamma_zero]
 
-/-- The linear Maclaurin coefficient of `1 / Γ` is `1`. -/
+/-- The linear Maclaurin coefficient of $`1 / \Gamma` is $`1`. -/
 @[simp]
 theorem invGammaCoeff_one : invGammaCoeff 1 = 1 := by
   have h : deriv (fun z : ℂ => (Gamma z)⁻¹) 0 = 1 := by
     simpa using (hasDerivAt_inv_Gamma_neg_nat 0).deriv
   simp [invGammaCoeff_def, iteratedDeriv_one, h]
 
-/-- The Maclaurin coefficients of `z ↦ 1 - z * digamma (1 + z)`: they are `1`, Euler's constant
-`γ`, and `(-1) ^ (j + 1) * ζ(j)` for `j ≥ 2`. -/
+/-- The Maclaurin coefficients of {lean}`fun z : ℂ => 1 - z * digamma (1 + z)`: they are $`1`,
+Euler's constant $`\gamma`, and $`(-1)^{j + 1} \cdot \zeta(j)` for $`j \ge 2`. -/
 private noncomputable def oneSubMulDigammaCoeff (j : ℕ) : ℂ :=
   if j = 0 then 1 else if j = 1 then (Real.eulerMascheroniConstant : ℂ)
   else (-1) ^ (j + 1) * riemannZeta j
@@ -119,7 +124,7 @@ private theorem oneSubMulDigammaCoeff_of_two_le {j : ℕ} (hj : 2 ≤ j) :
   have hj1 : j ≠ 1 := by omega
   simp [oneSubMulDigammaCoeff, hj0, hj1]
 
-/-- On the unit disc, `1 - z ψ(1 + z) = 1 + γ z - ∑_{j ≥ 2} (-1) ^ j ζ(j) z ^ j`. -/
+/-- On the unit disc, $`1 - z \psi(1 + z) = 1 + \gamma z - \sum_{j \ge 2} (-1)^j \zeta(j) z^j`. -/
 private theorem hasSum_oneSubMulDigammaCoeff {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun j : ℕ => oneSubMulDigammaCoeff j * z ^ j) (1 - z * digamma (1 + z)) := by
   have h := (hasSum_digamma_one_add_add_eulerMascheroniConstant hz).mul_left (-z)
@@ -133,8 +138,8 @@ private theorem hasSum_oneSubMulDigammaCoeff {z : ℂ} (hz : ‖z‖ < 1) :
       one_ne_zero, pow_zero, pow_one]
     ring
 
-/-- The function `z ↦ 1 - z ψ(1 + z)` has the power series with coefficients
-`oneSubMulDigammaCoeff` at `0`. -/
+/-- The function $`z \mapsto 1 - z \psi(1 + z)` has the power series with coefficients
+{name}`oneSubMulDigammaCoeff` at $`0`. -/
 private theorem hasFPowerSeriesAt_one_sub_mul_digamma_one_add :
     HasFPowerSeriesAt (fun z : ℂ => 1 - z * digamma (1 + z))
       (FormalMultilinearSeries.ofScalars ℂ oneSubMulDigammaCoeff) 0 := by
@@ -146,8 +151,8 @@ private theorem hasFPowerSeriesAt_one_sub_mul_digamma_one_add :
   filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with z hz
   exact (hasSum_oneSubMulDigammaCoeff (mem_ball_zero_iff.mp hz)).tsum_eq
 
-/-- The convolution form of the recurrence: `k c_k = ∑_{j ≤ k} b_j c_{k-j}`, where the `b_j` are
-the Maclaurin coefficients of `1 - z ψ(1 + z)`. -/
+/-- The convolution form of the recurrence: $`k c_k = \sum_{j \le k} b_j c_{k-j}`, where the $`b_j`
+are the Maclaurin coefficients of $`1 - z \psi(1 + z)`. -/
 private theorem natCast_mul_invGammaCoeff (k : ℕ) :
     (k : ℂ) * invGammaCoeff k =
       ∑ j ∈ range (k + 1), oneSubMulDigammaCoeff j * invGammaCoeff (k - j) := by
@@ -176,10 +181,10 @@ private theorem natCast_mul_invGammaCoeff (k : ℕ) :
   rw [← hR, ← hT]
   rw [PowerSeries.coeff_X_mul_derivative, coeff_taylorSeries_inv_Gamma]
 
-/-- **The recurrence for the Maclaurin coefficients of the reciprocal Gamma function**
-(DLMF 5.7.2): `(k - 1) c_k = γ c_{k-1} + ∑_{j = 2}^{k-1} (-1) ^ (j + 1) ζ(j) c_{k-j}`. For
-`k ≤ 2` the sum is empty; for `k = 0` and `k = 1` both sides are `0`, and `k - 1` in the indices
-is the truncated difference of natural numbers. -/
+/-- *The recurrence for the Maclaurin coefficients of the reciprocal Gamma function* (DLMF 5.7.2):
+$`(k - 1) c_k = \gamma c_{k-1} + \sum_{j = 2}^{k-1} (-1)^{j + 1} \zeta(j) c_{k-j}`. For $`k \le 2`
+the sum is empty; for $`k = 0` and $`k = 1` both sides are $`0`, and $`k - 1` in the indices is the
+truncated difference of natural numbers. -/
 theorem invGammaCoeff_recurrence (k : ℕ) :
     ((k : ℂ) - 1) * invGammaCoeff k =
       Real.eulerMascheroniConstant * invGammaCoeff (k - 1) +
@@ -202,7 +207,7 @@ theorem invGammaCoeff_recurrence (k : ℕ) :
     push_cast at h ⊢
     linear_combination h
 
-/-- The quadratic Maclaurin coefficient of `1 / Γ` is Euler's constant `γ`. -/
+/-- The quadratic Maclaurin coefficient of $`1 / \Gamma` is Euler's constant $`\gamma`. -/
 @[simp]
 theorem invGammaCoeff_two : invGammaCoeff 2 = Real.eulerMascheroniConstant := by
   have hempty : Icc (2 : ℕ) 1 = ∅ := Icc_eq_empty (by omega)

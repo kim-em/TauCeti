@@ -10,44 +10,47 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal asymptotics of the incomplete Gamma functions
 
-For large positive `a`, the Euler integral `Γ(a) = ∫₀^∞ t^{a - 1} e^{-t} dt` concentrates in a
-window of width `O(√a)` around its saddle point `t = a`. Splitting the integral at `t = a` splits
-`Γ(a)` into the lower incomplete Gamma function `γ(a, a)` and the upper tail `Γ(a) - γ(a, a)`.
-After scaling `t = a (1 - x)`, both halves share the single convex phase
-`ψ(x) = -x - log (1 - x)` (evaluated at `x = v ∈ (0, 1)` on the lower side and `x = -v ∈ (-∞, 0)`
-on the upper side). Passing to the quadratic coordinate `u` with `u² / 2 = ψ(x)` turns the main
-contribution of each half into a linear combination of Gaussian moments
-`a ∫₀^∞ u^k e^{-a u² / 2} du`, with coefficients `q_k` on the lower side and `(-1)^k q_k` on the
-upper side.
+For large positive $`a`, the Euler integral $`\Gamma(a) = \int_0^\infty t^{a - 1} e^{-t} \, dt`
+concentrates in a window of width $`O(\sqrt{a})` around its saddle point $`t = a`. Splitting the
+integral at $`t = a` splits $`\Gamma(a)` into the lower incomplete Gamma function $`\gamma(a, a)`
+and the upper tail $`\Gamma(a) - \gamma(a, a)`. After scaling $`t = a(1 - x)`, both halves share the
+single convex phase $`\psi(x) = -x - \log (1 - x)` (evaluated at $`x = v \in (0, 1)` on the lower
+side and $`x = -v \in (-\infty, 0)` on the upper side). Passing to the quadratic coordinate $`u`
+with $`u^2 / 2 = \psi(x)` turns the main contribution of each half into a linear combination of
+Gaussian moments $`a \int_0^\infty u^k e^{-a u^2 / 2} \, du`, with coefficients $`q_k` on the lower
+side and $`(-1)^k q_k` on the upper side.
 
-Subtracting `Γ(a) / 2` from `γ(a, a)` cancels every even-order moment (all half-integer powers and
-`√(2π)` factors), leaving a pure series in integer powers of `a⁻¹`:
-`a^{1 - a} e^a (γ(a, a) - Γ(a) / 2) = 1/3 + 4/(135 a) - 8/(2835 a²) - 16/(8505 a³) + O(a^{-4})`.
+Subtracting $`\Gamma(a) / 2` from $`\gamma(a, a)` cancels every even-order moment (all half-integer
+powers and $`\sqrt{2\pi}` factors), leaving a pure series in integer powers of $`a^{-1}`:
+$`a^{1 - a} e^a (\gamma(a, a) - \Gamma(a) / 2) = 1/3 + 4/(135 a) - 8/(2835 a^2) - 16/(8505 a^3) + O(a^{-4})`.
 
 ## Main results
 
-* `TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub` and
-  `TauCeti.isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub`: eight-term normalized diagonal
-  expansions of `γ(a, a)` and `Γ(a) - γ(a, a)` to `O(a^{-7/2})`.
-* `TauCeti.isBigO_Gamma_sub_lowerIncompleteGamma_diag` and
-  `TauCeti.isBigO_lowerIncompleteGamma_diag`: six-term unnormalized diagonal expansions of
-  `Γ(a) - γ(a, a)` (DLMF 8.11.12) and `γ(a, a)` to `O(a^{a - 7/2} e^{-a})`.
-* `TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub_half_Gamma`: pure integer-power expansion of
-  `a^{1 - a} e^a (γ(a, a) - Γ(a) / 2)` to `O(a^{-4})`.
+* {forward}`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub` and
+  {forward}`TauCeti.isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub`: eight-term normalized
+  diagonal expansions of $`\gamma(a, a)` and $`\Gamma(a) - \gamma(a, a)` to $`O(a^{-7/2})`.
+* {forward}`TauCeti.isBigO_Gamma_sub_lowerIncompleteGamma_diag` and
+  {forward}`TauCeti.isBigO_lowerIncompleteGamma_diag`: six-term unnormalized diagonal expansions of
+  $`\Gamma(a) - \gamma(a, a)` (DLMF 8.11.12) and $`\gamma(a, a)` to $`O(a^{a - 7/2} e^{-a})`.
+* {forward}`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub_half_Gamma`: pure integer-power
+  expansion of $`a^{1 - a} e^a (\gamma(a, a) - \Gamma(a) / 2)` to $`O(a^{-4})`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
+* _NIST Digital Library of Mathematical Functions_, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
   Eq. 8.11.12.
-* E. T. Copson, *An approximation connected with $e^{-x}$*, Proc. Edinburgh Math. Soc. (2) **3**
+* E. T. Copson, _An approximation connected with $`e^{-x}`_, Proc. Edinburgh Math. Soc. (2) *3*
   (1933), 201–206.
-* F. G. Tricomi, *Asymptotische Eigenschaften der unvollständigen Gammafunktion*, Math. Z. **53**
+* F. G. Tricomi, _Asymptotische Eigenschaften der unvollständigen Gammafunktion_, Math. Z. *53*
   (1950), 136–148.
-* J. D. Buckholtz, *Concerning an approximation of Copson*, Proc. Amer. Math. Soc. **14** (1963),
+* J. D. Buckholtz, _Concerning an approximation of Copson_, Proc. Amer. Math. Soc. *14* (1963),
   564–568.
 -/
 
@@ -62,7 +65,8 @@ namespace TauCeti
 
 /-! ### Phase function and polynomial coordinate approximation -/
 
-/-- The saddle-point phase `ψ(x) = -x - log (1 - x)` governing Euler's integral near `t = a`. -/
+/-- The saddle-point phase $`\psi(x) = -x - \log (1 - x)` governing Euler's integral near $`t = a`.
+-/
 private def diagPhase (x : ℝ) : ℝ := -x - Real.log (1 - x)
 
 private theorem diagPhase_zero : diagPhase 0 = 0 := by simp [diagPhase]
@@ -163,12 +167,12 @@ private theorem diagPhase_upper_tail {v : ℝ} (hv : 1 / 3 ≤ v) :
   have hfv := hmono (left_mem_Icc.mpr hv) (right_mem_Icc.mpr hv) hv
   dsimp only at hfv; linarith
 
-/-- Degree-8 Taylor polynomial of `u / x(u) = x'(u) + u` for `ψ(x(u)) = u² / 2`. -/
+/-- Degree-8 Taylor polynomial of $`u / x(u) = x'(u) + u` for $`\psi(x(u)) = u^2 / 2`. -/
 private def diagQ (u : ℝ) : ℝ :=
   1 + 1 / 3 * u + 1 / 12 * u ^ 2 + 2 / 135 * u ^ 3 + 1 / 864 * u ^ 4 -
     1 / 2835 * u ^ 5 - 139 / 777600 * u ^ 6 - 1 / 25515 * u ^ 7 - 571 / 261273600 * u ^ 8
 
-/-- Coefficient sequence of `diagQ`. -/
+/-- Coefficient sequence of {name}`diagQ`. -/
 private def diagQCoeff : ℕ → ℝ
   | 0 => 1 | 1 => 1 / 3 | 2 => 1 / 12 | 3 => 2 / 135 | 4 => 1 / 864
   | 5 => -1 / 2835 | 6 => -139 / 777600 | 7 => -1 / 25515 | 8 => -571 / 261273600 | _ => 0
@@ -177,12 +181,13 @@ private theorem diagQ_mul_eq_sum (s u : ℝ) :
     diagQ (s * u) = ∑ k ∈ Finset.range 9, (diagQCoeff k * s ^ k) * u ^ k := by
   simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, diagQ, diagQCoeff]; ring
 
-/-- Degree-9 Taylor polynomial of the inverse phase coordinate `x(u)` with `x'(u) = diagQ u - u`. -/
+/-- Degree-9 Taylor polynomial of the inverse phase coordinate $`x(u)` with
+$`x'(u) = \operatorname{diagQ}(u) - u`. -/
 private def diagU (u : ℝ) : ℝ :=
   u - 1 / 3 * u ^ 2 + 1 / 36 * u ^ 3 + 1 / 270 * u ^ 4 + 1 / 4320 * u ^ 5 -
     1 / 17010 * u ^ 6 - 139 / 5443200 * u ^ 7 - 1 / 204120 * u ^ 8 - 571 / 2351462400 * u ^ 9
 
-/-- Quotient polynomial `(diagU u * diagQ u - u) / u ^ 10`. -/
+/-- Quotient polynomial {lean}`(diagU u * diagQ u - u) / u ^ 10`. -/
 private def diagR (u : ℝ) : ℝ :=
   -281 / 137781000 - 9571 / 27433728000 * u - 6149 / 888852787200 * u ^ 2 +
     198341 / 25395793920000 * u ^ 3 + 223 / 106662334464 * u ^ 4 +
@@ -363,8 +368,8 @@ private theorem abs_div_sub_diagQ_le {x u : ℝ} (hx : x ∈ Icc (-(1 / 3 : ℝ)
 
 /-! ### Gaussian moments and Laplace integral reduction -/
 
-/-- Eight-term asymptotic sum with sign `s = ±1` on odd moments (`s = 1` for `γ(a, a)`,
-`s = -1` for `Γ(a) - γ(a, a)`). -/
+/-- Eight-term asymptotic sum with sign $`s = \pm1` on odd moments ($`s = 1` for $`\gamma(a, a)`,
+$`s = -1` for $`\Gamma(a) - \gamma(a, a)`). -/
 private def diagSeries8 (s a : ℝ) : ℝ :=
   Real.sqrt (Real.pi / 2) * a ^ (1 / 2 : ℝ) + s * (1 / 3) +
     Real.sqrt (2 * Real.pi) / 24 * a ^ (-1 / 2 : ℝ) + s * (4 / (135 * a)) +
@@ -477,7 +482,9 @@ private theorem isBigO_gauss_tail {c s : ℝ} (hc : 0 < c) (hs : |s| = 1) :
     |>.mul_atTop_rpow_of_isBigO_rpow 1 (-5) (-4)
       (hbound.trans (isLittleO_exp_neg_mul_rpow_atTop (by positivity) (-5)).isBigO) (by norm_num)
 
-/-- Coordinate `u_-(v) = √(2 ψ(v))` for `v ∈ [0, 1/3]` and `u_+(v) = √(2 ψ(-v))` for `s = -1`. -/
+/-- Coordinate $`u_-(v) = \sqrt{2 \psi(v)}` for $`v \in [0, 1/3]` and $`u_+(v) = \sqrt{2 \psi(-v)}`
+for $`s = -1`.
+-/
 private def diagCoord (s v : ℝ) : ℝ := Real.sqrt (2 * diagPhase (s * v))
 
 private theorem mem_Icc_third_of_abs_eq_one {s v : ℝ} (hs : |s| = 1)
@@ -632,7 +639,7 @@ private theorem isBigO_main_interval {s : ℝ} (hs : |s| = 1) :
   rw [← hsplit]
   linear_combination -(integral_diagQ_mul_exp_eq ha hs)
 
-/-! ### Lower and upper integral decomposition at `t = a` -/
+/-! ### Lower and upper integral decomposition at $`t = a` -/
 
 private theorem rpow_exp_cancel {a : ℝ} (ha : 0 < a) :
     a ^ (1 - a) * Real.exp a * (a ^ a * Real.exp (-a)) = a ∧
@@ -834,8 +841,8 @@ private theorem isBigO_upper_sharp :
 
 /-! ### Diagonal incomplete Gamma expansions -/
 
-/-- Eight-term normalized diagonal asymptotic expansion of `TauCeti.lowerIncompleteGamma a a` as
-`a → +∞`. -/
+/-- Eight-term normalized diagonal asymptotic expansion of
+{forward_lean}`TauCeti.lowerIncompleteGamma a a` as $`a \to +\infty`. -/
 theorem isBigO_mul_lowerIncompleteGamma_diag_sub :
     (fun a : ℝ => a ^ (1 - a) * Real.exp a * lowerIncompleteGamma a a -
       (Real.sqrt (Real.pi / 2) * a ^ (1 / 2 : ℝ) + 1 / 3 +
@@ -851,7 +858,8 @@ theorem isBigO_mul_lowerIncompleteGamma_diag_sub :
   exact (h1.sub h2).congr' (Eventually.of_forall fun a => by unfold diagSeries8; ring) .rfl
 
 /-- Eight-term normalized diagonal asymptotic expansion of the upper incomplete Gamma tail
-`Real.Gamma a - TauCeti.lowerIncompleteGamma a a` as `a → +∞` (DLMF 8.11.12 to `O(a^{-7/2})`). -/
+{forward_lean}`Real.Gamma a - TauCeti.lowerIncompleteGamma a a` as $`a \to +\infty` (DLMF 8.11.12 to
+$`O(a^{-7/2})`). -/
 theorem isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub :
     (fun a : ℝ => a ^ (1 - a) * Real.exp a * (Real.Gamma a - lowerIncompleteGamma a a) -
       (Real.sqrt (Real.pi / 2) * a ^ (1 / 2 : ℝ) - 1 / 3 +
@@ -895,8 +903,9 @@ private theorem isBigO_unnormalized_six {f : ℝ → ℝ} (s : ℝ)
   · filter_upwards [eventually_gt_atTop (0 : ℝ)] with a ha
     rw [mul_right_comm, ← Real.rpow_add ha]; congr 2; ring
 
-/-- **DLMF 8.11.12** on `(0, ∞)`: six-term diagonal asymptotic expansion of the upper incomplete
-Gamma tail `Γ(a, a) = Real.Gamma a - TauCeti.lowerIncompleteGamma a a` as `a → +∞`. -/
+/-- *DLMF 8.11.12* on $`(0, \infty)`: six-term diagonal asymptotic expansion of the upper incomplete
+Gamma tail $`\Gamma(a, a)`, i.e.
+{lean}`fun a : ℝ => Real.Gamma a - TauCeti.lowerIncompleteGamma a a` as $`a \to +\infty`. -/
 theorem isBigO_Gamma_sub_lowerIncompleteGamma_diag :
     (fun a : ℝ => (Real.Gamma a - lowerIncompleteGamma a a) -
       a ^ (a - 1) * Real.exp (-a) *
@@ -908,8 +917,9 @@ theorem isBigO_Gamma_sub_lowerIncompleteGamma_diag :
     (isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub.congr_left fun a => by
       unfold diagSeries8; ring)).congr_left fun a => by ring
 
-/-- Six-term diagonal asymptotic expansion of `TauCeti.lowerIncompleteGamma a a` as `a → +∞`
-(the lower-tail companion to `TauCeti.isBigO_Gamma_sub_lowerIncompleteGamma_diag`). -/
+/-- Six-term diagonal asymptotic expansion of {forward_lean}`TauCeti.lowerIncompleteGamma a a` as
+$`a \to +\infty` (the lower-tail companion to
+{name}`TauCeti.isBigO_Gamma_sub_lowerIncompleteGamma_diag`). -/
 theorem isBigO_lowerIncompleteGamma_diag :
     (fun a : ℝ => lowerIncompleteGamma a a -
       a ^ (a - 1) * Real.exp (-a) *
@@ -921,8 +931,8 @@ theorem isBigO_lowerIncompleteGamma_diag :
     (isBigO_mul_lowerIncompleteGamma_diag_sub.congr_left fun a => by
       unfold diagSeries8; ring)).congr_left fun a => by ring
 
-/-- All even-order Gaussian moments cancel in `γ(a, a) - Γ(a) / 2`, yielding a pure integer-power
-expansion to `O(a^{-4})`. -/
+/-- All even-order Gaussian moments cancel in $`\gamma(a, a) - \Gamma(a) / 2`, yielding a pure
+integer-power expansion to $`O(a^{-4})`. -/
 theorem isBigO_mul_lowerIncompleteGamma_diag_sub_half_Gamma :
     (fun a : ℝ => a ^ (1 - a) * Real.exp a * (lowerIncompleteGamma a a - Real.Gamma a / 2) -
       (1 / 3 + 4 / (135 * a) - 8 / (2835 * a ^ 2) - 16 / (8505 * a ^ 3)))

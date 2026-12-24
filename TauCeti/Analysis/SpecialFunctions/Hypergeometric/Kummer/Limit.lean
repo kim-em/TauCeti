@@ -9,13 +9,15 @@ public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # A large-parameter limit of the Kummer function
 
-For arbitrary fixed complex `c` and `z`, the ordinary Kummer function
-`Γ(2k + c) 𝐌(k, 2k + c, z)` tends to `exp (z / 2)` as the natural number `k` tends to infinity.
-The lower parameter eventually has positive real part, so no restriction on `c` is needed.
-This asymptotic is used in minimal-solution arguments for the incomplete-gamma continued
+For arbitrary fixed complex $`c` and $`z`, the ordinary Kummer function
+$`\Gamma(2k + c) \mathbf{M}(k, 2k + c, z)` tends to $`\exp (z / 2)` as the natural number $`k` tends
+to infinity. The lower parameter eventually has positive real part, so no restriction on $`c` is
+needed. This asymptotic is used in minimal-solution arguments for the incomplete-gamma continued
 fractions; see [DLMF, §8.9](https://dlmf.nist.gov/8.9).
 -/
 
@@ -100,8 +102,8 @@ private theorem tendsto_kummer_coeff (c : ℂ) (n : ℕ) :
     filter_upwards [hpos] with k hk
     exact (kummer_coeff_succ c hk n).symm
 
-/-- The ordinary Kummer function with upper parameter `k` and lower parameter `2k + c`
-converges to `exp (z / 2)` for every fixed pair of complex numbers `c` and `z`. -/
+/-- The ordinary Kummer function with upper parameter $`k` and lower parameter $`2k + c`
+converges to {lean}`exp (z / 2)` for every fixed pair of complex numbers {lean}`c` and {lean}`z`. -/
 theorem tendsto_Gamma_mul_regularizedHGFun_nhds_exp_div_two (c z : ℂ) :
     Tendsto (fun k : ℕ => Gamma (2 * k + c) *
       regularizedHGFun {(k : ℂ)} {2 * k + c} z) atTop (𝓝 (exp (z / 2))) := by

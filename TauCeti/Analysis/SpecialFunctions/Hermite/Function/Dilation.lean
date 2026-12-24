@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilated Hermite functions
 
-For a scale `c` the dilated Hermite function `x ↦ √c ψₖ(c x)` is the image of the Hermite
-function `ψₖ` (`TauCeti.hermiteFunction`) under the dilation by `c`, normalized so that for
-`0 < c` the dilation is unitary on `L²(ℝ)`. The dilated functions are therefore again orthonormal.
+For a scale $`c` the dilated Hermite function $`x \mapsto \sqrt{c} \psi_k(c x)` is the image of the
+Hermite function $`\psi_k` ({name}`TauCeti.hermiteFunction`) under the dilation by $`c`, normalized
+so that for $`0 < c` the dilation is unitary on $`L^2(\mathbb{R})`. The dilated functions are
+therefore again orthonormal.
 
 ## Main definitions
 
-* `TauCeti.dilatedHermiteFunction c k`: the function `x ↦ √c ψₖ(c x)`.
+* {forward_lean}`TauCeti.dilatedHermiteFunction c k`: the function
+  $`x \mapsto \sqrt{c} \psi_k(c x)`.
 
 ## Main results
 
-* `TauCeti.memLp_two_dilatedHermiteFunction`: the dilated Hermite functions are square
+* {forward}`TauCeti.memLp_two_dilatedHermiteFunction`: the dilated Hermite functions are square
   integrable.
-* `TauCeti.integral_dilatedHermiteFunction_mul_dilatedHermiteFunction`: for `0 < c` the dilated
-  Hermite functions are orthonormal in `L²(ℝ)`.
+* {forward}`TauCeti.integral_dilatedHermiteFunction_mul_dilatedHermiteFunction`: for $`0 < c` the
+  dilated Hermite functions are orthonormal in $`L^2(\mathbb{R})`.
 -/
 
 public section
@@ -32,12 +37,13 @@ namespace TauCeti
 
 open MeasureTheory Real
 
-/-- The `k`th Hermite function **dilated by the scale `c`**, `x ↦ √c ψₖ(c x)`. The outer factor
-makes the dilation unitary on `L²(ℝ)` when `0 < c`. -/
+/-- The {lean}`k`th Hermite function *dilated by the scale {lean}`c`*,
+$`x \mapsto \sqrt{c} \psi_k(c x)`. The outer factor makes the dilation unitary on $`L^2(\mathbb{R})`
+when $`0 < c`. -/
 noncomputable def dilatedHermiteFunction (c : ℝ) (k : ℕ) (x : ℝ) : ℝ :=
   √c * hermiteFunction k (c * x)
 
-/-- Defining formula for `TauCeti.dilatedHermiteFunction`. -/
+/-- Defining formula for {name}`TauCeti.dilatedHermiteFunction`. -/
 theorem dilatedHermiteFunction_def (c : ℝ) (k : ℕ) (x : ℝ) :
     dilatedHermiteFunction c k x = √c * hermiteFunction k (c * x) := (rfl)
 
@@ -61,8 +67,9 @@ theorem memLp_two_dilatedHermiteFunction (c : ℝ) (k : ℕ) :
     (√c ^ 2)).congr (.of_forall fun x ↦ ?_)
   simp [dilatedHermiteFunction_def, mul_pow]
 
-/-- **Orthonormality** of the dilated Hermite functions: for `0 < c`,
-`∫ x, √c ψᵢ(c x) · √c ψⱼ(c x) = if i = j then 1 else 0`. -/
+/-- *Orthonormality* of the dilated Hermite functions: for $`0 < c`,
+$`\int \sqrt{c}\, \psi_i(c x) \cdot \sqrt{c}\, \psi_j(c x)\, dx = \begin{cases} 1 & \text{if } i = j \\ 0 & \text{otherwise} \end{cases}`.
+-/
 theorem integral_dilatedHermiteFunction_mul_dilatedHermiteFunction {c : ℝ} (hc : 0 < c)
     (i j : ℕ) :
     ∫ x, dilatedHermiteFunction c i x * dilatedHermiteFunction c j x =

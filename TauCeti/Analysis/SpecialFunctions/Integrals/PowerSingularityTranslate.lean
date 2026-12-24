@@ -11,20 +11,23 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Analysis.Normed.Group.Bounded
 import TauCeti.Analysis.SpecialFunctions.Integrability.Rpow
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L¹` modulus of continuity of a cut-off power singularity on the line
+# The $`L^1` modulus of continuity of a cut-off power singularity on the line
 
-For `0 ≤ a < 1` and a Lipschitz, compactly supported cutoff `χ : ℝ → F`, translating
-`|x| ^ (-a) χ(x)` by `h` with `|h| ≤ 1` changes it by `O(|h| ^ (1 - a))` in `L¹(ℝ)`. The proof
-splits the difference into the change of `|x| ^ (-a)`, controlled on an interval by
-`TauCeti.integral_abs_abs_add_rpow_neg_sub_le`, and the change of `χ`, controlled by its
-Lipschitz constant.
+For $`0 \le a < 1` and a Lipschitz, compactly supported cutoff $`\chi : \mathbb{R} \to F`,
+translating $`|x|^{-a} \chi(x)` by $`h` with $`|h| \le 1` changes it by $`O(|h|^{1 - a})` in
+$`L^1(\mathbb{R})`. The proof splits the difference into the change of $`|x|^{-a}`, controlled on an
+interval by {name}`TauCeti.integral_abs_abs_add_rpow_neg_sub_le`, and the change of $`\chi`,
+controlled by its Lipschitz constant.
 
 ## Main declarations
 
-* `TauCeti.exists_integral_norm_rpow_neg_smul_add_sub_le`: the bound
-  `∫ ‖|x + h| ^ (-a) χ(x + h) - |x| ^ (-a) χ(x)‖ ≤ C |h| ^ (1 - a)` for `|h| ≤ 1`.
+* {forward}`TauCeti.exists_integral_norm_rpow_neg_smul_add_sub_le`: the bound
+  $`\int \| |x + h|^{-a} \chi(x + h) - |x|^{-a} \chi(x) \| \le C |h|^{1 - a}` for $`|h| \le 1`.
 -/
 
 public section
@@ -38,9 +41,11 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For a cutoff `χ` bounded by `M`, `K`-Lipschitz and vanishing outside `[-R, R]`, a nonnegative
-`g` and a shift `|h| ≤ 1`, `‖g (x + h) χ (x + h) - g x χ x‖` is at most
-`M |g (x + h) - g x| + K |h| g x` on `(-L, L]` for `L = |R| + 2`, and vanishes outside it. -/
+/-- For a cutoff {lean}`χ` bounded by {lean}`M`, {lean}`K`-Lipschitz and vanishing outside
+$`[-R, R]`, a nonnegative {lean}`g` and a shift $`|h| \le 1`,
+$`\|g (x + h) \chi (x + h) - g x \chi x\|` is at most
+{lean}`fun x : ℝ ↦ M * |g (x + h) - g x| + K * |h| * g x` on $`(-L, L]` for $`L = |R| + 2`, and
+vanishes outside it. -/
 private theorem norm_smul_comp_add_sub_le_indicator {g : ℝ → ℝ} (hg : ∀ x, 0 ≤ g x)
     {χ : ℝ → F} {K : ℝ≥0} (hχ : LipschitzWith K χ) {M R : ℝ} (hM : ∀ x, ‖χ x‖ ≤ M)
     (hzero : ∀ y, R < |y| → χ y = 0) {h : ℝ} (hh : |h| ≤ 1) (x : ℝ) :
@@ -72,9 +77,9 @@ private theorem norm_smul_comp_add_sub_le_indicator {g : ℝ → ℝ} (hg : ∀ 
     rw [indicator_of_notMem hx, hzero x (by linarith [le_abs_self R]),
       hzero (x + h) (by linarith [le_abs_self R]), smul_zero, smul_zero, sub_zero, norm_zero]
 
-/-- **The `L¹` modulus of continuity of a cut-off power singularity on the line.** For `0 ≤ a < 1`
-and a Lipschitz compactly supported `χ`, translating `|x| ^ (-a) χ(x)` by `h`, `|h| ≤ 1`, changes
-it by at most `C |h| ^ (1 - a)` in `L¹`. -/
+/-- *The $`L^1` modulus of continuity of a cut-off power singularity on the line.* For
+$`0 \le a < 1` and a Lipschitz compactly supported {lean}`χ`, translating $`|x|^{-a} \chi(x)` by
+$`h`, $`|h| \le 1`, changes it by at most $`C |h|^{1 - a}` in $`L^1`. -/
 theorem exists_integral_norm_rpow_neg_smul_add_sub_le {a : ℝ} (ha0 : 0 ≤ a) (ha : a < 1)
     {χ : ℝ → F} {K : ℝ≥0} (hχ : LipschitzWith K χ) (hχc : HasCompactSupport χ) :
     ∃ C, ∀ h : ℝ, ‖h‖ ≤ 1 →

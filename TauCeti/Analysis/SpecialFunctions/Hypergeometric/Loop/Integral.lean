@@ -15,73 +15,92 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-loop contour integrals for the Gauss hypergeometric function
 
-Euler's integral `Complex.eulerIntegral` represents Olver's regularized Gauss hypergeometric
-function only when `0 < re b < re c`. Replacing either endpoint of `[0, 1]` by a sufficiently small
-keyhole loop continues the integral analytically across the corresponding parameter half-plane
-boundary throughout the principal cut plane `{z | 1 - z ∈ Complex.slitPlane}`:
+Euler's integral {name}`Complex.eulerIntegral` represents Olver's regularized Gauss hypergeometric
+function only when $`0 < \operatorname{re}(b) < \operatorname{re}(c)`. Replacing either endpoint of
+$`[0, 1]` by a sufficiently small keyhole loop continues the integral analytically across the
+corresponding parameter half-plane boundary throughout the principal cut plane
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`:
 
-* `Complex.hypergeometricLoopOne` is the `(1+)` loop integral (DLMF 15.6.2) running from `0` to
-  `1 - ρ` along the lower edge of the cut `(-∞, 1]` (`ph t = 0`, `ph (t - 1) = -π`),
-  counterclockwise around `1 + ρ e^{iθ}` (`θ ∈ [-π, π]`) crossing `(1, ∞)` with principal values
-  (`ph (t - 1) = 0`), and back from `1 - ρ` to `0` along the upper edge of `(-∞, 1]`
-  (`ph (t - 1) = π`). For `0 < re b`, it is independent of admissible radii `ρ ∈ (0, 1)` satisfying
-  `Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane` (`Complex.hypergeometricLoopOne_eq`),
-  which implies `1 - z ∈ Complex.slitPlane` and keeps `1 - z * t` inside `Complex.slitPlane` along
-  the contour. For fixed `b` with `0 < re b` and `ρ ∈ (0, 1)`, it is jointly holomorphic in
-  `(a, c, z)` on `{p | Metric.closedBall (1 - p.2.2) (‖p.2.2‖ * ρ) ⊆ Complex.slitPlane}`
-  (`Complex.analyticOnNhd_hypergeometricLoopOne`).
-* `Complex.hypergeometricLoopZero` is the `(0+)` loop integral (DLMF 15.6.4) running from `1` to
-  `ρ` (`ph t = ph (1 - t) = 0`), counterclockwise around `ρ e^{iθ}` (`θ ∈ [0, 2π]`, `ph t = π` on
-  `(-∞, 0)`), and back from `ρ` to `1` (`ph t = 2π`). For `0 < re (c - b)` (i.e. `re b < re c`)
-  and `1 - z ∈ Complex.slitPlane`, it is independent of admissible radii `ρ ∈ (0, 1)` satisfying
-  `‖z‖ * ρ < 1` (`Complex.hypergeometricLoopZero_eq`), which keeps `1 - z * t` inside
-  `Complex.slitPlane` along both the radial segment and the circle. For fixed `d = c - b` with
-  `0 < re d` and `ρ ∈ (0, 1)`, it is jointly holomorphic in `(a, b, z)` along lines `c = b + d` on
-  `{p | 1 - p.2.2 ∈ Complex.slitPlane ∧ ‖p.2.2‖ * ρ < 1}`
-  (`Complex.analyticOnNhd_hypergeometricLoopZero`).
-  `Complex.hypergeometricLoopZero_eq_of_integrableOn` gives radius independence whenever
-  the Euler tail from the larger radius is integrable: this replaces the global cut-plane
-  condition, while both radii still satisfy `0 < ρᵢ < 1` and `‖z‖ * ρᵢ < 1`.
+* {forward}`Complex.hypergeometricLoopOne` is the $`(1+)` loop integral (DLMF 15.6.2) running from
+  $`0` to $`1 - \rho` along the lower edge of the cut $`(-\infty, 1]` ($`\operatorname{ph}(t) = 0`,
+  $`ph (t - 1) = -\pi`), counterclockwise around $`1 + \rho e^{i\theta}` ($`\theta \in [-\pi, \pi]`)
+  crossing $`(1, \infty)` with principal values ($`\operatorname{ph}(t - 1) = 0`), and back from
+  $`1 - \rho` to $`0` along the upper edge of $`(-\infty, 1]` ($`ph (t - 1) = \pi`). For
+  {forward_lean (ns := Complex)}`0 < re b`, it is independent of admissible radii $`\rho \in (0, 1)`
+  satisfying {forward_lean}`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`
+  ({forward}`Complex.hypergeometricLoopOne_eq`), which implies
+  {forward_lean}`1 - z ∈ Complex.slitPlane` and keeps $`1 - z \cdot t` inside
+  {name}`Complex.slitPlane` along the contour. For fixed $`b` with
+  {forward_lean (ns := Complex)}`0 < re b` and $`\rho \in (0, 1)`, it is jointly holomorphic in
+  $`(a, c, z)` on
+  {forward_lean}`{p : ℂ × ℂ × ℂ | Metric.closedBall (1 - p.2.2) (‖p.2.2‖ * ρ) ⊆ Complex.slitPlane}`
+  ({forward}`Complex.analyticOnNhd_hypergeometricLoopOne`).
+* {forward}`Complex.hypergeometricLoopZero` is the $`(0+)` loop integral (DLMF 15.6.4) running from
+  $`1` to $`\rho` ($`\operatorname{ph}(t) = \operatorname{ph}(1 - t) = 0`), counterclockwise around
+  $`\rho e^{i\theta}` ($`\theta \in [0, 2\pi]`, $`ph t = \pi` on $`(-\infty, 0)`), and back from
+  $`\rho` to $`1` ($`ph t = 2\pi`). For {forward_lean (ns := Complex)}`0 < re (c - b)` (i.e.
+  {forward_lean (ns := Complex)}`re b < re c`) and {forward_lean}`1 - z ∈ Complex.slitPlane`, it is
+  independent of admissible radii $`\rho \in (0, 1)` satisfying $`\|z\| \cdot \rho < 1`
+  ({forward}`Complex.hypergeometricLoopZero_eq`), which keeps $`1 - z \cdot t` inside
+  {name}`Complex.slitPlane` along both the radial segment and the circle. For fixed $`d = c - b`
+  with {forward_lean (ns := Complex)}`0 < re d` and $`\rho \in (0, 1)`, it is jointly holomorphic in
+  $`(a, b, z)` along lines $`c = b + d` on
+  {forward_lean}`{p : ℂ × ℂ × ℂ | 1 - p.2.2 ∈ Complex.slitPlane ∧ ‖p.2.2‖ * ρ < 1}`
+  ({forward}`Complex.analyticOnNhd_hypergeometricLoopZero`).
+  {forward}`Complex.hypergeometricLoopZero_eq_of_integrableOn` gives radius independence whenever
+  the Euler tail from the larger radius is integrable: this replaces the global cut-plane condition,
+  while both radii still satisfy $`0 < \rho_i < 1` and $`\|z\| \cdot \rho_i < 1`.
 
-For `0 < re b < re c` and admissible radii `ρ ∈ (0, 1)` (satisfying
-`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane` for `hypergeometricLoopOne`, or
-`1 - z ∈ Complex.slitPlane` and `‖z‖ * ρ < 1` for `hypergeometricLoopZero`), shrinking the loop
-radius collapses each contour onto `[0, 1]`, yielding DLMF 15.6.2 (away from `c - b ∈ {1, 2, …}` for
-`Complex.eulerIntegral_eq_hypergeometricLoopOne`) and 15.6.4 (away from `b ∈ {1, 2, …}` for
-`Complex.eulerIntegral_eq_hypergeometricLoopZero`) on the cut plane. At `a = 0` or `z = 0` with
-`ρ ∈ (0, 1)` (and `0 < re b` or `re b < re c`, respectively), parameter holomorphy evaluates both
-integrals in closed form via reciprocal Gamma factors.
-On the open unit disk, `Complex.hypergeometricLoopOne_eq_mul_regularizedGaussHGFun` continues the
-Euler-region identity in `c` for `0 < b.re`, including where its reciprocal Gamma factor vanishes.
-`Complex.regularizedGaussHGFun_eq_mul_hypergeometricLoopOne` gives the inverse formula
-([DLMF 15.6.2](https://dlmf.nist.gov/15.6.E2)) when that factor is nonzero.
+For $`0 < \operatorname{re}(b) < \operatorname{re}(c)` and admissible radii $`\rho \in (0, 1)`
+(satisfying {forward_lean}`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane` for
+{forward (full := Complex.hypergeometricLoopOne)}`hypergeometricLoopOne`, or
+{forward_lean}`1 - z ∈ Complex.slitPlane` and $`\|z\| \cdot \rho < 1` for
+{forward (full := Complex.hypergeometricLoopZero)}`hypergeometricLoopZero`), shrinking the loop
+radius collapses each contour onto $`[0, 1]`, yielding DLMF 15.6.2 (away from
+$`c - b \in \{1, 2, \ldots\}` for {forward}`Complex.eulerIntegral_eq_hypergeometricLoopOne`) and
+15.6.4 (away from $`b \in \{1, 2, \ldots\}` for
+{forward}`Complex.eulerIntegral_eq_hypergeometricLoopZero`) on the cut plane. At $`a = 0` or
+$`z = 0` with $`\rho \in (0, 1)` (and {forward_lean (ns := Complex)}`0 < re b` or
+{forward_lean (ns := Complex)}`re b < re c`, respectively), parameter holomorphy evaluates both
+integrals in closed form via reciprocal Gamma factors. On the open unit disk,
+{forward}`Complex.hypergeometricLoopOne_eq_mul_regularizedGaussHGFun` continues the Euler-region
+identity in $`c` for {forward_lean}`0 < (b : ℂ).re`, including where its reciprocal Gamma factor
+vanishes. {forward}`Complex.regularizedGaussHGFun_eq_mul_hypergeometricLoopOne` gives the inverse
+formula ([DLMF 15.6.2](https://dlmf.nist.gov/15.6.E2)) when that factor is nonzero.
 
-Pochhammer's `(0+, 1+, 0-, 1-)` double-loop integral (DLMF 15.6.5 and 5.12.12) is developed in
-`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Pochhammer` using the same keyhole
-infrastructure.
+Pochhammer's $`(0+, 1+, 0-, 1-)` double-loop integral (DLMF 15.6.5 and 5.12.12) is developed in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Pochhammer` using the same
+keyhole infrastructure.
 
 ## Implementation notes
 
-Both single-loop contours (and Pochhammer's double-loop contour) reduce to a single internal `(0+)`
-keyhole functional `affineLoopZero` for `u ^ (β - 1) * (1 - u) ^ (γ - 1) * (w₀ - w₁ * u) ^ (-a)`
-on `[ρ, A]`: directly at `(b, c - b, 1, z)` for `hypergeometricLoopZero` and via `u = 1 - t` at
-`(c - b, b, 1 - z, -z)` for `hypergeometricLoopOne`. Under `w = log u`, two admissible radii in
-`(0, 1)` bound a rectangle `[min (log ρ₁) (log ρ₂), max (log ρ₁) (log ρ₂)] × [0, 2π]`, so Cauchy's
+Both single-loop contours (and Pochhammer's double-loop contour) reduce to a single internal $`(0+)`
+keyhole functional {forward}`Complex.affineLoopZero` for
+$`u^{\beta - 1} \cdot (1 - u)^{\gamma - 1} \cdot (w_0 - w_1 \cdot u)^{-a}` on $`[\rho, A]`: directly
+at $`(b, c - b, 1, z)` for
+{forward (full := Complex.hypergeometricLoopZero)}`hypergeometricLoopZero` and via $`u = 1 - t` at
+$`(c - b, b, 1 - z, -z)` for
+{forward (full := Complex.hypergeometricLoopOne)}`hypergeometricLoopOne`. Under $`w = \log u`, two
+admissible radii in $`(0, 1)` bound a rectangle
+$`[\min(\log \rho_1, \log \rho_2), \max(\log \rho_1, \log \rho_2)] \times [0, 2\pi]`, so Cauchy's
 theorem on rectangles proves radius independence uniformly.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.6 (15.6.2, 15.6.4).
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 5, §9.3.
-* N. M. Temme, *Special Functions*, §5.2.2; E. T. Whittaker and G. N. Watson, *A Course of Modern
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 5, §9.3.
+* N. M. Temme, _Special Functions_, §5.2.2; E. T. Whittaker and G. N. Watson, *A Course of Modern
   Analysis*, §§12.43 and 14.6.
-* Bastiaan J. Braams, `DLMF.Hypergeometric.LoopIntegral` in `lean-DLMF`
+* Bastiaan J. Braams, the hypergeometric loop-integral module in lean-DLMF
   (https://github.com/bjbraams/lean-DLMF, Apache-2.0): the logarithmic-rectangle Cauchy argument for
-  the `(1+)` loop on the unit disk is adapted here to the unified `(0+)` keyhole functional on the
+  the $`(1+)` loop on the unit disk is adapted here to the unified $`(0+)` keyhole functional on the
   principal cut plane.
 -/
 
@@ -94,7 +113,7 @@ open scoped Topology Interval
 
 namespace Complex
 
-/-! ### Internal `(0+)` keyhole functional -/
+/-! ### Internal $`(0+)` keyhole functional -/
 
 private def affineSegIntegrand (a β γ w₀ w₁ : ℂ) (u : ℝ) : ℂ :=
   (u : ℂ) ^ (β - 1) * (1 - (u : ℂ)) ^ (γ - 1) * (w₀ - w₁ * u) ^ (-a)
@@ -456,13 +475,13 @@ private theorem affineSegIntegrand_one_sub (a b c z : ℂ) (t : ℝ) :
   simp only [affineSegIntegrand, ofReal_sub, ofReal_one, sub_sub_cancel, h1]
   ring
 
-/-! ### The `(1+)` single-loop integral around `1` (DLMF 15.6.2) -/
+/-! ### The $`(1+)` single-loop integral around $`1` (DLMF 15.6.2) -/
 
-/-- The `(1+)` single-loop hypergeometric integral (DLMF 15.6.2) over the keyhole contour of
-radius `ρ` around `1`: from `0` to `1 - ρ` along the lower edge of the cut `(-∞, 1]` where
-`ph (t - 1) = -π`, counterclockwise around `t = 1 + ρ e^{iθ}` (`θ ∈ [-π, π]`) crossing `(1, ∞)`
-with principal values, and back from `1 - ρ` to `0` along the upper edge of `(-∞, 1]` where
-`ph (t - 1) = π`. -/
+/-- The $`(1+)` single-loop hypergeometric integral (DLMF 15.6.2) over the keyhole contour of radius
+{lean}`ρ` around $`1`: from $`0` to $`1 - \rho` along the lower edge of the cut $`(-\infty, 1]`
+where $`ph (t - 1) = -\pi`, counterclockwise around $`t = 1 + \rho e^{i\theta}`
+($`\theta \in [-\pi, \pi]`) crossing $`(1, \infty)` with principal values, and back from $`1 - \rho`
+to $`0` along the upper edge of $`(-\infty, 1]` where $`ph (t - 1) = \pi`. -/
 def hypergeometricLoopOne (a b c z : ℂ) (ρ : ℝ) : ℂ :=
   (∫ t : ℝ in 0..(1 - ρ),
       (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * exp (-(π * I * (c - b - 1))) *
@@ -474,7 +493,7 @@ def hypergeometricLoopOne (a b c z : ℂ) (ρ : ℝ) : ℂ :=
       (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * exp (π * I * (c - b - 1)) *
         (1 - z * t) ^ (-a)
 
-/-- The explicit three-piece contour formula defining `Complex.hypergeometricLoopOne`. -/
+/-- The explicit three-piece contour formula defining {name}`Complex.hypergeometricLoopOne`. -/
 theorem hypergeometricLoopOne_def (a b c z : ℂ) (ρ : ℝ) :
     hypergeometricLoopOne a b c z ρ =
       (∫ t : ℝ in 0..(1 - ρ),
@@ -554,9 +573,10 @@ private theorem intervalIntegrable_loopOne_seg (a b c z : ℂ) (hb : 0 < b.re) {
   exact ContinuousAt.cpow (by fun_prop) continuousAt_const
     (one_sub_sub_neg_mul_ofReal_mem_slitPlane hz ⟨hρ.le.trans hu.1, hu.2⟩)
 
-/-- **Radius independence of the `(1+)` loop integral.** Whenever `0 < re b` and the closed disks
-around `1` of radii `ρ₁, ρ₂ ∈ (0, 1)` map into the slit plane under `u ↦ 1 - z u`, the loop
-integral `Complex.hypergeometricLoopOne` takes the same value at `ρ₁` and `ρ₂`. -/
+/-- *Radius independence of the $`(1+)` loop integral.* Whenever {lean}`0 < re b` and the closed
+disks around $`1` of radii $`\rho_1, \rho_2 \in (0, 1)` map into the slit plane under
+$`u \mapsto 1 - z u`, the loop integral {name}`Complex.hypergeometricLoopOne` takes the same value
+at {lean}`ρ₁` and {lean}`ρ₂`. -/
 theorem hypergeometricLoopOne_eq (a b c z : ℂ) (hb : 0 < b.re) {ρ₁ ρ₂ : ℝ}
     (hρ₁ : 0 < ρ₁) (hρ₁1 : ρ₁ < 1) (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1)
     (hz₁ : closedBall (1 - z) (‖z‖ * ρ₁) ⊆ slitPlane)
@@ -570,9 +590,9 @@ theorem hypergeometricLoopOne_eq (a b c z : ℂ) (hb : 0 < b.re) {ρ₁ ρ₂ : 
     (intervalIntegrable_loopOne_seg a b c z hb hρ₁ hρ₁1 hz)
     (intervalIntegrable_loopOne_seg a b c z hb hρ₂ hρ₂1 hz)
 
-/-- **Joint holomorphy of the `(1+)` loop integral.** For fixed `b` with `0 < re b` and
-`ρ ∈ (0, 1)`, `Complex.hypergeometricLoopOne` is jointly analytic in `(a, c, z)` on the open set
-where the closed disk of radius `‖z‖ ρ` around `1 - z` lies in the slit plane. -/
+/-- *Joint holomorphy of the $`(1+)` loop integral.* For fixed {lean}`b` with {lean}`0 < re b` and
+$`\rho \in (0, 1)`, {name}`Complex.hypergeometricLoopOne` is jointly analytic in $`(a, c, z)` on the
+open set where the closed disk of radius $`\|z\| \rho` around $`1 - z` lies in the slit plane. -/
 theorem analyticOnNhd_hypergeometricLoopOne {b : ℂ} (hb : 0 < b.re) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ => hypergeometricLoopOne p.1 b p.2.1 p.2.2 ρ)
@@ -599,9 +619,10 @@ theorem analyticOnNhd_hypergeometricLoopOne {b : ℂ} (hb : 0 < b.re) {ρ : ℝ}
     dsimp only
     exact (hypergeometricLoopOne_eq_affineLoopZero q.1 b q.2.1 q.2.2 ρ).symm)
 
-/-- **Collapsing the `(1+)` loop onto `[0, 1]`.** When `0 < re b < re c`, `ρ ∈ (0, 1)`, and
-`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`, the `(1+)` loop integral equals
-`2 i sin(π (c - b))` times the unnormalized Euler integral over `[0, 1]`. -/
+/-- *Collapsing the $`(1+)` loop onto $`[0, 1]`.* When
+$`0 < \operatorname{re}(b) < \operatorname{re}(c)`, $`\rho \in (0, 1)`, and
+{lean}`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`, the $`(1+)` loop integral equals
+$`2 i \sin(\pi (c - b))` times the unnormalized Euler integral over $`[0, 1]`. -/
 theorem hypergeometricLoopOne_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re)
     {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) (hz : closedBall (1 - z) (‖z‖ * ρ) ⊆ slitPlane) :
     hypergeometricLoopOne a b c z ρ =
@@ -642,10 +663,10 @@ theorem hypergeometricLoopOne_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re
       = 2 * I * (exp (-((c - b) * π * I)) * exp ((c - b) * π * I)) * sin (π * (c - b)) := by ring
     _ = 2 * I * sin (π * (c - b)) := by rw [← exp_add, neg_add_cancel, exp_zero, mul_one]
 
-/-- When `0 < re b < re c`, `ρ ∈ (0, 1)`, and
-`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`, the `(1+)` loop integral is
-`(2πi Γ(b) / Γ(1 + b - c))` times `Complex.eulerIntegral`, including at positive integer values of
-`c - b` where both sides vanish. -/
+/-- When $`0 < \operatorname{re}(b) < \operatorname{re}(c)`, $`\rho \in (0, 1)`, and
+{lean}`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`, the $`(1+)` loop integral is
+$`(2 \pi i \Gamma(b) / \Gamma(1 + b - c))` times {name}`Complex.eulerIntegral`, including at
+positive integer values of $`c - b` where both sides vanish. -/
 theorem hypergeometricLoopOne_eq_eulerIntegral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1)
     (hz : closedBall (1 - z) (‖z‖ * ρ) ⊆ slitPlane) :
@@ -669,10 +690,11 @@ theorem hypergeometricLoopOne_eq_eulerIntegral (a : ℂ) {b c z : ℂ} (hb : 0 <
     _ = 2 * π * I * Gamma b / Gamma (1 + b - c) * ((Gamma b * Gamma (c - b))⁻¹ * E) := by
           rw [hrefl]; ring
 
-/-- **DLMF 15.6.2 in the Euler convergence region.** For `0 < re b < re c`,
-`c - b ∉ {1, 2, …}`, `ρ ∈ (0, 1)`, and
-`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`, `Complex.eulerIntegral` is represented
-on the cut plane by the `(1+)` loop integral around `1`. -/
+/-- *DLMF 15.6.2 in the Euler convergence region.* For
+$`0 < \operatorname{re}(b) < \operatorname{re}(c)`, $`c - b \notin \{1, 2, \ldots\}`,
+$`\rho \in (0, 1)`, and {lean}`Metric.closedBall (1 - z) (‖z‖ * ρ) ⊆ Complex.slitPlane`,
+{name}`Complex.eulerIntegral` is represented on the cut plane by the $`(1+)` loop integral around
+$`1`. -/
 theorem eulerIntegral_eq_hypergeometricLoopOne (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hcb : ∀ n : ℕ, c - b ≠ n + 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1)
     (hz : closedBall (1 - z) (‖z‖ * ρ) ⊆ slitPlane) :
@@ -684,7 +706,7 @@ theorem eulerIntegral_eq_hypergeometricLoopOne (a : ℂ) {b c z : ℂ} (hb : 0 <
   field_simp
 
 /-- The loop around one on the open unit disk equals the regularized Gauss series times its
-Gamma factor. The identity includes positive integral `c - b`, where the loop vanishes. -/
+Gamma factor. The identity includes positive integral $`c - b`, where the loop vanishes. -/
 theorem hypergeometricLoopOne_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : ℂ}
     (hb : 0 < b.re) (hz : ‖z‖ < 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1)
     (hzρ : closedBall (1 - z) (‖z‖ * ρ) ⊆ slitPlane) :
@@ -709,7 +731,7 @@ theorem hypergeometricLoopOne_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : �
   exact congrFun heq c
 
 /-- The loop around one represents the regularized Gauss series on the open unit disk for
-`0 < b.re` and `c - b ∉ {1, 2, …}` (DLMF 15.6.2). -/
+{lean}`0 < b.re` and $`c - b \notin \{1, 2, \ldots\}` (DLMF 15.6.2). -/
 theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopOne (a : ℂ) {b c z : ℂ}
     (hb : 0 < b.re) (hcb : ∀ n : ℕ, c - b ≠ n + 1) (hz : ‖z‖ < 1)
     {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : closedBall (1 - z) (‖z‖ * ρ) ⊆ slitPlane) :
@@ -721,8 +743,8 @@ theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopOne (a : ℂ) {b c z : �
   rw [hypergeometricLoopOne_eq_mul_regularizedGaussHGFun a hb hz hρ hρ1 hzρ]
   field_simp [Real.pi_ne_zero, I_ne_zero]
 
-/-- At zero argument the `(1+)` loop integral evaluates in closed form for all complex `a` and `c`
-whenever `0 < re b` and `ρ ∈ (0, 1)`. -/
+/-- At zero argument the $`(1+)` loop integral evaluates in closed form for all complex {lean}`a`
+and {lean}`c` whenever {lean}`0 < re b` and $`\rho \in (0, 1)`. -/
 @[simp]
 theorem hypergeometricLoopOne_zero (a : ℂ) {b : ℂ} (hb : 0 < b.re) (c : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -731,8 +753,9 @@ theorem hypergeometricLoopOne_zero (a : ℂ) {b : ℂ} (hb : 0 < b.re) (c : ℂ)
   rw [hypergeometricLoopOne_eq_mul_regularizedGaussHGFun a hb (by simp) hρ hρ1
     (by simp [one_mem_slitPlane]), regularizedGaussHGFun_zero, ← div_eq_mul_inv, div_div]
 
-/-- With first parameter zero, the `(1+)` loop integral is independent of `z` and evaluates in
-closed form for all complex `c` and `z` whenever `0 < re b` and `ρ ∈ (0, 1)`. -/
+/-- With first parameter zero, the $`(1+)` loop integral is independent of {lean}`z` and evaluates
+in closed form for all complex {lean}`c` and {lean}`z` whenever {lean}`0 < re b` and
+$`\rho \in (0, 1)`. -/
 @[simp]
 theorem hypergeometricLoopOne_zero_left {b : ℂ} (hb : 0 < b.re) (c z : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -742,12 +765,14 @@ theorem hypergeometricLoopOne_zero_left {b : ℂ} (hb : 0 < b.re) (c z : ℂ) {�
     simp only [hypergeometricLoopOne_def, neg_zero, cpow_zero]
   rw [heq, hypergeometricLoopOne_zero 0 hb c hρ hρ1]
 
-/-! ### The `(0+)` single-loop integral around `0` (DLMF 15.6.4) -/
+/-! ### The $`(0+)` single-loop integral around $`0` (DLMF 15.6.4) -/
 
-/-- The `(0+)` single-loop hypergeometric integral (DLMF 15.6.4) over the keyhole contour of
-radius `ρ` around `0`: from `1` to `ρ` with `ph t = 0` and `ph (1 - t) = 0`, counterclockwise
-around `t = ρ e^{iθ}` (`θ ∈ [0, 2π]`) cutting the negative real axis with `ph t = π` and
-`ph (1 - t) = 0`, and back from `ρ` to `1` with `ph t = 2π` and `ph (1 - t) = 0`. -/
+/-- The $`(0+)` single-loop hypergeometric integral (DLMF 15.6.4) over the keyhole contour of radius
+{lean}`ρ` around $`0`: from $`1` to {lean}`ρ` with $`\operatorname{ph}(t) = 0` and
+$`\operatorname{ph}(1 - t) = 0`, counterclockwise around $`t = \rho e^{i\theta}`
+($`\theta \in [0, 2\pi]`) cutting the negative real axis with $`ph t = \pi` and
+$`\operatorname{ph}(1 - t) = 0`, and back from {lean}`ρ` to $`1` with $`ph t = 2\pi` and
+$`\operatorname{ph}(1 - t) = 0`. -/
 def hypergeometricLoopZero (a b c z : ℂ) (ρ : ℝ) : ℂ :=
   (∫ t : ℝ in 1..ρ,
       (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)) +
@@ -758,7 +783,7 @@ def hypergeometricLoopZero (a b c z : ℂ) (ρ : ℝ) : ℂ :=
       (t : ℂ) ^ (b - 1) * exp (2 * π * I * (b - 1)) * (1 - (t : ℂ)) ^ (c - b - 1) *
         (1 - z * t) ^ (-a)
 
-/-- The explicit three-piece contour formula defining `Complex.hypergeometricLoopZero`. -/
+/-- The explicit three-piece contour formula defining {name}`Complex.hypergeometricLoopZero`. -/
 theorem hypergeometricLoopZero_def (a b c z : ℂ) (ρ : ℝ) :
     hypergeometricLoopZero a b c z ρ =
       (∫ t : ℝ in 1..ρ,
@@ -787,9 +812,9 @@ private theorem hypergeometricLoopZero_eq_affineLoopZero (a b c z : ℂ) (ρ : �
   rw [hypergeometricLoopZero_def, h1, h2, affineLoopZero]
   dsimp only [affineCircIntegrand]; ring
 
-/-- The `(0+)` loop is independent of the radius when `0 < ρᵢ < 1` and `‖z‖ * ρᵢ < 1`
-for both radii. Explicit Euler-tail integrability from the larger radius replaces the
-global cut-plane condition `1 - z ∈ slitPlane`. -/
+/-- The $`(0+)` loop is independent of the radius when $`0 < \rho_i < 1` and
+$`\|z\| \cdot \rho_i < 1` for both radii. Explicit Euler-tail integrability from the larger radius
+replaces the global cut-plane condition {lean}`1 - z ∈ slitPlane`. -/
 theorem hypergeometricLoopZero_eq_of_integrableOn (a b c z : ℂ)
     {ρ₁ ρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₁1 : ρ₁ < 1) (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1)
     (hz₁ : ‖z‖ * ρ₁ < 1) (hz₂ : ‖z‖ * ρ₂ < 1)
@@ -827,9 +852,10 @@ theorem hypergeometricLoopZero_eq_of_integrableOn (a b c z : ℂ)
     (closedBall_one_subset_slitPlane_iff.mpr hz₁) (closedBall_one_subset_slitPlane_iff.mpr hz₂)
     hint₁ hint₂
 
-/-- **Radius independence of the `(0+)` loop integral.** Whenever `re b < re c`,
-`1 - z ∈ Complex.slitPlane`, and `ρ₁, ρ₂ ∈ (0, 1)` satisfy `‖z‖ ρᵢ < 1`, the `(0+)` loop integral
-`Complex.hypergeometricLoopZero` takes the same value at `ρ₁` and `ρ₂`. -/
+/-- *Radius independence of the $`(0+)` loop integral.* Whenever {lean}`re b < re c`,
+{lean}`1 - z ∈ Complex.slitPlane`, and $`\rho_1, \rho_2 \in (0, 1)` satisfy $`\|z\| \rho_i < 1`, the
+$`(0+)` loop integral {name}`Complex.hypergeometricLoopZero` takes the same value at {lean}`ρ₁` and
+{lean}`ρ₂`. -/
 theorem hypergeometricLoopZero_eq (a b c z : ℂ) (hbc : b.re < c.re) (hz : 1 - z ∈ slitPlane)
     {ρ₁ ρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₁1 : ρ₁ < 1) (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1)
     (hz₁ : ‖z‖ * ρ₁ < 1) (hz₂ : ‖z‖ * ρ₂ < 1) :
@@ -839,9 +865,10 @@ theorem hypergeometricLoopZero_eq (a b c z : ℂ) (hbc : b.re < c.re) (hz : 1 - 
     (intervalIntegrable_eulerIntegrand_right a hbc hz (hρ₁.trans_le (le_max_left _ _))
       (max_lt hρ₁1 hρ₂1).le)
 
-/-- **Joint holomorphy of the `(0+)` loop integral along lines of fixed `c - b`.** For fixed `d`
-with `0 < re d` and `ρ ∈ (0, 1)`, `(a, b, z) ↦ hypergeometricLoopZero a b (b + d) z ρ` is jointly
-analytic on `{p | 1 - p.2.2 ∈ slitPlane ∧ ‖p.2.2‖ * ρ < 1}`. -/
+/-- *Joint holomorphy of the $`(0+)` loop integral along lines of fixed $`c - b`.* For fixed
+{lean}`d` with {lean}`0 < re d` and $`\rho \in (0, 1)`,
+{lean}`fun ((a, b, z) : ℂ × ℂ × ℂ) => hypergeometricLoopZero a b (b + d) z ρ` is jointly analytic on
+{lean}`{p : ℂ × ℂ × ℂ | 1 - p.2.2 ∈ slitPlane ∧ ‖p.2.2‖ * ρ < 1}`. -/
 theorem analyticOnNhd_hypergeometricLoopZero {d : ℂ} (hd : 0 < d.re) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ => hypergeometricLoopZero p.1 p.2.1 (p.2.1 + d) p.2.2 ρ)
@@ -864,9 +891,11 @@ theorem analyticOnNhd_hypergeometricLoopZero {d : ℂ} (hd : 0 < d.re) {ρ : ℝ
     dsimp only
     rw [hypergeometricLoopZero_eq_affineLoopZero, add_sub_cancel_left])
 
-/-- **Collapsing the `(0+)` loop onto `[0, 1]`.** When `0 < re b < re c`,
-`1 - z ∈ Complex.slitPlane`, and `ρ ∈ (0, 1)` satisfies `‖z‖ * ρ < 1`, the `(0+)` loop integral
-equals `(e^{2πi b} - 1)` times the unnormalized Euler integral over `[0, 1]`. -/
+/-- *Collapsing the $`(0+)` loop onto $`[0, 1]`.* When
+$`0 < \operatorname{re}(b) < \operatorname{re}(c)`, {lean}`1 - z ∈ Complex.slitPlane`, and
+$`\rho \in (0, 1)` satisfies $`\|z\| \cdot \rho < 1`, the $`(0+)` loop integral equals
+$`(e^{2 \pi i b} - 1)` times the unnormalized Euler integral over $`[0, 1]`.
+-/
 theorem hypergeometricLoopZero_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re)
     (hz : 1 - z ∈ slitPlane) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ < 1) :
     hypergeometricLoopZero a b c z ρ =
@@ -882,9 +911,10 @@ theorem hypergeometricLoopZero_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0 < b.r
       (closedBall_one_subset_slitPlane_iff.mpr hzρ) hint, hexp]
   rfl
 
-/-- When `0 < re b < re c`, `1 - z ∈ Complex.slitPlane`, and `ρ ∈ (0, 1)` satisfies `‖z‖ * ρ < 1`,
-the `(0+)` loop integral is `(2πi e^{bπi} Γ(c - b) / Γ(1 - b))` times `Complex.eulerIntegral`,
-including at positive integer values of `b` where both sides vanish. -/
+/-- When $`0 < \operatorname{re}(b) < \operatorname{re}(c)`, {lean}`1 - z ∈ Complex.slitPlane`, and
+$`\rho \in (0, 1)` satisfies $`\|z\| \cdot \rho < 1`, the $`(0+)` loop integral is
+$`(2 \pi i e^{b \pi i} \Gamma(c - b) / \Gamma(1 - b))` times {name}`Complex.eulerIntegral`,
+including at positive integer values of {lean}`b` where both sides vanish. -/
 theorem hypergeometricLoopZero_eq_eulerIntegral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hz : 1 - z ∈ slitPlane) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1)
     (hzρ : ‖z‖ * ρ < 1) :
@@ -932,9 +962,11 @@ private theorem eq_mul_of_eq_mul_hypergeometricLoopZeroFactor {b c loop value : 
   rw [← hinv, eq_inv_mul_iff_mul_eq₀ hfactor]
   exact h.symm
 
-/-- **DLMF 15.6.4 in the Euler convergence region.** For `0 < re b < re c`, `b ∉ {1, 2, …}`,
-`1 - z ∈ Complex.slitPlane`, and `ρ ∈ (0, 1)` satisfying `‖z‖ * ρ < 1`, `Complex.eulerIntegral` is
-represented on the cut plane by the `(0+)` loop integral around `0`. -/
+/-- *DLMF 15.6.4 in the Euler convergence region.* For
+$`0 < \operatorname{re}(b) < \operatorname{re}(c)`, $`b \notin \{1, 2, \ldots\}`,
+{lean}`1 - z ∈ Complex.slitPlane`, and $`\rho \in (0, 1)` satisfying $`\|z\| \cdot \rho < 1`,
+{name}`Complex.eulerIntegral` is represented on the cut plane by the $`(0+)` loop integral around
+$`0`. -/
 theorem eulerIntegral_eq_hypergeometricLoopZero (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hb_int : ∀ n : ℕ, b ≠ n + 1) (hz : 1 - z ∈ slitPlane) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ < 1) :
@@ -944,9 +976,9 @@ theorem eulerIntegral_eq_hypergeometricLoopZero (a : ℂ) {b c z : ℂ} (hb : 0 
   exact eq_mul_of_eq_mul_hypergeometricLoopZeroFactor hbc hb_int
     (hypergeometricLoopZero_eq_eulerIntegral a hb hbc hz hρ hρ1 hzρ)
 
-/-- On the open unit disk the `(0+)` loop equals the regularized Gauss series times its
-Gamma and phase factors. This form includes positive integral `b`, where the loop vanishes.
-It holds when `b.re < c.re` and `0 < ρ < 1`, without requiring `0 < b.re`. -/
+/-- On the open unit disk the $`(0+)` loop equals the regularized Gauss series times its
+Gamma and phase factors. This form includes positive integral {lean}`b`, where the loop vanishes.
+It holds when {lean}`b.re < c.re` and $`0 < \rho < 1`, without requiring {lean}`0 < b.re`. -/
 theorem hypergeometricLoopZero_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : ℂ}
     (hbc : b.re < c.re) (hz : ‖z‖ < 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
     hypergeometricLoopZero a b c z ρ =
@@ -981,9 +1013,9 @@ theorem hypergeometricLoopZero_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : �
       ← regularizedGaussHGFun_eq_eulerIntegral a hw hwd hz, add_sub_cancel_left])
   simpa only [hc, add_sub_cancel_left] using congrFun heq b
 
-/-- On the open unit disk, the regularized Gauss function is represented by the `(0+)` loop
-when `b.re < c.re`, `b` is not a positive integer, and `0 < ρ < 1`. No positivity assumption on
-`b.re` is needed. -/
+/-- On the open unit disk, the regularized Gauss function is represented by the $`(0+)` loop when
+{lean}`b.re < c.re`, {lean}`b` is not a positive integer, and $`0 < \rho < 1`. No positivity
+assumption on {lean}`b.re` is needed. -/
 theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopZero (a : ℂ) {b c z : ℂ}
     (hbc : b.re < c.re) (hb_int : ∀ n : ℕ, b ≠ n + 1) (hz : ‖z‖ < 1) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -993,8 +1025,8 @@ theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopZero (a : ℂ) {b c z : �
   exact eq_mul_of_eq_mul_hypergeometricLoopZeroFactor hbc hb_int
     (hypergeometricLoopZero_eq_mul_regularizedGaussHGFun a hbc hz hρ hρ1)
 
-/-- At zero argument the `(0+)` loop integral evaluates in closed form for all complex `a`, `b`,
-and `c` whenever `re b < re c` and `ρ ∈ (0, 1)`. -/
+/-- At zero argument the $`(0+)` loop integral evaluates in closed form for all complex {lean}`a`,
+{lean}`b`, and {lean}`c` whenever {lean}`re b < re c` and $`\rho \in (0, 1)`. -/
 @[simp]
 theorem hypergeometricLoopZero_zero (a : ℂ) {b c : ℂ} (hbc : b.re < c.re) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -1003,8 +1035,9 @@ theorem hypergeometricLoopZero_zero (a : ℂ) {b c : ℂ} (hbc : b.re < c.re) {�
   rw [hypergeometricLoopZero_eq_mul_regularizedGaussHGFun a hbc (by simp) hρ hρ1,
     regularizedGaussHGFun_zero, ← div_eq_mul_inv, div_div]
 
-/-- With first parameter zero, the `(0+)` loop integral is independent of `z` and evaluates in
-closed form for all complex `b`, `c`, and `z` whenever `re b < re c` and `ρ ∈ (0, 1)`. -/
+/-- With first parameter zero, the $`(0+)` loop integral is independent of {lean}`z` and evaluates
+in closed form for all complex {lean}`b`, {lean}`c`, and {lean}`z` whenever {lean}`re b < re c` and
+$`\rho \in (0, 1)`. -/
 @[simp]
 theorem hypergeometricLoopZero_zero_left {b c : ℂ} (hbc : b.re < c.re) (z : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :

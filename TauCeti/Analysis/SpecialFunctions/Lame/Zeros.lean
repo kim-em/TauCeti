@@ -7,49 +7,55 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Lame.Polynomial
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of Lamé polynomials and Stieltjes' equations
 
-Let `0 < k < 1` and let `sn^s cn^c dn^d P(sn²)` be a Lamé polynomial (`TauCeti.IsLamePolynomial`).
-Its polynomial part `P` satisfies the algebraic form of Lamé's equation
+Let $`0 < k < 1` and let $`sn^s cn^c dn^d P(sn^2)` be a Lamé polynomial
+({name}`TauCeti.IsLamePolynomial`). Its polynomial part $`P` satisfies the algebraic form of Lamé's
+equation
 
-  `4ξ(1 − ξ)(1 − k²ξ) P′′ + 2A(ξ) P′ = R(ξ) P`,
-  `A(ξ) = (1 + 2s)(1 − ξ)(1 − k²ξ) − (1 + 2c)ξ(1 − k²ξ) − (1 + 2d)k²ξ(1 − ξ)`,
+  $`4\xi(1 - \xi)(1 - k^2\xi) P'' + 2A(\xi) P' = R(\xi) P`,
+  $`A(\xi) = (1 + 2s)(1 - \xi)(1 - k^2\xi) - (1 + 2c)\xi(1 - k^2\xi) - (1 + 2d)k^2\xi(1 - \xi)`,
 
-with `R` of degree at most one. This file proves that the zeros of `P` are simple, real and lie in
-`(0, 1) ∪ (1, k⁻²)`, that those in `(0, 1)` are as many as the zeros of the Lamé polynomial in
-`(0, K)`, and that they satisfy Stieltjes' equations (DLMF 29.12.13)
+with $`R` of degree at most one. This file proves that the zeros of $`P` are simple, real and lie in
+$`(0, 1) \cup (1, k^{-2})`, that those in $`(0, 1)` are as many as the zeros of the Lamé polynomial
+in $`(0, K)`, and that they satisfy Stieltjes' equations (DLMF 29.12.13)
 
-  `(s/2 + 1/4)/ξₚ + (c/2 + 1/4)/(ξₚ − 1) + (d/2 + 1/4)/(ξₚ − k⁻²) + Σ_{q ≠ p} 1/(ξₚ − ξ_q) = 0`.
+  $`(s/2 + 1/4)/\xi_p + (c/2 + 1/4)/(\xi_p - 1) + (d/2 + 1/4)/(\xi_p - k^{-2}) + \Sigma_{q \ne p} 1/(\xi_p - \xi_q) = 0`.
 
 ## Main results
 
-* `TauCeti.lamePolynomial_zeros`: the zeros of the polynomial part of a Lamé polynomial.
+* {forward}`TauCeti.lamePolynomial_zeros`: the zeros of the polynomial part of a Lamé polynomial.
 
 ## Implementation notes
 
-The argument is algebraic, over `ℂ`. At a zero `ζ` of multiplicity `j + 1`, writing
-`P = (X − ζ)^{j+1} Q` and cancelling `(X − ζ)^j` in the equation gives
-`4ξ(1 − ξ)(1 − k²ξ) j(j + 1) Q(ζ) = 0` at `ζ`, so `j = 0` away from `0, 1, k⁻²`; at those three
-points the indicial equation `(j + 1)(4G(ζ) j + 2A(ζ)) Q(ζ) = 0`, with `ξ(1 − ξ)(1 − k²ξ) =
-(X − ζ) G`, has no solution since the exponents there are `0` and `1/2 − s`, `1/2 − c`,
-`1/2 − d`. At a simple zero, `P′′(ζ)/P′(ζ) = 2 Σ_{η ≠ ζ} 1/(ζ − η)`
-(`Polynomial.Splits.eval_derivative_eq_eval_mul_sum`), and the equation at `ζ` becomes Stieltjes'
-equation. At a zero `ζ` of largest `|Im ζ|`, `Im ζ` times the imaginary part of the equation is a
-sum of nonnegative terms, positive unless `Im ζ = 0`, so all zeros are real (the argument of
-Stieltjes and Pólya); the equation at the largest (smallest) real zero has a strict sign unless
-that zero is below `k⁻²` (above `0`). The count uses that `z ↦ sn² z` maps `(0, K)` increasingly
-onto `(0, 1)` (`TauCeti.Real.strictMonoOn_jacobiSn_sq`), where the type factor is positive
-(`TauCeti.lameTypeFactor_pos`).
+The argument is algebraic, over $`\mathbb{C}`. At a zero $`\zeta` of multiplicity $`j + 1`, writing
+$`P = (X - \zeta)^{j+1} Q` and cancelling $`(X - \zeta)^j` in the equation gives
+$`4\xi(1 - \xi)(1 - k^2\xi) j(j + 1) Q(\zeta) = 0` at $`\zeta`, so $`j = 0` away from
+$`0, 1, k^{-2}`; at those three points the indicial equation
+$`(j + 1)(4G(\zeta) j + 2A(\zeta)) Q(\zeta) = 0`, with $`\xi(1 - \xi)(1 - k^2\xi) = (X - \zeta) G`,
+has no solution since the exponents there are $`0` and $`1/2 - s`, $`1/2 - c`, $`1/2 - d`. At a
+simple zero, $`P''(\zeta)/P'(\zeta) = 2 \Sigma_{\eta \ne \zeta} 1/(\zeta - \eta)`
+({name}`Polynomial.Splits.eval_derivative_eq_eval_mul_sum`), and the equation at $`\zeta` becomes
+Stieltjes' equation. At a zero $`\zeta` of largest $`|\operatorname{Im} \zeta|`,
+$`\operatorname{Im} \zeta` times the imaginary part of the equation is a sum of nonnegative terms,
+positive unless $`\operatorname{Im} \zeta = 0`, so all zeros are real (the argument of Stieltjes and
+Pólya); the equation at the largest (smallest) real zero has a strict sign unless that zero is below
+$`k^{-2}` (above $`0`). The count uses that $`z \mapsto sn^2 z` maps $`(0, K)` increasingly onto
+$`(0, 1)` ({name}`TauCeti.Real.strictMonoOn_jacobiSn_sq`), where the type factor is positive
+({name}`TauCeti.lameTypeFactor_pos`).
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §§23.43, 23.46,
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §§23.43, 23.46,
   pp. 558–562.
-* G. Dassios, *Ellipsoidal Harmonics*, Cambridge University Press, 2012, §5.1, Propositions
+* G. Dassios, _Ellipsoidal Harmonics_, Cambridge University Press, 2012, §5.1, Propositions
   5.1–5.3, pp. 89–93.
-* NIST *Digital Library of Mathematical Functions*, §§29.12(ii)–29.12(iii), 29.12.9–29.12.13.
+* NIST _Digital Library of Mathematical Functions_, §§29.12(ii)–29.12(iii), 29.12.9–29.12.13.
 -/
 
 public section
@@ -63,18 +69,20 @@ namespace TauCeti
 
 open TauCeti.Real (jacobiSn legendreK)
 
-/-- The leading coefficient `ξ(1 − ξ)(1 − k²ξ)` of the algebraic form of Lamé's equation, over
-`ℂ`. -/
+/-- The leading coefficient $`\xi(1 - \xi)(1 - k^2\xi)` of the algebraic form of Lamé's equation,
+over $`\mathbb{C}`. -/
 private def lameFc (k : ℝ) : ℂ[X] := X * (1 - X) * (1 - C ((k : ℂ) ^ 2) * X)
 
-/-- The coefficient `A(ξ)` of `2P′` in the algebraic form of Lamé's equation, over `ℂ`. -/
+/-- The coefficient $`A(\xi)` of $`2P'` in the algebraic form of Lamé's equation, over
+$`\mathbb{C}`. -/
 private def lameAc (k : ℝ) (s c d : Bool) : ℂ[X] :=
   C (1 + 2 * (s.toNat : ℂ)) * (1 - X) * (1 - C ((k : ℂ) ^ 2) * X) -
     C (1 + 2 * (c.toNat : ℂ)) * X * (1 - C ((k : ℂ) ^ 2) * X) -
     C ((1 + 2 * (d.toNat : ℂ)) * (k : ℂ) ^ 2) * X * (1 - X)
 
-/-- The polynomial part of a Lamé polynomial satisfies, over `ℂ`, the algebraic form
-`4ξ(1 − ξ)(1 − k²ξ) P′′ + 2A(ξ) P′ = R(ξ) P` of Lamé's equation for some polynomial `R`. -/
+/-- The polynomial part of a Lamé polynomial satisfies, over $`\mathbb{C}`, the algebraic form
+$`4\xi(1 - \xi)(1 - k^2\xi) P'' + 2A(\xi) P' = R(\xi) P` of Lamé's equation for some polynomial
+$`R`. -/
 private theorem IsLamePolynomial.exists_ode {k h : ℝ} (hk : k ^ 2 < 1) {n : ℕ} {s c d : Bool}
     {P : ℝ[X]} (hP : IsLamePolynomial n k h s c d P) :
     ∃ R : ℂ[X], 4 * lameFc k * derivative (derivative (P.map (algebraMap ℝ ℂ))) +
@@ -93,9 +101,9 @@ private theorem IsLamePolynomial.exists_ode {k h : ℝ} (hk : k ^ 2 < 1) {n : �
   push_cast at hL ⊢
   linear_combination -hL
 
-/-- Cancelling `(X − ζ)^j` in the algebraic form of Lamé's equation at a zero `ζ` of multiplicity
-`j + 1`: with `P = (X − ζ)^{j+1} Q`, `T = (j + 1)Q + (X − ζ)Q′` and `S = jT + (X − ζ)T′`,
-`4F S + 2A (X − ζ) T = R (X − ζ)² Q`. -/
+/-- Cancelling $`(X - \zeta)^j` in the algebraic form of Lamé's equation at a zero {lean}`ζ` of
+multiplicity $`j + 1`: with $`P = (X - \zeta)^{j+1} Q`, $`T = (j + 1)Q + (X - \zeta)Q'` and
+$`S = jT + (X - \zeta)T'`, $`4F S + 2A (X - \zeta) T = R (X - \zeta)^2 Q`. -/
 private theorem lame_ode_cancel {k : ℝ} {s c d : Bool} {P R Q : ℂ[X]} {ζ : ℂ} {j : ℕ}
     (hode : 4 * lameFc k * derivative (derivative P) + 2 * lameAc k s c d * derivative P = R * P)
     (hPQ : P = (X - C ζ) ^ (j + 1) * Q) :
@@ -121,8 +129,9 @@ private theorem lame_ode_cancel {k : ℝ} {s c d : Bool} {P R Q : ℂ[X]} {ζ : 
   linear_combination -4 * lameFc k * hP2 - 2 * lameAc k s c d * Y * hP1 + Y * hode +
     Y * R * hPQ
 
-/-- The indicial equations at the singular points `0, 1, k⁻²` have no root `j ∈ ℕ`: at a zero `ζ`
-of `F = ξ(1 − ξ)(1 − k²ξ)`, `F = (X − ζ) G` with `4 G(ζ) j + 2 A(ζ) ≠ 0`. -/
+/-- The indicial equations at the singular points $`0, 1, k^{-2}` have no root $`j \in \mathbb{N}`:
+at a zero {lean}`ζ` of $`F = \xi(1 - \xi)(1 - k^2\xi)`, $`F = (X - \zeta) G` with
+$`4 G(\zeta) j + 2 A(\zeta) \ne 0`. -/
 private theorem lame_indicial {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) {ζ : ℂ}
     (hF : (lameFc k).eval ζ = 0) (j : ℕ) :
     ∃ G : ℂ[X], lameFc k = (X - C ζ) * G ∧
@@ -164,8 +173,8 @@ private theorem lame_indicial {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) {ζ : �
         2 * (1 + 2 * (s.toNat : ℂ)) * (1 - ζ) + 2 * (1 + 2 * (c.toNat : ℂ)) * ζ) * hζk
     exact hv ▸ mul_ne_zero hζ1 (Complex.ofReal_ne_zero.2 (by positivity))
 
-/-- At a zero `ζ` of the polynomial part (over `ℂ`), `ξ(1 − ξ)(1 − k²ξ)` does not vanish and the
-zero is simple. -/
+/-- At a zero {lean}`ζ` of the polynomial part (over $`\mathbb{C}`), $`\xi(1 - \xi)(1 - k^2\xi)`
+does not vanish and the zero is simple. -/
 private theorem lame_root {k : ℝ} (hk : k ^ 2 < 1) {s c d : Bool} {P R : ℂ[X]}
     (hode : 4 * lameFc k * derivative (derivative P) + 2 * lameAc k s c d * derivative P = R * P)
     (hP : P ≠ 0) {ζ : ℂ} (hζ : P.IsRoot ζ) :
@@ -204,8 +213,9 @@ private theorem lame_root {k : ℝ} (hk : k ^ 2 < 1) {s c d : Bool} {P R : ℂ[X
   simp only [Nat.cast_eq_zero] at hj0
   rw [hj0]
 
-/-- **Stieltjes' equation over `ℂ`.** At a zero `ζ` of the polynomial part,
-`(s/2 + 1/4)/ζ + (c/2 + 1/4)/(ζ − 1) + (d/2 + 1/4)/(ζ − k⁻²) + Σ_{η ≠ ζ} 1/(ζ − η) = 0`. -/
+/-- *Stieltjes' equation over $`\mathbb{C}`.* At a zero {lean}`ζ` of the polynomial part,
+$`(s/2 + 1/4)/\zeta + (c/2 + 1/4)/(\zeta - 1) + (d/2 + 1/4)/(\zeta - k^{-2}) + \Sigma_{\eta \ne \zeta} 1/(\zeta - \eta) = 0`.
+-/
 private theorem lame_stieltjes {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P R : ℂ[X]}
     (hode : 4 * lameFc k * derivative (derivative P) + 2 * lameAc k s c d * derivative P = R * P)
     (hP : P ≠ 0) {ζ : ℂ} (hζ : P.IsRoot ζ) :
@@ -251,7 +261,8 @@ private theorem lame_stieltjes {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d
   field_simp
   ring
 
-/-- The imaginary part of Stieltjes' equation at a zero `ζ`, multiplied by `−Im ζ`. -/
+/-- The imaginary part of Stieltjes' equation at a zero {lean}`ζ`, multiplied by
+$`-\operatorname{Im} \zeta`. -/
 private theorem lame_stieltjes_im {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P R : ℂ[X]}
     (hode : 4 * lameFc k * derivative (derivative P) + 2 * lameAc k s c d * derivative P = R * P)
     (hP : P ≠ 0) {ζ : ℂ} (hζ : P.IsRoot ζ) :
@@ -273,8 +284,9 @@ private theorem lame_stieltjes_im {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s 
     Complex.zero_im, mul_zero] at h
   linear_combination h
 
-/-- All zeros of the polynomial part are real: at a zero of largest `|Im|`, the imaginary part of
-Stieltjes' equation is a sum of nonnegative terms, positive unless that imaginary part is `0`. -/
+/-- All zeros of the polynomial part are real: at a zero of largest $`|\operatorname{Im}|`, the
+imaginary part of Stieltjes' equation is a sum of nonnegative terms, positive unless that imaginary
+part is $`0`. -/
 private theorem lame_roots_im {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P R : ℂ[X]}
     (hode : 4 * lameFc k * derivative (derivative P) + 2 * lameAc k s c d * derivative P = R * P)
     {η : ℂ} (hη : η ∈ P.roots) : η.im = 0 := by
@@ -306,7 +318,8 @@ private theorem lame_roots_im {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d 
   rw [hζ0] at this
   exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by simpa using this) (sq_nonneg _))
 
-/-- The algebraic form of Lamé's equation for the complexification of a real polynomial `P`. -/
+/-- The algebraic form of Lamé's equation for the complexification of a real polynomial {lean}`P`.
+-/
 private abbrev LameOde (k : ℝ) (s c d : Bool) (P : ℝ[X]) (R : ℂ[X]) : Prop :=
   4 * lameFc k * derivative (derivative (P.map (algebraMap ℝ ℂ))) +
     2 * lameAc k s c d * derivative (P.map (algebraMap ℝ ℂ)) = R * P.map (algebraMap ℝ ℂ)
@@ -321,8 +334,8 @@ private theorem lame_roots_map {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d
   intro η hη
   exact ⟨η.re, Complex.ext (by simp) (by simp [lame_roots_im hk0 hk hode hη])⟩
 
-/-- At a real zero `ξ` of the polynomial part, `ξ(1 − ξ)(1 − k²ξ) ≠ 0` and Stieltjes' equation
-holds. -/
+/-- At a real zero {lean}`ξ` of the polynomial part, $`\xi(1 - \xi)(1 - k^2\xi) \ne 0` and
+Stieltjes' equation holds. -/
 private theorem lame_real_root {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P : ℝ[X]}
     {R : ℂ[X]} (hode : LameOde k s c d P R) {ξ : ℝ} (hξ : ξ ∈ P.roots) :
     ξ * (1 - ξ) * (1 - k ^ 2 * ξ) ≠ 0 ∧
@@ -347,7 +360,7 @@ private theorem lame_real_root {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d
   · rw [← hsum] at hst
     exact_mod_cast hst
 
-/-- The real zeros of the polynomial part are simple, and there are `deg P` of them. -/
+/-- The real zeros of the polynomial part are simple, and there are $`\deg P` of them. -/
 private theorem lame_nodup_roots {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P : ℝ[X]}
     {R : ℂ[X]} (hode : LameOde k s c d P R) :
     P.roots.Nodup ∧ P.roots.card = P.natDegree := by
@@ -366,8 +379,8 @@ private theorem lame_nodup_roots {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c
   · rw [← Multiset.card_map (algebraMap ℝ ℂ), ← hroots,
       splits_iff_card_roots.1 (IsAlgClosed.splits _), natDegree_map]
 
-/-- The real zeros of the polynomial part lie in `(0, 1) ∪ (1, k⁻²)`: Stieltjes' equation has a
-strict sign at a largest zero `≥ k⁻²` and at a smallest zero `≤ 0`. -/
+/-- The real zeros of the polynomial part lie in $`(0, 1) \cup (1, k^{-2})`: Stieltjes' equation has
+a strict sign at a largest zero $`\ge k^{-2}` and at a smallest zero $`\le 0`. -/
 private theorem lame_roots_mem {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d : Bool} {P : ℝ[X]}
     {R : ℂ[X]} (hode : LameOde k s c d P R) {ξ : ℝ} (hξ : ξ ∈ P.roots) :
     ξ ∈ Ioo 0 1 ∪ Ioo 1 (k ^ 2)⁻¹ := by
@@ -410,8 +423,9 @@ private theorem lame_roots_mem {k : ℝ} (hk0 : k ≠ 0) (hk : k ^ 2 < 1) {s c d
   · exact Or.inl ⟨hlow.trans_le (hmin ξ hξ), h⟩
   · exact Or.inr ⟨h, (hmax ξ hξ).trans_lt hup⟩
 
-/-- If the zeros of `P` are simple and positive, those in `(0, 1)` are as many as the zeros of
-`sn^s cn^c dn^d P(sn²)` in `(0, K)`, since `sn²` maps `(0, K)` increasingly onto `(0, 1)`. -/
+/-- If the zeros of {lean}`P` are simple and positive, those in $`(0, 1)` are as many as the zeros
+of $`sn^s cn^c dn^d P(sn^2)` in $`(0, K)`, since $`sn^2` maps $`(0, K)` increasingly onto $`(0, 1)`.
+-/
 private theorem card_filter_roots_lt_one {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) {P : ℝ[X]}
     (hnd : P.roots.Nodup) (hpos : ∀ ξ ∈ P.roots, 0 < ξ) :
     (P.roots.filter (· < 1)).card =
@@ -444,11 +458,12 @@ private theorem card_filter_roots_lt_one {k : ℝ} (hk : k ^ 2 < 1) (s c d : Boo
   rw [← (hmono.injOn.mono (sep_subset _ _ |>.trans Ioo_subset_Icc_self)).ncard_image, himage,
     ncard_coe_finset, ← Multiset.toFinset_filter, Multiset.toFinset_card_of_nodup (hnd.filter _)]
 
-/-- **The zeros of a Lamé polynomial.** Let `0 < k < 1` and let `sn^s cn^c dn^d P(sn²)` be a Lamé
-polynomial. Then `P` has `deg P` simple real zeros, all in `(0, 1) ∪ (1, k⁻²)`; those in `(0, 1)`
-are as many as the zeros of the Lamé polynomial in `(0, K)`; and the zeros `ξ` satisfy Stieltjes'
-equations (DLMF 29.12.13)
-`(s/2 + 1/4)/ξ + (c/2 + 1/4)/(ξ − 1) + (d/2 + 1/4)/(ξ − k⁻²) + Σ_{η ≠ ξ} 1/(ξ − η) = 0`. -/
+/-- *The zeros of a Lamé polynomial.* Let $`0 < k < 1` and let $`sn^s cn^c dn^d P(sn^2)` be a Lamé
+polynomial. Then {lean}`P` has $`\deg P` simple real zeros, all in $`(0, 1) \cup (1, k^{-2})`; those
+in $`(0, 1)` are as many as the zeros of the Lamé polynomial in $`(0, K)`; and the zeros $`\xi`
+satisfy Stieltjes' equations (DLMF 29.12.13)
+$`(s/2 + 1/4)/\xi + (c/2 + 1/4)/(\xi - 1) + (d/2 + 1/4)/(\xi - k^{-2}) + \Sigma_{\eta \ne \xi} 1/(\xi - \eta) = 0`.
+-/
 theorem lamePolynomial_zeros {k : ℝ} (hk : k ∈ Ioo (0 : ℝ) 1) {n : ℕ} {h : ℝ} {s c d : Bool}
     {P : Polynomial ℝ} (hP : IsLamePolynomial n k h s c d P) :
     P.roots.Nodup ∧ P.roots.card = P.natDegree ∧

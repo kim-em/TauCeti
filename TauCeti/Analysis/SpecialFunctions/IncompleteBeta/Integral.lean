@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic transformation and the negative binomial series of the incomplete Beta function
 
-The incomplete Beta function `B_x(a, b)` of `TauCeti.incompleteBeta` is the unnormalized integral
-`∫ t in 0..x, t ^ (a - 1) * (1 - t) ^ (b - 1)` ([DLMF 8.17.1](https://dlmf.nist.gov/8.17.E1)),
-and the regularized incomplete Beta function `I_x(a, b)` of `TauCeti.regularizedIncompleteBeta`
-is `B_x(a, b) / Β(a, b)` for `a, b > 0` and `0 ≤ x ≤ 1`. This file proves two closed forms.
+The incomplete Beta function $`B_x(a, b)` of {name}`TauCeti.incompleteBeta` is the unnormalized
+integral {forward_lean}`∫ t in 0..x, t ^ (a - 1) * (1 - t) ^ (b - 1)` ([DLMF
+8.17.1](https://dlmf.nist.gov/8.17.E1)), and the regularized incomplete Beta function $`I_x(a, b)`
+of {name}`TauCeti.regularizedIncompleteBeta` is $`B_x(a, b) / \mathrm{B}(a, b)` for $`a, b > 0` and
+$`0 \le x \le 1`. This file proves two closed forms.
 
-The substitution `u = 4 t (1 - t)` is increasing on `t ≤ 1/2`, maps `[0, 1/2]` onto `[0, 1]`, and
-turns the symmetric integrand `t ^ (a - 1) * (1 - t) ^ (a - 1)` into a multiple of the integrand
-with parameters `a` and `1/2`. This gives the quadratic transformation
-`I_x(a, a) = I_{4x(1-x)}(a, 1/2) / 2` for `a > 0` and `x ≤ 1/2`; for `a < 0` both sides are `0`.
+The substitution $`u = 4t(1 - t)` is increasing on $`t \le 1/2`, maps $`[0, 1/2]` onto $`[0, 1]`,
+and turns the symmetric integrand $`t^{a - 1} \cdot (1 - t)^{a - 1}` into a multiple of the
+integrand with parameters $`a` and $`1/2`. This gives the quadratic transformation
+$`I_x(a, a) = I_{4x(1-x)}(a, 1/2) / 2` for $`a > 0` and $`x \le 1/2`; for $`a < 0` both sides are
+$`0`.
 
 At natural parameters the unit-step recurrence in the first parameter peels one negative binomial
-weight off `I_x(m, n)` at a time, and the negative binomial series of `(1 - x) ^ (-n)` sums all of
-them to `1`. Together they give `I_x(m, n) = (1 - x) ^ n * ∑_{j ≥ m} (n + j - 1).choose j * x ^ j`
-for natural `m` and `n`, not both `0`, and `0 ≤ x < 1`.
+weight off $`I_x(m, n)` at a time, and the negative binomial series of $`(1 - x)^{-n}` sums all of
+them to $`1`. Together they give $`I_x(m, n) = (1 - x)^n \sum_{j \ge m} \binom{n + j - 1}{j} x^j`
+for natural $`m` and $`n`, not both $`0`, and $`0 \le x < 1`.
 
 ## Main results
 
-* `TauCeti.incompleteBeta_one_half_four_mul_mul_one_sub`: the substitution
-  `B_{4x(1-x)}(a, 1/2) = 4 ^ a * B_x(a, a)` for `x ≤ 1/2`, for every `a`;
-* `TauCeti.regularizedIncompleteBeta_self_eq_regularizedIncompleteBeta_one_half_div_two`: the
-  quadratic transformation, [DLMF 8.17.6](https://dlmf.nist.gov/8.17.E6), for `a ≠ 0` and
-  `x ≤ 1/2`;
-* `TauCeti.regularizedIncompleteBeta_natCast_eq_one_sub_sum_range`: the finite form
-  `I_x(m, n) = 1 - (1 - x) ^ n * ∑_{j < m} (n + j - 1).choose j * x ^ j` for natural `m` and `n`,
-  not both `0`, and `0 ≤ x ≤ 1`;
-* `TauCeti.hasSum_choose_mul_pow_regularizedIncompleteBeta`: the negative binomial series,
-  [DLMF 8.17.24](https://dlmf.nist.gov/8.17.E24), for natural `m` and `n`, not both `0`, and
-  `0 ≤ x < 1`.
+* {forward}`TauCeti.incompleteBeta_one_half_four_mul_mul_one_sub`: the substitution
+  $`B_{4x(1-x)}(a, 1/2) = 4^a \cdot B_x(a, a)` for $`x \le 1/2`, for every $`a`;
+* {forward}`TauCeti.regularizedIncompleteBeta_self_eq_regularizedIncompleteBeta_one_half_div_two`:
+  the quadratic transformation, [DLMF 8.17.6](https://dlmf.nist.gov/8.17.E6), for $`a \ne 0` and
+  $`x \le 1/2`;
+* {forward}`TauCeti.regularizedIncompleteBeta_natCast_eq_one_sub_sum_range`: the finite form
+  $`I_x(m, n) = 1 - (1 - x)^n \sum_{j < m} \binom{n + j - 1}{j} x^j` for natural $`m` and $`n`,
+  not both $`0`, and $`0 \le x \le 1`;
+* {forward}`TauCeti.hasSum_choose_mul_pow_regularizedIncompleteBeta`: the negative binomial series,
+  [DLMF 8.17.24](https://dlmf.nist.gov/8.17.E24), for natural $`m` and $`n`, not both $`0`, and
+  $`0 \le x < 1`.
 
 The quadratic substitution is adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/IncompleteGamma/Beta.lean`.
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/IncompleteGamma/Beta.lean.
 
 ## References
 
@@ -61,9 +66,9 @@ variable {a b x : ℝ}
 
 /-! ## The quadratic transformation -/
 
-/-- The pointwise form of the substitution `u = 4 t (1 - t)`: for `t < 1/2` the integrand with
-parameters `a` and `1/2` at `u`, times `du/dt = 4 (1 - 2 t)`, is `4 ^ a` times the symmetric
-integrand at `t`. -/
+/-- The pointwise form of the substitution $`u = 4t(1 - t)`: for $`t < 1/2` the integrand with
+parameters {lean}`a` and $`1/2` at $`u`, times $`\frac{du}{dt} = 4(1 - 2t)`, is $`4^a` times the
+symmetric integrand at {lean}`t`. -/
 private lemma rpow_mul_one_sub_rpow_four_mul_mul_one_sub {t : ℝ} (ht1 : t < 1 / 2) :
     (4 * t * (1 - t)) ^ (a - 1) * (1 - 4 * t * (1 - t)) ^ ((1 / 2 : ℝ) - 1) * (4 * (1 - 2 * t)) =
       4 ^ a * (t ^ (a - 1) * (1 - t) ^ (a - 1)) := by
@@ -82,9 +87,9 @@ private lemma rpow_mul_one_sub_rpow_four_mul_mul_one_sub {t : ℝ} (ht1 : t < 1 
       = 4 ^ a * (t ^ (a - 1) * (1 - t) ^ (a - 1)) * ((1 - 2 * t)⁻¹ * (1 - 2 * t)) := by ring
     _ = 4 ^ a * (t ^ (a - 1) * (1 - t) ^ (a - 1)) := by rw [inv_mul_cancel₀ h2.ne', mul_one]
 
-/-- The substitution `u = 4 t (1 - t)` on `[0, x]`, for `x ≤ 1/2`:
-`B_{4x(1-x)}(a, 1/2) = 4 ^ a * B_x(a, a)`. It holds for every `a`; where the integrals diverge
-both sides are `0`. -/
+/-- The substitution $`u = 4t(1 - t)` on $`[0, x]`, for $`x \le 1/2`:
+$`B_{4x(1-x)}(a, 1/2) = 4^a \cdot B_x(a, a)`. It holds for every {lean}`a`; where the integrals
+diverge both sides are $`0`. -/
 theorem incompleteBeta_one_half_four_mul_mul_one_sub (hx : x ≤ 1 / 2) :
     incompleteBeta a (1 / 2) (4 * x * (1 - x)) = 4 ^ a * incompleteBeta a a x := by
   have hmax : max 0 x ≤ 1 / 2 := max_le (by norm_num) hx
@@ -101,10 +106,10 @@ theorem incompleteBeta_one_half_four_mul_mul_one_sub (hx : x ≤ 1 / 2) :
     (lt_of_lt_of_le (by simpa [uIoo] using ht.2) hmax)
 
 /-- The quadratic transformation of the symmetric regularized incomplete Beta function,
-`I_x(a, a) = I_{4x(1-x)}(a, 1/2) / 2` for `a ≠ 0` and `x ≤ 1/2`
-([DLMF 8.17.6](https://dlmf.nist.gov/8.17.E6)). DLMF states it for `a > 0` and `0 ≤ x ≤ 1/2`;
-for `a < 0` both sides are `0` by the default value, and for `x < 0` both sides are `0` because
-`4x(1-x) < 0` too. -/
+$`I_x(a, a) = I_{4x(1-x)}(a, 1/2) / 2` for $`a \ne 0` and $`x \le 1/2`
+([DLMF 8.17.6](https://dlmf.nist.gov/8.17.E6)). DLMF states it for $`a > 0` and $`0 \le x \le 1/2`;
+for $`a < 0` both sides are $`0` by the default value, and for $`x < 0` both sides are $`0` because
+$`4x(1-x) < 0` too. -/
 theorem regularizedIncompleteBeta_self_eq_regularizedIncompleteBeta_one_half_div_two
     (ha : a ≠ 0) (hx1 : x ≤ 1 / 2) :
     regularizedIncompleteBeta a a x =
@@ -132,10 +137,10 @@ theorem regularizedIncompleteBeta_self_eq_regularizedIncompleteBeta_one_half_div
 
 /-! ## The negative binomial series -/
 
-/-- At natural parameters `m` and `n`, not both `0`, the regularized incomplete Beta function is
-one minus the first `m` negative binomial weights:
-`I_x(m, n) = 1 - (1 - x) ^ n * ∑_{j < m} (n + j - 1).choose j * x ^ j` for `0 ≤ x ≤ 1`. At
-`m = 0` this is the boundary value `I_x(0, n) = 1`, and at `n = 0` both sides are `0`. -/
+/-- At natural parameters {lean}`m` and {lean}`n`, not both $`0`, the regularized incomplete Beta
+function is one minus the first {lean}`m` negative binomial weights:
+$`I_x(m, n) = 1 - (1 - x)^n \sum_{j < m} \binom{n + j - 1}{j} x^j` for $`0 \le x \le 1`. At
+$`m = 0` this is the boundary value $`I_x(0, n) = 1`, and at $`n = 0` both sides are $`0`. -/
 theorem regularizedIncompleteBeta_natCast_eq_one_sub_sum_range {m n : ℕ} (h : 0 < m ∨ 0 < n)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta m n x =
@@ -162,12 +167,12 @@ theorem regularizedIncompleteBeta_natCast_eq_one_sub_sum_range {m n : ℕ} (h : 
     rw [Nat.cast_succ, hstep, ih (Or.inl hm), Finset.sum_range_succ]
     ring
 
-/-- The negative binomial series for the regularized incomplete Beta function at natural
-parameters, `I_x(m, n) = (1 - x) ^ n * ∑_{j ≥ m} (n + j - 1).choose j * x ^ j` for `m` and `n`
-not both `0` and `0 ≤ x < 1` ([DLMF 8.17.24](https://dlmf.nist.gov/8.17.E24)), with the
-summation index shifted to start at `0`. DLMF states it for `m, n > 0`; at `m = 0` it is the
-negative binomial series of `(1 - x) ^ (-n)` together with the boundary value `I_x(0, n) = 1`,
-and at `n = 0` every term and the sum are `0`. -/
+/-- The negative binomial series for the regularized incomplete Beta function at natural parameters,
+$`I_x(m, n) = (1 - x)^n \sum_{j \ge m} \binom{n + j - 1}{j} x^j` for {lean}`m` and {lean}`n` not
+both $`0` and $`0 \le x < 1` ([DLMF 8.17.24](https://dlmf.nist.gov/8.17.E24)), with the summation
+index shifted to start at $`0`. DLMF states it for $`m, n > 0`; at $`m = 0` it is the negative
+binomial series of $`(1 - x)^{-n}` together with the boundary value $`I_x(0, n) = 1`, and at
+$`n = 0` every term and the sum are $`0`. -/
 theorem hasSum_choose_mul_pow_regularizedIncompleteBeta {m n : ℕ} (h : 0 < m ∨ 0 < n)
     (hx0 : 0 ≤ x) (hx1 : x < 1) :
     HasSum (fun j => (1 - x) ^ n * ((n + (j + m) - 1).choose (j + m) : ℝ) * x ^ (j + m))

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.MellinInversion
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 
+set_option doc.verso true
+
 /-!
 # Shifting Gamma-weighted Mellin inverses
 
@@ -40,8 +42,8 @@ private theorem norm_le_mul_pow_ceil {f : ℂ → ℂ} {z : ℂ} {C A u : ℝ}
     _ ≤ C * (2 * u) ^ ⌈A⌉₊ := by gcongr
     _ = _ := by rw [mul_pow, mul_assoc]
 
-/-- Multiplication by `Γ` makes a polynomially growing function vertically integrable on any
-line on which the function is continuous and `Γ` has no poles. -/
+/-- Multiplication by $`\Gamma` makes a polynomially growing function vertically integrable on any
+line on which the function is continuous and $`\Gamma` has no poles. -/
 theorem verticalIntegrable_Gamma_mul {f : ℂ → ℂ} (hf : HasVerticalStripGrowth f) {σ : ℝ}
     (hσ : ∀ n : ℕ, σ ≠ -n) (hc : ContinuousOn f {s : ℂ | s.re = σ}) :
     VerticalIntegrable (fun z ↦ Gamma z * f z) σ := by
@@ -53,8 +55,8 @@ theorem verticalIntegrable_Gamma_mul {f : ℂ → ℂ} (hf : HasVerticalStripGro
   have ht : 1 + |t| ≤ 2 * (1 + t ^ 2) := by nlinarith [sq_abs t, sq_nonneg (|t| - 1)]
   exact norm_le_mul_pow_ceil (hb (σ + t * I) (by simp)) (by simpa using ht)
 
-/-- On a closed vertical strip, the product of `Γ` with a polynomially growing function is
-bounded by `D / |Im z|` at all sufficiently large absolute heights. -/
+/-- On a closed vertical strip, the product of $`\Gamma` with a polynomially growing function is
+bounded by $`D / |\operatorname{Im} z|` at all sufficiently large absolute heights. -/
 theorem exists_norm_Gamma_mul_le_div_abs_im {f : ℂ → ℂ} (hf : HasVerticalStripGrowth f)
     (a b : ℝ) :
     ∃ D T : ℝ, 1 ≤ T ∧ ∀ z : ℂ, z.re ∈ Icc a b → T ≤ |z.im| →
@@ -74,9 +76,10 @@ theorem exists_norm_Gamma_mul_le_div_abs_im {f : ℂ → ℂ} (hf : HasVerticalS
       mul_le_mul (hΓ z hz ht₁) hfn (norm_nonneg _) (by positivity)
     _ = _ := by rw [pow_succ]; field_simp [ht₀.ne']
 
-/-- Shift the Mellin inversion line for `Γ · f` to the left when `f` has polynomial growth.
-The finite set `S` contains all exceptional points of `f` and all Gamma poles in the closed strip;
-it must be strictly between the two lines. Residues include the Mellin factor `x ^ (-z)`. -/
+/-- Shift the Mellin inversion line for $`\Gamma \cdot f` to the left when {lean}`f` has polynomial
+growth. The finite set {lean}`S` contains all exceptional points of {lean}`f` and all Gamma poles in
+the closed strip; it must be strictly between the two lines. Residues include the Mellin factor
+$`x^{-z}`. -/
 theorem mellinInv_Gamma_mul_eq_mellinInv_add_sum_residue {f : ℂ → ℂ}
     (hf : HasVerticalStripGrowth f) {S : Finset ℂ} {a b x : ℝ} (hab : a ≤ b) (hx : 0 ≤ x)
     (hS : ∀ z ∈ S, z.re ∈ Ioo a b)

@@ -10,61 +10,71 @@ public import TauCeti.Algebra.Field.CrossRatio
 import TauCeti.Analysis.Calculus.Deriv.CrossRatio
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann's equation and the hypergeometric equation (DLMF 15.11.7)
 
-Riemann's differential equation (DLMF 15.11.1) with distinct finite singular points `α, β, γ` and
-exponent pairs `{a₁, a₂}`, `{b₁, b₂}`, `{c₁, c₂}` subject to Fuchs's relation
-`a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1` (DLMF 15.11.2) is
+Riemann's differential equation (DLMF 15.11.1) with distinct finite singular points
+$`\alpha, \beta, \gamma` and exponent pairs $`\{a_1, a_2\}`, $`\{b_1, b_2\}`, $`\{c_1, c_2\}`
+subject to Fuchs's relation $`a_1 + a_2 + b_1 + b_2 + c_1 + c_2 = 1` (DLMF 15.11.2) is
 
-`w′′ + (Σ (1 − a₁ − a₂)/(z − α)) w′ + (Σ (α − β)(α − γ) a₁ a₂/(z − α)) w / ((z − α)(z − β)(z − γ))
-= 0`,
+$`w'' + \left(\sum \frac{1 - a_1 - a_2}{z - \alpha}\right) w' + \left(\sum \frac{(\alpha - \beta)(\alpha - \gamma) a_1 a_2}{z - \alpha}\right) \frac{w}{(z - \alpha)(z - \beta)(z - \gamma)} = 0`,
 
-the sums running cyclically over the three singular points. If `u` solves the hypergeometric
-equation (DLMF 15.10.1) with `a = a₁ + b₁ + c₁`, `b = a₁ + b₁ + c₂`, `c = 1 + a₁ − a₂`, then
-`w(z) = ((z − α)/(z − γ))^{a₁} ((z − β)/(z − γ))^{b₁} u(ζ)`, with the Möbius variable
-`ζ = (z − α)(β − γ)/((z − γ)(β − α))`, solves Riemann's equation (DLMF 15.11.7). Conversely,
-for distinct `α, β, γ`, every solution of Riemann's equation on an open set `U` on which
-`(z − α)/(z − γ)` and `(z − β)/(z − γ)` lie in the slit plane, so that the principal powers are
-analytic, arises in this way on `U` (`TauCeti.riemannEquation_iff_hypergeometricEquation`).
+the sums running cyclically over the three singular points. If $`u` solves the hypergeometric
+equation (DLMF 15.10.1) with $`a = a_1 + b_1 + c_1`, $`b = a_1 + b_1 + c_2`, $`c = 1 + a_1 - a_2`,
+then $`w(z) = ((z - \alpha)/(z - \gamma))^{a_1} ((z - \beta)/(z - \gamma))^{b_1} u(\zeta)`, with the
+Möbius variable $`\zeta = (z - \alpha)(\beta - \gamma)/((z - \gamma)(\beta - \alpha))`, solves
+Riemann's equation (DLMF 15.11.7). Conversely, for distinct $`\alpha, \beta, \gamma`, every solution
+of Riemann's equation on an open set $`U` on which $`(z - \alpha)/(z - \gamma)` and
+$`(z - \beta)/(z - \gamma)` lie in the slit plane, so that the principal powers are analytic, arises
+in this way on $`U` ({forward}`TauCeti.riemannEquation_iff_hypergeometricEquation`).
 
-The Möbius variable is the cross-ratio `crossRatio z β α γ`.
+The Möbius variable is the cross-ratio $`\operatorname{crossRatio}(z, \beta, \alpha, \gamma)`.
 
 ## Main results
 
-* `TauCeti.riemannEquation_residual_eq_mul_hypergeometricEquation_residual`: the operator
-  identity behind 15.11.7: at each admissible point, the left side of Riemann's equation for `w`
-  is an explicit multiple of the left side of the hypergeometric equation for `u` at `ζ`, with
+* {forward}`TauCeti.riemannEquation_residual_eq_mul_hypergeometricEquation_residual`: the operator
+  identity behind 15.11.7: at each admissible point, the left side of Riemann's equation for $`w`
+  is an explicit multiple of the left side of the hypergeometric equation for $`u` at $`\zeta`, with
   neither assumed to vanish.
-* `TauCeti.analyticOnNhd_and_riemannEquation_of_hypergeometricEquation`: DLMF 15.11.7, from an
-  analytic solution of the hypergeometric equation to an analytic solution of Riemann's equation.
-* `TauCeti.riemannEquation_of_hypergeometricEquation`: DLMF 15.11.7 for `u` differentiable on an
-  open set, with the Möbius variable written out.
-* `TauCeti.riemannEquation_iff_hypergeometricEquation`: DLMF 15.11.7 as an equivalence: `w` solves
-  Riemann's equation on `U` if and only if `w` divided by the prefactor is a solution `u` of the
-  hypergeometric equation, analytic on the image of `U`, composed with the Möbius variable.
+* {forward}`TauCeti.analyticOnNhd_and_riemannEquation_of_hypergeometricEquation`: DLMF 15.11.7, from
+  an analytic solution of the hypergeometric equation to an analytic solution of Riemann's equation.
+* {forward}`TauCeti.riemannEquation_of_hypergeometricEquation`: DLMF 15.11.7 for $`u` differentiable
+  on an open set, with the Möbius variable written out.
+* {forward}`TauCeti.riemannEquation_iff_hypergeometricEquation`: DLMF 15.11.7 as an equivalence:
+  $`w` solves Riemann's equation on $`U` if and only if $`w` divided by the prefactor is a solution
+  $`u` of the hypergeometric equation, analytic on the image of $`U`, composed with the Möbius
+  variable.
 
 ## Implementation notes
 
-Write `w = P · (u ∘ T)` with the prefactor `P` and the Möbius variable `T`. The second-order
-product and chain rule `AnalyticAt.hasDerivAt_deriv_mul_comp` expresses `w′′` and `w′` through
-`P, P′, P′′`, `T′, T′′` and `u, u′, u′′` at `T z`. The prefactor has logarithmic derivative
-`L = a₁ (1/(z − α) − 1/(z − γ)) + b₁ (1/(z − β) − 1/(z − γ))`, so `P′ = P L` and
-`P′′ = P (L ^ 2 + L′)` (`TauCeti.hasDerivAt_sub_div_sub_cpow`,
-`TauCeti.hasDerivAt_deriv_of_eventually_hasDerivAt_mul`), and `T` is the cross-ratio in its
-first point (`TauCeti.hasDerivAt_crossRatio_first`, `TauCeti.hasDerivAt_deriv_crossRatio_first`).
-After these substitutions Riemann's operator at `z` is a multiple of the hypergeometric operator
-at `T z`, which clearing denominators verifies. For the converse, `u` is `w` divided by the
-prefactor, composed with the inverse of the Möbius variable; the multiplier in the operator
-identity does not vanish when `α, β, γ` are distinct.
+Write $`w = P \cdot (u \circ T)` with the prefactor $`P` and the Möbius variable $`T`. The
+second-order product and chain rule {name}`AnalyticAt.hasDerivAt_deriv_mul_comp` expresses $`w''`
+and $`w'` through $`P, P', P''`, $`T', T''` and $`u, u', u''` at $`T(z)`. The prefactor has
+logarithmic derivative
+$`L = a_1 (1/(z - \alpha) - 1/(z - \gamma)) + b_1 (1/(z - \beta) - 1/(z - \gamma))`, so $`P' = P L`
+and $`P'' = P (L^2 + L')` ({name}`TauCeti.hasDerivAt_sub_div_sub_cpow`,
+{name}`TauCeti.hasDerivAt_deriv_of_eventually_hasDerivAt_mul`), and $`T` is the cross-ratio in its
+first point ({name}`TauCeti.hasDerivAt_crossRatio_first`,
+{name}`TauCeti.hasDerivAt_deriv_crossRatio_first`). After these substitutions Riemann's operator at
+$`z` is a multiple of the hypergeometric operator at $`T(z)`, which clearing denominators verifies.
+For the converse, $`u` is $`w` divided by the prefactor, composed with the inverse of the Möbius
+variable; the multiplier in the operator identity does not vanish when $`\alpha, \beta, \gamma` are
+distinct.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §15.11, <https://dlmf.nist.gov/15.11>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §15.11,
+  {url}`https://dlmf.nist.gov/15.11`.
 
-The proof is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Hypergeometric/Riemann.lean` and `DLMF/Hypergeometric/FurtherTransformations/Quadratic.lean`,
+The proof is adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files
+[DLMF/Hypergeometric/Riemann.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Hypergeometric/Riemann.lean)
+and
+[DLMF/Hypergeometric/FurtherTransformations/Quadratic.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Hypergeometric/FurtherTransformations/Quadratic.lean),
 where it is stated for the Gauss series itself.
 -/
 
@@ -77,8 +87,8 @@ namespace TauCeti
 
 /-! ### The prefactor and the Möbius variable of DLMF 15.11.7 -/
 
-/-- The prefactor `P(w) = ((w − α)/(w − γ))^{a₁} ((w − β)/(w − γ))^{b₁}` of DLMF 15.11.7 is
-analytic where both quotients lie in the slit plane. -/
+/-- The prefactor $`P(w) = ((w - \alpha)/(w - \gamma))^{a_1} ((w - \beta)/(w - \gamma))^{b_1}` of
+DLMF 15.11.7 is analytic where both quotients lie in the slit plane. -/
 private theorem analyticAt_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
     (hA : (z - α) / (z - γ) ∈ slitPlane) (hB : (z - β) / (z - γ) ∈ slitPlane) :
     AnalyticAt ℂ (fun w => ((w - α) / (w - γ)) ^ a₁ * ((w - β) / (w - γ)) ^ b₁) z := by
@@ -88,8 +98,9 @@ private theorem analyticAt_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
     (((analyticAt_id.sub analyticAt_const).div (analyticAt_id.sub analyticAt_const) hzγ).cpow
       analyticAt_const hB)
 
-/-- The prefactor `P` of DLMF 15.11.7 satisfies `P′ = P L` with its logarithmic derivative
-`L(w) = a₁ ((w − α)⁻¹ − (w − γ)⁻¹) + b₁ ((w − β)⁻¹ − (w − γ)⁻¹)`. -/
+/-- The prefactor $`P` of DLMF 15.11.7 satisfies $`P' = P L` with its logarithmic derivative
+$`L(w) = a_1 ((w - \alpha)^{-1} - (w - \gamma)^{-1}) + b_1 ((w - \beta)^{-1} - (w - \gamma)^{-1})`.
+-/
 private theorem hasDerivAt_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
     (hA : (z - α) / (z - γ) ∈ slitPlane) (hB : (z - β) / (z - γ) ∈ slitPlane) :
     HasDerivAt (fun w => ((w - α) / (w - γ)) ^ a₁ * ((w - β) / (w - γ)) ^ b₁)
@@ -97,8 +108,8 @@ private theorem hasDerivAt_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
         (a₁ * ((z - α)⁻¹ - (z - γ)⁻¹) + b₁ * ((z - β)⁻¹ - (z - γ)⁻¹))) z :=
   ((hasDerivAt_sub_div_sub_cpow hA).mul (hasDerivAt_sub_div_sub_cpow hB)).congr_deriv (by ring)
 
-/-- The derivative `P′` of the prefactor `P` of DLMF 15.11.7 has derivative `P (L ^ 2 + L′)`,
-where `L` is the logarithmic derivative of `P`. -/
+/-- The derivative $`P'` of the prefactor $`P` of DLMF 15.11.7 has derivative $`P (L^2 + L')`,
+where $`L` is the logarithmic derivative of $`P`. -/
 private theorem hasDerivAt_deriv_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
     (hA : (z - α) / (z - γ) ∈ slitPlane) (hB : (z - β) / (z - γ) ∈ slitPlane) :
     HasDerivAt (deriv fun w => ((w - α) / (w - γ)) ^ a₁ * ((w - β) / (w - γ)) ^ b₁)
@@ -124,15 +135,17 @@ private theorem hasDerivAt_deriv_riemannPrefactor {α β γ a₁ b₁ z : ℂ}
   simp only [id]
   ring
 
-/-- **The operator identity behind DLMF 15.11.7.** Let
-`w(x) = ((x − α)/(x − γ))^{a₁} ((x − β)/(x − γ))^{b₁} u(ζ(x))` with the Möbius variable
-`ζ(x) = (x − α)(β − γ)/((x − γ)(β − α))`, the cross-ratio `crossRatio x β α γ`. At a point `z`
-where both quotients lie in the slit plane and `u` is analytic at `ζ(z)`, and for `α ≠ β` and
-exponents under Fuchs's relation (DLMF 15.11.2), the left side of Riemann's equation
-(DLMF 15.11.1) for `w` at `z` is the multiplier
-`−((z − α)/(z − γ))^{a₁} ((z − β)/(z − γ))^{b₁} (β − γ)(α − γ)/((z − α)(z − β)(z − γ)²)` times
-the left side of the hypergeometric equation (DLMF 15.10.1) for `u` at `ζ(z)`, with
-`a = a₁ + b₁ + c₁`, `b = a₁ + b₁ + c₂`, `c = 1 + a₁ − a₂`. Neither side is assumed to vanish. -/
+/-- *The operator identity behind DLMF 15.11.7.* Let
+$`w(x) = ((x - \alpha)/(x - \gamma))^{a_1} ((x - \beta)/(x - \gamma))^{b_1} u(\zeta(x))` with the
+Möbius variable $`\zeta(x) = (x - \alpha)(\beta - \gamma)/((x - \gamma)(\beta - \alpha))`, the
+cross-ratio $`\operatorname{crossRatio}(x, \beta, \alpha, \gamma)`. At a point {lean}`z` where both
+quotients lie in the slit plane and {lean}`u` is analytic at $`\zeta(z)`, and for
+$`\alpha \ne \beta` and exponents under Fuchs's relation (DLMF 15.11.2), the left side of Riemann's
+equation (DLMF 15.11.1) for $`w` at {lean}`z` is the multiplier
+$`-((z - \alpha)/(z - \gamma))^{a_1} ((z - \beta)/(z - \gamma))^{b_1} (\beta - \gamma)(\alpha - \gamma)/((z - \alpha)(z - \beta)(z - \gamma)^2)`
+times the left side of the hypergeometric equation (DLMF 15.10.1) for {lean}`u` at $`\zeta(z)`, with
+$`a = a_1 + b_1 + c_1`, $`b = a_1 + b_1 + c_2`, $`c = 1 + a_1 - a_2`. Neither side is assumed to
+vanish. -/
 theorem riemannEquation_residual_eq_mul_hypergeometricEquation_residual
     {α β γ a₁ a₂ b₁ b₂ c₁ c₂ : ℂ} (hαβ : α ≠ β) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     {u : ℂ → ℂ} {z : ℂ} (hA : (z - α) / (z - γ) ∈ slitPlane) (hB : (z - β) / (z - γ) ∈ slitPlane)
@@ -189,13 +202,15 @@ theorem riemannEquation_residual_eq_mul_hypergeometricEquation_residual
   field_simp
   ring
 
-/-- **DLMF 15.11.7**, analytic form: if `u` is analytic on a set `V` and solves the
-hypergeometric equation (DLMF 15.10.1) with `a = a₁ + b₁ + c₁`, `b = a₁ + b₁ + c₂`,
-`c = 1 + a₁ − a₂` there, then
-`w(z) = ((z − α)/(z − γ))^{a₁} ((z − β)/(z − γ))^{b₁} u(crossRatio z β α γ)` is analytic on, and
-solves Riemann's equation (DLMF 15.11.1) with singular points `α, β, γ` and exponents `{a₁, a₂}`,
-`{b₁, b₂}`, `{c₁, c₂}` under Fuchs's relation (DLMF 15.11.2) on, every set `U` where the two
-quotients lie in the slit plane and the Möbius variable `crossRatio z β α γ` lies in `V`. -/
+/-- *DLMF 15.11.7*, analytic form: if {lean}`u` is analytic on a set {lean}`V` and solves the
+hypergeometric equation (DLMF 15.10.1) with $`a = a_1 + b_1 + c_1`, $`b = a_1 + b_1 + c_2`,
+$`c = 1 + a_1 - a_2` there, then
+$`w(z) = ((z - \alpha)/(z - \gamma))^{a_1} ((z - \beta)/(z - \gamma))^{b_1} u(\operatorname{crossRatio}(z, \beta, \alpha, \gamma))`
+is analytic on, and solves Riemann's equation (DLMF 15.11.1) with singular points
+$`\alpha, \beta, \gamma` and exponents $`\{a_1, a_2\}`, $`\{b_1, b_2\}`, $`\{c_1, c_2\}` under
+Fuchs's relation (DLMF 15.11.2) on, every set {lean}`U` where the two quotients lie in the slit
+plane and the Möbius variable $`\operatorname{crossRatio}(z, \beta, \alpha, \gamma)` lies in
+{lean}`V`. -/
 theorem analyticOnNhd_and_riemannEquation_of_hypergeometricEquation
     {α β γ a₁ a₂ b₁ b₂ c₁ c₂ : ℂ} (hαβ : α ≠ β) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     {U V : Set ℂ}
@@ -222,15 +237,16 @@ theorem analyticOnNhd_and_riemannEquation_of_hypergeometricEquation
   rw [hu' _ (hUV z hz), mul_zero] at h
   exact h
 
-/-- **DLMF 15.11.7**: if `u` solves the hypergeometric equation (DLMF 15.10.1) with
-`a = a₁ + b₁ + c₁`, `b = a₁ + b₁ + c₂`, `c = 1 + a₁ − a₂` on an open set `V`, then
-`w(z) = ((z − α)/(z − γ))^{a₁} ((z − β)/(z − γ))^{b₁} u((z − α)(β − γ)/((z − γ)(β − α)))` solves
-Riemann's equation (DLMF 15.11.1) with singular points `α, β, γ` and exponents `{a₁, a₂}`,
-`{b₁, b₂}`, `{c₁, c₂}` under Fuchs's relation (DLMF 15.11.2), on every set `U` where the two
-quotients lie in the slit plane and the Möbius variable lies in `V`. The singular points need only
-`α ≠ β`; the slit-plane condition already forces `z ≠ α, β, γ` on `U`. See
-`TauCeti.analyticOnNhd_and_riemannEquation_of_hypergeometricEquation` for the form with `u`
-analytic on an arbitrary `V` and `w` analytic on `U`. -/
+/-- *DLMF 15.11.7*: if {lean}`u` solves the hypergeometric equation (DLMF 15.10.1) with
+$`a = a_1 + b_1 + c_1`, $`b = a_1 + b_1 + c_2`, $`c = 1 + a_1 - a_2` on an open set {lean}`V`, then
+$`w(z) = ((z - \alpha)/(z - \gamma))^{a_1} ((z - \beta)/(z - \gamma))^{b_1} u((z - \alpha)(\beta - \gamma)/((z - \gamma)(\beta - \alpha)))`
+solves Riemann's equation (DLMF 15.11.1) with singular points $`\alpha, \beta, \gamma` and exponents
+$`\{a_1, a_2\}`, $`\{b_1, b_2\}`, $`\{c_1, c_2\}` under Fuchs's relation (DLMF 15.11.2), on every
+set {lean}`U` where the two quotients lie in the slit plane and the Möbius variable lies in
+{lean}`V`. The singular points need only $`\alpha \ne \beta`; the slit-plane condition already
+forces $`z \ne \alpha, \beta, \gamma` on {lean}`U`. See
+{name}`TauCeti.analyticOnNhd_and_riemannEquation_of_hypergeometricEquation` for the form with
+{lean}`u` analytic on an arbitrary {lean}`V` and $`w` analytic on {lean}`U`. -/
 theorem riemannEquation_of_hypergeometricEquation {α β γ a₁ a₂ b₁ b₂ c₁ c₂ : ℂ} (hαβ : α ≠ β)
     (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1) {U V : Set ℂ} (hV : IsOpen V)
     (hUs : ∀ z ∈ U, (z - α) / (z - γ) ∈ slitPlane ∧ (z - β) / (z - γ) ∈ slitPlane)
@@ -258,7 +274,7 @@ private theorem riemannPrefactor_ne_zero {α β γ a₁ b₁ z : ℂ}
   mul_ne_zero (fun h => slitPlane_ne_zero hA ((cpow_eq_zero_iff _ _).mp h).1)
     (fun h => slitPlane_ne_zero hB ((cpow_eq_zero_iff _ _).mp h).1)
 
-/-- The prefactor of DLMF 15.11.7 and the reciprocal factor with exponents `−a₁`, `−b₁` cancel
+/-- The prefactor of DLMF 15.11.7 and the reciprocal factor with exponents $`-a_1`, $`-b_1` cancel
 where both quotients lie in the slit plane. -/
 private theorem riemannPrefactor_mul_cpow_neg {α β γ a₁ b₁ z : ℂ}
     (hA : (z - α) / (z - γ) ∈ slitPlane) (hB : (z - β) / (z - γ) ∈ slitPlane) (y : ℂ) :
@@ -267,9 +283,9 @@ private theorem riemannPrefactor_mul_cpow_neg {α β γ a₁ b₁ z : ℂ}
   rw [cpow_neg, cpow_neg, ← mul_assoc, ← mul_inv, mul_inv_cancel₀ (riemannPrefactor_ne_zero hA hB),
     one_mul]
 
-/-- If `Q w = u ∘ ζ` on the open set `U`, for the reciprocal `Q` of the prefactor `P` of
-DLMF 15.11.7 and the Möbius variable `ζ`, then near each `z ∈ U` the function `P · (u ∘ ζ)` is
-`w`, and in particular its value at `z` is `w z`. -/
+/-- If $`Q w = u \circ \zeta` on the open set {lean}`U`, for the reciprocal $`Q` of the prefactor
+$`P` of DLMF 15.11.7 and the Möbius variable $`\zeta`, then near each $`z \in U` the function
+$`P \cdot (u \circ \zeta)` is {lean}`w`, and in particular its value at {lean}`z` is {lean}`w z`. -/
 private theorem riemannPrefactor_mul_comp_eventuallyEq {α β γ a₁ b₁ : ℂ} {U : Set ℂ}
     (hU : IsOpen U)
     (hUs : ∀ z ∈ U, (z - α) / (z - γ) ∈ slitPlane ∧ (z - β) / (z - γ) ∈ slitPlane)
@@ -285,9 +301,9 @@ private theorem riemannPrefactor_mul_comp_eventuallyEq {α β γ a₁ b₁ : ℂ
       simp only [← hwu x hx, riemannPrefactor_mul_cpow_neg (hUs x hx).1 (hUs x hx).2]
   exact ⟨hev, hev.eq_of_nhds⟩
 
-/-- **DLMF 15.11.7**, from a solution `w` of Riemann's equation to a solution `u` of the
-hypergeometric equation: `u` is `w` divided by the prefactor, composed with the inverse of the
-Möbius variable. -/
+/-- *DLMF 15.11.7*, from a solution {lean}`w` of Riemann's equation to a solution $`u` of the
+hypergeometric equation: $`u` is {lean}`w` divided by the prefactor, composed with the inverse of
+the Möbius variable. -/
 private theorem exists_hypergeometricEquation_of_riemannEquation {α β γ a₁ a₂ b₁ b₂ c₁ c₂ : ℂ}
     (hαβ : α ≠ β) (hβγ : β ≠ γ) (hαγ : α ≠ γ) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     {U : Set ℂ} (hU : IsOpen U)
@@ -353,15 +369,17 @@ private theorem exists_hypergeometricEquation_of_riemannEquation {α β γ a₁ 
     (sub_ne_zero.mpr hβγ)) (sub_ne_zero.mpr hαγ))
     (mul_ne_zero (mul_ne_zero h1 h2) (pow_ne_zero 2 h3)))
 
-/-- **DLMF 15.11.7**, both directions: on an open set `U` where `(z − α)/(z − γ)` and
-`(z − β)/(z − γ)` lie in the slit plane, and for distinct `α, β, γ` and exponents under Fuchs's
-relation (DLMF 15.11.2), `w` solves Riemann's equation (DLMF 15.11.1) with singular points
-`α, β, γ` and exponents `{a₁, a₂}`, `{b₁, b₂}`, `{c₁, c₂}` on `U` if and only if
-`((z − α)/(z − γ))^{−a₁} ((z − β)/(z − γ))^{−b₁} w(z) = u(ζ)` on `U`, with the Möbius variable
-`ζ = (z − α)(β − γ)/((z − γ)(β − α))`, for some `u` analytic on the image of `U` under `ζ` that
-solves the hypergeometric equation (DLMF 15.10.1) with `a = a₁ + b₁ + c₁`, `b = a₁ + b₁ + c₂`,
-`c = 1 + a₁ − a₂` there. The direction from `u` to `w` is
-`TauCeti.riemannEquation_of_hypergeometricEquation`. -/
+/-- *DLMF 15.11.7*, both directions: on an open set {lean}`U` where $`(z - \alpha)/(z - \gamma)` and
+$`(z - \beta)/(z - \gamma)` lie in the slit plane, and for distinct $`\alpha, \beta, \gamma` and
+exponents under Fuchs's relation (DLMF 15.11.2), {lean}`w` solves Riemann's equation (DLMF 15.11.1)
+with singular points $`\alpha, \beta, \gamma` and exponents $`\{a_1, a_2\}`, $`\{b_1, b_2\}`,
+$`\{c_1, c_2\}` on {lean}`U` if and only if
+$`((z - \alpha)/(z - \gamma))^{-a_1} ((z - \beta)/(z - \gamma))^{-b_1} w(z) = u(\zeta)` on
+{lean}`U`, with the Möbius variable
+$`\zeta = (z - \alpha)(\beta - \gamma)/((z - \gamma)(\beta - \alpha))`, for some $`u` analytic on
+the image of {lean}`U` under $`\zeta` that solves the hypergeometric equation (DLMF 15.10.1) with
+$`a = a_1 + b_1 + c_1`, $`b = a_1 + b_1 + c_2`, $`c = 1 + a_1 - a_2` there. The direction from $`u`
+to {lean}`w` is {name}`TauCeti.riemannEquation_of_hypergeometricEquation`. -/
 theorem riemannEquation_iff_hypergeometricEquation {α β γ a₁ a₂ b₁ b₂ c₁ c₂ : ℂ}
     (hαβ : α ≠ β) (hβγ : β ≠ γ) (hαγ : α ≠ γ) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     {U : Set ℂ} (hU : IsOpen U)

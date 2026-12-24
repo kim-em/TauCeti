@@ -11,69 +11,85 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex Gamma function on vertical lines
 
-On a vertical line `Re s = σ` the complex Gamma function decays faster than every power of
-`|Im s|`. This file records the elementary form of that decay which suffices for contour
-arguments with integrands of polynomial growth, and the Mellin inversion formula for `Γ`.
+On a vertical line $`\operatorname{Re} s = \sigma` the complex Gamma function decays faster than
+every power of $`|\operatorname{Im} s|`. This file records the elementary form of that decay which
+suffices for contour arguments with integrands of polynomial growth, and the Mellin inversion
+formula for $`\Gamma`.
 
-For `Re s > 0` the Euler integral gives `‖Γ(s)‖ ≤ Γ(Re s)`. Applying this to `s + n` and using
-`Γ(s + n) = s (s + 1) ⋯ (s + n - 1) Γ(s)` gives, for every `s` with `Re s + n > 0`,
+For $`\operatorname{Re} s > 0` the Euler integral gives
+$`\|\Gamma(s)\| \le \Gamma(\operatorname{Re} s)`. Applying this to $`s + n` and using
+$`\Gamma(s + n) = s (s + 1) \cdots (s + n - 1) \Gamma(s)` gives, for every $`s` with
+$`\operatorname{Re} s + n > 0`,
 
-`‖Γ(s)‖ ‖s‖ ‖s + 1‖ ⋯ ‖s + n - 1‖ ≤ Γ(Re s + n)`,
+$`\|\Gamma(s)\| \|s\| \|s + 1\| \cdots \|s + n - 1\| \le \Gamma(\operatorname{Re} s + n)`,
 
-which also holds at the poles of `Γ` in that half-plane, where a factor `s + k` vanishes. Since
-`‖s + k‖ ≥ |Im s|`, this gives `Γ(σ + i t) = O(|t|⁻ⁿ)` for every `n` without any Stirling
-asymptotics; on a vertical line avoiding the poles it gives the explicit bounds
-`‖Γ(σ + i t)‖ ≤ C (1 + t²)⁻ᵐ` for every `m`, so `Γ` is integrable on every such line.
+which also holds at the poles of $`\Gamma` in that half-plane, where a factor $`s + k` vanishes.
+Since $`\|s + k\| \ge |\operatorname{Im} s|`, this gives $`\Gamma(\sigma + i t) = O(|t|^{-n})` for
+every $`n` without any Stirling asymptotics; on a vertical line avoiding the poles it gives the
+explicit bounds $`\|\Gamma(\sigma + i t)\| \le C (1 + t^2)^{-m}` for every $`m`, so $`\Gamma` is
+integrable on every such line.
 
-Since `Γ` is the Mellin transform of `t ↦ e⁻ᵗ`, Mellin inversion recovers the exponential from
-`Γ` on any vertical line `Re s = σ > 0`:
+Since $`\Gamma` is the Mellin transform of $`t \mapsto e^{-t}`, Mellin inversion recovers the
+exponential from $`\Gamma` on any vertical line $`\operatorname{Re} s = \sigma > 0`:
 
-`e⁻ˣ = (1 / 2π) ∫ Γ(σ + i t) x^{-(σ + i t)} dt` for `x > 0`.
+$`e^{-x} = \frac{1}{2\pi} \int \Gamma(\sigma + i t) x^{-(\sigma + i t)} \, dt` for $`x > 0`.
 
 This is the smoothing kernel that turns a Dirichlet series into an exponentially weighted sum of
 its coefficients.
 
 ## Main results
 
-* `Complex.norm_Gamma_le_Gamma_re`: `‖Γ(s)‖ ≤ Γ(Re s)` for `Re s > 0`.
-* `Complex.norm_Gamma_le_one_of_re_mem_Icc`: `‖Γ(s)‖ ≤ 1` for `1 ≤ Re s ≤ 2`.
-* `Complex.norm_Gamma_mul_prod_norm_le`: `‖Γ(s)‖ ∏_{k < n} ‖s + k‖ ≤ Γ(Re s + n)` whenever
-  `Re s + n > 0`.
-* `Complex.norm_Gamma_mul_abs_im_le_one`: `‖Γ(s)‖ |Im s| ≤ 1` on the vertical line `Re s = -k`
-  through a pole of `Γ`.
-* `Complex.exists_norm_Gamma_le_mul_inv_one_add_sq_pow`: `‖Γ(σ + i t)‖ ≤ C (1 + t²)⁻ᵐ` for every
-  `m` on every vertical line `Re s = σ` with `σ` not a nonpositive integer.
-* `Complex.norm_Gamma_le_of_re_mem_Ioo`: explicit bound
-  `‖Γ(s)‖ ≤ (2 m + 1)! / (-Re s (Re s + 1) (1 + (Im s)²)^{m + 1})` for `-1 < Re s < 0`.
-* `Complex.exists_norm_Gamma_le_div_pow_of_re_mem_Icc`: uniform polynomial decay
-  `‖Γ(s)‖ ≤ C / |Im s|ᵐ` across any closed strip `σ₀ ≤ Re s ≤ σ₁` for `|Im s| ≥ 1`.
-* `Complex.continuousAt_Gamma_of_re_ne_neg_nat`, `Complex.continuous_Gamma_add_mul_I`,
-  `Complex.continuous_Gamma_sub_mul_I`: continuity of `Γ` away from `-ℕ` and along pole-free
-  vertical lines `y ↦ w ± i y`.
-* `Complex.verticalIntegrable_Gamma`: `Γ` is integrable on every vertical line `Re s = σ` with
-  `σ` not a nonpositive integer.
-* `Complex.verticalIntegrable_Gamma_smul_of_norm_le`: `w ↦ Γ(w) • g(w)` is integrable on
-  `Re w = σ` (`σ ≠ -n`) whenever `g` is measurable and almost everywhere polynomially bounded on
-  that line.
-* `Complex.VerticalIntegrable.mul_Gamma_comp`: multiplying a function integrable on `Re s = σ` by
-  `Γ(w(s))`, where `w` maps that line continuously into a vertical line avoiding the poles of `Γ`,
-  keeps it integrable.
-* `Complex.verticalIntegrable_Gamma_mul_Gamma_add`: `Γ(s) Γ(s + a)` is integrable on every
-  vertical line `Re s = σ` with neither `σ` nor `σ + Re a` a nonpositive integer.
-* `Complex.mellinInv_Gamma`: Mellin inversion of `Γ` on `Re s = σ > 0` gives `e⁻ˣ`.
-* `Complex.integral_cpow_neg_mul_Gamma`: the same formula as the unnormalised vertical integral
-  `∫ y^{-(σ + i t)} Γ(σ + i t) dt = 2π e⁻ʸ`.
+* {forward}`Complex.norm_Gamma_le_Gamma_re`: $`\|\Gamma(s)\| \le \Gamma(\operatorname{Re} s)` for
+  $`\operatorname{Re} s > 0`.
+* {forward}`Complex.norm_Gamma_le_one_of_re_mem_Icc`: $`\|\Gamma(s)\| \le 1` for
+  $`1 \le \operatorname{Re} s \le 2`.
+* {forward}`Complex.norm_Gamma_mul_prod_norm_le`:
+  $`\|\Gamma(s)\| \prod_{k < n} \|s + k\| \le \Gamma(\operatorname{Re} s + n)` whenever
+  $`\operatorname{Re} s + n > 0`.
+* {forward}`Complex.norm_Gamma_mul_abs_im_le_one`: $`\|\Gamma(s)\| |\operatorname{Im} s| \le 1` on
+  the vertical line $`\operatorname{Re} s = -k` through a pole of $`\Gamma`.
+* {forward}`Complex.exists_norm_Gamma_le_mul_inv_one_add_sq_pow`:
+  $`\|\Gamma(\sigma + i t)\| \le C (1 + t^2)^{-m}` for every $`m` on every vertical line
+  $`\operatorname{Re} s = \sigma` with $`\sigma` not a nonpositive integer.
+* {forward}`Complex.norm_Gamma_le_of_re_mem_Ioo`: explicit bound
+  $`\|\Gamma(s)\| \le (2 m + 1)! / (-\operatorname{Re} s (\operatorname{Re} s + 1) (1 + (\operatorname{Im} s)^2)^{m + 1})`
+  for $`-1 < \operatorname{Re} s < 0`.
+* {forward}`Complex.exists_norm_Gamma_le_div_pow_of_re_mem_Icc`: uniform polynomial decay
+  $`\|\Gamma(s)\| \le C / |\operatorname{Im} s|^m` across any closed strip
+  $`\sigma_0 \le \operatorname{Re} s \le \sigma_1` for $`|\operatorname{Im} s| \ge 1`.
+* {forward}`Complex.continuousAt_Gamma_of_re_ne_neg_nat`,
+  {forward}`Complex.continuous_Gamma_add_mul_I`, {forward}`Complex.continuous_Gamma_sub_mul_I`:
+  continuity of $`\Gamma` away from $`-\mathbb{N}` and along pole-free vertical lines
+  $`y \mapsto w \pm i y`.
+* {forward}`Complex.verticalIntegrable_Gamma`: $`\Gamma` is integrable on every vertical line
+  $`\operatorname{Re} s = \sigma` with $`\sigma` not a nonpositive integer.
+* {forward}`Complex.verticalIntegrable_Gamma_smul_of_norm_le`: $`w \mapsto \Gamma(w) \cdot g(w)` is
+  integrable on $`\operatorname{Re} w = \sigma` ($`\sigma \ne -n`) whenever $`g` is measurable and
+  almost everywhere polynomially bounded on that line.
+* {forward}`Complex.VerticalIntegrable.mul_Gamma_comp`: multiplying a function integrable on
+  $`\operatorname{Re} s = \sigma` by $`\Gamma(w(s))`, where $`w` maps that line continuously into a
+  vertical line avoiding the poles of $`\Gamma`, keeps it integrable.
+* {forward}`Complex.verticalIntegrable_Gamma_mul_Gamma_add`: $`\Gamma(s) \Gamma(s + a)` is
+  integrable on every vertical line $`\operatorname{Re} s = \sigma` with neither $`\sigma` nor
+  $`\sigma + \operatorname{Re} a` a nonpositive integer.
+* {forward}`Complex.mellinInv_Gamma`: Mellin inversion of $`\Gamma` on
+  $`\operatorname{Re} s = \sigma > 0` gives $`e^{-x}`.
+* {forward}`Complex.integral_cpow_neg_mul_Gamma`: the same formula as the unnormalised vertical
+  integral $`\int y^{-(\sigma + i t)} \Gamma(\sigma + i t) \, dt = 2\pi e^{-y}`.
 
 ## References
 
-* E. C. Titchmarsh, *The Theory of Functions*, §4.42 (the Euler integral) and §9.5 (Mellin
+* E. C. Titchmarsh, _The Theory of Functions_, §4.42 (the Euler integral) and §9.5 (Mellin
   inversion).
-* D. Goldfeld, *A simple proof of Siegel's theorem*, Proc. Nat. Acad. Sci. USA 71 (1974), 1055
-  (the smoothing kernel `Γ(s) xˢ` in the proof of Siegel's theorem).
+* D. Goldfeld, _A simple proof of Siegel's theorem_, Proc. Nat. Acad. Sci. USA 71 (1974), 1055
+  (the smoothing kernel $`\Gamma(s) x^s` in the proof of Siegel's theorem).
 -/
 
 public section
@@ -84,19 +100,21 @@ open Complex hiding exp continuous_exp
 namespace Complex
 
 /-- On the right half-plane the complex Gamma function is bounded by the real Gamma function of
-the real part: `‖Γ(s)‖ ≤ Γ(Re s)`. -/
+the real part: $`\|\Gamma(s)\| \le \Gamma(\operatorname{Re} s)`. -/
 theorem norm_Gamma_le_Gamma_re {s : ℂ} (hs : 0 < s.re) : ‖Gamma s‖ ≤ Real.Gamma s.re := by
   rw [Gamma_eq_integral hs, GammaIntegral, ← integral_norm_exp_neg_mul_cpow hs]
   exact norm_integral_le_integral_norm _
 
-/-- The bound `‖Γ(s)‖ ≤ 1` holds at every height in the closed strip `1 ≤ Re s ≤ 2`. -/
+/-- The bound $`\|\Gamma(s)\| \le 1` holds at every height in the closed strip
+$`1 \le \operatorname{Re} s \le 2`. -/
 theorem norm_Gamma_le_one_of_re_mem_Icc {s : ℂ} (hs : s.re ∈ Icc 1 2) : ‖Gamma s‖ ≤ 1 := by
   have hre : 0 < s.re := zero_lt_one.trans_le hs.1
   exact (norm_Gamma_le_Gamma_re hre).trans (Real.Gamma_le_one_of_mem_Icc hs)
 
 /-- The polynomial decay of the Gamma function on vertical lines:
-`‖Γ(s)‖ ‖s‖ ‖s + 1‖ ⋯ ‖s + n - 1‖ ≤ Γ(Re s + n)` whenever `Re s + n > 0`. This holds also at the
-poles of `Γ` in the half-plane `Re s > -n`, where one of the factors `s + k` vanishes. -/
+$`\|\Gamma(s)\| \|s\| \|s + 1\| \cdots \|s + n - 1\| \le \Gamma(\operatorname{Re} s + n)` whenever
+$`\operatorname{Re} s + n > 0`. This holds also at the poles of $`\Gamma` in the half-plane
+$`\operatorname{Re} s > -n`, where one of the factors $`s + k` vanishes. -/
 theorem norm_Gamma_mul_prod_norm_le {s : ℂ} {n : ℕ} (hs : 0 < s.re + n) :
     ‖Gamma s‖ * ∏ k ∈ Finset.range n, ‖s + k‖ ≤ Real.Gamma (s.re + n) := by
   induction n generalizing s with
@@ -115,9 +133,10 @@ theorem norm_Gamma_mul_prod_norm_le {s : ℂ} {n : ℕ} (hs : 0 < s.re + n) :
     calc _ = ‖Gamma (s + 1)‖ * ∏ k ∈ Finset.range n, ‖s + 1 + k‖ := by rw [hΓ]; simp; ring
       _ ≤ _ := h
 
-/-- On the vertical line `Re s = -k` through a pole of the Gamma function, `‖Γ(s)‖ |Im s| ≤ 1`,
-so `Γ` grows at most like `1 / |Im s|` as `s` approaches the pole vertically. At the pole itself
-both factors vanish. -/
+/-- On the vertical line $`\operatorname{Re} s = -k` through a pole of the Gamma function,
+$`\|\Gamma(s)\| |\operatorname{Im} s| \le 1`, so $`\Gamma` grows at most like
+$`1 / |\operatorname{Im} s|` as {lean}`s` approaches the pole vertically. At the pole itself both
+factors vanish. -/
 theorem norm_Gamma_mul_abs_im_le_one {s : ℂ} {k : ℕ} (hs : s.re = -k) :
     ‖Gamma s‖ * |s.im| ≤ 1 := by
   have h := norm_Gamma_mul_prod_norm_le (s := s) (n := k + 1) (by rw [hs]; push_cast; linarith)
@@ -139,9 +158,9 @@ theorem norm_Gamma_mul_abs_im_le_one {s : ℂ} {k : ℕ} (hs : s.re = -k) :
       mul_le_mul_of_nonneg_left hone (by positivity)
     _ ≤ 1 := by linarith
 
-/-- On a vertical line `Re s = σ` avoiding the poles of the Gamma function, `Γ(σ + i t)` decays
-faster than every power of `|t|`: for every `m`, `‖Γ(σ + i t)‖` is bounded by a constant multiple
-of `(1 + t²)⁻ᵐ`. -/
+/-- On a vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of the Gamma function,
+$`\Gamma(\sigma + i t)` decays faster than every power of $`|t|`: for every {lean}`m`,
+$`\|\Gamma(\sigma + i t)\|` is bounded by a constant multiple of $`(1 + t^2)^{-m}`. -/
 theorem exists_norm_Gamma_le_mul_inv_one_add_sq_pow {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n) (m : ℕ) :
     ∃ C : ℝ, ∀ t : ℝ, ‖Gamma (σ + t * I)‖ ≤ C * ((1 + t ^ 2) ^ m)⁻¹ := by
   obtain ⟨n, hn2, hn⟩ : ∃ n : ℕ, 2 * m ≤ n ∧ 0 < σ + n :=
@@ -181,8 +200,10 @@ theorem exists_norm_Gamma_le_mul_inv_one_add_sq_pow {σ : ℝ} (hσ : ∀ n : �
       Real.Gamma (σ + n) / (√c * (1 + t ^ 2) ^ m) by field_simp, le_div_iff₀ (by positivity)]
   exact (mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans hbound
 
-/-- Explicit polynomial vertical decay of `Γ` in the strip `-1 < Re s < 0`: for every `m : ℕ`,
-`‖Γ(s)‖ ≤ (2 m + 1)! / (-Re s (Re s + 1) (1 + (Im s)²)^{m + 1})`. -/
+/-- Explicit polynomial vertical decay of $`\Gamma` in the strip $`-1 < \operatorname{Re} s < 0`:
+for every $`m : \mathbb{N}`,
+$`\|\Gamma(s)\| \le (2 m + 1)! / (-\operatorname{Re} s (\operatorname{Re} s + 1) (1 + (\operatorname{Im} s)^2)^{m + 1})`.
+-/
 theorem norm_Gamma_le_of_re_mem_Ioo {s : ℂ} (hs : s.re ∈ Ioo (-1) 0) (m : ℕ) :
     ‖Gamma s‖ ≤ ((2 * m + 1).factorial : ℝ) / (-s.re * (s.re + 1) * (1 + s.im ^ 2) ^ (m + 1)) := by
   have hbound := norm_Gamma_mul_prod_norm_le (s := s) (n := 2 * m + 2)
@@ -230,9 +251,10 @@ theorem norm_Gamma_le_of_re_mem_Ioo {s : ℂ} (hs : s.re ∈ Ioo (-1) 0) (m : �
   rw [le_div_iff₀ hpos]
   exact (mul_le_mul_of_nonneg_left hprod (norm_nonneg _)).trans (hbound.trans hΓ_le)
 
-/-- Uniform polynomial decay of `Γ` on horizontal segments across a closed vertical strip: for
-every `σ₀, σ₁ : ℝ` and `m : ℕ`, there is `C ≥ 0` such that `‖Γ(s)‖ ≤ C / |Im s|ᵐ` whenever
-`Re s ∈ [σ₀, σ₁]` and `1 ≤ |Im s|`. -/
+/-- Uniform polynomial decay of $`\Gamma` on horizontal segments across a closed vertical strip: for
+every $`\sigma_0, \sigma_1 : \mathbb{R}` and $`m : \mathbb{N}`, there is $`C \ge 0` such that
+$`\|\Gamma(s)\| \le C / |\operatorname{Im} s|^m` whenever
+$`\operatorname{Re} s \in [\sigma_0, \sigma_1]` and $`1 \le |\operatorname{Im} s|`. -/
 theorem exists_norm_Gamma_le_div_pow_of_re_mem_Icc (σ₀ σ₁ : ℝ) (m : ℕ) :
     ∃ C ≥ 0, ∀ s : ℂ, s.re ∈ Icc σ₀ σ₁ → 1 ≤ |s.im| → ‖Gamma s‖ ≤ C / |s.im| ^ m := by
   set n : ℕ := ⌈-σ₀⌉₊ + m + 1
@@ -257,27 +279,30 @@ theorem exists_norm_Gamma_le_div_pow_of_re_mem_Icc (σ₀ σ₁ : ℝ) (m : ℕ)
             simpa using abs_im_le_norm (s + k)
   exact (mul_le_mul_of_nonneg_left him_pow (norm_nonneg _)).trans (hbound.trans hΓ_le)
 
-/-- `Complex.Gamma` is continuous at every `s` whose real part is not a nonpositive integer. -/
+/-- {name}`Complex.Gamma` is continuous at every {lean}`s` whose real part is not a nonpositive
+integer. -/
 theorem continuousAt_Gamma_of_re_ne_neg_nat {s : ℂ} (hs : ∀ n : ℕ, s.re ≠ -n) :
     ContinuousAt Gamma s :=
   continuousAt_Gamma s fun m hm ↦ hs m (by simpa using congrArg re hm)
 
-/-- Along any vertical line `y ↦ w + i y` avoiding the nonpositive-integer poles (`Re w ∉ -ℕ`),
-`y ↦ Γ(w + i y)` is continuous on `ℝ`. -/
+/-- Along any vertical line $`y \mapsto w + i y` avoiding the nonpositive-integer poles
+($`\operatorname{Re} w \notin -\mathbb{N}`), $`y \mapsto \Gamma(w + i y)` is continuous on
+$`\mathbb{R}`. -/
 theorem continuous_Gamma_add_mul_I {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
     Continuous fun y : ℝ ↦ Gamma (w + y * I) :=
   continuous_iff_continuousAt.mpr fun y ↦
     (continuousAt_Gamma_of_re_ne_neg_nat (by simpa using hw)).comp (by fun_prop)
 
-/-- Along any vertical line `y ↦ w - i y` avoiding the nonpositive-integer poles (`Re w ∉ -ℕ`),
-`y ↦ Γ(w - i y)` is continuous on `ℝ`. -/
+/-- Along any vertical line $`y \mapsto w - i y` avoiding the nonpositive-integer poles
+($`\operatorname{Re} w \notin -\mathbb{N}`), $`y \mapsto \Gamma(w - i y)` is continuous on
+$`\mathbb{R}`. -/
 theorem continuous_Gamma_sub_mul_I {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
     Continuous fun y : ℝ ↦ Gamma (w - y * I) :=
   continuous_iff_continuousAt.mpr fun y ↦
     (continuousAt_Gamma_of_re_ne_neg_nat (by simpa [sub_eq_add_neg] using hw)).comp (by fun_prop)
 
-/-- The Gamma function is integrable on every vertical line `Re s = σ` which avoids its poles,
-that is, for `σ` not a nonpositive integer. -/
+/-- The Gamma function is integrable on every vertical line $`\operatorname{Re} s = \sigma` which
+avoids its poles, that is, for {lean}`σ` not a nonpositive integer. -/
 theorem verticalIntegrable_Gamma {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n) :
     VerticalIntegrable Gamma σ := by
   obtain ⟨C, hC⟩ := exists_norm_Gamma_le_mul_inv_one_add_sq_pow hσ 1
@@ -285,9 +310,10 @@ theorem verticalIntegrable_Gamma {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n) :
     (continuous_Gamma_add_mul_I (by simpa using hσ)).aestronglyMeasurable
     (Eventually.of_forall fun t ↦ by simpa using hC t)
 
-/-- Because `Γ(σ + i t)` decays faster than every power of `|t|`, multiplying any measurable
-function `g` that is almost everywhere polynomially bounded on `Re w = σ` (`σ` not a nonpositive
-integer) by `Γ` produces a vertically integrable function. -/
+/-- Because $`\Gamma(\sigma + i t)` decays faster than every power of $`|t|`, multiplying any
+measurable function {lean}`g` that is almost everywhere polynomially bounded on
+$`\operatorname{Re} w = \sigma` ({lean}`σ` not a nonpositive integer) by $`\Gamma` produces a
+vertically integrable function. -/
 theorem verticalIntegrable_Gamma_smul_of_norm_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {g : ℂ → E} {σ C : ℝ} {m : ℕ} (hσ : ∀ n : ℕ, σ ≠ -n)
     (hmeas : AEStronglyMeasurable fun t : ℝ ↦ g (σ + t * I))
@@ -304,9 +330,11 @@ theorem verticalIntegrable_Gamma_smul_of_norm_le {E : Type*} [NormedAddCommGroup
         mul_le_mul (hA t) hgt (norm_nonneg _) (mul_nonneg hA0 (by positivity))
     _ = A * C * (1 + t ^ 2)⁻¹ := by rw [pow_succ]; field_simp
 
-/-- If `f` is integrable on the vertical line `Re s = σ` and `w` maps that line continuously into
-the vertical line `Re s = τ`, with `τ` not a nonpositive integer, then `s ↦ f s Γ(w s)` is
-integrable on `Re s = σ`, since `Γ` is continuous and bounded on `Re s = τ`. -/
+/-- If {lean}`f` is integrable on the vertical line $`\operatorname{Re} s = \sigma` and {lean}`w`
+maps that line continuously into the vertical line $`\operatorname{Re} s = \tau`, with {lean}`τ` not
+a nonpositive integer, then $`s \mapsto f s \Gamma(w s)` is integrable on
+$`\operatorname{Re} s = \sigma`, since $`\Gamma` is continuous and bounded on
+$`\operatorname{Re} s = \tau`. -/
 theorem VerticalIntegrable.mul_Gamma_comp {f w : ℂ → ℂ} {σ τ : ℝ} (hf : VerticalIntegrable f σ)
     (hτ : ∀ n : ℕ, τ ≠ -n) (hw : Continuous w) (hwτ : ∀ y : ℝ, (w (σ + y * I)).re = τ) :
     VerticalIntegrable (fun s ↦ f s * Gamma (w s)) σ := by
@@ -318,15 +346,18 @@ theorem VerticalIntegrable.mul_Gamma_comp {f w : ℂ → ℂ} {σ τ : ℝ} (hf 
   refine Continuous.aestronglyMeasurable (continuous_iff_continuousAt.mpr fun y ↦ ?_)
   exact (continuousAt_Gamma_of_re_ne_neg_nat (by simpa [hwτ] using hτ)).comp (by fun_prop)
 
-/-- On every vertical line `Re t = σ` with neither `σ` nor `σ + Re a` a nonpositive integer, the
-product `Γ(t) Γ(t + a)` is integrable. -/
+/-- On every vertical line $`\operatorname{Re} t = \sigma` with neither {lean}`σ` nor
+$`\sigma + \operatorname{Re} a` a nonpositive integer, the product $`\Gamma(t) \Gamma(t + a)` is
+integrable. -/
 theorem verticalIntegrable_Gamma_mul_Gamma_add {a : ℂ} {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n)
     (haσ : ∀ n : ℕ, σ + a.re ≠ -n) :
     VerticalIntegrable (fun t ↦ Gamma t * Gamma (t + a)) σ :=
   (verticalIntegrable_Gamma hσ).mul_Gamma_comp haσ (by fun_prop) fun y ↦ by simp
 
-/-- Mellin inversion for the Gamma function: on every vertical line `Re s = σ > 0`,
-`(1 / 2π) ∫ x^{-(σ + i t)} Γ(σ + i t) dt = e⁻ˣ` for `x > 0`. -/
+/-- Mellin inversion for the Gamma function: on every vertical line
+$`\operatorname{Re} s = \sigma > 0`,
+$`\frac{1}{2\pi} \int x^{-(\sigma + i t)} \Gamma(\sigma + i t) \, dt = e^{-x}` for $`x > 0`.
+-/
 theorem mellinInv_Gamma {σ : ℝ} (hσ : 0 < σ) {x : ℝ} (hx : 0 < x) :
     mellinInv σ Gamma x = Real.exp (-x) := by
   have hM (t : ℝ) := TauCeti.hasMellin_exp_neg (z := σ + t * I) (by simpa using hσ)
@@ -341,7 +372,8 @@ theorem mellinInv_Gamma {σ : ℝ} (hσ : 0 < σ) {x : ℝ} (hx : 0 < x) :
   simp_rw [hline]
 
 /-- Mellin inversion for the Gamma function as an integral: on every vertical line
-`Re s = σ > 0`, `∫ y^{-(σ + i t)} Γ(σ + i t) dt = 2π e⁻ʸ` for `y > 0`. -/
+$`\operatorname{Re} s = \sigma > 0`,
+$`\int y^{-(\sigma + i t)} \Gamma(\sigma + i t) \, dt = 2\pi e^{-y}` for $`y > 0`. -/
 theorem integral_cpow_neg_mul_Gamma {σ : ℝ} (hσ : 0 < σ) {y : ℝ} (hy : 0 < y) :
     ∫ t : ℝ, (y : ℂ) ^ (-(σ + t * I)) * Gamma (σ + t * I) = 2 * π * Real.exp (-y) := by
   have h := mellinInv_Gamma hσ hy

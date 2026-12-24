@@ -15,23 +15,27 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Substitution
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.SpecialFunctions.Integrability.Cpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A hypergeometric loop based at infinity
 
-The change of variables `v = u / (1 - u)` carries the loop based at `1` in DLMF 15.6.4
+The change of variables $`v = u / (1 - u)` carries the loop based at $`1` in DLMF 15.6.4
 to the loop based at infinity in DLMF 15.6.3. The circular part is parametrized by the
-image of `u = ρ exp (iθ)`, and its power of `v` uses continuation of the logarithm.
-At `θ = π` the image lies at `-ρ / (1 + ρ)` between `-1` and `0`. The continued
-argument of `v` there is `π`, and the argument of `1 + v` is zero. At angle zero,
+image of $`u = \rho \exp(i\theta)`, and its power of $`v` uses continuation of the logarithm.
+At $`\theta = \pi` the image lies at $`-\rho / (1 + \rho)` between $`-1` and $`0`. The continued
+argument of $`v` there is $`\pi`, and the argument of $`1 + v` is zero. At angle zero,
 the circular integrand matches the ray kernel times the contour derivative.
 The one-turn law gives the phase on the outgoing ray.
 
-The Möbius substitution maps the `(0+)` contour to the contour based at infinity; their
-integral values agree for `0 < ρ < 1` and `‖z‖ * ρ < 1`. With an integrable tail the value
-is independent of the admissible radius. The multiplied evaluations give Euler's
-integral in its cut-plane convergence region and the regularized Gauss series on the open
-unit disk when `b.re < c.re`. The reciprocal evaluations additionally exclude positive integral `b`.
+The Möbius substitution maps the $`(0+)` contour to the contour based at infinity; their integral
+values agree for $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1`. With an integrable tail the value is
+independent of the admissible radius. The multiplied evaluations give Euler's integral in its
+cut-plane convergence region and the regularized Gauss series on the open unit disk when
+$`\operatorname{re}(b) < \operatorname{re}(c)`. The reciprocal evaluations additionally exclude
+positive integral $`b`.
 
 ## References
 
@@ -106,11 +110,11 @@ theorem hypergeometricLoopInfinityCircle_add_two_pi (a b c z : ℂ) (ρ θ : ℝ
   rw [he, exp_add]
   ring
 
-/-- The loop based at infinity in DLMF 15.6.3, obtained from the `(0+)` loop by
-`v = u / (1 - u)`. The bounds `0 < ρ < 1` and `‖z‖ * ρ < 1` control
+/-- The loop based at infinity in DLMF 15.6.3, obtained from the $`(0+)` loop by
+$`v = u / (1 - u)`. The bounds $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1` control
 the circular branches. The ray integrals use principal powers and are totalized when
-they do not converge. On the cut plane `1 - z ∈ slitPlane`, these ray branches give
-the DLMF contour; the outgoing ray carries the monodromy of `v ^ (b - 1)`. -/
+they do not converge. On the cut plane {lean}`1 - z ∈ slitPlane`, these ray branches give
+the DLMF contour; the outgoing ray carries the monodromy of $`v^{b - 1}`. -/
 def hypergeometricLoopInfinity (a b c z : ℂ) (ρ : ℝ) : ℂ :=
   (exp (2 * π * I * (b - 1)) - 1) *
     (∫ v : ℝ in Ioi (ρ / (1 - ρ)), hypergeometricLoopInfinityRay a b c z v) +
@@ -141,7 +145,7 @@ private theorem inv_cpow_mul_inv_cpow_mul_div_sq_eq_cpow_mul_cpow_neg (a b c : �
       ring
 
 /-- Under the Möbius substitution, the infinity-ray kernel times its real Jacobian
-is the unnormalized Euler integrand for `u < 1`. The identity holds pointwise for any `z`. -/
+is the unnormalized Euler integrand for $`u < 1`. The identity holds pointwise for any {lean}`z`. -/
 theorem hypergeometricLoopInfinityRay_pullback (a b c z : ℂ) {u : ℝ} (hu1 : u < 1) :
     (((1 - u) ^ 2)⁻¹ : ℝ) • hypergeometricLoopInfinityRay a b c z (u / (1 - u)) =
       (u : ℂ) ^ (b - 1) * (1 - (u : ℂ)) ^ (c - b - 1) * (1 - z * u) ^ (-a) := by
@@ -174,11 +178,11 @@ theorem hypergeometricLoopInfinityRay_pullback (a b c z : ℂ) {u : ℝ} (hu1 : 
           (1 + (v : ℂ)) ^ (-a))) * (1 - z * u) ^ (-a) := by ring
     _ = _ := by rw [hc, hb]
 
-/-- Pullback of the angle-parametrized integrands of the infinity and `(0+)` loops,
+/-- Pullback of the angle-parametrized integrands of the infinity and $`(0+)` loops,
 with the corresponding contour derivative included on each side.
-The slit-plane hypothesis fixes the principal logarithm of `1 - circleMap 0 ρ θ`.
+The slit-plane hypothesis fixes the principal logarithm of {lean}`1 - circleMap 0 ρ θ`.
 The pointwise argument-sum hypothesis permits splitting the principal power of
-`(1 - z * u) / (1 - u)`. -/
+$`(1 - z \cdot u) / (1 - u)`. -/
 theorem hypergeometricLoopInfinityCircle_pullback (a b c z : ℂ) {ρ : ℝ} (hρ : 0 < ρ)
     (θ : ℝ) (hs : 1 - circleMap 0 ρ θ ∈ slitPlane)
     (hq : (1 - z * circleMap 0 ρ θ).arg +
@@ -239,7 +243,7 @@ private theorem infinityCircle_eq_affineCircIntegrand (a b c z : ℂ) {ρ : ℝ}
     by linarith [abs_lt.mp hqarg, abs_lt.mp hsarg]⟩
 
 /-- The Möbius substitution identifies the infinity-ray integral with the Euler tail.
-The identity holds for `ρ < 1`, including totalized integrals without convergence. -/
+The identity holds for $`\rho < 1`, including totalized integrals without convergence. -/
 theorem integral_hypergeometricLoopInfinityRay_eq (a b c z : ℂ) {ρ : ℝ}
     (hρ1 : ρ < 1) :
     (∫ v : ℝ in Ioi (ρ / (1 - ρ)), hypergeometricLoopInfinityRay a b c z v) =
@@ -250,7 +254,7 @@ theorem integral_hypergeometricLoopInfinityRay_eq (a b c z : ℂ) {ρ : ℝ}
   exact setIntegral_congr_fun measurableSet_Ioo (ray_pullback_eqOn a b c z)
 
 /-- Absolute integrability on the infinity ray is equivalent to Euler-tail integrability
-for `ρ < 1`. This transfers arbitrary tail hypotheses without a cut-plane condition. -/
+for $`\rho < 1`. This transfers arbitrary tail hypotheses without a cut-plane condition. -/
 theorem integrableOn_hypergeometricLoopInfinityRay_iff (a b c z : ℂ) {ρ : ℝ}
     (hρ1 : ρ < 1) :
     IntegrableOn (hypergeometricLoopInfinityRay a b c z) (Ioi (ρ / (1 - ρ))) ↔
@@ -261,7 +265,7 @@ theorem integrableOn_hypergeometricLoopInfinityRay_iff (a b c z : ℂ) {ρ : ℝ
   exact integrableOn_congr_fun (ray_pullback_eqOn a b c z) measurableSet_Ioo
 
 /-- On the cut plane, the ray kernel is absolutely integrable from every positive
-cutoff when `b.re < c.re`; positivity of `b.re` is not required. -/
+cutoff when {lean}`b.re < c.re`; positivity of {lean}`b.re` is not required. -/
 theorem integrableOn_hypergeometricLoopInfinityRay (a b c z : ℂ) (hbc : b.re < c.re)
     (hz : 1 - z ∈ slitPlane) {R : ℝ} (hR : 0 < R) :
     IntegrableOn (hypergeometricLoopInfinityRay a b c z) (Ioi R) := by
@@ -274,8 +278,8 @@ theorem integrableOn_hypergeometricLoopInfinityRay (a b c z : ℂ) (hbc : b.re <
   exact (intervalIntegrable_iff_integrableOn_Ioo_of_le hρ1.le).mp
     (intervalIntegrable_eulerIntegrand_right a hbc hz hρ hρ1.le)
 
-/-- On the cut plane, the ray kernel is absolutely integrable on the whole half-line `(0, ∞)`
-when `0 < b.re < c.re`. -/
+/-- On the cut plane, the ray kernel is absolutely integrable on the whole half-line $`(0, \infty)`
+when {lean}`0 < b.re ∧ b.re < c.re`. -/
 theorem integrableOn_Ioi_zero_hypergeometricLoopInfinityRay (a : ℂ) {b c z : ℂ}
     (hb : 0 < b.re) (hbc : b.re < c.re) (hz : 1 - z ∈ slitPlane) :
     IntegrableOn (hypergeometricLoopInfinityRay a b c z) (Ioi 0) := by
@@ -284,8 +288,8 @@ theorem integrableOn_Ioi_zero_hypergeometricLoopInfinityRay (a : ℂ) {b c z : �
       ((intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one).mp
         (intervalIntegrable_eulerIntegrand a hb hbc hz))
 
-/-- For `0 < ρ < 1`, the derivative-weighted circular integrand is integrable on every
-finite angle interval on which the affine factor `1 - z * circleMap 0 ρ θ` has no zeros.
+/-- For $`0 < \rho < 1`, the derivative-weighted circular integrand is integrable on every finite
+angle interval on which the affine factor {forward_lean}`1 - z * circleMap 0 ρ θ` has no zeros.
 Principal powers can jump across branch cuts, but their norms are bounded on such intervals. -/
 theorem intervalIntegrable_hypergeometricLoopInfinityCircle (a b c z : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) (α β : ℝ)
@@ -332,7 +336,7 @@ theorem intervalIntegrable_hypergeometricLoopInfinityCircle (a b c z : ℂ) {ρ 
   simp only [circleMap_zero]
   ring
 
-/-- For `0 < ρ < 1` and `‖z‖ * ρ ≠ 1`, the circular integrand is integrable on every
+/-- For $`0 < \rho < 1` and $`\|z\| \cdot \rho \ne 1`, the circular integrand is integrable on every
 finite angle interval. -/
 theorem intervalIntegrable_hypergeometricLoopInfinityCircle_of_norm_mul_ne_one
     (a b c z : ℂ) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ ≠ 1) (α β : ℝ) :
@@ -340,10 +344,10 @@ theorem intervalIntegrable_hypergeometricLoopInfinityCircle_of_norm_mul_ne_one
   intervalIntegrable_hypergeometricLoopInfinityCircle a b c z hρ hρ1 α β fun θ _ =>
     TauCeti.one_sub_mul_circleMap_ne_zero (by simpa only [abs_of_pos hρ] using hzρ) θ
 
-/-- The Möbius substitution `v = u / (1 - u)` identifies the loop based at infinity
-with the `(0+)` loop. It requires `0 < ρ < 1` and `‖z‖ * ρ < 1` to control the contour
-and the circular branches. The ray integrals use totalized principal powers, so no
-ray convergence or cut-plane condition is needed for this identity. -/
+/-- The Möbius substitution $`v = u / (1 - u)` identifies the loop based at infinity with the
+$`(0+)` loop. It requires $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1` to control the contour and the
+circular branches. The ray integrals use totalized principal powers, so no ray convergence or
+cut-plane condition is needed for this identity. -/
 theorem hypergeometricLoopInfinity_eq_hypergeometricLoopZero (a b c z : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ < 1) :
     hypergeometricLoopInfinity a b c z ρ = hypergeometricLoopZero a b c z ρ := by
@@ -352,9 +356,9 @@ theorem hypergeometricLoopInfinity_eq_hypergeometricLoopZero (a b c z : ℂ) {ρ
     affineSegIntegrand_unit, infinityCircle_eq_affineCircIntegrand a b c z hρ hρ1 hzρ]
 
 /-- Radius independence under integrability of the infinity-ray tail starting at
-`m / (1 - m)`, where `m = max ρ₁ ρ₂`.
+$`m / (1 - m)`, where $`m = \max \rho_1 \rho_2`.
 The radius and norm bounds control the circular branches. The principal-power ray
-integrals agree with the DLMF ray branches on the cut plane `1 - z ∈ slitPlane`. -/
+integrals agree with the DLMF ray branches on the cut plane {lean}`1 - z ∈ slitPlane`. -/
 theorem hypergeometricLoopInfinity_eq_of_integrableOn (a b c z : ℂ) {ρ₁ ρ₂ : ℝ}
     (hρ₁ : 0 < ρ₁) (hρ₁1 : ρ₁ < 1) (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1)
     (hz₁ : ‖z‖ * ρ₁ < 1) (hz₂ : ‖z‖ * ρ₂ < 1)
@@ -367,8 +371,8 @@ theorem hypergeometricLoopInfinity_eq_of_integrableOn (a b c z : ℂ) {ρ₁ ρ�
   rw [integrableOn_hypergeometricLoopInfinityRay_iff a b c z (max_lt hρ₁1 hρ₂1)] at hint
   exact hint
 
-/-- On the cut plane `1 - z ∈ slitPlane`, under `b.re < c.re`, the half-line loop is
-independent of the radius satisfying `0 < ρ < 1` and `‖z‖ * ρ < 1`. -/
+/-- On the cut plane {lean}`1 - z ∈ slitPlane`, under {lean}`b.re < c.re`, the half-line loop is
+independent of the radius satisfying $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1`. -/
 theorem hypergeometricLoopInfinity_eq (a b c z : ℂ) (hbc : b.re < c.re)
     (hz : 1 - z ∈ slitPlane) {ρ₁ ρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₁1 : ρ₁ < 1)
     (hρ₂ : 0 < ρ₂) (hρ₂1 : ρ₂ < 1) (hz₁ : ‖z‖ * ρ₁ < 1) (hz₂ : ‖z‖ * ρ₂ < 1) :
@@ -377,8 +381,8 @@ theorem hypergeometricLoopInfinity_eq (a b c z : ℂ) (hbc : b.re < c.re)
     hypergeometricLoopInfinity_eq_hypergeometricLoopZero a b c z hρ₂ hρ₂1 hz₂]
   exact hypergeometricLoopZero_eq a b c z hbc hz hρ₁ hρ₁1 hρ₂ hρ₂1 hz₁ hz₂
 
-/-- Joint holomorphy in `(a, b, z)` for fixed `d = c - b` with `0 < d.re`, on the open
-domain where `1 - z ∈ slitPlane` and `‖z‖ * ρ < 1`, with `0 < ρ < 1`. -/
+/-- Joint holomorphy in $`(a, b, z)` for fixed $`d = c - b` with {lean}`0 < d.re`, on the open
+domain where {forward_lean}`1 - z ∈ slitPlane` and $`\|z\| \cdot \rho < 1`, with $`0 < \rho < 1`. -/
 theorem analyticOnNhd_hypergeometricLoopInfinity {d : ℂ} (hd : 0 < d.re) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ =>
@@ -394,9 +398,9 @@ theorem analyticOnNhd_hypergeometricLoopInfinity {d : ℂ} (hd : 0 < d.re) {ρ :
     (fun _ hq =>
       (hypergeometricLoopInfinity_eq_hypergeometricLoopZero _ _ _ _ hρ hρ1 hq.2).symm)
 
-/-- On the cut plane with `0 < b.re < c.re`, the half-line loop equals a Gamma and
-phase prefactor times the normalized Euler integral for `0 < ρ < 1` and `‖z‖ * ρ < 1`.
-At positive integral `b`, the loop vanishes. -/
+/-- On the cut plane with {lean}`0 < b.re ∧ b.re < c.re`, the half-line loop equals a Gamma and
+phase prefactor times the normalized Euler integral for $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1`.
+At positive integral {lean}`b`, the loop vanishes. -/
 theorem hypergeometricLoopInfinity_eq_mul_eulerIntegral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hz : 1 - z ∈ slitPlane) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ < 1) :
@@ -405,9 +409,9 @@ theorem hypergeometricLoopInfinity_eq_mul_eulerIntegral (a : ℂ) {b c z : ℂ} 
   rw [hypergeometricLoopInfinity_eq_hypergeometricLoopZero a b c z hρ hρ1 hzρ]
   exact hypergeometricLoopZero_eq_eulerIntegral a hb hbc hz hρ hρ1 hzρ
 
-/-- Euler's integral in the region `0 < b.re < c.re` on the cut plane, with positive
-integral `b` excluded so that the reciprocal DLMF 15.6.3 prefactor is valid. The radius
-satisfies `0 < ρ < 1` and `‖z‖ * ρ < 1`. -/
+/-- Euler's integral in the region {lean}`0 < b.re ∧ b.re < c.re` on the cut plane, with positive
+integral {lean}`b` excluded so that the reciprocal DLMF 15.6.3 prefactor is valid. The radius
+satisfies $`0 < \rho < 1` and $`\|z\| \cdot \rho < 1`. -/
 theorem eulerIntegral_eq_mul_hypergeometricLoopInfinity (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hb_int : ∀ n : ℕ, b ≠ n + 1) (hz : 1 - z ∈ slitPlane) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) (hzρ : ‖z‖ * ρ < 1) :
@@ -417,9 +421,9 @@ theorem eulerIntegral_eq_mul_hypergeometricLoopInfinity (a : ℂ) {b c z : ℂ} 
   exact eq_mul_of_eq_mul_hypergeometricLoopZeroFactor hbc hb_int
     (hypergeometricLoopInfinity_eq_mul_eulerIntegral a hb hbc hz hρ hρ1 hzρ)
 
-/-- On the open unit disk the half-line loop equals the regularized Gauss series times its
-Gamma and phase factors for `b.re < c.re` and `0 < ρ < 1`, including positive integral `b`.
-The multiplied identity does not require `0 < b.re`. -/
+/-- On the open unit disk the half-line loop equals the regularized Gauss series times its Gamma and
+phase factors for {lean}`b.re < c.re` and $`0 < \rho < 1`, including positive integral {lean}`b`.
+The multiplied identity does not require {lean}`0 < b.re`. -/
 theorem hypergeometricLoopInfinity_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : ℂ}
     (hbc : b.re < c.re) (hz : ‖z‖ < 1) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ < 1) :
     hypergeometricLoopInfinity a b c z ρ =
@@ -429,8 +433,8 @@ theorem hypergeometricLoopInfinity_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z
   rw [hypergeometricLoopInfinity_eq_hypergeometricLoopZero a b c z hρ hρ1 hzρ]
   exact hypergeometricLoopZero_eq_mul_regularizedGaussHGFun a hbc hz hρ hρ1
 
-/-- DLMF 15.6.3 on the open unit disk, under `b.re < c.re` and `0 < ρ < 1`,
-excluding positive integral `b`. -/
+/-- DLMF 15.6.3 on the open unit disk, under {lean}`b.re < c.re` and $`0 < \rho < 1`,
+excluding positive integral {lean}`b`. -/
 theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopInfinity (a : ℂ) {b c z : ℂ}
     (hbc : b.re < c.re) (hb_int : ∀ n : ℕ, b ≠ n + 1) (hz : ‖z‖ < 1) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -441,8 +445,8 @@ theorem regularizedGaussHGFun_eq_mul_hypergeometricLoopInfinity (a : ℂ) {b c z
   exact eq_mul_of_eq_mul_hypergeometricLoopZeroFactor hbc hb_int
     (hypergeometricLoopInfinity_eq_mul_regularizedGaussHGFun a hbc hz hρ hρ1)
 
-/-- At zero argument, under `b.re < c.re` and `0 < ρ < 1`, the half-line loop has
-the same Gamma evaluation as the `(0+)` loop. -/
+/-- At zero argument, under {lean}`b.re < c.re` and $`0 < \rho < 1`, the half-line loop has
+the same Gamma evaluation as the $`(0+)` loop. -/
 @[simp]
 theorem hypergeometricLoopInfinity_zero (a : ℂ) {b c : ℂ} (hbc : b.re < c.re) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :
@@ -451,8 +455,8 @@ theorem hypergeometricLoopInfinity_zero (a : ℂ) {b c : ℂ} (hbc : b.re < c.re
   rw [hypergeometricLoopInfinity_eq_hypergeometricLoopZero a b c 0 hρ hρ1 (by simp)]
   exact hypergeometricLoopZero_zero a hbc hρ hρ1
 
-/-- With first parameter zero the half-line loop is independent of `z`; its evaluation
-requires `b.re < c.re` and `0 < ρ < 1`, with no bound on `‖z‖ * ρ`. -/
+/-- With first parameter zero the half-line loop is independent of {lean}`z`; its evaluation
+requires {lean}`b.re < c.re` and $`0 < \rho < 1`, with no bound on $`\|z\| \cdot \rho`. -/
 @[simp]
 theorem hypergeometricLoopInfinity_zero_left {b c : ℂ} (hbc : b.re < c.re) (z : ℂ) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ < 1) :

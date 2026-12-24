@@ -12,46 +12,58 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.Basic
 import TauCeti.NumberTheory.LSeries.HurwitzZeta.OneHalf
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms of the theta constants and the Riemann zeta function
 
-On the imaginary axis `τ = i x²` the theta constants are Mathlib's Hurwitz theta kernels:
-`θ₃(0|it) = evenKernel 0 t`, `θ₂(0|it) = evenKernel (1/2) t` and `θ₄(0|it) = cosKernel (1/2) t`.
-Their Mellin transforms are therefore completed Hurwitz zeta functions, and at `a = 0, 1/2` these
-are multiples of `π^{-s/2} Γ(s/2) ζ(s)` (DLMF 20.10.1–20.10.3):
+On the imaginary axis $`\tau = i x^2` the theta constants are Mathlib's Hurwitz theta kernels:
+$`\theta_3(0|it) = \operatorname{evenKernel}(0, t)`,
+$`\theta_2(0|it) = \operatorname{evenKernel}(1/2, t)` and
+$`\theta_4(0|it) = \operatorname{cosKernel}(1/2, t)`. Their Mellin transforms are therefore
+completed Hurwitz zeta functions, and at $`a = 0, 1/2` these are multiples of
+$`\pi^{-s/2} \Gamma(s/2) \zeta(s)` (DLMF 20.10.1–20.10.3):
 
-* `∫₀^∞ x^{s-1} θ₂(0|ix²) dx = (2^s - 1) π^{-s/2} Γ(s/2) ζ(s)` for `Re s > 1`;
-* `∫₀^∞ x^{s-1} (θ₃(0|ix²) - 1) dx = π^{-s/2} Γ(s/2) ζ(s)` for `Re s > 1`;
-* `∫₀^∞ x^{s-1} (1 - θ₄(0|ix²)) dx = (1 - 2^{1-s}) π^{-s/2} Γ(s/2) ζ(s)` for `Re s > 0`,
-  `s ≠ 1`, and `∫₀^∞ (1 - θ₄(0|ix²)) dx = log 2`.
+* $`\int_0^\infty x^{s-1} \theta_2(0|ix^2)\,dx = (2^s - 1) \pi^{-s/2} \Gamma(s/2) \zeta(s)` for
+  $`\operatorname{Re} s > 1`;
+* $`\int_0^\infty x^{s-1} (\theta_3(0|ix^2) - 1)\,dx = \pi^{-s/2} \Gamma(s/2) \zeta(s)` for
+  $`\operatorname{Re} s > 1`;
+* $`\int_0^\infty x^{s-1} (1 - \theta_4(0|ix^2))\,dx = (1 - 2^{1-s}) \pi^{-s/2} \Gamma(s/2) \zeta(s)`
+  for $`\operatorname{Re} s > 0`, $`s \ne 1`, and
+  $`\int_0^\infty (1 - \theta_4(0|ix^2))\,dx = \log 2`.
 
-Each statement includes the absolute convergence of the integral, so the junk value `0` of a
-divergent Bochner integral plays no role. At `s = 1` the right side of the third formula has a
-removable singularity: Mathlib's `riemannZeta 1` is a junk value, and the formula would give `0`
-instead of the limit `log 2`, which is therefore stated separately.
+Each statement includes the absolute convergence of the integral, so the junk value $`0` of a
+divergent Bochner integral plays no role. At $`s = 1` the right side of the third formula has a
+removable singularity: Mathlib's {lean}`riemannZeta 1` is a junk value, and the formula would give
+$`0` instead of the limit $`\log 2`, which is therefore stated separately.
 
 ## Main results
 
-* `TauCeti.jacobiThetaThree_zero_I_mul_ofReal`, `TauCeti.jacobiThetaTwo_zero_I_mul_ofReal`,
-  `TauCeti.jacobiThetaFour_zero_I_mul_ofReal`: the theta constants on the imaginary axis as
+* {forward}`TauCeti.jacobiThetaThree_zero_I_mul_ofReal`,
+  {forward}`TauCeti.jacobiThetaTwo_zero_I_mul_ofReal`,
+  {forward}`TauCeti.jacobiThetaFour_zero_I_mul_ofReal`: the theta constants on the imaginary axis as
   Hurwitz theta kernels.
-* `TauCeti.mellin_jacobiThetaTwo`: the Mellin transform of `θ₂(0|ix²)` (DLMF 20.10.1).
-* `TauCeti.mellin_jacobiThetaThree_sub_one`: the Mellin transform of `θ₃(0|ix²) - 1`
-  (DLMF 20.10.2).
-* `TauCeti.hasMellin_one_sub_jacobiThetaFour`: for `Re s > 0`, the Mellin transform of
-  `1 - θ₄(0|ix²)` is `-completedCosZeta (1/2) s`.
-* `TauCeti.mellin_one_sub_jacobiThetaFour`, `TauCeti.mellin_one_sub_jacobiThetaFour_one`: the
-  Mellin transform of `1 - θ₄(0|ix²)` for `Re s > 0`, `s ≠ 1`, and its value `log 2` at `s = 1`
-  (DLMF 20.10.3).
+* {forward}`TauCeti.mellin_jacobiThetaTwo`: the Mellin transform of $`\theta_2(0|ix^2)` (DLMF
+  20.10.1).
+* {forward}`TauCeti.mellin_jacobiThetaThree_sub_one`: the Mellin transform of
+  $`\theta_3(0|ix^2) - 1` (DLMF 20.10.2).
+* {forward}`TauCeti.hasMellin_one_sub_jacobiThetaFour`: for $`\operatorname{Re} s > 0`, the Mellin
+  transform of $`1 - \theta_4(0|ix^2)` is $`-\operatorname{completedCosZeta}(1/2, s)`.
+* {forward}`TauCeti.mellin_one_sub_jacobiThetaFour`,
+  {forward}`TauCeti.mellin_one_sub_jacobiThetaFour_one`: the Mellin transform of
+  $`1 - \theta_4(0|ix^2)` for $`\operatorname{Re} s > 0`, $`s \ne 1`, and its value $`\log 2` at
+  $`s = 1` (DLMF 20.10.3).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §20.10 (20.10.1–20.10.3).
-* D. Mumford, *Tata Lectures on Theta I*, Ch. I §16, p. 85.
-* E. M. Stein, R. Shakarchi, *Complex Analysis*, Ch. 6, Thms. 2.2–2.3, p. 170.
-* B. Braams, `lean-DLMF`, `DLMF/Theta/Integrals.lean` <https://github.com/bjbraams/lean-DLMF>:
-  the statements and the treatment of the point `s = 1`.
+* NIST _Digital Library of Mathematical Functions_, §20.10 (20.10.1–20.10.3).
+* D. Mumford, _Tata Lectures on Theta I_, Ch. I §16, p. 85.
+* E. M. Stein, R. Shakarchi, _Complex Analysis_, Ch. 6, Thms. 2.2–2.3, p. 170.
+* B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF), DLMF/Theta/Integrals.lean
+  {url}`https://github.com/bjbraams/lean-DLMF`: the statements and the treatment of the point
+  $`s = 1`.
 -/
 
 public section
@@ -63,14 +75,14 @@ namespace TauCeti
 
 /-! ### The theta constants on the imaginary axis -/
 
-/-- `θ₃(0|it)` is Mathlib's even Hurwitz kernel `evenKernel 0 t`; for `0 < t` both equal
-`∑_{n ∈ ℤ} e^{-π n² t}`. -/
+/-- $`\theta_3(0|it)` is Mathlib's even Hurwitz kernel {lean}`evenKernel 0 t`; for $`0 < t` both
+equal $`\sum_{n \in \mathbb{Z}} e^{-\pi n^2 t}`. -/
 theorem jacobiThetaThree_zero_I_mul_ofReal (t : ℝ) :
     jacobiThetaThree 0 (I * t) = evenKernel 0 t := by
   simpa [jacobiThetaThree_def] using (evenKernel_def 0 t).symm
 
-/-- `θ₂(0|it)` is Mathlib's even Hurwitz kernel `evenKernel (1/2) t`; for `0 < t` both equal
-`∑_{n ∈ ℤ} e^{-π (n + 1/2)² t}`. -/
+/-- $`\theta_2(0|it)` is Mathlib's even Hurwitz kernel $`\operatorname{evenKernel}(1/2, t)`; for
+$`0 < t` both equal $`\sum_{n \in \mathbb{Z}} e^{-\pi (n + 1/2)^2 t}`. -/
 theorem jacobiThetaTwo_zero_I_mul_ofReal (t : ℝ) :
     jacobiThetaTwo 0 (I * t) = evenKernel (1 / 2 : ℝ) t := by
   rw [evenKernel_def, jacobiThetaTwo_def, thetaMultiplier_def]
@@ -82,17 +94,18 @@ theorem jacobiThetaTwo_zero_I_mul_ofReal (t : ℝ) :
     push_cast
     ring
 
-/-- `θ₄(0|it)` is Mathlib's cosine Hurwitz kernel `cosKernel (1/2) t`; for `0 < t` both equal
-`∑_{n ∈ ℤ} (-1)ⁿ e^{-π n² t}`. -/
+/-- $`\theta_4(0|it)` is Mathlib's cosine Hurwitz kernel $`\operatorname{cosKernel}(1/2, t)`; for
+$`0 < t` both equal $`\sum_{n \in \mathbb{Z}} (-1)^n e^{-\pi n^2 t}`. -/
 theorem jacobiThetaFour_zero_I_mul_ofReal (t : ℝ) :
     jacobiThetaFour 0 (I * t) = cosKernel (1 / 2 : ℝ) t := by
   rw [cosKernel_def, jacobiThetaFour_def, zero_div, zero_add]
   simp only [ofReal_div, ofReal_one, ofReal_ofNat]
 
-/-! ### `θ₂` and `θ₃` -/
+/-! ### $`\theta_2` and $`\theta_3` -/
 
-/-- **The Mellin transform of `θ₃ - 1`** (DLMF 20.10.2): for `Re s > 1`, the integral
-`∫₀^∞ x^{s-1} (θ₃(0|ix²) - 1) dx` converges absolutely and equals `π^{-s/2} Γ(s/2) ζ(s)`. -/
+/-- *The Mellin transform of $`\theta_3 - 1`* (DLMF 20.10.2): for $`\operatorname{Re} s > 1`, the
+integral $`\int_0^\infty x^{s-1} (\theta_3(0|ix^2) - 1)\,dx` converges absolutely and equals
+$`\pi^{-s/2} \Gamma(s/2) \zeta(s)`. -/
 theorem mellin_jacobiThetaThree_sub_one {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun x : ℝ ↦ (x : ℂ) ^ (s - 1) * (jacobiThetaThree 0 (I * x ^ 2) - 1))
         (Ioi 0) ∧
@@ -112,8 +125,9 @@ theorem mellin_jacobiThetaThree_sub_one {s : ℂ} (hs : 1 < s.re) :
   push_cast
   ring
 
-/-- **The Mellin transform of `θ₂`** (DLMF 20.10.1): for `Re s > 1`, the integral
-`∫₀^∞ x^{s-1} θ₂(0|ix²) dx` converges absolutely and equals `(2^s - 1) π^{-s/2} Γ(s/2) ζ(s)`. -/
+/-- *The Mellin transform of $`\theta_2`* (DLMF 20.10.1): for $`\operatorname{Re} s > 1`, the
+integral $`\int_0^\infty x^{s-1} \theta_2(0|ix^2)\,dx` converges absolutely and equals
+$`(2^s - 1) \pi^{-s/2} \Gamma(s/2) \zeta(s)`. -/
 theorem mellin_jacobiThetaTwo {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun x : ℝ ↦ (x : ℂ) ^ (s - 1) * jacobiThetaTwo 0 (I * x ^ 2)) (Ioi 0) ∧
       mellin (fun x : ℝ ↦ jacobiThetaTwo 0 (I * x ^ 2)) s =
@@ -137,9 +151,10 @@ theorem mellin_jacobiThetaTwo {s : ℂ} (hs : 1 < s.re) :
   push_cast
   linear_combination h
 
-/-! ### `θ₄` -/
+/-! ### $`\theta_4` -/
 
-/-- `1 - θ₄(0|it) = 1 - cosKernel (1/2) t` decays exponentially as `t → ∞`. -/
+/-- $`1 - \theta_4(0|it) = 1 - \operatorname{cosKernel}(1/2, t)` decays exponentially as
+$`t \to \infty`. -/
 private theorem one_sub_cosKernel_isBigO :
     ∃ p : ℝ, 0 < p ∧ (fun t : ℝ ↦ 1 - (cosKernel (1 / 2 : ℝ) t : ℂ)) =O[atTop]
       fun t ↦ Real.exp (-p * t) := by
@@ -148,7 +163,7 @@ private theorem one_sub_cosKernel_isBigO :
   push_cast
   ring
 
-/-- `1 - θ₄(0|it)` is bounded as `t → 0+`. -/
+/-- $`1 - \theta_4(0|it)` is bounded as $`t \to 0+`. -/
 private theorem one_sub_cosKernel_isBigO_nhdsGT :
     (fun t : ℝ ↦ 1 - (cosKernel (1 / 2 : ℝ) t : ℂ)) =O[𝓝[>] 0] (· ^ (-(0 : ℝ))) := by
   have h : Tendsto (fun t : ℝ ↦ 1 - (cosKernel (1 / 2 : ℝ) t : ℂ)) (𝓝[>] 0) (𝓝 1) := by
@@ -157,15 +172,15 @@ private theorem one_sub_cosKernel_isBigO_nhdsGT :
         (tendsto_cosKernel_nhdsGT_zero (AddCircle.coe_half_period_ne_zero one_ne_zero)))
   simpa only [neg_zero, Real.rpow_zero] using h.isBigO_one ℝ
 
-/-- `1 - θ₄(0|it)` is locally integrable on `(0, ∞)`. -/
+/-- $`1 - \theta_4(0|it)` is locally integrable on $`(0, \infty)`. -/
 private theorem locallyIntegrableOn_one_sub_cosKernel :
     LocallyIntegrableOn (fun t : ℝ ↦ 1 - (cosKernel (1 / 2 : ℝ) t : ℂ)) (Ioi 0) :=
   (continuousOn_const.sub (continuous_ofReal.comp_continuousOn
     (continuousOn_cosKernel _))).locallyIntegrableOn measurableSet_Ioi
 
-/-- **The Mellin transform of `1 - θ₄` as a completed zeta function**: for `Re s > 0`, the
-integral `∫₀^∞ x^{s-1} (1 - θ₄(0|ix²)) dx` converges absolutely and equals
-`-completedCosZeta (1/2) s`. -/
+/-- *The Mellin transform of $`1 - \theta_4` as a completed zeta function*: for
+$`\operatorname{Re} s > 0`, the integral $`\int_0^\infty x^{s-1} (1 - \theta_4(0|ix^2))\,dx`
+converges absolutely and equals $`-\operatorname{completedCosZeta}(1/2, s)`. -/
 theorem hasMellin_one_sub_jacobiThetaFour {s : ℂ} (hs : 0 < s.re) :
     HasMellin (fun x : ℝ ↦ 1 - jacobiThetaFour 0 (I * x ^ 2)) s
       (-completedCosZeta (1 / 2 : ℝ) s) := by
@@ -211,9 +226,10 @@ theorem hasMellin_one_sub_jacobiThetaFour {s : ℂ} (hs : 0 < s.re) :
   push_cast
   ring
 
-/-- **The Mellin transform of `1 - θ₄`** (DLMF 20.10.3): for `Re s > 0` and `s ≠ 1`, the
-integral `∫₀^∞ x^{s-1} (1 - θ₄(0|ix²)) dx` converges absolutely and equals
-`(1 - 2^{1-s}) π^{-s/2} Γ(s/2) ζ(s)`. At `s = 1` see `mellin_one_sub_jacobiThetaFour_one`. -/
+/-- *The Mellin transform of $`1 - \theta_4`* (DLMF 20.10.3): for $`\operatorname{Re} s > 0` and
+$`s \ne 1`, the integral $`\int_0^\infty x^{s-1} (1 - \theta_4(0|ix^2))\,dx` converges absolutely
+and equals $`(1 - 2^{1-s}) \pi^{-s/2} \Gamma(s/2) \zeta(s)`. At $`s = 1` see
+{forward}`mellin_one_sub_jacobiThetaFour_one`. -/
 theorem mellin_one_sub_jacobiThetaFour {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1) :
     IntegrableOn (fun x : ℝ ↦ (x : ℂ) ^ (s - 1) * (1 - jacobiThetaFour 0 (I * x ^ 2)))
         (Ioi 0) ∧
@@ -227,8 +243,8 @@ theorem mellin_one_sub_jacobiThetaFour {s : ℂ} (hs : 0 < s.re) (hs1 : s ≠ 1)
   rw [h, Gammaℝ_def]
   ring
 
-/-- **The Mellin transform of `1 - θ₄` at `s = 1`** (DLMF 20.10.3 at its removable point):
-`∫₀^∞ (1 - θ₄(0|ix²)) dx` converges absolutely and equals `log 2`. -/
+/-- *The Mellin transform of $`1 - \theta_4` at $`s = 1`* (DLMF 20.10.3 at its removable point):
+$`\int_0^\infty (1 - \theta_4(0|ix^2))\,dx` converges absolutely and equals {lean}`log 2`. -/
 theorem mellin_one_sub_jacobiThetaFour_one :
     IntegrableOn (fun x : ℝ ↦ 1 - jacobiThetaFour 0 (I * x ^ 2)) (Ioi 0) ∧
       ∫ x in Ioi (0 : ℝ), (1 - jacobiThetaFour 0 (I * x ^ 2)) = Real.log 2 := by

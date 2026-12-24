@@ -16,42 +16,50 @@ import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Series
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Tricomi
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Measure.Lebesgue.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaled, split and subtracted Euler integrals
 
-Four transforms of Euler's integral `Γ(z) = ∫₀^∞ t^{z-1} e^{-t} dt`, `Re z > 0`
-(DLMF 5.9.1–5.9.5):
+Four transforms of Euler's integral $`\Gamma(z) = \int_0^\infty t^{z-1} e^{-t} \, dt`,
+$`\operatorname{Re} z > 0` (DLMF 5.9.1–5.9.5):
 
-* the scaled integral `∫₀^∞ exp(-z t^μ) t^{ν-1} dt = μ⁻¹ Γ(ν/μ) z^{-ν/μ}` for real `μ > 0`,
-  `Re ν > 0`, `Re z > 0` (DLMF 5.9.1), from the complex-rate Gamma integral by `u = t^μ`;
-* the two-sided integral `∫_ℝ |t|^{2z-1} e^{-ct²} dt = c^{-z} Γ(z)` for real `c > 0`, `Re z > 0`
-  (DLMF 5.9.3);
-* Prym's decomposition `Γ(z) = ∫₁^∞ t^{z-1} e^{-t} dt + ∑ₖ (-1)ᵏ/((z + k) k!)` for `z` off the
-  poles (DLMF 5.9.4), from the incomplete Gamma series at argument `1`;
-* the Cauchy–Saalschütz integral `Γ(z) = ∫₀^∞ t^{z-1} (e^{-t} - ∑_{k ≤ n} (-t)ᵏ/k!) dt` in the
-  strip `-n - 1 < Re z < -n` (DLMF 5.9.5), from Prym's decomposition: on `(1, ∞)` each power
-  `t^{z+k-1}`, `k ≤ n`, integrates to `-1/(z + k)`, and on `(0, 1]` the tail of the exponential
-  series integrates to the remaining terms of Prym's series.
+* the scaled integral
+  $`\int_0^\infty \exp(-z t^{\mu}) t^{\nu-1} \, dt = \mu^{-1} \Gamma(\nu/\mu) z^{-\nu/\mu}` for real
+  $`\mu > 0`, $`\operatorname{Re} \nu > 0`, $`\operatorname{Re} z > 0` (DLMF 5.9.1), from the
+  complex-rate Gamma integral by $`u = t^{\mu}`;
+* the two-sided integral $`\int_{\mathbb{R}} |t|^{2z-1} e^{-ct^2} dt = c^{-z} \Gamma(z)` for real
+  $`c > 0`, $`\operatorname{Re} z > 0` (DLMF 5.9.3);
+* Prym's decomposition
+  $`\Gamma(z) = \int_1^\infty t^{z-1} e^{-t} \, dt + \sum_k (-1)^k/((z + k) k!)` for $`z` off the
+  poles (DLMF 5.9.4), from the incomplete Gamma series at argument $`1`;
+* the Cauchy–Saalschütz integral
+  $`\Gamma(z) = \int_0^\infty t^{z-1} \left(e^{-t} - \sum_{k \le n} (-t)^k/k!\right) dt` in the
+  strip $`-n - 1 < \operatorname{Re} z < -n` (DLMF 5.9.5), from Prym's decomposition: on
+  $`(1, \infty)` each power $`t^{z+k-1}`, $`k \le n`, integrates to $`-1/(z + k)`, and on $`(0, 1]`
+  the tail of the exponential series integrates to the remaining terms of Prym's series.
 
 ## Main results
 
-* `Complex.integral_Ioi_exp_neg_mul_rpow`: DLMF 5.9.1.
-* `Complex.integral_abs_cpow_mul_exp_neg_sq`: DLMF 5.9.3.
-* `Complex.integrableOn_cpow_mul_exp_neg_Ioi_one`: the integral in Prym's decomposition converges
-  for every `z`.
-* `Complex.hasSum_prym`: Prym's series converges to `Γ(z) - ∫₁^∞ t^{z-1} e^{-t} dt` off the poles.
-* `Complex.Gamma_eq_integral_Ioi_one_add_tsum`: Prym's decomposition, DLMF 5.9.4.
-* `Complex.Gamma_eq_integral_exp_sub_taylor`: the Cauchy–Saalschütz integral, DLMF 5.9.5.
+* {forward}`Complex.integral_Ioi_exp_neg_mul_rpow`: DLMF 5.9.1.
+* {forward}`Complex.integral_abs_cpow_mul_exp_neg_sq`: DLMF 5.9.3.
+* {forward}`Complex.integrableOn_cpow_mul_exp_neg_Ioi_one`: the integral in Prym's decomposition
+  converges for every $`z`.
+* {forward}`Complex.hasSum_prym`: Prym's series converges to
+  $`\Gamma(z) - \int_1^\infty t^{z-1} e^{-t} \, dt` off the poles.
+* {forward}`Complex.Gamma_eq_integral_Ioi_one_add_tsum`: Prym's decomposition, DLMF 5.9.4.
+* {forward}`Complex.Gamma_eq_integral_exp_sub_taylor`: the Cauchy–Saalschütz integral, DLMF 5.9.5.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §5.9, <https://dlmf.nist.gov/5.9>.
-* N. M. Temme, *Special Functions*, Wiley, 1996, §3.2.1, p. 43 and §3.2.2, pp. 44–45.
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., 1927, §12.21, p. 243.
+* NIST Digital Library of Mathematical Functions, §5.9, {url}`https://dlmf.nist.gov/5.9`.
+* N. M. Temme, _Special Functions_, Wiley, 1996, §3.2.1, p. 43 and §3.2.2, pp. 44–45.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., 1927, §12.21, p. 243.
 
-The proofs are adapted from B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>
-(`DLMF/Gamma/IntegralRepresentations/PrymAndOscillatory.lean` and `HankelAndGaussian.lean`).
+The proofs are adapted from B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`
+(DLMF/Gamma/IntegralRepresentations/PrymAndOscillatory.lean and HankelAndGaussian.lean).
 -/
 
 public section
@@ -64,8 +72,9 @@ open scoped Topology Nat
 
 namespace Complex
 
-/-- **The scaled Euler integral** (DLMF 5.9.1): for real `μ > 0`, `Re ν > 0` and `Re z > 0`,
-`∫₀^∞ exp(-z t^μ) t^{ν-1} dt = μ⁻¹ Γ(ν/μ) z^{-ν/μ}`. -/
+/-- *The scaled Euler integral* (DLMF 5.9.1): for real $`\mu > 0`, $`\operatorname{Re} \nu > 0` and
+$`\operatorname{Re} z > 0`,
+$`\int_0^\infty \exp(-z t^{\mu}) t^{\nu-1} \, dt = \mu^{-1} \Gamma(\nu/\mu) z^{-\nu/\mu}`. -/
 theorem integral_Ioi_exp_neg_mul_rpow {μ : ℝ} (hμ : 0 < μ) {ν z : ℂ} (hν : 0 < ν.re)
     (hz : 0 < z.re) :
     ∫ t in Ioi (0 : ℝ), exp (-z * (t : ℂ) ^ (μ : ℂ)) * (t : ℂ) ^ (ν - 1) =
@@ -78,8 +87,8 @@ theorem integral_Ioi_exp_neg_mul_rpow {μ : ℝ} (hμ : 0 < μ) {ν z : ℂ} (h�
   refine setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) => ?_
   rw [ofReal_cpow ht.le, neg_mul, mul_comm]
 
-/-- **The two-sided Gaussian Euler integral** (DLMF 5.9.3): for real `c > 0` and `Re z > 0`,
-`∫_ℝ |t|^{2z-1} e^{-ct²} dt = c^{-z} Γ(z)`. -/
+/-- *The two-sided Gaussian Euler integral* (DLMF 5.9.3): for real $`c > 0` and
+$`\operatorname{Re} z > 0`, $`\int_{\mathbb{R}} |t|^{2z-1} e^{-ct^2} dt = c^{-z} \Gamma(z)`. -/
 theorem integral_abs_cpow_mul_exp_neg_sq {c : ℝ} (hc : 0 < c) {z : ℂ} (hz : 0 < z.re) :
     ∫ t : ℝ, ((|t| : ℝ) : ℂ) ^ (2 * z - 1) * Real.exp (-c * t ^ 2) = (c : ℂ) ^ (-z) * Gamma z := by
   have h := integral_Ioi_exp_neg_mul_rpow two_pos (ν := 2 * z) (z := c) (by simpa using hz)
@@ -99,16 +108,16 @@ theorem integral_abs_cpow_mul_exp_neg_sq {c : ℝ} (hc : 0 < c) {z : ℂ} (hz : 
 
 /-! ### Prym's decomposition -/
 
-/-- The upper part `t ↦ t^{z-1} e^{-t}` of Euler's integral is integrable on `(1, ∞)` for every
-`z`. -/
+/-- The upper part $`t \mapsto t^{z-1} e^{-t}` of Euler's integral is integrable on $`(1, \infty)`
+for every {lean}`z`. -/
 theorem integrableOn_cpow_mul_exp_neg_Ioi_one (z : ℂ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (z - 1) * Real.exp (-t)) (Ioi 1) := by
   simpa [ofReal_exp] using
     integrableOn_cpow_mul_exp_neg_mul_Ioi_of_pos (z - 1) (z := 1) (by simp) zero_lt_one
 
-/-- The `k`-th term `(-1)ᵏ t^{z+k-1}/k!` of the expansion of `t^{z-1} e^{-t}` is integrable on
-`(0, 1]` with integral `(-1)ᵏ/((z + k) k!)` and integral of the norm `1/(k! Re(z + k))`, for
-`Re (z + k) > 0`. -/
+/-- The {lean}`k`-th term $`(-1)^k t^{z+k-1}/k!` of the expansion of $`t^{z-1} e^{-t}` is integrable
+on $`(0, 1]` with integral $`(-1)^k/((z + k) k!)` and integral of the norm
+$`1/(k! \operatorname{Re}(z + k))`, for $`\operatorname{Re} (z + k) > 0`. -/
 private theorem integral_prym_term {z : ℂ} {k : ℕ} (hk : 0 < (z + k).re) :
     IntegrableOn (fun t : ℝ => (-1 : ℂ) ^ k / (k ! : ℂ) * (t : ℂ) ^ (z + k - 1)) (Ioc 0 1) ∧
       ∫ t in Ioc (0 : ℝ) 1, (-1 : ℂ) ^ k / (k ! : ℂ) * (t : ℂ) ^ (z + k - 1) =
@@ -132,8 +141,8 @@ private theorem integral_prym_term {z : ℂ} {k : ℕ} (hk : 0 < (z + k).re) :
     simp only [add_re, natCast_re]
     field_simp
 
-/-- Termwise integration of the tail `∑_{k ≥ m} (-1)ᵏ t^{z+k-1}/k!` over `(0, 1]`, for
-`Re z + m > 0` and `Re z` off the Gamma poles. -/
+/-- Termwise integration of the tail $`\sum_{k \ge m} (-1)^k t^{z+k-1}/k!` over $`(0, 1]`, for
+$`\operatorname{Re} z + m > 0` and $`\operatorname{Re} z` off the Gamma poles. -/
 private theorem integral_tsum_prym_term {z : ℂ} {m : ℕ} (hm : 0 < z.re + m)
     (ha : ∀ k : ℕ, z.re ≠ -k)
     {g : ℝ → ℂ} (hg : ∀ t ∈ Ioc (0 : ℝ) 1, HasSum (fun j : ℕ =>
@@ -164,8 +173,9 @@ private theorem prym_term_eq (z : ℂ) {t : ℝ} (ht : t ≠ 0) (k : ℕ) :
   rw [add_sub_right_comm, cpow_add _ _ (ofReal_ne_zero.2 ht), cpow_natCast, neg_pow]
   ring
 
-/-- Prym's series `∑ₖ (-1)ᵏ/((z + k) k!)` sums to `Γ(z) - ∫₁^∞ t^{z-1} e^{-t} dt` for
-`z ∉ {0, -1, -2, …}`: the incomplete Gamma series at argument `1`. -/
+/-- Prym's series $`\sum_k (-1)^k/((z + k) k!)` sums to
+$`\Gamma(z) - \int_1^\infty t^{z-1} e^{-t} \, dt` for $`z \notin \{0, -1, -2, \dots\}`: the
+incomplete Gamma series at argument $`1`. -/
 theorem hasSum_prym {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
     HasSum (fun k : ℕ => (-1 : ℂ) ^ k / ((z + k) * (k ! : ℂ)))
       (Gamma z - ∫ t in Ioi (1 : ℝ), (t : ℂ) ^ (z - 1) * Real.exp (-t)) := by
@@ -174,8 +184,9 @@ theorem hasSum_prym {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
   simpa only [ofReal_one, one_cpow, mul_one, ofReal_exp, ofReal_neg,
     mul_comm (↑(_ !) : ℂ)] using h
 
-/-- **Prym's decomposition** (DLMF 5.9.4): for `z ∉ {0, -1, -2, …}`, `t ↦ t^{z-1} e^{-t}` is
-integrable on `(1, ∞)` and `Γ(z) = ∫₁^∞ t^{z-1} e^{-t} dt + ∑ₖ (-1)ᵏ/((z + k) k!)`. -/
+/-- *Prym's decomposition* (DLMF 5.9.4): for $`z \notin \{0, -1, -2, \dots\}`,
+$`t \mapsto t^{z-1} e^{-t}` is integrable on $`(1, \infty)` and
+$`\Gamma(z) = \int_1^\infty t^{z-1} e^{-t} \, dt + \sum_k (-1)^k/((z + k) k!)`. -/
 theorem Gamma_eq_integral_Ioi_one_add_tsum {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (z - 1) * Real.exp (-t)) (Ioi 1) ∧
     Gamma z =
@@ -184,8 +195,8 @@ theorem Gamma_eq_integral_Ioi_one_add_tsum {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m
   ⟨integrableOn_cpow_mul_exp_neg_Ioi_one z,
     sub_eq_iff_eq_add'.mp (hasSum_prym hz).tsum_eq.symm⟩
 
-/-- For `t ≠ 0`, the subtracted integrand is `t^{z-1} e^{-t}` minus the first `n + 1` terms
-`(-1)ᵏ t^{z+k-1}/k!` of its series. -/
+/-- For $`t \ne 0`, the subtracted integrand is $`t^{z-1} e^{-t}` minus the first $`n + 1` terms
+$`(-1)^k t^{z+k-1}/k!` of its series. -/
 private theorem cpow_mul_exp_sub_taylor_eq (n : ℕ) (z : ℂ) {t : ℝ} (ht : t ≠ 0) :
     (t : ℂ) ^ (z - 1) * (Real.exp (-t) - ∑ k ∈ Finset.range (n + 1), ((-t) ^ k / k.factorial : ℝ)) =
       (t : ℂ) ^ (z - 1) * Real.exp (-t) -
@@ -196,8 +207,8 @@ private theorem cpow_mul_exp_sub_taylor_eq (n : ℕ) (z : ℂ) {t : ℝ} (ht : t
   push_cast
   exact (prym_term_eq z ht k).symm
 
-/-- On `(1, ∞)`, for `Re z < -n`, the subtracted integrand is integrable with integral
-`∫₁^∞ t^{z-1} e^{-t} dt + ∑_{k ≤ n} (-1)ᵏ/((z + k) k!)`. -/
+/-- On $`(1, \infty)`, for $`\operatorname{Re} z < -n`, the subtracted integrand is integrable with
+integral $`\int_1^\infty t^{z-1} e^{-t} \, dt + \sum_{k \le n} (-1)^k/((z + k) k!)`. -/
 private theorem integral_Ioi_one_cpow_mul_exp_sub_taylor {n : ℕ} {z : ℂ} (hhi : z.re < -n) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (z - 1) *
       (Real.exp (-t) - ∑ k ∈ Finset.range (n + 1), ((-t) ^ k / k.factorial : ℝ))) (Ioi 1) ∧
@@ -230,8 +241,9 @@ private theorem integral_Ioi_one_cpow_mul_exp_sub_taylor {n : ℕ} {z : ℂ} (hh
     (integrableOn_cpow_mul_exp_neg_Ioi_one z) hsum, integral_finsetSum _ fun k hk => (hpow k hk).1,
     Finset.sum_congr rfl fun k hk => (hpow k hk).2, Finset.sum_neg_distrib, sub_neg_eq_add]
 
-/-- **The Cauchy–Saalschütz integral** (DLMF 5.9.5): for `n : ℕ` and `-n - 1 < Re z < -n`,
-`Γ(z) = ∫₀^∞ t^{z-1} (e^{-t} - ∑_{k ≤ n} (-t)ᵏ/k!) dt`. -/
+/-- *The Cauchy–Saalschütz integral* (DLMF 5.9.5): for $`n : \mathbb{N}` and
+$`-n - 1 < \operatorname{Re} z < -n`,
+$`\Gamma(z) = \int_0^\infty t^{z-1} \left(e^{-t} - \sum_{k \le n} (-t)^k/k!\right) dt`. -/
 theorem Gamma_eq_integral_exp_sub_taylor {n : ℕ} {z : ℂ} (hlo : -((n : ℝ) + 1) < z.re)
     (hhi : z.re < -n) :
     Gamma z =

@@ -12,70 +12,89 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi transform
 
-For real `α`, `β` the **Jacobi transform** of `f : ℝ → ℂ` is
+For real $`\alpha`, $`\beta` the *Jacobi transform* of $`f : \mathbb{R} \to \mathbb{C}` is
 
-`𝒥f(λ) = ∫₀^∞ f(t) φ_λ(t) Δ(t) dt`,   `Δ(t) = (2 sinh t)^{2α+1} (2 cosh t)^{2β+1}`
+$`\mathcal{J}f(\lambda) = \int_0^\infty f(t) \varphi_\lambda(t) \Delta(t)\, dt`,
+$`\Delta(t) = (2 \sinh t)^{2\alpha+1} (2 \cosh t)^{2\beta+1}`
 
-(DLMF 15.9.12), with the Jacobi function `φ_λ = φ_λ^{(α,β)}` (`Complex.jacobiFunction`). It is the
-spherical transform of the rank-one Riemannian symmetric spaces written in the radius `t`: at
-`(α, β) = (n/2 - 1, -1/2)` the weight is `(2 sinh t)^{n-1}`, the radial density of the volume of the
-real hyperbolic space of dimension `n` up to a constant, and at `(α, β) = (-1/2, -1/2)` the
-transform is the Fourier cosine transform. The inversion and Plancherel formulas of the transform
-start from the three properties proved here: holomorphy in `λ`, the Paley–Wiener estimate and the
-symmetry of the Jacobi operator `L` for the measure `Δ(t) dt`.
+(DLMF 15.9.12), with the Jacobi function $`\varphi_\lambda = \varphi_\lambda^{(\alpha,\beta)}`
+({name}`Complex.jacobiFunction`). It is the spherical transform of the rank-one Riemannian symmetric
+spaces written in the radius $`t`: at $`(\alpha, \beta) = (n/2 - 1, -1/2)` the weight is
+$`(2 \sinh t)^{n-1}`, the radial density of the volume of the real hyperbolic space of dimension
+$`n` up to a constant, and at $`(\alpha, \beta) = (-1/2, -1/2)` the transform is the Fourier cosine
+transform. The inversion and Plancherel formulas of the transform start from the three properties
+proved here: holomorphy in $`\lambda`, the Paley–Wiener estimate and the symmetry of the Jacobi
+operator $`L` for the measure $`\Delta(t) dt`.
 
-The weight is at most a multiple of `t^{2α+1}` near `0` (`TauCeti.exists_jacobiWeight_le_rpow`),
-so it is integrable near `0` when `α > -1`, and its logarithmic derivative is the first-order
-coefficient `(2α + 1) coth t + (2β + 1) tanh t` of `L` (`TauCeti.hasDerivAt_jacobiWeight`), which is
-the identity `(Δ u')' = Δ L u`. It gives Green's identity
-`(Δ (f' g - f g'))' = Δ (L f · g - f · L g)`, and so the symmetry
-`∫₀^∞ (L f) g Δ dt = ∫₀^∞ f (L g) Δ dt`: the boundary term vanishes at `0` because
-`f'(0) = g'(0) = 0` and `t Δ(t) = O(t^{2α+2})`, and at `∞` because `f` has compact support. Taking
-`g = φ_λ` gives `𝒥(L f)(λ) = -(λ² + ρ²) 𝒥f(λ)`.
+The weight is at most a multiple of $`t^{2\alpha+1}` near $`0`
+({forward}`TauCeti.exists_jacobiWeight_le_rpow`), so it is integrable near $`0` when $`\alpha > -1`,
+and its logarithmic derivative is the first-order coefficient
+$`(2\alpha + 1) \coth t + (2\beta + 1) \tanh t` of $`L`
+({forward}`TauCeti.hasDerivAt_jacobiWeight`), which is the identity $`(\Delta u')' = \Delta L u`. It
+gives Green's identity $`(\Delta (f' g - f g'))' = \Delta (L f \cdot g - f \cdot L g)`, and so the
+symmetry $`\int_0^\infty (L f) g \Delta \, dt = \int_0^\infty f (L g) \Delta \, dt`: the boundary
+term vanishes at $`0` because $`f'(0) = g'(0) = 0` and $`t \Delta(t) = O(t^{2\alpha+2})`, and at
+$`\infty` because $`f` has compact support. Taking $`g = \varphi_\lambda` gives
+$`\mathcal{J}(L f)(\lambda) = -(\lambda^2 + \rho^2) \mathcal{J}f(\lambda)`.
 
 ## Main definitions
 
-* `TauCeti.jacobiWeight α β t`: the weight `Δ(t) = (2 sinh t)^{2α+1} (2 cosh t)^{2β+1}`.
-* `TauCeti.jacobiTransform α β f λ`: the Jacobi transform `𝒥f(λ)`.
+* {forward_lean}`TauCeti.jacobiWeight α β t`: the weight
+  $`\Delta(t) = (2 \sinh t)^{2\alpha+1} (2 \cosh t)^{2\beta+1}`.
+* {forward}`TauCeti.jacobiTransform` (arguments $`\alpha, \beta, f, \lambda`): the Jacobi transform
+  $`\mathcal{J}f(\lambda)`.
 
 ## Main results
 
-* `TauCeti.integrableOn_jacobiWeight`: for `α > -1` the weight is integrable on `(0, R]`.
-* `TauCeti.jacobiTransform_neg`: `𝒥f(-λ) = 𝒥f(λ)`.
-* `TauCeti.jacobiTransform_smul`, `TauCeti.jacobiTransform_add`, `TauCeti.jacobiTransform_sub`:
-  `f ↦ 𝒥f(λ)` is linear (additivity for integrable integrands).
-* `TauCeti.differentiable_jacobiTransform`: for `α > -1` and `f` continuous with compact support,
-  `𝒥f` is entire.
-* `TauCeti.exists_norm_jacobiTransform_le`: the Paley–Wiener estimate `|𝒥f(λ)| ≤ C e^{R |Im λ|}`
-  for `f` continuous with support in `[-R, R]`, when `α ≥ -1/2` and `α + β + 1 ≥ 0` (in particular
-  when `α ≥ β ≥ -1/2`), from the exponential bound `|φ_λ(t)| ≤ e^{|Im λ| |t|}`.
-* `TauCeti.hasDerivAt_jacobiWeight_mul_wronskian`: Green's identity
-  `(Δ (f' g - f g'))' = Δ (L f · g - f · L g)` on `t > 0`, for `C²` functions `f`, `g`.
-* `TauCeti.integral_jacobiOperator_mul_eq_integral_mul_jacobiOperator`: the symmetry of `L` for
-  `Δ(t) dt`, `∫₀^∞ (L f) g Δ dt = ∫₀^∞ f (L g) Δ dt` for `α > -1`, `f` a compactly supported `C²`
-  function and `g` a `C²` function with `f'(0) = g'(0) = 0`.
-* `TauCeti.jacobiTransform_jacobiOperator`: for `α > -1` and `f` a compactly supported `C²`
-  function with `f'(0) = 0`, `𝒥(L f)(λ) = -(λ² + ρ²) 𝒥f(λ)` with `ρ = α + β + 1`.
+* {forward}`TauCeti.integrableOn_jacobiWeight`: for $`\alpha > -1` the weight is integrable on
+  $`(0, R]`.
+* {forward}`TauCeti.jacobiTransform_neg`: $`\mathcal{J}f(-\lambda) = \mathcal{J}f(\lambda)`.
+* {forward}`TauCeti.jacobiTransform_smul`, {forward}`TauCeti.jacobiTransform_add`,
+  {forward}`TauCeti.jacobiTransform_sub`: $`f \mapsto \mathcal{J}f(\lambda)` is linear (additivity
+  for integrable integrands).
+* {forward}`TauCeti.differentiable_jacobiTransform`: for $`\alpha > -1` and $`f` continuous with
+  compact support, $`\mathcal{J}f` is entire.
+* {forward}`TauCeti.exists_norm_jacobiTransform_le`: the Paley–Wiener estimate
+  $`|\mathcal{J}f(\lambda)| \le C e^{R |\operatorname{Im} \lambda|}` for $`f` continuous with
+  support in $`[-R, R]`, when $`\alpha \ge -1/2` and $`\alpha + \beta + 1 \ge 0` (in particular when
+  $`\alpha \ge \beta \ge -1/2`), from the exponential bound
+  $`|\varphi_\lambda(t)| \le e^{|\operatorname{Im} \lambda| |t|}`.
+* {forward}`TauCeti.hasDerivAt_jacobiWeight_mul_wronskian`: Green's identity
+  $`(\Delta (f' g - f g'))' = \Delta (L f \cdot g - f \cdot L g)` on $`t > 0`, for $`C^2` functions
+  $`f`, $`g`.
+* {forward}`TauCeti.integral_jacobiOperator_mul_eq_integral_mul_jacobiOperator`: the symmetry of
+  $`L` for $`\Delta(t) dt`,
+  $`\int_0^\infty (L f) g \Delta \, dt = \int_0^\infty f (L g) \Delta \, dt` for $`\alpha > -1`,
+  $`f` a compactly supported $`C^2` function and $`g` a $`C^2` function with $`f'(0) = g'(0) = 0`.
+* {forward}`TauCeti.jacobiTransform_jacobiOperator`: for $`\alpha > -1` and $`f` a compactly
+  supported $`C^2` function with $`f'(0) = 0`,
+  $`\mathcal{J}(L f)(\lambda) = -(\lambda^2 + \rho^2) \mathcal{J}f(\lambda)` with
+  $`\rho = \alpha + \beta + 1`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, 15.9.12.
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
-* A. U. Klimyk and N. Ya. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia Math. Sci. 59,
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
+* A. U. Klimyk and N. Ya. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia Math. Sci. 59,
   Springer, 1995, Part II, Ch. 5, §2.4, (13).
 * G. Heckman and H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric
   Spaces*, Academic Press, 1994, Part I, §5.4, (5.4.2).
-* lean-SFVK (B. J. Braams, <https://github.com/bjbraams/lean-SFVK>), file
-  `SFVK/RankOne/JacobiTransform.lean`, a prior formalization of `jacobiTransform_neg`,
-  `differentiable_jacobiTransform` and `jacobiTransform_jacobiOperator` under the same names, and
-  of the Paley–Wiener estimate `TauCeti.exists_norm_jacobiTransform_le` under the name
-  `norm_jacobiTransform_le`.
+* lean-SFVK (B. J. Braams, {url}`https://github.com/bjbraams/lean-SFVK`), file
+  SFVK/RankOne/JacobiTransform.lean, a prior formalization of
+  {forward (full := TauCeti.jacobiTransform_neg)}`jacobiTransform_neg`,
+  {forward (full := TauCeti.differentiable_jacobiTransform)}`differentiable_jacobiTransform` and
+  {forward (full := TauCeti.jacobiTransform_jacobiOperator)}`jacobiTransform_jacobiOperator` under
+  the same names, and of the Paley–Wiener estimate {forward}`TauCeti.exists_norm_jacobiTransform_le`
+  under the name norm\_jacobiTransform\_le.
 -/
 
 public section
@@ -86,17 +105,17 @@ open Complex Filter MeasureTheory Set Topology
 
 namespace TauCeti
 
-/-- The weight `Δ(t) = (2 sinh t)^{2α+1} (2 cosh t)^{2β+1}` of the Jacobi transform
-(DLMF 15.9.12), used on `t > 0`. -/
+/-- The weight $`\Delta(t) = (2 \sinh t)^{2\alpha+1} (2 \cosh t)^{2\beta+1}` of the Jacobi transform
+(DLMF 15.9.12), used on $`t > 0`. -/
 def jacobiWeight (α β t : ℝ) : ℝ :=
   (2 * Real.sinh t) ^ (2 * α + 1) * (2 * Real.cosh t) ^ (2 * β + 1)
 
-/-- The defining formula of `TauCeti.jacobiWeight`. -/
+/-- The defining formula of {name}`TauCeti.jacobiWeight`. -/
 theorem jacobiWeight_def (α β t : ℝ) :
     jacobiWeight α β t = (2 * Real.sinh t) ^ (2 * α + 1) * (2 * Real.cosh t) ^ (2 * β + 1) :=
   (rfl)
 
-/-- The Jacobi weight is positive on `t > 0`. -/
+/-- The Jacobi weight is positive on $`t > 0`. -/
 theorem jacobiWeight_pos (α β : ℝ) {t : ℝ} (ht : 0 < t) : 0 < jacobiWeight α β t := by
   have hs : 0 < 2 * Real.sinh t := by positivity [Real.sinh_pos_iff.mpr ht]
   rw [jacobiWeight_def]
@@ -108,7 +127,7 @@ theorem measurable_jacobiWeight (α β : ℝ) : Measurable (jacobiWeight α β) 
   unfold jacobiWeight
   fun_prop
 
-/-- The Jacobi weight is continuous on `t > 0`. -/
+/-- The Jacobi weight is continuous on $`t > 0`. -/
 theorem continuousOn_jacobiWeight (α β : ℝ) : ContinuousOn (jacobiWeight α β) (Ioi 0) := by
   intro t ht
   have hs : 2 * Real.sinh t ≠ 0 := by positivity [Real.sinh_pos_iff.mpr (mem_Ioi.mp ht)]
@@ -119,9 +138,10 @@ theorem continuousOn_jacobiWeight (α β : ℝ) : ContinuousOn (jacobiWeight α 
     ((Real.continuous_cosh.const_mul 2).continuousAt.rpow_const (.inl hc))
 
 /-- The logarithmic derivative of the Jacobi weight is the first-order coefficient
-`(2α + 1) coth t + (2β + 1) tanh t` of the Jacobi operator: `Δ' = Δ · ((2α + 1) coth t +
-(2β + 1) tanh t)` on `t > 0`. Equivalently `(Δ u')' = Δ L u`, the symmetry of the Jacobi operator
-for the measure `Δ(t) dt`. -/
+$`(2\alpha + 1) \coth t + (2\beta + 1) \tanh t` of the Jacobi operator:
+$`\Delta' = \Delta \cdot ((2\alpha + 1) \coth t + (2\beta + 1) \tanh t)` on $`t > 0`. Equivalently
+$`(\Delta u')' = \Delta L u`, the symmetry of the Jacobi operator for the measure $`\Delta(t) dt`.
+-/
 theorem hasDerivAt_jacobiWeight (α β : ℝ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (jacobiWeight α β)
       (((2 * α + 1) * Real.coth t + (2 * β + 1) * Real.tanh t) * jacobiWeight α β t) t := by
@@ -135,8 +155,8 @@ theorem hasDerivAt_jacobiWeight (α β : ℝ) {t : ℝ} (ht : 0 < t) :
     Real.coth_eq_cosh_div_sinh, Real.tanh_eq_sinh_div_cosh]
   field_simp
 
-/-- Near the origin the Jacobi weight is at most a multiple of `t^{2α+1}`: on every interval
-`(0, R]` one has `Δ(t) ≤ C t^{2α+1}`. -/
+/-- Near the origin the Jacobi weight is at most a multiple of $`t^{2\alpha+1}`: on every interval
+$`(0, R]` one has $`\Delta(t) \le C t^{2\alpha+1}`. -/
 theorem exists_jacobiWeight_le_rpow (α β R : ℝ) :
     ∃ C, ∀ t ∈ Ioc 0 R, jacobiWeight α β t ≤ C * t ^ (2 * α + 1) := by
   -- The factor `(2 cosh t)^{2β+1}` is continuous, hence bounded on `[0, R]`.
@@ -172,7 +192,7 @@ theorem exists_jacobiWeight_le_rpow (α β R : ℝ) :
         gcongr
     _ = _ := by ring
 
-/-- For `α > -1` the Jacobi weight is integrable on every interval `(0, R]`. -/
+/-- For $`\alpha > -1` the Jacobi weight is integrable on every interval $`(0, R]`. -/
 theorem integrableOn_jacobiWeight {α : ℝ} (hα : -1 < α) (β R : ℝ) :
     IntegrableOn (jacobiWeight α β) (Ioc 0 R) := by
   obtain ⟨C, hC⟩ := exists_jacobiWeight_le_rpow α β R
@@ -187,8 +207,8 @@ theorem integrableOn_jacobiWeight {α : ℝ} (hα : -1 < α) (β R : ℝ) :
   · rw [Ioc_eq_empty_of_le hR.le]
     exact integrableOn_empty
 
-/-- The Jacobi weight of the real hyperbolic space of dimension `n`, at `(α, β) = (n/2 - 1, -1/2)`,
-is `(2 sinh t)^{n-1}`. -/
+/-- The Jacobi weight of the real hyperbolic space of dimension {lean}`n`, at
+$`(\alpha, \beta) = (n/2 - 1, -1/2)`, is $`(2 \sinh t)^{n-1}`. -/
 theorem jacobiWeight_natCast_div_two_sub_one_neg_one_div_two {n : ℕ} (hn : n ≠ 0) (t : ℝ) :
     jacobiWeight ((n : ℝ) / 2 - 1) (-1 / 2) t = (2 * Real.sinh t) ^ (n - 1) := by
   have h : 2 * ((n : ℝ) / 2 - 1) + 1 = ((n - 1 : ℕ) : ℝ) := by
@@ -197,15 +217,15 @@ theorem jacobiWeight_natCast_div_two_sub_one_neg_one_div_two {n : ℕ} (hn : n �
   rw [jacobiWeight_def, h, Real.rpow_natCast]
   norm_num
 
-/-- At `(α, β) = (-1/2, -1/2)` the Jacobi weight is `1`, and the Jacobi transform is the Fourier
-cosine transform. -/
+/-- At $`(\alpha, \beta) = (-1/2, -1/2)` the Jacobi weight is $`1`, and the Jacobi transform is the
+Fourier cosine transform. -/
 @[simp]
 theorem jacobiWeight_neg_one_div_two_neg_one_div_two (t : ℝ) :
     jacobiWeight (-1 / 2) (-1 / 2) t = 1 := by
   norm_num [jacobiWeight_def]
 
-/-- For `α > -1`, a function that is bounded on `(0, R]` and vanishes beyond `R` is integrable on
-`(0, ∞)` against the Jacobi weight. -/
+/-- For $`\alpha > -1`, a function that is bounded on $`(0, R]` and vanishes beyond {lean}`R` is
+integrable on $`(0, \infty)` against the Jacobi weight. -/
 theorem integrableOn_mul_jacobiWeight {α : ℝ} (hα : -1 < α) (β : ℝ) {g : ℝ → ℂ} {B R : ℝ}
     (hg : AEStronglyMeasurable g (volume.restrict (Ioi 0))) (hB : ∀ t ∈ Ioc 0 R, ‖g t‖ ≤ B)
     (hR : ∀ t, R < t → g t = 0) :
@@ -218,8 +238,8 @@ theorem integrableOn_mul_jacobiWeight {α : ℝ} (hα : -1 < α) (β : ℝ) {g :
   have hRt : R < t := not_le.mp fun h => ht.2 ⟨ht.1, h⟩
   simp [hR t hRt]
 
-/-- For `α > -1`, a continuous compactly supported function is integrable on `(0, ∞)` against the
-Jacobi weight. -/
+/-- For $`\alpha > -1`, a continuous compactly supported function is integrable on $`(0, \infty)`
+against the Jacobi weight. -/
 theorem integrableOn_mul_jacobiWeight_of_hasCompactSupport {α : ℝ} (hα : -1 < α) (β : ℝ)
     {g : ℝ → ℂ} (hg : Continuous g) (hgs : HasCompactSupport g) :
     IntegrableOn (fun t => g t * jacobiWeight α β t) (Ioi 0) := by
@@ -228,30 +248,34 @@ theorem integrableOn_mul_jacobiWeight_of_hasCompactSupport {α : ℝ} (hα : -1 
   exact integrableOn_mul_jacobiWeight hα β hg.aestronglyMeasurable (fun t _ => hA t)
     fun t ht => hR t ht.le
 
-/-- The **Jacobi transform** `𝒥f(λ) = ∫₀^∞ f(t) φ_λ(t) Δ(t) dt` of `f : ℝ → ℂ`, with the Jacobi
-function `φ_λ = φ_λ^{(α,β)}` and the Jacobi weight `Δ(t) = (2 sinh t)^{2α+1} (2 cosh t)^{2β+1}`
-(DLMF 15.9.12). It is the Bochner integral, so its value is `0` when the integrand is not
-integrable. -/
+/-- The *Jacobi transform*
+$`\mathcal{J}f(\lambda) = \int_0^\infty f(t) \varphi_\lambda(t) \Delta(t)\, dt` of
+$`f : \mathbb{R} \to \mathbb{C}`, with the Jacobi function
+$`\varphi_\lambda = \varphi_\lambda^{(\alpha,\beta)}` and the Jacobi weight
+$`\Delta(t) = (2 \sinh t)^{2\alpha+1} (2 \cosh t)^{2\beta+1}` (DLMF 15.9.12). It is the Bochner
+integral, so its value is $`0` when the integrand is not integrable. -/
 def jacobiTransform (α β : ℝ) (f : ℝ → ℂ) (lam : ℂ) : ℂ :=
   ∫ t in Ioi 0, f t * jacobiFunction α β lam t * jacobiWeight α β t
 
-/-- The defining formula of `TauCeti.jacobiTransform`. -/
+/-- The defining formula of {name}`TauCeti.jacobiTransform`. -/
 theorem jacobiTransform_def (α β : ℝ) (f : ℝ → ℂ) (lam : ℂ) :
     jacobiTransform α β f lam = ∫ t in Ioi 0, f t * jacobiFunction α β lam t * jacobiWeight α β t :=
   (rfl)
 
-/-- The Jacobi transform is even in the spectral parameter: `𝒥f(-λ) = 𝒥f(λ)`. -/
+/-- The Jacobi transform is even in the spectral parameter:
+$`\mathcal{J}f(-\lambda) = \mathcal{J}f(\lambda)`. -/
 @[simp]
 theorem jacobiTransform_neg (α β : ℝ) (f : ℝ → ℂ) (lam : ℂ) :
     jacobiTransform α β f (-lam) = jacobiTransform α β f lam := by
   simp only [jacobiTransform_def, jacobiFunction_neg_spectral]
 
-/-- The Jacobi transform of `0` is `0`. -/
+/-- The Jacobi transform of $`0` is $`0`. -/
 @[simp]
 theorem jacobiTransform_zero (α β : ℝ) (lam : ℂ) : jacobiTransform α β 0 lam = 0 := by
   simp [jacobiTransform_def]
 
-/-- The Jacobi transform commutes with scalar multiplication: `𝒥(c f)(λ) = c 𝒥f(λ)`. -/
+/-- The Jacobi transform commutes with scalar multiplication:
+$`\mathcal{J}(c f)(\lambda) = c\, \mathcal{J}f(\lambda)`. -/
 @[simp]
 theorem jacobiTransform_smul (α β : ℝ) (c : ℂ) (f : ℝ → ℂ) (lam : ℂ) :
     jacobiTransform α β (c • f) lam = c • jacobiTransform α β f lam := by
@@ -273,16 +297,16 @@ theorem jacobiTransform_sub (α β : ℝ) {f g : ℝ → ℂ} {lam : ℂ}
   simp only [jacobiTransform_def, Pi.sub_apply, sub_mul]
   exact integral_sub hf hg
 
-/-- For `α > -1`, the integrand `f φ_λ Δ` of the Jacobi transform of a continuous compactly
-supported `f` is integrable on `(0, ∞)`. -/
+/-- For $`\alpha > -1`, the integrand $`f \varphi_\lambda \Delta` of the Jacobi transform of a
+continuous compactly supported {lean}`f` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_mul_jacobiFunction_mul_jacobiWeight {α : ℝ} (hα : -1 < α) (β : ℝ)
     {f : ℝ → ℂ} (hf : Continuous f) (hfs : HasCompactSupport f) (lam : ℂ) :
     IntegrableOn (fun t => f t * jacobiFunction α β lam t * jacobiWeight α β t) (Ioi 0) := by
   exact integrableOn_mul_jacobiWeight_of_hasCompactSupport hα β
     (hf.mul (contDiff_jacobiFunction (n := 0) _ _ _).continuous) hfs.mul_right
 
-/-- **Holomorphy of the Jacobi transform**: for `α > -1` and `f` continuous with compact support,
-`λ ↦ 𝒥f(λ)` is entire. -/
+/-- *Holomorphy of the Jacobi transform*: for $`\alpha > -1` and {lean}`f` continuous with compact
+support, $`\lambda \mapsto \mathcal{J}f(\lambda)` is entire. -/
 theorem differentiable_jacobiTransform {α : ℝ} (hα : -1 < α) (β : ℝ) {f : ℝ → ℂ}
     (hf : Continuous f) (hfs : HasCompactSupport f) :
     Differentiable ℂ (jacobiTransform α β f) := by
@@ -309,9 +333,11 @@ theorem differentiable_jacobiTransform {α : ℝ} (hα : -1 < α) (β : ℝ) {f 
   exact mul_le_mul_of_nonneg_right
     (hM (y, t) ⟨Metric.ball_subset_closedBall hy, (mem_Ioi.mp ht).le, htR⟩) (norm_nonneg _)
 
-/-- **The Paley–Wiener estimate** for the Jacobi transform: for real `α ≥ -1/2` and real `β` with
-`α + β + 1 ≥ 0` (in particular for `α ≥ β ≥ -1/2`), and `f` continuous with support in
-`[-R, R]`, `|𝒥f(λ)| ≤ C e^{R |Im λ|}` for every complex `λ`. -/
+/-- *The Paley–Wiener estimate* for the Jacobi transform: for real $`\alpha \ge -1/2` and real
+{lean}`β` with $`\alpha + \beta + 1 \ge 0` (in particular for $`\alpha \ge \beta \ge -1/2`), and
+{lean}`f` continuous with support in $`[-R, R]`,
+$`|\mathcal{J}f(\lambda)| \le C e^{R |\operatorname{Im} \lambda|}` for every complex $`\lambda`.
+-/
 theorem exists_norm_jacobiTransform_le {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1)
     {f : ℝ → ℂ} (hf : Continuous f) {R : ℝ} (hR : tsupport f ⊆ Icc (-R) R) :
     ∃ C, ∀ lam : ℂ, ‖jacobiTransform α β f lam‖ ≤ C * Real.exp (R * |lam.im|) := by
@@ -334,9 +360,9 @@ theorem exists_norm_jacobiTransform_le {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ 
         gcongr
     _ = _ := mul_comm _ _
 
-/-- On `0 < t ≤ R`, the first-order coefficient of the Jacobi operator times a quantity
-`0 ≤ x ≤ min (M t) M₁` is bounded independently of `t`: the pole `coth t ~ 1/t` is cancelled by
-`x ≤ M t`. -/
+/-- On $`0 < t \le R`, the first-order coefficient of the Jacobi operator times a quantity
+$`0 \le x \le \min(M(t), M_1)` is bounded independently of {lean}`t`: the pole $`\coth t \sim 1/t`
+is cancelled by $`x \le M t`. -/
 private theorem abs_jacobiCoeff_mul_le {α β t R x M M₁ : ℝ} (ht : t ∈ Ioc 0 R) (hx : 0 ≤ x)
     (hxM : x ≤ M * t) (hx₁ : x ≤ M₁) :
     |(2 * α + 1) * Real.coth t + (2 * β + 1) * Real.tanh t| * x ≤
@@ -368,8 +394,8 @@ private theorem abs_jacobiCoeff_mul_le {α β t R x M M₁ : ℝ} (ht : t ∈ Io
         gcongr
         exact (mul_le_of_le_one_left hx (Real.tanh_lt_one t).le).trans hx₁
 
-/-- For a `C²` function `f` with `f'(0) = 0`, the function `L f` is bounded on every interval
-`(0, R]`. -/
+/-- For a $`C^2` function {lean}`f` with $`f'(0) = 0`, the function $`L f` is bounded on every
+interval $`(0, R]`. -/
 private theorem exists_norm_jacobiOperator_le (α β : ℝ) {f : ℝ → ℂ} (hf : ContDiff ℝ 2 f)
     (hf0 : deriv f 0 = 0) (R : ℝ) :
     ∃ B, ∀ t ∈ Ioc 0 R, ‖jacobiOperator α β f t‖ ≤ B := by
@@ -386,9 +412,9 @@ private theorem exists_norm_jacobiOperator_le (α β : ℝ) {f : ℝ → ℂ} (h
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
   exact abs_jacobiCoeff_mul_le ht (norm_nonneg _) (hM t ht') (hM₁ t ht')
 
-/-- For `α > -1`, a compactly supported `C²` function `f` with `f'(0) = 0` and a continuous `g`,
-the function `(L f) g Δ` is integrable on `(0, ∞)`. With `g = φ_λ` this is the integrand of the
-Jacobi transform of `L f`. -/
+/-- For $`\alpha > -1`, a compactly supported $`C^2` function {lean}`f` with $`f'(0) = 0` and a
+continuous {lean}`g`, the function $`(L f) g \Delta` is integrable on $`(0, \infty)`. With
+$`g = \varphi_\lambda` this is the integrand of the Jacobi transform of $`L f`. -/
 theorem integrableOn_jacobiOperator_mul_mul_jacobiWeight {α : ℝ} (hα : -1 < α) (β : ℝ)
     {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hfs : HasCompactSupport f) (hf0 : deriv f 0 = 0)
     (hg : Continuous g) :
@@ -406,8 +432,8 @@ theorem integrableOn_jacobiOperator_mul_mul_jacobiWeight {α : ℝ} (hα : -1 < 
       ((norm_nonneg _).trans (hB t ht))
   · simp [jacobiOperator_ofReal, (hR t ht.le).1, (hR t ht.le).2]
 
-/-- For `α > -1`, a continuous compactly supported `f` and a `C²` function `g` with `g'(0) = 0`, the
-function `f (L g) Δ` is integrable on `(0, ∞)`. -/
+/-- For $`\alpha > -1`, a continuous compactly supported {lean}`f` and a $`C^2` function {lean}`g`
+with $`g'(0) = 0`, the function $`f (L g) \Delta` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_mul_jacobiOperator_mul_jacobiWeight {α : ℝ} (hα : -1 < α) (β : ℝ)
     {f g : ℝ → ℂ} (hf : Continuous f) (hfs : HasCompactSupport f) (hg : ContDiff ℝ 2 g)
     (hg0 : deriv g 0 = 0) :
@@ -421,8 +447,9 @@ theorem integrableOn_mul_jacobiOperator_mul_jacobiWeight {α : ℝ} (hα : -1 < 
   rw [norm_mul]
   exact mul_le_mul (hA t) (hB t ht) (norm_nonneg _) ((norm_nonneg _).trans (hA t))
 
-/-- **Green's identity for the Jacobi operator**: for `C²` functions `f` and `g`, the boundary term
-`Δ (f' g - f g')` has derivative `Δ (L f · g - f · L g)` on `t > 0`. -/
+/-- *Green's identity for the Jacobi operator*: for $`C^2` functions {lean}`f` and {lean}`g`, the
+boundary term $`\Delta (f' g - f g')` has derivative $`\Delta (L f \cdot g - f \cdot L g)` on
+$`t > 0`. -/
 theorem hasDerivAt_jacobiWeight_mul_wronskian (α β : ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f)
     (hg : ContDiff ℝ 2 g) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s => (jacobiWeight α β s : ℂ) * (deriv f s * g s - f s * deriv g s))
@@ -437,7 +464,8 @@ theorem hasDerivAt_jacobiWeight_mul_wronskian (α β : ℝ) {f g : ℝ → ℂ} 
   push_cast
   ring
 
-/-- If `|u(t)| ≤ K t` on `(0, 1]` and `α > -1`, then `Δ(t) u(t) → 0` as `t → 0⁺`. -/
+/-- If $`|u(t)| \le K t` on $`(0, 1]` and $`\alpha > -1`, then $`\Delta(t) u(t) \to 0` as
+$`t \to 0^+`. -/
 private theorem tendsto_jacobiWeight_mul_nhdsGT_zero {α : ℝ} (hα : -1 < α) (β : ℝ) {u : ℝ → ℂ}
     {K : ℝ} (hu : ∀ t ∈ Ioc 0 1, ‖u t‖ ≤ K * t) :
     Tendsto (fun t => (jacobiWeight α β t : ℂ) * u t) (𝓝[>] 0) (𝓝 0) := by
@@ -457,9 +485,9 @@ private theorem tendsto_jacobiWeight_mul_nhdsGT_zero {α : ℝ} (hα : -1 < α) 
         mul_le_mul (hC t ht) (hu t ht) (norm_nonneg _) (hw.le.trans (hC t ht))
     _ = C * K * (t ^ (2 * α + 1) * t) := by ring
 
-/-- For `α > -1` and `C²` functions `f`, `g` with `f'(0) = g'(0) = 0`, the boundary term
-`Δ (f' g - f g')` tends to `0` at `0⁺`: both `f'` and `g'` vanish at `0`, so the bracket is
-`O(t)`, and `t Δ(t) = O(t^{2α+2})`. -/
+/-- For $`\alpha > -1` and $`C^2` functions {lean}`f`, {lean}`g` with $`f'(0) = g'(0) = 0`, the
+boundary term $`\Delta (f' g - f g')` tends to $`0` at $`0^+`: both $`f'` and $`g'` vanish at $`0`,
+so the bracket is $`O(t)`, and $`t \Delta(t) = O(t^{2\alpha+2})`. -/
 private theorem tendsto_jacobiWeight_mul_wronskian_nhdsGT_zero {α : ℝ} (hα : -1 < α) (β : ℝ)
     {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hf0 : deriv f 0 = 0) (hg : ContDiff ℝ 2 g)
     (hg0 : deriv g 0 = 0) :
@@ -482,9 +510,9 @@ private theorem tendsto_jacobiWeight_mul_wronskian_nhdsGT_zero {α : ℝ} (hα :
           (mul_le_mul (hF t ht') (hMg t ht') (norm_nonneg _) ((norm_nonneg _).trans (hF t ht')))
     _ = (Mf * N + F * Mg) * t := by ring
 
-/-- **The Jacobi operator is symmetric** for the measure `Δ(t) dt`: for `α > -1`, a compactly
-supported `C²` function `f` and a `C²` function `g` with `f'(0) = g'(0) = 0`,
-`∫₀^∞ (L f) g Δ dt = ∫₀^∞ f (L g) Δ dt`. -/
+/-- *The Jacobi operator is symmetric* for the measure $`\Delta(t) dt`: for $`\alpha > -1`, a
+compactly supported $`C^2` function {lean}`f` and a $`C^2` function {lean}`g` with
+$`f'(0) = g'(0) = 0`, $`\int_0^\infty (L f) g \Delta \, dt = \int_0^\infty f (L g) \Delta \, dt`. -/
 theorem integral_jacobiOperator_mul_eq_integral_mul_jacobiOperator {α : ℝ} (hα : -1 < α) (β : ℝ)
     {f g : ℝ → ℂ} (hf : ContDiff ℝ 2 f) (hfs : HasCompactSupport f) (hf0 : deriv f 0 = 0)
     (hg : ContDiff ℝ 2 g) (hg0 : deriv g 0 = 0) :
@@ -509,9 +537,10 @@ theorem integral_jacobiOperator_mul_eq_integral_mul_jacobiOperator {α : ℝ} (h
   rw [integral_sub hint₁ hint₂, hW0, sub_zero] at h
   exact sub_eq_zero.mp h
 
-/-- **The Jacobi transform diagonalizes the Jacobi operator**: for `α > -1` and a compactly
-supported `C²` function `f` with `f'(0) = 0` (for instance a smooth even compactly supported
-function), `𝒥(L f)(λ) = -(λ² + ρ²) 𝒥f(λ)` with `ρ = α + β + 1`. -/
+/-- *The Jacobi transform diagonalizes the Jacobi operator*: for $`\alpha > -1` and a compactly
+supported $`C^2` function {lean}`f` with $`f'(0) = 0` (for instance a smooth even compactly
+supported function), $`\mathcal{J}(L f)(\lambda) = -(\lambda^2 + \rho^2) \mathcal{J}f(\lambda)` with
+$`\rho = \alpha + \beta + 1`. -/
 theorem jacobiTransform_jacobiOperator {α : ℝ} (hα : -1 < α) (β : ℝ) {f : ℝ → ℂ}
     (hf : ContDiff ℝ 2 f) (hfs : HasCompactSupport f) (hf0 : deriv f 0 = 0) (lam : ℂ) :
     jacobiTransform α β (jacobiOperator α β f) lam =

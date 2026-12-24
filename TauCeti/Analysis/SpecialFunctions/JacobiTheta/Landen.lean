@@ -12,98 +12,113 @@ import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Watson
 import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landen's transformations of the theta functions
 
-The changes of nome `τ ↦ 2τ` and `τ ↦ 4τ` for Jacobi's theta functions. For all complex `z`
-and `τ` (DLMF 20.7.11–20.7.12, in product form),
+The changes of nome $`\tau \mapsto 2\tau` and $`\tau \mapsto 4\tau` for Jacobi's theta functions.
+For all complex $`z` and $`\tau` (DLMF 20.7.11–20.7.12, in product form),
 
-  `θ₁(z|τ) θ₂(z|τ) = θ₄(0|2τ) θ₁(2z|2τ)`,   `θ₃(z|τ) θ₄(z|τ) = θ₄(0|2τ) θ₄(2z|2τ)`,
-  `2 θ₁(z|2τ) θ₄(z|2τ) = θ₂(0|τ) θ₁(z|τ)`,   `2 θ₂(z|2τ) θ₃(z|2τ) = θ₂(0|τ) θ₂(z|τ)`.
+  $`\theta_1(z|\tau) \theta_2(z|\tau) = \theta_4(0|2\tau) \theta_1(2z|2\tau)`,
+  $`\theta_3(z|\tau) \theta_4(z|\tau) = \theta_4(0|2\tau) \theta_4(2z|2\tau)`,
+  $`2 \theta_1(z|2\tau) \theta_4(z|2\tau) = \theta_2(0|\tau) \theta_1(z|\tau)`,
+  $`2 \theta_2(z|2\tau) \theta_3(z|2\tau) = \theta_2(0|\tau) \theta_2(z|\tau)`.
 
-Dividing by the theta constants, which do not vanish for `0 < τ.im`, gives **Landen's
-transformations of order 2** (DLMF 20.7.15–20.7.19), with `A(τ) = 1/θ₄(0|2τ)`:
+Dividing by the theta constants, which do not vanish for $`0 < \operatorname{Im}(\tau)`, gives
+*Landen's transformations of order 2* (DLMF 20.7.15–20.7.19), with $`A(\tau) = 1/\theta_4(0|2\tau)`:
 
-  `θ₁(2z|2τ) = A θ₁(z|τ) θ₂(z|τ)`,           `θ₂(2z|2τ) = A θ₁(π/4 − z|τ) θ₁(π/4 + z|τ)`,
-  `θ₃(2z|2τ) = A θ₃(π/4 − z|τ) θ₃(π/4 + z|τ)`, `θ₄(2z|2τ) = A θ₃(z|τ) θ₄(z|τ)`,
+  $`\theta_1(2z|2\tau) = A \theta_1(z|\tau) \theta_2(z|\tau)`,
+  $`\theta_2(2z|2\tau) = A \theta_1(\pi/4 - z|\tau) \theta_1(\pi/4 + z|\tau)`,
+  $`\theta_3(2z|2\tau) = A \theta_3(\pi/4 - z|\tau) \theta_3(\pi/4 + z|\tau)`,
+  $`\theta_4(2z|2\tau) = A \theta_3(z|\tau) \theta_4(z|\tau)`,
 
-and, composing two of them, **of order 4** (DLMF 20.7.20–20.7.24), with
-`B(τ) = 1/(θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ))`:
+and, composing two of them, *of order 4* (DLMF 20.7.20–20.7.24), with
+$`B(\tau) = 1/(\theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau))`:
 
-  `θ₁(4z|4τ) = B θ₁(z|τ) θ₁(π/4 − z|τ) θ₁(π/4 + z|τ) θ₂(z|τ)`,
-  `θ₂(4z|4τ) = B θ₂(π/8 − z|τ) θ₂(π/8 + z|τ) θ₂(3π/8 − z|τ) θ₂(3π/8 + z|τ)`,
-  `θ₃(4z|4τ) = B θ₃(π/8 − z|τ) θ₃(π/8 + z|τ) θ₃(3π/8 − z|τ) θ₃(3π/8 + z|τ)`,
-  `θ₄(4z|4τ) = B θ₄(z|τ) θ₄(π/4 − z|τ) θ₄(π/4 + z|τ) θ₃(z|τ)`.
+  $`\theta_1(4z|4\tau) = B \theta_1(z|\tau) \theta_1(\pi/4 - z|\tau) \theta_1(\pi/4 + z|\tau) \theta_2(z|\tau)`,
+  $`\theta_2(4z|4\tau) = B \theta_2(\pi/8 - z|\tau) \theta_2(\pi/8 + z|\tau) \theta_2(3\pi/8 - z|\tau) \theta_2(3\pi/8 + z|\tau)`,
+  $`\theta_3(4z|4\tau) = B \theta_3(\pi/8 - z|\tau) \theta_3(\pi/8 + z|\tau) \theta_3(3\pi/8 - z|\tau) \theta_3(3\pi/8 + z|\tau)`,
+  $`\theta_4(4z|4\tau) = B \theta_4(z|\tau) \theta_4(\pi/4 - z|\tau) \theta_4(\pi/4 + z|\tau) \theta_3(z|\tau)`.
 
-For `τ.im ≤ 0` both sides of each of these identities are the junk value `0`. The factors `A` and
-`B` are written out. Splitting the series of `θ₃` by the parity of its index gives
-`θ₃(π/4|τ) = θ₄(0|4τ)`, so `θ₃(π/4|τ)`, like the other theta constants, does not vanish for
-`0 < τ.im`.
+For $`\operatorname{Im}(\tau) \le 0` both sides of each of these identities are the junk value $`0`.
+The factors $`A` and $`B` are written out. Splitting the series of $`\theta_3` by the parity of its
+index gives $`\theta_3(\pi/4|\tau) = \theta_4(0|4\tau)`, so $`\theta_3(\pi/4|\tau)`, like the other
+theta constants, does not vanish for $`0 < \operatorname{Im}(\tau)`.
 
-The theta constants satisfy the **arithmetic–geometric mean step**
+The theta constants satisfy the *arithmetic–geometric mean step*
 
-  `(θ₃²(0|τ) + θ₄²(0|τ))/2 = θ₃²(0|2τ)`,   `θ₃(0|τ) θ₄(0|τ) = θ₄²(0|2τ)`.
+  $`(\theta_3^2(0|\tau) + \theta_4^2(0|\tau))/2 = \theta_3^2(0|2\tau)`,
+  $`\theta_3(0|\tau) \theta_4(0|\tau) = \theta_4^2(0|2\tau)`.
 
-The geometric-mean half is the product form `θ₃(z|τ) θ₄(z|τ) = θ₄(0|2τ) θ₄(2z|2τ)` at `z = 0`;
-the arithmetic-mean half is Watson's identity for `θ₃(z|τ) θ₃(w|τ)` at `z = w = 0` and at
-`z = w = π/2`, added together. So the AGM iteration on `(θ₃²(0|τ), θ₄²(0|τ))` is the doubling
-`τ ↦ 2τ`; this is the route from the theta constants to the complete elliptic integral
-`K = (π/2) θ₃²(0|τ)`.
+The geometric-mean half is the product form
+$`\theta_3(z|\tau) \theta_4(z|\tau) = \theta_4(0|2\tau) \theta_4(2z|2\tau)` at $`z = 0`; the
+arithmetic-mean half is Watson's identity for $`\theta_3(z|\tau) \theta_3(w|\tau)` at $`z = w = 0`
+and at $`z = w = \pi/2`, added together. So the AGM iteration on
+$`(\theta_3^2(0|\tau), \theta_4^2(0|\tau))` is the doubling $`\tau \mapsto 2\tau`; this is the route
+from the theta constants to the complete elliptic integral $`K = (\pi/2) \theta_3^2(0|\tau)`.
 
-At `τ + ½`, where the nome `e^{iπτ}` becomes `i e^{iπτ}`, the product forms give the **eta form**
-(a corrected form of DLMF 20.7.34): for `0 < τ.im`,
+At $`\tau + \tfrac{1}{2}`, where the nome $`e^{i\pi\tau}` becomes $`i e^{i\pi\tau}`, the product
+forms give the *eta form* (a corrected form of DLMF 20.7.34): for $`0 < \operatorname{Im}(\tau)`,
 
-  `θ₁(z|2τ) θ₃(z|2τ)/θ₁(z|τ + ½) = θ₂(z|2τ) θ₄(z|2τ)/θ₂(z|τ + ½) = e^{−iπ/8} η(τ) η(4τ)/η(2τ)`
+  $`\theta_1(z|2\tau) \theta_3(z|2\tau)/\theta_1(z|\tau + \tfrac{1}{2}) = \theta_2(z|2\tau) \theta_4(z|2\tau)/\theta_2(z|\tau + \tfrac{1}{2}) = e^{-i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`
 
-where the denominators do not vanish, with Mathlib's Dedekind eta function `η`. The constant is
-`θ₂(0|τ + ½)/(2 e^{iπ/4})`, and the product formula for `θ₂(0|τ + ½)` together with Euler's identity
-`∏_{n ≥ 1} (1 + qⁿ) ∏_{n ≥ 0} (1 - q^{2n+1}) = 1` identifies it with the eta quotient. Its square
-is `e^{−iπ/4} θ₂(0|2τ) θ₄(0|2τ)/2`. DLMF prints the principal square root of this square, which is
-not the eta quotient on all of the upper half-plane.
+where the denominators do not vanish, with Mathlib's Dedekind eta function $`\eta`. The constant is
+$`\theta_2(0|\tau + \tfrac{1}{2})/(2 e^{i\pi/4})`, and the product formula for
+$`\theta_2(0|\tau + \tfrac{1}{2})` together with Euler's identity
+$`\prod_{n \ge 1} (1 + q^n) \prod_{n \ge 0} (1 - q^{2n+1}) = 1` identifies it with the eta quotient.
+Its square is $`e^{-i\pi/4} \theta_2(0|2\tau) \theta_4(0|2\tau)/2`. DLMF prints the principal square
+root of this square, which is not the eta quotient on all of the upper half-plane.
 
-All of the identities between `τ` and `2τ` follow from Watson's identities between `τ` and `2τ`
-(`TauCeti.jacobiThetaThree_mul_jacobiThetaThree`, `TauCeti.jacobiThetaOne_mul_jacobiThetaOne`,
-`TauCeti.jacobiThetaTwo_mul_jacobiThetaTwo`) at half-period-related arguments, for instance
-`w = z + π/2`, where `θ₂(π/2|2τ) = 0`.
+All of the identities between $`\tau` and $`2\tau` follow from Watson's identities between $`\tau`
+and $`2\tau` ({name}`TauCeti.jacobiThetaThree_mul_jacobiThetaThree`,
+{name}`TauCeti.jacobiThetaOne_mul_jacobiThetaOne`,
+{name}`TauCeti.jacobiThetaTwo_mul_jacobiThetaTwo`) at half-period-related arguments, for instance
+$`w = z + \pi/2`, where $`\theta_2(\pi/2|2\tau) = 0`.
 
 ## Main results
 
-* `TauCeti.jacobiThetaOne_mul_jacobiThetaTwo`, `TauCeti.jacobiThetaThree_mul_jacobiThetaFour`,
-  `TauCeti.two_mul_jacobiThetaOne_mul_jacobiThetaFour`,
-  `TauCeti.two_mul_jacobiThetaTwo_mul_jacobiThetaThree`: the product forms of DLMF 20.7.11–20.7.12;
-  `TauCeti.jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add`,
-  `TauCeti.jacobiThetaThree_pi_div_four_sub_mul_jacobiThetaThree_pi_div_four_add`: those of
+* {forward}`TauCeti.jacobiThetaOne_mul_jacobiThetaTwo`,
+  {forward}`TauCeti.jacobiThetaThree_mul_jacobiThetaFour`,
+  {forward}`TauCeti.two_mul_jacobiThetaOne_mul_jacobiThetaFour`,
+  {forward}`TauCeti.two_mul_jacobiThetaTwo_mul_jacobiThetaThree`: the product forms of DLMF
+  20.7.11–20.7.12;
+  {forward}`TauCeti.jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add`,
+  {forward}`TauCeti.jacobiThetaThree_pi_div_four_sub_mul_jacobiThetaThree_pi_div_four_add`: those of
   DLMF 20.7.17–20.7.18.
-* `TauCeti.jacobiThetaOne_mul_jacobiThetaTwo_div`, …: the quotient forms of DLMF 20.7.11–20.7.12,
-  where the denominator does not vanish.
-* `TauCeti.jacobiThetaOne_two_mul_two_mul`, …: Landen's transformations of order 2.
-* `TauCeti.jacobiThetaOne_four_mul_four_mul`, …: Landen's transformations of order 4.
-* `TauCeti.jacobiThetaThree_eq_jacobiThetaThree_add_jacobiThetaTwo`:
-  `θ₃(z|τ) = θ₃(2z|4τ) + θ₂(2z|4τ)`; `TauCeti.jacobiThetaThree_pi_div_four`:
-  `θ₃(π/4|τ) = θ₄(0|4τ)`.
-* `TauCeti.jacobiThetaThree_zero_sq_add_jacobiThetaFour_zero_sq`,
-  `TauCeti.jacobiThetaThree_zero_mul_jacobiThetaFour_zero`: the AGM step.
-* `TauCeti.jacobiThetaTwo_zero_add_one_div_two_eq_eta`: `θ₂(0|τ + ½) = 2 e^{iπ/8} η(τ) η(4τ)/η(2τ)`.
-* `TauCeti.jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta`,
-  `TauCeti.jacobiThetaTwo_mul_jacobiThetaFour_div_eq_eta`: the eta form, and
-  `TauCeti.jacobiThetaTwo_zero_mul_jacobiThetaFour_zero_eq_eta`: its square.
+* {forward}`TauCeti.jacobiThetaOne_mul_jacobiThetaTwo_div`, …: the quotient forms of DLMF
+  20.7.11–20.7.12, where the denominator does not vanish.
+* {forward}`TauCeti.jacobiThetaOne_two_mul_two_mul`, …: Landen's transformations of order 2.
+* {forward}`TauCeti.jacobiThetaOne_four_mul_four_mul`, …: Landen's transformations of order 4.
+* {forward}`TauCeti.jacobiThetaThree_eq_jacobiThetaThree_add_jacobiThetaTwo`:
+  $`\theta_3(z|\tau) = \theta_3(2z|4\tau) + \theta_2(2z|4\tau)`;
+  {forward}`TauCeti.jacobiThetaThree_pi_div_four`: $`\theta_3(\pi/4|\tau) = \theta_4(0|4\tau)`.
+* {forward}`TauCeti.jacobiThetaThree_zero_sq_add_jacobiThetaFour_zero_sq`,
+  {forward}`TauCeti.jacobiThetaThree_zero_mul_jacobiThetaFour_zero`: the AGM step.
+* {forward}`TauCeti.jacobiThetaTwo_zero_add_one_div_two_eq_eta`:
+  $`\theta_2(0|\tau + \tfrac{1}{2}) = 2 e^{i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`.
+* {forward}`TauCeti.jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta`,
+  {forward}`TauCeti.jacobiThetaTwo_mul_jacobiThetaFour_div_eq_eta`: the eta form, and
+  {forward}`TauCeti.jacobiThetaTwo_zero_mul_jacobiThetaFour_zero_eq_eta`: its square.
 
-The statements of order 2 and 4 and their proofs are adapted from `jacobiThetaOneTau_landen`, …,
-`jacobiThetaFourTau_landen_four`, `jacobiTheta_reduction_two_mul`,
-`jacobiTheta_reduction_two_tau` and `jacobiThetaThreeTau_eq_four_mul_tau` in
-`DLMF/Theta/Identities/AdditionAndLanden.lean` of B. Braams' lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0).
+The statements of order 2 and 4 and their proofs are adapted from the source's order-2 Landen lemma
+for $`\theta_1`, …, its order-4 Landen lemma for $`\theta_4`, its reduction lemma for a doubled
+argument, its reduction lemma for a doubled $`\tau` and its lemma
+$`\theta_3(z|\tau) = \theta_3(2z|4\tau) + \theta_2(2z|4\tau)` in the
+file DLMF/Theta/Identities/AdditionAndLanden.lean of B. Braams' lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0).
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §21.52, pp. 476–477.
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer, 1989, §1.8, (1.8.1)–(1.8.15),
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §21.52, pp. 476–477.
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer, 1989, §1.8, (1.8.1)–(1.8.15),
   pp. 17–18, and Ch. 1, Ex. 21, p. 23.
-* J. V. Armitage, W. F. Eberlein, *Elliptic Functions*, Cambridge University Press, 2006, §4.8,
+* J. V. Armitage, W. F. Eberlein, _Elliptic Functions_, Cambridge University Press, 2006, §4.8,
   (4.56)–(4.57), pp. 99–100.
-* NIST *Digital Library of Mathematical Functions*, §20.7(iv) and §20.7(vi),
-  <https://dlmf.nist.gov/20.7>.
+* NIST _Digital Library of Mathematical Functions_, §20.7(iv) and §20.7(vi),
+  {url}`https://dlmf.nist.gov/20.7`.
 -/
 
 public section
@@ -115,7 +130,8 @@ namespace TauCeti
 
 /-! ### Product forms -/
 
-/-- `θ₁(z|τ) θ₂(z|τ) = θ₄(0|2τ) θ₁(2z|2τ)` for all `z`, `τ` (DLMF 20.7.11). -/
+/-- $`\theta_1(z|\tau) \theta_2(z|\tau) = \theta_4(0|2\tau) \theta_1(2z|2\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.11). -/
 theorem jacobiThetaOne_mul_jacobiThetaTwo (z τ : ℂ) :
     jacobiThetaOne z τ * jacobiThetaTwo z τ =
       jacobiThetaFour 0 (2 * τ) * jacobiThetaOne (2 * z) (2 * τ) := by
@@ -125,7 +141,8 @@ theorem jacobiThetaOne_mul_jacobiThetaTwo (z τ : ℂ) :
     jacobiThetaTwo_pi_div_two, jacobiThetaThree_pi_div_two, jacobiThetaTwo_add_pi_div_two] at h
   linear_combination h
 
-/-- `θ₃(z|τ) θ₄(z|τ) = θ₄(0|2τ) θ₄(2z|2τ)` for all `z`, `τ` (DLMF 20.7.11). -/
+/-- $`\theta_3(z|\tau) \theta_4(z|\tau) = \theta_4(0|2\tau) \theta_4(2z|2\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.11). -/
 theorem jacobiThetaThree_mul_jacobiThetaFour (z τ : ℂ) :
     jacobiThetaThree z τ * jacobiThetaFour z τ =
       jacobiThetaFour 0 (2 * τ) * jacobiThetaFour (2 * z) (2 * τ) := by
@@ -135,7 +152,8 @@ theorem jacobiThetaThree_mul_jacobiThetaFour (z τ : ℂ) :
     jacobiThetaTwo_pi_div_two, jacobiThetaThree_pi_div_two, jacobiThetaThree_add_pi_div_two] at h
   linear_combination h
 
-/-- `2 θ₁(z|2τ) θ₄(z|2τ) = θ₂(0|τ) θ₁(z|τ)` for all `z`, `τ` (DLMF 20.7.12). -/
+/-- $`2 \theta_1(z|2\tau) \theta_4(z|2\tau) = \theta_2(0|\tau) \theta_1(z|\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.12). -/
 theorem two_mul_jacobiThetaOne_mul_jacobiThetaFour (z τ : ℂ) :
     2 * (jacobiThetaOne z (2 * τ) * jacobiThetaFour z (2 * τ)) =
       jacobiThetaTwo 0 τ * jacobiThetaOne z τ := by
@@ -144,7 +162,8 @@ theorem two_mul_jacobiThetaOne_mul_jacobiThetaFour (z τ : ℂ) :
     jacobiThetaThree_add_pi_div_two] at h
   linear_combination h
 
-/-- `2 θ₂(z|2τ) θ₃(z|2τ) = θ₂(0|τ) θ₂(z|τ)` for all `z`, `τ` (DLMF 20.7.12). -/
+/-- $`2 \theta_2(z|2\tau) \theta_3(z|2\tau) = \theta_2(0|\tau) \theta_2(z|\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.12). -/
 theorem two_mul_jacobiThetaTwo_mul_jacobiThetaThree (z τ : ℂ) :
     2 * (jacobiThetaTwo z (2 * τ) * jacobiThetaThree z (2 * τ)) =
       jacobiThetaTwo 0 τ * jacobiThetaTwo z τ := by
@@ -152,8 +171,8 @@ theorem two_mul_jacobiThetaTwo_mul_jacobiThetaThree (z τ : ℂ) :
   rw [add_zero, sub_zero] at h
   linear_combination -h
 
-/-- `θ₁(π/4 − z|τ) θ₁(π/4 + z|τ) = θ₄(0|2τ) θ₂(2z|2τ)` for all `z`, `τ` (DLMF 20.7.17, in product
-form). -/
+/-- $`\theta_1(\pi/4 - z|\tau) \theta_1(\pi/4 + z|\tau) = \theta_4(0|2\tau) \theta_2(2z|2\tau)` for
+all {lean}`z`, {lean}`τ` (DLMF 20.7.17, in product form). -/
 theorem jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add (z τ : ℂ) :
     jacobiThetaOne (π / 4 - z) τ * jacobiThetaOne (π / 4 + z) τ =
       jacobiThetaFour 0 (2 * τ) * jacobiThetaTwo (2 * z) (2 * τ) := by
@@ -163,8 +182,8 @@ theorem jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add (z τ 
     jacobiThetaThree_pi_div_two] at h
   linear_combination h
 
-/-- `θ₃(π/4 − z|τ) θ₃(π/4 + z|τ) = θ₄(0|2τ) θ₃(2z|2τ)` for all `z`, `τ` (DLMF 20.7.18, in product
-form). -/
+/-- $`\theta_3(\pi/4 - z|\tau) \theta_3(\pi/4 + z|\tau) = \theta_4(0|2\tau) \theta_3(2z|2\tau)` for
+all {lean}`z`, {lean}`τ` (DLMF 20.7.18, in product form). -/
 theorem jacobiThetaThree_pi_div_four_sub_mul_jacobiThetaThree_pi_div_four_add (z τ : ℂ) :
     jacobiThetaThree (π / 4 - z) τ * jacobiThetaThree (π / 4 + z) τ =
       jacobiThetaFour 0 (2 * τ) * jacobiThetaThree (2 * z) (2 * τ) := by
@@ -176,31 +195,31 @@ theorem jacobiThetaThree_pi_div_four_sub_mul_jacobiThetaThree_pi_div_four_add (z
 
 /-! ### Quotient forms -/
 
-/-- `θ₁(z|τ) θ₂(z|τ) / θ₁(2z|2τ) = θ₄(0|2τ)` where the denominator does not vanish
-(DLMF 20.7.11). -/
+/-- $`\theta_1(z|\tau) \theta_2(z|\tau) / \theta_1(2z|2\tau) = \theta_4(0|2\tau)` where the
+denominator does not vanish (DLMF 20.7.11). -/
 theorem jacobiThetaOne_mul_jacobiThetaTwo_div {z τ : ℂ} (h : jacobiThetaOne (2 * z) (2 * τ) ≠ 0) :
     jacobiThetaOne z τ * jacobiThetaTwo z τ / jacobiThetaOne (2 * z) (2 * τ) =
       jacobiThetaFour 0 (2 * τ) := by
   rw [div_eq_iff h, jacobiThetaOne_mul_jacobiThetaTwo]
 
-/-- `θ₃(z|τ) θ₄(z|τ) / θ₄(2z|2τ) = θ₄(0|2τ)` where the denominator does not vanish
-(DLMF 20.7.11). -/
+/-- $`\theta_3(z|\tau) \theta_4(z|\tau) / \theta_4(2z|2\tau) = \theta_4(0|2\tau)` where the
+denominator does not vanish (DLMF 20.7.11). -/
 theorem jacobiThetaThree_mul_jacobiThetaFour_div {z τ : ℂ}
     (h : jacobiThetaFour (2 * z) (2 * τ) ≠ 0) :
     jacobiThetaThree z τ * jacobiThetaFour z τ / jacobiThetaFour (2 * z) (2 * τ) =
       jacobiThetaFour 0 (2 * τ) := by
   rw [div_eq_iff h, jacobiThetaThree_mul_jacobiThetaFour]
 
-/-- `θ₁(z|2τ) θ₄(z|2τ) / θ₁(z|τ) = θ₂(0|τ)/2` where the denominator does not vanish
-(DLMF 20.7.12). -/
+/-- $`\theta_1(z|2\tau) \theta_4(z|2\tau) / \theta_1(z|\tau) = \theta_2(0|\tau)/2` where the
+denominator does not vanish (DLMF 20.7.12). -/
 theorem jacobiThetaOne_mul_jacobiThetaFour_div {z τ : ℂ} (h : jacobiThetaOne z τ ≠ 0) :
     jacobiThetaOne z (2 * τ) * jacobiThetaFour z (2 * τ) / jacobiThetaOne z τ =
       jacobiThetaTwo 0 τ / 2 := by
   rw [div_eq_iff h]
   linear_combination two_mul_jacobiThetaOne_mul_jacobiThetaFour z τ / 2
 
-/-- `θ₂(z|2τ) θ₃(z|2τ) / θ₂(z|τ) = θ₂(0|τ)/2` where the denominator does not vanish
-(DLMF 20.7.12). -/
+/-- $`\theta_2(z|2\tau) \theta_3(z|2\tau) / \theta_2(z|\tau) = \theta_2(0|\tau)/2` where the
+denominator does not vanish (DLMF 20.7.12). -/
 theorem jacobiThetaTwo_mul_jacobiThetaThree_div {z τ : ℂ} (h : jacobiThetaTwo z τ ≠ 0) :
     jacobiThetaTwo z (2 * τ) * jacobiThetaThree z (2 * τ) / jacobiThetaTwo z τ =
       jacobiThetaTwo 0 τ / 2 := by
@@ -209,9 +228,9 @@ theorem jacobiThetaTwo_mul_jacobiThetaThree_div {z τ : ℂ} (h : jacobiThetaTwo
 
 /-! ### Landen's transformations of order 2 -/
 
-/-- A theta function `f` at `2τ` equals a product `P` at `τ` divided by `θ₄(0|2τ)` as soon as
-`θ₄(0|2τ)` times it is `P`: for `0 < τ.im` the theta constant does not vanish, and otherwise
-both sides are `0`. -/
+/-- A theta function {lean}`f` at $`2\tau` equals a product {lean}`P` at {lean}`τ` divided by
+$`\theta_4(0|2\tau)` as soon as $`\theta_4(0|2\tau)` times it is {lean}`P`: for {lean}`0 < τ.im` the
+theta constant does not vanish, and otherwise both sides are $`0`. -/
 private theorem eq_div_jacobiThetaFour_zero_two_mul {f P τ : ℂ} (hf : (2 * τ).im ≤ 0 → f = 0)
     (hP : τ.im ≤ 0 → P = 0) (h : jacobiThetaFour 0 (2 * τ) * f = P) :
     f = P / jacobiThetaFour 0 (2 * τ) := by
@@ -219,8 +238,9 @@ private theorem eq_div_jacobiThetaFour_zero_two_mul {f P τ : ℂ} (hf : (2 * τ
   · rw [hf (by simpa [mul_nonpos_iff_pos_imp_nonpos] using hτ), hP hτ, zero_div]
   · rw [eq_div_iff (jacobiThetaFour_zero_ne_zero (by simpa using hτ)), ← h, mul_comm]
 
-/-- **Landen's transformation** of order 2 for `θ₁`: `θ₁(2z|2τ) = θ₁(z|τ) θ₂(z|τ)/θ₄(0|2τ)` for
-all `z`, `τ` (DLMF 20.7.16). -/
+/-- *Landen's transformation* of order 2 for $`\theta_1`:
+$`\theta_1(2z|2\tau) = \theta_1(z|\tau) \theta_2(z|\tau)/\theta_4(0|2\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.16). -/
 theorem jacobiThetaOne_two_mul_two_mul (z τ : ℂ) :
     jacobiThetaOne (2 * z) (2 * τ) =
       jacobiThetaOne z τ * jacobiThetaTwo z τ / jacobiThetaFour 0 (2 * τ) :=
@@ -228,8 +248,9 @@ theorem jacobiThetaOne_two_mul_two_mul (z τ : ℂ) :
     (fun hτ => by rw [jacobiThetaOne_undef _ hτ, zero_mul])
     (jacobiThetaOne_mul_jacobiThetaTwo z τ).symm
 
-/-- **Landen's transformation** of order 2 for `θ₂`:
-`θ₂(2z|2τ) = θ₁(π/4 − z|τ) θ₁(π/4 + z|τ)/θ₄(0|2τ)` for all `z`, `τ` (DLMF 20.7.17). -/
+/-- *Landen's transformation* of order 2 for $`\theta_2`:
+$`\theta_2(2z|2\tau) = \theta_1(\pi/4 - z|\tau) \theta_1(\pi/4 + z|\tau)/\theta_4(0|2\tau)` for all
+{lean}`z`, {lean}`τ` (DLMF 20.7.17). -/
 theorem jacobiThetaTwo_two_mul_two_mul (z τ : ℂ) :
     jacobiThetaTwo (2 * z) (2 * τ) =
       jacobiThetaOne (π / 4 - z) τ * jacobiThetaOne (π / 4 + z) τ / jacobiThetaFour 0 (2 * τ) :=
@@ -237,8 +258,9 @@ theorem jacobiThetaTwo_two_mul_two_mul (z τ : ℂ) :
     (fun hτ => by rw [jacobiThetaOne_undef _ hτ, zero_mul])
     (jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add z τ).symm
 
-/-- **Landen's transformation** of order 2 for `θ₃`:
-`θ₃(2z|2τ) = θ₃(π/4 − z|τ) θ₃(π/4 + z|τ)/θ₄(0|2τ)` for all `z`, `τ` (DLMF 20.7.18). -/
+/-- *Landen's transformation* of order 2 for $`\theta_3`:
+$`\theta_3(2z|2\tau) = \theta_3(\pi/4 - z|\tau) \theta_3(\pi/4 + z|\tau)/\theta_4(0|2\tau)` for all
+{lean}`z`, {lean}`τ` (DLMF 20.7.18). -/
 theorem jacobiThetaThree_two_mul_two_mul (z τ : ℂ) :
     jacobiThetaThree (2 * z) (2 * τ) =
       jacobiThetaThree (π / 4 - z) τ * jacobiThetaThree (π / 4 + z) τ /
@@ -247,8 +269,9 @@ theorem jacobiThetaThree_two_mul_two_mul (z τ : ℂ) :
     (fun hτ => by rw [jacobiThetaThree_undef _ hτ, zero_mul])
     (jacobiThetaThree_pi_div_four_sub_mul_jacobiThetaThree_pi_div_four_add z τ).symm
 
-/-- **Landen's transformation** of order 2 for `θ₄`: `θ₄(2z|2τ) = θ₃(z|τ) θ₄(z|τ)/θ₄(0|2τ)` for
-all `z`, `τ` (DLMF 20.7.19). -/
+/-- *Landen's transformation* of order 2 for $`\theta_4`:
+$`\theta_4(2z|2\tau) = \theta_3(z|\tau) \theta_4(z|\tau)/\theta_4(0|2\tau)` for all {lean}`z`,
+{lean}`τ` (DLMF 20.7.19). -/
 theorem jacobiThetaFour_two_mul_two_mul (z τ : ℂ) :
     jacobiThetaFour (2 * z) (2 * τ) =
       jacobiThetaThree z τ * jacobiThetaFour z τ / jacobiThetaFour 0 (2 * τ) :=
@@ -258,12 +281,14 @@ theorem jacobiThetaFour_two_mul_two_mul (z τ : ℂ) :
 
 /-! ### The AGM step -/
 
-/-- `θ₃(0|τ) θ₄(0|τ) = θ₄²(0|2τ)` for all `τ`: the geometric-mean half of the AGM step. -/
+/-- $`\theta_3(0|\tau) \theta_4(0|\tau) = \theta_4^2(0|2\tau)` for all {lean}`τ`: the geometric-mean
+half of the AGM step. -/
 theorem jacobiThetaThree_zero_mul_jacobiThetaFour_zero (τ : ℂ) :
     jacobiThetaThree 0 τ * jacobiThetaFour 0 τ = jacobiThetaFour 0 (2 * τ) ^ 2 := by
   rw [jacobiThetaThree_mul_jacobiThetaFour, mul_zero, sq]
 
-/-- `θ₃²(0|τ) + θ₄²(0|τ) = 2 θ₃²(0|2τ)` for all `τ`: the arithmetic-mean half of the AGM step. -/
+/-- $`\theta_3^2(0|\tau) + \theta_4^2(0|\tau) = 2 \theta_3^2(0|2\tau)` for all {lean}`τ`: the
+arithmetic-mean half of the AGM step. -/
 theorem jacobiThetaThree_zero_sq_add_jacobiThetaFour_zero_sq (τ : ℂ) :
     jacobiThetaThree 0 τ ^ 2 + jacobiThetaFour 0 τ ^ 2 = 2 * jacobiThetaThree 0 (2 * τ) ^ 2 := by
   -- Watson's identity for `θ₃θ₃` at `z = w = 0` and at `z = w = π/2`
@@ -278,8 +303,8 @@ theorem jacobiThetaThree_zero_sq_add_jacobiThetaFour_zero_sq (τ : ℂ) :
 
 /-! ### The factor of order 4 -/
 
-/-- `θ₃(z|τ) = θ₃(2z|4τ) + θ₂(2z|4τ)` for all `z`, `τ`: the terms of even and of odd index in the
-bilateral series of `θ₃`. -/
+/-- $`\theta_3(z|\tau) = \theta_3(2z|4\tau) + \theta_2(2z|4\tau)` for all {lean}`z`, {lean}`τ`: the
+terms of even and of odd index in the bilateral series of $`\theta_3`. -/
 theorem jacobiThetaThree_eq_jacobiThetaThree_add_jacobiThetaTwo (z τ : ℂ) :
     jacobiThetaThree z τ = jacobiThetaThree (2 * z) (4 * τ) + jacobiThetaTwo (2 * z) (4 * τ) := by
   rcases le_or_gt τ.im 0 with hτ | hτ
@@ -309,14 +334,14 @@ theorem jacobiThetaThree_eq_jacobiThetaThree_add_jacobiThetaTwo (z τ : ℂ) :
   · simp [even_iff_exists_two_mul]
   · simp [odd_iff_exists_bit1, eq_comm]
 
-/-- `θ₃(π/4|τ) = θ₄(0|4τ)` for all `τ`. -/
+/-- $`\theta_3(\pi/4|\tau) = \theta_4(0|4\tau)` for all {lean}`τ`. -/
 theorem jacobiThetaThree_pi_div_four (τ : ℂ) :
     jacobiThetaThree (π / 4) τ = jacobiThetaFour 0 (4 * τ) := by
   rw [jacobiThetaThree_eq_jacobiThetaThree_add_jacobiThetaTwo,
     show 2 * (π / 4 : ℂ) = π / 2 by ring, jacobiThetaThree_pi_div_two, jacobiThetaTwo_pi_div_two,
     add_zero]
 
-/-- `θ₃(π/4|τ) ≠ 0` for `0 < τ.im`. -/
+/-- $`\theta_3(\pi/4|\tau) \ne 0` for {lean}`0 < τ.im`. -/
 theorem jacobiThetaThree_pi_div_four_ne_zero {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaThree (π / 4) τ ≠ 0 := by
   rw [jacobiThetaThree_pi_div_four]
@@ -324,10 +349,11 @@ theorem jacobiThetaThree_pi_div_four_ne_zero {τ : ℂ} (hτ : 0 < τ.im) :
 
 /-! ### Landen's transformations of order 4 -/
 
-/-- A theta function at `4z|4τ` equals a product `P` at `τ` divided by `B(τ)⁻¹`, as soon as
-`θ₄(0|4τ) θ₄²(0|2τ)` times it is `P`: by the AGM step and `θ₃(π/4|τ) = θ₄(0|4τ)` this factor is
-`B(τ)⁻¹ = θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ)`, which does not vanish for `0 < τ.im`, and otherwise both
-sides are `0`. -/
+/-- A theta function at $`4z|4\tau` equals a product {lean}`P` at {lean}`τ` divided by
+$`B(\tau)^{-1}`, as soon as $`\theta_4(0|4\tau) \theta_4^2(0|2\tau)` times it is {lean}`P`: by the
+AGM step and $`\theta_3(\pi/4|\tau) = \theta_4(0|4\tau)` this factor is
+$`B(\tau)^{-1} = \theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau)`, which does not vanish for
+{lean}`0 < τ.im`, and otherwise both sides are $`0`. -/
 private theorem eq_div_landenFactor {f P τ : ℂ} (hf : (4 * τ).im ≤ 0 → f = 0)
     (hP : τ.im ≤ 0 → P = 0)
     (h : jacobiThetaFour 0 (4 * τ) * jacobiThetaFour 0 (2 * τ) ^ 2 * f = P) :
@@ -339,8 +365,10 @@ private theorem eq_div_landenFactor {f P τ : ℂ} (hf : (4 * τ).im ≤ 0 → f
       jacobiThetaThree_zero_mul_jacobiThetaFour_zero, jacobiThetaThree_pi_div_four]
     ring
 
-/-- **Landen's transformation** of order 4 for `θ₁`: for all `z`, `τ` (DLMF 20.7.21),
-`θ₁(4z|4τ) = θ₁(z|τ) θ₁(π/4 − z|τ) θ₁(π/4 + z|τ) θ₂(z|τ) / (θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ))`. -/
+/-- *Landen's transformation* of order 4 for $`\theta_1`: for all {lean}`z`, {lean}`τ` (DLMF
+20.7.21),
+$`\theta_1(4z|4\tau) = \theta_1(z|\tau) \theta_1(\pi/4 - z|\tau) \theta_1(\pi/4 + z|\tau) \theta_2(z|\tau) / (\theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau))`.
+-/
 theorem jacobiThetaOne_four_mul_four_mul (z τ : ℂ) :
     jacobiThetaOne (4 * z) (4 * τ) =
       jacobiThetaOne z τ * jacobiThetaOne (π / 4 - z) τ * jacobiThetaOne (π / 4 + z) τ *
@@ -356,9 +384,10 @@ theorem jacobiThetaOne_four_mul_four_mul (z τ : ℂ) :
     (jacobiThetaOne z τ * jacobiThetaTwo z τ) *
       jacobiThetaOne_pi_div_four_sub_mul_jacobiThetaOne_pi_div_four_add z τ
 
-/-- **Landen's transformation** of order 4 for `θ₂`: for all `z`, `τ` (DLMF 20.7.22),
-`θ₂(4z|4τ) = θ₂(π/8 − z|τ) θ₂(π/8 + z|τ) θ₂(3π/8 − z|τ) θ₂(3π/8 + z|τ) /`
-`(θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ))`. -/
+/-- *Landen's transformation* of order 4 for $`\theta_2`: for all {lean}`z`, {lean}`τ` (DLMF
+20.7.22),
+$`\theta_2(4z|4\tau) = \theta_2(\pi/8 - z|\tau) \theta_2(\pi/8 + z|\tau) \theta_2(3\pi/8 - z|\tau) \theta_2(3\pi/8 + z|\tau) /`
+$`(\theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau))`. -/
 theorem jacobiThetaTwo_four_mul_four_mul (z τ : ℂ) :
     jacobiThetaTwo (4 * z) (4 * τ) =
       jacobiThetaTwo (π / 8 - z) τ * jacobiThetaTwo (π / 8 + z) τ *
@@ -380,9 +409,10 @@ theorem jacobiThetaTwo_four_mul_four_mul (z τ : ℂ) :
     (-(jacobiThetaFour 0 (2 * τ) * jacobiThetaOne (π / 4 + 2 * z) (2 * τ))) * hm -
     (jacobiThetaOne (π / 8 - z) τ * jacobiThetaTwo (π / 8 - z) τ) * hp
 
-/-- **Landen's transformation** of order 4 for `θ₃`: for all `z`, `τ` (DLMF 20.7.23),
-`θ₃(4z|4τ) = θ₃(π/8 − z|τ) θ₃(π/8 + z|τ) θ₃(3π/8 − z|τ) θ₃(3π/8 + z|τ) /`
-`(θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ))`. -/
+/-- *Landen's transformation* of order 4 for $`\theta_3`: for all {lean}`z`, {lean}`τ` (DLMF
+20.7.23),
+$`\theta_3(4z|4\tau) = \theta_3(\pi/8 - z|\tau) \theta_3(\pi/8 + z|\tau) \theta_3(3\pi/8 - z|\tau) \theta_3(3\pi/8 + z|\tau) /`
+$`(\theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau))`. -/
 theorem jacobiThetaThree_four_mul_four_mul (z τ : ℂ) :
     jacobiThetaThree (4 * z) (4 * τ) =
       jacobiThetaThree (π / 8 - z) τ * jacobiThetaThree (π / 8 + z) τ *
@@ -408,8 +438,10 @@ theorem jacobiThetaThree_four_mul_four_mul (z τ : ℂ) :
     (-(jacobiThetaFour 0 (2 * τ) * jacobiThetaThree (π / 4 - 2 * z) (2 * τ))) * hm -
     (jacobiThetaThree (π / 8 - z) τ * jacobiThetaFour (π / 8 - z) τ) * hp
 
-/-- **Landen's transformation** of order 4 for `θ₄`: for all `z`, `τ` (DLMF 20.7.24),
-`θ₄(4z|4τ) = θ₄(z|τ) θ₄(π/4 − z|τ) θ₄(π/4 + z|τ) θ₃(z|τ) / (θ₃(0|τ) θ₄(0|τ) θ₃(π/4|τ))`. -/
+/-- *Landen's transformation* of order 4 for $`\theta_4`: for all {lean}`z`, {lean}`τ` (DLMF
+20.7.24),
+$`\theta_4(4z|4\tau) = \theta_4(z|\tau) \theta_4(\pi/4 - z|\tau) \theta_4(\pi/4 + z|\tau) \theta_3(z|\tau) / (\theta_3(0|\tau) \theta_4(0|\tau) \theta_3(\pi/4|\tau))`.
+-/
 theorem jacobiThetaFour_four_mul_four_mul (z τ : ℂ) :
     jacobiThetaFour (4 * z) (4 * τ) =
       jacobiThetaFour z τ * jacobiThetaFour (π / 4 - z) τ * jacobiThetaFour (π / 4 + z) τ *
@@ -429,8 +461,9 @@ theorem jacobiThetaFour_four_mul_four_mul (z τ : ℂ) :
 
 /-! ### The eta form -/
 
-/-- The theta constant `θ₂(0|τ + ½)` as an eta quotient: for `0 < τ.im`,
-`θ₂(0|τ + ½) = 2 e^{iπ/8} η(τ) η(4τ)/η(2τ)`, with Mathlib's Dedekind eta function. -/
+/-- The theta constant $`\theta_2(0|\tau + \tfrac{1}{2})` as an eta quotient: for {lean}`0 < τ.im`,
+$`\theta_2(0|\tau + \tfrac{1}{2}) = 2 e^{i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`, with Mathlib's
+Dedekind eta function. -/
 theorem jacobiThetaTwo_zero_add_one_div_two_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo 0 (τ + 1 / 2) = 2 * cexp (π * I / 8) * (η τ * η (4 * τ) / η (2 * τ)) := by
   set Q := cexp (2 * π * I * τ) with hQdef
@@ -474,8 +507,9 @@ theorem jacobiThetaTwo_zero_add_one_div_two_eq_eta {τ : ℂ} (hτ : 0 < τ.im) 
   linear_combination (2 * cexp (π * I / 8) * (cexp (2 * π * I * τ / 24) *
     cexp (π * I * (2 * τ) / 12))) * hprod
 
-/-- `θ₂(0|τ + ½) = 2 e^{iπ/4} · e^{−iπ/8} η(τ) η(4τ)/η(2τ)`, the form in which the constant of the
-eta form appears. -/
+/--
+$`\theta_2(0|\tau + \tfrac{1}{2}) = 2 e^{i\pi/4} \cdot e^{-i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`,
+the form in which the constant of the eta form appears. -/
 private theorem jacobiThetaTwo_zero_add_one_div_two_eq_mul {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo 0 (τ + 1 / 2) =
       2 * cexp (π * I / 4) * (cexp (-(π * I / 8)) * (η τ * η (4 * τ) / η (2 * τ))) := by
@@ -486,12 +520,12 @@ private theorem jacobiThetaTwo_zero_add_one_div_two_eq_mul {τ : ℂ} (hτ : 0 <
   rw [jacobiThetaTwo_zero_add_one_div_two_eq_eta hτ, ← he]
   ring
 
-/-- **The eta form** of Landen's transformation (a corrected form of DLMF 20.7.34):
-`θ₁(z|2τ) θ₃(z|2τ)/θ₁(z|τ + ½) = e^{−iπ/8} η(τ) η(4τ)/η(2τ)` where the denominator does not
-vanish, with Mathlib's Dedekind eta function. The square of the right side is
-`e^{−iπ/4} θ₂(0|2τ) θ₄(0|2τ)/2` (`TauCeti.jacobiThetaTwo_zero_mul_jacobiThetaFour_zero_eq_eta`);
-DLMF prints the principal square root of the latter, which is not the eta quotient on all of the
-upper half-plane. -/
+/-- *The eta form* of Landen's transformation (a corrected form of DLMF 20.7.34):
+$`\theta_1(z|2\tau) \theta_3(z|2\tau)/\theta_1(z|\tau + \tfrac{1}{2}) = e^{-i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`
+where the denominator does not vanish, with Mathlib's Dedekind eta function. The square of the right
+side is $`e^{-i\pi/4} \theta_2(0|2\tau) \theta_4(0|2\tau)/2`
+({forward}`TauCeti.jacobiThetaTwo_zero_mul_jacobiThetaFour_zero_eq_eta`); DLMF prints the principal
+square root of the latter, which is not the eta quotient on all of the upper half-plane. -/
 theorem jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta {z τ : ℂ}
     (hz : jacobiThetaOne z (τ + 1 / 2) ≠ 0) :
     jacobiThetaOne z (2 * τ) * jacobiThetaThree z (2 * τ) / jacobiThetaOne z (τ + 1 / 2) =
@@ -507,9 +541,9 @@ theorem jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta {z τ : ℂ}
   refine mul_left_cancel₀ (mul_ne_zero two_ne_zero (exp_ne_zero (π * I / 4))) ?_
   linear_combination h
 
-/-- The companion of `TauCeti.jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta`:
-`θ₂(z|2τ) θ₄(z|2τ)/θ₂(z|τ + ½) = e^{−iπ/8} η(τ) η(4τ)/η(2τ)` where the denominator does not
-vanish. -/
+/-- The companion of {name}`TauCeti.jacobiThetaOne_mul_jacobiThetaThree_div_eq_eta`:
+$`\theta_2(z|2\tau) \theta_4(z|2\tau)/\theta_2(z|\tau + \tfrac{1}{2}) = e^{-i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau)`
+where the denominator does not vanish. -/
 theorem jacobiThetaTwo_mul_jacobiThetaFour_div_eq_eta {z τ : ℂ}
     (hz : jacobiThetaTwo z (τ + 1 / 2) ≠ 0) :
     jacobiThetaTwo z (2 * τ) * jacobiThetaFour z (2 * τ) / jacobiThetaTwo z (τ + 1 / 2) =
@@ -525,8 +559,10 @@ theorem jacobiThetaTwo_mul_jacobiThetaFour_div_eq_eta {z τ : ℂ}
   refine mul_left_cancel₀ (mul_ne_zero two_ne_zero (exp_ne_zero (π * I / 4))) ?_
   linear_combination h
 
-/-- `θ₂(0|τ) θ₄(0|τ) = 2 (η(τ/2) η(2τ)/η(τ))²` for `0 < τ.im`. At `2τ` this is the square of the
-eta form: `(e^{−iπ/8} η(τ) η(4τ)/η(2τ))² = e^{−iπ/4} θ₂(0|2τ) θ₄(0|2τ)/2`. -/
+/-- $`\theta_2(0|\tau) \theta_4(0|\tau) = 2 (\eta(\tau/2) \eta(2\tau)/\eta(\tau))^2` for
+{lean}`0 < τ.im`. At $`2\tau` this is the square of the eta form:
+$`(e^{-i\pi/8} \eta(\tau) \eta(4\tau)/\eta(2\tau))^2 = e^{-i\pi/4} \theta_2(0|2\tau) \theta_4(0|2\tau)/2`.
+-/
 theorem jacobiThetaTwo_zero_mul_jacobiThetaFour_zero_eq_eta {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo 0 τ * jacobiThetaFour 0 τ = 2 * (η (τ / 2) * η (2 * τ) / η τ) ^ 2 := by
   -- `2 θ₂(0|2σ) θ₃(0|2σ) = θ₂(0|σ)²` at `σ = τ/2 + ½`, where `2σ = τ + 1`

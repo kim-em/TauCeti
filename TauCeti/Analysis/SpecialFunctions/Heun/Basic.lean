@@ -9,62 +9,72 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heun's equation and the accessory parameter
 
 Heun's equation (DLMF 31.2.1) is the second-order Fuchsian equation with the possible singular
-points `0, 1, a, ∞` (distinct when `a ≠ 0, 1`; for special parameters some of them are
-removable) and exponents `{0, 1 - γ}`, `{0, 1 - δ}`, `{0, 1 - ε}`, `{α, β}`:
+points $`0, 1, a, \infty` (distinct when $`a \ne 0, 1`; for special parameters some of them are
+removable) and exponents $`\{0, 1 - \gamma\}`, $`\{0, 1 - \delta\}`, $`\{0, 1 - \varepsilon\}`,
+$`\{\alpha, \beta\}`:
 
-`w'' + (γ/z + δ/(z - 1) + ε/(z - a)) w' + (αβz - q)/(z(z - 1)(z - a)) w = 0`,
+$`w'' + (\gamma/z + \delta/(z - 1) + \varepsilon/(z - a)) w' + (\alpha\beta z - q)/(z(z - 1)(z - a)) w = 0`,
 
-where `ε = α + β + 1 - γ - δ` is fixed by the Fuchs relation. Besides `a` and the exponents it
-contains the *accessory parameter* `q`, which the singular points and the exponents do not
-determine.
+where $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta` is fixed by the Fuchs relation. Besides
+$`a` and the exponents it contains the _accessory parameter_ $`q`, which the singular points and the
+exponents do not determine.
 
 ## Main definitions
 
-* `TauCeti.heunEps α β γ δ`: the fifth exponent parameter `ε = α + β + 1 - γ - δ`.
-* `TauCeti.IsHeunSolutionOn a q α β γ δ w U`: `w` solves Heun's equation on the set `U`.
+* {forward_lean}`TauCeti.heunEps α β γ δ`: the fifth exponent parameter
+  $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`.
+* {forward_lean}`TauCeti.IsHeunSolutionOn a q α β γ δ w U`: $`w` solves Heun's equation on the set
+  $`U`.
 
 ## Main results
 
-* `TauCeti.heun_accessory_parameter`: a coefficient `C₀/z + C₁/(z - 1) + C_a/(z - a)` with
-  `C₀ + C₁ + C_a = 0` (regularity at `∞`) and `C₁ + a C_a = αβ` (the exponents `α, β` at `∞`) is
-  Heun's coefficient `(αβz - q)/(z(z - 1)(z - a))` with `q = -a C₀`, and for `a ≠ 1` the two
-  conditions determine `C₁` and `C_a` from `C₀`. This is the algebraic step showing that the
-  `w`-coefficient of such a Fuchsian equation is Heun's coefficient for one value of the free
-  parameter `q`; it does not classify the equations with exactly four actual singularities.
-* `TauCeti.isHeunSolutionOn_iff_eq_mul`: off `0`, `1` and `a`, Heun's equation is the eigenvalue
-  equation `D w = q w` of the operator
-  `D w = z (z - 1) (z - a) w'' + (γ (z - 1) (z - a) + δ z (z - a) + ε z (z - 1)) w' + αβ z w`.
-* `TauCeti.isHeunSolutionOn_id`: `w(z) = z` solves Heun's equation off `{0, 1, a}` when
-  `γ a = 0`, `γ + δ + ε + αβ = 0` and `q = -(γ (1 + a) + δ a + ε)`; for example for
-  `(a, q, α, β, γ, δ) = (2, -3, -1, 1, 0, 2)`.
+* {forward}`TauCeti.heun_accessory_parameter`: a coefficient $`C_0/z + C_1/(z - 1) + C_a/(z - a)`
+  with $`C_0 + C_1 + C_a = 0` (regularity at $`\infty`) and $`C_1 + a C_a = \alpha\beta` (the
+  exponents $`\alpha, \beta` at $`\infty`) is Heun's coefficient
+  $`(\alpha\beta z - q)/(z(z - 1)(z - a))` with $`q = -a C_0`, and for $`a \ne 1` the two conditions
+  determine $`C_1` and $`C_a` from $`C_0`. This is the algebraic step showing that the
+  $`w`-coefficient of such a Fuchsian equation is Heun's coefficient for one value of the free
+  parameter $`q`; it does not classify the equations with exactly four actual singularities.
+* {forward}`TauCeti.isHeunSolutionOn_iff_eq_mul`: off $`0`, $`1` and $`a`, Heun's equation is the
+  eigenvalue equation $`D w = q w` of the operator
+  $`D w = z (z - 1) (z - a) w'' + (\gamma (z - 1) (z - a) + \delta z (z - a) + \varepsilon z (z - 1)) w' + \alpha\beta z w`.
+* {forward}`TauCeti.isHeunSolutionOn_id`: $`w(z) = z` solves Heun's equation off $`\{0, 1, a\}` when
+  $`\gamma a = 0`, $`\gamma + \delta + \varepsilon + \alpha\beta = 0` and
+  $`q = -(\gamma (1 + a) + \delta a + \varepsilon)`; for example for
+  $`(a, q, \alpha, \beta, \gamma, \delta) = (2, -3, -1, 1, 0, 2)`.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A, §1.1,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A, §1.1,
   (1.1.1)–(1.1.3), p. 7.
-* G. Kristensson, *Second Order Differential Equations*, Springer, 2010, §4.4.1, (4.10),
+* G. Kristensson, _Second Order Differential Equations_, Springer, 2010, §4.4.1, (4.10),
   pp. 56–57.
-* *NIST Digital Library of Mathematical Functions*, equation 31.2.1.
+* _NIST Digital Library of Mathematical Functions_, equation 31.2.1.
 
-The solution predicate follows the design of `DLMF.Heun.IsHeunSolutionOn` and
-`DLMF.Heun.heunEpsilon` in B. Braams' lean-DLMF (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Heun/Basic/Definitions.lean`; no proofs were ported.
+The solution predicate follows the design of the lean-DLMF predicate DLMF.Heun.IsHeunSolutionOn and
+the lean-DLMF definition DLMF.Heun.heunEpsilon in B. Braams' lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Heun/Basic/Definitions.lean; no proofs
+were ported.
 -/
 
 @[expose] public section
 
 namespace TauCeti
 
-/-- The fifth exponent parameter `ε = α + β + 1 - γ - δ` of Heun's equation, fixed by the Fuchs
-relation (DLMF 31.2.1). -/
+/-- The fifth exponent parameter $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta` of Heun's
+equation, fixed by the Fuchs relation (DLMF 31.2.1). -/
 def heunEps (α β γ δ : ℂ) : ℂ := α + β + 1 - γ - δ
 
-/-- **The Fuchs relation** for Heun's equation: `γ + δ + ε = α + β + 1`. -/
+/-- *The Fuchs relation* for Heun's equation: $`\gamma + \delta + \varepsilon = \alpha + \beta + 1`.
+-/
 theorem add_add_heunEps (α β γ δ : ℂ) : γ + δ + heunEps α β γ δ = α + β + 1 := by
   rw [heunEps]
   ring
@@ -79,17 +89,19 @@ theorem add_add_heunEps (α β γ δ : ℂ) : γ + δ + heunEps α β γ δ = α
   rw [heunEps, heunEps]
   ring
 
-/-- `ε` is symmetric in `α` and `β`. -/
+/-- $`\varepsilon` is symmetric in {lean}`α` and {lean}`β`. -/
 theorem heunEps_comm (α β γ δ : ℂ) : heunEps β α γ δ = heunEps α β γ δ := by
   rw [heunEps, heunEps, add_comm β α]
 
-/-- `ε` is symmetric in `γ` and `δ`. -/
+/-- $`\varepsilon` is symmetric in {lean}`γ` and {lean}`δ`. -/
 theorem heunEps_swap (α β γ δ : ℂ) : heunEps α β δ γ = heunEps α β γ δ := by
   rw [heunEps, heunEps, sub_right_comm]
 
-/-- Heun's equation (DLMF 31.2.1) holds for `w` on the set `U`: `w` is complex differentiable on
-`U` and `w'' + (γ/z + δ/(z - 1) + ε/(z - a)) w' + (αβz - q)/(z(z - 1)(z - a)) w = 0` at each
-point of `U`. It is meant for open sets `U` avoiding `0`, `1` and `a`. -/
+/-- Heun's equation (DLMF 31.2.1) holds for {lean}`w` on the set {lean}`U`: {lean}`w` is complex
+differentiable on {lean}`U` and
+$`w'' + (\gamma/z + \delta/(z - 1) + \varepsilon/(z - a)) w' + (\alpha\beta z - q)/(z(z - 1)(z - a)) w = 0`
+at each point of {lean}`U`. It is meant for open sets {lean}`U` avoiding $`0`, $`1` and {lean}`a`.
+-/
 def IsHeunSolutionOn (a q α β γ δ : ℂ) (w : ℂ → ℂ) (U : Set ℂ) : Prop :=
   DifferentiableOn ℂ w U ∧ ∀ z ∈ U,
     deriv (deriv w) z + (γ / z + δ / (z - 1) + heunEps α β γ δ / (z - a)) * deriv w z
@@ -97,16 +109,16 @@ def IsHeunSolutionOn (a q α β γ δ : ℂ) (w : ℂ → ℂ) (U : Set ℂ) : P
 
 variable {a q α β γ δ : ℂ} {w : ℂ → ℂ} {U V : Set ℂ}
 
-/-- Unfolding `IsHeunSolutionOn`. -/
+/-- Unfolding {name}`IsHeunSolutionOn`. -/
 theorem isHeunSolutionOn_iff :
     IsHeunSolutionOn a q α β γ δ w U ↔ DifferentiableOn ℂ w U ∧ ∀ z ∈ U,
       deriv (deriv w) z + (γ / z + δ / (z - 1) + heunEps α β γ δ / (z - a)) * deriv w z
         + (α * β * z - q) / (z * (z - 1) * (z - a)) * w z = 0 :=
   Iff.rfl
 
-/-- Off the points `0`, `1` and `a`, Heun's equation is the eigenvalue equation `D w = q w` of the
-operator
-`D w = z (z - 1) (z - a) w'' + (γ (z - 1) (z - a) + δ z (z - a) + ε z (z - 1)) w' + αβ z w`
+/-- Off the points $`0`, $`1` and {lean}`a`, Heun's equation is the eigenvalue equation $`D w = q w`
+of the operator
+$`D w = z (z - 1) (z - a) w'' + (\gamma (z - 1) (z - a) + \delta z (z - a) + \varepsilon z (z - 1)) w' + \alpha\beta z w`
 (DLMF 31.10.4). -/
 theorem isHeunSolutionOn_iff_eq_mul (hU : U ⊆ {0, 1, a}ᶜ) :
     IsHeunSolutionOn a q α β γ δ w U ↔ DifferentiableOn ℂ w U ∧ ∀ z ∈ U,
@@ -125,18 +137,18 @@ theorem isHeunSolutionOn_iff_eq_mul (hU : U ⊆ {0, 1, a}ᶜ) :
   field_simp
   ring
 
-/-- A solution of Heun's equation on `U` is differentiable on `U`. -/
+/-- A solution of Heun's equation on {lean}`U` is differentiable on {lean}`U`. -/
 theorem IsHeunSolutionOn.differentiableOn (h : IsHeunSolutionOn a q α β γ δ w U) :
     DifferentiableOn ℂ w U :=
   h.1
 
-/-- A solution of Heun's equation on `U` satisfies the equation at each point of `U`. -/
+/-- A solution of Heun's equation on {lean}`U` satisfies the equation at each point of {lean}`U`. -/
 theorem IsHeunSolutionOn.eq (h : IsHeunSolutionOn a q α β γ δ w U) {z : ℂ} (hz : z ∈ U) :
     deriv (deriv w) z + (γ / z + δ / (z - 1) + heunEps α β γ δ / (z - a)) * deriv w z
       + (α * β * z - q) / (z * (z - 1) * (z - a)) * w z = 0 :=
   h.2 z hz
 
-/-- A solution of Heun's equation on `U` is a solution on every subset of `U`. -/
+/-- A solution of Heun's equation on {lean}`U` is a solution on every subset of {lean}`U`. -/
 theorem IsHeunSolutionOn.mono (h : IsHeunSolutionOn a q α β γ δ w U) (hVU : V ⊆ U) :
     IsHeunSolutionOn a q α β γ δ w V :=
   ⟨h.differentiableOn.mono hVU, fun _ hz ↦ h.eq (hVU hz)⟩
@@ -149,17 +161,18 @@ theorem IsHeunSolutionOn.congr {w' : ℂ → ℂ} (h : IsHeunSolutionOn a q α �
   rw [← e.deriv_eq, ← e.deriv.deriv_eq, ← hw hz]
   exact h.eq hz
 
-/-- Heun's equation depends on `α` and `β` only through `α + β` and `αβ`, so they can be
-exchanged. -/
+/-- Heun's equation depends on {lean}`α` and {lean}`β` only through $`\alpha + \beta` and
+$`\alpha\beta`, so they can be exchanged. -/
 theorem isHeunSolutionOn_comm :
     IsHeunSolutionOn a q β α γ δ w U ↔ IsHeunSolutionOn a q α β γ δ w U := by
   rw [isHeunSolutionOn_iff, isHeunSolutionOn_iff, heunEps_comm, mul_comm β α]
 
-/-- **The accessory parameter.** If `C₀ + C₁ + C_a = 0` and `C₁ + a C_a = αβ`, then
-`C₀/z + C₁/(z - 1) + C_a/(z - a) = (αβz - q)/(z(z - 1)(z - a))` with `q = -a C₀` at every
-`z ∉ {0, 1, a}`; and for `a ≠ 1` two triples satisfying the two conditions with the same `C₀`
-coincide. These are the conditions on the `w`-coefficient of a Fuchsian equation with possible
-singular points `0, 1, a, ∞` and exponents `{0, 1 - γ}`, `{0, 1 - δ}`, `{0, 1 - ε}`, `{α, β}`. -/
+/-- *The accessory parameter.* If $`C_0 + C_1 + C_a = 0` and $`C_1 + a C_a = \alpha\beta`, then
+$`C_0/z + C_1/(z - 1) + C_a/(z - a) = (\alpha\beta z - q)/(z(z - 1)(z - a))` with $`q = -a C_0` at
+every $`z \notin \{0, 1, a\}`; and for $`a \ne 1` two triples satisfying the two conditions with the
+same {lean}`C₀` coincide. These are the conditions on the $`w`-coefficient of a Fuchsian equation
+with possible singular points $`0, 1, a, \infty` and exponents $`\{0, 1 - \gamma\}`,
+$`\{0, 1 - \delta\}`, $`\{0, 1 - \varepsilon\}`, $`\{\alpha, \beta\}`. -/
 theorem heun_accessory_parameter {K : Type*} [Field K] {a α β C₀ C₁ Ca : K} (ha₁ : a ≠ 1)
     (hsum : C₀ + C₁ + Ca = 0) (hinf : C₁ + a * Ca = α * β) :
     (∀ z : K, z ≠ 0 → z ≠ 1 → z ≠ a →
@@ -176,10 +189,13 @@ theorem heun_accessory_parameter {K : Type*} [Field K] {a α β C₀ C₁ Ca : K
       exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left (sub_ne_zero.2 ha₁))
     exact ⟨by linear_combination hDsum - hsum - hD₀ - hDa, hDa⟩
 
-/-- `w(z) = z` solves Heun's equation off `{0, 1, a}` when `γ a = 0`, `γ + δ + ε + αβ = 0` and
-`q = -(γ (1 + a) + δ a + ε)`: these are the coefficients of `z⁰`, `z²` and `z¹` in
-`γ (z - 1)(z - a) + δ z (z - a) + ε z (z - 1) + z (αβz - q) = 0`. For example
-`(a, q, α, β, γ, δ) = (2, -3, -1, 1, 0, 2)`, with `ε = -1`. -/
+/-- $`w(z) = z` solves Heun's equation off $`\{0, 1, a\}` when $`\gamma a = 0`,
+$`\gamma + \delta + \varepsilon + \alpha\beta = 0` and
+$`q = -(\gamma (1 + a) + \delta a + \varepsilon)`: these are the coefficients of $`z^0`, $`z^2` and
+$`z^1` in
+$`\gamma (z - 1)(z - a) + \delta z (z - a) + \varepsilon z (z - 1) + z (\alpha\beta z - q) = 0`. For
+example $`(a, q, \alpha, \beta, \gamma, \delta) = (2, -3, -1, 1, 0, 2)`, with $`\varepsilon = -1`.
+-/
 theorem isHeunSolutionOn_id (hγ : γ * a = 0) (h₂ : γ + δ + heunEps α β γ δ + α * β = 0)
     (hq : q = -(γ * (1 + a) + δ * a + heunEps α β γ δ)) :
     IsHeunSolutionOn a q α β γ δ id {0, 1, a}ᶜ := by

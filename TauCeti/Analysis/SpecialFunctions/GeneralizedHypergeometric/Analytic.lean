@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.EulerIntegral
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy of the generalized hypergeometric function in its parameters
 
-Write the parameters of `𝐅(𝐚; 𝐛; z) = Complex.regularizedGeneralizedHypergeometric a b z` as
-vectors `α : Fin p → ℂ` and `β : Fin q → ℂ`, that is `a = univ.val.map α` and
-`b = univ.val.map β`, with `p ≤ q + 1`. This file shows that `𝐅` is jointly holomorphic in
-`(α, β, z)` on the whole space `(Fin p → ℂ) × (Fin q → ℂ) × ℂ` when `p ≤ q`, where the domain of
-`𝐅(𝐚; 𝐛; ·)` is the whole plane, and where `‖z‖ < 1` when `p = q + 1` (DLMF §16.2(v)).
+Write the parameters of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; z) =`
+{forward_lean}`Complex.regularizedGeneralizedHypergeometric a b z` as vectors
+{forward_lean}`(α : Fin p → ℂ)` and {forward_lean}`(β : Fin q → ℂ)`, that is
+{forward_lean}`a = (Finset.univ : Finset (Fin p)).val.map α` and
+{forward_lean}`b = (Finset.univ : Finset (Fin q)).val.map β`, with $`p \le q + 1`. This file shows
+that $`\mathbf{F}` is jointly holomorphic in $`(\alpha, \beta, z)` on the whole space
+{forward_lean}`(Fin p → ℂ) × (Fin q → ℂ) × ℂ` when $`p \le q`, where the domain of
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is the whole plane, and where $`\|z\| < 1` when
+$`p = q + 1` (DLMF §16.2(v)).
 
-On that set `𝐅` agrees with Mathlib's series near every point, so the statement follows from the
-joint holomorphy of the series, `Complex.analyticOnNhd_uncurry_regularizedHGFun`.
+On that set $`\mathbf{F}` agrees with Mathlib's series near every point, so the statement follows
+from the joint holomorphy of the series, {name}`Complex.analyticOnNhd_uncurry_regularizedHGFun`.
 
 ## Main results
 
-* `Complex.analyticOnNhd_uncurry_regularizedGeneralizedHypergeometric`: for `p ≤ q + 1`,
-  `(α, β, z) ↦ 𝐅(univ.val.map α; univ.val.map β; z)` is analytic where `‖z‖ < 1`, and
-  everywhere when `p ≤ q`.
+* {forward}`Complex.analyticOnNhd_uncurry_regularizedGeneralizedHypergeometric`: for $`p \le q + 1`,
+  $`(\alpha, \beta, z) \mapsto \mathbf{F}(\{\alpha(i)\}_i; \{\beta(j)\}_j; z)` is analytic where
+  $`\|z\| < 1`, and everywhere when $`p \le q`.
 
 ## References
 
@@ -39,11 +46,12 @@ namespace Complex
 
 variable {p q : ℕ}
 
-/-- **Joint holomorphy of `𝐅` in its parameters and argument** (DLMF §16.2(v)), on `‖z‖ < 1`,
-and everywhere when `p ≤ q`. With `p` upper parameters `α : Fin p → ℂ` and `q` lower parameters
-`β : Fin q → ℂ`, where `p ≤ q + 1`, the function
-`(α, β, z) ↦ 𝐅(univ.val.map α; univ.val.map β; z)` is analytic at every point with `‖z‖ < 1`,
-and at every point when `p ≤ q`. -/
+/-- *Joint holomorphy of $`\mathbf{F}` in its parameters and argument* (DLMF §16.2(v)), on
+$`\|z\| < 1`, and everywhere when $`p \le q`. With {lean}`p` upper parameters
+{forward_lean}`(α : Fin p → ℂ)` and {lean}`q` lower parameters {forward_lean}`(β : Fin q → ℂ)`,
+where $`p \le q + 1`, the function
+$`(\alpha, \beta, z) \mapsto \mathbf{F}(\{\alpha(i)\}_i; \{\beta(j)\}_j; z)` is analytic at every
+point with $`\|z\| < 1`, and at every point when $`p \le q`. -/
 theorem analyticOnNhd_uncurry_regularizedGeneralizedHypergeometric (h : p ≤ q + 1) :
     AnalyticOnNhd ℂ (fun x : (Fin p → ℂ) × (Fin q → ℂ) × ℂ =>
         regularizedGeneralizedHypergeometric (univ.val.map x.1) (univ.val.map x.2.1) x.2.2)

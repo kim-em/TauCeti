@@ -11,44 +11,52 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.SpecialFunctions.MehlerHeineCoeff
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mehler–Heine limit of the Laguerre polynomials
 
-For every complex parameter `α`, the rescaled Laguerre polynomials converge locally uniformly on
-`ℂ` to a regularized hypergeometric function:
+For every complex parameter $`\alpha`, the rescaled Laguerre polynomials converge locally uniformly
+on $`\mathbb{C}` to a regularized hypergeometric function:
 
-`n^{-α} Lₙ^{(α)}(z / n) → ₀F₁(; α + 1; -z) = ∑ₖ (-z)ᵏ / (k! Γ(α + 1 + k))`,
+$`n^{-\alpha} L_n^{(\alpha)}(z / n) \to {}_0F_1(; \alpha + 1; -z) = \sum_k (-z)^k / (k! \, \Gamma(\alpha + 1 + k))`,
 
-with the principal branch of `n^{-α}` (Ismail, Theorem 4.8.5, (4.8.9), where `J_ν(2√2)` is a
-misprint for `J_α(2√z)`). Here `₀F₁` is the regularized function, with `1 / Γ(α + 1 + k)` in place
-of `1 / (Γ(α + 1) (α + 1)ₖ)`: the limit is Mathlib's `Complex.regularizedHGFun 0 {α + 1}` at
-`-z`, the function written `z^{-α/2} J_α(2√z)` in the classical statement. It needs no case split
-at the negative integers `α`, where `1 / Γ` vanishes.
+with the principal branch of $`n^{-\alpha}` (Ismail, Theorem 4.8.5, (4.8.9), where
+$`J_{\nu}(2\sqrt{2})` is a misprint for $`J_{\alpha}(2\sqrt{z})`). Here $`{}_0F_1` is the
+regularized function, with $`1 / \Gamma(\alpha + 1 + k)` in place of
+$`1 / (\Gamma(\alpha + 1) (\alpha + 1)_k)`: the limit is Mathlib's
+{forward_lean}`Complex.regularizedHGFun 0 {α + 1}` at $`-z`, the function written
+$`z^{-\alpha/2} J_{\alpha}(2\sqrt{z})` in the classical statement. It needs no case split at the
+negative integers $`\alpha`, where $`1 / \Gamma` vanishes.
 
 ## Main results
 
-* `Polynomial.tendstoLocallyUniformly_laguerre_mehlerHeine`: the Mehler–Heine limit
-  `n^{-α} Lₙ^{(α)}(z / n) → ₀F₁(; α + 1; -z)`, locally uniformly on `ℂ`.
+* {forward}`Polynomial.tendstoLocallyUniformly_laguerre_mehlerHeine`: the Mehler–Heine limit
+  $`n^{-\alpha} L_n^{(\alpha)}(z / n) \to {}_0F_1(; \alpha + 1; -z)`, locally uniformly on
+  $`\mathbb{C}`.
 
 ## Implementation notes
 
-Write `n^{-α} Lₙ^{(α)}(z / n) = ∑ₖ aₙ,ₖ zᵏ`. From the explicit sum
-`Lₙ^{(α)}(x) = ∑ₖ (-1)ᵏ (α + k + 1)_{n-k} / ((n - k)! k!) xᵏ`, `aₙ,ₖ = (-1)ᵏ / k! · cₙ,ₖ` for
-`k ≤ n` and `aₙ,ₖ = 0` above, where `cₙ,ₖ = TauCeti.mehlerHeineCoeff α n k` is the coefficient
-shared with the Jacobi Mehler–Heine limit. Its limit `1 / Γ(α + k + 1)`
-(`TauCeti.tendsto_mehlerHeineCoeff`) and its eventual bound `B` uniform in `k ≤ n`
-(`TauCeti.exists_eventually_norm_mehlerHeineCoeff_le`) give `aₙ,ₖ → (-1)ᵏ / (k! Γ(α + k + 1))`
-and `‖aₙ,ₖ‖ ≤ B / k!` for large `n`, and Tannery's theorem for power series
-(`TauCeti.tendstoLocallyUniformly_tsum_mul_pow_of_dominated`) finishes. This is the
+Write $`n^{-\alpha} L_n^{(\alpha)}(z / n) = \sum_k a_{n,k} z^k`. From the explicit sum
+$`L_n^{(\alpha)}(x) = \sum_k (-1)^k (\alpha + k + 1)_{n-k} / ((n - k)! \, k!) \, x^k`,
+$`a_{n,k} = (-1)^k / k! \cdot c_{n,k}` for $`k \le n` and $`a_{n,k} = 0` above, where $`c_{n,k}` =
+{forward_lean (ns := Polynomial)}`TauCeti.mehlerHeineCoeff α n k` is the coefficient shared with the
+Jacobi Mehler–Heine limit. Its limit $`1 / \Gamma(\alpha + k + 1)`
+({name}`TauCeti.tendsto_mehlerHeineCoeff`) and its eventual bound $`B` uniform in $`k \le n`
+({name}`TauCeti.exists_eventually_norm_mehlerHeineCoeff_le`) give
+$`a_{n,k} \to (-1)^k / (k! \, \Gamma(\alpha + k + 1))` and $`\|a_{n,k}\| \le B / k!` for large $`n`,
+and Tannery's theorem for power series
+({name}`TauCeti.tendstoLocallyUniformly_tsum_mul_pow_of_dominated`) finishes. This is the
 dominated-convergence proof of Andrews–Askey–Roy and of Ismail.
 
 ## References
 
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Encyclopedia
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Encyclopedia
   of Mathematics and its Applications 98, Cambridge University Press, 2005, Theorem 4.8.5,
   (4.8.9), p. 117.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Theorem 4.11.6, p. 220 (the Jacobi case of
   the same argument).
 -/
@@ -60,13 +68,14 @@ open scoped Nat
 
 namespace Polynomial
 
-/-- The coefficient of `zᵏ` in `n^{-α} Lₙ^{(α)}(z / n)`: `(-1)ᵏ / k!` times the shared
-Mehler–Heine coefficient `TauCeti.mehlerHeineCoeff α n k` for `k ≤ n`, and `0` above. -/
+/-- The coefficient of $`z^k` in $`n^{-\alpha} L_n^{(\alpha)}(z / n)`: $`(-1)^k / k!` times the
+shared Mehler–Heine coefficient {lean}`TauCeti.mehlerHeineCoeff α n k` for $`k \le n`, and $`0`
+above. -/
 private noncomputable def laguerreMehlerHeineCoeff (α : ℂ) (n k : ℕ) : ℂ :=
   if k ≤ n then (-1) ^ k / (k ! : ℂ) * TauCeti.mehlerHeineCoeff α n k else 0
 
-/-- `n^{-α} Lₙ^{(α)}(z / n)` is the power series with coefficients
-`laguerreMehlerHeineCoeff α n`. -/
+/-- $`n^{-\alpha} L_n^{(\alpha)}(z / n)` is the power series with coefficients
+{lean}`laguerreMehlerHeineCoeff α n`. -/
 private theorem cpow_neg_mul_eval_laguerre_eq_tsum (α : ℂ) (n : ℕ) (z : ℂ) :
     (n : ℂ) ^ (-α) * (laguerre α n).eval (z / n) =
       ∑' k, laguerreMehlerHeineCoeff α n k * z ^ k := by
@@ -81,15 +90,16 @@ private theorem cpow_neg_mul_eval_laguerre_eq_tsum (α : ℂ) (n : ℕ) (z : ℂ
   · have hkn : ¬k ≤ n := by simpa [Nat.lt_succ_iff] using hk
     simp only [laguerreMehlerHeineCoeff, hkn, ↓reduceIte, zero_mul]
 
-/-- The Mehler–Heine limit `₀F₁(; α + 1; -z)` as a power series in `z`. -/
+/-- The Mehler–Heine limit $`{}_0F_1(; \alpha + 1; -z)` as a power series in {lean}`z`. -/
 private theorem regularizedHGFun_neg_eq_tsum (α z : ℂ) :
     Complex.regularizedHGFun 0 {α + 1} (-z) =
       ∑' k, (-1) ^ k * Complex.regularizedHGFunCoeff 0 {α + 1} k * z ^ k := by
   rw [Complex.regularizedHGFun_eq_tsum]
   exact tsum_congr fun k ↦ by rw [neg_pow]; ring
 
-/-- For fixed `k`, the coefficients `laguerreMehlerHeineCoeff α n k` tend to
-`(-1)ᵏ / (k! Γ(α + 1 + k))`, the coefficient of `zᵏ` in `₀F₁(; α + 1; -z)`. -/
+/-- For fixed {lean}`k`, the coefficients {name}`laguerreMehlerHeineCoeff` of α, n and k tend to
+$`(-1)^k / (k! \Gamma(\alpha + 1 + k))`, the coefficient of $`z^k` in $`{}_0F_1(; \alpha + 1; -z)`.
+-/
 private theorem tendsto_laguerreMehlerHeineCoeff (α : ℂ) (k : ℕ) :
     Tendsto (fun n ↦ laguerreMehlerHeineCoeff α n k) atTop
       (𝓝 ((-1) ^ k * Complex.regularizedHGFunCoeff 0 {α + 1} k)) := by
@@ -102,8 +112,8 @@ private theorem tendsto_laguerreMehlerHeineCoeff (α : ℂ) (k : ℕ) :
   filter_upwards [eventually_ge_atTop k] with n hn
   simp only [laguerreMehlerHeineCoeff, hn, ↓reduceIte]
 
-/-- For large `n`, the coefficients `laguerreMehlerHeineCoeff α n k` are bounded by `B / k!`
-uniformly in `k`. -/
+/-- For large $`n`, the coefficients {name}`laguerreMehlerHeineCoeff` of α, n and k are bounded by
+$`B / k!` uniformly in $`k`. -/
 private theorem exists_eventually_norm_laguerreMehlerHeineCoeff_le (α : ℂ) :
     ∃ B : ℝ, ∀ᶠ n in atTop, ∀ k, ‖laguerreMehlerHeineCoeff α n k‖ ≤ B / k ! := by
   obtain ⟨B, hB⟩ := TauCeti.exists_eventually_norm_mehlerHeineCoeff_le α
@@ -117,11 +127,11 @@ private theorem exists_eventually_norm_laguerreMehlerHeineCoeff_le (α : ℂ) :
   · simp only [laguerreMehlerHeineCoeff, hk, ↓reduceIte, norm_zero]
     exact div_nonneg ((norm_nonneg _).trans (hn 0 n.zero_le)) (Nat.cast_nonneg _)
 
-/-- **The Mehler–Heine limit of the Laguerre polynomials.** For every complex `α`,
-`n^{-α} Lₙ^{(α)}(z / n) → ₀F₁(; α + 1; -z)` locally uniformly on `ℂ`, where
-`₀F₁(; α + 1; -z) = ∑ₖ (-z)ᵏ / (k! Γ(α + 1 + k))` is the regularized hypergeometric function,
-equal to `z^{-α/2} J_α(2√z)` where the Bessel function is defined (Ismail, Theorem 4.8.5,
-(4.8.9)). -/
+/-- *The Mehler–Heine limit of the Laguerre polynomials.* For every complex {lean}`α`,
+$`n^{-\alpha} L_n^{(\alpha)}(z / n) \to {}_0F_1(; \alpha + 1; -z)` locally uniformly on
+$`\mathbb{C}`, where $`{}_0F_1(; \alpha + 1; -z) = \sum_k (-z)^k / (k! \, \Gamma(\alpha + 1 + k))`
+is the regularized hypergeometric function, equal to $`z^{-\alpha/2} J_{\alpha}(2\sqrt{z})` where
+the Bessel function is defined (Ismail, Theorem 4.8.5, (4.8.9)). -/
 theorem tendstoLocallyUniformly_laguerre_mehlerHeine (α : ℂ) :
     TendstoLocallyUniformly
       (fun (n : ℕ) (z : ℂ) ↦ (n : ℂ) ^ (-α) * (laguerre α n).eval (z / n))

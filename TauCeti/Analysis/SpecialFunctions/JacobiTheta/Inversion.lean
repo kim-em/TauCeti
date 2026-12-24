@@ -8,44 +8,49 @@ module
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inversion `τ ↦ -1/τ` of Jacobi's theta functions
+# The inversion $`\tau \mapsto -1/\tau` of Jacobi's theta functions
 
-With `τ′ = -1/τ` and the principal square root `(-iτ)^{1/2}`, Jacobi's imaginary transformation
-of the four theta functions reads (DLMF 20.7.30–20.7.33)
+With $`\tau' = -1/\tau` and the principal square root $`(-i\tau)^{1/2}`, Jacobi's imaginary
+transformation of the four theta functions reads (DLMF 20.7.30–20.7.33)
 
-  `(-iτ)^{1/2} θ₁(z|τ) = -i e^{iτ′z²/π} θ₁(zτ′|τ′)`,
-  `(-iτ)^{1/2} θ₂(z|τ) = e^{iτ′z²/π} θ₄(zτ′|τ′)`,
-  `(-iτ)^{1/2} θ₃(z|τ) = e^{iτ′z²/π} θ₃(zτ′|τ′)`,
-  `(-iτ)^{1/2} θ₄(z|τ) = e^{iτ′z²/π} θ₂(zτ′|τ′)`.
+  $`(-i\tau)^{1/2} \theta_1(z|\tau) = -i e^{i\tau' z^2/\pi} \theta_1(z\tau'|\tau')`,
+  $`(-i\tau)^{1/2} \theta_2(z|\tau) = e^{i\tau' z^2/\pi} \theta_4(z\tau'|\tau')`,
+  $`(-i\tau)^{1/2} \theta_3(z|\tau) = e^{i\tau' z^2/\pi} \theta_3(z\tau'|\tau')`,
+  $`(-i\tau)^{1/2} \theta_4(z|\tau) = e^{i\tau' z^2/\pi} \theta_2(z\tau'|\tau')`.
 
-The law for `θ₃` is Mathlib's `jacobiTheta₂_functional_equation` rescaled by `z ↦ z/π`; the other
-three follow from it by the half-period translations. All four hold for every `τ : ℂ`: for
-`τ.im ≤ 0` both sides are the junk value `0` (for `τ = 0` because `-1/0 = 0`).
+The law for $`\theta_3` is Mathlib's {name}`jacobiTheta₂_functional_equation` rescaled by
+$`z \mapsto z/\pi`; the other three follow from it by the half-period translations. All four hold
+for every $`\tau : \mathbb{C}`: for $`\operatorname{Im}(\tau) \le 0` both sides are the junk value
+$`0` (for $`\tau = 0` because $`-1/0 = 0`).
 
 ## Main results
 
-* `TauCeti.jacobiThetaOne_neg_inv`, `TauCeti.jacobiThetaTwo_neg_inv`,
-  `TauCeti.jacobiThetaThree_neg_inv`, `TauCeti.jacobiThetaFour_neg_inv`: the four laws above.
-* `TauCeti.jacobiThetaTwo_zero_neg_inv`, `TauCeti.jacobiThetaThree_zero_neg_inv`,
-  `TauCeti.jacobiThetaFour_zero_neg_inv`, `TauCeti.deriv_jacobiThetaOne_zero_neg_inv`: the theta
-  constants at `-1/τ`.
-* `TauCeti.neg_I_mul_cpow_half_ne_zero`: the factor `(-iτ)^{1/2}` of these laws is nonzero for
-  `τ ≠ 0`.
+* {forward}`TauCeti.jacobiThetaOne_neg_inv`, {forward}`TauCeti.jacobiThetaTwo_neg_inv`,
+  {forward}`TauCeti.jacobiThetaThree_neg_inv`, {forward}`TauCeti.jacobiThetaFour_neg_inv`: the four
+  laws above.
+* {forward}`TauCeti.jacobiThetaTwo_zero_neg_inv`, {forward}`TauCeti.jacobiThetaThree_zero_neg_inv`,
+  {forward}`TauCeti.jacobiThetaFour_zero_neg_inv`,
+  {forward}`TauCeti.deriv_jacobiThetaOne_zero_neg_inv`: the theta constants at $`-1/\tau`.
+* {forward}`TauCeti.neg_I_mul_cpow_half_ne_zero`: the factor $`(-i\tau)^{1/2}` of these laws is
+  nonzero for $`\tau \ne 0`.
 
 ## Attribution
 
-Adapted from lean-DLMF (https://github.com/bjbraams/lean-DLMF),
-`DLMF/Theta/Identities/Transformations.lean` (`jacobiThetaThreeTau_neg_inv`,
-`jacobiThetaFourTau_neg_inv`, `jacobiThetaTwoTau_neg_inv`, `jacobiThetaOneTau_neg_inv`), where
-they are stated for `0 < τ.im`.
+Adapted from lean-DLMF (https://github.com/bjbraams/lean-DLMF), the file Transformations.lean in its
+Theta identities folder (its $`\theta_3` inversion lemma, its $`\theta_4` inversion lemma, its
+$`\theta_2` inversion lemma, its $`\theta_1` inversion lemma), where they are stated for
+$`0 < \operatorname{Im}(\tau)`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §21.51.
-* E. M. Stein, R. Shakarchi, *Complex Analysis*, Ch. 10, Thm. 1.6.
-* NIST *Digital Library of Mathematical Functions*, 20.7.30–20.7.33.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §21.51.
+* E. M. Stein, R. Shakarchi, _Complex Analysis_, Ch. 10, Thm. 1.6.
+* NIST _Digital Library of Mathematical Functions_, 20.7.30–20.7.33.
 -/
 
 public section
@@ -55,8 +60,9 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **Jacobi's imaginary transformation of `θ₃`** (DLMF 20.7.32): with `τ′ = -1/τ`,
-`(-iτ)^{1/2} θ₃(z|τ) = e^{iτ′z²/π} θ₃(zτ′|τ′)`, with the principal square root. -/
+/-- *Jacobi's imaginary transformation of $`\theta_3`* (DLMF 20.7.32): with $`\tau' = -1/\tau`,
+$`(-i\tau)^{1/2} \theta_3(z|\tau) = e^{i\tau' z^2/\pi} \theta_3(z\tau'|\tau')`, with the principal
+square root. -/
 theorem jacobiThetaThree_neg_inv (z τ : ℂ) :
     (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaThree z τ =
       cexp (I * (-1 / τ) * z ^ 2 / π) * jacobiThetaThree (z * (-1 / τ)) (-1 / τ) := by
@@ -66,8 +72,8 @@ theorem jacobiThetaThree_neg_inv (z τ : ℂ) :
     show z * (-1 / τ) / π = -(z / π / τ) by field_simp, jacobiTheta₂_neg_left]
   field_simp
 
-/-- **Jacobi's imaginary transformation of `θ₄`** (DLMF 20.7.33): with `τ′ = -1/τ`,
-`(-iτ)^{1/2} θ₄(z|τ) = e^{iτ′z²/π} θ₂(zτ′|τ′)`. -/
+/-- *Jacobi's imaginary transformation of $`\theta_4`* (DLMF 20.7.33): with $`\tau' = -1/\tau`,
+$`(-i\tau)^{1/2} \theta_4(z|\tau) = e^{i\tau' z^2/\pi} \theta_2(z\tau'|\tau')`. -/
 theorem jacobiThetaFour_neg_inv (z τ : ℂ) :
     (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaFour z τ =
       cexp (I * (-1 / τ) * z ^ 2 / π) * jacobiThetaTwo (z * (-1 / τ)) (-1 / τ) := by
@@ -80,8 +86,8 @@ theorem jacobiThetaFour_neg_inv (z τ : ℂ) :
   field_simp
   ring
 
-/-- **Jacobi's imaginary transformation of `θ₂`** (DLMF 20.7.31): with `τ′ = -1/τ`,
-`(-iτ)^{1/2} θ₂(z|τ) = e^{iτ′z²/π} θ₄(zτ′|τ′)`. -/
+/-- *Jacobi's imaginary transformation of $`\theta_2`* (DLMF 20.7.31): with $`\tau' = -1/\tau`,
+$`(-i\tau)^{1/2} \theta_2(z|\tau) = e^{i\tau' z^2/\pi} \theta_4(z\tau'|\tau')`. -/
 theorem jacobiThetaTwo_neg_inv (z τ : ℂ) :
     (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaTwo z τ =
       cexp (I * (-1 / τ) * z ^ 2 / π) * jacobiThetaFour (z * (-1 / τ)) (-1 / τ) := by
@@ -97,8 +103,8 @@ theorem jacobiThetaTwo_neg_inv (z τ : ℂ) :
   field_simp
   ring
 
-/-- **Jacobi's imaginary transformation of `θ₁`** (DLMF 20.7.30): with `τ′ = -1/τ`,
-`(-iτ)^{1/2} θ₁(z|τ) = -i e^{iτ′z²/π} θ₁(zτ′|τ′)`. -/
+/-- *Jacobi's imaginary transformation of $`\theta_1`* (DLMF 20.7.30): with $`\tau' = -1/\tau`,
+$`(-i\tau)^{1/2} \theta_1(z|\tau) = -i e^{i\tau' z^2/\pi} \theta_1(z\tau'|\tau')`. -/
 theorem jacobiThetaOne_neg_inv (z τ : ℂ) :
     (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaOne z τ =
       -I * cexp (I * (-1 / τ) * z ^ 2 / π) * jacobiThetaOne (z * (-1 / τ)) (-1 / τ) := by
@@ -118,26 +124,30 @@ theorem jacobiThetaOne_neg_inv (z τ : ℂ) :
 
 /-! ### The theta constants -/
 
-/-- The factor `(-iτ)^{1/2}` of the theta inversion laws is nonzero for `τ ≠ 0`. -/
+/-- The factor $`(-i\tau)^{1/2}` of the theta inversion laws is nonzero for $`\tau \ne 0`. -/
 theorem neg_I_mul_cpow_half_ne_zero {τ : ℂ} (hτ : τ ≠ 0) : (-I * τ) ^ (1 / 2 : ℂ) ≠ 0 :=
   cpow_ne_zero_iff.mpr (Or.inl (mul_ne_zero (neg_ne_zero.2 I_ne_zero) hτ))
 
-/-- The theta constant `θ₃(0|-1/τ) = (-iτ)^{1/2} θ₃(0|τ)`, for every `τ`. -/
+/-- The theta constant $`\theta_3(0|-1/\tau) = (-i\tau)^{1/2} \theta_3(0|\tau)`, for every
+{lean}`τ`. -/
 theorem jacobiThetaThree_zero_neg_inv (τ : ℂ) :
     jacobiThetaThree 0 (-1 / τ) = (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaThree 0 τ := by
   simpa using (jacobiThetaThree_neg_inv 0 τ).symm
 
-/-- The theta constant `θ₂(0|-1/τ) = (-iτ)^{1/2} θ₄(0|τ)`, for every `τ`. -/
+/-- The theta constant $`\theta_2(0|-1/\tau) = (-i\tau)^{1/2} \theta_4(0|\tau)`, for every
+{lean}`τ`. -/
 theorem jacobiThetaTwo_zero_neg_inv (τ : ℂ) :
     jacobiThetaTwo 0 (-1 / τ) = (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaFour 0 τ := by
   simpa using (jacobiThetaFour_neg_inv 0 τ).symm
 
-/-- The theta constant `θ₄(0|-1/τ) = (-iτ)^{1/2} θ₂(0|τ)`, for every `τ`. -/
+/-- The theta constant $`\theta_4(0|-1/\tau) = (-i\tau)^{1/2} \theta_2(0|\tau)`, for every
+{lean}`τ`. -/
 theorem jacobiThetaFour_zero_neg_inv (τ : ℂ) :
     jacobiThetaFour 0 (-1 / τ) = (-I * τ) ^ (1 / 2 : ℂ) * jacobiThetaTwo 0 τ := by
   simpa using (jacobiThetaTwo_neg_inv 0 τ).symm
 
-/-- The theta constant `θ₁′(0|-1/τ) = ((-iτ)^{1/2})³ θ₁′(0|τ)`, for every `τ`. -/
+/-- The theta constant $`\theta_1'(0|-1/\tau) = ((-i\tau)^{1/2})^3 \theta_1'(0|\tau)`, for every
+{lean}`τ`. -/
 theorem deriv_jacobiThetaOne_zero_neg_inv (τ : ℂ) :
     deriv (jacobiThetaOne · (-1 / τ)) 0 =
       ((-I * τ) ^ (1 / 2 : ℂ)) ^ 3 * deriv (jacobiThetaOne · τ) 0 := by

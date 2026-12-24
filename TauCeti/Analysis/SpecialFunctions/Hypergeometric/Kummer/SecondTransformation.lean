@@ -9,41 +9,48 @@ public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous
 import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.LowerParameterPole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer's second transformation of the regularized Kummer function
 
-Write `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z = ∑ (a)ₙ zⁿ / (n! Γ(b + n))` for Olver's
-regularized Kummer function and `𝐅(c, z) = Complex.regularizedHGFun 0 {c} z = ∑ zⁿ / (n! Γ(c + n))`
-for the regularized `₀F₁`. Kummer's second transformation (DLMF 13.6.9 with 10.39.5, in
+Write $`\mathbf{M}(a, b, z)`, that is {name}`Complex.regularizedHGFun` applied to $`\{a\}`, $`\{b\}`
+and $`z`, equal to $`\sum (a)_n z^n / (n!\, \Gamma(b + n))` for Olver's regularized Kummer function
+and
+$`\mathbf{F}(c, z) = \operatorname{regularizedHGFun}(0, \{c\}, z) = \sum z^n / (n!\, \Gamma(c + n))`
+for the regularized $`{}_0F_1`. Kummer's second transformation (DLMF 13.6.9 with 10.39.5, in
 regularized form) states
 
-`e^{−x} 𝐌(a, 2a, 2x) = Γ(a + ½) Γ(2a)⁻¹ 𝐅(a + ½, x²/4)`
+$`e^{-x} \mathbf{M}(a, 2a, 2x) = \Gamma(a + \tfrac{1}{2}) \Gamma(2a)^{-1} \mathbf{F}(a + \tfrac{1}{2}, x^2/4)`
 
-for all complex `x`, whenever `a + ½` is not a nonpositive integer, with Mathlib's convention
-`Γ(−n) = 0`, so that both sides vanish when `2a` is a nonpositive even integer. When `a + ½` is a
-nonpositive integer the right side is `0` while the left side is not identically zero.
+for all complex $`x`, whenever $`a + \tfrac{1}{2}` is not a nonpositive integer, with Mathlib's
+convention $`\Gamma(-n) = 0`, so that both sides vanish when $`2a` is a nonpositive even integer.
+When $`a + \tfrac{1}{2}` is a nonpositive integer the right side is $`0` while the left side is not
+identically zero.
 
-Both sides are entire and solve `x f'' + 2a f' − x f = 0`, the left side by Kummer's equation for
-`𝐌` and the right side by the contiguous relation of `₀F₁`, and they agree at `0`. Hence they are
-equal, by the uniqueness of entire solutions with a given value at `0`
-(`Complex.eq_zero_of_hasDerivAt_of_mul_add_mul_add_mul`), since `2a` is not a nonpositive integer
-in the remaining case.
+Both sides are entire and solve $`x f'' + 2a f' - x f = 0`, the left side by Kummer's equation for
+$`\mathbf{M}` and the right side by the contiguous relation of $`{}_0F_1`, and they agree at $`0`.
+Hence they are equal, by the uniqueness of entire solutions with a given value at $`0`
+({name}`Complex.eq_zero_of_hasDerivAt_of_mul_add_mul_add_mul`), since $`2a` is not a nonpositive
+integer in the remaining case.
 
 ## Main results
 
-* `Complex.exp_neg_mul_kummer_two_mul`: Kummer's second transformation.
+* {forward}`Complex.exp_neg_mul_kummer_two_mul`: Kummer's second transformation.
 
 ## References
 
 * A. B. Olde Daalhuis, Chapter 13 of the NIST Digital Library of Mathematical Functions,
-  Release 1.2.8 of 2026-09-15, 13.2.4 and 13.6.9, <https://dlmf.nist.gov/13.6.E9>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+  Release 1.2.8 of 2026-09-15, 13.2.4 and 13.6.9, {url}`https://dlmf.nist.gov/13.6.E9`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   (4.1.12).
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Bessel/RegularizedSeries.lean` (`kummerM_eq_exp_mul_regularized0F1`), which proves the
-transformation, in the unregularized form, through Kummer's differential equation.
+Adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Bessel/RegularizedSeries.lean (the source's theorem expressing Kummer's $`M` as an exponential
+times a regularized $`{}_0F_1`), which proves the transformation, in the unregularized form, through
+Kummer's differential equation.
 -/
 
 public section
@@ -54,8 +61,8 @@ open scoped Nat
 
 namespace Complex
 
-/-- Kummer's equation in the variable `2x`: `x ↦ e^{−x} 𝐌(a, b, 2x)` satisfies
-`x f'' + b f' + (b − 2a − x) f = 0`, written with explicit derivatives. -/
+/-- Kummer's equation in the variable $`2x`: $`x \mapsto e^{-x} \mathbf{M}(a, b, 2x)` satisfies
+$`x f'' + b f' + (b - 2a - x) f = 0`, written with explicit derivatives. -/
 private theorem exp_neg_mul_kummer_two_mul_ode (a b : ℂ) :
     ∃ F' F'' : ℂ → ℂ, (∀ x, HasDerivAt (fun x => cexp (-x) * regularizedHGFun {a} {b} (2 * x))
       (F' x) x) ∧ (∀ x, HasDerivAt F' (F'' x) x) ∧
@@ -75,10 +82,11 @@ private theorem exp_neg_mul_kummer_two_mul_ode (a b : ℂ) :
   rw [Function.iterate_succ_apply', Function.iterate_one] at hode
   linear_combination (2 * cexp (-x)) * hode
 
-/-- **Kummer's second transformation** (DLMF 13.6.9 with 10.39.5, in regularized form):
-`e^{−x} 𝐌(a, 2a, 2x) = Γ(a + ½) Γ(2a)⁻¹ 𝐅(a + ½, x²/4)` for all complex `x`, whenever `a + ½` is
-not a nonpositive integer. When `2a` is a nonpositive even integer both sides are `0`, the right
-side through Mathlib's convention `Γ(2a) = 0`. -/
+/-- *Kummer's second transformation* (DLMF 13.6.9 with 10.39.5, in regularized form):
+$`e^{-x} \mathbf{M}(a, 2a, 2x) = \Gamma(a + \tfrac{1}{2}) \Gamma(2a)^{-1} \mathbf{F}(a + \tfrac{1}{2}, x^2/4)`
+for all complex {lean}`x`, whenever $`a + \tfrac{1}{2}` is not a nonpositive integer. When $`2a` is
+a nonpositive even integer both sides are $`0`, the right side through Mathlib's convention
+$`\Gamma(2a) = 0`. -/
 theorem exp_neg_mul_kummer_two_mul {a : ℂ} (ha : ∀ k : ℕ, a + 1 / 2 ≠ -k) (x : ℂ) :
     cexp (-x) * regularizedHGFun {a} {2 * a} (2 * x) =
       Gamma (a + 1 / 2) / Gamma (2 * a) * regularizedHGFun 0 {a + 1 / 2} (x ^ 2 / 4) := by

@@ -12,103 +12,121 @@ import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peetre's inequality for the Japanese bracket
 
-The Japanese bracket `⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)` is submultiplicative up to the factor `√2`:
-since `‖x + y‖ ^ 2 ≤ 2 ‖x‖ ^ 2 + 2 ‖y‖ ^ 2`,
+The Japanese bracket $`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}` is submultiplicative up to the
+factor $`\sqrt{2}`: since $`\|x + y\|^2 \le 2 \|x\|^2 + 2 \|y\|^2`,
 
-`1 + ‖x + y‖ ^ 2 ≤ 2 (1 + ‖x‖ ^ 2) (1 + ‖y‖ ^ 2)`.
+$`1 + \|x + y\|^2 \le 2 (1 + \|x\|^2) (1 + \|y\|^2)`.
 
-Raising this to the power `s / 2` gives, for `s ≥ 0`, `⟨x + y⟩ ^ s ≤ 2 ^ (s / 2) ⟨x⟩ ^ s ⟨y⟩ ^ s`.
-For `s < 0` the same bound for `-s`, applied to the decomposition `x = (x + y) + (-y)`, gives
-`⟨x + y⟩ ^ s ≤ 2 ^ (-s / 2) ⟨x⟩ ^ s ⟨y⟩ ^ (-s)`. Both cases are **Peetre's inequality**
+Raising this to the power $`s / 2` gives, for $`s \ge 0`,
+$`\langle x + y\rangle^s \le 2^{s / 2} \langle x\rangle^s \langle y\rangle^s`. For $`s < 0` the same
+bound for $`-s`, applied to the decomposition $`x = (x + y) + (-y)`, gives
+$`\langle x + y\rangle^s \le 2^{-s / 2} \langle x\rangle^s \langle y\rangle^{-s}`. Both cases are
+*Peetre's inequality*
 
-`⟨x + y⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨x⟩ ^ s ⟨y⟩ ^ |s|`, for every real `s`.
+$`\langle x + y\rangle^s \le 2^{|s| / 2} \langle x\rangle^s \langle y\rangle^{|s|}`, for every real
+$`s`.
 
-It says that translating a frequency by `y` changes the weight `⟨ξ⟩ ^ s` of the Bessel-potential
-space `H^s` by at most the factor `2 ^ (|s| / 2) ⟨y⟩ ^ |s|`. This is the estimate behind the
-boundedness of multiplication by Schwartz functions on `H^s` for every real `s`, and behind the
-commutator estimates of the pseudodifferential calculus.
+It says that translating a frequency by $`y` changes the weight $`\langle\xi\rangle^s` of the
+Bessel-potential space $`H^s` by at most the factor $`2^{|s| / 2} \langle y\rangle^{|s|}`. This is
+the estimate behind the boundedness of multiplication by Schwartz functions on $`H^s` for every real
+$`s`, and behind the commutator estimates of the pseudodifferential calculus.
 
-The brackets are written out as `(1 + ‖x‖ ^ 2) ^ (s / 2)`, the weight of Mathlib's
-`TemperedDistribution.besselPotential`.
+The brackets are written out as $`(1 + \|x\|^2)^{s / 2}`, the weight of Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.besselPotential`.
 
 ## Main declarations
 
-* `TauCeti.one_add_norm_add_sq_le`: `1 + ‖x + y‖ ^ 2 ≤ 2 (1 + ‖x‖ ^ 2) (1 + ‖y‖ ^ 2)`.
-* `TauCeti.one_add_norm_add_sq_rpow_le_mul`: Peetre's inequality
-  `⟨x + y⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨x⟩ ^ s ⟨y⟩ ^ |s|`.
-* `TauCeti.one_add_norm_sq_rpow_le_mul_sub`: the equivalent form
-  `⟨x⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨x - y⟩ ^ |s| ⟨y⟩ ^ s`.
-* `TauCeti.one_add_norm_sq_rpow_le_of_mem_segment`: along a segment, `⟨ξ⟩ ≤ √2 (1 + ‖w‖) ⟨ξ - η⟩`
-  for `w` between `ξ` and `η`.
-* `TauCeti.one_add_norm_sq_rpow_mul_rpow_le_mul_sub_left`,
-  `TauCeti.one_add_norm_sq_rpow_mul_rpow_le_mul_sub_right`: the two-weight forms
-  `⟨x⟩ ^ r ⟨y⟩ ^ (-s) ≤ 2 ^ (|s| / 2) ⟨x - y⟩ ^ |s| ⟨x⟩ ^ (r - s)` and
-  `⟨x⟩ ^ r ⟨y⟩ ^ (-s) ≤ 2 ^ (|r| / 2) ⟨x - y⟩ ^ |r| ⟨y⟩ ^ (r - s)`, which bound the Fourier
-  kernel of an operator from `H^s` to `H^r` by a function of `x - y` times a weight of order
-  `r - s` in either variable.
-* `TauCeti.one_add_norm_sq_rpow_le_of_norm_sub_le_one`: for `‖x - y‖ ≤ 1`,
-  `⟨x⟩ ^ s ≤ 2 ^ |s| ⟨y⟩ ^ s`.
-* `TauCeti.one_add_norm_sq_le_four_mul_of_norm_sub_le`: for `‖x - y‖ ≤ ⟨y⟩ / 2`, the squared
-  brackets of `x` and `y` are within a factor `4` of each other; these are the balls of the
-  Planck-scale localization of symbols.
-* `TauCeti.one_add_norm_sq_rpow_le_of_le_sq_mul`: if the squared brackets of `x` and `y` are within
-  a factor `c ^ 2` of each other, `c ≥ 1`, then `⟨x⟩ ^ s ≤ c ^ |s| ⟨y⟩ ^ s`.
-* `TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`: if `‖x‖ ≤ c ‖y‖` and `‖y‖ ≤ c ‖x‖` with
-  `c ≥ 1`, then `⟨x⟩ ^ s ≤ c ^ |s| ⟨y⟩ ^ s`; in particular
-  (`TauCeti.one_add_norm_sq_rpow_le_of_norm_eq_mul`) rescaling by `c ≥ 1` changes the weight
-  `⟨x⟩ ^ s` by at most the factor `c ^ |s|`.
-* `TauCeti.one_add_norm_smul_sq_rpow_le`: the same for the scalar multiple `c • x`,
-  `⟨c • x⟩ ^ s ≤ c ^ |s| ⟨x⟩ ^ s`.
-* `TauCeti.one_add_norm_smul_sq_rpow_le_max_mul`,
-  `TauCeti.min_mul_one_add_norm_sq_rpow_le_one_add_norm_smul_sq_rpow`: the sharp form for every
-  `c ≠ 0`, `min 1 (|c| ^ s) ⟨x⟩ ^ s ≤ ⟨c • x⟩ ^ s ≤ max 1 (|c| ^ s) ⟨x⟩ ^ s`.
-* `TauCeti.one_add_norm_sq_rpow_le_mul_of_norm_le_mul`: if only `‖x‖ ≤ c ‖y‖`, then
-  `⟨x⟩ ^ s ≤ (1 + c ^ 2) ^ (s / 2) ⟨y⟩ ^ s` for `s ≥ 0`; this compares `⟨A y⟩` with `⟨y⟩` for a
-  continuous linear map `A`.
-* `TauCeti.exists_one_add_norm_smul_sq_rpow_le`: rescaling by any `c ≠ 0` changes
-  `(1 + ‖x‖ ^ 2) ^ r` by at most a constant factor.
-* `TauCeti.one_add_norm_add_smul_sq_rpow_le`: Peetre's inequality for the shift `ξ + c • θ`
-  with `c ≥ 1`, `⟨ξ + c • θ⟩ ^ s ≤ 2 ^ (|s| / 2) c ^ |s| ⟨ξ⟩ ^ s ⟨θ⟩ ^ |s|`.
-* `TauCeti.one_add_norm_add_sq_rpow_le`: the subadditive form
-  `⟨x + y⟩ ^ s ≤ 2 ^ s (⟨x⟩ ^ s + ⟨y⟩ ^ s)` for `s ≥ 0`, which splits the weight of a convolution
-  between its two factors.
-* `TauCeti.one_add_norm_sq_rpow_le_one_add_norm_pow`: `⟨x⟩ ^ N ≤ (1 + ‖x‖) ^ N` for natural `N`.
-* `TauCeti.one_add_norm_sq_rpow_le_mul_one_add_norm_pow`: `⟨x⟩ ^ a ≤ ⟨x⟩ ^ b (1 + ‖x‖) ^ N` for
-  `a ≤ b + N`.
-* `TauCeti.one_add_norm_sq_rpow_add`: `⟨x⟩ ^ (s + t) = ⟨x⟩ ^ s ⟨x⟩ ^ t`.
-* `TauCeti.one_add_norm_sq_rpow_le_one`: `⟨x⟩ ^ s ≤ 1` for `s ≤ 0`.
-* `TauCeti.one_add_norm_sq_rpow_neg_mul_rpow`: `⟨x⟩ ^ (-s) ⟨x⟩ ^ s = 1`.
-* `TauCeti.one_add_norm_sq_rpow_one_div_two_pow`: `⟨x⟩ ^ i = (1 + ‖x‖ ^ 2) ^ (i / 2)` for
-  natural `i`.
-* `TauCeti.one_add_norm_sq_rpow_le_of_mul_norm_le_norm_sub`: if `c ‖x‖ ≤ ‖x - y‖`, then
-  `⟨y⟩ ^ s ≤ (c⁻¹ + 1) ^ |s| (1 + ‖x - y‖) ^ |s|`; this separates frequencies outside a cone
-  from those inside it.
-* `TauCeti.one_add_norm_sq_rpow_le_one_add_norm_pow_of_le`: `⟨x⟩ ^ s ≤ (1 + ‖x‖) ^ N` for real
-  `s ≤ N`.
-* `TauCeti.one_add_norm_sq_rpow_le_one_add_norm_rpow`: the bracket is at most the
-  inhomogeneous norm, `⟨x⟩ ^ r ≤ (1 + ‖x‖) ^ r` for `r ≥ 0`.
-* `TauCeti.one_add_norm_rpow_le_max_mul_one_add_norm_sq_rpow`,
-  `TauCeti.min_mul_one_add_norm_sq_rpow_le_one_add_norm_rpow`: for every real `s` the
+* {forward}`TauCeti.one_add_norm_add_sq_le`: $`1 + \|x + y\|^2 \le 2 (1 + \|x\|^2) (1 + \|y\|^2)`.
+* {forward}`TauCeti.one_add_norm_add_sq_rpow_le_mul`: Peetre's inequality
+  $`\langle x + y\rangle^s \le 2^{|s| / 2} \langle x\rangle^s \langle y\rangle^{|s|}`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_mul_sub`: the equivalent form
+  $`\langle x\rangle^s \le 2^{|s| / 2} \langle x - y\rangle^{|s|} \langle y\rangle^s`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_of_mem_segment`: along a segment,
+  $`\langle\xi\rangle \le \sqrt{2} (1 + \|w\|) \langle\xi - \eta\rangle` for $`w` between $`\xi` and
+  $`\eta`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_mul_rpow_le_mul_sub_left`,
+  {forward}`TauCeti.one_add_norm_sq_rpow_mul_rpow_le_mul_sub_right`: the two-weight forms
+  $`\langle x\rangle^r \langle y\rangle^{-s} \le 2^{|s| / 2} \langle x - y\rangle^{|s|} \langle x\rangle^{r - s}`
+  and
+  $`\langle x\rangle^r \langle y\rangle^{-s} \le 2^{|r| / 2} \langle x - y\rangle^{|r|} \langle y\rangle^{r - s}`,
+  which bound the Fourier kernel of an operator from $`H^s` to $`H^r` by a function of $`x - y`
+  times a weight of order $`r - s` in either variable.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_of_norm_sub_le_one`: for $`\|x - y\| \le 1`,
+  $`\langle x\rangle^s \le 2^{|s|} \langle y\rangle^s`.
+* {forward}`TauCeti.one_add_norm_sq_le_four_mul_of_norm_sub_le`: for
+  $`\|x - y\| \le \langle y\rangle / 2`, the squared brackets of $`x` and $`y` are within a factor
+  $`4` of each other; these are the balls of the Planck-scale localization of symbols.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_of_le_sq_mul`: if the squared brackets of $`x` and $`y`
+  are within a factor $`c^2` of each other, $`c \ge 1`, then
+  $`\langle x\rangle^s \le c^{|s|} \langle y\rangle^s`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`: if $`\|x\| \le c \|y\|` and
+  $`\|y\| \le c \|x\|` with $`c \ge 1`, then $`\langle x\rangle^s \le c^{|s|} \langle y\rangle^s`;
+  in particular ({forward}`TauCeti.one_add_norm_sq_rpow_le_of_norm_eq_mul`) rescaling by $`c \ge 1`
+  changes the weight $`\langle x\rangle^s` by at most the factor $`c^{|s|}`.
+* {forward}`TauCeti.one_add_norm_smul_sq_rpow_le`: the same for the scalar multiple $`c \cdot x`,
+  $`\langle c \cdot x\rangle^s \le c^{|s|} \langle x\rangle^s`.
+* {forward}`TauCeti.one_add_norm_smul_sq_rpow_le_max_mul`,
+  {forward}`TauCeti.min_mul_one_add_norm_sq_rpow_le_one_add_norm_smul_sq_rpow`: the sharp form for
+  every $`c \ne 0`,
+  $`\min 1 (|c|^s) \langle x\rangle^s \le \langle c \cdot x\rangle^s \le \max 1 (|c|^s) \langle x\rangle^s`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_mul_of_norm_le_mul`: if only $`\|x\| \le c \|y\|`, then
+  $`\langle x\rangle^s \le (1 + c^2)^{s / 2} \langle y\rangle^s` for $`s \ge 0`; this compares
+  $`\langle A y\rangle` with $`\langle y\rangle` for a continuous linear map $`A`.
+* {forward}`TauCeti.exists_one_add_norm_smul_sq_rpow_le`: rescaling by any $`c \ne 0` changes
+  $`(1 + \|x\|^2)^r` by at most a constant factor.
+* {forward}`TauCeti.one_add_norm_add_smul_sq_rpow_le`: Peetre's inequality for the shift
+  $`\xi + c \cdot \theta` with $`c \ge 1`,
+  $`\langle \xi + c \cdot \theta\rangle^s \le 2^{|s| / 2} c^{|s|} \langle\xi\rangle^s \langle\theta\rangle^{|s|}`.
+* {forward}`TauCeti.one_add_norm_add_sq_rpow_le`: the subadditive form
+  $`\langle x + y\rangle^s \le 2^s (\langle x\rangle^s + \langle y\rangle^s)` for $`s \ge 0`, which
+  splits the weight of a convolution between its two factors.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_one_add_norm_pow`:
+  $`\langle x\rangle^N \le (1 + \|x\|)^N` for natural $`N`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_mul_one_add_norm_pow`:
+  $`\langle x\rangle^a \le \langle x\rangle^b (1 + \|x\|)^N` for $`a \le b + N`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_add`:
+  $`\langle x\rangle^{s + t} = \langle x\rangle^s \langle x\rangle^t`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_one`: $`\langle x\rangle^s \le 1` for $`s \le 0`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_neg_mul_rpow`:
+  $`\langle x\rangle^{-s} \langle x\rangle^s = 1`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_one_div_two_pow`:
+  $`\langle x\rangle^i = (1 + \|x\|^2)^{i / 2}` for natural $`i`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_of_mul_norm_le_norm_sub`: if $`c \|x\| \le \|x - y\|`,
+  then $`\langle y\rangle^s \le (c^{-1} + 1)^{|s|} (1 + \|x - y\|)^{|s|}`; this separates
+  frequencies outside a cone from those inside it.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_one_add_norm_pow_of_le`:
+  $`\langle x\rangle^s \le (1 + \|x\|)^N` for real $`s \le N`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_one_add_norm_rpow`: the bracket is at most the
+  inhomogeneous norm, $`\langle x\rangle^r \le (1 + \|x\|)^r` for $`r \ge 0`.
+* {forward}`TauCeti.one_add_norm_rpow_le_max_mul_one_add_norm_sq_rpow`,
+  {forward}`TauCeti.min_mul_one_add_norm_sq_rpow_le_one_add_norm_rpow`: for every real $`s` the
   inhomogeneous weight and the bracket are comparable with the sharp constants,
-  `min 1 (2 ^ (s / 2)) ⟨x⟩ ^ s ≤ (1 + ‖x‖) ^ s ≤ max 1 (2 ^ (s / 2)) ⟨x⟩ ^ s`.
-* `TauCeti.one_add_norm_sq_rpow_le_two_pow_mul_one_add_norm_pow`: the comparison
-  `⟨x⟩ ^ N ≤ 2 ^ N (1 + ‖x‖ ^ N)` of a natural power of the bracket with a power of the norm.
-* `TauCeti.one_add_norm_sq_rpow_le_max_mul_rpow`: where `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` with
-  `a, R > 0`, every power `⟨ξ⟩ ^ u` is at most a constant times `R ^ u`.
-* `TauCeti.one_add_norm_smul_sq_rpow_le_max_mul_rpow`: on an annulus `0 < c ≤ ‖ζ‖ ≤ d`, the
-  bracket power `(1 + ‖t ζ‖ ^ 2) ^ (u / 2)` is `O(t ^ u)` for `t ≥ 1`.
-* `TauCeti.exists_pos_forall_mul_one_add_norm_sq_rpow_le_of_lt`: for `d' < d` and `M ≥ 0`
-  there is `r₀ > 0` with `M ρ ⟨ξ⟩ ^ d' ≤ (1 + ρ ⟨ξ⟩ ^ d) / 2` for `0 ≤ ρ < r₀`, so a weight of
-  lower order is relatively small for small parameters.
+  $`\min 1 (2^{s / 2}) \langle x\rangle^s \le (1 + \|x\|)^s \le \max 1 (2^{s / 2}) \langle x\rangle^s`.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_two_pow_mul_one_add_norm_pow`: the comparison
+  $`\langle x\rangle^N \le 2^N (1 + \|x\|^N)` of a natural power of the bracket with a power of the
+  norm.
+* {forward}`TauCeti.one_add_norm_sq_rpow_le_max_mul_rpow`: where
+  $`a R^2 \le 1 + \|\xi\|^2 \le b R^2` with $`a, R > 0`, every power $`\langle\xi\rangle^u` is at
+  most a constant times $`R^u`.
+* {forward}`TauCeti.one_add_norm_smul_sq_rpow_le_max_mul_rpow`: on an annulus
+  $`0 < c \le \|\zeta\| \le d`, the bracket power $`(1 + \|t \zeta\|^2)^{u / 2}` is $`O(t^u)` for
+  $`t \ge 1`.
+* {forward}`TauCeti.exists_pos_forall_mul_one_add_norm_sq_rpow_le_of_lt`: for $`d' < d` and
+  $`M \ge 0` there is $`r_0 > 0` with
+  $`M \rho \langle\xi\rangle^{d'} \le (1 + \rho \langle\xi\rangle^d) / 2` for $`0 \le \rho < r_0`,
+  so a weight of lower order is relatively small for small parameters.
 
 ## References
 
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed., Wiley, 1999,
-  §9.3 (Peetre's inequality, used for multiplication by Schwartz functions on `H_s`).
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed., Wiley, 1999,
+  §9.3 (Peetre's inequality, used for multiplication by Schwartz functions on $`H_s`).
 -/
 
 public section
@@ -117,8 +135,8 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddGroup E]
 
-/-- The square of the Japanese bracket is submultiplicative up to the factor `2`:
-`1 + ‖x + y‖ ^ 2 ≤ 2 (1 + ‖x‖ ^ 2) (1 + ‖y‖ ^ 2)`. -/
+/-- The square of the Japanese bracket is submultiplicative up to the factor $`2`:
+$`1 + \|x + y\|^2 \le 2 (1 + \|x\|^2) (1 + \|y\|^2)`. -/
 theorem one_add_norm_add_sq_le (x y : E) :
     1 + ‖x + y‖ ^ 2 ≤ 2 * ((1 + ‖x‖ ^ 2) * (1 + ‖y‖ ^ 2)) := by
   have h : ‖x + y‖ ^ 2 ≤ 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) :=
@@ -133,8 +151,10 @@ private theorem one_add_norm_add_sq_rpow_le_mul_of_nonneg {s : ℝ} (hs : 0 ≤ 
     ← Real.mul_rpow (by positivity) (by positivity), mul_assoc]
   exact Real.rpow_le_rpow (by positivity) (one_add_norm_add_sq_le x y) (by linarith)
 
-/-- **Peetre's inequality.** For every real `s`, the Japanese bracket `⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1/2)`
-satisfies `⟨x + y⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨x⟩ ^ s ⟨y⟩ ^ |s|`. -/
+/-- *Peetre's inequality.* For every real {lean}`s`, the Japanese bracket
+$`\langle x\rangle = (1 + \|x\|^2)^{1/2}` satisfies
+$`\langle x + y\rangle^s \le 2^{|s| / 2} \langle x\rangle^s \langle y\rangle^{|s|}`.
+-/
 theorem one_add_norm_add_sq_rpow_le_mul (s : ℝ) (x y : E) :
     (1 + ‖x + y‖ ^ 2) ^ (s / 2) ≤
       2 ^ (|s| / 2) * (1 + ‖x‖ ^ 2) ^ (s / 2) * (1 + ‖y‖ ^ 2) ^ (|s| / 2) := by
@@ -160,8 +180,9 @@ theorem one_add_norm_add_sq_rpow_le_mul (s : ℝ) (x y : E) :
       _ = 2 ^ (-s / 2) * (b ^ (-s / 2))⁻¹ * c ^ (-s / 2) * a ^ (-s / 2) := by ring
 
 omit [SeminormedAddGroup E] in
-/-- **Peetre's inequality**, in the form `⟨x⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨x - y⟩ ^ |s| ⟨y⟩ ^ s` for every
-real `s`. -/
+/-- *Peetre's inequality*, in the form
+$`\langle x\rangle^s \le 2^{|s| / 2} \langle x - y\rangle^{|s|} \langle y\rangle^s` for every real
+{lean}`s`. -/
 theorem one_add_norm_sq_rpow_le_mul_sub [SeminormedAddCommGroup E] (s : ℝ) (x y : E) :
     (1 + ‖x‖ ^ 2) ^ (s / 2) ≤
       2 ^ (|s| / 2) * (1 + ‖x - y‖ ^ 2) ^ (|s| / 2) * (1 + ‖y‖ ^ 2) ^ (s / 2) := by
@@ -170,8 +191,8 @@ theorem one_add_norm_sq_rpow_le_mul_sub [SeminormedAddCommGroup E] (s : ℝ) (x 
   linarith
 
 omit [SeminormedAddGroup E] in
-/-- **Peetre's inequality along a segment**: for `w` on the segment from `ξ` to `η`,
-`⟨ξ⟩ ≤ √2 (1 + ‖w‖) ⟨ξ - η⟩`. -/
+/-- *Peetre's inequality along a segment*: for {lean}`w` on the segment from {lean}`ξ` to {lean}`η`,
+$`\langle\xi\rangle \le \sqrt{2} (1 + \|w\|) \langle\xi - \eta\rangle`. -/
 theorem one_add_norm_sq_rpow_le_of_mem_segment [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {ξ η w : E} (hw : w ∈ segment ℝ ξ η) :
     (1 + ‖ξ‖ ^ 2) ^ (1 / 2 : ℝ) ≤ √2 * (1 + ‖w‖) * (1 + ‖ξ - η‖ ^ 2) ^ (1 / 2 : ℝ) := by
@@ -186,8 +207,9 @@ theorem one_add_norm_sq_rpow_le_of_mem_segment [SeminormedAddCommGroup E] [Norme
   gcongr
 
 omit [SeminormedAddGroup E] in
-/-- **Peetre's inequality** for a pair of weights, with the decay in `x`:
-`⟨x⟩ ^ r ⟨y⟩ ^ (-s) ≤ 2 ^ (|s| / 2) ⟨x - y⟩ ^ |s| ⟨x⟩ ^ (r - s)` for all real `r` and `s`. -/
+/-- *Peetre's inequality* for a pair of weights, with the decay in {lean}`x`:
+$`\langle x\rangle^r \langle y\rangle^{-s} \le 2^{|s| / 2} \langle x - y\rangle^{|s|} \langle x\rangle^{r - s}`
+for all real {lean}`r` and {lean}`s`. -/
 theorem one_add_norm_sq_rpow_mul_rpow_le_mul_sub_left [SeminormedAddCommGroup E] (r s : ℝ)
     (x y : E) :
     (1 + ‖x‖ ^ 2) ^ (r / 2) * (1 + ‖y‖ ^ 2) ^ (-s / 2) ≤
@@ -204,8 +226,9 @@ theorem one_add_norm_sq_rpow_mul_rpow_le_mul_sub_left [SeminormedAddCommGroup E]
     _ = _ := by rw [← Real.rpow_add hx]; ring_nf
 
 omit [SeminormedAddGroup E] in
-/-- **Peetre's inequality** for a pair of weights, with the decay in `y`:
-`⟨x⟩ ^ r ⟨y⟩ ^ (-s) ≤ 2 ^ (|r| / 2) ⟨x - y⟩ ^ |r| ⟨y⟩ ^ (r - s)` for all real `r` and `s`. -/
+/-- *Peetre's inequality* for a pair of weights, with the decay in {lean}`y`:
+$`\langle x\rangle^r \langle y\rangle^{-s} \le 2^{|r| / 2} \langle x - y\rangle^{|r|} \langle y\rangle^{r - s}`
+for all real {lean}`r` and {lean}`s`. -/
 theorem one_add_norm_sq_rpow_mul_rpow_le_mul_sub_right [SeminormedAddCommGroup E] (r s : ℝ)
     (x y : E) :
     (1 + ‖x‖ ^ 2) ^ (r / 2) * (1 + ‖y‖ ^ 2) ^ (-s / 2) ≤
@@ -221,8 +244,8 @@ theorem one_add_norm_sq_rpow_mul_rpow_le_mul_sub_right [SeminormedAddCommGroup E
     _ = _ := by rw [← Real.rpow_add hy]; ring_nf
 
 omit [SeminormedAddGroup E] in
-/-- Within distance one of `y`, the weight `⟨x⟩ ^ s` is at most `2 ^ |s| ⟨y⟩ ^ s`, for every real
-`s`. -/
+/-- Within distance one of {lean}`y`, the weight $`\langle x\rangle^s` is at most
+$`2^{|s|} \langle y\rangle^s`, for every real {lean}`s`. -/
 theorem one_add_norm_sq_rpow_le_of_norm_sub_le_one [SeminormedAddCommGroup E] {x y : E}
     (h : ‖x - y‖ ≤ 1) (s : ℝ) :
     (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ 2 ^ |s| * (1 + ‖y‖ ^ 2) ^ (s / 2) := by
@@ -236,8 +259,8 @@ theorem one_add_norm_sq_rpow_le_of_norm_sub_le_one [SeminormedAddCommGroup E] {x
         rw [← Real.rpow_add two_pos]
         ring_nf
 
-/-- Within distance `⟨y⟩ / 2` of `y`, the squares of the Japanese brackets of `x` and `y` are
-comparable: each is at most four times the other. -/
+/-- Within distance $`\langle y\rangle / 2` of {lean}`y`, the squares of the Japanese brackets of
+{lean}`x` and {lean}`y` are comparable: each is at most four times the other. -/
 theorem one_add_norm_sq_le_four_mul_of_norm_sub_le {x y : E}
     (h : ‖x - y‖ ≤ √(1 + ‖y‖ ^ 2) / 2) :
     1 + ‖x‖ ^ 2 ≤ 4 * (1 + ‖y‖ ^ 2) ∧ 1 + ‖y‖ ^ 2 ≤ 4 * (1 + ‖x‖ ^ 2) := by
@@ -253,9 +276,9 @@ theorem one_add_norm_sq_le_four_mul_of_norm_sub_le {x y : E}
   · nlinarith [mul_self_le_mul_self (norm_nonneg y) h₂, sq_nonneg (‖x‖ - ‖x - y‖)]
 
 omit [SeminormedAddGroup E] in
-/-- Japanese brackets whose squares are each at most `c ^ 2` times the other, `c ≥ 1`, are
-comparable in every real power: `(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| (1 + ‖y‖ ^ 2) ^ (s / 2)`. This
-is `Real.rpow_le_max_mul_rpow` with the factors `c ^ (-2)` and `c ^ 2`. -/
+/-- Japanese brackets whose squares are each at most $`c^2` times the other, $`c \ge 1`, are
+comparable in every real power: {lean}`(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| * (1 + ‖y‖ ^ 2) ^ (s / 2)`.
+This is {name}`Real.rpow_le_max_mul_rpow` with the factors $`c^{-2}` and $`c^2`. -/
 theorem one_add_norm_sq_rpow_le_of_le_sq_mul [SeminormedAddGroup E] {F : Type*}
     [SeminormedAddGroup F] {c : ℝ} (hc : 1 ≤ c) (s : ℝ) {x : E} {y : F}
     (hxy : 1 + ‖x‖ ^ 2 ≤ c ^ 2 * (1 + ‖y‖ ^ 2)) (hyx : 1 + ‖y‖ ^ 2 ≤ c ^ 2 * (1 + ‖x‖ ^ 2)) :
@@ -275,10 +298,12 @@ theorem one_add_norm_sq_rpow_le_of_le_sq_mul [SeminormedAddGroup E] {F : Type*}
     exact Real.rpow_le_rpow_of_exponent_le hc (le_abs_self s)
 
 omit [SeminormedAddGroup E] in
-/-- Comparable norms give comparable Japanese bracket weights: if `‖x‖ ≤ c ‖y‖` and `‖y‖ ≤ c ‖x‖`
-with `c ≥ 1`, then `(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| (1 + ‖y‖ ^ 2) ^ (s / 2)` for every real `s`.
-For `s ≥ 0` this uses `‖x‖ ≤ c ‖y‖`, and for `s < 0` it uses `‖y‖ ≤ c ‖x‖`. This applies to
-`y = A x` for a continuous linear equivalence `A` with `c ≥ max 1 (max ‖A‖ ‖A⁻¹‖)`. -/
+/-- Comparable norms give comparable Japanese bracket weights: if $`\|x\| \le c \|y\|` and
+$`\|y\| \le c \|x\|` with $`c \ge 1`, then
+{lean}`(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| * (1 + ‖y‖ ^ 2) ^ (s / 2)` for every real {lean}`s`. For
+$`s \ge 0` this uses $`\|x\| \le c \|y\|`, and for $`s < 0` it uses $`\|y\| \le c \|x\|`. This
+applies to $`y = A(x)` for a continuous linear equivalence $`A` with
+$`c \ge \max 1 (\max \|A\| \|A^{-1}\|)`. -/
 theorem one_add_norm_sq_rpow_le_of_norm_le_mul [SeminormedAddGroup E] {F : Type*}
     [SeminormedAddGroup F] {c : ℝ} (hc : 1 ≤ c) (s : ℝ) {x : E} {y : F} (hxy : ‖x‖ ≤ c * ‖y‖)
     (hyx : ‖y‖ ≤ c * ‖x‖) :
@@ -291,8 +316,9 @@ theorem one_add_norm_sq_rpow_le_of_norm_le_mul [SeminormedAddGroup E] {F : Type*
     (hsq (norm_nonneg y) hyx)
 
 omit [SeminormedAddGroup E] in
-/-- Rescaling by a factor `c ≥ 1` changes the Japanese bracket weight by at most `c ^ |s|`: if
-`‖x‖ = c ‖y‖`, then `(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| (1 + ‖y‖ ^ 2) ^ (s / 2)` for every real `s`.
+/-- Rescaling by a factor $`c \ge 1` changes the Japanese bracket weight by at most {lean}`c ^ |s|`:
+if $`\|x\| = c \|y\|`, then {lean}`(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| * (1 + ‖y‖ ^ 2) ^ (s / 2)` for
+every real {lean}`s`.
 -/
 theorem one_add_norm_sq_rpow_le_of_norm_eq_mul [SeminormedAddGroup E] {F : Type*}
     [SeminormedAddGroup F] {c : ℝ} (hc : 1 ≤ c) (s : ℝ) {x : E} {y : F} (h : ‖x‖ = c * ‖y‖) :
@@ -302,8 +328,8 @@ theorem one_add_norm_sq_rpow_le_of_norm_eq_mul [SeminormedAddGroup E] {F : Type*
     nlinarith [norm_nonneg y, mul_self_le_mul_self zero_le_one hc]
 
 /-- A one-sided norm comparison bounds the nonnegative bracket powers on one side: if
-`‖x‖ ≤ c ‖y‖`, then `(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + c ^ 2) ^ (s / 2) (1 + ‖y‖ ^ 2) ^ (s / 2)` for
-`s ≥ 0`. This applies to `x = A y` for a continuous linear map `A` with `c = ‖A‖`. -/
+$`\|x\| \le c \|y\|`, then $`(1 + \|x\|^2)^{s / 2} \le (1 + c^2)^{s / 2} (1 + \|y\|^2)^{s / 2}` for
+$`s \ge 0`. This applies to $`x = A(y)` for a continuous linear map $`A` with $`c = \|A\|`. -/
 theorem one_add_norm_sq_rpow_le_mul_of_norm_le_mul {F : Type*} [SeminormedAddGroup F] {c s : ℝ}
     (hs : 0 ≤ s) {x : E} {y : F} (h : ‖x‖ ≤ c * ‖y‖) :
     (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + c ^ 2) ^ (s / 2) * (1 + ‖y‖ ^ 2) ^ (s / 2) := by
@@ -312,8 +338,8 @@ theorem one_add_norm_sq_rpow_le_mul_of_norm_le_mul {F : Type*} [SeminormedAddGro
   nlinarith [mul_self_le_mul_self (norm_nonneg x) h, sq_nonneg c, sq_nonneg ‖y‖]
 
 omit [SeminormedAddGroup E] in
-/-- Scaling by `c ≥ 1` changes the Japanese bracket weight by at most `c ^ |s|`:
-`(1 + ‖c • x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| (1 + ‖x‖ ^ 2) ^ (s / 2)` for every real `s`. -/
+/-- Scaling by $`c \ge 1` changes the Japanese bracket weight by at most {lean}`c ^ |s|`:
+{lean}`(1 + ‖c • x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| * (1 + ‖x‖ ^ 2) ^ (s / 2)` for every real {lean}`s`. -/
 theorem one_add_norm_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
     (hc : 1 ≤ c) (s : ℝ) (x : E) :
     (1 + ‖c • x‖ ^ 2) ^ (s / 2) ≤ c ^ |s| * (1 + ‖x‖ ^ 2) ^ (s / 2) :=
@@ -321,10 +347,11 @@ theorem one_add_norm_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSpace ℝ
     (by rw [norm_smul, Real.norm_of_nonneg (zero_le_one.trans hc)])
 
 omit [SeminormedAddGroup E] in
-/-- **Sharp scaling of the Japanese bracket weight, upper bound.** Rescaling the argument by
-`c ≠ 0` multiplies the weight by at most `max 1 (|c| ^ s)`:
-`(1 + ‖c • x‖ ^ 2) ^ (s / 2) ≤ max 1 (|c| ^ s) (1 + ‖x‖ ^ 2) ^ (s / 2)` for every real `s`. The
-factor is attained at `x = 0` when it is `1`, and approached as `‖x‖ → ∞` when it is `|c| ^ s`. -/
+/-- *Sharp scaling of the Japanese bracket weight, upper bound.* Rescaling the argument by
+$`c \ne 0` multiplies the weight by at most {lean}`max 1 (|c| ^ s)`:
+$`(1 + \|c \cdot x\|^2)^{s / 2} \le \max 1 (|c|^s) (1 + \|x\|^2)^{s / 2}` for every real {lean}`s`.
+The factor is attained at $`x = 0` when it is $`1`, and approached as $`\|x\| \to \infty` when it is
+$`|c|^s`. -/
 theorem one_add_norm_smul_sq_rpow_le_max_mul [SeminormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
     (hc : c ≠ 0) (s : ℝ) (x : E) :
     (1 + ‖c • x‖ ^ 2) ^ (s / 2) ≤ max 1 (|c| ^ s) * (1 + ‖x‖ ^ 2) ^ (s / 2) := by
@@ -345,9 +372,10 @@ theorem one_add_norm_smul_sq_rpow_le_max_mul [SeminormedAddCommGroup E] [NormedS
     · rw [min_eq_right h, max_eq_left h, Real.one_rpow, hpow, max_comm]
 
 omit [SeminormedAddGroup E] in
-/-- **Sharp scaling of the Japanese bracket weight, lower bound.** Rescaling the argument by
-`c ≠ 0` multiplies the weight by at least `min 1 (|c| ^ s)`:
-`min 1 (|c| ^ s) (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖c • x‖ ^ 2) ^ (s / 2)` for every real `s`. -/
+/-- *Sharp scaling of the Japanese bracket weight, lower bound.* Rescaling the argument by
+$`c \ne 0` multiplies the weight by at least {lean}`min 1 (|c| ^ s)`:
+$`\min 1 (|c|^s) (1 + \|x\|^2)^{s / 2} \le (1 + \|c \cdot x\|^2)^{s / 2}` for every real {lean}`s`.
+-/
 theorem min_mul_one_add_norm_sq_rpow_le_one_add_norm_smul_sq_rpow [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {c : ℝ} (hc : c ≠ 0) (s : ℝ) (x : E) :
     min 1 (|c| ^ s) * (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖c • x‖ ^ 2) ^ (s / 2) := by
@@ -360,7 +388,7 @@ theorem min_mul_one_add_norm_sq_rpow_le_one_add_norm_smul_sq_rpow [SeminormedAdd
     _ = (1 + ‖c • x‖ ^ 2) ^ (s / 2) := by rw [← mul_assoc, min_one_mul_max_one_inv hb, one_mul]
 
 omit [SeminormedAddGroup E] in
-/-- Rescaling the argument by `c ≠ 0` changes `(1 + ‖x‖ ^ 2) ^ r` by at most a constant factor. -/
+/-- Rescaling the argument by $`c \ne 0` changes $`(1 + \|x\|^2)^r` by at most a constant factor. -/
 theorem exists_one_add_norm_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
     (hc : c ≠ 0) (r : ℝ) :
     ∃ C, ∀ x : E, (1 + ‖c • x‖ ^ 2) ^ r ≤ C * (1 + ‖x‖ ^ 2) ^ r :=
@@ -369,9 +397,10 @@ theorem exists_one_add_norm_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSp
       one_add_norm_smul_sq_rpow_le_max_mul hc (2 * r) x⟩
 
 omit [SeminormedAddGroup E] in
-/-- Peetre's inequality for the shift `ξ + c • θ` by a multiple of `θ` with `c ≥ 1`:
-`(1 + ‖ξ + c • θ‖ ^ 2) ^ (m / 2) ≤ 2 ^ (|m| / 2) c ^ |m| (1 + ‖ξ‖ ^ 2) ^ (m / 2)
-(1 + ‖θ‖ ^ 2) ^ (|m| / 2)` for every real `m`. -/
+/-- Peetre's inequality for the shift $`\xi + c \cdot \theta` by a multiple of {lean}`θ` with
+$`c \ge 1`:
+{lean}`(1 + ‖ξ + c • θ‖ ^ 2) ^ (m / 2) ≤ 2 ^ (|m| / 2) * c ^ |m| * (1 + ‖ξ‖ ^ 2) ^ (m / 2) * (1 + ‖θ‖ ^ 2) ^ (|m| / 2)`
+for every real {lean}`m`. -/
 theorem one_add_norm_add_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
     (hc : 1 ≤ c) (m : ℝ) (ξ θ : E) :
     (1 + ‖ξ + c • θ‖ ^ 2) ^ (m / 2) ≤
@@ -384,9 +413,9 @@ theorem one_add_norm_add_smul_sq_rpow_le [SeminormedAddCommGroup E] [NormedSpace
         gcongr
     _ = _ := by ring
 
-/-- **Peetre's inequality, subadditive form.** The Japanese bracket weight
-`(1 + ‖x‖ ^ 2) ^ (s / 2)` is subadditive up to a constant: for `s ≥ 0`,
-`(1 + ‖x + y‖ ^ 2) ^ (s / 2) ≤ 2 ^ s ((1 + ‖x‖ ^ 2) ^ (s / 2) + (1 + ‖y‖ ^ 2) ^ (s / 2))`. -/
+/-- *Peetre's inequality, subadditive form.* The Japanese bracket weight
+$`(1 + \|x\|^2)^{s / 2}` is subadditive up to a constant: for $`s \ge 0`,
+$`(1 + \|x + y\|^2)^{s / 2} \le 2^s ((1 + \|x\|^2)^{s / 2} + (1 + \|y\|^2)^{s / 2})`. -/
 theorem one_add_norm_add_sq_rpow_le {s : ℝ} (hs : 0 ≤ s) (x y : E) :
     (1 + ‖x + y‖ ^ 2) ^ (s / 2) ≤
       2 ^ s * ((1 + ‖x‖ ^ 2) ^ (s / 2) + (1 + ‖y‖ ^ 2) ^ (s / 2)) := by
@@ -412,8 +441,8 @@ theorem one_add_norm_add_sq_rpow_le {s : ℝ} (hs : 0 ≤ s) (x y : E) :
       gcongr
       exact max_le_add_of_nonneg (by positivity) (by positivity)
 
-/-- A natural power of the Japanese bracket is at most the same power of `1 + ‖x‖`:
-`(1 + ‖x‖ ^ 2) ^ (N / 2) ≤ (1 + ‖x‖) ^ N`. -/
+/-- A natural power of the Japanese bracket is at most the same power of $`1 + \|x\|`:
+$`(1 + \|x\|^2)^{N / 2} \le (1 + \|x\|)^N`. -/
 theorem one_add_norm_sq_rpow_le_one_add_norm_pow (x : E) (N : ℕ) :
     (1 + ‖x‖ ^ 2) ^ ((N : ℝ) / 2) ≤ (1 + ‖x‖) ^ N :=
   calc (1 + ‖x‖ ^ 2) ^ ((N : ℝ) / 2) ≤ ((1 + ‖x‖) ^ 2) ^ ((N : ℝ) / 2) :=
@@ -424,16 +453,16 @@ theorem one_add_norm_sq_rpow_le_one_add_norm_pow (x : E) (N : ℕ) :
           ← Real.rpow_natCast]
         ring_nf
 
-/-- A real power of the Japanese bracket is at most every larger natural power of `1 + ‖x‖`: if
-`s ≤ N`, then `(1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖x‖) ^ N`. -/
+/-- A real power of the Japanese bracket is at most every larger natural power of $`1 + \|x\|`: if
+$`s \le N`, then $`(1 + \|x\|^2)^{s / 2} \le (1 + \|x\|)^N`. -/
 theorem one_add_norm_sq_rpow_le_one_add_norm_pow_of_le (x : E) {s : ℝ} {N : ℕ} (hs : s ≤ N) :
     (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖x‖) ^ N :=
   (Real.rpow_le_rpow_of_exponent_le (le_add_of_nonneg_right (by positivity)) (by linarith)).trans
     (one_add_norm_sq_rpow_le_one_add_norm_pow x N)
 
-/-- Raising the order of the Japanese bracket by at most a natural number `N` costs at most the
-factor `(1 + ‖x‖) ^ N`: `(1 + ‖x‖ ^ 2) ^ (a / 2) ≤ (1 + ‖x‖ ^ 2) ^ (b / 2) (1 + ‖x‖) ^ N` for
-`a ≤ b + N`. -/
+/-- Raising the order of the Japanese bracket by at most a natural number {lean}`N` costs at most
+the factor $`(1 + \|x\|)^N`: $`(1 + \|x\|^2)^{a / 2} \le (1 + \|x\|^2)^{b / 2} (1 + \|x\|)^N` for
+$`a \le b + N`. -/
 theorem one_add_norm_sq_rpow_le_mul_one_add_norm_pow (x : E) {a b : ℝ} {N : ℕ}
     (h : a ≤ b + N) : (1 + ‖x‖ ^ 2) ^ (a / 2) ≤ (1 + ‖x‖ ^ 2) ^ (b / 2) * (1 + ‖x‖) ^ N :=
   calc (1 + ‖x‖ ^ 2) ^ (a / 2) ≤ (1 + ‖x‖ ^ 2) ^ ((b + N) / 2) :=
@@ -444,8 +473,8 @@ theorem one_add_norm_sq_rpow_le_mul_one_add_norm_pow (x : E) {a b : ℝ} {N : �
         gcongr
         exact one_add_norm_sq_rpow_le_one_add_norm_pow x N
 
-/-- The Japanese bracket is at most the inhomogeneous norm: for `r ≥ 0`,
-`(1 + ‖x‖ ^ 2) ^ (r / 2) ≤ (1 + ‖x‖) ^ r`. -/
+/-- The Japanese bracket is at most the inhomogeneous norm: for $`r \ge 0`,
+$`(1 + \|x\|^2)^{r / 2} \le (1 + \|x\|)^r`. -/
 theorem one_add_norm_sq_rpow_le_one_add_norm_rpow (x : E) {r : ℝ} (hr : 0 ≤ r) :
     (1 + ‖x‖ ^ 2) ^ (r / 2) ≤ (1 + ‖x‖) ^ r :=
   calc (1 + ‖x‖ ^ 2) ^ (r / 2) ≤ ((1 + ‖x‖) ^ 2) ^ (r / 2) :=
@@ -456,7 +485,7 @@ theorem one_add_norm_sq_rpow_le_one_add_norm_rpow (x : E) {r : ℝ} (hr : 0 ≤ 
         ring_nf
 
 /-- The square of the inhomogeneous weight is at most twice the squared bracket,
-`(1 + ‖x‖) ^ 2 ≤ 2 (1 + ‖x‖ ^ 2)`, and its real powers are powers of the square. -/
+$`(1 + \|x\|)^2 \le 2 (1 + \|x\|^2)`, and its real powers are powers of the square. -/
 private theorem one_add_norm_rpow_eq_and_bounds (x : E) (s : ℝ) :
     (1 + ‖x‖) ^ s = ((1 + ‖x‖) ^ 2) ^ (s / 2) ∧ (1 + ‖x‖) ^ 2 ≤ 2 * (1 + ‖x‖ ^ 2) := by
   refine ⟨?_, by nlinarith [sq_nonneg (‖x‖ - 1)]⟩
@@ -465,10 +494,10 @@ private theorem one_add_norm_rpow_eq_and_bounds (x : E) (s : ℝ) :
   push_cast
   ring
 
-/-- **The inhomogeneous weight is at most a multiple of the Japanese bracket.** For every real
-`s`, `(1 + ‖x‖) ^ s ≤ max 1 (2 ^ (s / 2)) (1 + ‖x‖ ^ 2) ^ (s / 2)`, that is
-`(1 + ‖x‖) ^ (2 s) ≤ max 1 (2 ^ s) (1 + ‖x‖ ^ 2) ^ s` after replacing `s` by `2 s`. Equality
-holds at `‖x‖ = 1` for `s ≥ 0` and at `x = 0` for `s ≤ 0`, so the constant is sharp. -/
+/-- *The inhomogeneous weight is at most a multiple of the Japanese bracket.* For every real
+{lean}`s`, $`(1 + \|x\|)^s \le \max 1 (2^{s / 2}) (1 + \|x\|^2)^{s / 2}`, that is
+$`(1 + \|x\|)^{2 s} \le \max 1 (2^s) (1 + \|x\|^2)^s` after replacing {lean}`s` by $`2 s`. Equality
+holds at $`\|x\| = 1` for $`s \ge 0` and at $`x = 0` for $`s \le 0`, so the constant is sharp. -/
 theorem one_add_norm_rpow_le_max_mul_one_add_norm_sq_rpow (x : E) (s : ℝ) :
     (1 + ‖x‖) ^ s ≤ max 1 (2 ^ (s / 2)) * (1 + ‖x‖ ^ 2) ^ (s / 2) := by
   rw [(one_add_norm_rpow_eq_and_bounds x s).1,
@@ -476,9 +505,9 @@ theorem one_add_norm_rpow_le_max_mul_one_add_norm_sq_rpow (x : E) (s : ℝ) :
   exact Real.add_rpow_le_max_two_rpow_mul (s / 2) (by positivity)
     (by nlinarith [sq_nonneg (‖x‖ - 1)])
 
-/-- **The inhomogeneous weight is at least a multiple of the Japanese bracket.** For every real
-`s`, `min 1 (2 ^ (s / 2)) (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖x‖) ^ s`. Equality holds at `x = 0` for
-`s ≥ 0` and at `‖x‖ = 1` for `s ≤ 0`, so the constant is sharp. -/
+/-- *The inhomogeneous weight is at least a multiple of the Japanese bracket.* For every real
+{lean}`s`, $`\min 1 (2^{s / 2}) (1 + \|x\|^2)^{s / 2} \le (1 + \|x\|)^s`. Equality holds at $`x = 0`
+for $`s \ge 0` and at $`\|x\| = 1` for $`s \le 0`, so the constant is sharp. -/
 theorem min_mul_one_add_norm_sq_rpow_le_one_add_norm_rpow (x : E) (s : ℝ) :
     min 1 (2 ^ (s / 2)) * (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ (1 + ‖x‖) ^ s := by
   rcases le_total 0 s with hs | hs
@@ -492,31 +521,35 @@ theorem min_mul_one_add_norm_sq_rpow_le_one_add_norm_rpow (x : E) (s : ℝ) :
     _ = (2 * (1 + ‖x‖ ^ 2)) ^ (s / 2) := (Real.mul_rpow (by norm_num) (by positivity)).symm
     _ ≤ ((1 + ‖x‖) ^ 2) ^ (s / 2) := Real.rpow_le_rpow_of_nonpos (by positivity) hhi (by linarith)
 
-/-- The powers of the Japanese bracket multiply: `⟨x⟩ ^ (s + t) = ⟨x⟩ ^ s ⟨x⟩ ^ t`. -/
+/-- The powers of the Japanese bracket multiply:
+$`\langle x\rangle^{s + t} = \langle x\rangle^s \langle x\rangle^t`. -/
 theorem one_add_norm_sq_rpow_add (x : E) (s t : ℝ) :
     (1 + ‖x‖ ^ 2) ^ ((s + t) / 2) = (1 + ‖x‖ ^ 2) ^ (s / 2) * (1 + ‖x‖ ^ 2) ^ (t / 2) := by
   rw [← Real.rpow_add (by positivity)]
   ring_nf
 
-/-- A nonpositive power of the Japanese bracket is at most `1`: `⟨x⟩ ^ s ≤ 1` for `s ≤ 0`. -/
+/-- A nonpositive power of the Japanese bracket is at most $`1`: $`\langle x\rangle^s \le 1` for
+$`s \le 0`. -/
 theorem one_add_norm_sq_rpow_le_one (x : E) {s : ℝ} (hs : s ≤ 0) : (1 + ‖x‖ ^ 2) ^ (s / 2) ≤ 1 :=
   Real.rpow_le_one_of_one_le_of_nonpos (by simp) (by linarith)
 
-/-- Opposite powers of the Japanese bracket cancel: `⟨x⟩ ^ (-s) ⟨x⟩ ^ s = 1`. -/
+/-- Opposite powers of the Japanese bracket cancel: $`\langle x\rangle^{-s} \langle x\rangle^s = 1`.
+-/
 theorem one_add_norm_sq_rpow_neg_mul_rpow (x : E) (s : ℝ) :
     (1 + ‖x‖ ^ 2) ^ (-s / 2) * (1 + ‖x‖ ^ 2) ^ (s / 2) = 1 := by
   rw [← one_add_norm_sq_rpow_add, neg_add_cancel, zero_div, Real.rpow_zero]
 
-/-- A natural power of the Japanese bracket `⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)` is the matching
-real power: `⟨x⟩ ^ i = (1 + ‖x‖ ^ 2) ^ (i / 2)`. -/
+/-- A natural power of the Japanese bracket $`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}` is the
+matching real power: $`\langle x\rangle^i = (1 + \|x\|^2)^{i / 2}`. -/
 theorem one_add_norm_sq_rpow_one_div_two_pow (x : E) (i : ℕ) :
     ((1 + ‖x‖ ^ 2) ^ ((1 : ℝ) / 2)) ^ i = (1 + ‖x‖ ^ 2) ^ ((i : ℝ) / 2) := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)]
   ring_nf
 
-/-- **The bracket away from a cone.** If `y` lies outside the open ball of radius `c ‖x‖` about
-`x`, `c > 0`, then `‖y‖` is controlled by `‖x - y‖`, and so is the bracket at `y`:
-`⟨y⟩ ^ s ≤ (c⁻¹ + 1) ^ |s| (1 + ‖x - y‖) ^ |s|` for every real `s`. -/
+/-- *The bracket away from a cone.* If {lean}`y` lies outside the open ball of radius $`c \|x\|`
+about {lean}`x`, $`c > 0`, then $`\|y\|` is controlled by $`\|x - y\|`, and so is the bracket at
+{lean}`y`: $`\langle y\rangle^s \le (c^{-1} + 1)^{|s|} (1 + \|x - y\|)^{|s|}` for every real
+{lean}`s`. -/
 theorem one_add_norm_sq_rpow_le_of_mul_norm_le_norm_sub {c : ℝ} (hc : 0 < c) {x y : E}
     (h : c * ‖x‖ ≤ ‖x - y‖) (s : ℝ) :
     (1 + ‖y‖ ^ 2) ^ (s / 2) ≤ (c⁻¹ + 1) ^ |s| * (1 + ‖x - y‖) ^ |s| := by
@@ -536,7 +569,7 @@ theorem one_add_norm_sq_rpow_le_of_mul_norm_le_norm_sub {c : ℝ} (hc : 0 < c) {
     _ = (c⁻¹ + 1) ^ |s| * (1 + ‖x - y‖) ^ |s| := Real.mul_rpow (by positivity) (by positivity)
 
 /-- A natural power of the Japanese bracket is comparable to the same power of the norm:
-`(1 + ‖x‖ ^ 2) ^ (N / 2) ≤ 2 ^ N (1 + ‖x‖ ^ N)`. -/
+$`(1 + \|x\|^2)^{N / 2} \le 2^N (1 + \|x\|^N)`. -/
 theorem one_add_norm_sq_rpow_le_two_pow_mul_one_add_norm_pow (x : E) (N : ℕ) :
     (1 + ‖x‖ ^ 2) ^ ((N : ℝ) / 2) ≤ 2 ^ N * (1 + ‖x‖ ^ N) :=
   calc (1 + ‖x‖ ^ 2) ^ ((N : ℝ) / 2) ≤ (1 + ‖x‖) ^ N :=
@@ -547,9 +580,9 @@ theorem one_add_norm_sq_rpow_le_two_pow_mul_one_add_norm_pow (x : E) (N : ℕ) :
         gcongr
         exacts [one_le_two, N.sub_le 1]
 
-/-- For `a > 0` and `R > 0`, where `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2`, every power
-`(1 + ‖ξ‖ ^ 2) ^ (u / 2)` of the Japanese bracket is at most
-`max (a ^ (u / 2)) (b ^ (u / 2)) R ^ u`. -/
+/-- For $`a > 0` and $`R > 0`, where $`a R^2 \le 1 + \|\xi\|^2 \le b R^2`, every power
+$`(1 + \|\xi\|^2)^{u / 2}` of the Japanese bracket is at most
+$`\max (a^{u / 2}) (b^{u / 2}) R^u`. -/
 theorem one_add_norm_sq_rpow_le_max_mul_rpow {a b R : ℝ} (ha : 0 < a) (hR : 0 < R) {ξ : E}
     (hξ : a * R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ∧ 1 + ‖ξ‖ ^ 2 ≤ b * R ^ 2) (u : ℝ) :
     (1 + ‖ξ‖ ^ 2) ^ (u / 2) ≤ max (a ^ (u / 2)) (b ^ (u / 2)) * R ^ u :=
@@ -560,9 +593,9 @@ theorem one_add_norm_sq_rpow_le_max_mul_rpow {a b R : ℝ} (ha : 0 < a) (hR : 0 
     ring
 
 omit [SeminormedAddGroup E] in
-/-- On the annulus `0 < c ≤ ‖ζ‖ ≤ d`, every power of the Japanese bracket of `t ζ` with `t ≥ 1` is
-at most a multiple of `t ^ u`: `(1 + ‖t ζ‖ ^ 2) ^ (u / 2) ≤ max ((c ^ 2) ^ (u / 2))
-((1 + d ^ 2) ^ (u / 2)) t ^ u`. -/
+/-- On the annulus $`0 < c \le \|\zeta\| \le d`, every power of the Japanese bracket of $`t \zeta`
+with $`t \ge 1` is at most a multiple of $`t^u`:
+$`(1 + \|t \zeta\|^2)^{u / 2} \le \max((c^2)^{u / 2}, (1 + d^2)^{u / 2}) t^u`. -/
 theorem one_add_norm_smul_sq_rpow_le_max_mul_rpow [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {c d t : ℝ} (hc : 0 < c) (ht : 1 ≤ t) {ζ : E} (hζ : c ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ d) (u : ℝ) :
     (1 + ‖t • ζ‖ ^ 2) ^ (u / 2) ≤ max ((c ^ 2) ^ (u / 2)) ((1 + d ^ 2) ^ (u / 2)) * t ^ u := by
@@ -573,12 +606,14 @@ theorem one_add_norm_smul_sq_rpow_le_max_mul_rpow [SeminormedAddCommGroup E] [No
   exact one_add_norm_sq_rpow_le_max_mul_rpow (by positivity) ht0
     ⟨by rw [htζ]; nlinarith, by rw [htζ]; nlinarith [one_le_pow₀ (n := 2) ht]⟩ u
 
-/-- **A weight of lower order is relatively small for small parameters.** For orders `d' < d`
-and every `M ≥ 0` there is `r₀ > 0` with `M ρ ⟨ξ⟩ ^ d' ≤ (1 + ρ ⟨ξ⟩ ^ d) / 2` for all `ξ` and
-`0 ≤ ρ < r₀`: the relative size `ρ ⟨ξ⟩ ^ d' / (1 + ρ ⟨ξ⟩ ^ d)` of a perturbation of order `d'` of a
-symbol of order `d` is uniformly small as `ρ → 0`. At large frequencies the ratio is at most
-`⟨ξ⟩ ^ (d' - d)`; on the remaining bounded set of frequencies it is at most a constant times
-`ρ`. -/
+/-- *A weight of lower order is relatively small for small parameters.* For orders $`d' < d` and
+every $`M \ge 0` there is $`r_0 > 0` with
+$`M \rho \langle\xi\rangle^{d'} \le (1 + \rho \langle\xi\rangle^d) / 2` for all $`\xi` and
+$`0 \le \rho < r_0`: the relative size
+$`\rho \langle\xi\rangle^{d'} / (1 + \rho \langle\xi\rangle^d)` of a perturbation of order
+{lean}`d'` of a symbol of order {lean}`d` is uniformly small as $`\rho \to 0`. At large frequencies
+the ratio is at most $`\langle\xi\rangle^{d' - d}`; on the remaining bounded set of frequencies it
+is at most a constant times $`\rho`. -/
 theorem exists_pos_forall_mul_one_add_norm_sq_rpow_le_of_lt {d d' : ℝ} (hd : d' < d) {M : ℝ}
     (hM : 0 ≤ M) :
     ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ ξ : E, ∀ ρ : ℝ, 0 ≤ ρ → ρ < r₀ →

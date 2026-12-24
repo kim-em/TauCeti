@@ -10,33 +10,40 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `√(t² - a²)` beyond the root `a`
+# The integral of $`\sqrt{t^2 - a^2}` beyond the root $`a`
 
-For `0 ≤ a ≤ x` the integral `∫ₐˣ √(t² - a²) dt` is the area under the upper branch of the
-hyperbola `s² = t² - a²` from its vertex. This file computes it in closed form,
-`(x √(x² - a²) - a² arcosh (x / a)) / 2`, bounds it below by `(x - a)² / 2`, shows that it is
-strictly increasing in `x ≥ a`, and finds its behaviour at the vertex: since
-`√(t² - a²) = √(t - a) √(t + a)` lies between `√(2a) √(t - a)` and `√(x + a) √(t - a)` on
-`[a, x]`, and `∫ₐˣ √(t - a) dt = (2 / 3) (x - a)^(3/2)` (`TauCeti.integral_sqrt_sub_const`),
-`(∫ₐˣ √(t² - a²) dt) / (x - a)^(3/2) → (2 / 3) √(2a)` as `x ↓ a`.
+For $`0 \le a \le x` the integral $`\int_a^x \sqrt{t^2 - a^2}\, dt` is the area under the upper
+branch of the hyperbola $`s^2 = t^2 - a^2` from its vertex. This file computes it in closed form,
+$`(x \sqrt{x^2 - a^2} - a^2 \operatorname{arcosh}(x / a)) / 2`, bounds it below by $`(x - a)^2 / 2`,
+shows that it is strictly increasing in $`x \ge a`, and finds its behaviour at the vertex: since
+$`\sqrt{t^2 - a^2} = \sqrt{t - a} \sqrt{t + a}` lies between $`\sqrt{2a} \sqrt{t - a}` and
+$`\sqrt{x + a} \sqrt{t - a}` on $`[a, x]`, and $`\int_a^x \sqrt{t - a}\, dt = (2 / 3) (x - a)^{3/2}`
+({name}`TauCeti.integral_sqrt_sub_const`),
+$`\left(\int_a^x \sqrt{t^2 - a^2}\, dt\right) / (x - a)^{3/2} \to (2 / 3) \sqrt{2a}` as
+$`x \downarrow a`.
 
-For `a = 2`, `β > 0` and `x ≥ 2`, multiplying this integral by `β / 2` gives the finite branch
-`J_β(x) = (β / 2) ∫₂ˣ √(t² - 4) dt` of the rate function of the largest eigenvalue of the
-Gaussian beta ensemble, and its edge behaviour `J_β(x) ~ (2β / 3) (x - 2)^(3/2)` is `β / 2` times
-the case `a = 2` of the last limit.
+For $`a = 2`, $`\beta > 0` and $`x \ge 2`, multiplying this integral by $`\beta / 2` gives the
+finite branch $`J_\beta(x) = (\beta / 2) \int_2^x \sqrt{t^2 - 4}\, dt` of the rate function of the
+largest eigenvalue of the Gaussian beta ensemble, and its edge behaviour
+$`J_\beta(x) \sim (2\beta / 3) (x - 2)^{3/2}` is $`\beta / 2` times the case $`a = 2` of the last
+limit.
 
 ## Main declarations
 
-* `TauCeti.integral_sqrt_sq_sub_sq`: the closed form of `∫ₐˣ √(t² - a²) dt`.
-* `TauCeti.sq_sub_div_two_le_integral_sqrt_sq_sub_sq`: the lower bound `(x - a)² / 2`.
-* `TauCeti.strictMonoOn_integral_sqrt_sq_sub_sq` and `TauCeti.integral_sqrt_sq_sub_sq_pos`: the
-  integral is strictly increasing on `[a, ∞)`, hence positive for `x > a`.
-* `TauCeti.mul_rpow_le_integral_sqrt_sq_sub_sq` and
-  `TauCeti.integral_sqrt_sq_sub_sq_le_mul_rpow`: the bounds
-  `(2 / 3) √(2a) (x - a)^(3/2) ≤ ∫ₐˣ √(t² - a²) dt ≤ (2 / 3) √(x + a) (x - a)^(3/2)`.
-* `TauCeti.tendsto_integral_sqrt_sq_sub_sq_div_rpow`: the behaviour at the vertex.
+* {forward}`TauCeti.integral_sqrt_sq_sub_sq`: the closed form of $`\int_a^x \sqrt{t^2 - a^2}\, dt`.
+* {forward}`TauCeti.sq_sub_div_two_le_integral_sqrt_sq_sub_sq`: the lower bound $`(x - a)^2 / 2`.
+* {forward}`TauCeti.strictMonoOn_integral_sqrt_sq_sub_sq` and
+  {forward}`TauCeti.integral_sqrt_sq_sub_sq_pos`: the integral is strictly increasing on
+  $`[a, \infty)`, hence positive for $`x > a`.
+* {forward}`TauCeti.mul_rpow_le_integral_sqrt_sq_sub_sq` and
+  {forward}`TauCeti.integral_sqrt_sq_sub_sq_le_mul_rpow`: the bounds
+  $`(2 / 3) \sqrt{2a} (x - a)^{3/2} \le \int_a^x \sqrt{t^2 - a^2}\, dt \le (2 / 3) \sqrt{x + a} (x - a)^{3/2}`.
+* {forward}`TauCeti.tendsto_integral_sqrt_sq_sub_sq_div_rpow`: the behaviour at the vertex.
 -/
 
 public section
@@ -47,8 +54,8 @@ namespace TauCeti
 
 variable {a x : ℝ}
 
-/-- **The integral of `√(t² - a²)`.** For `0 ≤ a ≤ x`,
-`∫ₐˣ √(t² - a²) dt = (x √(x² - a²) - a² arcosh (x / a)) / 2`. -/
+/-- *The integral of $`\sqrt{t^2 - a^2}`.* For $`0 \le a \le x`,
+$`\int_a^x \sqrt{t^2 - a^2}\, dt = (x \sqrt{x^2 - a^2} - a^2 \operatorname{arcosh}(x / a)) / 2`. -/
 theorem integral_sqrt_sq_sub_sq (ha : 0 ≤ a) (hx : a ≤ x) :
     ∫ t in a..x, √(t ^ 2 - a ^ 2) =
       (x * √(x ^ 2 - a ^ 2) - a ^ 2 * arcosh (x / a)) / 2 := by
@@ -92,8 +99,9 @@ theorem integral_sqrt_sq_sub_sq (ha : 0 ≤ a) (hx : a ≤ x) :
         nlinarith [hsq]
   simpa [sub_self, div_self ha.ne'] using hF
 
-/-- **A quadratic lower bound.** For `0 ≤ a ≤ x`, `(x - a)² / 2 ≤ ∫ₐˣ √(t² - a²) dt`, since
-`t - a ≤ √(t² - a²)` for `t ≥ a ≥ 0`. -/
+/-- *A quadratic lower bound.* For $`0 \le a \le x`,
+$`(x - a)^2 / 2 \le \int_a^x \sqrt{t^2 - a^2}\, dt`, since $`t - a \le \sqrt{t^2 - a^2}` for
+$`t \ge a \ge 0`. -/
 theorem sq_sub_div_two_le_integral_sqrt_sq_sub_sq (ha : 0 ≤ a) (hx : a ≤ x) :
     (x - a) ^ 2 / 2 ≤ ∫ t in a..x, √(t ^ 2 - a ^ 2) := by
   have hlin : ∫ t in a..x, (t - a) = (x - a) ^ 2 / 2 := by
@@ -104,7 +112,8 @@ theorem sq_sub_div_two_le_integral_sqrt_sq_sub_sq (ha : 0 ≤ a) (hx : a ≤ x) 
   rw [le_sqrt (sub_nonneg.2 ht.1) (by nlinarith [ht.1])]
   nlinarith [ht.1]
 
-/-- The integral `∫ₐˣ √(t² - a²) dt` is strictly increasing in `x ≥ a`, for `0 ≤ a`. -/
+/-- The integral $`\int_a^x \sqrt{t^2 - a^2}\, dt` is strictly increasing in $`x \ge a`, for
+$`0 \le a`. -/
 theorem strictMonoOn_integral_sqrt_sq_sub_sq (ha : 0 ≤ a) :
     StrictMonoOn (fun x ↦ ∫ t in a..x, √(t ^ 2 - a ^ 2)) (Ici a) := by
   intro x hx y _ hxy
@@ -117,15 +126,15 @@ theorem strictMonoOn_integral_sqrt_sq_sub_sq (ha : 0 ≤ a) :
   have hat : a < t := lt_of_le_of_lt hx ht.1
   nlinarith
 
-/-- The integral `∫ₐˣ √(t² - a²) dt` is positive for `0 ≤ a < x`. -/
+/-- The integral $`\int_a^x \sqrt{t^2 - a^2}\, dt` is positive for $`0 \le a < x`. -/
 theorem integral_sqrt_sq_sub_sq_pos (ha : 0 ≤ a) (hx : a < x) :
     0 < ∫ t in a..x, √(t ^ 2 - a ^ 2) := by
   simpa using strictMonoOn_integral_sqrt_sq_sub_sq ha self_mem_Ici hx.le hx
 
-/-- **A lower bound at the vertex.** For `a ≤ x`,
-`(2 / 3) √(2a) (x - a)^(3/2) ≤ ∫ₐˣ √(t² - a²) dt`, since on `[a, x]`,
-`√(t² - a²) = √(t + a) √(t - a) ≥ √(2a) √(t - a)` and
-`∫ₐˣ √(t - a) dt = (2 / 3) (x - a)^(3/2)`. -/
+/-- *A lower bound at the vertex.* For $`a \le x`,
+$`(2 / 3) \sqrt{2a} (x - a)^{3/2} \le \int_a^x \sqrt{t^2 - a^2}\, dt`, since on $`[a, x]`,
+$`\sqrt{t^2 - a^2} = \sqrt{t + a} \sqrt{t - a} \ge \sqrt{2a} \sqrt{t - a}` and
+$`\int_a^x \sqrt{t - a}\, dt = (2 / 3) (x - a)^{3/2}`. -/
 theorem mul_rpow_le_integral_sqrt_sq_sub_sq (hx : a ≤ x) :
     2 / 3 * √(2 * a) * (x - a) ^ (3 / 2 : ℝ) ≤ ∫ t in a..x, √(t ^ 2 - a ^ 2) := by
   rw [mul_right_comm, ← integral_sqrt_sub_const, ← intervalIntegral.integral_mul_const]
@@ -134,10 +143,11 @@ theorem mul_rpow_le_integral_sqrt_sq_sub_sq (hx : a ≤ x) :
   rw [← sqrt_mul (sub_nonneg.2 ht.1)]
   exact sqrt_le_sqrt (by nlinarith [sq_nonneg (t - a)])
 
-/-- **An upper bound at the vertex.** `∫ₐˣ √(t² - a²) dt ≤ (2 / 3) √(x + a) (x - a)^(3/2)`: for
-`a ≤ x`, on `[a, x]`, `√(t² - a²) = √(t + a) √(t - a) ≤ √(x + a) √(t - a)` and
-`∫ₐˣ √(t - a) dt = (2 / 3) (x - a)^(3/2)`; for `x < a` the integral is nonpositive and the real
-power `(x - a)^(3/2)` of a negative number is `0`. -/
+/-- *An upper bound at the vertex.*
+$`\int_a^x \sqrt{t^2 - a^2}\, dt \le (2 / 3) \sqrt{x + a} (x - a)^{3/2}`: for $`a \le x`, on
+$`[a, x]`, $`\sqrt{t^2 - a^2} = \sqrt{t + a} \sqrt{t - a} \le \sqrt{x + a} \sqrt{t - a}` and
+$`\int_a^x \sqrt{t - a}\, dt = (2 / 3) (x - a)^{3/2}`; for $`x < a` the integral is nonpositive and
+the real power $`(x - a)^{3/2}` of a negative number is $`0`. -/
 theorem integral_sqrt_sq_sub_sq_le_mul_rpow (a x : ℝ) :
     ∫ t in a..x, √(t ^ 2 - a ^ 2) ≤ 2 / 3 * √(x + a) * (x - a) ^ (3 / 2 : ℝ) := by
   rcases lt_or_ge x a with hx | hx
@@ -153,10 +163,10 @@ theorem integral_sqrt_sq_sub_sq_le_mul_rpow (a x : ℝ) :
   rw [← sqrt_mul (sub_nonneg.2 ht.1)]
   exact sqrt_le_sqrt (by nlinarith [mul_nonneg (sub_nonneg.2 ht.1) (sub_nonneg.2 ht.2)])
 
-/-- **The behaviour of `∫ₐˣ √(t² - a²) dt` at the vertex.** As `x ↓ a`,
-`(∫ₐˣ √(t² - a²) dt) / (x - a)^(3/2) → (2 / 3) √(2a)`: divide the bounds
-`TauCeti.mul_rpow_le_integral_sqrt_sq_sub_sq` and `TauCeti.integral_sqrt_sq_sub_sq_le_mul_rpow`
-by `(x - a)^(3/2)` and squeeze. -/
+/-- *The behaviour of $`\int_a^x \sqrt{t^2 - a^2}\, dt` at the vertex.* As $`x \downarrow a`,
+$`\left(\int_a^x \sqrt{t^2 - a^2}\, dt\right) / (x - a)^{3/2} \to (2 / 3) \sqrt{2a}`: divide the
+bounds {name}`TauCeti.mul_rpow_le_integral_sqrt_sq_sub_sq` and
+{name}`TauCeti.integral_sqrt_sq_sub_sq_le_mul_rpow` by $`(x - a)^{3/2}` and squeeze. -/
 theorem tendsto_integral_sqrt_sq_sub_sq_div_rpow (a : ℝ) :
     Tendsto (fun x ↦ (∫ t in a..x, √(t ^ 2 - a ^ 2)) / (x - a) ^ (3 / 2 : ℝ)) (𝓝[>] a)
       (𝓝 (2 / 3 * √(2 * a))) := by

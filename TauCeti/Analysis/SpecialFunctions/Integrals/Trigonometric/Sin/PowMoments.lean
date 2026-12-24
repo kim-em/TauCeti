@@ -13,40 +13,44 @@ import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Sin.Moment
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sine-power moments of `e^{iνθ}`, `cos νθ` and `sin νθ` over `[0, π]`
+# Sine-power moments of $`e^{i\nu\theta}`, $`\cos \nu\theta` and $`\sin \nu\theta` over $`[0, \pi]`
 
-For every complex `ν` and natural `n`,
+For every complex $`\nu` and natural $`n`,
 
-`∫₀^π sinⁿθ e^{iνθ} dθ = π n! e^{iπν/2} / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
-`∫₀^π sinⁿθ cos νθ dθ = π n! cos(πν/2) / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
-`∫₀^π sinⁿθ sin νθ dθ = π n! sin(πν/2) / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
+$`\int_0^\pi \sin^n\theta \, e^{i\nu\theta} \, d\theta = \pi n! \, e^{i\pi\nu/2} / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
+$`\int_0^\pi \sin^n\theta \cos \nu\theta \, d\theta = \pi n! \cos(\pi\nu/2) / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
+$`\int_0^\pi \sin^n\theta \sin \nu\theta \, d\theta = \pi n! \sin(\pi\nu/2) / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
 
-with reciprocal Gamma factors, which vanish at the poles. At `ν = 0` the first is Wallis's
-integral `∫₀^π sinⁿθ dθ`. These moments turn a power series in `sin θ` into a series with
-reciprocal Gamma coefficients; they give, for example, the power series of the Anger and Weber
-functions.
+with reciprocal Gamma factors, which vanish at the poles. At $`\nu = 0` the first is Wallis's
+integral $`\int_0^\pi \sin^n\theta \, d\theta`. These moments turn a power series in $`\sin \theta`
+into a series with reciprocal Gamma coefficients; they give, for example, the power series of the
+Anger and Weber functions.
 
 ## Main results
 
-* `Complex.integral_sin_pow_mul_exp_mul_I`, `Complex.integral_sin_pow_mul_cos_mul`,
-  `Complex.integral_sin_pow_mul_sin_mul`: the three moments.
+* {forward}`Complex.integral_sin_pow_mul_exp_mul_I`,
+  {forward}`Complex.integral_sin_pow_mul_cos_mul`, {forward}`Complex.integral_sin_pow_mul_sin_mul`:
+  the three moments.
 
 ## Implementation notes
 
 Two integrations by parts give
-`((n + 2)² - ν²) ∫₀^π sinⁿ⁺²θ g(θ) dθ = (n + 2)(n + 1) ∫₀^π sinⁿθ g(θ) dθ` for every solution of
-`g'' = -ν² g`, here `g(θ) = e^{iνθ}`, and the closed form satisfies the same recurrence. Off the
-integers the factor `(n + 2)² - ν²` is nonzero, so the moments follow by induction from the cases
-`n = 0, 1`; both sides are continuous in `ν`, and the integers have dense complement
-(`Complex.dense_integerComplement`), so the identity holds for all `ν`. The moments of `cos νθ`
-and `sin νθ` are the even and odd parts in `ν`, since the closed form without `e^{iπν/2}` is even
-in `ν`.
+$`((n + 2)^2 - \nu^2) \int_0^\pi \sin^{n+2}\theta \, g(\theta) \, d\theta = (n + 2)(n + 1) \int_0^\pi \sin^n\theta \, g(\theta) \, d\theta`
+for every solution of $`g'' = -\nu^2 g`, here $`g(\theta) = e^{i\nu\theta}`, and the closed form
+satisfies the same recurrence. Off the integers the factor $`(n + 2)^2 - \nu^2` is nonzero, so the
+moments follow by induction from the cases $`n = 0, 1`; both sides are continuous in $`\nu`, and the
+integers have dense complement ({name}`Complex.dense_integerComplement`), so the identity holds for
+all $`\nu`. The moments of $`\cos \nu\theta` and $`\sin \nu\theta` are the even and odd parts in
+$`\nu`, since the closed form without $`e^{i\pi\nu/2}` is even in $`\nu`.
 
-The proofs are adapted from `integral_sinPow_mul_cos` and `integral_sinPow_mul_sin` in
-`DLMF/Struve/AngerWeber/IntegralAndSeries.lean` of B. Braams'
-lean-DLMF (Apache-2.0), where the cosine and sine moments are proved separately.
+The proofs are adapted from the source's lemma on cosine moments and the source's lemma on sine
+moments in the file on Anger and Weber integrals and series of B. Braams' lean-DLMF (Apache-2.0),
+where the cosine and sine moments are proved separately.
 -/
 
 public section
@@ -59,7 +63,7 @@ open scoped Nat Real
 namespace Complex
 
 /-- The closed form of the sine-power moments without the trigonometric factor,
-`π n! / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`. -/
+$`\pi n! / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`. -/
 private def sinPowMomentFactor (ν : ℂ) (n : ℕ) : ℂ :=
   π * n ! / 2 ^ n * ((Gamma (1 + (n + ν) / 2))⁻¹ * (Gamma (1 + (n - ν) / 2))⁻¹)
 
@@ -84,7 +88,8 @@ private theorem sinPowMomentFactor_add_two (ν : ℂ) (m : ℕ) :
   rw [sinPowMomentFactor, sinPowMomentFactor, eA, eB, hA, hB, hf]
   ring
 
-/-- The closed form at `n = 0`: `ν π / (Γ(1 + ν/2) Γ(1 - ν/2)) = 2 sin(πν/2)`. -/
+/-- The closed form at $`n = 0`:
+$`\nu \pi / (\Gamma(1 + \nu/2) \Gamma(1 - \nu/2)) = 2 \sin(\pi\nu/2)`. -/
 private theorem mul_sinPowMomentFactor_zero (ν : ℂ) :
     ν * sinPowMomentFactor ν 0 = 2 * sin (π * ν / 2) := by
   have h := mul_inv_Gamma_one_add_mul_inv_Gamma_one_sub (ν / 2)
@@ -94,8 +99,9 @@ private theorem mul_sinPowMomentFactor_zero (ν : ℂ) :
   rw [sinPowMomentFactor, e₁, e₂, mul_div_assoc (π : ℂ) ν]
   linear_combination (norm := (field_simp; ring)) (2 * π) * h
 
-/-- The closed form at `n = 1`: `(1 - ν²) π / (2 Γ(1 + (1 + ν)/2) Γ(1 + (1 - ν)/2)) =
-2 cos(πν/2)`. -/
+/-- The closed form at $`n = 1`:
+$`(1 - \nu^2) \pi / (2 \Gamma(1 + (1 + \nu)/2) \Gamma(1 + (1 - \nu)/2)) = 2 \cos(\pi\nu/2)`.
+-/
 private theorem one_sub_sq_mul_sinPowMomentFactor_one (ν : ℂ) :
     (1 - ν ^ 2) * sinPowMomentFactor ν 1 = 2 * cos (π * ν / 2) := by
   have h := inv_Gamma_mul_inv_Gamma_one_sub ((1 + ν) / 2)
@@ -110,8 +116,9 @@ private theorem one_sub_sq_mul_sinPowMomentFactor_one (ν : ℂ) :
   rw [sinPowMomentFactor, e₁, e₂, ← hs]
   linear_combination (norm := (field_simp; ring)) (2 * π) * h
 
-/-- Two integrations by parts: for a solution of `g'' = -ν² g`,
-`((m + 2)² - ν²) ∫₀^π sinᵐ⁺²θ g(θ) dθ = (m + 2)(m + 1) ∫₀^π sinᵐθ g(θ) dθ`. -/
+/-- Two integrations by parts: for a solution of $`g'' = -\nu^2 g`,
+$`((m + 2)^2 - \nu^2) \int_0^\pi \sin^{m+2}\theta \, g(\theta) \, d\theta = (m + 2)(m + 1) \int_0^\pi \sin^m\theta \, g(\theta) \, d\theta`.
+-/
 private theorem integral_sin_pow_add_two_mul {ν : ℂ} {g g₁ : ℝ → ℂ}
     (hg : ∀ θ, HasDerivAt g (g₁ θ) θ) (hg₁ : ∀ θ, HasDerivAt g₁ (-ν ^ 2 * g θ) θ) (m : ℕ) :
     (((m : ℂ) + 2) ^ 2 - ν ^ 2) * ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ (m + 2) * g θ =
@@ -148,16 +155,17 @@ private theorem integral_sin_pow_add_two_mul {ν : ℂ} {g g₁ : ℝ → ℂ}
     and_false, not_false_eq_true, zero_pow, zero_mul] at hint
   linear_combination hint
 
-/-- The zeroth moment: `-ν² ∫₀^π g(θ) dθ = g₁(π) - g₁(0)` when `g₁' = -ν² g`. -/
+/-- The zeroth moment: $`-\nu^2 \int_0^\pi g(\theta) \, d\theta = g_1(\pi) - g_1(0)` when
+$`g_1' = -\nu^2 g`. -/
 private theorem neg_sq_mul_integral {ν : ℂ} {g g₁ : ℝ → ℂ} (hg : IntervalIntegrable g volume 0 π)
     (hg₁ : ∀ θ, HasDerivAt g₁ (-ν ^ 2 * g θ) θ) :
     -ν ^ 2 * ∫ θ in (0 : ℝ)..π, g θ = g₁ π - g₁ 0 := by
   rw [← intervalIntegral.integral_const_mul]
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => hg₁ θ) (hg.const_mul _)
 
-/-- The sine-power moments of `e^{iνθ}`: for every complex `ν` and natural `n`,
-`∫₀^π sinⁿθ e^{iνθ} dθ = π n! e^{iπν/2} / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
-with reciprocal Gamma factors, so that the right side vanishes where `(n ± ν)/2` is a negative
+/-- The sine-power moments of $`e^{i\nu\theta}`: for every complex {lean}`ν` and natural {lean}`n`,
+$`\int_0^\pi \sin^n\theta \, e^{i\nu\theta} \, d\theta = \pi n! \, e^{i\pi\nu/2} / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
+with reciprocal Gamma factors, so that the right side vanishes where $`(n \pm \nu)/2` is a negative
 integer. -/
 theorem integral_sin_pow_mul_exp_mul_I (ν : ℂ) (n : ℕ) :
     ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ n * exp (ν * θ * I) =
@@ -206,7 +214,8 @@ theorem integral_sin_pow_mul_exp_mul_I (ν : ℂ) (n : ℕ) :
   rw [h]
   ring
 
-/-- The sine-power moments of `e^{-iνθ}`, the moments of `e^{iνθ}` at the order `-ν`. -/
+/-- The sine-power moments of $`e^{-i\nu\theta}`, the moments of $`e^{i\nu\theta}` at the order
+$`-\nu`. -/
 private theorem integral_sin_pow_mul_exp_neg_mul_I (ν : ℂ) (n : ℕ) :
     ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ n * exp (-ν * θ * I) =
       π * n ! / 2 ^ n * exp (-(π * ν / 2) * I) *
@@ -214,9 +223,9 @@ private theorem integral_sin_pow_mul_exp_neg_mul_I (ν : ℂ) (n : ℕ) :
   rw [integral_sin_pow_mul_exp_mul_I, ← sub_eq_add_neg, sub_neg_eq_add, mul_neg, neg_div,
     mul_comm (Gamma (1 + (n - ν) / 2))⁻¹]
 
-/-- The sine-power moments of `cos νθ`: for every complex `ν` and natural `n`,
-`∫₀^π sinⁿθ cos νθ dθ = π n! cos(πν/2) / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
-with reciprocal Gamma factors, so that the right side vanishes where `(n ± ν)/2` is a negative
+/-- The sine-power moments of $`\cos \nu\theta`: for every complex {lean}`ν` and natural {lean}`n`,
+$`\int_0^\pi \sin^n\theta \cos \nu\theta \, d\theta = \pi n! \cos(\pi\nu/2) / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
+with reciprocal Gamma factors, so that the right side vanishes where $`(n \pm \nu)/2` is a negative
 integer. -/
 theorem integral_sin_pow_mul_cos_mul (ν : ℂ) (n : ℕ) :
     ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ n * cos (ν * θ) =
@@ -233,9 +242,9 @@ theorem integral_sin_pow_mul_cos_mul (ν : ℂ) (n : ℕ) :
   linear_combination -(π * n ! / 2 ^ n / 2 *
     ((Gamma (1 + (n + ν) / 2))⁻¹ * (Gamma (1 + (n - ν) / 2))⁻¹)) * two_cos (π * ν / 2)
 
-/-- The sine-power moments of `sin νθ`: for every complex `ν` and natural `n`,
-`∫₀^π sinⁿθ sin νθ dθ = π n! sin(πν/2) / (2ⁿ Γ(1 + (n + ν)/2) Γ(1 + (n - ν)/2))`,
-with reciprocal Gamma factors, so that the right side vanishes where `(n ± ν)/2` is a negative
+/-- The sine-power moments of $`\sin \nu\theta`: for every complex {lean}`ν` and natural {lean}`n`,
+$`\int_0^\pi \sin^n\theta \sin \nu\theta \, d\theta = \pi n! \sin(\pi\nu/2) / (2^n \Gamma(1 + (n + \nu)/2) \Gamma(1 + (n - \nu)/2))`,
+with reciprocal Gamma factors, so that the right side vanishes where $`(n \pm \nu)/2` is a negative
 integer. -/
 theorem integral_sin_pow_mul_sin_mul (ν : ℂ) (n : ℕ) :
     ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) ^ n * sin (ν * θ) =

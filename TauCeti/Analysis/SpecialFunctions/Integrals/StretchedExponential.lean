@@ -10,12 +10,14 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.SpecialFunctions.Integrals.ExponentialSqrt
 
+set_option doc.verso true
+
 /-!
 # Tails with mixed linear and square-root exponential decay
 
-The exponent `v / (√v + ℓ)` changes from linear to square-root growth. The tail
-estimate retains that dependence on `ℓ`, which is needed when `ℓ` is the logarithm
-of a varying conductor in a prime number estimate.
+The exponent $`v / (\sqrt{v} + \mathcal{l})` changes from linear to square-root growth. The tail
+estimate retains that dependence on $`\mathcal{l}`, which is needed when $`\mathcal{l}` is the
+logarithm of a varying conductor in a prime number estimate.
 -/
 
 public section
@@ -24,7 +26,8 @@ open MeasureTheory Set
 
 namespace Real
 
-/-- For `ℓ ≥ 0`, the exponent `v / (√v + ℓ)` is monotone on `[0, ∞)`. -/
+/-- For $`\mathcal{l} \ge 0`, the exponent $`v / (\sqrt{v} + \mathcal{l})` is monotone on
+$`[0, \infty)`. -/
 theorem monotoneOn_div_sqrt_add {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
     MonotoneOn (fun v : ℝ ↦ v / (√v + ℓ)) (Ici 0) := by
   intro V hV v _ hVv
@@ -41,7 +44,7 @@ theorem monotoneOn_div_sqrt_add {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
     _ = v / (√v + ℓ) := by rw [← mul_div_assoc, ← sq, sq_sqrt hv.le]
 
 /-- The mixed exponential is bounded by the sum of a square-root exponential and a linear
-exponential, each at a rate reduced by a factor `2`, the linear one also by `1 + ℓ`. -/
+exponential, each at a rate reduced by a factor $`2`, the linear one also by $`1 + \mathcal{l}`. -/
 theorem exp_neg_div_sqrt_add_le {c ℓ v : ℝ} (hc : 0 < c) (hℓ : 0 ≤ ℓ) (hv : 0 ≤ v) :
     exp (-(c * (v / (√v + ℓ)))) ≤
       exp (-(c / 2) * √v) + exp (-(c / (2 * (1 + ℓ))) * v) := by
@@ -73,7 +76,7 @@ theorem integrableOn_exp_neg_div_sqrt_add {c ℓ : ℝ} (hc : 0 < c) (hℓ : 0 �
   exact exp_neg_div_sqrt_add_le hc hℓ hv.le
 
 /-- Integration preserves the mixed exponential decay up to halving the rate and
-multiplying by a factor linear in `ℓ`. -/
+multiplying by a factor linear in {lean}`ℓ`. -/
 theorem integral_Ioi_exp_neg_div_sqrt_add_le {c ℓ V : ℝ} (hc : 0 < c) (hℓ : 0 ≤ ℓ)
     (hV : 0 ≤ V) :
     ∫ v in Ioi V, exp (-(c * (v / (√v + ℓ)))) ≤
@@ -136,7 +139,7 @@ namespace TauCeti
 open Real
 
 /-- A bound by the mixed exponential in the logarithmic variable gives absolute
-integrability in the original variable against `dt/t`. -/
+integrability in the original variable against $`dt/t`. -/
 theorem integrableOn_inv_smul_of_norm_le_exp_neg_div_sqrt_add {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : ℝ → E} (hf : StronglyMeasurable f) {c ℓ C : ℝ}
     (hc : 0 < c) (hℓ : 0 ≤ ℓ)
@@ -149,7 +152,7 @@ theorem integrableOn_inv_smul_of_norm_le_exp_neg_div_sqrt_add {E : Type*} [Norme
   filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioi] with v hv
   simpa only [log_exp] using hb (exp v) (one_lt_exp_iff.mpr hv)
 
-/-- The logarithmic mixed exponential bound transfers to the norm of the `dt/t` tail
+/-- The logarithmic mixed exponential bound transfers to the norm of the $`dt/t` tail
 in the original variable, retaining the dependence on the decay parameters. -/
 theorem norm_integral_Ioi_inv_smul_le_of_norm_le_exp_neg_div_sqrt_add {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E}

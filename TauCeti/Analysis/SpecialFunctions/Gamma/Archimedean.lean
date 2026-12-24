@@ -6,56 +6,68 @@ Authors: OpenAI Codex, The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero locus, relations, regularity, norms, and integer values of the archimedean gamma factors
 
 Deligne's archimedean factors are
-$$\Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2), \qquad
-  \Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s).$$
-Mathlib uses total division for the gamma function, so `Gammaℝ` and `Gammaℂ` take the junk value
-`0` at their poles `-2n` and `-n` (`n : ℕ`) and are nonzero everywhere else; in particular neither
-vanishes off the real axis. Because their reciprocals are entire (`differentiable_Gammaℝ_inv` and
-`differentiable_Gammaℂ_inv`), both factors are analytic wherever they are nonzero.
+$$`\Gamma_{\mathbb{R}}(s) = \pi^{-s/2} \Gamma(s/2), \qquad \Gamma_{\mathbb{C}}(s) = 2 (2\pi)^{-s} \Gamma(s).`
+Mathlib uses total division for the gamma function, so {forward_lean (ns := Complex)}`Gammaℝ` and
+{forward_lean (ns := Complex)}`Gammaℂ` take the junk value $`0` at their poles $`-2n` and $`-n`
+($`n : \mathbb{N}`) and are nonzero everywhere else; in particular neither vanishes off the real
+axis. Because their reciprocals are entire
+({name (full := Complex.differentiable_Gammaℝ_inv)}`differentiable_Gammaℝ_inv` and
+{name (full := Complex.differentiable_Gammaℂ_inv)}`differentiable_Gammaℂ_inv`), both factors are
+analytic wherever they are nonzero.
 
-Since the bases `π` and `2π` are positive reals, their complex powers have norms `π ^ (-s.re / 2)`
-and `(2π) ^ (-s.re)`. Taking norms and real logarithms separates those exponential prefactors from
-`‖Γ(s / 2)‖` and `‖Γ(s)‖`, preparing the vertical-strip Stirling asymptotics of `Gammaℝ`,
-`Gammaℂ`, and finite products of shifted factors.
+Since the bases $`\pi` and $`2\pi` are positive reals, their complex powers have norms
+$`\pi^{-\operatorname{Re}(s) / 2}` and $`(2\pi)^{-\operatorname{Re}(s)}`. Taking norms and real
+logarithms separates those exponential prefactors from $`\|\Gamma(s / 2)\|` and $`\|\Gamma(s)\|`,
+preparing the vertical-strip Stirling asymptotics of {forward_lean (ns := Complex)}`Gammaℝ`,
+{forward_lean (ns := Complex)}`Gammaℂ`, and finite products of shifted factors.
 
 ## Main declarations
 
-* `Complex.analyticAt_Gammaℝ_of_ne_zero`, `Complex.analyticAt_Gammaℂ_of_ne_zero`: both factors
-  are analytic wherever they are nonzero.
-* `TauCeti.analyticAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow`: every product of natural powers of the
-  reciprocal archimedean factors is analytic everywhere.
-* `Complex.Gammaℂ_eq_zero_iff`: total zeros of `Gammaℂ` occur at `-(n : ℂ)` (`n : ℕ`),
-  complementing `Complex.Gammaℝ_eq_zero_iff`; this identifies the exceptional values in finite
-  products of shifted gamma factors.
-* `Complex.two_mul_Gammaℝ_two_mul`: twice the real factor at `2 * z` is `2 ^ z` times `Gammaℂ z`,
-  everywhere on `ℂ` including at the poles where both totalized values vanish.
-* `Complex.Gammaℂ_natCast_add_one`, `Complex.Gammaℝ_two_mul_natCast_add_two`: the values
-  `Γ_ℂ(k + 1) = 2 k! / (2π) ^ (k + 1)` and `Γ_ℝ(2k + 2) = k! / π ^ (k + 1)`.
-* `Complex.Gammaℂ_ne_zero_of_re_pos`, `Complex.Gammaℝ_ne_zero_of_im_ne_zero`,
-  `Complex.Gammaℂ_ne_zero_of_im_ne_zero`: nonvanishing on the right half-plane and off the real
-  axis.
-* `Complex.Gammaℝ_one_sub_two_mul_natCast_ne_zero`: `Gammaℝ` does not vanish at the odd integers
-  `1 - 2k`.
-* `Complex.ne_neg_two_mul_of_Gammaℝ_ne_zero`, `Complex.Gammaℝ_add_two_ne_zero`: a point where
-  `Gammaℝ` is nonzero is not a pole `-2n`, and `Gammaℝ` stays nonzero after a shift by two.
-* `Complex.differentiableAt_Gammaℝ`, `Complex.differentiableAt_Gammaℂ`,
-  `Complex.continuousAt_Gammaℝ`, `Complex.continuousAt_Gammaℂ`: regularity away from the poles.
-* `Complex.norm_Gammaℝ`, `Complex.norm_Gammaℝ_ofReal`, `Complex.norm_Gammaℂ`,
-  `Complex.log_norm_Gammaℝ`, `Complex.log_norm_Gammaℂ`: norm and log-norm identities.
-* `Complex.Gammaℝ_two_mul_natCast_add_one`, `Complex.Gammaℝ_neg_two_mul_natCast_sub_one`: the
-  values `Γ_ℝ(2k + 1)` and, where `Gammaℝ` is regular, `Γ_ℝ(-2k - 1)`; like the values above,
-  each is a rational multiple of a power of `π`.
+* {forward}`Complex.analyticAt_Gammaℝ_of_ne_zero`, {forward}`Complex.analyticAt_Gammaℂ_of_ne_zero`:
+  both factors are analytic wherever they are nonzero.
+* {forward}`TauCeti.analyticAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow`: every product of natural powers
+  of the reciprocal archimedean factors is analytic everywhere.
+* {forward}`Complex.Gammaℂ_eq_zero_iff`: total zeros of {forward_lean (ns := Complex)}`Gammaℂ` occur
+  at $`-(n : \mathbb{C})` ($`n : \mathbb{N}`), complementing {name}`Complex.Gammaℝ_eq_zero_iff`;
+  this identifies the exceptional values in finite products of shifted gamma factors.
+* {forward}`Complex.two_mul_Gammaℝ_two_mul`: twice the real factor at $`2 \cdot z` is $`2^z` times
+  {forward_lean (ns := Complex)}`Gammaℂ z`, everywhere on $`\mathbb{C}` including at the poles where
+  both totalized values vanish.
+* {forward}`Complex.Gammaℂ_natCast_add_one`, {forward}`Complex.Gammaℝ_two_mul_natCast_add_two`: the
+  values $`\Gamma_{\mathbb{C}}(k + 1) = 2 k! / (2\pi)^{k + 1}` and
+  $`\Gamma_{\mathbb{R}}(2k + 2) = k! / \pi^{k + 1}`.
+* {forward}`Complex.Gammaℂ_ne_zero_of_re_pos`, {forward}`Complex.Gammaℝ_ne_zero_of_im_ne_zero`,
+  {forward}`Complex.Gammaℂ_ne_zero_of_im_ne_zero`: nonvanishing on the right half-plane and off the
+  real axis.
+* {forward}`Complex.Gammaℝ_one_sub_two_mul_natCast_ne_zero`: {forward_lean (ns := Complex)}`Gammaℝ`
+  does not vanish at the odd integers $`1 - 2k`.
+* {forward}`Complex.ne_neg_two_mul_of_Gammaℝ_ne_zero`, {forward}`Complex.Gammaℝ_add_two_ne_zero`: a
+  point where {forward_lean (ns := Complex)}`Gammaℝ` is nonzero is not a pole $`-2n`, and
+  {forward_lean (ns := Complex)}`Gammaℝ` stays nonzero after a shift by two.
+* {forward}`Complex.differentiableAt_Gammaℝ`, {forward}`Complex.differentiableAt_Gammaℂ`,
+  {forward}`Complex.continuousAt_Gammaℝ`, {forward}`Complex.continuousAt_Gammaℂ`: regularity away
+  from the poles.
+* {forward}`Complex.norm_Gammaℝ`, {forward}`Complex.norm_Gammaℝ_ofReal`,
+  {forward}`Complex.norm_Gammaℂ`, {forward}`Complex.log_norm_Gammaℝ`,
+  {forward}`Complex.log_norm_Gammaℂ`: norm and log-norm identities.
+* {forward}`Complex.Gammaℝ_two_mul_natCast_add_one`,
+  {forward}`Complex.Gammaℝ_neg_two_mul_natCast_sub_one`: the values $`\Gamma_{\mathbb{R}}(2k + 1)`
+  and, where {forward_lean (ns := Complex)}`Gammaℝ` is regular, $`\Gamma_{\mathbb{R}}(-2k - 1)`;
+  like the values above, each is a rational multiple of a power of $`\pi`.
 
 ## References
 
-* P. Deligne, *Valeurs de fonctions L et périodes d'intégrales*, Proc. Symp. Pure Math. 33 (1979),
+* P. Deligne, _Valeurs de fonctions L et périodes d'intégrales_, Proc. Symp. Pure Math. 33 (1979),
   Part 2, §5.3.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -80,8 +92,8 @@ theorem analyticAt_Gammaℂ_of_ne_zero {s : ℂ} (hs : Gammaℂ s ≠ 0) :
 theorem Gammaℂ_eq_zero_iff (z : ℂ) : Gammaℂ z = 0 ↔ ∃ n : ℕ, z = -(n : ℂ) := by
   simp [Gammaℂ_def, Real.pi_ne_zero, Gamma_eq_zero_iff]
 
-/-- Twice the real archimedean factor at `2 * z` is `2 ^ z` times the complex archimedean factor
-at `z`, including at the nonpositive integers where both sides vanish. -/
+/-- Twice the real archimedean factor at $`2 \cdot z` is $`2^z` times the complex archimedean factor
+at {lean}`z`, including at the nonpositive integers where both sides vanish. -/
 theorem two_mul_Gammaℝ_two_mul (z : ℂ) : 2 * Gammaℝ (2 * z) = 2 ^ z * Gammaℂ z := by
   have h2π : ((2 : ℂ) * Real.pi) ^ (-z) = (2 : ℂ) ^ (-z) * (Real.pi : ℂ) ^ (-z) := by
     simpa using ofReal_mul_cpow zero_le_two (Real.pi : ℂ) (-z)
@@ -90,33 +102,35 @@ theorem two_mul_Gammaℝ_two_mul (z : ℂ) : 2 * Gammaℝ (2 * z) = 2 ^ z * Gamm
   rw [Gammaℝ_def, Gammaℂ_def, neg_div, mul_div_cancel_left₀ _ two_ne_zero, h2π]
   linear_combination 2 * (Real.pi : ℂ) ^ (-z) * Gamma z * h2.symm
 
-/-- The complex archimedean factor at a positive integer: `Γ_ℂ(k + 1) = 2 k! / (2π) ^ (k + 1)`. -/
+/-- The complex archimedean factor at a positive integer:
+$`\Gamma_{\mathbb{C}}(k + 1) = 2 k! / (2\pi)^{k + 1}`. -/
 theorem Gammaℂ_natCast_add_one (k : ℕ) :
     Gammaℂ (k + 1) = 2 * k.factorial / (2 * Real.pi) ^ (k + 1) := by
   rw [Gammaℂ_def, Gamma_nat_eq_factorial,
     show -((k : ℂ) + 1) = -((k + 1 : ℕ) : ℂ) by push_cast; ring, cpow_neg, cpow_natCast]
   ring
 
-/-- The real archimedean factor at a positive even integer: `Γ_ℝ(2k + 2) = k! / π ^ (k + 1)`. -/
+/-- The real archimedean factor at a positive even integer:
+$`\Gamma_{\mathbb{R}}(2k + 2) = k! / \pi^{k + 1}`. -/
 theorem Gammaℝ_two_mul_natCast_add_two (k : ℕ) :
     Gammaℝ (2 * k + 2) = k.factorial / Real.pi ^ (k + 1) := by
   rw [Gammaℝ_def, show (2 * (k : ℂ) + 2) / 2 = k + 1 by ring, Gamma_nat_eq_factorial,
     show -(2 * (k : ℂ) + 2) / 2 = -((k + 1 : ℕ) : ℂ) by push_cast; ring, cpow_neg, cpow_natCast]
   ring
 
-/-- Deligne's complex archimedean factor `Gammaℂ` is nonzero on the open right half-plane. -/
+/-- Deligne's complex archimedean factor {name}`Gammaℂ` is nonzero on the open right half-plane. -/
 theorem Gammaℂ_ne_zero_of_re_pos {s : ℂ} (hs : 0 < s.re) : Gammaℂ s ≠ 0 := by
   rw [Gammaℂ_def]
   exact mul_ne_zero (mul_ne_zero two_ne_zero (by simp [Real.pi_ne_zero]))
     (Gamma_ne_zero_of_re_pos hs)
 
-/-- Deligne's real archimedean factor `Gammaℝ` does not vanish off the real axis. -/
+/-- Deligne's real archimedean factor {name}`Gammaℝ` does not vanish off the real axis. -/
 theorem Gammaℝ_ne_zero_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) : Gammaℝ z ≠ 0 := by
   rw [Ne, Gammaℝ_eq_zero_iff]
   rintro ⟨n, hn⟩
   exact hz (by simp [hn])
 
-/-- `Gammaℝ` does not vanish at the odd integers `1 - 2k`, which are not among its poles. -/
+/-- {name}`Gammaℝ` does not vanish at the odd integers $`1 - 2k`, which are not among its poles. -/
 theorem Gammaℝ_one_sub_two_mul_natCast_ne_zero (k : ℕ) : Gammaℝ (1 - 2 * k) ≠ 0 := by
   rw [Ne, Gammaℝ_eq_zero_iff]
   rintro ⟨j, hj⟩
@@ -127,64 +141,66 @@ theorem Gammaℝ_one_sub_two_mul_natCast_ne_zero (k : ℕ) : Gammaℝ (1 - 2 * k
   have hint : (1 : ℤ) = 2 * ((k : ℤ) - j) := by exact_mod_cast hreal
   omega
 
-/-- A point where `Gammaℝ` is nonzero is not one of its poles `-2n` (`n : ℕ`). -/
+/-- A point where {name}`Gammaℝ` is nonzero is not one of its poles $`-2n` ($`n : \mathbb{N}`). -/
 theorem ne_neg_two_mul_of_Gammaℝ_ne_zero {s : ℂ} (hs : Gammaℝ s ≠ 0) :
     ∀ n : ℕ, s ≠ -(2 * n) := by
   simpa only [Ne, Gammaℝ_eq_zero_iff, not_exists] using hs
 
-/-- If `Gammaℝ` is nonzero at `s`, it is nonzero at `s + 2`. -/
+/-- If {name}`Gammaℝ` is nonzero at {lean}`s`, it is nonzero at $`s + 2`. -/
 theorem Gammaℝ_add_two_ne_zero {s : ℂ} (hs : Gammaℝ s ≠ 0) : Gammaℝ (s + 2) ≠ 0 := by
   rw [Ne, Gammaℝ_eq_zero_iff]
   rintro ⟨n, hn⟩
   exact ne_neg_two_mul_of_Gammaℝ_ne_zero hs (n + 1) (by push_cast; linear_combination hn)
 
-/-- Deligne's complex archimedean factor `Gammaℂ` does not vanish off the real axis. -/
+/-- Deligne's complex archimedean factor {name}`Gammaℂ` does not vanish off the real axis. -/
 theorem Gammaℂ_ne_zero_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) : Gammaℂ z ≠ 0 := by
   rw [Ne, Gammaℂ_eq_zero_iff]
   rintro ⟨n, hn⟩
   exact hz (by simp [hn])
 
-/-- `Gammaℝ` is complex-differentiable wherever its total value is nonzero. -/
+/-- {name}`Gammaℝ` is complex-differentiable wherever its total value is nonzero. -/
 @[fun_prop]
 theorem differentiableAt_Gammaℝ {z : ℂ} (hz : Gammaℝ z ≠ 0) : DifferentiableAt ℂ Gammaℝ z := by
   simpa only [inv_inv] using (differentiable_Gammaℝ_inv z).fun_inv (inv_ne_zero hz)
 
-/-- `Gammaℂ` is complex-differentiable wherever its total value is nonzero. -/
+/-- {name}`Gammaℂ` is complex-differentiable wherever its total value is nonzero. -/
 @[fun_prop]
 theorem differentiableAt_Gammaℂ {z : ℂ} (hz : Gammaℂ z ≠ 0) : DifferentiableAt ℂ Gammaℂ z := by
   simpa only [inv_inv] using (differentiable_Gammaℂ_inv z).fun_inv (inv_ne_zero hz)
 
-/-- `Gammaℝ` is continuous wherever its total value is nonzero. -/
+/-- {name}`Gammaℝ` is continuous wherever its total value is nonzero. -/
 @[fun_prop]
 theorem continuousAt_Gammaℝ {z : ℂ} (hz : Gammaℝ z ≠ 0) : ContinuousAt Gammaℝ z :=
   (differentiableAt_Gammaℝ hz).continuousAt
 
-/-- `Gammaℂ` is continuous wherever its total value is nonzero. -/
+/-- {name}`Gammaℂ` is continuous wherever its total value is nonzero. -/
 @[fun_prop]
 theorem continuousAt_Gammaℂ {z : ℂ} (hz : Gammaℂ z ≠ 0) : ContinuousAt Gammaℂ z :=
   (differentiableAt_Gammaℂ hz).continuousAt
 
-/-- Norm of Deligne's real archimedean factor: `‖Γ_ℝ(z)‖ = π ^ (-z.re / 2) ‖Γ(z / 2)‖`, including
-at the poles where both sides are zero. -/
+/-- Norm of Deligne's real archimedean factor:
+$`\|\Gamma_\mathbb{R}(z)\| = \pi^{-\operatorname{Re}(z) / 2} \|\Gamma(z / 2)\|`, including at the
+poles where both sides are zero. -/
 theorem norm_Gammaℝ (z : ℂ) : ‖Gammaℝ z‖ = Real.pi ^ (-z.re / 2) * ‖Gamma (z / 2)‖ := by
   rw [Gammaℝ_def, norm_mul, norm_cpow_eq_rpow_re_of_pos Real.pi_pos]
   simp [neg_div]
 
-/-- The norm of the real gamma factor at a nonnegative real argument `x`. -/
+/-- The norm of the real gamma factor at a nonnegative real argument {lean}`x`. -/
 theorem norm_Gammaℝ_ofReal {x : ℝ} (hx : 0 ≤ x) :
     ‖Gammaℝ (x : ℂ)‖ = Real.pi ^ (-x / 2) * Real.Gamma (x / 2) := by
   rw [norm_Gammaℝ, ofReal_re, ← ofReal_ofNat, ← ofReal_div, Gamma_ofReal, norm_real,
     Real.norm_eq_abs, abs_of_nonneg (Real.Gamma_nonneg_of_nonneg (by positivity))]
 
-/-- Norm of Deligne's complex archimedean factor: `‖Γ_ℂ(z)‖ = 2 (2π) ^ (-z.re) ‖Γ(z)‖`, including
-at the poles where both sides are zero. -/
+/-- Norm of Deligne's complex archimedean factor:
+$`\|\Gamma_\mathbb{C}(z)\| = 2 (2\pi)^{-\operatorname{Re}(z)} \|\Gamma(z)\|`, including at the poles
+where both sides are zero. -/
 theorem norm_Gammaℂ (z : ℂ) : ‖Gammaℂ z‖ = 2 * (2 * Real.pi) ^ (-z.re) * ‖Gamma z‖ := by
   have h2pi : (2 : ℂ) * Real.pi = ((2 * Real.pi : ℝ) : ℂ) := by push_cast; ring
   rw [Gammaℂ_def, h2pi, norm_mul, norm_mul, norm_ofNat,
     norm_cpow_eq_rpow_re_of_pos (by positivity), neg_re]
 
-/-- Logarithm of the norm of `Gammaℝ` away from its poles:
-`log ‖Γ_ℝ(z)‖ = -(z.re / 2) log π + log ‖Γ(z / 2)‖`. -/
+/-- Logarithm of the norm of {name}`Gammaℝ` away from its poles:
+$`\log \|\Gamma_\mathbb{R}(z)\| = -(\operatorname{Re}(z) / 2) \log \pi + \log \|\Gamma(z / 2)\|`. -/
 theorem log_norm_Gammaℝ {z : ℂ} (hz : Gammaℝ z ≠ 0) :
     Real.log ‖Gammaℝ z‖ = -(z.re / 2) * Real.log Real.pi + Real.log ‖Gamma (z / 2)‖ := by
   have hpow : 0 < Real.pi ^ (-z.re / 2) := Real.rpow_pos_of_pos Real.pi_pos _
@@ -194,8 +210,9 @@ theorem log_norm_Gammaℝ {z : ℂ} (hz : Gammaℝ z ≠ 0) :
     rw [← norm_eq_zero, norm_Gammaℝ, h0, mul_zero]
   rw [norm_Gammaℝ, Real.log_mul hpow.ne' hΓ, Real.log_rpow Real.pi_pos, neg_div]
 
-/-- Logarithm of the norm of `Gammaℂ` away from its poles:
-`log ‖Γ_ℂ(z)‖ = log 2 - z.re log (2π) + log ‖Γ(z)‖`. -/
+/-- Logarithm of the norm of {name}`Gammaℂ` away from its poles:
+$`\log \|\Gamma_\mathbb{C}(z)\| = \log 2 - \operatorname{Re}(z) \log (2\pi) + \log \|\Gamma(z)\|`.
+-/
 theorem log_norm_Gammaℂ {z : ℂ} (hz : Gammaℂ z ≠ 0) :
     Real.log ‖Gammaℂ z‖ =
       Real.log 2 - z.re * Real.log (2 * Real.pi) + Real.log ‖Gamma z‖ := by
@@ -214,7 +231,7 @@ section IntegerValues
 open scoped Nat
 
 /-- The real archimedean factor at a positive odd integer:
-`Γ_ℝ(2k + 1) = (2k)! / (4 ^ k k! π ^ k)`. -/
+$`\Gamma_{\mathbb{R}}(2k + 1) = (2k)! / (4^k k! \pi^k)`. -/
 theorem Gammaℝ_two_mul_natCast_add_one (k : ℕ) :
     Gammaℝ (2 * k + 1) = (2 * k)! / (4 ^ k * k ! * Real.pi ^ k) := by
   -- Legendre duplication `Γ_ℝ(s) Γ_ℝ(s + 1) = Γ_ℂ(s)` at `s = 2k + 1`, and the two values above
@@ -231,7 +248,7 @@ theorem Gammaℝ_two_mul_natCast_add_one (k : ℕ) :
   linear_combination h
 
 /-- The real archimedean factor at a negative odd integer, where it is regular:
-`Γ_ℝ(-2k - 1) = (-1) ^ (k + 1) 4 ^ (k + 1) (k + 1)! π ^ (k + 1) / (2k + 2)!`. -/
+$`\Gamma_{\mathbb{R}}(-2k - 1) = (-1)^{k + 1} 4^{k + 1} (k + 1)! \pi^{k + 1} / (2k + 2)!`. -/
 theorem Gammaℝ_neg_two_mul_natCast_sub_one (k : ℕ) :
     Gammaℝ (-(2 * k) - 1) =
       (-1) ^ (k + 1) * 4 ^ (k + 1) * (k + 1)! * Real.pi ^ (k + 1) / (2 * k + 2)! := by

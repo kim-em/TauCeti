@@ -22,6 +22,9 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Bound
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.RingTheory.Polynomial.Hermite.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace–Hermite rotational series and its endpoint limits
@@ -29,94 +32,108 @@ import TauCeti.RingTheory.Polynomial.Hermite.GeneratingFunction
 This file establishes convergence, Mellin-parameter holomorphy, exact summation, and radial
 endpoint limits for the Laplace–Hermite series
 
-  `∑_{m ≥ 0} r^m / m! * He_m(y) * ∫_{u > 0} u^{s + m - 1} exp(-u² / 2 - x u) du`
+  $`\sum_{m \ge 0} r^m / m! \cdot \operatorname{He}_m(y) \cdot \int_{u > 0} u^{s + m - 1} \exp(-u^2 / 2 - x u) du`
 
-and its Pochhammer–Gamma–normalized counterpart with factor `(s)_m / Γ(s + m) = 1 / Γ(s)`, for
-Mellin exponent `s : ℂ`, Laplace parameter `x : ℂ`, real Hermite argument `y : ℝ`, and expansion
-ratio `r : ℂ` (for absolute convergence, holomorphy in `s`, and unrescaled summation) or `r : ℝ`
-(for rescaled closed-form summation and radial/Abel endpoint limits). This series encodes the
+and its Pochhammer–Gamma–normalized counterpart with factor
+$`(s)_m / \Gamma(s + m) = 1 / \Gamma(s)`, for Mellin exponent $`s : \mathbb{C}`, Laplace parameter
+$`x : \mathbb{C}`, real Hermite argument $`y : \mathbb{R}`, and expansion ratio $`r : \mathbb{C}`
+(for absolute convergence, holomorphy in $`s`, and unrescaled summation) or $`r : \mathbb{R}` (for
+rescaled closed-form summation and radial/Abel endpoint limits). This series encodes the
 Laplace-integral core of the rotational addition formula for parabolic cylinder functions (DLMF
-12.13.5) via the Laplace representation of `U(s - 1 / 2, x)` (DLMF 12.5.1) and the Hermite
-polynomial specialization `D_m(y) = exp(-y² / 4) He_m(y)`.
+12.13.5) via the Laplace representation of $`U(s - 1 / 2, x)` (DLMF 12.5.1) and the Hermite
+polynomial specialization $`D_m(y) = \exp(-y^2 / 4) \operatorname{He}_m(y)`.
 
 ## Mathematical overview
 
-1. **Half-Gamma majorant and shifted tails:** For `y : ℝ` and `w : ℂ`, the Gaussian Fourier moment
-   estimate `TauCeti.norm_aeval_hermite_mul_pow_div_factorial_le` (derived from
-   `TauCeti.abs_aeval_hermite_mul_exp_div_factorial_le`) gives
-   `‖He_m(y) w^m / m!‖ ≤ exp(y² / 2) * ((‖w‖ / √2)^m / Γ(m / 2 + 1))`.
-   Applying `Real.abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one` on `(0, 1]` and
-   the polynomial-free bound `Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp` on
-   `(1, ∞)` cancels `‖r‖² u² / 2` against `exp(-u² / 2)` without losing integrability near `0`.
-   Consequently, for every `M : ℕ`, `s, x, r : ℂ` with `0 < s.re + M`, and `y : ℝ`, the `M`-shifted
-   tail converges absolutely whenever `‖r‖ < 1`, whenever `‖r‖ ≤ 1` and `0 < x.re`, and at the
-   critical case `‖r‖ ≤ 1`, `0 ≤ x.re`, `s.re < 0`; shifting past any non-integrable initial indices
-   gives norm-summability of the full series for arbitrary `s : ℂ`.
-2. **Holomorphy in `s`:** Uniform domination on small disks by pairs of real exponents yields
-   complex differentiability of the `M`-shifted `tsum` on `{s : ℂ | 0 < s.re + M}` whenever
-   `‖r‖ < 1` or `‖r‖ ≤ 1 ∧ 0 < x.re`, and on `{s : ℂ | 0 < s.re + M ∧ s.re < 0}` at the critical
-   case `‖r‖ ≤ 1 ∧ 0 ≤ x.re`, enabling analytic continuation in `s` across vertical strips.
-3. **Closed form and rotational specialization:** Interchanging summation and integration via the
-   exponential generating function of `Polynomial.hermite` sums the series for `0 < s.re`,
-   `x, r : ℂ`, `y : ℝ`, and `‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)` to
-   `∫_{u > 0} u^{s - 1} exp(-((1 + r²) u²) / 2 - (x - r y) u) du`. For real `r`, rescaling
-   `v = √(1 + r²) u` yields
-   `(√(1 + r²))^{-s} ∫_{v > 0} v^{s - 1} exp(-v² / 2 - ((x - r y) / √(1 + r²)) v) dv`.
-   Setting `r = -tan t` (`|t| < π / 4`, or `|t| ≤ π / 4` when `0 < x.re`) yields the rotated
-   Gaussian–Laplace integral at `x cos t + y sin t` with prefactor `(cos t)^s`.
-4. **Radial and Abel limits on `|r| ≤ 1`:** Because the closed form holds on `|r * t| < 1` for
-   `t ∈ (0, 1)` and all `x : ℂ` whenever `|r| ≤ 1` and is continuous at `t = 1`, the radial limit
-   as `t → 1⁻` exists for every `x : ℂ`, `y : ℝ`, `|r| ≤ 1`, and `0 < s.re` without sign
-   restrictions on `x.re`. Combining this with Abel's limit theorem
-   (`Complex.tendsto_tsum_powerSeries_nhdsWithin_lt`) shows that whenever the series at any
-   `|r| ≤ 1` (including the endpoints `r = ∓1`, i.e. `t = ±π / 4`) converges, its sum equals the
-   rotated integral at `(x - r y) / √(1 + r²)`.
-5. **Pochhammer–Gamma normalization:** Multiplying termwise by `(s)_m (Γ(s + m))⁻¹ = (Γ s)⁻¹`
-   (`Complex.inv_Gamma_eq_ascPochhammer_eval_mul_inv_Gamma_add_natCast`) transfers summability
-   (including unconditionally at the nonpositive integer poles `s = -n`, where every term vanishes),
-   `M`-shifted tail holomorphy, closed-form `HasSum` (including complex `r` and `r = -tan t`), and
-   radial limits directly to the Gamma-normalized Laplace kernel of `U(s - 1 / 2, x)`.
+1. *Half-Gamma majorant and shifted tails:* For $`y : \mathbb{R}` and $`w : \mathbb{C}`, the
+   Gaussian Fourier moment estimate {name}`TauCeti.norm_aeval_hermite_mul_pow_div_factorial_le`
+   (derived from {name}`TauCeti.abs_aeval_hermite_mul_exp_div_factorial_le`) gives
+   $`\|\operatorname{He}_m(y) w^m / m!\| \le \exp(y^2 / 2) \cdot ((\|w\| / \sqrt{2})^m / \Gamma(m / 2 + 1))`.
+   Applying {name}`Real.abs_tsum_mul_pow_add_div_Gamma_div_two_add_one_le_of_abs_le_one` on
+   $`(0, 1]` and the polynomial-free bound
+   {name}`Real.abs_tsum_pow_add_div_Gamma_div_two_add_one_lt_two_mul_exp` on $`(1, \infty)` cancels
+   $`\|r\|^2 u^2 / 2` against $`\exp(-u^2 / 2)` without losing integrability near $`0`.
+   Consequently, for every $`M : \mathbb{N}`, $`s, x, r : \mathbb{C}` with
+   {forward_lean}`0 < (s : ℂ).re + (M : ℕ)`, and $`y : \mathbb{R}`, the $`M`-shifted tail converges
+   absolutely whenever $`\|r\| < 1`, whenever $`\|r\| \le 1` and {forward_lean}`0 < (x : ℂ).re`, and
+   at the critical case $`\|r\| \le 1`, {forward_lean}`0 ≤ (x : ℂ).re`,
+   {forward_lean}`(s : ℂ).re < 0`; shifting past any non-integrable initial indices gives
+   norm-summability of the full series for arbitrary $`s : \mathbb{C}`.
+2. *Holomorphy in $`s`:* Uniform domination on small disks by pairs of real exponents yields complex
+   differentiability of the $`M`-shifted {name}`tsum` on {forward_lean}`{s : ℂ | 0 < s.re + M}`
+   whenever $`\|r\| < 1` or {forward_lean}`‖(r : ℂ)‖ ≤ 1 ∧ 0 < (x : ℂ).re`, and on
+   {forward_lean}`{s : ℂ | 0 < s.re + M ∧ s.re < 0}` at the critical case
+   {forward_lean}`‖(r : ℂ)‖ ≤ 1 ∧ 0 ≤ (x : ℂ).re`, enabling analytic continuation in $`s` across
+   vertical strips.
+3. *Closed form and rotational specialization:* Interchanging summation and integration via the
+   exponential generating function of {name}`Polynomial.hermite` sums the series for
+   {forward_lean}`0 < (s : ℂ).re`, $`x, r : \mathbb{C}`, $`y : \mathbb{R}`, and
+   {forward_lean}`‖(r : ℂ)‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < (x : ℂ).re)` to
+   $`\int_{u > 0} u^{s - 1} \exp(-((1 + r^2) u^2) / 2 - (x - r y) u) du`. For real $`r`, rescaling
+   $`v = \sqrt{1 + r^2} u` yields
+   $`(\sqrt{1 + r^2})^{-s} \int_{v > 0} v^{s - 1} \exp(-v^2 / 2 - ((x - r y) / \sqrt{1 + r^2}) v) dv`.
+   Setting $`r = -\tan t` ($`|t| < \pi / 4`, or $`|t| \le \pi / 4` when
+   {forward_lean}`0 < (x : ℂ).re`) yields the rotated Gaussian–Laplace integral at
+   $`x \cos t + y \sin t` with prefactor $`(\cos t)^s`.
+4. *Radial and Abel limits on $`|r| \le 1`:* Because the closed form holds on $`|r \cdot t| < 1` for
+   $`t \in (0, 1)` and all $`x : \mathbb{C}` whenever $`|r| \le 1` and is continuous at $`t = 1`,
+   the radial limit as $`t \to 1^-` exists for every $`x : \mathbb{C}`, $`y : \mathbb{R}`,
+   $`|r| \le 1`, and {forward_lean}`0 < (s : ℂ).re` without sign restrictions on
+   {forward_lean}`(x : ℂ).re`. Combining this with Abel's limit theorem
+   ({name}`Complex.tendsto_tsum_powerSeries_nhdsWithin_lt`) shows that whenever the series at any
+   $`|r| \le 1` (including the endpoints $`r = \mp1`, i.e. $`t = \pm\pi / 4`) converges, its sum
+   equals the rotated integral at $`(x - r y) / \sqrt{1 + r^2}`.
+5. *Pochhammer–Gamma normalization:* Multiplying termwise by
+   $`(s)_m (\Gamma(s + m))^{-1} = (\Gamma s)^{-1}`
+   ({name}`Complex.inv_Gamma_eq_ascPochhammer_eval_mul_inv_Gamma_add_natCast`) transfers summability
+   (including unconditionally at the nonpositive integer poles $`s = -n`, where every term
+   vanishes), $`M`-shifted tail holomorphy, closed-form {name}`HasSum` (including complex $`r` and
+   $`r = -\tan t`), and radial limits directly to the Gamma-normalized Laplace kernel of
+   $`U(s - 1 / 2, x)`.
 
 ## Main results
 
-* `TauCeti.mul_integral_cpow_add_nat_eq_integral_mul`: pulls `r^m / m! * He_m(y)` inside the
-  shifted half-line Gaussian–Laplace integral.
-* `TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioc`,
-  `TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi_of_pos`,
-  `TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi`: integrability on `(0, a]`,
-  `(a, ∞)` (`0 < a`), and `(0, ∞)` of the `M`-shifted half-Gamma Laplace majorant.
-* `TauCeti.summable_integral_norm_cpow_mul_cexp_mul_hermite_add`,
-  `TauCeti.summable_pow_div_factorial_mul_hermite_mul_integral_add`,
-  `TauCeti.summable_pow_div_factorial_mul_hermite_mul_integral`,
-  `TauCeti.summable_norm_pow_div_factorial_mul_hermite_mul_integral`: absolute summability of
-  `M`-shifted and unshifted Laplace–Hermite series.
-* `TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add`,
-  `TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral`: holomorphy of the
-  `M`-shifted and unshifted Laplace–Hermite `tsum` in the Mellin parameter `s`.
-* `TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add_re_neg_of_re_nonneg`
-  (strip holomorphy on `{s : ℂ | 0 < s.re + M ∧ s.re < 0}` when `‖r‖ ≤ 1` and `0 ≤ x.re`).
-* `TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral_complex`,
-  `TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral`,
-  `TauCeti.hasSum_neg_tan_pow_div_factorial_mul_hermite_mul_integral`: closed-form `HasSum`
-  evaluation for complex and real `r`, and trigonometric rotational specialization (`r = -tan t`).
-* `TauCeti.tendsto_tsum_mul_pow_div_factorial_mul_hermite_mul_integral_nhdsLT_one`: unrestricted
-  radial limit as `t → 1⁻` for any `|r| ≤ 1`.
-* `TauCeti.eq_mul_integral_of_tendsto_sum_pow_div_factorial_mul_hermite_mul_integral`,
-  `TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral_of_summable`: conditional and
-  summable evaluation on `|r| ≤ 1` via Abel's limit theorem.
-* `TauCeti.summable_norm_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
-  `TauCeti.differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add`,
-  `TauCeti.differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add_re_neg`,
-  `TauCeti.hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_complex`,
-  `TauCeti.hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
-  `TauCeti.hasSum_neg_tan_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
-  `TauCeti.tendsto_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_nhdsLT_one`:
-  Pochhammer–Gamma–normalized summability (including `s = -n`), `M`-shifted holomorphy, closed-form
-  summation, and radial limits.
+* {forward}`TauCeti.mul_integral_cpow_add_nat_eq_integral_mul`: pulls
+  $`r^m / m! \cdot \operatorname{He}_m(y)` inside the shifted half-line Gaussian–Laplace integral.
+* {forward}`TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioc`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi_of_pos`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi`: integrability on
+  $`(0, a]`, $`(a, \infty)` ($`0 < a`), and $`(0, \infty)` of the $`M`-shifted half-Gamma Laplace
+  majorant.
+* {forward}`TauCeti.summable_integral_norm_cpow_mul_cexp_mul_hermite_add`,
+  {forward}`TauCeti.summable_pow_div_factorial_mul_hermite_mul_integral_add`,
+  {forward}`TauCeti.summable_pow_div_factorial_mul_hermite_mul_integral`,
+  {forward}`TauCeti.summable_norm_pow_div_factorial_mul_hermite_mul_integral`: absolute summability
+  of $`M`-shifted and unshifted Laplace–Hermite series.
+* {forward}`TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add`,
+  {forward}`TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral`: holomorphy of
+  the $`M`-shifted and unshifted Laplace–Hermite {name}`tsum` in the Mellin parameter $`s`.
+* {forward}`TauCeti.differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add_re_neg_of_re_nonneg`
+  (strip holomorphy on {forward_lean}`{s : ℂ | 0 < s.re + M ∧ s.re < 0}` when $`\|r\| \le 1` and
+  {forward_lean}`0 ≤ (x : ℂ).re`).
+* {forward}`TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral_complex`,
+  {forward}`TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral`,
+  {forward}`TauCeti.hasSum_neg_tan_pow_div_factorial_mul_hermite_mul_integral`: closed-form
+  {name}`HasSum` evaluation for complex and real $`r`, and trigonometric rotational specialization
+  ($`r = -\tan t`).
+* {forward}`TauCeti.tendsto_tsum_mul_pow_div_factorial_mul_hermite_mul_integral_nhdsLT_one`:
+  unrestricted radial limit as $`t \to 1^-` for any $`|r| \le 1`.
+* {forward}`TauCeti.eq_mul_integral_of_tendsto_sum_pow_div_factorial_mul_hermite_mul_integral`,
+  {forward}`TauCeti.hasSum_pow_div_factorial_mul_hermite_mul_integral_of_summable`: conditional and
+  summable evaluation on $`|r| \le 1` via Abel's limit theorem.
+* {forward}`TauCeti.summable_norm_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
+  {forward}`TauCeti.differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add`,
+  {forward}`TauCeti.differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add_re_neg`,
+  {forward}`TauCeti.hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_complex`,
+  {forward}`TauCeti.hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
+  {forward}`TauCeti.hasSum_neg_tan_ascPochhammer_mul_hermite_mul_inv_Gamma_integral`,
+  {forward}`TauCeti.tendsto_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_nhdsLT_one`:
+  Pochhammer–Gamma–normalized summability (including $`s = -n`), $`M`-shifted holomorphy,
+  closed-form summation, and radial limits.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.5(i)](https://dlmf.nist.gov/12.5.i) and
+* _NIST Digital Library of Mathematical Functions_, [§12.5(i)](https://dlmf.nist.gov/12.5.i) and
   [§12.13(ii)](https://dlmf.nist.gov/12.13.ii).
 -/
 
@@ -133,8 +150,9 @@ private theorem neg_sq_div_two_sub_eq (u : ℝ) (z : ℂ) :
     -(u : ℂ) ^ 2 / 2 - z * u = -(1 / 2 : ℂ) * (u : ℂ) ^ 2 - z * u := by
   ring
 
-/-- Pulling `r^m / m! * He_m(y)` inside the shifted half-line Gaussian–Laplace integral turns
-`u^{s + m - 1}` into `u^{s - 1} * (He_m(y) (r u)^m / m!)` for all `s x r y : ℂ` and `m : ℕ`. -/
+/-- Pulling $`r^m / m! \cdot \operatorname{He}_m(y)` inside the shifted half-line Gaussian–Laplace
+integral turns $`u^{s + m - 1}` into $`u^{s - 1} \cdot (\operatorname{He}_m(y) (r u)^m / m!)` for
+all $`s x r y : \mathbb{C}` and $`m : \mathbb{N}`. -/
 theorem mul_integral_cpow_add_nat_eq_integral_mul (s x r y : ℂ) (m : ℕ) :
     r ^ m / (m ! : ℂ) * aeval y (hermite m) *
         (∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s + m - 1) * cexp (-(u : ℂ) ^ 2 / 2 - x * u)) =
@@ -149,7 +167,7 @@ theorem mul_integral_cpow_add_nat_eq_integral_mul (s x r y : ℂ) (m : ℕ) :
   rw [hcpow, mul_pow]
   ring
 
-/-! ### Integrability of the `M`-shifted half-Gamma Laplace majorant -/
+/-! ### Integrability of the $`M`-shifted half-Gamma Laplace majorant -/
 
 private theorem measurable_rpow_mul_exp_mul_tsum_pow_div_Gamma (σ x q : ℝ) (M : ℕ) :
     Measurable fun u : ℝ =>
@@ -158,9 +176,10 @@ private theorem measurable_rpow_mul_exp_mul_tsum_pow_div_Gamma (σ x q : ℝ) (M
   (by fun_prop : Measurable fun u : ℝ => u ^ (σ - 1) * rexp (-u ^ 2 / 2 - x * u)).mul
     ((Real.continuous_tsum_pow_add_div_Gamma_div_two_add_one M).measurable.comp (by fun_prop))
 
-/-- For `0 < σ + M` and any `a x q : ℝ`, the `M`-shifted half-Gamma Laplace majorant
-`u ↦ u^{σ - 1} exp(-u² / 2 - x u) ∑_{k ≥ 0} (q u / √2)^{k + M} / Γ((k + M) / 2 + 1)` is integrable
-on `(0, a]`, with no convergence restriction on `q` or `x`. -/
+/-- For $`0 < \sigma + M` and any $`a x q : \mathbb{R}`, the {lean}`M`-shifted half-Gamma Laplace
+majorant
+$`u \mapsto u^{\sigma - 1} \exp(-u^2 / 2 - x u) \sum_{k \ge 0} (q u / \sqrt{2})^{k + M} / \Gamma((k + M) / 2 + 1)`
+is integrable on $`(0, a]`, with no convergence restriction on {lean}`q` or {lean}`x`. -/
 theorem integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioc {σ : ℝ} {M : ℕ}
     (hσ : 0 < σ + (M : ℝ)) (a x q : ℝ) :
     IntegrableOn
@@ -206,9 +225,11 @@ theorem integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioc {σ : ℝ} {M : ℕ
         congr 3
         ring
 
-/-- For `0 < a`, any `σ : ℝ`, and any shift `M : ℕ`, the `M`-shifted half-Gamma Laplace majorant
-`u ↦ u^{σ - 1} exp(-u² / 2 - x u) ∑_{k ≥ 0} (q u / √2)^{k + M} / Γ((k + M) / 2 + 1)` is integrable
-on `(a, ∞)` whenever `|q| < 1`, or `|q| ≤ 1` and `0 < x`, or `|q| ≤ 1`, `0 ≤ x`, and `σ < 0`. -/
+/-- For $`0 < a`, any $`\sigma : \mathbb{R}`, and any shift $`M : \mathbb{N}`, the {lean}`M`-shifted
+half-Gamma Laplace majorant
+$`u \mapsto u^{\sigma - 1} \exp(-u^2 / 2 - x u) \sum_{k \ge 0} (q u / \sqrt{2})^{k + M} / \Gamma((k + M) / 2 + 1)`
+is integrable on $`(a, \infty)` whenever $`|q| < 1`, or $`|q| \le 1` and $`0 < x`, or $`|q| \le 1`,
+$`0 \le x`, and $`\sigma < 0`. -/
 theorem integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi_of_pos {a σ x q : ℝ} (ha : 0 < a)
     (M : ℕ) (hconv : |q| < 1 ∨ (|q| ≤ 1 ∧ (0 < x ∨ (0 ≤ x ∧ σ < 0)))) :
     IntegrableOn
@@ -251,9 +272,10 @@ theorem integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi_of_pos {a σ x q : 
         congr 3
         ring
 
-/-- For `0 < σ + M`, the `M`-shifted half-Gamma Laplace majorant
-`u ↦ u^{σ - 1} exp(-u² / 2 - x u) ∑_{k ≥ 0} (q u / √2)^{k + M} / Γ((k + M) / 2 + 1)` is integrable
-on `(0, ∞)` whenever `|q| < 1`, or `|q| ≤ 1` and `0 < x`, or `|q| ≤ 1`, `0 ≤ x`, and `σ < 0`. -/
+/-- For $`0 < \sigma + M`, the {lean}`M`-shifted half-Gamma Laplace majorant
+$`u \mapsto u^{\sigma - 1} \exp(-u^2 / 2 - x u) \sum_{k \ge 0} (q u / \sqrt{2})^{k + M} / \Gamma((k + M) / 2 + 1)`
+is integrable on $`(0, \infty)` whenever $`|q| < 1`, or $`|q| \le 1` and $`0 < x`, or $`|q| \le 1`,
+$`0 \le x`, and $`\sigma < 0`. -/
 theorem integrableOn_rpow_mul_exp_mul_tsum_pow_div_Gamma_Ioi {σ x q : ℝ} {M : ℕ}
     (hσ : 0 < σ + (M : ℝ)) (hconv : |q| < 1 ∨ (|q| ≤ 1 ∧ (0 < x ∨ (0 ≤ x ∧ σ < 0)))) :
     IntegrableOn
@@ -347,9 +369,9 @@ private theorem summable_integral_majorantTerm_add {σ x q : ℝ} (y : ℝ) (M :
       (mul_nonneg (by positivity)
         (div_nonneg (by positivity) (Real.Gamma_pos_of_pos (by positivity)).le))))
 
-/-- For every `M : ℕ` with `0 < s.re + M`, the `L¹`-norms of the `M`-shifted Laplace–Hermite
-integrands on `(0, ∞)` form a summable series whenever `‖r‖ < 1`, or `‖r‖ ≤ 1` and `0 < x.re`, or
-`‖r‖ ≤ 1`, `0 ≤ x.re`, and `s.re < 0`. -/
+/-- For every $`M : \mathbb{N}` with {lean}`0 < s.re + M`, the $`L^1`-norms of the {lean}`M`-shifted
+Laplace–Hermite integrands on $`(0, \infty)` form a summable series whenever $`\|r\| < 1`, or
+$`\|r\| \le 1` and {lean}`0 < x.re`, or $`\|r\| \le 1`, {lean}`0 ≤ x.re`, and {lean}`s.re < 0`. -/
 theorem summable_integral_norm_cpow_mul_cexp_mul_hermite_add {s : ℂ} (M : ℕ) (x r : ℂ) (y : ℝ)
     (hs : 0 < s.re + (M : ℝ))
     (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ (0 < x.re ∨ (0 ≤ x.re ∧ s.re < 0)))) :
@@ -374,9 +396,9 @@ theorem summable_integral_norm_cpow_mul_cexp_mul_hermite_add {s : ℂ} (M : ℕ)
     (integrableOn_majorantTerm (by push_cast; linarith) x.re ‖r‖ y) measurableSet_Ioi
     fun u hu => norm_integrand_le_majorantTerm s x r y (k + M) hu
 
-/-- Absolute summability of the `M`-shifted Laplace–Hermite series for any `M : ℕ` with
-`0 < s.re + M`, covering all interior parameters `‖r‖ < 1` as well as the critical circle `‖r‖ = 1`
-when `0 < x.re` or when `0 ≤ x.re` and `s.re < 0`. -/
+/-- Absolute summability of the {lean}`M`-shifted Laplace–Hermite series for any $`M : \mathbb{N}`
+with {lean}`0 < s.re + M`, covering all interior parameters $`\|r\| < 1` as well as the critical
+circle $`\|r\| = 1` when {lean}`0 < x.re` or when {lean}`0 ≤ x.re` and {lean}`s.re < 0`. -/
 theorem summable_pow_div_factorial_mul_hermite_mul_integral_add {s : ℂ} (M : ℕ) (x r : ℂ) (y : ℝ)
     (hs : 0 < s.re + (M : ℝ))
     (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ (0 < x.re ∨ (0 ≤ x.re ∧ s.re < 0)))) :
@@ -389,8 +411,8 @@ theorem summable_pow_div_factorial_mul_hermite_mul_integral_add {s : ℂ} (M : �
   rw [mul_integral_cpow_add_nat_eq_integral_mul]
   exact norm_integral_le_integral_norm _
 
-/-- Unshifted (`M = 0`) summability of the Laplace–Hermite series on the open right half-plane
-`0 < s.re` whenever `‖r‖ < 1` or `‖r‖ ≤ 1 ∧ 0 < x.re`. -/
+/-- Unshifted ($`M = 0`) summability of the Laplace–Hermite series on the open right half-plane
+{lean}`0 < s.re` whenever $`\|r\| < 1` or {lean}`‖r‖ ≤ 1 ∧ 0 < x.re`. -/
 theorem summable_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs : 0 < s.re) (x r : ℂ)
     (y : ℝ) (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     Summable fun m : ℕ =>
@@ -401,9 +423,9 @@ theorem summable_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs : 0 < 
   simpa using summable_pow_div_factorial_mul_hermite_mul_integral_add 0 x r y (by simpa using hs)
     hconv'
 
-/-- Unshifted norm-summability of the Laplace–Hermite series for arbitrary `s : ℂ` (shifting past
-any non-integrable initial indices), covering `‖r‖ < 1`, `‖r‖ ≤ 1 ∧ 0 < x.re`, and the critical
-case `‖r‖ ≤ 1 ∧ 0 ≤ x.re ∧ s.re < 0`. -/
+/-- Unshifted norm-summability of the Laplace–Hermite series for arbitrary $`s : \mathbb{C}`
+(shifting past any non-integrable initial indices), covering $`\|r\| < 1`,
+{lean}`‖r‖ ≤ 1 ∧ 0 < x.re`, and the critical case {lean}`‖r‖ ≤ 1 ∧ 0 ≤ x.re ∧ s.re < 0`. -/
 theorem summable_norm_pow_div_factorial_mul_hermite_mul_integral (s x r : ℂ) (y : ℝ)
     (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ (0 < x.re ∨ (0 ≤ x.re ∧ s.re < 0)))) :
     Summable fun m : ℕ =>
@@ -416,7 +438,7 @@ theorem summable_norm_pow_div_factorial_mul_hermite_mul_integral (s x r : ℂ) (
   rw [mul_integral_cpow_add_nat_eq_integral_mul]
   exact norm_integral_le_integral_norm _
 
-/-! ### Complex differentiability in the Mellin parameter `s` -/
+/-! ### Complex differentiability in the Mellin parameter $`s` -/
 
 private theorem differentiableOn_term_add (m : ℕ) (x r : ℂ) (y : ℝ) :
     DifferentiableOn ℂ
@@ -506,9 +528,10 @@ private theorem differentiableAt_tsum_add_of_ball (M : ℕ) (x r : ℂ) (y : ℝ
         (by push_cast; dsimp [σ₁]; linarith) (by push_cast; dsimp [σ₂]; linarith) hs₁.le hs₂.le
   exact hdiff.differentiableAt (Metric.ball_mem_nhds s₀ hδ)
 
-/-- For every `M : ℕ`, `x : ℂ`, `y : ℝ`, and `r : ℂ` with `‖r‖ < 1` (or `‖r‖ ≤ 1` when `0 < x.re`),
-the `M`-shifted Laplace–Hermite `tsum` defines a holomorphic function of `s` on the open half-plane
-`{s : ℂ | 0 < s.re + M}`. -/
+/-- For every $`M : \mathbb{N}`, $`x : \mathbb{C}`, $`y : \mathbb{R}`, and $`r : \mathbb{C}` with
+$`\|r\| < 1` (or $`\|r\| \le 1` when {lean}`0 < x.re`), the {lean}`M`-shifted Laplace–Hermite
+{name}`tsum` defines a holomorphic function of $`s` on the open half-plane
+{lean}`{s : ℂ | 0 < s.re + M}`. -/
 theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add (M : ℕ) (x : ℂ)
     {r : ℂ} (y : ℝ) (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     DifferentiableOn ℂ
@@ -522,8 +545,9 @@ theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add (M 
   exact (differentiableAt_tsum_add_of_ball M x r y (δ := (s₀.re + (M : ℝ)) / 2) (half_pos hs₀)
     (by linarith) (hconv.imp_right fun ⟨h1, h2⟩ => ⟨h1, Or.inl h2⟩)).differentiableWithinAt
 
-/-- For `‖r‖ ≤ 1` and `0 ≤ x.re` (including `x = 0`), the `M`-shifted Laplace–Hermite `tsum` is
-holomorphic on the open vertical strip `{s : ℂ | 0 < s.re + M ∧ s.re < 0}`. -/
+/-- For $`\|r\| \le 1` and {lean}`0 ≤ x.re` (including $`x = 0`), the {lean}`M`-shifted
+Laplace–Hermite {name}`tsum` is holomorphic on the open vertical strip
+{lean}`{s : ℂ | 0 < s.re + M ∧ s.re < 0}`. -/
 theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add_re_neg_of_re_nonneg
     (M : ℕ) {x r : ℂ} (y : ℝ) (hr : ‖r‖ ≤ 1) (hx : 0 ≤ x.re) :
     DifferentiableOn ℂ
@@ -543,8 +567,8 @@ theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add_re_
   exact (differentiableAt_tsum_add_of_ball M x r y hδ hσ₁
     (Or.inr ⟨hr, Or.inr ⟨hx, hσ₂⟩⟩)).differentiableWithinAt
 
-/-- Unshifted (`M = 0`) holomorphy of the Laplace–Hermite `tsum` on the open right half-plane
-`{s : ℂ | 0 < s.re}` whenever `‖r‖ < 1` or `‖r‖ ≤ 1 ∧ 0 < x.re`. -/
+/-- Unshifted ($`M = 0`) holomorphy of the Laplace–Hermite {name}`tsum` on the open right half-plane
+{lean}`{s : ℂ | 0 < s.re}` whenever $`\|r\| < 1` or {lean}`‖r‖ ≤ 1 ∧ 0 < x.re`. -/
 theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral (x : ℂ) {r : ℂ} (y : ℝ)
     (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     DifferentiableOn ℂ
@@ -555,12 +579,13 @@ theorem differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral (x : �
       {s : ℂ | 0 < s.re} := by
   simpa using differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add 0 x y hconv
 
-/-! ### Exact `HasSum` evaluation and rotational specialization -/
+/-! ### Exact {name}`HasSum` evaluation and rotational specialization -/
 
-/-- Closed-form `HasSum` evaluation of the Laplace–Hermite series for complex `r : ℂ`: for
-`0 < s.re`, `x r : ℂ`, and `y : ℝ` with `‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`,
-`∑_{m ≥ 0} r^m / m! * He_m(y) ∫_{u > 0} u^{s + m - 1} exp(-u² / 2 - x u) du` sums to
-`∫_{u > 0} u^{s - 1} exp(-((1 + r²) u²) / 2 - (x - r y) u) du`. -/
+/-- Closed-form {name}`HasSum` evaluation of the Laplace–Hermite series for complex
+$`r : \mathbb{C}`: for {lean}`0 < s.re`, $`x r : \mathbb{C}`, and $`y : \mathbb{R}` with
+{lean}`‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`,
+$`\sum_{m \ge 0} r^m / m! \cdot \operatorname{He}_m(y) \int_{u > 0} u^{s + m - 1} \exp(-u^2 / 2 - x u) du`
+sums to $`\int_{u > 0} u^{s - 1} \exp(-((1 + r^2) u^2) / 2 - (x - r y) u) du`. -/
 theorem hasSum_pow_div_factorial_mul_hermite_mul_integral_complex {s : ℂ} (hs : 0 < s.re)
     (x : ℂ) (y : ℝ) {r : ℂ} (hr : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     HasSum
@@ -601,9 +626,10 @@ theorem hasSum_pow_div_factorial_mul_hermite_mul_integral_complex {s : ℂ} (hs 
       exact hf_eq ▸ hgen
   exact hdom.congr_fun fun m => mul_integral_cpow_add_nat_eq_integral_mul s x r (y : ℂ) m
 
-/-- Closed-form `HasSum` evaluation of the Laplace–Hermite series: for `0 < s.re`, `x : ℂ`,
-`y r : ℝ`, and `|r| < 1` (or `|r| ≤ 1` when `0 < x.re`), the series sums to the rotated and
-rescaled Gaussian–Laplace integral at `(x - r y) / √(1 + r²)`. -/
+/-- Closed-form {name}`HasSum` evaluation of the Laplace–Hermite series: for {lean}`0 < s.re`,
+$`x : \mathbb{C}`, $`y r : \mathbb{R}`, and $`|r| < 1` (or $`|r| \le 1` when {lean}`0 < x.re`), the
+series sums to the rotated and rescaled Gaussian–Laplace integral at $`(x - r y) / \sqrt{1 + r^2}`.
+-/
 theorem hasSum_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs : 0 < s.re) (x : ℂ) (y : ℝ)
     {r : ℝ} (hr : |r| < 1 ∨ (|r| ≤ 1 ∧ 0 < x.re)) :
     HasSum
@@ -640,9 +666,9 @@ theorem hasSum_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs : 0 < s.
   exact hasSum_pow_div_factorial_mul_hermite_mul_integral_complex hs x y hrC
 
 /-- Trigonometric form of the Laplace–Hermite rotational identity (the Laplace core of DLMF
-12.13.5): for `0 < s.re`, `x : ℂ`, `y : ℝ`, and `|t| < π / 4` (or `|t| ≤ π / 4` when `0 < x.re`),
-setting `r = -tan t` evaluates the series to `(cos t)^s` times the Gaussian–Laplace integral at the
-rotated argument `x cos t + y sin t`. -/
+12.13.5): for {lean}`0 < s.re`, $`x : \mathbb{C}`, $`y : \mathbb{R}`, and $`|t| < \pi / 4` (or
+$`|t| \le \pi / 4` when {lean}`0 < x.re`), setting $`r = -\tan t` evaluates the series to
+$`(\cos t)^s` times the Gaussian–Laplace integral at the rotated argument $`x \cos t + y \sin t`. -/
 theorem hasSum_neg_tan_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs : 0 < s.re) (x : ℂ)
     (y : ℝ) {t : ℝ} (ht : |t| < π / 4 ∨ (|t| ≤ π / 4 ∧ 0 < x.re)) :
     HasSum
@@ -674,12 +700,12 @@ theorem hasSum_neg_tan_pow_div_factorial_mul_hermite_mul_integral {s : ℂ} (hs 
     inv_inv] at hsum
   exact hsum
 
-/-! ### Radial limit as `t → 1⁻` and conditional endpoint evaluation via Abel's theorem -/
+/-! ### Radial limit as $`t \to 1^-` and conditional endpoint evaluation via Abel's theorem -/
 
-/-- Unrestricted radial limit as `t → 1⁻` for the Laplace–Hermite series: for every `0 < s.re`,
-`x : ℂ`, `y : ℝ`, and `|r| ≤ 1` (with no restriction on `x.re`), the damped series with ratio
-`r * t` converges as `t → 1⁻` to `(√(1 + r²))^{-s}` times the Gaussian–Laplace integral at
-`(x - r y) / √(1 + r²)`. -/
+/-- Unrestricted radial limit as $`t \to 1^-` for the Laplace–Hermite series: for every
+{lean}`0 < s.re`, $`x : \mathbb{C}`, $`y : \mathbb{R}`, and $`|r| \le 1` (with no restriction on
+{lean}`x.re`), the damped series with ratio $`r \cdot t` converges as $`t \to 1^-` to
+$`(\sqrt{1 + r^2})^{-s}` times the Gaussian–Laplace integral at $`(x - r y) / \sqrt{1 + r^2}`. -/
 theorem tendsto_tsum_mul_pow_div_factorial_mul_hermite_mul_integral_nhdsLT_one {s : ℂ}
     (hs : 0 < s.re) (x : ℂ) (y : ℝ) {r : ℝ} (hr : |r| ≤ 1) :
     Tendsto
@@ -728,10 +754,10 @@ theorem tendsto_tsum_mul_pow_div_factorial_mul_hermite_mul_integral_nhdsLT_one {
     exact lt_of_le_of_lt (mul_le_of_le_one_left ht0.le hr) ht1
   exact (hasSum_pow_div_factorial_mul_hermite_mul_integral hs x y (Or.inl hrt)).tsum_eq.symm
 
-/-- For `0 < s.re`, `x : ℂ`, `y : ℝ`, and `|r| ≤ 1`, whenever the partial sums of the
-Laplace–Hermite series converge to `L` (including conditional convergence on `|r| = 1` with
-`x.re ≤ 0`), `L` equals `(√(1 + r²))^{-s}` times the Gaussian–Laplace integral at
-`(x - r y) / √(1 + r²)`. -/
+/-- For {lean}`0 < s.re`, $`x : \mathbb{C}`, $`y : \mathbb{R}`, and $`|r| \le 1`, whenever the
+partial sums of the Laplace–Hermite series converge to {lean}`L` (including conditional convergence
+on $`|r| = 1` with {lean}`x.re ≤ 0`), {lean}`L` equals $`(\sqrt{1 + r^2})^{-s}` times the
+Gaussian–Laplace integral at $`(x - r y) / \sqrt{1 + r^2}`. -/
 theorem eq_mul_integral_of_tendsto_sum_pow_div_factorial_mul_hermite_mul_integral {s : ℂ}
     (hs : 0 < s.re) {x : ℂ} {y r : ℝ} (hr : |r| ≤ 1) {L : ℂ}
     (hL : Tendsto
@@ -766,8 +792,9 @@ theorem eq_mul_integral_of_tendsto_sum_pow_div_factorial_mul_hermite_mul_integra
   exact tendsto_nhds_unique habel'
     (tendsto_tsum_mul_pow_div_factorial_mul_hermite_mul_integral_nhdsLT_one hs x y hr)
 
-/-- Whenever the Laplace–Hermite series is `Summable` for `0 < s.re` and `|r| ≤ 1`, its sum is
-`(√(1 + r²))^{-s}` times the Gaussian–Laplace integral at `(x - r y) / √(1 + r²)`. -/
+/-- Whenever the Laplace–Hermite series is {name}`Summable` for {lean}`0 < s.re` and $`|r| \le 1`,
+its sum is $`(\sqrt{1 + r^2})^{-s}` times the Gaussian–Laplace integral at
+$`(x - r y) / \sqrt{1 + r^2}`. -/
 theorem hasSum_pow_div_factorial_mul_hermite_mul_integral_of_summable {s : ℂ}
     (hs : 0 < s.re) {x : ℂ} {y r : ℝ} (hr : |r| ≤ 1)
     (hsum : Summable fun m : ℕ =>
@@ -795,9 +822,9 @@ private theorem ascPochhammer_mul_hermite_mul_inv_Gamma_eq (s r : ℂ) (y : ℝ)
   ring
 
 /-- Norm-summability of the Pochhammer–Gamma–normalized Laplace–Hermite series, covering the
-interior disk `‖r‖ < 1`, the boundary conditions `0 < x.re` and `0 ≤ x.re ∧ s.re < 0` on
-`‖r‖ ≤ 1`, and unconditionally `s = -n` (`n : ℕ`), where `(s)_m (Γ(s + m))⁻¹ = (Γ(-n))⁻¹ = 0`
-makes every term vanish. -/
+interior disk $`\|r\| < 1`, the boundary conditions {lean}`0 < x.re` and {lean}`0 ≤ x.re ∧ s.re < 0`
+on $`\|r\| \le 1`, and unconditionally $`s = -n` ($`n : \mathbb{N}`), where
+$`(s)_m (\Gamma(s + m))^{-1} = (\Gamma(-n))^{-1} = 0` makes every term vanish. -/
 theorem summable_norm_ascPochhammer_mul_hermite_mul_inv_Gamma_integral {s x r : ℂ} (y : ℝ)
     (hconv : (∃ n : ℕ, s = -n) ∨ ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ (0 < x.re ∨ (0 ≤ x.re ∧ s.re < 0)))) :
     Summable fun m : ℕ =>
@@ -809,8 +836,8 @@ theorem summable_norm_ascPochhammer_mul_hermite_mul_inv_Gamma_integral {s x r : 
   · simp [Complex.Gamma_neg_nat_eq_zero]
   · exact (summable_norm_pow_div_factorial_mul_hermite_mul_integral s x r y hconv').mul_left _
 
-/-- Holomorphy in `s` of the `M`-shifted Pochhammer–Gamma–normalized Laplace–Hermite tail on
-`{s : ℂ | 0 < s.re + M}` whenever `‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`. -/
+/-- Holomorphy in $`s` of the {lean}`M`-shifted Pochhammer–Gamma–normalized Laplace–Hermite tail on
+{lean}`{s : ℂ | 0 < s.re + M}` whenever {lean}`‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`. -/
 theorem differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add
     (M : ℕ) (x : ℂ) {r : ℂ} (y : ℝ) (hconv : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     DifferentiableOn ℂ
@@ -825,8 +852,9 @@ theorem differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_a
   exact Complex.differentiable_one_div_Gamma.differentiableOn.mul
     (differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add M x y hconv)
 
-/-- Holomorphy in `s` of the `M`-shifted Pochhammer–Gamma–normalized Laplace–Hermite tail on the
-vertical strip `{s : ℂ | 0 < s.re + M ∧ s.re < 0}` when `‖r‖ ≤ 1` and `0 ≤ x.re`. -/
+/-- Holomorphy in $`s` of the {lean}`M`-shifted Pochhammer–Gamma–normalized Laplace–Hermite tail on
+the vertical strip {lean}`{s : ℂ | 0 < s.re + M ∧ s.re < 0}` when $`\|r\| \le 1` and
+{lean}`0 ≤ x.re`. -/
 theorem differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_add_re_neg
     (M : ℕ) {x r : ℂ} (y : ℝ) (hr : ‖r‖ ≤ 1) (hx : 0 ≤ x.re) :
     DifferentiableOn ℂ
@@ -842,9 +870,9 @@ theorem differentiableOn_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_a
     (differentiableOn_tsum_pow_div_factorial_mul_hermite_mul_integral_add_re_neg_of_re_nonneg
       M y hr hx)
 
-/-- Pochhammer–Gamma–normalized `HasSum` for complex `r : ℂ`: for `0 < s.re`, `x r : ℂ`, and
-`y : ℝ` with `‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`, the factor `(s)_m (Γ(s + m))⁻¹` cancels to
-`(Γ s)⁻¹` term-by-term. -/
+/-- Pochhammer–Gamma–normalized {name}`HasSum` for complex $`r : \mathbb{C}`: for {lean}`0 < s.re`,
+$`x r : \mathbb{C}`, and $`y : \mathbb{R}` with {lean}`‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)`, the factor
+$`(s)_m (\Gamma(s + m))^{-1}` cancels to $`(\Gamma s)^{-1}` term-by-term. -/
 theorem hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_complex
     {s : ℂ} (hs : 0 < s.re) (x : ℂ) (y : ℝ) {r : ℂ} (hr : ‖r‖ < 1 ∨ (‖r‖ ≤ 1 ∧ 0 < x.re)) :
     HasSum
@@ -860,7 +888,7 @@ theorem hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_complex
   exact (hasSum_pow_div_factorial_mul_hermite_mul_integral_complex hs x y hr).mul_left
     (Complex.Gamma s)⁻¹
 
-/-- Pochhammer–Gamma–normalized `HasSum` for real `r : ℝ`. -/
+/-- Pochhammer–Gamma–normalized {name}`HasSum` for real $`r : \mathbb{R}`. -/
 theorem hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral
     {s : ℂ} (hs : 0 < s.re) (x : ℂ) (y : ℝ) {r : ℝ} (hr : |r| < 1 ∨ (|r| ≤ 1 ∧ 0 < x.re)) :
     HasSum
@@ -876,9 +904,9 @@ theorem hasSum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral
   simpa only [mul_left_comm (Complex.Gamma s)⁻¹, mul_assoc] using
     (hasSum_pow_div_factorial_mul_hermite_mul_integral hs x y hr).mul_left (Complex.Gamma s)⁻¹
 
-/-- Pochhammer–Gamma–normalized trigonometric rotational `HasSum` (`r = -tan t`), giving the
-Gamma-normalized Laplace kernel identity underlying DLMF 12.13.5 for `0 < s.re`, `x : ℂ`, `y : ℝ`,
-and `|t| < π / 4 ∨ (|t| ≤ π / 4 ∧ 0 < x.re)`. -/
+/-- Pochhammer–Gamma–normalized trigonometric rotational {name}`HasSum` ($`r = -\tan t`), giving the
+Gamma-normalized Laplace kernel identity underlying DLMF 12.13.5 for {lean}`0 < s.re`,
+$`x : \mathbb{C}`, $`y : \mathbb{R}`, and {lean}`|t| < π / 4 ∨ (|t| ≤ π / 4 ∧ 0 < x.re)`. -/
 theorem hasSum_neg_tan_ascPochhammer_mul_hermite_mul_inv_Gamma_integral
     {s : ℂ} (hs : 0 < s.re) (x : ℂ) (y : ℝ) {t : ℝ}
     (ht : |t| < π / 4 ∨ (|t| ≤ π / 4 ∧ 0 < x.re)) :
@@ -896,8 +924,8 @@ theorem hasSum_neg_tan_ascPochhammer_mul_hermite_mul_inv_Gamma_integral
     (hasSum_neg_tan_pow_div_factorial_mul_hermite_mul_integral hs x y ht).mul_left
       (Complex.Gamma s)⁻¹
 
-/-- Pochhammer–Gamma–normalized unrestricted radial limit as `t → 1⁻` for `0 < s.re`, `x : ℂ`,
-`y : ℝ`, and `|r| ≤ 1`. -/
+/-- Pochhammer–Gamma–normalized unrestricted radial limit as $`t \to 1^-` for {lean}`0 < s.re`,
+$`x : \mathbb{C}`, $`y : \mathbb{R}`, and $`|r| \le 1`. -/
 theorem tendsto_tsum_ascPochhammer_mul_hermite_mul_inv_Gamma_integral_nhdsLT_one
     {s : ℂ} (hs : 0 < s.re) (x : ℂ) (y : ℝ) {r : ℝ} (hr : |r| ≤ 1) :
     Tendsto

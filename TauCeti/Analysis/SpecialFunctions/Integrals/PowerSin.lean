@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Divergence of power-weighted sine integrals at zero
 
-For an exponent at most `-2`, the integral of `x ^ a * sin x` over `(ε, ∞)` diverges
-to positive infinity as `ε` tends to zero from above. Each cutoff integral is absolutely
-convergent. The divergent contribution comes from the origin, where the integrand
-dominates a positive multiple of `1 / x`; the oscillating tail is absolutely integrable.
+For an exponent at most $`-2`, the integral of $`x^a \cdot \sin x` over $`(\varepsilon, \infty)`
+diverges to positive infinity as $`\varepsilon` tends to zero from above. Each cutoff integral is
+absolutely convergent. The divergent contribution comes from the origin, where the integrand
+dominates a positive multiple of $`1 / x`; the oscillating tail is absolutely integrable.
 
 This distinguishes the unbounded sine centering from the convergent compensated kernels
 used in constructing stable distributions.
@@ -27,7 +29,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Power-weighted sine integrals with exponent at most `-2` diverge to positive infinity
+/-- Power-weighted sine integrals with exponent at most $`-2` diverge to positive infinity
 as the positive lower cutoff tends to zero, including the logarithmic boundary exponent. -/
 theorem tendsto_integral_rpow_mul_sin_Ioi_nhdsGT_zero {a : ℝ} (ha : a ≤ -2) :
     Tendsto (fun ε : ℝ ↦ ∫ x in Ioi ε, x ^ a * sin x) (𝓝[>] 0) atTop := by

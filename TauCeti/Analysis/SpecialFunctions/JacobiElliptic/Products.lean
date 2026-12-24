@@ -8,41 +8,46 @@ module
 public import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.Neville
 import TauCeti.Analysis.Complex.Periodic.Basic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite products for the Jacobian elliptic functions
 
-With `u = θ₃²(0|τ) ζ` (that is, `ζ = πu/(2K)`) and the nome `q = e^{iπτ}`, the Jacobian elliptic
-functions `sn`, `cn`, `dn` are quotients of theta functions at `ζ` (DLMF 22.2.4–22.2.6),
+With $`u = \theta_3^2(0|\tau) \zeta` (that is, $`\zeta = \pi u/(2K)`) and the nome
+$`q = e^{i\pi\tau}`, the Jacobian elliptic functions $`\operatorname{sn}`, $`\operatorname{cn}`,
+$`\operatorname{dn}` are quotients of theta functions at $`\zeta` (DLMF 22.2.4–22.2.6),
 
-  `sn u = θ₃(0)/θ₂(0) · θ₁(ζ)/θ₄(ζ)`, `cn u = θ₄(0)/θ₂(0) · θ₂(ζ)/θ₄(ζ)`,
-  `dn u = θ₄(0)/θ₃(0) · θ₃(ζ)/θ₄(ζ)`,
+  $`sn u = \theta_3(0)/\theta_2(0) \cdot \theta_1(\zeta)/\theta_4(\zeta)`,
+  $`cn u = \theta_4(0)/\theta_2(0) \cdot \theta_2(\zeta)/\theta_4(\zeta)`,
+  $`dn u = \theta_4(0)/\theta_3(0) \cdot \theta_3(\zeta)/\theta_4(\zeta)`,
 
-and dividing the cosine products of the theta functions gives, where `θ₄(ζ|τ) ≠ 0`,
+and dividing the cosine products of the theta functions gives, where $`\theta_4(\zeta|\tau) \ne 0`,
 
-  `sn u = θ₃(0)/θ₂(0) · 2 q^{1/4} sin ζ ∏_{n ≥ 1} (1 - 2 q^{2n} cos 2ζ + q^{4n}) / Dₙ`,
-  `cn u = θ₄(0)/θ₂(0) · 2 q^{1/4} cos ζ ∏_{n ≥ 1} (1 + 2 q^{2n} cos 2ζ + q^{4n}) / Dₙ`,
-  `dn u = θ₄(0)/θ₃(0) · ∏_{n ≥ 1} (1 + 2 q^{2n-1} cos 2ζ + q^{4n-2}) / Dₙ`,
+  $`sn u = \theta_3(0)/\theta_2(0) \cdot 2 q^{1/4} \sin \zeta \prod_{n \ge 1} (1 - 2 q^{2n} \cos 2\zeta + q^{4n}) / D_n`,
+  $`cn u = \theta_4(0)/\theta_2(0) \cdot 2 q^{1/4} \cos \zeta \prod_{n \ge 1} (1 + 2 q^{2n} \cos 2\zeta + q^{4n}) / D_n`,
+  $`dn u = \theta_4(0)/\theta_3(0) \cdot \prod_{n \ge 1} (1 + 2 q^{2n-1} \cos 2\zeta + q^{4n-2}) / D_n`,
 
-with `q^{1/4} = e^{iπτ/4}` and
-`Dₙ = 1 - 2 q^{2n-1} cos 2ζ + q^{4n-2}`, the factors of the product of `θ₄`. The products
-converge unconditionally. The prefactors are the `k^{-1/2}`, `k′^{1/2} k^{-1/2}` and `k′^{1/2}` of
-the sources, with the roots `θ₂(0)/θ₃(0)` of `k` and `θ₄(0)/θ₃(0)` of `k′`. The zeros of
-`θ₄(ζ|τ)` are the poles of the three functions; there a denominator `Dₙ` vanishes, and the
-products are not stated.
+with $`q^{1/4} = e^{i\pi\tau/4}` and $`D_n = 1 - 2 q^{2n-1} \cos 2\zeta + q^{4n-2}`, the factors of
+the product of $`\theta_4`. The products converge unconditionally. The prefactors are the
+$`k^{-1/2}`, $`k'^{1/2} k^{-1/2}` and $`k'^{1/2}` of the sources, with the roots
+$`\theta_2(0)/\theta_3(0)` of $`k` and $`\theta_4(0)/\theta_3(0)` of $`k'`. The zeros of
+$`\theta_4(\zeta|\tau)` are the poles of the three functions; there a denominator $`D_n` vanishes,
+and the products are not stated.
 
 ## Main results
 
-* `TauCeti.hasProd_jacobiSnTau`: the three products together, with the factors written with
-  `q^a = e^{iπτa}`.
+* {forward}`TauCeti.hasProd_jacobiSnTau`: the three products together, with the factors written with
+  $`q^a = e^{i\pi\tau a}`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §22.5, p. 508.
-* K. Chandrasekharan, *Elliptic Functions*, Grundlehren 281, Springer, 1985, Ch. VII, §5,
+* K. Chandrasekharan, _Elliptic Functions_, Grundlehren 281, Springer, 1985, Ch. VII, §5,
   p. 105.
-* NIST *Digital Library of Mathematical Functions*, §22.2, 22.2.4–22.2.6.
+* NIST _Digital Library of Mathematical Functions_, §22.2, 22.2.4–22.2.6.
 -/
 
 public section
@@ -56,8 +61,8 @@ variable {τ ζ : ℂ}
 
 /-! ### Quotients of cosine products -/
 
-/-- Where `θ₄(ζ|τ) ≠ 0`, the quotient of the cosine product with parameter `b` by the cosine
-product of `θ₄` is the product of the quotients of their factors. -/
+/-- Where $`\theta_4(\zeta|\tau) \ne 0`, the quotient of the cosine product with parameter {lean}`b`
+by the cosine product of $`\theta_4` is the product of the quotients of their factors. -/
 private theorem hasProd_cos_div (hζ : jacobiThetaFour ζ τ ≠ 0) (b : ℂ) :
     HasProd
       (fun k : ℕ ↦ (1 - 2 * (b * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * ζ) +
@@ -76,10 +81,10 @@ private theorem hasProd_cos_div (hζ : jacobiThetaFour ζ τ ≠ 0) (b : ℂ) :
 
 /-! ### The products -/
 
-/-- **The product of `sn`** (Whittaker–Watson §22.5): where `θ₄(ζ|τ) ≠ 0`, with `q = e^{iπτ}`,
-`sn(θ₃²(0|τ) ζ | τ) = θ₃(0|τ)/θ₂(0|τ) · 2 q^{1/4} sin ζ ·
-∏_{n ≥ 1} (1 - 2 q^{2n} cos 2ζ + q^{4n}) / (1 - 2 q^{2n-1} cos 2ζ + q^{4n-2})`, and the product
-converges unconditionally. Here `q^{1/4} = e^{iπτ/4}`. -/
+/-- *The product of $`\operatorname{sn}`* (Whittaker–Watson §22.5): where
+$`\theta_4(\zeta|\tau) \ne 0`, with $`q = e^{i\pi\tau}`,
+$`\operatorname{sn}(\theta_3^2(0|\tau) \zeta | \tau) = \theta_3(0|\tau)/\theta_2(0|\tau) \cdot 2 q^{1/4} \sin \zeta \cdot \prod_{n \ge 1} (1 - 2 q^{2n} \cos 2\zeta + q^{4n}) / (1 - 2 q^{2n-1} \cos 2\zeta + q^{4n-2})`,
+and the product converges unconditionally. Here $`q^{1/4} = e^{i\pi\tau/4}`. -/
 private theorem exists_hasProd_jacobiSnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
     ∃ P, HasProd (fun n : ℕ ↦
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * ζ) + cexp (π * I * τ) ^ (4 * n + 4)) /
@@ -98,10 +103,10 @@ private theorem exists_hasProd_jacobiSnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
   field_simp [left_ne_zero_of_mul hζ, right_ne_zero_of_mul hζ]
   ring_nf
 
-/-- **The product of `cn`** (Whittaker–Watson §22.5): where `θ₄(ζ|τ) ≠ 0`, with `q = e^{iπτ}`,
-`cn(θ₃²(0|τ) ζ | τ) = θ₄(0|τ)/θ₂(0|τ) · 2 q^{1/4} cos ζ ·
-∏_{n ≥ 1} (1 + 2 q^{2n} cos 2ζ + q^{4n}) / (1 - 2 q^{2n-1} cos 2ζ + q^{4n-2})`, and the product
-converges unconditionally. Here `q^{1/4} = e^{iπτ/4}`. -/
+/-- *The product of $`\operatorname{cn}`* (Whittaker–Watson §22.5): where
+$`\theta_4(\zeta|\tau) \ne 0`, with $`q = e^{i\pi\tau}`,
+$`\operatorname{cn}(\theta_3^2(0|\tau) \zeta | \tau) = \theta_4(0|\tau)/\theta_2(0|\tau) \cdot 2 q^{1/4} \cos \zeta \cdot \prod_{n \ge 1} (1 + 2 q^{2n} \cos 2\zeta + q^{4n}) / (1 - 2 q^{2n-1} \cos 2\zeta + q^{4n-2})`,
+and the product converges unconditionally. Here $`q^{1/4} = e^{i\pi\tau/4}`. -/
 private theorem exists_hasProd_jacobiCnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
     ∃ P, HasProd (fun n : ℕ ↦
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * ζ) + cexp (π * I * τ) ^ (4 * n + 4)) /
@@ -120,10 +125,10 @@ private theorem exists_hasProd_jacobiCnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
   field_simp [left_ne_zero_of_mul hζ, right_ne_zero_of_mul hζ]
   ring_nf
 
-/-- **The product of `dn`** (Whittaker–Watson §22.5): where `θ₄(ζ|τ) ≠ 0`, with `q = e^{iπτ}`,
-`dn(θ₃²(0|τ) ζ | τ) = θ₄(0|τ)/θ₃(0|τ) ·
-∏_{n ≥ 1} (1 + 2 q^{2n-1} cos 2ζ + q^{4n-2}) / (1 - 2 q^{2n-1} cos 2ζ + q^{4n-2})`, and the
-product converges unconditionally. -/
+/-- *The product of $`\operatorname{dn}`* (Whittaker–Watson §22.5): where
+$`\theta_4(\zeta|\tau) \ne 0`, with $`q = e^{i\pi\tau}`,
+$`\operatorname{dn}(\theta_3^2(0|\tau) \zeta | \tau) = \theta_4(0|\tau)/\theta_3(0|\tau) \cdot \prod_{n \ge 1} (1 + 2 q^{2n-1} \cos 2\zeta + q^{4n-2}) / (1 - 2 q^{2n-1} \cos 2\zeta + q^{4n-2})`,
+and the product converges unconditionally. -/
 private theorem exists_hasProd_jacobiDnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
     ∃ P, HasProd (fun n : ℕ ↦
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * ζ) + cexp (π * I * τ) ^ (4 * n + 2)) /
@@ -137,13 +142,14 @@ private theorem exists_hasProd_jacobiDnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :
   rw [jacobiDnTau_jacobiThetaThree_zero_sq_mul, jacobiThetaThree_eq_mul_tprod_cos hτ ζ,
     jacobiThetaFour_eq_mul_tprod_cos hτ ζ, mul_div_mul_left _ _ (left_ne_zero_of_mul hζ)]
 
-/-- **The products of `sn`, `cn` and `dn`** (Whittaker–Watson §22.5; Chandrasekharan Ch. VII §5):
-with `u = θ₃²(0|τ) ζ`, `q^a = e^{iπτa}` and `Dₙ = 1 - 2 q^{2n-1} cos 2ζ + q^{4n-2}`, where
-`θ₄(ζ|τ) ≠ 0`,
+/-- *The products of $`\operatorname{sn}`, $`\operatorname{cn}` and $`\operatorname{dn}`*
+(Whittaker–Watson §22.5; Chandrasekharan Ch. VII §5): with $`u = \theta_3^2(0|\tau) \zeta`,
+$`q^a = e^{i\pi\tau a}` and $`D_n = 1 - 2 q^{2n-1} \cos 2\zeta + q^{4n-2}`, where
+$`\theta_4(\zeta|\tau) \ne 0`,
 
-  `sn u = θ₃(0)/θ₂(0) · 2 q^{1/4} sin ζ ∏_{n ≥ 1} (1 - 2 q^{2n} cos 2ζ + q^{4n}) / Dₙ`,
-  `cn u = θ₄(0)/θ₂(0) · 2 q^{1/4} cos ζ ∏_{n ≥ 1} (1 + 2 q^{2n} cos 2ζ + q^{4n}) / Dₙ`,
-  `dn u = θ₄(0)/θ₃(0) · ∏_{n ≥ 1} (1 + 2 q^{2n-1} cos 2ζ + q^{4n-2}) / Dₙ`,
+  $`sn u = \theta_3(0)/\theta_2(0) \cdot 2 q^{1/4} \sin \zeta \prod_{n \ge 1} (1 - 2 q^{2n} \cos 2\zeta + q^{4n}) / D_n`,
+  $`cn u = \theta_4(0)/\theta_2(0) \cdot 2 q^{1/4} \cos \zeta \prod_{n \ge 1} (1 + 2 q^{2n} \cos 2\zeta + q^{4n}) / D_n`,
+  $`dn u = \theta_4(0)/\theta_3(0) \cdot \prod_{n \ge 1} (1 + 2 q^{2n-1} \cos 2\zeta + q^{4n-2}) / D_n`,
 
 each product converging unconditionally. -/
 theorem hasProd_jacobiSnTau (hζ : jacobiThetaFour ζ τ ≠ 0) :

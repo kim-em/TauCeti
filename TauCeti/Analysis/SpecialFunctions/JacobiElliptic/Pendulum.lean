@@ -13,30 +13,37 @@ import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.ModulusDerivative
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonlinear pendulum
 
-The angle `θ` of a pendulum swinging without friction obeys `θ'' = -ω² sin θ`, where `ω > 0` is
-the frequency of its small oscillations. Released from rest at the angle `θ₀` with
-`|θ₀| < π`, its motion is given exactly by the Jacobi elliptic function `sn` (DLMF §22.19(i)):
-with the modulus `k = sin (θ₀ / 2)` and `K = K(k)`,
+The angle $`\theta` of a pendulum swinging without friction obeys
+$`\theta'' = -\omega^2 \sin \theta`, where $`\omega > 0` is the frequency of its small oscillations.
+Released from rest at the angle $`\theta_0` with $`|\theta_0| < \pi`, its motion is given exactly by
+the Jacobi elliptic function $`\operatorname{sn}` (DLMF §22.19(i)): with the modulus
+$`k = \sin (\theta_0 / 2)` and $`K = K(k)`,
 
-`sin (θ(t) / 2) = k sn(ωt + K, k)`, that is, `θ(t) = 2 arcsin (k sn(ωt + K, k))`.
+$`\sin (\theta(t) / 2) = k \operatorname{sn}(\omega t + K, k)`, that is,
+$`\theta(t) = 2 \arcsin (k \operatorname{sn}(\omega t + K, k))`.
 
-This file defines this solution `pendulumAngle ω θ₀` and its period
-`pendulumPeriod ω θ₀ = 4 K(sin (θ₀ / 2)) / ω`, and proves:
+This file defines this solution {forward_lean (ns := Real)}`pendulumAngle ω θ₀` and its period
+$`\operatorname{pendulumPeriod}(\omega, \theta_0) = 4 K(\sin (\theta_0 / 2)) / \omega`, and proves:
 
-* `pendulumAngle ω θ₀` is `C²`, solves `θ'' = -ω² sin θ`, and has `θ(0) = θ₀` and `θ′(0) = 0`;
-* it is the only solution of the first-order system `θ′ = ψ`, `ψ′ = -ω² sin θ` with these
-  initial values;
-* for `θ₀ ≠ 0` its least positive period is `pendulumPeriod ω θ₀`;
-* the period tends to `2π / ω`, the period of the linearised pendulum, as `θ₀ → 0`, and to `+∞`
-  as `θ₀ → π⁻`.
+* {forward_lean (ns := Real)}`pendulumAngle ω θ₀` is $`C^2`, solves
+  $`\theta'' = -\omega^2 \sin \theta`, and has $`\theta(0) = \theta_0` and $`\theta'(0) = 0`;
+* it is the only solution of the first-order system $`\theta' = \psi`,
+  $`\psi' = -\omega^2 \sin \theta` with these initial values;
+* for $`\theta_0 \ne 0` its least positive period is
+  {forward_lean (ns := Real)}`pendulumPeriod ω θ₀`;
+* the period tends to $`2\pi / \omega`, the period of the linearised pendulum, as $`\theta_0 \to 0`,
+  and to $`+\infty` as $`\theta_0 \to \pi^-`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §22.19(i), <https://dlmf.nist.gov/22.19>.
+* NIST _Digital Library of Mathematical Functions_, §22.19(i), {url}`https://dlmf.nist.gov/22.19`.
 -/
 
 public section
@@ -49,14 +56,15 @@ open Filter Set Topology TauCeti TauCeti.Real
 
 /-! ### The solution and its period -/
 
-/-- The angle at time `t` of the **nonlinear pendulum** `θ'' = -ω² sin θ` released from rest at the
-angle `θ₀` (DLMF 22.19.2): `θ(t) = 2 arcsin (k sn(ωt + K, k))` with `k = sin (θ₀ / 2)` and
-`K = K(k)`. It is the solution for `|θ₀| < π`. -/
+/-- The angle at time {lean}`t` of the *nonlinear pendulum* $`\theta'' = -\omega^2 \sin \theta`
+released from rest at the angle {lean}`θ₀` (DLMF 22.19.2):
+$`\theta(t) = 2 \arcsin (k \operatorname{sn}(\omega t + K, k))` with $`k = \sin (\theta_0 / 2)` and
+$`K = K(k)`. It is the solution for $`|\theta_0| < \pi`. -/
 def pendulumAngle (ω θ₀ t : ℝ) : ℝ :=
   2 * arcsin (sin (θ₀ / 2) * jacobiSn (sin (θ₀ / 2)) (ω * t + legendreK (sin (θ₀ / 2))))
 
-/-- The period `4 K(sin (θ₀ / 2)) / ω` of the nonlinear pendulum with small-oscillation frequency
-`ω` and amplitude `θ₀`. -/
+/-- The period $`4 K(\sin (\theta_0 / 2)) / \omega` of the nonlinear pendulum with small-oscillation
+frequency {lean}`ω` and amplitude {lean}`θ₀`. -/
 def pendulumPeriod (ω θ₀ : ℝ) : ℝ := 4 * legendreK (sin (θ₀ / 2)) / ω
 
 theorem pendulumAngle_def (ω θ₀ t : ℝ) :
@@ -67,7 +75,8 @@ theorem pendulumAngle_def (ω θ₀ t : ℝ) :
 theorem pendulumPeriod_def (ω θ₀ : ℝ) : pendulumPeriod ω θ₀ = 4 * legendreK (sin (θ₀ / 2)) / ω :=
   (rfl)
 
-/-- The classical form of the solution (DLMF 22.19.2): `sin (θ(t) / 2) = k sn(ωt + K, k)`. -/
+/-- The classical form of the solution (DLMF 22.19.2):
+$`\sin (\theta(t) / 2) = k \operatorname{sn}(\omega t + K, k)`. -/
 theorem sin_half_pendulumAngle (ω θ₀ t : ℝ) :
     sin (pendulumAngle ω θ₀ t / 2) =
       sin (θ₀ / 2) * jacobiSn (sin (θ₀ / 2)) (ω * t + legendreK (sin (θ₀ / 2))) := by
@@ -78,7 +87,8 @@ theorem sin_half_pendulumAngle (ω θ₀ t : ℝ) :
   rw [pendulumAngle_def, mul_div_cancel_left₀ _ two_ne_zero,
     sin_arcsin (neg_le_of_abs_le h) (le_of_abs_le h)]
 
-/-- The companion of `sin_half_pendulumAngle`: `cos (θ(t) / 2) = dn(ωt + K, k)`. -/
+/-- The companion of {name}`sin_half_pendulumAngle`:
+$`\cos (\theta(t) / 2) = \operatorname{dn}(\omega t + K, k)`. -/
 theorem cos_half_pendulumAngle (ω θ₀ t : ℝ) :
     cos (pendulumAngle ω θ₀ t / 2) =
       jacobiDn (sin (θ₀ / 2)) (ω * t + legendreK (sin (θ₀ / 2))) := by
@@ -92,8 +102,8 @@ theorem pendulumPeriod_pos {ω θ₀ : ℝ} (hω : 0 < ω) (hθ₀ : |θ₀| < �
 
 /-! ### The equation of motion -/
 
-/-- The derivative of `t ↦ 2 arcsin (k sn(ωt + K, k))` is `2 k ω cn(ωt + K, k)`, for any modulus
-`k ^ 2 < 1`. -/
+/-- The derivative of $`t \mapsto 2 \arcsin (k \operatorname{sn}(\omega t + K, k))` is
+$`2 k \omega \operatorname{cn}(\omega t + K, k)`, for any modulus $`k^2 < 1`. -/
 private theorem hasDerivAt_two_mul_arcsin_mul_jacobiSn {k : ℝ} (hk : k ^ 2 < 1) (ω t : ℝ) :
     HasDerivAt (fun t ↦ 2 * arcsin (k * jacobiSn k (ω * t + legendreK k)))
       (2 * k * ω * jacobiCn k (ω * t + legendreK k)) t := by
@@ -111,7 +121,8 @@ private theorem hasDerivAt_two_mul_arcsin_mul_jacobiSn {k : ℝ} (hk : k ^ 2 < 1
   rw [mul_pow, ← jacobiDn_def]
   field_simp [(jacobiDn_pos hk (ω * t + legendreK k)).ne']
 
-/-- The angular velocity of the pendulum is `θ′(t) = 2 k ω cn(ωt + K, k)`. -/
+/-- The angular velocity of the pendulum is
+$`\theta'(t) = 2 k \omega \operatorname{cn}(\omega t + K, k)`. -/
 theorem hasDerivAt_pendulumAngle {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω t : ℝ) :
     HasDerivAt (pendulumAngle ω θ₀)
       (2 * sin (θ₀ / 2) * ω * jacobiCn (sin (θ₀ / 2)) (ω * t + legendreK (sin (θ₀ / 2)))) t := by
@@ -123,7 +134,8 @@ theorem deriv_pendulumAngle {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω : ℝ) :
       2 * sin (θ₀ / 2) * ω * jacobiCn (sin (θ₀ / 2)) (ω * t + legendreK (sin (θ₀ / 2))) :=
   funext fun t ↦ (hasDerivAt_pendulumAngle hθ₀ ω t).deriv
 
-/-- **The pendulum equation** `θ'' = -ω² sin θ`, in the form `HasDerivAt θ′ (-ω² sin θ(t)) t`. -/
+/-- *The pendulum equation* $`\theta'' = -\omega^2 \sin \theta`, in the form
+$`\operatorname{HasDerivAt}(\theta', -\omega^2 \sin \theta(t), t)`. -/
 theorem hasDerivAt_deriv_pendulumAngle {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω t : ℝ) :
     HasDerivAt (deriv (pendulumAngle ω θ₀)) (-ω ^ 2 * sin (pendulumAngle ω θ₀ t)) t := by
   have hk := sin_half_sq_lt_one_of_abs_lt hθ₀
@@ -149,7 +161,7 @@ theorem contDiff_pendulumAngle {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω : ℝ) 
   rw [funext fun t ↦ (hasDerivAt_deriv_pendulumAngle hθ₀ ω t).deriv]
   exact continuous_const.mul (continuous_sin.comp hθ.continuous)
 
-/-- The pendulum starts at the angle `θ₀`. -/
+/-- The pendulum starts at the angle {lean}`θ₀`. -/
 @[simp]
 theorem pendulumAngle_zero {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω : ℝ) : pendulumAngle ω θ₀ 0 = θ₀ := by
   have h := abs_lt.1 hθ₀
@@ -165,8 +177,9 @@ theorem deriv_pendulumAngle_zero {θ₀ : ℝ} (hθ₀ : |θ₀| < π) (ω : ℝ
   simp only [deriv_pendulumAngle hθ₀, mul_zero, zero_add,
     jacobiCn_legendreK (sin_half_sq_lt_one_of_abs_lt hθ₀)]
 
-/-- **Uniqueness of the pendulum motion**: every solution `(θ, ψ)` of the first-order system
-`θ′ = ψ`, `ψ′ = -ω² sin θ` with `θ(0) = θ₀` and `ψ(0) = 0` has `θ = pendulumAngle ω θ₀`. -/
+/-- *Uniqueness of the pendulum motion*: every solution $`(\theta, \psi)` of the first-order system
+$`\theta' = \psi`, $`\psi' = -\omega^2 \sin \theta` with $`\theta(0) = \theta_0` and $`\psi(0) = 0`
+has {lean}`θ = pendulumAngle ω θ₀`. -/
 theorem eq_pendulumAngle_of_hasDerivAt {ω θ₀ : ℝ} (hθ₀ : |θ₀| < π) {θ ψ : ℝ → ℝ}
     (hθ : ∀ t, HasDerivAt θ (ψ t) t) (hψ : ∀ t, HasDerivAt ψ (-ω ^ 2 * sin (θ t)) t)
     (hθ0 : θ 0 = θ₀) (hψ0 : ψ 0 = 0) : θ = pendulumAngle ω θ₀ := by
@@ -193,7 +206,8 @@ theorem pendulumAngle_periodic {ω θ₀ : ℝ} (hω : ω ≠ 0) (hθ₀ : |θ�
   rw [pendulumAngle_def, pendulumAngle_def, pendulumPeriod_def, mul_add,
     mul_div_cancel₀ _ hω, add_right_comm, jacobiSn_periodic (sin_half_sq_lt_one_of_abs_lt hθ₀)]
 
-/-- For `θ₀ ≠ 0` the least positive period of the pendulum is `4 K(sin (θ₀ / 2)) / ω`. -/
+/-- For $`\theta_0 \ne 0` the least positive period of the pendulum is
+$`4 K(\sin (\theta_0 / 2)) / \omega`. -/
 theorem isLeast_pendulumPeriod {ω θ₀ : ℝ} (hω : 0 < ω) (hθ₀ : |θ₀| < π) (hθ₀' : θ₀ ≠ 0) :
     IsLeast {p | 0 < p ∧ Function.Periodic (pendulumAngle ω θ₀) p} (pendulumPeriod ω θ₀) := by
   have hk := sin_half_sq_lt_one_of_abs_lt hθ₀
@@ -212,7 +226,8 @@ theorem isLeast_pendulumPeriod {ω θ₀ : ℝ} (hω : 0 < ω) (hθ₀ : |θ₀|
   rw [pendulumPeriod_def, div_le_iff₀ hω]
   linarith
 
-/-- For small amplitudes the period tends to the period `2π / ω` of the linearised pendulum. -/
+/-- For small amplitudes the period tends to the period $`2\pi / \omega` of the linearised pendulum.
+-/
 theorem tendsto_pendulumPeriod_nhds_zero (ω : ℝ) :
     Tendsto (pendulumPeriod ω) (𝓝 0) (𝓝 (2 * π / ω)) := by
   have hk : Tendsto (fun θ₀ : ℝ ↦ sin (θ₀ / 2)) (𝓝 0) (𝓝 0) :=
@@ -225,8 +240,8 @@ theorem tendsto_pendulumPeriod_nhds_zero (ω : ℝ) :
   rw [legendreK_zero, h4] at h
   exact Tendsto.congr (fun θ₀ ↦ (pendulumPeriod_def ω θ₀).symm) h
 
-/-- As the amplitude tends to `π`, the pendulum approaches its unstable upright equilibrium and
-its period tends to `+∞`. -/
+/-- As the amplitude tends to $`\pi`, the pendulum approaches its unstable upright equilibrium and
+its period tends to $`+\infty`. -/
 theorem tendsto_pendulumPeriod_nhdsLT_pi {ω : ℝ} (hω : 0 < ω) :
     Tendsto (pendulumPeriod ω) (𝓝[<] π) atTop := by
   have hk : Tendsto (fun θ₀ : ℝ ↦ sin (θ₀ / 2)) (𝓝[<] π) (𝓝[<] 1) := by

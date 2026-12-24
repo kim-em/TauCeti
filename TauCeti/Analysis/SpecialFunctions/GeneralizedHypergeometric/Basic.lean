@@ -9,62 +9,75 @@ public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Shift
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal branch of the generalized hypergeometric function
 
-Mathlib's `Complex.regularizedHGFun a b z` is the sum of the regularized hypergeometric series
-`𝐅(𝐚; 𝐛; z) = ∑ₙ (a₁)ₙ ⋯ (a_p)ₙ zⁿ/(Γ(b₁ + n) ⋯ Γ(b_q + n) n!)`, where `p = a.card` and
-`q = b.card`. It converges on the whole plane when `p ≤ q`, but only on the unit disk when
-`p = q + 1`, and outside the disk Mathlib's value is that of a divergent sum. For `p = q + 1` the
-function `𝐅(𝐚; 𝐛; ·)` is instead the principal branch: the holomorphic function on the cut plane
-`ℂ \ [1, ∞) = {z | 1 - z ∈ slitPlane}` that equals the series on the unit disk.
+Mathlib's {forward_lean}`Complex.regularizedHGFun a b z` is the sum of the regularized
+hypergeometric series
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; z) = \sum_n (a_1)_n \cdots (a_p)_n z^n/(\Gamma(b_1 + n) \cdots \Gamma(b_q + n)\, n!)`,
+where $`p = \operatorname{card}(a)` and $`q = \operatorname{card}(b)`. It converges on the whole
+plane when $`p \le q`, but only on the unit disk when $`p = q + 1`, and outside the disk Mathlib's
+value is that of a divergent sum. For $`p = q + 1` the function
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is instead the principal branch: the holomorphic
+function on the cut plane $`\mathbb{C} \setminus [1, \infty)` =
+{lean}`{z : ℂ | 1 - z ∈ Complex.slitPlane}` that equals the series on the unit disk.
 
-This file defines that notion, `Complex.IsPrincipalContinuation a b f`, and the functions
-`Complex.regularizedGeneralizedHypergeometric a b` (`𝐅`) and `Complex.generalizedHypergeometric a b`
-(`F = Γ(b₁) ⋯ Γ(b_q) 𝐅`). A principal continuation is unique on the cut plane, since the cut plane
-is open, connected and contains the disk. For `p = q + 1`, `𝐅(𝐚; 𝐛; z)` is the value at `z` of a
-chosen principal continuation when one exists and `1 - z ∈ slitPlane`, and the junk value `0`
-otherwise; for `p ≠ q + 1` it is Mathlib's series.
+This file defines that notion, {forward_lean}`Complex.IsPrincipalContinuation a b f`, and the
+functions {forward_lean}`Complex.regularizedGeneralizedHypergeometric a b` ($`\mathbf{F}`) and
+{forward_lean}`Complex.generalizedHypergeometric a b`
+($`F = \Gamma(b_1) \cdots \Gamma(b_q) \mathbf{F}`). A principal continuation is unique on the cut
+plane, since the cut plane is open, connected and contains the disk. For $`p = q + 1`,
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; z)` is the value at $`z` of a chosen principal continuation
+when one exists and {forward_lean (ns := Complex.IsPrincipalContinuation)}`1 - z ∈ slitPlane`, and
+the junk value $`0` otherwise; for $`p \ne q + 1` it is Mathlib's series.
 
-It also shows that `₁F₀(a; ; z) = (1 - z)^{-a}` is a principal continuation, and that the two
-shift relations of `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Shift.lean` carry
+It also shows that $`{}_1F_0(a; ; z) = (1 - z)^{-a}` is a principal continuation, and that the two
+shift relations of {module}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Shift` carry
 principal continuations with raised parameters to one with the original parameters, keeping the
 numbers of upper and lower parameters fixed. Constructing principal continuations for every
-`p = q + 1` also needs Euler's integral, which raises `q`; that is done in
-`TauCeti/Analysis/SpecialFunctions/GeneralizedHypergeometric/EulerIntegral.lean`.
+$`p = q + 1` also needs Euler's integral, which raises $`q`; that is done in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.EulerIntegral`.
 
 ## Main definitions
 
-* `Complex.IsPrincipalContinuation a b f`: `f` is holomorphic on the cut plane and equals
-  `regularizedHGFun a b` on the unit disk.
-* `Complex.regularizedGeneralizedHypergeometric a b z`: the regularized function `𝐅(𝐚; 𝐛; z)`
-  (DLMF 16.2.5).
-* `Complex.generalizedHypergeometric a b z`: the function `F(𝐚; 𝐛; z)` (DLMF 16.2.1).
-* `Complex.hgDomain a b`: the domain of `𝐅(𝐚; 𝐛; ·)`, the cut plane when `p = q + 1` and the
-  whole plane when `p ≤ q`.
+* {forward_lean}`Complex.IsPrincipalContinuation a b f`: $`f` is holomorphic on the cut plane and
+  equals {forward_lean (ns := Complex.IsPrincipalContinuation)}`regularizedHGFun a b` on the unit
+  disk.
+* {forward_lean}`Complex.regularizedGeneralizedHypergeometric a b z`: the regularized function
+  $`\mathbf{F}(\mathbf{a}; \mathbf{b}; z)` (DLMF 16.2.5).
+* {forward_lean}`Complex.generalizedHypergeometric a b z`: the function
+  $`F(\mathbf{a}; \mathbf{b}; z)` (DLMF 16.2.1).
+* {forward_lean}`Complex.hgDomain a b`: the domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)`,
+  the cut plane when $`p = q + 1` and the whole plane when $`p \le q`.
 
 ## Main results
 
-* `Complex.IsPrincipalContinuation.eqOn`: two principal continuations agree on the cut plane.
-* `Complex.IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric`: for `p = q + 1`,
-  `𝐅(𝐚; 𝐛; ·)` agrees with every principal continuation on the cut plane.
-* `Complex.isPrincipalContinuation_regularizedHGFun_of_card_le`: for `p ≤ q`, Mathlib's series is a
+* {forward}`Complex.IsPrincipalContinuation.eqOn`: two principal continuations agree on the cut
+  plane.
+* {forward}`Complex.IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric`: for
+  $`p = q + 1`, $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` agrees with every principal
+  continuation on the cut plane.
+* {forward}`Complex.isPrincipalContinuation_regularizedHGFun_of_card_le`: for $`p \le q`, Mathlib's
+  series is a principal continuation.
+* {forward}`Complex.isPrincipalContinuation_singleton_zero`,
+  {forward}`Complex.regularizedGeneralizedHypergeometric_singleton_zero`:
+  $`\mathbf{F}(a; ; z) = (1 - z)^{-a}` on the cut plane.
+* {forward}`Complex.IsPrincipalContinuation.shift_bottom`,
+  {forward}`Complex.IsPrincipalContinuation.shift_top`: the shift relations build a principal
+  continuation from principal continuations with a raised lower, respectively upper, parameter.
+* {forward}`Complex.not_isPrincipalContinuation_regularizedHGFun_singleton_one_zero`: Mathlib's
+  series {forward_lean (ns := Complex.IsPrincipalContinuation)}`regularizedHGFun {1} 0` is not a
   principal continuation.
-* `Complex.isPrincipalContinuation_singleton_zero`,
-  `Complex.regularizedGeneralizedHypergeometric_singleton_zero`: `𝐅(a; ; z) = (1 - z)^{-a}` on the
-  cut plane.
-* `Complex.IsPrincipalContinuation.shift_bottom`, `Complex.IsPrincipalContinuation.shift_top`: the
-  shift relations build a principal continuation from principal continuations with a raised
-  lower, respectively upper, parameter.
-* `Complex.not_isPrincipalContinuation_regularizedHGFun_singleton_one_zero`: Mathlib's series
-  `regularizedHGFun {1} 0` is not a principal continuation.
-* `Complex.eqOn_hgDomain_of_eqOn_ball`: two functions holomorphic on `Complex.hgDomain a b` that
-  agree on the unit disk agree on the domain.
+* {forward}`Complex.eqOn_hgDomain_of_eqOn_ball`: two functions holomorphic on
+  {forward_lean}`Complex.hgDomain a b` that agree on the unit disk agree on the domain.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999, §2.1.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999, §2.1.
 * NIST Digital Library of Mathematical Functions, §16.2, equations 16.2.1 and 16.2.5.
 -/
 
@@ -76,10 +89,11 @@ open Set
 
 namespace Complex
 
-/-- `f` is a principal continuation of the regularized hypergeometric series
-`∑ₙ regularizedHGFunCoeff a b n zⁿ`: it is holomorphic on the cut plane `ℂ \ [1, ∞)`, written
-`{z | 1 - z ∈ slitPlane}`, and equals Mathlib's sum `regularizedHGFun a b` of the series on the
-open unit disk. Such a function is unique on the cut plane (`IsPrincipalContinuation.eqOn`). -/
+/-- {lean}`f` is a principal continuation of the regularized hypergeometric series $`\sum_n`
+{name}`regularizedHGFunCoeff` $`(a, b, n)\, z^n`: it is holomorphic on the cut plane
+$`\mathbb{C} \setminus [1, \infty)`, written {lean}`{z | 1 - z ∈ slitPlane}`, and equals Mathlib's
+sum {lean}`regularizedHGFun a b` of the series on the open unit disk. Such a function is unique on
+the cut plane ({forward}`IsPrincipalContinuation.eqOn`). -/
 structure IsPrincipalContinuation (a b : Multiset ℂ) (f : ℂ → ℂ) : Prop where
   /-- A principal continuation is holomorphic on the cut plane. -/
   differentiableOn : DifferentiableOn ℂ f {z | 1 - z ∈ slitPlane}
@@ -110,8 +124,8 @@ theorem congr (hf : IsPrincipalContinuation a b f) (h : EqOn f g {z | 1 - z ∈ 
 
 end IsPrincipalContinuation
 
-/-- `IsPrincipalContinuation a b f` unfolds to the conjunction of its two fields: `f` is
-holomorphic on the cut plane and equals `regularizedHGFun a b` on the open unit disk. -/
+/-- {lean}`IsPrincipalContinuation a b f` unfolds to the conjunction of its two fields: {lean}`f` is
+holomorphic on the cut plane and equals {lean}`regularizedHGFun a b` on the open unit disk. -/
 theorem isPrincipalContinuation_iff {a b : Multiset ℂ} {f : ℂ → ℂ} :
     IsPrincipalContinuation a b f ↔
       DifferentiableOn ℂ f {z | 1 - z ∈ slitPlane} ∧
@@ -119,9 +133,9 @@ theorem isPrincipalContinuation_iff {a b : Multiset ℂ} {f : ℂ → ℂ} :
   ⟨fun h => ⟨h.differentiableOn, h.eqOn_ball⟩, fun h => ⟨h.1, h.2⟩⟩
 
 /-- If the regularized hypergeometric series has infinite radius of convergence, its sum is a
-principal continuation of itself. This is the case when `a.card ≤ b.card`
-(`Complex.isPrincipalContinuation_regularizedHGFun_of_card_le`) and when the series terminates
-(`Complex.radius_regularizedHGFunSeries_eq_top_of_finite`). -/
+principal continuation of itself. This is the case when {lean}`a.card ≤ b.card`
+({forward}`Complex.isPrincipalContinuation_regularizedHGFun_of_card_le`) and when the series
+terminates ({name}`Complex.radius_regularizedHGFunSeries_eq_top_of_finite`). -/
 theorem isPrincipalContinuation_regularizedHGFun {a b : Multiset ℂ}
     (h : (regularizedHGFunSeries a b).radius = ⊤) :
     IsPrincipalContinuation a b (regularizedHGFun a b) where
@@ -131,19 +145,22 @@ theorem isPrincipalContinuation_regularizedHGFun {a b : Multiset ℂ}
   eqOn_ball := eqOn_refl _ _
 
 /-- When there are at most as many upper as lower parameters, the entire function
-`regularizedHGFun a b` is a principal continuation of its series. -/
+{lean}`regularizedHGFun a b` is a principal continuation of its series. -/
 theorem isPrincipalContinuation_regularizedHGFun_of_card_le {a b : Multiset ℂ}
     (h : a.card ≤ b.card) : IsPrincipalContinuation a b (regularizedHGFun a b) :=
   isPrincipalContinuation_regularizedHGFun (radius_regularizedHGFunSeries_eq_top h)
 
 open scoped Classical in
-/-- The regularized generalized hypergeometric function `𝐅(𝐚; 𝐛; z)` (DLMF 16.2.5), with
-`p = a.card` upper and `q = b.card` lower parameters. For `p ≠ q + 1` it is Mathlib's series
-`regularizedHGFun a b z`, which for `p ≤ q` converges everywhere and for `p > q + 1` is the
-classical function only when the series terminates. For `p = q + 1` it is the principal branch:
-on the cut plane `1 - z ∈ slitPlane` it is the value of a principal continuation of the series
-(see `Complex.IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric`), which always
-exists (`Complex.exists_isPrincipalContinuation`). Off the cut plane it takes the junk value `0`. -/
+/-- The regularized generalized hypergeometric function $`\mathbf{F}(\mathbf{a}; \mathbf{b}; z)`
+(DLMF 16.2.5), with $`p = \operatorname{card}(a)` upper and $`q = \operatorname{card}(b)` lower
+parameters. For $`p \ne q + 1` it is Mathlib's series {lean}`regularizedHGFun a b z`, which for
+$`p \le q` converges everywhere and for $`p > q + 1` is the classical function only when the series
+terminates. For $`p = q + 1` it is the principal branch: on the cut plane {lean}`1 - z ∈ slitPlane`
+it is the value of a principal continuation of the series (see
+{forward}`Complex.IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric`), which always
+exists
+({name (scope := "TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.EulerIntegral")}`Complex.exists_isPrincipalContinuation`).
+Off the cut plane it takes the junk value $`0`. -/
 def regularizedGeneralizedHypergeometric (a b : Multiset ℂ) (z : ℂ) : ℂ :=
   if a.card = b.card + 1 then
     if h : ∃ f, IsPrincipalContinuation a b f then
@@ -151,35 +168,37 @@ def regularizedGeneralizedHypergeometric (a b : Multiset ℂ) (z : ℂ) : ℂ :=
     else 0
   else regularizedHGFun a b z
 
-/-- The generalized hypergeometric function `F(𝐚; 𝐛; z) = Γ(b₁) ⋯ Γ(b_q) 𝐅(𝐚; 𝐛; z)`
-(DLMF 16.2.1). When some lower parameter lies in `{0, -1, -2, …}` it is `0`, Mathlib's junk value
-of `Γ` at its poles; the classical function does not exist there. -/
+/-- The generalized hypergeometric function
+$`F(\mathbf{a}; \mathbf{b}; z) = \Gamma(b_1) \cdots \Gamma(b_q) \mathbf{F}(\mathbf{a}; \mathbf{b}; z)`
+(DLMF 16.2.1). When some lower parameter lies in $`\{0, -1, -2, \ldots\}` it is $`0`, Mathlib's junk
+value of $`\Gamma` at its poles; the classical function does not exist there. -/
 def generalizedHypergeometric (a b : Multiset ℂ) (z : ℂ) : ℂ :=
   (b.map Gamma).prod * regularizedGeneralizedHypergeometric a b z
 
-/-- `F(𝐚; 𝐛; z) = Γ(b₁) ⋯ Γ(b_q) 𝐅(𝐚; 𝐛; z)`, the defining formula. -/
+/-- The defining formula
+$`F(\mathbf{a}; \mathbf{b}; z) = \Gamma(b_1) \cdots \Gamma(b_q) \mathbf{F}(\mathbf{a}; \mathbf{b}; z)`. -/
 theorem generalizedHypergeometric_def (a b : Multiset ℂ) (z : ℂ) :
     generalizedHypergeometric a b z =
       (b.map Gamma).prod * regularizedGeneralizedHypergeometric a b z :=
   (rfl)
 
-/-- Unless there is exactly one more upper than lower parameter, `𝐅(𝐚; 𝐛; z)` is Mathlib's
-series `regularizedHGFun a b z`. -/
+/-- Unless there is exactly one more upper than lower parameter,
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; z)` is Mathlib's series {lean}`regularizedHGFun a b z`. -/
 @[simp]
 theorem regularizedGeneralizedHypergeometric_of_card_ne {a b : Multiset ℂ}
     (h : a.card ≠ b.card + 1) (z : ℂ) :
     regularizedGeneralizedHypergeometric a b z = regularizedHGFun a b z := by
   simp [regularizedGeneralizedHypergeometric, h]
 
-/-- For `p = q + 1`, `𝐅(𝐚; 𝐛; z)` takes the junk value `0` off the cut plane, that is, for
-real `z ≥ 1`. -/
+/-- For $`p = q + 1`, $`\mathbf{F}(\mathbf{a}; \mathbf{b}; z)` takes the junk value $`0` off the cut
+plane, that is, for real $`z \ge 1`. -/
 theorem regularizedGeneralizedHypergeometric_of_one_sub_notMem_slitPlane {a b : Multiset ℂ}
     (h : a.card = b.card + 1) {z : ℂ} (hz : 1 - z ∉ slitPlane) :
     regularizedGeneralizedHypergeometric a b z = 0 := by
   simp [regularizedGeneralizedHypergeometric, h, hz]
 
-/-- For `p = q + 1`, `𝐅(𝐚; 𝐛; ·)` agrees on the cut plane with every principal continuation of
-the series. -/
+/-- For $`p = q + 1`, $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` agrees on the cut plane with
+every principal continuation of the series. -/
 theorem IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     {f : ℂ → ℂ} (hf : IsPrincipalContinuation a b f) (h : a.card = b.card + 1) :
     EqOn (regularizedGeneralizedHypergeometric a b) f {z | 1 - z ∈ slitPlane} := by
@@ -189,39 +208,41 @@ theorem IsPrincipalContinuation.eqOn_regularizedGeneralizedHypergeometric {a b :
   simp only [regularizedGeneralizedHypergeometric, h, he, hz', ↓reduceIte, ↓reduceDIte]
   exact he.choose_spec.eqOn hf hz
 
-/-- For `p = q + 1`, if the series has a principal continuation then `𝐅(𝐚; 𝐛; ·)` is one. -/
+/-- For $`p = q + 1`, if the series has a principal continuation then
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is one. -/
 theorem IsPrincipalContinuation.regularizedGeneralizedHypergeometric {a b : Multiset ℂ}
     {f : ℂ → ℂ} (hf : IsPrincipalContinuation a b f) (h : a.card = b.card + 1) :
     IsPrincipalContinuation a b (regularizedGeneralizedHypergeometric a b) :=
   hf.congr (hf.eqOn_regularizedGeneralizedHypergeometric h).symm
 
-/-! ### The binomial case `₁F₀` -/
+/-! ### The binomial case $`{}_1F_0` -/
 
-/-- The binomial case of the principal branch: `z ↦ (1 - z)^{-a}`, with the principal power, is the
-principal continuation of the binomial series `₁F₀(a; ; z) = ∑ₙ (a)ₙ zⁿ/n!`. -/
+/-- The binomial case of the principal branch: $`z \mapsto (1 - z)^{-a}`, with the principal power,
+is the principal continuation of the binomial series $`{}_1F_0(a; ; z) = \sum_n (a)_n z^n/n!`. -/
 theorem isPrincipalContinuation_singleton_zero (a : ℂ) :
     IsPrincipalContinuation {a} 0 fun z => (1 - z) ^ (-a) where
   differentiableOn _ hz :=
     ((differentiableAt_const _).sub differentiableAt_id |>.cpow_const hz).differentiableWithinAt
   eqOn_ball _ hz := (regularizedHGFun_singleton_zero a (mem_ball_zero_iff.1 hz)).symm
 
-/-- `𝐅(a; ; z) = (1 - z)^{-a}` on the cut plane, with the principal power. -/
+/-- $`\mathbf{F}(a; ; z) = (1 - z)^{-a}` on the cut plane, with the principal power. -/
 theorem regularizedGeneralizedHypergeometric_singleton_zero (a : ℂ) {z : ℂ}
     (hz : 1 - z ∈ slitPlane) :
     regularizedGeneralizedHypergeometric {a} 0 z = (1 - z) ^ (-a) :=
   (isPrincipalContinuation_singleton_zero a).eqOn_regularizedGeneralizedHypergeometric (by simp) hz
 
-/-- `F(a; ; z) = (1 - z)^{-a}` on the cut plane, with the principal power. -/
+/-- $`F(a; ; z) = (1 - z)^{-a}` on the cut plane, with the principal power. -/
 theorem generalizedHypergeometric_singleton_zero (a : ℂ) {z : ℂ} (hz : 1 - z ∈ slitPlane) :
     generalizedHypergeometric {a} 0 z = (1 - z) ^ (-a) := by
   simp [generalizedHypergeometric_def, regularizedGeneralizedHypergeometric_singleton_zero a hz]
 
 /-! ### The shift relations -/
 
-/-- The shift relation raising a lower parameter, for principal continuations: when there is at
-most one more upper than lower parameter (`a.card ≤ b.card + 1`), if `f` and `g` are principal
-continuations of `𝐅(a₁, 𝐚; b₀ + 1, 𝐛; ·)` and `𝐅(a₁ + 1, 𝐚; b₀ + 1, 𝐛; ·)`, then
-`(b₀ - a₁) f + a₁ g` is a principal continuation of `𝐅(a₁, 𝐚; b₀, 𝐛; ·)`. -/
+/-- The shift relation raising a lower parameter, for principal continuations: when there is at most
+one more upper than lower parameter ({lean}`a.card ≤ b.card + 1`), if {lean}`f` and {lean}`g` are
+principal continuations of $`\mathbf{F}(a_1, \mathbf{a}; b_0 + 1, \mathbf{b}; \cdot)` and
+$`\mathbf{F}(a_1 + 1, \mathbf{a}; b_0 + 1, \mathbf{b}; \cdot)`, then $`(b_0 - a_1) f + a_1 g` is a
+principal continuation of $`\mathbf{F}(a_1, \mathbf{a}; b_0, \mathbf{b}; \cdot)`. -/
 theorem IsPrincipalContinuation.shift_bottom {a₁ b₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) {f g : ℂ → ℂ}
     (hf : IsPrincipalContinuation (a₁ ::ₘ a) ((b₀ + 1) ::ₘ b) f)
@@ -234,10 +255,11 @@ theorem IsPrincipalContinuation.shift_bottom {a₁ b₀ : ℂ} {a b : Multiset �
     exact (regularizedHGFun_shift_bottom h (mem_ball_zero_iff.1 hz)).symm
 
 /-- The shift relation raising an upper parameter, for principal continuations: when there is at
-most one more upper than lower parameter (`a.card ≤ b.card + 1`), if `f` and `g` are principal
-continuations of `𝐅(a₀ + 1, 𝐚; b₀, 𝐛; ·)` and
-`𝐅(a₀ + 1, 𝐚 + 1; b₀ + 1, 𝐛 + 1; ·)`, then `z ↦ f z - z (𝐚)₁ g z`, where `(𝐚)₁ = a.prod`, is a
-principal continuation of `𝐅(a₀, 𝐚; b₀, 𝐛; ·)`. -/
+most one more upper than lower parameter ({lean}`a.card ≤ b.card + 1`), if {lean}`f` and {lean}`g`
+are principal continuations of $`\mathbf{F}(a_0 + 1, \mathbf{a}; b_0, \mathbf{b}; \cdot)` and
+$`\mathbf{F}(a_0 + 1, \mathbf{a} + 1; b_0 + 1, \mathbf{b} + 1; \cdot)`, then
+$`z \mapsto f z - z (\mathbf{a})_1 g z`, where $`(\mathbf{a})_1` = {lean}`a.prod`, is a principal
+continuation of $`\mathbf{F}(a_0, \mathbf{a}; b_0, \mathbf{b}; \cdot)`. -/
 theorem IsPrincipalContinuation.shift_top {a₀ b₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) {f g : ℂ → ℂ}
     (hf : IsPrincipalContinuation ((a₀ + 1) ::ₘ a) (b₀ ::ₘ b) f)
@@ -252,9 +274,9 @@ theorem IsPrincipalContinuation.shift_top {a₀ b₀ : ℂ} {a b : Multiset ℂ}
 
 /-! ### Mathlib's series is not the principal branch -/
 
-/-- Mathlib's `regularizedHGFun {1} 0` equals `1/(1 - z)` on the unit disk, but at `z = -2` it is
-the value `0` of the divergent sum `∑ₙ (-2)ⁿ`, while `𝐅(1; ; -2) = 1/3`. So it is not a principal
-continuation of its own series. -/
+/-- Mathlib's {lean}`regularizedHGFun {1} 0` equals $`1/(1 - z)` on the unit disk, but at $`z = -2`
+it is the value $`0` of the divergent sum $`\sum_n (-2)^n`, while $`\mathbf{F}(1; ; -2) = 1/3`. So
+it is not a principal continuation of its own series. -/
 theorem not_isPrincipalContinuation_regularizedHGFun_singleton_one_zero :
     ¬ IsPrincipalContinuation {1} 0 (regularizedHGFun {1} 0) := by
   intro hp
@@ -275,42 +297,44 @@ theorem not_isPrincipalContinuation_regularizedHGFun_singleton_one_zero :
 
 /-! ### The domain of the principal branch -/
 
-/-- The standard domain of the principal branch `𝐅(𝐚; 𝐛; ·)` when `a.card ≤ b.card + 1`. It is
-the cut plane `{z | 1 - z ∈ slitPlane}` when there is exactly one more upper than lower parameter,
-and the whole plane when there are at most as many upper as lower parameters. When
-`a.card ≥ b.card + 2` the series generally diverges off `0`, and the set is the whole plane by
-convention. -/
+/-- The standard domain of the principal branch $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` when
+{lean}`a.card ≤ b.card + 1`. It is the cut plane {lean}`{z | 1 - z ∈ slitPlane}` when there is
+exactly one more upper than lower parameter, and the whole plane when there are at most as many
+upper as lower parameters. When {lean}`a.card ≥ b.card + 2` the series generally diverges off $`0`,
+and the set is the whole plane by convention. -/
 def hgDomain (a b : Multiset ℂ) : Set ℂ :=
   {z | a.card = b.card + 1 → 1 - z ∈ slitPlane}
 
-/-- The defining formula of `Complex.hgDomain`. -/
+/-- The defining formula of {name}`Complex.hgDomain`. -/
 theorem hgDomain_def (a b : Multiset ℂ) :
     hgDomain a b = {z | a.card = b.card + 1 → 1 - z ∈ slitPlane} :=
   (rfl)
 
-/-- Membership in `Complex.hgDomain`. -/
+/-- Membership in {name}`Complex.hgDomain`. -/
 @[simp]
 theorem mem_hgDomain {a b : Multiset ℂ} {z : ℂ} :
     z ∈ hgDomain a b ↔ (a.card = b.card + 1 → 1 - z ∈ slitPlane) :=
   Iff.rfl
 
-/-- For exactly one more upper than lower parameter, the domain of `𝐅(𝐚; 𝐛; ·)` is the cut
-plane. -/
+/-- For exactly one more upper than lower parameter, the domain of
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is the cut plane. -/
 theorem hgDomain_of_card_eq {a b : Multiset ℂ} (h : a.card = b.card + 1) :
     hgDomain a b = {z | 1 - z ∈ slitPlane} := by
   simp [hgDomain, h]
 
-/-- Unless there is exactly one more upper than lower parameter, `Complex.hgDomain a b` is the
-whole plane; it is the domain of `𝐅(𝐚; 𝐛; ·)` when `a.card ≤ b.card`. -/
+/-- Unless there is exactly one more upper than lower parameter, {lean}`Complex.hgDomain a b` is the
+whole plane; it is the domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` when
+{lean}`a.card ≤ b.card`. -/
 theorem hgDomain_of_card_ne {a b : Multiset ℂ} (h : a.card ≠ b.card + 1) : hgDomain a b = univ := by
   simp [hgDomain, h]
 
-/-- The domain of `𝐅(𝐚; 𝐛; ·)` depends only on the numbers of parameters. -/
+/-- The domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` depends only on the numbers of
+parameters. -/
 theorem hgDomain_congr_card {a b a' b' : Multiset ℂ} (ha : a'.card = a.card)
     (hb : b'.card = b.card) : hgDomain a' b' = hgDomain a b := by
   simp only [hgDomain, ha, hb]
 
-/-- The domain of `𝐅(𝐚; 𝐛; ·)` is open. -/
+/-- The domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` is open. -/
 theorem isOpen_hgDomain (a b : Multiset ℂ) : IsOpen (hgDomain a b) := by
   by_cases h : a.card = b.card + 1
   · rw [hgDomain_of_card_eq h]
@@ -318,12 +342,12 @@ theorem isOpen_hgDomain (a b : Multiset ℂ) : IsOpen (hgDomain a b) := by
   · rw [hgDomain_of_card_ne h]
     exact isOpen_univ
 
-/-- The open unit disk lies in the domain of `𝐅(𝐚; 𝐛; ·)`. -/
+/-- The open unit disk lies in the domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)`. -/
 theorem ball_subset_hgDomain (a b : Multiset ℂ) : Metric.ball 0 1 ⊆ hgDomain a b :=
   fun _ hz _ => one_sub_mem_slitPlane_of_norm_lt_one (mem_ball_zero_iff.1 hz)
 
-/-- Two functions holomorphic on the domain of `𝐅(𝐚; 𝐛; ·)` that agree on the unit disk agree on
-the domain: the domain is connected. -/
+/-- Two functions holomorphic on the domain of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)` that
+agree on the unit disk agree on the domain: the domain is connected. -/
 theorem eqOn_hgDomain_of_eqOn_ball {a b : Multiset ℂ} {f g : ℂ → ℂ}
     (hf : AnalyticOnNhd ℂ f (hgDomain a b)) (hg : AnalyticOnNhd ℂ g (hgDomain a b))
     (h : EqOn f g (Metric.ball 0 1)) : EqOn f g (hgDomain a b) := by

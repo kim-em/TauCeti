@@ -13,79 +13,84 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.AbelIdentity
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pairs of local solutions of the hypergeometric equation at `0` and at `1`
+# The pairs of local solutions of the hypergeometric equation at $`0` and at $`1`
 
 The hypergeometric equation (DLMF 15.10.1)
 
-`z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w = 0`
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`
 
-has regular singular points at `0`, with exponents `0` and `1 − c`, and at `1`, with exponents `0`
-and `c − a − b`. In regularized form, with `𝐅 = Complex.regularizedGaussHGFun` and principal
-powers, its local solutions there (DLMF 15.10.2 and 15.10.4) are
+has regular singular points at $`0`, with exponents $`0` and $`1 - c`, and at $`1`, with exponents
+$`0` and $`c - a - b`. In regularized form, with $`\mathbf{F}` =
+{name}`Complex.regularizedGaussHGFun` and principal powers, its local solutions there (DLMF 15.10.2
+and 15.10.4) are
 
-* at `0`: `𝐅(a, b; c; z)` and `z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)`, on the slit unit disk
-  `slitPlane ∩ Metric.ball 0 1`;
-* at `1`: `𝐅(a, b; a + b − c + 1; 1 − z)` and
-  `(1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)`, where `1 − z` lies in the slit unit disk.
+* at $`0`: $`\mathbf{F}(a, b; c; z)` and $`z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)`, on
+  the slit unit disk {forward_lean (ns := Complex)}`slitPlane ∩ Metric.ball 0 1`;
+* at $`1`: $`\mathbf{F}(a, b; a + b - c + 1; 1 - z)` and
+  $`(1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)`, where $`1 - z` lies in the slit
+  unit disk.
 
-This file proves, for all complex `a`, `b`, `c`, that these functions are holomorphic and solve
+This file proves, for all complex $`a`, $`b`, $`c`, that these functions are holomorphic and solve
 15.10.1 on those sets, and computes the Wronskians of the two pairs:
 
-* `𝒲{𝐅(a, b; c; z), z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)}`
-  `= (sin πc / π) z^{−c} (1 − z)^{c−a−b−1}`,
-* `𝒲{𝐅(a, b; a + b − c + 1; 1 − z), (1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)}`
-  `= (sin π(a + b − c) / π) z^{−c} (1 − z)^{c−a−b−1}`,
+* $`\mathcal{W}\{\mathbf{F}(a, b; c; z), z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)\}`
+  $`= (\sin \pi c / \pi) z^{-c} (1 - z)^{c-a-b-1}`,
+* $`\mathcal{W}\{\mathbf{F}(a, b; a + b - c + 1; 1 - z), (1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)\}`
+  $`= (\sin \pi(a + b - c) / \pi) z^{-c} (1 - z)^{c-a-b-1}`,
 
-the regularized forms of DLMF 15.10.3 and 15.10.5. So the pair at `0` is fundamental exactly when
-`c ∉ ℤ` and the pair at `1` exactly when `c − a − b ∉ ℤ`, and then every solution of 15.10.1 on a
-preconnected open subset of the respective set is a combination of the pair with constant
-coefficients. For `ordinaryHypergeometric`, with the third parameters off the poles of `Γ`, the
-Wronskians are `(1 − c) z^{−c} (1 − z)^{c−a−b−1}` (DLMF 15.10.3) and
-`(a + b − c) z^{−c} (1 − z)^{c−a−b−1}` (DLMF 15.10.5).
+the regularized forms of DLMF 15.10.3 and 15.10.5. So the pair at $`0` is fundamental exactly when
+$`c \notin \mathbb{Z}` and the pair at $`1` exactly when $`c - a - b \notin \mathbb{Z}`, and then
+every solution of 15.10.1 on a preconnected open subset of the respective set is a combination of
+the pair with constant coefficients. For {name}`ordinaryHypergeometric`, with the third parameters
+off the poles of $`\Gamma`, the Wronskians are $`(1 - c) z^{-c} (1 - z)^{c-a-b-1}` (DLMF 15.10.3)
+and $`(a + b - c) z^{-c} (1 - z)^{c-a-b-1}` (DLMF 15.10.5).
 
 By Abel's identity
-(`IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`) the Wronskian of
-any two solutions is a constant multiple of `z^{−c} (1 − z)^{c−a−b−1}`; the content here is the
-value of the constant for these pairs.
+({name}`IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`) the
+Wronskian of any two solutions is a constant multiple of $`z^{-c} (1 - z)^{c-a-b-1}`; the content
+here is the value of the constant for these pairs.
 
 ## Main results
 
-* `Complex.cpow_mul_regularizedGaussHGFun_ode`: the second solution at `0` (for the first, see
-  `Complex.regularizedGaussHGFun_ode`).
-* `Complex.wronskian_regularizedGaussHGFun_cpow_mul`,
-  `Complex.wronskian_regularizedGaussHGFun_cpow_mul_ne_zero_iff`,
-  `Complex.wronskian_ordinaryHypergeometric_cpow_mul`: the Wronskian at `0`.
-* `IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_of_hypergeometricEquation`: the pair at `0`
-  spans the solutions for `c ∉ ℤ`.
-* `TauCeti.hypergeometricEquation_comp_one_sub_iff`: `z ↦ 1 − z` maps the solutions of 15.10.1
-  for `(a, b, a + b − c + 1)` to those for `(a, b, c)`.
-* `Complex.regularizedGaussHGFun_one_sub_ode`,
-  `Complex.one_sub_cpow_mul_regularizedGaussHGFun_one_sub_ode`: the solutions at `1`.
-* `Complex.wronskian_regularizedGaussHGFun_one_sub`,
-  `Complex.wronskian_regularizedGaussHGFun_one_sub_ne_zero_iff`,
-  `Complex.wronskian_ordinaryHypergeometric_one_sub`: the Wronskian at `1`.
-* `IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_one_sub_of_hypergeometricEquation`: the pair
-  at `1` spans the solutions for `c − a − b ∉ ℤ`.
+* {forward}`Complex.cpow_mul_regularizedGaussHGFun_ode`: the second solution at $`0` (for the first,
+  see {name}`Complex.regularizedGaussHGFun_ode`).
+* {forward}`Complex.wronskian_regularizedGaussHGFun_cpow_mul`,
+  {forward}`Complex.wronskian_regularizedGaussHGFun_cpow_mul_ne_zero_iff`,
+  {forward}`Complex.wronskian_ordinaryHypergeometric_cpow_mul`: the Wronskian at $`0`.
+* {forward}`IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_of_hypergeometricEquation`: the pair
+  at $`0` spans the solutions for $`c \notin \mathbb{Z}`.
+* {forward}`TauCeti.hypergeometricEquation_comp_one_sub_iff`: $`z \mapsto 1 - z` maps the solutions
+  of 15.10.1 for $`(a, b, a + b - c + 1)` to those for $`(a, b, c)`.
+* {forward}`Complex.regularizedGaussHGFun_one_sub_ode`,
+  {forward}`Complex.one_sub_cpow_mul_regularizedGaussHGFun_one_sub_ode`: the solutions at $`1`.
+* {forward}`Complex.wronskian_regularizedGaussHGFun_one_sub`,
+  {forward}`Complex.wronskian_regularizedGaussHGFun_one_sub_ne_zero_iff`,
+  {forward}`Complex.wronskian_ordinaryHypergeometric_one_sub`: the Wronskian at $`1`.
+* {forward}`IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_one_sub_of_hypergeometricEquation`:
+  the pair at $`1` spans the solutions for $`c - a - b \notin \mathbb{Z}`.
 
 ## Implementation notes
 
-Writing `F = 𝐅(a, b; c; ·)` and `G = 𝐅(a − c + 1, b − c + 1; 2 − c; ·)`, the Wronskian at `0` is
-`z^{−c} H(z)` with `H = (1 − c) F G + z (F G′ − F′ G)`, a function holomorphic on the whole unit
-disk. The two equations for `F` and `G` give `(1 − z) H′ = (a + b + 1 − c) H`, so
-`(1 − z)^{a+b+1−c} H` is constant on the disk, equal to its value
-`H(0) = (1 − c) / (Γ(c) Γ(2 − c))` at the origin, and
-`(1 − c) / (Γ(c) Γ(2 − c)) = sin πc / π` by the recurrence and the reflection formula of `Γ`
-(`Complex.one_sub_mul_inv_Gamma_mul_inv_Gamma_two_sub`). This avoids both a limit at the branch
-point `0` and the connectedness of the slit disk. The pair at `1` is the pair at `0` for the
-parameters `(a, b, a + b − c + 1)`, composed with `z ↦ 1 − z`.
+Writing $`F = \mathbf{F}(a, b; c; \cdot)` and $`G = \mathbf{F}(a - c + 1, b - c + 1; 2 - c; \cdot)`,
+the Wronskian at $`0` is $`z^{-c} H(z)` with $`H = (1 - c) F G + z (F G' - F' G)`, a function
+holomorphic on the whole unit disk. The two equations for $`F` and $`G` give
+$`(1 - z) H' = (a + b + 1 - c) H`, so $`(1 - z)^{a+b+1-c} H` is constant on the disk, equal to its
+value $`H(0) = (1 - c) / (\Gamma(c) \Gamma(2 - c))` at the origin, and
+$`(1 - c) / (\Gamma(c) \Gamma(2 - c)) = \sin \pi c / \pi` by the recurrence and the reflection
+formula of $`\Gamma` ({name}`Complex.one_sub_mul_inv_Gamma_mul_inv_Gamma_two_sub`). This avoids both
+a limit at the branch point $`0` and the connectedness of the slit disk. The pair at $`1` is the
+pair at $`0` for the parameters $`(a, b, a + b - c + 1)`, composed with $`z \mapsto 1 - z`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 15.10.1–15.10.5,
-  <https://dlmf.nist.gov/15.10>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999, §2.3.
+* NIST _Digital Library of Mathematical Functions_, 15.10.1–15.10.5,
+  {url}`https://dlmf.nist.gov/15.10`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999, §2.3.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §5.4.
 -/
@@ -99,9 +104,9 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- **The reflection `z ↦ 1 − z`** of the hypergeometric equation (DLMF 15.10.1): `w(z) = u(1 − z)`
-solves 15.10.1 with parameters `(a, b, c)` at `z` exactly when `u` solves it with parameters
-`(a, b, a + b − c + 1)` at `1 − z`. -/
+/-- *The reflection $`z \mapsto 1 - z`* of the hypergeometric equation (DLMF 15.10.1):
+$`w(z) = u(1 - z)` solves 15.10.1 with parameters $`(a, b, c)` at {lean}`z` exactly when {lean}`u`
+solves it with parameters $`(a, b, a + b - c + 1)` at $`1 - z`. -/
 theorem hypergeometricEquation_comp_one_sub_iff {a b c z : ℂ} {u : ℂ → ℂ} :
     z * (1 - z) * deriv^[2] (fun w => u (1 - w)) z +
         (c - (a + b + 1) * z) * deriv (fun w => u (1 - w)) z - a * b * u (1 - z) = 0 ↔
@@ -119,8 +124,8 @@ end TauCeti
 
 namespace Complex
 
-/-- The derivative of the second solution `z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)` on the slit
-unit disk. -/
+/-- The derivative of the second solution $`z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)` on
+the slit unit disk. -/
 private theorem hasDerivAt_cpow_mul_regularizedGaussHGFun (a b c : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) (hz₁ : ‖z‖ < 1) :
     HasDerivAt (fun w => w ^ (1 - c) * regularizedGaussHGFun (a - c + 1) (b - c + 1) (2 - c) w)
@@ -132,9 +137,10 @@ private theorem hasDerivAt_cpow_mul_regularizedGaussHGFun (a b c : ℂ) {z : ℂ
   refine (hp.mul hG).congr_deriv ?_
   simp only [id, mul_one, show 1 - c - 1 = -c by ring]
 
-/-- If `F` solves 15.10.1 with parameters `(a, b, c)` and `G` with `(a − c + 1, b − c + 1, 2 − c)`
-at a point `w` of the open unit disk, then `(1 − z)^{a+b+1−c} H(z)`, with
-`H = (1 − c) F G + z (F G′ − F′ G)`, has derivative `0` at `w`. -/
+/-- If {lean}`F` solves 15.10.1 with parameters $`(a, b, c)` and {lean}`G` with
+$`(a - c + 1, b - c + 1, 2 - c)` at a point {lean}`w` of the open unit disk, then
+$`(1 - z)^{a+b+1-c} H(z)`, with $`H = (1 - c) F G + z (F G' - F' G)`, has derivative $`0` at
+{lean}`w`. -/
 private theorem hasDerivAt_one_sub_cpow_mul_wronskianFactor {a b c w : ℂ} {F G : ℂ → ℂ}
     (hw : ‖w‖ < 1) (hF : DifferentiableAt ℂ F w) (hF' : DifferentiableAt ℂ (deriv F) w)
     (hG : DifferentiableAt ℂ G w) (hG' : DifferentiableAt ℂ (deriv G) w)
@@ -159,9 +165,10 @@ private theorem hasDerivAt_one_sub_cpow_mul_wronskianFactor {a b c w : ℂ} {F G
   rw [hps]
   linear_combination (1 - w) ^ (a + b + 1 - c - 1) * (F w * hoG - G w * hoF)
 
-/-- The function `H = (1 − c) F G + z (F G′ − F′ G)`, with `F = 𝐅(a, b; c; ·)` and
-`G = 𝐅(a − c + 1, b − c + 1; 2 − c; ·)`, is `(1 − c) (Γ(c) Γ(2 − c))⁻¹ (1 − z)^{c−a−b−1}` on the
-open unit disk. The Wronskian of the pair at `0` is `z^{−c} H(z)`. -/
+/-- The function $`H = (1 - c) F G + z (F G' - F' G)`, with $`F = \mathbf{F}(a, b; c; \cdot)` and
+$`G = \mathbf{F}(a - c + 1, b - c + 1; 2 - c; \cdot)`, is
+$`(1 - c) (\Gamma(c) \Gamma(2 - c))^{-1} (1 - z)^{c-a-b-1}` on the open unit disk. The Wronskian of
+the pair at $`0` is $`z^{-c} H(z)`. -/
 private theorem wronskianFactor_eq (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     (1 - c) * regularizedGaussHGFun a b c z *
           regularizedGaussHGFun (a - c + 1) (b - c + 1) (2 - c) z +
@@ -200,10 +207,10 @@ private theorem wronskianFactor_eq (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
   simp only [K]
   ring
 
-/-! ### The second solution at `0` -/
+/-! ### The second solution at $`0` -/
 
-/-- The second solution at `0`, `z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)`, is holomorphic on the
-slit unit disk. -/
+/-- The second solution at $`0`, $`z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)`, is
+holomorphic on the slit unit disk. -/
 theorem differentiableOn_cpow_mul_regularizedGaussHGFun (a b c : ℂ) :
     DifferentiableOn ℂ
       (fun w => w ^ (1 - c) * regularizedGaussHGFun (a - c + 1) (b - c + 1) (2 - c) w)
@@ -211,9 +218,10 @@ theorem differentiableOn_cpow_mul_regularizedGaussHGFun (a b c : ℂ) :
   (hasDerivAt_cpow_mul_regularizedGaussHGFun a b c hz.1
     (mem_ball_zero_iff.mp hz.2)).differentiableAt.differentiableWithinAt
 
-/-- **The second solution at `0`** (DLMF 15.10.2): on the slit unit disk,
-`w = z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)` satisfies the hypergeometric equation
-`z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w = 0`, for all complex `a`, `b`, `c`. -/
+/-- *The second solution at $`0`* (DLMF 15.10.2): on the slit unit disk,
+$`w = z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)` satisfies the hypergeometric equation
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`, for all complex {lean}`a`, {lean}`b`,
+{lean}`c`. -/
 theorem cpow_mul_regularizedGaussHGFun_ode (a b c : ℂ) {z : ℂ} (hz : z ∈ slitPlane)
     (hz₁ : ‖z‖ < 1) :
     z * (1 - z) * deriv^[2]
@@ -255,10 +263,10 @@ theorem cpow_mul_regularizedGaussHGFun_ode (a b c : ℂ) {z : ℂ} (hz : z ∈ s
 
 /-! ### The Wronskian -/
 
-/-- **The Wronskian of the regularized pair at `0`** (DLMF 15.10.3 in regularized form): on the
-slit unit disk, for all complex `a`, `b`, `c`,
-`𝒲{𝐅(a, b; c; z), z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)}`
-`= (sin πc / π) z^{−c} (1 − z)^{c−a−b−1}`. -/
+/-- *The Wronskian of the regularized pair at $`0`* (DLMF 15.10.3 in regularized form): on the
+slit unit disk, for all complex {lean}`a`, {lean}`b`, {lean}`c`,
+$`\mathcal{W}\{\mathbf{F}(a, b; c; z), z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)\}`
+$`= (\sin \pi c / \pi) z^{-c} (1 - z)^{c-a-b-1}`. -/
 theorem wronskian_regularizedGaussHGFun_cpow_mul (a b c : ℂ) {z : ℂ} (hz : z ∈ slitPlane)
     (hz₁ : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z *
@@ -271,8 +279,8 @@ theorem wronskian_regularizedGaussHGFun_cpow_mul (a b c : ℂ) {z : ℂ} (hz : z
     ← mul_cpow_sub_one (slitPlane_ne_zero hz) (1 - c), sub_sub_cancel_left]
   linear_combination z ^ (-c) * wronskianFactor_eq a b c hz₁
 
-/-- The Wronskian of the regularized pair at `0` does not vanish at a point of the slit unit disk
-exactly when `c ∉ ℤ`. -/
+/-- The Wronskian of the regularized pair at $`0` does not vanish at a point of the slit unit disk
+exactly when $`c \notin \mathbb{Z}`. -/
 theorem wronskian_regularizedGaussHGFun_cpow_mul_ne_zero_iff (a b : ℂ) {c z : ℂ}
     (hz : z ∈ slitPlane) (hz₁ : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z *
@@ -288,9 +296,10 @@ theorem wronskian_regularizedGaussHGFun_cpow_mul_ne_zero_iff (a b : ℂ) {c z : 
     not_exists]
   exact forall_congr' fun n => not_congr (by rw [mul_comm, mul_left_inj' hπ])
 
-/-- **The Wronskian of the pair at `0`** (DLMF 15.10.3): if neither `c` nor `2 − c` is a
+/-- *The Wronskian of the pair at $`0`* (DLMF 15.10.3): if neither {lean}`c` nor $`2 - c` is a
 nonpositive integer, then on the slit unit disk
-`𝒲{F(a, b; c; z), z^{1−c} F(a − c + 1, b − c + 1; 2 − c; z)} = (1 − c) z^{−c} (1 − z)^{c−a−b−1}`. -/
+$`\mathcal{W}\{F(a, b; c; z), z^{1-c} F(a - c + 1, b - c + 1; 2 - c; z)\} = (1 - c) z^{-c} (1 - z)^{c-a-b-1}`.
+-/
 theorem wronskian_ordinaryHypergeometric_cpow_mul (a b : ℂ) {c z : ℂ} (hc : ∀ k : ℕ, c ≠ -k)
     (hc₂ : ∀ k : ℕ, 2 - c ≠ -k) (hz : z ∈ slitPlane) (hz₁ : ‖z‖ < 1) :
     ordinaryHypergeometric a b c z *
@@ -319,10 +328,11 @@ theorem wronskian_ordinaryHypergeometric_cpow_mul (a b : ℂ) {c z : ℂ} (hc : 
 
 /-! ### The solution space -/
 
-/-- **The regularized pair at `0` spans the solutions** for `c ∉ ℤ`: on a preconnected open subset
-`U` of the slit unit disk, every holomorphic solution `w` of the hypergeometric equation
-(DLMF 15.10.1) is `A 𝐅(a, b; c; z) + B z^{1−c} 𝐅(a − c + 1, b − c + 1; 2 − c; z)` with constants
-`A`, `B`. -/
+/-- *The regularized pair at $`0` spans the solutions* for $`c \notin \mathbb{Z}`: on a preconnected
+open subset {lean}`U` of the slit unit disk, every holomorphic solution {lean}`w` of the
+hypergeometric equation (DLMF 15.10.1) is
+$`A \mathbf{F}(a, b; c; z) + B z^{1-c} \mathbf{F}(a - c + 1, b - c + 1; 2 - c; z)` with constants
+$`A`, $`B`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_of_hypergeometricEquation
     {a b c : ℂ} {U : Set ℂ} {w : ℂ → ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hUs : U ⊆ slitPlane ∩ Metric.ball 0 1) (hc : ∀ n : ℤ, c ≠ n) (hw : DifferentiableOn ℂ w U)
@@ -344,10 +354,10 @@ theorem _root_.IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_of_hypergeomet
   · have h := cpow_mul_regularizedGaussHGFun_ode a b c (hUs hz).1 (hU₁ z hz)
     rwa [Function.iterate_succ_apply, Function.iterate_one] at h
 
-/-! ### The pair at `1` -/
+/-! ### The pair at $`1` -/
 
-/-- The second solution at `0` for the parameters `(a, b, a + b − c + 1)` is
-`w^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; w)`. -/
+/-- The second solution at $`0` for the parameters $`(a, b, a + b - c + 1)` is
+$`w^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; w)`. -/
 private theorem cpow_mul_regularizedGaussHGFun_reflect (a b c : ℂ) :
     (fun w => w ^ (1 - (a + b - c + 1)) * regularizedGaussHGFun (a - (a + b - c + 1) + 1)
         (b - (a + b - c + 1) + 1) (2 - (a + b - c + 1)) w) =
@@ -356,9 +366,9 @@ private theorem cpow_mul_regularizedGaussHGFun_reflect (a b c : ℂ) :
     show b - (a + b - c + 1) + 1 = c - a by ring, show 2 - (a + b - c + 1) = c - a - b + 1 by ring,
     regularizedGaussHGFun_symm (c - b)]
 
-/-- **The first solution at `1`** (DLMF 15.10.4): where `‖1 − z‖ < 1`,
-`w = 𝐅(a, b; a + b − c + 1; 1 − z)` satisfies the hypergeometric equation, for all complex `a`,
-`b`, `c`. -/
+/-- *The first solution at $`1`* (DLMF 15.10.4): where $`\|1 - z\| < 1`,
+$`w = \mathbf{F}(a, b; a + b - c + 1; 1 - z)` satisfies the hypergeometric equation, for all complex
+{lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem regularizedGaussHGFun_one_sub_ode (a b c : ℂ) {z : ℂ} (hz : ‖1 - z‖ < 1) :
     z * (1 - z) * deriv^[2] (fun w => regularizedGaussHGFun a b (a + b - c + 1) (1 - w)) z +
       (c - (a + b + 1) * z) *
@@ -366,8 +376,8 @@ theorem regularizedGaussHGFun_one_sub_ode (a b c : ℂ) {z : ℂ} (hz : ‖1 - z
       a * b * regularizedGaussHGFun a b (a + b - c + 1) (1 - z) = 0 :=
   TauCeti.hypergeometricEquation_comp_one_sub_iff.mpr (regularizedGaussHGFun_ode a b _ hz)
 
-/-- The second solution at `1`, `(1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)`, is
-holomorphic where `1 − z` lies in the slit unit disk. -/
+/-- The second solution at $`1`, $`(1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)`,
+is holomorphic where $`1 - z` lies in the slit unit disk. -/
 theorem differentiableOn_one_sub_cpow_mul_regularizedGaussHGFun_one_sub (a b c : ℂ) :
     DifferentiableOn ℂ (fun w => (1 - w) ^ (c - a - b) *
         regularizedGaussHGFun (c - a) (c - b) (c - a - b + 1) (1 - w))
@@ -377,9 +387,9 @@ theorem differentiableOn_one_sub_cpow_mul_regularizedGaussHGFun_one_sub (a b c :
   exact h.comp (differentiableOn_const 1 |>.sub differentiableOn_id) fun z hz =>
     ⟨hz.1, mem_ball_zero_iff.mpr hz.2⟩
 
-/-- **The second solution at `1`** (DLMF 15.10.4): where `1 − z` lies in the slit unit disk,
-`w = (1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)` satisfies the hypergeometric equation,
-for all complex `a`, `b`, `c`. -/
+/-- *The second solution at $`1`* (DLMF 15.10.4): where $`1 - z` lies in the slit unit disk,
+$`w = (1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)` satisfies the hypergeometric
+equation, for all complex {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem one_sub_cpow_mul_regularizedGaussHGFun_one_sub_ode (a b c : ℂ) {z : ℂ}
     (hz : 1 - z ∈ slitPlane) (hz₁ : ‖1 - z‖ < 1) :
     z * (1 - z) * deriv^[2] (fun w => (1 - w) ^ (c - a - b) *
@@ -394,10 +404,10 @@ theorem one_sub_cpow_mul_regularizedGaussHGFun_one_sub_ode (a b c : ℂ) {z : �
   exact TauCeti.hypergeometricEquation_comp_one_sub_iff
     (u := fun w => w ^ (c - a - b) * regularizedGaussHGFun (c - a) (c - b) (c - a - b + 1) w).mpr h
 
-/-- **The Wronskian of the regularized pair at `1`** (DLMF 15.10.5 in regularized form): where
-`1 − z` lies in the slit unit disk, for all complex `a`, `b`, `c`,
-`𝒲{𝐅(a, b; a + b − c + 1; 1 − z), (1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)}`
-`= (sin π(a + b − c) / π) z^{−c} (1 − z)^{c−a−b−1}`. -/
+/-- *The Wronskian of the regularized pair at $`1`* (DLMF 15.10.5 in regularized form): where
+$`1 - z` lies in the slit unit disk, for all complex {lean}`a`, {lean}`b`, {lean}`c`,
+$`\mathcal{W}\{\mathbf{F}(a, b; a + b - c + 1; 1 - z), (1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)\}`
+$`= (\sin \pi(a + b - c) / \pi) z^{-c} (1 - z)^{c-a-b-1}`. -/
 theorem wronskian_regularizedGaussHGFun_one_sub (a b c : ℂ) {z : ℂ} (hz : 1 - z ∈ slitPlane)
     (hz₁ : ‖1 - z‖ < 1) :
     regularizedGaussHGFun a b (a + b - c + 1) (1 - z) *
@@ -416,8 +426,8 @@ theorem wronskian_regularizedGaussHGFun_one_sub (a b c : ℂ) {z : ℂ} (hz : 1 
     deriv_comp_const_sub (regularizedGaussHGFun a b (a + b - c + 1)) 1 z]
   linear_combination -h
 
-/-- The Wronskian of the regularized pair at `1` does not vanish at a point `z` with `1 − z` in the
-slit unit disk exactly when `c − a − b ∉ ℤ`. -/
+/-- The Wronskian of the regularized pair at $`1` does not vanish at a point {lean}`z` with $`1 - z`
+in the slit unit disk exactly when $`c - a - b \notin \mathbb{Z}`. -/
 theorem wronskian_regularizedGaussHGFun_one_sub_ne_zero_iff (a b : ℂ) {c z : ℂ}
     (hz : 1 - z ∈ slitPlane) (hz₁ : ‖1 - z‖ < 1) :
     regularizedGaussHGFun a b (a + b - c + 1) (1 - z) *
@@ -442,10 +452,10 @@ theorem wronskian_regularizedGaussHGFun_one_sub_ne_zero_iff (a b : ℂ) {c z : �
     rw [Int.cast_neg, ← hn]
     ring
 
-/-- **The Wronskian of the pair at `1`** (DLMF 15.10.5): if neither `a + b − c + 1` nor
-`c − a − b + 1` is a nonpositive integer, then where `1 − z` lies in the slit unit disk
-`𝒲{F(a, b; a + b − c + 1; 1 − z), (1 − z)^{c−a−b} F(c − a, c − b; c − a − b + 1; 1 − z)}`
-`= (a + b − c) z^{−c} (1 − z)^{c−a−b−1}`. -/
+/-- *The Wronskian of the pair at $`1`* (DLMF 15.10.5): if neither $`a + b - c + 1` nor
+$`c - a - b + 1` is a nonpositive integer, then where $`1 - z` lies in the slit unit disk
+$`\mathcal{W}\{F(a, b; a + b - c + 1; 1 - z), (1 - z)^{c-a-b} F(c - a, c - b; c - a - b + 1; 1 - z)\}`
+$`= (a + b - c) z^{-c} (1 - z)^{c-a-b-1}`. -/
 theorem wronskian_ordinaryHypergeometric_one_sub {a b c z : ℂ}
     (hc : ∀ k : ℕ, a + b - c + 1 ≠ -k) (hc₂ : ∀ k : ℕ, c - a - b + 1 ≠ -k)
     (hz : 1 - z ∈ slitPlane) (hz₁ : ‖1 - z‖ < 1) :
@@ -481,11 +491,11 @@ theorem wronskian_ordinaryHypergeometric_one_sub {a b c z : ℂ}
   linear_combination Gamma (a + b - c + 1) * Gamma (c - a - b + 1) * hW +
     z ^ (-c) * (1 - z) ^ (c - a - b - 1) * hΓΓ
 
-/-- **The regularized pair at `1` spans the solutions** for `c − a − b ∉ ℤ`: on a preconnected open
-set `U` of points `z` with `1 − z` in the slit unit disk, every holomorphic solution `w` of the
-hypergeometric equation (DLMF 15.10.1) is
-`A 𝐅(a, b; a + b − c + 1; 1 − z) + B (1 − z)^{c−a−b} 𝐅(c − a, c − b; c − a − b + 1; 1 − z)` with
-constants `A`, `B`. -/
+/-- *The regularized pair at $`1` spans the solutions* for $`c - a - b \notin \mathbb{Z}`: on a
+preconnected open set {lean}`U` of points $`z` with $`1 - z` in the slit unit disk, every
+holomorphic solution {lean}`w` of the hypergeometric equation (DLMF 15.10.1) is
+$`A \mathbf{F}(a, b; a + b - c + 1; 1 - z) + B (1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c - a - b + 1; 1 - z)`
+with constants $`A`, $`B`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_one_sub_of_hypergeometricEquation
     {a b c : ℂ} {U : Set ℂ} {w : ℂ → ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hUs : U ⊆ {z | 1 - z ∈ slitPlane ∧ ‖1 - z‖ < 1}) (hc : ∀ n : ℤ, c - a - b ≠ n)

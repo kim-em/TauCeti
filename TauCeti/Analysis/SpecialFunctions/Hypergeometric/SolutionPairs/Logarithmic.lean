@@ -22,91 +22,98 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.AbelIdentity
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic solutions of the hypergeometric equation at `0` for `c = n`
+# The logarithmic solutions of the hypergeometric equation at $`0` for $`c = n`
 
 When the third parameter of the hypergeometric equation (DLMF 15.10.1)
 
-`z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w = 0`
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`
 
-is a positive integer `c = n`, its exponents `0` and `1 − n` at `z = 0` differ by an integer, the
-second function `z^{1−c} F(a − c + 1, b − c + 1; 2 − c; z)` of the pair 15.10.2 is not defined
-for `n ≥ 2` (`2 − c` is a nonpositive integer) and coincides with `F(a, b; 1; z)` for `n = 1`,
-and the second local solution at `0` carries a logarithm. For `a, b ∉ {n − 1, n − 2, …}` it is
-(DLMF 15.10.8)
+is a positive integer $`c = n`, its exponents $`0` and $`1 - n` at $`z = 0` differ by an integer,
+the second function $`z^{1-c} F(a - c + 1, b - c + 1; 2 - c; z)` of the pair 15.10.2 is not defined
+for $`n \ge 2` ($`2 - c` is a nonpositive integer) and coincides with $`F(a, b; 1; z)` for $`n = 1`,
+and the second local solution at $`0` carries a logarithm. For
+$`a, b \notin \{n - 1, n - 2, \ldots\}` it is (DLMF 15.10.8)
 
-`F(a, b; n; z) ln z − ∑_{k=1}^{n−1} (n − 1)! (k − 1)! / ((n − k − 1)! (1 − a)ₖ (1 − b)ₖ) (−z)^{−k}`
-`  + ∑_{k≥0} (a)ₖ (b)ₖ / ((n)ₖ k!) zᵏ (ψ(a + k) + ψ(b + k) − ψ(1 + k) − ψ(n + k))`,
+$`F(a, b; n; z) \ln z - \sum_{k=1}^{n-1} (n - 1)! (k - 1)! / ((n - k - 1)! (1 - a)_k (1 - b)_k) (-z)^{-k}`
+$`+ \sum_{k\ge0} (a)_k (b)_k / ((n)_k k!) z^k (\psi(a + k) + \psi(b + k) - \psi(1 + k) - \psi(n + k))`,
 
-where `F(a, b; n; z)` is the Gauss series and `ψ` is the digamma function. When `a = −m` is a
-nonpositive integer, `ψ(a + k)` has poles at `k ≤ m` and DLMF 15.10.9 replaces it there by
-`ψ(1 + m − k)`; the coefficients beyond `k = m`, where `(a)ₖ` vanishes, become
-`(−1)ᵐ m! (k − 1 − m)! (b)ₖ / ((n)ₖ k!)`. When also `b = −ℓ` with `ℓ ≤ m`, DLMF 15.10.10 does the
-same for `b`, and every sum is finite.
+where $`F(a, b; n; z)` is the Gauss series and $`\psi` is the digamma function. When $`a = -m` is a
+nonpositive integer, $`\psi(a + k)` has poles at $`k \le m` and DLMF 15.10.9 replaces it there by
+$`\psi(1 + m - k)`; the coefficients beyond $`k = m`, where $`(a)_k` vanishes, become
+$`(-1)^m m! (k - 1 - m)! (b)_k / ((n)_k k!)`. When also $`b = -\mathcal{l}` with
+$`\mathcal{l} \le m`, DLMF 15.10.10 does the same for $`b`, and every sum is finite.
 
-This file defines the three functions, proves that they are holomorphic and solve 15.10.1 on
-the slit unit disk `slitPlane ∩ Metric.ball 0 1` (for 15.10.10, whose sums are finite, on the
-whole slit plane), and computes their Wronskians with `F(a, b; n; z)`. These have no zero on the
-slit unit disk, and for 15.10.10 none on the slit plane away from `z = 1`. So each forms a
-fundamental pair of solutions with `F(a, b; n; z)` there.
+This file defines the three functions, proves that they are holomorphic and solve 15.10.1 on the
+slit unit disk {forward_lean (ns := Complex.LogCoeffRecurrence)}`slitPlane ∩ Metric.ball 0 1` (for
+15.10.10, whose sums are finite, on the whole slit plane), and computes their Wronskians with
+$`F(a, b; n; z)`. These have no zero on the slit unit disk, and for 15.10.10 none on the slit plane
+away from $`z = 1`. So each forms a fundamental pair of solutions with $`F(a, b; n; z)` there.
 
 ## Main definitions
 
-* `Complex.hypergeometricLogSolution a b n`: the function of DLMF 15.10.8.
-* `Complex.hypergeometricLogSolutionNegNat m b n`: the function of DLMF 15.10.9, for `a = −m`.
-* `Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n`: the function of DLMF 15.10.10, for
-  `a = −m` and `b = −ℓ`.
+* {forward_lean}`Complex.hypergeometricLogSolution a b n`: the function of DLMF 15.10.8.
+* {forward_lean}`Complex.hypergeometricLogSolutionNegNat m b n`: the function of DLMF 15.10.9, for
+  $`a = -m`.
+* {forward_lean}`Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n`: the function of DLMF
+  15.10.10, for $`a = -m` and $`b = -\mathcal{l}`.
 
 ## Main results
 
-* `Complex.hypergeometricLogSolution_ode`, `Complex.hypergeometricLogSolutionNegNat_ode`: they
-  solve the hypergeometric equation 15.10.1 with `c = n` on the slit unit disk.
-* `Complex.hypergeometricLogSolutionNegNatNegNat_ode`: the function of 15.10.10 solves it on the
-  slit plane.
-* `Complex.wronskian_ordinaryHypergeometric_hypergeometricLogSolution` and its analogues: the
-  Wronskian with `F(a, b; n; z)` is `(−1)ⁿ⁻¹ ((n − 1)!)² / ((1 − a)ₙ₋₁ (1 − b)ₙ₋₁) z^{−n}
-  (1 − z)^{n−a−b−1}`, and it has no zero on the slit unit disk (for 15.10.10, on the slit plane
-  away from `z = 1`).
+* {forward}`Complex.hypergeometricLogSolution_ode`,
+  {forward}`Complex.hypergeometricLogSolutionNegNat_ode`: they solve the hypergeometric equation
+  15.10.1 with $`c = n` on the slit unit disk.
+* {forward}`Complex.hypergeometricLogSolutionNegNatNegNat_ode`: the function of 15.10.10 solves it
+  on the slit plane.
+* {forward}`Complex.wronskian_ordinaryHypergeometric_hypergeometricLogSolution` and its analogues:
+  the Wronskian with $`F(a, b; n; z)` is
+  $`(-1)^{n-1} ((n - 1)!)^2 / ((1 - a)_{n-1} (1 - b)_{n-1}) z^{-n} (1 - z)^{n-a-b-1}`, and it has no
+  zero on the slit unit disk (for 15.10.10, on the slit plane away from $`z = 1`).
 
 ## Implementation notes
 
-Each function is split as `F ln z − P(z) + g(z)` with `P` the finite sum and `g` a power series
-`∑ Gₖ zᵏ`. Multiplied by `z`, the equation applied to `F ln z` gives
-`2 z (1 − z) F′ + (n − 1) F − (a + b) z F`, to `P` the constant `n − 1` (the sum telescopes), and
-to `g` the series whose coefficients are `(k + 1) (k + n) Gₖ₊₁ − (k + a) (k + b) Gₖ`. So the
-function solves the equation exactly when these are `(2k + a + b) fₖ − (2k + n + 1) fₖ₊₁`, where
-`fₖ` are the Gauss coefficients, and the equation and the Wronskian are proved once for every
-coefficient sequence `G` with this recurrence and radius of convergence at least `1`. For the
-coefficients `fₖ (αₖ + βₖ − ψ(1 + k) − ψ(n + k))` the recurrence is
-`αₖ₊₁ = αₖ + 1/(a + k)`, `βₖ₊₁ = βₖ + 1/(b + k)`, which `ψ(a + k)` satisfies by the recurrence
-of the digamma function and `ψ(1 + m − k)` for `a = −m` and `k < m` by the same recurrence read
-backwards. At `k = m` the factor `k + a` vanishes, and beyond it the coefficients of 15.10.9
-satisfy the two-term recurrence of `(k − 1 − m)! (b)ₖ / ((n)ₖ k!)`. For 15.10.10 the roles of `a`
-and `b` are exchanged: the switch is at `k = ℓ`, and beyond it the coefficients follow
-`(k − 1 − ℓ)! (−m)ₖ / ((n)ₖ k!)`.
+Each function is split as $`F ln z - P(z) + g(z)` with $`P` the finite sum and $`g` a power series
+$`\sum G_k z^k`. Multiplied by $`z`, the equation applied to $`F \ln z` gives
+$`2 z (1 - z) F' + (n - 1) F - (a + b) z F`, to $`P` the constant $`n - 1` (the sum telescopes), and
+to $`g` the series whose coefficients are $`(k + 1) (k + n) G_{k+1} - (k + a) (k + b) G_k`. So the
+function solves the equation exactly when these are $`(2k + a + b) f_k - (2k + n + 1) f_{k+1}`,
+where $`f_k` are the Gauss coefficients, and the equation and the Wronskian are proved once for
+every coefficient sequence $`G` with this recurrence and radius of convergence at least $`1`. For
+the coefficients $`f_k (\alpha_k + \beta_k - \psi(1 + k) - \psi(n + k))` the recurrence is
+$`\alpha_{k+1} = \alpha_k + 1/(a + k)`, $`\beta_{k+1} = \beta_k + 1/(b + k)`, which $`\psi(a + k)`
+satisfies by the recurrence of the digamma function and $`\psi(1 + m - k)` for $`a = -m` and
+$`k < m` by the same recurrence read backwards. At $`k = m` the factor $`k + a` vanishes, and beyond
+it the coefficients of 15.10.9 satisfy the two-term recurrence of
+$`(k - 1 - m)! (b)_k / ((n)_k k!)`. For 15.10.10 the roles of $`a` and $`b` are exchanged: the
+switch is at $`k = \mathcal{l}`, and beyond it the coefficients follow
+$`(k - 1 - \mathcal{l})! (-m)_k / ((n)_k k!)`.
 
-The general logarithmic solution at a regular singularity (`TauCeti.regularSingular_log_solution`,
-DLMF 2.7.6) is stated with the recursions for the full Taylor coefficients of `z f(z)` and
-`z² g(z)`, which for 15.10.1 are those of `(n − (a + b + 1) z)/(1 − z)` and `−a b z/(1 − z)`.
+The general logarithmic solution at a regular singularity
+({name (scope := "TauCeti.Analysis.ODE.Complex.RegularSingularPoint")}`TauCeti.regularSingular_log_solution`,
+DLMF 2.7.6) is stated with the recursions for the full Taylor coefficients of $`z f(z)` and
+$`z^2 g(z)`, which for 15.10.1 are those of $`(n - (a + b + 1) z)/(1 - z)` and $`-a b z/(1 - z)`.
 The explicit coefficients of 15.10.8–15.10.10 are checked here instead against the two-term
-recurrences of the equation multiplied by `z (1 − z)`.
+recurrences of the equation multiplied by $`z (1 - z)`.
 
 For the Wronskian, Abel's identity
-(`IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`) gives
-`C z^{−n} (1 − z)^{n−a−b−1}` on the slit unit disk. Multiplied by `zⁿ`, the Wronskian has no
-logarithm and extends continuously to `z = 0`, where only the term of the derivative of `P` with
-`k = n − 1` (and, for `n = 1`, the term `F²/z`) survives. Letting `z → 0` along `(0, 1)` gives `C`.
-For 15.10.10 both the equation and the Wronskian identity are between functions holomorphic on
-the slit plane, so they extend from the slit unit disk by the identity theorem.
+({name}`IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`) gives
+$`C z^{-n} (1 - z)^{n-a-b-1}` on the slit unit disk. Multiplied by $`z^n`, the Wronskian has no
+logarithm and extends continuously to $`z = 0`, where only the term of the derivative of $`P` with
+$`k = n - 1` (and, for $`n = 1`, the term $`F^2/z`) survives. Letting $`z \to 0` along $`(0, 1)`
+gives $`C`. For 15.10.10 both the equation and the Wronskian identity are between functions
+holomorphic on the slit plane, so they extend from the slit unit disk by the identity theorem.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 15.10.1 and 15.10.8–15.10.10,
-  <https://dlmf.nist.gov/15.10>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* NIST _Digital Library of Mathematical Functions_, 15.10.1 and 15.10.8–15.10.10,
+  {url}`https://dlmf.nist.gov/15.10`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   §2.3, (2.3.18).
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   §8.4.
 -/
 
@@ -119,12 +126,12 @@ open scoped Nat Topology
 
 namespace Complex
 
-/-- **The logarithmic solution at `0`** of the hypergeometric equation with `c = n` (DLMF 15.10.8):
-`F(a, b; n; z) ln z − ∑_{k=1}^{n−1} (n − 1)! (k − 1)! / ((n − k − 1)! (1 − a)ₖ (1 − b)ₖ) (−z)^{−k}`
-`+ ∑_{k≥0} (a)ₖ (b)ₖ / ((n)ₖ k!) zᵏ (ψ(a + k) + ψ(b + k) − ψ(1 + k) − ψ(n + k))`, with the principal
-logarithm. For `n ≥ 1` and `a, b ∉ {n − 1, n − 2, …}` it solves 15.10.1 with `c = n` on the slit
-unit disk (`Complex.hypergeometricLogSolution_ode`); outside the unit disk the infinite sum is
-Lean's value of a divergent `tsum`. -/
+/-- *The logarithmic solution at $`0`* of the hypergeometric equation with $`c = n` (DLMF 15.10.8):
+$`F(a, b; n; z) \ln z - \sum_{k=1}^{n-1} (n - 1)! (k - 1)! / ((n - k - 1)! (1 - a)_k (1 - b)_k) (-z)^{-k}`
+$`+ \sum_{k\ge0} (a)_k (b)_k / ((n)_k k!) z^k (\psi(a + k) + \psi(b + k) - \psi(1 + k) - \psi(n + k))`,
+with the principal logarithm. For $`n \ge 1` and $`a, b \notin \{n - 1, n - 2, \ldots\}` it solves
+15.10.1 with $`c = n` on the slit unit disk ({forward}`Complex.hypergeometricLogSolution_ode`);
+outside the unit disk the infinite sum is Lean's value of a divergent {name}`tsum`. -/
 def hypergeometricLogSolution (a b : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
   ordinaryHypergeometric a b (n : ℂ) z * log z -
     ∑ k ∈ Ico 1 n, ((n - 1)! * (k - 1)! : ℂ) /
@@ -133,7 +140,7 @@ def hypergeometricLogSolution (a b : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
     ∑' k : ℕ, ordinaryHypergeometricCoefficient a b (n : ℂ) k *
       (digamma (a + k) + digamma (b + k) - digamma (1 + k) - digamma (n + k)) * z ^ k
 
-/-- The defining formula of `Complex.hypergeometricLogSolution` (DLMF 15.10.8). -/
+/-- The defining formula of {name}`Complex.hypergeometricLogSolution` (DLMF 15.10.8). -/
 theorem hypergeometricLogSolution_def (a b : ℂ) (n : ℕ) (z : ℂ) :
     hypergeometricLogSolution a b n z =
       ordinaryHypergeometric a b (n : ℂ) z * log z -
@@ -144,16 +151,16 @@ theorem hypergeometricLogSolution_def (a b : ℂ) (n : ℕ) (z : ℂ) :
           (digamma (a + k) + digamma (b + k) - digamma (1 + k) - digamma (n + k)) * z ^ k :=
   (rfl)
 
-/-- **The logarithmic solution at `0` for `a = −m`** of the hypergeometric equation with `c = n`
+/-- *The logarithmic solution at $`0` for $`a = -m`* of the hypergeometric equation with $`c = n`
 (DLMF 15.10.9):
-`F(−m, b; n; z) ln z − ∑_{k=1}^{n−1} (n − 1)! (k − 1)! / ((n − k − 1)! (m + 1)ₖ (1 − b)ₖ) (−z)^{−k}
-+ ∑_{k≥0} cₖ zᵏ`, where
-`cₖ = (−m)ₖ (b)ₖ / ((n)ₖ k!) (ψ(1 + m − k) + ψ(b + k) − ψ(1 + k) − ψ(n + k))` for `k ≤ m` and
-`cₖ = (−1)ᵐ m! (k − 1 − m)! (b)ₖ / ((n)ₖ k!)` for `k > m`, with the principal logarithm. For
-`n ≥ 1` and `b ∉ {n − 1, n − 2, …}` it solves 15.10.1 with `c = n` and `a = −m` on the slit unit
-disk (`Complex.hypergeometricLogSolutionNegNat_ode`). For `b ∉ {0, −1, −2, …}` the infinite sum
-diverges for `‖z‖ > 1` and is then Lean's junk value of the `tsum`; for `b ∈ {0, −1, −2, …}` it is
-a polynomial. -/
+$`F(-m, b; n; z) \ln z - \sum_{k=1}^{n-1} (n - 1)! (k - 1)! / ((n - k - 1)! (m + 1)_k (1 - b)_k) (-z)^{-k} + \sum_{k\ge0} c_k z^k`,
+where $`c_k = (-m)_k (b)_k / ((n)_k k!) (\psi(1 + m - k) + \psi(b + k) - \psi(1 + k) - \psi(n + k))`
+for $`k \le m` and $`c_k = (-1)^m m! (k - 1 - m)! (b)_k / ((n)_k k!)` for $`k > m`, with the
+principal logarithm. For $`n \ge 1` and $`b \notin \{n - 1, n - 2, \ldots\}` it solves 15.10.1 with
+$`c = n` and $`a = -m` on the slit unit disk
+({forward}`Complex.hypergeometricLogSolutionNegNat_ode`). For $`b \notin \{0, -1, -2, \ldots\}` the
+infinite sum diverges for $`\|z\| > 1` and is then Lean's junk value of the {name}`tsum`; for
+$`b \in \{0, -1, -2, \ldots\}` it is a polynomial. -/
 def hypergeometricLogSolutionNegNat (m : ℕ) (b : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
   ordinaryHypergeometric (-m : ℂ) b (n : ℂ) z * log z -
     ∑ k ∈ Ico 1 n, ((n - 1)! * (k - 1)! : ℂ) /
@@ -164,7 +171,7 @@ def hypergeometricLogSolutionNegNat (m : ℕ) (b : ℂ) (n : ℕ) (z : ℂ) : �
       else (-1) ^ m * m ! * (k - 1 - m)! * (ascPochhammer ℂ k).eval b /
         ((ascPochhammer ℂ k).eval (n : ℂ) * k !)) * z ^ k
 
-/-- The defining formula of `Complex.hypergeometricLogSolutionNegNat` (DLMF 15.10.9). -/
+/-- The defining formula of {name}`Complex.hypergeometricLogSolutionNegNat` (DLMF 15.10.9). -/
 theorem hypergeometricLogSolutionNegNat_def (m : ℕ) (b : ℂ) (n : ℕ) (z : ℂ) :
     hypergeometricLogSolutionNegNat m b n z =
       ordinaryHypergeometric (-m : ℂ) b (n : ℂ) z * log z -
@@ -177,14 +184,14 @@ theorem hypergeometricLogSolutionNegNat_def (m : ℕ) (b : ℂ) (n : ℕ) (z : �
             ((ascPochhammer ℂ k).eval (n : ℂ) * k !)) * z ^ k :=
   (rfl)
 
-/-- **The logarithmic solution at `0` for `a = −m`, `b = −ℓ`** of the hypergeometric equation
-with `c = n` (DLMF 15.10.10):
-`F(−m, −ℓ; n; z) ln z`
-`− ∑_{k=1}^{n−1} (n − 1)! (k − 1)! / ((n − k − 1)! (m + 1)ₖ (ℓ + 1)ₖ) (−z)^{−k}`
-`+ ∑_{k=0}^{ℓ} (−m)ₖ (−ℓ)ₖ / ((n)ₖ k!) zᵏ (ψ(1 + m − k) + ψ(1 + ℓ − k) − ψ(1 + k) − ψ(n + k))`
-`+ (−1)^ℓ ℓ! ∑_{k=ℓ+1}^{m} (k − 1 − ℓ)! (−m)ₖ / ((n)ₖ k!) zᵏ`, with the principal logarithm. All
-sums are finite. For `n ≥ 1` and `ℓ ≤ m` it solves 15.10.1 with `c = n`, `a = −m` and `b = −ℓ`
-on the slit plane (`Complex.hypergeometricLogSolutionNegNatNegNat_ode`). -/
+/-- *The logarithmic solution at $`0` for $`a = -m`, $`b = -\mathcal{l}`* of the hypergeometric
+equation with $`c = n` (DLMF 15.10.10): $`F(-m, -\ell; n; z) \ln z`
+$`- \sum_{k=1}^{n-1} (n - 1)! (k - 1)! / ((n - k - 1)! (m + 1)_k (\mathcal{l} + 1)_k) (-z)^{-k}`
+$`+ \sum_{k=0}^{\mathcal{l}} (-m)_k (-\mathcal{l})_k / ((n)_k k!) z^k (\psi(1 + m - k) + \psi(1 + \mathcal{l} - k) - \psi(1 + k) - \psi(n + k))`
+$`+ (-1)^{\mathcal{l}} \mathcal{l}! \sum_{k=\mathcal{l}+1}^m (k - 1 - \mathcal{l})! (-m)_k / ((n)_k k!) z^k`,
+with the principal logarithm. All sums are finite. For $`n \ge 1` and $`\mathcal{l} \le m` it solves
+15.10.1 with $`c = n`, $`a = -m` and $`b = -\mathcal{l}` on the slit plane
+({forward}`Complex.hypergeometricLogSolutionNegNatNegNat_ode`). -/
 def hypergeometricLogSolutionNegNatNegNat (m ℓ n : ℕ) (z : ℂ) : ℂ :=
   ordinaryHypergeometric (-m : ℂ) (-ℓ : ℂ) (n : ℂ) z * log z -
     ∑ k ∈ Ico 1 n, ((n - 1)! * (k - 1)! : ℂ) /
@@ -196,7 +203,8 @@ def hypergeometricLogSolutionNegNatNegNat (m ℓ n : ℕ) (z : ℂ) : ℂ :=
     (-1) ^ ℓ * ℓ ! * ∑ k ∈ Ico (ℓ + 1) (m + 1), ((k - 1 - ℓ)! : ℂ) *
       (ascPochhammer ℂ k).eval (-m : ℂ) / ((ascPochhammer ℂ k).eval (n : ℂ) * k !) * z ^ k
 
-/-- The defining formula of `Complex.hypergeometricLogSolutionNegNatNegNat` (DLMF 15.10.10). -/
+/-- The defining formula of {name}`Complex.hypergeometricLogSolutionNegNatNegNat` (DLMF 15.10.10).
+-/
 theorem hypergeometricLogSolutionNegNatNegNat_def (m ℓ n : ℕ) (z : ℂ) :
     hypergeometricLogSolutionNegNatNegNat m ℓ n z =
       ordinaryHypergeometric (-m : ℂ) (-ℓ : ℂ) (n : ℂ) z * log z -
@@ -212,7 +220,7 @@ theorem hypergeometricLogSolutionNegNatNegNat_def (m ℓ n : ℕ) (z : ℂ) :
 
 /-! ### The finite sum -/
 
-/-- The coefficients `pₖ` of the finite sum of DLMF 15.10.8–15.10.10. -/
+/-- The coefficients $`p_k` of the finite sum of DLMF 15.10.8–15.10.10. -/
 private def logLaurentCoeff (a b : ℂ) (n k : ℕ) : ℂ :=
   ((n - 1)! * (k - 1)! : ℂ) /
     ((n - k - 1)! * (ascPochhammer ℂ k).eval (1 - a) * (ascPochhammer ℂ k).eval (1 - b))
@@ -221,9 +229,9 @@ private def logLaurentCoeff (a b : ℂ) (n k : ℕ) : ℂ :=
 private def logLaurent (a b : ℂ) (n : ℕ) (z : ℂ) : ℂ :=
   ∑ k ∈ Ico 1 n, logLaurentCoeff a b n k * (-z) ^ (-(k : ℤ))
 
-/-- The hypergeometric operator, multiplied by `z`, on a single power `(−z)^m`:
-`z (z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w)` is
-`m (m + c − 1) (−z)^m + (m + a) (m + b) (−z)^{m+1}` for `w = (−z)^m`. -/
+/-- The hypergeometric operator, multiplied by {lean}`z`, on a single power $`(-z)^m`:
+$`z (z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w)` is
+$`m (m + c - 1) (-z)^m + (m + a) (m + b) (-z)^{m+1}` for $`w = (-z)^m`. -/
 private theorem mul_hypergeometricOperator_neg_zpow (a b c : ℂ) (m : ℤ) {z : ℂ} (hz : z ≠ 0) :
     z * (z * (1 - z) * -((m : ℂ) * -(((m - 1 : ℤ) : ℂ) * (-z) ^ (m - 1 - 1))) +
         (c - (a + b + 1) * z) * -((m : ℂ) * (-z) ^ (m - 1)) - a * b * (-z) ^ m) =
@@ -254,22 +262,23 @@ private theorem hasDerivAt_deriv_logLaurent (a b : ℂ) (n : ℕ) {z : ℂ} (hz 
     (((TauCeti.hasDerivAt_neg_zpow (-(k : ℤ) - 1) (Or.inl hz)).const_mul
       (((-(k : ℤ) : ℤ) : ℂ))).neg).const_mul (logLaurentCoeff a b n k)
 
-/-- For `x ∉ {n − 1, n − 2, …}`, the Pochhammer symbol `(1 − x)ₖ` does not vanish for `k < n`. -/
+/-- For $`x \notin \{n - 1, n - 2, \ldots\}`, the Pochhammer symbol $`(1 - x)_k` does not vanish for
+$`k < n`. -/
 private theorem ascPochhammer_eval_one_sub_ne_zero_of_lt {x : ℂ} {n : ℕ}
     (hx : ∀ k : ℤ, k < n → x ≠ k) {k : ℕ} (hk : k < n) : (ascPochhammer ℂ k).eval (1 - x) ≠ 0 :=
   TauCeti.ascPochhammer_eval_one_sub_ne_zero fun j hj ↦ by
     exact_mod_cast hx (j + 1) (by omega)
 
-/-- The Pochhammer symbol `(1 − (−m))ₖ = (m + 1)ₖ` does not vanish. -/
+/-- The Pochhammer symbol $`(1 - (-m))_k = (m + 1)_k` does not vanish. -/
 private theorem ascPochhammer_eval_one_sub_neg_natCast_ne_zero (m k : ℕ) :
     (ascPochhammer ℂ k).eval (1 - -(m : ℂ)) ≠ 0 :=
   TauCeti.ascPochhammer_eval_one_sub_ne_zero fun j _ h ↦ by
     have h' : -(m : ℤ) = j + 1 := by exact_mod_cast h
     omega
 
-/-- The coefficients `pₖ` of the finite sum of DLMF 15.10.8–15.10.10 satisfy
-`pₖ₊₁ (k + 1 − a) (k + 1 − b) = −k (k − (n − 1)) pₖ` for `1 ≤ k` and `k + 1 < n`, here with
-`n = m + 1` and `k = 1 + i`. -/
+/-- The coefficients $`p_k` of the finite sum of DLMF 15.10.8–15.10.10 satisfy
+$`p_{k+1} (k + 1 - a) (k + 1 - b) = -k (k - (n - 1)) p_k` for $`1 \le k` and $`k + 1 < n`, here with
+$`n = m + 1` and $`k = 1 + i`. -/
 private theorem logLaurentCoeff_succ {a b : ℂ} {m i : ℕ} (hi : i + 2 ≤ m)
     (hA : ∀ k < m + 1, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < m + 1, (ascPochhammer ℂ k).eval (1 - b) ≠ 0) :
@@ -292,8 +301,8 @@ private theorem logLaurentCoeff_succ {a b : ℂ} {m i : ℕ} (hi : i + 2 ≤ m)
   field_simp
   ring
 
-/-- The telescoping terms `pₖ (k − a) (k − b) y^{1−k}` of the finite sum of DLMF 15.10.8–15.10.10,
-for `k = 1 + i ≤ m = n − 1`, and `0` beyond. -/
+/-- The telescoping terms $`p_k (k - a) (k - b) y^{1-k}` of the finite sum of DLMF 15.10.8–15.10.10,
+for $`k = 1 + i \le m = n - 1`, and $`0` beyond. -/
 private def logLaurentTail (a b : ℂ) (m : ℕ) (y : ℂ) (i : ℕ) : ℂ :=
   if i < m then
     logLaurentCoeff a b (m + 1) (1 + i) * ((1 + i : ℕ) - a) * ((1 + i : ℕ) - b) * y ^ (-(i : ℤ))
@@ -326,8 +335,8 @@ private theorem logLaurent_term_eq_sub {a b : ℂ} {m i : ℕ} (hi : i < m)
     push_cast
     linear_combination logLaurentCoeff a b (m + 1) (1 + i) * (1 + i) * Y * him
 
-/-- The hypergeometric operator with `c = n`, multiplied by `z`, maps the finite sum of
-DLMF 15.10.8–15.10.10 to the constant `n − 1`: the sum telescopes. -/
+/-- The hypergeometric operator with $`c = n`, multiplied by $`z`, maps the finite sum of
+DLMF 15.10.8–15.10.10 to the constant $`n - 1`: the sum telescopes. -/
 private theorem logLaurent_telescope {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < n, (ascPochhammer ℂ k).eval (1 - b) ≠ 0) (y : ℂ) :
@@ -355,8 +364,8 @@ private theorem logLaurent_telescope {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
   field_simp
   ring
 
-/-- The hypergeometric operator with `c = n`, multiplied by `z`, maps the finite sum of
-DLMF 15.10.8–15.10.10 to the constant `n − 1`. -/
+/-- The hypergeometric operator with $`c = n`, multiplied by {lean}`z`, maps the finite sum of
+DLMF 15.10.8–15.10.10 to the constant $`n - 1`. -/
 private theorem mul_hypergeometricOperator_logLaurent {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < n, (ascPochhammer ℂ k).eval (1 - b) ≠ 0) {z : ℂ} (hz : z ≠ 0) :
@@ -373,13 +382,14 @@ private theorem mul_hypergeometricOperator_logLaurent {a b : ℂ} {n : ℕ} (hn 
 
 /-! ### The power series part under the hypergeometric operator -/
 
-/-- The power series part `∑ Gₖ zᵏ` of the logarithmic solutions. -/
+/-- The power series part $`\sum G_k z^k` of the logarithmic solutions. -/
 private def logSeries (G : ℕ → ℂ) (z : ℂ) : ℂ :=
   ∑' k : ℕ, G k * z ^ k
 
-/-- The two-term recurrence `(k + 1) (k + n) Gₖ₊₁ − (k + a) (k + b) Gₖ =
-(2k + a + b) fₖ − (2k + n + 1) fₖ₊₁` of the power series coefficients of a logarithmic solution,
-where `fₖ` are the Gauss coefficients of `F(a, b; n; z)`. -/
+/-- The two-term recurrence
+$`(k + 1) (k + n) G_{k+1} - (k + a) (k + b) G_k = (2k + a + b) f_k - (2k + n + 1) f_{k+1}` of the
+power series coefficients of a logarithmic solution, where $`f_k` are the Gauss coefficients of
+$`F(a, b; n; z)`. -/
 private def LogCoeffRecurrence (a b : ℂ) (n : ℕ) (G : ℕ → ℂ) : Prop :=
   ∀ k : ℕ, (k + 1) * (k + n) * G (k + 1) - (k + a) * (k + b) * G k =
     (2 * k + a + b) * ordinaryHypergeometricCoefficient a b (n : ℂ) k -
@@ -395,15 +405,15 @@ private theorem LogCoeffRecurrence.symm {a b : ℂ} {n : ℕ} {G : ℕ → ℂ}
   rw [hs, hs]
   linear_combination h k
 
-/-- A power series of radius at least `1` is the sum of its coefficient series on the unit
+/-- A power series of radius at least $`1` is the sum of its coefficient series on the unit
 disk. -/
 private theorem hasFPowerSeriesOnBall_logSeries {G : ℕ → ℂ} (hG : 1 ≤ (ofScalars ℂ G).radius) :
     HasFPowerSeriesOnBall (logSeries G) (ofScalars ℂ G) 0 1 :=
   TauCeti.hasFPowerSeriesOnBall_tsum_mul_pow _ zero_lt_one hG
 
-/-- The hypergeometric operator with `c = n`, multiplied by `z`, maps a power series whose
-coefficients satisfy `LogCoeffRecurrence` to `z ((a + b) F − 2 (1 − z) F′) − (n − 1) (F − 1)`
-with `F = F(a, b; n; ·)`, on the unit disk. -/
+/-- The hypergeometric operator with $`c = n`, multiplied by {lean}`z`, maps a power series whose
+coefficients satisfy {name}`LogCoeffRecurrence` to $`z ((a + b) F - 2 (1 - z) F') - (n - 1) (F - 1)`
+with $`F = F(a, b; n; \cdot)`, on the unit disk. -/
 private theorem mul_hypergeometricOperator_logSeries {a b : ℂ} {n : ℕ} {G : ℕ → ℂ}
     (hG : 1 ≤ (ofScalars ℂ G).radius) (hrec : LogCoeffRecurrence a b n G) {z : ℂ}
     (hz : ‖z‖ < 1) :
@@ -452,8 +462,8 @@ private theorem mul_hypergeometricOperator_logSeries {a b : ℂ} {n : ℕ} {G : 
 
 /-! ### The equation -/
 
-/-- The logarithmic solution `F(a, b; n; z) ln z − P(z) + ∑ Gₖ zᵏ` with power series
-coefficients `G`. -/
+/-- The logarithmic solution $`F(a, b; n; z) \ln z - P(z) + \sum G_k z^k` with power series
+coefficients {lean}`G`. -/
 private def logSolution (a b : ℂ) (n : ℕ) (G : ℕ → ℂ) (z : ℂ) : ℂ :=
   ordinaryHypergeometric a b (n : ℂ) z * log z - logLaurent a b n z + logSeries G z
 
@@ -477,8 +487,8 @@ private theorem differentiableOn_logSolution {a b : ℂ} {n : ℕ} {G : ℕ → 
   fun _ hz ↦ (hasDerivAt_logSolution hG hz.1
     (mem_ball_zero_iff.mp hz.2)).differentiableAt.differentiableWithinAt
 
-/-- A logarithmic solution whose power series coefficients satisfy `LogCoeffRecurrence` solves
-the hypergeometric equation with `c = n` on the slit unit disk. -/
+/-- A logarithmic solution whose power series coefficients satisfy {name}`LogCoeffRecurrence` solves
+the hypergeometric equation with $`c = n` on the slit unit disk. -/
 private theorem logSolution_ode {a b : ℂ} {n : ℕ} {G : ℕ → ℂ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < n, (ascPochhammer ℂ k).eval (1 - b) ≠ 0)
@@ -521,7 +531,7 @@ private theorem logSolution_ode {a b : ℂ} {n : ℕ} {G : ℕ → ℂ} (hn : n 
 
 /-! ### The Wronskian -/
 
-/-- The finite sum of DLMF 15.10.8–15.10.10 times `zⁿ` is a polynomial. -/
+/-- The finite sum of DLMF 15.10.8–15.10.10 times $`z^n` is a polynomial. -/
 private theorem pow_mul_logLaurent (a b : ℂ) (n : ℕ) {z : ℂ} (hz : z ≠ 0) :
     z ^ n * logLaurent a b n z =
       ∑ k ∈ Ico 1 n, logLaurentCoeff a b n k * (-1) ^ k * z ^ (n - k) := by
@@ -529,7 +539,7 @@ private theorem pow_mul_logLaurent (a b : ℂ) (n : ℕ) {z : ℂ} (hz : z ≠ 0
   refine sum_congr rfl fun k hk ↦ ?_
   rw [mul_left_comm, TauCeti.pow_mul_neg_zpow_neg (mem_Ico.mp hk).2.le hz, mul_assoc]
 
-/-- The derivative of the finite sum of DLMF 15.10.8–15.10.10 times `zⁿ` is a polynomial. -/
+/-- The derivative of the finite sum of DLMF 15.10.8–15.10.10 times $`z^n` is a polynomial. -/
 private theorem pow_mul_deriv_logLaurent (a b : ℂ) (n : ℕ) {z : ℂ} (hz : z ≠ 0) :
     z ^ n * deriv (logLaurent a b n) z =
       ∑ k ∈ Ico 1 n, logLaurentCoeff a b n k * k * (-1) ^ (k + 1) * z ^ (n - (k + 1)) := by
@@ -540,8 +550,8 @@ private theorem pow_mul_deriv_logLaurent (a b : ℂ) (n : ℕ) {z : ℂ} (hz : z
   push_cast at h ⊢
   linear_combination logLaurentCoeff a b n k * k * h
 
-/-- `zⁿ` times the Wronskian of `F(a, b; n; ·)` and a logarithmic solution, in a form that is
-continuous on the whole unit disk: the logarithms cancel, and `zⁿ` times the finite sum and its
+/-- $`z^n` times the Wronskian of $`F(a, b; n; \cdot)` and a logarithmic solution, in a form that is
+continuous on the whole unit disk: the logarithms cancel, and $`z^n` times the finite sum and its
 derivative are polynomials. -/
 private def logWronskianFactor (a b : ℂ) (n : ℕ) (G : ℕ → ℂ) (w : ℂ) : ℂ :=
   w ^ (n - 1) * ordinaryHypergeometric a b (n : ℂ) w ^ 2 -
@@ -578,8 +588,9 @@ private theorem continuousAt_logWronskianFactor {a b : ℂ} {n : ℕ} {G : ℕ �
       ((continuous_pow _).continuousAt.mul ((hF.continuousAt.mul hg.deriv.continuousAt).sub
         (hF.deriv.continuousAt.mul hg.continuousAt)))
 
-/-- At `0`, only the leading term `(n − 1) pₙ₋₁ (−z)^{−n}` of the derivative of the finite sum
-contributes to `zⁿ` times the Wronskian, and for `n = 1` only the term `F²/z` of the logarithm. -/
+/-- At $`0`, only the leading term $`(n - 1) p_{n-1} (-z)^{-n}` of the derivative of the finite sum
+contributes to $`z^n` times the Wronskian, and for $`n = 1` only the term $`F^2/z` of the logarithm.
+-/
 private theorem logWronskianFactor_zero {a b : ℂ} {n : ℕ} (G : ℕ → ℂ) (hn : n ≠ 0) :
     logWronskianFactor a b n G 0 = (-1) ^ (n - 1) * ((n - 1)! : ℂ) ^ 2 /
       ((ascPochhammer ℂ (n - 1)).eval (1 - a) * (ascPochhammer ℂ (n - 1)).eval (1 - b)) := by
@@ -602,9 +613,10 @@ private theorem logWronskianFactor_zero {a b : ℂ} {n : ℕ} (G : ℕ → ℂ) 
   field_simp
   ring
 
-/-- The Wronskian of `F(a, b; n; ·)` and a logarithmic solution whose power series coefficients
-satisfy `LogCoeffRecurrence` is
-`(−1)ⁿ⁻¹ ((n − 1)!)² / ((1 − a)ₙ₋₁ (1 − b)ₙ₋₁) z^{−n} (1 − z)^{n−a−b−1}` on the slit unit disk. -/
+/-- The Wronskian of $`F(a, b; n; \cdot)` and a logarithmic solution whose power series coefficients
+satisfy {name}`LogCoeffRecurrence` is
+$`(-1)^{n-1} ((n - 1)!)^2 / ((1 - a)_{n-1} (1 - b)_{n-1}) z^{-n} (1 - z)^{n-a-b-1}` on the slit unit
+disk. -/
 private theorem wronskian_logSolution {a b : ℂ} {n : ℕ} {G : ℕ → ℂ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < n, (ascPochhammer ℂ k).eval (1 - b) ≠ 0)
@@ -657,8 +669,8 @@ private theorem wronskian_logSolution {a b : ℂ} {n : ℕ} {G : ℕ → ℂ} (h
     simpa using tendsto_nhds_unique (hlim₁.congr' hev) hlim₂
   rw [hC z ⟨hz, mem_ball_zero_iff.mpr hz₁⟩, ← hK0, logWronskianFactor_zero G hn]
 
-/-- The constant `(−1)ⁿ⁻¹ ((n − 1)!)² / ((1 − a)ₙ₋₁ (1 − b)ₙ₋₁)` of the Wronskian does not
-vanish. -/
+/-- The constant $`(-1)^{n-1} ((n - 1)!)^2 / ((1 - a)_{n-1} (1 - b)_{n-1})` of the Wronskian does
+not vanish. -/
 private theorem wronskianConst_ne_zero {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
     (hB : ∀ k < n, (ascPochhammer ℂ k).eval (1 - b) ≠ 0) :
@@ -668,7 +680,7 @@ private theorem wronskianConst_ne_zero {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
   exact div_ne_zero (mul_ne_zero (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ hf))
     (mul_ne_zero (hA _ (by omega)) (hB _ (by omega)))
 
-/-- The Wronskian of `F(a, b; n; ·)` and a logarithmic solution has no zero on the slit unit
+/-- The Wronskian of $`F(a, b; n; \cdot)` and a logarithmic solution has no zero on the slit unit
 disk. -/
 private theorem wronskian_logSolution_ne_zero {a b : ℂ} {n : ℕ} {G : ℕ → ℂ} (hn : n ≠ 0)
     (hA : ∀ k < n, (ascPochhammer ℂ k).eval (1 - a) ≠ 0)
@@ -684,26 +696,26 @@ private theorem wronskian_logSolution_ne_zero {a b : ℂ} {n : ℕ} {G : ℕ →
 
 /-! ### The power series coefficients -/
 
-/-- The coefficient `fₖ (αₖ + βₖ − ψ(1 + k) − ψ(n + k))` of the power series of
-DLMF 15.10.8–15.10.10, where `fₖ` is the Gauss coefficient and `α`, `β` are the digamma values
-attached to `a` and `b`. -/
+/-- The coefficient $`f_k (\alpha_k + \beta_k - \psi(1 + k) - \psi(n + k))` of the power series of
+DLMF 15.10.8–15.10.10, where $`f_k` is the Gauss coefficient and {lean}`α`, {lean}`β` are the
+digamma values attached to {lean}`a` and {lean}`b`. -/
 private def bracketCoeff (a b : ℂ) (n : ℕ) (α β : ℕ → ℂ) (k : ℕ) : ℂ :=
   ordinaryHypergeometricCoefficient a b (n : ℂ) k * (α k + β k - digamma (1 + k) - digamma (n + k))
 
-/-- `n + k ≠ 0` in `ℂ` for natural numbers `n ≠ 0` and `k`. -/
+/-- $`n + k \ne 0` in $`\mathbb{C}` for natural numbers $`n \ne 0` and {lean}`k`. -/
 private theorem natCast_add_natCast_ne_zero {n : ℕ} (hn : n ≠ 0) (k : ℕ) : (n : ℂ) + k ≠ 0 := by
   norm_cast
   omega
 
-/-- The digamma recurrence `ψ(x + k + 1) = ψ(x + k) + 1/(x + k)` along `x + k`, for
-`x ∉ {0, −1, −2, …}`. -/
+/-- The digamma recurrence $`\psi(x + k + 1) = \psi(x + k) + 1/(x + k)` along $`x + k`, for
+$`x \notin \{0, -1, -2, \ldots\}`. -/
 private theorem digamma_add_natCast_succ {x : ℂ} (hx : ∀ m : ℕ, x ≠ -m) (k : ℕ) :
     digamma (x + (k + 1 : ℕ)) = digamma (x + k) + (x + k)⁻¹ := by
   rw [Nat.cast_succ, ← add_assoc, digamma_apply_add_one _ (TauCeti.add_natCast_ne_neg_natCast hx k)]
 
-/-- The coefficient identity behind DLMF 15.10.8–15.10.10: if `αₖ₊₁ = αₖ + 1/(a + k)` and
-`βₖ₊₁ = βₖ + 1/(b + k)`, the coefficients `bracketCoeff a b n α β` satisfy the recurrence of
-`LogCoeffRecurrence` at `k`. -/
+/-- The coefficient identity behind DLMF 15.10.8–15.10.10: if $`\alpha_{k+1} = \alpha_k + 1/(a + k)`
+and $`\beta_{k+1} = \beta_k + 1/(b + k)`, the coefficients {lean}`bracketCoeff a b n α β` satisfy
+the recurrence of {name}`LogCoeffRecurrence` at {lean}`k`. -/
 private theorem bracketCoeff_recurrence {a b : ℂ} {n k : ℕ} (hn : n ≠ 0) {α β : ℕ → ℂ}
     (hak : a + k ≠ 0) (hbk : b + k ≠ 0) (hα : α (k + 1) = α k + (a + k)⁻¹)
     (hβ : β (k + 1) = β k + (b + k)⁻¹) :
@@ -725,12 +737,12 @@ private theorem bracketCoeff_recurrence {a b : ℂ} {n k : ℕ} (hn : n ≠ 0) {
   field_simp
   ring
 
-/-- `−p + k` vanishes only at `k = p`. -/
+/-- $`-p + k` vanishes only at $`k = p`. -/
 private theorem neg_natCast_add_natCast_ne_zero {p k : ℕ} (hk : k ≠ p) : -(p : ℂ) + k ≠ 0 :=
   fun h ↦ hk (by exact_mod_cast (by linear_combination h : (k : ℂ) = p))
 
-/-- The recurrence `ψ(1 + m − (k + 1)) = ψ(1 + m − k) + 1/(−m + k)` for `k < m`, which lets
-`ψ(1 + m − k)` replace `ψ(a + k)` at `a = −m` in DLMF 15.10.9 and 15.10.10. -/
+/-- The recurrence $`\psi(1 + m - (k + 1)) = \psi(1 + m - k) + 1/(-m + k)` for $`k < m`, which lets
+$`\psi(1 + m - k)` replace $`\psi(a + k)` at $`a = -m` in DLMF 15.10.9 and 15.10.10. -/
 private theorem digamma_one_add_sub_succ {m k : ℕ} (hk : k < m) :
     digamma (1 + ((m - (k + 1) : ℕ) : ℂ)) = digamma (1 + ((m - k : ℕ) : ℂ)) + (-(m : ℂ) + k)⁻¹ := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_lt hk
@@ -743,13 +755,13 @@ private theorem digamma_one_add_sub_succ {m k : ℕ} (hk : k < m) :
     show -((k : ℂ) + j + 1) + k = -(1 + j) by ring, inv_neg]
   ring
 
-/-- The coefficient `(−1)ᵖ p! (k − 1 − p)! (c)ₖ / ((n)ₖ k!)` of the power series of
-DLMF 15.10.9 and 15.10.10 beyond `k = p`. -/
+/-- The coefficient $`(-1)^p p! (k - 1 - p)! (c)_k / ((n)_k k!)` of the power series of
+DLMF 15.10.9 and 15.10.10 beyond $`k = p`. -/
 private def tailCoeff (p : ℕ) (c : ℂ) (n k : ℕ) : ℂ :=
   (-1) ^ p * p ! * (k - 1 - p)! * (ascPochhammer ℂ k).eval c /
     ((ascPochhammer ℂ k).eval (n : ℂ) * k !)
 
-/-- The two-term recurrence of `tailCoeff` beyond `k = p`. -/
+/-- The two-term recurrence of {name}`tailCoeff` beyond $`k = p`. -/
 private theorem tailCoeff_succ {p k n : ℕ} (c : ℂ) (hn : n ≠ 0) (hpk : p < k) :
     (k + 1) * (k + n) * tailCoeff p c n (k + 1) = (k + -(p : ℂ)) * (k + c) * tailCoeff p c n k := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_lt hpk
@@ -766,8 +778,8 @@ private theorem tailCoeff_succ {p k n : ℕ} (c : ℂ) (hn : n ≠ 0) (hpk : p <
   field_simp
   ring
 
-/-- At `k = p`, where `(k + a) = 0` for `a = −p`, `tailCoeff` continues the Gauss coefficient of
-`F(−p, c; n; z)`. -/
+/-- At $`k = p`, where $`(k + a) = 0` for $`a = -p`, {name}`tailCoeff` continues the Gauss
+coefficient of $`F(-p, c; n; z)`. -/
 private theorem tailCoeff_boundary {p n : ℕ} (c : ℂ) (hn : n ≠ 0) :
     (p + 1) * (p + n) * tailCoeff p c n (p + 1) =
       (p + c) * ordinaryHypergeometricCoefficient (-p : ℂ) c (n : ℂ) p := by
@@ -783,9 +795,9 @@ private theorem tailCoeff_boundary {p n : ℕ} (c : ℂ) (hn : n ≠ 0) :
   field_simp
   ring
 
-/-- Power series coefficients that follow `H` up to `k = p` and `tailCoeff` beyond satisfy the
-recurrence of a logarithmic solution for `a = −p` and `b = c`, as soon as `H` satisfies it below
-`p`. -/
+/-- Power series coefficients that follow {lean}`H` up to $`k = p` and {name}`tailCoeff` beyond
+satisfy the recurrence of a logarithmic solution for $`a = -p` and $`b = c`, as soon as {lean}`H`
+satisfies it below {lean}`p`. -/
 private theorem logCoeffRecurrence_ite {c : ℂ} {n p : ℕ} (hn : n ≠ 0) {H : ℕ → ℂ}
     (hH : ∀ k < p, (k + 1) * (k + n) * H (k + 1) - (k + -(p : ℂ)) * (k + c) * H k =
       (2 * k + -(p : ℂ) + c) * ordinaryHypergeometricCoefficient (-p : ℂ) c (n : ℂ) k -
@@ -803,7 +815,8 @@ private theorem logCoeffRecurrence_ite {c : ℂ} {n p : ℕ} (hn : n ≠ 0) {H :
   · rw [ite_eq_right (by omega), ite_eq_right (by omega), hf k hk, hf (k + 1) (by omega)]
     linear_combination tailCoeff_succ c hn hk
 
-/-- `tailCoeff p c n k` is at most the Gauss coefficient of `F(c, 1; n; z)` in norm, for `k > p`. -/
+/-- {lean}`tailCoeff p c n k` is at most the Gauss coefficient of $`F(c, 1; n; z)` in norm, for
+$`k > p`. -/
 private theorem norm_tailCoeff_le {p k : ℕ} (c : ℂ) (n : ℕ) (hpk : p < k) :
     ‖tailCoeff p c n k‖ ≤ ‖ordinaryHypergeometricCoefficient c 1 (n : ℂ) k‖ := by
   have hk : ((k ! : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
@@ -823,8 +836,8 @@ private theorem norm_tailCoeff_le {p k : ℕ} (c : ℂ) (n : ℕ) (hpk : p < k) 
 
 /-! ### DLMF 15.10.8 -/
 
-/-- The hypothesis `a ∉ {n − 1, n − 2, …}` of DLMF 15.10.8 excludes the poles of `ψ` at
-`a ∈ {0, −1, −2, …}`. -/
+/-- The hypothesis $`a \notin \{n - 1, n - 2, \ldots\}` of DLMF 15.10.8 excludes the poles of
+$`\psi` at $`a \in \{0, -1, -2, \ldots\}`. -/
 private theorem ne_neg_natCast_of_forall_lt {a : ℂ} {n : ℕ} (hn : n ≠ 0)
     (ha : ∀ k : ℤ, k < n → a ≠ k) (m : ℕ) : a ≠ -m :=
   fun h ↦ ha (-m) (by omega) (by push_cast; exact h)
@@ -839,7 +852,7 @@ private theorem hypergeometricLogSolution_eq (a b : ℂ) (n : ℕ) :
   simp only [hypergeometricLogSolution_def, logSolution, logLaurent, logLaurentCoeff, logSeries,
     logSeriesCoeff, bracketCoeff, mul_assoc]
 
-/-- The bracket of DLMF 15.10.8 grows at most linearly in `k`. -/
+/-- The bracket of DLMF 15.10.8 grows at most linearly in $`k`. -/
 private theorem exists_norm_digammaBracket_le {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (ha : ∀ m : ℕ, a ≠ -m) (hb : ∀ m : ℕ, b ≠ -m) :
     ∃ A B : ℝ, ∀ k : ℕ,
@@ -859,7 +872,7 @@ private theorem exists_norm_digammaBracket_le {a b : ℂ} {n : ℕ} (hn : n ≠ 
   have := h₄ k
   linarith
 
-/-- The power series part of DLMF 15.10.8 has radius of convergence at least `1`. -/
+/-- The power series part of DLMF 15.10.8 has radius of convergence at least $`1`. -/
 private theorem one_le_radius_logSeriesCoeff {a b : ℂ} {n : ℕ} (hn : n ≠ 0) (ha : ∀ m : ℕ, a ≠ -m)
     (hb : ∀ m : ℕ, b ≠ -m) : 1 ≤ (ofScalars ℂ (logSeriesCoeff a b n)).radius := by
   obtain ⟨A, B, hAB⟩ := exists_norm_digammaBracket_le hn ha hb
@@ -893,18 +906,18 @@ private theorem logCoeffRecurrence_logSeriesCoeff {a b : ℂ} {n : ℕ} (hn : n 
     (fun h ↦ hb k (by linear_combination h)) (digamma_add_natCast_succ ha k)
     (digamma_add_natCast_succ hb k)
 
-/-- The function `Complex.hypergeometricLogSolution a b n` of DLMF 15.10.8 is holomorphic on the
-slit unit disk, for `n ≠ 0` and `a, b ∉ {0, −1, −2, …}`. -/
+/-- The function {lean}`Complex.hypergeometricLogSolution a b n` of DLMF 15.10.8 is holomorphic on
+the slit unit disk, for $`n \ne 0` and $`a, b \notin \{0, -1, -2, \ldots\}`. -/
 theorem differentiableOn_hypergeometricLogSolution {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (ha : ∀ m : ℕ, a ≠ -m) (hb : ∀ m : ℕ, b ≠ -m) :
     DifferentiableOn ℂ (hypergeometricLogSolution a b n) (slitPlane ∩ Metric.ball 0 1) := by
   rw [hypergeometricLogSolution_eq]
   exact differentiableOn_logSolution (one_le_radius_logSeriesCoeff hn ha hb)
 
-/-- **The logarithmic solution at `0`** (DLMF 15.10.8): for `c = n ∈ {1, 2, …}` and
-`a, b ∉ {n − 1, n − 2, …}`, the function `w = Complex.hypergeometricLogSolution a b n` satisfies
-the hypergeometric equation `z (1 − z) w'' + (n − (a + b + 1) z) w′ − a b w = 0` on the slit unit
-disk. -/
+/-- *The logarithmic solution at $`0`* (DLMF 15.10.8): for $`c = n \in \{1, 2, \ldots\}` and
+$`a, b \notin \{n - 1, n - 2, \ldots\}`, the function
+{forward_lean}`w = Complex.hypergeometricLogSolution a b n` satisfies the hypergeometric equation
+$`z (1 - z) w'' + (n - (a + b + 1) z) w' - a b w = 0` on the slit unit disk. -/
 theorem hypergeometricLogSolution_ode {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (ha : ∀ k : ℤ, k < n → a ≠ k) (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ} (hz : z ∈ slitPlane)
     (hz₁ : ‖z‖ < 1) :
@@ -918,10 +931,11 @@ theorem hypergeometricLogSolution_ode {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (fun _ hk ↦ ascPochhammer_eval_one_sub_ne_zero_of_lt hb hk)
     (one_le_radius_logSeriesCoeff hn ha' hb') (logCoeffRecurrence_logSeriesCoeff hn ha' hb') hz hz₁
 
-/-- **The Wronskian of the pair at `0` for `c = n`** (DLMF 15.10.1 and 15.10.8): for
-`n ∈ {1, 2, …}` and `a, b ∉ {n − 1, n − 2, …}`, on the slit unit disk,
-`𝒲{F(a, b; n; z), w(z)} = (−1)ⁿ⁻¹ ((n − 1)!)² / ((1 − a)ₙ₋₁ (1 − b)ₙ₋₁) z^{−n} (1 − z)^{n−a−b−1}`,
-where `w = Complex.hypergeometricLogSolution a b n` is the logarithmic solution of DLMF 15.10.8. -/
+/-- *The Wronskian of the pair at $`0` for $`c = n`* (DLMF 15.10.1 and 15.10.8): for
+$`n \in \{1, 2, \ldots\}` and $`a, b \notin \{n - 1, n - 2, \ldots\}`, on the slit unit disk,
+$`\mathcal{W}\{F(a, b; n; z), w(z)\} = (-1)^{n-1} ((n - 1)!)^2 / ((1 - a)_{n-1} (1 - b)_{n-1}) z^{-n} (1 - z)^{n-a-b-1}`,
+where {forward_lean}`w = Complex.hypergeometricLogSolution a b n` is the logarithmic solution of
+DLMF 15.10.8. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolution {a b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (ha : ∀ k : ℤ, k < n → a ≠ k) (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ} (hz : z ∈ slitPlane)
     (hz₁ : ‖z‖ < 1) :
@@ -938,7 +952,7 @@ theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolution {a b : ℂ} {
     (fun _ hk ↦ ascPochhammer_eval_one_sub_ne_zero_of_lt hb hk)
     (one_le_radius_logSeriesCoeff hn ha' hb') (logCoeffRecurrence_logSeriesCoeff hn ha' hb') hz hz₁
 
-/-- The Wronskian of `F(a, b; n; z)` and the logarithmic solution of DLMF 15.10.8 has no zero on
+/-- The Wronskian of $`F(a, b; n; z)` and the logarithmic solution of DLMF 15.10.8 has no zero on
 the slit unit disk, so the two form a fundamental pair of solutions of 15.10.1 there. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolution_ne_zero {a b : ℂ} {n : ℕ}
     (hn : n ≠ 0) (ha : ∀ k : ℤ, k < n → a ≠ k) (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ}
@@ -967,8 +981,8 @@ private theorem hypergeometricLogSolutionNegNat_eq (m : ℕ) (b : ℂ) (n : ℕ)
   simp only [hypergeometricLogSolutionNegNat_def, logSolution, logLaurent, logLaurentCoeff,
     logSeries, negNatLogCoeff, bracketCoeff, tailCoeff, show (1 : ℂ) - -(m : ℂ) = m + 1 by ring]
 
-/-- The power series part of DLMF 15.10.9 has radius of convergence at least `1`: beyond `k = m`
-its coefficients are bounded by those of `F(b, 1; n; z)`. -/
+/-- The power series part of DLMF 15.10.9 has radius of convergence at least $`1`: beyond $`k = m`
+its coefficients are bounded by those of $`F(b, 1; n; z)`. -/
 private theorem one_le_radius_negNatLogCoeff (m : ℕ) (b : ℂ) (n : ℕ) :
     1 ≤ (ofScalars ℂ (negNatLogCoeff m b n)).radius := by
   refine le_radius_ofScalars_of_summable _ fun z _ hz ↦ ?_
@@ -988,7 +1002,8 @@ private theorem logCoeffRecurrence_negNatLogCoeff {m : ℕ} {b : ℂ} {n : ℕ} 
     (neg_natCast_add_natCast_ne_zero hk.ne) (fun h ↦ hb k (by linear_combination h))
     (digamma_one_add_sub_succ hk) (digamma_add_natCast_succ hb k)
 
-/-- The Pochhammer hypotheses of the finite sum hold for `a = −m` and `b ∉ {n − 1, n − 2, …}`. -/
+/-- The Pochhammer hypotheses of the finite sum hold for $`a = -m` and
+$`b \notin \{n - 1, n - 2, \ldots\}`. -/
 private theorem negNat_pochhammer_ne_zero {m : ℕ} {b : ℂ} {n : ℕ}
     (hb : ∀ k : ℤ, k < n → b ≠ k) :
     (∀ k < n, (ascPochhammer ℂ k).eval (1 - -(m : ℂ)) ≠ 0) ∧
@@ -996,17 +1011,18 @@ private theorem negNat_pochhammer_ne_zero {m : ℕ} {b : ℂ} {n : ℕ}
   ⟨fun k _ ↦ ascPochhammer_eval_one_sub_neg_natCast_ne_zero m k,
     fun _ hk ↦ ascPochhammer_eval_one_sub_ne_zero_of_lt hb hk⟩
 
-/-- The function `Complex.hypergeometricLogSolutionNegNat m b n` of DLMF 15.10.9 is holomorphic
-on the slit unit disk. -/
+/-- The function {lean}`Complex.hypergeometricLogSolutionNegNat m b n` of DLMF 15.10.9 is
+holomorphic on the slit unit disk. -/
 theorem differentiableOn_hypergeometricLogSolutionNegNat (m : ℕ) (b : ℂ) (n : ℕ) :
     DifferentiableOn ℂ (hypergeometricLogSolutionNegNat m b n) (slitPlane ∩ Metric.ball 0 1) := by
   rw [hypergeometricLogSolutionNegNat_eq]
   exact differentiableOn_logSolution (one_le_radius_negNatLogCoeff m b n)
 
-/-- **The logarithmic solution at `0` for `a = −m`** (DLMF 15.10.9): for `c = n ∈ {1, 2, …}`,
-`a = −m` with `m ∈ ℕ` and `b ∉ {n − 1, n − 2, …}`, the function
-`w = Complex.hypergeometricLogSolutionNegNat m b n` satisfies the hypergeometric equation
-`z (1 − z) w'' + (n − (−m + b + 1) z) w′ − (−m) b w = 0` on the slit unit disk. -/
+/-- *The logarithmic solution at $`0` for $`a = -m`* (DLMF 15.10.9): for
+$`c = n \in \{1, 2, \ldots\}`, $`a = -m` with $`m \in \mathbb{N}` and
+$`b \notin \{n - 1, n - 2, \ldots\}`, the function
+{forward_lean}`w = Complex.hypergeometricLogSolutionNegNat m b n` satisfies the hypergeometric
+equation $`z (1 - z) w'' + (n - (-m + b + 1) z) w' - (-m) b w = 0` on the slit unit disk. -/
 theorem hypergeometricLogSolutionNegNat_ode {m : ℕ} {b : ℂ} {n : ℕ} (hn : n ≠ 0)
     (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ} (hz : z ∈ slitPlane) (hz₁ : ‖z‖ < 1) :
     z * (1 - z) * deriv^[2] (hypergeometricLogSolutionNegNat m b n) z +
@@ -1017,11 +1033,12 @@ theorem hypergeometricLogSolutionNegNat_ode {m : ℕ} {b : ℂ} {n : ℕ} (hn : 
   exact logSolution_ode hn hA hB (one_le_radius_negNatLogCoeff m b n)
     (logCoeffRecurrence_negNatLogCoeff hn (ne_neg_natCast_of_forall_lt hn hb)) hz hz₁
 
-/-- **The Wronskian of the pair at `0` for `c = n` and `a = −m`** (DLMF 15.10.1 and 15.10.9): for
-`n ∈ {1, 2, …}`, `m ∈ ℕ` and `b ∉ {n − 1, n − 2, …}`, on the slit unit disk,
-`𝒲{F(−m, b; n; z), w(z)} = (−1)ⁿ⁻¹ ((n − 1)!)² / ((m + 1)ₙ₋₁ (1 − b)ₙ₋₁) z^{−n} (1 − z)^{n+m−b−1}`,
-where `w = Complex.hypergeometricLogSolutionNegNat m b n` is the logarithmic solution of
-DLMF 15.10.9. -/
+/-- *The Wronskian of the pair at $`0` for $`c = n` and $`a = -m`* (DLMF 15.10.1 and 15.10.9): for
+$`n \in \{1, 2, \ldots\}`, $`m \in \mathbb{N}` and $`b \notin \{n - 1, n - 2, \ldots\}`, on the slit
+unit disk,
+$`\mathcal{W}\{F(-m, b; n; z), w(z)\} = (-1)^{n-1} ((n - 1)!)^2 / ((m + 1)_{n-1} (1 - b)_{n-1}) z^{-n} (1 - z)^{n+m-b-1}`,
+where {forward_lean}`w = Complex.hypergeometricLogSolutionNegNat m b n` is the logarithmic solution
+of DLMF 15.10.9. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNat {m : ℕ} {b : ℂ} {n : ℕ}
     (hn : n ≠ 0) (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ} (hz : z ∈ slitPlane) (hz₁ : ‖z‖ < 1) :
     ordinaryHypergeometric (-m : ℂ) b (n : ℂ) z * deriv (hypergeometricLogSolutionNegNat m b n) z -
@@ -1037,7 +1054,7 @@ theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNat {m : �
     show (1 : ℂ) - -(m : ℂ) = m + 1 by ring,
     show (n : ℂ) - -(m : ℂ) - b - 1 = n + m - b - 1 by ring]
 
-/-- The Wronskian of `F(−m, b; n; z)` and the logarithmic solution of DLMF 15.10.9 has no zero on
+/-- The Wronskian of $`F(-m, b; n; z)` and the logarithmic solution of DLMF 15.10.9 has no zero on
 the slit unit disk, so the two form a fundamental pair of solutions of 15.10.1 there. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNat_ne_zero {m : ℕ} {b : ℂ}
     {n : ℕ} (hn : n ≠ 0) (hb : ∀ k : ℤ, k < n → b ≠ k) {z : ℂ} (hz : z ∈ slitPlane)
@@ -1052,8 +1069,9 @@ theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNat_ne_zero
 
 /-! ### DLMF 15.10.10 -/
 
-/-- The coefficients of the power series part of DLMF 15.10.10, with the roles of `a = −m` and
-`b = −ℓ` exchanged so that the coefficients follow `tailCoeff ℓ (−m) n` beyond `k = ℓ`. -/
+/-- The coefficients of the power series part of DLMF 15.10.10, with the roles of $`a = -m` and
+$`b = -\mathcal{l}` exchanged so that the coefficients follow {lean}`tailCoeff ℓ (-m : ℂ) n` beyond
+$`k = \mathcal{l}`. -/
 private def negNatNegNatLogCoeff (m ℓ n k : ℕ) : ℂ :=
   if k ≤ ℓ then
     bracketCoeff (-ℓ : ℂ) (-m : ℂ) n (fun k ↦ digamma (1 + (ℓ - k : ℕ)))
@@ -1065,7 +1083,7 @@ private theorem negNatNegNatLogCoeff_eq_zero {m ℓ n k : ℕ} (hℓm : ℓ ≤ 
   rw [negNatNegNatLogCoeff, ite_eq_right (by omega)]
   simp [tailCoeff, ascPochhammer_eval_neg_natCast_of_lt hk]
 
-/-- The power series part of DLMF 15.10.10 is a polynomial of degree at most `m`. -/
+/-- The power series part of DLMF 15.10.10 is a polynomial of degree at most {lean}`m`. -/
 private theorem logSeries_negNatNegNatLogCoeff {m ℓ n : ℕ} (hℓm : ℓ ≤ m) (z : ℂ) :
     logSeries (negNatNegNatLogCoeff m ℓ n) z =
       ∑ k ∈ range (m + 1), negNatNegNatLogCoeff m ℓ n k * z ^ k :=
@@ -1095,7 +1113,7 @@ private theorem hypergeometricLogSolutionNegNatNegNat_eq {m ℓ n : ℕ} (hℓm 
     show (1 : ℂ) - -(ℓ : ℂ) = ℓ + 1 by ring]
   ring
 
-/-- The function `Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` of DLMF 15.10.10 is
+/-- The function {lean}`Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` of DLMF 15.10.10 is
 holomorphic on the slit plane: its sums are finite. -/
 theorem differentiableOn_hypergeometricLogSolutionNegNatNegNat (m ℓ n : ℕ) :
     DifferentiableOn ℂ (hypergeometricLogSolutionNegNatNegNat m ℓ n) slitPlane := by
@@ -1121,15 +1139,17 @@ private theorem logCoeffRecurrence_negNatNegNatLogCoeff {m ℓ n : ℕ} (hn : n 
     (neg_natCast_add_natCast_ne_zero hk.ne) (neg_natCast_add_natCast_ne_zero (by omega))
     (digamma_one_add_sub_succ hk) (digamma_one_add_sub_succ (hk.trans_le hℓm))).symm
 
-/-- The point `1/2` lies in the slit unit disk. -/
+/-- The point $`1/2` lies in the slit unit disk. -/
 private theorem half_mem_slitPlane_inter_ball : (2⁻¹ : ℂ) ∈ slitPlane ∩ Metric.ball 0 1 :=
   ⟨by simp, by
     rw [mem_ball_zero_iff, norm_inv, Complex.norm_ofNat]; norm_num⟩
 
-/-- **The logarithmic solution at `0` for `a = −m`, `b = −ℓ`** (DLMF 15.10.10): for
-`c = n ∈ {1, 2, …}`, `a = −m` and `b = −ℓ` with `ℓ ≤ m`, the function
-`w = Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` satisfies the hypergeometric equation
-`z (1 − z) w'' + (n − (−m − ℓ + 1) z) w′ − (−m) (−ℓ) w = 0` on the slit plane. -/
+/-- *The logarithmic solution at $`0` for $`a = -m`, $`b = -\mathcal{l}`* (DLMF 15.10.10): for
+$`c = n \in \{1, 2, \ldots\}`, $`a = -m` and $`b = -\mathcal{l}` with $`\mathcal{l} \le m`, the
+function {forward_lean}`w = Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` satisfies the
+hypergeometric equation
+$`z (1 - z) w'' + (n - (-m - \mathcal{l} + 1) z) w' - (-m) (-\mathcal{l}) w = 0` on the slit plane.
+-/
 theorem hypergeometricLogSolutionNegNatNegNat_ode {m ℓ n : ℕ} (hn : n ≠ 0) (hℓm : ℓ ≤ m) {z : ℂ}
     (hz : z ∈ slitPlane) :
     z * (1 - z) * deriv^[2] (hypergeometricLogSolutionNegNatNegNat m ℓ n) z +
@@ -1161,11 +1181,11 @@ theorem hypergeometricLogSolutionNegNatNegNat_ode {m ℓ n : ℕ} (hn : n ≠ 0)
     (starConvex_one_slitPlane.isPathConnected one_mem_slitPlane).isConnected.isPreconnected
     half_mem_slitPlane_inter_ball.1 hloc hz
 
-/-- **The Wronskian of the pair at `0` for `c = n`, `a = −m` and `b = −ℓ`** (DLMF 15.10.1 and
-15.10.10): for `n ∈ {1, 2, …}` and `ℓ ≤ m`, on the slit plane,
-`𝒲{F(−m, −ℓ; n; z), w(z)} = (−1)ⁿ⁻¹ ((n − 1)!)² / ((m + 1)ₙ₋₁ (ℓ + 1)ₙ₋₁) z^{−n} (1 − z)^{n+m+ℓ−1}`,
-where `w = Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` is the logarithmic solution of
-DLMF 15.10.10. The exponent `n + m + ℓ − 1` is a natural number. -/
+/-- *The Wronskian of the pair at $`0` for $`c = n`, $`a = -m` and $`b = -\mathcal{l}`* (DLMF
+15.10.1 and 15.10.10): for $`n \in \{1, 2, \ldots\}` and $`\mathcal{l} \le m`, on the slit plane,
+$`\mathcal{W}\{F(-m, -\ell; n; z), w(z)\} = (-1)^{n-1} ((n - 1)!)^2 / ((m + 1)_{n-1} (\ell + 1)_{n-1}) z^{-n} (1 - z)^{n+m+\ell-1}`,
+where {forward_lean}`w = Complex.hypergeometricLogSolutionNegNatNegNat m ℓ n` is the logarithmic
+solution of DLMF 15.10.10. The exponent $`n + m + \mathcal{l} - 1` is a natural number. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNatNegNat {m ℓ n : ℕ}
     (hn : n ≠ 0) (hℓm : ℓ ≤ m) {z : ℂ} (hz : z ∈ slitPlane) :
     ordinaryHypergeometric (-m : ℂ) (-ℓ : ℂ) (n : ℂ) z *
@@ -1210,9 +1230,9 @@ theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNatNegNat {
     (starConvex_one_slitPlane.isPathConnected one_mem_slitPlane).isConnected.isPreconnected
     half_mem_slitPlane_inter_ball.1 hloc hz
 
-/-- The Wronskian of `F(−m, −ℓ; n; z)` and the logarithmic solution of DLMF 15.10.10 has no zero
-on the slit plane away from `z = 1`, so the two form a fundamental pair of solutions of 15.10.1
-on the slit plane minus `{1}`. -/
+/-- The Wronskian of $`F(-m, -\ell; n; z)` and the logarithmic solution of DLMF 15.10.10 has no zero
+on the slit plane away from $`z = 1`, so the two form a fundamental pair of solutions of 15.10.1
+on the slit plane minus $`\{1\}`. -/
 theorem wronskian_ordinaryHypergeometric_hypergeometricLogSolutionNegNatNegNat_ne_zero
     {m ℓ n : ℕ} (hn : n ≠ 0) (hℓm : ℓ ≤ m) {z : ℂ} (hz : z ∈ slitPlane) (hz₁ : z ≠ 1) :
     ordinaryHypergeometric (-m : ℂ) (-ℓ : ℂ) (n : ℂ) z *

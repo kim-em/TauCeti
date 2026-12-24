@@ -13,23 +13,25 @@ import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Confluence of the regularized Gauss function
 
-As the real upper parameter `t` tends to infinity, the rescaled Gauss function
-`𝐅(a, t; c; z/t)` converges to the regularized Kummer function `𝐌(a, c, z)`, locally
-uniformly in `z`. Regularization allows every complex lower parameter `c`.
+As the real upper parameter $`t` tends to infinity, the rescaled Gauss function
+$`\mathbf{F}(a, t; c; z/t)` converges to the regularized Kummer function $`\mathbf{M}(a, c, z)`,
+locally uniformly in $`z`. Regularization allows every complex lower parameter $`c`.
 
-The multiplier relating the two series terms of degree `n` is
-`(t)ₙ / tⁿ = ∏_{j < n} (1 + j/t)`. It tends to one for each `n` and is nonincreasing
-for positive `t`. Thus on the disk `‖z‖ ≤ R` any fixed `T > R` gives a summable majorant
-from the Gauss series at `R/T`. Every fixed disk eventually lies in the domain of
+The multiplier relating the two series terms of degree $`n` is
+$`(t)_n / t^n = \prod_{j < n} (1 + j/t)`. It tends to one for each $`n` and is nonincreasing
+for positive $`t`. Thus on the disk $`\|z\| \le R` any fixed $`T > R` gives a summable majorant
+from the Gauss series at $`R/T`. Every fixed disk eventually lies in the domain of
 holomorphy of the rescaled functions, so all argument derivatives converge locally uniformly
-as well. Scaling the argument by a further factor of `1/t` gives the constant limit `1/Γ(c)`.
+as well. Scaling the argument by a further factor of $`1/t` gives the constant limit $`1/\Gamma(c)`.
 
 ## References
 
-* N. N. Lebedev, *Special Functions and Their Applications*, §9.9, (9.9.3).
+* N. N. Lebedev, _Special Functions and Their Applications_, §9.9, (9.9.3).
 -/
 
 public section
@@ -64,8 +66,8 @@ private theorem norm_gauss_confluence_term_le (a c : ℂ) {t T R : ℝ} {z : ℂ
     abs_of_nonneg (hpos ht'), abs_of_nonneg (hpos hT)]
   gcongr
 
-/-- The regularized Gauss functions with upper parameter `t → +∞` and argument `z/t`
-converge locally uniformly in `z` to the regularized Kummer function. -/
+/-- The regularized Gauss functions with upper parameter $`t \to +\infty` and argument $`z/t`
+converge locally uniformly in $`z` to the regularized Kummer function. -/
 theorem tendstoLocallyUniformly_regularizedGaussHGFun_div_atTop (a c : ℂ) :
     TendstoLocallyUniformly (fun (t : ℝ) (z : ℂ) ↦ regularizedGaussHGFun a t c (z / t))
       (regularizedHGFun {a} {c}) atTop := by
@@ -102,13 +104,13 @@ theorem tendstoLocallyUniformly_regularizedGaussHGFun_div_atTop (a c : ℂ) :
       tendsto_snd.eventually hz] with p hp hw n
     exact norm_gauss_confluence_term_le a c hT hp hw.le n
 
-/-- Gauss's confluence limit at any fixed complex argument, including at poles of `Γ(c)`. -/
+/-- Gauss's confluence limit at any fixed complex argument, including at poles of $`\Gamma(c)`. -/
 theorem tendsto_regularizedGaussHGFun_div_atTop (a c z : ℂ) :
     Tendsto (fun t : ℝ ↦ regularizedGaussHGFun a t c (z / t)) atTop
       (𝓝 (regularizedHGFun {a} {c} z)) :=
   (tendstoLocallyUniformly_regularizedGaussHGFun_div_atTop a c).tendsto_at z
 
-/-- With argument `z/t²`, the regularized Gauss function tends to the constant term of
+/-- With argument $`z/t^2`, the regularized Gauss function tends to the constant term of
 the Kummer series. -/
 theorem tendsto_regularizedGaussHGFun_div_sq_atTop (a c z : ℂ) :
     Tendsto (fun t : ℝ ↦ regularizedGaussHGFun a t c (z / (t : ℂ) ^ 2)) atTop

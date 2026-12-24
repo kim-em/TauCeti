@@ -13,46 +13,54 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Gaussian bounds and derivatives
 
 A polynomial weight times a real Gaussian is bounded above, and completing the square absorbs a
 linear tilt into half the Gaussian weight. This file records an explicit upper bound for
-`(1 + r) ^ m * exp (-a r²)` (the scalar estimate behind the decay of Gaussian Schwartz functions),
-the uniform bound `exp (-b u² - c u) ≤ exp (c² / (2 b)) * exp (-(b / 2) u²)` for `0 < b`,
-the linear growth `α r exp (-α r²) t ≤ exp (-α (r - t)²) - exp (-α r²)` for `α ≥ 0` and
-`0 ≤ t ≤ r`, which makes a Gaussian a barrier with a positive inward slope at a sphere,
-the cocompact decay of `t ↦ exp (c - δ * t ^ 2)`, and modulus and vertical-shift bounds for
-`z ↦ exp (δ * (z - θ) ^ 2)`, the real derivatives of `e^{∓x²/2}`, together with the complex
-derivative of `w ↦ exp (a (w - b)²)`.
+$`(1 + r)^m \exp(-a r^2)` (the scalar estimate behind the decay of Gaussian Schwartz functions),
+the uniform bound $`\exp(-b u^2 - c u) \le \exp(c^2 / (2 b)) \exp(-(b / 2) u^2)` for $`0 < b`, the
+linear growth $`\alpha r \exp (-\alpha r^2) t \le \exp (-\alpha (r - t)^2) - \exp (-\alpha r^2)` for
+$`\alpha \ge 0` and $`0 \le t \le r`, which makes a Gaussian a barrier with a positive inward slope
+at a sphere, the cocompact decay of $`t \mapsto \exp (c - \delta \cdot t^2)`, and modulus and
+vertical-shift bounds for $`z \mapsto \exp (\delta \cdot (z - \theta)^2)`, the real derivatives of
+$`e^{\mp x^2/2}`, together with the complex derivative of $`w \mapsto \exp (a (w - b)^2)`.
 
 ## Main results
 
-* `TauCeti.one_add_pow_mul_exp_neg_mul_sq_le`: an explicit upper bound for
-  `(1 + r) ^ m * exp (-a r²)`.
-* `TauCeti.abs_pow_mul_exp_neg_mul_sq_le`: the bound `√(n! / (2 a) ^ n)` for
-  `|y| ^ n * exp (-a y²)`.
-* `TauCeti.abs_pow_mul_exp_neg_pi_mul_sq_le`: an exponential majorant for a monomial times the
-  standard Gaussian.
-* `TauCeti.exp_neg_mul_sq_sub_mul_le`: uniform completing-the-square bound for
-  `exp (-b u² - c u)` when `0 < b`.
-* `TauCeti.mul_exp_neg_mul_sq_mul_le_exp_neg_mul_sub_sq_sub`: moving inward from radius `r`, the
-  Gaussian `exp (-α s²)` grows at least linearly, at rate `α r exp (-α r²)`.
-* `TauCeti.norm_exp_ofReal_mul_sub_sq`, `TauCeti.exp_mul_sq_add_mul`: modulus and
+* {forward}`TauCeti.one_add_pow_mul_exp_neg_mul_sq_le`: an explicit upper bound for
+  $`(1 + r)^m \exp(-a r^2)`.
+* {forward}`TauCeti.abs_pow_mul_exp_neg_mul_sq_le`: the bound $`\sqrt{n! / (2 a)^n}` for
+  $`|y|^n \exp(-a y^2)`.
+* {forward}`TauCeti.abs_pow_mul_exp_neg_pi_mul_sq_le`: an exponential majorant for a monomial times
+  the standard Gaussian.
+* {forward}`TauCeti.exp_neg_mul_sq_sub_mul_le`: uniform completing-the-square bound for
+  $`\exp(-b(u^2) - c(u))` when $`0 < b`.
+* {forward}`TauCeti.mul_exp_neg_mul_sq_mul_le_exp_neg_mul_sub_sq_sub`: moving inward from radius
+  $`r`, the Gaussian $`\exp(-\alpha(s^2))` grows at least linearly, at rate
+  $`\alpha r \exp(-\alpha r^2)`.
+* {forward}`TauCeti.norm_exp_ofReal_mul_sub_sq`, {forward}`TauCeti.exp_mul_sq_add_mul`: modulus and
   square-completion for complex Gaussians.
-* `TauCeti.norm_exp_ofReal_mul_sq_add_ofReal_mul_le`: the bound `exp (δ + |ω|)` for
-  `exp (δ z² + ω z)` on the closed strip `0 ≤ re z ≤ 1`.
-* `TauCeti.exp_neg_mul_intCast_sq_le`, `TauCeti.norm_exp_ofReal_mul_add_mul_I_sq_le`,
-  `TauCeti.norm_exp_ofReal_mul_add_intCast_mul_I_sq_le`,
-  `TauCeti.norm_exp_ofReal_mul_sq_mul_add_mul_I_sq_le`: vertical-shift Gaussian decay bounds.
-* `TauCeti.tendsto_exp_sub_mul_sq_cocompact`,
-  `TauCeti.tendstoUniformly_exp_ofReal_mul_add_mul_I_sq_smul`: cocompact decay and uniform damping.
-* `TauCeti.hasDerivAt_exp_neg_sq_div_two`, `TauCeti.hasDerivAt_exp_sq_div_two`: the derivatives
-  of the standard Gaussian weight `e^{-x²/2}` and of its reciprocal `e^{x²/2}`.
-* `Complex.hasDerivAt_cexp_mul_sub_sq`: the complex derivative of `w ↦ exp (a (w - b)²)`, for
-  complex `a` and `b`; Gaussian kernels such as `z ↦ exp (-(c (t - z))²)` and
-  `w ↦ exp (-(z + w)² / 2)` are the cases `a = -c²`, `b = t` and `a = -1/2`, `b = -z`.
+* {forward}`TauCeti.norm_exp_ofReal_mul_sq_add_ofReal_mul_le`: the bound $`\exp (\delta + |\omega|)`
+  for $`\exp(\delta(z^2) + \omega(z))` on the closed strip $`0 \le re z \le 1`.
+* {forward}`TauCeti.exp_neg_mul_intCast_sq_le`,
+  {forward}`TauCeti.norm_exp_ofReal_mul_add_mul_I_sq_le`,
+  {forward}`TauCeti.norm_exp_ofReal_mul_add_intCast_mul_I_sq_le`,
+  {forward}`TauCeti.norm_exp_ofReal_mul_sq_mul_add_mul_I_sq_le`: vertical-shift Gaussian decay
+  bounds.
+* {forward}`TauCeti.tendsto_exp_sub_mul_sq_cocompact`,
+  {forward}`TauCeti.tendstoUniformly_exp_ofReal_mul_add_mul_I_sq_smul`: cocompact decay and uniform
+  damping.
+* {forward}`TauCeti.hasDerivAt_exp_neg_sq_div_two`, {forward}`TauCeti.hasDerivAt_exp_sq_div_two`:
+  the derivatives of the standard Gaussian weight $`e^{-x^2/2}` and of its reciprocal $`e^{x^2/2}`.
+* {forward}`Complex.hasDerivAt_cexp_mul_sub_sq`: the complex derivative of
+  $`w \mapsto \exp (a (w - b)^2)`, for complex $`a` and $`b`; Gaussian kernels such as
+  $`z \mapsto \exp (-(c (t - z))^2)` and $`w \mapsto \exp (-(z + w)^2 / 2)` are the cases
+  $`a = -c^2`, $`b = t` and $`a = -1/2`, $`b = -z`.
 -/
 
 public section
@@ -62,8 +70,8 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- For `0 < a`, the function `r ↦ (1 + r) ^ m * exp (-a r²)` is bounded above by the explicit
-constant `m! / (a / 2) ^ m * exp a`. -/
+/-- For $`0 < a`, the function $`r \mapsto (1 + r)^m \exp(-a r^2)` is bounded above by the explicit
+constant $`m! / (a / 2)^m \cdot \exp a`. -/
 theorem one_add_pow_mul_exp_neg_mul_sq_le {a : ℝ} (ha : 0 < a) (m : ℕ) {r : ℝ} :
     (1 + r) ^ m * Real.exp (-a * r ^ 2) ≤ m ! / (a / 2) ^ m * Real.exp a := by
   set u := 1 + r
@@ -106,8 +114,8 @@ theorem one_add_pow_mul_exp_neg_mul_sq_le {a : ℝ} (ha : 0 < a) (m : ℕ) {r : 
         rw [mul_assoc, mul_left_comm (Real.exp (a / 2 * u ^ 2)), ← Real.exp_add, add_neg_cancel,
           Real.exp_zero, mul_one]
 
-/-- For `0 < a`, a Gaussian absorbs a monomial with an explicit constant:
-`|y| ^ n * exp (-a y²) ≤ √(n! / (2 a) ^ n)`. -/
+/-- For $`0 < a`, a Gaussian absorbs a monomial with an explicit constant:
+$`|y|^n \exp(-a y^2) \le \sqrt{n! / (2 a)^n}`. -/
 theorem abs_pow_mul_exp_neg_mul_sq_le {a : ℝ} (ha : 0 < a) (n : ℕ) (y : ℝ) :
     |y| ^ n * Real.exp (-a * y ^ 2) ≤ √(n ! / (2 * a) ^ n) := by
   rw [Real.le_sqrt (by positivity) (by positivity), le_div_iff₀ (by positivity)]
@@ -123,8 +131,8 @@ theorem abs_pow_mul_exp_neg_mul_sq_le {a : ℝ} (ha : 0 < a) (n : ℕ) (y : ℝ)
     _ ≤ Real.exp (2 * a * y ^ 2) * n ! * Real.exp (-a * y ^ 2) ^ 2 := by gcongr
     _ = n ! := by linear_combination (n ! : ℝ) * he
 
-/-- The monomial of degree `j` times the standard Gaussian is bounded in absolute value by
-`j! exp(1 - |x|)`. -/
+/-- The monomial of degree {lean}`j` times the standard Gaussian is bounded in absolute value by
+$`j! \exp(1 - |x|)`. -/
 theorem abs_pow_mul_exp_neg_pi_mul_sq_le (j : ℕ) (x : ℝ) :
     |x ^ j * Real.exp (-Real.pi * x ^ 2)| ≤ (j.factorial : ℝ) * Real.exp 1 * Real.exp (-|x|) := by
   rw [abs_mul, abs_pow, Real.abs_exp, ← sq_abs x]
@@ -141,8 +149,8 @@ theorem abs_pow_mul_exp_neg_pi_mul_sq_le (j : ℕ) (x : ℝ) :
       nlinarith [sq_nonneg (|x| - 1), mul_nonneg hπ (sq_nonneg |x|)]
     _ = _ := by rw [Real.exp_add, mul_assoc]
 
-/-- For `0 < b`, `exp (-b u² - c u) ≤ exp (c² / (2 b)) * exp (-(b / 2) u²)` uniformly in
-`c u : ℝ`. -/
+/-- For $`0 < b`, $`\exp(-b u^2 - c u) \le \exp(c^2 / (2 b)) \exp(-(b / 2) u^2)` uniformly in
+$`c u : \mathbb{R}`. -/
 theorem exp_neg_mul_sq_sub_mul_le {b : ℝ} (hb : 0 < b) (c u : ℝ) :
     Real.exp (-b * u ^ 2 - c * u) ≤ Real.exp (c ^ 2 / (2 * b)) * Real.exp (-(b / 2) * u ^ 2) := by
   rw [← Real.exp_add]
@@ -153,8 +161,9 @@ theorem exp_neg_mul_sq_sub_mul_le {b : ℝ} (hb : 0 < b) (c u : ℝ) :
     ring
   linarith
 
-/-- Moving inward from radius `r`, the Gaussian `exp (-α s²)` grows at least linearly:
-`α r e^{-α r²} t ≤ exp (-α (r - t)²) - exp (-α r²)` for `α ≥ 0` and `0 ≤ t ≤ r`. -/
+/-- Moving inward from radius {lean}`r`, the Gaussian $`\exp(-\alpha(s^2))` grows at least linearly:
+$`\alpha r e^{-\alpha r^2} t \le \exp(-\alpha (r - t)^2) - \exp(-\alpha r^2)` for $`\alpha \ge 0`
+and $`0 \le t \le r`. -/
 theorem mul_exp_neg_mul_sq_mul_le_exp_neg_mul_sub_sq_sub {α r t : ℝ} (hα : 0 ≤ α) (ht : 0 ≤ t)
     (htr : t ≤ r) :
     α * r * Real.exp (-α * r ^ 2) * t ≤ Real.exp (-α * (r - t) ^ 2) - Real.exp (-α * r ^ 2) := by
@@ -169,7 +178,8 @@ theorem mul_exp_neg_mul_sq_mul_le_exp_neg_mul_sub_sq_sub {α r t : ℝ} (hα : 0
   rw [hexp]
   nlinarith [Real.exp_pos (-α * r ^ 2)]
 
-/-- For `0 < δ` and any `c : ℝ`, `t ↦ exp (c - δ * t ^ 2)` tends to `0` along `cocompact ℝ`. -/
+/-- For $`0 < \delta` and any $`c : \mathbb{R}`, $`t \mapsto \exp (c - \delta \cdot t^2)` tends to
+$`0` along {lean}`cocompact ℝ`. -/
 theorem tendsto_exp_sub_mul_sq_cocompact {δ : ℝ} (hδ : 0 < δ) (c : ℝ) :
     Tendsto (fun t : ℝ => Real.exp (c - δ * t ^ 2)) (cocompact ℝ) (𝓝 0) :=
   Real.tendsto_exp_atBot.comp <| by
@@ -179,29 +189,30 @@ theorem tendsto_exp_sub_mul_sq_cocompact {δ : ℝ} (hδ : 0 < δ) (c : ℝ) :
     simpa [sub_eq_add_neg] using
       tendsto_atBot_add_const_left _ c ((tendsto_neg_atTop_atBot.comp hsq).const_mul_atBot hδ)
 
-/-- Modulus of the complex Gaussian factor `exp (δ * (z - θ) ^ 2)`. -/
+/-- Modulus of the complex Gaussian factor $`\exp (\delta \cdot (z - \theta)^2)`. -/
 theorem norm_exp_ofReal_mul_sub_sq (δ θ : ℝ) (z : ℂ) :
     ‖Complex.exp (δ * (z - θ) ^ 2)‖ = Real.exp (δ * ((z.re - θ) ^ 2 - z.im ^ 2)) := by
   rw [Complex.norm_exp]; congr 1; simp [sq]
 
-/-- Modulus of the complex Gaussian factor `exp (δ * z ^ 2)`. -/
+/-- Modulus of the complex Gaussian factor $`\exp (\delta \cdot z^2)`. -/
 theorem norm_exp_ofReal_mul_sq (δ : ℝ) (z : ℂ) :
     ‖Complex.exp (δ * z ^ 2)‖ = Real.exp (δ * (z.re ^ 2 - z.im ^ 2)) := by
   simpa using norm_exp_ofReal_mul_sub_sq δ 0 z
 
-/-- Modulus of `exp (δ * (a + t * I) ^ 2)` along a vertical line. -/
+/-- Modulus of $`\exp (\delta \cdot (a + t \cdot I)^2)` along a vertical line. -/
 theorem norm_exp_ofReal_mul_add_mul_I_sq (δ a t : ℝ) :
     ‖Complex.exp (δ * ((a : ℂ) + t * Complex.I) ^ 2)‖ = Real.exp (δ * (a ^ 2 - t ^ 2)) := by
   simpa using norm_exp_ofReal_mul_sq δ (a + t * Complex.I)
 
-/-- Completing the square for the complex Gaussian (`δ ≠ 0`). -/
+/-- Completing the square for the complex Gaussian ($`\delta \ne 0`). -/
 theorem exp_mul_sq_add_mul {δ : ℂ} (hδ : δ ≠ 0) (ω z : ℂ) :
     Complex.exp (δ * z ^ 2 + ω * z) =
       Complex.exp (-(ω ^ 2 / (4 * δ))) * Complex.exp (δ * (z + ω / (2 * δ)) ^ 2) := by
   rw [← Complex.exp_add]; congr 1; field_simp; ring
 
-/-- On the closed strip `0 ≤ re z ≤ 1`, the factor `exp (δ z² + ω z)` of the elementary admissible
-functions of the complex method has modulus at most `exp (δ + |ω|)` for `0 ≤ δ`. -/
+/-- On the closed strip $`0 \le re z \le 1`, the factor $`\exp(\delta(z^2) + \omega(z))` of the
+elementary admissible functions of the complex method has modulus at most
+$`\exp (\delta + |\omega|)` for $`0 \le \delta`. -/
 theorem norm_exp_ofReal_mul_sq_add_ofReal_mul_le {δ : ℝ} (hδ : 0 ≤ δ) (ω : ℝ) {z : ℂ}
     (hz : z.re ∈ Set.Icc 0 1) : ‖Complex.exp (δ * z ^ 2 + ω * z)‖ ≤ Real.exp (δ + |ω|) := by
   rw [Complex.norm_exp, Real.exp_le_exp]
@@ -216,7 +227,7 @@ theorem norm_exp_ofReal_mul_sq_add_ofReal_mul_le {δ : ℝ} (hδ : 0 ≤ δ) (ω
     nlinarith [mul_nonneg hδ (mul_self_nonneg z.im)]
   linarith
 
-/-- Quadratic Gaussian decay on `ℤ` dominates geometric decay (`0 ≤ a`). -/
+/-- Quadratic Gaussian decay on $`\mathbb{Z}` dominates geometric decay ($`0 \le a`). -/
 theorem exp_neg_mul_intCast_sq_le {a : ℝ} (ha : 0 ≤ a) (k : ℤ) :
     Real.exp (-a * (k : ℝ) ^ 2) ≤ Real.exp (-a) ^ k.natAbs := by
   rw [← Real.exp_natCast_mul]
@@ -224,14 +235,14 @@ theorem exp_neg_mul_intCast_sq_le {a : ℝ} (ha : 0 ≤ a) (k : ℤ) :
     simpa [Int.cast_pow] using (Int.cast_le (R := ℝ)).2 (Int.natAbs_le_self_sq k)
   exact Real.exp_le_exp.2 (by nlinarith)
 
-/-- Vertical shift bound for the complex Gaussian (`0 ≤ δ`). -/
+/-- Vertical shift bound for the complex Gaussian ($`0 \le \delta`). -/
 theorem norm_exp_ofReal_mul_add_mul_I_sq_le {δ : ℝ} (hδ : 0 ≤ δ) (z : ℂ) (y : ℝ) :
     ‖Complex.exp ((δ : ℂ) * (z + y * Complex.I) ^ 2)‖ ≤
       Real.exp (δ * (z.re ^ 2 + z.im ^ 2)) * Real.exp (-(δ * y ^ 2 / 2)) := by
   rw [norm_exp_ofReal_mul_sq, ← Real.exp_add]
   exact Real.exp_le_exp.2 (by simp; nlinarith [mul_nonneg hδ (sq_nonneg (2 * z.im + y))])
 
-/-- Vertical integer-lattice shift bound for the complex Gaussian (`0 ≤ δ`). -/
+/-- Vertical integer-lattice shift bound for the complex Gaussian ($`0 \le \delta`). -/
 theorem norm_exp_ofReal_mul_add_intCast_mul_I_sq_le {δ : ℝ} (hδ : 0 ≤ δ) (T : ℝ) (k : ℤ)
     (z : ℂ) : ‖Complex.exp ((δ : ℂ) * (z + k * T * Complex.I) ^ 2)‖ ≤
       Real.exp (δ * (z.re ^ 2 + z.im ^ 2)) * Real.exp (-(δ * T ^ 2 / 2)) ^ k.natAbs := by
@@ -241,15 +252,17 @@ theorem norm_exp_ofReal_mul_add_intCast_mul_I_sq_le {δ : ℝ} (hδ : 0 ≤ δ) 
     (mul_le_mul_of_nonneg_left (he ▸ exp_neg_mul_intCast_sq_le (by positivity) k)
       (Real.exp_pos _).le)
 
-/-- Product bound for a complex Gaussian and its vertical shift by `y * I` (`0 ≤ δ`). -/
+/-- Product bound for a complex Gaussian and its vertical shift by $`y \cdot I` ($`0 \le \delta`).
+-/
 theorem norm_exp_ofReal_mul_sq_mul_add_mul_I_sq_le {δ : ℝ} (hδ : 0 ≤ δ) (z : ℂ) (y : ℝ) :
     ‖Complex.exp ((δ : ℂ) * z ^ 2) * Complex.exp ((δ : ℂ) * (z + y * Complex.I) ^ 2)‖ ≤
       Real.exp (2 * δ * z.re ^ 2) * Real.exp (-(δ * y ^ 2 / 2)) := by
   rw [norm_mul, norm_exp_ofReal_mul_sq, norm_exp_ofReal_mul_sq, ← Real.exp_add, ← Real.exp_add]
   exact Real.exp_le_exp.2 (by simp; nlinarith [mul_nonneg hδ (sq_nonneg (2 * z.im + y))])
 
-/-- Gaussian damping along `a + t * I` converges uniformly on `ℝ` to `f` along `𝓝[≥] 0`, for any
-bounded `f : ℝ → E` vanishing along `cocompact ℝ`. -/
+/-- Gaussian damping along $`a + t \cdot I` converges uniformly on $`\mathbb{R}` to {lean}`f` along
+$`\mathcal{N}[\ge] 0`, for any bounded $`f : \mathbb{R} \to E` vanishing along {lean}`cocompact ℝ`.
+-/
 theorem tendstoUniformly_exp_ofReal_mul_add_mul_I_sq_smul {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℂ E] (a : ℝ) {f : ℝ → E}
     (hb : Bornology.IsBounded (Set.range f)) (hf : Tendsto f (cocompact ℝ) (𝓝 0)) :
@@ -284,14 +297,14 @@ theorem tendstoUniformly_exp_ofReal_mul_add_mul_I_sq_smul {E : Type*} [Seminorme
       (mul_div_cancel₀ ε (by positivity))
     linarith [mul_le_mul_of_nonneg_right hexp (norm_nonneg (f t))]
 
-/-- The derivative of the standard Gaussian weight `e^{-x²/2}` is `-x e^{-x²/2}`. -/
+/-- The derivative of the standard Gaussian weight $`e^{-x^2/2}` is $`-x e^{-x^2/2}`. -/
 theorem hasDerivAt_exp_neg_sq_div_two (x : ℝ) :
     HasDerivAt (fun u : ℝ => Real.exp (-(u ^ 2 / 2))) (Real.exp (-(x ^ 2 / 2)) * -x) x := by
   convert ((hasDerivAt_pow 2 x).div_const 2).fun_neg.exp using 1
   ring
 
-/-- The derivative of the reciprocal `e^{x²/2}` of the standard Gaussian weight is
-`x e^{x²/2}`. -/
+/-- The derivative of the reciprocal $`e^{x^2/2}` of the standard Gaussian weight is
+$`x e^{x^2/2}`. -/
 theorem hasDerivAt_exp_sq_div_two (x : ℝ) :
     HasDerivAt (fun u : ℝ => Real.exp (u ^ 2 / 2)) (Real.exp (x ^ 2 / 2) * x) x := by
   convert ((hasDerivAt_pow 2 x).div_const 2).exp using 1
@@ -301,8 +314,8 @@ end TauCeti
 
 namespace Complex
 
-/-- The complex derivative of the translated quadratic exponential `w ↦ exp (a (w - b)²)` is
-`exp (a (w - b)²) · 2a (w - b)`, for complex `a` and `b`. -/
+/-- The complex derivative of the translated quadratic exponential $`w \mapsto \exp (a (w - b)^2)`
+is $`\exp (a (w - b)^2) \cdot 2a (w - b)`, for complex {lean}`a` and {lean}`b`. -/
 theorem hasDerivAt_cexp_mul_sub_sq (a b w : ℂ) :
     HasDerivAt (fun w : ℂ => cexp (a * (w - b) ^ 2)) (cexp (a * (w - b) ^ 2) * (2 * a * (w - b)))
       w := by

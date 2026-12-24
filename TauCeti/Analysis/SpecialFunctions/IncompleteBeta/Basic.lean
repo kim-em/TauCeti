@@ -8,77 +8,88 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.Calculus.RealCharts
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regularized incomplete beta function
 
-For positive shape parameters `a` and `b` the *regularized incomplete beta function* is
-`I_x(a, b) = (∫ t in 0..x, t ^ (a - 1) * (1 - t) ^ (b - 1)) / Β(a, b)`, where `Β` is Euler's beta
-function `ProbabilityTheory.beta`. It is the cumulative distribution function of the beta law, and
-it also expresses the cumulative distribution functions of Student's `t`, Fisher's `F` and the
-negative binomial law, together with the binomial tail.
+For positive shape parameters $`a` and $`b` the _regularized incomplete beta function_ is
+$`I_x(a, b) = \left(\int_0^x t^{a - 1} (1 - t)^{b - 1} \, dt\right) / \mathrm{B}(a, b)`, where
+{forward_lean}`Β` is Euler's beta function {name}`ProbabilityTheory.beta`. It is the cumulative
+distribution function of the beta law, and it also expresses the cumulative distribution functions
+of Student's $`t`, Fisher's $`F` and the negative binomial law, together with the binomial tail.
 
-`TauCeti.regularizedIncompleteBeta` clamps its argument to `[0, 1]`, so it is defined — and equal
-to the cdf of the beta law — on all of `ℝ`. Outside the positive parameter range it is zero, with
-one deliberate exception: `regularizedIncompleteBeta 0 b x = 1` for `0 < b` and `0 ≤ x`. This
-records the cdf of the weak limit `betaMeasure a b → Measure.dirac 0` as `a → 0⁺`, and it is what
-makes the binomial-tail formula `(binomial n p).real {k | m ≤ k} = I_p(m, n - m + 1)` hold at
-`m = 0` without a separate case.
+{forward}`TauCeti.regularizedIncompleteBeta` clamps its argument to $`[0, 1]`, so it is defined —
+and equal to the cdf of the beta law — on all of $`\mathbb{R}`. Outside the positive parameter range
+it is zero, with one deliberate exception:
+{forward_lean (ns := TauCeti)}`regularizedIncompleteBeta 0 b x = 1` for $`0 < b` and $`0 \le x`.
+This records the cdf of the weak limit $`\operatorname{betaMeasure}(a, b) \to \delta_0` as
+$`a \to 0^+`, and it is what makes the binomial-tail formula
+$`\operatorname{binomial}(n, p)(\{k \mid m \le k\}) = I_p(m, n - m + 1)` hold at $`m = 0` without a
+separate case.
 
 The real-variable theory of Euler's beta integral that the construction rests on lives in
-`TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`.
+{module}`TauCeti.Analysis.SpecialFunctions.Beta.Basic`.
 
 ## Main results
 
-* `TauCeti.incompleteBeta` — the unnormalized incomplete beta function
-  `B_x(a, b) = ∫ t in 0..x, t ^ (a - 1) * (1 - t) ^ (b - 1)`
-  ([DLMF 8.17.1](https://dlmf.nist.gov/8.17.E1)), with `TauCeti.incompleteBeta_def`;
-* `TauCeti.incompleteBeta_zero`, `TauCeti.incompleteBeta_one_right` and
-  `TauCeti.incompleteBeta_one_eq_beta` — the values `B_0(a, b) = 0`, `B_x(a, 1) = x ^ a / a` for
-  `0 ≤ a`, and `B_1(a, b) = Β(a, b)` for `0 ≤ a` and `0 ≤ b`;
-* `TauCeti.regularizedIncompleteBeta` — the definition;
-* `TauCeti.regularizedIncompleteBeta_eq_incompleteBeta_div` and
-  `TauCeti.regularizedIncompleteBeta_eq_incompleteBeta_div_of_mem_Icc` — the normalization
-  `I_x(a, b) = B_x(a, b) / Β(a, b)` for `a, b > 0`, with the clamp displayed and with the clamp
-  already discharged on `[0, 1]`;
-* `TauCeti.regularizedIncompleteBeta_def_of_pos` and
-  `TauCeti.regularizedIncompleteBeta_def_of_mem_Icc` — the defining normalized integral, with the
-  clamp displayed and with the clamp already discharged on `[0, 1]`;
-* `TauCeti.regularizedIncompleteBeta_zero_left` — the value `1` at the boundary `a = 0`;
-* `TauCeti.regularizedIncompleteBeta_eq_zero_of_nonpos`,
-  `TauCeti.regularizedIncompleteBeta_eq_zero_of_neg` and
-  `TauCeti.regularizedIncompleteBeta_eq_one_of_one_le` — the values `0` and `1` off `(0, 1)`;
-* `TauCeti.regularizedIncompleteBeta_eq_zero_of_neg_left` and
-  `TauCeti.regularizedIncompleteBeta_eq_zero_of_nonpos_right` — the default value `0` outside the
-  parameter range;
-* `TauCeti.regularizedIncompleteBeta_monotone` — monotonicity, for every choice of parameters;
-* `TauCeti.regularizedIncompleteBeta_nonneg` and `TauCeti.regularizedIncompleteBeta_le_one` —
-  the range `[0, 1]`, for every choice of parameters;
-* `TauCeti.continuous_regularizedIncompleteBeta` — continuity on all of `ℝ`;
-* `TauCeti.hasDerivAt_regularizedIncompleteBeta` — the derivative on `(0, 1)`;
-* `TauCeti.strictMonoOn_regularizedIncompleteBeta` — strict monotonicity on `[0, 1]`;
-* `TauCeti.inverseRegularizedIncompleteBeta`, `TauCeti.regularizedIncompleteBeta_inverse`, and
-  `TauCeti.inverseRegularizedIncompleteBeta_regularizedIncompleteBeta` — the totalized inverse and
-  its two inverse identities on the valid domains;
-* `TauCeti.continuousOn_inverseRegularizedIncompleteBeta` and
-  `TauCeti.measurable_inverseRegularizedIncompleteBeta` — regularity of the inverse in its level;
-* `TauCeti.integral_Ioi_rpow_one_add_rpow_eq_interval_tail` and
-  `TauCeti.integral_Ioi_rpow_one_add_rpow_tail_eq` — the second-beta-integral upper tail,
+* {forward}`TauCeti.incompleteBeta` — the unnormalized incomplete beta function
+  $`B_x(a, b) = \int_0^x t^{a - 1} (1 - t)^{b - 1} \, dt`
+  ([DLMF 8.17.1](https://dlmf.nist.gov/8.17.E1)), with {forward}`TauCeti.incompleteBeta_def`;
+* {forward}`TauCeti.incompleteBeta_zero`, {forward}`TauCeti.incompleteBeta_one_right` and
+  {forward}`TauCeti.incompleteBeta_one_eq_beta` — the values $`B_0(a, b) = 0`,
+  $`B_x(a, 1) = x^a / a` for $`0 \le a`, and $`B_1(a, b) = \mathrm{B}(a, b)` for $`0 \le a` and
+  $`0 \le b`;
+* {forward}`TauCeti.regularizedIncompleteBeta` — the definition;
+* {forward}`TauCeti.regularizedIncompleteBeta_eq_incompleteBeta_div` and
+  {forward}`TauCeti.regularizedIncompleteBeta_eq_incompleteBeta_div_of_mem_Icc` — the normalization
+  $`I_x(a, b) = B_x(a, b) / \mathrm{B}(a, b)` for $`a, b > 0`, with the clamp displayed and with the
+  clamp already discharged on $`[0, 1]`;
+* {forward}`TauCeti.regularizedIncompleteBeta_def_of_pos` and
+  {forward}`TauCeti.regularizedIncompleteBeta_def_of_mem_Icc` — the defining normalized integral,
+  with the clamp displayed and with the clamp already discharged on $`[0, 1]`;
+* {forward}`TauCeti.regularizedIncompleteBeta_zero_left` — the value $`1` at the boundary $`a = 0`;
+* {forward}`TauCeti.regularizedIncompleteBeta_eq_zero_of_nonpos`,
+  {forward}`TauCeti.regularizedIncompleteBeta_eq_zero_of_neg` and
+  {forward}`TauCeti.regularizedIncompleteBeta_eq_one_of_one_le` — the values $`0` and $`1` off
+  $`(0, 1)`;
+* {forward}`TauCeti.regularizedIncompleteBeta_eq_zero_of_neg_left` and
+  {forward}`TauCeti.regularizedIncompleteBeta_eq_zero_of_nonpos_right` — the default value $`0`
+  outside the parameter range;
+* {forward}`TauCeti.regularizedIncompleteBeta_monotone` — monotonicity, for every choice of
+  parameters;
+* {forward}`TauCeti.regularizedIncompleteBeta_nonneg` and
+  {forward}`TauCeti.regularizedIncompleteBeta_le_one` — the range $`[0, 1]`, for every choice of
+  parameters;
+* {forward}`TauCeti.continuous_regularizedIncompleteBeta` — continuity on all of $`\mathbb{R}`;
+* {forward}`TauCeti.hasDerivAt_regularizedIncompleteBeta` — the derivative on $`(0, 1)`;
+* {forward}`TauCeti.strictMonoOn_regularizedIncompleteBeta` — strict monotonicity on $`[0, 1]`;
+* {forward}`TauCeti.inverseRegularizedIncompleteBeta`,
+  {forward}`TauCeti.regularizedIncompleteBeta_inverse`, and
+  {forward}`TauCeti.inverseRegularizedIncompleteBeta_regularizedIncompleteBeta` — the totalized
+  inverse and its two inverse identities on the valid domains;
+* {forward}`TauCeti.continuousOn_inverseRegularizedIncompleteBeta` and
+  {forward}`TauCeti.measurable_inverseRegularizedIncompleteBeta` — regularity of the inverse in its
+  level;
+* {forward}`TauCeti.integral_Ioi_rpow_one_add_rpow_eq_interval_tail` and
+  {forward}`TauCeti.integral_Ioi_rpow_one_add_rpow_tail_eq` — the second-beta-integral upper tail,
   rewritten through the incomplete beta function;
-* `TauCeti.regularizedIncompleteBeta_symm` and
-  `TauCeti.inverseRegularizedIncompleteBeta_symm` — the reflection formulas
-  `I_x(a, b) = 1 - I_{1-x}(b, a)` and `I⁻¹_u(a, b) = 1 - I⁻¹_{1-u}(b, a)`;
-* `TauCeti.regularizedIncompleteBeta_one_right`,
-  `TauCeti.regularizedIncompleteBeta_one_left`,
-  `TauCeti.inverseRegularizedIncompleteBeta_one_right`, and
-  `TauCeti.inverseRegularizedIncompleteBeta_one_left` — the elementary values `x ^ a`,
-  `1 - (1 - x) ^ b`, `u ^ a⁻¹`, and `1 - (1 - u) ^ b⁻¹` at a unit parameter;
-* `TauCeti.regularizedIncompleteBeta_add_one_left` and
-  `TauCeti.regularizedIncompleteBeta_add_one_right` — the unit-step recurrences
-  `I_x(a + 1, b) = I_x(a, b) - x ^ a * (1 - x) ^ b / (a * Β(a, b))` and
-  `I_x(a, b + 1) = I_x(a, b) + x ^ a * (1 - x) ^ b / (b * Β(a, b))`, for `0 ≤ x ≤ 1`;
-* `TauCeti.regularizedIncompleteBeta_add_one_right_sub_add_one_left` — the step along the
-  antidiagonal `a + b = const`, whose increment is a generalized binomial coefficient.
+* {forward}`TauCeti.regularizedIncompleteBeta_symm` and
+  {forward}`TauCeti.inverseRegularizedIncompleteBeta_symm` — the reflection formulas
+  $`I_x(a, b) = 1 - I_{1-x}(b, a)` and $`I^{-1}_u(a, b) = 1 - I^{-1}_{1-u}(b, a)`;
+* {forward}`TauCeti.regularizedIncompleteBeta_one_right`,
+  {forward}`TauCeti.regularizedIncompleteBeta_one_left`,
+  {forward}`TauCeti.inverseRegularizedIncompleteBeta_one_right`, and
+  {forward}`TauCeti.inverseRegularizedIncompleteBeta_one_left` — the elementary values $`x^a`,
+  $`1 - (1 - x)^b`, $`u^{a^{-1}}`, and $`1 - (1 - u)^{b^{-1}}` at a unit parameter;
+* {forward}`TauCeti.regularizedIncompleteBeta_add_one_left` and
+  {forward}`TauCeti.regularizedIncompleteBeta_add_one_right` — the unit-step recurrences
+  $`I_x(a + 1, b) = I_x(a, b) - x^a (1 - x)^b / (a \cdot \mathrm{B}(a, b))` and
+  $`I_x(a, b + 1) = I_x(a, b) + x^a (1 - x)^b / (b \cdot \mathrm{B}(a, b))`, for $`0 \le x \le 1`;
+* {forward}`TauCeti.regularizedIncompleteBeta_add_one_right_sub_add_one_left` — the step along the
+  antidiagonal $`a + b = \text{const}`, whose increment is a generalized binomial coefficient.
 
 ## References
 
@@ -97,26 +108,26 @@ variable {a b x : ℝ}
 
 /-! ## The incomplete beta function -/
 
-/-- The incomplete beta function `B_x(a, b) = ∫ t in 0..x, t ^ (a - 1) * (1 - t) ^ (b - 1)`
-([DLMF 8.17.1](https://dlmf.nist.gov/8.17.E1)), with real powers. It is meant for `a, b > 0` and
-`0 ≤ x ≤ 1`, and elsewhere takes the value of the interval integral. -/
+/-- The incomplete beta function $`B_x(a, b) = \int_0^x t^{a - 1} (1 - t)^{b - 1} \, dt`
+([DLMF 8.17.1](https://dlmf.nist.gov/8.17.E1)), with real powers. It is meant for $`a, b > 0` and
+$`0 \le x \le 1`, and elsewhere takes the value of the interval integral. -/
 noncomputable def incompleteBeta (a b x : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..x, t ^ (a - 1) * (1 - t) ^ (b - 1)
 
-/-- The defining interval integral of `TauCeti.incompleteBeta`. -/
+/-- The defining interval integral of {name}`TauCeti.incompleteBeta`. -/
 theorem incompleteBeta_def (a b x : ℝ) :
     incompleteBeta a b x = ∫ t in (0 : ℝ)..x, t ^ (a - 1) * (1 - t) ^ (b - 1) := (rfl)
 
-/-- The incomplete beta function vanishes at `x = 0`, for every choice of parameters: the
+/-- The incomplete beta function vanishes at $`x = 0`, for every choice of parameters: the
 integral runs over a degenerate interval. -/
 @[simp]
 theorem incompleteBeta_zero (a b : ℝ) : incompleteBeta a b 0 = 0 := by
   rw [incompleteBeta_def, intervalIntegral.integral_same]
 
-/-- At second parameter `1` the integrand is a power, and `B_x(a, 1) = x ^ a / a` for `0 ≤ a`.
-At `a = 0` both sides vanish: for `x ≠ 0` the reciprocal `t⁻¹` is not interval integrable on
-`[0, x]`, so the totalized integral is `0`; for `x = 0` the interval is degenerate; and
-`x ^ 0 / 0 = 0`. -/
+/-- At second parameter $`1` the integrand is a power, and $`B_x(a, 1) = x^a / a` for $`0 \le a`.
+At $`a = 0` both sides vanish: for $`x \ne 0` the reciprocal $`t^{-1}` is not interval integrable on
+$`[0, x]`, so the totalized integral is $`0`; for $`x = 0` the interval is degenerate; and
+$`x^0 / 0 = 0`. -/
 @[simp]
 theorem incompleteBeta_one_right (ha : 0 ≤ a) : incompleteBeta a 1 x = x ^ a / a := by
   rw [incompleteBeta_def, sub_self]
@@ -129,9 +140,10 @@ theorem incompleteBeta_one_right (ha : 0 ≤ a) : incompleteBeta a 1 x = x ^ a /
     simp [hx.symm]
   rw [integral_rpow (Or.inl (by linarith)), sub_add_cancel, Real.zero_rpow ha.ne', sub_zero]
 
-/-- At `x = 1` the incomplete beta function is Euler's beta function: `B_1(a, b) = Β(a, b)` for
-`0 ≤ a` and `0 ≤ b`. When a parameter is `0` both sides vanish: the integrand is not integrable,
-and `Β` takes the value `0` through `Γ(0) = 0`. -/
+/-- At $`x = 1` the incomplete beta function is Euler's beta function:
+$`B_1(a, b) = \mathrm{B}(a, b)` for $`0 \le a` and $`0 \le b`. When a parameter is $`0` both sides
+vanish: the integrand is not integrable, and {forward_lean}`Β` takes the value $`0` through
+$`\Gamma(0) = 0`. -/
 @[simp]
 theorem incompleteBeta_one_eq_beta (ha : 0 ≤ a) (hb : 0 ≤ b) : incompleteBeta a b 1 = beta a b := by
   by_cases h : 0 < a ∧ 0 < b
@@ -148,22 +160,22 @@ theorem incompleteBeta_one_eq_beta (ha : 0 ≤ a) (hb : 0 ≤ b) : incompleteBet
 
 /-! ## The regularized incomplete beta function -/
 
-/-- The regularized incomplete beta function `I_x(a, b)`, extended to all real arguments by
-clamping `x` to `[0, 1]`. It is zero outside the positive parameter range, except that
-`regularizedIncompleteBeta 0 b x = 1` for `0 < b` and `0 ≤ x`; that convention records the cdf of
-the weak limit of `betaMeasure a b` as `a → 0⁺`. -/
+/-- The regularized incomplete beta function $`I_x(a, b)`, extended to all real arguments by
+clamping {lean}`x` to $`[0, 1]`. It is zero outside the positive parameter range, except that
+{lean}`regularizedIncompleteBeta 0 b x = 1` for $`0 < b` and $`0 \le x`; that convention records the
+cdf of the weak limit of {lean}`betaMeasure a b` as $`a \to 0^+`. -/
 noncomputable def regularizedIncompleteBeta (a b x : ℝ) : ℝ :=
   if a = 0 ∧ 0 < b ∧ 0 ≤ x then 1
   else if 0 < a ∧ 0 < b then incompleteBeta a b (min 1 (max x 0)) / beta a b
   else 0
 
-/-- The clamped argument of `TauCeti.regularizedIncompleteBeta` lies in `[0, 1]`. -/
+/-- The clamped argument of {name}`TauCeti.regularizedIncompleteBeta` lies in $`[0, 1]`. -/
 private lemma clamp_mem_Icc (x : ℝ) : min 1 (max x 0) ∈ Icc (0 : ℝ) 1 :=
   ⟨le_min zero_le_one (le_max_right x 0), min_le_left _ _⟩
 
 /-- On the positive parameter range the regularized incomplete beta function is the incomplete
 beta function at the clamped argument, divided by Euler's beta function:
-`I_x(a, b) = B_x(a, b) / Β(a, b)` ([DLMF 8.17.2](https://dlmf.nist.gov/8.17.E2)). -/
+$`I_x(a, b) = B_x(a, b) / \mathrm{B}(a, b)` ([DLMF 8.17.2](https://dlmf.nist.gov/8.17.E2)). -/
 theorem regularizedIncompleteBeta_eq_incompleteBeta_div (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     regularizedIncompleteBeta a b x = incompleteBeta a b (min 1 (max x 0)) / beta a b := by
   rw [regularizedIncompleteBeta]
@@ -176,25 +188,25 @@ theorem regularizedIncompleteBeta_def_of_pos (ha : 0 < a) (hb : 0 < b) (x : ℝ)
       (∫ t in (0 : ℝ)..min 1 (max x 0), t ^ (a - 1) * (1 - t) ^ (b - 1)) / beta a b := by
   rw [regularizedIncompleteBeta_eq_incompleteBeta_div ha hb x, incompleteBeta_def]
 
-/-- On the support `[0, 1]` the clamp is invisible: the regularized incomplete beta function is
-the normalized integral of the beta integrand up to `x` itself. This is the form in which the
-cumulative distribution functions built from `TauCeti.regularizedIncompleteBeta` are used. -/
+/-- On the support $`[0, 1]` the clamp is invisible: the regularized incomplete beta function is
+the normalized integral of the beta integrand up to {lean}`x` itself. This is the form in which the
+cumulative distribution functions built from {name}`TauCeti.regularizedIncompleteBeta` are used. -/
 theorem regularizedIncompleteBeta_def_of_mem_Icc (ha : 0 < a) (hb : 0 < b)
     (hx : x ∈ Icc (0 : ℝ) 1) :
     regularizedIncompleteBeta a b x =
       (∫ t in (0 : ℝ)..x, t ^ (a - 1) * (1 - t) ^ (b - 1)) / beta a b := by
   rw [regularizedIncompleteBeta_def_of_pos ha hb, max_eq_left hx.1, min_eq_right hx.2]
 
-/-- On the support `[0, 1]` the clamp is invisible: for `a, b > 0` the regularized incomplete beta
+/-- On the support $`[0, 1]` the clamp is invisible: for $`a, b > 0` the regularized incomplete beta
 function is the incomplete beta function divided by Euler's beta function,
-`I_x(a, b) = B_x(a, b) / Β(a, b)` ([DLMF 8.17.2](https://dlmf.nist.gov/8.17.E2)). -/
+$`I_x(a, b) = B_x(a, b) / \mathrm{B}(a, b)` ([DLMF 8.17.2](https://dlmf.nist.gov/8.17.E2)). -/
 theorem regularizedIncompleteBeta_eq_incompleteBeta_div_of_mem_Icc (ha : 0 < a) (hb : 0 < b)
     (hx : x ∈ Icc (0 : ℝ) 1) :
     regularizedIncompleteBeta a b x = incompleteBeta a b x / beta a b := by
   rw [regularizedIncompleteBeta_eq_incompleteBeta_div ha hb, max_eq_left hx.1, min_eq_right hx.2]
 
-/-- The boundary convention at `a = 0`: the regularized incomplete beta function is the cdf of
-`Measure.dirac 0`, the weak limit of `betaMeasure a b` as `a → 0⁺`. -/
+/-- The boundary convention at $`a = 0`: the regularized incomplete beta function is the cdf of
+{lean}`Measure.dirac 0`, the weak limit of {forward_lean}`betaMeasure a b` as $`a \to 0^+`. -/
 @[simp]
 theorem regularizedIncompleteBeta_zero_left (hb : 0 < b) (hx : 0 ≤ x) :
     regularizedIncompleteBeta 0 b x = 1 := by
@@ -209,8 +221,9 @@ theorem regularizedIncompleteBeta_eq_zero_of_neg_left (ha : a < 0) (b x : ℝ) :
   split_ifs <;> simp_all [not_lt.2 ha.le]
 
 /-- The regularized incomplete beta function vanishes when its second parameter is nonpositive.
-Unlike the first parameter, the second admits no exceptional value at `0`: the weak limit of
-`betaMeasure a b` as `b → 0⁺` is `Measure.dirac 1`, whose cdf is not the constant `1`. -/
+Unlike the first parameter, the second admits no exceptional value at $`0`: the weak limit of
+{lean}`betaMeasure a b` as $`b \to 0^+` is {lean}`Measure.dirac 1`, whose cdf is not the constant
+$`1`. -/
 @[simp]
 theorem regularizedIncompleteBeta_eq_zero_of_nonpos_right (hb : b ≤ 0) (a x : ℝ) :
     regularizedIncompleteBeta a b x = 0 := by
@@ -218,7 +231,8 @@ theorem regularizedIncompleteBeta_eq_zero_of_nonpos_right (hb : b ≤ 0) (a x : 
   split_ifs <;> simp_all [not_lt.2 hb]
 
 /-- The regularized incomplete beta function vanishes strictly below the support of the beta law,
-for every choice of parameters: the exceptional value `1` at `a = 0` is taken from `0` onwards. -/
+for every choice of parameters: the exceptional value $`1` at $`a = 0` is taken from $`0` onwards.
+-/
 @[simp]
 theorem regularizedIncompleteBeta_eq_zero_of_neg (a b : ℝ) (hx : x < 0) :
     regularizedIncompleteBeta a b x = 0 := by
@@ -230,9 +244,9 @@ theorem regularizedIncompleteBeta_eq_zero_of_neg (a b : ℝ) (hx : x < 0) :
   · rfl
 
 /-- The regularized incomplete beta function vanishes below the support of the beta law. The
-hypothesis `a ≠ 0` is needed only at `x = 0`, where the boundary convention gives the value `1`;
-`TauCeti.regularizedIncompleteBeta_eq_zero_of_neg` is the unconditional statement strictly below
-`0`. -/
+hypothesis $`a \ne 0` is needed only at $`x = 0`, where the boundary convention gives the value
+$`1`; {name}`TauCeti.regularizedIncompleteBeta_eq_zero_of_neg` is the unconditional statement
+strictly below $`0`. -/
 @[simp]
 theorem regularizedIncompleteBeta_eq_zero_of_nonpos (ha : a ≠ 0) (b : ℝ) (hx : x ≤ 0) :
     regularizedIncompleteBeta a b x = 0 := by
@@ -243,8 +257,8 @@ theorem regularizedIncompleteBeta_eq_zero_of_nonpos (ha : a ≠ 0) (b : ℝ) (hx
       zero_div]
   · rfl
 
-/-- The regularized incomplete beta function is `1` above the support of the beta law, including
-at the boundary parameter `a = 0`. -/
+/-- The regularized incomplete beta function is $`1` above the support of the beta law, including
+at the boundary parameter $`a = 0`. -/
 @[simp]
 theorem regularizedIncompleteBeta_eq_one_of_one_le (ha : 0 ≤ a) (hb : 0 < b) (hx : 1 ≤ x) :
     regularizedIncompleteBeta a b x = 1 := by
@@ -253,14 +267,14 @@ theorem regularizedIncompleteBeta_eq_one_of_one_le (ha : 0 ≤ a) (hb : 0 < b) (
   · rw [regularizedIncompleteBeta_def_of_pos ha hb, max_eq_left (by linarith : (0 : ℝ) ≤ x),
       min_eq_left hx, integral_rpow_mul_one_sub_rpow ha hb, div_self (beta_pos ha hb).ne']
 
-/-- The beta integrand is nonnegative on `[0, 1]`. -/
+/-- The beta integrand is nonnegative on $`[0, 1]`. -/
 private lemma beta_integrand_nonneg {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     0 ≤ t ^ (a - 1) * (1 - t) ^ (b - 1) :=
   mul_nonneg (Real.rpow_nonneg ht.1 _) (Real.rpow_nonneg (by linarith [ht.2]) _)
 
 /-- The regularized incomplete beta function is monotone, for every choice of parameters: it is a
-normalized integral of a nonnegative density when `0 < a` and `0 < b`, the unit step at `0` when
-`a = 0 < b`, and the zero function for all remaining parameters. -/
+normalized integral of a nonnegative density when $`0 < a` and $`0 < b`, the unit step at $`0` when
+$`a = 0 < b`, and the zero function for all remaining parameters. -/
 theorem regularizedIncompleteBeta_monotone (a b : ℝ) :
     Monotone (regularizedIncompleteBeta a b) := by
   rcases le_or_gt b 0 with hb | hb
@@ -304,7 +318,7 @@ theorem regularizedIncompleteBeta_nonneg (a b x : ℝ) :
       ((min_le_right x (-1)).trans_lt (by norm_num))).symm.trans_le
     (regularizedIncompleteBeta_monotone a b (min_le_left x (-1)))
 
-/-- The regularized incomplete beta function is at most `1`. -/
+/-- The regularized incomplete beta function is at most $`1`. -/
 theorem regularizedIncompleteBeta_le_one (a b x : ℝ) :
     regularizedIncompleteBeta a b x ≤ 1 := by
   rcases le_or_gt b 0 with hb | hb
@@ -317,10 +331,11 @@ theorem regularizedIncompleteBeta_le_one (a b x : ℝ) :
   · exact (regularizedIncompleteBeta_monotone a b (le_max_left x 1)).trans_eq
       (regularizedIncompleteBeta_eq_one_of_one_le ha.le hb (le_max_right x 1))
 
-/-- The regularized incomplete beta function is continuous on all of `ℝ`, including at the two
-endpoints of the support, where the integrand may blow up. The hypothesis `a ≠ 0` excludes the
-boundary convention `regularizedIncompleteBeta_zero_left`, under which the function jumps from `0`
-to `1` at `x = 0` when `0 < b`; for `a < 0` or `b ≤ 0` the function is identically `0`. -/
+/-- The regularized incomplete beta function is continuous on all of $`\mathbb{R}`, including at the
+two endpoints of the support, where the integrand may blow up. The hypothesis $`a \ne 0` excludes
+the boundary convention {name}`regularizedIncompleteBeta_zero_left`, under which the function jumps
+from $`0` to $`1` at $`x = 0` when $`0 < b`; for $`a < 0` or $`b \le 0` the function is identically
+$`0`. -/
 theorem continuous_regularizedIncompleteBeta (ha : a ≠ 0) (b : ℝ) :
     Continuous (regularizedIncompleteBeta a b) := by
   rcases ha.lt_or_gt with ha | ha
@@ -343,7 +358,7 @@ theorem continuous_regularizedIncompleteBeta (ha : a ≠ 0) (b : ℝ) :
   exact hc.div_const (beta a b)
 
 /-- The derivative of the regularized incomplete beta function on the open unit interval is the
-normalized beta density. No differentiability is claimed at the endpoints: for `a < 1` or `b < 1`
+normalized beta density. No differentiability is claimed at the endpoints: for $`a < 1` or $`b < 1`
 the density is unbounded there. -/
 theorem hasDerivAt_regularizedIncompleteBeta (ha : 0 < a) (hb : 0 < b)
     (hx0 : 0 < x) (hx1 : x < 1) :
@@ -391,7 +406,7 @@ theorem regularizedIncompleteBeta_pos_iff (ha : 0 < a) (hb : 0 < b) :
 /-! ## Tails -/
 
 /-- The upper tail of Euler's second beta integral, rewritten through the chart
-`u ↦ u / (1 - u)`, for every `u0 < 1`. -/
+$`u \mapsto u / (1 - u)`, for every $`u_0 < 1`. -/
 theorem integral_Ioi_rpow_one_add_rpow_eq_interval_tail {a b u0 : ℝ} (hu01 : u0 < 1) :
     ∫ w in Ioi (u0 / (1 - u0)), w ^ (a - 1) * (1 + w) ^ (-(a + b)) =
       ∫ u in Ioo u0 1, u ^ (a - 1) * (1 - u) ^ (b - 1) := by
@@ -447,10 +462,10 @@ theorem integral_Ioi_rpow_one_add_rpow_tail_eq {a b u0 : ℝ} (ha : 0 < a) (hb :
   rw [integral_Ioi_rpow_one_add_rpow_eq_interval_tail hu01,
     integral_Ioo_rpow_one_sub_rpow_tail_eq ha hb hu00]
 
-/-- The reflection formula `I_x(a, b) = 1 - I_{1-x}(b, a)`, valid at every real argument: the
-clamping convention makes both sides constant outside `[0, 1]`, so no restriction on `x` is
-needed. Positivity of both parameters is needed, however: at `a = 0 < b` and `x < 0` the left
-side is `0` while the right side is `1`, because `regularizedIncompleteBeta b 0` vanishes
+/-- The reflection formula $`I_x(a, b) = 1 - I_{1-x}(b, a)`, valid at every real argument: the
+clamping convention makes both sides constant outside $`[0, 1]`, so no restriction on {lean}`x` is
+needed. Positivity of both parameters is needed, however: at $`a = 0 < b` and $`x < 0` the left
+side is $`0` while the right side is $`1`, because {lean}`regularizedIncompleteBeta b 0` vanishes
 identically. -/
 theorem regularizedIncompleteBeta_symm (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     regularizedIncompleteBeta a b x = 1 - regularizedIncompleteBeta b a (1 - x) := by
@@ -506,7 +521,7 @@ theorem exists_unique_regularizedIncompleteBeta_eq (ha : 0 < a) (hb : 0 < b)
   exact ((strictMonoOn_regularizedIncompleteBeta ha hb).injOn
     ⟨hx.1.le, hx.2.le⟩ ⟨hy.1.1.le, hy.1.2.le⟩ (hxu.trans hy.2.symm)).symm
 
-/-- The inverse of the regularized incomplete beta function. It is the unique root in `(0, 1)`
+/-- The inverse of the regularized incomplete beta function. It is the unique root in $`(0, 1)`
 when both shape parameters and the level are in their valid domains, and is zero otherwise. -/
 noncomputable def inverseRegularizedIncompleteBeta (a b u : ℝ) : ℝ :=
   if h : 0 < a ∧ 0 < b ∧ 0 < u ∧ u < 1 then
@@ -527,7 +542,7 @@ theorem inverseRegularizedIncompleteBeta_eq_zero_of_not_pos (h : ¬(0 < a ∧ 0 
     inverseRegularizedIncompleteBeta a b = 0 :=
   funext fun _ => inverseRegularizedIncompleteBeta_eq_zero fun h' => h ⟨h'.1, h'.2.1⟩
 
-/-- At valid parameters, the inverse regularized incomplete beta function lies in `(0, 1)`. -/
+/-- At valid parameters, the inverse regularized incomplete beta function lies in $`(0, 1)`. -/
 theorem inverseRegularizedIncompleteBeta_mem_Ioo (ha : 0 < a) (hb : 0 < b)
     (hu0 : 0 < u) (hu1 : u < 1) : inverseRegularizedIncompleteBeta a b u ∈ Ioo 0 1 := by
   have hvalid : 0 < a ∧ 0 < b ∧ 0 < u ∧ u < 1 := ⟨ha, hb, hu0, hu1⟩
@@ -535,7 +550,7 @@ theorem inverseRegularizedIncompleteBeta_mem_Ioo (ha : 0 < a) (hb : 0 < b)
   exact (Classical.choose_spec
     (exists_unique_regularizedIncompleteBeta_eq ha hb hu0 hu1)).1.1
 
-/-- The regularized incomplete beta function is a left inverse of its inverse on `(0, 1)`. -/
+/-- The regularized incomplete beta function is a left inverse of its inverse on $`(0, 1)`. -/
 @[simp]
 theorem regularizedIncompleteBeta_inverse (ha : 0 < a) (hb : 0 < b)
     (hu0 : 0 < u) (hu1 : u < 1) :
@@ -566,7 +581,7 @@ theorem inverseRegularizedIncompleteBeta_le_iff (ha : 0 < a) (hb : 0 < b)
     exact (not_lt_of_ge h) this
 
 /-- The inverse regularized incomplete beta function is a left inverse of the regularized
-incomplete beta function on `(0, 1)`. -/
+incomplete beta function on $`(0, 1)`. -/
 @[simp]
 theorem inverseRegularizedIncompleteBeta_regularizedIncompleteBeta (ha : 0 < a) (hb : 0 < b)
     (hx0 : 0 < x) (hx1 : x < 1) :
@@ -579,7 +594,7 @@ theorem inverseRegularizedIncompleteBeta_regularizedIncompleteBeta (ha : 0 < a) 
     ⟨⟨hx0, hx1⟩, rfl⟩
 
 /-- At positive shape parameters, the inverse regularized incomplete beta function is strictly
-increasing in its level on `(0, 1)`. -/
+increasing in its level on $`(0, 1)`. -/
 theorem strictMonoOn_inverseRegularizedIncompleteBeta (ha : 0 < a) (hb : 0 < b) :
     StrictMonoOn (inverseRegularizedIncompleteBeta a b) (Ioo 0 1) := by
   intro u hu v hv huv
@@ -606,8 +621,8 @@ theorem image_inverseRegularizedIncompleteBeta_Ioo (ha : 0 < a) (hb : 0 < b) :
     exact ⟨regularizedIncompleteBeta a b x, ⟨hu0, hu1⟩,
       inverseRegularizedIncompleteBeta_regularizedIncompleteBeta ha hb hx.1 hx.2⟩
 
-/-- The inverse regularized incomplete beta function is continuous at every level in `(0, 1)`
-(outside the positive shape parameters it is identically `0`). -/
+/-- The inverse regularized incomplete beta function is continuous at every level in $`(0, 1)`
+(outside the positive shape parameters it is identically $`0`). -/
 theorem continuousAt_inverseRegularizedIncompleteBeta (a b : ℝ)
     (hu : u ∈ Ioo (0 : ℝ) 1) : ContinuousAt (inverseRegularizedIncompleteBeta a b) u := by
   by_cases hab : 0 < a ∧ 0 < b
@@ -623,7 +638,7 @@ theorem continuousAt_inverseRegularizedIncompleteBeta (a b : ℝ)
     (inverseRegularizedIncompleteBeta_mem_Ioo ha hb hu.1 hu.2).2
 
 /-- The inverse regularized incomplete beta function is continuous on the open unit interval
-(outside the positive shape parameters it is identically `0`). -/
+(outside the positive shape parameters it is identically $`0`). -/
 theorem continuousOn_inverseRegularizedIncompleteBeta (a b : ℝ) :
     ContinuousOn (inverseRegularizedIncompleteBeta a b) (Ioo 0 1) :=
   fun _ hu => (continuousAt_inverseRegularizedIncompleteBeta a b hu).continuousWithinAt
@@ -644,7 +659,7 @@ theorem measurable_inverseRegularizedIncompleteBeta (a b : ℝ) :
 
 /-- The inverse regularized incomplete beta function tends to the lower support endpoint as its
 level tends to zero from the right (outside the positive shape parameters it is identically
-`0`). -/
+$`0`). -/
 theorem tendsto_inverseRegularizedIncompleteBeta_zero (a b : ℝ) :
     Tendsto (inverseRegularizedIncompleteBeta a b) (𝓝[>] 0) (𝓝 0) := by
   by_cases hab : 0 < a ∧ 0 < b
@@ -697,8 +712,8 @@ theorem tendsto_inverseRegularizedIncompleteBeta_one (ha : 0 < a) (hb : 0 < b) :
 
 /-! ## Boundary parameter values -/
 
-/-- At second parameter `1` the beta integrand loses its second factor, and the regularized
-incomplete beta function is the power `x ^ a`. -/
+/-- At second parameter $`1` the beta integrand loses its second factor, and the regularized
+incomplete beta function is the power $`x^a`. -/
 @[simp]
 theorem regularizedIncompleteBeta_one_right (ha : 0 < a) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta a 1 x = x ^ a := by
@@ -706,16 +721,18 @@ theorem regularizedIncompleteBeta_one_right (ha : 0 < a) (hx0 : 0 ≤ x) (hx1 : 
     incompleteBeta_one_right ha.le, beta_one_right ha.le]
   field_simp
 
-/-- At first parameter `1` the reflection formula turns
-`TauCeti.regularizedIncompleteBeta_one_right` into the complementary power `1 - (1 - x) ^ b`. -/
+/-- At first parameter $`1` the reflection formula turns
+{name}`TauCeti.regularizedIncompleteBeta_one_right` into the complementary power $`1 - (1 - x)^b`.
+-/
 @[simp]
 theorem regularizedIncompleteBeta_one_left (hb : 0 < b) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta 1 b x = 1 - (1 - x) ^ b := by
   rw [regularizedIncompleteBeta_symm one_pos hb x,
     regularizedIncompleteBeta_one_right hb (by linarith) (by linarith)]
 
-/-- If `y ∈ (0, 1)` satisfies `regularizedIncompleteBeta a b y = u` for positive shape parameters
-`a` and `b`, then the inverse regularized incomplete beta function at `u` equals `y`. -/
+/-- If $`y \in (0, 1)` satisfies {lean}`regularizedIncompleteBeta a b y = u` for positive shape
+parameters {lean}`a` and {lean}`b`, then the inverse regularized incomplete beta function at
+{lean}`u` equals {lean}`y`. -/
 theorem inverseRegularizedIncompleteBeta_eq_of_regularizedIncompleteBeta_eq {y : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hy0 : 0 < y) (hy1 : y < 1)
     (h : regularizedIncompleteBeta a b y = u) :
@@ -723,10 +740,10 @@ theorem inverseRegularizedIncompleteBeta_eq_of_regularizedIncompleteBeta_eq {y :
   rw [← h]
   exact inverseRegularizedIncompleteBeta_regularizedIncompleteBeta ha hb hy0 hy1
 
-/-- **Reflection of the inverse regularized incomplete beta function.** On the interior domain
-`0 < a`, `0 < b`, and `0 < u < 1`, swapping the shape parameters reflects both the probability
-level and the output across `1 / 2`. Outside `(0, 1)` the zero junk value breaks the outer
-`1 - ·` reflection. -/
+/-- *Reflection of the inverse regularized incomplete beta function.* On the interior domain
+$`0 < a`, $`0 < b`, and $`0 < u < 1`, swapping the shape parameters reflects both the probability
+level and the output across $`1 / 2`. Outside $`(0, 1)` the zero junk value breaks the outer
+$`1 - \cdot` reflection. -/
 theorem inverseRegularizedIncompleteBeta_symm (ha : 0 < a) (hb : 0 < b)
     (hu0 : 0 < u) (hu1 : u < 1) :
     inverseRegularizedIncompleteBeta a b u =
@@ -739,8 +756,8 @@ theorem inverseRegularizedIncompleteBeta_symm (ha : 0 < a) (hb : 0 < b)
   rw [regularizedIncompleteBeta_symm ha hb, sub_sub_cancel,
     regularizedIncompleteBeta_inverse hb ha hu'0 hu'1, sub_sub_cancel]
 
-/-- At second shape parameter `1`, the inverse regularized incomplete beta function on `(0, 1)` is
-the power `u ^ a⁻¹`. -/
+/-- At second shape parameter $`1`, the inverse regularized incomplete beta function on $`(0, 1)` is
+the power {lean}`u ^ a⁻¹`. -/
 @[simp]
 theorem inverseRegularizedIncompleteBeta_one_right (ha : 0 < a) (hu0 : 0 < u) (hu1 : u < 1) :
     inverseRegularizedIncompleteBeta a 1 u = u ^ a⁻¹ := by
@@ -750,8 +767,8 @@ theorem inverseRegularizedIncompleteBeta_one_right (ha : 0 < a) (hu0 : 0 < u) (h
   rw [regularizedIncompleteBeta_one_right ha hq.1.le hq.2.le, ← Real.rpow_mul hu0.le,
     inv_mul_cancel₀ ha.ne', Real.rpow_one]
 
-/-- At first shape parameter `1`, the inverse regularized incomplete beta function on `(0, 1)` is
-the complementary power `1 - (1 - u) ^ b⁻¹`. -/
+/-- At first shape parameter $`1`, the inverse regularized incomplete beta function on $`(0, 1)` is
+the complementary power {lean}`1 - (1 - u) ^ b⁻¹`. -/
 @[simp]
 theorem inverseRegularizedIncompleteBeta_one_left (hb : 0 < b) (hu0 : 0 < u) (hu1 : u < 1) :
     inverseRegularizedIncompleteBeta 1 b u = 1 - (1 - u) ^ b⁻¹ := by
@@ -761,12 +778,12 @@ theorem inverseRegularizedIncompleteBeta_one_left (hb : 0 < b) (hu0 : 0 < u) (hu
 /-! ## The unit-step recurrence -/
 
 /-- The unit-step recurrence in the first parameter,
-`I_x(a + 1, b) = I_x(a, b) - x ^ a * (1 - x) ^ b / (a * Β(a, b))`, in the form of
+$`I_x(a + 1, b) = I_x(a, b) - x^a (1 - x)^b / (a \cdot \mathrm{B}(a, b))`, in the form of
 [DLMF 8.17.20](https://dlmf.nist.gov/8.17.E20).
 
-The argument is restricted to `0 ≤ x ≤ 1`: outside `[0, 1]` the clamping freezes both regularized
-values at `0` or at `1` while the subtracted term keeps varying with `x`, so the displayed formula
-fails there. -/
+The argument is restricted to $`0 \le x \le 1`: outside $`[0, 1]` the clamping freezes both
+regularized values at $`0` or at $`1` while the subtracted term keeps varying with {lean}`x`, so the
+displayed formula fails there. -/
 theorem regularizedIncompleteBeta_add_one_left (ha : 0 < a) (hb : 0 < b)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta (a + 1) b x = regularizedIncompleteBeta a b x -
@@ -807,10 +824,10 @@ theorem regularizedIncompleteBeta_add_one_left (ha : 0 < a) (hb : 0 < b)
   linear_combination -hftc
 
 /-- The unit-step recurrence in the second parameter,
-`I_x(a, b + 1) = I_x(a, b) + x ^ a * (1 - x) ^ b / (b * Β(a, b))`.
+$`I_x(a, b + 1) = I_x(a, b) + x^a (1 - x)^b / (b \cdot \mathrm{B}(a, b))`.
 
-It is the reflection of `TauCeti.regularizedIncompleteBeta_add_one_left`, and carries the same
-restriction `0 ≤ x ≤ 1` for the same reason. -/
+It is the reflection of {name}`TauCeti.regularizedIncompleteBeta_add_one_left`, and carries the same
+restriction $`0 \le x \le 1` for the same reason. -/
 theorem regularizedIncompleteBeta_add_one_right (ha : 0 < a) (hb : 0 < b)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta a (b + 1) x = regularizedIncompleteBeta a b x +
@@ -822,18 +839,18 @@ theorem regularizedIncompleteBeta_add_one_right (ha : 0 < a) (hb : 0 < b)
     regularizedIncompleteBeta_symm ha hb x]
   ring
 
-/-- The step along the antidiagonal `a + b = const`, which is the recurrence the binomial tail
-runs on:
-`I_x(a, b + 1) - I_x(a + 1, b) = Γ(a + b + 1) / (Γ(a + 1) * Γ(b + 1)) * (x ^ a * (1 - x) ^ b)`.
+/-- The step along the antidiagonal $`a + b = \text{const}`, which is the recurrence the binomial
+tail runs on:
+$`I_x(a, b + 1) - I_x(a + 1, b) = \Gamma(a + b + 1) / (\Gamma(a + 1) \cdot \Gamma(b + 1)) \cdot (x^a \cdot (1 - x)^b)`.
 
-The coefficient is the generalized binomial coefficient `(a + b).choose a`, so at natural
-parameters `a = m` and `b = n - m` the right-hand side is the `m`-th binomial weight
-`(n.choose m) * x ^ m * (1 - x) ^ (n - m)`.
+The coefficient is the generalized binomial coefficient $`\binom{a + b}{a}`, so at natural
+parameters $`a = m` and $`b = n - m` the right-hand side is the $`m`-th binomial weight
+$`\binom{n}{m} x^m (1 - x)^{n - m}`.
 
-The first parameter is only assumed nonnegative. At `a = 0` the identity reads
-`1 - I_x(1, b) = (1 - x) ^ b`, which holds precisely because
-`TauCeti.regularizedIncompleteBeta` takes the value `1` at first parameter `0`: the boundary
-convention is what makes the antidiagonal recurrence start at `a = 0`. -/
+The first parameter is only assumed nonnegative. At $`a = 0` the identity reads
+$`1 - I_x(1, b) = (1 - x)^b`, which holds precisely because
+{name}`TauCeti.regularizedIncompleteBeta` takes the value $`1` at first parameter $`0`: the boundary
+convention is what makes the antidiagonal recurrence start at $`a = 0`. -/
 theorem regularizedIncompleteBeta_add_one_right_sub_add_one_left (ha : 0 ≤ a) (hb : 0 < b)
     (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     regularizedIncompleteBeta a (b + 1) x - regularizedIncompleteBeta (a + 1) b x =

@@ -12,43 +12,48 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import TauCeti.Analysis.Complex.Periodic.Extension
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.DivSinPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Wielandt's theorem and the limit characterization of `Γ`
+# Wielandt's theorem and the limit characterization of $`\Gamma`
 
-Two characterizations of the Gamma function by its functional equation `F(z + 1) = z F(z)`.
+Two characterizations of the Gamma function by its functional equation $`F(z + 1) = z F(z)`.
 
-* **Wielandt's theorem.** A function `F` holomorphic on `Re z > 0` with `F(z + 1) = z F(z)` there
-  and bounded on the strip `1 ≤ Re z < 2` is `F(1) Γ` on `Re z > 0`.
-* **The limit characterization.** A function `f` with `f(1) = 1`, `f(x + 1) = x f(x)` for
-  `x > 0` and `f(x + n)/(n^x f(n)) → 1` as `n → ∞` at a point `x > 0` has `f(x) = Γ(x)`.
+* *Wielandt's theorem.* A function $`F` holomorphic on $`\operatorname{Re} z > 0` with
+  $`F(z + 1) = z F(z)` there and bounded on the strip $`1 \le \operatorname{Re} z < 2` is
+  $`F(1) \Gamma` on $`\operatorname{Re} z > 0`.
+* *The limit characterization.* A function $`f` with $`f(1) = 1`, $`f(x + 1) = x f(x)` for $`x > 0`
+  and $`f(x + n)/(n^x f(n)) \to 1` as $`n \to \infty` at a point $`x > 0` has $`f(x) = \Gamma(x)`.
 
-For Wielandt's theorem we follow Remmert's proof. The quotient `w = F/Γ − F(1)` is holomorphic
-and `1`-periodic on `Re z > 0`, so it extends to an entire `1`-periodic function `W`
-(`Complex.exists_differentiable_periodic_eq`), which vanishes at the integers. The function
-`H(z) = W(z) W(−z) / sin(πz)` is entire (its singularities at the integers are removable, with
-value `0`, by `Complex.differentiable_mul_div_sin_pi_mul`), and on the strip `0 < Re z ≤ 1` it
-equals `v(z) v(2 − z) / (π (1 − z))` for `v = F − F(1) Γ`, by the reflection formula. It changes
-sign under `z ↦ z + 1` and the hypothesis bounds it on that strip, so it is bounded, hence
-constant by Liouville's theorem, with value `H(1) = 0`. So `W(z) W(−z) = 0` everywhere, `W = 0`
-by the identity theorem, and `F = F(1) Γ`.
+For Wielandt's theorem we follow Remmert's proof. The quotient $`w = F/\Gamma - F(1)` is holomorphic
+and $`1`-periodic on $`\operatorname{Re} z > 0`, so it extends to an entire $`1`-periodic function
+$`W` ({name}`Complex.exists_differentiable_periodic_eq`), which vanishes at the integers. The
+function $`H(z) = W(z) W(-z) / \sin(\pi z)` is entire (its singularities at the integers are
+removable, with value $`0`, by {name}`Complex.differentiable_mul_div_sin_pi_mul`), and on the strip
+$`0 < \operatorname{Re} z \le 1` it equals $`v(z) v(2 - z) / (\pi (1 - z))` for
+$`v = F - F(1) \Gamma`, by the reflection formula. It changes sign under $`z \mapsto z + 1` and the
+hypothesis bounds it on that strip, so it is bounded, hence constant by Liouville's theorem, with
+value $`H(1) = 0`. So $`W(z) W(-z) = 0` everywhere, $`W = 0` by the identity theorem, and
+$`F = F(1) \Gamma`.
 
 The limit characterization follows from the functional equation, which gives
-`f(x + n) = x (x + 1) ⋯ (x + n − 1) f(x)` and `f(n) = (n − 1)!`, and Euler's limit formula
-`Real.GammaSeq_tendsto_Gamma`.
+$`f(x + n) = x (x + 1) \cdots (x + n - 1) f(x)` and $`f(n) = (n - 1)!`, and Euler's limit formula
+{name}`Real.GammaSeq_tendsto_Gamma`.
 
 ## Main results
 
-* `Complex.eq_mul_Gamma_of_isBounded`: Wielandt's theorem.
-* `Real.eq_Gamma_of_tendsto_ratio`: the limit characterization.
+* {forward}`Complex.eq_mul_Gamma_of_isBounded`: Wielandt's theorem.
+* {forward}`Real.eq_Gamma_of_tendsto_ratio`: the limit characterization.
 
 ## References
 
-* R. Remmert, *Classical Topics in Complex Function Theory*, Graduate Texts in Mathematics 172,
+* R. Remmert, _Classical Topics in Complex Function Theory_, Graduate Texts in Mathematics 172,
   Springer, 1998, Ch. 2, §2.4, pp. 43–44.
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   Thm. 2.4.1, p. 28.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   Thm. 1.9.4, p. 36.
 -/
 
@@ -59,8 +64,9 @@ open scoped Real
 
 namespace Complex
 
-/-- The vanishing step of Wielandt's theorem: an entire `1`-periodic function `W` that vanishes
-at the integers, with `W(z) W(-z) / sin(πz)` bounded on `{0 < Re z ≤ 1, |Im z| ≥ 1}`, is `0`. -/
+/-- The vanishing step of Wielandt's theorem: an entire $`1`-periodic function {lean}`W` that
+vanishes at the integers, with $`W(z) W(-z) / \sin(\pi z)` bounded on
+$`\{0 < \operatorname{Re} z \le 1, |\operatorname{Im} z| \ge 1\}`, is $`0`. -/
 private theorem eq_zero_of_norm_mul_div_sin_le {W : ℂ → ℂ} (hWd : Differentiable ℂ W)
     (hWp : Function.Periodic W 1) (hWint : ∀ k : ℤ, W k = 0) {B : ℝ}
     (hB : ∀ z : ℂ, 0 < z.re → z.re ≤ 1 → 1 ≤ |z.im| → ‖W z * W (-z) / sin (π * z)‖ ≤ B)
@@ -107,9 +113,10 @@ private theorem eq_zero_of_norm_mul_div_sin_le {W : ℂ → ℂ} (hWd : Differen
   · exact h u (mem_univ u)
   · simpa using h (-u) (mem_univ _)
 
-/-- For `W = v / Γ` on `Re z > 0` and `W` `1`-periodic, `W(z) W(-z) / sin(πz)` equals
-`v(z) v(2 - z) / (π (1 - z))` on the strip `0 < Re z < 2`, by the reflection formula (at `z = 1`
-both sides are `0` by the convention for division by `0`). -/
+/-- For $`W = v / \Gamma` on $`\operatorname{Re} z > 0` and {lean}`W` $`1`-periodic,
+$`W(z) W(-z) / \sin(\pi z)` equals $`v(z) v(2 - z) / (\pi (1 - z))` on the strip
+$`0 < \operatorname{Re} z < 2`, by the reflection formula (at $`z = 1` both sides are $`0` by the
+convention for division by $`0`). -/
 private theorem mul_div_sin_eq {W v : ℂ → ℂ} (hWp : Function.Periodic W 1)
     (hWv : ∀ z : ℂ, 0 < z.re → W z = v z / Gamma z) {z : ℂ} (hz : 0 < z.re) (hz₂ : z.re < 2) :
     W z * W (-z) / sin (π * z) = v z * v (2 - z) / (π * (1 - z)) := by
@@ -139,8 +146,9 @@ private theorem mul_div_sin_eq {W v : ℂ → ℂ} (hWp : Function.Periodic W 1)
   rw [hW2, hWv z hz, hWv (2 - z) (by simp only [sub_re, re_ofNat]; linarith), hΓ2, hsin]
   field_simp
 
-/-- The bound in Wielandt's theorem: for `F` as there and `W = F / Γ - F(1)` on `Re z > 0`,
-`W(z) W(-z) / sin(πz)` is bounded on `{0 < Re z ≤ 1, |Im z| ≥ 1}`. -/
+/-- The bound in Wielandt's theorem: for {lean}`F` as there and $`W = F / \Gamma - F(1)` on
+$`\operatorname{Re} z > 0`, $`W(z) W(-z) / \sin(\pi z)` is bounded on
+$`\{0 < \operatorname{Re} z \le 1, |\operatorname{Im} z| \ge 1\}`. -/
 private theorem exists_norm_mul_div_sin_le {F W : ℂ → ℂ}
     (hb : Bornology.IsBounded (F '' {z | 1 ≤ z.re ∧ z.re < 2})) (hWp : Function.Periodic W 1)
     (hWeq : ∀ z : ℂ, 0 < z.re → W z = F z * (Gamma z)⁻¹ - F 1) :
@@ -182,8 +190,9 @@ private theorem exists_norm_mul_div_sin_le {F W : ℂ → ℂ}
   exact (div_le_self (by positivity) h3).trans (mul_le_mul h1 h2 (norm_nonneg _)
     ((norm_nonneg _).trans h1))
 
-/-- **Wielandt's theorem.** A function `F` holomorphic on `Re z > 0`, with `F(z + 1) = z F(z)`
-there and bounded on the strip `1 ≤ Re z < 2`, is `F(1) Γ(z)` on `Re z > 0`. -/
+/-- *Wielandt's theorem.* A function {lean}`F` holomorphic on $`\operatorname{Re} z > 0`, with
+$`F(z + 1) = z F(z)` there and bounded on the strip $`1 \le \operatorname{Re} z < 2`, is
+$`F(1) \Gamma(z)` on $`\operatorname{Re} z > 0`. -/
 theorem eq_mul_Gamma_of_isBounded {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F {z | 0 < z.re})
     (hrec : ∀ z : ℂ, 0 < z.re → F (z + 1) = z * F z)
     (hb : Bornology.IsBounded (F '' {z | 1 ≤ z.re ∧ z.re < 2})) {z : ℂ} (hz : 0 < z.re) :
@@ -212,8 +221,9 @@ namespace Real
 
 open scoped Nat
 
-/-- **The limit characterization of `Γ`.** If `f(1) = 1`, `f(y + 1) = y f(y)` for every `y > 0`,
-and `f(x + n) / (n^x f(n)) → 1` as `n → ∞` at a point `x > 0`, then `f(x) = Γ(x)`. -/
+/-- *The limit characterization of $`\Gamma`.* If $`f(1) = 1`, $`f(y + 1) = y f(y)` for every
+$`y > 0`, and $`f(x + n) / (n^x f(n)) \to 1` as $`n \to \infty` at a point $`x > 0`, then
+$`f(x) = \Gamma(x)`. -/
 theorem eq_Gamma_of_tendsto_ratio {f : ℝ → ℝ} (h₁ : f 1 = 1)
     (hrec : ∀ y : ℝ, 0 < y → f (y + 1) = y * f y) {x : ℝ}
     (hlim : Tendsto (fun n : ℕ => f (x + n) / ((n : ℝ) ^ x * f n)) atTop (𝓝 1)) (hx : 0 < x) :

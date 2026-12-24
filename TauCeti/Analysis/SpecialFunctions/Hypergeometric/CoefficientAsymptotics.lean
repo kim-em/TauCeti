@@ -11,34 +11,41 @@ public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The size of the Gauss hypergeometric coefficients
 
-The coefficients `cₛ = (a)ₛ (b)ₛ / ((c)ₛ s!)` of the Gauss series `₂F₁(a, b; c; ·)` grow like a
-power of `s`. By Euler's limit formula for the Gamma function in Pochhammer form, the normalized
-coefficients `cₛ / s^(a + b − c − 1)` tend to `Γ(c) / (Γ(a) Γ(b))` for all complex parameters, with
-Mathlib's junk values `Γ(−k) = 0` and `x / 0 = 0` covering the terminating and undefined cases.
-When none of `a`, `b`, `c` is a nonpositive integer this limit is nonzero, and the coefficients are
-asymptotically equivalent to `Γ(c) / (Γ(a) Γ(b)) s^(a + b − c − 1)`.
+The coefficients $`c_s = (a)_s (b)_s / ((c)_s s!)` of the Gauss series $`{}_2F_1(a, b; c; \cdot)`
+grow like a power of $`s`. By Euler's limit formula for the Gamma function in Pochhammer form, the
+normalized coefficients $`c_s / s^{a + b - c - 1}` tend to $`\Gamma(c) / (\Gamma(a) \Gamma(b))` for
+all complex parameters, with Mathlib's junk values $`\Gamma(-k) = 0` and $`x / 0 = 0` covering the
+terminating and undefined cases. When none of $`a`, $`b`, $`c` is a nonpositive integer this limit
+is nonzero, and the coefficients are asymptotically equivalent to
+$`\Gamma(c) / (\Gamma(a) \Gamma(b)) s^{a + b - c - 1}`.
 
 ## Main results
 
-* `Complex.tendsto_ordinaryHypergeometricCoefficient_div_natCast_cpow`: the normalized coefficient
-  limit `cₛ / s^(a + b − c − 1) → Γ(c) / (Γ(a) Γ(b))`, for all complex parameters.
-* `Complex.isBigO_ordinaryHypergeometricCoefficient`,
-  `Complex.isTheta_ordinaryHypergeometricCoefficient`: `cₛ = O(s^(Re(a + b − c) − 1))` for all
-  parameters, with equality of orders when no parameter is a nonpositive integer.
-* `Complex.isBigO_ordinaryHypergeometricCoefficient_add_one_sub`:
-  `cₛ₊₁ − cₛ = O(s^(Re(a + b − c) − 2))`, for all parameters.
+* {forward}`Complex.tendsto_ordinaryHypergeometricCoefficient_div_natCast_cpow`: the normalized
+  coefficient limit $`c_s / s^{a + b - c - 1} \to \Gamma(c) / (\Gamma(a) \Gamma(b))`, for all
+  complex parameters.
+* {forward}`Complex.isBigO_ordinaryHypergeometricCoefficient`,
+  {forward}`Complex.isTheta_ordinaryHypergeometricCoefficient`:
+  $`c_s = O(s^{\operatorname{Re}(a + b - c) - 1})` for all parameters, with equality of orders when
+  no parameter is a nonpositive integer.
+* {forward}`Complex.isBigO_ordinaryHypergeometricCoefficient_add_one_sub`:
+  $`c_{s+1} - c_s = O(s^{\operatorname{Re}(a + b - c) - 2})`, for all parameters.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.2(i), <https://dlmf.nist.gov/15.2.i>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Theorem 2.1.2.
+* NIST Digital Library of Mathematical Functions, §15.2(i), {url}`https://dlmf.nist.gov/15.2.i`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Theorem 2.1.2.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Hypergeometric/Basic/GaussSeries.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Hypergeometric/Basic/GaussSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/Basic/GaussSeries.lean).
 -/
 
 public section
@@ -48,10 +55,10 @@ open scoped Nat Topology
 
 namespace Complex
 
-/-- **The coefficient asymptotic of the Gauss series.** For all complex `a`, `b`, `c`, the
-coefficients `cₛ = (a)ₛ (b)ₛ / ((c)ₛ s!)` of `₂F₁(a, b; c; ·)` satisfy
-`cₛ / s^(a + b − c − 1) → Γ(c) / (Γ(a) Γ(b))`. When a parameter is a nonpositive integer both
-sides are eventually `0`. -/
+/-- *The coefficient asymptotic of the Gauss series.* For all complex {lean}`a`, {lean}`b`,
+{lean}`c`, the coefficients $`c_s = (a)_s (b)_s / ((c)_s s!)` of $`{}_2F_1(a, b; c; \cdot)` satisfy
+$`c_s / s^{a + b - c - 1} \to \Gamma(c) / (\Gamma(a) \Gamma(b))`. When a parameter is a nonpositive
+integer both sides are eventually $`0`. -/
 theorem tendsto_ordinaryHypergeometricCoefficient_div_natCast_cpow (a b c : ℂ) :
     Tendsto (fun n : ℕ => ordinaryHypergeometricCoefficient a b c n / (n : ℂ) ^ (a + b - c - 1))
       atTop (𝓝 (Gamma c / (Gamma a * Gamma b))) := by
@@ -76,8 +83,8 @@ theorem tendsto_ordinaryHypergeometricCoefficient_div_natCast_cpow (a b c : ℂ)
   simp only [div_eq_mul_inv, mul_inv, inv_inv]
   field_simp
 
-/-- The coefficients of the Gauss series are `O(s^(Re(a + b − c) − 1))`, for all complex
-parameters. -/
+/-- The coefficients of the Gauss series are $`O(s^{\operatorname{Re}(a + b - c) - 1})`, for all
+complex parameters. -/
 theorem isBigO_ordinaryHypergeometricCoefficient (a b c : ℂ) :
     ordinaryHypergeometricCoefficient a b c =O[atTop]
       fun n : ℕ => (n : ℝ) ^ (a + b - c - 1).re := by
@@ -88,8 +95,8 @@ theorem isBigO_ordinaryHypergeometricCoefficient (a b c : ℂ) :
   · filter_upwards [eventually_ne_atTop 0] with n hn h0
     exact absurd h0 (cpow_ne_zero_iff.mpr (Or.inl (Nat.cast_ne_zero.mpr hn)))
 
-/-- When none of `a`, `b`, `c` is a nonpositive integer, the coefficients of the Gauss series are
-of exact order `s^(Re(a + b − c) − 1)`. -/
+/-- When none of {lean}`a`, {lean}`b`, {lean}`c` is a nonpositive integer, the coefficients of the
+Gauss series are of exact order $`s^{\operatorname{Re}(a + b - c) - 1}`. -/
 theorem isTheta_ordinaryHypergeometricCoefficient {a b c : ℂ} (ha : ∀ k : ℕ, a ≠ -k)
     (hb : ∀ k : ℕ, b ≠ -k) (hc : ∀ k : ℕ, c ≠ -k) :
     ordinaryHypergeometricCoefficient a b c =Θ[atTop]
@@ -104,10 +111,10 @@ theorem isTheta_ordinaryHypergeometricCoefficient {a b c : ℂ} (ha : ∀ k : �
   simp only [Function.comp_def, ofReal_natCast] at h
   exact h
 
-/-- The recurrence multiplier `r(s) = (a + s)(b + s) / ((s + 1)(c + s))` of the Gauss coefficients,
-`cₛ₊₁ = r(s) cₛ` (`TauCeti.ordinaryHypergeometricCoefficient_add_one`), satisfies
-`r(s) − 1 = O(1 / s)`, for all complex parameters. It is the ratio `cₛ₊₁ / cₛ` only where
-`cₛ ≠ 0`; for a terminating series the coefficients vanish from some index on. -/
+/-- The recurrence multiplier $`r(s) = (a + s)(b + s) / ((s + 1)(c + s))` of the Gauss coefficients,
+$`c_{s+1} = r(s) c_s` ({name}`TauCeti.ordinaryHypergeometricCoefficient_add_one`), satisfies
+$`r(s) - 1 = O(1 / s)`, for all complex parameters. It is the ratio $`c_{s+1} / c_s` only where
+$`c_s \ne 0`; for a terminating series the coefficients vanish from some index on. -/
 private theorem isBigO_coefficientRatio_sub_one (a b c : ℂ) :
     (fun n : ℕ => (a + n) * (b + n) / ((n + 1) * (c + n)) - 1) =O[atTop]
       fun n : ℕ => (n : ℝ) ^ (-1 : ℝ) := by
@@ -139,7 +146,7 @@ private theorem isBigO_coefficientRatio_sub_one (a b c : ℂ) :
     ring
 
 /-- The differences of consecutive coefficients of the Gauss series are
-`O(s^(Re(a + b − c) − 2))`, for all complex parameters. -/
+$`O(s^{\operatorname{Re}(a + b - c) - 2})`, for all complex parameters. -/
 theorem isBigO_ordinaryHypergeometricCoefficient_add_one_sub (a b c : ℂ) :
     (fun n : ℕ => ordinaryHypergeometricCoefficient a b c (n + 1) -
       ordinaryHypergeometricCoefficient a b c n) =O[atTop]

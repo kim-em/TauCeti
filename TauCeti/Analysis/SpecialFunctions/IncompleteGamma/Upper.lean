@@ -11,76 +11,83 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex upper incomplete Gamma function
 
-`Complex.upperIncompleteGamma` is the principal upper incomplete Gamma function, defined
-by the integral along the horizontal ray from `z` to infinity. When `z` belongs to
-`Complex.slitPlane`, this ray stays away from zero, so its integrand is absolutely integrable
-for every complex parameter `a`, including nonpositive integers. This avoids relying on
-`Γ(a) - γ(a, z)` or `Γ(a) Q(a, z)` at the poles of the classical Gamma function.
+{forward}`Complex.upperIncompleteGamma` is the principal upper incomplete Gamma function, defined
+by the integral along the horizontal ray from $`z` to infinity. When $`z` belongs to
+{name}`Complex.slitPlane`, this ray stays away from zero, so its integrand is absolutely integrable
+for every complex parameter $`a`, including nonpositive integers. This avoids relying on
+$`\Gamma(a) - \gamma(a, z)` or $`\Gamma(a) Q(a, z)` at the poles of the classical Gamma function.
 
-On the positive real axis it agrees with the usual integral over `(x, ∞)`, including
-parameters with nonpositive real part. `Complex.partialGamma_add_upperIncompleteGamma`
-splits Euler's Gamma integral into Mathlib's `Complex.partialGamma` and the upper tail
-when `0 < a.re` and the real endpoint is nonnegative.
+On the positive real axis it agrees with the usual integral over $`(x, \infty)`, including
+parameters with nonpositive real part. {forward}`Complex.partialGamma_add_upperIncompleteGamma`
+splits Euler's Gamma integral into Mathlib's {name}`Complex.partialGamma` and the upper tail
+when $`0 < \operatorname{Re} a` and the real endpoint is nonnegative.
 
-For `z` on the branch cut the same totalized Bochner integral is used: it need not converge
+For $`z` on the branch cut the same totalized Bochner integral is used: it need not converge
 and then takes the junk value zero. No agreement with analytic continuation on the branch
 cut is asserted.
 
-For `z` in the slit plane, `Γ(a, z)` is holomorphic in `z` with derivative `−z^{a−1} e^{−z}`
-(DLMF 8.8.13) and entire in `a`, and it satisfies the differential equations DLMF 8.2.12–8.2.13.
-On the closed positive real axis `x ↦ Γ(a, x)` is continuous for `0 < Re a`, so `Γ(a, x) → Γ(a)`
-as `x → 0+`.
+For $`z` in the slit plane, $`\Gamma(a, z)` is holomorphic in $`z` with derivative
+$`-z^{a-1} e^{-z}` (DLMF 8.8.13) and entire in $`a`, and it satisfies the differential equations
+DLMF 8.2.12–8.2.13. On the closed positive real axis $`x \mapsto \Gamma(a, x)` is continuous for
+$`0 < \operatorname{Re} a`, so $`\Gamma(a, x) \to \Gamma(a)` as $`x \to 0+`.
 
 ## Main results
 
-* `Complex.upperIncompleteGamma_ofReal_eq_ofReal_integral`,
-  `Complex.upperIncompleteGamma_ofReal_im`: for real `a` and `0 ≤ x`, `Γ(a, x)` is the real
-  integral `∫ₓ^∞ t^{a−1} e^{−t} dt`, hence real;
-* `Complex.strictAntiOn_upperIncompleteGamma_ofReal_re`,
-  `Complex.upperIncompleteGamma_ofReal_re_pos`,
-  `Complex.upperIncompleteGamma_ofReal_re_le_rpow_mul_exp_neg`: for real `a`, `Γ(a, x)` is
-  positive and strictly decreasing in `x > 0`, and `Γ(a, x) ≤ x^{a−1} e^{−x}` for `a ≤ 1`
-  (DLMF 8.10.1);
-* `Complex.hasDerivAt_upperIncompleteGamma`, `Complex.deriv_upperIncompleteGamma`,
-  `Complex.analyticOnNhd_upperIncompleteGamma`: `∂Γ(a, z)/∂z = −z^{a−1} e^{−z}` on the slit
-  plane (DLMF 8.8.13), so `Γ(a, ·)` is holomorphic there;
-* `Complex.upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral`: `Γ(a, z) − Γ(a, z + w)`
-  is the integral of `t^{a−1} e^{−t}` along the segment from `z` to `z + w`, when that segment
-  lies in the slit plane;
-* `Complex.differentiable_upperIncompleteGamma_left`: `Γ(·, z)` is entire for `z` in the slit
-  plane;
-* `Complex.continuousOn_upperIncompleteGamma_ofReal`,
-  `Complex.tendsto_upperIncompleteGamma_ofReal_nhdsGT_zero`: for `0 < Re a`, `x ↦ Γ(a, x)` is
-  continuous on `[0, ∞)` and `Γ(a, x) → Γ(a)` as `x → 0+`;
-* `Complex.upperIncompleteGamma_ode`: DLMF 8.2.12 for `Γ(a, ·)`;
-* `Complex.deriv_exp_mul_cpow_one_sub_mul_upperIncompleteGamma`,
-  `Complex.exp_mul_cpow_one_sub_mul_upperIncompleteGamma_ode`: the derivative of
-  `e^z z^{1−a} Γ(a, z)` and DLMF 8.2.13 for it.
+* {forward}`Complex.upperIncompleteGamma_ofReal_eq_ofReal_integral`,
+  {forward}`Complex.upperIncompleteGamma_ofReal_im`: for real $`a` and $`0 \le x`, $`\Gamma(a, x)`
+  is the real integral $`\int_x^\infty t^{a-1} e^{-t}\, dt`, hence real;
+* {forward}`Complex.strictAntiOn_upperIncompleteGamma_ofReal_re`,
+  {forward}`Complex.upperIncompleteGamma_ofReal_re_pos`,
+  {forward}`Complex.upperIncompleteGamma_ofReal_re_le_rpow_mul_exp_neg`: for real $`a`,
+  $`\Gamma(a, x)` is positive and strictly decreasing in $`x > 0`, and
+  $`\Gamma(a, x) \le x^{a-1} e^{-x}` for $`a \le 1` (DLMF 8.10.1);
+* {forward}`Complex.hasDerivAt_upperIncompleteGamma`, {forward}`Complex.deriv_upperIncompleteGamma`,
+  {forward}`Complex.analyticOnNhd_upperIncompleteGamma`:
+  $`\partial\Gamma(a, z)/\partial z = -z^{a-1} e^{-z}` on the slit plane (DLMF 8.8.13), so
+  $`\Gamma(a, \cdot)` is holomorphic there;
+* {forward}`Complex.upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral`:
+  $`\Gamma(a, z) - \Gamma(a, z + w)` is the integral of $`t^{a-1} e^{-t}` along the segment from
+  $`z` to $`z + w`, when that segment lies in the slit plane;
+* {forward}`Complex.differentiable_upperIncompleteGamma_left`: $`\Gamma(\cdot, z)` is entire for
+  $`z` in the slit plane;
+* {forward}`Complex.continuousOn_upperIncompleteGamma_ofReal`,
+  {forward}`Complex.tendsto_upperIncompleteGamma_ofReal_nhdsGT_zero`: for
+  $`0 < \operatorname{Re} a`, $`x \mapsto \Gamma(a, x)` is continuous on $`[0, \infty)` and
+  $`\Gamma(a, x) \to \Gamma(a)` as $`x \to 0+`;
+* {forward}`Complex.upperIncompleteGamma_ode`: DLMF 8.2.12 for $`\Gamma(a, \cdot)`;
+* {forward}`Complex.deriv_exp_mul_cpow_one_sub_mul_upperIncompleteGamma`,
+  {forward}`Complex.exp_mul_cpow_one_sub_mul_upperIncompleteGamma_ode`: the derivative of
+  $`e^z z^{1-a} \Gamma(a, z)` and DLMF 8.2.13 for it.
 
 ## Implementation notes
 
-The derivative in `z` differentiates under the ray integral with
-`TauCeti.hasDerivAt_integral_mul_ofReal_add_cpow` and integrates the derivative of
-`t ↦ e^{−t} (t + z)^{a−1}` along the ray. Holomorphy in `a` is
-`TauCeti.hasDerivAt_integral_of_dominated_of_differentiableOn`, with the integrand dominated on
-the unit ball of parameters by `Complex.norm_cpow_le_of_mem_closedBall`. Continuity on the
-positive axis is Mathlib's `MeasureTheory.IntegrableOn.continuousOn_Ici_primitive_Ioi`.
+The derivative in $`z` differentiates under the ray integral with
+{name}`TauCeti.hasDerivAt_integral_mul_ofReal_add_cpow` and integrates the derivative of
+$`t \mapsto e^{-t} (t + z)^{a-1}` along the ray. Holomorphy in $`a` is
+{name}`TauCeti.hasDerivAt_integral_of_dominated_of_differentiableOn`, with the integrand dominated
+on the unit ball of parameters by {name}`Complex.norm_cpow_le_of_mem_closedBall`. Continuity on the
+positive axis is Mathlib's {name}`MeasureTheory.IntegrableOn.continuousOn_Ici_primitive_Ioi`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§8.2, 8.8, especially 8.2.2.
-  <https://dlmf.nist.gov/8.2>
+  {url}`https://dlmf.nist.gov/8.2`
 
-The results after `Complex.partialGamma_add_upperIncompleteGamma` are new proofs; the statements
-follow DLMF. `Complex.upperIncompleteGamma_ofReal_eq_ofReal_integral` is adapted from the lean-DLMF
-project (<https://github.com/bjbraams/lean-DLMF>), file `DLMF/IncompleteGamma/RealIntegrals.lean`.
-`Complex.upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral` adapts the
-fundamental-theorem step of lean-DLMF's `incompleteGamma_increment_series`, file
-`DLMF/IncompleteGamma/SeriesRecurrences.lean`, from `γ(a, ·)` to `Γ(a, ·)`.
+The results after {forward}`Complex.partialGamma_add_upperIncompleteGamma` are new proofs; the
+statements follow DLMF. {forward}`Complex.upperIncompleteGamma_ofReal_eq_ofReal_integral` is adapted
+from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/IncompleteGamma/RealIntegrals.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/RealIntegrals.lean).
+{forward}`Complex.upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral` adapts the
+fundamental-theorem step of lean-DLMF's increment-series lemma, file
+[DLMF/IncompleteGamma/SeriesRecurrences.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/SeriesRecurrences.lean),
+from $`\gamma(a, \cdot)` to $`\Gamma(a, \cdot)`.
 -/
 
 public section
@@ -90,12 +97,12 @@ open scoped Topology
 
 namespace Complex
 
-/-- The principal upper incomplete Gamma function with complex parameter `a` and ray
-endpoint `z`, defined by
-`Γ(a, z) = exp (-z) * ∫ t in Ioi (0 : ℝ), (z + t) ^ (a - 1) * exp (-t)`.
-When `z` lies on the nonpositive real axis this still uses the principal complex power and
-the Bochner integral, which is zero when the integrand is not integrable; agreement with
-analytic continuation there is not asserted. -/
+/-- The principal upper incomplete Gamma function with complex parameter {lean}`a` and ray endpoint
+{lean}`z`, defined by $`\Gamma(a, z) =`
+{lean}`Complex.exp (-z) * ∫ t in Ioi (0 : ℝ), (z + t) ^ (a - 1) * Complex.exp (-(t : ℂ))`. When
+{lean}`z` lies on the nonpositive real axis this still uses the principal complex power and the
+Bochner integral, which is zero when the integrand is not integrable; agreement with analytic
+continuation there is not asserted. -/
 noncomputable def upperIncompleteGamma (a z : ℂ) : ℂ :=
   _root_.Complex.exp (-z) *
     ∫ t in Ioi (0 : ℝ), (z + t) ^ (a - 1) * _root_.Complex.exp (-(t : ℂ))
@@ -106,9 +113,9 @@ theorem upperIncompleteGamma_def (a z : ℂ) :
       _root_.Complex.exp (-z) *
         ∫ t in Ioi (0 : ℝ), (z + t) ^ (a - 1) * _root_.Complex.exp (-(t : ℂ)) := (rfl)
 
-/-- Absolute convergence of the horizontal-ray integrand
-`(z + t) ^ (a - 1) * exp (-(z + t))` of `Complex.upperIncompleteGamma_eq_integral` on the slit
-plane, for every complex parameter `a`. -/
+/-- Absolute convergence of the horizontal-ray integrand $`(z + t)^{a - 1} \cdot \exp (-(z + t))` of
+{forward}`Complex.upperIncompleteGamma_eq_integral` on the slit plane, for every complex parameter
+{lean}`a`. -/
 theorem integrableOn_upperIncompleteGamma_integrand (a : ℂ) {z : ℂ}
     (hz : z ∈ _root_.Complex.slitPlane) :
     IntegrableOn (fun t : ℝ => (z + t) ^ (a - 1) * _root_.Complex.exp (-(z + t)))
@@ -148,7 +155,7 @@ theorem upperIncompleteGamma_eq_integral (a z : ℂ) :
   ring
 
 /-- On a real ray, the upper incomplete Gamma function is the usual tail integral.
-The identity also holds at the definition's junk values; convergence is guaranteed for `x > 0`. -/
+The identity also holds at the definition's junk values; convergence is guaranteed for $`x > 0`. -/
 theorem upperIncompleteGamma_ofReal (a : ℂ) (x : ℝ) :
     upperIncompleteGamma a x =
       ∫ t in Ioi x, (t : ℂ) ^ (a - 1) * _root_.Complex.exp (-(t : ℂ)) := by
@@ -158,20 +165,21 @@ theorem upperIncompleteGamma_ofReal (a : ℂ) (x : ℝ) :
       (MeasurableEquiv.addLeft x).measurableEmbedding
       (fun t : ℝ => (t : ℂ) ^ (a - 1) * _root_.Complex.exp (-(t : ℂ))) (Ioi x)
 
-/-- For real `a` and `0 ≤ x`, `Γ(a, x)` is the real tail integral `∫ₓ^∞ t^{a−1} e^{−t} dt`. -/
+/-- For real {lean}`a` and $`0 \le x`, $`\Gamma(a, x)` is the real tail integral
+$`\int_x^\infty t^{a-1} e^{-t}\, dt`. -/
 theorem upperIncompleteGamma_ofReal_eq_ofReal_integral (a : ℝ) {x : ℝ} (hx : 0 ≤ x) :
     upperIncompleteGamma a x = ((∫ t in Ioi x, t ^ (a - 1) * Real.exp (-t) : ℝ) : ℂ) := by
   rw [upperIncompleteGamma_ofReal, ← integral_complex_ofReal]
   refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
   rw [ofReal_mul, ofReal_cpow (hx.trans ht.le), ofReal_exp, ofReal_sub, ofReal_one, ofReal_neg]
 
-/-- `Γ(a, x)` is real for every real `a` and `0 ≤ x`. -/
+/-- $`\Gamma(a, x)` is real for every real {lean}`a` and $`0 \le x`. -/
 @[simp]
 theorem upperIncompleteGamma_ofReal_im (a : ℝ) {x : ℝ} (hx : 0 ≤ x) :
     (upperIncompleteGamma a x).im = 0 := by
   rw [upperIncompleteGamma_ofReal_eq_ofReal_integral a hx, ofReal_im]
 
-/-- For real `a`, `x ↦ Γ(a, x)` is strictly decreasing on `(0, ∞)`. -/
+/-- For real {lean}`a`, $`x \mapsto \Gamma(a, x)` is strictly decreasing on $`(0, \infty)`. -/
 theorem strictAntiOn_upperIncompleteGamma_ofReal_re (a : ℝ) :
     StrictAntiOn (fun x : ℝ => (upperIncompleteGamma a x).re) (Ioi 0) := by
   intro x (hx : 0 < x) y _ hxy
@@ -187,7 +195,7 @@ theorem strictAntiOn_upperIncompleteGamma_ofReal_re (a : ℝ) :
   have ht0 := hx.trans ht.1
   positivity
 
-/-- For real `a` and `0 < x`, `Γ(a, x) > 0`. -/
+/-- For real {lean}`a` and $`0 < x`, $`\Gamma(a, x) > 0`. -/
 theorem upperIncompleteGamma_ofReal_re_pos (a : ℝ) {x : ℝ} (hx : 0 < x) :
     0 < (upperIncompleteGamma a x).re := by
   have hx1 : 0 < x + 1 := hx.trans (lt_add_one x)
@@ -199,7 +207,7 @@ theorem upperIncompleteGamma_ofReal_re_pos (a : ℝ) {x : ℝ} (hx : 0 < x) :
   have ht0 := hx1.trans ht
   positivity
 
-/-- **DLMF 8.10.1**: for `a ≤ 1` and `0 < x`, `Γ(a, x) ≤ x^{a−1} e^{−x}`. -/
+/-- *DLMF 8.10.1*: for $`a \le 1` and $`0 < x`, $`\Gamma(a, x) \le x^{a-1} e^{-x}`. -/
 theorem upperIncompleteGamma_ofReal_re_le_rpow_mul_exp_neg {a x : ℝ} (ha : a ≤ 1) (hx : 0 < x) :
     (upperIncompleteGamma a x).re ≤ x ^ (a - 1) * Real.exp (-x) := by
   have hint : IntegrableOn (fun t : ℝ => t ^ (a - 1) * Real.exp (-t)) (Ioi x) := by
@@ -233,7 +241,7 @@ theorem upperIncompleteGamma_zero_right {a : ℂ} (ha : 0 < a.re) :
   simp [_root_.Complex.ofReal_exp, mul_comm]
 
 /-- Splitting Euler's Gamma integral at a nonnegative real endpoint gives the upper
-incomplete Gamma function and Mathlib's `Complex.partialGamma`. -/
+incomplete Gamma function and Mathlib's {name}`Complex.partialGamma`. -/
 theorem partialGamma_add_upperIncompleteGamma {a : ℂ} (ha : 0 < a.re)
     {x : ℝ} (hx : 0 ≤ x) :
     _root_.Complex.partialGamma a x + upperIncompleteGamma a x = _root_.Complex.Gamma a := by
@@ -245,7 +253,7 @@ theorem partialGamma_add_upperIncompleteGamma {a : ℂ} (ha : 0 < a.re)
 
 /-! ### Holomorphy in the endpoint -/
 
-/-- **DLMF 8.8.13**: on the slit plane, `Γ(a, ·)` has derivative `−z^{a−1} e^{−z}`. -/
+/-- *DLMF 8.8.13*: on the slit plane, $`\Gamma(a, \cdot)` has derivative $`-z^{a-1} e^{-z}`. -/
 theorem hasDerivAt_upperIncompleteGamma {z : ℂ} (hz : z ∈ slitPlane) (a : ℂ) :
     HasDerivAt (upperIncompleteGamma a) (-(z ^ (a - 1) * cexp (-z))) z := by
   -- the ray integrand in the product order of the parametric-integral API
@@ -290,15 +298,16 @@ theorem hasDerivAt_upperIncompleteGamma {z : ℂ} (hz : z ∈ slitPlane) (a : �
   refine ((hasDerivAt_neg z).cexp.mul hI).congr_deriv ?_
   linear_combination cexp (-z) * hFTC
 
-/-- **DLMF 8.8.13** for `deriv`: on the slit plane, `∂Γ(a, z)/∂z = −z^{a−1} e^{−z}`. -/
+/-- *DLMF 8.8.13* for {name}`deriv`: on the slit plane,
+$`\partial\Gamma(a, z)/\partial z = -z^{a-1} e^{-z}`. -/
 @[simp]
 theorem deriv_upperIncompleteGamma {z : ℂ} (hz : z ∈ slitPlane) (a : ℂ) :
     deriv (upperIncompleteGamma a) z = -(z ^ (a - 1) * cexp (-z)) :=
   (hasDerivAt_upperIncompleteGamma hz a).deriv
 
-/-- **DLMF 8.2.2** along a segment: if the segment from `z` to `z + w` lies in the slit plane,
-then `Γ(a, z) − Γ(a, z + w) = ∫₀¹ w (z + t w)^{a−1} e^{−(z + t w)} dt`, the integral of
-`t^{a−1} e^{−t}` along that segment. -/
+/-- *DLMF 8.2.2* along a segment: if the segment from {lean}`z` to $`z + w` lies in the slit plane,
+then $`\Gamma(a, z) - \Gamma(a, z + w) = \int_0^1 w (z + t w)^{a-1} e^{-(z + t w)}\, dt`, the
+integral of $`t^{a-1} e^{-t}` along that segment. -/
 theorem upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral (a : ℂ) {z w : ℂ}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, z + t * w ∈ slitPlane) :
     upperIncompleteGamma a z - upperIncompleteGamma a (z + w) =
@@ -322,7 +331,7 @@ theorem upperIncompleteGamma_sub_upperIncompleteGamma_add_eq_integral (a : ℂ) 
   simp only [ofReal_one, one_mul, ofReal_zero, zero_mul, add_zero]
   ring
 
-/-- `Γ(a, ·)` is analytic on the slit plane. -/
+/-- $`\Gamma(a, \cdot)` is analytic on the slit plane. -/
 theorem analyticOnNhd_upperIncompleteGamma (a : ℂ) :
     AnalyticOnNhd ℂ (upperIncompleteGamma a) slitPlane :=
   DifferentiableOn.analyticOnNhd
@@ -331,7 +340,7 @@ theorem analyticOnNhd_upperIncompleteGamma (a : ℂ) :
 
 /-! ### Holomorphy in the parameter -/
 
-/-- `Γ(·, z)` is entire for `z` in the slit plane. -/
+/-- $`\Gamma(\cdot, z)` is entire for {lean}`z` in the slit plane. -/
 theorem differentiable_upperIncompleteGamma_left {z : ℂ} (hz : z ∈ slitPlane) :
     Differentiable ℂ fun a => upperIncompleteGamma a z := by
   intro a₀
@@ -386,14 +395,16 @@ theorem differentiable_upperIncompleteGamma_left {z : ℂ} (hz : z ∈ slitPlane
 
 /-! ### The limit at the origin along the positive axis -/
 
-/-- For `0 < Re a`, `x ↦ Γ(a, x)` is continuous on the closed positive real axis. -/
+/-- For $`0 < \operatorname{Re} a`, $`x \mapsto \Gamma(a, x)` is continuous on the closed positive
+real axis. -/
 theorem continuousOn_upperIncompleteGamma_ofReal (a : ℂ) (ha : 0 < a.re) :
     ContinuousOn (fun x : ℝ => upperIncompleteGamma a x) (Ici 0) := by
   have hf : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (a - 1) * cexp (-(t : ℂ))) (Ioi 0) := by
     simpa only [ofReal_exp, ofReal_neg, mul_comm] using GammaIntegral_convergent ha
   simpa only [upperIncompleteGamma_ofReal] using hf.continuousOn_Ici_primitive_Ioi
 
-/-- `Γ(a, x) → Γ(a)` as `x → 0+` along the positive real axis, for `0 < Re a`. -/
+/-- $`\Gamma(a, x) \to \Gamma(a)` as $`x \to 0+` along the positive real axis, for
+$`0 < \operatorname{Re} a`. -/
 theorem tendsto_upperIncompleteGamma_ofReal_nhdsGT_zero (a : ℂ) (ha : 0 < a.re) :
     Tendsto (fun x : ℝ => upperIncompleteGamma a x) (𝓝[>] 0) (𝓝 (Gamma a)) := by
   have h := continuousOn_upperIncompleteGamma_ofReal a ha 0 (mem_Ici.mpr le_rfl)
@@ -402,8 +413,8 @@ theorem tendsto_upperIncompleteGamma_ofReal_nhdsGT_zero (a : ℂ) (ha : 0 < a.re
 
 /-! ### Differential equations -/
 
-/-- **DLMF 8.2.12** for `Γ`: on the slit plane, `w = Γ(a, ·)` satisfies
-`w'' + (1 + (1 − a)/z) w' = 0`. -/
+/-- *DLMF 8.2.12* for $`\Gamma`: on the slit plane, $`w = \Gamma(a, \cdot)` satisfies
+$`w'' + (1 + (1 - a)/z) w' = 0`. -/
 theorem upperIncompleteGamma_ode (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv (deriv (upperIncompleteGamma a)) z +
       (1 + (1 - a) / z) * deriv (upperIncompleteGamma a) z = 0 := by
@@ -416,7 +427,8 @@ theorem upperIncompleteGamma_ode (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   rw [hd.deriv_eq, deriv_upperIncompleteGamma hz a, h.deriv]
   ring
 
-/-- On the slit plane, `w(z) = e^z z^{1−a} Γ(a, z)` has derivative `(1 + (1 − a)/z) w(z) − 1`. -/
+/-- On the slit plane, $`w(z) = e^z z^{1-a} \Gamma(a, z)` has derivative
+$`(1 + (1 - a)/z) w(z) - 1`. -/
 theorem hasDerivAt_exp_mul_cpow_one_sub_mul_upperIncompleteGamma (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun w => cexp w * w ^ (1 - a) * upperIncompleteGamma a w)
@@ -437,8 +449,8 @@ theorem hasDerivAt_exp_mul_cpow_one_sub_mul_upperIncompleteGamma (a : ℂ) {z : 
   field_simp
   ring
 
-/-- On the slit plane, the derivative of `w(z) = e^z z^{1−a} Γ(a, z)` is
-`(1 + (1 − a)/z) w(z) − 1`. -/
+/-- On the slit plane, the derivative of $`w(z) = e^z z^{1-a} \Gamma(a, z)` is
+$`(1 + (1 - a)/z) w(z) - 1`. -/
 @[simp]
 theorem deriv_exp_mul_cpow_one_sub_mul_upperIncompleteGamma (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
@@ -446,8 +458,8 @@ theorem deriv_exp_mul_cpow_one_sub_mul_upperIncompleteGamma (a : ℂ) {z : ℂ}
       (1 + (1 - a) / z) * (cexp z * z ^ (1 - a) * upperIncompleteGamma a z) - 1 :=
   (hasDerivAt_exp_mul_cpow_one_sub_mul_upperIncompleteGamma a hz).deriv
 
-/-- **DLMF 8.2.13**: on the slit plane, `w(z) = e^z z^{1−a} Γ(a, z)` satisfies
-`w'' − (1 + (1 − a)/z) w' + ((1 − a)/z²) w = 0`. -/
+/-- *DLMF 8.2.13*: on the slit plane, $`w(z) = e^z z^{1-a} \Gamma(a, z)` satisfies
+$`w'' - (1 + (1 - a)/z) w' + ((1 - a)/z^2) w = 0`. -/
 theorem exp_mul_cpow_one_sub_mul_upperIncompleteGamma_ode (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     deriv (deriv fun w => cexp w * w ^ (1 - a) * upperIncompleteGamma a w) z -

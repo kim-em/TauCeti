@@ -14,60 +14,70 @@ import Mathlib.NumberTheory.Harmonic.GammaDeriv
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.NearZero
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Complementary
 import TauCeti.NumberTheory.Harmonic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series and the value at the origin of the generalized exponential integral
 
 This file proves the series of the generalized exponential integral
-`E_p(z) = z^{p−1} Γ(1 − p, z)` (`TauCeti.expIntegralE`) about the origin, its closed forms at
-the positive integral orders, the corresponding formulas for `Γ(−n, z)`, and its limit at the
-origin. Throughout, `z` ranges over `slitPlane`, where `E_p` is the principal branch.
+$`E_p(z) = z^{p-1} \Gamma(1 - p, z)` ({name}`TauCeti.expIntegralE`) about the origin, its closed
+forms at the positive integral orders, the corresponding formulas for $`\Gamma(-n, z)`, and its
+limit at the origin. Throughout, $`z` ranges over {name}`Complex.slitPlane`, where $`E_p` is the
+principal branch.
 
 ## Main results
 
-* `TauCeti.tricomiIncompleteGamma_one_sub`: `γ*(1 − p, z) = z^{p−1} − E_p(z)/Γ(1 − p)` for every
-  `p`, and `TauCeti.hasSum_cpow_sub_expIntegralE_div_Gamma`, its series form DLMF 8.19.11;
-* `TauCeti.hasSum_cpow_mul_Gamma_sub_expIntegralE`: DLMF 8.19.10,
-  `E_p(z) = z^{p−1} Γ(1 − p) − ∑ (−z)ᵏ/(k! (1 − p + k))` for `p ∉ ℤ_{>0}`;
-* `TauCeti.hasSum_mul_digamma_sub_log_sub_expIntegralE`: DLMF 8.19.8,
-  `E_{n+1}(z) = ((−z)ⁿ/n!) (ψ(n + 1) − ln z) − ∑_{k ≠ n} (−z)ᵏ/(k! (k − n))`;
-* `TauCeti.expIntegralE_natCast_add_one`: DLMF 8.19.7, `E_{n+1}` in terms of `E₁`;
-* `TauCeti.hasSum_pow_div_factorial_mul_digamma`: DLMF 6.6.3,
-  `∑ ψ(k + 1) zᵏ/k! = e^z (E₁(z) + ln z)`, and
-  `TauCeti.expIntegralE_natCast_add_one_eq_tsum_digamma`, DLMF 8.19.9;
-* `TauCeti.upperIncompleteGamma_neg_natCast` and
-  `TauCeti.hasSum_mul_upperIncompleteGamma_neg_natCast`: the two forms of DLMF 8.4.15 for
-  `Γ(−n, z)`;
-* `TauCeti.tendsto_mul_expIntegralE_zero`: `z E_q(z) → 0` as `z → 0` for `Re q > 0`;
-* `TauCeti.tendsto_expIntegralE_zero` and `TauCeti.continuousOn_update_expIntegralE_zero`:
-  DLMF 8.19.6, `E_p(z) → 1/(p − 1)` as `z → 0` for `Re p > 1`, so that the extension of `E_p` by
-  `E_p(0) = 1/(p − 1)` is continuous on `slitPlane ∪ {0}`.
+* {forward}`TauCeti.tricomiIncompleteGamma_one_sub`:
+  $`\gamma\cdot(1 - p, z) = z^{p-1} - E_p(z)/\Gamma(1 - p)` for every $`p`, and
+  {forward}`TauCeti.hasSum_cpow_sub_expIntegralE_div_Gamma`, its series form DLMF 8.19.11;
+* {forward}`TauCeti.hasSum_cpow_mul_Gamma_sub_expIntegralE`: DLMF 8.19.10,
+  $`E_p(z) = z^{p-1} \Gamma(1 - p) - \sum (-z)^k/(k! (1 - p + k))` for $`p \notin \mathbb{Z}_{>0}`;
+* {forward}`TauCeti.hasSum_mul_digamma_sub_log_sub_expIntegralE`: DLMF 8.19.8,
+  $`E_{n+1}(z) = ((-z)^n/n!) (\psi(n + 1) - ln z) - \sum_{k \ne n} (-z)^k/(k! (k - n))`;
+* {forward}`TauCeti.expIntegralE_natCast_add_one`: DLMF 8.19.7, $`E_{n+1}` in terms of $`E_1`;
+* {forward}`TauCeti.hasSum_pow_div_factorial_mul_digamma`: DLMF 6.6.3,
+  $`\sum \psi(k + 1) z^k/k! = e^z (E_1(z) + \ln z)`, and
+  {forward}`TauCeti.expIntegralE_natCast_add_one_eq_tsum_digamma`, DLMF 8.19.9;
+* {forward}`TauCeti.upperIncompleteGamma_neg_natCast` and
+  {forward}`TauCeti.hasSum_mul_upperIncompleteGamma_neg_natCast`: the two forms of DLMF 8.4.15 for
+  $`\Gamma(-n, z)`;
+* {forward}`TauCeti.tendsto_mul_expIntegralE_zero`: $`z E_q(z) \to 0` as $`z \to 0` for
+  $`\operatorname{Re} q > 0`;
+* {forward}`TauCeti.tendsto_expIntegralE_zero` and
+  {forward}`TauCeti.continuousOn_update_expIntegralE_zero`: DLMF 8.19.6, $`E_p(z) \to 1/(p - 1)` as
+  $`z \to 0` for $`\operatorname{Re} p > 1`, so that the extension of $`E_p` by
+  $`E_p(0) = 1/(p - 1)` is continuous on {lean}`Complex.slitPlane ∪ {0}`.
 
-The remaining special values of the section, DLMF 8.19.5 (`E₀(z) = e^{−z}/z`), 8.4.4
-(`Γ(0, z) = E₁(z)`) and 8.4.13 (`Γ(1 − n, z) = z^{1−n} E_n(z)`), are
-`TauCeti.expIntegralE_zero_left`, `TauCeti.expIntegralE_one_left` and
-`TauCeti.cpow_one_sub_mul_expIntegralE`.
+The remaining special values of the section, DLMF 8.19.5 ($`E_0(z) = e^{-z}/z`), 8.4.4
+($`\Gamma(0, z) = E_1(z)`) and 8.4.13 ($`\Gamma(1 - n, z) = z^{1-n} E_n(z)`), are
+{name}`TauCeti.expIntegralE_zero_left`, {name}`TauCeti.expIntegralE_one_left` and
+{name}`TauCeti.cpow_one_sub_mul_expIntegralE`.
 
-The series at the positive integers are obtained from DLMF 8.19.10 as `p → 1`: the pole of
-`Γ(1 − p)` cancels the term `k = 0` and leaves the derivative `−ln z − γ` of
-`ε ↦ z^{−ε} Γ(1 + ε)` at `0` (`Complex.hasDerivAt_Gamma_one`), which gives `E₁`; the higher
-orders follow by the recurrence DLMF 8.19.12 (`TauCeti.expIntegralE_add_one`).
+The series at the positive integers are obtained from DLMF 8.19.10 as $`p \to 1`: the pole of
+$`\Gamma(1 - p)` cancels the term $`k = 0` and leaves the derivative $`-ln z - \gamma` of
+$`\varepsilon \mapsto z^{-\varepsilon} \Gamma(1 + \varepsilon)` at $`0`
+({name}`Complex.hasDerivAt_Gamma_one`), which gives $`E_1`; the higher orders follow by the
+recurrence DLMF 8.19.12 ({name}`TauCeti.expIntegralE_add_one`).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §§8.4 and 8.19, <https://dlmf.nist.gov/8.19>,
-  and §6.6.
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Ch. 2, Ex. 3.5, p. 43.
+* NIST _Digital Library of Mathematical Functions_, §§8.4 and 8.19,
+  {url}`https://dlmf.nist.gov/8.19`, and §6.6.
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Ch. 2, Ex. 3.5, p. 43.
 * A. Cuyt, V. B. Petersen, B. Verdonk, H. Waadeland and W. B. Jones, *Handbook of Continued
   Fractions for Special Functions*, Springer, 2008, (14.1.11), p. 276.
 
 The induction for DLMF 8.19.8 and 8.4.15, the Cauchy product for DLMF 6.6.3 and the reflection for
-8.4.15 are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean`
-(`expIntegralE_nat_finite`, `expIntegralE_nat_hasSum`, `expIntE1_digamma_series`,
-`GeneralizedExpIntegral.digamma_conv_term`, `expIntegralE_hasSum_noninteger`,
-`expIntegralE_hasSum_exponential`) and `DLMF/IncompleteGamma/SpecialValues.lean`
-(`upperIncompleteGamma_neg_nat_finite`, `upperIncompleteGamma_neg_nat_hasSum`).
+8.4.15 are adapted from B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/ExponentialIntegral/RepresentationsAndContinuation.lean)
+(the source's lemma on the finite form of $`E_n`, the source's series lemma for $`E_n`, the source's
+digamma series lemma for $`E_1`, the source's digamma convolution term lemma, the source's series
+lemma for $`E_p` at non-integral $`p`, the source's exponential series lemma for $`E_p`) and
+[DLMF/IncompleteGamma/SpecialValues.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/SpecialValues.lean)
+(the source's finite form of $`\Gamma(-n, z)`, the source's series form of $`\Gamma(-n, z)`).
 -/
 
 public section
@@ -81,10 +91,10 @@ namespace TauCeti
 
 /-! ### The series for non-integral order -/
 
-/-- Tricomi's function at `1 − p` in terms of the generalized exponential integral:
-`γ*(1 − p, z) = z^{p−1} − E_p(z)/Γ(1 − p)` for every `p` and every `z ∈ slitPlane`. At the
-positive integers `p = n + 1`, where `Γ(1 − p)` has a pole, Lean's `Gamma` vanishes and the
-identity reads `γ*(−n, z) = zⁿ` (DLMF 8.4.12). -/
+/-- Tricomi's function at $`1 - p` in terms of the generalized exponential integral:
+$`\gamma\cdot(1 - p, z) = z^{p-1} - E_p(z)/\Gamma(1 - p)` for every {lean}`p` and every
+{lean}`z ∈ slitPlane`. At the positive integers $`p = n + 1`, where $`\Gamma(1 - p)` has a pole,
+Lean's {name}`Gamma` vanishes and the identity reads $`\gamma\cdot(-n, z) = z^n` (DLMF 8.4.12). -/
 theorem tricomiIncompleteGamma_one_sub (p : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     tricomiIncompleteGamma (1 - p) z = z ^ (p - 1) - expIntegralE p z / Gamma (1 - p) := by
   by_cases ha : ∀ n : ℕ, 1 - p ≠ -n
@@ -103,10 +113,10 @@ theorem tricomiIncompleteGamma_one_sub (p : ℂ) {z : ℂ} (hz : z ∈ slitPlane
     rw [hn, tricomiIncompleteGamma_neg_natCast, Gamma_neg_nat_eq_zero, div_zero, sub_zero, hp,
       cpow_natCast]
 
-/-- **DLMF 8.19.11**: `e^{−z} ∑ zᵏ/Γ(2 − p + k) = z^{p−1} − E_p(z)/Γ(1 − p)` for every `p` and
-every `z ∈ slitPlane`. For `p ∉ ℤ_{>0}` this is DLMF's
-`E_p(z) = Γ(1 − p) (z^{p−1} − e^{−z} ∑ zᵏ/Γ(2 − p + k))`; at the positive integers `p = n + 1`,
-where Lean's `Γ(1 − p)` is `0`, the right side is `zⁿ`. -/
+/-- *DLMF 8.19.11*: $`e^{-z} \sum z^k/\Gamma(2 - p + k) = z^{p-1} - E_p(z)/\Gamma(1 - p)` for every
+{lean}`p` and every {lean}`z ∈ slitPlane`. For $`p \notin \mathbb{Z}_{>0}` this is DLMF's
+$`E_p(z) = \Gamma(1 - p) (z^{p-1} - e^{-z} \sum z^k/\Gamma(2 - p + k))`; at the positive integers
+$`p = n + 1`, where Lean's $`\Gamma(1 - p)` is $`0`, the right side is $`z^n`. -/
 theorem hasSum_cpow_sub_expIntegralE_div_Gamma (p : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => cexp (-z) * z ^ k / Gamma (2 - p + k))
       (z ^ (p - 1) - expIntegralE p z / Gamma (1 - p)) := by
@@ -115,8 +125,8 @@ theorem hasSum_cpow_sub_expIntegralE_div_Gamma (p : ℂ) {z : ℂ} (hz : z ∈ s
   congr 2
   ring
 
-/-- **DLMF 8.19.10**: for `p ∉ ℤ_{>0}` and `z ∈ slitPlane`,
-`E_p(z) = z^{p−1} Γ(1 − p) − ∑ (−z)ᵏ/(k! (1 − p + k))`. -/
+/-- *DLMF 8.19.10*: for $`p \notin \mathbb{Z}_{>0}` and {lean}`z ∈ slitPlane`,
+$`E_p(z) = z^{p-1} \Gamma(1 - p) - \sum (-z)^k/(k! (1 - p + k))`. -/
 theorem hasSum_cpow_mul_Gamma_sub_expIntegralE {p : ℂ} (hp : ∀ n : ℕ, p ≠ n + 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => (-z) ^ k / (k ! * (1 - p + k)))
@@ -129,8 +139,8 @@ theorem hasSum_cpow_mul_Gamma_sub_expIntegralE {p : ℂ} (hp : ∀ n : ℕ, p �
 
 /-! ### The series for positive integral order -/
 
-/-- The terms `(−z)^{k+1}/((k + 1)! (ε + k + 1))` are bounded by `2 ‖z‖^{k+1}/(k + 1)!` for
-`‖ε‖ ≤ 1/2`. -/
+/-- The terms $`(-z)^{k+1}/((k + 1)! (\varepsilon + k + 1))` are bounded by
+$`2 \|z\|^{k+1}/(k + 1)!` for $`\|\varepsilon\| \le 1/2`. -/
 private theorem norm_pow_succ_div_le {z ε : ℂ} (hε : ‖ε‖ ≤ 1 / 2) (k : ℕ) :
     ‖(-z) ^ (k + 1) / ((k + 1)! * (ε + (k + 1)))‖ ≤ 2 * (‖z‖ ^ (k + 1) / (k + 1)!) := by
   have hk : (1 / 2 : ℝ) ≤ ‖ε + (k + 1)‖ := by
@@ -144,14 +154,14 @@ private theorem norm_pow_succ_div_le {z ε : ℂ} (hε : ‖ε‖ ≤ 1 / 2) (k 
         field_simp
     _ ≤ 2 * (‖z‖ ^ (k + 1) / (k + 1)!) * ((k + 1)! * ‖ε + (k + 1)‖) := by gcongr
 
-/-- `‖ε‖ ≤ 1/2` eventually in the punctured neighbourhood of `0`. -/
+/-- $`\|\varepsilon\| \le 1/2` eventually in the punctured neighbourhood of $`0`. -/
 private theorem eventually_norm_le_half : ∀ᶠ ε in 𝓝[≠] (0 : ℂ), ‖ε‖ ≤ 1 / 2 := by
   refine eventually_nhdsWithin_of_eventually_nhds ?_
   filter_upwards [Metric.closedBall_mem_nhds (0 : ℂ) (by norm_num : (0 : ℝ) < 1 / 2)] with ε hε
   simpa using hε
 
-/-- The series `∑ (−z)^{k+1}/((k + 1)! (ε + k + 1))` is continuous at `ε = 0`, by dominated
-convergence. -/
+/-- The series $`\sum (-z)^{k+1}/((k + 1)! (\varepsilon + k + 1))` is continuous at
+$`\varepsilon = 0`, by dominated convergence. -/
 private theorem tendsto_tsum_pow_succ_div (z : ℂ) :
     Tendsto (fun ε : ℂ => ∑' k : ℕ, (-z) ^ (k + 1) / ((k + 1)! * (ε + (k + 1)))) (𝓝[≠] 0)
       (𝓝 (∑' k : ℕ, (-z) ^ (k + 1) / ((k + 1)! * (0 + (k + 1))))) := by
@@ -165,8 +175,10 @@ private theorem tendsto_tsum_pow_succ_div (z : ℂ) :
   exact (continuousAt_const.div (continuousAt_const.mul (continuousAt_id.add
     continuousAt_const)) hk).tendsto.mono_left nhdsWithin_le_nhds
 
-/-- DLMF 8.19.10 at `p = 1 − ε`, `ε ∉ −ℕ`, with its term `k = 0` split off:
-`∑ (−z)^{k+1}/((k + 1)! (ε + k + 1)) = ε⁻¹ (z^{−ε} Γ(ε + 1) − 1) − E_{1−ε}(z)`. -/
+/-- DLMF 8.19.10 at $`p = 1 - \varepsilon`, $`\varepsilon \notin -\mathbb{N}`, with its term
+$`k = 0` split off:
+$`\sum (-z)^{k+1}/((k + 1)! (\varepsilon + k + 1)) = \varepsilon^{-1} (z^{-\varepsilon} \Gamma(\varepsilon + 1) - 1) - E_{1-\varepsilon}(z)`.
+-/
 private theorem tsum_pow_succ_div_eq {z ε : ℂ} (hz : z ∈ slitPlane) (hε : ∀ n : ℕ, ε ≠ -n) :
     ∑' k : ℕ, (-z) ^ (k + 1) / ((k + 1)! * (ε + (k + 1))) =
       ε⁻¹ * (z ^ (-ε) * Gamma (ε + 1) - 1) - expIntegralE (1 - ε) z := by
@@ -182,9 +194,10 @@ private theorem tsum_pow_succ_div_eq {z ε : ℂ} (hz : z ∈ slitPlane) (hε : 
   · push_cast
     ring
 
-/-- `E₁(z) = −γ − ln z − ∑_{k ≥ 1} (−z)ᵏ/(k · k!)` on `slitPlane` (DLMF 8.19.8 at `n = 1`),
-as the limit `p → 1` of DLMF 8.19.10: the pole of `Γ(1 − p)` cancels the term `k = 0` of the
-series, leaving the derivative `−ln z − γ` of `ε ↦ z^{−ε} Γ(1 + ε)` at `0`. -/
+/-- $`E_1(z) = -\gamma - ln z - \sum_{k \ge 1} (-z)^k/(k \cdot k!)` on {name}`slitPlane` (DLMF
+8.19.8 at $`n = 1`), as the limit $`p \to 1` of DLMF 8.19.10: the pole of $`\Gamma(1 - p)` cancels
+the term $`k = 0` of the series, leaving the derivative $`-ln z - \gamma` of
+$`\varepsilon \mapsto z^{-\varepsilon} \Gamma(1 + \varepsilon)` at $`0`. -/
 private theorem hasSum_neg_eulerMascheroniConstant_sub_log_sub_expIntegralE_one {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => (-z) ^ (k + 1) / ((k + 1)! * (k + 1)))
@@ -227,7 +240,8 @@ private theorem hasSum_neg_eulerMascheroniConstant_sub_log_sub_expIntegralE_one 
   · simp only [zero_add]
   · ring
 
-/-- The exponential series without its constant term: `∑_{j ≥ 0} (−z)^{j+1}/(j + 1)! = e^{−z} − 1`.
+/-- The exponential series without its constant term:
+$`\sum_{j \ge 0} (-z)^{j+1}/(j + 1)! = e^{-z} - 1`.
 -/
 private theorem hasSum_neg_pow_succ_div_factorial (z : ℂ) :
     HasSum (fun j : ℕ => (-z) ^ (j + 1) / (j + 1)!) (cexp (-z) - 1) := by
@@ -236,10 +250,10 @@ private theorem hasSum_neg_pow_succ_div_factorial (z : ℂ) :
     exact NormedSpace.expSeries_div_hasSum_exp (-z)
   simpa using (hasSum_nat_add_iff' 1).2 h
 
-/-- **DLMF 8.19.8**: for `n ∈ ℕ` and `z ∈ slitPlane`,
-`E_{n+1}(z) = ((−z)ⁿ/n!) (ψ(n + 1) − ln z) − ∑_{k ≠ n} (−z)ᵏ/(k! (k − n))`, with
-`ψ = Complex.digamma`. The term `k = n`, which DLMF omits, is `0` here because its denominator
-is `0`. -/
+/-- *DLMF 8.19.8*: for $`n \in \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`E_{n+1}(z) = ((-z)^n/n!) (\psi(n + 1) - ln z) - \sum_{k \ne n} (-z)^k/(k! (k - n))`, with
+{forward_lean}`ψ = Complex.digamma`. The term $`k = n`, which DLMF omits, is $`0` here because its
+denominator is $`0`. -/
 theorem hasSum_mul_digamma_sub_log_sub_expIntegralE (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => (-z) ^ k / (k ! * ((k : ℂ) - n)))
       ((-z) ^ n / n ! * (digamma (n + 1) - log z) - expIntegralE (n + 1) z) := by
@@ -285,9 +299,9 @@ theorem hasSum_mul_digamma_sub_log_sub_expIntegralE (n : ℕ) {z : ℂ} (hz : z 
       field_simp
       ring
 
-/-- **DLMF 8.19.7**: for `n ∈ ℕ` and `z ∈ slitPlane`,
-`E_{n+1}(z) = ((−z)ⁿ/n!) E₁(z) + (e^{−z}/n!) ∑_{k < n} (n − k − 1)! (−z)ᵏ`. DLMF states it for
-orders `n + 1 ≥ 2`; at `n = 0` it reads `E₁ = E₁`. -/
+/-- *DLMF 8.19.7*: for $`n \in \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`E_{n+1}(z) = ((-z)^n/n!) E_1(z) + (e^{-z}/n!) \sum_{k < n} (n - k - 1)! (-z)^k`. DLMF states it
+for orders $`n + 1 \ge 2`; at $`n = 0` it reads $`E_1 = E_1`. -/
 theorem expIntegralE_natCast_add_one (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     expIntegralE (n + 1) z = (-z) ^ n / n ! * expIntegralE 1 z +
       cexp (-z) / n ! * ∑ k ∈ range n, ((n - k - 1)! : ℂ) * (-z) ^ k := by
@@ -313,7 +327,7 @@ theorem expIntegralE_natCast_add_one (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) 
     field_simp
     ring
 
-/-- `‖(−z)ᵏ/(k! k)‖ ≤ ‖z‖ᵏ/k!`; the term `k = 0` is `0`. -/
+/-- $`\|(-z)^k/(k! k)\| \le \|z\|^k/k!`; the term $`k = 0` is $`0`. -/
 private theorem norm_neg_pow_div_factorial_mul_le (z : ℂ) (k : ℕ) :
     ‖(-z) ^ k / (k ! * k)‖ ≤ ‖z‖ ^ k / k ! := by
   rcases k with _ | k
@@ -324,8 +338,8 @@ private theorem norm_neg_pow_div_factorial_mul_le (z : ℂ) (k : ℕ) :
   rw [div_le_div_iff₀ (by positivity) hf]
   nlinarith [mul_le_mul_of_nonneg_left hk (mul_nonneg (pow_nonneg (norm_nonneg z) (k + 1)) hf.le)]
 
-/-- The `(j + 1)`-th term of the Cauchy product of `∑ −(−z)ᵏ/(k! k)` with `e^z`, using
-`C(n, j + 1) (j + 1)! (n − j − 1)! = n!`. -/
+/-- The $`(j + 1)`-th term of the Cauchy product of $`\sum -(-z)^k/(k! k)` with $`e^z`, using
+$`C(n, j + 1) (j + 1)! (n - j - 1)! = n!`. -/
 private theorem neg_pow_succ_div_mul_pow_div (z : ℂ) {n j : ℕ} (hj : j < n) :
     -((-z) ^ (j + 1) / ((j + 1)! * ((j + 1 : ℕ) : ℂ))) * (z ^ (n - (j + 1)) / (n - (j + 1))!) =
       z ^ n / n ! * ((-1) ^ j * (n.choose (j + 1) : ℂ) / (j + 1)) := by
@@ -344,8 +358,8 @@ private theorem neg_pow_succ_div_mul_pow_div (z : ℂ) {n j : ℕ} (hj : j < n) 
   push_cast
   field_simp
 
-/-- **DLMF 6.6.3**, in the form `∑ ψ(k + 1) zᵏ/k! = e^z (E₁(z) + ln z)` for `z ∈ slitPlane`, with
-`ψ = Complex.digamma`. -/
+/-- *DLMF 6.6.3*, in the form $`\sum \psi(k + 1) z^k/k! = e^z (E_1(z) + \ln z)` for
+{lean}`z ∈ slitPlane`, with {forward_lean}`ψ = Complex.digamma`. -/
 theorem hasSum_pow_div_factorial_mul_digamma {z : ℂ} (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => z ^ k / k ! * digamma (k + 1)) (cexp z * (expIntegralE 1 z + log z)) := by
   set g : ℕ → ℂ := fun k => -((-z) ^ k / (k ! * k)) with hg
@@ -377,9 +391,9 @@ theorem hasSum_pow_div_factorial_mul_digamma {z : ℂ} (hz : z ∈ slitPlane) :
     ring
   · ring
 
-/-- **DLMF 8.19.9**: for `n ∈ ℕ` and `z ∈ slitPlane`,
-`E_{n+1}(z) = ((−1)^{n+1} zⁿ/n!) ln z + (e^{−z}/n!) ∑_{k < n} (n − k − 1)! (−z)ᵏ
-  + (e^{−z} (−z)ⁿ/n!) ∑_{k ≥ 0} ψ(k + 1) zᵏ/k!`. -/
+/-- *DLMF 8.19.9*: for $`n \in \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`E_{n+1}(z) = ((-1)^{n+1} z^n/n!) \ln z + (e^{-z}/n!) \sum_{k < n} (n - k - 1)! (-z)^k + (e^{-z} (-z)^n/n!) \sum_{k \ge 0} \psi(k + 1) z^k/k!`.
+-/
 theorem expIntegralE_natCast_add_one_eq_tsum_digamma (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     expIntegralE (n + 1) z = (-1) ^ (n + 1) * z ^ n / n ! * log z +
       cexp (-z) / n ! * ∑ k ∈ range n, ((n - k - 1)! : ℂ) * (-z) ^ k +
@@ -391,8 +405,8 @@ theorem expIntegralE_natCast_add_one_eq_tsum_digamma (n : ℕ) {z : ℂ} (hz : z
 
 /-! ### The incomplete Gamma function at the nonpositive integers -/
 
-/-- **DLMF 8.4.15**, first form: for `n ∈ ℕ` and `z ∈ slitPlane`,
-`Γ(−n, z) = ((−1)ⁿ/n!) (E₁(z) − e^{−z} ∑_{k < n} (−1)ᵏ k!/z^{k+1})`. -/
+/-- *DLMF 8.4.15*, first form: for $`n \in \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`\Gamma(-n, z) = ((-1)^n/n!) (E_1(z) - e^{-z} \sum_{k < n} (-1)^k k!/z^{k+1})`. -/
 theorem upperIncompleteGamma_neg_natCast (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     upperIncompleteGamma (-n) z = (-1) ^ n / n ! *
       (expIntegralE 1 z - cexp (-z) * ∑ k ∈ range n, (-1) ^ k * (k ! : ℂ) / z ^ (k + 1)) := by
@@ -420,9 +434,9 @@ theorem upperIncompleteGamma_neg_natCast (n : ℕ) {z : ℂ} (hz : z ∈ slitPla
   field_simp
   ring
 
-/-- **DLMF 8.4.15**, second form: for `n ∈ ℕ` and `z ∈ slitPlane`,
-`Γ(−n, z) = ((−1)ⁿ/n!) (ψ(n + 1) − ln z) − z^{−n} ∑_{k ≠ n} (−z)ᵏ/(k! (k − n))`. The term
-`k = n`, which DLMF omits, is `0` here because its denominator is `0`. -/
+/-- *DLMF 8.4.15*, second form: for $`n \in \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`\Gamma(-n, z) = ((-1)^n/n!) (\psi(n + 1) - ln z) - z^{-n} \sum_{k \ne n} (-z)^k/(k! (k - n))`. The
+term $`k = n`, which DLMF omits, is $`0` here because its denominator is $`0`. -/
 theorem hasSum_mul_upperIncompleteGamma_neg_natCast (n : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => (-z) ^ k / (k ! * ((k : ℂ) - n)))
       (z ^ n * ((-1) ^ n / n ! * (digamma (n + 1) - log z) - upperIncompleteGamma (-n) z)) := by
@@ -435,8 +449,8 @@ theorem hasSum_mul_upperIncompleteGamma_neg_natCast (n : ℕ) {z : ℂ} (hz : z 
 
 /-! ### The limit at the origin -/
 
-/-- `z E₁(z) → 0` as `z → 0` in `slitPlane`: by DLMF 8.19.8 at `n = 1`,
-`|E₁(z)| ≤ γ + |ln z| + e^{|z|}`, and `z ln z → 0`. -/
+/-- $`z E_1(z) \to 0` as $`z \to 0` in {name}`slitPlane`: by DLMF 8.19.8 at $`n = 1`,
+$`|E_1(z)| \le \gamma + |ln z| + e^{|z|}`, and $`z ln z \to 0`. -/
 private theorem tendsto_mul_expIntegralE_one :
     Tendsto (fun z => z * expIntegralE 1 z) (𝓝[slitPlane] 0) (𝓝 0) := by
   set F : ℝ → ℝ := fun x => Real.eulerMascheroniConstant * x + |x * Real.log x| + π * x +
@@ -472,7 +486,7 @@ private theorem tendsto_mul_expIntegralE_one :
         linarith
     _ = _ := by ring
 
-/-- `z E_{n+1}(z) → 0` as `z → 0` in `slitPlane`, by induction through DLMF 8.19.12. -/
+/-- $`z E_{n+1}(z) \to 0` as $`z \to 0` in {name}`slitPlane`, by induction through DLMF 8.19.12. -/
 private theorem tendsto_mul_expIntegralE_natCast_add_one (n : ℕ) :
     Tendsto (fun z => z * expIntegralE (n + 1) z) (𝓝[slitPlane] 0) (𝓝 0) := by
   induction n with
@@ -494,7 +508,7 @@ private theorem tendsto_mul_expIntegralE_natCast_add_one (n : ℕ) :
     field_simp
     linear_combination -z * hrec
 
-/-- For `Re q > 0`, `z E_q(z) → 0` as `z → 0` in `slitPlane`. -/
+/-- For $`\operatorname{Re} q > 0`, $`z E_q(z) \to 0` as $`z \to 0` in {name}`slitPlane`. -/
 theorem tendsto_mul_expIntegralE_zero {q : ℂ} (hq : 0 < q.re) :
     Tendsto (fun z => z * expIntegralE q z) (𝓝[slitPlane] 0) (𝓝 0) := by
   by_cases hΓ : Gamma (1 - q) = 0
@@ -523,7 +537,8 @@ theorem tendsto_mul_expIntegralE_zero {q : ℂ} (hq : 0 < q.re) :
   field_simp
   ring
 
-/-- **DLMF 8.19.6**: for `Re p > 1`, `E_p(z) → 1/(p − 1)` as `z → 0` in `slitPlane`. -/
+/-- *DLMF 8.19.6*: for $`\operatorname{Re} p > 1`, $`E_p(z) \to 1/(p - 1)` as $`z \to 0` in
+{name}`slitPlane`. -/
 theorem tendsto_expIntegralE_zero {p : ℂ} (hp : 1 < p.re) :
     Tendsto (expIntegralE p) (𝓝[slitPlane] 0) (𝓝 (p - 1)⁻¹) := by
   have hq : 0 < (p - 1).re := by simp [hp]
@@ -539,8 +554,9 @@ theorem tendsto_expIntegralE_zero {p : ℂ} (hp : 1 < p.re) :
   field_simp
   linear_combination -hrec
 
-/-- **DLMF 8.19.6**: for `Re p > 1`, the extension of `E_p` by `E_p(0) = 1/(p − 1)` is continuous
-on `slitPlane ∪ {0}`. (The value of `TauCeti.expIntegralE p` itself at `0` is `0`.) -/
+/-- *DLMF 8.19.6*: for $`\operatorname{Re} p > 1`, the extension of $`E_p` by $`E_p(0) = 1/(p - 1)`
+is continuous on {lean}`slitPlane ∪ {0}`. (The value of {lean}`TauCeti.expIntegralE p` itself at
+$`0` is $`0`.) -/
 theorem continuousOn_update_expIntegralE_zero {p : ℂ} (hp : 1 < p.re) :
     ContinuousOn (Function.update (expIntegralE p) 0 (p - 1)⁻¹) (insert 0 slitPlane) := by
   intro z hz

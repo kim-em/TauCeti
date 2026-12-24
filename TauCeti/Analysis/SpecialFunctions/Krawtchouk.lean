@@ -9,35 +9,39 @@ public import TauCeti.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Algebra.Polynomial.Binomial
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krawtchouk polynomials
 
-The Krawtchouk polynomial `K_s(x; p, N) = F(-s, -x; -N; 1/p)` is the terminating sum
-`Σ_{k ≤ s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}` (DLMF 18.20.6).
+The Krawtchouk polynomial $`K_s(x; p, N) = F(-s, -x; -N; 1/p)` is the terminating sum
+$`\Sigma_{k \le s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}` (DLMF 18.20.6).
 The definition is total, with vanishing denominators interpreted using division by zero.
-Its classical parameter range is `s ≤ N` and `p ≠ 0`.
+Its classical parameter range is $`s \le N` and $`p \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.krawtchoukPolynomial N s p x`: the real-parameter Krawtchouk polynomial.
-  This differs from the integer-valued coding-theory normalization `TauCeti.krawtchouk`.
+* {forward_lean}`TauCeti.krawtchoukPolynomial N s p x`: the real-parameter Krawtchouk polynomial.
+  This differs from the integer-valued coding-theory normalization
+  {name (scope := "TauCeti.InformationTheory.Coding.Krawtchouk.Basic")}`TauCeti.krawtchouk`.
 
 ## Main results
 
-* `TauCeti.krawtchoukPolynomial_degree_zero`, `TauCeti.krawtchoukPolynomial_degree_one`: degrees
-  zero and one.
-* `TauCeti.krawtchoukPolynomial_zero_right`: normalization at `x = 0`.
-* `TauCeti.krawtchoukPolynomial_comm`: `K_s(x) = K_x(s)` for natural `s`, `x`.
-* `TauCeti.choose_mul_krawtchoukPolynomial`: for `s ≤ N`,
-  `C(N, x) K_s(x) = Σ_{l + r = x} C(s, l) (1 - 1/p)^l C(N - s, r)`.
+* {forward}`TauCeti.krawtchoukPolynomial_degree_zero`,
+  {forward}`TauCeti.krawtchoukPolynomial_degree_one`: degrees zero and one.
+* {forward}`TauCeti.krawtchoukPolynomial_zero_right`: normalization at $`x = 0`.
+* {forward}`TauCeti.krawtchoukPolynomial_comm`: $`K_s(x) = K_x(s)` for natural $`s`, $`x`.
+* {forward}`TauCeti.choose_mul_krawtchoukPolynomial`: for $`s \le N`,
+  $`C(N, x) K_s(x) = \Sigma_{l + r = x} C(s, l) (1 - 1/p)^l C(N - s, r)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §6.8.1, pp. 346–348.
-* *NIST Digital Library of Mathematical Functions*, equation 18.20.6,
-  <https://dlmf.nist.gov/18.20>.
+* _NIST Digital Library of Mathematical Functions_, equation 18.20.6,
+  {url}`https://dlmf.nist.gov/18.20`.
 -/
 
 public section
@@ -47,35 +51,35 @@ open scoped Nat Real
 
 namespace TauCeti
 
-/-- The Krawtchouk polynomial `K_s(x; p, N) = Σ_{k ≤ s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}`
-(DLMF 18.20.6), as a function of `x`. The classical range is `s ≤ N` and `p ≠ 0`, but some
-identities hold more generally. -/
+/-- The Krawtchouk polynomial $`K_s(x; p, N) = \Sigma_{k \le s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}`
+(DLMF 18.20.6), as a function of {lean}`x`. The classical range is $`s \le N` and $`p \ne 0`, but
+some identities hold more generally. -/
 noncomputable def krawtchoukPolynomial (N s : ℕ) (p x : ℝ) : ℝ :=
   ∑ k ∈ Finset.range (s + 1),
     (ascPochhammer ℝ k).eval (-(s : ℝ)) * (ascPochhammer ℝ k).eval (-x) /
       ((ascPochhammer ℝ k).eval (-(N : ℝ)) * k.factorial) * (p⁻¹) ^ k
 
-/-- The defining terminating sum of `krawtchoukPolynomial`. -/
+/-- The defining terminating sum of {name}`krawtchoukPolynomial`. -/
 theorem krawtchoukPolynomial_def (N s : ℕ) (p x : ℝ) :
     krawtchoukPolynomial N s p x = ∑ k ∈ Finset.range (s + 1),
       (ascPochhammer ℝ k).eval (-(s : ℝ)) * (ascPochhammer ℝ k).eval (-x) /
         ((ascPochhammer ℝ k).eval (-(N : ℝ)) * k.factorial) * (p⁻¹) ^ k :=
   (rfl)
 
-/-- `K_0(x) = 1`. -/
+/-- $`K_0(x) = 1`. -/
 @[simp]
 theorem krawtchoukPolynomial_degree_zero (N : ℕ) (p x : ℝ) :
     krawtchoukPolynomial N 0 p x = 1 := by
   simp [krawtchoukPolynomial_def]
 
-/-- `K_1(x; p, N) = 1 - x / (N p)`, including the totalized cases `N = 0` and `p = 0`. -/
+/-- $`K_1(x; p, N) = 1 - x / (N p)`, including the totalized cases $`N = 0` and $`p = 0`. -/
 @[simp]
 theorem krawtchoukPolynomial_degree_one (N : ℕ) (p x : ℝ) :
     krawtchoukPolynomial N 1 p x = 1 - x / (N * p) := by
   simp [krawtchoukPolynomial_def, sum_range_succ, div_mul_eq_div_mul_one_div]
   ring
 
-/-- The normalization at zero is `K_s(0; p, N) = 1`. -/
+/-- The normalization at zero is $`K_s(0; p, N) = 1`. -/
 @[simp]
 theorem krawtchoukPolynomial_zero_right (N s : ℕ) (p : ℝ) : krawtchoukPolynomial N s p 0 = 1 := by
   rw [krawtchoukPolynomial_def, sum_eq_single 0]
@@ -84,7 +88,7 @@ theorem krawtchoukPolynomial_zero_right (N s : ℕ) (p : ℝ) : krawtchoukPolyno
     simp [hk]
   · simp
 
-/-- The terminating hypergeometric representation `K_s(x; p, N) = ₂F₁(-s, -x; -N; 1/p)`. -/
+/-- The terminating hypergeometric representation $`K_s(x; p, N) = {}_2F_1(-s, -x; -N; 1/p)`. -/
 theorem krawtchoukPolynomial_eq_ordinaryHypergeometric (N s : ℕ) (p x : ℝ) :
     krawtchoukPolynomial N s p x = ordinaryHypergeometric (-(s : ℝ)) (-x) (-N) p⁻¹ := by
   rw [krawtchoukPolynomial_def, ordinaryHypergeometric_neg_nat_eq_sum]
@@ -92,15 +96,15 @@ theorem krawtchoukPolynomial_eq_ordinaryHypergeometric (N s : ℕ) (p x : ℝ) :
   rw [smul_eq_mul, div_eq_mul_inv, mul_inv_rev]
   ac_rfl
 
-/-- **Symmetry.** For natural `s` and `x`, `K_s(x; p, N) = K_x(s; p, N)`. -/
+/-- *Symmetry.* For natural {lean}`s` and {lean}`x`, $`K_s(x; p, N) = K_x(s; p, N)`. -/
 theorem krawtchoukPolynomial_comm (N s x : ℕ) (p : ℝ) :
     krawtchoukPolynomial N s p x = krawtchoukPolynomial N x p s := by
   rw [krawtchoukPolynomial_eq_ordinaryHypergeometric,
     krawtchoukPolynomial_eq_ordinaryHypergeometric, ordinaryHypergeometric_symm]
 
-/-- **The Krawtchouk polynomial as a coefficient.** For `s ≤ N`, `C(N, x) K_s(x; p, N)` is the
-coefficient of `t^x` in `(1 + (1 - 1/p) t)^s (1 + t)^{N - s}`:
-`C(N, x) K_s(x) = Σ_{l + r = x} C(s, l) (1 - 1/p)^l C(N - s, r)`. -/
+/-- *The Krawtchouk polynomial as a coefficient.* For $`s \le N`, $`C(N, x) K_s(x; p, N)` is the
+coefficient of $`t^x` in $`(1 + (1 - 1/p) t)^s (1 + t)^{N - s}`:
+$`C(N, x) K_s(x) = \Sigma_{l + r = x} C(s, l) (1 - 1/p)^l C(N - s, r)`. -/
 theorem choose_mul_krawtchoukPolynomial (N s x : ℕ) (hs : s ≤ N) (p : ℝ) :
     (N.choose x : ℝ) * krawtchoukPolynomial N s p x =
       ∑ lr ∈ antidiagonal x,

@@ -10,22 +10,25 @@ import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Elementary
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Topology.Algebra.Order.Field
 
+set_option doc.verso true
+
 /-!
 # Hyperbolic limits of the real Jacobi elliptic functions
 
 As the modulus tends to one from below, the Jacobi amplitude tends pointwise to
-`arcsin (tanh u)`. Consequently `sn` tends to `tanh`, and both `cn` and `dn` tend to
-`1 / cosh`. These limits describe the transition from periodic elliptic functions to
+$`\operatorname{arcsin}(\operatorname{tanh}(u))`. Consequently $`\operatorname{sn}` tends to
+{name}`Real.tanh`, and both $`\operatorname{cn}` and $`\operatorname{dn}` tend to
+{lean}`1 / Real.cosh`. These limits describe the transition from periodic elliptic functions to
 hyperbolic functions.
 
-The amplitude is nonexpansive in its argument, uniformly in the modulus. Thus convergence
-of `F(φ, k)` to `artanh (sin φ)` at a fixed interior amplitude transfers to convergence
-of its inverse, without differentiating with respect to the modulus.
+The amplitude is nonexpansive in its argument, uniformly in the modulus. Thus convergence of
+$`F(\varphi, k)` to $`\operatorname{artanh}(\sin \varphi)` at a fixed interior amplitude transfers
+to convergence of its inverse, without differentiating with respect to the modulus.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §22.5(ii), Table 22.5.4,
-  <https://dlmf.nist.gov/22.5>.
+* NIST _Digital Library of Mathematical Functions_, §22.5(ii), Table 22.5.4,
+  {url}`https://dlmf.nist.gov/22.5`.
 -/
 
 public section
@@ -36,7 +39,7 @@ open _root_.Real Filter Set
 open scoped Topology
 
 /-- As the modulus tends to one from below, the Jacobi amplitude tends pointwise to
-`arcsin (tanh u)`. -/
+{lean}`arcsin (tanh u)`. -/
 theorem tendsto_jacobiAm_nhdsLT_one (u : ℝ) :
     Tendsto (fun k ↦ jacobiAm k u) (𝓝[<] 1) (𝓝 (arcsin (tanh u))) := by
   have hφ : |arcsin (tanh u)| < π / 2 := by
@@ -56,21 +59,23 @@ theorem tendsto_jacobiAm_nhdsLT_one (u : ℝ) :
     simpa only [NNReal.coe_one, one_mul, jacobiAm_legendreF hk] using
       (lipschitzWith_jacobiAm k).dist_le_mul u (legendreF (arcsin (tanh u)) k)
 
-/-- `sn(u, k)` tends to `tanh u` as the modulus tends to one from below. -/
+/-- $`\operatorname{sn}(u, k)` tends to {lean}`tanh u` as the modulus tends to one from below. -/
 theorem tendsto_jacobiSn_nhdsLT_one (u : ℝ) :
     Tendsto (fun k ↦ jacobiSn k u) (𝓝[<] 1) (𝓝 (tanh u)) := by
   simp_rw [jacobiSn_def]
   simpa only [Function.comp_def, sin_arcsin (neg_one_lt_tanh u).le (tanh_lt_one u).le]
     using continuous_sin.continuousAt.tendsto.comp (tendsto_jacobiAm_nhdsLT_one u)
 
-/-- `cn(u, k)` tends to `1 / cosh u` as the modulus tends to one from below. -/
+/-- $`\operatorname{cn}(u, k)` tends to {lean}`1 / cosh u` as the modulus tends to one from below.
+-/
 theorem tendsto_jacobiCn_nhdsLT_one (u : ℝ) :
     Tendsto (fun k ↦ jacobiCn k u) (𝓝[<] 1) (𝓝 (1 / cosh u)) := by
   simp_rw [jacobiCn_def]
   simpa only [Function.comp_def, cos_arcsin, sqrt_one_sub_tanh_sq, one_div]
     using continuous_cos.continuousAt.tendsto.comp (tendsto_jacobiAm_nhdsLT_one u)
 
-/-- `dn(u, k)` tends to `1 / cosh u` as the modulus tends to one from below. -/
+/-- $`\operatorname{dn}(u, k)` tends to {lean}`1 / cosh u` as the modulus tends to one from below.
+-/
 theorem tendsto_jacobiDn_nhdsLT_one (u : ℝ) :
     Tendsto (fun k ↦ jacobiDn k u) (𝓝[<] 1) (𝓝 (1 / cosh u)) := by
   have hk : Tendsto (fun k : ℝ ↦ k) (𝓝[<] 1) (𝓝 (1 : ℝ)) :=

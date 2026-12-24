@@ -12,31 +12,38 @@ import TauCeti.Analysis.PDE.HeatKernel.Basic
 -- Proof-only: approximate identities at Lebesgue values,
 -- `TauCeti.tendsto_convolution_dilation_of_memLp`.
 import TauCeti.MeasureTheory.Integral.MaximalFunction.ApproximateIdentity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian regularizations at Lebesgue values
 
-On a finite-dimensional real inner product space `V` of dimension `n`, the Gaussian
-regularizations of an integrable function `f : V → E` at `x` are
+On a finite-dimensional real inner product space $`V` of dimension $`n`, the Gaussian
+regularizations of an integrable function $`f : V \to E` at $`x` are
 
-`∫ (π c)^(n/2) exp(-π² c ‖x - w‖²) f(w) dw`, for `c → ∞`.
+$`\int (\pi c)^{n/2} \exp(-\pi^2 c \|x - w\|^2) f(w) \, dw`, for $`c \to \infty`.
 
-This file shows that they converge to every *Lebesgue value* `v` of `f` at `x`, that is, every `v`
-for which the mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends to zero as `r → 0⁺`. This extends
-Mathlib's `Real.tendsto_integral_gaussian_smul'`, which treats points of continuity.
+This file shows that they converge to every _Lebesgue value_ $`v` of $`f` at $`x`, that is, every
+$`v` for which the mean oscillation $`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`. This
+extends Mathlib's
+{name (scope := "Mathlib.Analysis.Fourier.Inversion")}`Real.tendsto_integral_gaussian_smul'`, which
+treats points of continuity.
 
 ## Main results
 
-* `MeasureTheory.Integrable.tendsto_integral_gaussian_smul_of_tendsto_average_norm_sub`: the
-  Gaussian regularizations of an integrable function converge to its Lebesgue value at a point.
+* {forward}`MeasureTheory.Integrable.tendsto_integral_gaussian_smul_of_tendsto_average_norm_sub`:
+  the Gaussian regularizations of an integrable function converge to its Lebesgue value at a point.
 
 ## References
 
-The kernel is the heat kernel `TauCeti.heatKernel` at time `1 / (4π²)`, a radially decreasing
-kernel of unit mass, and its regularizations are its `L¹`-normalized dilations by `c^(-1/2)`.
-Hence `TauCeti.tendsto_convolution_dilation_of_memLp` applies. The Gaussian expression is the one
-in Mathlib's `Real.tendsto_integral_gaussian_smul'`. See also T. Hytönen, J. van Neerven,
-M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*, Section 2.4.
+The kernel is the heat kernel {name}`TauCeti.heatKernel` at time $`1 / (4\pi^2)`, a radially
+decreasing kernel of unit mass, and its regularizations are its $`L^1`-normalized dilations by
+$`c^{-1/2}`. Hence {name}`TauCeti.tendsto_convolution_dilation_of_memLp` applies. The Gaussian
+expression is the one in Mathlib's
+{name (scope := "Mathlib.Analysis.Fourier.Inversion")}`Real.tendsto_integral_gaussian_smul'`. See
+also T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
+Section 2.4.
 -/
 
 public section
@@ -46,8 +53,8 @@ open scoped ENNReal
 
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The `L¹`-normalized dilation by `√c` of the heat kernel at time `1 / (4π²)` is the Gaussian
-`(π c)^(n/2) exp(-π² c ‖y‖²)`. -/
+/-- The $`L^1`-normalized dilation by $`\sqrt{c}` of the heat kernel at time $`1 / (4\pi^2)` is the
+Gaussian $`(\pi c)^{n/2} \exp(-\pi^2 c \|y\|^2)`. -/
 private theorem sqrt_pow_mul_heatKernel_smul_eq {c : ℝ} (hc : 0 < c) (y : V) :
     √c ^ finrank ℝ V * TauCeti.heatKernel (4 * π ^ 2)⁻¹ (√c • y) =
       (π * c) ^ (finrank ℝ V / 2 : ℝ) * Real.exp (-π ^ 2 * c * ‖y‖ ^ 2) := by
@@ -64,10 +71,12 @@ private theorem sqrt_pow_mul_heatKernel_smul_eq {c : ℝ} (hc : 0 < c) (y : V) :
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [CompleteSpace E] {f : V → E}
 
-/-- **Gaussian regularizations converge at Lebesgue values.** Let `f` be integrable and let `v`
-be a Lebesgue value of `f` at `x`, that is, the mean oscillation `⨍_{B(x, r)} ‖f - v‖` tends to
-zero as `r → 0⁺`. Then the Gaussian regularizations of `f` at `x` tend to `v`. This extends
-Mathlib's `Real.tendsto_integral_gaussian_smul'` from points of continuity to Lebesgue values. -/
+/-- *Gaussian regularizations converge at Lebesgue values.* Let {lean}`f` be integrable and let
+{lean}`v` be a Lebesgue value of {lean}`f` at {lean}`x`, that is, the mean oscillation
+$`⨍_{B(x, r)} \|f - v\|` tends to zero as $`r \to 0^+`. Then the Gaussian regularizations of
+{lean}`f` at {lean}`x` tend to {lean}`v`. This extends Mathlib's
+{name (scope := "Mathlib.Analysis.Fourier.Inversion")}`Real.tendsto_integral_gaussian_smul'` from
+points of continuity to Lebesgue values. -/
 theorem MeasureTheory.Integrable.tendsto_integral_gaussian_smul_of_tendsto_average_norm_sub
     (hf : Integrable f) {x : V} {v : E}
     (hv : Tendsto (fun r => ⨍ y in ball x r, ‖f y - v‖) (𝓝[>] 0) (𝓝 0)) :

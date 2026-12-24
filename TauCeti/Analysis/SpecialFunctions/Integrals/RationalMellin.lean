@@ -7,40 +7,44 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin integrals of rational kernels on the positive half-line
 
 Euler's second beta integral and the Gamma reflection formula evaluate the Mellin integrals
-of the kernels `1 / (x + a)` and `1 / (x ^ 2 + t ^ 2)`. Subtracting terms with the same
+of the kernels $`1 / (x + a)` and $`1 / (x^2 + t^2)`. Subtracting terms with the same
 endpoint asymptotics gives convergent integrals over a wider range of exponents.
 At exponent one the compensated kernels have logarithmic primitives.
 
 ## Main results
 
-* `TauCeti.integral_rpow_div_add` and `TauCeti.integrableOn_rpow_div_add` — the Mellin
-  transform and integrability of `x ^ (s - 1) / (x + a)` for `0 < s < 1` and `0 < a`;
-* `TauCeti.integral_rpow_neg_div_add` and `TauCeti.integrableOn_rpow_neg_div_add` — the same
-  integral indexed by the exponent of the Stieltjes kernel,
-  `∫ x in Ioi 0, x ^ (-s) / (x + a) = π / sin (π s) * a ^ (-s)`;
-* `TauCeti.integral_rpow_neg_mul_div_one_add_mul` and
-  `TauCeti.integrableOn_rpow_neg_mul_div_one_add_mul` give the corresponding formulas for the
-  kernel `x / (1 + t * x)` at every scale `x ≥ 0`;
-* `TauCeti.integral_rpow_div_one_add_sq` and `TauCeti.integral_rpow_div_sq_add_sq` — the Mellin
-  transform `∫ y in Ioi 0, y ^ (s - 1) / (y ^ 2 + t ^ 2) = |t| ^ (s - 2) * π / (2 sin (π s / 2))`
-  for `0 < s < 2` (and every real `t`, both sides being `0` at `t = 0`), by Euler's reflection
-  formula, with
-  `TauCeti.integrableOn_rpow_div_sq_add_sq` for its integrability;
-* `TauCeti.integral_rpow_mul_div_sq_add_sq_sub_inv`,
-  `TauCeti.integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq`, and
-  `TauCeti.integral_mul_div_sq_add_sq_sub_div_one_add_sq` — the power-weighted integrals of the
-  rational functions `y / (y ^ 2 + t ^ 2) - y⁻¹` and `t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)`,
-  reduced to the Mellin transform above; at exponent one the second has the logarithmic value
-  `-(t log |t|)`;
-* `TauCeti.integral_rpow_mul_inv_add_sub_inv_add_div_one_add_sq` and
-  `TauCeti.integral_mul_inv_add_sub_inv_add_div_one_add_sq` — the Mellin integrals of the rational
-  sine-compensated Laplace transform `(x + a)⁻¹ - x⁻¹ + a / (1 + x ^ 2)`, with a power formula
-  for `a = 0` or `0 < α < 2` with `α ≠ 1`, and the logarithmic value `a * log a` at exponent one.
+* {forward}`TauCeti.integral_rpow_div_add` and {forward}`TauCeti.integrableOn_rpow_div_add` — the
+  Mellin transform and integrability of $`x^{s - 1} / (x + a)` for $`0 < s < 1` and $`0 < a`;
+* {forward}`TauCeti.integral_rpow_neg_div_add` and {forward}`TauCeti.integrableOn_rpow_neg_div_add`
+  — the same integral indexed by the exponent of the Stieltjes kernel,
+  $`\int_{x \in (0, \infty)} x^{-s} / (x + a) = \pi / \sin(\pi s) \cdot a^{-s}`;
+* {forward}`TauCeti.integral_rpow_neg_mul_div_one_add_mul` and
+  {forward}`TauCeti.integrableOn_rpow_neg_mul_div_one_add_mul` give the corresponding formulas for
+  the kernel $`x / (1 + t \cdot x)` at every scale $`x \ge 0`;
+* {forward}`TauCeti.integral_rpow_div_one_add_sq` and {forward}`TauCeti.integral_rpow_div_sq_add_sq`
+  — the Mellin transform
+  $`\int_{y \in (0, \infty)} y^{s - 1} / (y^2 + t^2) = |t|^{s - 2} \cdot \pi / (2 \sin(\pi s / 2))`
+  for $`0 < s < 2` (and every real $`t`, both sides being $`0` at $`t = 0`), by Euler's reflection
+  formula, with {forward}`TauCeti.integrableOn_rpow_div_sq_add_sq` for its integrability;
+* {forward}`TauCeti.integral_rpow_mul_div_sq_add_sq_sub_inv`,
+  {forward}`TauCeti.integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq`, and
+  {forward}`TauCeti.integral_mul_div_sq_add_sq_sub_div_one_add_sq` — the power-weighted integrals of
+  the rational functions $`y / (y^2 + t^2) - y^{-1}` and $`t / (y^2 + t^2) - t / (1 + y^2)`, reduced
+  to the Mellin transform above; at exponent one the second has the logarithmic value
+  $`-(t \log |t|)`;
+* {forward}`TauCeti.integral_rpow_mul_inv_add_sub_inv_add_div_one_add_sq` and
+  {forward}`TauCeti.integral_mul_inv_add_sub_inv_add_div_one_add_sq` — the Mellin integrals of the
+  rational sine-compensated Laplace transform $`(x + a)^{-1} - x^{-1} + a / (1 + x^2)`, with a power
+  formula for $`a = 0` or $`0 < \alpha < 2` with $`\alpha \ne 1`, and the logarithmic value
+  $`a \cdot \log a` at exponent one.
 -/
 
 public section
@@ -80,9 +84,9 @@ theorem integrableOn_rpow_div_add (s a : ℝ) (hs : 0 < s) (hs1 : s < 1) (ha : 0
     Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])
   positivity
 
-/-- The real Stieltjes transform of `x ^ (-s)`: for `0 < s < 1` and `0 < a`,
-`∫ x in Ioi 0, x ^ (-s) / (x + a) = π / sin (π s) * a ^ (-s)`. This is
-`TauCeti.integral_rpow_div_add` at the exponent `1 - s`. -/
+/-- The real Stieltjes transform of $`x^{-s}`: for $`0 < s < 1` and $`0 < a`,
+$`\int_{x \in (0, \infty)} x^{-s} / (x + a) = \pi / \sin(\pi s) \cdot a^{-s}`. This is
+{name}`TauCeti.integral_rpow_div_add` at the exponent $`1 - s`. -/
 theorem integral_rpow_neg_div_add (s a : ℝ) (hs : 0 < s) (hs1 : s < 1) (ha : 0 < a) :
     ∫ x in Ioi (0 : ℝ), x ^ (-s) / (x + a) =
       Real.pi / Real.sin (Real.pi * s) * a ^ (-s) := by
@@ -90,17 +94,18 @@ theorem integral_rpow_neg_div_add (s a : ℝ) (hs : 0 < s) (hs1 : s < 1) (ha : 0
   rwa [sub_sub_cancel_left, show Real.pi * (1 - s) = Real.pi - Real.pi * s by ring,
     Real.sin_pi_sub, mul_comm] at h
 
-/-- Integrability of `x ↦ x ^ (-s) / (x + a)` on `(0, ∞)`, for `0 < s < 1` and `0 < a`. -/
+/-- Integrability of $`x \mapsto x^{-s} / (x + a)` on $`(0, \infty)`, for $`0 < s < 1` and $`0 < a`.
+-/
 theorem integrableOn_rpow_neg_div_add (s a : ℝ) (hs : 0 < s) (hs1 : s < 1) (ha : 0 < a) :
     IntegrableOn (fun x : ℝ ↦ x ^ (-s) / (x + a)) (Ioi 0) := by
   simpa only [sub_sub_cancel_left] using
     integrableOn_rpow_div_add (1 - s) a (by linarith) (by linarith) ha
 
-/-- **The Mellin transform of `x / (1 + t x)` in `t`.** For `0 < s < 1` and `x ≥ 0`,
-`∫ t in Ioi 0, t ^ (-s) * (x / (1 + t x)) = π / sin (π s) * x ^ s`. For `x > 0` this is
-`TauCeti.integral_rpow_neg_div_add` at the point `x⁻¹`, since
-`x / (1 + t x) = 1 / (t + x⁻¹)`; unlike that form, the integrand is continuous in `x` up to `x = 0`,
-where both sides vanish. -/
+/-- *The Mellin transform of $`x / (1 + t x)` in $`t`.* For $`0 < s < 1` and $`x \ge 0`,
+$`\int_{t \in (0, \infty)} t^{-s} \cdot (x / (1 + t x)) = \pi / \sin(\pi s) \cdot x^s`. For $`x > 0`
+this is {name}`TauCeti.integral_rpow_neg_div_add` at the point $`x^{-1}`, since
+$`x / (1 + t x) = 1 / (t + x^{-1})`; unlike that form, the integrand is continuous in {lean}`x` up
+to $`x = 0`, where both sides vanish. -/
 theorem integral_rpow_neg_mul_div_one_add_mul (s x : ℝ) (hs : 0 < s) (hs1 : s < 1) (hx : 0 ≤ x) :
     ∫ t in Ioi (0 : ℝ), t ^ (-s) * (x / (1 + t * x)) =
       Real.pi / Real.sin (Real.pi * s) * x ^ s := by
@@ -115,8 +120,8 @@ theorem integral_rpow_neg_mul_div_one_add_mul (s x : ℝ) (hs : 0 < s) (hs1 : s 
       rw [integral_rpow_neg_div_add s x⁻¹ hs hs1 (inv_pos.2 hx), Real.inv_rpow hx.le,
         Real.rpow_neg hx.le, inv_inv]
 
-/-- Integrability of `t ↦ t ^ (-s) * (x / (1 + t x))` on `(0, ∞)`, for `0 < s < 1` and
-`x ≥ 0`. -/
+/-- Integrability of $`t \mapsto t^{-s} \cdot (x / (1 + t x))` on $`(0, \infty)`, for $`0 < s < 1`
+and $`x \ge 0`. -/
 theorem integrableOn_rpow_neg_mul_div_one_add_mul (s x : ℝ) (hs : 0 < s) (hs1 : s < 1)
     (hx : 0 ≤ x) : IntegrableOn (fun t : ℝ ↦ t ^ (-s) * (x / (1 + t * x))) (Ioi 0) := by
   rcases hx.eq_or_lt with rfl | hx
@@ -126,9 +131,9 @@ theorem integrableOn_rpow_neg_mul_div_one_add_mul (s x : ℝ) (hs : 0 < s) (hs1 
   field_simp
   ring
 
-/-- **The Mellin transform of `1 / (1 + y ^ 2)`.** For `0 < s < 2`,
-`∫ y in Ioi 0, y ^ (s - 1) / (1 + y ^ 2) = π / (2 * sin (π * s / 2))`. This is the radial
-second beta integral at `r = 2`, evaluated by Euler's reflection formula. -/
+/-- *The Mellin transform of $`1 / (1 + y^2)`.* For $`0 < s < 2`,
+$`\int_{y \in (0, \infty)} y^{s - 1} / (1 + y^2) = \pi / (2 \sin(\pi s / 2))`. This is the radial
+second beta integral at $`r = 2`, evaluated by Euler's reflection formula. -/
 theorem integral_rpow_div_one_add_sq (hs : 0 < s) (hs2 : s < 2) :
     ∫ y in Ioi (0 : ℝ), y ^ (s - 1) / (1 + y ^ 2) = Real.pi / (2 * Real.sin (Real.pi * s / 2)) := by
   have h := integral_rpow_mul_one_add_sq_rpow (r := 2) hs hs2
@@ -139,10 +144,10 @@ theorem integral_rpow_div_one_add_sq (hs : 0 < s) (hs2 : s < 2) :
   refine setIntegral_congr_fun measurableSet_Ioi fun y _ ↦ ?_
   rw [show (-2 / 2 : ℝ) = -1 by norm_num, Real.rpow_neg_one, div_eq_mul_inv]
 
-/-- **The rescaled Mellin transform of `1 / (1 + y ^ 2)`.** For `0 < s < 2` and every real `t`,
-`∫ y in Ioi 0, y ^ (s - 1) / (y ^ 2 + t ^ 2) = |t| ^ (s - 2) * π / (2 * sin (π * s / 2))`.
-For `t = 0` both sides vanish: the integrand `y ^ (s - 3)` is not integrable at `0`, and
-`0 ^ (s - 2) = 0` because `s ≠ 2`. -/
+/-- *The rescaled Mellin transform of $`1 / (1 + y^2)`.* For $`0 < s < 2` and every real {lean}`t`,
+$`\int_{y \in (0, \infty)} y^{s - 1} / (y^2 + t^2) = |t|^{s - 2} \cdot \pi / (2 \sin(\pi s / 2))`.
+For $`t = 0` both sides vanish: the integrand $`y^{s - 3}` is not integrable at $`0`, and
+$`0^{s - 2} = 0` because $`s \ne 2`. -/
 theorem integral_rpow_div_sq_add_sq (hs : 0 < s) (hs2 : s < 2) (t : ℝ) :
     ∫ y in Ioi (0 : ℝ), y ^ (s - 1) / (y ^ 2 + t ^ 2) =
       |t| ^ (s - 2) * (Real.pi / (2 * Real.sin (Real.pi * s / 2))) := by
@@ -169,7 +174,7 @@ theorem integral_rpow_div_sq_add_sq (hs : 0 < s) (hs2 : s < 2) (t : ℝ) :
   field_simp
   ring
 
-/-- For `0 < s < 2` and `t ≠ 0`, the integrand `y ^ (s - 1) / (y ^ 2 + t ^ 2)` is integrable on
+/-- For $`0 < s < 2` and $`t \ne 0`, the integrand $`y^{s - 1} / (y^2 + t^2)` is integrable on
 the positive half-line. -/
 theorem integrableOn_rpow_div_sq_add_sq (hs : 0 < s) (hs2 : s < 2) {t : ℝ} (ht : t ≠ 0) :
     IntegrableOn (fun y : ℝ ↦ y ^ (s - 1) / (y ^ 2 + t ^ 2)) (Ioi 0) := by
@@ -179,8 +184,9 @@ theorem integrableOn_rpow_div_sq_add_sq (hs : 0 < s) (hs2 : s < 2) {t : ℝ} (ht
     Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])
   positivity
 
-/-- For `0 < s < 2`,
-`∫ y in Ioi 0, y ^ s * (y / (y ^ 2 + t ^ 2) - y⁻¹) = -|t| ^ s * π / (2 * sin (π * s / 2))`. -/
+/-- For $`0 < s < 2`,
+$`\int_{y \in (0, \infty)} y^s \cdot (y / (y^2 + t^2) - y^{-1}) = -|t|^s \cdot \pi / (2 \sin(\pi s / 2))`.
+-/
 theorem integral_rpow_mul_div_sq_add_sq_sub_inv (hs : 0 < s) (hs2 : s < 2) (t : ℝ) :
     ∫ y in Ioi (0 : ℝ), y ^ s * (y / (y ^ 2 + t ^ 2) - y⁻¹) =
       -|t| ^ s * (Real.pi / (2 * Real.sin (Real.pi * s / 2))) := by
@@ -203,8 +209,8 @@ theorem integral_rpow_mul_div_sq_add_sq_sub_inv (hs : 0 < s) (hs2 : s < 2) (t : 
         Real.rpow_sub ht', Real.rpow_two]
       field_simp
 
-/-- The case `1 < s` of `integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq`: both terms are Mellin
-transforms at exponent `s - 1`. -/
+/-- The case $`1 < s` of {forward}`integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq`: both terms
+are Mellin transforms at exponent $`s - 1`. -/
 private theorem integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq_of_one_lt (hs3 : s < 3)
     (hs1 : 1 < s) {t : ℝ} (ht : t ≠ 0) :
     ∫ y in Ioi (0 : ℝ), y ^ s * (t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)) =
@@ -238,9 +244,9 @@ private theorem integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq_of_one_lt (hs
         field_simp
       linear_combination (Real.pi / (2 * Real.cos (Real.pi * s / 2))) * key
 
-/-- For `-1 < s < 3` with `s ≠ 1`,
-`∫ y in Ioi 0, y ^ s * (t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)) =
-  (t * |t| ^ (s - 1) - t) * π / (2 * cos (π * s / 2))`. -/
+/-- For $`-1 < s < 3` with $`s \ne 1`,
+$`\int_{y \in (0, \infty)} y^s \cdot (t / (y^2 + t^2) - t / (1 + y^2)) = (t \cdot |t|^{s - 1} - t) \cdot \pi / (2 \cos(\pi s / 2))`.
+-/
 theorem integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq (hs : -1 < s) (hs3 : s < 3)
     (hs1 : s ≠ 1) (t : ℝ) :
     ∫ y in Ioi (0 : ℝ), y ^ s * (t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)) =
@@ -271,7 +277,7 @@ theorem integral_rpow_mul_div_sq_add_sq_sub_div_one_add_sq (hs : -1 < s) (hs3 : 
 
 open Topology in
 /-- The exponent-one case, which has an elementary logarithmic primitive:
-`∫ y in Ioi 0, y * (t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)) = -(t * log |t|)`. -/
+$`\int_{y \in (0, \infty)} y \cdot (t / (y^2 + t^2) - t / (1 + y^2)) = -(t \log |t|)`. -/
 theorem integral_mul_div_sq_add_sq_sub_div_one_add_sq (t : ℝ) :
     ∫ y in Ioi (0 : ℝ), y * (t / (y ^ 2 + t ^ 2) - t / (1 + y ^ 2)) = -(t * Real.log |t|) := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -324,9 +330,9 @@ theorem integral_mul_div_sq_add_sq_sub_div_one_add_sq (t : ℝ) :
   ring
 
 open Real in
-/-- For `1 < α < 2` and `0 < a`, the Mellin integral
-`∫₀^∞ x ^ α ((x + a)⁻¹ - x⁻¹ + a / (1 + x ^ 2)) dx` is
-`-a ^ α π / sin (π α) + a π / (2 cos (π α / 2))`. -/
+/-- For $`1 < \alpha < 2` and $`0 < a`, the Mellin integral
+$`\int_0^\infty x^{\alpha} \left((x + a)^{-1} - x^{-1} + a / (1 + x^2)\right) \, dx` is
+$`-a^{\alpha} \pi / \sin(\pi \alpha) + a \pi / (2 \cos(\pi \alpha / 2))`. -/
 private theorem integral_rpow_mul_inv_add_sub_inv_add_div_one_add_sq_of_one_lt {α a : ℝ}
     (h1 : 1 < α) (hα2 : α < 2) (ha : 0 < a) :
     ∫ x in Ioi (0 : ℝ), x ^ α * ((x + a)⁻¹ - x⁻¹ + a / (1 + x ^ 2)) =
@@ -360,9 +366,9 @@ private theorem integral_rpow_mul_inv_add_sub_inv_add_div_one_add_sq_of_one_lt {
       ring
 
 open Real in
-/-- The Mellin integral of the rational sine-compensated Laplace transform, for `a = 0` or for
-`0 < α < 2` away from exponent one. The cancellations at zero and infinity permit every
-`0 < α < 2`. At `a = 0` both sides are `0` for every `α`. -/
+/-- The Mellin integral of the rational sine-compensated Laplace transform, for $`a = 0` or for
+$`0 < \alpha < 2` away from exponent one. The cancellations at zero and infinity permit every
+$`0 < \alpha < 2`. At $`a = 0` both sides are $`0` for every {lean}`α`. -/
 theorem integral_rpow_mul_inv_add_sub_inv_add_div_one_add_sq {α a : ℝ}
     (hα : a = 0 ∨ 0 < α ∧ α < 2 ∧ α ≠ 1) (ha : 0 ≤ a) :
     ∫ x in Ioi (0 : ℝ), x ^ α * ((x + a)⁻¹ - x⁻¹ + a / (1 + x ^ 2)) =

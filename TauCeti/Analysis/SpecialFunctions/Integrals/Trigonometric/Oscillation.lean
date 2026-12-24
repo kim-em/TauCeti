@@ -9,27 +9,31 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillatory trigonometric integrals over arbitrary intervals
 
-High-frequency oscillations average out over every interval: the integral of `cos (k * x + c)`
-over `[a, b]` is at most `2 / k` in absolute value (`TauCeti.abs_integral_cos_mul_add_le`).
-Consequently the integral of `sin (k * x + c) ^ 2` over `[a, b]` is at least `(b - a) / 2 - 1 / k`
-(`TauCeti.integral_sin_mul_add_sq_ge`). Its closed form is `TauCeti.integral_sin_mul_add_sq`, and
-it tends to `(b - a) / 2` as `k → ∞` (`TauCeti.tendsto_integral_sin_mul_add_sq_atTop`). Two
-oscillations of frequencies `m` and `n` are asymptotically orthogonal on any nondegenerate
-interval: for `n` large compared with `m`, the integral of
-`(sin (m * x + c) - sin (n * x + c)) ^ 2` over `[a, b]` is at least `(b - a) / 4`
-(`TauCeti.eventually_integral_sin_sub_sin_sq_ge`).
+High-frequency oscillations average out over every interval: the integral of $`\cos (k \cdot x + c)`
+over $`[a, b]` is at most $`2 / k` in absolute value
+({forward}`TauCeti.abs_integral_cos_mul_add_le`). Consequently the integral of
+$`\sin (k \cdot x + c)^2` over $`[a, b]` is at least $`(b - a) / 2 - 1 / k`
+({forward}`TauCeti.integral_sin_mul_add_sq_ge`). Its closed form is
+{forward}`TauCeti.integral_sin_mul_add_sq`, and it tends to $`(b - a) / 2` as $`k \to \infty`
+({forward}`TauCeti.tendsto_integral_sin_mul_add_sq_atTop`). Two oscillations of frequencies $`m` and
+$`n` are asymptotically orthogonal on any nondegenerate interval: for $`n` large compared with $`m`,
+the integral of $`(\sin (m \cdot x + c) - \sin (n \cdot x + c))^2` over $`[a, b]` is at least
+$`(b - a) / 4` ({forward}`TauCeti.eventually_integral_sin_sub_sin_sq_ge`).
 
-Over a quarter period the two squares balance exactly: with `k = π / (2 (b - a))`, both
-`sin (k (x - a)) ^ 2` and `cos (k (x - a)) ^ 2` integrate to `(b - a) / 2` over `[a, b]`
-(`TauCeti.integral_sin_sq_and_integral_cos_sq_quarter_period`).
+Over a quarter period the two squares balance exactly: with $`k = \pi / (2 (b - a))`, both
+$`\sin (k (x - a))^2` and $`\cos (k (x - a))^2` integrate to $`(b - a) / 2` over $`[a, b]`
+({forward}`TauCeti.integral_sin_sq_and_integral_cos_sq_quarter_period`).
 
-For power-damped oscillations `t ^ α * cos (c * t ^ p + φ)` on positive intervals `[x, R]`
-(`c ≠ 0`, `0 < p`), `TauCeti.integral_rpow_mul_cos_add` records finite-interval integration by
-parts.
+For power-damped oscillations $`t^{\alpha} \cdot \cos (c \cdot t^p + \varphi)` on positive intervals
+$`[x, R]` ($`c \ne 0`, $`0 < p`), {forward}`TauCeti.integral_rpow_mul_cos_add` records
+finite-interval integration by parts.
 -/
 
 public section
@@ -39,7 +43,8 @@ open scoped Interval Topology
 
 namespace TauCeti
 
-/-- The integral of `cos (k * x + c)` over any interval is at most `2 / k` in absolute value. -/
+/-- The integral of $`\cos (k \cdot x + c)` over any interval is at most $`2 / k` in absolute value.
+-/
 theorem abs_integral_cos_mul_add_le {k : ℝ} (hk : 0 < k) (a b c : ℝ) :
     |∫ x in a..b, cos (k * x + c)| ≤ 2 / k := by
   rw [intervalIntegral.integral_comp_mul_add (fun x => cos x) hk.ne' c, integral_cos,
@@ -50,7 +55,7 @@ theorem abs_integral_cos_mul_add_le {k : ℝ} (hk : 0 < k) (a b c : ℝ) :
     _ ≤ 1 + 1 := add_le_add (abs_sin_le_one _) (abs_sin_le_one _)
     _ = 2 := by norm_num
 
-/-- The integral of `sin (k * x + c) ^ 2` over `[a, b]` is at least `(b - a) / 2 - 1 / k`. -/
+/-- The integral of $`\sin (k \cdot x + c)^2` over $`[a, b]` is at least $`(b - a) / 2 - 1 / k`. -/
 theorem integral_sin_mul_add_sq_ge {k : ℝ} (hk : 0 < k) {a b : ℝ} (c : ℝ) :
     (b - a) / 2 - 1 / k ≤ ∫ x in a..b, sin (k * x + c) ^ 2 := by
   have hpt : ∀ x, sin (k * x + c) ^ 2 = 1 / 2 - cos ((2 * k) * x + 2 * c) / 2 := by
@@ -66,9 +71,9 @@ theorem integral_sin_mul_add_sq_ge {k : ℝ} (hk : 0 < k) {a b : ℝ} (c : ℝ) 
   have : 0 < 1 / k := by positivity
   linarith
 
-/-- `(sin (m * x + c) - sin (n * x + c)) ^ 2` is at least
-`1 / 2 - cos (2 * n * x + 2 * c) / 2 - cos ((n - m) * x) + cos ((n + m) * x + 2 * c)`, the
-difference being `sin (m * x + c) ^ 2`. -/
+/-- {lean}`(sin (m * x + c) - sin (n * x + c)) ^ 2` is at least
+{lean}`1 / 2 - cos (2 * n * x + 2 * c) / 2 - cos ((n - m) * x) + cos ((n + m) * x + 2 * c)`, the
+difference being {lean}`sin (m * x + c) ^ 2`. -/
 private theorem sub_cos_add_cos_le_sin_sub_sin_sq (m n c x : ℝ) :
     1 / 2 - cos ((2 * n) * x + 2 * c) / 2 - cos ((n - m) * x + 0) +
       cos ((n + m) * x + 2 * c) ≤ (sin (m * x + c) - sin (n * x + c)) ^ 2 := by
@@ -79,7 +84,7 @@ private theorem sub_cos_add_cos_le_sin_sub_sin_sq (m n c x : ℝ) :
     show (n + m) * x + 2 * c = (n * x + c) + (m * x + c) by ring]
   nlinarith [sq_nonneg (sin (m * x + c)), two_mul_sin_mul_sin (n * x + c) (m * x + c)]
 
-/-- The closed form of the integral of `sin (k * x + c) ^ 2` over `[a, b]`, for `k ≠ 0`. -/
+/-- The closed form of the integral of $`\sin (k \cdot x + c)^2` over $`[a, b]`, for $`k \ne 0`. -/
 theorem integral_sin_mul_add_sq {k : ℝ} (hk : k ≠ 0) (a b c : ℝ) :
     ∫ x in a..b, sin (k * x + c) ^ 2 = (b - a) / 2 +
       (sin (k * a + c) * cos (k * a + c) - sin (k * b + c) * cos (k * b + c)) / (2 * k) := by
@@ -87,8 +92,8 @@ theorem integral_sin_mul_add_sq {k : ℝ} (hk : k ≠ 0) (a b c : ℝ) :
   field_simp
   ring
 
-/-- The integral of `sin (k * x + c) ^ 2` over `[a, b]` tends to `(b - a) / 2`, half the length of
-the interval, as the frequency `k` tends to infinity. -/
+/-- The integral of $`\sin (k \cdot x + c)^2` over $`[a, b]` tends to $`(b - a) / 2`, half the
+length of the interval, as the frequency $`k` tends to infinity. -/
 theorem tendsto_integral_sin_mul_add_sq_atTop (a b c : ℝ) :
     Tendsto (fun k : ℝ ↦ ∫ x in a..b, sin (k * x + c) ^ 2) atTop (𝓝 ((b - a) / 2)) := by
   -- The boundary terms of the closed form are bounded, as `2 |sin y cos y| ≤ 1`.
@@ -108,9 +113,9 @@ theorem tendsto_integral_sin_mul_add_sq_atTop (a b c : ℝ) :
   filter_upwards [eventually_ne_atTop 0] with k hk
   rw [integral_sin_mul_add_sq hk]
 
-/-- Two oscillations `sin (m * x + c)` and `sin (n * x + c)` stay a definite `L²` distance apart
-on a nondegenerate interval `[a, b]`: for all sufficiently large `n`, the integral of the square
-of their difference is at least `(b - a) / 4`. -/
+/-- Two oscillations $`\sin (m \cdot x + c)` and $`\sin (n \cdot x + c)` stay a definite $`L^2`
+distance apart on a nondegenerate interval $`[a, b]`: for all sufficiently large $`n`, the integral
+of the square of their difference is at least $`(b - a) / 4`. -/
 theorem eventually_integral_sin_sub_sin_sq_ge {a b : ℝ} (hab : a < b) (c : ℝ) (m : ℕ) :
     ∀ᶠ n : ℕ in atTop,
       (b - a) / 4 ≤ ∫ x in a..b, (sin (m * x + c) - sin (n * x + c)) ^ 2 := by
@@ -159,7 +164,8 @@ theorem eventually_integral_sin_sub_sin_sq_ge {a b : ℝ} (hab : a < b) (c : ℝ
   linarith
 
 /-- Finite-interval integration by parts for power-weighted oscillatory cosines
-`t ^ α * cos (c * t ^ p + φ)` on `[x, R]` with `0 < x`, `0 < R`, `c ≠ 0`, and `0 < p`. -/
+$`t^{\alpha} \cdot \cos (c \cdot t^p + \varphi)` on $`[x, R]` with $`0 < x`, $`0 < R`, $`c \ne 0`,
+and $`0 < p`. -/
 theorem integral_rpow_mul_cos_add {c p α φ x R : ℝ}
     (hc : c ≠ 0) (hp : 0 < p) (hx : 0 < x) (hR : 0 < R) :
     ∫ t in x..R, t ^ α * cos (c * t ^ p + φ) =
@@ -203,8 +209,8 @@ theorem integral_rpow_mul_cos_add {c p α φ x R : ℝ}
     hu'_cont.intervalIntegrable hv'_cont.intervalIntegrable, huv,
     intervalIntegral.integral_const_mul]
 
-/-- **`sin²` and `cos²` over a quarter period.** With `k = π / (2 (b - a))`, the squares of
-`sin (k (x - a))` and `cos (k (x - a))` both integrate to `(b - a) / 2` over `[a, b]`. -/
+/-- *$`\sin^2` and $`\cos^2` over a quarter period.* With $`k = \pi / (2 (b - a))`, the squares of
+$`\sin(k(x - a))` and $`\cos(k(x - a))` both integrate to $`(b - a) / 2` over $`[a, b]`. -/
 theorem integral_sin_sq_and_integral_cos_sq_quarter_period {a b : ℝ} (hab : a < b) :
     ∫ x in a..b, sin (π / (2 * (b - a)) * (x - a)) ^ 2 = (b - a) / 2 ∧
       ∫ x in a..b, cos (π / (2 * (b - a)) * (x - a)) ^ 2 = (b - a) / 2 := by

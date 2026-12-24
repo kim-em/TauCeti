@@ -14,44 +14,52 @@ import TauCeti.Analysis.InnerProductSpace.Apollonius
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecialFunctions.Heun.Moebius
 import Mathlib.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalent expressions of the local Heun function
 
-The homographies of Heun's equation that fix the singular point `0` and its exponent `0` send the
-local Heun function `Hl(a, q; α, β, γ, δ; z)` of `TauCeti.heunLocal` to a multiple of a local Heun
-function with other parameters. This file proves the two expressions of `Hl` that generate them,
-belonging to `z ↦ z/a` and to `z ↦ z/(z - 1)` (DLMF 31.3.12–31.3.13).
+The homographies of Heun's equation that fix the singular point $`0` and its exponent $`0` send the
+local Heun function $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z)` of
+{name}`TauCeti.heunLocal` to a multiple of a local Heun function with other parameters. This file
+proves the two expressions of $`\operatorname{Hl}` that generate them, belonging to $`z \mapsto z/a`
+and to $`z \mapsto z/(z - 1)` (DLMF 31.3.12–31.3.13).
 
-For `z ↦ z/a` the two Maclaurin series agree term by term, because the coefficients satisfy
-`cⱼ(a⁻¹, q/a; α, β, γ, ε) = aʲ cⱼ(a, q; α, β, γ, δ)`; the identity therefore holds for all
-parameters and every `z`, wherever the series converges and also when it diverges, in which case
-both sides take Lean's junk value. For `z ↦ z/(z - 1)`, when `γ ∉ {0, -1, -2, …}`, both sides
-are solutions of Heun's equation that are analytic at `0` with value `1`, so they agree near `0`
-by the uniqueness of the local solution, and then on the set where `‖z‖ < min 1 ‖a‖` and
-`‖z/(z - 1)‖ < min 1 ‖a/(a - 1)‖` by the identity theorem: this set is the intersection of a disc
-with a disc or a half-plane, hence convex.
+For $`z \mapsto z/a` the two Maclaurin series agree term by term, because the coefficients satisfy
+$`c_j(a^{-1}, q/a; \alpha, \beta, \gamma, \varepsilon) = a^j c_j(a, q; \alpha, \beta, \gamma, \delta)`;
+the identity therefore holds for all parameters and every $`z`, wherever the series converges and
+also when it diverges, in which case both sides take Lean's junk value. For $`z \mapsto z/(z - 1)`,
+when $`\gamma \notin \{0, -1, -2, \dots\}`, both sides are solutions of Heun's equation that are
+analytic at $`0` with value $`1`, so they agree near $`0` by the uniqueness of the local solution,
+and then on the set where $`\|z\| < \min 1 \|a\|` and $`\|z/(z - 1)\| < \min 1 \|a/(a - 1)\|` by the
+identity theorem: this set is the intersection of a disc with a disc or a half-plane, hence convex.
 
 ## Main results
 
-* `TauCeti.heunLocalCoeff_inv`: the coefficients of `Hl(a⁻¹, q/a; α, β, γ, ε; ·)` are `aʲ` times
-  those of `Hl(a, q; α, β, γ, δ; ·)`.
-* `TauCeti.heunLocal_eq_div`: `Hl(a, q; α, β, γ, δ; z) = Hl(a⁻¹, q/a; α, β, γ, ε; z/a)`
+* {forward}`TauCeti.heunLocalCoeff_inv`: the coefficients of
+  $`\operatorname{Hl}(a^{-1}, q/a; \alpha, \beta, \gamma, \varepsilon; \cdot)` are $`a^j` times
+  those of $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)`.
+* {forward}`TauCeti.heunLocal_eq_div`:
+  $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z) = \operatorname{Hl}(a^{-1}, q/a; \alpha, \beta, \gamma, \varepsilon; z/a)`
   (DLMF 31.3.12).
-* `TauCeti.heunLocal_eq_div_sub_one`: for `γ ∉ {0, -1, -2, …}`, `‖z‖ < min 1 ‖a‖` and
-  `‖z/(z - 1)‖ < min 1 ‖a/(a - 1)‖`, `Hl(a, q; α, β, γ, δ; z)` equals
-  `(1 - z) ^ (-α) Hl(a/(a - 1), -(q - aαγ)/(a - 1); α, α + 1 - δ, γ, α + 1 - β; z/(z - 1))`
+* {forward}`TauCeti.heunLocal_eq_div_sub_one`: for $`\gamma \notin \{0, -1, -2, \dots\}`,
+  $`\|z\| < \min 1 \|a\|` and $`\|z/(z - 1)\| < \min 1 \|a/(a - 1)\|`,
+  $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z)` equals
+  $`(1 - z)^{-\alpha} \operatorname{Hl}(a/(a - 1), -(q - a\alpha\gamma)/(a - 1); \alpha, \alpha + 1 - \delta, \gamma, \alpha + 1 - \beta; z/(z - 1))`
   (DLMF 31.3.13).
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A, §3.4,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A, §3.4,
   (3.4.3), p. 37, and (3.4.5)–(3.4.11), pp. 38–39.
-* *NIST Digital Library of Mathematical Functions*, 31.3.12–31.3.13.
+* _NIST Digital Library of Mathematical Functions_, 31.3.12–31.3.13.
 
-The coefficient identity and the argument for `z ↦ z/(z - 1)` are adapted from B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Heun/LocalSolutions.lean`
-(`heunLocalCoeff_inv`, `heunLocal_eq_heunLocal_inv`, `heunLocal_eq_pfaff`).
+The coefficient identity and the argument for $`z \mapsto z/(z - 1)` are adapted from B. Braams,
+lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Heun/LocalSolutions.lean
+({forward (full := TauCeti.heunLocalCoeff_inv)}`heunLocalCoeff_inv`, the source's lemma for
+$`z \mapsto z/a`, the source's Pfaff-transformation lemma).
 -/
 
 public section
@@ -63,11 +71,13 @@ namespace TauCeti
 
 variable {a q α β γ δ : ℂ}
 
-/-! ### The homography `z ↦ z/a` -/
+/-! ### The homography $`z \mapsto z/a` -/
 
-/-- The coefficients of `Hl(a⁻¹, q/a; α, β, γ, ε; ·)`, with `ε = α + β + 1 - γ - δ`, are `aʲ`
-times those of `Hl(a, q; α, β, γ, δ; ·)`. This holds for all parameters, with Lean's `x / 0 = 0`
-in the coefficients. -/
+/-- The coefficients of
+$`\operatorname{Hl}(a^{-1}, q/a; \alpha, \beta, \gamma, \varepsilon; \cdot)`, with
+$`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`, are $`a^j` times those of
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)`. This holds for all parameters,
+with Lean's $`x / 0 = 0` in the coefficients. -/
 theorem heunLocalCoeff_inv (a q α β γ δ : ℂ) (j : ℕ) :
     heunLocalCoeff a⁻¹ (q / a) α β γ (heunEps α β γ δ) j =
       a ^ j * heunLocalCoeff a q α β γ δ j := by
@@ -96,10 +106,11 @@ theorem heunLocalCoeff_inv (a q α β γ δ : ℂ) (j : ℕ) :
     field_simp
     ring
 
-/-- **`Hl` under `z ↦ z/a`** (DLMF 31.3.12; Ronveaux Part A, (3.4.3)):
-`Hl(a, q; α, β, γ, δ; z) = Hl(a⁻¹, q/a; α, β, γ, ε; z/a)` with `ε = α + β + 1 - γ - δ`. The two
-series agree term by term, so the identity holds for all parameters and every `z`: both sides are
-`1` for `a = 0`, and both are the junk value of a divergent series where one of them is. -/
+/-- *$`\operatorname{Hl}` under $`z \mapsto z/a`* (DLMF 31.3.12; Ronveaux Part A, (3.4.3)):
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z) = \operatorname{Hl}(a^{-1}, q/a; \alpha, \beta, \gamma, \varepsilon; z/a)`
+with $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`. The two series agree term by term, so
+the identity holds for all parameters and every {lean}`z`: both sides are $`1` for $`a = 0`, and
+both are the junk value of a divergent series where one of them is. -/
 theorem heunLocal_eq_div (a q α β γ δ z : ℂ) :
     heunLocal a q α β γ δ z = heunLocal a⁻¹ (q / a) α β γ (heunEps α β γ δ) (z / a) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -109,10 +120,11 @@ theorem heunLocal_eq_div (a q α β γ δ z : ℂ) :
   rw [heunLocalCoeff_inv, div_pow]
   field_simp
 
-/-! ### The homography `z ↦ z/(z - 1)` -/
+/-! ### The homography $`z \mapsto z/(z - 1)` -/
 
-/-- For `γ ∉ {0, -1, -2, …}`, the right-hand side of DLMF 31.3.13 solves Heun's equation on the
-set where `‖z‖ < min 1 ‖a‖` and `‖z/(z - 1)‖ < min 1 ‖a/(a - 1)‖`, minus `0`. -/
+/-- For $`\gamma \notin \{0, -1, -2, \dots\}`, the right-hand side of DLMF 31.3.13 solves Heun's
+equation on the set where $`\|z\| < \min 1 \|a\|` and $`\|z/(z - 1)\| < \min 1 \|a/(a - 1)\|`, minus
+$`0`. -/
 private theorem isHeunSolutionOn_heunLocal_div_sub_one (hγ : ∀ n : ℕ, γ ≠ -n) (ha : a ≠ 1)
     (hDopen : IsOpen {z : ℂ | ‖z‖ < min 1 ‖a‖ ∧
       ‖z / (z - 1)‖ < min 1 ‖a / (a - 1)‖}) :
@@ -129,12 +141,12 @@ private theorem isHeunSolutionOn_heunLocal_div_sub_one (hγ : ∀ n : ℕ, γ �
     exact ⟨mem_ball_zero_iff.2 hz.1.2,
       div_ne_zero hz.2 (sub_one_ne_zero_of_norm_lt_one (hz.1.1.trans_le (min_le_left _ _)))⟩
 
-/-- **`Hl` under `z ↦ z/(z - 1)`** (DLMF 31.3.13; Ronveaux Part A, (3.4.5)–(3.4.11)): for
-`γ ∉ {0, -1, -2, …}`, `‖z‖ < min 1 ‖a‖` and `‖z/(z - 1)‖ < min 1 ‖a/(a - 1)‖`,
-`Hl(a, q; α, β, γ, δ; z) =
-(1 - z) ^ (-α) Hl(a/(a - 1), -(q - aαγ)/(a - 1); α, α + 1 - δ, γ, α + 1 - β; z/(z - 1))`.
-The power is principal. The two bounds make both series converge, and they exclude `a = 0` and
-`a = 1`, for which one of the two discs is empty. -/
+/-- *$`\operatorname{Hl}` under $`z \mapsto z/(z - 1)`* (DLMF 31.3.13; Ronveaux Part A,
+(3.4.5)–(3.4.11)): for $`\gamma \notin \{0, -1, -2, \dots\}`, {lean}`‖z‖ < min 1 ‖a‖` and
+{lean}`‖z/(z - 1)‖ < min 1 ‖a/(a - 1)‖`,
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z) = (1 - z)^{-\alpha} \operatorname{Hl}(a/(a - 1), -(q - a\alpha\gamma)/(a - 1); \alpha, \alpha + 1 - \delta, \gamma, \alpha + 1 - \beta; z/(z - 1))`.
+The power is principal. The two bounds make both series converge, and they exclude $`a = 0` and
+$`a = 1`, for which one of the two discs is empty. -/
 theorem heunLocal_eq_div_sub_one (hγ : ∀ n : ℕ, γ ≠ -n) {z : ℂ} (hz : ‖z‖ < min 1 ‖a‖)
     (hz' : ‖z / (z - 1)‖ < min 1 ‖a / (a - 1)‖) :
     heunLocal a q α β γ δ z = (1 - z) ^ (-α) *

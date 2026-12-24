@@ -17,79 +17,93 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.LaplaceTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gamma integral with a complex rate
 
-For `Re s > 0` and `Re z > 0`,
-`∫₀^∞ t^{s-1} e^{-zt} dt = Γ(s) z^{-s} = Γ(s) exp(-s log z)` with the principal logarithm and power.
+For $`\operatorname{Re} s > 0` and $`\operatorname{Re} z > 0`,
+$`\int_0^\infty t^{s-1} e^{-zt} \, dt = \Gamma(s) z^{-s} = \Gamma(s) \exp(-s \log z)` with the
+principal logarithm and power.
 
-Mathlib's `Complex.integral_cpow_mul_exp_neg_mul_Ioi` is the case of a positive real rate. Both
-sides are holomorphic in `z` on the right half-plane: the integral by differentiation under the
-integral sign, the right side because the half-plane lies in the slit plane. They agree on the
+Mathlib's {name}`Complex.integral_cpow_mul_exp_neg_mul_Ioi` is the case of a positive real rate.
+Both sides are holomorphic in $`z` on the right half-plane: the integral by differentiation under
+the integral sign, the right side because the half-plane lies in the slit plane. They agree on the
 positive reals, so they agree on the half-plane by the identity theorem. Joint analyticity of
-`(s, z) ↦ ∫₀^∞ t^{s-1} e^{-zt} dt` on `{0 < Re s} × {0 < Re z}` follows directly from this
-`Γ(s) z^{-s}` closed form. As a standalone integrability tool, on compact subsets of
-`{p : ℂ × ℂ | -1 < p.1.re ∧ 0 < p.2.re}` the weighted integrand `t^{p.1} (log t)^k e^{-p.2 t}`
-admits a single integrable real majorant on `(0, ∞)`.
+$`(s, z) \mapsto \int_0^\infty t^{s-1} e^{-zt} \, dt` on
+$`\{0 < \operatorname{Re} s\} \times \{0 < \operatorname{Re} z\}` follows directly from this
+$`\Gamma(s) z^{-s}` closed form. As a standalone integrability tool, on compact subsets of
+{lean}`{p : ℂ × ℂ | -1 < p.1.re ∧ 0 < p.2.re}` the weighted integrand
+$`t^{p_1} (\log t)^k e^{-p_2 t}` admits a single integrable real majorant on $`(0, \infty)`.
 
-On a half-line `(δ, ∞)` with `δ > 0` the integrand `t^γ e^{-zt}` is integrable for every `γ`, and
-integration by parts lowers the exponent. Splitting the Gamma integral at `δ` and integrating the
-part over `(δ, ∞)` by parts `n > Re s` times gives an expression that stays continuous as the rate
-reaches the imaginary axis. At the rate `-ix`, `x > 0`, its value is `e^{iπs/2} Γ(s) x^{-s}`: this
-is the Fourier integral of `t^{s-1}`, regularised at `∞`.
+On a half-line $`(\delta, \infty)` with $`\delta > 0` the integrand $`t^{\gamma} e^{-zt}` is
+integrable for every $`\gamma`, and integration by parts lowers the exponent. Splitting the Gamma
+integral at $`\delta` and integrating the part over $`(\delta, \infty)` by parts
+$`n > \operatorname{Re} s` times gives an expression that stays continuous as the rate reaches the
+imaginary axis. At the rate $`-ix`, $`x > 0`, its value is $`e^{i\pi s/2} \Gamma(s) x^{-s}`: this is
+the Fourier integral of $`t^{s-1}`, regularised at $`\infty`.
 
 ## Main results
 
-* `Real.integrableOn_abs_log_pow_mul_rpow_mul_exp_neg_mul_Ioi`,
-  `Complex.norm_cpow_mul_log_pow_mul_exp_neg_mul`,
-  `Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi`,
-  `Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi`,
-  `Complex.summable_integral_norm_mul_cpow_mul_exp_neg_mul_Ioi`,
-  `IsCompact.exists_integrableOn_Ioi_norm_cpow_mul_log_pow_mul_exp_neg_mul_le`:
-  `(0, ∞)` integrability, weighted series-norm summability, and compact real majorant for
-  `t^s (log t)^k e^{-wt}`-type integrands.
-* `Complex.continuous_indicator_Ioi_cpow_mul_exp_neg_mul`: continuity on `ℝ` of the one-sided
-  Gamma kernel `t ↦ 1_{(0, ∞)}(t) t^{s-1} e^{-at}` for `1 < Re s`.
-* `Complex.norm_exp_neg_mul_cpow`: `‖e^{-t} t^{s-1}‖ = e^{-t} t^{Re s - 1}` for `t > 0`.
-* `Complex.integral_norm_exp_neg_mul_cpow`: `∫₀^∞ ‖e^{-t} t^{s-1}‖ dt = Γ(Re s)` for `Re s > 0`.
-* `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`: the Gamma integral with complex rate.
-* `Complex.integrableOn_cpow_mul_pow_mul_exp_neg_mul_Ioi`,
-  `Complex.integral_cpow_mul_pow_mul_exp_neg_mul_Ioi`: the moments
-  `∫₀^∞ t^{s-1} t^k e^{-zt} dt = Γ(s + k) z^{-(s + k)}` for `Re (s + k) > 0` and `Re z > 0`.
-* `Complex.differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi`: holomorphy in the rate on the
-  right half-plane.
-* `Complex.analyticOnNhd_integral_cpow_mul_exp_neg_mul_Ioi_prod`: joint analyticity in `(s, z)` on
-  `{0 < Re s} × {0 < Re z}`.
-* `Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi_of_pos`,
-  `Complex.integral_cpow_mul_exp_neg_mul_Ioi_eq_add_integral`,
-  `Complex.integral_cpow_mul_exp_neg_mul_Ioi_eq_sum_add_integral`: integrability on `(δ, ∞)`
-  for `δ > 0` and one or `n` integrations by parts.
-* `Complex.norm_cpow_mul_exp_neg_mul_le`: the bound `‖t^γ e^{-wt}‖ ≤ t^{Re γ}` for `Re w ≥ 0`.
-* `Complex.integrableOn_cpow_mul_exp_mul_I_Ioi`: on the imaginary axis, `t^γ e^{ixt}` is
-  integrable on `(δ, ∞)` for `Re γ < -1`.
-* `Complex.integral_cpow_mul_exp_mul_I_add_sum_eq`: the Fourier integral of `t^{s-1}`,
-  regularised by integration by parts, is `e^{iπs/2} Γ(s) x^{-s}`.
-* `TauCeti.integral_norm_cpow_mul_exp_neg_mul_Ioi`: the integral of the norm of the integrand is
-  `(Re w)^{−Re s} Γ(Re s)`.
-* `Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`: the logarithmic Gamma moment
-  `∫₀^∞ t^{s-1} log t e^{-xt} dt = (Γ′(s) - Γ(s) log x) x^{-s}` for `Re s > 0` and `x > 0`, the
-  derivative in `s` of the Gamma integral.
-* `TauCeti.integral_exp_neg_mul_rpow_mul_abs_log_le`: the absolute logarithmic Gamma moment
-  `∫₀^∞ e^{-xt} t^{s-1} |log t| dt` is at most `x^{-s} (M + Γ(s) |log x|)` with
-  `M = ∫₀^∞ e^{-u} u^{s-1} |log u| du`, for `s > 0` and `x > 0`.
-* `Complex.integral_exp_neg_mul_rpow_Ioi_of_re_pos`: the stretched-exponential integral
-  `∫₀^∞ e^{-b t^p} dt = b^{-1/p} Γ(1/p + 1)` for `p > 0` and `Re b > 0`.
+* {forward}`Real.integrableOn_abs_log_pow_mul_rpow_mul_exp_neg_mul_Ioi`,
+  {forward}`Complex.norm_cpow_mul_log_pow_mul_exp_neg_mul`,
+  {forward}`Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi`,
+  {forward}`Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi`,
+  {forward}`Complex.summable_integral_norm_mul_cpow_mul_exp_neg_mul_Ioi`,
+  {forward}`IsCompact.exists_integrableOn_Ioi_norm_cpow_mul_log_pow_mul_exp_neg_mul_le`:
+  $`(0, \infty)` integrability, weighted series-norm summability, and compact real majorant for
+  $`t^s (\log t)^k e^{-wt}`-type integrands.
+* {forward}`Complex.continuous_indicator_Ioi_cpow_mul_exp_neg_mul`: continuity on $`\mathbb{R}` of
+  the one-sided Gamma kernel $`t \mapsto 1_{(0, \infty)}(t) t^{s-1} e^{-at}` for
+  $`1 < \operatorname{Re} s`.
+* {forward}`Complex.norm_exp_neg_mul_cpow`:
+  $`\|e^{-t} t^{s-1}\| = e^{-t} t^{\operatorname{Re} s - 1}` for $`t > 0`.
+* {forward}`Complex.integral_norm_exp_neg_mul_cpow`:
+  $`\int_0^\infty \|e^{-t} t^{s-1}\| \, dt = \Gamma(\operatorname{Re} s)` for
+  $`\operatorname{Re} s > 0`.
+* {forward}`Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`: the Gamma integral with complex
+  rate.
+* {forward}`Complex.integrableOn_cpow_mul_pow_mul_exp_neg_mul_Ioi`,
+  {forward}`Complex.integral_cpow_mul_pow_mul_exp_neg_mul_Ioi`: the moments
+  $`\int_0^\infty t^{s-1} t^k e^{-zt} \, dt = \Gamma(s + k) z^{-(s + k)}` for
+  $`\operatorname{Re} (s + k) > 0` and $`\operatorname{Re} z > 0`.
+* {forward}`Complex.differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi`: holomorphy in the rate on
+  the right half-plane.
+* {forward}`Complex.analyticOnNhd_integral_cpow_mul_exp_neg_mul_Ioi_prod`: joint analyticity in
+  $`(s, z)` on $`\{0 < \operatorname{Re} s\} \times \{0 < \operatorname{Re} z\}`.
+* {forward}`Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi_of_pos`,
+  {forward}`Complex.integral_cpow_mul_exp_neg_mul_Ioi_eq_add_integral`,
+  {forward}`Complex.integral_cpow_mul_exp_neg_mul_Ioi_eq_sum_add_integral`: integrability on
+  $`(\delta, \infty)` for $`\delta > 0` and one or $`n` integrations by parts.
+* {forward}`Complex.norm_cpow_mul_exp_neg_mul_le`: the bound
+  $`\|t^{\gamma} e^{-wt}\| \le t^{\operatorname{Re} \gamma}` for $`\operatorname{Re} w \ge 0`.
+* {forward}`Complex.integrableOn_cpow_mul_exp_mul_I_Ioi`: on the imaginary axis,
+  $`t^{\gamma} e^{ixt}` is integrable on $`(\delta, \infty)` for $`\operatorname{Re} \gamma < -1`.
+* {forward}`Complex.integral_cpow_mul_exp_mul_I_add_sum_eq`: the Fourier integral of $`t^{s-1}`,
+  regularised by integration by parts, is $`e^{i\pi s/2} \Gamma(s) x^{-s}`.
+* {forward}`TauCeti.integral_norm_cpow_mul_exp_neg_mul_Ioi`: the integral of the norm of the
+  integrand is $`(\operatorname{Re} w)^{-\operatorname{Re} s} \Gamma(\operatorname{Re} s)`.
+* {forward}`Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`: the logarithmic Gamma moment
+  $`\int_0^\infty t^{s-1} \log t \, e^{-xt} \, dt = (\Gamma'(s) - \Gamma(s) \log x) x^{-s}` for
+  $`\operatorname{Re} s > 0` and $`x > 0`, the derivative in $`s` of the Gamma integral.
+* {forward}`TauCeti.integral_exp_neg_mul_rpow_mul_abs_log_le`: the absolute logarithmic Gamma moment
+  $`\int_0^\infty e^{-xt} t^{s-1} |\log t| \, dt` is at most $`x^{-s} (M + \Gamma(s) |\log x|)` with
+  $`M = \int_0^\infty e^{-u} u^{s-1} |\log u| \, du`, for $`s > 0` and $`x > 0`.
+* {forward}`Complex.integral_exp_neg_mul_rpow_Ioi_of_re_pos`: the stretched-exponential integral
+  $`\int_0^\infty e^{-b t^p} \, dt = b^{-1/p} \Gamma(1/p + 1)` for $`p > 0` and
+  $`\operatorname{Re} b > 0`.
 
 ## References
 
-* J. C. Lagarias and W. C. W. Li, *The Lerch zeta function II. Analytic continuation*, Forum Math.
+* J. C. Lagarias and W. C. W. Li, _The Lerch zeta function II. Analytic continuation_, Forum Math.
   24 (2012), 49–84, §2, (2.2)–(2.4), p. 53.
 * The complex-rate evaluation proof is adapted from the lean-DLMF project
-  (<https://github.com/bjbraams/lean-DLMF>), file
-  `DLMFMathlib/Analysis/Asymptotics/WatsonSector.lean`. The logarithmic Gamma moments follow
-  `integral_exp_neg_mul_rpow_sub_one_mul_log` of its file
-  `DLMFMathlib/Analysis/Asymptotics/WatsonLog.lean`.
+  ({url}`https://github.com/bjbraams/lean-DLMF`), file
+  [DLMFMathlib/Analysis/Asymptotics/WatsonSector.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/WatsonSector.lean).
+  The logarithmic Gamma moments follow the source's logarithmic Gamma-moment lemma of its file
+  [DLMFMathlib/Analysis/Asymptotics/WatsonLog.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Asymptotics/WatsonLog.lean).
 -/
 
 @[expose] public section
@@ -97,8 +111,8 @@ is the Fourier integral of `t^{s-1}`, regularised at `∞`.
 open MeasureTheory Set Filter
 open scoped Topology
 
-/-- For `s > -1`, `b > 0`, and any natural power `k`, `t ↦ |log t|^k t^s e^{-bt}` is integrable
-on `(0, ∞)`. -/
+/-- For $`s > -1`, $`b > 0`, and any natural power {lean}`k`, $`t \mapsto |\log t|^k t^s e^{-bt}` is
+integrable on $`(0, \infty)`. -/
 theorem Real.integrableOn_abs_log_pow_mul_rpow_mul_exp_neg_mul_Ioi {s b : ℝ} (hs : -1 < s)
     (hb : 0 < b) (k : ℕ) :
     IntegrableOn (fun t : ℝ => |Real.log t| ^ k * t ^ s * Real.exp (-b * t)) (Ioi 0) := by
@@ -145,7 +159,7 @@ theorem Real.integrableOn_abs_log_pow_mul_rpow_mul_exp_neg_mul_Ioi {s b : ℝ} (
 
 namespace Complex
 
-/-- The norm of `(t : ℂ) ^ s * (log t) ^ k * exp (-(w * t))` for `t > 0`. -/
+/-- The norm of {lean}`(t : ℂ) ^ s * (log t) ^ k * exp (-(w * t))` for $`t > 0`. -/
 theorem norm_cpow_mul_log_pow_mul_exp_neg_mul (s w : ℂ) (k : ℕ) {t : ℝ} (ht : 0 < t) :
     ‖(t : ℂ) ^ s * (log t) ^ k * exp (-(w * t))‖ =
       |Real.log t| ^ k * t ^ s.re * Real.exp (-w.re * t) := by
@@ -153,22 +167,23 @@ theorem norm_cpow_mul_log_pow_mul_exp_neg_mul (s w : ℂ) (k : ℕ) {t : ℝ} (h
     norm_real, Real.norm_eq_abs, norm_exp_neg_mul_ofReal, neg_mul]
   ring
 
-/-- The norm of the integrand of Euler's integral for `Γ(s)` at `t > 0`:
-`‖e^{-t} t^{s-1}‖ = e^{-t} t^{Re s - 1}`. -/
+/-- The norm of the integrand of Euler's integral for $`\Gamma(s)` at $`t > 0`:
+$`\|e^{-t} t^{s-1}\| = e^{-t} t^{\operatorname{Re} s - 1}`. -/
 theorem norm_exp_neg_mul_cpow (s : ℂ) {t : ℝ} (ht : 0 < t) :
     ‖(Real.exp (-t) : ℂ) * (t : ℂ) ^ (s - 1)‖ = Real.exp (-t) * t ^ (s.re - 1) := by
   rw [norm_mul, norm_real, Real.norm_of_nonneg (Real.exp_pos _).le,
     norm_cpow_eq_rpow_re_of_pos ht, sub_re, one_re]
 
-/-- On the right half-plane the norm of the integrand of Euler's integral for `Γ(s)` integrates to
-the real Gamma function of the real part: `∫₀^∞ ‖e^{-t} t^{s-1}‖ dt = Γ(Re s)`. -/
+/-- On the right half-plane the norm of the integrand of Euler's integral for $`\Gamma(s)`
+integrates to the real Gamma function of the real part:
+$`\int_0^\infty \|e^{-t} t^{s-1}\| \, dt = \Gamma(\operatorname{Re} s)`. -/
 theorem integral_norm_exp_neg_mul_cpow {s : ℂ} (hs : 0 < s.re) :
     ∫ t in Ioi (0 : ℝ), ‖(Real.exp (-t) : ℂ) * (t : ℂ) ^ (s - 1)‖ = Real.Gamma s.re := by
   rw [Real.Gamma_eq_integral hs]
   exact setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) => norm_exp_neg_mul_cpow s ht
 
-/-- For `Re s > -1`, `Re w > 0`, and `k : ℕ`, `t ↦ t^s (log t)^k e^{-wt}` is integrable on
-`(0, ∞)`. -/
+/-- For $`\operatorname{Re} s > -1`, $`\operatorname{Re} w > 0`, and $`k : \mathbb{N}`,
+$`t \mapsto t^s (\log t)^k e^{-wt}` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi {s w : ℂ} (hs : -1 < s.re)
     (hw : 0 < w.re) (k : ℕ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ s * (log t) ^ k * exp (-(w * t))) (Ioi 0) := by
@@ -177,14 +192,15 @@ theorem integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi {s w : ℂ} (hs : -1 <
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
   rw [norm_cpow_mul_log_pow_mul_exp_neg_mul s w k ht]
 
-/-- For `Re s > 0` and `Re w > 0`, `t ↦ t^{s-1} e^{-wt}` is integrable on `(0, ∞)`. -/
+/-- For $`\operatorname{Re} s > 0` and $`\operatorname{Re} w > 0`, $`t \mapsto t^{s-1} e^{-wt}` is
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_exp_neg_mul_Ioi {s w : ℂ} (hs : 0 < s.re) (hw : 0 < w.re) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (s - 1) * exp (-(w * t))) (Ioi 0) := by
   have hs' : -1 < (s - 1).re := by simp; linarith
   simpa using integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi hs' hw 0
 
-/-- For `Re s > 1` and any `a : ℂ`, the one-sided Gamma kernel
-`t ↦ 1_{(0, ∞)}(t) t^{s-1} e^{-at}` is continuous on `ℝ`. -/
+/-- For $`\operatorname{Re} s > 1` and any $`a : \mathbb{C}`, the one-sided Gamma kernel
+$`t \mapsto 1_{(0, \infty)}(t) t^{s-1} e^{-at}` is continuous on $`\mathbb{R}`. -/
 theorem continuous_indicator_Ioi_cpow_mul_exp_neg_mul {s a : ℂ} (hs : 1 < s.re) :
     Continuous
       ((Ioi (0 : ℝ)).indicator fun t : ℝ ↦ (t : ℂ) ^ (s - 1) * exp (-(a * t))) := by
@@ -200,9 +216,10 @@ theorem continuous_indicator_Ioi_cpow_mul_exp_neg_mul {s a : ℂ} (hs : 1 < s.re
   exact ((continuous_ofReal_cpow_const hsub).comp (continuous_id.max continuous_const)).mul
     (by fun_prop)
 
-/-- If `∑' n, ‖a n‖` converges and the rates `w n` satisfy `0 < b ≤ (w n).re` for all `n`, then
-for `0 < s.re` the sequence of `(0, ∞)` `L¹`-norms
-`∫ t in Ioi 0, ‖a n * (t ^ (s - 1) * e^{-w n * t})‖` is summable. -/
+/-- If {lean}`∑' n, ‖a n‖` converges and the rates $`w(n)` satisfy
+$`0 < b \le \operatorname{Re}(w(n))` for all $`n`, then for {lean}`0 < s.re` the sequence of
+$`(0, \infty)` $`L^1`-norms $`\int_{(0, \infty)} \|a(n) (t^{s - 1} e^{-w(n) t})\| \, dt` is
+summable. -/
 theorem summable_integral_norm_mul_cpow_mul_exp_neg_mul_Ioi {a w : ℕ → ℂ}
     (ha : Summable fun n => ‖a n‖) {b : ℝ} (hb : 0 < b) (hw : ∀ n, b ≤ (w n).re)
     {s : ℂ} (hs : 0 < s.re) :
@@ -231,9 +248,9 @@ theorem summable_integral_norm_mul_cpow_mul_exp_neg_mul_Ioi {a w : ℕ → ℂ}
       (Real.rpow_nonneg ht0.le _))
     (norm_nonneg _)
 
-/-- On any compact subset `K` of `{p : ℂ × ℂ | -1 < p.1.re ∧ 0 < p.2.re}`, the weighted
-Gamma-Laplace integrand `t^{p.1} (log t)^k e^{-p.2 t}` admits a single integrable real majorant
-on `(0, ∞)`. -/
+/-- On any compact subset {lean}`K` of {lean}`{p : ℂ × ℂ | -1 < p.1.re ∧ 0 < p.2.re}`, the weighted
+Gamma-Laplace integrand $`t^{p_1} (\log t)^k e^{-p_2 t}` admits a single integrable real majorant
+on $`(0, \infty)`. -/
 theorem _root_.IsCompact.exists_integrableOn_Ioi_norm_cpow_mul_log_pow_mul_exp_neg_mul_le
     {K : Set (ℂ × ℂ)} (hK : IsCompact K) (hKs : ∀ p ∈ K, -1 < p.1.re)
     (hKw : ∀ p ∈ K, 0 < p.2.re) (k : ℕ) :
@@ -259,8 +276,9 @@ theorem _root_.IsCompact.exists_integrableOn_Ioi_norm_cpow_mul_log_pow_mul_exp_n
   · have hrp : t ^ p.1.re ≤ t ^ p₂.1.re := Real.rpow_le_rpow_of_exponent_le ht1.le (hmax_s hp)
     exact le_add_of_nonneg_of_le (by positivity) (by gcongr)
 
-/-- For `Re s > 0`, the Gamma integral `w ↦ ∫₀^∞ t^{s-1} e^{-wt} dt` is holomorphic in the rate
-`w` on the right half-plane. -/
+/-- For $`\operatorname{Re} s > 0`, the Gamma integral
+$`w \mapsto \int_0^\infty t^{s-1} e^{-wt} \, dt` is holomorphic in the rate $`w` on the right
+half-plane. -/
 theorem differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi {s : ℂ} (hs : 0 < s.re) :
     DifferentiableOn ℂ (fun w : ℂ => ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (s - 1) * exp (-(w * t)))
       {w | 0 < w.re} :=
@@ -270,9 +288,9 @@ theorem differentiableOn_integral_cpow_mul_exp_neg_mul_Ioi {s : ℂ} (hs : 0 < s
         integrableOn_cpow_mul_exp_neg_mul_Ioi hs hw)
       (by simp only [smul_eq_mul, mul_comm (exp _), neg_mul])
 
-/-- The Gamma integral with a complex rate: for `Re s > 0` and `Re z > 0`,
-`∫₀^∞ t^{s-1} e^{-zt} dt = Γ(s) z^{-s}`. Mathlib's `Complex.integral_cpow_mul_exp_neg_mul_Ioi`
-is the case of a positive real rate. -/
+/-- The Gamma integral with a complex rate: for $`\operatorname{Re} s > 0` and
+$`\operatorname{Re} z > 0`, $`\int_0^\infty t^{s-1} e^{-zt} \, dt = \Gamma(s) z^{-s}`. Mathlib's
+{name}`Complex.integral_cpow_mul_exp_neg_mul_Ioi` is the case of a positive real rate. -/
 theorem integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos {s z : ℂ} (hs : 0 < s.re) (hz : 0 < z.re) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (s - 1) * exp (-(z * t)) = Gamma s * z ^ (-s) := by
   set U : Set ℂ := {w | 0 < w.re} with hU
@@ -309,22 +327,24 @@ theorem integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos {s z : ℂ} (hs : 0 < s.re) 
   exact hanI.eqOn_of_preconnected_of_frequently_eq hanR (convex_halfSpace_re_gt 0).isPreconnected
     (by simp [hU]) hfreq hz
 
-/-- On `(0, ∞)`, `t^{s-1} t^k e^{-zt} = t^{s+k-1} e^{-zt}`. -/
+/-- On $`(0, \infty)`, $`t^{s-1} t^k e^{-zt} = t^{s+k-1} e^{-zt}`. -/
 private theorem eqOn_cpow_mul_pow_mul_exp_neg_mul (s z : ℂ) (k : ℕ) :
     EqOn (fun t : ℝ => (t : ℂ) ^ (s + k - 1) * exp (-(z * t)))
       (fun t : ℝ => (t : ℂ) ^ (s - 1) * (t : ℂ) ^ k * exp (-(z * t))) (Ioi 0) := by
   intro t (ht : 0 < t)
   simp only [add_sub_right_comm, cpow_add _ _ (ofReal_ne_zero.2 ht.ne'), cpow_natCast]
 
-/-- For `Re (s + k) > 0` and `Re z > 0`, `t ↦ t^{s-1} t^k e^{-zt}` is integrable on `(0, ∞)`. -/
+/-- For $`\operatorname{Re} (s + k) > 0` and $`\operatorname{Re} z > 0`,
+$`t \mapsto t^{s-1} t^k e^{-zt}` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_pow_mul_exp_neg_mul_Ioi {s z : ℂ} {k : ℕ} (hs : 0 < (s + k).re)
     (hz : 0 < z.re) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ (s - 1) * (t : ℂ) ^ k * exp (-(z * t))) (Ioi 0) :=
   (integrableOn_cpow_mul_exp_neg_mul_Ioi hs hz).congr_fun
     (eqOn_cpow_mul_pow_mul_exp_neg_mul s z k) measurableSet_Ioi
 
-/-- The moments of the Gamma integral with a complex rate: for `Re (s + k) > 0` and `Re z > 0`,
-`∫₀^∞ t^{s-1} t^k e^{-zt} dt = Γ(s + k) z^{-(s + k)}`. -/
+/-- The moments of the Gamma integral with a complex rate: for $`\operatorname{Re} (s + k) > 0` and
+$`\operatorname{Re} z > 0`, $`\int_0^\infty t^{s-1} t^k e^{-zt} \, dt = \Gamma(s + k) z^{-(s + k)}`.
+-/
 theorem integral_cpow_mul_pow_mul_exp_neg_mul_Ioi {s z : ℂ} {k : ℕ} (hs : 0 < (s + k).re)
     (hz : 0 < z.re) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (s - 1) * (t : ℂ) ^ k * exp (-(z * t)) =
@@ -332,8 +352,8 @@ theorem integral_cpow_mul_pow_mul_exp_neg_mul_Ioi {s z : ℂ} {k : ℕ} (hs : 0 
   rw [← setIntegral_congr_fun measurableSet_Ioi (eqOn_cpow_mul_pow_mul_exp_neg_mul s z k),
     integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos hs hz]
 
-/-- The complex-rate Gamma integral `(s, z) ↦ ∫₀^∞ t^{s-1} e^{-zt} dt` is jointly analytic on
-`{p : ℂ × ℂ | 0 < p.1.re ∧ 0 < p.2.re}`. -/
+/-- The complex-rate Gamma integral $`(s, z) \mapsto \int_0^\infty t^{s-1} e^{-zt} \, dt` is jointly
+analytic on {lean}`{p : ℂ × ℂ | 0 < p.1.re ∧ 0 < p.2.re}`. -/
 theorem analyticOnNhd_integral_cpow_mul_exp_neg_mul_Ioi_prod :
     AnalyticOnNhd ℂ
       (fun p : ℂ × ℂ => ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (p.1 - 1) * exp (-(p.2 * t)))
@@ -354,7 +374,8 @@ section HalfLine
 open Finset intervalIntegral
 open scoped Real
 
-/-- For `Re z > 0` and `δ > 0`, `t ↦ t^γ e^{-zt}` is integrable on `(δ, ∞)` for every `γ`. -/
+/-- For $`\operatorname{Re} z > 0` and $`\delta > 0`, $`t \mapsto t^{\gamma} e^{-zt}` is integrable
+on $`(\delta, \infty)` for every {lean}`γ`. -/
 theorem integrableOn_cpow_mul_exp_neg_mul_Ioi_of_pos (γ : ℂ) {z : ℂ} (hz : 0 < z.re) {δ : ℝ}
     (hδ : 0 < δ) : IntegrableOn (fun t : ℝ => (t : ℂ) ^ γ * cexp (-(z * t))) (Ioi δ) := by
   set b : ℝ := max γ.re 0
@@ -373,8 +394,10 @@ theorem integrableOn_cpow_mul_exp_neg_mul_Ioi_of_pos (γ : ℂ) {z : ℂ} (hz : 
   exact mul_le_mul_of_nonneg_right
     (Real.rpow_le_rpow_of_nonpos hδ ht.le (by linarith [le_max_left γ.re 0])) (by positivity)
 
-/-- One integration by parts in `∫_δ^∞ t^γ e^{-zt} dt`, for `Re z > 0` and `δ > 0`:
-it equals `z⁻¹ δ^γ e^{-zδ} + z⁻¹ γ ∫_δ^∞ t^{γ-1} e^{-zt} dt`. -/
+/-- One integration by parts in $`\int_{\delta}^{\infty} t^{\gamma} e^{-zt} dt`, for
+$`\operatorname{Re} z > 0` and $`\delta > 0`: it equals
+$`z^{-1} \delta^{\gamma} e^{-z\delta} + z^{-1} \gamma \int_{\delta}^{\infty} t^{\gamma-1} e^{-zt} \, dt`.
+-/
 theorem integral_cpow_mul_exp_neg_mul_Ioi_eq_add_integral (γ : ℂ) {z : ℂ} (hz : 0 < z.re)
     {δ : ℝ} (hδ : 0 < δ) :
     ∫ t in Ioi δ, (t : ℂ) ^ γ * cexp (-(z * t)) =
@@ -419,8 +442,9 @@ theorem integral_cpow_mul_exp_neg_mul_Ioi_eq_add_integral (γ : ℂ) {z : ℂ} (
   rw [h, hc]
   ring
 
-/-- `n` integrations by parts in `∫_δ^∞ t^{α-1} e^{-zt} dt`, for `Re z > 0` and `δ > 0`. The
-`k`-th endpoint term carries the falling factorial `(α - 1)(α - 2)⋯(α - k)`. -/
+/-- {lean}`n` integrations by parts in $`\int_{\delta}^{\infty} t^{\alpha-1} e^{-zt} dt`, for
+$`\operatorname{Re} z > 0` and $`\delta > 0`. The $`k`-th endpoint term carries the falling
+factorial $`(\alpha - 1)(\alpha - 2)\cdots(\alpha - k)`. -/
 theorem integral_cpow_mul_exp_neg_mul_Ioi_eq_sum_add_integral (α : ℂ) {z : ℂ} (hz : 0 < z.re)
     {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
     ∫ t in Ioi δ, (t : ℂ) ^ (α - 1) * cexp (-(z * t)) =
@@ -438,7 +462,8 @@ theorem integral_cpow_mul_exp_neg_mul_Ioi_eq_sum_add_integral (α : ℂ) {z : �
       sum_range_succ, descPochhammer_succ_eval, hexp]
     ring
 
-/-- For `Re w ≥ 0` and `t > 0`, `‖t^γ e^{-wt}‖ ≤ t^{Re γ}`. -/
+/-- For $`\operatorname{Re} w \ge 0` and $`t > 0`,
+$`\|t^{\gamma} e^{-wt}\| \le t^{\operatorname{Re} \gamma}`. -/
 theorem norm_cpow_mul_exp_neg_mul_le (γ : ℂ) {w : ℂ} (hw : 0 ≤ w.re) {t : ℝ}
     (ht : 0 < t) : ‖(t : ℂ) ^ γ * cexp (-(w * t))‖ ≤ t ^ γ.re := by
   rw [norm_mul, norm_cpow_eq_rpow_re_of_pos ht, norm_exp]
@@ -446,8 +471,8 @@ theorem norm_cpow_mul_exp_neg_mul_le (γ : ℂ) {w : ℂ} (hw : 0 ≤ w.re) {t :
   simp only [neg_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, Left.neg_nonpos_iff]
   positivity
 
-/-- For `Re γ < -1` and `δ > 0`, the oscillatory power `t ↦ t^γ e^{ixt}` is integrable on
-`(δ, ∞)` for every real `x`. -/
+/-- For $`\operatorname{Re} \gamma < -1` and $`\delta > 0`, the oscillatory power
+$`t \mapsto t^{\gamma} e^{ixt}` is integrable on $`(\delta, \infty)` for every real {lean}`x`. -/
 theorem integrableOn_cpow_mul_exp_mul_I_Ioi {γ : ℂ} (hγ : γ.re < -1) (x : ℝ) {δ : ℝ}
     (hδ : 0 < δ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ γ * cexp (((x * t : ℝ) : ℂ) * I)) (Ioi δ) := by
@@ -455,10 +480,11 @@ theorem integrableOn_cpow_mul_exp_mul_I_Ioi {γ : ℂ} (hγ : γ.re < -1) (x : �
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : δ < t)
   rw [norm_mul, norm_exp_ofReal_mul_I, mul_one, norm_cpow_eq_rpow_re_of_pos (hδ.trans ht)]
 
-/-- The Gamma integral `∫₀^∞ t^{α-1} e^{-wt} dt` split at `δ`, with the part over `(δ, ∞)`
-integrated by parts `n` times. For `0 < Re α < n` each term is defined and continuous on the closed
-half-plane `Re w ≥ 0` away from `w = 0`, so this continues the Gamma integral to the imaginary
-axis. -/
+/-- The Gamma integral $`\int_0^\infty t^{\alpha-1} e^{-wt} \, dt` split at {lean}`δ`, with the part
+over $`(\delta, \infty)` integrated by parts {lean}`n` times. For
+$`0 < \operatorname{Re} \alpha < n` each term is defined and continuous on the closed half-plane
+$`\operatorname{Re} w \ge 0` away from $`w = 0`, so this continues the Gamma integral to the
+imaginary axis. -/
 private noncomputable def gammaSplit (α : ℂ) (δ : ℝ) (n : ℕ) (w : ℂ) : ℂ :=
   (∫ t in (0 : ℝ)..δ, (t : ℂ) ^ (α - 1) * cexp (-(w * t))) +
     ∑ k ∈ range n, w⁻¹ ^ (k + 1) * ((descPochhammer ℂ k).eval (α - 1) *
@@ -466,7 +492,7 @@ private noncomputable def gammaSplit (α : ℂ) (δ : ℝ) (n : ℕ) (w : ℂ) :
     w⁻¹ ^ n * ((descPochhammer ℂ n).eval (α - 1) *
       ∫ t in Ioi δ, (t : ℂ) ^ (α - 1 - n) * cexp (-(w * t)))
 
-/-- On `Re z > 0` the split Gamma integral is `Γ(α) z^{-α}`. -/
+/-- On $`\operatorname{Re} z > 0` the split Gamma integral is $`\Gamma(\alpha) z^{-\alpha}`. -/
 private theorem gammaSplit_of_re_pos {α z : ℂ} (hα : 0 < α.re) (hz : 0 < z.re) {δ : ℝ}
     (hδ : 0 < δ) (n : ℕ) : gammaSplit α δ n z = Gamma α * z ^ (-α) := by
   have hint := integrableOn_cpow_mul_exp_neg_mul_Ioi hα hz
@@ -476,8 +502,8 @@ private theorem gammaSplit_of_re_pos {α z : ℂ} (hα : 0 < α.re) (hz : 0 < z.
       (hint.mono_set Ioc_subset_Ioi_self) (hint.mono_set (Ioi_subset_Ioi hδ.le)),
     Ioc_union_Ioi_eq_Ioi hδ.le, integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos hα hz]
 
-/-- The split Gamma integral is continuous at the boundary point `-ix`, approached along
-`ε - ix` as `ε → 0+`; the integrals converge by dominated convergence. -/
+/-- The split Gamma integral is continuous at the boundary point $`-ix`, approached along
+$`\varepsilon - ix` as $`\varepsilon \to 0+`; the integrals converge by dominated convergence. -/
 private theorem tendsto_gammaSplit {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn : α.re < n) {x δ : ℝ}
     (hx : x ≠ 0) (hδ : 0 < δ) :
     Tendsto (fun ε : ℝ => gammaSplit α δ n (ε - x * I)) (𝓝[>] 0)
@@ -511,8 +537,8 @@ private theorem tendsto_gammaSplit {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn : 
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t (ht : δ < t)
     simpa using norm_cpow_mul_exp_neg_mul_le (α - 1 - n) hε (hδ.trans ht)
 
-/-- The value of the split Gamma integral at `-ix`, `x > 0`, is `Γ(α) (-ix)^{-α} =
-e^{iπα/2} Γ(α) x^{-α}`. -/
+/-- The value of the split Gamma integral at $`-ix`, $`x > 0`, is
+$`\Gamma(\alpha) (-ix)^{-\alpha} = e^{i\pi\alpha/2} \Gamma(\alpha) x^{-\alpha}`. -/
 private theorem gammaSplit_neg_mul_I {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn : α.re < n) {x δ : ℝ}
     (hx : 0 < x) (hδ : 0 < δ) :
     gammaSplit α δ n (-(x * I)) = cexp (π * I * α / 2) * Gamma α * (x : ℂ) ^ (-α) := by
@@ -532,11 +558,13 @@ private theorem gammaSplit_neg_mul_I {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn 
     ofReal_mul_cpow hx.le, cpow_def_of_ne_zero (neg_ne_zero.2 I_ne_zero), log_neg_I]
   ring_nf
 
-/-- **The Fourier integral of `t^{α-1}`, regularised by integration by parts.** For
-`0 < Re α < n`, `x > 0` and `δ > 0`, split `∫₀^∞ e^{ixt} t^{α-1} dt` at `δ` and integrate the part
-over `(δ, ∞)` by parts `n` times, so that the remaining integral converges absolutely. The
-resulting expression is `e^{iπα/2} Γ(α) x^{-α}`, the value at `z = -ix` of the Gamma integral
-`∫₀^∞ t^{α-1} e^{-zt} dt = Γ(α) z^{-α}`, which it continues to the imaginary axis. -/
+/-- *The Fourier integral of $`t^{\alpha-1}`, regularised by integration by parts.* For
+$`0 < \operatorname{Re} \alpha < n`, $`x > 0` and $`\delta > 0`, split
+$`\int_0^\infty e^{ixt} t^{\alpha-1} \, dt` at {lean}`δ` and integrate the part over
+$`(\delta, \infty)` by parts {lean}`n` times, so that the remaining integral converges absolutely.
+The resulting expression is $`e^{i\pi\alpha/2} \Gamma(\alpha) x^{-\alpha}`, the value at $`z = -ix`
+of the Gamma integral $`\int_0^\infty t^{\alpha-1} e^{-zt} \, dt = \Gamma(\alpha) z^{-\alpha}`,
+which it continues to the imaginary axis. -/
 theorem integral_cpow_mul_exp_mul_I_add_sum_eq {α : ℂ} (hα : 0 < α.re) {n : ℕ} (hn : α.re < n)
     {x δ : ℝ} (hx : 0 < x) (hδ : 0 < δ) :
     (∫ t in (0 : ℝ)..δ, (t : ℂ) ^ (α - 1) * cexp (((x * t : ℝ) : ℂ) * I)) +
@@ -557,8 +585,8 @@ theorem integral_cpow_mul_exp_mul_I_add_sum_eq {α : ℂ} (hα : 0 < α.re) {n :
 
 end HalfLine
 
-/-- The logarithmic Gamma moment: for `Re s > 0` and `x > 0`,
-`∫₀^∞ t^{s-1} log t e^{-xt} dt = (Γ′(s) - Γ(s) log x) x^{-s}`. -/
+/-- The logarithmic Gamma moment: for $`\operatorname{Re} s > 0` and $`x > 0`,
+$`\int_0^\infty t^{s-1} \log t \, e^{-xt} \, dt = (\Gamma'(s) - \Gamma(s) \log x) x^{-s}`. -/
 theorem integral_cpow_mul_log_mul_exp_neg_mul_Ioi {s : ℂ} (hs : 0 < s.re) {x : ℝ} (hx : 0 < x) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (s - 1) * Real.log t * exp (-(x * t)) =
       (deriv Gamma s - Gamma s * Real.log x) * (x : ℂ) ^ (-s) := by
@@ -614,8 +642,9 @@ namespace TauCeti
 
 open Complex
 
-/-- For `Re s > 0` and `Re w > 0`, the integral of `|t^{s-1} e^{-wt}|` over `(0, ∞)` is
-`(1 / Re w)^{Re s} Γ(Re s)`. -/
+/-- For $`\operatorname{Re} s > 0` and $`\operatorname{Re} w > 0`, the integral of
+$`|t^{s-1} e^{-wt}|` over $`(0, \infty)` is
+$`(1 / \operatorname{Re} w)^{\operatorname{Re} s} \Gamma(\operatorname{Re} s)`. -/
 theorem integral_norm_cpow_mul_exp_neg_mul_Ioi {s w : ℂ} (hs : 0 < s.re) (hw : 0 < w.re) :
     ∫ t in Ioi (0 : ℝ), ‖(t : ℂ) ^ (s - 1) * cexp (-(w * t))‖ =
       (1 / w.re) ^ s.re * Real.Gamma s.re := by
@@ -623,9 +652,9 @@ theorem integral_norm_cpow_mul_exp_neg_mul_Ioi {s w : ℂ} (hs : 0 < s.re) (hw :
   refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
   simpa [neg_mul] using norm_cpow_mul_log_pow_mul_exp_neg_mul (s - 1) w 0 ht
 
-/-- The absolute logarithmic Gamma moment: for `s > 0` and `x > 0`,
-`∫₀^∞ e^{-xt} t^{s-1} |log t| dt ≤ x^{-s} (M + Γ(s) |log x|)` with
-`M = ∫₀^∞ e^{-u} u^{s-1} |log u| du`. -/
+/-- The absolute logarithmic Gamma moment: for $`s > 0` and $`x > 0`,
+$`\int_0^\infty e^{-xt} t^{s-1} |\log t| \, dt \le x^{-s} (M + \Gamma(s) |\log x|)` with
+$`M = \int_0^\infty e^{-u} u^{s-1} |\log u| \, du`. -/
 theorem integral_exp_neg_mul_rpow_mul_abs_log_le {s x : ℝ} (hs : 0 < s) (hx : 0 < x) :
     ∫ t in Ioi (0 : ℝ), Real.exp (-x * t) * t ^ (s - 1) * |Real.log t| ≤
       x ^ (-s) * ((∫ u in Ioi (0 : ℝ), Real.exp (-u) * u ^ (s - 1) * |Real.log u|) +
@@ -676,9 +705,9 @@ end TauCeti
 
 namespace Complex
 
-/-- The stretched-exponential integral with a complex rate: for `p > 0` and `Re b > 0`,
-`∫₀^∞ e^{-b t^p} dt = b^{-1/p} Γ(1/p + 1)` with the principal power. Mathlib's
-`integral_exp_neg_mul_rpow` is the case of a positive real rate. -/
+/-- The stretched-exponential integral with a complex rate: for $`p > 0` and
+$`\operatorname{Re} b > 0`, $`\int_0^\infty e^{-b t^p} \, dt = b^{-1/p} \Gamma(1/p + 1)` with the
+principal power. Mathlib's {name}`integral_exp_neg_mul_rpow` is the case of a positive real rate. -/
 theorem integral_exp_neg_mul_rpow_Ioi_of_re_pos {p : ℝ} (hp : 0 < p) {b : ℂ} (hb : 0 < b.re) :
     ∫ t in Ioi (0 : ℝ), exp (-(b * ((t ^ p : ℝ) : ℂ))) =
       b ^ (-1 / (p : ℂ)) * Gamma (1 / p + 1) := by

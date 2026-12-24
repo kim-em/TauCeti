@@ -15,15 +15,19 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian-weighted sub-mean inequality for holomorphic functions
 
-The ball sub-mean inequality in `TauCeti.Analysis.Complex.LeviForm.MeanValue` applied to the
-Gaussian tilt `f u * exp (-⟪z, u⟫ + ‖z‖² / 2)`, whose squared norm is
-`‖f u‖² e^{-‖u‖²} e^{‖u - z‖²}`, bounds the Gaussian squared modulus `‖f z‖² e^{-‖z‖²}` at the
-centre of a ball by its integral over the ball, up to the factor `e^A` for any bound `A` on
-`‖u - z‖²` there (`TauCeti.norm_sq_mul_exp_neg_mul_measureReal_ball_le`).
+The ball sub-mean inequality in {module}`TauCeti.Analysis.Complex.LeviForm.MeanValue` applied to the
+Gaussian tilt $`f(u) \exp(-\langle z, u\rangle + \|z\|^2 / 2)`, whose squared norm is
+$`\|f(u)\|^2 e^{-\|u\|^2} e^{\|u - z\|^2}`, bounds the Gaussian squared modulus
+$`\|f(z)\|^2 e^{-\|z\|^2}` at the centre of a ball by its integral over the ball, up to the factor
+$`e^A` for any bound $`A` on $`\|u - z\|^2` there
+({forward}`TauCeti.norm_sq_mul_exp_neg_mul_measureReal_ball_le`).
 -/
 
 public section
@@ -37,8 +41,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- The squared norm of the Gaussian tilt `f u * exp (-⟪z, u⟫ + ‖z‖² / 2)` is the Gaussian squared
-modulus of `f` at `u` times `e^{‖u - z‖²}`. -/
+/-- The squared norm of the Gaussian tilt $`f(u) \exp(-\langle z, u\rangle + \|z\|^2 / 2)` is the
+Gaussian squared modulus of {lean}`f` at {lean}`u` times $`e^{\|u - z\|^2}`. -/
 theorem norm_sq_mul_cexp_neg_inner_add (f : E → ℂ) (z u : E) :
     ‖f u * Complex.exp (-innerSL ℂ z u + (‖z‖ ^ 2 / 2 : ℝ))‖ ^ 2 =
       ‖f u‖ ^ 2 * Real.exp (-‖u‖ ^ 2) * Real.exp (‖u - z‖ ^ 2) := by
@@ -54,10 +58,10 @@ theorem norm_sq_mul_cexp_neg_inner_add (f : E → ℂ) (z u : E) :
 variable [FiniteDimensional ℂ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Gaussian-weighted sub-mean inequality.** Suppose `f` is holomorphic on `B(z, r)` and
-continuous on its closure. For an additive Haar measure `μ` and a bound `‖u - z‖² ≤ A` on the ball,
-the Gaussian squared modulus at the centre satisfies
-`‖f z‖² e^{-‖z‖²} μ (B(z, r)) ≤ e^A ∫_{B(z, r)} ‖f u‖² e^{-‖u‖²} dμ`. -/
+/-- *Gaussian-weighted sub-mean inequality.* Suppose {lean}`f` is holomorphic on $`B(z, r)` and
+continuous on its closure. For an additive Haar measure {lean}`μ` and a bound $`\|u - z\|^2 \le A`
+on the ball, the Gaussian squared modulus at the centre satisfies
+$`\|f(z)\|^2 e^{-\|z\|^2} \mu(B(z, r)) \le e^A \int_{B(z, r)} \|f(u)\|^2 e^{-\|u\|^2} \, d\mu`. -/
 theorem norm_sq_mul_exp_neg_mul_measureReal_ball_le {f : E → ℂ} (z : E) {r A : ℝ}
     (hf : DifferentiableOn ℂ f (ball z r)) (hfc : ContinuousOn f (closedBall z r))
     (hA : ∀ u ∈ ball z r, ‖u - z‖ ^ 2 ≤ A) :

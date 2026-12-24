@@ -10,53 +10,63 @@ public import TauCeti.Analysis.SpecialFunctions.Heun.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.ODE.SecondOrder.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # F-homotopic transformations of Heun's equation
 
-Multiplying a solution of Heun's equation by a power of `z`, `z - 1` or `z - a` whose exponent is
-the nonzero exponent `1 - γ`, `1 - δ` or `1 - ε` at that singular point gives a solution of
-another Heun equation with the same singular points (DLMF §31.2(v); Ronveaux Part A, §2.2):
+Multiplying a solution of Heun's equation by a power of $`z`, $`z - 1` or $`z - a` whose exponent is
+the nonzero exponent $`1 - \gamma`, $`1 - \delta` or $`1 - \varepsilon` at that singular point gives
+a solution of another Heun equation with the same singular points (DLMF §31.2(v); Ronveaux Part A,
+§2.2):
 
-* `z ^ (1 - γ) w(z)` solves Heun's equation with `(a, q; α, β, γ, δ)` if and only if `w` solves it
-  with `(a, q + (aδ + ε)(1 - γ); α + 1 - γ, β + 1 - γ, 2 - γ, δ)`;
-* `(z - 1) ^ (1 - δ) w(z)`, with `(a, q + aγ(1 - δ); α + 1 - δ, β + 1 - δ, γ, 2 - δ)`;
-* `(z - a) ^ (1 - ε) w(z)`, with `(a, q + γ(1 - ε); α + 1 - ε, β + 1 - ε, γ, δ)`.
+* $`z^{1 - \gamma} w(z)` solves Heun's equation with $`(a, q; \alpha, \beta, \gamma, \delta)` if and
+  only if $`w` solves it with
+  $`(a, q + (a\delta + \varepsilon)(1 - \gamma); \alpha + 1 - \gamma, \beta + 1 - \gamma, 2 - \gamma, \delta)`;
+* $`(z - 1)^{1 - \delta} w(z)`, with
+  $`(a, q + a\gamma(1 - \delta); \alpha + 1 - \delta, \beta + 1 - \delta, \gamma, 2 - \delta)`;
+* $`(z - a)^{1 - \varepsilon} w(z)`, with
+  $`(a, q + \gamma(1 - \varepsilon); \alpha + 1 - \varepsilon, \beta + 1 - \varepsilon, \gamma, \delta)`.
 
-The transformation at a singular point exchanges its two exponents `{0, 1 - γ}` and shifts the
-exponents at `∞` by the same amount; the fifth parameter `ε` is unchanged by the first two
-transformations and becomes `2 - ε` under the third. These maps move the local solution at `0`
-to the second local solution there and, combined with the homographies of the singular points,
-generate the automorphisms of Heun's equation.
+The transformation at a singular point exchanges its two exponents $`\{0, 1 - \gamma\}` and shifts
+the exponents at $`\infty` by the same amount; the fifth parameter $`\varepsilon` is unchanged by
+the first two transformations and becomes $`2 - \varepsilon` under the third. These maps move the
+local solution at $`0` to the second local solution there and, combined with the homographies of the
+singular points, generate the automorphisms of Heun's equation.
 
-The powers are principal (`Complex.cpow`), and each statement asks that the base of the power lie
-in `Complex.slitPlane` on the open set `U`, which must also avoid the other two finite singular
-points: there Lean's `x / 0 = 0` drops terms of the equation, and the dropped equations of `w` and
-of the product differ.
+The powers are principal ({name}`Complex.cpow`), and each statement asks that the base of the power
+lie in {name}`Complex.slitPlane` on the open set $`U`, which must also avoid the other two finite
+singular points: there Lean's $`x / 0 = 0` drops terms of the equation, and the dropped equations of
+$`w` and of the product differ.
 
 ## Main results
 
-* `TauCeti.heun_fHomotopic_zero`, `TauCeti.heun_fHomotopic_one`, `TauCeti.heun_fHomotopic_a`:
-  the three transformations, each as an equivalence of the two solution predicates, with the
-  parameters of the transformed equation given by the parameter changes below.
-* `TauCeti.heunEps_fHomotopic_zero`, `TauCeti.heunEps_fHomotopic_one`,
-  `TauCeti.heunEps_fHomotopic_a`: the fifth parameter of the transformed equations.
-* `TauCeti.heunFHomotopicZero`, `TauCeti.heunFHomotopicOne`, `TauCeti.heunFHomotopicA`: the
-  parameter changes, which are commuting involutions.
-* `TauCeti.heunFHomotopicComp_comp` composes the eight composites by componentwise exclusive or,
-  and `TauCeti.heunFHomotopicComp_injective` shows that they are pairwise distinct.
-* `TauCeti.isHeunSolutionOn_fHomotopicComp_iff`: the eight composite transformations, multiplying
-  by the powers `z ^ (1 - γ)`, `(z - 1) ^ (1 - δ)`, `(z - a) ^ (1 - ε)` selected by
-  `b : Bool × Bool × Bool`, with the parameter changes `TauCeti.heunFHomotopicComp a b`.
-* `TauCeti.heunFHomotopicComp_snd_fst`, `TauCeti.heunFHomotopicComp_snd_snd_fst`: the composite
-  selected by `b` adds to `α` and to `β` the sum of the exponents `1 - γ`, `1 - δ`, `1 - ε` that
-  `b` selects.
+* {forward}`TauCeti.heun_fHomotopic_zero`, {forward}`TauCeti.heun_fHomotopic_one`,
+  {forward}`TauCeti.heun_fHomotopic_a`: the three transformations, each as an equivalence of the two
+  solution predicates, with the parameters of the transformed equation given by the parameter
+  changes below.
+* {forward}`TauCeti.heunEps_fHomotopic_zero`, {forward}`TauCeti.heunEps_fHomotopic_one`,
+  {forward}`TauCeti.heunEps_fHomotopic_a`: the fifth parameter of the transformed equations.
+* {forward}`TauCeti.heunFHomotopicZero`, {forward}`TauCeti.heunFHomotopicOne`,
+  {forward}`TauCeti.heunFHomotopicA`: the parameter changes, which are commuting involutions.
+* {forward}`TauCeti.heunFHomotopicComp_comp` composes the eight composites by componentwise
+  exclusive or, and {forward}`TauCeti.heunFHomotopicComp_injective` shows that they are pairwise
+  distinct.
+* {forward}`TauCeti.isHeunSolutionOn_fHomotopicComp_iff`: the eight composite transformations,
+  multiplying by the powers $`z^{1 - \gamma}`, $`(z - 1)^{1 - \delta}`, $`(z - a)^{1 - \varepsilon}`
+  selected by $`b` of type {lean}`Bool × Bool × Bool`, with the parameter changes
+  {forward_lean}`TauCeti.heunFHomotopicComp a b`.
+* {forward}`TauCeti.heunFHomotopicComp_snd_fst`, {forward}`TauCeti.heunFHomotopicComp_snd_snd_fst`:
+  the composite selected by $`b` adds to $`\alpha` and to $`\beta` the sum of the exponents
+  $`1 - \gamma`, $`1 - \delta`, $`1 - \varepsilon` that $`b` selects.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A,
   §2.2, (2.2.1)–(2.2.5), pp. 16–18.
-* *NIST Digital Library of Mathematical Functions*, §31.2(v) and 31.3.5.
+* _NIST Digital Library of Mathematical Functions_, §31.2(v) and 31.3.5.
 -/
 
 public section
@@ -68,34 +78,35 @@ namespace TauCeti
 
 variable {a q α β γ δ : ℂ} {w : ℂ → ℂ} {U : Set ℂ}
 
-/-- The fifth parameter of the equation of the F-homotopic transformation at `0`:
-`heunEps (α + 1 - γ) (β + 1 - γ) (2 - γ) δ = ε`. -/
+/-- The fifth parameter of the equation of the F-homotopic transformation at $`0`:
+{forward_lean}`heunEps (α + 1 - γ) (β + 1 - γ) (2 - γ) δ = ε`. -/
 @[simp]
 theorem heunEps_fHomotopic_zero (α β γ δ : ℂ) :
     heunEps (α + 1 - γ) (β + 1 - γ) (2 - γ) δ = heunEps α β γ δ := by
   simp only [heunEps]
   ring
 
-/-- The fifth parameter of the equation of the F-homotopic transformation at `1`:
-`heunEps (α + 1 - δ) (β + 1 - δ) γ (2 - δ) = ε`. -/
+/-- The fifth parameter of the equation of the F-homotopic transformation at $`1`:
+{forward_lean}`heunEps (α + 1 - δ) (β + 1 - δ) γ (2 - δ) = ε`. -/
 @[simp]
 theorem heunEps_fHomotopic_one (α β γ δ : ℂ) :
     heunEps (α + 1 - δ) (β + 1 - δ) γ (2 - δ) = heunEps α β γ δ := by
   simp only [heunEps]
   ring
 
-/-- The fifth parameter of the equation of the F-homotopic transformation at `a`:
-`heunEps (α + 1 - ε) (β + 1 - ε) γ δ = 2 - ε`. -/
+/-- The fifth parameter of the equation of the F-homotopic transformation at $`a`:
+{forward_lean}`heunEps (α + 1 - ε) (β + 1 - ε) γ δ = 2 - ε`. -/
 @[simp]
 theorem heunEps_fHomotopic_a (α β γ δ : ℂ) :
     heunEps (α + 1 - heunEps α β γ δ) (β + 1 - heunEps α β γ δ) γ δ = 2 - heunEps α β γ δ := by
   simp only [heunEps]
   ring
 
-/-- The left side of Heun's equation for `(z - c) ^ s * w z` at a point `z` near which `w` is
-differentiable is `(z - c) ^ s` times the left side of the equation with the coefficients
-`f + 2 s / (z - c)` and `g + s f / (z - c) + s (s - 1) / (z - c) ^ 2` for `w`, where `f` and `g` are
-the coefficients of Heun's equation with parameters `(a, q; α, β, γ, δ)`. -/
+/-- The left side of Heun's equation for {lean}`(z - c) ^ s * w z` at a point {lean}`z` near which
+{lean}`w` is differentiable is $`(z - c)^s` times the left side of the equation with the
+coefficients $`f + 2 s / (z - c)` and $`g + s f / (z - c) + s (s - 1) / (z - c)^2` for {lean}`w`,
+where $`f` and $`g` are the coefficients of Heun's equation with parameters
+$`(a, q; \alpha, \beta, \gamma, \delta)`. -/
 private theorem heun_lhs_sub_cpow_mul {c s z : ℂ} (hz : z - c ∈ slitPlane)
     (hw : ∀ᶠ y in 𝓝 z, DifferentiableAt ℂ w y) (hw' : DifferentiableAt ℂ (deriv w) z) :
     deriv (deriv fun y ↦ (y - c) ^ s * w y) z
@@ -125,8 +136,9 @@ private theorem heun_lhs_sub_cpow_mul {c s z : ℂ} (hz : z - c ∈ slitPlane)
   field_simp
   ring
 
-/-- The gauge transformation `w ↦ (z - c) ^ s w` between two Heun equations with the same `a`, on
-an open set where `z - c` lies in the slit plane, given the identities of their coefficients. -/
+/-- The gauge transformation $`w \mapsto (z - c)^s w` between two Heun equations with the same
+{lean}`a`, on an open set where $`z - c` lies in the slit plane, given the identities of their
+coefficients. -/
 private theorem isHeunSolutionOn_sub_cpow_mul_iff {q' α' β' γ' δ' c s : ℂ} (hU : IsOpen U)
     (hUc : ∀ z ∈ U, z - c ∈ slitPlane)
     (hf : ∀ z ∈ U, γ' / z + δ' / (z - 1) + heunEps α' β' γ' δ' / (z - a) =
@@ -154,40 +166,43 @@ private theorem isHeunSolutionOn_sub_cpow_mul_iff {q' α' β' γ' δ' c s : ℂ}
 
 /-! ### The parameter changes -/
 
-/-- The parameter change of the F-homotopic transformation at `0`, acting on `(q, α, β, γ, δ)`
-for fixed `a`: `(q + (aδ + ε)(1 - γ), α + 1 - γ, β + 1 - γ, 2 - γ, δ)` with
-`ε = heunEps α β γ δ`. -/
+/-- The parameter change of the F-homotopic transformation at $`0`, acting on
+$`(q, \alpha, \beta, \gamma, \delta)` for fixed {lean}`a`:
+$`(q + (a\delta + \varepsilon)(1 - \gamma), \alpha + 1 - \gamma, \beta + 1 - \gamma, 2 - \gamma, \delta)`
+with {forward_lean}`ε = heunEps α β γ δ`. -/
 def heunFHomotopicZero (a : ℂ) : ℂ × ℂ × ℂ × ℂ × ℂ → ℂ × ℂ × ℂ × ℂ × ℂ
   | (q, α, β, γ, δ) =>
     (q + (a * δ + heunEps α β γ δ) * (1 - γ), α + 1 - γ, β + 1 - γ, 2 - γ, δ)
 
-/-- The parameter change of the F-homotopic transformation at `1`, acting on `(q, α, β, γ, δ)`
-for fixed `a`: `(q + aγ(1 - δ), α + 1 - δ, β + 1 - δ, γ, 2 - δ)`. -/
+/-- The parameter change of the F-homotopic transformation at $`1`, acting on
+$`(q, \alpha, \beta, \gamma, \delta)` for fixed {lean}`a`:
+$`(q + a\gamma(1 - \delta), \alpha + 1 - \delta, \beta + 1 - \delta, \gamma, 2 - \delta)`. -/
 def heunFHomotopicOne (a : ℂ) : ℂ × ℂ × ℂ × ℂ × ℂ → ℂ × ℂ × ℂ × ℂ × ℂ
   | (q, α, β, γ, δ) => (q + a * γ * (1 - δ), α + 1 - δ, β + 1 - δ, γ, 2 - δ)
 
-/-- The parameter change of the F-homotopic transformation at `a`, acting on `(q, α, β, γ, δ)`:
-`(q + γ(1 - ε), α + 1 - ε, β + 1 - ε, γ, δ)` with `ε = heunEps α β γ δ`. Unlike the other two,
-it does not depend on `a`. -/
+/-- The parameter change of the F-homotopic transformation at $`a`, acting on
+$`(q, \alpha, \beta, \gamma, \delta)`:
+$`(q + \gamma(1 - \varepsilon), \alpha + 1 - \varepsilon, \beta + 1 - \varepsilon, \gamma, \delta)`
+with {forward_lean}`ε = heunEps α β γ δ`. Unlike the other two, it does not depend on $`a`. -/
 def heunFHomotopicA : ℂ × ℂ × ℂ × ℂ × ℂ → ℂ × ℂ × ℂ × ℂ × ℂ
   | (q, α, β, γ, δ) =>
     (q + γ * (1 - heunEps α β γ δ), α + 1 - heunEps α β γ δ, β + 1 - heunEps α β γ δ, γ, δ)
 
-/-- Evaluation of the F-homotopic parameter change at `0`. -/
+/-- Evaluation of the F-homotopic parameter change at $`0`. -/
 @[simp]
 theorem heunFHomotopicZero_apply (a q α β γ δ : ℂ) :
     heunFHomotopicZero a (q, α, β, γ, δ) =
       (q + (a * δ + heunEps α β γ δ) * (1 - γ), α + 1 - γ, β + 1 - γ, 2 - γ, δ) :=
   (rfl)
 
-/-- Evaluation of the F-homotopic parameter change at `1`. -/
+/-- Evaluation of the F-homotopic parameter change at $`1`. -/
 @[simp]
 theorem heunFHomotopicOne_apply (a q α β γ δ : ℂ) :
     heunFHomotopicOne a (q, α, β, γ, δ) =
       (q + a * γ * (1 - δ), α + 1 - δ, β + 1 - δ, γ, 2 - δ) :=
   (rfl)
 
-/-- Evaluation of the F-homotopic parameter change at `a`. -/
+/-- Evaluation of the F-homotopic parameter change at $`a`. -/
 @[simp]
 theorem heunFHomotopicA_apply (q α β γ δ : ℂ) :
     heunFHomotopicA (q, α, β, γ, δ) =
@@ -197,11 +212,12 @@ theorem heunFHomotopicA_apply (q α β γ δ : ℂ) :
 
 /-! ### The transformations -/
 
-/-- **The F-homotopic transformation at `0`** (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an
-open set `U` in the slit plane avoiding `1` and `a`, `z ^ (1 - γ) w(z)` solves Heun's equation
-with `(a, q; α, β, γ, δ)` if and only if `w` solves it with the parameters
-`TauCeti.heunFHomotopicZero a (q, α, β, γ, δ)`, that is
-`(a, q + (aδ + ε)(1 - γ); α + 1 - γ, β + 1 - γ, 2 - γ, δ)`. -/
+/-- *The F-homotopic transformation at $`0`* (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an open
+set {lean}`U` in the slit plane avoiding $`1` and {lean}`a`, $`z^{1 - \gamma} w(z)` solves Heun's
+equation with $`(a, q; \alpha, \beta, \gamma, \delta)` if and only if {lean}`w` solves it with the
+parameters {lean}`TauCeti.heunFHomotopicZero a (q, α, β, γ, δ)`, that is
+$`(a, q + (a\delta + \varepsilon)(1 - \gamma); \alpha + 1 - \gamma, \beta + 1 - \gamma, 2 - \gamma, \delta)`.
+-/
 theorem heun_fHomotopic_zero (hU : IsOpen U) (h₁ : 1 ∉ U) (ha : a ∉ U)
     (hU' : U ⊆ slitPlane) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ z ^ (1 - γ) * w z) U ↔
@@ -224,11 +240,12 @@ theorem heun_fHomotopic_zero (hU : IsOpen U) (h₁ : 1 ∉ U) (ha : a ∉ U)
     field_simp
     ring
 
-/-- **The F-homotopic transformation at `1`** (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an
-open set `U` avoiding `a` on which `z - 1` lies in the slit plane (so `U` also avoids `0`),
-`(z - 1) ^ (1 - δ) w(z)` solves Heun's equation with `(a, q; α, β, γ, δ)` if and only if `w`
-solves it with the parameters `TauCeti.heunFHomotopicOne a (q, α, β, γ, δ)`, that is
-`(a, q + aγ(1 - δ); α + 1 - δ, β + 1 - δ, γ, 2 - δ)`. -/
+/-- *The F-homotopic transformation at $`1`* (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an open
+set {lean}`U` avoiding {lean}`a` on which $`z - 1` lies in the slit plane (so {lean}`U` also avoids
+$`0`), $`(z - 1)^{1 - \delta} w(z)` solves Heun's equation with
+$`(a, q; \alpha, \beta, \gamma, \delta)` if and only if {lean}`w` solves it with the parameters
+{lean}`TauCeti.heunFHomotopicOne a (q, α, β, γ, δ)`, that is
+$`(a, q + a\gamma(1 - \delta); \alpha + 1 - \delta, \beta + 1 - \delta, \gamma, 2 - \delta)`. -/
 theorem heun_fHomotopic_one (hU : IsOpen U) (ha : a ∉ U)
     (hU' : ∀ z ∈ U, z - 1 ∈ slitPlane) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ (z - 1) ^ (1 - δ) * w z) U ↔
@@ -250,11 +267,13 @@ theorem heun_fHomotopic_one (hU : IsOpen U) (ha : a ∉ U)
     field_simp
     ring
 
-/-- **The F-homotopic transformation at `a`** (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an
-open set `U` avoiding `0` and `1` on which `z - a` lies in the slit plane, `(z - a) ^ (1 - ε) w(z)`
-solves Heun's equation with `(a, q; α, β, γ, δ)` if and only if `w` solves it with the parameters
-`TauCeti.heunFHomotopicA (q, α, β, γ, δ)`, that is `(a, q + γ(1 - ε); α + 1 - ε, β + 1 - ε, γ, δ)`,
-whose fifth parameter is `2 - ε` (`TauCeti.heunEps_fHomotopic_a`). -/
+/-- *The F-homotopic transformation at {lean}`a`* (DLMF §31.2(v); Ronveaux Part A, (2.2.5)): on an
+open set {lean}`U` avoiding $`0` and $`1` on which $`z - a` lies in the slit plane,
+$`(z - a)^{1 - \varepsilon} w(z)` solves Heun's equation with
+$`(a, q; \alpha, \beta, \gamma, \delta)` if and only if {lean}`w` solves it with the parameters
+{lean}`TauCeti.heunFHomotopicA (q, α, β, γ, δ)`, that is
+$`(a, q + \gamma(1 - \varepsilon); \alpha + 1 - \varepsilon, \beta + 1 - \varepsilon, \gamma, \delta)`,
+whose fifth parameter is $`2 - \varepsilon` ({name}`TauCeti.heunEps_fHomotopic_a`). -/
 theorem heun_fHomotopic_a (hU : IsOpen U) (h₀ : 0 ∉ U) (h₁ : 1 ∉ U)
     (hU' : ∀ z ∈ U, z - a ∈ slitPlane) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ (z - a) ^ (1 - heunEps α β γ δ) * w z) U ↔
@@ -273,105 +292,105 @@ theorem heun_fHomotopic_a (hU : IsOpen U) (h₀ : 0 ∉ U) (h₁ : 1 ∉ U)
     field_simp
     ring
 
-/-- The F-homotopic parameter change at `0` is an involution. -/
+/-- The F-homotopic parameter change at $`0` is an involution. -/
 theorem heunFHomotopicZero_involutive (a : ℂ) : Function.Involutive (heunFHomotopicZero a) := by
   rintro ⟨q, α, β, γ, δ⟩
   simp only [heunFHomotopicZero_apply, heunEps]
   ext <;> simp only <;> ring
 
-/-- The F-homotopic parameter change at `1` is an involution. -/
+/-- The F-homotopic parameter change at $`1` is an involution. -/
 theorem heunFHomotopicOne_involutive (a : ℂ) : Function.Involutive (heunFHomotopicOne a) := by
   rintro ⟨q, α, β, γ, δ⟩
   simp only [heunFHomotopicOne_apply]
   ext <;> simp only <;> ring
 
-/-- The F-homotopic parameter change at `a` is an involution. -/
+/-- The F-homotopic parameter change at $`a` is an involution. -/
 theorem heunFHomotopicA_involutive : Function.Involutive heunFHomotopicA := by
   rintro ⟨q, α, β, γ, δ⟩
   simp only [heunFHomotopicA_apply, heunEps]
   ext <;> simp only <;> ring
 
-/-- Applying the F-homotopic parameter change at `0` twice gives the original parameters. -/
+/-- Applying the F-homotopic parameter change at $`0` twice gives the original parameters. -/
 @[simp]
 theorem heunFHomotopicZero_heunFHomotopicZero (a : ℂ) (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicZero a (heunFHomotopicZero a p) = p :=
   heunFHomotopicZero_involutive a p
 
-/-- Applying the F-homotopic parameter change at `1` twice gives the original parameters. -/
+/-- Applying the F-homotopic parameter change at $`1` twice gives the original parameters. -/
 @[simp]
 theorem heunFHomotopicOne_heunFHomotopicOne (a : ℂ) (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicOne a (heunFHomotopicOne a p) = p :=
   heunFHomotopicOne_involutive a p
 
-/-- Applying the F-homotopic parameter change at `a` twice gives the original parameters. -/
+/-- Applying the F-homotopic parameter change at $`a` twice gives the original parameters. -/
 @[simp]
 theorem heunFHomotopicA_heunFHomotopicA (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicA (heunFHomotopicA p) = p :=
   heunFHomotopicA_involutive p
 
-/-- The F-homotopic parameter changes at `0` and at `1` commute. -/
+/-- The F-homotopic parameter changes at $`0` and at $`1` commute. -/
 theorem heunFHomotopicZero_comp_heunFHomotopicOne (a : ℂ) :
     heunFHomotopicZero a ∘ heunFHomotopicOne a = heunFHomotopicOne a ∘ heunFHomotopicZero a := by
   funext ⟨q, α, β, γ, δ⟩
   simp only [Function.comp_apply, heunFHomotopicZero_apply, heunFHomotopicOne_apply, heunEps]
   ext <;> simp only <;> ring
 
-/-- The F-homotopic parameter changes at `0` and at `a` commute. -/
+/-- The F-homotopic parameter changes at $`0` and at {lean}`a` commute. -/
 theorem heunFHomotopicZero_comp_heunFHomotopicA (a : ℂ) :
     heunFHomotopicZero a ∘ heunFHomotopicA = heunFHomotopicA ∘ heunFHomotopicZero a := by
   funext ⟨q, α, β, γ, δ⟩
   simp only [Function.comp_apply, heunFHomotopicZero_apply, heunFHomotopicA_apply, heunEps]
   ext <;> simp only <;> ring
 
-/-- The F-homotopic parameter changes at `1` and at `a` commute. -/
+/-- The F-homotopic parameter changes at $`1` and at {lean}`a` commute. -/
 theorem heunFHomotopicOne_comp_heunFHomotopicA (a : ℂ) :
     heunFHomotopicOne a ∘ heunFHomotopicA = heunFHomotopicA ∘ heunFHomotopicOne a := by
   funext ⟨q, α, β, γ, δ⟩
   simp only [Function.comp_apply, heunFHomotopicOne_apply, heunFHomotopicA_apply, heunEps]
   ext <;> simp only <;> ring
 
-/-- Pointwise form of `TauCeti.heunFHomotopicZero_comp_heunFHomotopicOne`, oriented so that the
-change at `0` is applied last. -/
+/-- Pointwise form of {name}`TauCeti.heunFHomotopicZero_comp_heunFHomotopicOne`, oriented so that
+the change at $`0` is applied last. -/
 @[simp]
 theorem heunFHomotopicOne_heunFHomotopicZero (a : ℂ) (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicOne a (heunFHomotopicZero a p) = heunFHomotopicZero a (heunFHomotopicOne a p) :=
   (congrFun (heunFHomotopicZero_comp_heunFHomotopicOne a) p).symm
 
-/-- Pointwise form of `TauCeti.heunFHomotopicZero_comp_heunFHomotopicA`, oriented so that the
-change at `0` is applied last. -/
+/-- Pointwise form of {name}`TauCeti.heunFHomotopicZero_comp_heunFHomotopicA`, oriented so that the
+change at $`0` is applied last. -/
 @[simp]
 theorem heunFHomotopicA_heunFHomotopicZero (a : ℂ) (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicA (heunFHomotopicZero a p) = heunFHomotopicZero a (heunFHomotopicA p) :=
   (congrFun (heunFHomotopicZero_comp_heunFHomotopicA a) p).symm
 
-/-- Pointwise form of `TauCeti.heunFHomotopicOne_comp_heunFHomotopicA`, oriented so that the
-change at `a` is applied first. -/
+/-- Pointwise form of {name}`TauCeti.heunFHomotopicOne_comp_heunFHomotopicA`, oriented so that the
+change at {lean}`a` is applied first. -/
 @[simp]
 theorem heunFHomotopicA_heunFHomotopicOne (a : ℂ) (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
     heunFHomotopicA (heunFHomotopicOne a p) = heunFHomotopicOne a (heunFHomotopicA p) :=
   (congrFun (heunFHomotopicOne_comp_heunFHomotopicA a) p).symm
 
-/-- The composite of the F-homotopic parameter changes selected by `(b₀, b₁, b_a)`: the change
-at `0` if `b₀`, at `1` if `b₁` and at `a` if `b_a`. -/
+/-- The composite of the F-homotopic parameter changes selected by $`(b_0, b_1, b_a)`: the change
+at $`0` if $`b_0`, at $`1` if $`b_1` and at {lean}`a` if $`b_a`. -/
 def heunFHomotopicComp (a : ℂ) (b : Bool × Bool × Bool) :
     ℂ × ℂ × ℂ × ℂ × ℂ → ℂ × ℂ × ℂ × ℂ × ℂ :=
   (if b.1 then heunFHomotopicZero a else id) ∘ (if b.2.1 then heunFHomotopicOne a else id) ∘
     (if b.2.2 then heunFHomotopicA else id)
 
-/-- Unfolding `TauCeti.heunFHomotopicComp`. -/
+/-- Unfolding {name}`TauCeti.heunFHomotopicComp`. -/
 theorem heunFHomotopicComp_def (a : ℂ) (b : Bool × Bool × Bool) :
     heunFHomotopicComp a b =
       (if b.1 then heunFHomotopicZero a else id) ∘ (if b.2.1 then heunFHomotopicOne a else id) ∘
         (if b.2.2 then heunFHomotopicA else id) :=
   (rfl)
 
-/-- The composite selected by `(false, false, false)` is the identity. -/
+/-- The composite selected by {lean}`(false, false, false)` is the identity. -/
 @[simp]
 theorem heunFHomotopicComp_false (a : ℂ) : heunFHomotopicComp a (false, false, false) = id :=
   (rfl)
 
 /-- Composition law of the F-homotopic parameter changes: composing the composites selected by
-`b` and `c` gives the composite selected by their componentwise exclusive or. -/
+{lean}`b` and {lean}`c` gives the composite selected by their componentwise exclusive or. -/
 @[simp]
 theorem heunFHomotopicComp_apply_heunFHomotopicComp (a : ℂ) (b c : Bool × Bool × Bool)
     (p : ℂ × ℂ × ℂ × ℂ × ℂ) :
@@ -391,8 +410,8 @@ theorem heunFHomotopicComp_comp (a : ℂ) (b c : Bool × Bool × Bool) :
   funext (heunFHomotopicComp_apply_heunFHomotopicComp a b c)
 
 /-- The eight composites of the F-homotopic parameter changes are pairwise distinct: since the
-three changes are commuting involutions, they generate an elementary abelian group of order `8`
-acting on the parameters `(q, α, β, γ, δ)`. -/
+three changes are commuting involutions, they generate an elementary abelian group of order $`8`
+acting on the parameters $`(q, \alpha, \beta, \gamma, \delta)`. -/
 theorem heunFHomotopicComp_injective (a : ℂ) : Function.Injective (heunFHomotopicComp a) := by
   rintro ⟨b₀, b₁, b₂⟩ ⟨c₀, c₁, c₂⟩ h
   -- At this point, γ = 2 if the change at `0` is selected, and 0 otherwise;
@@ -404,7 +423,7 @@ theorem heunFHomotopicComp_injective (a : ℂ) : Function.Injective (heunFHomoto
 
 /-! ### The composite transformations -/
 
-/-- The F-homotopic transformation at `0`, applied if `b`. -/
+/-- The F-homotopic transformation at $`0`, applied if {lean}`b`. -/
 private theorem isHeunSolutionOn_ite_cpow_mul_iff_zero (b : Bool) (hU : IsOpen U) (h₁ : 1 ∉ U)
     (ha : a ∉ U) (hs : b → U ⊆ slitPlane) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ (if b then z ^ (1 - γ) else 1) * w z) U ↔
@@ -417,7 +436,7 @@ private theorem isHeunSolutionOn_ite_cpow_mul_iff_zero (b : Bool) (hU : IsOpen U
   · simp
   · exact heun_fHomotopic_zero hU h₁ ha (hs rfl)
 
-/-- The F-homotopic transformation at `1`, applied if `b`. -/
+/-- The F-homotopic transformation at $`1`, applied if {lean}`b`. -/
 private theorem isHeunSolutionOn_ite_cpow_mul_iff_one (b : Bool) (hU : IsOpen U) (ha : a ∉ U)
     (hs : b → ∀ z ∈ U, z - 1 ∈ slitPlane) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ (if b then (z - 1) ^ (1 - δ) else 1) * w z) U ↔
@@ -430,7 +449,7 @@ private theorem isHeunSolutionOn_ite_cpow_mul_iff_one (b : Bool) (hU : IsOpen U)
   · simp
   · exact heun_fHomotopic_one hU ha (hs rfl)
 
-/-- The F-homotopic transformation at `a`, applied if `b`. -/
+/-- The F-homotopic transformation at {lean}`a`, applied if {lean}`b`. -/
 private theorem isHeunSolutionOn_ite_cpow_mul_iff_a (b : Bool) (hU : IsOpen U) (h₀ : 0 ∉ U)
     (h₁ : 1 ∉ U) (hs : b → ∀ z ∈ U, z - a ∈ slitPlane) :
     IsHeunSolutionOn a q α β γ δ
@@ -444,14 +463,15 @@ private theorem isHeunSolutionOn_ite_cpow_mul_iff_a (b : Bool) (hU : IsOpen U) (
   · simp
   · exact heun_fHomotopic_a hU h₀ h₁ (hs rfl)
 
-/-- **The composite F-homotopic transformations** (Ronveaux Part A, (2.2.4)–(2.2.5)): let `U` be
-an open set avoiding `0`, `1` and `a`, on which `z` lies in the slit plane if `b₀`, `z - 1` does if
-`b₁` and `z - a` does if `b_a`. Then the product of `w` with the powers `z ^ (1 - γ)` (if `b₀`),
-`(z - 1) ^ (1 - δ)` (if `b₁`) and `(z - a) ^ (1 - ε)` (if `b_a`) solves Heun's equation with
-`(a, q; α, β, γ, δ)` if and only if `w` solves it with the parameters
-`TauCeti.heunFHomotopicComp a (b₀, b₁, b_a) (q, α, β, γ, δ)`. These are the eight
-transformations of Ronveaux's table, from the identity (`b = (false, false, false)`) to the product
-of all three powers. -/
+/-- *The composite F-homotopic transformations* (Ronveaux Part A, (2.2.4)–(2.2.5)): let {lean}`U` be
+an open set avoiding $`0`, $`1` and {lean}`a`, on which $`z` lies in the slit plane if $`b_0`,
+$`z - 1` does if $`b_1` and $`z - a` does if $`b_a`. Then the product of {lean}`w` with the powers
+$`z^{1 - \gamma}` (if $`b_0`), $`(z - 1)^{1 - \delta}` (if $`b_1`) and $`(z - a)^{1 - \varepsilon}`
+(if $`b_a`) solves Heun's equation with $`(a, q; \alpha, \beta, \gamma, \delta)` if and only if
+{lean}`w` solves it with the parameters
+$`\operatorname{heunFHomotopicComp}(a, (b_0, b_1, b_a), (q, \alpha, \beta, \gamma, \delta))`. These
+are the eight transformations of Ronveaux's table, from the identity
+({lean}`b = (false, false, false)`) to the product of all three powers. -/
 theorem isHeunSolutionOn_fHomotopicComp_iff (b : Bool × Bool × Bool) (hU : IsOpen U)
     (h₀ : 0 ∉ U) (h₁ : 1 ∉ U) (ha : a ∉ U) (hs₀ : b.1 → U ⊆ slitPlane)
     (hs₁ : b.2.1 → ∀ z ∈ U, z - 1 ∈ slitPlane) (hsa : b.2.2 → ∀ z ∈ U, z - a ∈ slitPlane) :
@@ -479,16 +499,18 @@ theorem isHeunSolutionOn_fHomotopicComp_iff (b : Bool × Bool × Bool) (hU : IsO
     exact (isHeunSolutionOn_ite_cpow_mul_iff_one _ hU ha hs₁).trans
       (isHeunSolutionOn_ite_cpow_mul_iff_zero b₀ hU h₁ ha hs₀)
 
-/-- The exponent parameter `α` of the F-homotopic transformation selected by `b` is `α + σ`, where
-`σ` is the sum of the exponents `1 - γ`, `1 - δ`, `1 - ε` selected by `b`. -/
+/-- The exponent parameter {lean}`α` of the F-homotopic transformation selected by {lean}`b` is
+$`\alpha + \sigma`, where $`\sigma` is the sum of the exponents $`1 - \gamma`, $`1 - \delta`,
+$`1 - \varepsilon` selected by {lean}`b`. -/
 @[simp]
 theorem heunFHomotopicComp_snd_fst (b : Bool × Bool × Bool) :
     (heunFHomotopicComp a b (q, α, β, γ, δ)).2.1 = α + ((if b.1 then 1 - γ else 0)
       + (if b.2.1 then 1 - δ else 0) + (if b.2.2 then 1 - heunEps α β γ δ else 0)) := by
   obtain ⟨_ | _, _ | _, _ | _⟩ := b <;> simp [heunFHomotopicComp_def, heunEps] <;> ring
 
-/-- The exponent parameter `β` of the F-homotopic transformation selected by `b` is `β + σ`, where
-`σ` is the sum of the exponents `1 - γ`, `1 - δ`, `1 - ε` selected by `b`. -/
+/-- The exponent parameter {lean}`β` of the F-homotopic transformation selected by {lean}`b` is
+$`\beta + \sigma`, where $`\sigma` is the sum of the exponents $`1 - \gamma`, $`1 - \delta`,
+$`1 - \varepsilon` selected by {lean}`b`. -/
 @[simp]
 theorem heunFHomotopicComp_snd_snd_fst (b : Bool × Bool × Bool) :
     (heunFHomotopicComp a b (q, α, β, γ, δ)).2.2.1 = β + ((if b.1 then 1 - γ else 0)

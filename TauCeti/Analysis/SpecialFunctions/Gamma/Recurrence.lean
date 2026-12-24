@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma recurrence in quotient form
 
-In formulas for hypergeometric series, shifting a bottom parameter from `s` to `s + 1`
-introduces the factor `Γ(s + 1) / s`. The reciprocal Gamma recurrence gives
-`Complex.Gamma_add_one_div_self` without excluding any poles.
+In formulas for hypergeometric series, shifting a bottom parameter from $`s` to $`s + 1`
+introduces the factor $`\Gamma(s + 1) / s`. The reciprocal Gamma recurrence gives
+{forward}`Complex.Gamma_add_one_div_self` without excluding any poles.
 -/
 
 public section
 
 namespace Complex
 
-/-- The Gamma recurrence in quotient form, valid also at `s = 0` since both sides vanish. -/
+/-- The Gamma recurrence in quotient form, valid also at $`s = 0` since both sides vanish. -/
 @[simp]
 theorem Gamma_add_one_div_self (s : ℂ) : Gamma (s + 1) / s = Gamma s := by
   apply inv_injective

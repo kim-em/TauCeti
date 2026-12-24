@@ -11,60 +11,68 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Series
 import TauCeti.Analysis.SpecialFunctions.ExpIntegral.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exponential integral `E₁` and the complementary exponential integral `Ein`
+# The exponential integral $`E_1` and the complementary exponential integral $`\operatorname{Ein}`
 
-The complementary exponential integral `Ein(z) = ∫₀^z (1 − e^{−t})/t dt` (DLMF 6.2.3) is an entire
-function. The exponential integral `E₁`, the case `p = 1` of the generalized exponential integral
-`TauCeti.expIntegralE`, is `E₁(z) = Ein(z) − ln z − γ` on the plane cut along the negative real
-axis (DLMF 6.2.4), where `γ` is Euler's constant `Real.eulerMascheroniConstant`; so `Ein` carries
-the single-valued part of `E₁` and `ln z` its branching.
+The complementary exponential integral $`\operatorname{Ein}(z) = \int_0^z (1 - e^{-t})/t \, dt`
+(DLMF 6.2.3) is an entire function. The exponential integral $`E_1`, the case $`p = 1` of the
+generalized exponential integral {name}`TauCeti.expIntegralE`, is
+$`E_1(z) = \operatorname{Ein}(z) - \ln z - \gamma` on the plane cut along the negative real axis
+(DLMF 6.2.4), where $`\gamma` is Euler's constant {name}`Real.eulerMascheroniConstant`; so
+$`\operatorname{Ein}` carries the single-valued part of $`E_1` and $`\ln z` its branching.
 
 ## Main definitions
 
-* `TauCeti.expIntegralEin z`: `Ein(z)`, as the integral `∫₀¹ (1 − e^{−zs})/s ds` along the
-  segment from `0` to `z`.
+* {forward_lean}`TauCeti.expIntegralEin z`: $`\operatorname{Ein}(z)`, as the integral
+  $`\int_0^1 (1 - e^{-zs})/s \, ds` along the segment from $`0` to $`z`.
 
 ## Main results
 
-* `TauCeti.hasSum_expIntegralEin`: the power series `Ein(z) = ∑_{n ≥ 1} (−1)^{n−1} zⁿ/(n! n)`
-  (DLMF 6.6.4).
-* `TauCeti.differentiable_expIntegralEin`, `TauCeti.hasDerivAt_expIntegralEin`,
-  `TauCeti.hasDerivAt_expIntegralEin_zero`: `Ein` is entire, with `Ein′(z) = (1 − e^{−z})/z` for
-  `z ≠ 0` and `Ein′(0) = 1`.
-* `TauCeti.expIntegralEin_conj`, `TauCeti.expIntegralEin_ofReal`,
-  `TauCeti.ofReal_re_expIntegralEin`: `Ein(conj z)` is the conjugate of `Ein(z)`, and `Ein` is real
-  on the real axis.
-* `TauCeti.expIntegralE_one`: `E₁(z) = Ein(z) − ln z − γ` on `slitPlane` (DLMF 6.2.4).
-* `TauCeti.expIntegralELog_one`: `E₁(e^w) = Ein(e^w) − w − γ` on the logarithmic plane
-  (DLMF 6.4.1), with `TauCeti.expIntegralELog_one_add_pi_mul_I` and
-  `TauCeti.expIntegralELog_one_sub_pi_mul_I` for `E₁(e^{w ± πi}) = Ein(−e^w) − w − γ ∓ πi`
-  (DLMF 6.4.3). The monodromy DLMF 6.4.2 is
-  `TauCeti.expIntegralELog_natCast_add_one_add_two_pi_mul_I` at `n = 0`.
-* `TauCeti.tendsto_expIntegralEin_sub_log_atTop`: `Ein(x) − ln x → γ` as `x → +∞`.
+* {forward}`TauCeti.hasSum_expIntegralEin`: the power series
+  $`\operatorname{Ein}(z) = \sum_{n \ge 1} (-1)^{n-1} z^n/(n! \, n)` (DLMF 6.6.4).
+* {forward}`TauCeti.differentiable_expIntegralEin`, {forward}`TauCeti.hasDerivAt_expIntegralEin`,
+  {forward}`TauCeti.hasDerivAt_expIntegralEin_zero`: $`\operatorname{Ein}` is entire, with
+  $`\operatorname{Ein}'(z) = (1 - e^{-z})/z` for $`z \ne 0` and $`\operatorname{Ein}'(0) = 1`.
+* {forward}`TauCeti.expIntegralEin_conj`, {forward}`TauCeti.expIntegralEin_ofReal`,
+  {forward}`TauCeti.ofReal_re_expIntegralEin`: $`\operatorname{Ein}(\operatorname{conj}(z))` is the
+  conjugate of $`\operatorname{Ein}(z)`, and $`\operatorname{Ein}` is real on the real axis.
+* {forward}`TauCeti.expIntegralE_one`: $`E_1(z) = \operatorname{Ein}(z) - \ln z - \gamma` on
+  {name}`Complex.slitPlane` (DLMF 6.2.4).
+* {forward}`TauCeti.expIntegralELog_one`: $`E_1(e^w) = \operatorname{Ein}(e^w) - w - \gamma` on the
+  logarithmic plane (DLMF 6.4.1), with {forward}`TauCeti.expIntegralELog_one_add_pi_mul_I` and
+  {forward}`TauCeti.expIntegralELog_one_sub_pi_mul_I` for
+  $`E_1(e^{w \pm \pi i}) = \operatorname{Ein}(-e^w) - w - \gamma \mp \pi i` (DLMF 6.4.3). The
+  monodromy DLMF 6.4.2 is {name}`TauCeti.expIntegralELog_natCast_add_one_add_two_pi_mul_I` at
+  $`n = 0`.
+* {forward}`TauCeti.tendsto_expIntegralEin_sub_log_atTop`:
+  $`\operatorname{Ein}(x) - \ln x \to \gamma` as $`x \to +\infty`.
 
 ## Implementation notes
 
-The power series of `Ein` is obtained by integrating the exponential series term by term, and
-DLMF 6.2.4 then follows from the series DLMF 8.19.8 of `E₁`
-(`TauCeti.hasSum_mul_digamma_sub_log_sub_expIntegralE`), whose terms are the negatives of those
-of `Ein`. DLMF 6.4.1 extends it from the strip `|Im w| < π` to all `w` by the identity theorem.
+The power series of $`\operatorname{Ein}` is obtained by integrating the exponential series term by
+term, and DLMF 6.2.4 then follows from the series DLMF 8.19.8 of $`E_1`
+({name}`TauCeti.hasSum_mul_digamma_sub_log_sub_expIntegralE`), whose terms are the negatives of
+those of $`\operatorname{Ein}`. DLMF 6.4.1 extends it from the strip $`|\operatorname{Im} w| < \pi`
+to all $`w` by the identity theorem.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §6.2(i), §6.4 and §6.6,
-  <https://dlmf.nist.gov/6.2>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Ch. 2, §3.1, p. 40.
-* R. B. Paris and D. Kaminski, *Asymptotics and Mellin–Barnes Integrals*, Cambridge University
+* NIST _Digital Library of Mathematical Functions_, §6.2(i), §6.4 and §6.6,
+  {url}`https://dlmf.nist.gov/6.2`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Ch. 2, §3.1, p. 40.
+* R. B. Paris and D. Kaminski, _Asymptotics and Mellin–Barnes Integrals_, Cambridge University
   Press, 2001, (5.1.2) and (5.1.4)–(5.1.5), pp. 180–181.
-* A. F. Nikiforov and V. B. Uvarov, *Special Functions of Mathematical Physics*, Birkhauser,
+* A. F. Nikiforov and V. B. Uvarov, _Special Functions of Mathematical Physics_, Birkhauser,
   1988, Ch. II, §11.4, (17), p. 101.
 
-The statements of DLMF 6.2.4 and 6.4.1 follow B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), files `DLMF/ExpIntegrals/AnalyticProperties.lean` and
-`DLMF/ExpIntegrals/Continuation.lean`; there `Ein` is defined by its power series, and the proofs
-here are for the integral definition.
+The statements of DLMF 6.2.4 and 6.4.1 follow B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), files DLMF/ExpIntegrals/AnalyticProperties.lean and
+DLMF/ExpIntegrals/Continuation.lean; there $`\operatorname{Ein}` is defined by its power series, and
+the proofs here are for the integral definition.
 -/
 
 public section
@@ -76,9 +84,10 @@ open scoped Nat Real Topology ComplexConjugate
 
 namespace TauCeti
 
-/-- The complementary exponential integral `Ein(z) = ∫₀^z (1 − e^{−t})/t dt` (DLMF 6.2.3), an
-entire function. The integral is taken along the segment from `0` to `z`, written with the
-parameter `s ∈ [0, 1]`; the integrand `(1 − e^{−zs})/s` has a removable singularity at `s = 0`. -/
+/-- The complementary exponential integral $`\operatorname{Ein}(z) = \int_0^z (1 - e^{-t})/t \, dt`
+(DLMF 6.2.3), an entire function. The integral is taken along the segment from $`0` to {lean}`z`,
+written with the parameter $`s \in [0, 1]`; the integrand $`(1 - e^{-zs})/s` has a removable
+singularity at $`s = 0`. -/
 def expIntegralEin (z : ℂ) : ℂ :=
   ∫ s in (0 : ℝ)..1, (1 - cexp (-(z * s))) / s
 
@@ -86,7 +95,7 @@ def expIntegralEin (z : ℂ) : ℂ :=
 theorem expIntegralEin_def (z : ℂ) :
     expIntegralEin z = ∫ s in (0 : ℝ)..1, (1 - cexp (-(z * s))) / s := (rfl)
 
-/-- `Ein(0) = 0`. -/
+/-- $`\operatorname{Ein}(0) = 0`. -/
 @[simp]
 theorem expIntegralEin_zero : expIntegralEin 0 = 0 := by
   simp only [expIntegralEin_def, zero_mul, neg_zero, Complex.exp_zero, sub_self, zero_div,
@@ -94,8 +103,9 @@ theorem expIntegralEin_zero : expIntegralEin 0 = 0 := by
 
 /-! ### The integrand -/
 
-/-- The integrand of `Ein` is bounded on `[0, 1]`: `‖(1 − e^{−zs})/s‖ ≤ ‖z‖ e^{‖z‖}`. At `s = 0`
-the left-hand side is the junk value `0`. -/
+/-- The integrand of $`\operatorname{Ein}` is bounded on $`[0, 1]`:
+$`\|(1 - e^{-zs})/s\| \le \|z\| e^{\|z\|}`. At $`s = 0` the left-hand side is the junk value $`0`.
+-/
 private theorem norm_one_sub_exp_neg_mul_div_le (z : ℂ) {s : ℝ} (hs : 0 ≤ s) (hs1 : s ≤ 1) :
     ‖(1 - cexp (-(z * s))) / s‖ ≤ ‖z‖ * Real.exp ‖z‖ := by
   rcases hs.eq_or_lt with rfl | hs
@@ -110,13 +120,13 @@ private theorem norm_one_sub_exp_neg_mul_div_le (z : ℂ) {s : ℝ} (hs : 0 ≤ 
     _ ≤ ‖z‖ * s * Real.exp ‖z‖ := by gcongr
     _ = ‖z‖ * Real.exp ‖z‖ * s := by ring
 
-/-- The integrand of `Ein` is measurable. -/
+/-- The integrand of $`\operatorname{Ein}` is measurable. -/
 private theorem measurable_one_sub_exp_neg_mul_div (z : ℂ) :
     Measurable fun s : ℝ ↦ (1 - cexp (-(z * s))) / (s : ℂ) :=
   (measurable_const.sub (Complex.measurable_exp.comp
     (measurable_const.mul Complex.measurable_ofReal).neg)).div Complex.measurable_ofReal
 
-/-- The integrand of `Ein` is integrable on `[0, 1]`. -/
+/-- The integrand of $`\operatorname{Ein}` is integrable on $`[0, 1]`. -/
 theorem intervalIntegrable_one_sub_exp_neg_mul_div (z : ℂ) :
     IntervalIntegrable (fun s : ℝ ↦ (1 - cexp (-(z * s))) / (s : ℂ)) volume 0 1 := by
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one]
@@ -125,8 +135,8 @@ theorem intervalIntegrable_one_sub_exp_neg_mul_div (z : ℂ) :
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
   exact norm_one_sub_exp_neg_mul_div_le z hs.1.le hs.2
 
-/-- A linear combination of two `Ein` integrands integrates to the same combination of values of
-`Ein`. -/
+/-- A linear combination of two $`\operatorname{Ein}` integrands integrates to the same combination
+of values of $`\operatorname{Ein}`. -/
 theorem integral_add_expIntegralEin (a b c d : ℂ) :
     ∫ s in (0 : ℝ)..1, (c * ((1 - cexp (-(a * s))) / s) + d * ((1 - cexp (-(b * s))) / s)) =
       c * expIntegralEin a + d * expIntegralEin b := by
@@ -137,8 +147,8 @@ theorem integral_add_expIntegralEin (a b c d : ℂ) :
 
 /-! ### The power series -/
 
-/-- **DLMF 6.6.4**: `Ein(z) = ∑_{n ≥ 1} (−1)^{n−1} zⁿ/(n! n)` for every `z`, written with
-`n = k + 1`. -/
+/-- *DLMF 6.6.4*: $`\operatorname{Ein}(z) = \sum_{n \ge 1} (-1)^{n-1} z^n/(n! \, n)` for every
+{lean}`z`, written with $`n = k + 1`. -/
 theorem hasSum_expIntegralEin (z : ℂ) :
     HasSum (fun k : ℕ ↦ (-1) ^ k * z ^ (k + 1) / ((k + 1)! * (k + 1))) (expIntegralEin z) := by
   have hint (k : ℕ) : ∫ s in (0 : ℝ)..1, (-1) ^ k * z ^ (k + 1) / (k + 1)! * (s : ℂ) ^ k =
@@ -170,7 +180,8 @@ theorem hasSum_expIntegralEin (z : ℂ) :
 
 /-! ### The derivative -/
 
-/-- `Ein′(z) = ∫₀¹ e^{−zs} ds` for every `z`, by differentiation under the integral sign. -/
+/-- $`\operatorname{Ein}'(z) = \int_0^1 e^{-zs} \, ds` for every {lean}`z`, by differentiation under
+the integral sign. -/
 private theorem hasDerivAt_expIntegralEin_integral (z : ℂ) :
     HasDerivAt expIntegralEin (∫ s in (0 : ℝ)..1, cexp (-(z * s))) z := by
   refine (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
@@ -198,7 +209,7 @@ private theorem hasDerivAt_expIntegralEin_integral (z : ℂ) :
     convert h using 1
     field_simp
 
-/-- `Ein′(z) = (1 − e^{−z})/z` for `z ≠ 0`. -/
+/-- $`\operatorname{Ein}'(z) = (1 - e^{-z})/z` for $`z \ne 0`. -/
 theorem hasDerivAt_expIntegralEin {z : ℂ} (hz : z ≠ 0) :
     HasDerivAt expIntegralEin ((1 - cexp (-z)) / z) z := by
   have h := integral_exp_mul_complex (a := 0) (b := 1) (neg_ne_zero.2 hz)
@@ -207,13 +218,13 @@ theorem hasDerivAt_expIntegralEin {z : ℂ} (hz : z ≠ 0) :
   convert hasDerivAt_expIntegralEin_integral z using 1
   rw [h, ← neg_div_neg_eq, neg_sub]
 
-/-- `Ein′(0) = 1`. -/
+/-- $`\operatorname{Ein}'(0) = 1`. -/
 theorem hasDerivAt_expIntegralEin_zero : HasDerivAt expIntegralEin 1 0 := by
   convert hasDerivAt_expIntegralEin_integral 0 using 1
   simp only [zero_mul, neg_zero, Complex.exp_zero, intervalIntegral.integral_const, sub_zero,
     one_smul]
 
-/-- `Ein(cz)` has derivative `(1 − e^{−cz})/z` at `z ≠ 0`. -/
+/-- $`\operatorname{Ein}(cz)` has derivative $`(1 - e^{-cz})/z` at $`z \ne 0`. -/
 theorem hasDerivAt_expIntegralEin_mul (c : ℂ) {z : ℂ} (hz : z ≠ 0) :
     HasDerivAt (fun z ↦ expIntegralEin (c * z)) ((1 - cexp (-(c * z))) / z) z := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -222,55 +233,57 @@ theorem hasDerivAt_expIntegralEin_mul (c : ℂ) {z : ℂ} (hz : z ≠ 0) :
     (hasDerivAt_const_mul c)).congr_deriv ?_
   field_simp
 
-/-- `Ein(cz)` has derivative `c` at `0`. -/
+/-- $`\operatorname{Ein}(cz)` has derivative {lean}`c` at $`0`. -/
 theorem hasDerivAt_expIntegralEin_mul_zero (c : ℂ) :
     HasDerivAt (fun z ↦ expIntegralEin (c * z)) c 0 := by
   have h := hasDerivAt_expIntegralEin_zero
   rw [← mul_zero c] at h
   exact (h.comp (0 : ℂ) (hasDerivAt_const_mul c)).congr_deriv (one_mul c)
 
-/-- `Ein′(z) = (1 − e^{−z})/z` for `z ≠ 0`. -/
+/-- $`\operatorname{Ein}'(z) = (1 - e^{-z})/z` for $`z \ne 0`. -/
 @[simp]
 theorem deriv_expIntegralEin {z : ℂ} (hz : z ≠ 0) :
     deriv expIntegralEin z = (1 - cexp (-z)) / z :=
   (hasDerivAt_expIntegralEin hz).deriv
 
-/-- `Ein′(0) = 1`. -/
+/-- $`\operatorname{Ein}'(0) = 1`. -/
 @[simp]
 theorem deriv_expIntegralEin_zero : deriv expIntegralEin 0 = 1 :=
   hasDerivAt_expIntegralEin_zero.deriv
 
-/-- `Ein` is entire. -/
+/-- $`\operatorname{Ein}` is entire. -/
 theorem differentiable_expIntegralEin : Differentiable ℂ expIntegralEin := fun z ↦
   (hasDerivAt_expIntegralEin_integral z).differentiableAt
 
 /-! ### Conjugation and real arguments -/
 
-/-- `Ein(conj z)` is the conjugate of `Ein(z)`. -/
+/-- $`\operatorname{Ein}(\operatorname{conj}(z))` is the conjugate of $`\operatorname{Ein}(z)`. -/
 theorem expIntegralEin_conj (z : ℂ) : expIntegralEin (conj z) = conj (expIntegralEin z) := by
   simp only [expIntegralEin_def, intervalIntegral.integral_of_le zero_le_one, ← integral_conj,
     map_div₀, map_sub, map_one, ← Complex.exp_conj, map_neg, map_mul, Complex.conj_ofReal]
 
-/-- On the real axis `Ein` is the real integral `∫₀¹ (1 − e^{−xs})/s ds`. -/
+/-- On the real axis $`\operatorname{Ein}` is the real integral $`\int_0^1 (1 - e^{-xs})/s \, ds`.
+-/
 theorem expIntegralEin_ofReal (x : ℝ) :
     expIntegralEin x = ((∫ s in (0 : ℝ)..1, (1 - Real.exp (-(x * s))) / s : ℝ) : ℂ) := by
   rw [expIntegralEin_def, ← intervalIntegral.integral_ofReal]
   simp only [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_one, Complex.ofReal_exp,
     Complex.ofReal_neg, Complex.ofReal_mul]
 
-/-- `Ein` is real on the real axis. -/
+/-- $`\operatorname{Ein}` is real on the real axis. -/
 @[simp]
 theorem expIntegralEin_ofReal_im (x : ℝ) : (expIntegralEin x).im = 0 := by
   rw [expIntegralEin_ofReal, Complex.ofReal_im]
 
-/-- `Ein(x)` is the real number `(Ein(x)).re` for real `x`. -/
+/-- $`\operatorname{Ein}(x)` is the real number $`\operatorname{Re}(\operatorname{Ein}(x))` for real
+{lean}`x`. -/
 theorem ofReal_re_expIntegralEin (x : ℝ) : ((expIntegralEin x).re : ℂ) = expIntegralEin x := by
   rw [expIntegralEin_ofReal, Complex.ofReal_re]
 
-/-! ### The exponential integral `E₁` -/
+/-! ### The exponential integral $`E_1` -/
 
-/-- **DLMF 6.2.4**: `E₁(z) = Ein(z) − ln z − γ` on `slitPlane`, with the principal logarithm and
-Euler's constant `γ`. -/
+/-- *DLMF 6.2.4*: $`E_1(z) = \operatorname{Ein}(z) - \ln z - \gamma` on {name}`slitPlane`, with the
+principal logarithm and Euler's constant $`\gamma`. -/
 theorem expIntegralE_one {z : ℂ} (hz : z ∈ slitPlane) :
     expIntegralE 1 z = expIntegralEin z - log z - Real.eulerMascheroniConstant := by
   have h := (hasSum_nat_add_iff' 1).2 (hasSum_mul_digamma_sub_log_sub_expIntegralE 0 hz)
@@ -287,10 +300,10 @@ theorem expIntegralE_one {z : ℂ} (hz : z ∈ slitPlane) :
     at key
   linear_combination -key
 
-/-! ### `E₁` on the logarithmic plane -/
+/-! ### $`E_1` on the logarithmic plane -/
 
-/-- **DLMF 6.4.1**: `E₁(e^w) = Ein(e^w) − w − γ` for every `w`, the continuation of DLMF 6.2.4 to
-the logarithmic plane. -/
+/-- *DLMF 6.4.1*: $`E_1(e^w) = \operatorname{Ein}(e^w) - w - \gamma` for every {lean}`w`, the
+continuation of DLMF 6.2.4 to the logarithmic plane. -/
 theorem expIntegralELog_one (w : ℂ) :
     expIntegralELog 1 w = expIntegralEin (cexp w) - w - Real.eulerMascheroniConstant := by
   have hf : AnalyticOnNhd ℂ (expIntegralELog 1) univ :=
@@ -316,30 +329,33 @@ theorem expIntegralELog_one (w : ℂ) :
     rw [← h, ← expIntegralELog_log 1 hs, hlog]
   exact congrFun (hf.eq_of_eventuallyEq hg hev) w
 
-/-- **DLMF 6.4.1** at `w = log z`: for `z ≠ 0`, `E₁(e^{log z}) = Ein(z) − log z − γ`. For
-`z ∈ slitPlane` this is DLMF 6.2.4; for `z` on the negative real axis it is the value of the
-continuation of `E₁` at argument `π`. -/
+/-- *DLMF 6.4.1* at $`w = \log z`: for $`z \ne 0`,
+$`E_1(e^{\log z}) = \operatorname{Ein}(z) - \log z - \gamma`. For {lean}`z ∈ slitPlane` this is DLMF
+6.2.4; for {lean}`z` on the negative real axis it is the value of the continuation of $`E_1` at
+argument $`\pi`. -/
 theorem expIntegralELog_one_log {z : ℂ} (hz : z ≠ 0) :
     expIntegralELog 1 (log z) = expIntegralEin z - log z - Real.eulerMascheroniConstant := by
   rw [expIntegralELog_one, Complex.exp_log hz]
 
-/-- **DLMF 6.4.3**, upper sign: `E₁(e^{w + πi}) = Ein(−e^w) − w − γ − πi`. -/
+/-- *DLMF 6.4.3*, upper sign: $`E_1(e^{w + \pi i}) = \operatorname{Ein}(-e^w) - w - \gamma - \pi i`.
+-/
 theorem expIntegralELog_one_add_pi_mul_I (w : ℂ) :
     expIntegralELog 1 (w + π * I) =
       expIntegralEin (-cexp w) - w - Real.eulerMascheroniConstant - π * I := by
   rw [expIntegralELog_one, Complex.exp_add, Complex.exp_pi_mul_I, mul_neg_one]
   ring
 
-/-- **DLMF 6.4.3**, lower sign: `E₁(e^{w − πi}) = Ein(−e^w) − w − γ + πi`. -/
+/-- *DLMF 6.4.3*, lower sign: $`E_1(e^{w - \pi i}) = \operatorname{Ein}(-e^w) - w - \gamma + \pi i`.
+-/
 theorem expIntegralELog_one_sub_pi_mul_I (w : ℂ) :
     expIntegralELog 1 (w - π * I) =
       expIntegralEin (-cexp w) - w - Real.eulerMascheroniConstant + π * I := by
   rw [expIntegralELog_one, Complex.exp_sub, Complex.exp_pi_mul_I, div_neg, div_one]
   ring
 
-/-! ### Limits at `+∞` -/
+/-! ### Limits at $`+\infty` -/
 
-/-- `Ein(x) − ln x → γ` as `x → +∞` along the real axis. -/
+/-- $`\operatorname{Ein}(x) - \ln x \to \gamma` as $`x \to +\infty` along the real axis. -/
 theorem tendsto_expIntegralEin_sub_log_atTop :
     Tendsto (fun x : ℝ ↦ expIntegralEin x - Real.log x) atTop
       (𝓝 (Real.eulerMascheroniConstant : ℂ)) := by

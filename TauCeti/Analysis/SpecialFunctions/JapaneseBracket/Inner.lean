@@ -17,27 +17,35 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linear function divided by the Japanese bracket
 
-On a real inner product space `E`, the function `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ (-1 / 2)` is the symbol of
-`(2πi)⁻¹ ∂_v J⁻¹`, a directional derivative composed with the Bessel potential of order `-1`, in
-the form in which `TemperedDistribution.besselPotential_neg_one_lineDerivOp_eq` writes it. Its
-derivative bounds are `TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le`.
+On a real inner product space $`E`, the function $`\langle x, v\rangle (1 + \|x\|^2)^{-1/2}` is the
+symbol of $`(2\pi i)^{-1} \partial_v J^{-1}`, a directional derivative composed with the Bessel
+potential of order $`-1`, in the form in which
+{name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.besselPotential_neg_one_lineDerivOp_eq`
+writes it. Its derivative bounds are
+{name (scope := "TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv")}`TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le`.
 This file records its size and its behaviour at high frequencies.
 
-* It is bounded by `‖v‖` (`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_le`), so it lies
-  in `L^∞` for every measure (`TauCeti.memLp_top_inner_mul_one_add_norm_sq_rpow_neg_half`).
-* Under dilations `x ↦ c x` with `c → ∞` it tends to the homogeneous symbol `⟪x, v⟫ / ‖x‖` of
-  `i R_v`, where `R_v` is the Riesz transform in direction `v`, at every `x ≠ 0`
-  (`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half`). On the line it tends to
-  `v sign x` at every `x`, the symbol of `i v H` with `H` the Hilbert transform
-  (`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign`).
-* On the line it differs from `v sign x` by at most `|v| (1 + x ^ 2)⁻¹`
-  (`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le`), so the difference is
-  integrable (`TauCeti.integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign`): the
-  multiplier with this symbol is `i v H` plus a multiplier with an integrable symbol.
+* It is bounded by $`\|v\|` ({forward}`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_le`), so
+  it lies in $`L^{\infty}` for every measure
+  ({forward}`TauCeti.memLp_top_inner_mul_one_add_norm_sq_rpow_neg_half`).
+* Under dilations $`x \mapsto c x` with $`c \to \infty` it tends to the homogeneous symbol
+  $`\langle x, v\rangle / \|x\|` of $`i R_v`, where $`R_v` is the Riesz transform in direction $`v`,
+  at every $`x \ne 0` ({forward}`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half`). On
+  the line it tends to $`v \operatorname{sign}(x)` at every $`x`, the symbol of $`i v H` with $`H`
+  the Hilbert transform
+  ({forward}`TauCeti.tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign`).
+* On the line it differs from $`v \operatorname{sign}(x)` by at most $`|v| (1 + x^2)^{-1}`
+  ({forward}`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le`), so the
+  difference is integrable
+  ({forward}`TauCeti.integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign`): the
+  multiplier with this symbol is $`i v H` plus a multiplier with an integrable symbol.
 -/
 
 public section
@@ -49,7 +57,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The symbol `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ (-1 / 2)` is bounded by `‖v‖`. -/
+/-- The symbol $`\langle x, v\rangle (1 + \|x\|^2)^{-1/2}` is bounded by $`\|v\|`. -/
 theorem abs_inner_mul_one_add_norm_sq_rpow_neg_half_le (x v : E) :
     |inner ℝ x v * (1 + ‖x‖ ^ 2) ^ (-1 / 2 : ℝ)| ≤ ‖v‖ := by
   have h1 : 0 < 1 + ‖x‖ ^ 2 := by positivity
@@ -61,7 +69,8 @@ theorem abs_inner_mul_one_add_norm_sq_rpow_neg_half_le (x v : E) :
         exact Real.le_sqrt_of_sq_le (by linarith)
     _ = ‖v‖ * √(1 + ‖x‖ ^ 2) := mul_comm _ _
 
-/-- The symbol `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ (-1 / 2)` is essentially bounded for every measure. -/
+/-- The symbol $`\langle x, v\rangle (1 + \|x\|^2)^{-1/2}` is essentially bounded for every measure.
+-/
 theorem memLp_top_inner_mul_one_add_norm_sq_rpow_neg_half [MeasurableSpace E]
     [OpensMeasurableSpace E] (v : E) (μ : Measure E) :
     MemLp (fun x : E ↦ inner ℝ x v * (1 + ‖x‖ ^ 2) ^ (-1 / 2 : ℝ)) ∞ μ :=
@@ -71,9 +80,9 @@ theorem memLp_top_inner_mul_one_add_norm_sq_rpow_neg_half [MeasurableSpace E]
     (ae_of_all _ fun x ↦ (Real.norm_eq_abs _).trans_le
       (abs_inner_mul_one_add_norm_sq_rpow_neg_half_le x v))
 
-/-- **High-frequency limit.** As `c → ∞`, the dilated symbol
-`⟪c x, v⟫ (1 + ‖c x‖ ^ 2) ^ (-1 / 2)` tends to `⟪x, v⟫ / ‖x‖` at every `x ≠ 0`: for `c > 0` it is
-`⟪x, v⟫ (c⁻² + ‖x‖ ^ 2) ^ (-1 / 2)`. -/
+/-- *High-frequency limit.* As $`c \to \infty`, the dilated symbol
+$`\langle c x, v\rangle (1 + \|c x\|^2)^{-1/2}` tends to $`\langle x, v\rangle / \|x\|` at every
+$`x \ne 0`: for $`c > 0` it is $`\langle x, v\rangle (c^{-2} + \|x\|^2)^{-1/2}`. -/
 theorem tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half {ι : Type*} {l : Filter ι}
     {c : ι → ℝ} (hc : Tendsto c l atTop) (v : E) {x : E} (hx : x ≠ 0) :
     Tendsto (fun i ↦ inner ℝ (c i • x) v * (1 + ‖c i • x‖ ^ 2) ^ (-1 / 2 : ℝ)) l
@@ -95,8 +104,9 @@ theorem tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half {ι : Type*} {l : F
   simp only [conj_trivial]
   field_simp
 
-/-- **High-frequency limit on the line.** On `ℝ`, as `c → ∞`, the dilated symbol
-`⟪c x, v⟫ (1 + ‖c x‖ ^ 2) ^ (-1 / 2)` tends to `v sign x` at every `x`. -/
+/-- *High-frequency limit on the line.* On $`\mathbb{R}`, as $`c \to \infty`, the dilated symbol
+$`\langle c x, v\rangle (1 + \|c x\|^2)^{-1/2}` tends to $`v \operatorname{sign}(x)` at every
+{lean}`x`. -/
 theorem tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign {ι : Type*} {l : Filter ι}
     {c : ι → ℝ} (hc : Tendsto c l atTop) (v x : ℝ) :
     Tendsto (fun i ↦ inner ℝ (c i • x) v * (1 + ‖c i • x‖ ^ 2) ^ (-1 / 2 : ℝ)) l
@@ -111,9 +121,9 @@ theorem tendsto_inner_smul_mul_one_add_norm_sq_rpow_neg_half_sign {ι : Type*} {
   · rw [Real.sign_of_pos h, abs_of_pos h]
     field_simp
 
-/-- **Distance to the high-frequency limit on the line.** On `ℝ`, the symbol
-`⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ (-1 / 2)` differs from its high-frequency limit `v sign x` by at most
-`|v| (1 + x ^ 2)⁻¹`. -/
+/-- *Distance to the high-frequency limit on the line.* On $`\mathbb{R}`, the symbol
+$`\langle x, v\rangle (1 + \|x\|^2)^{-1/2}` differs from its high-frequency limit
+$`v \operatorname{sign}(x)` by at most $`|v| (1 + x^2)^{-1}`. -/
 theorem abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le (v x : ℝ) :
     |inner ℝ x v * (1 + ‖x‖ ^ 2) ^ (-1 / 2 : ℝ) - v * Real.sign x| ≤ |v| * (1 + x ^ 2)⁻¹ := by
   have h1 : 0 < 1 + x ^ 2 := by positivity
@@ -146,8 +156,8 @@ theorem abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le (v x : ℝ) 
         ring
     _ ≤ |v| * (1 + x ^ 2)⁻¹ := mul_le_mul_of_nonneg_left key (abs_nonneg v)
 
-/-- On `ℝ`, the difference between the symbol `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ (-1 / 2)` and its
-high-frequency limit `v sign x` is integrable. -/
+/-- On $`\mathbb{R}`, the difference between the symbol $`\langle x, v\rangle (1 + \|x\|^2)^{-1/2}`
+and its high-frequency limit $`v \operatorname{sign}(x)` is integrable. -/
 theorem integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign (v : ℝ) :
     Integrable fun x : ℝ ↦ inner ℝ x v * (1 + ‖x‖ ^ 2) ^ (-1 / 2 : ℝ) - v * Real.sign x :=
   (integrable_inv_one_add_sq.const_mul |v|).mono'

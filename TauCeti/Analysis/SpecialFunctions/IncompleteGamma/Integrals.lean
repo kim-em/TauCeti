@@ -9,21 +9,25 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Upper
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-line integrals for the upper incomplete Gamma function
 
 This file proves the Laplace form DLMF 8.6.4 of the upper incomplete Gamma function,
-`Γ(a, z) = e^{−z} Γ(1 − a)⁻¹ ∫₀^∞ t^{−a} e^{−zt}/(1 + t) dt`, on the right half-plane.
+$`\Gamma(a, z) = e^{-z} \Gamma(1 - a)^{-1} \int_0^\infty \frac{t^{-a} e^{-zt}}{1 + t} \, dt`, on the
+right half-plane.
 
 ## Main results
 
-* `Complex.upperIncompleteGamma_eq_exp_neg_div_Gamma_mul_integral`: DLMF 8.6.4 for `Re a < 1`
-  and `Re z > 0`.
+* {forward}`Complex.upperIncompleteGamma_eq_exp_neg_div_Gamma_mul_integral`: DLMF 8.6.4 for
+  $`\operatorname{Re} a < 1` and $`\operatorname{Re} z > 0`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §8.6(i), <https://dlmf.nist.gov/8.6.E4>.
+* NIST _Digital Library of Mathematical Functions_, §8.6(i), {url}`https://dlmf.nist.gov/8.6.E4`.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, (11.10), p. 279.
 -/
@@ -36,8 +40,9 @@ open MeasureTheory Set
 
 namespace Complex
 
-/-- For `Re p > 0` and `Re z > 0`, `(t, v) ↦ t^{p−1} e^{−zt} e^{−(1 + t)v}` is integrable on
-`(0, ∞) × (0, ∞)`. -/
+/-- For $`\operatorname{Re} p > 0` and $`\operatorname{Re} z > 0`,
+$`(t, v) \mapsto t^{p-1} e^{-zt} e^{-(1 + t)v}` is integrable on $`(0, \infty) \times (0, \infty)`.
+-/
 private theorem integrable_cpow_mul_exp_neg_mul_mul_exp_neg_one_add_mul {p z : ℂ} (hp : 0 < p.re)
     (hz : 0 < z.re) :
     Integrable (Function.uncurry fun t v : ℝ =>
@@ -66,8 +71,9 @@ private theorem integrable_cpow_mul_exp_neg_mul_mul_exp_neg_one_add_mul {p z : �
       add_zero, mul_zero, sub_zero]
     nlinarith
 
-/-- **DLMF 8.6.4** on the right half-plane: for `Re a < 1` and `Re z > 0`,
-`Γ(a, z) = e^{−z} Γ(1 − a)⁻¹ ∫₀^∞ t^{−a} e^{−zt}/(1 + t) dt`. -/
+/-- *DLMF 8.6.4* on the right half-plane: for $`\operatorname{Re} a < 1` and
+$`\operatorname{Re} z > 0`,
+$`\Gamma(a, z) = e^{-z} \Gamma(1 - a)^{-1} \int_0^\infty \frac{t^{-a} e^{-zt}}{1 + t} \, dt`. -/
 theorem upperIncompleteGamma_eq_exp_neg_div_Gamma_mul_integral {a z : ℂ} (ha : a.re < 1)
     (hz : 0 < z.re) :
     upperIncompleteGamma a z =

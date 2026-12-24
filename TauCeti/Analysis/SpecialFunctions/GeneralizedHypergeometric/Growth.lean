@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Growth of the regularized `ₚF_p` on the complex plane
+# Growth of the regularized $`{}_pF_p` on the complex plane
 
-`TauCeti.norm_regularizedGeneralizedHypergeometric_le` bounds the regularized `ₚF_p` by a
-polynomial in `‖w‖` times `exp (max w.re 0)`. Unlike a bound in terms of `exp ‖w‖`, this permits
-integration of `ₚF_p(zt)` against a Laplace kernel `exp (-t)` whenever `Re z < 1`.
+{forward}`TauCeti.norm_regularizedGeneralizedHypergeometric_le` bounds the regularized $`{}_pF_p` by
+a polynomial in $`\|w\|` times $`\exp (\max (\operatorname{Re} w, 0))`. Unlike a bound in terms of
+$`\exp \|w\|`, this permits integration of $`{}_pF_p(zt)` against a Laplace kernel $`\exp (-t)`
+whenever $`\operatorname{Re} z < 1`.
 
-Starting from `₀F₀ = exp`, Euler's integral (DLMF 16.5.2) preserves the bound when adding a pair
-`x, y` with `0 < Re x < Re y`, since its argument runs along the segment from `0` to `w`.
-The two shifts of the regularized function remove these restrictions. In particular, to increase
-`Re y - Re x` even for a single pair, combine the shifts so the two new pairs are `x, y + 1`
-and `x + 1, y + 2`.
+Starting from $`{}_0F_0 = \exp`, Euler's integral (DLMF 16.5.2) preserves the bound when adding a
+pair $`x, y` with $`0 < \operatorname{Re} x < \operatorname{Re} y`, since its argument runs along
+the segment from $`0` to $`w`. The two shifts of the regularized function remove these restrictions.
+In particular, to increase $`\operatorname{Re} y - \operatorname{Re} x` even for a single pair,
+combine the shifts so the two new pairs are $`x, y + 1` and $`x + 1, y + 2`.
 -/
 
 public section
@@ -27,12 +31,12 @@ open Complex
 
 namespace TauCeti
 
-/-- The induction invariant for the parameters of `ₚF_p`, with a natural polynomial degree. -/
+/-- The induction invariant for the parameters of $`{}_pF_p`, with a natural polynomial degree. -/
 private def HasHGrowth (a b : Multiset ℂ) : Prop :=
   ∃ (C : ℝ) (k : ℕ), 0 ≤ C ∧ ∀ w : ℂ, ‖regularizedGeneralizedHypergeometric a b w‖ ≤
     C * (1 + ‖w‖) ^ k * Real.exp (max w.re 0)
 
-/-- Each shift combines two bounds with at most one extra power of `1 + ‖w‖`. -/
+/-- Each shift combines two bounds with at most one extra power of $`1 + \|w\|`. -/
 private theorem HasHGrowth.of_shift {a b a₁ b₁ a₂ b₂ : Multiset ℂ}
     (h₁ : HasHGrowth a₁ b₁) (h₂ : HasHGrowth a₂ b₂) (c d : ℂ)
     (h : ∀ w, regularizedGeneralizedHypergeometric a b w =
@@ -92,8 +96,9 @@ private theorem HasHGrowth.eulerIntegral {a b : Multiset ℂ} (hg : HasHGrowth a
       exact max_le hr (le_max_right _ _)
     _ = _ := by rw [intervalIntegral.integral_mul_const]; unfold M; ring
 
-/-- Remove the real-part restrictions on a new pair. First shift `x` until its real part
-is positive, then shift the gap `Re y - Re x` until Euler's integral applies. -/
+/-- Remove the real-part restrictions on a new pair. First shift {lean}`x` until its real part is
+positive, then shift the gap $`\operatorname{Re} y - \operatorname{Re} x` until Euler's integral
+applies. -/
 private theorem hasHGrowth_cons_cons {q : ℕ}
     (ih : ∀ a b : Multiset ℂ, a.card = q → b.card = q → HasHGrowth a b)
     {a b : Multiset ℂ} (ha : a.card = q) (hb : b.card = q) {x y : ℂ} :
@@ -123,9 +128,9 @@ private theorem hasHGrowth_cons_cons {q : ℕ}
       exact HasHGrowth.of_shift h₁ h₂ y (x * a.prod) fun _ =>
         regularizedGeneralizedHypergeometric_shift_gap (by simp [ha, hb]) (by simp [ha, hb])
 
-/-- For equal numbers of upper and lower parameters, the regularized `ₚF_p` is bounded
-on the whole complex plane by `C (1 + ‖w‖)^K exp (max (Re w) 0)` for some nonnegative
-constant `C` and natural number `K`. There are no restrictions on the parameters. -/
+/-- For equal numbers of upper and lower parameters, the regularized $`{}_pF_p` is bounded on the
+whole complex plane by $`C (1 + \|w\|)^K \exp (\max (\operatorname{Re} w) 0)` for some nonnegative
+constant $`C` and natural number $`K`. There are no restrictions on the parameters. -/
 theorem norm_regularizedGeneralizedHypergeometric_le {a b : Multiset ℂ} (h : a.card = b.card) :
     ∃ (C : ℝ) (K : ℕ), 0 ≤ C ∧ ∀ w : ℂ, ‖regularizedGeneralizedHypergeometric a b w‖ ≤
       C * (1 + ‖w‖) ^ K * Real.exp (max w.re 0) := by

@@ -10,60 +10,77 @@ public import TauCeti.Analysis.ODE.Hill
 public import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lamé's equation: Hill normalization, trigonometric and Dassios forms
 
-For a real modulus `k` with `k ^ 2 < 1` and real `ν`, **Lamé's equation** in Jacobi form
+For a real modulus $`k` with $`k^2 < 1` and real $`\nu`, *Lamé's equation* in Jacobi form
 (DLMF 29.2.1) is
 
-`w''(z) + (h − ν(ν + 1) k² sn²(z, k)) w(z) = 0`,
+$`w''(z) + (h - \nu(\nu + 1) k^2 sn^2(z, k)) w(z) = 0`,
 
-that is, Hill's equation `w'' + (h + Q) w = 0` with the coefficient
-`Q(z) = −ν(ν + 1) k² sn²(z, k)`, here `lamePotential ν k z`. Changes of the independent variable
-turn it into other forms of the same equation.
+that is, Hill's equation $`w'' + (h + Q) w = 0` with the coefficient
+$`Q(z) = -\nu(\nu + 1) k^2 sn^2(z, k)`, here {forward_lean (ns := TauCeti)}`lamePotential ν k z`.
+Changes of the independent variable turn it into other forms of the same equation.
 
 ## Main results
 
-* `lamePotential_zero_modulus`, `lamePotential_zero_right`, `lamePotential_zero_left`,
-  `lamePotential_neg_one`: the coefficient vanishes at `k = 0`, at `x = 0`, and for `ν = 0` and
-  `ν = -1`.
-* `continuous_lamePotential` and `lamePotential_periodic_two_mul_legendreK`: the Lamé potential is
-  continuous and, for `k ^ 2 < 1`, has period `2 * legendreK k`.
-* `lamePotential_neg`, `lamePotential_even`, and `lamePotential_legendreK_sub`: the Lamé
-  potential is even for every real modulus and symmetric about `legendreK k` when `k ^ 2 < 1`.
-* `continuous_lameHillPotential` and `lameHillPotential_periodic`: the rescaled potential is
-  continuous and, for `k ^ 2 < 1`, has period `π`. `isHillSolution_lameHillPotential_iff` gives
-  the solution equivalence under rescaling, with eigenvalue multiplied by `lameScale k`.
-* `lame_jacobi_form_eq_trigonometric_form`: for `k ^ 2 < 1` and `w(z) = W(π/2 − am(z, k))`
-  (DLMF 29.2.5, so that `cos φ = sn z`), with `W` differentiable near `φ = π/2 − am(z, k)` and
-  `W′` differentiable at `φ`, the left side of Lamé's equation at `z` equals the left side
-  `(1 − k² cos² φ) W'' + k² cos φ sin φ W' + (h − ν(ν + 1) k² cos² φ) W` of the trigonometric form
-  (DLMF 29.2.4) at `φ`. So the two equations have the same solutions under this change of
-  variables.
-* `sq_mul_lame_jacobi_form_eq_dassios_form`: for `k ^ 2 < 1` and `w(z) = E(x)` with
-  `x = h₃ sn(z, k)`, `h₃ = k h₂`, `E` differentiable near `x` and `E′` differentiable at `x`,
-  `h₂²` times the left side of Lamé's equation at `z` equals the left side
-  `(x² − h₃²)(x² − h₂²) E'' + x(2x² − h₃² − h₂²) E' + (−ν(ν + 1) x² + h₂² h) E` of Dassios's form
-  at `x`.
-* `lame_dassios_form`: if `E` is `C²` on `(−h₃, h₃)`, `0 < h₃ < h₂`, and solves Dassios's form
-  `(x² − h₃²)(x² − h₂²) E'' + x(2x² − h₃² − h₂²) E' + (−ν(ν + 1) x² + B) E = 0` there, then
-  `w(z) = E(h₃ sn(z, k))` with `k = h₃/h₂` solves Lamé's equation with `h = B/h₂²` on `(−K, K)`.
+* {forward (full := TauCeti.lamePotential_zero_modulus)}`lamePotential_zero_modulus`,
+  {forward (full := TauCeti.lamePotential_zero_right)}`lamePotential_zero_right`,
+  {forward (full := TauCeti.lamePotential_zero_left)}`lamePotential_zero_left`,
+  {forward (full := TauCeti.lamePotential_neg_one)}`lamePotential_neg_one`: the coefficient vanishes
+  at $`k = 0`, at $`x = 0`, and for $`\nu = 0` and $`\nu = -1`.
+* {forward (full := TauCeti.continuous_lamePotential)}`continuous_lamePotential` and
+  {forward (full := TauCeti.lamePotential_periodic_two_mul_legendreK)}`lamePotential_periodic_two_mul_legendreK`:
+  the Lamé potential is continuous and, for $`k^2 < 1`, has period
+  $`2 \cdot \operatorname{legendreK}(k)`.
+* {forward (full := TauCeti.lamePotential_neg)}`lamePotential_neg`,
+  {forward (full := TauCeti.lamePotential_even)}`lamePotential_even`, and
+  {forward (full := TauCeti.lamePotential_legendreK_sub)}`lamePotential_legendreK_sub`: the Lamé
+  potential is even for every real modulus and symmetric about $`\operatorname{legendreK}(k)` when
+  $`k^2 < 1`.
+* {forward (full := TauCeti.continuous_lameHillPotential)}`continuous_lameHillPotential` and
+  {forward (full := TauCeti.lameHillPotential_periodic)}`lameHillPotential_periodic`: the rescaled
+  potential is continuous and, for $`k^2 < 1`, has period $`\pi`.
+  {forward (full := TauCeti.isHillSolution_lameHillPotential_iff)}`isHillSolution_lameHillPotential_iff`
+  gives the solution equivalence under rescaling, with eigenvalue multiplied by
+  {forward_lean (ns := TauCeti)}`lameScale k`.
+* {forward (full := TauCeti.lame_jacobi_form_eq_trigonometric_form)}`lame_jacobi_form_eq_trigonometric_form`:
+  for $`k^2 < 1` and $`w(z) = W(\pi/2 - am(z, k))` (DLMF 29.2.5, so that $`\cos \varphi = sn z`),
+  with $`W` differentiable near $`\varphi = \pi/2 - am(z, k)` and $`W'` differentiable at
+  $`\varphi`, the left side of Lamé's equation at $`z` equals the left side
+  $`(1 - k^2 \cos^2 \varphi) W'' + k^2 \cos \varphi \sin \varphi W' + (h - \nu(\nu + 1) k^2 \cos^2 \varphi) W`
+  of the trigonometric form (DLMF 29.2.4) at $`\varphi`. So the two equations have the same
+  solutions under this change of variables.
+* {forward (full := TauCeti.sq_mul_lame_jacobi_form_eq_dassios_form)}`sq_mul_lame_jacobi_form_eq_dassios_form`:
+  for $`k^2 < 1` and $`w(z) = E(x)` with $`x = h_3 sn(z, k)`, $`h_3 = k h_2`, $`E` differentiable
+  near $`x` and $`E'` differentiable at $`x`, $`h_2^2` times the left side of Lamé's equation at
+  $`z` equals the left side
+  $`(x^2 - h_3^2)(x^2 - h_2^2) E'' + x(2x^2 - h_3^2 - h_2^2) E' + (-\nu(\nu + 1) x^2 + h_2^2 h) E`
+  of Dassios's form at $`x`.
+* {forward (full := TauCeti.lame_dassios_form)}`lame_dassios_form`: if $`E` is $`C^2` on
+  $`(-h_3, h_3)`, $`0 < h_3 < h_2`, and solves Dassios's form
+  $`(x^2 - h_3^2)(x^2 - h_2^2) E'' + x(2x^2 - h_3^2 - h_2^2) E' + (-\nu(\nu + 1) x^2 + B) E = 0`
+  there, then $`w(z) = E(h_3 sn(z, k))` with $`k = h_3/h_2` solves Lamé's equation with
+  $`h = B/h_2^2` on $`(-K, K)`.
 
-The trigonometric form relates Lamé's equation to its form in the angle `φ`, and Dassios's form
-to the separated equation of ellipsoidal coordinates, where `x` ranges over `(−h₃, h₃)`, the
-signed range of the smallest ellipsoidal coordinate used in this change of variable. Both rest on
-`sn² + cn² = 1` and `dn² + k² sn² = 1`.
+The trigonometric form relates Lamé's equation to its form in the angle $`\varphi`, and Dassios's
+form to the separated equation of ellipsoidal coordinates, where $`x` ranges over $`(-h_3, h_3)`,
+the signed range of the smallest ellipsoidal coordinate used in this change of variable. Both rest
+on $`sn^2 + cn^2 = 1` and $`dn^2 + k^2 sn^2 = 1`.
 
-The trigonometric form follows lean-DLMF (<https://github.com/bjbraams/lean-DLMF>),
-`DLMF/Lame/DifferentialEquations.lean`,
-`Real.isLameSolution_comp_lamePhi`, by Bastiaan J. Braams.
+The trigonometric form follows lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+`DLMF/Lame/DifferentialEquations.lean`, lemma on composing Lamé solutions with the amplitude
+substitution (Real.isLameSolution_comp_lamePhi there), by Bastiaan J. Braams.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §29.2, <https://dlmf.nist.gov/29.2>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §23.4.
-* G. Dassios, *Ellipsoidal Harmonics*, Cambridge University Press, 2012, §2.4, (2.63), and
+* NIST _Digital Library of Mathematical Functions_, §29.2, {url}`https://dlmf.nist.gov/29.2`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §23.4.
+* G. Dassios, _Ellipsoidal Harmonics_, Cambridge University Press, 2012, §2.4, (2.63), and
   Appendix E.
 -/
 
@@ -78,38 +95,38 @@ namespace TauCeti
 
 open TauCeti.Real (jacobiSn jacobiCn jacobiDn jacobiAm legendreK)
 
-/-- The coefficient `Q(x) = −ν(ν + 1) k² sn²(x, k)` of Lamé's equation, so that Lamé's
-equation `w'' + (h − ν(ν + 1) k² sn²(x, k)) w = 0` (DLMF 29.2.1) is Hill's equation
-`w'' + (h + Q(x)) w = 0`. -/
+/-- The coefficient $`Q(x) = -\nu(\nu + 1) k^2 sn^2(x, k)` of Lamé's equation, so that Lamé's
+equation $`w'' + (h - \nu(\nu + 1) k^2 sn^2(x, k)) w = 0` (DLMF 29.2.1) is Hill's equation
+$`w'' + (h + Q(x)) w = 0`. -/
 def lamePotential (ν k x : ℝ) : ℝ :=
   -(ν * (ν + 1) * k ^ 2 * jacobiSn k x ^ 2)
 
-/-- The defining formula of `lamePotential`. -/
+/-- The defining formula of {name}`lamePotential`. -/
 theorem lamePotential_def (ν k x : ℝ) :
     lamePotential ν k x = -(ν * (ν + 1) * k ^ 2 * jacobiSn k x ^ 2) := (rfl)
 
-/-- The Lamé potential is continuous for every real modulus `k`. -/
+/-- The Lamé potential is continuous for every real modulus {lean}`k`. -/
 theorem continuous_lamePotential (ν k : ℝ) : Continuous (lamePotential ν k) := by
   rw [funext (lamePotential_def ν k)]
   exact (continuous_const.mul ((Real.continuous_jacobiSn k).pow 2)).neg
 
-/-- For `k ^ 2 < 1`, the Lamé potential has period `2 * legendreK k`, since
-`jacobiSn k` changes sign under that shift. -/
+/-- For $`k^2 < 1`, the Lamé potential has period {lean}`2 * legendreK k`, since
+{lean}`jacobiSn k` changes sign under that shift. -/
 theorem lamePotential_periodic_two_mul_legendreK {k : ℝ} (hk : k ^ 2 < 1) (ν : ℝ) :
     Function.Periodic (lamePotential ν k) (2 * legendreK k) := by
   intro x
   simp only [lamePotential_def, Real.jacobiSn_antiperiodic hk _, neg_sq]
 
-/-- Negating the argument leaves the Lamé potential unchanged for every real modulus `k`. -/
+/-- Negating the argument leaves the Lamé potential unchanged for every real modulus {lean}`k`. -/
 @[simp]
 theorem lamePotential_neg (ν k x : ℝ) : lamePotential ν k (-x) = lamePotential ν k x := by
   simp only [lamePotential_def, Real.jacobiSn_neg, neg_sq]
 
-/-- The Lamé potential is even for every real modulus `k`. -/
+/-- The Lamé potential is even for every real modulus {lean}`k`. -/
 theorem lamePotential_even (ν k : ℝ) : Function.Even (lamePotential ν k) :=
   fun x ↦ lamePotential_neg ν k x
 
-/-- For `k ^ 2 < 1`, the Lamé potential is symmetric about `legendreK k`. -/
+/-- For $`k^2 < 1`, the Lamé potential is symmetric about {lean}`legendreK k`. -/
 theorem lamePotential_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (ν x : ℝ) :
     lamePotential ν k (legendreK k - x) = lamePotential ν k (legendreK k + x) := by
   have hreflect : 2 * legendreK k - (legendreK k + x) = legendreK k - x := by ring
@@ -119,22 +136,22 @@ theorem lamePotential_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (ν x : ℝ) :
       rw [← hreflect, (lamePotential_periodic_two_mul_legendreK hk ν).sub_eq']
     _ = lamePotential ν k (legendreK k + x) := lamePotential_even ν k _
 
-/-- At modulus `0` the coefficient of Lamé's equation vanishes. -/
+/-- At modulus $`0` the coefficient of Lamé's equation vanishes. -/
 @[simp]
 theorem lamePotential_zero_modulus (ν x : ℝ) : lamePotential ν 0 x = 0 := by
   simp [lamePotential_def]
 
-/-- At `x = 0` the coefficient of Lamé's equation vanishes, since `sn 0 = 0`. -/
+/-- At $`x = 0` the coefficient of Lamé's equation vanishes, since $`\operatorname{sn}(0) = 0`. -/
 @[simp]
 theorem lamePotential_zero_right (ν k : ℝ) : lamePotential ν k 0 = 0 := by
   simp [lamePotential_def]
 
-/-- For degree `ν = 0` the coefficient of Lamé's equation vanishes. -/
+/-- For degree $`\nu = 0` the coefficient of Lamé's equation vanishes. -/
 @[simp]
 theorem lamePotential_zero_left (k x : ℝ) : lamePotential 0 k x = 0 := by
   simp [lamePotential_def]
 
-/-- For degree `ν = -1` the coefficient of Lamé's equation vanishes. -/
+/-- For degree $`\nu = -1` the coefficient of Lamé's equation vanishes. -/
 @[simp]
 theorem lamePotential_neg_one (k x : ℝ) : lamePotential (-1) k x = 0 := by
   simp [lamePotential_def]
@@ -143,33 +160,34 @@ theorem lamePotential_neg_one (k x : ℝ) : lamePotential (-1) k x = 0 := by
 def lameScale (k : ℝ) : ℝ :=
   (2 * legendreK k / π) ^ 2
 
-/-- The factor `lameScale k` is the square of the argument rescaling `2K/π`. -/
+/-- The factor {lean}`lameScale k` is the square of the argument rescaling $`2K/\pi`. -/
 @[simp]
 theorem lameScale_def (k : ℝ) : lameScale k = (2 * legendreK k / π) ^ 2 := (rfl)
 
-/-- The Hill potential obtained from `lamePotential` by scaling the argument by `2K/π`
-and the coefficient by `lameScale k`, with `K = legendreK k`. -/
+/-- The Hill potential obtained from {name}`lamePotential` by scaling the argument by $`2K/\pi`
+and the coefficient by {lean}`lameScale k`, with {forward_lean}`K = legendreK k`. -/
 def lameHillPotential (ν k x : ℝ) : ℝ :=
   lameScale k * lamePotential ν k (2 * legendreK k / π * x)
 
-/-- Evaluate the normalized Hill potential at `x` using `lamePotential` at the rescaled point. -/
+/-- Evaluate the normalized Hill potential at {lean}`x` using {name}`lamePotential` at the rescaled
+point. -/
 @[simp]
 theorem lameHillPotential_apply (ν k x : ℝ) :
     lameHillPotential ν k x = lameScale k * lamePotential ν k (2 * legendreK k / π * x) := (rfl)
 
 /-- Express the normalized Hill potential as a rescaling of the argument and coefficient
-of `lamePotential`. -/
+of {name}`lamePotential`. -/
 theorem lameHillPotential_eq (ν k : ℝ) :
     lameHillPotential ν k = fun x ↦ lameScale k * lamePotential ν k (2 * legendreK k / π * x) :=
   funext (lameHillPotential_apply ν k)
 
-/-- The Hill-normalized Lamé potential is continuous for every real `k`. -/
+/-- The Hill-normalized Lamé potential is continuous for every real {lean}`k`. -/
 theorem continuous_lameHillPotential (ν k : ℝ) : Continuous (lameHillPotential ν k) := by
   rw [lameHillPotential_eq]
   exact continuous_const.mul ((continuous_lamePotential ν k).comp
     (continuous_const.mul continuous_id))
 
-/-- For `k ^ 2 < 1`, the Hill-normalized Lamé potential is `π`-periodic. -/
+/-- For $`k^2 < 1`, the Hill-normalized Lamé potential is $`\pi`-periodic. -/
 theorem lameHillPotential_periodic {k : ℝ} (hk : k ^ 2 < 1) (ν : ℝ) :
     Function.Periodic (lameHillPotential ν k) π := by
   intro x
@@ -179,9 +197,9 @@ theorem lameHillPotential_periodic {k : ℝ} (hk : k ^ 2 < 1) (ν : ℝ) :
   rw [lameHillPotential_apply, lameHillPotential_apply, hshift,
     lamePotential_periodic_two_mul_legendreK hk ν (2 * legendreK k / π * x)]
 
-/-- For `k ^ 2 < 1`, rescaling the argument by `2K/π` in Lamé’s equation (DLMF 29.2.1)
-is equivalent to solving Hill’s equation for `lameHillPotential` with eigenvalue scaled by
-`lameScale k`, where `K = legendreK k`. -/
+/-- For $`k^2 < 1`, rescaling the argument by $`2K/\pi` in Lamé’s equation (DLMF 29.2.1)
+is equivalent to solving Hill’s equation for {name}`lameHillPotential` with eigenvalue scaled by
+{lean}`lameScale k`, where {forward_lean}`K = legendreK k`. -/
 -- Match the normalized equation before simp expands the scale factor.
 @[simp↓]
 theorem isHillSolution_lameHillPotential_iff {k ν : ℝ} {h : ℂ} {w : ℝ → ℂ} (hk : k ^ 2 < 1) :
@@ -191,13 +209,15 @@ theorem isHillSolution_lameHillPotential_iff {k ν : ℝ} {h : ℂ} {w : ℝ →
   exact isHillSolution_comp_const_mul_iff
     (div_pos (mul_pos two_pos (Real.legendreK_pos hk)) Real.pi_pos).ne'
 
-/-- **The trigonometric form of Lamé's equation** (DLMF 29.2.4–29.2.5), pointwise: for a modulus
-with `k ^ 2 < 1` and `W` differentiable near `φ = π/2 − am(z, k)` with `W′` differentiable at `φ`,
-the left side `w'' + (h + Q) w` of Lamé's equation for `w(z) = W(π/2 − am(z, k))` at `z` equals
-the left side `(1 − k² cos² φ) W'' + k² cos φ sin φ W' + (h − ν(ν + 1) k² cos² φ) W` of the
-trigonometric form at `φ`. In particular `w` solves Lamé's equation at `z` exactly when `W` solves
-the trigonometric form at `φ`. The proof follows lean-DLMF's `Real.isLameSolution_comp_lamePhi`
-(by Bastiaan J. Braams). -/
+/-- *The trigonometric form of Lamé's equation* (DLMF 29.2.4–29.2.5), pointwise: for a modulus with
+$`k^2 < 1` and {lean}`W` differentiable near $`\varphi = \pi/2 - am(z, k)` with $`W'` differentiable
+at $`\varphi`, the left side $`w'' + (h + Q) w` of Lamé's equation for $`w(z) = W(\pi/2 - am(z, k))`
+at {lean}`z` equals the left side
+$`(1 - k^2 \cos^2 \varphi) W'' + k^2 \cos \varphi \sin \varphi W' + (h - \nu(\nu + 1) k^2 \cos^2 \varphi) W`
+of the trigonometric form at $`\varphi`. In particular $`w` solves Lamé's equation at {lean}`z`
+exactly when {lean}`W` solves the trigonometric form at $`\varphi`. The proof follows lean-DLMF's
+lemma on composing Lamé solutions with the amplitude substitution (Real.isLameSolution_comp_lamePhi
+there) (by Bastiaan J. Braams). -/
 theorem lame_jacobi_form_eq_trigonometric_form {k : ℝ} (hk : k ^ 2 < 1) (ν h : ℝ) {W : ℝ → ℝ}
     {z : ℝ} (hW : ∀ᶠ y in 𝓝 (π / 2 - jacobiAm k z), DifferentiableAt ℝ W y)
     (hW' : DifferentiableAt ℝ (deriv W) (π / 2 - jacobiAm k z)) :
@@ -225,12 +245,12 @@ theorem lame_jacobi_form_eq_trigonometric_form {k : ℝ} (hk : k ^ 2 < 1) (ν h 
   rw [hcos, hsin, lamePotential_def, neg_sq, Real.jacobiDn_sq hk.le]
   ring
 
-/-- **Dassios's form of Lamé's equation** (Dassios (2.63)), pointwise: for a modulus with
-`k ^ 2 < 1`, real `h₂`, and `E` differentiable near `x = k h₂ sn(z, k)` with `E′` differentiable
-at `x`, `h₂²` times the left side `w'' + (h + Q) w` of Lamé's equation for `w(z) = E(k h₂ sn(z, k))`
-at `z` equals the left side
-`(x² − h₃²)(x² − h₂²) E'' + x(2x² − h₃² − h₂²) E' + (−ν(ν + 1) x² + h₂² h) E` of Dassios's form
-at `x`, with `h₃ = k h₂`. -/
+/-- *Dassios's form of Lamé's equation* (Dassios (2.63)), pointwise: for a modulus with $`k^2 < 1`,
+real {lean}`h₂`, and {lean}`E` differentiable near $`x = k h_2 sn(z, k)` with $`E'` differentiable
+at $`x`, $`h_2^2` times the left side $`w'' + (h + Q) w` of Lamé's equation for
+$`w(z) = E(k h_2 sn(z, k))` at {lean}`z` equals the left side
+$`(x^2 - h_3^2)(x^2 - h_2^2) E'' + x(2x^2 - h_3^2 - h_2^2) E' + (-\nu(\nu + 1) x^2 + h_2^2 h) E` of
+Dassios's form at $`x`, with $`h_3 = k h_2`. -/
 theorem sq_mul_lame_jacobi_form_eq_dassios_form {k : ℝ} (hk : k ^ 2 < 1) (h₂ ν h : ℝ) {E : ℝ → ℝ}
     {z : ℝ} (hE : ∀ᶠ y in 𝓝 (k * h₂ * jacobiSn k z), DifferentiableAt ℝ E y)
     (hE' : DifferentiableAt ℝ (deriv E) (k * h₂ * jacobiSn k z)) :
@@ -260,10 +280,11 @@ theorem sq_mul_lame_jacobi_form_eq_dassios_form {k : ℝ} (hk : k ^ 2 < 1) (h₂
   rw [(Real.hasDerivAt_jacobiSn hk z).deriv] at hsq
   linear_combination deriv (deriv E) (k * h₂ * jacobiSn k z) * (k ^ 2 * h₂ ^ 4) * hsq
 
-/-- **Dassios's form of Lamé's equation** (Dassios (2.63)): if `E` is twice continuously
-differentiable on `(−h₃, h₃)`, `0 < h₃ < h₂`, and solves
-`(x² − h₃²)(x² − h₂²) E'' + x(2x² − h₃² − h₂²) E' + (−ν(ν + 1) x² + B) E = 0` there, then
-`w(z) = E(h₃ sn(z, k))` with `k = h₃/h₂` solves Lamé's equation with `h = B/h₂²` on `(−K, K)`. -/
+/-- *Dassios's form of Lamé's equation* (Dassios (2.63)): if {lean}`E` is twice continuously
+differentiable on $`(-h_3, h_3)`, $`0 < h_3 < h_2`, and solves
+$`(x^2 - h_3^2)(x^2 - h_2^2) E'' + x(2x^2 - h_3^2 - h_2^2) E' + (-\nu(\nu + 1) x^2 + B) E = 0`
+there, then $`w(z) = E(h_3 sn(z, k))` with $`k = h_3/h_2` solves Lamé's equation with $`h = B/h_2^2`
+on $`(-K, K)`. -/
 theorem lame_dassios_form {h₂ h₃ : ℝ} (h₃pos : 0 < h₃) (h₃₂ : h₃ < h₂) (ν B : ℝ) {E : ℝ → ℝ}
     (hE : ContDiffOn ℝ 2 E (Ioo (-h₃) h₃))
     (hEq : ∀ x ∈ Ioo (-h₃) h₃, (x ^ 2 - h₃ ^ 2) * (x ^ 2 - h₂ ^ 2) * deriv (deriv E) x +

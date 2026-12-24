@@ -10,34 +10,42 @@ public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Bas
 import TauCeti.Analysis.MellinTransform.Beta
 import TauCeti.Analysis.MellinTransform.Convolution
 import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mellin transform of Euler's integral at negative argument
 
-For `0 < Re s < min (Re a) (Re b)` and `Re b < Re c`, the Mellin transform of
-`x ↦ E(a, b, c, -x)`, Euler's normalized integral (DLMF 15.6.1) at negative argument, is
+For $`0 < \operatorname{Re} s < \min(\operatorname{Re} a, \operatorname{Re} b)` and
+$`\operatorname{Re} b < \operatorname{Re} c`, the Mellin transform of $`x \mapsto E(a, b, c, -x)`,
+Euler's normalized integral (DLMF 15.6.1) at negative argument, is
 
-`∫₀^∞ x^{s - 1} E(a, b, c, -x) dx = Γ(s) Γ(a - s) Γ(b - s) / (Γ(a) Γ(b) Γ(c - s))`.
+$`\int_0^\infty x^{s - 1} E(a, b, c, -x)\, dx = \Gamma(s) \Gamma(a - s) \Gamma(b - s) / (\Gamma(a) \Gamma(b) \Gamma(c - s))`.
 
-This is DLMF 15.14.1 in the region `0 < Re b < Re c` where Euler's integral represents the
-regularized Gauss function `𝐅(a, b; c; -x)`. The proof writes `E(a, b, c, -x)` as
-`(Γ(b) Γ(c - b))⁻¹` times the integral `∫₀^∞ f(t) h(x t) dt` of the Beta weight
-`f(t) = t^{b - 1} (1 - t)^{c - b - 1}` on `(0, 1]`, extended by zero to `(1, ∞)`, against
-`h(u) = (1 + u)^{-a}` (the Mellin convolution of `y ↦ f(1/y)/y` with `h`), and applies
-`TauCeti.hasMellin_integral_mul_comp_mul`: the Mellin transform of `h` at `s` is the Beta integral
-of the second kind `Complex.hasMellin_one_add_cpow_neg` (DLMF 5.12.3), and that of `f` at `1 - s`
-is the Beta integral `B(b - s, c - b)` by `TauCeti.hasMellin_cpow_mul_one_sub_cpow_Ioc`.
+This is DLMF 15.14.1 in the region $`0 < \operatorname{Re} b < \operatorname{Re} c` where Euler's
+integral represents the regularized Gauss function $`\mathbf{F}(a, b; c; -x)`. The proof writes
+$`E(a, b, c, -x)` as $`(\Gamma(b) \Gamma(c - b))^{-1}` times the integral
+$`\int_0^\infty f(t) h(x t)\, dt` of the Beta weight $`f(t) = t^{b - 1} (1 - t)^{c - b - 1}` on
+$`(0, 1]`, extended by zero to $`(1, \infty)`, against $`h(u) = (1 + u)^{-a}` (the Mellin
+convolution of $`y \mapsto f(1/y)/y` with $`h`), and applies
+{name}`TauCeti.hasMellin_integral_mul_comp_mul`: the Mellin transform of $`h` at $`s` is the Beta
+integral of the second kind {name}`Complex.hasMellin_one_add_cpow_neg` (DLMF 5.12.3), and that of
+$`f` at $`1 - s` is the Beta integral $`B(b - s, c - b)` by
+{name}`TauCeti.hasMellin_cpow_mul_one_sub_cpow_Ioc`.
 
 ## Main results
 
-* `Complex.hasMellin_eulerIntegral_neg`: for `0 < Re s < Re a`, `Re s < Re b` and `Re b < Re c`,
-  the Mellin transform of `x ↦ eulerIntegral a b c (-x)` converges at `s` and equals
-  `Γ(s) Γ(a - s) Γ(b - s) / (Γ(a) Γ(b) Γ(c - s))`.
+* {forward}`Complex.hasMellin_eulerIntegral_neg`: for
+  $`0 < \operatorname{Re} s < \operatorname{Re} a`, $`\operatorname{Re} s < \operatorname{Re} b` and
+  $`\operatorname{Re} b < \operatorname{Re} c`, the Mellin transform of
+  {forward_lean (ns := Complex)}`fun x : ℝ ↦ eulerIntegral a b c (-x)` converges at $`s` and equals
+  $`\Gamma(s) \Gamma(a - s) \Gamma(b - s) / (\Gamma(a) \Gamma(b) \Gamma(c - s))`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, equations 15.6.1 and 15.14.1,
-  <https://dlmf.nist.gov/15.14>.
+  {url}`https://dlmf.nist.gov/15.14`.
 -/
 
 public section
@@ -47,10 +55,12 @@ open Complex hiding exp continuous_exp log
 
 namespace Complex
 
-/-- **The Mellin transform of Euler's integral at negative argument** (DLMF 15.14.1 in the region
-of DLMF 15.6.1). For `0 < Re s < Re a`, `Re s < Re b` and `Re b < Re c`, the Mellin transform of
-`x ↦ eulerIntegral a b c (-x)` converges at `s` and equals
-`Γ(s) Γ(a - s) Γ(b - s) / (Γ(a) Γ(b) Γ(c - s))`. -/
+/-- *The Mellin transform of Euler's integral at negative argument* (DLMF 15.14.1 in the region of
+DLMF 15.6.1). For $`0 < \operatorname{Re} s < \operatorname{Re} a`,
+$`\operatorname{Re} s < \operatorname{Re} b` and $`\operatorname{Re} b < \operatorname{Re} c`, the
+Mellin transform of {forward_lean (ns := Complex)}`fun x : ℝ ↦ eulerIntegral a b c (-x)` converges
+at {lean}`s` and equals
+$`\Gamma(s) \Gamma(a - s) \Gamma(b - s) / (\Gamma(a) \Gamma(b) \Gamma(c - s))`. -/
 theorem hasMellin_eulerIntegral_neg {a b c s : ℂ} (hs : 0 < s.re) (hsa : s.re < a.re)
     (hsb : s.re < b.re) (hbc : b.re < c.re) :
     HasMellin (fun x : ℝ ↦ eulerIntegral a b c (-x)) s

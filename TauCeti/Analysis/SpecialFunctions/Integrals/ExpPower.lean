@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compensated exponential power integral
@@ -20,13 +23,14 @@ moments are recovered from stretched-exponential characteristic functions.
 
 ## Main declarations
 
-* `TauCeti.integrableOn_rpow_neg_mul_one_sub_exp_neg_rpow`: integrability when the power in the
-  exponential is larger than the singular exponent.
-* `TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_rpow`: the integral equals a Gamma value.
-* `TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow` and
-  `TauCeti.integrableOn_rpow_neg_mul_one_sub_exp_neg_mul_rpow`: the corresponding scaled integral
-  and its integrability, for a nonnegative scale.
-* `TauCeti.gamma_one_sub_div_div_pos`: the Gamma constant is positive.
+* {forward}`TauCeti.integrableOn_rpow_neg_mul_one_sub_exp_neg_rpow`: integrability when the power in
+  the exponential is larger than the singular exponent.
+* {forward}`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_rpow`: the integral equals a Gamma
+  value.
+* {forward}`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow` and
+  {forward}`TauCeti.integrableOn_rpow_neg_mul_one_sub_exp_neg_mul_rpow`: the corresponding scaled
+  integral and its integrability, for a nonnegative scale.
+* {forward}`TauCeti.gamma_one_sub_div_div_pos`: the Gamma constant is positive.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace TauCeti
 open Filter MeasureTheory Real Set
 open scoped Topology
 
-/-- If `0 < q < p`, then `x ^ (-q - 1) * (1 - exp (-x ^ p))` is integrable on the positive
+/-- If $`0 < q < p`, then $`x^{-q - 1} \cdot (1 - \exp (-x^p))` is integrable on the positive
 half-line. -/
 theorem integrableOn_rpow_neg_mul_one_sub_exp_neg_rpow {p q : ℝ} (hq : 0 < q) (hqp : q < p) :
     IntegrableOn (fun x : ℝ ↦ x ^ (-(q + 1)) * (1 - exp (-x ^ p))) (Ioi 0) := by
@@ -160,8 +164,8 @@ private theorem integral_Ioi_rpow_neg_mul_one_sub_exp_neg {r : ℝ} (hr : r ∈ 
   apply (eq_div_iff hr.1.ne').2
   linarith
 
-/-- For `0 < q < p`, the compensated exponential-power integral is
-`Gamma (1 - q / p) / q`. -/
+/-- For $`0 < q < p`, the compensated exponential-power integral is
+{lean}`Gamma (1 - q / p) / q`. -/
 theorem integral_Ioi_rpow_neg_mul_one_sub_exp_neg_rpow {p q : ℝ} (hq : 0 < q) (hqp : q < p) :
     ∫ x in Ioi (0 : ℝ), x ^ (-(q + 1)) * (1 - exp (-x ^ p)) =
       Real.Gamma (1 - q / p) / q := by
@@ -196,14 +200,14 @@ theorem integral_Ioi_rpow_neg_mul_one_sub_exp_neg_rpow {p q : ℝ} (hq : 0 < q) 
     _ = Real.Gamma (1 - q / p) / q := by
       field_simp [hp.ne', hq.ne']
 
-/-- For `0 < q < p`, the constant `Gamma (1 - q / p) / q` of the compensated exponential-power
-integral is positive. -/
+/-- For $`0 < q < p`, the constant {lean}`Gamma (1 - q / p) / q` of the compensated
+exponential-power integral is positive. -/
 theorem gamma_one_sub_div_div_pos {p q : ℝ} (hq : 0 < q) (hqp : q < p) :
     0 < Real.Gamma (1 - q / p) / q :=
   div_pos (Real.Gamma_pos_of_pos (by rw [sub_pos, div_lt_one (hq.trans hqp)]; exact hqp)) hq
 
-/-- For `0 < q < p` and `0 ≤ s`, scaling the argument in the compensated exponential-power
-integral contributes a factor of `s ^ q`. -/
+/-- For $`0 < q < p` and $`0 \le s`, scaling the argument in the compensated exponential-power
+integral contributes a factor of $`s^q`. -/
 theorem integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow {p q s : ℝ}
     (hs : 0 ≤ s) (hq : 0 < q) (hqp : q < p) :
     ∫ x in Ioi (0 : ℝ), x ^ (-(q + 1)) * (1 - exp (-(s * x) ^ p)) =
@@ -224,8 +228,8 @@ theorem integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow {p q s : ℝ}
     Real.rpow_add hs, Real.rpow_one]
   field_simp
 
-/-- If `0 < q < p` and `0 ≤ s`, then `x ^ (-q - 1) * (1 - exp (-(s x) ^ p))` is integrable on the
-positive half-line. -/
+/-- If $`0 < q < p` and $`0 \le s`, then $`x^{-q-1} (1 - \exp(-(s x)^p))` is integrable on
+the positive half-line. -/
 theorem integrableOn_rpow_neg_mul_one_sub_exp_neg_mul_rpow {p q s : ℝ} (hs : 0 ≤ s) (hq : 0 < q)
     (hqp : q < p) :
     IntegrableOn (fun x : ℝ ↦ x ^ (-(q + 1)) * (1 - exp (-(s * x) ^ p))) (Ioi 0) := by

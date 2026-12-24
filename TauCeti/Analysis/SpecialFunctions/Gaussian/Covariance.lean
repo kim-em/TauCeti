@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.Normed.Group.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian covariance function
 
-The Gaussian covariance `ρ exp (-(‖x‖ / α)²)` (`TauCeti.gaussianCovariance`), with amplitude `ρ`
-and scale `α`, as a function on a normed space. Its Fourier transform is
-`TauCeti.fourier_gaussianCovariance`, in
-`TauCeti/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean`.
+The Gaussian covariance $`\rho \exp (-(\|x\| / \alpha)^2)` ({forward}`TauCeti.gaussianCovariance`),
+with amplitude $`\rho` and scale $`\alpha`, as a function on a normed space. Its Fourier transform
+is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform")}`TauCeti.fourier_gaussianCovariance`,
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform`.
 
 ## Main declarations
 
-* `TauCeti.gaussianCovariance`: the Gaussian covariance `ρ exp (-(‖x‖ / α)²)`, with its value
-  `ρ` (the amplitude) at the origin, `TauCeti.gaussianCovariance_zero`.
+* {forward}`TauCeti.gaussianCovariance`: the Gaussian covariance $`\rho \exp (-(\|x\| / \alpha)^2)`,
+  with its value $`\rho` (the amplitude) at the origin, {forward}`TauCeti.gaussianCovariance_zero`.
 
 ## References
 
@@ -35,16 +39,17 @@ namespace TauCeti
 
 variable {V : Type*}
 
-/-- The **Gaussian covariance** `ρ exp (-(‖x‖ / α)²)` with amplitude `ρ` and scale `α`. -/
+/-- The *Gaussian covariance* $`\rho \exp (-(\|x\| / \alpha)^2)` with amplitude {lean}`ρ` and scale
+{lean}`α`. -/
 noncomputable def gaussianCovariance [Norm V] (ρ α : ℝ) (x : V) : ℂ :=
   ρ * Real.exp (-(‖x‖ / α) ^ 2)
 
-/-- The Gaussian covariance is `ρ exp (-(‖x‖ / α)²)`. -/
+/-- The Gaussian covariance is $`\rho \exp (-(\|x\| / \alpha)^2)`. -/
 theorem gaussianCovariance_def [Norm V] (ρ α : ℝ) (x : V) :
     gaussianCovariance ρ α x = ρ * Real.exp (-(‖x‖ / α) ^ 2) :=
   (rfl)
 
-/-- The Gaussian covariance at the origin is the amplitude `ρ`. -/
+/-- The Gaussian covariance at the origin is the amplitude {lean}`ρ`. -/
 @[simp]
 theorem gaussianCovariance_zero [SeminormedAddGroup V] (ρ α : ℝ) :
     gaussianCovariance ρ α (0 : V) = ρ := by

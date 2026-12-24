@@ -11,36 +11,43 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex.ProductTaylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced infinite products of Gamma quotients
 
-For finitely many complex numbers `aₖ`, `bₖ` with `∑ aₖ = ∑ bₖ`,
+For finitely many complex numbers $`a_k`, $`b_k` with $`\sum_k a_k = \sum_k b_k`,
 
-`∏_{j ≥ 0} ∏ₖ (aₖ + j)/(bₖ + j) = ∏ₖ Γ(bₖ) / ∏ₖ Γ(aₖ)`
-(DLMF 5.8.4–5.8.5, where no `bₖ` is a nonpositive integer).
+$`\prod_{j \ge 0} \prod_k \frac{a_k + j}{b_k + j} = \prod_k \Gamma(b_k) / \prod_k \Gamma(a_k)`
+(DLMF 5.8.4–5.8.5, where no $`b_k` is a nonpositive integer).
 
-The balance makes the factors `1 + O(1/j²)`, so the product converges, and its partial products
-through `j = N`, for `N > 0`, are quotients of Gauss's sequences `GammaSeq`,
-whose powers `N^{aₖ}`, `N^{bₖ}` cancel. When some
-`aₖ` or `bₖ` lies in `{0, -1, -2, …}` some factor is `0`, and so is the right side, by
-`Γ(-n) = 0` and `x / 0 = 0` in Lean. For example, `a = (1, 1)`, `b = (½, 3/2)` gives Wallis' product
-`∏ (j + 1)²/((j + ½)(j + 3/2)) = Γ(½) Γ(3/2) = π/2`.
+The balance makes the factors $`1 + O(1/j^2)`, so the product converges, and its partial products
+through $`j = N`, for $`N > 0`, are quotients of Gauss's sequences {name}`Complex.GammaSeq`, whose
+powers $`N^{a_k}`, $`N^{b_k}` cancel. When some $`a_k` or $`b_k` lies in $`\{0, -1, -2, \ldots\}`
+some factor is $`0`, and so is the right side, by $`\Gamma(-n) = 0` and $`x / 0 = 0` in Lean. For
+example, $`a = (1, 1)`, $`b = (\tfrac12, \tfrac32)` gives Wallis' product
+$`\prod (j + 1)^2/((j + \tfrac12)(j + \tfrac32)) = \Gamma(\tfrac12) \Gamma(\tfrac32) = \pi/2`.
 
 ## Main results
 
-* `TauCeti.summable_norm_prod_div_sub_one`: for `∑ aₖ = ∑ bₖ`, the factors minus `1` are
-  absolutely summable.
-* `TauCeti.hasProd_balanced`: the balanced product, extending DLMF 5.8.5 to poles of `bₖ`.
+* {forward}`TauCeti.summable_norm_prod_div_sub_one`: for $`\sum_k a_k = \sum_k b_k`, the factors
+  minus $`1` are absolutely summable.
+* {forward}`TauCeti.hasProd_balanced`: the balanced product, extending DLMF 5.8.5 to poles of
+  $`b_k`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., 1927, §12.13,
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., 1927, §12.13,
   pp. 238–239.
-* *NIST Digital Library of Mathematical Functions*, 5.8.4–5.8.5.
+* _NIST Digital Library of Mathematical Functions_, 5.8.4–5.8.5.
 
-The proofs are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Gamma/Products.lean` (`summable_balanced_factor_sub_one`, `Gamma_balanced_product`).
+The proofs are adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Gamma/Products.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Products.lean)
+(the source's lemma on summability of the balanced factors minus one, the source's balanced product
+theorem).
 -/
 
 public section
@@ -56,7 +63,8 @@ open Complex
 
 variable {ι : Type*} [Fintype ι]
 
-/-- For `∑ aₖ = ∑ bₖ`, the series `∑_j ‖∏ₖ (aₖ + j)/(bₖ + j) - 1‖` converges. -/
+/-- For $`\sum_k a_k = \sum_k b_k`, the series
+$`\sum_j \left\| \prod_k \frac{a_k + j}{b_k + j} - 1 \right\|` converges. -/
 theorem summable_norm_prod_div_sub_one (a b : ι → ℂ) (hab : ∑ k, a k = ∑ k, b k) :
     Summable fun j : ℕ ↦ ‖∏ k, (a k + j) / (b k + j) - 1‖ := by
   -- Balance cancels the linear term in the existing quadratic expansion.
@@ -90,9 +98,9 @@ theorem summable_norm_prod_div_sub_one (a b : ι → ℂ) (hab : ∑ k, a k = �
     using hO.norm_norm
 
 /-- The partial products of a balanced product are quotients of Gauss's sequences: for
-`∑ aₖ = ∑ bₖ` and `N > 0`,
-`∏_{j ≤ N} ∏ₖ (aₖ + j)/(bₖ + j) = ∏ₖ GammaSeq(bₖ, N) / ∏ₖ GammaSeq(aₖ, N)`; when some
-`aₖ + j` or `bₖ + j` with `j ≤ N` vanishes, both sides are `0`. -/
+$`\sum_k a_k = \sum_k b_k` and $`N > 0`,
+$`\prod_{j \le N} \prod_k \frac{a_k + j}{b_k + j} = \prod_k \operatorname{GammaSeq}(b_k, N) / \prod_k \operatorname{GammaSeq}(a_k, N)`;
+when some $`a_k + j` or $`b_k + j` with $`j \le N` vanishes, both sides are $`0`. -/
 theorem prod_range_prod_div_eq_GammaSeq {a b : ι → ℂ} (hab : ∑ k, a k = ∑ k, b k) {N : ℕ}
     (hN : 0 < N) :
     ∏ j ∈ range (N + 1), ∏ k, (a k + j) / (b k + j) =
@@ -113,11 +121,12 @@ theorem prod_range_prod_div_eq_GammaSeq {a b : ι → ℂ} (hab : ∑ k, a k = �
   simp only [prod_div_distrib]
   exact (div_div_div_cancel_left₀ _ _ (mul_ne_zero h1 h2)).symm
 
-/-- **Balanced infinite products** (DLMF 5.8.4–5.8.5; Whittaker–Watson §12.13). For finitely many
-`aₖ`, `bₖ` with `∑ aₖ = ∑ bₖ`, `∏_{j ≥ 0} ∏ₖ (aₖ + j)/(bₖ + j) = ∏ₖ Γ(bₖ) / ∏ₖ Γ(aₖ)`. When
-some `aₖ` or `bₖ` is in `{0, -1, -2, …}`, both sides are `0` (a factor is `0`, and `Γ` vanishes
-at its poles in Mathlib, and division by zero is zero). DLMF excludes poles of `bₖ`;
-this statement includes them using those conventions. -/
+/-- *Balanced infinite products* (DLMF 5.8.4–5.8.5; Whittaker–Watson §12.13). For finitely many
+$`a_k`, $`b_k` with $`\sum_k a_k = \sum_k b_k`,
+$`\prod_{j \ge 0} \prod_k \frac{a_k + j}{b_k + j} = \prod_k \Gamma(b_k) / \prod_k \Gamma(a_k)`. When
+some $`a_k` or $`b_k` is in $`\{0, -1, -2, \ldots\}`, both sides are $`0` (a factor is $`0`, and
+$`\Gamma` vanishes at its poles in Mathlib, and division by zero is zero). DLMF excludes poles of
+$`b_k`; this statement includes them using those conventions. -/
 theorem hasProd_balanced (a b : ι → ℂ) (hab : ∑ k, a k = ∑ k, b k) :
     HasProd (fun j : ℕ ↦ ∏ k, (a k + j) / (b k + j))
       ((∏ k, Gamma (b k)) * (∏ k, Gamma (a k))⁻¹) := by

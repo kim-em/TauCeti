@@ -13,53 +13,60 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Elementary
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary closed forms of the Gauss hypergeometric function on the unit disk
 
-This file evaluates `₂F₁` in elementary terms on the open unit disk (DLMF 15.4.1–15.4.6):
+This file evaluates $`{}_2F_1` in elementary terms on the open unit disk (DLMF 15.4.1–15.4.6):
 
-* `z F(1, 1; 2; z) = -log (1 - z)` (15.4.1);
-* `2 z F(1/2, 1; 3/2; z²) = log ((1 + z) / (1 - z))` (15.4.2);
-* `z F(1/2, 1; 3/2; -z²) = arctan z` (15.4.3);
-* `z F(1/2, 1/2; 3/2; z²) = -i log (i z + √(1 - z²))`, the principal `arcsin z` (15.4.4);
-* `z F(1/2, 1/2; 3/2; -z²) = log (z + √(1 + z²))` (15.4.5);
-* `F(a, b; b; z) = (1 - z) ^ (-a)` (15.4.6),
+* $`z F(1, 1; 2; z) = -\log(1 - z)` (15.4.1);
+* $`2 z F(1/2, 1; 3/2; z^2) = \log((1 + z) / (1 - z))` (15.4.2);
+* $`z F(1/2, 1; 3/2; -z^2) = \arctan(z)` (15.4.3);
+* $`z F(1/2, 1/2; 3/2; z^2) = -i \log(i z + \sqrt{1 - z^2})`, the principal
+  $`\operatorname{arcsin}(z)` (15.4.4);
+* $`z F(1/2, 1/2; 3/2; -z^2) = \log(z + \sqrt{1 + z^2})` (15.4.5);
+* $`F(a, b; b; z) = (1 - z)^{-a}` (15.4.6),
 
-with the principal logarithm, square root and power, and Mathlib's `Complex.arctan`. The first
-five are stated multiplied by the denominator of the elementary side, so that they hold at `z = 0`
-too, and then as quotients for `z ≠ 0`; at `z = 0` the hypergeometric function is `1`
-(`ordinaryHypergeometric_zero`). The last uses the regularized identity from
-`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Elementary` for the function
-`𝐅 = F / Γ(b)`, for which it holds for all `b`: `𝐅(a, b; b; z) = (1 - z) ^ (-a) / Γ(b)`. For
-`₂F₁` it needs `b` off the nonpositive integers: Mathlib's `₂F₁ (-m) b (-m) z` is the sum of the
-first `m + 1` terms of the binomial series of `(1 - z) ^ (-b)`.
+with the principal logarithm, square root and power, and Mathlib's {name}`Complex.arctan`. The first
+five are stated multiplied by the denominator of the elementary side, so that they hold at $`z = 0`
+too, and then as quotients for $`z \ne 0`; at $`z = 0` the hypergeometric function is $`1`
+({name}`ordinaryHypergeometric_zero`). The last uses the regularized identity from
+{module}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Elementary` for the function
+$`\mathbf{F} = F / \Gamma(b)`, for which it holds for all $`b`:
+$`\mathbf{F}(a, b; b; z) = (1 - z)^{-a} / \Gamma(b)`. For $`{}_2F_1` it needs $`b` off the
+nonpositive integers: Mathlib's $`{}_2F_1(-m, b; -m; z)` is the sum of the first $`m + 1` terms of
+the binomial series of $`(1 - z)^{-b}`.
 
-The first three come from the series `F(a, 1; a + 1; z) = ∑ a / (a + n) zⁿ`, compared with the
-Taylor series of the logarithm and of the arctangent. The fifth is proved by differentiation:
-both sides vanish at `0` and have derivative `(√(1 + z²))⁻¹`, by the contiguous relation
-`z 𝐅'(a, b; c + 1; z) + c 𝐅(a, b; c + 1; z) = 𝐅(a, b; c; z)` and the binomial series. The second
-and the fourth are the third and the fifth at `-i z` and `i z`.
+The first three come from the series $`F(a, 1; a + 1; z) = \sum_n \frac{a}{a + n} z^n`, compared
+with the Taylor series of the logarithm and of the arctangent. The fifth is proved by
+differentiation: both sides vanish at $`0` and have derivative $`(\sqrt{1 + z^2})^{-1}`, by the
+contiguous relation
+$`z \mathbf{F}'(a, b; c + 1; z) + c \mathbf{F}(a, b; c + 1; z) = \mathbf{F}(a, b; c; z)` and the
+binomial series. The second and the fourth are the third and the fifth at $`-i z` and $`i z`.
 
 ## Main results
 
-* `Complex.mul_ordinaryHypergeometric_one_one_two`: DLMF 15.4.1.
-* `Complex.two_mul_mul_ordinaryHypergeometric_one_half_one_three_halves_sq`: DLMF 15.4.2.
-* `Complex.mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq`: DLMF 15.4.3.
-* `Complex.mul_ordinaryHypergeometric_one_half_one_half_three_halves_sq`: DLMF 15.4.4.
-* `Complex.mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq`: DLMF 15.4.5.
-* `Complex.ordinaryHypergeometric_eq_one_sub_cpow_neg`: DLMF 15.4.6.
+* {forward}`Complex.mul_ordinaryHypergeometric_one_one_two`: DLMF 15.4.1.
+* {forward}`Complex.two_mul_mul_ordinaryHypergeometric_one_half_one_three_halves_sq`: DLMF 15.4.2.
+* {forward}`Complex.mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq`: DLMF 15.4.3.
+* {forward}`Complex.mul_ordinaryHypergeometric_one_half_one_half_three_halves_sq`: DLMF 15.4.4.
+* {forward}`Complex.mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq`: DLMF 15.4.5.
+* {forward}`Complex.ordinaryHypergeometric_eq_one_sub_cpow_neg`: DLMF 15.4.6.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.4.1–15.4.6.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.4.1–15.4.6.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   §2.1, p. 64.
 
-The proofs of 15.4.1, 15.4.3 and 15.4.5 are adapted from B. Braams, `lean-DLMF`, files
-`DLMF/Hypergeometric/Basic/SpecialValues.lean` and
-`DLMF/Hypergeometric/Elementary/ElementaryValueTools.lean`
-(<https://github.com/bjbraams/lean-DLMF>).
+The proofs of 15.4.1, 15.4.3 and 15.4.5 are adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), files
+DLMF/Hypergeometric/Basic/SpecialValues.lean and
+DLMF/Hypergeometric/Elementary/ElementaryValueTools.lean
+({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -68,7 +75,7 @@ namespace Complex
 
 open TauCeti
 
-/-- **DLMF 15.4.1** on the open unit disk, multiplied out: `z F(1, 1; 2; z) = -log (1 - z)`. -/
+/-- *DLMF 15.4.1* on the open unit disk, multiplied out: $`z F(1, 1; 2; z) = -\log(1 - z)`. -/
 theorem mul_ordinaryHypergeometric_one_one_two {z : ℂ} (hz : ‖z‖ < 1) :
     z * ₂F₁ (1 : ℂ) 1 2 z = -log (1 - z) := by
   have h := (hasSum_ordinaryHypergeometric_self_one_self_add_one (a := (1 : ℂ))
@@ -80,13 +87,13 @@ theorem mul_ordinaryHypergeometric_one_one_two {z : ℂ} (hz : ‖z‖ < 1) :
   rw [smul_eq_mul, pow_succ]
   ring
 
-/-- **DLMF 15.4.1** on the open unit disk: `F(1, 1; 2; z) = -log (1 - z) / z` for `z ≠ 0`. -/
+/-- *DLMF 15.4.1* on the open unit disk: $`F(1, 1; 2; z) = -\log(1 - z) / z` for $`z \ne 0`. -/
 theorem ordinaryHypergeometric_one_one_two {z : ℂ} (hz : ‖z‖ < 1) (hz₀ : z ≠ 0) :
     ₂F₁ (1 : ℂ) 1 2 z = -log (1 - z) / z := by
   rw [eq_div_iff hz₀, mul_comm, mul_ordinaryHypergeometric_one_one_two hz]
 
-/-- **DLMF 15.4.3** on the open unit disk, multiplied out:
-`z F(1/2, 1; 3/2; -z²) = arctan z`. -/
+/-- *DLMF 15.4.3* on the open unit disk, multiplied out:
+$`z F(1/2, 1; 3/2; -z^2) = \arctan(z)`. -/
 theorem mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq {z : ℂ} (hz : ‖z‖ < 1) :
     z * ₂F₁ (1 / 2 : ℂ) 1 (3 / 2) (-z ^ 2) = arctan z := by
   have hz2 : ‖-z ^ 2‖ < 1 := by
@@ -105,13 +112,13 @@ theorem mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq {z : ℂ} (h
   field_simp
   ring
 
-/-- **DLMF 15.4.3** on the open unit disk: `F(1/2, 1; 3/2; -z²) = arctan z / z` for `z ≠ 0`. -/
+/-- *DLMF 15.4.3* on the open unit disk: $`F(1/2, 1; 3/2; -z^2) = \arctan(z) / z` for $`z \ne 0`. -/
 theorem ordinaryHypergeometric_one_half_one_three_halves_neg_sq {z : ℂ} (hz : ‖z‖ < 1)
     (hz₀ : z ≠ 0) : ₂F₁ (1 / 2 : ℂ) 1 (3 / 2) (-z ^ 2) = arctan z / z := by
   rw [eq_div_iff hz₀, mul_comm, mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq hz]
 
-/-- **DLMF 15.4.2** on the open unit disk, multiplied out:
-`2 z F(1/2, 1; 3/2; z²) = log ((1 + z) / (1 - z))`. -/
+/-- *DLMF 15.4.2* on the open unit disk, multiplied out:
+$`2 z F(1/2, 1; 3/2; z^2) = \log((1 + z) / (1 - z))`. -/
 theorem two_mul_mul_ordinaryHypergeometric_one_half_one_three_halves_sq {z : ℂ} (hz : ‖z‖ < 1) :
     2 * z * ₂F₁ (1 / 2 : ℂ) 1 (3 / 2) (z ^ 2) = log ((1 + z) / (1 - z)) := by
   have h := mul_ordinaryHypergeometric_one_half_one_three_halves_neg_sq (z := -I * z)
@@ -122,15 +129,15 @@ theorem two_mul_mul_ordinaryHypergeometric_one_half_one_three_halves_sq {z : ℂ
   linear_combination (2 * I) * h +
     (2 * z * ₂F₁ (1 / 2 : ℂ) 1 (3 / 2) (z ^ 2) - log ((1 + z) / (1 - z))) * I_sq
 
-/-- **DLMF 15.4.2** on the open unit disk:
-`F(1/2, 1; 3/2; z²) = log ((1 + z) / (1 - z)) / (2 z)` for `z ≠ 0`. -/
+/-- *DLMF 15.4.2* on the open unit disk:
+$`F(1/2, 1; 3/2; z^2) = \log((1 + z) / (1 - z)) / (2 z)` for $`z \ne 0`. -/
 theorem ordinaryHypergeometric_one_half_one_three_halves_sq {z : ℂ} (hz : ‖z‖ < 1)
     (hz₀ : z ≠ 0) :
     ₂F₁ (1 / 2 : ℂ) 1 (3 / 2) (z ^ 2) = log ((1 + z) / (1 - z)) / (2 * z) := by
   rw [eq_div_iff (mul_ne_zero two_ne_zero hz₀), mul_comm,
     two_mul_mul_ordinaryHypergeometric_one_half_one_three_halves_sq hz]
 
-/-- **DLMF 15.4.6** on the open unit disk: `F(a, b; b; z) = (1 - z) ^ (-a)` for `b` not a
+/-- *DLMF 15.4.6* on the open unit disk: $`F(a, b; b; z) = (1 - z)^{-a}` for {lean}`b` not a
 nonpositive integer. -/
 theorem ordinaryHypergeometric_eq_one_sub_cpow_neg (a : ℂ) {b z : ℂ} (hb : ∀ k : ℕ, b ≠ -k)
     (hz : ‖z‖ < 1) : ₂F₁ a b b z = (1 - z) ^ (-a) := by
@@ -138,7 +145,8 @@ theorem ordinaryHypergeometric_eq_one_sub_cpow_neg (a : ℂ) {b z : ℂ} (hb : �
     regularizedGaussHGFun_eq_one_sub_cpow_neg_div_Gamma a b hz,
     mul_div_cancel₀ _ (Gamma_ne_zero hb)]
 
-/-- On the open unit disk, `w ↦ w F(1/2, 1/2; 3/2; -w²)` has derivative `(√(1 + w²))⁻¹`. -/
+/-- On the open unit disk, $`w \mapsto w F(1/2, 1/2; 3/2; -w^2)` has derivative
+$`(\sqrt{1 + w^2})^{-1}`. -/
 private theorem hasDerivAt_mul_ordinaryHypergeometric_neg_sq {w : ℂ} (hw : ‖w‖ < 1) :
     HasDerivAt (fun w : ℂ => w * ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (-w ^ 2))
       (sqrt (1 + w ^ 2))⁻¹ w := by
@@ -164,8 +172,9 @@ private theorem hasDerivAt_mul_ordinaryHypergeometric_neg_sq {w : ℂ} (hw : ‖
   rw [Function.comp_apply, Gamma_three_halves_eq_Gamma_one_half_div_two]
   linear_combination h₁
 
-/-- **DLMF 15.4.5** on the open unit disk, multiplied out:
-`z F(1/2, 1/2; 3/2; -z²) = log (z + √(1 + z²))`, with the principal square root and logarithm. -/
+/-- *DLMF 15.4.5* on the open unit disk, multiplied out:
+$`z F(1/2, 1/2; 3/2; -z^2) = \log(z + \sqrt{1 + z^2})`, with the principal square root and
+logarithm. -/
 theorem mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq {z : ℂ} (hz : ‖z‖ < 1) :
     z * ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (-z ^ 2) = log (z + sqrt (1 + z ^ 2)) := by
   have hslit {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) 1) : 1 + w ^ 2 ∈ slitPlane :=
@@ -182,16 +191,17 @@ theorem mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq {z : �
     (fun w hw => (hf hw).deriv.trans (hg hw).deriv.symm) (Metric.mem_ball_self one_pos)
     (by simp) (mem_ball_zero_iff.2 hz)
 
-/-- **DLMF 15.4.5** on the open unit disk:
-`F(1/2, 1/2; 3/2; -z²) = log (z + √(1 + z²)) / z` for `z ≠ 0`. -/
+/-- *DLMF 15.4.5* on the open unit disk:
+$`F(1/2, 1/2; 3/2; -z^2) = \log(z + \sqrt{1 + z^2}) / z` for $`z \ne 0`. -/
 theorem ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq {z : ℂ} (hz : ‖z‖ < 1)
     (hz₀ : z ≠ 0) :
     ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (-z ^ 2) = log (z + sqrt (1 + z ^ 2)) / z := by
   rw [eq_div_iff hz₀, mul_comm,
     mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq hz]
 
-/-- **DLMF 15.4.4** on the open unit disk, multiplied out:
-`z F(1/2, 1/2; 3/2; z²) = -i log (i z + √(1 - z²))`, the principal value of `arcsin z`. -/
+/-- *DLMF 15.4.4* on the open unit disk, multiplied out:
+$`z F(1/2, 1/2; 3/2; z^2) = -i \log(i z + \sqrt{1 - z^2})`, the principal value of
+$`\operatorname{arcsin}(z)`. -/
 theorem mul_ordinaryHypergeometric_one_half_one_half_three_halves_sq {z : ℂ} (hz : ‖z‖ < 1) :
     z * ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (z ^ 2) = -I * log (I * z + sqrt (1 - z ^ 2)) := by
   have h := mul_ordinaryHypergeometric_one_half_one_half_three_halves_neg_sq (z := I * z)
@@ -201,8 +211,8 @@ theorem mul_ordinaryHypergeometric_one_half_one_half_three_halves_sq {z : ℂ} (
   rw [hneg, hadd] at h
   linear_combination (-I) * h + z * ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (z ^ 2) * I_sq
 
-/-- **DLMF 15.4.4** on the open unit disk:
-`F(1/2, 1/2; 3/2; z²) = -i log (i z + √(1 - z²)) / z` for `z ≠ 0`. -/
+/-- *DLMF 15.4.4* on the open unit disk:
+$`F(1/2, 1/2; 3/2; z^2) = -i \log(i z + \sqrt{1 - z^2}) / z` for $`z \ne 0`. -/
 theorem ordinaryHypergeometric_one_half_one_half_three_halves_sq {z : ℂ} (hz : ‖z‖ < 1)
     (hz₀ : z ≠ 0) :
     ₂F₁ (1 / 2 : ℂ) (1 / 2) (3 / 2) (z ^ 2) = -I * log (I * z + sqrt (1 - z ^ 2)) / z := by

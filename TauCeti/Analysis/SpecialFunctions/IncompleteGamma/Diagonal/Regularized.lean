@@ -10,31 +10,36 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Expansion
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal asymptotics of the regularized incomplete Gamma function
 
 Combining the four-term reciprocal Stirling expansion
-`TauCeti.isBigO_inv_mul_Gamma_sub_stirling` from
-`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Expansion` with the pure integer-power expansion
-`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub_half_Gamma` yields the four-term diagonal
-asymptotic expansions of `P(a, a)` and `P(a + 1, a)` to `O(a^{-9/2})` together with their
-diagonal limits `1 / 2` (DLMF 8.11.13).
+{name}`TauCeti.isBigO_inv_mul_Gamma_sub_stirling` from
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Expansion` with the pure integer-power
+expansion {name}`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub_half_Gamma` yields the four-term
+diagonal asymptotic expansions of $`P(a, a)` and $`P(a + 1, a)` to $`O(a^{-9/2})` together with
+their diagonal limits $`1 / 2` (DLMF 8.11.13).
 
 ## Main results
 
-* `TauCeti.isBigO_regularizedGamma_diag_sub` and `TauCeti.isBigO_regularizedGamma_add_one_diag_sub`:
-  four-term diagonal expansions of `P(a, a)` and `P(a + 1, a)` to `O(a^{-9/2})`.
-* `TauCeti.tendsto_regularizedGamma_diag_atTop`,
-  `TauCeti.tendsto_sub_regularizedGamma_diag_atTop`, and
-  `TauCeti.tendsto_regularizedGamma_add_one_diag_atTop`: the diagonal limits `P(a, a) → 1 / 2`,
-  `1 - P(a, a) → 1 / 2`, and `P(a + 1, a) → 1 / 2` as `a → +∞` (DLMF 8.11.13).
+* {forward}`TauCeti.isBigO_regularizedGamma_diag_sub` and
+  {forward}`TauCeti.isBigO_regularizedGamma_add_one_diag_sub`: four-term diagonal expansions of
+  $`P(a, a)` and $`P(a + 1, a)` to $`O(a^{-9/2})`.
+* {forward}`TauCeti.tendsto_regularizedGamma_diag_atTop`,
+  {forward}`TauCeti.tendsto_sub_regularizedGamma_diag_atTop`, and
+  {forward}`TauCeti.tendsto_regularizedGamma_add_one_diag_atTop`: the diagonal limits
+  $`P(a, a) \to 1 / 2`, $`1 - P(a, a) \to 1 / 2`, and $`P(a + 1, a) \to 1 / 2` as $`a \to +\infty`
+  (DLMF 8.11.13).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
+* _NIST Digital Library of Mathematical Functions_, [§8.11(v)](https://dlmf.nist.gov/8.11.v),
   Eq. 8.11.13.
-* F. G. Tricomi, *Asymptotische Eigenschaften der unvollständigen Gammafunktion*, Math. Z. **53**
+* F. G. Tricomi, _Asymptotische Eigenschaften der unvollständigen Gammafunktion_, Math. Z. *53*
   (1950), 136–148.
 -/
 
@@ -90,7 +95,7 @@ private theorem isBigO_diag_diff_mul_inv_stirling :
       hpoly).congr_left fun a => by dsimp only [P_D, P_S, P_out]; ring
 
 /-- Four-term asymptotic expansion of the diagonal regularized lower incomplete Gamma function
-`TauCeti.regularizedGamma a a` as `a → +∞`, with remainder `O(a^{-9/2})`. -/
+{forward_lean}`TauCeti.regularizedGamma a a` as $`a \to +\infty`, with remainder $`O(a^{-9/2})`. -/
 theorem isBigO_regularizedGamma_diag_sub :
     (fun a : ℝ => regularizedGamma a a -
       (1 / 2 + (Real.sqrt (2 * Real.pi * a))⁻¹ *
@@ -115,8 +120,8 @@ theorem isBigO_regularizedGamma_diag_sub :
   · filter_upwards [eventually_gt_atTop (0 : ℝ)] with a ha
     rw [← Real.rpow_add ha]; congr 1; ring
 
-/-- Four-term asymptotic expansion of `TauCeti.regularizedGamma (a + 1) a` as `a → +∞`, with
-remainder `O(a^{-9/2})`. -/
+/-- Four-term asymptotic expansion of {forward_lean}`TauCeti.regularizedGamma (a + 1) a` as
+$`a \to +\infty`, with remainder $`O(a^{-9/2})`. -/
 theorem isBigO_regularizedGamma_add_one_diag_sub :
     (fun a : ℝ => regularizedGamma (a + 1) a -
       (1 / 2 - (Real.sqrt (2 * Real.pi * a))⁻¹ *
@@ -149,7 +154,7 @@ theorem isBigO_regularizedGamma_add_one_diag_sub :
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with a ha
   rw [regularizedGamma_add_one ha ha.le]; ring
 
-/-- **DLMF 8.11.13** on `(0, ∞)`: `P(a, a) → 1 / 2` as `a → +∞`. -/
+/-- *DLMF 8.11.13* on $`(0, \infty)`: $`P(a, a) \to 1 / 2` as $`a \to +\infty`. -/
 theorem tendsto_regularizedGamma_diag_atTop :
     Tendsto (fun a : ℝ => regularizedGamma a a) atTop (𝓝 (1 / 2)) := by
   have hexp : (-9 / 2 : ℝ) = -(9 / 2) := by norm_num
@@ -173,13 +178,13 @@ theorem tendsto_regularizedGamma_diag_atTop :
   have hsum := (herr.add hmain).congr fun a => sub_add_cancel _ _
   rwa [zero_add] at hsum
 
-/-- **DLMF 8.11.13** on `(0, ∞)`: `1 - P(a, a) → 1 / 2` as `a → +∞`. -/
+/-- *DLMF 8.11.13* on $`(0, \infty)`: $`1 - P(a, a) \to 1 / 2` as $`a \to +\infty`. -/
 theorem tendsto_sub_regularizedGamma_diag_atTop :
     Tendsto (fun a : ℝ => 1 - regularizedGamma a a) atTop (𝓝 (1 / 2)) := by
   have h := (tendsto_const_nhds (x := (1 : ℝ))).sub tendsto_regularizedGamma_diag_atTop
   norm_num at h; exact h
 
-/-- `P(a + 1, a) → 1 / 2` as `a → +∞`. -/
+/-- $`P(a + 1, a) \to 1 / 2` as $`a \to +\infty`. -/
 theorem tendsto_regularizedGamma_add_one_diag_atTop :
     Tendsto (fun a : ℝ => regularizedGamma (a + 1) a) atTop (𝓝 (1 / 2)) := by
   have hexp : (-9 / 2 : ℝ) = -(9 / 2) := by norm_num

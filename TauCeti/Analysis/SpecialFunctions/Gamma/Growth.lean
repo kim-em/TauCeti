@@ -10,34 +10,38 @@ public import TauCeti.Analysis.SpecialFunctions.Log.TwoAdd
 
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Geometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Gamma bounds on the positive real axis
 
-Monotonicity and the factorial values bound Gamma by `exp (O(x log x))`.
+Monotonicity and the factorial values bound Gamma by $`\exp(O(x \log x))`.
 The recurrence extends this to every half-line with positive lower endpoint.
 Consequently the Gamma moments arising from exponentially decaying Mellin kernels
-are bounded by `exp (C (1+R) log (2+R))` uniformly for `R ≥ 0`.
+are bounded by $`\exp(C (1+R) \log(2+R))` uniformly for $`R \ge 0`.
 
 These estimates suffice for order-one growth of split Mellin integrals.
 They require no sectorial asymptotic expansion.
 
-The two-sided bound `(x / e) ^ x ≤ Γ(x + 1) ≤ 2 (2 x / e) ^ x` holds for `x ≥ 0`, and
-`Γ(1 + n / k)` and `(n!)^(1 / k)` agree up to explicit geometric factors for `k ≥ 0`.
+The two-sided bound $`(x / e)^x \le \Gamma(x + 1) \le 2 (2 x / e)^x` holds for $`x \ge 0`, and
+$`\Gamma(1 + n / k)` and $`(n!)^{1 / k}` agree up to explicit geometric factors for $`k \ge 0`.
 
 ## Main results
 
-* `Real.Gamma_le_exp_mul_log_add`: `Γ(x) ≤ exp ((x + 3) log (x + 3) + (a (a + 1))⁻¹)` for
-  `0 < a ≤ x`.
-* `Real.rpow_mul_exp_neg_le_Gamma_add_one`, `Real.Gamma_add_one_le_two_mul_rpow_mul_exp_neg`:
-  `(x / e) ^ x ≤ Γ(x + 1) ≤ 2 (2 x / e) ^ x` for `x ≥ 0`.
-* `Real.Gamma_one_add_natCast_div_le`,
-  `Real.pow_mul_factorial_rpow_le_Gamma_one_add_natCast_div`: `Γ(1 + n / k)` lies between
-  geometric multiples of `(n!)^(1 / k)` for `k ≥ 0`.
+* {forward}`Real.Gamma_le_exp_mul_log_add`:
+  $`\Gamma(x) \le \exp ((x + 3) \log (x + 3) + (a (a + 1))^{-1})` for $`0 < a \le x`.
+* {forward}`Real.rpow_mul_exp_neg_le_Gamma_add_one`,
+  {forward}`Real.Gamma_add_one_le_two_mul_rpow_mul_exp_neg`:
+  $`(x / e)^x \le \Gamma(x + 1) \le 2 (2 x / e)^x` for $`x \ge 0`.
+* {forward}`Real.Gamma_one_add_natCast_div_le`,
+  {forward}`Real.pow_mul_factorial_rpow_le_Gamma_one_add_natCast_div`: $`\Gamma(1 + n / k)` lies
+  between geometric multiples of $`(n!)^{1 / k}` for $`k \ge 0`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1.
 -/
 
 public section
@@ -63,7 +67,7 @@ theorem Gamma_le_add_one_rpow {x : ℝ} (hx : 2 ≤ x) :
     _ ≤ (x + 1) ^ (⌈x⌉₊ : ℝ) := rpow_le_rpow (Nat.cast_nonneg _) hcx (Nat.cast_nonneg _)
     _ ≤ (x + 1) ^ (x + 1) := rpow_le_rpow_of_exponent_le (by linarith) hcx
 
-/-- For real arguments at least two, Gamma is bounded by `exp ((x+1) log (x+1))`. -/
+/-- For real arguments at least two, Gamma is bounded by {lean}`exp ((x + 1) * log (x + 1))`. -/
 theorem Gamma_le_exp_mul_log {x : ℝ} (hx : 2 ≤ x) :
     Gamma x ≤ exp ((x + 1) * log (x + 1)) := by
   simpa only [rpow_def_of_pos (by linarith : 0 < x + 1), mul_comm] using
@@ -94,7 +98,7 @@ theorem Gamma_le_exp_mul_log_add {a x : ℝ} (ha : 0 < a) (hax : a ≤ x) :
     _ = _ := (exp_add _ _).symm
 
 /-- A scaled Gamma moment has logarithmic-exponential growth in its nonnegative exponent. The
-base `c` can be any real number, since `c ^ y ≤ |c| ^ y = exp (y log c)` for `c ≠ 0`. -/
+base {lean}`c` can be any real number, since $`c^y \le |c|^y = \exp (y \log c)` for $`c \ne 0`. -/
 theorem exists_rpow_mul_Gamma_div_le_exp_mul_log {α : ℝ} (c : ℝ) (hα : 0 < α) :
     ∃ C > 0, ∀ R ≥ 0,
       c ^ (-(R + 1) / α) * Gamma ((R + 1) / α) / α ≤
@@ -154,7 +158,7 @@ section Stirling
 
 open MeasureTheory
 
-/-- A Stirling-type lower bound: `(x / e) ^ x ≤ Γ(x + 1)` for `x ≥ 0`, written without the
+/-- A Stirling-type lower bound: $`(x / e)^x \le \Gamma(x + 1)` for $`x \ge 0`, written without the
 division. -/
 theorem rpow_mul_exp_neg_le_Gamma_add_one {x : ℝ} (hx : 0 ≤ x) :
     x ^ x * exp (-x) ≤ Gamma (x + 1) := by
@@ -170,8 +174,8 @@ theorem rpow_mul_exp_neg_le_Gamma_add_one {x : ℝ} (hx : 0 ≤ x) :
   · exact (ae_restrict_iff' measurableSet_Ioi).2 <| .of_forall fun t ht ↦
       mul_nonneg (exp_pos _).le (rpow_nonneg (mem_Ioi.1 ht).le _)
 
-/-- A Stirling-type upper bound: `Γ(x + 1) ≤ 2 (2 x / e) ^ x` for `x ≥ 0`, written without the
-division. -/
+/-- A Stirling-type upper bound: $`\Gamma(x + 1) \le 2 (2 x / e)^x` for $`x \ge 0`, written without
+the division. -/
 theorem Gamma_add_one_le_two_mul_rpow_mul_exp_neg {x : ℝ} (hx : 0 ≤ x) :
     Gamma (x + 1) ≤ 2 * ((2 * x) ^ x * exp (-x)) := by
   have hint : IntegrableOn (fun t ↦ exp (-t) * t ^ x) (Ioi 0) := by
@@ -199,7 +203,7 @@ theorem Gamma_add_one_le_two_mul_rpow_mul_exp_neg {x : ℝ} (hx : 0 ≤ x) :
 
 end Stirling
 
-/-- For `k ≥ 0`, `Γ(1 + n / k)` is at most a geometric multiple of `(n!)^(1 / k)`. -/
+/-- For $`k \ge 0`, $`\Gamma(1 + n / k)` is at most a geometric multiple of $`(n!)^{1 / k}`. -/
 theorem Gamma_one_add_natCast_div_le {k : ℝ} (hk : 0 ≤ k) (n : ℕ) :
     Gamma (1 + n / k) ≤ 2 * ((2 / k) ^ (1 / k)) ^ n * (n ! : ℝ) ^ (1 / k) := by
   rcases hk.eq_or_lt with rfl | hk
@@ -217,7 +221,7 @@ theorem Gamma_one_add_natCast_div_le {k : ℝ} (hk : 0 ≤ k) (n : ℕ) :
     ← mul_rpow (by positivity) (exp_pos _).le, mul_assoc]
   gcongr
 
-/-- For `k ≥ 0`, `Γ(1 + n / k)` is at least a geometric multiple of `(n!)^(1 / k)`. -/
+/-- For $`k \ge 0`, $`\Gamma(1 + n / k)` is at least a geometric multiple of $`(n!)^{1 / k}`. -/
 theorem pow_mul_factorial_rpow_le_Gamma_one_add_natCast_div {k : ℝ} (hk : 0 ≤ k) (n : ℕ) :
     ((1 / k) ^ (1 / k) * exp (-(1 / k))) ^ n * (n ! : ℝ) ^ (1 / k) ≤ Gamma (1 + n / k) := by
   rcases hk.eq_or_lt with rfl | hk

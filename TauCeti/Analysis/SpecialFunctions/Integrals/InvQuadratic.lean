@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrals with a positive quadratic denominator
 
-For positive `A` and `B`, write `d = √(A / B)`. The integral of
-`(A + B * s²)⁻¹` from `a` to `b` is
-`(B * d)⁻¹ * (arctan (b / d) - arctan (a / d))`.
-For positive `A` and nonnegative `B`, if the reciprocal integral is `J`, the
-integral of `B * s² / (A + B * s²)` on the same interval is `b - a - A * J`.
+For positive $`A` and $`B`, write $`d = \sqrt{A / B}`. The integral of
+$`(A + B \cdot s^2)^{-1}` from $`a` to $`b` is
+$`(B \cdot d)^{-1} \cdot (\arctan(b / d) - \arctan(a / d))`.
+For positive $`A` and nonnegative $`B`, if the reciprocal integral is $`J`, the
+integral of $`B \cdot s^2 / (A + B \cdot s^2)` on the same interval is $`b - a - A \cdot J`.
 These formulas evaluate the reciprocal scale and scalar potential of a
 shrinking Einstein flow.
 
@@ -50,8 +52,8 @@ theorem integral_inv_const_add_mul_sq {A B a b : ℝ} (hA : 0 < A) (hB : 0 < B) 
       rw [integral_inv_sq_add_sq hd.ne']
       simp only [mul_inv, mul_assoc, hd_def]
 
-/-- The integral of `B * s² / (A + B * s²)` over `a..b` is `b - a - A * J`,
-where `J` is the integral of the reciprocal quadratic over the same interval. -/
+/-- The integral of $`B \cdot s^2 / (A + B \cdot s^2)` over $`a..b` is $`b - a - A \cdot J`,
+where $`J` is the integral of the reciprocal quadratic over the same interval. -/
 theorem integral_mul_sq_div_const_add_mul_sq {A B a b : ℝ} (hA : 0 < A) (hB : 0 ≤ B) :
     (∫ s in a..b, B * s ^ 2 / (A + B * s ^ 2)) =
       (b - a) - A * ∫ s in a..b, (A + B * s ^ 2)⁻¹ := by

@@ -12,27 +12,31 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.PSeries.Alternating
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `-log x / (1 + x)` over the unit interval
+# The integral of $`-\log x / (1 + x)` over the unit interval
 
-We prove `∫₀¹ -log x / (1 + x) dx = π ^ 2 / 12`. For `0 < x < 1` the geometric series gives
-`-log x / (1 + x) = ∑_{n ≥ 0} (-x) ^ n * -log x`, and at `x = 1` both sides vanish. The
-monomial integral `∫₀¹ x ^ n * -log x dx = 1 / (n + 1) ^ 2`
-(`TauCeti.integral_pow_mul_neg_log_pow`) shows that the integrals of the norms of the terms
-form the summable series `∑ 1 / (n + 1) ^ 2`. So the integral and the sum commute
-(`MeasureTheory.hasSum_integral_of_summable_integral_norm`), and the integral is the alternating
-sum `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2 = π ^ 2 / 12`
-(`TauCeti.hasSum_neg_one_pow_div_add_one_sq`). The interchange uses only the pointwise
-geometric series on `(0, 1)`, not a uniform bound up to `x = 1`.
+We prove $`\int_0^1 \frac{-\log x}{1 + x} \, dx = \frac{\pi^2}{12}`. For $`0 < x < 1` the geometric
+series gives $`-\log x / (1 + x) = \sum_{n \ge 0} (-x)^n \cdot -\log x`, and at $`x = 1` both sides
+vanish. The monomial integral $`\int_0^1 x^n \cdot -\log x \, dx = 1 / (n + 1)^2`
+({name}`TauCeti.integral_pow_mul_neg_log_pow`) shows that the integrals of the norms of the terms
+form the summable series $`\sum 1 / (n + 1)^2`. So the integral and the sum commute
+({name}`MeasureTheory.hasSum_integral_of_summable_integral_norm`), and the integral is the
+alternating sum $`\sum_{n \ge 0} (-1)^n / (n + 1)^2 = \pi^2 / 12`
+({name}`TauCeti.hasSum_neg_one_pow_div_add_one_sq`). The interchange uses only the pointwise
+geometric series on $`(0, 1)`, not a uniform bound up to $`x = 1`.
 
 ## Main statements
 
-* `TauCeti.intervalIntegrable_neg_log_div_one_add`: `x ↦ -log x / (1 + x)` is interval
-  integrable on every interval.
-* `TauCeti.hasSum_integral_neg_log_div_one_add`:
-  `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2 = ∫₀¹ -log x / (1 + x) dx`.
-* `TauCeti.integral_neg_log_div_one_add`: `∫₀¹ -log x / (1 + x) dx = π ^ 2 / 12`.
+* {forward}`TauCeti.intervalIntegrable_neg_log_div_one_add`: $`x \mapsto -\log x / (1 + x)` is
+  interval integrable on every interval.
+* {forward}`TauCeti.hasSum_integral_neg_log_div_one_add`:
+  $`\sum_{n \ge 0} (-1)^n / (n + 1)^2 = \int_0^1 -\log x / (1 + x) \, dx`.
+* {forward}`TauCeti.integral_neg_log_div_one_add`:
+  $`\int_0^1 \frac{-\log x}{1 + x} \, dx = \frac{\pi^2}{12}`.
 
 ## References
 
@@ -47,8 +51,9 @@ open MeasureTheory Real Set
 
 namespace TauCeti
 
-/-- The function `x ↦ -log x / (1 + x)` is interval integrable on every interval. Near `x = -1`
-the quotient stays bounded, because `log x` vanishes there to first order in `1 + x`. -/
+/-- The function $`x \mapsto -\log x / (1 + x)` is interval integrable on every interval. Near
+$`x = -1` the quotient stays bounded, because $`\log x` vanishes there to first order in $`1 + x`.
+-/
 theorem intervalIntegrable_neg_log_div_one_add {a b : ℝ} :
     IntervalIntegrable (fun x : ℝ ↦ -log x / (1 + x)) volume a b := by
   -- The integrable function `|log x| + 1` dominates `|log x / (1 + x)|`. For `x = -t < 0` this
@@ -76,8 +81,8 @@ theorem intervalIntegrable_neg_log_div_one_add {a b : ℝ} :
     (by fun_prop : Measurable fun x : ℝ ↦ -log x / (1 + x)).aestronglyMeasurable
     (ae_of_all _ hle)
 
-/-- **Interchange for the Gauss logarithmic integral.**
-`∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2 = ∫₀¹ -log x / (1 + x) dx`. -/
+/-- *Interchange for the Gauss logarithmic integral.*
+$`\sum_{n \ge 0} (-1)^n / (n + 1)^2 = \int_0^1 -\log x / (1 + x) \, dx`. -/
 theorem hasSum_integral_neg_log_div_one_add :
     HasSum (fun n : ℕ ↦ (-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 2)
       (∫ x in (0 : ℝ)..1, -log x / (1 + x)) := by
@@ -116,7 +121,7 @@ theorem hasSum_integral_neg_log_div_one_add :
   simp only [hterm, integral_const_mul, hval]
   ring
 
-/-- **The Gauss logarithmic integral.** `∫₀¹ -log x / (1 + x) dx = π ^ 2 / 12`. -/
+/-- *The Gauss logarithmic integral.* $`\int_0^1 \frac{-\log x}{1 + x} \, dx = \frac{\pi^2}{12}`. -/
 theorem integral_neg_log_div_one_add : ∫ x in (0 : ℝ)..1, -log x / (1 + x) = π ^ 2 / 12 :=
   hasSum_integral_neg_log_div_one_add.unique hasSum_neg_one_pow_div_add_one_sq
 

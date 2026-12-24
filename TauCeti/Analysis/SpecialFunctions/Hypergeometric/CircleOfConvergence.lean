@@ -15,56 +15,66 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.CoefficientAsymptotics
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss series on its circle of convergence
 
-When none of `a`, `b`, `c` is a nonpositive integer, the Gauss hypergeometric series
-`∑ (a)ₛ (b)ₛ / ((c)ₛ s!) zˢ` has radius of convergence `1`. If `a` or `b` is a nonpositive integer
-the coefficients are eventually zero and the series is a polynomial; if `c` is one, Mathlib's
-convention `x / 0 = 0` makes the coefficients eventually zero as well. The behaviour of the series
-on the circle `|z| = 1` is governed by the real part of `c − a − b` (DLMF §15.2(i)):
+When none of $`a`, $`b`, $`c` is a nonpositive integer, the Gauss hypergeometric series
+$`\sum_s \frac{(a)_s (b)_s}{(c)_s \, s!} z^s` has radius of convergence $`1`. If $`a` or $`b` is a
+nonpositive integer the coefficients are eventually zero and the series is a polynomial; if $`c` is
+one, Mathlib's convention $`x / 0 = 0` makes the coefficients eventually zero as well. The behaviour
+of the series on the circle $`|z| = 1` is governed by the real part of $`c - a - b` (DLMF §15.2(i)):
 
-* the series converges absolutely if `Re(c − a − b) > 0`;
-* it converges for `z ≠ 1` if `Re(c − a − b) > −1`, but not absolutely if `Re(c − a − b) ≤ 0`
-  and none of `a`, `b`, `c` is a nonpositive integer;
-* its partial sums diverge if `Re(c − a − b) ≤ −1` and none of `a`, `b`, `c` is a nonpositive
-  integer.
+* the series converges absolutely if $`\operatorname{Re}(c - a - b) > 0`;
+* it converges for $`z \ne 1` if $`\operatorname{Re}(c - a - b) > -1`, but not absolutely if
+  $`\operatorname{Re}(c - a - b) \le 0` and none of $`a`, $`b`, $`c` is a nonpositive integer;
+* its partial sums diverge if $`\operatorname{Re}(c - a - b) \le -1` and none of $`a`, $`b`, $`c` is
+  a nonpositive integer.
 
-The convergence statements are proved on the closed disk `|z| ≤ 1`, the negative ones for
-`|z| ≥ 1`. Absolute convergence carries over to the regularized series `𝐅(a, b; c; z)` for every
-`c`, including the poles of `Γ`, by the shift `c ↦ c + 1` of DLMF 15.5.15 on its coefficients.
+The convergence statements are proved on the closed disk $`|z| \le 1`, the negative ones for
+$`|z| \ge 1`. Absolute convergence carries over to the regularized series $`\mathbf{F}(a, b; c; z)`
+for every $`c`, including the poles of $`\Gamma`, by the shift $`c \mapsto c + 1` of DLMF 15.5.15 on
+its coefficients.
 
 Everything follows from the size of the coefficients
-(`TauCeti.Analysis.SpecialFunctions.Hypergeometric.CoefficientAsymptotics`). By Euler's limit
-formula for the Gamma function, the normalized coefficients `cₛ / s^(a + b − c − 1)` tend to
-`Γ(c) / (Γ(a) Γ(b))` for all complex parameters, with Mathlib's junk values `Γ(−k) = 0` and
-`x / 0 = 0` covering the terminating and undefined cases; when no parameter is a nonpositive
-integer the limit is nonzero, and `cₛ ∼ Γ(c) / (Γ(a) Γ(b)) s^(a + b − c − 1)`. Convergence for
-`z ≠ 1` is Dirichlet's test: the partial sums of `zˢ` are bounded, and the consecutive differences
-of the coefficients are `O(s^(Re(a + b − c) − 2))` for all parameters, hence summable when
-`Re(c − a − b) > −1`.
+({module}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.CoefficientAsymptotics`). By Euler's
+limit formula for the Gamma function, the normalized coefficients $`c_s / s^{a + b - c - 1}` tend to
+$`\Gamma(c) / (\Gamma(a) \Gamma(b))` for all complex parameters, with Mathlib's junk values
+$`\Gamma(-k) = 0` and $`x / 0 = 0` covering the terminating and undefined cases; when no parameter
+is a nonpositive integer the limit is nonzero, and
+$`c_s \sim \Gamma(c) / (\Gamma(a) \Gamma(b)) s^{a + b - c - 1}`. Convergence for $`z \ne 1` is
+Dirichlet's test: the partial sums of $`z^s` are bounded, and the consecutive differences of the
+coefficients are $`O(s^{\operatorname{Re}(a + b - c) - 2})` for all parameters, hence summable when
+$`\operatorname{Re}(c - a - b) > -1`.
 
 ## Main results
 
-* `Complex.summable_norm_gaussTerm_of_re_pos`: absolute convergence for `|z| ≤ 1` and
-  `Re(c − a − b) > 0`.
-* `Complex.summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos`: the same for the
-  regularized series `𝐅(a, b; c; z)`, for every `c`.
-* `Complex.exists_tendsto_sum_gaussTerm_of_neg_one_lt_re`: convergence for `|z| ≤ 1`, `z ≠ 1` and
-  `Re(c − a − b) > −1`.
-* `Complex.not_summable_norm_gaussTerm_of_re_nonpos`: no absolute convergence for `|z| ≥ 1` and
-  `Re(c − a − b) ≤ 0`, when none of `a`, `b`, `c` is a nonpositive integer.
-* `Complex.not_exists_tendsto_sum_gaussTerm_of_re_le_neg_one`: divergence of the partial sums for
-  `|z| ≥ 1` and `Re(c − a − b) ≤ −1`, when none of `a`, `b`, `c` is a nonpositive integer.
+* {forward}`Complex.summable_norm_gaussTerm_of_re_pos`: absolute convergence for $`|z| \le 1` and
+  $`\operatorname{Re}(c - a - b) > 0`.
+* {forward}`Complex.summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos`: the same for
+  the regularized series $`\mathbf{F}(a, b; c; z)`, for every $`c`.
+* {forward}`Complex.exists_tendsto_sum_gaussTerm_of_neg_one_lt_re`: convergence for $`|z| \le 1`,
+  $`z \ne 1` and $`\operatorname{Re}(c - a - b) > -1`.
+* {forward}`Complex.not_summable_norm_gaussTerm_of_re_nonpos`: no absolute convergence for
+  $`|z| \ge 1` and $`\operatorname{Re}(c - a - b) \le 0`, when none of $`a`, $`b`, $`c` is a
+  nonpositive integer.
+* {forward}`Complex.not_exists_tendsto_sum_gaussTerm_of_re_le_neg_one`: divergence of the partial
+  sums for $`|z| \ge 1` and $`\operatorname{Re}(c - a - b) \le -1`, when none of $`a`, $`b`, $`c` is
+  a nonpositive integer.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.2(i), <https://dlmf.nist.gov/15.2.i>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Theorem 2.1.2.
+* NIST Digital Library of Mathematical Functions, §15.2(i), {url}`https://dlmf.nist.gov/15.2.i`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Theorem 2.1.2.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Hypergeometric/Basic/GaussSeries.lean` and `DLMF/Hypergeometric/AnalyticProperties.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files
+[DLMF/Hypergeometric/Basic/GaussSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/Basic/GaussSeries.lean)
+and
+[DLMF/Hypergeometric/AnalyticProperties.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/AnalyticProperties.lean).
 -/
 
 public section
@@ -76,15 +86,15 @@ namespace Complex
 
 /-! ### The series on the unit circle -/
 
-/-- The norm of a Gauss term is the norm of its coefficient times `‖z‖ ^ s`. -/
+/-- The norm of a Gauss term is the norm of its coefficient times $`\|z\|^s`. -/
 private theorem norm_gaussTerm (a b c z : ℂ) (n : ℕ) :
     ‖(ascPochhammer ℂ n).eval a * (ascPochhammer ℂ n).eval b /
         ((ascPochhammer ℂ n).eval c * (n ! : ℂ)) * z ^ n‖ =
       ‖ordinaryHypergeometricCoefficient a b c n‖ * ‖z‖ ^ n := by
   rw [TauCeti.ordinaryHypergeometricCoefficient_eq_div, norm_mul, norm_pow]
 
-/-- **Absolute convergence on the closed disk** (DLMF §15.2(i)). On `|z| ≤ 1` the Gauss series of
-`₂F₁(a, b; c; z)` converges absolutely when `Re(c − a − b) > 0`. -/
+/-- *Absolute convergence on the closed disk* (DLMF §15.2(i)). On $`|z| \le 1` the Gauss series of
+$`{}_2F_1(a, b; c; z)` converges absolutely when $`\operatorname{Re}(c - a - b) > 0`. -/
 theorem summable_norm_gaussTerm_of_re_pos {a b c z : ℂ} (hz : ‖z‖ ≤ 1)
     (h : 0 < (c - a - b).re) :
     Summable fun s : ℕ => ‖(ascPochhammer ℂ s).eval a * (ascPochhammer ℂ s).eval b /
@@ -98,9 +108,11 @@ theorem summable_norm_gaussTerm_of_re_pos {a b c z : ℂ} (hz : ‖z‖ ≤ 1)
   rw [norm_gaussTerm]
   exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hz)
 
-/-- **Absolute convergence of the regularized series on the closed disk** (DLMF §15.2(i)). On
-`|z| ≤ 1` the series of `𝐅(a, b; c; z) = ∑ (a)ₙ (b)ₙ zⁿ / (n! Γ(c + n))` converges absolutely when
-`Re(c − a − b) > 0`, for every `c`, including the poles `c ∈ {0, −1, −2, …}` of `Γ`. -/
+/-- *Absolute convergence of the regularized series on the closed disk* (DLMF §15.2(i)). On
+$`|z| \le 1` the series of
+$`\mathbf{F}(a, b; c; z) = \sum_n \frac{(a)_n (b)_n z^n}{n! \, \Gamma(c + n)}` converges absolutely
+when $`\operatorname{Re}(c - a - b) > 0`, for every {lean}`c`, including the poles
+$`c \in \{0, -1, -2, \ldots\}` of $`\Gamma`. -/
 theorem summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos {a b c z : ℂ}
     (hz : ‖z‖ ≤ 1) (h : 0 < (c - a - b).re) :
     Summable fun n : ℕ => ‖(regularizedGaussHGFunSeries a b c).coeff n * z ^ n‖ := by
@@ -124,8 +136,9 @@ theorem summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos {a b c
       ← norm_mul, ← norm_mul]
     exact norm_add_le _ _
 
-/-- **Convergence on the closed disk away from `1`** (DLMF §15.2(i)). On `|z| ≤ 1`, `z ≠ 1`, the
-partial sums of the Gauss series of `₂F₁(a, b; c; z)` converge when `Re(c − a − b) > −1`. -/
+/-- *Convergence on the closed disk away from $`1`* (DLMF §15.2(i)). On $`|z| \le 1`, $`z \ne 1`,
+the partial sums of the Gauss series of $`{}_2F_1(a, b; c; z)` converge when
+$`\operatorname{Re}(c - a - b) > -1`. -/
 theorem exists_tendsto_sum_gaussTerm_of_neg_one_lt_re {a b c z : ℂ} (hz : ‖z‖ ≤ 1) (hz₁ : z ≠ 1)
     (h : -1 < (c - a - b).re) :
     ∃ L : ℂ, Tendsto (fun N => ∑ s ∈ Finset.range N,
@@ -146,9 +159,9 @@ theorem exists_tendsto_sum_gaussTerm_of_neg_one_lt_re {a b c z : ℂ} (hz : ‖z
     (hf0.cauchySeq_series_smul_of_summable_norm_sub hvar (TauCeti.norm_geom_sum_le hz hz₁))
   exact ⟨L, by simpa only [smul_eq_mul, TauCeti.ordinaryHypergeometricCoefficient_eq_div] using hL⟩
 
-/-- **No absolute convergence on and outside the circle** (DLMF §15.2(i)). On `|z| ≥ 1` the
-nonterminating Gauss series of `₂F₁(a, b; c; z)` does not converge absolutely when
-`Re(c − a − b) ≤ 0`. -/
+/-- *No absolute convergence on and outside the circle* (DLMF §15.2(i)). On $`|z| \ge 1` the
+nonterminating Gauss series of $`{}_2F_1(a, b; c; z)` does not converge absolutely when
+$`\operatorname{Re}(c - a - b) \le 0`. -/
 theorem not_summable_norm_gaussTerm_of_re_nonpos {a b c z : ℂ} (ha : ∀ k : ℕ, a ≠ -k)
     (hb : ∀ k : ℕ, b ≠ -k) (hc : ∀ k : ℕ, c ≠ -k) (hz : 1 ≤ ‖z‖) (h : (c - a - b).re ≤ 0) :
     ¬ Summable fun s : ℕ => ‖(ascPochhammer ℂ s).eval a * (ascPochhammer ℂ s).eval b /
@@ -163,8 +176,9 @@ theorem not_summable_norm_gaussTerm_of_re_nonpos {a b c z : ℂ} (ha : ∀ k : �
   simp only [sub_re, add_re, one_re] at h hσ
   linarith
 
-/-- **Divergence on and outside the circle** (DLMF §15.2(i)). On `|z| ≥ 1` the partial sums of the
-nonterminating Gauss series of `₂F₁(a, b; c; z)` have no limit when `Re(c − a − b) ≤ −1`. -/
+/-- *Divergence on and outside the circle* (DLMF §15.2(i)). On $`|z| \ge 1` the partial sums of the
+nonterminating Gauss series of $`{}_2F_1(a, b; c; z)` have no limit when
+$`\operatorname{Re}(c - a - b) \le -1`. -/
 theorem not_exists_tendsto_sum_gaussTerm_of_re_le_neg_one {a b c z : ℂ} (ha : ∀ k : ℕ, a ≠ -k)
     (hb : ∀ k : ℕ, b ≠ -k) (hc : ∀ k : ℕ, c ≠ -k) (hz : 1 ≤ ‖z‖) (h : (c - a - b).re ≤ -1) :
     ¬ ∃ L : ℂ, Tendsto (fun N => ∑ s ∈ Finset.range N,

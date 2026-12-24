@@ -10,48 +10,57 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Sector
 import Mathlib.Analysis.SpecificLimits.RCLike
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sector bounds, asymptotics, and positive-axis sign alternation for the Stirling remainder
 
-This file collects downstream corollaries for `TauCeti.stirlingRemainder` from the exact integral
-representations in `TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Series.lean` and the sharp
-`1 / 12` half-angle bounds in `TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Sector.lean`:
+This file collects downstream corollaries for {name}`TauCeti.stirlingRemainder` from the exact
+integral representations in {module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Series` and
+the sharp $`1 / 12` half-angle bounds in
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Sector`:
 
-* the `j = 1` derivative bound `‖deriv stirlingRemainder z‖ < 1 / (12 * cos (arg z / 2)^3 * ‖z‖^2)`,
-  existential closed-sector bounds, and the asymptotic `O(‖z‖^{-(j+1)})` estimate on every closed
-  sector `|arg z| ≤ π - δ` (`0 < δ`);
-* strict sign alternation and sharp `1 / 12` upper bounds along `(0, ∞)`:
-  `0 < (-1) ^ j * (iteratedDeriv j stirlingRemainder x).re < j! / (12 * x ^ (j + 1))`; in
-  particular `(stirlingRemainder x).re > 0` and `(deriv stirlingRemainder x).re < 0` for `x > 0`.
+* the $`j = 1` derivative bound
+  {forward_lean (ns := TauCeti)}`‖deriv stirlingRemainder z‖ < 1 / (12 * Real.cos (Complex.arg z / 2) ^ 3 * ‖z‖ ^ 2)`,
+  existential closed-sector bounds, and the asymptotic $`O(\|z\|^{-(j+1)})` estimate on every closed
+  sector $`|\arg z| \le \pi - \delta` ($`0 < \delta`);
+* strict sign alternation and sharp $`1 / 12` upper bounds along $`(0, \infty)`:
+  $`0 < (-1)^j \operatorname{Re}\left(\operatorname{iteratedDeriv}(j, \operatorname{stirlingRemainder})(x)\right) < \frac{j!}{12 x^{j+1}}`;
+  in particular {forward_lean (ns := TauCeti)}`(stirlingRemainder x).re > 0` and
+  {forward_lean (ns := TauCeti)}`(deriv stirlingRemainder x).re < 0` for $`x > 0`.
 
 ## Main declarations
 
-* `TauCeti.norm_deriv_stirlingRemainder_lt`,
-  `TauCeti.exists_norm_iteratedDeriv_stirlingRemainder_le`,
-  `TauCeti.isBigO_iteratedDeriv_stirlingRemainder`: `j = 1` specialization of
-  `TauCeti.norm_iteratedDeriv_stirlingRemainder_lt`, existential sector bound, and asymptotic
-  `O(‖z‖ ^ (-(j + 1)))` bound for all `j : ℕ`.
-* `TauCeti.neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_pos`,
-  `TauCeti.neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_lt`,
-  `TauCeti.stirlingRemainder_ofReal_re_pos`, `TauCeti.stirlingRemainder_ofReal_re_lt`,
-  `TauCeti.deriv_stirlingRemainder_ofReal_re_neg`: strict sign alternation and sharp `1 / 12`
-  upper bounds on `(0, ∞)`.
+* {forward}`TauCeti.norm_deriv_stirlingRemainder_lt`,
+  {forward}`TauCeti.exists_norm_iteratedDeriv_stirlingRemainder_le`,
+  {forward}`TauCeti.isBigO_iteratedDeriv_stirlingRemainder`: $`j = 1` specialization of
+  {name}`TauCeti.norm_iteratedDeriv_stirlingRemainder_lt`, existential sector bound, and asymptotic
+  $`O(\|z\|^{-(j + 1)})` bound for all $`j : \mathbb{N}`.
+* {forward}`TauCeti.neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_pos`,
+  {forward}`TauCeti.neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_lt`,
+  {forward}`TauCeti.stirlingRemainder_ofReal_re_pos`,
+  {forward}`TauCeti.stirlingRemainder_ofReal_re_lt`,
+  {forward}`TauCeti.deriv_stirlingRemainder_ofReal_re_neg`: strict sign alternation and sharp
+  $`1 / 12` upper bounds on $`(0, \infty)`.
 
-* `TauCeti.tendsto_stirlingRemainder_cobounded_sector`: the remainder tends to zero on every
-  closed sector avoiding the negative real axis.
-* `Complex.isEquivalent_Gamma_add_cobounded_sector`: Stirling asymptotics for `Γ(z + a)` with
-  any fixed complex shift `a`, on those sectors.
-* `Real.isEquivalent_Gamma_add_atTop`: its restriction to the positive real axis,
-  `Γ(x + a) ∼ √(2π) x ^ (x + a - 1/2) e^{-x}` as `x → ∞`, for every real shift `a`.
+* {forward}`TauCeti.tendsto_stirlingRemainder_cobounded_sector`: the remainder tends to zero on
+  every closed sector avoiding the negative real axis.
+* {forward}`Complex.isEquivalent_Gamma_add_cobounded_sector`: Stirling asymptotics for
+  $`\Gamma(z + a)` with any fixed complex shift $`a`, on those sectors.
+* {forward}`Real.isEquivalent_Gamma_add_atTop`: its restriction to the positive real axis,
+  $`\Gamma(x + a) \sim \sqrt{2\pi} x^{x + a - 1/2} e^{-x}` as $`x \to \infty`, for every real shift
+  $`a`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4, eq. (8.4.06).
-* [F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions*, §5.11](https://dlmf.nist.gov/5.11).
-* T. J. Stieltjes, *Sur le développement de `log Γ(a)`*, J. Math. Pures Appl. (4) 5 (1889),
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4, eq. (8.4.06).
+* [F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_,
+  §5.11](https://dlmf.nist.gov/5.11).
+* T. J. Stieltjes, _Sur le développement de $`\log \Gamma(a)`_, J. Math. Pures Appl. (4) 5 (1889),
   425–444.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., §12.33.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., §12.33.
 -/
 
 public section
@@ -60,17 +69,20 @@ open Complex Real Filter Set Topology MeasureTheory Asymptotics Bornology
 
 namespace TauCeti
 
-/-! ### Sector bounds and asymptotics for `stirlingRemainder` and its derivatives -/
+/-! ### Sector bounds and asymptotics for {name}`stirlingRemainder` and its derivatives -/
 
-/-- Sharp `1 / 12` slit-plane bound for `deriv stirlingRemainder` (`j = 1`):
-`‖deriv stirlingRemainder z‖ < 1 / (12 * cos (arg z / 2) ^ 3 * ‖z‖ ^ 2)` for `z ∈ slitPlane`. -/
+/-- Sharp $`1 / 12` slit-plane bound for {lean}`deriv stirlingRemainder` ($`j = 1`):
+{lean}`‖deriv stirlingRemainder z‖ < 1 / (12 * Real.cos (arg z / 2) ^ 3 * ‖z‖ ^ 2)` for
+{lean}`z ∈ slitPlane`.
+-/
 theorem norm_deriv_stirlingRemainder_lt {z : ℂ} (hz : z ∈ slitPlane) :
     ‖deriv stirlingRemainder z‖ < 1 / (12 * Real.cos (z.arg / 2) ^ 3 * ‖z‖ ^ 2) := by
   simpa [iteratedDeriv_one] using norm_iteratedDeriv_stirlingRemainder_lt 1 hz
 
-/-- Existential sector bound for higher derivatives of `stirlingRemainder`: for every `j : ℕ` and
-`0 < δ`, there exists `C > 0` with `‖iteratedDeriv j stirlingRemainder z‖ ≤ C / ‖z‖ ^ (j + 1)`
-whenever `|arg z| ≤ π - δ` and `z ≠ 0`. -/
+/-- Existential sector bound for higher derivatives of {name}`stirlingRemainder`: for every
+$`j : \mathbb{N}` and $`0 < \delta`, there exists $`C > 0` with
+{forward_lean}`‖iteratedDeriv j stirlingRemainder z‖ ≤ C / ‖z‖ ^ (j + 1)` whenever
+$`|\arg z| \le \pi - \delta` and $`z \ne 0`. -/
 theorem exists_norm_iteratedDeriv_stirlingRemainder_le (j : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C > 0, ∀ z : ℂ, |z.arg| ≤ π - δ → z ≠ 0 →
       ‖iteratedDeriv j stirlingRemainder z‖ ≤ C / ‖z‖ ^ (j + 1) := by
@@ -84,8 +96,9 @@ theorem exists_norm_iteratedDeriv_stirlingRemainder_le (j : ℕ) {δ : ℝ} (hδ
     exact (norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le j hδ hz hz0).le
   · exact ⟨1, one_pos, fun z hz _ ↦ False.elim (by linarith [abs_nonneg z.arg])⟩
 
-/-- Asymptotic `O(‖z‖ ^ (-(j + 1)))` bound for the `j`-th derivative of `stirlingRemainder` as
-`z → ∞` in any closed sector `|arg z| ≤ π - δ` (`0 < δ`). -/
+/-- Asymptotic $`O(\|z\|^{-(j + 1)})` bound for the {lean}`j`-th derivative of
+{name}`stirlingRemainder` as $`z \to \infty` in any closed sector $`|\arg z| \le \pi - \delta`
+($`0 < \delta`). -/
 theorem isBigO_iteratedDeriv_stirlingRemainder (j : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     iteratedDeriv j stirlingRemainder
       =O[cobounded ℂ ⊓ 𝓟 {z : ℂ | |z.arg| ≤ π - δ}] fun z : ℂ ↦ (‖z‖ ^ (j + 1))⁻¹ := by
@@ -96,8 +109,8 @@ theorem isBigO_iteratedDeriv_stirlingRemainder (j : ℕ) {δ : ℝ} (hδ : 0 < �
   rw [Real.norm_of_nonneg (inv_nonneg.mpr (pow_nonneg (norm_nonneg z) _)), ← div_eq_mul_inv]
   exact hC z hz (norm_pos_iff.mp hz0)
 
-/-- The Stirling remainder tends to zero as `z → ∞` in a closed sector `|arg z| ≤ π - δ`,
-for every `δ > 0`. -/
+/-- The Stirling remainder tends to zero as $`z \to \infty` in a closed sector
+$`|\arg z| \le \pi - \delta`, for every $`\delta > 0`. -/
 theorem tendsto_stirlingRemainder_cobounded_sector {δ : ℝ} (hδ : 0 < δ) :
     Tendsto stirlingRemainder (cobounded ℂ ⊓ 𝓟 {z : ℂ | |arg z| ≤ π - δ}) (𝓝 0) := by
   have hbound := isBigO_iteratedDeriv_stirlingRemainder 0 hδ
@@ -107,16 +120,18 @@ theorem tendsto_stirlingRemainder_cobounded_sector {δ : ℝ} (hδ : 0 < δ) :
 
 /-! ### Positive real axis: strict sign alternation and sharp upper bounds -/
 
-/-- Strict sign alternation of the Stirling remainder and its derivatives on `(0, ∞)`:
-for every `j : ℕ` and `0 < x`, `0 < (-1) ^ j * (iteratedDeriv j stirlingRemainder x).re`. -/
+/-- Strict sign alternation of the Stirling remainder and its derivatives on $`(0, \infty)`: for
+every $`j : \mathbb{N}` and $`0 < x`,
+{lean}`0 < (-1) ^ j * (iteratedDeriv j stirlingRemainder x).re`. -/
 theorem neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_pos (j : ℕ) {x : ℝ}
     (hx : 0 < x) :
     0 < (-1 : ℝ) ^ j * (iteratedDeriv j stirlingRemainder x).re := by
   rw [← stirlingSeriesRemainder_one, iteratedDeriv_stirlingSeriesRemainder_ofReal 1 j hx, ofReal_re]
   exact neg_one_pow_mul_iteratedDeriv_realStirlingSeriesRemainder_odd_pos 0 j hx
 
-/-- Sharp upper bound on `(-1) ^ j * (iteratedDeriv j stirlingRemainder x).re` for `0 < x`:
-`(-1) ^ j * (iteratedDeriv j stirlingRemainder x).re < j! / (12 * x ^ (j + 1))`. -/
+/-- Sharp upper bound on {lean}`(-1) ^ j * (iteratedDeriv j stirlingRemainder x).re` for $`0 < x`:
+{lean}`(-1 : ℝ) ^ j * (iteratedDeriv j stirlingRemainder x).re < (Nat.factorial j : ℝ) / (12 * x ^ (j + 1))`.
+-/
 theorem neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_lt (j : ℕ) {x : ℝ} (hx : 0 < x) :
     (-1 : ℝ) ^ j * (iteratedDeriv j stirlingRemainder x).re <
       (j.factorial : ℝ) / (12 * x ^ (j + 1)) := by
@@ -130,20 +145,21 @@ theorem neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_lt (j : ℕ) {
     _ ≤ ‖iteratedDeriv j stirlingRemainder x‖ := abs_re_le_norm _
     _ < (j.factorial : ℝ) / (12 * x ^ (j + 1)) := hb
 
-/-- On `(0, ∞)` the Stirling remainder has strictly positive real part. -/
+/-- On $`(0, \infty)` the Stirling remainder has strictly positive real part. -/
 theorem stirlingRemainder_ofReal_re_pos {x : ℝ} (hx : 0 < x) :
     0 < (stirlingRemainder x).re := by
   simpa [iteratedDeriv_zero] using
     neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_pos 0 hx
 
-/-- On `(0, ∞)` the Stirling remainder satisfies `(stirlingRemainder x).re < 1 / (12 * x)`. -/
+/-- On $`(0, \infty)` the Stirling remainder satisfies
+{lean}`(stirlingRemainder x).re < 1 / (12 * x)`. -/
 theorem stirlingRemainder_ofReal_re_lt {x : ℝ} (hx : 0 < x) :
     (stirlingRemainder x).re < 1 / (12 * x) := by
   simpa [iteratedDeriv_zero] using
     neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_lt 0 hx
 
-/-- On `(0, ∞)`, `deriv stirlingRemainder` has strictly negative real part:
-`(deriv stirlingRemainder x).re < 0` for `0 < x`. -/
+/-- On $`(0, \infty)`, {lean}`deriv stirlingRemainder` has strictly negative real part:
+{lean}`(deriv stirlingRemainder x).re < 0` for $`0 < x`. -/
 theorem deriv_stirlingRemainder_ofReal_re_neg {x : ℝ} (hx : 0 < x) :
     (deriv stirlingRemainder x).re < 0 := by
   have h := neg_one_pow_mul_iteratedDeriv_stirlingRemainder_ofReal_re_pos 1 hx
@@ -156,9 +172,9 @@ namespace Complex
 
 open TauCeti
 
-/-- Stirling's formula with any fixed complex shift: `Γ(z + a)` is asymptotic to
-`√(2π) exp ((z + a - 1/2) log z - z)` as `z → ∞` in `|arg z| ≤ π - δ`, for `δ > 0`,
-with the principal logarithm. -/
+/-- Stirling's formula with any fixed complex shift: $`\Gamma(z + a)` is asymptotic to
+$`\sqrt{2\pi} \exp ((z + a - 1/2) \log z - z)` as $`z \to \infty` in $`|\arg z| \le \pi - \delta`,
+for $`\delta > 0`, with the principal logarithm. -/
 theorem isEquivalent_Gamma_add_cobounded_sector (a : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     (fun z => Gamma (z + a)) ~[cobounded ℂ ⊓ 𝓟 {z : ℂ | |arg z| ≤ π - δ}]
       fun z => (√(2 * π) : ℂ) * exp ((z + a - 1 / 2) * log z - z) := by
@@ -191,8 +207,8 @@ end Complex
 
 namespace Real
 
-/-- **Stirling's formula** for the real Gamma function with any fixed real shift `a`:
-`Γ(x + a) ∼ √(2π) x ^ (x + a - 1/2) e^{-x}` as `x → ∞`. -/
+/-- *Stirling's formula* for the real Gamma function with any fixed real shift {lean}`a`:
+$`\Gamma(x + a) \sim \sqrt{2\pi} x^{x + a - 1/2} e^{-x}` as $`x \to \infty`. -/
 theorem isEquivalent_Gamma_add_atTop (a : ℝ) :
     (fun x : ℝ => Gamma (x + a)) ~[atTop]
       fun x => √(2 * π) * x ^ (x + a - 1 / 2) * exp (-x) := by

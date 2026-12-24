@@ -6,51 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's four theta functions
 
-This file defines Jacobi's theta functions `θ₁(z|τ), …, θ₄(z|τ)` of a complex variable `z`, in the
-normalization of Whittaker–Watson and of the DLMF: with the nome `q = e^{iπτ}` and
-`q^α = e^{iαπτ}`,
+This file defines Jacobi's theta functions $`\theta_1(z|\tau), \ldots, \theta_4(z|\tau)` of a
+complex variable $`z`, in the normalization of Whittaker–Watson and of the DLMF: with the nome
+$`q = e^{i\pi\tau}` and $`q^{\alpha} = e^{i\alpha\pi\tau}`,
 
-  `θ₁(z|τ) = 2 ∑_{n≥0} (-1)ⁿ q^{(n+½)²} sin((2n + 1)z)`,
-  `θ₂(z|τ) = 2 ∑_{n≥0} q^{(n+½)²} cos((2n + 1)z)`,
-  `θ₃(z|τ) = 1 + 2 ∑_{n≥1} q^{n²} cos(2nz)`,
-  `θ₄(z|τ) = 1 + 2 ∑_{n≥1} (-1)ⁿ q^{n²} cos(2nz)`.
+  $`\theta_1(z|\tau) = 2 \sum_{n\ge0} (-1)^n q^{(n+\frac12)^2} \sin((2n + 1)z)`,
+  $`\theta_2(z|\tau) = 2 \sum_{n\ge0} q^{(n+\frac12)^2} \cos((2n + 1)z)`,
+  $`\theta_3(z|\tau) = 1 + 2 \sum_{n\ge1} q^{n^2} \cos(2nz)`,
+  $`\theta_4(z|\tau) = 1 + 2 \sum_{n\ge1} (-1)^n q^{n^2} \cos(2nz)`.
 
 They are defined as half-period translates of Mathlib's two-variable theta function
-`jacobiTheta₂ z τ = ∑_{n∈ℤ} e^{2πinz + πin²τ}`, rescaled by `z ↦ z/π`: with the multiplier
-`M(z|τ) = e^{iz + iπτ/4}` (`TauCeti.thetaMultiplier`),
+$`\operatorname{jacobiTheta}_2(z, \tau) = \sum_{n\in\mathbb{Z}} e^{2\pi i n z + \pi i n^2 \tau}`,
+rescaled by $`z \mapsto z/\pi`: with the multiplier $`M(z|\tau) = e^{iz + i\pi\tau/4}`
+({forward}`TauCeti.thetaMultiplier`),
 
-  `θ₃(z|τ) = jacobiTheta₂ (z/π) τ`, `θ₄(z|τ) = jacobiTheta₂ (z/π + 1/2) τ`,
-  `θ₂(z|τ) = M(z|τ) jacobiTheta₂ (z/π + τ/2) τ`,
-  `θ₁(z|τ) = -i M(z|τ) jacobiTheta₂ (z/π + 1/2 + τ/2) τ`.
+  $`\theta_3(z|\tau) = \operatorname{jacobiTheta}_2(z/\pi, \tau)`,
+  $`\theta_4(z|\tau) = \operatorname{jacobiTheta}_2(z/\pi + 1/2, \tau)`,
+  $`\theta_2(z|\tau) = M(z|\tau) \operatorname{jacobiTheta}_2(z/\pi + \tau/2, \tau)`,
+  $`\theta_1(z|\tau) = -i M(z|\tau) \operatorname{jacobiTheta}_2(z/\pi + 1/2 + \tau/2, \tau)`.
 
-For `τ.im ≤ 0` all four take the junk value `0` of `jacobiTheta₂`. The powers `q^α` are always
-`e^{iαπτ}`, never principal powers of `q`.
+For $`\operatorname{Im}(\tau) \le 0` all four take the junk value $`0` of {name}`jacobiTheta₂`. The
+powers $`q^{\alpha}` are always $`e^{i\alpha\pi\tau}`, never principal powers of $`q`.
 
 The series, holomorphy, parity and conjugation laws proved here are the basic API through which
 the classical identities between the four functions (quasi-periodicity, Riemann's theta formula,
-the product formula and the modular function `λ`) are reached.
+the product formula and the modular function $`\lambda`) are reached.
 
 ## Main results
 
-* `TauCeti.hasSum_int_jacobiThetaOne`, …, `TauCeti.hasSum_int_jacobiThetaFour`: the bilateral
-  Fourier series over `ℤ`, such as `θ₃(z|τ) = ∑_{n∈ℤ} q^{n²} e^{2inz}`.
-* `TauCeti.hasSum_jacobiThetaOne`, …, `TauCeti.hasSum_jacobiThetaFour`: the series over `ℕ`
-  displayed above (DLMF 20.2.1–20.2.4).
-* `TauCeti.differentiableOn_uncurry_jacobiThetaOne`, …: each `θⱼ` is holomorphic in `(z, τ)` on
-  `ℂ × {τ | 0 < τ.im}`, and `TauCeti.differentiable_jacobiThetaOne`, …: it is entire in `z`.
-* `TauCeti.jacobiThetaOne_neg`, …: `θ₁` is odd and `θ₂`, `θ₃`, `θ₄` are even in `z`.
-* `TauCeti.jacobiThetaOne_conj`, …: `θⱼ(conj z | -conj τ) = conj θⱼ(z|τ)`.
-* `TauCeti.jacobiThetaThree_zero`: the theta constant `θ₃(0|τ)` is Mathlib's `jacobiTheta τ`.
+* {forward}`TauCeti.hasSum_int_jacobiThetaOne`, …, {forward}`TauCeti.hasSum_int_jacobiThetaFour`:
+  the bilateral Fourier series over $`\mathbb{Z}`, such as
+  $`\theta_3(z|\tau) = \sum_{n\in\mathbb{Z}} q^{n^2} e^{2inz}`.
+* {forward}`TauCeti.hasSum_jacobiThetaOne`, …, {forward}`TauCeti.hasSum_jacobiThetaFour`: the series
+  over $`\mathbb{N}` displayed above (DLMF 20.2.1–20.2.4).
+* {forward}`TauCeti.differentiableOn_uncurry_jacobiThetaOne`, …: each $`\theta_j` is holomorphic in
+  $`(z, \tau)` on $`\mathbb{C} \times \{\tau \mid 0 < \operatorname{Im}(\tau)\}`, and
+  {forward}`TauCeti.differentiable_jacobiThetaOne`, …: it is entire in $`z`.
+* {forward}`TauCeti.jacobiThetaOne_neg`, …: $`\theta_1` is odd and $`\theta_2`, $`\theta_3`,
+  $`\theta_4` are even in $`z`.
+* {forward}`TauCeti.jacobiThetaOne_conj`, …:
+  $`\theta_j(\operatorname{conj} z \mid -\operatorname{conj} \tau) = \operatorname{conj} \theta_j(z|\tau)`.
+* {forward}`TauCeti.jacobiThetaThree_zero`: the theta constant $`\theta_3(0|\tau)` is Mathlib's
+  {forward_lean}`jacobiTheta τ`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §§21.1–21.11.
-* NIST *Digital Library of Mathematical Functions*, §§20.2 (20.2.1–20.2.4, 20.2.11–20.2.14).
-* E. M. Stein, R. Shakarchi, *Complex Analysis*, Ch. 10, Prop. 1.1.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §§21.1–21.11.
+* NIST _Digital Library of Mathematical Functions_, §§20.2 (20.2.1–20.2.4, 20.2.11–20.2.14).
+* E. M. Stein, R. Shakarchi, _Complex Analysis_, Ch. 10, Prop. 1.1.
 -/
 
 public section
@@ -62,40 +72,42 @@ namespace TauCeti
 
 /-! ### Definitions -/
 
-/-- The multiplier `M(z|τ) = e^{iz + iπτ/4}` relating `θ₁`, `θ₂` to half-period translates of
-`θ₃` (DLMF 20.2.10). -/
+/-- The multiplier $`M(z|\tau) = e^{iz + i\pi\tau/4}` relating $`\theta_1`, $`\theta_2` to
+half-period translates of $`\theta_3` (DLMF 20.2.10). -/
 noncomputable def thetaMultiplier (z τ : ℂ) : ℂ := cexp (I * z + π * I * τ / 4)
 
-/-- Jacobi's theta function `θ₃(z|τ) = ∑_{n∈ℤ} q^{n²} e^{2inz}`, `q = e^{iπτ}`, defined as
-`jacobiTheta₂ (z/π) τ`. It is `0` for `τ.im ≤ 0`. -/
+/-- Jacobi's theta function $`\theta_3(z|\tau) = \sum_{n\in\mathbb{Z}} q^{n^2} e^{2inz}`,
+$`q = e^{i\pi\tau}`, defined as {lean}`jacobiTheta₂ (z/π) τ`. It is $`0` for {lean}`τ.im ≤ 0`. -/
 noncomputable def jacobiThetaThree (z τ : ℂ) : ℂ := jacobiTheta₂ (z / π) τ
 
-/-- Jacobi's theta function `θ₄(z|τ) = ∑_{n∈ℤ} (-1)ⁿ q^{n²} e^{2inz}`, `q = e^{iπτ}`, the
-translate `θ₃(z + π/2|τ)`. It is `0` for `τ.im ≤ 0`. -/
+/-- Jacobi's theta function $`\theta_4(z|\tau) = \sum_{n\in\mathbb{Z}} (-1)^n q^{n^2} e^{2inz}`,
+$`q = e^{i\pi\tau}`, the translate $`\theta_3(z + \pi/2|\tau)`. It is $`0` for {lean}`τ.im ≤ 0`. -/
 noncomputable def jacobiThetaFour (z τ : ℂ) : ℂ := jacobiTheta₂ (z / π + 1 / 2) τ
 
-/-- Jacobi's theta function `θ₂(z|τ) = ∑_{n∈ℤ} q^{(n+½)²} e^{(2n+1)iz}`, with
-`q^{(n+½)²} = e^{iπτ(n+½)²}`; it is `e^{iz + iπτ/4} θ₃(z + πτ/2|τ)`. It is `0` for
-`τ.im ≤ 0`. -/
+/-- Jacobi's theta function
+$`\theta_2(z|\tau) = \sum_{n\in\mathbb{Z}} q^{(n+\frac12)^2} e^{(2n+1)iz}`, with
+$`q^{(n+\frac12)^2} = e^{i\pi\tau(n+\frac12)^2}`; it is
+$`e^{iz + i\pi\tau/4} \theta_3(z + \pi\tau/2|\tau)`. It is $`0` for {lean}`τ.im ≤ 0`. -/
 noncomputable def jacobiThetaTwo (z τ : ℂ) : ℂ :=
   thetaMultiplier z τ * jacobiTheta₂ (z / π + τ / 2) τ
 
-/-- Jacobi's theta function `θ₁(z|τ) = -i ∑_{n∈ℤ} (-1)ⁿ q^{(n+½)²} e^{(2n+1)iz}`, with
-`q^{(n+½)²} = e^{iπτ(n+½)²}`; it is `-i e^{iz + iπτ/4} θ₃(z + π/2 + πτ/2|τ)`. It is `0` for
-`τ.im ≤ 0`. -/
+/-- Jacobi's theta function
+$`\theta_1(z|\tau) = -i \sum_{n\in\mathbb{Z}} (-1)^n q^{(n+\frac12)^2} e^{(2n+1)iz}`, with
+$`q^{(n+\frac12)^2} = e^{i\pi\tau(n+\frac12)^2}`; it is
+$`-i e^{iz + i\pi\tau/4} \theta_3(z + \pi/2 + \pi\tau/2|\tau)`. It is $`0` for {lean}`τ.im ≤ 0`. -/
 noncomputable def jacobiThetaOne (z τ : ℂ) : ℂ :=
   -I * thetaMultiplier z τ * jacobiTheta₂ (z / π + 1 / 2 + τ / 2) τ
 
-/-- The defining formula of the multiplier `M(z|τ)`. -/
+/-- The defining formula of the multiplier $`M(z|\tau)`. -/
 theorem thetaMultiplier_def (z τ : ℂ) : thetaMultiplier z τ = cexp (I * z + π * I * τ / 4) := (rfl)
 
-/-- The multiplier `M(z|τ)` never vanishes. -/
+/-- The multiplier $`M(z|\tau)` never vanishes. -/
 @[simp]
 theorem thetaMultiplier_ne_zero (z τ : ℂ) : thetaMultiplier z τ ≠ 0 := by
   rw [thetaMultiplier_def]
   exact exp_ne_zero _
 
-/-- The product of two multipliers: `M(z|τ) M(w|τ) = e^{i(z + w) + iπτ/2}`. -/
+/-- The product of two multipliers: $`M(z|\tau) M(w|\tau) = e^{i(z + w) + i\pi\tau/2}`. -/
 theorem thetaMultiplier_mul_thetaMultiplier (z w τ : ℂ) :
     thetaMultiplier z τ * thetaMultiplier w τ = cexp (I * (z + w) + π * I * τ / 2) := by
   rw [thetaMultiplier_def, thetaMultiplier_def, ← exp_add]
@@ -103,7 +115,7 @@ theorem thetaMultiplier_mul_thetaMultiplier (z w τ : ℂ) :
   ring
 
 /-- The product of two multipliers depends only on the sum of their arguments: if
-`z + w = z′ + w′`, then `M(z|τ) M(w|τ) = M(z′|τ) M(w′|τ)`. -/
+$`z + w = z' + w'`, then $`M(z|\tau) M(w|\tau) = M(z'|\tau) M(w'|\tau)`. -/
 theorem thetaMultiplier_mul_thetaMultiplier_eq_of_add_eq {z w z' w' : ℂ} (h : z + w = z' + w')
     (τ : ℂ) :
     thetaMultiplier z τ * thetaMultiplier w τ = thetaMultiplier z' τ * thetaMultiplier w' τ := by
@@ -111,44 +123,44 @@ theorem thetaMultiplier_mul_thetaMultiplier_eq_of_add_eq {z w z' w' : ℂ} (h : 
   congr 1
   linear_combination I * h
 
-/-- The defining formula of `θ₃` through `jacobiTheta₂`. -/
+/-- The defining formula of $`\theta_3` through {name}`jacobiTheta₂`. -/
 theorem jacobiThetaThree_def (z τ : ℂ) :
     jacobiThetaThree z τ = jacobiTheta₂ (z / π) τ := (rfl)
 
-/-- The defining formula of `θ₄` through `jacobiTheta₂`. -/
+/-- The defining formula of $`\theta_4` through {name}`jacobiTheta₂`. -/
 theorem jacobiThetaFour_def (z τ : ℂ) :
     jacobiThetaFour z τ = jacobiTheta₂ (z / π + 1 / 2) τ := (rfl)
 
-/-- The defining formula of `θ₂` through `jacobiTheta₂`. -/
+/-- The defining formula of $`\theta_2` through {name}`jacobiTheta₂`. -/
 theorem jacobiThetaTwo_def (z τ : ℂ) :
     jacobiThetaTwo z τ = thetaMultiplier z τ * jacobiTheta₂ (z / π + τ / 2) τ := (rfl)
 
-/-- The defining formula of `θ₁` through `jacobiTheta₂`. -/
+/-- The defining formula of $`\theta_1` through {name}`jacobiTheta₂`. -/
 theorem jacobiThetaOne_def (z τ : ℂ) :
     jacobiThetaOne z τ =
       -I * thetaMultiplier z τ * jacobiTheta₂ (z / π + 1 / 2 + τ / 2) τ := (rfl)
 
-/-- The theta constant `θ₃(0|τ)` is Mathlib's one-variable `jacobiTheta τ`. -/
+/-- The theta constant $`\theta_3(0|\tau)` is Mathlib's one-variable {lean}`jacobiTheta τ`. -/
 theorem jacobiThetaThree_zero (τ : ℂ) : jacobiThetaThree 0 τ = jacobiTheta τ := by
   rw [jacobiThetaThree_def, zero_div, jacobiTheta_eq_jacobiTheta₂]
 
-/-- The junk value of `θ₁` off the upper half-plane. -/
+/-- The junk value of $`\theta_1` off the upper half-plane. -/
 theorem jacobiThetaOne_undef (z : ℂ) {τ : ℂ} (hτ : τ.im ≤ 0) : jacobiThetaOne z τ = 0 := by
   rw [jacobiThetaOne_def, jacobiTheta₂_undef _ hτ, mul_zero]
 
-/-- The junk value of `θ₂` off the upper half-plane. -/
+/-- The junk value of $`\theta_2` off the upper half-plane. -/
 theorem jacobiThetaTwo_undef (z : ℂ) {τ : ℂ} (hτ : τ.im ≤ 0) : jacobiThetaTwo z τ = 0 := by
   rw [jacobiThetaTwo_def, jacobiTheta₂_undef _ hτ, mul_zero]
 
-/-- The junk value of `θ₃` off the upper half-plane. -/
+/-- The junk value of $`\theta_3` off the upper half-plane. -/
 theorem jacobiThetaThree_undef (z : ℂ) {τ : ℂ} (hτ : τ.im ≤ 0) : jacobiThetaThree z τ = 0 :=
   jacobiTheta₂_undef _ hτ
 
-/-- The junk value of `θ₄` off the upper half-plane. -/
+/-- The junk value of $`\theta_4` off the upper half-plane. -/
 theorem jacobiThetaFour_undef (z : ℂ) {τ : ℂ} (hτ : τ.im ≤ 0) : jacobiThetaFour z τ = 0 :=
   jacobiTheta₂_undef _ hτ
 
-/-- A nonzero value of `θ₄(z|τ)` forces `τ` into the upper half-plane. -/
+/-- A nonzero value of $`\theta_4(z|\tau)` forces {lean}`τ` into the upper half-plane. -/
 theorem im_pos_of_jacobiThetaFour_ne_zero {z τ : ℂ} (h : jacobiThetaFour z τ ≠ 0) :
     0 < τ.im :=
   lt_of_not_ge fun hτ ↦ h (jacobiThetaFour_undef z hτ)
@@ -163,8 +175,9 @@ theorem hasSum_jacobiTheta₂_term_mul {u v τ : ℂ} (hτ : 0 < τ.im) :
     (summable_mul_of_summable_norm (summable_norm_iff.2 ((summable_jacobiTheta₂_term_iff u τ).2 hτ))
       (summable_norm_iff.2 ((summable_jacobiTheta₂_term_iff v τ).2 hτ)))
 
-/-- The bilateral Fourier series `θ₁(z|τ) = -i ∑_{n∈ℤ} (-1)ⁿ q^{(n+½)²} e^{(2n+1)iz}`, stated for
-`i θ₁(z|τ)` (Whittaker–Watson §21.11; DLMF 20.2.1). -/
+/-- The bilateral Fourier series
+$`\theta_1(z|\tau) = -i \sum_{n\in\mathbb{Z}} (-1)^n q^{(n+\frac12)^2} e^{(2n+1)iz}`, stated for
+$`i \theta_1(z|\tau)` (Whittaker–Watson §21.11; DLMF 20.2.1). -/
 theorem hasSum_int_jacobiThetaOne (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ (-1) ^ n * cexp (π * I * τ * (n + 1 / 2) ^ 2) *
       cexp ((2 * n + 1) * I * z)) (I * jacobiThetaOne z τ) := by
@@ -178,8 +191,9 @@ theorem hasSum_int_jacobiThetaOne (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   field_simp
   ring
 
-/-- The bilateral Fourier series `θ₂(z|τ) = ∑_{n∈ℤ} q^{(n+½)²} e^{(2n+1)iz}` (Whittaker–Watson
-§21.11; DLMF 20.2.2). -/
+/-- The bilateral Fourier series
+$`\theta_2(z|\tau) = \sum_{n\in\mathbb{Z}} q^{(n+\frac12)^2} e^{(2n+1)iz}` (Whittaker–Watson §21.11;
+DLMF 20.2.2). -/
 theorem hasSum_int_jacobiThetaTwo (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ cexp (π * I * τ * (n + 1 / 2) ^ 2) * cexp ((2 * n + 1) * I * z))
       (jacobiThetaTwo z τ) := by
@@ -190,8 +204,8 @@ theorem hasSum_int_jacobiThetaTwo (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   field_simp
   ring
 
-/-- The bilateral Fourier series `θ₃(z|τ) = ∑_{n∈ℤ} q^{n²} e^{2inz}` (Whittaker–Watson §21.11;
-DLMF 20.2.3). -/
+/-- The bilateral Fourier series $`\theta_3(z|\tau) = \sum_{n\in\mathbb{Z}} q^{n^2} e^{2inz}`
+(Whittaker–Watson §21.11; DLMF 20.2.3). -/
 theorem hasSum_int_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ cexp (π * I * τ * n ^ 2) * cexp (2 * n * I * z))
       (jacobiThetaThree z τ) := by
@@ -202,8 +216,8 @@ theorem hasSum_int_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   field_simp
   ring
 
-/-- The bilateral Fourier series `θ₄(z|τ) = ∑_{n∈ℤ} (-1)ⁿ q^{n²} e^{2inz}` (Whittaker–Watson
-§21.11; DLMF 20.2.4). -/
+/-- The bilateral Fourier series $`\theta_4(z|\tau) = \sum_{n\in\mathbb{Z}} (-1)^n q^{n^2} e^{2inz}`
+(Whittaker–Watson §21.11; DLMF 20.2.4). -/
 theorem hasSum_int_jacobiThetaFour (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ (-1) ^ n * cexp (π * I * τ * n ^ 2) * cexp (2 * n * I * z))
       (jacobiThetaFour z τ) := by
@@ -214,10 +228,10 @@ theorem hasSum_int_jacobiThetaFour (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   field_simp
   ring
 
-/-! ### The Fourier series over `ℕ` -/
+/-! ### The Fourier series over $`\mathbb{N}` -/
 
-/-- The bilateral terms of `θ₁`, `θ₂` of index `n` and `-(n+1)` pair to
-`q^{(n+½)²} e^{±(2n+1)iz}`. -/
+/-- The bilateral terms of $`\theta_1`, $`\theta_2` of index {lean}`n` and $`-(n+1)` pair to
+$`q^{(n+\frac12)^2} e^{\pm(2n+1)iz}`. -/
 private lemma cexp_odd_index (n : ℕ) (z τ : ℂ) :
     cexp ((2 * ((n : ℤ) : ℂ) + 1) * I * z) = cexp ((2 * n + 1) * z * I) ∧
     cexp ((2 * ((-((n : ℤ) + 1) : ℤ) : ℂ) + 1) * I * z) = cexp (-((2 * n + 1) * z) * I) ∧
@@ -225,8 +239,8 @@ private lemma cexp_odd_index (n : ℕ) (z τ : ℂ) :
       cexp (π * I * τ * ((n : ℂ) + 1 / 2) ^ 2) := by
   refine ⟨?_, ?_, ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
-/-- The bilateral terms of `θ₃`, `θ₄` of index `n+1` and `-(n+1)` pair to
-`q^{(n+1)²} e^{±2(n+1)iz}`. -/
+/-- The bilateral terms of $`\theta_3`, $`\theta_4` of index $`n+1` and $`-(n+1)` pair to
+$`q^{(n+1)^2} e^{\pm2(n+1)iz}`. -/
 private lemma cexp_even_index (n : ℕ) (z τ : ℂ) :
     cexp (2 * (((n + 1 : ℕ) : ℤ) : ℂ) * I * z) = cexp (2 * ((n : ℂ) + 1) * z * I) ∧
     cexp (2 * ((-((n + 1 : ℕ) : ℤ) : ℤ) : ℂ) * I * z) = cexp (-(2 * ((n : ℂ) + 1) * z) * I) ∧
@@ -234,8 +248,8 @@ private lemma cexp_even_index (n : ℕ) (z τ : ℂ) :
       cexp (π * I * τ * ((n : ℂ) + 1) ^ 2) := by
   refine ⟨?_, ?_, ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
-/-- The Fourier series `θ₁(z|τ) = 2 ∑_{n≥0} (-1)ⁿ q^{(n+½)²} sin((2n + 1)z)` (Whittaker–Watson
-§21.11; DLMF 20.2.1). -/
+/-- The Fourier series $`\theta_1(z|\tau) = 2 \sum_{n\ge0} (-1)^n q^{(n+\frac12)^2} \sin((2n + 1)z)`
+(Whittaker–Watson §21.11; DLMF 20.2.1). -/
 theorem hasSum_jacobiThetaOne (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 2 * (-1) ^ n * cexp (π * I * τ * ((n : ℂ) + 1 / 2) ^ 2) *
       Complex.sin ((2 * n + 1) * z)) (jacobiThetaOne z τ) := by
@@ -247,8 +261,8 @@ theorem hasSum_jacobiThetaOne (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     zpow_natCast, Int.cast_natCast]
   linear_combination (-1) ^ n * cexp (π * I * τ * ((n : ℂ) + 1 / 2) ^ 2) * two_sin ((2 * n + 1) * z)
 
-/-- The Fourier series `θ₂(z|τ) = 2 ∑_{n≥0} q^{(n+½)²} cos((2n + 1)z)` (Whittaker–Watson §21.11;
-DLMF 20.2.2). -/
+/-- The Fourier series $`\theta_2(z|\tau) = 2 \sum_{n\ge0} q^{(n+\frac12)^2} \cos((2n + 1)z)`
+(Whittaker–Watson §21.11; DLMF 20.2.2). -/
 theorem hasSum_jacobiThetaTwo (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 2 * cexp (π * I * τ * ((n : ℂ) + 1 / 2) ^ 2) *
       Complex.cos ((2 * n + 1) * z)) (jacobiThetaTwo z τ) := by
@@ -257,8 +271,8 @@ theorem hasSum_jacobiThetaTwo (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   rw [e₁, e₂, e₃, Int.cast_natCast]
   linear_combination cexp (π * I * τ * ((n : ℂ) + 1 / 2) ^ 2) * two_cos ((2 * n + 1) * z)
 
-/-- The Fourier series `θ₃(z|τ) = 1 + 2 ∑_{n≥1} q^{n²} cos(2nz)` (Whittaker–Watson §21.11;
-DLMF 20.2.3). -/
+/-- The Fourier series $`\theta_3(z|\tau) = 1 + 2 \sum_{n\ge1} q^{n^2} \cos(2nz)` (Whittaker–Watson
+§21.11; DLMF 20.2.3). -/
 theorem hasSum_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 2 * cexp (π * I * τ * ((n : ℂ) + 1) ^ 2) *
       Complex.cos (2 * ((n : ℂ) + 1) * z)) (jacobiThetaThree z τ - 1) := by
@@ -271,8 +285,8 @@ theorem hasSum_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     linear_combination cexp (π * I * τ * ((n : ℂ) + 1) ^ 2) * two_cos (2 * ((n : ℂ) + 1) * z)
   · simp
 
-/-- The Fourier series `θ₄(z|τ) = 1 + 2 ∑_{n≥1} (-1)ⁿ q^{n²} cos(2nz)` (Whittaker–Watson §21.11;
-DLMF 20.2.4). -/
+/-- The Fourier series $`\theta_4(z|\tau) = 1 + 2 \sum_{n\ge1} (-1)^n q^{n^2} \cos(2nz)`
+(Whittaker–Watson §21.11; DLMF 20.2.4). -/
 theorem hasSum_jacobiThetaFour (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℕ ↦ 2 * (-1) ^ (n + 1) * cexp (π * I * τ * ((n : ℂ) + 1) ^ 2) *
       Complex.cos (2 * ((n : ℂ) + 1) * z)) (jacobiThetaFour z τ - 1) := by
@@ -288,7 +302,8 @@ theorem hasSum_jacobiThetaFour (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
 
 /-! ### Holomorphy -/
 
-/-- `θ₁(z|τ)` is holomorphic in `(z, τ)` on `ℂ × {τ | 0 < τ.im}`. -/
+/-- $`\theta_1(z|\tau)` is holomorphic in $`(z, \tau)` on
+$`\mathbb{C} \times \{\tau \mid 0 < \operatorname{Im}(\tau)\}`. -/
 theorem differentiableOn_uncurry_jacobiThetaOne :
     DifferentiableOn ℂ (Function.uncurry jacobiThetaOne) {p : ℂ × ℂ | 0 < p.2.im} := by
   refine fun p hp ↦ DifferentiableAt.differentiableWithinAt ?_
@@ -297,7 +312,8 @@ theorem differentiableOn_uncurry_jacobiThetaOne :
     ((hasFDerivAt_jacobiTheta₂ _ hp).differentiableAt.comp
       (f := fun q : ℂ × ℂ ↦ (q.1 / π + 1 / 2 + q.2 / 2, q.2)) p (by fun_prop))
 
-/-- `θ₂(z|τ)` is holomorphic in `(z, τ)` on `ℂ × {τ | 0 < τ.im}`. -/
+/-- $`\theta_2(z|\tau)` is holomorphic in $`(z, \tau)` on
+$`\mathbb{C} \times \{\tau \mid 0 < \operatorname{Im}(\tau)\}`. -/
 theorem differentiableOn_uncurry_jacobiThetaTwo :
     DifferentiableOn ℂ (Function.uncurry jacobiThetaTwo) {p : ℂ × ℂ | 0 < p.2.im} := by
   refine fun p hp ↦ DifferentiableAt.differentiableWithinAt ?_
@@ -306,7 +322,8 @@ theorem differentiableOn_uncurry_jacobiThetaTwo :
     ((hasFDerivAt_jacobiTheta₂ _ hp).differentiableAt.comp
       (f := fun q : ℂ × ℂ ↦ (q.1 / π + q.2 / 2, q.2)) p (by fun_prop))
 
-/-- `θ₃(z|τ)` is holomorphic in `(z, τ)` on `ℂ × {τ | 0 < τ.im}`. -/
+/-- $`\theta_3(z|\tau)` is holomorphic in $`(z, \tau)` on
+$`\mathbb{C} \times \{\tau \mid 0 < \operatorname{Im}(\tau)\}`. -/
 theorem differentiableOn_uncurry_jacobiThetaThree :
     DifferentiableOn ℂ (Function.uncurry jacobiThetaThree) {p : ℂ × ℂ | 0 < p.2.im} := by
   refine fun p hp ↦ DifferentiableAt.differentiableWithinAt ?_
@@ -314,7 +331,8 @@ theorem differentiableOn_uncurry_jacobiThetaThree :
   exact (hasFDerivAt_jacobiTheta₂ _ hp).differentiableAt.comp
     (f := fun q : ℂ × ℂ ↦ (q.1 / π, q.2)) p (by fun_prop)
 
-/-- `θ₄(z|τ)` is holomorphic in `(z, τ)` on `ℂ × {τ | 0 < τ.im}`. -/
+/-- $`\theta_4(z|\tau)` is holomorphic in $`(z, \tau)` on
+$`\mathbb{C} \times \{\tau \mid 0 < \operatorname{Im}(\tau)\}`. -/
 theorem differentiableOn_uncurry_jacobiThetaFour :
     DifferentiableOn ℂ (Function.uncurry jacobiThetaFour) {p : ℂ × ℂ | 0 < p.2.im} := by
   refine fun p hp ↦ DifferentiableAt.differentiableWithinAt ?_
@@ -322,27 +340,27 @@ theorem differentiableOn_uncurry_jacobiThetaFour :
   exact (hasFDerivAt_jacobiTheta₂ _ hp).differentiableAt.comp
     (f := fun q : ℂ × ℂ ↦ (q.1 / π + 1 / 2, q.2)) p (by fun_prop)
 
-/-- `θ₁(·|τ)` is entire for `0 < τ.im`. -/
+/-- $`\theta_1(\cdot|\tau)` is entire for {lean}`0 < τ.im`. -/
 theorem differentiable_jacobiThetaOne {τ : ℂ} (hτ : 0 < τ.im) :
     Differentiable ℂ (jacobiThetaOne · τ) := by
   simp only [jacobiThetaOne_def, thetaMultiplier_def]
   exact fun z ↦ (by fun_prop : DifferentiableAt ℂ _ z).mul
     ((differentiableAt_jacobiTheta₂_fst _ hτ).comp z (by fun_prop))
 
-/-- `θ₂(·|τ)` is entire for `0 < τ.im`. -/
+/-- $`\theta_2(\cdot|\tau)` is entire for {lean}`0 < τ.im`. -/
 theorem differentiable_jacobiThetaTwo {τ : ℂ} (hτ : 0 < τ.im) :
     Differentiable ℂ (jacobiThetaTwo · τ) := by
   simp only [jacobiThetaTwo_def, thetaMultiplier_def]
   exact fun z ↦ (by fun_prop : DifferentiableAt ℂ _ z).mul
     ((differentiableAt_jacobiTheta₂_fst _ hτ).comp z (by fun_prop))
 
-/-- `θ₃(·|τ)` is entire for `0 < τ.im`. -/
+/-- $`\theta_3(\cdot|\tau)` is entire for {lean}`0 < τ.im`. -/
 theorem differentiable_jacobiThetaThree {τ : ℂ} (hτ : 0 < τ.im) :
     Differentiable ℂ (jacobiThetaThree · τ) := by
   simp only [jacobiThetaThree_def]
   exact fun z ↦ (differentiableAt_jacobiTheta₂_fst _ hτ).comp z (by fun_prop)
 
-/-- `θ₄(·|τ)` is entire for `0 < τ.im`. -/
+/-- $`\theta_4(\cdot|\tau)` is entire for {lean}`0 < τ.im`. -/
 theorem differentiable_jacobiThetaFour {τ : ℂ} (hτ : 0 < τ.im) :
     Differentiable ℂ (jacobiThetaFour · τ) := by
   simp only [jacobiThetaFour_def]
@@ -350,7 +368,7 @@ theorem differentiable_jacobiThetaFour {τ : ℂ} (hτ : 0 < τ.im) :
 
 /-! ### Parity -/
 
-/-- `θ₁` is odd in `z`. -/
+/-- $`\theta_1` is odd in {lean}`z`. -/
 @[simp]
 theorem jacobiThetaOne_neg (z τ : ℂ) : jacobiThetaOne (-z) τ = -jacobiThetaOne z τ := by
   have hw : z / π + 1 / 2 + τ / 2 = -(-z / π + 1 / 2 + τ / 2) + 1 + τ := by ring
@@ -366,12 +384,12 @@ theorem jacobiThetaOne_neg (z τ : ℂ) : jacobiThetaOne (-z) τ = -jacobiThetaO
     jacobiTheta₂_add_left', jacobiTheta₂_add_left, jacobiTheta₂_neg_left]
   linear_combination (-I * jacobiTheta₂ (-z / π + 1 / 2 + τ / 2) τ) * hM
 
-/-- `θ₁` vanishes at `z = 0`. -/
+/-- $`\theta_1` vanishes at $`z = 0`. -/
 @[simp]
 theorem jacobiThetaOne_zero (τ : ℂ) : jacobiThetaOne 0 τ = 0 := by
   simpa [CharZero.eq_neg_self_iff] using jacobiThetaOne_neg 0 τ
 
-/-- `θ₂` is even in `z`. -/
+/-- $`\theta_2` is even in {lean}`z`. -/
 @[simp]
 theorem jacobiThetaTwo_neg (z τ : ℂ) : jacobiThetaTwo (-z) τ = jacobiThetaTwo z τ := by
   have hw : z / π + τ / 2 = -(-z / π + τ / 2) + τ := by ring
@@ -381,12 +399,12 @@ theorem jacobiThetaTwo_neg (z τ : ℂ) : jacobiThetaTwo (-z) τ = jacobiThetaTw
   field_simp
   ring
 
-/-- `θ₃` is even in `z`. -/
+/-- $`\theta_3` is even in {lean}`z`. -/
 @[simp]
 theorem jacobiThetaThree_neg (z τ : ℂ) : jacobiThetaThree (-z) τ = jacobiThetaThree z τ := by
   rw [jacobiThetaThree_def, jacobiThetaThree_def, neg_div, jacobiTheta₂_neg_left]
 
-/-- `θ₄` is even in `z`. -/
+/-- $`\theta_4` is even in {lean}`z`. -/
 @[simp]
 theorem jacobiThetaFour_neg (z τ : ℂ) : jacobiThetaFour (-z) τ = jacobiThetaFour z τ := by
   have hw : z / π + 1 / 2 = -(-z / π + 1 / 2) + 1 := by ring
@@ -394,7 +412,7 @@ theorem jacobiThetaFour_neg (z τ : ℂ) : jacobiThetaFour (-z) τ = jacobiTheta
 
 /-! ### Conjugation -/
 
-/-- `conj M(z|τ) = M(-conj z | -conj τ)`. -/
+/-- $`\operatorname{conj} M(z|\tau) = M(-\operatorname{conj} z \mid -\operatorname{conj} \tau)`. -/
 theorem thetaMultiplier_conj (z τ : ℂ) :
     conj (thetaMultiplier z τ) = thetaMultiplier (-conj z) (-conj τ) := by
   rw [thetaMultiplier_def, thetaMultiplier_def, ← exp_conj]
@@ -402,7 +420,9 @@ theorem thetaMultiplier_conj (z τ : ℂ) :
   simp only [map_add, map_mul, map_div₀, conj_I, conj_ofReal, map_ofNat]
   ring
 
-/-- `θ₁(conj z | -conj τ) = conj θ₁(z|τ)`. -/
+/--
+$`\theta_1(\operatorname{conj} z \mid -\operatorname{conj} \tau) = \operatorname{conj} \theta_1(z|\tau)`.
+-/
 theorem jacobiThetaOne_conj (z τ : ℂ) :
     jacobiThetaOne (conj z) (-conj τ) = conj (jacobiThetaOne z τ) := by
   have hw : conj (z / π + 1 / 2 + τ / 2) = -(-conj z / π + 1 / 2 + -conj τ / 2) + 1 := by
@@ -413,7 +433,9 @@ theorem jacobiThetaOne_conj (z τ : ℂ) :
     jacobiTheta₂_neg_left, thetaMultiplier_conj, map_neg, conj_I]
   ring
 
-/-- `θ₂(conj z | -conj τ) = conj θ₂(z|τ)`. -/
+/--
+$`\theta_2(\operatorname{conj} z \mid -\operatorname{conj} \tau) = \operatorname{conj} \theta_2(z|\tau)`.
+-/
 theorem jacobiThetaTwo_conj (z τ : ℂ) :
     jacobiThetaTwo (conj z) (-conj τ) = conj (jacobiThetaTwo z τ) := by
   have hw : conj (z / π + τ / 2) = -(-conj z / π + -conj τ / 2) := by
@@ -422,12 +444,16 @@ theorem jacobiThetaTwo_conj (z τ : ℂ) :
   rw [← jacobiThetaTwo_neg, jacobiThetaTwo_def, jacobiThetaTwo_def, map_mul, jacobiTheta₂_conj, hw,
     jacobiTheta₂_neg_left, thetaMultiplier_conj]
 
-/-- `θ₃(conj z | -conj τ) = conj θ₃(z|τ)`. -/
+/--
+$`\theta_3(\operatorname{conj} z \mid -\operatorname{conj} \tau) = \operatorname{conj} \theta_3(z|\tau)`.
+-/
 theorem jacobiThetaThree_conj (z τ : ℂ) :
     jacobiThetaThree (conj z) (-conj τ) = conj (jacobiThetaThree z τ) := by
   rw [jacobiThetaThree_def, jacobiThetaThree_def, jacobiTheta₂_conj, map_div₀, conj_ofReal]
 
-/-- `θ₄(conj z | -conj τ) = conj θ₄(z|τ)`. -/
+/--
+$`\theta_4(\operatorname{conj} z \mid -\operatorname{conj} \tau) = \operatorname{conj} \theta_4(z|\tau)`.
+-/
 theorem jacobiThetaFour_conj (z τ : ℂ) :
     jacobiThetaFour (conj z) (-conj τ) = conj (jacobiThetaFour z τ) := by
   rw [jacobiThetaFour_def, jacobiThetaFour_def, jacobiTheta₂_conj]

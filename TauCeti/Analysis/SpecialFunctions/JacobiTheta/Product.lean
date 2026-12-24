@@ -16,74 +16,90 @@ import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Analysis.SpecialFunctions.JacobiTripleProduct
 import TauCeti.Data.Int.MulPred
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula and the zeros of Jacobi's theta functions
 
-Jacobi's triple product identity (`TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`) writes each of
-the four theta functions `θ₁(z|τ), …, θ₄(z|τ)` as an elementary factor times the theta product
-`θ_Q(w) = (1 - w) ∏_{n ≥ 1} (1 - Qⁿ w) (1 - Qⁿ w⁻¹)` (`TauCeti.qTheta`) and the Euler function
-`∏_{n ≥ 1} (1 - Qⁿ)`, where `Q = q² = e^{2iπτ}` and `q = e^{iπτ}`:
+Jacobi's triple product identity ({name}`TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`) writes each
+of the four theta functions $`\theta_1(z|\tau), \ldots, \theta_4(z|\tau)` as an elementary factor
+times the theta product $`\theta_Q(w) = (1 - w) \prod_{n \ge 1} (1 - Q^n w) (1 - Q^n w^{-1})`
+({name}`TauCeti.qTheta`) and the Euler function $`\prod_{n \ge 1} (1 - Q^n)`, where
+$`Q = q^2 = e^{2i\pi\tau}` and $`q = e^{i\pi\tau}`:
 
-  `θ₁(z|τ) = i e^{iπτ/4 - iz} θ_Q(e^{2iz}) ∏ (1 - Qⁿ)`,
-  `θ₂(z|τ) = e^{iπτ/4 - iz} θ_Q(-e^{2iz}) ∏ (1 - Qⁿ)`,
-  `θ₃(z|τ) = θ_Q(-q e^{2iz}) ∏ (1 - Qⁿ)`,
-  `θ₄(z|τ) = θ_Q(q e^{2iz}) ∏ (1 - Qⁿ)`.
+  $`\theta_1(z|\tau) = i e^{i\pi\tau/4 - iz} \theta_Q(e^{2iz}) \prod (1 - Q^n)`,
+  $`\theta_2(z|\tau) = e^{i\pi\tau/4 - iz} \theta_Q(-e^{2iz}) \prod (1 - Q^n)`,
+  $`\theta_3(z|\tau) = \theta_Q(-q e^{2iz}) \prod (1 - Q^n)`,
+  $`\theta_4(z|\tau) = \theta_Q(q e^{2iz}) \prod (1 - Q^n)`.
 
-For `θ₃` and `θ₄` this is the product formula in Jacobi's form,
-`θ₃(z|τ) = ∏_{n ≥ 1} (1 - q^{2n}) (1 + q^{2n-1} e^{2iz}) (1 + q^{2n-1} e^{-2iz})`
-(DLMF 20.5.3 with `2 cos 2z = e^{2iz} + e^{-2iz}`), as an unconditionally convergent product.
+For $`\theta_3` and $`\theta_4` this is the product formula in Jacobi's form,
+$`\theta_3(z|\tau) = \prod_{n \ge 1} (1 - q^{2n}) (1 + q^{2n-1} e^{2iz}) (1 + q^{2n-1} e^{-2iz})`
+(DLMF 20.5.3 with $`2 \cos 2z = e^{2iz} + e^{-2iz}`), as an unconditionally convergent product.
 
-Since `θ_Q(w)` vanishes exactly at the integral powers of `Q` (`TauCeti.qTheta_eq_zero_iff`) and
-the Euler function never vanishes, the zeros of the four functions are the translates of the
-lattice `(ℤ + ℤτ)π` by the half periods: for `0 < τ.im`, `θ₁(z|τ) = 0` iff `z = (m + nτ)π`,
-`θ₂(z|τ) = 0` iff `z = (m + ½ + nτ)π`, `θ₃(z|τ) = 0` iff `z = (m + ½ + (n + ½)τ)π` and
-`θ₄(z|τ) = 0` iff `z = (m + (n + ½)τ)π`, for integers `m` and `n`. In particular the theta
-constants `θ₂(0|τ)`, `θ₃(0|τ)`, `θ₄(0|τ)` do not vanish. The derivative of the theta product at
-`w = 1` gives `θ₁′(0|τ) = 2 q^{1/4} ∏_{n ≥ 1} (1 - q^{2n})³` with `q^{1/4} = e^{iπτ/4}`
+Since $`\theta_Q(w)` vanishes exactly at the integral powers of $`Q`
+({name}`TauCeti.qTheta_eq_zero_iff`) and the Euler function never vanishes, the zeros of the four
+functions are the translates of the lattice $`(\mathbb{Z} + \mathbb{Z}\tau)\pi` by the half periods:
+for {forward_lean (ns := TauCeti)}`0 < (τ : ℂ).im`, $`\theta_1(z|\tau) = 0` iff
+$`z = (m + n\tau)\pi`, $`\theta_2(z|\tau) = 0` iff $`z = (m + \tfrac{1}{2} + n\tau)\pi`,
+$`\theta_3(z|\tau) = 0` iff $`z = (m + \tfrac{1}{2} + (n + \tfrac{1}{2})\tau)\pi` and
+$`\theta_4(z|\tau) = 0` iff $`z = (m + (n + \tfrac{1}{2})\tau)\pi`, for integers $`m` and $`n`. In
+particular the theta constants $`\theta_2(0|\tau)`, $`\theta_3(0|\tau)`, $`\theta_4(0|\tau)` do not
+vanish. The derivative of the theta product at $`w = 1` gives
+$`\theta_1'(0|\tau) = 2 q^{1/4} \prod_{n \ge 1} (1 - q^{2n})^3` with $`q^{1/4} = e^{i\pi\tau/4}`
 (DLMF 20.4.2 with 20.5.1), which does not vanish either; with the quasi-periodicity of the four
 functions, every zero is simple.
 
 These are the facts that make quotients of theta functions, such as the Jacobi elliptic functions
-`sn = θ₃(0)θ₁(z)/(θ₂(0)θ₄(z))`, meromorphic functions in lowest terms: the four lattices of zeros
-are pairwise disjoint, and the normalizing constants can be divided by.
+$`sn = \theta_3(0)\theta_1(z)/(\theta_2(0)\theta_4(z))`, meromorphic functions in lowest terms: the
+four lattices of zeros are pairwise disjoint, and the normalizing constants can be divided by.
 
 ## Main results
 
-* `TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`, …, `TauCeti.jacobiThetaFour_eq_qTheta_mul_tprod`:
-  the four functions through the theta product.
-* `TauCeti.hasProd_jacobiThetaThree`, `TauCeti.hasProd_jacobiThetaFour`: Jacobi's product formula
-  for `θ₃` and `θ₄` as `HasProd`.
-* `TauCeti.hasProdLocallyUniformlyOn_cos`: locally uniform convergence of the cosine product.
-* `TauCeti.jacobiThetaOne_eq_mul_sin_mul_tprod_cos`,
-  `TauCeti.jacobiThetaTwo_eq_mul_cos_mul_tprod_cos`,
-  `TauCeti.jacobiThetaThree_eq_mul_tprod_cos`, `TauCeti.jacobiThetaFour_eq_mul_tprod_cos`:
-  the cosine products of the four theta functions (DLMF 20.5.1–20.5.4), with
-  `q^{1/4} = e^{iπτ/4}`.
-* `TauCeti.jacobiThetaOne_eq_zero_iff`, …, `TauCeti.jacobiThetaFour_eq_zero_iff`: the zeros.
-* `TauCeti.jacobiThetaTwo_zero_ne_zero`, `TauCeti.jacobiThetaThree_zero_ne_zero`,
-  `TauCeti.jacobiThetaFour_zero_ne_zero`: the theta constants do not vanish.
-* `TauCeti.jacobiThetaTwo_zero_eq_mul_tprod`, `TauCeti.jacobiThetaFour_zero_eq_tprod`: the
-  products for `θ₂(0|τ)` and `θ₄(0|τ)`; the one for `θ₃(0|τ) = jacobiTheta τ` is
-  `TauCeti.jacobiTheta_eq_tprod`.
-* `TauCeti.hasDerivAt_jacobiThetaOne_zero`, `TauCeti.deriv_jacobiThetaOne_zero_ne_zero`:
-  `θ₁′(0|τ) = 2 e^{iπτ/4} ∏_{n ≥ 1} (1 - q^{2n})³ ≠ 0`.
-* `TauCeti.deriv_jacobiThetaOne_zero`: Jacobi’s identity `θ₁′(0|τ) = θ₂(0|τ) θ₃(0|τ) θ₄(0|τ)`.
-* `TauCeti.deriv_jacobiThetaOne_ne_zero_of_eq_zero`, …,
-  `TauCeti.deriv_jacobiThetaFour_ne_zero_of_eq_zero`: every zero of the four functions is simple.
+* {forward}`TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`, …,
+  {forward}`TauCeti.jacobiThetaFour_eq_qTheta_mul_tprod`: the four functions through the theta
+  product.
+* {forward}`TauCeti.hasProd_jacobiThetaThree`, {forward}`TauCeti.hasProd_jacobiThetaFour`: Jacobi's
+  product formula for $`\theta_3` and $`\theta_4` as {name}`HasProd`.
+* {forward}`TauCeti.hasProdLocallyUniformlyOn_cos`: locally uniform convergence of the cosine
+  product.
+* {forward}`TauCeti.jacobiThetaOne_eq_mul_sin_mul_tprod_cos`,
+  {forward}`TauCeti.jacobiThetaTwo_eq_mul_cos_mul_tprod_cos`,
+  {forward}`TauCeti.jacobiThetaThree_eq_mul_tprod_cos`,
+  {forward}`TauCeti.jacobiThetaFour_eq_mul_tprod_cos`: the cosine products of the four theta
+  functions (DLMF 20.5.1–20.5.4), with $`q^{1/4} = e^{i\pi\tau/4}`.
+* {forward}`TauCeti.jacobiThetaOne_eq_zero_iff`, …, {forward}`TauCeti.jacobiThetaFour_eq_zero_iff`:
+  the zeros.
+* {forward}`TauCeti.jacobiThetaTwo_zero_ne_zero`, {forward}`TauCeti.jacobiThetaThree_zero_ne_zero`,
+  {forward}`TauCeti.jacobiThetaFour_zero_ne_zero`: the theta constants do not vanish.
+* {forward}`TauCeti.jacobiThetaTwo_zero_eq_mul_tprod`,
+  {forward}`TauCeti.jacobiThetaFour_zero_eq_tprod`: the products for $`\theta_2(0|\tau)` and
+  $`\theta_4(0|\tau)`; the one for $`\theta_3(0|\tau) = \operatorname{jacobiTheta}(\tau)` is
+  {name}`TauCeti.jacobiTheta_eq_tprod`.
+* {forward}`TauCeti.hasDerivAt_jacobiThetaOne_zero`,
+  {forward}`TauCeti.deriv_jacobiThetaOne_zero_ne_zero`:
+  $`\theta_1'(0|\tau) = 2 e^{i\pi\tau/4} \prod_{n \ge 1} (1 - q^{2n})^3 \ne 0`.
+* {forward}`TauCeti.deriv_jacobiThetaOne_zero`: Jacobi’s identity
+  $`\theta_1'(0|\tau) = \theta_2(0|\tau) \theta_3(0|\tau) \theta_4(0|\tau)`.
+* {forward}`TauCeti.deriv_jacobiThetaOne_ne_zero_of_eq_zero`, …,
+  {forward}`TauCeti.deriv_jacobiThetaFour_ne_zero_of_eq_zero`: every zero of the four functions is
+  simple.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §§21.12 and 21.3,
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §§21.12 and 21.3,
   pp. 465–470.
-* K. Chandrasekharan, *Elliptic Functions*, Grundlehren 281, Springer, 1985, Ch. V, Thm. 6, p. 69,
+* K. Chandrasekharan, _Elliptic Functions_, Grundlehren 281, Springer, 1985, Ch. V, Thm. 6, p. 69,
   and (3.13), p. 66.
-* E. M. Stein, R. Shakarchi, *Complex Analysis*, Ch. 10, Thm. 1.3.
-* NIST *Digital Library of Mathematical Functions*, §§20.2(iv), 20.4 and 20.5(i).
+* E. M. Stein, R. Shakarchi, _Complex Analysis_, Ch. 10, Thm. 1.3.
+* NIST _Digital Library of Mathematical Functions_, §§20.2(iv), 20.4 and 20.5(i).
 
-The cosine-product proofs are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), `DLMF/Theta/Products/InfiniteProducts.lean` and
-`DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean`.
+The cosine-product proofs are adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`),
+[DLMF/Theta/Products/InfiniteProducts.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Theta/Products/InfiniteProducts.lean)
+and
+[DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean).
 -/
 
 public section
@@ -95,7 +111,8 @@ namespace TauCeti
 
 /-! ### The theta functions through the theta product -/
 
-/-- The triple product identity for the series `∑_{k ∈ ℤ} q^{k²} e^{kx}`, `q = e^{iπτ}`. -/
+/-- The triple product identity for the series $`\sum_{k \in \mathbb{Z}} q^{k^2} e^{kx}`,
+$`q = e^{i\pi\tau}`. -/
 private theorem hasSum_cexp_mul_sq_add_mul (x : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun k : ℤ ↦ cexp (π * I * τ * k ^ 2 + k * x))
       (qTheta (cexp (2 * π * I * τ)) (-cexp (π * I * τ + x)) *
@@ -111,9 +128,9 @@ private theorem hasSum_cexp_mul_sq_add_mul (x : ℂ) {τ : ℂ} (hτ : 0 < τ.im
     ← exp_add, ← exp_add, exp_eq_exp_iff_exists_int]
   exact ⟨-k, by push_cast; linear_combination (-(π * I * τ)) * hm⟩
 
-/-- **Jacobi's triple product for `θ₃`**: for `0 < τ.im`, with `q = e^{iπτ}` and `Q = q²`,
-`θ₃(z|τ) = θ_Q(-q e^{2iz}) ∏_{n ≥ 1} (1 - Qⁿ)`, where `θ_Q` is the theta product
-`TauCeti.qTheta`. -/
+/-- *Jacobi's triple product for $`\theta_3`*: for {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}` and
+$`Q = q^2`, $`\theta_3(z|\tau) = \theta_Q(-q e^{2iz}) \prod_{n \ge 1} (1 - Q^n)`, where $`\theta_Q`
+is the theta product {name}`TauCeti.qTheta`. -/
 theorem jacobiThetaThree_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaThree z τ = qTheta (cexp (2 * π * I * τ)) (-cexp (π * I * τ + 2 * I * z)) *
       ∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1)) :=
@@ -122,9 +139,9 @@ theorem jacobiThetaThree_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.
       rw [← exp_add]
       ring_nf
 
-/-- **Jacobi's triple product for `θ₄`**: for `0 < τ.im`, with `q = e^{iπτ}` and `Q = q²`,
-`θ₄(z|τ) = θ_Q(q e^{2iz}) ∏_{n ≥ 1} (1 - Qⁿ)`, where `θ_Q` is the theta product
-`TauCeti.qTheta`. -/
+/-- *Jacobi's triple product for $`\theta_4`*: for {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}` and
+$`Q = q^2`, $`\theta_4(z|\tau) = \theta_Q(q e^{2iz}) \prod_{n \ge 1} (1 - Q^n)`, where $`\theta_Q`
+is the theta product {name}`TauCeti.qTheta`. -/
 theorem jacobiThetaFour_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaFour z τ = qTheta (cexp (2 * π * I * τ)) (cexp (π * I * τ + 2 * I * z)) *
       ∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1)) := by
@@ -136,9 +153,9 @@ theorem jacobiThetaFour_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.i
   rw [neg_one_zpow_eq_exp_intCast_mul_pi_mul_I, ← exp_add, ← exp_add]
   ring_nf
 
-/-- **Jacobi's triple product for `θ₂`**: for `0 < τ.im`, with `Q = e^{2iπτ}`,
-`θ₂(z|τ) = e^{iπτ/4 - iz} θ_Q(-e^{2iz}) ∏_{n ≥ 1} (1 - Qⁿ)`, where `θ_Q` is the theta product
-`TauCeti.qTheta`. -/
+/-- *Jacobi's triple product for $`\theta_2`*: for {lean}`0 < τ.im`, with $`Q = e^{2i\pi\tau}`,
+$`\theta_2(z|\tau) = e^{i\pi\tau/4 - iz} \theta_Q(-e^{2iz}) \prod_{n \ge 1} (1 - Q^n)`, where
+$`\theta_Q` is the theta product {name}`TauCeti.qTheta`. -/
 theorem jacobiThetaTwo_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo z τ = cexp (π * I * τ / 4 - I * z) *
       qTheta (cexp (2 * π * I * τ)) (-cexp (2 * I * z)) *
@@ -163,9 +180,9 @@ theorem jacobiThetaTwo_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im
   rw [← h, he]
   ring
 
-/-- **Jacobi's triple product for `θ₁`**: for `0 < τ.im`, with `Q = e^{2iπτ}`,
-`θ₁(z|τ) = i e^{iπτ/4 - iz} θ_Q(e^{2iz}) ∏_{n ≥ 1} (1 - Qⁿ)`, where `θ_Q` is the theta product
-`TauCeti.qTheta`. -/
+/-- *Jacobi's triple product for $`\theta_1`*: for {lean}`0 < τ.im`, with $`Q = e^{2i\pi\tau}`,
+$`\theta_1(z|\tau) = i e^{i\pi\tau/4 - iz} \theta_Q(e^{2iz}) \prod_{n \ge 1} (1 - Q^n)`, where
+$`\theta_Q` is the theta product {name}`TauCeti.qTheta`. -/
 theorem jacobiThetaOne_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaOne z τ = I * cexp (π * I * τ / 4 - I * z) *
       qTheta (cexp (2 * π * I * τ)) (cexp (2 * I * z)) *
@@ -193,9 +210,9 @@ theorem jacobiThetaOne_eq_qTheta_mul_tprod (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im
 
 /-! ### Jacobi's product formula -/
 
-/-- **Jacobi's product formula for `θ₃`**: for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₃(z|τ) = ∏_{n ≥ 1} (1 - q^{2n}) (1 + q^{2n-1} e^{2iz}) (1 + q^{2n-1} e^{-2iz})`, as an
-unconditionally convergent product (DLMF 20.5.3; Whittaker–Watson §21.3). -/
+/-- *Jacobi's product formula for $`\theta_3`*: for {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}`,
+$`\theta_3(z|\tau) = \prod_{n \ge 1} (1 - q^{2n}) (1 + q^{2n-1} e^{2iz}) (1 + q^{2n-1} e^{-2iz})`,
+as an unconditionally convergent product (DLMF 20.5.3; Whittaker–Watson §21.3). -/
 theorem hasProd_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasProd (fun n : ℕ ↦ (1 - cexp (π * I * τ) ^ (2 * n + 2)) *
       ((1 + cexp (π * I * τ) ^ (2 * n + 1) * cexp (2 * I * z)) *
@@ -209,9 +226,9 @@ theorem hasProd_jacobiThetaThree (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   field_simp
   ring
 
-/-- **Jacobi's product formula for `θ₄`**: for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₄(z|τ) = ∏_{n ≥ 1} (1 - q^{2n}) (1 - q^{2n-1} e^{2iz}) (1 - q^{2n-1} e^{-2iz})`, as an
-unconditionally convergent product (DLMF 20.5.4; Whittaker–Watson §21.3). -/
+/-- *Jacobi's product formula for $`\theta_4`*: for {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}`,
+$`\theta_4(z|\tau) = \prod_{n \ge 1} (1 - q^{2n}) (1 - q^{2n-1} e^{2iz}) (1 - q^{2n-1} e^{-2iz})`,
+as an unconditionally convergent product (DLMF 20.5.4; Whittaker–Watson §21.3). -/
 theorem hasProd_jacobiThetaFour (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasProd (fun n : ℕ ↦ (1 - cexp (π * I * τ) ^ (2 * n + 2)) *
       ((1 - cexp (π * I * τ) ^ (2 * n + 1) * cexp (2 * I * z)) *
@@ -247,8 +264,8 @@ theorem norm_sq_sub_two_mul_cos_le (hQ : ‖Q‖ ≤ 1) (w : ℂ) (k : ℕ) :
     _ ≤ ‖b‖ ^ 2 * ‖Q‖ ^ k + 2 * ‖b‖ * ‖cos (2 * w)‖ * ‖Q‖ ^ k := by gcongr
     _ = (‖b‖ ^ 2 + 2 * ‖b‖ * ‖cos (2 * w)‖) * ‖Q‖ ^ k := by ring
 
-/-- For `‖Q‖ < 1` the cosine product `∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2w + b² Q²ᵏ)` converges locally
-uniformly on `ℂ`. -/
+/-- For $`\|Q\| < 1` the cosine product $`\prod_{k \ge 0} (1 - 2 b Q^k \cos 2w + b^2 Q^{2k})`
+converges locally uniformly on $`\mathbb{C}`. -/
 theorem hasProdLocallyUniformlyOn_cos (hQ : ‖Q‖ < 1) :
     HasProdLocallyUniformlyOn
       (fun (k : ℕ) (w : ℂ) ↦ 1 - 2 * (b * Q ^ k) * cos (2 * w) + (b * Q ^ k) ^ 2)
@@ -268,9 +285,9 @@ end CosProduct
 
 /-! ### Cosine products of the theta functions -/
 
-/-- For `0 < τ.im`, with `q = e^{iπτ}`, the product
-`∏_{n ≥ 0} (1 - q^{2n+2}) (1 - b q^{2n} e^{2iw}) (1 - b q^{2n} e^{-2iw})` is
-`∏_{n ≥ 1} (1 - q^{2n})` times the cosine product with `Q = q²`. -/
+/-- For {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}`, the product
+$`\prod_{n \ge 0} (1 - q^{2n+2}) (1 - b q^{2n} e^{2iw}) (1 - b q^{2n} e^{-2iw})` is
+$`\prod_{n \ge 1} (1 - q^{2n})` times the cosine product with $`Q = q^2`. -/
 private theorem hasProd_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (b w : ℂ) :
     HasProd (fun n : ℕ ↦ (1 - cexp (π * I * τ) ^ (2 * n + 2)) *
       ((1 - b * (cexp (π * I * τ) ^ 2) ^ n * cexp (2 * I * w)) *
@@ -284,8 +301,10 @@ private theorem hasProd_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (b w : ℂ) :
   exact hE.hasProd.mul (((hasProdLocallyUniformlyOn_cos hq2).hasProd (mem_univ w)).congr_fun
     fun k ↦ one_sub_mul_exp_mul_one_sub_mul_exp_neg _ _)
 
-/-- **The cosine product of `θ₁`** (DLMF 20.5.1): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₁(w|τ) = 2 q^{1/4} ∏_{n ≥ 1} (1 - q^{2n}) sin w ∏_{n ≥ 1} (1 - 2 q^{2n} cos 2w + q^{4n})`. -/
+/-- *The cosine product of $`\theta_1`* (DLMF 20.5.1): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_1(w|\tau) = 2 q^{1/4} \prod_{n \ge 1} (1 - q^{2n}) \sin w \prod_{n \ge 1} (1 - 2 q^{2n} \cos 2w + q^{4n})`.
+-/
 theorem jacobiThetaOne_eq_mul_sin_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
     jacobiThetaOne w τ = 2 * cexp (π * I * τ / 4) *
       (∏' n : ℕ, (1 - (cexp (π * I * τ) ^ 2) ^ (n + 1))) * (sin w * ∏' k : ℕ,
@@ -307,8 +326,10 @@ theorem jacobiThetaOne_eq_mul_sin_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w 
   linear_combination (-2 * cexp (π * I * τ / 4 - I * w) * cexp (I * w) * sin w * T * E) * I_sq +
     (2 * sin w * T * E) * h
 
-/-- **The cosine product of `θ₂`** (DLMF 20.5.2): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₂(w|τ) = 2 q^{1/4} ∏_{n ≥ 1} (1 - q^{2n}) cos w ∏_{n ≥ 1} (1 + 2 q^{2n} cos 2w + q^{4n})`. -/
+/-- *The cosine product of $`\theta_2`* (DLMF 20.5.2): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_2(w|\tau) = 2 q^{1/4} \prod_{n \ge 1} (1 - q^{2n}) \cos w \prod_{n \ge 1} (1 + 2 q^{2n} \cos 2w + q^{4n})`.
+-/
 theorem jacobiThetaTwo_eq_mul_cos_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
     jacobiThetaTwo w τ = 2 * cexp (π * I * τ / 4) *
       (∏' n : ℕ, (1 - (cexp (π * I * τ) ^ 2) ^ (n + 1))) * (cos w * ∏' k : ℕ,
@@ -331,8 +352,10 @@ theorem jacobiThetaTwo_eq_mul_cos_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w 
   generalize ∏' n : ℕ, (1 - (cexp (π * I * τ) ^ 2) ^ (n + 1)) = E
   linear_combination (2 * cos w * T * E) * h
 
-/-- **The cosine product of `θ₃`** (DLMF 20.5.3): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₃(w|τ) = ∏_{n ≥ 1} (1 - q^{2n}) ∏_{n ≥ 1} (1 + 2 q^{2n-1} cos 2w + q^{4n-2})`. -/
+/-- *The cosine product of $`\theta_3`* (DLMF 20.5.3): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_3(w|\tau) = \prod_{n \ge 1} (1 - q^{2n}) \prod_{n \ge 1} (1 + 2 q^{2n-1} \cos 2w + q^{4n-2})`.
+-/
 theorem jacobiThetaThree_eq_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
     jacobiThetaThree w τ = (∏' n : ℕ, (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
       ∏' k : ℕ, (1 - 2 * (-cexp (π * I * τ) * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * w) +
@@ -340,8 +363,10 @@ theorem jacobiThetaThree_eq_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ)
   (hasProd_jacobiThetaThree w hτ).unique
     ((hasProd_mul_tprod_cos hτ (-cexp (π * I * τ)) w).congr_fun fun n ↦ by ring)
 
-/-- **The cosine product of `θ₄`** (DLMF 20.5.4): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₄(w|τ) = ∏_{n ≥ 1} (1 - q^{2n}) ∏_{n ≥ 1} (1 - 2 q^{2n-1} cos 2w + q^{4n-2})`. -/
+/-- *The cosine product of $`\theta_4`* (DLMF 20.5.4): for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}`,
+$`\theta_4(w|\tau) = \prod_{n \ge 1} (1 - q^{2n}) \prod_{n \ge 1} (1 - 2 q^{2n-1} \cos 2w + q^{4n-2})`.
+-/
 theorem jacobiThetaFour_eq_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
     jacobiThetaFour w τ = (∏' n : ℕ, (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
       ∏' k : ℕ, (1 - 2 * (cexp (π * I * τ) * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * w) +
@@ -351,8 +376,8 @@ theorem jacobiThetaFour_eq_mul_tprod_cos {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) 
 
 /-! ### Zeros -/
 
-/-- For `0 < τ.im`, the theta product `θ_Q(e^x)` with `Q = e^{2iπτ}` vanishes exactly when
-`x ∈ 2πi(ℤ + ℤτ)`. -/
+/-- For {lean}`0 < τ.im`, the theta product $`\theta_Q(e^x)` with $`Q = e^{2i\pi\tau}` vanishes
+exactly when $`x \in 2\pi i(\mathbb{Z} + \mathbb{Z}\tau)`. -/
 private theorem qTheta_exp_eq_zero_iff (x : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     qTheta (cexp (2 * π * I * τ)) (cexp x) = 0 ↔
       ∃ m n : ℤ, x = 2 * π * I * (m + n * τ) := by
@@ -362,7 +387,8 @@ private theorem qTheta_exp_eq_zero_iff (x : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
   rw [← exp_intCast_mul, exp_eq_exp_iff_exists_int]
   exact ⟨fun ⟨m, hm⟩ ↦ ⟨m, by rw [hm]; ring⟩, fun ⟨m, hm⟩ ↦ ⟨m, by rw [hm]; ring⟩⟩
 
-/-- `2iz + 2πic ∈ 2πi(ℤ + ℤτ)` exactly when `z ∈ (ℤ + ℤτ - c)π`. -/
+/-- $`2iz + 2\pi i c \in 2\pi i(\mathbb{Z} + \mathbb{Z}\tau)` exactly when
+$`z \in (\mathbb{Z} + \mathbb{Z}\tau - c)\pi`. -/
 private theorem two_mul_I_mul_add_mem_iff (z τ c : ℂ) :
     (∃ m n : ℤ, 2 * I * z + 2 * π * I * c = 2 * π * I * (m + n * τ)) ↔
       ∃ m n : ℤ, z = (m + n * τ - c) * π := by
@@ -372,8 +398,8 @@ private theorem two_mul_I_mul_add_mem_iff (z τ c : ℂ) :
   · rw [hz]
     ring
 
-/-- **Zeros of `θ₁`**: for `0 < τ.im`, `θ₁(z|τ) = 0` exactly at the lattice points
-`z = (m + nτ)π`, `m, n ∈ ℤ` (Whittaker–Watson §21.12). -/
+/-- *Zeros of $`\theta_1`*: for {lean}`0 < τ.im`, $`\theta_1(z|\tau) = 0` exactly at the lattice
+points $`z = (m + n\tau)\pi`, $`m, n \in \mathbb{Z}` (Whittaker–Watson §21.12). -/
 theorem jacobiThetaOne_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaOne z τ = 0 ↔ ∃ m n : ℤ, z = (m + n * τ) * π := by
   have hQ := TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ
@@ -382,8 +408,8 @@ theorem jacobiThetaOne_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
     or_iff_right (mul_ne_zero I_ne_zero (exp_ne_zero _)), qTheta_exp_eq_zero_iff _ hτ]
   simpa using two_mul_I_mul_add_mem_iff z τ 0
 
-/-- **Zeros of `θ₂`**: for `0 < τ.im`, `θ₂(z|τ) = 0` exactly at the points
-`z = (m + ½ + nτ)π`, `m, n ∈ ℤ` (Whittaker–Watson §21.12). -/
+/-- *Zeros of $`\theta_2`*: for {lean}`0 < τ.im`, $`\theta_2(z|\tau) = 0` exactly at the points
+$`z = (m + \tfrac{1}{2} + n\tau)\pi`, $`m, n \in \mathbb{Z}` (Whittaker–Watson §21.12). -/
 theorem jacobiThetaTwo_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo z τ = 0 ↔ ∃ m n : ℤ, z = (m + 1 / 2 + n * τ) * π := by
   have hQ := TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ
@@ -395,8 +421,9 @@ theorem jacobiThetaTwo_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
   refine ⟨fun ⟨m, n, h⟩ ↦ ⟨m - 1, n, by rw [h]; push_cast; ring⟩,
     fun ⟨m, n, h⟩ ↦ ⟨m + 1, n, by rw [h]; push_cast; ring⟩⟩
 
-/-- **Zeros of `θ₃`**: for `0 < τ.im`, `θ₃(z|τ) = 0` exactly at the points
-`z = (m + ½ + (n + ½)τ)π`, `m, n ∈ ℤ` (Whittaker–Watson §21.12). -/
+/-- *Zeros of $`\theta_3`*: for {lean}`0 < τ.im`, $`\theta_3(z|\tau) = 0` exactly at the points
+$`z = (m + \tfrac{1}{2} + (n + \tfrac{1}{2})\tau)\pi`, $`m, n \in \mathbb{Z}` (Whittaker–Watson
+§21.12). -/
 theorem jacobiThetaThree_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaThree z τ = 0 ↔ ∃ m n : ℤ, z = (m + 1 / 2 + (n + 1 / 2) * τ) * π := by
   have hQ := TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ
@@ -410,8 +437,8 @@ theorem jacobiThetaThree_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
   refine ⟨fun ⟨m, n, h⟩ ↦ ⟨m - 1, n - 1, by rw [h]; push_cast; ring⟩,
     fun ⟨m, n, h⟩ ↦ ⟨m + 1, n + 1, by rw [h]; push_cast; ring⟩⟩
 
-/-- **Zeros of `θ₄`**: for `0 < τ.im`, `θ₄(z|τ) = 0` exactly at the points
-`z = (m + (n + ½)τ)π`, `m, n ∈ ℤ` (Whittaker–Watson §21.12). -/
+/-- *Zeros of $`\theta_4`*: for {lean}`0 < τ.im`, $`\theta_4(z|\tau) = 0` exactly at the points
+$`z = (m + (n + \tfrac{1}{2})\tau)\pi`, $`m, n \in \mathbb{Z}` (Whittaker–Watson §21.12). -/
 theorem jacobiThetaFour_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaFour z τ = 0 ↔ ∃ m n : ℤ, z = (m + (n + 1 / 2) * τ) * π := by
   have hQ := TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ
@@ -425,7 +452,7 @@ theorem jacobiThetaFour_eq_zero_iff {z τ : ℂ} (hτ : 0 < τ.im) :
 
 /-! ### The theta constants -/
 
-/-- The theta constant `θ₂(0|τ)` does not vanish for `0 < τ.im`. -/
+/-- The theta constant $`\theta_2(0|\tau)` does not vanish for {lean}`0 < τ.im`. -/
 theorem jacobiThetaTwo_zero_ne_zero {τ : ℂ} (hτ : 0 < τ.im) : jacobiThetaTwo 0 τ ≠ 0 := by
   have hQ := TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ
   -- `θ₂(0|τ) = 2 e^{iπτ/4} (∏_{n ≥ 1} (1 + Qⁿ))² ∏_{n ≥ 1} (1 - Qⁿ)`
@@ -433,18 +460,20 @@ theorem jacobiThetaTwo_zero_ne_zero {τ : ℂ} (hτ : 0 < τ.im) : jacobiThetaTw
   exact mul_ne_zero (mul_ne_zero (exp_ne_zero _) (mul_ne_zero two_ne_zero
     (pow_ne_zero 2 (tprod_one_add_pow_ne_zero hQ)))) (tprod_one_sub_pow_ne_zero hQ)
 
-/-- The theta constant `θ₃(0|τ)` does not vanish for `0 < τ.im`. -/
+/-- The theta constant $`\theta_3(0|\tau)` does not vanish for {lean}`0 < τ.im`. -/
 theorem jacobiThetaThree_zero_ne_zero {τ : ℂ} (hτ : 0 < τ.im) : jacobiThetaThree 0 τ ≠ 0 := by
   rw [jacobiThetaThree_zero]
   exact jacobiTheta_ne_zero hτ
 
-/-- The theta constant `θ₄(0|τ)` does not vanish for `0 < τ.im`. -/
+/-- The theta constant $`\theta_4(0|\tau)` does not vanish for {lean}`0 < τ.im`. -/
 theorem jacobiThetaFour_zero_ne_zero {τ : ℂ} (hτ : 0 < τ.im) : jacobiThetaFour 0 τ ≠ 0 := by
   rw [← jacobiThetaThree_add_one]
   exact jacobiThetaThree_zero_ne_zero (by rwa [add_im, one_im, add_zero])
 
-/-- The product for the theta constant `θ₂(0|τ)`: for `0 < τ.im`, with `Q = e^{2iπτ}`,
-`θ₂(0|τ) = 2 e^{iπτ/4} (∏_{n ≥ 1} (1 + Qⁿ))² ∏_{n ≥ 1} (1 - Qⁿ)` (DLMF 20.4.3). -/
+/-- The product for the theta constant $`\theta_2(0|\tau)`: for {lean}`0 < τ.im`, with
+$`Q = e^{2i\pi\tau}`,
+$`\theta_2(0|\tau) = 2 e^{i\pi\tau/4} \left(\prod_{n \ge 1} (1 + Q^n)\right)^2 \prod_{n \ge 1} (1 - Q^n)`
+(DLMF 20.4.3). -/
 theorem jacobiThetaTwo_zero_eq_mul_tprod {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaTwo 0 τ = 2 * cexp (π * I * τ / 4) *
       (∏' n : ℕ, (1 + cexp (2 * π * I * τ) ^ (n + 1))) ^ 2 *
@@ -453,8 +482,9 @@ theorem jacobiThetaTwo_zero_eq_mul_tprod {τ : ℂ} (hτ : 0 < τ.im) :
     qTheta_neg_one (TauCeti.Periodic.norm_exp_two_pi_mul_I_mul_lt_one_iff.2 hτ)]
   ring
 
-/-- The product for the theta constant `θ₄(0|τ)`: for `0 < τ.im`, with `q = e^{iπτ}` and
-`Q = q²`, `θ₄(0|τ) = (∏_{n ≥ 1} (1 - q^{2n-1}))² ∏_{n ≥ 1} (1 - Qⁿ)` (DLMF 20.4.5). -/
+/-- The product for the theta constant $`\theta_4(0|\tau)`: for {lean}`0 < τ.im`, with
+$`q = e^{i\pi\tau}` and $`Q = q^2`,
+$`\theta_4(0|\tau) = (\prod_{n \ge 1} (1 - q^{2n-1}))^2 \prod_{n \ge 1} (1 - Q^n)` (DLMF 20.4.5). -/
 theorem jacobiThetaFour_zero_eq_tprod {τ : ℂ} (hτ : 0 < τ.im) :
     jacobiThetaFour 0 τ = (∏' n : ℕ, (1 - cexp (π * I * τ) ^ (2 * n + 1))) ^ 2 *
       ∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1)) := by
@@ -462,10 +492,11 @@ theorem jacobiThetaFour_zero_eq_tprod {τ : ℂ} (hτ : 0 < τ.im) :
     exp_two_pi_mul_I_mul_eq_exp_pi_mul_I_mul_sq,
     qTheta_sq_self (TauCeti.Periodic.norm_exp_pi_mul_I_mul_lt_one_iff.2 hτ)]
 
-/-! ### The derivative of `θ₁` at the origin and the simple zeros -/
+/-! ### The derivative of $`\theta_1` at the origin and the simple zeros -/
 
-/-- **The derivative of `θ₁` at the origin**: for `0 < τ.im`, with `Q = e^{2iπτ}`,
-`θ₁′(0|τ) = 2 e^{iπτ/4} (∏_{n ≥ 1} (1 - Qⁿ))³` (DLMF 20.4.2 with 20.5.1). -/
+/-- *The derivative of $`\theta_1` at the origin*: for {lean}`0 < τ.im`, with $`Q = e^{2i\pi\tau}`,
+$`\theta_1'(0|\tau) = 2 e^{i\pi\tau/4} \left(\prod_{n \ge 1} (1 - Q^n)\right)^3` (DLMF 20.4.2 with
+20.5.1). -/
 theorem hasDerivAt_jacobiThetaOne_zero {τ : ℂ} (hτ : 0 < τ.im) :
     HasDerivAt (jacobiThetaOne · τ)
       (2 * cexp (π * I * τ / 4) * (∏' n : ℕ, (1 - cexp (2 * π * I * τ) ^ (n + 1))) ^ 3) 0 := by
@@ -495,8 +526,9 @@ theorem hasDerivAt_jacobiThetaOne_zero {τ : ℂ} (hτ : 0 < τ.im) :
   simp only [mul_zero, Complex.exp_zero, qTheta_one, sub_zero]
   linear_combination (2 * cexp (π * I * τ / 4) * (∏' n : ℕ, (1 - Q ^ (n + 1))) ^ 3) * I_sq
 
-/-- Jacobi’s derivative identity (DLMF 20.4.2): `θ₁′(0|τ) = θ₂(0|τ) θ₃(0|τ) θ₄(0|τ)`.
-For `τ.im ≤ 0` both sides are zero by the convention for the theta functions. -/
+/-- Jacobi’s derivative identity (DLMF 20.4.2):
+$`\theta_1'(0|\tau) = \theta_2(0|\tau) \theta_3(0|\tau) \theta_4(0|\tau)`. For {lean}`τ.im ≤ 0` both
+sides are zero by the convention for the theta functions. -/
 theorem deriv_jacobiThetaOne_zero (τ : ℂ) :
     deriv (jacobiThetaOne · τ) 0 =
       jacobiThetaTwo 0 τ * jacobiThetaThree 0 τ * jacobiThetaFour 0 τ := by
@@ -524,14 +556,15 @@ theorem deriv_jacobiThetaOne_zero (τ : ℂ) :
     have hz : (jacobiThetaOne · τ) = fun _ ↦ 0 := funext fun z ↦ jacobiThetaOne_undef z hτ₀
     simp only [hz, deriv_const, jacobiThetaTwo_undef 0 hτ₀, zero_mul]
 
-/-- The derivative `θ₁′(0|τ)` does not vanish for `0 < τ.im`. -/
+/-- The derivative $`\theta_1'(0|\tau)` does not vanish for {lean}`0 < τ.im`. -/
 theorem deriv_jacobiThetaOne_zero_ne_zero {τ : ℂ} (hτ : 0 < τ.im) :
     deriv (jacobiThetaOne · τ) 0 ≠ 0 := by
   rw [deriv_jacobiThetaOne_zero]
   exact mul_ne_zero (mul_ne_zero (jacobiThetaTwo_zero_ne_zero hτ)
     (jacobiThetaThree_zero_ne_zero hτ)) (jacobiThetaFour_zero_ne_zero hτ)
 
-/-- **The zeros of `θ₁` are simple**: for `0 < τ.im`, `θ₁′(z|τ) ≠ 0` wherever `θ₁(z|τ) = 0`. -/
+/-- *The zeros of $`\theta_1` are simple*: for {lean}`0 < τ.im`, $`\theta_1'(z|\tau) \ne 0` wherever
+$`\theta_1(z|\tau) = 0`. -/
 theorem deriv_jacobiThetaOne_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : jacobiThetaOne z τ = 0) : deriv (jacobiThetaOne · τ) z ≠ 0 := by
   obtain ⟨m, n, rfl⟩ := (jacobiThetaOne_eq_zero_iff hτ).1 hz
@@ -551,7 +584,8 @@ theorem deriv_jacobiThetaOne_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero (zpow_ne_zero _ (by norm_num)) (exp_ne_zero _))
     (exp_ne_zero _)) (deriv_jacobiThetaOne_zero_ne_zero hτ)
 
-/-- **The zeros of `θ₂` are simple**: for `0 < τ.im`, `θ₂′(z|τ) ≠ 0` wherever `θ₂(z|τ) = 0`. -/
+/-- *The zeros of $`\theta_2` are simple*: for {lean}`0 < τ.im`, $`\theta_2'(z|\tau) \ne 0` wherever
+$`\theta_2(z|\tau) = 0`. -/
 theorem deriv_jacobiThetaTwo_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : jacobiThetaTwo z τ = 0) : deriv (jacobiThetaTwo · τ) z ≠ 0 := by
   -- `θ₂(w|τ) = θ₁(w + π/2|τ)`
@@ -560,7 +594,8 @@ theorem deriv_jacobiThetaTwo_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
   exact (deriv_comp_add_const (jacobiThetaOne · τ) _ z).trans_ne
     (deriv_jacobiThetaOne_ne_zero_of_eq_zero hτ hz')
 
-/-- **The zeros of `θ₄` are simple**: for `0 < τ.im`, `θ₄′(z|τ) ≠ 0` wherever `θ₄(z|τ) = 0`. -/
+/-- *The zeros of $`\theta_4` are simple*: for {lean}`0 < τ.im`, $`\theta_4'(z|\tau) \ne 0` wherever
+$`\theta_4(z|\tau) = 0`. -/
 theorem deriv_jacobiThetaFour_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : jacobiThetaFour z τ = 0) : deriv (jacobiThetaFour · τ) z ≠ 0 := by
   -- `θ₄(w|τ) = -i M(w|τ) θ₁(w + πτ/2|τ)`
@@ -585,7 +620,8 @@ theorem deriv_jacobiThetaFour_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
   rw [h.deriv, hz', mul_zero, zero_add]
   exact mul_ne_zero hM (deriv_jacobiThetaOne_ne_zero_of_eq_zero hτ hz')
 
-/-- **The zeros of `θ₃` are simple**: for `0 < τ.im`, `θ₃′(z|τ) ≠ 0` wherever `θ₃(z|τ) = 0`. -/
+/-- *The zeros of $`\theta_3` are simple*: for {lean}`0 < τ.im`, $`\theta_3'(z|\tau) \ne 0` wherever
+$`\theta_3(z|\tau) = 0`. -/
 theorem deriv_jacobiThetaThree_ne_zero_of_eq_zero {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : jacobiThetaThree z τ = 0) : deriv (jacobiThetaThree · τ) z ≠ 0 := by
   -- `θ₃(w|τ) = θ₄(w + π/2|τ)`

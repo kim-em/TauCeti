@@ -15,50 +15,63 @@ import TauCeti.Analysis.Contour.Residue.Theorem
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical separating-contour continuation and joint four-variable holomorphy
 
 This module defines the canonical abscissa-independent separating-contour Mellin–Barnes integral
-`Complex.mellinBarnesIntegral`. In `Barnes/Continuation.lean`, for `a, b ∉ -ℕ` it is shown to
-agree with `Γ(a) Γ(b) 𝐅(a, b; c; z)` (and hence `(Γ(a) Γ(b) / Γ(c)) ₂F₁(a, b; c; z)` when also
-`c ∉ -ℕ`) on `‖z‖ < 1` with `-z ∈ Complex.slitPlane`, and for `a ∉ -ℕ` with
-`Γ(a) Γ(b) Complex.eulerIntegral a b c z` when `0 < Re b < Re c` and `-z ∈ Complex.slitPlane`,
-providing the analytic continuation of `Γ(a) Γ(b) 𝐅(a, b; c; z)` to the cut plane
-`-z ∈ Complex.slitPlane` for `a, b ∉ -ℕ` and all `c : ℂ` (including resonant integer differences
-`a - b ∈ ℤ`, where simple pole candidates coalesce, potentially producing double poles though
-reciprocal Gamma zeros can lower their order or cancel the pole):
-* for fixed `σ < 0`, `Complex.hypergeometricMellinBarnes` is jointly holomorphic on the domain
-  where `a, b ∉ -ℕ`, `-z ∈ Complex.slitPlane`, and additionally `∀ k : ℕ, a.re + σ ≠ -k` and
-  `∀ k : ℕ, b.re + σ ≠ -k` (avoiding poles on the vertical line `Re t = σ`);
-* `Complex.mellinBarnesIntegral` is jointly holomorphic on
-  `{(a, b, c, z) | a ∉ -ℕ ∧ b ∉ -ℕ ∧ -z ∈ Complex.slitPlane}`.
+{forward}`Complex.mellinBarnesIntegral`. In
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation`, for
+$`a, b \notin -\mathbb{N}` it is shown to agree with $`\Gamma(a)\Gamma(b)\,\mathbf{F}(a, b; c; z)`
+(and hence $`(\Gamma(a)\Gamma(b) / \Gamma(c))\,{}_2F_1(a, b; c; z)` when also
+$`c \notin -\mathbb{N}`) on $`\|z\| < 1` with {forward_lean}`-z ∈ Complex.slitPlane`, and for
+$`a \notin -\mathbb{N}` with
+{forward_lean}`Complex.Gamma a * Complex.Gamma b * Complex.eulerIntegral a b c z` when
+$`0 < \operatorname{Re} b < \operatorname{Re} c` and {forward_lean}`-z ∈ Complex.slitPlane`,
+providing the analytic continuation of $`\Gamma(a)\Gamma(b)\,\mathbf{F}(a, b; c; z)` to the cut
+plane {forward_lean}`-z ∈ Complex.slitPlane` for $`a, b \notin -\mathbb{N}` and all
+$`c : \mathbb{C}` (including resonant integer differences $`a - b \in \mathbb{Z}`, where simple pole
+candidates coalesce, potentially producing double poles though reciprocal Gamma zeros can lower
+their order or cancel the pole):
+* for fixed $`\sigma < 0`, {name}`Complex.hypergeometricMellinBarnes` is jointly holomorphic on the
+  domain where $`a, b \notin -\mathbb{N}`, {forward_lean}`-z ∈ Complex.slitPlane`, and additionally
+  {forward_lean}`∀ k : ℕ, (a : ℂ).re + (σ : ℝ) ≠ -k` and
+  {forward_lean}`∀ k : ℕ, (b : ℂ).re + (σ : ℝ) ≠ -k` (avoiding poles on the vertical line
+  $`\operatorname{Re} t = \sigma`);
+* {forward}`Complex.mellinBarnesIntegral` is jointly holomorphic on
+  {forward_lean}`{(a, b, _, z) : ℂ × ℂ × ℂ × ℂ | (∀ n : ℕ, a ≠ -n) ∧ (∀ n : ℕ, b ≠ -n) ∧ -z ∈ Complex.slitPlane}`.
 
-Locally around `(a₀, b₀, c₀, z₀)`, fixing `σ < 0` avoiding `-Re a₀ - ℕ` and `-Re b₀ - ℕ`, joint
-holomorphy of the vertical integral follows from `TauCeti.analyticOnNhd_integral_of_dominated`,
-combining uniform Stirling decay on the vertical tails with a uniform bound on the compact
-central segment; joint holomorphy of the finite residue sum follows by rewriting it via
-`TauCeti.Contour.classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` as a sum of Cauchy
+Locally around $`(a_0, b_0, c_0, z_0)`, fixing $`\sigma < 0` avoiding
+$`-\operatorname{Re} a_0 - \mathbb{N}` and $`-\operatorname{Re} b_0 - \mathbb{N}`, joint holomorphy
+of the vertical integral follows from {name}`TauCeti.analyticOnNhd_integral_of_dominated`, combining
+uniform Stirling decay on the vertical tails with a uniform bound on the compact central segment;
+joint holomorphy of the finite residue sum follows by rewriting it via
+{name}`TauCeti.Contour.classicalResidueTheorem_circle_of_meromorphicOrderAt_neg` as a sum of Cauchy
 circle integrals around isolating circles.
 
 ## Main definitions and results
 
-* `Complex.mellinBarnesIntegral`, `Complex.mellinBarnesIntegral_symm`,
-  `Complex.mellinBarnesIntegral_eq_hypergeometricMellinBarnes`,
-  `Complex.exists_mellinBarnesIntegral_eq_hypergeometricMellinBarnes`,
-  `Complex.mellinBarnesIntegral_of_neg_re_lt`.
-* `Complex.analyticOnNhd_integral_hypergeometricMellinBarnesIntegrand`: joint four-variable
-  holomorphy of the vertical-line integral along any fixed `Re t = σ` (`σ ∉ ℕ`).
-* `Complex.analyticOnNhd_hypergeometricMellinBarnes`,
-  `Complex.analyticOnNhd_mellinBarnesIntegral`, `AnalyticAt.mellinBarnesIntegral`: joint
-  four-variable holomorphy and analytic composition of `hypergeometricMellinBarnes` (for fixed
-  `σ < 0`) and `mellinBarnesIntegral` in `(a, b, c, z)`.
+* {forward}`Complex.mellinBarnesIntegral`, {forward}`Complex.mellinBarnesIntegral_symm`,
+  {forward}`Complex.mellinBarnesIntegral_eq_hypergeometricMellinBarnes`,
+  {forward}`Complex.exists_mellinBarnesIntegral_eq_hypergeometricMellinBarnes`,
+  {forward}`Complex.mellinBarnesIntegral_of_neg_re_lt`.
+* {forward}`Complex.analyticOnNhd_integral_hypergeometricMellinBarnesIntegrand`: joint four-variable
+  holomorphy of the vertical-line integral along any fixed $`\operatorname{Re} t = \sigma`
+  ($`\sigma \notin \mathbb{N}`).
+* {forward}`Complex.analyticOnNhd_hypergeometricMellinBarnes`,
+  {forward}`Complex.analyticOnNhd_mellinBarnesIntegral`, {forward}`AnalyticAt.mellinBarnesIntegral`:
+  joint four-variable holomorphy and analytic composition of
+  {forward_lean (ns := Complex)}`hypergeometricMellinBarnes` (for fixed $`\sigma < 0`) and
+  {forward_lean (ns := Complex)}`mellinBarnesIntegral` in $`(a, b, c, z)`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.6(ii), equation 15.6.6.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §14.5.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 5.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §14.5.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 5.
 -/
 
 public section
@@ -116,31 +129,37 @@ private theorem mellinBarnesAbscissa_avoid (a b : ℂ) :
     · exact absurd hx_av h2
     · exact hx_av
 
-/-- **Canonical separating-contour Mellin–Barnes integral**. For `a, b ∉ -ℕ`, it agrees with
-`Γ(a) Γ(b) 𝐅(a, b; c; z)` (and `(Γ(a) Γ(b) / Γ(c)) ₂F₁(a, b; c; z)` when also `c ∉ -ℕ`) on
-`‖z‖ < 1` with `-z ∈ Complex.slitPlane` (see
-`Complex.regularizedGaussHGFun_eq_mellinBarnesRegularizedGaussHGFun` and
-`Complex.ordinaryHypergeometric_eq_mellinBarnesOrdinaryHypergeometric` in
-`Barnes/Continuation.lean`). For `a ∉ -ℕ`, it agrees with `Γ(a) Γ(b) eulerIntegral a b c z` when
-`0 < Re b < Re c` and `-z ∈ Complex.slitPlane` (see
-`Complex.eulerIntegral_eq_mellinBarnesRegularizedGaussHGFun` in `Barnes/Continuation.lean`). It
-provides the analytic continuation of `Γ(a) Γ(b) 𝐅(a, b; c; z)` to the cut plane
-`-z ∈ Complex.slitPlane` for `a, b ∉ -ℕ` and all `c : ℂ`. Evaluated at a canonical negative
-abscissa avoiding `-Re a - ℕ` and `-Re b - ℕ`, this agrees with
-`hypergeometricMellinBarnes a b c z σ` for every admissible negative abscissa `σ < 0` when
-`-z ∈ slitPlane`. -/
+/-- *Canonical separating-contour Mellin–Barnes integral*. For $`a, b \notin -\mathbb{N}`, it agrees
+with $`\Gamma(a)\Gamma(b)\,\mathbf{F}(a, b; c; z)` (and
+$`(\Gamma(a)\Gamma(b) / \Gamma(c))\,{}_2F_1(a, b; c; z)` when also $`c \notin -\mathbb{N}`) on
+$`\|z\| < 1` with {lean}`-z ∈ Complex.slitPlane` (see
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation")}`Complex.regularizedGaussHGFun_eq_mellinBarnesRegularizedGaussHGFun`
+and
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation")}`Complex.ordinaryHypergeometric_eq_mellinBarnesOrdinaryHypergeometric`
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation`). For
+$`a \notin -\mathbb{N}`, it agrees with
+$`\Gamma(a)\Gamma(b)\operatorname{eulerIntegral}(a, b, c, z)` when
+$`0 < \operatorname{Re} b < \operatorname{Re} c` and {lean}`-z ∈ Complex.slitPlane` (see
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation")}`Complex.eulerIntegral_eq_mellinBarnesRegularizedGaussHGFun`
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation`). It
+provides the analytic continuation of $`\Gamma(a)\Gamma(b)\,\mathbf{F}(a, b; c; z)` to the cut plane
+{lean}`-z ∈ Complex.slitPlane` for $`a, b \notin -\mathbb{N}` and all $`c : \mathbb{C}`. Evaluated
+at a canonical negative abscissa avoiding $`-\operatorname{Re} a - \mathbb{N}` and
+$`-\operatorname{Re} b - \mathbb{N}`, this agrees with
+{forward_lean}`hypergeometricMellinBarnes a b c z σ` for every admissible negative abscissa
+$`\sigma < 0` when {lean}`-z ∈ slitPlane`. -/
 def mellinBarnesIntegral (a b c z : ℂ) : ℂ :=
   hypergeometricMellinBarnes a b c z (mellinBarnesAbscissa a b)
 
-/-- Symmetry of `mellinBarnesIntegral` in `a` and `b`. -/
+/-- Symmetry of {name}`mellinBarnesIntegral` in {lean}`a` and {lean}`b`. -/
 theorem mellinBarnesIntegral_symm (a b c z : ℂ) :
     mellinBarnesIntegral a b c z = mellinBarnesIntegral b a c z := by
   rw [mellinBarnesIntegral, mellinBarnesIntegral, mellinBarnesAbscissa_symm a b,
     hypergeometricMellinBarnes_comm a b c z]
 
-/-- On `-z ∈ slitPlane`, `mellinBarnesIntegral a b c z` equals
-`hypergeometricMellinBarnes a b c z σ` for every negative abscissa `σ < 0` avoiding
-`-Re a - ℕ` and `-Re b - ℕ`. -/
+/-- On {lean}`-z ∈ slitPlane`, {lean}`mellinBarnesIntegral a b c z` equals
+{lean}`hypergeometricMellinBarnes a b c z σ` for every negative abscissa $`\sigma < 0` avoiding
+$`-\operatorname{Re} a - \mathbb{N}` and $`-\operatorname{Re} b - \mathbb{N}`. -/
 theorem mellinBarnesIntegral_eq_hypergeometricMellinBarnes {a b : ℂ} (c : ℂ) {z : ℂ} {σ : ℝ}
     (hσ : σ < 0) (ha : ∀ k : ℕ, a.re + σ ≠ -k) (hb : ∀ k : ℕ, b.re + σ ≠ -k)
     (hz : -z ∈ slitPlane) :
@@ -148,16 +167,18 @@ theorem mellinBarnesIntegral_eq_hypergeometricMellinBarnes {a b : ℂ} (c : ℂ)
   hypergeometricMellinBarnes_eq a b c hz (mellinBarnesAbscissa_lt_zero a b) hσ
     (mellinBarnesAbscissa_avoid a b).1 (mellinBarnesAbscissa_avoid a b).2 ha hb
 
-/-- Every `(a, b, c, z)` admits a negative abscissa `σ < 0` avoiding `-Re a - ℕ` and `-Re b - ℕ`
-at which `mellinBarnesIntegral a b c z = hypergeometricMellinBarnes a b c z σ`. -/
+/-- Every $`(a, b, c, z)` admits a negative abscissa $`\sigma < 0` avoiding
+$`-\operatorname{Re} a - \mathbb{N}` and $`-\operatorname{Re} b - \mathbb{N}` at which
+{forward_lean}`mellinBarnesIntegral a b c z = hypergeometricMellinBarnes a b c z σ`. -/
 theorem exists_mellinBarnesIntegral_eq_hypergeometricMellinBarnes (a b c z : ℂ) :
     ∃ σ : ℝ, σ < 0 ∧ (∀ k : ℕ, a.re + σ ≠ -k) ∧ (∀ k : ℕ, b.re + σ ≠ -k) ∧
       mellinBarnesIntegral a b c z = hypergeometricMellinBarnes a b c z σ :=
   ⟨mellinBarnesAbscissa a b, mellinBarnesAbscissa_lt_zero a b,
     (mellinBarnesAbscissa_avoid a b).1, (mellinBarnesAbscissa_avoid a b).2, rfl⟩
 
-/-- When `-Re a < σ`, `-Re b < σ`, `σ < 0`, and `-z ∈ slitPlane`, the canonical Mellin–Barnes
-integral reduces to the straight vertical-line integral along `Re t = σ`. -/
+/-- When $`-\operatorname{Re} a < \sigma`, $`-\operatorname{Re} b < \sigma`, $`\sigma < 0`, and
+{lean}`-z ∈ slitPlane`, the canonical Mellin–Barnes integral reduces to the straight vertical-line
+integral along $`\operatorname{Re} t = \sigma`. -/
 theorem mellinBarnesIntegral_of_neg_re_lt {a b : ℂ} (c : ℂ) {z : ℂ} {σ : ℝ}
     (ha : -a.re < σ) (hb : -b.re < σ) (hσ : σ < 0) (hz : -z ∈ slitPlane) :
     mellinBarnesIntegral a b c z =
@@ -167,11 +188,12 @@ theorem mellinBarnesIntegral_of_neg_re_lt {a b : ℂ} (c : ℂ) {z : ℂ} {σ : 
       (fun k _ => by linarith [k.cast_nonneg (α := ℝ)]) hz,
     hypergeometricMellinBarnes_eq_integral a b c z ha.le hb.le]
 
-/-- **Joint four-variable holomorphy of the vertical-line Mellin–Barnes integral.** For any
-abscissa `σ : ℝ` avoiding `ℕ`, the vertical-line integral
-`p ↦ ∫ y : ℝ, hypergeometricMellinBarnesIntegrand p.1 p.2.1 p.2.2.1 p.2.2.2 (σ + y * I)` is
-jointly analytic on
-`{p | (∀ k : ℕ, p.1.re + σ ≠ -k) ∧ (∀ k : ℕ, p.2.1.re + σ ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`. -/
+/-- *Joint four-variable holomorphy of the vertical-line Mellin–Barnes integral.* For any abscissa
+$`\sigma : \mathbb{R}` avoiding $`\mathbb{N}`, the vertical-line integral
+{lean}`fun (p : ℂ × ℂ × ℂ × ℂ) ↦ ∫ y : ℝ, hypergeometricMellinBarnesIntegrand p.1 p.2.1 p.2.2.1 p.2.2.2 (σ + y * I)`
+is jointly analytic on
+{lean}`{p : ℂ × ℂ × ℂ × ℂ | (∀ k : ℕ, p.1.re + σ ≠ -k) ∧ (∀ k : ℕ, p.2.1.re + σ ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`.
+-/
 theorem analyticOnNhd_integral_hypergeometricMellinBarnesIntegrand {σ : ℝ} (hσ : ∀ m : ℕ, σ ≠ m) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ × ℂ =>
       ∫ y : ℝ, hypergeometricMellinBarnesIntegrand p.1 p.2.1 p.2.2.1 p.2.2.2 (σ + y * I))
@@ -451,11 +473,12 @@ private theorem analyticAt_residueSum_hypergeometricMellinBarnes {p₀ : ℂ × 
       ((hav₁ p.2.1 (ball_subset_ball ((min_le_right _ _).trans (min_le_right _ _)) hp.2.1)).2
         k).1)).symm
 
-/-- **Joint four-variable holomorphy of the fixed-abscissa separating-contour Mellin–Barnes
-integral.** For any fixed `σ < 0`, `hypergeometricMellinBarnes a b c z σ` is jointly analytic in
-`(a, b, c, z)` on `{p | (∀ k : ℕ, p.1 ≠ -k) ∧ (∀ k : ℕ, p.2.1 ≠ -k) ∧
-(∀ k : ℕ, p.1.re + σ ≠ -k) ∧ (∀ k : ℕ, p.2.1.re + σ ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`,
-across all lower parameters `c : ℂ` and across integer differences `a - b ∈ ℤ`. -/
+/-- *Joint four-variable holomorphy of the fixed-abscissa separating-contour Mellin–Barnes
+integral.* For any fixed $`\sigma < 0`, {forward_lean}`hypergeometricMellinBarnes a b c z σ` is
+jointly analytic in $`(a, b, c, z)` on
+{lean}`{p : ℂ × ℂ × ℂ × ℂ | (∀ k : ℕ, p.1 ≠ -k) ∧ (∀ k : ℕ, p.2.1 ≠ -k) ∧ (∀ k : ℕ, p.1.re + σ ≠ -k) ∧ (∀ k : ℕ, p.2.1.re + σ ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`,
+across all lower parameters $`c : \mathbb{C}` and across integer differences
+$`a - b \in \mathbb{Z}`. -/
 theorem analyticOnNhd_hypergeometricMellinBarnes {σ : ℝ} (hσ : σ < 0) :
     AnalyticOnNhd ℂ
       (fun p : ℂ × ℂ × ℂ × ℂ => hypergeometricMellinBarnes p.1 p.2.1 p.2.2.1 p.2.2.2 σ)
@@ -469,10 +492,10 @@ theorem analyticOnNhd_hypergeometricMellinBarnes {σ : ℝ} (hσ : σ < 0) :
       (fun m _ => by linarith [m.cast_nonneg (α := ℝ)]) p₀ ⟨ha₀_σ, hb₀_σ, hz₀⟩)).add
     (analyticAt_residueSum_hypergeometricMellinBarnes ha₀ hb₀ ha₀_σ hb₀_σ hz₀)
 
-/-- **Joint four-variable holomorphy of the separating-contour Mellin–Barnes integral.** On
-`{p | (∀ k : ℕ, p.1 ≠ -k) ∧ (∀ k : ℕ, p.2.1 ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`,
-`mellinBarnesIntegral a b c z` is jointly analytic in `(a, b, c, z)` across all lower parameters
-`c : ℂ` and across integer differences `a - b ∈ ℤ`. -/
+/-- *Joint four-variable holomorphy of the separating-contour Mellin–Barnes integral.* On
+{lean}`{p : ℂ × ℂ × ℂ × ℂ | (∀ k : ℕ, p.1 ≠ -k) ∧ (∀ k : ℕ, p.2.1 ≠ -k) ∧ -p.2.2.2 ∈ slitPlane}`,
+{forward_lean}`mellinBarnesIntegral a b c z` is jointly analytic in $`(a, b, c, z)` across all lower
+parameters $`c : \mathbb{C}` and across integer differences $`a - b \in \mathbb{Z}`. -/
 theorem analyticOnNhd_mellinBarnesIntegral :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ × ℂ × ℂ => mellinBarnesIntegral p.1 p.2.1 p.2.2.1 p.2.2.2)
       {p | (∀ k : ℕ, p.1 ≠ -k) ∧ (∀ k : ℕ, p.2.1 ≠ -k) ∧ -p.2.2.2 ∈ slitPlane} := by
@@ -492,8 +515,8 @@ theorem analyticOnNhd_mellinBarnesIntegral :
   exact (mellinBarnesIntegral_eq_hypergeometricMellinBarnes p.2.2.1 hσ
     (hav₀ p.1 hp.1).1 (hav₁ p.2.1 hp.2.1).1 hp.2.2.2).symm
 
-/-- `Complex.mellinBarnesIntegral` composed with four analytic functions is analytic wherever
-`fa x, fb x ∉ -ℕ` and `-fz x ∈ slitPlane`. -/
+/-- {name}`Complex.mellinBarnesIntegral` composed with four analytic functions is analytic wherever
+$`fa x, fb x \notin -\mathbb{N}` and {lean}`-fz x ∈ slitPlane`. -/
 theorem _root_.AnalyticAt.mellinBarnesIntegral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {fa fb fc fz : E → ℂ} {x : E}
     (hfa : AnalyticAt ℂ fa x) (hfb : AnalyticAt ℂ fb x) (hfc : AnalyticAt ℂ fc x)

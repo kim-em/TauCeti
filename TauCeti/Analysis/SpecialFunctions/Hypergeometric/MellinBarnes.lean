@@ -19,72 +19,85 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin–Barnes integrals for the Gauss hypergeometric function
 
 Two classical Mellin–Barnes vertical-line integrals represent the Gauss hypergeometric family along
-vertical lines `Re s = σ` separating left and right sequences of Gamma poles:
+vertical lines $`\operatorname{Re} s = \sigma` separating left and right sequences of Gamma poles:
 
-* **DLMF 15.6.6** in powers of `-z`, holomorphic on the cut plane `{z | -z ∈ Complex.slitPlane}`:
-  `(2π Γ(a) Γ(b))⁻¹ ∫ Γ(a + s) Γ(b + s) Γ(-s) Γ(c + s)⁻¹ (-z)^s dy`,
-  where `s = σ + i y` and `max (-Re a, -Re b) < σ < 0`.
-* **DLMF 15.6.7** in powers of `1 - z`, holomorphic on `{z | 1 - z ∈ Complex.slitPlane}` (and
-  absolutely integrable for every `z : ℂ`):
-  `(2π Γ(a) Γ(b) Γ(c - a) Γ(c - b))⁻¹ ∫ Γ(a + s) Γ(b + s) Γ(c - a - b - s) Γ(-s) (1 - z)^s dy`,
-  where `s = σ + i y` and `max (-Re a, -Re b) < σ < min (0, Re (c - a - b))`.
+* *DLMF 15.6.6* in powers of $`-z`, holomorphic on the cut plane
+  {lean}`{z | -z ∈ Complex.slitPlane}`:
+  $`(2\pi \Gamma(a) \Gamma(b))^{-1} \int \Gamma(a + s) \Gamma(b + s) \Gamma(-s) \Gamma(c + s)^{-1} (-z)^s \, dy`,
+  where $`s = \sigma + i y` and $`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < 0`.
+* *DLMF 15.6.7* in powers of $`1 - z`, holomorphic on {lean}`{z | 1 - z ∈ Complex.slitPlane}` (and
+  absolutely integrable for every $`z : \mathbb{C}`):
+  $`(2\pi \Gamma(a) \Gamma(b) \Gamma(c - a) \Gamma(c - b))^{-1} \int \Gamma(a + s) \Gamma(b + s) \Gamma(c - a - b - s) \Gamma(-s) (1 - z)^s \, dy`,
+  where $`s = \sigma + i y` and
+  $`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < \min(0, \operatorname{Re}(c - a - b))`.
 
 This file proves convergence and holomorphy of both Mellin–Barnes integrals on their respective cut
-planes, evaluates 15.6.6 against Euler's normalized integral `Complex.eulerIntegral` (`Re b < Re c`,
-`-Re b < σ < 0`, `-z ∈ slitPlane`), evaluates 15.6.7 against `Complex.eulerIntegral` on the full
-cut plane `{z | 1 - z ∈ slitPlane}`, and evaluates 15.6.7 against Mathlib's power series
-`Complex.regularizedGaussHGFun` and `Complex.ordinaryHypergeometric` (`‖z‖ < 1`).
+planes, evaluates 15.6.6 against Euler's normalized integral {name}`Complex.eulerIntegral`
+($`\operatorname{Re} b < \operatorname{Re} c`, $`-\operatorname{Re} b < \sigma < 0`,
+{forward_lean (ns := Complex)}`-z ∈ slitPlane`), evaluates 15.6.7 against
+{name}`Complex.eulerIntegral` on the full cut plane
+{forward_lean (ns := Complex)}`{z | 1 - z ∈ slitPlane}`, and evaluates 15.6.7 against Mathlib's
+power series {name}`Complex.regularizedGaussHGFun` and {forward}`Complex.ordinaryHypergeometric`
+($`\|z\| < 1`).
 
-On any pole-free line `Re s = σ`, Stirling's vertical-strip bounds give
-`O((1 + |y|)^K exp (-π |y|))` decay for the Gamma ratio in 15.6.6 locally uniformly in `c` (with
-polynomial exponent `K` depending on the `c`-ball) and `O((1 + |y|)^K exp (-2π |y|))` decay for the
-four-Gamma product in 15.6.7 at fixed `(a, b, c)`. Combined with `|arg w| < π` on `slitPlane` (and
-`|arg w| ≤ π` on `ℂ`), this yields integrability and holomorphy across the respective cut planes
-(jointly in `(c, z)` for 15.6.6).
+On any pole-free line $`\operatorname{Re} s = \sigma`, Stirling's vertical-strip bounds give
+$`O((1 + |y|)^K \exp (-\pi |y|))` decay for the Gamma ratio in 15.6.6 locally uniformly in $`c`
+(with polynomial exponent $`K` depending on the $`c`-ball) and $`O((1 + |y|)^K \exp (-2\pi |y|))`
+decay for the four-Gamma product in 15.6.7 at fixed $`(a, b, c)`. Combined with $`|\arg w| < \pi` on
+{forward_lean (ns := Complex)}`slitPlane` (and $`|\arg w| \le \pi` on $`\mathbb{C}`), this yields
+integrability and holomorphy across the respective cut planes (jointly in $`(c, z)` for 15.6.6).
 
-When `Re b < Re c` and `max (-Re a, -Re b) < σ < 0` (so `0 < Re b < Re c`), inserting the
-slit-plane binomial Mellin–Barnes integral `Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow`
-at `t * (-z)` into `Complex.eulerIntegral` and swapping integrations by Fubini's theorem
-evaluates Euler's integral to 15.6.6 across the whole cut plane `-z ∈ slitPlane`.
+When $`\operatorname{Re} b < \operatorname{Re} c` and
+$`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < 0` (so
+$`0 < \operatorname{Re} b < \operatorname{Re} c`), inserting the slit-plane binomial Mellin–Barnes
+integral {name}`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow` at $`t \cdot (-z)` into
+{name}`Complex.eulerIntegral` and swapping integrations by Fubini's theorem evaluates Euler's
+integral to 15.6.6 across the whole cut plane {forward_lean (ns := Complex)}`-z ∈ slitPlane`.
 Similarly, inserting the slit-plane binomial Mellin–Barnes integral
-`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow` into `Complex.eulerIntegral` at
-`1 - z * t = (1 - t) (1 + (t / (1 - t)) (1 - z))` and swapping integrations evaluates
-`Complex.eulerIntegral` to 15.6.7 on the entire cut plane `1 - z ∈ slitPlane`.
+{name}`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow` into {name}`Complex.eulerIntegral` at
+$`1 - z \cdot t = (1 - t)(1 + (t / (1 - t))(1 - z))` and swapping integrations evaluates
+{name}`Complex.eulerIntegral` to 15.6.7 on the entire cut plane
+{forward_lean (ns := Complex)}`1 - z ∈ slitPlane`.
 
-Restricting 15.6.7 to the open unit disk `‖z‖ < 1` and combining it with
-`Complex.regularizedGaussHGFun_eq_eulerIntegral` gives the Mellin–Barnes representations for
-`Complex.regularizedGaussHGFun` and `Complex.ordinaryHypergeometric` on `‖z‖ < 1`.
+Restricting 15.6.7 to the open unit disk $`\|z\| < 1` and combining it with
+{name}`Complex.regularizedGaussHGFun_eq_eulerIntegral` gives the Mellin–Barnes representations for
+{name}`Complex.regularizedGaussHGFun` and {forward}`Complex.ordinaryHypergeometric` on $`\|z\| < 1`.
 
 ## Main results
 
-* `Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow`,
-  `Complex.analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow`:
-  convergence and joint `(c, z)`-holomorphy of the Mellin–Barnes integral 15.6.6 on
-  `{p | -p.2 ∈ slitPlane}`.
-* `Complex.eulerIntegral_eq_mellinBarnes`: equality of `Complex.eulerIntegral` and the
-  Mellin–Barnes integral 15.6.6 on `{z | -z ∈ slitPlane}` when `Re b < Re c` and
-  `max (-Re a, -Re b) < σ < 0`.
-* `Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow`,
-  `Complex.analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow`:
-  convergence (for all `z : ℂ`) and `z`-holomorphy (on `{z | 1 - z ∈ slitPlane}`) of the
-  Mellin–Barnes integral 15.6.7.
-* `Complex.eulerIntegral_eq_mellinBarnes_one_sub`: equality of `Complex.eulerIntegral` and the
-  Mellin–Barnes integral 15.6.7 on the entire cut plane `{z | 1 - z ∈ slitPlane}`.
-* `Complex.regularizedGaussHGFun_eq_mellinBarnes_one_sub`,
-  `Complex.ordinaryHypergeometric_eq_mellinBarnes_one_sub`: equality of the regularized and
-  ordinary Gauss series with the Mellin–Barnes integral 15.6.7 on the open unit disk `‖z‖ < 1`.
+* {forward}`Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow`,
+  {forward}`Complex.analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow`:
+  convergence and joint $`(c, z)`-holomorphy of the Mellin–Barnes integral 15.6.6 on
+  {forward_lean (ns := Complex)}`{p : ℂ × ℂ | -p.2 ∈ slitPlane}`.
+* {forward}`Complex.eulerIntegral_eq_mellinBarnes`: equality of {name}`Complex.eulerIntegral` and
+  the Mellin–Barnes integral 15.6.6 on {forward_lean (ns := Complex)}`{z | -z ∈ slitPlane}` when
+  $`\operatorname{Re} b < \operatorname{Re} c` and
+  $`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < 0`.
+* {forward}`Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow`,
+  {forward}`Complex.analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow`:
+  convergence (for all $`z : \mathbb{C}`) and $`z`-holomorphy (on
+  {forward_lean (ns := Complex)}`{z | 1 - z ∈ slitPlane}`) of the Mellin–Barnes integral 15.6.7.
+* {forward}`Complex.eulerIntegral_eq_mellinBarnes_one_sub`: equality of
+  {name}`Complex.eulerIntegral` and the Mellin–Barnes integral 15.6.7 on the entire cut plane
+  {forward_lean (ns := Complex)}`{z | 1 - z ∈ slitPlane}`.
+* {forward}`Complex.regularizedGaussHGFun_eq_mellinBarnes_one_sub`,
+  {forward}`Complex.ordinaryHypergeometric_eq_mellinBarnes_one_sub`: equality of the regularized and
+  ordinary Gauss series with the Mellin–Barnes integral 15.6.7 on the open unit disk $`\|z\| < 1`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.6, equations
   [15.6.6](https://dlmf.nist.gov/15.6.E6) and [15.6.7](https://dlmf.nist.gov/15.6.E7).
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §§14.5–14.51.
-* G. E. Andrews, R. Askey, and R. Roy, *Special Functions*, §2.4.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §§14.5–14.51.
+* G. E. Andrews, R. Askey, and R. Roy, _Special Functions_, §2.4.
 -/
 
 public section
@@ -96,10 +109,11 @@ open scoped Nat Topology
 
 namespace Complex
 
-/-! ### DLMF 15.6.6: Mellin–Barnes representation in powers of `-z` -/
+/-! ### DLMF 15.6.6: Mellin–Barnes representation in powers of $`-z` -/
 
 /-- Three-Gamma decay estimate for the fixed factors of 15.6.6: on any pole-free vertical line
-`Re s = σ`, `‖Γ(a + s) Γ(b + s) Γ(-s)‖ ≤ C (1 + |y|) ^ K exp (-3π |y| / 2)`. -/
+$`\operatorname{Re} s = \sigma`,
+$`\|\Gamma(a + s) \Gamma(b + s) \Gamma(-s)\| \le C (1 + |y|)^K \exp (-3\pi |y| / 2)`. -/
 private theorem exists_norm_three_Gamma_le {a b : ℂ} {σ : ℝ}
     (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
     ∃ C > 0, ∃ K : ℝ, ∀ y : ℝ,
@@ -131,19 +145,20 @@ private theorem exists_norm_three_Gamma_le {a b : ℂ} {σ : ℝ}
   refine h123.trans_eq ?_
   rw [hrate]
 
-/-- Continuity in `y` of `Γ(a + (σ + i y))` along a pole-free vertical line. -/
+/-- Continuity in $`y` of $`\Gamma(a + (\sigma + i y))` along a pole-free vertical line. -/
 private theorem continuous_Gamma_add_contour {a : ℂ} {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) :
     Continuous fun y : ℝ ↦ Gamma (a + ((σ : ℂ) + y * I)) := by
   simpa only [← add_assoc] using continuous_Gamma_add_mul_I (w := a + σ) (by simpa using ha)
 
-/-- Continuity in `y` of `Γ(-(σ + i y))` along a pole-free vertical line. -/
+/-- Continuity in $`y` of $`\Gamma(-(\sigma + i y))` along a pole-free vertical line. -/
 private theorem continuous_Gamma_neg_contour {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ n) :
     Continuous fun y : ℝ ↦ Gamma (-((σ : ℂ) + y * I)) := by
   convert continuous_Gamma_sub_mul_I (w := -σ) (fun n hn ↦ hσ n (by simp at hn; linarith))
     using 3 with y
   ring
 
-/-- Continuity in `y` of the three-Gamma factor `Γ(a + s) Γ(b + s) Γ(-s)` in DLMF 15.6.6. -/
+/-- Continuity in $`y` of the three-Gamma factor $`\Gamma(a + s) \Gamma(b + s) \Gamma(-s)` in DLMF
+15.6.6. -/
 private theorem continuous_three_Gamma {a b : ℂ} {σ : ℝ}
     (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
     Continuous fun y : ℝ ↦
@@ -151,7 +166,7 @@ private theorem continuous_three_Gamma {a b : ℂ} {σ : ℝ}
   ((continuous_Gamma_add_contour ha).mul (continuous_Gamma_add_contour hb)).mul
     (continuous_Gamma_neg_contour hσ)
 
-/-- Continuity in `y` of the integrand of the Mellin–Barnes representation 15.6.6. -/
+/-- Continuity in $`y` of the integrand of the Mellin–Barnes representation 15.6.6. -/
 private theorem continuous_mellinBarnesIntegrand {a b : ℂ} (c z : ℂ) (hz : -z ∈ slitPlane)
     {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -164,8 +179,9 @@ private theorem continuous_mellinBarnesIntegrand {a b : ℂ} (c z : ℂ) (hz : -
     continuous_const.cpow (by fun_prop) (fun _ ↦ hz)
   exact ((continuous_three_Gamma ha hb hσ).mul hGc).mul hpow
 
-/-- On every vertical line `Re s = σ` avoiding the poles of `Γ(a + s)`, `Γ(b + s)`, and `Γ(-s)`,
-the Mellin–Barnes integrand of DLMF 15.6.6 is integrable for every `c : ℂ` and `-z ∈ slitPlane`. -/
+/-- On every vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of $`\Gamma(a + s)`,
+$`\Gamma(b + s)`, and $`\Gamma(-s)`, the Mellin–Barnes integrand of DLMF 15.6.6 is integrable for
+every $`c : \mathbb{C}` and {lean}`-z ∈ slitPlane`. -/
 theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow {a b : ℂ} (c : ℂ) {z : ℂ}
     (hz : -z ∈ slitPlane) {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -196,7 +212,7 @@ theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow {a b : �
     (abs_arg_lt_pi_of_mem_slitPlane hz)).congr (Eventually.of_forall fun y ↦ ?_)
   simp only [g, smul_eq_mul]; ring
 
-/-- Pointwise Fréchet derivative in `(c, z)` of the Mellin–Barnes integrand of DLMF 15.6.6. -/
+/-- Pointwise Fréchet derivative in $`(c, z)` of the Mellin–Barnes integrand of DLMF 15.6.6. -/
 private theorem hasFDerivAt_mellinBarnesIntegrand (g : ℂ) (σ y : ℝ) {p : ℂ × ℂ}
     (hzp : -p.2 ∈ slitPlane) :
     HasFDerivAt
@@ -276,9 +292,9 @@ private theorem norm_fderiv_mellinBarnesIntegrand_le {g : ℂ} {σ y Cg Kg Cc p_
           ((1 + |y|) ^ (Kg + p_exp + 1) * Real.exp (-((π - θ) * |y|))) := by
           dsimp [W]; ring
 
-/-- On every vertical line `Re s = σ` avoiding the poles of `Γ(a + s)`, `Γ(b + s)`, and `Γ(-s)`,
-the Mellin–Barnes integral of DLMF 15.6.6 is jointly holomorphic in `(c, z)` on
-`{p : ℂ × ℂ | -p.2 ∈ slitPlane}`. -/
+/-- On every vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of $`\Gamma(a + s)`,
+$`\Gamma(b + s)`, and $`\Gamma(-s)`, the Mellin–Barnes integral of DLMF 15.6.6 is jointly
+holomorphic in $`(c, z)` on {lean}`{p : ℂ × ℂ | -p.2 ∈ slitPlane}`. -/
 theorem analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow {a b : ℂ}
     {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
     AnalyticOnNhd ℂ
@@ -348,11 +364,11 @@ theorem analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_c
     (integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow p₀.1 hp₀ ha hb hσ)
     hF'_meas h_bound h_dom_int h_diff).differentiableAt.differentiableWithinAt
 
-/-- Shared Fubini swap and inner Beta evaluation for Euler–Mellin–Barnes identities: if on `(0, 1)`
-the scaled Euler integrand expands pointwise as `(2π)⁻¹` times the vertical integral of a
-Beta-weighted Mellin–Barnes kernel with measurable exponents `u y`, `v y` of constant positive real
-parts `u₀`, `v₀`, then `eulerIntegral a b c z` equals the normalized vertical integral with the Beta
-factor `Γ(u y) Γ(v y) / Γ(u y + v y)`. -/
+/-- Shared Fubini swap and inner Beta evaluation for Euler–Mellin–Barnes identities: if on $`(0, 1)`
+the scaled Euler integrand expands pointwise as $`(2\pi)^{-1}` times the vertical integral of a
+Beta-weighted Mellin–Barnes kernel with measurable exponents $`u(y)`, $`v(y)` of constant positive
+real parts {lean}`u₀`, {lean}`v₀`, then {lean}`eulerIntegral a b c z` equals the normalized vertical
+integral with the Beta factor $`\Gamma(u y) \Gamma(v y) / \Gamma(u y + v y)`. -/
 private theorem eulerIntegral_eq_of_pointwise_mellinBarnes {a b c z w : ℂ} {σ u₀ v₀ : ℝ}
     {u v : ℝ → ℂ}
     (hσ : σ < 0) (haσ : -a.re < σ) (hw : w ∈ slitPlane)
@@ -405,8 +421,8 @@ private theorem eulerIntegral_eq_of_pointwise_mellinBarnes {a b c z w : ℂ} {σ
   simp only [mul_inv_rev]
   ring
 
-/-- Pointwise Mellin–Barnes expansion of the Euler integrand in powers of `-z` for `t ∈ (0, 1)`
-and `-z ∈ Complex.slitPlane`, used in the Fubini proof of DLMF 15.6.6. -/
+/-- Pointwise Mellin–Barnes expansion of the Euler integrand in powers of $`-z` for $`t \in (0, 1)`
+and {lean}`-z ∈ Complex.slitPlane`, used in the Fubini proof of DLMF 15.6.6. -/
 private theorem mul_eulerIntegrand_eq_integral_mellinBarnes {a b c z : ℂ} {σ t : ℝ}
     (hz : -z ∈ slitPlane) (hσ : σ < 0) (haσ : -a.re < σ) (ht0 : 0 < t) :
     Gamma a * ((t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)) =
@@ -441,11 +457,13 @@ private theorem mul_eulerIntegrand_eq_integral_mellinBarnes {a b c z : ℂ} {σ 
           congr 1
           exact integral_congr_ae (Eventually.of_forall hsplit)
 
-/-- **Mellin–Barnes integral for Euler's hypergeometric integral**
-([DLMF 15.6.6](https://dlmf.nist.gov/15.6.E6)). For `Re b < Re c`, `-z ∈ slitPlane`, and any
-vertical line `Re s = σ` with `max (-Re a, -Re b) < σ < 0` (which in particular forces
-`0 < Re b < Re c`),
-`eulerIntegral a b c z = (2π Γ(a) Γ(b))⁻¹ ∫ Γ(a + s) Γ(b + s) Γ(-s) Γ(c + s)⁻¹ (-z)^s dy`. -/
+/-- *Mellin–Barnes integral for Euler's hypergeometric integral* ([DLMF
+15.6.6](https://dlmf.nist.gov/15.6.E6)). For $`\operatorname{Re} b < \operatorname{Re} c`,
+{lean}`-z ∈ slitPlane`, and any vertical line $`\operatorname{Re} s = \sigma` with
+$`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < 0` (which in particular forces
+$`0 < \operatorname{Re} b < \operatorname{Re} c`),
+$`\operatorname{eulerIntegral}(a, b, c, z) = (2\pi \Gamma(a) \Gamma(b))^{-1} \int \Gamma(a + s) \Gamma(b + s) \Gamma(-s) \Gamma(c + s)^{-1} (-z)^s \, dy`.
+-/
 theorem eulerIntegral_eq_mellinBarnes (a : ℂ) {b c z : ℂ} (hbc : b.re < c.re)
     (hz : -z ∈ slitPlane) {σ : ℝ} (hσ : σ < 0) (haσ : -a.re < σ) (hbσ : -b.re < σ) :
     eulerIntegral a b c z = (2 * π * Gamma a * Gamma b)⁻¹ *
@@ -471,10 +489,12 @@ theorem eulerIntegral_eq_mellinBarnes (a : ℂ) {b c z : ℂ} (hbc : b.re < c.re
   congr 1
   field_simp [hΓcb]
 
-/-! ### DLMF 15.6.7: Mellin–Barnes representation in powers of `1 - z` -/
+/-! ### DLMF 15.6.7: Mellin–Barnes representation in powers of $`1 - z` -/
 
 /-- Four-Gamma decay estimate for the fixed factors of 15.6.7: on any pole-free vertical line
-`Re s = σ`, `‖Γ(a + s) Γ(b + s) Γ(c - a - b - s) Γ(-s)‖ ≤ C (1 + |y|) ^ K exp (-2π |y|)`. -/
+$`\operatorname{Re} s = \sigma`,
+$`\|\Gamma(a + s) \Gamma(b + s) \Gamma(c - a - b - s) \Gamma(-s)\| \le C (1 + |y|)^K \exp (-2\pi |y|)`.
+-/
 private theorem exists_norm_four_Gamma_le {a b c : ℂ} {σ : ℝ}
     (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hc : ∀ n : ℕ, (c - a - b).re - σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -501,7 +521,7 @@ private theorem exists_norm_four_Gamma_le {a b c : ℂ} {σ : ℝ}
     h2).trans_eq ?_
   rw [hrate]
 
-/-- Continuity in `y` of the four-Gamma factor in DLMF 15.6.7. -/
+/-- Continuity in $`y` of the four-Gamma factor in DLMF 15.6.7. -/
 private theorem continuous_four_Gamma {a b c : ℂ} {σ : ℝ}
     (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hc : ∀ n : ℕ, (c - a - b).re - σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -532,10 +552,10 @@ private theorem four_Gamma_meas_and_bound {a b c : ℂ} {σ : ℝ}
   exact ⟨(continuous_four_Gamma ha hb hc hσ).aestronglyMeasurable,
     Cg, Kg, Eventually.of_forall hbg⟩
 
-/-- On every vertical line `Re s = σ` avoiding the poles of all four Gamma factors, the
-Mellin–Barnes integrand of DLMF 15.6.7 is integrable on `ℝ` for every `z : ℂ` (since
-`|arg (1 - z)| ≤ π` leaves at least `exp (-π |y|)` decay against the four-Gamma `exp (-2π |y|)`
-factor). -/
+/-- On every vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of all four Gamma
+factors, the Mellin–Barnes integrand of DLMF 15.6.7 is integrable on $`\mathbb{R}` for every
+$`z : \mathbb{C}` (since {lean}`|arg (1 - z)| ≤ π` leaves at least $`\exp (-\pi |y|)` decay against
+the four-Gamma $`\exp (-2\pi |y|)` factor). -/
 theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow {a b c : ℂ} (z : ℂ)
     {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hc : ∀ n : ℕ, (c - a - b).re - σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -549,8 +569,9 @@ theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow {a b c :
     (Eventually.of_forall fun y ↦ ?_)
   simp only [smul_eq_mul]; ring
 
-/-- On every vertical line `Re s = σ` avoiding the poles of all four Gamma factors, the
-Mellin–Barnes integral of DLMF 15.6.7 is holomorphic on `{z | 1 - z ∈ slitPlane}`. -/
+/-- On every vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of all four Gamma
+factors, the Mellin–Barnes integral of DLMF 15.6.7 is holomorphic on
+{lean}`{z | 1 - z ∈ slitPlane}`. -/
 theorem analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_cpow {a b c : ℂ}
     {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n) (hb : ∀ n : ℕ, b.re + σ ≠ -n)
     (hc : ∀ n : ℕ, (c - a - b).re - σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -572,8 +593,8 @@ theorem analyticOnNhd_integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma_mul_one_sub_c
   ext y
   simp only [smul_eq_mul]; ring
 
-/-- Pointwise Mellin–Barnes expansion of the Euler integrand in powers of `1 - z` for `t ∈ (0, 1)`
-and `1 - z ∈ Complex.slitPlane`, used in the Fubini proof of DLMF 15.6.7. -/
+/-- Pointwise Mellin–Barnes expansion of the Euler integrand in powers of $`1 - z` for
+$`t \in (0, 1)` and {lean}`1 - z ∈ Complex.slitPlane`, used in the Fubini proof of DLMF 15.6.7. -/
 private theorem mul_eulerIntegrand_eq_integral_mellinBarnes_one_sub {a b c z : ℂ} {σ t : ℝ}
     (hz : 1 - z ∈ slitPlane) (hσ : σ < 0) (haσ : -a.re < σ) (ht0 : 0 < t) (ht1 : t < 1) :
     Gamma a * ((t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)) =
@@ -617,12 +638,13 @@ private theorem mul_eulerIntegrand_eq_integral_mellinBarnes_one_sub {a b c z : �
           congr 1
           exact integral_congr_ae (Eventually.of_forall hsplit)
 
-/-- **Mellin–Barnes integral for Euler's hypergeometric integral in `1 - z` (DLMF 15.6.7).**
-On the entire cut plane `1 - z ∈ Complex.slitPlane`, for any vertical line `Re s = σ` separating
-the left-opening poles of `Γ(a + s) Γ(b + s)` from the right-opening poles of
-`Γ(c - a - b - s) Γ(-s)` (`-min(Re a, Re b) < σ < min(0, Re(c - a - b))`),
-`Complex.eulerIntegral a b c z = (2π Γ(a) Γ(b) Γ(c - a) Γ(c - b))⁻¹ ∫_ℝ Γ(a + s) Γ(b + s)
-  Γ(c - a - b - s) Γ(-s) (1 - z)^s`. -/
+/-- *Mellin–Barnes integral for Euler's hypergeometric integral in $`1 - z` (DLMF 15.6.7).* On the
+entire cut plane {lean}`1 - z ∈ Complex.slitPlane`, for any vertical line
+$`\operatorname{Re} s = \sigma` separating the left-opening poles of $`\Gamma(a + s) \Gamma(b + s)`
+from the right-opening poles of $`\Gamma(c - a - b - s) \Gamma(-s)`
+($`-\min(\operatorname{Re} a, \operatorname{Re} b) < \sigma < \min(0, \operatorname{Re}(c - a - b))`),
+$`\operatorname{eulerIntegral}(a, b, c, z) = (2\pi \Gamma(a) \Gamma(b) \Gamma(c - a) \Gamma(c - b))^{-1} \int_{\mathbb{R}} \Gamma(a + s) \Gamma(b + s) \Gamma(c - a - b - s) \Gamma(-s) (1 - z)^s`.
+-/
 theorem eulerIntegral_eq_mellinBarnes_one_sub {a b c z : ℂ} {σ : ℝ}
     (hz : 1 - z ∈ slitPlane) (hσ : σ < 0) (hcab : σ < (c - a - b).re)
     (haσ : -a.re < σ) (hbσ : -b.re < σ) :
@@ -653,11 +675,12 @@ theorem eulerIntegral_eq_mellinBarnes_one_sub {a b c z : ℂ} {σ : ℝ}
   simp only [mul_inv_rev]
   ring
 
-/-- **Mellin–Barnes integral for the regularized Gauss hypergeometric series**
-([DLMF 15.6.7](https://dlmf.nist.gov/15.6.E7)) on the open unit disk `‖z‖ < 1`: on any vertical
-line `Re s = σ` with `max (-Re a, -Re b) < σ < min (0, Re (c - a - b))`,
-`regularizedGaussHGFun a b c z =
-  (2π Γ(a) Γ(b) Γ(c - a) Γ(c - b))⁻¹ ∫ Γ(a + s) Γ(b + s) Γ(c - a - b - s) Γ(-s) (1 - z)^s dy`. -/
+/-- *Mellin–Barnes integral for the regularized Gauss hypergeometric series* ([DLMF
+15.6.7](https://dlmf.nist.gov/15.6.E7)) on the open unit disk $`\|z\| < 1`: on any vertical line
+$`\operatorname{Re} s = \sigma` with
+$`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < \min(0, \operatorname{Re}(c - a - b))`,
+$`\operatorname{regularizedGaussHGFun}(a, b, c, z) = (2\pi \Gamma(a) \Gamma(b) \Gamma(c - a) \Gamma(c - b))^{-1} \int \Gamma(a + s) \Gamma(b + s) \Gamma(c - a - b - s) \Gamma(-s) (1 - z)^s \, dy`.
+-/
 theorem regularizedGaussHGFun_eq_mellinBarnes_one_sub (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1)
     {σ : ℝ} (hσ : σ < 0) (hσc : σ < (c - a - b).re) (haσ : -a.re < σ) (hbσ : -b.re < σ) :
     regularizedGaussHGFun a b c z =
@@ -672,9 +695,9 @@ theorem regularizedGaussHGFun_eq_mellinBarnes_one_sub (a b c : ℂ) {z : ℂ} (h
   rw [regularizedGaussHGFun_eq_eulerIntegral a hb hbc hz,
     eulerIntegral_eq_mellinBarnes_one_sub h1z hσ hσc haσ hbσ]
 
-/-- **Mellin–Barnes integral for the ordinary Gauss hypergeometric series** on `‖z‖ < 1`. Since the
-separating-line hypotheses imply `0 < Re a` and `0 < Re (c - a)`, hence `0 < Re c`, no separate
-non-pole condition on `c` is required. -/
+/-- *Mellin–Barnes integral for the ordinary Gauss hypergeometric series* on $`\|z\| < 1`. Since the
+separating-line hypotheses imply $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} (c - a)`,
+hence $`0 < \operatorname{Re} c`, no separate non-pole condition on {lean}`c` is required. -/
 theorem ordinaryHypergeometric_eq_mellinBarnes_one_sub (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1)
     {σ : ℝ} (hσ : σ < 0) (hσc : σ < (c - a - b).re) (haσ : -a.re < σ) (hbσ : -b.re < σ) :
     ordinaryHypergeometric a b c z =

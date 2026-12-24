@@ -9,52 +9,60 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Log
 public import TauCeti.Analysis.SpecialFunctions.Gamma.SectorialDigamma
 public import Mathlib.Analysis.SpecialFunctions.Stirling
 import TauCeti.Analysis.SpecialFunctions.Integrals.Periodic.Stieltjes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stirling's formula on sectors
 
-On the slit plane `ℂ ∖ (-∞, 0]`, the remainder
-`stirlingRemainder z = logGamma z - ((z - 1 / 2) * log z - z + log (2π) / 2)`
-in Stirling's formula (with `log` the principal branch) satisfies the periodic-quadratic Stieltjes
+On the slit plane $`\mathbb{C} \setminus (-\infty, 0]`, the remainder
+$`\operatorname{stirlingRemainder}(z) = \log\Gamma(z) - \left((z - 1/2) \log z - z + \log(2\pi)/2\right)`
+in Stirling's formula (with $`\log` the principal branch) satisfies the periodic-quadratic Stieltjes
 integral representation
-`stirlingRemainder z = ∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ 2 dt`
-(`TauCeti.stirlingRemainder_eq_integral`).
+$`\operatorname{stirlingRemainder}(z) = \int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2)/2}{(z + t)^2} \, dt`
+({forward}`TauCeti.stirlingRemainder_eq_integral`).
 
-The proof identifies the derivative of `stirlingRemainder` with `ψ(z) - log z + 1 / (2z)`, matches
-it to the derivative of the Stieltjes integral via
-`Complex.digamma_sub_log_add_inv_two_mul_eq_integral` and
-`TauCeti.hasDerivAt_integral_fract_sub_fract_sq_div_add_pow`, and fixes the additive constant at
-`0` by letting `z = n + 1 → ∞` using Stirling's formula for `n!`
-(`Stirling.tendsto_log_factorial_sub_stirling`).
+The proof identifies the derivative of
+{forward (full := TauCeti.stirlingRemainder)}`stirlingRemainder` with
+$`\psi(z) - \log z + 1 / (2z)`, matches it to the derivative of the Stieltjes integral via
+{name}`Complex.digamma_sub_log_add_inv_two_mul_eq_integral` and
+{name}`TauCeti.hasDerivAt_integral_fract_sub_fract_sq_div_add_pow`, and fixes the additive constant
+at $`0` by letting $`z = n + 1 \to \infty` using Stirling's formula for $`n!`
+({forward}`Stirling.tendsto_log_factorial_sub_stirling`).
 
-Sharp `1 / 12` slit-plane and closed-sector bounds (and the resulting bound for `log ‖Γ s‖`
-as well as the `1 / 6` bound on the closed right half-plane) are proved via the periodic
-Bernoulli expansion in `TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Sector.lean`, whose
-consequences on vertical strips are in
-`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Vertical.lean`. Higher derivatives of
-`stirlingRemainder` are in `TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Series.lean`, and
-their positive-axis sign alternation and asymptotic bounds are in
-`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Remainder.lean`.
+Sharp $`1 / 12` slit-plane and closed-sector bounds (and the resulting bound for
+$`\log \|\Gamma s\|` as well as the $`1 / 6` bound on the closed right half-plane) are proved via
+the periodic Bernoulli expansion in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Sector`, whose consequences on
+vertical strips are in {module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical`.
+Higher derivatives of {forward (full := TauCeti.stirlingRemainder)}`stirlingRemainder` are in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Series`, and their positive-axis
+sign alternation and asymptotic bounds are in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Remainder`.
 
 ## Main declarations
 
-* `Stirling.tendsto_log_factorial_sub_stirling`: the logarithmic form of Stirling's formula at
-  `n + 1`.
-* `TauCeti.stirlingRemainder`: the remainder `logGamma s - ((s - 1/2) log s - s + log (2π) / 2)`
-  in Stirling's formula on the slit plane, together with its real-part and positive-real
-  evaluations (`TauCeti.stirlingRemainder_re`, `TauCeti.stirlingRemainder_ofReal`), derivative,
-  conjugation symmetry, shift identity, exponential form (`TauCeti.Gamma_eq_sqrt_two_pi_mul_exp`),
-  and vanishing limit at positive integers.
-* `TauCeti.stirlingRemainder_eq_integral`: Stieltjes integral representation of
-  `stirlingRemainder` on `slitPlane`.
+* {forward}`Stirling.tendsto_log_factorial_sub_stirling`: the logarithmic form of Stirling's formula
+  at $`n + 1`.
+* {forward}`TauCeti.stirlingRemainder`: the remainder
+  $`\log\Gamma(s) - \left((s - 1/2) \log s - s + \log(2\pi)/2\right)` in Stirling's formula on the
+  slit plane, together with its real-part and positive-real evaluations
+  ({forward}`TauCeti.stirlingRemainder_re`, {forward}`TauCeti.stirlingRemainder_ofReal`),
+  derivative, conjugation symmetry, shift identity, exponential form
+  ({forward}`TauCeti.Gamma_eq_sqrt_two_pi_mul_exp`), and vanishing limit at positive integers.
+* {forward}`TauCeti.stirlingRemainder_eq_integral`: Stieltjes integral representation of
+  {forward (full := TauCeti.stirlingRemainder)}`stirlingRemainder` on
+  {name (full := Complex.slitPlane)}`slitPlane`.
 
 ## References
 
 * G. Nemes, *Error bounds and exponential improvements for the asymptotic expansions of the gamma
-  function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A **145** (2015), 571–596, §2
+  function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A *145* (2015), 571–596, §2
   (eq. (2.5) and Lemma 2.1).
-* [F. W. J. Olver et al., *NIST Digital Library of Mathematical Functions*, §5.11](https://dlmf.nist.gov/5.11).
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., §12.33.
+* [F. W. J. Olver et al., _NIST Digital Library of Mathematical Functions_,
+  §5.11](https://dlmf.nist.gov/5.11).
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., §12.33.
 -/
 
 public section
@@ -63,8 +71,8 @@ open Complex Real Filter Set Topology MeasureTheory
 
 namespace Stirling
 
-/-- Stirling's formula in logarithmic form at `n + 1`:
-`log n! - ((n + 1/2) log (n + 1) - (n + 1) + log (2π) / 2) → 0`. -/
+/-- Stirling's formula in logarithmic form at $`n + 1`:
+$`\log n! - ((n + 1/2) \log (n + 1) - (n + 1) + \log (2\pi) / 2) \to 0`. -/
 theorem tendsto_log_factorial_sub_stirling :
     Tendsto (fun n : ℕ ↦ Real.log (n.factorial : ℝ) -
       (((n : ℝ) + 1 / 2) * Real.log ((n : ℝ) + 1) - ((n : ℝ) + 1) + Real.log (2 * π) / 2))
@@ -94,25 +102,27 @@ end Stirling
 namespace TauCeti
 
 /-- The remainder in Stirling's asymptotic expansion of the normalized logarithm of Gamma:
-`stirlingRemainder s = logGamma s - ((s - 1 / 2) * log s - s + log (2π) / 2)`. -/
+$`\operatorname{stirlingRemainder}(s) = \log\Gamma(s) - \left((s - 1/2) \log s - s + \log(2\pi)/2\right)`.
+-/
 noncomputable def stirlingRemainder (s : ℂ) : ℂ :=
   logGamma s - ((s - 1 / 2) * Complex.log s - s + (Real.log (2 * π) / 2 : ℝ))
 
-/-- Unfolding formula for `TauCeti.stirlingRemainder`. -/
+/-- Unfolding formula for {name}`TauCeti.stirlingRemainder`. -/
 theorem stirlingRemainder_def (s : ℂ) :
     stirlingRemainder s =
       logGamma s - ((s - 1 / 2) * Complex.log s - s + (Real.log (2 * π) / 2 : ℝ)) := by
   rfl
 
-/-- Decomposition of `logGamma` into Stirling's main term plus `stirlingRemainder`. -/
+/-- Decomposition of {name}`logGamma` into Stirling's main term plus {name}`stirlingRemainder`. -/
 theorem logGamma_eq_add_stirlingRemainder (s : ℂ) :
     logGamma s = (s - 1 / 2) * Complex.log s - s + (Real.log (2 * π) / 2 : ℝ) +
       stirlingRemainder s := by
   rw [stirlingRemainder_def]
   ring
 
-/-- Exponential Stirling representation of `Complex.Gamma` on the slit plane:
-`Γ(z) = √(2π) * exp ((z - 1/2) * log z - z + stirlingRemainder z)`. -/
+/-- Exponential Stirling representation of {name}`Complex.Gamma` on the slit plane:
+$`\Gamma(z) = \sqrt{2\pi} \cdot \exp((z - 1/2) \cdot \log z - z + \operatorname{stirlingRemainder}(z))`.
+-/
 theorem Gamma_eq_sqrt_two_pi_mul_exp {z : ℂ} (hz : z ∈ slitPlane) :
     Complex.Gamma z =
       (Real.sqrt (2 * π) : ℂ) *
@@ -127,13 +137,14 @@ theorem Gamma_eq_sqrt_two_pi_mul_exp {z : ℂ} (hz : z ∈ slitPlane) :
       Real.exp_log (by positivity)]
   rw [← exp_logGamma hz, hlog, Complex.exp_add, ← Complex.ofReal_exp, hexp_half]
 
-/-- At `1`, `stirlingRemainder 1 = 1 - log (2π) / 2`. -/
+/-- At $`1`, {lean}`stirlingRemainder 1 = 1 - (Real.log (2 * π) / 2 : ℝ)`. -/
 @[simp]
 theorem stirlingRemainder_one : stirlingRemainder 1 = 1 - (Real.log (2 * π) / 2 : ℝ) := by
   simp [stirlingRemainder_def]
   ring
 
-/-- The derivative of `stirlingRemainder` on the slit plane is `ψ(z) - log z + 1 / (2z)`. -/
+/-- The derivative of {name}`stirlingRemainder` on the slit plane is $`\psi(z) - \log z + 1 / (2z)`.
+-/
 theorem hasDerivAt_stirlingRemainder {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt stirlingRemainder (digamma z - Complex.log z + (2 * z)⁻¹) z := by
   have hz0 := slitPlane_ne_zero hz
@@ -145,28 +156,28 @@ theorem hasDerivAt_stirlingRemainder {z : ℂ} (hz : z ∈ slitPlane) :
   field_simp
   ring
 
-/-- `stirlingRemainder` is complex differentiable on the slit plane. -/
+/-- {name}`stirlingRemainder` is complex differentiable on the slit plane. -/
 theorem differentiableOn_stirlingRemainder : DifferentiableOn ℂ stirlingRemainder slitPlane :=
   fun _ hz ↦ (hasDerivAt_stirlingRemainder hz).differentiableAt.differentiableWithinAt
 
-/-- `stirlingRemainder` is complex analytic at every point of the slit plane. -/
+/-- {name}`stirlingRemainder` is complex analytic at every point of the slit plane. -/
 theorem analyticOnNhd_stirlingRemainder : AnalyticOnNhd ℂ stirlingRemainder slitPlane :=
   differentiableOn_stirlingRemainder.analyticOnNhd isOpen_slitPlane
 
-/-- Formula for `deriv stirlingRemainder` on the slit plane. -/
+/-- Formula for {lean}`deriv stirlingRemainder` on the slit plane. -/
 theorem deriv_stirlingRemainder {z : ℂ} (hz : z ∈ slitPlane) :
     deriv stirlingRemainder z = digamma z - Complex.log z + (2 * z)⁻¹ :=
   (hasDerivAt_stirlingRemainder hz).deriv
 
-/-- `stirlingRemainder` commutes with complex conjugation on the slit plane. -/
+/-- {name}`stirlingRemainder` commutes with complex conjugation on the slit plane. -/
 theorem stirlingRemainder_conj {z : ℂ} (hz : z ∈ slitPlane) :
     stirlingRemainder ((starRingEnd ℂ) z) = (starRingEnd ℂ) (stirlingRemainder z) := by
   rw [stirlingRemainder_def, stirlingRemainder_def, logGamma_conj hz,
     Complex.log_conj z (slitPlane_arg_ne_pi hz)]
   simp [map_ofNat]
 
-/-- On the slit plane, the real part of `stirlingRemainder z` is the error in Stirling's formula
-for `log ‖Γ z‖`. -/
+/-- On the slit plane, the real part of {lean}`stirlingRemainder z` is the error in Stirling's
+formula for $`\log \|\Gamma z\|`. -/
 theorem stirlingRemainder_re {z : ℂ} (hz : z ∈ slitPlane) :
     (stirlingRemainder z).re =
       Real.log ‖Complex.Gamma z‖ -
@@ -176,8 +187,8 @@ theorem stirlingRemainder_re {z : ℂ} (hz : z ∈ slitPlane) :
     normSq_ofNat, re_ofNat]
   norm_num
 
-/-- On the positive real axis, `stirlingRemainder x` is the real logarithmic Stirling remainder
-cast to `ℂ`. -/
+/-- On the positive real axis, {lean}`stirlingRemainder x` is the real logarithmic Stirling
+remainder cast to $`\mathbb{C}`. -/
 theorem stirlingRemainder_ofReal {x : ℝ} (hx : 0 < x) :
     stirlingRemainder x =
       ((Real.log (Real.Gamma x) -
@@ -186,20 +197,20 @@ theorem stirlingRemainder_ofReal {x : ℝ} (hx : 0 < x) :
   push_cast
   ring
 
-/-- On the positive real axis, `stirlingRemainder` is real-valued. -/
+/-- On the positive real axis, {name}`stirlingRemainder` is real-valued. -/
 theorem stirlingRemainder_ofReal_im {x : ℝ} (hx : 0 < x) :
     (stirlingRemainder x).im = 0 := by
   rw [stirlingRemainder_ofReal hx, ofReal_im]
 
-/-- Shift relation for `stirlingRemainder` under `z ↦ z + 1` on the slit plane. -/
+/-- Shift relation for {name}`stirlingRemainder` under $`z \mapsto z + 1` on the slit plane. -/
 theorem stirlingRemainder_add_one {z : ℂ} (hz : z ∈ slitPlane) :
     stirlingRemainder (z + 1) =
       stirlingRemainder z + 1 - (z + 1 / 2) * (Complex.log (z + 1) - Complex.log z) := by
   rw [stirlingRemainder_def, stirlingRemainder_def, logGamma_add_one hz]
   ring
 
-/-- At the positive integers `n + 1`, `stirlingRemainder (n + 1) → 0`: this is Stirling's formula
-for `n!`. -/
+/-- At the positive integers $`n + 1`, $`\operatorname{stirlingRemainder}(n + 1) \to 0`: this is
+Stirling's formula for $`n!`. -/
 theorem tendsto_stirlingRemainder_natCast_add_one :
     Tendsto (fun n : ℕ ↦ stirlingRemainder ((n : ℝ) + 1 : ℝ)) atTop (𝓝 0) := by
   have h := (continuous_ofReal.tendsto 0).comp Stirling.tendsto_log_factorial_sub_stirling
@@ -210,9 +221,10 @@ theorem tendsto_stirlingRemainder_natCast_add_one :
   congr 1
   ring
 
-/-- **Stieltjes integral representation of the Stirling remainder** (Nemes 2015, §2, eq. (2.5);
-Whittaker and Watson, §12.33): for every `z ∈ slitPlane`,
-`stirlingRemainder z = ∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ 2 dt`. -/
+/-- *Stieltjes integral representation of the Stirling remainder* (Nemes 2015, §2, eq. (2.5);
+Whittaker and Watson, §12.33): for every {lean}`z ∈ slitPlane`,
+$`\operatorname{stirlingRemainder}(z) = \int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2)/2}{(z + t)^2} \, dt`.
+-/
 theorem stirlingRemainder_eq_integral {z : ℂ} (hz : z ∈ slitPlane) :
     stirlingRemainder z =
       ∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ 2 := by

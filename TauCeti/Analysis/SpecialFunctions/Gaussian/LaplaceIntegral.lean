@@ -23,6 +23,9 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-line Gaussian–Laplace integrals
@@ -31,60 +34,68 @@ This file develops integrability, vertical-strip norm bounds, positive scaling, 
 differentiation with respect to both the Laplace parameter and the Mellin exponent for half-line
 integrals of the form
 
-  `∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)`
+  $`\int_{(0, \infty)} (u : \mathbb{C})^{s - 1} \exp(-b u^2 - z u)\, du`
 
-with complex quadratic rate `b : ℂ` (`0 < b.re`), Mellin exponent `s : ℂ`, and linear Laplace
-parameter `z : ℂ`, alongside real majorants for `b ≥ 0`. Completing the square on
-`-b.re u² - z.re u` absorbs the linear term into half the Gaussian weight, so the integral
-converges on `(0, ∞)` whenever `0 < b.re` and `0 < s.re` for every `z : ℂ`, defines an entire
-function of `z` whose derivative shifts `s - 1` to `s` with a minus sign, and defines a holomorphic
-function of `s` on the open right half-plane `{s : ℂ | 0 < s.re}` whose derivative inserts
-`Complex.log u` into the integrand.
+with complex quadratic rate $`b : \mathbb{C}` ($`0 < \operatorname{Re} b`), Mellin exponent
+$`s : \mathbb{C}`, and linear Laplace parameter $`z : \mathbb{C}`, alongside real majorants for
+$`b \ge 0`. Completing the square on $`-\operatorname{Re}(b) u^2 - \operatorname{Re}(z) u` absorbs
+the linear term into half the Gaussian weight, so the integral converges on $`(0, \infty)` whenever
+$`0 < \operatorname{Re} b` and $`0 < \operatorname{Re} s` for every $`z : \mathbb{C}`, defines an
+entire function of $`z` whose derivative shifts $`s - 1` to $`s` with a minus sign, and defines a
+holomorphic function of $`s` on the open right half-plane {lean}`{s : ℂ | 0 < s.re}` whose
+derivative inserts {forward_lean}`Complex.log u` into the integrand.
 
-Writing `L_s(z)` for the integral, integrating the derivative of `u ↦ u ^ s e^{-b u² - z u}` over
-`(0, ∞)`, whose boundary values vanish, gives the three-term recurrence
-`2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)`. Since `L_s′ = -L_{s+1}` and hence `L_s′′ = L_{s+2}`,
-this is the second-order differential equation `2 b L_s′′(z) - z L_s′(z) = s L_s(z)`.
+Writing $`L_s(z)` for the integral, integrating the derivative of $`u \mapsto u^s e^{-b u^2 - z u}`
+over $`(0, \infty)`, whose boundary values vanish, gives the three-term recurrence
+$`2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)`. Since $`L_s' = -L_{s+1}` and hence $`L_s'' = L_{s+2}`,
+this is the second-order differential equation $`2 b L_s''(z) - z L_s'(z) = s L_s(z)`.
 
-At `b = 1 / 2` and `s = a + 1 / 2`, this integral is the half-line Laplace kernel of Weber's
-parabolic cylinder function `U(a, z)` (DLMF 12.5.1), providing both its differential-equation
+At $`b = 1 / 2` and $`s = a + 1 / 2`, this integral is the half-line Laplace kernel of Weber's
+parabolic cylinder function $`U(a, z)` (DLMF 12.5.1), providing both its differential-equation
 derivative shifts and the termwise shifted integrals of the Laplace–Hermite rotational series.
 
 ## Main results
 
-* `TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi`: `u ↦ u ^ s * exp (-b u² - c u)` is
-  integrable on `(0, ∞)` for `0 < b` and `-1 < s`.
-* `TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_pos`,
-  `TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_nonneg`: tail integrability on
-  `(a, ∞)` (`0 < a`) for `0 < b` with arbitrary `(s, c)` and for `0 ≤ b` when `0 < c` or
-  `0 ≤ c ∧ s < -1`.
-* `TauCeti.norm_cpow_mul_cexp_neg_mul_sq_sub_mul`: pointwise norm formula on `(0, ∞)` for
-  `(u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)`.
-* `TauCeti.integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`,
-  `TauCeti.integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_of_pos`: complex integrability on
-  `(0, ∞)` for `0 < b.re` and `0 < s.re`, and on `(a, ∞)` (`0 < a`) for `0 < b.re` and any `s`.
-* `TauCeti.norm_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_le_add`: vertical-strip norm bound
-  on `σ₁ ≤ s.re ≤ σ₂` (`0 < σ₁`) by the sum of the two real endpoint integrals.
-* `TauCeti.integral_cpow_mul_cexp_neg_mul_sq_mul_sq_sub_mul_Ioi_eq_cpow_mul_integral`: positive
-  scaling `v = c u` (`0 < c`) pulls out `(c : ℂ) ^ (-s)` and replaces `(b c², z)` by `(b, z / c)`.
-* `TauCeti.hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`,
-  `TauCeti.differentiable_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: derivative in `z : ℂ`
-  and entireness on `ℂ` for `0 < b.re` and `0 < s.re`.
-* `TauCeti.hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_left`,
-  `TauCeti.differentiableOn_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: derivative and
-  holomorphy in `s` on `{s : ℂ | 0 < s.re}` for `0 < b.re` and any `z : ℂ`.
-* `TauCeti.integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_add_two`: the recurrence
-  `2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)` for `0 < b.re` and `0 < s.re`.
-* `TauCeti.deriv_deriv_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: the differential
-  equation `2 b L_s′′(z) - z L_s′(z) = s L_s(z)`.
+* {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi`:
+  $`u \mapsto u^s \exp(-b u^2 - c u)` is integrable on $`(0, \infty)` for $`0 < b` and $`-1 < s`.
+* {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_pos`,
+  {forward}`TauCeti.integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_nonneg`: tail integrability
+  on $`(a, \infty)` ($`0 < a`) for $`0 < b` with arbitrary $`(s, c)` and for $`0 \le b` when
+  $`0 < c` or $`0 \le c \land s < -1`.
+* {forward}`TauCeti.norm_cpow_mul_cexp_neg_mul_sq_sub_mul`: pointwise norm formula on $`(0, \infty)`
+  for $`(u : \mathbb{C})^s \exp(-b u^2 - z u)`.
+* {forward}`TauCeti.integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`,
+  {forward}`TauCeti.integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_of_pos`: complex integrability
+  on $`(0, \infty)` for $`0 < \operatorname{Re} b` and $`0 < \operatorname{Re} s`, and on
+  $`(a, \infty)` ($`0 < a`) for $`0 < \operatorname{Re} b` and any $`s`.
+* {forward}`TauCeti.norm_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_le_add`: vertical-strip norm
+  bound on $`\sigma_1 \le \operatorname{Re} s \le \sigma_2` ($`0 < \sigma_1`) by the sum of the two
+  real endpoint integrals.
+* {forward}`TauCeti.integral_cpow_mul_cexp_neg_mul_sq_mul_sq_sub_mul_Ioi_eq_cpow_mul_integral`:
+  positive scaling $`v = c u` ($`0 < c`) pulls out $`(c : \mathbb{C})^{-s}` and replaces
+  $`(b c^2, z)` by $`(b, z / c)`.
+* {forward}`TauCeti.hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`,
+  {forward}`TauCeti.differentiable_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: derivative in
+  $`z : \mathbb{C}` and entireness on $`\mathbb{C}` for $`0 < \operatorname{Re} b` and
+  $`0 < \operatorname{Re} s`.
+* {forward}`TauCeti.hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_left`,
+  {forward}`TauCeti.differentiableOn_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: derivative and
+  holomorphy in $`s` on {lean}`{s : ℂ | 0 < s.re}` for $`0 < \operatorname{Re} b` and any
+  $`z : \mathbb{C}`.
+* {forward}`TauCeti.integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_add_two`: the recurrence
+  $`2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)` for $`0 < \operatorname{Re} b` and
+  $`0 < \operatorname{Re} s`.
+* {forward}`TauCeti.deriv_deriv_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi`: the differential
+  equation $`2 b L_s''(z) - z L_s'(z) = s L_s(z)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.5(i)](https://dlmf.nist.gov/12.5.i).
+* _NIST Digital Library of Mathematical Functions_, [§12.5(i)](https://dlmf.nist.gov/12.5.i).
 
-The integration by parts behind the recurrence follows B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/ParabolicCylinder/EquationAndIntegrals.lean`
-(`parabolicCylinderMoment_ibp`), there for `b = 1 / 2`.
+The integration by parts behind the recurrence follows B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/ParabolicCylinder/EquationAndIntegrals.lean (the source's integration-by-parts lemma for
+parabolic cylinder moments), there for $`b = 1 / 2`.
 -/
 
 public section
@@ -94,7 +105,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- On `(0, ∞)`, `u ↦ u ^ s * exp (-b u² - c u)` is integrable whenever `0 < b` and `-1 < s`. -/
+/-- On $`(0, \infty)`, $`u \mapsto u^s \exp(-b u^2 - c u)` is integrable whenever $`0 < b` and
+$`-1 < s`. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi {b s : ℝ} (hb : 0 < b) (hs : -1 < s)
     (c : ℝ) :
     IntegrableOn (fun u : ℝ => u ^ s * rexp (-b * u ^ 2 - c * u)) (Ioi 0) := by
@@ -111,8 +123,8 @@ theorem integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi {b s : ℝ} (hb : 0 < b
         mul_le_mul_of_nonneg_left (exp_neg_mul_sq_sub_mul_le hb c u) (by positivity)
     _ = rexp (c ^ 2 / (2 * b)) * (u ^ s * rexp (-(b / 2) * u ^ 2)) := by ring
 
-/-- For `0 < a` and `0 < b`, `u ↦ u ^ s * exp (-b u² - c u)` is integrable on `(a, ∞)` for every
-real exponent `s` and linear parameter `c`. -/
+/-- For $`0 < a` and $`0 < b`, $`u \mapsto u^s \exp(-b u^2 - c u)` is integrable on $`(a, \infty)`
+for every real exponent {lean}`s` and linear parameter {lean}`c`. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_pos {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b) (s c : ℝ) :
     IntegrableOn (fun u : ℝ => u ^ s * rexp (-b * u ^ 2 - c * u)) (Ioi a) := by
@@ -136,8 +148,8 @@ theorem integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_pos {a b : ℝ} (ha 
           (Real.exp_pos _).le
     _ = a ^ (s - m) * (u ^ m * rexp (-b * u ^ 2 - c * u)) := by ring
 
-/-- For `0 < a` and `0 ≤ b`, `u ↦ u ^ s * exp (-b u² - c u)` is integrable on `(a, ∞)` whenever
-`0 < c`, or `0 ≤ c` and `s < -1`. -/
+/-- For $`0 < a` and $`0 \le b`, $`u \mapsto u^s \exp(-b u^2 - c u)` is integrable on $`(a, \infty)`
+whenever $`0 < c`, or $`0 \le c` and $`s < -1`. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_sq_sub_mul_Ioi_of_nonneg {a b s c : ℝ} (ha : 0 < a)
     (hb : 0 ≤ b) (hc : 0 < c ∨ (0 ≤ c ∧ s < -1)) :
     IntegrableOn (fun u : ℝ => u ^ s * rexp (-b * u ^ 2 - c * u)) (Ioi a) := by
@@ -153,18 +165,18 @@ private theorem re_neg_mul_sq_sub_mul (b z : ℂ) (u : ℝ) :
     (-b * (u : ℂ) ^ 2 - z * u).re = -b.re * u ^ 2 - z.re * u := by
   simp [sq]
 
-/-- For `0 < u` and any `b s z : ℂ`, the norm of
-`(u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)` is
-`u ^ s.re * exp (-b.re * u ^ 2 - z.re * u)`. -/
+/-- For $`0 < u` and any $`b s z : \mathbb{C}`, the norm of
+{lean}`(u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)` is
+{lean}`u ^ s.re * Real.exp (-b.re * u ^ 2 - z.re * u)`. -/
 theorem norm_cpow_mul_cexp_neg_mul_sq_sub_mul (b s z : ℂ) {u : ℝ} (hu : 0 < u) :
     ‖(u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)‖ =
       u ^ s.re * rexp (-b.re * u ^ 2 - z.re * u) := by
   rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hu, Complex.norm_exp,
     re_neg_mul_sq_sub_mul]
 
-/-- For `0 < b.re` and `0 < s.re`, the complex Gaussian–Laplace integrand
-`u ↦ (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is integrable on `(0, ∞)` for every
-`z : ℂ`. -/
+/-- For {lean}`0 < b.re` and {lean}`0 < s.re`, the complex Gaussian–Laplace integrand
+{lean}`fun u : ℝ => (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is integrable on
+$`(0, \infty)` for every $`z : \mathbb{C}`. -/
 theorem integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ} (hb : 0 < b.re)
     (hs : 0 < s.re) (z : ℂ) :
     IntegrableOn (fun u : ℝ => (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u))
@@ -176,8 +188,9 @@ theorem integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ} (hb : 0 < 
   rw [norm_cpow_mul_cexp_neg_mul_sq_sub_mul b (s - 1) z hu]
   simp
 
-/-- For `0 < a` and `0 < b.re`, `u ↦ (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is
-integrable on `(a, ∞)` for every `s z : ℂ`. -/
+/-- For $`0 < a` and {lean}`0 < b.re`,
+{lean}`fun u : ℝ => (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is integrable on
+$`(a, \infty)` for every $`s z : \mathbb{C}`. -/
 theorem integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_of_pos {a : ℝ} {b : ℂ} (ha : 0 < a)
     (hb : 0 < b.re) (s z : ℂ) :
     IntegrableOn (fun u : ℝ => (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u))
@@ -188,9 +201,9 @@ theorem integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_of_pos {a : ℝ} {b : 
   rw [norm_cpow_mul_cexp_neg_mul_sq_sub_mul b (s - 1) z (ha.trans hu)]
   simp
 
-/-- On any vertical strip `σ₁ ≤ s.re ≤ σ₂` (`0 < σ₁`, `0 < b.re`), the norm of the complex
-Gaussian–Laplace integral is bounded by the sum of the two real endpoint integrals at `σ₁` and
-`σ₂`. -/
+/-- On any vertical strip $`\sigma_1 \le \operatorname{Re} s \le \sigma_2` ($`0 < \sigma_1`,
+{lean}`0 < b.re`), the norm of the complex Gaussian–Laplace integral is bounded by the sum of the
+two real endpoint integrals at {lean}`σ₁` and {lean}`σ₂`. -/
 theorem norm_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_le_add {b s : ℂ} {σ₁ σ₂ : ℝ}
     (hb : 0 < b.re) (hσ₁ : 0 < σ₁) (hlo : σ₁ ≤ s.re) (hhi : s.re ≤ σ₂) (z : ℂ) :
     ‖∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)‖ ≤
@@ -206,9 +219,9 @@ theorem norm_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_le_add {b s : ℂ} {�
   exact mul_le_mul_of_nonneg_right
     (Real.rpow_le_rpow_add_rpow_of_mem_Icc hu ⟨by linarith, by linarith⟩) (Real.exp_pos _).le
 
-/-- Positive rescaling `v = c * u` (`0 < c`) in the half-line Gaussian–Laplace integral: for every
-`b s z : ℂ`, `∫_{u > 0} u^{s - 1} exp (-(b c²) u² - z u) du` equals
-`c^{-s} ∫_{v > 0} v^{s - 1} exp (-b v² - (z / c) v) dv`. -/
+/-- Positive rescaling $`v = c \cdot u` ($`0 < c`) in the half-line Gaussian–Laplace integral: for
+every $`b s z : \mathbb{C}`, $`\int_{u > 0} u^{s - 1} \exp (-(b c^2) u^2 - z u) du` equals
+$`c^{-s} \int_{v > 0} v^{s - 1} \exp (-b v^2 - (z / c) v) dv`. -/
 theorem integral_cpow_mul_cexp_neg_mul_sq_mul_sq_sub_mul_Ioi_eq_cpow_mul_integral {c : ℝ}
     (hc : 0 < c) (b s z : ℂ) :
     (∫ u in Ioi (0 : ℝ),
@@ -225,9 +238,10 @@ theorem integral_cpow_mul_cexp_neg_mul_sq_mul_sq_sub_mul_Ioi_eq_cpow_mul_integra
   push_cast
   field_simp
 
-/-- For `0 < b.re` and `0 < s.re`, the Gaussian–Laplace integral
-`w ↦ ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - w * u)` has complex
-derivative `-∫ u in Ioi (0 : ℝ), (u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)` at every `z : ℂ`. -/
+/-- For {lean}`0 < b.re` and {lean}`0 < s.re`, the Gaussian–Laplace integral
+{lean}`fun w : ℂ => ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - w * u)` has
+complex derivative {lean}`-∫ u in Ioi (0 : ℝ), (u : ℂ) ^ s * cexp (-b * (u : ℂ) ^ 2 - z * u)` at
+every $`z : \mathbb{C}`. -/
 theorem hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ} (hb : 0 < b.re)
     (hs : 0 < s.re) (z : ℂ) :
     HasDerivAt
@@ -265,18 +279,18 @@ theorem hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ} (hb
     rw [hcpow]
     ring
 
-/-- For `0 < b.re` and `0 < s.re`, the Gaussian–Laplace integral
-`z ↦ ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is an entire
-function on `ℂ`. -/
+/-- For {lean}`0 < b.re` and {lean}`0 < s.re`, the Gaussian–Laplace integral
+{lean}`fun z : ℂ => ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is an
+entire function on $`\mathbb{C}`. -/
 theorem differentiable_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ} (hb : 0 < b.re)
     (hs : 0 < s.re) :
     Differentiable ℂ fun z : ℂ =>
       ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u) :=
   fun z => (hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi hb hs z).differentiableAt
 
-/-- For `0 < b.re`, `0 < s₀.re`, and any `z : ℂ`, differentiating the Gaussian–Laplace integral
-with respect to the Mellin exponent `s` at `s₀` inserts a factor `Complex.log u` into the
-integrand. -/
+/-- For {lean}`0 < b.re`, {lean}`0 < s₀.re`, and any $`z : \mathbb{C}`, differentiating the
+Gaussian–Laplace integral with respect to the Mellin exponent $`s` at {lean}`s₀` inserts a factor
+{forward_lean}`Complex.log u` into the integrand. -/
 theorem hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_left {b s₀ : ℂ} (hb : 0 < b.re)
     (hs₀ : 0 < s₀.re) (z : ℂ) :
     HasDerivAt
@@ -307,9 +321,9 @@ theorem hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_left {b s₀ : 
   rw [Complex.real_smul, Complex.ofReal_log hu.le]
   ring
 
-/-- For `0 < b.re` and any `z : ℂ`, the Mellin parameter map
-`s ↦ ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is holomorphic
-on the open right half-plane `{s : ℂ | 0 < s.re}`. -/
+/-- For {lean}`0 < b.re` and any $`z : \mathbb{C}`, the Mellin parameter map
+{lean}`fun s : ℂ => ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)` is
+holomorphic on the open right half-plane {lean}`{s : ℂ | 0 < s.re}`. -/
 theorem differentiableOn_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b : ℂ} (hb : 0 < b.re)
     (z : ℂ) :
     DifferentiableOn ℂ
@@ -320,9 +334,9 @@ theorem differentiableOn_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b : ℂ}
     (hasDerivAt_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_left hb hs z).differentiableAt
       |>.differentiableWithinAt
 
-/-- **Recurrence of the half-line Gaussian–Laplace integrals**: for `0 < b.re` and `0 < s.re`,
-with `L_s(z) = ∫₀^∞ u^{s-1} e^{-b u² - z u} du`, one has
-`2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)` for every `z : ℂ`. -/
+/-- *Recurrence of the half-line Gaussian–Laplace integrals*: for {lean}`0 < b.re` and
+{lean}`0 < s.re`, with $`L_s(z) = \int_0^\infty u^{s-1} e^{-b u^2 - z u}\, du`, one has
+$`2 b L_{s+2}(z) + z L_{s+1}(z) = s L_s(z)` for every $`z : \mathbb{C}`. -/
 theorem integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_add_two {b s : ℂ} (hb : 0 < b.re)
     (hs : 0 < s.re) (z : ℂ) :
     2 * b * (∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s + 1) * cexp (-b * (u : ℂ) ^ 2 - z * u)) +
@@ -361,9 +375,9 @@ theorem integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi_add_two {b s : ℂ} (hb : 
     linear_combination -h
   · exact (h₀.const_mul s).sub (h₂.const_mul (2 * b))
 
-/-- **The differential equation of the half-line Gaussian–Laplace integral**: for `0 < b.re` and
-`0 < s.re`, the entire function `L_s(z) = ∫₀^∞ u^{s-1} e^{-b u² - z u} du` satisfies
-`2 b L_s′′(z) - z L_s′(z) = s L_s(z)`. -/
+/-- *The differential equation of the half-line Gaussian–Laplace integral*: for {lean}`0 < b.re` and
+{lean}`0 < s.re`, the entire function $`L_s(z) = \int_0^\infty u^{s-1} e^{-b u^2 - z u}\, du`
+satisfies $`2 b L_s''(z) - z L_s'(z) = s L_s(z)`. -/
 theorem deriv_deriv_integral_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi {b s : ℂ}
     (hb : 0 < b.re) (hs : 0 < s.re) (z : ℂ) :
     2 * b * deriv^[2] (fun w : ℂ =>

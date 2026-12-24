@@ -12,46 +12,51 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lagrange identity for Heun's equation and orthogonality on `[0, 1]`
+# The Lagrange identity for Heun's equation and orthogonality on $`[0, 1]`
 
-With `ε = α + β + 1 - γ - δ`, Heun's equation with accessory parameter `q` is the eigenvalue
-equation `D w = q w` of the operator
+With $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`, Heun's equation with accessory parameter
+$`q` is the eigenvalue equation $`D w = q w` of the operator
 
-`D w = z (z - 1) (z - a) w'' + (γ (z - 1) (z - a) + δ z (z - a) + ε z (z - 1)) w' + αβ z w`.
+$`D w = z (z - 1) (z - a) w'' + (\gamma (z - 1) (z - a) + \delta z (z - a) + \varepsilon z (z - 1)) w' + \alpha\beta z w`.
 
-On `(0, 1)`, with `p(t) = t ^ γ (1 - t) ^ δ (a - t) ^ ε` and
-`ρ(t) = t ^ (γ - 1) (1 - t) ^ (δ - 1) (a - t) ^ (ε - 1)`, it satisfies the Lagrange identity
-`(p (g f' - g' f))' = ρ (g D f - f D g)`, a case of `HasDerivAt.mul_wronskian`. If `f` and `g`
-solve the equation for `q ≠ q'` and are analytic on `[0, 1]`, including the singular points `0` and
-`1`, then for `Re γ > 0` and `Re δ > 0` the function `p (g f' - g' f)` vanishes at both endpoints,
-and integration gives `(q - q') ∫₀¹ ρ f g = 0`.
+On $`(0, 1)`, with $`p(t) = t^{\gamma} (1 - t)^{\delta} (a - t)^{\varepsilon}` and
+$`\rho(t) = t^{\gamma - 1} (1 - t)^{\delta - 1} (a - t)^{\varepsilon - 1}`, it satisfies the
+Lagrange identity $`(p (g f' - g' f))' = \rho (g D f - f D g)`, a case of
+{name}`HasDerivAt.mul_wronskian`. If $`f` and $`g` solve the equation for $`q \ne q'` and are
+analytic on $`[0, 1]`, including the singular points $`0` and $`1`, then for
+$`\operatorname{Re} \gamma > 0` and $`\operatorname{Re} \delta > 0` the function $`p (g f' - g' f)`
+vanishes at both endpoints, and integration gives $`(q - q') \int_0^1 \rho f g = 0`.
 
-For `1 < ‖a‖` this applies to the local solutions `Hl(a, q; α, β, γ, δ; ·)` at `0` that are also
-analytic at `1`, the Heun functions relative to `{0, 1}`.
+For $`1 < \|a\|` this applies to the local solutions
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)` at $`0` that are also analytic at
+$`1`, the Heun functions relative to $`\{0, 1\}`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_wronskian`: the Lagrange
-  identity.
-* `TauCeti.integral_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_mul_eq_zero`: solutions
-  analytic on `[0, 1]` with distinct accessory parameters are orthogonal.
-* `TauCeti.heun_orthogonal_Icc`: Heun functions relative to `{0, 1}` with distinct eigenvalues are
-  orthogonal on `[0, 1]`.
+* {forward}`TauCeti.hasDerivAt_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_wronskian`: the
+  Lagrange identity.
+* {forward}`TauCeti.integral_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_mul_eq_zero`:
+  solutions analytic on $`[0, 1]` with distinct accessory parameters are orthogonal.
+* {forward}`TauCeti.heun_orthogonal_Icc`: Heun functions relative to $`\{0, 1\}` with distinct
+  eigenvalues are orthogonal on $`[0, 1]`.
 
 ## Implementation notes
 
-The weight has the factor `(a - t) ^ (ε - 1)` with the principal power, where DLMF 31.9.2 has
-`(t - a) ^ (ε - 1)`. For `a ∉ [0, 1]` the branch does not matter for the orthogonality: for real
-`a < 0` the base `a - t` lies on the branch cut for all `t ∈ [0, 1]`, and the power is still smooth
-in the real variable `t`.
+The weight has the factor $`(a - t)^{\varepsilon - 1}` with the principal power, where DLMF 31.9.2
+has $`(t - a)^{\varepsilon - 1}`. For $`a \notin [0, 1]` the branch does not matter for the
+orthogonality: for real $`a < 0` the base $`a - t` lies on the branch cut for all $`t \in [0, 1]`,
+and the power is still smooth in the real variable $`t`.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A,
   §5.2, (5.2.1)–(5.2.12), pp. 60–61.
-* *NIST Digital Library of Mathematical Functions*, §31.4 and 31.9.1–31.9.2.
+* _NIST Digital Library of Mathematical Functions_, §31.4 and 31.9.1–31.9.2.
 -/
 
 public section
@@ -65,13 +70,14 @@ variable {a q q' α β γ δ : ℂ}
 
 /-! ### The Lagrange identity -/
 
-/-- **The Lagrange identity** for Heun's equation. Let
-`D w = t (t - 1) (t - a) w'' + (γ (t - 1) (t - a) + δ t (t - a) + ε t (t - 1)) w' + αβ t w`,
-`p(t) = t ^ γ (1 - t) ^ δ (a - t) ^ ε` and
-`ρ(t) = t ^ (γ - 1) (1 - t) ^ (δ - 1) (a - t) ^ (ε - 1)`. At a real `t` different from `0`, `1`
-and `a` at which the complex-valued functions `f` and `g` of a real variable are twice
-differentiable, `(p (g f' - g' f))' = ρ (g D f - f D g)`. The functions `f'` and `g'` need to be the
-derivatives of `f` and `g` only at `t`. -/
+/-- *The Lagrange identity* for Heun's equation. Let
+$`D w = t (t - 1) (t - a) w'' + (\gamma (t - 1) (t - a) + \delta t (t - a) + \varepsilon t (t - 1)) w' + \alpha\beta t w`,
+$`p(t) = t^{\gamma} (1 - t)^{\delta} (a - t)^{\varepsilon}` and
+$`\rho(t) = t^{\gamma - 1} (1 - t)^{\delta - 1} (a - t)^{\varepsilon - 1}`. At a real {lean}`t`
+different from $`0`, $`1` and {lean}`a` at which the complex-valued functions {lean}`f` and
+{lean}`g` of a real variable are twice differentiable, $`(p (g f' - g' f))' = \rho (g D f - f D g)`.
+The functions {lean}`f'` and {lean}`g'` need to be the derivatives of {lean}`f` and {lean}`g` only
+at {lean}`t`. -/
 theorem hasDerivAt_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_wronskian
     {f g f' g' : ℝ → ℂ} {f'' g'' : ℂ} {t : ℝ}
     (h0 : t ≠ 0) (h1 : t ≠ 1) (hat : a ≠ t) (hf : HasDerivAt f (f' t) t) (hf' : HasDerivAt f' f'' t)
@@ -94,11 +100,12 @@ theorem hasDerivAt_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_wronskian
 
 /-! ### Orthogonality -/
 
-/-- **Orthogonality of solutions analytic on `[0, 1]`.** Let `Re γ > 0`, `Re δ > 0` and
-`a ∉ [0, 1]`, and let `f` and `g` be analytic on a neighbourhood of `[0, 1]` and solve Heun's
-equation on `(0, 1)` with the same `a, α, β, γ, δ` and with accessory parameters `q ≠ q'`. Then `f`
-and `g` are orthogonal on `[0, 1]` for the weight
-`t ^ (γ - 1) (1 - t) ^ (δ - 1) (a - t) ^ (ε - 1)`. -/
+/-- *Orthogonality of solutions analytic on $`[0, 1]`.* Let $`\operatorname{Re} \gamma > 0`,
+$`\operatorname{Re} \delta > 0` and $`a \notin [0, 1]`, and let {lean}`f` and {lean}`g` be analytic
+on a neighbourhood of $`[0, 1]` and solve Heun's equation on $`(0, 1)` with the same
+$`a, \alpha, \beta, \gamma, \delta` and with accessory parameters $`q \ne q'`. Then {lean}`f` and
+{lean}`g` are orthogonal on $`[0, 1]` for the weight
+$`t^{\gamma - 1} (1 - t)^{\delta - 1} (a - t)^{\varepsilon - 1}`. -/
 theorem integral_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_mul_eq_zero
     (hγ : 0 < γ.re) (hδ : 0 < δ.re) (ha : ∀ t ∈ Icc (0 : ℝ) 1, a ≠ t) {f g : ℂ → ℂ}
     (hfa : ∀ t ∈ Icc (0 : ℝ) 1, AnalyticAt ℂ f t) (hga : ∀ t ∈ Icc (0 : ℝ) 1, AnalyticAt ℂ g t)
@@ -144,10 +151,11 @@ theorem integral_ofReal_cpow_mul_one_sub_cpow_mul_const_sub_cpow_mul_mul_eq_zero
   rw [h0, h1, sub_zero, intervalIntegral.integral_const_mul] at hint
   simpa only [mul_assoc] using (mul_eq_zero.mp hint).resolve_left (sub_ne_zero.mpr hne)
 
-/-- **Orthogonality of Heun functions on `[0, 1]`** (DLMF 31.9.1–31.9.2). For `1 < ‖a‖`,
-`Re γ > 0` and `Re δ > 0`, the local solutions `Hl(a, q; α, β, γ, δ; t)` of two distinct eigenvalues
-relative to `{0, 1}` are orthogonal on `[0, 1]` with the weight
-`t ^ (γ - 1) (1 - t) ^ (δ - 1) (a - t) ^ (ε - 1)`. -/
+/-- *Orthogonality of Heun functions on $`[0, 1]`* (DLMF 31.9.1–31.9.2). For $`1 < \|a\|`,
+$`\operatorname{Re} \gamma > 0` and $`\operatorname{Re} \delta > 0`, the local solutions
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; t)` of two distinct eigenvalues relative to
+$`\{0, 1\}` are orthogonal on $`[0, 1]` with the weight
+$`t^{\gamma - 1} (1 - t)^{\delta - 1} (a - t)^{\varepsilon - 1}`. -/
 theorem heun_orthogonal_Icc (ha : 1 < ‖a‖) (hγ : 0 < γ.re) (hδ : 0 < δ.re)
     (hq : IsHeunEigenvalue01 a α β γ δ q) (hq' : IsHeunEigenvalue01 a α β γ δ q') (hne : q ≠ q') :
     ∫ t in (0 : ℝ)..1, (t : ℂ) ^ (γ - 1) * (1 - (t : ℂ)) ^ (δ - 1) *

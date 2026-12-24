@@ -17,55 +17,65 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.SpecialFunctions.Pow.Regularization
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex powers of the Japanese bracket
 
-On a real normed space `E`, write `⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)` for the Japanese bracket. For a
-complex number `z` its complex power is Mathlib's complex power of the positive real
-`1 + ‖x‖ ^ 2`,
+On a real normed space $`E`, write $`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}` for the Japanese
+bracket. For a complex number $`z` its complex power is Mathlib's complex power of the positive real
+$`1 + \|x\|^2`,
 
-`⟨x⟩ ^ z = (1 + ‖x‖ ^ 2) ^ (z / 2) = exp (z log (1 + ‖x‖ ^ 2) / 2)`
-(`TauCeti.japaneseBracketCpow z x`). Naming it lets it be passed as a Fourier symbol.
+$`\langle x\rangle^z = (1 + \|x\|^2)^{z / 2} = \exp (z \log (1 + \|x\|^2) / 2)`
+({forward}`TauCeti.japaneseBracketCpow` applied to $`z` and $`x`). Naming it lets it be passed as a
+Fourier symbol.
 
-For real `z = s` this is the real power `(1 + ‖x‖ ^ 2) ^ (s / 2)`, the symbol of the Bessel
-potential of order `s`. In general its modulus is the real power of order `re z`, so an
-imaginary power `⟨x⟩ ^ (i y)` has modulus one. The powers are multiplicative in the exponent, and
-`z ↦ ⟨x⟩ ^ z` is entire with derivative `⟨x⟩ ^ z log ⟨x⟩`. When the domain is a real inner product
-space, the function `x ↦ ⟨x⟩ ^ z` has temperate growth for each `z`. On a finite-dimensional real
-inner product space it is therefore a Fourier multiplier on Schwartz functions: these are the
+For real $`z = s` this is the real power $`(1 + \|x\|^2)^{s / 2}`, the symbol of the Bessel
+potential of order $`s`. In general its modulus is the real power of order $`\operatorname{re} z`,
+so an imaginary power $`\langle x\rangle^{i y}` has modulus one. The powers are multiplicative in
+the exponent, and $`z \mapsto \langle x\rangle^z` is entire with derivative
+$`\langle x\rangle^z \log \langle x\rangle`. When the domain is a real inner product space, the
+function $`x \mapsto \langle x\rangle^z` has temperate growth for each $`z`. On a finite-dimensional
+real inner product space it is therefore a Fourier multiplier on Schwartz functions: these are the
 Bessel potentials of complex order, which depend holomorphically on the order and are used to
 interpolate operators between Bessel-potential spaces.
 
-Each derivative in `x` lowers the order by one, at the price of a factor polynomial in `z`:
+Each derivative in $`x` lowers the order by one, at the price of a factor polynomial in $`z`:
 
-`‖D^k ⟨x⟩ ^ z‖ ≤ C_k (1 + ‖z‖) ^ k ⟨x⟩ ^ (re z - k)`,
+$`\|D^k \langle x\rangle^z\| \le C_k (1 + \|z\|)^k \langle x\rangle^{re z - k}`,
 
-with `C_k` independent of `z`. The derivative of `⟨x⟩ ^ z` is `z ⟨x⟩ ^ (z - 2) ⟪x, ·⟫`, so the
-estimate follows by induction on `k` from the Leibniz rule. For `re z ≤ 0` and `x ≠ 0` the right
-side is at most `C_k (1 + ‖z‖) ^ k / ‖x‖ ^ k`: the symbols `⟨x⟩ ^ z` of nonpositive real part,
-in particular the imaginary powers, satisfy Mihlin's condition with a constant growing
-polynomially in `z`. This is what makes the Bessel potentials of imaginary order bounded on `Lᵖ`
-for `1 < p < ∞` with norm polynomial in the order, the estimate behind Stein's interpolation
-of the spaces `H^{s,p}`.
+with $`C_k` independent of $`z`. The derivative of $`\langle x\rangle^z` is
+$`z \langle x\rangle^{z - 2} \langle x, \cdot\rangle`, so the estimate follows by induction on $`k`
+from the Leibniz rule. For $`re z \le 0` and $`x \ne 0` the right side is at most
+$`C_k (1 + \|z\|)^k / \|x\|^k`: the symbols $`\langle x\rangle^z` of nonpositive real part, in
+particular the imaginary powers, satisfy Mihlin's condition with a constant growing polynomially in
+$`z`. This is what makes the Bessel potentials of imaginary order bounded on $`L^p` for
+$`1 < p < \infty` with norm polynomial in the order, the estimate behind Stein's interpolation of
+the spaces $`H^{s,p}`.
 
 ## Main declarations
 
-* `TauCeti.japaneseBracketCpow z x`: the complex power `⟨x⟩ ^ z`, with its exponential form
-  `TauCeti.japaneseBracketCpow_eq_exp`.
-* `TauCeti.japaneseBracketCpow_ofReal`: for real `s` it is `(1 + ‖x‖ ^ 2) ^ (s / 2)`.
-* `TauCeti.norm_japaneseBracketCpow`: `‖⟨x⟩ ^ z‖ = (1 + ‖x‖ ^ 2) ^ (re z / 2)`.
-* `TauCeti.japaneseBracketCpow_add`: `⟨x⟩ ^ (z + w) = ⟨x⟩ ^ z ⟨x⟩ ^ w`, with
-  `TauCeti.japaneseBracketCpow_neg` and `TauCeti.japaneseBracketCpow_conj`.
-* `TauCeti.hasDerivAt_japaneseBracketCpow`: the derivative in the exponent, and the uniform
-  second-order remainder bound `TauCeti.norm_japaneseBracketCpow_add_sub_sub_le`.
-* `TauCeti.hasTemperateGrowth_japaneseBracketCpow`: on a real inner product space,
-  `x ↦ ⟨x⟩ ^ z` has temperate growth.
-* `TauCeti.hasFDerivAt_japaneseBracketCpow`: the derivative in `x` is `z ⟨x⟩ ^ (z - 2) ⟪x, ·⟫`.
-* `TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le`: the derivative bounds
-  `‖D^k ⟨x⟩ ^ z‖ ≤ C_k (1 + ‖z‖) ^ k ⟨x⟩ ^ (re z - k)`, uniformly in `z`.
-* `TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le_div_pow`: Mihlin's condition
-  `‖D^k ⟨x⟩ ^ z‖ ≤ C (1 + ‖z‖) ^ N / ‖x‖ ^ k` for `k ≤ N`, uniformly in `z` with `re z ≤ 0`.
+* {forward}`TauCeti.japaneseBracketCpow` applied to $`z` and $`x`: the complex power
+  $`\langle x\rangle^z`, with its exponential form {forward}`TauCeti.japaneseBracketCpow_eq_exp`.
+* {forward}`TauCeti.japaneseBracketCpow_ofReal`: for real $`s` it is $`(1 + \|x\|^2)^{s / 2}`.
+* {forward}`TauCeti.norm_japaneseBracketCpow`: $`\|\langle x\rangle^z\| = (1 + \|x\|^2)^{re z / 2}`.
+* {forward}`TauCeti.japaneseBracketCpow_add`:
+  $`\langle x\rangle^{z + w} = \langle x\rangle^z \langle x\rangle^w`, with
+  {forward}`TauCeti.japaneseBracketCpow_neg` and {forward}`TauCeti.japaneseBracketCpow_conj`.
+* {forward}`TauCeti.hasDerivAt_japaneseBracketCpow`: the derivative in the exponent, and the uniform
+  second-order remainder bound {forward}`TauCeti.norm_japaneseBracketCpow_add_sub_sub_le`.
+* {forward}`TauCeti.hasTemperateGrowth_japaneseBracketCpow`: on a real inner product space,
+  $`x \mapsto \langle x\rangle^z` has temperate growth.
+* {forward}`TauCeti.hasFDerivAt_japaneseBracketCpow`: the derivative in $`x` is
+  $`z \langle x\rangle^{z - 2} \langle x, \cdot\rangle`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le`: the derivative bounds
+  $`\|D^k \langle x\rangle^z\| \le C_k (1 + \|z\|)^k \langle x\rangle^{re z - k}`, uniformly in
+  $`z`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_japaneseBracketCpow_le_div_pow`: Mihlin's condition
+  $`\|D^k \langle x\rangle^z\| \le C (1 + \|z\|)^N / \|x\|^k` for $`k \le N`, uniformly in $`z` with
+  $`re z \le 0`.
 -/
 
 public section
@@ -79,16 +89,16 @@ open scoped ContDiff NNReal
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The complex power `⟨x⟩ ^ z = (1 + ‖x‖ ^ 2) ^ (z / 2)` of the Japanese bracket
-`⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)`, as Mathlib's complex power `Complex.cpow` of the positive real
-`1 + ‖x‖ ^ 2`. -/
+/-- The complex power $`\langle x\rangle^z = (1 + \|x\|^2)^{z / 2}` of the Japanese bracket
+$`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}`, as Mathlib's complex power {name}`Complex.cpow` of the
+positive real $`1 + \|x\|^2`. -/
 def japaneseBracketCpow (z : ℂ) (x : E) : ℂ :=
   ((1 + ‖x‖ ^ 2 : ℝ) : ℂ) ^ (z / 2)
 
 theorem japaneseBracketCpow_def (z : ℂ) (x : E) :
     japaneseBracketCpow z x = ((1 + ‖x‖ ^ 2 : ℝ) : ℂ) ^ (z / 2) := (rfl)
 
-/-- Since the base is a positive real, `⟨x⟩ ^ z = exp (z log (1 + ‖x‖ ^ 2) / 2)`. -/
+/-- Since the base is a positive real, $`\langle x\rangle^z = \exp (z \log (1 + \|x\|^2) / 2)`. -/
 theorem japaneseBracketCpow_eq_exp (z : ℂ) (x : E) :
     japaneseBracketCpow z x = exp (z * (Real.log (1 + ‖x‖ ^ 2) / 2 : ℝ)) := by
   rw [japaneseBracketCpow, cpow_def_of_ne_zero (ofReal_ne_zero.2 (by positivity)),
@@ -96,7 +106,7 @@ theorem japaneseBracketCpow_eq_exp (z : ℂ) (x : E) :
   push_cast
   ring_nf
 
-/-- For a real exponent `s`, the complex power is the real power `(1 + ‖x‖ ^ 2) ^ (s / 2)`. -/
+/-- For a real exponent {lean}`s`, the complex power is the real power $`(1 + \|x\|^2)^{s / 2}`. -/
 theorem japaneseBracketCpow_ofReal (s : ℝ) (x : E) :
     japaneseBracketCpow (s : ℂ) x = (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) := by
   rw [japaneseBracketCpow, ofReal_cpow (by positivity)]
@@ -121,25 +131,26 @@ theorem japaneseBracketCpow_ne_zero (z : ℂ) (x : E) : japaneseBracketCpow z x 
   rw [japaneseBracketCpow_eq_exp]
   exact exp_ne_zero _
 
-/-- The power of order `-z` is the reciprocal of the power of order `z`. -/
+/-- The power of order $`-z` is the reciprocal of the power of order {lean}`z`. -/
 theorem japaneseBracketCpow_neg (z : ℂ) (x : E) :
     japaneseBracketCpow (-z) x = (japaneseBracketCpow z x)⁻¹ := by
   rw [japaneseBracketCpow, japaneseBracketCpow, neg_div, cpow_neg]
 
-/-- The power of order `conj z` is the complex conjugate of the power of order `z`. -/
+/-- The power of order $`\operatorname{conj}(z)` is the complex conjugate of the power of order
+{lean}`z`. -/
 @[simp]
 theorem japaneseBracketCpow_conj (z : ℂ) (x : E) :
     japaneseBracketCpow (starRingEnd ℂ z) x = starRingEnd ℂ (japaneseBracketCpow z x) := by
   rw [japaneseBracketCpow_eq_exp, japaneseBracketCpow_eq_exp, ← exp_conj, map_mul, conj_ofReal]
 
-/-- The modulus of `⟨x⟩ ^ z` is the real power of order `re z`. -/
+/-- The modulus of $`\langle x\rangle^z` is the real power of order {lean}`re z`. -/
 @[simp]
 theorem norm_japaneseBracketCpow (z : ℂ) (x : E) :
     ‖japaneseBracketCpow z x‖ = (1 + ‖x‖ ^ 2) ^ (z.re / 2) := by
   rw [japaneseBracketCpow, norm_cpow_eq_rpow_re_of_pos (by positivity), div_ofNat_re]
 
-/-- The complex powers of nonpositive real part have norm at most one: `‖⟨x⟩ ^ z‖ ≤ 1` for
-`re z ≤ 0`. -/
+/-- The complex powers of nonpositive real part have norm at most one:
+$`\|\langle x\rangle^z\| \le 1` for {lean}`re z ≤ 0`. -/
 theorem norm_japaneseBracketCpow_le_one {z : ℂ} (hz : z.re ≤ 0) (x : E) :
     ‖japaneseBracketCpow z x‖ ≤ 1 := by
   rw [norm_japaneseBracketCpow]
@@ -151,7 +162,9 @@ theorem japaneseBracketCpow_add (z w : ℂ) (x : E) :
   rw [japaneseBracketCpow, add_div, cpow_add _ _ (ofReal_ne_zero.2 (by positivity))]
   rfl
 
-/-- The derivative of `z ↦ ⟨x⟩ ^ z` is `⟨x⟩ ^ z log ⟨x⟩`, with `log ⟨x⟩ = log (1 + ‖x‖ ^ 2) / 2`. -/
+/-- The derivative of $`z \mapsto \langle x\rangle^z` is
+$`\langle x\rangle^z \log \langle x\rangle`, with $`\log \langle x\rangle = \log (1 + \|x\|^2) / 2`.
+-/
 theorem hasDerivAt_japaneseBracketCpow (z : ℂ) (x : E) :
     HasDerivAt (fun w ↦ japaneseBracketCpow w x)
       (japaneseBracketCpow z x * (Real.log (1 + ‖x‖ ^ 2) / 2 : ℝ)) z := by
@@ -162,9 +175,10 @@ theorem hasDerivAt_japaneseBracketCpow (z : ℂ) (x : E) :
     push_cast
     ring
 
-/-- The second-order remainder of `w ↦ ⟨x⟩ ^ w` at `z` is bounded uniformly in `x` by a
-bracket power: for `‖h‖ ≤ 1`,
-`‖⟨x⟩ ^ (z + h) - ⟨x⟩ ^ z - h ⟨x⟩ ^ z log ⟨x⟩‖ ≤ ‖h‖ ^ 2 (1 + ‖x‖ ^ 2) ^ ((re z + 3) / 2)`. -/
+/-- The second-order remainder of $`w \mapsto \langle x\rangle^w` at {lean}`z` is bounded uniformly
+in {lean}`x` by a bracket power: for $`\|h\| \le 1`,
+$`\|\langle x\rangle^{z + h} - \langle x\rangle^z - h \langle x\rangle^z \log \langle x\rangle\| \le \|h\|^2 (1 + \|x\|^2)^{(re z + 3) / 2}`.
+-/
 theorem norm_japaneseBracketCpow_add_sub_sub_le (z : ℂ) {h : ℂ} (hh : ‖h‖ ≤ 1) (x : E) :
     ‖japaneseBracketCpow (z + h) x - japaneseBracketCpow z x -
         h * (japaneseBracketCpow z x * (Real.log (1 + ‖x‖ ^ 2) / 2 : ℝ))‖ ≤
@@ -212,8 +226,8 @@ theorem norm_japaneseBracketCpow_add_sub_sub_le (z : ℂ) {h : ℂ} (hh : ‖h�
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- On a real inner product space `H`, the complex power `x ↦ ⟨x⟩ ^ z` of the Japanese bracket
-has temperate growth. -/
+/-- On a real inner product space {lean}`H`, the complex power $`x \mapsto \langle x\rangle^z` of
+the Japanese bracket has temperate growth. -/
 @[fun_prop]
 theorem hasTemperateGrowth_japaneseBracketCpow (z : ℂ) :
     (japaneseBracketCpow z : H → ℂ).HasTemperateGrowth := by
@@ -235,8 +249,9 @@ theorem hasTemperateGrowth_japaneseBracketCpow (z : ℂ) :
   refine Function.HasTemperateGrowth.mul (by fun_prop) ?_
   exact Complex.hasTemperateGrowth_exp_mul_I.comp (by fun_prop)
 
-/-- The complex power `x ↦ ⟨x⟩ ^ z` of the Japanese bracket is smooth, indeed analytic: it is
-`w ↦ w ^ (z / 2)`, analytic on the slit plane, composed with `x ↦ 1 + ‖x‖ ^ 2`. -/
+/-- The complex power $`x \mapsto \langle x\rangle^z` of the Japanese bracket is smooth, indeed
+analytic: it is $`w \mapsto w^{z / 2}`, analytic on the slit plane, composed with
+$`x \mapsto 1 + \|x\|^2`. -/
 @[fun_prop]
 theorem contDiff_japaneseBracketCpow {n : WithTop ℕ∞} (z : ℂ) :
     ContDiff ℝ n (japaneseBracketCpow z : H → ℂ) := by
@@ -246,8 +261,9 @@ theorem contDiff_japaneseBracketCpow {n : WithTop ℕ∞} (z : ℂ) :
   exact hg.comp_contDiff (ofRealCLM.contDiff.comp (contDiff_const.add (contDiff_norm_sq ℝ)))
     fun x ↦ ofReal_mem_slitPlane.2 (by positivity)
 
-/-- **The derivative of `⟨x⟩ ^ z` in `x`** is `z ⟨x⟩ ^ (z - 2) ⟪x, ·⟫`: differentiating
-`(1 + ‖x‖ ^ 2) ^ (z / 2)` gives `(z / 2) (1 + ‖x‖ ^ 2) ^ (z / 2 - 1) 2 ⟪x, ·⟫`. -/
+/-- *The derivative of $`\langle x\rangle^z` in {lean}`x`* is
+$`z \langle x\rangle^{z - 2} \langle x, \cdot\rangle`: differentiating $`(1 + \|x\|^2)^{z / 2}`
+gives $`(z / 2) (1 + \|x\|^2)^{z / 2 - 1} \, 2 \langle x, \cdot\rangle`. -/
 theorem hasFDerivAt_japaneseBracketCpow (z : ℂ) (x : H) :
     HasFDerivAt (japaneseBracketCpow z)
       (japaneseBracketCpow (z - 2) x • z • ofRealCLM.comp (innerSL ℝ x)) x := by
@@ -263,14 +279,14 @@ theorem hasFDerivAt_japaneseBracketCpow (z : ℂ) (x : H) :
   simp [japaneseBracketCpow, show (z - 2) / 2 = z / 2 - 1 by ring]
   ring
 
-/-- The derivative of `⟨x⟩ ^ z` in `x`, as a function of `x`. -/
+/-- The derivative of $`\langle x\rangle^z` in $`x`, as a function of $`x`. -/
 theorem fderiv_japaneseBracketCpow (z : ℂ) :
     fderiv ℝ (japaneseBracketCpow z : H → ℂ) =
       fun x ↦ japaneseBracketCpow (z - 2) x • z • ofRealCLM.comp (innerSL ℝ x) :=
   funext fun x ↦ (hasFDerivAt_japaneseBracketCpow z x).fderiv
 
-/-- The orders `z` and `z - 2` have comparable sizes: for `i ≤ k`,
-`(1 + ‖z - 2‖) ^ i ‖z‖ ≤ 3 ^ i (1 + ‖z‖) ^ (k + 1)`. -/
+/-- The orders {lean}`z` and $`z - 2` have comparable sizes: for $`i \le k`,
+$`(1 + \|z - 2\|)^i \|z\| \le 3^i (1 + \|z\|)^{k + 1}`. -/
 private theorem one_add_norm_sub_two_pow_mul_norm_le (z : ℂ) {i k : ℕ} (hik : i ≤ k) :
     (1 + ‖z - 2‖) ^ i * ‖z‖ ≤ 3 ^ i * (1 + ‖z‖) ^ (k + 1) := by
   have hz : 0 ≤ ‖z‖ := norm_nonneg z
@@ -284,10 +300,10 @@ private theorem one_add_norm_sub_two_pow_mul_norm_le (z : ℂ) {i k : ℕ} (hik 
     _ = 3 ^ i * (1 + ‖z‖) ^ (i + 1) := by rw [mul_pow]; ring
     _ ≤ 3 ^ i * (1 + ‖z‖) ^ (k + 1) := by gcongr; linarith
 
-/-- **Derivative bounds for the complex powers of the Japanese bracket, uniform in the order.**
-For every `k` there is a constant `C`, independent of `z`, such that
-`‖D^k ⟨x⟩ ^ z‖ ≤ C (1 + ‖z‖) ^ k (1 + ‖x‖ ^ 2) ^ ((re z - k) / 2)`. Each derivative in `x` gains
-a factor `⟨x⟩⁻¹` and costs at most a factor `1 + ‖z‖`. -/
+/-- *Derivative bounds for the complex powers of the Japanese bracket, uniform in the order.* For
+every {lean}`k` there is a constant $`C`, independent of $`z`, such that
+$`\|D^k \langle x\rangle^z\| \le C (1 + \|z\|)^k (1 + \|x\|^2)^{(re z - k) / 2}`. Each derivative in
+$`x` gains a factor $`\langle x\rangle^{-1}` and costs at most a factor $`1 + \|z\|`. -/
 theorem exists_norm_iteratedFDeriv_japaneseBracketCpow_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (z : ℂ) (x : H), ‖iteratedFDeriv ℝ k (japaneseBracketCpow z) x‖ ≤
       C * (1 + ‖z‖) ^ k * (1 + ‖x‖ ^ 2) ^ ((z.re - k) / 2) := by
@@ -343,10 +359,11 @@ theorem exists_norm_iteratedFDeriv_japaneseBracketCpow_le (k : ℕ) :
           exact one_add_norm_sub_two_pow_mul_norm_le z hik
       _ = _ := by ring
 
-/-- **Mihlin's condition for the powers of the Japanese bracket of nonpositive real part.** For
-every `N` there is a constant `C` such that for every `z` with `re z ≤ 0`, in particular every
-imaginary `z`, the symbol `ξ ↦ ⟨ξ⟩ ^ z` satisfies Mihlin's condition of order `N` with constant
-`C (1 + ‖z‖) ^ N`: `‖D^k ⟨ξ⟩ ^ z‖ ≤ C (1 + ‖z‖) ^ N / ‖ξ‖ ^ k` for `k ≤ N` and `ξ ≠ 0`. -/
+/-- *Mihlin's condition for the powers of the Japanese bracket of nonpositive real part.* For every
+{lean}`N` there is a constant $`C` such that for every $`z` with $`re z \le 0`, in particular every
+imaginary $`z`, the symbol $`\xi \mapsto \langle\xi\rangle^z` satisfies Mihlin's condition of order
+{lean}`N` with constant $`C (1 + \|z\|)^N`:
+$`\|D^k \langle\xi\rangle^z\| \le C (1 + \|z\|)^N / \|\xi\|^k` for $`k \le N` and $`\xi \ne 0`. -/
 theorem exists_norm_iteratedFDeriv_japaneseBracketCpow_le_div_pow (N : ℕ) :
     ∃ C : ℝ≥0, ∀ z : ℂ, z.re ≤ 0 → ∀ k ≤ N, ∀ ξ : H, ξ ≠ 0 →
       ‖iteratedFDeriv ℝ k (japaneseBracketCpow z) ξ‖ ≤

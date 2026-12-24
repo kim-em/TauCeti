@@ -17,21 +17,23 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Analytic.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Kummer's equation for Tricomi's function
 
-Tricomi's function satisfies `z u'' + (b - z) u' - a u = 0` on the slit plane for
-every pair of parameters. Off integer `b`, this follows from its expression in the two
-regularized Frobenius solutions. At integer `b`, it follows by continuity in the parameter:
-joint holomorphy of `U` also gives joint holomorphy of its argument derivatives.
+Tricomi's function satisfies $`z u'' + (b - z) u' - a u = 0` on the slit plane for
+every pair of parameters. Off integer $`b`, this follows from its expression in the two
+regularized Frobenius solutions. At integer $`b`, it follows by continuity in the parameter:
+joint holomorphy of $`U` also gives joint holomorphy of its argument derivatives.
 
-On the logarithmic plane, `u(w) = U(a, b, exp w)` satisfies the transported equation
-`u'' - (1 - b + exp w) u' - a exp w u = 0` at every `w`, on every sheet: it holds on the strip
+On the logarithmic plane, $`u(w) = U(a, b, \exp w)` satisfies the transported equation
+$`u'' - (1 - b + \exp w) u' - a \exp(w) u = 0` at every $`w`, on every sheet: it holds on the strip
 of the principal logarithm by the chain rule, and everywhere by the identity theorem, since
-`u` is entire.
+$`u` is entire.
 
 Reference: NIST Digital Library of Mathematical Functions, 13.2.1 and 13.2.42,
-<https://dlmf.nist.gov/13.2>.
+{url}`https://dlmf.nist.gov/13.2`.
 -/
 
 public section
@@ -43,7 +45,7 @@ open scoped Real Topology
 
 namespace Complex
 
-/-- Off integer `b`, Tricomi's equation follows from its two Frobenius solutions. -/
+/-- Off integer {lean}`b`, Tricomi's equation follows from its two Frobenius solutions. -/
 private theorem kummerU_kummer_equation_of_not_int (a : ℂ) {b z : ℂ}
     (hb : ∀ n : ℤ, b ≠ n) (hz : z ∈ slitPlane) :
     z * deriv^[2] (kummerU a b) z + (b - z) * deriv (kummerU a b) z -
@@ -77,7 +79,7 @@ private theorem kummerU_kummer_equation_of_not_int (a : ℂ) {b z : ℂ}
   rw [← iteratedDeriv_eq_iterate] at hfode hgode
   linear_combination c * hfode - d * hgode
 
-/-- All argument derivatives of Tricomi's function are jointly holomorphic in `b` and `z`
+/-- All argument derivatives of Tricomi's function are jointly holomorphic in $`b` and $`z`
 on the slit plane. This controls the equation at integer parameters. -/
 private theorem analyticOnNhd_iteratedDeriv_kummerU (a : ℂ) (k : ℕ) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ => iteratedDeriv k (kummerU a p.1) p.2)
@@ -110,7 +112,7 @@ private theorem analyticOnNhd_iteratedDeriv_kummerU (a : ℂ) (k : ℕ) :
       ((isOpen_univ.prod isOpen_slitPlane).mem_nhds hp) heq)
 
 /-- Tricomi's function satisfies Kummer's equation on the slit plane for all parameters,
-including integer `b` (DLMF 13.2.1). -/
+including integer {lean}`b` (DLMF 13.2.1). -/
 theorem kummerU_kummer_equation (a b : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     z * deriv^[2] (kummerU a b) z + (b - z) * deriv (kummerU a b) z -
       a * kummerU a b z = 0 := by
@@ -133,9 +135,9 @@ theorem kummerU_kummer_equation (a b : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     exact kummerU_kummer_equation_of_not_int a (fun n hn => hc ⟨n, hn.symm⟩) hz
   simpa only [iteratedDeriv_eq_iterate, Function.iterate_one] using congrFun heq b
 
-/-- Tricomi's logarithmic-plane function `u(w) = U(a, b, exp w)` satisfies Kummer's equation
-transported to `z = exp w`, `u'' - (1 - b + exp w) u' - a exp w u = 0`, at every `w` and for
-all parameters, including integer `b`. -/
+/-- Tricomi's logarithmic-plane function $`u(w) = U(a, b, \exp w)` satisfies Kummer's equation
+transported to $`z = \exp w`, $`u'' - (1 - b + \exp w) u' - a \exp(w) u = 0`, at every {lean}`w` and
+for all parameters, including integer {lean}`b`. -/
 theorem kummerULog_kummer_equation (a b w : ℂ) :
     deriv^[2] (kummerULog a b) w - (1 - b + exp w) * deriv (kummerULog a b) w -
       a * exp w * kummerULog a b w = 0 := by

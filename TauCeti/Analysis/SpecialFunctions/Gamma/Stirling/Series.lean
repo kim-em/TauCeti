@@ -23,53 +23,57 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Periodic.Bernoulli
 import TauCeti.Analysis.SpecialFunctions.Integrals.Periodic.Stieltjes
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stirling's asymptotic series for `log Γ` with periodic Bernoulli remainder
+# Stirling's asymptotic series for $`\log \Gamma` with periodic Bernoulli remainder
 
 This file establishes Stirling's asymptotic expansion of the normalized holomorphic logarithm of
-Gamma (`TauCeti.logGamma`) on the slit plane `ℂ ∖ (-∞, 0]` to arbitrary order `n ≥ 1`
-(DLMF 5.11.1):
-`logGamma z = (z - 1/2) log z - z + log (2π) / 2 + ∑_{j=1}^{n-1} T_j(z) + r_n(z)`,
-where `T_j(z) = B_{2j} / (2j (2j - 1) z^{2j - 1})` is the `j`-th Stirling term and the exact
+Gamma ({name}`TauCeti.logGamma`) on the slit plane $`\mathbb{C} \setminus (-\infty, 0]` to arbitrary
+order $`n \ge 1` (DLMF 5.11.1):
+$`\operatorname{logGamma}(z) = (z - 1/2) \log z - z + \log(2\pi) / 2 + \sum_{j=1}^{n-1} T_j(z) + r_n(z)`,
+where $`T_j(z) = B_{2j} / (2j (2j - 1) z^{2j - 1})` is the $`j`-th Stirling term and the exact
 remainder admits both the constant-sign periodic Bernoulli representation
-`r_n(z) = ∫₀^∞ (B_{2n} - B_{2n}({u})) / (2n (u + z)^{2n}) du`
-and Olver's shifted form
-`r_{n+1}(z) = -∫₀^∞ B_{2n}({u}) / (2n (u + z)^{2n}) du`.
+$`r_n(z) = \int_0^\infty \frac{B_{2n} - B_{2n}(\{u\})}{2n (u + z)^{2n}} \, du` and Olver's shifted
+form $`r_{n+1}(z) = -\int_0^\infty \frac{B_{2n}(\{u\})}{2n (u + z)^{2n}} \, du`.
 
 Differentiation under the integral sign yields the exact integral representation for every
-derivative `r_n^{(k)}(z)` on the slit plane and on `(0, ∞)`, along with the `n = 1`
-specializations for `TauCeti.stirlingRemainder`.
+derivative $`r_n^{(k)}(z)` on the slit plane and on $`(0, \infty)`, along with the $`n = 1`
+specializations for {name}`TauCeti.stirlingRemainder`.
 
 ## Main declarations
 
-* `TauCeti.stirlingTerm`: the `j`-th Stirling term `B_{2j} / (2j (2j - 1) z^{2j - 1})` over any
-  division ring.
-* `TauCeti.stirlingSeriesRemainder`, `TauCeti.realStirlingSeriesRemainder`: the order-`n`
-  Stirling remainder `r_n` on `ℂ` and on `ℝ`.
-* `TauCeti.stirlingSeriesRemainder_succ_eq_neg_integral`: Olver's periodic Bernoulli integral for
-  `r_{n+1}(z)` on `Complex.slitPlane`.
-* `TauCeti.stirlingSeriesRemainder_eq_integral`: the exact periodic Bernoulli integral for `r_n(z)`
-  on `Complex.slitPlane`.
-* `TauCeti.differentiableOn_stirlingSeriesRemainder`,
-  `TauCeti.iteratedDeriv_stirlingSeriesRemainder`,
-  `TauCeti.iteratedDeriv_stirlingRemainder`, `TauCeti.iteratedDeriv_succ_stirlingRemainder`,
-  `TauCeti.deriv_stirlingRemainder_eq_integral`:
-  holomorphy and exact integral representation of every iterated derivative `r_n^{(k)}(z)` on
-  `Complex.slitPlane`, and their `n = 1` specializations for `stirlingRemainder`.
-* `TauCeti.contDiffOn_realStirlingSeriesRemainder`,
-  `TauCeti.iteratedDeriv_stirlingSeriesRemainder_ofReal`,
-  `TauCeti.iteratedDeriv_realStirlingSeriesRemainder`,
-  `TauCeti.realStirlingSeriesRemainder_eq_integral`,
-  `TauCeti.iteratedDeriv_stirlingRemainder_ofReal_im`,
-  `TauCeti.iteratedDeriv_stirlingRemainder_ofReal_re`: smoothness and real integral
-  representation of `realStirlingSeriesRemainder n` and its derivatives on `(0, ∞)`.
+* {forward}`TauCeti.stirlingTerm`: the $`j`-th Stirling term $`B_{2j} / (2j (2j - 1) z^{2j - 1})`
+  over any division ring.
+* {forward}`TauCeti.stirlingSeriesRemainder`, {forward}`TauCeti.realStirlingSeriesRemainder`: the
+  order-$`n` Stirling remainder $`r_n` on $`\mathbb{C}` and on $`\mathbb{R}`.
+* {forward}`TauCeti.stirlingSeriesRemainder_succ_eq_neg_integral`: Olver's periodic Bernoulli
+  integral for $`r_{n+1}(z)` on {name}`Complex.slitPlane`.
+* {forward}`TauCeti.stirlingSeriesRemainder_eq_integral`: the exact periodic Bernoulli integral for
+  $`r_n(z)` on {name}`Complex.slitPlane`.
+* {forward}`TauCeti.differentiableOn_stirlingSeriesRemainder`,
+  {forward}`TauCeti.iteratedDeriv_stirlingSeriesRemainder`,
+  {forward}`TauCeti.iteratedDeriv_stirlingRemainder`,
+  {forward}`TauCeti.iteratedDeriv_succ_stirlingRemainder`,
+  {forward}`TauCeti.deriv_stirlingRemainder_eq_integral`: holomorphy and exact integral
+  representation of every iterated derivative $`r_n^{(k)}(z)` on {name}`Complex.slitPlane`, and
+  their $`n = 1` specializations for {forward_lean (ns := TauCeti)}`stirlingRemainder`.
+* {forward}`TauCeti.contDiffOn_realStirlingSeriesRemainder`,
+  {forward}`TauCeti.iteratedDeriv_stirlingSeriesRemainder_ofReal`,
+  {forward}`TauCeti.iteratedDeriv_realStirlingSeriesRemainder`,
+  {forward}`TauCeti.realStirlingSeriesRemainder_eq_integral`,
+  {forward}`TauCeti.iteratedDeriv_stirlingRemainder_ofReal_im`,
+  {forward}`TauCeti.iteratedDeriv_stirlingRemainder_ofReal_re`: smoothness and real integral
+  representation of {forward_lean (ns := TauCeti)}`realStirlingSeriesRemainder n` and its
+  derivatives on $`(0, \infty)`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §5.11, formula 5.11.1.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4.
-* T. J. Stieltjes, *Sur le développement de `log Γ(a)`*, J. Math. Pures Appl. (4) 5 (1889),
+* NIST _Digital Library of Mathematical Functions_, §5.11, formula 5.11.1.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4.
+* T. J. Stieltjes, _Sur le développement de $`\log \Gamma(a)`_, J. Math. Pures Appl. (4) 5 (1889),
   425–444.
 -/
 
@@ -82,24 +86,24 @@ namespace TauCeti
 
 /-! ### Stirling terms and remainders -/
 
-/-- The `j`-th term `T_j(z) = B_{2j} / (2j (2j - 1) z^{2j - 1})` in Stirling's asymptotic series
-for `log Γ(z)`. For `j = 0` this evaluates to `0`. -/
+/-- The {lean}`j`-th term $`T_j(z) = B_{2j} / (2j (2j - 1) z^{2j - 1})` in Stirling's asymptotic
+series for $`\log \Gamma(z)`. For $`j = 0` this evaluates to $`0`. -/
 def stirlingTerm {𝕜 : Type*} [DivisionRing 𝕜] (j : ℕ) (z : 𝕜) : 𝕜 :=
   (bernoulli (2 * j) : 𝕜) / ((2 * j : 𝕜) * (2 * j - 1 : 𝕜) * z ^ (2 * j - 1))
 
-/-- Unfolding formula for `TauCeti.stirlingTerm`. -/
+/-- Unfolding formula for {name}`TauCeti.stirlingTerm`. -/
 theorem stirlingTerm_def {𝕜 : Type*} [DivisionRing 𝕜] (j : ℕ) (z : 𝕜) :
     stirlingTerm j z =
       (bernoulli (2 * j) : 𝕜) / ((2 * j : 𝕜) * (2 * j - 1 : 𝕜) * z ^ (2 * j - 1)) :=
   (rfl)
 
-/-- The `0`-th Stirling term is `0`. -/
+/-- The $`0`-th Stirling term is $`0`. -/
 @[simp]
 theorem stirlingTerm_zero {𝕜 : Type*} [DivisionRing 𝕜] (z : 𝕜) :
     stirlingTerm 0 z = 0 := by
   simp [stirlingTerm_def]
 
-/-- The first Stirling term is `1 / (12 z)`. -/
+/-- The first Stirling term is {lean}`1 / (12 * z)`. -/
 @[simp]
 theorem stirlingTerm_one {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜) :
     stirlingTerm 1 z = 1 / (12 * z) := by
@@ -107,7 +111,7 @@ theorem stirlingTerm_one {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜) 
     Nat.cast_one]
   ring
 
-/-- The second Stirling term is `-1 / (360 z³)`. -/
+/-- The second Stirling term is $`-1 / (360 z^3)`. -/
 @[simp]
 theorem stirlingTerm_two {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜) :
     stirlingTerm 2 z = -(1 / (360 * z ^ 3)) := by
@@ -115,7 +119,7 @@ theorem stirlingTerm_two {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜) 
     Rat.cast_neg, Rat.cast_inv, Rat.cast_ofNat, Nat.cast_ofNat]
   ring
 
-/-- The third Stirling term is `1 / (1260 z⁵)`. -/
+/-- The third Stirling term is $`1 / (1260 z^5)`. -/
 @[simp]
 theorem stirlingTerm_three {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜) :
     stirlingTerm 3 z = 1 / (1260 * z ^ 5) := by
@@ -123,7 +127,7 @@ theorem stirlingTerm_three {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (z : 𝕜
     Rat.cast_inv, Rat.cast_ofNat, Nat.cast_ofNat]
   ring
 
-/-- Coercion of a real Stirling term to `ℂ`. -/
+/-- Coercion of a real Stirling term to $`\mathbb{C}`. -/
 @[simp]
 theorem ofReal_stirlingTerm (j : ℕ) (x : ℝ) :
     ((stirlingTerm j x : ℝ) : ℂ) = stirlingTerm j (x : ℂ) := by
@@ -131,7 +135,7 @@ theorem ofReal_stirlingTerm (j : ℕ) (x : ℝ) :
     Complex.ofReal_sub, Complex.ofReal_ofNat, Complex.ofReal_natCast, Complex.ofReal_one,
     Complex.ofReal_pow]
 
-/-- Explicit modulus of the `j`-th Stirling term. -/
+/-- Explicit modulus of the {lean}`j`-th Stirling term. -/
 theorem norm_stirlingTerm (j : ℕ) (z : ℂ) :
     ‖stirlingTerm j z‖ =
       |(bernoulli (2 * j) : ℝ)| / ((2 * j : ℝ) * (2 * j - 1 : ℝ) * ‖z‖ ^ (2 * j - 1)) := by
@@ -146,7 +150,7 @@ theorem norm_stirlingTerm (j : ℕ) (z : ℂ) :
         Complex.ofReal_natCast, Complex.ofReal_one]
     rw [hc, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hpos2]
 
-/-- The modulus of `stirlingTerm j z` equals `|stirlingTerm j ‖z‖|`. -/
+/-- The modulus of {lean}`stirlingTerm j z` equals {lean}`|stirlingTerm j ‖z‖|`. -/
 theorem norm_stirlingTerm_eq_abs_norm (j : ℕ) (z : ℂ) :
     ‖stirlingTerm j z‖ = |stirlingTerm j ‖z‖| := by
   rcases eq_or_ne j 0 with rfl | hj
@@ -157,45 +161,46 @@ theorem norm_stirlingTerm_eq_abs_norm (j : ℕ) (z : ℂ) :
     rw [norm_stirlingTerm, stirlingTerm_def, abs_div, abs_mul, abs_mul, abs_of_nonneg hpos1,
       abs_of_nonneg hpos2, abs_of_nonneg (pow_nonneg (norm_nonneg z) _)]
 
-/-- The order-`n` remainder in Stirling's asymptotic series for `logGamma` on `ℂ`:
-`r_n(z) = stirlingRemainder z - ∑_{j=1}^{n-1} T_j(z)`. -/
+/-- The order-{lean}`n` remainder in Stirling's asymptotic series for {name}`logGamma` on
+$`\mathbb{C}`: $`r_n(z) = \operatorname{stirlingRemainder}(z) - \sum_{j=1}^{n-1} T_j(z)`. -/
 noncomputable def stirlingSeriesRemainder (n : ℕ) (z : ℂ) : ℂ :=
   stirlingRemainder z - ∑ j ∈ Finset.Ico 1 n, stirlingTerm j z
 
-/-- Unfolding formula for `TauCeti.stirlingSeriesRemainder`. -/
+/-- Unfolding formula for {name}`TauCeti.stirlingSeriesRemainder`. -/
 theorem stirlingSeriesRemainder_def (n : ℕ) (z : ℂ) :
     stirlingSeriesRemainder n z =
       stirlingRemainder z - ∑ j ∈ Finset.Ico 1 n, stirlingTerm j z :=
   (rfl)
 
-/-- The order-`n` remainder in Stirling's asymptotic series for `Real.log ∘ Real.Gamma` on `ℝ`:
-`r_n(x) = log (Γ x) - ((x - 1/2) log x - x + log (2π) / 2) - ∑_{j=1}^{n-1} T_j(x)`. -/
+/-- The order-{lean}`n` remainder in Stirling's asymptotic series for {lean}`Real.log ∘ Real.Gamma`
+on $`\mathbb{R}`:
+$`r_n(x) = \log(\Gamma(x)) - ((x - 1/2) \log x - x + \log(2\pi) / 2) - \sum_{j=1}^{n-1} T_j(x)`. -/
 noncomputable def realStirlingSeriesRemainder (n : ℕ) (x : ℝ) : ℝ :=
   Real.log (Real.Gamma x) - ((x - 1 / 2) * Real.log x - x + Real.log (2 * π) / 2) -
     ∑ j ∈ Finset.Ico 1 n, stirlingTerm j x
 
-/-- Unfolding formula for `TauCeti.realStirlingSeriesRemainder`. -/
+/-- Unfolding formula for {name}`TauCeti.realStirlingSeriesRemainder`. -/
 theorem realStirlingSeriesRemainder_def (n : ℕ) (x : ℝ) :
     realStirlingSeriesRemainder n x =
       Real.log (Real.Gamma x) - ((x - 1 / 2) * Real.log x - x + Real.log (2 * π) / 2) -
         ∑ j ∈ Finset.Ico 1 n, stirlingTerm j x :=
   (rfl)
 
-/-- The order-`1` Stirling series remainder coincides with `TauCeti.stirlingRemainder`. -/
+/-- The order-$`1` Stirling series remainder coincides with {name}`TauCeti.stirlingRemainder`. -/
 @[simp]
 theorem stirlingSeriesRemainder_one :
     stirlingSeriesRemainder 1 = stirlingRemainder := by
   funext z
   simp [stirlingSeriesRemainder_def]
 
-/-- The order-`1` real Stirling remainder has no Bernoulli sum terms. -/
+/-- The order-$`1` real Stirling remainder has no Bernoulli sum terms. -/
 @[simp]
 theorem realStirlingSeriesRemainder_one (x : ℝ) :
     realStirlingSeriesRemainder 1 x =
       Real.log (Real.Gamma x) - ((x - 1 / 2) * Real.log x - x + Real.log (2 * π) / 2) := by
   simp [realStirlingSeriesRemainder_def]
 
-/-- Recurrence relating consecutive complex Stirling remainders: `r_{n+1}(z) = r_n(z) - T_n(z)`. -/
+/-- Recurrence relating consecutive complex Stirling remainders: $`r_{n+1}(z) = r_n(z) - T_n(z)`. -/
 theorem stirlingSeriesRemainder_succ (n : ℕ) (z : ℂ) :
     stirlingSeriesRemainder (n + 1) z = stirlingSeriesRemainder n z - stirlingTerm n z := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -204,7 +209,7 @@ theorem stirlingSeriesRemainder_succ (n : ℕ) (z : ℂ) :
       Finset.sum_Ico_succ_top (Nat.one_le_iff_ne_zero.mpr hn)]
     ring
 
-/-- Recurrence relating consecutive real Stirling remainders: `r_{n+1}(x) = r_n(x) - T_n(x)`. -/
+/-- Recurrence relating consecutive real Stirling remainders: $`r_{n+1}(x) = r_n(x) - T_n(x)`. -/
 theorem realStirlingSeriesRemainder_succ (n : ℕ) (x : ℝ) :
     realStirlingSeriesRemainder (n + 1) x = realStirlingSeriesRemainder n x - stirlingTerm n x := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -213,14 +218,14 @@ theorem realStirlingSeriesRemainder_succ (n : ℕ) (x : ℝ) :
       Finset.sum_Ico_succ_top (Nat.one_le_iff_ne_zero.mpr hn)]
     ring
 
-/-- Additive form of Stirling's expansion for `logGamma`. -/
+/-- Additive form of Stirling's expansion for {name}`logGamma`. -/
 theorem logGamma_eq_stirling_add_remainder (n : ℕ) (z : ℂ) :
     logGamma z = (z - 1 / 2) * Complex.log z - z + ((Real.log (2 * π) / 2 : ℝ) : ℂ) +
       (∑ j ∈ Finset.Ico 1 n, stirlingTerm j z) + stirlingSeriesRemainder n z := by
   rw [stirlingSeriesRemainder_def, stirlingRemainder_def]
   ring
 
-/-- Additive form of Stirling's expansion for `Real.log (Real.Gamma x)`. -/
+/-- Additive form of Stirling's expansion for {lean}`Real.log (Real.Gamma x)`. -/
 theorem log_Gamma_eq_stirling_add_remainder (n : ℕ) (x : ℝ) :
     Real.log (Real.Gamma x) = (x - 1 / 2) * Real.log x - x + Real.log (2 * π) / 2 +
       (∑ j ∈ Finset.Ico 1 n, stirlingTerm j x) + realStirlingSeriesRemainder n x := by
@@ -371,7 +376,8 @@ private theorem integral_zero_natCast_log_ofReal_add {z : ℂ} (hz : z ∈ slitP
     exact ofReal_add_mem_slitPlane hz hu.1
   simpa only [Complex.ofReal_zero, add_zero, Complex.ofReal_natCast] using hlog
 
-/-- Finite-truncation identity from Euler–Maclaurin of order `2n` applied to `u ↦ log (u + z)`. -/
+/-- Finite-truncation identity from Euler–Maclaurin of order $`2n` applied to
+$`u \mapsto \log (u + z)`. -/
 private theorem stirlingSeriesRemainder_succ_eq_sub_intervalIntegral {n : ℕ} (hn : 1 ≤ n) {z : ℂ}
     (hz : z ∈ slitPlane) (N : ℕ) :
     stirlingSeriesRemainder (n + 1) z = stirlingSeriesRemainder (n + 1) (z + N) -
@@ -445,9 +451,9 @@ private theorem integrableOn_bernoulliFun_fract_div_two_mul_pow {n : ℕ} (hn : 
     ((2 * n : ℂ)⁻¹)).congr
     (Eventually.of_forall fun _ ↦ by simp only [div_eq_mul_inv, mul_inv]; ring)
 
-/-- **Olver's integral representation** for the Stirling remainder on the slit plane:
-for `n ≥ 1` and `z ∈ slitPlane`,
-`r_{n+1}(z) = -∫₀^∞ B_{2n}({u}) / (2n (u + z)^{2n}) du`. -/
+/-- *Olver's integral representation* for the Stirling remainder on the slit plane:
+for $`n \ge 1` and {lean}`z ∈ slitPlane`,
+$`r_{n+1}(z) = -\int_0^\infty \frac{B_{2n}(\{u\})}{2n (u + z)^{2n}} \, du`. -/
 theorem stirlingSeriesRemainder_succ_eq_neg_integral {n : ℕ} (hn : 1 ≤ n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     stirlingSeriesRemainder (n + 1) z =
@@ -465,9 +471,9 @@ theorem stirlingSeriesRemainder_succ_eq_neg_integral {n : ℕ} (hn : 1 ≤ n) {z
   exact tendsto_nhds_unique tendsto_const_nhds
     (hlim_rhs.congr fun N ↦ (stirlingSeriesRemainder_succ_eq_sub_intervalIntegral hn hz N).symm)
 
-/-- **Stirling's series with periodic Bernoulli remainder** on the slit plane (DLMF 5.11.1):
-for `n ≥ 1` and `z ∈ slitPlane`,
-`r_n(z) = ∫₀^∞ (B_{2n} - B_{2n}({u})) / (2n (u + z)^{2n}) du`. -/
+/-- *Stirling's series with periodic Bernoulli remainder* on the slit plane (DLMF 5.11.1):
+for $`n \ge 1` and {lean}`z ∈ slitPlane`,
+$`r_n(z) = \int_0^\infty \frac{B_{2n} - B_{2n}(\{u\})}{2n (u + z)^{2n}} \, du`. -/
 theorem stirlingSeriesRemainder_eq_integral {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : z ∈ slitPlane) :
     stirlingSeriesRemainder n z =
       ∫ u in Ioi (0 : ℝ),
@@ -507,9 +513,9 @@ theorem stirlingSeriesRemainder_eq_integral {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (
 
 /-! ### Differentiation under the integral sign -/
 
-/-- Exact integral representation of every iterated derivative of the Stirling remainder on the
-slit plane: for `n ≥ 1`, `k : ℕ`, and `z ∈ slitPlane`,
-`r_n^{(k)}(z) = (-1)^k ((2n + k - 1)! / (2n)!) ∫₀^∞ (B_{2n} - B_{2n}({u})) / (u + z)^{2n + k} du`.
+/-- Exact integral representation of every iterated derivative of the Stirling remainder on the slit
+plane: for $`n \ge 1`, $`k : \mathbb{N}`, and {lean}`z ∈ slitPlane`,
+$`r_n^{(k)}(z) = (-1)^k \frac{(2n + k - 1)!}{(2n)!} \int_0^\infty \frac{B_{2n} - B_{2n}(\{u\})}{(u + z)^{2n + k}} \, du`.
 -/
 theorem iteratedDeriv_stirlingSeriesRemainder {n : ℕ} (hn : 1 ≤ n) (k : ℕ) {z : ℂ}
     (hz : z ∈ slitPlane) :
@@ -545,17 +551,18 @@ theorem iteratedDeriv_stirlingSeriesRemainder {n : ℕ} (hn : 1 ≤ n) (k : ℕ)
     rw [hfac, hadd, pow_succ]
     ring
 
-/-! ### Real-axis derivatives on `(0, ∞)` -/
+/-! ### Real-axis derivatives on $`(0, \infty)` -/
 
-/-- Every real Stirling remainder `realStirlingSeriesRemainder n` is `C^∞` on `(0, ∞)`. -/
+/-- Every real Stirling remainder {lean}`realStirlingSeriesRemainder n` is $`C^{\infty}` on
+$`(0, \infty)`. -/
 theorem contDiffOn_realStirlingSeriesRemainder (n : ℕ) :
     ContDiffOn ℝ ∞ (realStirlingSeriesRemainder n) (Ioi 0) :=
   (differentiableOn_stirlingSeriesRemainder n).contDiffOn_ofReal isOpen_slitPlane
     (fun _ ht ↦ Complex.ofReal_mem_slitPlane.mpr ht)
     fun _ hx ↦ stirlingSeriesRemainder_ofReal n hx
 
-/-- On `(0, ∞)`, every complex iterated derivative of `stirlingSeriesRemainder n` is the coercion
-of the corresponding real iterated derivative of `realStirlingSeriesRemainder n`. -/
+/-- On $`(0, \infty)`, every complex iterated derivative of {lean}`stirlingSeriesRemainder n` is the
+coercion of the corresponding real iterated derivative of {lean}`realStirlingSeriesRemainder n`. -/
 @[simp]
 theorem iteratedDeriv_stirlingSeriesRemainder_ofReal (n k : ℕ) {x : ℝ} (hx : 0 < x) :
     iteratedDeriv k (stirlingSeriesRemainder n) (x : ℂ) =
@@ -565,8 +572,9 @@ theorem iteratedDeriv_stirlingSeriesRemainder_ofReal (n k : ℕ) {x : ℝ} (hx :
     (fun _ ht ↦ stirlingSeriesRemainder_ofReal n ht) k hx
 
 /-- Exact real integral representation for every iterated derivative of
-`realStirlingSeriesRemainder n` on `(0, ∞)`: for `n ≥ 1`, `k : ℕ`, and `x > 0`,
-`r_n^{(k)}(x) = (-1)^k ((2n + k - 1)! / (2n)!) ∫₀^∞ (B_{2n} - B_{2n}({u})) / (u + x)^{2n + k} du`.
+{lean}`realStirlingSeriesRemainder n` on $`(0, \infty)`: for $`n \ge 1`, $`k : \mathbb{N}`, and
+$`x > 0`,
+$`r_n^{(k)}(x) = (-1)^k \frac{(2n + k - 1)!}{(2n)!} \int_0^\infty \frac{B_{2n} - B_{2n}(\{u\})}{(u + x)^{2n + k}} \, du`.
 -/
 theorem iteratedDeriv_realStirlingSeriesRemainder {n : ℕ} (hn : 1 ≤ n) (k : ℕ) {x : ℝ}
     (hx : 0 < x) :
@@ -585,8 +593,8 @@ theorem iteratedDeriv_realStirlingSeriesRemainder {n : ℕ} (hn : 1 ≤ n) (k : 
   simp only [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_ratCast, Complex.ofReal_pow,
     Complex.ofReal_add]
 
-/-- Exact real integral representation of `realStirlingSeriesRemainder n` on `(0, ∞)` for
-`n ≥ 1`. -/
+/-- Exact real integral representation of {lean}`realStirlingSeriesRemainder n` on $`(0, \infty)`
+for $`n \ge 1`. -/
 theorem realStirlingSeriesRemainder_eq_integral {n : ℕ} (hn : 1 ≤ n) {x : ℝ} (hx : 0 < x) :
     realStirlingSeriesRemainder n x =
       ∫ u in Ioi (0 : ℝ),
@@ -599,12 +607,12 @@ theorem realStirlingSeriesRemainder_eq_integral {n : ℕ} (hn : 1 ≤ n) {x : �
   simp only [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_ratCast, Complex.ofReal_mul,
     Complex.ofReal_ofNat, Complex.ofReal_natCast, Complex.ofReal_pow, Complex.ofReal_add]
 
-/-! ### Specialization to `stirlingRemainder` (`n = 1`) -/
+/-! ### Specialization to {name}`stirlingRemainder` ($`n = 1`) -/
 
 /-- Integral representation of all higher derivatives of the Stirling remainder on the slit plane:
-for every `j : ℕ` and `z ∈ slitPlane`,
-`iteratedDeriv j stirlingRemainder z =
-  (-1) ^ j * (j + 1)! * ∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ (j + 2) dt`. -/
+for every $`j : \mathbb{N}` and {lean}`z ∈ slitPlane`,
+$`\operatorname{iteratedDeriv}(j, \operatorname{stirlingRemainder}, z) = (-1)^j (j + 1)! \int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2}{(z + t)^{j + 2}} \, dt`.
+-/
 theorem iteratedDeriv_stirlingRemainder (j : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     iteratedDeriv j stirlingRemainder z = (-1 : ℂ) ^ j * ((j + 1).factorial : ℂ) *
       ∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ (j + 2) := by
@@ -626,26 +634,29 @@ theorem iteratedDeriv_stirlingRemainder (j : ℕ) {z : ℂ} (hz : z ∈ slitPlan
   push_cast
   ring
 
-/-- For `j : ℕ` and `z ∈ slitPlane`, the `(j + 1)`-st derivative of `stirlingRemainder` coincides
-with the `j`-th derivative of `w ↦ digamma w - log w + (2 * w)⁻¹`. -/
+/-- For $`j : \mathbb{N}` and {lean}`z ∈ slitPlane`, the $`(j + 1)`-st derivative of
+{name}`stirlingRemainder` coincides with the {lean}`j`-th derivative of
+{lean}`fun w : ℂ ↦ digamma w - log w + (2 * w)⁻¹`. -/
 theorem iteratedDeriv_succ_stirlingRemainder (j : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     iteratedDeriv (j + 1) stirlingRemainder z =
       iteratedDeriv j (fun w ↦ Complex.digamma w - Complex.log w + (2 * w)⁻¹) z := by
   rw [iteratedDeriv_succ']
   exact EqOn.iteratedDeriv_of_isOpen (fun _ hw ↦ deriv_stirlingRemainder hw) isOpen_slitPlane j hz
 
-/-- Explicit Stieltjes integral formula for `deriv stirlingRemainder` on the slit plane. -/
+/-- Explicit Stieltjes integral formula for {lean}`deriv stirlingRemainder` on the slit plane. -/
 theorem deriv_stirlingRemainder_eq_integral {z : ℂ} (hz : z ∈ slitPlane) :
     deriv stirlingRemainder z =
       -2 * ∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ 3 := by
   simpa [iteratedDeriv_one] using iteratedDeriv_stirlingRemainder 1 hz
 
-/-- For every `j : ℕ` and `0 < x`, `iteratedDeriv j stirlingRemainder x` is real-valued. -/
+/-- For every $`j : \mathbb{N}` and $`0 < x`, {lean}`iteratedDeriv j stirlingRemainder x` is
+real-valued. -/
 theorem iteratedDeriv_stirlingRemainder_ofReal_im (j : ℕ) {x : ℝ} (hx : 0 < x) :
     (iteratedDeriv j stirlingRemainder x).im = 0 := by
   rw [← stirlingSeriesRemainder_one, iteratedDeriv_stirlingSeriesRemainder_ofReal 1 j hx, ofReal_im]
 
-/-- Real integral representation of `(iteratedDeriv j stirlingRemainder x).re` for `0 < x`. -/
+/-- Real integral representation of {lean}`(iteratedDeriv j stirlingRemainder x).re` for $`0 < x`.
+-/
 theorem iteratedDeriv_stirlingRemainder_ofReal_re (j : ℕ) {x : ℝ} (hx : 0 < x) :
     (iteratedDeriv j stirlingRemainder x).re =
       (-1 : ℝ) ^ j * ((j + 1).factorial : ℝ) *

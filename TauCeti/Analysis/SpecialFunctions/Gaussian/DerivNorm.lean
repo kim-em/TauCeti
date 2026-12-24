@@ -8,21 +8,27 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.Harmonic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` norm of the derivative of a Gaussian on `ℝ`
+# The $`L^2` norm of the derivative of a Gaussian on $`\mathbb{R}`
 
-For the Gaussian `g(x) = exp(-b x²)` on `ℝ`, `0 < Re b`, the derivative is `g' = -2b x g`
-(`SchwartzMap.lineDerivOp_gaussian`) and `|g|² = exp(-2 Re b x²)`, so the second Gaussian moment
-gives `‖g'‖²_{L²} = √(π / (2 Re b)) |b|² / Re b`. Together with the squared `L²` norm
-`√(π / (2 Re b))` of `g` (`TauCeti.norm_toLp_gaussian_sq`), this evaluates the weak-derivative
-norm `‖g‖²_{L²} + ‖g'‖²_{L²} = √(π / (2 Re b)) (1 + |b|² / Re b)`.
+For the Gaussian $`g(x) = \exp(-b x^2)` on $`\mathbb{R}`, $`0 < \operatorname{Re} b`, the derivative
+is $`g' = -2 b x g` ({name}`SchwartzMap.lineDerivOp_gaussian`) and
+$`|g|^2 = \exp(-2 \operatorname{Re} b \, x^2)`, so the second Gaussian moment gives
+$`\|g'\|_{L^2}^2 = \sqrt{\pi / (2 \operatorname{Re} b)} \, |b|^2 / \operatorname{Re} b`. Together
+with the squared $`L^2` norm $`\sqrt{\pi / (2 \operatorname{Re} b)}` of $`g`
+({name}`TauCeti.norm_toLp_gaussian_sq`), this evaluates the weak-derivative norm
+$`\|g\|_{L^2}^2 + \|g'\|_{L^2}^2 = \sqrt{\pi / (2 \operatorname{Re} b)} \, (1 + |b|^2 / \operatorname{Re} b)`.
 
 ## Main results
 
-* `TauCeti.norm_toLp_lineDerivOp_one_gaussian_sq`: `‖g'‖²_{L²} = √(π / (2 Re b)) |b|² / Re b`.
-* `TauCeti.norm_toLp_gaussian_sq_add_norm_toLp_lineDerivOp_one_gaussian_sq`:
-  `‖g‖²_{L²} + ‖g'‖²_{L²} = √(π / (2 Re b)) (1 + |b|² / Re b)`.
+* {forward}`TauCeti.norm_toLp_lineDerivOp_one_gaussian_sq`:
+  $`\|g'\|_{L^2}^2 = \sqrt{\pi / (2 \operatorname{Re} b)} \, |b|^2 / \operatorname{Re} b`.
+* {forward}`TauCeti.norm_toLp_gaussian_sq_add_norm_toLp_lineDerivOp_one_gaussian_sq`:
+  $`\|g\|_{L^2}^2 + \|g'\|_{L^2}^2 = \sqrt{\pi / (2 \operatorname{Re} b)} \, (1 + |b|^2 / \operatorname{Re} b)`.
 -/
 
 public section
@@ -34,8 +40,10 @@ open scoped SchwartzMap LineDeriv Real
 
 namespace TauCeti
 
-/-- **The `L²` norm of the derivative of a Gaussian.** For `g(x) = exp(-b x²)` on `ℝ`,
-`0 < Re b`, `‖g'‖²_{L²} = ∫ |∂ₓ exp(-b x²)|² dx = √(π / (2 Re b)) |b|² / Re b`. -/
+/-- *The $`L^2` norm of the derivative of a Gaussian.* For $`g(x) = \exp(-b x^2)` on $`\mathbb{R}`,
+$`0 < \operatorname{Re} b`,
+$`\|g'\|_{L^2}^2 = \int |\partial_x \exp(-b x^2)|^2 \, dx = \sqrt{\pi / (2 \operatorname{Re} b)} \, |b|^2 / \operatorname{Re} b`.
+-/
 theorem norm_toLp_lineDerivOp_one_gaussian_sq {b : ℂ} (hb : 0 < b.re) :
     ‖(∂_{(1 : ℝ)} (SchwartzMap.gaussian (V := ℝ) hb : 𝓢(ℝ, ℂ))).toLp 2‖ ^ 2 =
       √(π / (2 * b.re)) * (‖b‖ ^ 2 / b.re) := by
@@ -53,10 +61,12 @@ theorem norm_toLp_lineDerivOp_one_gaussian_sq {b : ℂ} (hb : 0 < b.re) :
   field_simp
   ring
 
-/-- **The `W^{1,2}` norm of a Gaussian.** For `g(x) = exp(-b x²)` on `ℝ`, `0 < Re b`,
-`‖g‖²_{L²} + ‖g'‖²_{L²} = √(π / (2 Re b)) (1 + |b|² / Re b)`. Compared with
-`TauCeti.norm_toBesselPotentialSpaceCLM_one_gaussian_sq`, the derivative term carries the factor
-`(2π)²`. -/
+/-- *The $`W^{1,2}` norm of a Gaussian.* For $`g(x) = \exp(-b x^2)` on $`\mathbb{R}`,
+$`0 < \operatorname{Re} b`,
+$`\|g\|_{L^2}^2 + \|g'\|_{L^2}^2 = \sqrt{\pi / (2 \operatorname{Re} b)} \, (1 + |b|^2 / \operatorname{Re} b)`.
+Compared with
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Gaussian")}`TauCeti.norm_toBesselPotentialSpaceCLM_one_gaussian_sq`,
+the derivative term carries the factor $`(2\pi)^2`. -/
 theorem norm_toLp_gaussian_sq_add_norm_toLp_lineDerivOp_one_gaussian_sq {b : ℂ}
     (hb : 0 < b.re) :
     ‖(SchwartzMap.gaussian (V := ℝ) hb).toLp 2‖ ^ 2 +

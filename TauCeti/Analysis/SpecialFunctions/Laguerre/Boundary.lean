@@ -10,15 +10,17 @@ import TauCeti.Analysis.SpecialFunctions.PolynomialExp
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Boundary terms in the Laguerre Rodrigues formula
 
-Integrating the Rodrigues formula for `Lₙ^{(α)}` (DLMF 18.5.5, Table 18.5.1) against a
-polynomial by parts gives boundary terms involving derivatives of `exp (-t) * t ^ (n + α)`.
-By `Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre`, the derivative of
-order `j` is a polynomial times `exp (-t) * t ^ (n + α - j)`.
+Integrating the Rodrigues formula for $`L_n^{(\alpha)}` (DLMF 18.5.5, Table 18.5.1) against a
+polynomial by parts gives boundary terms involving derivatives of $`\exp (-t) \cdot t^{n + \alpha}`.
+By {name}`Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre`, the derivative of
+order $`j` is a polynomial times $`\exp (-t) \cdot t^{n + \alpha - j}`.
 
-At zero the exponent is positive for `α > -1` and `j < n`. At infinity the exponential
+At zero the exponent is positive for $`\alpha > -1` and $`j < n`. At infinity the exponential
 absorbs both the real power and any additional polynomial factor, with no restriction on
 the order of differentiation or the parameter.
 -/
@@ -29,8 +31,8 @@ open Filter Real Topology
 
 namespace Polynomial
 
-/-- For `α > -1`, each derivative of order `j < n` of the Laguerre Rodrigues weight
-`exp (-t) * t ^ (n + α)` tends to zero as `t → 0⁺`. -/
+/-- For $`\alpha > -1`, each derivative of order $`j < n` of the Laguerre Rodrigues weight
+$`\exp (-t) \cdot t^{n + \alpha}` tends to zero as $`t \to 0^+`. -/
 theorem tendsto_nhdsGT_zero_iteratedDeriv_laguerreWeight {α : ℝ} (hα : -1 < α) {j n : ℕ}
     (hj : j < n) :
     Tendsto (iteratedDeriv j (fun t : ℝ => exp (-t) * t ^ ((n : ℝ) + α))) (𝓝[>] 0) (𝓝 0) := by

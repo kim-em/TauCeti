@@ -8,40 +8,47 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian densities and complex-kernel estimates
 
-For `c > 0`, the function `t ↦ c exp (-(c t)²) / √π` is the density of the centred Gaussian law
-of variance `(2 c²)⁻¹`, that is, of width `c⁻¹`. This file identifies the density with
-Mathlib’s Gaussian probability density and records that its total mass is one.
+For $`c > 0`, the function $`t \mapsto c \exp (-(c t)^2) / \sqrt{\pi}` is the density of the centred
+Gaussian law of variance $`(2 c^2)^{-1}`, that is, of width $`c^{-1}`. This file identifies the
+density with Mathlib’s Gaussian probability density and records that its total mass is one.
 
-This file also defines the complex translated Gaussian kernel
-`Complex.gaussianKernel c t z = (c / √π) exp (-(c (t - z))²)` and records the estimates,
+This file also defines the complex translated Gaussian kernel {forward}`Complex.gaussianKernel`,
+whose value at $`c, t, z` is $`(c / \sqrt{\pi}) \exp (-(c (t - z))^2)`, and records the estimates,
 integrability, entire differentiation under the integral sign
-(`Complex.differentiable_integral_gaussianKernel_smul`), and concentration limit as `c → ∞`
-(`Complex.tendsto_integral_gaussianKernel_smul`) for integrals of bounded continuous vector-valued
-functions against this kernel. The complex derivative in `z` is the case `a = -c²`, `b = t` of
-`Complex.hasDerivAt_cexp_mul_sub_sq` in `TauCeti.Analysis.SpecialFunctions.Gaussian.Basic`.
+({forward}`Complex.differentiable_integral_gaussianKernel_smul`), and concentration limit as
+$`c \to \infty` ({forward}`Complex.tendsto_integral_gaussianKernel_smul`) for integrals of bounded
+continuous vector-valued functions against this kernel. The complex derivative in $`z` is the case
+$`a = -c^2`, $`b = t` of {name}`Complex.hasDerivAt_cexp_mul_sub_sq` in
+{module}`TauCeti.Analysis.SpecialFunctions.Gaussian.Basic`.
 
 ## Main definitions
 
-* `Real.gaussianDensity`: the function `t ↦ c exp (-(c t)²) / √π`.
-* `Complex.gaussianKernel`: the complex translated kernel `t, z ↦ (c / √π) exp (-(c (t - z))²)`.
+* {forward}`Real.gaussianDensity`: the function $`t \mapsto c \exp (-(c t)^2) / \sqrt{\pi}`.
+* {forward}`Complex.gaussianKernel`: the complex translated kernel
+  $`t, z \mapsto (c / \sqrt{\pi}) \exp (-(c (t - z))^2)`.
 
 ## Main statements
 
-* `Real.gaussianDensity_eq_gaussianPDFReal`: for `c > 0` it is Mathlib's Gaussian
-  density `ProbabilityTheory.gaussianPDFReal` with mean `0` and variance `(2 c²)⁻¹`.
-* `Real.integral_gaussianDensity`: for `c > 0` it has total mass one.
-* `Complex.gaussianKernel_ofReal`: for real `s`, `Complex.gaussianKernel c t s` equals
-  `(Real.gaussianDensity c (t - s) : ℂ)`.
-* `Complex.norm_cexp_neg_mul_sub_sq_le`: the Gaussian bound
-  `‖exp (-(c (t - z))²)‖ ≤ exp (c² D²) exp (-(c² / 2) t²)` for `‖z‖ ≤ D`.
-* `Complex.differentiable_integral_gaussianKernel_smul`: integrating a bounded continuous function
-  against `Complex.gaussianKernel c · z` yields an entire function of `z`.
-* `Complex.tendsto_integral_gaussianKernel_smul`: as `c → ∞`, integrating a bounded continuous
-  function `f` against `Complex.gaussianKernel c · 0` converges to `f 0`.
+* {forward}`Real.gaussianDensity_eq_gaussianPDFReal`: for $`c > 0` it is Mathlib's Gaussian
+  density {name}`ProbabilityTheory.gaussianPDFReal` with mean $`0` and variance $`(2 c^2)^{-1}`.
+* {forward}`Real.integral_gaussianDensity`: for $`c > 0` it has total mass one.
+* {forward}`Complex.gaussianKernel_ofReal`: for real $`s`,
+  {forward_lean}`Complex.gaussianKernel c t s` equals
+  {forward_lean}`(Real.gaussianDensity c (t - s) : ℂ)`.
+* {forward}`Complex.norm_cexp_neg_mul_sub_sq_le`: the Gaussian bound
+  $`\|\exp (-(c (t - z))^2)\| \le \exp (c^2 D^2) \exp (-(c^2 / 2) t^2)` for $`\|z\| \le D`.
+* {forward}`Complex.differentiable_integral_gaussianKernel_smul`: integrating a bounded continuous
+  function against {forward_lean}`(Complex.gaussianKernel c · z)` yields an entire function of $`z`.
+* {forward}`Complex.tendsto_integral_gaussianKernel_smul`: as $`c \to \infty`, integrating a bounded
+  continuous function $`f` against {forward_lean}`(Complex.gaussianKernel c · 0)` converges to
+  $`f(0)`.
 -/
 
 public section
@@ -53,8 +60,9 @@ open scoped ComplexConjugate
 
 namespace Real
 
-/-- The real Gaussian density `t ↦ c exp (-(c t)²) / √π` of width `c⁻¹`. It is odd in `c`, and
-for `c > 0` it is the density of the centred Gaussian law of variance `(2 c²)⁻¹`. -/
+/-- The real Gaussian density $`t \mapsto c \exp (-(c t)^2) / \sqrt{\pi}` of width $`c^{-1}`. It is
+odd in {lean}`c`, and for $`c > 0` it is the density of the centred Gaussian law of variance
+$`(2 c^2)^{-1}`. -/
 def gaussianDensity (c t : ℝ) : ℝ := c * ((√π)⁻¹ * rexp (-(c * t) ^ 2))
 
 /-- The defining formula of the Gaussian density. -/
@@ -62,20 +70,20 @@ theorem gaussianDensity_def (c t : ℝ) :
     gaussianDensity c t = c * ((√π)⁻¹ * rexp (-(c * t) ^ 2)) := by
   rw [gaussianDensity]
 
-/-- For `c ≥ 0` the Gaussian density is nonnegative. -/
+/-- For $`c \ge 0` the Gaussian density is nonnegative. -/
 theorem gaussianDensity_nonneg {c : ℝ} (hc : 0 ≤ c) (t : ℝ) : 0 ≤ gaussianDensity c t := by
   rw [gaussianDensity]
   positivity
 
-/-- For `c > 0`, the Gaussian density of width `c⁻¹` is the centred Gaussian probability density
-of variance `(2 c²)⁻¹`. -/
+/-- For $`c > 0`, the Gaussian density of width $`c^{-1}` is the centred Gaussian probability
+density of variance $`(2 c^2)^{-1}`. -/
 theorem gaussianDensity_eq_gaussianPDFReal {c : ℝ} (hc : 0 < c) :
     gaussianDensity c = ProbabilityTheory.gaussianPDFReal 0 (2 * c ^ 2)⁻¹.toNNReal := by
   ext t
   simp [gaussianDensity, ProbabilityTheory.gaussianPDFReal, hc.le]
   field_simp
 
-/-- For `c > 0`, the Gaussian density of width `c⁻¹` has total mass one. -/
+/-- For $`c > 0`, the Gaussian density of width $`c^{-1}` has total mass one. -/
 theorem integral_gaussianDensity {c : ℝ} (hc : 0 < c) : ∫ t, gaussianDensity c t = 1 := by
   rw [gaussianDensity_eq_gaussianPDFReal hc]
   exact ProbabilityTheory.integral_gaussianPDFReal_eq_one 0 (by positivity)
@@ -84,8 +92,8 @@ end Real
 
 namespace Complex
 
-/-- The Gaussian bound `‖exp (-(c (t - z))²)‖ ≤ exp (c² D²) exp (-(c² / 2) t²)`
-for `‖z‖ ≤ D`. -/
+/-- The Gaussian bound $`\|\exp (-(c (t - z))^2)\| \le \exp (c^2 D^2) \exp (-(c^2 / 2) t^2)`
+for $`\|z\| \le D`. -/
 theorem norm_cexp_neg_mul_sub_sq_le (c t : ℝ) {z : ℂ} {D : ℝ} (hz : ‖z‖ ≤ D) :
     ‖cexp (-(c * (t - z)) ^ 2)‖ ≤ rexp (c ^ 2 * D ^ 2) * rexp (-(c ^ 2 / 2) * t ^ 2) := by
   have hz' : ‖z‖ ^ 2 ≤ D ^ 2 := pow_le_pow_left₀ (norm_nonneg z) hz 2
@@ -95,20 +103,20 @@ theorem norm_cexp_neg_mul_sub_sq_le (c t : ℝ) {z : ℂ} {D : ℝ} (hz : ‖z�
   nlinarith [mul_nonneg (sq_nonneg c) (sq_nonneg (t - 2 * z.re)), mul_le_mul_of_nonneg_left hz'
     (sq_nonneg c)]
 
-/-- Complex translated Gaussian kernel `(c / √π) * exp (-(c * (t - z))²)`. -/
+/-- Complex translated Gaussian kernel $`(c / \sqrt{\pi}) \cdot \exp (-(c \cdot (t - z))^2)`. -/
 def gaussianKernel (c t : ℝ) (z : ℂ) : ℂ :=
   ((c : ℂ) / √π) * cexp (-((c : ℂ) * (t - z)) ^ 2)
 
-/-- The defining formula of `Complex.gaussianKernel`. -/
+/-- The defining formula of {name}`Complex.gaussianKernel`. -/
 theorem gaussianKernel_def (c t : ℝ) (z : ℂ) :
     gaussianKernel c t z = ((c : ℂ) / √π) * cexp (-((c : ℂ) * (t - z)) ^ 2) := by
   rw [gaussianKernel]
 
-/-- `Complex.gaussianKernel c · z` is continuous on `ℝ`. -/
+/-- {forward_lean}`(Complex.gaussianKernel c · z)` is continuous on $`\mathbb{R}`. -/
 theorem continuous_gaussianKernel (c : ℝ) (z : ℂ) :
     Continuous fun t : ℝ => gaussianKernel c t z := by simp only [gaussianKernel_def]; fun_prop
 
-/-- The complex Gaussian kernel vanishes at parameter `0`. -/
+/-- The complex Gaussian kernel vanishes at parameter $`0`. -/
 @[simp] theorem gaussianKernel_zero_param (t : ℝ) (z : ℂ) :
     gaussianKernel 0 t z = 0 := by simp [gaussianKernel]
 
@@ -117,21 +125,22 @@ theorem continuous_gaussianKernel (c : ℝ) (z : ℂ) :
     conj (gaussianKernel c t z) = gaussianKernel c t (conj z) := by
   simp [gaussianKernel, ← Complex.exp_conj]
 
-/-- At real time `s`, `Complex.gaussianKernel` reduces to the shifted real Gaussian density. -/
+/-- At real time {lean}`s`, {name}`Complex.gaussianKernel` reduces to the shifted real Gaussian
+density. -/
 theorem gaussianKernel_ofReal (c t s : ℝ) :
     gaussianKernel c t s = (Real.gaussianDensity c (t - s) : ℂ) := by
   rw [gaussianKernel_def, Real.gaussianDensity_def]
   push_cast
   ring_nf
 
-/-- Uniform-in-ball Gaussian upper bound for `Complex.gaussianKernel`. -/
+/-- Uniform-in-ball Gaussian upper bound for {name}`Complex.gaussianKernel`. -/
 theorem norm_gaussianKernel_le (c t : ℝ) {z : ℂ} {D : ℝ} (hz : ‖z‖ ≤ D) :
     ‖gaussianKernel c t z‖ ≤
       ‖(c : ℂ) / √π‖ * rexp (c ^ 2 * D ^ 2) * rexp (-(c ^ 2 / 2) * t ^ 2) := by
   rw [gaussianKernel, norm_mul, mul_assoc]
   exact mul_le_mul_of_nonneg_left (norm_cexp_neg_mul_sub_sq_le c t hz) (norm_nonneg _)
 
-/-- The norm of `Complex.gaussianKernel c · z` is integrable on `ℝ`. -/
+/-- The norm of {forward_lean}`(Complex.gaussianKernel c · z)` is integrable on $`\mathbb{R}`. -/
 theorem integrable_norm_gaussianKernel (c : ℝ) (z : ℂ) :
     Integrable fun t : ℝ => ‖gaussianKernel c t z‖ := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -142,8 +151,8 @@ theorem integrable_norm_gaussianKernel (c : ℝ) (z : ℂ) :
     (ae_of_all _ fun t => ?_)
   simpa only [Real.norm_of_nonneg (norm_nonneg _)] using norm_gaussianKernel_le c t (le_refl ‖z‖)
 
-/-- Integrating a bounded continuous function against `Complex.gaussianKernel` yields an entire
-function. -/
+/-- Integrating a bounded continuous function against {name}`Complex.gaussianKernel` yields an
+entire function. -/
 theorem differentiable_integral_gaussianKernel_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} (hf : Continuous f) {B : ℝ} (hB : ∀ t, ‖f t‖ ≤ B) (c : ℝ) :
     Differentiable ℂ fun z : ℂ => ∫ t : ℝ, gaussianKernel c t z • f t := by
@@ -191,8 +200,8 @@ theorem differentiable_integral_gaussianKernel_smul {E : Type*} [NormedAddCommGr
     exact (mul_le_mul (mul_le_mul (norm_gaussianKernel_le c t (hD z hz)) hlin
       (norm_nonneg _) (by positivity)) (hB t) (norm_nonneg _) (by positivity)).trans_eq (by ring)
 
-/-- As `c → ∞`, integrating a bounded continuous function against `Complex.gaussianKernel c · 0`
-tends to `f 0`. -/
+/-- As $`c \to \infty`, integrating a bounded continuous function against
+{forward_lean}`(Complex.gaussianKernel c · 0)` tends to {lean}`f 0`. -/
 theorem tendsto_integral_gaussianKernel_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℝ → E} (hf : Continuous f) {B : ℝ}
     (hB : ∀ t, ‖f t‖ ≤ B) :

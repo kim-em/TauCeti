@@ -14,21 +14,23 @@ import TauCeti.Analysis.SpecialFunctions.JacobiTheta.AGM
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
 
+set_option doc.verso true
+
 /-!
 # Carlson's symmetric integral at theta constants
 
 On the positive imaginary axis the complete elliptic integrals at complementary moduli
-are values of Carlson's symmetric integral with middle arguments `k′²` and `k²`. Their ratio
+are values of Carlson's symmetric integral with middle arguments $`k'^2` and $`k^2`. Their ratio
 recovers the imaginary parameter and hence the nome. Scaling the arguments of the first
-integral by `θ₃⁴` gives the constant value
-`R_F(0, θ₃⁴, θ₄⁴) = π/2` (DLMF 20.9.4–20.9.5).
+integral by $`\theta_3^4` gives the constant value
+$`R_F(0, \theta_3^4, \theta_4^4) = \pi/2` (DLMF 20.9.4–20.9.5).
 
-The unscaled formula `R_F(0, 1 - λ, 1) = (π/2) θ₃²` also continues to any preconnected
-part of the upper half-plane meeting a line `Re τ = 2n` on which `1 - λ` stays in the
-slit plane. This condition keeps the integral on its principal branch.
+The unscaled formula $`R_F(0, 1 - \lambda, 1) = (\pi/2) \theta_3^2` also continues to any
+preconnected part of the upper half-plane meeting a line $`\operatorname{Re} \tau = 2n` on which
+$`1 - \lambda` stays in the slit plane. This condition keeps the integral on its principal branch.
 
-The starting points are Jacobi's AGM evaluation `TauCeti.legendreK_thetaModulus` and
-`TauCeti.Real.ofReal_legendreK_eq_carlsonRF` (DLMF 19.25.1).
+The starting points are Jacobi's AGM evaluation {name}`TauCeti.legendreK_thetaModulus` and
+{name}`TauCeti.Real.ofReal_legendreK_eq_carlsonRF` (DLMF 19.25.1).
 -/
 
 public section
@@ -49,8 +51,8 @@ theorem carlsonRF_thetaComplModulus_sq {t : ℝ} (ht : 0 < t) :
   have hc := thetaModulus_sq_add_thetaComplModulus_sq (τ := I * t) (by simpa)
   rw [eq_sub_of_add_eq ((add_comm _ _).trans hc), ← hK, (legendreK_thetaModulus ht).1]
 
-/-- The ratio of the complementary and original Carlson integrals recovers `t` from
-the moduli at `it`. -/
+/-- The ratio of the complementary and original Carlson integrals recovers {lean}`t` from
+the moduli at $`it`. -/
 theorem carlsonRF_thetaModulus_sq_div_carlsonRF_thetaComplModulus_sq {t : ℝ} (ht : 0 < t) :
     carlsonRF 0 (thetaModulus (I * t) ^ 2) 1 /
       carlsonRF 0 (thetaComplModulus (I * t) ^ 2) 1 = t := by
@@ -90,8 +92,9 @@ theorem carlsonRF_jacobiThetaThree_pow_four_jacobiThetaFour_pow_four {t : ℝ} (
   rw [hscale, carlsonRF_comm_right, cpow_neg, hroot] at h
   rw [h, mul_comm (π / 2 : ℂ), inv_mul_cancel_left₀ (pow_ne_zero 2 h₃)]
 
-/-- The principal Carlson formula for the modular lambda function on a preconnected
-part of the upper half-plane meeting a line `Re τ = 2n` and avoiding the cut `λ ∈ [1, ∞)`. -/
+/-- The principal Carlson formula for the modular lambda function on a preconnected part of the
+upper half-plane meeting a line $`\operatorname{Re} \tau = 2n` and avoiding the cut
+$`\lambda \in [1, \infty)`. -/
 theorem carlsonRF_one_sub_modularLambda_of_isPreconnected {s : Set ℂ}
     (hs : IsPreconnected s)
     (hu : ∀ τ ∈ s, 0 < τ.im) (hcut : ∀ τ ∈ s, 1 - ModularForm.modularLambda τ ∈ slitPlane)

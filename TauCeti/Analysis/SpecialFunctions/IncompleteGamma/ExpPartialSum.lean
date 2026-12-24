@@ -9,53 +9,57 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Artanh
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalized exponential partial sums `e^{-nx} e_n(nx)`
+# The normalized exponential partial sums $`e^{-nx} e_n(nx)`
 
-Write `e_n(y) = ∑_{k ≤ n} y ^ k / k!` for the `n`th partial sum of the exponential series
-(DLMF 8.4.11). For `y ≥ 0` the quantity `e^{-y} e_n(y)` is the regularized upper incomplete Gamma
-function `Q(n + 1, y) = 1 - P(n + 1, y)`, the probability that a Poisson variable of mean `y` is at
-most `n`. This file proves the limits DLMF 8.11.13 of these normalized partial sums along the rays
-`y = n x`:
+Write $`e_n(y) = \sum_{k \le n} y^k / k!` for the $`n`th partial sum of the exponential series (DLMF
+8.4.11). For $`y \ge 0` the quantity $`e^{-y} e_n(y)` is the regularized upper incomplete Gamma
+function $`Q(n + 1, y) = 1 - P(n + 1, y)`, the probability that a Poisson variable of mean $`y` is
+at most $`n`. This file proves the limits DLMF 8.11.13 of these normalized partial sums along the
+rays $`y = n x`:
 
-* `e^{-nx} e_n(nx) → 1` for `0 ≤ x < 1`;
-* `e^{-n} e_n(n) → 1 / 2`;
-* `e^{-nx} e_n(nx) → 0` for `x > 1`.
+* $`e^{-nx} e_n(nx) \to 1` for $`0 \le x < 1`;
+* $`e^{-n} e_n(n) \to 1 / 2`;
+* $`e^{-nx} e_n(nx) \to 0` for $`x > 1`.
 
-The cases `x ≠ 1` follow from Chernoff-type bounds on the two tails of the exponential series,
-which are proved here for every `n` and `y`: `e^{-y} e_n(y) ≤ (y / n) ^ n e^{n - y}` for `n ≤ y`,
-and `1 - e^{-y} e_n(y) ≤ (y / (n + 1)) ^ (n + 1) e^{n + 1 - y}` for `0 ≤ y ≤ n + 1`.
+The cases $`x \ne 1` follow from Chernoff-type bounds on the two tails of the exponential series,
+which are proved here for every $`n` and $`y`: $`e^{-y} e_n(y) \le (y / n)^n e^{n - y}` for
+$`n \le y`, and $`1 - e^{-y} e_n(y) \le (y / (n + 1))^{n + 1} e^{n + 1 - y}` for
+$`0 \le y \le n + 1`.
 
-The case `x = 1` is Ramanujan's problem. Through `n! (1 - e^{-y} e_n(y)) = ∫₀ʸ tⁿ e^{-t} dt`
-(`TauCeti.integral_pow_mul_exp_neg`), the two quantities `e^{-n} e_n(n)` and `1 - e^{-n} e_n(n)`
-are the masses of `tⁿ e^{-t} dt / n!` to the right and to the left of its mode `t = n`. Reflecting
-the left half onto the right half, the density at `n - s` is at most the density at `n + s`
-(`tanh u ≤ u`), and for `s ≤ n v` with `v ≤ 1 / 8` it is at least
-`exp (-(8 / 3) n v³)` times it (`log ((1 + u) / (1 - u)) ≤ 2u + (8 / 3) u³`). Together with the
-tail bound beyond `n + n v`, this gives
-`0 ≤ 2 e^{-n} e_n(n) - 1 ≤ (8 / 3) n v³ + e^{-n v² / 4}`, and `v = n^{-2/5}` sends both terms to
-`0`.
+The case $`x = 1` is Ramanujan's problem. Through
+$`n! (1 - e^{-y} e_n(y)) = \int_0^y t^n e^{-t} \, dt` ({name}`TauCeti.integral_pow_mul_exp_neg`),
+the two quantities $`e^{-n} e_n(n)` and $`1 - e^{-n} e_n(n)` are the masses of $`t^n e^{-t} dt / n!`
+to the right and to the left of its mode $`t = n`. Reflecting the left half onto the right half, the
+density at $`n - s` is at most the density at $`n + s` ($`\operatorname{tanh}(u) \le u`), and for
+$`s \le n v` with $`v \le 1 / 8` it is at least $`\exp (-(8 / 3) n v^3)` times it
+($`\log ((1 + u) / (1 - u)) \le 2u + (8 / 3) u^3`). Together with the tail bound beyond $`n + n v`,
+this gives $`0 \le 2 e^{-n} e_n(n) - 1 \le (8 / 3) n v^3 + e^{-n v^2 / 4}`, and $`v = n^{-2/5}`
+sends both terms to $`0`.
 
 ## Main results
 
-* `TauCeti.exp_neg_mul_sum_pow_div_factorial_le_of_le`: for `n ≤ y`,
-  `e^{-y} e_n(y) ≤ (y / n) ^ n e^{n - y}`.
-* `TauCeti.one_sub_exp_neg_mul_sum_pow_div_factorial_le_of_le`: for `0 ≤ y ≤ n + 1`,
-  `1 - e^{-y} e_n(y) ≤ (y / (n + 1)) ^ (n + 1) e^{n + 1 - y}`.
-* `TauCeti.one_le_two_mul_exp_neg_mul_sum_pow_div_factorial_self`: `e_n(n) ≥ eⁿ / 2`.
-* `TauCeti.two_mul_exp_neg_mul_sum_pow_div_factorial_self_sub_one_le`: for `0 ≤ v ≤ 1 / 8`,
-  `2 e^{-n} e_n(n) - 1 ≤ (8 / 3) n v³ + e^{-n v² / 4}`.
-* `TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_of_lt_one`,
-  `TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_self`,
-  `TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_of_one_lt`: DLMF 8.11.13.
+* {forward}`TauCeti.exp_neg_mul_sum_pow_div_factorial_le_of_le`: for $`n \le y`,
+  $`e^{-y} e_n(y) \le (y / n)^n e^{n - y}`.
+* {forward}`TauCeti.one_sub_exp_neg_mul_sum_pow_div_factorial_le_of_le`: for $`0 \le y \le n + 1`,
+  $`1 - e^{-y} e_n(y) \le (y / (n + 1))^{n + 1} e^{n + 1 - y}`.
+* {forward}`TauCeti.one_le_two_mul_exp_neg_mul_sum_pow_div_factorial_self`: $`e_n(n) \ge e^n / 2`.
+* {forward}`TauCeti.two_mul_exp_neg_mul_sum_pow_div_factorial_self_sub_one_le`: for
+  $`0 \le v \le 1 / 8`, $`2 e^{-n} e_n(n) - 1 \le (8 / 3) n v^3 + e^{-n v^2 / 4}`.
+* {forward}`TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_of_lt_one`,
+  {forward}`TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_self`,
+  {forward}`TauCeti.tendsto_exp_neg_mul_sum_pow_div_factorial_of_one_lt`: DLMF 8.11.13.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 8.4.11 and 8.11.13,
-  <https://dlmf.nist.gov/8.11>.
-* S. Ramanujan, Question 294, *J. Indian Math. Soc.* 3 (1911), 128; G. Szegő, Über einige von
-  S. Ramanujan gestellte Aufgaben, *J. London Math. Soc.* 3 (1928), 225–232.
+* NIST _Digital Library of Mathematical Functions_, 8.4.11 and 8.11.13,
+  {url}`https://dlmf.nist.gov/8.11`.
+* S. Ramanujan, Question 294, _J. Indian Math. Soc._ 3 (1911), 128; G. Szegő, Über einige von
+  S. Ramanujan gestellte Aufgaben, _J. London Math. Soc._ 3 (1928), 225–232.
 -/
 
 public section
@@ -67,9 +71,9 @@ namespace TauCeti
 
 /-! ### Chernoff bounds for the two tails of the exponential series -/
 
-/-- **The lower tail of the exponential series.** For `n ≤ y`, the probability
-`e^{-y} ∑_{k ≤ n} y ^ k / k!` that a Poisson variable of mean `y` is at most `n` is at most
-`(y / n) ^ n e^{n - y}`. -/
+/-- *The lower tail of the exponential series.* For $`n \le y`, the probability
+$`e^{-y} \sum_{k \le n} y^k / k!` that a Poisson variable of mean {lean}`y` is at most {lean}`n` is
+at most $`(y / n)^n e^{n - y}`. -/
 theorem exp_neg_mul_sum_pow_div_factorial_le_of_le {n : ℕ} {y : ℝ} (hny : (n : ℝ) ≤ y) :
     rexp (-y) * ∑ k ∈ range (n + 1), y ^ k / k ! ≤ (y / n) ^ n * rexp (n - y) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -91,9 +95,9 @@ theorem exp_neg_mul_sum_pow_div_factorial_le_of_le {n : ℕ} {y : ℝ} (hny : (n
           (by positivity))
     _ = (y / n) ^ n * rexp (n - y) := by rw [sub_eq_neg_add, Real.exp_add]; ring
 
-/-- **The upper tail of the exponential series.** For `0 ≤ y ≤ n + 1`, the probability
-`1 - e^{-y} ∑_{k ≤ n} y ^ k / k!` that a Poisson variable of mean `y` exceeds `n` is at most
-`(y / (n + 1)) ^ (n + 1) e^{n + 1 - y}`. -/
+/-- *The upper tail of the exponential series.* For $`0 \le y \le n + 1`, the probability
+$`1 - e^{-y} \sum_{k \le n} y^k / k!` that a Poisson variable of mean {lean}`y` exceeds {lean}`n` is
+at most $`(y / (n + 1))^{n + 1} e^{n + 1 - y}`. -/
 theorem one_sub_exp_neg_mul_sum_pow_div_factorial_le_of_le {n : ℕ} {y : ℝ} (hy : 0 ≤ y)
     (hyn : y ≤ n + 1) :
     1 - rexp (-y) * ∑ k ∈ range (n + 1), y ^ k / k ! ≤
@@ -125,9 +129,9 @@ theorem one_sub_exp_neg_mul_sum_pow_div_factorial_le_of_le {n : ℕ} {y : ℝ} (
           rw [← Real.exp_add]; ring_nf]
         ring
 
-/-! ### The density `tⁿ e^{-t}` on either side of its mode -/
+/-! ### The density $`t^n e^{-t}` on either side of its mode -/
 
-/-- The density `tᵐ e^{-t}` at `t = m (1 + v)` is `(m (1 + v) e^{-v})ᵐ e^{-m}`. -/
+/-- The density $`t^m e^{-t}` at $`t = m(1 + v)` is $`(m (1 + v) e^{-v})^m e^{-m}`. -/
 private lemma pow_mul_exp_neg_eq (m : ℕ) (v : ℝ) :
     ((m : ℝ) + m * v) ^ m * rexp (-((m : ℝ) + m * v)) =
       ((m : ℝ) * ((1 + v) * rexp (-v))) ^ m * rexp (-m) := by
@@ -136,14 +140,14 @@ private lemma pow_mul_exp_neg_eq (m : ℕ) (v : ℝ) :
     show (m : ℝ) + m * v = m * (1 + v) by ring, mul_pow]
   ring
 
-/-- The density `tᵐ e^{-t}` at `t = m (1 - u)` is `(m (1 - u) e^u)ᵐ e^{-m}`. -/
+/-- The density $`t^m e^{-t}` at $`t = m(1 - u)` is $`(m (1 - u) e^u)^m e^{-m}`. -/
 private lemma pow_mul_exp_neg_sub_eq (m : ℕ) (u : ℝ) :
     ((m : ℝ) - m * u) ^ m * rexp (-((m : ℝ) - m * u)) =
       ((m : ℝ) * ((1 - u) * rexp u)) ^ m * rexp (-m) := by
   simpa [sub_eq_add_neg] using pow_mul_exp_neg_eq m (-u)
 
-/-- **Reflection about the mode.** For `0 ≤ s ≤ m`, the density `tᵐ e^{-t}` at `m - s` is at most
-its value at `m + s`. -/
+/-- *Reflection about the mode.* For $`0 \le s \le m`, the density $`t^m e^{-t}` at $`m - s` is at
+most its value at $`m + s`. -/
 private lemma pow_mul_exp_neg_sub_le (m : ℕ) {s : ℝ} (hs0 : 0 ≤ s) (hsm : s ≤ m) :
     ((m : ℝ) - s) ^ m * rexp (-((m : ℝ) - s)) ≤ ((m : ℝ) + s) ^ m * rexp (-((m : ℝ) + s)) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -158,8 +162,8 @@ private lemma pow_mul_exp_neg_sub_le (m : ℕ) {s : ℝ} (hs0 : 0 ≤ s) (hsm : 
   have := Real.one_sub_mul_exp_le_one_add_mul_exp_neg hu0
   gcongr
 
-/-- **Comparison near the mode.** For `0 ≤ s ≤ m / 2`, the density `tᵐ e^{-t}` at `m + s` is at
-most `exp ((8 / 3) m (s / m)³)` times its value at `m - s`, written with `s = m u`. -/
+/-- *Comparison near the mode.* For $`0 \le s \le m / 2`, the density $`t^m e^{-t}` at $`m + s` is
+at most $`\exp ((8 / 3) m (s / m)^3)` times its value at $`m - s`, written with $`s = m u`. -/
 private lemma pow_mul_exp_neg_add_le (m : ℕ) {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1 / 2) :
     ((m : ℝ) + m * u) ^ m * rexp (-((m : ℝ) + m * u)) ≤
       rexp (8 / 3 * m * u ^ 3) * (((m : ℝ) - m * u) ^ m * rexp (-((m : ℝ) - m * u))) := by
@@ -175,8 +179,8 @@ private lemma pow_mul_exp_neg_add_le (m : ℕ) {u : ℝ} (hu0 : 0 ≤ u) (hu1 : 
           Real.exp_natCast_mul]
         ring
 
-/-- The mass of `tⁿ e^{-t} dt` on `[0, n]`, reflected about the mode `t = n`, is
-`n! (1 - e^{-n} e_n(n))`. -/
+/-- The mass of $`t^n e^{-t} dt` on $`[0, n]`, reflected about the mode $`t = n`, is
+$`n! (1 - e^{-n} e_n(n))`. -/
 private lemma integral_reflect_left (n : ℕ) :
     ∫ s in (0 : ℝ)..n, ((n : ℝ) - s) ^ n * rexp (-((n : ℝ) - s)) =
       n ! * (1 - rexp (-n) * ∑ k ∈ range (n + 1), (n : ℝ) ^ k / k !) := by
@@ -185,8 +189,8 @@ private lemma integral_reflect_left (n : ℕ) :
   simp only [sub_self, sub_zero] at h
   rw [h, integral_pow_mul_exp_neg]
 
-/-- The mass of `tⁿ e^{-t} dt` on `[n, n + w]`, translated to `[0, w]`, is
-`n! (e^{-n} e_n(n) - e^{-(n + w)} e_n(n + w))`. -/
+/-- The mass of $`t^n e^{-t} dt` on $`[n, n + w]`, translated to $`[0, w]`, is
+$`n! (e^{-n} e_n(n) - e^{-(n + w)} e_n(n + w))`. -/
 private lemma integral_reflect_right (n : ℕ) (w : ℝ) :
     ∫ s in (0 : ℝ)..w, ((n : ℝ) + s) ^ n * rexp (-((n : ℝ) + s)) =
       n ! * (rexp (-n) * (∑ k ∈ range (n + 1), (n : ℝ) ^ k / k !) -
@@ -201,10 +205,10 @@ private lemma integral_reflect_right (n : ℕ) (w : ℝ) :
     integral_pow_mul_exp_neg, integral_pow_mul_exp_neg]
   ring
 
-/-! ### Ramanujan's problem: `e^{-n} e_n(n) → 1 / 2` -/
+/-! ### Ramanujan's problem: $`e^{-n} e_n(n) \to 1 / 2` -/
 
-/-- **`e_n(n) ≥ eⁿ / 2`**: a Poisson variable of integer mean `n` is at most `n` with probability
-at least `1 / 2`. -/
+/-- *$`e_n(n) \ge e^n / 2`*: a Poisson variable of integer mean {lean}`n` is at most {lean}`n` with
+probability at least $`1 / 2`. -/
 theorem one_le_two_mul_exp_neg_mul_sum_pow_div_factorial_self (n : ℕ) :
     1 ≤ 2 * (rexp (-n) * ∑ k ∈ range (n + 1), (n : ℝ) ^ k / k !) := by
   have hmono : ∫ s in (0 : ℝ)..n, ((n : ℝ) - s) ^ n * rexp (-((n : ℝ) - s)) ≤
@@ -219,8 +223,8 @@ theorem one_le_two_mul_exp_neg_mul_sum_pow_div_factorial_self (n : ℕ) :
   have hfac : (0 : ℝ) < n ! := by positivity
   nlinarith
 
-/-- On `[0, n v]` with `v ≤ 1 / 2`, the left half of `tⁿ e^{-t}` reflected about the mode carries
-at least `e^{-(8 / 3) n v³}` times the mass of the right half. -/
+/-- On $`[0, n v]` with $`v \le 1 / 2`, the left half of $`t^n e^{-t}` reflected about the mode
+carries at least $`e^{-(8 / 3) n v^3}` times the mass of the right half. -/
 private lemma exp_neg_mul_integral_reflect_right_le {n : ℕ} (hn : 0 < n) {v : ℝ} (hv0 : 0 ≤ v)
     (hv : v ≤ 1 / 2) :
     rexp (-(8 / 3 * n * v ^ 3)) *
@@ -247,8 +251,8 @@ private lemma exp_neg_mul_integral_reflect_right_le {n : ℕ} (hn : 0 < n) {v : 
     _ = ((n : ℝ) - n * u) ^ n * rexp (-((n : ℝ) - n * u)) := by
         rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
 
-/-- The lower tail at `n + n v`: for `0 ≤ v ≤ 1 / 8`,
-`e^{-(n + n v)} e_n(n + n v) ≤ e^{-n v² / 4}`. -/
+/-- The lower tail at $`n + n v`: for $`0 \le v \le 1 / 8`,
+$`e^{-(n + n v)} e_n(n + n v) \le e^{-n v^2 / 4}`. -/
 private lemma exp_neg_mul_sum_pow_div_factorial_add_le {n : ℕ} (hn : 0 < n) {v : ℝ}
     (hv0 : 0 ≤ v) (hv : v ≤ 1 / 8) :
     rexp (-((n : ℝ) + n * v)) * ∑ k ∈ range (n + 1), ((n : ℝ) + n * v) ^ k / k ! ≤
@@ -263,8 +267,8 @@ private lemma exp_neg_mul_sum_pow_div_factorial_add_le {n : ℕ} (hn : 0 < n) {v
     _ = rexp (-(n * v ^ 2 / 4)) := by
         rw [← Real.exp_add, ← Real.exp_natCast_mul]; ring_nf
 
-/-- **A quantitative form of Ramanujan's limit.** For `0 ≤ v ≤ 1 / 8`,
-`2 e^{-n} e_n(n) - 1 ≤ (8 / 3) n v³ + e^{-n v² / 4}`. -/
+/-- *A quantitative form of Ramanujan's limit.* For $`0 \le v \le 1 / 8`,
+$`2 e^{-n} e_n(n) - 1 \le (8 / 3) n v^3 + e^{-n v^2 / 4}`. -/
 theorem two_mul_exp_neg_mul_sum_pow_div_factorial_self_sub_one_le (n : ℕ) {v : ℝ}
     (hv0 : 0 ≤ v) (hv : v ≤ 1 / 8) :
     2 * (rexp (-n) * ∑ k ∈ range (n + 1), (n : ℝ) ^ k / k !) - 1 ≤
@@ -305,7 +309,7 @@ theorem two_mul_exp_neg_mul_sum_pow_div_factorial_self_sub_one_le (n : ℕ) {v :
 
 /-! ### The limits DLMF 8.11.13 -/
 
-/-- **DLMF 8.11.13 for `0 ≤ x < 1`**: `e^{-nx} e_n(nx) → 1` as `n → ∞`. -/
+/-- *DLMF 8.11.13 for $`0 \le x < 1`*: $`e^{-nx} e_n(nx) \to 1` as $`n \to \infty`. -/
 theorem tendsto_exp_neg_mul_sum_pow_div_factorial_of_lt_one {x : ℝ} (hx0 : 0 ≤ x) (hx : x < 1) :
     Tendsto (fun n : ℕ => rexp (-(n * x)) * ∑ k ∈ range (n + 1), ((n : ℝ) * x) ^ k / k !)
       atTop (𝓝 1) := by
@@ -329,7 +333,8 @@ theorem tendsto_exp_neg_mul_sum_pow_div_factorial_of_lt_one {x : ℝ} (hx0 : 0 �
             ring
   simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hsub
 
-/-- **Ramanujan's limit, DLMF 8.11.13 for `x = 1`**: `e^{-n} e_n(n) → 1 / 2` as `n → ∞`. -/
+/-- *Ramanujan's limit, DLMF 8.11.13 for $`x = 1`*: $`e^{-n} e_n(n) \to 1 / 2` as $`n \to \infty`.
+-/
 theorem tendsto_exp_neg_mul_sum_pow_div_factorial_self :
     Tendsto (fun n : ℕ => rexp (-n) * ∑ k ∈ range (n + 1), (n : ℝ) ^ k / k !) atTop
       (𝓝 (1 / 2)) := by
@@ -361,7 +366,7 @@ theorem tendsto_exp_neg_mul_sum_pow_div_factorial_self :
     rwa [mul_assoc, e3, e2] at h
   simpa using (h2.add_const 1).div_const 2
 
-/-- **DLMF 8.11.13 for `x > 1`**: `e^{-nx} e_n(nx) → 0` as `n → ∞`. -/
+/-- *DLMF 8.11.13 for $`x > 1`*: $`e^{-nx} e_n(nx) \to 0` as $`n \to \infty`. -/
 theorem tendsto_exp_neg_mul_sum_pow_div_factorial_of_one_lt {x : ℝ} (hx : 1 < x) :
     Tendsto (fun n : ℕ => rexp (-(n * x)) * ∑ k ∈ range (n + 1), ((n : ℝ) * x) ^ k / k !)
       atTop (𝓝 0) := by

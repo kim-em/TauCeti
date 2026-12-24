@@ -10,25 +10,30 @@ public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Bas
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.RealIdentity
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pfaff’s transformation
 
-`Complex.integral_eulerIntegrand_pfaff` reflects the variable in the Euler integral, and
-`Complex.eulerIntegral_pfaff` gives the normalized identity.
-`Complex.regularizedGaussHGFun_pfaff` transfers this identity to the Gauss series using
-analyticity in its parameters.
-`Complex.mellinBarnesRegularizedGaussHGFun_eq_pfaff` continues the identity to the left half-plane.
+{forward}`Complex.integral_eulerIntegrand_pfaff` reflects the variable in the Euler integral, and
+{forward}`Complex.eulerIntegral_pfaff` gives the normalized identity.
+{forward}`Complex.regularizedGaussHGFun_pfaff` transfers this identity to the Gauss series using
+analyticity in its parameters. {forward}`Complex.mellinBarnesRegularizedGaussHGFun_eq_pfaff`
+continues the identity to the left half-plane.
 
-The right side `(1 - z)^(-a) 𝐅(a, c - b; c; z / (z - 1))` is holomorphic on the half-plane
-`re z < 1/2` (`Complex.analyticOnNhd_one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one`), so it
-continues `𝐅(a, b; c; ·)` there, for all parameters and without excluding Gamma poles.
-`Complex.regularizedGaussHGFun_pfaff_of_re_lt_half` gives Pfaff’s transformation at complex
+The right side $`(1 - z)^{-a} \mathbf{F}(a, c - b; c; z / (z - 1))` is holomorphic on the half-plane
+{forward_lean (ns := Complex)}`re z < 1/2`
+({forward}`Complex.analyticOnNhd_one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one`), so it
+continues $`\mathbf{F}(a, b; c; \cdot)` there, for all parameters and without excluding Gamma poles.
+{forward}`Complex.regularizedGaussHGFun_pfaff_of_re_lt_half` gives Pfaff’s transformation at complex
 arguments of the disc in that half-plane, so near each such argument the right side agrees with
-`𝐅(a, b; c; ·)` (`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_eventuallyEq`). On
-the half-plane the continuation is symmetric in `a` and `b`
-(`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_comm`) and solves Gauss’s
-hypergeometric equation (`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_ode`).
+$`\mathbf{F}(a, b; c; \cdot)`
+({forward}`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_eventuallyEq`). On the
+half-plane the continuation is symmetric in $`a` and $`b`
+({forward}`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_comm`) and solves Gauss’s
+hypergeometric equation ({forward}`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_ode`).
 -/
 
 public section
@@ -110,8 +115,9 @@ theorem regularizedGaussHGFun_pfaff (a b c : ℂ) {z : ℝ} (hz : ‖z‖ < 1)
       eulerIntegral_pfaff a p.1 p.2 (abs_lt.mp (Real.norm_eq_abs z ▸ hz)).2)
   exact congrFun heq (b, c)
 
-/-- The right side of Pfaff’s transformation, `(1 - z)^(-a) 𝐅(a, b; c; z / (z - 1))`, is analytic
-on the half-plane `re z < 1/2`, which `z ↦ z / (z - 1)` maps into the open unit disc. -/
+/-- The right side of Pfaff’s transformation, $`(1 - z)^{-a} \mathbf{F}(a, b; c; z / (z - 1))`, is
+analytic on the half-plane {forward_lean}`re z < 1/2`, which $`z \mapsto z / (z - 1)` maps into the
+open unit disc. -/
 theorem analyticOnNhd_one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one (a b c : ℂ) :
     AnalyticOnNhd ℂ (fun z : ℂ => (1 - z) ^ (-a) * regularizedGaussHGFun a b c (z / (z - 1)))
       {z | z.re < 1 / 2} := by
@@ -156,7 +162,7 @@ theorem mellinBarnesRegularizedGaussHGFun_eq_pfaff {a b : ℂ} (c : ℂ) {z : �
   exact regularizedGaussHGFun_pfaff a b c hx₁ hw
 
 /-- Pfaff’s transformation (DLMF 15.8.1) for the regularized Gauss series at a complex argument
-of the open unit disc with `re z < 1/2`, where `z / (z - 1)` lies in the disc as well. -/
+of the open unit disc with {lean}`re z < 1/2`, where $`z / (z - 1)` lies in the disc as well. -/
 theorem regularizedGaussHGFun_pfaff_of_re_lt_half (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1)
     (hre : z.re < 1 / 2) :
     regularizedGaussHGFun a b c z =
@@ -179,8 +185,9 @@ theorem regularizedGaussHGFun_pfaff_of_re_lt_half (a b c : ℂ) {z : ℂ} (hz : 
     constructor <;> linarith [hx.1, hx.2]
   exact regularizedGaussHGFun_pfaff a b c hx₁ (Real.norm_div_sub_one_lt_one_of_lt_half hx.2)
 
-/-- Near each point `z` of the open unit disc with `re z < 1/2`, the right side of Pfaff’s
-transformation, `(1 - w)^(-a) 𝐅(a, c - b; c; w / (w - 1))`, agrees with `𝐅(a, b; c; w)`. -/
+/-- Near each point {lean}`z` of the open unit disc with {lean}`re z < 1/2`, the right side of
+Pfaff’s transformation, $`(1 - w)^{-a} \mathbf{F}(a, c - b; c; w / (w - 1))`, agrees with
+$`\mathbf{F}(a, b; c; w)`. -/
 theorem one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_eventuallyEq (a b c : ℂ) {z : ℂ}
     (hz : ‖z‖ < 1) (hre : z.re < 1 / 2) :
     (fun w : ℂ => (1 - w) ^ (-a) * regularizedGaussHGFun a (c - b) c (w / (w - 1))) =ᶠ[𝓝 z]
@@ -190,9 +197,10 @@ theorem one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_eventuallyEq (a b c :
     with w hw
   exact (regularizedGaussHGFun_pfaff_of_re_lt_half a b c (mem_ball_zero_iff.mp hw.1) hw.2).symm
 
-/-- The two forms of Pfaff’s transformation agree on the half-plane `re z < 1/2`:
-`(1 - z)^(-a) 𝐅(a, c - b; c; z / (z - 1)) = (1 - z)^(-b) 𝐅(b, c - a; c; z / (z - 1))`.
-Both continue `𝐅(a, b; c; z)`, which is symmetric in `a` and `b`, from the unit disc. -/
+/-- The two forms of Pfaff’s transformation agree on the half-plane {lean}`re z < 1/2`:
+$`(1 - z)^{-a} \mathbf{F}(a, c - b; c; z / (z - 1)) = (1 - z)^{-b} \mathbf{F}(b, c - a; c; z / (z - 1))`.
+Both continue $`\mathbf{F}(a, b; c; z)`, which is symmetric in {lean}`a` and {lean}`b`, from the
+unit disc. -/
 theorem one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_comm (a b c : ℂ) {z : ℂ}
     (hz : z.re < 1 / 2) :
     (1 - z) ^ (-a) * regularizedGaussHGFun a (c - b) c (z / (z - 1)) =
@@ -207,10 +215,11 @@ theorem one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_comm (a b c : ℂ) {z
       (z := 0) (by norm_num) (by norm_num)] with w hab hba
   rw [hab, hba, regularizedGaussHGFun_symm]
 
-/-- **Gauss’s hypergeometric equation** (DLMF 15.10.1) for the continuation given by Pfaff’s
-transformation: on the half-plane `re z < 1/2`, `w(z) = (1 - z)^(-a) 𝐅(a, c - b; c; z / (z - 1))`
-satisfies `z (1 - z) w''(z) + (c - (a + b + 1) z) w'(z) - a b w(z) = 0`, for all complex `a`, `b`,
-`c`. -/
+/-- *Gauss’s hypergeometric equation* (DLMF 15.10.1) for the continuation given by Pfaff’s
+transformation: on the half-plane {lean}`re z < 1/2`,
+$`w(z) = (1 - z)^{-a} \mathbf{F}(a, c - b; c; z / (z - 1))` satisfies
+$`z (1 - z) w''(z) + (c - (a + b + 1) z) w'(z) - a b w(z) = 0`, for all complex {lean}`a`,
+{lean}`b`, {lean}`c`. -/
 theorem one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_ode (a b c : ℂ) {z : ℂ}
     (hz : z.re < 1 / 2) :
     z * (1 - z) * deriv^[2]

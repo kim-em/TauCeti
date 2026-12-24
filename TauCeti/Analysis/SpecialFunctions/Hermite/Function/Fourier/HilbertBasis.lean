@@ -10,42 +10,48 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Fourier.Basic
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz.Basic
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hermite functions diagonalize the Fourier transform of `L²(ℝ)`
+# The Hermite functions diagonalize the Fourier transform of $`L^2(\mathbb{R})`
 
-`TauCeti.fourier_twoPiHermiteFunction` computes the Fourier *integral* of the rescaled Hermite
-function `Φₙ(x) = √(√(2π)) ψₙ(√(2π)x)`, the family adapted to Mathlib's `e^{-2πixξ}` convention:
-`𝓕 Φₙ = (-i)ⁿ Φₙ`. That is a statement about one function at a time. This file turns it into a
-statement about the *operator*: `Φₙ` is a Hilbert basis of `L²(ℝ)`, and Mathlib's unitary Fourier
-transform `MeasureTheory.Lp.fourierTransformₗᵢ` is diagonal in it, with eigenvalue `(-i)ⁿ` on the
-`n`-th vector. Every `L²` function therefore has its Fourier transform given by the termwise
+{name}`TauCeti.fourier_twoPiHermiteFunction` computes the Fourier _integral_ of the rescaled Hermite
+function $`\Phi_n(x) = \sqrt{\sqrt{2\pi}}\, \psi_n(\sqrt{2\pi}x)`, the family adapted to Mathlib's
+$`e^{-2\pi i x\xi}` convention: $`\mathcal{F} \Phi_n = (-i)^n \Phi_n`. That is a statement about one
+function at a time. This file turns it into a statement about the _operator_: $`\Phi_n` is a Hilbert
+basis of $`L^2(\mathbb{R})`, and Mathlib's unitary Fourier transform
+{name}`MeasureTheory.Lp.fourierTransformₗᵢ` is diagonal in it, with eigenvalue $`(-i)^n` on the
+$`n`-th vector. Every $`L^2` function therefore has its Fourier transform given by the termwise
 rescaling of its Hermite expansion, and the fourth iterate of the transform is the identity.
 
-The basis is assembled by the family-agnostic bridge `TauCeti.hilbertBasisOfOrthogonalSystem`,
-exactly as `TauCeti.hermiteHilbertBasis` is, but at the Fourier-adapted data: the weight
-`w(x) = e^{-2πx²}`, whose envelope `√w(x) = e^{-πx²}` is the self-dual Gaussian of Mathlib's
-convention, the exact-degree polynomials `Hₙ(2√π·x)`, and the normalization `cₙ = n!√π/√(2π)`.
-Completeness is the same moment-determinacy mechanism, since a Gaussian weight of any width has
-finite exponential moments.
+The basis is assembled by the family-agnostic bridge {name}`TauCeti.hilbertBasisOfOrthogonalSystem`,
+exactly as {name}`TauCeti.hermiteHilbertBasis` is, but at the Fourier-adapted data: the weight
+$`w(x) = e^{-2\pi x^2}`, whose envelope $`\sqrt{w(x)} = e^{-\pi x^2}` is the self-dual Gaussian of
+Mathlib's convention, the exact-degree polynomials $`H_n(2\sqrt{\pi}\cdot x)`, and the normalization
+$`c_n = n!\sqrt{\pi}/\sqrt{2\pi}`. Completeness is the same moment-determinacy mechanism, since a
+Gaussian weight of any width has finite exponential moments.
 
 ## Main statements
 
-* `TauCeti.twoPiHermiteHilbertBasis` — the rescaled Hermite functions as a `HilbertBasis ℕ 𝕜` of
-  `L²(ℝ)`, for every `RCLike` scalar field `𝕜`, with the element-level
-  `TauCeti.coe_twoPiHermiteHilbertBasis`.
-* `TauCeti.fourier_twoPiHermiteFunctionLp` — the eigenrelation `𝓕 Φₙ = (-i)ⁿ Φₙ` for the unitary
-  Fourier transform of `L²(ℝ; ℂ)`.
-* `TauCeti.hasSum_fourier_twoPiHermiteFunctionLp` — the diagonalization: the Fourier transform of
-  an arbitrary `f ∈ L²(ℝ; ℂ)` is its Hermite expansion with the `n`-th coefficient multiplied
-  by `(-i)ⁿ`; `TauCeti.repr_fourier_twoPiHermiteHilbertBasis` is the same fact read on the
+* {forward}`TauCeti.twoPiHermiteHilbertBasis` — the rescaled Hermite functions as a
+  {name}`HilbertBasis` indexed by ℕ over 𝕜 of $`L^2(\mathbb{R})`, for every {name}`RCLike` scalar
+  field $`\mathbb{k}`, with the element-level {forward}`TauCeti.coe_twoPiHermiteHilbertBasis`.
+* {forward}`TauCeti.fourier_twoPiHermiteFunctionLp` — the eigenrelation
+  $`\mathcal{F} \Phi_n = (-i)^n \Phi_n` for the unitary Fourier transform of
+  $`L^2(\mathbb{R}; \mathbb{C})`.
+* {forward}`TauCeti.hasSum_fourier_twoPiHermiteFunctionLp` — the diagonalization: the Fourier
+  transform of an arbitrary $`f \in L^2(\mathbb{R}; \mathbb{C})` is its Hermite expansion with the
+  $`n`-th coefficient multiplied by $`(-i)^n`;
+  {forward}`TauCeti.repr_fourier_twoPiHermiteHilbertBasis` is the same fact read on the
   coefficients.
-* `TauCeti.fourier_fourier_fourier_fourier` — the fourth iterate of the Fourier transform of
-  `L²(ℝ; ℂ)` is the identity.
+* {forward}`TauCeti.fourier_fourier_fourier_fourier` — the fourth iterate of the Fourier transform
+  of $`L^2(\mathbb{R}; \mathbb{C})` is the identity.
 
 ## References
 
-* G. B. Folland, *Harmonic Analysis in Phase Space*, §1.
+* G. B. Folland, _Harmonic Analysis in Phase Space_, §1.
 -/
 
 public section
@@ -65,14 +71,14 @@ private lemma twoPiScale_sq : Real.sqrt (2 * Real.pi) ^ 2 = 2 * Real.pi :=
 
 /-! ## The Fourier-adapted Hermite system -/
 
-/-- The Hermite polynomial dilated to Mathlib's Fourier convention, `Hₙ(2√π · X)`. Its Gaussian
-envelope `e^{-πx²}` is the self-dual Gaussian of the `e^{-2πixξ}` convention, so the resulting
-`√w`-normalized functions are the `TauCeti.twoPiHermiteFunction`. -/
+/-- The Hermite polynomial dilated to Mathlib's Fourier convention, $`H_n(2\sqrt{\pi} \cdot X)`. Its
+Gaussian envelope $`e^{-\pi x^2}` is the self-dual Gaussian of the $`e^{-2\pi i x\xi}` convention,
+so the resulting $`\sqrt{w}`-normalized functions are the {name}`TauCeti.twoPiHermiteFunction`. -/
 noncomputable def twoPiHermiteDilated (n : ℕ) : Polynomial ℝ :=
   (hermiteDilated n).comp (Polynomial.C (Real.sqrt (2 * Real.pi)) * Polynomial.X)
 
-/-- Evaluating `TauCeti.twoPiHermiteDilated` is evaluating `TauCeti.hermiteDilated` at the
-rescaled argument `√(2π)·x`. -/
+/-- Evaluating {name}`TauCeti.twoPiHermiteDilated` is evaluating {name}`TauCeti.hermiteDilated` at
+the rescaled argument $`\sqrt{2\pi}\cdot x`. -/
 theorem eval_twoPiHermiteDilated (n : ℕ) (x : ℝ) :
     (twoPiHermiteDilated n).eval x
       = (hermiteDilated n).eval (Real.sqrt (2 * Real.pi) * x) := by
@@ -86,8 +92,9 @@ theorem degree_twoPiHermiteDilated (n : ℕ) :
   rw [twoPiHermiteDilated, Polynomial.degree_comp (by rw [hq]; norm_num), hq,
     degree_hermiteDilated, mul_one]
 
-/-- The normalization `cₙ = n!√π/√(2π)` of the Fourier-adapted Hermite system: it is the Hermite
-normalization `n!√π` divided by the Jacobian `√(2π)` of the dilation `u = √(2π)·x`. -/
+/-- The normalization $`c_n = n!\sqrt{\pi}/\sqrt{2\pi}` of the Fourier-adapted Hermite system: it is
+the Hermite normalization $`n!\sqrt{\pi}` divided by the Jacobian $`\sqrt{2\pi}` of the dilation
+$`u = \sqrt{2\pi}\cdot x`. -/
 noncomputable def twoPiHermiteNormalization (n : ℕ) : ℝ :=
   (n.factorial : ℝ) * Real.sqrt Real.pi / Real.sqrt (2 * Real.pi)
 
@@ -101,9 +108,10 @@ private lemma sqrt_twoPiHermiteNormalization (n : ℕ) :
         / Real.sqrt (Real.sqrt (2 * Real.pi)) := by
   rw [twoPiHermiteNormalization, Real.sqrt_div (hermiteNormalization_pos n).le]
 
-/-- **The rescaled Hermite function is the `√w`-envelope of `Hₙ(2√π·x)`.** This is the identity
-that makes the general bridge produce `TauCeti.twoPiHermiteFunction` rather than some other
-normalization: `Φₙ(x) = Hₙ(2√π·x)·e^{-πx²}/√cₙ`. -/
+/-- *The rescaled Hermite function is the $`\sqrt{w}`-envelope of $`H_n(2\sqrt{\pi}\cdot x)`.* This
+is the identity that makes the general bridge produce {name}`TauCeti.twoPiHermiteFunction` rather
+than some other normalization: $`\Phi_n(x) = H_n(2\sqrt{\pi}\cdot x)\cdot e^{-\pi x^2}/\sqrt{c_n}`.
+-/
 theorem twoPiHermiteFunction_eq_eval_mul_exp (n : ℕ) (x : ℝ) :
     twoPiHermiteFunction n x
       = (twoPiHermiteDilated n).eval x * Real.exp (-(Real.pi * x ^ 2))
@@ -121,17 +129,18 @@ theorem twoPiHermiteFunction_eq_eval_mul_exp (n : ℕ) (x : ℝ) :
     eval_hermiteDilated, hexp, sqrt_twoPiHermiteNormalization]
   field_simp
 
-/-- **Orthonormality of the rescaled family.** The dilation `u = √(2π)·x` is unitary on `L²(ℝ)`
-by construction of the outer factor `√(√(2π))`, so the rescaled Hermite functions inherit the
-pointwise orthonormality of the `ψₙ`. -/
+/-- *Orthonormality of the rescaled family.* The dilation $`u = \sqrt{2\pi}\cdot x` is unitary on
+$`L^2(\mathbb{R})` by construction of the outer factor $`\sqrt{\sqrt{2\pi}}`, so the rescaled
+Hermite functions inherit the pointwise orthonormality of the $`\psi_n`. -/
 theorem integral_twoPiHermiteFunction_mul_twoPiHermiteFunction (m n : ℕ) :
     ∫ x : ℝ, twoPiHermiteFunction m x * twoPiHermiteFunction n x = if m = n then 1 else 0 := by
   simpa only [twoPiHermiteFunction_eq_dilatedHermiteFunction] using
     integral_dilatedHermiteFunction_mul_dilatedHermiteFunction twoPiScale_pos m n
 
-/-- **The orthogonality relation of the Fourier-adapted system.**
-`∫ Hₘ(2√π·x)Hₙ(2√π·x)e^{-2πx²} = δₘₙ·cₙ` with `cₙ = n!√π/√(2π)`; this is the input the bridge
-`TauCeti.hilbertBasisOfOrthogonalSystem` consumes. -/
+/-- *The orthogonality relation of the Fourier-adapted system.*
+$`\int H_m(2\sqrt{\pi}\cdot x)H_n(2\sqrt{\pi}\cdot x)e^{-2\pi x^2} = \delta_{mn}\cdot c_n` with
+$`c_n = n!\sqrt{\pi}/\sqrt{2\pi}`; this is the input the bridge
+{name}`TauCeti.hilbertBasisOfOrthogonalSystem` consumes. -/
 theorem integral_twoPiHermiteDilated_mul_twoPiHermiteDilated_mul_gaussianWeight (m n : ℕ) :
     (∫ x : ℝ, (twoPiHermiteDilated m).eval x * (twoPiHermiteDilated n).eval x
         * Real.exp (-(2 * Real.pi * x ^ 2)))
@@ -160,16 +169,16 @@ theorem integral_twoPiHermiteDilated_mul_twoPiHermiteDilated_mul_gaussianWeight 
   · rw [ite_eq_right hmn, ite_eq_right hmn, mul_zero]
 
 /-- The exponential-moment hypothesis of the completeness theorem, at the Gaussian weight
-`e^{-2πx²}` of the Fourier-adapted system. -/
+$`e^{-2\pi x^2}` of the Fourier-adapted system. -/
 private theorem exp_moment_twoPiGaussianWeight :
     ∃ a : ℝ, 0 < a ∧ Integrable (fun x : ℝ => Real.exp (a * |x|))
       (volume.withDensity fun x => ENNReal.ofReal (Real.exp (-(2 * Real.pi * x ^ 2)))) :=
   ⟨1, one_pos, integrable_exp_mul_abs_gaussianWeight (by positivity) 1⟩
 
-/-! ## `L²` packaging -/
+/-! ## $`L^2` packaging -/
 
-/-- The rescaled Hermite functions lie in `L²(ℝ)`: they are the image of the `ψₙ` under a
-dilation, which preserves square-integrability. -/
+/-- The rescaled Hermite functions lie in $`L^2(\mathbb{R})`: they are the image of the $`\psi_n`
+under a dilation, which preserves square-integrability. -/
 theorem memLp_two_twoPiHermiteFunction (n : ℕ) :
     MemLp (twoPiHermiteFunction n) 2 volume := by
   simpa only [twoPiHermiteFunction_eq_dilatedHermiteFunction] using
@@ -179,24 +188,26 @@ section Basis
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The scalar cast of a rescaled Hermite function lies in `L²(ℝ; 𝕜)`. -/
+/-- The scalar cast of a rescaled Hermite function lies in $`L^2(\mathbb{R}; \mathbb{k})`. -/
 theorem memLp_two_algebraMap_twoPiHermiteFunction (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜) (twoPiHermiteFunction n x)) 2 volume := by
   simpa only [RCLike.algebraMap_eq_ofReal] using
     (memLp_two_twoPiHermiteFunction n).ofReal (K := 𝕜)
 
-/-- The `n`-th rescaled Hermite function as a vector of `L²(ℝ, volume; 𝕜)`. -/
+/-- The {lean}`n`-th rescaled Hermite function as a vector of
+$`L^2(\mathbb{R}, \operatorname{volume}; \mathbb{k})`. -/
 noncomputable def twoPiHermiteFunctionLp (n : ℕ) : Lp 𝕜 2 (volume : Measure ℝ) :=
   (memLp_two_algebraMap_twoPiHermiteFunction (𝕜 := 𝕜) n).toLp _
 
-/-- The `Lp` representative of `TauCeti.twoPiHermiteFunctionLp` is the scalar cast of the
-pointwise rescaled Hermite function. -/
+/-- The {name}`MeasureTheory.Lp` representative of {name}`TauCeti.twoPiHermiteFunctionLp` is the
+scalar cast of the pointwise rescaled Hermite function. -/
 lemma coeFn_twoPiHermiteFunctionLp (n : ℕ) :
     ⇑(twoPiHermiteFunctionLp 𝕜 n) =ᵐ[volume]
       fun x : ℝ => (algebraMap ℝ 𝕜) (twoPiHermiteFunction n x) :=
   MemLp.coeFn_toLp _
 
-/-- The `MemLp` obligation of the bridge for the Fourier-adapted family. -/
+/-- The {name (full := MeasureTheory.MemLp)}`MemLp` obligation of the bridge for the Fourier-adapted
+family. -/
 private theorem memLp_twoPiHermiteDilated_normalized (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜)
         ((twoPiHermiteDilated n).eval x / Real.sqrt (twoPiHermiteNormalization n))) 2
@@ -204,10 +215,10 @@ private theorem memLp_twoPiHermiteDilated_normalized (n : ℕ) :
   memLp_two_bareNormalized (𝕜 := 𝕜) exp_moment_twoPiGaussianWeight
     twoPiHermiteDilated twoPiHermiteNormalization n
 
-/-- **The rescaled Hermite functions are a Hilbert basis of `L²(ℝ)`.** This is the Hermite basis in
-the normalization Mathlib's `e^{-2πixξ}` Fourier convention forces: the same bridge
-`TauCeti.hilbertBasisOfOrthogonalSystem`, run at the weight `e^{-2πx²}` and the polynomials
-`Hₙ(2√π·x)`. -/
+/-- *The rescaled Hermite functions are a Hilbert basis of $`L^2(\mathbb{R})`.* This is the Hermite
+basis in the normalization Mathlib's $`e^{-2\pi i x\xi}` Fourier convention forces: the same bridge
+{name}`TauCeti.hilbertBasisOfOrthogonalSystem`, run at the weight $`e^{-2\pi x^2}` and the
+polynomials $`H_n(2\sqrt{\pi}\cdot x)`. -/
 noncomputable def twoPiHermiteHilbertBasis : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume : Measure ℝ)) :=
   hilbertBasisOfOrthogonalSystem (𝕜 := 𝕜) (fun n x => (twoPiHermiteDilated n).eval x)
     (fun x => Real.exp (-(2 * Real.pi * x ^ 2))) twoPiHermiteNormalization
@@ -221,9 +232,9 @@ noncomputable def twoPiHermiteHilbertBasis : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (v
       degree_twoPiHermiteDilated twoPiHermiteNormalization_pos exp_moment_twoPiGaussianWeight
       (memLp_twoPiHermiteDilated_normalized 𝕜))
 
-/-- **The basis vectors are the rescaled Hermite functions.** Without this the construction would
-only exhibit *some* Hilbert basis of `L²(ℝ)`; here the `√w`-envelope of `Hₙ(2√π·x)/√cₙ` is
-identified with `Φₙ`. -/
+/-- *The basis vectors are the rescaled Hermite functions.* Without this the construction would only
+exhibit _some_ Hilbert basis of $`L^2(\mathbb{R})`; here the $`\sqrt{w}`-envelope of
+$`H_n(2\sqrt{\pi}\cdot x)/\sqrt{c}_n` is identified with $`\Phi_n`. -/
 @[simp]
 theorem coe_twoPiHermiteHilbertBasis :
     ⇑(twoPiHermiteHilbertBasis 𝕜) = twoPiHermiteFunctionLp 𝕜 := by
@@ -239,7 +250,7 @@ theorem coe_twoPiHermiteHilbertBasis :
     exact Real.sqrt_mul_self (Real.exp_pos _).le
   rw [hx, twoPiHermiteFunction_eq_eval_mul_exp, hs]
 
-/-- The rescaled Hermite functions are orthonormal in `L²(ℝ; 𝕜)`. -/
+/-- The rescaled Hermite functions are orthonormal in $`L^2(\mathbb{R}; \mathbb{k})`. -/
 theorem orthonormal_twoPiHermiteFunctionLp : Orthonormal 𝕜 (twoPiHermiteFunctionLp 𝕜) := by
   simpa using (twoPiHermiteHilbertBasis 𝕜).orthonormal
 
@@ -247,10 +258,11 @@ end Basis
 
 /-! ## Diagonalization of the Fourier transform -/
 
-/-- The `n`-th rescaled Hermite function as a complex Schwartz function. It is built from
-`TauCeti.hermiteSchwartzMap` by the linear dilation `x ↦ √(2π)·x` and the inclusion `ℝ → ℂ`, both
-continuous linear operations on Schwartz space; this is what lets Mathlib's
-`SchwartzMap.toLp_fourier_eq` transfer the pointwise Fourier eigenrelation to `L²`. -/
+/-- The {lean}`n`-th rescaled Hermite function as a complex Schwartz function. It is built from
+{name}`TauCeti.hermiteSchwartzMap` by the linear dilation $`x \mapsto \sqrt{2\pi}\cdot x` and the
+inclusion $`\mathbb{R} \to \mathbb{C}`, both continuous linear operations on Schwartz space; this is
+what lets Mathlib's {name}`SchwartzMap.toLp_fourier_eq` transfer the pointwise Fourier eigenrelation
+to $`L^2`. -/
 noncomputable def twoPiHermiteSchwartzMap (n : ℕ) : 𝓢(ℝ, ℂ) :=
   Real.sqrt (Real.sqrt (2 * Real.pi)) •
     SchwartzMap.postcompCLM Complex.ofRealCLM
@@ -259,7 +271,7 @@ noncomputable def twoPiHermiteSchwartzMap (n : ℕ) : 𝓢(ℝ, ℂ) :=
           (Units.mk0 (Real.sqrt (2 * Real.pi)) twoPiScale_ne_zero))
         (hermiteSchwartzMap n))
 
-/-- The underlying function of `TauCeti.twoPiHermiteSchwartzMap` is the rescaled Hermite
+/-- The underlying function of {name}`TauCeti.twoPiHermiteSchwartzMap` is the rescaled Hermite
 function. -/
 @[simp]
 theorem twoPiHermiteSchwartzMap_apply (n : ℕ) (x : ℝ) :
@@ -276,14 +288,15 @@ theorem twoPiHermiteSchwartzMap_apply (n : ℕ) (x : ℝ) :
     twoPiHermiteFunction_def]
   simp [Complex.real_smul]
 
-/-- The coercion of `TauCeti.twoPiHermiteSchwartzMap` is the complexified rescaled Hermite
+/-- The coercion of {name}`TauCeti.twoPiHermiteSchwartzMap` is the complexified rescaled Hermite
 function. -/
 @[simp]
 theorem coe_twoPiHermiteSchwartzMap (n : ℕ) :
     ⇑(twoPiHermiteSchwartzMap n) = fun x : ℝ => (twoPiHermiteFunction n x : ℂ) :=
   funext (twoPiHermiteSchwartzMap_apply n)
 
-/-- The Schwartz function and the `L²` vector describe the same element of `L²(ℝ; ℂ)`. -/
+/-- The Schwartz function and the $`L^2` vector describe the same element of
+$`L^2(\mathbb{R}; \mathbb{C})`. -/
 theorem toLp_twoPiHermiteSchwartzMap (n : ℕ) :
     (twoPiHermiteSchwartzMap n).toLp 2 = twoPiHermiteFunctionLp ℂ n := by
   refine Lp.ext ?_
@@ -292,8 +305,8 @@ theorem toLp_twoPiHermiteSchwartzMap (n : ℕ) :
   rw [hx, hy, twoPiHermiteSchwartzMap_apply]
   simp
 
-/-- **The Fourier eigenrelation in Schwartz space.** This is the pointwise
-`TauCeti.fourier_twoPiHermiteFunction` read as an identity between Schwartz functions. -/
+/-- *The Fourier eigenrelation in Schwartz space.* This is the pointwise
+{name}`TauCeti.fourier_twoPiHermiteFunction` read as an identity between Schwartz functions. -/
 @[simp]
 theorem fourier_twoPiHermiteSchwartzMap (n : ℕ) :
     𝓕 (twoPiHermiteSchwartzMap n) = (-Complex.I) ^ n • twoPiHermiteSchwartzMap n := by
@@ -307,9 +320,9 @@ theorem fourier_twoPiHermiteSchwartzMap (n : ℕ) :
     _ = ((-Complex.I) ^ n • twoPiHermiteSchwartzMap n) x := by
         rw [smul_apply, twoPiHermiteSchwartzMap_apply, smul_eq_mul]
 
-/-- **The Fourier eigenrelation for the unitary Fourier transform of `L²(ℝ; ℂ)`.** The `n`-th
-rescaled Hermite function is an eigenvector of `MeasureTheory.Lp.fourierTransformₗᵢ` with
-eigenvalue `(-i)ⁿ`. -/
+/-- *The Fourier eigenrelation for the unitary Fourier transform of $`L^2(\mathbb{R}; \mathbb{C})`.*
+The {lean}`n`-th rescaled Hermite function is an eigenvector of
+{name}`MeasureTheory.Lp.fourierTransformₗᵢ` with eigenvalue $`(-i)^n`. -/
 @[simp]
 theorem fourier_twoPiHermiteFunctionLp (n : ℕ) :
     𝓕 (twoPiHermiteFunctionLp ℂ n) = (-Complex.I) ^ n • twoPiHermiteFunctionLp ℂ n := by
@@ -317,8 +330,8 @@ theorem fourier_twoPiHermiteFunctionLp (n : ℕ) :
     fourier_twoPiHermiteSchwartzMap, ← SchwartzMap.toLpCLM_apply (𝕜 := ℂ),
     map_smul, SchwartzMap.toLpCLM_apply]
 
-/-- The inverse Fourier transform of `L²(ℝ; ℂ)` acts on the same eigenvectors with the conjugate
-eigenvalue `iⁿ`. -/
+/-- The inverse Fourier transform of $`L^2(\mathbb{R}; \mathbb{C})` acts on the same eigenvectors
+with the conjugate eigenvalue $`i^n`. -/
 @[simp]
 theorem fourierInv_twoPiHermiteFunctionLp (n : ℕ) :
     𝓕⁻ (twoPiHermiteFunctionLp ℂ n) = Complex.I ^ n • twoPiHermiteFunctionLp ℂ n := by
@@ -333,8 +346,8 @@ theorem fourierInv_twoPiHermiteFunctionLp (n : ℕ) :
         rw [smul_smul, hmul, one_smul]
     _ = Complex.I ^ n • twoPiHermiteFunctionLp ℂ n := by rw [h]
 
-/-- **Diagonalization.** The Fourier transform of an arbitrary `f ∈ L²(ℝ; ℂ)` is its expansion in
-the rescaled Hermite basis with the `n`-th coefficient multiplied by `(-i)ⁿ`. -/
+/-- *Diagonalization.* The Fourier transform of an arbitrary $`f \in L^2(\mathbb{R}; \mathbb{C})` is
+its expansion in the rescaled Hermite basis with the $`n`-th coefficient multiplied by $`(-i)^n`. -/
 theorem hasSum_fourier_twoPiHermiteFunctionLp (f : Lp ℂ 2 (volume : Measure ℝ)) :
     HasSum (fun n : ℕ => ((-Complex.I) ^ n * (twoPiHermiteHilbertBasis ℂ).repr f n) •
       twoPiHermiteFunctionLp ℂ n) (𝓕 f) := by
@@ -351,9 +364,9 @@ theorem hasSum_fourier_twoPiHermiteFunctionLp (f : Lp ℂ 2 (volume : Measure �
   rw [heq]
   exact h
 
-/-- **Diagonalization, coefficient form.** Passing to the Fourier transform multiplies the `n`-th
-Hermite coefficient by `(-i)ⁿ`. This is the statement that the matrix of the Fourier transform in
-the rescaled Hermite basis is the diagonal matrix `diag((-i)ⁿ)`. -/
+/-- *Diagonalization, coefficient form.* Passing to the Fourier transform multiplies the
+{lean}`n`-th Hermite coefficient by $`(-i)^n`. This is the statement that the matrix of the Fourier
+transform in the rescaled Hermite basis is the diagonal matrix $`\operatorname{diag}((-i)^n)`. -/
 @[simp]
 theorem repr_fourier_twoPiHermiteHilbertBasis (f : Lp ℂ 2 (volume : Measure ℝ)) (n : ℕ) :
     (twoPiHermiteHilbertBasis ℂ).repr (𝓕 f) n
@@ -369,9 +382,9 @@ theorem repr_fourier_twoPiHermiteHilbertBasis (f : Lp ℂ 2 (volume : Measure �
     coe_twoPiHermiteHilbertBasis, ← hinner, ← mul_assoc, mul_comm ((-Complex.I) ^ n),
     hmul, one_mul]
 
-/-- **The fourth iterate of the Fourier transform of `L²(ℝ; ℂ)` is the identity.** Each eigenvalue
-`(-i)ⁿ` is a fourth root of unity, so the fourth iterate fixes every basis vector, hence all of
-`L²(ℝ)`. -/
+/-- *The fourth iterate of the Fourier transform of $`L^2(\mathbb{R}; \mathbb{C})` is the identity.*
+Each eigenvalue $`(-i)^n` is a fourth root of unity, so the fourth iterate fixes every basis vector,
+hence all of $`L^2(\mathbb{R})`. -/
 @[simp]
 theorem fourier_fourier_fourier_fourier (f : Lp ℂ 2 (volume : Measure ℝ)) :
     𝓕 (𝓕 (𝓕 (𝓕 f))) = f := by

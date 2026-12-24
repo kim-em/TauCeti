@@ -18,69 +18,81 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Legendre's continued fraction for the upper incomplete Gamma function
 
-For `z ∈ Complex.slitPlane`, Legendre's continued fraction for the normalized upper incomplete
-Gamma combination `z^{-a} e^z Γ(a, z) = K(0, a - 1; z)` has head `0`, partial denominators
-`b_n = 1`, and partial numerators `a₁ = z⁻¹`, `a_{2k} = (k - a) z⁻¹`, `a_{2k+1} = k z⁻¹`
-(`k ≥ 1`; non-terminating when `a ∉ {1, 2, ...}`). In terms of the rotated Kummer-Laplace
-integrals `Complex.kummerLaplace`, the sequence `(f_n)_{n ≥ 0}` defined by
-* `f₀ = 1`,
-* `f_{2k+1} = -(1 - a)_k z^{-k} K(k, a - 1 - k; z)`,
-* `f_{2k+2} = (1 - a)_{k+1} z^{-(k+1)} K(k, a - 2 - k; z)`
+For {forward_lean}`z ∈ Complex.slitPlane`, Legendre's continued fraction for the normalized upper
+incomplete Gamma combination $`z^{-a} e^z \Gamma(a, z) = K(0, a - 1; z)` has head $`0`, partial
+denominators $`b_n = 1`, and partial numerators $`a_1 = z^{-1}`, $`a_{2k} = (k - a) z^{-1}`,
+$`a_{2k+1} = k z^{-1}` ($`k \ge 1`; non-terminating when $`a \notin \{1, 2, \ldots\}`). In terms of
+the rotated Kummer-Laplace integrals {name}`Complex.kummerLaplace`, the sequence $`(f_n)_{n \ge 0}`
+defined by
+* $`f_0 = 1`,
+* $`f_{2k+1} = -(1 - a)_k z^{-k} K(k, a - 1 - k; z)`,
+* $`f_{2k+2} = (1 - a)_{k+1} z^{-(k+1)} K(k, a - 2 - k; z)`
 
-satisfies the associated three-term recurrence `f_{n+2} = f_{n+1} + a_{n+1} f_n` on
-`Complex.slitPlane` with initial values `f₀ = 1` and `f₁ = -K(0, a - 1; z)`. In Gautschi's
+satisfies the associated three-term recurrence $`f_{n+2} = f_{n+1} + a_{n+1} f_n` on
+{name}`Complex.slitPlane` with initial values $`f_0 = 1` and $`f_1 = -K(0, a - 1; z)`. In Gautschi's
 analysis of three-term recurrence relations, this sequence is the minimal solution used to apply
-Pincherle's theorem in the non-terminating regime `a ∉ {1, 2, ...}`; its eventual nonvanishing
-follows from the saddle-point asymptotics in
-`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Asymptotics`.
+Pincherle's theorem in the non-terminating regime $`a \notin \{1, 2, \ldots\}`; its eventual
+nonvanishing follows from the saddle-point asymptotics in
+{module}`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Asymptotics`.
 
 Minimality is proved through the reduction-of-order series
-`∑ (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))`. With `K_k = K(k, a - 1 - k; z)`, its odd terms are
-`k! / ((1 - a)_{k+1} K_k K(k, a - 2 - k; z))` and its consecutive pairs collapse, by the contiguous
-relation `K_k - K(k, a - 2 - k; z) = K_{k+1}`, to `-k! / ((1 - a)_{k+1} K_k K_{k+1})`. The
-saddle-point asymptotic `K_k ~ √π e^{z/2} z^{-a/2-1/4} k^{a/2-1/4} e^{-2√(kz)}` and Euler's limit
-for `Γ(1 - a)` make the pairs asymptotic to the forward differences of a multiple of
-`e^{4√(kz)}`. A discrete Stolz–Cesàro argument (`TauCeti.isLittleO_sum_range_sub`) then shows
-that both the odd and the even partial sums grow like `e^{4√(kz)}`. The reduction-of-order
-criterion `TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum` gives convergence of the continued
-fraction to `-f₁ / f₀ = K(0, a - 1; z)`, which the identity theorem identifies with
-`z^{-a} e^z Γ(a, z)` on the slit plane (DLMF 8.9.2).
+$`\sum (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))`. With $`K_k = K(k, a - 1 - k; z)`, its odd terms
+are $`k! / ((1 - a)_{k+1} K_k K(k, a - 2 - k; z))` and its consecutive pairs collapse, by the
+contiguous relation $`K_k - K(k, a - 2 - k; z) = K_{k+1}`, to $`-k! / ((1 - a)_{k+1} K_k K_{k+1})`.
+The saddle-point asymptotic $`K_k \sim \sqrt{\pi} e^{z/2} z^{-a/2-1/4} k^{a/2-1/4} e^{-2\sqrt{kz}}`
+and Euler's limit for $`\Gamma(1 - a)` make the pairs asymptotic to the forward differences of a
+multiple of $`e^{4\sqrt{kz}}`. A discrete Stolz–Cesàro argument
+({name}`TauCeti.isLittleO_sum_range_sub`) then shows that both the odd and the even partial sums
+grow like $`e^{4\sqrt{kz}}`. The reduction-of-order criterion
+{name}`TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum` gives convergence of the continued
+fraction to $`-f_1 / f_0 = K(0, a - 1; z)`, which the identity theorem identifies with
+$`z^{-a} e^z \Gamma(a, z)` on the slit plane (DLMF 8.9.2).
 
 ## Main definitions
 
-* `Complex.upperIncompleteGammaContFracPartNum a z n` — the `n`-th partial numerator of Legendre's
-  continued fraction for `z^{-a} e^z Γ(a, z)`.
-* `Complex.upperIncompleteGammaContFracSolution a z n` — the Kummer-Laplace solution sequence
-  `f_n` of the associated three-term recurrence on `Complex.slitPlane`, normalized by `f₀ = 1`.
+* {forward_lean}`Complex.upperIncompleteGammaContFracPartNum a z n` — the $`n`-th partial numerator
+  of Legendre's continued fraction for $`z^{-a} e^z \Gamma(a, z)`.
+* {forward_lean}`Complex.upperIncompleteGammaContFracSolution a z n` — the Kummer-Laplace solution
+  sequence $`f_n` of the associated three-term recurrence on {name}`Complex.slitPlane`, normalized
+  by $`f_0 = 1`.
 
 ## Main results
 
-* `Complex.upperIncompleteGammaContFracPartNum_ne_zero_iff` —
-  `upperIncompleteGammaContFracPartNum a z n ≠ 0` iff `z ≠ 0` and `(Even n → a ≠ (n / 2 : ℕ))`.
-* `Complex.upperIncompleteGammaContFracSolution_zero`,
-  `Complex.upperIncompleteGammaContFracSolution_one` — initial values `f₀ = 1` and
-  `f₁ = -kummerLaplace 0 (a - 1) z`.
-* `Complex.upperIncompleteGammaContFracSolution_add_two` — on `slitPlane`,
-  `f (n + 2) = f (n + 1) + upperIncompleteGammaContFracPartNum a z (n + 1) * f n`.
-* `Complex.eventually_upperIncompleteGammaContFracSolution_ne_zero` — for `z ∈ slitPlane` and
-  `a ≠ m + 1` (`m : ℕ`), `upperIncompleteGammaContFracSolution a z n ≠ 0` eventually as `n → ∞`.
-* `Complex.tendsto_norm_sum_upperIncompleteGammaContFracSolution_atTop`: for `z ∈ slitPlane` and
-  `a ∉ {1, 2, …}`, the reduction-of-order partial sums of the solution tend to infinity in norm,
-  so the solution is minimal.
-* `Complex.kummerLaplace_zero_eq_cpow_neg_mul_exp_mul_upperIncompleteGamma`: on `slitPlane`,
-  `K(0, a - 1; z) = z^{-a} e^z Γ(a, z)`.
-* `Complex.tendsto_convs_upperIncompleteGamma`: DLMF 8.9.2: for `z ∈ slitPlane` and
-  `a ∉ {1, 2, …}`, the continued fraction has eventually nonzero denominators and its convergents
-  tend to `z^{-a} e^z Γ(a, z)`.
+* {forward}`Complex.upperIncompleteGammaContFracPartNum_ne_zero_iff` —
+  {forward_lean (ns := Complex)}`upperIncompleteGammaContFracPartNum a z n ≠ 0` iff $`z \ne 0` and
+  {forward_lean}`(Even n → a ≠ (n / 2 : ℕ))`.
+* {forward}`Complex.upperIncompleteGammaContFracSolution_zero`,
+  {forward}`Complex.upperIncompleteGammaContFracSolution_one` — initial values $`f_0 = 1` and
+  {forward_lean (ns := Complex)}`f₁ = -kummerLaplace 0 (a - 1) z`.
+* {forward}`Complex.upperIncompleteGammaContFracSolution_add_two` — on
+  {forward_lean (ns := Complex)}`slitPlane`,
+  $`f(n + 2) = f(n + 1) + \operatorname{upperIncompleteGammaContFracPartNum}(a, z, n + 1) \cdot f(n)`.
+* {forward}`Complex.eventually_upperIncompleteGammaContFracSolution_ne_zero` — for
+  {forward_lean (ns := Complex)}`z ∈ slitPlane` and $`a \ne m + 1` ($`m : \mathbb{N}`),
+  {forward_lean (ns := Complex)}`upperIncompleteGammaContFracSolution a z n ≠ 0` eventually as
+  $`n \to \infty`.
+* {forward}`Complex.tendsto_norm_sum_upperIncompleteGammaContFracSolution_atTop`: for
+  {forward_lean (ns := Complex)}`z ∈ slitPlane` and $`a \notin \{1, 2, \ldots\}`, the
+  reduction-of-order partial sums of the solution tend to infinity in norm, so the solution is
+  minimal.
+* {forward}`Complex.kummerLaplace_zero_eq_cpow_neg_mul_exp_mul_upperIncompleteGamma`: on
+  {forward_lean (ns := Complex)}`slitPlane`, $`K(0, a - 1; z) = z^{-a} e^z \Gamma(a, z)`.
+* {forward}`Complex.tendsto_convs_upperIncompleteGamma`: DLMF 8.9.2: for
+  {forward_lean (ns := Complex)}`z ∈ slitPlane` and $`a \notin \{1, 2, \ldots\}`, the continued
+  fraction has eventually nonzero denominators and its convergents tend to
+  $`z^{-a} e^z \Gamma(a, z)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.9](https://dlmf.nist.gov/8.9).
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967),
+* _NIST Digital Library of Mathematical Functions_, [§8.9](https://dlmf.nist.gov/8.9).
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967),
   24–82.
 -/
 
@@ -93,34 +105,36 @@ open scoped Topology
 
 namespace Complex
 
-/-- The `n`-th partial numerator of Legendre's continued fraction for `z^{-a} e^z Γ(a, z)`:
-`a₁ = z⁻¹`, `a_{2k} = (k - a) * z⁻¹` (`k ≥ 1`), and `a_{2k+1} = k * z⁻¹` (`k ≥ 1`), paired with
-partial denominators `b_n = 1` and head `b₀ = 0`. -/
+/-- The {lean}`n`-th partial numerator of Legendre's continued fraction for
+$`z^{-a} e^z \Gamma(a, z)`: $`a_1 = z^{-1}`, $`a_{2k} = (k - a) \cdot z^{-1}` ($`k \ge 1`), and
+$`a_{2k+1} = k \cdot z^{-1}` ($`k \ge 1`), paired with partial denominators $`b_n = 1` and head
+$`b_0 = 0`. -/
 def upperIncompleteGammaContFracPartNum (a z : ℂ) (n : ℕ) : ℂ :=
   if n = 1 then z⁻¹
   else if Even n then (((n / 2 : ℕ) : ℂ) - a) * z⁻¹
   else ((n / 2 : ℕ) : ℂ) * z⁻¹
 
-/-- Defining formula for `Complex.upperIncompleteGammaContFracPartNum`. -/
+/-- Defining formula for {name}`Complex.upperIncompleteGammaContFracPartNum`. -/
 theorem upperIncompleteGammaContFracPartNum_def (a z : ℂ) (n : ℕ) :
     upperIncompleteGammaContFracPartNum a z n =
       if n = 1 then z⁻¹
       else if Even n then (((n / 2 : ℕ) : ℂ) - a) * z⁻¹
       else ((n / 2 : ℕ) : ℂ) * z⁻¹ := (rfl)
 
-/-- Zeroth index evaluation `upperIncompleteGammaContFracPartNum a z 0 = -a * z⁻¹`. -/
+/-- Zeroth index evaluation {lean}`upperIncompleteGammaContFracPartNum a z 0 = -a * z⁻¹`. -/
 @[simp]
 theorem upperIncompleteGammaContFracPartNum_zero (a z : ℂ) :
     upperIncompleteGammaContFracPartNum a z 0 = -a * z⁻¹ := by
   simp [upperIncompleteGammaContFracPartNum]
 
-/-- First partial numerator `a₁ = z⁻¹` of Legendre's continued fraction. -/
+/-- First partial numerator $`a_1 = z^{-1}` of Legendre's continued fraction. -/
 @[simp]
 theorem upperIncompleteGammaContFracPartNum_one (a z : ℂ) :
     upperIncompleteGammaContFracPartNum a z 1 = z⁻¹ := by
   simp [upperIncompleteGammaContFracPartNum]
 
-/-- Even partial numerator `a_{2k+2} = (k + 1 - a) * z⁻¹` of Legendre's continued fraction. -/
+/-- Even partial numerator $`a_{2k+2} = (k + 1 - a) \cdot z^{-1}` of Legendre's continued fraction.
+-/
 @[simp]
 theorem upperIncompleteGammaContFracPartNum_two_mul_add_two (a z : ℂ) (k : ℕ) :
     upperIncompleteGammaContFracPartNum a z (2 * k + 2) = ((k : ℂ) + 1 - a) * z⁻¹ := by
@@ -128,7 +142,7 @@ theorem upperIncompleteGammaContFracPartNum_two_mul_add_two (a z : ℂ) (k : ℕ
     Nat.mul_add_div zero_lt_two]
   norm_num
 
-/-- Odd partial numerator `a_{2k+3} = (k + 1) * z⁻¹` of Legendre's continued fraction. -/
+/-- Odd partial numerator $`a_{2k+3} = (k + 1) \cdot z^{-1}` of Legendre's continued fraction. -/
 @[simp]
 theorem upperIncompleteGammaContFracPartNum_two_mul_add_three (a z : ℂ) (k : ℕ) :
     upperIncompleteGammaContFracPartNum a z (2 * k + 3) = ((k : ℂ) + 1) * z⁻¹ := by
@@ -136,8 +150,8 @@ theorem upperIncompleteGammaContFracPartNum_two_mul_add_three (a z : ℂ) (k : �
     ite_eq_right (by simp [parity_simps]), Nat.mul_add_div zero_lt_two]
   norm_num
 
-/-- Exact nonvanishing characterization of `upperIncompleteGammaContFracPartNum a z n`: it is
-nonzero if and only if `z ≠ 0` and, when `n` is even, `a ≠ (n / 2 : ℕ)`. -/
+/-- Exact nonvanishing characterization of {lean}`upperIncompleteGammaContFracPartNum a z n`: it is
+nonzero if and only if $`z \ne 0` and, when {lean}`n` is even, $`a \ne (n / 2 : \mathbb{N})`. -/
 theorem upperIncompleteGammaContFracPartNum_ne_zero_iff {a z : ℂ} {n : ℕ} :
     upperIncompleteGammaContFracPartNum a z n ≠ 0 ↔ z ≠ 0 ∧ (Even n → a ≠ (n / 2 : ℕ)) := by
   rcases n with _ | _ | n
@@ -153,12 +167,13 @@ theorem upperIncompleteGammaContFracPartNum_ne_zero_iff {a z : ℂ} {n : ℕ} :
       simp [parity_simps, hk1]
 
 /-- Explicit Kummer-Laplace solution sequence of the three-term recurrence
-`f (n + 2) = f (n + 1) + upperIncompleteGammaContFracPartNum a z (n + 1) * f n` on
-`Complex.slitPlane` associated with Legendre's continued fraction for `z^{-a} e^z Γ(a, z)`,
-normalized by `f 0 = 1`:
-* `f 0 = 1`,
-* `f (2k + 1) = -(1 - a)_k * z⁻¹ ^ k * kummerLaplace k (a - 1 - k) z`,
-* `f (2k + 2) = (1 - a)_{k+1} * z⁻¹ ^ (k + 1) * kummerLaplace k (a - 2 - k) z`. -/
+$`f(n + 2) = f(n + 1) + \operatorname{upperIncompleteGammaContFracPartNum}(a, z, n + 1) \cdot f(n)`
+on {name}`Complex.slitPlane` associated with Legendre's continued fraction for
+$`z^{-a} e^z \Gamma(a, z)`, normalized by $`f(0) = 1`:
+* $`f(0) = 1`,
+* $`f(2k + 1) = -(1 - a)_k \cdot (z^{-1})^k \cdot \operatorname{kummerLaplace}(k, a - 1 - k, z)`,
+* $`f(2k + 2) = (1 - a)_{k+1} \cdot (z^{-1})^{k + 1} \cdot \operatorname{kummerLaplace}(k, a - 2 - k, z)`.
+-/
 def upperIncompleteGammaContFracSolution (a z : ℂ) : ℕ → ℂ
   | 0 => 1
   | n + 1 =>
@@ -169,12 +184,12 @@ def upperIncompleteGammaContFracSolution (a z : ℂ) : ℕ → ℂ
         (ascPochhammer ℂ (n / 2 + 1)).eval (1 - a) * z⁻¹ ^ (n / 2 + 1) *
           kummerLaplace (n / 2) (a - 2 - (n / 2 : ℕ)) z
 
-/-- Normalization `f 0 = 1` of `upperIncompleteGammaContFracSolution`. -/
+/-- Normalization $`f(0) = 1` of {name}`upperIncompleteGammaContFracSolution`. -/
 @[simp]
 theorem upperIncompleteGammaContFracSolution_zero (a z : ℂ) :
     upperIncompleteGammaContFracSolution a z 0 = 1 := by rfl
 
-/-- Successor formula for `Complex.upperIncompleteGammaContFracSolution`. -/
+/-- Successor formula for {name}`Complex.upperIncompleteGammaContFracSolution`. -/
 theorem upperIncompleteGammaContFracSolution_succ (a z : ℂ) (n : ℕ) :
     upperIncompleteGammaContFracSolution a z (n + 1) =
       if Even n then
@@ -184,13 +199,14 @@ theorem upperIncompleteGammaContFracSolution_succ (a z : ℂ) (n : ℕ) :
         (ascPochhammer ℂ (n / 2 + 1)).eval (1 - a) * z⁻¹ ^ (n / 2 + 1) *
           kummerLaplace (n / 2) (a - 2 - (n / 2 : ℕ)) z := (rfl)
 
-/-- Initial value `f 1 = -kummerLaplace 0 (a - 1) z` of `upperIncompleteGammaContFracSolution`. -/
+/-- Initial value $`f(1) = -\operatorname{kummerLaplace}(0, a - 1, z)` of
+{name}`upperIncompleteGammaContFracSolution`. -/
 @[simp]
 theorem upperIncompleteGammaContFracSolution_one (a z : ℂ) :
     upperIncompleteGammaContFracSolution a z 1 = -kummerLaplace 0 (a - 1) z := by
   simp [upperIncompleteGammaContFracSolution]
 
-/-- Odd-index formula for `upperIncompleteGammaContFracSolution`. -/
+/-- Odd-index formula for {name}`upperIncompleteGammaContFracSolution`. -/
 @[simp]
 theorem upperIncompleteGammaContFracSolution_two_mul_add_one (a z : ℂ) (k : ℕ) :
     upperIncompleteGammaContFracSolution a z (2 * k + 1) =
@@ -198,7 +214,7 @@ theorem upperIncompleteGammaContFracSolution_two_mul_add_one (a z : ℂ) (k : �
   rw [upperIncompleteGammaContFracSolution, ite_eq_left (even_two_mul k),
     Nat.mul_div_right k zero_lt_two]
 
-/-- Even-index formula for `upperIncompleteGammaContFracSolution`. -/
+/-- Even-index formula for {name}`upperIncompleteGammaContFracSolution`. -/
 @[simp]
 theorem upperIncompleteGammaContFracSolution_two_mul_add_two (a z : ℂ) (k : ℕ) :
     upperIncompleteGammaContFracSolution a z (2 * k + 2) =
@@ -208,10 +224,10 @@ theorem upperIncompleteGammaContFracSolution_two_mul_add_two (a z : ℂ) (k : �
     Nat.mul_add_div zero_lt_two]
   simp
 
-/-- **Three-term recurrence for Legendre's incomplete Gamma continued fraction.**
-On `slitPlane`, `f := upperIncompleteGammaContFracSolution a z` satisfies
-`f (n + 2) = f (n + 1) + upperIncompleteGammaContFracPartNum a z (n + 1) * f n` for every
-`n : ℕ`. -/
+/-- *Three-term recurrence for Legendre's incomplete Gamma continued fraction.* On
+{name}`slitPlane`, $`f`, defined as {lean}`upperIncompleteGammaContFracSolution a z`, satisfies
+$`f(n + 2) = f(n + 1) + \operatorname{upperIncompleteGammaContFracPartNum}(a, z, n + 1) \cdot f(n)`
+for every $`n : \mathbb{N}`. -/
 theorem upperIncompleteGammaContFracSolution_add_two (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane)
     (n : ℕ) :
     upperIncompleteGammaContFracSolution a z (n + 2) =
@@ -265,8 +281,9 @@ theorem upperIncompleteGammaContFracSolution_add_two (a : ℂ) {z : ℂ} (hz : z
         upperIncompleteGammaContFracSolution_two_mul_add_one, hpart, hpar₁, hpar₂, hpoch]
       linear_combination (ascPochhammer ℂ (k + 1)).eval (1 - a) * z⁻¹ ^ (k + 1) * hibp
 
-/-- When `z ∈ slitPlane` and `a` is not a positive integer, the Kummer-Laplace recurrence
-solution `upperIncompleteGammaContFracSolution a z n` is eventually nonzero as `n → ∞`. -/
+/-- When {lean}`z ∈ slitPlane` and {lean}`a` is not a positive integer, the Kummer-Laplace
+recurrence solution {forward_lean}`upperIncompleteGammaContFracSolution a z n` is eventually nonzero
+as $`n \to \infty`. -/
 theorem eventually_upperIncompleteGammaContFracSolution_ne_zero {a : ℂ}
     (ha : ∀ m : ℕ, a ≠ m + 1) {z : ℂ} (hz : z ∈ slitPlane) :
     ∀ᶠ n : ℕ in atTop, upperIncompleteGammaContFracSolution a z n ≠ 0 := by
@@ -294,8 +311,8 @@ section Minimality
 open Asymptotics Finset
 open scoped Nat Real
 
-/-- The term `(-1)^n (a₁ ⋯ aₙ) / (f(n) f(n + 1))` of the reduction-of-order series of the
-Kummer-Laplace solution `f`. -/
+/-- The term $`(-1)^n (a_1 \cdots a_n) / (f(n) f(n + 1))` of the reduction-of-order series of the
+Kummer-Laplace solution $`f`. -/
 private def legendreTerm (a z : ℂ) (n : ℕ) : ℂ :=
   (-1) ^ n * (∏ j ∈ Icc 1 n, upperIncompleteGammaContFracPartNum a z j) /
     (upperIncompleteGammaContFracSolution a z n * upperIncompleteGammaContFracSolution a z (n + 1))
@@ -351,7 +368,7 @@ private theorem legendreTerm_two_mul_add_two {a z : ℂ} (hz : z ≠ 0)
   field_simp
   ring
 
-/-- The contiguous relation `K(k, a - 1 - k) - K(k, a - 2 - k) = K(k + 1, a - 2 - k)` linking
+/-- The contiguous relation $`K(k, a - 1 - k) - K(k, a - 2 - k) = K(k + 1, a - 2 - k)` linking
 consecutive odd values of the Kummer-Laplace solution. -/
 private theorem kummerLaplace_sub_eq_succ (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) (k : ℕ) :
     kummerLaplace k (a - 1 - k) z - kummerLaplace k (a - 2 - k) z =
@@ -383,8 +400,8 @@ private theorem natCast_mul_cpow_one_half (z : ℂ) (k : ℕ) :
     ((k : ℂ) * z) ^ (1 / 2 : ℂ) = (Real.sqrt k : ℂ) * z ^ (1 / 2 : ℂ) := by
   rw [natCast_mul_cpow, ofReal_sqrt_eq_cpow (Nat.cast_nonneg k), ofReal_natCast]
 
-/-- The constant `√π e^{z/2} z^{-a/2 - 1/4}` of the saddle-point asymptotic of
-`K(k, a - 1 - k; z)`. -/
+/-- The constant $`\sqrt{\pi} e^{z/2} z^{-a/2 - 1/4}` of the saddle-point asymptotic of
+$`K(k, a - 1 - k; z)`. -/
 private def legendreConst (a z : ℂ) : ℂ :=
   (Real.sqrt π : ℂ) * cexp (z / 2) * z ^ (-a / 2 - 1 / 4)
 
@@ -392,7 +409,7 @@ private theorem legendreConst_ne_zero (a : ℂ) {z : ℂ} (hz : z ≠ 0) : legen
   mul_ne_zero (mul_ne_zero (ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr Real.pi_pos))
     (exp_ne_zero _)) (cpow_ne_zero_iff.mpr (Or.inl hz))
 
-/-- The model `e^{4 √(k z)}` for the growth of the reduction-of-order terms. -/
+/-- The model $`e^{4 \sqrt{k z}}` for the growth of the reduction-of-order terms. -/
 private def legendreModel (z : ℂ) (k : ℕ) : ℂ :=
   cexp (4 * ((Real.sqrt k : ℂ) * z ^ (1 / 2 : ℂ)))
 
@@ -402,7 +419,7 @@ private theorem kummerLaplace_isEquivalent_sqrt (a : ℂ) {z : ℂ} (hz : z ∈ 
         cexp (-2 * ((Real.sqrt k : ℂ) * z ^ (1 / 2 : ℂ))) := by
   simpa only [legendreConst, natCast_mul_cpow_one_half] using kummerLaplace_isEquivalent a hz
 
-/-- `K(k, a - 2 - k; z)` is `√z / √k` times the model of `K(k, a - 1 - k; z)`. -/
+/-- $`K(k, a - 2 - k; z)` is $`\sqrt{z} / \sqrt{k}` times the model of $`K(k, a - 1 - k; z)`. -/
 private theorem kummerLaplace_sub_two_isEquivalent (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     (fun k : ℕ => kummerLaplace k (a - 2 - k) z) ~[atTop] fun k : ℕ =>
       z ^ (1 / 2 : ℂ) * (Real.sqrt k : ℂ)⁻¹ * (legendreConst a z * (k : ℂ) ^ (a / 2 - 1 / 4) *
@@ -484,7 +501,8 @@ private theorem norm_legendreModel_succ_sub_le {z : ℂ} (hz : z ∈ slitPlane) 
         rw [norm_mul, norm_exp]
         ring
 
-/-- The forward differences of the model satisfy `Δ e^{4 √(k z)} ~ 2 √z k^{-1/2} e^{4 √(k z)}`. -/
+/-- The forward differences of the model satisfy
+$`\Delta e^{4 \sqrt{k z}} \sim 2 \sqrt{z} k^{-1/2} e^{4 \sqrt{k z}}`. -/
 private theorem legendreModel_succ_sub_isEquivalent {z : ℂ} (hz : z ∈ slitPlane) :
     (fun k => legendreModel z (k + 1) - legendreModel z k) ~[atTop]
       fun k => 2 * z ^ (1 / 2 : ℂ) * (Real.sqrt k : ℂ)⁻¹ * legendreModel z k := by
@@ -536,7 +554,8 @@ private theorem legendreModel_succ_sub_isEquivalent {z : ℂ} (hz : z ∈ slitPl
   rw [Pi.div_apply, hsplit]
   field_simp
 
-/-- For `k ≥ 1`, `k^{a - 1} / (C k^{a/2 - 1/4} e^{-2 √(k z)})² = e^{4 √(k z)} / (C² √k)`. -/
+/-- For $`k \ge 1`,
+$`k^{a - 1} / (C k^{a/2 - 1/4} e^{-2 \sqrt{k z}})^2 = e^{4 \sqrt{k z}} / (C^2 \sqrt{k})`. -/
 private theorem inv_cpow_one_sub_div_sq (a : ℂ) {z : ℂ} (hz : z ≠ 0) {k : ℕ} (hk : k ≠ 0) :
     ((k : ℂ) ^ (1 - a))⁻¹ / (legendreConst a z * (k : ℂ) ^ (a / 2 - 1 / 4) *
       cexp (-2 * ((Real.sqrt k : ℂ) * z ^ (1 / 2 : ℂ)))) ^ 2 =
@@ -560,7 +579,9 @@ private theorem inv_cpow_one_sub_div_sq (a : ℂ) {z : ℂ} (hz : z ≠ 0) {k : 
   set w := (k : ℂ) ^ (a / 2 - 1 / 4)
   field_simp
 
-/-- The odd terms satisfy `T(2k + 1) ~ μ e^{4 √(k z)}` with `μ = Γ(1 - a) / (√z C²)`. -/
+/-- The odd terms satisfy $`T(2k + 1) \sim \mu e^{4 \sqrt{k z}}` with
+$`\mu = \Gamma(1 - a) / (\sqrt{z} C^2)`.
+-/
 private theorem legendreTerm_two_mul_add_one_isEquivalent {a : ℂ} (ha : ∀ m : ℕ, a ≠ m + 1)
     {z : ℂ} (hz : z ∈ slitPlane) :
     (fun k : ℕ => legendreTerm a z (2 * k + 1)) ~[atTop] fun k =>
@@ -590,8 +611,8 @@ private theorem legendreTerm_two_mul_add_one_isEquivalent {a : ℂ} (ha : ∀ m 
             (((k : ℂ) ^ (1 - a))⁻¹ / m ^ 2) := by field_simp
       _ = _ := by rw [h]; field_simp
 
-/-- The pair sums satisfy `T(2k + 1) + T(2k + 2) ~ Δ(λ e^{4 √(k z)})` with
-`λ = -Γ(1 - a) / (2 √z C²)`. -/
+/-- The pair sums satisfy $`T(2k + 1) + T(2k + 2) \sim \Delta(\lambda e^{4 \sqrt{k z}})` with
+$`\lambda = -\Gamma(1 - a) / (2 \sqrt{z} C^2)`. -/
 private theorem legendreTerm_pair_isEquivalent {a : ℂ} (ha : ∀ m : ℕ, a ≠ m + 1)
     {z : ℂ} (hz : z ∈ slitPlane) :
     (fun k : ℕ => legendreTerm a z (2 * k + 1) + legendreTerm a z (2 * k + 2)) ~[atTop] fun k =>
@@ -645,11 +666,12 @@ private theorem sum_Ico_one_legendreTerm_two_mul_add_one (a z : ℂ) (k : ℕ) :
     rw [sum_range_succ, ← ih, show 2 * (k + 1) + 1 = 2 * k + 1 + 1 + 1 by ring,
       sum_Ico_succ_top (by omega), sum_Ico_succ_top (by omega), add_assoc]
 
-/-- For `z ∈ slitPlane` and `a ∉ {1, 2, …}`, the reduction-of-order partial sums starting at
-index `1` tend to infinity in norm. The pair sums `T(2k + 1) + T(2k + 2)` are asymptotic to the
-forward differences of `λ e^{4 √(k z)}`, so the odd-indexed partial sums are
-`λ e^{4 √(k z)} + o(e^{4 √(k z)})`; adding `T(2k + 1) ~ μ e^{4 √(k z)}` gives the even-indexed
-ones, with `λ + μ = μ / 2 ≠ 0`. -/
+/-- For {lean}`z ∈ slitPlane` and $`a \notin \{1, 2, \ldots\}`, the reduction-of-order partial sums
+starting at index $`1` tend to infinity in norm. The pair sums $`T(2k + 1) + T(2k + 2)` are
+asymptotic to the forward differences of $`\lambda e^{4 \sqrt{k z}}`, so the odd-indexed partial
+sums are $`\lambda e^{4 \sqrt{k z}} + o(e^{4 \sqrt{k z}})`; adding
+$`T(2k + 1) \sim \mu e^{4 \sqrt{k z}}` gives the even-indexed ones, with
+$`\lambda + \mu = \mu / 2 \ne 0`. -/
 private theorem tendsto_norm_sum_Ico_one_legendreTerm_atTop {a : ℂ} (ha : ∀ m : ℕ, a ≠ m + 1)
     {z : ℂ} (hz : z ∈ slitPlane) :
     Tendsto (fun n => ‖∑ m ∈ Ico 1 n, legendreTerm a z m‖) atTop atTop := by
@@ -701,10 +723,11 @@ private theorem tendsto_norm_sum_Ico_one_legendreTerm_atTop {a : ℂ} (ha : ∀ 
   · rw [show 2 * k + 2 = 2 * k + 1 + 1 from rfl, sum_Ico_succ_top (by omega), hodd_sum]
     exact hK₂ k (by omega)
 
-/-- **Minimality of the Kummer-Laplace solution.** For `z ∈ slitPlane` and `a ∉ {1, 2, …}`, the
-reduction-of-order partial sums `∑_{m = N}^{n - 1} (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))` of
-`f = upperIncompleteGammaContFracSolution a z` tend to infinity in norm, for every starting
-index `N`. -/
+/-- *Minimality of the Kummer-Laplace solution.* For {lean}`z ∈ slitPlane` and
+$`a \notin \{1, 2, \ldots\}`, the reduction-of-order partial sums
+$`\sum_{m = N}^{n - 1} (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))` of
+{forward_lean}`f = upperIncompleteGammaContFracSolution a z` tend to infinity in norm, for every
+starting index {lean}`N`. -/
 theorem tendsto_norm_sum_upperIncompleteGammaContFracSolution_atTop {a : ℂ}
     (ha : ∀ m : ℕ, a ≠ m + 1) {z : ℂ} (hz : z ∈ slitPlane) (N : ℕ) :
     Tendsto (fun n => ‖∑ m ∈ Ico N n,
@@ -717,8 +740,8 @@ end Minimality
 
 /-! ### Convergence of DLMF 8.9.2 -/
 
-/-- On `slitPlane`, the Kummer-Laplace integral `K(0, a - 1; z)` is the normalized upper
-incomplete Gamma function `z^{-a} e^z Γ(a, z)`. -/
+/-- On {name}`slitPlane`, the Kummer-Laplace integral $`K(0, a - 1; z)` is the normalized upper
+incomplete Gamma function $`z^{-a} e^z \Gamma(a, z)`. -/
 theorem kummerLaplace_zero_eq_cpow_neg_mul_exp_mul_upperIncompleteGamma (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     kummerLaplace 0 (a - 1) z = z ^ (-a) * cexp z * upperIncompleteGamma a z := by
@@ -748,9 +771,10 @@ theorem kummerLaplace_zero_eq_cpow_neg_mul_exp_mul_upperIncompleteGamma (a : ℂ
   · rw [kummerLaplace_zero_ofReal_eq_cpow_neg_mul_exp_mul_integral a hx, ← hexp,
       upperIncompleteGamma_ofReal, mul_assoc]
 
-/-- **DLMF 8.9.2**: for `z ∈ slitPlane` and `a ∉ {1, 2, …}`, Legendre's continued fraction
-`z⁻¹ / (1 + (1 - a) z⁻¹ / (1 + z⁻¹ / (1 + (2 - a) z⁻¹ / (1 + 2 z⁻¹ / (1 + ⋯)))))` has eventually
-nonzero denominators, and its convergents tend to `z^{-a} e^z Γ(a, z)`. -/
+/-- *DLMF 8.9.2*: for {lean}`z ∈ slitPlane` and $`a \notin \{1, 2, \ldots\}`, Legendre's continued
+fraction
+$`z^{-1} / (1 + (1 - a) z^{-1} / (1 + z^{-1} / (1 + (2 - a) z^{-1} / (1 + 2 z^{-1} / (1 + \cdots)))))`
+has eventually nonzero denominators, and its convergents tend to $`z^{-a} e^z \Gamma(a, z)`. -/
 theorem tendsto_convs_upperIncompleteGamma {a : ℂ} (ha : ∀ m : ℕ, a ≠ m + 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     (∀ᶠ n in atTop,

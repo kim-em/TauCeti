@@ -8,36 +8,42 @@ module
 public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regularized Kummer function at a nonpositive integer lower parameter
 
-Olver's regularized Kummer function `𝐌(a, b, z) = ∑ (a)ₖ zᵏ / (k! Γ(b + k))` is Mathlib's
-`Complex.regularizedHGFun {a} {b} z`. With Mathlib's convention `(Γ(-m))⁻¹ = 0`, it is defined at
-every lower parameter `b`, including the poles `b = -n` of `Γ(b)`, where the unregularized function
-`M(a, b, z) = Γ(b) 𝐌(a, b, z)` is not. There the first `n + 1` terms of the series vanish, and the
-remaining ones reassemble into a second Kummer function (DLMF 13.2.5):
+Olver's regularized Kummer function
+$`\mathbf{M}(a, b, z) = \sum_k (a)_k z^k / (k! \, \Gamma(b + k))` is Mathlib's
+{forward_lean}`Complex.regularizedHGFun {a} {b} z`. With Mathlib's convention
+$`(\Gamma(-m))^{-1} = 0`, it is defined at every lower parameter $`b`, including the poles $`b = -n`
+of $`\Gamma(b)`, where the unregularized function $`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)` is
+not. There the first $`n + 1` terms of the series vanish, and the remaining ones reassemble into a
+second Kummer function (DLMF 13.2.5):
 
-`𝐌(a, -n, z) = (a)ₙ₊₁ zⁿ⁺¹ 𝐌(a + n + 1, n + 2, z)`
+$`\mathbf{M}(a, -n, z) = (a)_{n+1} z^{n+1} \mathbf{M}(a + n + 1, n + 2, z)`
 
-for every natural `n` and all complex `a`, `z`. DLMF states the left side as the limit of
-`M(a, b, z) / Γ(b)` as `b → -n`; that limit is the value at `-n` of the function `𝐌(a, ·, z)`, which
-is continuous because it is entire in `b`.
+for every natural $`n` and all complex $`a`, $`z`. DLMF states the left side as the limit of
+$`M(a, b, z) / \Gamma(b)` as $`b \to -n`; that limit is the value at $`-n` of the function
+$`\mathbf{M}(a, \cdot, z)`, which is continuous because it is entire in $`b`.
 
 This identity is what makes Tricomi's bracket
-`𝐌(a, b, z) / Γ(a - b + 1) - z^{1 - b} 𝐌(a - b + 1, 2 - b, z) / Γ(a)` vanish at integer `b`,
-so that Tricomi's function `U(a, b, z)` extends holomorphically across the integers.
+$`\mathbf{M}(a, b, z) / \Gamma(a - b + 1) - z^{1 - b} \mathbf{M}(a - b + 1, 2 - b, z) / \Gamma(a)`
+vanish at integer $`b`, so that Tricomi's function $`U(a, b, z)` extends holomorphically across the
+integers.
 
 ## Main results
 
-* `Complex.regularizedHGFun_singleton_neg_natCast_right` — DLMF 13.2.5.
-* `Complex.regularizedHGFun_one_singleton_zero` — its case `a = 1`, `n = 0`:
-  `𝐌(1, 0, z) = z e^z`.
+* {forward}`Complex.regularizedHGFun_singleton_neg_natCast_right` — DLMF 13.2.5.
+* {forward}`Complex.regularizedHGFun_one_singleton_zero` — its case $`a = 1`, $`n = 0`:
+  $`\mathbf{M}(1, 0, z) = z e^z`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.2.5, <https://dlmf.nist.gov/13.2.E5>.
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* NIST Digital Library of Mathematical Functions, 13.2.5, {url}`https://dlmf.nist.gov/13.2.E5`.
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   (6.3.1).
 -/
 
@@ -50,8 +56,9 @@ open scoped Nat
 
 namespace Complex
 
-/-- The coefficient identity behind DLMF 13.2.5: the `(m + n + 1)`-th coefficient of the series of
-`𝐌(a, -n, ·)` is `(a)ₙ₊₁` times the `m`-th coefficient of the series of `𝐌(a + n + 1, n + 2, ·)`. -/
+/-- The coefficient identity behind DLMF 13.2.5: the $`(m + n + 1)`-th coefficient of the series of
+$`\mathbf{M}(a, -n, \cdot)` is $`(a)_{n+1}` times the {lean}`m`-th coefficient of the series of
+$`\mathbf{M}(a + n + 1, n + 2, \cdot)`. -/
 private theorem regularizedHGFunCoeff_singleton_neg_natCast_add (a : ℂ) (n m : ℕ) :
     regularizedHGFunCoeff {a} {-(n : ℂ)} (m + (n + 1)) =
       (ascPochhammer ℂ (n + 1)).eval a * regularizedHGFunCoeff {a + n + 1} {(n : ℂ) + 2} m := by
@@ -65,9 +72,9 @@ private theorem regularizedHGFunCoeff_singleton_neg_natCast_add (a : ℂ) (n m :
     Gamma_nat_eq_factorial, Gamma_nat_eq_factorial]
   ring
 
-/-- **DLMF 13.2.5.** At the pole `b = -n` of `Γ(b)`, the regularized Kummer function is
-`𝐌(a, -n, z) = (a)ₙ₊₁ zⁿ⁺¹ 𝐌(a + n + 1, n + 2, z)`, for every natural `n` and all complex `a`
-and `z`. -/
+/-- *DLMF 13.2.5.* At the pole $`b = -n` of $`\Gamma(b)`, the regularized Kummer function is
+$`\mathbf{M}(a, -n, z) = (a)_{n+1} z^{n+1} \mathbf{M}(a + n + 1, n + 2, z)`, for every natural
+{lean}`n` and all complex {lean}`a` and {lean}`z`. -/
 theorem regularizedHGFun_singleton_neg_natCast_right (a z : ℂ) (n : ℕ) :
     regularizedHGFun {a} {-(n : ℂ)} z =
       (ascPochhammer ℂ (n + 1)).eval a * z ^ (n + 1) *
@@ -88,8 +95,8 @@ theorem regularizedHGFun_singleton_neg_natCast_right (a z : ℂ) (n : ℕ) :
   rw [regularizedHGFunCoeff_singleton_neg_natCast_add, pow_add]
   ring
 
-/-- The case `a = 1`, `n = 0` of DLMF 13.2.5: `𝐌(1, 0, z) = z e^z`. Here
-`𝐌(1, 0, z) = ∑_{k ≥ 1} zᵏ / (k - 1)!`, whose `k = 0` term vanishes. -/
+/-- The case $`a = 1`, $`n = 0` of DLMF 13.2.5: $`\mathbf{M}(1, 0, z) = z e^z`. Here
+$`\mathbf{M}(1, 0, z) = \sum_{k \ge 1} z^k / (k - 1)!`, whose $`k = 0` term vanishes. -/
 @[simp]
 theorem regularizedHGFun_one_singleton_zero (z : ℂ) :
     regularizedHGFun {1} {0} z = z * exp z := by

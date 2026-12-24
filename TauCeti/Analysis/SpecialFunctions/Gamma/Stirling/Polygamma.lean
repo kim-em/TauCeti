@@ -12,35 +12,39 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.Deriv.ZPow
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Digamma and polygamma brackets from Stirling's series
 
-This file specializes Alzer's complete monotonicity theorem on `(0, ∞)`
-(`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Envelope.lean`) to orders `k = 1` and `k ≥ 2`,
-establishing:
+This file specializes Alzer's complete monotonicity theorem on $`(0, \infty)`
+({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Envelope`) to orders $`k = 1` and
+$`k \ge 2`, establishing:
 
 * the arbitrary-order and leading digamma brackets
-  `log x - 1/(2x) - 1/(12x²) < ψ(x) < log x - 1/(2x)`;
-* Alzer's polygamma brackets `S_k(2n; x) < (-1)^{k+1} ψ^{(k)}(x) < S_k(2n + 1; x)` for all
-  `k ≥ 1`.
+  $`\log x - 1/(2x) - 1/(12x^2) < \psi(x) < \log x - 1/(2x)`;
+* Alzer's polygamma brackets $`S_k(2n; x) < (-1)^{k+1} \psi^{(k)}(x) < S_k(2n + 1; x)` for all
+  $`k \ge 1`.
 
 ## Main declarations
 
-* `TauCeti.deriv_realStirlingSeriesRemainder`: derivative of `realStirlingSeriesRemainder n` on
-  `(0, ∞)`.
-* `TauCeti.digamma_lt_log_sub_inv_two_mul`, `TauCeti.log_sub_inv_two_mul_sub_lt_digamma`,
-  `TauCeti.digamma_lt_log_sub_inv_two_mul_sub_sum`,
-  `TauCeti.log_sub_inv_two_mul_sub_sum_lt_digamma`: digamma brackets on `(0, ∞)`.
-* `TauCeti.polygammaStirlingSum`,
-  `TauCeti.iteratedDeriv_succ_realStirlingSeriesRemainder`,
-  `TauCeti.polygammaStirlingSum_lt_neg_one_pow_mul_iteratedDeriv_digamma`,
-  `TauCeti.neg_one_pow_mul_iteratedDeriv_digamma_lt_polygammaStirlingSum`: Alzer's polygamma
-  brackets on `(0, ∞)`.
+* {forward}`TauCeti.deriv_realStirlingSeriesRemainder`: derivative of
+  {forward_lean (ns := TauCeti)}`realStirlingSeriesRemainder n` on $`(0, \infty)`.
+* {forward}`TauCeti.digamma_lt_log_sub_inv_two_mul`,
+  {forward}`TauCeti.log_sub_inv_two_mul_sub_lt_digamma`,
+  {forward}`TauCeti.digamma_lt_log_sub_inv_two_mul_sub_sum`,
+  {forward}`TauCeti.log_sub_inv_two_mul_sub_sum_lt_digamma`: digamma brackets on $`(0, \infty)`.
+* {forward}`TauCeti.polygammaStirlingSum`,
+  {forward}`TauCeti.iteratedDeriv_succ_realStirlingSeriesRemainder`,
+  {forward}`TauCeti.polygammaStirlingSum_lt_neg_one_pow_mul_iteratedDeriv_digamma`,
+  {forward}`TauCeti.neg_one_pow_mul_iteratedDeriv_digamma_lt_polygammaStirlingSum`: Alzer's
+  polygamma brackets on $`(0, \infty)`.
 
 ## References
 
-* H. Alzer, *On some inequalities for the gamma and psi functions*, Math. Comp. 66 (1997),
+* H. Alzer, _On some inequalities for the gamma and psi functions_, Math. Comp. 66 (1997),
   373–389, Theorem 9.
 -/
 
@@ -51,10 +55,10 @@ open scoped Nat
 
 namespace TauCeti
 
-/-! ### Digamma brackets on `(0, ∞)` -/
+/-! ### Digamma brackets on $`(0, \infty)` -/
 
-/-- First derivative of `realStirlingSeriesRemainder n` on `(0, ∞)`:
-`r_n'(x) = ψ(x) - log x + 1 / (2x) + ∑_{j=1}^{n-1} B_{2j} / (2j x^{2j})`. -/
+/-- First derivative of {lean}`realStirlingSeriesRemainder n` on $`(0, \infty)`:
+$`r_n'(x) = \psi(x) - \log x + 1 / (2x) + \sum_{j=1}^{n-1} B_{2j} / (2j x^{2j})`. -/
 theorem deriv_realStirlingSeriesRemainder (n : ℕ) {x : ℝ} (hx : 0 < x) :
     deriv (realStirlingSeriesRemainder n) x =
       Real.digamma x - Real.log x + 1 / (2 * x) +
@@ -87,8 +91,8 @@ theorem deriv_realStirlingSeriesRemainder (n : ℕ) {x : ℝ} (hx : 0 < x) :
       (Eventually.of_forall fun _ ↦ by simp only [realStirlingSeriesRemainder_def, Pi.sub_apply])
   rw [htot.deriv, Finset.sum_neg_distrib]; ring
 
-/-- Arbitrary-order upper digamma bracket on `(0, ∞)`: for every `m : ℕ` and `x > 0`,
-`ψ(x) < log x - 1 / (2x) - ∑_{j=1}^{2m} B_{2j} / (2j x^{2j})`. -/
+/-- Arbitrary-order upper digamma bracket on $`(0, \infty)`: for every $`m : \mathbb{N}` and
+$`x > 0`, $`\psi(x) < \log x - 1 / (2x) - \sum_{j=1}^{2m} B_{2j} / (2j x^{2j})`. -/
 theorem digamma_lt_log_sub_inv_two_mul_sub_sum (m : ℕ) {x : ℝ} (hx : 0 < x) :
     Real.digamma x <
       Real.log x - 1 / (2 * x) -
@@ -98,8 +102,8 @@ theorem digamma_lt_log_sub_inv_two_mul_sub_sum (m : ℕ) {x : ℝ} (hx : 0 < x) 
     Finset.Ico_add_one_right_eq_Icc] at h
   linarith
 
-/-- Arbitrary-order lower digamma bracket on `(0, ∞)`: for every `m : ℕ` and `x > 0`,
-`log x - 1 / (2x) - ∑_{j=1}^{2m+1} B_{2j} / (2j x^{2j}) < ψ(x)`. -/
+/-- Arbitrary-order lower digamma bracket on $`(0, \infty)`: for every $`m : \mathbb{N}` and
+$`x > 0`, $`\log x - 1 / (2x) - \sum_{j=1}^{2m+1} B_{2j} / (2j x^{2j}) < \psi(x)`. -/
 theorem log_sub_inv_two_mul_sub_sum_lt_digamma (m : ℕ) {x : ℝ} (hx : 0 < x) :
     Real.log x - 1 / (2 * x) -
         ∑ j ∈ Finset.Icc 1 (2 * m + 1), (bernoulli (2 * j) : ℝ) / ((2 * j : ℝ) * x ^ (2 * j)) <
@@ -110,14 +114,14 @@ theorem log_sub_inv_two_mul_sub_sum_lt_digamma (m : ℕ) {x : ℝ} (hx : 0 < x) 
     hidx, Finset.Ico_add_one_right_eq_Icc] at h
   linarith
 
-/-- Leading upper digamma bound on `(0, ∞)`: `ψ(x) < log x - 1 / (2x)`. -/
+/-- Leading upper digamma bound on $`(0, \infty)`: $`\psi(x) < \log x - 1 / (2x)`. -/
 theorem digamma_lt_log_sub_inv_two_mul {x : ℝ} (hx : 0 < x) :
     Real.digamma x < Real.log x - 1 / (2 * x) := by
   have h := digamma_lt_log_sub_inv_two_mul_sub_sum 0 hx
   simp only [Nat.mul_zero, Finset.Icc_eq_empty (by omega : ¬1 ≤ 0), Finset.sum_empty, sub_zero] at h
   exact h
 
-/-- Leading lower digamma bound on `(0, ∞)`: `log x - 1 / (2x) - 1 / (12x²) < ψ(x)`. -/
+/-- Leading lower digamma bound on $`(0, \infty)`: $`\log x - 1 / (2x) - 1 / (12x^2) < \psi(x)`. -/
 theorem log_sub_inv_two_mul_sub_lt_digamma {x : ℝ} (hx : 0 < x) :
     Real.log x - 1 / (2 * x) - 1 / (12 * x ^ 2) < Real.digamma x := by
   have h := log_sub_inv_two_mul_sub_sum_lt_digamma 0 hx
@@ -126,17 +130,17 @@ theorem log_sub_inv_two_mul_sub_lt_digamma {x : ℝ} (hx : 0 < x) :
   have hdiv : (6 : ℝ)⁻¹ / (2 * 1 * x ^ 2) = 1 / (12 * x ^ 2) := by ring
   linarith
 
-/-! ### Alzer's polygamma brackets on `(0, ∞)` -/
+/-! ### Alzer's polygamma brackets on $`(0, \infty)` -/
 
-/-- The order-`p` Stirling partial sum for the `k`-th polygamma function `(-1)^{k+1} ψ^{(k)}(x)`:
-`S_k(p; x) = (k - 1)! / x^k + k! / (2 x^{k+1}) +`
-`∑_{i=1}^p B_{2i} ((2i + 1).ascFactorial (k - 1)) / x^{2i+k}`. -/
+/-- The order-{lean}`p` Stirling partial sum for the {lean}`k`-th polygamma function
+$`(-1)^{k+1} \psi^{(k)}(x)`: $`S_k(p; x) = (k - 1)! / x^k + k! / (2 x^{k+1}) +`
+$`\sum_{i=1}^p B_{2i} \operatorname{ascFactorial}(2i + 1, k - 1) / x^{2i+k}`. -/
 noncomputable def polygammaStirlingSum (k p : ℕ) (x : ℝ) : ℝ :=
   ((k - 1)! : ℝ) / x ^ k + (k ! : ℝ) / (2 * x ^ (k + 1)) +
     ∑ i ∈ Finset.Icc 1 p,
       (bernoulli (2 * i) : ℝ) * (((2 * i + 1).ascFactorial (k - 1) : ℕ) : ℝ) / x ^ (2 * i + k)
 
-/-- Unfolding formula for `TauCeti.polygammaStirlingSum`. -/
+/-- Unfolding formula for {name}`TauCeti.polygammaStirlingSum`. -/
 theorem polygammaStirlingSum_def (k p : ℕ) (x : ℝ) :
     polygammaStirlingSum k p x =
       ((k - 1)! : ℝ) / x ^ k + (k ! : ℝ) / (2 * x ^ (k + 1)) +
@@ -145,13 +149,13 @@ theorem polygammaStirlingSum_def (k p : ℕ) (x : ℝ) :
             x ^ (2 * i + k) :=
   (rfl)
 
-/-- At `p = 0`, `polygammaStirlingSum k 0 x` reduces to the two leading terms. -/
+/-- At $`p = 0`, {lean}`polygammaStirlingSum k 0 x` reduces to the two leading terms. -/
 @[simp]
 theorem polygammaStirlingSum_zero (k : ℕ) (x : ℝ) :
     polygammaStirlingSum k 0 x = ((k - 1)! : ℝ) / x ^ k + (k ! : ℝ) / (2 * x ^ (k + 1)) := by
   simp [polygammaStirlingSum_def]
 
-/-- Recurrence adding the `(p + 1)`-th Bernoulli term to `polygammaStirlingSum k p x`. -/
+/-- Recurrence adding the $`(p + 1)`-th Bernoulli term to {lean}`polygammaStirlingSum k p x`. -/
 theorem polygammaStirlingSum_succ (k p : ℕ) (x : ℝ) :
     polygammaStirlingSum k (p + 1) x = polygammaStirlingSum k p x +
       (bernoulli (2 * (p + 1)) : ℝ) *
@@ -194,8 +198,9 @@ private theorem iteratedDeriv_inv_two_mul (k : ℕ) (x : ℝ) :
   rw [heq, TauCeti.iteratedDeriv_const_div]
   simp only [div_eq_mul_inv, mul_inv]; ring
 
-/-- Relation between `iteratedDeriv (k + 1) (realStirlingSeriesRemainder n)` and the `k`-th
-polygamma function `iteratedDeriv k Real.digamma` on `(0, ∞)` for `k ≥ 1`. -/
+/-- Relation between {lean}`iteratedDeriv (k + 1) (realStirlingSeriesRemainder n)` and the
+{lean}`k`-th polygamma function {lean}`iteratedDeriv k Real.digamma` on $`(0, \infty)` for
+$`k \ge 1`. -/
 theorem iteratedDeriv_succ_realStirlingSeriesRemainder (n : ℕ) {k : ℕ} (hk : 1 ≤ k) {x : ℝ}
     (hx : 0 < x) :
     iteratedDeriv (k + 1) (realStirlingSeriesRemainder n) x =
@@ -249,8 +254,8 @@ theorem iteratedDeriv_succ_realStirlingSeriesRemainder (n : ℕ) {k : ℕ} (hk :
     ring
   linear_combination (((k - 1)! : ℝ) / x ^ k) * hsign
 
-/-- **Alzer's lower polygamma bracket** (Alzer 1997, Theorem 9): for every `k ≥ 1`, `n : ℕ`, and
-`x > 0`, `S_k(2n; x) < (-1)^{k+1} ψ^{(k)}(x)`. -/
+/-- *Alzer's lower polygamma bracket* (Alzer 1997, Theorem 9): for every $`k \ge 1`,
+$`n : \mathbb{N}`, and $`x > 0`, $`S_k(2n; x) < (-1)^{k+1} \psi^{(k)}(x)`. -/
 theorem polygammaStirlingSum_lt_neg_one_pow_mul_iteratedDeriv_digamma {k : ℕ} (hk : 1 ≤ k)
     (n : ℕ) {x : ℝ} (hx : 0 < x) :
     polygammaStirlingSum k (2 * n) x < (-1 : ℝ) ^ (k + 1) * iteratedDeriv k Real.digamma x := by
@@ -260,8 +265,8 @@ theorem polygammaStirlingSum_lt_neg_one_pow_mul_iteratedDeriv_digamma {k : ℕ} 
   rw [← mul_assoc, ← pow_add, Odd.neg_one_pow (n := k + 1 + k) ⟨k, by omega⟩] at h
   linarith
 
-/-- **Alzer's upper polygamma bracket** (Alzer 1997, Theorem 9): for every `k ≥ 1`, `n : ℕ`, and
-`x > 0`, `(-1)^{k+1} ψ^{(k)}(x) < S_k(2n + 1; x)`. -/
+/-- *Alzer's upper polygamma bracket* (Alzer 1997, Theorem 9): for every $`k \ge 1`,
+$`n : \mathbb{N}`, and $`x > 0`, $`(-1)^{k+1} \psi^{(k)}(x) < S_k(2n + 1; x)`. -/
 theorem neg_one_pow_mul_iteratedDeriv_digamma_lt_polygammaStirlingSum {k : ℕ} (hk : 1 ≤ k)
     (n : ℕ) {x : ℝ} (hx : 0 < x) :
     (-1 : ℝ) ^ (k + 1) * iteratedDeriv k Real.digamma x < polygammaStirlingSum k (2 * n + 1) x := by

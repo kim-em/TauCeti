@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.EulerIntegral
 import Mathlib.Analysis.Analytic.Uniqueness
 
-/-!
-# Parameter shifts of the principal branch of `ₚF_q`
+set_option doc.verso true
 
-For `p ≤ q + 1`, the shifts of `Complex.regularizedHGFun` extend to identities of
-`Complex.regularizedGeneralizedHypergeometric` on the whole plane when `p ≤ q` and on the
-cut plane when `p = q + 1`, by analytic continuation from the unit disk. Both shifts select
+/-!
+# Parameter shifts of the principal branch of $`{}_pF_q`
+
+For $`p \le q + 1`, the shifts of {name}`Complex.regularizedHGFun` extend to identities of
+{name}`Complex.regularizedGeneralizedHypergeometric` on the whole plane when $`p \le q` and on the
+cut plane when $`p = q + 1`, by analytic continuation from the unit disk. Both shifts select
 an upper parameter; only the lower shift also needs a lower parameter. Neither divides by a
 parameter, so they transport estimates from the region of validity of Euler's integral even
 to poles of the Gamma factors.
 
-These are the analogues of DLMF 15.5.15 and 15.5.16_5 for the regularized `ₚF_q`.
+These are the analogues of DLMF 15.5.15 and 15.5.16\_5 for the regularized $`{}_pF_q`.
 -/
 
 public section
@@ -27,9 +29,9 @@ open Complex
 
 namespace TauCeti
 
-/-- Raise a lower parameter `b₀` by one in both terms, also raising the upper parameter `a₁`
-in the second term. This holds for all parameters, on the cut plane when `p = q + 1` and on
-the entire plane when `p ≤ q`. -/
+/-- Raise a lower parameter {lean}`b₀` by one in both terms, also raising the upper parameter
+{lean}`a₁` in the second term. This holds for all parameters, on the cut plane when $`p = q + 1` and
+on the entire plane when $`p \le q`. -/
 theorem regularizedGeneralizedHypergeometric_shift_bottom {a₁ b₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) {z : ℂ} (hz : a.card = b.card + 1 → 1 - z ∈ slitPlane) :
     regularizedGeneralizedHypergeometric (a₁ ::ₘ a) (b₀ ::ₘ b) z =
@@ -48,9 +50,9 @@ theorem regularizedGeneralizedHypergeometric_shift_bottom {a₁ b₀ : ℂ} {a b
     exact ((hf a₁).shift_bottom h.le (hf (a₁ + 1))).eqOn_regularizedGeneralizedHypergeometric
       (by simp [h]) (hz h)
 
-/-- Raise an upper parameter `a₀` by one in both terms. The correction term shifts every
-other parameter and has a factor `z` times the product of the remaining upper parameters.
-This holds on the cut plane when `p = q + 1` and on the entire plane when `p ≤ q`. -/
+/-- Raise an upper parameter {lean}`a₀` by one in both terms. The correction term shifts every
+other parameter and has a factor {lean}`z` times the product of the remaining upper parameters.
+This holds on the cut plane when $`p = q + 1` and on the entire plane when $`p \le q`. -/
 theorem regularizedGeneralizedHypergeometric_shift_top {a₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card) {z : ℂ} (hz : a.card = b.card → 1 - z ∈ slitPlane) :
     regularizedGeneralizedHypergeometric (a₀ ::ₘ a) b z =
@@ -85,8 +87,8 @@ theorem regularizedGeneralizedHypergeometric_shift_top {a₀ : ℂ} {a b : Multi
     exact (hf.shift_top h.le (isPrincipalContinuation_regularizedGeneralizedHypergeometric
       (by simp [h]))).eqOn_regularizedGeneralizedHypergeometric (by simp [h]) (hz h)
 
-/-- Increase the gap between a lower parameter `y` and an upper parameter `x` by one in
-both terms, replacing the pair by `(x, y + 1)` and `(x + 1, y + 2)` respectively. -/
+/-- Increase the gap between a lower parameter {lean}`y` and an upper parameter {lean}`x` by one in
+both terms, replacing the pair by $`(x, y + 1)` and $`(x + 1, y + 2)` respectively. -/
 theorem regularizedGeneralizedHypergeometric_shift_gap {x y : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card + 1) {z : ℂ} (hz : a.card = b.card + 1 → 1 - z ∈ slitPlane) :
     regularizedGeneralizedHypergeometric (x ::ₘ a) (y ::ₘ b) z =

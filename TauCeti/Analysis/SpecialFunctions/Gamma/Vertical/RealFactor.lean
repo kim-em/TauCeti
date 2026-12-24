@@ -10,13 +10,15 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import TauCeti.Analysis.SpecialFunctions.Gamma.LogConvex
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 
+set_option doc.verso true
+
 /-!
 # Endpoint bounds for the real archimedean gamma factor
 
 On a positive vertical line, the norm of Deligne's real gamma factor is bounded by its value
 at height zero. On a closed strip in the right half-plane, its largest norm is therefore the
 larger of its two real endpoint values, by the log-convexity of the positive real Gamma function
-(`Real.convexOn_log_Gamma`). This gives explicit strip bounds for the gamma factors of Mellin
+({name}`Real.convexOn_log_Gamma`). This gives explicit strip bounds for the gamma factors of Mellin
 transforms without any restriction on the imaginary part.
 -/
 

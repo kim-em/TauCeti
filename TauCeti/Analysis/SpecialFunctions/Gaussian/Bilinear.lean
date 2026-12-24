@@ -16,31 +16,37 @@ import TauCeti.Analysis.Matrix.DotProduct
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Gaussian integrals of real-bilinear forms
 
-Let `E` be a finite-dimensional real normed space equipped with an additive Haar measure `μ`, and
-let `B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ` be a real-bilinear form whose real part is strictly positive on
-nonzero vectors (`∀ v ≠ 0, 0 < (B v v).re`). Then:
+Let $`E` be a finite-dimensional real normed space equipped with an additive Haar measure $`\mu`,
+and let $`B`, an $`\mathbb{R}`-linear map from $`E` to the $`\mathbb{R}`-linear maps from $`E` to
+$`\mathbb{C}`, be a real-bilinear form whose real part is strictly positive on nonzero vectors
+($`\forall v \neq 0,\ 0 < \operatorname{Re}(B(v, v))`). Then:
 
-* the Gaussian integral `∫ v, Complex.exp (-B v v) ∂μ` does not vanish
-  (`TauCeti.integral_cexp_neg_bilinear_ne_zero`);
-* `v ↦ Complex.exp (-B v v)` is `μ`-integrable (`TauCeti.integrable_cexp_neg_bilinear`).
+* the Gaussian integral $`\int \exp(-B(v, v)) \, d\mu(v)` does not vanish
+  ({forward}`TauCeti.integral_cexp_neg_bilinear_ne_zero`);
+* $`v \mapsto \exp(-B(v, v))` is $`\mu`-integrable
+  ({forward}`TauCeti.integrable_cexp_neg_bilinear`).
 
-Nonvanishing is proved by choosing a basis of `E`, simultaneously diagonalizing the symmetrized real
-and imaginary matrices of `B` via `Matrix.PosDef.exists_simultaneous_diagonal_real`, transporting
-`μ` to Lebesgue measure on `Fin n → ℝ` up to a positive Haar factor, and evaluating the factored
-complex Gaussian integral using `GaussianFourier.integral_cexp_neg_sum_mul_add`; continuity of
-`v ↦ B v v` (`LinearMap.continuous_apply_self`) supplies the measurability needed for this change
-of variables. Integrability follows from nonvanishing via
-`MeasureTheory.Integrable.of_integral_ne_zero`.
+Nonvanishing is proved by choosing a basis of $`E`, simultaneously diagonalizing the symmetrized
+real and imaginary matrices of $`B` via {name}`Matrix.PosDef.exists_simultaneous_diagonal_real`,
+transporting $`\mu` to Lebesgue measure on {forward_lean}`Fin n → ℝ` up to a positive Haar factor,
+and evaluating the factored complex Gaussian integral using
+{name}`GaussianFourier.integral_cexp_neg_sum_mul_add`; continuity of $`v \mapsto B v v`
+({name}`LinearMap.continuous_apply_self`) supplies the measurability needed for this change of
+variables. Integrability follows from nonvanishing via
+{name}`MeasureTheory.Integrable.of_integral_ne_zero`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.6–§7.7.
-* Levent Alpöge's prior formalization
-  (`ReciprocityTheory.ChartRestriction.DS.Lap.Laplace.gauss_ne_zero`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.6–§7.7.
+* Levent Alpöge's prior formalization (the lemma gauss_ne_zero of the ReciprocityTheory project, in
+  its namespace ReciprocityTheory.ChartRestriction.DS.Lap.Laplace).
 -/
 
 public section
@@ -118,9 +124,9 @@ private theorem diagonalized_bilinear_apply {E : Type*} [AddCommGroup E] [Module
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- For every real-bilinear form `B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ` with `∀ v ≠ 0, 0 < (B v v).re` on a
-finite-dimensional real normed space `E` with additive Haar measure `μ`, the complex Gaussian
-integral `∫ v, Complex.exp (-B v v) ∂μ` is nonzero. -/
+/-- For every real-bilinear form {lean}`B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ` with {lean}`∀ v ≠ 0, 0 < (B v v).re`
+on a finite-dimensional real normed space {lean}`E` with additive Haar measure {lean}`μ`, the
+complex Gaussian integral {lean}`∫ v, Complex.exp (-B v v) ∂μ` is nonzero. -/
 theorem integral_cexp_neg_bilinear_ne_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ) (hB : ∀ v : E, v ≠ 0 → 0 < (B v v).re) :
@@ -166,8 +172,9 @@ theorem integral_cexp_neg_bilinear_ne_zero {E : Type*} [NormedAddCommGroup E] [N
   exact mt (fun h ↦ (Complex.cpow_eq_zero_iff _ _).mp h |>.1)
     (div_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero) hbi)
 
-/-- If a real-bilinear form `B` on a finite-dimensional real normed space has strictly positive
-real part on the diagonal away from zero, then `v ↦ Complex.exp (-B v v)` is `μ`-integrable. -/
+/-- If a real-bilinear form {lean}`B` on a finite-dimensional real normed space has strictly
+positive real part on the diagonal away from zero, then $`v \mapsto \exp(-B(v, v))` is
+{lean}`μ`-integrable. -/
 theorem integrable_cexp_neg_bilinear {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℂ) (hB : ∀ v : E, v ≠ 0 → 0 < (B v v).re) :

@@ -16,30 +16,35 @@ import TauCeti.Analysis.SpecialFunctions.Jacobi.Rodrigues
 import TauCeti.RingTheory.Polynomial.Jacobi.Recurrence
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
 import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Jacobi polynomials with parameters `0, 0` are the Legendre polynomials
+# The Jacobi polynomials with parameters $`0, 0` are the Legendre polynomials
 
-The Jacobi polynomial `Pₙ^{(0,0)}` is the Legendre polynomial `Pₙ`. Mathlib has the Legendre
-polynomials as the shifted Legendre polynomials `P*ₙ` on `[0, 1]`, with `Pₙ(x) = P*ₙ((1 - x)/2)`.
-This file proves `Pₙ^{(0,0)}(x) = P*ₙ((1 - x)/2)` as an identity of real polynomials, by comparing
-the Rodrigues formula of the Jacobi polynomials (`Polynomial.jacobi_rodrigues`) with Rodrigues'
-formula `(d/dx)ⁿ (x² - 1)ⁿ = 2ⁿ n! Pₙ(x)` (`Polynomial.iterate_derivative_X_sq_sub_one_pow`).
+The Jacobi polynomial $`P_n^{(0,0)}` is the Legendre polynomial $`P_n`. Mathlib has the Legendre
+polynomials as the shifted Legendre polynomials $`P^*_n` on $`[0, 1]`, with
+$`P_n(x) = P^*_n((1 - x)/2)`. This file proves $`P_n^{(0,0)}(x) = P^*_n((1 - x)/2)` as an identity
+of real polynomials, by comparing the Rodrigues formula of the Jacobi polynomials
+({name}`Polynomial.jacobi_rodrigues`) with Rodrigues' formula
+$`(d/dx)^n (x^2 - 1)^n = 2^n n! P_n(x)` ({name}`Polynomial.iterate_derivative_X_sq_sub_one_pow`).
 
 ## Main results
 
-* `Polynomial.jacobi_zero_zero_eq_shiftedLegendre_comp`: `Pₙ^{(0,0)} = P*ₙ((1 - X)/2)`.
-* `Polynomial.shiftedLegendre_map_eq_jacobi_comp`: `P*ₙ = Pₙ^{(0,0)}(1 - 2X)`.
-* `Polynomial.shiftedLegendre_succ_succ`: Bonnet's recurrence for the shifted Legendre
-  polynomials, `(n + 2) P*ₙ₊₂ = (2n + 3) (1 - 2X) P*ₙ₊₁ - (n + 1) P*ₙ`, from the three-term
-  recurrence of the Jacobi polynomials.
-* `TauCeti.legP_succ_succ`: Bonnet's recurrence for the Legendre polynomials
-  `Pₙ(z) = P*ₙ((1 - z)/2)` at `z` in a field in which `2 ≠ 0`.
-* `TauCeti.shiftedLegendre_christoffelDarboux`: the weighted kernel identity for the shifted
-  Legendre polynomials, evaluated in any commutative ring.
-* `TauCeti.shiftedLegendre_christoffelDarboux_confluent`: the diagonal identity in Wronskian form.
-* `Complex.ofReal_legP`: at a real argument the complex Legendre polynomial is the real
-  polynomial evaluation coerced to `ℂ`.
+* {forward}`Polynomial.jacobi_zero_zero_eq_shiftedLegendre_comp`: $`P_n^{(0,0)} = P^*_n((1 - X)/2)`.
+* {forward}`Polynomial.shiftedLegendre_map_eq_jacobi_comp`: $`P^*_n = P_n^{(0,0)}(1 - 2X)`.
+* {forward}`Polynomial.shiftedLegendre_succ_succ`: Bonnet's recurrence for the shifted Legendre
+  polynomials, $`(n + 2) P^*_{n+2} = (2n + 3) (1 - 2X) P^*_{n+1} - (n + 1) P^*_n`, from the
+  three-term recurrence of the Jacobi polynomials.
+* {forward}`TauCeti.legP_succ_succ`: Bonnet's recurrence for the Legendre polynomials
+  $`P_n(z) = P^*_n((1 - z)/2)` at $`z` in a field in which $`2 \ne 0`.
+* {forward}`TauCeti.shiftedLegendre_christoffelDarboux`: the weighted kernel identity for the
+  shifted Legendre polynomials, evaluated in any commutative ring.
+* {forward}`TauCeti.shiftedLegendre_christoffelDarboux_confluent`: the diagonal identity in
+  Wronskian form.
+* {forward}`Complex.ofReal_legP`: at a real argument the complex Legendre polynomial is the real
+  polynomial evaluation coerced to $`\mathbb{C}`.
 
 ## References
 
@@ -52,9 +57,9 @@ open scoped Nat
 
 namespace Polynomial
 
-/-- **Legendre polynomials as Jacobi polynomials.** The Jacobi polynomial `Pₙ^{(0,0)}` is the
-Legendre polynomial `Pₙ(x) = P*ₙ((1 - x)/2)`, where `P*ₙ` is Mathlib's shifted Legendre polynomial
-on `[0, 1]`. -/
+/-- *Legendre polynomials as Jacobi polynomials.* The Jacobi polynomial $`P_n^{(0,0)}` is the
+Legendre polynomial $`P_n(x) = P^*_n((1 - x)/2)`, where $`P^*_n` is Mathlib's shifted Legendre
+polynomial on $`[0, 1]`. -/
 theorem jacobi_zero_zero_eq_shiftedLegendre_comp (n : ℕ) :
     jacobi (0 : ℝ) 0 n =
       ((shiftedLegendre n).map (Int.castRingHom ℝ)).comp (C (1 / 2) * (1 - X)) := by
@@ -79,8 +84,8 @@ theorem jacobi_zero_zero_eq_shiftedLegendre_comp (n : ℕ) :
   field_simp
   linear_combination P.eval x * h1
 
-/-- The shifted Legendre polynomial is the Jacobi polynomial with parameters `0, 0`,
-composed with `1 - 2X`. -/
+/-- The shifted Legendre polynomial is the Jacobi polynomial with parameters $`0, 0`,
+composed with $`1 - 2X`. -/
 theorem shiftedLegendre_map_eq_jacobi_comp (n : ℕ) :
     (shiftedLegendre n).map (Int.castRingHom ℝ) =
       (jacobi (0 : ℝ) 0 n).comp (1 - 2 * X) := by
@@ -92,9 +97,9 @@ theorem shiftedLegendre_map_eq_jacobi_comp (n : ℕ) :
     norm_num
   rw [hcomp, comp_X]
 
-/-- **Bonnet's recurrence** for the shifted Legendre polynomials
-(DLMF 18.9.1, 18.9.2 at `α = β = 0`, in the variable `(1 - x)/2`):
-`(n + 2) P*ₙ₊₂ = (2n + 3) (1 - 2X) P*ₙ₊₁ - (n + 1) P*ₙ`. -/
+/-- *Bonnet's recurrence* for the shifted Legendre polynomials
+(DLMF 18.9.1, 18.9.2 at $`\alpha = \beta = 0`, in the variable $`(1 - x)/2`):
+$`(n + 2) P^*_{n+2} = (2n + 3) (1 - 2X) P^*_{n+1} - (n + 1) P^*_n`. -/
 theorem shiftedLegendre_succ_succ (n : ℕ) :
     ((n : ℤ[X]) + 2) * shiftedLegendre (n + 2) =
       (2 * (n : ℤ[X]) + 3) * (1 - 2 * X) * shiftedLegendre (n + 1) -
@@ -144,8 +149,8 @@ theorem shiftedLegendre_eval₂_succ_succ {R : Type*} [Ring R] (n : ℕ) (u : R)
   simp only [map_mul, map_sub, map_add, map_natCast, map_ofNat, map_one] at h
   simpa only [eval₂RingHom'_apply, eval₂_X] using h
 
-/-- **Bonnet's recurrence** for the Legendre polynomials `Pₙ(z) = P*ₙ((1 - z)/2)` at `z` in a
-field in which `2 ≠ 0`: `(n + 2) Pₙ₊₂(z) = (2n + 3) z Pₙ₊₁(z) - (n + 1) Pₙ(z)`. -/
+/-- *Bonnet's recurrence* for the Legendre polynomials $`P_n(z) = P^*_n((1 - z)/2)` at {lean}`z` in
+a field in which $`2 \ne 0`: $`(n + 2) P_{n+2}(z) = (2n + 3) z P_{n+1}(z) - (n + 1) P_n(z)`. -/
 theorem legP_succ_succ {K : Type*} [Field K] [NeZero (2 : K)] (n : ℕ) (z : K) :
     ((n : K) + 2) * ((shiftedLegendre (n + 2)).map (Int.castRingHom K)).eval ((1 - z) / 2) =
       (2 * n + 3) * z * ((shiftedLegendre (n + 1)).map (Int.castRingHom K)).eval ((1 - z) / 2) -
@@ -155,9 +160,10 @@ theorem legP_succ_succ {K : Type*} [Field K] [NeZero (2 : K)] (n : ℕ) (z : K) 
   rw [mul_div_cancel₀ (1 - z) (NeZero.ne (2 : K)), sub_sub_cancel] at h
   simpa only [eval₂_eq_eval_map] using h
 
-/-- **The Christoffel–Darboux formula** for the shifted Legendre polynomials, evaluated in any
-commutative ring: with `P*ₖ` Mathlib's `shiftedLegendre k`,
-`2 (v − u) ∑_{k ≤ n} (2k + 1) P*ₖ(u) P*ₖ(v) = (n + 1)(P*ₙ₊₁(u) P*ₙ(v) − P*ₙ(u) P*ₙ₊₁(v))`. -/
+/-- *The Christoffel–Darboux formula* for the shifted Legendre polynomials, evaluated in any
+commutative ring: with $`P^*_k` Mathlib's {forward_lean}`shiftedLegendre k`,
+$`2 (v - u) \sum_{k \le n} (2k + 1) P^*_k(u) P^*_k(v) = (n + 1)(P^*_{n+1}(u) P^*_n(v) - P^*_n(u) P^*_{n+1}(v))`.
+-/
 theorem shiftedLegendre_christoffelDarboux {R : Type*} [CommRing R] (n : ℕ) (u v : R) :
     2 * (v - u) * ∑ k ∈ Finset.range (n + 1),
         (2 * k + 1 : R) * ((shiftedLegendre k).map (Int.castRingHom R)).eval u *
@@ -185,8 +191,8 @@ theorem shiftedLegendre_christoffelDarboux {R : Type*} [CommRing R] (n : ℕ) (u
   simp_rw [mul_assoc (-2 : R), ← Finset.mul_sum] at h
   linear_combination h
 
-/-- **The confluent Christoffel–Darboux formula** for the shifted Legendre polynomials, as an
-identity in `ℤ[X]`: `2 ∑_{k ≤ n} (2k + 1) P*ₖ² = (n + 1) W(P*ₙ₊₁, P*ₙ)`. -/
+/-- *The confluent Christoffel–Darboux formula* for the shifted Legendre polynomials, as an identity
+in $`\mathbb{Z}[X]`: $`2 \sum_{k \le n} (2k + 1) (P^*_k)^2 = (n + 1) W(P^*_{n+1}, P^*_n)`. -/
 theorem shiftedLegendre_christoffelDarboux_confluent (n : ℕ) :
     2 * ∑ k ∈ Finset.range (n + 1), (2 * k + 1 : ℤ[X]) * shiftedLegendre k ^ 2 =
       (n + 1 : ℤ[X]) * wronskian (shiftedLegendre (n + 1)) (shiftedLegendre n) := by

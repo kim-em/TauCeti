@@ -9,11 +9,13 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
+set_option doc.verso true
+
 /-!
 # The first sine moment of a harmonic oscillator
 
-The integral of `sin θ * g θ` over `[0, π]` for a solution of `g'' = -ν² g` reduces to
-endpoint values after multiplication by `1 - ν²`. It gives the first moment in the
+The integral of $`\sin \theta \cdot g(\theta)` over $`[0, \pi]` for a solution of $`g'' = -\nu^2 g`
+reduces to endpoint values after multiplication by $`1 - \nu^2`. It gives the first moment in the
 sine-power recurrence and evaluates Fourier coefficients of the absolute value of sine.
 -/
 
@@ -24,7 +26,8 @@ open scoped Real
 
 namespace Complex
 
-/-- The first moment: `(1 - ν²) ∫₀^π sin θ g(θ) dθ = g(π) + g(0)` for `g'' = -ν² g`. -/
+/-- The first moment: $`(1 - \nu^2) \int_0^\pi \sin\theta \, g(\theta) \, d\theta = g(\pi) + g(0)`
+for $`g'' = -\nu^2 g`. -/
 theorem one_sub_sq_mul_integral_sin_mul (ν : ℂ) {g g₁ : ℝ → ℂ}
     (hg : ∀ θ, HasDerivAt g (g₁ θ) θ) (hg₁ : ∀ θ, HasDerivAt g₁ (-ν ^ 2 * g θ) θ) :
     (1 - ν ^ 2) * ∫ θ in (0 : ℝ)..π, (Real.sin θ : ℂ) * g θ = g π + g 0 := by

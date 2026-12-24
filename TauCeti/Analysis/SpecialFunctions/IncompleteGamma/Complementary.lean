@@ -8,39 +8,47 @@ module
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Lower
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Upper
 import TauCeti.Analysis.Complex.RealIdentity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complementary relation of the incomplete Gamma functions
 
-For `z` in the slit plane and `a ∉ −ℕ`, the lower and upper incomplete Gamma functions add up to
-Euler's Gamma function, `γ(a, z) + Γ(a, z) = Γ(a)` (DLMF 8.2.3). In the regularized form
-`Q(a, z) = Γ(a, z) / Γ(a)` it holds for every `a`. The derivative and the differential equation
-of `γ(a, ·)` on the slit plane follow from those of `Γ(a, ·)`.
+For $`z` in the slit plane and $`a \notin -\mathbb{N}`, the lower and upper incomplete Gamma
+functions add up to Euler's Gamma function, $`\gamma(a, z) + \Gamma(a, z) = \Gamma(a)` (DLMF 8.2.3).
+In the regularized form $`Q(a, z) = \Gamma(a, z) / \Gamma(a)` it holds for every $`a`. The
+derivative and the differential equation of $`\gamma(a, \cdot)` on the slit plane follow from those
+of $`\Gamma(a, \cdot)`.
 
 ## Main results
 
-* `Complex.regularizedGammaQ_eq_upperIncompleteGamma_div`: `Q(a, z) = Γ(a, z)/Γ(a)` for every
-  `a`, with Mathlib's entire reciprocal of `Γ` (DLMF 8.2.4–8.2.5);
-* `Complex.upperIncompleteGamma_add_lowerIncompleteGamma`: `Γ(a, z) + γ(a, z) = Γ(a)` for
-  `a ∉ −ℕ` (DLMF 8.2.3);
-* `Complex.hasDerivAt_lowerIncompleteGamma`, `Complex.deriv_lowerIncompleteGamma`:
-  `∂γ(a, z)/∂z = z^{a−1} e^{−z}` on the slit plane for `a ∉ −ℕ` (DLMF 8.8.13);
-* `Complex.lowerIncompleteGamma_ode`: DLMF 8.2.12 for `γ(a, ·)`.
+* {forward}`Complex.regularizedGammaQ_eq_upperIncompleteGamma_div`:
+  $`Q(a, z) = \Gamma(a, z)/\Gamma(a)` for every $`a`, with Mathlib's entire reciprocal of $`\Gamma`
+  (DLMF 8.2.4–8.2.5);
+* {forward}`Complex.upperIncompleteGamma_add_lowerIncompleteGamma`:
+  $`\Gamma(a, z) + \gamma(a, z) = \Gamma(a)` for $`a \notin -\mathbb{N}` (DLMF 8.2.3);
+* {forward}`Complex.hasDerivAt_lowerIncompleteGamma`, {forward}`Complex.deriv_lowerIncompleteGamma`:
+  $`\partial\gamma(a, z)/\partial z = z^{a-1} e^{-z}` on the slit plane for $`a \notin -\mathbb{N}`
+  (DLMF 8.8.13);
+* {forward}`Complex.lowerIncompleteGamma_ode`: DLMF 8.2.12 for $`\gamma(a, \cdot)`.
 
 ## Implementation notes
 
-For `0 < Re a` and `x ≥ 0`, Tau Ceti's `Complex.partialGamma_add_upperIncompleteGamma` splits
-Euler's integral into Mathlib's `Complex.partialGamma a x`, which is `γ(a, x)` by
-`Complex.lowerIncompleteGamma_ofReal_eq_partialGamma`, and the tail `Γ(a, x)`. Both sides being
-holomorphic on the slit plane (`Complex.analyticOnNhd_upperIncompleteGamma`,
-`Complex.analyticOnNhd_lowerIncompleteGamma`), the relation extends from the positive axis to the
-slit plane by `AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq`. It then extends to every `a` in
-the form `Q(a, z) = Γ(a)⁻¹ Γ(a, z)` by the identity theorem in `a`, both sides being entire.
-The derivative and the differential equation of `γ(a, ·)` are those of `Γ(a) − Γ(a, ·)`.
+For $`0 < \operatorname{Re} a` and $`x \ge 0`, Tau Ceti's
+{name}`Complex.partialGamma_add_upperIncompleteGamma` splits Euler's integral into Mathlib's
+{forward_lean}`Complex.partialGamma a x`, which is $`\gamma(a, x)` by
+{name}`Complex.lowerIncompleteGamma_ofReal_eq_partialGamma`, and the tail $`\Gamma(a, x)`. Both
+sides being holomorphic on the slit plane ({name}`Complex.analyticOnNhd_upperIncompleteGamma`,
+{name}`Complex.analyticOnNhd_lowerIncompleteGamma`), the relation extends from the positive axis to
+the slit plane by {name}`AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq`. It then extends to every
+$`a` in the form $`Q(a, z) = \Gamma(a)^{-1} \Gamma(a, z)` by the identity theorem in $`a`, both
+sides being entire. The derivative and the differential equation of $`\gamma(a, \cdot)` are those of
+$`\Gamma(a) - \Gamma(a, \cdot)`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §§8.2, 8.8, <https://dlmf.nist.gov/8.2>.
+* NIST Digital Library of Mathematical Functions, §§8.2, 8.8, {url}`https://dlmf.nist.gov/8.2`.
 
 The proofs are new; the statements follow DLMF.
 -/
@@ -54,8 +62,9 @@ open scoped Topology
 
 namespace Complex
 
-/-- **DLMF 8.2.4–8.2.5**: `Q(a, z) = Γ(a, z) / Γ(a)` on the slit plane, for every `a`. At
-`a ∈ −ℕ` both sides vanish: `Γ(a)⁻¹` is Mathlib's entire reciprocal. -/
+/-- *DLMF 8.2.4–8.2.5*: $`Q(a, z) = \Gamma(a, z) / \Gamma(a)` on the slit plane, for every
+{lean}`a`. At $`a \in -\mathbb{N}` both sides vanish: $`\Gamma(a)^{-1}` is Mathlib's entire
+reciprocal. -/
 theorem regularizedGammaQ_eq_upperIncompleteGamma_div (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     regularizedGammaQ a z = upperIncompleteGamma a z / Gamma a := by
   -- for `0 < Re a`, the relation `Γ(a, z) + γ(a, z) = Γ(a)` holds on the positive axis, hence on
@@ -84,7 +93,8 @@ theorem regularizedGammaQ_eq_upperIncompleteGamma_div (a : ℂ) {z : ℂ} (hz : 
   rw [regularizedGammaQ_def, eq_div_iff hG]
   linear_combination -h
 
-/-- **DLMF 8.2.3**: `Γ(a, z) + γ(a, z) = Γ(a)` on the slit plane, for `a ∉ −ℕ`. -/
+/-- *DLMF 8.2.3*: $`\Gamma(a, z) + \gamma(a, z) = \Gamma(a)` on the slit plane, for
+$`a \notin -\mathbb{N}`. -/
 theorem upperIncompleteGamma_add_lowerIncompleteGamma {a z : ℂ} (ha : ∀ n : ℕ, a ≠ -n)
     (hz : z ∈ slitPlane) :
     upperIncompleteGamma a z + lowerIncompleteGamma a z = Gamma a := by
@@ -93,7 +103,8 @@ theorem upperIncompleteGamma_add_lowerIncompleteGamma {a z : ℂ} (ha : ∀ n : 
   rw [← h, lowerIncompleteGamma_def]
   ring
 
-/-- Near a point of the slit plane, `γ(a, ·) = Γ(a) − Γ(a, ·)` for `a ∉ −ℕ`. -/
+/-- Near a point of the slit plane, $`\gamma(a, \cdot) = \Gamma(a) - \Gamma(a, \cdot)` for
+$`a \notin -\mathbb{N}`. -/
 private theorem lowerIncompleteGamma_eventuallyEq {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     lowerIncompleteGamma a =ᶠ[𝓝 z] fun w => Gamma a - upperIncompleteGamma a w :=
@@ -101,24 +112,25 @@ private theorem lowerIncompleteGamma_eventuallyEq {a : ℂ} (ha : ∀ n : ℕ, a
     rw [← upperIncompleteGamma_add_lowerIncompleteGamma ha hw]
     ring
 
-/-- **DLMF 8.8.13** for `γ`: on the slit plane, `γ(a, ·)` has derivative `z^{a−1} e^{−z}` for
-`a ∉ −ℕ`. -/
+/-- *DLMF 8.8.13* for $`\gamma`: on the slit plane, $`\gamma(a, \cdot)` has derivative
+$`z^{a-1} e^{-z}` for $`a \notin -\mathbb{N}`. -/
 theorem hasDerivAt_lowerIncompleteGamma (a : ℂ) (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (lowerIncompleteGamma a) (z ^ (a - 1) * cexp (-z)) z := by
   simpa using ((hasDerivAt_upperIncompleteGamma hz a).const_sub (Gamma a)).congr_of_eventuallyEq
     (lowerIncompleteGamma_eventuallyEq ha hz)
 
-/-- **DLMF 8.8.13** for `γ` and `deriv`: on the slit plane, `∂γ(a, z)/∂z = z^{a−1} e^{−z}` for
-`a ∉ −ℕ`. -/
+/-- *DLMF 8.8.13* for $`\gamma` and {name}`deriv`: on the slit plane,
+$`\partial\gamma(a, z)/\partial z = z^{a-1} e^{-z}` for $`a \notin -\mathbb{N}`. -/
 @[simp]
 theorem deriv_lowerIncompleteGamma (a : ℂ) (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ}
     (hz : z ∈ slitPlane) :
     deriv (lowerIncompleteGamma a) z = z ^ (a - 1) * cexp (-z) :=
   (hasDerivAt_lowerIncompleteGamma a ha hz).deriv
 
-/-- **DLMF 8.2.12** for `γ`: on the slit plane, `w = γ(a, ·)` satisfies
-`w'' + (1 + (1 − a)/z) w' = 0`. At `a ∈ −ℕ`, `γ(a, ·)` is Mathlib's junk value `0`. -/
+/-- *DLMF 8.2.12* for $`\gamma`: on the slit plane, $`w = \gamma(a, \cdot)` satisfies
+$`w'' + (1 + (1 - a)/z) w' = 0`. At $`a \in -\mathbb{N}`, $`\gamma(a, \cdot)` is Mathlib's junk
+value $`0`. -/
 theorem lowerIncompleteGamma_ode (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv (deriv (lowerIncompleteGamma a)) z +
       (1 + (1 - a) / z) * deriv (lowerIncompleteGamma a) z = 0 := by

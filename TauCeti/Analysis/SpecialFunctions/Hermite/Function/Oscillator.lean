@@ -8,46 +8,57 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Ladder
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.Deriv.CompMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic-oscillator eigen-equation for the Hermite functions
 
-This file proves the **oscillator identity**: the Hermite functions `ψₙ` (`TauCeti.hermiteFunction`,
-`ψₙ(x) = Hₙ(x√2) exp(-x²/2) / √(n!√π)`) are the eigenfunctions of the quantum harmonic oscillator,
+This file proves the *oscillator identity*: the Hermite functions $`\psi_n`
+({name}`TauCeti.hermiteFunction`, $`\psi_n(x) = H_n(x\sqrt{2}) \exp(-x^2/2) / \sqrt{n!\sqrt{\pi}}`)
+are the eigenfunctions of the quantum harmonic oscillator,
 
-`-ψₙ'' + x²·ψₙ = (2n+1)·ψₙ`.
+$`-\psi_n'' + x^2\cdot\psi_n = (2n+1)\cdot\psi_n`.
 
 The whole argument stays at the pointwise level and is built directly on the creation and
-annihilation identities proved in `TauCeti.Analysis.SpecialFunctions.Hermite.Function.Ladder`:
+annihilation identities proved in
+{module}`TauCeti.Analysis.SpecialFunctions.Hermite.Function.Ladder`:
 
-* `TauCeti.mul_sub_deriv_hermiteFunction` — `x·ψₙ - ψₙ' = √(2(n+1))·ψ_{n+1}` (creation);
-* `TauCeti.mul_add_deriv_hermiteFunction` — `x·ψₙ + ψₙ' = √(2n)·ψ_{n-1}` (annihilation).
+* {name}`TauCeti.mul_sub_deriv_hermiteFunction` —
+  $`x\cdot\psi_n - \psi_n' = \sqrt{2(n+1)}\cdot\psi_{n+1}` (creation);
+* {name}`TauCeti.mul_add_deriv_hermiteFunction` —
+  $`x\cdot\psi_n + \psi_n' = \sqrt{2n}\cdot\psi_{n-1}` (annihilation).
 
-Writing `c = √(2(n+1))`, the creation identity gives `ψₙ' = x·ψₙ - c·ψ_{n+1}`, so differentiating
-once more (product rule) and eliminating `ψ_{n+1}'` through the annihilation identity at index
-`n+1` (`x·ψ_{n+1} + ψ_{n+1}' = c·ψₙ`, since `√(2(n+1))` is again `c`) collapses every neighbouring
-mode, using only `c² = 2(n+1)`:
+Writing $`c = \sqrt{2(n+1)}`, the creation identity gives
+$`\psi_n' = x\cdot\psi_n - c\cdot\psi_{n+1}`, so differentiating once more (product rule) and
+eliminating $`\psi_{n+1}'` through the annihilation identity at index $`n+1`
+($`x\cdot\psi_{n+1} + \psi_{n+1}' = c\cdot\psi_n`, since $`\sqrt{2(n+1)}` is again $`c`) collapses
+every neighbouring mode, using only $`c^2 = 2(n+1)`:
 
-`ψₙ'' = ψₙ + x·ψₙ' - c·ψ_{n+1}' = x²·ψₙ - (2n+1)·ψₙ`.
+$`\psi_n'' = \psi_n + x\cdot\psi_n' - c\cdot\psi_{n+1}' = x^2\cdot\psi_n - (2n+1)\cdot\psi_n`.
 
-The main results are the closed form of the second derivative, `TauCeti.deriv_deriv_hermiteFunction`
-(`ψₙ'' = (x² - (2n+1))·ψₙ`), and the eigen-equation `TauCeti.hermiteFunction_oscillator` in the form
-`-ψₙ'' + x²·ψₙ = (2n+1)·ψₙ`.
+The main results are the closed form of the second derivative,
+{forward}`TauCeti.deriv_deriv_hermiteFunction` ($`\psi_n'' = (x^2 - (2n+1))\cdot\psi_n`), and the
+eigen-equation {forward}`TauCeti.hermiteFunction_oscillator` in the form
+$`-\psi_n'' + x^2\cdot\psi_n = (2n+1)\cdot\psi_n`.
 
-Dilating, `g(x) = ψₙ(c x)` solves `-g'' + ω² x² g = ω (2n+1) g` with `ω = c²`
-(`TauCeti.hermiteFunction_comp_mul_oscillator`). For `c ≠ 0` the dilated Hermite functions are
-nonzero and square-integrable, so they are eigenfunctions of the harmonic oscillator of frequency
-`ω`; for `c = 0` the identity holds trivially for the constant `ψₙ(0)`.
+Dilating, $`g(x) = \psi_n(c x)` solves $`-g'' + \omega^2 x^2 g = \omega (2n+1) g` with
+$`\omega = c^2` ({forward}`TauCeti.hermiteFunction_comp_mul_oscillator`). For $`c \ne 0` the dilated
+Hermite functions are nonzero and square-integrable, so they are eigenfunctions of the harmonic
+oscillator of frequency $`\omega`; for $`c = 0` the identity holds trivially for the constant
+$`\psi_n(0)`.
 
-Dividing by `s` instead, `t ↦ ψₖ(t / s)` has derivative `ψₖ'(t / s) / s`
-(`TauCeti.hasDerivAt_hermiteFunction_div`), and that derivative has derivative
-`-(1 + ε(t)) ψₖ(t / s)` with `ε(t) = (2k + 1) / s² - 1 - t² / s⁴`
-(`TauCeti.hasDerivAt_deriv_hermiteFunction_div`, the rescaled Hermite equation, valid for every `s`
-including `s = 0`). These are the forms used to compare `ψₖ(t / s)` with trigonometric functions.
+Dividing by $`s` instead, $`t \mapsto \psi_k(t / s)` has derivative $`\psi_k'(t / s) / s`
+({forward}`TauCeti.hasDerivAt_hermiteFunction_div`), and that derivative has derivative
+$`-(1 + \varepsilon(t)) \psi_k(t / s)` with $`\varepsilon(t) = (2k + 1) / s^2 - 1 - t^2 / s^4`
+({forward}`TauCeti.hasDerivAt_deriv_hermiteFunction_div`, the rescaled Hermite equation, valid for
+every $`s` including $`s = 0`). These are the forms used to compare $`\psi_k(t / s)` with
+trigonometric functions.
 
-No case split on `n` is needed: the neighbour that would require the Nat-clamped index `n-1` never
-enters, because the derivation uses the creation identity at `n` and the annihilation identity at
-`n+1`, whose lower index `(n+1)-1 = n` is exact.
+No case split on $`n` is needed: the neighbour that would require the Nat-clamped index $`n-1` never
+enters, because the derivation uses the creation identity at $`n` and the annihilation identity at
+$`n+1`, whose lower index $`(n+1)-1 = n` is exact.
 -/
 
 public section
@@ -56,9 +67,9 @@ namespace TauCeti
 
 open Polynomial
 
-/-- **Second derivative of the Hermite function** (the derivative form). The Hermite function `ψₙ`
-solves `ψₙ'' = (x² - (2n+1))·ψₙ`; this states that the derivative of `ψₙ'` at `x` equals
-`(x² - (2n+1))·ψₙ(x)`. -/
+/-- *Second derivative of the Hermite function* (the derivative form). The Hermite function
+$`\psi_n` solves $`\psi_n'' = (x^2 - (2n+1))\cdot\psi_n`; this states that the derivative of
+$`\psi_n'` at {lean}`x` equals $`(x^2 - (2n+1))\cdot\psi_n(x)`. -/
 theorem hasDerivAt_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     HasDerivAt (deriv (hermiteFunction n))
       ((x ^ 2 - (2 * n + 1)) * hermiteFunction n x) x := by
@@ -94,30 +105,30 @@ theorem hasDerivAt_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     rwa [hval] at hsub
   exact hP.congr_of_eventuallyEq (Filter.Eventually.of_forall hcre_fun)
 
-/-- **Second derivative of the Hermite function.** `ψₙ'' = (x² - (2n+1))·ψₙ`; the closed form
-behind the harmonic-oscillator eigen-equation. -/
+/-- *Second derivative of the Hermite function.* $`\psi_n'' = (x^2 - (2n+1))\cdot\psi_n`; the closed
+form behind the harmonic-oscillator eigen-equation. -/
 @[simp, grind =]
 theorem deriv_deriv_hermiteFunction (n : ℕ) (x : ℝ) :
     deriv (deriv (hermiteFunction n)) x = (x ^ 2 - (2 * n + 1)) * hermiteFunction n x :=
   (hasDerivAt_deriv_hermiteFunction n x).deriv
 
-/-- **The harmonic-oscillator eigen-equation.** The Hermite function `ψₙ` is an eigenfunction of the
-Schrödinger operator `-d²/dx² + x²` with eigenvalue `2n+1`:
+/-- *The harmonic-oscillator eigen-equation.* The Hermite function $`\psi_n` is an eigenfunction of
+the Schrödinger operator $`-d^2/dx^2 + x^2` with eigenvalue $`2n+1`:
 
-`-ψₙ'' + x²·ψₙ = (2n+1)·ψₙ`. -/
+$`-\psi_n'' + x^2\cdot\psi_n = (2n+1)\cdot\psi_n`. -/
 theorem hermiteFunction_oscillator (n : ℕ) (x : ℝ) :
     -deriv (deriv (hermiteFunction n)) x + x ^ 2 * hermiteFunction n x
       = (2 * n + 1) * hermiteFunction n x := by
   rw [deriv_deriv_hermiteFunction]
   ring
 
-/-- The oscillator eigen-equation phrased with `iteratedDeriv 2`. -/
+/-- The oscillator eigen-equation phrased with $`\operatorname{iteratedDeriv}(2)`. -/
 @[simp, grind =]
 theorem iteratedDeriv_two_hermiteFunction (n : ℕ) (x : ℝ) :
     iteratedDeriv 2 (hermiteFunction n) x = (x ^ 2 - (2 * n + 1)) * hermiteFunction n x := by
   rw [iteratedDeriv_succ, iteratedDeriv_one, deriv_deriv_hermiteFunction]
 
-/-- The second derivative of the dilated Hermite function `x ↦ ψₙ(c x)`. -/
+/-- The second derivative of the dilated Hermite function $`x \mapsto \psi_n(c x)`. -/
 theorem deriv_deriv_hermiteFunction_comp_mul (n : ℕ) (c x : ℝ) :
     deriv (deriv fun y ↦ hermiteFunction n (c * y)) x =
       c ^ 2 * ((c * x) ^ 2 - (2 * n + 1)) * hermiteFunction n (c * x) := by
@@ -129,13 +140,13 @@ theorem deriv_deriv_hermiteFunction_comp_mul (n : ℕ) (c x : ℝ) :
   rw [deriv_comp_mul_left, smul_eq_mul, deriv_deriv_hermiteFunction]
   ring
 
-/-- **The harmonic-oscillator eigen-equation at frequency `ω = c²`.** The dilated Hermite function
-`g(x) = ψₙ(c x)` satisfies
+/-- *The harmonic-oscillator eigen-equation at frequency $`\omega = c^2`.* The dilated Hermite
+function $`g(x) = \psi_n(c x)` satisfies
 
-`-g'' + ω² x² g = ω (2n+1) g`.
+$`-g'' + \omega^2 x^2 g = \omega (2n+1) g`.
 
-For `c ≠ 0` it is a nonzero square-integrable eigenfunction of `-d²/dx² + ω² x²` with eigenvalue
-`ω (2n+1)`. -/
+For $`c \ne 0` it is a nonzero square-integrable eigenfunction of $`-d^2/dx^2 + \omega^2 x^2` with
+eigenvalue $`\omega (2n+1)`. -/
 theorem hermiteFunction_comp_mul_oscillator (n : ℕ) (c x : ℝ) :
     -deriv (deriv fun y ↦ hermiteFunction n (c * y)) x + (c ^ 2) ^ 2 * x ^ 2 *
         hermiteFunction n (c * x) =
@@ -143,8 +154,8 @@ theorem hermiteFunction_comp_mul_oscillator (n : ℕ) (c x : ℝ) :
   rw [deriv_deriv_hermiteFunction_comp_mul]
   ring
 
-/-- The **derivative of a rescaled Hermite function**: `t ↦ ψₖ(t / s)` has derivative
-`ψₖ'(t / s) / s`. -/
+/-- The *derivative of a rescaled Hermite function*: $`t \mapsto \psi_k(t / s)` has derivative
+$`\psi_k'(t / s) / s`. -/
 theorem hasDerivAt_hermiteFunction_div (k : ℕ) (s t : ℝ) :
     HasDerivAt (fun t ↦ hermiteFunction k (t / s)) (deriv (hermiteFunction k) (t / s) / s) t := by
   have hd : HasDerivAt (fun t : ℝ ↦ t / s) (1 / s) t := by
@@ -156,10 +167,10 @@ theorem hasDerivAt_hermiteFunction_div (k : ℕ) (s t : ℝ) :
   convert hc1 using 1
   ring
 
-/-- The **rescaled Hermite equation**: the derivative `t ↦ ψₖ'(t / s) / s` of the rescaled
-Hermite function has derivative `-(1 + ε(t)) ψₖ(t / s)` with
-`ε(t) = (2k + 1) / s² - 1 - t² / s⁴`. No `s ≠ 0` is needed: for `s = 0` (with `x / 0 = 0`)
-the function is `0` and so is the claimed derivative. -/
+/-- The *rescaled Hermite equation*: the derivative $`t \mapsto \psi_k'(t / s) / s` of the rescaled
+Hermite function has derivative $`-(1 + \varepsilon(t)) \psi_k(t / s)` with
+$`\varepsilon(t) = (2k + 1) / s^2 - 1 - t^2 / s^4`. No $`s \ne 0` is needed: for $`s = 0` (with
+$`x / 0 = 0`) the function is $`0` and so is the claimed derivative. -/
 theorem hasDerivAt_deriv_hermiteFunction_div (k : ℕ) (s t : ℝ) :
     HasDerivAt (fun t ↦ deriv (hermiteFunction k) (t / s) / s)
       (-(1 + ((2 * k + 1) / s ^ 2 - 1 - t ^ 2 / s ^ 4)) * hermiteFunction k (t / s)) t := by

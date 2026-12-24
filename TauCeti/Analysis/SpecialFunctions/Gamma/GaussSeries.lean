@@ -18,51 +18,59 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Digamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss' series for digamma
 
-The paired reciprocal series `∑' n, (1 / (n + 1) - 1 / (s + n))` converges absolutely at
-every complex point, and outside the nonpositive integers it equals `digamma s + γ`
-(`Complex.digamma_eq_gaussSeries`, and as a `HasSum` statement `Complex.hasSum_gaussSeries`).
-Pairing is essential: the two reciprocal series do not converge separately.
+The paired reciprocal series {forward_lean}`∑' n, (1 / (n + 1) - 1 / (s + n))` converges absolutely
+at every complex point, and outside the nonpositive integers it equals
+{forward_lean (ns := Real)}`digamma s + γ` ({forward}`Complex.digamma_eq_gaussSeries`, and as a
+{name}`HasSum` statement {forward}`Complex.hasSum_gaussSeries`). Pairing is essential: the two
+reciprocal series do not converge separately.
 
-The proof first identifies the sum on the positive real axis using the digamma recurrence
-and its explicit logarithmic asymptotic. Local uniform convergence extends the identity
-through the right half-plane by the identity theorem. Recurrences for the sum and digamma
-then extend it to every regular complex point. Telescoping the finite partial sums also yields
-the Euler–Gauss limit representation `log (s + N) - ∑_{k ≤ N} (s + k)⁻¹ → digamma s`
-(`Complex.tendsto_log_add_sub_sum_inv_add`).
+The proof first identifies the sum on the positive real axis using the digamma recurrence and its
+explicit logarithmic asymptotic. Local uniform convergence extends the identity through the right
+half-plane by the identity theorem. Recurrences for the sum and digamma then extend it to every
+regular complex point. Telescoping the finite partial sums also yields the Euler–Gauss limit
+representation $`\log(s + N) - \sum_{k \le N} (s + k)^{-1} \to \operatorname{digamma}(s)`
+({forward}`Complex.tendsto_log_add_sub_sum_inv_add`).
 
 The series converges uniformly on bounded sets, so on a pole-free disc it can be differentiated
 termwise. This gives Gauss' series for the derivative of digamma,
-`deriv digamma s = ∑ n, 1 / (s + n) ^ 2` at every regular point (`Complex.hasSum_deriv_digamma`),
-from which the series of the higher derivatives of digamma follow.
+$`\operatorname{deriv}(\operatorname{digamma})(s) = \sum_n 1 / (s + n)^2` at every regular point
+({forward}`Complex.hasSum_deriv_digamma`), from which the series of the higher derivatives of
+digamma follow.
 
-On the real axis, Gauss' series for the derivative is `ψ′(x) = ∑ₙ 1 / (x + n)²`
-(`Real.hasSum_deriv_digamma`), so `ψ′` decreases on `(0, ∞)` (`Real.antitoneOn_deriv_digamma`,
-adapted from `trigamma_le_of_le` in `DLMF/Gamma/Inequalities.lean` of
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF)).
-The difference of two instances of the series is
-`ψ(x) - ψ(y) = ∑ₙ (1 / (y + n) - 1 / (x + n))` (`Real.hasSum_digamma_sub_digamma`). Its terms
-show that the increments `ψ(x + c) - ψ(x)` with `c ≥ 0` decrease in `x > 0`
-(`Real.antitoneOn_digamma_add_sub_digamma`). Hence `ψ(x + 1) - ψ(x + a)`, for `a ≤ 1`, decreases
-in both `x` and `a` (`Real.digamma_add_one_sub_digamma_add_le`). At `x = k`, the quantity
-`2 (ψ(k + 1) - ψ(k + a))` is the digamma part of the `k`-th coefficient in the logarithmic
-connection formula for `₂F₁(a, a; 2a; z)` near `z = 1` (DLMF 15.8.10). That lemma bounds
-`ψ(k + 1) - ψ(k + a)` from above uniformly in `k ≥ 1` and `a ≥ a₀`, for any fixed `a₀ ∈ (0, 1]`.
-For `x ≥ 1` and `a ∈ [0, 1]` the difference lies in `[0, ψ(2) - ψ(1)] = [0, 1]`
-(`Real.abs_digamma_add_one_sub_digamma_add_le`).
-Since `ψ′` is positive and decreasing, digamma is Lipschitz on `[c, ∞)` with constant `ψ′(c)`
-(`Real.abs_digamma_sub_digamma_le`), which controls the same coefficient as `a` varies.
+On the real axis, Gauss' series for the derivative is $`\psi'(x) = \sum_n 1 / (x + n)^2`
+({forward}`Real.hasSum_deriv_digamma`), so $`\psi'` decreases on $`(0, \infty)`
+({forward}`Real.antitoneOn_deriv_digamma`, adapted from the source's trigamma comparison lemma in
+[DLMF/Gamma/Inequalities.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Inequalities.lean)
+of [lean-DLMF](https://github.com/bjbraams/lean-DLMF)). The difference of two instances of the
+series is $`\psi(x) - \psi(y) = \sum_n (1 / (y + n) - 1 / (x + n))`
+({forward}`Real.hasSum_digamma_sub_digamma`). Its terms show that the increments
+$`\psi(x + c) - \psi(x)` with $`c \ge 0` decrease in $`x > 0`
+({forward}`Real.antitoneOn_digamma_add_sub_digamma`). Hence $`\psi(x + 1) - \psi(x + a)`, for
+$`a \le 1`, decreases in both $`x` and $`a` ({forward}`Real.digamma_add_one_sub_digamma_add_le`). At
+$`x = k`, the quantity $`2 (\psi(k + 1) - \psi(k + a))` is the digamma part of the $`k`-th
+coefficient in the logarithmic connection formula for $`{}_2F_1(a, a; 2a; z)` near $`z = 1` (DLMF
+15.8.10). That lemma bounds $`\psi(k + 1) - \psi(k + a)` from above uniformly in $`k \ge 1` and
+$`a \ge a_0`, for any fixed $`a_0 \in (0, 1]`. For $`x \ge 1` and $`a \in [0, 1]` the difference
+lies in $`[0, \psi(2) - \psi(1)] = [0, 1]` ({forward}`Real.abs_digamma_add_one_sub_digamma_add_le`).
+Since $`\psi'` is positive and decreasing, digamma is Lipschitz on $`[c, \infty)` with constant
+$`\psi'(c)` ({forward}`Real.abs_digamma_sub_digamma_le`), which controls the same coefficient as
+$`a` varies.
 
-Integrating the geometric series `(x - 1)⁻¹ = ∑ₙ x ^ (-(n + 1))` against `x⁻¹ - x ^ (-s)` over
-`1 < x` termwise turns Gauss' series into Gauss' integral
-`ψ(s) + γ = ∫_{x > 1} (x⁻¹ - x ^ (-s)) / (x - 1) dx` for `0 < re s`
-(`Complex.digamma_add_eulerMascheroniConstant_eq_integral`), which is DLMF 5.9.16 after the
-substitution `x ↦ 1 / x`. The termwise integration is justified by dominated convergence, with
-the bound `Complex.norm_inv_sub_cpow_neg_div_sub_one_le` on the integrand, which also gives its
-integrability `Complex.integrableOn_inv_sub_cpow_neg_div_sub_one`.
+Integrating the geometric series $`(x - 1)^{-1} = \sum_n x^{-(n + 1)}` against $`x^{-1} - x^{-s}`
+over $`1 < x` termwise turns Gauss' series into Gauss' integral
+$`\psi(s) + \gamma = \int_{x > 1} (x^{-1} - x^{-s}) / (x - 1) dx` for
+{forward_lean (ns := Complex)}`0 < re s`
+({forward}`Complex.digamma_add_eulerMascheroniConstant_eq_integral`), which is DLMF 5.9.16 after the
+substitution $`x \mapsto 1 / x`. The termwise integration is justified by dominated convergence,
+with the bound {forward}`Complex.norm_inv_sub_cpow_neg_div_sub_one_le` on the integrand, which also
+gives its integrability {forward}`Complex.integrableOn_inv_sub_cpow_neg_div_sub_one`.
 
 ## References
 
@@ -70,8 +78,8 @@ integrability `Complex.integrableOn_inv_sub_cpow_neg_div_sub_one`.
 * [NIST DLMF, equation 5.9.16](https://dlmf.nist.gov/5.9.E16).
 * [NIST DLMF, equation 5.15.1](https://dlmf.nist.gov/5.15.E1).
 * [NIST DLMF, equation 15.8.10](https://dlmf.nist.gov/15.8.E10).
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Theorem 1.2.5.
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Theorem 1.2.5.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.,
   Lemma 5.2.9, for the uniform bound on the connection coefficients.
 * T. Tao, [Mathlib PR #43556](https://github.com/leanprover-community/mathlib4/pull/43556),
   for the Gauss series theorem statements.
@@ -94,8 +102,8 @@ private theorem gaussTerm_eq {s : ℂ} {n : ℕ} (hsn : s + n ≠ 0) :
 private theorem norm_natCast_add_one (n : ℕ) : ‖(n : ℂ) + 1‖ = (n : ℝ) + 1 := by
   simpa only [Nat.cast_add, Nat.cast_one] using Complex.norm_natCast (n + 1)
 
-/-- Beyond `n ≥ 2R + 1`, the Gauss terms at points of norm at most `R` are bounded by
-`2 (R + 1) / n²`. -/
+/-- Beyond $`n \ge 2R + 1`, the Gauss terms at points of norm at most {lean}`R` are bounded by
+$`2 (R + 1) / n^2`. -/
 private theorem norm_gaussTerm_le {s : ℂ} {R : ℝ} (hs : ‖s‖ ≤ R) {n : ℕ}
     (hn : 2 * R + 1 ≤ n) : ‖gaussTerm s n‖ ≤ 2 * (R + 1) / (n : ℝ) ^ 2 := by
   have hR : 0 ≤ R := (norm_nonneg s).trans hs
@@ -295,7 +303,7 @@ private theorem digamma_eq_gaussSeries_regular {s : ℂ} (hs : ∀ m : ℕ, s �
   exact add_right_cancel h
 
 /-- The paired summands in Gauss' digamma series form an absolutely convergent complex series
-for every `s`. At a pole `s = -m`, the single term `1 / (s + m)` is `0` by convention. -/
+for every {lean}`s`. At a pole $`s = -m`, the single term $`1 / (s + m)` is $`0` by convention. -/
 theorem summable_gaussSeries (s : ℂ) :
     Summable (fun n : ℕ ↦ 1 / ((n : ℂ) + 1) - 1 / (s + n)) := summable_gaussTerm s
 
@@ -305,7 +313,8 @@ theorem digamma_eq_gaussSeries {s : ℂ} (hs : ∀ m : ℕ, s ≠ -(m : ℂ)) :
       ∑' n : ℕ, (1 / ((n : ℂ) + 1) - 1 / (s + n)) := by
   simpa only [gaussSeries, gaussTerm] using digamma_eq_gaussSeries_regular hs
 
-/-- Gauss' paired reciprocal series sums to `digamma s + γ` away from the poles of digamma. -/
+/-- Gauss' paired reciprocal series sums to {forward_lean}`digamma s + γ` away from the poles of
+digamma. -/
 theorem hasSum_gaussSeries {s : ℂ} (hs : ∀ m : ℕ, s ≠ -(m : ℂ)) :
     HasSum (fun n : ℕ ↦ 1 / ((n : ℂ) + 1) - 1 / (s + n))
       (digamma s + Real.eulerMascheroniConstant) := by
@@ -321,8 +330,8 @@ private theorem hasDerivAt_gaussTerm {s : ℂ} {n : ℕ} (hsn : s + n ≠ 0) :
     simp [gaussTerm]
   · ring
 
-/-- Gauss' series for the derivative of digamma: `ψ′(s) = ∑ₙ 1 / (s + n)²` away from the poles
-`s = 0, -1, -2, …`. -/
+/-- Gauss' series for the derivative of digamma: $`\psi'(s) = \sum_n 1 / (s + n)^2` away from the
+poles $`s = 0, -1, -2, \ldots`. -/
 theorem hasSum_deriv_digamma {s : ℂ} (hs : ∀ m : ℕ, s ≠ -(m : ℂ)) :
     HasSum (fun n : ℕ ↦ 1 / (s + n) ^ 2) (deriv digamma s) := by
   -- Differentiate Gauss' series termwise on a ball around `s` free of poles, where it converges
@@ -360,8 +369,9 @@ private theorem tendsto_log_add_natCast_sub_log (s : ℂ) :
   push_cast
   ring
 
-/-- Euler–Gauss limit representation of the digamma function: for every non-pole `s`
-(`∀ n : ℕ, s ≠ -n`), `log (s + N) - ∑_{k ≤ N} (s + k)⁻¹ → ψ(s)` as `N → ∞`. -/
+/-- Euler–Gauss limit representation of the digamma function: for every non-pole {lean}`s`
+({lean}`∀ n : ℕ, s ≠ -n`), $`\log (s + N) - \sum_{k \le N} (s + k)^{-1} \to \psi(s)` as
+$`N \to \infty`. -/
 theorem tendsto_log_add_sub_sum_inv_add {s : ℂ} (hs : ∀ n : ℕ, s ≠ -(n : ℂ)) :
     Tendsto (fun N : ℕ ↦ Complex.log (s + N) - ∑ k ∈ Finset.Icc 0 N, (s + k)⁻¹)
       atTop (𝓝 (digamma s)) := by
@@ -387,9 +397,9 @@ theorem tendsto_log_add_sub_sum_inv_add {s : ℂ} (hs : ∀ n : ℕ, s ≠ -(n :
     linear_combination -hg
   · simp
 
-/-- On `1 ≤ x`, the integrand `(x⁻¹ - x ^ (-s)) / (x - 1)` of Gauss' integral for digamma is
-at most `‖s - 1‖ (2 / m) x ^ (-1 - m / 2)` in norm, for every `0 < m ≤ 1` with `m ≤ re s`. At
-`x = 1` the integrand is `0 / 0 = 0` by convention. -/
+/-- On $`1 \le x`, the integrand $`(x^{-1} - x^{-s}) / (x - 1)` of Gauss' integral for digamma is at
+most $`\|s - 1\| (2 / m) x^{-1 - m / 2}` in norm, for every $`0 < m \le 1` with {lean}`m ≤ re s`. At
+$`x = 1` the integrand is $`0 / 0 = 0` by convention. -/
 theorem norm_inv_sub_cpow_neg_div_sub_one_le {s : ℂ} {m : ℝ} (hm : 0 < m) (hm1 : m ≤ 1)
     (hms : m ≤ s.re) {x : ℝ} (hx : 1 ≤ x) :
     ‖((x : ℂ)⁻¹ - (x : ℂ) ^ (-s)) / ((x : ℂ) - 1)‖ ≤ ‖s - 1‖ * (2 / m) * x ^ (-1 - m / 2) := by
@@ -425,8 +435,8 @@ theorem norm_inv_sub_cpow_neg_div_sub_one_le {s : ℂ} {m : ℝ} (hm : 0 < m) (h
           ring]
         ring
 
-/-- For `0 < re s`, the integrand `(x⁻¹ - x ^ (-s)) / (x - 1)` of Gauss' integral for digamma is
-integrable on `(1, ∞)`. -/
+/-- For {lean}`0 < re s`, the integrand $`(x^{-1} - x^{-s}) / (x - 1)` of Gauss' integral for
+digamma is integrable on $`(1, \infty)`. -/
 theorem integrableOn_inv_sub_cpow_neg_div_sub_one {s : ℂ} (hs : 0 < s.re) :
     IntegrableOn (fun x : ℝ ↦ ((x : ℂ)⁻¹ - (x : ℂ) ^ (-s)) / ((x : ℂ) - 1)) (Ioi 1) := by
   have hm : 0 < min 1 s.re := lt_min one_pos hs
@@ -436,8 +446,8 @@ theorem integrableOn_inv_sub_cpow_neg_div_sub_one {s : ℂ} (hs : 0 < s.re) :
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
   exact norm_inv_sub_cpow_neg_div_sub_one_le hm (min_le_left _ _) (min_le_right _ _) hx.le
 
-/-- Truncating the geometric series `(x - 1)⁻¹ = ∑ₙ x ^ (-(n + 1))` after `N` terms:
-`(1 - x⁻¹ ^ N) (x⁻¹ - x ^ (-s)) / (x - 1) = ∑_{n < N} (x ^ (-(n + 2)) - x ^ (-(s + n + 1)))`. -/
+/-- Truncating the geometric series $`(x - 1)^{-1} = \sum_n x^{-(n + 1)}` after {lean}`N` terms:
+$`(1 - {x^{-1}}^N) (x^{-1} - x^{-s}) / (x - 1) = \sum_{n < N} (x^{-(n + 2)} - x^{-(s + n + 1)})`. -/
 private theorem one_sub_inv_pow_mul_eq_sum {s : ℂ} {x : ℝ} (hx : 1 < x) (N : ℕ) :
     (1 - (x : ℂ)⁻¹ ^ N) * (((x : ℂ)⁻¹ - (x : ℂ) ^ (-s)) / ((x : ℂ) - 1)) =
       ∑ n ∈ Finset.range N, ((x : ℂ) ^ (-((n : ℂ) + 2)) - (x : ℂ) ^ (-(s + n + 1))) := by
@@ -455,9 +465,10 @@ private theorem one_sub_inv_pow_mul_eq_sum {s : ℂ} {x : ℝ} (hx : 1 < x) (N :
     field_simp
     ring
 
-/-- Gauss' integral for the digamma function: for `0 < re s`,
-`ψ(s) + γ = ∫_{x > 1} (x⁻¹ - x ^ (-s)) / (x - 1) dx`. The substitution `x ↦ 1 / x` turns it
-into the more familiar form `ψ(s) + γ = ∫₀¹ (1 - t ^ (s - 1)) / (1 - t) dt` of DLMF 5.9.16. -/
+/-- Gauss' integral for the digamma function: for {lean}`0 < re s`,
+$`\psi(s) + \gamma = \int_{x > 1} (x^{-1} - x^{-s}) / (x - 1) dx`. The substitution
+$`x \mapsto 1 / x` turns it into the more familiar form
+$`\psi(s) + \gamma = \int_0^1 (1 - t^{s - 1}) / (1 - t) dt` of DLMF 5.9.16. -/
 theorem digamma_add_eulerMascheroniConstant_eq_integral {s : ℂ} (hs : 0 < s.re) :
     digamma s + Real.eulerMascheroniConstant =
       ∫ x in Ioi (1 : ℝ), ((x : ℂ)⁻¹ - (x : ℂ) ^ (-s)) / ((x : ℂ) - 1) := by
@@ -509,7 +520,8 @@ end Complex
 namespace Real
 
 /-- Gauss' series for a difference of real digamma values:
-`ψ(x) - ψ(y) = ∑ₙ (1 / (y + n) - 1 / (x + n))` at regular real points `x` and `y`. -/
+$`\psi(x) - \psi(y) = \sum_n (1 / (y + n) - 1 / (x + n))` at regular real points {lean}`x` and
+{lean}`y`. -/
 theorem hasSum_digamma_sub_digamma {x y : ℝ} (hx : ∀ m : ℕ, x ≠ -(m : ℝ))
     (hy : ∀ m : ℕ, y ≠ -(m : ℝ)) :
     HasSum (fun n : ℕ ↦ 1 / (y + n) - 1 / (x + n)) (digamma x - digamma y) := by
@@ -527,8 +539,8 @@ theorem hasSum_digamma_sub_digamma {x y : ℝ} (hx : ∀ m : ℕ, x ≠ -(m : �
   · push_cast
     linear_combination hxs - hys
 
-/-- The increments of real digamma over intervals of a fixed length `c ≥ 0` decrease along the
-positive real axis: `x ↦ ψ(x + c) - ψ(x)` is antitone on `(0, ∞)`. -/
+/-- The increments of real digamma over intervals of a fixed length $`c \ge 0` decrease along the
+positive real axis: $`x \mapsto \psi(x + c) - \psi(x)` is antitone on $`(0, \infty)`. -/
 theorem antitoneOn_digamma_add_sub_digamma {c : ℝ} (hc : 0 ≤ c) :
     AntitoneOn (fun x ↦ digamma (x + c) - digamma x) (Ioi 0) := by
   intro x hx x' hx' hxx'
@@ -546,9 +558,10 @@ theorem antitoneOn_digamma_add_sub_digamma {c : ℝ} (hc : 0 ≤ c) :
   rw [add_right_comm x' c, add_right_comm x c, e (hxn.trans_le (by linarith)), e hxn]
   gcongr
 
-/-- The digamma difference `ψ(x + 1) - ψ(x + a)` decreases in both `x` and `a`: it can only drop
-when `(x, a)` increases to `(x', a')`, provided `x + a > 0` and `a ≤ 1`. In particular, for
-`1 ≤ x` and `b ≤ a` with `0 < b ≤ 1`, it is at most `ψ(2) - ψ(1 + b)`. -/
+/-- The digamma difference $`\psi(x + 1) - \psi(x + a)` decreases in both {lean}`x` and {lean}`a`:
+it can only drop when $`(x, a)` increases to $`(x', a')`, provided $`x + a > 0` and $`a \le 1`. In
+particular, for $`1 \le x` and $`b \le a` with $`0 < b \le 1`, it is at most
+$`\psi(2) - \psi(1 + b)`. -/
 theorem digamma_add_one_sub_digamma_add_le {x x' a a' : ℝ} (hxa : 0 < x + a) (ha : a ≤ 1)
     (hx : x ≤ x') (haa : a ≤ a') :
     digamma (x' + 1) - digamma (x' + a') ≤ digamma (x + 1) - digamma (x + a) := by
@@ -560,8 +573,9 @@ theorem digamma_add_one_sub_digamma_add_le {x x' a a' : ℝ} (hxa : 0 < x + a) (
   simp only [add_add_sub_cancel] at h₂
   linarith
 
-/-- For `1 ≤ x` and `0 ≤ a ≤ 1`, the digamma difference satisfies `|ψ(x + 1) - ψ(x + a)| ≤ 1`; in
-fact `0 ≤ ψ(x + 1) - ψ(x + a) ≤ ψ(2) - ψ(1) = 1`. -/
+/-- For $`1 \le x` and $`0 \le a \le 1`, the digamma difference satisfies
+$`|\psi(x + 1) - \psi(x + a)| \le 1`; in fact
+$`0 \le \psi(x + 1) - \psi(x + a) \le \psi(2) - \psi(1) = 1`. -/
 theorem abs_digamma_add_one_sub_digamma_add_le {a x : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1)
     (hx : 1 ≤ x) : |digamma (x + 1) - digamma (x + a)| ≤ 1 := by
   have hmono : digamma (x + a) ≤ digamma (x + 1) :=
@@ -573,8 +587,8 @@ theorem abs_digamma_add_one_sub_digamma_add_le {a x : ℝ} (ha₀ : 0 ≤ a) (ha
     rw [add_zero, digamma_apply_add_one (ne_neg_natCast_of_pos one_pos), div_one]
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-/-- Gauss' series for the derivative of real digamma: `ψ′(x) = ∑ₙ 1 / (x + n)²` at every regular
-real point `x`. -/
+/-- Gauss' series for the derivative of real digamma: $`\psi'(x) = \sum_n 1 / (x + n)^2` at every
+regular real point {lean}`x`. -/
 theorem hasSum_deriv_digamma {x : ℝ} (hx : ∀ m : ℕ, x ≠ -(m : ℝ)) :
     HasSum (fun n : ℕ ↦ 1 / (x + n) ^ 2) (deriv digamma x) := by
   have h := Complex.hasSum_deriv_digamma (s := x) fun m hm ↦ hx m (by exact_mod_cast hm)
@@ -585,8 +599,8 @@ theorem hasSum_deriv_digamma {x : ℝ} (hx : ∀ m : ℕ, x ≠ -(m : ℝ)) :
   push_cast
   exact h
 
-/-- The derivative of real digamma decreases along the positive real axis: `ψ′` is antitone on
-`(0, ∞)`. -/
+/-- The derivative of real digamma decreases along the positive real axis: $`\psi'` is antitone on
+$`(0, \infty)`. -/
 theorem antitoneOn_deriv_digamma : AntitoneOn (deriv digamma) (Ioi 0) := by
   intro x hx y hy hxy
   rw [mem_Ioi] at hx hy
@@ -594,8 +608,8 @@ theorem antitoneOn_deriv_digamma : AntitoneOn (deriv digamma) (Ioi 0) := by
     (hasSum_deriv_digamma (ne_neg_natCast_of_pos hx))
   gcongr
 
-/-- Real digamma is Lipschitz on `[c, ∞)`, for `c > 0`, with constant `ψ′(c)`:
-`|ψ(x) - ψ(y)| ≤ ψ′(c) |x - y|` whenever `c ≤ x` and `c ≤ y`. -/
+/-- Real digamma is Lipschitz on $`[c, \infty)`, for $`c > 0`, with constant $`\psi'(c)`:
+$`|\psi(x) - \psi(y)| \le \psi'(c) |x - y|` whenever $`c \le x` and $`c \le y`. -/
 theorem abs_digamma_sub_digamma_le {c x y : ℝ} (hc : 0 < c) (hx : c ≤ x) (hy : c ≤ y) :
     |digamma x - digamma y| ≤ deriv digamma c * |x - y| := by
   have h := Convex.norm_image_sub_le_of_norm_deriv_le (f := digamma) (s := Ici c)
@@ -606,7 +620,7 @@ theorem abs_digamma_sub_digamma_le {c x y : ℝ} (hc : 0 < c) (hx : c ≤ x) (hy
     (convex_Ici c) hy hx
   simpa only [norm_eq_abs] using h
 
-/-- On the positive real axis, the derivative of digamma satisfies `ψ′(x + 1) ≤ 1/x`. -/
+/-- On the positive real axis, the derivative of digamma satisfies $`\psi'(x + 1) \le 1/x`. -/
 theorem deriv_digamma_add_one_le {x : ℝ} (hx : 0 < x) :
     deriv digamma (x + 1) ≤ 1 / x := by
   rw [← (hasSum_deriv_digamma (ne_neg_natCast_of_pos (by linarith : 0 < x + 1))).tsum_eq]

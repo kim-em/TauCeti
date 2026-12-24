@@ -11,46 +11,52 @@ import Mathlib.Data.Nat.Choose.Cast
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial case of the Jacobi function
 
-At the spectral parameter `λ = i(2k + ρ)`, with `ρ = α + β + 1` and `k` a natural number, the
-first upper parameter `(ρ + iλ)/2` of the Gauss function in `Complex.jacobiFunction` is `-k`, so
-the series terminates. This file gives two forms of the Jacobi function at these parameters.
+At the spectral parameter $`\lambda = i(2k + \rho)`, with $`\rho = \alpha + \beta + 1` and $`k` a
+natural number, the first upper parameter $`(\rho + i\lambda)/2` of the Gauss function in
+{name}`Complex.jacobiFunction` is $`-k`, so the series terminates. This file gives two forms of the
+Jacobi function at these parameters.
 
 * The terminating Pfaff form
-  `φ_{i(2k+ρ)}^{(α,β)}(t) = (cosh² t)^k Γ(α + 1) 𝐅(-k, -k - β; α + 1; tanh² t)` holds for all
-  complex `α` and `β`; when `α + 1` is a pole of `Γ` both sides vanish.
-* When `α + 1` is not a pole of `Γ`, the Jacobi function is a Jacobi polynomial in `cosh 2t`:
+  $`\varphi_{i(2k+\rho)}^{(\alpha,\beta)}(t) = (\cosh^2 t)^k \Gamma(\alpha + 1) \mathbf{F}(-k, -k - \beta; \alpha + 1; \tanh^2 t)`
+  holds for all complex $`\alpha` and $`\beta`; when $`\alpha + 1` is a pole of $`\Gamma` both sides
+  vanish.
+* When $`\alpha + 1` is not a pole of $`\Gamma`, the Jacobi function is a Jacobi polynomial in
+  $`\cosh 2t`:
 
-  `φ_{±i(2k+ρ)}^{(α,β)}(t) = k! / (α + 1)_k · P_k^{(α,β)}(cosh 2t)`,
+  $`\varphi_{\pm i(2k+\rho)}^{(\alpha,\beta)}(t) = k! / (\alpha + 1)_k \cdot P_k^{(\alpha,\beta)}(\cosh 2t)`,
 
-  at either sign of the spectral parameter. At `λ = -i(2k + ρ)` the series need not terminate;
-  this case follows from evenness in the spectral parameter
-  (`Complex.jacobiFunction_neg_spectral`).
+  at either sign of the spectral parameter. At $`\lambda = -i(2k + \rho)` the series need not
+  terminate; this case follows from evenness in the spectral parameter
+  ({name}`Complex.jacobiFunction_neg_spectral`).
 
 ## Main results
 
-* `Complex.jacobiFunction_I_mul_eq_pow_mul_Gamma_mul_regularizedGaussHGFun`: the terminating
-  Pfaff form at `λ = i(2k + ρ)`, for all complex `α` and `β`.
-* `Complex.jacobiFunction_eq_jacobi`: if `α + 1` is not a pole of `Γ`, then
-  `φ_{i(2k+ρ)}(t) = k! / (α + 1)_k · P_k^{(α,β)}(cosh 2t)`.
-* `Complex.jacobiFunction_neg_eq_jacobi`: if `α + 1` is not a pole of `Γ`, the same at
-  `λ = -i(2k + ρ)`.
+* {forward}`Complex.jacobiFunction_I_mul_eq_pow_mul_Gamma_mul_regularizedGaussHGFun`: the
+  terminating Pfaff form at $`\lambda = i(2k + \rho)`, for all complex $`\alpha` and $`\beta`.
+* {forward}`Complex.jacobiFunction_eq_jacobi`: if $`\alpha + 1` is not a pole of $`\Gamma`, then
+  $`\varphi_{i(2k+\rho)}(t) = k! / (\alpha + 1)_k \cdot P_k^{(\alpha,\beta)}(\cosh 2t)`.
+* {forward}`Complex.jacobiFunction_neg_eq_jacobi`: if $`\alpha + 1` is not a pole of $`\Gamma`, the
+  same at $`\lambda = -i(2k + \rho)`.
 
 ## References
 
 * B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK),
-  `SFVK/RankOne/JacobiIdentities.lean`, declaration `jacobiFunction_eq_jacobiPolynomialP`,
+  file SFVK/RankOne/JacobiIdentities.lean, declaration jacobiFunction\_eq\_jacobiPolynomialP,
   formalizes the corresponding statement for lean-DLMF's Jacobi polynomial. The proof here uses
-  a different defining sum for `Polynomial.jacobi`.
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie Groups and Special Functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of Mathematical
+  a different defining sum for {name}`Polynomial.jacobi`.
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie Groups and Special Functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of Mathematical
   Sciences 59, Springer, 1995, Part II, Ch. 5, §2.4 (12), p. 233.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §11.4.1 (3), p. 332.
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.8.1, 15.9.11, 18.5.7 and 18.5.8.
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.8.1, 15.9.11, 18.5.7 and 18.5.8.
 -/
 
 public section
@@ -60,9 +66,11 @@ open scoped Nat
 
 namespace Complex
 
-/-- The Jacobi function at `λ = i(2k + ρ)`, `ρ = α + β + 1`, in the terminating Pfaff form:
-`φ_λ(t) = (1 + sinh² t)^k Γ(α + 1) 𝐅(-k, -k - β; α + 1; sinh² t / (1 + sinh² t))`, for all complex
-`α` and `β`. Both sides are `0` when `α + 1` is a pole of `Γ`. -/
+/-- The Jacobi function at $`\lambda = i(2k + \rho)`, $`\rho = \alpha + \beta + 1`, in the
+terminating Pfaff form:
+$`\varphi_\lambda(t) = (1 + \sinh^2 t)^k \Gamma(\alpha + 1) \mathbf{F}(-k, -k - \beta; \alpha + 1; \sinh^2 t / (1 + \sinh^2 t))`,
+for all complex {lean}`α` and {lean}`β`. Both sides are $`0` when $`\alpha + 1` is a pole of
+$`\Gamma`. -/
 theorem jacobiFunction_I_mul_eq_pow_mul_Gamma_mul_regularizedGaussHGFun (α β : ℂ) (k : ℕ)
     (t : ℝ) :
     jacobiFunction α β (I * (2 * k + α + β + 1)) t =
@@ -80,9 +88,10 @@ theorem jacobiFunction_I_mul_eq_pow_mul_Gamma_mul_regularizedGaussHGFun (α β :
     rw [← neg_add', neg_div_neg_eq, add_comm]
   rw [jacobiFunction_def, ha, hb, hz, neg_neg, cpow_natCast, sub_neg_eq_add]
 
-/-- The coefficient of `uⁱ (1 + u)^{k-i}` in `k! / (α + 1)_k · P_k^{(α,β)}(1 + 2u)` is the `i`-th
-coefficient `(-k)_i (-k - β)_i / (i! (α + 1)_i)` of the terminating Gauss series
-`₂F₁(-k, -k - β; α + 1; ·)`, for `i ≤ k`, when `(α + 1)_k ≠ 0`. -/
+/-- The coefficient of $`u^i (1 + u)^{k-i}` in
+$`k! / (\alpha + 1)_k \cdot P_k^{(\alpha,\beta)}(1 + 2u)` is the {lean}`i`-th coefficient
+$`(-k)_i (-k - \beta)_i / (i! (\alpha + 1)_i)` of the terminating Gauss series
+$`{}_2F_1(-k, -k - \beta; \alpha + 1; \cdot)`, for $`i \le k`, when $`(\alpha + 1)_k \ne 0`. -/
 private theorem factorial_div_ascPochhammer_mul_jacobiCoeff (α β : ℂ) {i k : ℕ} (hik : i ≤ k)
     (hα : (ascPochhammer ℂ k).eval (α + 1) ≠ 0) :
     (k ! : ℂ) / (ascPochhammer ℂ k).eval (α + 1) * jacobiCoeff α β i (k - i) =
@@ -108,9 +117,10 @@ private theorem factorial_div_ascPochhammer_mul_jacobiCoeff (α β : ℂ) {i k :
   field_simp
   rw [pow_right_comm, neg_one_sq, one_pow, mul_one]
 
-/-- **The polynomial case of the Jacobi function**: at `λ = i(2k + ρ)`, `ρ = α + β + 1`, and for
-`α + 1` not a pole of `Γ`, `φ_λ^{(α,β)}(t) = k! / (α + 1)_k · P_k^{(α,β)}(cosh 2t)`, with the
-Jacobi polynomial `Polynomial.jacobi α β k`. -/
+/-- *The polynomial case of the Jacobi function*: at $`\lambda = i(2k + \rho)`,
+$`\rho = \alpha + \beta + 1`, and for $`\alpha + 1` not a pole of $`\Gamma`,
+$`\varphi_\lambda^{(\alpha,\beta)}(t) = k! / (\alpha + 1)_k \cdot P_k^{(\alpha,\beta)}(\cosh 2t)`,
+with the Jacobi polynomial {lean}`Polynomial.jacobi α β k`. -/
 theorem jacobiFunction_eq_jacobi (α β : ℂ) (hα : ∀ k : ℕ, α + 1 ≠ -k) (k : ℕ) (t : ℝ) :
     jacobiFunction α β (I * (2 * k + α + β + 1)) t =
       (k ! : ℂ) / (ascPochhammer ℂ k).eval (α + 1) *
@@ -138,8 +148,10 @@ theorem jacobiFunction_eq_jacobi (α β : ℂ) (hα : ∀ k : ℕ, α + 1 ≠ -k
     Gamma_add_natCast_eq_ascPochhammer_eval_mul hα m, div_pow, hpow]
   field_simp
 
-/-- The polynomial case of the Jacobi function at `λ = -i(2k + ρ)`, `ρ = α + β + 1`: for `α + 1`
-not a pole of `Γ`, `φ_λ^{(α,β)}(t) = k! / (α + 1)_k · P_k^{(α,β)}(cosh 2t)`. -/
+/-- The polynomial case of the Jacobi function at $`\lambda = -i(2k + \rho)`,
+$`\rho = \alpha + \beta + 1`: for $`\alpha + 1` not a pole of $`\Gamma`,
+$`\varphi_\lambda^{(\alpha,\beta)}(t) = k! / (\alpha + 1)_k \cdot P_k^{(\alpha,\beta)}(\cosh 2t)`.
+-/
 theorem jacobiFunction_neg_eq_jacobi (α β : ℂ) (hα : ∀ k : ℕ, α + 1 ≠ -k) (k : ℕ) (t : ℝ) :
     jacobiFunction α β (-(I * (2 * k + α + β + 1))) t =
       (k ! : ℂ) / (ascPochhammer ℂ k).eval (α + 1) *

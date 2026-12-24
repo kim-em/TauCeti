@@ -10,45 +10,56 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier inversion of inverse powers `(a + 2πiω)⁻ˢ`
+# Fourier inversion of inverse powers $`(a + 2\pi i\omega)^{-s}`
 
-For `s, a : ℂ` with `0 < s.re` and `0 < a.re`, the one-sided Gamma kernel
-`t ↦ (t : ℂ) ^ (s - 1) * exp (-(a * t))` on `(0, ∞)` has Fourier transform
-`ω ↦ Γ(s) * (a + 2πiω) ^ (-s)`. When `1 < s.re`, both the kernel and its Fourier transform are
-integrable and the kernel is continuous on `ℝ`, so Fourier inversion recovers Laplace's integral
-for `1 / Γ(s)`:
-```text
+For $`s, a : \mathbb{C}` with $`0 < \operatorname{Re}(s)` and $`0 < \operatorname{Re}(a)`, the
+one-sided Gamma kernel $`t \mapsto (t : \mathbb{C})^{s - 1} \cdot \exp (-(a \cdot t))` on
+$`(0, \infty)` has Fourier transform $`\omega \mapsto \Gamma(s) \cdot (a + 2\pi i\omega)^{-s}`. When
+$`1 < \operatorname{Re}(s)`, both the kernel and its Fourier transform are integrable and the kernel
+is continuous on $`\mathbb{R}`, so Fourier inversion recovers Laplace's integral for
+$`1 / \Gamma(s)`:
+```
 ∫ ω : ℝ, 𝐞 (ω * α) • (a + 2πiω) ^ (-s) = 1_{(0, ∞)}(α) * α ^ (s - 1) * exp (-(a * α)) / Γ(s).
 ```
-Specializing to `s = n : ℕ` (`2 ≤ n`) gives the inverse-power Fourier integral with denominator
-`(n - 1)!` (and for `α ≤ 0`, the Bochner integral vanishes for every `n : ℕ`).
+Specializing to $`s = n : \mathbb{N}` ($`2 \le n`) gives the inverse-power Fourier integral with
+denominator $`(n - 1)!` (and for $`\alpha \le 0`, the Bochner integral vanishes for every
+$`n : \mathbb{N}`).
 
 ## Main results
 
-* `TauCeti.fourier_indicator_Ioi_cpow_mul_exp_neg_mul`: the Fourier transform of the one-sided
-  Gamma kernel `1_{(0, ∞)}(t) * t ^ (s - 1) * exp (-(a * t))` is `Γ(s) * (a + 2πiω) ^ (-s)`.
-* `TauCeti.integrable_add_two_pi_I_mul_cpow_neg`: integrability of `ω ↦ (a + 2πiω) ^ (-s)` on `ℝ`
-  for `1 < s.re` and `a.re ≠ 0`.
-* `TauCeti.fourierInv_add_two_pi_I_mul_cpow_neg`: Fourier inversion of `ω ↦ (a + 2πiω) ^ (-s)` on
-  `ℝ` for `1 < s.re` and `0 < a.re`.
-* `TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv`,
-  `TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv_eq_zero_of_nonpos`: explicit
-  natural-power forms (`α > 0` for `2 ≤ n`, and `α ≤ 0` for all `n : ℕ`).
+* {forward}`TauCeti.fourier_indicator_Ioi_cpow_mul_exp_neg_mul`: the Fourier transform of the
+  one-sided Gamma kernel $`1_{(0, \infty)}(t) \cdot t^{s - 1} \cdot \exp (-(a \cdot t))` is
+  $`\Gamma(s) \cdot (a + 2\pi i\omega)^{-s}`.
+* {forward}`TauCeti.integrable_add_two_pi_I_mul_cpow_neg`: integrability of
+  $`\omega \mapsto (a + 2\pi i\omega)^{-s}` on $`\mathbb{R}` for $`1 < \operatorname{Re}(s)` and
+  $`\operatorname{Re}(a) \ne 0`.
+* {forward}`TauCeti.fourierInv_add_two_pi_I_mul_cpow_neg`: Fourier inversion of
+  $`\omega \mapsto (a + 2\pi i\omega)^{-s}` on $`\mathbb{R}` for $`1 < \operatorname{Re}(s)` and
+  $`0 < \operatorname{Re}(a)`.
+* {forward}`TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv`,
+  {forward}`TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv_eq_zero_of_nonpos`: explicit
+  natural-power forms ($`\alpha > 0` for $`2 \le n`, and $`\alpha \le 0` for all $`n : \mathbb{N}`).
 
 ## References
 
-* A. Weil, *Sur la formule de Siegel dans la théorie des groupes classiques*, Acta Math. 113
+* A. Weil, _Sur la formule de Siegel dans la théorie des groupes classiques_, Acta Math. 113
   (1965), 1–87.
 
 ## Provenance
 
-The specialization to natural powers is adapted from `grh-lean`
-(`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC),
-`grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean` (`New.integral_fourierChar_mul_inv_pow`),
-generalized here to complex exponents `1 < s.re` and arbitrary right half-plane parameters
-`0 < a.re` (and `a.re ≠ 0` for integrability).
+The specialization to natural powers is adapted from grh-lean
+([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026 Anthropic PBC), the file
+grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean (the source's inverse-power Fourier integral
+lemma), generalized here to complex exponents $`1 < \operatorname{Re}(s)` and arbitrary right
+half-plane parameters $`0 < \operatorname{Re}(a)` (and $`\operatorname{Re}(a) \ne 0` for
+integrability).
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -58,14 +69,15 @@ open scoped FourierTransform
 
 namespace TauCeti
 
-/-! ### Fourier transform and inversion of `(a + 2πiω)⁻ˢ` -/
+/-! ### Fourier transform and inversion of $`(a + 2\pi i\omega)^{-s}` -/
 
 private theorem add_two_pi_I_mul_ne_zero {a : ℂ} (ha : a.re ≠ 0) (ω : ℝ) :
     a + 2 * Real.pi * Complex.I * ω ≠ 0 :=
   fun h0 ↦ ha (by simpa using congrArg Complex.re h0)
 
-/-- The Fourier transform of the one-sided Gamma kernel `1_{(0, ∞)}(t) * t ^ (s - 1) * exp (-a t)`
-at `ω : ℝ` is `Γ(s) * (a + 2πiω) ^ (-s)` for `0 < s.re` and `0 < a.re`. -/
+/-- The Fourier transform of the one-sided Gamma kernel
+$`1_{(0, \infty)}(t) \cdot t^{s - 1} \cdot \exp(-a(t))` at $`\omega : \mathbb{R}` is
+$`\Gamma(s) \cdot (a + 2\pi i\omega)^{-s}` for {lean}`0 < s.re` and {lean}`0 < a.re`. -/
 theorem fourier_indicator_Ioi_cpow_mul_exp_neg_mul {s a : ℂ} (hs : 0 < s.re) (ha : 0 < a.re)
     (ω : ℝ) :
     FourierTransform.fourier
@@ -132,7 +144,8 @@ private theorem norm_add_two_pi_I_mul_cpow_neg_le {s a : ℂ} (ha : a.re ≠ 0) 
           (1 + ‖(2 * Real.pi / |a.re|) * ω + a.im / |a.re|‖ ^ 2) ^ (-s.re / 2) := by
         rw [hnorm_rpow]; ring
 
-/-- For `1 < s.re` and `a.re ≠ 0`, the function `ω ↦ (a + 2πiω) ^ (-s)` is integrable on `ℝ`. -/
+/-- For {lean}`1 < s.re` and {lean}`a.re ≠ 0`, the function
+$`\omega \mapsto (a + 2\pi i\omega)^{-s}` is integrable on $`\mathbb{R}`. -/
 theorem integrable_add_two_pi_I_mul_cpow_neg {s a : ℂ} (hs : 1 < s.re) (ha : a.re ≠ 0) :
     Integrable (fun ω : ℝ ↦ (a + 2 * Real.pi * Complex.I * ω) ^ (-s)) volume := by
   have hmeas : AEStronglyMeasurable (fun ω : ℝ ↦ (a + 2 * Real.pi * Complex.I * ω) ^ (-s)) volume :=
@@ -148,9 +161,11 @@ theorem integrable_add_two_pi_I_mul_cpow_neg {s a : ℂ} (hs : 1 < s.re) (ha : a
     (hdom_base.comp_add_right (a.im / |a.re|)).comp_mul_left' hscale |>.const_mul _
   exact hdom.mono' hmeas (Filter.Eventually.of_forall (norm_add_two_pi_I_mul_cpow_neg_le ha))
 
-/-- **Laplace's `1 / Γ` Fourier inversion integral**: for `1 < s.re` and `0 < a.re`, the inverse
-Fourier transform of `ω ↦ (a + 2πiω) ^ (-s)` recovers the one-sided Gamma density
-`1_{(0, ∞)}(α) * α ^ (s - 1) * exp (-(a * α)) / Γ(s)` at every `α : ℝ`. -/
+/-- *Laplace's $`1 / \Gamma` Fourier inversion integral*: for {lean}`1 < s.re` and {lean}`0 < a.re`,
+the inverse Fourier transform of $`\omega \mapsto (a + 2\pi i\omega)^{-s}` recovers the one-sided
+Gamma density
+$`1_{(0, \infty)}(\alpha) \cdot \alpha^{s - 1} \cdot \exp (-(a \cdot \alpha)) / \Gamma(s)` at every
+$`\alpha : \mathbb{R}`. -/
 theorem fourierInv_add_two_pi_I_mul_cpow_neg {s a : ℂ} (hs : 1 < s.re) (ha : 0 < a.re) (α : ℝ) :
     FourierTransformInv.fourierInv (fun ω : ℝ ↦ (a + 2 * Real.pi * Complex.I * ω) ^ (-s)) α =
       (Ioi (0 : ℝ)).indicator
@@ -201,8 +216,10 @@ private theorem integral_fourierChar_smul_add_two_pi_I_mul_pow_inv_eq_indicator 
   · simp [indicator_of_mem hα, Complex.Gamma_nat_eq_factorial, Complex.cpow_natCast]
   · simp [indicator_of_notMem hα]
 
-/-- Explicit inverse-power Fourier integral for natural `n ≥ 2`, `0 < a.re`, and `0 < α`:
-`∫ ω : ℝ, 𝐞 (ω * α) • ((a + 2πiω) ^ n)⁻¹ = α ^ (n - 1) * exp (-(a * α)) / (n - 1)!`. -/
+/-- Explicit inverse-power Fourier integral for natural $`n \ge 2`, {lean}`0 < a.re`, and
+$`0 < \alpha`:
+$`\int_{\mathbb{R}} \mathbf{e}(\omega \alpha) \cdot ((a + 2\pi i\omega)^n)^{-1} \, d\omega = \alpha^{n - 1} \exp(-(a \alpha)) / (n - 1)!`.
+-/
 theorem integral_fourierChar_smul_add_two_pi_I_mul_pow_inv {a : ℂ} (ha : 0 < a.re) {n : ℕ}
     (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α) :
     ∫ ω : ℝ, Real.fourierChar (ω * α) • ((a + 2 * Real.pi * Complex.I * ω) ^ n)⁻¹ =
@@ -243,10 +260,11 @@ private theorem not_integrable_fourierChar_smul_inv_add_two_pi_I_mul {a : ℂ} (
     (hnorm.const_mul (‖a‖ + 2 * Real.pi)).mono' hmeas hbound
   exact (integrableOn_Ioi_rpow_iff zero_lt_one).mp hinv_int |>.not_ge le_rfl
 
-/-- For `0 < a.re`, any `n : ℕ`, and `α ≤ 0`, the Bochner integral of
-`ω ↦ 𝐞 (ω * α) • ((a + 2πiω) ^ n)⁻¹` over `ℝ` equals `0`: for `2 ≤ n` this comes from Fourier
-inversion (the one-sided Gamma kernel vanishes on `(-∞, 0]`), while for `n ≤ 1` the integrand is
-not integrable on `ℝ` and `0` is the default Bochner value of an undefined integral. -/
+/-- For {lean}`0 < a.re`, any $`n : \mathbb{N}`, and $`\alpha \le 0`, the Bochner integral of
+$`\omega \mapsto \mathbf{e}(\omega \alpha) \cdot ((a + 2\pi i\omega)^n)^{-1}` over $`\mathbb{R}`
+equals $`0`: for $`2 \le n` this comes from Fourier inversion (the one-sided Gamma kernel vanishes
+on $`(-\infty, 0]`), while for $`n \le 1` the integrand is not integrable on $`\mathbb{R}` and $`0`
+is the default Bochner value of an undefined integral. -/
 theorem integral_fourierChar_smul_add_two_pi_I_mul_pow_inv_eq_zero_of_nonpos {a : ℂ} (ha : 0 < a.re)
     (n : ℕ) {α : ℝ} (hα : α ≤ 0) :
     ∫ ω : ℝ, Real.fourierChar (ω * α) • ((a + 2 * Real.pi * Complex.I * ω) ^ n)⁻¹ = 0 := by

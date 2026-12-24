@@ -8,42 +8,54 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Log
 import TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation
 import TauCeti.Analysis.SpecialFunctions.Gamma.Digamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The phase of `Γ` on the line `Re s = ½`
+# The phase of $`\Gamma` on the line $`\operatorname{Re} s = \tfrac{1}{2}`
 
-This file defines the continuous phase `φ₂(a) = ph Γ(½ + ia)` with `φ₂(0) = 0` (DLMF 12.14.7),
+This file defines the continuous phase $`\varphi_2(a) = \operatorname{ph} \Gamma(\tfrac{1}{2} + ia)`
+with $`\varphi_2(0) = 0` (DLMF 12.14.7),
 
-$$
-\varphi_2(a) = \int_0^a \operatorname{Re} \psi\bigl(\tfrac12 + it\bigr)\, dt,
-$$
+$$`\varphi_2(a) = \int_0^a \operatorname{Re} \psi\bigl(\tfrac12 + it\bigr)\, dt,`
 
-and proves `Γ(½ + ia) = |Γ(½ + ia)| e^{iφ₂(a)}`. Together with the modulus
-`Complex.norm_Gamma_sq_of_re_eq_one_half` (`|Γ(½ + ia)|² = π / cosh(πa)`), this gives the polar
-form of `Γ` on the line `Re s = ½`.
+and proves $`\Gamma(\tfrac{1}{2} + ia) = |\Gamma(\tfrac{1}{2} + ia)| e^{i\varphi_2(a)}`. Together
+with the modulus
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.CriticalLine.Basic")}`Complex.norm_Gamma_sq_of_re_eq_one_half`
+($`|\Gamma(\tfrac{1}{2} + ia)|^2 = \pi / \cosh(\pi a)`), this gives the polar form of $`\Gamma` on
+the line $`\operatorname{Re} s = \tfrac{1}{2}`.
 
 ## Main declarations
 
-* `Real.gammaHalfPhase`: the phase `φ₂`, with defining equation `Real.gammaHalfPhase_def`.
-* `Real.gammaHalfPhase_eq_im_logGamma`: `φ₂(a) = Im log Γ(½ + ia)`, for the normalized
-  logarithm `TauCeti.logGamma`.
-* `Real.Gamma_one_half_add_mul_I`: `Γ(½ + ia) = |Γ(½ + ia)| e^{iφ₂(a)}`.
-* `Real.hasDerivAt_gammaHalfPhase`: `φ₂′(a) = Re ψ(½ + ia)`.
-* `Real.gammaHalfPhase_zero`, `Real.gammaHalfPhase_neg`, `Real.deriv_gammaHalfPhase_zero`:
-  `φ₂(0) = 0`, `φ₂` is odd, and `φ₂′(0) = ψ(½) = −γ − 2 log 2`.
+* {forward}`Real.gammaHalfPhase`: the phase $`\varphi_2`, with defining equation
+  {forward}`Real.gammaHalfPhase_def`.
+* {forward}`Real.gammaHalfPhase_eq_im_logGamma`:
+  $`\varphi_2(a) = \operatorname{Im} \log \Gamma(\tfrac{1}{2} + ia)`, for the normalized logarithm
+  {name}`TauCeti.logGamma`.
+* {forward}`Real.Gamma_one_half_add_mul_I`:
+  $`\Gamma(\tfrac{1}{2} + ia) = |\Gamma(\tfrac{1}{2} + ia)| e^{i\varphi_2(a)}`.
+* {forward}`Real.hasDerivAt_gammaHalfPhase`:
+  $`\varphi_2'(a) = \operatorname{Re} \psi(\tfrac{1}{2} + ia)`.
+* {forward}`Real.gammaHalfPhase_zero`, {forward}`Real.gammaHalfPhase_neg`,
+  {forward}`Real.deriv_gammaHalfPhase_zero`: $`\varphi_2(0) = 0`, $`\varphi_2` is odd, and
+  $`\varphi_2'(0) = \psi(\tfrac{1}{2}) = -\gamma - 2 \log 2`.
 
 ## Implementation notes
 
-Since `d/da log Γ(½ + ia) = i ψ(½ + ia)`, the fundamental theorem of calculus identifies `φ₂(a)`
-with `Im log Γ(½ + ia)`, where `log Γ` is the normalized logarithm `TauCeti.logGamma`, real on
-the positive axis. Exponentiating `log Γ = Re log Γ + i Im log Γ` gives the phase identity.
-The oddness of `φ₂` uses `Complex.digamma_conj`
-(in `TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation`).
+Since $`\frac{d}{da} \log \Gamma(\tfrac{1}{2} + ia) = i \psi(\tfrac{1}{2} + ia)`, the fundamental
+theorem of calculus identifies $`\varphi_2(a)` with
+$`\operatorname{Im} \log \Gamma(\tfrac{1}{2} + ia)`, where $`\log \Gamma` is the normalized
+logarithm {name}`TauCeti.logGamma`, real on the positive axis. Exponentiating
+$`\log \Gamma = \operatorname{Re} \log \Gamma + i \operatorname{Im} \log \Gamma` gives the phase
+identity. The oddness of $`\varphi_2` uses {name}`Complex.digamma_conj` (in
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation`).
 
-The real-argument declarations live in the root `Real` namespace.
+The real-argument declarations live in the root {name}`Real` namespace.
 
-The phase identity is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/ParabolicCylinder/Weber/Solutions.lean`.
+The phase identity is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/ParabolicCylinder/Weber/Solutions.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/ParabolicCylinder/Weber/Solutions.lean).
 -/
 
 public section
@@ -56,21 +68,23 @@ open scoped ComplexConjugate Real
 
 namespace Real
 
-/-- The line `Re s = ½` lies in the slit plane. -/
+/-- The line $`\operatorname{Re} s = \tfrac{1}{2}` lies in the slit plane. -/
 private theorem one_half_add_mul_I_mem_slitPlane (a : ℝ) : (1 / 2 + a * I : ℂ) ∈ slitPlane :=
   mem_slitPlane_iff.mpr (Or.inl (by simp))
 
-/-- The continuous phase `φ₂(a) = ph Γ(½ + ia)` with `φ₂(0) = 0` (DLMF 12.14.7),
-`φ₂(a) = ∫₀ᵃ Re ψ(½ + it) dt`. -/
+/-- The continuous phase $`\varphi_2(a) = \operatorname{ph} \Gamma(\tfrac{1}{2} + ia)` with
+$`\varphi_2(0) = 0` (DLMF 12.14.7),
+$`\varphi_2(a) = \int_0^a \operatorname{Re} \psi(\tfrac{1}{2} + it)\, dt`. -/
 def gammaHalfPhase (a : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..a, (Complex.digamma (1 / 2 + t * I)).re
 
-/-- The defining equation of `φ₂`: `φ₂(a) = ∫₀ᵃ Re ψ(½ + it) dt`. -/
+/-- The defining equation of $`\varphi_2`:
+$`\varphi_2(a) = \int_0^a \operatorname{Re} \psi(\tfrac{1}{2} + it)\, dt`. -/
 theorem gammaHalfPhase_def (a : ℝ) :
     gammaHalfPhase a = ∫ t in (0 : ℝ)..a, (Complex.digamma (1 / 2 + t * I)).re :=
   (rfl)
 
-/-- `φ₂′(a) = Re ψ(½ + ia)`. -/
+/-- $`\varphi_2'(a) = \operatorname{Re} \psi(\tfrac{1}{2} + ia)`. -/
 theorem hasDerivAt_gammaHalfPhase (a : ℝ) :
     HasDerivAt gammaHalfPhase (Complex.digamma (1 / 2 + a * I)).re a := by
   rw [funext gammaHalfPhase_def]
@@ -79,12 +93,12 @@ theorem hasDerivAt_gammaHalfPhase (a : ℝ) :
   exact ((continuous_re.comp hψ).integral_hasStrictDerivAt
     0 a).hasDerivAt
 
-/-- `φ₂(0) = 0`. -/
+/-- $`\varphi_2(0) = 0`. -/
 @[simp]
 theorem gammaHalfPhase_zero : gammaHalfPhase 0 = 0 := by
   simp [gammaHalfPhase_def]
 
-/-- `φ₂` is odd: `φ₂(−a) = −φ₂(a)`. -/
+/-- $`\varphi_2` is odd: $`\varphi_2(-a) = -\varphi_2(a)`. -/
 @[simp]
 theorem gammaHalfPhase_neg (a : ℝ) : gammaHalfPhase (-a) = -gammaHalfPhase a := by
   have h := intervalIntegral.integral_comp_neg
@@ -96,7 +110,7 @@ theorem gammaHalfPhase_neg (a : ℝ) : gammaHalfPhase (-a) = -gammaHalfPhase a :
     apply Complex.ext <;> simp
   simp only [hc, digamma_conj, conj_re]
 
-/-- `φ₂′(0) = ψ(½) = −γ − 2 log 2`. -/
+/-- $`\varphi_2'(0) = \psi(\tfrac{1}{2}) = -\gamma - 2 \log 2`. -/
 theorem deriv_gammaHalfPhase_zero :
     deriv gammaHalfPhase 0 = -eulerMascheroniConstant - 2 * log 2 := by
   rw [(hasDerivAt_gammaHalfPhase 0).deriv]
@@ -108,7 +122,9 @@ theorem deriv_gammaHalfPhase_zero :
   rw [h]
   ring
 
-/-- `φ₂(a) = Im log Γ(½ + ia)`, for the normalized logarithm `TauCeti.logGamma` of `Γ`. -/
+/-- $`\varphi_2(a) = \operatorname{Im} \log \Gamma(\tfrac{1}{2} + ia)`, for the normalized logarithm
+{name}`TauCeti.logGamma` of $`\Gamma`.
+-/
 theorem gammaHalfPhase_eq_im_logGamma (a : ℝ) :
     gammaHalfPhase a = (logGamma (1 / 2 + a * I)).im := by
   rw [gammaHalfPhase_def]
@@ -116,7 +132,8 @@ theorem gammaHalfPhase_eq_im_logGamma (a : ℝ) :
   push_cast at h
   exact h
 
-/-- **The phase identity** (DLMF 12.14.7): `Γ(½ + ia) = |Γ(½ + ia)| e^{iφ₂(a)}`. -/
+/-- *The phase identity* (DLMF 12.14.7):
+$`\Gamma(\tfrac{1}{2} + ia) = |\Gamma(\tfrac{1}{2} + ia)| e^{i\varphi_2(a)}`. -/
 theorem Gamma_one_half_add_mul_I (a : ℝ) :
     Complex.Gamma (1 / 2 + a * I) =
       ‖Complex.Gamma (1 / 2 + a * I)‖ * Complex.exp (gammaHalfPhase a * I) := by

@@ -9,50 +9,57 @@ public import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Gauss
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.ImaginaryAxis
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arithmetic-geometric mean, Jacobi's formula and inversion
 
-For `t > 0` write `k = k(it)` and `k′ = k′(it)` for the modulus and complementary modulus.
+For $`t > 0` write $`k = k(it)` and $`k' = k'(it)` for the modulus and complementary modulus.
 
-The duplication identities `θ₃²(0|τ) + θ₄²(0|τ) = 2 θ₃²(0|2τ)` and `θ₃(0|τ) θ₄(0|τ) = θ₄²(0|2τ)`
-say that one step of the arithmetic-geometric mean maps `(θ₃²(0|it), θ₄²(0|it))` to
-`(θ₃²(0|2it), θ₄²(0|2it))`. Since both theta constants tend to `1` as `t → ∞`, the AGM of the pair
-is `1`, and Gauss's formula `K(k) = π / (2 M(1, k′))` gives **Jacobi's formula**
-`K(k) = (π/2) θ₃²(0|it)` (DLMF 20.9.2). Combined with `θ₃²(0|i/t) = t θ₃²(0|it)` it gives
-`K(k′) = t K(k)`, so `t = K(k′)/K(k)` and the nome is `q = e^{-πt} = exp(-π K(k′)/K(k))`.
+The duplication identities $`\theta_3^2(0|\tau) + \theta_4^2(0|\tau) = 2 \theta_3^2(0|2\tau)` and
+$`\theta_3(0|\tau) \theta_4(0|\tau) = \theta_4^2(0|2\tau)` say that one step of the
+arithmetic-geometric mean maps $`(\theta_3^2(0|it), \theta_4^2(0|it))` to
+$`(\theta_3^2(0|2it), \theta_4^2(0|2it))`. Since both theta constants tend to $`1` as
+$`t \to \infty`, the AGM of the pair is $`1`, and Gauss's formula $`K(k) = \pi / (2 M(1, k'))` gives
+*Jacobi's formula* $`K(k) = (\pi/2) \theta_3^2(0|it)` (DLMF 20.9.2). Combined with
+$`\theta_3^2(0|i/t) = t \theta_3^2(0|it)` it gives $`K(k') = t K(k)`, so $`t = K(k')/K(k)` and the
+nome is $`q = e^{-\pi t} = \exp(-\pi K(k')/K(k))`.
 
-Consequently every `k ∈ (0, 1)` is `k(it)` for exactly one `t > 0` (**Jacobi's inversion** on the
-imaginary axis): existence by the intermediate value theorem, uniqueness because `t = K(k′)/K(k)`
-with `k′ = √(1 - k²)`.
+Consequently every $`k \in (0, 1)` is $`k(it)` for exactly one $`t > 0` (*Jacobi's inversion* on the
+imaginary axis): existence by the intermediate value theorem, uniqueness because $`t = K(k')/K(k)`
+with $`k' = \sqrt{1 - k^2}`.
 
 ## Prerequisites
 
-`TauCeti.Analysis.SpecialFunctions.JacobiTheta.Limits` supplies the limits of both
-theta constants at imaginary infinity. `TauCeti.Analysis.SpecialFunctions.JacobiTheta.Modulus`
+{module}`TauCeti.Analysis.SpecialFunctions.JacobiTheta.Limits` supplies the limits of both theta
+constants at imaginary infinity. {module}`TauCeti.Analysis.SpecialFunctions.JacobiTheta.Modulus`
 supplies the limit and differentiability of the complementary modulus.
 
 ## Main results
 
-* `Real.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq_two_mul`: the AGM
-  is invariant under doubling the imaginary argument;
-  `TauCeti.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq`:
-  `M(θ₃²(0|it), θ₄²(0|it)) = 1` for `t > 0`.
-* `TauCeti.legendreK_thetaModulus`: `K(k) = (π/2) θ₃²(0|it)` and `K(k′) = t K(k)` for `t > 0`;
-  `TauCeti.legendreK_thetaComplModulus_div_legendreK_thetaModulus`: `K(k′)/K(k) = t`.
-* `TauCeti.existsUnique_thetaModulus_eq`: Jacobi's inversion, every `k ∈ (0, 1)` is
-  `thetaModulus (it)` for exactly one `t > 0`.
+* {forward}`Real.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq_two_mul`:
+  the AGM is invariant under doubling the imaginary argument;
+  {forward}`TauCeti.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq`:
+  $`M(\theta_3^2(0|it), \theta_4^2(0|it)) = 1` for $`t > 0`.
+* {forward}`TauCeti.legendreK_thetaModulus`: $`K(k) = (\pi/2) \theta_3^2(0|it)` and
+  $`K(k') = t K(k)` for $`t > 0`;
+  {forward}`TauCeti.legendreK_thetaComplModulus_div_legendreK_thetaModulus`: $`K(k')/K(k) = t`.
+* {forward}`TauCeti.existsUnique_thetaModulus_eq`: Jacobi's inversion, every $`k \in (0, 1)` is
+  {name}`TauCeti.thetaModulus` at $`it` for exactly one $`t > 0`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §21.61 (Example 3, p. 479), §21.7 (pp. 480–481) and §21.8 (p. 486).
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer, 1989, (2.2.3), p. 27.
-* J. V. Armitage, W. F. Eberlein, *Elliptic Functions*, Cambridge University Press, 2006,
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer, 1989, (2.2.3), p. 27.
+* J. V. Armitage, W. F. Eberlein, _Elliptic Functions_, Cambridge University Press, 2006,
   (4.36)–(4.38), p. 89, and §5.2, p. 109.
-* NIST *Digital Library of Mathematical Functions*, 20.9.2 and 23.15.1.
-* The AGM argument is adapted from B. Braams, `lean-DLMF`, files `DLMF/Elliptic/ThetaAGM.lean`
-  and `DLMF/JacobiElliptic/ModulusInversion.lean`, <https://github.com/bjbraams/lean-DLMF>.
+* NIST _Digital Library of Mathematical Functions_, 20.9.2 and 23.15.1.
+* The AGM argument is adapted from B. Braams,
+  [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), files DLMF/Elliptic/ThetaAGM.lean and
+  DLMF/JacobiElliptic/ModulusInversion.lean, {url}`https://github.com/bjbraams/lean-DLMF`.
 -/
 
 public section
@@ -67,10 +74,11 @@ open TauCeti.Real
 
 /-! ### The arithmetic-geometric mean -/
 
-/-- **The AGM step on the imaginary axis**: by the duplication formulas
-`θ₃²(0|τ) + θ₄²(0|τ) = 2 θ₃²(0|2τ)` and `θ₃(0|τ) θ₄(0|τ) = θ₄²(0|2τ)`, one step of the
-arithmetic-geometric mean maps `(θ₃²(0|is), θ₄²(0|is))` to `(θ₃²(0|2is), θ₄²(0|2is))`, so both
-pairs have the same AGM, for every real `s`. -/
+/-- *The AGM step on the imaginary axis*: by the duplication formulas
+$`\theta_3^2(0|\tau) + \theta_4^2(0|\tau) = 2 \theta_3^2(0|2\tau)` and
+$`\theta_3(0|\tau) \theta_4(0|\tau) = \theta_4^2(0|2\tau)`, one step of the arithmetic-geometric
+mean maps $`(\theta_3^2(0|is), \theta_4^2(0|is))` to $`(\theta_3^2(0|2is), \theta_4^2(0|2is))`, so
+both pairs have the same AGM, for every real {lean}`s`. -/
 theorem _root_.Real.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq_two_mul
     (s : ℝ) :
     agm ((jacobiThetaThree 0 (I * s)).re ^ 2).toNNReal
@@ -88,9 +96,9 @@ theorem _root_.Real.agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I
       Real.jacobiThetaThree_zero_I_mul_re_mul_jacobiThetaFour_zero_I_mul_re,
       _root_.Real.sqrt_sq_eq_abs]
 
-/-- **The AGM of the theta constants**: `M(θ₃²(0|it), θ₄²(0|it)) = 1` for `t > 0`. One AGM
-step maps the pair at `it` to the pair at `2it`, and both theta constants tend to `1` as
-`t → ∞`. -/
+/-- *The AGM of the theta constants*: $`M(\theta_3^2(0|it), \theta_4^2(0|it)) = 1` for $`t > 0`. One
+AGM step maps the pair at $`it` to the pair at $`2it`, and both theta constants tend to $`1` as
+$`t \to \infty`. -/
 theorem agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq
     {t : ℝ} (ht : 0 < t) :
     agm ((jacobiThetaThree 0 (I * t)).re ^ 2).toNNReal
@@ -118,10 +126,10 @@ theorem agm_jacobiThetaThree_zero_I_mul_re_sq_jacobiThetaFour_zero_I_mul_re_sq
   · simpa using ge_of_tendsto' (hX.max hY) fun n ↦ (hconst n) ▸ NNReal.agm_le_max
   · simpa using le_of_tendsto' (hX.min hY) fun n ↦ (hconst n) ▸ NNReal.min_le_agm
 
-/-! ### Jacobi's formula `K = (π/2) θ₃²` and the inversion -/
+/-! ### Jacobi's formula $`K = (\pi/2) \theta_3^2` and the inversion -/
 
-/-- **Jacobi's formula** in real form: `K(k) = (π/2) θ₃²(0|it)` for `t > 0`, where
-`k = k(it)`. -/
+/-- *Jacobi's formula* in real form: $`K(k) = (\pi/2) \theta_3^2(0|it)` for $`t > 0`, where
+$`k = k(it)`. -/
 theorem legendreK_thetaModulus_I_mul_re {t : ℝ} (ht : 0 < t) :
     legendreK (thetaModulus (I * t)).re = π / 2 * (jacobiThetaThree 0 (I * t)).re ^ 2 := by
   set a := (jacobiThetaThree 0 (I * t)).re
@@ -142,8 +150,8 @@ theorem legendreK_thetaModulus_I_mul_re {t : ℝ} (ht : 0 < t) :
     _root_.Real.coe_toNNReal _ (sq_nonneg _)]
   field_simp
 
-/-- `K(k′)/K(k) = t` for `t > 0`, with `k = k(it)` and `k′ = k′(it)`: the nome `e^{-πt}` is
-`exp(-π K(k′)/K(k))`. -/
+/-- $`K(k')/K(k) = t` for $`t > 0`, with $`k = k(it)` and $`k' = k'(it)`: the nome $`e^{-\pi t}` is
+$`\exp(-\pi K(k')/K(k))`. -/
 theorem legendreK_thetaComplModulus_div_legendreK_thetaModulus {t : ℝ} (ht : 0 < t) :
     legendreK (thetaComplModulus (I * t)).re / legendreK (thetaModulus (I * t)).re = t := by
   have ha₁ := one_le_jacobiThetaThree_zero_I_mul_re ht
@@ -151,8 +159,8 @@ theorem legendreK_thetaComplModulus_div_legendreK_thetaModulus {t : ℝ} (ht : 0
     legendreK_thetaModulus_I_mul_re ht, Real.jacobiThetaThree_zero_I_mul_inv_re_sq]
   field_simp
 
-/-- **Jacobi's formula** `K(k) = (π/2) θ₃²(0|it)` and `K(k′) = t K(k)` for `t > 0`, with
-`k = k(it)`, `k′ = k′(it)` (DLMF 20.9.2). -/
+/-- *Jacobi's formula* $`K(k) = (\pi/2) \theta_3^2(0|it)` and $`K(k') = t K(k)` for $`t > 0`, with
+$`k = k(it)`, $`k' = k'(it)` (DLMF 20.9.2). -/
 theorem legendreK_thetaModulus {t : ℝ} (ht : 0 < t) :
     ((legendreK (thetaModulus (I * t)).re : ℝ) : ℂ) = π / 2 * jacobiThetaThree 0 (I * t) ^ 2 ∧
       legendreK (thetaComplModulus (I * t)).re =
@@ -165,10 +173,10 @@ theorem legendreK_thetaModulus {t : ℝ} (ht : 0 < t) :
     have := Real.thetaModulus_I_mul_re_lt_one t
     rwa [div_eq_iff (legendreK_pos (by nlinarith [thetaModulus_I_mul_re_pos ht])).ne'] at h
 
-/-- **Jacobi's inversion** on the imaginary axis: every `k ∈ (0, 1)` is `thetaModulus (it)` for
-exactly one `t > 0`. To compute it, combine
-`TauCeti.legendreK_thetaComplModulus_div_legendreK_thetaModulus` with
-`TauCeti.thetaComplModulus_I_mul_re_eq_sqrt`. -/
+/-- *Jacobi's inversion* on the imaginary axis: every $`k \in (0, 1)` is
+{name}`TauCeti.thetaModulus` at $`it` for exactly one $`t > 0`. To compute it, combine
+{name}`TauCeti.legendreK_thetaComplModulus_div_legendreK_thetaModulus` with
+{name}`TauCeti.thetaComplModulus_I_mul_re_eq_sqrt`. -/
 theorem existsUnique_thetaModulus_eq {k : ℝ} (hk₀ : 0 < k) (hk₁ : k < 1) :
     ∃! t : ℝ, 0 < t ∧ thetaModulus (I * t) = k := by
   -- uniqueness: such a `t` is `K(√(1 - k²))/K(k)`

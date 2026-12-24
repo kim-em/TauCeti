@@ -9,36 +9,44 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Pfaff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi equation
 
-The Jacobi operator `L u = u'' + ((2α + 1) coth t + (2β + 1) tanh t) u'` is the radial part of the
-Laplace–Beltrami operator of a rank-one symmetric space, and the Jacobi function `φ_λ^{(α,β)}` is
-its eigenfunction: `L φ_λ = -(λ² + ρ²) φ_λ` away from the origin, where `ρ = α + β + 1`.
+The Jacobi operator $`L u = u'' + ((2\alpha + 1) \coth t + (2\beta + 1) \tanh t) u'` is the radial
+part of the Laplace–Beltrami operator of a rank-one symmetric space, and the Jacobi function
+$`\varphi_\lambda^{(\alpha,\beta)}` is its eigenfunction:
+$`L \varphi_\lambda = -(\lambda^2 + \rho^2) \varphi_\lambda` away from the origin, where
+$`\rho = \alpha + \beta + 1`.
 
-The substitution `z = -sinh² t` turns `L` into `-4` times Gauss’s hypergeometric operator
-`z (1 - z) d²/dz² + (c - (a + b + 1) z) d/dz` with `a = (ρ + iλ)/2`, `b = (ρ - iλ)/2`, `c = α + 1`,
-and `ab = (λ² + ρ²)/4`. The Jacobi function is `Γ(α + 1)` times the continuation of `𝐅(a, b; c; ·)`
-given by Pfaff’s transformation on the half-plane `re z < 1/2`, which contains every `-sinh² t`;
-that continuation solves Gauss’s equation there
-(`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_ode`).
+The substitution $`z = -\sinh^2 t` turns $`L` into $`-4` times Gauss’s hypergeometric operator
+$`z (1 - z) d^2/dz^2 + (c - (a + b + 1) z) d/dz` with $`a = (\rho + i\lambda)/2`,
+$`b = (\rho - i\lambda)/2`, $`c = \alpha + 1`, and $`ab = (\lambda^2 + \rho^2)/4`. The Jacobi
+function is $`\Gamma(\alpha + 1)` times the continuation of $`\mathbf{F}(a, b; c; \cdot)` given by
+Pfaff’s transformation on the half-plane {forward_lean (ns := Complex)}`re z < 1/2`, which contains
+every $`-\sinh^2 t`; that continuation solves Gauss’s equation there
+({name}`Complex.one_sub_cpow_mul_regularizedGaussHGFun_div_sub_one_ode`).
 
 ## Main definitions
 
-* `Complex.jacobiOperator α β u t`: the Jacobi operator applied to `u : ℝ → ℂ` at `t`.
+* {forward_lean}`Complex.jacobiOperator α β u t`: the Jacobi operator applied to
+  $`u : \mathbb{R} \to \mathbb{C}` at $`t`.
 
 ## Main results
 
-* `Complex.jacobiOperator_jacobiFunction`: the Jacobi equation `L φ_λ = -(λ² + ρ²) φ_λ` at every
-  `t ≠ 0`, for all complex `α`, `β`, `λ`.
+* {forward}`Complex.jacobiOperator_jacobiFunction`: the Jacobi equation
+  $`L \varphi_\lambda = -(\lambda^2 + \rho^2) \varphi_\lambda` at every $`t \ne 0`, for all complex
+  $`\alpha`, $`\beta`, $`\lambda`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.9.11 and 15.10.1.
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.9.11 and 15.10.1.
 * G. Heckman and H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric
   Spaces*, Part II, Lecture 8, Example 8.1, (8.3).
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   §11.4.1, (3).
 -/
 
@@ -46,12 +54,13 @@ public section
 
 namespace Complex
 
-/-- The Jacobi operator `L u = u'' + ((2α + 1) coth t + (2β + 1) tanh t) u'` applied to
-`u : ℝ → ℂ` at `t`. At `t = 0` the value uses Mathlib’s `Real.coth 0 = 0`. -/
+/-- The Jacobi operator $`L u = u'' + ((2\alpha + 1) \coth t + (2\beta + 1) \tanh t) u'` applied to
+$`u : \mathbb{R} \to \mathbb{C}` at {lean}`t`. At $`t = 0` the value uses Mathlib’s
+{lean}`Real.coth 0 = 0`. -/
 noncomputable def jacobiOperator (α β : ℂ) (u : ℝ → ℂ) (t : ℝ) : ℂ :=
   deriv (deriv u) t + ((2 * α + 1) * Real.coth t + (2 * β + 1) * Real.tanh t) * deriv u t
 
-/-- The Jacobi operator in terms of the first two derivatives of `u`. -/
+/-- The Jacobi operator in terms of the first two derivatives of {lean}`u`. -/
 theorem jacobiOperator_def (α β : ℂ) (u : ℝ → ℂ) (t : ℝ) :
     jacobiOperator α β u t =
       deriv (deriv u) t + ((2 * α + 1) * Real.coth t + (2 * β + 1) * Real.tanh t) * deriv u t :=
@@ -77,20 +86,23 @@ theorem jacobiOperator_const (α β k : ℂ) (t : ℝ) :
     jacobiOperator α β (fun _ => k) t = 0 := by
   simp [jacobiOperator_def]
 
-/-- The derivative of `s ↦ -sinh² s`, the variable of the Gauss function in `φ_λ`. -/
+/-- The derivative of $`s \mapsto -\sinh^2 s`, the variable of the Gauss function in
+$`\varphi_\lambda`. -/
 private theorem hasDerivAt_neg_ofReal_sinh_sq (s : ℝ) :
     HasDerivAt (fun s : ℝ => -(Real.sinh s : ℂ) ^ 2) (-(2 * Real.sinh s * Real.cosh s : ℂ)) s :=
   ((Real.hasDerivAt_sinh s).ofReal_comp.pow 2).neg.congr_deriv (by push_cast; ring)
 
-/-- The derivative of `s ↦ -2 sinh s cosh s`, the second derivative of `s ↦ -sinh² s`. -/
+/-- The derivative of $`s \mapsto -2 \sinh s \cosh s`, the second derivative of
+$`s \mapsto -\sinh^2 s`. -/
 private theorem hasDerivAt_neg_two_mul_ofReal_sinh_mul_ofReal_cosh (s : ℝ) :
     HasDerivAt (fun s : ℝ => -(2 * Real.sinh s * Real.cosh s : ℂ))
       (-(2 * ((Real.cosh s : ℂ) ^ 2 + (Real.sinh s : ℂ) ^ 2))) s :=
   (((Real.hasDerivAt_sinh s).ofReal_comp.const_mul 2).mul
     (Real.hasDerivAt_cosh s).ofReal_comp).neg.congr_deriv (by ring)
 
-/-- **The Jacobi equation**: `L φ_λ = -(λ² + ρ²) φ_λ` with `ρ = α + β + 1`, at every `t ≠ 0` and for
-all complex `α`, `β`, `λ`. At the poles `α + 1 ∈ {0, -1, -2, …}` of `Γ` both sides are `0`. -/
+/-- *The Jacobi equation*: $`L \varphi_\lambda = -(\lambda^2 + \rho^2) \varphi_\lambda` with
+$`\rho = \alpha + \beta + 1`, at every $`t \ne 0` and for all complex {lean}`α`, {lean}`β`,
+$`\lambda`. At the poles $`\alpha + 1 \in \{0, -1, -2, \dots\}` of $`\Gamma` both sides are $`0`. -/
 theorem jacobiOperator_jacobiFunction (α β lam : ℂ) {t : ℝ} (ht : t ≠ 0) :
     jacobiOperator α β (jacobiFunction α β lam) t =
       -(lam ^ 2 + (α + β + 1) ^ 2) * jacobiFunction α β lam t := by

@@ -14,33 +14,39 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Integrability
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential Mellin inversion
 
-For `c > 0` and `Re w > 0`, the Cahen–Mellin integral is
-`∫ Γ(c + i y) w^{-(c + i y)} dy = 2π e^{-w}`, with the principal power. For real `w > 0` this is
-Mellin inversion for `Γ` (`Complex.integral_cpow_neg_mul_Gamma`). Since
-`‖w^{-(c + i y)}‖ = ‖w‖^{-c} e^{y arg w}` and `|arg w| < π / 2`, the exponential decay of `Γ` on
-vertical lines dominates the integrand locally uniformly in `w`, so the integral is holomorphic
-on the right half-plane, and the identity theorem extends the formula from the positive reals.
+For $`c > 0` and $`\operatorname{Re} w > 0`, the Cahen–Mellin integral is
+$`\int \Gamma(c + i y) w^{-(c + i y)} \, dy = 2\pi e^{-w}`, with the principal power. For real
+$`w > 0` this is Mellin inversion for $`\Gamma` ({name}`Complex.integral_cpow_neg_mul_Gamma`). Since
+$`\|w^{-(c + i y)}\| = \|w\|^{-c} e^{y \arg w}` and $`|\arg w| < \pi / 2`, the exponential decay of
+$`\Gamma` on vertical lines dominates the integrand locally uniformly in $`w`, so the integral is
+holomorphic on the right half-plane, and the identity theorem extends the formula from the positive
+reals.
 
 ## Main results
 
-* `Asymptotics.integrable_Gamma_mul_cpow_neg`: the Cahen–Mellin integrand is integrable for
-  `Re w > 0` on every vertical line `Re s = c` avoiding the poles of `Γ`.
-* `Asymptotics.integral_Gamma_mul_cpow_neg`: for `c > 0` the Cahen–Mellin integral equals
-  `2π e^{-w}`.
+* {forward}`Asymptotics.integrable_Gamma_mul_cpow_neg`: the Cahen–Mellin integrand is integrable for
+  $`\operatorname{Re} w > 0` on every vertical line $`\operatorname{Re} s = c` avoiding the poles of
+  $`\Gamma`.
+* {forward}`Asymptotics.integral_Gamma_mul_cpow_neg`: for $`c > 0` the Cahen–Mellin integral equals
+  $`2\pi e^{-w}`.
 
 ## References
 
 * [DLMF 5.2.1](https://dlmf.nist.gov/5.2.E1): Euler's integral, the Mellin transform of
-  `e^{-t}`.
+  $`e^{-t}`.
 * [DLMF §2.5](https://dlmf.nist.gov/2.5): Mellin transform methods, which use this kernel.
 
-The proof is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Gamma/Integrals/ExponentialMellin.lean`, which goes through a Fourier–Laplace integral in
-`log w` on a horizontal strip instead of working on the right half-plane.
+The proof is adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Gamma/Integrals/ExponentialMellin.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Integrals/ExponentialMellin.lean),
+which goes through a Fourier–Laplace integral in $`\log w` on a horizontal strip instead of working
+on the right half-plane.
 -/
 
 public section
@@ -51,8 +57,8 @@ open Complex
 
 namespace Asymptotics
 
-/-- If `|arg w| ≤ θ`, the Cahen–Mellin integrand is bounded by `‖w‖^{-c}` times
-`‖Γ(c + i y) e^{θ |y|}‖`. -/
+/-- If {lean}`|arg w| ≤ θ`, the Cahen–Mellin integrand is bounded by $`\|w\|^{-c}` times
+$`\|\Gamma(c + i y) e^{\theta |y|}\|`. -/
 private lemma norm_Gamma_mul_cpow_neg_le {c θ : ℝ} {w : ℂ} (hθ : |w.arg| ≤ θ) (y : ℝ) :
     ‖Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I))‖ ≤
       ‖w‖ ^ (-c) * ‖Gamma (c + y * I) * (Real.exp (θ * |y|) : ℂ)‖ := by
@@ -72,14 +78,14 @@ private lemma norm_Gamma_mul_cpow_neg_le {c θ : ℝ} {w : ℂ} (hθ : |w.arg| �
     _ = |w.arg| * |y| := abs_mul _ _
     _ ≤ θ * |y| := by gcongr
 
-/-- On a line `Re s = c` avoiding the poles of `Γ`, `Γ(c + i y) e^{θ |y|}` is integrable for
-`θ < π / 2`. -/
+/-- On a line $`\operatorname{Re} s = c` avoiding the poles of $`\Gamma`,
+$`\Gamma(c + i y) e^{\theta |y|}` is integrable for $`\theta < \pi / 2`. -/
 private lemma integrable_Gamma_mul_exp {c θ : ℝ} (hc : ∀ n : ℕ, c ≠ -n) (hθ : θ < π / 2) :
     Integrable fun y : ℝ ↦ Gamma (c + y * I) * (Real.exp (θ * |y|) : ℂ) := by
   simpa [VerticalIntegrable] using TauCeti.verticalIntegrable_Gamma_mul_exp_mul_abs_im hc hθ
 
-/-- The Cahen–Mellin integrand `y ↦ Γ(c + i y) w^{-(c + i y)}` is continuous on a line
-`Re s = c` avoiding the poles of `Γ`. -/
+/-- The Cahen–Mellin integrand $`y \mapsto \Gamma(c + i y) w^{-(c + i y)}` is continuous on a line
+$`\operatorname{Re} s = c` avoiding the poles of $`\Gamma`. -/
 private lemma continuous_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n) (w : ℂ) :
     Continuous fun y : ℝ ↦ Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I)) :=
   (continuous_Gamma_add_mul_I fun n ↦ by rw [ofReal_re]; exact hc n).mul
@@ -87,8 +93,9 @@ private lemma continuous_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : ℕ, c ≠ -
       -- the exponent has real part `-c ≠ 0`
       hc 0 (by simpa using congrArg re h)))
 
-/-- The Cahen–Mellin integrand `y ↦ Γ(c + i y) w^{-(c + i y)}` is integrable for `Re w > 0` on
-every line `Re s = c` avoiding the poles `0, -1, -2, …` of `Γ`. -/
+/-- The Cahen–Mellin integrand $`y \mapsto \Gamma(c + i y) w^{-(c + i y)}` is integrable for
+$`\operatorname{Re} w > 0` on every line $`\operatorname{Re} s = c` avoiding the poles
+$`0, -1, -2, \ldots` of $`\Gamma`. -/
 theorem integrable_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n) {w : ℂ} (hw : 0 < w.re) :
     Integrable fun y : ℝ ↦ Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I)) :=
   ((integrable_Gamma_mul_exp hc (abs_arg_lt_pi_div_two_iff.mpr (Or.inl hw))).norm.const_mul
@@ -96,8 +103,8 @@ theorem integrable_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n) {w 
     (continuous_Gamma_mul_cpow_neg hc w).aestronglyMeasurable
     (Eventually.of_forall (norm_Gamma_mul_cpow_neg_le le_rfl))
 
-/-- On a line `Re s = c` avoiding the poles of `Γ`, the Cahen–Mellin integral is holomorphic in
-`w` on the right half-plane. -/
+/-- On a line $`\operatorname{Re} s = c` avoiding the poles of $`\Gamma`, the Cahen–Mellin integral
+is holomorphic in $`w` on the right half-plane. -/
 private lemma analyticOnNhd_integral_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : ℕ, c ≠ -n) :
     AnalyticOnNhd ℂ (fun w : ℂ ↦ ∫ y : ℝ, Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I)))
       {w | 0 < w.re} := by
@@ -123,9 +130,9 @@ private lemma analyticOnNhd_integral_Gamma_mul_cpow_neg {c : ℝ} (hc : ∀ n : 
   · exact ((differentiableAt_id.cpow_const (mem_slitPlane_iff.mpr (Or.inl hw))).const_mul
       _).differentiableWithinAt
 
-/-- **Exponential Mellin inversion** (the Cahen–Mellin integral). For `c > 0` and `Re w > 0`,
-`y ↦ Γ(c + i y) w^{-(c + i y)}` is integrable and `∫ Γ(c + i y) w^{-(c + i y)} dy = 2π e^{-w}`,
-with the principal power. -/
+/-- *Exponential Mellin inversion* (the Cahen–Mellin integral). For $`c > 0` and
+$`\operatorname{Re} w > 0`, $`y \mapsto \Gamma(c + i y) w^{-(c + i y)}` is integrable and
+$`\int \Gamma(c + i y) w^{-(c + i y)} \, dy = 2\pi e^{-w}`, with the principal power. -/
 theorem integral_Gamma_mul_cpow_neg {c : ℝ} (hc : 0 < c) {w : ℂ} (hw : 0 < w.re) :
     Integrable (fun y : ℝ ↦ Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I))) ∧
       ∫ y : ℝ, Gamma (c + y * I) * w ^ (-((c : ℂ) + y * I)) = 2 * π * cexp (-w) := by

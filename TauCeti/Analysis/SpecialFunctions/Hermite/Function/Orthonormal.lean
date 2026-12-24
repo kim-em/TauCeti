@@ -9,32 +9,40 @@ public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Lp
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormality of the Hermite functions
 
-This file proves that the Hermite functions `ψₙ(x) = Hₙ(x√2) exp(-x²/2) / √(n!√π)`
-(`TauCeti.hermiteFunction`) form an orthonormal system in `L²(ℝ)`, both pointwise and as `Lp`
-vectors (the form the `hermiteHilbertBasis` construction consumes).
+This file proves that the Hermite functions
+$`\psi_n(x) = H_n(x\sqrt{2}) \exp(-x^2/2) / \sqrt{n!\sqrt{\pi}}` ({name}`TauCeti.hermiteFunction`)
+form an orthonormal system in $`L^2(\mathbb{R})`, both pointwise and as {name}`MeasureTheory.Lp`
+vectors (the form the Hermite Hilbert basis construction consumes).
 
-* `TauCeti.integral_hermiteFunction_mul_hermiteFunction`:
-  `∫ x, ψₘ(x) · ψₙ(x) = if m = n then 1 else 0`, the pointwise orthonormality relation. It is the
-  polynomial orthogonality relation `TauCeti.integral_hermite_mul_hermite_mul_gaussian`
-  (`∫ Hₘ Hₙ e^{-x²/2} = if m = n then n!√(2π) else 0`) transported across the
-  dilation `u = x√2` (`MeasureTheory.Measure.integral_comp_mul_right`): the Gaussian envelope
-  `exp(-x²/2)²` collapses to `exp(-(x√2)²/2)`, and the normalizations `√(n!√π)` cancel the
-  `n!√(2π)` self-pairing up to the Jacobian `(√2)⁻¹`.
-* `TauCeti.inner_hermiteFunctionLp`:
-  `⟪ψₘ, ψₙ⟫ = if m = n then 1 else 0` for the `Lp 𝕜 2 volume` vectors, over any `RCLike` scalar
-  field `𝕜`, obtained by rewriting the `L²` inner product as the pointwise integral above.
-* `TauCeti.orthonormal_hermiteFunctionLp`: `Orthonormal 𝕜 (hermiteFunctionLp 𝕜)`, immediate from the
-  inner-product formula via `orthonormal_iff_ite`.
-* `TauCeti.norm_hermiteFunctionLp`: every Hermite mode has `L²` norm one.
+* {forward}`TauCeti.integral_hermiteFunction_mul_hermiteFunction`:
+  $`\int \psi_m(x) \cdot \psi_n(x)\,dx = \text{if } m = n \text{ then } 1 \text{ else } 0`, the
+  pointwise orthonormality relation. It is the polynomial orthogonality relation
+  {name}`TauCeti.integral_hermite_mul_hermite_mul_gaussian`
+  ($`\int H_m H_n e^{-x^2/2} = \text{if } m = n \text{ then } n!\sqrt{2\pi} \text{ else } 0`)
+  transported across the dilation $`u = x\sqrt{2}`
+  ({name}`MeasureTheory.Measure.integral_comp_mul_right`): the Gaussian envelope $`\exp(-x^2/2)^2`
+  collapses to $`\exp(-(x\sqrt{2})^2/2)`, and the normalizations $`\sqrt{n!\sqrt{\pi}}` cancel the
+  $`n!\sqrt{2\pi}` self-pairing up to the Jacobian $`(\sqrt{2})^{-1}`.
+* {forward}`TauCeti.inner_hermiteFunctionLp`:
+  $`\langle \psi_m, \psi_n \rangle = \text{if } m = n \text{ then } 1 \text{ else } 0` for the
+  $`L^2(\mathbb{R}; \mathbb{k})` vectors, over any {name}`RCLike` scalar field $`\mathbb{k}`,
+  obtained by rewriting the $`L^2` inner product as the pointwise integral above.
+* {forward}`TauCeti.orthonormal_hermiteFunctionLp`:
+  {forward_lean (ns := TauCeti)}`∀ (𝕜 : Type) [RCLike 𝕜], Orthonormal 𝕜 (hermiteFunctionLp 𝕜)`,
+  immediate from the inner-product formula via {name}`orthonormal_iff_ite`.
+* {forward}`TauCeti.norm_hermiteFunctionLp`: every Hermite mode has $`L^2` norm one.
 
-The lower-level zeroth-mode normalizations `TauCeti.integral_hermiteFunction_zero_mul_self` and
-`TauCeti.norm_hermiteFunctionLp_zero` remain available to importers that do not need the full
-orthonormality development; `TauCeti.norm_hermiteFunctionLp 0` is the general theorem specialized
-to that mode.
+The lower-level zeroth-mode normalizations {name}`TauCeti.integral_hermiteFunction_zero_mul_self`
+and {name}`TauCeti.norm_hermiteFunctionLp_zero` remain available to importers that do not need the
+full orthonormality development; {forward}`TauCeti.norm_hermiteFunctionLp` at $`n = 0` is the
+general theorem specialized to that mode.
 -/
 
 public section
@@ -45,9 +53,10 @@ open MeasureTheory Polynomial Real
 
 /-! ## Pointwise orthonormality -/
 
-/-- **Orthonormality.** The Hermite functions are pointwise orthonormal in `L²(ℝ)`:
-`∫ x, ψₘ(x) · ψₙ(x) = if m = n then 1 else 0`. This is the polynomial orthogonality relation
-`integral_hermite_mul_hermite_mul_gaussian` pushed through the dilation `u = x√2`. -/
+/-- *Orthonormality.* The Hermite functions are pointwise orthonormal in $`L^2(\mathbb{R})`:
+$`\int \psi_m(x) \cdot \psi_n(x)\,dx = \text{if } m = n \text{ then } 1 \text{ else } 0`. This is
+the polynomial orthogonality relation {name}`integral_hermite_mul_hermite_mul_gaussian` pushed
+through the dilation $`u = x\sqrt{2}`. -/
 theorem integral_hermiteFunction_mul_hermiteFunction (m n : ℕ) :
     ∫ x : ℝ, hermiteFunction m x * hermiteFunction n x = if m = n then 1 else 0 := by
   -- The two Gaussian envelopes combine into the envelope at the dilated argument `x√2`.
@@ -89,13 +98,14 @@ theorem integral_hermiteFunction_mul_hermiteFunction (m n : ℕ) :
     field_simp
   · simp
 
-/-! ## Orthonormality of the `Lp` Hermite vectors -/
+/-! ## Orthonormality of the {name}`Lp` Hermite vectors -/
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Orthonormality, inner-product form.** The `Lp` Hermite vectors satisfy
-`⟪ψₘ, ψₙ⟫ = if m = n then 1 else 0`, over any `RCLike` scalar field, by evaluating the `L²` inner
-product as the pointwise integral `integral_hermiteFunction_mul_hermiteFunction`. -/
+/-- *Orthonormality, inner-product form.* The {name}`Lp` Hermite vectors satisfy
+$`\langle \psi_m, \psi_n \rangle = \text{if } m = n \text{ then } 1 \text{ else } 0`, over any
+{name}`RCLike` scalar field, by evaluating the $`L^2` inner product as the pointwise integral
+{name}`integral_hermiteFunction_mul_hermiteFunction`. -/
 theorem inner_hermiteFunctionLp (m n : ℕ) :
     inner 𝕜 (hermiteFunctionLp 𝕜 m) (hermiteFunctionLp 𝕜 n) = if m = n then (1 : 𝕜) else 0 := by
   calc
@@ -111,13 +121,15 @@ theorem inner_hermiteFunctionLp (m n : ℕ) :
         rw [integral_ofReal, integral_hermiteFunction_mul_hermiteFunction]
         split_ifs <;> simp
 
-/-- **Orthonormality in `Lp`.** The `Lp` Hermite functions form an orthonormal system in `L²(ℝ; 𝕜)`,
-for any `RCLike` scalar field `𝕜`. This is the orthonormality input the `hermiteHilbertBasis`
-construction feeds to `HilbertBasis.mkOfOrthogonalEqBot`. -/
+/-- *Orthonormality in {name}`Lp`.* The {name}`Lp` Hermite functions form an orthonormal system in
+$`L^2(\mathbb{R}; \mathbb{k})`, for any {name}`RCLike` scalar field {lean}`𝕜`. This is the
+orthonormality input the Hermite Hilbert basis construction feeds to
+{name (scope := "Mathlib.Analysis.InnerProductSpace.l2Space")}`HilbertBasis.mkOfOrthogonalEqBot`. -/
 theorem orthonormal_hermiteFunctionLp : Orthonormal 𝕜 (hermiteFunctionLp 𝕜) :=
   orthonormal_iff_ite.mpr inner_hermiteFunctionLp
 
-/-- **Unit norm.** Every Hermite function has `L²` norm one, over any `RCLike` scalar field. -/
+/-- *Unit norm.* Every Hermite function has $`L^2` norm one, over any {name}`RCLike` scalar field.
+-/
 @[simp]
 theorem norm_hermiteFunctionLp (n : ℕ) : ‖hermiteFunctionLp 𝕜 n‖ = 1 :=
   orthonormal_hermiteFunctionLp.norm_eq_one n

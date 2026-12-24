@@ -12,55 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Transformation
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weber's parabolic cylinder function as a confluent hypergeometric function
 
-Weber's function `U(a, z)` (`TauCeti.parabolicCylinderU`) is Tricomi's function `U(a, b, ·)`
-(`Complex.kummerU`) at the lower parameters `b = ½` and `b = 3/2` and the argument `z²/2`:
+Weber's function $`U(a, z)` ({name}`TauCeti.parabolicCylinderU`) is Tricomi's function
+$`U(a, b, \cdot)` ({name}`Complex.kummerU`) at the lower parameters $`b = 1/2` and $`b = 3/2` and
+the argument $`z^2/2`:
 
-* `U(a/2 + ¼, ½, z²/2) = 2^{a/2+¼} e^{z²/4} U(a, z)` (DLMF 13.6.12);
-* `U(a/2 + ¾, 3/2, z²/2) = 2^{a/2+¾} e^{z²/4} U(a, z) / z` (DLMF 13.6.13).
+* $`U(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2+1/4} e^{z^2/4} U(a, z)` (DLMF 13.6.12);
+* $`U(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2+3/4} e^{z^2/4} U(a, z) / z` (DLMF 13.6.13).
 
-The right sides are single-valued in `z`, up to the factor `1/z`, while the left sides are
-multivalued in `z²/2`. On the logarithmic plane, where `z = e^w` and `z²/2 = e^{2w − log 2}`, both
-identities hold for all complex `a` and `w`. On the principal branch they hold where
-`log (z²/2) = 2 log z − log 2`, that is for `z ≠ 0` with `−π/2 < arg z ≤ π/2`, in particular for
-`Re z > 0`. They fail at `z = −1`, for instance.
+The right sides are single-valued in $`z`, up to the factor $`1/z`, while the left sides are
+multivalued in $`z^2/2`. On the logarithmic plane, where $`z = e^w` and $`z^2/2 = e^{2w - \log 2}`,
+both identities hold for all complex $`a` and $`w`. On the principal branch they hold where
+$`\log (z^2/2) = 2 \log z - \log 2`, that is for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`, in
+particular for $`\operatorname{Re} z > 0`. They fail at $`z = -1`, for instance.
 
-Conversely, the even and odd parts of `U(a, ·)` are Kummer's functions at `z²/2`. With Kummer's
-function written as `M(a, b, z) = Γ(b) 𝐌(a, b, z)`, where `𝐌` is `Complex.regularizedHGFun`,
+Conversely, the even and odd parts of $`U(a, \cdot)` are Kummer's functions at $`z^2/2`. With
+Kummer's function written as $`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`, where $`\mathbf{M}` is
+{name}`Complex.regularizedHGFun`,
 
-* `M(a/2 + ¼, ½, z²/2) = 2^{a/2−¾} Γ(a/2 + ¾) e^{z²/4} (U(a, z) + U(a, −z)) / √π` (DLMF 13.6.14);
-* `M(a/2 + ¾, 3/2, z²/2) = 2^{a/2−5/4} Γ(a/2 + ¼) e^{z²/4} (U(a, −z) − U(a, z)) / (z √π)`
-  (DLMF 13.6.15), for `z ≠ 0`.
+* $`M(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2-3/4} \Gamma(a/2 + \frac{3}{4}) e^{z^2/4} (U(a, z) + U(a, -z)) / \sqrt{\pi}`
+  (DLMF 13.6.14);
+* $`M(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2-5/4} \Gamma(a/2 + \frac{1}{4}) e^{z^2/4} (U(a, -z) - U(a, z)) / (z \sqrt{\pi})`
+  (DLMF 13.6.15), for $`z \ne 0`.
 
 These need the Gamma factor on the right to be finite. The forms divided by that factor hold for
-every `a`.
+every $`a`.
 
 ## Main results
 
-* `Complex.kummerULog_one_half_eq_parabolicCylinderU`,
-  `Complex.kummerULog_three_halves_eq_parabolicCylinderU`: DLMF 13.6.12–13.6.13 on the
-  logarithmic plane, for all `a` and `w`.
-* `Complex.kummerU_one_half_eq_parabolicCylinderU`,
-  `Complex.kummerU_three_halves_eq_parabolicCylinderU`: DLMF 13.6.12–13.6.13 on the principal
-  branch, for `z ≠ 0` with `−π/2 < arg z ≤ π/2`.
-* `Complex.kummerU_parabolicCylinderU`: both identities for `Re z > 0`.
-* `Complex.parabolicCylinderU_eq_kummerU_one_half`,
-  `Complex.parabolicCylinderU_eq_kummerU_three_halves`: the first two forms of DLMF 12.7.14, for
-  `z ≠ 0` with `−π/2 < arg z ≤ π/2`.
-* `Complex.regularizedHGFun_one_half_div_Gamma`,
-  `Complex.mul_regularizedHGFun_three_halves_div_Gamma`:
-  DLMF 13.6.14–13.6.15 divided by the Gamma factor, for all `a` and `z`.
-* `Complex.Gamma_one_half_mul_regularizedHGFun`, `Complex.Gamma_three_halves_mul_regularizedHGFun`:
-  DLMF 13.6.14–13.6.15.
+* {forward}`Complex.kummerULog_one_half_eq_parabolicCylinderU`,
+  {forward}`Complex.kummerULog_three_halves_eq_parabolicCylinderU`: DLMF 13.6.12–13.6.13 on the
+  logarithmic plane, for all $`a` and $`w`.
+* {forward}`Complex.kummerU_one_half_eq_parabolicCylinderU`,
+  {forward}`Complex.kummerU_three_halves_eq_parabolicCylinderU`: DLMF 13.6.12–13.6.13 on the
+  principal branch, for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`.
+* {forward}`Complex.kummerU_parabolicCylinderU`: both identities for $`\operatorname{Re} z > 0`.
+* {forward}`Complex.parabolicCylinderU_eq_kummerU_one_half`,
+  {forward}`Complex.parabolicCylinderU_eq_kummerU_three_halves`: the first two forms of DLMF
+  12.7.14, for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`.
+* {forward}`Complex.regularizedHGFun_one_half_div_Gamma`,
+  {forward}`Complex.mul_regularizedHGFun_three_halves_div_Gamma`:
+  DLMF 13.6.14–13.6.15 divided by the Gamma factor, for all $`a` and $`z`.
+* {forward}`Complex.Gamma_one_half_mul_regularizedHGFun`,
+  {forward}`Complex.Gamma_three_halves_mul_regularizedHGFun`: DLMF 13.6.14–13.6.15.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §13.6(iv), <https://dlmf.nist.gov/13.6.iv>, and
-  §12.7(iv), <https://dlmf.nist.gov/12.7.iv>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7, Ex. 10.4,
+* NIST Digital Library of Mathematical Functions, §13.6(iv), {url}`https://dlmf.nist.gov/13.6.iv`,
+  and §12.7(iv), {url}`https://dlmf.nist.gov/12.7.iv`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7, Ex. 10.4,
   p. 259.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, equation (7.21), p. 179.
@@ -75,13 +81,14 @@ namespace Complex
 
 /-! ### Tricomi's function on the logarithmic plane -/
 
-/-- The argument `z²/2` at `z = e^w`: `e^{2w − log 2} = (e^w)²/2`. -/
+/-- The argument $`z^2/2` at $`z = e^w`: $`e^{2w - \log 2} = (e^w)^2/2`. -/
 private theorem exp_two_mul_sub_log_two (w : ℂ) : exp (2 * w - log 2) = exp w ^ 2 / 2 := by
   rw [exp_sub, exp_log two_ne_zero, ← exp_natCast_mul, Nat.cast_ofNat]
 
-/-- **Weber's function as Tricomi's function at `b = ½`** (DLMF 13.6.12), on the logarithmic plane:
-with `z = e^w`, so that `z²/2 = e^{2w − log 2}`,
-`U(a/2 + ¼, ½, z²/2) = 2^{a/2+¼} e^{z²/4} U(a, z)` for all complex `a` and `w`. -/
+/-- *Weber's function as Tricomi's function at $`b = 1/2`* (DLMF 13.6.12), on the logarithmic plane:
+with $`z = e^w`, so that $`z^2/2 = e^{2w - \log 2}`,
+$`U(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2+1/4} e^{z^2/4} U(a, z)` for all complex
+{lean}`a` and {lean}`w`. -/
 theorem kummerULog_one_half_eq_parabolicCylinderU (a w : ℂ) :
     kummerULog (a / 2 + 1 / 4) (1 / 2) (2 * w - log 2) =
       2 ^ (a / 2 + 1 / 4) * exp (exp w ^ 2 / 4) * parabolicCylinderU a (exp w) := by
@@ -116,9 +123,10 @@ theorem kummerULog_one_half_eq_parabolicCylinderU (a w : ℂ) :
       ring
     _ = _ := by simp only [M, N]; ring
 
-/-- **Weber's function as Tricomi's function at `b = 3/2`** (DLMF 13.6.13), on the logarithmic
-plane: with `z = e^w`, so that `z²/2 = e^{2w − log 2}`,
-`U(a/2 + ¾, 3/2, z²/2) = 2^{a/2+¾} e^{z²/4} U(a, z) / z` for all complex `a` and `w`. -/
+/-- *Weber's function as Tricomi's function at $`b = 3/2`* (DLMF 13.6.13), on the logarithmic plane:
+with $`z = e^w`, so that $`z^2/2 = e^{2w - \log 2}`,
+$`U(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2+3/4} e^{z^2/4} U(a, z) / z` for all complex {lean}`a`
+and {lean}`w`. -/
 theorem kummerULog_three_halves_eq_parabolicCylinderU (a w : ℂ) :
     kummerULog (a / 2 + 3 / 4) (3 / 2) (2 * w - log 2) =
       2 ^ (a / 2 + 3 / 4) * exp (exp w ^ 2 / 4) * parabolicCylinderU a (exp w) / exp w := by
@@ -137,25 +145,25 @@ theorem kummerULog_three_halves_eq_parabolicCylinderU (a w : ℂ) :
 
 /-! ### Tricomi's function on the principal branch -/
 
-/-- For `z ≠ 0` with `−π/2 < arg z ≤ π/2`, the principal logarithm of `z²/2` is
-`2 log z − log 2`. -/
+/-- For $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`, the principal logarithm of $`z^2/2` is
+$`2 \log z - \log 2`. -/
 private theorem log_sq_div_two {z : ℂ} (hz : z ≠ 0) (h₁ : -(π / 2) < arg z) (h₂ : arg z ≤ π / 2) :
     log (z ^ 2 / 2) = 2 * log z - log 2 := by
   have h := log_div_ofReal two_pos (pow_ne_zero 2 hz)
   rwa [ofReal_log zero_le_two, ofReal_ofNat, log_sq h₁ h₂] at h
 
-/-- **Weber's function as Tricomi's function at `b = ½`** (DLMF 13.6.12):
-`U(a/2 + ¼, ½, z²/2) = 2^{a/2+¼} e^{z²/4} U(a, z)` for every `a` and for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- *Weber's function as Tricomi's function at $`b = 1/2`* (DLMF 13.6.12):
+$`U(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2+1/4} e^{z^2/4} U(a, z)` for every {lean}`a` and
+for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem kummerU_one_half_eq_parabolicCylinderU (a : ℂ) {z : ℂ} (hz : z ≠ 0)
     (h₁ : -(π / 2) < arg z) (h₂ : arg z ≤ π / 2) :
     kummerU (a / 2 + 1 / 4) (1 / 2) (z ^ 2 / 2) =
       2 ^ (a / 2 + 1 / 4) * exp (z ^ 2 / 4) * parabolicCylinderU a z := by
   rw [kummerU_def, log_sq_div_two hz h₁ h₂, kummerULog_one_half_eq_parabolicCylinderU, exp_log hz]
 
-/-- **Weber's function as Tricomi's function at `b = 3/2`** (DLMF 13.6.13):
-`U(a/2 + ¾, 3/2, z²/2) = 2^{a/2+¾} e^{z²/4} U(a, z) / z` for every `a` and for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- *Weber's function as Tricomi's function at $`b = 3/2`* (DLMF 13.6.13):
+$`U(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2+3/4} e^{z^2/4} U(a, z) / z` for every {lean}`a` and for
+$`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem kummerU_three_halves_eq_parabolicCylinderU (a : ℂ) {z : ℂ} (hz : z ≠ 0)
     (h₁ : -(π / 2) < arg z) (h₂ : arg z ≤ π / 2) :
     kummerU (a / 2 + 3 / 4) (3 / 2) (z ^ 2 / 2) =
@@ -163,9 +171,10 @@ theorem kummerU_three_halves_eq_parabolicCylinderU (a : ℂ) {z : ℂ} (hz : z �
   rw [kummerU_def, log_sq_div_two hz h₁ h₂, kummerULog_three_halves_eq_parabolicCylinderU,
     exp_log hz]
 
-/-- **Weber's function in the right half-plane** (DLMF 13.6.12–13.6.13): for `Re z > 0`,
-`U(a/2 + ¼, ½, z²/2) = 2^{a/2+¼} e^{z²/4} U(a, z)` and
-`U(a/2 + ¾, 3/2, z²/2) = 2^{a/2+¾} e^{z²/4} U(a, z) / z`. -/
+/-- *Weber's function in the right half-plane* (DLMF 13.6.12–13.6.13): for
+$`\operatorname{Re} z > 0`,
+$`U(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2+1/4} e^{z^2/4} U(a, z)` and
+$`U(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2+3/4} e^{z^2/4} U(a, z) / z`. -/
 theorem kummerU_parabolicCylinderU (a : ℂ) {z : ℂ} (hz : 0 < z.re) :
     kummerU (a / 2 + 1 / 4) (1 / 2) (z ^ 2 / 2) =
         2 ^ (a / 2 + 1 / 4) * exp (z ^ 2 / 4) * parabolicCylinderU a z ∧
@@ -176,9 +185,9 @@ theorem kummerU_parabolicCylinderU (a : ℂ) {z : ℂ} (hz : 0 < z.re) :
   exact ⟨kummerU_one_half_eq_parabolicCylinderU a hz0 h₁ h₂.le,
     kummerU_three_halves_eq_parabolicCylinderU a hz0 h₁ h₂.le⟩
 
-/-- **Weber's function through Tricomi's** (DLMF 12.7.14, first form):
-`U(a, z) = 2^{−(a/2+¼)} e^{−z²/4} U(a/2 + ¼, ½, z²/2)` for every `a` and for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- *Weber's function through Tricomi's* (DLMF 12.7.14, first form):
+$`U(a, z) = 2^{-(a/2+1/4)} e^{-z^2/4} U(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2)` for every {lean}`a`
+and for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem parabolicCylinderU_eq_kummerU_one_half (a : ℂ) {z : ℂ} (hz : z ≠ 0)
     (h₁ : -(π / 2) < arg z) (h₂ : arg z ≤ π / 2) :
     parabolicCylinderU a z =
@@ -186,9 +195,9 @@ theorem parabolicCylinderU_eq_kummerU_one_half (a : ℂ) {z : ℂ} (hz : z ≠ 0
   rw [kummerU_one_half_eq_parabolicCylinderU a hz h₁ h₂, cpow_neg, neg_div, exp_neg]
   field_simp [exp_ne_zero]
 
-/-- **Weber's function through Tricomi's** (DLMF 12.7.14, second form):
-`U(a, z) = 2^{−(a/2+¾)} z e^{−z²/4} U(a/2 + ¾, 3/2, z²/2)` for every `a` and for `z ≠ 0` with
-`−π/2 < arg z ≤ π/2`. -/
+/-- *Weber's function through Tricomi's* (DLMF 12.7.14, second form):
+$`U(a, z) = 2^{-(a/2+3/4)} z e^{-z^2/4} U(a/2 + \frac{3}{4}, 3/2, z^2/2)` for every {lean}`a` and
+for $`z \ne 0` with $`-\pi/2 < \arg z \le \pi/2`. -/
 theorem parabolicCylinderU_eq_kummerU_three_halves (a : ℂ) {z : ℂ} (hz : z ≠ 0)
     (h₁ : -(π / 2) < arg z) (h₂ : arg z ≤ π / 2) :
     parabolicCylinderU a z =
@@ -199,10 +208,10 @@ theorem parabolicCylinderU_eq_kummerU_three_halves (a : ℂ) {z : ℂ} (hz : z �
 
 /-! ### Kummer's function through the even and odd parts of Weber's function -/
 
-/-- **The even part of Weber's function** (DLMF 13.6.14, divided by `Γ(a/2 + ¾)`): for all complex
-`a` and `z`,
-`𝐌(a/2 + ¼, ½, z²/2) / Γ(a/2 + ¾) = 2^{a/2−¾} e^{z²/4} (U(a, z) + U(a, −z)) / π`.
-At the poles of `Γ(a/2 + ¾)` both sides are `0`. -/
+/-- *The even part of Weber's function* (DLMF 13.6.14, divided by $`\Gamma(a/2 + \frac{3}{4})`): for
+all complex {lean}`a` and {lean}`z`,
+$`\mathbf{M}(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) / \Gamma(a/2 + \frac{3}{4}) = 2^{a/2-3/4} e^{z^2/4} (U(a, z) + U(a, -z)) / \pi`.
+At the poles of $`\Gamma(a/2 + \frac{3}{4})` both sides are $`0`. -/
 theorem regularizedHGFun_one_half_div_Gamma (a z : ℂ) :
     regularizedHGFun {a / 2 + 1 / 4} {1 / 2} (z ^ 2 / 2) / Gamma (a / 2 + 3 / 4) =
       2 ^ (a / 2 - 3 / 4) * exp (z ^ 2 / 4) *
@@ -222,10 +231,10 @@ theorem regularizedHGFun_one_half_div_Gamma (a z : ℂ) :
   linear_combination -(2 * M * (exp (z ^ 2 / 4) * exp (-z ^ 2 / 4)) * (√π * √π)) * e -
     M * (√π * √π) * hE - M * hπ
 
-/-- **The odd part of Weber's function** (DLMF 13.6.15, divided by `Γ(a/2 + ¼)` and multiplied by
-`z`): for all complex `a` and `z`,
-`z 𝐌(a/2 + ¾, 3/2, z²/2) / Γ(a/2 + ¼) = 2^{a/2−¼} e^{z²/4} (U(a, −z) − U(a, z)) / π`.
-At the poles of `Γ(a/2 + ¼)` both sides are `0`. -/
+/-- *The odd part of Weber's function* (DLMF 13.6.15, divided by $`\Gamma(a/2 + \frac{1}{4})` and
+multiplied by {lean}`z`): for all complex {lean}`a` and {lean}`z`,
+$`z \mathbf{M}(a/2 + \frac{3}{4}, 3/2, z^2/2) / \Gamma(a/2 + \frac{1}{4}) = 2^{a/2-1/4} e^{z^2/4} (U(a, -z) - U(a, z)) / \pi`.
+At the poles of $`\Gamma(a/2 + \frac{1}{4})` both sides are $`0`. -/
 theorem mul_regularizedHGFun_three_halves_div_Gamma (a z : ℂ) :
     z * regularizedHGFun {a / 2 + 3 / 4} {3 / 2} (z ^ 2 / 2) / Gamma (a / 2 + 1 / 4) =
       2 ^ (a / 2 - 1 / 4) * exp (z ^ 2 / 4) *
@@ -244,10 +253,10 @@ theorem mul_regularizedHGFun_three_halves_div_Gamma (a z : ℂ) :
   linear_combination -(M * (exp (z ^ 2 / 4) * exp (-z ^ 2 / 4)) * (√π * √π)) * e -
     M * (√π * √π) * hE - M * hπ
 
-/-- **Kummer's function at `b = ½` through Weber's** (DLMF 13.6.14): with
-`M(a, b, z) = Γ(b) 𝐌(a, b, z)`,
-`M(a/2 + ¼, ½, z²/2) = 2^{a/2−¾} Γ(a/2 + ¾) e^{z²/4} (U(a, z) + U(a, −z)) / √π` for every `z`,
-when `a/2 + ¾` is not a pole of `Γ`. -/
+/-- *Kummer's function at $`b = 1/2` through Weber's* (DLMF 13.6.14): with
+$`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`,
+$`M(a/2 + \frac{1}{4}, \frac{1}{2}, z^2/2) = 2^{a/2-3/4} \Gamma(a/2 + \frac{3}{4}) e^{z^2/4} (U(a, z) + U(a, -z)) / \sqrt{\pi}`
+for every {lean}`z`, when $`a/2 + \frac{3}{4}` is not a pole of $`\Gamma`. -/
 theorem Gamma_one_half_mul_regularizedHGFun {a : ℂ} (ha : ∀ n : ℕ, a / 2 + 3 / 4 ≠ -n) (z : ℂ) :
     Gamma (1 / 2) * regularizedHGFun {a / 2 + 1 / 4} {1 / 2} (z ^ 2 / 2) =
       2 ^ (a / 2 - 3 / 4) * Gamma (a / 2 + 3 / 4) * exp (z ^ 2 / 4) *
@@ -257,10 +266,10 @@ theorem Gamma_one_half_mul_regularizedHGFun {a : ℂ} (ha : ∀ n : ℕ, a / 2 +
   rw [h, Gamma_one_half_eq_sqrt, ← mul_self_ofReal_sqrt Real.pi_pos.le]
   field_simp [ofReal_sqrt_ne_zero Real.pi_pos]
 
-/-- **Kummer's function at `b = 3/2` through Weber's** (DLMF 13.6.15): with
-`M(a, b, z) = Γ(b) 𝐌(a, b, z)`,
-`M(a/2 + ¾, 3/2, z²/2) = 2^{a/2−5/4} Γ(a/2 + ¼) e^{z²/4} (U(a, −z) − U(a, z)) / (z √π)` for
-`z ≠ 0`, when `a/2 + ¼` is not a pole of `Γ`. -/
+/-- *Kummer's function at $`b = 3/2` through Weber's* (DLMF 13.6.15): with
+$`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`,
+$`M(a/2 + \frac{3}{4}, 3/2, z^2/2) = 2^{a/2-5/4} \Gamma(a/2 + \frac{1}{4}) e^{z^2/4} (U(a, -z) - U(a, z)) / (z \sqrt{\pi})`
+for $`z \ne 0`, when $`a/2 + \frac{1}{4}` is not a pole of $`\Gamma`. -/
 theorem Gamma_three_halves_mul_regularizedHGFun {a : ℂ} (ha : ∀ n : ℕ, a / 2 + 1 / 4 ≠ -n) {z : ℂ}
     (hz : z ≠ 0) :
     Gamma (3 / 2) * regularizedHGFun {a / 2 + 3 / 4} {3 / 2} (z ^ 2 / 2) =

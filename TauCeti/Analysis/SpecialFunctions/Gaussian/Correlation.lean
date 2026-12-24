@@ -11,6 +11,8 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.SpecialFunctions.Gaussian.PowerDecay
 
+set_option doc.verso true
+
 /-!
 # Uniform majorants for Gaussian-weighted correlations
 
@@ -21,9 +23,9 @@ The only extra summability required is that of the power weight on the exception
 For quadratic twists of theta sums, the exceptional pairs are those whose product has square
 odd part.
 
-This is the Gaussian-weight estimate used in `New.sum_sq_thetaSeries_jacobiSym_le` in the
-shorter GRH formalization (lsernau/grh-lean, commit `72fead1`,
-`grh/src/Lib/Analytic/QuadraticTwist.lean`).
+This is the Gaussian-weight estimate used in the source's lemma New.sum_sq_thetaSeries_jacobiSym_le
+in the shorter GRH formalization (lsernau/grh-lean, commit 72fead1,
+[grh/src/Lib/Analytic/QuadraticTwist.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/Lib/Analytic/QuadraticTwist.lean)).
 -/
 
 public section
@@ -82,10 +84,10 @@ private theorem gaussianPair_mul_correlation_le {δ E T u : ℝ} {j : ℕ}
       ring
     _ ≤ _ := by gcongr
 
-/-- A uniform summable majorant for Gaussian-weighted correlations. On the exceptional set `D`
-(typically the square pairs) the correlation bound is `X`. Outside `D` it is
-`2√(mn)(1 + log(mn))`. With `X ≤ T²` and scale `u ≥ 1/T`, the weighted bound at every pair
-is at most a summable coefficient times `T² u⁻²ᵟ`. -/
+/-- A uniform summable majorant for Gaussian-weighted correlations. On the exceptional set {lean}`D`
+(typically the square pairs) the correlation bound is $`X`. Outside {lean}`D` it is
+$`2\sqrt{mn}(1 + \log(mn))`. With $`X \le T^2` and scale $`u \ge 1/T`, the weighted bound at every
+pair is at most a summable coefficient times $`T^2 u^{-2\delta}`. -/
 theorem exists_summable_gaussian_correlation_majorant {j : ℕ} {δ : ℝ} (hδ : 0 < δ)
     (D : Set (ℕ+ × ℕ+)) [DecidablePred (· ∈ D)]
     (hD : Summable fun p : ℕ+ × ℕ+ ↦ if p ∈ D then

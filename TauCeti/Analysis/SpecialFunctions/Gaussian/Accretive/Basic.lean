@@ -10,27 +10,31 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import TauCeti.Analysis.Matrix.Accretive
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Gaussian integral for strictly accretive matrices
 
-For a strictly accretive matrix `A`, we compute the complex Gaussian integral with linear
-shift `a` against Lebesgue measure:
-`∫ x : ι → ℂ, exp (-(star x ⬝ᵥ A *ᵥ (x - a))) = π ^ Fintype.card ι * A.det⁻¹`
-(`TauCeti.integral_cexp_neg_star_dotProduct_mulVec`). Congruence to diagonal form and the
-Haar change of variables reduce it to `TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`.
+For a strictly accretive matrix $`A`, we compute the complex Gaussian integral with linear shift
+$`a` against Lebesgue measure:
+$`\int_{x : \iota \to \mathbb{C}} \exp\left(-\left(\operatorname{star}(x) \cdot A (x - a)\right)\right) = \pi^{\operatorname{card}(\iota)} \det(A)^{-1}`
+({forward}`TauCeti.integral_cexp_neg_star_dotProduct_mulVec`). Congruence to diagonal form and the
+Haar change of variables reduce it to {name}`TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`.
 
 ## Provenance
 
-This result adapts `New.Fock.integral_gauss` from
-`src/Lib/General/Analysis/GaussianIntegral.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The proof uses Lebesgue measure and Tau Ceti's diagonal Gaussian formula. The underlying
-matrix results adapt `Matrix.IsAccretive`, `Matrix.PosDef.isAccretive`,
-`Matrix.IsAccretive.det_ne_zero` and `New.Fock.exists_eq_conjTranspose_mul_diagonal_mul`.
-The change of variables adapts `New.Fock.map_mulVec_addHaar_eq_smul` and
-`New.lintegral_eq_norm_det_sq_mul_lintegral_mulVec` using Mathlib's Haar pushforward and
-Tau Ceti's real determinant formula for complex-linear maps.
+This result adapts the source's Gaussian integral theorem from the file
+src/Lib/General/Analysis/GaussianIntegral.lean in grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC). The proof uses Lebesgue measure and Tau Ceti's diagonal
+Gaussian formula. The underlying matrix results adapt the source's accretivity predicate for
+matrices, the source's lemma that positive definite matrices are accretive, the source's lemma that
+accretive matrices have nonzero determinant and the source's lemma that an accretive matrix is
+congruent to a diagonal matrix whose entries have positive real part. The change of variables
+adapts the source's lemma on pushing Haar measure forward along a matrix action and the source's
+lower-integral change-of-variables lemma using Mathlib's Haar pushforward and Tau Ceti's real
+determinant formula for complex-linear maps.
 -/
 
 public section
@@ -42,8 +46,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Multivariate complex Gaussian integral for a strictly accretive matrix `A`:
-`∫ x : ι → ℂ, exp (-(star x ⬝ᵥ A *ᵥ (x - a))) = π ^ Fintype.card ι * A.det⁻¹`. -/
+/-- Multivariate complex Gaussian integral for a strictly accretive matrix {lean}`A`:
+$`\int_{x : \iota \to \mathbb{C}} \exp\left(-\left(\operatorname{star}(x) \cdot A (x - a)\right)\right) = \pi^{\operatorname{card}(\iota)} \det(A)^{-1}`.
+-/
 theorem integral_cexp_neg_star_dotProduct_mulVec [DecidableEq ι] {A : Matrix ι ι ℂ}
     (hA : A.IsStrictlyAccretive) (a : ι → ℂ) :
     ∫ x : ι → ℂ, exp (-(star x ⬝ᵥ A *ᵥ (x - a))) = (Real.pi : ℂ) ^ Fintype.card ι * A.det⁻¹ := by

@@ -18,41 +18,50 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
 import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.Derivative
 import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.Growth
 import TauCeti.Analysis.SpecialFunctions.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace transform of the generalized hypergeometric function
 
-For `0 < Re a₀`, integrating `𝐅(𝐚; 𝐛; z t)` against the Gamma weight `e^{−t} t^{a₀−1}` adds the
-upper parameter `a₀` (DLMF 16.5.3):
+For $`0 < \operatorname{Re} a_0`, integrating $`\mathbf{F}(\mathbf{a}; \mathbf{b}; z t)` against the
+Gamma weight $`e^{-t} t^{a_0-1}` adds the upper parameter $`a_0` (DLMF 16.5.3):
 
-```text
+```
 𝐅(a₀, 𝐚; 𝐛; z) = Γ(a₀)⁻¹ ∫₀^∞ e^{−t} t^{a₀−1} 𝐅(𝐚; 𝐛; z t) dt.
 ```
 
-When `p = a.card < q = b.card` both sides are entire and the identity holds for every `z`; when
-`p = q` the left side is the principal branch of a `ₚ₊₁F_p` function, and the identity holds on the
-half-plane `Re z < 1`, which lies in the cut plane `ℂ \ [1, ∞)`.
+When $`p = \operatorname{card}(a) < q = \operatorname{card}(b)` both sides are entire and the
+identity holds for every $`z`; when $`p = q` the left side is the principal branch of a
+$`{}_{p+1}F_p` function, and the identity holds on the half-plane $`\operatorname{Re} z < 1`, which
+lies in the cut plane $`\mathbb{C} \setminus [1, \infty)`.
 
 Inside the disk of convergence of the left side, the identity follows by integrating the series of
-`𝐅(𝐚; 𝐛; z t)` term by term, since `∫₀^∞ e^{−t} t^{a₀+n−1} dt = Γ(a₀ + n) = (a₀)ₙ Γ(a₀)`. For
-`p < q` that disk is the whole plane. For `p = q` the growth bound
-`|𝐅(𝐚; 𝐛; w)| ≤ C (1 + |w|)^K e^{max(Re w, 0)}` dominates the integrand locally uniformly in `z` on
-`Re z < 1`, so the right side is holomorphic there, and the identity theorem extends the identity
-from the unit disk to the half-plane.
+$`\mathbf{F}(\mathbf{a}; \mathbf{b}; z t)` term by term, since
+$`\int_0^\infty e^{-t} t^{a_0+n-1}\,dt = \Gamma(a_0 + n) = (a_0)_n \Gamma(a_0)`. For $`p < q` that
+disk is the whole plane. For $`p = q` the growth bound
+$`|\mathbf{F}(\mathbf{a}; \mathbf{b}; w)| \le C (1 + |w|)^K e^{\max(\operatorname{Re} w, 0)}`
+dominates the integrand locally uniformly in $`z` on $`\operatorname{Re} z < 1`, so the right side
+is holomorphic there, and the identity theorem extends the identity from the unit disk to the
+half-plane.
 
 ## Main results
 
-* `Complex.regularizedHGFun_cons_eq_laplace`: the Laplace transform for Mathlib's series, inside
-  the disk of convergence of `𝐅(a₀, 𝐚; 𝐛; ·)`.
-* `Complex.regularizedGeneralizedHypergeometric_eq_laplace`: the Laplace transform DLMF 16.5.3 for
-  `𝐅`, for every `z` when `p < q` and for `Re z < 1` when `p = q`.
-* `Complex.generalizedHypergeometric_eq_laplace`: the same for `F = Γ(b₁) ⋯ Γ(b_q) 𝐅`.
+* {forward}`Complex.regularizedHGFun_cons_eq_laplace`: the Laplace transform for Mathlib's series,
+  inside the disk of convergence of $`\mathbf{F}(a_0, \mathbf{a}; \mathbf{b}; \cdot)`.
+* {forward}`Complex.regularizedGeneralizedHypergeometric_eq_laplace`: the Laplace transform DLMF
+  16.5.3 for $`\mathbf{F}`, for every $`z` when $`p < q` and for $`\operatorname{Re} z < 1` when
+  $`p = q`.
+* {forward}`Complex.generalizedHypergeometric_eq_laplace`: the same for
+  $`F = \Gamma(b_1) \cdots \Gamma(b_q) \mathbf{F}`.
 
 ## References
 
-* D. Duverney, *An Introduction to Hypergeometric Functions*, Birkhäuser, 2024, Exercise 3.17,
-  (3.64), for `a₀ = 1`.
-* NIST Digital Library of Mathematical Functions, equation 16.5.3, <https://dlmf.nist.gov/16.5.E3>.
+* D. Duverney, _An Introduction to Hypergeometric Functions_, Birkhäuser, 2024, Exercise 3.17,
+  (3.64), for $`a_0 = 1`.
+* NIST Digital Library of Mathematical Functions, equation 16.5.3,
+  {url}`https://dlmf.nist.gov/16.5.E3`.
 -/
 
 public section
@@ -63,9 +72,9 @@ open Set MeasureTheory Filter Topology
 
 namespace Complex
 
-/-- Under the hypotheses of the Laplace transform, `z` lies in the disk of convergence of the series
-of `𝐅(x, 𝐚; 𝐛; ·)`, for every `x`: that disk is the plane when `a.card < b.card`, and contains the
-unit disk when `a.card = b.card`. -/
+/-- Under the hypotheses of the Laplace transform, {lean}`z` lies in the disk of convergence of the
+series of $`\mathbf{F}(x, \mathbf{a}; \mathbf{b}; \cdot)`, for every {lean}`x`: that disk is the
+plane when {lean}`a.card < b.card`, and contains the unit disk when {lean}`a.card = b.card`. -/
 private theorem mem_eball_radius_regularizedHGFunSeries_cons {a b : Multiset ℂ}
     (h : a.card ≤ b.card) {z : ℂ} (hz : a.card = b.card → ‖z‖ < 1) (x : ℂ) :
     z ∈ Metric.eball (0 : ℂ) (regularizedHGFunSeries (x ::ₘ a) b).radius := by
@@ -74,10 +83,11 @@ private theorem mem_eball_radius_regularizedHGFunSeries_cons {a b : Multiset ℂ
   · rw [Metric.mem_eball, edist_zero_right]
     exact enorm_lt_radius_regularizedHGFunSeries_of_card_le_add_one (by simp [h]) (hz h)
 
-/-- **The Laplace transform of Mathlib's series.** When there are at most as many upper as lower
-parameters (`a.card ≤ b.card`) and `0 < Re a₀`,
-`𝐅(a₀, 𝐚; 𝐛; z) = Γ(a₀)⁻¹ ∫₀^∞ e^{−t} t^{a₀−1} 𝐅(𝐚; 𝐛; z t) dt` inside the disk of convergence of
-the left side: for every `z` when `a.card < b.card`, and for `‖z‖ < 1` when `a.card = b.card`. -/
+/-- *The Laplace transform of Mathlib's series.* When there are at most as many upper as lower
+parameters ({lean}`a.card ≤ b.card`) and $`0 < \operatorname{Re} a_0`,
+$`\mathbf{F}(a_0, \mathbf{a}; \mathbf{b}; z) = \Gamma(a_0)^{-1} \int_0^\infty e^{-t} t^{a_0-1} \mathbf{F}(\mathbf{a}; \mathbf{b}; z t)\,dt`
+inside the disk of convergence of the left side: for every {lean}`z` when {lean}`a.card < b.card`,
+and for $`\|z\| < 1` when {lean}`a.card = b.card`. -/
 theorem regularizedHGFun_cons_eq_laplace {a₀ : ℂ} {a b : Multiset ℂ} (h : a.card ≤ b.card)
     (ha₀ : 0 < a₀.re) {z : ℂ} (hz : a.card = b.card → ‖z‖ < 1) :
     regularizedHGFun (a₀ ::ₘ a) b z =
@@ -126,11 +136,12 @@ theorem regularizedHGFun_cons_eq_laplace {a₀ : ℂ} {a b : Multiset ℂ} (h : 
     regularizedHGFunCoeff_cons_left]
   ring
 
-/-- The bound on the Laplace integrand that dominates it locally uniformly in `y`. If `w ↦ g w`
-satisfies the growth bound `‖g w‖ ≤ C (1 + ‖w‖)ᴷ e^{max(Re w, 0)}`, `‖y‖ ≤ R`, `Re y ≤ 1 − κ` and
-`κ ≤ 1`, then for `t > 0`,
-`‖e^{−t} t^{a₀−1} g(y t)‖ ≤ C 2ᴷ⁻¹ (t^{σ−1} e^{−κ t} + Rᴷ t^{σ−1+K} e^{−κ t})`, where
-`σ = Re a₀`. -/
+/-- The bound on the Laplace integrand that dominates it locally uniformly in {lean}`y`. If
+$`w \mapsto g w` satisfies the growth bound
+$`\|g(w)\| \le C (1 + \|w\|)^K e^{\max(\operatorname{Re} w, 0)}`, $`\|y\| \le R`,
+$`\operatorname{Re} y \le 1 - \kappa` and $`\kappa \le 1`, then for $`t > 0`,
+$`\|e^{-t} t^{a_0-1} g(y t)\| \le C 2^{K-1} (t^{\sigma-1} e^{-\kappa t} + R^K t^{\sigma-1+K} e^{-\kappa t})`,
+where $`\sigma = \operatorname{Re} a_0`. -/
 private theorem norm_laplaceIntegrand_le {g : ℂ → ℂ} {C R κ : ℝ} {K : ℕ}
     (hg : ∀ w, ‖g w‖ ≤ C * (1 + ‖w‖) ^ K * Real.exp (max w.re 0)) (hκ : κ ≤ 1)
     (a₀ : ℂ) {y : ℂ} (hyn : ‖y‖ ≤ R) (hyre : y.re ≤ 1 - κ) {t : ℝ} (ht : 0 < t) :
@@ -164,10 +175,13 @@ private theorem norm_laplaceIntegrand_le {g : ℂ → ℂ} {C R κ : ℝ} {K : �
         gcongr
     _ = _ := by ring
 
-/-- For `p = q` and `0 < Re a₀`, the Laplace integral `z ↦ ∫₀^∞ e^{−t} t^{a₀−1} 𝐅(𝐚; 𝐛; z t) dt`
-is holomorphic on the half-plane `Re z < 1`. Near `z₀` with `Re z₀ < 1`, the growth bound of
-`𝐅(𝐚; 𝐛; ·)` dominates the integrand by `C 2ᴷ⁻¹ (t^{Re a₀−1} + Rᴷ t^{Re a₀−1+K}) e^{−κ t}` for
-some `R` and some `κ > 0`. -/
+/-- For $`p = q` and $`0 < \operatorname{Re} a_0`, the Laplace integral
+$`z \mapsto \int_0^\infty e^{-t} t^{a_0-1} \mathbf{F}(\mathbf{a}; \mathbf{b}; z t)\,dt` is
+holomorphic on the half-plane $`\operatorname{Re} z < 1`. Near $`z_0` with
+$`\operatorname{Re} z_0 < 1`, the growth bound of $`\mathbf{F}(\mathbf{a}; \mathbf{b}; \cdot)`
+dominates the integrand by
+$`C 2^{K-1} (t^{\operatorname{Re} a_0-1} + R^K t^{\operatorname{Re} a_0-1+K}) e^{-\kappa t}` for
+some $`R` and some $`\kappa > 0`. -/
 private theorem analyticOnNhd_laplace {a₀ : ℂ} {a b : Multiset ℂ} (h : a.card = b.card)
     (ha₀ : 0 < a₀.re) :
     AnalyticOnNhd ℂ (fun z => ∫ t in Ioi (0 : ℝ),
@@ -209,11 +223,12 @@ private theorem analyticOnNhd_laplace {a₀ : ℂ} {a b : Multiset ℂ} (h : a.c
   have hyn : ‖y‖ ≤ ‖z₀‖ + δ := by linarith [norm_le_norm_add_norm_sub' y z₀]
   exact norm_laplaceIntegrand_le hgrowth (min_le_right δ 1) a₀ hyn hyre ht
 
-/-- **The Laplace transform** (DLMF 16.5.3) in regularized form: when there are at most as many
-upper as lower parameters (`a.card ≤ b.card`) and `0 < Re a₀`,
-`𝐅(a₀, 𝐚; 𝐛; z) = Γ(a₀)⁻¹ ∫₀^∞ e^{−t} t^{a₀−1} 𝐅(𝐚; 𝐛; z t) dt` for every `z` when
-`a.card < b.card`, and for `Re z < 1` when `a.card = b.card`; then the left side is the principal
-branch of a `ₚ₊₁F_p` function on the cut plane, which contains the half-plane `Re z < 1`. -/
+/-- *The Laplace transform* (DLMF 16.5.3) in regularized form: when there are at most as many upper
+as lower parameters ({lean}`a.card ≤ b.card`) and $`0 < \operatorname{Re} a_0`,
+$`\mathbf{F}(a_0, \mathbf{a}; \mathbf{b}; z) = \Gamma(a_0)^{-1} \int_0^\infty e^{-t} t^{a_0-1} \mathbf{F}(\mathbf{a}; \mathbf{b}; z t)\,dt`
+for every {lean}`z` when {lean}`a.card < b.card`, and for $`\operatorname{Re} z < 1` when
+{lean}`a.card = b.card`; then the left side is the principal branch of a $`{}_{p+1}F_p` function on
+the cut plane, which contains the half-plane $`\operatorname{Re} z < 1`. -/
 theorem regularizedGeneralizedHypergeometric_eq_laplace {a₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card) (ha₀ : 0 < a₀.re) {z : ℂ} (hz : a.card = b.card → z.re < 1) :
     regularizedGeneralizedHypergeometric (a₀ ::ₘ a) b z =
@@ -237,10 +252,11 @@ theorem regularizedGeneralizedHypergeometric_eq_laplace {a₀ : ℂ} {a b : Mult
   rw [hw]
   exact regularizedHGFun_cons_eq_laplace h.le ha₀ fun _ => mem_ball_zero_iff.1 hw'
 
-/-- **The Laplace transform** (DLMF 16.5.3) for `F = Γ(b₁) ⋯ Γ(b_q) 𝐅`: when
-`a.card ≤ b.card` and `0 < Re a₀`,
-`F(a₀, 𝐚; 𝐛; z) = Γ(a₀)⁻¹ ∫₀^∞ e^{−t} t^{a₀−1} F(𝐚; 𝐛; z t) dt` for every `z` when
-`a.card < b.card`, and for `Re z < 1` when `a.card = b.card`. -/
+/-- *The Laplace transform* (DLMF 16.5.3) for $`F = \Gamma(b_1) \cdots \Gamma(b_q) \mathbf{F}`: when
+{lean}`a.card ≤ b.card` and $`0 < \operatorname{Re} a_0`,
+$`F(a_0, \mathbf{a}; \mathbf{b}; z) = \Gamma(a_0)^{-1} \int_0^\infty e^{-t} t^{a_0-1} F(\mathbf{a}; \mathbf{b}; z t)\,dt`
+for every {lean}`z` when {lean}`a.card < b.card`, and for $`\operatorname{Re} z < 1` when
+{lean}`a.card = b.card`. -/
 theorem generalizedHypergeometric_eq_laplace {a₀ : ℂ} {a b : Multiset ℂ}
     (h : a.card ≤ b.card) (ha₀ : 0 < a₀.re) {z : ℂ} (hz : a.card = b.card → z.re < 1) :
     generalizedHypergeometric (a₀ ::ₘ a) b z =

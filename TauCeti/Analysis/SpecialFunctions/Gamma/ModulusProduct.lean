@@ -11,39 +11,50 @@ import Mathlib.Topology.Algebra.InfiniteSum.Field
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.BalancedProduct
 import TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The modulus of `Γ` on vertical lines
+# The modulus of $`\Gamma` on vertical lines
 
-This file proves the infinite product for `Γ(x)² / |Γ(x + iy)|²` (DLMF 5.8.3), the resulting
-monotonicity of `|Γ(x + iy)| / Γ(x)` in `x > 0`, and the values of `|Γ|²` on the lines
-`Re z = 0` and `Re z = 1` (DLMF 5.4.3).
+This file proves the infinite product for $`\Gamma(x)^2 / |\Gamma(x + iy)|^2` (DLMF 5.8.3), the
+resulting monotonicity of $`|\Gamma(x + iy)| / \Gamma(x)` in $`x > 0`, and the values of
+$`|\Gamma|^2` on the lines $`\operatorname{Re} z = 0` and $`\operatorname{Re} z = 1` (DLMF 5.4.3).
 
 ## Main results
 
-* `TauCeti.norm_GammaSeq_div_GammaSeq_add_mul_I_sq`: the partial products of DLMF 5.8.3 as
-  `|GammaSeq x n / GammaSeq (x + iy) n|²`.
-* `TauCeti.hasProd_Gamma_norm_quotient`: for real `x ∉ {0, −1, −2, …}` and real `y`,
-  `∏_{k ≥ 0} (1 + y²/(x + k)²) = Γ(x)² / |Γ(x + iy)|²` (DLMF 5.8.3).
-* `TauCeti.norm_Gamma_add_mul_I_le`: `|Γ(x + iy)| ≤ Γ(x)/Γ(x′) · |Γ(x′ + iy)|` for
-  `0 < x ≤ x′`.
-* `TauCeti.Gamma_add_re_div_norm_Gamma_add_le`: `Γ(x + Re z)/|Γ(x + z)| ≤ Γ(Re z)/|Γ(z)|` for
-  `Re z > 0` and `x ≥ 0`.
-* `Real.norm_Gamma_mul_I_sq`: `|Γ(iy)|² = π / (y sinh(πy))` (DLMF 5.4.3).
-* `TauCeti.norm_Gamma_one_add_mul_I_sq`: `|Γ(1 + iy)|² = πy / sinh(πy)` for `y ≠ 0`.
-* `Nat.norm_Gamma_natCast_add_one_add_mul_I_sq`: the product formula for `|Γ(ℓ + 1 + iy)|²`.
+* {forward}`TauCeti.norm_GammaSeq_div_GammaSeq_add_mul_I_sq`: the partial products of DLMF 5.8.3 as
+  $`|\operatorname{GammaSeq}(x, n) / \operatorname{GammaSeq}(x + iy, n)|^2`.
+* {forward}`TauCeti.hasProd_Gamma_norm_quotient`: for real $`x \notin \{0, -1, -2, \ldots\}` and
+  real $`y`, $`\prod_{k \ge 0} (1 + y^2/(x + k)^2) = \Gamma(x)^2 / |\Gamma(x + iy)|^2` (DLMF 5.8.3).
+* {forward}`TauCeti.norm_Gamma_add_mul_I_le`:
+  $`|\Gamma(x + iy)| \le \Gamma(x)/\Gamma(x') \cdot |\Gamma(x' + iy)|` for $`0 < x \le x'`.
+* {forward}`TauCeti.Gamma_add_re_div_norm_Gamma_add_le`:
+  $`\Gamma(x + \operatorname{Re} z)/|\Gamma(x + z)| \le \Gamma(\operatorname{Re} z)/|\Gamma(z)|` for
+  $`\operatorname{Re} z > 0` and $`x \ge 0`.
+* {forward}`Real.norm_Gamma_mul_I_sq`: $`|\Gamma(iy)|^2 = \pi / (y \sinh(\pi y))` (DLMF 5.4.3).
+* {forward}`TauCeti.norm_Gamma_one_add_mul_I_sq`: $`|\Gamma(1 + iy)|^2 = \pi y / \sinh(\pi y)` for
+  $`y \ne 0`.
+* {forward}`Nat.norm_Gamma_natCast_add_one_add_mul_I_sq`: the product formula for
+  $`|\Gamma(\ell + 1 + iy)|^2`.
 
 ## Implementation notes
 
 The partial products and infinite product of 5.8.3 specialize the balanced product identities
-`TauCeti.prod_range_prod_div_eq_GammaSeq` and `TauCeti.hasProd_balanced` to a conjugate pair.
-The values on vertical lines come from the reflection formula `Complex.Gamma_mul_Gamma_one_sub` and
-`Γ(conj z) = conj Γ(z)`.
+{name}`TauCeti.prod_range_prod_div_eq_GammaSeq` and {name}`TauCeti.hasProd_balanced` to a conjugate
+pair. The values on vertical lines come from the reflection formula
+{name}`Complex.Gamma_mul_Gamma_one_sub` and
+$`\Gamma(\operatorname{conj} z) = \operatorname{conj} \Gamma(z)`.
 
 The proofs of DLMF 5.8.3 and 5.4.3 are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), files `DLMF/Gamma/Products.lean` and
-`DLMF/Gamma/SpecialValues.lean`. The product for `|Γ(ℓ + 1 + iy)|²` is adapted from
-`DLMF/Coulomb/Basic/Properties.lean` (`norm_Gamma_nat_add_one_add_I_mul_sq`) in the same project.
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/Gamma/Products.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Products.lean)
+and
+[DLMF/Gamma/SpecialValues.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/SpecialValues.lean).
+The product for $`|\Gamma(\ell + 1 + iy)|^2` is adapted from
+[DLMF/Coulomb/Basic/Properties.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Coulomb/Basic/Properties.lean)
+(the source's lemma for this squared modulus) in the same project.
 -/
 
 public section
@@ -78,7 +89,8 @@ private theorem balanced_modulus_factor {x : ℝ} (hx : ∀ n : ℕ, x ≠ -(n :
   field_simp
 
 /-- The partial products of DLMF 5.8.3 are the squared moduli of quotients of Gauss sequences:
-`|GammaSeq x n / GammaSeq (x + iy) n|² = ∏_{k ≤ n} (1 + y²/(x + k)²)` for `n > 0`. -/
+$`|\operatorname{GammaSeq}(x, n) / \operatorname{GammaSeq}(x + iy, n)|^2 = \prod_{k \le n} (1 + y^2/(x + k)^2)`
+for $`n > 0`. -/
 theorem norm_GammaSeq_div_GammaSeq_add_mul_I_sq {x : ℝ} (hx : ∀ n : ℕ, x ≠ -(n : ℝ)) (y : ℝ)
     {n : ℕ} (hn : 0 < n) :
     ‖GammaSeq x n / GammaSeq (x + y * I) n‖ ^ 2 =
@@ -100,8 +112,8 @@ theorem norm_GammaSeq_div_GammaSeq_add_mul_I_sq {x : ℝ} (hx : ∀ n : ℕ, x �
   simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, hval] at h
   exact h.symm
 
-/-- **DLMF 5.8.3.** For real `x` that is not a nonpositive integer and real `y`, the product
-`∏_{k ≥ 0} (1 + y²/(x + k)²)` converges to `Γ(x)² / |Γ(x + iy)|²`. -/
+/-- *DLMF 5.8.3.* For real {lean}`x` that is not a nonpositive integer and real {lean}`y`, the
+product $`\prod_{k \ge 0} (1 + y^2/(x + k)^2)` converges to $`\Gamma(x)^2 / |\Gamma(x + iy)|^2`. -/
 theorem hasProd_Gamma_norm_quotient {x : ℝ} (hx : ∀ n : ℕ, x ≠ -(n : ℝ)) (y : ℝ) :
     HasProd (fun k : ℕ => 1 + y ^ 2 / (x + k) ^ 2)
       (Real.Gamma x ^ 2 / ‖Gamma ((x : ℂ) + y * I)‖ ^ 2) := by
@@ -122,9 +134,9 @@ theorem hasProd_Gamma_norm_quotient {x : ℝ} (hx : ∀ n : ℕ, x ≠ -(n : ℝ
     rw [balanced_modulus_factor hx, norm_real, Real.norm_of_nonneg (by positivity)]
   simpa only [hnorm, hval] using h
 
-/-- The modulus of `Γ` on a horizontal line, compared at two real parts: for `0 < x ≤ x′`,
-`|Γ(x + iy)| ≤ Γ(x)/Γ(x′) · |Γ(x′ + iy)|`. This is the termwise comparison of the products in
-DLMF 5.8.3. -/
+/-- The modulus of $`\Gamma` on a horizontal line, compared at two real parts: for $`0 < x \le x'`,
+$`|\Gamma(x + iy)| \le \Gamma(x)/\Gamma(x') \cdot |\Gamma(x' + iy)|`. This is the termwise
+comparison of the products in DLMF 5.8.3. -/
 theorem norm_Gamma_add_mul_I_le {x x' : ℝ} (hx : 0 < x) (hxx' : x ≤ x') (y : ℝ) :
     ‖Gamma ((x : ℂ) + y * I)‖ ≤ Real.Gamma x / Real.Gamma x' * ‖Gamma ((x' : ℂ) + y * I)‖ := by
   have hx' : 0 < x' := hx.trans_le hxx'
@@ -150,8 +162,9 @@ theorem norm_Gamma_add_mul_I_le {x x' : ℝ} (hx : 0 < x) (hxx' : x ≤ x') (y :
   rw [div_mul_eq_mul_div, le_div_iff₀ hG']
   exact this
 
-/-- Along a horizontal line the ratio `Γ(x + Re z)/|Γ(x + z)|` is largest at `x = 0`: for
-`Re z > 0` and `x ≥ 0`, `Γ(x + Re z)/|Γ(x + z)| ≤ Γ(Re z)/|Γ(z)|`. -/
+/-- Along a horizontal line the ratio $`\Gamma(x + \operatorname{Re} z)/|\Gamma(x + z)|` is largest
+at $`x = 0`: for $`\operatorname{Re} z > 0` and $`x \ge 0`,
+$`\Gamma(x + \operatorname{Re} z)/|\Gamma(x + z)| \le \Gamma(\operatorname{Re} z)/|\Gamma(z)|`. -/
 theorem Gamma_add_re_div_norm_Gamma_add_le {z : ℂ} (hz : 0 < z.re) {x : ℝ} (hx : 0 ≤ x) :
     Real.Gamma (x + z.re) / ‖Gamma (x + z)‖ ≤ Real.Gamma z.re / ‖Gamma z‖ := by
   have hxz : 0 < x + z.re := by positivity
@@ -164,8 +177,8 @@ theorem Gamma_add_re_div_norm_Gamma_add_le {z : ℂ} (hz : 0 < z.re) {x : ℝ} (
     (norm_pos_iff.2 (Gamma_ne_zero_of_re_pos hz))]
   linarith
 
-/-- **DLMF 5.4.3.** `|Γ(iy)|² = π / (y sinh(πy))` for real `y`. At `y = 0` both sides are `0`,
-since `Γ(0) = 0` and division by zero is `0`. -/
+/-- *DLMF 5.4.3.* $`|\Gamma(iy)|^2 = \pi / (y \sinh(\pi y))` for real {lean}`y`. At $`y = 0` both
+sides are $`0`, since $`\Gamma(0) = 0` and division by zero is $`0`. -/
 theorem _root_.Real.norm_Gamma_mul_I_sq (y : ℝ) :
     ‖Complex.Gamma (y * I)‖ ^ 2 = π / (y * Real.sinh (π * y)) := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -191,8 +204,8 @@ theorem _root_.Real.norm_Gamma_mul_I_sq (y : ℝ) :
       Gamma (y * I) * Gamma (-(y * I)) * y * Real.sinh (π * y) * I_sq
   exact_mod_cast hsq
 
-/-- `|Γ(1 + iy)|² = πy / sinh(πy)` for real `y ≠ 0` (DLMF 5.4.3 with the recurrence). The
-value at `y = 0` is `Γ(1)² = 1`. -/
+/-- $`|\Gamma(1 + iy)|^2 = \pi y / \sinh(\pi y)` for real $`y \ne 0` (DLMF 5.4.3 with the
+recurrence). The value at $`y = 0` is $`\Gamma(1)^2 = 1`. -/
 theorem norm_Gamma_one_add_mul_I_sq {y : ℝ} (hy : y ≠ 0) :
     ‖Gamma (1 + y * I)‖ ^ 2 = π * y / Real.sinh (π * y) := by
   have hy' : (y : ℂ) ≠ 0 := by exact_mod_cast hy
@@ -200,7 +213,7 @@ theorem norm_Gamma_one_add_mul_I_sq {y : ℝ} (hy : y ≠ 0) :
     Real.norm_Gamma_mul_I_sq y, norm_mul, norm_I, mul_one, norm_real, Real.norm_eq_abs, sq_abs]
   field_simp
 
-/-- `|Γ(ℓ + 1 + iη)|² = |Γ(1 + iη)|² ∏_{k=1}^{ℓ} (η² + k²)`. -/
+/-- $`|\Gamma(\ell + 1 + i\eta)|^2 = |\Gamma(1 + i\eta)|^2 \prod_{k=1}^{\ell} (\eta^2 + k^2)`. -/
 theorem _root_.Nat.norm_Gamma_natCast_add_one_add_mul_I_sq (ℓ : ℕ) (η : ℝ) :
     ‖Gamma ((ℓ : ℂ) + 1 + η * I)‖ ^ 2 =
       ‖Gamma (1 + η * I)‖ ^ 2 * ∏ k ∈ Finset.Icc 1 ℓ, (η ^ 2 + (k : ℝ) ^ 2) := by

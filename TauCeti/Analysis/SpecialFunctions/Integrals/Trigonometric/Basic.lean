@@ -11,21 +11,25 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Image
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sine substitution with an inverse square-root weight
 
-On the monotone branch of sine, substituting `t = sin θ` replaces `dθ` by
-`(1 - t²)^(-1/2) dt`. The integral identity and its integrability equivalence include
-both endpoints `±π/2`; the resulting algebraic integrand can be singular at `±1`.
+On the monotone branch of sine, substituting $`t = \sin \theta` replaces $`d\theta` by
+$`(1 - t^2)^{-1/2} dt`. The integral identity and its integrability equivalence include
+both endpoints $`\pm\pi/2`; the resulting algebraic integrand can be singular at $`\pm1`.
 These formulas turn trigonometric elliptic integrals into algebraic integrals.
 
-The integral identity adapts B. Braams' `Carlson.integral_legendre_eq` in
-`lean-codes/Carlson/Elliptic/Standard.lean` (Apache-2.0), allowing either orientation
+The integral identity adapts B. Braams' the source's Legendre-form integral lemma in the file
+Carlson/Elliptic/Standard.lean of the lean-codes project (Apache-2.0), allowing either orientation
 and arbitrary endpoints in the monotone branch. Integrability uses the same substitution.
 
-Since `log (1 + sin θ)` is an antiderivative of `cos θ / (1 + sin θ)`, the integral of the latter
-over `[0, π/2]` is `log 2` (`TauCeti.integral_cos_div_one_add_sin`).
+Since $`\log(1 + \sin \theta)` is an antiderivative of $`\cos \theta / (1 + \sin \theta)`, the
+integral of the latter over $`[0, \pi/2]` is $`\log 2`
+({forward}`TauCeti.integral_cos_div_one_add_sin`).
 -/
 
 public section
@@ -46,7 +50,7 @@ private theorem sin_substitution_pullback {a b : ℝ}
   rw [← cos_sq', neg_div, rpow_neg (sq_nonneg _), ← sqrt_eq_rpow, sqrt_sq hc.le]
   simp [smul_smul, hc.ne']
 
-/-- The substitution `t = sin θ`, including the singular endpoints of the inverse
+/-- The substitution $`t = \sin \theta`, including the singular endpoints of the inverse
 square-root weight. No integrability hypothesis is needed for this identity of total integrals. -/
 theorem integral_comp_sin_eq_integral_rpow {a b : ℝ}
     (ha : |a| ≤ π / 2) (hb : |b| ≤ π / 2) (g : ℝ → E) :
@@ -60,7 +64,7 @@ theorem integral_comp_sin_eq_integral_rpow {a b : ℝ}
   · exact (cos_pos_of_mem_uIoo ha hb hθ).le
 
 /-- Integrability under the sine substitution. The equivalence includes the endpoints
-`t = ±1`, where the inverse square-root weight is singular. -/
+$`t = \pm1`, where the inverse square-root weight is singular. -/
 theorem intervalIntegrable_comp_sin_iff {a b : ℝ}
     (ha : |a| ≤ π / 2) (hb : |b| ≤ π / 2) (g : ℝ → E) :
     IntervalIntegrable (fun θ ↦ g (sin θ)) volume a b ↔
@@ -73,7 +77,8 @@ theorem intervalIntegrable_comp_sin_iff {a b : ℝ}
     exact (intervalIntegrable_congr_uIoo (sin_substitution_pullback ha hb g)).symm.trans hsub
   · exact (cos_pos_of_mem_uIoo ha hb hθ).le
 
-/-- `∫₀^{π/2} cos θ / (1 + sin θ) dθ = log 2`, as `θ ↦ log (1 + sin θ)` is an antiderivative. -/
+/-- $`\int_0^{\pi/2} \cos \theta / (1 + \sin \theta) \, d\theta = \log 2`, as
+{lean}`fun θ ↦ log (1 + sin θ)` is an antiderivative. -/
 theorem integral_cos_div_one_add_sin :
     ∫ θ in (0 : ℝ)..π / 2, cos θ / (1 + sin θ) = log 2 := by
   have hpi : (0 : ℝ) ≤ π / 2 := by positivity
@@ -87,8 +92,9 @@ theorem integral_cos_div_one_add_sin :
       (continuous_const.add continuous_sin).continuousOn fun θ hθ ↦ (hpos θ hθ).ne'))]
   norm_num
 
-/-- The substitutions `r = sin θ` and `r = e^{-t}`:
-`∫_{(0, π/2]} cos θ k(sin θ) dθ = ∫_{(0, ∞)} e^{-t} k(e^{-t}) dt`, both being `∫_{(0, 1)} k`. -/
+/-- The substitutions $`r = \sin \theta` and $`r = e^{-t}`:
+$`\int_{(0, \pi/2]} \cos \theta \, k(\sin \theta) \, d\theta = \int_{(0, \infty)} e^{-t} k(e^{-t}) \, dt`,
+both being $`\int_{(0, 1)} k`. -/
 theorem integral_cos_smul_comp_sin_eq_integral_exp_neg_smul (k : ℝ → E) :
     ∫ θ in Ioc 0 (π / 2), cos θ • k (sin θ) = ∫ t in Ioi 0, exp (-t) • k (exp (-t)) := by
   have h1 := integral_Icc_deriv_smul_of_deriv_nonneg (a := 0) (b := π / 2)

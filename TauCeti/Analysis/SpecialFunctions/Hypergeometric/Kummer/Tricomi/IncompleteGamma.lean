@@ -12,35 +12,46 @@ import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Complementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tricomi's function at `b = a`: incomplete Gamma and error functions
+# Tricomi's function at $`b = a`: incomplete Gamma and error functions
 
 At equal parameters Tricomi's function is an incomplete Gamma function,
-`U(a, a, z) = e^z Γ(1 - a, z)` (DLMF 13.6.6), and at `a = ½` the complementary error function,
-`U(½, ½, z²) = √π e^{z²} erfc z` for `Re z > 0` (DLMF 13.6.8).
+$`U(a, a, z) = e^z \Gamma(1 - a, z)` (DLMF 13.6.6), and at $`a = \tfrac{1}{2}` the complementary
+error function, $`U(\tfrac{1}{2}, \tfrac{1}{2}, z^2) = \sqrt{\pi}\, e^{z^2} \operatorname{erfc}(z)`
+for $`\operatorname{Re} z > 0` (DLMF 13.6.8).
 
-For `a ∉ ℤ` the first identity is the connection formula DLMF 13.2.42 for `U(a, a, z)`, in which
-`𝐌(a, a, z) = e^z / Γ(a)` and the second term is Tricomi's `γ*(1 - a, z)`, read against
-`Γ(1 - a, z) = Γ(1 - a) (1 - z^{1 - a} γ*(1 - a, z))`. Both sides are entire in `a`, so the
-identity extends to the integers by continuity.
+For $`a \notin \mathbb{Z}` the first identity is the connection formula DLMF 13.2.42 for
+$`U(a, a, z)`, in which $`\mathbf{M}(a, a, z) = e^z / \Gamma(a)` and the second term is Tricomi's
+$`\gamma\cdot(1 - a, z)`, read against
+$`\Gamma(1 - a, z) = \Gamma(1 - a) (1 - z^{1 - a} \gamma^*(1 - a, z))`. Both sides are entire in
+$`a`, so the identity extends to the integers by continuity.
 
 ## Main results
 
-* `Complex.kummerU_self` — `U(a, a, z) = e^z Γ(1 - a, z)` on the slit plane, for every `a`.
-* `Complex.kummerU_half_half_sq_of_re_pos` — `U(½, ½, z²) = √π e^{z²} erfc z` for `Re z > 0`.
-* `Complex.kummerU_half_half_sq` — the same at real `x > 0`, with `TauCeti.Real.erfc`.
-* `Complex.kummerU_one_sub_one_sub` — `U(1 - s, 1 - s, x) = e^x (Γ(s) - γ(s, x))` for real
-  `s, x > 0`, with the real lower incomplete Gamma function `TauCeti.lowerIncompleteGamma`.
+* {forward}`Complex.kummerU_self` — $`U(a, a, z) = e^z \Gamma(1 - a, z)` on the slit plane, for
+  every $`a`.
+* {forward}`Complex.kummerU_half_half_sq_of_re_pos` —
+  $`U(\tfrac{1}{2}, \tfrac{1}{2}, z^2) = \sqrt{\pi}\, e^{z^2} \operatorname{erfc}(z)` for
+  $`\operatorname{Re} z > 0`.
+* {forward}`Complex.kummerU_half_half_sq` — the same at real $`x > 0`, with
+  {name}`TauCeti.Real.erfc`.
+* {forward}`Complex.kummerU_one_sub_one_sub` —
+  $`U(1 - s, 1 - s, x) = e^x (\Gamma(s) - \gamma(s, x))` for real $`s, x > 0`, with the real lower
+  incomplete Gamma function {name}`TauCeti.lowerIncompleteGamma`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.6.6 and 13.6.8, <https://dlmf.nist.gov/13.6>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7, Ex. 10.2,
+* NIST Digital Library of Mathematical Functions, 13.6.6 and 13.6.8,
+  {url}`https://dlmf.nist.gov/13.6`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7, Ex. 10.2,
   p. 259.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §7.3.7, p. 186.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, (9.13.2), p. 272.
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, (9.13.2), p. 272.
 -/
 
 public section
@@ -52,8 +63,8 @@ open scoped Real
 
 namespace Complex
 
-/-- For `a ∉ ℤ`, the connection formula DLMF 13.2.42 at `b = a`:
-`U(a, a, z) = e^z Q(1 - a, z) Γ(1 - a)`. -/
+/-- For $`a \notin \mathbb{Z}`, the connection formula DLMF 13.2.42 at $`b = a`:
+$`U(a, a, z) = e^z Q(1 - a, z) \Gamma(1 - a)`. -/
 private theorem kummerU_self_of_ne_intCast {a z : ℂ} (ha : ∀ n : ℤ, a ≠ n) (hz : z ≠ 0) :
     kummerU a a z = exp z * (regularizedGammaQ (1 - a) z * Gamma (1 - a)) := by
   have hG : Gamma (1 - a) ≠ 0 := Gamma_ne_zero fun n h ↦ ha (n + 1) <| by
@@ -73,7 +84,8 @@ private theorem kummerU_self_of_ne_intCast {a z : ℂ} (ha : ∀ n : ℤ, a ≠ 
   -- After clearing `Γ(a)`, the two sides differ by a multiple of `e^z e^{-z} - 1`.
   linear_combination (z ^ (1 - a) * regularizedHGFun {1} {2 - a} z) * he
 
-/-- **DLMF 13.6.6**: `U(a, a, z) = e^z Γ(1 - a, z)` on the slit plane, for every complex `a`. -/
+/-- *DLMF 13.6.6*: $`U(a, a, z) = e^z \Gamma(1 - a, z)` on the slit plane, for every complex
+{lean}`a`. -/
 theorem kummerU_self (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     kummerU a a z = exp z * upperIncompleteGamma (1 - a) z := by
   refine congrFun (eq_of_forall_ne_intCast
@@ -86,8 +98,10 @@ theorem kummerU_self (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   rw [kummerU_self_of_ne_intCast hb (slitPlane_ne_zero hz),
     regularizedGammaQ_eq_upperIncompleteGamma_div _ hz, div_mul_cancel₀ _ hG]
 
-/-- **DLMF 13.6.8**: `U(½, ½, z²) = √π e^{z²} erfc z` for `Re z > 0`. The condition is needed: at
-`z = -1` the left side is `√π e erfc 1`. -/
+/-- *DLMF 13.6.8*:
+$`U(\tfrac{1}{2}, \tfrac{1}{2}, z^2) = \sqrt{\pi}\, e^{z^2} \operatorname{erfc}(z)` for
+$`\operatorname{Re} z > 0`. The condition is needed: at $`z = -1` the left side is
+$`\sqrt{\pi}\, e \operatorname{erfc}(1)`. -/
 theorem kummerU_half_half_sq_of_re_pos {z : ℂ} (hz : 0 < z.re) :
     kummerU (1 / 2) (1 / 2) (z ^ 2) =
       (Real.sqrt π : ℂ) * exp (z ^ 2) * TauCeti.Complex.erfc z := by
@@ -99,15 +113,16 @@ theorem kummerU_half_half_sq_of_re_pos {z : ℂ} (hz : 0 < z.re) :
     upperIncompleteGamma_half_sq_eq_erfc hz]
   ring
 
-/-- **DLMF 13.6.8** at real argument: `U(½, ½, x²) = √π e^{x²} erfc x` for `x > 0`, with the real
-complementary error function. -/
+/-- *DLMF 13.6.8* at real argument:
+$`U(\tfrac{1}{2}, \tfrac{1}{2}, x^2) = \sqrt{\pi}\, e^{x^2} \operatorname{erfc}(x)` for $`x > 0`,
+with the real complementary error function. -/
 theorem kummerU_half_half_sq {x : ℝ} (hx : 0 < x) :
     kummerU (1 / 2) (1 / 2) ((x : ℂ) ^ 2) =
       (Real.sqrt π : ℂ) * cexp ((x : ℂ) ^ 2) * (TauCeti.Real.erfc x : ℂ) := by
   rw [kummerU_half_half_sq_of_re_pos (by rwa [ofReal_re]), TauCeti.Complex.erfc_ofReal]
 
-/-- **DLMF 13.6.6** at real argument: `U(1 - s, 1 - s, x) = e^x (Γ(s) - γ(s, x))` for `s, x > 0`,
-with the real lower incomplete Gamma function. -/
+/-- *DLMF 13.6.6* at real argument: $`U(1 - s, 1 - s, x) = e^x (\Gamma(s) - \gamma(s, x))` for
+$`s, x > 0`, with the real lower incomplete Gamma function. -/
 theorem kummerU_one_sub_one_sub {s x : ℝ} (hs : 0 < s) (hx : 0 < x) :
     kummerU (1 - s) (1 - s) x =
       cexp x * ((Real.Gamma s - TauCeti.lowerIncompleteGamma s x : ℝ) : ℂ) := by

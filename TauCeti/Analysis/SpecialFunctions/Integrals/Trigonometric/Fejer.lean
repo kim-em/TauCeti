@@ -9,22 +9,26 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cosine transform of the triangular weight
 
-For `T > 0`, the decreasing triangular weight `1 - t / T` on `[0, T]` has cosine transform
-`T / 2 * sinc (T * y / 2) ^ 2` (`TauCeti.integral_one_sub_div_mul_cos_mul`). Up to
-normalization, this is the Fejér kernel of the real line. Stated with the oriented interval
-integral `∫ t in 0..T`, the identity holds for all real `T` and `y`. For `T > 0` the kernel is
-nonnegative, being `T / 2` times a square, and at most `T / 2` since `|sinc| ≤ 1`. It is at
-least `T / 2 * (23 / 24) ^ 2` while `|y| ≤ T⁻¹`, since then `sinc (T * y / 2) ≥ 23 / 24`
-(`TauCeti.le_sinc_of_abs_le_half`). Integrated against a finite measure, the kernel centred at
-`v` becomes the integral over `[0, T]`, weighted by `1 - t / T`, of the real part of the
-characteristic function rotated by the phase `-t * v`. Since the kernel is at least
-`T / 2 * (23 / 24) ^ 2` on the ball of radius `T⁻¹` about `v`, the mass of that ball is then at
-most `2 * (24 / 23) ^ 2 / T` times the integral of the modulus of the characteristic function over
-`[0, T]`.
+For $`T > 0`, the decreasing triangular weight $`1 - t / T` on $`[0, T]` has cosine transform
+{forward_lean}`T / 2 * Real.sinc (T * y / 2) ^ 2`
+({forward}`TauCeti.integral_one_sub_div_mul_cos_mul`). Up to normalization, this is the Fejér kernel
+of the real line. Stated with the oriented interval integral $`\int_0^T \ldots \, dt`, the identity
+holds for all real $`T` and $`y`. For $`T > 0` the kernel is nonnegative, being $`T / 2` times a
+square, and at most $`T / 2` since $`|\operatorname{sinc}| \le 1`. It is at least
+$`T / 2 \cdot (23 / 24)^2` while $`|y| \le T^{-1}`, since then
+$`\operatorname{sinc}(T \cdot y / 2) \ge 23 / 24` ({name}`TauCeti.le_sinc_of_abs_le_half`).
+Integrated against a finite measure, the kernel centred at $`v` becomes the integral over $`[0, T]`,
+weighted by $`1 - t / T`, of the real part of the characteristic function rotated by the phase
+$`-t \cdot v`. Since the kernel is at least $`T / 2 \cdot (23 / 24)^2` on the ball of radius
+$`T^{-1}` about $`v`, the mass of that ball is then at most $`2 \cdot (24 / 23)^2 / T` times the
+integral of the modulus of the characteristic function over $`[0, T]`.
 -/
 
 public section
@@ -33,9 +37,9 @@ open Real intervalIntegral
 
 namespace TauCeti
 
-/-- For `T > 0`, the cosine transform of the triangular weight `1 - t / T` on `[0, T]` is
-`T / 2 * sinc (T * y / 2) ^ 2`. Stated with the oriented interval integral `∫ t in 0..T`, the
-identity holds for all real `T` and `y`. -/
+/-- For $`T > 0`, the cosine transform of the triangular weight $`1 - t / T` on $`[0, T]` is
+{lean}`T / 2 * sinc (T * y / 2) ^ 2`. Stated with the oriented interval integral
+$`\int_0^T \ldots \, dt`, the identity holds for all real {lean}`T` and {lean}`y`. -/
 theorem integral_one_sub_div_mul_cos_mul (T y : ℝ) :
     ∫ t in 0..T, (1 - t / T) * cos (t * y) = T / 2 * sinc (T * y / 2) ^ 2 := by
   rcases eq_or_ne T 0 with rfl | hT

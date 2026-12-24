@@ -9,42 +9,48 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Fourier
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Gaussian norm-density integral
 
-For a finite index type `ι` with `n = Fintype.card ι`, this file evaluates the complex
-Gaussian-character integral on `ι → ℂ`
-```text
+For a finite index type $`\iota` with $`n = |\iota|`, this file evaluates the complex
+Gaussian-character integral on $`\iota \to \mathbb{C}`
+```
 ∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2) = π ^ n * ((1 - πit) ^ n)⁻¹
 ```
-via `TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`, and applies Fourier inversion
-(`TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv`) to evaluate the Fourier-inverted
-Gaussian norm-density integral
-```text
+via {name}`TauCeti.integral_cexp_neg_sum_mul_norm_sq_add`, and applies Fourier inversion
+({name}`TauCeti.integral_fourierChar_smul_add_two_pi_I_mul_pow_inv`) to evaluate the
+Fourier-inverted Gaussian norm-density integral
+```
 ∫ t : ℝ, 𝐞 (-t * α / 2) • ∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2)
   = 2 * π ^ n * α ^ (n - 1) * exp (-α) / (n - 1)!
 ```
-for `2 ≤ n` and `0 < α` (equal to twice the density of `∑ j, ‖x j‖ ^ 2` against the Gaussian
-`exp (-∑ j, ‖x j‖ ^ 2)` on `ι → ℂ`, with the factor `2` arising from the `t / 2` scaling in the
-character).
+for $`2 \le n` and $`0 < \alpha` (equal to twice the density of $`\sum_j \|x_j\|^2` against the
+Gaussian $`\exp\left(-\sum_j \|x_j\|^2\right)` on $`\iota \to \mathbb{C}`, with the factor $`2`
+arising from the $`t / 2` scaling in the character).
 
 ## Main results
 
-* `TauCeti.integral_cexp_neg_sum_norm_sq_mul_fourierChar`: for `n = Fintype.card ι`,
-  `∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2) = π ^ n * ((1 - πit) ^ n)⁻¹`.
-* `TauCeti.integral_fourierChar_smul_integral_cexp_neg_sum_norm_sq_mul_fourierChar`: for
-  `n = Fintype.card ι ≥ 2` and `0 < α`,
-  `∫ t, 𝐞 (-t * α / 2) • ∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2)`
-  equals `2 * π ^ n * α ^ (n - 1) * exp (-α) / (n - 1)!`, twice the density of `∑ j, ‖x j‖ ^ 2`
-  against the Gaussian on `ι → ℂ` (the factor `2` coming from the `t / 2` normalization).
+* {forward}`TauCeti.integral_cexp_neg_sum_norm_sq_mul_fourierChar`: for $`n = |\iota|`,
+  $`\int_{x : \iota \to \mathbb{C}} \exp\left(-\sum_j \|x_j\|^2\right) \mathbf{e}\left(t \left(\sum_j \|x_j\|^2\right) / 2\right) = \pi^n \left((1 - \pi i t)^n\right)^{-1}`.
+* {forward}`TauCeti.integral_fourierChar_smul_integral_cexp_neg_sum_norm_sq_mul_fourierChar`: for
+  $`n = |\iota| \ge 2` and $`0 < \alpha`,
+  $`\int_t \mathbf{e}(-t \alpha / 2) \cdot \int_{x : \iota \to \mathbb{C}} \exp\left(-\sum_j \|x_j\|^2\right) \mathbf{e}\left(t \left(\sum_j \|x_j\|^2\right) / 2\right)`
+  equals $`2 \cdot \pi^n \cdot \alpha^{n - 1} \cdot \exp (-\alpha) / (n - 1)!`, twice the density of
+  $`\sum_j \|x_j\|^2` against the Gaussian on $`\iota \to \mathbb{C}` (the factor $`2` coming from
+  the $`t / 2` normalization).
 
 ## Provenance
 
-Adapted from `grh-lean` (`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026
-Anthropic PBC), `grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean`
-(`New.integral_gaussian_mul_stdAddChar`, `New.integral_fourierChar_mul_inv_pow`), generalized here
-to arbitrary finite index types `[Fintype ι]`.
+Adapted from grh-lean ([https://github.com/lsernau/grh-lean][grhlean], Apache 2.0, Copyright 2026
+Anthropic PBC), the file grh/src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean (the source's
+Gaussian-times-additive-character integral lemma, the source's Fourier-inversion lemma for inverse
+powers), generalized here to arbitrary finite index types {forward_lean}`[Fintype ι]`.
+
+[grhlean]: https://github.com/lsernau/grh-lean
 -/
 
 public section
@@ -53,8 +59,10 @@ open Complex MeasureTheory Real
 
 namespace TauCeti
 
-/-- The Gaussian-character integral on `ι → ℂ` at real frequency `t`: with `n = Fintype.card ι`,
-`∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2) = π ^ n * ((1 - πit) ^ n)⁻¹`. -/
+/-- The Gaussian-character integral on $`\iota \to \mathbb{C}` at real frequency {lean}`t`: with
+$`n = |\iota|`,
+$`\int_{x : \iota \to \mathbb{C}} \exp\left(-\sum_j \|x_j\|^2\right) \mathbf{e}\left(t \left(\sum_j \|x_j\|^2\right) / 2\right) = \pi^n \left((1 - \pi i t)^n\right)^{-1}`.
+-/
 theorem integral_cexp_neg_sum_norm_sq_mul_fourierChar {ι : Type*} [Fintype ι] (t : ℝ) :
     ∫ x : ι → ℂ, cexp (-(∑ j, ‖x j‖ ^ 2 : ℝ)) *
         Real.fourierChar (t * (∑ j, ‖x j‖ ^ 2) / 2) =
@@ -76,11 +84,11 @@ theorem integral_cexp_neg_sum_norm_sq_mul_fourierChar {ι : Type*} [Fintype ι] 
   rw [hfun, h]
   simp [Finset.prod_const, div_eq_mul_inv, mul_pow, inv_pow]
 
-/-- With `n = Fintype.card ι ≥ 2` and `0 < α`,
-`∫ t : ℝ, 𝐞 (-t * α / 2) • ∫ x : ι → ℂ, exp (-∑ j, ‖x j‖ ^ 2) * 𝐞 (t * (∑ j, ‖x j‖ ^ 2) / 2)`
-equals `2 * π ^ n * α ^ (n - 1) * exp (-α) / (n - 1)!`, twice the density of `∑ j, ‖x j‖ ^ 2`
-against the Gaussian on `ι → ℂ` (with the factor `2` coming from the `t / 2` scaling in the
-character). -/
+/-- With $`n = |\iota| \ge 2` and $`0 < \alpha`,
+$`\int_{t \in \mathbb{R}} \mathbf{e}(-t \alpha / 2) \cdot \int_{x : \iota \to \mathbb{C}} \exp\left(-\sum_j \|x_j\|^2\right) \mathbf{e}\left(t \left(\sum_j \|x_j\|^2\right) / 2\right)`
+equals $`2 \cdot \pi^n \cdot \alpha^{n - 1} \cdot \exp (-\alpha) / (n - 1)!`, twice the density of
+$`\sum_j \|x_j\|^2` against the Gaussian on $`\iota \to \mathbb{C}` (with the factor $`2` coming
+from the $`t / 2` scaling in the character). -/
 theorem integral_fourierChar_smul_integral_cexp_neg_sum_norm_sq_mul_fourierChar {ι : Type*}
     [Fintype ι] (hι : 2 ≤ Fintype.card ι) {α : ℝ} (hα : 0 < α) :
     ∫ t : ℝ, Real.fourierChar (-t * α / 2) •

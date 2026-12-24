@@ -9,45 +9,50 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized associated Legendre equation
 
-The generalized associated Legendre equation (DLMF 14.29.1) of degree `ν` and orders `μ₁`, `μ₂` is
+The generalized associated Legendre equation (DLMF 14.29.1) of degree $`\nu` and orders $`\mu_1`,
+$`\mu_2` is
 
-`(1 − z²) w′′ − 2 z w′ + (ν (ν + 1) − μ₁² / (2 (1 − z)) − μ₂² / (2 (1 + z))) w = 0`.
+$`(1 - z^2) w'' - 2 z w' + (\nu (\nu + 1) - \mu_1^2 / (2 (1 - z)) - \mu_2^2 / (2 (1 + z))) w = 0`.
 
-It is Riemann's equation with singular points `1`, `−1`, `∞` and exponent pairs `{±½μ₁}`,
-`{±½μ₂}`, `{ν + 1, −ν}`. With the variable `t = (1 − z)/2` and the prefactor
-`(1 − z)^{−μ₁/2} (1 + z)^{−μ₂/2}` it becomes the hypergeometric equation (DLMF 15.10.1) with
-parameters `a = ν + 1 − ½(μ₁ + μ₂)`, `b = −ν − ½(μ₁ + μ₂)`, `c = 1 − μ₁`. Hence, with
+It is Riemann's equation with singular points $`1`, $`-1`, $`\infty` and exponent pairs `{±½μ₁}`,
+`{±½μ₂}`, `{ν + 1, −ν}`. With the variable $`t = (1 - z)/2` and the prefactor
+$`(1 - z)^{-\mu_1/2} (1 + z)^{-\mu_2/2}` it becomes the hypergeometric equation (DLMF 15.10.1) with
+parameters `a = ν + 1 − ½(μ₁ + μ₂)`, `b = −ν − ½(μ₁ + μ₂)`, $`c = 1 - \mu_1`. Hence, with
 `𝐅 = Complex.regularizedGaussHGFun` (the sum of the hypergeometric series, so for
-`‖1 − z‖ < 2`),
+$`\|1 - z\| < 2`),
 
 `w(z) = (1 − z)^{−μ₁/2} (1 + z)^{−μ₂/2} 𝐅(ν + 1 − ½(μ₁ + μ₂), −ν − ½(μ₁ + μ₂); 1 − μ₁; (1 − z)/2)`
 
-solves the equation where `1 − z ∈ slitPlane` and `‖1 − z‖ < 2` (a part of the doubly cut plane
-`1 − z, 1 + z ∈ slitPlane`), and so does the function with `μ₁` replaced by `−μ₁`. The
-continuation of `𝐅` off the disk, which would give the solution on the whole doubly cut plane, is
-not used here. With equal orders `μ₁ = μ₂ = μ` the equation is the associated Legendre equation
-(DLMF 14.2.2).
+solves the equation where `1 − z ∈ slitPlane` and $`\|1 - z\| < 2` (a part of the doubly cut plane
+`1 − z, 1 + z ∈ slitPlane`), and so does the function with $`\mu_1` replaced by $`-\mu_1`. The
+continuation of $`\mathbf{F}` off the disk, which would give the solution on the whole doubly cut
+plane, is not used here. With equal orders $`\mu_1 = \mu_2 = \mu` the equation is the associated
+Legendre equation (DLMF 14.2.2).
 
 ## Main results
 
-* `TauCeti.generalizedLegendreEquation_of_hypergeometricEquation`: if `u` solves the
-  hypergeometric equation with the parameters above at `(1 − z)/2`, then
-  `(1 − z)^{−μ₁/2} (1 + z)^{−μ₂/2} u((1 − z)/2)` solves 14.29.1 at `z`.
-* `Complex.generalizedLegendre_solution_of_norm_lt_two`,
-  `Complex.generalizedLegendre_solution_neg_of_norm_lt_two`: the solutions built from
-  `regularizedGaussHGFun` with `μ₁` and with `−μ₁` (DLMF 14.29.1).
-* `TauCeti.generalizedLegendreEquation_self_iff`: with equal orders, 14.29.1 is the associated
-  Legendre equation.
+* {forward}`TauCeti.generalizedLegendreEquation_of_hypergeometricEquation`: if $`u` solves the
+  hypergeometric equation with the parameters above at $`(1 - z)/2`, then
+  $`(1 - z)^{-\mu_1/2} (1 + z)^{-\mu_2/2} u((1 - z)/2)` solves 14.29.1 at $`z`.
+* {forward}`Complex.generalizedLegendre_solution_of_norm_lt_two`,
+  {forward}`Complex.generalizedLegendre_solution_neg_of_norm_lt_two`: the solutions built from
+  {forward_lean (ns := Complex)}`regularizedGaussHGFun` with $`\mu_1` and with $`-\mu_1` (DLMF
+  14.29.1).
+* {forward}`TauCeti.generalizedLegendreEquation_self_iff`: with equal orders, 14.29.1 is the
+  associated Legendre equation.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 14.29.1, 14.2.2 and 15.10.1,
-  <https://dlmf.nist.gov/14.29>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 5 §12.
+* NIST _Digital Library of Mathematical Functions_, 14.29.1, 14.2.2 and 15.10.1,
+  {url}`https://dlmf.nist.gov/14.29`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 5 §12.
 -/
 
 public section
@@ -59,13 +64,15 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **The generalized associated Legendre equation from the hypergeometric equation**
-(DLMF 14.29.1, 15.10.1). Let `1 − z` and `1 + z` lie in the slit plane, and let `u` be analytic at
-`t = (1 − z)/2` and solve the hypergeometric equation
-`t (1 − t) u′′ + (c − (a + b + 1) t) u′ − a b u = 0` there, with `a = ν + 1 − ½(μ₁ + μ₂)`,
-`b = −ν − ½(μ₁ + μ₂)`, `c = 1 − μ₁`. Then `w(z) = (1 − z)^{−μ₁/2} (1 + z)^{−μ₂/2} u((1 − z)/2)`
-solves the generalized associated Legendre equation
-`(1 − z²) w′′ − 2 z w′ + (ν (ν + 1) − μ₁² / (2 (1 − z)) − μ₂² / (2 (1 + z))) w = 0` at `z`. -/
+/-- *The generalized associated Legendre equation from the hypergeometric equation* (DLMF 14.29.1,
+15.10.1). Let $`1 - z` and $`1 + z` lie in the slit plane, and let {lean}`u` be analytic at
+$`t = (1 - z)/2` and solve the hypergeometric equation
+$`t (1 - t) u'' + (c - (a + b + 1) t) u' - a b u = 0` there, with `a = ν + 1 − ½(μ₁ + μ₂)`,
+`b = −ν − ½(μ₁ + μ₂)`, $`c = 1 - \mu_1`. Then
+$`w(z) = (1 - z)^{-\mu_1/2} (1 + z)^{-\mu_2/2} u((1 - z)/2)` solves the generalized associated
+Legendre equation
+$`(1 - z^2) w'' - 2 z w' + (\nu (\nu + 1) - \mu_1^2 / (2 (1 - z)) - \mu_2^2 / (2 (1 + z))) w = 0` at
+{lean}`z`. -/
 theorem generalizedLegendreEquation_of_hypergeometricEquation {ν μ₁ μ₂ z : ℂ} {u : ℂ → ℂ}
     (hz₁ : 1 - z ∈ slitPlane) (hz₂ : 1 + z ∈ slitPlane) (hu : AnalyticAt ℂ u ((1 - z) / 2))
     (h : (1 - z) / 2 * (1 - (1 - z) / 2) * deriv^[2] u ((1 - z) / 2) +
@@ -125,12 +132,13 @@ end TauCeti
 
 namespace Complex
 
-/-- **A solution of the generalized associated Legendre equation** (DLMF 14.29.1). On the part of
-the doubly cut plane `1 − z, 1 + z ∈ slitPlane` where `‖1 − z‖ < 2`, so that the hypergeometric
-series converges at `(1 − z)/2` (there `1 + z ∈ slitPlane` holds automatically),
+/-- *A solution of the generalized associated Legendre equation* (DLMF 14.29.1). On the part of the
+doubly cut plane `1 − z, 1 + z ∈ slitPlane` where $`\|1 - z\| < 2`, so that the hypergeometric
+series converges at $`(1 - z)/2` (there {lean}`1 + z ∈ slitPlane` holds automatically),
 `w(z) = (1 − z)^{−μ₁/2} (1 + z)^{−μ₂/2} 𝐅(ν + 1 − ½(μ₁ + μ₂), −ν − ½(μ₁ + μ₂); 1 − μ₁; (1 − z)/2)`
-solves `(1 − z²) w′′ − 2 z w′ + (ν (ν + 1) − μ₁² / (2 (1 − z)) − μ₂² / (2 (1 + z))) w = 0`, for all
-complex `ν`, `μ₁`, `μ₂`; here `𝐅 = regularizedGaussHGFun`. -/
+solves
+$`(1 - z^2) w'' - 2 z w' + (\nu (\nu + 1) - \mu_1^2 / (2 (1 - z)) - \mu_2^2 / (2 (1 + z))) w = 0`,
+for all complex {lean}`ν`, {lean}`μ₁`, {lean}`μ₂`; here `𝐅 = regularizedGaussHGFun`. -/
 theorem generalizedLegendre_solution_of_norm_lt_two (ν μ₁ μ₂ : ℂ) {z : ℂ}
     (hz₁ : 1 - z ∈ slitPlane) (hz : ‖1 - z‖ < 2) :
     let w : ℂ → ℂ := fun z => (1 - z) ^ (-μ₁ / 2) * (1 + z) ^ (-μ₂ / 2) *
@@ -148,12 +156,12 @@ theorem generalizedLegendre_solution_of_norm_lt_two (ν μ₁ μ₂ : ℂ) {z : 
   exact TauCeti.generalizedLegendreEquation_of_hypergeometricEquation hz₁ hz₂
     (analyticAt_regularizedGaussHGFun _ _ _ ht) (regularizedGaussHGFun_ode _ _ _ ht)
 
-/-- **The solution of the generalized associated Legendre equation with `μ₁` replaced by `−μ₁`**
-(DLMF 14.29.1). Since the equation depends on `μ₁` only through `μ₁²`, the function
-`(1 − z)^{μ₁/2} (1 + z)^{−μ₂/2} 𝐅(ν + 1 − ½(μ₂ − μ₁), −ν − ½(μ₂ − μ₁); 1 + μ₁; (1 − z)/2)` also
-solves it where `1 − z ∈ slitPlane` and `‖1 − z‖ < 2`; here `𝐅 = regularizedGaussHGFun`. It need
-not be linearly independent of `generalizedLegendre_solution_of_norm_lt_two`: for `μ₁ ∈ ℤ` the
-two are linearly dependent, and for `μ₁ = 0` they coincide. -/
+/-- *The solution of the generalized associated Legendre equation with {lean}`μ₁` replaced by
+$`-\mu_1`* (DLMF 14.29.1). Since the equation depends on {lean}`μ₁` only through $`\mu_1^2`, the
+function `(1 − z)^{μ₁/2} (1 + z)^{−μ₂/2} 𝐅(ν + 1 − ½(μ₂ − μ₁), −ν − ½(μ₂ − μ₁); 1 + μ₁; (1 − z)/2)`
+also solves it where `1 − z ∈ slitPlane` and $`\|1 - z\| < 2`; here `𝐅 = regularizedGaussHGFun`. It
+need not be linearly independent of {name}`generalizedLegendre_solution_of_norm_lt_two`: for
+$`\mu_1 \in \mathbb{Z}` the two are linearly dependent, and for $`\mu_1 = 0` they coincide. -/
 theorem generalizedLegendre_solution_neg_of_norm_lt_two (ν μ₁ μ₂ : ℂ) {z : ℂ}
     (hz₁ : 1 - z ∈ slitPlane) (hz : ‖1 - z‖ < 2) :
     let w : ℂ → ℂ := fun z => (1 - z) ^ (μ₁ / 2) * (1 + z) ^ (-μ₂ / 2) *
@@ -167,9 +175,9 @@ end Complex
 
 namespace TauCeti
 
-/-- **Equal orders** (DLMF 14.29.1, 14.2.2). For `z ≠ ±1`, the generalized associated Legendre
-equation with `μ₁ = μ₂ = μ` is the associated Legendre equation
-`(1 − z²) w′′ − 2 z w′ + (ν (ν + 1) − μ² / (1 − z²)) w = 0`. -/
+/-- *Equal orders* (DLMF 14.29.1, 14.2.2). For $`z \ne \pm1`, the generalized associated Legendre
+equation with $`\mu_1 = \mu_2 = \mu` is the associated Legendre equation
+$`(1 - z^2) w'' - 2 z w' + (\nu (\nu + 1) - \mu^2 / (1 - z^2)) w = 0`. -/
 theorem generalizedLegendreEquation_self_iff {ν μ z : ℂ} {w : ℂ → ℂ} (hz₁ : 1 - z ≠ 0)
     (hz₂ : 1 + z ≠ 0) :
     (1 - z ^ 2) * deriv^[2] w z - 2 * z * deriv w z +

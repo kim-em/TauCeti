@@ -11,47 +11,57 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi elliptic functions of a real variable
 
-For a modulus `k` with `k ^ 2 < 1`, the integral of the first kind `φ ↦ F(φ, k)` is an order
-isomorphism of `ℝ` (`TauCeti.Real.legendreFOrderIso`). This file defines its inverse, the
-**Jacobi amplitude** `jacobiAm k`, and the three basic Jacobi elliptic functions
-(DLMF §22.16(i))
+For a modulus $`k` with $`k^2 < 1`, the integral of the first kind $`\varphi \mapsto F(\varphi, k)`
+is an order isomorphism of $`\mathbb{R}` ({name}`TauCeti.Real.legendreFOrderIso`). This file defines
+its inverse, the *Jacobi amplitude* {forward_lean (ns := TauCeti.Real)}`jacobiAm k`, and the three
+basic Jacobi elliptic functions (DLMF §22.16(i))
 
-* `jacobiSn k u = sin (jacobiAm k u)`;
-* `jacobiCn k u = cos (jacobiAm k u)`;
-* `jacobiDn k u = √(1 - k ^ 2 * jacobiSn k u ^ 2)`,
+* {forward_lean (ns := TauCeti.Real)}`jacobiSn k u = Real.sin (jacobiAm k u)`;
+* {forward_lean (ns := TauCeti.Real)}`jacobiCn k u = Real.cos (jacobiAm k u)`;
+* {forward_lean (ns := TauCeti.Real)}`jacobiDn k u = √(1 - k ^ 2 * jacobiSn k u ^ 2)`,
 
-as functions `ℝ → ℝ` with the modulus as first argument. For `k ^ 2 ≥ 1` the amplitude is the junk
-value `id`; theorems that need `k ^ 2 < 1` say so.
+as functions $`\mathbb{R} \to \mathbb{R}` with the modulus as first argument. For $`k^2 \ge 1` the
+amplitude is the junk value {name}`id`; theorems that need $`k^2 < 1` say so.
 
 We prove the basic theory:
 
-* the amplitude inverts `F`, is odd, continuous and strictly increasing, satisfies
-  `am(u + 2 n K) = am(u) + n π` and `am(K) = π / 2`, has derivative `dn`, and is
-  nonexpansive in its argument;
-* the identities `sn² + cn² = 1` and `dn² + k² sn² = 1`, positivity of `dn`, and the parities of
-  `sn`, `cn` and `dn` in the argument and in the modulus;
-* the derivatives `sn′ = cn dn`, `cn′ = -sn dn`, `dn′ = -k² sn cn`, `(sn²)′ = 2 sn cn dn`,
-  and `(cn dn)′ = -sn (1 + k² - 2 k² sn²)`, and the first-order identity
-  `(sn′)² = (cn dn)² = (1 - sn²)(1 - k² sn²)`, with `hasDerivAt_deriv_jacobiSn_sq`
-  giving the second derivative of `sn²`;
-* the antiperiods `2K` of `sn` and `cn`, hence their period `4K`, the period `2K` of `dn`, the
-  reflections `sn(2K - u) = sn(u)`, `cn(2K - u) = -cn(u)`, `dn(2K - u) = dn(u)`, and the
-  values at `u = K`;
-* the points where `sn = 1`, and hence that `4K` is the least positive period of `sn`; `sn` maps
-  the principal interval `(-K, K)` into `(-1, 1)` and is strictly increasing on `[-K, K]`, `sn²` is
-  strictly increasing on `[0, K]`, `sn` is positive on `(0, 2K)` and `cn` is positive on `(-K, K)`;
-* the degeneration at modulus `0`: `am = id`, `sn = sin`, `cn = cos`, `dn = 1`.
+* the amplitude inverts $`F`, is odd, continuous and strictly increasing, satisfies
+  $`am(u + 2 n K) = am(u) + n \pi` and $`am(K) = \pi / 2`, has derivative $`\operatorname{dn}`, and
+  is nonexpansive in its argument;
+* the identities $`sn^2 + cn^2 = 1` and $`dn^2 + k^2 sn^2 = 1`, positivity of $`\operatorname{dn}`,
+  and the parities of $`\operatorname{sn}`, $`\operatorname{cn}` and $`\operatorname{dn}` in the
+  argument and in the modulus;
+* the derivatives $`sn' = cn dn`, $`cn' = -sn dn`, $`dn' = -k^2 sn cn`, $`(sn^2)' = 2 sn cn dn`, and
+  $`(\operatorname{cn} \operatorname{dn})' = -\operatorname{sn} (1 + k^2 - 2 k^2 \operatorname{sn}^2)`,
+  and the first-order identity $`(sn')^2 = (cn dn)^2 = (1 - sn^2)(1 - k^2 sn^2)`, with
+  {forward (full := TauCeti.Real.hasDerivAt_deriv_jacobiSn_sq)}`hasDerivAt_deriv_jacobiSn_sq` giving
+  the second derivative of $`sn^2`;
+* the antiperiods $`2K` of $`\operatorname{sn}` and $`\operatorname{cn}`, hence their period $`4K`,
+  the period $`2K` of $`\operatorname{dn}`, the reflections
+  $`\operatorname{sn}(2K - u) = \operatorname{sn}(u)`,
+  $`\operatorname{cn}(2K - u) = -\operatorname{cn}(u)`,
+  $`\operatorname{dn}(2K - u) = \operatorname{dn}(u)`, and the values at $`u = K`;
+* the points where $`\operatorname{sn} = 1`, and hence that $`4K` is the least positive period of
+  $`\operatorname{sn}`; $`\operatorname{sn}` maps the principal interval $`(-K, K)` into $`(-1, 1)`
+  and is strictly increasing on $`[-K, K]`, $`sn^2` is strictly increasing on $`[0, K]`,
+  $`\operatorname{sn}` is positive on $`(0, 2K)` and $`\operatorname{cn}` is positive on $`(-K, K)`;
+* the degeneration at modulus $`0`: $`\operatorname{am} = \operatorname{id}`,
+  $`\operatorname{sn} = \sin`, $`\operatorname{cn} = \cos`, $`\operatorname{dn} = 1`.
 
-Here `K = legendreK k` is the complete integral of the first kind.
+Here {forward_lean (ns := TauCeti.Real)}`K = legendreK k` is the complete integral of the first
+kind.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, Chapter 22, <https://dlmf.nist.gov/22>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, Chapter XXII.
+* NIST _Digital Library of Mathematical Functions_, Chapter 22, {url}`https://dlmf.nist.gov/22`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, Chapter XXII.
 -/
 
 public section
@@ -64,19 +74,20 @@ open _root_.Real Filter Set
 
 /-! ### Definitions -/
 
-/-- **The Jacobi amplitude** `am(u, k)` (DLMF §22.16(i)): for `k ^ 2 < 1`, the inverse of the
-integral of the first kind `φ ↦ F(φ, k)`, so that `F(am(u, k), k) = u`. For `k ^ 2 ≥ 1` it is the
-junk value `id`. -/
+/-- *The Jacobi amplitude* $`\operatorname{am}(u, k)` (DLMF §22.16(i)): for $`k^2 < 1`, the inverse
+of the integral of the first kind $`\varphi \mapsto F(\varphi, k)`, so that
+$`F(\operatorname{am}(u, k), k) = u`. For $`k^2 \ge 1` it is the junk value {name}`id`. -/
 def jacobiAm (k : ℝ) : ℝ → ℝ :=
   if hk : k ^ 2 < 1 then (legendreFOrderIso hk).symm else id
 
-/-- **The Jacobi elliptic function** `sn(u, k) = sin (am(u, k))`. -/
+/-- *The Jacobi elliptic function* $`\operatorname{sn}(u, k) = \sin(\operatorname{am}(u, k))`. -/
 def jacobiSn (k u : ℝ) : ℝ := sin (jacobiAm k u)
 
-/-- **The Jacobi elliptic function** `cn(u, k) = cos (am(u, k))`. -/
+/-- *The Jacobi elliptic function* $`\operatorname{cn}(u, k) = \cos(\operatorname{am}(u, k))`. -/
 def jacobiCn (k u : ℝ) : ℝ := cos (jacobiAm k u)
 
-/-- **The Jacobi elliptic function** `dn(u, k) = √(1 - k² sn²(u, k))`. -/
+/-- *The Jacobi elliptic function*
+$`\operatorname{dn}(u, k) = \sqrt{1 - k^2 \operatorname{sn}^2(u, k)}`. -/
 def jacobiDn (k u : ℝ) : ℝ := √(1 - k ^ 2 * jacobiSn k u ^ 2)
 
 theorem jacobiSn_def (k u : ℝ) : jacobiSn k u = sin (jacobiAm k u) := (rfl)
@@ -87,13 +98,14 @@ theorem jacobiDn_def (k u : ℝ) : jacobiDn k u = √(1 - k ^ 2 * jacobiSn k u ^
 
 /-! ### The amplitude -/
 
-/-- For `k ^ 2 < 1`, the inverse of the order isomorphism `φ ↦ F(φ, k)` is the amplitude. -/
+/-- For $`k^2 < 1`, the inverse of the order isomorphism $`\varphi \mapsto F(\varphi, k)` is the
+amplitude. -/
 @[simp]
 theorem coe_legendreFOrderIso_symm {k : ℝ} (hk : k ^ 2 < 1) :
     ⇑(legendreFOrderIso hk).symm = jacobiAm k := by
   simp only [jacobiAm, hk, ↓reduceDIte]
 
-/-- For `k ^ 2 ≥ 1` the amplitude is the junk value `id`. -/
+/-- For $`k^2 \ge 1` the amplitude is the junk value {name}`id`. -/
 theorem jacobiAm_of_one_le_sq {k : ℝ} (hk : 1 ≤ k ^ 2) : jacobiAm k = id := by
   simp only [jacobiAm, hk.not_gt, ↓reduceDIte]
 
@@ -105,7 +117,7 @@ theorem legendreF_jacobiAm {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) : legendreF (jac
 theorem jacobiAm_legendreF {k : ℝ} (hk : k ^ 2 < 1) (φ : ℝ) : jacobiAm k (legendreF φ k) = φ := by
   simpa using (legendreFOrderIso hk).symm_apply_apply φ
 
-/-- For `k ^ 2 < 1`, `am(u, k) = φ` exactly when `F(φ, k) = u`. -/
+/-- For $`k^2 < 1`, $`am(u, k) = \varphi` exactly when $`F(\varphi, k) = u`. -/
 theorem jacobiAm_eq_iff {k : ℝ} (hk : k ^ 2 < 1) {u φ : ℝ} :
     jacobiAm k u = φ ↔ legendreF φ k = u := by
   have h := (legendreFOrderIso hk).symm_apply_eq (x := φ) (y := u)
@@ -134,7 +146,7 @@ theorem jacobiAm_zero (k : ℝ) : jacobiAm k 0 = 0 := by
   · rw [jacobiAm_eq_iff hk, legendreF_zero]
   · rw [jacobiAm_of_one_le_sq (not_lt.1 hk), id]
 
-/-- The amplitude is odd: `am(-u, k) = -am(u, k)`. -/
+/-- The amplitude is odd: $`\operatorname{am}(-u, k) = -\operatorname{am}(u, k)`. -/
 @[simp]
 theorem jacobiAm_neg (k u : ℝ) : jacobiAm k (-u) = -jacobiAm k u := by
   by_cases hk : k ^ 2 < 1
@@ -150,14 +162,14 @@ theorem jacobiAm_neg_modulus (k : ℝ) : jacobiAm (-k) = jacobiAm k := by
   · rw [jacobiAm_of_one_le_sq (by rw [neg_sq]; exact not_lt.1 hk),
       jacobiAm_of_one_le_sq (not_lt.1 hk)]
 
-/-- At modulus `0` the amplitude is the identity. -/
+/-- At modulus $`0` the amplitude is the identity. -/
 @[simp]
 theorem jacobiAm_zero_modulus : jacobiAm 0 = id := by
   ext u
   rw [jacobiAm_eq_iff (by norm_num), id, legendreF_zero_modulus]
 
-/-- **Quasi-periodicity of the amplitude**: `am(u + 2 n K, k) = am(u, k) + n π` for every integer
-`n`. -/
+/-- *Quasi-periodicity of the amplitude*: $`am(u + 2 n K, k) = am(u, k) + n \pi` for every integer
+{lean}`n`. -/
 theorem jacobiAm_add_two_mul_int_mul_legendreK {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) (n : ℤ) :
     jacobiAm k (u + 2 * n * legendreK k) = jacobiAm k u + n * π := by
   rw [jacobiAm_eq_iff hk, legendreF_add_int_mul_pi hk, legendreF_jacobiAm hk]
@@ -166,7 +178,7 @@ theorem jacobiAm_add_two_mul_legendreK {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     jacobiAm k (u + 2 * legendreK k) = jacobiAm k u + π := by
   simpa using jacobiAm_add_two_mul_int_mul_legendreK hk u 1
 
-/-- The amplitude at a quarter period is `π / 2`: `am(K, k) = π / 2`. -/
+/-- The amplitude at a quarter period is $`\pi / 2`: $`am(K, k) = \pi / 2`. -/
 @[simp]
 theorem jacobiAm_legendreK {k : ℝ} (hk : k ^ 2 < 1) : jacobiAm k (legendreK k) = π / 2 := by
   rw [jacobiAm_eq_iff hk, legendreK_def]
@@ -177,13 +189,13 @@ theorem jacobiAm_legendreK {k : ℝ} (hk : k ^ 2 < 1) : jacobiAm k (legendreK k)
 theorem jacobiSn_sq_add_jacobiCn_sq (k u : ℝ) : jacobiSn k u ^ 2 + jacobiCn k u ^ 2 = 1 := by
   rw [jacobiSn_def, jacobiCn_def, sin_sq_add_cos_sq]
 
-/-- For `k ^ 2 ≤ 1`, the radicand defining `dn` is nonnegative. -/
+/-- For $`k^2 \le 1`, the radicand defining $`\operatorname{dn}` is nonnegative. -/
 theorem one_sub_sq_mul_jacobiSn_sq_nonneg {k : ℝ} (hk : k ^ 2 ≤ 1) (u : ℝ) :
     0 ≤ 1 - k ^ 2 * jacobiSn k u ^ 2 := by
   rw [jacobiSn_def]
   exact (sub_nonneg.2 hk).trans (one_sub_sq_le_one_sub_sq_mul_sin_sq k _)
 
-/-- For `k ^ 2 < 1`, the radicand defining `dn` is positive. -/
+/-- For $`k^2 < 1`, the radicand defining $`\operatorname{dn}` is positive. -/
 theorem one_sub_sq_mul_jacobiSn_sq_pos {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     0 < 1 - k ^ 2 * jacobiSn k u ^ 2 := by
   rw [jacobiSn_def]
@@ -221,17 +233,17 @@ theorem jacobiCn_zero (k : ℝ) : jacobiCn k 0 = 1 := by simp [jacobiCn_def]
 @[simp]
 theorem jacobiDn_zero (k : ℝ) : jacobiDn k 0 = 1 := by simp [jacobiDn_def]
 
-/-- `sn` is odd. -/
+/-- $`\operatorname{sn}` is odd. -/
 @[simp]
 theorem jacobiSn_neg (k u : ℝ) : jacobiSn k (-u) = -jacobiSn k u := by
   simp [jacobiSn_def]
 
-/-- `cn` is even. -/
+/-- $`\operatorname{cn}` is even. -/
 @[simp]
 theorem jacobiCn_neg (k u : ℝ) : jacobiCn k (-u) = jacobiCn k u := by
   simp [jacobiCn_def]
 
-/-- `dn` is even. -/
+/-- $`\operatorname{dn}` is even. -/
 @[simp]
 theorem jacobiDn_neg (k u : ℝ) : jacobiDn k (-u) = jacobiDn k u := by
   simp [jacobiDn_def]
@@ -251,7 +263,7 @@ theorem jacobiDn_neg_modulus (k : ℝ) : jacobiDn (-k) = jacobiDn k := by
   ext u
   simp [jacobiDn_def]
 
-/-! ### The degenerate modulus `k = 0` -/
+/-! ### The degenerate modulus $`k = 0` -/
 
 @[simp]
 theorem jacobiSn_zero_modulus : jacobiSn 0 = sin := by
@@ -279,7 +291,8 @@ theorem continuous_jacobiCn (k : ℝ) : Continuous (jacobiCn k) :=
 theorem continuous_jacobiDn (k : ℝ) : Continuous (jacobiDn k) :=
   (continuous_const.sub (continuous_const.mul ((continuous_jacobiSn k).pow 2))).sqrt
 
-/-- The derivative of the amplitude is `dn`: `am′(u, k) = dn(u, k)` (DLMF §22.16(i)). -/
+/-- The derivative of the amplitude is $`\operatorname{dn}`: $`am'(u, k) = dn(u, k)` (DLMF
+§22.16(i)). -/
 theorem hasDerivAt_jacobiAm {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (jacobiAm k) (jacobiDn k u) u := by
   have hF := hasDerivAt_legendreF hk (jacobiAm k u)
@@ -301,19 +314,19 @@ theorem lipschitzWith_jacobiAm (k : ℝ) : LipschitzWith 1 (jacobiAm k) := by
   · rw [jacobiAm_of_one_le_sq (le_of_not_gt hk)]
     exact LipschitzWith.id
 
-/-- `sn′ = cn · dn` (DLMF §22.13(i)). -/
+/-- $`sn' = cn \cdot dn` (DLMF §22.13(i)). -/
 theorem hasDerivAt_jacobiSn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (jacobiSn k) (jacobiCn k u * jacobiDn k u) u := by
   rw [show jacobiSn k = fun v ↦ sin (jacobiAm k v) from funext (jacobiSn_def k), jacobiCn_def]
   exact (hasDerivAt_jacobiAm hk u).sin
 
-/-- `cn′ = -sn · dn` (DLMF §22.13(i)). -/
+/-- $`cn' = -sn \cdot dn` (DLMF §22.13(i)). -/
 theorem hasDerivAt_jacobiCn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (jacobiCn k) (-jacobiSn k u * jacobiDn k u) u := by
   rw [show jacobiCn k = fun v ↦ cos (jacobiAm k v) from funext (jacobiCn_def k), jacobiSn_def]
   exact (hasDerivAt_jacobiAm hk u).cos
 
-/-- `dn′ = -k² · sn · cn` (DLMF §22.13(i)). -/
+/-- $`dn' = -k^2 \cdot sn \cdot cn` (DLMF §22.13(i)). -/
 theorem hasDerivAt_jacobiDn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (jacobiDn k) (-k ^ 2 * jacobiSn k u * jacobiCn k u) u := by
   have h := (((hasDerivAt_jacobiSn hk u).pow 2).const_mul (k ^ 2)).const_sub 1 |>.sqrt
@@ -324,27 +337,30 @@ theorem hasDerivAt_jacobiDn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
       eq_div_iff (mul_ne_zero two_ne_zero (jacobiDn_pos hk u).ne')]
     ring
 
-/-- The derivative of `sn²` is `2 · sn · (cn · dn)` for `k² < 1` (DLMF §22.13(i)). -/
+/-- The derivative of $`sn^2` is $`2 \cdot sn \cdot (cn \cdot dn)` for $`k^2 < 1` (DLMF §22.13(i)).
+-/
 theorem hasDerivAt_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (fun v ↦ jacobiSn k v ^ 2)
       (2 * jacobiSn k u * (jacobiCn k u * jacobiDn k u)) u := by
   simpa only [Nat.reduceSub, pow_one, Nat.cast_ofNat] using (hasDerivAt_jacobiSn hk u).fun_pow 2
 
-/-- For `k² ≤ 1`, the product `cn · dn` has square `(1 - sn²)(1 - k² sn²)`. -/
+/-- For $`k^2 \le 1`, the product $`cn \cdot dn` has square $`(1 - sn^2)(1 - k^2 sn^2)`. -/
 theorem jacobiCn_mul_jacobiDn_sq {k : ℝ} (hk : k ^ 2 ≤ 1) (u : ℝ) :
     (jacobiCn k u * jacobiDn k u) ^ 2 =
       (1 - jacobiSn k u ^ 2) * (1 - k ^ 2 * jacobiSn k u ^ 2) := by
   rw [mul_pow, jacobiDn_sq hk, ← jacobiSn_sq_add_jacobiCn_sq k u]
   ring
 
-/-- **The first-order differential equation of `sn`** (DLMF §22.13(ii)):
-`(sn′)² = (1 - sn²)(1 - k² sn²)`. -/
+/-- *The first-order differential equation of $`\operatorname{sn}`* (DLMF §22.13(ii)):
+$`(sn')^2 = (1 - sn^2)(1 - k^2 sn^2)`. -/
 theorem deriv_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     deriv (jacobiSn k) u ^ 2 = (1 - jacobiSn k u ^ 2) * (1 - k ^ 2 * jacobiSn k u ^ 2) := by
   rw [(hasDerivAt_jacobiSn hk u).deriv, jacobiCn_mul_jacobiDn_sq hk.le]
 
-/-- The derivative of `cn dn`, written in `sn` alone: for `k ^ 2 < 1`,
-`(cn dn)′ = -sn (1 + k² - 2 k² sn²)`. -/
+/-- The derivative of $`\operatorname{cn} \operatorname{dn}`, written in $`\operatorname{sn}` alone:
+for $`k^2 < 1`,
+$`(\operatorname{cn} \operatorname{dn})' = -\operatorname{sn} (1 + k^2 - 2 k^2 \operatorname{sn}^2)`.
+-/
 theorem hasDerivAt_jacobiCn_mul_jacobiDn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (fun v ↦ jacobiCn k v * jacobiDn k v)
       (-jacobiSn k u * (1 + k ^ 2 - 2 * k ^ 2 * jacobiSn k u ^ 2)) u := by
@@ -352,8 +368,8 @@ theorem hasDerivAt_jacobiCn_mul_jacobiDn {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
   linear_combination jacobiSn k u * jacobiDn_sq_add_sq_mul_jacobiSn_sq hk.le u +
     k ^ 2 * jacobiSn k u * jacobiSn_sq_add_jacobiCn_sq k u
 
-/-- For `k² < 1`, the second derivative of `sn²` is
-`2 (1 - 2 (1 + k²) sn² + 3 k² sn⁴)` (DLMF §22.13). -/
+/-- For $`k^2 < 1`, the second derivative of $`sn^2` is
+$`2 (1 - 2 (1 + k^2) sn^2 + 3 k^2 sn^4)` (DLMF §22.13). -/
 theorem hasDerivAt_deriv_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     HasDerivAt (deriv fun v ↦ jacobiSn k v ^ 2)
       (2 * (1 - 2 * (1 + k ^ 2) * jacobiSn k u ^ 2 + 3 * k ^ 2 * (jacobiSn k u ^ 2) ^ 2)) u := by
@@ -364,44 +380,49 @@ theorem hasDerivAt_deriv_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
 
 /-! ### Periods and values at the quarter period -/
 
-/-- `sn` changes sign under a shift by `2K`: `sn(u + 2K) = -sn(u)` (DLMF §22.4(iii)). -/
+/-- $`\operatorname{sn}` changes sign under a shift by $`2K`:
+$`\operatorname{sn}(u + 2K) = -\operatorname{sn}(u)` (DLMF §22.4(iii)). -/
 theorem jacobiSn_antiperiodic {k : ℝ} (hk : k ^ 2 < 1) :
     Function.Antiperiodic (jacobiSn k) (2 * legendreK k) := fun u ↦ by
   rw [jacobiSn_def, jacobiAm_add_two_mul_legendreK hk, sin_add_pi, jacobiSn_def]
 
-/-- `cn` changes sign under a shift by `2K`: `cn(u + 2K) = -cn(u)` (DLMF §22.4(iii)). -/
+/-- $`\operatorname{cn}` changes sign under a shift by $`2K`:
+$`\operatorname{cn}(u + 2K) = -\operatorname{cn}(u)` (DLMF §22.4(iii)). -/
 theorem jacobiCn_antiperiodic {k : ℝ} (hk : k ^ 2 < 1) :
     Function.Antiperiodic (jacobiCn k) (2 * legendreK k) := fun u ↦ by
   rw [jacobiCn_def, jacobiAm_add_two_mul_legendreK hk, cos_add_pi, jacobiCn_def]
 
-/-- `sn` has period `4K`. -/
+/-- $`\operatorname{sn}` has period $`4K`. -/
 theorem jacobiSn_periodic {k : ℝ} (hk : k ^ 2 < 1) :
     Function.Periodic (jacobiSn k) (4 * legendreK k) := by
   have h := (jacobiSn_antiperiodic hk).periodic_two_mul
   rwa [← mul_assoc, show (2 : ℝ) * 2 = 4 by norm_num] at h
 
-/-- `cn` has period `4K`. -/
+/-- $`\operatorname{cn}` has period $`4K`. -/
 theorem jacobiCn_periodic {k : ℝ} (hk : k ^ 2 < 1) :
     Function.Periodic (jacobiCn k) (4 * legendreK k) := by
   have h := (jacobiCn_antiperiodic hk).periodic_two_mul
   rwa [← mul_assoc, show (2 : ℝ) * 2 = 4 by norm_num] at h
 
-/-- `dn` has period `2K`. -/
+/-- $`\operatorname{dn}` has period $`2K`. -/
 theorem jacobiDn_periodic {k : ℝ} (hk : k ^ 2 < 1) :
     Function.Periodic (jacobiDn k) (2 * legendreK k) := fun u ↦ by
   rw [jacobiDn_def, jacobiSn_antiperiodic hk, neg_sq, jacobiDn_def]
 
-/-- `sn` is symmetric about `K`: `sn(2K - u) = sn(u)`. -/
+/-- $`\operatorname{sn}` is symmetric about $`K`:
+$`\operatorname{sn}(2K - u) = \operatorname{sn}(u)`. -/
 theorem jacobiSn_two_mul_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     jacobiSn k (2 * legendreK k - u) = jacobiSn k u := by
   rw [sub_eq_neg_add, jacobiSn_antiperiodic hk, jacobiSn_neg, neg_neg]
 
-/-- `cn` is antisymmetric about `K`: `cn(2K - u) = -cn(u)`. -/
+/-- $`\operatorname{cn}` is antisymmetric about $`K`:
+$`\operatorname{cn}(2K - u) = -\operatorname{cn}(u)`. -/
 theorem jacobiCn_two_mul_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     jacobiCn k (2 * legendreK k - u) = -jacobiCn k u := by
   rw [sub_eq_neg_add, jacobiCn_antiperiodic hk, jacobiCn_neg]
 
-/-- `dn` is symmetric about `K`: `dn(2K - u) = dn(u)`. -/
+/-- $`\operatorname{dn}` is symmetric about $`K`:
+$`\operatorname{dn}(2K - u) = \operatorname{dn}(u)`. -/
 theorem jacobiDn_two_mul_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (u : ℝ) :
     jacobiDn k (2 * legendreK k - u) = jacobiDn k u := by
   rw [sub_eq_neg_add, jacobiDn_periodic hk, jacobiDn_neg]
@@ -414,19 +435,21 @@ theorem jacobiSn_legendreK {k : ℝ} (hk : k ^ 2 < 1) : jacobiSn k (legendreK k)
 theorem jacobiCn_legendreK {k : ℝ} (hk : k ^ 2 < 1) : jacobiCn k (legendreK k) = 0 := by
   rw [jacobiCn_def, jacobiAm_legendreK hk, cos_pi_div_two]
 
-/-- `dn(K, k) = √(1 - k²)`, the complementary modulus. -/
+/-- $`dn(K, k) = \sqrt{1 - k^2}`, the complementary modulus. -/
 @[simp]
 theorem jacobiDn_legendreK {k : ℝ} (hk : k ^ 2 < 1) : jacobiDn k (legendreK k) = √(1 - k ^ 2) := by
   rw [jacobiDn_def, jacobiSn_legendreK hk, one_pow, mul_one]
 
-/-- For `k ^ 2 < 1`, on the principal interval `(-K, K)`, `sn` takes values in `(-1, 1)`. -/
+/-- For $`k^2 < 1`, on the principal interval $`(-K, K)`, $`\operatorname{sn}` takes values in
+$`(-1, 1)`. -/
 theorem mapsTo_jacobiSn_Ioo {k : ℝ} (hk : k ^ 2 < 1) :
     MapsTo (jacobiSn k) (Ioo (-legendreK k) (legendreK k)) (Ioo (-1) 1) := by
   have h := (strictMono_jacobiAm k).mapsTo_Ioo (a := -legendreK k) (b := legendreK k)
   rw [jacobiAm_neg, jacobiAm_legendreK hk] at h
   exact fun u hu ↦ (jacobiSn_def k u).symm ▸ mapsTo_sin_Ioo (h hu)
 
-/-- For `k ^ 2 < 1`, `sn` is strictly increasing on the closed principal interval `[-K, K]`. -/
+/-- For $`k^2 < 1`, $`\operatorname{sn}` is strictly increasing on the closed principal interval
+$`[-K, K]`. -/
 theorem strictMonoOn_jacobiSn {k : ℝ} (hk : k ^ 2 < 1) :
     StrictMonoOn (jacobiSn k) (Icc (-legendreK k) (legendreK k)) := by
   have h := (strictMono_jacobiAm k).monotone.mapsTo_Icc (a := -legendreK k) (b := legendreK k)
@@ -434,7 +457,7 @@ theorem strictMonoOn_jacobiSn {k : ℝ} (hk : k ^ 2 < 1) :
   intro x hx y hy hxy
   simpa only [jacobiSn_def] using strictMonoOn_sin (h hx) (h hy) (strictMono_jacobiAm k hxy)
 
-/-- For `k ^ 2 < 1`, `sn²` is strictly increasing on `[0, K]`. -/
+/-- For $`k^2 < 1`, $`sn^2` is strictly increasing on $`[0, K]`. -/
 theorem strictMonoOn_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) :
     StrictMonoOn (fun u ↦ jacobiSn k u ^ 2) (Icc 0 (legendreK k)) := by
   have hsub : Icc 0 (legendreK k) ⊆ Icc (-legendreK k) (legendreK k) :=
@@ -445,7 +468,7 @@ theorem strictMonoOn_jacobiSn_sq {k : ℝ} (hk : k ^ 2 < 1) :
   refine pow_lt_pow_left₀ (strictMonoOn_jacobiSn hk (hsub hx) (hsub hy) hxy) ?_ two_ne_zero
   simpa using (strictMonoOn_jacobiSn hk).monotoneOn h0 (hsub hx) hx.1
 
-/-- For `k ^ 2 < 1`, `sn` is positive on `(0, 2K)`. -/
+/-- For $`k^2 < 1`, $`\operatorname{sn}` is positive on $`(0, 2K)`. -/
 theorem jacobiSn_pos {k : ℝ} (hk : k ^ 2 < 1) {u : ℝ} (hu : u ∈ Ioo 0 (2 * legendreK k)) :
     0 < jacobiSn k u := by
   have h2K : jacobiAm k (2 * legendreK k) = π := by
@@ -454,14 +477,15 @@ theorem jacobiSn_pos {k : ℝ} (hk : k ^ 2 < 1) {u : ℝ} (hu : u ∈ Ioo 0 (2 *
   exact sin_pos_of_pos_of_lt_pi (jacobiAm_zero k ▸ strictMono_jacobiAm k hu.1)
     (h2K ▸ strictMono_jacobiAm k hu.2)
 
-/-- For `k ^ 2 < 1`, `cn` is positive on the principal interval `(-K, K)`. -/
+/-- For $`k^2 < 1`, $`\operatorname{cn}` is positive on the principal interval $`(-K, K)`. -/
 theorem jacobiCn_pos {k : ℝ} (hk : k ^ 2 < 1) {u : ℝ}
     (hu : u ∈ Ioo (-legendreK k) (legendreK k)) : 0 < jacobiCn k u := by
   have h := (strictMono_jacobiAm k).mapsTo_Ioo (a := -legendreK k) (b := legendreK k)
   rw [jacobiAm_neg, jacobiAm_legendreK hk] at h
   exact (jacobiCn_def k u).symm ▸ cos_pos_of_mem_Ioo (h hu)
 
-/-- `sn` attains the value `1` exactly at the points `K + 4 n K`, `n ∈ ℤ`. -/
+/-- $`\operatorname{sn}` attains the value $`1` exactly at the points $`K + 4 n K`,
+$`n \in \mathbb{Z}`. -/
 theorem jacobiSn_eq_one_iff {k : ℝ} (hk : k ^ 2 < 1) {u : ℝ} :
     jacobiSn k u = 1 ↔ ∃ n : ℤ, legendreK k + n * (4 * legendreK k) = u := by
   rw [jacobiSn_def, sin_eq_one_iff]
@@ -473,8 +497,8 @@ theorem jacobiSn_eq_one_iff {k : ℝ} (hk : k ^ 2 < 1) {u : ℝ} :
     ← legendreK_def]
   constructor <;> rintro rfl <;> ring
 
-/-- `4K` is the least positive period of `sn` (DLMF §22.4(i)). For `k = 0` it is the least
-positive period `2π` of `sin`. -/
+/-- $`4K` is the least positive period of $`\operatorname{sn}` (DLMF §22.4(i)). For $`k = 0` it is
+the least positive period $`2\pi` of {name}`sin`. -/
 theorem isLeast_jacobiSn_period {k : ℝ} (hk : k ^ 2 < 1) :
     IsLeast {p | 0 < p ∧ Function.Periodic (jacobiSn k) p} (4 * legendreK k) := by
   have hK := legendreK_pos hk

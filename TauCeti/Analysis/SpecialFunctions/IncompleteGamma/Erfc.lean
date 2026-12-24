@@ -14,25 +14,31 @@ import TauCeti.Analysis.SpecialFunctions.Erf.IncompleteGamma
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Recurrences
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incomplete Gamma special values at one half
 
-For real `x ≥ 0`, the upper incomplete Gamma function at shape `1/2` satisfies
-`Γ(1/2, x) = √π · erfc(√x)`. For complex `z` with `Re z > 0`, it satisfies
-`Γ(1/2, z²) = √π · erfc(z)` (DLMF 8.4.6). These identities relate the complementary
-error function to the upper incomplete Gamma family.
+For real $`x \ge 0`, the upper incomplete Gamma function at shape $`1/2` satisfies
+$`\Gamma(1/2, x) = \sqrt{\pi} \cdot \operatorname{erfc}(\sqrt{x})`. For complex $`z` with
+$`\operatorname{Re} z > 0`, it satisfies
+$`\Gamma(1/2, z^2) = \sqrt{\pi} \cdot \operatorname{erfc}(z)` (DLMF 8.4.6). These identities relate
+the complementary error function to the upper incomplete Gamma family.
 
-This file also proves `Complex.regularizedGamma_one_half` (`P(½, z) = erf(z^{1/2})` for every
-complex `z`, with the principal square root),
-`Complex.tricomiIncompleteGamma_one_half_neg_sq` (the Dawson form of `γ*(½, -z²)`, DLMF 8.4.3),
-and `Complex.regularizedGammaQ_natCast_add_one_half` (DLMF 8.4.14, in terms of the principal
-square root for every complex argument). Substituting `z²` with `Re z > 0` recovers the
-squared-argument forms via `Complex.sq_cpow_two_inv`.
+This file also proves {forward}`Complex.regularizedGamma_one_half`
+($`P(\tfrac{1}{2}, z) = \operatorname{erf}(z^{1/2})` for every complex $`z`, with the principal
+square root), {forward}`Complex.tricomiIncompleteGamma_one_half_neg_sq` (the Dawson form of
+$`\gamma^*(\tfrac{1}{2}, -z^2)`, DLMF 8.4.3), and
+{forward}`Complex.regularizedGammaQ_natCast_add_one_half` (DLMF 8.4.14, in terms of the principal
+square root for every complex argument). Substituting $`z^2` with $`\operatorname{Re} z > 0`
+recovers the squared-argument forms via {name}`Complex.sq_cpow_two_inv`.
 
-The latter special values are adapted from `DLMF/IncompleteGamma/SpecialValues.lean`
-(`tricomiIncompleteGamma_half_negative_square`, `regularizedIncompleteGammaQ_half_nat`) of
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF).
+The latter special values are adapted from
+[DLMF/IncompleteGamma/SpecialValues.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/IncompleteGamma/SpecialValues.lean)
+(the source's Tricomi half negative-square lemma, the source's lemma on the regularized incomplete
+Gamma Q at half-integers) of [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 -/
 
 public section
@@ -42,8 +48,8 @@ open scoped Real
 
 namespace Complex
 
-/-- The upper incomplete Gamma at shape `1/2` and nonnegative real argument `x` equals
-`√π` times the complementary error function at `√x` (DLMF 8.4.6). -/
+/-- The upper incomplete Gamma at shape $`1/2` and nonnegative real argument {lean}`x` equals
+$`\sqrt{\pi}` times the complementary error function at $`\sqrt{x}` (DLMF 8.4.6). -/
 theorem upperIncompleteGamma_half_ofReal_eq_erfc {x : ℝ} (hx : 0 ≤ x) :
     upperIncompleteGamma (1 / 2) (x : ℂ) =
       (Real.sqrt Real.pi * TauCeti.Real.erfc (Real.sqrt x) : ℝ) := by
@@ -63,7 +69,8 @@ theorem upperIncompleteGamma_half_ofReal_eq_erfc {x : ℝ} (hx : 0 ≤ x) :
   push_cast
   linear_combination hsum
 
-/-- **DLMF 8.4.6**: on the right half-plane, `Γ(1/2, z²) = √π erfc(z)`. -/
+/-- *DLMF 8.4.6*: on the right half-plane, $`\Gamma(1/2, z^2) = \sqrt{\pi} \operatorname{erfc}(z)`.
+-/
 theorem upperIncompleteGamma_half_sq_eq_erfc {z : ℂ} (hz : 0 < z.re) :
     upperIncompleteGamma (1 / 2) (z ^ 2) =
       (Real.sqrt Real.pi : ℂ) * TauCeti.Complex.erfc z := by
@@ -85,15 +92,15 @@ theorem upperIncompleteGamma_half_sq_eq_erfc {z : ℂ} (hz : 0 < z.re) :
   simpa only [ofReal_pow, ofReal_mul, Real.sqrt_sq hx.le, TauCeti.Complex.erfc_ofReal]
     using upperIncompleteGamma_half_ofReal_eq_erfc (sq_nonneg x)
 
-/-- The regularized lower Gamma function at shape `½` is `erf(z^{1/2})`, with the principal
-square root, for every complex `z` (DLMF 8.4.1). -/
+/-- The regularized lower Gamma function at shape $`\tfrac{1}{2}` is $`\operatorname{erf}(z^{1/2})`,
+with the principal square root, for every complex {lean}`z` (DLMF 8.4.1). -/
 theorem regularizedGamma_one_half (z : ℂ) :
     regularizedGamma (1 / 2) z = TauCeti.Complex.erf (z ^ (1 / 2 : ℂ)) := by
   rw [TauCeti.Complex.erf_eq_mul_tricomiIncompleteGamma]
   simp only [one_div, cpow_ofNat_inv_pow, regularizedGamma_def]
 
-/-- **DLMF 8.4.3**: `γ*(½, -z²) = 2 e^{z²} F(z)/(z√π)` for `z ≠ 0`, with Dawson's integral
-`F = TauCeti.dawson`. -/
+/-- *DLMF 8.4.3*: $`\gamma^*(\tfrac{1}{2}, -z^2) = 2 e^{z^2} F(z)/(z\sqrt{\pi})` for $`z \ne 0`,
+with Dawson's integral {forward_lean}`F = TauCeti.dawson`. -/
 theorem tricomiIncompleteGamma_one_half_neg_sq {z : ℂ} (hz : z ≠ 0) :
     tricomiIncompleteGamma (1 / 2) (-z ^ 2) =
       2 * cexp (z ^ 2) / (z * Real.sqrt π) * TauCeti.dawson z := by
@@ -104,9 +111,11 @@ theorem tricomiIncompleteGamma_one_half_neg_sq {z : ℂ} (hz : z ≠ 0) :
   rw [h]
   field_simp
 
-/-- **DLMF 8.4.14**: for `n : ℕ` and every complex `z`, with the principal square root `r`,
-`Q(n + ½, z) = erfc r + r e^{-z}/√π ∑_{k<n} z^k/(½)_{k+1}`, where the rising factorial
-is `(½)_{k+1} = (ascPochhammer ℂ (k + 1)).eval ½`. -/
+/-- *DLMF 8.4.14*: for $`n : \mathbb{N}` and every complex {lean}`z`, with the principal square root
+$`r`,
+$`Q(n + \tfrac{1}{2}, z) = \operatorname{erfc}(r) + \frac{r e^{-z}}{\sqrt{\pi}} \sum_{k<n} \frac{z^k}{(\tfrac{1}{2})_{k+1}}`,
+where the rising factorial is $`(\tfrac{1}{2})_{k+1}`, the {name}`Polynomial.eval` at
+$`\tfrac{1}{2}` of {name}`ascPochhammer` $`\mathbb{C}` $`(k + 1)`. -/
 theorem regularizedGammaQ_natCast_add_one_half (n : ℕ) (z : ℂ) :
     regularizedGammaQ (n + 1 / 2) z = TauCeti.Complex.erfc (z ^ (1 / 2 : ℂ)) +
       z ^ (1 / 2 : ℂ) * cexp (-z) / Real.sqrt π *

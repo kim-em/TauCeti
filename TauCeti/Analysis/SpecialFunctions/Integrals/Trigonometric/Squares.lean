@@ -8,10 +8,12 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Integrals of weighted trigonometric squares
 
-The integrals of the squared sine and cosine on `[0, π]` are both `π / 2`.
+The integrals of the squared sine and cosine on $`[0, \pi]` are both $`\pi / 2`.
 Their weighted difference gives an integral comparison used in second-variation estimates.
 -/
 
@@ -21,7 +23,7 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The integral of a weighted difference of squared cosine and sine over `[0, π]`. -/
+/-- The integral of a weighted difference of squared cosine and sine over $`[0, \pi]`. -/
 theorem integral_const_mul_cos_sq_sub_const_mul_sin_sq_zero_pi (A B : ℝ) :
     (∫ t in 0..Real.pi, A * Real.cos t ^ 2 - B * Real.sin t ^ 2) =
       (A - B) * Real.pi / 2 := by
@@ -35,7 +37,7 @@ theorem integral_const_mul_cos_sq_sub_const_mul_sin_sq_zero_pi (A B : ℝ) :
   ring
 
 /-- If the weighted difference of squared cosine and sine has nonnegative integral on
-`[0, π]`, a lower bound for the sine-square coefficient is at most the cosine-square
+$`[0, \pi]`, a lower bound for the sine-square coefficient is at most the cosine-square
 coefficient. -/
 theorem le_of_integral_const_mul_cos_sq_sub_sin_sq_mul_nonneg {A B : ℝ} {f : ℝ → ℝ}
     (hint : IntervalIntegrable (fun t ↦ A * Real.cos t ^ 2 - Real.sin t ^ 2 * f t)

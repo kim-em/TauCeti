@@ -12,42 +12,47 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.ODE.Complex.ScalarLinear
 import TauCeti.Analysis.ODE.Complex.Wronskian
 import TauCeti.Analysis.ODE.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abel's identity for the hypergeometric equation
 
-For solutions `f`, `g` of the hypergeometric equation (DLMF 15.10.1)
+For solutions $`f`, $`g` of the hypergeometric equation (DLMF 15.10.1)
 
-`z (1 − z) w′′ + (c − (a + b + 1) z) w′ − a b w = 0`
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`
 
-the Wronskian `𝒲{f, g} = f g′ − f′ g` satisfies Abel's identity
-`𝒲′ = −((c − (a + b + 1) z)/(z (1 − z))) 𝒲` at every point other than `0` and `1` where `f`,
-`g` and their derivatives are differentiable. Consequently, on a connected open subset of
-`slitPlane ∩ {1 − z ∈ slitPlane}` the Wronskian is a constant multiple of
-`z^{−c} (1 − z)^{c−a−b−1}`, and on any connected open set two solutions whose Wronskian is
-nonzero at one point span all solutions.
+the Wronskian $`\mathcal{W}\{f, g\} = f g' - f' g` satisfies Abel's identity
+$`\mathcal{W}' = -((c - (a + b + 1) z)/(z (1 - z))) \mathcal{W}` at every point other than $`0` and
+$`1` where $`f`, $`g` and their derivatives are differentiable. Consequently, on a connected open
+subset of {lean}`Complex.slitPlane ∩ {z : ℂ | 1 - z ∈ Complex.slitPlane}` the Wronskian is a
+constant multiple of $`z^{-c} (1 - z)^{c-a-b-1}`, and on any connected open set two solutions whose
+Wronskian is nonzero at one point span all solutions.
 
 The statements are about arbitrary solutions, so they do not need a definition of the Gauss
-function. The Wronskian is written out as `f z * deriv g z - deriv f z * g z`.
+function. The Wronskian is written out as
+$`f(z) \cdot \operatorname{deriv}(g, z) - \operatorname{deriv}(f, z) \cdot g(z)`.
 
-Abel's identity is the case `P = z (1 − z)` of
-`DifferentiableAt.hasDerivAt_wronskian_of_secondOrderLinearEquation`, and the span criterion is
-the case of `IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation` whose leading coefficient
-`z (1 − z)` is nonzero off `{0, 1}`. The cut-plane formula compares the Wronskian with the power
-product `z^{−c} (1 − z)^{c−a−b−1}`, both solutions of `y′ = −p y` with
-`p = (c − (a + b + 1) z)/(z (1 − z))`, by `IsOpen.exists_eq_const_mul_of_hasDerivAt_mul`.
+Abel's identity is the case $`P = z (1 - z)` of
+{name}`DifferentiableAt.hasDerivAt_wronskian_of_secondOrderLinearEquation`, and the span criterion
+is the case of {name}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation` whose leading
+coefficient $`z (1 - z)` is nonzero off $`\{0, 1\}`. The cut-plane formula compares the Wronskian
+with the power product $`z^{-c} (1 - z)^{c-a-b-1}`, both solutions of $`y' = -p y` with
+$`p = (c - (a + b + 1) z)/(z (1 - z))`, by {name}`IsOpen.exists_eq_const_mul_of_hasDerivAt_mul`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_wronskian_of_hypergeometricEquation`: Abel's identity.
-* `IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`: the
-  Wronskian is a constant multiple of `z^{−c} (1 − z)^{c−a−b−1}` on a connected open set in the
+* {forward}`TauCeti.hasDerivAt_wronskian_of_hypergeometricEquation`: Abel's identity.
+* {forward}`IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation`: the
+  Wronskian is a constant multiple of $`z^{-c} (1 - z)^{c-a-b-1}` on a connected open set in the
   cut plane.
-* `IsOpen.exists_eq_mul_add_mul_of_hypergeometricEquation`: the span criterion.
+* {forward}`IsOpen.exists_eq_mul_add_mul_of_hypergeometricEquation`: the span criterion.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §15.10, <https://dlmf.nist.gov/15.10>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §15.10,
+  {url}`https://dlmf.nist.gov/15.10`.
 -/
 
 public section
@@ -59,9 +64,10 @@ namespace TauCeti
 
 variable {a b c : ℂ} {U : Set ℂ}
 
-/-- **Abel's identity** for the hypergeometric equation (DLMF 15.10.1): if `f`, `g`, `f′` and `g′`
-are differentiable at a point `z ≠ 0, 1` where `f` and `g` solve 15.10.1, then the Wronskian
-`𝒲{f, g} = f g′ − f′ g` has derivative `−((c − (a + b + 1) z)/(z (1 − z))) 𝒲{f, g}` at `z`. -/
+/-- *Abel's identity* for the hypergeometric equation (DLMF 15.10.1): if {lean}`f`, {lean}`g`, $`f'`
+and $`g'` are differentiable at a point $`z \ne 0, 1` where {lean}`f` and {lean}`g` solve 15.10.1,
+then the Wronskian $`\mathcal{W}\{f, g\} = f g' - f' g` has derivative
+$`-((c - (a + b + 1) z)/(z (1 - z))) \mathcal{W}\{f, g\}` at {lean}`z`. -/
 theorem hasDerivAt_wronskian_of_hypergeometricEquation {f g : ℂ → ℂ} {z : ℂ} (hz₀ : z ≠ 0)
     (hz₁ : z ≠ 1) (hf : DifferentiableAt ℂ f z) (hdf : DifferentiableAt ℂ (deriv f) z)
     (hg : DifferentiableAt ℂ g z) (hdg : DifferentiableAt ℂ (deriv g) z)
@@ -74,8 +80,9 @@ theorem hasDerivAt_wronskian_of_hypergeometricEquation {f g : ℂ → ℂ} {z : 
   · linear_combination hf'
   · linear_combination hg'
 
-/-- The power product `z^{−c} (1 − z)^{c−a−b−1}` satisfies `y′ = −p y` with the coefficient
-`p = (c − (a + b + 1) z)/(z (1 − z))` of 15.10.1, where `z` and `1 − z` lie in the slit plane. -/
+/-- The power product $`z^{-c} (1 - z)^{c-a-b-1}` satisfies $`y' = -p y` with the coefficient
+$`p = (c - (a + b + 1) z)/(z (1 - z))` of 15.10.1, where {lean}`z` and $`1 - z` lie in the slit
+plane. -/
 private theorem hasDerivAt_cpow_mul_one_sub_cpow {z : ℂ} (hz : z ∈ slitPlane)
     (hz' : 1 - z ∈ slitPlane) :
     HasDerivAt (fun ζ => ζ ^ (-c) * (1 - ζ) ^ (c - a - b - 1))
@@ -90,9 +97,9 @@ private theorem hasDerivAt_cpow_mul_one_sub_cpow {z : ℂ} (hz : z ∈ slitPlane
   field_simp
   ring
 
-/-- **The Wronskian in the cut plane** (DLMF 15.10.1, Abel's identity integrated): if `f` and `g`
-solve 15.10.1 on a connected open set `U ⊆ slitPlane ∩ {1 − z ∈ slitPlane}`, then
-`𝒲{f, g} = C z^{−c} (1 − z)^{c−a−b−1}` on `U` for a constant `C`. -/
+/-- *The Wronskian in the cut plane* (DLMF 15.10.1, Abel's identity integrated): if {lean}`f` and
+{lean}`g` solve 15.10.1 on a connected open set {lean}`U ⊆ slitPlane ∩ {z : ℂ | 1 - z ∈ slitPlane}`,
+then $`\mathcal{W}\{f, g\} = C z^{-c} (1 - z)^{c-a-b-1}` on {lean}`U` for a constant $`C`. -/
 theorem _root_.IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeometricEquation
     {f g : ℂ → ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hUs : ∀ z ∈ U, z ∈ slitPlane ∧ 1 - z ∈ slitPlane)
@@ -123,10 +130,10 @@ theorem _root_.IsOpen.exists_wronskian_eq_mul_cpow_mul_one_sub_cpow_of_hypergeom
     habel.2 (fun z hz => hasDerivAt_cpow_mul_one_sub_cpow (hUs z hz.1).1 (hUs z hz.1).2)
   exact ⟨C, fun z hz => (hC z hz).trans (mul_assoc _ _ _).symm⟩
 
-/-- **The span criterion** for the hypergeometric equation: if `f₁` and `f₂` solve 15.10.1 on a
-connected open set `U`, and `𝒲{f₁, f₂}` is nonzero at a point `z₀ ∈ U`, then every solution `w` on
-`U` is `A f₁ + B f₂` with constants `A`, `B`. The set `U` may contain the singular points `0`
-and `1`. -/
+/-- *The span criterion* for the hypergeometric equation: if {lean}`f₁` and {lean}`f₂` solve 15.10.1
+on a connected open set {lean}`U`, and $`\mathcal{W}\{f_1, f_2\}` is nonzero at a point
+$`z_0 \in U`, then every solution {lean}`w` on {lean}`U` is $`A f_1 + B f_2` with constants $`A`,
+$`B`. The set {lean}`U` may contain the singular points $`0` and $`1`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_of_hypergeometricEquation {f₁ f₂ w : ℂ → ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U)
     (hf₁ : DifferentiableOn ℂ f₁ U) (hf₂ : DifferentiableOn ℂ f₂ U)

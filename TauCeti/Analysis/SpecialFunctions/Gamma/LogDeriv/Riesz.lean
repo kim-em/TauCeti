@@ -11,17 +11,19 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # The gamma contribution to the first Riesz explicit formula
 
-A gamma factor with poles at `−(a + d*n)` contributes the terms
-`−y ^ (−p) / (p * (p + 1))`, where `p = a + d*n > 0`. The upper-tail Mellin
-transform of this series is the logarithmic derivative with its affine interpolant at `0`
-and `1` subtracted, divided by `s * (s - 1)`. This isolates the contribution of the
+A gamma factor with poles at $`-(a + d\cdot n)` contributes the terms
+$`-y^{-p} / (p \cdot (p + 1))`, where $`p = a + d\cdot n > 0`. The upper-tail Mellin
+transform of this series is the logarithmic derivative with its affine interpolant at $`0`
+and $`1` subtracted, divided by $`s \cdot (s - 1)`. This isolates the contribution of the
 strictly negative trivial zeros, leaving the term at zero to be handled separately.
 
 The calculation uses Gauss' paired reciprocal expansion of the digamma function
-(DLMF §5.7.6), as formalized in `Complex.digamma_eq_gaussSeries`.
+(DLMF §5.7.6), as formalized in {name}`Complex.digamma_eq_gaussSeries`.
 -/
 
 public section
@@ -31,11 +33,11 @@ open Complex MeasureTheory Set
 namespace TauCeti
 
 /-- The negative-pole contribution to the first Riesz explicit formula for a gamma factor
-with poles at `−(a + d*n)`, where `a, d > 0`. -/
+with poles at $`-(a + d\cdot n)`, where $`a, d > 0`. -/
 noncomputable def rieszGammaCorrection (a d y : ℝ) : ℂ :=
   ∑' n : ℕ, -((y : ℂ) ^ (-(↑(a + d * n) : ℂ))) / (↑(a + d * n) * (↑(a + d * n) + 1))
 
-/-- The series for the contribution of the gamma poles at `−(a + d*n)`. -/
+/-- The series for the contribution of the gamma poles at $`-(a + d\cdot n)`. -/
 theorem rieszGammaCorrection_def (a d y : ℝ) : rieszGammaCorrection a d y =
     ∑' n : ℕ, -((y : ℂ) ^ (-(↑(a + d * n) : ℂ))) / (↑(a + d * n) * (↑(a + d * n) + 1)) := (rfl)
 
@@ -73,7 +75,7 @@ private theorem norm_gammaTerm_le {a d y : ℝ} (hd : 0 ≤ d) (hy : 1 ≤ y) (n
   simp only [neg_re, ofReal_re, neg_le_neg_iff, le_add_iff_nonneg_right]
   positivity
 
-/-- The series of contributions of the gamma poles converges absolutely for `y ≥ 1`. -/
+/-- The series of contributions of the gamma poles converges absolutely for $`y \ge 1`. -/
 theorem summable_rieszGammaCorrection {a d y : ℝ} (ha : 0 < a) (hd : 0 < d) (hy : 1 ≤ y) :
     Summable (fun n : ℕ ↦ -((y : ℂ) ^ (-(↑(a + d * n) : ℂ))) /
       (↑(a + d * n) * (↑(a + d * n) + 1))) := by
@@ -81,7 +83,7 @@ theorem summable_rieszGammaCorrection {a d y : ℝ} (ha : 0 < a) (hd : 0 < d) (h
     (((summable_gammaWeight ha hd).abs.mul_right (y ^ (-a))).of_norm_bounded
       (norm_gammaTerm_le (a := a) hd.le hy))
 
-/-- The gamma correction decays at least as fast as `y ^ (-a)` on `[1, ∞)`. -/
+/-- The gamma correction decays at least as fast as $`y^{-a}` on $`[1, \infty)`. -/
 theorem exists_norm_rieszGammaCorrection_le {a d : ℝ} (ha : 0 < a) (hd : 0 < d) :
     ∃ C : ℝ, ∀ y ≥ 1, ‖rieszGammaCorrection a d y‖ ≤ C * y ^ (-a) := by
   refine ⟨∑' n, |gammaWeight a d n|, fun y hy ↦ ?_⟩
@@ -92,7 +94,7 @@ theorem exists_norm_rieszGammaCorrection_le {a d : ℝ} (ha : 0 < a) (hd : 0 < d
   intro n
   simpa [gammaWeight, div_eq_mul_inv, mul_comm] using norm_gammaTerm_le (a := a) hd.le hy n
 
-/-- The gamma correction is continuous up to the endpoint `y = 1`. -/
+/-- The gamma correction is continuous up to the endpoint $`y = 1`. -/
 theorem continuousOn_rieszGammaCorrection {a d : ℝ} (ha : 0 < a) (hd : 0 < d) :
     ContinuousOn (rieszGammaCorrection a d) (Ici 1) := by
   rw [funext (rieszGammaCorrection_def a d)]
@@ -111,7 +113,7 @@ theorem continuousOn_rieszGammaCorrection {a d : ℝ} (ha : 0 < a) (hd : 0 < d) 
     simpa [gammaWeight, div_eq_mul_inv, mul_comm] using h
 
 /-- The gamma correction has an absolutely convergent upper-tail Mellin transform for
-`Re s > -a`. -/
+$`\operatorname{Re} s > -a`. -/
 theorem integrableOn_rieszGammaCorrection_mul_cpow {a d : ℝ} {s : ℂ}
     (ha : 0 < a) (hd : 0 < d) (hs : -a < s.re) :
     IntegrableOn (fun y : ℝ ↦ rieszGammaCorrection a d y * (y : ℂ) ^ (-s - 1)) (Ioi 1) := by
@@ -132,7 +134,7 @@ theorem integrableOn_rieszGammaCorrection_mul_cpow {a d : ℝ} {s : ℂ}
         congr 2
         ring
 
-/-- After subtraction of its affine interpolant at `0` and `1`, the scaled digamma
+/-- After subtraction of its affine interpolant at $`0` and $`1`, the scaled digamma
 function has a partial fraction expansion with cubic decay in the summation index. -/
 private theorem hasSum_rieszGammaCorrection_resolvent {a d : ℝ} {s : ℂ}
     (ha : 0 < a) (hd : 0 < d) (hs : -a < s.re) :
@@ -178,7 +180,7 @@ private theorem hasSum_rieszGammaCorrection_resolvent {a d : ℝ} {s : ℂ}
     ring
 
 /-- Upper-tail Mellin transform of the gamma correction, with the kernel denominator
-cleared. The identity includes `s = 0` and `s = 1`, where the subtracted numerator vanishes. -/
+cleared. The identity includes $`s = 0` and $`s = 1`, where the subtracted numerator vanishes. -/
 theorem mul_integral_rieszGammaCorrection {a d : ℝ} {s : ℂ}
     (ha : 0 < a) (hd : 0 < d) (hs : -a < s.re) :
     s * (s - 1) * (∫ y : ℝ in Ioi 1, rieszGammaCorrection a d y * (y : ℂ) ^ (-s - 1)) =
@@ -222,9 +224,9 @@ theorem mul_integral_rieszGammaCorrection {a d : ℝ} {s : ℂ}
   rw [← integral_tsum_of_summable_integral_norm hF hm, ← tsum_mul_left]
   simpa only [hInt] using (hasSum_rieszGammaCorrection_resolvent ha hd hs).tsum_eq
 
-/-- The strictly negative real-place poles of `Gammaℝ (s + a)` give the correction with
-spacing `2` when `a > 0`. In particular `a = 1` gives the odd Dirichlet contribution, and
-`a = 2` gives the even contribution after removing the pole at zero by the gamma recurrence. -/
+/-- The strictly negative real-place poles of {lean}`Gammaℝ (s + a)` give the correction with
+spacing $`2` when $`a > 0`. In particular $`a = 1` gives the odd Dirichlet contribution, and
+$`a = 2` gives the even contribution after removing the pole at zero by the gamma recurrence. -/
 theorem mul_integral_rieszGammaCorrection_eq_logDeriv_Gammaℝ {a : ℝ} {s : ℂ}
     (ha : 0 < a) (hs : -a < s.re) :
     s * (s - 1) * (∫ y : ℝ in Ioi 1, rieszGammaCorrection a 2 y * (y : ℂ) ^ (-s - 1)) =
@@ -238,8 +240,8 @@ theorem mul_integral_rieszGammaCorrection_eq_logDeriv_Gammaℝ {a : ℝ} {s : �
   push_cast
   ring
 
-/-- The strictly negative complex-place poles of `Gammaℂ (s + a)` give the correction with
-spacing `1` when `a > 0`; at `a = 1` this excludes the unshifted factor's pole at zero. -/
+/-- The strictly negative complex-place poles of {lean}`Gammaℂ (s + a)` give the correction with
+spacing $`1` when $`a > 0`; at $`a = 1` this excludes the unshifted factor's pole at zero. -/
 theorem mul_integral_rieszGammaCorrection_eq_logDeriv_Gammaℂ {a : ℝ} {s : ℂ}
     (ha : 0 < a) (hs : -a < s.re) :
     s * (s - 1) * (∫ y : ℝ in Ioi 1, rieszGammaCorrection a 1 y * (y : ℂ) ^ (-s - 1)) =

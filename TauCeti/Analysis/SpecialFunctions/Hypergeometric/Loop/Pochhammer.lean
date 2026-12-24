@@ -12,55 +12,64 @@ import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
 -- Reuse the private `(0+)` keyhole contour helpers from `Loop/Integral.lean`.
 import all TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pochhammer's double-loop contour integral for the Gauss hypergeometric function
 
-Pochhammer's `(0+, 1+, 0-, 1-)` commutator contour integral `Complex.hypergeometricPochhammerLoop`
-(DLMF 15.6.5) removes both endpoint integrability restrictions of Euler's integral
-`Complex.eulerIntegral` simultaneously. Starting and ending at a basepoint `A ∈ (0, 1)` where
-`ph t = ph (1 - t) = 0`, with circle radii `0 < ρ₀ < A` around `0` and `0 < ρ₁ < 1 - A` around `1`,
-the contour avoids both branch points `0` and `1`: the circular arcs cross the branch cuts
-`(-∞, 0]` of `t ^ (b - 1)` and `[1, ∞)` of `(1 - t) ^ (c - b - 1)` with explicitly tracked branches
-(`t = ρ₀ e^{iθ}` for `θ ∈ [0, 2π]` and `t = 1 - ρ₁ e^{iφ}` for `φ ∈ [0, 2π]`), accruing the
-monodromy factors `exp (2πi (b - 1))` and `exp (2πi (c - b - 1))` on the intervening radial
-segments. Meanwhile, for `z` in the principal cut plane `{z | 1 - z ∈ Complex.slitPlane}`, the
-admissibility conditions `‖z‖ * ρ₀ < 1` and
-`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane` keep `1 - z * t` inside
-`Complex.slitPlane` along the entire contour, so the principal branch of `(1 - z * t) ^ (-a)`
-crosses no branch cut.
+Pochhammer's $`(0+, 1+, 0-, 1-)` commutator contour integral
+{forward}`Complex.hypergeometricPochhammerLoop` (DLMF 15.6.5) removes both endpoint integrability
+restrictions of Euler's integral {name}`Complex.eulerIntegral` simultaneously. Starting and ending
+at a basepoint $`A \in (0, 1)` where $`\operatorname{ph}(t) = \operatorname{ph}(1 - t) = 0`, with
+circle radii $`0 < \rho_0 < A` around $`0` and $`0 < \rho_1 < 1 - A` around $`1`, the contour avoids
+both branch points $`0` and $`1`: the circular arcs cross the branch cuts $`(-\infty, 0]` of
+$`t^{b - 1}` and $`[1, \infty)` of $`(1 - t)^{c - b - 1}` with explicitly tracked branches
+($`t = \rho_0 e^{i\theta}` for $`\theta \in [0, 2\pi]` and $`t = 1 - \rho_1 e^{i\varphi}` for
+$`\varphi \in [0, 2\pi]`), accruing the monodromy factors $`\exp(2\pi i (b - 1))` and
+$`\exp(2\pi i (c - b - 1))` on the intervening radial segments. Meanwhile, for $`z` in the principal
+cut plane {lean}`{z | 1 - z ∈ Complex.slitPlane}`, the admissibility conditions
+$`\|z\| \cdot \rho_0 < 1` and
+{forward_lean}`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane` keep $`1 - z \cdot t`
+inside {name}`Complex.slitPlane` along the entire contour, so the principal branch of
+$`(1 - z \cdot t)^{-a}` crosses no branch cut.
 
-Splitting the radial segments at `A` expresses `Complex.hypergeometricPochhammerLoop` as a linear
-combination of the two `(0+)` keyhole pieces from
-`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Integral`. Consequently:
+Splitting the radial segments at $`A` expresses {forward}`Complex.hypergeometricPochhammerLoop` as a
+linear combination of the two $`(0+)` keyhole pieces from
+{module}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Integral`. Consequently:
 
-* `Complex.hypergeometricPochhammerLoop_eq`: for all complex parameters `(a, b, c)`, the integral is
-  independent of admissible `(A, ρ₀, ρ₁)` satisfying `0 < ρ₀ < A`, `0 < ρ₁ < 1 - A`,
-  `‖z‖ * ρ₀ < 1`, and `Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`.
-* `Complex.analyticOnNhd_hypergeometricPochhammerLoop`: for fixed `0 < ρ₀ < A` and `0 < ρ₁ < 1 - A`,
-  the integral is jointly holomorphic in all four variables `(a, b, c, z)` on
-  `{p | ‖p.2.2.2‖ * ρ₀ < 1 ∧ Metric.closedBall (1 - p.2.2.2) (‖p.2.2.2‖ * ρ₁) ⊆ Complex.slitPlane}`
+* {forward}`Complex.hypergeometricPochhammerLoop_eq`: for all complex parameters $`(a, b, c)`, the
+  integral is independent of admissible $`(A, \rho_0, \rho_1)` satisfying $`0 < \rho_0 < A`,
+  $`0 < \rho_1 < 1 - A`, $`\|z\| \cdot \rho_0 < 1`, and
+  {forward_lean}`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`.
+* {forward}`Complex.analyticOnNhd_hypergeometricPochhammerLoop`: for fixed $`0 < \rho_0 < A` and
+  $`0 < \rho_1 < 1 - A`, the integral is jointly holomorphic in all four variables $`(a, b, c, z)`
+  on
+  {forward_lean}`{p : ℂ × ℂ × ℂ × ℂ | ‖p.2.2.2‖ * ρ₀ < 1 ∧ Metric.closedBall (1 - p.2.2.2) (‖p.2.2.2‖ * ρ₁) ⊆ Complex.slitPlane}`
   with no real-part restrictions.
-* `Complex.hypergeometricPochhammerLoop_eq_integral`,
-  `Complex.hypergeometricPochhammerLoop_eq_eulerIntegral`, and
-  `Complex.eulerIntegral_eq_hypergeometricPochhammerLoop`: for `0 < re b < re c` and admissible
-  `(A, ρ₀, ρ₁)`, shrinking the radii collapses the contour onto `[0, 1]`, yielding DLMF 15.6.5 on
-  the cut plane (with `b, c - b ∉ {1, 2, …}` for
-  `Complex.eulerIntegral_eq_hypergeometricPochhammerLoop`).
-* `Complex.hypergeometricPochhammerLoop_eq_mul_regularizedGaussHGFun`: on the open unit disk,
-  joint continuation in `(b, c)` gives the contour value even where its reciprocal Gamma factors
-  vanish. `Complex.regularizedGaussHGFun_eq_mul_hypergeometricPochhammerLoop` gives the inverse
-  formula ([DLMF 15.6.5](https://dlmf.nist.gov/15.6.E5)) when those factors are nonzero.
-* `Complex.hypergeometricPochhammerLoop_zero` and `Complex.hypergeometricPochhammerLoop_zero_left`:
-  at `z = 0` or `a = 0` with `0 < ρ₀ < A` and `0 < ρ₁ < 1 - A`, parameter holomorphy evaluates the
-  integral in closed form via reciprocal Gamma factors across all `(b, c) ∈ ℂ × ℂ`, yielding
+* {forward}`Complex.hypergeometricPochhammerLoop_eq_integral`,
+  {forward}`Complex.hypergeometricPochhammerLoop_eq_eulerIntegral`, and
+  {forward}`Complex.eulerIntegral_eq_hypergeometricPochhammerLoop`: for
+  $`0 < \operatorname{Re}(b) < \operatorname{Re}(c)` and admissible $`(A, \rho_0, \rho_1)`,
+  shrinking the radii collapses the contour onto $`[0, 1]`, yielding DLMF 15.6.5 on the cut plane
+  (with $`b, c - b \notin \{1, 2, \ldots\}` for
+  {forward}`Complex.eulerIntegral_eq_hypergeometricPochhammerLoop`).
+* {forward}`Complex.hypergeometricPochhammerLoop_eq_mul_regularizedGaussHGFun`: on the open unit
+  disk, joint continuation in $`(b, c)` gives the contour value even where its reciprocal Gamma
+  factors vanish. {forward}`Complex.regularizedGaussHGFun_eq_mul_hypergeometricPochhammerLoop` gives
+  the inverse formula ([DLMF 15.6.5](https://dlmf.nist.gov/15.6.E5)) when those factors are nonzero.
+* {forward}`Complex.hypergeometricPochhammerLoop_zero` and
+  {forward}`Complex.hypergeometricPochhammerLoop_zero_left`: at $`z = 0` or $`a = 0` with
+  $`0 < \rho_0 < A` and $`0 < \rho_1 < 1 - A`, parameter holomorphy evaluates the integral in closed
+  form via reciprocal Gamma factors across all $`(b, c) \in \mathbb{C} \times \mathbb{C}`, yielding
   Pochhammer's contour integral for Euler's Beta function (DLMF 5.12.12).
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§5.12 (5.12.12) and 15.6 (15.6.5).
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 5, §9.3.
-* N. M. Temme, *Special Functions*, §5.2.2; E. T. Whittaker and G. N. Watson, *A Course of Modern
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 5, §9.3.
+* N. M. Temme, _Special Functions_, §5.2.2; E. T. Whittaker and G. N. Watson, *A Course of Modern
   Analysis*, §§12.43 and 14.6.
 -/
 
@@ -107,9 +116,10 @@ private theorem analyticAt_integral_affineSegIntegrand_compact {V : Type*} [Norm
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with u hu
   simp [φ, projIcc_of_mem hρA (Ioc_subset_Icc_self hu), affineSegIntegrand]
 
-/-- Pochhammer's double-loop contour integral `(0+, 1+, 0-, 1-)` (DLMF 15.6.5) starting and
-terminating at `A ∈ (0, 1)` where `ph t = 0` and `ph (1 - t) = 0`, with circle radii `ρ₀` around
-`0` and `ρ₁` around `1`. -/
+/-- Pochhammer's double-loop contour integral $`(0+, 1+, 0-, 1-)` (DLMF 15.6.5) starting and
+terminating at $`A \in (0, 1)` where $`\operatorname{ph}(t) = 0` and
+$`\operatorname{ph}(1 - t) = 0`, with circle radii {lean}`ρ₀` around $`0` and {lean}`ρ₁` around
+$`1`. -/
 def hypergeometricPochhammerLoop (a b c z : ℂ) (A ρ₀ ρ₁ : ℝ) : ℂ :=
   (∫ t : ℝ in A..ρ₀,
       (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)) +
@@ -140,7 +150,8 @@ def hypergeometricPochhammerLoop (a b c z : ℂ) (A ρ₀ ρ₁ : ℝ) : ℂ :=
     ∫ t : ℝ in (1 - ρ₁)..A,
       (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)
 
-/-- The explicit nine-piece contour formula defining `Complex.hypergeometricPochhammerLoop`. -/
+/-- The explicit nine-piece contour formula defining {name}`Complex.hypergeometricPochhammerLoop`.
+-/
 theorem hypergeometricPochhammerLoop_def (a b c z : ℂ) (A ρ₀ ρ₁ : ℝ) :
     hypergeometricPochhammerLoop a b c z A ρ₀ ρ₁ =
       (∫ t : ℝ in A..ρ₀,
@@ -375,9 +386,9 @@ private theorem pochhammer_change_basepoint (a b c z : ℂ) (hz : 1 - z ∈ slit
   simp only [affineLoopZero, hsplit₀, hsplit₁]
   ring
 
-/-- **Independence of the basepoint and radii for Pochhammer's contour.** For all complex
-parameters `a, b, c`, any basepoints `A, A'` and admissible loop radii `(ρ₀, ρ₁)`, `(ρ₀', ρ₁')`,
-`Complex.hypergeometricPochhammerLoop` takes the same value. -/
+/-- *Independence of the basepoint and radii for Pochhammer's contour.* For all complex parameters
+$`a, b, c`, any basepoints $`A, A'` and admissible loop radii $`(\rho_0, \rho_1)`,
+$`(\rho_0', \rho_1')`, {name}`Complex.hypergeometricPochhammerLoop` takes the same value. -/
 theorem hypergeometricPochhammerLoop_eq (a b c z : ℂ) {A A' ρ₀ ρ₀' ρ₁ ρ₁' : ℝ}
     (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A)
     (hρ₀' : 0 < ρ₀') (hρ₀'A : ρ₀' < A') (hρ₁' : 0 < ρ₁') (hρ₁'A : ρ₁' < 1 - A')
@@ -407,9 +418,11 @@ theorem hypergeometricPochhammerLoop_eq (a b c z : ℂ) {A A' ρ₀ ρ₀' ρ₁
     pochhammer_change_radii a b c z hρ₀' hρ₀'A hr₀ hr₀A' hρ₁' hρ₁'A hr₁ hr₁A' hz₀' hzr₀ hz₁' hzr₁]
   exact pochhammer_change_basepoint a b c z hz hr₀ hr₀A hr₀A' hr₁ hr₁A hr₁A'
 
-/-- **Joint holomorphy of Pochhammer's contour integral.** For fixed admissible `A, ρ₀, ρ₁`,
-`Complex.hypergeometricPochhammerLoop` is jointly analytic in all four variables `(a, b, c, z)` on
-`{p | ‖p.2.2.2‖ * ρ₀ < 1 ∧ closedBall (1 - p.2.2.2) (‖p.2.2.2‖ * ρ₁) ⊆ slitPlane}`. -/
+/-- *Joint holomorphy of Pochhammer's contour integral.* For fixed admissible $`A, \rho_0, \rho_1`,
+{name}`Complex.hypergeometricPochhammerLoop` is jointly analytic in all four variables
+$`(a, b, c, z)` on
+{lean}`{p : ℂ × ℂ × ℂ × ℂ | ‖p.2.2.2‖ * ρ₀ < 1 ∧ closedBall (1 - p.2.2.2) (‖p.2.2.2‖ * ρ₁) ⊆ slitPlane}`.
+-/
 theorem analyticOnNhd_hypergeometricPochhammerLoop {A ρ₀ ρ₁ : ℝ}
     (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A) :
     AnalyticOnNhd ℂ
@@ -463,11 +476,12 @@ theorem analyticOnNhd_hypergeometricPochhammerLoop {A ρ₀ ρ₁ : ℝ}
   exact (hypergeometricPochhammerLoop_eq_affineLoopZero q.1 q.2.1 q.2.2.1 q.2.2.2 hρ₀ hρ₀A hρ₁
     hρ₁A hq).symm
 
-/-- **Collapsing Pochhammer's contour onto `[0, 1]`.** When `0 < re b < re c` and `(A, ρ₀, ρ₁)` is
-admissible (`0 < ρ₀ < A`, `0 < ρ₁ < 1 - A`, `‖z‖ * ρ₀ < 1`, and
-`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`), Pochhammer's double-loop integral
-equals `-(1 - e^{2πi b}) (1 - e^{2πi (c - b)})` times the unnormalized Euler integral over
-`[0, 1]`. -/
+/-- *Collapsing Pochhammer's contour onto $`[0, 1]`.* When
+$`0 < \operatorname{Re}(b) < \operatorname{Re}(c)` and $`(A, \rho_0, \rho_1)` is admissible
+($`0 < \rho_0 < A`, $`0 < \rho_1 < 1 - A`, $`\|z\| \cdot \rho_0 < 1`, and
+{lean}`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`), Pochhammer's double-loop integral
+equals $`-(1 - e^{2\pi i b}) (1 - e^{2\pi i (c - b)})` times the unnormalized Euler integral over
+$`[0, 1]`. -/
 theorem hypergeometricPochhammerLoop_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) {A ρ₀ ρ₁ : ℝ} (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁)
     (hρ₁A : ρ₁ < 1 - A) (hz₀ : ‖z‖ * ρ₀ < 1)
@@ -520,10 +534,12 @@ theorem hypergeometricPochhammerLoop_eq_integral (a : ℂ) {b c z : ℂ} (hb : 0
   rw [hcov, hexp_b, hexp_cb]
   linear_combination -(1 - exp (2 * π * I * b)) * (1 - exp (2 * π * I * (c - b))) * hadj
 
-/-- When `0 < re b < re c` and `(A, ρ₀, ρ₁)` is admissible (`0 < ρ₀ < A`, `0 < ρ₁ < 1 - A`,
-`‖z‖ * ρ₀ < 1`, and `Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`), Pochhammer's
-contour integral is `(4π² e^{cπi} / (Γ(1 - b) Γ(1 + b - c)))` times `Complex.eulerIntegral`,
-including when `b` or `c - b` is a positive integer where both sides vanish. -/
+/-- When $`0 < \operatorname{Re}(b) < \operatorname{Re}(c)` and $`(A, \rho_0, \rho_1)` is admissible
+($`0 < \rho_0 < A`, $`0 < \rho_1 < 1 - A`, $`\|z\| \cdot \rho_0 < 1`, and
+{lean}`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`), Pochhammer's contour integral is
+$`\left(\frac{4\pi^2 e^{c\pi i}}{\Gamma(1 - b)\, \Gamma(1 + b - c)}\right)` times
+{name}`Complex.eulerIntegral`, including when {lean}`b` or $`c - b` is a positive integer where both
+sides vanish. -/
 theorem hypergeometricPochhammerLoop_eq_eulerIntegral (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) {A ρ₀ ρ₁ : ℝ} (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁)
     (hρ₁A : ρ₁ < 1 - A) (hz₀ : ‖z‖ * ρ₀ < 1)
@@ -566,10 +582,11 @@ theorem hypergeometricPochhammerLoop_eq_eulerIntegral (a : ℂ) {b c z : ℂ} (h
           rw [I_sq, hexpc, hrefl_b, hrefl_cb]
           ring
 
-/-- **DLMF 15.6.5 in the Euler convergence region.** For `0 < re b < re c`,
-`b, c - b ∉ {1, 2, …}`, and admissible `(A, ρ₀, ρ₁)` (`0 < ρ₀ < A`, `0 < ρ₁ < 1 - A`,
-`‖z‖ * ρ₀ < 1`, and `Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`),
-`Complex.eulerIntegral` is represented on the cut plane by Pochhammer's double-loop contour
+/-- *DLMF 15.6.5 in the Euler convergence region.* For
+$`0 < \operatorname{Re}(b) < \operatorname{Re}(c)`, $`b, c - b \notin \{1, 2, \ldots\}`, and
+admissible $`(A, \rho_0, \rho_1)` ($`0 < \rho_0 < A`, $`0 < \rho_1 < 1 - A`,
+$`\|z\| \cdot \rho_0 < 1`, and {lean}`Metric.closedBall (1 - z) (‖z‖ * ρ₁) ⊆ Complex.slitPlane`),
+{name}`Complex.eulerIntegral` is represented on the cut plane by Pochhammer's double-loop contour
 integral. -/
 theorem eulerIntegral_eq_hypergeometricPochhammerLoop (a : ℂ) {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) (hb_int : ∀ n : ℕ, b ≠ n + 1) (hcb_int : ∀ n : ℕ, c - b ≠ n + 1)
@@ -590,7 +607,7 @@ theorem eulerIntegral_eq_hypergeometricPochhammerLoop (a : ℂ) {b c z : ℂ} (h
 
 /-- Pochhammer's double-loop integral on the open unit disk equals the regularized Gauss series
 times the indicated Gamma and phase factors. The identity holds for all complex parameters,
-including positive integral `b` or `c - b`, where the loop vanishes. -/
+including positive integral {lean}`b` or $`c - b`, where the loop vanishes. -/
 theorem hypergeometricPochhammerLoop_eq_mul_regularizedGaussHGFun (a : ℂ) {b c z : ℂ}
     (hz : ‖z‖ < 1) {A ρ₀ ρ₁ : ℝ} (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A)
     (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A)
@@ -632,7 +649,7 @@ theorem hypergeometricPochhammerLoop_eq_mul_regularizedGaussHGFun (a : ℂ) {b c
   exact congrFun heq (b, c)
 
 /-- Pochhammer's contour represents the regularized Gauss series on the open unit disk when
-neither `b` nor `c - b` is a positive integer (DLMF 15.6.5). -/
+neither {lean}`b` nor $`c - b` is a positive integer (DLMF 15.6.5). -/
 theorem regularizedGaussHGFun_eq_mul_hypergeometricPochhammerLoop (a : ℂ) {b c z : ℂ}
     (hb : ∀ n : ℕ, b ≠ n + 1) (hcb : ∀ n : ℕ, c - b ≠ n + 1) (hz : ‖z‖ < 1)
     {A ρ₀ ρ₁ : ℝ} (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A)
@@ -647,9 +664,10 @@ theorem regularizedGaussHGFun_eq_mul_hypergeometricPochhammerLoop (a : ℂ) {b c
     neg_mul, neg_mul, exp_neg]
   field_simp [Real.pi_ne_zero, exp_ne_zero]
 
-/-- **Pochhammer's contour integral for Euler's Beta function (DLMF 5.12.12).** At zero argument,
-`Complex.hypergeometricPochhammerLoop` evaluates in closed form for all complex `a`, `b`, and `c`
-with no real-part restrictions whenever `0 < ρ₀ < A` and `0 < ρ₁ < 1 - A`. -/
+/-- *Pochhammer's contour integral for Euler's Beta function (DLMF 5.12.12).* At zero argument,
+{name}`Complex.hypergeometricPochhammerLoop` evaluates in closed form for all complex {lean}`a`,
+{lean}`b`, and {lean}`c` with no real-part restrictions whenever $`0 < \rho_0 < A` and
+$`0 < \rho_1 < 1 - A`. -/
 @[simp]
 theorem hypergeometricPochhammerLoop_zero (a b c : ℂ) {A ρ₀ ρ₁ : ℝ}
     (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A) :
@@ -658,8 +676,9 @@ theorem hypergeometricPochhammerLoop_zero (a b c : ℂ) {A ρ₀ ρ₁ : ℝ}
   rw [hypergeometricPochhammerLoop_eq_mul_regularizedGaussHGFun a (by simp) hρ₀ hρ₀A hρ₁ hρ₁A
     (by simp [one_mem_slitPlane]), regularizedGaussHGFun_zero, ← div_eq_mul_inv, div_div]
 
-/-- With first parameter zero, Pochhammer's contour integral is independent of `z` and evaluates in
-closed form for all complex `b`, `c`, and `z` whenever `0 < ρ₀ < A` and `0 < ρ₁ < 1 - A`. -/
+/-- With first parameter zero, Pochhammer's contour integral is independent of {lean}`z` and
+evaluates in closed form for all complex {lean}`b`, {lean}`c`, and {lean}`z` whenever
+$`0 < \rho_0 < A` and $`0 < \rho_1 < 1 - A`. -/
 @[simp]
 theorem hypergeometricPochhammerLoop_zero_left (b c z : ℂ) {A ρ₀ ρ₁ : ℝ}
     (hρ₀ : 0 < ρ₀) (hρ₀A : ρ₀ < A) (hρ₁ : 0 < ρ₁) (hρ₁A : ρ₁ < 1 - A) :

@@ -14,37 +14,43 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds and nonvanishing estimates for hyperbolic functions
 
 At a positive argument, the real hyperbolic cotangent is strictly smaller than the reciprocal
-plus one third of the argument (`Real.cosh_div_sinh_lt_inv_add_div_three`). Two derivative
+plus one third of the argument ({forward}`Real.cosh_div_sinh_lt_inv_add_div_three`). Two derivative
 comparisons, each starting at zero, give the strict inequality. The radius sign is essential.
 
-For positive `x`, `sinh x < x * cosh x` (`Real.sinh_lt_mul_cosh_of_pos`). At `x = d / 2`
-this gives the exponential secant bound `2 * (exp d - 1) < d * (exp d + 1)`
-(`Real.two_mul_exp_sub_one_lt_mul_exp_add_one`).
+For positive $`x`, {forward_lean (ns := Real)}`sinh x < x * cosh x`
+({forward}`Real.sinh_lt_mul_cosh_of_pos`). At $`x = d / 2` this gives the exponential secant bound
+$`2 \cdot (\exp d - 1) < d \cdot (\exp d + 1)`
+({forward}`Real.two_mul_exp_sub_one_lt_mul_exp_add_one`).
 
-The Gaussian bound `Real.cosh_le_exp_half_sq` for `cosh` bounds a sum of two exponentials by the
-mean and the squared difference of the exponents (`Real.exp_add_exp_le_two_mul_exp`), adapted
-from `exp_add_exp_le_two` in `DLMF/Gamma/Inequalities.lean` of
+The Gaussian bound {name}`Real.cosh_le_exp_half_sq` for {forward_lean (ns := Real)}`cosh` bounds a
+sum of two exponentials by the mean and the squared difference of the exponents
+({forward}`Real.exp_add_exp_le_two_mul_exp`), adapted from the source's bound on a sum of two
+exponentials in the file DLMF/Gamma/Inequalities.lean of
 [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 
 This converts hyperbolic cotangent comparison terms into reciprocal-plus-linear bounds
 for distance-support estimates, comparing the matched hyperbolic and linear profiles.
 
-At a nonnegative argument, `sinh x` is at least `x + x ^ 3 / 6`
-(`Real.add_pow_three_div_six_le_sinh`), the first two terms of its power series.
+At a nonnegative argument, {forward_lean (ns := Real)}`sinh x` is at least $`x + x^3 / 6`
+({forward}`Real.add_pow_three_div_six_le_sinh`), the first two terms of its power series.
 
 For the complex hyperbolic functions on the imaginary axis,
-`Complex.cosh_pi_mul_I_div_ne_zero` and `Complex.sinh_ofReal_mul_pi_mul_I_div_ne_zero` give
-nonvanishing at rational multiples of `π * I` from the corresponding trigonometric positivity
-bounds, and `Complex.norm_ofReal_tanh_lt_one` places the real hyperbolic tangent in the open unit
-disc of `ℂ`.
+{forward}`Complex.cosh_pi_mul_I_div_ne_zero` and
+{forward}`Complex.sinh_ofReal_mul_pi_mul_I_div_ne_zero` give nonvanishing at rational multiples of
+$`\pi \cdot I` from the corresponding trigonometric positivity bounds, and
+{forward}`Complex.norm_ofReal_tanh_lt_one` places the real hyperbolic tangent in the open unit disc
+of $`\mathbb{C}`.
 
 Adapted from Otis Chodosh's formalization in
-`ForTauCeti/Analysis/SpecialFunctions/Hyperbolic/Bounds.lean` in
+the file ForTauCeti/Analysis/SpecialFunctions/Hyperbolic/Bounds.lean in
 [ColdingMinicozziTheory][source].
 
 [source]: https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/6966e539d9352a70e8cdeb9596f6cc098b2a18cb/ForTauCeti/Analysis/SpecialFunctions/Hyperbolic/Bounds.lean
@@ -56,14 +62,15 @@ open Set
 
 namespace Real
 
-/-- `x + x ^ 3 / 6 ≤ sinh x` for `x ≥ 0`: the first two terms of the power series of
-`Real.sinh` bound it from below. -/
+/-- {lean}`x + x ^ 3 / 6 ≤ sinh x` for $`x \ge 0`: the first two terms of the power series of
+{name}`Real.sinh` bound it from below. -/
 theorem add_pow_three_div_six_le_sinh {x : ℝ} (hx : 0 ≤ x) : x + x ^ 3 / 6 ≤ sinh x := by
   have h := sum_le_hasSum (Finset.range 2) (fun n _ ↦ by positivity) (hasSum_sinh x)
   norm_num [Finset.sum_range_succ, Nat.factorial] at h
   exact h
 
-/-- At a positive argument `x`, the hyperbolic sine is strictly less than `x * cosh x`. -/
+/-- At a positive argument {lean}`x`, the hyperbolic sine is strictly less than {lean}`x * cosh x`.
+-/
 theorem sinh_lt_mul_cosh_of_pos {x : ℝ} (hx : 0 < x) : sinh x < x * cosh x := by
   have hd (t : ℝ) : HasDerivAt (fun t ↦ t * cosh t - sinh t) (t * sinh t) t := by
     convert (((hasDerivAt_id t).mul (hasDerivAt_cosh t)).sub (hasDerivAt_sinh t)) using 1
@@ -122,7 +129,7 @@ theorem cosh_div_sinh_lt_inv_add_div_three {x : ℝ} (hx : 0 < x) :
   exact sub_pos.mp (linear_sinh_sub_mul_cosh_pos hx)
 
 /-- The sum of two real exponentials is at most twice the exponential of the mean plus one eighth
-of the squared difference: `exp x + exp y ≤ 2 exp ((x + y) / 2 + (x - y)² / 8)`. -/
+of the squared difference: $`\exp x + \exp y \le 2 \exp ((x + y) / 2 + (x - y)^2 / 8)`. -/
 theorem exp_add_exp_le_two_mul_exp (x y : ℝ) :
     exp x + exp y ≤ 2 * exp ((x + y) / 2 + (x - y) ^ 2 / 8) := by
   have heq : exp x + exp y = 2 * exp ((x + y) / 2) * cosh ((x - y) / 2) := by
@@ -142,18 +149,18 @@ namespace Complex
 
 open scoped Real
 
-/-- The real hyperbolic tangent, viewed in `ℂ`, lies in the open unit disc:
-`‖tanh t‖ < 1`. -/
+/-- The real hyperbolic tangent, viewed in $`\mathbb{C}`, lies in the open unit disc:
+{lean}`‖tanh t‖ < 1`. -/
 theorem norm_ofReal_tanh_lt_one (t : ℝ) : ‖(Real.tanh t : ℂ)‖ < 1 := by
   rw [norm_real, Real.norm_eq_abs]
   exact Real.abs_tanh_lt_one t
 
-/-- For a real denominator `2 < x`, `cosh (π * I / x)` is nonzero. -/
+/-- For a real denominator $`2 < x`, {lean}`cosh (π * I / x)` is nonzero. -/
 theorem cosh_pi_mul_I_div_ne_zero {x : ℝ} (hx : 2 < x) : cosh (π * I / x) ≠ 0 := by
   rw [mul_div_right_comm, ← ofReal_div, cosh_ofReal_mul_I_ne_zero]
   exact (TauCeti.cos_pi_div_pos hx).ne'
 
-/-- For real `0 < x < l`, `sinh (x * (π * I / l))` is nonzero. -/
+/-- For real $`0 < x < l`, {lean}`sinh (x * (π * I / l))` is nonzero. -/
 theorem sinh_ofReal_mul_pi_mul_I_div_ne_zero {x l : ℝ} (h0 : 0 < x) (hx : x < l) :
     sinh ((x : ℂ) * (π * I / l)) ≠ 0 := by
   have h : (x : ℂ) * (π * I / l) = ↑(x * π / l) * I := by

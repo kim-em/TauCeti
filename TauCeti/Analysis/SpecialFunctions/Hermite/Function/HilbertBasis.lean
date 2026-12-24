@@ -8,22 +8,27 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Orthonormal
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hermite functions as a Hilbert basis of `L²(ℝ)`
+# The Hermite functions as a Hilbert basis of $`L^2(\mathbb{R})`
 
-This file instantiates the weighted-measure machinery at the Gaussian weight `w(x) = e^{-x²}` and
-the dilated Hermite polynomials `Hₙ(x√2)`, whose `√w`-envelope is exactly the Hermite function
-`ψₙ` of `TauCeti.hermiteFunction`.
+This file instantiates the weighted-measure machinery at the Gaussian weight $`w(x) = e^{-x^2}` and
+the dilated Hermite polynomials $`H_n(x\sqrt{2})`, whose $`\sqrt{w}`-envelope is exactly the Hermite
+function $`\psi_n` of {name}`TauCeti.hermiteFunction`.
 
 ## Main statements
 
-* `TauCeti.degree_hermiteDilated` — `Hₙ(x√2)` has degree exactly `n`.
-* `TauCeti.integral_hermiteDilated_mul_hermiteDilated_mul_gaussianWeight` — the orthogonality
-  relation with normalization `cₙ = n!√π`, obtained from the Hermite function orthonormality.
-* `TauCeti.hermiteHilbertBasis` — the Hermite functions as a `HilbertBasis` of `L²(ℝ)`, the
-  principal result of this file.
-* `TauCeti.coe_hermiteHilbertBasis` — its normal form: the `n`-th basis vector really is `ψₙ`.
+* {forward}`TauCeti.degree_hermiteDilated` — $`H_n(x\sqrt{2})` has degree exactly $`n`.
+* {forward}`TauCeti.integral_hermiteDilated_mul_hermiteDilated_mul_gaussianWeight` — the
+  orthogonality relation with normalization $`c_n = n!\sqrt{\pi}`, obtained from the Hermite
+  function orthonormality.
+* {forward}`TauCeti.hermiteHilbertBasis` — the Hermite functions as a {name}`HilbertBasis` of
+  $`L^2(\mathbb{R})`, the principal result of this file.
+* {forward}`TauCeti.coe_hermiteHilbertBasis` — its normal form: the $`n`-th basis vector really is
+  $`\psi_n`.
 -/
 
 public section
@@ -32,11 +37,11 @@ namespace TauCeti
 
 open MeasureTheory Polynomial Real
 
-/-- The dilation preserves degrees: `Hₙ(√2 · X)` has degree exactly `n`.
+/-- The dilation preserves degrees: $`H_n(\sqrt{2} \cdot X)` has degree exactly {lean}`n`.
 
-`TauCeti.hermiteDilated` itself lives in the `MemLp` layer, where the membership results are
-already stated about it; only this degree fact is new here, and only the basis construction
-needs it. -/
+{name}`TauCeti.hermiteDilated` itself lives in the {name (full := MeasureTheory.MemLp)}`MemLp`
+layer, where the membership results are already stated about it; only this degree fact is new here,
+and only the basis construction needs it. -/
 theorem degree_hermiteDilated (n : ℕ) : (hermiteDilated n).degree = (n : WithBot ℕ) := by
   have h2 : Real.sqrt 2 ≠ 0 := by positivity
   have hq : (Polynomial.C (Real.sqrt 2) * Polynomial.X).degree = 1 :=
@@ -44,18 +49,19 @@ theorem degree_hermiteDilated (n : ℕ) : (hermiteDilated n).degree = (n : WithB
   rw [hermiteDilated_def, Polynomial.degree_comp (by rw [hq]; norm_num), hq, degree_hermiteℝ,
     mul_one]
 
-/-- The exponential-moment hypothesis of the completeness theorem, at the width-`1` Gaussian
-weight `e^{-x²}` this file works with. -/
+/-- The exponential-moment hypothesis of the completeness theorem, at the width-$`1` Gaussian
+weight $`e^{-x^2}` this file works with. -/
 private theorem exp_moment_gaussianWeight :
     ∃ a : ℝ, 0 < a ∧ Integrable (fun x : ℝ => Real.exp (a * |x|))
       (volume.withDensity fun x => ENNReal.ofReal (Real.exp (-x ^ 2))) :=
   ⟨1, one_pos, by simpa using integrable_exp_mul_abs_gaussianWeight one_pos 1⟩
 
-/-- The Hermite normalization `cₙ = n!·√π` is positive. -/
+/-- The Hermite normalization $`c_n = n!\cdot\sqrt{\pi}` is positive. -/
 theorem hermiteNormalization_pos (n : ℕ) : (0 : ℝ) < (n.factorial : ℝ) * Real.sqrt Real.pi := by
   positivity
 
-/-- **Orthogonality against the Gaussian weight.** `∫ Hₘ(x√2)Hₙ(x√2)e^{-x²} = δₘₙ·n!√π`. This is the
+/-- *Orthogonality against the Gaussian weight.*
+$`\int H_m(x\sqrt{2}) H_n(x\sqrt{2}) e^{-x^2} = \delta_{mn} \cdot n! \sqrt{\pi}`. This is the
 Hermite function orthonormality with the normalizations put back. -/
 theorem integral_hermiteDilated_mul_hermiteDilated_mul_gaussianWeight (m n : ℕ) :
     (∫ x : ℝ, (hermiteDilated m).eval x * (hermiteDilated n).eval x * Real.exp (-x ^ 2))
@@ -84,9 +90,10 @@ section Basis
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The `MemLp` obligation for the dilated Hermite family against the Gaussian weight. This is the
-generic `TauCeti.memLp_two_bareNormalized` at `p = hermiteDilated`, `c n = n!√π`; the only content
-specific to this family is the exponential moment of `e^{-x²}`. -/
+/-- The {name (full := MeasureTheory.MemLp)}`MemLp` obligation for the dilated Hermite family
+against the Gaussian weight. This is the generic {name}`TauCeti.memLp_two_bareNormalized` at
+{forward_lean}`p = hermiteDilated`, $`c n = n!\sqrt{\pi}`; the only content specific to this family
+is the exponential moment of $`e^{-x^2}`. -/
 private theorem memLp_hermiteDilated_normalized (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜)
         ((hermiteDilated n).eval x / Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi))) 2
@@ -94,10 +101,10 @@ private theorem memLp_hermiteDilated_normalized (n : ℕ) :
   memLp_two_bareNormalized (𝕜 := 𝕜) exp_moment_gaussianWeight
     hermiteDilated (fun n => (n.factorial : ℝ) * Real.sqrt Real.pi) n
 
-/-- **The Hermite functions are a Hilbert basis of `L²(ℝ)`.** Orthonormality comes from the
+/-- *The Hermite functions are a Hilbert basis of $`L^2(\mathbb{R})`.* Orthonormality comes from the
 weighted-measure machinery and completeness from moment determinacy
-(`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`), applied to the exact-degree family
-`Hₙ(x√2)` against the Gaussian weight `e^{-x²}`. -/
+({name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`), applied to the exact-degree family
+$`H_n(x\sqrt{2})` against the Gaussian weight $`e^{-x^2}`. -/
 noncomputable def hermiteHilbertBasis : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume : Measure ℝ)) :=
   hilbertBasisOfOrthogonalSystem (𝕜 := 𝕜) (fun n x => (hermiteDilated n).eval x)
     (fun x => Real.exp (-x ^ 2)) (fun n => (n.factorial : ℝ) * Real.sqrt Real.pi)
@@ -112,8 +119,9 @@ noncomputable def hermiteHilbertBasis : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume
       hermiteNormalization_pos exp_moment_gaussianWeight
       (memLp_hermiteDilated_normalized 𝕜))
 
-/-- **The basis vectors are the Hermite functions.** Without this the construction would only
-exhibit *some* Hilbert basis; here the `√w`-envelope of `Hₙ(x√2)/√cₙ` is identified with `ψₙ`. -/
+/-- *The basis vectors are the Hermite functions.* Without this the construction would only exhibit
+_some_ Hilbert basis; here the $`\sqrt{w}`-envelope of $`H_n(x\sqrt{2})/\sqrt{c}_n` is identified
+with $`\psi_n`. -/
 @[simp]
 theorem coe_hermiteHilbertBasis : ⇑(hermiteHilbertBasis 𝕜) = hermiteFunctionLp 𝕜 := by
   funext n

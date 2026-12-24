@@ -9,29 +9,38 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Orthogonality
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert bases for the Jacobi measure
 
-For `-1 < α` and `-1 < β`, `Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal`
-constructs a Hilbert basis of `L²(Polynomial.jacobiMeasure α β)` from any orthogonal family
-of real polynomials `p n` of degree `n` with positive squared norms `c n`. It normalizes each
-`p n` by dividing by `√(c n)`. The Jacobi basis below and the Gegenbauer basis in
-`Gegenbauer/Orthogonality.lean` are special cases.
+For $`-1 < \alpha` and $`-1 < \beta`,
+{forward}`Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal` constructs a Hilbert basis of
+$`L^2` for the measure {name}`Polynomial.jacobiMeasure` with parameters $`\alpha` and $`\beta` from
+any orthogonal family of real polynomials $`p(n)` of degree $`n` with positive squared norms
+$`c(n)`. It normalizes each $`p(n)` by dividing by $`\sqrt{c n}`. The Jacobi basis below and the
+Gegenbauer basis in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Jacobi.Gegenbauer.Orthogonality` are special
+cases.
 
-For the Jacobi polynomials, the squared norms are `Polynomial.jacobiNormSq α β n`.
+For the Jacobi polynomials, the squared norms are {forward_lean}`Polynomial.jacobiNormSq α β n`.
 Multiplying each normalized polynomial by the square root of the weight
-`(1 - x) ^ α * (1 + x) ^ β` gives a Hilbert basis for Lebesgue measure on `(-1, 1)`.
-Each basis theorem holds over any `RCLike` scalar field and identifies every basis vector almost
-everywhere. The norm sequence includes the total mass at `n = 0`, so the construction also
-applies when `α + β = -1`, including the Chebyshev parameters `α = β = -1/2`.
+$`(1 - x)^{\alpha} \cdot (1 + x)^{\beta}` gives a Hilbert basis for Lebesgue measure on $`(-1, 1)`.
+Each basis theorem holds over any {name}`RCLike` scalar field and identifies every basis vector
+almost everywhere. The norm sequence includes the total mass at $`n = 0`, so the construction also
+applies when $`\alpha + \beta = -1`, including the Chebyshev parameters $`\alpha = \beta = -1/2`.
 
-The construction follows `Polynomial.exists_hilbertBasis_laguerreMeasure` and
-`Polynomial.exists_hilbertBasis_laguerreFunction`: it specializes
-`TauCeti.hilbertBasisOfWeightedMeasure` and `TauCeti.hilbertBasisOfOrthogonalSystem`, with
-completeness from `TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`. The finite exponential
-moment follows from the bounded support of the Jacobi measure. The weight and squared norms
-are those of DLMF Table 18.3.1.
+The construction follows
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Laguerre.HilbertBasis")}`Polynomial.exists_hilbertBasis_laguerreMeasure`
+and
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Laguerre.HilbertBasis")}`Polynomial.exists_hilbertBasis_laguerreFunction`:
+it specializes {name}`TauCeti.hilbertBasisOfWeightedMeasure` and
+{name}`TauCeti.hilbertBasisOfOrthogonalSystem`, with completeness from
+{name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`. The finite exponential moment follows
+from the bounded support of the Jacobi measure. The weight and squared norms are those of DLMF Table
+18.3.1.
 -/
 
 public section
@@ -64,8 +73,8 @@ private theorem jacobi_basis_hypotheses (hα : -1 < α) (hβ : -1 < β)
   simpa only [f, w, μ, integral_jacobiMeasure, smul_eq_mul,
     mul_comm ((_ - _) ^ α * (_ + _) ^ β)] using horth m n
 
-/-- An orthogonal family of real polynomials of degree `n` in index `n`, with positive
-squared norms `c n` for the Jacobi measure, gives a Hilbert basis after normalization. -/
+/-- An orthogonal family of real polynomials of degree $`n` in index $`n`, with positive
+squared norms $`c(n)` for the Jacobi measure, gives a Hilbert basis after normalization. -/
 theorem exists_hilbertBasis_jacobiMeasure_of_orthogonal (hα : -1 < α) (hβ : -1 < β)
     (p : ℕ → ℝ[X]) {c : ℕ → ℝ} (hdeg : ∀ n, (p n).degree = n) (hc : ∀ n, 0 < c n)
     (horth : ∀ m n, (∫ x, (p m).eval x * (p n).eval x ∂jacobiMeasure α β) =
@@ -81,8 +90,8 @@ theorem exists_hilbertBasis_jacobiMeasure_of_orthogonal (hα : -1 < α) (hβ : -
   rw [coe_hilbertBasisOfWeightedMeasure]
   exact coeFn_bareNormalizedLp _ _ _ hmem n
 
-/-- For `-1 < α` and `-1 < β`, the Jacobi polynomials divided by the square roots of their
-squared norms form a Hilbert basis of `L²` for the Jacobi measure. -/
+/-- For $`-1 < \alpha` and $`-1 < \beta`, the Jacobi polynomials divided by the square roots of
+their squared norms form a Hilbert basis of $`L^2` for the Jacobi measure. -/
 theorem exists_hilbertBasis_jacobiMeasure (hα : -1 < α) (hβ : -1 < β) :
     ∃ b : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (jacobiMeasure α β)), ∀ n,
       ⇑(b n) =ᵐ[jacobiMeasure α β] fun x =>
@@ -91,8 +100,8 @@ theorem exists_hilbertBasis_jacobiMeasure (hα : -1 < α) (hβ : -1 < β) :
     (degree_jacobi_real (by linarith)) (jacobiNormSq_pos hα hβ)
     (integral_jacobi_mul_jacobi_jacobiMeasure hα hβ)
 
-/-- For `-1 < α` and `-1 < β`, multiplying each normalized Jacobi polynomial by the square
-root of the Jacobi weight gives a Hilbert basis of `L²((-1, 1))` for Lebesgue measure. -/
+/-- For $`-1 < \alpha` and $`-1 < \beta`, multiplying each normalized Jacobi polynomial by the
+square root of the Jacobi weight gives a Hilbert basis of $`L^2((-1, 1))` for Lebesgue measure. -/
 theorem exists_hilbertBasis_jacobiFunction (hα : -1 < α) (hβ : -1 < β) :
     ∃ b : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume.restrict (Ioo (-1 : ℝ) 1))), ∀ n,
       ⇑(b n) =ᵐ[volume.restrict (Ioo (-1 : ℝ) 1)] fun x =>

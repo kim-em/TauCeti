@@ -12,56 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.Lame.Zeros
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Data.Finset.Sort
 import TauCeti.Data.Multiset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes' electrostatic interpretation of the zeros of Lamé polynomials
 
-Let `0 < k < 1`, `K = k⁻²`, and let `sn^s cn^c dn^d P(sn²)` be a Lamé polynomial whose polynomial
-part `P` has degree `N`, with zeros `ξ₁ < ⋯ < ξ_N` of which `m` lie in `(0, 1)` and the others in
-`(1, K)` (`TauCeti.lamePolynomial_zeros`). Place positive charges `ρ + ¼`, `σ + ¼`, `τ + ¼`, with
-`ρ = s/2`, `σ = c/2`, `τ = d/2`, at `0`, `1` and `K`, and unit charges at `t₁, …, t_N`. The
+Let $`0 < k < 1`, $`K = k^{-2}`, and let $`sn^s cn^c dn^d P(sn^2)` be a Lamé polynomial whose
+polynomial part $`P` has degree $`N`, with zeros $`\xi_1 < \cdots < \xi_N` of which $`m` lie in
+$`(0, 1)` and the others in $`(1, K)` ({name}`TauCeti.lamePolynomial_zeros`). Place positive charges
+$`\rho + \frac{1}{4}`, $`\sigma + \frac{1}{4}`, $`\tau + \frac{1}{4}`, with $`\rho = s/2`,
+$`\sigma = c/2`, $`\tau = d/2`, at $`0`, $`1` and $`K`, and unit charges at $`t_1, \ldots, t_N`. The
 function (DLMF 29.12.11)
 
-`g(t) = ∏_p t_p^{ρ+¼} |t_p − 1|^{σ+¼} (K − t_p)^{τ+¼} ∏_{q<r} (t_r − t_q)`
+$`g(t) = \prod_p t_p^{\rho+\frac{1}{4}} |t_p - 1|^{\sigma+\frac{1}{4}} (K - t_p)^{\tau+\frac{1}{4}} \prod_{q<r} (t_r - t_q)`
 
 is the exponential of minus the electrostatic energy of this configuration. On the region
 (DLMF 29.12.12)
 
-`0 ≤ t₁ ≤ ⋯ ≤ t_m ≤ 1 ≤ t_{m+1} ≤ ⋯ ≤ t_N ≤ K`
+$`0 \le t_1 \le \cdots \le t_m \le 1 \le t_{m+1} \le \cdots \le t_N \le K`
 
-it attains its maximum exactly at `t = ξ` (DLMF 29.12.10–29.12.12).
+it attains its maximum exactly at $`t = \xi` (DLMF 29.12.10–29.12.12).
 
 ## Main definitions
 
-* `TauCeti.lameStieltjesProduct k s c d t`: the function `g` of DLMF 29.12.11.
-* `TauCeti.lameStieltjesRegion k m`: the region of DLMF 29.12.12.
+* {forward_lean}`TauCeti.lameStieltjesProduct k s c d t`: the function $`g` of DLMF 29.12.11.
+* {forward_lean}`TauCeti.lameStieltjesRegion k m`: the region of DLMF 29.12.12.
 
 ## Main results
 
-* `TauCeti.lameStieltjesProduct_nonneg` and `TauCeti.lameStieltjesProduct_pos_iff`: the sign of
-  `g` on the region and the criterion for strict positivity.
-* `TauCeti.lamePolynomial_zeros_maximize`: the increasing enumeration of the zeros of `P` lies in
-  the region and is the unique maximiser of `g` there.
+* {forward}`TauCeti.lameStieltjesProduct_nonneg` and
+  {forward}`TauCeti.lameStieltjesProduct_pos_iff`: the sign of $`g` on the region and the criterion
+  for strict positivity.
+* {forward}`TauCeti.lamePolynomial_zeros_maximize`: the increasing enumeration of the zeros of $`P`
+  lies in the region and is the unique maximiser of $`g` there.
 
 ## Implementation notes
 
-The power `|t_p − 1|^{σ+¼}` and the others are real powers (`Real.rpow`) with positive exponent,
-so `g` vanishes on the faces of the region where a factor vanishes, and in the interior of the
-region `log g` is a sum of logarithms of positive affine functions with positive weights. The
-tangent inequality `log y − log x ≤ (y − x)/x` (strict for `y ≠ x`) bounds `log g(t) − log g(ξ)` by
-the derivative of `log g` at `ξ` in the direction `t − ξ`, which vanishes by Stieltjes' equations
-(DLMF 29.12.13, `TauCeti.lamePolynomial_zeros`).
+The power $`|t_p - 1|^{\sigma+\frac{1}{4}}` and the others are real powers ({name}`Real.rpow`) with
+positive exponent, so $`g` vanishes on the faces of the region where a factor vanishes, and in the
+interior of the region $`\log g` is a sum of logarithms of positive affine functions with positive
+weights. The tangent inequality $`\log y - \log x \le (y - x)/x` (strict for $`y \ne x`) bounds
+$`\log g(t) - \log g(\xi)` by the derivative of $`\log g` at $`\xi` in the direction $`t - \xi`,
+which vanishes by Stieltjes' equations (DLMF 29.12.13, {name}`TauCeti.lamePolynomial_zeros`).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §29.12(iii), 29.12.9–29.12.13.
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §23.46, pp. 560–562.
-* G. Dassios, *Ellipsoidal Harmonics*, Cambridge University Press, 2012, §5.5, Theorem 5.7,
+* NIST _Digital Library of Mathematical Functions_, §29.12(iii), 29.12.9–29.12.13.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §23.46, pp. 560–562.
+* G. Dassios, _Ellipsoidal Harmonics_, Cambridge University Press, 2012, §5.5, Theorem 5.7,
   pp. 104–106.
 
-The proof is adapted from `DLMF.Lame.lamePolynomialE_zeros_maximize` (section `ZeroEnergy`, file
-`DLMF/Lame/Polynomials/ZeroExtremal.lean`) of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>).
+The proof is adapted from the source's theorem that the zeros of an $`E`-type Lamé polynomial
+maximize the Stieltjes product (section ZeroEnergy, file DLMF/Lame/Polynomials/ZeroExtremal.lean) of
+B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -79,33 +84,33 @@ private theorem lameCharge_pos (b : Bool) : 0 < lameCharge b := by
   unfold lameCharge
   positivity
 
-/-- The function `g` of DLMF 29.12.11 for the Lamé type `(s, c, d)`:
-`g(t) = ∏_p t_p^{s/2+¼} |t_p − 1|^{c/2+¼} (k⁻² − t_p)^{d/2+¼} ∏_{q<r} (t_r − t_q)`, with real
-powers. -/
+/-- The function $`g` of DLMF 29.12.11 for the Lamé type $`(s, c, d)`:
+$`g(t) = \prod_p t_p^{s/2+\frac{1}{4}} |t_p - 1|^{c/2+\frac{1}{4}} (k^{-2} - t_p)^{d/2+\frac{1}{4}} \prod_{q<r} (t_r - t_q)`,
+with real powers. -/
 def lameStieltjesProduct (k : ℝ) (s c d : Bool) {n : ℕ} (t : Fin n → ℝ) : ℝ :=
   (∏ p, t p ^ lameCharge s * |t p - 1| ^ lameCharge c *
     ((k ^ 2)⁻¹ - t p) ^ lameCharge d) * ∏ q, ∏ r ∈ Ioi q, (t r - t q)
 
-/-- The defining formula of `TauCeti.lameStieltjesProduct`. -/
+/-- The defining formula of {name}`TauCeti.lameStieltjesProduct`. -/
 theorem lameStieltjesProduct_def (k : ℝ) (s c d : Bool) {n : ℕ} (t : Fin n → ℝ) :
     lameStieltjesProduct k s c d t =
       (∏ p, t p ^ ((s.toNat : ℝ) / 2 + 1 / 4) * |t p - 1| ^ ((c.toNat : ℝ) / 2 + 1 / 4) *
         ((k ^ 2)⁻¹ - t p) ^ ((d.toNat : ℝ) / 2 + 1 / 4)) * ∏ q, ∏ r ∈ Ioi q, (t r - t q) :=
   (rfl)
 
-/-- The region of DLMF 29.12.12: the monotone `t` with `t_j ∈ [0, 1]` for the first `m` indices
-and `t_j ∈ [1, k⁻²]` for the others. -/
+/-- The region of DLMF 29.12.12: the monotone $`t` with $`t_j \in [0, 1]` for the first {lean}`m`
+indices and $`t_j \in [1, k^{-2}]` for the others. -/
 def lameStieltjesRegion (k : ℝ) {n : ℕ} (m : ℕ) : Set (Fin n → ℝ) :=
   {t | Monotone t ∧ ∀ j : Fin n,
     ((j : ℕ) < m → t j ∈ Set.Icc 0 1) ∧ (m ≤ (j : ℕ) → t j ∈ Set.Icc 1 (k ^ 2)⁻¹)}
 
-/-- Membership in `TauCeti.lameStieltjesRegion`. -/
+/-- Membership in {name}`TauCeti.lameStieltjesRegion`. -/
 @[simp] theorem mem_lameStieltjesRegion {k : ℝ} {n m : ℕ} {t : Fin n → ℝ} :
     t ∈ lameStieltjesRegion k m ↔ Monotone t ∧ ∀ j : Fin n,
       ((j : ℕ) < m → t j ∈ Set.Icc 0 1) ∧ (m ≤ (j : ℕ) → t j ∈ Set.Icc 1 (k ^ 2)⁻¹) :=
   Iff.rfl
 
-/-- The one-variable part `c₀ log x + c₁ log |x − 1| + c₂ log (K − x)` of `log g`. -/
+/-- The one-variable part $`c_0 \log x + c_1 \log |x - 1| + c_2 \log (K - x)` of $`\log g`. -/
 private def lameLogTerm (k : ℝ) (s c d : Bool) (x : ℝ) : ℝ :=
   lameCharge s * Real.log x + lameCharge c * Real.log |x - 1| +
     lameCharge d * Real.log ((k ^ 2)⁻¹ - x)
@@ -118,8 +123,8 @@ private def lameLogSlope (k : ℝ) (s c d : Bool) (x : ℝ) : ℝ :=
 private def IsLameStieltjesEquilibrium (k : ℝ) (s c d : Bool) {n : ℕ} (ξ : Fin n → ℝ) : Prop :=
   ∀ p, lameLogSlope k s c d (ξ p) + ∑ q ∈ univ.erase p, 1 / (ξ p - ξ q) = 0
 
-/-- The concavity estimate for the one-variable part of `log g`, for `x` and `y` on the same side
-of the charge at `1`. -/
+/-- The concavity estimate for the one-variable part of $`\log g`, for {lean}`x` and {lean}`y` on
+the same side of the charge at $`1`. -/
 private theorem lameLogTerm_sub_le {k : ℝ} (s c d : Bool) {x y : ℝ}
     (hx : 0 < x ∧ 0 < |x - 1| ∧ 0 < (k ^ 2)⁻¹ - x) (hy : 0 < y ∧ 0 < |y - 1| ∧ 0 < (k ^ 2)⁻¹ - y)
     (hside : x < 1 ↔ y < 1) :
@@ -163,12 +168,12 @@ private theorem lameLogTerm_sub_le {k : ℝ} (s c d : Bool) {x y : ℝ}
   · nlinarith [mul_lt_mul_of_pos_left (Real.log_sub_log_lt_sub_div hx0 hy0 hne) h0,
       mul_le_mul_of_nonneg_left b1 h1.le, mul_le_mul_of_nonneg_left b2 h2.le]
 
-/-- The interior of the region of DLMF 29.12.12 (all coordinates also below `k⁻²`). -/
+/-- The interior of the region of DLMF 29.12.12 (all coordinates also below $`k^{-2}`). -/
 private def IsLameStieltjesInterior (k : ℝ) {n : ℕ} (m : ℕ) (t : Fin n → ℝ) : Prop :=
   StrictMono t ∧ ∀ j : Fin n, ((j : ℕ) < m → 0 < t j ∧ t j < 1 ∧ t j < (k ^ 2)⁻¹) ∧
     (m ≤ (j : ℕ) → 1 < t j ∧ t j < (k ^ 2)⁻¹)
 
-/-- The factors of `g` are positive in the interior. -/
+/-- The factors of $`g` are positive in the interior. -/
 private theorem IsLameStieltjesInterior.pos {k : ℝ} {n m : ℕ}
     {t : Fin n → ℝ} (ht : IsLameStieltjesInterior k m t) (p : Fin n) :
     0 < t p ∧ 0 < |t p - 1| ∧ 0 < (k ^ 2)⁻¹ - t p := by
@@ -178,7 +183,7 @@ private theorem IsLameStieltjesInterior.pos {k : ℝ} {n m : ℕ}
   · obtain ⟨h1, h2⟩ := (ht.2 p).2 h
     exact ⟨by linarith, abs_pos.2 (by linarith), by linarith⟩
 
-/-- `g` is positive in the interior, and `log g` is the sum of the one-variable terms and the
+/-- $`g` is positive in the interior, and $`\log g` is the sum of the one-variable terms and the
 logarithms of the gaps. -/
 private theorem IsLameStieltjesInterior.log_lameStieltjesProduct {k : ℝ} (s c d : Bool) {n m : ℕ}
     {t : Fin n → ℝ} (ht : IsLameStieltjesInterior k m t) :
@@ -201,7 +206,7 @@ private theorem IsLameStieltjesInterior.log_lameStieltjesProduct {k : ℝ} (s c 
       Real.log_rpow h1, Real.log_rpow h2, Real.log_rpow h3, lameLogTerm]
   · exact sum_congr rfl fun q _ ↦ Real.log_prod fun r hr ↦ (hv q r hr).ne'
 
-/-- A point of the region of DLMF 29.12.12 where `g` does not vanish lies in the interior. -/
+/-- A point of the region of DLMF 29.12.12 where $`g` does not vanish lies in the interior. -/
 private theorem isLameStieltjesInterior_of_ne_zero {k : ℝ} (hK : 1 ≤ (k ^ 2)⁻¹) {s c d : Bool}
     {n m : ℕ}
     {t : Fin n → ℝ} (ht : t ∈ lameStieltjesRegion k m) (hne : lameStieltjesProduct k s c d t ≠ 0) :
@@ -252,7 +257,7 @@ theorem lameStieltjesProduct_pos_iff {k : ℝ} (s c d : Bool) {n m : ℕ} {t : F
       exact ⟨a, b, b.trans_le hK⟩
     exact (hi.log_lameStieltjesProduct s c d).1
 
-/-- An interior point satisfying Stieltjes' equations is the strict maximum of `g` on the interior.
+/-- An interior point satisfying Stieltjes' equations is the strict maximum of $`g` on the interior.
 -/
 private theorem lameStieltjesProduct_lt_of_equilibrium {k : ℝ} (s c d : Bool) {n m : ℕ}
     {ξ t : Fin n → ℝ} (hξ : IsLameStieltjesInterior k m ξ)
@@ -285,8 +290,8 @@ private theorem lameStieltjesProduct_lt_of_equilibrium {k : ℝ} (s c d : Bool) 
   simp only [sum_sub_distrib] at hT hV
   linarith
 
-/-- An interior point `ξ` satisfying Stieltjes' equations is the unique maximiser of `g` among the
-points `t` that lie in the interior wherever `g(t) ≠ 0`. -/
+/-- An interior point {lean}`ξ` satisfying Stieltjes' equations is the unique maximiser of $`g`
+among the points {lean}`t` that lie in the interior wherever $`g(t) \ne 0`. -/
 private theorem lameStieltjesProduct_le_of_equilibrium {k : ℝ} (s c d : Bool) {n m : ℕ}
     {ξ t : Fin n → ℝ} (hξ : IsLameStieltjesInterior k m ξ)
     (ht : lameStieltjesProduct k s c d t ≠ 0 → IsLameStieltjesInterior k m t)
@@ -303,12 +308,13 @@ private theorem lameStieltjesProduct_le_of_equilibrium {k : ℝ} (s c d : Bool) 
     · rw [he]
     · exact (hlt he).le
 
-/-- **Stieltjes' electrostatic interpretation of the zeros** (DLMF 29.12.10–29.12.12). Let
-`0 < k < 1` and let `sn^s cn^c dn^d P(sn²)` be a Lamé polynomial, and let `m` be the number of
-zeros of `P` in `(0, 1)`. The increasing enumeration `ξ` of the zeros of `P` lies in the region
-`0 ≤ t₁ ≤ ⋯ ≤ t_m ≤ 1 ≤ t_{m+1} ≤ ⋯ ≤ k⁻²` of DLMF 29.12.12, and on that region the function
-`g(t) = ∏_p t_p^{s/2+¼} |t_p − 1|^{c/2+¼} (k⁻² − t_p)^{d/2+¼} ∏_{q<r} (t_r − t_q)` of
-DLMF 29.12.11 attains its maximum at `ξ` and nowhere else. -/
+/-- *Stieltjes' electrostatic interpretation of the zeros* (DLMF 29.12.10–29.12.12). Let
+$`0 < k < 1` and let $`sn^s cn^c dn^d P(sn^2)` be a Lamé polynomial, and let $`m` be the number of
+zeros of {lean}`P` in $`(0, 1)`. The increasing enumeration $`\xi` of the zeros of {lean}`P` lies in
+the region $`0 \le t_1 \le \cdots \le t_m \le 1 \le t_{m+1} \le \cdots \le k^{-2}` of DLMF 29.12.12,
+and on that region the function
+$`g(t) = \prod_p t_p^{s/2+\frac{1}{4}} |t_p - 1|^{c/2+\frac{1}{4}} (k^{-2} - t_p)^{d/2+\frac{1}{4}} \prod_{q<r} (t_r - t_q)`
+of DLMF 29.12.11 attains its maximum at $`\xi` and nowhere else. -/
 theorem lamePolynomial_zeros_maximize {k : ℝ} (hk : k ∈ Set.Ioo (0 : ℝ) 1) {n : ℕ} {h : ℝ}
     {s c d : Bool} {P : ℝ[X]} (hP : IsLamePolynomial n k h s c d P) :
     ∃ ξ : Fin P.natDegree → ℝ, StrictMono ξ ∧ Set.range ξ = {x | P.IsRoot x} ∧

@@ -13,36 +13,43 @@ import Mathlib.MeasureTheory.Integral.IntervalAverage
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic integral bounds for the positive logarithm, and circle averages of `log ‖· - a‖`
+# Dyadic integral bounds for the positive logarithm, and circle averages of $`\log \|\cdot - a\|`
 
-`TauCeti.intervalIntegrable_posLog_one_div_abs_one_sub_div` proves integrability of
-`Real.posLog (1 / |1 - r / a|)` on every finite interval, for arbitrary real scales `a`.
-`TauCeti.integral_posLog_one_div_abs_one_sub_div_le` bounds its integral on `[R, 2 * R]`
-by `(log 2 + 12 * sqrt 6) * R` for `R ≥ 0`.
-The square-root majorant has integral `3 * sqrt 6` on `[1 / 4, 4]`; comparison with this
-fixed interval gives the term `12 * sqrt 6` in the dyadic bound.
+{forward}`TauCeti.intervalIntegrable_posLog_one_div_abs_one_sub_div` proves integrability of
+{forward_lean}`Real.posLog (1 / |1 - r / a|)` on every finite interval, for arbitrary real scales
+$`a`. {forward}`TauCeti.integral_posLog_one_div_abs_one_sub_div_le` bounds its integral on
+$`[R, 2 \cdot R]` by $`(\log 2 + 12 \cdot \operatorname{sqrt}(6)) \cdot R` for $`R \ge 0`. The
+square-root majorant has integral $`3 \cdot \operatorname{sqrt}(6)` on $`[1 / 4, 4]`; comparison
+with this fixed interval gives the term $`12 \cdot \operatorname{sqrt}(6)` in the dyadic bound.
 
-For nonnegative weights and `R > 0`,
-`Finset.exists_mem_Ioc_notMem_sum_mul_posLog_one_div_abs_one_sub_div_le` selects a point
-in `(R, 2 * R]` outside any prescribed Lebesgue-null set, with the weighted sum bounded
+For nonnegative weights and $`R > 0`,
+{forward}`Finset.exists_mem_Ioc_notMem_sum_mul_posLog_one_div_abs_one_sub_div_le` selects a point
+in $`(R, 2 \cdot R]` outside any prescribed Lebesgue-null set, with the weighted sum bounded
 by the same universal constant times the sum of the weights.
 
-All expressions use totalized division and logarithms: the summand is zero at `r = a`,
+All expressions use totalized division and logarithms: the summand is zero at $`r = a`,
 and zero or negative scales contribute zero on positive intervals. To exclude the singular
 points themselves, include the image of the scales in the excluded null set.
 
 The averaging argument is adapted from Matteo Cipollina's
-`PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean` in
-[PrimeNumberTheoremAnd, revision 5754873](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean),
+[PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean][CartanBound] in
+[PrimeNumberTheoremAnd, revision
+5754873](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean),
 for the good-circle minimum-modulus argument in finite-order Hadamard factorization.
 
-Mathlib's `circleAverage_log_norm_sub_const_eq_log_radius_add_posLog` evaluates the circle average
-of `log ‖· - a‖` over the circle of center `c` and radius `R ≠ 0` as `log R + log⁺ (R⁻¹ * ‖c - a‖)`.
-`TauCeti.circleAverage_log_norm_sub_const_eq_log_max` writes it as `log (max |R| ‖c - a‖)`, for
-every radius `R`: the logarithm of the radius when `a` lies in the closed disc, and of the distance
-from `a` to the center otherwise.
+Mathlib's {name}`circleAverage_log_norm_sub_const_eq_log_radius_add_posLog` evaluates the circle
+average of $`\log \|\cdot - a\|` over the circle of center $`c` and radius $`R \ne 0` as
+$`\log R + \log^+ (R^{-1} \cdot \|c - a\|)`.
+{forward}`TauCeti.circleAverage_log_norm_sub_const_eq_log_max` writes it as
+$`\log (\max |R| \|c - a\|)`, for every radius $`R`: the logarithm of the radius when $`a` lies in
+the closed disc, and of the distance from $`a` to the center otherwise.
+
+[CartanBound]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean
 -/
 
 public section
@@ -85,7 +92,7 @@ private lemma intervalIntegrable_majorant (A B : ℝ) :
     ← sqrt_two_div_abs_one_sub_eq] using hi
 
 /-- The exact integral of the square-root majorant for the positive logarithmic singularity
-on `[1 / 4, 4]`, including its totalized value at `t = 1`. -/
+on $`[1 / 4, 4]`, including its totalized value at $`t = 1`. -/
 private theorem integral_sqrt_two_div_abs_one_sub :
     (∫ t : ℝ in (1 / 4 : ℝ)..(4 : ℝ), Real.sqrt (2 / |1 - t|)) =
       3 * Real.sqrt 6 := by
@@ -249,11 +256,11 @@ end TauCeti
 
 namespace Finset
 
-/-- For `R > 0` and weights nonnegative on `s`, choose a point in `(R, 2 * R]` outside
+/-- For $`R > 0` and weights nonnegative on {lean}`s`, choose a point in $`(R, 2 \cdot R]` outside
 any Lebesgue-null set, bounding the sum by an explicit universal constant times the weight sum.
-The constant is independent of `R`, the excluded set, and the real scales `a`.
-Repeated scales, zero weights, and the empty family are allowed. At `r = a i` the summand is
-zero by totalization; include `s.image a` in `bad` when those points must be avoided. -/
+The constant is independent of {lean}`R`, the excluded set, and the real scales {lean}`a`.
+Repeated scales, zero weights, and the empty family are allowed. At $`r = a(i)` the summand is
+zero by totalization; include {lean}`s.image a` in {lean}`bad` when those points must be avoided. -/
 theorem exists_mem_Ioc_notMem_sum_mul_posLog_one_div_abs_one_sub_div_le {ι : Type*}
     (s : Finset ι) (w a : ι → ℝ)
     (hw : ∀ i ∈ s, 0 ≤ w i)
@@ -292,12 +299,12 @@ end Finset
 
 namespace TauCeti
 
-/-! ### Circle averages of the logarithmic kernel -/
+/-! ## Circle averages of the logarithmic kernel -/
 
-/-- **Jensen's formula for the logarithmic kernel.** The average of `log ‖· - a‖` over the circle
-of center `c` and radius `R` is `log (max |R| ‖c - a‖)`. This is
-`circleAverage_log_norm_sub_const_eq_log_radius_add_posLog` written with `max`; it also holds for
-`R = 0`, where both sides are `log ‖c - a‖`. -/
+/-- *Jensen's formula for the logarithmic kernel.* The average of $`\log \|\cdot - a\|` over the
+circle of center {lean}`c` and radius {lean}`R` is {lean}`log (max |R| ‖c - a‖)`. This is
+{name}`circleAverage_log_norm_sub_const_eq_log_radius_add_posLog` written with {name}`max`; it also
+holds for $`R = 0`, where both sides are $`\log \|c - a\|`. -/
 theorem circleAverage_log_norm_sub_const_eq_log_max {a c : ℂ} {R : ℝ} :
     circleAverage (log ‖· - a‖) c R = log (max |R| ‖c - a‖) := by
   rcases eq_or_ne R 0 with rfl | hR

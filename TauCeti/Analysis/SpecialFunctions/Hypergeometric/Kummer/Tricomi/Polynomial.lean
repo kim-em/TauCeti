@@ -11,51 +11,59 @@ import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Polynomial
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial cases of Tricomi's function
 
-If `a = -m` is a nonpositive integer, Tricomi's function is a polynomial of degree `m`
-(DLMF 13.2.7): for every complex `b`,
+If $`a = -m` is a nonpositive integer, Tricomi's function is a polynomial of degree $`m`
+(DLMF 13.2.7): for every complex $`b`,
 
-`U(-m, b, z) = (-1)ᵐ ∑_{s ≤ m} C(m, s) (b + s)_{m - s} (-z)^s`,
+$`U(-m, b, z) = (-1)^m \sum_{s \le m} C(m, s) (b + s)_{m - s} (-z)^s`,
 
-and for `b` outside the nonpositive integers this is `(-1)ᵐ (b)ₘ M(-m, b, z)`, with Kummer's
-function `M(a, b, z) = Γ(b) 𝐌(a, b, z)`. In particular `U(-1, b, z) = z - b`. If instead
-`a - b + 1 = -n`, then `U` is `z^{-a}` times a polynomial in `z⁻¹` (DLMF 13.2.8): for every complex
-`a`,
+and for $`b` outside the nonpositive integers this is $`(-1)^m (b)_m M(-m, b, z)`, with Kummer's
+function $`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`. In particular $`U(-1, b, z) = z - b`. If
+instead $`a - b + 1 = -n`, then $`U` is $`z^{-a}` times a polynomial in $`z^{-1}` (DLMF 13.2.8): for
+every complex $`a`,
 
-`U(a, a + n + 1, z) = z^{-a} ∑_{s ≤ n} C(n, s) (a)ₛ z^{-s}`,
+$`U(a, a + n + 1, z) = z^{-a} \sum_{s \le n} C(n, s) (a)_s z^{-s}`,
 
-and for `1 - a - n` outside the nonpositive integers this is
-`(-1)ⁿ (1 - a - n)ₙ z^{-a-n} M(-n, 1 - a - n, z)`.
+and for $`1 - a - n` outside the nonpositive integers this is
+$`(-1)^n (1 - a - n)_n z^{-a-n} M(-n, 1 - a - n, z)`.
 
-Off the integers, 13.2.7 follows from the bracket formula of `Complex.kummerULog`, where one of
-the two terms of the bracket drops out through `1 / Γ(-m) = 0`, and Kummer's second
-transformation `U(a, b, z) = z^{1 - b} U(a - b + 1, 2 - b, z)` follows from the symmetry of the
-bracket. Both sides are continuous in the parameter, and so is `Complex.kummerULog`; since the
+Off the integers, 13.2.7 follows from the bracket formula of {name}`Complex.kummerULog`, where one
+of the two terms of the bracket drops out through $`1 / \Gamma(-m) = 0`, and Kummer's second
+transformation $`U(a, b, z) = z^{1 - b} U(a - b + 1, 2 - b, z)` follows from the symmetry of the
+bracket. Both sides are continuous in the parameter, and so is {name}`Complex.kummerULog`; since the
 noninteger parameters are dense, the identities extend to every parameter, which covers the
-derivative prescription at integer `b`. 13.2.8 is the second transformation applied to 13.2.7.
-All statements are proved on the logarithmic plane, for every `w`, and then on the principal
-branch for `z ≠ 0`.
+derivative prescription at integer $`b`. 13.2.8 is the second transformation applied to 13.2.7. All
+statements are proved on the logarithmic plane, for every $`w`, and then on the principal branch for
+$`z \ne 0`.
 
 ## Main results
 
-* `Complex.kummerULog_neg_natCast_left`, `Complex.kummerU_neg_nat` — DLMF 13.2.7.
-* `Complex.kummerULog_neg_one_left`, `Complex.kummerU_neg_one_left` — `U(-1, b, z) = z - b`.
-* `Complex.kummerULog_add_natCast_add_one`, `Complex.kummerU_add_natCast_add_one` — DLMF 13.2.8.
+* {forward}`Complex.kummerULog_neg_natCast_left`, {forward}`Complex.kummerU_neg_nat` — DLMF 13.2.7.
+* {forward}`Complex.kummerULog_neg_one_left`, {forward}`Complex.kummerU_neg_one_left` —
+  $`U(-1, b, z) = z - b`.
+* {forward}`Complex.kummerULog_add_natCast_add_one`, {forward}`Complex.kummerU_add_natCast_add_one`
+  — DLMF 13.2.8.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, 13.2.7 and 13.2.8,
-  <https://dlmf.nist.gov/13.2>.
-* N. N. Lebedev, *Special Functions and Their Applications*, Dover, 1972, (9.10.7), p. 264.
+  {url}`https://dlmf.nist.gov/13.2`.
+* N. N. Lebedev, _Special Functions and Their Applications_, Dover, 1972, (9.10.7), p. 264.
 
-The proofs follow `neg_nat_sum_eq`, `kummerU_neg_nat_sum`, `kummerU_neg_nat` and
-`kummerU_shift_nat_sum` in
-`DLMF/Confluent/BasicProperties/Continuity.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), adapted to the logarithmic-plane definition of
-`Complex.kummerULog`.
+The proofs follow the source's lemma on negative-integer sums, the source's lemma expressing
+Kummer's U at a negative integer as a finite sum,
+{forward (full := Complex.kummerU_neg_nat)}`kummerU_neg_nat` and the source's lemma on the finite
+sum for an integer shift of Kummer's U in
+[DLMF/Confluent/BasicProperties/Continuity.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Confluent/BasicProperties/Continuity.lean)
+of B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), adapted to the logarithmic-plane definition of
+{name}`Complex.kummerULog`.
 -/
 
 public section
@@ -67,8 +75,8 @@ open scoped Real
 
 namespace Complex
 
-/-- **DLMF 13.2.7** on the logarithmic plane: for every natural `m` and all complex `b` and `w`,
-`U(-m, b, e^w) = (-1)ᵐ ∑_{s ≤ m} C(m, s) (b + s)_{m - s} (-e^w)^s`. -/
+/-- *DLMF 13.2.7* on the logarithmic plane: for every natural {lean}`m` and all complex {lean}`b`
+and {lean}`w`, $`U(-m, b, e^w) = (-1)^m \sum_{s \le m} C(m, s) (b + s)_{m - s} (-e^w)^s`. -/
 theorem kummerULog_neg_natCast_left (m : ℕ) (b w : ℂ) :
     kummerULog (-m) b w = (-1) ^ m * ∑ s ∈ range (m + 1),
       (m.choose s : ℂ) * (ascPochhammer ℂ (m - s)).eval (b + s) * (-exp w) ^ s := by
@@ -99,10 +107,11 @@ theorem kummerULog_neg_natCast_left (m : ℕ) (b w : ℂ) :
   rw [hM, ascPochhammer_eval_mul_Gamma_mul_regularizedHGFun_singleton_neg_natCast
     fun k hk => hc' (-k) (by simpa using hk)]
 
-/-- **DLMF 13.2.7**: for every natural `m`, every complex `b` and `z ≠ 0`,
-`U(-m, b, z) = (-1)ᵐ ∑_{s ≤ m} C(m, s) (b + s)_{m - s} (-z)^s`, and for `b` outside the
-nonpositive integers this is `(-1)ᵐ (b)ₘ M(-m, b, z)` with `M(a, b, z) = Γ(b) 𝐌(a, b, z)`. At
-`z = 0` the principal branch takes the junk value `U(-m, b, 1)`. -/
+/-- *DLMF 13.2.7*: for every natural {lean}`m`, every complex {lean}`b` and $`z \ne 0`,
+$`U(-m, b, z) = (-1)^m \sum_{s \le m} C(m, s) (b + s)_{m - s} (-z)^s`, and for {lean}`b` outside the
+nonpositive integers this is $`(-1)^m (b)_m M(-m, b, z)` with
+$`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`. At $`z = 0` the principal branch takes the junk value
+$`U(-m, b, 1)`. -/
 theorem kummerU_neg_nat (m : ℕ) (b : ℂ) {z : ℂ} (hz : z ≠ 0) :
     kummerU (-m) b z =
         (-1 : ℂ) ^ m * ∑ s ∈ range (m + 1),
@@ -116,7 +125,7 @@ theorem kummerU_neg_nat (m : ℕ) (b : ℂ) {z : ℂ} (hz : z ≠ 0) :
   refine ⟨h, fun hb => ?_⟩
   rw [h, mul_assoc, ascPochhammer_eval_mul_Gamma_mul_regularizedHGFun_singleton_neg_natCast hb]
 
-/-- `U(-1, b, e^w) = e^w - b` for all complex `b` and `w` (DLMF 13.2.7 at `m = 1`). -/
+/-- $`U(-1, b, e^w) = e^w - b` for all complex {lean}`b` and {lean}`w` (DLMF 13.2.7 at $`m = 1`). -/
 @[simp]
 theorem kummerULog_neg_one_left (b w : ℂ) : kummerULog (-1) b w = exp w - b := by
   suffices h : kummerULog (-1) b w = -(b + -exp w) by
@@ -124,21 +133,21 @@ theorem kummerULog_neg_one_left (b w : ℂ) : kummerULog (-1) b w = exp w - b :=
     ring
   simpa [sum_range_succ] using kummerULog_neg_natCast_left 1 b w
 
-/-- `U(-1, b, z) = z - b` for every complex `b` and `z ≠ 0` (DLMF 13.2.7 at `m = 1`). -/
+/-- $`U(-1, b, z) = z - b` for every complex {lean}`b` and $`z \ne 0` (DLMF 13.2.7 at $`m = 1`). -/
 @[simp]
 theorem kummerU_neg_one_left (b : ℂ) {z : ℂ} (hz : z ≠ 0) : kummerU (-1) b z = z - b := by
   rw [kummerU_def, kummerULog_neg_one_left, exp_log hz]
 
-/-- The case `a - b + 1 = -n` of Kummer's second transformation (DLMF 13.2.40) on the
-logarithmic plane: `U(a, a + n + 1, e^w) = e^{-(a + n) w} U(-n, 1 - a - n, e^w)` for every
-natural `n` and all complex `a` and `w`. -/
+/-- The case $`a - b + 1 = -n` of Kummer's second transformation (DLMF 13.2.40) on the
+logarithmic plane: $`U(a, a + n + 1, e^w) = e^{-(a + n) w} U(-n, 1 - a - n, e^w)` for every
+natural {lean}`n` and all complex {lean}`a` and {lean}`w`. -/
 private theorem kummerULog_add_natCast_add_one_eq_exp_mul_kummerULog (n : ℕ) (a w : ℂ) :
     kummerULog a (a + n + 1) w = exp (-(a + n) * w) * kummerULog (-n) (1 - a - n) w := by
   rw [kummerULog_eq_exp_mul_kummerULog_sub_add_one_two_sub]
   congr 2 <;> ring
 
-/-- **DLMF 13.2.8** on the logarithmic plane: for every natural `n` and all complex `a` and `w`,
-`U(a, a + n + 1, e^w) = e^{-a w} ∑_{s ≤ n} C(n, s) (a)ₛ e^{-s w}`. -/
+/-- *DLMF 13.2.8* on the logarithmic plane: for every natural {lean}`n` and all complex {lean}`a`
+and {lean}`w`, $`U(a, a + n + 1, e^w) = e^{-a w} \sum_{s \le n} C(n, s) (a)_s e^{-s w}`. -/
 theorem kummerULog_add_natCast_add_one (n : ℕ) (a w : ℂ) :
     kummerULog a (a + n + 1) w = exp (-a * w) * ∑ s ∈ range (n + 1),
       (n.choose s : ℂ) * (ascPochhammer ℂ s).eval a / exp w ^ s := by
@@ -163,10 +172,10 @@ theorem kummerULog_add_natCast_add_one (n : ℕ) (a w : ℂ) :
       (ascPochhammer ℂ s).eval a) * he +
     ((n.choose s : ℂ) * (ascPochhammer ℂ s).eval a * (exp (-a * w) / exp w ^ s)) * hsign
 
-/-- **DLMF 13.2.8**: for every natural `n`, every complex `a` and `z ≠ 0`,
-`U(a, a + n + 1, z) = z^{-a} ∑_{s ≤ n} C(n, s) (a)ₛ z^{-s}`, and for `1 - a - n` outside the
-nonpositive integers this is `(-1)ⁿ (1 - a - n)ₙ z^{-a-n} M(-n, 1 - a - n, z)` with
-`M(a, b, z) = Γ(b) 𝐌(a, b, z)`. -/
+/-- *DLMF 13.2.8*: for every natural {lean}`n`, every complex {lean}`a` and $`z \ne 0`,
+$`U(a, a + n + 1, z) = z^{-a} \sum_{s \le n} C(n, s) (a)_s z^{-s}`, and for $`1 - a - n` outside the
+nonpositive integers this is $`(-1)^n (1 - a - n)_n z^{-a-n} M(-n, 1 - a - n, z)` with
+$`M(a, b, z) = \Gamma(b) \mathbf{M}(a, b, z)`. -/
 theorem kummerU_add_natCast_add_one (n : ℕ) (a : ℂ) {z : ℂ} (hz : z ≠ 0) :
     kummerU a (a + n + 1) z = z ^ (-a) * ∑ s ∈ range (n + 1),
         (n.choose s : ℂ) * (ascPochhammer ℂ s).eval a / z ^ s ∧

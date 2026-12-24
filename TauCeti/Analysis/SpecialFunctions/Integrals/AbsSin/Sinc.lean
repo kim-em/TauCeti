@@ -9,25 +9,31 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.NumberTheory.Harmonic.Defs
 import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `|sinc|` over periods of the sine
+# The integral of {lean}`|Real.sinc|` over periods of the sine
 
-Over the period `[kπ, (k + 1)π]`, where `∫ |sin| = 2` (`TauCeti.integral_abs_sin_add_pi`), the
-function `|sinc u| = |sin u| / u` integrates to between `2 / ((k + 1)π)` and, for `k ≥ 1`,
-`2 / (kπ)`. Summed over the periods, with `H_n` Mathlib's harmonic number `harmonic n`,
+Over the period $`[k\pi, (k + 1)\pi]`, where $`\int |\sin| = 2`
+({name}`TauCeti.integral_abs_sin_add_pi`), the function $`|\operatorname{sinc}(u)| = |\sin(u)| / u`
+integrates to between $`2 / ((k + 1)\pi)` and, for $`k \ge 1`, $`2 / (k\pi)`. Summed over the
+periods, with $`H_n` Mathlib's harmonic number {forward_lean}`harmonic n`,
 
-`(2 / π) H_n ≤ ∫₀^{nπ} |sinc|` and `∫₀^{(n + 1)π} |sinc| ≤ π + (2 / π) H_n`,
+$`(2 / \pi) H_n \le \int_0^{n\pi} |\operatorname{sinc}|` and
+$`\int_0^{(n + 1)\pi} |\operatorname{sinc}| \le \pi + (2 / \pi) H_n`,
 
-so `∫₀^{x} |sinc|` grows like `(2 / π) log x`. These estimates give the logarithmic growth of the
-`L¹` norm of the Dirichlet kernel, whose modulus is close to a scaled `|sinc|`.
+so $`\int_0^{x} |\operatorname{sinc}|` grows like $`(2 / \pi) \log x`. These estimates give the
+logarithmic growth of the $`L^1` norm of the Dirichlet kernel, whose modulus is close to a scaled
+{lean}`|Real.sinc|`.
 
 ## Main results
 
-* `TauCeti.integral_abs_sinc_le`, `TauCeti.two_div_le_integral_abs_sinc`: the bounds over one
-  period.
-* `TauCeti.two_div_pi_mul_harmonic_le_integral_abs_sinc`,
-  `TauCeti.integral_abs_sinc_le_pi_add_two_div_pi_mul_harmonic`: the harmonic bounds.
+* {forward}`TauCeti.integral_abs_sinc_le`, {forward}`TauCeti.two_div_le_integral_abs_sinc`: the
+  bounds over one period.
+* {forward}`TauCeti.two_div_pi_mul_harmonic_le_integral_abs_sinc`,
+  {forward}`TauCeti.integral_abs_sinc_le_pi_add_two_div_pi_mul_harmonic`: the harmonic bounds.
 -/
 
 public section
@@ -36,7 +42,8 @@ open Real
 
 namespace TauCeti
 
-/-- For `k ≥ 1`, the integral of `|sinc|` over `[kπ, (k + 1)π]` is at most `2 / (kπ)`. -/
+/-- For $`k \ge 1`, the integral of {lean}`|sinc|` over $`[k\pi, (k + 1)\pi]` is at most
+$`2 / (k\pi)`. -/
 theorem integral_abs_sinc_le {k : ℕ} (hk : k ≠ 0) :
     ∫ u in k * π..(k + 1) * π, |sinc u| ≤ 2 / (k * π) := by
   have hkπ : 0 < (k : ℝ) * π := by positivity
@@ -50,7 +57,7 @@ theorem integral_abs_sinc_le {k : ℕ} (hk : k ≠ 0) :
   rw [sinc_of_ne_zero hu₀.ne', abs_div, abs_of_pos hu₀]
   exact div_le_div_of_nonneg_left (abs_nonneg _) hkπ hu.1
 
-/-- The integral of `|sinc|` over `[kπ, (k + 1)π]` is at least `2 / ((k + 1)π)`. -/
+/-- The integral of {lean}`|sinc|` over $`[k\pi, (k + 1)\pi]` is at least $`2 / ((k + 1)\pi)`. -/
 theorem two_div_le_integral_abs_sinc (k : ℕ) :
     2 / ((k + 1) * π) ≤ ∫ u in k * π..(k + 1) * π, |sinc u| := by
   have h2 := integral_abs_sin_add_pi (k * π)
@@ -65,8 +72,8 @@ theorem two_div_le_integral_abs_sinc (k : ℕ) :
   rw [sinc_of_ne_zero hu₀.ne', abs_div, abs_of_pos hu₀]
   exact div_le_div_of_nonneg_left (abs_nonneg _) hu₀ hu.2
 
-/-- The integral of `|sinc|` over `[0, nπ]` is at least `(2 / π) H_n`, with `H_n` the `n`-th
-harmonic number. -/
+/-- The integral of {lean}`|sinc|` over $`[0, n\pi]` is at least $`(2 / \pi) H_n`, with $`H_n` the
+{lean}`n`-th harmonic number. -/
 theorem two_div_pi_mul_harmonic_le_integral_abs_sinc (n : ℕ) :
     2 / π * harmonic n ≤ ∫ u in 0..n * π, |sinc u| := by
   have h := intervalIntegral.sum_integral_adjacent_intervals (f := fun u ↦ |sinc u|)
@@ -80,9 +87,9 @@ theorem two_div_pi_mul_harmonic_le_integral_abs_sinc (n : ℕ) :
         field_simp
     _ ≤ _ := two_div_le_integral_abs_sinc k
 
-/-- The integral of `|sinc|` over `[0, (n + 1)π]` is at most `π + (2 / π) H_n`, with `H_n` the
-`n`-th harmonic number: `|sinc| ≤ 1` on `[0, π]`, and `|sinc u| ≤ |sin u| / (kπ)` on
-`[kπ, (k + 1)π]`. -/
+/-- The integral of {lean}`|sinc|` over $`[0, (n + 1)\pi]` is at most $`\pi + (2 / \pi) H_n`, with
+$`H_n` the {lean}`n`-th harmonic number: {lean}`|sinc| ≤ 1` on $`[0, \pi]`, and
+$`|\operatorname{sinc}(u)| \le |\sin(u)| / (k\pi)` on $`[k\pi, (k + 1)\pi]`. -/
 theorem integral_abs_sinc_le_pi_add_two_div_pi_mul_harmonic (n : ℕ) :
     ∫ u in 0..(n + 1) * π, |sinc u| ≤ π + 2 / π * harmonic n := by
   have h := intervalIntegral.sum_integral_adjacent_intervals (f := fun u ↦ |sinc u|)

@@ -12,44 +12,53 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of digamma and polygamma at integers and half-integers
 
-Mathlib gives the values `ψ(1) = -γ`, `ψ(1/2) = -γ - 2 log 2` and `ψ(n + 1) = H_n - γ` of the
-complex digamma function `ψ = Complex.digamma`. This file adds its values at the half-integers
-`n + 1/2`, the polygamma functions `ψ⁽ⁿ⁾ = Complex.polygamma n`, `n ≥ 1`, as Hurwitz series and
-their values at `1` and `1/2` in terms of the Riemann zeta function, and the values of the
-trigamma function `ψ′` at the half-integers `n - 1/2`.
+Mathlib gives the values $`\psi(1) = -\gamma`, $`\psi(1/2) = -\gamma - 2 \log 2` and
+$`\psi(n + 1) = H_n - \gamma` of the complex digamma function {forward_lean}`ψ = Complex.digamma`.
+This file adds its values at the half-integers $`n + 1/2`, the polygamma functions $`\psi^{(n)}` =
+{forward_lean}`Complex.polygamma n`, $`n \ge 1`, as Hurwitz series and their values at $`1` and
+$`1/2` in terms of the Riemann zeta function, and the values of the trigamma function $`\psi'` at
+the half-integers $`n - 1/2`.
 
 ## Main results
 
-* `Complex.digamma_nat_add_half`: `ψ(n + 1/2) = -γ - 2 log 2 + 2 ∑_{k < n} 1 / (2k + 1)`.
-* `Complex.polygamma_eq_complexHurwitzSeries`: for `n ≥ 1`,
-  `ψ⁽ⁿ⁾(z) = (-1)ⁿ⁺¹ n! ζ_H(n + 1, z)` with `ζ_H = TauCeti.complexHurwitzSeries`.
-* `Complex.polygamma_apply_one`: for `n ≥ 1`, `ψ⁽ⁿ⁾(1) = (-1)ⁿ⁺¹ n! ζ(n + 1)`.
-* `Complex.polygamma_apply_one_half`: for `n ≥ 1`,
-  `ψ⁽ⁿ⁾(1/2) = (-1)ⁿ⁺¹ n! (2ⁿ⁺¹ - 1) ζ(n + 1)`.
-* `Complex.deriv_digamma_one` and `Real.deriv_digamma_one`: `ψ′(1) = π² / 6`.
-* `Real.abs_digamma_add_sub_digamma_add_le`: for `x ≥ 1` and `a, b ≥ 0`,
-  `|ψ(x + a) - ψ(x + b)| ≤ 2 |a - b|`.
-* `Complex.deriv_digamma_one_half`: `ψ′(1/2) = π² / 2`.
-* `Complex.deriv_digamma_nat_sub_half`: for `n ≥ 1`,
-  `ψ′(n - 1/2) = π² / 2 - 4 ∑_{k = 1}^{n - 1} 1 / (2k - 1)²`.
+* {forward}`Complex.digamma_nat_add_half`:
+  $`\psi(n + 1/2) = -\gamma - 2 \log 2 + 2 \sum_{k < n} 1 / (2k + 1)`.
+* {forward}`Complex.polygamma_eq_complexHurwitzSeries`: for $`n \ge 1`,
+  $`\psi^{(n)}(z) = (-1)^{n+1} n! \zeta_H(n + 1, z)` with $`\zeta_H` =
+  {name}`TauCeti.complexHurwitzSeries`.
+* {forward}`Complex.polygamma_apply_one`: for $`n \ge 1`,
+  $`\psi^{(n)}(1) = (-1)^{n+1} n! \zeta(n + 1)`.
+* {forward}`Complex.polygamma_apply_one_half`: for $`n \ge 1`,
+  $`\psi^{(n)}(1/2) = (-1)^{n+1} n! (2^{n+1} - 1) \zeta(n + 1)`.
+* {forward}`Complex.deriv_digamma_one` and {forward}`Real.deriv_digamma_one`:
+  $`\psi'(1) = \pi^2 / 6`.
+* {forward}`Real.abs_digamma_add_sub_digamma_add_le`: for $`x \ge 1` and $`a, b \ge 0`,
+  $`|\psi(x + a) - \psi(x + b)| \le 2 |a - b|`.
+* {forward}`Complex.deriv_digamma_one_half`: $`\psi'(1/2) = \pi^2 / 2`.
+* {forward}`Complex.deriv_digamma_nat_sub_half`: for $`n \ge 1`,
+  $`\psi'(n - 1/2) = \pi^2 / 2 - 4 \sum_{k = 1}^{n - 1} 1 / (2k - 1)^2`.
 
-The series `ψ⁽ⁿ⁾(s) = (-1)ⁿ⁺¹ n! ∑ₖ (s + k)^{-n-1}` (`Complex.hasSum_polygamma`) is
-`(-1)ⁿ⁺¹ n!` times the Hurwitz series `ζ_H(n + 1, s)`, so the values of `ψ⁽ⁿ⁾` at `1` and `1/2`
-are read off `ζ_H(s, 1) = ζ(s)` and `ζ_H(s, 1/2) = (2ˢ - 1) ζ(s)`
-(`TauCeti.complexHurwitzSeries_one`, `TauCeti.complexHurwitzSeries_one_half`). The values of
-`ψ′ = ψ⁽¹⁾` at `1` and `1/2` are the case `n = 1`, with `ζ(2) = π² / 6`. Removing the first
-`n - 1` terms of Gauss' series `ψ′(s) = ∑ₖ 1 / (s + k)²` at `1/2` gives the value at `n - 1/2`.
+The series $`\psi^{(n)}(s) = (-1)^{n+1} n! \sum_k (s + k)^{-n-1}` ({name}`Complex.hasSum_polygamma`)
+is $`(-1)^{n+1} n!` times the Hurwitz series $`\zeta_H(n + 1, s)`, so the values of $`\psi^{(n)}` at
+$`1` and $`1/2` are read off $`\zeta_H(s, 1) = \zeta(s)` and $`\zeta_H(s, 1/2) = (2^s - 1) \zeta(s)`
+({name}`TauCeti.complexHurwitzSeries_one`, {name}`TauCeti.complexHurwitzSeries_one_half`). The
+values of $`\psi' = \psi^{(1)}` at $`1` and $`1/2` are the case $`n = 1`, with
+$`\zeta(2) = \pi^2 / 6`. Removing the first $`n - 1` terms of Gauss' series
+$`\psi'(s) = \sum_k 1 / (s + k)^2` at $`1/2` gives the value at $`n - 1/2`.
 
 ## References
 
 * [NIST DLMF, equations 5.4.12, 5.4.13 and 5.4.15](https://dlmf.nist.gov/5.4).
 * [NIST DLMF, equations 5.15.2, 5.15.3 and 5.15.4](https://dlmf.nist.gov/5.15).
 * [NIST DLMF, equation 25.11.12](https://dlmf.nist.gov/25.11.E12).
-* N. N. Lebedev, *Special Functions and Their Applications*, §1.3, (1.3.9).
+* N. N. Lebedev, _Special Functions and Their Applications_, §1.3, (1.3.9).
 -/
 
 public section
@@ -59,12 +68,12 @@ open scoped Nat
 
 namespace Complex
 
-/-- `1/2 + k = (2k + 1) / 2`, the form in which the half-integer terms are compared. -/
+/-- $`1/2 + k = (2k + 1) / 2`, the form in which the half-integer terms are compared. -/
 private theorem half_add_natCast (k : ℕ) : 1 / 2 + (k : ℂ) = (2 * k + 1) / 2 := by
   ring
 
-/-- The value of digamma at a half-integer: `ψ(n + 1/2) = -γ - 2 log 2 + 2 ∑_{k < n} 1 / (2k + 1)`
-(DLMF 5.4.15). -/
+/-- The value of digamma at a half-integer:
+$`\psi(n + 1/2) = -\gamma - 2 \log 2 + 2 \sum_{k < n} 1 / (2k + 1)` (DLMF 5.4.15). -/
 theorem digamma_nat_add_half (n : ℕ) :
     digamma (n + 1 / 2) =
       -(eulerMascheroniConstant : ℂ) - 2 * log 2 + 2 * ∑ k ∈ range n, 1 / (2 * (k : ℂ) + 1) := by
@@ -76,14 +85,14 @@ theorem digamma_nat_add_half (n : ℕ) :
     rw [half_add_natCast, inv_div]
     ring
 
-/-- The terms of Gauss' series for `ψ′` at `1/2`: `1 / (1/2 + k)² = 4 / (2k + 1)²`. -/
+/-- The terms of Gauss' series for $`\psi'` at $`1/2`: $`1 / (1/2 + k)^2 = 4 / (2k + 1)^2`. -/
 private theorem one_div_half_add_natCast_sq (k : ℕ) :
     1 / (1 / 2 + (k : ℂ)) ^ 2 = 4 * (1 / (2 * (k : ℂ) + 1) ^ 2) := by
   rw [half_add_natCast, div_pow, one_div_div]
   ring
 
-/-- **The polygamma functions as a Hurwitz series**: for `n ≥ 1` and `z` not a nonpositive
-integer, `ψ⁽ⁿ⁾(z) = (-1)ⁿ⁺¹ n! ζ_H(n + 1, z)` (DLMF 25.11.12). -/
+/-- *The polygamma functions as a Hurwitz series*: for $`n \ge 1` and {lean}`z` not a nonpositive
+integer, $`\psi^{(n)}(z) = (-1)^{n+1} n! \zeta_H(n + 1, z)` (DLMF 25.11.12). -/
 theorem polygamma_eq_complexHurwitzSeries {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
     polygamma n z = (-1) ^ (n + 1) * n ! * TauCeti.complexHurwitzSeries (n + 1) z := by
   rw [← (hasSum_polygamma hn hz).tsum_eq, TauCeti.complexHurwitzSeries_eq_tsum_cpow _ hz,
@@ -91,34 +100,34 @@ theorem polygamma_eq_complexHurwitzSeries {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz
   refine tsum_congr fun k ↦ ?_
   rw [cpow_neg, ← Nat.cast_add_one, cpow_natCast, div_eq_mul_inv]
 
-/-- **The polygamma functions at `1`**: for `n ≥ 1`, `ψ⁽ⁿ⁾(1) = (-1)ⁿ⁺¹ n! ζ(n + 1)`
+/-- *The polygamma functions at $`1`*: for $`n \ge 1`, $`\psi^{(n)}(1) = (-1)^{n+1} n! \zeta(n + 1)`
 (DLMF 5.15.2). -/
 theorem polygamma_apply_one {n : ℕ} (hn : 1 ≤ n) :
     polygamma n 1 = (-1) ^ (n + 1) * n ! * riemannZeta (n + 1) := by
   rw [polygamma_eq_complexHurwitzSeries hn (ne_neg_natCast_of_re_pos (by norm_num)),
     TauCeti.complexHurwitzSeries_one (by simp; omega)]
 
-/-- **The polygamma functions at `1/2`**: for `n ≥ 1`,
-`ψ⁽ⁿ⁾(1/2) = (-1)ⁿ⁺¹ n! (2ⁿ⁺¹ - 1) ζ(n + 1)` (DLMF 5.15.3). -/
+/-- *The polygamma functions at $`1/2`*: for $`n \ge 1`,
+$`\psi^{(n)}(1/2) = (-1)^{n+1} n! (2^{n+1} - 1) \zeta(n + 1)` (DLMF 5.15.3). -/
 theorem polygamma_apply_one_half {n : ℕ} (hn : 1 ≤ n) :
     polygamma n (1 / 2) = (-1) ^ (n + 1) * n ! * (2 ^ (n + 1) - 1) * riemannZeta (n + 1) := by
   rw [polygamma_eq_complexHurwitzSeries hn (ne_neg_natCast_of_re_pos (by norm_num)),
     TauCeti.complexHurwitzSeries_one_half (by simp; omega), ← Nat.cast_add_one, cpow_natCast]
   ring
 
-/-- The derivative of digamma at `1`: `ψ′(1) = ζ(2) = π² / 6` (DLMF 5.4.12). -/
+/-- The derivative of digamma at $`1`: $`\psi'(1) = \zeta(2) = \pi^2 / 6` (DLMF 5.4.12). -/
 theorem deriv_digamma_one : deriv digamma 1 = π ^ 2 / 6 := by
   rw [← polygamma_one, polygamma_apply_one le_rfl]
   norm_num [riemannZeta_two]
 
-/-- The derivative of digamma at `1/2`: `ψ′(1/2) = 3 ζ(2) = π² / 2` (DLMF 5.4.13). -/
+/-- The derivative of digamma at $`1/2`: $`\psi'(1/2) = 3 \zeta(2) = \pi^2 / 2` (DLMF 5.4.13). -/
 theorem deriv_digamma_one_half : deriv digamma (1 / 2) = π ^ 2 / 2 := by
   rw [← polygamma_one, polygamma_apply_one_half le_rfl]
   norm_num [riemannZeta_two]
   ring
 
-/-- The derivative of digamma at a half-integer: for `n ≥ 1`,
-`ψ′(n - 1/2) = π² / 2 - 4 ∑_{k = 1}^{n - 1} 1 / (2k - 1)²` (DLMF 5.15.4). -/
+/-- The derivative of digamma at a half-integer: for $`n \ge 1`,
+$`\psi'(n - 1/2) = \pi^2 / 2 - 4 \sum_{k = 1}^{n - 1} 1 / (2k - 1)^2` (DLMF 5.15.4). -/
 theorem deriv_digamma_nat_sub_half {n : ℕ} (hn : 1 ≤ n) :
     deriv digamma (n - 1 / 2) =
       π ^ 2 / 2 - 4 * ∑ k ∈ Icc 1 (n - 1), 1 / (2 * (k : ℂ) - 1) ^ 2 := by
@@ -146,14 +155,14 @@ end Complex
 
 namespace Real
 
-/-- The derivative of real digamma at `1`: `ψ′(1) = ζ(2) = π² / 6` (DLMF 5.4.12). -/
+/-- The derivative of real digamma at $`1`: $`\psi'(1) = \zeta(2) = \pi^2 / 6` (DLMF 5.4.12). -/
 theorem deriv_digamma_one : deriv digamma 1 = π ^ 2 / 6 := by
   have h := TauCeti.iteratedDeriv_digamma_ofReal 1 (ne_neg_natCast_of_pos one_pos)
   rw [iteratedDeriv_one, iteratedDeriv_one, Complex.ofReal_one, Complex.deriv_digamma_one] at h
   exact_mod_cast h.symm
 
-/-- Real digamma is `2`-Lipschitz to the right of `1`: for `x ≥ 1` and `a, b ≥ 0`,
-`|ψ(x + a) - ψ(x + b)| ≤ 2 |a - b|`, since `ψ′(1) = π² / 6 ≤ 2`. -/
+/-- Real digamma is $`2`-Lipschitz to the right of $`1`: for $`x \ge 1` and $`a, b \ge 0`,
+$`|\psi(x + a) - \psi(x + b)| \le 2 |a - b|`, since $`\psi'(1) = \pi^2 / 6 \le 2`. -/
 theorem abs_digamma_add_sub_digamma_add_le {a b x : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hx : 1 ≤ x) : |digamma (x + a) - digamma (x + b)| ≤ 2 * |a - b| := by
   have h := abs_digamma_sub_digamma_le one_pos (by linarith : (1 : ℝ) ≤ x + a)

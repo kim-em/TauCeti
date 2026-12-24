@@ -12,17 +12,21 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Basic.Real.Sign
 import TauCeti.MeasureTheory.Function.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first Fourier coefficient of the square wave `sgn ∘ cos`
+# The first Fourier coefficient of the square wave $`\operatorname{sgn} \circ \cos`
 
-The square wave `φ ↦ sgn (cos (φ - α))` is `1` on the half period around `α` and `-1` on the
-other half. Integrating it against `exp (φ i)` over any period gives `4 exp (α i)`
-(`TauCeti.integral_sign_cos_sub_mul_exp`): on `[α - π / 2, α + π / 2]` the integral of
-`exp (φ i)` is `2 exp (α i)`, and on the complementary half period it is `-2 exp (α i)`.
+The square wave $`\varphi \mapsto \operatorname{sgn} (\cos (\varphi - \alpha))` is $`1` on the half
+period around $`\alpha` and $`-1` on the other half. Integrating it against $`\exp(\varphi(i))` over
+any period gives $`4\exp(\alpha(i))` ({forward}`TauCeti.integral_sign_cos_sub_mul_exp`): on
+$`[\alpha - \pi / 2, \alpha + \pi / 2]` the integral of $`\exp(\varphi(i))` is $`2\exp(\alpha(i))`,
+and on the complementary half period it is $`-2\exp(\alpha(i))`.
 
-Averaging the sign pattern of a common phase against `exp (φ i)` this way represents unit complex
-numbers by real signs, as in the complex contraction principle for real Rademacher sums.
+Averaging the sign pattern of a common phase against $`\exp(\varphi(i))` this way represents unit
+complex numbers by real signs, as in the complex contraction principle for real Rademacher sums.
 -/
 
 public section
@@ -32,8 +36,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The square wave `sgn ∘ cos` against `exp (ψ i)`, on the period `[-π / 2, 3π / 2]` split at the
-sign changes of the cosine. -/
+/-- The square wave $`\operatorname{sgn} \circ \cos` against $`\exp(\psi(i))`, on the period
+$`[-\pi / 2, 3\pi / 2]` split at the sign changes of the cosine. -/
 private theorem integral_sign_cos_mul_exp :
     ∫ ψ in -(π / 2)..π + π / 2, (Real.sign (Real.cos ψ) : ℂ) * Complex.exp (ψ * Complex.I) = 4 := by
   have hcont : Continuous fun ψ : ℝ ↦ Complex.exp (ψ * Complex.I) := by fun_prop
@@ -72,8 +76,9 @@ private theorem integral_sign_cos_mul_exp :
   field_simp
   ring
 
-/-- **The first Fourier coefficient of the square wave.** Over every period `[a, a + 2π]`,
-`∫ sgn (cos (φ - α)) exp (φ i) dφ = 4 exp (α i)`. -/
+/-- *The first Fourier coefficient of the square wave.* Over every period $`[a, a + 2\pi]`,
+$`\int \operatorname{sgn}(\cos(\varphi - \alpha)) \exp(\varphi(i)) \, d\varphi = 4\exp(\alpha(i))`.
+-/
 theorem integral_sign_cos_sub_mul_exp (a α : ℝ) :
     ∫ φ in a..a + 2 * π, (Real.sign (Real.cos (φ - α)) : ℂ) * Complex.exp (φ * Complex.I) =
       4 * Complex.exp (α * Complex.I) := by

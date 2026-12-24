@@ -8,50 +8,58 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 import TauCeti.Analysis.Meromorphic.TrailingCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading coefficients of the archimedean gamma factors at nonpositive integers
 
-Deligne's archimedean factors `Gammaℝ s = π ^ (-s / 2) Γ(s / 2)` and
-`Gammaℂ s = 2 (2π) ^ (-s) Γ(s)` have simple poles at `-2m` and `-m` respectively.
-This file computes their leading Laurent coefficients there:
-`meromorphicTrailingCoeffAt Gammaℝ (-2m) = 2 π ^ m (-1) ^ m / m!` and
-`meromorphicTrailingCoeffAt Gammaℂ (-m) = 2 (2π) ^ m (-1) ^ m / m!`, in particular `2` at `0`
-(`Complex.meromorphicTrailingCoeffAt_Gammaℝ_zero`,
-`Complex.meromorphicTrailingCoeffAt_Gammaℂ_zero`).
+Deligne's archimedean factors $`\operatorname{Gamma}_\mathbb{R}(s) = \pi^{-s/2} \Gamma(s/2)` and
+$`\operatorname{Gamma}_\mathbb{C}(s) = 2 (2\pi)^{-s} \Gamma(s)` have simple poles at $`-2m` and
+$`-m` respectively. This file computes their leading Laurent coefficients there:
+$`\operatorname{meromorphicTrailingCoeffAt}(\operatorname{Gamma}_\mathbb{R}, -2m) = 2 \pi^m (-1)^m / m!`
+and
+$`\operatorname{meromorphicTrailingCoeffAt}(\operatorname{Gamma}_\mathbb{C}, -m) = 2 (2\pi)^m (-1)^m / m!`,
+in particular $`2` at $`0` ({forward}`Complex.meromorphicTrailingCoeffAt_Gammaℝ_zero`,
+{forward}`Complex.meromorphicTrailingCoeffAt_Gammaℂ_zero`).
 
-The functional equation of a Dedekind zeta function relates its behaviour at `1 - n` to its
-value at `n` through the factor `Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂`, so what enters is the ratio of
-the value of each factor at `n` to its leading coefficient at `1 - n`. For every natural `k`,
-* `Gammaℝ (2k) / meromorphicTrailingCoeffAt Gammaℝ (1 - 2k) = (-1) ^ k Gammaℂ (2k)`;
-* `Gammaℝ (2k + 1) / meromorphicTrailingCoeffAt Gammaℝ (-2k) = (-1) ^ k (π / 2) Gammaℂ (2k + 1)`;
-* `Gammaℂ (k + 1) / meromorphicTrailingCoeffAt Gammaℂ (-k) = (-1) ^ k (π / 2) Gammaℂ (k + 1) ^ 2`.
+The functional equation of a Dedekind zeta function relates its behaviour at $`1 - n` to its value
+at $`n` through the factor {forward_lean (ns := Complex)}`Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂`, so what
+enters is the ratio of the value of each factor at $`n` to its leading coefficient at $`1 - n`. For
+every natural $`k`,
+* $`\operatorname{Gamma}_\mathbb{R}(2k) / \operatorname{meromorphicTrailingCoeffAt}(\operatorname{Gamma}_\mathbb{R}, 1 - 2k) = (-1)^k \operatorname{Gamma}_\mathbb{C}(2k)`;
+* $`\operatorname{Gamma}_\mathbb{R}(2k + 1) / \operatorname{meromorphicTrailingCoeffAt}(\operatorname{Gamma}_\mathbb{R}, -2k) = (-1)^k (\pi / 2) \operatorname{Gamma}_\mathbb{C}(2k + 1)`;
+* $`\operatorname{Gamma}_\mathbb{C}(k + 1) / \operatorname{meromorphicTrailingCoeffAt}(\operatorname{Gamma}_\mathbb{C}, -k) = (-1)^k (\pi / 2) \operatorname{Gamma}_\mathbb{C}(k + 1)^2`.
 
-Since `Gammaℂ (k + 1) = 2 k! / (2π) ^ (k + 1)`, the last two are nonzero rational multiples of
-powers of `π` for every `k`, and so is the first for `k ≥ 1` (it vanishes at `k = 0`).
-For the reciprocal factor `s ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂` and
-`n ≥ 1` this gives:
-* `TauCeti.analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`: the order of vanishing at
-  `1 - n` is `d = r₂`, plus `r₁` when `n` is odd;
-* `TauCeti.exists_rat_meromorphicTrailingCoeffAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`: its
-  leading coefficient at `1 - n`, times `Gammaℝ n ^ r₁ * Gammaℂ n ^ r₂`, is a nonzero rational
-  multiple of `π ^ (d - (r₁ + 2 r₂) n)`.
+Since $`\operatorname{Gamma}_\mathbb{C}(k + 1) = 2 k! / (2\pi)^{k + 1}`, the last two are nonzero
+rational multiples of powers of $`\pi` for every $`k`, and so is the first for $`k \ge 1` (it
+vanishes at $`k = 0`). For the reciprocal factor
+{forward_lean (ns := Complex)}`fun s : ℂ ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂` and $`n \ge 1`
+this gives:
+* {forward}`TauCeti.analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`: the order of
+  vanishing at $`1 - n` is $`d = r_2`, plus $`r_1` when $`n` is odd;
+* {forward}`TauCeti.exists_rat_meromorphicTrailingCoeffAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`:
+  its leading coefficient at $`1 - n`, times
+  {forward_lean (ns := Complex)}`Gammaℝ n ^ r₁ * Gammaℂ n ^ r₂`, is a nonzero rational multiple of
+  $`\pi^{d - (r_1 + 2 r_2) n}`.
 
-Equivalently, for the archimedean factor `s ↦ Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂` itself:
-* `TauCeti.meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat`: it has a pole of order
-  exactly `d` at `1 - n`;
-* `TauCeti.exists_rat_Gammaℝ_pow_mul_Gammaℂ_pow_eq_mul_meromorphicTrailingCoeffAt`: its value at
-  `n` is a nonzero rational multiple of `π ^ (d - (r₁ + 2 r₂) n)` times its leading coefficient at
-  `1 - n`.
+Equivalently, for the archimedean factor
+{forward_lean (ns := Complex)}`fun s : ℂ ↦ Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂` itself:
+* {forward}`TauCeti.meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat`: it has a pole of
+  order exactly $`d` at $`1 - n`;
+* {forward}`TauCeti.exists_rat_Gammaℝ_pow_mul_Gammaℂ_pow_eq_mul_meromorphicTrailingCoeffAt`: its
+  value at $`n` is a nonzero rational multiple of $`\pi^{d - (r_1 + 2 r_2) n}` times its leading
+  coefficient at $`1 - n`.
 
 These are the archimedean inputs to Borel's computation of the leading coefficient of a Dedekind
 zeta function at a negative integer.
 
 ## References
 
-* A. Borel, *Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers*, Ann. Sc. Norm.
+* A. Borel, _Cohomologie de SLₙ et valeurs de fonctions zêta aux points entiers_, Ann. Sc. Norm.
   Super. Pisa (4) 4 (1977), §1.4 and §6.4.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §5.
 -/
 
 public section
@@ -61,8 +69,8 @@ open scoped Nat
 
 namespace Complex
 
-/-- The leading Laurent coefficient of `Gammaℂ` at its simple pole `-m` is
-`2 (2π) ^ m (-1) ^ m / m!`. -/
+/-- The leading Laurent coefficient of {name}`Gammaℂ` at its simple pole $`-m` is
+$`2 (2\pi)^m (-1)^m / m!`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gammaℂ_neg_nat (m : ℕ) :
     meromorphicTrailingCoeffAt Gammaℂ (-(m : ℂ)) = 2 * (2 * π) ^ m * (-1) ^ m / m ! := by
@@ -72,8 +80,8 @@ theorem meromorphicTrailingCoeffAt_Gammaℂ_neg_nat (m : ℕ) :
     meromorphicTrailingCoeffAt_Gamma_neg_nat, neg_neg, cpow_natCast]
   ring
 
-/-- The leading Laurent coefficient of `Gammaℝ` at its simple pole `-2m` is
-`2 π ^ m (-1) ^ m / m!`. -/
+/-- The leading Laurent coefficient of {name}`Gammaℝ` at its simple pole $`-2m` is
+$`2 \pi^m (-1)^m / m!`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gammaℝ_neg_two_mul_nat (m : ℕ) :
     meromorphicTrailingCoeffAt Gammaℝ (-(2 * m : ℂ)) = 2 * π ^ m * (-1) ^ m / m ! := by
@@ -89,18 +97,19 @@ theorem meromorphicTrailingCoeffAt_Gammaℝ_neg_two_mul_nat (m : ℕ) :
   simp only [zpow_neg, zpow_one, inv_inv, smul_eq_mul]
   ring
 
-/-- The leading Laurent coefficient of `Gammaℂ` at `0` is `2`. -/
+/-- The leading Laurent coefficient of {name}`Gammaℂ` at $`0` is $`2`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gammaℂ_zero : meromorphicTrailingCoeffAt Gammaℂ 0 = 2 := by
   simpa using meromorphicTrailingCoeffAt_Gammaℂ_neg_nat 0
 
-/-- The leading Laurent coefficient of `Gammaℝ` at `0` is `2`. -/
+/-- The leading Laurent coefficient of {name}`Gammaℝ` at $`0` is $`2`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gammaℝ_zero : meromorphicTrailingCoeffAt Gammaℝ 0 = 2 := by
   simpa using meromorphicTrailingCoeffAt_Gammaℝ_neg_two_mul_nat 0
 
-/-- At a nonpositive even integer `-2m`, the value of `Gammaℝ` at `2m + 1` divided by the leading
-coefficient of `Gammaℝ` at `-2m` is `(-1) ^ m (π / 2) Gammaℂ (2m + 1)`. -/
+/-- At a nonpositive even integer $`-2m`, the value of {name}`Gammaℝ` at $`2m + 1` divided by the
+leading coefficient of {name}`Gammaℝ` at $`-2m` is {lean}`(-1) ^ m * (π / 2) * Gammaℂ (2 * m + 1)`.
+-/
 theorem Gammaℝ_two_mul_natCast_add_one_div_meromorphicTrailingCoeffAt (m : ℕ) :
     Gammaℝ (2 * m + 1) / meromorphicTrailingCoeffAt Gammaℝ (-(2 * m : ℂ)) =
       (-1) ^ m * (π / 2) * Gammaℂ (2 * m + 1) := by
@@ -112,9 +121,9 @@ theorem Gammaℝ_two_mul_natCast_add_one_div_meromorphicTrailingCoeffAt (m : ℕ
   field_simp
   linear_combination -(Gammaℝ (2 * m + 1) * (π : ℂ) ^ (m + 1)) * h1
 
-/-- At a negative odd integer `1 - 2k`, where `Gammaℝ` is analytic and nonzero, the value of
-`Gammaℝ` at `2k` divided by its leading coefficient (its value) at `1 - 2k` is
-`(-1) ^ k Gammaℂ (2k)`. For `k = 0` both sides vanish. -/
+/-- At a negative odd integer $`1 - 2k`, where {name}`Gammaℝ` is analytic and nonzero, the value of
+{name}`Gammaℝ` at $`2k` divided by its leading coefficient (its value) at $`1 - 2k` is
+{lean}`(-1) ^ k * Gammaℂ (2 * k)`. For $`k = 0` both sides vanish. -/
 theorem Gammaℝ_two_mul_natCast_div_meromorphicTrailingCoeffAt (k : ℕ) :
     Gammaℝ (2 * k) / meromorphicTrailingCoeffAt Gammaℝ (1 - 2 * k) =
       (-1) ^ k * Gammaℂ (2 * k) := by
@@ -132,8 +141,8 @@ theorem Gammaℝ_two_mul_natCast_div_meromorphicTrailingCoeffAt (k : ℕ) :
   push_cast
   ring
 
-/-- At a nonpositive integer `-k`, the value of `Gammaℂ` at `k + 1` divided by the leading
-coefficient of `Gammaℂ` at `-k` is `(-1) ^ k (π / 2) Gammaℂ (k + 1) ^ 2`. -/
+/-- At a nonpositive integer $`-k`, the value of {name}`Gammaℂ` at $`k + 1` divided by the leading
+coefficient of {name}`Gammaℂ` at $`-k` is {lean}`(-1) ^ k * (π / 2) * Gammaℂ (k + 1) ^ 2`. -/
 theorem Gammaℂ_natCast_add_one_div_meromorphicTrailingCoeffAt (k : ℕ) :
     Gammaℂ (k + 1) / meromorphicTrailingCoeffAt Gammaℂ (-(k : ℂ)) =
       (-1) ^ k * (π / 2) * Gammaℂ (k + 1) ^ 2 := by
@@ -149,10 +158,10 @@ namespace TauCeti
 
 open Complex
 
-/-- For `n ≥ 1`, the entire reciprocal archimedean factor
-`s ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂` vanishes at `1 - n` to order exactly `r₂`, plus `r₁`
-when `n` is odd: every complex factor has a simple pole there, and a real factor has one exactly
-when `1 - n` is even. -/
+/-- For $`n \ge 1`, the entire reciprocal archimedean factor
+{forward_lean (ns := Complex)}`fun s : ℂ ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂` vanishes at
+$`1 - n` to order exactly {lean}`r₂`, plus {lean}`r₁` when {lean}`n` is odd: every complex factor
+has a simple pole there, and a real factor has one exactly when $`1 - n` is even. -/
 theorem analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub (r₁ r₂ : ℕ) {n : ℕ}
     (hn : 1 ≤ n) :
     analyticOrderAt (fun s : ℂ ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂) (1 - n) =
@@ -171,7 +180,7 @@ theorem analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub (r₁ r₂
   rw [ha.meromorphicOrderAt_eq] at hm
   exact ENat.map_natCast_injective (hm.trans (ENat.map_natCast _ _).symm)
 
-/-- `Γ_ℂ(k + 1)` as a rational multiple of `π ^ (-(k + 1))`. -/
+/-- $`\Gamma_{\mathbb{C}}(k + 1)` as a rational multiple of $`\pi^{-(k + 1)}`. -/
 private theorem Gammaℂ_natCast_add_one_eq_rat_mul_zpow (k : ℕ) :
     Gammaℂ (k + 1) = ((2 * k ! / 2 ^ (k + 1) : ℚ) : ℂ) * (π : ℂ) ^ (-((k : ℤ) + 1)) := by
   rw [Gammaℂ_natCast_add_one, show -((k : ℤ) + 1) = -((k + 1 : ℕ) : ℤ) by push_cast; ring,
@@ -219,11 +228,11 @@ private theorem exists_rat_Gammaℂ_div_meromorphicTrailingCoeffAt_one_sub {n : 
   push_cast
   ring
 
-/-- For `n ≥ 1`, the leading coefficient at `1 - n` of the entire reciprocal archimedean factor
-`s ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂`, multiplied by the value
-`Gammaℝ n ^ r₁ * Gammaℂ n ^ r₂` of the archimedean factor at `n`, is a nonzero rational multiple
-of `π ^ (d - (r₁ + 2 r₂) n)`, where `d` is the order of vanishing at `1 - n`
-(`analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`). -/
+/-- For $`n \ge 1`, the leading coefficient at $`1 - n` of the entire reciprocal archimedean factor
+{forward_lean (ns := Complex)}`fun s : ℂ ↦ (Gammaℝ s)⁻¹ ^ r₁ * (Gammaℂ s)⁻¹ ^ r₂`, multiplied by the
+value {lean}`Gammaℝ n ^ r₁ * Gammaℂ n ^ r₂` of the archimedean factor at {lean}`n`, is a nonzero
+rational multiple of $`\pi^{d - (r_1 + 2 r_2) n}`, where $`d` is the order of vanishing at $`1 - n`
+({name}`analyticOrderAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub`). -/
 theorem exists_rat_meromorphicTrailingCoeffAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_pow_one_sub
     (r₁ r₂ : ℕ) {n : ℕ} (hn : 1 ≤ n) :
     ∃ q : ℚ, q ≠ 0 ∧
@@ -246,9 +255,10 @@ theorem exists_rat_meromorphicTrailingCoeffAt_inv_Gammaℝ_pow_mul_inv_Gammaℂ_
   push_cast
   ring
 
-/-- The product `Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂` of archimedean factors has a pole of order `r₂` at
-`1 - n` for even `n ≥ 1` and of order `r₁ + r₂` for odd `n`: the factor `Γ_ℂ` has a pole at every
-nonpositive integer, while `Γ_ℝ` has one only at the nonpositive even integers. -/
+/-- The product $`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2` of archimedean factors has
+a pole of order {lean}`r₂` at $`1 - n` for even $`n \ge 1` and of order $`r_1 + r_2` for odd
+{lean}`n`: the factor $`\Gamma_{\mathbb{C}}` has a pole at every nonpositive integer, while
+$`\Gamma_{\mathbb{R}}` has one only at the nonpositive even integers. -/
 theorem meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat (r₁ r₂ : ℕ) {n : ℕ}
     (hn : 1 ≤ n) :
     meromorphicOrderAt (fun s ↦ Gammaℝ s ^ r₁ * Gammaℂ s ^ r₂) (1 - n) =
@@ -268,13 +278,14 @@ theorem meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat (r₁ r₂ 
   norm_cast
   split_ifs <;> push_cast <;> ring
 
-/-- **The leading coefficient of the archimedean factors at `1 - n`.** For `n ≥ 1`, the value at
-`n` of `Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂` is a nonzero rational multiple of `π ^ (d - (r₁ + 2 r₂) n)` times
-its leading Laurent coefficient at `1 - n`, where `d` is the pole order there: `r₂` for even `n`
-and `r₁ + r₂` for odd `n` (`meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat`). For the
-signature `(r₁, r₂)` of a number field of degree `r₁ + 2 r₂` and `n ≥ 2`, this is the
-archimedean part of the leading term of its Dedekind zeta function at `1 - n` (Borel 1977, §1.4);
-at `n = 1` the pole of the completed zeta function at `0` also contributes. -/
+/-- *The leading coefficient of the archimedean factors at $`1 - n`.* For $`n \ge 1`, the value at
+{lean}`n` of $`\Gamma_{\mathbb{R}}(s)^r_1 \Gamma_{\mathbb{C}}(s)^r_2` is a nonzero rational multiple
+of $`\pi^{d - (r_1 + 2 r_2) n}` times its leading Laurent coefficient at $`1 - n`, where $`d` is the
+pole order there: {lean}`r₂` for even {lean}`n` and $`r_1 + r_2` for odd {lean}`n`
+({name}`meromorphicOrderAt_Gammaℝ_pow_mul_Gammaℂ_pow_one_sub_nat`). For the signature $`(r_1, r_2)`
+of a number field of degree $`r_1 + 2 r_2` and $`n \ge 2`, this is the archimedean part of the
+leading term of its Dedekind zeta function at $`1 - n` (Borel 1977, §1.4); at $`n = 1` the pole of
+the completed zeta function at $`0` also contributes. -/
 theorem exists_rat_Gammaℝ_pow_mul_Gammaℂ_pow_eq_mul_meromorphicTrailingCoeffAt
     (r₁ r₂ : ℕ) {n : ℕ} (hn : 1 ≤ n) :
     ∃ q : ℚ, q ≠ 0 ∧ Gammaℝ n ^ r₁ * Gammaℂ n ^ r₂ =

@@ -9,57 +9,67 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Equation
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Pow
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Harish-Chandra series of the Jacobi equation
 
-For complex `α`, `β`, `λ` put `ρ = α + β + 1`. The Harish-Chandra series is
+For complex $`\alpha`, $`\beta`, $`\lambda` put $`\rho = \alpha + \beta + 1`. The Harish-Chandra
+series is
 
-`Φ_λ(t) = (2 cosh t)^{iλ - ρ} F((ρ - iλ)/2, (α - β + 1 - iλ)/2; 1 - iλ; cosh⁻² t)`
+$`\Phi_\lambda(t) = (2 \cosh t)^{i\lambda - \rho} F\left(\frac{\rho - i\lambda}{2}, \frac{\alpha - \beta + 1 - i\lambda}{2}; 1 - i\lambda; \cosh^{-2} t\right)`
 
-(DLMF 15.9.14), with `F = Γ(c) 𝐅` the Gauss function in terms of the regularized series
-`Complex.regularizedGaussHGFun`. For `t ≠ 0` the argument `cosh⁻² t` lies in `(0, 1)`, inside the
-unit disc. Mathlib's `Γ` is `0` at its poles, so `Φ_λ ≡ 0` is a junk value when
-`iλ ∈ {1, 2, …}`. At `t = 0` the argument is `1`, on the circle of convergence, where the value
-is that of Mathlib's series and is not used below.
+(DLMF 15.9.14), with $`F = \Gamma(c) \mathbf{F}` the Gauss function in terms of the regularized
+series {name}`Complex.regularizedGaussHGFun`. For $`t \ne 0` the argument $`\cosh^{-2} t` lies in
+$`(0, 1)`, inside the unit disc. Mathlib's $`\Gamma` is $`0` at its poles, so
+$`\Phi_\lambda \equiv 0` is a junk value when $`i\lambda \in \{1, 2, \dots\}`. At $`t = 0` the
+argument is $`1`, on the circle of convergence, where the value is that of Mathlib's series and is
+not used below.
 
-For `t ≠ 0` and `w` analytic on the unit disc, put `z(t) = cosh⁻² t` and
-`p(t) = (2 cosh t)^{iλ - ρ}`. The substitution gives
-`(L + λ² + ρ²)[p(t) w(z(t))] = 4z(t) p(t) H[w](z(t))`, where
-`H[w](z) = z(1 - z) w''(z) + (c - (a + b + 1)z) w'(z) - ab w(z)`, with
-`a = (ρ - iλ)/2`, `b = (α - β + 1 - iλ)/2` and `c = 1 - iλ`.
-Thus `Φ_λ` is an eigenfunction of the Jacobi operator. As `t → ∞`, `cosh⁻² t → 0` and
-`e^t / (2 cosh t) → 1`, which gives the leading behaviour `Φ_λ(t) ~ e^{(iλ - ρ) t}`
-for `iλ ∉ {1, 2, …}`.
+For $`t \ne 0` and $`w` analytic on the unit disc, put $`z(t) = \cosh^{-2} t` and
+$`p(t) = (2 \cosh t)^{i\lambda - \rho}`. The substitution gives
+$`(L + \lambda^2 + \rho^2)[p(t) w(z(t))] = 4z(t) p(t) H[w](z(t))`, where
+$`H[w](z) = z(1 - z) w''(z) + (c - (a + b + 1)z) w'(z) - ab\, w(z)`, with
+$`a = (\rho - i\lambda)/2`, $`b = (\alpha - \beta + 1 - i\lambda)/2` and $`c = 1 - i\lambda`. Thus
+$`\Phi_\lambda` is an eigenfunction of the Jacobi operator. As $`t \to \infty`,
+$`\cosh^{-2} t \to 0` and $`e^t / (2 \cosh t) \to 1`, which gives the leading behaviour
+$`\Phi_\lambda(t) \sim e^{(i\lambda - \rho) t}` for $`i\lambda \notin \{1, 2, \dots\}`.
 
 ## Main definitions
 
-* `Complex.harishChandraSeries α β λ t`: the Harish-Chandra series `Φ_λ(t)`.
+* {forward}`Complex.harishChandraSeries`, applied to $`\alpha`, $`\beta`, $`\lambda`, $`t`:
+  the Harish-Chandra series $`\Phi_\lambda(t)`.
 
 ## Main results
 
-* `Complex.harishChandraSeries_eq_zero_of_I_mul_eq`: the junk value `Φ_λ ≡ 0` for
-  `iλ ∈ {1, 2, …}`.
-* `Complex.jacobiOperator_harishChandraSeries`: the Jacobi equation `L Φ_λ = -(λ² + ρ²) Φ_λ` at
-  every `t ≠ 0`, for all complex `α`, `β`, `λ`.
-* `Complex.tendsto_harishChandraSeries`: `Φ_λ(t) e^{(ρ - iλ) t} → 1` as `t → ∞`, for
-  `iλ ∉ {1, 2, …}`.
+* {forward}`Complex.harishChandraSeries_eq_zero_of_I_mul_eq`: the junk value
+  $`\Phi_\lambda \equiv 0` for $`i\lambda \in \{1, 2, \dots\}`.
+* {forward}`Complex.jacobiOperator_harishChandraSeries`: the Jacobi equation
+  $`L \Phi_\lambda = -(\lambda^2 + \rho^2) \Phi_\lambda` at every $`t \ne 0`, for all complex
+  $`\alpha`, $`\beta`, $`\lambda`.
+* {forward}`Complex.tendsto_harishChandraSeries`: $`\Phi_\lambda(t) e^{(\rho - i\lambda) t} \to 1`
+  as $`t \to \infty`, for $`i\lambda \notin \{1, 2, \dots\}`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.9.14 and 15.10.1.
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.9.14 and 15.10.1.
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of
   Mathematical Sciences 59, Springer, 1995, Part II, Ch. 5, §2.4, (15), p. 233.
 * G. Heckman and H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric
   Spaces*, Part II, Lecture 8, Example 8.1, (8.4)–(8.5), p. 172.
 
-The definition and both theorems are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), files `SFVK/RankOne/HarishChandra.lean`
-(`harishChandraSeries`, `jacobiOperator_harishChandraSeries`) and
-`SFVK/RankOne/JacobiAsymptotics.lean` (`tendsto_harishChandraSeries`), rewritten for the
-regularized Gauss function `Complex.regularizedGaussHGFun` on the unit disc.
-The proof of the Jacobi equation follows the structure of `Complex.jacobiOperator_jacobiFunction`.
+The definition and both theorems are adapted from B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`),
+files SFVK/RankOne/HarishChandra.lean
+({forward (full := Complex.harishChandraSeries)}`harishChandraSeries`,
+{forward (full := Complex.jacobiOperator_harishChandraSeries)}`jacobiOperator_harishChandraSeries`)
+and SFVK/RankOne/JacobiAsymptotics.lean
+({forward (full := Complex.tendsto_harishChandraSeries)}`tendsto_harishChandraSeries`), rewritten
+for the regularized Gauss function {name}`Complex.regularizedGaussHGFun` on the unit disc. The proof
+of the Jacobi equation follows the structure of {name}`Complex.jacobiOperator_jacobiFunction`.
 -/
 
 public section
@@ -69,15 +79,18 @@ open scoped Topology
 namespace Complex
 
 /-- The Harish-Chandra series
-`Φ_λ(t) = (2 cosh t)^{iλ - ρ} F((ρ - iλ)/2, (α - β + 1 - iλ)/2; 1 - iλ; cosh⁻² t)`, `ρ = α + β + 1`
-(DLMF 15.9.14), with `F = Γ(c) 𝐅`. It is the junk value `0` when `iλ ∈ {1, 2, …}`; at `t = 0`
-the Gauss series is evaluated on its circle of convergence. -/
+$`\Phi_\lambda(t) = (2 \cosh t)^{i\lambda - \rho} F\left(\frac{\rho - i\lambda}{2}, \frac{\alpha - \beta + 1 - i\lambda}{2}; 1 - i\lambda; \cosh^{-2} t\right)`,
+$`\rho = \alpha + \beta + 1` (DLMF 15.9.14), with $`F = \Gamma(c) \mathbf{F}`. It is the junk value
+$`0` when $`i\lambda \in \{1, 2, \dots\}`; at $`t = 0` the Gauss series is evaluated on its circle
+of convergence.
+-/
 noncomputable def harishChandraSeries (α β lam : ℂ) (t : ℝ) : ℂ :=
   ((2 * Real.cosh t : ℝ) : ℂ) ^ (I * lam - (α + β + 1)) *
     (Gamma (1 - I * lam) * regularizedGaussHGFun ((α + β + 1 - I * lam) / 2)
       ((α - β + 1 - I * lam) / 2) (1 - I * lam) ((Real.cosh t : ℂ) ^ 2)⁻¹)
 
-/-- The Harish-Chandra series as a power of `2 cosh t` times `Γ(c) 𝐅(a, b; c; cosh⁻² t)`. -/
+/-- The Harish-Chandra series as a power of $`2 \cosh t` times
+$`\Gamma(c) \mathbf{F}(a, b; c; \cosh^{-2} t)`. -/
 theorem harishChandraSeries_def (α β lam : ℂ) (t : ℝ) :
     harishChandraSeries α β lam t =
       ((2 * Real.cosh t : ℝ) : ℂ) ^ (I * lam - (α + β + 1)) *
@@ -85,16 +98,17 @@ theorem harishChandraSeries_def (α β lam : ℂ) (t : ℝ) :
           ((α - β + 1 - I * lam) / 2) (1 - I * lam) ((Real.cosh t : ℂ) ^ 2)⁻¹) :=
   (rfl)
 
-/-- The junk value of the Harish-Chandra series: `Φ_λ ≡ 0` when `iλ = k + 1` for a natural
-number `k`, since `Γ(1 - iλ) = Γ(-k) = 0`. -/
+/-- The junk value of the Harish-Chandra series: $`\Phi_\lambda \equiv 0` when $`i\lambda = k + 1`
+for a natural number {lean}`k`, since $`\Gamma(1 - i\lambda) = \Gamma(-k) = 0`. -/
 theorem harishChandraSeries_eq_zero_of_I_mul_eq (α β lam : ℂ) {k : ℕ} (hk : I * lam = k + 1)
     (t : ℝ) : harishChandraSeries α β lam t = 0 := by
   have harg : (1 : ℂ) - (k + 1) = -k := by ring
   rw [harishChandraSeries_def, hk, harg, Gamma_neg_nat_eq_zero, zero_mul, mul_zero]
 
-/-- **`Φ_λ` solves the Jacobi equation**: `L Φ_λ = -(λ² + ρ²) Φ_λ` with `ρ = α + β + 1`, at every
-`t ≠ 0` and for all complex `α`, `β`, `λ`. At the junk values `iλ ∈ {1, 2, …}` both sides are
-`0`. -/
+/-- *$`\Phi_\lambda` solves the Jacobi equation*:
+$`L \Phi_\lambda = -(\lambda^2 + \rho^2) \Phi_\lambda` with $`\rho = \alpha + \beta + 1`, at every
+$`t \ne 0` and for all complex {lean}`α`, {lean}`β`, $`\lambda`. At the junk values
+$`i\lambda \in \{1, 2, \dots\}` both sides are $`0`. -/
 theorem jacobiOperator_harishChandraSeries (α β lam : ℂ) {t : ℝ} (ht : t ≠ 0) :
     jacobiOperator α β (harishChandraSeries α β lam) t =
       -(lam ^ 2 + (α + β + 1) ^ 2) * harishChandraSeries α β lam t := by
@@ -129,8 +143,8 @@ theorem jacobiOperator_harishChandraSeries (α β lam : ℂ) {t : ℝ} (ht : t �
       (F q * I * lam - F q * α - F q * β - F q - 2 * deriv F q * q) * hC +
     F q * Gamma (1 - I * lam) * lam ^ 2 * p * I_sq
 
-/-- **Leading behaviour of `Φ_λ`**: `Φ_λ(t) e^{(ρ - iλ) t} → 1` as `t → ∞`, with `ρ = α + β + 1`,
-for `iλ ∉ {1, 2, …}`. -/
+/-- *Leading behaviour of $`\Phi_\lambda`*: $`\Phi_\lambda(t) e^{(\rho - i\lambda) t} \to 1` as
+$`t \to \infty`, with $`\rho = \alpha + \beta + 1`, for $`i\lambda \notin \{1, 2, \dots\}`. -/
 theorem tendsto_harishChandraSeries (α β lam : ℂ) (hlam : ∀ k : ℕ, I * lam ≠ k + 1) :
     Filter.Tendsto
       (fun t : ℝ => harishChandraSeries α β lam t * exp ((α + β + 1 - I * lam) * t))

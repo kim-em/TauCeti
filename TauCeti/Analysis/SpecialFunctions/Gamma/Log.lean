@@ -14,26 +14,35 @@ import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.Complex.SlitPlane
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized holomorphic logarithm of Gamma
 
-`TauCeti.logGamma` is the holomorphic logarithm of `Complex.Gamma` on the slit plane
-`ℂ ∖ (-∞, 0]`, normalized to vanish at `2` (and at `1`). It agrees with the real logarithm of
-Gamma on the positive real axis, commutes with complex conjugation on the slit plane, and satisfies
-the functional equation `logGamma (z + 1) = logGamma z + log z` for `z ∈ slitPlane`. In
-particular, its value at `3` is `Real.log 2`, and its real part is `Real.log ‖Complex.Gamma z‖`.
-Its derivative is `Complex.digamma`, so along a vertical line `t ↦ σ + t i` in the slit plane the
-phase `Im (logGamma (σ + t i))` has derivative `Re (digamma (σ + t i))`
-(`TauCeti.hasDerivAt_im_logGamma_ofReal_add_mul_I`).
+{forward}`TauCeti.logGamma` is the holomorphic logarithm of {name}`Complex.Gamma` on the slit plane
+$`\mathbb{C} \setminus (-\infty, 0]`, normalized to vanish at $`2` (and at $`1`). It agrees with the
+real logarithm of Gamma on the positive real axis, commutes with complex conjugation on the slit
+plane, and satisfies the functional equation
+{forward_lean (ns := TauCeti)}`logGamma (z + 1) = logGamma z + Complex.log z` for
+{forward_lean (ns := Complex)}`z ∈ slitPlane`. In particular, its value at $`3` is
+{lean}`Real.log 2`, and its real part is {forward_lean}`Real.log ‖Complex.Gamma z‖`. Its derivative
+is {name}`Complex.digamma`, so along a vertical line $`t \mapsto \sigma + t i` in the slit plane the
+phase $`\operatorname{Im}(\operatorname{logGamma}(\sigma + t(i)))` has derivative
+$`\operatorname{Re}(\operatorname{digamma}(\sigma + t(i)))`
+({forward}`TauCeti.hasDerivAt_im_logGamma_ofReal_add_mul_I`).
 
 The branch is constructed once on the whole slit plane, using
-`TauCeti.exists_differentiableOn_eqOn_exp_comp`; its restrictions to sectors therefore agree
-without further choices. Conversely, any continuous logarithm of `Gamma` on a preconnected subset
-of `slitPlane` — and in particular on any exterior sector `{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}`
-with `0 ≤ δ` — differs from `logGamma` by an integer multiple of `2πi`, and coincides with
-`logGamma` once it agrees at a single point of the subset (`2` or `1` on `slitPlane`, `2` on
-`{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}`). This file makes no asymptotic assertion.
+{name}`TauCeti.exists_differentiableOn_eqOn_exp_comp`; its restrictions to sectors therefore agree
+without further choices. Conversely, any continuous logarithm of {name}`Complex.Gamma` on a
+preconnected subset of {name}`Complex.slitPlane` — and in particular on any exterior sector
+{forward_lean (ns := Complex)}`{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}` with $`0 \le \delta` — differs
+from {forward (full := TauCeti.logGamma)}`logGamma` by an integer multiple of $`2\pi i`, and
+coincides with {forward (full := TauCeti.logGamma)}`logGamma` once it agrees at a single point of
+the subset ($`2` or $`1` on {name}`Complex.slitPlane`, $`2` on
+{forward_lean (ns := Complex)}`{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}`). This file makes no asymptotic
+assertion.
 -/
 
 public section
@@ -63,7 +72,7 @@ private theorem exists_normalized_logGamma :
   refine ⟨fun z => L z - L 2, hL.sub_const _, fun z hz => ?_, sub_self _⟩
   simpa [Complex.exp_sub, htwo] using he hz
 
-/-- The holomorphic logarithm of Gamma on the slit plane, normalized by `logGamma 2 = 0`.
+/-- The holomorphic logarithm of Gamma on the slit plane, normalized by {lean}`logGamma 2 = 0`.
 Outside the slit plane its values are unspecified. -/
 noncomputable def logGamma : ℂ → ℂ := Classical.choose exists_normalized_logGamma
 
@@ -86,8 +95,8 @@ theorem logGamma_two : logGamma 2 = 0 :=
 theorem analyticOnNhd_logGamma : AnalyticOnNhd ℂ logGamma slitPlane :=
   differentiableOn_logGamma.analyticOnNhd isOpen_slitPlane
 
-/-- Any continuous logarithm of `Complex.Gamma` on a preconnected subset `U ⊆ slitPlane` differs
-from `logGamma` on `U` by an integer multiple of `2πi`. -/
+/-- Any continuous logarithm of {name}`Complex.Gamma` on a preconnected subset {lean}`U ⊆ slitPlane`
+differs from {name}`logGamma` on {lean}`U` by an integer multiple of $`2\pi i`. -/
 theorem exists_int_eq_logGamma_add_of_isPreconnected {U : Set ℂ} (hU : IsPreconnected U)
     (hsub : U ⊆ slitPlane) {L : ℂ → ℂ} (hL : ContinuousOn L U)
     (he : ∀ z ∈ U, Complex.exp (L z) = Complex.Gamma z) :
@@ -99,8 +108,9 @@ theorem exists_int_eq_logGamma_add_of_isPreconnected {U : Set ℂ} (hU : IsPreco
     fun z ↦ (exp_logGamma (hsub z.property)).trans (he z z.property).symm
   exact ⟨k, fun z hz ↦ hk ⟨z, hz⟩⟩
 
-/-- Any continuous logarithm of `Complex.Gamma` on a preconnected subset `U ⊆ slitPlane` that
-agrees with `logGamma` at one point of `U` coincides with `logGamma` throughout `U`. -/
+/-- Any continuous logarithm of {name}`Complex.Gamma` on a preconnected subset {lean}`U ⊆ slitPlane`
+that agrees with {name}`logGamma` at one point of {lean}`U` coincides with {name}`logGamma`
+throughout {lean}`U`. -/
 theorem eqOn_logGamma_of_isPreconnected {U : Set ℂ} (hU : IsPreconnected U)
     (hsub : U ⊆ slitPlane) {L : ℂ → ℂ} (hL : ContinuousOn L U)
     (he : ∀ z ∈ U, Complex.exp (L z) = Complex.Gamma z) {z₀ : ℂ} (hz₀ : z₀ ∈ U)
@@ -112,7 +122,7 @@ theorem eqOn_logGamma_of_isPreconnected {U : Set ℂ} (hU : IsPreconnected U)
   intro z hz
   rw [hk z hz, hk0, add_zero]
 
-/-- A continuous logarithm of Gamma on the slit plane vanishing at `2` is the chosen branch. -/
+/-- A continuous logarithm of Gamma on the slit plane vanishing at $`2` is the chosen branch. -/
 theorem eqOn_logGamma {L : ℂ → ℂ} (hL : ContinuousOn L slitPlane)
     (he : ∀ z ∈ slitPlane, Complex.exp (L z) = Complex.Gamma z) (h2 : L 2 = 0) :
     EqOn L logGamma slitPlane :=
@@ -148,17 +158,18 @@ theorem logGamma_ofReal {x : ℝ} (hx : 0 < x) :
   have hd2 : d 2 = 0 := by simp [d]
   exact sub_eq_zero.mp (hd.trans hd2)
 
-/-- At `1` the normalized branch vanishes, since `Γ(1) = 1`. -/
+/-- At $`1` the normalized branch vanishes, since $`\Gamma(1) = 1`. -/
 @[simp]
 theorem logGamma_one : logGamma 1 = 0 := by
   simpa using logGamma_ofReal (x := 1) one_pos
 
-/-- At `3` the normalized branch takes the value `log 2`. -/
+/-- At $`3` the normalized branch takes the value {lean}`log 2`. -/
 @[simp]
 theorem logGamma_three : logGamma 3 = (Real.log 2 : ℂ) := by
   simpa using logGamma_ofReal (x := 3) (by norm_num)
 
-/-- Any continuous logarithm of `Gamma` on the slit plane vanishing at `1` equals `logGamma`. -/
+/-- Any continuous logarithm of {name}`Gamma` on the slit plane vanishing at $`1` equals
+{name}`logGamma`. -/
 theorem eqOn_logGamma_of_one {L : ℂ → ℂ} (hL : ContinuousOn L slitPlane)
     (he : ∀ z ∈ slitPlane, Complex.exp (L z) = Complex.Gamma z) (h1 : L 1 = 0) :
     EqOn L logGamma slitPlane :=
@@ -166,7 +177,7 @@ theorem eqOn_logGamma_of_one {L : ℂ → ℂ} (hL : ContinuousOn L slitPlane)
     (starConvex_one_slitPlane.isPathConnected one_mem_slitPlane).isConnected.isPreconnected
     subset_rfl hL he one_mem_slitPlane (h1.trans logGamma_one.symm)
 
-/-- `logGamma` commutes with complex conjugation on the slit plane. -/
+/-- {name}`logGamma` commutes with complex conjugation on the slit plane. -/
 theorem logGamma_conj {z : ℂ} (hz : z ∈ slitPlane) :
     logGamma ((starRingEnd ℂ) z) = (starRingEnd ℂ) (logGamma z) := by
   let L : ℂ → ℂ := fun w ↦ (starRingEnd ℂ) (logGamma ((starRingEnd ℂ) w))
@@ -178,7 +189,7 @@ theorem logGamma_conj {z : ℂ} (hz : z ∈ slitPlane) :
   have h1 : L 1 = 0 := by simp [L]
   simpa [L] using (eqOn_logGamma_of_one hL he h1 (conj_mem_slitPlane.mpr hz)).symm
 
-/-- Functional equation `logGamma (z + 1) = logGamma z + log z` on the slit plane. -/
+/-- Functional equation {lean}`logGamma (z + 1) = logGamma z + log z` on the slit plane. -/
 theorem logGamma_add_one {z : ℂ} (hz : z ∈ slitPlane) :
     logGamma (z + 1) = logGamma z + Complex.log z := by
   have hadd {w : ℂ} (hw : w ∈ slitPlane) : w + 1 ∈ slitPlane := by
@@ -195,8 +206,8 @@ theorem logGamma_add_one {z : ℂ} (hz : z ∈ slitPlane) :
   have h1 : L 1 = 0 := by norm_num [L]
   exact sub_eq_iff_eq_add.mp (eqOn_logGamma_of_one hL he h1 hz)
 
-/-- Iterated functional equation of `logGamma` on the slit plane:
-`logGamma (z + n) = logGamma z + ∑ j ∈ Finset.range n, log (z + j)`. -/
+/-- Iterated functional equation of {name}`logGamma` on the slit plane:
+{lean}`logGamma (z + n) = logGamma z + ∑ j ∈ Finset.range n, log (z + j)`. -/
 theorem logGamma_add_natCast {z : ℂ} (hz : z ∈ slitPlane) (n : ℕ) :
     logGamma (z + n) = logGamma z + ∑ j ∈ Finset.range n, Complex.log (z + j) := by
   induction n with
@@ -212,7 +223,7 @@ theorem deriv_logGamma {z : ℂ} (hz : z ∈ slitPlane) :
   exact deriv_eq_logDeriv_of_eqOn_exp_comp isOpen_slitPlane differentiableOn_logGamma
     (fun _ hw => exp_logGamma hw) hz
 
-/-- `logGamma` has derivative `digamma z` at every point of the slit plane. -/
+/-- {name}`logGamma` has derivative {lean}`digamma z` at every point of the slit plane. -/
 theorem hasDerivAt_logGamma {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt logGamma (Complex.digamma z) z :=
   deriv_logGamma hz ▸
@@ -222,8 +233,9 @@ theorem hasDerivAt_logGamma {z : ℂ} (hz : z ∈ slitPlane) :
 theorem differentiableOn_digamma_slitPlane : DifferentiableOn ℂ Complex.digamma slitPlane :=
   (differentiableOn_logGamma.deriv isOpen_slitPlane).congr fun _ hz ↦ (deriv_logGamma hz).symm
 
-/-- Along a vertical line through the slit plane, the phase `t ↦ Im (logGamma (σ + t i))` has
-derivative `Re (digamma (σ + t i))`. -/
+/-- Along a vertical line through the slit plane, the phase
+$`t \mapsto \operatorname{Im}(\operatorname{logGamma}(\sigma + t i))` has derivative
+$`\operatorname{Re}(\operatorname{digamma}(\sigma + t(i)))`. -/
 theorem hasDerivAt_im_logGamma_ofReal_add_mul_I {σ t : ℝ} (h : (σ : ℂ) + t * I ∈ slitPlane) :
     HasDerivAt (fun t : ℝ ↦ (logGamma (σ + t * I)).im) (Complex.digamma (σ + t * I)).re t := by
   have hpath : HasDerivAt (fun t : ℝ ↦ (σ : ℂ) + t * I) I t := by
@@ -233,7 +245,8 @@ theorem hasDerivAt_im_logGamma_ofReal_add_mul_I {σ t : ℝ} (h : (σ : ℂ) + t
     Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hL
 
 /-- Along a vertical line through any positive real part, integrate the real part of digamma:
-`∫ t in 0..T, Re (digamma (σ + t i)) = Im (logGamma (σ + T i))`. -/
+$`\int_0^T \operatorname{Re}(\operatorname{digamma}(\sigma + t i))\,dt = \operatorname{Im}(\operatorname{logGamma}(\sigma + T i))`.
+-/
 theorem integral_re_digamma_ofReal_add_mul_I {σ : ℝ} (hσ : 0 < σ) (T : ℝ) :
     ∫ t in (0 : ℝ)..T, (digamma (σ + t * I)).re = (logGamma (σ + T * I)).im := by
   have hre : Continuous fun t : ℝ ↦ (digamma (σ + t * I)).re :=
@@ -254,9 +267,10 @@ theorem differentiableOn_logGamma_sector {δ : ℝ} (hδ : 0 < δ) :
   · rintro rfl
     norm_num at hz
 
-/-- Any continuous logarithm of `Gamma` on `{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}` differs from
-`logGamma` by an integer multiple of `2πi`. No hypothesis on `δ` is required: for `π ≤ δ` the
-sector is empty, and for `δ < 0` it contains the pole `-2` where `Gamma (-2) = 0`. -/
+/-- Any continuous logarithm of {name}`Gamma` on {forward_lean}`{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}`
+differs from {name}`logGamma` by an integer multiple of $`2\pi i`. No hypothesis on {lean}`δ` is
+required: for $`\pi \le \delta` the sector is empty, and for $`\delta < 0` it contains the pole
+$`-2` where {lean}`Gamma (-2) = 0`. -/
 theorem exists_int_eq_logGamma_add_sector {δ : ℝ} {L : ℂ → ℂ}
     (hL : ContinuousOn L {z : ℂ | |z.arg| < Real.pi - δ ∧ 1 < ‖z‖})
     (he : ∀ z ∈ {z : ℂ | |z.arg| < Real.pi - δ ∧ 1 < ‖z‖},
@@ -276,8 +290,8 @@ theorem exists_int_eq_logGamma_add_sector {δ : ℝ} {L : ℂ → ℂ}
     exact mem_slitPlane_of_abs_arg_lt (by linarith [hz.1])
       (norm_pos_iff.mp (zero_lt_one.trans hz.2))
 
-/-- Any continuous logarithm of `Gamma` on `{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}` normalized by
-`L 2 = 0` coincides with `logGamma` on that sector. -/
+/-- Any continuous logarithm of {name}`Gamma` on {forward_lean}`{z : ℂ | |arg z| < π - δ ∧ 1 < ‖z‖}`
+normalized by {lean}`L 2 = 0` coincides with {name}`logGamma` on that sector. -/
 theorem eqOn_logGamma_sector {δ : ℝ} {L : ℂ → ℂ}
     (hL : ContinuousOn L {z : ℂ | |z.arg| < Real.pi - δ ∧ 1 < ‖z‖})
     (he : ∀ z ∈ {z : ℂ | |z.arg| < Real.pi - δ ∧ 1 < ‖z‖},

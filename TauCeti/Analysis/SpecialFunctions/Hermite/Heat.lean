@@ -11,12 +11,15 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso true
+
 /-!
 # The backward heat equation for Hermite polynomials
 
-The polynomials `hermiteHeat n t` satisfy `∂ₜ H + (1/2) ∂ₓₓ H = 0` and are jointly
-smooth even at time zero. At positive times they are `t^(n/2) Heₙ(x / √t)`, where
-`Heₙ` is Mathlib's probabilists' Hermite polynomial.
+The polynomials $`\operatorname{hermiteHeat}(n, t)` satisfy
+$`\partial_t H + \frac{1}{2} \partial_{xx} H = 0` and are jointly smooth even at time zero. At
+positive times they are $`t^{n/2} \operatorname{He}_n(x / \sqrt{t})`, where $`\operatorname{He}_n`
+is Mathlib's probabilists' Hermite polynomial.
 
 These are the space-time polynomials used with Itô's formula to represent Hermite
 functionals of Brownian increments. The identities here are deterministic; no stochastic
@@ -25,7 +28,7 @@ time zero avoids a singular square-root formula when starting an increment inter
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.4, for the Brownian martingale representation argument.
 -/
 

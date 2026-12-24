@@ -8,30 +8,34 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform convergence under the real exponential
 
-The real exponential is not uniformly continuous on `ℝ`, but it is on every half-line `(-∞, a]`.
-So `exp ∘ f i → exp ∘ g` uniformly whenever `f i → g` uniformly and the limit `g` is bounded
-above; this is the real-valued form of Mathlib's `TendstoUniformlyOn.comp_cexp`. The upper bound
-cannot be dropped: `x + 1 / n → x` uniformly on `ℝ`, but
-`exp (x + 1 / n) - exp x = (exp (1 / n) - 1) exp x` is unbounded for every `n`.
+The real exponential is not uniformly continuous on $`\mathbb{R}`, but it is on every half-line
+$`(-\infty, a]`. So $`\exp \circ f i \to \exp \circ g` uniformly whenever $`f i \to g` uniformly and
+the limit $`g` is bounded above; this is the real-valued form of Mathlib's
+{name}`TendstoUniformlyOn.comp_cexp`. The upper bound cannot be dropped: $`x + 1 / n \to x`
+uniformly on $`\mathbb{R}`, but $`\exp(x + 1 / n) - \exp(x) = (\exp(1 / n) - 1) \exp(x)` is
+unbounded for every $`n`.
 
 ## Main results
 
-* `TendstoUniformlyOn.rexp`: if `f i → g` uniformly on `K` and `g` is bounded above on `K`, then
-  `exp ∘ f i → exp ∘ g` uniformly on `K`.
-* `TendstoUniformly.rexp`: the same on the whole space.
+* {forward}`TendstoUniformlyOn.rexp`: if $`f i \to g` uniformly on $`K` and $`g` is bounded above on
+  $`K`, then $`\exp \circ f i \to \exp \circ g` uniformly on $`K`.
+* {forward}`TendstoUniformly.rexp`: the same on the whole space.
 -/
 
 public section
 
 open Filter
 
-/-- If `f i → g` uniformly on `K` and `g` is bounded above on `K`, then `exp ∘ f i → exp ∘ g`
-uniformly on `K`. This is the real part of `TendstoUniformlyOn.comp_cexp` for the complexified
-functions. -/
+/-- If $`f i \to g` uniformly on {lean}`K` and {lean}`g` is bounded above on {lean}`K`, then
+$`\exp \circ f i \to \exp \circ g` uniformly on {lean}`K`. This is the real part of
+{name}`TendstoUniformlyOn.comp_cexp` for the complexified functions. -/
 theorem TendstoUniformlyOn.rexp {α ι : Type*} {l : Filter ι} {f : ι → α → ℝ} {g : α → ℝ}
     {K : Set α} (hf : TendstoUniformlyOn f g l K) (hg : BddAbove (g '' K)) :
     TendstoUniformlyOn (fun i x ↦ Real.exp (f i x)) (fun x ↦ Real.exp (g x)) l K := by
@@ -40,7 +44,8 @@ theorem TendstoUniformlyOn.rexp {α ι : Type*} {l : Filter ι} {f : ι → α �
   simpa [← Complex.ofReal_exp, Function.comp_def] using
     Complex.reCLM.uniformContinuous.comp_tendstoUniformlyOn h
 
-/-- If `f i → g` uniformly and `g` is bounded above, then `exp ∘ f i → exp ∘ g` uniformly. -/
+/-- If $`f i \to g` uniformly and {lean}`g` is bounded above, then
+$`\exp \circ f i \to \exp \circ g` uniformly. -/
 theorem TendstoUniformly.rexp {α ι : Type*} {l : Filter ι} {f : ι → α → ℝ} {g : α → ℝ}
     (hf : TendstoUniformly f g l) (hg : BddAbove (Set.range g)) :
     TendstoUniformly (fun i x ↦ Real.exp (f i x)) (fun x ↦ Real.exp (g x)) l :=

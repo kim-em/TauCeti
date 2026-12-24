@@ -15,34 +15,43 @@ import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.HalfLineRational
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Bernoulli kernels on the half-line
 
-This file records Lebesgue integrability on `(0, ∞)` for the periodic Bernoulli kernels
-`(B_{2n} - B_{2n}({u})) / (u + z)^k` and `B_{2n}({u}) / (u + z)^k` (`z ∈ Complex.slitPlane`,
-`k ≥ 2`), obtained by specializing `TauCeti.integrableOn_div_ofReal_add_pow_of_norm_le` with the
-uniform bound `|B_{2n}({u})| ≤ |B_{2n}|` (`TauCeti.abs_bernoulliFun_even_fract_le`), as well as the
-positive-real specialization `(B_{2n} - B_{2n}({u})) / (u + x)^k` (`x > 0`, `k ≥ 2`) and the
-integrability and strict positivity of the `(-1)^{n+1}`-scaled kernel. Because that kernel has
-constant sign, the integral at a point `z` of the slit plane is controlled by the integral at
-`‖z‖`, which turns positive-real bounds for Stirling-type remainders into slit-plane bounds.
+This file records Lebesgue integrability on $`(0, \infty)` for the periodic Bernoulli kernels
+$`(B_{2n} - B_{2n}(\{u\})) / (u + z)^k` and $`B_{2n}(\{u\}) / (u + z)^k`
+({forward_lean}`z ∈ Complex.slitPlane`, $`k \ge 2`), obtained by specializing
+{name}`TauCeti.integrableOn_div_ofReal_add_pow_of_norm_le` with the uniform bound
+$`|B_{2n}(\{u\})| \le |B_{2n}|` ({name}`TauCeti.abs_bernoulliFun_even_fract_le`), as well as the
+positive-real specialization $`(B_{2n} - B_{2n}(\{u\})) / (u + x)^k` ($`x > 0`, $`k \ge 2`) and the
+integrability and strict positivity of the $`(-1)^{n+1}`-scaled kernel. Because that kernel has
+constant sign, the integral at a point $`z` of the slit plane is controlled by the integral at
+$`\|z\|`, which turns positive-real bounds for Stirling-type remainders into slit-plane bounds.
 
 ## Main declarations
 
-* `TauCeti.integrableOn_bernoulliFun_fract_div_pow_Ioi`: integrability of
-  `B_{2n}({u}) / (u + z)^k` on `(0, ∞)` for `z ∈ slitPlane` and `k ≥ 2`.
-* `TauCeti.integrableOn_bernoulli_sub_bernoulliFun_div_pow_Ioi`: integrability of
-  `(B_{2n} - B_{2n}({u})) / (u + z)^k` on `(0, ∞)` for `z ∈ slitPlane` and `k ≥ 2`.
-* `TauCeti.integrableOn_real_bernoulli_sub_bernoulliFun_div_pow_Ioi`: real-variable integrability
-  of `(B_{2n} - B_{2n}({u})) / (u + x)^k` on `(0, ∞)` for `x > 0` and `k ≥ 2`.
-* `TauCeti.integrableOn_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_Ioi`:
-  real-variable integrability of `(-1)^{n+1} (B_{2n} - B_{2n}({u})) / (u + x)^k` on `(0, ∞)`
-  for `x > 0`, `k ≥ 2`.
-* `TauCeti.integral_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_pos`: strict positivity
-  of `∫_{u > 0} (-1)^{n+1} (B_{2n} - B_{2n}({u})) / (u + x)^k` for `n ≥ 1`, `k ≥ 2`, `x > 0`.
-* `TauCeti.norm_integral_bernoulli_sub_bernoulliFun_div_pow_le`: the integral at `z` in the slit
-  plane is bounded by `cos (arg z / 2)^{-k}` times the `(-1)^{n+1}`-scaled integral at `‖z‖`.
+* {forward}`TauCeti.integrableOn_bernoulliFun_fract_div_pow_Ioi`: integrability of
+  $`B_{2n}(\{u\}) / (u + z)^k` on $`(0, \infty)` for {forward_lean (ns := Complex)}`z ∈ slitPlane`
+  and $`k \ge 2`.
+* {forward}`TauCeti.integrableOn_bernoulli_sub_bernoulliFun_div_pow_Ioi`: integrability of
+  $`(B_{2n} - B_{2n}(\{u\})) / (u + z)^k` on $`(0, \infty)` for
+  {forward_lean (ns := Complex)}`z ∈ slitPlane` and $`k \ge 2`.
+* {forward}`TauCeti.integrableOn_real_bernoulli_sub_bernoulliFun_div_pow_Ioi`: real-variable
+  integrability of $`(B_{2n} - B_{2n}(\{u\})) / (u + x)^k` on $`(0, \infty)` for $`x > 0` and
+  $`k \ge 2`.
+* {forward}`TauCeti.integrableOn_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_Ioi`:
+  real-variable integrability of $`(-1)^{n+1} (B_{2n} - B_{2n}(\{u\})) / (u + x)^k` on
+  $`(0, \infty)` for $`x > 0`, $`k \ge 2`.
+* {forward}`TauCeti.integral_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_pos`: strict
+  positivity of $`\int_{u > 0} (-1)^{n+1} (B_{2n} - B_{2n}(\{u\})) / (u + x)^k` for $`n \ge 1`,
+  $`k \ge 2`, $`x > 0`.
+* {forward}`TauCeti.norm_integral_bernoulli_sub_bernoulliFun_div_pow_le`: the integral at $`z` in
+  the slit plane is bounded by $`\cos (\arg z / 2)^{-k}` times the $`(-1)^{n+1}`-scaled integral at
+  $`\|z\|`.
 -/
 
 public section
@@ -51,8 +60,8 @@ open Filter MeasureTheory Set Complex
 
 namespace TauCeti
 
-/-- Integrability of Olver's periodic Bernoulli integrand `B_{2n}({u}) / (u + z)^k` on `(0, ∞)`
-for `z ∈ slitPlane` and `k ≥ 2`. -/
+/-- Integrability of Olver's periodic Bernoulli integrand $`B_{2n}(\{u\}) / (u + z)^k` on
+$`(0, \infty)` for {lean}`z ∈ slitPlane` and $`k \ge 2`. -/
 theorem integrableOn_bernoulliFun_fract_div_pow_Ioi (n : ℕ) {k : ℕ} (hk : 2 ≤ k)
     {z : ℂ} (hz : z ∈ slitPlane) :
     IntegrableOn (fun u : ℝ ↦
@@ -66,8 +75,8 @@ theorem integrableOn_bernoulliFun_fract_div_pow_Ioi (n : ℕ) {k : ℕ} (hk : 2 
       simpa [g, Complex.norm_real, Real.norm_eq_abs] using abs_bernoulliFun_even_fract_le n u
   exact integrableOn_div_ofReal_add_pow_of_norm_le hg_meas hg_bdd hz hk
 
-/-- Integrability of the periodic Bernoulli integrand `(B_{2n} - B_{2n}({u})) / (u + z)^k` on
-`(0, ∞)` for `z ∈ slitPlane` and `k ≥ 2`. -/
+/-- Integrability of the periodic Bernoulli integrand $`(B_{2n} - B_{2n}(\{u\})) / (u + z)^k` on
+$`(0, \infty)` for {lean}`z ∈ slitPlane` and $`k \ge 2`. -/
 theorem integrableOn_bernoulli_sub_bernoulliFun_div_pow_Ioi (n : ℕ) {k : ℕ} (hk : 2 ≤ k)
     {z : ℂ} (hz : z ∈ slitPlane) :
     IntegrableOn (fun u : ℝ ↦
@@ -83,7 +92,7 @@ theorem integrableOn_bernoulli_sub_bernoulliFun_div_pow_Ioi (n : ℕ) {k : ℕ} 
     (Eventually.of_forall fun _ ↦ by simp only [Pi.sub_apply, Complex.ofReal_sub, sub_div])
 
 /-- Real-variable integrability of the periodic Bernoulli integrand
-`(B_{2n} - B_{2n}({u})) / (u + x)^k` on `(0, ∞)` for `x > 0` and `k ≥ 2`. -/
+$`(B_{2n} - B_{2n}(\{u\})) / (u + x)^k` on $`(0, \infty)` for $`x > 0` and $`k \ge 2`. -/
 theorem integrableOn_real_bernoulli_sub_bernoulliFun_div_pow_Ioi (n : ℕ) {k : ℕ} (hk : 2 ≤ k)
     {x : ℝ} (hx : 0 < x) :
     IntegrableOn (fun u : ℝ ↦
@@ -95,8 +104,8 @@ theorem integrableOn_real_bernoulli_sub_bernoulliFun_div_pow_Ioi (n : ℕ) {k : 
   simp only [Complex.reCLM_apply, ← Complex.ofReal_add, ← Complex.ofReal_pow,
     ← Complex.ofReal_div, Complex.ofReal_re]
 
-/-- Real-variable integrability of the `(-1)^{n+1}`-scaled periodic Bernoulli integrand
-`(-1)^{n+1} (B_{2n} - B_{2n}({u})) / (u + x)^k` on `(0, ∞)` for `x > 0` and `k ≥ 2`. -/
+/-- Real-variable integrability of the $`(-1)^{n+1}`-scaled periodic Bernoulli integrand
+$`(-1)^{n+1} (B_{2n} - B_{2n}(\{u\})) / (u + x)^k` on $`(0, \infty)` for $`x > 0` and $`k \ge 2`. -/
 theorem integrableOn_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_Ioi (n : ℕ) {k : ℕ}
     (hk : 2 ≤ k) {x : ℝ} (hx : 0 < x) :
     IntegrableOn (fun u : ℝ ↦
@@ -105,9 +114,9 @@ theorem integrableOn_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_Ioi
   ((integrableOn_real_bernoulli_sub_bernoulliFun_div_pow_Ioi n hk hx).const_mul
     ((-1 : ℝ) ^ (n + 1))).congr (Eventually.of_forall fun _ ↦ (mul_div_assoc _ _ _).symm)
 
-/-- Strict positivity of the `(-1)^{n+1}`-scaled periodic Bernoulli integral on `(0, ∞)`: for
-`n ≥ 1`, `k ≥ 2`, and `x > 0`,
-`0 < ∫ u in Ioi (0 : ℝ), (-1)^{n+1} (B_{2n} - B_{2n}({u})) / (u + x)^k`. -/
+/-- Strict positivity of the $`(-1)^{n+1}`-scaled periodic Bernoulli integral on $`(0, \infty)`: for
+$`n \ge 1`, $`k \ge 2`, and $`x > 0`,
+$`0 < \int_{u \in (0, \infty)} (-1)^{n+1} (B_{2n} - B_{2n}(\{u\})) / (u + x)^k`. -/
 theorem integral_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_pos {n k : ℕ}
     (hn : 1 ≤ n) (hk : 2 ≤ k) {x : ℝ} (hx : 0 < x) :
     0 < ∫ u in Ioi (0 : ℝ),
@@ -133,11 +142,11 @@ theorem integral_neg_one_pow_succ_mul_bernoulli_sub_bernoulliFun_div_pow_pos {n 
   exact lt_of_lt_of_le (by rw [Real.volume_Ioo]; norm_num) (measure_mono hsub)
 
 /-- Comparison of the periodic Bernoulli integral on the slit plane with its value on the positive
-real axis: for `k ≥ 2` and `z ∈ slitPlane`,
-`‖∫₀^∞ (B_{2n} - B_{2n}({u})) / (u + z)^k du‖`
-`  ≤ cos (arg z / 2)^{-k} ∫₀^∞ (-1)^{n+1} (B_{2n} - B_{2n}({u})) / (u + ‖z‖)^k du`.
-The kernel `(-1)^{n+1} (B_{2n} - B_{2n}({u}))` is nonnegative and
-`|u + z| ≥ (u + ‖z‖) cos (arg z / 2)`. -/
+real axis: for $`k \ge 2` and {lean}`z ∈ slitPlane`,
+$`\left\| \int_0^\infty (B_{2n} - B_{2n}(\{u\})) / (u + z)^k \, du \right\|`
+$`\le \cos(\arg z / 2)^{-k} \int_0^\infty (-1)^{n+1} (B_{2n} - B_{2n}(\{u\})) / (u + \|z\|)^k \, du`.
+The kernel $`(-1)^{n+1} (B_{2n} - B_{2n}(\{u\}))` is nonnegative and
+$`|u + z| \ge (u + \|z\|) \cos (\arg z / 2)`. -/
 theorem norm_integral_bernoulli_sub_bernoulliFun_div_pow_le (n : ℕ) {k : ℕ} (hk : 2 ≤ k)
     {z : ℂ} (hz : z ∈ slitPlane) :
     ‖∫ u in Ioi (0 : ℝ), (((bernoulli (2 * n) : ℝ) - bernoulliFun (2 * n) (Int.fract u) : ℝ) : ℂ) /

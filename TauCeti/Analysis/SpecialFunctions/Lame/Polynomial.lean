@@ -17,83 +17,97 @@ import Mathlib.Tactic.ComputeDegree
 import TauCeti.Algebra.Polynomial.Comp.OneSubX
 import TauCeti.Analysis.Matrix.Eigenvalues.Jacobi
 import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lamé polynomials and their polynomial eigenproblem
 
-For `n ∈ ℕ`, a **Lamé polynomial** of order `n` is a solution of Lamé's equation
-`w'' + (h − n(n + 1) k² sn² z) w = 0` of the form
+For $`n \in \mathbb{N}`, a *Lamé polynomial* of order $`n` is a solution of Lamé's equation
+$`w'' + (h - n(n + 1) k^2 sn^2 z) w = 0` of the form
 
-`w(z) = sn^s(z) cn^c(z) dn^d(z) P(sn² z)`,
+$`w(z) = sn^s(z) cn^c(z) dn^d(z) P(sn^2 z)`,
 
-with `s, c, d ∈ {0, 1}`, a nonzero real polynomial `P` and `2 deg P + s + c + d = n`
-(Whittaker–Watson §23.2; DLMF §29.12(i)). The triple `(s, c, d)` is its *type*; DLMF's eight
-names `u, s, c, d, sc, sd, cd, scd` list the factors present.
+with $`s, c, d \in \{0, 1\}`, a nonzero real polynomial $`P` and $`2 \deg P + s + c + d = n`
+(Whittaker–Watson §23.2; DLMF §29.12(i)). The triple $`(s, c, d)` is its _type_; DLMF's eight
+names $`u, s, c, d, sc, sd, cd, scd` list the factors present.
 
-Inserting `w = sn^s cn^c dn^d P(sn²)` in Lamé's equation and writing `ξ = sn² z` turns the
-equation into a second-order equation for `P` with polynomial coefficients in `ξ`, the algebraic
+Inserting $`w = sn^s cn^c dn^d P(sn^2)` in Lamé's equation and writing $`\xi = sn^2 z` turns the
+equation into a second-order equation for $`P` with polynomial coefficients in $`\xi`, the algebraic
 form of the equation after the type factor is split off (Whittaker–Watson §23.41). This file
-packages that equation as a linear operator on `ℝ[X]`, so that Lamé polynomials of a given type are
-exactly the eigenvectors of fixed degree, with eigenvalue `h`.
+packages that equation as a linear operator on $`\mathbb{R}[X]`, so that Lamé polynomials of a given
+type are exactly the eigenvectors of fixed degree, with eigenvalue $`h`.
 
 ## Main definitions
 
-* `TauCeti.lameTypeFactor k s c d z`: the type factor `sn^s cn^c dn^d` at `z`.
-* `TauCeti.lameTypeDegree s c d`: its number of factors `s + c + d`.
-* `TauCeti.lamePolynomialOperator ν k s c d`: the linear operator `L` on `ℝ[X]` with
-  `L P = −4ξ(1 − ξ)(1 − k²ξ) P'' − 2A(ξ) P' + (h₀ + (ν(ν + 1) − t(t + 1)) k² ξ) P`, where
-  `A(ξ) = (1 + 2s)(1 − ξ)(1 − k²ξ) − (1 + 2c) ξ(1 − k²ξ) − (1 + 2d) k² ξ(1 − ξ)`,
-  `h₀ = s(1 + k²) + c + d k² + 2sc + 2sd k²` and `t = s + c + d`.
-* `TauCeti.IsLamePolynomial n k h s c d P`: `sn^s cn^c dn^d P(sn²)` is a Lamé polynomial of order
-  `n` with eigenvalue `h`; `TauCeti.isLamePolynomial_def` unfolds it without assuming `k² < 1`.
+* {forward_lean}`TauCeti.lameTypeFactor k s c d z`: the type factor $`sn^s cn^c dn^d` at $`z`.
+* {forward_lean}`TauCeti.lameTypeDegree s c d`: its number of factors $`s + c + d`.
+* {forward_lean}`TauCeti.lamePolynomialOperator ν k s c d`: the linear operator $`L` on
+  $`\mathbb{R}[X]` with
+  $`L P = -4\xi(1 - \xi)(1 - k^2\xi) P'' - 2A(\xi) P' + (h_0 + (\nu(\nu + 1) - t(t + 1)) k^2 \xi) P`,
+  where
+  $`A(\xi) = (1 + 2s)(1 - \xi)(1 - k^2\xi) - (1 + 2c) \xi(1 - k^2\xi) - (1 + 2d) k^2 \xi(1 - \xi)`,
+  $`h_0 = s(1 + k^2) + c + d k^2 + 2sc + 2sd k^2` and $`t = s + c + d`.
+* {forward_lean}`TauCeti.IsLamePolynomial n k h s c d P`: $`sn^s cn^c dn^d P(sn^2)` is a Lamé
+  polynomial of order $`n` with eigenvalue $`h`; {forward}`TauCeti.isLamePolynomial_def` unfolds it
+  without assuming $`k^2 < 1`.
 
 ## Main results
 
-* `TauCeti.lame_jacobi_form_eq_lameTypeFactor_mul_eval`: for `k² < 1`, the left side of Lamé's
-  equation at `z` for `w = sn^s cn^c dn^d P(sn²)` is `sn^s cn^c dn^d (h P − L P)(sn² z)`.
-* `TauCeti.isHillSolution_lameTypeFactor_mul_eval_iff`: for `k² < 1`, real `ν` and `h`,
-  `sn^s cn^c dn^d P(sn²)` solves Lamé's equation on `ℝ` exactly when `L P = h P`.
-* `TauCeti.lameTypeFactor_pos`: for `k² < 1` the type factor is positive on `(0, K)`.
-* `TauCeti.isLamePolynomial_iff`: a Lamé polynomial of type `(s, c, d)` is an eigenvector of
-  `L` with eigenvalue `h` and degree `(n − s − c − d)/2`, and conversely.
-* `TauCeti.finite_setOf_isLamePolynomial`, `TauCeti.ncard_setOf_isLamePolynomial_le`: for `k² < 1`
-  and each type there are at most `(n − s − c − d)/2 + 1` eigenvalues `h` with a Lamé polynomial
-  of that type.
-* `TauCeti.isLamePolynomial_iff_hasEigenvector`: for `k ≠ 0` and `k² < 1`, the degree condition
-  is automatic, so the Lamé polynomials of type `(s, c, d)` are exactly the polynomial eigenvectors
-  of `L`.
-* `TauCeti.exists_strictMono_range_eq_setOf_isLamePolynomial`,
-  `TauCeti.ncard_setOf_isLamePolynomial`: for `k ≠ 0`, `k² < 1` and `n = 2m + s + c + d` there are
-  exactly `m + 1` such distinct values `h ∈ ℝ`, enumerated in increasing order.
-* `TauCeti.IsLamePolynomial.exists_eq_smul`: for `k ≠ 0` and `k² < 1`, the Lamé polynomial of a
-  given order, type and eigenvalue is unique up to a factor.
-* `TauCeti.isLamePolynomial_one`: for each type, `sn^s cn^c dn^d` itself is a Lamé polynomial of
-  order `s + c + d`, with eigenvalue `h₀`. For `n = 1` these are `sn`, `cn`, `dn` with
-  `h = 1 + k², 1, k²` (`isLamePolynomial_jacobiSn`, `isLamePolynomial_jacobiCn`,
-  `isLamePolynomial_jacobiDn`).
-* `TauCeti.lameTypeFactor_neg`, `TauCeti.lameTypeFactor_two_mul_legendreK_sub`: the type factor is
-  even or odd in `z` according to `s`, and even or odd about `K = legendreK k` according to `c`.
-* `TauCeti.IsLamePolynomial.type_eq`, `TauCeti.disjoint_setOf_isLamePolynomial`: for `k ≠ 0` and
-  `k² < 1`, Lamé polynomials of the same order and eigenvalue have the same type, so the
-  eigenvalues of the eight types are pairwise disjoint (Whittaker–Watson §23.47).
+* {forward}`TauCeti.lame_jacobi_form_eq_lameTypeFactor_mul_eval`: for $`k^2 < 1`, the left side of
+  Lamé's equation at $`z` for $`w = sn^s cn^c dn^d P(sn^2)` is
+  $`sn^s cn^c dn^d (h P - L P)(sn^2 z)`.
+* {forward}`TauCeti.isHillSolution_lameTypeFactor_mul_eval_iff`: for $`k^2 < 1`, real $`\nu` and
+  $`h`, $`sn^s cn^c dn^d P(sn^2)` solves Lamé's equation on $`\mathbb{R}` exactly when $`L P = h P`.
+* {forward}`TauCeti.lameTypeFactor_pos`: for $`k^2 < 1` the type factor is positive on $`(0, K)`.
+* {forward}`TauCeti.isLamePolynomial_iff`: a Lamé polynomial of type $`(s, c, d)` is an eigenvector
+  of $`L` with eigenvalue $`h` and degree $`(n - s - c - d)/2`, and conversely.
+* {forward}`TauCeti.finite_setOf_isLamePolynomial`,
+  {forward}`TauCeti.ncard_setOf_isLamePolynomial_le`: for $`k^2 < 1` and each type there are at most
+  $`(n - s - c - d)/2 + 1` eigenvalues $`h` with a Lamé polynomial of that type.
+* {forward}`TauCeti.isLamePolynomial_iff_hasEigenvector`: for $`k \ne 0` and $`k^2 < 1`, the degree
+  condition is automatic, so the Lamé polynomials of type $`(s, c, d)` are exactly the polynomial
+  eigenvectors of $`L`.
+* {forward}`TauCeti.exists_strictMono_range_eq_setOf_isLamePolynomial`,
+  {forward}`TauCeti.ncard_setOf_isLamePolynomial`: for $`k \ne 0`, $`k^2 < 1` and
+  $`n = 2m + s + c + d` there are exactly $`m + 1` such distinct values $`h \in \mathbb{R}`,
+  enumerated in increasing order.
+* {forward}`TauCeti.IsLamePolynomial.exists_eq_smul`: for $`k \ne 0` and $`k^2 < 1`, the Lamé
+  polynomial of a given order, type and eigenvalue is unique up to a factor.
+* {forward}`TauCeti.isLamePolynomial_one`: for each type, $`sn^s cn^c dn^d` itself is a Lamé
+  polynomial of order $`s + c + d`, with eigenvalue $`h_0`. For $`n = 1` these are
+  {name}`TauCeti.Real.jacobiSn` ($`sn`), {name}`TauCeti.Real.jacobiCn` ($`cn`),
+  {name}`TauCeti.Real.jacobiDn` ($`dn`) with $`h = 1 + k^2, 1, k^2`
+  ({forward (full := TauCeti.isLamePolynomial_jacobiSn)}`isLamePolynomial_jacobiSn`,
+  {forward (full := TauCeti.isLamePolynomial_jacobiCn)}`isLamePolynomial_jacobiCn`,
+  {forward (full := TauCeti.isLamePolynomial_jacobiDn)}`isLamePolynomial_jacobiDn`).
+* {forward}`TauCeti.lameTypeFactor_neg`, {forward}`TauCeti.lameTypeFactor_two_mul_legendreK_sub`:
+  the type factor is even or odd in $`z` according to $`s`, and even or odd about
+  $`K = \operatorname{legendreK}(k)` according to $`c`.
+* {forward}`TauCeti.IsLamePolynomial.type_eq`, {forward}`TauCeti.disjoint_setOf_isLamePolynomial`:
+  for $`k \ne 0` and $`k^2 < 1`, Lamé polynomials of the same order and eigenvalue have the same
+  type, so the eigenvalues of the eight types are pairwise disjoint (Whittaker–Watson §23.47).
 
 ## Implementation notes
 
-For the type uniqueness, let `u = sn^s cn^c dn^d P(sn²)` and `w = sn^s' cn^c' dn^d' P'(sn²)` be
-Lamé polynomials of order `n` with the same eigenvalue, and `U = ξ^s (1 - ξ)^c (1 - k²ξ)^d P²`,
-`V` likewise, so that `u² = U(sn²)` and `u u' = sn cn dn U'(sn²)`. Their constant Wronskian
-`W = u w' - u' w` then satisfies `W² U V = ξ(1 - ξ)(1 - k²ξ) (U V' - U' V)²` as polynomials. For
-`k ≠ 0` the left side has degree `2n` unless `W = 0`, and the right side has odd degree, so
-`W = 0` and `w` is a multiple of `u`. Comparing the behaviour of `u` and `w` under `z ↦ -z` and
-`z ↦ 2K - z` gives `s = s'` and `c = c'`, and `d = d'` follows from `2 deg P + s + c + d = n`.
+For the type uniqueness, let $`u = sn^s cn^c dn^d P(sn^2)` and
+$`w = sn^{s'} cn^{c'} dn^{d'} P'(sn^2)` be Lamé polynomials of order $`n` with the same eigenvalue,
+and $`U = \xi^s (1 - \xi)^c (1 - k^2\xi)^d P^2`, $`V` likewise, so that $`u^2 = U(sn^2)` and
+$`u u' = sn cn dn U'(sn^2)`. Their constant Wronskian $`W = u w' - u' w` then satisfies
+$`W^2 U V = \xi(1 - \xi)(1 - k^2\xi) (U V' - U' V)^2` as polynomials. For $`k \ne 0` the left side
+has degree $`2n` unless $`W = 0`, and the right side has odd degree, so $`W = 0` and $`w` is a
+multiple of $`u`. Comparing the behaviour of $`u` and $`w` under $`z \mapsto -z` and
+$`z \mapsto 2K - z` gives $`s = s'` and $`c = c'`, and $`d = d'` follows from
+$`2 \deg P + s + c + d = n`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §§23.2, 23.21–23.24, 23.41
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §§23.2, 23.21–23.24, 23.41
   and 23.47.
-* G. Dassios, *Ellipsoidal Harmonics*, Cambridge University Press, 2012, §3.5, Lemma 3.3.
-* NIST *Digital Library of Mathematical Functions*, §29.12(i), <https://dlmf.nist.gov/29.12>.
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A, §1.5.
+* G. Dassios, _Ellipsoidal Harmonics_, Cambridge University Press, 2012, §3.5, Lemma 3.3.
+* NIST _Digital Library of Mathematical Functions_, §29.12(i), {url}`https://dlmf.nist.gov/29.12`.
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A, §1.5.
 -/
 
 public section
@@ -107,17 +121,18 @@ namespace TauCeti
 
 open TauCeti.Real (jacobiSn jacobiCn jacobiDn jacobiAm legendreK)
 
-/-- The type factor `sn^s cn^c dn^d` of a Lamé polynomial at `z`, for `s c d : Bool`. -/
+/-- The type factor $`sn^s cn^c dn^d` of a Lamé polynomial at {lean}`z`, for
+{lean}`((s, c, d) : Bool × Bool × Bool)`. -/
 def lameTypeFactor (k : ℝ) (s c d : Bool) (z : ℝ) : ℝ :=
   (if s then jacobiSn k z else 1) * (if c then jacobiCn k z else 1) *
     (if d then jacobiDn k z else 1)
 
-/-- The defining formula of `lameTypeFactor`. -/
+/-- The defining formula of {name}`lameTypeFactor`. -/
 theorem lameTypeFactor_def (k : ℝ) (s c d : Bool) (z : ℝ) :
     lameTypeFactor k s c d z = (if s then jacobiSn k z else 1) *
       (if c then jacobiCn k z else 1) * (if d then jacobiDn k z else 1) := (rfl)
 
-/-- For `k ^ 2 < 1`, the type factor `sn^s cn^c dn^d` is positive on `(0, K)`. -/
+/-- For $`k^2 < 1`, the type factor $`sn^s cn^c dn^d` is positive on $`(0, K)`. -/
 theorem lameTypeFactor_pos {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) {z : ℝ}
     (hz : z ∈ Ioo 0 (legendreK k)) : 0 < lameTypeFactor k s c d z := by
   have hsn := Real.jacobiSn_pos hk ⟨hz.1, by linarith [hz.2, Real.legendreK_pos hk]⟩
@@ -126,24 +141,25 @@ theorem lameTypeFactor_pos {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) {z : ℝ}
   rw [lameTypeFactor_def]
   refine mul_pos (mul_pos ?_ ?_) ?_ <;> split_ifs <;> first | exact one_pos | assumption
 
-/-- The number of factors `s + c + d` in the type factor `sn^s cn^c dn^d`. -/
+/-- The number of factors $`s + c + d` in the type factor $`sn^s cn^c dn^d`. -/
 def lameTypeDegree (s c d : Bool) : ℕ :=
   s.toNat + c.toNat + d.toNat
 
-/-- The defining formula of `lameTypeDegree`. -/
+/-- The defining formula of {name}`lameTypeDegree`. -/
 theorem lameTypeDegree_def (s c d : Bool) :
     lameTypeDegree s c d = s.toNat + c.toNat + d.toNat := (rfl)
 
-/-- The type `scd` has three factors. -/
+/-- The type $`scd` has three factors. -/
 @[simp]
 theorem lameTypeDegree_scd : lameTypeDegree true true true = 3 := (rfl)
 
-/-- The operator on `ℝ[X]` whose eigenvectors are the polynomial parts `P` of the solutions
-`sn^s cn^c dn^d P(sn²)` of Lamé's equation `w'' + (h − ν(ν + 1) k² sn²) w = 0`, with the
-eigenvalue `h`. In the variable `ξ = sn²` it is
-`P ↦ −4ξ(1 − ξ)(1 − k²ξ) P'' − 2A(ξ) P' + (h₀ + (ν(ν + 1) − t(t + 1)) k² ξ) P` with
-`A(ξ) = (1 + 2s)(1 − ξ)(1 − k²ξ) − (1 + 2c) ξ(1 − k²ξ) − (1 + 2d) k² ξ(1 − ξ)`,
-`h₀ = s(1 + k²) + c + d k² + 2sc + 2sd k²` and `t = s + c + d`. -/
+/-- The operator on $`\mathbb{R}[X]` whose eigenvectors are the polynomial parts $`P` of the
+solutions $`sn^s cn^c dn^d P(sn^2)` of Lamé's equation $`w'' + (h - \nu(\nu + 1) k^2 sn^2) w = 0`,
+with the eigenvalue $`h`. In the variable $`\xi = sn^2` it is
+$`P \mapsto -4\xi(1 - \xi)(1 - k^2\xi) P'' - 2A(\xi) P' + (h_0 + (\nu(\nu + 1) - t(t + 1)) k^2 \xi) P`
+with
+$`A(\xi) = (1 + 2s)(1 - \xi)(1 - k^2\xi) - (1 + 2c) \xi(1 - k^2\xi) - (1 + 2d) k^2 \xi(1 - \xi)`,
+$`h_0 = s(1 + k^2) + c + d k^2 + 2sc + 2sd k^2` and $`t = s + c + d`. -/
 def lamePolynomialOperator (ν k : ℝ) (s c d : Bool) : ℝ[X] →ₗ[ℝ] ℝ[X] where
   toFun P :=
     -(4 * X * (1 - X) * (1 - C (k ^ 2) * X)) * derivative (derivative P) -
@@ -160,7 +176,7 @@ def lamePolynomialOperator (ν k : ℝ) (s c d : Bool) : ℝ[X] →ₗ[ℝ] ℝ[
     simp only [smul_eq_C_mul, derivative_C_mul, RingHom.id_apply]
     ring
 
-/-- The formula of `lamePolynomialOperator`. -/
+/-- The formula of {name}`lamePolynomialOperator`. -/
 theorem lamePolynomialOperator_apply (ν k : ℝ) (s c d : Bool) (P : ℝ[X]) :
     lamePolynomialOperator ν k s c d P =
       -(4 * X * (1 - X) * (1 - C (k ^ 2) * X)) * derivative (derivative P) -
@@ -172,15 +188,15 @@ theorem lamePolynomialOperator_apply (ν k : ℝ) (s c d : Bool) (P : ℝ[X]) :
             C ((ν * (ν + 1) - lameTypeDegree s c d * (lameTypeDegree s c d + 1)) * k ^ 2) * X) *
           P := (rfl)
 
-/-- `sn^s cn^c dn^d P(sn²)` is a **Lamé polynomial** of order `n` with eigenvalue `h`: `P ≠ 0`,
-`2 deg P + s + c + d = n`, and it solves Lamé's equation with `ν = n` on `ℝ`
-(Whittaker–Watson §23.2; DLMF §29.12(i)). -/
+/-- $`sn^s cn^c dn^d P(sn^2)` is a *Lamé polynomial* of order {lean}`n` with eigenvalue {lean}`h`:
+$`P \ne 0`, $`2 \deg P + s + c + d = n`, and it solves Lamé's equation with $`\nu = n` on
+$`\mathbb{R}` (Whittaker–Watson §23.2; DLMF §29.12(i)). -/
 def IsLamePolynomial (n : ℕ) (k h : ℝ) (s c d : Bool) (P : ℝ[X]) : Prop :=
   P ≠ 0 ∧ 2 * P.natDegree + lameTypeDegree s c d = n ∧
     IsHillSolution (lamePotential n k) h
       (fun z ↦ ((lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2) : ℝ) : ℂ))
 
-/-- The defining property of `IsLamePolynomial`. -/
+/-- The defining property of {name}`IsLamePolynomial`. -/
 theorem isLamePolynomial_def {n : ℕ} {k h : ℝ} {s c d : Bool} {P : ℝ[X]} :
     IsLamePolynomial n k h s c d P ↔ P ≠ 0 ∧ 2 * P.natDegree + lameTypeDegree s c d = n ∧
       IsHillSolution (lamePotential n k) h
@@ -195,12 +211,13 @@ variable {n : ℕ} {k h : ℝ} {s c d : Bool} {P : ℝ[X]}
 theorem ne_zero (hP : IsLamePolynomial n k h s c d P) : P ≠ 0 :=
   hP.1
 
-/-- The order of a Lamé polynomial is `2 deg P + s + c + d`. -/
+/-- The order of a Lamé polynomial is $`2 \deg P + s + c + d`. -/
 theorem two_mul_natDegree_add_lameTypeDegree (hP : IsLamePolynomial n k h s c d P) :
     2 * P.natDegree + lameTypeDegree s c d = n :=
   hP.2.1
 
-/-- A Lamé polynomial solves Lamé's equation with `ν = n` and eigenvalue `h` on `ℝ`. -/
+/-- A Lamé polynomial solves Lamé's equation with $`\nu = n` and eigenvalue {lean}`h` on
+$`\mathbb{R}`. -/
 theorem isHillSolution (hP : IsLamePolynomial n k h s c d P) :
     IsHillSolution (lamePotential n k) h
       (fun z ↦ ((lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2) : ℝ) : ℂ)) :=
@@ -269,7 +286,7 @@ private theorem hasDerivAt_dnFactor_deriv (hk : k ^ 2 < 1) (d : Bool) (z : ℝ) 
     linear_combination k ^ 2 * jacobiDn k z * Real.jacobiSn_sq_add_jacobiCn_sq k z
 
 /-- Products of the first derivatives of the type factors, and of each first derivative with
-`sn cn dn`, as multiples of the type factors by polynomials in `sn²`. -/
+$`sn cn dn`, as multiples of the type factors by polynomials in $`sn^2`. -/
 private theorem factor_products {k : ℝ} (hk : k ^ 2 ≤ 1) (s c d : Bool) (z : ℝ) :
     (if s then jacobiCn k z * jacobiDn k z else 0) *
           (if c then -jacobiSn k z * jacobiDn k z else 0) =
@@ -332,7 +349,7 @@ private theorem factor_products {k : ℝ} (hk : k ^ 2 ≤ 1) (s c d : Bool) (z :
 
 end Factors
 
-/-- The function `sn^s cn^c dn^d P(sn²)` is differentiable for `k² < 1`. -/
+/-- The function $`sn^s cn^c dn^d P(sn^2)` is differentiable for $`k^2 < 1`. -/
 private theorem differentiable_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool)
     (P : ℝ[X]) :
     Differentiable ℝ fun z ↦ lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2) := fun x ↦
@@ -340,8 +357,8 @@ private theorem differentiable_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1
     (hasDerivAt_dnFactor hk d x)).mul
       (HasDerivAt.comp x (P.hasDerivAt _) (Real.hasDerivAt_jacobiSn_sq hk x))).differentiableAt
 
-/-- The derivative of `w = sn^s cn^c dn^d P(sn²)` has derivative
-`sn^s cn^c dn^d (h P − L P)(sn²) − (h − ν(ν + 1) k² sn²) w` at `z`, for `k² < 1`. -/
+/-- The derivative of $`w = sn^s cn^c dn^d P(sn^2)` has derivative
+$`sn^s cn^c dn^d (h P - L P)(sn^2) - (h - \nu(\nu + 1) k^2 sn^2) w` at {lean}`z`, for $`k^2 < 1`. -/
 private theorem hasDerivAt_deriv_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (ν h : ℝ)
     (s c d : Bool) (P : ℝ[X]) (z : ℝ) :
     HasDerivAt (deriv fun z ↦ lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2))
@@ -393,9 +410,10 @@ private theorem hasDerivAt_deriv_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 <
       (if d then jacobiDn k z else 1) * P.eval (jacobiSn k z ^ 2) * k ^ 2 * jacobiSn k z ^ 2) *
       (toNat_sq s + toNat_sq c + toNat_sq d)
 
-/-- **Lamé's equation for `sn^s cn^c dn^d P(sn²)`.** For `k² < 1`, the left side
-`w'' + (h − ν(ν + 1) k² sn²) w` of Lamé's equation at `z` for `w = sn^s cn^c dn^d P(sn²)` is
-`sn^s cn^c dn^d (h P − L P)(sn² z)`, where `L = lamePolynomialOperator ν k s c d`. -/
+/-- *Lamé's equation for $`sn^s cn^c dn^d P(sn^2)`.* For $`k^2 < 1`, the left side
+$`w'' + (h - \nu(\nu + 1) k^2 sn^2) w` of Lamé's equation at {lean}`z` for
+$`w = sn^s cn^c dn^d P(sn^2)` is $`sn^s cn^c dn^d (h P - L P)(sn^2 z)`, where
+{forward_lean}`L = lamePolynomialOperator ν k s c d`. -/
 theorem lame_jacobi_form_eq_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (ν h : ℝ)
     (s c d : Bool) (P : ℝ[X]) (z : ℝ) :
     deriv (deriv fun z ↦ lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2)) z +
@@ -405,8 +423,9 @@ theorem lame_jacobi_form_eq_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (
   rw [(hasDerivAt_deriv_lameTypeFactor_mul_eval hk ν h s c d P z).deriv]
   ring
 
-/-- For `k² < 1`, a polynomial `E` with `sn^s cn^c dn^d E(sn²) = 0` on `ℝ` is zero, because
-`sn²` takes infinitely many values on `(0, K)`, where the type factor does not vanish. -/
+/-- For $`k^2 < 1`, a polynomial {lean}`E` with $`sn^s cn^c dn^d E(sn^2) = 0` on $`\mathbb{R}` is
+zero, because $`sn^2` takes infinitely many values on $`(0, K)`, where the type factor does not
+vanish. -/
 private theorem eq_zero_of_forall_lameTypeFactor_mul_eval_eq_zero {k : ℝ} (hk : k ^ 2 < 1)
     {s c d : Bool} {E : ℝ[X]}
     (hE : ∀ z, lameTypeFactor k s c d z * E.eval (jacobiSn k z ^ 2) = 0) : E = 0 :=
@@ -415,9 +434,10 @@ private theorem eq_zero_of_forall_lameTypeFactor_mul_eval_eq_zero {k : ℝ} (hk 
     (fun z hz ↦ (mul_eq_zero.1 (hE z)).resolve_left (lameTypeFactor_pos hk s c d hz).ne')
     (Ioo_infinite (Real.legendreK_pos hk)))
 
-/-- For `k² < 1` and real `ν`, `h`, the function `sn^s cn^c dn^d P(sn²)` solves Lamé's equation
-`w'' + (h − ν(ν + 1) k² sn²) w = 0` on `ℝ` if and only if `P` is an eigenvector of
-`lamePolynomialOperator ν k s c d` with eigenvalue `h`, or `P = 0`. -/
+/-- For $`k^2 < 1` and real {lean}`ν`, {lean}`h`, the function $`sn^s cn^c dn^d P(sn^2)` solves
+Lamé's equation $`w'' + (h - \nu(\nu + 1) k^2 sn^2) w = 0` on $`\mathbb{R}` if and only if {lean}`P`
+is an eigenvector of {lean}`lamePolynomialOperator ν k s c d` with eigenvalue {lean}`h`, or
+$`P = 0`. -/
 theorem isHillSolution_lameTypeFactor_mul_eval_iff {k : ℝ} (hk : k ^ 2 < 1) (ν h : ℝ)
     (s c d : Bool) (P : ℝ[X]) :
     IsHillSolution (lamePotential ν k) h
@@ -444,9 +464,9 @@ theorem isHillSolution_lameTypeFactor_mul_eval_iff {k : ℝ} (hk : k ^ 2 < 1) (�
     push_cast
     ring
 
-/-- For `k² < 1`, `sn^s cn^c dn^d P(sn²)` is a Lamé polynomial of order `n` with eigenvalue `h`
-if and only if `2 deg P + s + c + d = n` and `P` is an eigenvector of
-`lamePolynomialOperator n k s c d` with eigenvalue `h`. -/
+/-- For $`k^2 < 1`, $`sn^s cn^c dn^d P(sn^2)` is a Lamé polynomial of order {lean}`n` with
+eigenvalue {lean}`h` if and only if $`2 \deg P + s + c + d = n` and {lean}`P` is an eigenvector of
+{lean}`lamePolynomialOperator n k s c d` with eigenvalue {lean}`h`. -/
 theorem isLamePolynomial_iff {k : ℝ} (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ} {s c d : Bool}
     {P : ℝ[X]} :
     IsLamePolynomial n k h s c d P ↔ 2 * P.natDegree + lameTypeDegree s c d = n ∧
@@ -455,9 +475,9 @@ theorem isLamePolynomial_iff {k : ℝ} (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ} {s c
     isHillSolution_lameTypeFactor_mul_eval_iff hk]
   tauto
 
-/-- For `k² < 1`, choosing a Lamé polynomial of order `n` and type `(s, c, d)` for each
+/-- For $`k^2 < 1`, choosing a Lamé polynomial of order {lean}`n` and type $`(s, c, d)` for each
 eigenvalue gives a linearly independent family in the polynomials of degree
-`< (n − s − c − d)/2 + 1`. -/
+$`< (n - s - c - d)/2 + 1`. -/
 private theorem linearIndependent_isLamePolynomial {k : ℝ} (hk : k ^ 2 < 1) (n : ℕ)
     (s c d : Bool) :
     ∃ v : {h : ℝ | ∃ P, IsLamePolynomial n k h s c d P} →
@@ -472,16 +492,16 @@ private theorem linearIndependent_isLamePolynomial {k : ℝ} (hk : k ^ 2 < 1) (n
   exact Module.End.eigenvectors_linearIndependent (lamePolynomialOperator n k s c d) _ P
     fun h ↦ ((isLamePolynomial_iff hk).1 (hP h)).2
 
-/-- For `k² < 1`, only finitely many `h` admit a Lamé polynomial of order `n` and type
-`(s, c, d)`. -/
+/-- For $`k^2 < 1`, only finitely many $`h` admit a Lamé polynomial of order {lean}`n` and type
+$`(s, c, d)`. -/
 theorem finite_setOf_isLamePolynomial {k : ℝ} (hk : k ^ 2 < 1) (n : ℕ) (s c d : Bool) :
     {h : ℝ | ∃ P, IsLamePolynomial n k h s c d P}.Finite := by
   obtain ⟨v, hv⟩ := linearIndependent_isLamePolynomial hk n s c d
   exact Set.finite_coe_iff.1 hv.finite
 
-/-- For `k² < 1`, at most `(n − s − c − d)/2 + 1` values `h` admit a Lamé polynomial of order
-`n` and type `(s, c, d)`: the polynomial parts are eigenvectors of
-`lamePolynomialOperator n k s c d` of degree `(n − s − c − d)/2`. -/
+/-- For $`k^2 < 1`, at most $`(n - s - c - d)/2 + 1` values $`h` admit a Lamé polynomial of order
+{lean}`n` and type $`(s, c, d)`: the polynomial parts are eigenvectors of
+{lean}`lamePolynomialOperator n k s c d` of degree $`(n - s - c - d)/2`. -/
 theorem ncard_setOf_isLamePolynomial_le {k : ℝ} (hk : k ^ 2 < 1) (n : ℕ) (s c d : Bool) :
     {h : ℝ | ∃ P, IsLamePolynomial n k h s c d P}.ncard ≤ (n - lameTypeDegree s c d) / 2 + 1 := by
   obtain ⟨v, hv⟩ := linearIndependent_isLamePolynomial hk n s c d
@@ -490,8 +510,8 @@ theorem ncard_setOf_isLamePolynomial_le {k : ℝ} (hk : k ^ 2 < 1) (n : ℕ) (s 
   refine hv.fintype_card_le_finrank.trans_eq ?_
   rw [Module.finrank_eq_card_basis (degreeLT.basis ℝ _), Fintype.card_fin]
 
-/-- The type factor `sn^s cn^c dn^d` is a Lamé polynomial of order `s + c + d`, with `P = 1` and
-eigenvalue `s(1 + k²) + c + d k² + 2sc + 2sd k²` (Whittaker–Watson §23.2). -/
+/-- The type factor $`sn^s cn^c dn^d` is a Lamé polynomial of order $`s + c + d`, with $`P = 1` and
+eigenvalue $`s(1 + k^2) + c + d k^2 + 2sc + 2sd k^2` (Whittaker–Watson §23.2). -/
 theorem isLamePolynomial_one {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) :
     IsLamePolynomial (lameTypeDegree s c d) k
       (s.toNat * (1 + k ^ 2) + c.toNat + d.toNat * k ^ 2 + 2 * s.toNat * c.toNat +
@@ -501,47 +521,51 @@ theorem isLamePolynomial_one {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) :
   refine ⟨by simp, ?_, one_ne_zero⟩
   simp [smul_eq_C_mul]
 
-/-- `sn` is a Lamé polynomial of order `1` with eigenvalue `1 + k²`. -/
+/-- {name}`TauCeti.Real.jacobiSn` ($`sn`) is a Lamé polynomial of order $`1` with eigenvalue
+$`1 + k^2`. -/
 theorem isLamePolynomial_jacobiSn {k : ℝ} (hk : k ^ 2 < 1) :
     IsLamePolynomial 1 k (1 + k ^ 2) true false false 1 := by
   simpa [lameTypeDegree_def] using isLamePolynomial_one hk true false false
 
-/-- `cn` is a Lamé polynomial of order `1` with eigenvalue `1`. -/
+/-- {name}`TauCeti.Real.jacobiCn` ($`cn`) is a Lamé polynomial of order $`1` with eigenvalue $`1`.
+-/
 theorem isLamePolynomial_jacobiCn {k : ℝ} (hk : k ^ 2 < 1) :
     IsLamePolynomial 1 k 1 false true false 1 := by
   simpa [lameTypeDegree_def] using isLamePolynomial_one hk false true false
 
-/-- `dn` is a Lamé polynomial of order `1` with eigenvalue `k²`. -/
+/-- {name}`TauCeti.Real.jacobiDn` ($`dn`) is a Lamé polynomial of order $`1` with eigenvalue $`k^2`.
+-/
 theorem isLamePolynomial_jacobiDn {k : ℝ} (hk : k ^ 2 < 1) :
     IsLamePolynomial 1 k (k ^ 2) false false true 1 := by
   simpa [lameTypeDegree_def] using isLamePolynomial_one hk false false true
 
 /-! ### The eigenvalues of each type
 
-In the variable `η = 1 − ξ = cn²` the operator `lamePolynomialOperator ν k s c d` is tridiagonal
-on the monomials: the coefficient of `ηⁱ` in the image of `R(η)` is
-`cᵢ rᵢ₋₁ + bᵢ rᵢ + aᵢ rᵢ₊₁` with
+In the variable $`\eta = 1 - \xi = cn^2` the operator
+{forward_lean}`lamePolynomialOperator ν k s c d` is tridiagonal on the monomials: the coefficient of
+$`\eta^i` in the image of $`R(\eta)` is $`c_i r_{i-1} + b_i r_i + a_i r_{i+1}` with
 
-* `aᵢ = −2(1 − k²)(i + 1)(2i + 1 + 2c)`,
-* `cᵢ = k² ((t + 2i − 2)(t + 2i − 1) − ν(ν + 1))`, `t = s + c + d`,
+* $`a_i = -2(1 - k^2)(i + 1)(2i + 1 + 2c)`,
+* $`c_i = k^2 ((t + 2i - 2)(t + 2i - 1) - \nu(\nu + 1))`, $`t = s + c + d`,
 
-and a real diagonal `bᵢ`. For `ν = n = 2m + t` the entry `c_{m+1}` vanishes, so the polynomials of
-degree at most `m` are invariant, and for `0 < k² < 1` the products `aᵢ₋₁ cᵢ`, `1 ≤ i ≤ m`, are
-positive. The truncated matrix is then a Jacobi matrix with `m + 1` real simple eigenvalues
-(Whittaker–Watson §23.41), and its eigenvectors are the Lamé polynomials of type `(s, c, d)`. The
-passage between the operator and its matrix is
-`TauCeti.eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial`. -/
+and a real diagonal $`b_i`. For $`\nu = n = 2m + t` the entry $`c_{m+1}` vanishes, so the
+polynomials of degree at most $`m` are invariant, and for $`0 < k^2 < 1` the products
+$`a_{i-1} c_i`, $`1 \le i \le m`, are positive. The truncated matrix is then a Jacobi matrix with
+$`m + 1` real simple eigenvalues (Whittaker–Watson §23.41), and its eigenvectors are the Lamé
+polynomials of type $`(s, c, d)`. The passage between the operator and its matrix is
+{name}`TauCeti.eval_charpoly_jacobiMatrix_eq_zero_iff_exists_polynomial`. -/
 
 section Count
 
 
 variable {ν k : ℝ} {s c d : Bool}
 
-/-- The entries `aᵢ` above the diagonal of `lamePolynomialOperator` in the variable `1 − ξ`. -/
+/-- The entries $`a_i` above the diagonal of {name}`lamePolynomialOperator` in the variable
+$`1 - \xi`. -/
 private def lameSuperdiag (k : ℝ) (c : Bool) (i : ℕ) : ℝ :=
   -2 * (1 - k ^ 2) * (i + 1) * (2 * i + 1 + 2 * c.toNat)
 
-/-- The diagonal entries `bᵢ` of `lamePolynomialOperator` in the variable `1 − ξ`. -/
+/-- The diagonal entries $`b_i` of {name}`lamePolynomialOperator` in the variable $`1 - \xi`. -/
 private def lameDiag (ν k : ℝ) (s c d : Bool) (i : ℕ) : ℝ :=
   -4 * (2 * k ^ 2 - 1) * i * (i - 1) +
     2 * ((1 + 2 * s.toNat) * (1 - k ^ 2) - (1 + 2 * c.toNat) * (2 * k ^ 2 - 1) -
@@ -550,11 +574,13 @@ private def lameDiag (ν k : ℝ) (s c d : Bool) (i : ℕ) : ℝ :=
       2 * s.toNat * d.toNat * k ^ 2) +
     (ν * (ν + 1) - lameTypeDegree s c d * (lameTypeDegree s c d + 1)) * k ^ 2
 
-/-- The entries `cᵢ` below the diagonal of `lamePolynomialOperator` in the variable `1 − ξ`. -/
+/-- The entries $`c_i` below the diagonal of {name}`lamePolynomialOperator` in the variable
+$`1 - \xi`. -/
 private def lameSubdiag (ν k : ℝ) (s c d : Bool) (i : ℕ) : ℝ :=
   k ^ 2 * ((lameTypeDegree s c d + 2 * i - 2) * (lameTypeDegree s c d + 2 * i - 1) - ν * (ν + 1))
 
-/-- `lamePolynomialOperator` in the variable `η = 1 − ξ`, expanded in powers of `η`. -/
+/-- {name}`lamePolynomialOperator` in the variable $`\eta = 1 - \xi`, expanded in powers of $`\eta`.
+-/
 private theorem lamePolynomialOperator_comp_one_sub (R : ℝ[X]) :
     (lamePolynomialOperator ν k s c d (R.comp (1 - X))).comp (1 - X) =
       C (4 * k ^ 2) * (X ^ 3 * derivative (derivative R)) -
@@ -576,7 +602,7 @@ private theorem lamePolynomialOperator_comp_one_sub (R : ℝ[X]) :
     lameTypeDegree_def, Nat.cast_add]
   ring
 
-/-- The constant coefficient of `lamePolynomialOperator` in the variable `1 − ξ`. -/
+/-- The constant coefficient of {name}`lamePolynomialOperator` in the variable $`1 - \xi`. -/
 private theorem coeff_lamePolynomialOperator_comp_one_sub_zero (R : ℝ[X]) :
     ((lamePolynomialOperator ν k s c d (R.comp (1 - X))).comp (1 - X)).coeff 0 =
       lameDiag ν k s c d 0 * R.coeff 0 + lameSuperdiag k c 0 * R.coeff 1 := by
@@ -585,8 +611,8 @@ private theorem coeff_lamePolynomialOperator_comp_one_sub_zero (R : ℝ[X]) :
     lameSuperdiag]
   grind
 
-/-- The coefficient of `ηⁱ⁺¹` in `lamePolynomialOperator` in the variable `η = 1 − ξ` is
-`cᵢ₊₁ rᵢ + bᵢ₊₁ rᵢ₊₁ + aᵢ₊₁ rᵢ₊₂`. -/
+/-- The coefficient of $`\eta^{i+1}` in {name}`lamePolynomialOperator` in the variable
+$`\eta = 1 - \xi` is $`c_{i+1} r_i + b_{i+1} r_{i+1} + a_{i+1} r_{i+2}`. -/
 private theorem coeff_lamePolynomialOperator_comp_one_sub_succ (R : ℝ[X]) (i : ℕ) :
     ((lamePolynomialOperator ν k s c d (R.comp (1 - X))).comp (1 - X)).coeff (i + 1) =
       lameSubdiag ν k s c d (i + 1) * R.coeff i + lameDiag ν k s c d (i + 1) * R.coeff (i + 1) +
@@ -596,15 +622,15 @@ private theorem coeff_lamePolynomialOperator_comp_one_sub_succ (R : ℝ[X]) (i :
     lameSuperdiag, lameSubdiag]
   rcases i with _ | _ | i <;> grind
 
-/-- For `ν = n = 2m + t` the entry `c_{m+1}` vanishes. -/
+/-- For $`\nu = n = 2m + t` the entry $`c_{m+1}` vanishes. -/
 private theorem lameSubdiag_eq_zero {n m : ℕ} (hm : 2 * m + lameTypeDegree s c d = n) :
     lameSubdiag n k s c d (m + 1) = 0 := by
   rw [lameSubdiag, ← hm]
   push_cast
   ring
 
-/-- For `k ≠ 0`, the entry `cᵢ₊₁ = k²((t + 2i)(t + 2i + 1) − n(n + 1))` vanishes only for
-`2i + t = n`. -/
+/-- For $`k \ne 0`, the entry $`c_{i+1} = k^2((t + 2i)(t + 2i + 1) - n(n + 1))` vanishes only for
+$`2i + t = n`. -/
 private theorem lameSubdiag_ne_zero (hk₀ : k ≠ 0) {n i : ℕ}
     (hi : 2 * i + lameTypeDegree s c d ≠ n) : lameSubdiag n k s c d (i + 1) ≠ 0 := by
   refine mul_ne_zero (pow_ne_zero 2 hk₀) fun h ↦ hi ?_
@@ -615,8 +641,8 @@ private theorem lameSubdiag_ne_zero (hk₀ : k ≠ 0) {n i : ℕ}
   have hpos : (0 : ℝ) < (2 * i + lameTypeDegree s c d : ℕ) + n + 1 := by positivity
   exact_mod_cast sub_eq_zero.1 ((mul_eq_zero.1 h').resolve_right hpos.ne')
 
-/-- For `k ≠ 0`, `k² < 1` and `2i + t < n`, the product `aᵢ cᵢ₊₁` of opposite off-diagonal entries
-is positive: both factors are negative. -/
+/-- For $`k \ne 0`, $`k^2 < 1` and $`2i + t < n`, the product $`a_i c_{i+1}` of opposite
+off-diagonal entries is positive: both factors are negative. -/
 private theorem lameSuperdiag_mul_lameSubdiag_pos (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n i : ℕ}
     (hi : 2 * i + lameTypeDegree s c d < n) :
     0 < lameSuperdiag k c i * lameSubdiag n k s c d (i + 1) := by
@@ -631,8 +657,8 @@ private theorem lameSuperdiag_mul_lameSubdiag_pos (hk₀ : k ≠ 0) (hk : k ^ 2 
   · push_cast at hu ⊢
     nlinarith [(by positivity : (0 : ℝ) ≤ lameTypeDegree s c d)]
 
-/-- An eigenvalue `e` of the truncated Jacobi matrix is an eigenvalue of
-`lamePolynomialOperator n k s c d` with a nonzero eigenvector of degree at most `m`. -/
+/-- An eigenvalue {lean}`e` of the truncated Jacobi matrix is an eigenvalue of
+{lean}`lamePolynomialOperator n k s c d` with a nonzero eigenvector of degree at most {lean}`m`. -/
 private theorem exists_lamePolynomialOperator_eq_smul {n m : ℕ}
     (hm : 2 * m + lameTypeDegree s c d = n) {e : ℝ}
     (he : (jacobiMatrix (lameSuperdiag k c) (lameDiag n k s c d) (lameSubdiag n k s c d)
@@ -647,8 +673,8 @@ private theorem exists_lamePolynomialOperator_eq_smul {n m : ℕ}
   rw [← comp_one_sub_X_comp_one_sub_X (lamePolynomialOperator n k s c d _), hE, mul_comp,
     C_comp, smul_eq_C_mul]
 
-/-- For `k ≠ 0`, every nonzero polynomial eigenvector `P` of `lamePolynomialOperator n k s c d`
-has `2 deg P + s + c + d = n`. -/
+/-- For $`k \ne 0`, every nonzero polynomial eigenvector {lean}`P` of
+{lean}`lamePolynomialOperator n k s c d` has $`2 \deg P + s + c + d = n`. -/
 theorem two_mul_natDegree_add_lameTypeDegree_of_lamePolynomialOperator_eq (hk₀ : k ≠ 0)
     {n : ℕ} {h : ℝ} {P : ℝ[X]} (hP : P ≠ 0) (hL : lamePolynomialOperator n k s c d P = h • P) :
     2 * P.natDegree + lameTypeDegree s c d = n := by
@@ -668,9 +694,10 @@ theorem two_mul_natDegree_add_lameTypeDegree_of_lamePolynomialOperator_eq (hk₀
   by_contra hne
   exact lameSubdiag_ne_zero hk₀ (by rwa [hR]) ((mul_eq_zero.1 hc).resolve_right hlc)
 
-/-- For `k ≠ 0` and `k² < 1`, `sn^s cn^c dn^d P(sn²)` is a Lamé polynomial of order `n` with
-eigenvalue `h` if and only if `P` is an eigenvector of `lamePolynomialOperator n k s c d` with
-eigenvalue `h`: the degree condition `2 deg P + s + c + d = n` is automatic. -/
+/-- For $`k \ne 0` and $`k^2 < 1`, $`sn^s cn^c dn^d P(sn^2)` is a Lamé polynomial of order {lean}`n`
+with eigenvalue {lean}`h` if and only if {lean}`P` is an eigenvector of
+{lean}`lamePolynomialOperator n k s c d` with eigenvalue {lean}`h`: the degree condition
+$`2 \deg P + s + c + d = n` is automatic. -/
 theorem isLamePolynomial_iff_hasEigenvector (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ}
     {P : ℝ[X]} :
     IsLamePolynomial n k h s c d P ↔
@@ -680,9 +707,9 @@ theorem isLamePolynomial_iff_hasEigenvector (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {
   exact two_mul_natDegree_add_lameTypeDegree_of_lamePolynomialOperator_eq hk₀ hP.2
     (Module.End.mem_eigenspace_iff.1 hP.1)
 
-/-- **The eigenvalues of each type** (Whittaker–Watson §23.41; DLMF §29.12(i)): for `k ≠ 0`,
-`k² < 1` and `n = 2m + s + c + d`, the values `h` for which Lamé's equation with `ν = n` has a Lamé
-polynomial of type `(s, c, d)` are exactly `m + 1` distinct reals `e₀ < ⋯ < eₘ`. -/
+/-- *The eigenvalues of each type* (Whittaker–Watson §23.41; DLMF §29.12(i)): for $`k \ne 0`,
+$`k^2 < 1` and $`n = 2m + s + c + d`, the values $`h` for which Lamé's equation with $`\nu = n` has
+a Lamé polynomial of type $`(s, c, d)` are exactly $`m + 1` distinct reals $`e_0 < \cdots < e_m`. -/
 theorem exists_strictMono_range_eq_setOf_isLamePolynomial (hk₀ : k ≠ 0) (hk : k ^ 2 < 1)
     {n m : ℕ} (hm : 2 * m + lameTypeDegree s c d = n) :
     ∃ e : Fin (m + 1) → ℝ, StrictMono e ∧
@@ -702,8 +729,8 @@ theorem exists_strictMono_range_eq_setOf_isLamePolynomial (hk₀ : k ≠ 0) (hk 
   · rw [Set.ncard_range_of_injective he.injective, Nat.card_eq_fintype_card, Fintype.card_fin]
     exact (ncard_setOf_isLamePolynomial_le hk n s c d).trans_eq (by omega)
 
-/-- **The number of eigenvalues of each type**: for `k ≠ 0`, `k² < 1` and `n = 2m + s + c + d`,
-exactly `m + 1` values `h` admit a Lamé polynomial of order `n` and type `(s, c, d)`. -/
+/-- *The number of eigenvalues of each type*: for $`k \ne 0`, $`k^2 < 1` and $`n = 2m + s + c + d`,
+exactly $`m + 1` values $`h` admit a Lamé polynomial of order {lean}`n` and type $`(s, c, d)`. -/
 theorem ncard_setOf_isLamePolynomial (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n m : ℕ}
     (hm : 2 * m + lameTypeDegree s c d = n) :
     {h : ℝ | ∃ P, IsLamePolynomial n k h s c d P}.ncard = m + 1 := by
@@ -711,8 +738,8 @@ theorem ncard_setOf_isLamePolynomial (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n m : �
   rw [← hrange, Set.ncard_range_of_injective he.injective, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- **A Lamé polynomial is unique up to a factor**: for `k ≠ 0` and `k² < 1`, two Lamé polynomials
-of the same order, type and eigenvalue have proportional polynomial parts. -/
+/-- *A Lamé polynomial is unique up to a factor*: for $`k \ne 0` and $`k^2 < 1`, two Lamé
+polynomials of the same order, type and eigenvalue have proportional polynomial parts. -/
 theorem IsLamePolynomial.exists_eq_smul (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ}
     {P Q : ℝ[X]} (hP : IsLamePolynomial n k h s c d P) (hQ : IsLamePolynomial n k h s c d Q) :
     ∃ a : ℝ, Q = a • P := by
@@ -743,14 +770,14 @@ end Count
 
 /-! ### Lamé polynomials of different types have different eigenvalues -/
 
-/-- Under `z ↦ -z` the type factor `sn^s cn^c dn^d` is multiplied by `(-1)^s`. -/
+/-- Under $`z \mapsto -z` the type factor $`sn^s cn^c dn^d` is multiplied by $`(-1)^s`. -/
 theorem lameTypeFactor_neg (k : ℝ) (s c d : Bool) (z : ℝ) :
     lameTypeFactor k s c d (-z) = (if s then -1 else 1) * lameTypeFactor k s c d z := by
   cases s <;>
     simp [lameTypeFactor_def, Real.jacobiSn_neg, Real.jacobiCn_neg, Real.jacobiDn_neg]
 
-/-- For `k² < 1`, under the reflection `z ↦ 2K - z` about `K = legendreK k` the type factor
-`sn^s cn^c dn^d` is multiplied by `(-1)^c`. -/
+/-- For $`k^2 < 1`, under the reflection $`z \mapsto 2K - z` about {forward_lean}`K = legendreK k`
+the type factor $`sn^s cn^c dn^d` is multiplied by $`(-1)^c`. -/
 theorem lameTypeFactor_two_mul_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool) (z : ℝ) :
     lameTypeFactor k s c d (2 * legendreK k - z) =
       (if c then -1 else 1) * lameTypeFactor k s c d z := by
@@ -758,8 +785,8 @@ theorem lameTypeFactor_two_mul_legendreK_sub {k : ℝ} (hk : k ^ 2 < 1) (s c d :
     simp [lameTypeFactor_def, Real.jacobiSn_two_mul_legendreK_sub hk,
       Real.jacobiCn_two_mul_legendreK_sub hk, Real.jacobiDn_two_mul_legendreK_sub hk]
 
-/-- The polynomial `ξ^s (1 - ξ)^c (1 - k²ξ)^d`, whose value at `ξ = sn² z` is the square of the
-type factor `sn^s cn^c dn^d` at `z`. -/
+/-- The polynomial $`\xi^s (1 - \xi)^c (1 - k^2\xi)^d`, whose value at $`\xi = sn^2 z` is the square
+of the type factor $`sn^s cn^c dn^d` at $`z`. -/
 private def typeFactorSq (k : ℝ) (s c d : Bool) : ℝ[X] :=
   (if s then X else 1) * (if c then 1 - X else 1) * (if d then 1 - C (k ^ 2) * X else 1)
 
@@ -772,8 +799,8 @@ private theorem lameTypeFactor_sq {k : ℝ} (hk : k ^ 2 ≤ 1) (s c d : Bool) (z
   cases s <;> cases c <;> cases d <;>
     simp [lameTypeFactor_def, typeFactorSq, mul_pow, hcn, hdn]
 
-/-- The value of `ξ^s (1 - ξ)^c (1 - k²ξ)^d P(ξ)²` at `ξ = sn² z` is the square of
-`sn^s cn^c dn^d P(sn²)` at `z`. -/
+/-- The value of $`\xi^s (1 - \xi)^c (1 - k^2\xi)^d P(\xi)^2` at $`\xi = sn^2 z` is the square of
+$`sn^s cn^c dn^d P(sn^2)` at {lean}`z`. -/
 private theorem eval_typeFactorSq_mul_sq {k : ℝ} (hk : k ^ 2 ≤ 1) (s c d : Bool) (P : ℝ[X])
     (z : ℝ) :
     (typeFactorSq k s c d * P ^ 2).eval (jacobiSn k z ^ 2) =
@@ -796,8 +823,8 @@ private theorem natDegree_typeFactorSq {k : ℝ} (hk₀ : k ≠ 0) (s c d : Bool
   cases s <;> cases c <;> cases d <;>
     simp [typeFactorSq, lameTypeDegree_def, natDegree_mul, h₁, h₂, h₁', h₂', X_ne_zero]
 
-/-- For `u = sn^s cn^c dn^d P(sn²)` and `U(ξ) = ξ^s (1 - ξ)^c (1 - k²ξ)^d P(ξ)²`, so that
-`u² = U(sn²)`, the product `u u'` is `sn cn dn U'(sn²)`. -/
+/-- For $`u = sn^s cn^c dn^d P(sn^2)` and $`U(\xi) = \xi^s (1 - \xi)^c (1 - k^2\xi)^d P(\xi)^2`, so
+that $`u^2 = U(sn^2)`, the product $`u u'` is $`sn cn dn U'(sn^2)`. -/
 private theorem mul_deriv_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (s c d : Bool)
     (P : ℝ[X]) (z : ℝ) :
     lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2) *
@@ -816,18 +843,18 @@ private theorem mul_deriv_lameTypeFactor_mul_eval {k : ℝ} (hk : k ^ 2 < 1) (s 
     (Real.hasDerivAt_jacobiSn_sq hk z)
   linear_combination (h₁.unique h₂) / 2
 
-/-- For `k² < 1`, the solution `sn^s cn^c dn^d P(sn²)` of Lamé's equation attached to a nonzero
-`P` is not identically zero. -/
+/-- For $`k^2 < 1`, the solution $`sn^s cn^c dn^d P(sn^2)` of Lamé's equation attached to a nonzero
+{lean}`P` is not identically zero. -/
 private theorem ofReal_lameTypeFactor_mul_eval_ne_zero {k : ℝ} (hk : k ^ 2 < 1) {s c d : Bool}
     {P : ℝ[X]} (hP : P ≠ 0) :
     (fun z ↦ ((lameTypeFactor k s c d z * P.eval (jacobiSn k z ^ 2) : ℝ) : ℂ)) ≠ 0 := fun h ↦
   hP (eq_zero_of_forall_lameTypeFactor_mul_eval_eq_zero hk fun z ↦ by
     simpa using congrFun h z)
 
-/-- Let `u = sn^s cn^c dn^d P(sn²)` and `w = sn^s' cn^c' dn^d' P'(sn²)` have constant
-Wronskian `u w' - u' w = W`, and let `U = ξ^s (1 - ξ)^c (1 - k²ξ)^d P²` and `V` likewise, so
-that `u² = U(sn²)` and `w² = V(sn²)`. Then `W² U V = ξ(1 - ξ)(1 - k²ξ) (U V' - U' V)²` as
-polynomials. -/
+/-- Let $`u = sn^s cn^c dn^d P(sn^2)` and $`w = sn^{s'} cn^{c'} dn^{d'} P'(sn^2)` have constant
+Wronskian $`u w' - u' w = W`, and let $`U = \xi^s (1 - \xi)^c (1 - k^2\xi)^d P^2` and $`V` likewise,
+so that $`u^2 = U(sn^2)` and $`w^2 = V(sn^2)`. Then
+$`W^2 U V = \xi(1 - \xi)(1 - k^2\xi) (U V' - U' V)^2` as polynomials. -/
 private theorem C_sq_mul_mul_eq_typeFactorSq_mul_wronskian_sq {k : ℝ} (hk : k ^ 2 < 1)
     {s c d s' c' d' : Bool} {P P' : ℝ[X]} {W : ℝ}
     (hW : ∀ x, lameTypeFactor k s c d x * P.eval (jacobiSn k x ^ 2) *
@@ -863,8 +890,9 @@ private theorem C_sq_mul_mul_eq_typeFactorSq_mul_wronskian_sq {k : ℝ} (hk : k 
       (derivative U).eval (jacobiSn k z ^ 2) * w z ^ 2)
   linear_combination (E + u z * w z * W) * (u z ^ 2 * hB - w z ^ 2 * hA - u z * w z * hWz)
 
-/-- For `k ≠ 0`, if `W² U V = ξ(1 - ξ)(1 - k²ξ) G²` for nonzero polynomials `U`, `V` of the same
-degree, then `W = 0`: otherwise the left side has even degree and the right side odd degree. -/
+/-- For $`k \ne 0`, if $`W^2 U V = \xi(1 - \xi)(1 - k^2\xi) G^2` for nonzero polynomials {lean}`U`,
+{lean}`V` of the same degree, then $`W = 0`: otherwise the left side has even degree and the right
+side odd degree. -/
 private theorem eq_zero_of_C_sq_mul_mul_eq {k : ℝ} (hk₀ : k ≠ 0) {U V G : ℝ[X]} {W : ℝ}
     (hU : U ≠ 0) (hV : V ≠ 0) (hUV : U.natDegree = V.natDegree)
     (h : C (W ^ 2) * U * V = typeFactorSq k true true true * G ^ 2) : W = 0 := by
@@ -880,7 +908,7 @@ private theorem eq_zero_of_C_sq_mul_mul_eq {k : ℝ} (hk₀ : k ≠ 0) {U V G : 
     natDegree_typeFactorSq hk₀, lameTypeDegree_scd, hUV] at hdeg
   omega
 
-/-- For `k ≠ 0` and `k² < 1`, two Lamé polynomials of the same order and eigenvalue have zero
+/-- For $`k \ne 0` and $`k^2 < 1`, two Lamé polynomials of the same order and eigenvalue have zero
 Wronskian as solutions of Lamé's equation. -/
 private theorem wronskian_ofReal_lameTypeFactor_mul_eval_eq_zero {k : ℝ} (hk₀ : k ≠ 0)
     (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ} {s c d s' c' d' : Bool} {P P' : ℝ[X]}
@@ -909,11 +937,11 @@ private theorem wronskian_ofReal_lameTypeFactor_mul_eval_eq_zero {k : ℝ} (hk�
   rw [hderiv hud, hderiv hwd]
   exact_mod_cast hW0
 
-/-- **A Lamé eigenvalue has Lamé polynomials of one type only.** For `k ≠ 0` and `k² < 1`, if
-`sn^s cn^c dn^d P(sn²)` and `sn^s' cn^c' dn^d' P'(sn²)` are Lamé polynomials of the same order
-`n` with the same eigenvalue `h`, then they have the same type (Whittaker–Watson §23.47; Dassios,
-Lemma 3.3). The hypothesis `k ≠ 0` is needed: at `k = 0` the Lamé polynomials `cn = cos` and
-`sn = sin` of order `1` both have eigenvalue `1`. -/
+/-- *A Lamé eigenvalue has Lamé polynomials of one type only.* For $`k \ne 0` and $`k^2 < 1`, if
+$`sn^s cn^c dn^d P(sn^2)` and $`sn^{s'} cn^{c'} dn^{d'} P'(sn^2)` are Lamé polynomials of the same
+order {lean}`n` with the same eigenvalue {lean}`h`, then they have the same type (Whittaker–Watson
+§23.47; Dassios, Lemma 3.3). The hypothesis $`k \ne 0` is needed: at $`k = 0` the Lamé polynomials
+$`cn = \cos` and $`sn = \sin` of order $`1` both have eigenvalue $`1`. -/
 theorem IsLamePolynomial.type_eq {k : ℝ} (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n : ℕ} {h : ℝ}
     {s c d s' c' d' : Bool} {P P' : ℝ[X]} (hP : IsLamePolynomial n k h s c d P)
     (hP' : IsLamePolynomial n k h s' c' d' P') : s = s' ∧ c = c' ∧ d = d' := by
@@ -949,7 +977,7 @@ theorem IsLamePolynomial.type_eq {k : ℝ} (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) {n
   refine ⟨rfl, rfl, ?_⟩
   cases d <;> cases d' <;> simp at hn hn' ⊢ <;> omega
 
-/-- For `k ≠ 0` and `k² < 1`, Lamé polynomials of order `n` of two different types have
+/-- For $`k \ne 0` and $`k^2 < 1`, Lamé polynomials of order {lean}`n` of two different types have
 disjoint sets of eigenvalues. -/
 theorem disjoint_setOf_isLamePolynomial {k : ℝ} (hk₀ : k ≠ 0) (hk : k ^ 2 < 1) (n : ℕ)
     {s c d s' c' d' : Bool} (hne : (s, c, d) ≠ (s', c', d')) :

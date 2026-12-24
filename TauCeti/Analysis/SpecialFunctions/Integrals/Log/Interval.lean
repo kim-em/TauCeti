@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-form logarithmic interval integrals
 
-When the closed unordered interval `[[a, b]]` avoids `0`, the substitution `u = log t` evaluates
-`∫ t in a..b, (log t) ^ k / t` in closed form as
-`((log b) ^ (k + 1) - (log a) ^ (k + 1)) / (k + 1)`.
+When the closed unordered interval $`[[a, b]]` avoids $`0`, the substitution $`u = \log t` evaluates
+{forward_lean}`∫ t in a..b, (Real.log t) ^ k / t` in closed form as
+$`((\log b)^{k + 1} - (\log a)^{k + 1}) / (k + 1)`.
 
 ## Main declarations
 
-* `TauCeti.integral_log_pow_div_self`:
-  `∫ t in a..b, (log t) ^ k / t = ((log b) ^ (k + 1) - (log a) ^ (k + 1)) / (k + 1)` when
-  `0 ∉ [[a, b]]`.
-* `TauCeti.integral_log_div_add_pow_div` evaluates the shifted integrand
-  `(Real.log (x / t) + a)^k / t` by the same substitution with an affine change of variable.
-* `TauCeti.integral_log_sq_add_sq`: for every `c`, the antiderivative
-  `x * log (c ^ 2 + x ^ 2) - 2 * x + 2 * c * arctan (x / c)` evaluates
-  `∫ x in a..b, log (c ^ 2 + x ^ 2)` over every interval.
+* {forward}`TauCeti.integral_log_pow_div_self`:
+  {forward_lean}`∫ t in a..b, (Real.log t) ^ k / t = ((Real.log b) ^ (k + 1) - (Real.log a) ^ (k + 1)) / (k + 1)`
+  when $`0 \notin [[a, b]]`.
+* {forward}`TauCeti.integral_log_div_add_pow_div` evaluates the shifted integrand
+  {forward_lean}`(Real.log (x / t) + a)^k / t` by the same substitution with an affine change of
+  variable.
+* {forward}`TauCeti.integral_log_sq_add_sq`: for every $`c`, the antiderivative
+  $`x \cdot \log(c^2 + x^2) - 2 \cdot x + 2 \cdot c \cdot \operatorname{arctan}(x / c)` evaluates
+  {forward_lean}`∫ x in a..b, Real.log (c ^ 2 + x ^ 2)` over every interval.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- When the interval `[[a, b]]` avoids `0`, the interval integral
-`∫ t in a..b, (log t) ^ k / t` evaluates to `((log b) ^ (k + 1) - (log a) ^ (k + 1)) / (k + 1)`. -/
+/-- When the interval $`[[a, b]]` avoids $`0`, the interval integral
+{forward_lean}`∫ t in a..b, (Real.log t) ^ k / t` evaluates to
+$`((\log b)^{k + 1} - (\log a)^{k + 1}) / (k + 1)`. -/
 theorem integral_log_pow_div_self (k : ℕ) {a b : ℝ} (h : (0 : ℝ) ∉ Set.uIcc a b) :
     ∫ t : ℝ in a..b, Real.log t ^ k / t =
       (Real.log b ^ (k + 1) - Real.log a ^ (k + 1)) / (k + 1 : ℝ) := by
@@ -43,9 +48,10 @@ theorem integral_log_pow_div_self (k : ℕ) {a b : ℝ} (h : (0 : ℝ) ∉ Set.u
       (continuousOn_inv₀.mono fun t ht ↦ hne t ht) (continuous_pow k)).trans
       (integral_pow (a := Real.log a) (b := Real.log b) k)
 
-/-- For nonzero `x` and an interval `[[u, v]]` avoiding zero, the integral of
-`(Real.log (x / t) + a)^k / t` is the difference of the shifted logarithmic powers at the
-endpoints, divided by `k + 1`. The substitution is `s = Real.log x - Real.log t + a`. -/
+/-- For nonzero {lean}`x` and an interval $`[[u, v]]` avoiding zero, the integral of
+{forward_lean}`(Real.log (x / t) + a)^k / t` is the difference of the shifted logarithmic powers at
+the endpoints, divided by $`k + 1`. The substitution is
+{forward_lean}`s = Real.log x - Real.log t + a`. -/
 theorem integral_log_div_add_pow_div (k : ℕ) {x a u v : ℝ} (hx : x ≠ 0)
     (h : (0 : ℝ) ∉ Set.uIcc u v) :
     (∫ t in u..v, (Real.log (x / t) + a) ^ k / t) =
@@ -66,9 +72,9 @@ theorem integral_log_div_add_pow_div (k : ℕ) {x a u v : ℝ} (hx : x ≠ 0)
       simp only [intervalIntegral.integral_neg, integral_pow, neg_sub, sub_div, ← Nat.cast_succ, s,
         Real.log_div hx (hne u Set.left_mem_uIcc), Real.log_div hx (hne v Set.right_mem_uIcc)]
 
-/-- The integral of `log (c ^ 2 + x ^ 2)` over any interval is the increment of
-`x * log (c ^ 2 + x ^ 2) - 2 * x + 2 * c * arctan (x / c)`. For `c = 0` the arctangent term
-vanishes and this is twice `integral_log`. -/
+/-- The integral of $`\log (c^2 + x^2)` over any interval is the increment of
+$`x \cdot \log(c^2 + x^2) - 2 \cdot x + 2 \cdot c \cdot \operatorname{arctan}(x / c)`. For $`c = 0`
+the arctangent term vanishes and this is twice {name}`integral_log`. -/
 theorem integral_log_sq_add_sq {a b c : ℝ} :
     ∫ x in a..b, Real.log (c ^ 2 + x ^ 2) =
       b * Real.log (c ^ 2 + b ^ 2) - 2 * b + 2 * c * Real.arctan (b / c) -

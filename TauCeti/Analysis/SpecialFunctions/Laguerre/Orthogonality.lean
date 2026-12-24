@@ -10,52 +10,59 @@ public import TauCeti.RingTheory.Polynomial.Laguerre.Basic
 import Mathlib.Algebra.Group.ForwardDiff
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.RingTheory.Polynomial.Laguerre.Recurrence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonality relation of the Laguerre polynomials
 
-For real `α > -1` the generalized Laguerre polynomials `Lₙ^{(α)} = Polynomial.laguerre α n` are
-orthogonal for the weight `x ^ α * exp (-x)` on `(0, ∞)`, that is, against the Laguerre measure
-`Polynomial.laguerreMeasure α` (DLMF 18.2.1 with Table 18.3.1):
+For real $`\alpha > -1` the generalized Laguerre polynomials $`L_n^{(\alpha)}` =
+{forward_lean}`Polynomial.laguerre α n` are orthogonal for the weight $`x^{\alpha} \cdot \exp (-x)`
+on $`(0, \infty)`, that is, against the Laguerre measure
+{forward_lean}`Polynomial.laguerreMeasure α` (DLMF 18.2.1 with Table 18.3.1):
 
-`∫ Lₘ^{(α)}(x) Lₙ^{(α)}(x) x ^ α e^{-x} dx = δₘₙ Γ(n + α + 1) / n!`.
+$`\int L_m^{(\alpha)}(x) L_n^{(\alpha)}(x) x^{\alpha} e^{-x} \, dx = \delta_{mn} \Gamma(n + \alpha + 1) / n!`.
 
 This is the relation that makes the normalized Laguerre polynomials an orthonormal family of
-`L²(laguerreMeasure α)`; with the exact degree `Polynomial.degree_laguerre` and the finite
-exponential moments `Polynomial.integrable_exp_mul_abs_laguerreMeasure` it is what the polynomial
-completeness theorem needs to make them a Hilbert basis.
+$`L^2(\operatorname{laguerreMeasure}(\alpha))`; with the exact degree
+{name}`Polynomial.degree_laguerre` and the finite exponential moments
+{name}`Polynomial.integrable_exp_mul_abs_laguerreMeasure` it is what the polynomial completeness
+theorem needs to make them a Hilbert basis.
 
-The proof computes the integral of `Lₙ^{(α)}` against every polynomial of degree at most `n`.
-Expanding `Lₙ^{(α)}` in monomials and integrating each against the measure, whose moments are
-`Γ(k + α + 1)`, gives for every `j`
+The proof computes the integral of $`L_n^{(\alpha)}` against every polynomial of degree at most
+$`n`. Expanding $`L_n^{(\alpha)}` in monomials and integrating each against the measure, whose
+moments are $`\Gamma(k + \alpha + 1)`, gives for every $`j`
 
-`∫ x ^ j Lₙ^{(α)}(x) x ^ α e^{-x} dx = Γ(n + α + 1) / n! * ∑ₖ (-1)ᵏ (n choose k) (α + 1 + k)ⱼ`,
+$`\int x^j L_n^{(\alpha)}(x) x^{\alpha} e^{-x} \, dx = \Gamma(n + \alpha + 1) / n! \cdot \sum_k (-1)^k \binom{n}{k} (\alpha + 1 + k)_j`,
 
-because `(α + k + 1)_{n-k} Γ(α + k + 1) = Γ(n + α + 1)` and `Γ(j + k + α + 1) = (α + k + 1)ⱼ Γ(α +
-k + 1)`. The alternating binomial sum is `(-1)ⁿ` times the `n`-th forward difference at `α + 1` of
-the rising factorial `t ↦ (t)ⱼ`, a polynomial of degree `j` with leading coefficient `1`, so it
-vanishes for `j < n` and equals `(-1)ⁿ n!` for `j = n`. Hence `Lₙ^{(α)}` is orthogonal to every
-polynomial of lower degree, and the integral of `Lₙ^{(α)}` against a polynomial `q` of degree at
-most `n` is `(-1)ⁿ Γ(n + α + 1)` times the coefficient of `Xⁿ` in `q`. At `q = Lₙ^{(α)}`, whose
-coefficient of `Xⁿ` is `(-1)ⁿ / n!`, this is the norm `Γ(n + α + 1) / n!`.
+because $`(\alpha + k + 1)_{n-k} \Gamma(\alpha + k + 1) = \Gamma(n + \alpha + 1)` and
+$`\Gamma(j + k + \alpha + 1) = (\alpha + k + 1)_j \Gamma(\alpha + k + 1)`. The alternating binomial
+sum is $`(-1)^n` times the $`n`-th forward difference at $`\alpha + 1` of the rising factorial
+$`t \mapsto (t)_j`, a polynomial of degree $`j` with leading coefficient $`1`, so it vanishes for
+$`j < n` and equals $`(-1)^n n!` for $`j = n`. Hence $`L_n^{(\alpha)}` is orthogonal to every
+polynomial of lower degree, and the integral of $`L_n^{(\alpha)}` against a polynomial $`q` of
+degree at most $`n` is $`(-1)^n \Gamma(n + \alpha + 1)` times the coefficient of $`X^n` in $`q`. At
+$`q = L_n^{(\alpha)}`, whose coefficient of $`X^n` is $`(-1)^n / n!`, this is the norm
+$`\Gamma(n + \alpha + 1) / n!`.
 
 ## Main statements
 
-* `Polynomial.integral_eval_mul_laguerre_laguerreMeasure`: for `q` of degree at most `n`,
-  `∫ q Lₙ^{(α)} = (-1)ⁿ Γ(n + α + 1) q.coeff n`.
-* `Polynomial.integral_eval_mul_laguerre_laguerreMeasure_of_degree_lt`: `Lₙ^{(α)}` is orthogonal
-  to every polynomial of degree less than `n`.
-* `Polynomial.integral_laguerre_mul_laguerre_laguerreMeasure`: the orthogonality relation
-  `∫ Lₘ^{(α)} Lₙ^{(α)} = if m = n then Γ(n + α + 1) / n! else 0`.
-* `Polynomial.integral_id_mul_laguerre_mul_laguerre_laguerreMeasure`: the first moment
-  `∫ x (Lₙ^{(α)})² = (2n + α + 1) Γ(n + α + 1) / n!`.
+* {forward}`Polynomial.integral_eval_mul_laguerre_laguerreMeasure`: for $`q` of degree at most $`n`,
+  $`\int q L_n^{(\alpha)} = (-1)^n \Gamma(n + \alpha + 1) \operatorname{coeff}(q, n)`.
+* {forward}`Polynomial.integral_eval_mul_laguerre_laguerreMeasure_of_degree_lt`: $`L_n^{(\alpha)}`
+  is orthogonal to every polynomial of degree less than $`n`.
+* {forward}`Polynomial.integral_laguerre_mul_laguerre_laguerreMeasure`: the orthogonality relation
+  $`\int L_m^{(\alpha)} L_n^{(\alpha)} = \text{if } m = n \text{ then } \Gamma(n + \alpha + 1) / n! \text{ else } 0`.
+* {forward}`Polynomial.integral_id_mul_laguerre_mul_laguerre_laguerreMeasure`: the first moment
+  $`\int x (L_n^{(\alpha)})^2 = (2n + \alpha + 1) \Gamma(n + \alpha + 1) / n!`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov>, 18.2.1 and
-  Table 18.3.1 (the weight and the norms `hₙ`), 18.5.12 (the explicit sum), 18.9.13 (the
-  contiguous relation in `α`).
-* G. Szegő, *Orthogonal Polynomials*, Ch. V, §5.1.
+* DLMF, _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov`, 18.2.1 and
+  Table 18.3.1 (the weight and the norms $`h_n`), 18.5.12 (the explicit sum), 18.9.13 (the
+  contiguous relation in $`\alpha`).
+* G. Szegő, _Orthogonal Polynomials_, Ch. V, §5.1.
 -/
 
 public section
@@ -66,9 +73,10 @@ namespace Polynomial
 
 variable {α : ℝ}
 
-/-- One term of the monomial expansion of `∫ x ^ j Lₙ^{(α)}(x) dμ`: the coefficient of `Xᵏ` in
-`Lₙ^{(α)}` times the moment `Γ(j + k + α + 1)` is a multiple of `Γ(n + α + 1) / n!`, written in
-the shape of the summands of `fwdDiff_iter_eq_sum_shift`. -/
+/-- One term of the monomial expansion of $`\int x^j L_n^{(\alpha)}(x) \, d\mu`: the coefficient of
+$`X^k` in $`L_n^{(\alpha)}` times the moment $`\Gamma(j + k + \alpha + 1)` is a multiple of
+$`\Gamma(n + \alpha + 1) / n!`, written in the shape of the summands of
+{name}`fwdDiff_iter_eq_sum_shift`. -/
 private theorem coeff_laguerre_mul_Gamma (hα : -1 < α) (j : ℕ) {n k : ℕ} (hk : k ≤ n) :
     (laguerre α n).coeff k * Gamma ((j + k : ℕ) + α + 1) =
       (-1) ^ n * (Gamma (n + α + 1) / n.factorial) *
@@ -100,8 +108,9 @@ private theorem coeff_laguerre_mul_Gamma (hα : -1 < α) (j : ℕ) {n k : ℕ} (
   field_simp
   linear_combination (-((ascPochhammer ℝ j).eval s * (ascPochhammer ℝ d).eval s)) * hsign
 
-/-- The integral of `x ^ j Lₙ^{(α)}(x)` against the Laguerre measure is `(-1)ⁿ Γ(n + α + 1) / n!`
-times the `n`-th forward difference at `α + 1` of the rising factorial `t ↦ (t)ⱼ`. -/
+/-- The integral of $`x^j L_n^{(\alpha)}(x)` against the Laguerre measure is
+$`(-1)^n \Gamma(n + \alpha + 1) / n!` times the {lean}`n`-th forward difference at $`\alpha + 1` of
+the rising factorial $`t \mapsto (t)_j`. -/
 private theorem integral_pow_mul_laguerre_laguerreMeasure (hα : -1 < α) (j n : ℕ) :
     ∫ x, x ^ j * (laguerre α n).eval x ∂laguerreMeasure α =
       (-1) ^ n * (Gamma (n + α + 1) / n.factorial) *
@@ -118,8 +127,8 @@ private theorem integral_pow_mul_laguerre_laguerreMeasure (hα : -1 < α) (j n :
   rw [integral_const_mul, integral_pow_laguerreMeasure (hint _),
     coeff_laguerre_mul_Gamma hα j (Nat.lt_succ_iff.1 (Finset.mem_range.1 hk))]
 
-/-- The integral of `x ^ j Lₙ^{(α)}(x)` against the Laguerre measure for `j ≤ n`: it vanishes for
-`j < n` and is `(-1)ⁿ Γ(n + α + 1)` for `j = n`. -/
+/-- The integral of $`x^j L_n^{(\alpha)}(x)` against the Laguerre measure for $`j \le n`: it
+vanishes for $`j < n` and is $`(-1)^n \Gamma(n + \alpha + 1)` for $`j = n`. -/
 private theorem integral_pow_mul_laguerre_laguerreMeasure_of_le (hα : -1 < α) {j n : ℕ}
     (hj : j ≤ n) :
     ∫ x, x ^ j * (laguerre α n).eval x ∂laguerreMeasure α =
@@ -136,9 +145,10 @@ private theorem integral_pow_mul_laguerre_laguerreMeasure_of_le (hα : -1 < α) 
       (by rw [ascPochhammer_natDegree]; omega)]
     simp
 
-/-- **Integrals of polynomials against a Laguerre polynomial.** For real `α > -1` and a real
-polynomial `q` of degree at most `n`, the integral of `q Lₙ^{(α)}` against the Laguerre measure is
-`(-1)ⁿ Γ(n + α + 1)` times the coefficient of `Xⁿ` in `q`. -/
+/-- *Integrals of polynomials against a Laguerre polynomial.* For real $`\alpha > -1` and a real
+polynomial {lean}`q` of degree at most {lean}`n`, the integral of $`q L_n^{(\alpha)}` against the
+Laguerre measure is $`(-1)^n \Gamma(n + \alpha + 1)` times the coefficient of $`X^n` in {lean}`q`.
+-/
 theorem integral_eval_mul_laguerre_laguerreMeasure (hα : -1 < α) {q : ℝ[X]} {n : ℕ}
     (hq : q.natDegree ≤ n) :
     ∫ x, q.eval x * (laguerre α n).eval x ∂laguerreMeasure α =
@@ -157,18 +167,18 @@ theorem integral_eval_mul_laguerre_laguerreMeasure (hα : -1 < α) {q : ℝ[X]} 
   rw [integral_pow_mul_laguerre_laguerreMeasure_of_le hα
     (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)), ite_eq_right hin, mul_zero]
 
-/-- For real `α > -1`, the Laguerre polynomial `Lₙ^{(α)}` is orthogonal, against the Laguerre
-measure, to every real polynomial of degree less than `n`. -/
+/-- For real $`\alpha > -1`, the Laguerre polynomial $`L_n^{(\alpha)}` is orthogonal, against the
+Laguerre measure, to every real polynomial of degree less than {lean}`n`. -/
 theorem integral_eval_mul_laguerre_laguerreMeasure_of_degree_lt (hα : -1 < α) {q : ℝ[X]} {n : ℕ}
     (hq : q.degree < n) :
     ∫ x, q.eval x * (laguerre α n).eval x ∂laguerreMeasure α = 0 := by
   rw [integral_eval_mul_laguerre_laguerreMeasure hα (natDegree_le_of_degree_le hq.le),
     coeff_eq_zero_of_degree_lt hq, mul_zero]
 
-/-- **The orthogonality relation of the Laguerre polynomials** (DLMF 18.2.1 with Table 18.3.1).
-For real `α > -1`,
-`∫ Lₘ^{(α)}(x) Lₙ^{(α)}(x) x ^ α e^{-x} dx = if m = n then Γ(n + α + 1) / n! else 0`
-over `(0, ∞)`. -/
+/-- *The orthogonality relation of the Laguerre polynomials* (DLMF 18.2.1 with Table 18.3.1). For
+real $`\alpha > -1`,
+$`\int L_m^{(\alpha)}(x) L_n^{(\alpha)}(x) x^{\alpha} e^{-x} \, dx = \text{if } m = n \text{ then } \Gamma(n + \alpha + 1) / n! \text{ else } 0`
+over $`(0, \infty)`. -/
 theorem integral_laguerre_mul_laguerre_laguerreMeasure (hα : -1 < α) (m n : ℕ) :
     ∫ x, (laguerre α m).eval x * (laguerre α n).eval x ∂laguerreMeasure α =
       if m = n then Gamma (n + α + 1) / n.factorial else 0 := by
@@ -186,10 +196,11 @@ theorem integral_laguerre_mul_laguerre_laguerreMeasure (hα : -1 < α) (m n : �
     rw [ite_eq_right hmn.ne', integral_eval_mul_laguerre_laguerreMeasure_of_degree_lt hα
       ((degree_laguerre_le α n).trans_lt (by exact_mod_cast hmn))]
 
-/-- **The first moment of the square of a Laguerre polynomial.** For real `α > -1`,
-`∫ x Lₙ^{(α)}(x)² x ^ α e^{-x} dx = (2n + α + 1) Γ(n + α + 1) / n!` over `(0, ∞)`. It follows
-from the orthogonality relation for the parameter `α + 1` and the contiguous relation
-`Lₙ₊₁^{(α)} = Lₙ₊₁^{(α+1)} - Lₙ^{(α+1)}` (DLMF 18.9.13). -/
+/-- *The first moment of the square of a Laguerre polynomial.* For real $`\alpha > -1`,
+$`\int x L_n^{(\alpha)}(x)^2 x^{\alpha} e^{-x} \, dx = (2n + \alpha + 1) \Gamma(n + \alpha + 1) / n!`
+over $`(0, \infty)`. It follows from the orthogonality relation for the parameter $`\alpha + 1` and
+the contiguous relation $`L_{n+1}^{(\alpha)} = L_{n+1}^{(\alpha+1)} - L_n^{(\alpha+1)}` (DLMF
+18.9.13). -/
 theorem integral_id_mul_laguerre_mul_laguerre_laguerreMeasure (hα : -1 < α) (n : ℕ) :
     ∫ x, x * ((laguerre α n).eval x * (laguerre α n).eval x) ∂laguerreMeasure α =
       (2 * n + α + 1) * Gamma (n + α + 1) / n.factorial := by

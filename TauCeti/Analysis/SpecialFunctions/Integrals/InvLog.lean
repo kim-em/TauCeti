@@ -11,53 +11,63 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.InvLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of reciprocal logarithms and their powers
 
 This file establishes continuity, interval integrability, monotonicity bounds, integration by parts,
-and explicit remainder estimates for reciprocal powers `(log t ^ k)⁻¹` and `(log t ^ n)⁻¹`, as well
-as interval integrability of `(log t)⁻¹` on `[0, 1)`, the pole-subtracted integrand
-`(log t)⁻¹ - (t - 1)⁻¹` on `[0, ∞)`, and the symmetrically folded integrand
-`(log (1 + u))⁻¹ + (log (1 - u))⁻¹` on `[0, 1]`.
+and explicit remainder estimates for reciprocal powers $`((\log t)^{k})^{-1}` and
+$`((\log t)^{n})^{-1}`, as well as interval integrability of $`(\log t)^{-1}` on $`[0, 1)`, the
+pole-subtracted integrand $`(\log t)^{-1} - (t - 1)^{-1}` on $`[0, \infty)`, and the symmetrically
+folded integrand $`(\log(1 + u))^{-1} + (\log(1 - u))^{-1}` on $`[0, 1]`.
 
 Separating these integrand and integral lemmas from
-`TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic` lets consumers of reciprocal-log integrals
-import them directly without depending on `TauCeti.Real.logIntegral`, `TauCeti.Real.li`, or
-`Real.eulerMascheroniConstant`.
+{module -checked}`TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic` lets consumers of
+reciprocal-log integrals import them directly without depending on the logarithmic integrals
+$`\operatorname{Li}` and $`\operatorname{li}` or on the Euler–Mascheroni constant.
 
 ## Main declarations
 
-* `TauCeti.Real.continuousOn_inv_log_rpow`, `TauCeti.Real.intervalIntegrable_inv_log_rpow`,
-  `TauCeti.Real.integral_inv_log_rpow_le`, `TauCeti.Real.le_integral_inv_log_rpow`,
-  `TauCeti.Real.integral_inv_log_rpow_nonneg`, `TauCeti.Real.integral_inv_log_rpow_eq_sub_add` —
-  continuity, monotonicity bounds (for `0 ≤ k` and `1 < a ≤ b`), nonnegativity (for
-  `1 < a ≤ b`), and integration by parts for reciprocal real powers `(log t ^ k)⁻¹` with
-  `a, b > 1`.
-* `TauCeti.Real.integral_inv_log_rpow_le_sqrt_add`,
-  `TauCeti.Real.integral_inv_log_rpow_lt_div_add`,
-  `TauCeti.Real.integral_inv_log_pow_le_sqrt_add`,
-  `TauCeti.Real.integral_inv_log_pow_lt_div_add`,
-  `TauCeti.Real.isBigO_integral_inv_log_pow` — explicit upper bounds for
-  `∫ t in 2..x, (log t ^ k)⁻¹` and the `O(x / log x ^ n)` remainder estimate for natural
-  exponents `n : ℕ`.
-* `TauCeti.Real.continuousOn_inv_log_pow`, `TauCeti.Real.intervalIntegrable_inv_log_pow`,
-  `TauCeti.Real.integral_inv_log_pow_le`, `TauCeti.Real.le_integral_inv_log_pow`,
-  `TauCeti.Real.integral_inv_log_pow_nonneg`, `TauCeti.Real.integral_inv_log_pow_eq_sub_add` —
+* {forward}`TauCeti.Real.continuousOn_inv_log_rpow`,
+  {forward}`TauCeti.Real.intervalIntegrable_inv_log_rpow`,
+  {forward}`TauCeti.Real.integral_inv_log_rpow_le`,
+  {forward}`TauCeti.Real.le_integral_inv_log_rpow`,
+  {forward}`TauCeti.Real.integral_inv_log_rpow_nonneg`,
+  {forward}`TauCeti.Real.integral_inv_log_rpow_eq_sub_add` —
+  continuity, monotonicity bounds (for $`0 \le k` and $`1 < a \le b`), nonnegativity (for
+  $`1 < a \le b`), and integration by parts for reciprocal real powers $`((\log t)^{k})^{-1}` with
+  $`a, b > 1`.
+* {forward}`TauCeti.Real.integral_inv_log_rpow_le_sqrt_add`,
+  {forward}`TauCeti.Real.integral_inv_log_rpow_lt_div_add`,
+  {forward}`TauCeti.Real.integral_inv_log_pow_le_sqrt_add`,
+  {forward}`TauCeti.Real.integral_inv_log_pow_lt_div_add`,
+  {forward}`TauCeti.Real.isBigO_integral_inv_log_pow` — explicit upper bounds for
+  $`\int_2^x ((\log t)^{k})^{-1}\,dt` and the $`O(x / (\log x)^{n})` remainder estimate for natural
+  exponents $`n \in \mathbb{N}`.
+* {forward}`TauCeti.Real.continuousOn_inv_log_pow`,
+  {forward}`TauCeti.Real.intervalIntegrable_inv_log_pow`,
+  {forward}`TauCeti.Real.integral_inv_log_pow_le`,
+  {forward}`TauCeti.Real.le_integral_inv_log_pow`,
+  {forward}`TauCeti.Real.integral_inv_log_pow_nonneg`,
+  {forward}`TauCeti.Real.integral_inv_log_pow_eq_sub_add` —
   natural-exponent specializations.
-* `TauCeti.Real.intervalIntegrable_inv_log_of_lt_one` — interval integrability of `(log t)⁻¹` on
-  `[0, 1)`.
-* `TauCeti.Real.intervalIntegrable_inv_log_sub_inv_sub_one`,
-  `TauCeti.Real.intervalIntegrable_inv_log_one_add_sub_inv`,
-  `TauCeti.Real.intervalIntegrable_inv_log_one_sub_add_inv`,
-  `TauCeti.Real.intervalIntegrable_inv_log_one_add_add_inv_log_one_sub` — interval integrability
-  of the pole-subtracted and symmetrically folded integrands.
+* {forward}`TauCeti.Real.intervalIntegrable_inv_log_of_lt_one` — interval integrability of
+  $`(\log t)^{-1}` on $`[0, 1)`.
+* {forward}`TauCeti.Real.intervalIntegrable_inv_log_sub_inv_sub_one`,
+  {forward}`TauCeti.Real.intervalIntegrable_inv_log_one_add_sub_inv`,
+  {forward}`TauCeti.Real.intervalIntegrable_inv_log_one_sub_add_inv`,
+  {forward}`TauCeti.Real.intervalIntegrable_inv_log_one_add_add_inv_log_one_sub` — interval
+  integrability of the pole-subtracted and symmetrically folded integrands.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, Chapters 7 and 18.
+* H. Davenport, _Multiplicative Number Theory_, Chapters 7 and 18.
 * The integration-by-parts recurrence is adapted from the Ramanujan estimates in the
-  [PrimeNumberTheoremAnd project](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/dc6e36e/PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean).
+  [PrimeNumberTheoremAnd
+  project](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/dc6e36e/PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean).
 -/
 
 public section
@@ -69,7 +79,7 @@ namespace TauCeti.Real
 
 /-! ### Reciprocal real powers of the logarithm -/
 
-/-- Reciprocal real powers of `log` are continuous on `(1, ∞)`. -/
+/-- Reciprocal real powers of {name}`log` are continuous on $`(1, \infty)`. -/
 theorem continuousOn_inv_log_rpow (k : ℝ) :
     ContinuousOn (fun t : ℝ ↦ (log t ^ k)⁻¹) (Ioi 1) := by
   have hlog : ContinuousOn log (Ioi 1) :=
@@ -78,7 +88,8 @@ theorem continuousOn_inv_log_rpow (k : ℝ) :
     hlog.rpow_const fun t ht ↦ Or.inl (log_pos ht).ne'
   exact hrpow.inv₀ fun t ht ↦ (rpow_pos_of_pos (log_pos ht) k).ne'
 
-/-- Reciprocal real powers of `log` are interval integrable on any interval to the right of `1`. -/
+/-- Reciprocal real powers of {name}`log` are interval integrable on any interval to the right of
+$`1`. -/
 theorem intervalIntegrable_inv_log_rpow (k : ℝ) {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     IntervalIntegrable (fun t : ℝ ↦ (log t ^ k)⁻¹) volume a b := by
   refine ((continuousOn_inv_log_rpow k).mono fun t ht ↦ ?_).intervalIntegrable
@@ -86,7 +97,8 @@ theorem intervalIntegrable_inv_log_rpow (k : ℝ) {a b : ℝ} (ha : 1 < a) (hb :
   · exact ha.trans_le ht.1
   · exact hb.trans_le ht.1
 
-/-- Monotonicity upper bound `∫ t in a..b, (log t ^ k)⁻¹ ≤ (b - a) / log a ^ k` for `k ≥ 0`. -/
+/-- Monotonicity upper bound {lean}`∫ t in a..b, (log t ^ k)⁻¹ ≤ (b - a) / log a ^ k` for
+$`k \ge 0`. -/
 theorem integral_inv_log_rpow_le {k : ℝ} (hk : 0 ≤ k) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     ∫ t in a..b, (log t ^ k)⁻¹ ≤ (b - a) / log a ^ k := by
   have hla : 0 < log a := log_pos ha
@@ -97,7 +109,8 @@ theorem integral_inv_log_rpow_le {k : ℝ} (hk : 0 ≤ k) {a b : ℝ} (ha : 1 < 
         (rpow_le_rpow hla.le (log_le_log (by linarith) ht.1) hk)
   simpa [smul_eq_mul, div_eq_mul_inv] using hmono
 
-/-- Monotonicity lower bound `(b - a) / log b ^ k ≤ ∫ t in a..b, (log t ^ k)⁻¹` for `k ≥ 0`. -/
+/-- Monotonicity lower bound {lean}`(b - a) / log b ^ k ≤ ∫ t in a..b, (log t ^ k)⁻¹` for
+$`k \ge 0`. -/
 theorem le_integral_inv_log_rpow {k : ℝ} (hk : 0 ≤ k) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     (b - a) / log b ^ k ≤ ∫ t in a..b, (log t ^ k)⁻¹ := by
   have hb : 1 < b := ha.trans_le hab
@@ -109,14 +122,14 @@ theorem le_integral_inv_log_rpow {k : ℝ} (hk : 0 ≤ k) {a b : ℝ} (ha : 1 < 
         (rpow_le_rpow hlt.le (log_le_log (zero_lt_one.trans (ha.trans_le ht.1)) ht.2) hk)
   simpa [smul_eq_mul, div_eq_mul_inv] using hmono
 
-/-- The integrand `(log t ^ k)⁻¹` is nonnegative to the right of `1`, so its integral is. -/
+/-- The integrand $`(\log t^k)^{-1}` is nonnegative to the right of $`1`, so its integral is. -/
 theorem integral_inv_log_rpow_nonneg (k : ℝ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     0 ≤ ∫ t in a..b, (log t ^ k)⁻¹ :=
   intervalIntegral.integral_nonneg hab fun _ ht ↦
     inv_nonneg.mpr (rpow_pos_of_pos (log_pos (ha.trans_le ht.1)) k).le
 
-/-- Integration by parts for `∫ t in a..b, (log t ^ k)⁻¹` with any real exponent `k` and
-endpoints `a, b > 1`. -/
+/-- Integration by parts for {lean}`∫ t in a..b, (log t ^ k)⁻¹` with any real exponent {lean}`k` and
+endpoints $`a, b > 1`. -/
 theorem integral_inv_log_rpow_eq_sub_add (k : ℝ) {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     (∫ t in a..b, (log t ^ k)⁻¹) =
       b / log b ^ k - a / log a ^ k + k * ∫ t in a..b, (log t ^ (k + 1))⁻¹ := by
@@ -132,8 +145,8 @@ theorem integral_inv_log_rpow_eq_sub_add (k : ℝ) {a b : ℝ} (ha : 1 < a) (hb 
     intervalIntegral.integral_const_mul] at hFTC
   exact sub_eq_iff_eq_add.mp hFTC
 
-/-- Explicit upper bound `∫ t in 2..x, (log t ^ k)⁻¹ ≤ √x / log 2 ^ k + 2 ^ k * x / log x ^ k`
-for every real `k ≥ 0` and `x ≥ 2`. -/
+/-- Explicit upper bound {lean}`∫ t in 2..x, (log t ^ k)⁻¹ ≤ √x / log 2 ^ k + 2 ^ k * x / log x ^ k`
+for every real $`k \ge 0` and $`x \ge 2`. -/
 theorem integral_inv_log_rpow_le_sqrt_add {k : ℝ} (hk : 0 ≤ k) {x : ℝ} (hx : 2 ≤ x) :
     (∫ t in (2 : ℝ)..x, (log t ^ k)⁻¹) ≤
       √x / log 2 ^ k + 2 ^ k * x / log x ^ k := by
@@ -179,9 +192,9 @@ theorem integral_inv_log_rpow_le_sqrt_add {k : ℝ} (hk : 0 ≤ k) {x : ℝ} (hx
     linarith
 
 /-- Explicit strict upper bound
-`∫ t in 2..x, (log t ^ k)⁻¹ <`
-`x / log x ^ k + k * (√x / log 2 ^ (k + 1) + 2 ^ (k + 1) * x / log x ^ (k + 1))`
-for every real `k ≥ 0` and `x ≥ 2`. -/
+{lean}`∫ t in (2 : ℝ)..x, (log t ^ k)⁻¹` $`<`
+{lean}`x / log x ^ k + k * (√x / log 2 ^ (k + 1) + 2 ^ (k + 1) * x / log x ^ (k + 1))`
+for every real $`k \ge 0` and $`x \ge 2`. -/
 theorem integral_inv_log_rpow_lt_div_add {k : ℝ} (hk : 0 ≤ k) {x : ℝ} (hx : 2 ≤ x) :
     (∫ t in (2 : ℝ)..x, (log t ^ k)⁻¹) <
       x / log x ^ k +
@@ -191,8 +204,8 @@ theorem integral_inv_log_rpow_lt_div_add {k : ℝ} (hk : 0 ≤ k) {x : ℝ} (hx 
   have hrem := integral_inv_log_rpow_le_sqrt_add (k := k + 1) (by linarith) hx
   linarith [mul_le_mul_of_nonneg_left hrem hk]
 
-/-- Explicit upper bound `∫ t in 2..x, (log t ^ n)⁻¹ ≤ √x / log 2 ^ n + 2 ^ n * x / log x ^ n`
-for every `n : ℕ` and `x ≥ 2`. -/
+/-- Explicit upper bound {lean}`∫ t in 2..x, (log t ^ n)⁻¹ ≤ √x / log 2 ^ n + 2 ^ n * x / log x ^ n`
+for every $`n : \mathbb{N}` and $`x \ge 2`. -/
 theorem integral_inv_log_pow_le_sqrt_add (n : ℕ) {x : ℝ} (hx : 2 ≤ x) :
     (∫ t in (2 : ℝ)..x, (log t ^ n)⁻¹) ≤
       √x / log 2 ^ n + 2 ^ n * x / log x ^ n := by
@@ -200,9 +213,9 @@ theorem integral_inv_log_pow_le_sqrt_add (n : ℕ) {x : ℝ} (hx : 2 ≤ x) :
     integral_inv_log_rpow_le_sqrt_add (k := (n : ℝ)) (Nat.cast_nonneg n) hx
 
 /-- Explicit strict upper bound
-`∫ t in 2..x, (log t ^ n)⁻¹ <`
-`x / log x ^ n + n * (√x / log 2 ^ (n + 1) + 2 ^ (n + 1) * x / log x ^ (n + 1))`
-for every `n : ℕ` and `x ≥ 2`. -/
+{lean}`∫ t in (2 : ℝ)..x, (log t ^ n)⁻¹` $`<`
+{lean}`x / log x ^ n + n * (√x / log 2 ^ (n + 1) + 2 ^ (n + 1) * x / log x ^ (n + 1))`
+for every $`n : \mathbb{N}` and $`x \ge 2`. -/
 theorem integral_inv_log_pow_lt_div_add (n : ℕ) {x : ℝ} (hx : 2 ≤ x) :
     (∫ t in (2 : ℝ)..x, (log t ^ n)⁻¹) <
       x / log x ^ n +
@@ -212,7 +225,7 @@ theorem integral_inv_log_pow_lt_div_add (n : ℕ) {x : ℝ} (hx : 2 ≤ x) :
 
 /-! ### Ordinary, pole-subtracted, and symmetric reciprocal-log integrability -/
 
-/-- `(log t)⁻¹` is interval integrable on any interval contained in `[0, 1)`. -/
+/-- $`(\log t)^{-1}` is interval integrable on any interval contained in $`[0, 1)`. -/
 theorem intervalIntegrable_inv_log_of_lt_one {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1)
     (hb0 : 0 ≤ b) (hb1 : b < 1) :
     IntervalIntegrable (fun t : ℝ ↦ (log t)⁻¹) volume a b := by
@@ -223,8 +236,8 @@ theorem intervalIntegrable_inv_log_of_lt_one {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : 
   · exact continuousAt_inv_log_zero.continuousWithinAt
   · exact ((continuousAt_log htpos.ne').inv₀ (log_neg htpos ht1).ne).continuousWithinAt
 
-/-- The regularized integrand `(log t)⁻¹ - (t - 1)⁻¹` is interval integrable on any interval in
-`[0, ∞)`. -/
+/-- The regularized integrand $`(\log t)^{-1} - (t - 1)^{-1}` is interval integrable on any interval
+in $`[0, \infty)`. -/
 theorem intervalIntegrable_inv_log_sub_inv_sub_one {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     IntervalIntegrable (fun t : ℝ ↦ (log t)⁻¹ - (t - 1)⁻¹) volume a b := by
   have hg_int : IntervalIntegrable
@@ -235,8 +248,8 @@ theorem intervalIntegrable_inv_log_sub_inv_sub_one {a b : ℝ} (ha : 0 ≤ a) (h
   filter_upwards [ae_restrict_of_ae (volume.ae_ne (1 : ℝ))] with t ht1
   exact Function.update_of_ne ht1 _ _
 
-/-- The right-shifted regularized integrand `(log (1 + u))⁻¹ - u⁻¹` is interval integrable on
-`[0, 1]`. -/
+/-- The right-shifted regularized integrand $`(\log (1 + u))^{-1} - u^{-1}` is interval integrable
+on $`[0, 1]`. -/
 theorem intervalIntegrable_inv_log_one_add_sub_inv :
     IntervalIntegrable (fun u : ℝ ↦ (log (1 + u))⁻¹ - u⁻¹) volume 0 1 := by
   have h := (intervalIntegrable_inv_log_sub_inv_sub_one (a := 1) (b := 2)
@@ -249,8 +262,8 @@ theorem intervalIntegrable_inv_log_one_add_sub_inv :
   rw [hfun, sub_self, h21] at h
   exact h
 
-/-- The left-shifted regularized integrand `(log (1 - u))⁻¹ + u⁻¹` is interval integrable on
-`[0, 1]`. -/
+/-- The left-shifted regularized integrand $`(\log (1 - u))^{-1} + u^{-1}` is interval integrable on
+$`[0, 1]`. -/
 theorem intervalIntegrable_inv_log_one_sub_add_inv :
     IntervalIntegrable (fun u : ℝ ↦ (log (1 - u))⁻¹ + u⁻¹) volume 0 1 := by
   have h := ((intervalIntegrable_inv_log_sub_inv_sub_one (a := 0) (b := 1)
@@ -262,8 +275,8 @@ theorem intervalIntegrable_inv_log_one_sub_add_inv :
   rw [hfun, sub_self, sub_zero] at h
   exact h
 
-/-- The symmetric integrand `(log (1 + u))⁻¹ + (log (1 - u))⁻¹` is interval integrable on
-`[0, 1]`. -/
+/-- The symmetric integrand $`(\log (1 + u))^{-1} + (\log (1 - u))^{-1}` is interval integrable on
+$`[0, 1]`. -/
 theorem intervalIntegrable_inv_log_one_add_add_inv_log_one_sub :
     IntervalIntegrable (fun u : ℝ ↦ (log (1 + u))⁻¹ + (log (1 - u))⁻¹) volume 0 1 := by
   convert intervalIntegrable_inv_log_one_add_sub_inv.add
@@ -273,46 +286,46 @@ theorem intervalIntegrable_inv_log_one_add_add_inv_log_one_sub :
 
 /-! ### Reciprocal natural powers of the logarithm -/
 
-/-- Reciprocal powers of the logarithm are continuous to the right of its zero `t = 1`. -/
+/-- Reciprocal powers of the logarithm are continuous to the right of its zero $`t = 1`. -/
 theorem continuousOn_inv_log_pow (n : ℕ) :
     ContinuousOn (fun t : ℝ ↦ (Real.log t ^ n)⁻¹) (Ioi 1) := by
   simpa only [Real.rpow_natCast] using continuousOn_inv_log_rpow (n : ℝ)
 
 /-- Reciprocal powers of the logarithm are interval integrable on any interval to the right
-of `1`. -/
+of $`1`. -/
 theorem intervalIntegrable_inv_log_pow (n : ℕ) {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     IntervalIntegrable (fun t : ℝ ↦ (Real.log t ^ n)⁻¹) volume a b := by
   simpa only [Real.rpow_natCast] using intervalIntegrable_inv_log_rpow (n : ℝ) ha hb
 
-/-- Monotonicity of the logarithm bounds `∫ t in a..b, (log t ^ n)⁻¹` above by the value of the
-integrand at the left endpoint. -/
+/-- Monotonicity of the logarithm bounds {lean}`∫ t in a..b, (log t ^ n)⁻¹` above by the value of
+the integrand at the left endpoint. -/
 theorem integral_inv_log_pow_le (n : ℕ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     ∫ t in a..b, (Real.log t ^ n)⁻¹ ≤ (b - a) / Real.log a ^ n := by
   simpa only [Real.rpow_natCast] using
     integral_inv_log_rpow_le (Nat.cast_nonneg n) ha hab
 
-/-- Monotonicity of the logarithm bounds `∫ t in a..b, (log t ^ n)⁻¹` below by the value of the
-integrand at the right endpoint. -/
+/-- Monotonicity of the logarithm bounds {lean}`∫ t in a..b, (log t ^ n)⁻¹` below by the value of
+the integrand at the right endpoint. -/
 theorem le_integral_inv_log_pow (n : ℕ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     (b - a) / Real.log b ^ n ≤ ∫ t in a..b, (Real.log t ^ n)⁻¹ := by
   simpa only [Real.rpow_natCast] using
     le_integral_inv_log_rpow (Nat.cast_nonneg n) ha hab
 
-/-- The integrand `(log t ^ n)⁻¹` is nonnegative to the right of `1`, so its integral is. -/
+/-- The integrand $`(\log t^n)^{-1}` is nonnegative to the right of $`1`, so its integral is. -/
 theorem integral_inv_log_pow_nonneg (n : ℕ) {a b : ℝ} (ha : 1 < a) (hab : a ≤ b) :
     0 ≤ ∫ t in a..b, (Real.log t ^ n)⁻¹ := by
   simpa only [Real.rpow_natCast] using integral_inv_log_rpow_nonneg (n : ℝ) ha hab
 
 /-- Integration by parts for reciprocal powers of the logarithm. Both endpoints lie to the
-right of `1`; the signed interval integral allows either order of the endpoints. -/
+right of $`1`; the signed interval integral allows either order of the endpoints. -/
 theorem integral_inv_log_pow_eq_sub_add (n : ℕ) {a b : ℝ} (ha : 1 < a) (hb : 1 < b) :
     (∫ t in a..b, (Real.log t ^ n)⁻¹) = b / Real.log b ^ n - a / Real.log a ^ n +
       (n : ℝ) * ∫ t in a..b, (Real.log t ^ (n + 1))⁻¹ := by
   simpa only [Real.rpow_natCast, ← Nat.cast_add_one] using
     integral_inv_log_rpow_eq_sub_add (n : ℝ) ha hb
 
-/-- The remainder integral `∫ t in 2..x, (log t ^ n)⁻¹` is `O(x / log x ^ n)` for every
-`n : ℕ`. -/
+/-- The remainder integral {forward_lean}`∫ t in 2..x, (log t ^ n)⁻¹` is $`O(x / \log x^n)` for
+every $`n : \mathbb{N}`. -/
 theorem isBigO_integral_inv_log_pow (n : ℕ) :
     (fun x : ℝ ↦ ∫ t in (2 : ℝ)..x, (log t ^ n)⁻¹) =O[atTop]
       fun x : ℝ ↦ x / log x ^ n := by

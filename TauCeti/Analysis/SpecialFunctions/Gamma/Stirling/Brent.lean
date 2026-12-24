@@ -12,17 +12,25 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.LogConvex
 import TauCeti.NumberTheory.Bernoulli.Values
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brent's bound for the Stirling remainder
 
-In the closed right half-plane away from zero, `norm_stirlingSeriesRemainder_succ_le_of_re_nonneg`
-bounds the norm of the remainder after the `n`-th term by `√π Γ(n + 1/2) / Γ(n)` times the norm of
-that term. The strict bounds `norm_stirlingSeriesRemainder_succ_lt_of_re_nonneg` and
-`norm_stirlingSeriesRemainder_lt_of_re_nonneg` compare the remainder norm to the same term norm
-with factors `√(πn)` after the `n`-th term and `1 + √(πn)` before it, respectively.
-The estimate uses `stirlingSeriesRemainder_succ_eq_neg_integral`,
-`abs_bernoulliFun_even_fract_le` and `integral_one_add_sq_div_rpow`.
+In the closed right half-plane away from zero,
+{forward (full := TauCeti.norm_stirlingSeriesRemainder_succ_le_of_re_nonneg)}`norm_stirlingSeriesRemainder_succ_le_of_re_nonneg`
+bounds the norm of the remainder after the $`n`-th term by $`\sqrt{\pi} \Gamma(n + 1/2) / \Gamma(n)`
+times the norm of that term. The strict bounds
+{forward (full := TauCeti.norm_stirlingSeriesRemainder_succ_lt_of_re_nonneg)}`norm_stirlingSeriesRemainder_succ_lt_of_re_nonneg`
+and
+{forward (full := TauCeti.norm_stirlingSeriesRemainder_lt_of_re_nonneg)}`norm_stirlingSeriesRemainder_lt_of_re_nonneg`
+compare the remainder norm to the same term norm with factors $`\sqrt{\pi n}` after the $`n`-th term
+and $`1 + \sqrt{\pi n}` before it, respectively. The estimate uses
+{name (full := TauCeti.stirlingSeriesRemainder_succ_eq_neg_integral)}`stirlingSeriesRemainder_succ_eq_neg_integral`,
+{name (full := TauCeti.abs_bernoulliFun_even_fract_le)}`abs_bernoulliFun_even_fract_le` and
+{name (full := TauCeti.integral_one_add_sq_div_rpow)}`integral_one_add_sq_div_rpow`.
 
 ## References
 
@@ -36,7 +44,7 @@ open Complex MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti
 
-/-- Brent's bound for the remainder after the `n`-th Stirling term in the closed right
+/-- Brent's bound for the remainder after the {lean}`n`-th Stirling term in the closed right
 half-plane, away from zero. -/
 theorem norm_stirlingSeriesRemainder_succ_le_of_re_nonneg {n : ℕ} (hn : 1 ≤ n) {z : ℂ}
     (hz : 0 ≤ z.re) (hz₀ : z ≠ 0) :
@@ -89,7 +97,7 @@ theorem norm_stirlingSeriesRemainder_succ_le_of_re_nonneg {n : ℕ} (hn : 1 ≤ 
   exact norm_integral_le_of_norm_le (hK.const_mul C).restrict
     ((ae_restrict_iff' measurableSet_Ioi).mpr (.of_forall hpoint))
 
-/-- Brent's strict square-root bound for the remainder after the `n`-th Stirling term
+/-- Brent's strict square-root bound for the remainder after the {lean}`n`-th Stirling term
 in the closed right half-plane, away from zero. -/
 theorem norm_stirlingSeriesRemainder_succ_lt_of_re_nonneg {n : ℕ} (hn : 1 ≤ n) {z : ℂ}
     (hz : 0 ≤ z.re) (hz₀ : z ≠ 0) :
@@ -112,7 +120,7 @@ theorem norm_stirlingSeriesRemainder_succ_lt_of_re_nonneg {n : ℕ} (hn : 1 ≤ 
   exact (norm_stirlingSeriesRemainder_succ_le_of_re_nonneg hn hz hz₀).trans_lt
     (mul_lt_mul_of_pos_right hcoef hterm)
 
-/-- Brent's strict square-root bound for the remainder before the `n`-th Stirling term
+/-- Brent's strict square-root bound for the remainder before the {lean}`n`-th Stirling term
 in the closed right half-plane, away from zero. -/
 theorem norm_stirlingSeriesRemainder_lt_of_re_nonneg {n : ℕ} (hn : 1 ≤ n) {z : ℂ}
     (hz : 0 ≤ z.re) (hz₀ : z ≠ 0) :

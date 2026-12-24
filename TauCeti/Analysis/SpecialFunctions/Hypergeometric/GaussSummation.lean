@@ -12,40 +12,49 @@ import Mathlib.Analysis.Complex.AbelLimit
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.CircleOfConvergence
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss's summation theorem
 
-For `Re(c − a − b) > 0` the Gauss hypergeometric series converges absolutely at `z = 1`, and its
-sum is given by Gauss's summation theorem (DLMF 15.4.20):
+For $`\operatorname{Re}(c - a - b) > 0` the Gauss hypergeometric series converges absolutely at
+$`z = 1`, and its sum is given by Gauss's summation theorem (DLMF 15.4.20):
 
-`₂F₁(a, b; c; 1) = Γ(c) Γ(c − a − b) / (Γ(c − a) Γ(c − b))`  for `c ∉ {0, −1, −2, …}`,
+$`{}_2F_1(a, b; c; 1) = \Gamma(c) \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))` for
+$`c \notin \{0, -1, -2, \ldots\}`,
 
-or, in regularized form, `𝐅(a, b; c; 1) = Γ(c − a − b) / (Γ(c − a) Γ(c − b))` for every `c`.
+or, in regularized form,
+$`\mathbf{F}(a, b; c; 1) = \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))` for every $`c`.
 
-The value of `𝐅(a, b; c; z)` as `z → 1` inside the unit disk is
-`Complex.tendsto_regularizedGaussHGFun_nhdsWithin_ball_one`, proved from Euler's integral. The
-regularized series converges absolutely at `z = 1`
-(`Complex.summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos`), so by Abel's limit
-theorem its sum at `1` is the limit of its values as `z → 1⁻`, which is this limit.
+The value of $`\mathbf{F}(a, b; c; z)` as $`z \to 1` inside the unit disk is
+{name}`Complex.tendsto_regularizedGaussHGFun_nhdsWithin_ball_one`, proved from Euler's integral. The
+regularized series converges absolutely at $`z = 1`
+({name}`Complex.summable_norm_coeff_regularizedGaussHGFunSeries_mul_pow_of_re_pos`), so by Abel's
+limit theorem its sum at $`1` is the limit of its values as $`z \to 1^-`, which is this limit.
 
 ## Main results
 
-* `Complex.hasSum_coeff_regularizedGaussHGFunSeries_one`: the coefficients
-  `(a)ₙ (b)ₙ / (n! Γ(c + n))` of `𝐅(a, b; c; ·)` sum to `Γ(c − a − b) / (Γ(c − a) Γ(c − b))`, for
-  every `c`.
-* `Complex.regularizedGaussHGFun_one`: DLMF 15.4.20 for `𝐅(a, b; c; 1)`, for every `c`.
-* `Complex.ordinaryHypergeometric_one`: DLMF 15.4.20 for `₂F₁(a, b; c; 1)`.
-* `Complex.tendsto_ordinaryHypergeometric_nhdsWithin_ball_one`: `₂F₁(a, b; c; z)` tends to that
-  value as `z → 1` within the open unit disk.
+* {forward}`Complex.hasSum_coeff_regularizedGaussHGFunSeries_one`: the coefficients
+  $`(a)_n (b)_n / (n! \Gamma(c + n))` of $`\mathbf{F}(a, b; c; \cdot)` sum to
+  $`\Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))`, for every $`c`.
+* {forward}`Complex.regularizedGaussHGFun_one`: DLMF 15.4.20 for $`\mathbf{F}(a, b; c; 1)`, for
+  every $`c`.
+* {forward}`Complex.ordinaryHypergeometric_one`: DLMF 15.4.20 for $`{}_2F_1(a, b; c; 1)`.
+* {forward}`Complex.tendsto_ordinaryHypergeometric_nhdsWithin_ball_one`: $`{}_2F_1(a, b; c; z)`
+  tends to that value as $`z \to 1` within the open unit disk.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 15.4.20, <https://dlmf.nist.gov/15.4.E20>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Theorem 2.2.2.
+* NIST Digital Library of Mathematical Functions, 15.4.20, {url}`https://dlmf.nist.gov/15.4.E20`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Theorem 2.2.2.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Hypergeometric/Boundary.lean` and `DLMF/Hypergeometric/EulerIntegral.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files
+[DLMF/Hypergeometric/Boundary.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/Boundary.lean)
+and
+[DLMF/Hypergeometric/EulerIntegral.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/EulerIntegral.lean).
 -/
 
 public section
@@ -55,9 +64,10 @@ open scoped Topology
 
 namespace Complex
 
-/-- **Gauss's summation theorem for the regularized coefficients** (DLMF 15.4.20). When
-`Re(c − a − b) > 0`, the coefficients `(a)ₙ (b)ₙ / (n! Γ(c + n))` of `𝐅(a, b; c; ·)` sum to
-`Γ(c − a − b) / (Γ(c − a) Γ(c − b))`, for every `c`, including the poles of `Γ`. -/
+/-- *Gauss's summation theorem for the regularized coefficients* (DLMF 15.4.20). When
+$`\operatorname{Re}(c - a - b) > 0`, the coefficients $`(a)_n (b)_n / (n! \Gamma(c + n))` of
+$`\mathbf{F}(a, b; c; \cdot)` sum to $`\Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))`, for every
+{lean}`c`, including the poles of $`\Gamma`. -/
 theorem hasSum_coeff_regularizedGaussHGFunSeries_one {a b c : ℂ} (h : 0 < (c - a - b).re) :
     HasSum (fun n => (regularizedGaussHGFunSeries a b c).coeff n)
       (Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))) := by
@@ -77,15 +87,18 @@ theorem hasSum_coeff_regularizedGaussHGFunSeries_one {a b c : ℂ} (h : 0 < (c -
   rw [← tendsto_nhds_unique hA hlim]
   exact hs.hasSum
 
-/-- **Gauss's summation theorem, regularized form** (DLMF 15.4.20). When `Re(c − a − b) > 0`,
-`𝐅(a, b; c; 1) = Γ(c − a − b) / (Γ(c − a) Γ(c − b))`, for every `c`. -/
+/-- *Gauss's summation theorem, regularized form* (DLMF 15.4.20). When
+$`\operatorname{Re}(c - a - b) > 0`,
+$`\mathbf{F}(a, b; c; 1) = \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))`, for every {lean}`c`.
+-/
 theorem regularizedGaussHGFun_one {a b c : ℂ} (h : 0 < (c - a - b).re) :
     regularizedGaussHGFun a b c 1 = Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b)) := by
   simpa [regularizedGaussHGFun_eq_tsum_coeff_mul_pow] using
     (hasSum_coeff_regularizedGaussHGFunSeries_one h).tsum_eq
 
-/-- **Gauss's summation theorem** (DLMF 15.4.20). When `c ∉ {0, −1, −2, …}` and
-`Re(c − a − b) > 0`, `₂F₁(a, b; c; 1) = Γ(c) Γ(c − a − b) / (Γ(c − a) Γ(c − b))`. -/
+/-- *Gauss's summation theorem* (DLMF 15.4.20). When $`c \notin \{0, -1, -2, \ldots\}` and
+$`\operatorname{Re}(c - a - b) > 0`,
+$`{}_2F_1(a, b; c; 1) = \Gamma(c) \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))`. -/
 theorem ordinaryHypergeometric_one {a b c : ℂ} (hc : ∀ k : ℕ, c ≠ -k)
     (h : 0 < (c - a - b).re) :
     ordinaryHypergeometric a b c (1 : ℂ) =
@@ -93,9 +106,10 @@ theorem ordinaryHypergeometric_one {a b c : ℂ} (hc : ∀ k : ℕ, c ≠ -k)
   rw [mul_div_assoc, ← regularizedGaussHGFun_one h, ← ordinaryHypergeometric_div_Gamma_eq hc,
     mul_div_cancel₀ _ (Gamma_ne_zero hc)]
 
-/-- **Gauss's summation theorem as a limit** (DLMF 15.4.20). When `c ∉ {0, −1, −2, …}` and
-`Re(c − a − b) > 0`, `₂F₁(a, b; c; z)` tends to `Γ(c) Γ(c − a − b) / (Γ(c − a) Γ(c − b))` as
-`z → 1` within the open unit disk. -/
+/-- *Gauss's summation theorem as a limit* (DLMF 15.4.20). When $`c \notin \{0, -1, -2, \ldots\}`
+and $`\operatorname{Re}(c - a - b) > 0`, $`{}_2F_1(a, b; c; z)` tends to
+$`\Gamma(c) \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))` as $`z \to 1` within the open unit
+disk. -/
 theorem tendsto_ordinaryHypergeometric_nhdsWithin_ball_one {a b c : ℂ} (hc : ∀ k : ℕ, c ≠ -k)
     (h : 0 < (c - a - b).re) :
     Tendsto (ordinaryHypergeometric a b c) (𝓝[Metric.ball 0 1] 1)

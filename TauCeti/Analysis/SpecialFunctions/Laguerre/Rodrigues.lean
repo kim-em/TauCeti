@@ -11,51 +11,60 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.RingTheory.Polynomial.Laguerre.Recurrence
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rodrigues formula for the Laguerre polynomials
 
-The generalized Laguerre polynomials `Lₙ^{(α)} = Polynomial.laguerre α n` with a real parameter
-`α` are given on the half-line `(0, ∞)` by the Rodrigues formula (DLMF 18.5.5 with Table 18.5.1)
+The generalized Laguerre polynomials $`L_n^{(\alpha)}` =
+{forward_lean}`Polynomial.laguerre (α : ℝ) (n : ℕ)` with a real parameter $`\alpha` are given on the
+half-line $`(0, \infty)` by the Rodrigues formula (DLMF 18.5.5 with Table 18.5.1)
 
-`Lₙ^{(α)}(x) = x ^ (-α) * exp x / n! * dⁿ/dxⁿ (exp (-x) * x ^ (n + α))`.
+$`L_n^{(\alpha)}(x) = x^{-\alpha} \cdot \exp x / n! \cdot d^n/dx^n(\exp(-x) \cdot x^{n + \alpha})`.
 
-For a general real `α` the function `x ^ (n + α)` is not a polynomial (it is one only when `n + α`
-is a natural number), so the formula is stated for real functions, with `Real.rpow` powers, which
-cover every real parameter `α` at once, and with the hypothesis `0 < x`; it is not an identity of
-polynomials.
+For a general real $`\alpha` the function $`x^{n + \alpha}` is not a polynomial (it is one only when
+$`n + \alpha` is a natural number), so the formula is stated for real functions, with
+{name}`Real.rpow` powers, which cover every real parameter $`\alpha` at once, and with the
+hypothesis $`0 < x`; it is not an identity of polynomials.
 
-The formula follows from a formula for every derivative of `exp (-t) * t ^ β`: for every real `β`
-and every `t` with `t ≠ 0` or `j ≤ β`,
+The formula follows from a formula for every derivative of $`\exp (-t) \cdot t^{\beta}`: for every
+real $`\beta` and every $`t` with $`t \ne 0` or $`j \le \beta`,
 
-`dʲ/dtʲ (exp (-t) * t ^ β) = j! * (exp (-t) * t ^ (β - j)) * L_j^{(β - j)}(t)`.
+$`d^j/dt^j(\exp(-t) \cdot t^{\beta}) = j! \cdot (\exp(-t) \cdot t^{\beta - j}) \cdot L_j^{(\beta - j)}(t)`.
 
-This identity holds away from the origin, and at the origin when `j ≤ β`. Setting `β = n + α`,
-`j = n` gives `dⁿ/dtⁿ (exp (-t) * t ^ (n + α)) = n! * (exp (-t) * t ^ α) * Lₙ^{(α)}(t)`, and the
-Rodrigues formula is this identity restricted to `t > 0` (where `t ^ α ≠ 0` and `t ^ (-α)` is its
-inverse) and rearranged by cancelling the weight `exp (-t) * t ^ α`. It does not hold at `t = 0`
-for every `α`, since `0 ^ (-α) = 0` for `Real.rpow` when `α ≠ 0`.
+This identity holds away from the origin, and at the origin when $`j \le \beta`. Setting
+$`\beta = n + \alpha`, $`j = n` gives
+$`d^n/dt^n(\exp(-t) \cdot t^{n + \alpha}) = n! \cdot (\exp(-t) \cdot t^{\alpha}) \cdot L_n^{(\alpha)}(t)`,
+and the Rodrigues formula is this identity restricted to $`t > 0` (where $`t^{\alpha} \ne 0` and
+$`t^{-\alpha}` is its inverse) and rearranged by cancelling the weight
+$`\exp (-t) \cdot t^{\alpha}`. It does not hold at $`t = 0` for every $`\alpha`, since
+$`0^{-\alpha} = 0` for {name}`Real.rpow` when $`\alpha \ne 0`.
 
-The derivative formula is proved by induction on `j`; the inductive step is the raising relation
-`Polynomial.X_mul_derivative_laguerre_add_one`. The derivatives of order `j < n` of
-`exp (-t) * t ^ (n + α)` are the boundary terms of the integration by parts that proves the
-Laguerre orthogonality relation, so the general formula is stated for every `j`.
+The derivative formula is proved by induction on $`j`; the inductive step is the raising relation
+{name}`Polynomial.X_mul_derivative_laguerre_add_one`. The derivatives of order $`j < n` of
+$`\exp (-t) \cdot t^{n + \alpha}` are the boundary terms of the integration by parts that proves the
+Laguerre orthogonality relation, so the general formula is stated for every $`j`.
 
 ## Main statements
 
-* `Polynomial.hasDerivAt_iteratedDeriv_exp_neg_mul_rpow`: for `t ≠ 0` or `j + 1 ≤ β`, the function
-  `iteratedDeriv j (fun s => exp (-s) * s ^ β)` has at `t` the derivative
-  `(j + 1)! * (exp (-t) * t ^ (β - (j + 1))) * L_{j+1}^{(β - (j + 1))}(t)`.
-* `Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre`: for `t ≠ 0` or `j ≤ β`, the
-  `j`-th derivative of `exp (-t) * t ^ β` at `t`, as `j! * (exp (-t) * t ^ (β - j))` times the
-  value of `L_j^{(β - j)}` at `t`.
-* `Polynomial.laguerre_rodrigues`: the Rodrigues formula, for `0 < x` and every real `α`.
+* {forward}`Polynomial.hasDerivAt_iteratedDeriv_exp_neg_mul_rpow`: for $`t \ne 0` or
+  $`j + 1 \le \beta`, the function
+  {forward_lean}`iteratedDeriv j (fun s : ℝ => Real.exp (-s) * s ^ (β : ℝ))` has at $`t` the
+  derivative
+  $`(j + 1)! \cdot (\exp (-t) \cdot t^{\beta - (j + 1)}) \cdot L_{j+1}^{(\beta - (j + 1))}(t)`.
+* {forward}`Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre`: for $`t \ne 0` or
+  $`j \le \beta`, the $`j`-th derivative of $`\exp (-t) \cdot t^{\beta}` at $`t`, as
+  $`j! \cdot (\exp (-t) \cdot t^{\beta - j})` times the value of $`L_j^{(\beta - j)}` at $`t`.
+* {forward}`Polynomial.laguerre_rodrigues`: the Rodrigues formula, for $`0 < x` and every real
+  $`\alpha`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov>, 18.5.5 with
+* DLMF, _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov`, 18.5.5 with
   Table 18.5.1.
-* G. Szegő, *Orthogonal Polynomials*, Ch. V, (5.1.5).
+* G. Szegő, _Orthogonal Polynomials_, Ch. V, (5.1.5).
 -/
 
 public section
@@ -64,9 +73,9 @@ namespace Polynomial
 
 open Real
 
-/-- One step of the derivative formula: at every `t ≠ 0`, and at `t = 0` when `0 ≤ γ`,
-differentiating `exp (-t) * t ^ (γ + 1) * L_j^{(γ + 1)}(t)` lowers the parameter and raises the
-index. -/
+/-- One step of the derivative formula: at every $`t \ne 0`, and at $`t = 0` when $`0 \le \gamma`,
+differentiating $`\exp (-t) \cdot t^{\gamma + 1} \cdot L_j^{(\gamma + 1)}(t)` lowers the parameter
+and raises the index. -/
 private theorem hasDerivAt_exp_neg_mul_rpow_mul_laguerre (γ : ℝ) (j : ℕ) {t : ℝ}
     (ht : t ≠ 0 ∨ 0 ≤ γ) :
     HasDerivAt (fun s : ℝ => exp (-s) * s ^ (γ + 1) * (laguerre (γ + 1) j).eval s)
@@ -87,9 +96,10 @@ private theorem hasDerivAt_exp_neg_mul_rpow_mul_laguerre (γ : ℝ) (j : ℕ) {t
   rw [hpow]
   linear_combination (exp (-t) * t ^ γ) * h
 
-/-- The inductive step of the derivative formula: if the `j`-th derivative of
-`exp (-t) * t ^ β` is given by the formula at every `s` with `s ≠ 0` or `j ≤ β`, then for `t ≠ 0`
-(or `j + 1 ≤ β`) it has at `t` the derivative given by the formula of order `j + 1`. -/
+/-- The inductive step of the derivative formula: if the {lean}`j`-th derivative of
+{lean}`exp (-t) * t ^ β` is given by the formula at every $`s` with $`s \ne 0` or $`j \le \beta`,
+then for $`t \ne 0` (or $`j + 1 \le \beta`) it has at {lean}`t` the derivative given by the formula
+of order $`j + 1`. -/
 private theorem hasDerivAt_iteratedDeriv_exp_neg_mul_rpow_of_eq (β : ℝ) (j : ℕ)
     (hj : ∀ s : ℝ, s ≠ 0 ∨ (j : ℝ) ≤ β → iteratedDeriv j (fun s : ℝ => exp (-s) * s ^ β) s =
       j.factorial * (exp (-s) * s ^ (β - j)) * (laguerre (β - j) j).eval s)
@@ -114,12 +124,13 @@ private theorem hasDerivAt_iteratedDeriv_exp_neg_mul_rpow_of_eq (β : ℝ) (j : 
   push_cast
   ring
 
-/-- The derivatives of `exp (-t) * t ^ β`: for real `β` and `t ≠ 0` (or `j ≤ β`, where the
-origin is allowed),
-`dʲ/dtʲ (exp (-t) * t ^ β) = j! * (exp (-t) * t ^ (β - j)) * L_j^{(β - j)}(t)`.
-At `β = n + α`, `j = n` it reads
-`dⁿ/dtⁿ (exp (-t) * t ^ (n + α)) = n! * (exp (-t) * t ^ α) * Lₙ^{(α)}(t)`, which rearranges to the
-Rodrigues formula `Polynomial.laguerre_rodrigues` only for `t > 0`. -/
+/-- The derivatives of {lean}`exp (-t) * t ^ β`: for real {lean}`β` and $`t \ne 0` (or
+$`j \le \beta`, where the origin is allowed),
+$`d^j/dt^j(\exp(-t) \cdot t^{\beta}) = j! \cdot (\exp(-t) \cdot t^{\beta - j}) \cdot L_j^{(\beta - j)}(t)`.
+At $`\beta = n + \alpha`, $`j = n` it reads
+$`d^n/dt^n(\exp(-t) \cdot t^{n + \alpha}) = n! \cdot (\exp(-t) \cdot t^{\alpha}) \cdot L_n^{(\alpha)}(t)`,
+which rearranges to the Rodrigues formula {forward}`Polynomial.laguerre_rodrigues` only for
+$`t > 0`. -/
 theorem iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre (β : ℝ) (j : ℕ) {t : ℝ}
     (ht : t ≠ 0 ∨ (j : ℝ) ≤ β) :
     iteratedDeriv j (fun s : ℝ => exp (-s) * s ^ β) t =
@@ -130,12 +141,12 @@ theorem iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre (β : ℝ) (j : ℕ)
     rw [iteratedDeriv_succ,
       (hasDerivAt_iteratedDeriv_exp_neg_mul_rpow_of_eq β j (fun _ hs => ih hs) ht).deriv]
 
-/-- The derivative of the `j`-th derivative of `exp (-t) * t ^ β`: for real `β` and `t ≠ 0` (or
-`j + 1 ≤ β`, where the origin is allowed),
-`iteratedDeriv j (fun s => exp (-s) * s ^ β)` has at `t` the derivative
-`(j + 1)! * (exp (-t) * t ^ (β - (j + 1))) * L_{j+1}^{(β - (j + 1))}(t)`. It supplies the
-derivatives of the boundary terms `dʲ/dtʲ (exp (-t) * t ^ (n + α))`, `j < n`, in the integration by
-parts behind the Laguerre orthogonality relation. -/
+/-- The derivative of the {lean}`j`-th derivative of {lean}`exp (-t) * t ^ β`: for real {lean}`β`
+and $`t \ne 0` (or $`j + 1 \le \beta`, where the origin is allowed),
+{lean}`iteratedDeriv j (fun s => exp (-s) * s ^ β)` has at {lean}`t` the derivative
+$`(j + 1)! \cdot (\exp (-t) \cdot t^{\beta - (j + 1)}) \cdot L_{j+1}^{(\beta - (j + 1))}(t)`. It
+supplies the derivatives of the boundary terms $`d^j/dt^j(\exp(-t) \cdot t^{n + \alpha})`, $`j < n`,
+in the integration by parts behind the Laguerre orthogonality relation. -/
 theorem hasDerivAt_iteratedDeriv_exp_neg_mul_rpow (β : ℝ) (j : ℕ) {t : ℝ}
     (ht : t ≠ 0 ∨ ((j + 1 : ℕ) : ℝ) ≤ β) :
     HasDerivAt (iteratedDeriv j (fun s : ℝ => exp (-s) * s ^ β))
@@ -144,12 +155,13 @@ theorem hasDerivAt_iteratedDeriv_exp_neg_mul_rpow (β : ℝ) (j : ℕ) {t : ℝ}
   hasDerivAt_iteratedDeriv_exp_neg_mul_rpow_of_eq β j
     (fun _ hs => iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre β j hs) ht
 
-/-- The **Rodrigues formula** for the generalized Laguerre polynomials (DLMF 18.5.5 with
-Table 18.5.1), as an identity of real functions on `(0, ∞)`:
-`Lₙ^{(α)}(x) = x ^ (-α) * exp x / n! * dⁿ/dxⁿ (exp (-x) * x ^ (n + α))`. It is the
-case `β = n + α`, `j = n` of `Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre` for
-`x > 0`, after multiplying by `x ^ (-α) * exp x` to cancel the weight; the hypothesis `0 < x` is
-needed (at `x = 0`, `α = 1`, `n = 0` the left side is `1` and the right side is `0`). -/
+/-- The *Rodrigues formula* for the generalized Laguerre polynomials (DLMF 18.5.5 with Table
+18.5.1), as an identity of real functions on $`(0, \infty)`:
+$`L_n^{(\alpha)}(x) = x^{-\alpha} \cdot \exp x / n! \cdot d^n/dx^n(\exp(-x) \cdot x^{n + \alpha})`.
+It is the case $`\beta = n + \alpha`, $`j = n` of
+{name}`Polynomial.iteratedDeriv_exp_neg_mul_rpow_eq_mul_eval_laguerre` for $`x > 0`, after
+multiplying by {lean}`x ^ (-α) * exp x` to cancel the weight; the hypothesis $`0 < x` is needed (at
+$`x = 0`, $`\alpha = 1`, $`n = 0` the left side is $`1` and the right side is $`0`). -/
 theorem laguerre_rodrigues (α : ℝ) (n : ℕ) {x : ℝ} (hx : 0 < x) :
     (laguerre α n).eval x =
       x ^ (-α) * exp x / n.factorial *

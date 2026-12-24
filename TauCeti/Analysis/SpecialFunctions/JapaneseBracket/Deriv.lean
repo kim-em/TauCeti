@@ -11,84 +11,91 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of powers of the Japanese bracket
 
-On a real inner product space `E`, write `⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)` for the Japanese bracket.
-For every real `r` and every `k`, the `k`-th derivative of `⟨x⟩ ^ (2r) = (1 + ‖x‖ ^ 2) ^ r` decays
-like the bracket power of order `2r - k`:
+On a real inner product space $`E`, write $`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}` for the
+Japanese bracket. For every real $`r` and every $`k`, the $`k`-th derivative of
+$`\langle x\rangle^{2r} = (1 + \|x\|^2)^r` decays like the bracket power of order $`2r - k`:
 
-`‖D^k (1 + ‖x‖ ^ 2) ^ r‖ ≤ C (1 + ‖x‖ ^ 2) ^ (r - k / 2)`.
+$`\|D^k (1 + \|x\|^2)^r\| \le C (1 + \|x\|^2)^{r - k / 2}`.
 
-Each derivative gains one power of `⟨x⟩⁻¹`; this is the statement that `⟨x⟩ ^ (2r)` is a symbol of
-order `2r` in Hörmander's sense. The same holds for `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r`, of order `2r + 1`.
-For `r ≤ 0`, and for `r ≤ -1 / 2` in the case of `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r`, these symbols have
-nonpositive order. Those are the estimates that make the symbols of the Bessel potentials of
-nonpositive order, and of first derivatives composed with the Bessel potential of order `-1`,
-multipliers of Mihlin type, and so bounded on `Lᵖ` for `1 < p < ∞`.
+Each derivative gains one power of $`\langle x\rangle^{-1}`; this is the statement that
+$`\langle x\rangle^{2r}` is a symbol of order $`2r` in Hörmander's sense. The same holds for
+$`\langle x, v\rangle (1 + \|x\|^2)^r`, of order $`2r + 1`. For $`r \le 0`, and for $`r \le -1 / 2`
+in the case of $`\langle x, v\rangle (1 + \|x\|^2)^r`, these symbols have nonpositive order. Those
+are the estimates that make the symbols of the Bessel potentials of nonpositive order, and of first
+derivatives composed with the Bessel potential of order $`-1`, multipliers of Mihlin type, and so
+bounded on $`L^p` for $`1 < p < \infty`.
 
-The derivative of `(1 + ‖x‖ ^ 2) ^ r` is `(1 + ‖x‖ ^ 2) ^ (r - 1)` times the linear map
-`2r ⟪x, ·⟫`, and a `C^k` function times a continuous linear map gains half a power of
-`1 + ‖x‖ ^ 2` in its derivative bounds
-(`ContinuousLinearMap.norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow`). The bounds follow
-by induction on `k`. Rescaling the argument by `c ≠ 0` changes `1 + ‖x‖ ^ 2` by at most a constant
-factor, so `(1 + ‖c x‖ ^ 2) ^ r` satisfies the same bounds.
+The derivative of $`(1 + \|x\|^2)^r` is $`(1 + \|x\|^2)^{r - 1}` times the linear map
+$`2r \langle x, \cdot\rangle`, and a $`C^k` function times a continuous linear map gains half a
+power of $`1 + \|x\|^2` in its derivative bounds
+({forward}`ContinuousLinearMap.norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow`). The bounds follow
+by induction on $`k`. Rescaling the argument by $`c \ne 0` changes $`1 + \|x\|^2` by at most a
+constant factor, so $`(1 + \|c x\|^2)^r` satisfies the same bounds.
 
 ## Main declarations
 
-* `TauCeti.exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le`: the derivative bounds for
-  `(1 + ‖x‖ ^ 2) ^ r`.
-* `TauCeti.contDiff_one_add_norm_sq_rpow`, `TauCeti.contDiff_ofReal_one_add_norm_sq_rpow`: the
-  bracket power `(1 + ‖x‖ ^ 2) ^ r` and its complex version are smooth.
-* `TauCeti.iteratedFDeriv_two_one_add_norm_sq_rpow_apply`: the second derivative of
-  `(1 + ‖x‖ ^ 2) ^ r`, explicitly.
-* `TauCeti.iteratedFDeriv_two_one_add_norm_sq_rpow_zero_ne_zero`: for `r ≠ 0`, that second
-  derivative does not vanish at the origin.
-* `TauCeti.norm_sq_add_sq_rpow_eq_rpow_mul_one_add_norm_smul_sq_rpow`,
-  `TauCeti.iteratedFDeriv_norm_sq_add_sq_rpow_half`: for `ε > 0`, the power
-  `(‖x‖ ^ 2 + ε ^ 2) ^ (r / 2)` is `ε ^ r` times a dilate of the bracket power, and its `k`-th
-  derivative is `ε ^ (r - k)` times the corresponding dilate.
-* `TauCeti.exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`: the bounds for the
-  complex Bessel weight `(1 + ‖x‖ ^ 2) ^ (s / 2)`, in the form of symbol estimates of order `s`.
-* `TauCeti.exists_norm_pow_mul_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`: for
-  `k + s ≤ 0`, the derivatives of `(1 + ‖x‖ ^ 2) ^ (s / 2)` stay bounded after multiplication by
-  `‖x‖ ^ k`.
-* `TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le`: the derivative bounds
-  for `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r`.
-* `TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le_of_le_neg_half`: for
-  `r ≤ -1 / 2`, `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r` has bounded derivatives of every order; at `r = -1 / 2`
-  these are the derivatives of the Japanese bracket.
-* `TauCeti.exists_norm_iteratedFDeriv_one_add_norm_add_sq_rpow_le`: the derivative bounds for the
-  translated bracket power `(1 + ‖x + y‖ ^ 2) ^ (s / 2)`, uniformly in the translation `y` up to
-  the factor `⟨y⟩ ^ (|s| + k)` from Peetre's inequality.
-* `TauCeti.exists_norm_iteratedFDeriv_cutoff_smul_le`: the derivative bounds for a `C^N` symbol
-  of order `m`, such as a bracket power, times a `C^N` cutoff `χ` localized where
-  `1 + ‖x‖ ^ 2 ≍ R ^ 2` and adapted to the scale `R`: for `k ≤ N`, the product is
-  `O(R ^ m / R ^ k)` in its `k`-th derivative, with a constant proportional to the constant in
-  the symbol estimates.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow`: finitely many symbol
-  estimates hold with a common constant.
-* `TauCeti.nonneg_of_forall_norm_le_mul_one_add_norm_sq_rpow`: the constant of a symbol estimate
-  is nonnegative.
-* `TauCeti.exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_le`: the derivative bounds for the
-  bracket power `(1 + ‖c x‖ ^ 2) ^ r` of a rescaled argument.
-* `TauCeti.exists_forall_norm_iteratedFDeriv_sqrt_add_norm_sub_sq_le`: for `b > 0`, the
-  regularized distance `√(b + ‖x - a‖ ^ 2)` has bounded derivatives of every positive order,
-  uniformly in the center `a`.
-* `TauCeti.exists_norm_iteratedFDeriv_mul_le_one_add_norm_sq_rpow`,
-  `TauCeti.exists_norm_iteratedFDeriv_pow_le_one_add_norm_sq_rpow`: symbol estimates of orders
-  `a` and `b` give estimates of order `a + b` for products and `N a` for `N`-th powers, uniformly
-  in a parameter.
-* `TauCeti.hasFDerivAt_norm_smul_sq_rpow`: the derivative of `(‖c ξ‖ ^ 2) ^ μ` away from `0`.
-* `TauCeti.hasFDerivAt_one_add_norm_smul_sq_rpow`: the derivative of `(1 + ‖c ξ‖ ^ 2) ^ r`.
-* `TauCeti.contDiff_norm_smul_sq_rpow_smul`: `(‖c ξ‖ ^ 2) ^ μ` times a smooth function vanishing
-  near `0` is smooth.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le`: the derivative bounds for
+  $`(1 + \|x\|^2)^r`.
+* {forward}`TauCeti.contDiff_one_add_norm_sq_rpow`,
+  {forward}`TauCeti.contDiff_ofReal_one_add_norm_sq_rpow`: the bracket power $`(1 + \|x\|^2)^r` and
+  its complex version are smooth.
+* {forward}`TauCeti.iteratedFDeriv_two_one_add_norm_sq_rpow_apply`: the second derivative of
+  $`(1 + \|x\|^2)^r`, explicitly.
+* {forward}`TauCeti.iteratedFDeriv_two_one_add_norm_sq_rpow_zero_ne_zero`: for $`r \ne 0`, that
+  second derivative does not vanish at the origin.
+* {forward}`TauCeti.norm_sq_add_sq_rpow_eq_rpow_mul_one_add_norm_smul_sq_rpow`,
+  {forward}`TauCeti.iteratedFDeriv_norm_sq_add_sq_rpow_half`: for $`\varepsilon > 0`, the power
+  $`(\|x\|^2 + \varepsilon^2)^{r / 2}` is $`\varepsilon^r` times a dilate of the bracket power, and
+  its $`k`-th derivative is $`\varepsilon^{r - k}` times the corresponding dilate.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`: the bounds for
+  the complex Bessel weight $`(1 + \|x\|^2)^{s / 2}`, in the form of symbol estimates of order $`s`.
+* {forward}`TauCeti.exists_norm_pow_mul_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le`:
+  for $`k + s \le 0`, the derivatives of $`(1 + \|x\|^2)^{s / 2}` stay bounded after multiplication
+  by $`\|x\|^k`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le`: the derivative
+  bounds for $`\langle x, v\rangle (1 + \|x\|^2)^r`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le_of_le_neg_half`:
+  for $`r \le -1 / 2`, $`\langle x, v\rangle (1 + \|x\|^2)^r` has bounded derivatives of every
+  order; at $`r = -1 / 2` these are the derivatives of the Japanese bracket.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_add_sq_rpow_le`: the derivative bounds
+  for the translated bracket power $`(1 + \|x + y\|^2)^{s / 2}`, uniformly in the translation $`y`
+  up to the factor $`\langle y\rangle^{|s| + k}` from Peetre's inequality.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_cutoff_smul_le`: the derivative bounds for a $`C^N`
+  symbol of order $`m`, such as a bracket power, times a $`C^N` cutoff $`\chi` localized where
+  $`1 + \|x\|^2 \asymp R^2` and adapted to the scale $`R`: for $`k \le N`, the product is
+  $`O(R^m / R^k)` in its $`k`-th derivative, with a constant proportional to the constant in the
+  symbol estimates.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow`: finitely many
+  symbol estimates hold with a common constant.
+* {forward}`TauCeti.nonneg_of_forall_norm_le_mul_one_add_norm_sq_rpow`: the constant of a symbol
+  estimate is nonnegative.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_le`: the derivative bounds
+  for the bracket power $`(1 + \|c x\|^2)^r` of a rescaled argument.
+* {forward}`TauCeti.exists_forall_norm_iteratedFDeriv_sqrt_add_norm_sub_sq_le`: for $`b > 0`, the
+  regularized distance $`\sqrt{b + \|x - a\|^2}` has bounded derivatives of every positive order,
+  uniformly in the center $`a`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_mul_le_one_add_norm_sq_rpow`,
+  {forward}`TauCeti.exists_norm_iteratedFDeriv_pow_le_one_add_norm_sq_rpow`: symbol estimates of
+  orders $`a` and $`b` give estimates of order $`a + b` for products and $`N a` for $`N`-th powers,
+  uniformly in a parameter.
+* {forward}`TauCeti.hasFDerivAt_norm_smul_sq_rpow`: the derivative of $`(\|c \xi\|^2)^{\mu}` away
+  from $`0`.
+* {forward}`TauCeti.hasFDerivAt_one_add_norm_smul_sq_rpow`: the derivative of
+  $`(1 + \|c \xi\|^2)^r`.
+* {forward}`TauCeti.contDiff_norm_smul_sq_rpow_smul`: $`(\|c \xi\|^2)^{\mu}` times a smooth function
+  vanishing near $`0` is smooth.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Section 1.3 (Bessel potentials).
-* M. Taylor, *Partial Differential Equations I*, Chapter 4, §1.
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Section 1.3 (Bessel potentials).
+* M. Taylor, _Partial Differential Equations I_, Chapter 4, §1.
 -/
 
 public section
@@ -99,8 +106,9 @@ namespace ContinuousLinearMap
 
 variable [NormedSpace ℝ E]
 
-/-- A continuous linear map grows like `(1 + ‖x‖ ^ 2) ^ (1 / 2)`, its derivative is constant, and
-its higher derivatives vanish: `‖D^j L x‖ ≤ ‖L‖ (1 + ‖x‖ ^ 2) ^ ((1 - j) / 2)` for every `j`. -/
+/-- A continuous linear map grows like $`(1 + \|x\|^2)^{1 / 2}`, its derivative is constant, and its
+higher derivatives vanish: $`\|D^j L x\| \le \|L\| (1 + \|x\|^2)^{(1 - j) / 2}` for every {lean}`j`.
+-/
 theorem norm_iteratedFDeriv_le_one_add_norm_sq_rpow (L : E →L[ℝ] G) (j : ℕ) (x : E) :
     ‖iteratedFDeriv ℝ j L x‖ ≤ ‖L‖ * (1 + ‖x‖ ^ 2) ^ ((1 - j : ℝ) / 2) := by
   rcases j with _ | _ | j
@@ -113,10 +121,12 @@ theorem norm_iteratedFDeriv_le_one_add_norm_sq_rpow (L : E →L[ℝ] G) (j : ℕ
   · rw [L.iteratedFDeriv_add_two, norm_zero]
     positivity
 
-/-- If the derivatives of order `i ≤ k` of a `C^k` scalar function `g` satisfy the bracket bounds
-`‖D^i g x‖ ≤ C i (1 + ‖x‖ ^ 2) ^ (ρ - i / 2)`, then the `k`-th derivative of `g x • L x`, for a
-continuous linear map `L`, satisfies the bracket bound of order `ρ + 1 / 2`, with the explicit
-constant `∑ i ≤ k, (k choose i) C i ‖L‖` from the Leibniz rule. -/
+/-- If the derivatives of order $`i \le k` of a $`C^k` scalar function {lean}`g` satisfy the bracket
+bounds $`\|D^i g x\| \le C i (1 + \|x\|^2)^{\rho - i / 2}`, then the {lean}`k`-th derivative of
+{lean}`g x • L x`, for a continuous linear map {lean}`L`, satisfies the bracket bound of order
+$`\rho + 1 / 2`, with the explicit constant $`\sum_{i \le k} \binom{k}{i} C(i) \|L\|` from the
+Leibniz rule.
+-/
 theorem norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow {𝕜 : Type*} [NormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] (L : E →L[ℝ] G) {g : E → 𝕜}
     {k : ℕ} (hg : ContDiff ℝ k g) {ρ : ℝ} {C : ℕ → ℝ}
@@ -146,9 +156,10 @@ theorem norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow {𝕜 : Type*} [NormedF
         rw [← hexp]
         ring
 
-/-- If the derivatives of order `i ≤ k` of a `C^k` scalar function `g` satisfy the bracket bounds
-`‖D^i g x‖ ≤ C_i (1 + ‖x‖ ^ 2) ^ (ρ - i / 2)`, then the `k`-th derivative of `g x • L x`, for a
-continuous linear map `L`, satisfies the bracket bound of order `ρ + 1 / 2`. -/
+/-- If the derivatives of order $`i \le k` of a $`C^k` scalar function {lean}`g` satisfy the bracket
+bounds $`\|D^i g x\| \le C_i (1 + \|x\|^2)^{\rho - i / 2}`, then the {lean}`k`-th derivative of
+$`g x \cdot L x`, for a continuous linear map {lean}`L`, satisfies the bracket bound of order
+$`\rho + 1 / 2`. -/
 theorem exists_norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow {𝕜 : Type*} [NormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] (L : E →L[ℝ] G) {g : E → 𝕜}
     {k : ℕ} (hg : ContDiff ℝ k g) {ρ : ℝ}
@@ -162,8 +173,8 @@ end ContinuousLinearMap
 
 namespace TauCeti
 
-/-- The constant `W` of a bound `‖f ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ r`, such as a symbol estimate, is
-nonnegative. -/
+/-- The constant {lean}`W` of a bound $`\|f \xi\| \le W (1 + \|\xi\|^2)^r`, such as a symbol
+estimate, is nonnegative. -/
 theorem nonneg_of_forall_norm_le_mul_one_add_norm_sq_rpow {F : Type*} [SeminormedAddGroup F]
     {f : E → F} {W r : ℝ}
     (h : ∀ ξ, ‖f ξ‖ ≤ W * (1 + ‖ξ‖ ^ 2) ^ r) : 0 ≤ W :=
@@ -173,13 +184,14 @@ section NormedSpace
 
 variable [NormedSpace ℝ E]
 
-/-- **Dyadic cutoffs of a symbol of order `m` are symbols at scale `R`.** Let `a > 0`, `b` and
-`B : ℕ → ℝ`. There is a constant `K ≥ 0` with the following property. Let `w` be a `C^N` function
-with the symbol estimates `‖D^i w ξ‖ ≤ W (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m` for `i ≤ N`,
-let `R > 0` and let `χ` be a `C^N` real function such that `a R ^ 2 ≤ 1 + ‖ξ‖ ^ 2 ≤ b R ^ 2` on the
-support of `χ` and `‖D^k χ‖ ≤ B k / R ^ k` for `k ≤ N`. Then
-`‖D^k (χ • w)‖ ≤ K W R ^ m / R ^ k` for `k ≤ N`: on the support of `χ` the symbol `w` behaves like
-the constant `R ^ m`. The constant `K` depends neither on `w` nor on `W`. -/
+/-- *Dyadic cutoffs of a symbol of order {lean}`m` are symbols at scale $`R`.* Let $`a > 0`,
+{lean}`b` and $`B : \mathbb{N} \to \mathbb{R}`. There is a constant $`K \ge 0` with the following
+property. Let $`w` be a $`C^N` function with the symbol estimates
+$`\|D^i w \xi\| \le W (1 + \|\xi\|^2)^{(m - i) / 2}` of order {lean}`m` for $`i \le N`, let $`R > 0`
+and let $`\chi` be a $`C^N` real function such that $`a R^2 \le 1 + \|\xi\|^2 \le b R^2` on the
+support of $`\chi` and $`\|D^k \chi\| \le B k / R^k` for $`k \le N`. Then
+$`\|D^k (\chi \cdot w)\| \le K W R^m / R^k` for $`k \le N`: on the support of $`\chi` the symbol
+$`w` behaves like the constant $`R^m`. The constant $`K` depends neither on $`w` nor on $`W`. -/
 theorem exists_norm_iteratedFDeriv_cutoff_smul_le (N : ℕ) (m : ℝ) {a b : ℝ} (ha : 0 < a)
     (B : ℕ → ℝ) :
     ∃ K, 0 ≤ K ∧ ∀ (w : E → G) (W : ℝ), ContDiff ℝ N w →
@@ -231,9 +243,9 @@ theorem exists_norm_iteratedFDeriv_cutoff_smul_le (N : ℕ) (m : ℝ) {a b : ℝ
   gcongr
   exact Finset.single_le_sum (fun k _ ↦ hS0 k) (Finset.mem_range.2 (Nat.lt_succ_of_le hk))
 
-/-- **A common constant in symbol estimates.** If the derivatives of `w` of order at most `N` have
-the symbol estimates `‖D^i w ξ‖ ≤ C_i (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)` of order `m`, then they have
-them with one constant `W` for all `i ≤ N`. -/
+/-- *A common constant in symbol estimates.* If the derivatives of {lean}`w` of order at most
+{lean}`N` have the symbol estimates $`\|D^i w \xi\| \le C_i (1 + \|\xi\|^2)^{(m - i) / 2}` of order
+{lean}`m`, then they have them with one constant $`W` for all $`i \le N`. -/
 theorem exists_forall_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow {w : E → G} {m : ℝ}
     {N : ℕ}
     (hwm : ∀ i ≤ N, ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ i w ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m - i) / 2)) :
@@ -244,12 +256,12 @@ theorem exists_forall_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow {w : E →
   exact (le_max_left _ _).trans (Finset.single_le_sum (f := fun i ↦ max (C i) 0)
     (fun _ _ ↦ le_max_right _ _) (Finset.mem_range.2 (Nat.lt_succ_of_le hi)))
 
-/-- **Symbol estimates for products, uniformly in a parameter.** If the first `k` derivatives of
-two families of `C^k` functions with values in a normed algebra satisfy the symbol estimates
-`‖D^i f t x‖ ≤ C (1 + ‖x‖ ^ 2) ^ ((a - i) / 2)` and `‖D^i g t x‖ ≤ C (1 + ‖x‖ ^ 2) ^ ((b - i) / 2)`
-of orders `a` and `b`, with constants independent of the parameter `t`, then by the Leibniz rule
-the `k`-th derivative of the product `f t * g t` satisfies the estimate of order `a + b`, again
-uniformly in `t`. -/
+/-- *Symbol estimates for products, uniformly in a parameter.* If the first {lean}`k` derivatives of
+two families of $`C^k` functions with values in a normed algebra satisfy the symbol estimates
+$`\|D^i f t x\| \le C (1 + \|x\|^2)^{(a - i) / 2}` and
+$`\|D^i g t x\| \le C (1 + \|x\|^2)^{(b - i) / 2}` of orders {lean}`a` and {lean}`b`, with constants
+independent of the parameter $`t`, then by the Leibniz rule the {lean}`k`-th derivative of the
+product $`f(t) \cdot g(t)` satisfies the estimate of order $`a + b`, again uniformly in $`t`. -/
 theorem exists_norm_iteratedFDeriv_mul_le_one_add_norm_sq_rpow {ι 𝔸 : Type*} [NormedRing 𝔸]
     [NormedAlgebra ℝ 𝔸] {f g : ι → E → 𝔸} {k : ℕ} (hf : ∀ t, ContDiff ℝ k (f t))
     (hg : ∀ t, ContDiff ℝ k (g t)) {a b : ℝ}
@@ -281,10 +293,10 @@ theorem exists_norm_iteratedFDeriv_mul_le_one_add_norm_sq_rpow {ι 𝔸 : Type*}
         rw [← hexp]
         ring
 
-/-- **Symbol estimates for powers, uniformly in a parameter.** If the first `k` derivatives of a
-family of `C^k` functions with values in a normed algebra satisfy the symbol estimates of order
-`a`, with constants independent of the parameter `t`, then the `k`-th derivative of their `N`-th
-powers satisfies the estimate of order `N a`. -/
+/-- *Symbol estimates for powers, uniformly in a parameter.* If the first {lean}`k` derivatives of a
+family of $`C^k` functions with values in a normed algebra satisfy the symbol estimates of order
+{lean}`a`, with constants independent of the parameter $`t`, then the {lean}`k`-th derivative of
+their {lean}`N`-th powers satisfies the estimate of order $`N a`. -/
 theorem exists_norm_iteratedFDeriv_pow_le_one_add_norm_sq_rpow {ι 𝔸 : Type*} [NormedRing 𝔸]
     [NormOneClass 𝔸] [NormedAlgebra ℝ 𝔸] {f : ι → E → 𝔸} {k : ℕ} (hf : ∀ t, ContDiff ℝ k (f t))
     {a : ℝ}
@@ -311,8 +323,8 @@ theorem exists_norm_iteratedFDeriv_pow_le_one_add_norm_sq_rpow {ι 𝔸 : Type*}
     push_cast
     ring
 
-/-- Rescaling the shifted power: for `ε > 0`,
-`(‖x‖ ^ 2 + ε ^ 2) ^ s = ε ^ (2 s) (1 + ‖ε⁻¹ x‖ ^ 2) ^ s`. -/
+/-- Rescaling the shifted power: for $`\varepsilon > 0`,
+$`(\|x\|^2 + \varepsilon^2)^s = \varepsilon^{2 s} (1 + \|\varepsilon^{-1} x\|^2)^s`. -/
 theorem norm_sq_add_sq_rpow_eq_rpow_mul_one_add_norm_smul_sq_rpow {ε : ℝ} (hε : 0 < ε) (x : E)
     (s : ℝ) : (‖x‖ ^ 2 + ε ^ 2) ^ s = ε ^ (2 * s) * (1 + ‖ε⁻¹ • x‖ ^ 2) ^ s := by
   have h : ‖x‖ ^ 2 + ε ^ 2 = ε ^ 2 * (1 + ‖ε⁻¹ • x‖ ^ 2) := by
@@ -325,18 +337,18 @@ end NormedSpace
 
 variable [InnerProductSpace ℝ E]
 
-/-- The bracket power `(1 + ‖x‖ ^ 2) ^ r` is smooth. -/
+/-- The bracket power $`(1 + \|x\|^2)^r` is smooth. -/
 theorem contDiff_one_add_norm_sq_rpow (r : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun x : E ↦ (1 + ‖x‖ ^ 2) ^ r :=
   (contDiff_const.add (contDiff_norm_sq ℝ)).rpow_const_of_ne fun x ↦ by positivity
 
-/-- The complex-valued bracket power `(1 + ‖x‖ ^ 2) ^ r` is smooth. -/
+/-- The complex-valued bracket power $`(1 + \|x\|^2)^r` is smooth. -/
 theorem contDiff_ofReal_one_add_norm_sq_rpow (r : ℝ) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ r : ℝ) : ℂ) :=
   Complex.ofRealCLM.contDiff.comp (contDiff_one_add_norm_sq_rpow r)
 
-/-- The derivative of `(1 + ‖x‖ ^ 2) ^ r` is `(1 + ‖x‖ ^ 2) ^ (r - 1)` times `2r ⟪x, ·⟫`, in the
-strict sense. -/
+/-- The derivative of $`(1 + \|x\|^2)^r` is $`(1 + \|x\|^2)^{r - 1}` times
+$`2r \langle x, \cdot\rangle`, in the strict sense. -/
 theorem hasStrictFDerivAt_one_add_norm_sq_rpow (r : ℝ) (x : E) :
     HasStrictFDerivAt (fun x : E ↦ (1 + ‖x‖ ^ 2) ^ r)
       ((1 + ‖x‖ ^ 2) ^ (r - 1) • ((2 * r) • innerSL ℝ x)) x := by
@@ -348,9 +360,9 @@ theorem hasStrictFDerivAt_one_add_norm_sq_rpow (r : ℝ) (x : E) :
   ring
 
 open scoped InnerProductSpace in
-/-- The second derivative of `(1 + ‖x‖ ^ 2) ^ r`:
-`D²(1 + ‖x‖ ^ 2) ^ r (h, k) = 2r (1 + ‖x‖ ^ 2) ^ (r - 1) ⟪h, k⟫ +
-4r (r - 1) (1 + ‖x‖ ^ 2) ^ (r - 2) ⟪x, h⟫ ⟪x, k⟫`. -/
+/-- The second derivative of $`(1 + \|x\|^2)^r`:
+$`D^2 (1 + \|x\|^2)^r (h, k) = 2r (1 + \|x\|^2)^{r - 1} \langle h, k\rangle + 4r (r - 1) (1 + \|x\|^2)^{r - 2} \langle x, h\rangle \langle x, k\rangle`.
+-/
 theorem iteratedFDeriv_two_one_add_norm_sq_rpow_apply (r : ℝ) (x : E) (m : Fin 2 → E) :
     iteratedFDeriv ℝ 2 (fun x : E ↦ (1 + ‖x‖ ^ 2) ^ r) x m =
       2 * r * (1 + ‖x‖ ^ 2) ^ (r - 1) * ⟪m 0, m 1⟫_ℝ +
@@ -367,8 +379,8 @@ theorem iteratedFDeriv_two_one_add_norm_sq_rpow_apply (r : ℝ) (x : E) (m : Fin
   rw [innerSL_apply_apply]
   ring
 
-/-- For `r ≠ 0` the second derivative of `(1 + ‖x‖ ^ 2) ^ r` does not vanish at the origin, where
-it is `2r ⟪h, k⟫`. -/
+/-- For $`r \ne 0` the second derivative of $`(1 + \|x\|^2)^r` does not vanish at the origin, where
+it is $`2r \langle h, k\rangle`. -/
 theorem iteratedFDeriv_two_one_add_norm_sq_rpow_zero_ne_zero [Nontrivial E] {r : ℝ} (hr : r ≠ 0) :
     iteratedFDeriv ℝ 2 (fun x : E ↦ (1 + ‖x‖ ^ 2) ^ r) 0 ≠ 0 := by
   intro h
@@ -380,10 +392,11 @@ theorem iteratedFDeriv_two_one_add_norm_sq_rpow_zero_ne_zero [Nontrivial E] {r :
   rw [zero_pow two_ne_zero, add_zero, Real.one_rpow, mul_one] at hvv
   exact mul_ne_zero (mul_ne_zero two_ne_zero hr) (pow_ne_zero 2 (norm_ne_zero_iff.2 hv)) hvv
 
-/-- The derivatives of `(‖x‖ ^ 2 + ε ^ 2) ^ (r / 2)` are dilates of those of the bracket power
-`(1 + ‖x‖ ^ 2) ^ (r / 2)`: for `ε > 0`,
-`D^k (‖·‖ ^ 2 + ε ^ 2) ^ (r / 2) (x) = ε ^ (r - k) D^k (1 + ‖·‖ ^ 2) ^ (r / 2) (ε⁻¹ x)`, since
-`(‖x‖ ^ 2 + ε ^ 2) ^ (r / 2) = ε ^ r (1 + ‖ε⁻¹ x‖ ^ 2) ^ (r / 2)`. -/
+/-- The derivatives of $`(\|x\|^2 + \varepsilon^2)^{r / 2}` are dilates of those of the bracket
+power $`(1 + \|x\|^2)^{r / 2}`: for $`\varepsilon > 0`,
+$`D^k (\|\cdot\|^2 + \varepsilon^2)^{r / 2} (x) = \varepsilon^{r - k} D^k (1 + \|\cdot\|^2)^{r / 2} (\varepsilon^{-1} x)`,
+since $`(\|x\|^2 + \varepsilon^2)^{r / 2} = \varepsilon^r (1 + \|\varepsilon^{-1} x\|^2)^{r / 2}`.
+-/
 theorem iteratedFDeriv_norm_sq_add_sq_rpow_half {ε : ℝ} (hε : 0 < ε) (r : ℝ) (k : ℕ) :
     iteratedFDeriv ℝ k (fun y : E ↦ (‖y‖ ^ 2 + ε ^ 2) ^ (r / 2)) =
       ε ^ (r - k) • fun x ↦ iteratedFDeriv ℝ k (fun y : E ↦ (1 + ‖y‖ ^ 2) ^ (r / 2)) (ε⁻¹ • x) := by
@@ -401,8 +414,8 @@ theorem iteratedFDeriv_norm_sq_add_sq_rpow_half {ε : ℝ} (hε : 0 < ε) (r : �
   congr 1
   rw [inv_pow, Real.rpow_sub hε, Real.rpow_natCast, div_eq_mul_inv]
 
-/-- The derivative of the power `(‖c ξ‖ ^ 2) ^ μ` of the rescaled norm, away from `c ξ = 0`, is
-`μ (‖c ξ‖ ^ 2) ^ (μ - 1)` times `2 c² ⟪ξ, ·⟫`. -/
+/-- The derivative of the power $`(\|c \xi\|^2)^{\mu}` of the rescaled norm, away from $`c \xi = 0`,
+is $`\mu (\|c \xi\|^2)^{\mu - 1}` times $`2 c^2 \langle \xi, \cdot\rangle`. -/
 theorem hasFDerivAt_norm_smul_sq_rpow {c : ℝ} {ξ : E} (hcξ : c • ξ ≠ 0) (μ : ℝ) :
     HasFDerivAt (fun ξ : E ↦ (‖c • ξ‖ ^ 2) ^ μ)
       ((μ * (‖c • ξ‖ ^ 2) ^ (μ - 1)) • ((2 * c ^ 2) • innerSL ℝ ξ)) ξ := by
@@ -416,8 +429,8 @@ theorem hasFDerivAt_norm_smul_sq_rpow {c : ℝ} {ξ : E} (hcξ : c • ξ ≠ 0)
     smul_eq_mul, nsmul_eq_mul, RCLike.conj_to_real]
   ring
 
-/-- The derivative of the bracket power `(1 + ‖c ξ‖ ^ 2) ^ r` of a rescaled argument is
-`(1 + ‖c ξ‖ ^ 2) ^ (r - 1)` times `2 r c² ⟪ξ, ·⟫`. -/
+/-- The derivative of the bracket power $`(1 + \|c \xi\|^2)^r` of a rescaled argument is
+$`(1 + \|c \xi\|^2)^{r - 1}` times $`2 r c^2 \langle \xi, \cdot\rangle`. -/
 theorem hasFDerivAt_one_add_norm_smul_sq_rpow {c : ℝ} (r : ℝ) (ξ : E) :
     HasFDerivAt (fun ξ : E ↦ (1 + ‖c • ξ‖ ^ 2) ^ r)
       ((1 + ‖c • ξ‖ ^ 2) ^ (r - 1) • ((2 * r * c ^ 2) • innerSL ℝ ξ)) ξ := by
@@ -429,8 +442,8 @@ theorem hasFDerivAt_one_add_norm_smul_sq_rpow {c : ℝ} (r : ℝ) (ξ : E) :
   ring
 
 open Topology in
-/-- A power `(‖c ξ‖ ^ 2) ^ μ` of the rescaled norm, homogeneous of degree `2μ`, times a smooth
-function vanishing near `0` is smooth, for `c ≠ 0` and every real `μ`. -/
+/-- A power $`(\|c \xi\|^2)^{\mu}` of the rescaled norm, homogeneous of degree $`2\mu`, times a
+smooth function vanishing near $`0` is smooth, for $`c \ne 0` and every real {lean}`μ`. -/
 theorem contDiff_norm_smul_sq_rpow_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {c : ℝ} (hc : c ≠ 0) {n : WithTop ℕ∞} {g : E → F} (hg : ContDiff ℝ n g)
     (hg0 : g =ᶠ[𝓝 0] 0) (μ : ℝ) :
@@ -444,9 +457,9 @@ theorem contDiff_norm_smul_sq_rpow_smul {F : Type*} [NormedAddCommGroup F] [Norm
     exact ((((contDiff_norm_sq ℝ).comp (contDiff_const_smul c)).contDiffAt.rpow_const_of_ne
       hne).smul hg.contDiffAt)
 
-/-- **Derivative bounds for powers of the Japanese bracket.** For every real `r` and every `k`,
-`‖D^k (1 + ‖x‖ ^ 2) ^ r‖ ≤ C (1 + ‖x‖ ^ 2) ^ (r - k / 2)`: each derivative of
-`(1 + ‖x‖ ^ 2) ^ r` gains a factor `(1 + ‖x‖ ^ 2) ^ (-1 / 2)`. -/
+/-- *Derivative bounds for powers of the Japanese bracket.* For every real {lean}`r` and every
+{lean}`k`, $`\|D^k (1 + \|x\|^2)^r\| \le C (1 + \|x\|^2)^{r - k / 2}`: each derivative of
+$`(1 + \|x\|^2)^r` gains a factor $`(1 + \|x\|^2)^{-1 / 2}`. -/
 theorem exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le (r : ℝ) (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (fun x : E ↦ (1 + ‖x‖ ^ 2) ^ r) x‖ ≤
       C * (1 + ‖x‖ ^ 2) ^ (r - k / 2) := by
@@ -469,10 +482,11 @@ theorem exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le (r : ℝ) (k : ℕ) :
     push_cast
     ring
 
-/-- **Derivative bounds for a translated bracket power.** For every real `s` and every `k`,
-`‖D^k (1 + ‖x + y‖ ^ 2) ^ (s / 2)‖ ≤ A ⟨x⟩ ^ (s - k) ⟨y⟩ ^ (|s| + k)`, where
-`⟨x⟩ = (1 + ‖x‖ ^ 2) ^ (1 / 2)`, with `A` independent of `x` and of the translation `y`: the
-derivative bounds at `x + y`, moved to `x` by Peetre's inequality. -/
+/-- *Derivative bounds for a translated bracket power.* For every real {lean}`s` and every
+{lean}`k`,
+$`\|D^k (1 + \|x + y\|^2)^{s / 2}\| \le A \langle x\rangle^{s - k} \langle y\rangle^{|s| + k}`,
+where $`\langle x\rangle = (1 + \|x\|^2)^{1 / 2}`, with $`A` independent of $`x` and of the
+translation $`y`: the derivative bounds at $`x + y`, moved to $`x` by Peetre's inequality. -/
 theorem exists_norm_iteratedFDeriv_one_add_norm_add_sq_rpow_le (s : ℝ) (k : ℕ) :
     ∃ A, 0 ≤ A ∧ ∀ x y : E,
       ‖iteratedFDeriv ℝ k (fun x ↦ (1 + ‖x + y‖ ^ 2) ^ (s / 2)) x‖ ≤
@@ -499,10 +513,10 @@ theorem exists_norm_iteratedFDeriv_one_add_norm_add_sq_rpow_le (s : ℝ) (k : �
           (1 + ‖y‖ ^ 2) ^ ((|s| + k) / 2)) := by gcongr
     _ = _ := by ring
 
-/-- **The complex Bessel weight is a symbol.** The complex-valued bracket power
-`(1 + ‖x‖ ^ 2) ^ (s / 2)` satisfies the symbol estimates of order `s`:
-`‖D^k (1 + ‖x‖ ^ 2) ^ (s / 2)‖ ≤ C (1 + ‖x‖ ^ 2) ^ ((s - k) / 2)`. It is the symbol of the Bessel
-potential of order `s`. -/
+/-- *The complex Bessel weight is a symbol.* The complex-valued bracket power
+$`(1 + \|x\|^2)^{s / 2}` satisfies the symbol estimates of order {lean}`s`:
+$`\|D^k (1 + \|x\|^2)^{s / 2}\| \le C (1 + \|x\|^2)^{(s - k) / 2}`. It is the symbol of the Bessel
+potential of order {lean}`s`. -/
 theorem exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le (s : ℝ) (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ)) x‖ ≤
       C * (1 + ‖x‖ ^ 2) ^ ((s - k) / 2) := by
@@ -513,9 +527,9 @@ theorem exists_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le (s : ℝ)
           (contDiff_one_add_norm_sq_rpow (s / 2)).contDiffAt le_rfl
     _ ≤ _ := (hC x).trans_eq (by rw [sub_div])
 
-/-- **Bracket powers of negative order absorb polynomial weights.** If `k + s ≤ 0`, every
-derivative of the complex Bessel weight `(1 + ‖x‖ ^ 2) ^ (s / 2)` stays bounded after
-multiplication by `‖x‖ ^ k`: `‖x‖ ^ k ‖D^i (1 + ‖x‖ ^ 2) ^ (s / 2)‖ ≤ C` for all `x`. -/
+/-- *Bracket powers of negative order absorb polynomial weights.* If $`k + s \le 0`, every
+derivative of the complex Bessel weight $`(1 + \|x\|^2)^{s / 2}` stays bounded after
+multiplication by $`\|x\|^k`: $`\|x\|^k \|D^i (1 + \|x\|^2)^{s / 2}\| \le C` for all $`x`. -/
 theorem exists_norm_pow_mul_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half_le {k : ℕ}
     {s : ℝ} (hks : k + s ≤ 0) (i : ℕ) :
     ∃ C, ∀ x : E, ‖x‖ ^ k *
@@ -540,8 +554,9 @@ theorem exists_norm_pow_mul_norm_iteratedFDeriv_ofReal_one_add_norm_sq_rpow_half
         mul_le_mul_of_nonneg_left (Real.rpow_le_one_of_one_le_of_nonpos h1 hexp) (abs_nonneg _)
     _ = |C| := mul_one _
 
-/-- **Derivative bounds for a linear function times a bracket power.** For every `v`, every real
-`r` and every `k`, `‖D^k (⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r)‖ ≤ C (1 + ‖x‖ ^ 2) ^ (r + 1 / 2 - k / 2)`. -/
+/-- *Derivative bounds for a linear function times a bracket power.* For every {lean}`v`, every real
+{lean}`r` and every {lean}`k`,
+$`\|D^k (\langle x, v\rangle (1 + \|x\|^2)^r)\| \le C (1 + \|x\|^2)^{r + 1 / 2 - k / 2}`. -/
 theorem exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le (v : E) (r : ℝ) (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (fun x : E ↦ inner ℝ x v * (1 + ‖x‖ ^ 2) ^ r) x‖ ≤
       C * (1 + ‖x‖ ^ 2) ^ (r + 1 / 2 - k / 2) := by
@@ -554,9 +569,9 @@ theorem exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le (v : E) (r 
     (contDiff_one_add_norm_sq_rpow r)
     fun i _ ↦ exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le r i
 
-/-- **Bounded derivatives of a linear function times a bracket power.** For `r ≤ -1 / 2`, the
-function `⟪x, v⟫ (1 + ‖x‖ ^ 2) ^ r` has bounded derivatives of every order. At `r = -1 / 2` it is
-the directional derivative of the Japanese bracket `(1 + ‖x‖ ^ 2) ^ (1 / 2)`. -/
+/-- *Bounded derivatives of a linear function times a bracket power.* For $`r \le -1 / 2`, the
+function $`\langle x, v\rangle (1 + \|x\|^2)^r` has bounded derivatives of every order. At
+$`r = -1 / 2` it is the directional derivative of the Japanese bracket $`(1 + \|x\|^2)^{1 / 2}`. -/
 theorem exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le_of_le_neg_half (v : E)
     {r : ℝ} (hr : r ≤ -(1 / 2)) (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (fun x : E ↦ inner ℝ x v * (1 + ‖x‖ ^ 2) ^ r) x‖ ≤ C := by
@@ -569,8 +584,8 @@ theorem exists_norm_iteratedFDeriv_inner_mul_one_add_norm_sq_rpow_le_of_le_neg_h
   exact (mul_le_mul_of_nonneg_right (le_max_left C 0) h0).trans
     (mul_le_of_le_one_right (le_max_right C 0) h1)
 
-/-- **Derivative bounds for a rescaled bracket power.** For `c ≠ 0`, every real `r` and every
-`k`, `‖D^k (1 + ‖c x‖ ^ 2) ^ r‖ ≤ C (1 + ‖x‖ ^ 2) ^ (r - k / 2)`. -/
+/-- *Derivative bounds for a rescaled bracket power.* For $`c \ne 0`, every real {lean}`r` and every
+{lean}`k`, $`\|D^k (1 + \|c x\|^2)^r\| \le C (1 + \|x\|^2)^{r - k / 2}`. -/
 theorem exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_le {c : ℝ} (hc : c ≠ 0) (r : ℝ)
     (k : ℕ) :
     ∃ C, ∀ x : E, ‖iteratedFDeriv ℝ k (fun x : E ↦ (1 + ‖c • x‖ ^ 2) ^ r) x‖ ≤
@@ -591,9 +606,9 @@ theorem exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_le {c : ℝ} (hc : 
         exact hK x
     _ = |c| ^ k * max C 0 * K * (1 + ‖x‖ ^ 2) ^ (r - k / 2) := by ring
 
-/-- **The regularized distance has bounded derivatives.** For `b > 0` and every order `n`, the
-derivatives of `t ↦ √(b + ‖t - a‖²)` of orders `1` through `n` are bounded by one constant,
-uniformly in the center `a`. -/
+/-- *The regularized distance has bounded derivatives.* For $`b > 0` and every order {lean}`n`, the
+derivatives of $`t \mapsto \sqrt{b + \|t - a\|^2}` of orders $`1` through {lean}`n` are bounded by
+one constant, uniformly in the center $`a`. -/
 theorem exists_forall_norm_iteratedFDeriv_sqrt_add_norm_sub_sq_le {b : ℝ} (hb : 0 < b) (n : ℕ) :
     ∃ M, ∀ (a z : E) (j : ℕ), 1 ≤ j → j ≤ n →
       ‖iteratedFDeriv ℝ j (fun t ↦ √(b + ‖t - a‖ ^ 2)) z‖ ≤ M := by

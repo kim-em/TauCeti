@@ -9,19 +9,23 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 public import TauCeti.Analysis.Complex.Conformal.Reflection.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of the Gamma function: Gauss's sequence and logarithmic derivatives
 
-Gauss's sequence `Complex.GammaSeq`, whose limit is `Γ`, commutes with conjugation
-(`Complex.GammaSeq_conj`), the finite analogue of Mathlib's `Complex.Gamma_conj`.
+Gauss's sequence {name}`Complex.GammaSeq`, whose limit is $`\Gamma`, commutes with conjugation
+({forward}`Complex.GammaSeq_conj`), the finite analogue of Mathlib's {name}`Complex.Gamma_conj`.
 
-Digamma and the logarithmic derivatives of the real and complex archimedean gamma factors
-commute with conjugation. The identities hold at all points, including poles, since Mathlib's
-total derivative commutes with conjugate reflection without a differentiability hypothesis.
-They allow functional equations involving dual gamma factors to be read at conjugate points.
-The proofs specialize `TauCeti.logDeriv_conj_eq_conj_logDeriv_of_ne_zero` to Mathlib's
-`Gamma_conj`, `Gammaℝ_conj` and `Gammaℂ_conj` identities.
+Digamma and the logarithmic derivatives of the real and complex archimedean gamma factors commute
+with conjugation. The identities hold at all points, including poles, since Mathlib's total
+derivative commutes with conjugate reflection without a differentiability hypothesis. They allow
+functional equations involving dual gamma factors to be read at conjugate points. The proofs
+specialize {name}`TauCeti.logDeriv_conj_eq_conj_logDeriv_of_ne_zero` to Mathlib's
+{name (full := Complex.Gamma_conj)}`Gamma_conj`, {name (full := Complex.Gammaℝ_conj)}`Gammaℝ_conj`
+and {name (full := Complex.Gammaℂ_conj)}`Gammaℂ_conj` identities.
 -/
 
 public section

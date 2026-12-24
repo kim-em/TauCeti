@@ -11,49 +11,61 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy and exponential bounds for the Jacobi function
 
-For real `α ≥ -1/2` and real `β` with `ρ = α + β + 1 ≥ 0`, the Jacobi function satisfies
-`|φ_λ(t)| ≤ e^{|Im λ| |t|}` for every complex `λ` (`Complex.norm_jacobiFunction_le_exp`), and in
-particular `|φ_λ(t)| ≤ 1` for real `λ` (`Complex.norm_jacobiFunction_le_one`). These are the bounds
-behind the Paley–Wiener estimate for the Jacobi transform and the boundedness of the spherical
-functions of the rank-one symmetric spaces.
+For real $`\alpha \ge -1/2` and real $`\beta` with $`\rho = \alpha + \beta + 1 \ge 0`, the Jacobi
+function satisfies $`|\varphi_\lambda(t)| \le e^{|\operatorname{Im} \lambda| |t|}` for every complex
+$`\lambda` ({forward}`Complex.norm_jacobiFunction_le_exp`), and in particular
+$`|\varphi_\lambda(t)| \le 1` for real $`\lambda` ({forward}`Complex.norm_jacobiFunction_le_one`).
+These are the bounds behind the Paley–Wiener estimate for the Jacobi transform and the boundedness
+of the spherical functions of the rank-one symmetric spaces.
 
-The proof is a Lyapunov argument for the Jacobi equation `u'' + A u' + (λ² + ρ²) u = 0`, with
-`A(t) = (2α + 1) coth t + (2β + 1) tanh t`. Under the hypotheses on `α` and `β` the coefficient
-`A(t)` is nonnegative for `t > 0`, since `sinh t cosh t · A(t) = (2α + 1) + 2ρ sinh² t`. With
-`K = |λ|² + ρ²`, the energy `E = |u'|² + K |u|²` satisfies `E' ≤ 2 |Im λ| E` on `t > 0`, because
-`K - (λ² + ρ²) = -2i Im λ · λ`. So `e^{-2 |Im λ| t} E(t)` decreases from its value `K` at `t = 0`,
-where `φ_λ = 1` and `φ_λ' = 0`, and `K |φ_λ(t)|² ≤ E(t) ≤ K e^{2 |Im λ| t}`. When `K = 0`, that
-is `λ = ρ = 0`, the Jacobi function is the constant `1`.
+The proof is a Lyapunov argument for the Jacobi equation $`u'' + A u' + (\lambda^2 + \rho^2) u = 0`,
+with $`A(t) = (2\alpha + 1) \coth t + (2\beta + 1) \tanh t`. Under the hypotheses on $`\alpha` and
+$`\beta` the coefficient $`A(t)` is nonnegative for $`t > 0`, since
+$`\sinh t \cosh t \cdot A(t) = (2\alpha + 1) + 2\rho \sinh^2 t`. With $`K = |\lambda|^2 + \rho^2`,
+the energy $`E = |u'|^2 + K |u|^2` satisfies $`E' \le 2 |\operatorname{Im} \lambda| E` on $`t > 0`,
+because $`K - (\lambda^2 + \rho^2) = -2i \operatorname{Im} \lambda \cdot \lambda`. So
+$`e^{-2 |\operatorname{Im} \lambda| t} E(t)` decreases from its value $`K` at $`t = 0`, where
+$`\varphi_\lambda = 1` and $`\varphi_\lambda' = 0`, and
+$`K |\varphi_\lambda(t)|^2 \le E(t) \le K e^{2 |\operatorname{Im} \lambda| t}`. When $`K = 0`, that
+is $`\lambda = \rho = 0`, the Jacobi function is the constant $`1`.
 
 ## Main results
 
-* `Complex.norm_jacobiFunction_le_exp`: the exponential bound `|φ_λ(t)| ≤ e^{|Im λ| |t|}`.
-* `Complex.norm_jacobiFunction_le_one`: the energy bound `|φ_λ(t)| ≤ 1` for real `λ`.
+* {forward}`Complex.norm_jacobiFunction_le_exp`: the exponential bound
+  $`|\varphi_\lambda(t)| \le e^{|\operatorname{Im} \lambda| |t|}`.
+* {forward}`Complex.norm_jacobiFunction_le_one`: the energy bound $`|\varphi_\lambda(t)| \le 1` for
+  real $`\lambda`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   §11.4.6.
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
-* lean-SFVK (B. J. Braams, <https://github.com/bjbraams/lean-SFVK>), file
-  `SFVK/RankOne/JacobiEstimates.lean`, a prior formalization of both bounds under the same names
-  `norm_jacobiFunction_le_one` and `norm_jacobiFunction_le_exp` and the same hypotheses, which the
-  statements here follow. The proof here runs the Lyapunov argument once on complex-valued
-  solutions, with the energy `|u'|² + (|λ|² + ρ²) |u|²` and the weight `e^{-2 |Im λ| t}`, so that
-  one argument gives both bounds.
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
+* lean-SFVK (B. J. Braams, {url}`https://github.com/bjbraams/lean-SFVK`), file
+  [SFVK/RankOne/JacobiEstimates.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/RankOne/JacobiEstimates.lean),
+  a prior formalization of both bounds under the same names
+  {forward (full := Complex.norm_jacobiFunction_le_one)}`norm_jacobiFunction_le_one` and
+  {forward (full := Complex.norm_jacobiFunction_le_exp)}`norm_jacobiFunction_le_exp` and the same
+  hypotheses, which the statements here follow. The proof here runs the Lyapunov argument once on
+  complex-valued solutions, with the energy $`|u'|^2 + (|\lambda|^2 + \rho^2) |u|^2` and the weight
+  $`e^{-2 |\operatorname{Im} \lambda| t}`, so that one argument gives both bounds.
 -/
 
 public section
 
 namespace Complex
 
-/-- For `α ≥ -1/2` and `α + β + 1 ≥ 0`, the first-order coefficient
-`(2α + 1) coth t + (2β + 1) tanh t` of the Jacobi operator is nonnegative for `t > 0`. -/
+/-- For $`\alpha \ge -1/2` and $`\alpha + \beta + 1 \ge 0`, the first-order coefficient
+$`(2\alpha + 1) \coth t + (2\beta + 1) \tanh t` of the Jacobi operator is nonnegative for $`t > 0`.
+-/
 private theorem jacobiCoeff_nonneg {α β t : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1)
     (ht : 0 < t) : 0 ≤ (2 * α + 1) * Real.coth t + (2 * β + 1) * Real.tanh t := by
   have hs := Real.sinh_pos_iff.mpr ht
@@ -63,9 +75,9 @@ private theorem jacobiCoeff_nonneg {α β t : ℝ} (hα : -1 / 2 ≤ α) (hρ : 
   refine div_nonneg ?_ (by positivity)
   nlinarith [Real.cosh_sq t, sq_nonneg (Real.sinh t), mul_nonneg hρ (sq_nonneg (Real.sinh t))]
 
-/-- The pointwise energy inequality: if `w = -A v - (λ² + r²) u` with `A ≥ 0`, then the
-derivative `2 ⟪v, w⟫ + 2 K ⟪u, v⟫` of `|v|² + K |u|²`, with `K = |λ|² + r²`, is at most
-`2 |Im λ| (|v|² + K |u|²)`. -/
+/-- The pointwise energy inequality: if $`w = -A v - (\lambda^2 + r^2) u` with $`A \ge 0`, then the
+derivative $`2 \langle v, w \rangle + 2 K \langle u, v \rangle` of $`|v|^2 + K |u|^2`, with
+$`K = |\lambda|^2 + r^2`, is at most $`2 |\operatorname{Im} \lambda| (|v|^2 + K |u|^2)`. -/
 private theorem energy_deriv_le {A : ℝ} (hA : 0 ≤ A) (lam : ℂ) (r : ℝ) (u v : ℂ) :
     2 * inner ℝ v (-(A * v) - (lam ^ 2 + r ^ 2) * u) +
         (‖lam‖ ^ 2 + r ^ 2) * (2 * inner ℝ u v) ≤
@@ -90,8 +102,9 @@ private theorem energy_deriv_le {A : ℝ} (hA : 0 ≤ A) (lam : ℂ) (r : ℝ) (
       mul_nonneg hy' (mul_nonneg (mul_self_nonneg r) (add_nonneg (mul_self_nonneg u.re)
         (mul_self_nonneg u.im)))]
 
-/-- The weighted energy `e^{-2 |Im λ| t} (|φ_λ'(t)|² + K |φ_λ(t)|²)`, with `K = |λ|² + ρ²`, is
-antitone on `[0, ∞)`. -/
+/-- The weighted energy
+$`e^{-2 |\operatorname{Im} \lambda| t} (|\varphi_\lambda'(t)|^2 + K |\varphi_\lambda(t)|^2)`, with
+$`K = |\lambda|^2 + \rho^2`, is antitone on $`[0, \infty)`. -/
 private theorem antitoneOn_jacobiEnergy {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1)
     (lam : ℂ) :
     AntitoneOn (fun t => Real.exp (-(2 * |lam.im| * t)) *
@@ -132,8 +145,9 @@ private theorem antitoneOn_jacobiEnergy {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ
   have hexp := Real.exp_pos (-(2 * b * t))
   nlinarith
 
-/-- **The exponential bound** for the Jacobi function: for real `α ≥ -1/2` and real `β` with
-`α + β + 1 ≥ 0`, `|φ_λ(t)| ≤ e^{|Im λ| |t|}` for every complex `λ` and real `t`. -/
+/-- *The exponential bound* for the Jacobi function: for real $`\alpha \ge -1/2` and real {lean}`β`
+with $`\alpha + \beta + 1 \ge 0`, $`|\varphi_\lambda(t)| \le e^{|\operatorname{Im} \lambda| |t|}`
+for every complex $`\lambda` and real {lean}`t`. -/
 theorem norm_jacobiFunction_le_exp {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1) (lam : ℂ)
     (t : ℝ) : ‖jacobiFunction α β lam t‖ ≤ Real.exp (|lam.im| * |t|) := by
   -- By evenness in the radius it suffices to treat `t ≥ 0`.
@@ -171,8 +185,9 @@ theorem norm_jacobiFunction_le_exp {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 
       nlinarith [sq_nonneg ‖deriv u t‖]
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) (Real.exp_pos _).le two_ne_zero).mp hle
 
-/-- **The energy bound** for the Jacobi function: for real `α ≥ -1/2` and real `β` with
-`α + β + 1 ≥ 0`, `|φ_λ(t)| ≤ 1` for every real `λ` and real `t`. -/
+/-- *The energy bound* for the Jacobi function: for real $`\alpha \ge -1/2` and real {lean}`β` with
+$`\alpha + \beta + 1 \ge 0`, $`|\varphi_\lambda(t)| \le 1` for every real $`\lambda` and real
+{lean}`t`. -/
 theorem norm_jacobiFunction_le_one {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1) (lam t : ℝ) :
     ‖jacobiFunction α β lam t‖ ≤ 1 := by
   simpa using norm_jacobiFunction_le_exp hα hρ lam t

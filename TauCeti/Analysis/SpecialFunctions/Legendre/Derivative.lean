@@ -12,13 +12,16 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the Legendre polynomials
 
-The Legendre polynomial `Pₙ(z)` is Mathlib's shifted polynomial at `(1 − z)/2`.
-The chain rule gives `TauCeti.hasDerivAt_legP` and its simp form `TauCeti.deriv_legP`
-over any nontrivially normed field.
+The Legendre polynomial $`P_n(z)` is Mathlib's shifted polynomial at $`(1 - z)/2`. The chain rule
+gives {forward}`TauCeti.hasDerivAt_legP` and its simp form {forward}`TauCeti.deriv_legP` over any
+nontrivially normed field.
 -/
 
 public section
@@ -27,8 +30,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The derivative of the Legendre polynomial `Pₙ(z) = P*ₙ((1 − z)/2)` at an argument
-`z` of a nontrivially normed field is `−P*ₙ′((1 − z)/2) / 2`. -/
+/-- The derivative of the Legendre polynomial $`P_n(z) = P^*_n((1 - z)/2)` at an argument
+{lean}`z` of a nontrivially normed field is $`-{P^*_n}'((1 - z)/2) / 2`. -/
 theorem hasDerivAt_legP {K : Type*} [NontriviallyNormedField K] (n : ℕ) (z : K) :
     HasDerivAt (fun w : K => ((shiftedLegendre n).map (Int.castRingHom K)).eval ((1 - w) / 2))
       (-((derivative (shiftedLegendre n)).map (Int.castRingHom K)).eval ((1 - z) / 2) / 2) z := by

@@ -9,52 +9,62 @@ public import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.Quadratic
 import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.QuarterPeriods
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Addition
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives and differential equations of the Jacobian elliptic functions
 
-With `k = thetaModulus τ` and `k' = thetaComplModulus τ`, at every `u` with `θ_n(u|τ) ≠ 0`
-(DLMF Table 22.13.1, Whittaker–Watson §22.11)
+With {forward_lean (ns := TauCeti)}`k = thetaModulus τ` and
+{forward_lean (ns := TauCeti)}`k' = thetaComplModulus τ`, at every $`u` with
+$`\theta_n(u|\tau) \ne 0` (DLMF Table 22.13.1, Whittaker–Watson §22.11)
 
-  `sn' = cn dn`,  `cn' = -sn dn`,  `dn' = -k² sn cn`,
+  $`\operatorname{sn}' = \operatorname{cn} \operatorname{dn}`,
+  $`\operatorname{cn}' = -\operatorname{sn} \operatorname{dn}`, $`dn' = -k^2 sn cn`,
 
 and hence (DLMF 22.13.1–22.13.3, 22.13.13)
 
-  `(sn')² = (1 - sn²)(1 - k² sn²)`,  `(cn')² = (1 - cn²)(k'² + k² cn²)`,
-  `(dn')² = (1 - dn²)(dn² - k'²)`,  `sn'' = -(1 + k²) sn + 2 k² sn³`.
+  $`(sn')^2 = (1 - sn^2)(1 - k^2 sn^2)`,  $`(cn')^2 = (1 - cn^2)(k'^2 + k^2 cn^2)`,
+  $`(dn')^2 = (1 - dn^2)(dn^2 - k'^2)`,  $`sn'' = -(1 + k^2) sn + 2 k^2 sn^3`.
 
-The second-order equation holds at every `u`: at a zero of `θ_n` both sides take Lean's junk
-value `0`, since `sn'` is not differentiable there.
+The second-order equation holds at every $`u`: at a zero of $`\theta_n` both sides take Lean's junk
+value $`0`, since $`\operatorname{sn}'` is not differentiable there.
 
 The derivatives are quotient-rule consequences of three identities between Neville's theta
-functions that hold at every `u`, zeros included:
+functions that hold at every $`u`, zeros included:
 
-  `θ_c' θ_n - θ_c θ_n' = -θ_s θ_d`,  `θ_s' θ_n - θ_s θ_n' = θ_c θ_d`,
-  `θ_d' θ_n - θ_d θ_n' = -k² θ_s θ_c`.
+  $`\theta_c' \theta_n - \theta_c \theta_n' = -\theta_s \theta_d`,
+  $`\theta_s' \theta_n - \theta_s \theta_n' = \theta_c \theta_d`,
+  $`\theta_d' \theta_n - \theta_d \theta_n' = -k^2 \theta_s \theta_c`.
 
-The first is `TauCeti.deriv_jacobiThetaTwo_mul_jacobiThetaFour_sub` at `ζ = u/θ₃²(0|τ)`. Its
-translate by the quarter period `K` is `θ_s' θ_d - θ_s θ_d' = θ_c θ_n`. The other two follow from
-these and the derivatives of the quadratic relations `θ_s² + θ_c² = θ_n²` and
-`θ_d² + k² θ_s² = θ_n²`: these determine the second identity after multiplication by `θ_s` and
-the third after multiplication by `θ_d`, and `θ_s` and `θ_d` have no common zero.
+The first is {name}`TauCeti.deriv_jacobiThetaTwo_mul_jacobiThetaFour_sub` at
+$`\zeta = u/\theta_3^2(0|\tau)`. Its translate by the quarter period $`K` is
+$`\theta_s' \theta_d - \theta_s \theta_d' = \theta_c \theta_n`. The other two follow from these and
+the derivatives of the quadratic relations $`\theta_s^2 + \theta_c^2 = \theta_n^2` and
+$`\theta_d^2 + k^2 \theta_s^2 = \theta_n^2`: these determine the second identity after
+multiplication by $`\theta_s` and the third after multiplication by $`\theta_d`, and $`\theta_s` and
+$`\theta_d` have no common zero.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_jacobiSnTau`, `TauCeti.hasDerivAt_jacobiCnTau`,
-  `TauCeti.hasDerivAt_jacobiDnTau`: the derivatives of `sn`, `cn`, `dn`.
-* `TauCeti.sq_deriv_jacobiSnTau`, `TauCeti.sq_deriv_jacobiCnTau`, `TauCeti.sq_deriv_jacobiDnTau`:
-  the first-order differential equations.
-* `TauCeti.deriv_deriv_jacobiSnTau`: the second-order differential equation of `sn`.
-* `TauCeti.deriv_nevilleTheta_s_mul_nevilleTheta_n_sub`,
-  `TauCeti.deriv_nevilleTheta_c_mul_nevilleTheta_n_sub`,
-  `TauCeti.deriv_nevilleTheta_d_mul_nevilleTheta_n_sub`: the three identities between Neville's
-  theta functions.
+* {forward}`TauCeti.hasDerivAt_jacobiSnTau`, {forward}`TauCeti.hasDerivAt_jacobiCnTau`,
+  {forward}`TauCeti.hasDerivAt_jacobiDnTau`: the derivatives of $`\operatorname{sn}`,
+  $`\operatorname{cn}`, $`\operatorname{dn}`.
+* {forward}`TauCeti.sq_deriv_jacobiSnTau`, {forward}`TauCeti.sq_deriv_jacobiCnTau`,
+  {forward}`TauCeti.sq_deriv_jacobiDnTau`: the first-order differential equations.
+* {forward}`TauCeti.deriv_deriv_jacobiSnTau`: the second-order differential equation of
+  $`\operatorname{sn}`.
+* {forward}`TauCeti.deriv_nevilleTheta_s_mul_nevilleTheta_n_sub`,
+  {forward}`TauCeti.deriv_nevilleTheta_c_mul_nevilleTheta_n_sub`,
+  {forward}`TauCeti.deriv_nevilleTheta_d_mul_nevilleTheta_n_sub`: the three identities between
+  Neville's theta functions.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §22.11.
-* D. F. Lawden, *Elliptic Functions and Applications*, (2.5.2)–(2.5.4).
-* NIST *Digital Library of Mathematical Functions*, Table 22.13.1, 22.13.1–22.13.3, 22.13.13.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §22.11.
+* D. F. Lawden, _Elliptic Functions and Applications_, (2.5.2)–(2.5.4).
+* NIST _Digital Library of Mathematical Functions_, Table 22.13.1, 22.13.1–22.13.3, 22.13.13.
 -/
 
 public section
@@ -65,8 +75,9 @@ namespace TauCeti
 
 /-! ### Identities between Neville's theta functions and their derivatives -/
 
-/-- For all `u` and `τ`, `θ_c'(u|τ) θ_n(u|τ) - θ_c(u|τ) θ_n'(u|τ) = -θ_s(u|τ) θ_d(u|τ)`, the primes
-being derivatives in `u`. For `τ.im ≤ 0` both sides are `0`. -/
+/-- For all {lean}`u` and {lean}`τ`,
+$`\theta_c'(u|\tau) \theta_n(u|\tau) - \theta_c(u|\tau) \theta_n'(u|\tau) = -\theta_s(u|\tau) \theta_d(u|\tau)`,
+the primes being derivatives in {lean}`u`. For {lean}`τ.im ≤ 0` both sides are $`0`. -/
 theorem deriv_nevilleTheta_c_mul_nevilleTheta_n_sub (τ u : ℂ) :
     deriv (nevilleTheta .c τ) u * nevilleTheta .n τ u -
         nevilleTheta .c τ u * deriv (nevilleTheta .n τ) u =
@@ -95,10 +106,11 @@ theorem deriv_nevilleTheta_c_mul_nevilleTheta_n_sub (τ u : ℂ) :
   field_simp
   linear_combination key
 
-/-- For all `u` and `τ`, `θ_s'(u|τ) θ_d(u|τ) - θ_s(u|τ) θ_d'(u|τ) = θ_c(u|τ) θ_n(u|τ)`, the primes
-being derivatives in `u`: the translate of
-`TauCeti.deriv_nevilleTheta_c_mul_nevilleTheta_n_sub` by the quarter period `K`. For `τ.im ≤ 0`
-both sides are `0`. -/
+/-- For all {lean}`u` and {lean}`τ`,
+$`\theta_s'(u|\tau) \theta_d(u|\tau) - \theta_s(u|\tau) \theta_d'(u|\tau) = \theta_c(u|\tau) \theta_n(u|\tau)`,
+the primes being derivatives in {lean}`u`: the translate of
+{name}`TauCeti.deriv_nevilleTheta_c_mul_nevilleTheta_n_sub` by the quarter period $`K`. For
+{lean}`τ.im ≤ 0` both sides are $`0`. -/
 theorem deriv_nevilleTheta_s_mul_nevilleTheta_d_sub (τ u : ℂ) :
     deriv (nevilleTheta .s τ) u * nevilleTheta .d τ u -
         nevilleTheta .s τ u * deriv (nevilleTheta .d τ) u =
@@ -120,8 +132,9 @@ theorem deriv_nevilleTheta_s_mul_nevilleTheta_d_sub (τ u : ℂ) :
   field_simp at key
   linear_combination -key
 
-/-- For all `u` and `τ`, `θ_s'(u|τ) θ_n(u|τ) - θ_s(u|τ) θ_n'(u|τ) = θ_c(u|τ) θ_d(u|τ)`, the primes
-being derivatives in `u`. For `τ.im ≤ 0` both sides are `0`. -/
+/-- For all {lean}`u` and {lean}`τ`,
+$`\theta_s'(u|\tau) \theta_n(u|\tau) - \theta_s(u|\tau) \theta_n'(u|\tau) = \theta_c(u|\tau) \theta_d(u|\tau)`,
+the primes being derivatives in {lean}`u`. For {lean}`τ.im ≤ 0` both sides are $`0`. -/
 theorem deriv_nevilleTheta_s_mul_nevilleTheta_n_sub (τ u : ℂ) :
     deriv (nevilleTheta .s τ) u * nevilleTheta .n τ u -
         nevilleTheta .s τ u * deriv (nevilleTheta .n τ) u =
@@ -154,9 +167,9 @@ theorem deriv_nevilleTheta_s_mul_nevilleTheta_n_sub (τ u : ℂ) :
     linear_combination (nevilleTheta .n τ u / 2) * q - nevilleTheta .c τ u * f₁ -
       deriv (nevilleTheta .n τ) u * r.1
 
-/-- For all `u` and `τ`, with `k = thetaModulus τ`,
-`θ_d'(u|τ) θ_n(u|τ) - θ_d(u|τ) θ_n'(u|τ) = -k² θ_s(u|τ) θ_c(u|τ)`, the primes being derivatives
-in `u`. For `τ.im ≤ 0` both sides are `0`. -/
+/-- For all {lean}`u` and {lean}`τ`, with {forward_lean}`k = thetaModulus τ`,
+$`\theta_d'(u|\tau) \theta_n(u|\tau) - \theta_d(u|\tau) \theta_n'(u|\tau) = -k^2 \theta_s(u|\tau) \theta_c(u|\tau)`,
+the primes being derivatives in {lean}`u`. For {lean}`τ.im ≤ 0` both sides are $`0`. -/
 theorem deriv_nevilleTheta_d_mul_nevilleTheta_n_sub (τ u : ℂ) :
     deriv (nevilleTheta .d τ) u * nevilleTheta .n τ u -
         nevilleTheta .d τ u * deriv (nevilleTheta .n τ) u =
@@ -186,9 +199,10 @@ theorem deriv_nevilleTheta_d_mul_nevilleTheta_n_sub (τ u : ℂ) :
     linear_combination nevilleTheta .d τ u * f₃ - nevilleTheta .n τ u * f₂ +
       nevilleTheta .c τ u * r
 
-/-! ### The derivatives of `sn`, `cn`, `dn` -/
+/-! ### The derivatives of $`\operatorname{sn}`, $`\operatorname{cn}`, $`\operatorname{dn}` -/
 
-/-- `sn' = cn dn` where `θ_n(u|τ) ≠ 0` (DLMF Table 22.13.1). -/
+/-- $`\operatorname{sn}' = \operatorname{cn} \operatorname{dn}` where $`\theta_n(u|\tau) \ne 0`
+(DLMF Table 22.13.1). -/
 theorem hasDerivAt_jacobiSnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     HasDerivAt (jacobiSnTau τ) (jacobiCnTau τ u * jacobiDnTau τ u) u := by
   refine (hasDerivAt_jacobiGlaisherTau .s .n hu).congr_deriv ?_
@@ -196,7 +210,8 @@ theorem hasDerivAt_jacobiSnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
   simp only [jacobiGlaisherTau_def]
   field_simp
 
-/-- `cn' = -sn dn` where `θ_n(u|τ) ≠ 0` (DLMF Table 22.13.1). -/
+/-- $`\operatorname{cn}' = -\operatorname{sn} \operatorname{dn}` where $`\theta_n(u|\tau) \ne 0`
+(DLMF Table 22.13.1). -/
 theorem hasDerivAt_jacobiCnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     HasDerivAt (jacobiCnTau τ) (-(jacobiSnTau τ u * jacobiDnTau τ u)) u := by
   refine (hasDerivAt_jacobiGlaisherTau .c .n hu).congr_deriv ?_
@@ -204,7 +219,8 @@ theorem hasDerivAt_jacobiCnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
   simp only [jacobiGlaisherTau_def]
   field_simp
 
-/-- `dn' = -k² sn cn` where `θ_n(u|τ) ≠ 0`, with `k = thetaModulus τ` (DLMF Table 22.13.1). -/
+/-- $`dn' = -k^2 sn cn` where $`\theta_n(u|\tau) \ne 0`, with {forward_lean}`k = thetaModulus τ`
+(DLMF Table 22.13.1). -/
 theorem hasDerivAt_jacobiDnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     HasDerivAt (jacobiDnTau τ)
       (-(thetaModulus τ ^ 2 * jacobiSnTau τ u * jacobiCnTau τ u)) u := by
@@ -215,8 +231,8 @@ theorem hasDerivAt_jacobiDnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
 
 /-! ### The differential equations -/
 
-/-- `(sn')² = (1 - sn²)(1 - k² sn²)` where `θ_n(u|τ) ≠ 0`, with `k = thetaModulus τ`
-(DLMF 22.13.1). -/
+/-- $`(sn')^2 = (1 - sn^2)(1 - k^2 sn^2)` where $`\theta_n(u|\tau) \ne 0`, with
+{forward_lean}`k = thetaModulus τ` (DLMF 22.13.1). -/
 theorem sq_deriv_jacobiSnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     deriv (jacobiSnTau τ) u ^ 2 =
       (1 - jacobiSnTau τ u ^ 2) * (1 - thetaModulus τ ^ 2 * jacobiSnTau τ u ^ 2) := by
@@ -224,8 +240,8 @@ theorem sq_deriv_jacobiSnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
   linear_combination jacobiDnTau τ u ^ 2 * jacobiSnTau_sq_add_jacobiCnTau_sq hu +
     (1 - jacobiSnTau τ u ^ 2) * jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq hu
 
-/-- `(cn')² = (1 - cn²)(k'² + k² cn²)` where `θ_n(u|τ) ≠ 0`, with `k = thetaModulus τ` and
-`k' = thetaComplModulus τ` (DLMF 22.13.2). -/
+/-- $`(cn')^2 = (1 - cn^2)(k'^2 + k^2 cn^2)` where $`\theta_n(u|\tau) \ne 0`, with
+{forward_lean}`k = thetaModulus τ` and {forward_lean}`k' = thetaComplModulus τ` (DLMF 22.13.2). -/
 theorem sq_deriv_jacobiCnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     deriv (jacobiCnTau τ) u ^ 2 =
       (1 - jacobiCnTau τ u ^ 2) *
@@ -234,8 +250,8 @@ theorem sq_deriv_jacobiCnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
   linear_combination jacobiDnTau τ u ^ 2 * jacobiSnTau_sq_add_jacobiCnTau_sq hu +
     (1 - jacobiCnTau τ u ^ 2) * jacobiDnTau_sq_sub_thetaModulus_sq_mul_jacobiCnTau_sq hu
 
-/-- `(dn')² = (1 - dn²)(dn² - k'²)` where `θ_n(u|τ) ≠ 0`, with `k' = thetaComplModulus τ`
-(DLMF 22.13.3). -/
+/-- $`(dn')^2 = (1 - dn^2)(dn^2 - k'^2)` where $`\theta_n(u|\tau) \ne 0`, with
+{forward_lean}`k' = thetaComplModulus τ` (DLMF 22.13.3). -/
 theorem sq_deriv_jacobiDnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
     deriv (jacobiDnTau τ) u ^ 2 =
       (1 - jacobiDnTau τ u ^ 2) * (jacobiDnTau τ u ^ 2 - thetaComplModulus τ ^ 2) := by
@@ -245,8 +261,9 @@ theorem sq_deriv_jacobiDnTau {τ u : ℂ} (hu : nevilleTheta .n τ u ≠ 0) :
       jacobiDnTau_sq_add_thetaModulus_sq_mul_jacobiSnTau_sq hu -
     (1 - jacobiDnTau τ u ^ 2) * jacobiDnTau_sq_sub_thetaModulus_sq_mul_jacobiCnTau_sq hu
 
-/-- For `0 < τ.im`, the derivative `sn'`, with Lean's junk value at the poles of `sn`, is not
-differentiable at a zero of `θ_n`: nearby `sn' θ_n² = θ_c θ_d`, which does not vanish there. -/
+/-- For {lean}`0 < τ.im`, the derivative $`\operatorname{sn}'`, with Lean's junk value at the poles
+of $`\operatorname{sn}`, is not differentiable at a zero of $`\theta_n`: nearby
+$`sn' \theta_n^2 = \theta_c \theta_d`, which does not vanish there. -/
 theorem not_differentiableAt_deriv_jacobiSnTau {τ : ℂ} (hτ : 0 < τ.im) {u : ℂ}
     (hu : nevilleTheta .n τ u = 0) : ¬DifferentiableAt ℂ (deriv (jacobiSnTau τ)) u := by
   intro hdiff
@@ -273,8 +290,9 @@ theorem not_differentiableAt_deriv_jacobiSnTau {τ : ℂ} (hτ : 0 < τ.im) {u :
     (Set.mem_univ u) hzero (Set.mem_univ 0)
   simp [nevilleTheta_n_zero hτ] at h0
 
-/-- `sn'' = -(1 + k²) sn + 2 k² sn³` for all `u` and `τ`, with `k = thetaModulus τ`
-(DLMF 22.13.13). At a zero of `θ_n`, and for `τ.im ≤ 0`, both sides are `0`. -/
+/-- $`sn'' = -(1 + k^2) sn + 2 k^2 sn^3` for all {lean}`u` and {lean}`τ`, with
+{forward_lean}`k = thetaModulus τ` (DLMF 22.13.13). At a zero of $`\theta_n`, and for
+{lean}`τ.im ≤ 0`, both sides are $`0`. -/
 theorem deriv_deriv_jacobiSnTau (τ u : ℂ) :
     deriv (deriv (jacobiSnTau τ)) u =
       -(1 + thetaModulus τ ^ 2) * jacobiSnTau τ u +

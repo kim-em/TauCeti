@@ -12,16 +12,19 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Algebra.Polynomial
 public import TauCeti.RingTheory.Polynomial.Hermite.Derivative
 
+set_option doc.verso true
+
 /-!
 # Basic Hermite functions
 
-This file starts the object API for the Hermite functions. The `n`th function is the normalized
-probabilists' Hermite polynomial evaluated at `x * sqrt 2`, multiplied by the Gaussian envelope
-`exp (-x^2 / 2)`.
+This file starts the object API for the Hermite functions. The $`n`th function is the normalized
+probabilists' Hermite polynomial evaluated at $`x \cdot \operatorname{sqrt}(2)`, multiplied by the
+Gaussian envelope $`\exp (-x^2 / 2)`.
 
 The API here is deliberately pointwise: the definition, continuity and smoothness, the first three
-base formulas `ψ₀`, `ψ₁`, and `ψ₂`, and the parity formula `ψₙ(-x) = (-1)ⁿ ψₙ(x)`. Orthogonality,
-`L²` packaging, and the oscillator identities are built on this object in the sibling files.
+base formulas $`\psi_0`, $`\psi_1`, and $`\psi_2`, and the parity formula
+$`\psi_n(-x) = (-1)^n \psi_n(x)`. Orthogonality, $`L^2` packaging, and the oscillator identities are
+built on this object in the sibling files.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace TauCeti
 open Polynomial
 
 /-- The real Hermite function
-`ψₙ(x) = Hₙ(x√2) exp(-x² / 2) / sqrt(n! sqrt π)`, using Mathlib's
-probabilists' Hermite polynomial `Polynomial.hermite`. -/
+$`\psi_n(x) = H_n(x\sqrt{2}) \exp(-x^2 / 2) / \sqrt{n! \sqrt{\pi}}`, using Mathlib's
+probabilists' Hermite polynomial {name}`Polynomial.hermite`. -/
 noncomputable def hermiteFunction (n : ℕ) (x : ℝ) : ℝ :=
   aeval (x * Real.sqrt 2) (hermite n) * Real.exp (-(x ^ 2 / 2)) /
     Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi)
@@ -91,13 +94,15 @@ lemma contDiff_hermiteFunction (n : ℕ) : ContDiff ℝ ⊤ (hermiteFunction n) 
   exact ((contDiff_hermiteFunction_poly n).mul contDiff_gaussianEnvelope).div_const
     (Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi))
 
-/-- The zeroth Hermite function is the Gaussian divided by `sqrt (sqrt π)`. -/
+/-- The zeroth Hermite function is the Gaussian divided by
+$`\operatorname{sqrt}(\operatorname{sqrt}(\pi))`. -/
 @[simp]
 lemma hermiteFunction_zero (x : ℝ) :
     hermiteFunction 0 x = Real.exp (-(x ^ 2 / 2)) / Real.sqrt (Real.sqrt Real.pi) := by
   simp [hermiteFunction]
 
-/-- The first Hermite function is `sqrt 2 * x` times the zeroth Hermite function. -/
+/-- The first Hermite function is $`\operatorname{sqrt}(2) \cdot x` times the zeroth Hermite
+function. -/
 @[simp]
 lemma hermiteFunction_one (x : ℝ) :
     hermiteFunction 1 x = Real.sqrt 2 * x * hermiteFunction 0 x := by
@@ -122,8 +127,9 @@ lemma hermiteFunction_two (x : ℝ) :
 
 /-! ## Parity -/
 
-/-- **Parity.** `ψₙ(-x) = (-1)ⁿ ψₙ(x)`: the Gaussian envelope `exp(-x²/2)` is even and the
-polynomial factor `Hₙ(x√2)` carries the parity of `Hₙ` (`Polynomial.hermite_aeval_neg`). -/
+/-- *Parity.* $`\psi_n(-x) = (-1)^n \psi_n(x)`: the Gaussian envelope $`\exp(-x^2/2)` is even and
+the polynomial factor $`H_n(x\sqrt{2})` carries the parity of $`H_n`
+({name}`Polynomial.hermite_aeval_neg`). -/
 @[simp]
 theorem hermiteFunction_neg (n : ℕ) (x : ℝ) :
     hermiteFunction n (-x) = (-1) ^ n * hermiteFunction n x := by

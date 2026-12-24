@@ -12,76 +12,95 @@ import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper incomplete Gamma function on the logarithmic plane
 
-`Complex.upperIncompleteGammaLog a w` is `Γ(a, e^w)` continued to the whole `w`-plane, the
-universal cover of the punctured `z`-plane. It starts from `Γ(a, e^{Re w})` on the positive real
-axis and integrates `−e^{au − e^u}` along the vertical segment from `Re w` to `w`. This integrand
-is entire in `u`, and on the strip `|Im u| < π` it is the derivative of the principal function
-`Γ(a, e^u)`; the segment may leave that strip. The continuation is entire in `a` and in `w`, it is
-the principal value `Γ(a, z)` at `w = log z` for `z` in the slit plane, and it satisfies the
-continuation formulas DLMF 8.2.9–8.2.11.
+{forward_lean}`Complex.upperIncompleteGammaLog a w` is $`\Gamma(a, e^w)` continued to the whole
+$`w`-plane, the universal cover of the punctured $`z`-plane. It starts from
+$`\Gamma(a, e^{\operatorname{Re} w})` on the positive real axis and integrates $`-e^{au - e^u}`
+along the vertical segment from $`\operatorname{Re} w` to $`w`. This integrand is entire in $`u`,
+and on the strip $`|\operatorname{Im} u| < \pi` it is the derivative of the principal function
+$`\Gamma(a, e^u)`; the segment may leave that strip. The continuation is entire in $`a` and in $`w`,
+it is the principal value $`\Gamma(a, z)` at $`w = \log z` for $`z` in the slit plane, and it
+satisfies the continuation formulas DLMF 8.2.9–8.2.11.
 
 ## Main definitions
 
-* `Complex.upperIncompleteGammaLog`: the continuation of `Γ(a, e^w)` to every `w ∈ ℂ`.
+* {forward}`Complex.upperIncompleteGammaLog`: the continuation of $`\Gamma(a, e^w)` to every
+  $`w \in \mathbb{C}`.
 
 ## Main results
 
-* `Complex.hasDerivAt_upperIncompleteGammaLog`, `Complex.differentiable_upperIncompleteGammaLog`:
-  `∂_w upperIncompleteGammaLog a w = −e^{aw − e^w}`, so it is entire in `w`;
-* `Complex.differentiable_upperIncompleteGammaLog_left`: it is entire in `a`;
-* `Complex.upperIncompleteGammaLog_eq_upperIncompleteGamma_exp`,
-  `Complex.upperIncompleteGammaLog_log`: on the strip `|Im w| < π` it is `Γ(a, e^w)`, so
-  `upperIncompleteGammaLog a (log z) = Γ(a, z)` on the slit plane;
-* `Complex.regularizedGamma_exp`, `Complex.exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I`:
-  `P(a, e^w) = e^{aw} γ*(a, e^w)` on the principal strip, and the factor `e^{2πima}` that its
-  continuation in `w` picks up on the `m`-th sheet (DLMF 8.2.8), for every `a`;
-* `Complex.lowerIncompleteGamma_exp`,
-  `Complex.Gamma_mul_exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I`: the same for the lower
-  function `γ(a, e^w) = Γ(a) e^{aw} γ*(a, e^w)`;
-* `Complex.upperIncompleteGammaLog_eq_Gamma_sub`: `Γ(a) − Γ(a) e^{aw} γ*(a, e^w)` for `a ∉ −ℕ`;
-* `Complex.upperIncompleteGammaLog_add_two_pi_mul_I`: DLMF 8.2.9 for `a ∉ −ℕ`;
-* `Complex.exp_two_pi_mul_I_mul_sub_one_mul_Gamma_one_sub`: its jump at `a = 1 − p` in
-  reflection form, `(e^{2πimp} − 1) Γ(1 − p) = 2πi e^{mpπi} Γ(p)⁻¹ (sin(mpπ)/sin(pπ))`;
-* `Complex.upperIncompleteGammaLog_neg_natCast_add_two_pi_mul_I`: its limiting form at `a = −n`,
-  `Γ(−n, e^{w + 2πim}) = Γ(−n, e^w) − 2πim (−1)ⁿ/n!`;
-* `Complex.exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub`: DLMF 8.2.10 for every `a`;
-* `Complex.upperIncompleteGammaLog_log_add`:
-  `Γ(a, e^{log z + t}) = Γ(a) (1 − z^a e^{at} γ*(a, z e^t))` for `a ∉ −ℕ`, `z ≠ 0` and every `t`;
-* `Complex.upperIncompleteGammaLog_log_add_pi_mul_I`,
-  `Complex.upperIncompleteGammaLog_log_sub_pi_mul_I`: DLMF 8.2.11, both signs, for `a ∉ −ℕ`;
-* `Complex.tendsto_upperIncompleteGamma_nhdsWithin_im_pos`,
-  `Complex.tendsto_upperIncompleteGamma_nhdsWithin_im_neg`: the values on the two banks of the cut,
-  `Γ(a, z) → upperIncompleteGammaLog a (ln x ± πi)` as `z → −x` from the upper or lower
-  half-plane, for every `a`; `Complex.tendsto_upperIncompleteGamma_neg_add_mul_I` and
-  `Complex.tendsto_upperIncompleteGamma_neg_sub_mul_I` are the limits along `y ↦ −x ± iy`;
-* `Complex.upperIncompleteGammaLog_one_left`: `upperIncompleteGammaLog 1 w = e^{−e^w}`.
+* {forward}`Complex.hasDerivAt_upperIncompleteGammaLog`,
+  {forward}`Complex.differentiable_upperIncompleteGammaLog`:
+  $`\partial_w \operatorname{upperIncompleteGammaLog}(a, w) = -e^{aw - e^w}`, so it is entire in
+  $`w`;
+* {forward}`Complex.differentiable_upperIncompleteGammaLog_left`: it is entire in $`a`;
+* {forward}`Complex.upperIncompleteGammaLog_eq_upperIncompleteGamma_exp`,
+  {forward}`Complex.upperIncompleteGammaLog_log`: on the strip $`|\operatorname{Im} w| < \pi` it is
+  $`\Gamma(a, e^w)`, so $`\operatorname{upperIncompleteGammaLog}(a, \log(z)) = \Gamma(a, z)` on the
+  slit plane;
+* {forward}`Complex.regularizedGamma_exp`,
+  {forward}`Complex.exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I`:
+  $`P(a, e^w) = e^{aw} \gamma^*(a, e^w)` on the principal strip, and the factor $`e^{2\pi i m a}`
+  that its continuation in $`w` picks up on the $`m`-th sheet (DLMF 8.2.8), for every $`a`;
+* {forward}`Complex.lowerIncompleteGamma_exp`,
+  {forward}`Complex.Gamma_mul_exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I`: the same for the
+  lower function $`\gamma(a, e^w) = \Gamma(a) e^{aw} \gamma^*(a, e^w)`;
+* {forward}`Complex.upperIncompleteGammaLog_eq_Gamma_sub`:
+  $`\Gamma(a) - \Gamma(a) e^{aw} \gamma^*(a, e^w)` for $`a \notin -\mathbb{N}`;
+* {forward}`Complex.upperIncompleteGammaLog_add_two_pi_mul_I`: DLMF 8.2.9 for
+  $`a \notin -\mathbb{N}`;
+* {forward}`Complex.exp_two_pi_mul_I_mul_sub_one_mul_Gamma_one_sub`: its jump at $`a = 1 - p` in
+  reflection form,
+  $`(e^{2\pi i m p} - 1) \Gamma(1 - p) = 2\pi i e^{m p \pi i} \Gamma(p)^{-1} (\sin(m p \pi)/\sin(p \pi))`;
+* {forward}`Complex.upperIncompleteGammaLog_neg_natCast_add_two_pi_mul_I`: its limiting form at
+  $`a = -n`, $`\Gamma(-n, e^{w + 2\pi i m}) = \Gamma(-n, e^w) - 2\pi i m (-1)^n/n!`;
+* {forward}`Complex.exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub`: DLMF 8.2.10 for every $`a`;
+* {forward}`Complex.upperIncompleteGammaLog_log_add`:
+  $`\Gamma(a, e^{\log z + t}) = \Gamma(a) (1 - z^a e^{at} \gamma^*(a, z e^t))` for
+  $`a \notin -\mathbb{N}`, $`z \ne 0` and every $`t`;
+* {forward}`Complex.upperIncompleteGammaLog_log_add_pi_mul_I`,
+  {forward}`Complex.upperIncompleteGammaLog_log_sub_pi_mul_I`: DLMF 8.2.11, both signs, for
+  $`a \notin -\mathbb{N}`;
+* {forward}`Complex.tendsto_upperIncompleteGamma_nhdsWithin_im_pos`,
+  {forward}`Complex.tendsto_upperIncompleteGamma_nhdsWithin_im_neg`: the values on the two banks of
+  the cut, $`\Gamma(a, z) \to \operatorname{upperIncompleteGammaLog}(a, \ln x \pm \pi i)` as
+  $`z \to -x` from the upper or lower half-plane, for every $`a`;
+  {forward}`Complex.tendsto_upperIncompleteGamma_neg_add_mul_I` and
+  {forward}`Complex.tendsto_upperIncompleteGamma_neg_sub_mul_I` are the limits along
+  $`y \mapsto -x \pm iy`;
+* {forward}`Complex.upperIncompleteGammaLog_one_left`:
+  $`\operatorname{upperIncompleteGammaLog}(1, w) = e^{-e^w}`.
 
 ## Implementation notes
 
-The correction integral is the increment of any entire primitive `g` of `u ↦ e^{au − e^u}`
-(Mathlib's `Differentiable.isExactOn_univ`) along the vertical segment. On the real axis
-`x ↦ Γ(a, e^x) + g x` has derivative zero by DLMF 8.8.13, so `upperIncompleteGammaLog a` is a
-constant minus `g`; this gives holomorphy in `w` for every `a`, including the poles of `Γ`. On the
-strip `|Im w| < π` the same computation with `Γ(a, e^u)` in place of `−g` shows that the
-continuation is `Γ(a, e^w)`. For `a ∉ −ℕ` the closed form in terms of Tricomi's `γ*` follows on
-that strip from DLMF 8.2.3, and on all of `ℂ` by the identity theorem in `w`. The results at the
-poles `a = −n` and DLMF 8.2.10 follow by continuity in `a`.
+The correction integral is the increment of any entire primitive $`g` of $`u \mapsto e^{au - e^u}`
+(Mathlib's {name}`Differentiable.isExactOn_univ`) along the vertical segment. On the real axis
+$`x \mapsto \Gamma(a, e^x) + g x` has derivative zero by DLMF 8.8.13, so
+{forward_lean (ns := Complex)}`upperIncompleteGammaLog a` is a constant minus $`g`; this gives
+holomorphy in $`w` for every $`a`, including the poles of $`\Gamma`. On the strip
+$`|\operatorname{Im} w| < \pi` the same computation with $`\Gamma(a, e^u)` in place of $`-g` shows
+that the continuation is $`\Gamma(a, e^w)`. For $`a \notin -\mathbb{N}` the closed form in terms of
+Tricomi's $`\gamma^*` follows on that strip from DLMF 8.2.3, and on all of $`\mathbb{C}` by the
+identity theorem in $`w`. The results at the poles $`a = -n` and DLMF 8.2.10 follow by continuity in
+$`a`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.2(ii), <https://dlmf.nist.gov/8.2.ii>.
+* NIST Digital Library of Mathematical Functions, §8.2(ii), {url}`https://dlmf.nist.gov/8.2.ii`.
 
-The proofs of DLMF 8.2.9–8.2.11 and of the limiting form are adapted from the
-lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/IncompleteGamma/ContinuedProperties.lean` (`upperIncompleteGammaOnLog_eq_Gamma_sub`,
-`upperIncompleteGammaOnLog_monodromy`, `upperIncompleteGammaOnLog_monodromy_limit`,
-`upperIncompleteGammaOnLog_halfTurn`, `upperIncompleteGammaOnLog_jump`), whose continuation
-`upperIncompleteGammaOnLog` (in `DLMF/IncompleteGamma/Basic.lean`) starts the segment at
-`log (exp w)` instead of `Re w`. The rest of the proofs are new.
+The proofs of DLMF 8.2.9–8.2.11 and of the limiting form are adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/IncompleteGamma/ContinuedProperties.lean
+(the source's closed-form lemma, its monodromy lemma,
+its limiting monodromy lemma, its half-turn lemma,
+its jump lemma), whose continuation upperIncompleteGammaOnLog (in
+DLMF/IncompleteGamma/Basic.lean) starts the segment at {forward_lean (ns := Complex)}`log (exp w)`
+instead of $`\operatorname{Re} w`. The rest of the proofs are new.
 -/
 
 public section
@@ -93,18 +112,20 @@ open scoped Real Topology Nat
 
 namespace Complex
 
-/-- `Γ(a, e^w)` on the logarithmic plane, continued from the positive axis by integrating
-`−e^{au − e^u}` along the vertical segment from `Re w` to `w`. This integrand is entire in `u`,
-and on the strip `|Im u| < π` it is the derivative of the principal function `Γ(a, e^u)`. It is
-entire in `a` and in `w` (`Complex.differentiable_upperIncompleteGammaLog_left`,
-`Complex.differentiable_upperIncompleteGammaLog`). -/
+/-- $`\Gamma(a, e^w)` on the logarithmic plane, continued from the positive axis by integrating
+$`-e^{au - e^u}` along the vertical segment from $`\operatorname{Re} w` to {lean}`w`. This integrand
+is entire in $`u`, and on the strip $`|\operatorname{Im} u| < \pi` it is the derivative of the
+principal function $`\Gamma(a, e^u)`. It is entire in {lean}`a` and in {lean}`w`
+({forward}`Complex.differentiable_upperIncompleteGammaLog_left`,
+{forward}`Complex.differentiable_upperIncompleteGammaLog`). -/
 def upperIncompleteGammaLog (a w : ℂ) : ℂ :=
   upperIncompleteGamma a (Real.exp w.re) -
     ∫ s in (0 : ℝ)..1, I * w.im *
       cexp (a * ((w.re : ℂ) + I * ((s * w.im : ℝ) : ℂ)) -
         cexp ((w.re : ℂ) + I * ((s * w.im : ℝ) : ℂ)))
 
-/-- The defining correction integral along the vertical segment from `Re w` to `w`. -/
+/-- The defining correction integral along the vertical segment from $`\operatorname{Re} w` to
+{lean}`w`. -/
 theorem upperIncompleteGammaLog_def (a w : ℂ) :
     upperIncompleteGammaLog a w =
       upperIncompleteGamma a (Real.exp w.re) -
@@ -112,15 +133,17 @@ theorem upperIncompleteGammaLog_def (a w : ℂ) :
           cexp (a * ((w.re : ℂ) + I * ((s * w.im : ℝ) : ℂ)) -
             cexp ((w.re : ℂ) + I * ((s * w.im : ℝ) : ℂ))) := (rfl)
 
-/-- On the real axis the correction integral vanishes: `upperIncompleteGammaLog a x = Γ(a, e^x)`.
+/-- On the real axis the correction integral vanishes:
+$`\operatorname{upperIncompleteGammaLog}(a, x) = \Gamma(a, e^x)`.
 -/
 @[simp]
 theorem upperIncompleteGammaLog_ofReal (a : ℂ) (x : ℝ) :
     upperIncompleteGammaLog a x = upperIncompleteGamma a (cexp x) := by
   simp [upperIncompleteGammaLog_def]
 
-/-- The correction integral of `Complex.upperIncompleteGammaLog` is the increment of `F` from
-`Re w` to `w`, when `F` has derivative `e^{au − e^u}` on the vertical segment between them. -/
+/-- The correction integral of {name}`Complex.upperIncompleteGammaLog` is the increment of {lean}`F`
+from $`\operatorname{Re} w` to {lean}`w`, when {lean}`F` has derivative $`e^{au - e^u}` on the
+vertical segment between them. -/
 private theorem integral_correction_eq_sub {a w : ℂ} {F : ℂ → ℂ}
     (hF : ∀ t : ℝ, t ∈ Icc (0 : ℝ) 1 → HasDerivAt F
       (cexp (a * ((w.re : ℂ) + t • (I * w.im)) - cexp ((w.re : ℂ) + t • (I * w.im))))
@@ -138,8 +161,8 @@ private theorem integral_correction_eq_sub {a w : ℂ} {F : ℂ → ℂ}
   simp_rw [hγ, mul_comm I]
   exact h
 
-/-- On the strip `|Im u| < π`, `∂_u Γ(a, e^u) = −e^{au − e^u}` (DLMF 8.8.13 composed with
-`exp`). -/
+/-- On the strip $`|\operatorname{Im} u| < \pi`, $`\partial_u \Gamma(a, e^u) = -e^{au - e^u}` (DLMF
+8.8.13 composed with {name}`exp`). -/
 theorem hasDerivAt_upperIncompleteGamma_exp (a : ℂ) {u : ℂ} (hu : |u.im| < π) :
     HasDerivAt (fun v => upperIncompleteGamma a (cexp v)) (-cexp (a * u - cexp u)) u := by
   refine ((hasDerivAt_upperIncompleteGamma (exp_mem_slitPlane_of_abs_im_lt hu) a).comp u
@@ -148,8 +171,8 @@ theorem hasDerivAt_upperIncompleteGamma_exp (a : ℂ) {u : ℂ} (hu : |u.im| < �
   rw [cpow_def_of_ne_zero (exp_ne_zero u), log_exp h₁ h₂.le, neg_mul, ← exp_add, ← exp_add]
   ring_nf
 
-/-- **DLMF 8.8.13 on the logarithmic plane**: `∂_w upperIncompleteGammaLog a w = −e^{aw − e^w}`,
-for every `a`. -/
+/-- *DLMF 8.8.13 on the logarithmic plane*:
+$`\partial_w \operatorname{upperIncompleteGammaLog}(a, w) = -e^{aw - e^w}`, for every {lean}`a`. -/
 theorem hasDerivAt_upperIncompleteGammaLog (a w : ℂ) :
     HasDerivAt (upperIncompleteGammaLog a) (-cexp (a * w - cexp w)) w := by
   obtain ⟨g, hg⟩ := (by fun_prop : Differentiable ℂ fun u => cexp (a * u - cexp u)).isExactOn_univ
@@ -172,18 +195,18 @@ theorem hasDerivAt_upperIncompleteGammaLog (a w : ℂ) :
   rw [heq]
   exact (hg' w).const_sub _
 
-/-- `upperIncompleteGammaLog a` is entire, for every `a`. -/
+/-- {lean}`upperIncompleteGammaLog a` is entire, for every {lean}`a`. -/
 theorem differentiable_upperIncompleteGammaLog (a : ℂ) :
     Differentiable ℂ (upperIncompleteGammaLog a) :=
   fun w => (hasDerivAt_upperIncompleteGammaLog a w).differentiableAt
 
-/-- `∂_w upperIncompleteGammaLog a w = −e^{aw − e^w}`, as a function. -/
+/-- $`\partial_w \operatorname{upperIncompleteGammaLog}(a, w) = -e^{aw - e^w}`, as a function. -/
 @[simp]
 theorem deriv_upperIncompleteGammaLog (a : ℂ) :
     deriv (upperIncompleteGammaLog a) = fun w => -cexp (a * w - cexp w) :=
   funext fun w => (hasDerivAt_upperIncompleteGammaLog a w).deriv
 
-/-- `upperIncompleteGammaLog · w` is entire, for every `w`. -/
+/-- {lean}`fun a => upperIncompleteGammaLog a w` is entire, for every {lean}`w`. -/
 theorem differentiable_upperIncompleteGammaLog_left (w : ℂ) :
     Differentiable ℂ fun a => upperIncompleteGammaLog a w := by
   -- the correction integrand, as a function of the parameter and of the path variable
@@ -210,7 +233,7 @@ theorem differentiable_upperIncompleteGammaLog_left (w : ℂ) :
 
 /-! ### The principal sheet -/
 
-/-- On the strip `|Im w| < π` the continuation is `Γ(a, e^w)`. -/
+/-- On the strip $`|\operatorname{Im} w| < \pi` the continuation is $`\Gamma(a, e^w)`. -/
 theorem upperIncompleteGammaLog_eq_upperIncompleteGamma_exp (a : ℂ) {w : ℂ} (hw : |w.im| < π) :
     upperIncompleteGammaLog a w = upperIncompleteGamma a (cexp w) := by
   -- the vertical segment from `Re w` to `w` stays in the strip
@@ -224,7 +247,8 @@ theorem upperIncompleteGammaLog_eq_upperIncompleteGamma_exp (a : ℂ) {w : ℂ} 
     ofReal_exp]
   ring
 
-/-- **The principal sheet**: `upperIncompleteGammaLog a (log z) = Γ(a, z)` on the slit plane. -/
+/-- *The principal sheet*: $`\operatorname{upperIncompleteGammaLog}(a, \log(z)) = \Gamma(a, z)` on
+the slit plane. -/
 theorem upperIncompleteGammaLog_log {z : ℂ} (hz : z ∈ slitPlane) (a : ℂ) :
     upperIncompleteGammaLog a (Complex.log z) = upperIncompleteGamma a z := by
   have hz' := mem_slitPlane_iff_arg.1 hz
@@ -232,20 +256,21 @@ theorem upperIncompleteGammaLog_log {z : ℂ} (hz : z ∈ slitPlane) (a : ℂ) :
   rw [log_im, abs_lt]
   exact ⟨neg_pi_lt_arg z, (arg_le_pi z).lt_of_ne hz'.1⟩
 
-/-- On the strip `−π < Im w ≤ π`, `P(a, e^w) = e^{aw} γ*(a, e^w)`. -/
+/-- On the strip $`-\pi < \operatorname{Im} w \le \pi`, $`P(a, e^w) = e^{aw} \gamma^*(a, e^w)`. -/
 theorem regularizedGamma_exp (a : ℂ) {w : ℂ} (hw₁ : -π < w.im) (hw₂ : w.im ≤ π) :
     regularizedGamma a (cexp w) = cexp (a * w) * tricomiIncompleteGamma a (cexp w) := by
   rw [regularizedGamma_def, cpow_def_of_ne_zero (exp_ne_zero w), log_exp hw₁ hw₂, mul_comm w]
 
-/-- On the strip `−π < Im w ≤ π`, `γ(a, e^w) = Γ(a) e^{aw} γ*(a, e^w)`. -/
+/-- On the strip $`-\pi < \operatorname{Im} w \le \pi`,
+$`\gamma(a, e^w) = \Gamma(a) e^{aw} \gamma^*(a, e^w)`. -/
 theorem lowerIncompleteGamma_exp (a : ℂ) {w : ℂ} (hw₁ : -π < w.im) (hw₂ : w.im ≤ π) :
     lowerIncompleteGamma a (cexp w) =
       Gamma a * cexp (a * w) * tricomiIncompleteGamma a (cexp w) := by
   rw [lowerIncompleteGamma_def, regularizedGamma_exp a hw₁ hw₂, mul_assoc]
 
-/-- **DLMF 8.2.8** for the regularized function in the logarithmic coordinate: the continuation
-`e^{aw} γ*(a, e^w)` of `P(a, e^w)` (`Complex.regularizedGamma_exp`) picks up the factor
-`e^{2πima}` on the `m`-th sheet, for every `a`. -/
+/-- *DLMF 8.2.8* for the regularized function in the logarithmic coordinate: the continuation
+$`e^{aw} \gamma^*(a, e^w)` of $`P(a, e^w)` ({name}`Complex.regularizedGamma_exp`) picks up the
+factor $`e^{2\pi i m a}` on the {lean}`m`-th sheet, for every {lean}`a`. -/
 theorem exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I (a w : ℂ) (m : ℤ) :
     cexp (a * (w + 2 * π * I * m)) * tricomiIncompleteGamma a (cexp (w + 2 * π * I * m)) =
       cexp (2 * π * I * m * a) * (cexp (a * w) * tricomiIncompleteGamma a (cexp w)) := by
@@ -254,16 +279,18 @@ theorem exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I (a w : ℂ) (m : ℤ
   have ha : a * (w + 2 * π * I * m) = 2 * π * I * m * a + a * w := by ring
   rw [he, ha, exp_add, mul_assoc]
 
-/-- **DLMF 8.2.8** in the logarithmic coordinate: the continuation
-`Γ(a) e^{aw} γ*(a, e^w)` of `γ(a, e^w)` (`Complex.lowerIncompleteGamma_exp`) picks up the factor
-`e^{2πima}` on the `m`-th sheet. -/
+/-- *DLMF 8.2.8* in the logarithmic coordinate: the continuation
+$`\Gamma(a) e^{aw} \gamma^*(a, e^w)` of $`\gamma(a, e^w)` ({name}`Complex.lowerIncompleteGamma_exp`)
+picks up the factor $`e^{2\pi i m a}` on the {lean}`m`-th sheet. -/
 theorem Gamma_mul_exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I (a w : ℂ) (m : ℤ) :
     Gamma a * cexp (a * (w + 2 * π * I * m)) * tricomiIncompleteGamma a (cexp (w + 2 * π * I * m)) =
       cexp (2 * π * I * m * a) * (Gamma a * cexp (a * w) * tricomiIncompleteGamma a (cexp w)) := by
   rw [mul_assoc, exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I]
   ring
 
-/-- Away from the poles of `Γ`, `upperIncompleteGammaLog a w = Γ(a) − Γ(a) e^{aw} γ*(a, e^w)`. -/
+/-- Away from the poles of $`\Gamma`,
+$`\operatorname{upperIncompleteGammaLog}(a, w) = \Gamma(a) - \Gamma(a) e^{aw} \gamma^*(a, e^w)`.
+-/
 theorem upperIncompleteGammaLog_eq_Gamma_sub {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) (w : ℂ) :
     upperIncompleteGammaLog a w =
       Gamma a - Gamma a * cexp (a * w) * tricomiIncompleteGamma a (cexp w) := by
@@ -283,7 +310,8 @@ theorem upperIncompleteGammaLog_eq_Gamma_sub {a : ℂ} (ha : ∀ n : ℕ, a ≠ 
     ← upperIncompleteGamma_add_lowerIncompleteGamma ha (exp_mem_slitPlane_of_abs_im_lt hu)]
   ring
 
-/-- `upperIncompleteGammaLog 1 w = e^{−e^w}`, the case `a = 1` of `Γ(1, z) = e^{−z}`. -/
+/-- $`\operatorname{upperIncompleteGammaLog}(1, w) = e^{-e^w}`, the case $`a = 1` of
+$`\Gamma(1, z) = e^{-z}`. -/
 @[simp]
 theorem upperIncompleteGammaLog_one_left (w : ℂ) :
     upperIncompleteGammaLog 1 w = cexp (-cexp w) := by
@@ -294,8 +322,8 @@ theorem upperIncompleteGammaLog_one_left (w : ℂ) :
 
 /-! ### Continuation formulas -/
 
-/-- **DLMF 8.2.9** away from the poles of `Γ`:
-`Γ(a, e^{w + 2πim}) = e^{2πima} Γ(a, e^w) + (1 − e^{2πima}) Γ(a)`. -/
+/-- *DLMF 8.2.9* away from the poles of $`\Gamma`:
+$`\Gamma(a, e^{w + 2\pi i m}) = e^{2\pi i m a} \Gamma(a, e^w) + (1 - e^{2\pi i m a}) \Gamma(a)`. -/
 theorem upperIncompleteGammaLog_add_two_pi_mul_I {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) (w : ℂ)
     (m : ℤ) :
     upperIncompleteGammaLog a (w + 2 * π * I * m) =
@@ -305,10 +333,12 @@ theorem upperIncompleteGammaLog_add_two_pi_mul_I {a : ℂ} (ha : ∀ n : ℕ, a 
     Gamma_mul_exp_mul_tricomiIncompleteGamma_exp_add_two_pi_mul_I]
   ring
 
-/-- The jump of `Γ(1 − p, ·)` around the origin in reflection form: for every complex `p` and every
-integer `m`, `(e^{2πimp} − 1) Γ(1 − p) = 2πi e^{mpπi} Γ(p)⁻¹ (sin(mpπ)/sin(pπ))`. At the integers
-both sides vanish, the left because `e^{2πimp} = 1` or `Γ(1 − p) = 0`, the right because
-`sin(pπ) = 0`. -/
+/-- The jump of $`\Gamma(1 - p, \cdot)` around the origin in reflection form: for every complex
+{lean}`p` and every integer {lean}`m`,
+$`(e^{2\pi i m p} - 1) \Gamma(1 - p) = 2\pi i e^{m p \pi i} \Gamma(p)^{-1} (\sin(m p \pi)/\sin(p \pi))`.
+At the integers both sides vanish, the left because $`e^{2\pi i m p} = 1` or $`\Gamma(1 - p) = 0`,
+the right because $`\sin(p\pi) = 0`.
+-/
 theorem exp_two_pi_mul_I_mul_sub_one_mul_Gamma_one_sub (p : ℂ) (m : ℤ) :
     (cexp (2 * π * I * m * p) - 1) * Gamma (1 - p) =
       2 * π * I * cexp (m * p * π * I) / Gamma p * (sin (m * p * π) / sin (p * π)) := by
@@ -333,8 +363,8 @@ theorem exp_two_pi_mul_I_mul_sub_one_mul_Gamma_one_sub (p : ℂ) (m : ℤ) :
   rw [he, h₁]
   field_simp
 
-/-- **DLMF 8.2.9 at `a = −n`**, the limiting form:
-`Γ(−n, e^{w + 2πim}) = Γ(−n, e^w) − 2πim (−1)ⁿ/n!`. -/
+/-- *DLMF 8.2.9 at $`a = -n`*, the limiting form:
+$`\Gamma(-n, e^{w + 2\pi i m}) = \Gamma(-n, e^w) - 2\pi i m (-1)^n/n!`. -/
 theorem upperIncompleteGammaLog_neg_natCast_add_two_pi_mul_I (n : ℕ) (w : ℂ) (m : ℤ) :
     upperIncompleteGammaLog (-n) (w + 2 * π * I * m) =
       upperIncompleteGammaLog (-n) w - 2 * π * I * m * (-1) ^ n / (n ! : ℂ) := by
@@ -385,9 +415,10 @@ theorem upperIncompleteGammaLog_neg_natCast_add_two_pi_mul_I (n : ℕ) (w : ℂ)
   rw [hc] at h ⊢
   linear_combination h
 
-/-- The closed form of `Complex.upperIncompleteGammaLog` at a shift of the principal logarithm:
-`Γ(a, e^{log z + t}) = Γ(a) (1 − z^a e^{at} γ*(a, z e^t))` for `a ∉ −ℕ`, `z ≠ 0` and every
-`t : ℂ`. DLMF 8.2.11 is the case `t = ±πi`. -/
+/-- The closed form of {name}`Complex.upperIncompleteGammaLog` at a shift of the principal
+logarithm: $`\Gamma(a, e^{\log z + t}) = \Gamma(a) (1 - z^a e^{at} \gamma^*(a, z e^t))` for
+$`a \notin -\mathbb{N}`, $`z \ne 0` and every $`t : \mathbb{C}`. DLMF 8.2.11 is the case
+$`t = \pm\pi i`. -/
 theorem upperIncompleteGammaLog_log_add {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ} (hz : z ≠ 0)
     (t : ℂ) :
     upperIncompleteGammaLog a (Complex.log z + t) =
@@ -397,16 +428,18 @@ theorem upperIncompleteGammaLog_log_add {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {
   rw [upperIncompleteGammaLog_eq_Gamma_sub ha, he, exp_add, exp_log hz]
   ring
 
-/-- **DLMF 8.2.11** (upper sign): `Γ(a, z e^{πi}) = Γ(a) (1 − z^a e^{πia} γ*(a, −z))` for `a ∉ −ℕ`
-and `z ≠ 0`. -/
+/-- *DLMF 8.2.11* (upper sign):
+$`\Gamma(a, z e^{\pi i}) = \Gamma(a) (1 - z^a e^{\pi i a} \gamma^*(a, -z))` for
+$`a \notin -\mathbb{N}` and $`z \ne 0`. -/
 theorem upperIncompleteGammaLog_log_add_pi_mul_I {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ}
     (hz : z ≠ 0) :
     upperIncompleteGammaLog a (Complex.log z + π * I) =
       Gamma a * (1 - z ^ a * cexp (π * I * a) * tricomiIncompleteGamma a (-z)) := by
   rw [upperIncompleteGammaLog_log_add ha hz, exp_pi_mul_I, mul_neg_one, mul_comm a]
 
-/-- **DLMF 8.2.11** (lower sign): `Γ(a, z e^{−πi}) = Γ(a) (1 − z^a e^{−πia} γ*(a, −z))` for
-`a ∉ −ℕ` and `z ≠ 0`. -/
+/-- *DLMF 8.2.11* (lower sign):
+$`\Gamma(a, z e^{-\pi i}) = \Gamma(a) (1 - z^a e^{-\pi i a} \gamma^*(a, -z))` for
+$`a \notin -\mathbb{N}` and $`z \ne 0`. -/
 theorem upperIncompleteGammaLog_log_sub_pi_mul_I {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) {z : ℂ}
     (hz : z ≠ 0) :
     upperIncompleteGammaLog a (Complex.log z - π * I) =
@@ -414,9 +447,9 @@ theorem upperIncompleteGammaLog_log_sub_pi_mul_I {a : ℂ} (ha : ∀ n : ℕ, a 
   rw [sub_eq_add_neg, upperIncompleteGammaLog_log_add ha hz, exp_neg, exp_pi_mul_I, inv_neg,
     inv_one, mul_neg_one, mul_neg, mul_comm a]
 
-/-- **DLMF 8.2.10**, for every `a`:
-`e^{−πia} Γ(a, e^{w + πi}) − e^{πia} Γ(a, e^{w − πi}) = −2πi / Γ(1 − a)`, with Mathlib's entire
-reciprocal `(Γ(1 − a))⁻¹`. -/
+/-- *DLMF 8.2.10*, for every {lean}`a`:
+$`e^{-\pi i a} \Gamma(a, e^{w + \pi i}) - e^{\pi i a} \Gamma(a, e^{w - \pi i}) = -2\pi i / \Gamma(1 - a)`,
+with Mathlib's entire reciprocal $`(\Gamma(1 - a))^{-1}`. -/
 theorem exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub (a w : ℂ) :
     cexp (-(π * I * a)) * upperIncompleteGammaLog a (w + π * I) -
         cexp (π * I * a) * upperIncompleteGammaLog a (w - π * I) =
@@ -461,10 +494,11 @@ theorem exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub (a w : ℂ) :
 
 /-! ### The two banks of the cut -/
 
-/-- **The upper bank of the cut**, as a limit from the upper half-plane: for `x > 0` and every
-`a`, `Γ(a, z) → upperIncompleteGammaLog a (ln x + πi)` as `z → −x` with `Im z > 0`. The half-plane
-is open: it excludes the cut, where the values `Γ(a, −x)` of `upperIncompleteGamma` are a
-convention and need not agree with this analytic continuation. -/
+/-- *The upper bank of the cut*, as a limit from the upper half-plane: for $`x > 0` and every
+{lean}`a`, $`\Gamma(a, z) \to \operatorname{upperIncompleteGammaLog}(a, \ln x + \pi i)` as
+$`z \to -x` with $`\operatorname{Im} z > 0`. The half-plane is open: it excludes the cut, where the
+values $`\Gamma(a, -x)` of {name}`upperIncompleteGamma` are a convention and need not agree with
+this analytic continuation. -/
 theorem tendsto_upperIncompleteGamma_nhdsWithin_im_pos (a : ℂ) {x : ℝ} (hx : 0 < x) :
     Tendsto (upperIncompleteGamma a) (𝓝[{z : ℂ | 0 < z.im}] (-(x : ℂ)))
       (𝓝 (upperIncompleteGammaLog a (Real.log x + π * I))) := by
@@ -478,8 +512,9 @@ theorem tendsto_upperIncompleteGamma_nhdsWithin_im_pos (a : ℂ) {x : ℝ} (hx :
   filter_upwards [self_mem_nhdsWithin] with z hz
   exact upperIncompleteGammaLog_log (mem_slitPlane_iff.2 (Or.inr hz.ne')) a
 
-/-- **The lower bank of the cut**, as a limit from the lower half-plane: for `x > 0` and every
-`a`, `Γ(a, z) → upperIncompleteGammaLog a (ln x − πi)` as `z → −x` with `Im z < 0`. -/
+/-- *The lower bank of the cut*, as a limit from the lower half-plane: for $`x > 0` and every
+{lean}`a`, $`\Gamma(a, z) \to \operatorname{upperIncompleteGammaLog}(a, \ln x - \pi i)` as
+$`z \to -x` with $`\operatorname{Im} z < 0`. -/
 theorem tendsto_upperIncompleteGamma_nhdsWithin_im_neg (a : ℂ) {x : ℝ} (hx : 0 < x) :
     Tendsto (upperIncompleteGamma a) (𝓝[{z : ℂ | z.im < 0}] (-(x : ℂ)))
       (𝓝 (upperIncompleteGammaLog a (Real.log x - π * I))) := by
@@ -490,8 +525,9 @@ theorem tendsto_upperIncompleteGamma_nhdsWithin_im_neg (a : ℂ) {x : ℝ} (hx :
   filter_upwards [self_mem_nhdsWithin] with z hz
   exact upperIncompleteGammaLog_log (mem_slitPlane_iff.2 (Or.inr hz.ne)) a
 
-/-- **The upper bank of the cut**: for `x > 0` and every `a`,
-`Γ(a, −x + iy) → upperIncompleteGammaLog a (ln x + πi)` as `y → 0+`. -/
+/-- *The upper bank of the cut*: for $`x > 0` and every {lean}`a`,
+$`\Gamma(a, -x + iy) \to \operatorname{upperIncompleteGammaLog}(a, \ln x + \pi i)` as $`y \to 0+`.
+-/
 theorem tendsto_upperIncompleteGamma_neg_add_mul_I (a : ℂ) {x : ℝ} (hx : 0 < x) :
     Tendsto (fun y : ℝ => upperIncompleteGamma a (-x + y * I)) (𝓝[>] 0)
       (𝓝 (upperIncompleteGammaLog a (Real.log x + π * I))) := by
@@ -503,8 +539,9 @@ theorem tendsto_upperIncompleteGamma_neg_add_mul_I (a : ℂ) {x : ℝ} (hx : 0 <
   · filter_upwards [self_mem_nhdsWithin] with y hy
     simpa using hy
 
-/-- **The lower bank of the cut**: for `x > 0` and every `a`,
-`Γ(a, −x − iy) → upperIncompleteGammaLog a (ln x − πi)` as `y → 0+`. -/
+/-- *The lower bank of the cut*: for $`x > 0` and every {lean}`a`,
+$`\Gamma(a, -x - iy) \to \operatorname{upperIncompleteGammaLog}(a, \ln x - \pi i)` as $`y \to 0+`.
+-/
 theorem tendsto_upperIncompleteGamma_neg_sub_mul_I (a : ℂ) {x : ℝ} (hx : 0 < x) :
     Tendsto (fun y : ℝ => upperIncompleteGamma a (-x - y * I)) (𝓝[>] 0)
       (𝓝 (upperIncompleteGammaLog a (Real.log x - π * I))) := by

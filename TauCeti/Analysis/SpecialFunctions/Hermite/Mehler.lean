@@ -16,49 +16,54 @@ import Mathlib.RingTheory.Polynomial.Tower
 import TauCeti.Analysis.SpecialFunctions.Hermite.Bound
 import TauCeti.Analysis.SpecialFunctions.Hermite.FourierIntegral
 import TauCeti.RingTheory.Polynomial.Hermite.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mehler's formula for the probabilists' Hermite polynomials
 
-For real `x`, `y` and `|ρ| < 1`, Mehler's formula sums the bilinear generating series of the
-probabilists' Hermite polynomials `Heₙ = Polynomial.hermite n`:
+For real $`x`, $`y` and $`|\rho| < 1`, Mehler's formula sums the bilinear generating series of the
+probabilists' Hermite polynomials $`\operatorname{He}_n` = {name}`Polynomial.hermite` $`n`:
 
-  `∑ₙ Heₙ(x) Heₙ(y) ρⁿ / n! = (1 - ρ²)^(-1/2) exp (-(ρ² x² - 2 ρ x y + ρ² y²) / (2 (1 - ρ²)))`,
+  $`\sum_n \operatorname{He}_n(x) \operatorname{He}_n(y) \rho^n / n! = (1 - \rho^2)^{-1/2} \exp\left(-\frac{\rho^2 x^2 - 2 \rho x y + \rho^2 y^2}{2 (1 - \rho^2)}\right)`,
 
-and the series converges absolutely. For real `ρ`, the right side, as a function of `y`, is
-the density of the law of `ρ x + √(1 - ρ²) Z`, `Z` a standard Gaussian, with respect to the
-standard Gaussian law. With `ρ = e^(-t)` this is the transition density of the
-Ornstein–Uhlenbeck semigroup at time `t`, and Mehler's formula is its expansion in the Hermite
-polynomials, the eigenfunctions of that semigroup. The formula holds for complex `ρ` in the open
+and the series converges absolutely. For real $`\rho`, the right side, as a function of $`y`, is the
+density of the law of $`\rho x + \sqrt{1 - \rho^2} Z`, $`Z` a standard Gaussian, with respect to the
+standard Gaussian law. With $`\rho = e^{-t}` this is the transition density of the
+Ornstein–Uhlenbeck semigroup at time $`t`, and Mehler's formula is its expansion in the Hermite
+polynomials, the eigenfunctions of that semigroup. The formula holds for complex $`\rho` in the open
 unit disc, with the principal branch of the power.
 
 ## Main statements
 
-* `TauCeti.hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_norm_lt_one`:
-  Mehler's formula for complex `ρ` with `‖ρ‖ < 1`.
-* `TauCeti.summable_norm_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial`:
+* {forward}`TauCeti.hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_norm_lt_one`:
+  Mehler's formula for complex $`\rho` with $`\|\rho\| < 1`.
+* {forward}`TauCeti.summable_norm_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial`:
   its absolute convergence.
-* `TauCeti.hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_abs_lt_one`,
-  `TauCeti.summable_abs_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial`: the real forms.
+* {forward}`TauCeti.hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_abs_lt_one`,
+  {forward}`TauCeti.summable_abs_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial`: the real
+  forms.
 
 ## Proof outline
 
-The Gaussian Fourier representation `TauCeti.integral_pow_mul_cexp_neg_sq_div_two_sub_I_mul`
-writes `Heₙ(y)` as `iⁿ e^(y²/2) / √(2π)` times `∫ sⁿ e^(-s²/2 - i y s) ds`. Inserting it in the
-series and summing under the integral with the exponential generating function
-`Polynomial.hasSum_hermite_generating_function` at `t = i ρ s` leaves the Gaussian integral
-`∫ exp (-(1 - ρ²) s² / 2 + i (ρ x - y) s) ds`, evaluated by `integral_cexp_quadratic`. The
-termwise integration is justified by the bound
-`∑ₙ |Heₙ(x)| |ρ s|ⁿ / n! < 2 e^(x²/2 + |ρ|² s²/2)` of
-`TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt`, which is integrable against
-`e^(-s²/2)` because `|ρ| < 1`.
+The Gaussian Fourier representation {name}`TauCeti.integral_pow_mul_cexp_neg_sq_div_two_sub_I_mul`
+writes $`\operatorname{He}_n(y)` as $`i^n e^{y^2/2} / \sqrt{2\pi}` times
+$`\int s^n e^{-s^2/2 - i y s} \, ds`. Inserting it in the series and summing under the integral with
+the exponential generating function {name}`Polynomial.hasSum_hermite_generating_function` at
+$`t = i \rho s` leaves the Gaussian integral
+$`\int \exp\left(-(1 - \rho^2) s^2 / 2 + i (\rho x - y) s\right) ds`, evaluated by
+{name}`integral_cexp_quadratic`. The termwise integration is justified by the bound
+$`\sum_n |\operatorname{He}_n(x)| \, |\rho s|^n / n! < 2 e^{x^2/2 + |\rho|^2 s^2/2}` of
+{name}`TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt`, which is integrable against
+$`e^{-s^2/2}` because $`|\rho| < 1`.
 
 ## References
 
 * F. G. Mehler, *Ueber die Entwicklung einer Function von beliebig vielen Variablen nach
   Laplaceschen Functionen höherer Ordnung*, J. Reine Angew. Math. 66 (1866), 161–176.
-* *NIST Digital Library of Mathematical Functions*, [18.18.28](https://dlmf.nist.gov/18.18#E28),
-  stated there for the physicists' polynomials `Hₙ(x) = 2^(n/2) Heₙ(x √2)`.
+* _NIST Digital Library of Mathematical Functions_, [18.18.28](https://dlmf.nist.gov/18.18#E28),
+  stated there for the physicists' polynomials $`H_n(x) = 2^{n/2} \operatorname{He}_n(x \sqrt{2})`.
 -/
 
 public section
@@ -68,8 +73,8 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- The integrand obtained by inserting the Fourier representation of `Heₙ(y)` into the
-`n`-th term of Mehler's series. -/
+/-- The integrand obtained by inserting the Fourier representation of $`\operatorname{He}_n(y)` into
+the {lean}`n`-th term of Mehler's series. -/
 private noncomputable def mehlerIntegrand (x y : ℝ) (ρ : ℂ) (n : ℕ) (s : ℝ) : ℂ :=
   aeval (x : ℂ) (hermite n) * (I * ρ * s) ^ n / n ! *
     cexp (-(s : ℂ) ^ 2 / 2 - I * y * s)
@@ -92,7 +97,7 @@ private theorem integrable_mehlerIntegrand (x y : ℝ) (ρ : ℂ) (n : ℕ) :
   simp only [mehlerIntegrand, mul_pow]
   ring
 
-/-- The `n`-th term of Mehler's series, times `√(2π) e^(-y²/2)`, as an integral. -/
+/-- The {lean}`n`-th term of Mehler's series, times $`\sqrt{2\pi} e^{-y^2/2}`, as an integral. -/
 private theorem integral_mehlerIntegrand (x y : ℝ) (ρ : ℂ) (n : ℕ) :
     ∫ s, mehlerIntegrand x y ρ n s =
       aeval (x : ℂ) (hermite n) * aeval (y : ℂ) (hermite n) * ρ ^ n / n ! *
@@ -142,7 +147,7 @@ private theorem tsum_norm_mehlerIntegrand_le (x y : ℝ) (ρ : ℂ) (s : ℝ) :
         congr 2
         ring
 
-/-- The series of norms of the Mehler integrands has an integrable sum when `‖ρ‖ < 1`. -/
+/-- The series of norms of the Mehler integrands has an integrable sum when $`\|\rho\| < 1`. -/
 private theorem integrable_tsum_norm_mehlerIntegrand (x y : ℝ) {ρ : ℂ} (hρ : ‖ρ‖ < 1) :
     Integrable fun s ↦ ∑' n, ‖mehlerIntegrand x y ρ n s‖ := by
   have hb : 0 < (1 - ‖ρ‖ ^ 2) / 2 := by
@@ -159,7 +164,7 @@ private theorem integrable_tsum_norm_mehlerIntegrand (x y : ℝ) {ρ : ℂ} (hρ
   rw [Real.norm_of_nonneg (tsum_nonneg fun n ↦ norm_nonneg _)]
   exact tsum_norm_mehlerIntegrand_le x y ρ s
 
-/-- The integrals of the norms of the Mehler integrands are summable when `‖ρ‖ < 1`. -/
+/-- The integrals of the norms of the Mehler integrands are summable when $`\|\rho\| < 1`. -/
 private theorem summable_integral_norm_mehlerIntegrand (x y : ℝ) {ρ : ℂ} (hρ : ‖ρ‖ < 1) :
     Summable fun n ↦ ∫ s, ‖mehlerIntegrand x y ρ n s‖ :=
   (hasSum_integral_of_dominated_convergence (fun n s ↦ ‖mehlerIntegrand x y ρ n s‖)
@@ -169,14 +174,15 @@ private theorem summable_integral_norm_mehlerIntegrand (x y : ℝ) {ρ : ℂ} (h
     (integrable_tsum_norm_mehlerIntegrand x y hρ)
     (ae_of_all _ fun s ↦ (summable_norm_mehlerIntegrand x y ρ s).hasSum)).summable
 
-/-- The nonzero constant `√(2π) e^(-y²/2)` relating the terms of Mehler's series to the
+/-- The nonzero constant $`\sqrt{2\pi} e^{-y^2/2}` relating the terms of Mehler's series to the
 integrals of the Mehler integrands. -/
 private theorem sqrt_two_pi_mul_cexp_ne_zero (y : ℝ) :
     (Real.sqrt (2 * Real.pi) : ℂ) * cexp (-(y : ℂ) ^ 2 / 2) ≠ 0 :=
   mul_ne_zero (ofReal_ne_zero.2 (Real.sqrt_pos.2 (by positivity)).ne') (Complex.exp_ne_zero _)
 
-/-- **Absolute convergence of Mehler's series.** For real `x`, `y` and complex `ρ` with
-`‖ρ‖ < 1`, the series `∑ₙ Heₙ(x) Heₙ(y) ρⁿ / n!` converges absolutely. -/
+/-- *Absolute convergence of Mehler's series.* For real {lean}`x`, {lean}`y` and complex {lean}`ρ`
+with $`\|\rho\| < 1`, the series $`\sum_n \operatorname{He}_n(x) \operatorname{He}_n(y) \rho^n / n!`
+converges absolutely. -/
 theorem summable_norm_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial (x y : ℝ) {ρ : ℂ}
     (hρ : ‖ρ‖ < 1) :
     Summable fun n : ℕ ↦
@@ -188,8 +194,8 @@ theorem summable_norm_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial (x y
   rw [le_div_iff₀ hc, ← norm_mul, ← integral_mehlerIntegrand]
   exact norm_integral_le_integral_norm _
 
-/-- **Mehler's formula.** For real `x`, `y` and complex `ρ` with `‖ρ‖ < 1`,
-`∑ₙ Heₙ(x) Heₙ(y) ρⁿ / n! = (1 - ρ²)^(-1/2) exp (-(ρ² x² - 2 ρ x y + ρ² y²) / (2 (1 - ρ²)))`,
+/-- *Mehler's formula.* For real {lean}`x`, {lean}`y` and complex {lean}`ρ` with $`\|\rho\| < 1`,
+$`\sum_n \operatorname{He}_n(x) \operatorname{He}_n(y) \rho^n / n! = (1 - \rho^2)^{-1/2} \exp\left(-\frac{\rho^2 x^2 - 2 \rho x y + \rho^2 y^2}{2 (1 - \rho^2)}\right)`,
 with the principal branch of the power. -/
 theorem hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_norm_lt_one (x y : ℝ)
     {ρ : ℂ} (hρ : ‖ρ‖ < 1) :
@@ -239,8 +245,8 @@ private theorem ofReal_aeval_hermite (z : ℝ) (n : ℕ) :
     ((aeval z (hermite n) : ℝ) : ℂ) = aeval (z : ℂ) (hermite n) :=
   (aeval_algebraMap_apply ℂ z (hermite n)).symm
 
-/-- **Absolute convergence of Mehler's series, real form.** For real `x`, `y` and `|ρ| < 1`,
-`∑ₙ |Heₙ(x) Heₙ(y) ρⁿ / n!|` converges. -/
+/-- *Absolute convergence of Mehler's series, real form.* For real {lean}`x`, {lean}`y` and
+$`|\rho| < 1`, $`\sum_n |\operatorname{He}_n(x) \operatorname{He}_n(y) \rho^n / n!|` converges. -/
 theorem summable_abs_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial (x y : ℝ) {ρ : ℝ}
     (hρ : |ρ| < 1) :
     Summable fun n : ℕ ↦ |aeval x (hermite n) * aeval y (hermite n) * ρ ^ n / n !| := by
@@ -250,8 +256,9 @@ theorem summable_abs_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial (x y 
   push_cast
   rw [ofReal_aeval_hermite, ofReal_aeval_hermite]
 
-/-- **Mehler's formula, real form.** For real `x`, `y` and `|ρ| < 1`,
-`∑ₙ Heₙ(x) Heₙ(y) ρⁿ / n! = (1 - ρ²)^(-1/2) exp (-(ρ² x² - 2 ρ x y + ρ² y²) / (2 (1 - ρ²)))`. -/
+/-- *Mehler's formula, real form.* For real {lean}`x`, {lean}`y` and $`|\rho| < 1`,
+$`\sum_n \operatorname{He}_n(x) \operatorname{He}_n(y) \rho^n / n! = (1 - \rho^2)^{-1/2} \exp\left(-\frac{\rho^2 x^2 - 2 \rho x y + \rho^2 y^2}{2 (1 - \rho^2)}\right)`.
+-/
 theorem hasSum_aeval_hermite_mul_aeval_hermite_mul_pow_div_factorial_of_abs_lt_one (x y : ℝ)
     {ρ : ℝ} (hρ : |ρ| < 1) :
     HasSum (fun n : ℕ ↦ aeval x (hermite n) * aeval y (hermite n) * ρ ^ n / n !)

@@ -11,35 +11,39 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.SpecialFunctions.Exponential.MulPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating function of Laguerre polynomials with degree-dependent parameter
 
-For natural numbers `k` and `l`, the Laguerre polynomial `L_l^{(k-l)}` has the binomial form
-`L_l^{(k-l)}(x) = ∑_{s ≤ min(k, l)} C(k, s) (-x)^{l-s} / (l - s)!`
-(`Polynomial.eval_laguerre_natCast_sub`), which makes sense also for `l > k`, where the parameter
-`k - l` is a negative integer. The product of `e^{uz}` with `(z + c)^k` has the Cauchy-product
-coefficients `∑_{s ≤ min(k, l)} C(k, s) c^{k-s} u^{l-s} / (l - s)!`
-(`TauCeti.hasSum_add_pow_mul_exp_min`), and at `c = 1`, `u = -x` this gives the generating
-function `e^{-xz} (1 + z)^m = ∑ₙ L_n^{(m-n)}(x) zⁿ` (Miller, *Lie Theory and Special
+For natural numbers $`k` and $`l`, the Laguerre polynomial $`L_l^{(k-l)}` has the binomial form
+$`L_l^{(k-l)}(x) = \sum_{s \le \min(k, l)} C(k, s) (-x)^{l-s} / (l - s)!`
+({name}`Polynomial.eval_laguerre_natCast_sub`), which makes sense also for $`l > k`, where the
+parameter $`k - l` is a negative integer. The product of $`e^{uz}` with $`(z + c)^k` has the
+Cauchy-product coefficients $`\sum_{s \le \min(k, l)} C(k, s) c^{k-s} u^{l-s} / (l - s)!`
+({name}`TauCeti.hasSum_add_pow_mul_exp_min`), and at $`c = 1`, $`u = -x` this gives the generating
+function $`e^{-xz} (1 + z)^m = \sum_n L_n^{(m-n)}(x) z^n` (Miller, *Lie Theory and Special
 Functions*, §4-2 (4.27), p. 87; Wawrzyńczyk (12.2.1), p. 429).
 
 ## Main results
 
-* `Polynomial.hasSum_laguerre_generating`: `e^{-xz} (1 + z)^m = ∑ₙ L_n^{(m-n)}(x) zⁿ` for all
-  complex `x`, `z`.
+* {forward}`Polynomial.hasSum_laguerre_generating`: $`e^{-xz} (1 + z)^m = \sum_n L_n^{(m-n)}(x) z^n`
+  for all complex $`x`, $`z`.
 
-The result is adapted from lean-SFVK (<https://github.com/bjbraams/lean-SFVK>),
-`SFVK/AffineHeisenberg/Miller.lean` (`hasSum_laguerre_generating`), rewritten for
-`Polynomial.laguerre`.
+The result is adapted from lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/AffineHeisenberg/Miller.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/AffineHeisenberg/Miller.lean)
+({forward (full := Polynomial.hasSum_laguerre_generating)}`hasSum_laguerre_generating`), rewritten
+for {name}`Polynomial.laguerre`.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- **The generating function of `L_n^{(m-n)}`**: `e^{-xz} (1 + z)^m = ∑ₙ L_n^{(m-n)}(x) zⁿ` for
-all complex `x` and `z` (Miller (4.27); Wawrzyńczyk (12.2.1)). -/
+/-- *The generating function of $`L_n^{(m-n)}`*: $`e^{-xz} (1 + z)^m = \sum_n L_n^{(m-n)}(x) z^n`
+for all complex {lean}`x` and {lean}`z` (Miller (4.27); Wawrzyńczyk (12.2.1)). -/
 theorem hasSum_laguerre_generating (m : ℕ) (x z : ℂ) :
     HasSum (fun n : ℕ ↦ (laguerre ((m : ℂ) - n) n).eval x * z ^ n)
       (Complex.exp (-x * z) * (1 + z) ^ m) := by

@@ -10,17 +10,20 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.HalfAngle
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trigonometric evaluation of Jacobi polynomials
 
-`Polynomial.eval_cos_jacobi_natCast` expands a Jacobi polynomial with natural parameters
-at `cos β` in half-angle powers. This gives the polynomial factor in trigonometric
-representations of Wigner's small `d`-functions, for every real angle.
+{forward}`Polynomial.eval_cos_jacobi_natCast` expands a Jacobi polynomial with natural parameters
+at $`\cos \beta` in half-angle powers. This gives the polynomial factor in trigonometric
+representations of Wigner's small $`d`-functions, for every real angle.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 18.5.8, <https://dlmf.nist.gov/18.5>.
+* NIST _Digital Library of Mathematical Functions_, 18.5.8, {url}`https://dlmf.nist.gov/18.5`.
 -/
 
 public section
@@ -29,9 +32,9 @@ open Finset
 
 namespace Polynomial
 
-/-- The Jacobi polynomial with natural parameters at `cos β`, in half-angle powers:
-`P_r^{(a,b)}(cos β) = ∑_{j ≤ r} C(r + a, j) C(r + b, r - j) (-1)^{r-j} cos(β/2)^{2j}
-sin(β/2)^{2(r-j)}`. -/
+/-- The Jacobi polynomial with natural parameters at $`\cos \beta`, in half-angle powers:
+$`P_r^{(a,b)}(\cos \beta) = \sum_{j \le r} \binom{r + a}{j} \binom{r + b}{r - j} (-1)^{r-j} \cos(\beta/2)^{2j} \sin(\beta/2)^{2(r-j)}`.
+-/
 theorem eval_cos_jacobi_natCast (a b r : ℕ) (β : ℝ) :
     (jacobi (a : ℝ) (b : ℝ) r).eval (Real.cos β) =
       ∑ j ∈ range (r + 1), ((r + a).choose j * (r + b).choose (r - j) : ℕ) * (-1) ^ (r - j) *

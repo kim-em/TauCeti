@@ -21,8 +21,9 @@ set_option doc.verso true
 
 For positive $`c` and $`\alpha`, the stretched exponential $`\exp (-c \cdot t^{\alpha})` decays
 faster than every real power of $`t` at infinity. Consequently an error bounded by this exponential
-satisfies the power-decay hypotheses in `WeakFEPair` and hence in the Mellin-transform construction
-of completed zeta and L-functions.
+satisfies the power-decay hypotheses in
+{name (scope := "Mathlib.NumberTheory.LSeries.AbstractFuncEq")}`WeakFEPair` and hence in the
+Mellin-transform construction of completed zeta and L-functions.
 
 The estimate is obtained from Mathlib's {name}`isLittleO_exp_neg_mul_rpow_atTop` by the substitution
 $`u = t^{\alpha}`. No regularity of the dominated function is needed, and its values may lie in any
@@ -34,7 +35,8 @@ In addition, for any function continuous on a ray $`[a, \infty)` with $`0 < a \l
 eventual big-O or pointwise bound by $`\exp (-p \cdot u^{\alpha})` at infinity upgrades to a uniform
 bound $`C \cdot \exp (-p \cdot u^{\alpha})` on all of $`[a, \infty)`, with $`C \ge 0`. Dividing the
 argument by a positive real $`N` preserves stretched-exponential asymptotic bounds
-`f =O[atTop] fun u ↦ exp (-c * u ^ α)`, rescaling the coefficient from $`c` to $`c / N^{\alpha}`.
+$`f = O\left(\exp(-c \cdot u^{\alpha})\right)` as $`u \to \infty`, rescaling the coefficient from
+$`c` to $`c / N^{\alpha}`.
 
 On the complex side, for $`c \ge 0` and $`|\alpha| \le 1` the principal power satisfies
 $`c \cos (\alpha \pi) \|z\|^{\alpha} \le \operatorname{Re} (c z^{\alpha})` on the whole plane, which
@@ -48,7 +50,7 @@ fails along $`\operatorname{cobounded}(\mathbb{C})`, because $`\exp (-c z^{1/2})
 the negative real axis. The function $`\exp(-c(z)^{\alpha})` is holomorphic on the slit plane:
 {forward}`TauCeti.differentiableAt_cexp_neg_mul_cpow`. These estimates generalize the fourth-root
 case of the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
-`DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean`.
+[DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Basics/OrderSymbols.lean).
 -/
 
 public section
@@ -77,7 +79,7 @@ theorem isBigO_rpow_of_isBigO_exp_neg {E : Type*} [Norm E] {f : ℝ → E} {c α
   (hf.trans_isLittleO (isLittleO_exp_neg_mul_rpow_rpow_atTop hc hα r)).isBigO
 
 /-- A power times a stretched exponential with positive rate {lean}`c` and exponent {lean}`α` is
-summable over the natural numbers: `∑ n ^ k exp (-c n ^ α) < ∞`. -/
+summable over the natural numbers: $`\sum_{n} n^{k} \exp(-c n^{\alpha}) < \infty`. -/
 theorem summable_pow_mul_exp_neg_mul_rpow {c α : ℝ} (hc : 0 < c) (hα : 0 < α) (k : ℕ) :
     Summable fun n : ℕ ↦ (n : ℝ) ^ k * exp (-c * (n : ℝ) ^ α) := by
   -- `exp (-c n ^ α) = O(n ^ (-(k + 2)))`, so the terms are `O(n ^ (-2))`.

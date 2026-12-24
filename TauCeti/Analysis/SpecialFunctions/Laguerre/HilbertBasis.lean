@@ -11,21 +11,26 @@ public import TauCeti.Analysis.SpecialFunctions.Laguerre.Measure
 public import TauCeti.RingTheory.Polynomial.Laguerre.Basic
 import TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness
 import TauCeti.Analysis.SpecialFunctions.Laguerre.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert bases from the Laguerre polynomials
 
-For `α > -1` the Laguerre polynomials normalized by `√(Γ(n + α + 1) / n!)` form a Hilbert basis
-of `L²(laguerreMeasure α)`. Multiplying these polynomials by `x ^ (α / 2) * exp (-x / 2)` gives
-the Laguerre functions, a Hilbert basis for Lebesgue measure on `(0, ∞)`.
+For $`\alpha > -1` the Laguerre polynomials normalized by $`\sqrt{\Gamma(n + \alpha + 1) / n!}` form
+a Hilbert basis of $`L^2(\operatorname{laguerreMeasure}(\alpha))`. Multiplying these polynomials by
+$`x^{\alpha / 2} \cdot \exp (-x / 2)` gives the Laguerre functions, a Hilbert basis for Lebesgue
+measure on $`(0, \infty)`.
 
-Over any `RCLike` scalar field, `Polynomial.exists_hilbertBasis_laguerreMeasure` and
-`Polynomial.exists_hilbertBasis_laguerreFunction` identify the basis vectors by these formulas
-almost everywhere for the Laguerre measure and for Lebesgue measure on `(0, ∞)`, respectively.
+Over any {name}`RCLike` scalar field, {forward}`Polynomial.exists_hilbertBasis_laguerreMeasure` and
+{forward}`Polynomial.exists_hilbertBasis_laguerreFunction` identify the basis vectors by these
+formulas almost everywhere for the Laguerre measure and for Lebesgue measure on $`(0, \infty)`,
+respectively.
 
-The bases specialize `TauCeti.hilbertBasisOfWeightedMeasure` and
-`TauCeti.hilbertBasisOfOrthogonalSystem`, with completeness from
-`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`. The Laguerre weight and squared norms
+The bases specialize {name}`TauCeti.hilbertBasisOfWeightedMeasure` and
+{name}`TauCeti.hilbertBasisOfOrthogonalSystem`, with completeness from
+{name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`. The Laguerre weight and squared norms
 are those of DLMF Table 18.3.1.
 -/
 
@@ -61,8 +66,8 @@ private theorem laguerre_basis_hypotheses (hα : -1 < α) :
   exact ⟨hmem, hc, horth, orthogonal_span_range_bareNormalizedLp_eq_bot (laguerre α) w c
     (degree_laguerre α) hc hexp hmem⟩
 
-/-- For `-1 < α`, the Laguerre polynomials divided by `√(Γ(n + α + 1) / n!)` form a Hilbert
-basis of `L²` for the Laguerre measure. -/
+/-- For $`-1 < \alpha`, the Laguerre polynomials divided by $`\sqrt{\Gamma(n + \alpha + 1) / n!}`
+form a Hilbert basis of $`L^2` for the Laguerre measure. -/
 theorem exists_hilbertBasis_laguerreMeasure (hα : -1 < α) :
     ∃ b : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (laguerreMeasure α)), ∀ n,
       ⇑(b n) =ᵐ[laguerreMeasure α] fun x =>
@@ -75,9 +80,9 @@ theorem exists_hilbertBasis_laguerreMeasure (hα : -1 < α) :
   rw [coe_hilbertBasisOfWeightedMeasure]
   exact coeFn_bareNormalizedLp _ _ _ hmem n
 
-/-- For `-1 < α`, the normalized Laguerre functions form a Hilbert basis of `L²((0, ∞))`
-for Lebesgue measure. The `n`-th function is the normalized Laguerre polynomial times
-`x ^ (α / 2) * exp (-x / 2)`. -/
+/-- For $`-1 < \alpha`, the normalized Laguerre functions form a Hilbert basis of
+$`L^2((0, \infty))` for Lebesgue measure. The $`n`-th function is the normalized Laguerre polynomial
+times $`x^{\alpha / 2} \cdot \exp (-x / 2)`. -/
 theorem exists_hilbertBasis_laguerreFunction (hα : -1 < α) :
     ∃ b : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (volume.restrict (Ioi (0 : ℝ)))), ∀ n,
       ⇑(b n) =ᵐ[volume.restrict (Ioi (0 : ℝ))] fun x =>

@@ -8,22 +8,26 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against a truncated parabola
 
-The truncated parabola `x ↦ (a² - (x - m)²)⁺` with centre `m` and half-width `a ≥ 0` vanishes
-outside `[m - a, m + a]`. Up to the factor `3 / (4 a³)` it is the parabolic, or Epanechnikov,
-density. This file computes its integrals against quadratic polynomials in `x - m`, and the
-integral of its square.
+The truncated parabola $`x \mapsto (a^2 - (x - m)^2)^+` with centre $`m` and half-width $`a \ge 0`
+vanishes outside $`[m - a, m + a]`. Up to the factor $`3 / (4 a^3)` it is the parabolic, or
+Epanechnikov, density. This file computes its integrals against quadratic polynomials in $`x - m`,
+and the integral of its square.
 
 ## Main results
 
-* `TauCeti.integral_comp_max_parabola`: an integral over `ℝ` of a function of `x - m` and of the
-  truncated parabola that vanishes where the parabola does is an integral over `[-a, a]`.
-* `TauCeti.integral_mul_max_parabola`: `∫ (q + r (x - m) + s (x - m)²) (a² - (x - m)²)⁺ dx`
-  `= 4/3 q a³ + 4/15 s a⁵`.
-* `TauCeti.integral_sq_max_parabola`: `∫ ((a² - (x - m)²)⁺)² dx = 16/15 a⁵`.
+* {forward}`TauCeti.integral_comp_max_parabola`: an integral over $`\mathbb{R}` of a function of
+  $`x - m` and of the truncated parabola that vanishes where the parabola does is an integral over
+  $`[-a, a]`.
+* {forward}`TauCeti.integral_mul_max_parabola`:
+  $`\int (q + r (x - m) + s (x - m)^2) (a^2 - (x - m)^2)^+ \, dx` $`= 4/3 q a^3 + 4/15 s a^5`.
+* {forward}`TauCeti.integral_sq_max_parabola`: $`\int ((a^2 - (x - m)^2)^+)^2 \, dx = 16/15 a^5`.
 -/
 
 public section
@@ -32,8 +36,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The integral over `ℝ` of a function of `x - m` and of the truncated parabola
-`(a² - (x - m)²)⁺` that vanishes where the parabola does is an integral over `[-a, a]`. -/
+/-- The integral over $`\mathbb{R}` of a function of $`x - m` and of the truncated parabola
+$`(a^2 - (x - m)^2)^+` that vanishes where the parabola does is an integral over $`[-a, a]`. -/
 theorem integral_comp_max_parabola (m : ℝ) {a : ℝ} (ha : 0 ≤ a) (F : ℝ → ℝ → ℝ)
     (h0 : ∀ u, F u 0 = 0) :
     ∫ x, F (x - m) (max (a ^ 2 - (x - m) ^ 2) 0) = ∫ u in (-a)..a, F u (a ^ 2 - u ^ 2) := by
@@ -48,8 +52,8 @@ theorem integral_comp_max_parabola (m : ℝ) {a : ℝ} (ha : 0 ≤ a) (F : ℝ �
     simp only [mem_Icc, ← abs_le, not_le] at hu
     nlinarith [sq_abs u]
 
-/-- The integral of a quadratic polynomial in `x - m` against the truncated parabola
-`(a² - (x - m)²)⁺`: the odd part contributes nothing. -/
+/-- The integral of a quadratic polynomial in $`x - m` against the truncated parabola
+$`(a^2 - (x - m)^2)^+`: the odd part contributes nothing. -/
 theorem integral_mul_max_parabola (m : ℝ) {a : ℝ} (ha : 0 ≤ a) (q r s : ℝ) :
     ∫ x, (q + r * (x - m) + s * (x - m) ^ 2) * max (a ^ 2 - (x - m) ^ 2) 0 =
       4 / 3 * q * a ^ 3 + 4 / 15 * s * a ^ 5 := by
@@ -67,7 +71,7 @@ theorem integral_mul_max_parabola (m : ℝ) {a : ℝ} (ha : 0 ≤ a) (q r s : �
     smul_eq_mul]
   ring
 
-/-- The integral of the square of the truncated parabola `(a² - (x - m)²)⁺`. -/
+/-- The integral of the square of the truncated parabola $`(a^2 - (x - m)^2)^+`. -/
 theorem integral_sq_max_parabola (m : ℝ) {a : ℝ} (ha : 0 ≤ a) :
     ∫ x, (max (a ^ 2 - (x - m) ^ 2) 0) ^ 2 = 16 / 15 * a ^ 5 := by
   -- the square of `t⁺` is `t t⁺`, a quadratic polynomial in `x - m` times the parabola

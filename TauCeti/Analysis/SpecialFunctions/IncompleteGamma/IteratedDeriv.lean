@@ -10,66 +10,77 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Upper
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Complementary
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Recurrences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher derivatives of the incomplete Gamma functions
 
-The `n`-th derivatives in the argument of the incomplete Gamma functions, weighted by a power or
+The $`n`-th derivatives in the argument of the incomplete Gamma functions, weighted by a power or
 an exponential (DLMF 8.8.15–8.8.19). Each weighted function has a first derivative that is a
-constant times the weighted function at the parameter `a + 1` or `a − 1`; the iteration is
-`TauCeti.iteratedDeriv_eqOn_of_derivative_tower`.
+constant times the weighted function at the parameter $`a + 1` or $`a - 1`; the iteration is
+{name}`TauCeti.iteratedDeriv_eqOn_of_derivative_tower`.
 
 ## Main results
 
-* `Complex.iteratedDeriv_cpow_neg_mul_lowerIncompleteGamma`:
-  `dⁿ/dzⁿ (z^{−a} γ(a, z)) = (−1)ⁿ z^{−a−n} γ(a + n, z)` for `z ≠ 0` and
-  `a ∉ {0, −1, …, −(n − 1)}` (DLMF 8.8.15);
-* `Complex.iteratedDeriv_cpow_neg_mul_upperIncompleteGamma`:
-  `dⁿ/dzⁿ (z^{−a} Γ(a, z)) = (−1)ⁿ z^{−a−n} Γ(a + n, z)` on the slit plane, for every `a`
-  (DLMF 8.8.16);
-* `Complex.iteratedDeriv_exp_mul_lowerIncompleteGamma`:
-  `dⁿ/dzⁿ (e^z γ(a, z)) = (−1)ⁿ (1 − a)ₙ e^z γ(a − n, z)` on the slit plane, for
-  `a ∉ {1, …, n}` (DLMF 8.8.17);
-* `Complex.iteratedDeriv_cpow_mul_exp_mul_tricomiIncompleteGamma`:
-  `dⁿ/dzⁿ (z^a e^z γ*(a, z)) = z^{a−n} e^z γ*(a − n, z)` on the slit plane, for every `a`
-  (DLMF 8.8.18);
-* `Complex.iteratedDeriv_exp_mul_upperIncompleteGamma`:
-  `dⁿ/dzⁿ (e^z Γ(a, z)) = (−1)ⁿ (1 − a)ₙ e^z Γ(a − n, z)` on the slit plane, for every `a`
-  (DLMF 8.8.19).
+* {forward}`Complex.iteratedDeriv_cpow_neg_mul_lowerIncompleteGamma`:
+  $`d^n/dz^n (z^{-a} \gamma(a, z)) = (-1)^n z^{-a-n} \gamma(a + n, z)` for $`z \ne 0` and
+  $`a \notin \{0, -1, \ldots, -(n - 1)\}` (DLMF 8.8.15);
+* {forward}`Complex.iteratedDeriv_cpow_neg_mul_upperIncompleteGamma`:
+  $`d^n/dz^n (z^{-a} \Gamma(a, z)) = (-1)^n z^{-a-n} \Gamma(a + n, z)` on the slit plane, for every
+  $`a` (DLMF 8.8.16);
+* {forward}`Complex.iteratedDeriv_exp_mul_lowerIncompleteGamma`:
+  $`d^n/dz^n (e^z \gamma(a, z)) = (-1)^n (1 - a)_n e^z \gamma(a - n, z)` on the slit plane, for
+  $`a \notin \{1, \ldots, n\}` (DLMF 8.8.17);
+* {forward}`Complex.iteratedDeriv_cpow_mul_exp_mul_tricomiIncompleteGamma`:
+  $`d^n/dz^n (z^a e^z \gamma^*(a, z)) = z^{a-n} e^z \gamma^*(a - n, z)` on the slit plane, for every
+  $`a` (DLMF 8.8.18);
+* {forward}`Complex.iteratedDeriv_exp_mul_upperIncompleteGamma`:
+  $`d^n/dz^n (e^z \Gamma(a, z)) = (-1)^n (1 - a)_n e^z \Gamma(a - n, z)` on the slit plane, for
+  every $`a` (DLMF 8.8.19).
 
-The first derivatives, the cases `n = 1`, are
-`Complex.hasDerivAt_cpow_neg_mul_lowerIncompleteGamma`,
-`Complex.hasDerivAt_cpow_neg_mul_upperIncompleteGamma`,
-`Complex.hasDerivAt_exp_mul_lowerIncompleteGamma`,
-`Complex.hasDerivAt_cpow_mul_exp_mul_tricomiIncompleteGamma` and
-`Complex.hasDerivAt_exp_mul_upperIncompleteGamma`. Off `0`, `z^{−a} γ(a, z)` equals the entire
-function `Γ(a) γ*(a, z)`, so 8.8.15 holds off `0` and not only on the slit plane.
+The first derivatives, the cases $`n = 1`, are
+{forward}`Complex.hasDerivAt_cpow_neg_mul_lowerIncompleteGamma`,
+{forward}`Complex.hasDerivAt_cpow_neg_mul_upperIncompleteGamma`,
+{forward}`Complex.hasDerivAt_exp_mul_lowerIncompleteGamma`,
+{forward}`Complex.hasDerivAt_cpow_mul_exp_mul_tricomiIncompleteGamma` and
+{forward}`Complex.hasDerivAt_exp_mul_upperIncompleteGamma`. Off $`0`, $`z^{-a} \gamma(a, z)` equals
+the entire function $`\Gamma(a) \gamma^*(a, z)`, so 8.8.15 holds off $`0` and not only on the slit
+plane.
 
 ## Implementation notes
 
-The Pochhammer symbol `(1 − a)ₙ` is `(ascPochhammer ℂ n).eval (1 − a)`. DLMF states 8.8.15 for
-`a ∉ −ℕ` and 8.8.17 for `a − n ∉ −ℕ`; the hypotheses here are weaker, using that `γ(−m, ·)` is
-Mathlib's junk value `0` at the poles of `Γ`. 8.8.15 is stated for `a + k ≠ 0` for every `k < n`:
-this admits the poles `a = −n, −n − 1, …`, where both sides are `0`, and excludes
-`a = 0, −1, …, −(n − 1)`, where it fails (at `a = −1`, `n = 2` the left side is `0` and the
-right side is `z^{−1} γ(1, z) ≠ 0`). 8.8.17 is stated for `a ∉ {1, …, n}`: this admits every
-`a ∈ −ℕ`, where both sides are `0`; the excluded values are not poles of `Γ`, but there
-`γ(a − n, ·)` hits a pole while `(1 − a)ₙ = 0`, and the formula fails (at `a = 1`, `n = 1` the
-left side is the derivative `e^z` of `e^z γ(1, z) = e^z − 1` and the right side is `0`).
+The Pochhammer symbol $`(1 - a)_n` is
+{forward_lean (ns := Complex)}`(ascPochhammer ℂ n).eval (1 - a)`. DLMF states 8.8.15 for
+$`a \notin -\mathbb{N}` and 8.8.17 for $`a - n \notin -\mathbb{N}`; the hypotheses here are weaker,
+using that $`\gamma(-m, \cdot)` is Mathlib's junk value $`0` at the poles of $`\Gamma`. 8.8.15 is
+stated for $`a + k \ne 0` for every $`k < n`: this admits the poles $`a = -n, -n - 1, \ldots`, where
+both sides are $`0`, and excludes $`a = 0, -1, \ldots, -(n - 1)`, where it fails (at $`a = -1`,
+$`n = 2` the left side is $`0` and the right side is $`z^{-1} \gamma(1, z) \ne 0`). 8.8.17 is stated
+for $`a \notin \{1, \ldots, n\}`: this admits every $`a \in -\mathbb{N}`, where both sides are $`0`;
+the excluded values are not poles of $`\Gamma`, but there $`\gamma(a - n, \cdot)` hits a pole while
+$`(1 - a)_n = 0`, and the formula fails (at $`a = 1`, $`n = 1` the left side is the derivative
+$`e^z` of $`e^z \gamma(1, z) = e^z - 1` and the right side is $`0`).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.8, <https://dlmf.nist.gov/8.8>.
+* NIST Digital Library of Mathematical Functions, §8.8, {url}`https://dlmf.nist.gov/8.8`.
 
-The statements follow the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/IncompleteGamma/SeriesRecurrences.lean`: `lowerIncompleteGamma_iteratedDeriv_scaled_power`,
-`upperIncompleteGamma_iteratedDeriv_scaled_power`, `lowerIncompleteGamma_iteratedDeriv_scaled_exp`,
-`tricomiIncompleteGamma_iteratedDeriv_scaled`, `upperIncompleteGamma_iteratedDeriv_scaled_exp`,
-`hasDerivAt_exp_mul_lowerIncompleteGamma` and `hasDerivAt_exp_mul_upperIncompleteGamma`. The
-proofs of 8.8.17 and 8.8.19 follow lean-DLMF's (induction on the one-step derivatives, from the
+The statements follow the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/IncompleteGamma/SeriesRecurrences.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/IncompleteGamma/SeriesRecurrences.lean):
+its lemma on the iterated derivative of the power-scaled lower incomplete gamma function, its lemma
+on the iterated derivative of the power-scaled upper incomplete gamma function, its lemma on the
+iterated derivative of the exponential-scaled lower incomplete gamma function, its lemma on the
+iterated derivative of the scaled Tricomi incomplete gamma function, its lemma on the iterated
+derivative of the exponential-scaled upper incomplete gamma function,
+{forward (full := Complex.hasDerivAt_exp_mul_lowerIncompleteGamma)}`hasDerivAt_exp_mul_lowerIncompleteGamma`
+and
+{forward (full := Complex.hasDerivAt_exp_mul_upperIncompleteGamma)}`hasDerivAt_exp_mul_upperIncompleteGamma`.
+The proofs of 8.8.17 and 8.8.19 follow lean-DLMF's (induction on the one-step derivatives, from the
 recurrences 8.8.1–8.8.2). Those of 8.8.15, 8.8.16 and 8.8.18 are new: they work from Tricomi's
-function `Complex.tricomiIncompleteGamma` and the recurrence 8.8.2, where lean-DLMF goes through
-Kummer's functions.
+function {name}`Complex.tricomiIncompleteGamma` and the recurrence 8.8.2, where lean-DLMF goes
+through Kummer's functions.
 -/
 
 public section
@@ -83,9 +94,9 @@ namespace Complex
 
 /-! ### First derivatives -/
 
-/-- **DLMF 8.8.15** for `n = 1`: for `z ≠ 0`, `z^{−a} γ(a, z)` has derivative
-`−z^{−a−1} γ(a + 1, z)` for `a ≠ 0`. At `a = −1, −2, …` both sides are `0`, since `γ(−m, ·)` is
-Mathlib's junk value `0`. -/
+/-- *DLMF 8.8.15* for $`n = 1`: for $`z \ne 0`, $`z^{-a} \gamma(a, z)` has derivative
+$`-z^{-a-1} \gamma(a + 1, z)` for $`a \ne 0`. At $`a = -1, -2, \ldots` both sides are $`0`, since
+$`\gamma(-m, \cdot)` is Mathlib's junk value $`0`. -/
 theorem hasDerivAt_cpow_neg_mul_lowerIncompleteGamma {a : ℂ} (ha : a ≠ 0) {z : ℂ} (hz : z ≠ 0) :
     HasDerivAt (fun t => t ^ (-a) * lowerIncompleteGamma a t)
       (-(z ^ (-a - 1) * lowerIncompleteGamma (a + 1) z)) z := by
@@ -99,8 +110,8 @@ theorem hasDerivAt_cpow_neg_mul_lowerIncompleteGamma {a : ℂ} (ha : a ≠ 0) {z
   rw [show -a - 1 = -(a + 1) by ring, cpow_neg_mul_lowerIncompleteGamma hz, Gamma_add_one a ha]
   ring
 
-/-- **DLMF 8.8.16** for `n = 1`: on the slit plane, `z^{−a} Γ(a, z)` has derivative
-`−z^{−a−1} Γ(a + 1, z)` for every `a`. -/
+/-- *DLMF 8.8.16* for $`n = 1`: on the slit plane, $`z^{-a} \Gamma(a, z)` has derivative
+$`-z^{-a-1} \Gamma(a + 1, z)` for every {lean}`a`. -/
 theorem hasDerivAt_cpow_neg_mul_upperIncompleteGamma (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun t => t ^ (-a) * upperIncompleteGamma a t)
       (-(z ^ (-a - 1) * upperIncompleteGamma (a + 1) z)) z := by
@@ -111,9 +122,9 @@ theorem hasDerivAt_cpow_neg_mul_upperIncompleteGamma (a : ℂ) {z : ℂ} (hz : z
   rw [upperIncompleteGamma_add_one hz, cpow_sub _ _ hz0, cpow_sub _ _ hz0, cpow_one]
   ring
 
-/-- **DLMF 8.8.17** for `n = 1`: on the slit plane, `e^z γ(a, z)` has derivative
-`(a − 1) e^z γ(a − 1, z)` for `a ≠ 1`. At `a = 0, −1, …` both sides are `0`, since `γ(−m, ·)`
-is Mathlib's junk value `0`. -/
+/-- *DLMF 8.8.17* for $`n = 1`: on the slit plane, $`e^z \gamma(a, z)` has derivative
+$`(a - 1) e^z \gamma(a - 1, z)` for $`a \ne 1`. At $`a = 0, -1, \ldots` both sides are $`0`, since
+$`\gamma(-m, \cdot)` is Mathlib's junk value $`0`. -/
 theorem hasDerivAt_exp_mul_lowerIncompleteGamma {a : ℂ} (ha : a ≠ 1) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun t => cexp t * lowerIncompleteGamma a t)
@@ -136,8 +147,8 @@ theorem hasDerivAt_exp_mul_lowerIncompleteGamma {a : ℂ} (ha : a ≠ 1) {z : �
   field_simp
   ring
 
-/-- **DLMF 8.8.18** for `n = 1`: on the slit plane, `z^a e^z γ*(a, z)` has derivative
-`z^{a−1} e^z γ*(a − 1, z)` for every `a`. -/
+/-- *DLMF 8.8.18* for $`n = 1`: on the slit plane, $`z^a e^z \gamma^*(a, z)` has derivative
+$`z^{a-1} e^z \gamma^*(a - 1, z)` for every {lean}`a`. -/
 theorem hasDerivAt_cpow_mul_exp_mul_tricomiIncompleteGamma (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     HasDerivAt (fun t => t ^ a * cexp t * tricomiIncompleteGamma a t)
@@ -156,8 +167,8 @@ theorem hasDerivAt_cpow_mul_exp_mul_tricomiIncompleteGamma (a : ℂ) {z : ℂ}
   linear_combination z ^ (a - 1) * cexp z * (a * h₁ - h₀) -
     z ^ (a - 1) * cexp z * cexp (-z) * hΓ
 
-/-- **DLMF 8.8.19** for `n = 1`: on the slit plane, `e^z Γ(a, z)` has derivative
-`(a − 1) e^z Γ(a − 1, z)` for every `a`. -/
+/-- *DLMF 8.8.19* for $`n = 1`: on the slit plane, $`e^z \Gamma(a, z)` has derivative
+$`(a - 1) e^z \Gamma(a - 1, z)` for every {lean}`a`. -/
 theorem hasDerivAt_exp_mul_upperIncompleteGamma (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (fun t => cexp t * upperIncompleteGamma a t)
       ((a - 1) * cexp z * upperIncompleteGamma (a - 1) z) z := by
@@ -170,8 +181,9 @@ theorem hasDerivAt_exp_mul_upperIncompleteGamma (a : ℂ) {z : ℂ} (hz : z ∈ 
 
 /-! ### Higher derivatives -/
 
-/-- **DLMF 8.8.15**: for `z ≠ 0`, `dⁿ/dzⁿ (z^{−a} γ(a, z)) = (−1)ⁿ z^{−a−n} γ(a + n, z)` for
-`a ∉ {0, −1, …, −(n − 1)}`, in particular for `a ∉ −ℕ`. -/
+/-- *DLMF 8.8.15*: for $`z \ne 0`,
+$`d^n/dz^n (z^{-a} \gamma(a, z)) = (-1)^n z^{-a-n} \gamma(a + n, z)` for
+$`a \notin \{0, -1, \ldots, -(n - 1)\}`, in particular for $`a \notin -\mathbb{N}`. -/
 theorem iteratedDeriv_cpow_neg_mul_lowerIncompleteGamma (n : ℕ) {a : ℂ}
     (ha : ∀ k < n, a + k ≠ 0) {z : ℂ} (hz : z ≠ 0) :
     iteratedDeriv n (fun t => t ^ (-a) * lowerIncompleteGamma a t) z =
@@ -187,8 +199,8 @@ theorem iteratedDeriv_cpow_neg_mul_lowerIncompleteGamma (n : ℕ) {a : ℂ}
   rw [h, neg_add']
   ring
 
-/-- **DLMF 8.8.16**: on the slit plane, `dⁿ/dzⁿ (z^{−a} Γ(a, z)) = (−1)ⁿ z^{−a−n} Γ(a + n, z)`
-for every `a`. -/
+/-- *DLMF 8.8.16*: on the slit plane,
+$`d^n/dz^n (z^{-a} \Gamma(a, z)) = (-1)^n z^{-a-n} \Gamma(a + n, z)` for every {lean}`a`. -/
 theorem iteratedDeriv_cpow_neg_mul_upperIncompleteGamma (n : ℕ) (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     iteratedDeriv n (fun t => t ^ (-a) * upperIncompleteGamma a t) z =
@@ -204,9 +216,9 @@ theorem iteratedDeriv_cpow_neg_mul_upperIncompleteGamma (n : ℕ) (a : ℂ) {z :
   rw [h, neg_add']
   ring
 
-/-- **DLMF 8.8.17**: on the slit plane,
-`dⁿ/dzⁿ (e^z γ(a, z)) = (−1)ⁿ (1 − a)ₙ e^z γ(a − n, z)` for `a ∉ {1, …, n}`, in particular for
-`a − n ∉ −ℕ`. -/
+/-- *DLMF 8.8.17*: on the slit plane,
+$`d^n/dz^n (e^z \gamma(a, z)) = (-1)^n (1 - a)_n e^z \gamma(a - n, z)` for
+$`a \notin \{1, \ldots, n\}`, in particular for $`a - n \notin -\mathbb{N}`. -/
 theorem iteratedDeriv_exp_mul_lowerIncompleteGamma (n : ℕ) {a : ℂ}
     (ha : ∀ k < n, a - k ≠ 1) {z : ℂ} (hz : z ∈ slitPlane) :
     iteratedDeriv n (fun t => cexp t * lowerIncompleteGamma a t) z =
@@ -225,8 +237,8 @@ theorem iteratedDeriv_exp_mul_lowerIncompleteGamma (n : ℕ) {a : ℂ}
   rw [h]
   ring
 
-/-- **DLMF 8.8.18**: on the slit plane, `dⁿ/dzⁿ (z^a e^z γ*(a, z)) = z^{a−n} e^z γ*(a − n, z)`
-for every `a`. -/
+/-- *DLMF 8.8.18*: on the slit plane,
+$`d^n/dz^n (z^a e^z \gamma^*(a, z)) = z^{a-n} e^z \gamma^*(a - n, z)` for every {lean}`a`. -/
 theorem iteratedDeriv_cpow_mul_exp_mul_tricomiIncompleteGamma (n : ℕ) (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     iteratedDeriv n (fun t => t ^ a * cexp t * tricomiIncompleteGamma a t) z =
@@ -239,8 +251,8 @@ theorem iteratedDeriv_cpow_mul_exp_mul_tricomiIncompleteGamma (n : ℕ) (a : ℂ
       ring_nf) hz
   simpa using h
 
-/-- **DLMF 8.8.19**: on the slit plane,
-`dⁿ/dzⁿ (e^z Γ(a, z)) = (−1)ⁿ (1 − a)ₙ e^z Γ(a − n, z)` for every `a`. -/
+/-- *DLMF 8.8.19*: on the slit plane,
+$`d^n/dz^n (e^z \Gamma(a, z)) = (-1)^n (1 - a)_n e^z \Gamma(a - n, z)` for every {lean}`a`. -/
 theorem iteratedDeriv_exp_mul_upperIncompleteGamma (n : ℕ) (a : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     iteratedDeriv n (fun t => cexp t * upperIncompleteGamma a t) z =

@@ -9,42 +9,49 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.Analysis.Convex.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-convexity of shifted and rescaled Gamma
 
-Mathlib's `Real.convexOn_log_Gamma` states that `log ∘ Γ` is convex on `(0, ∞)`. This file
-transports it along the affine maps `x ↦ (x + c)/m` with `c ≥ 0` and `m > 0`, which send `(0, ∞)`
-into itself, and sums the results over a finite set of shifts.
+Mathlib's {name}`Real.convexOn_log_Gamma` states that $`\log \circ \Gamma` is convex on
+$`(0, \infty)`. This file transports it along the affine maps $`x \mapsto (x + c)/m` with $`c \ge 0`
+and $`m > 0`, which send $`(0, \infty)` into itself, and sums the results over a finite set of
+shifts.
 
 ## Main results
 
-* `Real.convexOn_log_Gamma_add_div`: `x ↦ log Γ((x + c)/m)` is convex on `(0, ∞)`.
-* `Real.convexOn_sum_log_Gamma_add_div`: `x ↦ ∑_{i ∈ s} log Γ((x + c i)/m)` is convex on `(0, ∞)`.
+* {forward}`Real.convexOn_log_Gamma_add_div`: $`x \mapsto \log \Gamma((x + c)/m)` is convex on
+  $`(0, \infty)`.
+* {forward}`Real.convexOn_sum_log_Gamma_add_div`:
+  $`x \mapsto \sum_{i \in s} \log \Gamma((x + c i)/m)` is convex on $`(0, \infty)`.
 
 These are the log-convexity inputs of the Bohr–Mollerup proof of Gauss's multiplication formula.
 
 Log-convexity also bounds and orders the ratios of Gamma values at shifted points.
 
-* `Real.Gamma_add_le_rpow_mul_Gamma`: `Γ(y + a) ≤ y^a Γ(y)` for `0 < y` and `0 ≤ a ≤ 1`, the
-  interpolation step of Wendel's inequalities.
-* `Real.Gamma_add_div_Gamma_lt_rpow`: `Γ(x + a) / Γ(x) < x^a` for `x > 0` and `0 < a < 1`,
-  using the Gamma recurrence and the strict Bernoulli inequality.
-* `Real.rpow_one_sub_le_Gamma_add_one_div_Gamma_add`,
-  `Real.Gamma_add_one_div_Gamma_add_le_rpow`: Wendel's inequalities for `0 ≤ s ≤ 1`, the lower
-  bound `x^{1-s} ≤ Γ(x + 1)/Γ(x + s)` for `x ≥ 0` and the upper bound
-  `Γ(x + 1)/Γ(x + s) ≤ (x + s)^{1-s}` for `x + s ≥ 0`. The classical inequalities are for
-  `x > 0`; the boundary cases at a pole of `Γ` are extensions under Mathlib's conventions
-  `Γ(0) = 0` and `a / 0 = 0`: the lower bound includes `(x, s) = (0, 0)`, where both sides are
-  `0`, and the upper bound includes `x + s = 0`, where the ratio is `0`.
-* `Real.isEquivalent_Gamma_add_one_div_Gamma_add`: for every real `s`,
-  `Γ(x + 1)/Γ(x + s) ∼ x^{1-s}` as `x → ∞`.
-* `Real.strictMonoOn_Gamma_add_div_Gamma`: for `c > 0`, `x ↦ Γ(x + c)/Γ(x)` is strictly
-  increasing on `(0, ∞)`.
+* {forward}`Real.Gamma_add_le_rpow_mul_Gamma`: $`\Gamma(y + a) \le y^a \Gamma(y)` for $`0 < y` and
+  $`0 \le a \le 1`, the interpolation step of Wendel's inequalities.
+* {forward}`Real.Gamma_add_div_Gamma_lt_rpow`: $`\Gamma(x + a) / \Gamma(x) < x^a` for $`x > 0` and
+  $`0 < a < 1`, using the Gamma recurrence and the strict Bernoulli inequality.
+* {forward}`Real.rpow_one_sub_le_Gamma_add_one_div_Gamma_add`,
+  {forward}`Real.Gamma_add_one_div_Gamma_add_le_rpow`: Wendel's inequalities for $`0 \le s \le 1`,
+  the lower bound $`x^{1-s} \le \Gamma(x + 1)/\Gamma(x + s)` for $`x \ge 0` and the upper bound
+  $`\Gamma(x + 1)/\Gamma(x + s) \le (x + s)^{1-s}` for $`x + s \ge 0`. The classical inequalities
+  are for $`x > 0`; the boundary cases at a pole of $`\Gamma` are extensions under Mathlib's
+  conventions $`\Gamma(0) = 0` and $`a / 0 = 0`: the lower bound includes $`(x, s) = (0, 0)`, where
+  both sides are $`0`, and the upper bound includes $`x + s = 0`, where the ratio is $`0`.
+* {forward}`Real.isEquivalent_Gamma_add_one_div_Gamma_add`: for every real $`s`,
+  $`\Gamma(x + 1)/\Gamma(x + s) \sim x^{1-s}` as $`x \to \infty`.
+* {forward}`Real.strictMonoOn_Gamma_add_div_Gamma`: for $`c > 0`,
+  $`x \mapsto \Gamma(x + c)/\Gamma(x)` is strictly increasing on $`(0, \infty)`.
 
-The statements of `Real.convexOn_log_Gamma_add_div` and `Real.convexOn_sum_log_Gamma_add_div` are
-adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Gamma/Multiplication.lean`.
+The statements of {forward}`Real.convexOn_log_Gamma_add_div` and
+{forward}`Real.convexOn_sum_log_Gamma_add_div` are adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Gamma/Multiplication.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Gamma/Multiplication.lean).
 -/
 
 public section
@@ -53,7 +60,7 @@ open Finset Filter Asymptotics
 
 namespace Real
 
-/-- For `c ≥ 0` and `m > 0`, `x ↦ log Γ((x + c)/m)` is convex on `(0, ∞)`. -/
+/-- For $`c \ge 0` and $`m > 0`, $`x \mapsto \log \Gamma((x + c)/m)` is convex on $`(0, \infty)`. -/
 theorem convexOn_log_Gamma_add_div {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) :
     ConvexOn ℝ (Set.Ioi 0) (fun x : ℝ => log (Gamma ((x + c) / m))) := by
   refine ⟨convex_Ioi 0, fun x hx y hy a b ha hb hab => ?_⟩
@@ -65,15 +72,16 @@ theorem convexOn_log_Gamma_add_div {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m) :
     linear_combination (c / m) * hab
   simpa [smul_eq_mul, hcombo] using convexOn_log_Gamma.2 hx' hy' ha hb hab
 
-/-- For shifts `c i ≥ 0` and `m > 0`, `x ↦ ∑_{i ∈ s} log Γ((x + c i)/m)` is convex on
-`(0, ∞)`. -/
+/-- For shifts $`c i \ge 0` and $`m > 0`, $`x \mapsto \sum_{i \in s} \log \Gamma((x + c i)/m)` is
+convex on $`(0, \infty)`. -/
 theorem convexOn_sum_log_Gamma_add_div {ι : Type*} (s : Finset ι) {c : ι → ℝ}
     (hc : ∀ i ∈ s, 0 ≤ c i) {m : ℝ} (hm : 0 < m) :
     ConvexOn ℝ (Set.Ioi 0) (fun x : ℝ => ∑ i ∈ s, log (Gamma ((x + c i) / m))) :=
   TauCeti.convexOn_sum (convex_Ioi 0) fun i hi => convexOn_log_Gamma_add_div (hc i hi) hm
 
-/-- The interpolation step of Wendel's inequalities: for `0 < y` and `0 ≤ a ≤ 1`,
-`Γ(y + a) ≤ y^a Γ(y)`, from the log-convexity of `Γ` between `y` and `y + 1`. -/
+/-- The interpolation step of Wendel's inequalities: for $`0 < y` and $`0 \le a \le 1`,
+$`\Gamma(y + a) \le y^a \Gamma(y)`, from the log-convexity of $`\Gamma` between {lean}`y` and
+$`y + 1`. -/
 theorem Gamma_add_le_rpow_mul_Gamma {y a : ℝ} (hy : 0 < y) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) :
     Gamma (y + a) ≤ y ^ a * Gamma y := by
   rcases ha0.eq_or_lt with rfl | ha0
@@ -90,7 +98,7 @@ theorem Gamma_add_le_rpow_mul_Gamma {y a : ℝ} (hy : 0 < y) (ha0 : 0 ≤ a) (ha
       ring
     _ = y ^ a * Gamma y := by rw [← rpow_add' hΓ.le (by simp), add_sub_cancel, rpow_one]
 
-/-- The strict Wendel bound `Γ(x + a) / Γ(x) < x^a` for `x > 0` and `0 < a < 1`. -/
+/-- The strict Wendel bound $`\Gamma(x + a) / \Gamma(x) < x^a` for $`x > 0` and $`0 < a < 1`. -/
 theorem Gamma_add_div_Gamma_lt_rpow {x a : ℝ} (hx : 0 < x) (ha₀ : 0 < a) (ha₁ : a < 1) :
     Gamma (x + a) / Gamma x < x ^ a := by
   have hstep : (x + a) * Gamma (x + a) ≤ (x + 1) ^ a * (x * Gamma x) := by
@@ -117,9 +125,10 @@ theorem Gamma_add_div_Gamma_lt_rpow {x a : ℝ} (hx : 0 < x) (ha₀ : 0 < a) (ha
     _ < (x ^ a * (x + a)) * Gamma x := mul_lt_mul_of_pos_right hpow hΓ
     _ = (x + a) * (x ^ a * Gamma x) := by ring
 
-/-- Wendel's lower bound: for `x ≥ 0` and `0 ≤ s ≤ 1`, `x^{1-s} ≤ Γ(x + 1)/Γ(x + s)`. The case
-`(x, s) = (0, 0)`, a pole of `Γ(x + s)`, extends the classical inequality under Mathlib's
-conventions `Γ(0) = 0` and `a / 0 = 0`; there both sides are `0`. -/
+/-- Wendel's lower bound: for $`x \ge 0` and $`0 \le s \le 1`,
+$`x^{1-s} \le \Gamma(x + 1)/\Gamma(x + s)`. The case $`(x, s) = (0, 0)`, a pole of $`\Gamma(x + s)`,
+extends the classical inequality under Mathlib's conventions $`\Gamma(0) = 0` and $`a / 0 = 0`;
+there both sides are $`0`. -/
 theorem rpow_one_sub_le_Gamma_add_one_div_Gamma_add {x s : ℝ} (hx : 0 ≤ x) (hs0 : 0 ≤ s)
     (hs1 : s ≤ 1) : x ^ (1 - s) ≤ Gamma (x + 1) / Gamma (x + s) := by
   rcases hx.eq_or_lt with rfl | hx
@@ -134,9 +143,10 @@ theorem rpow_one_sub_le_Gamma_add_one_div_Gamma_add {x s : ℝ} (hx : 0 ≤ x) (
     _ = (x ^ s * x ^ (1 - s)) * Gamma x := by ring
     _ = x * Gamma x := by rw [← rpow_add' hx.le (by simp), add_sub_cancel, rpow_one]
 
-/-- Wendel's upper bound: for `0 ≤ s ≤ 1` and `x + s ≥ 0`, `Γ(x + 1)/Γ(x + s) ≤ (x + s)^{1-s}`.
-The case `x + s = 0`, a pole of `Γ(x + s)`, extends the classical inequality under Mathlib's
-conventions `Γ(0) = 0` and `a / 0 = 0`; there the ratio is `0`. -/
+/-- Wendel's upper bound: for $`0 \le s \le 1` and $`x + s \ge 0`,
+$`\Gamma(x + 1)/\Gamma(x + s) \le (x + s)^{1-s}`. The case $`x + s = 0`, a pole of $`\Gamma(x + s)`,
+extends the classical inequality under Mathlib's conventions $`\Gamma(0) = 0` and $`a / 0 = 0`;
+there the ratio is $`0`. -/
 theorem Gamma_add_one_div_Gamma_add_le_rpow {x s : ℝ} (hxs : 0 ≤ x + s) (hs0 : 0 ≤ s)
     (hs1 : s ≤ 1) : Gamma (x + 1) / Gamma (x + s) ≤ (x + s) ^ (1 - s) := by
   rcases hxs.eq_or_lt with h | hxs
@@ -146,7 +156,8 @@ theorem Gamma_add_one_div_Gamma_add_le_rpow {x s : ℝ} (hxs : 0 ≤ x + s) (hs0
   have h := Gamma_add_le_rpow_mul_Gamma hxs (sub_nonneg.2 hs1) (by linarith : 1 - s ≤ 1)
   rwa [add_add_sub_cancel] at h
 
-/-- For `0 ≤ s ≤ 1`, `Γ(x + 1)/Γ(x + s) ∼ x^{1-s}` as `x → ∞`, from Wendel's inequalities. -/
+/-- For $`0 \le s \le 1`, $`\Gamma(x + 1)/\Gamma(x + s) \sim x^{1-s}` as $`x \to \infty`, from
+Wendel's inequalities. -/
 private theorem isEquivalent_Gamma_add_one_div_Gamma_add_of_mem_Icc {s : ℝ} (hs0 : 0 ≤ s)
     (hs1 : s ≤ 1) :
     (fun x : ℝ => Gamma (x + 1) / Gamma (x + s)) ~[atTop] fun x => x ^ (1 - s) := by
@@ -164,7 +175,8 @@ private theorem isEquivalent_Gamma_add_one_div_Gamma_add_of_mem_Icc {s : ℝ} (h
     rw [Pi.div_apply, div_le_iff₀ (rpow_pos_of_pos hx _), ← mul_rpow (by positivity) hx.le, hxs]
     exact Gamma_add_one_div_Gamma_add_le_rpow (by linarith) hs0 hs1
 
-/-- The asymptotic relation `Γ(x + 1)/Γ(x + s) ∼ x^{1-s}` is unchanged by `s ↦ s + 1`. -/
+/-- The asymptotic relation $`\Gamma(x + 1)/\Gamma(x + s) \sim x^{1-s}` is unchanged by
+$`s \mapsto s + 1`. -/
 private theorem isEquivalent_Gamma_add_one_div_Gamma_add_iff_add_one (s : ℝ) :
     ((fun x : ℝ => Gamma (x + 1) / Gamma (x + s)) ~[atTop] fun x => x ^ (1 - s)) ↔
       ((fun x : ℝ => Gamma (x + 1) / Gamma (x + (s + 1))) ~[atTop]
@@ -194,7 +206,7 @@ private theorem isEquivalent_Gamma_add_one_div_Gamma_add_iff_add_one (s : ℝ) :
   · intro h
     exact ((h.mul hlin).congr_left hΓ).congr_right hpow
 
-/-- For every real `s`, `Γ(x + 1)/Γ(x + s) ∼ x^{1-s}` as `x → ∞`. -/
+/-- For every real {lean}`s`, $`\Gamma(x + 1)/\Gamma(x + s) \sim x^{1-s}` as $`x \to \infty`. -/
 theorem isEquivalent_Gamma_add_one_div_Gamma_add (s : ℝ) :
     (fun x : ℝ => Gamma (x + 1) / Gamma (x + s)) ~[atTop] fun x => x ^ (1 - s) := by
   have key : ∀ n : ℤ, (fun x : ℝ => Gamma (x + 1) / Gamma (x + (Int.fract s + n))) ~[atTop]
@@ -215,7 +227,7 @@ theorem isEquivalent_Gamma_add_one_div_Gamma_add (s : ℝ) :
       rwa [hn]
   simpa [Int.fract_add_floor] using key ⌊s⌋
 
-/-- For `c > 0`, `x ↦ Γ(x + c)/Γ(x)` is strictly increasing on `(0, ∞)`. -/
+/-- For $`c > 0`, $`x \mapsto \Gamma(x + c)/\Gamma(x)` is strictly increasing on $`(0, \infty)`. -/
 theorem strictMonoOn_Gamma_add_div_Gamma {c : ℝ} (hc : 0 < c) :
     StrictMonoOn (fun x : ℝ => Gamma (x + c) / Gamma x) (Set.Ioi 0) := by
   have hmono : ∀ {s t : ℝ}, 0 < s → s ≤ t →

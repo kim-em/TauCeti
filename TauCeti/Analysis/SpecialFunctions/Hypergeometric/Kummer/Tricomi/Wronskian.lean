@@ -15,57 +15,64 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.SolutionSpace
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Contiguous
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Equation
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Transformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Wronskians of Tricomi's function and the basis `𝐌`, `U`
+# Wronskians of Tricomi's function and the basis $`\mathbf{M}`, $`U`
 
-With Olver's regularized Kummer function `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z` and
-Tricomi's function `U(a, b, z) = Complex.kummerU a b z`, this file computes, on the slit plane and
-for all complex `a` and `b`, the integers included,
+With Olver's regularized Kummer function $`\mathbf{M}(a, b, z)`, given by
+{lean}`fun (a b z : ℂ) => Complex.regularizedHGFun {a} {b} z` and Tricomi's function $`U(a, b, z)`,
+given by {lean}`fun (a b z : ℂ) => Complex.kummerU a b z`, this file computes, on the slit plane and
+for all complex $`a` and $`b`, the integers included,
 
-* the Wronskian (DLMF 13.2.34) `𝒲{𝐌(a, b, z), U(a, b, z)} = -z^{-b} e^z / Γ(a)`;
+* the Wronskian (DLMF 13.2.34)
+  $`\mathcal{W}\{\mathbf{M}(a, b, z), U(a, b, z)\} = -z^{-b} e^z / \Gamma(a)`;
 * the Wronskian (DLMF 13.2.36)
-  `𝒲{z^{1-b} 𝐌(a - b + 1, 2 - b, z), U(a, b, z)} = -z^{-b} e^z / Γ(a - b + 1)`;
+  $`\mathcal{W}\{z^{1-b} \mathbf{M}(a - b + 1, 2 - b, z), U(a, b, z)\} = -z^{-b} e^z / \Gamma(a - b + 1)`;
 
-with `𝒲{f, g} = f g' - f' g` and Mathlib's convention `1 / Γ(-n) = 0`. The first vanishes exactly
-when `a ∈ {0, -1, -2, …}`. For every other `a` the pair `𝐌(a, b, ·)`, `U(a, b, ·)` is a basis of
-the solutions of Kummer's equation `z w'' + (b - z) w' - a w = 0` (DLMF 13.2.1): on a preconnected
-open subset of the slit plane every holomorphic solution is `c₁ 𝐌(a, b, z) + c₂ U(a, b, z)`, for
-every `b`. At `a = 0` it is not, since `𝐌(0, b, z) = 1 / Γ(b)` and `U(0, b, z) = 1` are both
-constant.
+with $`\mathcal{W}\{f, g\} = f g' - f' g` and Mathlib's convention $`1 / \Gamma(-n) = 0`. The first
+vanishes exactly when $`a \in \{0, -1, -2, \dots\}`. For every other $`a` the pair
+$`\mathbf{M}(a, b, \cdot)`, $`U(a, b, \cdot)` is a basis of the solutions of Kummer's equation
+$`z w'' + (b - z) w' - a w = 0` (DLMF 13.2.1): on a preconnected open subset of the slit plane every
+holomorphic solution is $`c_1 \mathbf{M}(a, b, z) + c_2 U(a, b, z)`, for every $`b`. At $`a = 0` it
+is not, since $`\mathbf{M}(0, b, z) = 1 / \Gamma(b)` and $`U(0, b, z) = 1` are both constant.
 
 ## Main results
 
-* `Complex.wronskian_regularizedHGFun_singleton_kummerU`: DLMF 13.2.34;
-* `Complex.wronskian_regularizedHGFun_singleton_kummerU_ne_zero_iff`: it is nonzero exactly
-  when `a` is not a nonpositive integer;
-* `Complex.wronskian_cpow_mul_regularizedHGFun_singleton_kummerU`: DLMF 13.2.36;
-* `IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation`: the pair `𝐌`, `U` spans the
-  solutions for `a ∉ {0, -1, -2, …}`.
+* {forward}`Complex.wronskian_regularizedHGFun_singleton_kummerU`: DLMF 13.2.34;
+* {forward}`Complex.wronskian_regularizedHGFun_singleton_kummerU_ne_zero_iff`: it is nonzero exactly
+  when $`a` is not a nonpositive integer;
+* {forward}`Complex.wronskian_cpow_mul_regularizedHGFun_singleton_kummerU`: DLMF 13.2.36;
+* {forward}`IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation`: the pair $`\mathbf{M}`, $`U`
+  spans the solutions for $`a \notin \{0, -1, -2, \dots\}`.
 
 ## Implementation notes
 
-For `b ∉ ℤ`, `U` is the combination `(π / sin πb) (𝐌(a, b, z) / Γ(a - b + 1) -
-z^{1-b} 𝐌(a - b + 1, 2 - b, z) / Γ(a))` of the regularized pair (DLMF 13.2.42), so 13.2.34 is a
-multiple of the Wronskian 13.2.33 of the pair
-(`Complex.wronskian_regularizedHGFun_singleton_cpow_mul`). Rewriting the derivatives by DLMF
-13.3.15 and 13.3.22, both sides are continuous in `b`, which gives the integers. DLMF 13.2.36
-then follows from 13.2.34 at `(a - b + 1, 2 - b)` by Kummer's second transformation
-`U(a, b, z) = z^{1-b} U(a - b + 1, 2 - b, z)` (DLMF 13.2.40), since
-`𝒲{p f, p g} = p² 𝒲{f, g}`. No integral representation is used.
+For $`b \notin \mathbb{Z}`, $`U` is the combination
+$`(\pi / \sin \pi b) (\mathbf{M}(a, b, z) / \Gamma(a - b + 1) - z^{1-b} \mathbf{M}(a - b + 1, 2 - b, z) / \Gamma(a))`
+of the regularized pair (DLMF 13.2.42), so 13.2.34 is a multiple of the Wronskian 13.2.33 of the
+pair ({name}`Complex.wronskian_regularizedHGFun_singleton_cpow_mul`). Rewriting the derivatives by
+DLMF 13.3.15 and 13.3.22, both sides are continuous in $`b`, which gives the integers. DLMF 13.2.36
+then follows from 13.2.34 at $`(a - b + 1, 2 - b)` by Kummer's second transformation
+$`U(a, b, z) = z^{1-b} U(a - b + 1, 2 - b, z)` (DLMF 13.2.40), since
+$`\mathcal{W}\{p f, p g\} = p^2 \mathcal{W}\{f, g\}`. No integral representation is used.
 
-The statements are adapted from `wronskian_regularizedHGFun_kummerU` and
-`wronskian_shifted_regularized_kummerU` in `DLMF/Confluent/BasicProperties/Wronskians.lean` of
-B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>; there both Wronskians are
-computed off the integers from the unregularized `M` and extended by locally uniform limits of
-the derivatives, while here 13.2.34 is derived from 13.2.33 and 13.2.36 from 13.2.34.
+The statements are adapted from the source's lemmas for the Wronskian of the regularized $`M` with
+$`U` and of their shifted counterparts in
+[DLMF/Confluent/BasicProperties/Wronskians.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Confluent/BasicProperties/Wronskians.lean)
+of B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+{url}`https://github.com/bjbraams/lean-DLMF`; there both Wronskians are computed off the integers
+from the unregularized $`M` and extended by locally uniform limits of the derivatives, while here
+13.2.34 is derived from 13.2.33 and 13.2.36 from 13.2.34.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 13.2.33, 13.2.34 and 13.2.36,
-  <https://dlmf.nist.gov/13.2>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, §10.5, p. 259.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, (9.10.11), p. 265.
+* NIST _Digital Library of Mathematical Functions_, 13.2.33, 13.2.34 and 13.2.36,
+  {url}`https://dlmf.nist.gov/13.2`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, §10.5, p. 259.
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, (9.10.11), p. 265.
 -/
 
 public section
@@ -77,9 +84,10 @@ open scoped Real Topology
 
 namespace Complex
 
-/-- **The Wronskian of `𝐌` and `U`** (DLMF 13.2.34): on the slit plane, for all `a` and `b`,
-`𝐌(a, b, z) U'(a, b, z) - 𝐌'(a, b, z) U(a, b, z) = -z^{-b} e^z / Γ(a)`. At
-`a ∈ {0, -1, -2, …}` both sides vanish. -/
+/-- *The Wronskian of $`\mathbf{M}` and $`U`* (DLMF 13.2.34): on the slit plane, for all {lean}`a`
+and {lean}`b`,
+$`\mathbf{M}(a, b, z) U'(a, b, z) - \mathbf{M}'(a, b, z) U(a, b, z) = -z^{-b} e^z / \Gamma(a)`. At
+$`a \in \{0, -1, -2, \dots\}` both sides vanish. -/
 theorem wronskian_regularizedHGFun_singleton_kummerU (a b : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     regularizedHGFun {a} {b} z * deriv (kummerU a b) z -
         deriv (regularizedHGFun {a} {b}) z * kummerU a b z =
@@ -119,8 +127,8 @@ theorem wronskian_regularizedHGFun_singleton_kummerU (a b : ℂ) {z : ℂ} (hz :
   rw [← deriv_kummerU a c hz, hU.deriv, kummerU_eq_div_sin a hc hz0]
   linear_combination (-K / Gamma a) * hW - hK / Gamma a
 
-/-- The Wronskian of `𝐌` and `U` does not vanish at a point of the slit plane exactly when `a` is
-not a nonpositive integer. -/
+/-- The Wronskian of $`\mathbf{M}` and $`U` does not vanish at a point of the slit plane exactly
+when {lean}`a` is not a nonpositive integer. -/
 theorem wronskian_regularizedHGFun_singleton_kummerU_ne_zero_iff {a : ℂ} (b : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     regularizedHGFun {a} {b} z * deriv (kummerU a b) z -
@@ -132,9 +140,9 @@ theorem wronskian_regularizedHGFun_singleton_kummerU_ne_zero_iff {a : ℂ} (b : 
   · exact fun h n hn => h (hn ▸ Gamma_neg_nat_eq_zero n)
   · exact fun h => Gamma_ne_zero h
 
-/-- **The Wronskian of the shifted solution and `U`** (DLMF 13.2.36): on the slit plane, for all
-`a` and `b`, with `v(z) = z^{1-b} 𝐌(a - b + 1, 2 - b, z)`,
-`v(z) U'(a, b, z) - v'(z) U(a, b, z) = -z^{-b} e^z / Γ(a - b + 1)`. -/
+/-- *The Wronskian of the shifted solution and $`U`* (DLMF 13.2.36): on the slit plane, for all
+{lean}`a` and {lean}`b`, with $`v(z) = z^{1-b} \mathbf{M}(a - b + 1, 2 - b, z)`,
+$`v(z) U'(a, b, z) - v'(z) U(a, b, z) = -z^{-b} e^z / \Gamma(a - b + 1)`. -/
 theorem wronskian_cpow_mul_regularizedHGFun_singleton_kummerU (a b : ℂ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     z ^ (1 - b) * regularizedHGFun {a - b + 1} {2 - b} z * deriv (kummerU a b) z -
@@ -163,9 +171,10 @@ theorem wronskian_cpow_mul_regularizedHGFun_singleton_kummerU (a b : ℂ) {z : �
   rw [hU.deriv, (hp.fun_mul hf).deriv, kummerU_eq_cpow_mul_kummerU a b hz0]
   linear_combination z ^ (1 - b) * z ^ (1 - b) * hW - exp z / Gamma (a - b + 1) * hpow
 
-/-- **`𝐌` and `U` span the solutions of Kummer's equation** for `a ∉ {0, -1, -2, …}` and every
-`b`: on a preconnected open subset `U` of the slit plane, every holomorphic solution of
-`z w'' + (b - z) w' - a w = 0` is `c₁ 𝐌(a, b, z) + c₂ U(a, b, z)` with constants `c₁`, `c₂`. -/
+/-- *$`\mathbf{M}` and {lean}`U` span the solutions of Kummer's equation* for
+$`a \notin \{0, -1, -2, \dots\}` and every {lean}`b`: on a preconnected open subset {lean}`U` of the
+slit plane, every holomorphic solution of $`z w'' + (b - z) w' - a w = 0` is
+$`c_1 \mathbf{M}(a, b, z) + c_2 U(a, b, z)` with constants $`c_1`, $`c_2`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_kummerU_of_kummerEquation {a : ℂ}
     (ha : ∀ n : ℕ, a ≠ -n) {b : ℂ} {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hUs : U ⊆ slitPlane) {w : ℂ → ℂ} (hw : DifferentiableOn ℂ w U)

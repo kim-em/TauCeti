@@ -12,27 +12,33 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity and uniform vertical Stirling bounds for the Mellin–Barnes integrand
 
-This module extends `TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Contour` with:
-* `AnalyticAt` and joint five-variable holomorphy of `Complex.hypergeometricMellinBarnesIntegrand`
-  in `(a, b, c, z, t)` away from the pole families `-a - ℕ`, `-b - ℕ`, `ℕ` and the branch cut
-  `-z ∉ Complex.slitPlane`;
+This module extends {module}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Contour` with:
+* {name}`AnalyticAt` and joint five-variable holomorphy of
+  {name}`Complex.hypergeometricMellinBarnesIntegrand` in $`(a, b, c, z, t)` away from the pole
+  families $`-a - \mathbb{N}`, $`-b - \mathbb{N}`, $`\mathbb{N}` and the branch cut
+  {forward_lean}`-z ∉ Complex.slitPlane`;
 * uniform vertical-strip exponential decay bounds
-  `Complex.exists_norm_hypergeometricMellinBarnesIntegrand_vertical_le` on bounded parameter balls
-  and compact sectorial subsets of `-z ∈ Complex.slitPlane`, supporting dominated parametric
-  holomorphy and joint four-variable holomorphy in `Barnes/Analyticity.lean`.
+  {forward}`Complex.exists_norm_hypergeometricMellinBarnesIntegrand_vertical_le` on bounded
+  parameter balls and compact sectorial subsets of {forward_lean}`-z ∈ Complex.slitPlane`,
+  supporting dominated parametric holomorphy and joint four-variable holomorphy in
+  {module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Analyticity`.
 
 ## Main results
 
-* `Complex.analyticAt_hypergeometricMellinBarnesIntegrand`,
-  `Complex.analyticAt_hypergeometricMellinBarnesIntegrand_uncurry`,
-  `Complex.analyticAt_hypergeometricMellinBarnesIntegrand_uncurry_vertical`: single-variable and
-  joint five-variable analyticity of `hypergeometricMellinBarnesIntegrand`.
-* `Complex.exists_norm_hypergeometricMellinBarnesIntegrand_vertical_le`: uniform vertical decay
-  bound on parameter balls and slit-plane sectors.
+* {forward}`Complex.analyticAt_hypergeometricMellinBarnesIntegrand`,
+  {forward}`Complex.analyticAt_hypergeometricMellinBarnesIntegrand_uncurry`,
+  {forward}`Complex.analyticAt_hypergeometricMellinBarnesIntegrand_uncurry_vertical`:
+  single-variable and joint five-variable analyticity of
+  {forward_lean (ns := Complex)}`hypergeometricMellinBarnesIntegrand`.
+* {forward}`Complex.exists_norm_hypergeometricMellinBarnesIntegrand_vertical_le`: uniform vertical
+  decay bound on parameter balls and slit-plane sectors.
 
 ## References
 
@@ -50,8 +56,9 @@ namespace Complex
 
 /-! ### Single-variable and joint analyticity of the Mellin–Barnes integrand -/
 
-/-- Away from the pole families `-a - ℕ`, `-b - ℕ`, and `ℕ`, `hypergeometricMellinBarnesIntegrand`
-is analytic in `t` for all parameters `a, b, c, z : ℂ`. -/
+/-- Away from the pole families $`-a - \mathbb{N}`, $`-b - \mathbb{N}`, and $`\mathbb{N}`,
+{name}`hypergeometricMellinBarnesIntegrand` is analytic in {lean}`t` for all parameters
+$`a, b, c, z : \mathbb{C}`. -/
 theorem analyticAt_hypergeometricMellinBarnesIntegrand (a b c z : ℂ) {t : ℂ}
     (ha : ∀ k : ℕ, t ≠ -a - k) (hb : ∀ k : ℕ, t ≠ -b - k) (ht : ∀ m : ℕ, t ≠ m) :
     AnalyticAt ℂ (hypergeometricMellinBarnesIntegrand a b c z) t := by
@@ -66,8 +73,9 @@ theorem analyticAt_hypergeometricMellinBarnesIntegrand (a b c z : ℂ) {t : ℂ}
       (analyticAt_const.add analyticAt_id))).mul
     (analyticAt_id.const_cpow (Or.inr (by simpa using ht 0)))
 
-/-- Joint analyticity of the uncurried Mellin–Barnes integrand in `(a, b, c, z, t)` away from
-the pole families `-a - ℕ`, `-b - ℕ`, `ℕ` and the branch cut `-z ∉ slitPlane`. -/
+/-- Joint analyticity of the uncurried Mellin–Barnes integrand in $`(a, b, c, z, t)` away from the
+pole families $`-a - \mathbb{N}`, $`-b - \mathbb{N}`, $`\mathbb{N}` and the branch cut
+{forward_lean}`-z ∉ slitPlane`. -/
 theorem analyticAt_hypergeometricMellinBarnesIntegrand_uncurry {p : ℂ × ℂ × ℂ × ℂ} {t : ℂ}
     (ha : ∀ k : ℕ, p.1 + t ≠ -k) (hb : ∀ k : ℕ, p.2.1 + t ≠ -k) (ht : ∀ m : ℕ, -t ≠ -m)
     (hz : -p.2.2.2 ∈ slitPlane) :
@@ -90,8 +98,10 @@ theorem analyticAt_hypergeometricMellinBarnesIntegrand_uncurry {p : ℂ × ℂ �
     ((differentiable_one_div_Gamma.analyticAt (p.2.2.1 + t)).comp_of_eq
       (hp3.add analyticAt_snd) rfl)).mul (hp4.neg.cpow analyticAt_snd hz))
 
-/-- Joint analyticity of the uncurried Mellin–Barnes integrand along a vertical point `t = σ + i y`
-when `Re a + σ`, `Re b + σ ∉ -ℕ`, `σ ∉ ℕ`, and `-z ∈ slitPlane`. -/
+/-- Joint analyticity of the uncurried Mellin–Barnes integrand along a vertical point
+$`t = \sigma + i y` when $`\operatorname{Re} a + \sigma`,
+$`\operatorname{Re} b + \sigma \notin -\mathbb{N}`, $`\sigma \notin \mathbb{N}`, and
+{forward_lean}`-z ∈ slitPlane`. -/
 theorem analyticAt_hypergeometricMellinBarnesIntegrand_uncurry_vertical {p : ℂ × ℂ × ℂ × ℂ}
     {σ : ℝ} (ha : ∀ k : ℕ, p.1.re + σ ≠ -k) (hb : ∀ k : ℕ, p.2.1.re + σ ≠ -k)
     (hσ : ∀ m : ℕ, σ ≠ m) (hz : -p.2.2.2 ∈ slitPlane) (y : ℝ) :
@@ -106,8 +116,8 @@ theorem analyticAt_hypergeometricMellinBarnesIntegrand_uncurry_vertical {p : ℂ
 
 /-! ### Uniform vertical-strip Stirling decay bound -/
 
-/-- Uniform vertical-strip exponential decay bound for `hypergeometricMellinBarnesIntegrand` on
-bounded parameter balls and compact sectorial subsets of `-z ∈ slitPlane`. -/
+/-- Uniform vertical-strip exponential decay bound for {name}`hypergeometricMellinBarnesIntegrand`
+on bounded parameter balls and compact sectorial subsets of {forward_lean}`-z ∈ slitPlane`. -/
 theorem exists_norm_hypergeometricMellinBarnesIntegrand_vertical_le {R r₁ r₂ δ : ℝ}
     (hr₁ : 0 < r₁) (hδ : 0 < δ) :
     ∃ B Y₀ : ℝ, 0 ≤ B ∧ 1 ≤ Y₀ ∧ Integrable (fun y : ℝ => B * Real.exp (-δ * |y|)) ∧

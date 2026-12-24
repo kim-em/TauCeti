@@ -13,6 +13,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duhamel formulas for the Banach-algebra exponential
@@ -25,21 +28,23 @@ differentiability of the conjugation formula in a complex Banach algebra.
 
 ## Main results
 
-* `intervalIntegrable_exp_smul_mul_mul_exp_smul`: a three-factor exponential integrand is interval
-  integrable.
-* `exp_add_sub_exp_eq_integral`: `exp (x + h) - exp x` is the integral of
-  `exp ((1 - t) (x + h)) * h * exp (t x)` over the unit interval.
-* `TauCeti.hasDerivAt_exp_smul_conj` gives the derivative of exponential conjugation at any time.
-* `TauCeti.hasDerivAt_exp_mul_const_mul_exp_neg`: the derivative at zero of conjugation by an
-  exponential is the associative commutator.
-* `TauCeti.expFDeriv_apply_eq_integral`: the Fréchet derivative is the corresponding Duhamel
-  integral linear in the increment.
-* `TauCeti.differentiable_exp_smul_mul_mul_exp_neg_smul`: `z ↦ exp (izh) a exp (-izh)` is entire
-  in the complex time `z`.
+* {forward (full := TauCeti.intervalIntegrable_exp_smul_mul_mul_exp_smul)}`intervalIntegrable_exp_smul_mul_mul_exp_smul`:
+  a three-factor exponential integrand is interval integrable.
+* {forward (full := TauCeti.exp_add_sub_exp_eq_integral)}`exp_add_sub_exp_eq_integral`:
+  $`\exp (x + h) - \exp x` is the integral of $`\exp((1 - t)(x + h)) \cdot h \cdot \exp(t(x))` over
+  the unit interval.
+* {forward}`TauCeti.hasDerivAt_exp_smul_conj` gives the derivative of exponential conjugation at any
+  time.
+* {forward}`TauCeti.hasDerivAt_exp_mul_const_mul_exp_neg`: the derivative at zero of conjugation by
+  an exponential is the associative commutator.
+* {forward}`TauCeti.expFDeriv_apply_eq_integral`: the Fréchet derivative is the corresponding
+  Duhamel integral linear in the increment.
+* {forward}`TauCeti.differentiable_exp_smul_mul_mul_exp_neg_smul`:
+  $`z \mapsto \exp(izh)\, a \exp(-izh)` is entire in the complex time $`z`.
 
 ## References
 
-* R. M. Wilcox, *Exponential Operators and Parameter Differentiation in Quantum Physics*, Journal
+* R. M. Wilcox, _Exponential Operators and Parameter Differentiation in Quantum Physics_, Journal
   of Mathematical Physics 8 (1967), 962–982.
 -/
 
@@ -125,8 +130,8 @@ open Complex
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- Conjugation by `exp (izh)` is an entire function of the complex time `z`:
-`z ↦ exp (izh) a exp (-izh)`. -/
+/-- Conjugation by $`\exp(izh)` is an entire function of the complex time $`z`:
+$`z \mapsto \exp(izh)\, a \exp(-izh)`. -/
 theorem differentiable_exp_smul_mul_mul_exp_neg_smul (h a : A) :
     Differentiable ℂ fun z : ℂ => exp ((I * z) • h) * a * exp (-(I * z) • h) := by
   have hd : Differentiable ℂ fun z : ℂ => exp (z • h) := differentiable_exp_smul_const (𝕂 := ℂ) h
@@ -140,28 +145,29 @@ end ComplexTime
 
 The Fréchet derivative of the exponential in a possibly noncommutative Banach algebra over a
 normed characteristic-zero field with continuous rational scalar action is the convergent series
-whose `n`th homogeneous contribution inserts the tangent vector in every position among `n` copies
+whose $`n`th homogeneous contribution inserts the tangent vector in every position among $`n` copies
 of the base point.
 
 ### Main definitions
 
-* `TauCeti.expFDerivTerm`: the degree-`n` insertion term in the derivative series.
-* `TauCeti.expFDeriv`: the sum of the derivative series as a continuous linear map.
+* {forward}`TauCeti.expFDerivTerm`: the degree-$`n` insertion term in the derivative series.
+* {forward}`TauCeti.expFDeriv`: the sum of the derivative series as a continuous linear map.
 
 ### Main results
 
-* `TauCeti.expFDerivTerm_apply`: the pointwise insertion formula for one term.
-* `TauCeti.expFDerivTerm_eq_derivSeries`: the identification with Mathlib's formal derivative
-  series.
-* `TauCeti.expFDeriv_eq_tsum`: the operator-valued defining series.
-* `TauCeti.summable_expFDerivTerm`: summability of the operator-valued series.
-* `TauCeti.summable_expFDerivTerm_apply`: pointwise summability of the insertion series.
-* `TauCeti.expFDeriv_apply`: the pointwise formula for the summed operator.
-* `TauCeti.hasStrictFDerivAt_exp`: the exponential has strict derivative `expFDeriv 𝕂 x` at `x`.
-* `TauCeti.hasFDerivAt_exp`: the corresponding ordinary Fréchet derivative statement.
-* `TauCeti.fderiv_exp`: the derivative expressed using `fderiv`.
-* `TauCeti.expFDeriv_eq_smul_one`: the commutative-algebra specialization.
-* `TauCeti.expFDeriv_zero`: at zero, the formal derivative-series operator is the identity.
+* {forward}`TauCeti.expFDerivTerm_apply`: the pointwise insertion formula for one term.
+* {forward}`TauCeti.expFDerivTerm_eq_derivSeries`: the identification with Mathlib's formal
+  derivative series.
+* {forward}`TauCeti.expFDeriv_eq_tsum`: the operator-valued defining series.
+* {forward}`TauCeti.summable_expFDerivTerm`: summability of the operator-valued series.
+* {forward}`TauCeti.summable_expFDerivTerm_apply`: pointwise summability of the insertion series.
+* {forward}`TauCeti.expFDeriv_apply`: the pointwise formula for the summed operator.
+* {forward}`TauCeti.hasStrictFDerivAt_exp`: the exponential has strict derivative
+  $`\operatorname{expFDeriv}(\mathbb{K}, x)` at $`x`.
+* {forward}`TauCeti.hasFDerivAt_exp`: the corresponding ordinary Fréchet derivative statement.
+* {forward}`TauCeti.fderiv_exp`: the derivative expressed using {name}`fderiv`.
+* {forward}`TauCeti.expFDeriv_eq_smul_one`: the commutative-algebra specialization.
+* {forward}`TauCeti.expFDeriv_zero`: at zero, the formal derivative-series operator is the identity.
 -/
 
 open scoped RightActions ENNReal
@@ -172,9 +178,9 @@ section Definitions
 
 variable [NontriviallyNormedField 𝕂] [NormedRing R] [NormedAlgebra 𝕂 R]
 
-/-- The degree-`n` contribution to the Fréchet derivative of the Banach-algebra exponential.
-Applied to `y`, this is
-`(n + 1)!⁻¹ • ∑ i < n + 1, x ^ (n - i) * y * x ^ i`. -/
+/-- The degree-{lean}`n` contribution to the Fréchet derivative of the Banach-algebra exponential.
+Applied to $`y`, this is
+$`((n + 1)!)^{-1} \cdot \sum_{i < n + 1} x^{n - i} \, y \, x^{i}`. -/
 noncomputable def expFDerivTerm (𝕂 : Type*) [NontriviallyNormedField 𝕂] {R : Type*} [NormedRing R]
     [NormedAlgebra 𝕂 R] (x : R) (n : ℕ) : R →L[𝕂] R :=
   ((n + 1).factorial⁻¹ : 𝕂) •
@@ -182,8 +188,8 @@ noncomputable def expFDerivTerm (𝕂 : Type*) [NontriviallyNormedField 𝕂] {R
       x ^ (n - i) •> ContinuousLinearMap.id 𝕂 R <• x ^ i
 
 /-- The sum of the Fréchet-derivative series of the Banach-algebra exponential. It converges under
-the hypotheses of `summable_expFDerivTerm`; as usual for `tsum`, it has the junk value zero when
-the series is not summable. -/
+the hypotheses of {forward}`summable_expFDerivTerm`; as usual for {name}`tsum`, it has the junk
+value zero when the series is not summable. -/
 noncomputable def expFDeriv (𝕂 : Type*) [NontriviallyNormedField 𝕂] {R : Type*} [NormedRing R]
     [NormedAlgebra 𝕂 R] (x : R) : R →L[𝕂] R :=
   ∑' n : ℕ, expFDerivTerm 𝕂 x n
@@ -203,7 +209,7 @@ theorem expFDerivTerm_eq_smul_fderiv_pow (x : R) (n : ℕ) :
       fderiv 𝕂 (fun y : R ↦ y ^ (n + 1)) x := by
   simp only [fderiv_pow_ring', Nat.pred_succ, expFDerivTerm]
 
-/-- The operator-valued defining series for `expFDeriv`. -/
+/-- The operator-valued defining series for {name}`expFDeriv`. -/
 theorem expFDeriv_eq_tsum (x : R) :
     expFDeriv 𝕂 x = ∑' n : ℕ, expFDerivTerm 𝕂 x n := by
   rfl
@@ -242,7 +248,7 @@ theorem expFDeriv_apply (x y : R) :
   exact (ContinuousLinearMap.apply 𝕂 R y).map_tsum (summable_expFDerivTerm x)
 
 /-- The exponential in a possibly noncommutative Banach algebra has the convergent insertion sum
-`expFDeriv 𝕂 x` as its Fréchet derivative at `x`. -/
+{lean}`expFDeriv 𝕂 x` as its Fréchet derivative at {lean}`x`. -/
 theorem hasFDerivAt_exp (x : R) :
     HasFDerivAt exp (expFDeriv 𝕂 x) x := by
   have hx : (‖x‖₊ : ℝ≥0∞) <
@@ -260,7 +266,7 @@ theorem hasFDerivAt_exp (x : R) :
   exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y ↦
     (exp_series_hasSum_exp' (𝕂 := 𝕂) y).tsum_eq.symm)
 
-/-- The strict Fréchet-derivative form of `hasFDerivAt_exp`. -/
+/-- The strict Fréchet-derivative form of {name}`hasFDerivAt_exp`. -/
 theorem hasStrictFDerivAt_exp (x : R) :
     HasStrictFDerivAt exp (expFDeriv 𝕂 x) x :=
   (NormedSpace.exp_analytic (𝕂 := 𝕂) x).hasStrictFDerivAt.congr_fderiv
@@ -354,7 +360,7 @@ private theorem expFDeriv_real_apply_eq_integral (x y : A) :
   simpa only [expDerivativeIntegral, zero_smul, add_zero] using
     hseries.unique (hasDerivAt_exp_add_smul_integral x y)
 
-/-- The Fréchet derivative of the noncommutative exponential, applied to `y`, is its Duhamel
+/-- The Fréchet derivative of the noncommutative exponential, applied to {lean}`y`, is its Duhamel
 integral. -/
 theorem expFDeriv_apply_eq_integral {𝕂 : Type*} [NontriviallyNormedField 𝕂]
     [NormedAlgebra ℝ 𝕂] [NormedAlgebra 𝕂 A] (x y : A) :

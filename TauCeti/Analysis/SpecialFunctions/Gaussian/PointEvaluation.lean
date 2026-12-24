@@ -15,35 +15,45 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.EntireDensity
 import TauCeti.Analysis.SpecialFunctions.Gaussian.HolomorphicReproducing
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point evaluations in the Gaussian `L²` space of entire functions
+# Point evaluations in the Gaussian $`L^2` space of entire functions
 
-Write `N = Fintype.card ι`, `|w|² = ∑ i, ‖w i‖²` and `⟨w, z⟩ = ∑ i, conj (w i) * z i` on
-`ι → ℂ`, and let `μ = π^(-N) dw`. Let `ℬ` be the space of entire functions `F` on `ι → ℂ` with
-`‖F‖²_ℬ = ∫ |F(w)|² exp (-|w|²) dμ < ∞`. This file proves the pointwise bound
+Write $`N` = {name}`Fintype.card` $`\iota`, $`|w|^2 = \sum_i \|w(i)\|^2` and
+$`\langle w, z\rangle = \sum_i \operatorname{conj}(w(i)) \cdot z(i)` on $`\iota \to \mathbb{C}`, and
+let $`\mu = \pi^{-N} dw`. Let $`\mathcal{B}` be the space of entire functions $`F` on
+$`\iota \to \mathbb{C}` with $`\|F\|^2_{\mathcal{B}} = \int |F(w)|^2 \exp(-|w|^2) \, d\mu < \infty`.
+This file proves the pointwise bound
 
-  `|F(z)|² exp (-|z|²) ≤ ‖F‖²_ℬ`
+  $`|F(z)|^2 \exp(-|z|^2) \le \|F\|^2_{\mathcal{B}}`
 
-for every `F ∈ ℬ` and every `z`, so that point evaluations are continuous on `ℬ`.
+for every $`F \in \mathcal{B}` and every $`z`, so that point evaluations are continuous on
+$`\mathcal{B}`.
 
-The Bargmann kernel `w ↦ exp ⟨w, z⟩` has `∫ |exp ⟨w, z⟩|² exp (-|w|²) dμ(w) = exp |z|²`
-(`TauCeti.integral_cexp_reproducing` with `b = conj z`). For an entire `F` with
-`∫ |F(w)| exp (-|w|²/2) dμ < ∞`, the reproducing formula `TauCeti.integral_mul_cexp_reproducing`
-and the Cauchy–Schwarz inequality `TauCeti.sq_integral_mul_le_integral_sq_mul_integral_sq` give
-`|F(z)|² ≤ ‖F‖²_ℬ exp |z|²`. A general `F ∈ ℬ` is the limit of its dilations `F (r • ·)`, `r < 1`,
-which have this integrability (`TauCeti.integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two`)
-and whose norms converge to `‖F‖_ℬ` (`TauCeti.tendsto_integral_norm_comp_smul_sq_mul_exp`).
+The Bargmann kernel $`w \mapsto \exp \langle w, z\rangle` has
+$`\int |\exp \langle w, z\rangle|^2 \exp(-|w|^2) \, d\mu(w) = \exp |z|^2`
+({name}`TauCeti.integral_cexp_reproducing` with $`b = \operatorname{conj}(z)`). For an entire $`F`
+with $`\int |F(w)| \exp(-|w|^2/2) \, d\mu < \infty`, the reproducing formula
+{name}`TauCeti.integral_mul_cexp_reproducing` and the Cauchy–Schwarz inequality
+{name}`TauCeti.sq_integral_mul_le_integral_sq_mul_integral_sq` give
+$`|F(z)|^2 \le \|F\|^2_{\mathcal{B}} \exp |z|^2`. A general $`F \in \mathcal{B}` is the limit of its
+dilations $`F (r \cdot \cdot)`, $`r < 1`, which have this integrability
+({name}`TauCeti.integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two`) and whose norms converge
+to $`\|F\|_{\mathcal{B}}` ({name}`TauCeti.tendsto_integral_norm_comp_smul_sq_mul_exp`).
 
-The bound for the weighted `L¹` norm, `|F(z)| exp (-|z|²/2) ≤ ‖F‖₁`, is
-`TauCeti.norm_mul_exp_neg_sum_norm_sq_le_integral`.
+The bound for the weighted $`L^1` norm, $`|F(z)| \exp(-|z|^2/2) \le \|F\|_1`, is
+{name}`TauCeti.norm_mul_exp_neg_sum_norm_sq_le_integral`.
 
 ## Main results
 
-* `TauCeti.integral_norm_cexp_sq_mul_exp_neg_sum_norm_sq`: the Gaussian `L²` norm of the Bargmann
-  kernel, `∫ |exp ⟨w, z⟩|² exp (-|w|²) dμ(w) = exp |z|²`.
-* `TauCeti.norm_sq_mul_exp_neg_sum_norm_sq_le_integral`: the pointwise bound
-  `|F(z)|² exp (-|z|²) ≤ ‖F‖²_ℬ` for an entire `F` with `|F|² exp (-|w|²)` integrable.
+* {forward}`TauCeti.integral_norm_cexp_sq_mul_exp_neg_sum_norm_sq`: the Gaussian $`L^2` norm of the
+  Bargmann kernel, $`\int |\exp \langle w, z\rangle|^2 \exp(-|w|^2) \, d\mu(w) = \exp |z|^2`.
+* {forward}`TauCeti.norm_sq_mul_exp_neg_sum_norm_sq_le_integral`: the pointwise bound
+  $`|F(z)|^2 \exp(-|z|^2) \le \|F\|^2_{\mathcal{B}}` for an entire $`F` with $`|F|^2 \exp(-|w|^2)`
+  integrable.
 
 ## References
 
@@ -61,9 +71,11 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Gaussian `L²` norm of the Bargmann kernel**:
-`∫ |exp ⟨w, z⟩|² exp (-|w|²) dμ(w) = exp |z|²` for the measure `μ = π^(-N) dw`, where
-`N = Fintype.card ι`, `⟨w, z⟩ = ∑ i, conj (w i) * z i` and `|w|² = ∑ i, ‖w i‖²`. -/
+/-- *The Gaussian $`L^2` norm of the Bargmann kernel*:
+$`\int |\exp \langle w, z\rangle|^2 \exp(-|w|^2) \, d\mu(w) = \exp |z|^2` for the measure
+$`\mu = \pi^{-N} dw`, where $`N` = {name}`Fintype.card` $`\iota`,
+$`\langle w, z\rangle = \sum_i \operatorname{conj}(w(i)) \cdot z(i)` and
+$`|w|^2 = \sum_i \|w(i)\|^2`. -/
 theorem integral_norm_cexp_sq_mul_exp_neg_sum_norm_sq (z : ι → ℂ) :
     ∫ w : ι → ℂ, ‖cexp (∑ i, conj (w i) * z i)‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2)
       ∂(ENNReal.ofReal ((1 / π) ^ Fintype.card ι) • volume) = Real.exp (∑ i, ‖z i‖ ^ 2) := by
@@ -84,8 +96,8 @@ theorem integral_norm_cexp_sq_mul_exp_neg_sum_norm_sq (z : ι → ℂ) :
   simp only [hpt, integral_complex_ofReal, hz, ← ofReal_exp] at h
   exact_mod_cast h
 
-/-- The pointwise bound `|F(z)|² exp (-|z|²) ≤ ‖F‖²_ℬ` for an entire `F` with
-`∫ |F(w)| exp (-|w|²/2) dw < ∞`, by the reproducing formula and Cauchy–Schwarz. -/
+/-- The pointwise bound $`|F(z)|^2 \exp(-|z|^2) \le \|F\|^2_{\mathcal{B}}` for an entire {lean}`F`
+with $`\int |F(w)| \exp(-|w|^2/2) \, dw < \infty`, by the reproducing formula and Cauchy–Schwarz. -/
 private theorem norm_sq_mul_exp_le_integral_of_integrable {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F) (h1 : Integrable fun w ↦ ‖F w‖ * Real.exp (-(∑ i, ‖w i‖ ^ 2) / 2))
     (z : ι → ℂ) :
@@ -122,10 +134,11 @@ private theorem norm_sq_mul_exp_le_integral_of_integrable {F : (ι → ℂ) → 
           Real.exp (-∑ i, ‖z i‖ ^ 2) := by gcongr
     _ = _ := by rw [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
 
-/-- **Point evaluations are bounded on the Gaussian `L²` space of entire functions.** Let `F` be
-an entire function on `ι → ℂ` with `|F(w)|² exp (-|w|²)` integrable, where
-`|w|² = ∑ i, ‖w i‖²`. Then for every `z`, `|F(z)|² exp (-|z|²) ≤ ∫ |F(w)|² exp (-|w|²) dμ(w)` for
-the measure `μ = π^(-N) dw`, `N = Fintype.card ι`. -/
+/-- *Point evaluations are bounded on the Gaussian $`L^2` space of entire functions.* Let {lean}`F`
+be an entire function on $`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. Then for every {lean}`z`,
+$`|F(z)|^2 \exp(-|z|^2) \le \int |F(w)|^2 \exp(-|w|^2) \, d\mu(w)` for the measure
+$`\mu = \pi^{-N} dw`, $`N` = {name}`Fintype.card` $`\iota`. -/
 theorem norm_sq_mul_exp_neg_sum_norm_sq_le_integral {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F) (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2))
     (z : ι → ℂ) :

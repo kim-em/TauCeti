@@ -9,58 +9,67 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A kernel with an arctangent primitive that concentrates at a zero
 
-Let `f` be continuous on `[a, b]` with `f a = 0`, differentiable on `(a, b)` with positive
-derivative `f'`. For `j > 0` consider the kernel
+Let $`f` be continuous on $`[a, b]` with $`f(a) = 0`, differentiable on $`(a, b)` with positive
+derivative $`f'`. For $`j > 0` consider the kernel
 
-`k_j(x) = f'(x) j / (f(x) √(f(x) - j²))`.
+$`k_j(x) = f'(x) j / (f(x) \sqrt{f(x) - j^2})`.
 
-Since the real square root vanishes on negative numbers and division by zero gives zero, `k_j`
-vanishes where `f ≤ j²`; where `f > j²` it is the derivative of `2 arctan (√(f(x) - j²) / j)`.
-Although `k_j` is unbounded at the point where `f = j²`, it is nonnegative, so it is integrable on
-`[a, x]` for every `x ∈ [a, b]`, with
+Since the real square root vanishes on negative numbers and division by zero gives zero, $`k_j`
+vanishes where $`f \le j^2`; where $`f > j^2` it is the derivative of
+$`2 \arctan(\sqrt{f(x) - j^2} / j)`. Although $`k_j` is unbounded at the point where $`f = j^2`, it
+is nonnegative, so it is integrable on $`[a, x]` for every $`x \in [a, b]`, with
 
-`∫_a^x k_j = 2 arctan (√(f(x) - j²) / j)`
-(`TauCeti.integral_mul_div_mul_sqrt_sub_sq`).
+$`\int_a^x k_j = 2 \arctan(\sqrt{f(x) - j^2} / j)`
+({forward}`TauCeti.integral_mul_div_mul_sqrt_sub_sq`).
 
-As `j → 0⁺` this tends to `π` for every `x ∈ (a, b]`, so the integral of `k_j` over `[x, b]`
-tends to `0`: the kernels `k_j / π` concentrate at `a`. Consequently, for every `ψ` continuous on
-`[a, b]`,
+As $`j \to 0^+` this tends to $`\pi` for every $`x \in (a, b]`, so the integral of $`k_j` over
+$`[x, b]` tends to $`0`: the kernels $`k_j / \pi` concentrate at $`a`. Consequently, for every
+$`\psi` continuous on $`[a, b]`,
 
-`∫_a^b ψ(x) k_j(x) dx → π ψ(a)` as `j → 0⁺`
-(`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq`).
+$`\int_a^b \psi(x) k_j(x) dx \to \pi \psi(a)` as $`j \to 0^+`
+({forward}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq`).
 
-The same holds for a family: if `f_i`, `ψ_i` and `j_i` depend on a parameter `i` running along a
-filter, with `j_i → 0⁺`, `f_i` bounded below at each `x ∈ (a, b]`, the `ψ_i` uniformly bounded and
-`ψ_i(x) → L` as `i` runs along the filter and `x → a⁺` jointly, then `∫_a^b ψ_i k_{j_i} → π L`
-(`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`). Without any limit, a weight
-bounded by `η` on `[a, x]` gives `|∫_a^x ψ k_j| ≤ η π`
-(`TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`).
+The same holds for a family: if $`f_i`, $`\psi_i` and $`j_i` depend on a parameter $`i` running
+along a filter, with $`j_i \to 0^+`, $`f_i` bounded below at each $`x \in (a, b]`, the $`\psi_i`
+uniformly bounded and $`\psi_i(x) \to L` as $`i` runs along the filter and $`x \to a^+` jointly,
+then $`\int_a^b \psi_i k_{j_i} \to \pi L`
+({forward}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`). Without any limit, a
+weight bounded by $`\eta` on $`[a, x]` gives $`|\int_a^x \psi k_j| \le \eta \pi`
+({forward}`TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`).
 
-This is the local computation behind quadratures of the form `∫ j dz / (g(z) √(f(z) - j²))` near a
-common simple zero `a` of `f` and `g`: writing `1 / g = ψ f' / f` with `ψ = f / (g f')` continuous
-at `a`, the contribution of a neighbourhood of `a` tends to `π ψ(a)` as `j → 0⁺`. For the
-spherical pendulum this computes the limits of the rotation angle at the poles of the sphere,
-jointly in the energy and the angular momentum.
+This is the local computation behind quadratures of the form
+$`\int j \, dz / (g(z) \sqrt{f(z) - j^2})` near a common simple zero $`a` of $`f` and $`g`: writing
+$`1 / g = \psi f' / f` with $`\psi = f / (g f')` continuous at $`a`, the contribution of a
+neighbourhood of $`a` tends to $`\pi \psi(a)` as $`j \to 0^+`. For the spherical pendulum this
+computes the limits of the rotation angle at the poles of the sphere, jointly in the energy and the
+angular momentum.
 
 ## Implementation notes
 
-Mathlib's `tendsto_setIntegral_peak_smul_of_integrableOn_of_tendsto` asks the kernels to tend to
-`0` uniformly away from `a`, which would need a bound on `f'` up to `b`. The estimate here uses only
-the explicit primitive, so `f'` is only required to be positive on `(a, b)`.
+Mathlib's
+{name (scope := "Mathlib.MeasureTheory.Integral.PeakFunction")}`tendsto_setIntegral_peak_smul_of_integrableOn_of_tendsto`
+asks the kernels to tend to $`0` uniformly away from $`a`, which would need a bound on $`f'` up to
+$`b`. The estimate here uses only the explicit primitive, so $`f'` is only required to be positive
+on $`(a, b)`.
 
 ## Main declarations
 
-* `TauCeti.intervalIntegrable_mul_div_mul_sqrt_sub_sq`,
-  `TauCeti.integral_mul_div_mul_sqrt_sub_sq`: the integrability of `k_j` on `[a, x]` and its
-  integral.
-* `TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`: `|∫_a^x ψ k_j| ≤ η π` for `|ψ| ≤ η`.
-* `TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`: `∫_a^b ψ_i k_{j_i} → π L` for
-  a family.
-* `TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq`: `∫_a^b ψ k_j → π ψ(a)`.
+* {forward}`TauCeti.intervalIntegrable_mul_div_mul_sqrt_sub_sq`,
+  {forward}`TauCeti.integral_mul_div_mul_sqrt_sub_sq`: the integrability of $`k_j` on $`[a, x]` and
+  its integral.
+* {forward}`TauCeti.abs_integral_mul_mul_div_mul_sqrt_sub_sq_le`:
+  $`|\int_a^x \psi k_j| \le \eta \pi` for $`|\psi| \le \eta`.
+* {forward}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto`:
+  $`\int_a^b \psi_i k_{j_i} \to \pi L` for a family.
+* {forward}`TauCeti.tendsto_integral_mul_mul_div_mul_sqrt_sub_sq`:
+  $`\int_a^b \psi k_j \to \pi \psi(a)`.
 -/
 
 public section
@@ -72,12 +81,12 @@ namespace TauCeti
 
 variable {a b : ℝ} {f f' : ℝ → ℝ}
 
-/-- The kernel vanishes where `f ≤ j²`. -/
+/-- The kernel vanishes where $`f \le j^2`. -/
 private theorem mul_div_mul_sqrt_sub_sq_eq_zero {j t : ℝ} (ht : f t ≤ j ^ 2) :
     f' t * j / (f t * √(f t - j ^ 2)) = 0 := by
   rw [Real.sqrt_eq_zero'.2 (sub_nonpos.2 ht), mul_zero, div_zero]
 
-/-- Where `f > j²`, the kernel is the derivative of `2 arctan (√(f - j²) / j)`. -/
+/-- Where $`f > j^2`, the kernel is the derivative of $`2 \arctan(\sqrt{f - j^2} / j)`. -/
 private theorem hasDerivAt_two_mul_arctan_sqrt_sub_sq_div {j t : ℝ} (hj : 0 < j)
     (ht : j ^ 2 < f t) (hd : HasDerivAt f (f' t) t) :
     HasDerivAt (fun x ↦ 2 * arctan (√(f x - j ^ 2) / j))
@@ -90,8 +99,8 @@ private theorem hasDerivAt_two_mul_arctan_sqrt_sub_sq_div {j t : ℝ} (hj : 0 < 
   rw [hsq]
   ring
 
-/-- If `g i` is eventually at least `m > 0` and `j i → 0⁺`, then
-`2 arctan (√(g i - (j i)²) / j i) → π`. -/
+/-- If $`g(i)` is eventually at least $`m > 0` and $`j i \to 0^+`, then
+$`2 \arctan(\sqrt{g(i) - j(i)^2} / j(i)) \to \pi`. -/
 private theorem tendsto_two_mul_arctan_sqrt_sub_sq_div {ι : Type*} {l : Filter ι} {g j : ι → ℝ}
     {m : ℝ} (hm : 0 < m) (hg : ∀ᶠ i in l, m ≤ g i) (hj : Tendsto j l (𝓝[>] 0)) :
     Tendsto (fun i ↦ 2 * arctan (√(g i - j i ^ 2) / j i)) l (𝓝 π) := by
@@ -116,7 +125,7 @@ variable (hf : ContinuousOn f (Icc a b)) (hfa : f a = 0)
   (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hpos : ∀ x ∈ Ioo a b, 0 < f' x)
 include hf hfa hderiv hpos
 
-/-- The kernel is nonnegative on `(a, b)`. -/
+/-- The kernel is nonnegative on $`(a, b)`. -/
 private theorem mul_div_mul_sqrt_sub_sq_nonneg {j t : ℝ} (hj : 0 < j) (ht : t ∈ Ioo a b) :
     0 ≤ f' t * j / (f t * √(f t - j ^ 2)) := by
   have hft : 0 < f t := by
@@ -128,7 +137,7 @@ private theorem mul_div_mul_sqrt_sub_sq_nonneg {j t : ℝ} (hj : 0 < j) (ht : t 
   exact div_nonneg (mul_nonneg (hpos t ht).le hj.le) (mul_nonneg hft.le (Real.sqrt_nonneg _))
 
 omit hfa in
-/-- The kernel vanishes identically on `[a, y]` when `f y ≤ j²`. -/
+/-- The kernel vanishes identically on $`[a, y]` when $`f y \le j^2`. -/
 private theorem eqOn_mul_div_mul_sqrt_sub_sq_zero {j y : ℝ} (hy : y ∈ Icc a b)
     (hfy : f y ≤ j ^ 2) :
     EqOn (fun t ↦ f' t * j / (f t * √(f t - j ^ 2))) 0 (uIcc a y) := by
@@ -140,8 +149,8 @@ private theorem eqOn_mul_div_mul_sqrt_sub_sq_zero {j y : ℝ} (hy : y ∈ Icc a 
   exact mul_div_mul_sqrt_sub_sq_eq_zero
     ((hmono ⟨ht.1, ht.2.trans hy.2⟩ hy ht.2).trans hfy)
 
-/-- The integrability of the kernel on `[a, x]`, together with its integral
-`2 arctan (√(f x - j²) / j)`. -/
+/-- The integrability of the kernel on $`[a, x]`, together with its integral
+$`2 \arctan(\sqrt{f(x) - j^2} / j)`. -/
 private theorem intervalIntegrable_and_integral_mul_div_mul_sqrt_sub_sq {j x : ℝ} (hj : 0 < j)
     (hx : x ∈ Icc a b) :
     IntervalIntegrable (fun t ↦ f' t * j / (f t * √(f t - j ^ 2))) volume a x ∧
@@ -187,22 +196,22 @@ private theorem intervalIntegrable_and_integral_mul_div_mul_sqrt_sub_sq {j x : �
     intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le_of_nonneg hz.2.le hcont hd hnn, hfz,
     sub_self, Real.sqrt_zero, zero_div, arctan_zero, mul_zero, sub_zero]
 
-/-- The kernel `f' j / (f √(f - j²))` is integrable on `[a, x]` for every `x ∈ [a, b]`, although
-it is in general unbounded where `f = j²`. -/
+/-- The kernel $`f' j / (f \sqrt{f - j^2})` is integrable on $`[a, x]` for every $`x \in [a, b]`,
+although it is in general unbounded where $`f = j^2`. -/
 theorem intervalIntegrable_mul_div_mul_sqrt_sub_sq {j x : ℝ} (hj : 0 < j) (hx : x ∈ Icc a b) :
     IntervalIntegrable (fun t ↦ f' t * j / (f t * √(f t - j ^ 2))) volume a x :=
   (intervalIntegrable_and_integral_mul_div_mul_sqrt_sub_sq hf hfa hderiv hpos hj hx).1
 
-/-- If `f` is continuous on `[a, b]`, vanishes at `a` and has positive derivative `f'` on
-`(a, b)`, then for `j > 0` and `x ∈ [a, b]`,
-`∫_a^x f'(t) j / (f(t) √(f(t) - j²)) dt = 2 arctan (√(f(x) - j²) / j)`. -/
+/-- If {lean}`f` is continuous on $`[a, b]`, vanishes at {lean}`a` and has positive derivative
+{lean}`f'` on $`(a, b)`, then for $`j > 0` and $`x \in [a, b]`,
+$`\int_a^x f'(t) j / (f(t) \sqrt{f(t) - j^2}) \, dt = 2 \arctan(\sqrt{f(x) - j^2} / j)`. -/
 theorem integral_mul_div_mul_sqrt_sub_sq {j x : ℝ} (hj : 0 < j) (hx : x ∈ Icc a b) :
     ∫ t in a..x, f' t * j / (f t * √(f t - j ^ 2)) = 2 * arctan (√(f x - j ^ 2) / j) :=
   (intervalIntegrable_and_integral_mul_div_mul_sqrt_sub_sq hf hfa hderiv hpos hj hx).2
 
-/-- Against a weight bounded by `η` on `[c, d] ⊆ [a, b]`, the integral of the kernel over `[c, d]`
-is at most `η` times the increment `2 arctan (√(f d - j²) / j) - 2 arctan (√(f c - j²) / j)` of its
-primitive. -/
+/-- Against a weight bounded by {lean}`η` on $`[c, d] \subseteq [a, b]`, the integral of the kernel
+over $`[c, d]` is at most {lean}`η` times the increment
+$`2 \arctan(\sqrt{f(d) - j^2} / j) - 2 \arctan(\sqrt{f(c) - j^2} / j)` of its primitive. -/
 private theorem norm_integral_mul_mul_div_mul_sqrt_sub_sq_le {j c d η : ℝ} {g : ℝ → ℝ}
     (hj : 0 < j) (hc : c ∈ Icc a b) (hd : d ∈ Icc a b) (hcd : c ≤ d)
     (hg : ∀ x ∈ Icc c d, |g x| ≤ η) :
@@ -224,9 +233,9 @@ private theorem norm_integral_mul_mul_div_mul_sqrt_sub_sq_le {j c d η : ℝ} {g
   rw [norm_mul, Real.norm_of_nonneg hk]
   exact mul_le_mul_of_nonneg_right (hg t (Ioc_subset_Icc_self ht)) hk
 
-/-- Against a weight bounded by `η` on `[a, x]`, the integral of the kernel over `[a, x]` is at most
-`η π` in absolute value: the kernel is nonnegative and its integral over `[a, x]` is
-`2 arctan (√(f x - j²) / j) < π`. -/
+/-- Against a weight bounded by {lean}`η` on $`[a, x]`, the integral of the kernel over $`[a, x]` is
+at most $`\eta \pi` in absolute value: the kernel is nonnegative and its integral over $`[a, x]` is
+$`2 \arctan(\sqrt{f(x) - j^2} / j) < \pi`. -/
 theorem abs_integral_mul_mul_div_mul_sqrt_sub_sq_le {j x η : ℝ} {g : ℝ → ℝ} (hj : 0 < j)
     (hx : x ∈ Icc a b) (hg : ∀ y ∈ Icc a x, |g y| ≤ η) :
     |∫ y in a..x, g y * (f' y * j / (f y * √(f y - j ^ 2)))| ≤ η * π := by
@@ -239,9 +248,10 @@ theorem abs_integral_mul_mul_div_mul_sqrt_sub_sq_le {j x η : ℝ} {g : ℝ → 
   exact h.trans (mul_le_mul_of_nonneg_left
     (by linarith [arctan_lt_pi_div_two (√(f x - j ^ 2) / j)]) hη)
 
-/-- Split at `c ∈ [a, b]`: against a weight within `η` of `L` on `[a, c]` and within `η'` of `L`
-on `[c, b]`, the integral of `(ψ - L) k_j` over `[a, b]` is at most
-`η π + η' (2 arctan (√(f b - j²) / j) - 2 arctan (√(f c - j²) / j))` in absolute value. -/
+/-- Split at $`c \in [a, b]`: against a weight within {lean}`η` of {lean}`L` on $`[a, c]` and within
+{lean}`η'` of {lean}`L` on $`[c, b]`, the integral of $`(\psi - L) k_j` over $`[a, b]` is at most
+$`\eta \pi + \eta' (2 \arctan(\sqrt{f(b) - j^2} / j) - 2 \arctan(\sqrt{f(c) - j^2} / j))` in
+absolute value. -/
 private theorem abs_integral_sub_mul_mul_div_mul_sqrt_sub_sq_le {j c η η' L : ℝ} {ψ : ℝ → ℝ}
     (hj : 0 < j) (hc : c ∈ Icc a b) (hψ : ContinuousOn ψ (Icc a b))
     (hη : ∀ x ∈ Icc a c, |ψ x - L| ≤ η) (hη' : ∀ x ∈ Icc c b, |ψ x - L| ≤ η') :
@@ -262,8 +272,9 @@ private theorem abs_integral_sub_mul_mul_div_mul_sqrt_sub_sq_le {j c η η' L : 
   · simpa only [Real.norm_eq_abs] using
       norm_integral_mul_mul_div_mul_sqrt_sub_sq_le hf hfa hderiv hpos hj hc hbIcc hc.2 hη'
 
-/-- The integral of `ψ k_j` over `[a, b]` is `L ∫_a^b k_j = L · 2 arctan (√(f b - j²) / j)` plus
-the integral of `(ψ - L) k_j`. -/
+/-- The integral of $`\psi k_j` over $`[a, b]` is
+$`L \int_a^b k_j = L \cdot 2 \arctan(\sqrt{f(b) - j^2} / j)` plus the integral of $`(\psi - L) k_j`.
+-/
 private theorem integral_mul_mul_div_mul_sqrt_sub_sq_eq {j L : ℝ} {ψ : ℝ → ℝ} (hab : a ≤ b)
     (hj : 0 < j) (hψ : ContinuousOn ψ (Icc a b)) :
     ∫ x in a..b, ψ x * (f' x * j / (f x * √(f x - j ^ 2))) =
@@ -278,12 +289,13 @@ private theorem integral_mul_mul_div_mul_sqrt_sub_sq_eq {j L : ℝ} {ψ : ℝ �
 
 end Kernel
 
-/-- **Concentration of the kernel at `a`, for a family.** For `i` along a filter `l`, let `f i`
-eventually be continuous on `[a, b]`, vanish at `a` and have positive derivative `f' i` on
-`(a, b)`, and let `f i x` be eventually bounded below by a positive constant at each
-`x ∈ (a, b]`. Let `j i → 0⁺`, and let the weights `ψ i` be eventually continuous and uniformly
-bounded on `[a, b]`, and tend to `L` as `i` runs along `l` and `x → a⁺` jointly. Then
-`∫_a^b ψ i x · f' i x j i / (f i x √(f i x - (j i)²)) dx → π L`. -/
+/-- *Concentration of the kernel at {lean}`a`, for a family.* For $`i` along a filter {lean}`l`, let
+$`f(i)` eventually be continuous on $`[a, b]`, vanish at {lean}`a` and have positive derivative
+$`f'(i)` on $`(a, b)`, and let $`f(i, x)` be eventually bounded below by a positive constant at each
+$`x \in (a, b]`. Let $`j i \to 0^+`, and let the weights $`\psi i` be eventually continuous and
+uniformly bounded on $`[a, b]`, and tend to {lean}`L` as $`i` runs along {lean}`l` and $`x \to a^+`
+jointly. Then
+$`\int_a^b \psi(i, x) \cdot f'(i, x) j(i) / (f(i, x) \sqrt{f(i, x) - j(i)^2}) \, dx \to \pi L`. -/
 theorem tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto {ι : Type*} {l : Filter ι}
     {f f' ψ : ι → ℝ → ℝ} {j : ι → ℝ} {L : ℝ} (hab : a < b)
     (hf : ∀ᶠ i in l, ContinuousOn (f i) (Icc a b)) (hfa : ∀ᶠ i in l, f i a = 0)
@@ -338,9 +350,10 @@ theorem tendsto_integral_mul_mul_div_mul_sqrt_sub_sq_of_tendsto {ι : Type*} {l 
   filter_upwards [hf, hfa, hderiv, hpos, hψ, hjpos] with i hfi hfai hderivi hposi hψi hji
   exact (integral_mul_mul_div_mul_sqrt_sub_sq_eq hfi hfai hderivi hposi hab.le hji hψi).symm
 
-/-- **Concentration of the kernel at `a`.** If `f` is continuous on `[a, b]`, vanishes at `a` and
-has positive derivative `f'` on `(a, b)`, then for every `ψ` continuous on `[a, b]`,
-`∫_a^b ψ(x) f'(x) j / (f(x) √(f(x) - j²)) dx → π ψ(a)` as `j → 0⁺`. -/
+/-- *Concentration of the kernel at {lean}`a`.* If {lean}`f` is continuous on $`[a, b]`, vanishes at
+{lean}`a` and has positive derivative {lean}`f'` on $`(a, b)`, then for every {lean}`ψ` continuous
+on $`[a, b]`, $`\int_a^b \psi(x) f'(x) j / (f(x) \sqrt{f(x) - j^2}) \, dx \to \pi \psi(a)` as
+$`j \to 0^+`. -/
 theorem tendsto_integral_mul_mul_div_mul_sqrt_sub_sq {f f' : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) (hfa : f a = 0)
     (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hpos : ∀ x ∈ Ioo a b, 0 < f' x)

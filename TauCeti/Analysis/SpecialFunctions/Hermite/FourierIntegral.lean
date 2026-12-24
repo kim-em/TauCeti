@@ -11,23 +11,26 @@ public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.RingTheory.Polynomial.Hermite.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian Fourier moments and Hermite polynomials
 
-The Fourier transform of a monomial times the Gaussian `exp (-s²/2)` is the
-probabilists' Hermite polynomial times the Gaussian `exp (-y²/2)`, with factor
-`√(2π) (-i)ⁿ`. The formula uses angular frequency, so its kernel is `exp (-iys)`,
-and holds for every complex frequency `y`. Its restriction to real frequencies supplies
+The Fourier transform of a monomial times the Gaussian $`\exp (-s^2/2)` is the
+probabilists' Hermite polynomial times the Gaussian $`\exp (-y^2/2)`, with factor
+$`\sqrt{2\pi} (-i)^n`. The formula uses angular frequency, so its kernel is $`\exp (-iys)`,
+and holds for every complex frequency $`y`. Its restriction to real frequencies supplies
 an integral representation suitable for uniform bounds on the Gaussian-weighted
 Hermite polynomials.
 
-The proof starts with Mathlib's `fourierIntegral_gaussian` and uses integration
+The proof starts with Mathlib's {name}`fourierIntegral_gaussian` and uses integration
 by parts together with the three-term Hermite recurrence.
 
-The same integrability, `TauCeti.integrable_pow_mul_cexp_neg_sq_div_two_add_mul`, holds for the
-Gaussian `exp (-s²/2 + js)` with an arbitrary complex linear term `j`, whose exponent has real part
-`-s²/2 + re(j) s` (`TauCeti.re_neg_sq_div_two_add_mul`).
+The same integrability, {forward}`TauCeti.integrable_pow_mul_cexp_neg_sq_div_two_add_mul`, holds for
+the Gaussian $`\exp (-s^2/2 + js)` with an arbitrary complex linear term $`j`, whose exponent has
+real part $`-s^2/2 + re(j) s` ({forward}`TauCeti.re_neg_sq_div_two_add_mul`).
 
 ## References
 
@@ -66,14 +69,15 @@ theorem integrable_pow_mul_cexp_neg_sq_div_two_sub_I_mul (n : ℕ) (y : ℂ) :
       rw [sub_eq_add_neg, Real.exp_add, neg_mul]
       ring
 
-/-- The real part of the Gaussian exponent `-s² / 2 + j s` with a complex linear term. -/
+/-- The real part of the Gaussian exponent $`-s^2 / 2 + j s` with a complex linear term. -/
 theorem re_neg_sq_div_two_add_mul (j : ℂ) (s : ℝ) :
     (-(s : ℂ) ^ 2 / 2 + j * s).re = -s ^ 2 / 2 + j.re * s := by
   simp only [← Complex.ofReal_pow, Complex.add_re, Complex.neg_re, Complex.div_ofNat_re,
     Complex.re_mul_ofReal, Complex.ofReal_re]
 
-/-- A monomial times the Gaussian `exp (-s² / 2 + j s)` with a complex linear term is integrable;
-this is `TauCeti.integrable_pow_mul_cexp_neg_sq_div_two_sub_I_mul` at the frequency `I * j`. -/
+/-- A monomial times the Gaussian $`\exp(-s^2 / 2 + j(s))` with a complex linear term is integrable;
+this is {name}`TauCeti.integrable_pow_mul_cexp_neg_sq_div_two_sub_I_mul` at the frequency
+$`I \cdot j`. -/
 theorem integrable_pow_mul_cexp_neg_sq_div_two_add_mul (n : ℕ) (j : ℂ) :
     Integrable (fun s : ℝ => (s : ℂ) ^ n * Complex.exp (-(s : ℂ) ^ 2 / 2 + j * s)) := by
   refine (integrable_pow_mul_cexp_neg_sq_div_two_sub_I_mul n (I * j)).congr

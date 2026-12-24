@@ -6,14 +6,18 @@ Authors: Robby Sneiderman
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma on the critical line
 
-The reflection formula gives the exact norm of the Gamma function on `re z = 1 / 2`,
-and hence an exponential bound valid at every height, including zero.
+The reflection formula gives the exact norm of the Gamma function on
+{forward_lean (ns := Complex)}`re z = 1 / 2`, and hence an exponential bound valid at every height,
+including zero.
 
-Adapted from [PNTCriticalLine], the critical-line norm and decay proofs in the
+Adapted from \[PNTCriticalLine\], the critical-line norm and decay proofs in the
 PrimeNumberTheoremAnd project by Robby Sneiderman.
 
 ## References
@@ -25,7 +29,7 @@ public section
 
 namespace Complex
 
-/-- The exact squared norm of the Gamma function on the line `re z = 1 / 2`. -/
+/-- The exact squared norm of the Gamma function on the line {lean}`re z = 1 / 2`. -/
 theorem norm_Gamma_sq_of_re_eq_one_half {z : ℂ} (hz : z.re = 1 / 2) :
     ‖Gamma z‖ ^ 2 = Real.pi / Real.cosh (Real.pi * z.im) := by
   have hconj : starRingEnd ℂ z = 1 - z := by
@@ -39,7 +43,7 @@ theorem norm_Gamma_sq_of_re_eq_one_half {z : ℂ} (hz : z.re = 1 / 2) :
   rw [← hconj, Gamma_conj, mul_conj, normSq_eq_norm_sq, hsin] at h
   exact ofReal_injective (by simpa only [ofReal_div] using h)
 
-/-- A sharp exponential decay bound for the Gamma function on `re z = 1 / 2`,
+/-- A sharp exponential decay bound for the Gamma function on {lean}`re z = 1 / 2`,
 valid at every height. -/
 theorem norm_Gamma_le_exp_of_re_eq_one_half {z : ℂ} (hz : z.re = 1 / 2) :
     ‖Gamma z‖ ≤ Real.sqrt (2 * Real.pi) * Real.exp (-(Real.pi * |z.im| / 2)) := by

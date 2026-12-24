@@ -9,32 +9,40 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.SineRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The least value of `e^{-A} + e^{-B}` on a hyperbola
+# The least value of $`e^{-A} + e^{-B}` on a hyperbola
 
-On the hyperbola `A B = α β` in the positive quadrant, the sum `e^{-A} + e^{-B}` attains its
-least value at `(α, β)` as soon as `α - β = log α - log β` and `α + β ≥ 2`. Parametrizing the
-hyperbola by `A = s e^y` and `B = s e^{-y}` with `s = √(α β)` turns this into a statement about the
-even function `y ↦ exp (-(s e^y)) + exp (-(s e^{-y}))`, whose derivative has the sign of
-`s sinh y - y`; the convexity of `sinh` on `[0, ∞)` locates the sign changes of `s sinh y - y`.
+On the hyperbola $`A B = \alpha \beta` in the positive quadrant, the sum $`e^{-A} + e^{-B}` attains
+its least value at $`(\alpha, \beta)` as soon as $`\alpha - \beta = \log \alpha - \log \beta` and
+$`\alpha + \beta \ge 2`. Parametrizing the hyperbola by $`A = s e^y` and $`B = s e^{-y}` with
+$`s = \sqrt{\alpha \beta}` turns this into a statement about the even function
+$`y \mapsto \exp (-(s e^y)) + \exp (-(s e^{-y}))`, whose derivative has the sign of
+{forward_lean (ns := Real)}`s * sinh y - y`; the convexity of {forward_lean (ns := Real)}`sinh` on
+$`[0, \infty)` locates the sign changes of {forward_lean (ns := Real)}`s * sinh y - y`.
 
-As consequences, `e^{-α} + e^{-β} ≤ 1`, the limit of `e^{-A} + e^{-α β / A}` as `A → ∞`, and every
-point of the curve `e^{-A} + e^{-B} = e^{-α} + e^{-β}` lies in the positive quadrant above the
-hyperbola, `α β ≤ A B`. This is the analytic core of the logarithmic Sobolev inequality on two
-points.
+As consequences, $`e^{-\alpha} + e^{-\beta} \le 1`, the limit of $`e^{-A} + e^{-\alpha \beta / A}`
+as $`A \to \infty`, and every point of the curve $`e^{-A} + e^{-B} = e^{-\alpha} + e^{-\beta}` lies
+in the positive quadrant above the hyperbola, $`\alpha \beta \le A B`. This is the analytic core of
+the logarithmic Sobolev inequality on two points.
 
 ## Main statements
 
-* `Real.mul_sinh_sign`: if `s sinh y₀ = y₀` with `y₀ ≥ 0` and `s cosh y₀ ≥ 1`, then `s > 0`, and
-  `s sinh y - y` is nonpositive on `[0, y₀]` and nonnegative on `[y₀, ∞)`.
-* `Real.exp_neg_mul_exp_add_le`: under the same hypotheses,
-  `y ↦ exp (-(s e^y)) + exp (-(s e^{-y}))` attains its least value at `y₀`.
-* `Real.exp_neg_add_exp_neg_le`: the least value of `e^{-A} + e^{-B}` on the hyperbola
-  `A B = α β` is `e^{-α} + e^{-β}`.
-* `Real.exp_neg_add_exp_neg_le_one`: `e^{-α} + e^{-β} ≤ 1`.
-* `Real.mul_le_mul_of_exp_neg_add_exp_neg_eq`: the curve `e^{-A} + e^{-B} = e^{-α} + e^{-β}` lies
-  in the region `A, B > 0`, `α β ≤ A B`.
+* {forward}`Real.mul_sinh_sign`: if {forward_lean (ns := Real)}`s * sinh y₀ = y₀` with $`y_0 \ge 0`
+  and {forward_lean (ns := Real)}`s * cosh y₀ ≥ 1`, then $`s > 0`, and
+  {forward_lean (ns := Real)}`s * sinh y - y` is nonpositive on $`[0, y_0]` and nonnegative on
+  $`[y_0, \infty)`.
+* {forward}`Real.exp_neg_mul_exp_add_le`: under the same hypotheses,
+  $`y \mapsto \exp (-(s e^y)) + \exp (-(s e^{-y}))` attains its least value at $`y_0`.
+* {forward}`Real.exp_neg_add_exp_neg_le`: the least value of $`e^{-A} + e^{-B}` on the hyperbola
+  $`A B = \alpha \beta` is $`e^{-\alpha} + e^{-\beta}`.
+* {forward}`Real.exp_neg_add_exp_neg_le_one`: $`e^{-\alpha} + e^{-\beta} \le 1`.
+* {forward}`Real.mul_le_mul_of_exp_neg_add_exp_neg_eq`: the curve
+  $`e^{-A} + e^{-B} = e^{-\alpha} + e^{-\beta}` lies in the region $`A, B > 0`,
+  $`\alpha \beta \le A B`.
 -/
 
 public section
@@ -44,7 +52,7 @@ open scoped Topology
 
 namespace Real
 
-/-- The derivative of `y ↦ exp (-(s e^y)) + exp (-(s e^{-y}))`. -/
+/-- The derivative of $`y \mapsto \exp (-(s e^y)) + \exp (-(s e^{-y}))`. -/
 private theorem hasDerivAt_exp_neg_mul_exp_add (s y : ℝ) :
     HasDerivAt (fun y => exp (-(s * exp y)) + exp (-(s * exp (-y))))
       (s * exp (-y) * exp (-(s * exp (-y))) - s * exp y * exp (-(s * exp y))) y := by
@@ -54,15 +62,18 @@ private theorem hasDerivAt_exp_neg_mul_exp_add (s y : ℝ) :
   simp only [Pi.neg_apply]
   ring
 
-/-- The derivative of `y ↦ exp (-(s e^y)) + exp (-(s e^{-y}))` has the sign of `s sinh y - y`. -/
+/-- The derivative of $`y \mapsto \exp (-(s e^y)) + \exp (-(s e^{-y}))` has the sign of
+{forward_lean (ns := Real)}`s * sinh y - y`. -/
 private theorem deriv_sign_iff {s : ℝ} (hs : 0 < s) (y : ℝ) :
     s * exp y * exp (-(s * exp y)) ≤ s * exp (-y) * exp (-(s * exp (-y))) ↔ y ≤ s * sinh y := by
   rw [mul_assoc, mul_assoc, mul_le_mul_iff_of_pos_left hs, ← exp_add, ← exp_add, exp_le_exp,
     sinh_eq]
   constructor <;> intro h <;> linarith
 
-/-- If `s sinh y₀ = y₀` with `y₀ ≥ 0` and `s cosh y₀ ≥ 1`, then `s > 0`, `s sinh y ≤ y` on
-`[0, y₀]` and `y ≤ s sinh y` on `[y₀, ∞)`. -/
+/-- If {forward_lean (ns := Real)}`s * sinh y₀ = y₀` with $`y_0 \ge 0` and
+{forward_lean (ns := Real)}`s * cosh y₀ ≥ 1`, then $`s > 0`,
+{forward_lean (ns := Real)}`s * sinh y ≤ y` on $`[0, y_0]` and
+{forward_lean (ns := Real)}`y ≤ s * sinh y` on $`[y_0, \infty)`. -/
 theorem mul_sinh_sign {s y₀ : ℝ} (hy₀ : 0 ≤ y₀) (hfix : s * sinh y₀ = y₀)
     (hcosh : 1 ≤ s * cosh y₀) :
     0 < s ∧ (∀ y ∈ Icc 0 y₀, s * sinh y ≤ y) ∧ ∀ y ∈ Ici y₀, y ≤ s * sinh y := by
@@ -96,9 +107,10 @@ theorem mul_sinh_sign {s y₀ : ℝ} (hy₀ : 0 ≤ y₀) (hfix : s * sinh y₀ 
     simp only [hfix, sub_self] at this
     linarith
 
-/-- If `s sinh y₀ = y₀` with `y₀ ≥ 0` and `s cosh y₀ ≥ 1`, then
-`y ↦ exp (-(s e^y)) + exp (-(s e^{-y}))` attains its least value at `y₀`: it decreases on
-`[0, y₀]`, increases on `[y₀, ∞)`, and is even. -/
+/-- If {forward_lean (ns := Real)}`s * sinh y₀ = y₀` with $`y_0 \ge 0` and
+{forward_lean (ns := Real)}`s * cosh y₀ ≥ 1`, then $`y \mapsto \exp (-(s e^y)) + \exp (-(s e^{-y}))`
+attains its least value at {lean}`y₀`: it decreases on $`[0, y_0]`, increases on $`[y_0, \infty)`,
+and is even. -/
 theorem exp_neg_mul_exp_add_le {s y₀ : ℝ} (hy₀ : 0 ≤ y₀)
     (hfix : s * sinh y₀ = y₀) (hcosh : 1 ≤ s * cosh y₀) (y : ℝ) :
     exp (-(s * exp y₀)) + exp (-(s * exp (-y₀))) ≤ exp (-(s * exp y)) + exp (-(s * exp (-y))) := by
@@ -133,8 +145,9 @@ theorem exp_neg_mul_exp_add_le {s y₀ : ℝ} (hy₀ : 0 ≤ y₀)
       exact hmin (-y) (by linarith)
   simpa only [F] using key
 
-/-- Let `α, β > 0` with `α - β = log α - log β` and `α + β ≥ 2`. On the hyperbola
-`A B = α β`, the least value of `e^{-A} + e^{-B}` is `e^{-α} + e^{-β}`. -/
+/-- Let $`\alpha, \beta > 0` with {lean}`α - β = log α - log β` and $`\alpha + \beta \ge 2`. On the
+hyperbola $`A B = \alpha \beta`, the least value of $`e^{-A} + e^{-B}` is
+$`e^{-\alpha} + e^{-\beta}`. -/
 theorem exp_neg_add_exp_neg_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hlog : α - β = log α - log β) (h2 : 2 ≤ α + β) {A : ℝ} (hA : 0 < A) :
     exp (-α) + exp (-β) ≤ exp (-A) + exp (-(α * β / A)) := by
@@ -175,8 +188,8 @@ theorem exp_neg_add_exp_neg_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   have key := exp_neg_mul_exp_add_le hy₀ hfix hcosh y
   rwa [hsα, hsβ, hsA, hsA'] at key
 
-/-- Under the hypotheses of `Real.exp_neg_add_exp_neg_le`, `e^{-α} + e^{-β} ≤ 1`, the limit of
-`e^{-A} + e^{-α β / A}` as `A → ∞`. -/
+/-- Under the hypotheses of {name}`Real.exp_neg_add_exp_neg_le`, $`e^{-\alpha} + e^{-\beta} \le 1`,
+the limit of $`e^{-A} + e^{-\alpha \beta / A}` as $`A \to \infty`. -/
 theorem exp_neg_add_exp_neg_le_one {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hlog : α - β = log α - log β) (h2 : 2 ≤ α + β) :
     exp (-α) + exp (-β) ≤ 1 := by
@@ -186,8 +199,8 @@ theorem exp_neg_add_exp_neg_le_one {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
   exact ge_of_tendsto hlim ((eventually_gt_atTop 0).mono fun A hA =>
     exp_neg_add_exp_neg_le hα hβ hlog h2 hA)
 
-/-- Under the hypotheses of `Real.exp_neg_add_exp_neg_le`, every point of the curve
-`e^{-A} + e^{-B} = e^{-α} + e^{-β}` has `A, B > 0` and `α β ≤ A B`. -/
+/-- Under the hypotheses of {name}`Real.exp_neg_add_exp_neg_le`, every point of the curve
+$`e^{-A} + e^{-B} = e^{-\alpha} + e^{-\beta}` has $`A, B > 0` and $`\alpha \beta \le A B`. -/
 theorem mul_le_mul_of_exp_neg_add_exp_neg_eq {α β A B : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hlog : α - β = log α - log β) (h2 : 2 ≤ α + β)
     (h : exp (-A) + exp (-B) = exp (-α) + exp (-β)) :

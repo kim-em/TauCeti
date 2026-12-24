@@ -12,35 +12,46 @@ import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Inversion
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Landen
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.NumberTheory.ModularForms.JacobiTheta.OneVariable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta constants and moduli on the imaginary axis
 
-For `τ = it` with `t > 0` the theta constants `θ₃(0|it)` and `θ₄(0|it)` are real and positive
-(`θ₃(0|it) ≥ 1`), so the modulus `k = θ₂²(0|it)/θ₃²(0|it)` and the complementary modulus
-`k′ = θ₄²(0|it)/θ₃²(0|it)` are real numbers in `(0, 1)` with `k² + k′² = 1`. Inversion `τ ↦ -1/τ`
-maps `it` to `i/t` and interchanges `k` and `k′`.
+For $`\tau = it` with $`t > 0` the theta constants $`\theta_3(0|it)` and $`\theta_4(0|it)` are real
+and positive ($`\theta_3(0|it) \ge 1`), so the modulus $`k = \theta_2^2(0|it)/\theta_3^2(0|it)` and
+the complementary modulus $`k' = \theta_4^2(0|it)/\theta_3^2(0|it)` are real numbers in $`(0, 1)`
+with $`k^2 + k'^2 = 1`. Inversion $`\tau \mapsto -1/\tau` maps $`it` to $`i/t` and interchanges $`k`
+and $`k'`.
 
 ## Main results
 
-* `Real.conj_jacobiThetaThree_zero_I_mul`, `Real.conj_jacobiThetaFour_zero_I_mul`,
-  `Real.conj_thetaModulus_I_mul`, `Real.conj_thetaComplModulus_I_mul`: the theta constants
-  and the moduli are real on the imaginary axis; `Real.ofReal_re_jacobiThetaThree_zero_I_mul`,
-  `Real.ofReal_re_jacobiThetaFour_zero_I_mul`, `Real.ofReal_re_thetaModulus_I_mul`,
-  `Real.ofReal_re_thetaComplModulus_I_mul`: the same in the form `((f (it)).re : ℂ) = f (it)`.
-* `TauCeti.one_le_jacobiThetaThree_zero_I_mul_re`, `TauCeti.jacobiThetaFour_zero_I_mul_re_pos`:
-  `1 ≤ θ₃(0|it)` and `0 < θ₄(0|it)` for `t > 0`.
-* `Real.thetaModulus_I_mul_inv`, `Real.thetaComplModulus_I_mul_inv`: `k(i/t) = k′(it)` and
-  `k′(i/t) = k(it)`; `Real.jacobiThetaThree_zero_I_mul_inv_sq`: `θ₃²(0|i/t) = t θ₃²(0|it)`.
-* `TauCeti.thetaModulus_I_mul_re_pos`, `Real.thetaModulus_I_mul_re_lt_one`,
-  `TauCeti.thetaComplModulus_I_mul_re_pos`, `Real.thetaComplModulus_I_mul_re_lt_one`,
-  `TauCeti.thetaComplModulus_I_mul_re_eq_sqrt`: `k, k′ ∈ (0, 1)` and `k′ = √(1 - k²)` for `t > 0`.
+* {forward}`Real.conj_jacobiThetaThree_zero_I_mul`, {forward}`Real.conj_jacobiThetaFour_zero_I_mul`,
+  {forward}`Real.conj_thetaModulus_I_mul`, {forward}`Real.conj_thetaComplModulus_I_mul`: the theta
+  constants and the moduli are real on the imaginary axis;
+  {forward}`Real.ofReal_re_jacobiThetaThree_zero_I_mul`,
+  {forward}`Real.ofReal_re_jacobiThetaFour_zero_I_mul`,
+  {forward}`Real.ofReal_re_thetaModulus_I_mul`, {forward}`Real.ofReal_re_thetaComplModulus_I_mul`:
+  the same in the form $`\operatorname{Re}(f(it)) = f(it)` (the real part, cast back to
+  $`\mathbb{C}`).
+* {forward}`TauCeti.one_le_jacobiThetaThree_zero_I_mul_re`,
+  {forward}`TauCeti.jacobiThetaFour_zero_I_mul_re_pos`: $`1 \le \theta_3(0|it)` and
+  $`0 < \theta_4(0|it)` for $`t > 0`.
+* {forward}`Real.thetaModulus_I_mul_inv`, {forward}`Real.thetaComplModulus_I_mul_inv`:
+  $`k(i/t) = k'(it)` and $`k'(i/t) = k(it)`; {forward}`Real.jacobiThetaThree_zero_I_mul_inv_sq`:
+  $`\theta_3^2(0|i/t) = t \theta_3^2(0|it)`.
+* {forward}`TauCeti.thetaModulus_I_mul_re_pos`, {forward}`Real.thetaModulus_I_mul_re_lt_one`,
+  {forward}`TauCeti.thetaComplModulus_I_mul_re_pos`,
+  {forward}`Real.thetaComplModulus_I_mul_re_lt_one`,
+  {forward}`TauCeti.thetaComplModulus_I_mul_re_eq_sqrt`: $`k, k' \in (0, 1)` and
+  $`k' = \sqrt{1 - k^2}` for $`t > 0`.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, §21.61 (Example 3, p. 479), §21.7 (pp. 480–481) and §21.8 (p. 486).
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer, 1989, (2.2.3), p. 27.
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer, 1989, (2.2.3), p. 27.
 -/
 
 public section
@@ -52,30 +63,30 @@ namespace TauCeti
 
 /-! ### Realness and positivity of the theta constants -/
 
-/-- `θ₃(0|it)` is real for real `t`. -/
+/-- $`\theta_3(0|it)` is real for real {lean}`t`. -/
 @[simp] theorem _root_.Real.conj_jacobiThetaThree_zero_I_mul (t : ℝ) :
     conj (jacobiThetaThree 0 (I * t)) = jacobiThetaThree 0 (I * t) := by
   rw [← jacobiThetaThree_conj]
   simp
 
-/-- `θ₄(0|it)` is real for real `t`. -/
+/-- $`\theta_4(0|it)` is real for real {lean}`t`. -/
 @[simp] theorem _root_.Real.conj_jacobiThetaFour_zero_I_mul (t : ℝ) :
     conj (jacobiThetaFour 0 (I * t)) = jacobiThetaFour 0 (I * t) := by
   rw [← jacobiThetaFour_conj]
   simp
 
-/-- `θ₃(0|it)` is the complex number of its real part, for real `t`. -/
+/-- $`\theta_3(0|it)` is the complex number of its real part, for real {lean}`t`. -/
 @[simp] theorem _root_.Real.ofReal_re_jacobiThetaThree_zero_I_mul (t : ℝ) :
     ((jacobiThetaThree 0 (I * t)).re : ℂ) = jacobiThetaThree 0 (I * t) :=
   conj_eq_iff_re.1 (Real.conj_jacobiThetaThree_zero_I_mul t)
 
-/-- `θ₄(0|it)` is the complex number of its real part, for real `t`. -/
+/-- $`\theta_4(0|it)` is the complex number of its real part, for real {lean}`t`. -/
 @[simp] theorem _root_.Real.ofReal_re_jacobiThetaFour_zero_I_mul (t : ℝ) :
     ((jacobiThetaFour 0 (I * t)).re : ℂ) = jacobiThetaFour 0 (I * t) :=
   conj_eq_iff_re.1 (Real.conj_jacobiThetaFour_zero_I_mul t)
 
-/-- `1 ≤ θ₃(0|it)` for `t > 0`: every term of `θ₃(0|it) = 1 + 2 ∑_{n≥1} e^{-πn²t}` is
-positive. -/
+/-- $`1 \le \theta_3(0|it)` for $`t > 0`: every term of
+$`\theta_3(0|it) = 1 + 2 \sum_{n \ge 1} e^{-\pi n^2 t}` is positive. -/
 theorem one_le_jacobiThetaThree_zero_I_mul_re {t : ℝ} (ht : 0 < t) :
     1 ≤ (jacobiThetaThree 0 (I * t)).re := by
   have h := (HurwitzZeta.hasSum_nat_cosKernel₀ 0 ht).nonneg fun n ↦ by
@@ -85,7 +96,7 @@ theorem one_le_jacobiThetaThree_zero_I_mul_re {t : ℝ} (ht : 0 < t) :
   exact sub_nonneg.mp h
 
 open scoped ComplexOrder in
-/-- `0 < θ₄(0|it)` for `t > 0`, by positivity of the shifted theta function. -/
+/-- $`0 < \theta_4(0|it)` for $`t > 0`, by positivity of the shifted theta function. -/
 theorem jacobiThetaFour_zero_I_mul_re_pos {t : ℝ} (ht : 0 < t) :
     0 < (jacobiThetaFour 0 (I * t)).re := by
   rw [← jacobiThetaThree_add_one, jacobiThetaThree_zero, add_comm (I * t) 1]
@@ -93,38 +104,39 @@ theorem jacobiThetaFour_zero_I_mul_re_pos {t : ℝ} (ht : 0 < t) :
 
 /-! ### The moduli on the imaginary axis -/
 
-/-- `k′(it)` is real for real `t`. -/
+/-- $`k'(it)` is real for real {lean}`t`. -/
 @[simp] theorem _root_.Real.conj_thetaComplModulus_I_mul (t : ℝ) :
     conj (thetaComplModulus (I * t)) = thetaComplModulus (I * t) := by
   simp only [thetaComplModulus_def, map_div₀, map_pow, Real.conj_jacobiThetaFour_zero_I_mul,
     Real.conj_jacobiThetaThree_zero_I_mul]
 
-/-- `k′(it)` is the complex number of its real part, for real `t`. -/
+/-- $`k'(it)` is the complex number of its real part, for real {lean}`t`. -/
 @[simp] theorem _root_.Real.ofReal_re_thetaComplModulus_I_mul (t : ℝ) :
     ((thetaComplModulus (I * t)).re : ℂ) = thetaComplModulus (I * t) :=
   conj_eq_iff_re.1 (Real.conj_thetaComplModulus_I_mul t)
 
-/-- Inversion on the imaginary axis: `k(i/t) = k′(it)`, for every real `t`. -/
+/-- Inversion on the imaginary axis: $`k(i/t) = k'(it)`, for every real {lean}`t`. -/
 theorem _root_.Real.thetaModulus_I_mul_inv (t : ℝ) :
     thetaModulus (I * ↑t⁻¹) = thetaComplModulus (I * t) := by
   rw [← Real.neg_one_div_I_mul, thetaModulus_neg_inv]
 
-/-- Inversion on the imaginary axis: `k′(i/t) = k(it)`, for every real `t`. -/
+/-- Inversion on the imaginary axis: $`k'(i/t) = k(it)`, for every real {lean}`t`. -/
 theorem _root_.Real.thetaComplModulus_I_mul_inv (t : ℝ) :
     thetaComplModulus (I * ↑t⁻¹) = thetaModulus (I * t) := by
   rw [← Real.thetaModulus_I_mul_inv, inv_inv]
 
-/-- `k(it)` is real for real `t`. -/
+/-- $`k(it)` is real for real {lean}`t`. -/
 @[simp] theorem _root_.Real.conj_thetaModulus_I_mul (t : ℝ) :
     conj (thetaModulus (I * t)) = thetaModulus (I * t) := by
   rw [← Real.thetaComplModulus_I_mul_inv, Real.conj_thetaComplModulus_I_mul]
 
-/-- `k(it)` is the complex number of its real part, for real `t`. -/
+/-- $`k(it)` is the complex number of its real part, for real {lean}`t`. -/
 @[simp] theorem _root_.Real.ofReal_re_thetaModulus_I_mul (t : ℝ) :
     ((thetaModulus (I * t)).re : ℂ) = thetaModulus (I * t) :=
   conj_eq_iff_re.1 (Real.conj_thetaModulus_I_mul t)
 
-/-- Inversion of `θ₃` on the imaginary axis: `θ₃²(0|i/t) = t θ₃²(0|it)`, for every real `t`. -/
+/-- Inversion of $`\theta_3` on the imaginary axis: $`\theta_3^2(0|i/t) = t \theta_3^2(0|it)`, for
+every real {lean}`t`. -/
 theorem _root_.Real.jacobiThetaThree_zero_I_mul_inv_sq (t : ℝ) :
     jacobiThetaThree 0 (I * ↑t⁻¹) ^ 2 = t * jacobiThetaThree 0 (I * t) ^ 2 := by
   rw [← Real.neg_one_div_I_mul, jacobiThetaThree_zero_neg_inv, mul_pow, one_div,
@@ -165,7 +177,7 @@ theorem _root_.Real.jacobiThetaThree_zero_I_mul_re_mul_jacobiThetaFour_zero_I_mu
   rw [jacobiThetaThree_zero_mul_jacobiThetaFour_zero, mul_left_comm (2 : ℂ) I]
 
 /-- The complementary modulus on the imaginary axis as a quotient of real theta constants:
-`k′(it) = θ₄²(0|it)/θ₃²(0|it)`. -/
+$`k'(it) = \theta_4^2(0|it)/\theta_3^2(0|it)`. -/
 theorem _root_.Real.thetaComplModulus_I_mul_re (t : ℝ) :
     (thetaComplModulus (I * t)).re =
       (jacobiThetaFour 0 (I * t)).re ^ 2 / (jacobiThetaThree 0 (I * t)).re ^ 2 := by
@@ -173,7 +185,7 @@ theorem _root_.Real.thetaComplModulus_I_mul_re (t : ℝ) :
     ← Real.ofReal_re_jacobiThetaThree_zero_I_mul t]
   norm_cast
 
-/-- `0 < k′(it)` for `t > 0`. -/
+/-- $`0 < k'(it)` for $`t > 0`. -/
 theorem thetaComplModulus_I_mul_re_pos {t : ℝ} (ht : 0 < t) :
     0 < (thetaComplModulus (I * t)).re := by
   rw [Real.thetaComplModulus_I_mul_re]
@@ -181,19 +193,19 @@ theorem thetaComplModulus_I_mul_re_pos {t : ℝ} (ht : 0 < t) :
   have := jacobiThetaFour_zero_I_mul_re_pos ht
   positivity
 
-/-- `0 < k(it)` for `t > 0`. -/
+/-- $`0 < k(it)` for $`t > 0`. -/
 theorem thetaModulus_I_mul_re_pos {t : ℝ} (ht : 0 < t) : 0 < (thetaModulus (I * t)).re := by
   rw [← Real.thetaComplModulus_I_mul_inv]
   exact thetaComplModulus_I_mul_re_pos (inv_pos.2 ht)
 
-/-- `k(it)² + k′(it)² = 1` for `t > 0`, for the real parts. -/
+/-- $`k(it)^2 + k'(it)^2 = 1` for $`t > 0`, for the real parts. -/
 @[simp] theorem thetaModulus_I_mul_re_sq_add_thetaComplModulus_I_mul_re_sq {t : ℝ} (ht : 0 < t) :
     (thetaModulus (I * t)).re ^ 2 + (thetaComplModulus (I * t)).re ^ 2 = 1 := by
   have h := thetaModulus_sq_add_thetaComplModulus_sq (τ := I * t) (by simpa using ht)
   rw [← Real.ofReal_re_thetaModulus_I_mul t, ← Real.ofReal_re_thetaComplModulus_I_mul t] at h
   exact_mod_cast h
 
-/-- `k(it) < 1` for every real `t` (for `t ≤ 0` the junk value is `0`). -/
+/-- $`k(it) < 1` for every real {lean}`t` (for $`t \le 0` the junk value is $`0`). -/
 theorem _root_.Real.thetaModulus_I_mul_re_lt_one (t : ℝ) : (thetaModulus (I * t)).re < 1 := by
   rcases le_or_gt t 0 with ht | ht
   · simp [thetaModulus_undef (τ := I * t) (by simpa using ht)]
@@ -201,13 +213,13 @@ theorem _root_.Real.thetaModulus_I_mul_re_lt_one (t : ℝ) : (thetaModulus (I * 
   have := thetaComplModulus_I_mul_re_pos ht
   nlinarith [thetaModulus_I_mul_re_pos ht]
 
-/-- `k′(it) < 1` for every real `t` (for `t ≤ 0` the junk value is `0`). -/
+/-- $`k'(it) < 1` for every real {lean}`t` (for $`t \le 0` the junk value is $`0`). -/
 theorem _root_.Real.thetaComplModulus_I_mul_re_lt_one (t : ℝ) :
     (thetaComplModulus (I * t)).re < 1 := by
   rw [← Real.thetaModulus_I_mul_inv]
   exact Real.thetaModulus_I_mul_re_lt_one _
 
-/-- `k′(it) = √(1 - k(it)²)` for `t > 0`. -/
+/-- $`k'(it) = \sqrt{1 - k(it)^2}` for $`t > 0`. -/
 theorem thetaComplModulus_I_mul_re_eq_sqrt {t : ℝ} (ht : 0 < t) :
     (thetaComplModulus (I * t)).re = √(1 - (thetaModulus (I * t)).re ^ 2) := by
   rw [← thetaModulus_I_mul_re_sq_add_thetaComplModulus_I_mul_re_sq ht, add_sub_cancel_left,

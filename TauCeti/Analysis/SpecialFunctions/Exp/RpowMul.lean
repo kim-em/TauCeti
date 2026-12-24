@@ -19,9 +19,10 @@ $`(r / (2 e a))^{r/2}` at $`x = (r / (2a))^{1/2}`. At $`r = 0` both maxima are $
 $`0`.
 
 The second function is the Fourier weight of $`r` derivatives of the heat flow, so its maximum is
-the constant in the $`L^2` smoothing estimates of the heat semigroup. At $`r = 1` and $`a = \nu t` it is
-$`(2e\nu t)^{-1/2}`. {name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.Bounds")}`TauCeti.exists_rpow_mul_exp_neg_mul_le` deduces that the first function is
-bounded, for uses that do not need the constant.
+the constant in the $`L^2` smoothing estimates of the heat semigroup. At $`r = 1` and $`a = \nu t`
+it is $`(2e\nu t)^{-1/2}`.
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.Bounds")}`TauCeti.exists_rpow_mul_exp_neg_mul_le`
+deduces that the first function is bounded, for uses that do not need the constant.
 
 ## Main results
 

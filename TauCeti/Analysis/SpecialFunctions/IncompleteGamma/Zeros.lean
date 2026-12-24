@@ -8,61 +8,67 @@ module
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Tricomi
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Complementary
 import TauCeti.Analysis.SpecialFunctions.Gamma.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of Tricomi's function in its parameter
 
-For a fixed real argument `x`, this file locates the real zeros of the parameter function
-`a ↦ γ*(a, x)` of Tricomi's entire incomplete Gamma function (DLMF §8.13(iii)).
+For a fixed real argument $`x`, this file locates the real zeros of the parameter function
+$`a \mapsto \gamma\cdot(a, x)` of Tricomi's entire incomplete Gamma function (DLMF §8.13(iii)).
 
-* At `x = 0`, `γ*(a, 0) = 1 / Γ(a + 1)` vanishes exactly at `a = −1, −2, …`; this holds for
-  complex `a`.
-* For `x < 0`, `γ*(·, x)` has exactly one real zero in each interval `−(k + 1) < a < −k`,
-  `k ∈ ℕ`. Grouping these intervals in pairs gives DLMF §8.13(iii)(a): exactly two zeros in each
-  interval `−2n < a < 2 − 2n`, `n ≥ 1`.
-* For `x > 0`, on each band `-2n < a < 1 - 2n` (`n ≥ 1`) the function `a ↦ γ*(a, x)` is positive
-  at both ends, where `γ*(-m, x) = xᵐ`, and its zeros in the band are governed by a threshold
-  `x*ₙ > 0` (DLMF §8.13(iii)(b)): below `x*ₙ` there are exactly two zeros, both simple; at `x*ₙ`
-  there is exactly one zero, which is double; above `x*ₙ` there is none.
+* At $`x = 0`, $`\gamma\cdot(a, 0) = 1 / \Gamma(a + 1)` vanishes exactly at $`a = -1, -2, \ldots`;
+  this holds for complex $`a`.
+* For $`x < 0`, $`\gamma\cdot(\cdot, x)` has exactly one real zero in each interval
+  $`-(k + 1) < a < -k`, $`k \in \mathbb{N}`. Grouping these intervals in pairs gives DLMF
+  §8.13(iii)(a): exactly two zeros in each interval $`-2n < a < 2 - 2n`, $`n \ge 1`.
+* For $`x > 0`, on each band $`-2n < a < 1 - 2n` ($`n \ge 1`) the function
+  $`a \mapsto \gamma\cdot(a, x)` is positive at both ends, where $`\gamma\cdot(-m, x) = x^m`, and
+  its zeros in the band are governed by a threshold $`x^*_n > 0` (DLMF §8.13(iii)(b)): below
+  $`x^*_n` there are exactly two zeros, both simple; at $`x^*_n` there is exactly one zero, which is
+  double; above $`x^*_n` there is none.
 
-For `x = −y < 0` and real `a ∉ −ℕ`, the series DLMF 8.7.1 reads
-`Γ(a) γ*(a, x) = ∑ yᵏ / (k! (a + k))`, whose terms are real, positive multiples of `1 / (a + k)`.
-On each interval `−(k + 1) < a < −k` every term is strictly decreasing in `a`, so the sum is
-strictly decreasing there, which gives uniqueness. Existence follows from the intermediate value
-theorem applied to `γ*(·, x)` on `[−(k + 1), −k]`, since `γ*(−n, x) = xⁿ` (DLMF 8.4.12) has
-opposite signs at the two endpoints.
+For $`x = -y < 0` and real $`a \notin -\mathbb{N}`, the series DLMF 8.7.1 reads
+$`\Gamma(a) \gamma^*(a, x) = \sum y^k / (k! (a + k))`, whose terms are real, positive multiples of
+$`1 / (a + k)`. On each interval $`-(k + 1) < a < -k` every term is strictly decreasing in $`a`, so
+the sum is strictly decreasing there, which gives uniqueness. Existence follows from the
+intermediate value theorem applied to $`\gamma\cdot(\cdot, x)` on $`[-(k + 1), -k]`, since
+$`\gamma\cdot(-n, x) = x^n` (DLMF 8.4.12) has opposite signs at the two endpoints.
 
-For real `a` and `x > 0`, the complementary relation `1 - x^a γ*(a, x) = Γ(a, x) / Γ(a)`
-(DLMF 8.2.4–8.2.5, with the entire reciprocal of `Γ`) gives
-`γ*(a, x) = x^{-a} (1 - Γ(a, x) / Γ(a))` with `Γ(a, x) = ∫_x^∞ t^{a-1} e^{-t} dt`. On the band
-`Γ(a) > 0`, so the sign of `γ*(a, x)` is the sign of the log-gap `D(a, x) = log Γ(a) - log Γ(a, x)`,
-which is strictly increasing in `x`.
+For real $`a` and $`x > 0`, the complementary relation
+$`1 - x^a \gamma^*(a, x) = \Gamma(a, x) / \Gamma(a)` (DLMF 8.2.4–8.2.5, with the entire reciprocal
+of $`\Gamma`) gives $`\gamma^*(a, x) = x^{-a} (1 - \Gamma(a, x) / \Gamma(a))` with
+$`\Gamma(a, x) = \int_x^{\infty} t^{a-1} e^{-t} dt`. On the band $`\Gamma(a) > 0`, so the sign of
+$`\gamma\cdot(a, x)` is the sign of the log-gap $`D(a, x) = \log \Gamma(a) - \log \Gamma(a, x)`,
+which is strictly increasing in $`x`.
 
-The log-gap is strictly convex in `a` on the band. Indeed `(log Γ)'' = ψ'` and
-`ψ'(a) ≥ 1/a² + 1/(a + 2n - 1)²` there, from the shifted recurrence of `ψ'`. On the other side,
-`(log Γ(·, x))''` is the variance of `log t` under `t^{a-1} e^{-t} dt` on `(x, ∞)`; integrating
-by parts shows that it is at most `2/a²` for `a < 0`. Since `|a + 2n - 1| < 1 < |a|`, the
-difference is positive.
+The log-gap is strictly convex in $`a` on the band. Indeed $`(\log \Gamma)'' = \psi'` and
+$`\psi'(a) \ge 1/a^2 + 1/(a + 2n - 1)^2` there, from the shifted recurrence of $`\psi'`. On the
+other side, $`(\log \Gamma(\cdot, x))''` is the variance of $`\log t` under $`t^{a-1} e^{-t} dt` on
+$`(x, \infty)`; integrating by parts shows that it is at most $`2/a^2` for $`a < 0`. Since
+$`|a + 2n - 1| < 1 < |a|`, the difference is positive.
 
-Strict convexity and the positive endpoint values give the two simple zeros wherever `D` takes a
-negative value. The threshold is the supremum of the `x` at which `D(·, x)` takes one. A nested
-compactness argument shows that at the threshold `D(·, x*ₙ) ≥ 0` vanishes somewhere, and there
-its second derivative is positive.
+Strict convexity and the positive endpoint values give the two simple zeros wherever $`D` takes a
+negative value. The threshold is the supremum of the $`x` at which $`D(\cdot, x)` takes one. A
+nested compactness argument shows that at the threshold $`D(\cdot, x^*_n) \ge 0` vanishes somewhere,
+and there its second derivative is positive.
 
 ## Main results
 
-* `Complex.tricomiIncompleteGamma_zero_right_eq_zero_iff`: `γ*(a, 0) = 0` if and only if
-  `a = −(n + 1)` for some `n : ℕ`.
-* `Complex.existsUnique_tricomiIncompleteGamma_eq_zero_of_neg`: for `x < 0` and `k : ℕ`,
-  `γ*(·, x)` has exactly one zero `a` with `−(k + 1) < a < −k`.
-* `Complex.tricomiIncompleteGamma_param_zeros_of_neg`: for `x < 0` and `n ≥ 1`, the zeros of
-  `γ*(·, x)` in `−2n < a < 2 − 2n` are exactly two points `a₁ < 1 − 2n < a₂`.
-* `Complex.tricomiIncompleteGamma_param_zeros`: for `x > 0`, DLMF §8.13(iii)(b).
+* {forward}`Complex.tricomiIncompleteGamma_zero_right_eq_zero_iff`: $`\gamma\cdot(a, 0) = 0` if and
+  only if $`a = -(n + 1)` for some $`n : \mathbb{N}`.
+* {forward}`Complex.existsUnique_tricomiIncompleteGamma_eq_zero_of_neg`: for $`x < 0` and
+  $`k : \mathbb{N}`, $`\gamma\cdot(\cdot, x)` has exactly one zero $`a` with $`-(k + 1) < a < -k`.
+* {forward}`Complex.tricomiIncompleteGamma_param_zeros_of_neg`: for $`x < 0` and $`n \ge 1`, the
+  zeros of $`\gamma\cdot(\cdot, x)` in $`-2n < a < 2 - 2n` are exactly two points
+  $`a_1 < 1 - 2n < a_2`.
+* {forward}`Complex.tricomiIncompleteGamma_param_zeros`: for $`x > 0`, DLMF §8.13(iii)(b).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.13(iii), <https://dlmf.nist.gov/8.13>.
-* K. S. Kölbig, *On the zeros of the incomplete gamma function*, Math. Comp. 26 (1972),
+* NIST Digital Library of Mathematical Functions, §8.13(iii), {url}`https://dlmf.nist.gov/8.13`.
+* K. S. Kölbig, _On the zeros of the incomplete gamma function_, Math. Comp. 26 (1972),
   751–755.
 -/
 
@@ -75,29 +81,29 @@ open scoped Nat
 
 namespace Complex
 
-/-- Tricomi's function at `z = 0` vanishes exactly at the parameters `a = −1, −2, …`, the poles
-of `Γ(a + 1)` (DLMF 8.4.2). -/
+/-- Tricomi's function at $`z = 0` vanishes exactly at the parameters $`a = -1, -2, \ldots`, the
+poles of $`\Gamma(a + 1)` (DLMF 8.4.2). -/
 theorem tricomiIncompleteGamma_zero_right_eq_zero_iff {a : ℂ} :
     tricomiIncompleteGamma a 0 = 0 ↔ ∃ n : ℕ, a = -(n + 1) := by
   rw [tricomiIncompleteGamma_zero_right, inv_eq_zero, Gamma_eq_zero_iff]
   exact exists_congr fun n => ⟨fun h => by linear_combination h, fun h => by linear_combination h⟩
 
-/-- At a nonpositive integer `a = −n`, `γ*(a, x) = xⁿ` (DLMF 8.4.12) does not vanish for real
-`x ≠ 0`. -/
+/-- At a nonpositive integer $`a = -n`, $`\gamma\cdot(a, x) = x^n` (DLMF 8.4.12) does not vanish for
+real $`x \ne 0`. -/
 private theorem tricomiIncompleteGamma_ofReal_ne_zero_of_eq_neg_natCast {x : ℝ} (hx : x ≠ 0)
     {a : ℝ} {n : ℕ} (ha : a = -n) : tricomiIncompleteGamma a x ≠ 0 := by
   rw [ha, ofReal_neg, ofReal_natCast, tricomiIncompleteGamma_neg_natCast]
   exact pow_ne_zero _ (ofReal_ne_zero.2 hx)
 
-/-- `a ↦ Re γ*(a, x)` is continuous on `ℝ`. -/
+/-- $`a \mapsto \operatorname{Re} \gamma\cdot(a, x)` is continuous on $`\mathbb{R}`. -/
 private theorem continuous_re_tricomi_left (x : ℝ) :
     Continuous fun b : ℝ => (tricomiIncompleteGamma b x).re :=
   Complex.continuous_re.comp
     ((Complex.differentiable_tricomiIncompleteGamma_left x).continuous.comp
       Complex.continuous_ofReal)
 
-/-- Existence of a zero of `γ*(·, x)` in `−(k + 1) < a < −k` for `x < 0`, by the intermediate
-value theorem: `γ*(−n, x) = xⁿ` has opposite signs at the two endpoints. -/
+/-- Existence of a zero of $`\gamma\cdot(\cdot, x)` in $`-(k + 1) < a < -k` for $`x < 0`, by the
+intermediate value theorem: $`\gamma\cdot(-n, x) = x^n` has opposite signs at the two endpoints. -/
 private theorem exists_mem_Ioo_tricomiIncompleteGamma_eq_zero {x : ℝ} (hx : x < 0) (k : ℕ) :
     ∃ a ∈ Ioo (-(k + 1 : ℝ)) (-k), tricomiIncompleteGamma a x = 0 := by
   -- the real part of `γ*(·, x)` on the real line, which is `xⁿ` at `−n`
@@ -127,8 +133,8 @@ private theorem exists_mem_Ioo_tricomiIncompleteGamma_eq_zero {x : ℝ} (hx : x 
   · rintro rfl
     exact tricomiIncompleteGamma_ofReal_ne_zero_of_eq_neg_natCast hx0 rfl hc0
 
-/-- Uniqueness of the zero of `γ*(·, x)` in `−(k + 1) < a < −k` for `x < 0`: there
-`∑ (−x)ʲ / (j! (a + j)) = Γ(a) γ*(a, x)`, and the sum is strictly decreasing. -/
+/-- Uniqueness of the zero of $`\gamma\cdot(\cdot, x)` in $`-(k + 1) < a < -k` for $`x < 0`: there
+$`\sum (-x)^j / (j! (a + j)) = \Gamma(a) \gamma^*(a, x)`, and the sum is strictly decreasing. -/
 private theorem eq_of_tricomiIncompleteGamma_eq_zero_of_mem_Ioo {x : ℝ} (hx : x < 0) {k : ℕ}
     {a b : ℝ} (ha : a ∈ Ioo (-(k + 1 : ℝ)) (-k)) (hb : b ∈ Ioo (-(k + 1 : ℝ)) (-k))
     (ha0 : tricomiIncompleteGamma a x = 0) (hb0 : tricomiIncompleteGamma b x = 0) : a = b := by
@@ -146,16 +152,16 @@ private theorem eq_of_tricomiIncompleteGamma_eq_zero_of_mem_Ioo {x : ℝ} (hx : 
       (hsum b hb hb0) (hsum a ha ha0))
       (lt_irrefl 0)
 
-/-- For `x < 0` and `k : ℕ`, Tricomi's function `γ*(·, x)` has exactly one zero in the interval
-`−(k + 1) < a < −k`. -/
+/-- For $`x < 0` and $`k : \mathbb{N}`, Tricomi's function $`\gamma\cdot(\cdot, x)` has exactly one
+zero in the interval $`-(k + 1) < a < -k`. -/
 theorem existsUnique_tricomiIncompleteGamma_eq_zero_of_neg {x : ℝ} (hx : x < 0) (k : ℕ) :
     ∃! a : ℝ, a ∈ Ioo (-(k + 1 : ℝ)) (-k) ∧ tricomiIncompleteGamma a x = 0 := by
   obtain ⟨a, ha, ha0⟩ := exists_mem_Ioo_tricomiIncompleteGamma_eq_zero hx k
   exact ⟨a, ⟨ha, ha0⟩, fun b ⟨hb, hb0⟩ =>
     eq_of_tricomiIncompleteGamma_eq_zero_of_mem_Ioo hx hb ha hb0 ha0⟩
 
-/-- DLMF §8.13(iii)(a): for `x < 0` and `n ≥ 1`, Tricomi's function `γ*(·, x)` has exactly two
-zeros in the interval `−2n < a < 2 − 2n`, one on each side of `a = 1 − 2n`. -/
+/-- DLMF §8.13(iii)(a): for $`x < 0` and $`n \ge 1`, Tricomi's function $`\gamma\cdot(\cdot, x)` has
+exactly two zeros in the interval $`-2n < a < 2 - 2n`, one on each side of $`a = 1 - 2n`. -/
 theorem tricomiIncompleteGamma_param_zeros_of_neg {x : ℝ} (hx : x < 0) {n : ℕ} (hn : 1 ≤ n) :
     ∃ a₁ a₂ : ℝ, a₁ < 1 - 2 * n ∧ 1 - 2 * n < a₂ ∧
       {a : ℝ | a ∈ Ioo (-2 * (n : ℝ)) (2 - 2 * n) ∧ tricomiIncompleteGamma a x = 0} =
@@ -192,16 +198,17 @@ open Complex (tricomiIncompleteGamma)
 
 /-! ### The logarithmic moments of the upper incomplete Gamma integral -/
 
-/-- The integrand `(log t - log x)ᵏ t^{a-1} e^{-t}` of the `k`-th logarithmic moment of the upper
-incomplete Gamma integral on `(x, ∞)`. -/
+/-- The integrand $`(\log t - \log x)^k t^{a-1} e^{-t}` of the {lean}`k`-th logarithmic moment of
+the upper incomplete Gamma integral on $`(x, \infty)`. -/
 private def momentIntegrand (x : ℝ) (k : ℕ) (a t : ℝ) : ℝ :=
   (Real.log t - Real.log x) ^ k * (t ^ (a - 1) * Real.exp (-t))
 
-/-- The moment `∫_x^∞ (log t - log x)ᵏ t^{a-1} e^{-t} dt`; for `k = 0` it is `Γ(a, x)`. -/
+/-- The moment $`\int_x^{\infty} (\log t - \log x)^k t^{a-1} e^{-t} dt`; for $`k = 0` it is
+$`\Gamma(a, x)`. -/
 private def upperMoment (x : ℝ) (k : ℕ) (a : ℝ) : ℝ :=
   ∫ t in Ioi x, momentIntegrand x k a t
 
-/-- The moment integrands decay like `e^{-t/2}`. -/
+/-- The moment integrands decay like $`e^{-t/2}`. -/
 private theorem isBigO_momentIntegrand (x : ℝ) (k : ℕ) (a : ℝ) :
     momentIntegrand x k a =O[atTop] fun t => exp (-(1 / 2) * t) := by
   have hlog : (fun t : ℝ => log t - log x) =O[atTop] fun t => t :=
@@ -216,7 +223,7 @@ private theorem isBigO_momentIntegrand (x : ℝ) (k : ℕ) (a : ℝ) :
   rw [rpow_add ht, rpow_natCast]
   ring
 
-/-- The moment integrands are continuous on `[x, ∞)` for `x > 0`. -/
+/-- The moment integrands are continuous on $`[x, \infty)` for $`x > 0`. -/
 private theorem continuousOn_momentIntegrand {x : ℝ} (hx : 0 < x) (k : ℕ) (a : ℝ) :
     ContinuousOn (momentIntegrand x k a) (Ici x) := by
   intro t ht
@@ -225,13 +232,14 @@ private theorem continuousOn_momentIntegrand {x : ℝ} (hx : 0 < x) (k : ℕ) (a
     ((continuousAt_id.rpow_const (Or.inl ht0)).mul
       (continuous_exp.comp continuous_neg).continuousAt)).continuousWithinAt
 
-/-- The moment integrands are integrable on `(x, ∞)` for `x > 0`. -/
+/-- The moment integrands are integrable on $`(x, \infty)` for $`x > 0`. -/
 private theorem integrableOn_momentIntegrand {x : ℝ} (hx : 0 < x) (k : ℕ) (a : ℝ) :
     IntegrableOn (momentIntegrand x k a) (Ioi x) :=
   integrable_of_isBigO_exp_neg (by norm_num) (continuousOn_momentIntegrand hx k a)
     (isBigO_momentIntegrand x k a)
 
-/-- For `|a - a₀| < 1`, a moment integrand at `a` is dominated by the integrands at `a₀ ± 1`. -/
+/-- For $`|a - a_0| < 1`, a moment integrand at {lean}`a` is dominated by the integrands at
+$`a_0 \pm 1`. -/
 private theorem norm_momentIntegrand_le {x t : ℝ} (ht : 0 < t) (k : ℕ) {a a₀ : ℝ}
     (ha : |a - a₀| < 1) :
     ‖momentIntegrand x k a t‖ ≤
@@ -248,8 +256,8 @@ private theorem norm_momentIntegrand_le {x t : ℝ} (ht : 0 < t) (k : ℕ) {a a�
   have h0 : 0 ≤ ‖log t - log x‖ ^ k * rexp (-t) := by positivity
   nlinarith [mul_le_mul_of_nonneg_left hpow h0]
 
-/-- The parameter derivative of a moment integrand: `∂ₐ t^{a-1} = log t · t^{a-1}`, with
-`log t = (log t - log x) + log x`. -/
+/-- The parameter derivative of a moment integrand: $`\partial_a t^{a-1} = \log t \cdot t^{a-1}`,
+with {lean}`log t = (log t - log x) + log x`. -/
 private theorem hasDerivAt_momentIntegrand {x t : ℝ} (ht : 0 < t) (k : ℕ) (a : ℝ) :
     HasDerivAt (fun b => momentIntegrand x k b t)
       (momentIntegrand x (k + 1) a t + log x * momentIntegrand x k a t) a := by
@@ -260,7 +268,7 @@ private theorem hasDerivAt_momentIntegrand {x t : ℝ} (ht : 0 < t) (k : ℕ) (a
   · simp only [momentIntegrand, id]
     ring
 
-/-- Differentiation under the integral sign: `∂ₐ Vₖ = Vₖ₊₁ + log x · Vₖ`. -/
+/-- Differentiation under the integral sign: $`\partial_a V_k = V_{k+1} + \log x \cdot V_k`. -/
 private theorem hasDerivAt_upperMoment {x : ℝ} (hx : 0 < x) (k : ℕ) (a₀ : ℝ) :
     HasDerivAt (upperMoment x k)
       (upperMoment x (k + 1) a₀ + log x * upperMoment x k a₀) a₀ := by
@@ -287,7 +295,7 @@ private theorem hasDerivAt_upperMoment {x : ℝ} (hx : 0 < x) (k : ℕ) (a₀ : 
   · exact ae_restrict_of_forall_mem measurableSet_Ioi fun t ht b _ =>
       hasDerivAt_momentIntegrand (hx.trans ht) k b
 
-/-- The moment integrands are nonnegative on `[x, ∞)`. -/
+/-- The moment integrands are nonnegative on $`[x, \infty)`. -/
 private theorem momentIntegrand_nonneg {x t : ℝ} (hx : 0 < x) (ht : x ≤ t) (k : ℕ) (a : ℝ) :
     0 ≤ momentIntegrand x k a t := by
   have := log_le_log hx ht
@@ -296,12 +304,12 @@ private theorem momentIntegrand_nonneg {x t : ℝ} (hx : 0 < x) (ht : x ≤ t) (
   have : 0 ≤ log t - log x := by linarith
   positivity
 
-/-- For `x ≥ 0` the upper incomplete Gamma function `Γ(a, x)` is the real zeroth moment. -/
+/-- For $`x \ge 0` the upper incomplete Gamma function $`\Gamma(a, x)` is the real zeroth moment. -/
 private theorem upperIncompleteGamma_ofReal_eq {x : ℝ} (hx : 0 ≤ x) (a : ℝ) :
     Complex.upperIncompleteGamma a x = ((upperMoment x 0 a : ℝ) : ℂ) := by
   simp [Complex.upperIncompleteGamma_ofReal_eq_ofReal_integral a hx, upperMoment, momentIntegrand]
 
-/-- For `x ≥ 0` the zeroth moment is the upper incomplete Gamma function `Γ(a, x)`. -/
+/-- For $`x \ge 0` the zeroth moment is the upper incomplete Gamma function $`\Gamma(a, x)`. -/
 private theorem re_upperIncompleteGamma_ofReal {x : ℝ} (hx : 0 ≤ x) (a : ℝ) :
     (Complex.upperIncompleteGamma a x).re = upperMoment x 0 a := by
   rw [upperIncompleteGamma_ofReal_eq hx, Complex.ofReal_re]
@@ -310,18 +318,18 @@ private theorem re_upperIncompleteGamma_ofReal {x : ℝ} (hx : 0 ≤ x) (a : ℝ
 private theorem upperMoment_nonneg {x : ℝ} (hx : 0 < x) (k : ℕ) (a : ℝ) : 0 ≤ upperMoment x k a :=
   setIntegral_nonneg measurableSet_Ioi fun _ ht => momentIntegrand_nonneg hx (le_of_lt ht) k a
 
-/-- `Complex.upperIncompleteGamma_ofReal_re_pos` for the zeroth moment. -/
+/-- {name}`Complex.upperIncompleteGamma_ofReal_re_pos` for the zeroth moment. -/
 private theorem upperMoment_zero_pos {x : ℝ} (hx : 0 < x) (a : ℝ) : 0 < upperMoment x 0 a :=
   re_upperIncompleteGamma_ofReal hx.le a ▸ Complex.upperIncompleteGamma_ofReal_re_pos a hx
 
-/-- The moment integrands tend to `0` at infinity. -/
+/-- The moment integrands tend to $`0` at infinity. -/
 private theorem tendsto_momentIntegrand_atTop (x : ℝ) (k : ℕ) (a : ℝ) :
     Tendsto (momentIntegrand x k a) atTop (𝓝 0) :=
   (isBigO_momentIntegrand x k a).trans_tendsto <| tendsto_exp_atBot.comp
     (tendsto_id.const_mul_atTop_of_neg (by norm_num : -(1 / 2 : ℝ) < 0))
 
-/-- Integration by parts of `d/dt ((log t - log x)^{j+1} t^a e^{-t})` over `(x, ∞)`:
-`(j + 1) Vⱼ(a) + a Vⱼ₊₁(a) = Vⱼ₊₁(a + 1)`. -/
+/-- Integration by parts of $`d/dt ((\log t - \log x)^{j+1} t^a e^{-t})` over $`(x, \infty)`:
+$`(j + 1) V_j(a) + a V_{j+1}(a) = V_{j+1}(a + 1)`. -/
 private theorem upperMoment_recurrence {x : ℝ} (hx : 0 < x) (j : ℕ) (a : ℝ) :
     (j + 1) * upperMoment x j a + a * upperMoment x (j + 1) a = upperMoment x (j + 1) (a + 1) := by
   have hint := fun k b => integrableOn_momentIntegrand hx k b
@@ -355,8 +363,8 @@ private theorem upperMoment_recurrence {x : ℝ} (hx : 0 < x) (j : ℕ) (a : ℝ
   unfold upperMoment
   linarith
 
-/-- The variance of `log t` under `t ^ (a - 1) e^{-t}` on `(x, ∞)` is at most `2 / a²` for
-`a < 0`. -/
+/-- The variance of $`\log t` under $`t^{a - 1} e^{-t}` on $`(x, \infty)` is at most $`2 / a^2` for
+$`a < 0`. -/
 private theorem upperMoment_variance_le {x : ℝ} (hx : 0 < x) {a : ℝ} (ha : a < 0) :
     a ^ 2 * (upperMoment x 2 a * upperMoment x 0 a - upperMoment x 1 a ^ 2) ≤
       2 * upperMoment x 0 a ^ 2 := by
@@ -372,11 +380,11 @@ private theorem upperMoment_variance_le {x : ℝ} (hx : 0 < x) {a : ℝ} (ha : a
     nlinarith [mul_le_mul_of_nonneg_left e2 (neg_nonneg.2 ha.le)]
   nlinarith [sq_nonneg (a * upperMoment x 1 a), upperMoment_nonneg hx 0 a]
 
-/-! ### The regularized function `P(a, x)` on the positive axis -/
+/-! ### The regularized function $`P(a, x)` on the positive axis -/
 
 open Complex in
-/-- For real `a` and `x > 0`: `P(a, x) = 1 - Γ(a, x) / Γ(a)`, with the entire reciprocal of `Γ`;
-hence `γ*(a, x) = x^{-a} (1 - Γ(a, x) / Γ(a))`. -/
+/-- For real {lean}`a` and $`x > 0`: $`P(a, x) = 1 - \Gamma(a, x) / \Gamma(a)`, with the entire
+reciprocal of $`\Gamma`; hence $`\gamma^*(a, x) = x^{-a} (1 - \Gamma(a, x) / \Gamma(a))`. -/
 private theorem tricomi_ofReal_eq (a : ℝ) {x : ℝ} (hx : 0 < x) :
     tricomiIncompleteGamma a x =
       ((x ^ (-a) * (1 - (Complex.upperIncompleteGamma a x).re * (Real.Gamma a)⁻¹) : ℝ) : ℂ) := by
@@ -390,21 +398,22 @@ private theorem tricomi_ofReal_eq (a : ℝ) {x : ℝ} (hx : 0 < x) :
     ofReal_one, ofReal_mul, ofReal_inv]
   linear_combination -(x : ℂ) ^ (-(a : ℂ)) * hQ - tricomiIncompleteGamma a x * hpow
 
-/-- The log-gap `D(a, x) = log Γ(a) - log Γ(a, x)`. On the band it has the sign of `γ*(a, x)`. -/
+/-- The log-gap $`D(a, x) = \log \Gamma(a) - \log \Gamma(a, x)`. On the band it has the sign of
+$`\gamma\cdot(a, x)`. -/
 private def logGap (x a : ℝ) : ℝ :=
   Real.log (Real.Gamma a) - Real.log (Complex.upperIncompleteGamma a x).re
 
-/-- The parameter derivative `ψ(a) - V₁/V₀ - log x` of the log-gap. -/
+/-- The parameter derivative $`\psi(a) - V_1/V_0 - \log x` of the log-gap. -/
 private def logGapDeriv (x a : ℝ) : ℝ :=
   Real.digamma a - upperMoment x 1 a / upperMoment x 0 a - Real.log x
 
-/-- The second parameter derivative `ψ'(a) - (V₂ V₀ - V₁²)/V₀²` of the log-gap. -/
+/-- The second parameter derivative $`\psi'(a) - (V_2 V_0 - V_1^2)/V_0^2` of the log-gap. -/
 private def logGapDeriv2 (x a : ℝ) : ℝ :=
   deriv Real.digamma a -
     (upperMoment x 2 a * upperMoment x 0 a - upperMoment x 1 a ^ 2) / upperMoment x 0 a ^ 2
 
-/-- The band `(-2n, 1 - 2n)` contains no pole of `Γ`: its shift by `-1` lies between the
-consecutive poles `-(2n + 1)` and `-2n`. -/
+/-- The band $`(-2n, 1 - 2n)` contains no pole of $`\Gamma`: its shift by $`-1` lies between the
+consecutive poles $`-(2n + 1)` and $`-2n`. -/
 private theorem ne_neg_natCast_of_mem_band {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) (m : ℕ) : a ≠ -(m : ℝ) := fun h =>
   Real.ne_neg_natCast_of_mem_Ioo (k := 2 * n) (a := a - 1)
@@ -439,8 +448,8 @@ private theorem hasDerivAt_logGapDeriv {x : ℝ} (hx : 0 < x) {a : ℝ}
     field_simp
     ring
 
-/-- **The log-gap is strictly convex on the band**: `ψ'(a) ≥ 1/a² + 1/(a + 2n - 1)²`, the variance
-term is at most `2/a²`, and `(a + 2n - 1)² < 1 < a²`. -/
+/-- *The log-gap is strictly convex on the band*: $`\psi'(a) \ge 1/a^2 + 1/(a + 2n - 1)^2`, the
+variance term is at most $`2/a^2`, and $`(a + 2n - 1)^2 < 1 < a^2`. -/
 private theorem logGapDeriv2_pos {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 ≤ n) {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) : 0 < logGapDeriv2 x a := by
   have hV := upperMoment_zero_pos hx a
@@ -490,7 +499,7 @@ private theorem logGapDeriv2_pos {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 ≤ n)
   simp only [logGapDeriv2]
   linarith
 
-/-- The log-gap is strictly convex in `a` on the band. -/
+/-- The log-gap is strictly convex in $`a` on the band. -/
 private theorem strictConvexOn_logGap {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 ≤ n) :
     StrictConvexOn ℝ (Ioo (-2 * (n : ℝ)) (1 - 2 * n)) (logGap x) := by
   refine strictConvexOn_of_deriv2_pos' (convex_Ioo _ _)
@@ -504,7 +513,7 @@ private theorem strictConvexOn_logGap {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 �
   exact logGapDeriv2_pos hx hn ha
 
 open Complex in
-/-- On the band, `γ*(a, x) = x^{-a} (1 - e^{-D(a, x)})` for `x > 0`. -/
+/-- On the band, $`\gamma^*(a, x) = x^{-a} (1 - e^{-D(a, x)})` for $`x > 0`. -/
 private theorem tricomi_eq_ofReal_logGap {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     tricomiIncompleteGamma a x = ((x ^ (-a) * (1 - Real.exp (-logGap x a)) : ℝ) : ℂ) := by
@@ -512,7 +521,7 @@ private theorem tricomi_eq_ofReal_logGap {x : ℝ} (hx : 0 < x) {n : ℕ} {a : �
     Real.exp_log (upperMoment_zero_pos hx a),
     Real.exp_log (Real.Gamma_pos_of_mem_Ioo ⟨ha.1, by linarith [ha.2]⟩), div_eq_mul_inv]
 
-/-- The parameter derivative of `x^{-a} (1 - e^{-D(a, x)})`. -/
+/-- The parameter derivative of $`x^{-a} (1 - e^{-D(a, x)})`. -/
 private theorem hasDerivAt_rpow_mul_logGap {x : ℝ} (hx : 0 < x) {a : ℝ}
     (ha : ∀ m : ℕ, a ≠ -(m : ℝ)) :
     HasDerivAt (fun b => x ^ (-b) * (1 - Real.exp (-logGap x b)))
@@ -524,8 +533,8 @@ private theorem hasDerivAt_rpow_mul_logGap {x : ℝ} (hx : 0 < x) {a : ℝ}
   simp only [Pi.neg_apply]
   ring
 
-/-- At a point where `D` and `∂ₐD` vanish, the second parameter derivative of
-`x^{-a} (1 - e^{-D(a, x)})` is `x^{-a} ∂ₐ²D`. -/
+/-- At a point where $`D` and $`\partial_a D` vanish, the second parameter derivative of
+$`x^{-a} (1 - e^{-D(a, x)})` is $`x^{-a} \partial_a^2 D`. -/
 private theorem hasDerivAt_rpow_mul_logGapDeriv {x : ℝ} (hx : 0 < x) {a : ℝ}
     (ha : ∀ m : ℕ, a ≠ -(m : ℝ)) (h0 : logGap x a = 0)
     (h1 : logGapDeriv x a = 0) :
@@ -540,13 +549,13 @@ private theorem hasDerivAt_rpow_mul_logGapDeriv {x : ℝ} (hx : 0 < x) {a : ℝ}
   simp only [Pi.neg_apply, Pi.mul_apply, Pi.sub_apply, h0, h1]
   simp
 
-/-- On the band, `Re γ*(a, x) = x^{-a} (1 - e^{-D(a, x)})` for `x > 0`. -/
+/-- On the band, $`\operatorname{Re} \gamma^*(a, x) = x^{-a} (1 - e^{-D(a, x)})` for $`x > 0`. -/
 private theorem re_tricomi_eq {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     (tricomiIncompleteGamma a x).re = x ^ (-a) * (1 - Real.exp (-logGap x a)) := by
   rw [tricomi_eq_ofReal_logGap hx ha, Complex.ofReal_re]
 
-/-- On the band, `γ*(a, x)` vanishes exactly where the log-gap does. -/
+/-- On the band, $`\gamma\cdot(a, x)` vanishes exactly where the log-gap does. -/
 private theorem tricomi_eq_zero_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     tricomiIncompleteGamma a x = 0 ↔ logGap x a = 0 := by
@@ -554,7 +563,7 @@ private theorem tricomi_eq_zero_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     mul_eq_zero, sub_eq_zero, eq_comm (a := (1 : ℝ)), Real.exp_eq_one_iff, neg_eq_zero]
   exact or_iff_right (rpow_pos_of_pos hx _).ne'
 
-/-- On the band, `γ*(a, x)` is negative exactly where the log-gap is. -/
+/-- On the band, $`\gamma\cdot(a, x)` is negative exactly where the log-gap is. -/
 private theorem re_tricomi_neg_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     (tricomiIncompleteGamma a x).re < 0 ↔ logGap x a < 0 := by
@@ -562,20 +571,20 @@ private theorem re_tricomi_neg_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
   rw [re_tricomi_eq hx ha, mul_neg_iff, sub_neg, Real.one_lt_exp_iff, neg_pos]
   simp [hp, hp.not_gt]
 
-/-- `x ↦ Re γ*(a, x)` is continuous on `ℝ`. -/
+/-- $`x \mapsto \operatorname{Re} \gamma\cdot(a, x)` is continuous on $`\mathbb{R}`. -/
 private theorem continuous_re_tricomi_right (a : ℝ) :
     Continuous fun y : ℝ => (tricomiIncompleteGamma a y).re :=
   Complex.continuous_re.comp
     ((Complex.differentiable_tricomiIncompleteGamma a).continuous.comp Complex.continuous_ofReal)
 
-/-- `γ*(-m, x) = xᵐ > 0` for `x > 0`. -/
+/-- $`\gamma\cdot(-m, x) = x^m > 0` for $`x > 0`. -/
 private theorem re_tricomi_neg_natCast (m : ℕ) {x : ℝ} (hx : 0 < x) :
     0 < (tricomiIncompleteGamma (-(m : ℝ)) x).re := by
   rw [Complex.ofReal_natCast, Complex.tricomiIncompleteGamma_neg_natCast,
     ← Complex.ofReal_pow, Complex.ofReal_re]
   positivity
 
-/-- The parameter derivative of `Re γ*(·, x)` on the band. -/
+/-- The parameter derivative of $`\operatorname{Re} \gamma\cdot(\cdot, x)` on the band. -/
 private theorem deriv_re_tricomi {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     deriv (fun b : ℝ => (tricomiIncompleteGamma b x).re) a =
@@ -586,7 +595,8 @@ private theorem deriv_re_tricomi {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
   filter_upwards [isOpen_Ioo.mem_nhds ha] with b hb
   exact re_tricomi_eq hx hb
 
-/-- The second parameter derivative of `Re γ*(·, x)` at a common zero of `D` and `∂ₐD`. -/
+/-- The second parameter derivative of $`\operatorname{Re} \gamma\cdot(\cdot, x)` at a common zero
+of $`D` and $`\partial_a D`. -/
 private theorem deriv_deriv_re_tricomi {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) (h0 : logGap x a = 0)
     (h1 : logGapDeriv x a = 0) :
@@ -597,7 +607,7 @@ private theorem deriv_deriv_re_tricomi {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ
   filter_upwards [isOpen_Ioo.mem_nhds ha] with b hb
   exact deriv_re_tricomi hx hb
 
-/-- The log-gap is strictly increasing in `x`. -/
+/-- The log-gap is strictly increasing in {lean}`x`. -/
 private theorem logGap_lt_logGap {x y : ℝ} (hx : 0 < x) (hxy : x < y) (a : ℝ) :
     logGap x a < logGap y a := by
   rw [logGap, logGap]
@@ -605,14 +615,15 @@ private theorem logGap_lt_logGap {x y : ℝ} (hx : 0 < x) (hxy : x < y) (a : ℝ
     (Complex.strictAntiOn_upperIncompleteGamma_ofReal_re a hx (hx.trans hxy) hxy)
   linarith
 
-/-- On the band, `Re γ*(a, x)` vanishes exactly where the log-gap does. -/
+/-- On the band, $`\operatorname{Re} \gamma\cdot(a, x)` vanishes exactly where the log-gap does. -/
 private theorem re_tricomi_eq_zero_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     (tricomiIncompleteGamma a x).re = 0 ↔ logGap x a = 0 := by
   rw [← tricomi_eq_zero_iff hx ha, tricomi_eq_ofReal_logGap hx ha, Complex.ofReal_re,
     Complex.ofReal_eq_zero]
 
-/-- By strict convexity, the log-gap is negative strictly between two points where it is `≤ 0`. -/
+/-- By strict convexity, the log-gap is negative strictly between two points where it is $`\le 0`.
+-/
 private theorem logGap_neg_of_lt_of_lt {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 ≤ n) {p r q : ℝ}
     (hp : p ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) (hq : q ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n))
     (hpr : p < r) (hrq : r < q) (hDp : logGap x p ≤ 0) (hDq : logGap x q ≤ 0) :
@@ -621,7 +632,7 @@ private theorem logGap_neg_of_lt_of_lt {x : ℝ} (hx : 0 < x) {n : ℕ} (hn : 1 
     (by rw [openSegment_eq_Ioo (hpr.trans hrq)]; exact ⟨hpr, hrq⟩)
   exact h.trans_le (max_le hDp hDq)
 
-/-- `γ*(-2n, x) = x^{2n} > 0` for `x > 0`. -/
+/-- $`\gamma\cdot(-2n, x) = x^{2n} > 0` for $`x > 0`. -/
 private theorem re_tricomi_left_endpoint_pos (n : ℕ) {x : ℝ} (hx : 0 < x) :
     0 < (tricomiIncompleteGamma ((-2 * n : ℝ) : ℂ) x).re := by
   have h := re_tricomi_neg_natCast (2 * n) hx
@@ -631,7 +642,7 @@ private theorem re_tricomi_left_endpoint_pos (n : ℕ) {x : ℝ} (hx : 0 < x) :
   rw [hc] at h
   exact h
 
-/-- `γ*(1 - 2n, x) = x^{2n - 1} > 0` for `x > 0`. -/
+/-- $`\gamma\cdot(1 - 2n, x) = x^{2n - 1} > 0` for $`x > 0`. -/
 private theorem re_tricomi_right_endpoint_pos {n : ℕ} (hn : 1 ≤ n) {x : ℝ} (hx : 0 < x) :
     0 < (tricomiIncompleteGamma ((1 - 2 * n : ℝ) : ℂ) x).re := by
   have h := re_tricomi_neg_natCast (2 * n - 1) hx
@@ -689,7 +700,7 @@ private theorem exists_zeros_of_logGap_neg {x : ℝ} (hx : 0 < x) {n : ℕ} (hn 
       · exact h
       · exact absurd hD₂ (logGap_neg_of_lt_of_lt hx hn ha hb ha₂.1 h hneg.le hDb.le).ne
 
-/-- Large `x` leaves no negative value of the log-gap. -/
+/-- Large $`x` leaves no negative value of the log-gap. -/
 private theorem exists_logGap_nonneg {n : ℕ} (hn : 1 ≤ n) :
     ∃ X : ℝ, 0 < X ∧ ∀ x, X ≤ x → ∀ a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n), 0 ≤ logGap x a := by
   refine ⟨max 1 (Real.log (2 * n).factorial), by positivity, fun x hx a ha => ?_⟩
@@ -710,7 +721,7 @@ private theorem exists_logGap_nonneg {n : ℕ} (hn : 1 ≤ n) :
     (hV.trans (hexp.trans (hπ.trans
       (Real.pi_div_factorial_le_Gamma_of_mem_Ioo hn ⟨ha.1, by linarith [ha.2]⟩))))
 
-/-- Small `x` gives a negative value of the log-gap. -/
+/-- Small $`x` gives a negative value of the log-gap. -/
 private theorem exists_logGap_neg {n : ℕ} (hn : 1 ≤ n) :
     ∃ x : ℝ, 0 < x ∧ ∃ a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n), logGap x a < 0 := by
   set a : ℝ := 1 / 2 - 2 * n
@@ -727,24 +738,24 @@ private theorem exists_logGap_neg {n : ℕ} (hn : 1 ≤ n) :
     (self_mem_nhdsWithin (s := Ioi (0 : ℝ)))).exists
   exact ⟨x, hx0, a, ha, (re_tricomi_neg_iff hx0 ha).1 hx⟩
 
-/-- On the band, `γ*(a, x) ≤ 0` exactly where the log-gap is `≤ 0`. -/
+/-- On the band, $`\gamma\cdot(a, x) \le 0` exactly where the log-gap is $`\le 0`. -/
 private theorem re_tricomi_nonpos_iff {x : ℝ} (hx : 0 < x) {n : ℕ} {a : ℝ}
     (ha : a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n)) :
     (tricomiIncompleteGamma a x).re ≤ 0 ↔ logGap x a ≤ 0 := by
   rw [le_iff_lt_or_eq, le_iff_lt_or_eq, re_tricomi_neg_iff hx ha, re_tricomi_eq_zero_iff hx ha]
 
-/-- The log-gap is monotone in `x`. -/
+/-- The log-gap is monotone in {lean}`x`. -/
 private theorem logGap_le_logGap {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) (a : ℝ) :
     logGap x a ≤ logGap y a := by
   rcases hxy.lt_or_eq with h | rfl
   · exact (logGap_lt_logGap hx h a).le
   · exact le_rfl
 
-/-- The arguments `x > 0` at which the log-gap takes a negative value on the band. -/
+/-- The arguments $`x > 0` at which the log-gap takes a negative value on the band. -/
 private def negSet (n : ℕ) : Set ℝ :=
   {x | 0 < x ∧ ∃ a ∈ Ioo (-2 * (n : ℝ)) (1 - 2 * n), logGap x a < 0}
 
-/-- The set of `x` with a negative log-gap value is bounded above. -/
+/-- The set of $`x` with a negative log-gap value is bounded above. -/
 private theorem bddAbove_negSet {n : ℕ} (hn : 1 ≤ n) : BddAbove (negSet n) := by
   obtain ⟨X, -, hX⟩ := exists_logGap_nonneg hn
   refine ⟨X, fun x ⟨_, a, ha, hD⟩ => ?_⟩
@@ -875,11 +886,12 @@ private theorem param_zeros_sSup {n : ℕ} (hn : 1 ≤ n) :
   · rw [deriv_deriv_re_tricomi hx ha₀ hD₀ hd₀]
     exact mul_ne_zero (rpow_pos_of_pos hx _).ne' (logGapDeriv2_pos hx hn ha₀).ne'
 
-/-- **The zeros of `γ*(·, x)` on the band `-2n < a < 1 - 2n` for `x > 0`** (DLMF §8.13(iii)(b)).
-There is a threshold `x*ₙ > 0` such that the zeros are exactly two, both simple (`γ*` has
-nonzero parameter derivative there), for `0 < x < x*ₙ`; exactly one, which is double
-(`∂ₐγ* = 0` and `∂ₐ²γ* ≠ 0` there), for `x = x*ₙ`; and none for `x > x*ₙ`. The derivatives are
-those of the real function `b ↦ Re γ*(b, x)`. -/
+/-- *The zeros of $`\gamma\cdot(\cdot, x)` on the band $`-2n < a < 1 - 2n` for $`x > 0`* (DLMF
+§8.13(iii)(b)). There is a threshold $`x^*_n > 0` such that the zeros are exactly two, both simple
+($`\gamma^*` has nonzero parameter derivative there), for $`0 < x < x^*_n`; exactly one, which is
+double ($`\partial_a \gamma^* = 0` and $`\partial_a^2 \gamma^* \ne 0` there), for $`x = x^*_n`; and
+none for $`x > x^*_n`. The derivatives are those of the real function
+$`b \mapsto \operatorname{Re} \gamma\cdot(b, x)`. -/
 theorem _root_.Complex.tricomiIncompleteGamma_param_zeros {n : ℕ} (hn : 1 ≤ n) :
     ∃ xs : ℝ, 0 < xs ∧ ∀ x : ℝ, 0 < x →
       (x < xs → ∃ a₁ a₂ : ℝ, a₁ < a₂ ∧

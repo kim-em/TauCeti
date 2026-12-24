@@ -7,43 +7,50 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer function at half-integer lower parameters
 
-Write `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z = ∑ (a)ₖ zᵏ / (k! Γ(b + k))` for Olver's
-regularized Kummer function. At the half-integer lower parameters `b = m + ½`, `m ∈ ℕ`, the
-half-integer values `Γ(n + ½) = (2n)! √π / (4ⁿ n!)` make the coefficients of `Γ(b) 𝐌(a, b, z)`
-rational multiples of the rising factorials `(a)ₖ`:
+Write $`\mathbf{M}(a, b, z) = \sum (a)_k z^k / (k! \Gamma(b + k))`, that is
+{name}`Complex.regularizedHGFun` applied to $`\{a\}`, $`\{b\}` and $`z`, for Olver's regularized
+Kummer function. At the half-integer lower parameters $`b = m + \frac{1}{2}`, $`m \in \mathbb{N}`,
+the half-integer values $`\Gamma(n + \frac{1}{2}) = (2n)! \sqrt{\pi} / (4^n n!)` make the
+coefficients of $`\Gamma(b) \mathbf{M}(a, b, z)` rational multiples of the rising factorials
+$`(a)_k`:
 
-`Γ(m + ½) 𝐌(a, m + ½, z) = ∑ (a)ₖ (4z)ᵏ (2m)! (m + k)! / (m! k! (2(m + k))!)`,
+$`\Gamma(m + \frac{1}{2}) \mathbf{M}(a, m + \frac{1}{2}, z) = \sum (a)_k (4z)^k (2m)! (m + k)! / (m! k! (2(m + k))!)`,
 
-for all complex `a` and `z`. At `m = 0` and `m = 1` the coefficients are `4ᵏ (a)ₖ / (2k)!` and
-`4ᵏ (a)ₖ / (2k + 1)!`, so the unregularized Kummer functions `Γ(½) 𝐌(a, ½, z)` and
-`Γ(3/2) 𝐌(a, 3/2, z)` have the series
+for all complex $`a` and $`z`. At $`m = 0` and $`m = 1` the coefficients are $`4^k (a)_k / (2k)!`
+and $`4^k (a)_k / (2k + 1)!`, so the unregularized Kummer functions
+$`\Gamma(\frac{1}{2}) \mathbf{M}(a, \frac{1}{2}, z)` and $`\Gamma(3/2) \mathbf{M}(a, 3/2, z)` have
+the series
 
-`Γ(½) 𝐌(a, ½, z) = ∑ (a)ₖ (4z)ᵏ / (2k)!`, `Γ(3/2) 𝐌(a, 3/2, z) = ∑ (a)ₖ (4z)ᵏ / (2k + 1)!`.
+$`\Gamma(\frac{1}{2}) \mathbf{M}(a, \frac{1}{2}, z) = \sum (a)_k (4z)^k / (2k)!`,
+$`\Gamma(3/2) \mathbf{M}(a, 3/2, z) = \sum (a)_k (4z)^k / (2k + 1)!`.
 
-These are the series behind the power series of the parabolic cylinder functions
-(DLMF 12.4.3–12.4.6), whose Kummer forms (DLMF 12.7.12–12.7.13) have the lower parameters `½` and
-`3/2`.
+These are the series behind the power series of the parabolic cylinder functions (DLMF
+12.4.3–12.4.6), whose Kummer forms (DLMF 12.7.12–12.7.13) have the lower parameters $`\frac{1}{2}`
+and $`3/2`.
 
 ## Main results
 
-* `Complex.Gamma_natCast_add_half_mul_regularizedHGFunCoeff`: the coefficients
-  `Γ(b) (a)ₖ / (k! Γ(b + k))` at `b = m + ½`.
-* `Complex.Gamma_one_half_mul_regularizedHGFunCoeff`,
-  `Complex.Gamma_three_halves_mul_regularizedHGFunCoeff`: the cases `m = 0` and `m = 1`,
-  `4ᵏ (a)ₖ / (2k)!` and `4ᵏ (a)ₖ / (2k + 1)!`.
-* `Complex.hasSum_Gamma_natCast_add_half_mul_regularizedHGFun`: the series of
-  `Γ(m + ½) 𝐌(a, m + ½, z)`.
-* `Complex.hasSum_Gamma_one_half_mul_regularizedHGFun`,
-  `Complex.hasSum_Gamma_three_halves_mul_regularizedHGFun`: the series of `Γ(½) 𝐌(a, ½, z)` and
-  `Γ(3/2) 𝐌(a, 3/2, z)`.
+* {forward}`Complex.Gamma_natCast_add_half_mul_regularizedHGFunCoeff`: the coefficients
+  $`\Gamma(b) (a)_k / (k! \Gamma(b + k))` at $`b = m + \frac{1}{2}`.
+* {forward}`Complex.Gamma_one_half_mul_regularizedHGFunCoeff`,
+  {forward}`Complex.Gamma_three_halves_mul_regularizedHGFunCoeff`: the cases $`m = 0` and $`m = 1`,
+  $`4^k (a)_k / (2k)!` and $`4^k (a)_k / (2k + 1)!`.
+* {forward}`Complex.hasSum_Gamma_natCast_add_half_mul_regularizedHGFun`: the series of
+  $`\Gamma(m + \frac{1}{2}) \mathbf{M}(a, m + \frac{1}{2}, z)`.
+* {forward}`Complex.hasSum_Gamma_one_half_mul_regularizedHGFun`,
+  {forward}`Complex.hasSum_Gamma_three_halves_mul_regularizedHGFun`: the series of
+  $`\Gamma(\frac{1}{2}) \mathbf{M}(a, \frac{1}{2}, z)` and $`\Gamma(3/2) \mathbf{M}(a, 3/2, z)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§13.2](https://dlmf.nist.gov/13.2) and
+* _NIST Digital Library of Mathematical Functions_, [§13.2](https://dlmf.nist.gov/13.2) and
   [§12.4](https://dlmf.nist.gov/12.4).
 -/
 
@@ -54,8 +61,9 @@ open scoped Nat Real
 namespace Complex
 
 /-- The coefficients of the unregularized Kummer series at the half-integer lower parameter
-`m + ½`: `Γ(m + ½) (a)ₖ / (k! Γ(m + ½ + k)) = 4ᵏ (a)ₖ (2m)! (m + k)! / (m! k! (2(m + k))!)`, from
-the half-integer values `Complex.Gamma_natCast_add_half_eq_factorial`. -/
+$`m + \frac{1}{2}`:
+$`\Gamma(m + \frac{1}{2}) (a)_k / (k! \Gamma(m + \frac{1}{2} + k)) = 4^k (a)_k (2m)! (m + k)! / (m! k! (2(m + k))!)`,
+from the half-integer values {name}`Complex.Gamma_natCast_add_half_eq_factorial`. -/
 theorem Gamma_natCast_add_half_mul_regularizedHGFunCoeff (a : ℂ) (m k : ℕ) :
     Gamma (m + 1 / 2) * regularizedHGFunCoeff {a} {(m : ℂ) + 1 / 2} k =
       (ascPochhammer ℂ k).eval a * 4 ^ k * ((2 * m)! * (m + k)!) /
@@ -68,8 +76,8 @@ theorem Gamma_natCast_add_half_mul_regularizedHGFunCoeff (a : ℂ) (m k : ℕ) :
   field_simp
   ring
 
-/-- The coefficients of the unregularized Kummer series at the lower parameter `½`:
-`Γ(½) (a)ₖ / (k! Γ(½ + k)) = 4ᵏ (a)ₖ / (2k)!`. -/
+/-- The coefficients of the unregularized Kummer series at the lower parameter $`\frac{1}{2}`:
+$`\Gamma(\frac{1}{2}) (a)_k / (k! \Gamma(\frac{1}{2} + k)) = 4^k (a)_k / (2k)!`. -/
 theorem Gamma_one_half_mul_regularizedHGFunCoeff (a : ℂ) (k : ℕ) :
     Gamma (1 / 2) * regularizedHGFunCoeff {a} {1 / 2} k =
       (ascPochhammer ℂ k).eval a * 4 ^ k / (2 * k)! := by
@@ -80,8 +88,8 @@ theorem Gamma_one_half_mul_regularizedHGFunCoeff (a : ℂ) (k : ℕ) :
   simp only [mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul]
   field_simp
 
-/-- The coefficients of the unregularized Kummer series at the lower parameter `3/2`:
-`Γ(3/2) (a)ₖ / (k! Γ(3/2 + k)) = 4ᵏ (a)ₖ / (2k + 1)!`. -/
+/-- The coefficients of the unregularized Kummer series at the lower parameter $`3/2`:
+$`\Gamma(3/2) (a)_k / (k! \Gamma(3/2 + k)) = 4^k (a)_k / (2k + 1)!`. -/
 theorem Gamma_three_halves_mul_regularizedHGFunCoeff (a : ℂ) (k : ℕ) :
     Gamma (3 / 2) * regularizedHGFunCoeff {a} {3 / 2} k =
       (ascPochhammer ℂ k).eval a * 4 ^ k / (2 * k + 1)! := by
@@ -99,9 +107,11 @@ theorem Gamma_three_halves_mul_regularizedHGFunCoeff (a : ℂ) (k : ℕ) :
   field_simp
   ring
 
-/-- **The Kummer series at the half-integer lower parameter `m + ½`**: the unregularized Kummer
-function `Γ(m + ½) 𝐌(a, m + ½, z) = M(a, m + ½, z)` is
-`∑ₖ (a)ₖ (4z)ᵏ (2m)! (m + k)! / (m! k! (2(m + k))!)`, for all complex `a` and `z`. -/
+/-- *The Kummer series at the half-integer lower parameter $`m + \frac{1}{2}`*: the unregularized
+Kummer function
+$`\Gamma(m + \frac{1}{2}) \mathbf{M}(a, m + \frac{1}{2}, z) = M(a, m + \frac{1}{2}, z)` is
+$`\sum_k (a)_k (4z)^k (2m)! (m + k)! / (m! k! (2(m + k))!)`, for all complex {lean}`a` and
+{lean}`z`. -/
 theorem hasSum_Gamma_natCast_add_half_mul_regularizedHGFun (a z : ℂ) (m : ℕ) :
     HasSum (fun k : ℕ => (ascPochhammer ℂ k).eval a * (4 * z) ^ k * ((2 * m)! * (m + k)!) /
         (m ! * k ! * (2 * (m + k))!))
@@ -112,8 +122,10 @@ theorem hasSum_Gamma_natCast_add_half_mul_regularizedHGFun (a z : ℂ) (m : ℕ)
   rw [← mul_assoc (Gamma _), Gamma_natCast_add_half_mul_regularizedHGFunCoeff, mul_pow]
   ring
 
-/-- **The Kummer series at the lower parameter `½`**: the unregularized Kummer function
-`Γ(½) 𝐌(a, ½, z) = M(a, ½, z)` is `∑ₖ (a)ₖ (4z)ᵏ / (2k)!`, for all complex `a` and `z`. -/
+/-- *The Kummer series at the lower parameter $`\frac{1}{2}`*: the unregularized Kummer function
+$`\Gamma(\frac{1}{2}) \mathbf{M}(a, \frac{1}{2}, z) = M(a, \frac{1}{2}, z)` is
+$`\sum_k (a)_k (4z)^k / (2k)!`, for all complex {lean}`a` and {lean}`z`.
+-/
 theorem hasSum_Gamma_one_half_mul_regularizedHGFun (a z : ℂ) :
     HasSum (fun k : ℕ => (ascPochhammer ℂ k).eval a * (4 * z) ^ k / (2 * k)!)
       (Gamma (1 / 2) * regularizedHGFun {a} {1 / 2} z) := by
@@ -126,9 +138,9 @@ theorem hasSum_Gamma_one_half_mul_regularizedHGFun (a z : ℂ) :
   rw [mul_pow]
   linear_combination z ^ k * e
 
-/-- **The Kummer series at the lower parameter `3/2`**: the unregularized Kummer function
-`Γ(3/2) 𝐌(a, 3/2, z) = M(a, 3/2, z)` is `∑ₖ (a)ₖ (4z)ᵏ / (2k + 1)!`, for all complex `a`
-and `z`. -/
+/-- *The Kummer series at the lower parameter $`3/2`*: the unregularized Kummer function
+$`\Gamma(3/2) \mathbf{M}(a, 3/2, z) = M(a, 3/2, z)` is $`\sum_k (a)_k (4z)^k / (2k + 1)!`, for all
+complex {lean}`a` and {lean}`z`. -/
 theorem hasSum_Gamma_three_halves_mul_regularizedHGFun (a z : ℂ) :
     HasSum (fun k : ℕ => (ascPochhammer ℂ k).eval a * (4 * z) ^ k / (2 * k + 1)!)
       (Gamma (3 / 2) * regularizedHGFun {a} {3 / 2} z) := by

@@ -11,18 +11,22 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Gegenbauer.Norm
 public import TauCeti.RingTheory.Polynomial.Jacobi.Gegenbauer
 import TauCeti.Analysis.SpecialFunctions.Jacobi.HilbertBasis
 
+set_option doc.verso true
+
 /-!
 # Gegenbauer orthogonality and the normalized Hilbert basis
 
-For `-1/2 < λ`, `λ ≠ 0`, the Gegenbauer polynomials are orthogonal on `(-1, 1)` for the
-weight `(1 - x²)^(λ - 1/2)`. The squared norm `Polynomial.gegenbauerNormSq λ n` is
-`π 2^(1-2λ) Γ(n+2λ) / (n! (n+λ) Γ(λ)²)` (DLMF Table 18.3.1).
+For $`-1/2 < \lambda`, $`\lambda \ne 0`, the Gegenbauer polynomials are orthogonal on $`(-1, 1)` for
+the weight $`(1 - x^2)^{\lambda - 1/2}`. The squared norm
+$`\operatorname{gegenbauerNormSq}(\lambda, n)` is
+$`\pi \, 2^{1-2\lambda} \Gamma(n+2\lambda) / (n! \, (n+\lambda) \, \Gamma(\lambda)^2)` (DLMF Table
+18.3.1).
 
-`Polynomial.gegenbauer_eq_smul_jacobi` (DLMF 18.7.1) transfers Jacobi orthogonality to
-this normalization via `TauCeti.jacobiNormSq_mul_sq_ascPochhammer_div`. For `-1/2 < λ < 0`,
-the scale is negative in every positive degree. To preserve the signs of the basis vectors,
-we apply `Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal` directly to the
-Gegenbauer family.
+{name}`Polynomial.gegenbauer_eq_smul_jacobi` (DLMF 18.7.1) transfers Jacobi orthogonality to this
+normalization via {name}`TauCeti.jacobiNormSq_mul_sq_ascPochhammer_div`. For $`-1/2 < \lambda < 0`,
+the scale is negative in every positive degree. To preserve the signs of the basis vectors, we apply
+{name}`Polynomial.exists_hilbertBasis_jacobiMeasure_of_orthogonal` directly to the Gegenbauer
+family.
 -/
 
 public section
@@ -31,8 +35,8 @@ open MeasureTheory Real TauCeti
 
 namespace Polynomial
 
-/-- **Gegenbauer orthogonality** for the symmetric Jacobi measure of parameter
-`λ - 1/2`, with the squared norm of DLMF Table 18.3.1. -/
+/-- *Gegenbauer orthogonality* for the symmetric Jacobi measure of parameter
+$`\lambda - 1/2`, with the squared norm of DLMF Table 18.3.1. -/
 theorem integral_gegenbauer_mul_gegenbauer {lam : ℝ} (hlam : -1 / 2 < lam) (h0 : lam ≠ 0)
     (m n : ℕ) :
     ∫ x, (gegenbauer lam m).eval x * (gegenbauer lam n).eval x
@@ -49,7 +53,7 @@ theorem integral_gegenbauer_mul_gegenbauer {lam : ℝ} (hlam : -1 / 2 < lam) (h0
   · exact mul_zero _
 
 /-- The normalized Gegenbauer polynomials form a Hilbert basis for the weight
-`(1 - x²)^(λ - 1/2)` on `(-1, 1)`. Each vector agrees almost everywhere with the polynomial
+$`(1 - x^2)^{\lambda - 1/2}` on $`(-1, 1)`. Each vector agrees almost everywhere with the polynomial
 divided by the positive square root of its squared norm. -/
 theorem exists_hilbertBasis_gegenbauer {𝕜 : Type*} [RCLike 𝕜] {lam : ℝ} (hlam : -1 / 2 < lam)
     (h0 : lam ≠ 0) :

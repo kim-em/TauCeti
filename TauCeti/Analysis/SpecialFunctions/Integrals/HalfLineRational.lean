@@ -15,55 +15,66 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational integrals on the half-line
 
-For all real `a` and `c`,
+For all real $`a` and $`c`,
 
-`∫_{y > 0} y² / ((y² + a²) (y² + c²)) dy = π / (2 (|a| + |c|))`,
+$`\int_{y > 0} y^2 / ((y^2 + a^2) (y^2 + c^2)) dy = \pi / (2 (|a| + |c|))`,
 
-where for `a = c = 0` the integrand is not integrable and both sides are zero.
+where for $`a = c = 0` the integrand is not integrable and both sides are zero.
 
-The integrand is the product of the two functions `y / (y² + a²)` and `y / (y² + c²)`, and
+The integrand is the product of the two functions $`y / (y^2 + a^2)` and $`y / (y^2 + c^2)`, and
 integrals of this shape arise when two Lorentzian line shapes are paired on the half-line. It
-depends on `a` and `c` only through their squares, so one may take `a, c ≥ 0`. For `a ≠ c` partial
-fractions then give the antiderivative `(c arctan (y / c) - a arctan (y / a)) / (c² - a²)`, and
-for `a = c > 0` the antiderivative is `arctan (y / a) / (2 a) - y / (2 (y² + a²))`. The integrand
-is nonnegative, so integrability comes for free from the limits of these antiderivatives at
-infinity.
+depends on $`a` and $`c` only through their squares, so one may take $`a, c \ge 0`. For $`a \ne c`
+partial fractions then give the antiderivative
+$`(c \operatorname{arctan}(y / c) - a \operatorname{arctan}(y / a)) / (c^2 - a^2)`, and for
+$`a = c > 0` the antiderivative is $`\operatorname{arctan}(y / a) / (2 a) - y / (2 (y^2 + a^2))`.
+The integrand is nonnegative, so integrability comes for free from the limits of these
+antiderivatives at infinity.
 
-We also evaluate the shifted inverse-power family `∫_{t > 0} 1 / (a + t) ^ (j + 2) dt =
-1 / ((j + 1) * a ^ (j + 1))` for `0 ≤ a` and `j : ℕ`, characterizing integrability on `(0, ∞)` by
-`0 < a`, as well as its complex slit-plane extension
-`∫_{u > 0} 1 / (u + z) ^ (j + 2) du = 1 / ((j + 1) * z ^ (j + 1))` for `z ∈ Complex.slitPlane`.
+We also evaluate the shifted inverse-power family
+$`\int_{t > 0} 1 / (a + t)^{j + 2} dt = 1 / ((j + 1) a^{j + 1})` for $`0 \le a` and
+$`j : \mathbb{N}`, characterizing integrability on $`(0, \infty)` by $`0 < a`, as well as its
+complex slit-plane extension $`\int_{u > 0} 1 / (u + z)^{j + 2} du = 1 / ((j + 1) z^{j + 1})` for
+{forward_lean}`z ∈ Complex.slitPlane`.
 
-Finally, for `c > 0` and `z ≠ 0` with `c + z` in the slit plane,
-`∫_c^∞ t⁻¹ (t + z)⁻¹ dt = z⁻¹ (log (c + z) - log c)` with the principal logarithm, from the
-antiderivative `z⁻¹ (log t - log (t + z))`, which tends to `0` at `+∞`. This is the model
-integral of the Stieltjes transform of `t⁻¹`, which diverges at `0`.
+Finally, for $`c > 0` and $`z \ne 0` with $`c + z` in the slit plane,
+$`\int_c^{\infty} t^{-1} (t + z)^{-1} dt = z^{-1} (\log (c + z) - \log c)` with the principal
+logarithm, from the antiderivative $`z^{-1} (\log t - \log (t + z))`, which tends to $`0` at
+$`+\infty`. This is the model integral of the Stieltjes transform of $`t^{-1}`, which diverges at
+$`0`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mul_arctan_div`: `a arctan (y / a)` is an antiderivative of
-  `a² / (y² + a²)` for every real `a`;
-* `TauCeti.tendsto_mul_arctan_div`: `a arctan (y / a)` tends to `|a| π / 2` at infinity;
-* `TauCeti.integrableOn_sq_div_sq_add_sq_mul_sq_add_sq_iff`: `y² / ((y² + a²) (y² + c²))` is
-  integrable on `(0, ∞)` iff `a` and `c` are not both zero;
-* `TauCeti.integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq`: the value of that integral;
-* `TauCeti.integral_Ioi_inv_sq_add_sq`: `∫_{y > 0} (y² + a²)⁻¹ dy = π / (2 |a|)` for every real `a`,
-  where for `a = 0` both sides are zero by convention;
-* `TauCeti.integrableOn_Ioi_one_div_add_pow_iff` and `TauCeti.integral_Ioi_one_div_add_pow`:
-  integrability criterion and exact value of `∫_{t > 0} 1 / (a + t) ^ (j + 2) dt`;
-* `TauCeti.integrableOn_Ioi_one_div_ofReal_add_pow` and
-  `TauCeti.integral_Ioi_one_div_ofReal_add_pow`: integrability and exact value of
-  `∫_{u > 0} 1 / (u + z) ^ (j + 2) du` on `Complex.slitPlane`;
-* `TauCeti.integrableOn_Ioi_inv_mul_inv_add` and `TauCeti.integral_Ioi_inv_mul_inv_add`:
-  integrability and exact value `z⁻¹ (log (c + z) - log c)` of `∫_c^∞ t⁻¹ (t + z)⁻¹ dt` for `c > 0`
-  and `c + z ∈ Complex.slitPlane`, the value formula also for `z ≠ 0`;
-* `TauCeti.integrableOn_Ioi_one_div_mul_add` and `TauCeti.integral_Ioi_one_div_mul_add`: the real
-  case `∫_c^∞ 1 / (t (t + r)) dt = (log (c + r) - log c) / r` for `c > 0`, `c + r > 0` and
-  `r ≠ 0`.
+* {forward}`TauCeti.hasDerivAt_mul_arctan_div`: $`a \operatorname{arctan}(y / a)` is an
+  antiderivative of $`a^2 / (y^2 + a^2)` for every real $`a`;
+* {forward}`TauCeti.tendsto_mul_arctan_div`: $`a \operatorname{arctan}(y / a)` tends to
+  $`|a| \pi / 2` at infinity;
+* {forward}`TauCeti.integrableOn_sq_div_sq_add_sq_mul_sq_add_sq_iff`:
+  $`y^2 / ((y^2 + a^2) (y^2 + c^2))` is integrable on $`(0, \infty)` iff $`a` and $`c` are not both
+  zero;
+* {forward}`TauCeti.integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq`: the value of that integral;
+* {forward}`TauCeti.integral_Ioi_inv_sq_add_sq`: $`\int_{y > 0} (y^2 + a^2)^{-1} dy = \pi / (2 |a|)`
+  for every real $`a`, where for $`a = 0` both sides are zero by convention;
+* {forward}`TauCeti.integrableOn_Ioi_one_div_add_pow_iff` and
+  {forward}`TauCeti.integral_Ioi_one_div_add_pow`: integrability criterion and exact value of
+  $`\int_{t > 0} 1 / (a + t)^{j + 2} dt`;
+* {forward}`TauCeti.integrableOn_Ioi_one_div_ofReal_add_pow` and
+  {forward}`TauCeti.integral_Ioi_one_div_ofReal_add_pow`: integrability and exact value of
+  $`\int_{u > 0} 1 / (u + z)^{j + 2} du` on {name}`Complex.slitPlane`;
+* {forward}`TauCeti.integrableOn_Ioi_inv_mul_inv_add` and
+  {forward}`TauCeti.integral_Ioi_inv_mul_inv_add`: integrability and exact value
+  $`z^{-1} (\log (c + z) - \log c)` of $`\int_c^{\infty} t^{-1} (t + z)^{-1} dt` for $`c > 0` and
+  {forward_lean}`c + z ∈ Complex.slitPlane`, the value formula also for $`z \ne 0`;
+* {forward}`TauCeti.integrableOn_Ioi_one_div_mul_add` and
+  {forward}`TauCeti.integral_Ioi_one_div_mul_add`: the real case
+  $`\int_c^{\infty} 1 / (t (t + r)) dt = (\log (c + r) - \log c) / r` for $`c > 0`, $`c + r > 0` and
+  $`r \ne 0`.
 -/
 
 public section
@@ -73,8 +84,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- `a arctan (y / a)` is an antiderivative of `a² / (y² + a²)`, for every real `a`; both sides
-vanish when `a = 0`. -/
+/-- $`a \operatorname{arctan}(y / a)` is an antiderivative of $`a^2 / (y^2 + a^2)`, for every real
+{lean}`a`; both sides vanish when $`a = 0`. -/
 theorem hasDerivAt_mul_arctan_div (a y : ℝ) :
     HasDerivAt (fun y ↦ a * arctan (y / a)) (a ^ 2 / (y ^ 2 + a ^ 2)) y := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -84,7 +95,8 @@ theorem hasDerivAt_mul_arctan_div (a y : ℝ) :
   field_simp
   ring
 
-/-- For every real `a`, `a arctan (y / a)` tends to `|a| π / 2` as `y → ∞`. -/
+/-- For every real {lean}`a`, $`a \operatorname{arctan}(y / a)` tends to $`|a| \pi / 2` as
+$`y \to \infty`. -/
 theorem tendsto_mul_arctan_div (a : ℝ) :
     Tendsto (fun y ↦ a * arctan (y / a)) atTop (𝓝 (|a| * (π / 2))) := by
   have key (y : ℝ) : a * arctan (y / a) = |a| * arctan (y / |a|) := by
@@ -95,8 +107,8 @@ theorem tendsto_mul_arctan_div (a : ℝ) :
   exact ((tendsto_nhds_of_tendsto_nhdsWithin tendsto_arctan_atTop).comp
     (tendsto_id.atTop_div_const ha)).const_mul |a|
 
-/-- An antiderivative of `y² / ((y² + a²) (y² + c²))` on `[0, ∞)` vanishing at `0`, with limit
-`π / (2 (a + c))` at infinity. -/
+/-- An antiderivative of $`y^2 / ((y^2 + a^2) (y^2 + c^2))` on $`[0, \infty)` vanishing at $`0`,
+with limit $`\pi / (2 (a + c))` at infinity. -/
 private theorem exists_antiderivative {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hac : 0 < a + c) :
     ∃ G : ℝ → ℝ, ContinuousWithinAt G (Ici 0) 0 ∧
       (∀ y ∈ Ioi (0 : ℝ), HasDerivAt G (y ^ 2 / ((y ^ 2 + a ^ 2) * (y ^ 2 + c ^ 2))) y) ∧
@@ -149,8 +161,8 @@ private theorem exists_antiderivative {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) 
       field_simp
       ring
 
-/-- The function `y² / ((y² + a²) (y² + c²))` is integrable on `(0, ∞)` exactly when `a` and `c`
-are not both zero. -/
+/-- The function $`y^2 / ((y^2 + a^2) (y^2 + c^2))` is integrable on $`(0, \infty)` exactly when
+{lean}`a` and {lean}`c` are not both zero. -/
 theorem integrableOn_sq_div_sq_add_sq_mul_sq_add_sq_iff {a c : ℝ} :
     IntegrableOn (fun y : ℝ ↦ y ^ 2 / ((y ^ 2 + a ^ 2) * (y ^ 2 + c ^ 2))) (Ioi 0) ↔
       a ≠ 0 ∨ c ≠ 0 := by
@@ -167,9 +179,9 @@ theorem integrableOn_sq_div_sq_add_sq_mul_sq_add_sq_iff {a c : ℝ} :
     simp only [sq_abs] at hderiv
     exact integrableOn_Ioi_deriv_of_nonneg hcont hderiv (fun y _ ↦ by positivity) hlim
 
-/-- For all real `a` and `c`,
-`∫_{y > 0} y² / ((y² + a²) (y² + c²)) dy = π / (2 (|a| + |c|))`. When `a = c = 0` the integrand
-is not integrable and both sides are zero. -/
+/-- For all real {lean}`a` and {lean}`c`,
+$`\int_{y > 0} y^2 / ((y^2 + a^2) (y^2 + c^2)) dy = \pi / (2 (|a| + |c|))`. When $`a = c = 0` the
+integrand is not integrable and both sides are zero. -/
 theorem integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq (a c : ℝ) :
     ∫ y in Ioi 0, y ^ 2 / ((y ^ 2 + a ^ 2) * (y ^ 2 + c ^ 2)) = π / (2 * (|a| + |c|)) := by
   by_cases h : a ≠ 0 ∨ c ≠ 0
@@ -182,8 +194,8 @@ theorem integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq (a c : ℝ) :
     obtain ⟨rfl, rfl⟩ : a = 0 ∧ c = 0 := by simpa using h
     simp
 
-/-- `∫_{y > 0} (y² + a²)⁻¹ dy = π / (2 |a|)` for every real `a`. For `a = 0` the integrand `y⁻²` is
-not integrable and both sides are `0` by convention. -/
+/-- $`\int_{y > 0} (y^2 + a^2)^{-1} dy = \pi / (2 |a|)` for every real {lean}`a`. For $`a = 0` the
+integrand $`y^{-2}` is not integrable and both sides are $`0` by convention. -/
 theorem integral_Ioi_inv_sq_add_sq (a : ℝ) :
     ∫ y in Ioi 0, (y ^ 2 + a ^ 2)⁻¹ = π / (2 * |a|) := by
   have h := integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq a 0
@@ -194,8 +206,8 @@ theorem integral_Ioi_inv_sq_add_sq (a : ℝ) :
   field_simp
   simp
 
-/-- The shifted inverse power `1 / (a + t) ^ (j + 2)` is integrable on `(0, ∞)` if and only if
-`0 < a`: for `a ≤ 0` the pole `t = -a` lies in `[0, ∞)` and has order `j + 2 ≥ 2`. -/
+/-- The shifted inverse power $`1 / (a + t)^{j + 2}` is integrable on $`(0, \infty)` if and only if
+$`0 < a`: for $`a \le 0` the pole $`t = -a` lies in $`[0, \infty)` and has order $`j + 2 \ge 2`. -/
 theorem integrableOn_Ioi_one_div_add_pow_iff {a : ℝ} {j : ℕ} :
     IntegrableOn (fun t : ℝ ↦ 1 / (a + t) ^ (j + 2)) (Ioi 0) ↔ 0 < a := by
   have himg : (fun t : ℝ ↦ a + t) '' Ioi (0 : ℝ) = Ioi a := by
@@ -218,8 +230,9 @@ theorem integrableOn_Ioi_one_div_add_pow_iff {a : ℝ} {j : ℕ} :
   exact not_integrableOn_Ioi_rpow (-(j + 2 : ℝ))
     ((hrpow le_rfl).mp (h.mono_set (Ioi_subset_Ioi ha)))
 
-/-- For `0 ≤ a` and `j : ℕ`, `∫_{t > 0} 1 / (a + t) ^ (j + 2) dt = 1 / ((j + 1) * a ^ (j + 1))`
-(at `a = 0` the integrand is not integrable and both sides vanish). -/
+/-- For $`0 \le a` and $`j : \mathbb{N}`,
+$`\int_{t > 0} 1 / (a + t)^{j + 2} dt = 1 / ((j + 1) a^{j + 1})` (at $`a = 0` the integrand is not
+integrable and both sides vanish). -/
 theorem integral_Ioi_one_div_add_pow {a : ℝ} (ha : 0 ≤ a) (j : ℕ) :
     ∫ t : ℝ in Ioi 0, 1 / (a + t) ^ (j + 2) = 1 / ((j + 1 : ℝ) * a ^ (j + 1)) := by
   rcases ha.eq_or_lt with rfl | ha'
@@ -241,15 +254,15 @@ theorem integral_Ioi_one_div_add_pow {a : ℝ} (ha : 0 ≤ a) (j : ℕ) :
     push_cast
     field_simp [ha'.ne']
 
-/-- For `z ∈ Complex.slitPlane` and `j : ℕ`, `u ↦ 1 / (u + z) ^ (j + 2)` is integrable on
-`(0, ∞)`. -/
+/-- For {lean}`z ∈ Complex.slitPlane` and $`j : \mathbb{N}`, $`u \mapsto 1 / (u + z)^{j + 2}` is
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_Ioi_one_div_ofReal_add_pow {z : ℂ} (hz : z ∈ Complex.slitPlane) (j : ℕ) :
     IntegrableOn (fun u : ℝ ↦ 1 / ((u : ℂ) + z) ^ (j + 2)) (Ioi 0) :=
   integrableOn_div_ofReal_add_pow_of_norm_le aestronglyMeasurable_const (M := (1 : ℝ))
     (Eventually.of_forall fun _ ↦ by norm_num) hz (by omega)
 
-/-- For `z ∈ Complex.slitPlane` and `j : ℕ`,
-`∫_{u > 0} 1 / (u + z) ^ (j + 2) du = 1 / ((j + 1) * z ^ (j + 1))`. -/
+/-- For {lean}`z ∈ Complex.slitPlane` and $`j : \mathbb{N}`,
+$`\int_{u > 0} 1 / (u + z)^{j + 2} du = 1 / ((j + 1) z^{j + 1})`. -/
 theorem integral_Ioi_one_div_ofReal_add_pow {z : ℂ} (hz : z ∈ Complex.slitPlane) (j : ℕ) :
     ∫ u in Ioi (0 : ℝ), 1 / ((u : ℂ) + z) ^ (j + 2) =
       1 / (((j + 1 : ℕ) : ℂ) * z ^ (j + 1)) := by
@@ -277,25 +290,26 @@ theorem integral_Ioi_one_div_ofReal_add_pow {z : ℂ} (hz : z ∈ Complex.slitPl
     (integrableOn_Ioi_one_div_ofReal_add_pow hz j) htend
   simpa [F, div_eq_mul_inv, mul_comm] using h
 
-/-- For `t ≥ c`, `t + z` is the translate of `c + z` by `t - c ≥ 0`. -/
+/-- For $`t \ge c`, $`t + z` is the translate of $`c + z` by $`t - c \ge 0`. -/
 private theorem ofReal_sub_add_ofReal_add (t c : ℝ) (z : ℂ) :
     ((t - c : ℝ) : ℂ) + ((c : ℂ) + z) = (t : ℂ) + z := by
   push_cast
   ring
 
-/-- For real `c + r > 0`, the complex number `c + r` lies in the slit plane. -/
+/-- For real $`c + r > 0`, the complex number $`c + r` lies in the slit plane. -/
 private theorem ofReal_add_ofReal_mem_slitPlane {c r : ℝ} (hcr : 0 < c + r) :
     (c : ℂ) + (r : ℂ) ∈ Complex.slitPlane := by
   rw [← Complex.ofReal_add]
   exact Complex.ofReal_mem_slitPlane.mpr hcr
 
-/-- The real kernel `1 / (t (t + r))`, cast to `ℂ`, is `t⁻¹ (t + r)⁻¹`. -/
+/-- The real kernel $`1 / (t(t + r))`, cast to $`\mathbb{C}`, is $`t^{-1} (t + r)^{-1}`. -/
 private theorem ofReal_one_div_mul_add (t r : ℝ) :
     ((1 / (t * (t + r)) : ℝ) : ℂ) = (t : ℂ)⁻¹ * ((t : ℂ) + (r : ℂ))⁻¹ := by
   push_cast
   rw [one_div, mul_inv]
 
-/-- For `c > 0` and `c + z` in the slit plane, `t ↦ t⁻¹ (t + z)⁻¹` is integrable on `(c, ∞)`. -/
+/-- For $`c > 0` and $`c + z` in the slit plane, $`t \mapsto t^{-1} (t + z)^{-1}` is integrable on
+$`(c, \infty)`. -/
 theorem integrableOn_Ioi_inv_mul_inv_add {c : ℝ} (hc : 0 < c) {z : ℂ}
     (hz : (c : ℂ) + z ∈ Complex.slitPlane) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ)⁻¹ * ((t : ℂ) + z)⁻¹) (Ioi c) := by
@@ -319,8 +333,9 @@ theorem integrableOn_Ioi_inv_mul_inv_add {c : ℝ} (hc : 0 < c) {z : ℂ}
           exact hinv.trans (by gcongr)
       _ = C * (c + 1) * (t ^ 2)⁻¹ := by rw [sq, mul_inv]; ring
 
-/-- **The Stieltjes transform of `t⁻¹` on `(c, ∞)`.** For `c > 0` and `z ≠ 0` with `c + z` in
-the slit plane, `∫_c^∞ t⁻¹ (t + z)⁻¹ dt = z⁻¹ (log (c + z) - log c)`, with the principal
+/-- *The Stieltjes transform of $`t^{-1}` on $`(c, \infty)`.* For $`c > 0` and $`z \ne 0` with
+$`c + z` in the slit plane,
+$`\int_c^{\infty} t^{-1} (t + z)^{-1} dt = z^{-1} (\log (c + z) - \log c)`, with the principal
 logarithm. -/
 theorem integral_Ioi_inv_mul_inv_add {c : ℝ} (hc : 0 < c) {z : ℂ}
     (hz : (c : ℂ) + z ∈ Complex.slitPlane) (hz0 : z ≠ 0) :
@@ -353,15 +368,15 @@ theorem integral_Ioi_inv_mul_inv_add {c : ℝ} (hc : 0 < c) {z : ℂ}
     hlim]
   ring
 
-/-- For `c > 0` and `c + r > 0`, `t ↦ 1 / (t (t + r))` is integrable on `(c, ∞)`. -/
+/-- For $`c > 0` and $`c + r > 0`, $`t \mapsto 1 / (t (t + r))` is integrable on $`(c, \infty)`. -/
 theorem integrableOn_Ioi_one_div_mul_add {c r : ℝ} (hc : 0 < c) (hcr : 0 < c + r) :
     IntegrableOn (fun t : ℝ ↦ 1 / (t * (t + r))) (Ioi c) := by
   refine (integrableOn_Ioi_inv_mul_inv_add hc (ofReal_add_ofReal_mem_slitPlane hcr)).re.congr_fun
     (fun t _ ↦ ?_) measurableSet_Ioi
   simp only [← ofReal_one_div_mul_add, RCLike.re_to_complex, Complex.ofReal_re]
 
-/-- The real case of `TauCeti.integral_Ioi_inv_mul_inv_add`: for `c > 0`, `c + r > 0` and
-`r ≠ 0`, `∫_c^∞ 1 / (t (t + r)) dt = (log (c + r) - log c) / r`. -/
+/-- The real case of {name}`TauCeti.integral_Ioi_inv_mul_inv_add`: for $`c > 0`, $`c + r > 0` and
+$`r \ne 0`, $`\int_c^{\infty} 1 / (t (t + r)) dt = (\log (c + r) - \log c) / r`. -/
 theorem integral_Ioi_one_div_mul_add {c r : ℝ} (hc : 0 < c) (hcr : 0 < c + r) (hr : r ≠ 0) :
     ∫ t in Ioi c, 1 / (t * (t + r)) = (Real.log (c + r) - Real.log c) / r := by
   have h := integral_Ioi_inv_mul_inv_add hc (ofReal_add_ofReal_mem_slitPlane hcr)

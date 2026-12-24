@@ -10,40 +10,47 @@ public import TauCeti.Analysis.SpecialFunctions.Heun.Confluent
 public import TauCeti.Analysis.SpecialFunctions.Heun.LocalSolution
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The confluent Heun local solution as a limit of local Heun functions
 
-When the singular point `a` of Heun's equation tends to `∞` with
-`ε_H = −εa + o(a)`, `(αβ)_H = −αa + o(a)` and `q_H = −qa + o(a)`, while `γ` and `δ` stay fixed,
-Heun's equation tends to the confluent Heun equation (DLMF 31.12.1) with parameters
-`ε, α, q, γ, δ`. This file proves that the local solutions follow: the local Heun functions
-`Hl(aₙ, qₙ; αₙ, βₙ, γ, δ; ·)` tend to `TauCeti.confluentHeunLocal ε α q γ δ` locally uniformly on
-the unit disc.
+When the singular point $`a` of Heun's equation tends to $`\infty` with
+$`\varepsilon_H = -\varepsilon a + o(a)`, $`(\alpha\beta)_H = -\alpha a + o(a)` and
+$`q_H = -qa + o(a)`, while $`\gamma` and $`\delta` stay fixed, Heun's equation tends to the
+confluent Heun equation (DLMF 31.12.1) with parameters $`\varepsilon, \alpha, q, \gamma, \delta`.
+This file proves that the local solutions follow: the local Heun functions
+$`\operatorname{Hl}(a_n, q_n; \alpha_n, \beta_n, \gamma, \delta; \cdot)` tend to
+{forward_lean}`TauCeti.confluentHeunLocal ε α q γ δ` locally uniformly on the unit disc.
 
 ## Main results
 
-* `TauCeti.tendstoLocallyUniformlyOn_heunLocal_confluent`: the confluence limit.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_heunLocal_confluent`: the confluence limit.
 
 ## Implementation notes
 
-Dividing the recurrence `Rⱼ cⱼ₊₁ = (Qⱼ + q) cⱼ − Pⱼ cⱼ₋₁` of the coefficients of `Hl` by `a`
-writes the coefficients as a fixed recursion in the four parameters `s = 1/a`, `ε_H/a`,
-`(αβ)_H/a`, `q_H/a`, with denominators `(j + 2)(j + 1 + γ)` independent of them; at the
-parameters `(0, −ε, −α, −q)` this recursion is that of the confluent coefficients. So the
-coefficients converge one by one. For `‖s‖ ≤ σ` and the other three parameters bounded, the ratio
-`‖cⱼ₊₂‖ / max ‖cⱼ₊₁‖ ‖cⱼ‖` is at most `1 + 3σ` for all large `j`, uniformly; this gives a
-geometric majorant `M (1 + 3σ)ʲ` uniform eventually along `l`. Dominated convergence for series
-gives convergence of the sums along `l ×ˢ 𝓝 x` for each `x` in the unit disc; continuity of
-`confluentHeunLocal` turns this into locally uniform convergence on the open disc. Junk values
-need no care: where `γ` is a nonpositive integer both recursions divide by the same zero.
+Dividing the recurrence $`R_j c_{j+1} = (Q_j + q) c_j - P_j c_{j-1}` of the coefficients of
+$`\operatorname{Hl}` by $`a` writes the coefficients as a fixed recursion in the four parameters
+$`s = 1/a`, $`\varepsilon_H/a`, $`(\alpha\beta)_H/a`, $`q_H/a`, with denominators
+$`(j + 2)(j + 1 + \gamma)` independent of them; at the parameters $`(0, -\varepsilon, -\alpha, -q)`
+this recursion is that of the confluent coefficients. So the coefficients converge one by one. For
+$`\|s\| \le \sigma` and the other three parameters bounded, the ratio
+$`\|c_{j+2}\| / \max \|c_{j+1}\| \|c_j\|` is at most $`1 + 3\sigma` for all large $`j`, uniformly;
+this gives a geometric majorant $`M (1 + 3\sigma)^j` uniform eventually along $`l`. Dominated
+convergence for series gives convergence of the sums along the product filter
+$`l \times \mathcal{N}(x)` for each $`x` in the unit disc; continuity of
+{forward_lean (ns := TauCeti)}`confluentHeunLocal` turns this into locally uniform convergence on
+the open disc. Junk values need no care: where $`\gamma` is a nonpositive integer both recursions
+divide by the same zero.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A,
   §2.7, (2.7.1)–(2.7.3), pp. 27–28.
-* G. Kristensson, *Second Order Differential Equations*, Springer, 2010, §8.5, p. 158.
-* *NIST Digital Library of Mathematical Functions*, §31.12.
+* G. Kristensson, _Second Order Differential Equations_, Springer, 2010, §8.5, p. 158.
+* _NIST Digital Library of Mathematical Functions_, §31.12.
 -/
 
 public section
@@ -53,10 +60,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The coefficients of the local Heun function divided through by `a`, as a recursion in
-`s = 1/a`, `e = ε_H/a`, `m = (αβ)_H/a` and `p = q_H/a`: `c₀ = 1`, `c₁ = p/γ` and
-`c_{j+2} = (((j + 1)((j + γ)(s + 1) + δ + e) + p) c_{j+1}
-  − (j² s + j(e − (1 − γ − δ)s) + m) cⱼ) / ((j + 2)(j + 1 + γ))`. -/
+/-- The coefficients of the local Heun function divided through by $`a`, as a recursion in
+$`s = 1/a`, $`e = \varepsilon_H/a`, $`m = (\alpha\beta)_H/a` and $`p = q_H/a`: $`c_0 = 1`,
+$`c_1 = p/\gamma` and
+$`c_{j+2} = (((j + 1)((j + \gamma)(s + 1) + \delta + e) + p) c_{j+1} - (j^2 s + j(e - (1 - \gamma - \delta)s) + m) c_j) / ((j + 2)(j + 1 + \gamma))`.
+-/
 private noncomputable def confluenceCoeff (s e m p γ δ : ℂ) : ℕ → ℂ
   | 0 => 1
   | 1 => p / γ
@@ -65,7 +73,7 @@ private noncomputable def confluenceCoeff (s e m p γ δ : ℂ) : ℕ → ℂ
         - ((j : ℂ) ^ 2 * s + j * (e - (1 - γ - δ) * s) + m) * confluenceCoeff s e m p γ δ j) /
         (((j : ℂ) + 2) * ((j : ℂ) + 1 + γ))
 
-/-- The defining recursion of `confluenceCoeff`. -/
+/-- The defining recursion of {name}`confluenceCoeff`. -/
 private theorem confluenceCoeff_add_two (s e m p γ δ : ℂ) (j : ℕ) :
     confluenceCoeff s e m p γ δ (j + 2) =
       ((((j : ℂ) + 1) * (((j : ℂ) + γ) * (s + 1) + δ + e) + p) * confluenceCoeff s e m p γ δ (j + 1)
@@ -73,8 +81,9 @@ private theorem confluenceCoeff_add_two (s e m p γ δ : ℂ) (j : ℕ) :
         (((j : ℂ) + 2) * ((j : ℂ) + 1 + γ)) :=
   (rfl)
 
-/-- For `a ≠ 0`, the coefficients of `Hl(a, q; α, β, γ, δ; ·)` are `confluenceCoeff` at
-`(1/a, ε/a, αβ/a, q/a)`. -/
+/-- For $`a \ne 0`, the coefficients of
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)` are {name}`confluenceCoeff` at
+$`(1/a, \varepsilon/a, \alpha\beta/a, q/a)`. -/
 private theorem heunLocalCoeff_eq_confluenceCoeff {a q α β γ δ : ℂ} (ha : a ≠ 0) :
     ∀ j, heunLocalCoeff a q α β γ δ j =
       confluenceCoeff a⁻¹ (heunEps α β γ δ / a) (α * β / a) (q / a) γ δ j
@@ -92,8 +101,8 @@ private theorem heunLocalCoeff_eq_confluenceCoeff {a q α β γ δ : ℂ} (ha : 
     push_cast
     ring
 
-/-- The coefficients of the confluent local solution are `confluenceCoeff` at
-`(0, −ε, −α, −q)`. -/
+/-- The coefficients of the confluent local solution are {name}`confluenceCoeff` at
+$`(0, -\varepsilon, -\alpha, -q)`. -/
 private theorem confluentHeunLocalCoeff_eq_confluenceCoeff (ε α q γ δ : ℂ) :
     ∀ j, confluentHeunLocalCoeff ε α q γ δ j = confluenceCoeff 0 (-ε) (-α) (-q) γ δ j
   | 0 => by rw [confluentHeunLocalCoeff_zero]; rfl
@@ -105,7 +114,8 @@ private theorem confluentHeunLocalCoeff_eq_confluenceCoeff (ε α q γ δ : ℂ)
     congr 1
     ring
 
-/-- Each coefficient `confluenceCoeff s e m p γ δ j` is continuous in `(s, e, m, p)`. -/
+/-- Each coefficient {lean}`fun (s e m p : ℂ) (j : ℕ) ↦ confluenceCoeff s e m p γ δ j` is continuous
+in $`(s, e, m, p)`. -/
 private theorem tendsto_confluenceCoeff {ι : Type*} {l : Filter ι} {s e m p : ι → ℂ}
     {s₀ e₀ m₀ p₀ : ℂ} (hs : Tendsto s l (𝓝 s₀)) (he : Tendsto e l (𝓝 e₀))
     (hm : Tendsto m l (𝓝 m₀)) (hp : Tendsto p l (𝓝 p₀)) (γ δ : ℂ) :
@@ -123,10 +133,10 @@ private theorem tendsto_confluenceCoeff {ι : Type*} {l : Filter ι} {s e m p : 
     · exact ((tendsto_const_nhds.mul hs).add
         (tendsto_const_nhds.mul (he.sub (tendsto_const_nhds.mul hs)))).add hm
 
-/-- The numerators of the ratio bound for `confluenceCoeff`: with `‖s‖ ≤ σ ≤ 1`,
-`‖e‖, ‖m‖, ‖p‖ ≤ L` and `K ≤ σT`, the two remainders `X`, `Y` of
-`c_{j+2} = ((j + 1)(s + 1)/(j + 2) + X/D) c_{j+1} − (s + Y/D) cⱼ` satisfy
-`‖X‖ + ‖Y‖ ≤ (j + 2) σT`. -/
+/-- The numerators of the ratio bound for {name}`confluenceCoeff`: with $`\|s\| \le \sigma \le 1`,
+$`\|e\|, \|m\|, \|p\| \le L` and $`K \le \sigma T`, the two remainders $`X`, $`Y` of
+$`c_{j+2} = ((j + 1)(s + 1)/(j + 2) + X/D) c_{j+1} - (s + Y/D) c_j` satisfy
+$`\|X\| + \|Y\| \le (j + 2) \sigma T`. -/
 private theorem norm_add_norm_le_confluence {s e m p γ δ : ℂ} {σ L T : ℝ} (hσ1 : σ ≤ 1)
     (hs : ‖s‖ ≤ σ) (he : ‖e‖ ≤ L) (hm : ‖m‖ ≤ L) (hp : ‖p‖ ≤ L) (j : ℕ)
     (hj : 2 + ‖δ‖ + 4 * L + ‖3 + γ‖ + ‖1 + γ‖ + ‖1 - γ - δ‖ ≤ σ * T) :
@@ -163,8 +173,9 @@ private theorem norm_add_norm_le_confluence {s e m p γ δ : ℂ} {σ L T : ℝ}
       (norm_nonneg (1 - γ - δ))]
   nlinarith [norm_nonneg δ, (norm_nonneg e).trans he]
 
-/-- The ratio bound for `confluenceCoeff`: if `‖s‖ ≤ σ ≤ 1`, `‖e‖, ‖m‖, ‖p‖ ≤ L` and `‖j + 1 + γ‖`
-is large compared with `1/σ`, then `‖c_{j+2}‖ ≤ (1 + 3σ) max ‖c_{j+1}‖ ‖cⱼ‖`. -/
+/-- The ratio bound for {name}`confluenceCoeff`: if $`\|s\| \le \sigma \le 1`,
+$`\|e\|, \|m\|, \|p\| \le L` and $`\|j + 1 + \gamma\|` is large compared with $`1/\sigma`, then
+$`\|c_{j+2}\| \le (1 + 3\sigma) \max \|c_{j+1}\| \|c_j\|`. -/
 private theorem norm_confluenceCoeff_add_two_le {s e m p γ δ : ℂ} {σ L : ℝ} (hσ1 : σ ≤ 1)
     (hs : ‖s‖ ≤ σ) (he : ‖e‖ ≤ L) (hm : ‖m‖ ≤ L) (hp : ‖p‖ ≤ L) {j : ℕ}
     (hj : 2 + ‖δ‖ + 4 * L + ‖3 + γ‖ + ‖1 + γ‖ + ‖1 - γ - δ‖ ≤ σ * ‖(j : ℂ) + 1 + γ‖) :
@@ -207,9 +218,9 @@ private theorem norm_confluenceCoeff_add_two_le {s e m p γ δ : ℂ} {σ L : �
   refine mul_le_mul_of_nonneg_right ?_ (le_max_of_le_left (norm_nonneg _))
   linarith [norm_add_le (((j : ℂ) + 1) * (s + 1) / ((j : ℂ) + 2)) (X / D), norm_add_le s (Y / D)]
 
-/-- The geometric majorant for `confluenceCoeff`: under the bounds of
-`norm_confluenceCoeff_add_two_le` for all `j ≥ J`, if `‖cₖ‖ ≤ M` for `k ≤ J + 1` then
-`‖cⱼ‖ ≤ M (1 + 3σ)ʲ` for all `j`. -/
+/-- The geometric majorant for {name}`confluenceCoeff`: under the bounds of
+{name}`norm_confluenceCoeff_add_two_le` for all $`j \ge J`, if $`\|c_k\| \le M` for $`k \le J + 1`
+then $`\|c_j\| \le M (1 + 3\sigma)^j` for all {lean}`j`. -/
 private theorem norm_confluenceCoeff_le {s e m p γ δ : ℂ} {σ L M : ℝ} (hσ1 : σ ≤ 1)
     (hs : ‖s‖ ≤ σ) (he : ‖e‖ ≤ L) (hm : ‖m‖ ≤ L) (hp : ‖p‖ ≤ L) {J : ℕ}
     (hJ : ∀ j, J ≤ j →
@@ -232,9 +243,9 @@ private theorem norm_confluenceCoeff_le {s e m p γ δ : ℂ} {σ L M : ℝ} (h�
             (mul_le_mul_of_nonneg_left (max_le h1 h0) (by linarith))
       _ = M * (1 + 3 * σ) ^ (j + 2) := by ring
 
-/-- A geometric majorant for `confluenceCoeff`, uniform near parameters `(0, e₀, m₀, p₀)`: for
-`0 < r < 1` there are `M ≥ 0` and `ρ ≥ 0` with `ρr < 1` such that eventually along `l`,
-`‖cⱼ‖ ≤ M ρʲ` for all `j`. -/
+/-- A geometric majorant for {name}`confluenceCoeff`, uniform near parameters $`(0, e_0, m_0, p_0)`:
+for $`0 < r < 1` there are $`M \ge 0` and $`\rho \ge 0` with $`\rho r < 1` such that eventually
+along {lean}`l`, $`\|c_j\| \le M \rho^j` for all $`j`. -/
 private theorem exists_majorant_confluenceCoeff {ι : Type*} {l : Filter ι} {s e m p : ι → ℂ}
     {e₀ m₀ p₀ : ℂ} (hs : Tendsto s l (𝓝 0)) (he : Tendsto e l (𝓝 e₀))
     (hm : Tendsto m l (𝓝 m₀)) (hp : Tendsto p l (𝓝 p₀)) (γ δ : ℂ) {r : ℝ} (hr0 : 0 < r)
@@ -276,10 +287,11 @@ private theorem exists_majorant_confluenceCoeff {ι : Type*} {l : Filter ι} {s 
     exact norm_confluenceCoeff_le (min_le_left _ _) h1.le h2.le h3.le h4.le hJ fun k hk ↦
       (h5 k (Finset.mem_range.2 (by omega))).le.trans (hM k hk)
 
-/-- **The confluence limit** (Ronveaux Part A, §2.7, (2.7.1)–(2.7.3)). Let `‖aₙ‖ → ∞` with
-`εₙ/aₙ → −ε`, `αₙβₙ/aₙ → −α` and `qₙ/aₙ → −q`, where `εₙ = αₙ + βₙ + 1 − γ − δ`, along any
-filter. Then `Hl(aₙ, qₙ; αₙ, βₙ, γ, δ; ·)` tends to the confluent local solution
-`confluentHeunLocal ε α q γ δ` locally uniformly on the unit disc. -/
+/-- *The confluence limit* (Ronveaux Part A, §2.7, (2.7.1)–(2.7.3)). Let $`\|a_n\| \to \infty` with
+$`\varepsilon_n/a_n \to -\varepsilon`, $`\alpha_n\beta_n/a_n \to -\alpha` and $`q_n/a_n \to -q`,
+where $`\varepsilon_n = \alpha_n + \beta_n + 1 - \gamma - \delta`, along any filter. Then
+$`\operatorname{Hl}(a_n, q_n; \alpha_n, \beta_n, \gamma, \delta; \cdot)` tends to the confluent
+local solution {lean}`confluentHeunLocal ε α q γ δ` locally uniformly on the unit disc. -/
 theorem tendstoLocallyUniformlyOn_heunLocal_confluent {ι : Type*} {l : Filter ι}
     {ε α q γ δ : ℂ} {aₙ qₙ αₙ βₙ : ι → ℂ} (ha : Tendsto (fun n ↦ ‖aₙ n‖) l atTop)
     (hε : Tendsto (fun n ↦ heunEps (αₙ n) (βₙ n) γ δ / aₙ n) l (𝓝 (-ε)))

@@ -13,45 +13,53 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Analysis.ODE.Gronwall.Uniqueness
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex.Increment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Jacobi function
 
-The Jacobi equation `L u = -(λ² + ρ²) u` on `t > 0`, with
-`L u = u'' + ((2α + 1) coth t + (2β + 1) tanh t) u'` and `ρ = α + β + 1`, has a regular singular
-point at `t = 0` with indicial exponents `0` and `-2α`. The Jacobi function `φ_λ^{(α,β)}` is the
-solution of exponent `0`, with `φ_λ(0) = 1`; a second solution behaves like `t^{-2α}`, or like
-`log t` when `α = 0`. For `Re α ≥ 0` that second solution has no limit at `0`, so a solution that
-is continuous at `0` is a multiple of `φ_λ` (`Complex.eq_mul_jacobiFunction_of_jacobiOperator`),
-and it is `φ_λ` itself when its value at `0` is `1` (`Complex.eq_jacobiFunction_of_jacobiOperator`).
-This is how the radial eigenfunctions of the Laplace–Beltrami operator of a rank-one symmetric space
-that are regular at the origin are identified with Jacobi functions.
+The Jacobi equation $`L u = -(\lambda^2 + \rho^2) u` on $`t > 0`, with
+$`L u = u'' + ((2\alpha + 1) \coth t + (2\beta + 1) \tanh t) u'` and $`\rho = \alpha + \beta + 1`,
+has a regular singular point at $`t = 0` with indicial exponents $`0` and $`-2\alpha`. The Jacobi
+function $`\varphi_\lambda^{(\alpha,\beta)}` is the solution of exponent $`0`, with
+$`\varphi_\lambda(0) = 1`; a second solution behaves like $`t^{-2\alpha}`, or like $`\log t` when
+$`\alpha = 0`. For $`\operatorname{Re} \alpha \ge 0` that second solution has no limit at $`0`, so a
+solution that is continuous at $`0` is a multiple of $`\varphi_\lambda`
+({forward}`Complex.eq_mul_jacobiFunction_of_jacobiOperator`), and it is $`\varphi_\lambda` itself
+when its value at $`0` is $`1` ({forward}`Complex.eq_jacobiFunction_of_jacobiOperator`). This is how
+the radial eigenfunctions of the Laplace–Beltrami operator of a rank-one symmetric space that are
+regular at the origin are identified with Jacobi functions.
 
 ## Main results
 
-* `Complex.eq_mul_jacobiFunction_of_jacobiOperator`: for `Re α ≥ 0`, a solution of the Jacobi
-  equation on `(0, ∞)` that is continuous at `0` within `[0, ∞)` is `u(0) φ_λ` on `[0, ∞)`.
-* `Complex.eq_jacobiFunction_of_jacobiOperator`: such a solution with `u(0) = 1` is `φ_λ`.
+* {forward}`Complex.eq_mul_jacobiFunction_of_jacobiOperator`: for $`\operatorname{Re} \alpha \ge 0`,
+  a solution of the Jacobi equation on $`(0, \infty)` that is continuous at $`0` within
+  $`[0, \infty)` is $`u(0) \varphi_\lambda` on $`[0, \infty)`.
+* {forward}`Complex.eq_jacobiFunction_of_jacobiOperator`: such a solution with $`u(0) = 1` is
+  $`\varphi_\lambda`.
 
 ## Implementation notes
 
-The proof uses no local series solutions at `0`. With the weight
-`D(t) = sinh^{2α+1} t cosh^{2β+1} t`, Abel's identity makes the Wronskian `D (w φ' - w' φ)` of
-two solutions a constant `C`. If `w` tends to `0` at `0`, then near `0`, where `φ ≠ 0`, the
-quotient `w/φ` tends to `0` and has derivative `-C/(D φ²) = -C t^{-2α-1}(1 + o(1))`. For a fixed
-`q ∈ (0, 1)`, an antiderivative of `t^{-2α-1}` increases by `κ t^{-2α}` over `[q t, t]`, with
-`κ ≠ 0`, so the increment of `w/φ` over `[q t, t]` has norm at least about `|C| |κ| t^{-2 Re α}`,
-which is at least about `|C| |κ|` when `Re α ≥ 0`. Since the increment tends to `0`, `C = 0`
-(`Complex.eq_zero_of_hasDerivAt_cpow_mul`).
-Then `w/φ` is constant near `0`, hence `0`, and `w` vanishes together with its derivative at a
-point of `(0, ∞)`, so `w ≡ 0` by uniqueness for linear differential systems
-(`IsOpen.eqOn_of_hasDerivAt_clm_apply`).
+The proof uses no local series solutions at $`0`. With the weight
+$`D(t) = \sinh^{2\alpha+1} t \cosh^{2\beta+1} t`, Abel's identity makes the Wronskian
+$`D (w \varphi' - w' \varphi)` of two solutions a constant $`C`. If $`w` tends to $`0` at $`0`, then
+near $`0`, where $`\varphi \ne 0`, the quotient $`w/\varphi` tends to $`0` and has derivative
+$`-C/(D \varphi^2) = -C t^{-2\alpha-1}(1 + o(1))`. For a fixed $`q \in (0, 1)`, an antiderivative of
+$`t^{-2\alpha-1}` increases by $`\kappa t^{-2\alpha}` over $`[q t, t]`, with $`\kappa \ne 0`, so the
+increment of $`w/\varphi` over $`[q t, t]` has norm at least about
+$`|C| |\kappa| t^{-2 \operatorname{Re} \alpha}`, which is at least about $`|C| |\kappa|` when
+$`\operatorname{Re} \alpha \ge 0`. Since the increment tends to $`0`, $`C = 0`
+({name}`Complex.eq_zero_of_hasDerivAt_cpow_mul`). Then $`w/\varphi` is constant near $`0`, hence
+$`0`, and $`w` vanishes together with its derivative at a point of $`(0, \infty)`, so $`w \equiv 0`
+by uniqueness for linear differential systems ({name}`IsOpen.eqOn_of_hasDerivAt_clm_apply`).
 
 ## References
 
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   §11.4.1.
 * G. Heckman and H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric
   Spaces*, Part II, Lecture 8, Example 8.1.
@@ -63,16 +71,17 @@ open Filter Set Topology
 
 namespace Complex
 
-/-- The first-order coefficient `(2α + 1) coth s + (2β + 1) tanh s` of the Jacobi operator. -/
+/-- The first-order coefficient $`(2\alpha + 1) \coth s + (2\beta + 1) \tanh s` of the Jacobi
+operator. -/
 private noncomputable def jacobiCoeff (α β : ℂ) (s : ℝ) : ℂ :=
   (2 * α + 1) * Real.coth s + (2 * β + 1) * Real.tanh s
 
-/-- The weight `sinh^{2α+1} s cosh^{2β+1} s` of Abel's identity for the Jacobi equation, written
-as an exponential so that it has no zeros. -/
+/-- The weight $`\sinh^{2\alpha+1} s \cosh^{2\beta+1} s` of Abel's identity for the Jacobi equation,
+written as an exponential so that it has no zeros. -/
 private noncomputable def jacobiWronskianWeight (α β : ℂ) (s : ℝ) : ℂ :=
   exp ((2 * α + 1) * Real.log (Real.sinh s) + (2 * β + 1) * Real.log (Real.cosh s))
 
-/-- The weight `D` has no zeros. -/
+/-- The weight $`D` has no zeros. -/
 private theorem jacobiWronskianWeight_ne_zero (α β : ℂ) (s : ℝ) : jacobiWronskianWeight α β s ≠ 0 :=
   exp_ne_zero _
 
@@ -83,7 +92,8 @@ private theorem continuousOn_jacobiCoeff (α β : ℂ) : ContinuousOn (jacobiCoe
   unfold jacobiCoeff
   fun_prop (disch := assumption)
 
-/-- The weight `D` satisfies `D' = D · ((2α + 1) coth s + (2β + 1) tanh s)` on `s > 0`. -/
+/-- The weight $`D` satisfies $`D' = D \cdot ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s)` on
+$`s > 0`. -/
 private theorem hasDerivAt_jacobiWronskianWeight (α β : ℂ) {s : ℝ} (hs : 0 < s) :
     HasDerivAt (jacobiWronskianWeight α β)
       (jacobiWronskianWeight α β s * jacobiCoeff α β s) s := by
@@ -95,8 +105,9 @@ private theorem hasDerivAt_jacobiWronskianWeight (α β : ℂ) {s : ℝ} (hs : 0
   push_cast [Pi.add_apply]
   ring
 
-/-- **Abel's identity** for the Jacobi equation: the Wronskian `D (w v' - w' v)` of two solutions
-`w`, `v` of `f'' = μ f - ((2α + 1) coth s + (2β + 1) tanh s) f'` has derivative `0` at `s > 0`. -/
+/-- *Abel's identity* for the Jacobi equation: the Wronskian $`D (w v' - w' v)` of two solutions
+{lean}`w`, {lean}`v` of $`f'' = \mu f - ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s) f'` has
+derivative $`0` at $`s > 0`. -/
 private theorem hasDerivAt_jacobiWronskian {α β μ : ℂ} {w w' v v' : ℝ → ℂ} {s : ℝ} (hs : 0 < s)
     (hw : HasDerivAt w (w' s) s) (hw' : HasDerivAt w' (μ * w s - jacobiCoeff α β s * w' s) s)
     (hv : HasDerivAt v (v' s) s) (hv' : HasDerivAt v' (μ * v s - jacobiCoeff α β s * v' s) s) :
@@ -105,7 +116,8 @@ private theorem hasDerivAt_jacobiWronskian {α β μ : ℂ} {w w' v v' : ℝ →
   simp only [Pi.sub_apply, Pi.mul_apply]
   ring
 
-/-- Near `0`, `D(s) s^{-(2α+1)} → 1`, since `sinh s / s → 1` and `cosh s → 1`. -/
+/-- Near $`0`, $`D(s) s^{-(2\alpha+1)} \to 1`, since $`\operatorname{sinh}(s) / s \to 1` and
+$`\operatorname{cosh}(s) \to 1`. -/
 private theorem tendsto_jacobiWronskianWeight_mul_cpow (α β : ℂ) :
     Tendsto (fun s : ℝ => jacobiWronskianWeight α β s * (s : ℂ) ^ (-(2 * α + 1))) (𝓝[>] 0)
       (𝓝 1) := by
@@ -132,13 +144,14 @@ private theorem tendsto_jacobiWronskianWeight_mul_cpow (α β : ℂ) :
   push_cast
   ring
 
-/-- The Jacobi equation as a first-order linear system for `(u, u')`. -/
+/-- The Jacobi equation as a first-order linear system for $`(u, u')`. -/
 private noncomputable def jacobiSystem (α β μ : ℂ) (s : ℝ) : ℂ × ℂ →L[ℝ] ℂ × ℂ :=
   (ContinuousLinearMap.snd ℝ ℂ ℂ).prod (μ • ContinuousLinearMap.fst ℝ ℂ ℂ) +
     jacobiCoeff α β s • (0 : ℂ × ℂ →L[ℝ] ℂ).prod (-ContinuousLinearMap.snd ℝ ℂ ℂ)
 
-/-- A solution of `w'' = μ w - ((2α + 1) coth s + (2β + 1) tanh s) w'` on `(0, ∞)` that vanishes
-together with its derivative at one point of `(0, ∞)` vanishes on `(0, ∞)`. -/
+/-- A solution of $`w'' = \mu w - ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s) w'` on
+$`(0, \infty)` that vanishes together with its derivative at one point of $`(0, \infty)` vanishes on
+$`(0, \infty)`. -/
 private theorem eq_zero_of_eq_zero_of_eq_zero {α β μ : ℂ} {w w' : ℝ → ℂ}
     (hw : ∀ s : ℝ, 0 < s → HasDerivAt w (w' s) s)
     (hw' : ∀ s : ℝ, 0 < s → HasDerivAt w' (μ * w s - jacobiCoeff α β s * w' s) s)
@@ -162,7 +175,7 @@ private theorem eq_zero_of_eq_zero_of_eq_zero {α β μ : ℂ} {w w' : ℝ → �
     (by simp [h₀, h₀']) hs
   exact congrArg Prod.fst h
 
-/-- The quotient `w / v` has derivative `-W / (D v²)`, where `W = D (w v' - w' v)`. -/
+/-- The quotient $`w / v` has derivative $`-W / (D v^2)`, where $`W = D (w v' - w' v)`. -/
 private theorem hasDerivAt_div_of_jacobiWronskian {α β : ℂ} {w w' v v' : ℝ → ℂ} {s : ℝ}
     (hw : HasDerivAt w (w' s) s) (hv : HasDerivAt v (v' s) s) (hvs : v s ≠ 0) :
     HasDerivAt (fun s => w s / v s)
@@ -173,9 +186,10 @@ private theorem hasDerivAt_div_of_jacobiWronskian {α β : ℂ} {w w' v v' : ℝ
   field_simp
   ring
 
-/-- For `Re α ≥ 0`, let `w` and `v` solve `f'' = μ f - ((2α + 1) coth s + (2β + 1) tanh s) f'` on
-`(0, ∞)`, with `v → 1` at `0+`, `v ≠ 0` on `(0, δ)` and `w / v → 0` at `0+`. Then their Wronskian
-`D (w v' - w' v)` vanishes. -/
+/-- For $`\operatorname{Re} \alpha \ge 0`, let {lean}`w` and {lean}`v` solve
+$`f'' = \mu f - ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s) f'` on $`(0, \infty)`, with
+$`v \to 1` at $`0+`, $`v \ne 0` on $`(0, \delta)` and $`w / v \to 0` at $`0+`. Then their Wronskian
+$`D (w v' - w' v)` vanishes. -/
 private theorem jacobiWronskian_eq_zero {α β μ : ℂ} (hα : 0 ≤ α.re) {w w' v v' : ℝ → ℂ}
     (hw : ∀ s : ℝ, 0 < s → HasDerivAt w (w' s) s)
     (hw' : ∀ s : ℝ, 0 < s → HasDerivAt w' (μ * w s - jacobiCoeff α β s * w' s) s)
@@ -208,9 +222,10 @@ private theorem jacobiWronskian_eq_zero {α β μ : ℂ} (hα : 0 ≤ α.re) {w 
   rw [hWC s hs.1]
   field_simp
 
-/-- The core of the uniqueness theorem. For `Re α ≥ 0`, let `w` and `v` solve
-`f'' = μ f - ((2α + 1) coth s + (2β + 1) tanh s) f'` on `(0, ∞)`, with `w → 0` and `v → 1` at
-`0+`. Then `w` vanishes on `(0, ∞)`. -/
+/-- The core of the uniqueness theorem. For $`\operatorname{Re} \alpha \ge 0`, let {lean}`w` and
+{lean}`v` solve $`f'' = \mu f - ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s) f'` on
+$`(0, \infty)`, with $`w \to 0` and $`v \to 1` at $`0+`. Then {lean}`w` vanishes on $`(0, \infty)`.
+-/
 private theorem eq_zero_of_tendsto_nhdsGT {α β μ : ℂ} (hα : 0 ≤ α.re) {w w' v v' : ℝ → ℂ}
     (hw : ∀ s : ℝ, 0 < s → HasDerivAt w (w' s) s)
     (hw' : ∀ s : ℝ, 0 < s → HasDerivAt w' (μ * w s - jacobiCoeff α β s * w' s) s)
@@ -244,8 +259,8 @@ private theorem eq_zero_of_tendsto_nhdsGT {α β μ : ℂ} (hα : 0 ≤ α.re) {
     simpa [hw₀, jacobiWronskianWeight_ne_zero, hv] using hW (δ / 2) hmid.1
   exact eq_zero_of_eq_zero_of_eq_zero hw hw' hmid.1 hw₀ hw₀' hs
 
-/-- A twice differentiable solution of the Jacobi equation at `s` has second derivative
-`μ u - ((2α + 1) coth s + (2β + 1) tanh s) u'` there. -/
+/-- A twice differentiable solution of the Jacobi equation at {lean}`s` has second derivative
+$`\mu u - ((2\alpha + 1) \coth s + (2\beta + 1) \tanh s) u'` there. -/
 private theorem hasDerivAt_deriv_of_jacobiOperator {α β μ : ℂ} {u : ℝ → ℂ} {s : ℝ}
     (hu : DifferentiableAt ℝ (deriv u) s) (heq : jacobiOperator α β u s = μ * u s) :
     HasDerivAt (deriv u) (μ * u s - jacobiCoeff α β s * deriv u s) s := by
@@ -254,9 +269,11 @@ private theorem hasDerivAt_deriv_of_jacobiOperator {α β μ : ℂ} {u : ℝ →
   rw [jacobiCoeff]
   linear_combination -heq
 
-/-- **Uniqueness of the Jacobi function**, scaled form: for `Re α ≥ 0`, a solution `u` of the Jacobi
-equation `L u = -(λ² + ρ²) u` on `(0, ∞)`, twice differentiable there and continuous at `0`
-within `[0, ∞)`, is `u(0) φ_λ` on `[0, ∞)`. -/
+/-- *Uniqueness of the Jacobi function*, scaled form: for $`\operatorname{Re} \alpha \ge 0`, a
+solution {lean}`u` of the Jacobi equation $`L u = -(\lambda^2 + \rho^2) u` on $`(0, \infty)`, twice
+differentiable there and continuous at $`0` within $`[0, \infty)`, is $`u(0) \varphi_\lambda` on
+$`[0, \infty)`.
+-/
 theorem eq_mul_jacobiFunction_of_jacobiOperator (α β lam : ℂ) (hα : 0 ≤ α.re) {u : ℝ → ℂ}
     (hu : DifferentiableOn ℝ u (Ioi 0)) (hu' : DifferentiableOn ℝ (deriv u) (Ioi 0))
     (hc : ContinuousWithinAt u (Ici 0) 0)
@@ -296,9 +313,10 @@ theorem eq_mul_jacobiFunction_of_jacobiOperator (α β lam : ℂ) (hα : 0 ≤ �
   · exact sub_eq_zero.mp (hw t ht)
   · simp only [φ, jacobiFunction_zero α β lam hα1, mul_one]
 
-/-- **Uniqueness of the Jacobi function**: for `Re α ≥ 0`, a solution `u` of the Jacobi equation
-`L u = -(λ² + ρ²) u` on `(0, ∞)`, twice differentiable there, continuous at `0` within `[0, ∞)`
-and with `u(0) = 1`, is the Jacobi function `φ_λ` on `[0, ∞)`. -/
+/-- *Uniqueness of the Jacobi function*: for $`\operatorname{Re} \alpha \ge 0`, a solution {lean}`u`
+of the Jacobi equation $`L u = -(\lambda^2 + \rho^2) u` on $`(0, \infty)`, twice differentiable
+there, continuous at $`0` within $`[0, \infty)` and with $`u(0) = 1`, is the Jacobi function
+$`\varphi_\lambda` on $`[0, \infty)`. -/
 theorem eq_jacobiFunction_of_jacobiOperator (α β lam : ℂ) (hα : 0 ≤ α.re) {u : ℝ → ℂ}
     (hu : DifferentiableOn ℝ u (Ioi 0)) (hu' : DifferentiableOn ℝ (deriv u) (Ioi 0))
     (hc : ContinuousWithinAt u (Ici 0) 0) (h0 : u 0 = 1)

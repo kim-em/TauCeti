@@ -12,40 +12,43 @@ import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic transformations of the Gauss function near the origin
 
-Kummer's quadratic transformations relate a Gauss function `F(a, b; c; z)` to a Gauss function
-of an argument of degree two in `z`. This file proves three of them as identities of germs at
-`z = 0`, for Mathlib's series `₂F₁`:
+Kummer's quadratic transformations relate a Gauss function $`F(a, b; c; z)` to a Gauss function
+of an argument of degree two in $`z`. This file proves three of them as identities of germs at
+$`z = 0`, for Mathlib's series $`{}_2F_1` ({name}`ordinaryHypergeometric`):
 
-* `F(a, b; 2b; z) = (1 − z/2)^{−a} F(a/2, a/2 + 1/2; b + 1/2; (z/(2 − z))²)` (DLMF 15.8.13);
-* `F(a, b; a + b + 1/2; 4z(1 − z)) = F(2a, 2b; a + b + 1/2; z)` (DLMF 15.8.18);
-* `F(a, 1 − a; c; z) = (1 − z)^{c−1} F(c/2 − a/2, c/2 + a/2 − 1/2; c; 4z(1 − z))` (DLMF 15.8.20).
+* $`F(a, b; 2b; z) = (1 - z/2)^{-a} F(a/2, a/2 + 1/2; b + 1/2; (z/(2 - z))^2)` (DLMF 15.8.13);
+* $`F(a, b; a + b + 1/2; 4z(1 - z)) = F(2a, 2b; a + b + 1/2; z)` (DLMF 15.8.18);
+* $`F(a, 1 - a; c; z) = (1 - z)^{c-1} F(c/2 - a/2, c/2 + a/2 - 1/2; c; 4z(1 - z))` (DLMF 15.8.20).
 
-In each identity both sides are analytic at `0`, take the value `1` there, and solve the same
-hypergeometric equation near `0`. For `w = 4z(1 − z)` this rests on `1 − w = (1 − 2z)²`, and for
-`w = (z/(2 − z))²` on `1 − w = 4(1 − z)/(2 − z)²`: the change of variable carries the equation
-of `F(·; w)` into a multiple of the equation in `z`, and the factor `(1 − z/2)^{−a}`,
-respectively `(1 − z)^{c−1}`, shifts the exponents as required. When the third parameter is not a
-nonpositive integer, a solution analytic at `0` is determined by its value there
-(`AnalyticAt.eventuallyEq_mul_ordinaryHypergeometric_of_gaussEquation`), which gives the
+In each identity both sides are analytic at $`0`, take the value $`1` there, and solve the same
+hypergeometric equation near $`0`. For $`w = 4z(1 - z)` this rests on $`1 - w = (1 - 2z)^2`, and for
+$`w = (z/(2 - z))^2` on $`1 - w = 4(1 - z)/(2 - z)^2`: the change of variable carries the equation
+of $`F(\cdot; w)` into a multiple of the equation in $`z`, and the factor $`(1 - z/2)^{-a}`,
+respectively $`(1 - z)^{c-1}`, shifts the exponents as required. When the third parameter is not a
+nonpositive integer, a solution analytic at $`0` is determined by its value there
+({name}`AnalyticAt.eventuallyEq_mul_ordinaryHypergeometric_of_gaussEquation`), which gives the
 identities. By the identity theorem, each identity then holds on every connected open set
-containing `0` on which both sides have holomorphic continuations.
+containing $`0` on which both sides have holomorphic continuations.
 
 ## Main results
 
-* `TauCeti.ordinaryHypergeometric_quadratic_15_8_13_eventuallyEq`: DLMF 15.8.13 near `0`.
-* `TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`: DLMF 15.8.18 near `0`, over
-  `ℝ` and `ℂ`.
-* `TauCeti.ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq`: DLMF 15.8.20 near `0`.
+* {forward}`TauCeti.ordinaryHypergeometric_quadratic_15_8_13_eventuallyEq`: DLMF 15.8.13 near $`0`.
+* {forward}`TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`: DLMF 15.8.18 near $`0`,
+  over $`\mathbb{R}` and $`\mathbb{C}`.
+* {forward}`TauCeti.ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq`: DLMF 15.8.20 near $`0`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.8(iii), <https://dlmf.nist.gov/15.8.iii>.
-* N. N. Lebedev, *Special Functions and Their Applications*, §9.6, pp. 250–251.
-* N. M. Temme, *Special Functions*, §5.8, pp. 122–123.
+* NIST Digital Library of Mathematical Functions, §15.8(iii), {url}`https://dlmf.nist.gov/15.8.iii`.
+* N. N. Lebedev, _Special Functions and Their Applications_, §9.6, pp. 250–251.
+* N. M. Temme, _Special Functions_, §5.8, pp. 122–123.
 -/
 
 public section
@@ -59,7 +62,7 @@ section RCLike
 
 variable {𝕂 : Type*} [RCLike 𝕂]
 
-/-- The map `z ↦ 4z(1 − z)` has derivative `4 − 8z`. -/
+/-- The map $`z \mapsto 4z(1 - z)` has derivative $`4 - 8z`. -/
 private theorem hasDerivAt_four_mul_mul_one_sub (z : 𝕂) :
     HasDerivAt (fun y : 𝕂 => 4 * y * (1 - y)) (4 - 8 * z) z := by
   have h := hasDerivAt_quadratic (0 : 𝕂) 4 (-4) z
@@ -80,9 +83,9 @@ private theorem deriv_deriv_four_mul_mul_one_sub (z : 𝕂) :
   rw [h, deriv_deriv_quadratic]
   ring
 
-/-- **A quadratic transformation of the Gauss function** (DLMF 15.8.18), near `0`: if
-`a + b + 1/2` is not a nonpositive integer, then
-`F(a, b; a + b + 1/2; 4z(1 − z)) = F(2a, 2b; a + b + 1/2; z)` for `z` near `0`. -/
+/-- *A quadratic transformation of the Gauss function* (DLMF 15.8.18), near $`0`: if
+$`a + b + 1/2` is not a nonpositive integer, then
+$`F(a, b; a + b + 1/2; 4z(1 - z)) = F(2a, 2b; a + b + 1/2; z)` for $`z` near $`0`. -/
 theorem ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq {a b : 𝕂}
     (hc : ∀ k : ℕ, (k : 𝕂) ≠ -(a + b + 1 / 2)) :
     (fun z : 𝕂 => ₂F₁ a b (a + b + 1 / 2) (4 * z * (1 - z))) =ᶠ[𝓝 0]
@@ -101,10 +104,10 @@ end RCLike
 
 open Complex
 
-/-- **A quadratic transformation of the Gauss function** (DLMF 15.8.20), near `0`: if `c` is not
-a nonpositive integer, then
-`F(a, 1 − a; c; z) = (1 − z)^{c−1} F(c/2 − a/2, c/2 + a/2 − 1/2; c; 4z(1 − z))` for `z` near
-`0`. -/
+/-- *A quadratic transformation of the Gauss function* (DLMF 15.8.20), near $`0`: if {lean}`c` is
+not a nonpositive integer, then
+$`F(a, 1 - a; c; z) = (1 - z)^{c-1} F(c/2 - a/2, c/2 + a/2 - 1/2; c; 4z(1 - z))` for $`z` near $`0`.
+-/
 theorem ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq {a c : ℂ}
     (hc : ∀ k : ℕ, (k : ℂ) ≠ -c) :
     (₂F₁ a (1 - a) c : ℂ → ℂ) =ᶠ[𝓝 0] fun z =>
@@ -132,7 +135,7 @@ theorem ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq {a c : ℂ}
   -- The equation of `F` at `w = 4z(1 − z)`, times `4 (1 − z)^{c−1}`.
   linear_combination 4 * (1 - z) ^ (c - 1 - 2) * (1 - z) ^ 2 * hF
 
-/-- The map `z ↦ (z/(2 − z))²` has derivative `4z/(2 − z)³` at `z ≠ 2`. -/
+/-- The map $`z \mapsto (z/(2 - z))^2` has derivative $`4z/(2 - z)^3` at $`z \ne 2`. -/
 private theorem hasDerivAt_div_two_sub_sq {z : ℂ} (hz : 2 - z ≠ 0) :
     HasDerivAt (fun y : ℂ => (y / (2 - y)) ^ 2) (4 * z / (2 - z) ^ 3) z := by
   have h := ((hasDerivAt_id' z).div ((hasDerivAt_id' z).const_sub 2) hz).pow 2
@@ -141,7 +144,7 @@ private theorem hasDerivAt_div_two_sub_sq {z : ℂ} (hz : 2 - z ≠ 0) :
   field_simp
   ring
 
-/-- The map `z ↦ (z/(2 − z))²` has second derivative `(8 + 8z)/(2 − z)⁴` at `z ≠ 2`. -/
+/-- The map $`z \mapsto (z/(2 - z))^2` has second derivative $`(8 + 8z)/(2 - z)^4` at $`z \ne 2`. -/
 private theorem deriv_deriv_div_two_sub_sq {z : ℂ} (hz : 2 - z ≠ 0) :
     deriv (deriv fun y : ℂ => (y / (2 - y)) ^ 2) z = (8 + 8 * z) / (2 - z) ^ 4 := by
   have hev : deriv (fun y : ℂ => (y / (2 - y)) ^ 2) =ᶠ[𝓝 z] fun y => 4 * y / (2 - y) ^ 3 := by
@@ -155,9 +158,9 @@ private theorem deriv_deriv_div_two_sub_sq {z : ℂ} (hz : 2 - z ≠ 0) :
   field_simp
   ring
 
-/-- **A quadratic transformation of the Gauss function** (DLMF 15.8.13), near `0`: if `2b` is not
+/-- *A quadratic transformation of the Gauss function* (DLMF 15.8.13), near $`0`: if $`2b` is not
 a nonpositive integer, then
-`F(a, b; 2b; z) = (1 − z/2)^{−a} F(a/2, a/2 + 1/2; b + 1/2; (z/(2 − z))²)` for `z` near `0`. -/
+$`F(a, b; 2b; z) = (1 - z/2)^{-a} F(a/2, a/2 + 1/2; b + 1/2; (z/(2 - z))^2)` for $`z` near $`0`. -/
 theorem ordinaryHypergeometric_quadratic_15_8_13_eventuallyEq {a b : ℂ}
     (hb : ∀ k : ℕ, (k : ℂ) ≠ -(2 * b)) :
     (₂F₁ a b (2 * b) : ℂ → ℂ) =ᶠ[𝓝 0] fun z =>

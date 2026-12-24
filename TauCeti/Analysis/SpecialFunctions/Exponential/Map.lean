@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Algebra
 public import TauCeti.Analysis.SpecialFunctions.Exponential
 
+set_option doc.verso true
+
 /-!
 # Naturality of the derivative of the exponential
 

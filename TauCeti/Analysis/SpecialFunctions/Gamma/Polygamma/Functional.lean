@@ -12,42 +12,49 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Digamma.Basic
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functional equations and special values of the polygamma functions
 
-For the polygamma functions `ψ⁽ⁿ⁾ = Complex.polygamma n` this file proves
+For the polygamma functions $`\psi^{(n)}` = {name}`Complex.polygamma` $`n` this file proves
 
-* the recurrence `ψ⁽ⁿ⁾(z + 1) = ψ⁽ⁿ⁾(z) + (−1)ⁿ n! z^(−n−1)` (DLMF 5.15.5);
-* the reflection formula `ψ⁽ⁿ⁾(1 − z) + (−1)ⁿ⁺¹ ψ⁽ⁿ⁾(z) = (−1)ⁿ π dⁿ/dzⁿ cot(πz)` (DLMF 5.15.6,
-  whose sign `(−1)ⁿ⁻¹` is written with the exponent `n + 1`);
-* the multiplication formula `ψ⁽ⁿ⁾(mz) = m^(−n−1) ∑_{k<m} ψ⁽ⁿ⁾(z + k/m)` for `n, m ≥ 1`
-  (DLMF 5.15.7);
-* the values `ψ⁽ⁿ⁾(1) = (−1)ⁿ⁺¹ n! ζ(n + 1)` and `ψ⁽ⁿ⁾(1/2) = (−1)ⁿ⁺¹ n! (2ⁿ⁺¹ − 1) ζ(n + 1)`
-  for `n ≥ 1` (DLMF 5.15.2–5.15.3).
+* the recurrence $`\psi^{(n)}(z + 1) = \psi^{(n)}(z) + (-1)^n n! z^{-n-1}` (DLMF 5.15.5);
+* the reflection formula
+  $`\psi^{(n)}(1 - z) + (-1)^{n+1} \psi^{(n)}(z) = (-1)^n \pi \frac{d^n}{dz^n} \cot(\pi z)` (DLMF
+  5.15.6, whose sign $`(-1)^{n-1}` is written with the exponent $`n + 1`);
+* the multiplication formula $`\psi^{(n)}(mz) = m^{-n-1} \sum_{k<m} \psi^{(n)}(z + k/m)` for
+  $`n, m \ge 1` (DLMF 5.15.7);
+* the values $`\psi^{(n)}(1) = (-1)^{n+1} n! \zeta(n + 1)` and
+  $`\psi^{(n)}(1/2) = (-1)^{n+1} n! (2^{n+1} - 1) \zeta(n + 1)` for $`n \ge 1` (DLMF 5.15.2–5.15.3).
 
-At `n = 0` the first two are Mathlib's `Complex.digamma_apply_add_one` and
-`Complex.digamma_one_sub`. The reflection formula is obtained by differentiating
-`Complex.digamma_one_sub` `n` times; the recurrence, the multiplication formula and the values
-come from the series `Complex.hasSum_polygamma`: shifting it by one term, splitting it by the
-residue of the summation index modulo `m`, and comparing it with the series of `ζ(n + 1)`.
-The value at `1/2` then follows from the multiplication formula at `m = 2`.
+At $`n = 0` the first two are Mathlib's {name}`Complex.digamma_apply_add_one` and
+{name}`Complex.digamma_one_sub`. The reflection formula is obtained by differentiating
+{name}`Complex.digamma_one_sub` $`n` times; the recurrence, the multiplication formula and the
+values come from the series {name}`Complex.hasSum_polygamma`: shifting it by one term, splitting it
+by the residue of the summation index modulo $`m`, and comparing it with the series of
+$`\zeta(n + 1)`. The value at $`1/2` then follows from the multiplication formula at $`m = 2`.
 
-The statements follow lean-DLMF (https://github.com/bjbraams/lean-DLMF), `DLMF/Gamma/Polygamma.lean`
-(`polygamma_add_one`, `polygamma_reflection`, `polygamma_multiplication`, `polygamma_one`,
-`polygamma_one_div_two`); the proofs are based on Tau Ceti's series of `ψ⁽ⁿ⁾`.
+The statements follow lean-DLMF (https://github.com/bjbraams/lean-DLMF), its polygamma file
+({forward (full := Complex.polygamma_add_one)}`polygamma_add_one`, the source's reflection lemma
+(here {forward}`Complex.polygamma_one_sub`), the source's multiplication formula (here
+{forward}`Complex.polygamma_mul_nat`),
+{name (full := Complex.polygamma_one)}`polygamma_one`, {forward}`Complex.polygamma_one_div_two`);
+the proofs are based on Tau Ceti's series of $`\psi^{(n)}`.
 
 ## Main results
 
-* `Complex.polygamma_add_one`, `Complex.polygamma_add_nat`: the recurrence, and its iterate
-  `ψ⁽ⁿ⁾(z + m) = ψ⁽ⁿ⁾(z) + (−1)ⁿ n! ∑_{k<m} (z + k)^(−n−1)`.
-* `Complex.polygamma_one_sub`: the reflection formula.
-* `Complex.polygamma_mul_nat`: the multiplication formula.
-* `Complex.polygamma_one_and_half`: the values at `1` and `1/2`.
+* {forward}`Complex.polygamma_add_one`, {forward}`Complex.polygamma_add_nat`: the recurrence, and
+  its iterate $`\psi^{(n)}(z + m) = \psi^{(n)}(z) + (-1)^n n! \sum_{k<m} (z + k)^{-n-1}`.
+* {forward}`Complex.polygamma_one_sub`: the reflection formula.
+* {forward}`Complex.polygamma_mul_nat`: the multiplication formula.
+* {forward}`Complex.polygamma_one_and_half`: the values at $`1` and $`1/2`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §5.15, equations 5.15.2–5.15.3 and
+* _NIST Digital Library of Mathematical Functions_, §5.15, equations 5.15.2–5.15.3 and
   5.15.5–5.15.7.
 -/
 
@@ -58,8 +65,8 @@ open scoped Nat Real
 
 namespace Complex
 
-/-- **Recurrence of the polygamma functions**: off the poles,
-`ψ⁽ⁿ⁾(z + 1) = ψ⁽ⁿ⁾(z) + (−1)ⁿ n! z^(−n−1)` (DLMF 5.15.5). -/
+/-- *Recurrence of the polygamma functions*: off the poles,
+$`\psi^{(n)}(z + 1) = \psi^{(n)}(z) + (-1)^n n! z^{-n-1}` (DLMF 5.15.5). -/
 theorem polygamma_add_one (n : ℕ) {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
     polygamma n (z + 1) = polygamma n z + (-1) ^ n * n.factorial * (z ^ (n + 1))⁻¹ := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -70,9 +77,9 @@ theorem polygamma_add_one (n : ℕ) {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) :
   rw [(hasSum_polygamma hn hz1).unique (by convert h using 3 with k; ring), div_eq_mul_inv]
   ring
 
-/-- The recurrence of `ψ⁽ⁿ⁾` iterated: for `z ∉ {0, −1, −2, …}`,
-`ψ⁽ⁿ⁾(z + m) = ψ⁽ⁿ⁾(z) + (−1)ⁿ n! ∑_{k<m} (z + k)^(−n−1)`. The case `n = 0` is
-`Complex.digamma_apply_add_nat`. -/
+/-- The recurrence of $`\psi^{(n)}` iterated: for $`z \notin \{0, -1, -2, \ldots\}`,
+$`\psi^{(n)}(z + m) = \psi^{(n)}(z) + (-1)^n n! \sum_{k<m} (z + k)^{-n-1}`. The case $`n = 0` is
+{name}`Complex.digamma_apply_add_nat`. -/
 theorem polygamma_add_nat (n : ℕ) {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) (m : ℕ) :
     polygamma n (z + m) =
       polygamma n z + ∑ k ∈ range m, (-1) ^ n * n ! / (z + k) ^ (n + 1) := by
@@ -82,9 +89,9 @@ theorem polygamma_add_nat (n : ℕ) {z : ℂ} (hz : ∀ m : ℕ, z ≠ -m) (m : 
     rw [Nat.cast_succ, ← add_assoc, polygamma_add_one n (TauCeti.add_natCast_ne_neg_natCast hz m),
       ih, sum_range_succ, add_assoc, div_eq_mul_inv]
 
-/-- **Reflection formula of the polygamma functions**: off the integers,
-`ψ⁽ⁿ⁾(1 − z) + (−1)ⁿ⁺¹ ψ⁽ⁿ⁾(z) = (−1)ⁿ π dⁿ/dzⁿ cot(πz)` (DLMF 5.15.6, with DLMF's `(−1)ⁿ⁻¹`
-written `(−1)ⁿ⁺¹`). -/
+/-- *Reflection formula of the polygamma functions*: off the integers,
+$`\psi^{(n)}(1 - z) + (-1)^{n+1} \psi^{(n)}(z) = (-1)^n \pi \frac{d^n}{dz^n} \cot(\pi z)` (DLMF
+5.15.6, with DLMF's $`(-1)^{n-1}` written $`(-1)^{n+1}`). -/
 theorem polygamma_one_sub (n : ℕ) {z : ℂ} (hz : ∀ m : ℤ, z ≠ m) :
     polygamma n (1 - z) + (-1) ^ (n + 1) * polygamma n z =
       (-1) ^ n * π * iteratedDeriv n (fun w => cot (π * w)) z := by
@@ -106,8 +113,8 @@ theorem polygamma_one_sub (n : ℕ) {z : ℂ} (hz : ∀ m : ℤ, z ≠ m) :
   have hs : ((-1 : ℂ) ^ n) ^ 2 = 1 := by rw [← pow_mul]; simp
   linear_combination (-1 : ℂ) ^ n * h - polygamma n (1 - z) * hs
 
-/-- **Multiplication formula of the polygamma functions**: for `n ≥ 1` and `mz` off the poles,
-`ψ⁽ⁿ⁾(mz) = m^(−n−1) ∑_{k<m} ψ⁽ⁿ⁾(z + k/m)` (DLMF 5.15.7). -/
+/-- *Multiplication formula of the polygamma functions*: for $`n \ge 1` and $`mz` off the poles,
+$`\psi^{(n)}(mz) = m^{-n-1} \sum_{k<m} \psi^{(n)}(z + k/m)` (DLMF 5.15.7). -/
 theorem polygamma_mul_nat {n m : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : ∀ j : ℕ, (m : ℂ) * z ≠ -j) :
     polygamma n (m * z) =
       ((m : ℂ) ^ (n + 1))⁻¹ * ∑ k ∈ range m, polygamma n (z + k / m) := by
@@ -131,9 +138,9 @@ theorem polygamma_mul_nat {n m : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : ∀ j : ℕ
   rw [hsum.unique (by simpa only [hterm] using hparts), ← mul_sum,
     Fin.sum_univ_eq_sum_range (fun k => polygamma n (z + k / m))]
 
-/-- **Values of the polygamma functions at `1` and `1/2`**: for `n ≥ 1`,
-`ψ⁽ⁿ⁾(1) = (−1)ⁿ⁺¹ n! ζ(n + 1)` and `ψ⁽ⁿ⁾(1/2) = (−1)ⁿ⁺¹ n! (2ⁿ⁺¹ − 1) ζ(n + 1)`
-(DLMF 5.15.2–5.15.3). -/
+/-- *Values of the polygamma functions at $`1` and $`1/2`*: for $`n \ge 1`,
+$`\psi^{(n)}(1) = (-1)^{n+1} n! \zeta(n + 1)` and
+$`\psi^{(n)}(1/2) = (-1)^{n+1} n! (2^{n+1} - 1) \zeta(n + 1)` (DLMF 5.15.2–5.15.3). -/
 theorem polygamma_one_and_half {n : ℕ} (hn : 1 ≤ n) :
     polygamma n 1 = (-1) ^ (n + 1) * n.factorial * riemannZeta (n + 1) ∧
       polygamma n (1 / 2) =

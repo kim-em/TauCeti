@@ -10,6 +10,8 @@ import Mathlib.Analysis.Complex.PhragmenLindelof
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.NearZero
 import TauCeti.Analysis.SpecialFunctions.Gamma.ModulusProduct
 
+set_option doc.verso true
+
 /-!
 # Positivity of the real part of the Stirling remainder
 
@@ -18,11 +20,11 @@ the closed right half-plane, except at the origin. This gives a lower bound for 
 of Gamma with its exact Stirling main term.
 
 The imaginary-axis boundary values follow from the reflection formula for Gamma. To extend
-positivity to the interior, apply the half-plane maximum principle to `exp (-2 ξ(z))`.
-The recurrence for Gamma rewrites this function as
-`2π z exp (2 (z log z - z - logGamma (z + 1)))`, which is continuous at the origin with value zero.
-Stieltjes' sector bound controls it at infinity. Strictness follows from the maximum modulus
-principle and positivity on the positive real axis.
+positivity to the interior, apply the half-plane maximum principle to $`\exp (-2 \xi(z))`. The
+recurrence for Gamma rewrites this function as
+$`2\pi z \exp(2 (z \log z - z - \operatorname{logGamma}(z + 1)))`, which is continuous at the origin
+with value zero. Stieltjes' sector bound controls it at infinity. Strictness follows from the
+maximum modulus principle and positivity on the positive real axis.
 
 ## References
 

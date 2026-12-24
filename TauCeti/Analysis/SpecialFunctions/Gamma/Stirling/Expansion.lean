@@ -8,30 +8,34 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four-term Stirling expansion of the real Gamma function
 
 Adding the normalized lower and upper diagonal incomplete Gamma expansions from
-`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic`
-(`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub` and
-`TauCeti.isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub`) cancels every odd-order term and
-recovers the four-term Poincaré-type Stirling expansion of `a^{1/2 - a} e^a Γ(a)` as `a → +∞` with
-remainder `O(a^{-4})` (DLMF 5.11.3–5.11.4). Inverting the truncated asymptotic series yields the
-companion four-term expansion of `(a^{1/2 - a} e^a Γ(a))⁻¹` with remainder `O(a^{-4})`.
+{module}`TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Diagonal.Basic`
+({name}`TauCeti.isBigO_mul_lowerIncompleteGamma_diag_sub` and
+{name}`TauCeti.isBigO_mul_Gamma_sub_lowerIncompleteGamma_diag_sub`) cancels every odd-order term and
+recovers the four-term Poincaré-type Stirling expansion of $`a^{1/2 - a} e^a \Gamma(a)` as
+$`a \to +\infty` with remainder $`O(a^{-4})` (DLMF 5.11.3–5.11.4). Inverting the truncated
+asymptotic series yields the companion four-term expansion of $`(a^{1/2 - a} e^a \Gamma(a))^{-1}`
+with remainder $`O(a^{-4})`.
 
 ## Main results
 
-* `TauCeti.isBigO_mul_Gamma_sub_stirling`: four-term Stirling expansion
-  `a^{1/2 - a} e^a Γ(a) = √(2π) (1 + 1/(12 a) + 1/(288 a²) - 139/(51840 a³)) + O(a^{-4})`
-  as `a → +∞` (DLMF 5.11.3–5.11.4).
-* `TauCeti.isBigO_inv_mul_Gamma_sub_stirling`: four-term reciprocal Stirling expansion
-  `(a^{1/2 - a} e^a Γ(a))⁻¹ = (√(2π))⁻¹ (1 - 1/(12 a) + 1/(288 a²) + 139/(51840 a³)) + O(a^{-4})`
-  as `a → +∞`.
+* {forward}`TauCeti.isBigO_mul_Gamma_sub_stirling`: four-term Stirling expansion
+  $`a^{1/2 - a} e^a \Gamma(a) = \sqrt{2\pi} (1 + 1/(12 a) + 1/(288 a^2) - 139/(51840 a^3)) + O(a^{-4})`
+  as $`a \to +\infty` (DLMF 5.11.3–5.11.4).
+* {forward}`TauCeti.isBigO_inv_mul_Gamma_sub_stirling`: four-term reciprocal Stirling expansion
+  $`(a^{1/2 - a} e^a \Gamma(a))^{-1} = (\sqrt{2\pi})^{-1} (1 - 1/(12 a) + 1/(288 a^2) + 139/(51840 a^3)) + O(a^{-4})`
+  as $`a \to +\infty`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§5.11(i)](https://dlmf.nist.gov/5.11.i),
+* _NIST Digital Library of Mathematical Functions_, [§5.11(i)](https://dlmf.nist.gov/5.11.i),
   Eqs. 5.11.3–5.11.4.
 -/
 
@@ -44,8 +48,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **DLMF 5.11.3–5.11.4**: four-term Stirling asymptotic expansion of `a^{1/2 - a} e^a Γ(a)` as
-`a → +∞`, with remainder `O(a^{-4})`. -/
+/-- *DLMF 5.11.3–5.11.4*: four-term Stirling asymptotic expansion of $`a^{1/2 - a} e^a \Gamma(a)` as
+$`a \to +\infty`, with remainder $`O(a^{-4})`. -/
 theorem isBigO_mul_Gamma_sub_stirling :
     (fun a : ℝ => a ^ (1 / 2 - a) * Real.exp a * Real.Gamma a -
       Real.sqrt (2 * Real.pi) * (1 + 1 / (12 * a) + 1 / (288 * a ^ 2) - 139 / (51840 * a ^ 3)))
@@ -118,8 +122,9 @@ private theorem isBigO_inv_stirling_one :
   rw [Real.norm_of_nonneg (by positivity), norm_one, one_mul]
   exact inv_le_one_of_one_le₀ ha
 
-/-- Four-term reciprocal Stirling asymptotic expansion of `(a^{1/2 - a} e^a Γ(a))⁻¹` as `a → +∞`,
-with remainder `O(a^{-4})`, obtained by inverting `TauCeti.isBigO_mul_Gamma_sub_stirling`. -/
+/-- Four-term reciprocal Stirling asymptotic expansion of $`(a^{1/2 - a} e^a \Gamma(a))^{-1}` as
+$`a \to +\infty`, with remainder $`O(a^{-4})`, obtained by inverting
+{name}`TauCeti.isBigO_mul_Gamma_sub_stirling`. -/
 theorem isBigO_inv_mul_Gamma_sub_stirling :
     (fun a : ℝ => (a ^ (1 / 2 - a) * Real.exp a * Real.Gamma a)⁻¹ -
       (Real.sqrt (2 * Real.pi))⁻¹ *

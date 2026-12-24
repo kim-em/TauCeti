@@ -8,39 +8,42 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial solutions of Gauss's hypergeometric equation
 
-For a polynomial `r`, the left side of Gauss's hypergeometric equation (DLMF 15.10.1)
+For a polynomial $`r`, the left side of Gauss's hypergeometric equation (DLMF 15.10.1)
 
-`X (1 - X) r'' + (c - (a + b + 1) X) r' - a b r`
+$`X (1 - X) r'' + (c - (a + b + 1) X) r' - a b r`
 
-has the coefficient `(k + 1) (c + k) rₖ₊₁ - (a + k) (b + k) rₖ` at `Xᵏ`. So when `c` is not a
-nonpositive integer, a polynomial solution is determined by its constant coefficient: it is
-`r(0)` times the hypergeometric coefficients `(a)ₖ (b)ₖ / ((c)ₖ k!)`. The terminating series
-`∑_{k ≤ N} (-N)ₖ (b)ₖ / ((c)ₖ k!) Xᵏ` is such a solution, and when `a + b + 1 = 2 c` the equation is
-invariant under the reflection `X ↦ 1 - X`.
+has the coefficient $`(k + 1) (c + k) r_{k+1} - (a + k) (b + k) r_k` at $`X^k`. So when $`c` is not
+a nonpositive integer, a polynomial solution is determined by its constant coefficient: it is
+$`r(0)` times the hypergeometric coefficients $`(a)_k (b)_k / ((c)_k k!)`. The terminating series
+$`\sum_{k \le N} (-N)_k (b)_k / ((c)_k k!) X^k` is such a solution, and when $`a + b + 1 = 2 c` the
+equation is invariant under the reflection $`X \mapsto 1 - X`.
 
 ## Main results
 
-* `TauCeti.coeff_gaussEquation`: the coefficients of the left side of Gauss's equation.
-* `TauCeti.coeff_eq_coeff_zero_mul_of_gaussEquation`: a polynomial solution is its constant
+* {forward}`TauCeti.coeff_gaussEquation`: the coefficients of the left side of Gauss's equation.
+* {forward}`TauCeti.coeff_eq_coeff_zero_mul_of_gaussEquation`: a polynomial solution is its constant
   coefficient times the hypergeometric coefficients.
-* `TauCeti.gaussEquation_of_coeff_eq`: a polynomial whose coefficients are the hypergeometric
-  coefficients solves Gauss's equation.
-* `TauCeti.gaussEquation_comp_one_sub_X`: the reflection symmetry for `a + b + 1 = 2 c`.
-* `TauCeti.ordinaryHypergeometricPolynomial N b c`: the terminating series
-  `₂F₁(-N, b; c; X) = ∑_{k ≤ N} (-N)ₖ (b)ₖ / ((c)ₖ k!) Xᵏ`, with its coefficients
-  (`TauCeti.coeff_ordinaryHypergeometricPolynomial`), its values, which are the values of the
-  terminating hypergeometric function
-  (`TauCeti.ordinaryHypergeometricPolynomial_eval_eq_ordinaryHypergeometric`), its image under
-  a ring homomorphism (`TauCeti.map_ordinaryHypergeometricPolynomial`), Gauss's equation
-  (`TauCeti.gaussEquation_ordinaryHypergeometricPolynomial`), its degree
-  (`TauCeti.natDegree_ordinaryHypergeometricPolynomial`), its derivative
-  (`TauCeti.derivative_ordinaryHypergeometricPolynomial`) and the reflection
-  `₂F₁(-N, b; c; 1 - X) = (-1) ^ N ₂F₁(-N, b; c; X)` for `-N + b + 1 = 2 c`
-  (`TauCeti.ordinaryHypergeometricPolynomial_comp_one_sub_X`).
+* {forward}`TauCeti.gaussEquation_of_coeff_eq`: a polynomial whose coefficients are the
+  hypergeometric coefficients solves Gauss's equation.
+* {forward}`TauCeti.gaussEquation_comp_one_sub_X`: the reflection symmetry for $`a + b + 1 = 2 c`.
+* {forward_lean (ns := TauCeti)}`ordinaryHypergeometricPolynomial N (b : ℚ) (c : ℚ)`: the
+  terminating series $`{}_2F_1(-N, b; c; X) = \sum_{k \le N} (-N)_k (b)_k / ((c)_k k!) X^k`, with
+  its coefficients ({forward}`TauCeti.coeff_ordinaryHypergeometricPolynomial`), its values, which
+  are the values of the terminating hypergeometric function
+  ({forward}`TauCeti.ordinaryHypergeometricPolynomial_eval_eq_ordinaryHypergeometric`), its image
+  under a ring homomorphism ({forward}`TauCeti.map_ordinaryHypergeometricPolynomial`), Gauss's
+  equation ({forward}`TauCeti.gaussEquation_ordinaryHypergeometricPolynomial`), its degree
+  ({forward}`TauCeti.natDegree_ordinaryHypergeometricPolynomial`), its derivative
+  ({forward}`TauCeti.derivative_ordinaryHypergeometricPolynomial`) and the reflection
+  $`{}_2F_1(-N, b; c; 1 - X) = (-1)^N {}_2F_1(-N, b; c; X)` for $`-N + b + 1 = 2 c`
+  ({forward}`TauCeti.ordinaryHypergeometricPolynomial_comp_one_sub_X`).
 
 ## References
 
@@ -59,8 +62,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The coefficient of `Xᵏ` in `X (1 - X) r'' + (c - (a + b + 1) X) r' - a b r`, the left side of
-Gauss's hypergeometric equation, is `(k + 1) (c + k) rₖ₊₁ - (a + k) (b + k) rₖ`. -/
+/-- The coefficient of $`X^k` in $`X (1 - X) r'' + (c - (a + b + 1) X) r' - a b r`, the left side of
+Gauss's hypergeometric equation, is $`(k + 1) (c + k) r_{k+1} - (a + k) (b + k) r_k`. -/
 theorem coeff_gaussEquation (a b c : R) (r : R[X]) (k : ℕ) :
     (X * (1 - X) * derivative (derivative r) + (C c - C (a + b + 1) * X) * derivative r -
         C (a * b) * r).coeff k =
@@ -74,9 +77,9 @@ theorem coeff_gaussEquation (a b c : R) (r : R[X]) (k : ℕ) :
       coeff_derivative] <;>
     push_cast <;> ring
 
-/-- When `a + b + 1 = 2 c`, the left side of Gauss's hypergeometric equation commutes with the
-reflection `X ↦ 1 - X`: the operator applied to `r (1 - X)` is the operator applied to `r`,
-composed with `1 - X`. -/
+/-- When $`a + b + 1 = 2 c`, the left side of Gauss's hypergeometric equation commutes with the
+reflection $`X \mapsto 1 - X`: the operator applied to $`r(1 - X)` is the operator applied to
+{lean}`r`, composed with $`1 - X`. -/
 theorem gaussEquation_comp_one_sub_X {a b c : R} (h : a + b + 1 = 2 * c) (r : R[X]) :
     X * (1 - X) * derivative (derivative (r.comp (1 - X))) +
         (C c - C (a + b + 1) * X) * derivative (r.comp (1 - X)) - C (a * b) * r.comp (1 - X) =
@@ -94,20 +97,21 @@ section Field
 variable {K : Type*} [Field K]
 
 /-- The terminating hypergeometric polynomial
-`₂F₁(-N, b; c; X) = ∑_{k ≤ N} (-N)ₖ (b)ₖ / ((c)ₖ k!) Xᵏ`. When `c` is a nonpositive integer
-`-j` with `j < N`, a denominator vanishes and the coefficients from `j + 1` on are junk. -/
+$`{}_2F_1(-N, b; c; X) = \sum_{k \le N} (-N)_k (b)_k / ((c)_k k!) X^k`. When {lean}`c` is a
+nonpositive integer $`-j` with $`j < N`, a denominator vanishes and the coefficients from $`j + 1`
+on are junk. -/
 noncomputable def ordinaryHypergeometricPolynomial (N : ℕ) (b c : K) : K[X] :=
   ∑ k ∈ Finset.range (N + 1), C (ordinaryHypergeometricCoefficient (-N : K) b c k) * X ^ k
 
 /-- The terminating hypergeometric polynomial as its sum
-`∑_{k ≤ N} (-N)ₖ (b)ₖ / ((c)ₖ k!) Xᵏ`. -/
+$`\sum_{k \le N} (-N)_k (b)_k / ((c)_k k!) X^k`. -/
 theorem ordinaryHypergeometricPolynomial_def (N : ℕ) (b c : K) :
     ordinaryHypergeometricPolynomial N b c =
       ∑ k ∈ Finset.range (N + 1), C (ordinaryHypergeometricCoefficient (-N : K) b c k) * X ^ k := by
   rw [ordinaryHypergeometricPolynomial]
 
 /-- The coefficients of the terminating hypergeometric polynomial are the hypergeometric
-coefficients `(-N)ₖ (b)ₖ / ((c)ₖ k!)`, for every `k`: past `N` both vanish. -/
+coefficients $`(-N)_k (b)_k / ((c)_k k!)`, for every {lean}`k`: past {lean}`N` both vanish. -/
 @[simp]
 theorem coeff_ordinaryHypergeometricPolynomial (N : ℕ) (b c : K) (k : ℕ) :
     (ordinaryHypergeometricPolynomial N b c).coeff k =
@@ -118,8 +122,8 @@ theorem coeff_ordinaryHypergeometricPolynomial (N : ℕ) (b c : K) (k : ℕ) :
   · rfl
   · simp [ascPochhammer_eval_neg_natCast_of_lt (not_lt.mp hk |>.trans_lt' (Nat.lt_succ_self N))]
 
-/-- Mapping the coefficients of the terminating hypergeometric polynomial along a ring
-homomorphism `f` maps its parameters: `₂F₁(-N, b; c; X)` goes to `₂F₁(-N, f b; f c; X)`. -/
+/-- Mapping the coefficients of the terminating hypergeometric polynomial along a ring homomorphism
+{lean}`f` maps its parameters: $`{}_2F_1(-N, b; c; X)` goes to $`{}_2F_1(-N, f(b); f(c); X)`. -/
 @[simp]
 theorem map_ordinaryHypergeometricPolynomial {L : Type*} [Field L] (f : K →+* L) (N : ℕ)
     (b c : K) :
@@ -133,8 +137,8 @@ theorem map_ordinaryHypergeometricPolynomial {L : Type*} [Field L] (f : K →+* 
   simp only [coeff_map, coeff_ordinaryHypergeometricPolynomial, ordinaryHypergeometricCoefficient,
     map_mul, map_inv₀, map_natCast, hpoch, map_neg]
 
-/-- Evaluated at `z`, the terminating hypergeometric polynomial is the terminating hypergeometric
-function: `₂F₁(-N, b; c; X)` at `X = z` is `₂F₁(-N, b; c; z)`. -/
+/-- Evaluated at {lean}`z`, the terminating hypergeometric polynomial is the terminating
+hypergeometric function: $`{}_2F_1(-N, b; c; X)` at $`X = z` is $`{}_2F_1(-N, b; c; z)`. -/
 theorem ordinaryHypergeometricPolynomial_eval_eq_ordinaryHypergeometric [TopologicalSpace K]
     [IsTopologicalRing K] (N : ℕ) (b c z : K) :
     (ordinaryHypergeometricPolynomial N b c).eval z = ₂F₁ (-N : K) b c z := by
@@ -144,9 +148,10 @@ theorem ordinaryHypergeometricPolynomial_eval_eq_ordinaryHypergeometric [Topolog
 
 variable [CharZero K]
 
-/-- **Polynomial solutions of Gauss's equation.** If `c` is not a nonpositive integer and the
-polynomial `r` satisfies `X (1 - X) r'' + (c - (a + b + 1) X) r' = a b r`, then each coefficient of
-`r` is `r(0)` times the hypergeometric coefficient `(a)ₖ (b)ₖ / ((c)ₖ k!)`. -/
+/-- *Polynomial solutions of Gauss's equation.* If {lean}`c` is not a nonpositive integer and the
+polynomial {lean}`r` satisfies $`X (1 - X) r'' + (c - (a + b + 1) X) r' = a b r`, then each
+coefficient of {lean}`r` is $`r(0)` times the hypergeometric coefficient
+$`(a)_k (b)_k / ((c)_k k!)`. -/
 theorem coeff_eq_coeff_zero_mul_of_gaussEquation {a b c : K} (hc : ∀ k : ℕ, (k : K) ≠ -c)
     {r : K[X]} (hr : X * (1 - X) * derivative (derivative r) +
       (C c - C (a + b + 1) * X) * derivative r - C (a * b) * r = 0) (k : ℕ) :
@@ -162,11 +167,11 @@ theorem coeff_eq_coeff_zero_mul_of_gaussEquation {a b c : K} (hc : ∀ k : ℕ, 
       eq_div_iff (mul_ne_zero hk₁ hk₂)]
     linear_combination -hk
 
-/-- **Gauss's equation for the hypergeometric coefficients.** If `c` is not a nonpositive integer
-and the coefficients of the polynomial `r` are the hypergeometric coefficients
-`(a)ₖ (b)ₖ / ((c)ₖ k!)`, then `X (1 - X) r'' + (c - (a + b + 1) X) r' = a b r`: this is the
-power-series equation `TauCeti.mk_ordinaryHypergeometricCoefficient_gaussEquation` read on the
-polynomial `r`. -/
+/-- *Gauss's equation for the hypergeometric coefficients.* If {lean}`c` is not a nonpositive
+integer and the coefficients of the polynomial {lean}`r` are the hypergeometric coefficients
+$`(a)_k (b)_k / ((c)_k k!)`, then $`X (1 - X) r'' + (c - (a + b + 1) X) r' = a b r`: this is the
+power-series equation {name}`TauCeti.mk_ordinaryHypergeometricCoefficient_gaussEquation` read on the
+polynomial {lean}`r`. -/
 theorem gaussEquation_of_coeff_eq {a b c : K} (hc : ∀ k : ℕ, (k : K) ≠ -c) {r : K[X]}
     (hr : ∀ k, r.coeff k = ordinaryHypergeometricCoefficient a b c k) :
     X * (1 - X) * derivative (derivative r) + (C c - C (a + b + 1) * X) * derivative r -
@@ -180,8 +185,8 @@ theorem gaussEquation_of_coeff_eq {a b c : K} (hc : ∀ k : ℕ, (k : K) ≠ -c)
   simpa only [Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_sub, Polynomial.coe_one,
     Polynomial.coe_C, Polynomial.coe_X] using h
 
-/-- **Gauss's equation** for the terminating hypergeometric polynomial `₂F₁(-N, b; c; X)`, when
-`c` is not a nonpositive integer. -/
+/-- *Gauss's equation* for the terminating hypergeometric polynomial $`{}_2F_1(-N, b; c; X)`, when
+{lean}`c` is not a nonpositive integer. -/
 theorem gaussEquation_ordinaryHypergeometricPolynomial (N : ℕ) {b c : K}
     (hc : ∀ k : ℕ, (k : K) ≠ -c) :
     X * (1 - X) * derivative (derivative (ordinaryHypergeometricPolynomial N b c)) +
@@ -189,9 +194,9 @@ theorem gaussEquation_ordinaryHypergeometricPolynomial (N : ℕ) {b c : K}
       C (-N * b) * ordinaryHypergeometricPolynomial N b c = 0 :=
   gaussEquation_of_coeff_eq hc (coeff_ordinaryHypergeometricPolynomial N b c)
 
-/-- **Derivative** of the terminating hypergeometric polynomial (DLMF 15.5.1):
-`d/dX ₂F₁(-(N + 1), b; c; X) = (-(N + 1) b / c) ₂F₁(-N, b + 1; c + 1; X)`. With the convention
-`x / 0 = 0` this holds for all parameters. -/
+/-- *Derivative* of the terminating hypergeometric polynomial (DLMF 15.5.1):
+$`\frac{d}{dX} {}_2F_1(-(N + 1), b; c; X) = (-(N + 1) b / c) \, {}_2F_1(-N, b + 1; c + 1; X)`. With
+the convention $`x / 0 = 0` this holds for all parameters. -/
 theorem derivative_ordinaryHypergeometricPolynomial (N : ℕ) (b c : K) :
     derivative (ordinaryHypergeometricPolynomial (N + 1) b c) =
       C (-(N + 1) * b / c) * ordinaryHypergeometricPolynomial N (b + 1) (c + 1) := by
@@ -206,8 +211,8 @@ theorem derivative_ordinaryHypergeometricPolynomial (N : ℕ) (b c : K) :
     hN, div_eq_mul_inv, mul_inv]
   field_simp
 
-/-- The top coefficient `(-N)_N (b)_N / ((c)_N N!)` of the terminating hypergeometric polynomial
-is nonzero when neither `b` nor `c` is one of `0, -1, …, -(N - 1)`. -/
+/-- The top coefficient $`(-N)_N (b)_N / ((c)_N N!)` of the terminating hypergeometric polynomial
+is nonzero when neither {lean}`b` nor {lean}`c` is one of $`0, -1, \ldots, -(N - 1)`. -/
 theorem coeff_ordinaryHypergeometricPolynomial_self_ne_zero {N : ℕ} {b c : K}
     (hb : ∀ j < N, (j : K) ≠ -b) (hc : ∀ j < N, (j : K) ≠ -c) :
     (ordinaryHypergeometricPolynomial N b c).coeff N ≠ 0 := by
@@ -225,8 +230,8 @@ theorem coeff_ordinaryHypergeometricPolynomial_self_ne_zero {N : ℕ} {b c : K}
     obtain ⟨j, hj, he⟩ := (ascPochhammer_eval_eq_zero_iff ..).mp h
     exact hc j hj he
 
-/-- The terminating hypergeometric polynomial `₂F₁(-N, b; c; X)` has degree `N` when neither `b`
-nor `c` is one of `0, -1, …, -(N - 1)`. -/
+/-- The terminating hypergeometric polynomial $`{}_2F_1(-N, b; c; X)` has degree {lean}`N` when
+neither {lean}`b` nor {lean}`c` is one of $`0, -1, \ldots, -(N - 1)`. -/
 theorem natDegree_ordinaryHypergeometricPolynomial {N : ℕ} {b c : K}
     (hb : ∀ j < N, (j : K) ≠ -b) (hc : ∀ j < N, (j : K) ≠ -c) :
     (ordinaryHypergeometricPolynomial N b c).natDegree = N := by
@@ -238,9 +243,9 @@ theorem natDegree_ordinaryHypergeometricPolynomial {N : ℕ} {b c : K}
     ascPochhammer_eval_neg_natCast_of_lt (by exact_mod_cast hk)]
   simp
 
-/-- **Reflection.** When `-N + b + 1 = 2 c`, `b` is not one of `0, -1, …, -(N - 1)` and `c` is
-not a nonpositive integer, the reflection `X ↦ 1 - X` multiplies the terminating hypergeometric
-polynomial `₂F₁(-N, b; c; X)` by `(-1) ^ N`. -/
+/-- *Reflection.* When $`-N + b + 1 = 2 c`, {lean}`b` is not one of $`0, -1, \ldots, -(N - 1)` and
+{lean}`c` is not a nonpositive integer, the reflection $`X \mapsto 1 - X` multiplies the terminating
+hypergeometric polynomial $`{}_2F_1(-N, b; c; X)` by $`(-1)^N`. -/
 theorem ordinaryHypergeometricPolynomial_comp_one_sub_X {N : ℕ} {b c : K}
     (h : -N + b + 1 = 2 * c) (hb : ∀ j < N, (j : K) ≠ -b) (hc : ∀ k : ℕ, (k : K) ≠ -c) :
     (ordinaryHypergeometricPolynomial N b c).comp (1 - X) =

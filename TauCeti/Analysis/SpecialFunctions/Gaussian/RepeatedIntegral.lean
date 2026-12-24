@@ -14,81 +14,94 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Moments
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repeated integrals of the Gaussian
 
 This file defines the repeated Gaussian integrals
 
-$$
-\mathrm{Hh}_n(z) = \int_0^\infty \frac{t^n}{n!}\, e^{-(z+t)^2/2}\, dt, \qquad n \in \mathbb{N},
-$$
+$$`\mathrm{Hh}_n(z) = \int_0^\infty \frac{t^n}{n!}\, e^{-(z+t)^2/2}\, dt, \qquad n \in \mathbb{N},`
 
-for complex `z`, and develops their basic theory. The integral runs along the horizontal ray
-`z + t`, `t ≥ 0`, from `z` towards `+∞`. Writing `Hh_{-1}(z)` for `e^{-z²/2}`, the integral `Hh_n`
-is the `(n + 1)`-fold repeated integral of `Hh_{-1}` along this ray:
-`Hh_{n+1}(z) = ∫₀^∞ Hh_n(z + t) dt`. The integrals converge absolutely for every `n` and `z`,
-and each `Hh_n` is entire with `Hh₀′(z) = -e^{-z²/2}` and `Hh_{n+1}′(z) = -Hh_n(z)`. They satisfy
-`Hh₁(z) = e^{-z²/2} - z Hh₀(z)` and the three-term recurrence
-`(n + 2) Hh_{n+2}(z) = Hh_n(z) - z Hh_{n+1}(z)`. At the origin
-`Hh_n(0) = 2^{(n-1)/2} Γ((n + 1)/2) / n!`, and `Hh_n(x)` is real and positive for real `x`,
-with `Hh₀(x) = √(π/2) erfc(x/√2)`. The `k`-th derivative of `Hh_{n+k}` is `(-1)ᵏ Hh_n`, and the
-`k`-th derivative of the weighted function `e^{z²/2} Hh_n(z)` is
-`(-1)ᵏ (n + k)!/n! e^{z²/2} Hh_{n+k}(z)`.
+for complex $`z`, and develops their basic theory. The integral runs along the horizontal ray
+$`z + t`, $`t \ge 0`, from $`z` towards $`+\infty`. Writing $`\operatorname{Hh}_{-1}(z)` for
+$`e^{-z^2/2}`, the integral $`\operatorname{Hh}_n` is the $`(n + 1)`-fold repeated integral of
+$`\operatorname{Hh}_{-1}` along this ray:
+$`\operatorname{Hh}_{n+1}(z) = \int_0^\infty \operatorname{Hh}_n(z + t)\,dt`. The integrals converge
+absolutely for every $`n` and $`z`, and each $`\operatorname{Hh}_n` is entire with
+$`\operatorname{Hh}_0'(z) = -e^{-z^2/2}` and
+$`\operatorname{Hh}_{n+1}'(z) = -\operatorname{Hh}_n(z)`. They satisfy
+$`\operatorname{Hh}_1(z) = e^{-z^2/2} - z \operatorname{Hh}_0(z)` and the three-term recurrence
+$`(n + 2) \operatorname{Hh}_{n+2}(z) = \operatorname{Hh}_n(z) - z \operatorname{Hh}_{n+1}(z)`. At
+the origin $`\operatorname{Hh}_n(0) = 2^{(n-1)/2} \Gamma((n + 1)/2) / n!`, and
+$`\operatorname{Hh}_n(x)` is real and positive for real $`x`, with
+$`\operatorname{Hh}_0(x) = \sqrt{\pi/2}\, \operatorname{erfc}(x/\sqrt{2})`. The $`k`-th derivative
+of $`\operatorname{Hh}_{n+k}` is $`(-1)^k \operatorname{Hh}_n`, and the $`k`-th derivative of the
+weighted function $`e^{z^2/2} \operatorname{Hh}_n(z)` is
+$`(-1)^k \frac{(n + k)!}{n!} e^{z^2/2} \operatorname{Hh}_{n+k}(z)`.
 
 These functions enter the theory of parabolic cylinder functions through DLMF 12.7.7, which
-expresses the half-integer values of `U` as `U(n + ½, z) = e^{z²/4} Hh_n(z)`. That identity is
-not proved here: this file develops `Hh_n` itself, from the defining integral alone.
+expresses the half-integer values of $`U` as
+$`U(n + \tfrac{1}{2}, z) = e^{z^2/4} \operatorname{Hh}_n(z)`. That identity is not proved here: this
+file develops $`\operatorname{Hh}_n` itself, from the defining integral alone.
 
 ## Main declarations
 
-* `TauCeti.repeatedGaussianIntegral`: the repeated Gaussian integral `Hh_n(z)`.
-* `TauCeti.integrableOn_repeatedGaussianIntegral_integrand`: the defining integral converges
-  absolutely.
-* `TauCeti.repeatedGaussianIntegral_eq_cexp_div_factorial_mul_integral`: the Laplace form
-  `Hh_n(z) = e^{-z²/2}/n! ∫₀^∞ tⁿ e^{-t²/2 - zt} dt`.
-* `TauCeti.hasDerivAt_repeatedGaussianIntegral_zero`,
-  `TauCeti.hasDerivAt_repeatedGaussianIntegral_succ`,
-  `TauCeti.differentiable_repeatedGaussianIntegral`: the derivatives, and entirety.
-* `TauCeti.repeatedGaussianIntegral_one`, `TauCeti.repeatedGaussianIntegral_add_two`: the
-  recurrences.
-* `TauCeti.norm_repeatedGaussianIntegral_le`: Gaussian decay `‖Hh_n(z)‖ ≤ e^{(y² - x²)/2} Hh_n(0)`
-  for `z = x + iy` with `x ≥ 0`.
-* `TauCeti.integrableOn_repeatedGaussianIntegral_add`,
-  `TauCeti.repeatedGaussianIntegral_succ_eq_integral`: the repeated-integral characterization
-  `Hh_{n+1}(z) = ∫₀^∞ Hh_n(z + t) dt`.
-* `TauCeti.repeatedGaussianIntegral_zero_right`, `TauCeti.repeatedGaussianIntegral_zero_zero`:
-  the value at the origin.
-* `TauCeti.repeatedGaussianIntegral_ofReal`, `TauCeti.repeatedGaussianIntegral_ofReal_im`,
-  `TauCeti.repeatedGaussianIntegral_ofReal_pos`: the real integral on the real line, its reality
-  and positivity.
-* `TauCeti.hasDerivAt_re_repeatedGaussianIntegral_zero`,
-  `TauCeti.hasDerivAt_re_repeatedGaussianIntegral_succ`: the real-line derivatives
-  `Hh₀′(x) = -e^{-x²/2}` and `Hh_{n+1}′(x) = -Hh_n(x)`.
-* `TauCeti.iteratedDeriv_repeatedGaussianIntegral`,
-  `TauCeti.iteratedDeriv_re_repeatedGaussianIntegral`: `(d/dz)ᵏ Hh_{n+k} = (-1)ᵏ Hh_n`, and its
-  real-line form.
-* `TauCeti.iteratedDeriv_cexp_mul_repeatedGaussianIntegral`,
-  `TauCeti.iteratedDeriv_exp_mul_re_repeatedGaussianIntegral`: the derivatives of the weighted
-  functions `e^{z²/2} Hh_n(z)` and `e^{x²/2} Hh_n(x)`.
-* `TauCeti.repeatedGaussianIntegral_zero_ofReal_eq_erfc`: `Hh₀(x) = √(π/2) erfc(x/√2)` for real
-  `x`, with `TauCeti.Real.erfc`.
+* {forward}`TauCeti.repeatedGaussianIntegral`: the repeated Gaussian integral
+  $`\operatorname{Hh}_n(z)`.
+* {forward}`TauCeti.integrableOn_repeatedGaussianIntegral_integrand`: the defining integral
+  converges absolutely.
+* {forward}`TauCeti.repeatedGaussianIntegral_eq_cexp_div_factorial_mul_integral`: the Laplace form
+  $`\operatorname{Hh}_n(z) = \frac{e^{-z^2/2}}{n!} \int_0^\infty t^n e^{-t^2/2 - zt}\,dt`.
+* {forward}`TauCeti.hasDerivAt_repeatedGaussianIntegral_zero`,
+  {forward}`TauCeti.hasDerivAt_repeatedGaussianIntegral_succ`,
+  {forward}`TauCeti.differentiable_repeatedGaussianIntegral`: the derivatives, and entirety.
+* {forward}`TauCeti.repeatedGaussianIntegral_one`,
+  {forward}`TauCeti.repeatedGaussianIntegral_add_two`: the recurrences.
+* {forward}`TauCeti.norm_repeatedGaussianIntegral_le`: Gaussian decay
+  $`\|\operatorname{Hh}_n(z)\| \le e^{(y^2 - x^2)/2} \operatorname{Hh}_n(0)` for $`z = x + iy` with
+  $`x \ge 0`.
+* {forward}`TauCeti.integrableOn_repeatedGaussianIntegral_add`,
+  {forward}`TauCeti.repeatedGaussianIntegral_succ_eq_integral`: the repeated-integral
+  characterization $`\operatorname{Hh}_{n+1}(z) = \int_0^\infty \operatorname{Hh}_n(z + t)\,dt`.
+* {forward}`TauCeti.repeatedGaussianIntegral_zero_right`,
+  {forward}`TauCeti.repeatedGaussianIntegral_zero_zero`: the value at the origin.
+* {forward}`TauCeti.repeatedGaussianIntegral_ofReal`,
+  {forward}`TauCeti.repeatedGaussianIntegral_ofReal_im`,
+  {forward}`TauCeti.repeatedGaussianIntegral_ofReal_pos`: the real integral on the real line, its
+  reality and positivity.
+* {forward}`TauCeti.hasDerivAt_re_repeatedGaussianIntegral_zero`,
+  {forward}`TauCeti.hasDerivAt_re_repeatedGaussianIntegral_succ`: the real-line derivatives
+  $`\operatorname{Hh}_0'(x) = -e^{-x^2/2}` and
+  $`\operatorname{Hh}_{n+1}'(x) = -\operatorname{Hh}_n(x)`.
+* {forward}`TauCeti.iteratedDeriv_repeatedGaussianIntegral`,
+  {forward}`TauCeti.iteratedDeriv_re_repeatedGaussianIntegral`:
+  $`(d/dz)^k \operatorname{Hh}_{n+k} = (-1)^k \operatorname{Hh}_n`, and its real-line form.
+* {forward}`TauCeti.iteratedDeriv_cexp_mul_repeatedGaussianIntegral`,
+  {forward}`TauCeti.iteratedDeriv_exp_mul_re_repeatedGaussianIntegral`: the derivatives of the
+  weighted functions $`e^{z^2/2} \operatorname{Hh}_n(z)` and $`e^{x^2/2} \operatorname{Hh}_n(x)`.
+* {forward}`TauCeti.repeatedGaussianIntegral_zero_ofReal_eq_erfc`:
+  $`\operatorname{Hh}_0(x) = \sqrt{\pi/2}\, \operatorname{erfc}(x/\sqrt{2})` for real $`x`, with
+  {name}`TauCeti.Real.erfc`.
 
 ## Implementation notes
 
 In the Laplace form, the derivative comes from the half-line Gaussian–Laplace integrals of
-`TauCeti.Analysis.SpecialFunctions.Gaussian.LaplaceIntegral`. Both recurrences come from
-integrating the derivative of `t ↦ w(t) e^{-(z+t)²/2}` over `(0, ∞)` for the weight
-`w(t) = tᵏ/k!`, which gives minus its value at `t = 0`. Differentiating the Gaussian factor
-contributes `-(z Hh_k(z) + (k + 1) Hh_{k+1}(z))` in either case; the weight contributes `0` for
-`k = 0` and `Hh_n(z)` for `k = n + 1`. The `erfc` form of `Hh₀` comes from the Gaussian law of
-mean `-x` and variance `1`: `Hh₀(x)` is `√(2π)` times the probability that it exceeds `0`. The
-real-line derivative ladders are the real parts of the complex ones
-(`Differentiable.iteratedDeriv_re_comp_ofReal`).
+{module}`TauCeti.Analysis.SpecialFunctions.Gaussian.LaplaceIntegral`. Both recurrences come from
+integrating the derivative of $`t \mapsto w(t) e^{-(z+t)^2/2}` over $`(0, \infty)` for the weight
+$`w(t) = t^k/k!`, which gives minus its value at $`t = 0`. Differentiating the Gaussian factor
+contributes $`-(z \operatorname{Hh}_k(z) + (k + 1) \operatorname{Hh}_{k+1}(z))` in either case; the
+weight contributes $`0` for $`k = 0` and $`\operatorname{Hh}_n(z)` for $`k = n + 1`. The
+{name}`TauCeti.Real.erfc` form of $`\operatorname{Hh}_0` comes from the Gaussian law of mean $`-x`
+and variance $`1`: $`\operatorname{Hh}_0(x)` is $`\sqrt{2\pi}` times the probability that it exceeds
+$`0`. The real-line derivative ladders are the real parts of the complex ones
+({name}`Differentiable.iteratedDeriv_re_comp_ofReal`).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§12.7(ii)](https://dlmf.nist.gov/12.7.ii)
+* _NIST Digital Library of Mathematical Functions_, [§12.7(ii)](https://dlmf.nist.gov/12.7.ii)
   and [§7.18](https://dlmf.nist.gov/7.18).
 -/
 
@@ -101,19 +114,21 @@ open scoped Nat Real Topology
 
 namespace TauCeti
 
-/-- The **repeated Gaussian integral** `Hh_n(z) = ∫₀^∞ tⁿ/n! e^{-(z+t)²/2} dt`, indexed by
-`n : ℕ`; DLMF 12.7.7 writes the parabolic cylinder function `U(n + ½, z)` as `e^{z²/4} Hh_n(z)`.
-The integral runs along the horizontal ray `z + t`, `t ≥ 0`. The notation `Hh_{-1}(z)`
-abbreviates `e^{-z²/2}` and is not part of this family. -/
+/-- The *repeated Gaussian integral*
+$`\operatorname{Hh}_n(z) = \int_0^\infty \frac{t^n}{n!} e^{-(z+t)^2/2}\,dt`, indexed by
+$`n : \mathbb{N}`; DLMF 12.7.7 writes the parabolic cylinder function $`U(n + \tfrac{1}{2}, z)` as
+$`e^{z^2/4} \operatorname{Hh}_n(z)`. The integral runs along the horizontal ray $`z + t`,
+$`t \ge 0`. The notation $`\operatorname{Hh}_{-1}(z)` abbreviates $`e^{-z^2/2}` and is not part of
+this family. -/
 def repeatedGaussianIntegral (n : ℕ) (z : ℂ) : ℂ :=
   ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ n / n ! * cexp (-((z + t) ^ 2) / 2)
 
-/-- The defining integral of `Hh_n(z)`. -/
+/-- The defining integral of $`\operatorname{Hh}_n(z)`. -/
 theorem repeatedGaussianIntegral_def (n : ℕ) (z : ℂ) :
     repeatedGaussianIntegral n z =
       ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ n / n ! * cexp (-((z + t) ^ 2) / 2) := (rfl)
 
-/-- The integrand of `Hh_n(z)` in Laplace form. -/
+/-- The integrand of $`\operatorname{Hh}_n(z)` in Laplace form. -/
 private theorem pow_div_factorial_mul_cexp_eq (n : ℕ) (z : ℂ) (t : ℝ) :
     (t : ℂ) ^ n / n ! * cexp (-((z + t) ^ 2) / 2) =
       cexp (-z ^ 2 / 2) / n ! * ((t : ℂ) ^ n * cexp (-(1 / 2) * (t : ℂ) ^ 2 - z * t)) := by
@@ -122,14 +137,15 @@ private theorem pow_div_factorial_mul_cexp_eq (n : ℕ) (z : ℂ) (t : ℝ) :
   rw [hexp, Complex.exp_add]
   ring
 
-/-- On the real line the integrand of `Hh_n(x)` is the cast of a real function. -/
+/-- On the real line the integrand of $`\operatorname{Hh}_n(x)` is the cast of a real function. -/
 private theorem pow_div_factorial_mul_cexp_ofReal (n : ℕ) (x t : ℝ) :
     (t : ℂ) ^ n / n ! * cexp (-(((x : ℂ) + t) ^ 2) / 2) =
       ((t ^ n / n ! * Real.exp (-((x + t) ^ 2) / 2) : ℝ) : ℂ) := by
   push_cast [Complex.ofReal_exp]
   ring_nf
 
-/-- The defining integral of `Hh_n(z)` converges absolutely, for every `n` and `z`. -/
+/-- The defining integral of $`\operatorname{Hh}_n(z)` converges absolutely, for every {lean}`n` and
+{lean}`z`. -/
 theorem integrableOn_repeatedGaussianIntegral_integrand (n : ℕ) (z : ℂ) :
     IntegrableOn (fun t : ℝ => (t : ℂ) ^ n / n ! * cexp (-((z + t) ^ 2) / 2)) (Ioi 0) := by
   have h := (integrableOn_cpow_mul_cexp_neg_mul_sq_sub_mul_Ioi (b := 1 / 2) (s := n + 1)
@@ -138,22 +154,24 @@ theorem integrableOn_repeatedGaussianIntegral_integrand (n : ℕ) (z : ℂ) :
   refine IntegrableOn.congr_fun h (fun t _ => ?_) measurableSet_Ioi
   rw [pow_div_factorial_mul_cexp_eq, add_sub_cancel_right, cpow_natCast]
 
-/-- On the real line, the real integrand `t ↦ tⁿ/n! e^{-(x+t)²/2}` of `Hh_n(x)` is integrable on
-`(0, ∞)`. -/
+/-- On the real line, the real integrand $`t \mapsto t^n/n! e^{-(x+t)^2/2}` of
+$`\operatorname{Hh}_n(x)` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_repeatedGaussianIntegral_integrand_ofReal (n : ℕ) (x : ℝ) :
     IntegrableOn (fun t : ℝ => t ^ n / n ! * Real.exp (-((x + t) ^ 2) / 2)) (Ioi 0) := by
   refine ((integrableOn_repeatedGaussianIntegral_integrand n x).re).congr_fun (fun t _ => ?_)
     measurableSet_Ioi
   simp only [pow_div_factorial_mul_cexp_ofReal, RCLike.re_to_complex, Complex.ofReal_re]
 
-/-- The Laplace form `Hh_n(z) = e^{-z²/2}/n! ∫₀^∞ tⁿ e^{-t²/2 - zt} dt`. -/
+/-- The Laplace form
+$`\operatorname{Hh}_n(z) = \frac{e^{-z^2/2}}{n!} \int_0^\infty t^n e^{-t^2/2 - zt}\,dt`. -/
 theorem repeatedGaussianIntegral_eq_cexp_div_factorial_mul_integral (n : ℕ) (z : ℂ) :
     repeatedGaussianIntegral n z = cexp (-z ^ 2 / 2) / n ! *
       ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ n * cexp (-(1 / 2) * (t : ℂ) ^ 2 - z * t) := by
   rw [repeatedGaussianIntegral_def, ← integral_const_mul]
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ => pow_div_factorial_mul_cexp_eq n z t
 
-/-- Cancelling the successor factor of a factorial: `(n + 1) (u / (n + 1)!) = u / n!`. -/
+/-- Cancelling the successor factor of a factorial: {lean}`(n + 1 : ℂ) * (u / (n + 1) !) = u / n !`.
+-/
 private theorem natCast_add_one_mul_div_factorial_succ (n : ℕ) (u : ℂ) :
     (n + 1 : ℂ) * (u / (n + 1) !) = u / n ! := by
   have hn : (n ! : ℂ) ≠ 0 := by exact_mod_cast n.factorial_ne_zero
@@ -161,8 +179,9 @@ private theorem natCast_add_one_mul_div_factorial_succ (n : ℕ) (u : ℂ) :
   push_cast
   field_simp
 
-/-- The derivative `Hh_n′(z) = -(z Hh_n(z) + (n + 1) Hh_{n+1}(z))`, in terms of `Hh_n` and
-`Hh_{n+1}`. -/
+/-- The derivative
+$`\operatorname{Hh}_n'(z) = -(z \operatorname{Hh}_n(z) + (n + 1) \operatorname{Hh}_{n+1}(z))`, in
+terms of $`\operatorname{Hh}_n` and $`\operatorname{Hh}_{n+1}`. -/
 theorem hasDerivAt_repeatedGaussianIntegral (n : ℕ) (z : ℂ) :
     HasDerivAt (repeatedGaussianIntegral n)
       (-(z * repeatedGaussianIntegral n z + (n + 1) * repeatedGaussianIntegral (n + 1) z)) z := by
@@ -188,8 +207,9 @@ theorem hasDerivAt_repeatedGaussianIntegral (n : ℕ) (z : ℂ) :
     natCast_add_one_mul_div_factorial_succ]
   ring
 
-/-- Differentiating the Gaussian factor of the integrand of `Hh_k(z)`:
-`tᵏ/k! · (-(z + t)) e^{-(z+t)²/2}` is `-(z (tᵏ/k!) + (k + 1) tᵏ⁺¹/(k + 1)!) e^{-(z+t)²/2}`. -/
+/-- Differentiating the Gaussian factor of the integrand of $`\operatorname{Hh}_k(z)`:
+$`t^k/k! \cdot (-(z + t)) e^{-(z+t)^2/2}` is
+$`-(z (t^k/k!) + (k + 1) t^{k+1}/(k + 1)!) e^{-(z+t)^2/2}`. -/
 private theorem pow_div_factorial_mul_cexp_mul_neg_add (k : ℕ) (z : ℂ) (t : ℝ) :
     (t : ℂ) ^ k / k ! * (cexp (-((z + t) ^ 2) / 2) * -(z + t)) =
       -(z * ((t : ℂ) ^ k / k ! * cexp (-((z + t) ^ 2) / 2)) +
@@ -197,9 +217,10 @@ private theorem pow_div_factorial_mul_cexp_mul_neg_add (k : ℕ) (z : ℂ) (t : 
   rw [div_mul_eq_mul_div ((t : ℂ) ^ (k + 1)), natCast_add_one_mul_div_factorial_succ]
   ring
 
-/-- **Integration by parts against the Gaussian.** Let `p` be the derivative of the weight
-`t ↦ tᵏ/k!` on the real line, with `p(t) e^{-(z+t)²/2}` integrable on `(0, ∞)`. Then
-`∫₀^∞ p(t) e^{-(z+t)²/2} dt = z Hh_k(z) + (k + 1) Hh_{k+1}(z) - 0ᵏ/k! e^{-z²/2}`. -/
+/-- *Integration by parts against the Gaussian.* Let {lean}`p` be the derivative of the weight
+$`t \mapsto t^k/k!` on the real line, with $`p(t) e^{-(z+t)^2/2}` integrable on $`(0, \infty)`. Then
+$`\int_0^\infty p(t) e^{-(z+t)^2/2}\,dt = z \operatorname{Hh}_k(z) + (k + 1) \operatorname{Hh}_{k+1}(z) - \frac{0^k}{k!} e^{-z^2/2}`.
+-/
 private theorem integral_Ioi_mul_cexp_eq (k : ℕ) (z : ℂ) {p : ℝ → ℂ}
     (hp : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ) ^ k / k !) (p t) t)
     (hint : IntegrableOn (fun t => p t * cexp (-((z + t) ^ 2) / 2)) (Ioi 0)) :
@@ -229,7 +250,7 @@ private theorem integral_Ioi_mul_cexp_eq (k : ℕ) (z : ℂ) {p : ℝ → ℂ}
   simp only [hg, ← repeatedGaussianIntegral_def, Complex.ofReal_zero, add_zero] at h
   linear_combination h
 
-/-- The first recurrence `Hh₁(z) = e^{-z²/2} - z Hh₀(z)`. -/
+/-- The first recurrence $`\operatorname{Hh}_1(z) = e^{-z^2/2} - z \operatorname{Hh}_0(z)`. -/
 theorem repeatedGaussianIntegral_one (z : ℂ) :
     repeatedGaussianIntegral 1 z = cexp (-z ^ 2 / 2) - z * repeatedGaussianIntegral 0 z := by
   -- The weight `t⁰/0! = 1` is constant.
@@ -240,7 +261,8 @@ theorem repeatedGaussianIntegral_one (z : ℂ) :
     Nat.factorial_zero, Nat.cast_one, ne_eq, one_ne_zero, not_false_eq_true, div_self] at h
   linear_combination -h
 
-/-- The three-term recurrence `(n + 2) Hh_{n+2}(z) = Hh_n(z) - z Hh_{n+1}(z)`. -/
+/-- The three-term recurrence
+$`(n + 2) \operatorname{Hh}_{n+2}(z) = \operatorname{Hh}_n(z) - z \operatorname{Hh}_{n+1}(z)`. -/
 theorem repeatedGaussianIntegral_add_two (n : ℕ) (z : ℂ) :
     (n + 2 : ℂ) * repeatedGaussianIntegral (n + 2) z =
       repeatedGaussianIntegral n z - z * repeatedGaussianIntegral (n + 1) z := by
@@ -258,7 +280,7 @@ theorem repeatedGaussianIntegral_add_two (n : ℕ) (z : ℂ) :
     not_false_eq_true, zero_pow, zero_div, zero_mul, sub_zero] at h
   linear_combination -h
 
-/-- `Hh₀′(z) = -e^{-z²/2}`. -/
+/-- $`\operatorname{Hh}_0'(z) = -e^{-z^2/2}`. -/
 theorem hasDerivAt_repeatedGaussianIntegral_zero (z : ℂ) :
     HasDerivAt (repeatedGaussianIntegral 0) (-cexp (-z ^ 2 / 2)) z := by
   convert hasDerivAt_repeatedGaussianIntegral 0 z using 1
@@ -266,46 +288,47 @@ theorem hasDerivAt_repeatedGaussianIntegral_zero (z : ℂ) :
   push_cast
   ring
 
-/-- `Hh_{n+1}′(z) = -Hh_n(z)`. -/
+/-- $`\operatorname{Hh}_{n+1}'(z) = -\operatorname{Hh}_n(z)`. -/
 theorem hasDerivAt_repeatedGaussianIntegral_succ (n : ℕ) (z : ℂ) :
     HasDerivAt (repeatedGaussianIntegral (n + 1)) (-repeatedGaussianIntegral n z) z := by
   convert hasDerivAt_repeatedGaussianIntegral (n + 1) z using 1
   push_cast
   linear_combination repeatedGaussianIntegral_add_two n z
 
-/-- Each repeated Gaussian integral `Hh_n` is entire. -/
+/-- Each repeated Gaussian integral $`\operatorname{Hh}_n` is entire. -/
 @[fun_prop]
 theorem differentiable_repeatedGaussianIntegral (n : ℕ) :
     Differentiable ℂ (repeatedGaussianIntegral n) :=
   fun z => (hasDerivAt_repeatedGaussianIntegral n z).differentiableAt
 
-/-- `Hh₀′ = -e^{-z²/2}`, as a function. -/
+/-- $`\operatorname{Hh}_0' = -e^{-z^2/2}`, as a function. -/
 @[simp]
 theorem deriv_repeatedGaussianIntegral_zero :
     deriv (repeatedGaussianIntegral 0) = fun z => -cexp (-z ^ 2 / 2) :=
   funext fun z => (hasDerivAt_repeatedGaussianIntegral_zero z).deriv
 
-/-- `Hh_{n+1}′ = -Hh_n`, as a function. -/
+/-- $`\operatorname{Hh}_{n+1}' = -\operatorname{Hh}_n`, as a function. -/
 @[simp]
 theorem deriv_repeatedGaussianIntegral_succ (n : ℕ) :
     deriv (repeatedGaussianIntegral (n + 1)) = -repeatedGaussianIntegral n :=
   funext fun z => (hasDerivAt_repeatedGaussianIntegral_succ n z).deriv
 
-/-- On the real line, `Hh_n(x)` is the real integral `∫₀^∞ tⁿ/n! e^{-(x+t)²/2} dt`. -/
+/-- On the real line, $`\operatorname{Hh}_n(x)` is the real integral
+$`\int_0^\infty \frac{t^n}{n!} e^{-(x+t)^2/2}\,dt`. -/
 theorem repeatedGaussianIntegral_ofReal (n : ℕ) (x : ℝ) :
     repeatedGaussianIntegral n x =
       ((∫ t in Ioi (0 : ℝ), t ^ n / n ! * Real.exp (-((x + t) ^ 2) / 2) : ℝ) : ℂ) := by
   rw [repeatedGaussianIntegral_def, ← integral_complex_ofReal]
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ => pow_div_factorial_mul_cexp_ofReal n x t
 
-/-- `Hh_n(x)` is real for real `x`. -/
+/-- $`\operatorname{Hh}_n(x)` is real for real {lean}`x`. -/
 @[simp]
 theorem repeatedGaussianIntegral_ofReal_im (n : ℕ) (x : ℝ) :
     (repeatedGaussianIntegral n x).im = 0 := by
   rw [repeatedGaussianIntegral_ofReal, Complex.ofReal_im]
 
-/-- **Gaussian decay of `Hh_n`.** For `z = x + iy` with `x ≥ 0`,
-`‖Hh_n(z)‖ ≤ e^{(y² - x²)/2} Hh_n(0)`. -/
+/-- *Gaussian decay of $`\operatorname{Hh}_n`.* For $`z = x + iy` with $`x \ge 0`,
+$`\|\operatorname{Hh}_n(z)\| \le e^{(y^2 - x^2)/2} \operatorname{Hh}_n(0)`. -/
 theorem norm_repeatedGaussianIntegral_le (n : ℕ) {z : ℂ} (hz : 0 ≤ z.re) :
     ‖repeatedGaussianIntegral n z‖ ≤
       Real.exp ((z.im ^ 2 - z.re ^ 2) / 2) * (repeatedGaussianIntegral n 0).re := by
@@ -325,7 +348,8 @@ theorem norm_repeatedGaussianIntegral_le (n : ℕ) {z : ℂ} (hz : 0 ≤ z.re) :
   gcongr
   nlinarith [mul_nonneg hz ht.le]
 
-/-- Gaussian decay of `t ↦ Hh_n(z + t)` along the horizontal ray, beyond `t = |Re z|`. -/
+/-- Gaussian decay of $`t \mapsto \operatorname{Hh}_n(z + t)` along the horizontal ray, beyond
+$`t = |\operatorname{Re} z|`. -/
 private theorem norm_repeatedGaussianIntegral_add_le (n : ℕ) (z : ℂ) {t : ℝ}
     (ht : |z.re| ≤ t) :
     ‖repeatedGaussianIntegral n (z + t)‖ ≤ Real.exp (z.im ^ 2 / 2) *
@@ -337,8 +361,8 @@ private theorem norm_repeatedGaussianIntegral_add_le (n : ℕ) (z : ℂ) {t : �
   rw [mul_right_comm, ← Real.exp_add]
   ring_nf
 
-/-- The function `t ↦ Hh_n(z + t)` along the horizontal ray from `z` is integrable on
-`(0, ∞)`. -/
+/-- The function $`t \mapsto \operatorname{Hh}_n(z + t)` along the horizontal ray from {lean}`z` is
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_repeatedGaussianIntegral_add (n : ℕ) (z : ℂ) :
     IntegrableOn (fun t : ℝ => repeatedGaussianIntegral n (z + t)) (Ioi 0) := by
   have hc : Continuous fun t : ℝ => repeatedGaussianIntegral n (z + t) :=
@@ -352,7 +376,8 @@ theorem integrableOn_repeatedGaussianIntegral_add (n : ℕ) (z : ℂ) :
     ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : |z.re| < t) => ?_))
   exact norm_repeatedGaussianIntegral_add_le n z ht.le
 
-/-- **`Hh_{n+1}` is the integral of `Hh_n` along the ray**: `Hh_{n+1}(z) = ∫₀^∞ Hh_n(z + t) dt`. -/
+/-- *$`\operatorname{Hh}_{n+1}` is the integral of $`\operatorname{Hh}_n` along the ray*:
+$`\operatorname{Hh}_{n+1}(z) = \int_0^\infty \operatorname{Hh}_n(z + t)\,dt`. -/
 theorem repeatedGaussianIntegral_succ_eq_integral (n : ℕ) (z : ℂ) :
     repeatedGaussianIntegral (n + 1) z =
       ∫ t in Ioi (0 : ℝ), repeatedGaussianIntegral n (z + t) := by
@@ -366,7 +391,8 @@ theorem repeatedGaussianIntegral_succ_eq_integral (n : ℕ) (z : ℂ) :
   rw [integral_neg, Complex.ofReal_zero, add_zero, neg_inj] at h
   exact h.symm
 
-/-- The higher-derivative ladder: the `k`-th derivative of `Hh_{n+k}` is `(-1)ᵏ Hh_n`. -/
+/-- The higher-derivative ladder: the {lean}`k`-th derivative of $`\operatorname{Hh}_{n+k}` is
+$`(-1)^k \operatorname{Hh}_n`. -/
 theorem iteratedDeriv_repeatedGaussianIntegral (n k : ℕ) :
     iteratedDeriv k (repeatedGaussianIntegral (n + k)) =
       fun z : ℂ => (-1) ^ k * repeatedGaussianIntegral n z := by
@@ -380,7 +406,7 @@ theorem iteratedDeriv_repeatedGaussianIntegral (n k : ℕ) :
       pow_succ]
     ring
 
-/-- On the real line, `x ↦ Hh₀(x)` has derivative `-e^{-x²/2}`. -/
+/-- On the real line, $`x \mapsto \operatorname{Hh}_0(x)` has derivative $`-e^{-x^2/2}`. -/
 theorem hasDerivAt_re_repeatedGaussianIntegral_zero (x : ℝ) :
     HasDerivAt (fun y : ℝ => (repeatedGaussianIntegral 0 y).re) (-Real.exp (-x ^ 2 / 2)) x := by
   have h := (hasDerivAt_repeatedGaussianIntegral_zero x).real_of_complex
@@ -389,27 +415,31 @@ theorem hasDerivAt_re_repeatedGaussianIntegral_zero (x : ℝ) :
     ring_nf
   rwa [hx, neg_re, Complex.ofReal_re] at h
 
-/-- On the real line, `x ↦ Hh_{n+1}(x)` has derivative `-Hh_n(x)`. -/
+/-- On the real line, $`x \mapsto \operatorname{Hh}_{n+1}(x)` has derivative
+$`-\operatorname{Hh}_n(x)`. -/
 theorem hasDerivAt_re_repeatedGaussianIntegral_succ (n : ℕ) (x : ℝ) :
     HasDerivAt (fun y : ℝ => (repeatedGaussianIntegral (n + 1) y).re)
       (-(repeatedGaussianIntegral n x).re) x := by
   simpa using (hasDerivAt_repeatedGaussianIntegral_succ n x).real_of_complex
 
-/-- On the real line, the derivative of `x ↦ Hh₀(x)` is `-e^{-x²/2}`, as a function. -/
+/-- On the real line, the derivative of $`x \mapsto \operatorname{Hh}_0(x)` is $`-e^{-x^2/2}`, as a
+function. -/
 @[simp]
 theorem deriv_re_repeatedGaussianIntegral_zero :
     deriv (fun y : ℝ => (repeatedGaussianIntegral 0 y).re) = fun x => -Real.exp (-x ^ 2 / 2) :=
   funext fun x => (hasDerivAt_re_repeatedGaussianIntegral_zero x).deriv
 
-/-- On the real line, the derivative of `x ↦ Hh_{n+1}(x)` is `-Hh_n(x)`, as a function. -/
+/-- On the real line, the derivative of $`x \mapsto \operatorname{Hh}_{n+1}(x)` is
+$`-\operatorname{Hh}_n(x)`, as a function. -/
 @[simp]
 theorem deriv_re_repeatedGaussianIntegral_succ (n : ℕ) :
     deriv (fun y : ℝ => (repeatedGaussianIntegral (n + 1) y).re) =
       fun x : ℝ => -(repeatedGaussianIntegral n x).re :=
   funext fun x => (hasDerivAt_re_repeatedGaussianIntegral_succ n x).deriv
 
-/-- On the real line, the `k`-th derivative of `x ↦ Hh_{n+k}(x)` is `(-1)ᵏ Hh_n(x)`; this is the
-real-line form of `TauCeti.iteratedDeriv_repeatedGaussianIntegral`. -/
+/-- On the real line, the {lean}`k`-th derivative of $`x \mapsto \operatorname{Hh}_{n+k}(x)` is
+$`(-1)^k \operatorname{Hh}_n(x)`; this is the real-line form of
+{name}`TauCeti.iteratedDeriv_repeatedGaussianIntegral`. -/
 theorem iteratedDeriv_re_repeatedGaussianIntegral (n k : ℕ) :
     iteratedDeriv k (fun x : ℝ => (repeatedGaussianIntegral (n + k) x).re) =
       fun x : ℝ => (-1) ^ k * (repeatedGaussianIntegral n x).re := by
@@ -420,7 +450,8 @@ theorem iteratedDeriv_re_repeatedGaussianIntegral (n k : ℕ) :
   have hs : (-1 : ℂ) ^ k = (((-1 : ℝ) ^ k : ℝ) : ℂ) := by push_cast; ring
   rw [hs, Complex.re_ofReal_mul]
 
-/-- The weighted function `e^{z²/2} Hh_n(z)` has derivative `-(n + 1) e^{z²/2} Hh_{n+1}(z)`. -/
+/-- The weighted function $`e^{z^2/2} \operatorname{Hh}_n(z)` has derivative
+$`-(n + 1) e^{z^2/2} \operatorname{Hh}_{n+1}(z)`. -/
 theorem hasDerivAt_cexp_mul_repeatedGaussianIntegral (n : ℕ) (z : ℂ) :
     HasDerivAt (fun w => cexp (w ^ 2 / 2) * repeatedGaussianIntegral n w)
       (-((n + 1) * (cexp (z ^ 2 / 2) * repeatedGaussianIntegral (n + 1) z))) z := by
@@ -432,8 +463,8 @@ theorem hasDerivAt_cexp_mul_repeatedGaussianIntegral (n : ℕ) (z : ℂ) :
   convert hE.mul (hasDerivAt_repeatedGaussianIntegral n z) using 1
   ring
 
-/-- The `k`-th derivative of the weighted function `e^{z²/2} Hh_n(z)` is
-`(-1)ᵏ (n + k)!/n! e^{z²/2} Hh_{n+k}(z)`. -/
+/-- The {lean}`k`-th derivative of the weighted function $`e^{z^2/2} \operatorname{Hh}_n(z)` is
+$`(-1)^k \frac{(n + k)!}{n!} e^{z^2/2} \operatorname{Hh}_{n+k}(z)`. -/
 theorem iteratedDeriv_cexp_mul_repeatedGaussianIntegral (n k : ℕ) :
     iteratedDeriv k (fun z => cexp (z ^ 2 / 2) * repeatedGaussianIntegral n z) =
       fun z => (-1) ^ k * ((n + k) ! / n ! : ℂ) *
@@ -450,8 +481,8 @@ theorem iteratedDeriv_cexp_mul_repeatedGaussianIntegral (n k : ℕ) :
     push_cast
     ring
 
-/-- On the real line the weighted function `e^{x²/2} Hh_n(x)` is the real part of its complex
-counterpart. -/
+/-- On the real line the weighted function $`e^{x^2/2} \operatorname{Hh}_n(x)` is the real part of
+its complex counterpart. -/
 private theorem exp_mul_re_repeatedGaussianIntegral (n : ℕ) (x : ℝ) :
     Real.exp (x ^ 2 / 2) * (repeatedGaussianIntegral n x).re =
       (cexp ((x : ℂ) ^ 2 / 2) * repeatedGaussianIntegral n x).re := by
@@ -460,7 +491,8 @@ private theorem exp_mul_re_repeatedGaussianIntegral (n : ℕ) (x : ℝ) :
     ring_nf
   rw [hx, Complex.re_ofReal_mul]
 
-/-- On the real line, `x ↦ e^{x²/2} Hh_n(x)` has derivative `-(n + 1) e^{x²/2} Hh_{n+1}(x)`. -/
+/-- On the real line, $`x \mapsto e^{x^2/2} \operatorname{Hh}_n(x)` has derivative
+$`-(n + 1) e^{x^2/2} \operatorname{Hh}_{n+1}(x)`. -/
 theorem hasDerivAt_exp_mul_re_repeatedGaussianIntegral (n : ℕ) (x : ℝ) :
     HasDerivAt (fun y : ℝ => Real.exp (y ^ 2 / 2) * (repeatedGaussianIntegral n y).re)
       (-((n + 1) * (Real.exp (x ^ 2 / 2) * (repeatedGaussianIntegral (n + 1) x).re))) x := by
@@ -470,8 +502,8 @@ theorem hasDerivAt_exp_mul_re_repeatedGaussianIntegral (n : ℕ) (x : ℝ) :
   rw [hc, neg_re, Complex.re_ofReal_mul, ← exp_mul_re_repeatedGaussianIntegral] at h
   simpa only [← exp_mul_re_repeatedGaussianIntegral] using h
 
-/-- On the real line, the `k`-th derivative of `x ↦ e^{x²/2} Hh_n(x)` is
-`(-1)ᵏ (n + k)!/n! e^{x²/2} Hh_{n+k}(x)`. -/
+/-- On the real line, the {lean}`k`-th derivative of $`x \mapsto e^{x^2/2} \operatorname{Hh}_n(x)`
+is $`(-1)^k \frac{(n + k)!}{n!} e^{x^2/2} \operatorname{Hh}_{n+k}(x)`. -/
 theorem iteratedDeriv_exp_mul_re_repeatedGaussianIntegral (n k : ℕ) :
     iteratedDeriv k (fun x : ℝ => Real.exp (x ^ 2 / 2) * (repeatedGaussianIntegral n x).re) =
       fun x => (-1) ^ k * ((n + k) ! / n ! : ℝ) *
@@ -487,7 +519,7 @@ theorem iteratedDeriv_exp_mul_re_repeatedGaussianIntegral (n k : ℕ) :
     push_cast; ring
   rw [hc, Complex.re_ofReal_mul]
 
-/-- The value at the origin `Hh_n(0) = 2^{(n-1)/2} Γ((n + 1)/2) / n!`. -/
+/-- The value at the origin $`\operatorname{Hh}_n(0) = 2^{(n-1)/2} \Gamma((n + 1)/2) / n!`. -/
 theorem repeatedGaussianIntegral_zero_right (n : ℕ) :
     repeatedGaussianIntegral n 0 =
       ((2 : ℝ) ^ (((n : ℝ) - 1) / 2) * Real.Gamma ((n + 1) / 2) / n ! : ℝ) := by
@@ -506,7 +538,7 @@ theorem repeatedGaussianIntegral_zero_right (n : ℕ) :
   rw [ht]
   ring
 
-/-- Reality and positivity of `Hh_n(x)` for real `x`. -/
+/-- Reality and positivity of $`\operatorname{Hh}_n(x)` for real {lean}`x`. -/
 theorem repeatedGaussianIntegral_ofReal_pos (n : ℕ) (x : ℝ) :
     (repeatedGaussianIntegral n x).im = 0 ∧ 0 < (repeatedGaussianIntegral n x).re := by
   refine ⟨repeatedGaussianIntegral_ofReal_im n x, ?_⟩
@@ -519,8 +551,9 @@ theorem repeatedGaussianIntegral_ofReal_pos (n : ℕ) (x : ℝ) :
   refine lt_of_lt_of_le ?_ (measure_mono (s := Ioi 0) fun t ht => ⟨(hpos t ht).ne', ht⟩)
   simp
 
-/-- On the real line, `Hh₀(x) = √(π/2) erfc(x/√2)`: `Hh₀(x)` is `√(2π)` times the probability
-of exceeding `0` under the Gaussian law of mean `-x` and variance `1`. -/
+/-- On the real line, $`\operatorname{Hh}_0(x) = \sqrt{\pi/2}\, \operatorname{erfc}(x/\sqrt{2})`:
+$`\operatorname{Hh}_0(x)` is $`\sqrt{2\pi}` times the probability of exceeding $`0` under the
+Gaussian law of mean $`-x` and variance $`1`. -/
 theorem repeatedGaussianIntegral_zero_ofReal_eq_erfc (x : ℝ) :
     repeatedGaussianIntegral 0 x = ((√(π / 2) * TauCeti.Real.erfc (x / √2) : ℝ) : ℂ) := by
   -- The integrand of `Hh₀(x)` is `√(2π)` times the Gaussian density of mean `-x`, variance `1`.
@@ -545,7 +578,7 @@ theorem repeatedGaussianIntegral_zero_ofReal_eq_erfc (x : ℝ) :
     TauCeti.Probability.measureReal_Ioi_gaussianReal _ one_ne_zero, hscale]
   simp
 
-/-- `Hh₀(0) = √(π/2)`. -/
+/-- $`\operatorname{Hh}_0(0) = \sqrt{\pi/2}`. -/
 @[simp]
 theorem repeatedGaussianIntegral_zero_zero : repeatedGaussianIntegral 0 0 = (√(π / 2) : ℝ) := by
   rw [← Complex.ofReal_zero, repeatedGaussianIntegral_zero_ofReal_eq_erfc, zero_div,

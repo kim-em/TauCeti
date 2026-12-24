@@ -8,31 +8,37 @@ module
 public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Kernel
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incomplete beta kernel at vertical neighbours
 
-For vertical neighbours `v` and `v + (0, 1)` the integrand of the incomplete beta kernel
-`K_ξ(v₁; v₂) = (2πi)⁻¹ ∫ (1 - z)^(y₁ - y₂) z^(x₂ - x₁ - 1) dz` has an elementary primitive, so the
-kernel is explicit.
+For vertical neighbours $`v` and $`v + (0, 1)` the integrand of the incomplete beta kernel
+$`K_\xi(v_1; v_2) = (2\pi i)^{-1} \int (1 - z)^{y_1 - y_2} z^{x_2 - x_1 - 1} \, dz` has an
+elementary primitive, so the kernel is explicit.
 
-* Going up, `K_ξ(v; v + (0, 1)) = (2πi)⁻¹ ∫ dz / (z (1 - z))`, along a path crossing the real axis
-  in `(-∞, 0)`. The primitive `log (-z) - log (1 - z)` is holomorphic off `[0, ∞)`, which is
-  star-convex about `-1`, so `K_ξ(v; v + (0, 1)) = (arg (-ξ) - arg (1 - ξ)) / π` for `ξ` off
-  `[0, ∞)` (`TauCeti.incompleteBetaKernel_add_snd_one`). At `ξ = ξ(s, t)` this is
-  `-(1 - s - t)`.
-* Going down, `K_ξ(v + (0, 1); v) = (2πi)⁻¹ ∫ (1 - z) / z dz`, along a path crossing in `(0, 1)`,
-  with primitive `log z - z` on the slit plane. So `K_ξ(v + (0, 1); v) = (arg ξ - Im ξ) / π`
-  (`TauCeti.incompleteBetaKernel_add_snd_one_left`), which is `s - Im ξ / π` at `ξ = ξ(s, t)`.
+* Going up, $`K_\xi(v; v + (0, 1)) = (2\pi i)^{-1} \int dz / (z(1 - z))`, along a path crossing the
+  real axis in $`(-\infty, 0)`. The primitive $`\log (-z) - \log (1 - z)` is holomorphic off
+  $`[0, \infty)`, which is star-convex about $`-1`, so
+  $`K_\xi(v; v + (0, 1)) = (\arg(-\xi) - \arg(1 - \xi)) / \pi` for $`\xi` off $`[0, \infty)`
+  ({forward}`TauCeti.incompleteBetaKernel_add_snd_one`). At $`\xi = \xi(s, t)` this is
+  $`-(1 - s - t)`.
+* Going down, $`K_\xi(v + (0, 1); v) = (2\pi i)^{-1} \int (1 - z) / z \, dz`, along a path crossing
+  in $`(0, 1)`, with primitive $`\log z - z` on the slit plane. So
+  $`K_\xi(v + (0, 1); v) = (\arg \xi - \operatorname{Im} \xi) / \pi`
+  ({forward}`TauCeti.incompleteBetaKernel_add_snd_one_left`), which is
+  $`s - \operatorname{Im} \xi / \pi` at $`\xi = \xi(s, t)`.
 
 ## Main results
 
-* `TauCeti.incompleteBetaKernel_add_snd_one`,
-  `TauCeti.incompleteBetaKernel_complexSlope_add_snd_one`: the kernel from `v` to the point above
-  it.
-* `TauCeti.incompleteBetaKernel_add_snd_one_left`,
-  `TauCeti.incompleteBetaKernel_complexSlope_add_snd_one_left`: the kernel from `v + (0, 1)` down
-  to `v`.
+* {forward}`TauCeti.incompleteBetaKernel_add_snd_one`,
+  {forward}`TauCeti.incompleteBetaKernel_complexSlope_add_snd_one`: the kernel from $`v` to the
+  point above it.
+* {forward}`TauCeti.incompleteBetaKernel_add_snd_one_left`,
+  {forward}`TauCeti.incompleteBetaKernel_complexSlope_add_snd_one_left`: the kernel from
+  $`v + (0, 1)` down to $`v`.
 -/
 
 public section
@@ -42,10 +48,10 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti
 
-/-- **The incomplete beta kernel going up.** For `ξ` off `[0, ∞)`,
-`K_ξ(v; v + (0, 1)) = (arg (-ξ) - arg (1 - ξ)) / π`. The integrand is `1 / (z (1 - z))`, with
-primitive `log (-z) - log (1 - z)` off `[0, ∞)`, a region star-convex about the point `-1` where
-the defining path crosses the real axis. -/
+/-- *The incomplete beta kernel going up.* For {lean}`ξ` off $`[0, \infty)`,
+$`K_\xi(v; v + (0, 1)) = (\arg(-\xi) - \arg(1 - \xi)) / \pi`. The integrand is $`1 / (z(1 - z))`,
+with primitive $`\log (-z) - \log (1 - z)` off $`[0, \infty)`, a region star-convex about the point
+$`-1` where the defining path crosses the real axis. -/
 theorem incompleteBetaKernel_add_snd_one {ξ : ℂ} (hξ : -ξ ∈ slitPlane) (v : ℤ × ℤ) :
     incompleteBetaKernel ξ v (v + (0, 1)) = ((arg (-ξ) - arg (1 - ξ)) / π : ℝ) := by
   have h1S {z : ℂ} (hz : -z ∈ slitPlane) : 1 - z ∈ slitPlane := by
@@ -77,7 +83,7 @@ theorem incompleteBetaKernel_add_snd_one {ξ : ℂ} (hξ : -ξ ∈ slitPlane) (v
   · exact ((continuousOn_const.sub continuousOn_id).zpow₀ (-1) fun z hz => Or.inl (h1 hz)).mul
       (continuousOn_id.zpow₀ (-1) fun z hz => Or.inl (h0 hz))
 
-/-- At the complex slope, the kernel going up is `K_ξ(v; v + (0, 1)) = -(1 - s - t)`. -/
+/-- At the complex slope, the kernel going up is $`K_\xi(v; v + (0, 1)) = -(1 - s - t)`. -/
 theorem incompleteBetaKernel_complexSlope_add_snd_one {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : s + t < 1) (v : ℤ × ℤ) :
     incompleteBetaKernel (complexSlope s t) v (v + (0, 1)) = ((-(1 - s - t) : ℝ) : ℂ) := by
@@ -89,9 +95,9 @@ theorem incompleteBetaKernel_complexSlope_add_snd_one {s t : ℝ} (hs : 0 < s) (
   field_simp
   ring
 
-/-- **The incomplete beta kernel going down.** For `ξ` in the slit plane,
-`K_ξ(v + (0, 1); v) = (arg ξ - Im ξ) / π`. The integrand is `(1 - z) / z`, with primitive
-`log z - z` on the slit plane. -/
+/-- *The incomplete beta kernel going down.* For {lean}`ξ` in the slit plane,
+$`K_\xi(v + (0, 1); v) = (\arg \xi - \operatorname{Im} \xi) / \pi`. The integrand is $`(1 - z) / z`,
+with primitive $`\log z - z` on the slit plane. -/
 theorem incompleteBetaKernel_add_snd_one_left {ξ : ℂ} (hξ : ξ ∈ slitPlane) (v : ℤ × ℤ) :
     incompleteBetaKernel ξ (v + (0, 1)) v = ((arg ξ - ξ.im) / π : ℝ) := by
   have hint := curveIntegral_conj_half_add_eq_sub
@@ -111,7 +117,8 @@ theorem incompleteBetaKernel_add_snd_one_left {ξ : ℂ} (hξ : ξ ∈ slitPlane
   · exact ((continuousOn_const.sub continuousOn_id).zpow₀ 1 fun _ _ => Or.inr zero_le_one).mul
       (continuousOn_id.zpow₀ (-1) fun z hz => Or.inl (slitPlane_ne_zero hz))
 
-/-- At the complex slope, the kernel going down is `K_ξ(v + (0, 1); v) = s - Im ξ / π`. -/
+/-- At the complex slope, the kernel going down is
+$`K_\xi(v + (0, 1); v) = s - \operatorname{Im} \xi / \pi`. -/
 theorem incompleteBetaKernel_complexSlope_add_snd_one_left {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : s + t < 1) (v : ℤ × ℤ) :
     incompleteBetaKernel (complexSlope s t) (v + (0, 1)) v =

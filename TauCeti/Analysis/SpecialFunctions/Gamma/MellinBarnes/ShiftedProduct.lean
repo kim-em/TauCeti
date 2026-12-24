@@ -21,71 +21,83 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Mellin–Barnes integral of `Γ(s) Γ(s + p)`
+# The Mellin–Barnes integral of $`\Gamma(s) \Gamma(s + p)`
 
-For `c ∈ Complex.slitPlane`, `p ∉ ℤ`, and any abscissa `σ > max 0 (-Re p)`, the vertical
-Mellin–Barnes integral of the shifted Gamma product `Γ(s) Γ(s + p)` evaluates to the linear
-combination of regularized hypergeometric functions `₀F₁`:
+For {forward_lean}`c ∈ Complex.slitPlane`, $`p \notin \mathbb{Z}`, and any abscissa
+$`\sigma > \max 0 (-\operatorname{Re} p)`, the vertical Mellin–Barnes integral of the shifted Gamma
+product $`\Gamma(s) \Gamma(s + p)` evaluates to the linear combination of regularized hypergeometric
+functions $`{}_0F_1`:
 
-`(1 / 2π) ∫ c^{-(σ + i y)} Γ(σ + i y) Γ(σ + i y + p) dy`
-`  = (π / sin (π p)) (₀F₁(; 1 - p; c) - c ^ p · ₀F₁(; 1 + p; c))`.
+$`(1 / 2\pi) \int c^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(\sigma + i y + p) \, dy`
+$`= (\pi / \sin(\pi p)) \left({}_0F_1(; 1 - p; c) - c^p \cdot {}_0F_1(; 1 + p; c)\right)`.
 
-This is the classical Mellin–Barnes representation of the modified Bessel function `2 c^{p/2}
-K_p(2 √c)` (DLMF 10.32.13, written via DLMF 10.27.4 in terms of `I_{±p}` and hence `₀F₁`),
-and on positive real arguments `c > 0` it evaluates the inverse Mellin transform
-`mellinInv σ (fun s ↦ Γ(s) Γ(s + p)) c`. Together with the Mellin transform of Macdonald's
-integral, this yields the integral representation of generalized Airy functions.
+This is the classical Mellin–Barnes representation of the modified Bessel function
+$`2 c^{p/2} K_p(2 \sqrt{c})` (DLMF 10.32.13, written via DLMF 10.27.4 in terms of $`I_{\pm p}` and
+hence $`{}_0F_1`), and on positive real arguments $`c > 0` it evaluates the inverse Mellin transform
+$`\operatorname{mellinInv}(\sigma, s \mapsto \Gamma(s) \Gamma(s + p), c)`. Together with the Mellin
+transform of Macdonald's integral, this yields the integral representation of generalized Airy
+functions.
 
 ## Proof outline
 
-1. **Exponential decay on vertical strips.** Stirling's vertical-strip formula
-   (`TauCeti.exists_norm_Gamma_add_vertical_strip_le`) gives `‖Γ(s) Γ(s + p)‖` decaying like
-   `(1 + |Im s|)^K e^{-π |Im s|}` uniformly on `Re s ∈ [a, b]`, while `‖c^{-s}‖` grows at most
-   like `e^{|arg c| |Im s|}` (`TauCeti.exists_norm_cpow_strip_le`) with `|arg c| < π` on
-   `Complex.slitPlane`. Hence the integrand decays exponentially in `|Im s|` on every vertical
-   strip, giving vanishing horizontal rectangle caps, while vertical-line Stirling bounds give
-   integrability.
-2. **Simple-pole residues.** For `p ∉ ℤ`, the poles of `c^{-s} Γ(s) Γ(s + p)` form two disjoint
-   simple-pole lattices `-k` and `-p - k` (`k ∈ ℕ`). Euler's reflection formula converts their
-   residues into `(π / sin (π p))` times the terms of `₀F₁(; 1 - p; c)` and
-   `-c ^ p · ₀F₁(; 1 + p; c)`.
-3. **Contour shifting.** `TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue` shifts
-   the vertical line from `σ₂` to any pole-avoiding abscissa `σ₁ ≤ σ₂`, picking up the finite sum
-   of residues over the union of the pole sets in `(σ₁, σ₂)` (valid for all `p : ℂ`, including
-   coincident double poles when `p ∈ ℤ`).
-4. **Left-tail decay.** Choosing a pole-avoiding offset `δ ∈ (0, 1)` via
-   `TauCeti.exists_mem_Ioo_zero_one_sub_ne_intCast` and applying the left-shift Gamma estimate
-   `TauCeti.exists_norm_Gamma_sub_natCast_le` at `σ_N = -N - δ` bounds the shifted vertical
-   integral by `O(‖c‖ ^ N / N!) → 0` as `N → ∞`, so the partial residue sums converge to the full
-   `₀F₁` series.
+1. *Exponential decay on vertical strips.* Stirling's vertical-strip formula
+   ({name}`TauCeti.exists_norm_Gamma_add_vertical_strip_le`) gives $`\|\Gamma(s) \Gamma(s + p)\|`
+   decaying like $`(1 + |\operatorname{Im} s|)^K e^{-\pi |\operatorname{Im} s|}` uniformly on
+   $`\operatorname{Re} s \in [a, b]`, while $`\|c^{-s}\|` grows at most like
+   $`e^{|\arg c| |\operatorname{Im} s|}` ({name}`TauCeti.exists_norm_cpow_strip_le`) with
+   $`|\arg c| < \pi` on {name}`Complex.slitPlane`. Hence the integrand decays exponentially in
+   $`|\operatorname{Im} s|` on every vertical strip, giving vanishing horizontal rectangle caps,
+   while vertical-line Stirling bounds give integrability.
+2. *Simple-pole residues.* For $`p \notin \mathbb{Z}`, the poles of
+   $`c^{-s} \Gamma(s) \Gamma(s + p)` form two disjoint simple-pole lattices $`-k` and $`-p - k`
+   ($`k \in \mathbb{N}`). Euler's reflection formula converts their residues into
+   $`(\pi / \sin(\pi(p)))` times the terms of $`{}_0F_1(; 1 - p; c)` and
+   $`-c^p \cdot {}_0F_1(; 1 + p; c)`.
+3. *Contour shifting.* {name}`TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue`
+   shifts the vertical line from $`\sigma_2` to any pole-avoiding abscissa $`\sigma_1 \le \sigma_2`,
+   picking up the finite sum of residues over the union of the pole sets in $`(\sigma_1, \sigma_2)`
+   (valid for all $`p : \mathbb{C}`, including coincident double poles when $`p \in \mathbb{Z}`).
+4. *Left-tail decay.* Choosing a pole-avoiding offset $`\delta \in (0, 1)` via
+   {name}`TauCeti.exists_mem_Ioo_zero_one_sub_ne_intCast` and applying the left-shift Gamma estimate
+   {name}`TauCeti.exists_norm_Gamma_sub_natCast_le` at $`\sigma_N = -N - \delta` bounds the shifted
+   vertical integral by $`O(\|c\|^N / N!) \to 0` as $`N \to \infty`, so the partial residue sums
+   converge to the full $`{}_0F_1` series.
 
 ## Main results
 
-* `Complex.exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_le`: uniform vertical-strip decay
-  `O((1 + |T|)^K e^{-(π - |arg c|) |T|})` of `c ^ (-s) * (Γ(s) * Γ(s + p))` on `Re s ∈ [a, b]`
-  for `c ≠ 0`.
-* `Complex.integrable_cpow_neg_mul_Gamma_mul_Gamma_add`: vertical-line integrability of
-  `y ↦ c^{-(σ + i y)} Γ(σ + i y) Γ(σ + i y + p)` for `c ∈ slitPlane` and pole-avoiding `σ`.
-* `Complex.residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat` and
-  `Complex.residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat`: the residues at `-k` and
-  `-p - k`, together with their Euler-reflection forms matching `regularizedHGFunCoeff`.
-* `Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral_eq_sum_residue`: the raw
-  finite contour-shift residue-sum identity between any two pole-avoiding vertical lines `σ₁ ≤ σ₂`,
-  valid for arbitrary `p : ℂ` (including integer `p` with double poles).
-* `Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral`: the `regularizedHGFunCoeff`
-  form of the contour-shift identity for `p ∉ ℤ`.
-* `Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add`: evaluation of the vertical integral on
-  `Complex.slitPlane` for `σ > max 0 (-Re p)` and `p ∉ ℤ`.
-* `Complex.mellinInv_Gamma_mul_Gamma_add_eq_regularizedHGFun`: the `mellinInv` form for real
-  `c > 0`.
+* {forward}`Complex.exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_le`: uniform vertical-strip decay
+  $`O((1 + |T|)^K e^{-(\pi - |\arg c|) |T|})` of $`c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` on
+  $`\operatorname{Re} s \in [a, b]` for $`c \ne 0`.
+* {forward}`Complex.integrable_cpow_neg_mul_Gamma_mul_Gamma_add`: vertical-line integrability of
+  $`y \mapsto c^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(\sigma + i y + p)` for
+  {forward_lean (ns := Complex)}`c ∈ slitPlane` and pole-avoiding $`\sigma`.
+* {forward}`Complex.residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat` and
+  {forward}`Complex.residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat`: the residues at $`-k` and
+  $`-p - k`, together with their Euler-reflection forms matching
+  {forward_lean (ns := Complex)}`regularizedHGFunCoeff`.
+* {forward}`Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral_eq_sum_residue`: the raw
+  finite contour-shift residue-sum identity between any two pole-avoiding vertical lines
+  $`\sigma_1 \le \sigma_2`, valid for arbitrary $`p : \mathbb{C}` (including integer $`p` with
+  double poles).
+* {forward}`Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral`: the
+  {forward_lean (ns := Complex)}`regularizedHGFunCoeff` form of the contour-shift identity for
+  $`p \notin \mathbb{Z}`.
+* {forward}`Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_add`: evaluation of the vertical integral
+  on {name}`Complex.slitPlane` for $`\sigma > \max 0 (-\operatorname{Re} p)` and
+  $`p \notin \mathbb{Z}`.
+* {forward}`Complex.mellinInv_Gamma_mul_Gamma_add_eq_regularizedHGFun`: the {name}`mellinInv` form
+  for real $`c > 0`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§5.5, 5.11, 10.27, 10.32 (equations 10.27.4
   and 10.32.13).
-* G. N. Watson, *A Treatise on the Theory of Bessel Functions*, §6.5.
+* G. N. Watson, _A Treatise on the Theory of Bessel Functions_, §6.5.
 -/
 
 public section
@@ -100,15 +112,16 @@ namespace Complex
 
 /-! ### Regularity and vertical-strip decay -/
 
-/-- For `c ≠ 0`, the Mellin–Barnes integrand `s ↦ c ^ (-s) * (Γ(s) * Γ(s + p))` is complex
-differentiable at every `s` avoiding `-ℕ` and `-p - ℕ`. -/
+/-- For $`c \ne 0`, the Mellin–Barnes integrand
+$`s \mapsto c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` is complex differentiable at every
+{lean}`s` avoiding $`-\mathbb{N}` and $`-p - \mathbb{N}`. -/
 private lemma differentiableAt_cpow_neg_mul_Gamma_mul_Gamma_add {c p s : ℂ} (hc : c ≠ 0)
     (hs : ∀ n : ℕ, s ≠ -n) (hsp : ∀ n : ℕ, s + p ≠ -n) :
     DifferentiableAt ℂ (fun z ↦ c ^ (-z) * (Gamma z * Gamma (z + p))) s :=
   (differentiable_neg.const_cpow (Or.inl hc) s).mul ((differentiableAt_Gamma s hs).mul
     ((differentiableAt_Gamma (s + p) hsp).comp s (differentiableAt_id.add_const p)))
 
-/-- Combines a vertical-line `c ^ (-s)` bound with two Stirling vertical Gamma bounds. -/
+/-- Combines a vertical-line $`c^{-s}` bound with two Stirling vertical Gamma bounds. -/
 private lemma norm_cpow_neg_mul_Gamma_mul_Gamma_add_le {c p s : ℂ} {A C₁ C₂ K₁ K₂ y : ℝ}
     (hcpow : ‖c ^ (-s)‖ ≤ A * Real.exp (|c.arg| * |y|))
     (hG₁ : ‖Gamma s‖ ≤ C₁ * (1 + |y|) ^ K₁ * Real.exp (-(π / 2) * |y|))
@@ -134,9 +147,9 @@ private lemma norm_cpow_neg_mul_Gamma_mul_Gamma_add_le {c p s : ℂ} {A C₁ C�
     _ = A * C₁ * C₂ * ((1 + |y|) ^ (K₁ + K₂) * Real.exp (-((π - |c.arg|) * |y|))) := by
         rw [← Real.rpow_add (by positivity), hexp]
 
-/-- On any vertical strip `x ∈ [a, b]` and for `c ≠ 0`, the integrand
-`c ^ (-s) * (Γ(s) * Γ(s + p))` at `s = x + i T` is `O((1 + |T|)^K exp (-(π - |arg c|) |T|))`
-once `|T| ≥ T₀`. -/
+/-- On any vertical strip $`x \in [a, b]` and for $`c \ne 0`, the integrand
+$`c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at $`s = x + i T` is
+$`O((1 + |T|)^K \exp (-(\pi - |\arg c|) |T|))` once $`|T| \ge T_0`. -/
 theorem exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_le {c p : ℂ} (hc : c ≠ 0) (a b : ℝ) :
     ∃ C K T₀ : ℝ, 0 ≤ C ∧ ∀ x ∈ Icc a b, ∀ T : ℝ, T₀ ≤ |T| →
       ‖c ^ (-((x : ℂ) + T * I)) * (Gamma (x + T * I) * Gamma (x + T * I + p))‖ ≤
@@ -157,9 +170,10 @@ theorem exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_le {c p : ℂ} (hc : c ≠ 
     hcpow.trans (mul_le_mul_of_nonneg_right (le_max_left Cz 0) (Real.exp_pos _).le)
   exact norm_cpow_neg_mul_Gamma_mul_Gamma_add_le hcpow' hG₁ hG₂
 
-/-- For `c ∈ Complex.slitPlane` and any abscissa `σ` avoiding the poles of `Γ(s)` and `Γ(s + p)`,
-the vertical Mellin–Barnes integrand `y ↦ c^{-(σ + i y)} Γ(σ + i y) Γ(σ + i y + p)` is
-integrable on `ℝ`. -/
+/-- For {lean}`c ∈ Complex.slitPlane` and any abscissa {lean}`σ` avoiding the poles of $`\Gamma(s)`
+and $`\Gamma(s + p)`, the vertical Mellin–Barnes integrand
+$`y \mapsto c^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(\sigma + i y + p)` is integrable on
+$`\mathbb{R}`. -/
 theorem integrable_cpow_neg_mul_Gamma_mul_Gamma_add {c p : ℂ} (hc : c ∈ slitPlane)
     {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n) (hσp : ∀ n : ℕ, σ + p.re ≠ -n) :
     Integrable fun y : ℝ ↦
@@ -187,8 +201,9 @@ theorem integrable_cpow_neg_mul_Gamma_mul_Gamma_add {c p : ℂ} (hc : c ∈ slit
 
 /-! ### Residues at the two simple-pole lattices -/
 
-/-- The residue of `s ↦ c ^ (-s) * (Γ(s) * Γ(s + p))` at the pole `s = -k` (`k : ℕ`) is
-`(-1) ^ k / k! * c ^ k * Γ(p - k)`, whenever `c ≠ 0` and `p - k` is not a nonpositive integer. -/
+/-- The residue of $`s \mapsto c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at the pole $`s = -k`
+($`k : \mathbb{N}`) is $`(-1)^k / k! \cdot c^k \cdot \Gamma(p - k)`, whenever $`c \ne 0` and
+$`p - k` is not a nonpositive integer. -/
 theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat {c p : ℂ} (hc : c ≠ 0) (k : ℕ)
     (hp : ∀ m : ℕ, p - k ≠ -m) :
     TauCeti.Contour.residue (fun s ↦ c ^ (-s) * (Gamma s * Gamma (s + p))) (-(k : ℂ)) =
@@ -202,7 +217,8 @@ theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat {c p : ℂ} (hc : c ≠
   rw [hfun, residue_Gamma_mul_neg_nat k hw, neg_neg, cpow_natCast, neg_add_eq_sub]
   ring
 
-/-- Translation and `c ^ p` scaling reduces the shifted integrand to parameter `-p` for `c ≠ 0`. -/
+/-- Translation and $`c^p` scaling reduces the shifted integrand to parameter $`-p` for $`c \ne 0`.
+-/
 private lemma residue_cpow_neg_mul_Gamma_mul_Gamma_add_shift {c : ℂ} (hc : c ≠ 0) (p s₀ : ℂ) :
     TauCeti.Contour.residue (fun s ↦ c ^ (-s) * (Gamma s * Gamma (s + p))) s₀ =
       c ^ p * TauCeti.Contour.residue
@@ -216,8 +232,9 @@ private lemma residue_cpow_neg_mul_Gamma_mul_Gamma_add_shift {c : ℂ} (hc : c �
   rw [hfun, TauCeti.Contour.residue_const_mul,
     TauCeti.Contour.residue_comp_add_const (fun w ↦ c ^ (-w) * (Gamma w * Gamma (w + (-p))))]
 
-/-- The residue of `s ↦ c ^ (-s) * (Γ(s) * Γ(s + p))` at the pole `s = -p - k` (`k : ℕ`) is
-`(-1) ^ k / k! * c ^ (p + k) * Γ(-p - k)`, whenever `-p - k` is not a nonpositive integer. -/
+/-- The residue of $`s \mapsto c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at the pole
+$`s = -p - k` ($`k : \mathbb{N}`) is $`(-1)^k / k! \cdot c^{p + k} \cdot \Gamma(-p - k)`, whenever
+$`-p - k` is not a nonpositive integer. -/
 theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat {c p : ℂ} (k : ℕ)
     (hp : ∀ m : ℕ, -p - k ≠ -m) :
     TauCeti.Contour.residue (fun s ↦ c ^ (-s) * (Gamma s * Gamma (s + p))) (-p - k) =
@@ -237,8 +254,9 @@ theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat {c p : ℂ} (k : �
     residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat hc k hp, cpow_add _ _ hc, cpow_natCast]
   ring
 
-/-- For `p ∉ ℤ` and `c ≠ 0`, the residue of `s ↦ c ^ (-s) * (Γ(s) * Γ(s + p))` at `s = -k` is
-`(π / sin (π * p))` times the `k`-th term of `₀F₁(; 1 - p; c)`. -/
+/-- For $`p \notin \mathbb{Z}` and $`c \ne 0`, the residue of
+$`s \mapsto c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at $`s = -k` is {lean}`(π / sin (π * p))`
+times the {lean}`k`-th term of $`{}_0F_1(; 1 - p; c)`. -/
 theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat_eq_regularizedHGFunCoeff
     {c p : ℂ} (hc : c ≠ 0) (hp : ∀ m : ℤ, p ≠ m) (k : ℕ) :
     TauCeti.Contour.residue (fun s ↦ c ^ (-s) * (Gamma s * Gamma (s + p))) (-(k : ℂ)) =
@@ -252,8 +270,9 @@ theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_nat_eq_regularizedHGFunCoef
     regularizedHGFunCoeff_zero_singleton, mul_right_comm, hrefl]
   ring
 
-/-- For `p ∉ ℤ`, the residue of `s ↦ c ^ (-s) * (Γ(s) * Γ(s + p))` at `s = -p - k` is
-`-(π / sin (π * p)) * c ^ p` times the `k`-th term of `₀F₁(; 1 + p; c)`. -/
+/-- For $`p \notin \mathbb{Z}`, the residue of
+$`s \mapsto c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at $`s = -p - k` is
+{lean}`-(π / sin (π * p)) * c ^ p` times the {lean}`k`-th term of $`{}_0F_1(; 1 + p; c)`. -/
 theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat_eq_regularizedHGFunCoeff
     {c p : ℂ} (hp : ∀ m : ℤ, p ≠ m) (k : ℕ) :
     TauCeti.Contour.residue (fun s ↦ c ^ (-s) * (Gamma s * Gamma (s + p))) (-p - k) =
@@ -274,7 +293,8 @@ theorem residue_cpow_neg_mul_Gamma_mul_Gamma_add_neg_sub_nat_eq_regularizedHGFun
 
 /-! ### Finite contour shift between two vertical lines -/
 
-/-- Evaluation of the finite residue sum over the two disjoint pole families in `(σ₁, σ₂]`. -/
+/-- Evaluation of the finite residue sum over the two disjoint pole families in
+$`(\sigma_1, \sigma_2]`. -/
 private lemma sum_residue_strip_cpow_neg_mul_Gamma_mul_Gamma_add
     {c p : ℂ} (hc : c ≠ 0) (hp : ∀ m : ℤ, p ≠ m) (σ₁ σ₂ : ℝ) :
     ∑ s ∈ (gammaPolesRightOf 0 σ₁ ∪ gammaPolesRightOf p σ₁) \
@@ -333,11 +353,12 @@ private lemma sum_residue_strip_cpow_neg_mul_Gamma_mul_Gamma_add
   rw [hsum1, hsum2]
   ring
 
-/-- **Raw finite contour shift for `Γ(s) Γ(s + p)`.** For `c ∈ Complex.slitPlane`, arbitrary
-`p : ℂ` (including integers, where double poles can occur), and any two pole-avoiding abscissas
-`σ₁ ≤ σ₂`, the difference of the vertical integrals along `Re s = σ₂` and `Re s = σ₁` equals
-`2π` times the sum of residues of `c ^ (-s) * (Γ(s) * Γ(s + p))` over the union of the pole
-sets in the open strip `(σ₁, σ₂)`. -/
+/-- *Raw finite contour shift for $`\Gamma(s) \Gamma(s + p)`.* For {lean}`c ∈ Complex.slitPlane`,
+arbitrary $`p : \mathbb{C}` (including integers, where double poles can occur), and any two
+pole-avoiding abscissas $`\sigma_1 \le \sigma_2`, the difference of the vertical integrals along
+$`\operatorname{Re} s = \sigma_2` and $`\operatorname{Re} s = \sigma_1` equals $`2\pi` times the sum
+of residues of $`c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` over the union of the pole sets in
+the open strip $`(\sigma_1, \sigma_2)`. -/
 theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral_eq_sum_residue
     {c p : ℂ} (hc : c ∈ slitPlane) {σ₁ σ₂ : ℝ} (hσ : σ₁ ≤ σ₂)
     (hσ₁ : ∀ n : ℕ, σ₁ ≠ -n) (hσ₁p : ∀ n : ℕ, σ₁ + p.re ≠ -n)
@@ -385,10 +406,12 @@ theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral_eq_sum_residue
     (integrable_cpow_neg_mul_Gamma_mul_Gamma_add hc hσ₂ hσ₂p)
     (integrable_cpow_neg_mul_Gamma_mul_Gamma_add hc hσ₁ hσ₁p) hB hbound
 
-/-- **Finite contour shift for `Γ(s) Γ(s + p)`.** For `c ∈ Complex.slitPlane`, `p ∉ ℤ`, and any
-two pole-avoiding abscissas `σ₁ ≤ σ₂`, the difference of the vertical integrals along `Re s = σ₂`
-and `Re s = σ₁` equals `2π` times the sum of residues of `c ^ (-s) * (Γ(s) * Γ(s + p))` at the
-poles in the open strip `(σ₁, σ₂)`. -/
+/-- *Finite contour shift for $`\Gamma(s) \Gamma(s + p)`.* For {lean}`c ∈ Complex.slitPlane`,
+$`p \notin \mathbb{Z}`, and any two pole-avoiding abscissas $`\sigma_1 \le \sigma_2`, the difference
+of the vertical integrals along $`\operatorname{Re} s = \sigma_2` and
+$`\operatorname{Re} s = \sigma_1` equals $`2\pi` times the sum of residues of
+$`c^{-s} \cdot (\Gamma(s) \cdot \Gamma(s + p))` at the poles in the open strip
+$`(\sigma_1, \sigma_2)`. -/
 theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral
     {c p : ℂ} (hc : c ∈ slitPlane) (hp : ∀ m : ℤ, p ≠ m)
     {σ₁ σ₂ : ℝ} (hσ : σ₁ ≤ σ₂)
@@ -403,10 +426,10 @@ theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral
   rw [integral_cpow_neg_mul_Gamma_mul_Gamma_add_sub_integral_eq_sum_residue hc hσ hσ₁ hσ₁p hσ₂ hσ₂p,
     sum_residue_strip_cpow_neg_mul_Gamma_mul_Gamma_add (slitPlane_ne_zero hc) hp σ₁ σ₂]
 
-/-! ### Vanishing of the shifted vertical integral as `Re s → -∞` -/
+/-! ### Vanishing of the shifted vertical integral as $`\operatorname{Re} s \to -\infty` -/
 
 /-- Uniform pointwise factorial/exponential bound on the left-shifted vertical line
-`Re s = -N - δ` for `N ≥ ⌈p.re - δ⌉₊`. -/
+$`\operatorname{Re} s = -N - \delta` for $`N \ge \lceil \operatorname{Re} p - \delta \rceil_+`. -/
 private lemma exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_sub_natCast_le
     {c p : ℂ} (hc : c ∈ slitPlane) {δ : ℝ} (hδ : δ ∈ Ioo (0 : ℝ) 1)
     (hpδ : ∀ m : ℤ, p.re - δ ≠ m) :
@@ -463,16 +486,17 @@ private lemma exists_norm_cpow_neg_mul_Gamma_mul_Gamma_add_sub_natCast_le
   rw [add_zero, Real.rpow_zero, one_mul] at hcomb
   exact hcomb.trans_eq (by ring)
 
-/-- For `δ ∈ (0, 1)` with `p.re - δ ∉ ℤ`, the shifted abscissa `-N - δ` avoids both `-ℕ` and
-`-p.re - ℕ`. -/
+/-- For $`\delta \in (0, 1)` with $`\operatorname{Re} p - \delta \notin \mathbb{Z}`, the shifted
+abscissa $`-N - \delta` avoids both $`-\mathbb{N}` and $`-\operatorname{Re} p - \mathbb{N}`. -/
 private lemma left_shift_avoids_poles {p : ℂ} {δ : ℝ} (hδ : δ ∈ Ioo (0 : ℝ) 1)
     (hpδ : ∀ m : ℤ, p.re - δ ≠ m) (N : ℕ) :
     (∀ n : ℕ, -(N : ℝ) - δ ≠ -n) ∧ (∀ n : ℕ, -(N : ℝ) - δ + p.re ≠ -n) :=
   ⟨fun n h ↦ TauCeti.neg_ne_intCast_of_mem_Ioo_zero_one hδ ((N : ℤ) - n) (by push_cast; linarith),
    fun n h ↦ hpδ ((N : ℤ) - n) (by push_cast; linarith)⟩
 
-/-- For a fixed offset `δ ∈ (0, 1)` with `p.re - δ ∉ ℤ`, the vertical integral along
-`Re s = -N - δ` tends to `0` as `N → ∞`, with bound `O(‖c‖ ^ N / N!)`. -/
+/-- For a fixed offset $`\delta \in (0, 1)` with $`\operatorname{Re} p - \delta \notin \mathbb{Z}`,
+the vertical integral along $`\operatorname{Re} s = -N - \delta` tends to $`0` as $`N \to \infty`,
+with bound $`O(\|c\|^N / N!)`. -/
 private lemma tendsto_integral_cpow_neg_mul_Gamma_mul_Gamma_add_left
     {c p : ℂ} (hc : c ∈ slitPlane) {δ : ℝ} (hδ : δ ∈ Ioo (0 : ℝ) 1)
     (hpδ : ∀ m : ℤ, p.re - δ ≠ m) :
@@ -494,10 +518,11 @@ private lemma tendsto_integral_cpow_neg_mul_Gamma_mul_Gamma_add_left
 
 /-! ### Main Mellin–Barnes evaluation -/
 
-/-- **Mellin–Barnes integral of `Γ(s) Γ(s + p)` on the slit plane.** For `c ∈ Complex.slitPlane`,
-`p ∉ ℤ`, and any abscissa `σ` with `0 < σ` and `0 < σ + Re p`,
-`∫ c^{-(σ + i y)} Γ(σ + i y) Γ(σ + i y + p) dy` equals
-`2π (π / sin (π p)) (₀F₁(; 1 - p; c) - c ^ p · ₀F₁(; 1 + p; c))`. -/
+/-- *Mellin–Barnes integral of $`\Gamma(s) \Gamma(s + p)` on the slit plane.* For
+{lean}`c ∈ Complex.slitPlane`, $`p \notin \mathbb{Z}`, and any abscissa {lean}`σ` with $`0 < \sigma`
+and $`0 < \sigma + \operatorname{Re} p`,
+$`\int c^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(\sigma + i y + p) \, dy` equals
+$`2\pi (\pi / \sin(\pi p)) \left({}_0F_1(; 1 - p; c) - c^p \cdot {}_0F_1(; 1 + p; c)\right)`. -/
 theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add
     {c p : ℂ} (hc : c ∈ slitPlane) (hp : ∀ m : ℤ, p ≠ m)
     {σ : ℝ} (hσ : 0 < σ) (hσp : 0 < σ + p.re) :
@@ -545,10 +570,10 @@ theorem integral_cpow_neg_mul_Gamma_mul_Gamma_add
       ((hsum1.sub (hsum2.const_mul (c ^ p))).const_mul (π / sin (π * p))).const_mul (2 * (π : ℂ))
   exact tendsto_nhds_unique hlim_lhs hlim_rhs
 
-/-- **Mellin inversion of `Γ(s) Γ(s + p)` as a regularized hypergeometric difference.** For
-`p ∉ ℤ`, `0 < σ`, `0 < σ + Re p`, and real `c > 0`,
-`mellinInv σ (fun s ↦ Γ(s) Γ(s + p)) c` equals
-`(π / sin (π p)) (₀F₁(; 1 - p; c) - c ^ p · ₀F₁(; 1 + p; c))`. -/
+/-- *Mellin inversion of $`\Gamma(s) \Gamma(s + p)` as a regularized hypergeometric difference.* For
+$`p \notin \mathbb{Z}`, $`0 < \sigma`, $`0 < \sigma + \operatorname{Re} p`, and real $`c > 0`,
+$`\operatorname{mellinInv}(\sigma, s \mapsto \Gamma(s) \Gamma(s + p), c)` equals
+$`(\pi / \sin(\pi p)) \left({}_0F_1(; 1 - p; c) - c^p \cdot {}_0F_1(; 1 + p; c)\right)`. -/
 theorem mellinInv_Gamma_mul_Gamma_add_eq_regularizedHGFun
     {p : ℂ} (hp : ∀ m : ℤ, p ≠ m)
     {σ : ℝ} (hσ : 0 < σ) (hσp : 0 < σ + p.re)

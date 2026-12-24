@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import TauCeti.Analysis.SpecialFunctions.Gamma.HalfPlane
 
+set_option doc.verso true
+
 /-!
 # A vertical bound for the real archimedean factor
 
@@ -22,8 +24,8 @@ open Complex
 
 namespace TauCeti.Complex
 
-/-- `Γ_ℝ(z)` is bounded by a strip-dependent constant times `(1 + ‖z‖)⁻¹` on a closed
-vertical strip strictly to the right of zero. -/
+/-- $`\Gamma_{\mathbb{R}}(z)` is bounded by a strip-dependent constant times $`(1 + \|z\|)^{-1}` on
+a closed vertical strip strictly to the right of zero. -/
 theorem exists_norm_Gammaℝ_mul_one_add_norm_le_of_re_mem_Icc {a b : ℝ} (ha : 0 < a) :
     ∃ C > 0, ∀ z : ℂ, z.re ∈ Set.Icc a b → ‖Gammaℝ z‖ * (1 + ‖z‖) ≤ C := by
   let B (x : ℝ) := Real.pi ^ (-x / 2) * (x / 2 + 2) ^ (x / 2 + 2)

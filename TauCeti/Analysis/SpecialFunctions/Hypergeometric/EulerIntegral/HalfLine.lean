@@ -7,32 +7,39 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Loop.Infinity
 
+import scripts.DocRoles
+
+set_option doc.verso true
+
 /-!
 # Euler's integral over the half-line
 
-The substitution `t = s / (1 + s)` carries Euler's integral over `[0, 1]` (DLMF 15.6.1) to an
-integral over `(0, ∞)` of the real-ray kernel `Complex.hypergeometricLoopInfinityRay`,
+The substitution $`t = s / (1 + s)` carries Euler's integral over $`[0, 1]` (DLMF 15.6.1) to an
+integral over $`(0, \infty)` of the real-ray kernel {name}`Complex.hypergeometricLoopInfinityRay`,
 
-`s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a}`,
+$$`s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a}`,
 
 with principal powers. The identity of the two integrals is
-`Complex.integral_hypergeometricLoopInfinityRay_eq` at radius zero; it holds for all complex
-`a`, `b`, `c` and `z` as an identity of totalized integrals. Normalized by `Γ(b) Γ(c - b)`, it
-expresses `Complex.eulerIntegral` as the half-line integral of DLMF 15.6.2_5. For
-`0 < re b < re c` and `1 - z ∈ slitPlane` the half-line integrand is integrable
-(`Complex.integrableOn_Ioi_zero_hypergeometricLoopInfinityRay`); there Euler's integral
-represents the regularized Gauss function `𝐅(a, b; c; z)`, which on the unit disk is
-`Complex.regularizedGaussHGFun_eq_eulerIntegral`.
+{name}`Complex.integral_hypergeometricLoopInfinityRay_eq` at radius zero; it holds for all complex
+$`a`, $`b`, $`c` and $`z` as an identity of totalized integrals. Normalized by
+$`\Gamma(b) \Gamma(c - b)`, it expresses {name}`Complex.eulerIntegral` as the half-line integral of
+DLMF 15.6.2\_5. For $`0 < \operatorname{re} b < \operatorname{re} c` and
+{forward_lean (ns := Complex)}`1 - z ∈ slitPlane` the half-line integrand is integrable
+({name}`Complex.integrableOn_Ioi_zero_hypergeometricLoopInfinityRay`); there Euler's integral
+represents the regularized Gauss function $`\mathbf{F}(a, b; c; z)`, which on the unit disk is
+{name}`Complex.regularizedGaussHGFun_eq_eulerIntegral`.
 
 ## Main results
 
-* `Complex.eulerIntegral_eq_integral_Ioi`: `eulerIntegral a b c z` is
-  `(Γ(b) Γ(c - b))⁻¹ ∫₀^∞ s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a} ds` (DLMF 15.6.2_5).
+* {forward}`Complex.eulerIntegral_eq_integral_Ioi`:
+  {forward_lean (ns := Complex)}`eulerIntegral a b c z` is
+  $`(\Gamma(b) \Gamma(c - b))^{-1} \int_0^\infty s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a} \, ds`
+  (DLMF 15.6.2\_5).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.6 (equations 15.6.1 and 15.6.2_5),
-  <https://dlmf.nist.gov/15.6>.
+* NIST Digital Library of Mathematical Functions, §15.6 (equations 15.6.1 and 15.6.2\_5),
+  {url}`https://dlmf.nist.gov/15.6`.
 -/
 
 public section
@@ -41,12 +48,12 @@ open Set MeasureTheory
 
 namespace Complex
 
-/-- **Euler's integral as a half-line integral** (DLMF 15.6.2_5). For all complex `a`, `b`, `c`
-and `z`,
-`eulerIntegral a b c z = (Γ(b) Γ(c - b))⁻¹ ∫₀^∞ s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a} ds`,
-the integrand being `hypergeometricLoopInfinityRay a b c z`. Where `0 < re b < re c` and
-`1 - z ∈ slitPlane` the integral converges
-(`Complex.integrableOn_Ioi_zero_hypergeometricLoopInfinityRay`). -/
+/-- *Euler's integral as a half-line integral* (DLMF 15.6.2\_5). For all complex {lean}`a`,
+{lean}`b`, {lean}`c` and {lean}`z`,
+$$`\operatorname{eulerIntegral}(a, b, c, z) = (\Gamma(b) \Gamma(c - b))^{-1} \int_0^\infty s^{b - 1} (1 + s)^{a - c} (1 + s - z s)^{-a} \, ds`,
+the integrand being {lean}`hypergeometricLoopInfinityRay a b c z`. Where
+$`0 < \operatorname{re} b < \operatorname{re} c` and {lean}`1 - z ∈ slitPlane` the integral
+converges ({name}`Complex.integrableOn_Ioi_zero_hypergeometricLoopInfinityRay`). -/
 theorem eulerIntegral_eq_integral_Ioi (a b c z : ℂ) :
     eulerIntegral a b c z = (Gamma b * Gamma (c - b))⁻¹ *
       ∫ s : ℝ in Ioi 0, hypergeometricLoopInfinityRay a b c z s := by

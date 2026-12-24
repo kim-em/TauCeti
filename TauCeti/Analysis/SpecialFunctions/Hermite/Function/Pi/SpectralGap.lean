@@ -9,50 +9,57 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Parseval
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Oscillator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spectral gap of the harmonic oscillator on `ℝ^ι`
+# The spectral gap of the harmonic oscillator on $`\mathbb{R}^{\iota}`
 
-For frequencies `ωᵢ > 0`, the harmonic oscillator `H = ∑ᵢ (-∂ᵢ² + ωᵢ² xᵢ²)` on `ℝ^ι` has the
-dilated multi-index Hermite functions `Ψ_a(x) = ∏ᵢ ψ_{aᵢ}(√ωᵢ xᵢ)` as eigenfunctions, with
-eigenvalues `∑ᵢ ωᵢ (2aᵢ + 1)`. Its lowest eigenvalue `∑ᵢ ωᵢ` belongs to the Gaussian ground state
-`Ψ_0`, and every other eigenvalue exceeds it by at least `2 minᵢ ωᵢ`. This file proves the
-corresponding inequality for the quadratic form of `H` on compactly supported `C²` functions,
-which is what the spectral decomposition gives without a self-adjoint realization of `H`: if `u`
-is orthogonal to `Ψ_0` and `κ ≤ ωᵢ` for every `i`, then
+For frequencies $`\omega_i > 0`, the harmonic oscillator
+$`H = \sum_i (-\partial_i^2 + \omega_i^2 x_i^2)` on $`\mathbb{R}^{\iota}` has the dilated
+multi-index Hermite functions $`\Psi_a(x) = \prod_i \psi_{a_i}(\sqrt{\omega_i} x_i)` as
+eigenfunctions, with eigenvalues $`\sum_i \omega_i (2a_i + 1)`. Its lowest eigenvalue
+$`\sum_i \omega_i` belongs to the Gaussian ground state $`\Psi_0`, and every other eigenvalue
+exceeds it by at least $`2 \min_i \omega_i`. This file proves the corresponding inequality for the
+quadratic form of $`H` on compactly supported $`C^2` functions, which is what the spectral
+decomposition gives without a self-adjoint realization of $`H`: if $`u` is orthogonal to $`\Psi_0`
+and $`\kappa \le \omega_i` for every $`i`, then
 
-`(∑ᵢ ωᵢ + 2κ) ∫ u² ≤ ∑ᵢ (∫ -∂ᵢ²u · u + ωᵢ² ∫ xᵢ² u²)`
+$`\left(\sum_i \omega_i + 2\kappa\right) \int u^2 \le \sum_i \left(\int -\partial_i^2 u \cdot u + \omega_i^2 \int x_i^2 u^2\right)`
 
-(`TauCeti.add_two_mul_mul_integral_sq_le_sum_integral_neg_fderiv_fderiv_mul_add_mul_integral`).
-Without the orthogonality the bound is only `∑ᵢ ωᵢ ∫ u²`, the uncertainty inequality
-`TauCeti.abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add`, whose constant is the
-ground state energy. The gap inequality says that the ground state is the only obstruction to
+({forward}`TauCeti.add_two_mul_mul_integral_sq_le_sum_integral_neg_fderiv_fderiv_mul_add_mul_integral`).
+Without the orthogonality the bound is only $`\sum_i \omega_i \int u^2`, the uncertainty inequality
+{name}`TauCeti.abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add`, whose constant is
+the ground state energy. The gap inequality says that the ground state is the only obstruction to
 the larger constant.
 
-The proof expands `u` in the dilated Hermite functions. Parseval's identity for the Hermite basis
-`TauCeti.hermiteFunctionPiBasis` of `L²(ℝ^ι)` holds for the dilated family after the change of
-variables `xᵢ ↦ cᵢ xᵢ`, which scales integrals by `|∏ᵢ cᵢ|⁻¹`
-(`TauCeti.integral_comp_mul_pi`); this is
-`TauCeti.hasSum_integral_prod_hermiteFunction_comp_mul_mul_mul_integral`. Integrating by parts
-twice moves each `-∂ᵢ² + cᵢ⁴ xᵢ²` onto the Hermite function, whose eigenvalue `cᵢ² (2aᵢ + 1)`
-it produces (`TauCeti.integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add`). So
-the quadratic form of each oscillator is the sum of the squared Hermite coefficients of `u`
-weighted by these eigenvalues
-(`TauCeti.hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul`), and the gap is a termwise
-comparison of two convergent series in which the coefficient of the ground state vanishes.
+The proof expands $`u` in the dilated Hermite functions. Parseval's identity for the Hermite basis
+{name}`TauCeti.hermiteFunctionPiBasis` of $`L^2(\mathbb{R}^{\iota})` holds for the dilated family
+after the change of variables $`x_i \mapsto c_i x_i`, which scales integrals by
+$`\left|\prod_i c_i\right|^{-1}`
+({name (scope := "TauCeti.MeasureTheory.Integral.Dilation")}`TauCeti.integral_comp_mul_pi`); this is
+{name}`TauCeti.hasSum_integral_prod_hermiteFunction_comp_mul_mul_mul_integral`. Integrating by parts
+twice moves each $`-\partial_i^2 + c_i^4 x_i^2` onto the Hermite function, whose eigenvalue
+$`c_i^2 (2a_i + 1)` it produces
+({forward}`TauCeti.integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add`). So the
+quadratic form of each oscillator is the sum of the squared Hermite coefficients of $`u` weighted by
+these eigenvalues ({forward}`TauCeti.hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul`), and
+the gap is a termwise comparison of two convergent series in which the coefficient of the ground
+state vanishes.
 
 ## Main results
 
-* `TauCeti.integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add`: the oscillator
-  acts on the Hermite coefficients by its eigenvalues.
-* `TauCeti.hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul`: the quadratic form of one
-  oscillator in the Hermite coefficients.
-* `TauCeti.add_two_mul_mul_integral_sq_le_sum_integral_neg_fderiv_fderiv_mul_add_mul_integral`: the
-  spectral gap of the harmonic oscillator above its ground state.
+* {forward}`TauCeti.integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add`: the
+  oscillator acts on the Hermite coefficients by its eigenvalues.
+* {forward}`TauCeti.hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul`: the quadratic form of
+  one oscillator in the Hermite coefficients.
+* {forward}`TauCeti.add_two_mul_mul_integral_sq_le_sum_integral_neg_fderiv_fderiv_mul_add_mul_integral`:
+  the spectral gap of the harmonic oscillator above its ground state.
 
 ## References
 
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer (1987),
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer (1987),
   Chapter 11 (the harmonic-oscillator model of the Witten Laplacian).
 -/
 
@@ -66,8 +73,8 @@ open MeasureTheory
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Away from the ground state, the oscillator eigenvalue `∑ᵢ ωᵢ (2aᵢ + 1)` is at least
-`∑ᵢ ωᵢ + 2κ` when `0 ≤ κ ≤ ωᵢ` for every `i`. -/
+/-- Away from the ground state, the oscillator eigenvalue $`\sum_i \omega_i (2a_i + 1)` is at least
+$`\sum_i \omega_i + 2\kappa` when $`0 \le \kappa \le \omega_i` for every $`i`. -/
 private theorem sum_add_two_mul_le_sum_mul_two_mul_add_one {ω : ι → ℝ} {κ : ℝ} (hκ0 : 0 ≤ κ)
     (hκ : ∀ i, κ ≤ ω i) {a : ι → ℕ} (ha : a ≠ 0) :
     ∑ i, ω i + 2 * κ ≤ ∑ i, ω i * (2 * a i + 1) := by
@@ -84,9 +91,10 @@ private theorem sum_add_two_mul_le_sum_mul_two_mul_add_one {ω : ι → ℝ} {κ
 
 variable [DecidableEq ι]
 
-/-- **The oscillator acts on Hermite coefficients by its eigenvalues.** For a compactly supported
-`C²` function `u`, integrating by parts twice moves the oscillator `-∂ᵢ² + cᵢ⁴ xᵢ²` onto the
-dilated Hermite function `∏ⱼ ψ_{aⱼ}(cⱼ xⱼ)`, of which it is the eigenvalue `cᵢ² (2aᵢ + 1)`. -/
+/-- *The oscillator acts on Hermite coefficients by its eigenvalues.* For a compactly supported
+$`C^2` function {lean}`u`, integrating by parts twice moves the oscillator
+$`-\partial_i^2 + c_i^4 x_i^2` onto the dilated Hermite function $`\prod_j \psi_{a_j}(c_j x_j)`, of
+which it is the eigenvalue $`c_i^2 (2a_i + 1)`. -/
 theorem integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add (c : ι → ℝ)
     {u : (ι → ℝ) → ℝ} (hu : ContDiff ℝ 2 u) (huc : HasCompactSupport u) (a : ι → ℕ) (i : ι) :
     ∫ x, (∏ j, hermiteFunction (a j) (c j * x j)) *
@@ -128,10 +136,11 @@ theorem integral_prod_hermiteFunction_comp_mul_mul_neg_fderiv_fderiv_add (c : ι
           rw [heig]
           ring
 
-/-- **The quadratic form of one oscillator in Hermite coefficients.** For nonzero dilation factors
-`cⱼ` and a compactly supported `C²` function `u`, the squared coefficients
-`(∫ ∏ⱼ ψ_{aⱼ}(cⱼ xⱼ) u(x) dx)²`, weighted by the eigenvalues `cᵢ² (2aᵢ + 1)` of the oscillator
-`-∂ᵢ² + cᵢ⁴ xᵢ²`, sum to `|∏ⱼ cⱼ|⁻¹` times its quadratic form on `u`. -/
+/-- *The quadratic form of one oscillator in Hermite coefficients.* For nonzero dilation factors
+$`c_j` and a compactly supported $`C^2` function {lean}`u`, the squared coefficients
+$`\left(\int \prod_j \psi_{a_j}(c_j x_j) u(x) \, dx\right)^2`, weighted by the eigenvalues
+$`c_i^2 (2a_i + 1)` of the oscillator $`-\partial_i^2 + c_i^4 x_i^2`, sum to
+$`\left|\prod_j c_j\right|^{-1}` times its quadratic form on {lean}`u`. -/
 theorem hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul {c : ι → ℝ} (hc : ∀ i, c i ≠ 0)
     {u : (ι → ℝ) → ℝ} (hu : ContDiff ℝ 2 u) (huc : HasCompactSupport u) (i : ι) :
     HasSum (fun a : ι → ℕ ↦ c i ^ 2 * (2 * a i + 1) *
@@ -155,7 +164,7 @@ theorem hasSum_mul_sq_integral_prod_hermiteFunction_comp_mul_mul {c : ι → ℝ
     ring
 
 /-- The spectral gap for Lebesgue measure and positive frequencies, through the Hermite expansion
-in the dilation `cᵢ = √ωᵢ`. -/
+in the dilation $`c_i = \sqrt{\omega}_i`. -/
 private theorem add_two_mul_mul_integral_sq_le_sum_integral_of_pos {ω : ι → ℝ}
     (hω : ∀ i, 0 < ω i) {κ : ℝ} (hκ0 : 0 ≤ κ) (hκ : ∀ i, κ ≤ ω i) {u : (ι → ℝ) → ℝ}
     (hu : ContDiff ℝ 2 u) (huc : HasCompactSupport u)
@@ -195,13 +204,15 @@ private theorem add_two_mul_mul_integral_sq_le_sum_integral_of_pos {ω : ι → 
   rw [← mul_assoc, mul_comm _ (|∏ j, c j|⁻¹), mul_assoc] at this
   exact le_of_mul_le_mul_left this hJ
 
-/-- **The spectral gap of the harmonic oscillator.** Let `u` be a compactly supported `C²`
-function on `ℝ^ι`, orthogonal to the Gaussian ground state `∏ᵢ ψ₀(√ωᵢ xᵢ)` of the oscillator
-`∑ᵢ (-∂ᵢ² + ωᵢ² xᵢ²)`. If `κ ≤ ωᵢ` for every `i`, the quadratic form
-`∑ᵢ (∫ -∂ᵢ²u · u + ωᵢ² ∫ xᵢ² u²)` of the oscillator on `u` is at least `∑ᵢ ωᵢ + 2κ` times
-`∫ u²`: the excited states lie at least `2 minᵢ ωᵢ` above the ground state energy `∑ᵢ ωᵢ`. For
-`κ ≤ 0` this is the uncertainty inequality and needs no orthogonality. The integrals are against
-an arbitrary additive Haar measure. -/
+/-- *The spectral gap of the harmonic oscillator.* Let {lean}`u` be a compactly supported $`C^2`
+function on $`\mathbb{R}^{\iota}`, orthogonal to the Gaussian ground state
+$`\prod_i \psi_0(\sqrt{\omega_i} x_i)` of the oscillator
+$`\sum_i (-\partial_i^2 + \omega_i^2 x_i^2)`. If $`\kappa \le \omega_i` for every $`i`, the
+quadratic form $`\sum_i \left(\int -\partial_i^2 u \cdot u + \omega_i^2 \int x_i^2 u^2\right)` of
+the oscillator on {lean}`u` is at least $`\sum_i \omega_i + 2\kappa` times $`\int u^2`: the excited
+states lie at least $`2 \min_i \omega_i` above the ground state energy $`\sum_i \omega_i`. For
+$`\kappa \le 0` this is the uncertainty inequality and needs no orthogonality. The integrals are
+against an arbitrary additive Haar measure. -/
 theorem add_two_mul_mul_integral_sq_le_sum_integral_neg_fderiv_fderiv_mul_add_mul_integral
     {μ : Measure (ι → ℝ)} [μ.IsAddHaarMeasure] {ω : ι → ℝ} {κ : ℝ} (hκ : ∀ i, κ ≤ ω i)
     {u : (ι → ℝ) → ℝ} (hu : ContDiff ℝ 2 u) (huc : HasCompactSupport u)

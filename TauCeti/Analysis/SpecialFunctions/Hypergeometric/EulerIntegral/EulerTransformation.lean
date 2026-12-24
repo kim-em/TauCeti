@@ -10,19 +10,21 @@ public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.RealIdentity
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's transformation on the unit disc
 
-`Complex.regularizedGaussHGFun_euler` proves Euler's transformation for the regularized Gauss
-function by applying Pfaff's transformation twice on a real segment and then
-continuing analytically.
-`Complex.ordinaryHypergeometric_euler` gives the ordinary form when the lower parameter is not a
-nonpositive integer.
+{forward}`Complex.regularizedGaussHGFun_euler` proves Euler's transformation for the regularized
+Gauss function by applying Pfaff's transformation twice on a real segment and then continuing
+analytically. {forward}`Complex.ordinaryHypergeometric_euler` gives the ordinary form when the lower
+parameter is not a nonpositive integer.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 15.8.1, <https://dlmf.nist.gov/15.8>.
+* NIST Digital Library of Mathematical Functions, 15.8.1, {url}`https://dlmf.nist.gov/15.8`.
 -/
 
 public section
@@ -32,7 +34,7 @@ open scoped Real Topology
 
 namespace Complex
 
-/-- Euler's transformation on the real segment `|x| < 1/2`, by Pfaff's transformation applied
+/-- Euler's transformation on the real segment $`|x| < 1/2`, by Pfaff's transformation applied
 twice. -/
 private theorem regularizedGaussHGFun_euler_ofReal (a b c : ℂ) {x : ℝ} (hx : |x| < 1 / 2) :
     regularizedGaussHGFun a b c x =
@@ -77,7 +79,7 @@ private theorem regularizedGaussHGFun_euler_ofReal (a b c : ℂ) {x : ℝ} (hx :
     _ = _ := by rw [← mul_assoc, hfactor]
 
 /-- Euler's transformation (DLMF 15.8.1) for the regularized Gauss function on the unit disc:
-`𝐅(a, b; c; z) = (1 − z)^{c−a−b} 𝐅(c − a, c − b; c; z)`. -/
+$`\mathbf{F}(a, b; c; z) = (1 - z)^{c-a-b} \mathbf{F}(c - a, c - b; c; z)`. -/
 theorem regularizedGaussHGFun_euler (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z =
       (1 - z) ^ (c - a - b) * regularizedGaussHGFun (c - a) (c - b) c z := by
@@ -100,7 +102,8 @@ theorem regularizedGaussHGFun_euler (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     (convex_ball 0 1).isPreconnected (t₀ := 0) (by simp)
     hev.frequently (by simpa using hz)
 
-/-- Euler's transformation (DLMF 15.8.1) for `₂F₁` on the unit disc, for `c ∉ −ℕ`. -/
+/-- Euler's transformation (DLMF 15.8.1) for $`{}_2F_1` on the unit disc, for
+$`c \notin -\mathbb{N}`. -/
 theorem ordinaryHypergeometric_euler (a b : ℂ) {c : ℂ} (hc : ∀ k : ℕ, c ≠ -k) {z : ℂ}
     (hz : ‖z‖ < 1) :
     ₂F₁ a b c z = (1 - z) ^ (c - a - b) * ₂F₁ (c - a) (c - b) c z := by

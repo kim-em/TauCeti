@@ -11,52 +11,63 @@ import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import TauCeti.MeasureTheory.Function.PolynomialMemLp
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.Distributions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laguerre measure
 
-The generalized Laguerre polynomials `Lₙ^{(α)}` are orthogonal for the weight `x ^ α * exp (-x)` on
-the half-line `(0, ∞)`. This file defines the corresponding measure `Polynomial.laguerreMeasure α`,
-Lebesgue measure on `Set.Ioi 0` weighted by that density, and records the facts about it that the
-Laguerre orthogonality relation and the Laguerre `L²` bases consume.
+The generalized Laguerre polynomials $`L_n^{(\alpha)}` are orthogonal for the weight
+$`x^{\alpha} \cdot \exp (-x)` on the half-line $`(0, \infty)`. This file defines the corresponding
+measure {forward_lean}`Polynomial.laguerreMeasure α`, Lebesgue measure on {lean}`Set.Ioi 0` weighted
+by that density, and records the facts about it that the Laguerre orthogonality relation and the
+Laguerre $`L^2` bases consume.
 
-The weight is the Gamma density up to normalization, so every moment is a value of `Real.Gamma`:
-`∫ x ^ s ∂(laguerreMeasure α) = Γ(s + α + 1)` whenever `-1 < s + α` (`Real.Gamma_eq_integral`).
-At `s = 0` this is the total mass `Γ(α + 1)`, and the measure is finite exactly when `-1 < α`:
-for `α ≤ -1` the density is not integrable at the origin. For `-1 < α` the Laguerre measure is
-the Gamma law `ProbabilityTheory.gammaMeasure (α + 1) 1` scaled by its normalizing constant
-`Γ(α + 1)`. The moment formulas hold for every `α`, including `α ≤ -1`, where the measure is
-infinite but `x ^ s` is still integrable when `-1 < s + α`.
+The weight is the Gamma density up to normalization, so every moment is a value of
+{name}`Real.Gamma`: $`\int x^s \, d\operatorname{laguerreMeasure}(\alpha) = \Gamma(s + \alpha + 1)`
+whenever $`-1 < s + \alpha` ({name}`Real.Gamma_eq_integral`). At $`s = 0` this is the total mass
+$`\Gamma(\alpha + 1)`, and the measure is finite exactly when $`-1 < \alpha`: for $`\alpha \le -1`
+the density is not integrable at the origin. For $`-1 < \alpha` the Laguerre measure is the Gamma
+law {forward_lean}`ProbabilityTheory.gammaMeasure (α + 1) 1` scaled by its normalizing constant
+$`\Gamma(\alpha + 1)`. The moment formulas hold for every $`\alpha`, including $`\alpha \le -1`,
+where the measure is infinite but $`x^s` is still integrable when $`-1 < s + \alpha`.
 
-For `-1 < α` the measure has a finite exponential moment `∫ exp (a * |x|) < ∞` for every `a < 1`.
-This is the hypothesis of the moment-determinacy argument behind
-`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`, the density of polynomials in
-`L²(laguerreMeasure α)`. For `-1 < α` every polynomial is integrable against the measure as well.
-The measure is sigma-finite for every `α`.
+For $`-1 < \alpha` the measure has a finite exponential moment $`\int \exp(a \cdot |x|) < \infty`
+for every $`a < 1`. This is the hypothesis of the moment-determinacy argument behind
+{name (scope := "TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness")}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`,
+the density of polynomials in $`L^2(\operatorname{laguerreMeasure}(\alpha))`. For $`-1 < \alpha`
+every polynomial is integrable against the measure as well. The measure is sigma-finite for every
+$`\alpha`.
 
 ## Main definitions
 
-* `Polynomial.laguerreMeasure α`: the measure `x ^ α * exp (-x) dx` on `(0, ∞)`.
+* {forward_lean}`Polynomial.laguerreMeasure α`: the measure $`x^{\alpha} \cdot \exp(-x, dx)` on
+  $`(0, \infty)`.
 
 ## Main statements
 
-* `Polynomial.sqrt_laguerreWeight`: the square root of the weight used in the Laguerre functions.
-* `Polynomial.laguerreMeasure_eq_smul_gammaMeasure`: the comparison with the Gamma law.
-* `Polynomial.integral_laguerreMeasure`: integration against the Laguerre measure as a weighted
-  integral over `Set.Ioi 0`.
-* `Polynomial.integral_smul_laguerreMeasure`: multiplying by `x` raises `α` by one.
-* `Polynomial.integral_rpow_laguerreMeasure`: the moments `∫ x ^ s = Γ(s + α + 1)`.
-* `Polynomial.laguerreMeasure_univ`: the total mass is `Γ(α + 1)`.
-* `Polynomial.isFiniteMeasure_laguerreMeasure_iff`: the measure is finite iff `-1 < α`.
-* `Polynomial.sigmaFinite_laguerreMeasure`: the measure is sigma-finite for every `α`.
-* `Polynomial.integrable_exp_mul_abs_laguerreMeasure`: the finite exponential moments.
-* `Polynomial.integrable_eval_laguerreMeasure`: polynomials are integrable.
+* {forward}`Polynomial.sqrt_laguerreWeight`: the square root of the weight used in the Laguerre
+  functions.
+* {forward}`Polynomial.laguerreMeasure_eq_smul_gammaMeasure`: the comparison with the Gamma law.
+* {forward}`Polynomial.integral_laguerreMeasure`: integration against the Laguerre measure as a
+  weighted integral over {lean}`Set.Ioi 0`.
+* {forward}`Polynomial.integral_smul_laguerreMeasure`: multiplying by $`x` raises $`\alpha` by one.
+* {forward}`Polynomial.integral_rpow_laguerreMeasure`: the moments
+  $`\int x^s = \Gamma(s + \alpha + 1)`.
+* {forward}`Polynomial.laguerreMeasure_univ`: the total mass is $`\Gamma(\alpha + 1)`.
+* {forward}`Polynomial.isFiniteMeasure_laguerreMeasure_iff`: the measure is finite iff
+  $`-1 < \alpha`.
+* {forward}`Polynomial.sigmaFinite_laguerreMeasure`: the measure is sigma-finite for every
+  $`\alpha`.
+* {forward}`Polynomial.integrable_exp_mul_abs_laguerreMeasure`: the finite exponential moments.
+* {forward}`Polynomial.integrable_eval_laguerreMeasure`: polynomials are integrable.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, Table 18.3.1 (the Laguerre weight) and
-  5.2.1 (Euler's integral for `Γ`).
-* G. Szegő, *Orthogonal Polynomials*, Ch. V.
+* DLMF, _NIST Digital Library of Mathematical Functions_, Table 18.3.1 (the Laguerre weight) and
+  5.2.1 (Euler's integral for $`\Gamma`).
+* G. Szegő, _Orthogonal Polynomials_, Ch. V.
 -/
 
 public section
@@ -65,41 +76,46 @@ open MeasureTheory Real Set
 
 namespace Polynomial
 
-/-- The **Laguerre measure** with parameter `α`: Lebesgue measure on `(0, ∞)` weighted by
-`x ^ α * exp (-x)`, the orthogonality measure of the generalized Laguerre polynomials. It is finite
-exactly when `-1 < α` (`Polynomial.isFiniteMeasure_laguerreMeasure_iff`). -/
+/-- The *Laguerre measure* with parameter {lean}`α`: Lebesgue measure on $`(0, \infty)` weighted by
+$`x^{\alpha} \cdot \exp (-x)`, the orthogonality measure of the generalized Laguerre polynomials. It
+is finite exactly when $`-1 < \alpha` ({forward}`Polynomial.isFiniteMeasure_laguerreMeasure_iff`).
+-/
 noncomputable def laguerreMeasure (α : ℝ) : Measure ℝ :=
   (volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (x ^ α * exp (-x))
 
-/-- Unfolds `Polynomial.laguerreMeasure` to the weighted restricted Lebesgue measure, the shape in
-which `TauCeti.hilbertBasisOfWeightedMeasure` takes its measure. -/
+/-- Unfolds {name}`Polynomial.laguerreMeasure` to the weighted restricted Lebesgue measure, the
+shape in which
+{name (scope := "TauCeti.Analysis.InnerProductSpace.WeightedOrthogonalBasis")}`TauCeti.hilbertBasisOfWeightedMeasure`
+takes its measure. -/
 theorem laguerreMeasure_def (α : ℝ) :
     laguerreMeasure α =
       (volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (x ^ α * exp (-x)) :=
   (rfl)
 
-/-- The Laguerre measure is sigma-finite for every `α`, unlike `IsFiniteMeasure`, which needs
-`-1 < α`. -/
+/-- The Laguerre measure is sigma-finite for every {lean}`α`, unlike {name}`IsFiniteMeasure`, which
+needs $`-1 < \alpha`. -/
 instance sigmaFinite_laguerreMeasure (α : ℝ) : SigmaFinite (laguerreMeasure α) := by
   rw [laguerreMeasure_def]
   infer_instance
 
-/-- The Laguerre weight `x ^ α * exp (-x)` is a.e. measurable for Lebesgue measure on `(0, ∞)`. -/
+/-- The Laguerre weight $`x^{\alpha} \cdot \exp (-x)` is a.e. measurable for Lebesgue measure on
+$`(0, \infty)`. -/
 theorem aemeasurable_laguerreWeight (α : ℝ) :
     AEMeasurable (fun x : ℝ => x ^ α * exp (-x)) (volume.restrict (Ioi 0)) := by
   fun_prop
 
-/-- The Laguerre weight `x ^ α * exp (-x)` is positive almost everywhere on `(0, ∞)`. -/
+/-- The Laguerre weight $`x^{\alpha} \cdot \exp (-x)` is positive almost everywhere on
+$`(0, \infty)`. -/
 theorem ae_pos_laguerreWeight (α : ℝ) :
     ∀ᵐ x ∂(volume.restrict (Ioi (0 : ℝ))), 0 < x ^ α * exp (-x) :=
   ae_restrict_of_forall_mem measurableSet_Ioi fun _ hx => mul_pos (rpow_pos_of_pos hx α) (exp_pos _)
 
-/-- The Laguerre measure is concentrated on `(0, ∞)`. -/
+/-- The Laguerre measure is concentrated on $`(0, \infty)`. -/
 theorem ae_mem_Ioi_laguerreMeasure (α : ℝ) : ∀ᵐ x ∂laguerreMeasure α, x ∈ Ioi (0 : ℝ) :=
   (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem measurableSet_Ioi)
 
 /-- On the nonnegative half-line, the square root of the Laguerre weight is the factor
-`x ^ (α / 2) * exp (-x / 2)` used to pass from Laguerre polynomials to Laguerre functions. -/
+{lean}`x ^ (α / 2) * exp (-x / 2)` used to pass from Laguerre polynomials to Laguerre functions. -/
 theorem sqrt_laguerreWeight {α x : ℝ} (hx : 0 ≤ x) :
     sqrt (x ^ α * exp (-x)) = x ^ (α / 2) * exp (-x / 2) := by
   rw [sqrt_mul (rpow_nonneg hx α), ← exp_half]
@@ -107,25 +123,25 @@ theorem sqrt_laguerreWeight {α x : ℝ} (hx : 0 ≤ x) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {α : ℝ}
 
-/-- Integration against the Laguerre measure is integration over `(0, ∞)` against the weight
-`x ^ α * exp (-x)`. No integrability is needed: when the integrand is not integrable both sides
-are `0`. -/
+/-- Integration against the Laguerre measure is integration over $`(0, \infty)` against the weight
+$`x^{\alpha} \cdot \exp (-x)`. No integrability is needed: when the integrand is not integrable both
+sides are $`0`. -/
 theorem integral_laguerreMeasure (f : ℝ → E) :
     ∫ x, f x ∂laguerreMeasure α = ∫ x in Ioi 0, (x ^ α * exp (-x)) • f x :=
   TauCeti.MeasureTheory.integral_withDensity_ofReal (aemeasurable_laguerreWeight α)
     ((ae_pos_laguerreWeight α).mono fun _ hx => hx.le) f
 
 /-- A function is integrable against the Laguerre measure iff its product with the weight
-`x ^ α * exp (-x)` is integrable on `(0, ∞)`. -/
+$`x^{\alpha} \cdot \exp (-x)` is integrable on $`(0, \infty)`. -/
 theorem integrable_laguerreMeasure_iff {f : ℝ → E} :
     Integrable f (laguerreMeasure α) ↔
       IntegrableOn (fun x => (x ^ α * exp (-x)) • f x) (Ioi 0) :=
   TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff (aemeasurable_laguerreWeight α)
     ((ae_pos_laguerreWeight α).mono fun _ hx => hx.le)
 
-/-- Multiplying the integrand by `x` raises the parameter of the Laguerre measure by one:
-`∫ x • f x ∂(laguerreMeasure α) = ∫ f x ∂(laguerreMeasure (α + 1))`. No integrability is needed,
-since the two weighted integrands agree on `(0, ∞)`. -/
+/-- Multiplying the integrand by $`x` raises the parameter of the Laguerre measure by one:
+{lean}`∫ x, x • f x ∂(laguerreMeasure α) = ∫ x, f x ∂(laguerreMeasure (α + 1))`. No integrability is
+needed, since the two weighted integrands agree on $`(0, \infty)`. -/
 theorem integral_smul_laguerreMeasure (f : ℝ → E) :
     ∫ x, x • f x ∂laguerreMeasure α = ∫ x, f x ∂laguerreMeasure (α + 1) := by
   rw [integral_laguerreMeasure, integral_laguerreMeasure]
@@ -136,7 +152,7 @@ theorem integral_smul_laguerreMeasure (f : ℝ → E) :
 
 /-! ### Moments -/
 
-/-- The real power `x ^ s` is integrable against the Laguerre measure when `-1 < s + α`. -/
+/-- The real power $`x^s` is integrable against the Laguerre measure when $`-1 < s + \alpha`. -/
 theorem integrable_rpow_laguerreMeasure {s : ℝ} (h : -1 < s + α) :
     Integrable (fun x : ℝ => x ^ s) (laguerreMeasure α) := by
   rw [integrable_laguerreMeasure_iff]
@@ -146,8 +162,8 @@ theorem integrable_rpow_laguerreMeasure {s : ℝ} (h : -1 < s + α) :
   rw [rpow_add (mem_Ioi.1 hx), rpow_one, neg_one_mul, smul_eq_mul]
   ring
 
-/-- **The moments of the Laguerre measure** are values of the Gamma function: for `-1 < s + α`,
-`∫ x ^ s ∂(laguerreMeasure α) = Γ(s + α + 1)`. -/
+/-- *The moments of the Laguerre measure* are values of the Gamma function: for $`-1 < s + \alpha`,
+$`\int x^s \, d\operatorname{laguerreMeasure}(\alpha) = \Gamma(s + \alpha + 1)`. -/
 theorem integral_rpow_laguerreMeasure {s : ℝ} (h : -1 < s + α) :
     ∫ x, x ^ s ∂laguerreMeasure α = Gamma (s + α + 1) := by
   rw [integral_laguerreMeasure, Gamma_eq_integral (by linarith)]
@@ -155,18 +171,19 @@ theorem integral_rpow_laguerreMeasure {s : ℝ} (h : -1 < s + α) :
   rw [smul_eq_mul, add_sub_cancel_right, rpow_add (mem_Ioi.1 hx)]
   ring
 
-/-- The monomial `x ^ k` is integrable against the Laguerre measure when `-1 < k + α`. -/
+/-- The monomial $`x^k` is integrable against the Laguerre measure when $`-1 < k + \alpha`. -/
 theorem integrable_pow_laguerreMeasure {k : ℕ} (h : -1 < k + α) :
     Integrable (fun x : ℝ => x ^ k) (laguerreMeasure α) := by
   simpa only [rpow_natCast] using integrable_rpow_laguerreMeasure (s := k) h
 
-/-- The integer moments of the Laguerre measure: `∫ x ^ k ∂(laguerreMeasure α) = Γ(k + α + 1)`
-when `-1 < k + α`. -/
+/-- The integer moments of the Laguerre measure:
+$`\int x^k \, d\operatorname{laguerreMeasure}(\alpha) = \Gamma(k + \alpha + 1)` when
+$`-1 < k + \alpha`. -/
 theorem integral_pow_laguerreMeasure {k : ℕ} (h : -1 < k + α) :
     ∫ x, x ^ k ∂laguerreMeasure α = Gamma (k + α + 1) := by
   simpa only [rpow_natCast] using integral_rpow_laguerreMeasure (s := k) h
 
-/-- Every real polynomial is integrable against the Laguerre measure when `-1 < α`. -/
+/-- Every real polynomial is integrable against the Laguerre measure when $`-1 < \alpha`. -/
 theorem integrable_eval_laguerreMeasure (hα : -1 < α) (q : ℝ[X]) :
     Integrable (fun x : ℝ => q.eval x) (laguerreMeasure α) :=
   TauCeti.integrable_eval_of_forall_integrable_pow
@@ -174,13 +191,14 @@ theorem integrable_eval_laguerreMeasure (hα : -1 < α) (q : ℝ[X]) :
 
 /-! ### Total mass and finiteness -/
 
-/-- The total mass of the Laguerre measure, as a real number, is `Γ(α + 1)` when `-1 < α`. -/
+/-- The total mass of the Laguerre measure, as a real number, is $`\Gamma(\alpha + 1)` when
+$`-1 < \alpha`. -/
 theorem laguerreMeasure_real_univ (hα : -1 < α) :
     (laguerreMeasure α).real univ = Gamma (α + 1) := by
   simpa using integral_rpow_laguerreMeasure (s := 0) (by linarith)
 
-/-- **The Laguerre measure is finite exactly when `-1 < α`.** For `α ≤ -1` the density
-`x ^ α * exp (-x)` is not integrable at the origin. -/
+/-- *The Laguerre measure is finite exactly when $`-1 < \alpha`.* For $`\alpha \le -1` the density
+$`x^{\alpha} \cdot \exp (-x)` is not integrable at the origin. -/
 theorem isFiniteMeasure_laguerreMeasure_iff : IsFiniteMeasure (laguerreMeasure α) ↔ -1 < α := by
   refine ⟨fun h => ?_, fun hα => ?_⟩
   · -- The weight is integrable on `(0, 1)`, where `exp x ≤ exp 1` bounds `x ^ α` by it.
@@ -201,18 +219,18 @@ theorem isFiniteMeasure_laguerreMeasure_iff : IsFiniteMeasure (laguerreMeasure �
     simp only [rpow_zero] at h1
     exact (integrable_const_iff.1 h1).resolve_left one_ne_zero
 
-/-- The Laguerre measure is finite when `-1 < α`. -/
+/-- The Laguerre measure is finite when $`-1 < \alpha`. -/
 theorem isFiniteMeasure_laguerreMeasure (hα : -1 < α) : IsFiniteMeasure (laguerreMeasure α) :=
   isFiniteMeasure_laguerreMeasure_iff.2 hα
 
-/-- **The total mass of the Laguerre measure** is `Γ(α + 1)` when `-1 < α`. -/
+/-- *The total mass of the Laguerre measure* is $`\Gamma(\alpha + 1)` when $`-1 < \alpha`. -/
 theorem laguerreMeasure_univ (hα : -1 < α) :
     laguerreMeasure α univ = ENNReal.ofReal (Gamma (α + 1)) := by
   have := isFiniteMeasure_laguerreMeasure hα
   rw [← laguerreMeasure_real_univ hα, ofReal_measureReal (measure_ne_top _ _)]
 
-/-- For `-1 < α` the Laguerre measure is the Gamma law of shape `α + 1` and rate `1`, scaled by
-its total mass `Γ(α + 1)`. -/
+/-- For $`-1 < \alpha` the Laguerre measure is the Gamma law of shape $`\alpha + 1` and rate $`1`,
+scaled by its total mass $`\Gamma(\alpha + 1)`. -/
 theorem laguerreMeasure_eq_smul_gammaMeasure (hα : -1 < α) :
     laguerreMeasure α =
       ENNReal.ofReal (Gamma (α + 1)) • ProbabilityTheory.gammaMeasure (α + 1) 1 := by
@@ -227,10 +245,12 @@ theorem laguerreMeasure_eq_smul_gammaMeasure (hα : -1 < α) :
 
 /-! ### Exponential moments -/
 
-/-- **The finite exponential moments of the Laguerre measure.** For `-1 < α` and `a < 1`, the
-function `exp (a * |x|)` is integrable against `laguerreMeasure α`: on `(0, ∞)` the weighted
-integrand is `x ^ α * exp (-(1 - a) * x)`. Any `0 < a < 1` supplies the exponential-moment
-hypothesis of `TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`. -/
+/-- *The finite exponential moments of the Laguerre measure.* For $`-1 < \alpha` and $`a < 1`, the
+function $`\exp (a \cdot |x|)` is integrable against {lean}`laguerreMeasure α`: on $`(0, \infty)`
+the weighted integrand is $`x^{\alpha} \cdot \exp (-(1 - a) \cdot x)`. Any $`0 < a < 1` supplies the
+exponential-moment hypothesis of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.PolynomialCompleteness")}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`.
+-/
 theorem integrable_exp_mul_abs_laguerreMeasure {a : ℝ} (hα : -1 < α) (ha : a < 1) :
     Integrable (fun x : ℝ => exp (a * |x|)) (laguerreMeasure α) := by
   rw [integrable_laguerreMeasure_iff]

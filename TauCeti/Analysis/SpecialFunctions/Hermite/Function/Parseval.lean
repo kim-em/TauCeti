@@ -6,33 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parseval and coordinates for the Hermite basis of `L²(ℝ)`
+# Parseval and coordinates for the Hermite basis of $`L^2(\mathbb{R})`
 
-`TauCeti.hermiteHilbertBasis` exhibits the Hermite functions as a Hilbert basis of `L²(ℝ; 𝕜)`.
-This file states the expansion identities that basis was built for, phrased in terms of the
-explicit vectors `TauCeti.hermiteFunctionLp` rather than the bundled basis, so that a consumer
-never has to unfold `hermiteHilbertBasis` to expand a function in Hermite functions.
+{name}`TauCeti.hermiteHilbertBasis` exhibits the Hermite functions as a Hilbert basis of
+$`L^2(\mathbb{R}; 𝕜)`. This file states the expansion identities that basis was built for, phrased
+in terms of the explicit vectors {name}`TauCeti.hermiteFunctionLp` rather than the bundled basis, so
+that a consumer never has to unfold {forward_lean (ns := TauCeti)}`hermiteHilbertBasis` to expand a
+function in Hermite functions.
 
 ## Main statements
 
-* `TauCeti.hermiteHilbertBasis_repr_apply` — the `n`-th coordinate of `f` is `⟪ψₙ, f⟫`.
-* `TauCeti.tsum_inner_mul_inner_hermiteFunctionLp` — Parseval in polarized form,
-  `∑' n, ⟪f, ψₙ⟫ * ⟪ψₙ, g⟫ = ⟪f, g⟫`.
-* `TauCeti.tsum_norm_sq_inner_hermiteFunctionLp` — Parseval in norm-square form,
-  `∑' n, ‖⟪ψₙ, f⟫‖² = ‖f‖²`.
-* `TauCeti.hermiteHilbertBasis_repr_self` — the coordinates of a basis vector are a single `1`.
-* `TauCeti.hasSum_hermiteFunctionLp_expansion` — the Hermite expansion `∑' n, ⟪ψₙ, f⟫ • ψₙ = f`.
-* `TauCeti.inner_hermiteFunctionLp_toLp` — the coordinate of the class of a function `g` is
-  `∫ ψₙ g`.
-* `TauCeti.hasSum_integral_hermiteFunction_smul_mul_integral` — Parseval in bilinear form for
-  functions, `∑ₙ (∫ ψₙ f) (∫ ψₙ g) = ∫ f g`.
+* {forward}`TauCeti.hermiteHilbertBasis_repr_apply` — the $`n`-th coordinate of $`f` is
+  $`\langle \psi_n, f \rangle`.
+* {forward}`TauCeti.tsum_inner_mul_inner_hermiteFunctionLp` — Parseval in polarized form,
+  $`\sum_{n} \langle f, \psi_n \rangle \langle \psi_n, g \rangle = \langle f, g \rangle`.
+* {forward}`TauCeti.tsum_norm_sq_inner_hermiteFunctionLp` — Parseval in norm-square form,
+  $`\sum_{n} \|\langle \psi_n, f \rangle\|^2 = \|f\|^2`.
+* {forward}`TauCeti.hermiteHilbertBasis_repr_self` — the coordinates of a basis vector are a single
+  $`1`.
+* {forward}`TauCeti.hasSum_hermiteFunctionLp_expansion` — the Hermite expansion
+  $`\sum_{n} \langle \psi_n, f \rangle \cdot \psi_n = f`.
+* {forward}`TauCeti.inner_hermiteFunctionLp_toLp` — the coordinate of the class of a function $`g`
+  is $`\int \psi_n g`.
+* {forward}`TauCeti.hasSum_integral_hermiteFunction_smul_mul_integral` — Parseval in bilinear form
+  for functions, $`\sum_n \left(\int \psi_n f\right) \left(\int \psi_n g\right) = \int f g`.
 
-Every statement holds for an arbitrary `RCLike` scalar field, so `𝕜 = ℝ` and `𝕜 = ℂ` are the same
-theorem. The statements about the coordinates and norm of `ψ₀` follow by instantiating
-`hermiteHilbertBasis_repr_self` and `tsum_norm_sq_inner_hermiteFunctionLp` at `f = ψ₀`, together
-with `norm_hermiteFunctionLp_zero`; no separate declaration is needed for that specialization.
+Every statement holds for an arbitrary {name}`RCLike` scalar field, so $`\mathbb{k} = \mathbb{R}`
+and $`\mathbb{k} = \mathbb{C}` are the same theorem. The statements about the coordinates and norm
+of $`\psi_0` follow by instantiating
+{forward (full := TauCeti.hermiteHilbertBasis_repr_self)}`hermiteHilbertBasis_repr_self` and
+{forward (full := TauCeti.tsum_norm_sq_inner_hermiteFunctionLp)}`tsum_norm_sq_inner_hermiteFunctionLp`
+at $`f = \psi_0`, together with
+{name (full := TauCeti.norm_hermiteFunctionLp_zero)}`norm_hermiteFunctionLp_zero`; no separate
+declaration is needed for that specialization.
 -/
 
 public section
@@ -43,44 +54,45 @@ open MeasureTheory
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The coordinates of `f` in the Hermite basis are its inner products against the Hermite
+/-- The coordinates of {lean}`f` in the Hermite basis are its inner products against the Hermite
 functions. -/
 @[simp]
 theorem hermiteHilbertBasis_repr_apply (f : Lp 𝕜 2 (volume : Measure ℝ)) (n : ℕ) :
     (hermiteHilbertBasis 𝕜).repr f n = inner 𝕜 (hermiteFunctionLp 𝕜 n) f := by
   simpa using (hermiteHilbertBasis 𝕜).repr_apply_apply f n
 
-/-- **Parseval's identity for the Hermite basis** (polarized form): the Hermite coordinates of
-`f` and `g` pair to their inner product. -/
+/-- *Parseval's identity for the Hermite basis* (polarized form): the Hermite coordinates of
+{lean}`f` and {lean}`g` pair to their inner product. -/
 theorem tsum_inner_mul_inner_hermiteFunctionLp (f g : Lp 𝕜 2 (volume : Measure ℝ)) :
     ∑' n : ℕ, inner 𝕜 f (hermiteFunctionLp 𝕜 n) * inner 𝕜 (hermiteFunctionLp 𝕜 n) g
       = inner 𝕜 f g := by
   simpa using (hermiteHilbertBasis 𝕜).tsum_inner_mul_inner f g
 
-/-- **Parseval's identity for the Hermite basis** (norm-square form): the squared Hermite
-coordinates of `f` sum to `‖f‖²`. -/
+/-- *Parseval's identity for the Hermite basis* (norm-square form): the squared Hermite
+coordinates of {lean}`f` sum to $`\|f\|^2`. -/
 theorem tsum_norm_sq_inner_hermiteFunctionLp (f : Lp 𝕜 2 (volume : Measure ℝ)) :
     ∑' n : ℕ, ‖inner 𝕜 (hermiteFunctionLp 𝕜 n) f‖ ^ 2 = ‖f‖ ^ 2 := by
   simpa using (hermiteHilbertBasis 𝕜).tsum_norm_inner_sq f
 
-/-- The squared Hermite coordinate family of an `L²` function is summable. -/
+/-- The squared Hermite coordinate family of an $`L^2` function is summable. -/
 theorem summable_norm_sq_inner_hermiteFunctionLp (f : Lp 𝕜 2 (volume : Measure ℝ)) :
     Summable fun n : ℕ => ‖inner 𝕜 (hermiteFunctionLp 𝕜 n) f‖ ^ 2 := by
   simpa using (hermiteHilbertBasis 𝕜).summable_norm_inner_sq f
 
-/-- **The Hermite expansion.** Every `f ∈ L²(ℝ)` is the sum of its Hermite series. -/
+/-- *The Hermite expansion.* Every $`f \in L^2(\mathbb{R})` is the sum of its Hermite series. -/
 theorem hasSum_hermiteFunctionLp_expansion (f : Lp 𝕜 2 (volume : Measure ℝ)) :
     HasSum (fun n : ℕ => inner 𝕜 (hermiteFunctionLp 𝕜 n) f • hermiteFunctionLp 𝕜 n) f := by
   simpa [hermiteHilbertBasis_repr_apply] using (hermiteHilbertBasis 𝕜).hasSum_repr f
 
-/-- The coordinates of the `n`-th Hermite function are a single `1` in position `n`. -/
+/-- The coordinates of the {lean}`n`-th Hermite function are a single $`1` in position {lean}`n`. -/
 @[simp]
 theorem hermiteHilbertBasis_repr_self (n : ℕ) :
     (hermiteHilbertBasis 𝕜).repr (hermiteFunctionLp 𝕜 n) = lp.single 2 n (1 : 𝕜) := by
   classical
   simpa using (hermiteHilbertBasis 𝕜).repr_self n
 
-/-- The Hermite coordinate of the class of a function `g ∈ L²(ℝ; 𝕜)` is the integral `∫ ψₖ g`. -/
+/-- The Hermite coordinate of the class of a function $`g \in L^2(\mathbb{R}; 𝕜)` is the integral
+$`\int \psi_k g`. -/
 theorem inner_hermiteFunctionLp_toLp {g : ℝ → 𝕜} (hg : MemLp g 2 volume) (k : ℕ) :
     inner 𝕜 (hermiteFunctionLp 𝕜 k) (hg.toLp g) = ∫ u, hermiteFunction k u • g u := by
   rw [L2.inner_def]
@@ -89,9 +101,10 @@ theorem inner_hermiteFunctionLp_toLp {g : ℝ → 𝕜} (hg : MemLp g 2 volume) 
   rw [hu, hk, RCLike.inner_apply, Algebra.smul_def, RCLike.algebraMap_eq_ofReal,
     RCLike.conj_ofReal, mul_comm]
 
-/-- **Parseval's identity for the Hermite basis** (bilinear form, for functions): for `f` and `g`
-in `L²(ℝ; 𝕜)`, the Hermite coefficients `∫ ψₖ f` and `∫ ψₖ g` satisfy
-`∑ₖ (∫ ψₖ f) (∫ ψₖ g) = ∫ f g`, without complex conjugation. -/
+/-- *Parseval's identity for the Hermite basis* (bilinear form, for functions): for {lean}`f` and
+{lean}`g` in $`L^2(\mathbb{R}; 𝕜)`, the Hermite coefficients $`\int \psi_k f` and $`\int \psi_k g`
+satisfy $`\sum_k \left(\int \psi_k f\right) \left(\int \psi_k g\right) = \int f g`, without complex
+conjugation. -/
 theorem hasSum_integral_hermiteFunction_smul_mul_integral {f g : ℝ → 𝕜}
     (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) :
     HasSum (fun k : ℕ => (∫ u, hermiteFunction k u • f u) * ∫ u, hermiteFunction k u • g u)

@@ -37,23 +37,24 @@ with a larger constant.
   infinity.
 * {forward}`TauCeti.tendsto_cocompact_nhds_zero_of_norm_le_mul_exp`: for $`c > 0`, a function at
   most $`K \exp (-c \|x\|)` outside a ball tends to zero at infinity.
-* {forward}`TauCeti.nonpos_of_forall_le_mul_exp`: a value at most $`M \exp(-b \rho)` for every $`\rho`,
-  with $`b > 0`, is nonpositive.
-* {forward}`TauCeti.mul_exp_neg_mul_le_mul_exp_neg_mul`: $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for a
-  larger nonnegative constant $`C'`, a slower rate $`\kappa'` and $`D \ge 0`.
-* {forward}`TauCeti.mul_exp_mul_le_mul_exp_mul`: the same, $`C \exp(\kappa D) \le C' \exp(\kappa' D)`, for
-  $`D \le 0`.
-* {forward}`TauCeti.mul_exp_neg_mul_le_max_mul_exp_neg_mul`: $`C \exp(-\kappa m) \le \max(C, 0) \cdot \exp(-\kappa d)`
-  for $`\kappa \ge 0` and $`d \le m`.
-* {forward}`TauCeti.mul_exp_neg_mul_sub_le`: $`C \exp(-\kappa' (d - T)) \le C' \exp(-\kappa d)` for a slower rate
-  $`\kappa \le \kappa'`, $`d \ge 0` and $`C' \ge \max C 0 \cdot \exp (\kappa' T)`, so a bound past a
-  height $`T` becomes a bound from $`0` at the cost of the constant.
+* {forward}`TauCeti.nonpos_of_forall_le_mul_exp`: a value at most $`M \exp(-b \rho)` for every
+  $`\rho`, with $`b > 0`, is nonpositive.
+* {forward}`TauCeti.mul_exp_neg_mul_le_mul_exp_neg_mul`:
+  $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for a larger nonnegative constant $`C'`, a slower
+  rate $`\kappa'` and $`D \ge 0`.
+* {forward}`TauCeti.mul_exp_mul_le_mul_exp_mul`: the same,
+  $`C \exp(\kappa D) \le C' \exp(\kappa' D)`, for $`D \le 0`.
+* {forward}`TauCeti.mul_exp_neg_mul_le_max_mul_exp_neg_mul`:
+  $`C \exp(-\kappa m) \le \max(C, 0) \cdot \exp(-\kappa d)` for $`\kappa \ge 0` and $`d \le m`.
+* {forward}`TauCeti.mul_exp_neg_mul_sub_le`: $`C \exp(-\kappa' (d - T)) \le C' \exp(-\kappa d)` for
+  a slower rate $`\kappa \le \kappa'`, $`d \ge 0` and $`C' \ge \max C 0 \cdot \exp (\kappa' T)`, so
+  a bound past a height $`T` becomes a bound from $`0` at the cost of the constant.
 * {forward}`TauCeti.isBigO_exp_neg_mul_norm_of_le`: $`\exp (-c' \|x\|) = O(\exp (-c \|x\|))` for
   $`c \le c'`, so a decay estimate at a rate $`c'` gives one at every slower rate $`c`.
 * {forward}`TauCeti.exists_forall_le_mul_exp_of_eventually_le`: an exponential bound outside a
   compact set extends to the whole space for a continuous function, with a larger constant.
-* {forward}`TauCeti.abs_exp_mul_sub_le_exp`: a bound $`|f x| \le M` bounds $`|\exp(t \cdot (f(x) - I))|`
-  by $`\exp (|t| \cdot (M + |I|))`.
+* {forward}`TauCeti.abs_exp_mul_sub_le_exp`: a bound $`|f x| \le M` bounds
+  $`|\exp(t \cdot (f(x) - I))|` by $`\exp (|t| \cdot (M + |I|))`.
 * {forward}`ContinuousOn.exists_forall_le_mul_exp_Ici_of_eventually_le`: an eventual exponential
   bound on a closed forward ray extends to the whole ray, with a larger constant.
 -/
@@ -106,8 +107,9 @@ theorem nonpos_of_forall_le_mul_exp {y M b : ℝ} (hb : 0 < b)
     (Filter.tendsto_id.const_mul_atTop hb)).const_mul M
 
 /-- A larger nonnegative constant and a slower rate weaken an exponential bound at a nonnegative
-distance: $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for $`C \le C'`, $`0 \le C'`, $`\kappa' \le \kappa` and
-$`0 \le D`. This is how finitely many exponential bounds are brought to one constant and one rate.
+distance: $`C \exp(-\kappa D) \le C' \exp(-\kappa' D)` for $`C \le C'`, $`0 \le C'`,
+$`\kappa' \le \kappa` and $`0 \le D`. This is how finitely many exponential bounds are brought to
+one constant and one rate.
 -/
 theorem mul_exp_neg_mul_le_mul_exp_neg_mul {C C' κ κ' D : ℝ} (hC : C ≤ C') (hC' : 0 ≤ C')
     (hκ : κ' ≤ κ) (hD : 0 ≤ D) : C * Real.exp (-(κ * D)) ≤ C' * Real.exp (-(κ' * D)) :=
@@ -115,14 +117,15 @@ theorem mul_exp_neg_mul_le_mul_exp_neg_mul {C C' κ κ' D : ℝ} (hC : C ≤ C')
     (Real.exp_pos _).le hC'
 
 /-- The form of {name}`mul_exp_neg_mul_le_mul_exp_neg_mul` for bounds decaying as $`D \to -\infty`:
-$`C \exp(\kappa D) \le C' \exp(\kappa' D)` for $`C \le C'`, $`0 \le C'`, $`\kappa' \le \kappa` and $`D \le 0`. -/
+$`C \exp(\kappa D) \le C' \exp(\kappa' D)` for $`C \le C'`, $`0 \le C'`, $`\kappa' \le \kappa` and
+$`D \le 0`. -/
 theorem mul_exp_mul_le_mul_exp_mul {C C' κ κ' D : ℝ} (hC : C ≤ C') (hC' : 0 ≤ C')
     (hκ : κ' ≤ κ) (hD : D ≤ 0) : C * Real.exp (κ * D) ≤ C' * Real.exp (κ' * D) := by
   simpa only [mul_neg, neg_neg] using
     mul_exp_neg_mul_le_mul_exp_neg_mul (D := -D) hC hC' hκ (neg_nonneg.2 hD)
 
-/-- A bound $`C \exp(-\kappa m)` with $`\kappa \ge 0` is at most $`\max(C, 0) \cdot \exp(-\kappa(d))` at
-every smaller distance $`d \le m`. -/
+/-- A bound $`C \exp(-\kappa m)` with $`\kappa \ge 0` is at most
+$`\max(C, 0) \cdot \exp(-\kappa(d))` at every smaller distance $`d \le m`. -/
 theorem mul_exp_neg_mul_le_max_mul_exp_neg_mul {C κ m d : ℝ} (hκ : 0 ≤ κ) (hd : d ≤ m) :
     C * Real.exp (-(κ * m)) ≤ max C 0 * Real.exp (-(κ * d)) :=
   mul_le_mul (le_max_left _ _) (Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left hd hκ)))

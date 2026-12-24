@@ -8,26 +8,30 @@ module
 public import TauCeti.MeasureTheory.Integral.RpowLaplace
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-weighted cosine integrals
 
 This file evaluates the singular half-line integral
 
-`∫ x in (0, ∞), x ^ (-(q + 1)) * (1 - cos (t * x))`.
+$`\int_{(0, \infty)} x^{-(q + 1)} (1 - \cos(t x)) \, dx`.
 
-For `0 < q < 2`, the quadratic cancellation of `1 - cos (t * x)` at zero and the negative
+For $`0 < q < 2`, the quadratic cancellation of $`1 - \cos (t \cdot x)` at zero and the negative
 power at infinity make this integral finite. Writing the negative power as a Gamma mixture of
 exponentials reduces its value to Euler's second beta integral.
 
 ## Main results
 
-* `TauCeti.integrableOn_rpow_neg_mul_one_sub_cos`: integrability for `0 < q < 2`;
-* `TauCeti.integrableOn_exp_neg_mul_mul_cos`: integrability of the cosine Laplace transform;
-* `TauCeti.integral_Ioi_exp_neg_mul_mul_cos`: the cosine Laplace transform;
-* `TauCeti.integral_Ioi_exp_neg_mul_mul_one_sub_cos`: the Laplace transform of the cosine
+* {forward}`TauCeti.integrableOn_rpow_neg_mul_one_sub_cos`: integrability for $`0 < q < 2`;
+* {forward}`TauCeti.integrableOn_exp_neg_mul_mul_cos`: integrability of the cosine Laplace
+  transform;
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul_mul_cos`: the cosine Laplace transform;
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul_mul_one_sub_cos`: the Laplace transform of the cosine
   difference;
-* `TauCeti.integral_Ioi_rpow_neg_mul_one_sub_cos`: the closed form of the power-weighted
+* {forward}`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_cos`: the closed form of the power-weighted
   cosine integral.
 -/
 
@@ -39,7 +43,7 @@ open MeasureTheory Real Set
 
 namespace TauCeti
 
-/-- For `0 < q < 2`, the quadratic cancellation of `1 - cos (t x)` at zero makes the
+/-- For $`0 < q < 2`, the quadratic cancellation of $`1 - \cos(t(x))` at zero makes the
 power-weighted cosine difference integrable on the positive half-line. -/
 theorem integrableOn_rpow_neg_mul_one_sub_cos {q t : ℝ} (hq : 0 < q) (hq2 : q < 2) :
     IntegrableOn (fun x : ℝ ↦ x ^ (-(q + 1)) * (1 - cos (t * x))) (Ioi 0) := by
@@ -89,7 +93,7 @@ theorem integrableOn_exp_neg_mul_mul_cos {s : ℝ} (hs : 0 < s) (t : ℝ) :
   exact abs_cos_le_one _
 
 /-- The Laplace transform of the cosine is
-`∫ x in (0, ∞), exp (-s x) cos (t x) = s / (s² + t²)`. -/
+$`\int_{(0, \infty)} \exp(-s x) \cos(t x) \, dx = \frac{s}{s^2 + t^2}`. -/
 theorem integral_Ioi_exp_neg_mul_mul_cos {s : ℝ} (hs : 0 < s) (t : ℝ) :
     ∫ x in Ioi (0 : ℝ), exp (-(x * s)) * cos (t * x) = s / (s ^ 2 + t ^ 2) := by
   have harg : (-s + t * Complex.I : ℂ).re < 0 := by simpa using hs
@@ -110,7 +114,7 @@ theorem integral_Ioi_exp_neg_mul_mul_cos {s : ℝ} (hs : 0 < s) (t : ℝ) :
       ring
 
 /-- The Laplace transform of the cosine difference is
-`∫ x in (0, ∞), exp (-s x) (1 - cos (t x)) = s⁻¹ - s / (s² + t²)`. -/
+$`\int_{(0, \infty)} \exp(-s x) (1 - \cos(t x)) \, dx = s^{-1} - \frac{s}{s^2 + t^2}`. -/
 theorem integral_Ioi_exp_neg_mul_mul_one_sub_cos {s : ℝ} (hs : 0 < s) (t : ℝ) :
     ∫ x in Ioi (0 : ℝ), exp (-(x * s)) * (1 - cos (t * x)) =
       s⁻¹ - s / (s ^ 2 + t ^ 2) := by
@@ -129,8 +133,8 @@ theorem integral_Ioi_exp_neg_mul_mul_one_sub_cos {s : ℝ} (hs : 0 < s) (t : ℝ
     _ = s⁻¹ - s / (s ^ 2 + t ^ 2) := by
       rw [hexp_value, integral_Ioi_exp_neg_mul_mul_cos hs t]
 
-/-- For `0 < q < 2`, the singular power-weighted cosine integral has the closed form
-`π |t|^q / (2 Γ(q + 1) sin(π q / 2))`. -/
+/-- For $`0 < q < 2`, the singular power-weighted cosine integral has the closed form
+$`\pi |t|^q / (2 \Gamma(q + 1) \sin(\pi q / 2))`. -/
 theorem integral_Ioi_rpow_neg_mul_one_sub_cos {q : ℝ} (hq : 0 < q) (hq2 : q < 2) (t : ℝ) :
     ∫ x in Ioi (0 : ℝ), x ^ (-(q + 1)) * (1 - cos (t * x)) =
       |t| ^ q * (Real.pi / (2 * Gamma (q + 1) * sin (Real.pi * q / 2))) := by

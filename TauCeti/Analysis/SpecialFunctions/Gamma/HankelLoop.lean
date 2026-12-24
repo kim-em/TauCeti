@@ -6,49 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hankel's loop integral for `1/Γ` at a fixed radius
+# Hankel's loop integral for $`1/\Gamma` at a fixed radius
 
-Hankel's integral `1/Γ(z) = (2πi)⁻¹ ∫_{−∞}^{(0+)} e^t t^{−z} dt` (DLMF 5.9.2) runs along the
-lower side of the negative real axis (`ph t = −π`) from `−∞` to `−ε`, counterclockwise around the
-circle `|t| = ε`, and back to `−∞` along the upper side (`ph t = π`), with `t^{−z}` principal on
-the positive axis and continuous along the path. Written out at a fixed radius `ε > 0`, the two
-banks of the cut combine into one ray integral and the loop becomes
+Hankel's integral $`1/\Gamma(z) = (2\pi i)^{-1} \int_{-\infty}^{(0+)} e^t t^{-z}\,dt` (DLMF 5.9.2)
+runs along the lower side of the negative real axis ($`ph t = -\pi`) from $`-\infty` to
+$`-\varepsilon`, counterclockwise around the circle $`|t| = \varepsilon`, and back to $`-\infty`
+along the upper side ($`ph t = \pi`), with $`t^{-z}` principal on the positive axis and continuous
+along the path. Written out at a fixed radius $`\varepsilon > 0`, the two banks of the cut combine
+into one ray integral and the loop becomes
 
-`1/Γ(z) = (sin πz/π) ∫_ε^∞ e^{−r} r^{−z} dr + (ε^{1−z}/2π) ∫_{−π}^{π} exp(ε e^{iθ} + i(1 − z)θ) dθ`,
+$`1/\Gamma(z) = (\sin \pi z/\pi) \int_\varepsilon^\infty e^{-r} r^{-z}\,dr + (\varepsilon^{1-z}/2\pi) \int_{-\pi}^{\pi} \exp(\varepsilon e^{i\theta} + i(1 - z)\theta)\,d\theta`,
 
-for every complex `z` (Mathlib's `(Gamma z)⁻¹`, which vanishes at the poles `z = 0, −1, −2, …`)
-and every `ε > 0`. In particular the right side does not depend on `ε`.
+for every complex $`z` (Mathlib's {forward_lean (ns := Complex)}`(Gamma z)⁻¹`, which vanishes at the
+poles $`z = 0, -1, -2, \ldots`) and every $`\varepsilon > 0`. In particular the right side does not
+depend on $`\varepsilon`.
 
 ## Main results
 
-* `Complex.inv_Gamma_eq_hankel`: the ray integral converges, and the fixed-radius Hankel formula
-  holds, for every `z ∈ ℂ` and every `ε > 0`.
+* {forward}`Complex.inv_Gamma_eq_hankel`: the ray integral converges, and the fixed-radius Hankel
+  formula holds, for every $`z \in \mathbb{C}` and every $`\varepsilon > 0`.
 
 ## Implementation notes
 
-The ray integral is the upper incomplete Gamma function `Γ(1 − z, ε)`
-(`Complex.upperIncompleteGamma_ofReal`). On the circle, `θ ↦ Γ(1 − z, e^{log ε + iθ + iπ})`,
-continued to the logarithmic plane by `Complex.upperIncompleteGammaLog`, is a primitive of the
-integrand up to a constant factor (DLMF 8.8.13). The difference of its values at `θ = ±π` is
-evaluated by the jump of the continuation across the cut, DLMF 8.2.10
-(`Complex.exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub`), which contains `1/Γ(z)` for every
-`z`, including the poles of `Γ`.
+The ray integral is the upper incomplete Gamma function $`\Gamma(1 - z, \varepsilon)`
+({name}`Complex.upperIncompleteGamma_ofReal`). On the circle,
+$`\theta \mapsto \Gamma(1 - z, e^{\log \varepsilon + i\theta + i\pi})`, continued to the logarithmic
+plane by {name}`Complex.upperIncompleteGammaLog`, is a primitive of the integrand up to a constant
+factor (DLMF 8.8.13). The difference of its values at $`\theta = \pm\pi` is evaluated by the jump of
+the continuation across the cut, DLMF 8.2.10
+({name}`Complex.exp_mul_upperIncompleteGammaLog_add_pi_mul_I_sub`), which contains $`1/\Gamma(z)`
+for every $`z`, including the poles of $`\Gamma`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Ch. 2, §1.7, pp. 37–38.
-* R. Remmert, *Classical Topics in Complex Function Theory*, Ch. 2, §3.4, pp. 53–55.
-* N. M. Temme, *Special Functions*, (3.6), p. 48.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §12.22, p. 244.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Ch. 2, §1.7, pp. 37–38.
+* R. Remmert, _Classical Topics in Complex Function Theory_, Ch. 2, §3.4, pp. 53–55.
+* N. M. Temme, _Special Functions_, (3.6), p. 48.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §12.22, p. 244.
 * NIST Digital Library of Mathematical Functions, equation 5.9.2,
-  <https://dlmf.nist.gov/5.9.E2>.
+  {url}`https://dlmf.nist.gov/5.9.E2`.
 
-The proof is adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Gamma/HankelAndPrymConvergence.lean` (`inv_Gamma_eq_hankel_fixed_radius`,
-`HankelContour.hasDerivAt_upperIncompleteGammaOnLog_circle`,
-`HankelContour.integral_circle_eq_upperIncompleteGammaOnLog`).
+The proof is adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Gamma/HankelAndPrymConvergence.lean (the source's fixed-radius Hankel theorem, the source's
+lemma on the derivative of the incomplete Gamma function on the logarithmic plane along the circle,
+the source's lemma evaluating the circle integral via the incomplete Gamma function on the
+logarithmic plane).
 -/
 
 public section
@@ -60,8 +67,10 @@ open scoped Real
 
 namespace Complex
 
-/-- On the circle of radius `ε`, `θ ↦ Γ(1 − z, e^{log ε + iθ + iπ})` on the logarithmic plane is a
-primitive of `−i e^{iπ(1 − z)} ε^{1−z} exp(ε e^{iθ} + i(1 − z)θ)`. -/
+/-- On the circle of radius {lean}`ε`,
+$`\theta \mapsto \Gamma(1 - z, e^{\log \varepsilon + i\theta + i\pi})` on the logarithmic plane is a
+primitive of $`-i e^{i\pi(1 - z)} \varepsilon^{1-z} \exp(\varepsilon e^{i\theta} + i(1 - z)\theta)`.
+-/
 private theorem hasDerivAt_upperIncompleteGammaLog_hankelCircle (z : ℂ) {ε : ℝ} (hε : 0 < ε)
     (θ : ℝ) :
     HasDerivAt (fun θ : ℝ => upperIncompleteGammaLog (1 - z) (Real.log ε + θ * I + π * I))
@@ -80,8 +89,9 @@ private theorem hasDerivAt_upperIncompleteGammaLog_hankelCircle (z : ℂ) {ε : 
     ← exp_add, mul_assoc I, ← exp_add]
   ring_nf
 
-/-- The circle part of the Hankel contour as an increment of `Complex.upperIncompleteGammaLog`
-between `log ε − iπ + iπ = log ε` and `log ε + iπ + iπ`. -/
+/-- The circle part of the Hankel contour as an increment of {name}`Complex.upperIncompleteGammaLog`
+between $`\log \varepsilon - i\pi + i\pi = \log \varepsilon` and $`\log \varepsilon + i\pi + i\pi`.
+-/
 private theorem cpow_mul_integral_hankelCircle (z : ℂ) {ε : ℝ} (hε : 0 < ε) :
     (ε : ℂ) ^ (1 - z) * ∫ θ in -π..π, cexp (ε * cexp (θ * I) + I * (1 - z) * θ) =
       I * cexp (-(π * I * (1 - z))) *
@@ -98,12 +108,13 @@ private theorem cpow_mul_integral_hankelCircle (z : ℂ) {ε : ℝ} (hε : 0 < �
   linear_combination I * cexp (-(π * I * (1 - z))) * h + I ^ 2 * (ε : ℂ) ^ (1 - z) * X * hI +
     (ε : ℂ) ^ (1 - z) * X * I_sq
 
-/-- **Hankel's loop integral** (DLMF 5.9.2) at a fixed radius: for every `z ∈ ℂ` and `ε > 0`,
-`r ↦ e^{−r} r^{−z}` is integrable on `(ε, ∞)` and
-`1/Γ(z) = (sin πz/π) ∫_ε^∞ e^{−r} r^{−z} dr + (ε^{1−z}/2π) ∫_{−π}^{π} exp(ε e^{iθ} + i(1 − z)θ) dθ`.
-This is `(2πi)⁻¹ ∫ e^t t^{−z} dt` along the lower bank of the negative axis from `−∞` to `−ε`,
-counterclockwise around `|t| = ε`, and back along the upper bank. At the poles `z = 0, −1, …`
-both sides vanish, Mathlib's `(Gamma z)⁻¹` being `0` there. -/
+/-- *Hankel's loop integral* (DLMF 5.9.2) at a fixed radius: for every $`z \in \mathbb{C}` and
+$`\varepsilon > 0`, $`r \mapsto e^{-r} r^{-z}` is integrable on $`(\varepsilon, \infty)` and
+$`1/\Gamma(z) = (\sin \pi z/\pi) \int_\varepsilon^\infty e^{-r} r^{-z}\,dr + (\varepsilon^{1-z}/2\pi) \int_{-\pi}^{\pi} \exp(\varepsilon e^{i\theta} + i(1 - z)\theta)\,d\theta`.
+This is $`(2\pi i)^{-1} \int e^t t^{-z}\,dt` along the lower bank of the negative axis from
+$`-\infty` to $`-\varepsilon`, counterclockwise around $`|t| = \varepsilon`, and back along the
+upper bank. At the poles $`z = 0, -1, \ldots` both sides vanish, Mathlib's {lean}`(Gamma z)⁻¹` being
+$`0` there. -/
 theorem inv_Gamma_eq_hankel (z : ℂ) {ε : ℝ} (hε : 0 < ε) :
     IntegrableOn (fun r : ℝ => cexp (-(r : ℂ)) * (r : ℂ) ^ (-z)) (Ioi ε) ∧
     (Gamma z)⁻¹ =

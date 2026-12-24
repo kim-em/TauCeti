@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Complex powers on finite intervals
 
-The weight `(1 - t) ^ s` is integrable up to one when `-1 < s.re`. On a positive interval
-`[ρ, 1]`, multiplying by an arbitrary complex power of `t` and a continuous kernel preserves
-integrability.
+The weight $`(1 - t)^s` is integrable up to one when {forward_lean}`-1 < (s : ℂ).re`. On a positive
+interval $`[\rho, 1]`, multiplying by an arbitrary complex power of $`t` and a continuous kernel
+preserves integrability.
 
 A continuous multiplier times a principal power of a continuous nonvanishing base is
 integrable on a compact interval, including when the base crosses the branch cut.
@@ -26,14 +28,14 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- The right endpoint weight `(1 - t) ^ s` is integrable when `-1 < s.re`. -/
+/-- The right endpoint weight $`(1 - t)^s` is integrable when {lean}`-1 < s.re`. -/
 theorem intervalIntegrable_one_sub_ofReal_cpow {s : ℂ} (hs : -1 < s.re) (ρ : ℝ) :
     IntervalIntegrable (fun t : ℝ => (1 - (t : ℂ)) ^ s) volume ρ 1 := by
   simpa only [ofReal_sub, ofReal_one, sub_zero, sub_sub_cancel] using
     ((intervalIntegral.intervalIntegrable_cpow' (a := 0) (b := 1 - ρ) hs).comp_sub_left 1).symm
 
-/-- Between `ρ > 0` and `1`, a complex power of `t` times a continuous kernel preserves
-integrability of the endpoint weight `(1 - t) ^ s` when `-1 < s.re`. -/
+/-- Between $`\rho > 0` and $`1`, a complex power of $`t` times a continuous kernel preserves
+integrability of the endpoint weight $`(1 - t)^s` when {lean}`-1 < s.re`. -/
 theorem intervalIntegrable_ofReal_cpow_mul_one_sub_cpow_mul {p s : ℂ} {K : ℝ → ℂ} {ρ : ℝ}
     (hρ : 0 < ρ) (hs : -1 < s.re) (hK : ContinuousOn K (uIcc ρ 1)) :
     IntervalIntegrable (fun t : ℝ => (t : ℂ) ^ p * (1 - (t : ℂ)) ^ s * K t) volume ρ 1 := by

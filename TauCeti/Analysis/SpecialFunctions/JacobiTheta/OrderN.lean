@@ -8,45 +8,51 @@ module
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Basic
 public import TauCeti.NumberTheory.ModularForms.JacobiTheta.Sections
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Theta functions of order `N` with half-integer characteristics, in Jacobi's normalization
+# Theta functions of order $`N` with half-integer characteristics, in Jacobi's normalization
 
-For `N ≥ 1`, `0 < Im τ` and `a, b ∈ ℕ`, consider the entire functions `f` with
-`f (z + π) = (-1)^a f z` and `f (z + πτ) = (-1)^b q^{-N} e^{-2iNz} f z`, where `q = e^{iπτ}`. Such
-an `f` is a unique linear combination of the `N` functions
+For $`N \ge 1`, $`0 < \operatorname{Im} \tau` and $`a, b \in \mathbb{N}`, consider the entire
+functions $`f` with $`f (z + \pi) = (-1)^a f z` and
+$`f (z + \pi\tau) = (-1)^b q^{-N} e^{-2iNz} f z`, where $`q = e^{i\pi\tau}`. Such an $`f` is a
+unique linear combination of the $`N` functions
 
-  `Θ_{N,r}^{a,b}(z|τ) = ∑_{n ∈ ℤ} (-1)^{bn} q^{(nN + s)²/N} e^{2i(nN + s)z}`,  `s = r + a/2`,
+  $`\Theta_{N,r}^{a,b}(z|\tau) = \sum_{n \in \mathbb{Z}} (-1)^{bn} q^{(nN + s)^2/N} e^{2i(nN + s)z}`,
+  $`s = r + a/2`,
 
-`0 ≤ r < N`. Jacobi's four theta functions are the case `N = 1`.
+$`0 \le r < N`. Jacobi's four theta functions are the case $`N = 1`.
 
-After the substitution `z ↦ πz` these are the sections of the level-`N` theta line with
-characteristics `(a/2, -b/2)` (`TauCeti.thetaSections`), and `Θ_{N,r}^{a,b}` is a multiple of
-`TauCeti.characteristicTheta`. The results here translate those on theta sections into the
-normalization of Jacobi's theta functions.
+After the substitution $`z \mapsto \pi z` these are the sections of the level-$`N` theta line with
+characteristics $`(a/2, -b/2)` ({name}`TauCeti.thetaSections`), and $`\Theta_{N,r}^{a,b}` is a
+multiple of {name}`TauCeti.characteristicTheta`. The results here translate those on theta sections
+into the normalization of Jacobi's theta functions.
 
 ## Main definitions
 
-* `TauCeti.thetaBasis N r a b z τ`: the function `Θ_{N,r}^{a,b}(z|τ)`.
+* {forward_lean}`TauCeti.thetaBasis N r a b z τ`: the function $`\Theta_{N,r}^{a,b}(z|\tau)`.
 
 ## Main results
 
-* `TauCeti.hasSum_thetaBasis`: the series above.
-* `TauCeti.thetaBasis_eq_characteristicTheta`: `Θ_{N,r}^{a,b}(z|τ)` is `q^{s²/N}` times the
-  characteristic theta function of level `N` at `z/π`.
-* `TauCeti.comp_pi_mul_mem_thetaSections_iff`: `z ↦ f (πz)` is a theta section of level `N` and
-  characteristics `(a/2, -b/2)` iff `f` is entire with the two relations above.
-* `TauCeti.existsUnique_eq_sum_thetaBasis`: the expansion of such an `f`, with unique
+* {forward}`TauCeti.hasSum_thetaBasis`: the series above.
+* {forward}`TauCeti.thetaBasis_eq_characteristicTheta`: $`\Theta_{N,r}^{a,b}(z|\tau)` is
+  $`q^{s^2/N}` times the characteristic theta function of level $`N` at $`z/\pi`.
+* {forward}`TauCeti.comp_pi_mul_mem_thetaSections_iff`: $`z \mapsto f (\pi z)` is a theta section of
+  level $`N` and characteristics $`(a/2, -b/2)` iff $`f` is entire with the two relations above.
+* {forward}`TauCeti.existsUnique_eq_sum_thetaBasis`: the expansion of such an $`f`, with unique
   coefficients.
-* `TauCeti.thetaBasis_one_zero_zero_zero`, `TauCeti.thetaBasis_one_zero_zero_one`,
-  `TauCeti.thetaBasis_one_zero_one_zero`, `TauCeti.thetaBasis_one_zero_one_one`:
-  `Θ_{1,0}^{0,0} = θ₃`, `Θ_{1,0}^{0,1} = θ₄`, `Θ_{1,0}^{1,0} = θ₂` and `Θ_{1,0}^{1,1} = iθ₁`.
+* {forward}`TauCeti.thetaBasis_one_zero_zero_zero`, {forward}`TauCeti.thetaBasis_one_zero_zero_one`,
+  {forward}`TauCeti.thetaBasis_one_zero_one_zero`, {forward}`TauCeti.thetaBasis_one_zero_one_one`:
+  $`\Theta_{1,0}^{0,0} = \theta_3`, $`\Theta_{1,0}^{0,1} = \theta_4`,
+  $`\Theta_{1,0}^{1,0} = \theta_2` and $`\Theta_{1,0}^{1,1} = i\theta_1`.
 
 ## References
 
-* D. Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983, Chapter I,
+* D. Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983, Chapter I,
   §1, pp. 3–4, and Chapter II, Definition 1.2, p. 122, and Proposition 1.3, p. 124.
-* J. Igusa, *Theta Functions*, Springer, 1972, Chapter II, Theorem 4, p. 72.
+* J. Igusa, _Theta Functions_, Springer, 1972, Chapter II, Theorem 4, p. 72.
 -/
 
 public section
@@ -56,22 +62,23 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The theta function `Θ_{N,r}^{a,b}(z|τ) = ∑_{n ∈ ℤ} (-1)^{bn} q^{(nN + s)²/N} e^{2i(nN + s)z}`
-of order `N`, where `s = r + a/2` and `q = e^{iπτ}`, written through Mathlib's two-variable theta
-function. It has this series for `0 < N` and `0 < Im τ` (`TauCeti.hasSum_thetaBasis`), and is `0`
-otherwise. -/
+/-- The theta function
+$`\Theta_{N,r}^{a,b}(z|\tau) = \sum_{n \in \mathbb{Z}} (-1)^{bn} q^{(nN + s)^2/N} e^{2i(nN + s)z}`
+of order {lean}`N`, where $`s = r + a/2` and $`q = e^{i\pi\tau}`, written through Mathlib's
+two-variable theta function. It has this series for $`0 < N` and $`0 < \operatorname{Im} \tau`
+({forward}`TauCeti.hasSum_thetaBasis`), and is $`0` otherwise. -/
 noncomputable def thetaBasis (N r a b : ℕ) (z τ : ℂ) : ℂ :=
   cexp (π * I * τ * ((r : ℂ) + a / 2) ^ 2 / N + 2 * I * ((r : ℂ) + a / 2) * z) *
     jacobiTheta₂ (N * z / π + ((r : ℂ) + a / 2) * τ + b / 2) (N * τ)
 
-/-- The defining formula of `thetaBasis`. -/
+/-- The defining formula of {name}`thetaBasis`. -/
 theorem thetaBasis_def (N r a b : ℕ) (z τ : ℂ) :
     thetaBasis N r a b z τ =
       cexp (π * I * τ * ((r : ℂ) + a / 2) ^ 2 / N + 2 * I * ((r : ℂ) + a / 2) * z) *
         jacobiTheta₂ (N * z / π + ((r : ℂ) + a / 2) * τ + b / 2) (N * τ) := (rfl)
 
-/-- `Θ_{N,r}^{a,b}(z|τ)` is `q^{s²/N}`, with `s = r + a/2`, times the theta function of level `N`,
-characteristics `(a/2, -b/2)` and index `r` at `z/π`. -/
+/-- $`\Theta_{N,r}^{a,b}(z|\tau)` is $`q^{s^2/N}`, with $`s = r + a/2`, times the theta function of
+level {lean}`N`, characteristics $`(a/2, -b/2)` and index {lean}`r` at $`z/\pi`. -/
 theorem thetaBasis_eq_characteristicTheta (N r a b : ℕ) (z τ : ℂ) :
     thetaBasis N r a b z τ = cexp (π * I * τ * ((r : ℂ) + a / 2) ^ 2 / N) *
       characteristicTheta N τ (a / 2) (-(b / 2)) r (z / π) := by
@@ -82,14 +89,15 @@ theorem thetaBasis_eq_characteristicTheta (N r a b : ℕ) (z τ : ℂ) :
     field_simp
   · ring
 
-/-- For `N = 0` or `Im τ ≤ 0`, `thetaBasis` vanishes, as Mathlib's `jacobiTheta₂` does off the
-upper half-plane. -/
+/-- For $`N = 0` or $`\operatorname{Im} \tau \le 0`, {name}`thetaBasis` vanishes, as Mathlib's
+{name}`jacobiTheta₂` does off the upper half-plane. -/
 theorem thetaBasis_undef {N : ℕ} {τ : ℂ} (h : N = 0 ∨ τ.im ≤ 0) (r a b : ℕ) (z : ℂ) :
     thetaBasis N r a b z τ = 0 := by
   rw [thetaBasis_eq_characteristicTheta, characteristicTheta_undef h, mul_zero]
 
-/-- The series `Θ_{N,r}^{a,b}(z|τ) = ∑_{n ∈ ℤ} (-1)^{bn} q^{(nN + s)²/N} e^{2i(nN + s)z}`, with
-`s = r + a/2` and `q = e^{iπτ}`, for `0 < N` and `0 < Im τ`. -/
+/-- The series
+$`\Theta_{N,r}^{a,b}(z|\tau) = \sum_{n \in \mathbb{Z}} (-1)^{bn} q^{(nN + s)^2/N} e^{2i(nN + s)z}`,
+with $`s = r + a/2` and $`q = e^{i\pi\tau}`, for $`0 < N` and $`0 < \operatorname{Im} \tau`. -/
 theorem hasSum_thetaBasis {N : ℕ} (hN : 0 < N) (r a b : ℕ) (z : ℂ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ (-1) ^ (b * n) *
       cexp (π * I * τ * (n * N + ((r : ℂ) + a / 2)) ^ 2 / N) *
@@ -105,12 +113,12 @@ theorem hasSum_thetaBasis {N : ℕ} (hN : 0 < N) (r a b : ℕ) (z : ℂ) {τ : �
   field_simp
   ring
 
-/-! ### The space of theta functions of order `N` -/
+/-! ### The space of theta functions of order $`N` -/
 
-/-- `z ↦ f (πz)` is a section of the theta line of level `N` with characteristics `(a/2, -b/2)` iff
-`f` is an entire function with `f (z + π) = (-1)^a f z` and
-`f (z + πτ) = (-1)^b e^{-iπτN} e^{-2iNz} f z`: a theta function of order `N` with characteristic
-`(a, b)` in Jacobi's normalization. -/
+/-- $`z \mapsto f (\pi z)` is a section of the theta line of level {lean}`N` with characteristics
+$`(a/2, -b/2)` iff {lean}`f` is an entire function with $`f (z + \pi) = (-1)^a f z` and
+$`f (z + \pi\tau) = (-1)^b e^{-i\pi\tau N} e^{-2iNz} f z`: a theta function of order {lean}`N` with
+characteristic $`(a, b)` in Jacobi's normalization. -/
 theorem comp_pi_mul_mem_thetaSections_iff {N a b : ℕ} {τ : ℂ} {f : ℂ → ℂ} :
     (fun z ↦ f (π * z)) ∈ thetaSections N τ (a / 2) (-(b / 2)) ↔
       Differentiable ℂ f ∧ (∀ z, f (z + π) = (-1) ^ a * f z) ∧
@@ -134,10 +142,11 @@ theorem comp_pi_mul_mem_thetaSections_iff {N a b : ℕ} {τ : ℂ} {f : ℂ → 
     rw [Complex.exp_two_pi_mul_I_mul_natCast_div_two, mul_add, mul_one]
   · exact (forall_congr' fun z ↦ by rw [hb, mul_add]).trans hsurj.forall.symm
 
-/-- `Θ_{N,r}^{a,b}(·|τ)` is a theta function of order `N` with characteristic `(a, b)`: it is
-entire, `Θ(z + π) = (-1)^a Θ(z)` and `Θ(z + πτ) = (-1)^b e^{-iπτN} e^{-2iNz} Θ(z)`
-(`TauCeti.comp_pi_mul_mem_thetaSections_iff`). This holds for all `N` and `τ`, trivially when
-`N = 0` or `Im τ ≤ 0`. -/
+/-- $`\Theta_{N,r}^{a,b}(\cdot|\tau)` is a theta function of order {lean}`N` with characteristic
+$`(a, b)`: it is entire, $`\Theta(z + \pi) = (-1)^a \Theta(z)` and
+$`\Theta(z + \pi\tau) = (-1)^b e^{-i\pi\tau N} e^{-2iNz} \Theta(z)`
+({name}`TauCeti.comp_pi_mul_mem_thetaSections_iff`). This holds for all {lean}`N` and {lean}`τ`,
+trivially when $`N = 0` or $`\operatorname{Im} \tau \le 0`. -/
 @[simp]
 theorem thetaBasis_comp_pi_mul_mem_thetaSections (N r a b : ℕ) (τ : ℂ) :
     (fun z ↦ thetaBasis N r a b (π * z) τ) ∈ thetaSections N τ (a / 2) (-(b / 2)) := by
@@ -148,10 +157,11 @@ theorem thetaBasis_comp_pi_mul_mem_thetaSections (N r a b : ℕ) (τ : ℂ) :
   rw [thetaBasis_eq_characteristicTheta, mul_div_cancel_left₀ _ (ofReal_ne_zero.2 Real.pi_ne_zero),
     Pi.smul_apply, smul_eq_mul]
 
-/-- **Expansion of theta functions of order `N`** (Mumford, Chapter II, Proposition 1.3, for
-`g = 1`). For `1 ≤ N` and `0 < Im τ`, an entire function `f` with `f (z + π) = (-1)^a f z` and
-`f (z + πτ) = (-1)^b e^{-iπτN} e^{-2iNz} f z` is a linear combination of the `N` functions
-`Θ_{N,r}^{a,b}(·|τ)`, `r < N`, with unique coefficients. -/
+/-- *Expansion of theta functions of order {lean}`N`* (Mumford, Chapter II, Proposition 1.3, for
+$`g = 1`). For $`1 \le N` and $`0 < \operatorname{Im} \tau`, an entire function {lean}`f` with
+$`f (z + \pi) = (-1)^a f z` and $`f (z + \pi\tau) = (-1)^b e^{-i\pi\tau N} e^{-2iNz} f z` is a
+linear combination of the {lean}`N` functions $`\Theta_{N,r}^{a,b}(\cdot|\tau)`, $`r < N`, with
+unique coefficients. -/
 theorem existsUnique_eq_sum_thetaBasis {N a b : ℕ} (hN : 1 ≤ N) {τ : ℂ}
     (hτ : 0 < τ.im) {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (h₁ : ∀ z, f (z + π) = (-1) ^ a * f z)
@@ -178,19 +188,19 @@ theorem existsUnique_eq_sum_thetaBasis {N a b : ℕ} (hN : 1 ≤ N) {τ : ℂ}
 
 /-! ### Jacobi's four theta functions -/
 
-/-- `Θ_{1,0}^{0,0} = θ₃`. -/
+/-- $`\Theta_{1,0}^{0,0} = \theta_3`. -/
 @[simp]
 theorem thetaBasis_one_zero_zero_zero (z τ : ℂ) :
     thetaBasis 1 0 0 0 z τ = jacobiThetaThree z τ := by
   simp [thetaBasis_def, jacobiThetaThree_def]
 
-/-- `Θ_{1,0}^{0,1} = θ₄`. -/
+/-- $`\Theta_{1,0}^{0,1} = \theta_4`. -/
 @[simp]
 theorem thetaBasis_one_zero_zero_one (z τ : ℂ) :
     thetaBasis 1 0 0 1 z τ = jacobiThetaFour z τ := by
   simp [thetaBasis_def, jacobiThetaFour_def]
 
-/-- `Θ_{1,0}^{1,0} = θ₂`. -/
+/-- $`\Theta_{1,0}^{1,0} = \theta_2`. -/
 @[simp]
 theorem thetaBasis_one_zero_one_zero (z τ : ℂ) :
     thetaBasis 1 0 1 0 z τ = jacobiThetaTwo z τ := by
@@ -202,7 +212,7 @@ theorem thetaBasis_one_zero_one_zero (z τ : ℂ) :
     ring
   · simp
 
-/-- `Θ_{1,0}^{1,1} = iθ₁`. -/
+/-- $`\Theta_{1,0}^{1,1} = i\theta_1`. -/
 @[simp]
 theorem thetaBasis_one_zero_one_one (z τ : ℂ) :
     thetaBasis 1 0 1 1 z τ = I * jacobiThetaOne z τ := by

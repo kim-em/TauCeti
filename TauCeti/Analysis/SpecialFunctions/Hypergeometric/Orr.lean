@@ -12,62 +12,69 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orr's product formula for Gauss hypergeometric series
 
-Define coefficients `Aₛ` by the generating function
+Define coefficients $`A_s` by the generating function
 
-`(1 - z)^(a + b - c) F(2a, 2b; 2c - 1; z) = ∑ₛ Aₛ zˢ`  (DLMF 15.16.2),
+$`(1 - z)^{a + b - c} F(2a, 2b; 2c - 1; z) = \sum_s A_s z^s`  (DLMF 15.16.2),
 
-so that `Aₛ = ∑_{i + j = s} (2a)ᵢ (2b)ᵢ / ((2c - 1)ᵢ i!) · (c - a - b)ⱼ / j!`. Orr's product
-formula (DLMF 15.16.1) expresses a product of two Gauss series through the same coefficients:
+so that $`A_s = \sum_{i + j = s} (2a)_i (2b)_i / ((2c - 1)_i i!) \cdot (c - a - b)_j / j!`. Orr's
+product formula (DLMF 15.16.1) expresses a product of two Gauss series through the same
+coefficients:
 
-`F(a, b; c - 1/2; z) F(c - a, c - b; c + 1/2; z) = ∑ₛ (c)ₛ / (c + 1/2)ₛ Aₛ zˢ`,  `|z| < 1`.
+$`F(a, b; c - 1/2; z) F(c - a, c - b; c + 1/2; z) = \sum_s \frac{(c)_s}{(c + 1/2)_s} A_s z^s`,
+$`|z| < 1`.
 
-Here `F` is Mathlib's `ordinaryHypergeometric`. The formula holds whenever `2c - 1` is not a
-nonpositive integer, which is exactly when the three lower parameters `c - 1/2`, `c + 1/2` and
-`2c - 1` avoid the poles `0, -1, -2, …`. Comparing coefficients, it is the finite identity
-`∑_{i + j = n} fᵢ gⱼ = (c)ₙ / (c + 1/2)ₙ Aₙ` between the coefficients `fᵢ`, `gⱼ` of the two
-factors, which holds over any field of characteristic zero.
+Here $`F` is Mathlib's {name}`ordinaryHypergeometric`. The formula holds whenever $`2c - 1` is not a
+nonpositive integer, which is exactly when the three lower parameters $`c - 1/2`, $`c + 1/2` and
+$`2c - 1` avoid the poles $`0, -1, -2, \ldots`. Comparing coefficients, it is the finite identity
+$`\sum_{i + j = n} f_i g_j = (c)_n / (c + 1/2)_n A_n` between the coefficients $`f_i`, $`g_j` of the
+two factors, which holds over any field of characteristic zero.
 
 ## Main definitions
 
-* `TauCeti.orrCoefficient a b c s`: the coefficient `Aₛ` of DLMF 15.16.2.
+* {forward}`TauCeti.orrCoefficient` applied to $`a`, $`b`, $`c`, $`s`: the coefficient $`A_s` of
+  DLMF 15.16.2.
 
 ## Main results
 
-* `TauCeti.mk_orrCoefficient`: the formal generating function of the `Aₛ` (DLMF 15.16.2).
-* `TauCeti.hasSum_orrCoefficient_mul_pow`: the generating function of the `Aₛ` on the open unit
-  disk (DLMF 15.16.2).
-* `TauCeti.sum_antidiagonal_ordinaryHypergeometricCoefficient_mul_eq_mul_orrCoefficient`: the
-  coefficient form of Orr's formula.
-* `TauCeti.hasSum_mul_orrCoefficient_smul_pow`: Orr's formula on the open unit ball of a complete
-  normed division algebra over `ℝ` or `ℂ` (DLMF 15.16.1).
+* {forward}`TauCeti.mk_orrCoefficient`: the formal generating function of the $`A_s` (DLMF 15.16.2).
+* {forward}`TauCeti.hasSum_orrCoefficient_mul_pow`: the generating function of the $`A_s` on the
+  open unit disk (DLMF 15.16.2).
+* {forward}`TauCeti.sum_antidiagonal_ordinaryHypergeometricCoefficient_mul_eq_mul_orrCoefficient`:
+  the coefficient form of Orr's formula.
+* {forward}`TauCeti.hasSum_mul_orrCoefficient_smul_pow`: Orr's formula on the open unit ball of a
+  complete normed division algebra over $`\mathbb{R}` or $`\mathbb{C}` (DLMF 15.16.1).
 
 ## Implementation notes
 
-Write `θ = X * d⁄dX` for the Euler operator on formal power series, which multiplies the
-coefficient of `Xⁿ` by `n`. Both factors satisfy the hypergeometric equation
-(`TauCeti.mk_ordinaryHypergeometricCoefficient_gaussEquation`), and from the two equations their
-product satisfies the fourth-order equation `L₀(θ) Y + X L₁(θ) Y + X² L₂(θ) Y = 0` with
-`L₀(θ) = θ (θ + 2c - 2) (2θ + 2c - 3) (2θ + 2c - 1)`; the proof is an explicit
-`linear_combination` of the two equations and their derivatives. The series of
-`(1 - X)^(a + b - c)` satisfies a first-order equation
-(`PowerSeries.one_sub_X_mul_derivative_mk_multichoose`), so the generating function of the `Aₛ`
-satisfies a second-order equation, and multiplying its coefficients by `(c)ₛ / (c + 1/2)ₛ` turns
-the recurrence of that equation into the recurrence of the fourth-order one. The two coefficient
-sequences therefore obey the same three-term recurrence, whose leading coefficient `L₀(n)` does
-not vanish for `n ≥ 1`, and they agree at `n = 0`.
+Write $`\theta = X \cdot \frac{d}{dX}` for the Euler operator on formal power series, which
+multiplies the coefficient of $`X^n` by $`n`. Both factors satisfy the hypergeometric equation
+({name}`TauCeti.mk_ordinaryHypergeometricCoefficient_gaussEquation`), and from the two equations
+their product satisfies the fourth-order equation
+$`L_0(\theta) Y + X L_1(\theta) Y + X^2 L_2(\theta) Y = 0` with
+$`L_0(\theta) = \theta (\theta + 2c - 2) (2\theta + 2c - 3) (2\theta + 2c - 1)`; the proof is an
+explicit {tactic}`linear_combination` of the two equations and their derivatives. The series of
+$`(1 - X)^{a + b - c}` satisfies a first-order equation
+({name}`PowerSeries.one_sub_X_mul_derivative_mk_multichoose`), so the generating function of the
+$`A_s` satisfies a second-order equation, and multiplying its coefficients by $`(c)_s / (c + 1/2)_s`
+turns the recurrence of that equation into the recurrence of the fourth-order one. The two
+coefficient sequences therefore obey the same three-term recurrence, whose leading coefficient
+$`L_0(n)` does not vanish for $`n \ge 1`, and they agree at $`n = 0`.
 
 ## References
 
-* W. McF. Orr, *Theorems relating to the product of two hypergeometric series*, Transactions of the
-  Cambridge Philosophical Society **17** (1899).
-* J. L. Burchnall and T. W. Chaundy, *The hypergeometric identities of Cayley, Orr, and Bailey*,
-  Proceedings of the London Mathematical Society (2) **50** (1948).
+* W. McF. Orr, _Theorems relating to the product of two hypergeometric series_, Transactions of the
+  Cambridge Philosophical Society *17* (1899).
+* J. L. Burchnall and T. W. Chaundy, _The hypergeometric identities of Cayley, Orr, and Bailey_,
+  Proceedings of the London Mathematical Society (2) *50* (1948).
 * NIST Digital Library of Mathematical Functions, §15.16, equations 15.16.1 and 15.16.2,
-  <https://dlmf.nist.gov/15.16>.
+  {url}`https://dlmf.nist.gov/15.16`.
 -/
 
 public section
@@ -83,30 +90,31 @@ section Formal
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- The coefficient `Aₛ` of DLMF 15.16.2: the coefficient of `zˢ` in
-`(1 - z)^(a + b - c) F(2a, 2b; 2c - 1; z)`, the Cauchy product of the coefficients
-`(2a)ᵢ (2b)ᵢ / ((2c - 1)ᵢ i!)` of the Gauss series and the coefficients `(c - a - b)ⱼ / j!` of
-`(1 - z)^(a + b - c)`. These are the coefficients of Orr's product formula
-(`TauCeti.hasSum_mul_orrCoefficient_smul_pow`). -/
+/-- The coefficient $`A_s` of DLMF 15.16.2: the coefficient of $`z^s` in
+$`(1 - z)^{a + b - c} F(2a, 2b; 2c - 1; z)`, the Cauchy product of the coefficients
+$`(2a)_i (2b)_i / ((2c - 1)_i i!)` of the Gauss series and the coefficients $`(c - a - b)_j / j!` of
+$`(1 - z)^{a + b - c}`. These are the coefficients of Orr's product formula
+({forward}`TauCeti.hasSum_mul_orrCoefficient_smul_pow`). -/
 def orrCoefficient (a b c : K) (s : ℕ) : K :=
   ∑ p ∈ antidiagonal s,
     ordinaryHypergeometricCoefficient (2 * a) (2 * b) (2 * c - 1) p.1 *
       Ring.multichoose (c - a - b) p.2
 
-/-- `Aₛ` as the Cauchy product of `(2a)ᵢ (2b)ᵢ / ((2c - 1)ᵢ i!)` and `(c - a - b)ⱼ / j!`. -/
+/-- $`A_s` as the Cauchy product of $`(2a)_i (2b)_i / ((2c - 1)_i i!)` and $`(c - a - b)_j / j!`. -/
 theorem orrCoefficient_def (a b c : K) (s : ℕ) :
     orrCoefficient a b c s =
       ∑ p ∈ antidiagonal s,
         ordinaryHypergeometricCoefficient (2 * a) (2 * b) (2 * c - 1) p.1 *
           Ring.multichoose (c - a - b) p.2 := (rfl)
 
-/-- The constant term of the generating function of the `Aₛ` is `A₀ = 1`. -/
+/-- The constant term of the generating function of the $`A_s` is $`A_0 = 1`. -/
 @[simp]
 theorem orrCoefficient_zero (a b c : K) : orrCoefficient a b c 0 = 1 := by
   simp [orrCoefficient_def, ordinaryHypergeometricCoefficient]
 
-/-- The formal generating function of the `Aₛ` (DLMF 15.16.2): it is the product of the series of
-`F(2a, 2b; 2c - 1; X)` and the series `∑ⱼ (c - a - b)ⱼ / j! Xʲ` of `(1 - X)^(a + b - c)`. -/
+/-- The formal generating function of the $`A_s` (DLMF 15.16.2): it is the product of the series of
+$`F(2a, 2b; 2c - 1; X)` and the series $`\sum_j \frac{(c - a - b)_j}{j!} X^j` of
+$`(1 - X)^{a + b - c}`. -/
 theorem mk_orrCoefficient (a b c : K) :
     PowerSeries.mk (orrCoefficient a b c) =
       mk (ordinaryHypergeometricCoefficient (2 * a) (2 * b) (2 * c - 1)) *
@@ -115,23 +123,25 @@ theorem mk_orrCoefficient (a b c : K) :
   simp [coeff_mul, orrCoefficient_def]
 
 omit [CharZero K] in
-/-- The coefficient of `X` in `p + X q + X² r` is `p₁ + q₀`. -/
+/-- The coefficient of {name}`X` in $`p + X q + X^2 r` is $`p_1 + q_0`. -/
 private theorem coeff_one_add_X_mul_add_X_mul_X_mul (p q r : K⟦X⟧) :
     coeff 1 (p + X * q + X * (X * r)) = coeff 1 p + coeff 0 q := by
   simp [coeff_succ_X_mul]
 
 omit [CharZero K] in
-/-- The coefficient of `Xⁿ⁺²` in `p + X q + X² r` is `pₙ₊₂ + qₙ₊₁ + rₙ`. These two lemmas turn an
-equation `p + X q + X² r = 0` into the three-term recurrence of its coefficients. -/
+/-- The coefficient of $`X^{n+2}` in $`p + X q + X^2 r` is $`p_{n+2} + q_{n+1} + r_n`. These two
+lemmas turn an equation $`p + X q + X^2 r = 0` into the three-term recurrence of its coefficients.
+-/
 private theorem coeff_add_two_add_X_mul_add_X_mul_X_mul (p q r : K⟦X⟧) (n : ℕ) :
     coeff (n + 2) (p + X * q + X * (X * r)) = coeff (n + 2) p + coeff (n + 1) q + coeff n r := by
   simp only [map_add, coeff_succ_X_mul]
 
-/-- If `f` and `g` satisfy the hypergeometric equations with parameters `(a, b; c - 1/2)` and
-`(c - a, c - b; c + 1/2)`, their product `Y = f * g` satisfies the fourth-order equation
-`L₀(θ) Y + X L₁(θ) Y + X² L₂(θ) Y = 0` of Orr's formula, where `θ = X * d⁄dX`,
-`L₀(θ) = θ (θ + 2c - 2) (2θ + 2c - 3) (2θ + 2c - 1)` and each `Lⱼ(θ)` is expanded in powers
-of `θ`. -/
+/-- If {lean}`f` and {lean}`g` satisfy the hypergeometric equations with parameters
+$`(a, b; c - 1/2)` and $`(c - a, c - b; c + 1/2)`, their product $`Y = f \cdot g` satisfies the
+fourth-order equation $`L_0(\theta) Y + X L_1(\theta) Y + X^2 L_2(\theta) Y = 0` of Orr's formula,
+where $`\theta = X \cdot \frac{d}{dX}`,
+$`L_0(\theta) = \theta (\theta + 2c - 2) (2\theta + 2c - 3) (2\theta + 2c - 1)` and each
+$`L_j(\theta)` is expanded in powers of $`\theta`. -/
 private theorem orr_equation_mul_of_gaussEquation {a b c : K} {f g : K⟦X⟧}
     (hf : X * (1 - X) * d⁄dX (d⁄dX f) + (C (c - 1 / 2) - C (a + b + 1) * X) * d⁄dX f =
       C (a * b) * f)
@@ -191,11 +201,12 @@ private theorem orr_equation_mul_of_gaussEquation {a b c : K} {f g : K⟦X⟧}
       6 * d⁄dX f * X ^ 3 + 4 * d⁄dX f * X ^ 2 * C c + 6 * d⁄dX f * X ^ 2) *
       (2 * hg - d⁄dX g * hw)
 
-/-- If `f` and `g` satisfy the hypergeometric equations with parameters `(a, b; c - 1/2)` and
-`(c - a, c - b; c + 1/2)`, the coefficients `yₙ` of `f * g` satisfy the three-term recurrence
-`L₀(n + 2) yₙ₊₂ + L₁(n + 1) yₙ₊₁ + L₂(n) yₙ = 0` of the fourth-order equation
-`L₀(θ) Y + X L₁(θ) Y + X² L₂(θ) Y = 0` of Orr's theorem, where `θ = X * d⁄dX` and
-`L₀(θ) = θ (θ + 2c - 2) (2θ + 2c - 3) (2θ + 2c - 1)`. -/
+/-- If {lean}`f` and {lean}`g` satisfy the hypergeometric equations with parameters
+$`(a, b; c - 1/2)` and $`(c - a, c - b; c + 1/2)`, the coefficients $`y_n` of $`f \cdot g` satisfy
+the three-term recurrence $`L_0(n + 2) y_{n+2} + L_1(n + 1) y_{n+1} + L_2(n) y_n = 0` of the
+fourth-order equation $`L_0(\theta) Y + X L_1(\theta) Y + X^2 L_2(\theta) Y = 0` of Orr's theorem,
+where $`\theta = X \cdot \frac{d}{dX}` and
+$`L_0(\theta) = \theta (\theta + 2c - 2) (2\theta + 2c - 3) (2\theta + 2c - 1)`. -/
 private theorem coeff_mul_recurrence_of_gaussEquation {a b c : K} {f g : K⟦X⟧}
     (hf : X * (1 - X) * d⁄dX (d⁄dX f) + (C (c - 1 / 2) - C (a + b + 1) * X) * d⁄dX f =
       C (a * b) * f)
@@ -224,10 +235,11 @@ private theorem coeff_mul_recurrence_of_gaussEquation {a b c : K} {f g : K⟦X�
     linear_combination h
 
 omit [CharZero K] in
-/-- If `f` satisfies the hypergeometric equation with parameters `(2a, 2b; 2c - 1)` and `g`
-satisfies `(1 - X) g' = (c - a - b) g`, the coefficients `Aₙ` of `f * g` satisfy the three-term
-recurrence `M₀(n + 2) Aₙ₊₂ + M₁(n + 1) Aₙ₊₁ + M₂(n) Aₙ = 0` of the second-order equation
-`M₀(θ) H + X M₁(θ) H + X² M₂(θ) H = 0`, where `θ = X * d⁄dX` and `M₀(θ) = θ (θ + 2c - 2)`. -/
+/-- If {lean}`f` satisfies the hypergeometric equation with parameters $`(2a, 2b; 2c - 1)` and
+{lean}`g` satisfies $`(1 - X) g' = (c - a - b) g`, the coefficients $`A_n` of $`f \cdot g` satisfy
+the three-term recurrence $`M_0(n + 2) A_{n+2} + M_1(n + 1) A_{n+1} + M_2(n) A_n = 0` of the
+second-order equation $`M_0(\theta) H + X M_1(\theta) H + X^2 M_2(\theta) H = 0`, where
+$`\theta = X \cdot \frac{d}{dX}` and $`M_0(\theta) = \theta (\theta + 2c - 2)`. -/
 private theorem coeff_mul_recurrence_of_gaussEquation_of_one_sub {a b c : K} {f g : K⟦X⟧}
     (hf : X * (1 - X) * d⁄dX (d⁄dX f) + (C (2 * c - 1) - C (2 * a + 2 * b + 1) * X) * d⁄dX f =
       C (2 * a * (2 * b)) * f)
@@ -268,8 +280,8 @@ private theorem coeff_mul_recurrence_of_gaussEquation_of_one_sub {a b c : K} {f 
     push_cast at h
     linear_combination h
 
-/-- The ratio `Bₘ = (c)ₘ / (c + 1/2)ₘ` satisfies `(2 (c + m) + 1) Bₘ₊₁ = 2 (c + m) Bₘ` when `2c - 1`
-is not a nonpositive integer. -/
+/-- The ratio $`B_m = (c)_m / (c + 1/2)_m` satisfies $`(2 (c + m) + 1) B_{m+1} = 2 (c + m) B_m` when
+$`2c - 1` is not a nonpositive integer. -/
 private theorem two_mul_add_one_mul_ascPochhammer_div_succ {c : K}
     (hc : ∀ k : ℕ, 2 * c - 1 ≠ -k) (m : ℕ) :
     (2 * (c + m) + 1) *
@@ -287,10 +299,10 @@ private theorem two_mul_add_one_mul_ascPochhammer_div_succ {c : K}
   generalize 2 * (c + m) + 1 = w at h₂ ⊢
   field_simp
 
-/-- The recurrences of `coeff_mul_recurrence_of_gaussEquation` and
-`coeff_mul_recurrence_of_gaussEquation_of_one_sub` determine a sequence from its first term:
-if `y` satisfies the first and `A` the second, with `y 0 = A 0 = 1`, then
-`y n = (c)ₙ / (c + 1/2)ₙ A n`, provided `2c - 1` is not a nonpositive integer. -/
+/-- The recurrences of {name}`coeff_mul_recurrence_of_gaussEquation` and
+{name}`coeff_mul_recurrence_of_gaussEquation_of_one_sub` determine a sequence from its first term:
+if {lean}`y` satisfies the first and {lean}`A` the second, with {lean}`y 0 = 1` and {lean}`A 0 = 1`,
+then $`y n = (c)_n / (c + 1/2)_n A n`, provided $`2c - 1` is not a nonpositive integer. -/
 private theorem eq_ascPochhammer_div_mul_of_recurrence {a b c : K}
     (hc : ∀ k : ℕ, 2 * c - 1 ≠ -k) {y A : ℕ → K} (hy₀ : y 0 = 1) (hA₀ : A 0 = 1)
     (hy₁ : (2 * c - 1) ^ 2 * (2 * c + 1) * y 1 +
@@ -359,9 +371,10 @@ private theorem eq_ascPochhammer_div_mul_of_recurrence {a b c : K}
             A (m + 1)) * hB m
   exact (key n).1
 
-/-- **Orr's theorem**, coefficient form (DLMF 15.16.1–15.16.2): when `2c - 1` is not a
-nonpositive integer, the Cauchy product of the coefficients of `F(a, b; c - 1/2; ·)` and
-`F(c - a, c - b; c + 1/2; ·)` is `(c)ₙ / (c + 1/2)ₙ Aₙ`, with `Aₙ = orrCoefficient a b c n`. -/
+/-- *Orr's theorem*, coefficient form (DLMF 15.16.1–15.16.2): when $`2c - 1` is not a nonpositive
+integer, the Cauchy product of the coefficients of $`F(a, b; c - 1/2; \cdot)` and
+$`F(c - a, c - b; c + 1/2; \cdot)` is $`(c)_n / (c + 1/2)_n A_n`, with
+$`A_n = \operatorname{orrCoefficient}(a, b, c, n)`. -/
 theorem sum_antidiagonal_ordinaryHypergeometricCoefficient_mul_eq_mul_orrCoefficient {a b c : K}
     (hc : ∀ k : ℕ, 2 * c - 1 ≠ -k) (n : ℕ) :
     ∑ p ∈ antidiagonal n, ordinaryHypergeometricCoefficient a b (c - 1 / 2) p.1 *
@@ -390,9 +403,10 @@ end Formal
 
 section Analytic
 
-/-- **The generating function of Orr's coefficients** (DLMF 15.16.2): on the open unit disk,
-`(1 - z)^(a + b - c) F(2a, 2b; 2c - 1; z) = ∑ₛ Aₛ zˢ` with `Aₛ = orrCoefficient a b c s`, for all
-complex parameters, the power being principal. -/
+/-- *The generating function of Orr's coefficients* (DLMF 15.16.2): on the open unit disk,
+$`(1 - z)^{a + b - c} F(2a, 2b; 2c - 1; z) = \sum_s A_s z^s` with
+$`A_s = \operatorname{orrCoefficient}(a, b, c, s)`, for all complex parameters, the power being
+principal. -/
 theorem hasSum_orrCoefficient_mul_pow (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n ↦ orrCoefficient a b c n * z ^ n)
       ((1 - z) ^ (a + b - c) * ₂F₁ (2 * a) (2 * b) (2 * c - 1) z) := by
@@ -420,11 +434,11 @@ theorem hasSum_orrCoefficient_mul_pow (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1)
 
 variable {𝕂 𝔸 : Type*} [RCLike 𝕂] [NormedDivisionRing 𝔸] [NormedAlgebra 𝕂 𝔸] [CompleteSpace 𝔸]
 
-/-- **Orr's theorem** (DLMF 15.16.1): on the open unit ball, when `2c - 1` is not a nonpositive
+/-- *Orr's theorem* (DLMF 15.16.1): on the open unit ball, when $`2c - 1` is not a nonpositive
 integer,
-`F(a, b; c - 1/2; x) F(c - a, c - b; c + 1/2; x) = ∑ₛ (c)ₛ / (c + 1/2)ₛ Aₛ xˢ`, where the
-`Aₛ = orrCoefficient a b c s` are the coefficients of `(1 - z)^(a + b - c) F(2a, 2b; 2c - 1; z)`
-(`TauCeti.hasSum_orrCoefficient_mul_pow`). -/
+$`F(a, b; c - 1/2; x) F(c - a, c - b; c + 1/2; x) = \sum_s \frac{(c)_s}{(c + 1/2)_s} A_s x^s`, where
+the $`A_s = \operatorname{orrCoefficient}(a, b, c, s)` are the coefficients of
+$`(1 - z)^{a + b - c} F(2a, 2b; 2c - 1; z)` ({name}`TauCeti.hasSum_orrCoefficient_mul_pow`). -/
 theorem hasSum_mul_orrCoefficient_smul_pow {a b c : 𝕂} (hc : ∀ k : ℕ, 2 * c - 1 ≠ -k) {x : 𝔸}
     (hx : ‖x‖ < 1) :
     HasSum (fun n ↦ ((ascPochhammer 𝕂 n).eval c / (ascPochhammer 𝕂 n).eval (c + 1 / 2) *

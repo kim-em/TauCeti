@@ -18,36 +18,40 @@ import TauCeti.Probability.DysonBrownianMotion.Lyapunov
 import TauCeti.RingTheory.Polynomial.Jacobi.Equilibrium
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stieltjes energy and the zeros of the Jacobi polynomials
 
-Place a charge `p` at `1`, a charge `q` at `-1`, and `n` unit charges at points `y₁, …, yₙ` of
-`[-1, 1]`, every pair of charges repelling with the logarithmic interaction. The exponential of
-minus the energy of the configuration is
+Place a charge $`p` at $`1`, a charge $`q` at $`-1`, and $`n` unit charges at points
+$`y_1, \ldots, y_n` of $`[-1, 1]`, every pair of charges repelling with the logarithmic interaction.
+The exponential of minus the energy of the configuration is
 
-`stieltjesEnergy p q y = ∏ᵢ (1 - yᵢ) ^ p (1 + yᵢ) ^ q ∏_{i < j} |yᵢ - yⱼ|`.
+$`\operatorname{stieltjesEnergy}(p, q, y) = \prod_i (1 - y_i)^p (1 + y_i)^q \prod_{i < j} |y_i - y_j|`.
 
-Stieltjes proved that for the charges `p = (α + 1) / 2` and `q = (β + 1) / 2`, with `α, β > -1`,
-this function is maximal on the cube `[-1, 1]ⁿ` exactly at the configurations whose points are
-the zeros of the Jacobi polynomial `Pₙ^{(α,β)}`. This is `Polynomial.isMaxOn_stieltjesEnergy_iff`:
-up to the order of the charges, the maximum is attained at exactly one configuration.
+Stieltjes proved that for the charges $`p = (\alpha + 1) / 2` and $`q = (\beta + 1) / 2`, with
+$`\alpha, \beta > -1`, this function is maximal on the cube $`[-1, 1]^n` exactly at the
+configurations whose points are the zeros of the Jacobi polynomial $`P_n^{(\alpha,\beta)}`. This is
+{forward}`Polynomial.isMaxOn_stieltjesEnergy_iff`: up to the order of the charges, the maximum is
+attained at exactly one configuration.
 
-The file develops the energy itself first. It is continuous for `p, q ≥ 0`
-(`Polynomial.continuous_stieltjesEnergy`), invariant under permutations of the charges
-(`Polynomial.stieltjesEnergy_comp_perm`), its pair interaction is the absolute value of the
-Vandermonde determinant (`Polynomial.stieltjesEnergy_eq_mul_abs_det_vandermonde`), and, for
+The file develops the energy itself first. It is continuous for $`p, q \ge 0`
+({forward}`Polynomial.continuous_stieltjesEnergy`), invariant under permutations of the charges
+({forward}`Polynomial.stieltjesEnergy_comp_perm`), its pair interaction is the absolute value of the
+Vandermonde determinant ({forward}`Polynomial.stieltjesEnergy_eq_mul_abs_det_vandermonde`), and, for
 nonzero charges, it is positive on the cube exactly at the configurations of distinct points
-inside the open cube (`Polynomial.stieltjesEnergy_pos_iff`).
-There its logarithm is differentiable, and its partial derivative in `yᵢ` is the force
-`∑_{j ≠ i} 1 / (yᵢ - yⱼ) + p / (yᵢ - 1) + q / (yᵢ + 1)` on the charge at `yᵢ`
-(`Polynomial.hasFDerivAt_log_stieltjesEnergy`); the logarithmic pair interaction is
-`TauCeti.Probability.logVandermonde`.
+inside the open cube ({forward}`Polynomial.stieltjesEnergy_pos_iff`).
+There its logarithm is differentiable, and its partial derivative in $`y_i` is the force
+$`\sum_{j \ne i} 1 / (y_i - y_j) + p / (y_i - 1) + q / (y_i + 1)` on the charge at $`y_i`
+({forward}`Polynomial.hasFDerivAt_log_stieltjesEnergy`); the logarithmic pair interaction is
+{name}`TauCeti.Probability.logVandermonde`.
 
 The proof of the characterization is Stieltjes'. The cube is compact, so a maximum exists. A
 maximum is positive, so its points are distinct and lie in the open cube; it is then a critical
 point of the logarithm of the energy, that is a configuration in equilibrium, and the
-electrostatic characterization of the Jacobi zeros (`Polynomial.jacobi_equilibrium_iff_real`)
+electrostatic characterization of the Jacobi zeros ({name}`Polynomial.jacobi_equilibrium_iff_real`)
 identifies its points with the zeros. Conversely every configuration of the zeros is a
 permutation of a maximum, and has the same energy.
 
@@ -55,7 +59,7 @@ permutation of a maximum, and has the same energy.
 
 * T. J. Stieltjes, *Sur certains polynômes qui vérifient une équation différentielle linéaire du
   second ordre et sur la théorie des fonctions de Lamé*, Acta Math. 6 (1885), 321–326.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, §6.7, Theorem 6.7.1.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, §6.7, Theorem 6.7.1.
 -/
 
 public section
@@ -69,13 +73,13 @@ namespace Polynomial
 
 variable {n : ℕ}
 
-/-- **The Stieltjes energy.** The exponential of minus the logarithmic energy of `n` unit charges
-at the points `y i`, with a charge `p` at `1` and a charge `q` at `-1`:
-`∏ᵢ (1 - yᵢ) ^ p (1 + yᵢ) ^ q ∏_{i < j} |yᵢ - yⱼ|`. -/
+/-- *The Stieltjes energy.* The exponential of minus the logarithmic energy of {lean}`n` unit
+charges at the points $`y(i)`, with a charge {lean}`p` at $`1` and a charge {lean}`q` at $`-1`:
+$`\prod_i (1 - y_i)^p (1 + y_i)^q \prod_{i < j} |y_i - y_j|`. -/
 def stieltjesEnergy (p q : ℝ) (y : Fin n → ℝ) : ℝ :=
   (∏ i, (1 - y i) ^ p * (1 + y i) ^ q) * ∏ i, ∏ j ∈ Ioi i, |y i - y j|
 
-/-- Unfolding `stieltjesEnergy`. -/
+/-- Unfolding {name}`stieltjesEnergy`. -/
 theorem stieltjesEnergy_def (p q : ℝ) (y : Fin n → ℝ) :
     stieltjesEnergy p q y =
       (∏ i, (1 - y i) ^ p * (1 + y i) ^ q) * ∏ i, ∏ j ∈ Ioi i, |y i - y j| :=
@@ -100,7 +104,7 @@ theorem stieltjesEnergy_comp_perm (p q : ℝ) (σ : Equiv.Perm (Fin n)) (y : Fin
     Equiv.prod_comp σ fun i ↦ (1 - y i) ^ p * (1 + y i) ^ q,
     TauCeti.prod_prod_Ioi_comp_perm (fun i j ↦ |y i - y j|) σ fun _ _ ↦ abs_sub_comm _ _]
 
-/-- For nonnegative charges at `±1` the Stieltjes energy is continuous. -/
+/-- For nonnegative charges at $`\pm1` the Stieltjes energy is continuous. -/
 @[fun_prop]
 theorem continuous_stieltjesEnergy {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) :
     Continuous (stieltjesEnergy p q (n := n)) := by
@@ -110,7 +114,7 @@ theorem continuous_stieltjesEnergy {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) :
   rw [h]
   fun_prop
 
-/-- On the cube `[-1, 1]ⁿ` the Stieltjes energy is nonnegative. -/
+/-- On the cube $`[-1, 1]^n` the Stieltjes energy is nonnegative. -/
 theorem stieltjesEnergy_nonneg (p q : ℝ) {y : Fin n → ℝ} (hy : ∀ i, y i ∈ Set.Icc (-1) 1) :
     0 ≤ stieltjesEnergy p q y := by
   rw [stieltjesEnergy_def]
@@ -118,8 +122,8 @@ theorem stieltjesEnergy_nonneg (p q : ℝ) {y : Fin n → ℝ} (hy : ∀ i, y i 
   · exact Real.rpow_nonneg (by linarith [(hy i).2]) p
   · exact Real.rpow_nonneg (by linarith [(hy i).1]) q
 
-/-- For nonzero charges at `±1`, the Stieltjes energy of a configuration in the cube `[-1, 1]ⁿ` is
-positive exactly when its points are distinct and lie in the open cube `(-1, 1)ⁿ`. -/
+/-- For nonzero charges at $`\pm1`, the Stieltjes energy of a configuration in the cube $`[-1, 1]^n`
+is positive exactly when its points are distinct and lie in the open cube $`(-1, 1)^n`. -/
 theorem stieltjesEnergy_pos_iff {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) {y : Fin n → ℝ}
     (hy : ∀ i, y i ∈ Set.Icc (-1) 1) :
     0 < stieltjesEnergy p q y ↔ Function.Injective y ∧ ∀ i, y i ∈ Set.Ioo (-1) 1 := by
@@ -136,7 +140,7 @@ theorem stieltjesEnergy_pos_iff {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) {y : F
 
 /-- Inside the open cube, the logarithm of the Stieltjes energy of distinct points is the sum of
 the logarithms of the distances to the fixed charges, weighted by those charges, and the
-logarithmic pair interaction `TauCeti.Probability.logVandermonde`. -/
+logarithmic pair interaction {name}`TauCeti.Probability.logVandermonde`. -/
 private theorem log_stieltjesEnergy {p q : ℝ} {y : Fin n → ℝ} (hy : Function.Injective y)
     (hy' : ∀ i, y i ∈ Set.Ioo (-1) 1) :
     Real.log (stieltjesEnergy p q y) =
@@ -156,10 +160,10 @@ private theorem log_stieltjesEnergy {p q : ℝ} {y : Fin n → ℝ} (hy : Functi
   rw [Real.log_mul (Real.rpow_pos_of_pos (h₁ i) p).ne' (Real.rpow_pos_of_pos (h₂ i) q).ne',
     Real.log_rpow (h₁ i), Real.log_rpow (h₂ i)]
 
-/-- **The force on each charge is the gradient of the logarithm of the energy.** At distinct
-points `y i` inside the open cube `(-1, 1)ⁿ`, the logarithm of the Stieltjes energy is
-differentiable, and its partial derivative in `y i` is the force
-`∑_{j ≠ i} 1 / (y i - y j) + p / (y i - 1) + q / (y i + 1)` on the charge at `y i`. -/
+/-- *The force on each charge is the gradient of the logarithm of the energy.* At distinct
+points $`y(i)` inside the open cube $`(-1, 1)^n`, the logarithm of the Stieltjes energy is
+differentiable, and its partial derivative in $`y(i)` is the force
+$`\sum_{j \ne i} 1 / (y i - y j) + p / (y i - 1) + q / (y i + 1)` on the charge at $`y(i)`. -/
 theorem hasFDerivAt_log_stieltjesEnergy (p q : ℝ) {y : Fin n → ℝ} (hy : Function.Injective y)
     (hy' : ∀ i, y i ∈ Set.Ioo (-1) 1) :
     HasFDerivAt (fun z ↦ Real.log (stieltjesEnergy p q z))
@@ -196,8 +200,8 @@ theorem hasFDerivAt_log_stieltjesEnergy (p q : ℝ) {y : Fin n → ℝ} (hy : Fu
   congr 1
   ring
 
-/-- For nonzero charges at `±1`, some configuration in the cube has positive Stieltjes energy: the
-points `i / (n + 1)` are distinct and lie in `[0, 1)`. -/
+/-- For nonzero charges at $`\pm1`, some configuration in the cube has positive Stieltjes energy:
+the points $`i / (n + 1)` are distinct and lie in $`[0, 1)`. -/
 private theorem exists_stieltjesEnergy_pos {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) :
     ∃ z : Fin n → ℝ, (∀ i, z i ∈ Set.Icc (-1) 1) ∧ 0 < stieltjesEnergy p q z := by
   have hn : (0 : ℝ) < n + 1 := by positivity
@@ -212,8 +216,8 @@ private theorem exists_stieltjesEnergy_pos {p q : ℝ} (hp : p ≠ 0) (hq : q �
   simp only [div_left_inj₀ hn.ne'] at h
   exact Fin.ext (by exact_mod_cast h)
 
-/-- A maximum of the Stieltjes energy on the cube, for positive charges at `±1`, is a
-configuration of distinct points of `(-1, 1)` in equilibrium. -/
+/-- A maximum of the Stieltjes energy on the cube, for positive charges at $`\pm1`, is a
+configuration of distinct points of $`(-1, 1)` in equilibrium. -/
 private theorem equilibrium_of_isMaxOn_stieltjesEnergy {p q : ℝ} (hp : 0 < p) (hq : 0 < q)
     {x : Fin n → ℝ} (hx : ∀ i, x i ∈ Set.Icc (-1) 1)
     (hmax : IsMaxOn (stieltjesEnergy p q) (Set.pi Set.univ fun _ : Fin n ↦ Set.Icc (-1) 1) x) :
@@ -237,11 +241,11 @@ private theorem equilibrium_of_isMaxOn_stieltjesEnergy {p q : ℝ} (hp : 0 < p) 
     (hlog.hasFDerivAt_eq_zero (hasFDerivAt_log_stieltjesEnergy p q hinj hint))
   simpa [Pi.single_apply] using h
 
-/-- **Stieltjes' theorem: the zeros of the Jacobi polynomials maximize the energy.** For
-`α, β > -1`, with charges `(α + 1) / 2` at `1` and `(β + 1) / 2` at `-1`, a configuration `x` of
-`n` points of `[-1, 1]` maximizes the Stieltjes energy on the cube `[-1, 1]ⁿ` exactly when its
-points are the zeros of `Pₙ^{(α,β)}`: its monic nodal polynomial is the normalized
-`jacobi α β n`. -/
+/-- *Stieltjes' theorem: the zeros of the Jacobi polynomials maximize the energy.* For
+$`\alpha, \beta > -1`, with charges $`(\alpha + 1) / 2` at $`1` and $`(\beta + 1) / 2` at $`-1`, a
+configuration {lean}`x` of {lean}`n` points of $`[-1, 1]` maximizes the Stieltjes energy on the cube
+$`[-1, 1]^n` exactly when its points are the zeros of $`P_n^{(\alpha,\beta)}`: its monic nodal
+polynomial is the normalized {lean}`jacobi α β n`. -/
 theorem isMaxOn_stieltjesEnergy_iff {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) {x : Fin n → ℝ}
     (hx : x ∈ Set.pi Set.univ fun _ : Fin n ↦ Set.Icc (-1 : ℝ) 1) :
     IsMaxOn (stieltjesEnergy ((α + 1) / 2) ((β + 1) / 2))

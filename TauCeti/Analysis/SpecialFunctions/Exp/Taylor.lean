@@ -18,9 +18,9 @@ set_option doc.verso true
 # Exact Taylor integral remainder for the exponential function
 
 For any order $`n : \mathbb{N}` and any complex or real argument, the difference between $`\exp` and
-its degree-$`n` Taylor partial sum `∑ k ∈ range (n + 1), z ^ k / k!` equals the scaled integral
-`z ^ (n + 1) / n! * ∫ s in 0..1, (1 - s) ^ n * exp (z * s)`. This specializes Mathlib's
-{name}`taylor_integral_remainder` to $`s \mapsto \exp (z \cdot s)` on $`[0, 1]`.
+its degree-$`n` Taylor partial sum $`\sum_{k \in \operatorname{range}(n + 1)} z^k / k!` equals the
+scaled integral $`z^{n + 1} / n! \cdot \int_0^1 (1 - s)^n \exp(z s) \, ds`. This specializes
+Mathlib's {name}`taylor_integral_remainder` to $`s \mapsto \exp (z \cdot s)` on $`[0, 1]`.
 
 ## Main results
 
@@ -35,7 +35,7 @@ its degree-$`n` Taylor partial sum `∑ k ∈ range (n + 1), z ^ k / k!` equals 
   terms carries an even power of $`x`, such partial sums lie below $`\exp x` for every real $`x`.
 * {forward}`Real.one_add_add_sq_div_two_mul_le_exp_of_neg_le`: if $`-c \le x`, then
   $`1 + x + x^2 / 2 \cdot (1 - c / 3) \le \exp x`, the lower companion of Bernstein's bound
-  `Real.exp_le_one_add_add_sq_div_of_le`.
+  {name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound")}`Real.exp_le_one_add_add_sq_div_of_le`.
 -/
 
 public section
@@ -56,7 +56,8 @@ private theorem iteratedDerivWithin_Icc_cexp_mul_ofReal (z : ℂ) (k : ℕ) {s :
     TauCeti.iteratedDeriv_cexp_const_mul_ofReal]
 
 /-- Exact integral remainder for the partial sums of {name}`Complex.exp` at any order {lean}`n` and
-$`z \in \mathbb{C}`: `e^z - ∑_{k ≤ n} z^k / k! = z^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{z s} ds`. -/
+$`z \in \mathbb{C}`:
+$`e^z - \sum_{k \le n} z^k / k! = z^{n + 1} / n! \cdot \int_0^1 (1 - s)^n e^{z s} \, ds`. -/
 theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (z : ℂ) :
     exp z - ∑ k ∈ Finset.range (n + 1), z ^ k / (k ! : ℂ) =
       z ^ (n + 1) / (n ! : ℂ) * ∫ s in (0 : ℝ)..1, (1 - (s : ℂ)) ^ n * exp (z * s) := by
@@ -117,7 +118,8 @@ end Complex
 namespace Real
 
 /-- Exact integral remainder for the partial sums of {name}`Real.exp` at any order {lean}`n` and
-$`x \in \mathbb{R}`: `e^x - ∑_{k ≤ n} x^k / k! = x^{n + 1} / n! * ∫₀¹ (1 - s)^n e^{x s} ds`. -/
+$`x \in \mathbb{R}`:
+$`e^x - \sum_{k \le n} x^k / k! = x^{n + 1} / n! \cdot \int_0^1 (1 - s)^n e^{x s} \, ds`. -/
 theorem exp_sub_sum_range_succ_eq_integral (n : ℕ) (x : ℝ) :
     Real.exp x - ∑ k ∈ Finset.range (n + 1), x ^ k / (k ! : ℝ) =
       x ^ (n + 1) / (n ! : ℝ) * ∫ s in (0 : ℝ)..1, (1 - s) ^ n * Real.exp (x * s) := by
@@ -154,8 +156,9 @@ theorem sum_le_exp_of_even {n : ℕ} (hn : Even n) (x : ℝ) :
     linarith
 
 /-- If $`-c \le x`, then {lean}`1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x`. Only a lower bound on
-{lean}`x` is needed. This is the lower companion of `Real.exp_le_one_add_add_sq_div_of_le`, and
-gives lower bounds for moment-generating functions of variables bounded below. -/
+{lean}`x` is needed. This is the lower companion of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound")}`Real.exp_le_one_add_add_sq_div_of_le`,
+and gives lower bounds for moment-generating functions of variables bounded below. -/
 theorem one_add_add_sq_div_two_mul_le_exp_of_neg_le {x c : ℝ} (hxc : -c ≤ x) :
     1 + x + x ^ 2 / 2 * (1 - c / 3) ≤ exp x := by
   have h := sum_le_exp_of_even (n := 4) (by decide) x

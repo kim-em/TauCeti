@@ -11,42 +11,45 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 import TauCeti.Analysis.SpecialFunctions.Integrals.Periodic.Bernoulli
 import TauCeti.NumberTheory.ZetaValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes' sharp sector bounds for Stirling's series
 
 Combining the constant-sign remainder integral with the half-angle inequality
-`cos (arg z / 2) * (‖z‖ + u) ≤ ‖u + z‖` compares the slit-plane remainder directly to its
-real-axis value at `‖z‖`, giving Stieltjes' sharp sector bound
-`‖r_n(z)‖ < ‖T_n(z)‖ / cos (arg z / 2) ^ (2 * n)`, its `n = 1` specialization in Ramaré's sector
-form `‖r₁(z)‖ < 1 / (12 * sin (δ / 2) ^ 2 * ‖z‖)`, the sharp `1 / 12` derivative bounds for
-`r₁^{(k)}(z)` on the slit plane and on closed sectors, and the resulting `1 / 12` sector bound for
-`log ‖Γ s‖`.
+$`\cos (\arg z / 2) \cdot (\|z\| + u) \le \|u + z\|` compares the slit-plane remainder directly to
+its real-axis value at $`\|z\|`, giving Stieltjes' sharp sector bound
+$`\|r_n(z)\| < \|T_n(z)\| / \cos (\arg z / 2)^{2 \cdot n}`, its $`n = 1` specialization in Ramaré's
+sector form $`\|r_1(z)\| < 1 / (12 \cdot \sin (\delta / 2)^2 \cdot \|z\|)`, the sharp $`1 / 12`
+derivative bounds for $`r_1^{(k)}(z)` on the slit plane and on closed sectors, and the resulting
+$`1 / 12` sector bound for $`\log \|\Gamma s\|`.
 
 ## Main declarations
 
-* `TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_le_abs_iteratedDeriv_real_div_cos_half_arg`:
-  slit-plane derivative comparison against the positive real axis at `‖z‖`.
-* `TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_lt`,
-  `TauCeti.norm_stirlingSeriesRemainder_lt`,
-  `TauCeti.norm_iteratedDeriv_stirlingRemainder_lt`,
-  `TauCeti.norm_stirlingRemainder_lt`,
-  `TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_lt_of_abs_arg_le`,
-  `TauCeti.norm_stirlingSeriesRemainder_lt_of_abs_arg_le`,
-  `TauCeti.norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le`,
-  `TauCeti.norm_stirlingRemainder_lt_of_abs_arg_le`,
-  `TauCeti.abs_log_norm_Gamma_sub_stirling_lt`: Stieltjes' sharp slit-plane and closed-sector
-  bounds and the `1 / 12` bound for `log ‖Γ s‖`.
-* `TauCeti.norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonneg`,
-  `TauCeti.norm_stirlingRemainder_lt_of_re_nonneg`,
-  `TauCeti.norm_stirlingSeriesRemainder_two_lt_of_re_nonneg`: specializations of Stieltjes'
+* {forward}`TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_le_abs_iteratedDeriv_real_div_cos_half_arg`:
+  slit-plane derivative comparison against the positive real axis at $`\|z\|`.
+* {forward}`TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_lt`,
+  {forward}`TauCeti.norm_stirlingSeriesRemainder_lt`,
+  {forward}`TauCeti.norm_iteratedDeriv_stirlingRemainder_lt`,
+  {forward}`TauCeti.norm_stirlingRemainder_lt`,
+  {forward}`TauCeti.norm_iteratedDeriv_stirlingSeriesRemainder_lt_of_abs_arg_le`,
+  {forward}`TauCeti.norm_stirlingSeriesRemainder_lt_of_abs_arg_le`,
+  {forward}`TauCeti.norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le`,
+  {forward}`TauCeti.norm_stirlingRemainder_lt_of_abs_arg_le`,
+  {forward}`TauCeti.abs_log_norm_Gamma_sub_stirling_lt`: Stieltjes' sharp slit-plane and
+  closed-sector bounds and the $`1 / 12` bound for $`\log \|\Gamma s\|`.
+* {forward}`TauCeti.norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonneg`,
+  {forward}`TauCeti.norm_stirlingRemainder_lt_of_re_nonneg`,
+  {forward}`TauCeti.norm_stirlingSeriesRemainder_two_lt_of_re_nonneg`: specializations of Stieltjes'
   sector bound to the closed right half-plane.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §4, eq. (8.4.06).
-* O. Ramaré, *Excursions in Multiplicative Number Theory*, §20.2.
-* T. J. Stieltjes, *Sur le développement de `log Γ(a)`*, J. Math. Pures Appl. (4) 5 (1889),
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §4, eq. (8.4.06).
+* O. Ramaré, _Excursions in Multiplicative Number Theory_, §20.2.
+* T. J. Stieltjes, _Sur le développement de $`\log \Gamma(a)`_, J. Math. Pures Appl. (4) 5 (1889),
   425–444.
 -/
 
@@ -62,9 +65,9 @@ private theorem sin_half_pos_le_cos_half_arg {z : ℂ} {δ : ℝ} (hδ : 0 < δ)
     0 < Real.sin (δ / 2) ∧ Real.sin (δ / 2) ≤ Real.cos (z.arg / 2) :=
   ⟨sin_half_pos_of_abs_arg_le hδ hz, Complex.sin_half_le_cos_half_arg_of_abs_arg_le hδ.le hz⟩
 
-/-- Comparison of the slit-plane derivative `‖r_n^{(k)}(z)‖` to its positive real-axis value at
-`‖z‖`: for `n ≥ 1`, `k : ℕ`, and `z ∈ slitPlane`,
-`‖r_n^{(k)}(z)‖ ≤ |r_n^{(k)}(‖z‖)| / cos (arg z / 2) ^ (2n + k)`. -/
+/-- Comparison of the slit-plane derivative $`\|r_n^{(k)}(z)\|` to its positive real-axis value at
+$`\|z\|`: for $`n \ge 1`, $`k : \mathbb{N}`, and {lean}`z ∈ slitPlane`,
+$`\|r_n^{(k)}(z)\| \le |r_n^{(k)}(\|z\|)| / \cos (\arg z / 2)^{2n + k}`. -/
 theorem norm_iteratedDeriv_stirlingSeriesRemainder_le_abs_iteratedDeriv_real_div_cos_half_arg
     {n : ℕ} (hn : 1 ≤ n) (k : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     ‖iteratedDeriv k (stirlingSeriesRemainder n) z‖ ≤
@@ -90,9 +93,9 @@ theorem norm_iteratedDeriv_stirlingSeriesRemainder_le_abs_iteratedDeriv_real_div
   rw [div_eq_mul_inv, mul_comm _ (Real.cos (z.arg / 2) ^ (2 * n + k))⁻¹]
   exact norm_integral_bernoulli_sub_bernoulliFun_div_pow_le n (by omega) hz
 
-/-- **Stieltjes' sharp sector bound** for all derivatives on the slit plane: for every `n ≥ 1`,
-`k : ℕ`, and `z ∈ slitPlane`,
-`‖r_n^{(k)}(z)‖ < |T_n^{(k)}(‖z‖)| / cos (arg z / 2) ^ (2n + k)`. -/
+/-- *Stieltjes' sharp sector bound* for all derivatives on the slit plane: for every $`n \ge 1`,
+$`k : \mathbb{N}`, and {lean}`z ∈ slitPlane`,
+$`\|r_n^{(k)}(z)\| < |T_n^{(k)}(\|z\|)| / \cos (\arg z / 2)^{2n + k}`. -/
 theorem norm_iteratedDeriv_stirlingSeriesRemainder_lt {n : ℕ} (hn : 1 ≤ n) (k : ℕ) {z : ℂ}
     (hz : z ∈ slitPlane) :
     ‖iteratedDeriv k (stirlingSeriesRemainder n) z‖ <
@@ -106,16 +109,17 @@ theorem norm_iteratedDeriv_stirlingSeriesRemainder_lt {n : ℕ} (hn : 1 ≤ n) (
       (abs_iteratedDeriv_realStirlingSeriesRemainder_lt_abs_iteratedDeriv_stirlingTerm hn k hz_pos)
       (pow_pos hcos_pos _))
 
-/-- **Stieltjes' sharp sector bound** on the slit plane: for every `n ≥ 1` and `z ∈ slitPlane`,
-`‖r_n(z)‖ < ‖T_n(z)‖ / cos (arg z / 2) ^ (2n)`. -/
+/-- *Stieltjes' sharp sector bound* on the slit plane: for every $`n \ge 1` and
+{lean}`z ∈ slitPlane`, $`\|r_n(z)\| < \|T_n(z)\| / \cos (\arg z / 2)^{2n}`. -/
 theorem norm_stirlingSeriesRemainder_lt {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : z ∈ slitPlane) :
     ‖stirlingSeriesRemainder n z‖ < ‖stirlingTerm n z‖ / Real.cos (z.arg / 2) ^ (2 * n) := by
   simpa only [iteratedDeriv_zero, add_zero, ← norm_stirlingTerm_eq_abs_norm] using
     norm_iteratedDeriv_stirlingSeriesRemainder_lt hn 0 hz
 
-/-- Sharp `1 / 12` half-angle bound for all derivatives of `TauCeti.stirlingRemainder` on the
-slit plane: for every `k : ℕ` and `z ∈ slitPlane`,
-`‖iteratedDeriv k stirlingRemainder z‖ < k! / (12 * cos (arg z / 2) ^ (k + 2) * ‖z‖ ^ (k + 1))`. -/
+/-- Sharp $`1 / 12` half-angle bound for all derivatives of {name}`TauCeti.stirlingRemainder` on the
+slit plane: for every $`k : \mathbb{N}` and {lean}`z ∈ slitPlane`,
+{lean}`‖iteratedDeriv k stirlingRemainder z‖ < (k ! : ℝ) / (12 * Real.cos (arg z / 2) ^ (k + 2) * ‖z‖ ^ (k + 1))`.
+-/
 theorem norm_iteratedDeriv_stirlingRemainder_lt (k : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     ‖iteratedDeriv k stirlingRemainder z‖ <
       (k ! : ℝ) / (12 * Real.cos (z.arg / 2) ^ (k + 2) * ‖z‖ ^ (k + 1)) := by
@@ -132,9 +136,9 @@ theorem norm_iteratedDeriv_stirlingRemainder_lt (k : ℕ) {z : ℂ} (hz : z ∈ 
   rw [hidx] at h
   exact h.trans_eq (by simp only [div_eq_mul_inv, mul_inv]; ring)
 
-/-- Uniform sector form of Stieltjes' bound for all derivatives: for `n ≥ 1`, `k : ℕ`, `0 < δ`,
-`|arg z| ≤ π - δ`, and `z ≠ 0`,
-`‖r_n^{(k)}(z)‖ < |T_n^{(k)}(‖z‖)| / sin (δ / 2) ^ (2n + k)`. -/
+/-- Uniform sector form of Stieltjes' bound for all derivatives: for $`n \ge 1`, $`k : \mathbb{N}`,
+$`0 < \delta`, {lean}`|arg z| ≤ π - δ`, and $`z \ne 0`,
+$`\|r_n^{(k)}(z)\| < |T_n^{(k)}(\|z\|)| / \sin (\delta / 2)^{2n + k}`. -/
 theorem norm_iteratedDeriv_stirlingSeriesRemainder_lt_of_abs_arg_le {n : ℕ} (hn : 1 ≤ n)
     (k : ℕ) {z : ℂ} {δ : ℝ} (hδ : 0 < δ) (hz : |z.arg| ≤ π - δ) (hz0 : z ≠ 0) :
     ‖iteratedDeriv k (stirlingSeriesRemainder n) z‖ <
@@ -145,17 +149,18 @@ theorem norm_iteratedDeriv_stirlingSeriesRemainder_lt_of_abs_arg_le {n : ℕ} (h
     (div_le_div_of_nonneg_left (abs_nonneg _) (pow_pos hsin_pos _)
       (pow_le_pow_left₀ hsin_pos.le hsin_le _))
 
-/-- Uniform sector form of Stieltjes' bound: for `0 < δ`, `|arg z| ≤ π - δ`, `z ≠ 0`, and
-`n ≥ 1`, `‖r_n(z)‖ < ‖T_n(z)‖ / sin (δ / 2) ^ (2n)`. -/
+/-- Uniform sector form of Stieltjes' bound: for $`0 < \delta`, {lean}`|arg z| ≤ π - δ`, $`z \ne 0`,
+and $`n \ge 1`, $`\|r_n(z)\| < \|T_n(z)\| / \sin (\delta / 2)^{2n}`. -/
 theorem norm_stirlingSeriesRemainder_lt_of_abs_arg_le {n : ℕ} (hn : 1 ≤ n) {z : ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hz : |z.arg| ≤ π - δ) (hz0 : z ≠ 0) :
     ‖stirlingSeriesRemainder n z‖ < ‖stirlingTerm n z‖ / Real.sin (δ / 2) ^ (2 * n) := by
   simpa only [iteratedDeriv_zero, add_zero, ← norm_stirlingTerm_eq_abs_norm] using
     norm_iteratedDeriv_stirlingSeriesRemainder_lt_of_abs_arg_le hn 0 hδ hz hz0
 
-/-- Sharp `1 / 12` closed-sector bound for all derivatives of `TauCeti.stirlingRemainder`:
-for `0 < δ`, nonzero `z` with `|arg z| ≤ π - δ`, and every `k : ℕ`,
-`‖iteratedDeriv k stirlingRemainder z‖ < k! / (12 * sin (δ / 2) ^ (k + 2) * ‖z‖ ^ (k + 1))`. -/
+/-- Sharp $`1 / 12` closed-sector bound for all derivatives of {name}`TauCeti.stirlingRemainder`:
+for $`0 < \delta`, nonzero {lean}`z` with {lean}`|arg z| ≤ π - δ`, and every $`k : \mathbb{N}`,
+{lean}`‖iteratedDeriv k stirlingRemainder z‖ < (k ! : ℝ) / (12 * Real.sin (δ / 2) ^ (k + 2) * ‖z‖ ^ (k + 1))`.
+-/
 theorem norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le (k : ℕ) {z : ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hz : |z.arg| ≤ π - δ) (hz0 : z ≠ 0) :
     ‖iteratedDeriv k stirlingRemainder z‖ <
@@ -165,22 +170,24 @@ theorem norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le (k : ℕ) {z : ℂ
   have : 0 < ‖z‖ := norm_pos_iff.mpr hz0
   exact lt_of_lt_of_le (norm_iteratedDeriv_stirlingRemainder_lt k hslit) (by gcongr)
 
-/-- Stieltjes' sharp `1 / 12` slit-plane bound for `TauCeti.stirlingRemainder`:
-`‖stirlingRemainder z‖ < 1 / (12 * cos (arg z / 2) ^ 2 * ‖z‖)` for `z ∈ slitPlane`. -/
+/-- Stieltjes' sharp $`1 / 12` slit-plane bound for {name}`TauCeti.stirlingRemainder`:
+{lean}`‖stirlingRemainder z‖ < 1 / (12 * Real.cos (arg z / 2) ^ 2 * ‖z‖)` for {lean}`z ∈ slitPlane`.
+-/
 theorem norm_stirlingRemainder_lt {z : ℂ} (hz : z ∈ slitPlane) :
     ‖stirlingRemainder z‖ < 1 / (12 * Real.cos (z.arg / 2) ^ 2 * ‖z‖) := by
   simpa [iteratedDeriv_zero] using norm_iteratedDeriv_stirlingRemainder_lt 0 hz
 
-/-- Ramaré's sector form of Stieltjes' `n = 1` bound for `TauCeti.stirlingRemainder`:
-for `0 < δ`, `|arg z| ≤ π - δ`, and `z ≠ 0`,
-`‖stirlingRemainder z‖ < 1 / (12 * sin (δ / 2) ^ 2 * ‖z‖)`. -/
+/-- Ramaré's sector form of Stieltjes' $`n = 1` bound for {name}`TauCeti.stirlingRemainder`:
+for $`0 < \delta`, {lean}`|arg z| ≤ π - δ`, and $`z \ne 0`,
+{lean}`‖stirlingRemainder z‖ < 1 / (12 * Real.sin (δ / 2) ^ 2 * ‖z‖)`. -/
 theorem norm_stirlingRemainder_lt_of_abs_arg_le {z : ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hz : |z.arg| ≤ π - δ) (hz0 : z ≠ 0) :
     ‖stirlingRemainder z‖ < 1 / (12 * Real.sin (δ / 2) ^ 2 * ‖z‖) := by
   simpa [iteratedDeriv_zero] using norm_iteratedDeriv_stirlingRemainder_lt_of_abs_arg_le 0 hδ hz hz0
 
-/-- Stieltjes' sector estimate with `δ = π / 2` bounds the order-`n` remainder by `2 ^ n` times
-the norm of the `n`-th term for `n ≥ 1` and nonzero `z` in the closed right half-plane. -/
+/-- Stieltjes' sector estimate with $`\delta = \pi / 2` bounds the order-{lean}`n` remainder by
+$`2^n` times the norm of the {lean}`n`-th term for $`n \ge 1` and nonzero {lean}`z` in the closed
+right half-plane. -/
 theorem norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonneg
     {n : ℕ} (hn : 1 ≤ n) {z : ℂ} (hz : 0 ≤ z.re) (hz0 : z ≠ 0) :
     ‖stirlingSeriesRemainder n z‖ < 2 ^ n * ‖stirlingTerm n z‖ := by
@@ -195,8 +202,9 @@ theorem norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonn
   rw [pow_mul, hsin] at h
   simpa only [one_div, inv_pow, div_inv_eq_mul, mul_comm] using h
 
-/-- Stieltjes' `1 / 6` bound on the closed right half-plane: `‖stirlingRemainder z‖ < 1 / (6 * ‖z‖)`
-for nonzero `z` with `0 ≤ re z`. This is the closed-sector bound at `δ = π / 2`. -/
+/-- Stieltjes' $`1 / 6` bound on the closed right half-plane:
+{lean}`‖stirlingRemainder z‖ < 1 / (6 * ‖z‖)` for nonzero {lean}`z` with {lean}`0 ≤ re z`. This is
+the closed-sector bound at $`\delta = \pi / 2`. -/
 theorem norm_stirlingRemainder_lt_of_re_nonneg {z : ℂ} (hz : 0 ≤ z.re) (hz0 : z ≠ 0) :
     ‖stirlingRemainder z‖ < 1 / (6 * ‖z‖) := by
   have h := norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonneg le_rfl hz hz0
@@ -204,8 +212,8 @@ theorem norm_stirlingRemainder_lt_of_re_nonneg {z : ℂ} (hz : 0 ≤ z.re) (hz0 
     abs_of_nonneg (by positivity)] at h
   exact h.trans_eq (by ring)
 
-/-- Stieltjes' order-two bound `‖stirlingSeriesRemainder 2 z‖ < 1 / (90 * ‖z‖ ^ 3)`
-for nonzero `z` in the closed right half-plane. -/
+/-- Stieltjes' order-two bound {lean}`‖stirlingSeriesRemainder 2 z‖ < 1 / (90 * ‖z‖ ^ 3)`
+for nonzero {lean}`z` in the closed right half-plane. -/
 theorem norm_stirlingSeriesRemainder_two_lt_of_re_nonneg {z : ℂ} (hz : 0 ≤ z.re) (hz0 : z ≠ 0) :
     ‖stirlingSeriesRemainder 2 z‖ < 1 / (90 * ‖z‖ ^ 3) := by
   have h := norm_stirlingSeriesRemainder_lt_two_pow_mul_norm_stirlingTerm_of_re_nonneg
@@ -213,10 +221,10 @@ theorem norm_stirlingSeriesRemainder_two_lt_of_re_nonneg {z : ℂ} (hz : 0 ≤ z
   rw [norm_stirlingTerm_eq_abs_norm, stirlingTerm_two, abs_neg, abs_of_nonneg (by positivity)] at h
   exact h.trans_eq (by ring)
 
-/-- Sharp `1 / 12` closed-sector Stirling bound for `log ‖Γ s‖`: for `0 < δ` and nonzero `s`
-with `|arg s| ≤ π - δ`,
-`|log ‖Γ s‖ - ((re s - 1/2) log ‖s‖ - im s · arg s - re s + log (2π) / 2)| <
-1 / (12 * sin (δ / 2) ^ 2 * ‖s‖)`. -/
+/-- Sharp $`1 / 12` closed-sector Stirling bound for $`\log \|\Gamma s\|`: for $`0 < \delta` and
+nonzero {lean}`s` with {lean}`|arg s| ≤ π - δ`,
+$`\left|\log \|\Gamma(s)\| - \left((\operatorname{re}(s) - 1/2) \log \|s\| - \operatorname{im}(s) \cdot \operatorname{arg}(s) - \operatorname{re}(s) + \log(2\pi) / 2\right)\right| < \frac{1}{12 \sin(\delta / 2)^2 \|s\|}`.
+-/
 theorem abs_log_norm_Gamma_sub_stirling_lt {s : ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hs : |s.arg| ≤ π - δ) (hs0 : s ≠ 0) :
     |Real.log ‖Complex.Gamma s‖ - ((s.re - 1 / 2) * Real.log ‖s‖ - s.im * s.arg - s.re +

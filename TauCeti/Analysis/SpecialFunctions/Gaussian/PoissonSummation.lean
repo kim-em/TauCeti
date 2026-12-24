@@ -14,31 +14,34 @@ import TauCeti.Analysis.Fourier.Poisson.Periodic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Harmonic
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation for Gaussian sums
 
 This file rewrites the shifted Gaussian lattice sum as its Fourier series.  The identity is the
 Poisson summation formula for a translated Gaussian and is the analytic bridge from
-`Real.gaussianLatticeSum` to periodized Gaussian densities.
+{name}`Real.gaussianLatticeSum` to periodized Gaussian densities.
 
-For every width `s`,
+For every width $`s`,
 
-`Z(c, s) = sqrt (2 * pi) * |s| * sum n, exp (-2 * pi^2 * s^2 * n^2) * cos (2 * pi * n * c)`.
+$`Z(c, s) = \sqrt{2 \pi} \cdot |s| \cdot \sum_n \exp(-2 \pi^2 s^2 n^2) \cos(2 \pi n c)`.
 
-The Fourier series converges absolutely, and uniformly in the centre `c`.  Splitting the integer
+The Fourier series converges absolutely, and uniformly in the centre $`c`.  Splitting the integer
 sum into its zero term and paired positive and negative terms gives the corresponding one-sided
 cosine series used for wrapped normal densities.  The proof specializes Mathlib's
-`Complex.tsum_exp_neg_quadratic`.
+{name}`Complex.tsum_exp_neg_quadratic`.
 
-`ZMod.tsum_periodic_gaussian_eq_invDFT` applies Schwartz Poisson summation with periodic
+{forward}`ZMod.tsum_periodic_gaussian_eq_invDFT` applies Schwartz Poisson summation with periodic
 coefficients to Gaussians of degree zero or one and uses the Fourier transform of a Gaussian
-monomial. `ZMod.hasSum_periodic_gaussian_residue_sum` expresses the same input sum through
+monomial. {forward}`ZMod.hasSum_periodic_gaussian_residue_sum` expresses the same input sum through
 Mathlib’s Hurwitz theta kernels.
 
 ## References
 
-* K. V. Mardia and P. E. Jupp, *Directional Statistics*, Wiley, 2000, section 3.5.
+* K. V. Mardia and P. E. Jupp, _Directional Statistics_, Wiley, 2000, section 3.5.
 -/
 
 public section
@@ -133,8 +136,8 @@ private theorem gaussianLatticeSum_eq_fourier_of_pos (c : ℝ) {s : ℝ} (hs : 0
   rw [re_ofReal_mul, Complex.re_tsum (summable_complex_gaussianLatticeFourier c hs)] at h
   simpa [re_ofReal_mul, exp_re, -ofReal_exp] using h
 
-/-- **Poisson summation for the Gaussian lattice sum.** `Z(c, s)` is the absolutely convergent
-Fourier series with coefficients `sqrt (2π) |s| exp (-2π²s²n²)`. -/
+/-- *Poisson summation for the Gaussian lattice sum.* $`Z(c, s)` is the absolutely convergent
+Fourier series with coefficients $`\sqrt{2\pi}\, |s| \exp(-2\pi^2 s^2 n^2)`. -/
 theorem gaussianLatticeSum_eq_fourier (c s : ℝ) :
     gaussianLatticeSum c s = sqrt (2 * π) * |s| *
       ∑' n : ℤ,
@@ -145,8 +148,8 @@ theorem gaussianLatticeSum_eq_fourier (c s : ℝ) :
   · simp [gaussianLatticeSum_zero_right]
   · rw [gaussianLatticeSum_eq_fourier_of_pos c hs, abs_of_pos hs]
 
-/-- The Gaussian Poisson formula as a `HasSum` statement: the Fourier series with coefficients
-`sqrt (2π) |s| exp (-2π²s²n²)` sums to `Z(c, s)`. -/
+/-- The Gaussian Poisson formula as a {name}`HasSum` statement: the Fourier series with coefficients
+$`\sqrt{2\pi}\, |s| \exp(-2\pi^2 s^2 n^2)` sums to $`Z(c, s)`. -/
 theorem hasSum_gaussianLatticeFourier (c s : ℝ) :
     HasSum (fun n : ℤ ↦
         sqrt (2 * π) * |s| * rexp (-2 * π ^ 2 * s ^ 2 * (n : ℝ) ^ 2) *
@@ -159,8 +162,8 @@ theorem hasSum_gaussianLatticeFourier (c s : ℝ) :
   funext n
   ring
 
-/-- The Fourier series of the Gaussian lattice sum converges to `Z(c, s)` uniformly in the
-centre `c`. -/
+/-- The Fourier series of the Gaussian lattice sum converges to $`Z(c, s)` uniformly in the
+centre $`c`. -/
 theorem hasSumUniformly_gaussianLatticeFourier (s : ℝ) :
     HasSumUniformly
       (fun n : ℤ ↦ fun c : ℝ ↦
@@ -198,7 +201,7 @@ theorem gaussianLatticeSum_eq_cosineSeries (c s : ℝ) :
   simp [f, nsmul_eq_mul]
 
 /-- The one-sided cosine series of the Gaussian lattice sum: its positive frequencies, doubled and
-scaled by `sqrt (2π) |s|`, sum to `Z(c, s)` minus the zero mode. -/
+scaled by {lean}`sqrt (2 * π) * |s|`, sum to $`Z(c, s)` minus the zero mode. -/
 theorem hasSum_gaussianLatticeCosineSeries (c s : ℝ) :
     HasSum (fun n : ℕ ↦
         2 * sqrt (2 * π) * |s| * rexp (-2 * π ^ 2 * s ^ 2 * (n + 1 : ℝ) ^ 2) *
@@ -295,9 +298,9 @@ theorem hasSum_periodic_gaussian_residue_sum {N : ℕ} [NeZero N] (Φ : ZMod N �
     push_cast
     simp [mul_assoc, mul_left_comm, mul_comm]
 
-/-- The `tsum` form of `hasSum_periodic_gaussian_residue_sum`, valid at every real width.
-At width zero both sides vanish: in degree one the summands are zero, and in degree zero
-any nonzero periodic coefficient sequence is not summable. -/
+/-- The {name}`tsum` form of {name}`hasSum_periodic_gaussian_residue_sum`, valid at every real
+width. At width zero both sides vanish: in degree one the summands are zero, and in degree zero any
+nonzero periodic coefficient sequence is not summable. -/
 theorem tsum_periodic_gaussian_eq_residue_sum {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ)
     {j : ℕ} (hj : j ≤ 1) (t : ℝ) :
     (∑' n : ℤ, Φ n * W j ((n : ℝ) * t)) =
@@ -324,7 +327,7 @@ theorem tsum_periodic_gaussian_eq_residue_sum {N : ℕ} [NeZero N] (Φ : ZMod N 
 open scoped SchwartzMap FourierTransform
 
 /-- Poisson summation for a periodic Gaussian sum of degree zero or one. The inverse finite
-Fourier transform includes the factor `1 / N`; degree one has the additional factor `−i`. -/
+Fourier transform includes the factor $`1 / N`; degree one has the additional factor $`-i`. -/
 theorem tsum_periodic_gaussian_eq_invDFT {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ)
     {j : ℕ} (hj : j ≤ 1) {t : ℝ} (ht : 0 < t) :
     (∑' n : ℤ, Φ n * W j ((n : ℝ) * t)) =

@@ -10,59 +10,62 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 import Mathlib.Analysis.Asymptotics.Prod
 import TauCeti.Analysis.Asymptotics.VerticalStrip
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical-strip Stirling asymptotics for Deligne's archimedean gamma factors
 
-Combining the vertical-strip Stirling formula `TauCeti.abs_log_norm_Gamma_vertical_sub_le` for
-`Complex.Gamma` (`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Vertical.lean`) with the norm
-identities for `Complex.Gammaℝ` and `Complex.Gammaℂ`
-(`TauCeti/Analysis/SpecialFunctions/Gamma/Archimedean.lean`) gives sharp `O(1 / |t|)` asymptotics
-uniformly on every closed vertical strip `Re s ∈ [a, b]`:
-$$\log \|\Gamma_{\mathbb{R}}(\sigma + i t)\| =
-  -\frac{\pi}{4} |t| + \frac{\sigma - 1}{2} \log |t|
-  + \frac{\log 2 - (\sigma - 1) \log (2\pi)}{2} + O(|t|^{-1}),$$
-$$\log \|\Gamma_{\mathbb{C}}(\sigma + i t)\| =
-  -\frac{\pi}{2} |t| + \left(\sigma - \frac{1}{2}\right) \log |t|
-  + \log 2 - \left(\sigma - \frac{1}{2}\right) \log (2\pi) + O(|t|^{-1}).$$
+Combining the vertical-strip Stirling formula {name}`TauCeti.abs_log_norm_Gamma_vertical_sub_le` for
+{name}`Complex.Gamma` ({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical`) with the
+norm identities for {name}`Complex.Gammaℝ` and {name}`Complex.Gammaℂ`
+({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean`) gives sharp $`O(1 / |t|)`
+asymptotics uniformly on every closed vertical strip $`\operatorname{Re} s \in [a, b]`:
+$$`\log \|\Gamma_{\mathbb{R}}(\sigma + i t)\| = -\frac{\pi}{4} |t| + \frac{\sigma - 1}{2} \log |t| + \frac{\log 2 - (\sigma - 1) \log (2\pi)}{2} + O(|t|^{-1}),`
+$$`\log \|\Gamma_{\mathbb{C}}(\sigma + i t)\| = -\frac{\pi}{2} |t| + \left(\sigma - \frac{1}{2}\right) \log |t| + \log 2 - \left(\sigma - \frac{1}{2}\right) \log (2\pi) + O(|t|^{-1}).`
 The constant terms add across Legendre's duplication identity
-`Γ_ℝ(s) Γ_ℝ(s + 1) = Γ_ℂ(s)` (`Complex.Gammaℝ_mul_Gammaℝ_add_one`).
+$`\Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1) = \Gamma_{\mathbb{C}}(s)`
+({name}`Complex.Gammaℝ_mul_Gammaℝ_add_one`).
 
-For shifted factors `s ↦ Γ_ℝ(s + μ)` and `s ↦ Γ_ℂ(s + ν)` with complex parameters `μ, ν : ℂ`,
-replacing `|t + Im μ|` by `|t|` in the linear exponential term shifts it by at most `π |Im μ| / 4`
-for `Γ_ℝ(s + μ)` and `π |Im ν| / 2` for `Γ_ℂ(s + ν)`, while the `σ`-dependent constant is bounded
-on `[a, b]`. This yields the additive `O(1)` vertical strip asymptotics
-$$\log \|\Gamma_{\mathbb{R}}(\sigma + i t + \mu)\| =
-  -\frac{\pi}{4} |t| + \frac{\sigma + \operatorname{Re}\mu - 1}{2} \log |t| + O(1),$$
-$$\log \|\Gamma_{\mathbb{C}}(\sigma + i t + \nu)\| =
-  -\frac{\pi}{2} |t| + \left(\sigma + \operatorname{Re}\nu - \frac{1}{2}\right) \log |t| + O(1),$$
-with uniform error bounds and height thresholds depending only on `a`, `b`, and an upper bound `M`
-on `‖μ‖` or `‖ν‖`. An example at the end of the file (`σ = 0`, `μ = I`) shows that for a non-real
-shift the `O(1)` remainder cannot even be written as `c + o(1)` for any constant `c : ℝ` along
-`cocompact ℝ` (its limits as `t → +∞` and `t → -∞` differ by `-π / 2`).
+For shifted factors $`s \mapsto \Gamma_{\mathbb{R}}(s + \mu)` and
+$`s \mapsto \Gamma_{\mathbb{C}}(s + \nu)` with complex parameters $`\mu, \nu : \mathbb{C}`,
+replacing $`|t + \operatorname{Im} \mu|` by $`|t|` in the linear exponential term shifts it by at
+most $`\pi |\operatorname{Im} \mu| / 4` for $`\Gamma_{\mathbb{R}}(s + \mu)` and
+$`\pi |\operatorname{Im} \nu| / 2` for $`\Gamma_{\mathbb{C}}(s + \nu)`, while the
+$`\sigma`-dependent constant is bounded on $`[a, b]`. This yields the additive $`O(1)` vertical
+strip asymptotics
+$$`\log \|\Gamma_{\mathbb{R}}(\sigma + i t + \mu)\| = -\frac{\pi}{4} |t| + \frac{\sigma + \operatorname{Re}\mu - 1}{2} \log |t| + O(1),`
+$$`\log \|\Gamma_{\mathbb{C}}(\sigma + i t + \nu)\| = -\frac{\pi}{2} |t| + \left(\sigma + \operatorname{Re}\nu - \frac{1}{2}\right) \log |t| + O(1),`
+with uniform error bounds and height thresholds depending only on $`a`, $`b`, and an upper bound
+$`M` on $`\|\mu\|` or $`\|\nu\|`. An example at the end of the file ($`\sigma = 0`, $`\mu = I`)
+shows that for a non-real shift the $`O(1)` remainder cannot even be written as $`c + o(1)` for any
+constant $`c : \mathbb{R}` along $`\operatorname{cocompact}(\mathbb{R})` (its limits as
+$`t \to +\infty` and $`t \to -\infty` differ by $`-\pi / 2`).
 
 ## Main declarations
 
-* `TauCeti.abs_log_norm_Gammaℝ_vertical_sub_le`,
-  `TauCeti.abs_log_norm_Gammaℂ_vertical_sub_le`: explicit `O(1 / |Im s|)` bounds for unshifted
-  `Gammaℝ` and `Gammaℂ` on `|Re s| ≤ |Im s|`.
-* `TauCeti.isBigO_log_norm_Gammaℝ_vertical_sub`,
-  `TauCeti.isBigO_log_norm_Gammaℂ_vertical_sub` (and strip / line variants): uniform `O(1 / |t|)`
-  asymptotics on vertical strips.
-* `TauCeti.exists_abs_log_norm_Gammaℝ_add_vertical_sub_le`,
-  `TauCeti.exists_abs_log_norm_Gammaℂ_add_vertical_sub_le`: uniform `O(1)` bounds on `[a, b]` for
-  all shifts with `‖μ‖ ≤ M`.
-* `TauCeti.isBigO_log_norm_Gammaℝ_add_vertical_sub`,
-  `TauCeti.isBigO_log_norm_Gammaℂ_add_vertical_sub` (and strip / line variants): `O(1)` asymptotics
-  for individual complex-shifted factors.
+* {forward}`TauCeti.abs_log_norm_Gammaℝ_vertical_sub_le`,
+  {forward}`TauCeti.abs_log_norm_Gammaℂ_vertical_sub_le`: explicit $`O(1 / |\operatorname{Im} s|)`
+  bounds for unshifted {name (full := Complex.Gammaℝ)}`Gammaℝ` and
+  {name (full := Complex.Gammaℂ)}`Gammaℂ` on $`|\operatorname{Re} s| \le |\operatorname{Im} s|`.
+* {forward}`TauCeti.isBigO_log_norm_Gammaℝ_vertical_sub`,
+  {forward}`TauCeti.isBigO_log_norm_Gammaℂ_vertical_sub` (and strip / line variants): uniform
+  $`O(1 / |t|)` asymptotics on vertical strips.
+* {forward}`TauCeti.exists_abs_log_norm_Gammaℝ_add_vertical_sub_le`,
+  {forward}`TauCeti.exists_abs_log_norm_Gammaℂ_add_vertical_sub_le`: uniform $`O(1)` bounds on
+  $`[a, b]` for all shifts with $`\|\mu\| \le M`.
+* {forward}`TauCeti.isBigO_log_norm_Gammaℝ_add_vertical_sub`,
+  {forward}`TauCeti.isBigO_log_norm_Gammaℂ_add_vertical_sub` (and strip / line variants): $`O(1)`
+  asymptotics for individual complex-shifted factors.
 
 ## References
 
 * [NIST Digital Library of Mathematical Functions, 5.11.9](https://dlmf.nist.gov/5.11.E9) and
   [5.5.5](https://dlmf.nist.gov/5.5.E5).
-* P. Deligne, *Valeurs de fonctions L et périodes d'intégrales*, Proc. Symp. Pure Math. 33 (1979),
+* P. Deligne, _Valeurs de fonctions L et périodes d'intégrales_, Proc. Symp. Pure Math. 33 (1979),
   Part 2, §5.3.
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -72,12 +75,12 @@ open scoped Topology
 
 namespace TauCeti
 
-/-! ### Unshifted `Gammaℝ` on vertical strips -/
+/-! ### Unshifted {name}`Gammaℝ` on vertical strips -/
 
-/-- **Stirling's formula for `Gammaℝ` on vertical strips**, explicit form: for `s = σ + i t` with
-`t ≠ 0` and `|σ| ≤ |t|`,
-`|log ‖Γ_ℝ(s)‖ - (-π |t| / 4 + ((σ - 1) / 2) log |t| + (log 2 - (σ - 1) log (2π)) / 2)| ≤
-  (1 / (6 * sin (π / 8) ^ 2) + |σ - 1| |σ| / 2 + σ ^ 2 / 2) / |t|`. -/
+/-- *Stirling's formula for {name}`Gammaℝ` on vertical strips*, explicit form: for
+$`s = \sigma + i t` with $`t \ne 0` and $`|\sigma| \le |t|`,
+$`\left|\log \|\Gamma_{\mathbb{R}}(s)\| - \left(-\pi |t| / 4 + \frac{\sigma - 1}{2} \log |t| + (\log 2 - (\sigma - 1) \log(2\pi)) / 2\right)\right| \le \left(1 / (6 \sin(\pi / 8)^2) + |\sigma - 1| |\sigma| / 2 + \sigma^2 / 2\right) / |t|`.
+-/
 theorem abs_log_norm_Gammaℝ_vertical_sub_le {s : ℂ} (hs : s.im ≠ 0) (hre : |s.re| ≤ |s.im|) :
     |Real.log ‖Complex.Gammaℝ s‖ -
         (-π * |s.im| / 4 + (s.re - 1) / 2 * Real.log |s.im| +
@@ -132,8 +135,8 @@ private theorem abs_log_norm_Gammaℝ_vertical_sub_le_of_re_le {w : ℂ} {R : �
     exact pow_le_pow_left₀ (abs_nonneg _) hwre 2
   linarith
 
-/-- Uniform `O(1 / |Im s|)` bound for the Stirling remainder of `log ‖Gammaℝ s‖` on a closed
-vertical strip `Re s ∈ [a, b]`. -/
+/-- Uniform $`O(1 / |\operatorname{Im} s|)` bound for the Stirling remainder of
+$`\log \|\Gamma_{\mathbb{R}}(s)\|` on a closed vertical strip $`\operatorname{Re} s \in [a, b]`. -/
 theorem exists_abs_log_norm_Gammaℝ_vertical_sub_le (a b : ℝ) :
     ∃ C T : ℝ, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       |Real.log ‖Complex.Gammaℝ s‖ -
@@ -144,9 +147,9 @@ theorem exists_abs_log_norm_Gammaℝ_vertical_sub_le (a b : ℝ) :
     max |a| |b| + 1,
     fun _ hs ht ↦ abs_log_norm_Gammaℝ_vertical_sub_le_of_re_le (abs_le_max_abs_abs hs.1 hs.2) ht⟩
 
-/-- **Stirling's formula for `Gammaℝ` on vertical strips**:
-`log ‖Γ_ℝ(σ + i t)‖ = -π |t| / 4 + ((σ - 1) / 2) log |t| + (log 2 - (σ - 1) log (2π)) / 2 +
-  O(1 / |t|)` uniformly for `σ ∈ [a, b]` as `|t| → ∞`. -/
+/-- *Stirling's formula for {name}`Gammaℝ` on vertical strips*:
+$`\log \|\Gamma_{\mathbb{R}}(\sigma + i t)\| = -\pi |t| / 4 + \frac{\sigma - 1}{2} \log |t| + (\log 2 - (\sigma - 1) \log(2\pi)) / 2 + O(1 / |t|)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_Gammaℝ_vertical_sub (a b : ℝ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖Complex.Gammaℝ (p.1 + p.2 * I)‖ -
         (-π * |p.2| / 4 + (p.1 - 1) / 2 * Real.log |p.2| +
@@ -156,7 +159,8 @@ theorem isBigO_log_norm_Gammaℝ_vertical_sub (a b : ℝ) :
   refine isBigO_inv_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using h (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)
 
-/-- **Stirling's formula for `Gammaℝ`** as a function of `s` on the strip `Re s ∈ [a, b]`. -/
+/-- *Stirling's formula for {name}`Gammaℝ`* as a function of $`s` on the strip
+$`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_Gammaℝ_vertical_strip_sub (a b : ℝ) :
     (fun s : ℂ ↦ Real.log ‖Complex.Gammaℝ s‖ -
         (-π * |s.im| / 4 + (s.re - 1) / 2 * Real.log |s.im| +
@@ -166,7 +170,8 @@ theorem isBigO_log_norm_Gammaℝ_vertical_strip_sub (a b : ℝ) :
   exact isBigO_inv_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using h s hs ht⟩
 
-/-- Stirling's formula for `Gammaℝ` on a single vertical line `Re s = σ`. -/
+/-- Stirling's formula for {name}`Gammaℝ` on a single vertical line $`\operatorname{Re} s = \sigma`.
+-/
 theorem isBigO_log_norm_Gammaℝ_vertical_line_sub (σ : ℝ) :
     (fun t : ℝ ↦ Real.log ‖Complex.Gammaℝ (σ + t * I)‖ -
         (-π * |t| / 4 + (σ - 1) / 2 * Real.log |t| +
@@ -174,10 +179,10 @@ theorem isBigO_log_norm_Gammaℝ_vertical_line_sub (σ : ℝ) :
       =O[cocompact ℝ] fun t ↦ |t|⁻¹ :=
   (isBigO_log_norm_Gammaℝ_vertical_sub σ σ).fiberwise_right (left_mem_Icc.2 le_rfl)
 
-/-! ### Unshifted `Gammaℂ` on vertical strips -/
+/-! ### Unshifted {name}`Gammaℂ` on vertical strips -/
 
-/-- Off the real axis, the Stirling remainder of `log ‖Gammaℂ s‖` equals that of
-`log ‖Gamma s‖`. -/
+/-- Off the real axis, the Stirling remainder of $`\log \|\Gamma_{\mathbb{C}}(s)\|` equals that of
+{lean}`Real.log ‖Complex.Gamma s‖`. -/
 private theorem log_norm_Gammaℂ_sub_stirling_eq {s : ℂ} (hs : s.im ≠ 0) :
     Real.log ‖Complex.Gammaℂ s‖ -
         (-π * |s.im| / 2 + (s.re - 1 / 2) * Real.log |s.im| +
@@ -187,10 +192,10 @@ private theorem log_norm_Gammaℂ_sub_stirling_eq {s : ℂ} (hs : s.im ≠ 0) :
   rw [log_norm_Gammaℂ (Gammaℂ_ne_zero_of_im_ne_zero hs)]
   ring
 
-/-- **Stirling's formula for `Gammaℂ` on vertical strips**, explicit form: for `s = σ + i t` with
-`t ≠ 0` and `|σ| ≤ |t|`,
-`|log ‖Γ_ℂ(s)‖ - (-π |t| / 2 + (σ - 1 / 2) log |t| + log 2 - (σ - 1 / 2) log (2π))| ≤
-  (1 / (12 * sin (π / 8) ^ 2) + |σ - 1 / 2| |σ| + σ ^ 2) / |t|`. -/
+/-- *Stirling's formula for {name}`Gammaℂ` on vertical strips*, explicit form: for
+$`s = \sigma + i t` with $`t \ne 0` and $`|\sigma| \le |t|`,
+$`\left|\log \|\Gamma_{\mathbb{C}}(s)\| - \left(-\pi |t| / 2 + (\sigma - 1/2) \log |t| + \log 2 - (\sigma - 1/2) \log(2\pi)\right)\right| \le \left(1 / (12 \sin(\pi / 8)^2) + |\sigma - 1/2| |\sigma| + \sigma^2\right) / |t|`.
+-/
 theorem abs_log_norm_Gammaℂ_vertical_sub_le {s : ℂ} (hs : s.im ≠ 0) (hre : |s.re| ≤ |s.im|) :
     |Real.log ‖Complex.Gammaℂ s‖ -
         (-π * |s.im| / 2 + (s.re - 1 / 2) * Real.log |s.im| +
@@ -199,8 +204,8 @@ theorem abs_log_norm_Gammaℂ_vertical_sub_le {s : ℂ} (hs : s.im ≠ 0) (hre :
   rw [log_norm_Gammaℂ_sub_stirling_eq hs]
   exact abs_log_norm_Gamma_vertical_sub_le hs hre
 
-/-- Uniform `O(1 / |Im s|)` bound for the Stirling remainder of `log ‖Gammaℂ s‖` on a closed
-vertical strip `Re s ∈ [a, b]`. -/
+/-- Uniform $`O(1 / |\operatorname{Im} s|)` bound for the Stirling remainder of
+$`\log \|\Gamma_{\mathbb{C}}(s)\|` on a closed vertical strip $`\operatorname{Re} s \in [a, b]`. -/
 theorem exists_abs_log_norm_Gammaℂ_vertical_sub_le (a b : ℝ) :
     ∃ C T : ℝ, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       |Real.log ‖Complex.Gammaℂ s‖ -
@@ -213,9 +218,9 @@ theorem exists_abs_log_norm_Gammaℂ_vertical_sub_le (a b : ℝ) :
   rw [log_norm_Gammaℂ_sub_stirling_eq (abs_pos.1 ht0)]
   exact hCT s hs ((le_max_left _ _).trans ht)
 
-/-- **Stirling's formula for `Gammaℂ` on vertical strips**:
-`log ‖Γ_ℂ(σ + i t)‖ = -π |t| / 2 + (σ - 1 / 2) log |t| + log 2 - (σ - 1 / 2) log (2π) +
-  O(1 / |t|)` uniformly for `σ ∈ [a, b]` as `|t| → ∞`. -/
+/-- *Stirling's formula for {name}`Gammaℂ` on vertical strips*:
+$`\log \|\Gamma_{\mathbb{C}}(\sigma + i t)\| = -\pi |t| / 2 + (\sigma - 1/2) \log |t| + \log 2 - (\sigma - 1/2) \log(2\pi) + O(1 / |t|)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_Gammaℂ_vertical_sub (a b : ℝ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖Complex.Gammaℂ (p.1 + p.2 * I)‖ -
         (-π * |p.2| / 2 + (p.1 - 1 / 2) * Real.log |p.2| +
@@ -225,7 +230,8 @@ theorem isBigO_log_norm_Gammaℂ_vertical_sub (a b : ℝ) :
   refine isBigO_inv_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using h (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)
 
-/-- **Stirling's formula for `Gammaℂ`** as a function of `s` on the strip `Re s ∈ [a, b]`. -/
+/-- *Stirling's formula for {name}`Gammaℂ`* as a function of $`s` on the strip
+$`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_Gammaℂ_vertical_strip_sub (a b : ℝ) :
     (fun s : ℂ ↦ Real.log ‖Complex.Gammaℂ s‖ -
         (-π * |s.im| / 2 + (s.re - 1 / 2) * Real.log |s.im| +
@@ -235,7 +241,8 @@ theorem isBigO_log_norm_Gammaℂ_vertical_strip_sub (a b : ℝ) :
   exact isBigO_inv_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using h s hs ht⟩
 
-/-- Stirling's formula for `Gammaℂ` on a single vertical line `Re s = σ`. -/
+/-- Stirling's formula for {name}`Gammaℂ` on a single vertical line $`\operatorname{Re} s = \sigma`.
+-/
 theorem isBigO_log_norm_Gammaℂ_vertical_line_sub (σ : ℝ) :
     (fun t : ℝ ↦ Real.log ‖Complex.Gammaℂ (σ + t * I)‖ -
         (-π * |t| / 2 + (σ - 1 / 2) * Real.log |t| +
@@ -243,10 +250,11 @@ theorem isBigO_log_norm_Gammaℂ_vertical_line_sub (σ : ℝ) :
       =O[cocompact ℝ] fun t ↦ |t|⁻¹ :=
   (isBigO_log_norm_Gammaℂ_vertical_sub σ σ).fiberwise_right (left_mem_Icc.2 le_rfl)
 
-/-! ### Complex-shifted `Gammaℝ` and `Gammaℂ` on vertical strips (`O(1)` form) -/
+/-! ### Complex-shifted {name}`Gammaℝ` and {name}`Gammaℂ` on vertical strips ($`O(1)` form) -/
 
-/-- Bound the perturbation when replacing `w = s + μ` by `s` in the main Stirling terms of
-`Gammaℝ` and dropping the bounded constant term `(log 2 - (w.re - 1) log (2π)) / 2`. -/
+/-- Bound the perturbation when replacing $`w = s + \mu` by {lean}`s` in the main Stirling terms of
+{name}`Gammaℝ` and dropping the bounded constant term
+{lean}`(Real.log 2 - (w.re - 1) * Real.log (2 * π)) / 2`. -/
 private theorem abs_Gammaℝ_shift_perturbation_le {s w : ℂ} {R M : ℝ}
     (hwre1 : |w.re - 1| ≤ R + 1) (hwim1 : 1 ≤ |w.im|) (hsim1 : 1 ≤ |s.im|)
     (him_diff : |(|w.im| - |s.im|)| ≤ M) :
@@ -276,9 +284,9 @@ private theorem abs_Gammaℝ_shift_perturbation_le {s w : ℂ} {R M : ℝ}
     (add_le_add hexp_diff ((abs_add_le _ _).trans (add_le_add hlog_diff hconst)))).trans_eq
     (by ring)
 
-/-- Uniform `O(1)` vertical-strip bound for the Stirling remainder of `log ‖Gammaℝ (s + μ)‖` across
-all shifts `μ` with `‖μ‖ ≤ M`: the constant `C` and threshold `T` depend only on `a`, `b`, and
-`M`. -/
+/-- Uniform $`O(1)` vertical-strip bound for the Stirling remainder of
+$`\log \|\Gamma_{\mathbb{R}}(s + \mu)\|` across all shifts $`\mu` with $`\|\mu\| \le M`: the
+constant $`C` and threshold $`T` depend only on {lean}`a`, {lean}`b`, and {lean}`M`. -/
 theorem exists_abs_log_norm_Gammaℝ_add_vertical_sub_le (a b M : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ μ : ℂ, ‖μ‖ ≤ M → ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       |Real.log ‖Complex.Gammaℝ (s + μ)‖ -
@@ -328,9 +336,9 @@ theorem exists_abs_log_norm_Gammaℝ_add_vertical_sub_le (a b M : ℝ) :
   dsimp only [C]
   linarith
 
-/-- Uniform `O(1)` vertical-strip bound for the Stirling remainder of `log ‖Gammaℂ (s + ν)‖` across
-all shifts `ν` with `‖ν‖ ≤ M`: the constant `C` and threshold `T` depend only on `a`, `b`, and
-`M`. -/
+/-- Uniform $`O(1)` vertical-strip bound for the Stirling remainder of
+$`\log \|\Gamma_{\mathbb{C}}(s + \nu)\|` across all shifts $`\nu` with $`\|\nu\| \le M`: the
+constant $`C` and threshold $`T` depend only on {lean}`a`, {lean}`b`, and {lean}`M`. -/
 theorem exists_abs_log_norm_Gammaℂ_add_vertical_sub_le (a b M : ℝ) :
     ∃ C ≥ 0, ∃ T > 0, ∀ ν : ℂ, ‖ν‖ ≤ M → ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       |Real.log ‖Complex.Gammaℂ (s + ν)‖ -
@@ -369,8 +377,8 @@ theorem exists_abs_log_norm_Gammaℂ_add_vertical_sub_le (a b M : ℝ) :
   rw [hsplit]
   exact (abs_add_le _ _).trans (by linarith)
 
-/-- `O(1)` vertical-strip asymptotic for a complex-shifted `Gammaℝ` factor along
-`𝓟 (Icc a b) ×ˢ cocompact ℝ`. -/
+/-- $`O(1)` vertical-strip asymptotic for a complex-shifted {name}`Gammaℝ` factor along
+{lean}`𝓟 (Icc a b) ×ˢ cocompact ℝ`. -/
 theorem isBigO_log_norm_Gammaℝ_add_vertical_sub (a b : ℝ) (μ : ℂ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖Complex.Gammaℝ (p.1 + p.2 * I + μ)‖ -
         (-π * |p.2| / 4 + (p.1 + μ.re - 1) / 2 * Real.log |p.2|))
@@ -379,7 +387,8 @@ theorem isBigO_log_norm_Gammaℝ_add_vertical_sub (a b : ℝ) (μ : ℂ) :
   refine isBigO_one_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using h μ le_rfl (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)
 
-/-- `O(1)` vertical-strip asymptotic for a complex-shifted `Gammaℝ` factor on `Re s ∈ [a, b]`. -/
+/-- $`O(1)` vertical-strip asymptotic for a complex-shifted {name}`Gammaℝ` factor on
+$`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_Gammaℝ_add_vertical_strip_sub (a b : ℝ) (μ : ℂ) :
     (fun s : ℂ ↦ Real.log ‖Complex.Gammaℝ (s + μ)‖ -
         (-π * |s.im| / 4 + (s.re + μ.re - 1) / 2 * Real.log |s.im|))
@@ -388,15 +397,16 @@ theorem isBigO_log_norm_Gammaℝ_add_vertical_strip_sub (a b : ℝ) (μ : ℂ) :
   exact isBigO_one_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using h μ le_rfl s hs ht⟩
 
-/-- `O(1)` vertical-line asymptotic for `t ↦ log ‖Gammaℝ (σ + i t + μ)‖`. -/
+/-- $`O(1)` vertical-line asymptotic for
+$`t \mapsto \log \|\Gamma_{\mathbb{R}}(\sigma + i t + \mu)\|`. -/
 theorem isBigO_log_norm_Gammaℝ_add_vertical_line_sub (σ : ℝ) (μ : ℂ) :
     (fun t : ℝ ↦ Real.log ‖Complex.Gammaℝ (σ + t * I + μ)‖ -
         (-π * |t| / 4 + (σ + μ.re - 1) / 2 * Real.log |t|))
       =O[cocompact ℝ] fun _ ↦ (1 : ℝ) :=
   (isBigO_log_norm_Gammaℝ_add_vertical_sub σ σ μ).fiberwise_right (left_mem_Icc.2 le_rfl)
 
-/-- `O(1)` vertical-strip asymptotic for a complex-shifted `Gammaℂ` factor along
-`𝓟 (Icc a b) ×ˢ cocompact ℝ`. -/
+/-- $`O(1)` vertical-strip asymptotic for a complex-shifted {name}`Gammaℂ` factor along
+{lean}`𝓟 (Icc a b) ×ˢ cocompact ℝ`. -/
 theorem isBigO_log_norm_Gammaℂ_add_vertical_sub (a b : ℝ) (ν : ℂ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖Complex.Gammaℂ (p.1 + p.2 * I + ν)‖ -
         (-π * |p.2| / 2 + (p.1 + ν.re - 1 / 2) * Real.log |p.2|))
@@ -405,7 +415,8 @@ theorem isBigO_log_norm_Gammaℂ_add_vertical_sub (a b : ℝ) (ν : ℂ) :
   refine isBigO_one_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using h ν le_rfl (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)
 
-/-- `O(1)` vertical-strip asymptotic for a complex-shifted `Gammaℂ` factor on `Re s ∈ [a, b]`. -/
+/-- $`O(1)` vertical-strip asymptotic for a complex-shifted {name}`Gammaℂ` factor on
+$`\operatorname{Re} s \in [a, b]`. -/
 theorem isBigO_log_norm_Gammaℂ_add_vertical_strip_sub (a b : ℝ) (ν : ℂ) :
     (fun s : ℂ ↦ Real.log ‖Complex.Gammaℂ (s + ν)‖ -
         (-π * |s.im| / 2 + (s.re + ν.re - 1 / 2) * Real.log |s.im|))
@@ -414,7 +425,8 @@ theorem isBigO_log_norm_Gammaℂ_add_vertical_strip_sub (a b : ℝ) (ν : ℂ) :
   exact isBigO_one_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using h ν le_rfl s hs ht⟩
 
-/-- `O(1)` vertical-line asymptotic for `t ↦ log ‖Gammaℂ (σ + i t + ν)‖`. -/
+/-- $`O(1)` vertical-line asymptotic for
+$`t \mapsto \log \|\Gamma_{\mathbb{C}}(\sigma + i t + \nu)\|`. -/
 theorem isBigO_log_norm_Gammaℂ_add_vertical_line_sub (σ : ℝ) (ν : ℂ) :
     (fun t : ℝ ↦ Real.log ‖Complex.Gammaℂ (σ + t * I + ν)‖ -
         (-π * |t| / 2 + (σ + ν.re - 1 / 2) * Real.log |t|))

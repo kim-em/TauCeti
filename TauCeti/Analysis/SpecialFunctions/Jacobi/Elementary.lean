@@ -13,52 +13,60 @@ import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Bounds
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Pow
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Jacobi functions
 
-At the parameters `(α, β) = (-1/2, -1/2)`, `(1/2, -1/2)` and `(1/2, 1/2)` the Jacobi function
-`φ_λ^{(α,β)}(t)` is elementary:
+At the parameters $`(\alpha, \beta) = (-1/2, -1/2)`, $`(1/2, -1/2)` and $`(1/2, 1/2)` the Jacobi
+function $`\varphi_\lambda^{(\alpha,\beta)}(t)` is elementary:
 
-* `φ_λ^{(-1/2,-1/2)}(t) = cos λt`, the spherical function of the real line;
-* `φ_λ^{(1/2,-1/2)}(t) = sin λt / (λ sinh t)`, the spherical function of real hyperbolic
-  `3`-space;
-* `φ_λ^{(1/2,1/2)}(t) = 2 sin λt / (λ sinh 2t)`.
+* $`\varphi_\lambda^{(-1/2,-1/2)}(t) = \cos \lambda t`, the spherical function of the real line;
+* $`\varphi_\lambda^{(1/2,-1/2)}(t) = \sin \lambda t / (\lambda \sinh t)`, the spherical function of
+  real hyperbolic $`3`-space;
+* $`\varphi_\lambda^{(1/2,1/2)}(t) = 2 \sin \lambda t / (\lambda \sinh 2t)`.
 
-The definition `Complex.jacobiFunction` evaluates the Gauss function through Pfaff's
-transformation, which here reads `φ_λ(t) = (cosh² t)^{-a} Γ(α + 1) 𝐅(a, α + 1 - b; α + 1; tanh² t)`
-with `a = (ρ + iλ)/2`, `b = (ρ - iλ)/2`. At these parameters the Gauss function is one of
-`𝐅(a', a' + 1/2; c; tanh² t)` with `c = 1/2` or `3/2` (after exchanging the upper parameters in the
-last case), given in terms of `(1 ± tanh t)^{…}` by
-DLMF 15.4.7 and 15.4.9 on the unit disc
-(`Complex.Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq`,
-`Complex.Gamma_one_half_mul_mul_regularizedGaussHGFun_add_one_half_three_halves_sq`), and
-`(1 ± tanh t)^q = (cosh t)^{-q} e^{±qt}` (`Complex.one_add_ofReal_tanh_cpow`,
-`Complex.one_sub_ofReal_tanh_cpow`).
+The definition {name}`Complex.jacobiFunction` evaluates the Gauss function through Pfaff's
+transformation, which here reads
+$`\varphi_\lambda(t) = (\cosh^2 t)^{-a} \Gamma(\alpha + 1) \mathbf{F}(a, \alpha + 1 - b; \alpha + 1; \tanh^2 t)`
+with $`a = (\rho + i\lambda)/2`, $`b = (\rho - i\lambda)/2`. At these parameters the Gauss function
+is one of $`\mathbf{F}(a', a' + 1/2; c; \tanh^2 t)` with $`c = 1/2` or $`3/2` (after exchanging the
+upper parameters in the last case), given in terms of $`(1 \pm \tanh t)^{\ldots}` by DLMF 15.4.7 and
+15.4.9 on the unit disc
+({name}`Complex.Gamma_one_half_mul_regularizedGaussHGFun_add_one_half_one_half_sq`,
+{name}`Complex.Gamma_one_half_mul_mul_regularizedGaussHGFun_add_one_half_three_halves_sq`), and
+$`(1 \pm \tanh t)^q = (\cosh t)^{-q} e^{\pm qt}` ({name}`Complex.one_add_ofReal_tanh_cpow`,
+{name}`Complex.one_sub_ofReal_tanh_cpow`).
 
-The two sine formulas are also stated multiplied out (`λ sinh t φ_λ(t) = sin λt` and
-`λ sinh 2t φ_λ(t) = 2 sin λt`), which hold for every complex `λ` and real `t`.
+The two sine formulas are also stated multiplied out
+($`\lambda \sinh t \, \varphi_\lambda(t) = \sin \lambda t` and
+$`\lambda \sinh 2t \, \varphi_\lambda(t) = 2 \sin \lambda t`), which hold for every complex
+$`\lambda` and real $`t`.
 
 ## Main results
 
-* `Complex.jacobiFunction_cos`: `φ_λ^{(-1/2,-1/2)}(t) = cos λt`.
-* `Complex.mul_sinh_mul_jacobiFunction_one_half_neg_one_half`,
-  `Complex.jacobiFunction_sin`: `φ_λ^{(1/2,-1/2)}(t) = sin λt / (λ sinh t)`.
-* `Complex.mul_sinh_two_mul_mul_jacobiFunction_one_half_one_half`,
-  `Complex.jacobiFunction_one_half_one_half`: `φ_λ^{(1/2,1/2)}(t) = 2 sin λt / (λ sinh 2t)`.
+* {forward}`Complex.jacobiFunction_cos`: $`\varphi_\lambda^{(-1/2,-1/2)}(t) = \cos \lambda t`.
+* {forward}`Complex.mul_sinh_mul_jacobiFunction_one_half_neg_one_half`,
+  {forward}`Complex.jacobiFunction_sin`:
+  $`\varphi_\lambda^{(1/2,-1/2)}(t) = \sin \lambda t / (\lambda \sinh t)`.
+* {forward}`Complex.mul_sinh_two_mul_mul_jacobiFunction_one_half_one_half`,
+  {forward}`Complex.jacobiFunction_one_half_one_half`:
+  $`\varphi_\lambda^{(1/2,1/2)}(t) = 2 \sin \lambda t / (\lambda \sinh 2t)`.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, 15.4.7, 15.4.9, 15.8.1 and 15.9.11.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, §11.3, (11.3.1).
+* DLMF, _NIST Digital Library of Mathematical Functions_, 15.4.7, 15.4.9, 15.8.1 and 15.9.11.
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, §11.3, (11.3.1).
 -/
 
 public section
 
 namespace Complex
 
-/-- **The Fourier case**: `φ_λ^{(-1/2,-1/2)}(t) = cos λt`, the spherical function of the real
-line, for every complex `λ` and real `t`. -/
+/-- *The Fourier case*: $`\varphi_\lambda^{(-1/2,-1/2)}(t) = \cos \lambda t`, the spherical function
+of the real line, for every complex $`\lambda` and real {lean}`t`. -/
 theorem jacobiFunction_cos (lam : ℂ) (t : ℝ) :
     jacobiFunction (-1 / 2) (-1 / 2) lam t = cos (lam * t) := by
   have ha : ((-1 / 2 : ℂ) + -1 / 2 + 1 + I * lam) / 2 = I * lam / 2 := by ring
@@ -72,10 +80,11 @@ theorem jacobiFunction_cos (lam : ℂ) (t : ℝ) :
   simp only [mul_div_assoc', mul_add, ← mul_assoc, ← exp_add]
   congr 3 <;> ring
 
-/-- Pfaff's form of the Jacobi functions with `α = 1/2` and `β = ∓1/2` in elementary terms:
-with `a' = (1 + iλ)/2` the Gauss function is `𝐅(a', a' + 1/2; 3/2; tanh² t)`, and DLMF 15.4.9 turns
-`-iλ tanh t (cosh² t)^{-s} Γ(3/2) 𝐅(a', a' + 1/2; 3/2; tanh² t)` into
-`-i (cosh t)^{-(2s - iλ)} sin λt`. -/
+/-- Pfaff's form of the Jacobi functions with $`\alpha = 1/2` and $`\beta = \mp1/2` in elementary
+terms: with $`a' = (1 + i\lambda)/2` the Gauss function is
+$`\mathbf{F}(a', a' + 1/2; 3/2; \tanh^2 t)`, and DLMF 15.4.9 turns
+$`-i\lambda \tanh t \, (\cosh^2 t)^{-s} \Gamma(3/2) \mathbf{F}(a', a' + 1/2; 3/2; \tanh^2 t)` into
+$`-i (\cosh t)^{-(2s - i\lambda)} \sin \lambda t`. -/
 private theorem neg_I_mul_tanh_mul_exp_mul_Gamma_three_halves_mul_regularizedGaussHGFun
     (lam s : ℂ) (t : ℝ) :
     -(I * lam) * Real.tanh t * (exp (-(2 * Real.log (Real.cosh t)) * s) *
@@ -101,8 +110,9 @@ private theorem neg_I_mul_tanh_mul_exp_mul_Gamma_three_halves_mul_regularizedGau
     (1 / 2 : ℂ) * exp (-((2 * s - I * lam) * Real.log (Real.cosh t))) *
       (exp (-(lam * t) * I) - exp ((lam * t) * I)) * I_sq
 
-/-- **The case of real hyperbolic `3`-space**, multiplied out: `λ sinh t φ_λ^{(1/2,-1/2)}(t) =
-sin λt` for every complex `λ` and real `t`. -/
+/-- *The case of real hyperbolic $`3`-space*, multiplied out:
+$`\lambda \sinh t \, \varphi_\lambda^{(1/2,-1/2)}(t) = \sin \lambda t` for every complex $`\lambda`
+and real {lean}`t`. -/
 theorem mul_sinh_mul_jacobiFunction_one_half_neg_one_half (lam : ℂ) (t : ℝ) :
     lam * Real.sinh t * jacobiFunction (1 / 2) (-1 / 2) lam t = sin (lam * t) := by
   have ha : ((1 / 2 : ℂ) + -1 / 2 + 1 + I * lam) / 2 = (1 + I * lam) / 2 := by ring
@@ -123,16 +133,18 @@ theorem mul_sinh_mul_jacobiFunction_one_half_neg_one_half (lam : ℂ) (t : ℝ) 
     (lam * Real.tanh t * Real.cosh t * φ -
       Real.cosh t * exp (-(Real.log (Real.cosh t) : ℂ)) * sin (lam * t)) * I_sq
 
-/-- **The case of real hyperbolic `3`-space**: `φ_λ^{(1/2,-1/2)}(t) = sin λt / (λ sinh t)` for
-`λ ≠ 0` and `t ≠ 0`. -/
+/-- *The case of real hyperbolic $`3`-space*:
+$`\varphi_\lambda^{(1/2,-1/2)}(t) = \sin \lambda t / (\lambda \sinh t)` for $`\lambda \ne 0` and
+$`t \ne 0`. -/
 theorem jacobiFunction_sin {lam : ℂ} (hlam : lam ≠ 0) {t : ℝ} (ht : t ≠ 0) :
     jacobiFunction (1 / 2) (-1 / 2) lam t = sin (lam * t) / (lam * Real.sinh t) := by
   have hs : (Real.sinh t : ℂ) ≠ 0 := ofReal_ne_zero.2 (Real.sinh_ne_zero.2 ht)
   rw [eq_div_iff (mul_ne_zero hlam hs), mul_comm,
     mul_sinh_mul_jacobiFunction_one_half_neg_one_half]
 
-/-- The Jacobi function with `(α, β) = (1/2, 1/2)`, multiplied out:
-`λ sinh 2t φ_λ^{(1/2,1/2)}(t) = 2 sin λt` for every complex `λ` and real `t`. -/
+/-- The Jacobi function with $`(\alpha, \beta) = (1/2, 1/2)`, multiplied out:
+$`\lambda \sinh 2t \, \varphi_\lambda^{(1/2,1/2)}(t) = 2 \sin \lambda t` for every complex
+$`\lambda` and real {lean}`t`. -/
 theorem mul_sinh_two_mul_mul_jacobiFunction_one_half_one_half (lam : ℂ) (t : ℝ) :
     lam * Real.sinh (2 * t) * jacobiFunction (1 / 2) (1 / 2) lam t = 2 * sin (lam * t) := by
   have ha : ((1 / 2 : ℂ) + 1 / 2 + 1 + I * lam) / 2 = (1 + I * lam) / 2 + 1 / 2 := by ring
@@ -157,8 +169,9 @@ theorem mul_sinh_two_mul_mul_jacobiFunction_one_half_one_half (lam : ℂ) (t : �
     2 * (lam * Real.tanh t * (Real.cosh t : ℂ) ^ 2 * φ -
       (Real.cosh t : ℂ) ^ 2 * exp (-(2 * (Real.log (Real.cosh t) : ℂ))) * sin (lam * t)) * I_sq
 
-/-- The Jacobi function with `(α, β) = (1/2, 1/2)`:
-`φ_λ^{(1/2,1/2)}(t) = 2 sin λt / (λ sinh 2t)` for `λ ≠ 0` and `t ≠ 0`. -/
+/-- The Jacobi function with $`(\alpha, \beta) = (1/2, 1/2)`:
+$`\varphi_\lambda^{(1/2,1/2)}(t) = 2 \sin \lambda t / (\lambda \sinh 2t)` for $`\lambda \ne 0` and
+$`t \ne 0`. -/
 theorem jacobiFunction_one_half_one_half {lam : ℂ} (hlam : lam ≠ 0) {t : ℝ} (ht : t ≠ 0) :
     jacobiFunction (1 / 2) (1 / 2) lam t = 2 * sin (lam * t) / (lam * Real.sinh (2 * t)) := by
   have hs : (Real.sinh (2 * t) : ℂ) ≠ 0 :=

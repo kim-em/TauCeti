@@ -16,15 +16,21 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic form of Lamé's equation
 
-`lame_algebraic_form_iff` relates the Jacobi equation with coefficient `lamePotential` to
-the Heun equation underlying `IsHeunSolutionOn`, via the real Jacobi coordinate
-`x = sn²(u, k)` (DLMF 29.2.2 and 31.7.5). It uses `hasDerivAt_deriv_comp` and
-`Real.hasDerivAt_deriv_jacobiSn_sq`; `IsHeunSolutionOn.lame_algebraic_form` applies the
-equivalence to local Heun solutions.
+{forward (full := TauCeti.lame_algebraic_form_iff)}`lame_algebraic_form_iff` relates the Jacobi
+equation with coefficient {forward_lean (ns := TauCeti.IsHeunSolutionOn)}`lamePotential` to the Heun
+equation underlying {forward_lean (ns := TauCeti.IsHeunSolutionOn)}`IsHeunSolutionOn`, via the real
+Jacobi coordinate $`x = sn^2(u, k)` (DLMF 29.2.2 and 31.7.5). It uses
+{name (full := TauCeti.hasDerivAt_deriv_comp)}`hasDerivAt_deriv_comp` and
+{name (full := TauCeti.Real.hasDerivAt_deriv_jacobiSn_sq)}`Real.hasDerivAt_deriv_jacobiSn_sq`;
+{forward (full := TauCeti.IsHeunSolutionOn.lame_algebraic_form)}`IsHeunSolutionOn.lame_algebraic_form`
+applies the equivalence to local Heun solutions.
 -/
 
 open Filter Function
@@ -34,11 +40,11 @@ namespace TauCeti
 
 open TauCeti.Real (jacobiSn)
 
-/-- Under `x = sn²(u, k)`, the Jacobi form of Lamé's equation is equivalent to Heun's
-equation with `a = k⁻²`, `q = -ah/4`, `α = -ν/2`, `β = (ν + 1)/2`, and
-`γ = δ = ε = 1/2` (DLMF 29.2.2, 31.7.5). The equivalence holds for a holomorphic
-function at `x` away from the finite singularities, for a nonzero real modulus
-with `k² < 1`. -/
+/-- Under $`x = sn^2(u, k)`, the Jacobi form of Lamé's equation is equivalent to Heun's equation
+with $`a = k^{-2}`, $`q = -ah/4`, $`\alpha = -\nu/2`, $`\beta = (\nu + 1)/2`, and
+$`\gamma = \delta = \varepsilon = 1/2` (DLMF 29.2.2, 31.7.5). The equivalence holds for a
+holomorphic function at $`x` away from the finite singularities, for a nonzero real modulus with
+$`k^2 < 1`. -/
 public theorem lame_algebraic_form_iff {k u : ℝ} (hk : k ^ 2 < 1) (hk₀ : k ≠ 0)
     (hu₀ : jacobiSn k u ≠ 0) (hu₁ : jacobiSn k u ^ 2 ≠ 1) (ν : ℝ) (h : ℂ)
     {w : ℂ → ℂ} (hw : AnalyticAt ℂ w ((jacobiSn k u ^ 2 : ℝ) : ℂ)) :
@@ -102,8 +108,8 @@ public theorem lame_algebraic_form_iff {k u : ℝ} (hk : k ^ 2 < 1) (hk₀ : k �
     ring
   rw [hscaled, mul_eq_zero_iff_left (mul_ne_zero (mul_ne_zero (by norm_num) hm) hd)]
 
-/-- A local Heun solution with the Lamé parameters pulls back along `sn²(u, k)` to
-a solution of the Jacobi equation when its domain contains a neighborhood of `sn²(u, k)`
+/-- A local Heun solution with the Lamé parameters pulls back along $`sn^2(u, k)` to
+a solution of the Jacobi equation when its domain contains a neighborhood of $`sn^2(u, k)`
 and this point is not a finite singularity (DLMF 29.2.2, 31.7.5). -/
 public theorem IsHeunSolutionOn.lame_algebraic_form {k u ν : ℝ} {h : ℂ}
     {w : ℂ → ℂ} {U : Set ℂ}

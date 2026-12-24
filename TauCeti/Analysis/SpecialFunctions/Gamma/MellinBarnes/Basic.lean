@@ -18,76 +18,89 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Mellin–Barnes integral of `(1 + z)^{-a}` and Barnes's first lemma
+# The Mellin–Barnes integral of $`(1 + z)^{-a}` and Barnes's first lemma
 
-For `0 < Re s < Re a` the Mellin transform of `t ↦ (1 + t)^{-a}` is Euler's Beta integral of the
-second kind (DLMF 5.12.3),
+For $`0 < \operatorname{Re} s < \operatorname{Re} a` the Mellin transform of
+$`t \mapsto (1 + t)^{-a}` is Euler's Beta integral of the second kind (DLMF 5.12.3),
 
-`∫₀^∞ t^{s - 1} (1 + t)^{-a} dt = Γ(s) Γ(a - s) / Γ(a)`,
+$`\int_0^\infty t^{s - 1} (1 + t)^{-a} \, dt = \Gamma(s) \Gamma(a - s) / \Gamma(a)`,
 
-obtained from the Beta integral over `[0, 1]` by the substitution `t = u / (1 - u)`. This adapts
-the real-variable proof of `TauCeti.integral_rpow_mul_one_add_rpow` to complex parameters. On
-every vertical line `Re s = σ` avoiding the poles of both factors the product `Γ(s) Γ(a - s)` is
-integrable, since `Γ(σ + i y)` decays faster than every power of `|y|` while `Γ(a - σ - i y)` is
-bounded. For `0 < σ < Re a`, Mellin inversion then gives the Mellin–Barnes integral of the
+obtained from the Beta integral over $`[0, 1]` by the substitution $`t = u / (1 - u)`. This adapts
+the real-variable proof of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Beta.Basic")}`TauCeti.integral_rpow_mul_one_add_rpow`
+to complex parameters. On every vertical line $`\operatorname{Re} s = \sigma` avoiding the poles of
+both factors the product $`\Gamma(s) \Gamma(a - s)` is integrable, since $`\Gamma(\sigma + i y)`
+decays faster than every power of $`|y|` while $`\Gamma(a - \sigma - i y)` is bounded. For
+$`0 < \sigma < \operatorname{Re} a`, Mellin inversion then gives the Mellin–Barnes integral of the
 binomial,
 
-`Γ(a) (1 + u)^{-a} = (1 / 2π) ∫ Γ(σ + i y) Γ(a - σ - i y) u^{-σ - i y} dy`   for `u > 0`.
+$`\Gamma(a) (1 + u)^{-a} = \frac{1}{2\pi} \int \Gamma(\sigma + i y) \Gamma(a - \sigma - i y) u^{-\sigma - i y} \, dy`
+for $`u > 0`.
 
-Stirling's vertical estimates (`TauCeti.exists_norm_Gamma_vertical_line_le` and
-`TauCeti.exists_norm_Gamma_sub_I_le`) sharpen the vertical decay to
-`‖Γ(σ + i y) Γ(a - σ - i y)‖ = O((1 + |y|)^{Re a - 1} e^{-π |y|})`, so the slit-plane holomorphy of
-the Mellin–Barnes kernel (`TauCeti.analyticOnNhd_integral_cpow_neg_smul`) and the
-positive-axis identity principle `AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq` continue the
-representation to the whole cut plane `z ∈ Complex.slitPlane`:
+Stirling's vertical estimates ({name}`TauCeti.exists_norm_Gamma_vertical_line_le` and
+{name}`TauCeti.exists_norm_Gamma_sub_I_le`) sharpen the vertical decay to
+$`\|\Gamma(\sigma + i y) \Gamma(a - \sigma - i y)\| = O((1 + |y|)^{\operatorname{Re} a - 1} e^{-\pi |y|})`,
+so the slit-plane holomorphy of the Mellin–Barnes kernel
+({name}`TauCeti.analyticOnNhd_integral_cpow_neg_smul`) and the positive-axis identity principle
+{name}`AnalyticOnNhd.eqOn_slitPlane_of_ofReal_pos_eq` continue the representation to the whole cut
+plane {forward_lean}`z ∈ Complex.slitPlane`:
 
-`(2π)⁻¹ ∫_ℝ Γ(σ + i y) Γ(a - σ - i y) z^{-(σ + i y)} dy = Γ(a) (1 + z)^{-a}`.
+$`(2\pi)^{-1} \int_{\mathbb{R}} \Gamma(\sigma + i y) \Gamma(a - \sigma - i y) z^{-(\sigma + i y)} dy = \Gamma(a) (1 + z)^{-a}`.
 
 Inserting Euler's Beta integral of the second kind into the vertical integral of a four-Gamma
-product and swapping the two integrations by Fubini's theorem proves **Barnes's first lemma**
-(DLMF 5.13.3): for `a, b, c, d` in the open right half-plane,
+product and swapping the two integrations by Fubini's theorem proves *Barnes's first lemma*
+(DLMF 5.13.3): for $`a, b, c, d` in the open right half-plane,
 
-`(1 / 2π) ∫ Γ(a + i y) Γ(b + i y) Γ(c - i y) Γ(d - i y) dy =
-  Γ(a + c) Γ(a + d) Γ(b + c) Γ(b + d) / Γ(a + b + c + d)`,
+$`\frac{1}{2\pi} \int \Gamma(a + i y) \Gamma(b + i y) \Gamma(c - i y) \Gamma(d - i y) \, dy = \Gamma(a + c) \Gamma(a + d) \Gamma(b + c) \Gamma(b + d) / \Gamma(a + b + c + d)`,
 
-together with its general form on any vertical line `Re s = σ` separating the left and right pole
-sequences (`max (-Re a, -Re b) < σ < min (Re c, Re d)`).
+together with its general form on any vertical line $`\operatorname{Re} s = \sigma` separating the
+left and right pole sequences
+($`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < \min(\operatorname{Re} c, \operatorname{Re} d)`).
 
 ## Main results
 
-* `Complex.hasMellin_one_add_cpow_neg`: the Mellin transform of `(1 + t)^{-a}` converges at every
-  `s` with `0 < Re s < Re a` and equals `Γ(s) Γ(a - s) / Γ(a)` there.
-* `Complex.integrableOn_cpow_mul_one_add_cpow_neg`, `Complex.integral_cpow_mul_one_add_cpow_neg`:
-  the same Beta integral as an integrable function and a set integral on `(0, ∞)`.
-* `Complex.hasMellin_one_add_mul_cpow_neg`: the dilated form, the Mellin transform of
-  `(1 + x t)^{-a}` for `t > 0` is `t^{-s} Γ(s) Γ(a - s) / Γ(a)`.
-* `Complex.integral_norm_cpow_mul_one_add_mul_cpow_neg`: the norm of the Mellin integrand of
-  `(1 + x t)^{-a}` integrates to `t^{-Re s} ‖Γ(Re s) Γ(Re a - Re s) / Γ(Re a)‖`.
-* `Complex.verticalIntegrable_Gamma_mul_Gamma_sub`,
-  `Complex.integrable_Gamma_mul_Gamma_sub_mul_cpow_neg`,
-  `Complex.integrable_Gamma_add_mul_Gamma_neg_mul_cpow`: vertical integrability of
-  `Γ(s) Γ(a - s)` and its slit-plane Mellin–Barnes integrands.
-* `Complex.mellinInv_Gamma_mul_Gamma_sub`, `Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_sub`:
-  Mellin inversion of `Γ(s) Γ(a - s)` on a vertical line `Re s = σ` with `0 < σ < Re a` is
-  `Γ(a) (1 + u)^{-a}` for `u > 0`.
-* `Complex.integral_Gamma_mul_Gamma_sub_mul_cpow_neg`,
-  `Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow`: the Mellin–Barnes integral representation of
-  `Γ(a) (1 + z)^{-a}` on `Complex.slitPlane`, in both sign conventions.
-* `Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma`: integrability of
-  `y ↦ Γ(a + i y) Γ(b + i y) Γ(c - i y) Γ(d - i y)` away from the poles of the four factors.
-* `Complex.integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma`: **Barnes's first lemma** (DLMF 5.13.3)
-  on `i ℝ` for `a, b, c, d` in the open right half-plane.
-* `Complex.integral_Gamma_add_mul_Gamma_add_mul_Gamma_sub_mul_Gamma_sub`: Barnes's first lemma on a
-  general separating vertical line `Re s = σ`.
+* {forward}`Complex.hasMellin_one_add_cpow_neg`: the Mellin transform of $`(1 + t)^{-a}` converges
+  at every $`s` with $`0 < \operatorname{Re} s < \operatorname{Re} a` and equals
+  $`\Gamma(s) \Gamma(a - s) / \Gamma(a)` there.
+* {forward}`Complex.integrableOn_cpow_mul_one_add_cpow_neg`,
+  {forward}`Complex.integral_cpow_mul_one_add_cpow_neg`: the same Beta integral as an integrable
+  function and a set integral on $`(0, \infty)`.
+* {forward}`Complex.hasMellin_one_add_mul_cpow_neg`: the dilated form, the Mellin transform of
+  $`(1 + x t)^{-a}` for $`t > 0` is $`t^{-s} \Gamma(s) \Gamma(a - s) / \Gamma(a)`.
+* {forward}`Complex.integral_norm_cpow_mul_one_add_mul_cpow_neg`: the norm of the Mellin integrand
+  of $`(1 + x t)^{-a}` integrates to
+  $`t^{-\operatorname{Re} s} \|\Gamma(\operatorname{Re} s) \Gamma(\operatorname{Re} a - \operatorname{Re} s) / \Gamma(\operatorname{Re} a)\|`.
+* {forward}`Complex.verticalIntegrable_Gamma_mul_Gamma_sub`,
+  {forward}`Complex.integrable_Gamma_mul_Gamma_sub_mul_cpow_neg`,
+  {forward}`Complex.integrable_Gamma_add_mul_Gamma_neg_mul_cpow`: vertical integrability of
+  $`\Gamma(s) \Gamma(a - s)` and its slit-plane Mellin–Barnes integrands.
+* {forward}`Complex.mellinInv_Gamma_mul_Gamma_sub`,
+  {forward}`Complex.integral_cpow_neg_mul_Gamma_mul_Gamma_sub`: Mellin inversion of
+  $`\Gamma(s) \Gamma(a - s)` on a vertical line $`\operatorname{Re} s = \sigma` with
+  $`0 < \sigma < \operatorname{Re} a` is $`\Gamma(a) (1 + u)^{-a}` for $`u > 0`.
+* {forward}`Complex.integral_Gamma_mul_Gamma_sub_mul_cpow_neg`,
+  {forward}`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow`: the Mellin–Barnes integral
+  representation of $`\Gamma(a) (1 + z)^{-a}` on {name}`Complex.slitPlane`, in both sign
+  conventions.
+* {forward}`Complex.integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma`: integrability of
+  $`y \mapsto \Gamma(a + i y) \Gamma(b + i y) \Gamma(c - i y) \Gamma(d - i y)` away from the poles
+  of the four factors.
+* {forward}`Complex.integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma`: *Barnes's first lemma* (DLMF
+  5.13.3) on $`i \mathbb{R}` for $`a, b, c, d` in the open right half-plane.
+* {forward}`Complex.integral_Gamma_add_mul_Gamma_add_mul_Gamma_sub_mul_Gamma_sub`: Barnes's first
+  lemma on a general separating vertical line $`\operatorname{Re} s = \sigma`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, equations 5.12.3 and 5.13.3, and §15.6 (the
   Mellin–Barnes integrals 15.6.6–15.6.7).
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §§12.41, 14.5, and 14.52.
-* G. E. Andrews, R. Askey, and R. Roy, *Special Functions*, §2.4 (Theorem 2.4.2).
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §§12.41, 14.5, and 14.52.
+* G. E. Andrews, R. Askey, and R. Roy, _Special Functions_, §2.4 (Theorem 2.4.2).
 -/
 
 public section
@@ -97,8 +110,9 @@ open Complex hiding exp continuous_exp log
 
 namespace Complex
 
-/-- **Euler's Beta integral of the second kind** (DLMF 5.12.3). For `0 < Re s < Re a` the Mellin
-transform of `t ↦ (1 + t)^{-a}` converges at `s` and equals `Γ(s) Γ(a - s) / Γ(a)`. -/
+/-- *Euler's Beta integral of the second kind* (DLMF 5.12.3). For
+$`0 < \operatorname{Re} s < \operatorname{Re} a` the Mellin transform of $`t \mapsto (1 + t)^{-a}`
+converges at {lean}`s` and equals $`\Gamma(s) \Gamma(a - s) / \Gamma(a)`. -/
 theorem hasMellin_one_add_cpow_neg {s a : ℂ} (hs : 0 < s.re) (hsa : s.re < a.re) :
     HasMellin (fun t : ℝ ↦ (1 + (t : ℂ)) ^ (-a)) s (Gamma s * Gamma (a - s) / Gamma a) := by
   have has : 0 < (a - s).re := by simpa using hsa
@@ -125,29 +139,32 @@ theorem hasMellin_one_add_cpow_neg {s a : ℂ} (hs : 0 < s.re) (hsa : s.re < a.r
       setIntegral_congr_set Ioo_ae_eq_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
       ← betaIntegral, betaIntegral_eq_Gamma_mul_div _ _ hs has, add_sub_cancel]
 
-/-- For `0 < Re s < Re a`, the integrand `u^{s - 1} (1 + u)^{-a}` of Euler's Beta integral of the
-second kind is integrable on `(0, ∞)`. -/
+/-- For $`0 < \operatorname{Re} s < \operatorname{Re} a`, the integrand $`u^{s - 1} (1 + u)^{-a}` of
+Euler's Beta integral of the second kind is integrable on $`(0, \infty)`. -/
 theorem integrableOn_cpow_mul_one_add_cpow_neg {s a : ℂ} (hs : 0 < s.re) (hsa : s.re < a.re) :
     IntegrableOn (fun u : ℝ ↦ (u : ℂ) ^ (s - 1) * (1 + (u : ℂ)) ^ (-a)) (Ioi 0) := by
   simpa [MellinConvergent] using (hasMellin_one_add_cpow_neg hs hsa).1
 
-/-- **Euler's Beta integral of the second kind** (DLMF 5.12.3), as a set integral: for
-`0 < Re s < Re a`, `∫₀^∞ u^{s - 1} (1 + u)^{-a} du = Γ(s) Γ(a - s) / Γ(a)`. -/
+/-- *Euler's Beta integral of the second kind* (DLMF 5.12.3), as a set integral: for
+$`0 < \operatorname{Re} s < \operatorname{Re} a`,
+$`\int_0^\infty u^{s - 1} (1 + u)^{-a} \, du = \Gamma(s) \Gamma(a - s) / \Gamma(a)`. -/
 theorem integral_cpow_mul_one_add_cpow_neg {s a : ℂ} (hs : 0 < s.re) (hsa : s.re < a.re) :
     ∫ u in Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * (1 + (u : ℂ)) ^ (-a) =
       Gamma s * Gamma (a - s) / Gamma a := by
   simpa [mellin] using (hasMellin_one_add_cpow_neg hs hsa).2
 
-/-- The scaled Beta integral of the second kind: for `t > 0` and `0 < Re s < Re a`, the Mellin
-transform of `x ↦ (1 + x t)^{-a}` at `s` is `t^{-s} Γ(s) Γ(a - s) / Γ(a)`. -/
+/-- The scaled Beta integral of the second kind: for $`t > 0` and
+$`0 < \operatorname{Re} s < \operatorname{Re} a`, the Mellin transform of
+$`x \mapsto (1 + x t)^{-a}` at {lean}`s` is $`t^{-s} \Gamma(s) \Gamma(a - s) / \Gamma(a)`. -/
 theorem hasMellin_one_add_mul_cpow_neg {s a : ℂ} (hs : 0 < s.re) (hsa : s.re < a.re)
     {t : ℝ} (ht : 0 < t) :
     HasMellin (fun x : ℝ ↦ (1 + (x : ℂ) * t) ^ (-a)) s
       ((t : ℂ) ^ (-s) * (Gamma s * Gamma (a - s) / Gamma a)) := by
   simpa only [ofReal_mul, smul_eq_mul] using (hasMellin_one_add_cpow_neg hs hsa).comp_mul_right ht
 
-/-- The norm of the scaled Mellin integrand of `(1 + x t)^{-a}` integrates to
-`t^{-Re s} ‖Γ(Re s) Γ(Re a - Re s) / Γ(Re a)‖`, by the same Beta integral at the real parts. -/
+/-- The norm of the scaled Mellin integrand of $`(1 + x t)^{-a}` integrates to
+$`t^{-\operatorname{Re} s} \|\Gamma(\operatorname{Re} s) \Gamma(\operatorname{Re} a - \operatorname{Re} s) / \Gamma(\operatorname{Re} a)\|`,
+by the same Beta integral at the real parts. -/
 theorem integral_norm_cpow_mul_one_add_mul_cpow_neg {s a : ℂ} (hs : 0 < s.re)
     (hsa : s.re < a.re) {t : ℝ} (ht : 0 < t) :
     ∫ x : ℝ in Ioi 0, ‖(x : ℂ) ^ (s - 1) * (1 + (x : ℂ) * t) ^ (-a)‖ =
@@ -179,16 +196,19 @@ theorem integral_norm_cpow_mul_one_add_mul_cpow_neg {s a : ℂ} (hs : 0 < s.re)
     ← norm_real, hval, norm_mul, norm_cpow_eq_rpow_re_of_pos ht]
   simp
 
-/-- On every vertical line `Re s = σ` with neither `σ` nor `Re a - σ` a nonpositive integer, the
-product `Γ(s) Γ(a - s)` is integrable. -/
+/-- On every vertical line $`\operatorname{Re} s = \sigma` with neither {lean}`σ` nor
+$`\operatorname{Re} a - \sigma` a nonpositive integer, the product $`\Gamma(s) \Gamma(a - s)` is
+integrable. -/
 theorem verticalIntegrable_Gamma_mul_Gamma_sub {a : ℂ} {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n)
     (haσ : ∀ n : ℕ, a.re - σ ≠ -n) :
     VerticalIntegrable (fun s ↦ Gamma s * Gamma (a - s)) σ :=
   (verticalIntegrable_Gamma hσ).mul_Gamma_comp haσ (by fun_prop) fun y ↦ by simp
 
-/-- **The Mellin–Barnes integral of `(1 + u)^{-a}`.** On every vertical line `Re s = σ` with
-`0 < σ < Re a`, Mellin inversion of `Γ(s) Γ(a - s)` gives `Γ(a) (1 + u)^{-a}` for `u > 0`:
-`(1 / 2π) ∫ u^{-(σ + i y)} Γ(σ + i y) Γ(a - σ - i y) dy = Γ(a) (1 + u)^{-a}`. -/
+/-- *The Mellin–Barnes integral of $`(1 + u)^{-a}`.* On every vertical line
+$`\operatorname{Re} s = \sigma` with $`0 < \sigma < \operatorname{Re} a`, Mellin inversion of
+$`\Gamma(s) \Gamma(a - s)` gives $`\Gamma(a) (1 + u)^{-a}` for $`u > 0`:
+$`\frac{1}{2\pi} \int u^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(a - \sigma - i y) \, dy = \Gamma(a) (1 + u)^{-a}`.
+-/
 theorem mellinInv_Gamma_mul_Gamma_sub {a : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa : σ < a.re) {u : ℝ}
     (hu : 0 < u) :
     mellinInv σ (fun s ↦ Gamma s * Gamma (a - s)) u = Gamma a * (1 + (u : ℂ)) ^ (-a) := by
@@ -213,9 +233,10 @@ theorem mellinInv_Gamma_mul_Gamma_sub {a : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa 
   rw [← mellinInv, mellinInv_mellin_eq σ _ hu hconv hint hcont]
   exact smul_eq_mul _ _
 
-/-- **The Mellin–Barnes integral of `(1 + u)^{-a}`**, as an unnormalised vertical integral: on
-every line `Re s = σ` with `0 < σ < Re a`,
-`∫ u^{-(σ + i y)} Γ(σ + i y) Γ(a - σ - i y) dy = 2π Γ(a) (1 + u)^{-a}` for `u > 0`. -/
+/-- *The Mellin–Barnes integral of $`(1 + u)^{-a}`*, as an unnormalised vertical integral: on every
+line $`\operatorname{Re} s = \sigma` with $`0 < \sigma < \operatorname{Re} a`,
+$`\int u^{-(\sigma + i y)} \Gamma(\sigma + i y) \Gamma(a - \sigma - i y) \, dy = 2\pi \Gamma(a) (1 + u)^{-a}`
+for $`u > 0`. -/
 theorem integral_cpow_neg_mul_Gamma_mul_Gamma_sub {a : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa : σ < a.re)
     {u : ℝ} (hu : 0 < u) :
     ∫ y : ℝ, (u : ℂ) ^ (-(σ + y * I)) * (Gamma (σ + y * I) * Gamma (a - (σ + y * I))) =
@@ -226,8 +247,9 @@ theorem integral_cpow_neg_mul_Gamma_mul_Gamma_sub {a : ℂ} {σ : ℝ} (hσ : 0 
   rw [← h, ← mul_assoc,
     show (2 * π : ℂ) * ((1 / (2 * π) : ℝ) : ℂ) = 1 by push_cast; field_simp, one_mul]
 
-/-- Continuity and `O((1 + |y|)^{Re a - 1} e^{-π |y|})` decay of `y ↦ Γ(σ + i y) Γ(a - σ - i y)`
-along any vertical line `Re s = σ` avoiding the poles of both Gamma factors. -/
+/-- Continuity and $`O((1 + |y|)^{\operatorname{Re} a - 1} e^{-\pi |y|})` decay of
+$`y \mapsto \Gamma(\sigma + i y) \Gamma(a - \sigma - i y)` along any vertical line
+$`\operatorname{Re} s = \sigma` avoiding the poles of both Gamma factors. -/
 private theorem continuous_and_norm_Gamma_mul_Gamma_sub_le {a : ℂ} {σ : ℝ}
     (hσ : ∀ n : ℕ, σ ≠ -n) (haσ : ∀ n : ℕ, a.re - σ ≠ -n) :
     Continuous (fun y : ℝ ↦ Gamma (σ + y * I) * Gamma (a - (σ + y * I))) ∧
@@ -252,8 +274,10 @@ private theorem continuous_and_norm_Gamma_mul_Gamma_sub_le {a : ℂ} {σ : ℝ}
     h2y).trans_eq ?_
   rw [hdeg, hrate]
 
-/-- For `z ∈ Complex.slitPlane` and `σ : ℝ` avoiding the poles of `Γ(s)` and `Γ(a - s)`, the
-Mellin–Barnes integrand `y ↦ Γ(σ + i y) Γ(a - (σ + i y)) z^{-(σ + i y)}` is integrable on `ℝ`. -/
+/-- For {lean}`z ∈ Complex.slitPlane` and $`\sigma : \mathbb{R}` avoiding the poles of $`\Gamma(s)`
+and $`\Gamma(a - s)`, the Mellin–Barnes integrand
+$`y \mapsto \Gamma(\sigma + i y) \Gamma(a - (\sigma + i y)) z^{-(\sigma + i y)}` is integrable on
+$`\mathbb{R}`. -/
 theorem integrable_Gamma_mul_Gamma_sub_mul_cpow_neg {a z : ℂ} {σ : ℝ}
     (hσ : ∀ n : ℕ, σ ≠ -n) (haσ : ∀ n : ℕ, a.re - σ ≠ -n) (hz : z ∈ slitPlane) :
     Integrable fun y : ℝ ↦ Gamma (σ + y * I) * Gamma (a - (σ + y * I)) * z ^ (-(σ + y * I)) := by
@@ -263,9 +287,10 @@ theorem integrable_Gamma_mul_Gamma_sub_mul_cpow_neg {a z : ℂ} {σ : ℝ}
     (abs_arg_lt_pi_of_mem_slitPlane hz)).congr
       (Eventually.of_forall fun y ↦ by simp only [smul_eq_mul]; ring)
 
-/-- **Mellin–Barnes integral representation of `(1 + z)^{-a}`** on the slit plane: for
-`0 < σ < Re a` and `z ∈ Complex.slitPlane`,
-`(2π)⁻¹ ∫_ℝ Γ(σ + i y) Γ(a - (σ + i y)) z^{-(σ + i y)} dy = Γ(a) (1 + z)^{-a}`. -/
+/-- *Mellin–Barnes integral representation of $`(1 + z)^{-a}`* on the slit plane: for
+$`0 < \sigma < \operatorname{Re} a` and {lean}`z ∈ Complex.slitPlane`,
+$`(2\pi)^{-1} \int_{\mathbb{R}} \Gamma(\sigma + i y) \Gamma(a - (\sigma + i y)) z^{-(\sigma + i y)} dy = \Gamma(a) (1 + z)^{-a}`.
+-/
 theorem integral_Gamma_mul_Gamma_sub_mul_cpow_neg {a z : ℂ} {σ : ℝ} (hσ : 0 < σ) (hσa : σ < a.re)
     (hz : z ∈ slitPlane) :
     (2 * π : ℂ)⁻¹ *
@@ -294,9 +319,10 @@ theorem integral_Gamma_mul_Gamma_sub_mul_cpow_neg {a z : ℂ} {σ : ℝ} (hσ : 
   congr 1
   exact integral_congr_ae (Eventually.of_forall fun _ ↦ by simp only [smul_eq_mul]; ring)
 
-/-- Positive-exponent companion to `Complex.integrable_Gamma_mul_Gamma_sub_mul_cpow_neg`:
-`y ↦ Γ(a + (σ + i y)) Γ(-(σ + i y)) z^{σ + i y}` is integrable on `ℝ` whenever `-σ` and
-`Re a + σ` avoid the nonpositive integers and `z ∈ Complex.slitPlane`. -/
+/-- Positive-exponent companion to {name}`Complex.integrable_Gamma_mul_Gamma_sub_mul_cpow_neg`:
+$`y \mapsto \Gamma(a + (\sigma + i y)) \Gamma(-(\sigma + i y)) z^{\sigma + i y}` is integrable on
+$`\mathbb{R}` whenever $`-\sigma` and $`\operatorname{Re} a + \sigma` avoid the nonpositive integers
+and {lean}`z ∈ Complex.slitPlane`. -/
 theorem integrable_Gamma_add_mul_Gamma_neg_mul_cpow {a z : ℂ} {σ : ℝ}
     (hσ : ∀ n : ℕ, -σ ≠ -n) (haσ : ∀ n : ℕ, a.re + σ ≠ -n) (hz : z ∈ slitPlane) :
     Integrable fun y : ℝ ↦
@@ -308,9 +334,10 @@ theorem integrable_Gamma_add_mul_Gamma_neg_mul_cpow {a z : ℂ} {σ : ℝ}
       (Eventually.of_forall fun y ↦ by dsimp only; ring)
   simpa only [sub_neg_eq_add, neg_neg] using h
 
-/-- Positive-exponent form of the Mellin–Barnes integral of `(1 + z)^{-a}`: for `-Re a < σ < 0` and
-`z ∈ Complex.slitPlane`,
-`(2π)⁻¹ ∫_ℝ Γ(a + (σ + i y)) Γ(-(σ + i y)) z^{σ + i y} dy = Γ(a) (1 + z)^{-a}`. -/
+/-- Positive-exponent form of the Mellin–Barnes integral of $`(1 + z)^{-a}`: for
+$`-\operatorname{Re} a < \sigma < 0` and {lean}`z ∈ Complex.slitPlane`,
+$`(2\pi)^{-1} \int_{\mathbb{R}} \Gamma(a + (\sigma + i y)) \Gamma(-(\sigma + i y)) z^{\sigma + i y} dy = \Gamma(a) (1 + z)^{-a}`.
+-/
 theorem integral_Gamma_add_mul_Gamma_neg_mul_cpow {a z : ℂ} {σ : ℝ} (hσ : σ < 0)
     (haσ : -a.re < σ) (hz : z ∈ slitPlane) :
     (2 * π : ℂ)⁻¹ *
@@ -325,8 +352,8 @@ theorem integral_Gamma_add_mul_Gamma_neg_mul_cpow {a z : ℂ} {σ : ℝ} (hσ : 
   rw [h]
   exact integral_congr_ae (Eventually.of_forall fun y ↦ by ring)
 
-/-- The product `y ↦ Γ(b + i y) Γ(d - i y)` is integrable on `ℝ` whenever neither `Re b` nor
-`Re d` is a nonpositive integer. -/
+/-- The product $`y \mapsto \Gamma(b + i y) \Gamma(d - i y)` is integrable on $`\mathbb{R}` whenever
+neither $`\operatorname{Re} b` nor $`\operatorname{Re} d` is a nonpositive integer. -/
 theorem integrable_Gamma_add_mul_Gamma_sub {b d : ℂ} (hb : ∀ n : ℕ, b.re ≠ -n)
     (hd : ∀ n : ℕ, d.re ≠ -n) :
     Integrable fun y : ℝ ↦ Gamma (b + y * I) * Gamma (d - y * I) := by
@@ -341,8 +368,10 @@ theorem integrable_Gamma_add_mul_Gamma_sub {b d : ℂ} (hb : ∀ n : ℕ, b.re �
   dsimp
   rw [hd', hb']
 
-/-- Shifted form of `integral_cpow_neg_mul_Gamma_mul_Gamma_sub`: for `Re b > 0`, `Re d > 0`, and
-`u > 0`, `∫ u^{-(b + i y)} Γ(b + i y) Γ(d - i y) dy = 2π Γ(b + d) (1 + u)^{-(b + d)}`. -/
+/-- Shifted form of {name}`integral_cpow_neg_mul_Gamma_mul_Gamma_sub`: for
+$`\operatorname{Re} b > 0`, $`\operatorname{Re} d > 0`, and $`u > 0`,
+$`\int u^{-(b + i y)} \Gamma(b + i y) \Gamma(d - i y) \, dy = 2\pi \Gamma(b + d) (1 + u)^{-(b + d)}`.
+-/
 theorem integral_cpow_neg_mul_Gamma_add_mul_Gamma_sub {b d : ℂ} (hb : 0 < b.re) (hd : 0 < d.re)
     {u : ℝ} (hu : 0 < u) :
     ∫ y : ℝ, (u : ℂ) ^ (-(b + y * I)) * (Gamma (b + y * I) * Gamma (d - y * I)) =
@@ -364,8 +393,9 @@ theorem integral_cpow_neg_mul_Gamma_add_mul_Gamma_sub {b d : ℂ} (hb : 0 < b.re
       (Gamma ((b.re : ℂ) + t * I) * Gamma (b + d - ((b.re : ℂ) + t * I)))) b.im]
   exact integral_cpow_neg_mul_Gamma_mul_Gamma_sub hb (by simp; linarith) hu
 
-/-- The four-Gamma integrand of Barnes's first lemma is integrable on `ℝ` whenever none of
-`Re a`, `Re b`, `Re c`, `Re d` is a nonpositive integer. -/
+/-- The four-Gamma integrand of Barnes's first lemma is integrable on $`\mathbb{R}` whenever none of
+$`\operatorname{Re} a`, $`\operatorname{Re} b`, $`\operatorname{Re} c`, $`\operatorname{Re} d` is a
+nonpositive integer. -/
 theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma {a b c d : ℂ}
     (ha : ∀ n : ℕ, a.re ≠ -n) (hb : ∀ n : ℕ, b.re ≠ -n) (hc : ∀ n : ℕ, c.re ≠ -n)
     (hd : ∀ n : ℕ, d.re ≠ -n) :
@@ -389,7 +419,8 @@ theorem integrable_Gamma_mul_Gamma_mul_Gamma_mul_Gamma {a b c d : ℂ}
   refine (h_ac.mul_bdd h_bd_cont.aestronglyMeasurable (Eventually.of_forall h_bd_bdd)).congr
     (Eventually.of_forall fun y ↦ by ring)
 
-/-- Joint integrability on `(0, ∞) × ℝ` of the Fubini kernel used to prove Barnes's first lemma. -/
+/-- Joint integrability on $`(0, \infty) \times \mathbb{R}` of the Fubini kernel used to prove
+Barnes's first lemma. -/
 private theorem integrable_barnesKernel {a b c d : ℂ} (ha : 0 < a.re) (hb : 0 < b.re)
     (hc : 0 < c.re) (hd : 0 < d.re) :
     Integrable
@@ -434,10 +465,10 @@ private theorem integrable_barnesKernel {a b c d : ℂ} (ha : 0 < a.re) (hb : 0 
     have hre : (c - (p.2 : ℂ) * I - 1).re = (c - 1).re := by simp
     rw [hre]
 
-/-- **Barnes's first lemma** ([DLMF 5.13.3](https://dlmf.nist.gov/5.13.E3)). For `a, b, c, d` in
-the open right half-plane,
-`(1 / 2π) ∫ Γ(a + i y) Γ(b + i y) Γ(c - i y) Γ(d - i y) dy =
-  Γ(a + c) Γ(a + d) Γ(b + c) Γ(b + d) / Γ(a + b + c + d)`. -/
+/-- *Barnes's first lemma* ([DLMF 5.13.3](https://dlmf.nist.gov/5.13.E3)). For $`a, b, c, d` in the
+open right half-plane,
+$`\frac{1}{2\pi} \int \Gamma(a + i y) \Gamma(b + i y) \Gamma(c - i y) \Gamma(d - i y) \, dy = \Gamma(a + c) \Gamma(a + d) \Gamma(b + c) \Gamma(b + d) / \Gamma(a + b + c + d)`.
+-/
 theorem integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma {a b c d : ℂ} (ha : 0 < a.re)
     (hb : 0 < b.re) (hc : 0 < c.re) (hd : 0 < d.re) :
     (2 * π : ℂ)⁻¹ * ∫ y : ℝ, Gamma (a + y * I) * Gamma (b + y * I) * Gamma (c - y * I) *
@@ -512,11 +543,11 @@ theorem integral_Gamma_mul_Gamma_mul_Gamma_mul_Gamma {a b c d : ℂ} (ha : 0 < a
           Gamma (a + b + c + d) := by
           field_simp [h2pi]
 
-/-- **Barnes's first lemma** on a general vertical line `Re s = σ` separating the poles of
-`Γ(a + s) Γ(b + s)` from those of `Γ(c - s) Γ(d - s)`: for `max (-Re a, -Re b) < σ <
-min (Re c, Re d)`,
-`(1 / 2π) ∫ Γ(a + σ + i y) Γ(b + σ + i y) Γ(c - σ - i y) Γ(d - σ - i y) dy =
-  Γ(a + c) Γ(a + d) Γ(b + c) Γ(b + d) / Γ(a + b + c + d)`. -/
+/-- *Barnes's first lemma* on a general vertical line $`\operatorname{Re} s = \sigma` separating the
+poles of $`\Gamma(a + s) \Gamma(b + s)` from those of $`\Gamma(c - s) \Gamma(d - s)`: for
+$`\max(-\operatorname{Re} a, -\operatorname{Re} b) < \sigma < \min(\operatorname{Re} c, \operatorname{Re} d)`,
+$`\frac{1}{2\pi} \int \Gamma(a + \sigma + i y) \Gamma(b + \sigma + i y) \Gamma(c - \sigma - i y) \Gamma(d - \sigma - i y) \, dy = \Gamma(a + c) \Gamma(a + d) \Gamma(b + c) \Gamma(b + d) / \Gamma(a + b + c + d)`.
+-/
 theorem integral_Gamma_add_mul_Gamma_add_mul_Gamma_sub_mul_Gamma_sub {a b c d : ℂ} {σ : ℝ}
     (ha : -a.re < σ) (hb : -b.re < σ) (hc : σ < c.re) (hd : σ < d.re) :
     (2 * π : ℂ)⁻¹ * ∫ y : ℝ,

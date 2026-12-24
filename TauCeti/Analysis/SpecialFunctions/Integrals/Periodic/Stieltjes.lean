@@ -15,45 +15,57 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrability.Rpow
 import TauCeti.Analysis.SpecialFunctions.Integrals.HalfLineRational
 import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic-quadratic Stieltjes integrals on the slit plane
 
-For `j : ℕ` and `z : ℂ`, this module studies the periodic-quadratic Stieltjes integral family
+For $`j : \mathbb{N}` and $`z : \mathbb{C}`, this module studies the periodic-quadratic Stieltjes
+integral family
 
-`∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ (j + 2) dt`,
+$`\int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2}{(z + t)^{j + 2}} \, dt`,
 
-which governs the improper remainder in the Euler–Maclaurin expansion of `Complex.digamma` (`j = 1`)
-and of `TauCeti.stirlingRemainder` together with all of its higher derivatives (`j ≥ 0`).
+which governs the improper remainder in the Euler–Maclaurin expansion of
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma")}`Complex.digamma` ($`j = 1`) and
+of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic")}`TauCeti.stirlingRemainder`
+together with all of its higher derivatives ($`j \ge 0`).
 
-Because `0 ≤ (fract t - fract t ^ 2) / 2 ≤ 1 / 8` and `‖z + t‖` grows linearly on compact subsets
-of `Complex.slitPlane`, every compact `K ⊆ slitPlane` admits a common integrable majorant on
-`(0, ∞)`. Conversely, on `(-∞, 0]` the integrand fails to be integrable on `(0, ∞)` — even at a
-nonpositive integer `z = -n`, where `fract t - fract t ^ 2` vanishes to first order at `t = n` and
-leaves a non-integrable pole of order `j + 1 ≥ 1`. Applying
-`TauCeti.hasDerivAt_integral_div_ofReal_add_pow` differentiates the family
-under the integral sign on `slitPlane`, and combining the sharp half-angle inequality
-`cos (arg z / 2) * (‖z‖ + t) ≤ ‖z + t‖` with `TauCeti.integral_Ioi_one_div_add_pow` yields Nemes's
-explicit upper bound on the integral norm.
+Because $`0 \le (\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2 \le 1 / 8` and
+$`\|z + t\|` grows linearly on compact subsets of {name}`Complex.slitPlane`, every compact
+{lean}`∀ K : Set ℂ, K ⊆ Complex.slitPlane` admits a common integrable majorant on $`(0, \infty)`.
+Conversely, on $`(-\infty, 0]` the integrand fails to be integrable on $`(0, \infty)` — even at a
+nonpositive integer $`z = -n`, where $`\operatorname{fract}(t) - \operatorname{fract}(t)^2` vanishes
+to first order at $`t = n` and leaves a non-integrable pole of order $`j + 1 \ge 1`. Applying
+{name}`TauCeti.hasDerivAt_integral_div_ofReal_add_pow` differentiates the family under the integral
+sign on {name (full := Complex.slitPlane)}`slitPlane`, and combining the sharp half-angle inequality
+$`\cos (\arg z / 2) \cdot (\|z\| + t) \le \|z + t\|` with
+{name}`TauCeti.integral_Ioi_one_div_add_pow` yields Nemes's explicit upper bound on the integral
+norm.
 
 ## Main declarations
 
-* `TauCeti.exists_integrableOn_Ioi_majorant_fract_sub_fract_sq_div_add_pow`: every compact subset
-  of `slitPlane` admits a common integrable majorant on `(0, ∞)`.
-* `TauCeti.integrableOn_Ioi_fract_sub_fract_sq_div_add_pow_iff`: the periodic-quadratic Stieltjes
-  integrand of order `j + 2` is integrable on `(0, ∞)` if and only if `z ∈ slitPlane`.
-* `TauCeti.hasDerivAt_integral_fract_sub_fract_sq_div_add_pow`: differentiation under the integral
-  sign for the periodic-quadratic Stieltjes family on `slitPlane`.
-* `TauCeti.norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le`,
-  `TauCeti.norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le_of_abs_arg_le`: Nemes's explicit
-  slit-plane and closed-sector bounds for the periodic-quadratic Stieltjes integral of order
-  `j + 2`.
+* {forward}`TauCeti.exists_integrableOn_Ioi_majorant_fract_sub_fract_sq_div_add_pow`: every compact
+  subset of {name (full := Complex.slitPlane)}`slitPlane` admits a common integrable majorant on
+  $`(0, \infty)`.
+* {forward}`TauCeti.integrableOn_Ioi_fract_sub_fract_sq_div_add_pow_iff`: the periodic-quadratic
+  Stieltjes integrand of order $`j + 2` is integrable on $`(0, \infty)` if and only if
+  {lean}`∀ z : ℂ, z ∈ Complex.slitPlane`.
+* {forward}`TauCeti.hasDerivAt_integral_fract_sub_fract_sq_div_add_pow`: differentiation under the
+  integral sign for the periodic-quadratic Stieltjes family on
+  {name (full := Complex.slitPlane)}`slitPlane`.
+* {forward}`TauCeti.norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le`,
+  {forward}`TauCeti.norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le_of_abs_arg_le`: Nemes's
+  explicit slit-plane and closed-sector bounds for the periodic-quadratic Stieltjes integral of
+  order $`j + 2`.
 
 ## References
 
 * G. Nemes, *Error bounds and exponential improvements for the asymptotic expansions of the gamma
-  function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A **145** (2015), 571–596, §2.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., §12.33.
+  function and its reciprocal*, Proc. Roy. Soc. Edinburgh Sect. A *145* (2015), 571–596, §2.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., §12.33.
 -/
 
 public section
@@ -81,9 +93,9 @@ private theorem aestronglyMeasurable_stieltjesIntegrand {z : ℂ} (hz : z ∈ sl
     fun t ht ↦ pow_ne_zero _ (mem_slitPlane_iff_add_ofReal_ne_zero.mp hz t (mem_Ioi.mp ht).le))
       |>.aestronglyMeasurable measurableSet_Ioi)
 
-/-- For every `x ≥ 0` (integer or non-integer), the periodic-quadratic Stieltjes integrand at
-`z = -x` dominates `(r / 2) * (t - x)⁻¹` on `(x, x + r)` with `r = (1 - fract x) / 2`, so it fails
-to be integrable on `(0, ∞)`. -/
+/-- For every $`x \ge 0` (integer or non-integer), the periodic-quadratic Stieltjes integrand at
+$`z = -x` dominates $`(r / 2) \cdot (t - x)^{-1}` on $`(x, x + r)` with
+$`r = (1 - \operatorname{fract}(x)) / 2`, so it fails to be integrable on $`(0, \infty)`. -/
 private theorem not_integrableOn_of_neg_ofReal {x : ℝ} (hx : 0 ≤ x) (j : ℕ) :
     ¬ IntegrableOn
       (fun t : ℝ ↦ (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (-(x : ℂ) + t) ^ (j + 2))
@@ -149,8 +161,8 @@ private theorem norm_stieltjesIntegrand_le {z : ℂ} {a c t : ℝ} (ha : 0 < a) 
       rw [mul_pow]
       field_simp
 
-/-- Every compact subset `K ⊆ slitPlane` admits a common integrable majorant on `(0, ∞)` for the
-periodic-quadratic Stieltjes kernel of order `j + 2`. -/
+/-- Every compact subset {lean}`K ⊆ slitPlane` admits a common integrable majorant on $`(0, \infty)`
+for the periodic-quadratic Stieltjes kernel of order $`j + 2`. -/
 theorem exists_integrableOn_Ioi_majorant_fract_sub_fract_sq_div_add_pow {K : Set ℂ}
     (hK : IsCompact K) (hsub : K ⊆ slitPlane) (j : ℕ) :
     ∃ g : ℝ → ℝ, IntegrableOn g (Ioi 0) ∧ ∀ z ∈ K, ∀ t ∈ Ioi (0 : ℝ),
@@ -161,10 +173,11 @@ theorem exists_integrableOn_Ioi_majorant_fract_sub_fract_sq_div_add_pow {K : Set
     fun z hz t ht ↦ norm_stieltjesIntegrand_le one_pos hc (mem_Ioi.mp ht).le
       (hden z hz t (mem_Ioi.mp ht).le) j⟩
 
-/-- The periodic-quadratic Stieltjes integrand `((fract t - fract t ^ 2) / 2) / (z + t) ^ (j + 2)`
-is integrable on `(0, ∞)` if and only if `z ∈ slitPlane`. Even at nonpositive integers `z = -n`,
-where `fract t - fract t ^ 2` vanishes to first order at `t = n`, a non-integrable pole of order
-`j + 1 ≥ 1` remains. -/
+/-- The periodic-quadratic Stieltjes integrand
+{lean}`fun t : ℝ ↦ (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ (j + 2)` is
+integrable on $`(0, \infty)` if and only if {lean}`z ∈ slitPlane`. Even at nonpositive integers
+$`z = -n`, where $`\operatorname{fract}(t) - \operatorname{fract}(t)^2` vanishes to first order at
+$`t = n`, a non-integrable pole of order $`j + 1 \ge 1` remains. -/
 theorem integrableOn_Ioi_fract_sub_fract_sq_div_add_pow_iff {z : ℂ} {j : ℕ} :
     IntegrableOn
       (fun t : ℝ ↦ (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ (j + 2))
@@ -183,7 +196,7 @@ theorem integrableOn_Ioi_fract_sub_fract_sq_div_add_pow_iff {z : ℂ} {j : ℕ} 
     exact hle z (mem_singleton z) t ht
 
 /-- Differentiation under the integral sign for the periodic-quadratic Stieltjes family on
-`slitPlane`. -/
+{name}`slitPlane`. -/
 theorem hasDerivAt_integral_fract_sub_fract_sq_div_add_pow {z : ℂ} (hz : z ∈ slitPlane) (j : ℕ) :
     HasDerivAt
       (fun w : ℂ ↦
@@ -202,10 +215,11 @@ theorem hasDerivAt_integral_fract_sub_fract_sq_div_add_pow {z : ℂ} (hz : z ∈
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ by rw [add_comm z (t : ℂ)]
 
-/-- Nemes's explicit slit-plane bound for the periodic-quadratic Stieltjes integral of order `j + 2`
-(for `z ∉ slitPlane` the integrand is not integrable and the left-hand side vanishes):
-`‖∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ (j + 2) dt‖ ≤
-  1 / (8 * (j + 1) * cos (arg z / 2) ^ (j + 2) * ‖z‖ ^ (j + 1))`. -/
+/-- Nemes's explicit slit-plane bound for the periodic-quadratic Stieltjes integral of order
+$`j + 2` (for {lean}`z ∉ slitPlane` the integrand is not integrable and the left-hand side
+vanishes):
+$`\left\| \int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2}{(z + t)^{j + 2}} \, dt \right\| \le \frac{1}{8 (j + 1) \cos(\arg z / 2)^{j + 2} \|z\|^{j + 1}}`.
+-/
 theorem norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le (j : ℕ) (z : ℂ) :
     ‖∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ (j + 2)‖ ≤
       1 / (8 * (j + 1 : ℝ) * Real.cos (z.arg / 2) ^ (j + 2) * ‖z‖ ^ (j + 1)) := by
@@ -232,9 +246,9 @@ theorem norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le (j : ℕ) (z : ℂ) 
     positivity
 
 /-- Nemes's explicit closed-sector bound for the periodic-quadratic Stieltjes integral of order
-`j + 2`: for `0 < δ` and `|arg z| ≤ π - δ`,
-`‖∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (z + t) ^ (j + 2) dt‖ ≤
-  1 / (8 * (j + 1) * sin (δ / 2) ^ (j + 2) * ‖z‖ ^ (j + 1))`. -/
+$`j + 2`: for $`0 < \delta` and {lean}`|arg z| ≤ π - δ`,
+$`\left\| \int_{t > 0} \frac{(\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2}{(z + t)^{j + 2}} \, dt \right\| \le \frac{1}{8 (j + 1) \sin(\delta / 2)^{j + 2} \|z\|^{j + 1}}`.
+-/
 theorem norm_integral_Ioi_fract_sub_fract_sq_div_add_pow_le_of_abs_arg_le (j : ℕ) {z : ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hz : |z.arg| ≤ Real.pi - δ) :
     ‖∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (z + t) ^ (j + 2)‖ ≤

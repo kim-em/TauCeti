@@ -9,20 +9,25 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 public import Mathlib.Analysis.MellinTransform
 import TauCeti.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin integrals of weighted Gaussians
 
-The Mellin transform of a monomial times `exp(-π t²)` is half the archimedean gamma factor at
+The Mellin transform of a monomial times $`\exp(-\pi t^2)` is half the archimedean gamma factor at
 the shifted argument. This gives the normalization of Mellin integrals of Gaussian theta sums.
-More generally, for `0 < Re b` and `0 < Re s` the half-line integral
-`∫₀^∞ u^{s−1} e^{−b u²} du` is `b^{−s/2} Γ(s/2) / 2`.
+More generally, for $`0 < \operatorname{Re} b` and $`0 < \operatorname{Re} s` the half-line integral
+$`\int_0^\infty u^{s-1} e^{-b u^2} \, du` is $`b^{-s/2} \Gamma(s/2) / 2`.
 
 ## Main results
 
-* `TauCeti.hasMellin_pow_mul_exp_neg_pi_mul_sq`: `𝓜[t^j e^{−π t²}](s) = Γℝ(s + j) / 2`.
-* `TauCeti.integral_cpow_mul_cexp_neg_mul_sq_Ioi`:
-  `∫₀^∞ u^{s−1} e^{−b u²} du = b^{−s/2} Γ(s/2) / 2` for `0 < Re b` and `0 < Re s`.
+* {forward}`TauCeti.hasMellin_pow_mul_exp_neg_pi_mul_sq`:
+  $`\mathcal{M}[t^j e^{-\pi t^2}](s) = \Gamma_{\mathbb{R}}(s + j) / 2`.
+* {forward}`TauCeti.integral_cpow_mul_cexp_neg_mul_sq_Ioi`:
+  $`\int_0^\infty u^{s-1} e^{-b u^2} \, du = b^{-s/2} \Gamma(s/2) / 2` for
+  $`0 < \operatorname{Re} b` and $`0 < \operatorname{Re} s`.
 -/
 
 public section
@@ -31,7 +36,8 @@ open Complex
 
 namespace TauCeti
 
-/-- The Mellin transform of a Gaussian times `t^j` is `Γℝ(s+j)/2` when `Re(s+j) > 0`. -/
+/-- The Mellin transform of a Gaussian times $`t^j` is $`\Gamma_{\mathbb{R}}(s+j)/2` when
+$`\operatorname{Re}(s+j) > 0`. -/
 theorem hasMellin_pow_mul_exp_neg_pi_mul_sq (j : ℕ) {s : ℂ} (hs : 0 < s.re + j) :
     HasMellin (fun t : ℝ ↦ ((t ^ j * Real.exp (-Real.pi * t ^ 2) : ℝ) : ℂ)) s
       (Gammaℝ (s + j) / 2) := by
@@ -50,8 +56,8 @@ theorem hasMellin_pow_mul_exp_neg_pi_mul_sq (j : ℕ) {s : ℂ} (hs : 0 < s.re +
   rw [mellin_cpow_smul, mellin_comp_rpow f _ 2, ofReal_ofNat, hf]
   norm_num [Complex.real_smul, smul_eq_mul, div_eq_mul_inv, mul_comm]
 
-/-- The half-line Gaussian Mellin integral: for `0 < Re b` and `0 < Re s`,
-`∫₀^∞ u^{s−1} e^{−b u²} du = b^{−s/2} Γ(s/2) / 2`. -/
+/-- The half-line Gaussian Mellin integral: for $`0 < \operatorname{Re} b` and
+$`0 < \operatorname{Re} s`, $`\int_0^\infty u^{s-1} e^{-b u^2} \, du = b^{-s/2} \Gamma(s/2) / 2`. -/
 theorem integral_cpow_mul_cexp_neg_mul_sq_Ioi {b : ℂ} (hb : 0 < b.re) {s : ℂ} (hs : 0 < s.re) :
     ∫ u in Set.Ioi (0 : ℝ), (u : ℂ) ^ (s - 1) * cexp (-b * (u : ℂ) ^ 2) =
       b ^ (-(s / 2)) * Gamma (s / 2) / 2 := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Holomorphy
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuing Euler's integral by a fixed number of contiguous shifts
@@ -15,7 +18,7 @@ Euler's integral `Complex.eulerIntegral a b c z` (DLMF 15.6.1) represents the re
 function `𝐅(a, b; c; z)` only where `0 < re b < re c`. The two regularized contiguous relations
 
 * `𝐅(a, b; c; z) = (c - a) 𝐅(a, b; c + 1; z) + a 𝐅(a + 1, b; c + 1; z)` (DLMF 15.5.15),
-* `𝐅(a, b; c; z) = 𝐅(a, b + 1; c; z) - a z 𝐅(a + 1, b + 1; c + 1; z)` (DLMF 15.5.16_5),
+* `𝐅(a, b; c; z) = 𝐅(a, b + 1; c; z) - a z 𝐅(a + 1, b + 1; c + 1; z)` (DLMF 15.5.16\_5),
 
 raise `re (c - b)`, respectively `re b`, by one on their right-hand sides. Applying the shift in `b`
 `p` times and the shift in `c` `q` times to Euler's integral gives a function
@@ -32,11 +35,11 @@ agree where both regions contain the point. Every point of `ℂ × ℂ × ℂ ×
 in some region `eulerIntegralShiftRegion p q`. These are the ingredients for gluing the
 `eulerIntegralShift p q` into the regularized Gauss function on the cut plane.
 
-The construction is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/Hypergeometric/Basic/CutPlane.lean` and
-`DLMF/Hypergeometric/Basic/PrincipalBranch.lean`,
-where the number of shifts is chosen from the parameters. Here the counts are fixed, which makes
-the joint holomorphy in all four variables an induction.
+The construction is adapted from the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), files `DLMF/Hypergeometric/Basic/CutPlane.lean` and
+`DLMF/Hypergeometric/Basic/PrincipalBranch.lean`, where the number of shifts is chosen from the
+parameters. Here the counts are fixed, which makes the joint holomorphy in all four variables an
+induction.
 
 ## Main definitions
 
@@ -58,7 +61,7 @@ the joint holomorphy in all four variables an induction.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.5 and §15.6, equations 15.5.15, 15.5.16_5
+* NIST Digital Library of Mathematical Functions, §15.5 and §15.6, equations 15.5.15, 15.5.16\_5
   and 15.6.1.
 -/
 
@@ -69,7 +72,7 @@ open Set
 namespace Complex
 
 /-- Euler's integral continued by contiguous shifts with fixed counts: `p` shifts in `b`
-(DLMF 15.5.16_5) and `q` shifts in `c` (DLMF 15.5.15), in the regularized form. The function
+(DLMF 15.5.16\_5) and `q` shifts in `c` (DLMF 15.5.15), in the regularized form. The function
 `eulerIntegralShift p q` is holomorphic on `eulerIntegralShiftRegion p q`, where it continues
 `eulerIntegral` (see `Complex.eulerIntegralShift_eq_eulerIntegral`). -/
 noncomputable def eulerIntegralShift : ℕ → ℕ → ℂ → ℂ → ℂ → ℂ → ℂ
@@ -79,19 +82,20 @@ noncomputable def eulerIntegralShift : ℕ → ℕ → ℂ → ℂ → ℂ → �
   | p + 1, q, a, b, c, z =>
     eulerIntegralShift p q a (b + 1) c z - a * z * eulerIntegralShift p q (a + 1) (b + 1) (c + 1) z
 
-/-- The region `-p < re b`, `p - q < re (c - b)`, `1 - z ∈ slitPlane` of points `(a, b, c, z)`
-on which `eulerIntegralShift p q` is holomorphic. -/
+/-- The region {forward_lean}`-p < re b`, {forward_lean}`p - q < re (c - b)`,
+{forward_lean}`1 - z ∈ slitPlane` of points $`(a, b, c, z)` on which {lean}`eulerIntegralShift p q`
+is holomorphic. -/
 def eulerIntegralShiftRegion (p q : ℕ) : Set (ℂ × ℂ × ℂ × ℂ) :=
   {x | -(p : ℝ) < x.2.1.re ∧ (p : ℝ) - q < x.2.2.1.re - x.2.1.re ∧ 1 - x.2.2.2 ∈ slitPlane}
 
-/-- Membership in `eulerIntegralShiftRegion p q`, in terms of the coordinates of the point. -/
+/-- Membership in {lean}`eulerIntegralShiftRegion p q`, in terms of the coordinates of the point. -/
 @[simp]
 theorem mem_eulerIntegralShiftRegion {p q : ℕ} {x : ℂ × ℂ × ℂ × ℂ} :
     x ∈ eulerIntegralShiftRegion p q ↔
       -(p : ℝ) < x.2.1.re ∧ (p : ℝ) - q < x.2.2.1.re - x.2.1.re ∧ 1 - x.2.2.2 ∈ slitPlane :=
   Iff.rfl
 
-/-- The region `eulerIntegralShiftRegion p q` is open. -/
+/-- The region {lean}`eulerIntegralShiftRegion p q` is open. -/
 theorem isOpen_eulerIntegralShiftRegion (p q : ℕ) : IsOpen (eulerIntegralShiftRegion p q) :=
   (isOpen_lt continuous_const (by fun_prop : Continuous fun x : ℂ × ℂ × ℂ × ℂ ↦ x.2.1.re)).inter
     ((isOpen_lt continuous_const
@@ -99,7 +103,7 @@ theorem isOpen_eulerIntegralShiftRegion (p q : ℕ) : IsOpen (eulerIntegralShift
     (isOpen_setOf_one_sub_mem_slitPlane.preimage
       (by fun_prop : Continuous fun x : ℂ × ℂ × ℂ × ℂ ↦ x.2.2.2)))
 
-/-- The regions grow with `p` as long as `p - q` does not increase. -/
+/-- The regions grow with {lean}`p` as long as $`p - q` does not increase. -/
 theorem eulerIntegralShiftRegion_subset {p q p' q' : ℕ} (hp : p ≤ p') (hpq : p' + q ≤ p + q') :
     eulerIntegralShiftRegion p q ⊆ eulerIntegralShiftRegion p' q' := by
   rintro ⟨a, b, c, z⟩ ⟨hb, hcb, hz⟩
@@ -107,15 +111,16 @@ theorem eulerIntegralShiftRegion_subset {p q p' q' : ℕ} (hp : p ≤ p') (hpq :
   have hpq' : (p' : ℝ) + q ≤ p + q' := by exact_mod_cast hpq
   exact ⟨by linarith, by linarith, hz⟩
 
-/-- Every point of `ℂ × ℂ × ℂ × {1 - z ∈ slitPlane}` lies in some region
-`eulerIntegralShiftRegion p q`. -/
+/-- Every point of
+$`\mathbb{C} \times \mathbb{C} \times \mathbb{C} \times \{1 - z \in \operatorname{slitPlane}\}` lies
+in some region {forward_lean}`eulerIntegralShiftRegion p q`. -/
 theorem exists_mem_eulerIntegralShiftRegion (a b c : ℂ) {z : ℂ} (hz : 1 - z ∈ slitPlane) :
     ∃ p q : ℕ, (a, b, c, z) ∈ eulerIntegralShiftRegion p q := by
   obtain ⟨p, hp⟩ := exists_nat_gt (-b.re)
   obtain ⟨q, hq⟩ := exists_nat_gt ((p : ℝ) - (c.re - b.re))
   exact ⟨p, q, by linarith, by linarith, hz⟩
 
-/-- The shift in `c` reads `eulerIntegralShift p q` at a point of its region. -/
+/-- The shift in {lean}`c` reads {lean}`eulerIntegralShift p q` at a point of its region. -/
 theorem mem_eulerIntegralShiftRegion_shift_c {p q : ℕ} {a b c z : ℂ} (a' : ℂ)
     (h : (a, b, c, z) ∈ eulerIntegralShiftRegion p (q + 1)) :
     (a', b, c + 1, z) ∈ eulerIntegralShiftRegion p q := by
@@ -125,7 +130,7 @@ theorem mem_eulerIntegralShiftRegion_shift_c {p q : ℕ} {a b c z : ℂ} (a' : �
   push_cast at hcb
   linarith
 
-/-- The first term of the shift in `b` reads `eulerIntegralShift p q` at a point of its
+/-- The first term of the shift in {lean}`b` reads {lean}`eulerIntegralShift p q` at a point of its
 region. -/
 theorem mem_eulerIntegralShiftRegion_shift_b {p q : ℕ} {a b c z : ℂ} (a' : ℂ)
     (h : (a, b, c, z) ∈ eulerIntegralShiftRegion (p + 1) q) :
@@ -133,7 +138,7 @@ theorem mem_eulerIntegralShiftRegion_shift_b {p q : ℕ} {a b c z : ℂ} (a' : �
   obtain ⟨hb, hcb, hz⟩ := h
   refine ⟨?_, ?_, hz⟩ <;> simp only [add_re, one_re] <;> push_cast at hb hcb <;> linarith
 
-/-- The second term of the shift in `b` reads `eulerIntegralShift p q` at a point of its
+/-- The second term of the shift in {lean}`b` reads {lean}`eulerIntegralShift p q` at a point of its
 region. -/
 theorem mem_eulerIntegralShiftRegion_shift_bc {p q : ℕ} {a b c z : ℂ} (a' : ℂ)
     (h : (a, b, c, z) ∈ eulerIntegralShiftRegion (p + 1) q) :
@@ -141,22 +146,22 @@ theorem mem_eulerIntegralShiftRegion_shift_bc {p q : ℕ} {a b c z : ℂ} (a' : 
   mem_eulerIntegralShiftRegion_shift_c a' (eulerIntegralShiftRegion_subset le_rfl
     (Nat.add_le_add_left (Nat.le_succ q) p) (mem_eulerIntegralShiftRegion_shift_b a' h))
 
-/-- With no shifts, `eulerIntegralShift 0 0` is Euler's integral. -/
+/-- With no shifts, {lean}`eulerIntegralShift 0 0` is Euler's integral. -/
 @[simp]
 theorem eulerIntegralShift_zero_zero (a b c z : ℂ) :
     eulerIntegralShift 0 0 a b c z = eulerIntegral a b c z := by
   rw [eulerIntegralShift]
 
-/-- The shift relation in `b` (DLMF 15.5.16_5), which defines `eulerIntegralShift (p + 1) q`. -/
+/-- The shift relation in `b` (DLMF 15.5.16\_5), which defines `eulerIntegralShift (p + 1) q`. -/
 theorem eulerIntegralShift_succ_left (p q : ℕ) (a b c z : ℂ) :
     eulerIntegralShift (p + 1) q a b c z =
       eulerIntegralShift p q a (b + 1) c z -
         a * z * eulerIntegralShift p q (a + 1) (b + 1) (c + 1) z := by
   rw [eulerIntegralShift]
 
-/-- The shift relation in `c` (DLMF 15.5.15). For `p = 0` it is the definition of
-`eulerIntegralShift 0 (q + 1)`; for `p > 0` it holds because the shifts in `b` and in `c`
-commute. -/
+/-- The shift relation in {lean}`c` (DLMF 15.5.15). For $`p = 0` it is the definition of
+{lean}`eulerIntegralShift 0 (q + 1)`; for $`p > 0` it holds because the shifts in {lean}`b` and in
+{lean}`c` commute. -/
 theorem eulerIntegralShift_succ_right (p q : ℕ) (a b c z : ℂ) :
     eulerIntegralShift p (q + 1) a b c z =
       (c - a) * eulerIntegralShift p q a b (c + 1) z +
@@ -171,8 +176,8 @@ theorem eulerIntegralShift_succ_right (p q : ℕ) (a b c z : ℂ) :
 -- analyticity of the affine shifts of the coordinates.
 attribute [local fun_prop] analyticAt_fst analyticAt_snd
 
-/-- `eulerIntegralShift p q` is holomorphic in `(a, b, c, z)` jointly on
-`eulerIntegralShiftRegion p q`. -/
+/-- {lean}`eulerIntegralShift p q` is holomorphic in $`(a, b, c, z)` jointly on
+{lean}`eulerIntegralShiftRegion p q`. -/
 theorem analyticOnNhd_eulerIntegralShift (p q : ℕ) :
     AnalyticOnNhd ℂ (fun x : ℂ × ℂ × ℂ × ℂ ↦ eulerIntegralShift p q x.1 x.2.1 x.2.2.1 x.2.2.2)
       (eulerIntegralShiftRegion p q) := by
@@ -206,8 +211,8 @@ theorem analyticOnNhd_eulerIntegralShift (p q : ℕ) :
     simp only [eulerIntegralShift_succ_left]
     exact h₁.sub (AnalyticOnNhd.mul (fun _ _ ↦ by fun_prop) h₂)
 
-/-- On its region `eulerIntegralShiftRegion p q`, inside the unit disk, `eulerIntegralShift p q`
-is the regularized Gauss series. -/
+/-- On its region {lean}`eulerIntegralShiftRegion p q`, inside the unit disk,
+{lean}`eulerIntegralShift p q` is the regularized Gauss series. -/
 theorem eulerIntegralShift_eq_regularizedGaussHGFun {p q : ℕ} {a b c z : ℂ}
     (hb : -(p : ℝ) < b.re) (hcb : (p : ℝ) - q < c.re - b.re) (hz : ‖z‖ < 1) :
     eulerIntegralShift p q a b c z = regularizedGaussHGFun a b c z := by
@@ -232,8 +237,8 @@ theorem eulerIntegralShift_eq_regularizedGaussHGFun {p q : ℕ} {a b c z : ℂ}
       ih (mem_eulerIntegralShiftRegion_shift_bc (a + 1) hx),
       ← regularizedGaussHGFun_eq_regularizedGaussHGFun_sub_mul_mul a b c hz]
 
-/-- Compatibility of different counts: `eulerIntegralShift p q` and `eulerIntegralShift p' q'`
-agree where both regions contain the point. -/
+/-- Compatibility of different counts: {lean}`eulerIntegralShift p q` and
+{lean}`eulerIntegralShift p' q'` agree where both regions contain the point. -/
 theorem eulerIntegralShift_eq_eulerIntegralShift {p q p' q' : ℕ} {a b c z : ℂ}
     (hx : (a, b, c, z) ∈ eulerIntegralShiftRegion p q)
     (hx' : (a, b, c, z) ∈ eulerIntegralShiftRegion p' q') :
@@ -247,8 +252,8 @@ theorem eulerIntegralShift_eq_eulerIntegralShift {p q p' q' : ℕ} {a b c z : �
       (eulerIntegralShift_eq_regularizedGaussHGFun hx'.1 hx'.2.1 (mem_ball_zero_iff.mp hw)).symm)
     hx.2.2
 
-/-- On its region, `eulerIntegralShift p q` agrees with Euler's integral where
-`0 < re b < re c`. -/
+/-- On its region, {lean}`eulerIntegralShift p q` agrees with Euler's integral where
+{lean}`0 < b.re ∧ b.re < c.re`. -/
 theorem eulerIntegralShift_eq_eulerIntegral {p q : ℕ} {a b c z : ℂ}
     (hx : (a, b, c, z) ∈ eulerIntegralShiftRegion p q) (hb : 0 < b.re) (hbc : b.re < c.re) :
     eulerIntegralShift p q a b c z = eulerIntegral a b c z := by

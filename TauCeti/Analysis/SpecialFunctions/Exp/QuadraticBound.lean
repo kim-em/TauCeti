@@ -41,7 +41,7 @@ Mathlib records the lower bound $`1 + x + x^2 / 2 \le \exp x` for $`0 \le x`
   and {forward}`Real.hasSum_pow_add_three_div_factorial`: shifted exponential Taylor series starting
   at degree $`m` (and specializations to degrees $`2` and $`3`).
 * {forward}`Real.exp_sub_sub_one_le_sq_div_two_add_tsum`: for every real $`u`,
-  {lean}`Real.exp u - u - 1 ≤ u ^ 2 / 2 + ∑' k : ℕ, (max u 0) ^ (k + 3) / (Nat.factorial (k + 3) : ℝ)`.
+  $`\exp u - u - 1 \le u^2 / 2 + \sum_{k \in \mathbb{N}} (\max(u, 0))^{k + 3} / (k + 3)!`.
 * {forward}`TauCeti.ofReal_exp_mul_sub_sub_one_le_add_tsum`: pointwise {name}`ENNReal.ofReal` series
   bound for $`\exp (t \cdot x) - t \cdot x - 1` when $`0 \le t`.
 
@@ -54,7 +54,8 @@ the form {forward}`Real.exp_mul_sub_le_one_add_add_mul_exp`.
 In the other direction, the lower bound gives
 {forward}`Real.neg_mul_abs_sub_sq_div_le_mul_add_mul_exp_div`: for $`V > 0`,
 $`-S |t| - S^2 / V \le t S + V \exp (2 t) / 2`. This controls the part of a Liouville-type energy
-$`\int (K u + e^{2u} / 2) \, dV` carried by the mean $`t` of $`u`, with $`S = \int K \, dV` and $`V` the volume
+$`\int (K u + e^{2u} / 2) \, dV` carried by the mean $`t` of $`u`, with $`S = \int K \, dV` and $`V`
+the volume
 ({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.LiouvilleEnergy.Basic")}`TauCeti.Manifold.exists_le_liouvilleEnergy_add`).
 
 ## References

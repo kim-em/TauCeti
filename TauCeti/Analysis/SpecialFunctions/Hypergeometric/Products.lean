@@ -16,75 +16,83 @@ import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.Data.Nat.Factorial.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product identities for Gauss hypergeometric series
 
 This file proves three classical product identities for Gauss hypergeometric functions. Two are
-Wronskian-type identities for contiguous solutions of the hypergeometric differential equation
-(DLMF 15.16.4 and 15.16.5), in which a bilinear combination of Gauss functions collapses to a
-constant multiple of a reciprocal Gamma product. The third is the Burchnall–Chaundy product
-formula (DLMF 15.16.3), which expands the product of two Gauss functions as a series of Gauss
-functions. Because `Complex.regularizedGaussHGFun` divides by `Γ(c)`, each identity holds in
-regularized form for all complex parameters without pole exclusions, and dividing by the Gamma
-prefactors recovers the normalized identity for `ordinaryHypergeometric` away from the poles.
+Wronskian-type identities for contiguous solutions of the hypergeometric differential equation (DLMF
+15.16.4 and 15.16.5), in which a bilinear combination of Gauss functions collapses to a constant
+multiple of a reciprocal Gamma product. The third is the Burchnall–Chaundy product formula (DLMF
+15.16.3), which expands the product of two Gauss functions as a series of Gauss functions. Because
+{name}`Complex.regularizedGaussHGFun` divides by $`\Gamma(c)`, each identity holds in regularized
+form for all complex parameters without pole exclusions, and dividing by the Gamma prefactors
+recovers the normalized identity for {name}`ordinaryHypergeometric` away from the poles.
 
-The first identity (DLMF 15.16.4) pairs opposite parameters `(a, b, c)` and `(-a, -b, -c)` at the
-same argument `z` in the open unit disk:
-`𝐅(a, b; c; z) 𝐅(-a, -b; -c; z)`
-`- a b (a - c)(b - c) z² 𝐅(1 + a, 1 + b; 2 + c; z) 𝐅(1 - a, 1 - b; 2 - c; z)`
-`= (Γ(c) Γ(-c))⁻¹ = -c sin(π c) / π`,
-giving the normalized identity equal to `1` whenever `c` is not an integer.
+The first identity (DLMF 15.16.4) pairs opposite parameters $`(a, b, c)` and $`(-a, -b, -c)` at the
+same argument $`z` in the open unit disk:
+$`\mathbf{F}(a, b; c; z) \mathbf{F}(-a, -b; -c; z)`
+$`- a b (a - c)(b - c) z^2 \mathbf{F}(1 + a, 1 + b; 2 + c; z) \mathbf{F}(1 - a, 1 - b; 2 - c; z)`
+$`= (\Gamma(c) \Gamma(-c))^{-1} = -c \sin(\pi c) / \pi`,
+giving the normalized identity equal to $`1` whenever $`c` is not an integer.
 
 The second identity is Elliott's generalized Legendre relation (DLMF 15.16.5; note that DLMF prints
-`Γ(1/2 + ν)` in the denominator where the true factor is `Γ(1/2 + μ)`), which pairs series at
-complementary arguments `z` and `1 - z` on the open lens `{z | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`:
-`𝐅(1/2 + λ, -1/2 - ν; 1 + λ + μ; z) 𝐅(1/2 - λ, 1/2 + ν; 1 + ν + μ; 1 - z)`
-`+ 𝐅(1/2 + λ, 1/2 - ν; 1 + λ + μ; z) 𝐅(-1/2 - λ, 1/2 + ν; 1 + ν + μ; 1 - z)`
-`- 𝐅(1/2 + λ, 1/2 - ν; 1 + λ + μ; z) 𝐅(1/2 - λ, 1/2 + ν; 1 + ν + μ; 1 - z)`
-`= (Γ(λ + μ + ν + 3/2) Γ(1/2 + μ))⁻¹`.
-At `λ = μ = ν = 0` this specializes to Legendre's classical relation `2 / π` for the complete
-elliptic hypergeometric series at `z` and `1 - z`.
+$`\Gamma(1/2 + \nu)` in the denominator where the true factor is $`\Gamma(1/2 + \mu)`), which pairs
+series at complementary arguments $`z` and $`1 - z` on the open lens
+{lean}`{z : ℂ | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`:
+$`\mathbf{F}(1/2 + \lambda, -1/2 - \nu; 1 + \lambda + \mu; z) \mathbf{F}(1/2 - \lambda, 1/2 + \nu; 1 + \nu + \mu; 1 - z)`
+$`+ \mathbf{F}(1/2 + \lambda, 1/2 - \nu; 1 + \lambda + \mu; z) \mathbf{F}(-1/2 - \lambda, 1/2 + \nu; 1 + \nu + \mu; 1 - z)`
+$`- \mathbf{F}(1/2 + \lambda, 1/2 - \nu; 1 + \lambda + \mu; z) \mathbf{F}(1/2 - \lambda, 1/2 + \nu; 1 + \nu + \mu; 1 - z)`
+$`= (\Gamma(\lambda + \mu + \nu + 3/2) \Gamma(1/2 + \mu))^{-1}`. At $`\lambda = \mu = \nu = 0` this
+specializes to Legendre's classical relation $`2 / \pi` for the complete elliptic hypergeometric
+series at $`z` and $`1 - z`.
 
 The third identity is the Burchnall–Chaundy product formula (DLMF 15.16.3), which expands the
-product of two Gauss functions with the same parameters at arguments `z` and `ζ` in Gauss functions
-at `z + ζ - z ζ`, for `‖z‖ < 1`, `‖ζ‖ < 1` and `‖z + ζ - z ζ‖ < 1`:
-`𝐅(a, b; c; z) 𝐅(a, b; c; ζ)`
-`= ∑ₛ (a)ₛ (b)ₛ (c - a)ₛ (c - b)ₛ / (s! Γ(c + s)) (z ζ)ˢ 𝐅(a + s, b + s; c + 2s; z + ζ - z ζ)`.
-The coefficient of `ζⁿ` on the right is a finite sum over `s ≤ n`, which the `n`-fold iterate of
-the contiguous relation `Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` identifies with
-the coefficient of `ζⁿ` on the left. The coefficients of the resulting double series grow at most
-polynomially, so it converges absolutely when `‖z‖ + ‖ζ‖ ‖1 - z‖ < 1`; on the rest of the domain
-both sides are holomorphic in `ζ` on a convex set, and the identity theorem applies.
+product of two Gauss functions with the same parameters at arguments $`z` and $`\zeta` in Gauss
+functions at $`z + \zeta - z \zeta`, for $`\|z\| < 1`, $`\|\zeta\| < 1` and
+$`\|z + \zeta - z \zeta\| < 1`: $`\mathbf{F}(a, b; c; z) \mathbf{F}(a, b; c; \zeta)`
+$`= \sum_s (a)_s (b)_s (c - a)_s (c - b)_s / (s! \, \Gamma(c + s)) (z \zeta)^s \mathbf{F}(a + s, b + s; c + 2s; z + \zeta - z \zeta)`.
+The coefficient of $`\zeta^n` on the right is a finite sum over $`s \le n`, which the $`n`-fold
+iterate of the contiguous relation {name}`Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul`
+identifies with the coefficient of $`\zeta^n` on the left. The coefficients of the resulting double
+series grow at most polynomially, so it converges absolutely when
+$`\|z\| + \|\zeta\| \|1 - z\| < 1`; on the rest of the domain both sides are holomorphic in $`\zeta`
+on a convex set, and the identity theorem applies.
 
 ## Main results
 
-* `Complex.regularizedGaussHGFun_mul_neg_sub_eq_inv_Gamma_mul`,
-  `Complex.regularizedGaussHGFun_mul_neg_sub_eq_neg_mul_sin_div_pi` — regularized forms of
-  DLMF 15.16.4 on `‖z‖ < 1`, valid without pole exclusions on `a, b, c`.
-* `Complex.ordinaryHypergeometric_mul_neg_add_eq_one` — DLMF 15.16.4 for `ordinaryHypergeometric`
-  on `‖z‖ < 1` when `c` is not an integer.
-* `Complex.regularizedGaussHGFun_legendreRelation` — regularized form of Elliott's generalized
-  Legendre relation (DLMF 15.16.5) on `‖z‖ < 1` and `‖1 - z‖ < 1`, valid for all `lam, mu, nu : ℂ`.
-* `Complex.ordinaryHypergeometric_legendreRelation` — Elliott's generalized Legendre relation for
-  `ordinaryHypergeometric` when `1 + lam + mu` and `1 + nu + mu` avoid nonpositive integers.
-* `Complex.ordinaryHypergeometric_legendreRelation_zero` — the `lam = mu = nu = 0` elliptic
-  specialization with right-hand side `2 / π`.
-* `Complex.hasSum_regularizedGaussHGFun_mul_regularizedGaussHGFun` — regularized form of the
-  Burchnall–Chaundy product formula (DLMF 15.16.3), valid for all `a, b, c : ℂ`.
-* `Complex.hasSum_ordinaryHypergeometric_mul_ordinaryHypergeometric` — DLMF 15.16.3 for
-  `ordinaryHypergeometric` when `c` is not a nonpositive integer.
+* {forward}`Complex.regularizedGaussHGFun_mul_neg_sub_eq_inv_Gamma_mul`,
+  {forward}`Complex.regularizedGaussHGFun_mul_neg_sub_eq_neg_mul_sin_div_pi` — regularized forms of
+  DLMF 15.16.4 on $`\|z\| < 1`, valid without pole exclusions on $`a, b, c`.
+* {forward}`Complex.ordinaryHypergeometric_mul_neg_add_eq_one` — DLMF 15.16.4 for
+  {name}`ordinaryHypergeometric` on $`\|z\| < 1` when $`c` is not an integer.
+* {forward}`Complex.regularizedGaussHGFun_legendreRelation` — regularized form of Elliott's
+  generalized Legendre relation (DLMF 15.16.5) on $`\|z\| < 1` and $`\|1 - z\| < 1`, valid for all
+  $`\mathit{lam}, \mathit{mu}, \mathit{nu} \in \mathbb{C}`.
+* {forward}`Complex.ordinaryHypergeometric_legendreRelation` — Elliott's generalized Legendre
+  relation for {name}`ordinaryHypergeometric` when $`1 + \mathit{lam} + \mathit{mu}` and
+  $`1 + \mathit{nu} + \mathit{mu}` avoid nonpositive integers.
+* {forward}`Complex.ordinaryHypergeometric_legendreRelation_zero` — the
+  $`\mathit{lam} = \mathit{mu} = \mathit{nu} = 0` elliptic specialization with right-hand side
+  $`2 / \pi`.
+* {forward}`Complex.hasSum_regularizedGaussHGFun_mul_regularizedGaussHGFun` — regularized form of
+  the Burchnall–Chaundy product formula (DLMF 15.16.3), valid for all $`a, b, c : \mathbb{C}`.
+* {forward}`Complex.hasSum_ordinaryHypergeometric_mul_ordinaryHypergeometric` — DLMF 15.16.3 for
+  {name}`ordinaryHypergeometric` when $`c` is not a nonpositive integer.
 
 ## References
 
-* J. L. Burchnall and T. W. Chaundy, *Expansions of Appell's double hypergeometric functions*,
-  Quart. J. Math. Oxford Ser. **11** (1940), 249–270.
-* E. B. Elliott, *A formula including Legendre's $EK' + KE' - KK' = \frac{1}{2}\pi$*, Messenger of
-  Mathematics **33** (1904), 31–32.
-* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, *Higher Transcendental Functions*,
+* J. L. Burchnall and T. W. Chaundy, _Expansions of Appell's double hypergeometric functions_,
+  Quart. J. Math. Oxford Ser. *11* (1940), 249–270.
+* E. B. Elliott, _A formula including Legendre's $`EK' + KE' - KK' = \frac{1}{2}\pi`_, Messenger of
+  Mathematics *33* (1904), 31–32.
+* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, _Higher Transcendental Functions_,
   Vol. I, McGraw–Hill, 1953, §2.1.4 and §2.4.
-* NIST *Digital Library of Mathematical Functions*, §15.16, equations 15.16.3–15.16.5,
-  <https://dlmf.nist.gov/15.16>.
+* NIST _Digital Library of Mathematical Functions_, §15.16, equations 15.16.3–15.16.5,
+  {url}`https://dlmf.nist.gov/15.16`.
 -/
 
 public section
@@ -136,7 +144,7 @@ private theorem hasDerivAt_regularizedGaussHGFun_mul_neg_sub (a b c : ℂ) {z : 
         regularizedGaussHGFun (1 + a) (1 + b) (2 + c) z * hc₂
 
 /-- Regularized bilinear product identity at opposite parameters on the open unit disk
-(DLMF 15.16.4, reciprocal-Gamma form), valid for all complex `a`, `b`, `c`. -/
+(DLMF 15.16.4, reciprocal-Gamma form), valid for all complex {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem regularizedGaussHGFun_mul_neg_sub_eq_inv_Gamma_mul (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z * regularizedGaussHGFun (-a) (-b) (-c) z -
       a * b * (a - c) * (b - c) * z ^ 2 *
@@ -159,7 +167,7 @@ theorem regularizedGaussHGFun_mul_neg_sub_eq_inv_Gamma_mul (a b c : ℂ) {z : �
   exact hconst.trans hΦ₀
 
 /-- Regularized bilinear product identity at opposite parameters on the open unit disk
-(DLMF 15.16.4, reflection form), valid for all complex `a`, `b`, `c`. -/
+(DLMF 15.16.4, reflection form), valid for all complex {lean}`a`, {lean}`b`, {lean}`c`. -/
 theorem regularizedGaussHGFun_mul_neg_sub_eq_neg_mul_sin_div_pi (a b c : ℂ) {z : ℂ}
     (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z * regularizedGaussHGFun (-a) (-b) (-c) z -
@@ -178,7 +186,7 @@ theorem regularizedGaussHGFun_mul_neg_sub_eq_neg_mul_sin_div_pi (a b c : ℂ) {z
     _ = -c * sin (π * c) / π := by rw [inv_Gamma_mul_inv_Gamma_one_sub, mul_div_assoc]
 
 /-- Bilinear product identity for the ordinary Gauss hypergeometric series on the open unit disk
-(DLMF 15.16.4), valid whenever `c` is not an integer. -/
+(DLMF 15.16.4), valid whenever {lean}`c` is not an integer. -/
 theorem ordinaryHypergeometric_mul_neg_add_eq_one {a b c z : ℂ} (hc : ∀ n : ℤ, c ≠ n)
     (hz : ‖z‖ < 1) :
     ordinaryHypergeometric a b c z * ordinaryHypergeometric (-a) (-b) (-c) z +
@@ -371,7 +379,9 @@ private theorem differentiable_inv_Gamma_legendreRHS {fl fm : ℂ → ℂ}
     (differentiable_one_div_Gamma.comp (by fun_prop))
 
 /-- Regularized form of Elliott's generalized Legendre relation (DLMF 15.16.5) on the open lens
-`{z | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`, valid for all complex parameters `lam`, `mu`, `nu`. -/
+{lean}`{z : ℂ | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`, valid for all complex parameters {lean}`lam`, {lean}`mu`,
+{lean}`nu`.
+-/
 theorem regularizedGaussHGFun_legendreRelation (lam mu nu : ℂ) {z : ℂ}
     (hz₀ : ‖z‖ < 1) (hz₁ : ‖1 - z‖ < 1) :
     regularizedGaussHGFun (1 / 2 + lam) (-1 / 2 - nu) (1 + lam + mu) z *
@@ -401,9 +411,9 @@ theorem regularizedGaussHGFun_legendreRelation (lam mu nu : ℂ) {z : ℂ}
       differentiable_fun_id (differentiable_const _) nu)
     fun r (hr : 1 < r) => step hr mu) lam
 
-/-- **Elliott's generalized Legendre relation** (DLMF 15.16.5) for the ordinary Gauss
-hypergeometric series on `{z | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`, with `Γ(1/2 + mu)` in place of DLMF's
-misprinted `Γ(1/2 + nu)`. -/
+/-- *Elliott's generalized Legendre relation* (DLMF 15.16.5) for the ordinary Gauss hypergeometric
+series on {lean}`{z : ℂ | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`, with $`\Gamma(1/2 + mu)` in place of DLMF's
+misprinted $`\Gamma(1/2 + nu)`. -/
 theorem ordinaryHypergeometric_legendreRelation {lam mu nu z : ℂ}
     (h₁ : ∀ k : ℕ, 1 + lam + mu ≠ -k) (h₂ : ∀ k : ℕ, 1 + nu + mu ≠ -k)
     (hz₀ : ‖z‖ < 1) (hz₁ : ‖1 - z‖ < 1) :
@@ -426,8 +436,9 @@ theorem ordinaryHypergeometric_legendreRelation {lam mu nu z : ℂ}
   rw [ho₁, ho₁, ho₂, ho₂]
   linear_combination Gamma (1 + lam + mu) * Gamma (1 + nu + mu) * hreg
 
-/-- The `lam = mu = nu = 0` specialization of `Complex.ordinaryHypergeometric_legendreRelation` on
-`{z | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`: Legendre's identity in hypergeometric form with constant `2 / π`. -/
+/-- The $`\mathit{lam} = \mathit{mu} = \mathit{nu} = 0` specialization of
+{name}`Complex.ordinaryHypergeometric_legendreRelation` on {lean}`{z : ℂ | ‖z‖ < 1 ∧ ‖1 - z‖ < 1}`:
+Legendre's identity in hypergeometric form with constant $`2 / \pi`. -/
 theorem ordinaryHypergeometric_legendreRelation_zero {z : ℂ} (hz₀ : ‖z‖ < 1) (hz₁ : ‖1 - z‖ < 1) :
     ordinaryHypergeometric (-1 / 2 : ℂ) (1 / 2) 1 z *
         ordinaryHypergeometric (1 / 2 : ℂ) (1 / 2) 1 (1 - z) +
@@ -459,21 +470,22 @@ section BurchnallChaundy
 
 open Finset
 
-/-- The weight `C(s + m, s) (c + s)ₘ` of `z ^ s (1 - z) ^ m 𝐅(a + s + m, b + s + m; c + 2s + m; z)`
-in the `(s + m)`-fold iterate of `Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul`. -/
+/-- The weight $`C(s + m, s) (c + s)_m` of
+$`z^s (1 - z)^m \mathbf{F}(a + s + m, b + s + m; c + 2s + m; z)` in the $`(s + m)`-fold iterate of
+{name}`Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul`. -/
 private noncomputable def bcWeight (c : ℂ) (s m : ℕ) : ℂ :=
   ((s + m).choose s : ℂ) * (ascPochhammer ℂ m).eval (c + s)
 
-/-- The factor `(c - a)ₛ (c - b)ₛ` of the iterated contiguous relation. -/
+/-- The factor $`(c - a)_s (c - b)_s` of the iterated contiguous relation. -/
 private noncomputable def bcP (a b c : ℂ) (s : ℕ) : ℂ :=
   (ascPochhammer ℂ s).eval (c - a) * (ascPochhammer ℂ s).eval (c - b)
 
-/-- The term `z ^ s (1 - z) ^ m 𝐅(a + s + m, b + s + m; c + 2s + m; z)` of the iterated contiguous
-relation. -/
+/-- The term $`z^s (1 - z)^m \mathbf{F}(a + s + m, b + s + m; c + 2s + m; z)` of the iterated
+contiguous relation. -/
 private noncomputable def bcX (a b c z : ℂ) (s m : ℕ) : ℂ :=
   z ^ s * (1 - z) ^ m * regularizedGaussHGFun (a + s + m) (b + s + m) (c + 2 * s + m) z
 
-/-- Pascal-type recurrence for `bcWeight`, splitting off the last step of the iteration. -/
+/-- Pascal-type recurrence for {name}`bcWeight`, splitting off the last step of the iteration. -/
 private theorem bcWeight_eq (c : ℂ) {s m : ℕ} (h : s + m ≠ 0) :
     bcWeight c s m =
       (if m = 0 then 0 else bcWeight c s (m - 1) * (c + 2 * s + (m - 1 : ℕ))) +
@@ -499,7 +511,8 @@ private theorem bcWeight_eq (c : ℂ) {s m : ℕ} (h : s + m ≠ 0) :
     push_cast
     linear_combination (ascPochhammer ℂ m).eval (c + s + 1) * ((c + s + 1 + m) * h₁ - h₂)
 
-/-- One step of `Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` on the terms `bcX`. -/
+/-- One step of {name}`Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` on the terms
+{name}`bcX`. -/
 private theorem bcP_mul_bcX (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) (s m : ℕ) :
     bcP a b c s * bcX a b c z s m = (c + 2 * s + m) * bcP a b c s * bcX a b c z s (m + 1) +
       bcP a b c (s + 1) * bcX a b c z (s + 1) m := by
@@ -511,7 +524,7 @@ private theorem bcP_mul_bcX (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) (s m : �
     regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul (a + s + m) (b + s + m) (c + 2 * s + m) hz]
   ring
 
-/-- Iterating `Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` `n` times. -/
+/-- Iterating {name}`Complex.regularizedGaussHGFun_eq_mul_one_sub_mul_add_mul` {lean}`n` times. -/
 private theorem regularizedGaussHGFun_eq_sum_bcWeight (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1)
     (n : ℕ) :
     regularizedGaussHGFun a b c z =
@@ -538,7 +551,9 @@ private theorem regularizedGaussHGFun_eq_sum_bcWeight (a b c : ℂ) {z : ℂ} (h
             rw [bcWeight_eq c (s := p.1) (m := p.2) (by rw [mem_antidiagonal] at hp; omega)]
             ring
 
-/-- `bcWeight c s m / ((s + m)! Γ(c + s + m)) = 1 / (s! m! Γ(c + s))`, for all `c`. -/
+/--
+$`\operatorname{bcWeight}(c, s, m) / ((s + m)! \, \Gamma(c + s + m)) = 1 / (s! \, m! \, \Gamma(c + s))`,
+for all {lean}`c`. -/
 private theorem bcWeight_mul_inv (c : ℂ) (s m : ℕ) :
     bcWeight c s m * (((s + m)! : ℂ)⁻¹ * (Gamma (c + (s + m : ℕ)))⁻¹) =
       (s ! : ℂ)⁻¹ * (m ! : ℂ)⁻¹ * (Gamma (c + s))⁻¹ := by
@@ -546,14 +561,14 @@ private theorem bcWeight_mul_inv (c : ℂ) (s m : ℕ) :
     show c + ((s + m : ℕ) : ℂ) = c + s + m by push_cast; ring, Nat.cast_add_choose]
   field_simp [Nat.factorial_ne_zero]
 
-/-- The coefficient `(a)ₛ (b)ₛ (c - a)ₛ (c - b)ₛ / (s! Γ(c + s))` of the Burchnall–Chaundy
+/-- The coefficient $`(a)_s (b)_s (c - a)_s (c - b)_s / (s! \Gamma(c + s))` of the Burchnall–Chaundy
 expansion. -/
 private noncomputable def bcCoeff (a b c : ℂ) (s : ℕ) : ℂ :=
   (ascPochhammer ℂ s).eval a * (ascPochhammer ℂ s).eval b * (ascPochhammer ℂ s).eval (c - a) *
     (ascPochhammer ℂ s).eval (c - b) / (s ! * Gamma (c + s))
 
-/-- The norm of a term of the Burchnall–Chaundy double series, with the Pochhammer symbols in `a`
-and `b` merged. -/
+/-- The norm of a term of the Burchnall–Chaundy double series, with the Pochhammer symbols in
+{lean}`a` and {lean}`b` merged. -/
 private theorem norm_bcCoeff_mul_coeff (a b c : ℂ) (s j : ℕ) :
     ‖bcCoeff a b c s‖ * ‖(regularizedGaussHGFunSeries (a + s) (b + s) (c + 2 * s)).coeff j‖ =
       ‖(ascPochhammer ℂ (s + j)).eval a‖ * ‖(ascPochhammer ℂ (s + j)).eval b‖ *
@@ -566,7 +581,7 @@ private theorem norm_bcCoeff_mul_coeff (a b c : ℂ) (s j : ℕ) :
   ring
 
 /-- Polynomial growth of the Burchnall–Chaundy double series, from bounds on the Pochhammer symbols
-of the parameters and on `1 / Γ(c + k)`. -/
+of the parameters and on $`1 / \Gamma(c + k)`. -/
 private theorem norm_bcCoeff_mul_coeff_le (a b c : ℂ) {M N : ℕ} {G R : ℝ} (hR : 0 ≤ R)
     (hpoch : ∀ {x : ℂ}, x ∈ ({a, b, c - a, c - b} : Set ℂ) → ∀ n : ℕ,
       ‖(ascPochhammer ℂ n).eval x‖ ≤ n ! * ((M : ℝ) + n) ^ M)
@@ -637,7 +652,7 @@ private theorem exists_norm_bcCoeff_mul_coeff_le (a b c : ℂ) : ∃ D : ℝ, �
   exact ⟨_, _, norm_bcCoeff_mul_coeff_le a b c (R := (M : ℝ) + N) (by positivity) hpoch
     (norm_inv_Gamma_add_natCast_mul_factorial_le hN hc)⟩
 
-/-- Absolute convergence of the Burchnall–Chaundy double series for `0 ≤ x, y < 1`. -/
+/-- Absolute convergence of the Burchnall–Chaundy double series for $`0 \le x, y < 1`. -/
 private theorem summable_norm_bcCoeff_mul_tsum (a b c : ℂ) {x y : ℝ} (hx₀ : 0 ≤ x) (hx : x < 1)
     (hy₀ : 0 ≤ y) (hy : y < 1) :
     Summable fun s : ℕ => ‖bcCoeff a b c s‖ * x ^ s *
@@ -672,7 +687,7 @@ private theorem summable_norm_bcCoeff_mul_tsum (a b c : ℂ) {x y : ℝ} (hx₀ 
   simp only [F]
   rw [tsum_mul_left]
 
-/-- The coefficient of `ζ ^ n` in the Burchnall–Chaundy double series. -/
+/-- The coefficient of $`\zeta^n` in the Burchnall–Chaundy double series. -/
 private theorem sum_antidiagonal_bcCoeff (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) (ζ : ℂ) (n : ℕ) :
     ∑ q ∈ antidiagonal n, bcCoeff a b c q.1 * (z * ζ) ^ q.1 * ((ζ * (1 - z)) ^ q.2 *
         ((ascPochhammer ℂ q.2).eval (a + q.1) * (ascPochhammer ℂ q.2).eval (b + q.1) / q.2 ! *
@@ -693,16 +708,16 @@ private theorem sum_antidiagonal_bcCoeff (a b c : ℂ) {z : ℂ} (hz : ‖z‖ <
     (z ^ s * (1 - z) ^ m *
       regularizedGaussHGFun (a + s + m) (b + s + m) (c + 2 * s + m) z) * ζ ^ (s + m)) * hw
 
-/-- The triple series behind the Burchnall–Chaundy formula, indexed by `(s, (m, i))`, where `m` is
-the power of `ζ (1 - z)` and `i` the power of `z` in the binomial expansion of
-`𝐅(a + s, b + s; c + 2s; ζ (1 - z) + z)`. -/
+/-- The triple series behind the Burchnall–Chaundy formula, indexed by $`(s, (m, i))`, where $`m` is
+the power of $`\zeta (1 - z)` and $`i` the power of {lean}`z` in the binomial expansion of
+$`\mathbf{F}(a + s, b + s; c + 2s; \zeta (1 - z) + z)`. -/
 private noncomputable def bcTriple (a b c z ζ : ℂ) (p : ℕ × ℕ × ℕ) : ℂ :=
   bcCoeff a b c p.1 * (z * ζ) ^ p.1 * (((p.2.1 + p.2.2).choose p.2.1 : ℂ) *
     (regularizedGaussHGFunSeries (a + p.1) (b + p.1) (c + 2 * p.1)).coeff (p.2.1 + p.2.2) *
       ((ζ * (1 - z)) ^ p.2.1 * z ^ p.2.2))
 
-/-- The triple series `bcTriple` converges absolutely when `‖z ζ‖ < 1` and
-`‖ζ (1 - z)‖ + ‖z‖ < 1`. -/
+/-- The triple series {name}`bcTriple` converges absolutely when $`\|z \zeta\| < 1` and
+$`\|\zeta (1 - z)\| + \|z\| < 1`. -/
 private theorem summable_bcTriple (a b c : ℂ) {z ζ : ℂ} (hzζ : ‖z * ζ‖ < 1)
     (hu : ‖ζ * (1 - z)‖ + ‖z‖ < 1) : Summable (bcTriple a b c z ζ) := by
   have hn (s : ℕ) := hasSum_norm_choose_mul_coeff_regularizedGaussHGFunSeries (a + s) (b + s)
@@ -765,7 +780,8 @@ private theorem hasSum_bcCoeff_of_norm_add_norm_mul_lt_one (a b c : ℂ) {z ζ :
   rw [hval, show ζ * (1 - z) + z = z + ζ - z * ζ by ring] at h₁
   exact h₁
 
-/-- The domain `{ξ | ‖ξ‖ < 1 ∧ ‖z + ξ - z ξ‖ < 1}` of the Burchnall–Chaundy expansion is convex. -/
+/-- The domain {lean}`{ξ : ℂ | ‖ξ‖ < 1 ∧ ‖z + ξ - z * ξ‖ < 1}` of the Burchnall–Chaundy expansion is
+convex. -/
 private theorem convex_bcDomain (z : ℂ) : Convex ℝ {ξ : ℂ | ‖ξ‖ < 1 ∧ ‖z + ξ - z * ξ‖ < 1} := by
   convert (convex_ball (0 : ℂ) 1).inter
     ((convex_ball (-z) 1).linear_preimage (LinearMap.mulLeft ℝ (1 - z))) using 1
@@ -774,7 +790,8 @@ private theorem convex_bcDomain (z : ℂ) : Convex ℝ {ξ : ℂ | ‖ξ‖ < 1 
     LinearMap.mulLeft_apply, dist_eq_norm, sub_neg_eq_add, sub_zero]
   rw [show (1 - z) * ξ + z = z + ξ - z * ξ by ring]
 
-/-- The domain `{ξ | ‖ξ‖ < 1 ∧ ‖z + ξ - z ξ‖ < 1}` of the Burchnall–Chaundy expansion is open. -/
+/-- The domain {lean}`{ξ : ℂ | ‖ξ‖ < 1 ∧ ‖z + ξ - z * ξ‖ < 1}` of the Burchnall–Chaundy expansion is
+open. -/
 private theorem isOpen_bcDomain (z : ℂ) : IsOpen {ξ : ℂ | ‖ξ‖ < 1 ∧ ‖z + ξ - z * ξ‖ < 1} :=
   (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt (f := fun ξ : ℂ => ‖z + ξ - z * ξ‖) (by fun_prop) continuous_const)
@@ -791,7 +808,7 @@ private theorem norm_bcTerm_le (a b c : ℂ) {z ξ : ℂ} {x y : ℝ} (hx : ‖z
     (norm_nonneg _)) (norm_regularizedGaussHGFun_le_tsum _ _ _ hy hy₁) (norm_nonneg _)
     (mul_nonneg (norm_nonneg _) (pow_nonneg ((norm_nonneg _).trans hx) _))
 
-/-- The Burchnall–Chaundy series is holomorphic in `ζ` on its domain. -/
+/-- The Burchnall–Chaundy series is holomorphic in $`\zeta` on its domain. -/
 private theorem differentiableOn_tsum_bcTerm (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     DifferentiableOn ℂ (fun ξ => ∑' s : ℕ, bcCoeff a b c s * (z * ξ) ^ s *
         regularizedGaussHGFun (a + s) (b + s) (c + 2 * s) (z + ξ - z * ξ))
@@ -817,10 +834,11 @@ private theorem differentiableOn_tsum_bcTerm (a b c : ℂ) {z : ℂ} (hz : ‖z�
   exact ((differentiableOn_const _).mul
     (((differentiableOn_const _).mul differentiableOn_id).pow s)).mul hF
 
-/-- **Burchnall–Chaundy product formula** (DLMF 15.16.3, regularized form): for `‖z‖ < 1`,
-`‖ζ‖ < 1` and `‖z + ζ - z ζ‖ < 1`,
-`𝐅(a, b; c; z) 𝐅(a, b; c; ζ) = ∑ₛ (a)ₛ (b)ₛ (c - a)ₛ (c - b)ₛ / (s! Γ(c + s)) (z ζ)ˢ`
-`𝐅(a + s, b + s; c + 2s; z + ζ - z ζ)`, for all complex `a`, `b`, `c`. -/
+/-- *Burchnall–Chaundy product formula* (DLMF 15.16.3, regularized form): for $`\|z\| < 1`,
+$`\|\zeta\| < 1` and $`\|z + \zeta - z \zeta\| < 1`,
+$`\mathbf{F}(a, b; c; z) \mathbf{F}(a, b; c; \zeta) = \sum_s (a)_s (b)_s (c - a)_s (c - b)_s / (s! \, \Gamma(c + s)) (z \zeta)^s`
+$`\mathbf{F}(a + s, b + s; c + 2s; z + \zeta - z \zeta)`, for all complex {lean}`a`, {lean}`b`,
+{lean}`c`. -/
 theorem hasSum_regularizedGaussHGFun_mul_regularizedGaussHGFun (a b c : ℂ) {z ζ : ℂ}
     (hz : ‖z‖ < 1) (hζ : ‖ζ‖ < 1) (hw : ‖z + ζ - z * ζ‖ < 1) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a * (ascPochhammer ℂ s).eval b *
@@ -854,10 +872,10 @@ theorem hasSum_regularizedGaussHGFun_mul_regularizedGaussHGFun (a b c : ℂ) {z 
     hEq (show ζ ∈ U from ⟨hζ, hw⟩)] at h
   simpa only [bcCoeff] using h
 
-/-- **Burchnall–Chaundy product formula** (DLMF 15.16.3): for `c ∉ {0, -1, -2, …}`, `‖z‖ < 1`,
-`‖ζ‖ < 1` and `‖z + ζ - z ζ‖ < 1`,
-`F(a, b; c; z) F(a, b; c; ζ) = ∑ₛ (a)ₛ (b)ₛ (c - a)ₛ (c - b)ₛ / ((c)ₛ (c)₂ₛ s!) (z ζ)ˢ`
-`F(a + s, b + s; c + 2s; z + ζ - z ζ)`. -/
+/-- *Burchnall–Chaundy product formula* (DLMF 15.16.3): for $`c \notin \{0, -1, -2, \ldots\}`,
+$`\|z\| < 1`, $`\|\zeta\| < 1` and $`\|z + \zeta - z \zeta\| < 1`,
+$`F(a, b; c; z) F(a, b; c; \zeta) = \sum_s (a)_s (b)_s (c - a)_s (c - b)_s / ((c)_s (c)_{2s} s!) (z \zeta)^s`
+$`F(a + s, b + s; c + 2s; z + \zeta - z \zeta)`. -/
 theorem hasSum_ordinaryHypergeometric_mul_ordinaryHypergeometric {a b c z ζ : ℂ}
     (hc : ∀ k : ℕ, c ≠ -k) (hz : ‖z‖ < 1) (hζ : ‖ζ‖ < 1) (hw : ‖z + ζ - z * ζ‖ < 1) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a * (ascPochhammer ℂ s).eval b *

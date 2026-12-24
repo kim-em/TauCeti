@@ -11,41 +11,47 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.EvalAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clausen's formula
 
 Clausen's formula expresses the square of a Gauss hypergeometric function whose lower parameter is
-`a + b + 1/2` as a generalized hypergeometric function `₃F₂`:
-`₂F₁(a, b; a + b + 1/2; x)² = ₃F₂(2a, 2b, a + b; 2a + 2b, a + b + 1/2; x)`
+$`a + b + 1/2` as a generalized hypergeometric function $`{}_3F_2`:
+$`{}_2F_1(a, b; a + b + 1/2; x)^2 = {}_3F_2(2a, 2b, a + b; 2a + 2b, a + b + 1/2; x)`
 (Clausen 1828; DLMF 16.12.2). Comparing coefficients, it says that the Cauchy square of the
-coefficients `(a)ₙ (b)ₙ / ((a + b + 1/2)ₙ n!)` of the left side is
-`(2a)ₙ (2b)ₙ (a + b)ₙ / ((2a + 2b)ₙ (a + b + 1/2)ₙ n!)`.
+coefficients $`(a)_n (b)_n / ((a + b + 1/2)_n n!)` of the left side is
+$`(2a)_n (2b)_n (a + b)_n / ((2a + 2b)_n (a + b + 1/2)_n n!)`.
 
-The proof is the classical one through differential equations. Write `θ = X * d⁄dX` for the Euler
-operator. When `c = a + b + 1/2`, the square `Y = u²` of every formal solution `u` of Gauss's
-equation `θ (θ + c - 1) u = X (θ + a) (θ + b) u` satisfies the third-order equation
-`θ (θ + c - 1) (θ + 2a + 2b - 1) Y = X (θ + 2a) (θ + 2b) (θ + a + b) Y`; this is a polynomial
-identity in `u`, `θ u`, `θ² u` and `θ³ u` once the Gauss equation and its image under `θ` are
-used to eliminate `θ² u` and `θ³ u`. The coefficients of this third-order equation satisfy a
-first-order recurrence, which determines them from the constant coefficient as long as `2a + 2b`
-is not a nonpositive integer. This identifies the square of the Gauss series with the `₃F₂`
-series, and the Cauchy product formula turns the identity of formal power series into one of
-functions on the open unit ball.
+The proof is the classical one through differential equations. Write $`\theta = X \frac{d}{dX}` for
+the Euler operator. When $`c = a + b + 1/2`, the square $`Y = u^2` of every formal solution $`u` of
+Gauss's equation $`\theta (\theta + c - 1) u = X (\theta + a) (\theta + b) u` satisfies the
+third-order equation
+$`\theta (\theta + c - 1) (\theta + 2a + 2b - 1) Y = X (\theta + 2a) (\theta + 2b) (\theta + a + b) Y`;
+this is a polynomial identity in $`u`, $`\theta u`, $`\theta^2 u` and $`\theta^3 u` once the Gauss
+equation and its image under $`\theta` are used to eliminate $`\theta^2 u` and $`\theta^3 u`. The
+coefficients of this third-order equation satisfy a first-order recurrence, which determines them
+from the constant coefficient as long as $`2a + 2b` is not a nonpositive integer. This identifies
+the square of the Gauss series with the $`{}_3F_2` series, and the Cauchy product formula turns the
+identity of formal power series into one of functions on the open unit ball.
 
 ## Main results
 
-* `TauCeti.sq_hypergeometricEquation_of_gaussEquation`: the square of a solution of Gauss's
-  equation with `c = a + b + 1/2` solves the third-order `₃F₂` equation.
-* `TauCeti.mk_ordinaryHypergeometricCoefficient_sq`: Clausen's formula for formal power series.
-* `TauCeti.hasSum_ordinaryHypergeometric_sq`: Clausen's formula on the open unit ball of a complete
-  normed division algebra over `ℝ` or `ℂ`.
-* `TauCeti.ordinaryHypergeometric_sq_eq_regularizedHGFun`: the same identity over `ℂ`, with the
-  right side written through the regularized function `Complex.regularizedHGFun`.
+* {forward}`TauCeti.sq_hypergeometricEquation_of_gaussEquation`: the square of a solution of Gauss's
+  equation with $`c = a + b + 1/2` solves the third-order $`{}_3F_2` equation.
+* {forward}`TauCeti.mk_ordinaryHypergeometricCoefficient_sq`: Clausen's formula for formal power
+  series.
+* {forward}`TauCeti.hasSum_ordinaryHypergeometric_sq`: Clausen's formula on the open unit ball of a
+  complete normed division algebra over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.ordinaryHypergeometric_sq_eq_regularizedHGFun`: the same identity over
+  $`\mathbb{C}`, with the right side written through the regularized function
+  {name}`Complex.regularizedHGFun`.
 
 ## References
 
-* T. Clausen, *Ueber die Fälle, wenn die Reihe von der Form … ein Quadrat von der Form … hat*,
+* T. Clausen, _Ueber die Fälle, wenn die Reihe von der Form … ein Quadrat von der Form … hat_,
   J. Reine Angew. Math. 3 (1828), 89–91.
 * NIST Digital Library of Mathematical Functions, equation 16.12.2.
 -/
@@ -58,12 +64,12 @@ open _root_.PowerSeries
 
 variable {K : Type*} [Field K]
 
-/-- **The symmetric square of Gauss's equation.** Let `θ = X * d⁄dX` and `c = a + b + 1/2`. If a
-formal power series `u` satisfies Gauss's hypergeometric equation
-`θ (θ + c - 1) u = X (θ + a) (θ + b) u`, then its square `Y = u²` satisfies the third-order
-generalized hypergeometric equation
-`θ (θ + c - 1) (θ + 2 (c - 1)) Y = X (θ + 2a) (θ + 2b) (θ + a + b) Y`, written here with the
-operator products expanded. Here `2 (c - 1) = 2a + 2b - 1`. -/
+/-- *The symmetric square of Gauss's equation.* Let $`\theta = X \frac{d}{dX}` and
+$`c = a + b + 1/2`. If a formal power series {lean}`u` satisfies Gauss's hypergeometric equation
+$`\theta (\theta + c - 1) u = X (\theta + a) (\theta + b) u`, then its square $`Y = u^2` satisfies
+the third-order generalized hypergeometric equation
+$`\theta (\theta + c - 1) (\theta + 2 (c - 1)) Y = X (\theta + 2a) (\theta + 2b) (\theta + a + b) Y`,
+written here with the operator products expanded. Here $`2 (c - 1) = 2a + 2b - 1`. -/
 theorem sq_hypergeometricEquation_of_gaussEquation {a b c : K} (habc : a + b + 1 / 2 = c)
     {u : K⟦X⟧}
     (hu : X * d⁄dX (X * d⁄dX u) + C (c - 1) * (X * d⁄dX u) =
@@ -121,15 +127,15 @@ theorem sq_hypergeometricEquation_of_gaussEquation {a b c : K} (habc : a + b + 1
   linear_combination (2 * u) * hu' + (6 * v + 4 * (C a + C b + C (1 / 2) - 1) * u) * hu +
     (X * ((C a + C b) * u * v + u * w + C a * C b * u ^ 2)) * hhalf
 
-/-- If `2a + 2b` is not a nonpositive integer, neither is `a + b + 1/2`: an equation
-`k = -(a + b + 1/2)` would give `2k + 1 = -(2a + 2b)`. -/
+/-- If $`2a + 2b` is not a nonpositive integer, neither is $`a + b + 1/2`: an equation
+$`k = -(a + b + 1/2)` would give $`2k + 1 = -(2a + 2b)`. -/
 private theorem natCast_ne_neg_add_add_half [CharZero K] {a b : K}
     (hab : ∀ k : ℕ, (k : K) ≠ -(2 * a + 2 * b)) (k : ℕ) : (k : K) ≠ -(a + b + 1 / 2) := fun h ↦
   hab (2 * k + 1) (by push_cast; linear_combination 2 * h)
 
-/-- **Clausen's formula**, as an identity of formal power series: if `2a + 2b` is not a nonpositive
-integer, the square of the Gauss series `∑ (a)ₙ (b)ₙ / ((a + b + 1/2)ₙ n!) Xⁿ` is the series
-`∑ (2a)ₙ (2b)ₙ (a + b)ₙ / ((2a + 2b)ₙ (a + b + 1/2)ₙ n!) Xⁿ`. -/
+/-- *Clausen's formula*, as an identity of formal power series: if $`2a + 2b` is not a nonpositive
+integer, the square of the Gauss series $`\sum (a)_n (b)_n / ((a + b + 1/2)_n n!) X^n` is the series
+$`\sum (2a)_n (2b)_n (a + b)_n / ((2a + 2b)_n (a + b + 1/2)_n n!) X^n`. -/
 theorem mk_ordinaryHypergeometricCoefficient_sq [CharZero K] (a b : K)
     (hab : ∀ k : ℕ, (k : K) ≠ -(2 * a + 2 * b)) :
     mk (ordinaryHypergeometricCoefficient a b (a + b + 1 / 2)) ^ 2 =
@@ -181,9 +187,9 @@ section Analytic
 
 variable {𝕂 𝔸 : Type*} [RCLike 𝕂] [NormedDivisionRing 𝔸] [NormedAlgebra 𝕂 𝔸] [CompleteSpace 𝔸]
 
-/-- **Clausen's formula** on the open unit ball: if `2a + 2b` is not a nonpositive integer, then for
-`‖x‖ < 1` the series `∑ (2a)ₙ (2b)ₙ (a + b)ₙ / ((2a + 2b)ₙ (a + b + 1/2)ₙ n!) xⁿ` sums to
-`₂F₁(a, b; a + b + 1/2; x)²`. -/
+/-- *Clausen's formula* on the open unit ball: if $`2a + 2b` is not a nonpositive integer, then for
+$`\|x\| < 1` the series $`\sum (2a)_n (2b)_n (a + b)_n / ((2a + 2b)_n (a + b + 1/2)_n n!) x^n` sums
+to $`{}_2F_1(a, b; a + b + 1/2; x)^2`. -/
 theorem hasSum_ordinaryHypergeometric_sq (a b : 𝕂) (hab : ∀ k : ℕ, (k : 𝕂) ≠ -(2 * a + 2 * b))
     {x : 𝔸} (hx : ‖x‖ < 1) :
     HasSum (fun n ↦ ((ascPochhammer 𝕂 n).eval (2 * a) * (ascPochhammer 𝕂 n).eval (2 * b) *
@@ -204,10 +210,11 @@ theorem hasSum_ordinaryHypergeometric_sq (a b : 𝕂) (hab : ∀ k : ℕ, (k : �
     mk_ordinaryHypergeometricCoefficient_sq a b hab] at h
   simpa only [coeff_mk, sq] using h
 
-/-- **Clausen's formula** in its classical form
-`₂F₁(a, b; a + b + 1/2; z)² = ₃F₂(2a, 2b, a + b; 2a + 2b, a + b + 1/2; z)` on the open unit disc,
-when `2a + 2b` is not a nonpositive integer. The `₃F₂` is written through the regularized function
-`Complex.regularizedHGFun`, which divides it by `Γ(2a + 2b) Γ(a + b + 1/2)`. -/
+/-- *Clausen's formula* in its classical form
+$`{}_2F_1(a, b; a + b + 1/2; z)^2 = {}_3F_2(2a, 2b, a + b; 2a + 2b, a + b + 1/2; z)` on the open
+unit disc, when $`2a + 2b` is not a nonpositive integer. The $`{}_3F_2` is written through the
+regularized function {name}`Complex.regularizedHGFun`, which divides it by
+$`\Gamma(2a + 2b) \Gamma(a + b + 1/2)`. -/
 theorem ordinaryHypergeometric_sq_eq_regularizedHGFun (a b : ℂ)
     (hab : ∀ k : ℕ, (k : ℂ) ≠ -(2 * a + 2 * b)) {z : ℂ} (hz : ‖z‖ < 1) :
     ₂F₁ a b (a + b + 1 / 2) z ^ 2 =

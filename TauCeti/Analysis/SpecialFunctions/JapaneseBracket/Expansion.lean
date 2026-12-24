@@ -11,49 +11,53 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The binomial expansion of a power of the Japanese bracket
 
-On a real inner product space `E`, fix a scale `c ≠ 0` and a real exponent `r`. At frequencies
-with `‖c ξ‖ > 1` the binomial series gives
+On a real inner product space $`E`, fix a scale $`c \ne 0` and a real exponent $`r`. At frequencies
+with $`\|c \xi\| > 1` the binomial series gives
 
-`(1 + ‖c ξ‖ ^ 2) ^ r = ∑ₖ (r choose k) (‖c ξ‖ ^ 2) ^ (r - k)`,
+$`(1 + \|c \xi\|^2)^r = \sum_k \binom{r}{k} (\|c \xi\|^2)^{r - k}`,
 
-a sum of terms positively homogeneous of the decreasing degrees `2r - 2k`. This file proves that
-truncating the series is an expansion in the sense of symbols: if `ψ` is a smooth function which
-vanishes near `0` and equals `1` at large frequencies, then for every `K` the remainder
+a sum of terms positively homogeneous of the decreasing degrees $`2r - 2k`. This file proves that
+truncating the series is an expansion in the sense of symbols: if $`\psi` is a smooth function which
+vanishes near $`0` and equals $`1` at large frequencies, then for every $`K` the remainder
 
-`(1 + ‖c ξ‖ ^ 2) ^ r - ψ(ξ) ∑_{k < K} (r choose k) (‖c ξ‖ ^ 2) ^ (r - k)`
+$`(1 + \|c \xi\|^2)^r - \psi(\xi) \sum_{k < K} \binom{r}{k} (\|c \xi\|^2)^{r - k}`
 
-satisfies the symbol estimates of order `2r - 2K`: its `j`-th derivative is
-`O((1 + ‖ξ‖ ^ 2) ^ (r - K - j / 2))`
-(`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_sub_sum_le`). With `c = (2π)⁻¹`
-and `r = s / 2`, this is the statement that the Bessel weight `⟨ξ / 2π⟩ ^ s` is a classical symbol
-of order `s`.
+satisfies the symbol estimates of order $`2r - 2K`: its $`j`-th derivative is
+$`O((1 + \|\xi\|^2)^{r - K - j / 2})`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_sub_sum_le`). With
+$`c = (2\pi)^{-1}` and $`r = s / 2`, this is the statement that the Bessel weight
+$`\langle\xi / 2\pi\rangle^s` is a classical symbol of order $`s`.
 
 ## The argument
 
-Write `R_r` for the remainder. The size estimate (`j = 0`) is the remainder estimate of the
-binomial series `(1 + u) ^ r = ∑ₖ (r choose k) uᵏ` at `u = ‖c ξ‖⁻²`
-(`TauCeti.exists_abs_one_add_rpow_sub_sum_le`, from `Real.one_add_rpow_hasFPowerSeriesAt_zero`).
-For the derivatives, the identity `(r - k) (r choose k) = r (r - 1 choose k)`
-(`TauCeti.Ring.choose_mul_add_one_eq`) shows that differentiating the terms of the expansion of
-exponent `r` gives `2 r c² ⟪ξ, ·⟫` times the terms of exponent `r - 1`, exactly as for
-`(1 + ‖c ξ‖ ^ 2) ^ r` itself. Hence
+Write $`R_r` for the remainder. The size estimate ($`j = 0`) is the remainder estimate of the
+binomial series $`(1 + u)^r = \sum_k \binom{r}{k} u^k` at $`u = \|c \xi\|^{-2}`
+({name}`TauCeti.exists_abs_one_add_rpow_sub_sum_le`, from
+{name}`Real.one_add_rpow_hasFPowerSeriesAt_zero`). For the derivatives, the identity
+$`(r - k) \binom{r}{k} = r \binom{r - 1}{k}` ({name}`TauCeti.Ring.choose_mul_add_one_eq`) shows that
+differentiating the terms of the expansion of exponent $`r` gives
+$`2 r c^2 \langle \xi, \cdot \rangle` times the terms of exponent $`r - 1`, exactly as for
+$`(1 + \|c \xi\|^2)^r` itself. Hence
 
-`D R_r(ξ) = 2 r c² R_{r - 1}(ξ) ⟪ξ, ·⟫ - ∑_{k < K} (r choose k) (‖c ξ‖ ^ 2) ^ (r - k) Dψ(ξ)`,
+$`D R_r(\xi) = 2 r c^2 R_{r - 1}(\xi) \langle \xi, \cdot \rangle - \sum_{k < K} \binom{r}{k} (\|c \xi\|^2)^{r - k} D\psi(\xi)`,
 
-where the last sum is smooth and compactly supported, since `Dψ` vanishes near `0` and at large
+where the last sum is smooth and compactly supported, since $`D\psi` vanishes near $`0` and at large
 frequencies. The estimates then follow by induction on the order of the derivative, for all
-exponents at once: the first term gains half a power of `1 + ‖ξ‖ ^ 2` over `R_{r - 1}`
-(`ContinuousLinearMap.exists_norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow`).
+exponents at once: the first term gains half a power of $`1 + \|\xi\|^2` over $`R_{r - 1}`
+({name}`ContinuousLinearMap.exists_norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.4) and (1.17).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5.
 -/
 
 public section
@@ -65,8 +69,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {c : ℝ} {ψ : E → ℝ}
 
-/-- The remainder of the binomial expansion of `(1 + ‖c ξ‖ ^ 2) ^ r` after `K` terms, the terms
-being cut off by `ψ`. -/
+/-- The remainder of the binomial expansion of $`(1 + \|c \xi\|^2)^r` after {lean}`K` terms, the
+terms being cut off by {lean}`ψ`. -/
 private noncomputable def bracketRemainder (c : ℝ) (ψ : E → ℝ) (r : ℝ) (K : ℕ) (ξ : E) : ℝ :=
   (1 + ‖c • ξ‖ ^ 2) ^ r - ψ ξ * ∑ k ∈ Finset.range K, Ring.choose r k * (‖c • ξ‖ ^ 2) ^ (r - k)
 
@@ -91,8 +95,8 @@ private theorem contDiff_bracketRemainder (hc : c ≠ 0) {n : WithTop ℕ∞} (h
     (ContDiff.sum fun k _ ↦ contDiff_const.mul <| by
       simpa only [smul_eq_mul, mul_comm] using contDiff_norm_smul_sq_rpow_smul hc hψ hψ0 (r - k))
 
-/-- The derivative of a cut-off term `ψ(ξ) (‖c ξ‖ ^ 2) ^ μ`, for a cutoff `ψ` vanishing
-near `0`. -/
+/-- The derivative of a cut-off term $`\psi(\xi) (\|c \xi\|^2)^{\mu}`, for a cutoff {lean}`ψ`
+vanishing near $`0`. -/
 private theorem hasFDerivAt_mul_norm_smul_sq_rpow (hc : c ≠ 0) (hψ : ContDiff ℝ ∞ ψ)
     (hψ0 : ψ =ᶠ[𝓝 0] 0) (μ : ℝ) (ξ : E) :
     HasFDerivAt (fun ξ : E ↦ ψ ξ * (‖c • ξ‖ ^ 2) ^ μ)
@@ -110,14 +114,14 @@ private theorem hasFDerivAt_mul_norm_smul_sq_rpow (hc : c ≠ 0) (hψ : ContDiff
   · exact ((hψ.differentiable (by simp) ξ).hasFDerivAt.mul
       (hasFDerivAt_norm_smul_sq_rpow (smul_ne_zero hc hξ) μ))
 
-/-- The error term `∑_{k < K} (r choose k) (‖c ξ‖ ^ 2) ^ (r - k) Dψ(ξ)` of the derivative of the
-remainder. -/
+/-- The error term $`\sum_{k < K} \binom{r}{k} (\|c \xi\|^2)^{r - k} D\psi(\xi)` of the derivative
+of the remainder. -/
 private noncomputable def bracketRemainderError (c : ℝ) (ψ : E → ℝ) (r : ℝ) (K : ℕ) (ξ : E) :
     E →L[ℝ] ℝ :=
   ∑ k ∈ Finset.range K, (Ring.choose r k * (‖c • ξ‖ ^ 2) ^ (r - k)) • fderiv ℝ ψ ξ
 
-/-- **The derivative of the remainder.** It is `2 r c² ⟪ξ, ·⟫` times the remainder of exponent
-`r - 1`, up to the error term where the cutoff varies. -/
+/-- *The derivative of the remainder.* It is $`2 r c^2 \langle \xi, \cdot \rangle` times the
+remainder of exponent $`r - 1`, up to the error term where the cutoff varies. -/
 private theorem fderiv_bracketRemainder (hc : c ≠ 0) (hψ : ContDiff ℝ ∞ ψ)
     (hψ0 : ψ =ᶠ[𝓝 0] 0) (r : ℝ) (K : ℕ) :
     fderiv ℝ (bracketRemainder c ψ r K) = fun ξ ↦
@@ -163,7 +167,7 @@ private theorem contDiff_bracketRemainderError (hc : c ≠ 0) (hψ : ContDiff �
   rw [hfun]
   exact ContDiff.sum fun k _ ↦ (contDiff_norm_smul_sq_rpow_smul hc hdψ hdψ0 _).const_smul _
 
-/-- The error term vanishes where `ψ` is locally constant equal to `1`. -/
+/-- The error term vanishes where {lean}`ψ` is locally constant equal to $`1`. -/
 private theorem bracketRemainderError_eq_zero {R : ℝ} (hψ1 : ∀ ξ, R ≤ ‖ξ‖ → ψ ξ = 1) (r : ℝ)
     (K : ℕ) {ξ : E} (hξ : R < ‖ξ‖) : bracketRemainderError c ψ r K ξ = 0 := by
   have h1 : ψ =ᶠ[𝓝 ξ] fun _ ↦ 1 := by
@@ -171,8 +175,8 @@ private theorem bracketRemainderError_eq_zero {R : ℝ} (hψ1 : ∀ ξ, R ≤ �
     exact hψ1 η hη.le
   simp [bracketRemainderError, h1.fderiv_eq]
 
-/-- Where the cutoff is `1`, the remainder is `G ^ r` times the remainder of the binomial series of
-`(1 + u) ^ r` at `u = G⁻¹`, with `G = ‖c ξ‖ ^ 2`. -/
+/-- Where the cutoff is $`1`, the remainder is $`G^r` times the remainder of the binomial series of
+$`(1 + u)^r` at $`u = G^{-1}`, with $`G = \|c \xi\|^2`. -/
 private theorem bracketRemainder_eq_mul {ξ : E} (hψ : ψ ξ = 1) (hG : 0 < ‖c • ξ‖ ^ 2) (r : ℝ)
     (K : ℕ) : bracketRemainder c ψ r K ξ = (‖c • ξ‖ ^ 2) ^ r *
       ((1 + (‖c • ξ‖ ^ 2)⁻¹) ^ r -
@@ -186,9 +190,9 @@ private theorem bracketRemainder_eq_mul {ξ : E} (hψ : ψ ξ = 1) (hG : 0 < ‖
   rw [Real.rpow_sub hG, Real.rpow_natCast, inv_pow]
   ring
 
-/-- **The size of the remainder.** At large frequencies it is `(‖c ξ‖ ^ 2) ^ r` times the
-remainder of the binomial series of `(1 + u) ^ r` at `u = ‖c ξ‖⁻²`, hence
-`O((‖c ξ‖ ^ 2) ^ (r - K))`; on a ball it is bounded. -/
+/-- *The size of the remainder.* At large frequencies it is $`(\|c \xi\|^2)^r` times the
+remainder of the binomial series of $`(1 + u)^r` at $`u = \|c \xi\|^{-2}`, hence
+$`O((\|c \xi\|^2)^{r - K})`; on a ball it is bounded. -/
 private theorem exists_abs_bracketRemainder_le [ProperSpace E] (hc : c ≠ 0)
     (hψ : ContDiff ℝ ∞ ψ) (hψ0 : ψ =ᶠ[𝓝 0] 0) {R : ℝ} (hψ1 : ∀ ξ, R ≤ ‖ξ‖ → ψ ξ = 1) (r : ℝ)
     (K : ℕ) : ∃ C, ∀ ξ, |bracketRemainder c ψ r K ξ| ≤ C * (1 + ‖ξ‖ ^ 2) ^ (r - K) := by
@@ -237,8 +241,8 @@ private theorem exists_abs_bracketRemainder_le [ProperSpace E] (hc : c ≠ 0)
         gcongr
         exact le_max_right _ _
 
-/-- The remainder of the binomial expansion of `(1 + ‖c ξ‖ ^ 2) ^ r` after `K` terms cut off by
-a smooth `ψ` vanishing near `0` is smooth. -/
+/-- The remainder of the binomial expansion of $`(1 + \|c \xi\|^2)^r` after {lean}`K` terms cut off
+by a smooth {lean}`ψ` vanishing near $`0` is smooth. -/
 theorem contDiff_one_add_norm_smul_sq_rpow_sub_sum (hc : c ≠ 0) {n : WithTop ℕ∞}
     (hψ : ContDiff ℝ n ψ) (hψ0 : ψ =ᶠ[𝓝 0] 0) (r : ℝ) (K : ℕ) :
     ContDiff ℝ n fun ξ : E ↦ (1 + ‖c • ξ‖ ^ 2) ^ r -
@@ -246,14 +250,14 @@ theorem contDiff_one_add_norm_smul_sq_rpow_sub_sum (hc : c ≠ 0) {n : WithTop �
   rw [← bracketRemainder_def]
   exact contDiff_bracketRemainder hc hψ hψ0 r K
 
-/-- **The binomial expansion of a power of the Japanese bracket.** Let `c ≠ 0` and let `ψ` be a
-smooth function vanishing near `0` and equal to `1` outside some ball. For every real `r` and all
-`K` and `j`, the `j`-th derivative of the remainder
+/-- *The binomial expansion of a power of the Japanese bracket.* Let $`c \ne 0` and let {lean}`ψ` be
+a smooth function vanishing near $`0` and equal to $`1` outside some ball. For every real {lean}`r`
+and all {lean}`K` and {lean}`j`, the {lean}`j`-th derivative of the remainder
 
-`(1 + ‖c ξ‖ ^ 2) ^ r - ψ(ξ) ∑_{k < K} (r choose k) (‖c ξ‖ ^ 2) ^ (r - k)`
+$`(1 + \|c \xi\|^2)^r - \psi(\xi) \sum_{k < K} \binom{r}{k} (\|c \xi\|^2)^{r - k}`
 
-of the binomial expansion is `O((1 + ‖ξ‖ ^ 2) ^ (r - K - j / 2))`: the remainder is a symbol of
-order `2r - 2K`. -/
+of the binomial expansion is $`O((1 + \|\xi\|^2)^{r - K - j / 2})`: the remainder is a symbol of
+order $`2r - 2K`. -/
 theorem exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_sub_sum_le [ProperSpace E]
     (hc : c ≠ 0) (hψ : ContDiff ℝ ∞ ψ) (hψ0 : ψ =ᶠ[𝓝 0] 0) (hψ1 : ∃ R, ∀ ξ, R ≤ ‖ξ‖ → ψ ξ = 1)
     (r : ℝ) (K j : ℕ) :

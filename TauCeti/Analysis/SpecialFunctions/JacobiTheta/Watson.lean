@@ -8,41 +8,48 @@ module
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Data.Int.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Watson's identities between `τ` and `2τ`
+# Watson's identities between $`\tau` and $`2\tau`
 
-For all complex `z`, `w` and `τ` (DLMF 20.7.13–20.7.14):
+For all complex $`z`, $`w` and $`\tau` (DLMF 20.7.13–20.7.14):
 
-  `θ₁(z|τ) θ₁(w|τ) = θ₃(z + w|2τ) θ₂(z − w|2τ) − θ₂(z + w|2τ) θ₃(z − w|2τ)`,
-  `θ₃(z|τ) θ₃(w|τ) = θ₃(z + w|2τ) θ₃(z − w|2τ) + θ₂(z + w|2τ) θ₂(z − w|2τ)`.
+  $`\theta_1(z|\tau) \theta_1(w|\tau) = \theta_3(z + w|2\tau) \theta_2(z - w|2\tau) - \theta_2(z + w|2\tau) \theta_3(z - w|2\tau)`,
+  $`\theta_3(z|\tau) \theta_3(w|\tau) = \theta_3(z + w|2\tau) \theta_3(z - w|2\tau) + \theta_2(z + w|2\tau) \theta_2(z - w|2\tau)`.
 
-For `τ.im ≤ 0` both sides are the junk value `0`. The second identity is Watson's product
-formula for Mathlib's `jacobiTheta₂`,
+For $`\operatorname{Im}(\tau) \le 0` both sides are the junk value $`0`. The second identity is
+Watson's product formula for Mathlib's {name}`jacobiTheta₂`,
 
-  `ϑ(u|τ) ϑ(v|τ) = ϑ(u + v|2τ) ϑ(u − v|2τ) + e^{iπτ + 2πiu} ϑ(u + v + τ|2τ) ϑ(u − v + τ|2τ)`,
+  $`\vartheta(u|\tau)\,\vartheta(v|\tau) = \vartheta(u + v|2\tau)\,\vartheta(u - v|2\tau) + e^{i\pi\tau + 2\pi i u}\,\vartheta(u + v + \tau|2\tau)\,\vartheta(u - v + \tau|2\tau)`,
 
-whose left side is the double series `∑_{j,k} e^{πi(j² + k²)τ + 2πi(ju + kv)}`, reindexed by
-`(j + k, j − k)` and split by the parity of `j + k`. The first follows from the second by the
-half-period translations of `z` and `w`, through the companion identity for `θ₂θ₂`.
+whose left side is the double series $`\sum_{j,k} e^{\pi i(j^2 + k^2)\tau + 2\pi i(ju + kv)}`,
+reindexed by $`(j + k, j - k)` and split by the parity of $`j + k`. The first follows from the
+second by the half-period translations of $`z` and $`w`, through the companion identity for
+$`\theta_2\theta_2`.
 
 ## Main results
 
-* `TauCeti.jacobiTheta₂_mul_jacobiTheta₂`: Watson's product formula for `jacobiTheta₂`.
-* `TauCeti.jacobiThetaThree_mul_jacobiThetaThree`: DLMF 20.7.14.
-* `TauCeti.jacobiThetaTwo_mul_jacobiThetaTwo`: the companion identity for `θ₂θ₂`.
-* `TauCeti.jacobiThetaOne_mul_jacobiThetaOne`: DLMF 20.7.13.
+* {forward}`TauCeti.jacobiTheta₂_mul_jacobiTheta₂`: Watson's product formula for
+  {name}`jacobiTheta₂`.
+* {forward}`TauCeti.jacobiThetaThree_mul_jacobiThetaThree`: DLMF 20.7.14.
+* {forward}`TauCeti.jacobiThetaTwo_mul_jacobiThetaTwo`: the companion identity for
+  $`\theta_2\theta_2`.
+* {forward}`TauCeti.jacobiThetaOne_mul_jacobiThetaOne`: DLMF 20.7.13.
 
-The proofs are adapted from `jacobiTheta₂_mul_jacobiTheta₂`,
-`jacobiThetaThreeTau_mul_jacobiThetaThreeTau`, `jacobiThetaTwoTau_mul_jacobiThetaTwoTau` and
-`jacobiThetaOneTau_mul_jacobiThetaOneTau` in `DLMF/Theta/Identities/AdditionAndLanden.lean` of
-B. Braams' lean-DLMF (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0).
+The proofs are adapted from
+{forward (full := TauCeti.jacobiTheta₂_mul_jacobiTheta₂)}`jacobiTheta₂_mul_jacobiTheta₂`, the
+source's product lemma for $`\theta_3(\tau)`, its product lemma for $`\theta_2(\tau)` and its
+product lemma for $`\theta_1(\tau)` in the file DLMF/Theta/Identities/AdditionAndLanden.lean of B.
+Braams' lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 20.7.13–20.7.14,
-  <https://dlmf.nist.gov/20.7>.
-* D. F. Lawden, *Elliptic Functions and Applications*, Springer, 1989, (1.8.5)–(1.8.6), p. 18.
+* NIST _Digital Library of Mathematical Functions_, 20.7.13–20.7.14,
+  {url}`https://dlmf.nist.gov/20.7`.
+* D. F. Lawden, _Elliptic Functions and Applications_, Springer, 1989, (1.8.5)–(1.8.6), p. 18.
 -/
 
 public section
@@ -52,9 +59,10 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **Watson's product formula** for Mathlib's two-variable theta function `ϑ = jacobiTheta₂`:
-`ϑ(u|τ) ϑ(v|τ) = ϑ(u + v|2τ) ϑ(u − v|2τ) + e^{iπτ + 2πiu} ϑ(u + v + τ|2τ) ϑ(u − v + τ|2τ)`.
-For `τ.im ≤ 0` both sides are `0`. -/
+/-- *Watson's product formula* for Mathlib's two-variable theta function
+{forward_lean}`ϑ = jacobiTheta₂`:
+$`\vartheta(u|\tau)\,\vartheta(v|\tau) = \vartheta(u + v|2\tau)\,\vartheta(u - v|2\tau) + e^{i\pi\tau + 2\pi i u}\,\vartheta(u + v + \tau|2\tau)\,\vartheta(u - v + \tau|2\tau)`.
+For {lean}`τ.im ≤ 0` both sides are $`0`. -/
 theorem jacobiTheta₂_mul_jacobiTheta₂ (u v τ : ℂ) :
     jacobiTheta₂ u τ * jacobiTheta₂ v τ =
       jacobiTheta₂ (u + v) (2 * τ) * jacobiTheta₂ (u - v) (2 * τ) +
@@ -77,8 +85,10 @@ theorem jacobiTheta₂_mul_jacobiTheta₂ (u v τ : ℂ) :
     push_cast
     ring
 
-/-- **Watson's identity for `θ₃θ₃`** (DLMF 20.7.14): for all `z`, `w`, `τ`,
-`θ₃(z|τ) θ₃(w|τ) = θ₃(z + w|2τ) θ₃(z − w|2τ) + θ₂(z + w|2τ) θ₂(z − w|2τ)`. -/
+/-- *Watson's identity for $`\theta_3\theta_3`* (DLMF 20.7.14): for all {lean}`z`, {lean}`w`,
+{lean}`τ`,
+$`\theta_3(z|\tau) \theta_3(w|\tau) = \theta_3(z + w|2\tau) \theta_3(z - w|2\tau) + \theta_2(z + w|2\tau) \theta_2(z - w|2\tau)`.
+-/
 theorem jacobiThetaThree_mul_jacobiThetaThree (z w τ : ℂ) :
     jacobiThetaThree z τ * jacobiThetaThree w τ =
       jacobiThetaThree (z + w) (2 * τ) * jacobiThetaThree (z - w) (2 * τ) +
@@ -97,8 +107,9 @@ theorem jacobiThetaThree_mul_jacobiThetaThree (z w τ : ℂ) :
     jacobiThetaTwo_def, jacobiThetaTwo_def]
   ring
 
-/-- Watson's identity for `θ₂θ₂`:
-`θ₂(z|τ) θ₂(w|τ) = θ₃(z + w|2τ) θ₂(z − w|2τ) + θ₂(z + w|2τ) θ₃(z − w|2τ)`. -/
+/-- Watson's identity for $`\theta_2\theta_2`:
+$`\theta_2(z|\tau) \theta_2(w|\tau) = \theta_3(z + w|2\tau) \theta_2(z - w|2\tau) + \theta_2(z + w|2\tau) \theta_3(z - w|2\tau)`.
+-/
 theorem jacobiThetaTwo_mul_jacobiThetaTwo (z w τ : ℂ) :
     jacobiThetaTwo z τ * jacobiThetaTwo w τ =
       jacobiThetaThree (z + w) (2 * τ) * jacobiThetaTwo (z - w) (2 * τ) +
@@ -119,8 +130,10 @@ theorem jacobiThetaTwo_mul_jacobiThetaTwo (z w τ : ℂ) :
   field_simp at h
   linear_combination h
 
-/-- **Watson's identity for `θ₁θ₁`** (DLMF 20.7.13): for all `z`, `w`, `τ`,
-`θ₁(z|τ) θ₁(w|τ) = θ₃(z + w|2τ) θ₂(z − w|2τ) − θ₂(z + w|2τ) θ₃(z − w|2τ)`. -/
+/-- *Watson's identity for $`\theta_1\theta_1`* (DLMF 20.7.13): for all {lean}`z`, {lean}`w`,
+{lean}`τ`,
+$`\theta_1(z|\tau) \theta_1(w|\tau) = \theta_3(z + w|2\tau) \theta_2(z - w|2\tau) - \theta_2(z + w|2\tau) \theta_3(z - w|2\tau)`.
+-/
 theorem jacobiThetaOne_mul_jacobiThetaOne (z w τ : ℂ) :
     jacobiThetaOne z τ * jacobiThetaOne w τ =
       jacobiThetaThree (z + w) (2 * τ) * jacobiThetaTwo (z - w) (2 * τ) -

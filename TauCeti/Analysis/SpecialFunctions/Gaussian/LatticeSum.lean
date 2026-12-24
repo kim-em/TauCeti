@@ -11,57 +11,63 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import Mathlib.Analysis.SumIntegralComparisons
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian lattice sums
 
 This file defines the Gaussian lattice sum
-`Z(c, s) = ∑ n : ℤ, exp (-(n - c) ^ 2 / (2 * s ^ 2))`
-and develops its elementary theory for a centre `c : ℝ` and a nonzero width `s : ℝ`.
+$`Z(c, s) = \sum_{n \in \mathbb{Z}} \exp(-(n - c)^2 / (2 s^2))` and develops its elementary theory
+for a centre $`c : \mathbb{R}` and a nonzero width $`s : \mathbb{R}`.
 
-The sum `Z(c, s)` is the normalizing constant of the discrete Gaussian law on `ℤ` with centre `c`
-and width `s`, whose masses are `exp (-(n - c) ^ 2 / (2 * s ^ 2)) / Z(c, s)`. The moments of that
-law are polynomially weighted lattice sums, and are obtained by differentiating `Z(c, s)` in the
-centre `c`.
+The sum $`Z(c, s)` is the normalizing constant of the discrete Gaussian law on $`\mathbb{Z}` with
+centre $`c` and width $`s`, whose masses are $`\exp (-(n - c)^2 / (2 \cdot s^2)) / Z(c, s)`. The
+moments of that law are polynomially weighted lattice sums, and are obtained by differentiating
+$`Z(c, s)` in the centre $`c`.
 
 ## Main declarations
 
-* `Real.gaussianLatticeSum` — the Gaussian lattice sum `Z(c, s)`.
-* `Real.hasSumUniformlyOn_gaussianLatticeSum` and
-  `Real.hasSumLocallyUniformly_gaussianLatticeSum` — uniform convergence of the direct series on
-  bounded sets of centres, and locally uniform convergence.
-* `Real.hasSum_gaussianLatticeSum` and `Real.gaussianLatticeSum_pos` — convergence and positivity
-  for `s ≠ 0`; `Real.gaussianLatticeSum_zero_right` records the totalized value `0` at `s = 0`.
-* `Real.gaussianLatticeSum_zero_left_le` — the upper bound `Z(0, s) ≤ 1 + √(2π) |s|`; in the form
-  `Real.sum_exp_neg_mul_int_sq_le`, every finite sum of the weights `exp (-t n²)`, `t > 0`, is at
-  most `1 + √(π / t)`.
-* `Real.summable_pow_mul_exp_neg_sub_sq` — convergence of the lattice sums with polynomial weights;
-  `Real.summable_abs_pow_mul_exp_neg_sub_sq_div` is the absolute version for any positive
-  denominator, as used for domination arguments.
-* `Real.summable_exp_neg_mul_sq_sub_mul_abs` — summability of the shifted Gaussian
-  `exp(−π(c (k + a)² − 2S|k + a|))` over `ℤ` for `c > 0`, as used for theta series with real
-  characteristics.
-* `Real.gaussianLatticeSum_add_intCast`, `Real.gaussianLatticeSum_periodic`,
-  `Real.gaussianLatticeSum_neg_left` and `Real.gaussianLatticeSum_intCast_sub` — invariance under
-  integer translations and reflections of the centre.
-* `Real.gaussianLatticeSum_eq_jacobiTheta₂` — the expression
-  `Z(c, s) = exp (-c ^ 2 / (2 * s ^ 2)) * Re (θ(-i c / (2π s ^ 2), i / (2π s ^ 2)))`
-  through Mathlib's two-variable Jacobi theta function `jacobiTheta₂`.
-* `Real.hasDerivAt_tsum_pow_mul_exp_neg_sub_sq` and `Real.hasDerivAt_gaussianLatticeSum` —
-  termwise differentiation in the centre of the lattice sums with weight `n ^ k`.
-* `Real.contDiff_gaussianLatticeSum` — analyticity in the centre, including width zero.
-* `Real.contDiffAt_gaussianLatticeSum` and `Real.contDiffOn_gaussianLatticeSum` — joint real
-  analyticity in the centre and width on `s ≠ 0`, so mixed parameter derivatives exist to every
-  order.
-* `Real.continuousAt_gaussianLatticeSum` and `Real.measurable_gaussianLatticeSum` — joint
-  continuity on `s ≠ 0` and joint measurability.
+* {forward}`Real.gaussianLatticeSum` — the Gaussian lattice sum $`Z(c, s)`.
+* {forward}`Real.hasSumUniformlyOn_gaussianLatticeSum` and
+  {forward}`Real.hasSumLocallyUniformly_gaussianLatticeSum` — uniform convergence of the direct
+  series on bounded sets of centres, and locally uniform convergence.
+* {forward}`Real.hasSum_gaussianLatticeSum` and {forward}`Real.gaussianLatticeSum_pos` — convergence
+  and positivity for $`s \ne 0`; {forward}`Real.gaussianLatticeSum_zero_right` records the totalized
+  value $`0` at $`s = 0`.
+* {forward}`Real.gaussianLatticeSum_zero_left_le` — the upper bound
+  $`Z(0, s) \le 1 + \sqrt{2\pi} |s|`; in the form {forward}`Real.sum_exp_neg_mul_int_sq_le`, every
+  finite sum of the weights $`\exp(-t(n^2))`, $`t > 0`, is at most $`1 + \sqrt{\pi / t}`.
+* {forward}`Real.summable_pow_mul_exp_neg_sub_sq` — convergence of the lattice sums with polynomial
+  weights; {forward}`Real.summable_abs_pow_mul_exp_neg_sub_sq_div` is the absolute version for any
+  positive denominator, as used for domination arguments.
+* {forward}`Real.summable_exp_neg_mul_sq_sub_mul_abs` — summability of the shifted Gaussian
+  $`\exp(-\pi(c (k + a)^2 - 2S|k + a|))` over $`\mathbb{Z}` for $`c > 0`, as used for theta series
+  with real characteristics.
+* {forward}`Real.gaussianLatticeSum_add_intCast`, {forward}`Real.gaussianLatticeSum_periodic`,
+  {forward}`Real.gaussianLatticeSum_neg_left` and {forward}`Real.gaussianLatticeSum_intCast_sub` —
+  invariance under integer translations and reflections of the centre.
+* {forward}`Real.gaussianLatticeSum_eq_jacobiTheta₂` — the expression
+  $`Z(c, s) = \exp(-c^2 / (2 s^2)) \operatorname{Re}(\theta(-i c / (2\pi s^2), i / (2\pi s^2)))`
+  through Mathlib's two-variable Jacobi theta function {name}`jacobiTheta₂`.
+* {forward}`Real.hasDerivAt_tsum_pow_mul_exp_neg_sub_sq` and
+  {forward}`Real.hasDerivAt_gaussianLatticeSum` — termwise differentiation in the centre of the
+  lattice sums with weight $`n^k`.
+* {forward}`Real.contDiff_gaussianLatticeSum` — analyticity in the centre, including width zero.
+* {forward}`Real.contDiffAt_gaussianLatticeSum` and {forward}`Real.contDiffOn_gaussianLatticeSum` —
+  joint real analyticity in the centre and width on $`s \ne 0`, so mixed parameter derivatives exist
+  to every order.
+* {forward}`Real.continuousAt_gaussianLatticeSum` and {forward}`Real.measurable_gaussianLatticeSum`
+  — joint continuity on $`s \ne 0` and joint measurability.
 
-`Real.summable_exp_neg_mul_sq_sub_mul_abs` is adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), `DLMF/RiemannTheta/Basic/Convergence.lean`.
+{forward}`Real.summable_exp_neg_mul_sq_sub_mul_abs` is adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0),
+the file DLMF/RiemannTheta/Basic/Convergence.lean.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   2020, arXiv:2004.00010.
 -/
 
@@ -74,11 +80,11 @@ open scoped Topology
 
 namespace Real
 
-/-- The **Gaussian lattice sum** `Z(c, s) = ∑ n : ℤ, exp (-(n - c) ^ 2 / (2 * s ^ 2))` with centre
-`c` and width `s`.
+/-- The *Gaussian lattice sum* $`Z(c, s) = \sum_{n \in \mathbb{Z}} \exp(-(n - c)^2 / (2 s^2))` with
+centre {lean}`c` and width {lean}`s`.
 
-The series converges exactly when `s ≠ 0`; at `s = 0` every term is `1`, so the totalized sum is
-`0` (see `Real.gaussianLatticeSum_zero_right`). -/
+The series converges exactly when $`s \ne 0`; at $`s = 0` every term is $`1`, so the totalized sum
+is $`0` (see {forward}`Real.gaussianLatticeSum_zero_right`). -/
 def gaussianLatticeSum (c s : ℝ) : ℝ :=
   ∑' n : ℤ, rexp (-((n : ℝ) - c) ^ 2 / (2 * s ^ 2))
 
@@ -87,7 +93,7 @@ theorem gaussianLatticeSum_def (c s : ℝ) :
   (rfl)
 
 /-- Gaussian lattice sums with absolute polynomial weights converge, by comparison with the
-bound used for the terms of `jacobiTheta₂`. -/
+bound used for the terms of {name}`jacobiTheta₂`. -/
 theorem summable_abs_pow_mul_exp_neg_sub_sq_div (k : ℕ) (c : ℝ) {b : ℝ} (hb : 0 < b) :
     Summable fun n : ℤ => |(n : ℝ)| ^ k * rexp (-((n : ℝ) - c) ^ 2 / b) := by
   have hT : 0 < (1 / b) / π := div_pos (one_div_pos.2 hb) pi_pos
@@ -101,9 +107,9 @@ theorem summable_abs_pow_mul_exp_neg_sub_sq_div (k : ℕ) (c : ℝ) {b : ℝ} (h
   field_simp
   nlinarith [sq_nonneg c, one_div_pos.2 hb]
 
-/-- The shifted Gaussian `k ↦ exp(−π(c (k + a)² − 2S|k + a|))` is summable over `ℤ` for every
-`c > 0` and every real `S`: completing the square on each sign of `k + a` bounds it by a constant
-times the sum of two Gaussians centred at `−a ± S / c`. -/
+/-- The shifted Gaussian $`k \mapsto \exp(-\pi(c (k + a)^2 - 2S|k + a|))` is summable over
+$`\mathbb{Z}` for every $`c > 0` and every real {lean}`S`: completing the square on each sign of
+$`k + a` bounds it by a constant times the sum of two Gaussians centred at $`-a \pm S / c`. -/
 theorem summable_exp_neg_mul_sq_sub_mul_abs {c : ℝ} (hc : 0 < c) (S a : ℝ) :
     Summable fun k : ℤ ↦ Real.exp (-π * (c * ((k : ℝ) + a) ^ 2 - 2 * S * |(k : ℝ) + a|)) := by
   have hb : 0 < (π * c)⁻¹ := inv_pos.2 (mul_pos Real.pi_pos hc)
@@ -127,19 +133,20 @@ theorem summable_exp_neg_mul_sq_sub_mul_abs {c : ℝ} (hc : 0 < c) (S a : ℝ) :
     gcongr
     exact le_add_of_nonneg_left (Real.exp_pos _).le
 
-/-- Gaussian lattice sums with polynomial weights `n ^ k` converge for every nonzero width. -/
+/-- Gaussian lattice sums with polynomial weights $`n^k` converge for every nonzero width. -/
 theorem summable_pow_mul_exp_neg_sub_sq (k : ℕ) (c : ℝ) {s : ℝ} (hs : s ≠ 0) :
     Summable fun n : ℤ => (n : ℝ) ^ k * rexp (-((n : ℝ) - c) ^ 2 / (2 * s ^ 2)) :=
   (summable_abs_pow_mul_exp_neg_sub_sq_div k c
     (mul_pos two_pos (sq_pos_of_ne_zero hs))).of_norm_bounded fun n => by
     rw [norm_mul, norm_pow, norm_eq_abs, norm_of_nonneg (exp_nonneg _)]
 
-/-- For a nonzero width, the Gaussian lattice series converges to `gaussianLatticeSum c s`. -/
+/-- For a nonzero width, the Gaussian lattice series converges to {lean}`gaussianLatticeSum c s`. -/
 theorem hasSum_gaussianLatticeSum (c : ℝ) {s : ℝ} (hs : s ≠ 0) :
     HasSum (fun n : ℤ => rexp (-((n : ℝ) - c) ^ 2 / (2 * s ^ 2))) (gaussianLatticeSum c s) := by
   simpa [gaussianLatticeSum_def] using (summable_pow_mul_exp_neg_sub_sq 0 c hs).hasSum
 
-/-- A wider Gaussian bounds lattice terms uniformly over centres within distance `R` of `c`. -/
+/-- A wider Gaussian bounds lattice terms uniformly over centres within distance {lean}`R` of
+{lean}`c`. -/
 private theorem exp_neg_sub_sq_le (n : ℤ) {c s x R : ℝ} (hs : s ≠ 0)
     (hx : |x - c| ≤ R) :
     rexp (-((n : ℝ) - x) ^ 2 / (2 * s ^ 2)) ≤
@@ -187,7 +194,8 @@ theorem hasSumLocallyUniformly_gaussianLatticeSum {s : ℝ} (hs : s ≠ 0) :
   exact hasSumLocallyUniformly_of_forall_compact fun _ hK =>
     hasSumUniformlyOn_gaussianLatticeSum hs hK.isBounded
 
-/-- At width zero every term of the Gaussian lattice series is `1`, so the totalized sum is `0`. -/
+/-- At width zero every term of the Gaussian lattice series is $`1`, so the totalized sum is $`0`.
+-/
 @[simp]
 theorem gaussianLatticeSum_zero_right (c : ℝ) : gaussianLatticeSum c 0 = 0 := by
   simp [gaussianLatticeSum_def]
@@ -197,7 +205,7 @@ theorem gaussianLatticeSum_pos (c : ℝ) {s : ℝ} (hs : s ≠ 0) : 0 < gaussian
   (hasSum_gaussianLatticeSum c hs).summable.tsum_pos (fun _ => (exp_pos _).le) 0 (exp_pos _)
 
 /-- The centred Gaussian lattice sum exceeds its zero term by at most the Gaussian integral:
-`Z(0, s) ≤ 1 + √(2π) |s|`. -/
+$`Z(0, s) \le 1 + \sqrt{2\pi} |s|`. -/
 theorem gaussianLatticeSum_zero_left_le (s : ℝ) :
     gaussianLatticeSum 0 s ≤ 1 + √(2 * π) * |s| := by
   rcases eq_or_ne s 0 with rfl | hs
@@ -229,8 +237,8 @@ theorem gaussianLatticeSum_zero_left_le (s : ℝ) :
   rw [two_nsmul, zero_pow two_ne_zero, mul_zero, exp_zero]
   linarith
 
-/-- For `t > 0`, every finite sum of the Gaussian weights `exp (-t n²)` over integers `n` is at most
-`1 + √(π / t)`. -/
+/-- For $`t > 0`, every finite sum of the Gaussian weights $`\exp(-t(n^2))` over integers $`n` is at
+most $`1 + \sqrt{\pi / t}`. -/
 theorem sum_exp_neg_mul_int_sq_le {t : ℝ} (ht : 0 < t) (s : Finset ℤ) :
     ∑ n ∈ s, rexp (-t * (n : ℝ) ^ 2) ≤ 1 + √(π / t) := by
   -- These are the terms of the centred lattice sum of width `σ = √(1 / (2t))`.
@@ -268,7 +276,7 @@ theorem gaussianLatticeSum_add_intCast (c : ℝ) (k : ℤ) (s : ℝ) :
   simp only [Equiv.coe_addRight, Int.cast_add]
   ring
 
-/-- The Gaussian lattice sum is `1`-periodic in the centre. -/
+/-- The Gaussian lattice sum is $`1`-periodic in the centre. -/
 theorem gaussianLatticeSum_periodic (s : ℝ) :
     Function.Periodic (fun c => gaussianLatticeSum c s) 1 := fun c => by
   simpa using gaussianLatticeSum_add_intCast c 1 s
@@ -282,15 +290,15 @@ theorem gaussianLatticeSum_neg_left (c s : ℝ) :
   simp only [Equiv.neg_apply, Int.cast_neg]
   ring
 
-/-- The Gaussian lattice sum is invariant under the reflection `c ↦ k - c` for every integer
-`k`. -/
+/-- The Gaussian lattice sum is invariant under the reflection $`c \mapsto k - c` for every integer
+{lean}`k`. -/
 @[simp]
 theorem gaussianLatticeSum_intCast_sub (k : ℤ) (c s : ℝ) :
     gaussianLatticeSum (k - c) s = gaussianLatticeSum c s := by
   rw [sub_eq_neg_add, gaussianLatticeSum_add_intCast, gaussianLatticeSum_neg_left]
 
-/-- The terms of `jacobiTheta₂` at `z = -i c / (2π s ^ 2)` and `τ = i / (2π s ^ 2)` are the
-terms of the Gaussian lattice series, rescaled by `exp (c ^ 2 / (2 * s ^ 2))`. -/
+/-- The terms of {name}`jacobiTheta₂` at $`z = -i c / (2\pi s^2)` and $`\tau = i / (2\pi s^2)` are
+the terms of the Gaussian lattice series, rescaled by {lean}`exp (c ^ 2 / (2 * s ^ 2))`. -/
 private theorem jacobiTheta₂_term_eq (n : ℤ) (c : ℝ) {s : ℝ} (hs : s ≠ 0) :
     jacobiTheta₂_term n (-I * c / (2 * π * s ^ 2)) (I / (2 * π * s ^ 2)) =
       ((rexp (c ^ 2 / (2 * s ^ 2)) * rexp (-((n : ℝ) - c) ^ 2 / (2 * s ^ 2)) : ℝ) : ℂ) := by
@@ -304,11 +312,11 @@ private theorem jacobiTheta₂_term_eq (n : ℤ) (c : ℝ) {s : ℝ} (hs : s ≠
   rw [I_sq]
   ring
 
-/-- **Theta-function expression of the Gaussian lattice sum**:
-`Z(c, s) = exp (-c ^ 2 / (2 * s ^ 2)) * Re (θ(-i c / (2π s ^ 2), i / (2π s ^ 2)))`, where `θ` is
-Mathlib's two-variable Jacobi theta function `jacobiTheta₂`.
+/-- *Theta-function expression of the Gaussian lattice sum*:
+$`Z(c, s) = \exp(-c^2 / (2 s^2)) \operatorname{Re}(\theta(-i c / (2\pi s^2), i / (2\pi s^2)))`,
+where $`\theta` is Mathlib's two-variable Jacobi theta function {name}`jacobiTheta₂`.
 
-At `s = 0` both sides vanish. -/
+At $`s = 0` both sides vanish. -/
 theorem gaussianLatticeSum_eq_jacobiTheta₂ (c s : ℝ) :
     gaussianLatticeSum c s = rexp (-c ^ 2 / (2 * s ^ 2)) *
       (jacobiTheta₂ (-I * c / (2 * π * s ^ 2)) (I / (2 * π * s ^ 2))).re := by
@@ -321,7 +329,8 @@ theorem gaussianLatticeSum_eq_jacobiTheta₂ (c s : ℝ) :
   rw [hθ, ofReal_re, ← mul_assoc, ← exp_add]
   simp [neg_div]
 
-/-- The derivative in the centre of a single term `n ^ k * exp (-(n - x) ^ 2 / (2 * s ^ 2))`. -/
+/-- The derivative in the centre of a single term {lean}`n ^ k * exp (-(n - x) ^ 2 / (2 * s ^ 2))`.
+-/
 private theorem hasDerivAt_pow_mul_exp_neg_sub_sq (k : ℕ) (n : ℤ) {s : ℝ} (hs : s ≠ 0) (x : ℝ) :
     HasDerivAt (fun y => (n : ℝ) ^ k * rexp (-((n : ℝ) - y) ^ 2 / (2 * s ^ 2)))
       ((n : ℝ) ^ k * (((n : ℝ) - x) / s ^ 2 * rexp (-((n : ℝ) - x) ^ 2 / (2 * s ^ 2)))) x := by
@@ -331,7 +340,7 @@ private theorem hasDerivAt_pow_mul_exp_neg_sub_sq (k : ℕ) (n : ℤ) {s : ℝ} 
   field_simp
   ring
 
-/-- Near `c`, the termwise derivatives of the weighted lattice series are dominated by a
+/-- Near {lean}`c`, the termwise derivatives of the weighted lattice series are dominated by a
 summable sequence independent of the point. -/
 private theorem norm_deriv_pow_mul_exp_neg_sub_sq_le (k : ℕ) (n : ℤ) {c s x : ℝ} (hs : s ≠ 0)
     (hx : x ∈ Ioo (c - 1) (c + 1)) :
@@ -354,10 +363,11 @@ private theorem norm_deriv_pow_mul_exp_neg_sub_sq_le (k : ℕ) (n : ℤ) {c s x 
           (rexp (1 / (2 * s ^ 2)) * rexp (-((n : ℝ) - c) ^ 2 / (4 * s ^ 2)))) := by gcongr
     _ = _ := by ring
 
-/-- **Termwise differentiation of weighted Gaussian lattice sums**: for every natural weight
-exponent `k` and every width `s`, the derivative in the centre of
-`x ↦ ∑ n : ℤ, n ^ k * exp (-(n - x) ^ 2 / (2 * s ^ 2))` is the sum of the termwise derivatives. At
-width zero the function is constant and every termwise derivative is `0`. -/
+/-- *Termwise differentiation of weighted Gaussian lattice sums*: for every natural weight exponent
+{lean}`k` and every width {lean}`s`, the derivative in the centre of
+{lean}`fun x : ℝ => ∑' n : ℤ, (n : ℝ) ^ k * Real.exp (-((n : ℝ) - x) ^ 2 / (2 * s ^ 2))` is the sum
+of the termwise derivatives. At width zero the function is constant and every termwise derivative is
+$`0`. -/
 theorem hasDerivAt_tsum_pow_mul_exp_neg_sub_sq (k : ℕ) (c : ℝ) (s : ℝ) :
     HasDerivAt (fun x => ∑' n : ℤ, (n : ℝ) ^ k * rexp (-((n : ℝ) - x) ^ 2 / (2 * s ^ 2)))
       (∑' n : ℤ, (n : ℝ) ^ k * (((n : ℝ) - c) / s ^ 2 *
@@ -403,7 +413,7 @@ theorem contDiff_gaussianLatticeSum (s : ℝ) {n : WithTop ℕ∞} :
     (reCLM.contDiff.comp (hθ.comp hz))
 
 /-- The Gaussian lattice sum is jointly smooth in its centre and width at every nonzero width.
-The order may also be `ω`, giving joint real analyticity. -/
+The order may also be $`\omega`, giving joint real analyticity. -/
 theorem contDiffAt_gaussianLatticeSum (c : ℝ) {s : ℝ} (hs : s ≠ 0) {n : WithTop ℕ∞} :
     ContDiffAt ℝ n (fun p : ℝ × ℝ => gaussianLatticeSum p.1 p.2) (c, s) := by
   simp_rw [gaussianLatticeSum_eq_jacobiTheta₂]

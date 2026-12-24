@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 public import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chu–Vandermonde identity
 
-For `n : ℕ`, the terminating Gauss hypergeometric series at `z = 1` is
+For $`n : \mathbb{N}`, the terminating Gauss hypergeometric series at $`z = 1` is
 
-`₂F₁(−n, b; c; 1) = (c − b)ₙ / (c)ₙ`  (DLMF 15.4.24),
+$`{}_2F_1(-n, b; c; 1) = (c - b)_n / (c)_n`  (DLMF 15.4.24),
 
-whenever `(c)ₙ ≠ 0`. This is the case `a = −n` of Gauss's summation theorem; here it is proved
+whenever $`(c)_n \ne 0`. This is the case $`a = -n` of Gauss's summation theorem; here it is proved
 directly, over any topological field of characteristic zero, from the finite-sum form
-`TauCeti.ordinaryHypergeometric_neg_nat_eq_sum` and the Pochhammer form of Chu–Vandermonde
-`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer`.
+{name}`TauCeti.ordinaryHypergeometric_neg_nat_eq_sum` and the Pochhammer form of Chu–Vandermonde
+{name}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer`.
 
 ## Main results
 
-* `TauCeti.ordinaryHypergeometric_neg_nat_one`: DLMF 15.4.24.
+* {forward}`TauCeti.ordinaryHypergeometric_neg_nat_one`: DLMF 15.4.24.
 
 ## Implementation notes
 
-The hypothesis is `(c)ₙ ≠ 0`, which allows `c = −m` with `m ≥ n`; then `(c)ₖ ≠ 0` for `k ≤ n`
-and the series stops before Mathlib's junk inverse `0⁻¹` is reached.
+The hypothesis is $`(c)_n \ne 0`, which allows $`c = -m` with $`m \ge n`; then $`(c)_k \ne 0` for
+$`k \le n` and the series stops before Mathlib's junk inverse $`0^{-1}` is reached.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 15.4.24, <https://dlmf.nist.gov/15.4.E24>.
+* NIST Digital Library of Mathematical Functions, 15.4.24, {url}`https://dlmf.nist.gov/15.4.E24`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Hypergeometric/EulerIntegral.lean` and `DLMF/Hypergeometric/Basic/GaussSeries.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+files
+[DLMF/Hypergeometric/EulerIntegral.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Hypergeometric/EulerIntegral.lean)
+and
+[DLMF/Hypergeometric/Basic/GaussSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Hypergeometric/Basic/GaussSeries.lean).
 -/
 
 public section
@@ -46,7 +52,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K] [CharZero K] [TopologicalSpace K] [IsTopologicalRing K]
 
-/-- **Chu–Vandermonde** (DLMF 15.4.24): `₂F₁(−n, b; c; 1) = (c − b)ₙ / (c)ₙ` when `(c)ₙ ≠ 0`. -/
+/-- *Chu–Vandermonde* (DLMF 15.4.24): $`{}_2F_1(-n, b; c; 1) = (c - b)_n / (c)_n` when
+$`(c)_n \ne 0`. -/
 theorem ordinaryHypergeometric_neg_nat_one (n : ℕ) (b : K) {c : K}
     (hc : (ascPochhammer K n).eval c ≠ 0) :
     ordinaryHypergeometric (-n : K) b c (1 : K) =

@@ -18,48 +18,51 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Japanese bracket in `Lᵖ` and the `L¹` bound by a weighted `L²` norm
+# The Japanese bracket in $`L^p` and the $`L^1` bound by a weighted $`L^2` norm
 
-Let `V` be a finite-dimensional real normed space of dimension `d`. For `2s > d` the negative
-power `(1 + ‖x‖ ^ 2) ^ (-s / 2)` of the Japanese bracket is square integrable for every additive
-Haar measure (`TauCeti.memLp_rpow_neg_one_add_norm_sq`), since its square is the integrable
-function `(1 + ‖x‖ ^ 2) ^ (-2s / 2)` (`integrable_rpow_neg_one_add_norm_sq`). More generally, on a
-nontrivial space and for `0 < p < ∞`, the power lies in `Lᵖ` exactly when `d < p s`
-(`TauCeti.memLp_rpow_neg_one_add_norm_sq_iff`), and so does every function dominated by a
-multiple of it (`TauCeti.memLp_of_norm_le_mul_rpow_neg_one_add_norm_sq`); in particular, the
-`k`-th derivative of `(1 + ‖x‖ ^ 2) ^ r` lies in `Lᵖ` once `d < p (k - 2r)`
-(`TauCeti.memLp_iteratedFDeriv_one_add_norm_sq_rpow`). A
-function of polynomial growth `C (1 + ‖x‖) ^ k` becomes square integrable after multiplication by
-`(1 + ‖x‖ ^ 2) ^ (s / 2)` once `d < -2 (s + k)`
-(`TauCeti.memLp_two_one_add_norm_sq_rpow_smul_of_norm_le`), and rescaled weights
-`(1 + c * ‖x‖ ^ 2) ^ (-r / 2)` are integrable whenever `0 < c` and `d < r`
-(`TauCeti.integrable_rpow_neg_one_add_mul_norm_sq`). For every `s`, the
-Cauchy–Schwarz inequality gives
+Let $`V` be a finite-dimensional real normed space of dimension $`d`. For $`2s > d` the negative
+power $`(1 + \|x\|^2)^{-s / 2}` of the Japanese bracket is square integrable for every additive Haar
+measure ({forward}`TauCeti.memLp_rpow_neg_one_add_norm_sq`), since its square is the integrable
+function $`(1 + \|x\|^2)^{-2s / 2}` ({name}`integrable_rpow_neg_one_add_norm_sq`). More generally,
+on a nontrivial space and for $`0 < p < \infty`, the power lies in $`L^p` exactly when $`d < p s`
+({forward}`TauCeti.memLp_rpow_neg_one_add_norm_sq_iff`), and so does every function dominated by a
+multiple of it ({forward}`TauCeti.memLp_of_norm_le_mul_rpow_neg_one_add_norm_sq`); in particular,
+the $`k`-th derivative of $`(1 + \|x\|^2)^r` lies in $`L^p` once $`d < p(k - 2r)`
+({forward}`TauCeti.memLp_iteratedFDeriv_one_add_norm_sq_rpow`). A function of polynomial growth
+$`C (1 + \|x\|)^k` becomes square integrable after multiplication by $`(1 + \|x\|^2)^{s / 2}` once
+$`d < -2 (s + k)` ({forward}`TauCeti.memLp_two_one_add_norm_sq_rpow_smul_of_norm_le`), and rescaled
+weights $`(1 + c \cdot \|x\|^2)^{-r / 2}` are integrable whenever $`0 < c` and $`d < r`
+({forward}`TauCeti.integrable_rpow_neg_one_add_mul_norm_sq`). For every $`s`, the Cauchy–Schwarz
+inequality gives
 
-`‖v‖₁ ≤ ‖(1 + ‖·‖ ^ 2) ^ (-s / 2)‖₂ ‖(1 + ‖·‖ ^ 2) ^ (s / 2) v‖₂`
+$`\|v\|_1 \le \|(1 + \|\cdot\|^2)^{-s / 2}\|_2 \, \|(1 + \|\cdot\|^2)^{s / 2} v\|_2`
 
-(`TauCeti.eLpNorm_one_le_eLpNorm_rpow_neg_one_add_norm_sq_mul_eLpNorm_one_add_norm_sq_rpow_smul`),
-and on the line, with the weight centred at any point `c`, its lower-integral form
-`(∫⁻ ‖g‖ₑ)² ≤ (∫⁻ σ, (1 + σ ^ 2) ^ (-b)) * ∫⁻ τ, (1 + (τ - c) ^ 2) ^ b ‖g τ‖ₑ ²`
-(`TauCeti.sq_lintegral_enorm_le_lintegral_one_add_sq_rpow_neg_mul_lintegral`).
-Together these bound the `L¹` norm of a function by a weighted `L²` norm when `2s > d`. Applied
-to the Fourier transform of a function in the Bessel-potential space `H^s`, whose `H^s` norm is
-the weighted `L²` norm of its Fourier transform, this is the estimate behind the Sobolev embedding
-`H^s ⊆ C₀` and the algebra property of `H^s` for `s > d / 2`.
+({forward}`TauCeti.eLpNorm_one_le_eLpNorm_rpow_neg_one_add_norm_sq_mul_eLpNorm_one_add_norm_sq_rpow_smul`),
+and on the line, with the weight centred at any point $`c`, its lower-integral form
+$`\left(\int^- \|g\|_e\right)^2 \le \left(\int^- (1 + \sigma^2)^{-b} \, d\sigma\right) \cdot \int^- (1 + (\tau - c)^2)^b \|g(\tau)\|_e^2 \, d\tau`
+({forward}`TauCeti.sq_lintegral_enorm_le_lintegral_one_add_sq_rpow_neg_mul_lintegral`). Together
+these bound the $`L^1` norm of a function by a weighted $`L^2` norm when $`2s > d`. Applied to the
+Fourier transform of a function in the Bessel-potential space $`H^s`, whose $`H^s` norm is the
+weighted $`L^2` norm of its Fourier transform, this is the estimate behind the Sobolev embedding
+$`H^s \subseteq C_0` and the algebra property of $`H^s` for $`s > d / 2`.
 
-For the weights `(‖x‖ + c) ^ (-s)` with `c > 0`, which dominate kernels with the parabolic decay
-`(‖x‖ + √t) ^ (-s)`, dilation by `c` gives the scaling laws
-`∫ (‖x‖ + c) ^ (-s) dx = c ^ (d - s) ∫ (‖x‖ + 1) ^ (-s) dx`
-(`TauCeti.integral_rpow_neg_norm_add`) and
-`‖(‖·‖ + c) ^ (-s)‖_r = c ^ (d/r - s) ‖(‖·‖ + 1) ^ (-s)‖_r`
-(`TauCeti.eLpNorm_rpow_neg_norm_add`), and for `s > d` these `Lʳ` norms are bounded by
-`M c ^ (d/r - s)` uniformly in `1 ≤ r ≤ ∞` (`TauCeti.exists_eLpNorm_rpow_neg_norm_add_le`).
+For the weights $`(\|x\| + c)^{-s}` with $`c > 0`, which dominate kernels with the parabolic decay
+$`(\|x\| + \sqrt{t})^{-s}`, dilation by $`c` gives the scaling laws
+$`\int (\|x\| + c)^{-s} \, dx = c^{d - s} \int (\|x\| + 1)^{-s} \, dx`
+({forward}`TauCeti.integral_rpow_neg_norm_add`) and
+$`\|(\|\cdot\| + c)^{-s}\|_r = c^{d/r - s} \|(\|\cdot\| + 1)^{-s}\|_r`
+({forward}`TauCeti.eLpNorm_rpow_neg_norm_add`), and for $`s > d` these $`L^r` norms are bounded by
+$`M c^{d/r - s}` uniformly in $`1 \le r \le \infty`
+({forward}`TauCeti.exists_eLpNorm_rpow_neg_norm_add_le`).
 
 ## References
 
-* G. B. Folland, *Real Analysis*, 2nd ed., §9.3.
+* G. B. Folland, _Real Analysis_, 2nd ed., §9.3.
 -/
 
 public section
@@ -72,7 +75,7 @@ namespace TauCeti
 variable {V F : Type*} [NormedAddCommGroup V] [MeasurableSpace V]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- For `2s > dim V` the function `(1 + ‖x‖ ^ 2) ^ (-s / 2)` is square integrable. -/
+/-- For $`2s > \dim V` the function $`(1 + \|x\|^2)^{-s / 2}` is square integrable. -/
 theorem memLp_rpow_neg_one_add_norm_sq [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V]
     (μ : Measure V) [μ.IsAddHaarMeasure] {s : ℝ} (hs : (finrank ℝ V : ℝ) < 2 * s) :
     MemLp (fun x : V => (1 + ‖x‖ ^ 2) ^ (-s / 2)) 2 μ := by
@@ -89,9 +92,9 @@ theorem memLp_rpow_neg_one_add_norm_sq [NormedSpace ℝ V] [FiniteDimensional �
     ENNReal.ofReal_rpow_of_nonneg (by positivity) (by norm_num), ← Real.rpow_mul hpos.le]
   ring_nf
 
-/-- **Exact `Lᵖ` integrability of the Japanese bracket.** On a nontrivial finite-dimensional real
-normed space of dimension `d`, for `0 < p < ∞`, `x ↦ (1 + ‖x‖ ^ 2) ^ (-s / 2)` lies in `Lᵖ` of an
-additive Haar measure exactly when `d < p s`. -/
+/-- *Exact $`L^p` integrability of the Japanese bracket.* On a nontrivial finite-dimensional real
+normed space of dimension $`d`, for $`0 < p < \infty`, $`x \mapsto (1 + \|x\|^2)^{-s / 2}` lies in
+$`L^p` of an additive Haar measure exactly when $`d < p s`. -/
 theorem memLp_rpow_neg_one_add_norm_sq_iff [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [BorelSpace V] [Nontrivial V] (μ : Measure V) [μ.IsAddHaarMeasure] (s : ℝ) {p : ℝ≥0∞}
     (hp0 : p ≠ 0) (hp : p ≠ ∞) :
@@ -107,9 +110,9 @@ theorem memLp_rpow_neg_one_add_norm_sq_iff [NormedSpace ℝ V] [FiniteDimensiona
   ring_nf
 
 omit [NormedSpace ℝ F] in
-/-- A function dominated by a multiple of `(1 + ‖x‖ ^ 2) ^ (-s / 2)` lies in `Lᵖ` for every
-additive Haar measure when `d < p s`, where `d` is the dimension of `V`; this forces
-`0 < p < ∞`. -/
+/-- A function dominated by a multiple of $`(1 + \|x\|^2)^{-s / 2}` lies in $`L^p` for every
+additive Haar measure when $`d < p s`, where $`d` is the dimension of {lean}`V`; this forces
+$`0 < p < \infty`. -/
 theorem memLp_of_norm_le_mul_rpow_neg_one_add_norm_sq [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [BorelSpace V] [Nontrivial V] {μ : Measure V} [μ.IsAddHaarMeasure] {s : ℝ} {p : ℝ≥0∞}
     (hps : (finrank ℝ V : ℝ) < p.toReal * s) {G : V → F}
@@ -122,9 +125,9 @@ theorem memLp_of_norm_le_mul_rpow_neg_one_add_norm_sq [NormedSpace ℝ V] [Finit
     (Filter.Eventually.of_forall fun x ↦
       (hle x).trans_eq (by rw [Real.norm_of_nonneg (by positivity)]))
 
-/-- The `k`-th derivative of `(1 + ‖x‖ ^ 2) ^ r` lies in `Lᵖ` for every additive Haar measure when
-`d < p (k - 2r)`, where `d` is the dimension of `V`: it is dominated by a multiple of
-`(1 + ‖x‖ ^ 2) ^ (r - k / 2)`. -/
+/-- The {lean}`k`-th derivative of $`(1 + \|x\|^2)^r` lies in $`L^p` for every additive Haar measure
+when $`d < p(k - 2r)`, where $`d` is the dimension of {lean}`V`: it is dominated by a multiple of
+$`(1 + \|x\|^2)^{r - k / 2}`. -/
 theorem memLp_iteratedFDeriv_one_add_norm_sq_rpow [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [BorelSpace V] [Nontrivial V] (μ : Measure V) [μ.IsAddHaarMeasure] (r : ℝ) (k : ℕ)
     {p : ℝ≥0∞} (hpk : (finrank ℝ V : ℝ) < p.toReal * (k - 2 * r)) :
@@ -136,10 +139,10 @@ theorem memLp_iteratedFDeriv_one_add_norm_sq_rpow [InnerProductSpace ℝ V] [Fin
   congr 2
   ring
 
-/-- **A negative Japanese bracket weight makes polynomial growth square integrable.** If
-`‖f x‖ ≤ C (1 + ‖x‖) ^ k` almost everywhere, then `x ↦ (1 + ‖x‖ ^ 2) ^ (s / 2) • f x` is square
-integrable for every additive Haar measure on a finite-dimensional real normed space of dimension
-`d < -2 (s + k)`. -/
+/-- *A negative Japanese bracket weight makes polynomial growth square integrable.* If
+$`\|f x\| \le C (1 + \|x\|)^k` almost everywhere, then $`x \mapsto (1 + \|x\|^2)^{s / 2} \cdot f x`
+is square integrable for every additive Haar measure on a finite-dimensional real normed space of
+dimension $`d < -2 (s + k)`. -/
 theorem memLp_two_one_add_norm_sq_rpow_smul_of_norm_le [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure] {f : V → F}
     (hf : AEStronglyMeasurable f μ) {C : ℝ} {k : ℕ} (hfC : ∀ᵐ x ∂μ, ‖f x‖ ≤ C * (1 + ‖x‖) ^ k)
@@ -162,9 +165,9 @@ theorem memLp_two_one_add_norm_sq_rpow_smul_of_norm_le [NormedSpace ℝ V] [Fini
         rw [neg_neg, one_add_norm_sq_rpow_add]
         ring
 
-/-- **The `L¹` norm is bounded by a weighted `L²` norm.** For every `s` and every function `v`,
-`‖v‖₁ ≤ ‖(1 + ‖·‖ ^ 2) ^ (-s / 2)‖₂ ‖(1 + ‖·‖ ^ 2) ^ (s / 2) v‖₂`. The first factor is finite
-when `2s > dim V` (`TauCeti.memLp_rpow_neg_one_add_norm_sq`). -/
+/-- *The $`L^1` norm is bounded by a weighted $`L^2` norm.* For every {lean}`s` and every function
+{lean}`v`, $`\|v\|_1 \le \|(1 + \|\cdot\|^2)^{-s / 2}\|_2 \, \|(1 + \|\cdot\|^2)^{s / 2} v\|_2`. The
+first factor is finite when $`2s > \dim V` ({name}`TauCeti.memLp_rpow_neg_one_add_norm_sq`). -/
 theorem eLpNorm_one_le_eLpNorm_rpow_neg_one_add_norm_sq_mul_eLpNorm_one_add_norm_sq_rpow_smul
     (μ : Measure V) (s : ℝ) (v : V → F) :
     eLpNorm v 1 μ ≤ eLpNorm (fun x : V => (1 + ‖x‖ ^ 2) ^ (-s / 2)) 2 μ *
@@ -176,13 +179,13 @@ theorem eLpNorm_one_le_eLpNorm_rpow_neg_one_add_norm_sq_mul_eLpNorm_one_add_norm
   conv_lhs => rw [h]
   exact eLpNorm_smul_le_mul_eLpNorm_of_pos one_pos
 
-/-- **The `L¹` norm on the line is bounded by a shifted weighted `L²` norm**, as lower integrals.
-For every centre `c`, every exponent `b` and every almost everywhere strongly measurable
-function `g : ℝ → E`,
-`(∫⁻ ‖g‖ₑ)² ≤ (∫⁻ σ, (1 + σ ^ 2) ^ (-b)) * ∫⁻ τ, (1 + (τ - c) ^ 2) ^ b ‖g τ‖ₑ ²`, by the
-Cauchy–Schwarz inequality `MeasureTheory.sq_lintegral_le` for `(1 + (τ - c) ^ 2) ^ (-b)` and
-`(1 + (τ - c) ^ 2) ^ b ‖g‖ₑ ²`, whose product is `‖g‖ₑ ²`, and translation invariance. The first
-factor is finite when `b > 1 / 2`. -/
+/-- *The $`L^1` norm on the line is bounded by a shifted weighted $`L^2` norm*, as lower integrals.
+For every centre {lean}`c`, every exponent {lean}`b` and every almost everywhere strongly measurable
+function $`g : \mathbb{R} \to E`,
+$`\left(\int^- \|g\|_e\right)^2 \le \left(\int^- (1 + \sigma^2)^{-b} \, d\sigma\right) \cdot \int^- (1 + (\tau - c)^2)^b \|g(\tau)\|_e^2 \, d\tau`,
+by the Cauchy–Schwarz inequality {name}`MeasureTheory.sq_lintegral_le` for
+$`(1 + (\tau - c)^2)^{-b}` and $`(1 + (\tau - c)^2)^b \|g\|_e^2`, whose product is $`\|g\|_e^2`, and
+translation invariance. The first factor is finite when $`b > 1 / 2`. -/
 theorem sq_lintegral_enorm_le_lintegral_one_add_sq_rpow_neg_mul_lintegral {E : Type*}
     [NormedAddCommGroup E] {g : ℝ → E} (hg : AEStronglyMeasurable g) (c b : ℝ) :
     (∫⁻ τ, ‖g τ‖ₑ) ^ 2 ≤ (∫⁻ σ, ENNReal.ofReal ((1 + σ ^ 2) ^ (-b))) *
@@ -195,8 +198,9 @@ theorem sq_lintegral_enorm_le_lintegral_one_add_sq_rpow_neg_mul_lintegral {E : T
   rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity), Real.rpow_neg (by positivity),
     inv_mul_cancel₀ (by positivity), ENNReal.ofReal_one, one_mul]
 
-/-- **Rescaled Japanese-bracket integrability** on a finite-dimensional real normed space: for
-`0 < c` and `finrank ℝ E < r`, `v ↦ (1 + c * ‖v‖ ^ 2) ^ (-r / 2)` is `μ`-integrable. -/
+/-- *Rescaled Japanese-bracket integrability* on a finite-dimensional real normed space: for
+$`0 < c` and {lean}`finrank ℝ E < r`, $`v \mapsto (1 + c \cdot \|v\|^2)^{-r / 2}` is
+{lean}`μ`-integrable. -/
 theorem integrable_rpow_neg_one_add_mul_norm_sq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E)
     [μ.IsAddHaarMeasure] {c r : ℝ} (hc : 0 < c) (hr : (finrank ℝ E : ℝ) < r) :
@@ -213,23 +217,25 @@ variable [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] (μ : Meas
   [μ.IsAddHaarMeasure]
 
 omit [MeasurableSpace V] [FiniteDimensional ℝ V] [BorelSpace V] in
-/-- The weight `(‖x‖ + c) ^ (-s)` is `c ^ (-s)` times the dilate of `(‖x‖ + 1) ^ (-s)` by `c`. -/
+/-- The weight $`(\|x\| + c)^{-s}` is $`c^{-s}` times the dilate of $`(\|x\| + 1)^{-s}` by
+{lean}`c`. -/
 private theorem rpow_neg_norm_add_eq {c : ℝ} (hc : 0 < c) (s : ℝ) (x : V) :
     (‖x‖ + c) ^ (-s) = c ^ (-s) * (‖c⁻¹ • x‖ + 1) ^ (-s) := by
   rw [← Real.mul_rpow hc.le (by positivity), norm_smul, norm_inv, Real.norm_of_nonneg hc.le,
     mul_add, mul_one, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
 
-/-- **Scaling of the integral of the weight `(‖x‖ + c) ^ (-s)`.** For `c > 0`,
-`∫ (‖x‖ + c) ^ (-s) dx = c ^ (d - s) ∫ (‖x‖ + 1) ^ (-s) dx`, where `d` is the dimension of `V`. -/
+/-- *Scaling of the integral of the weight $`(\|x\| + c)^{-s}`.* For $`c > 0`,
+$`\int (\|x\| + c)^{-s} \, dx = c^{d - s} \int (\|x\| + 1)^{-s} \, dx`, where $`d` is the dimension
+of {lean}`V`. -/
 theorem integral_rpow_neg_norm_add {c : ℝ} (hc : 0 < c) (s : ℝ) :
     ∫ x, (‖x‖ + c) ^ (-s) ∂μ = c ^ ((finrank ℝ V : ℝ) - s) * ∫ x, (‖x‖ + 1) ^ (-s) ∂μ := by
   rw [integral_congr_ae (.of_forall (rpow_neg_norm_add_eq hc s)), integral_const_mul,
     Measure.integral_comp_inv_smul_of_nonneg μ (fun x : V => (‖x‖ + 1) ^ (-s)) hc.le,
     smul_eq_mul, ← mul_assoc, ← Real.rpow_natCast, ← Real.rpow_add hc, neg_add_eq_sub]
 
-/-- **Scaling of the `Lʳ` norms of the weight `(‖x‖ + c) ^ (-s)`.** For `c > 0`,
-`‖(‖·‖ + c) ^ (-s)‖_r = c ^ (d/r - s) ‖(‖·‖ + 1) ^ (-s)‖_r`, where `d` is the dimension of `V`
-and `d/r` is `0` at `r = ∞`. -/
+/-- *Scaling of the $`L^r` norms of the weight $`(\|x\| + c)^{-s}`.* For $`c > 0`,
+$`\|(\|\cdot\| + c)^{-s}\|_r = c^{d/r - s} \|(\|\cdot\| + 1)^{-s}\|_r`, where $`d` is the dimension
+of {lean}`V` and $`d/r` is $`0` at $`r = \infty`. -/
 theorem eLpNorm_rpow_neg_norm_add {c : ℝ} (hc : 0 < c) (s : ℝ) (r : ℝ≥0∞) :
     eLpNorm (fun x : V => (‖x‖ + c) ^ (-s)) r μ =
       ENNReal.ofReal (c ^ ((finrank ℝ V : ℝ) / r.toReal - s)) *
@@ -237,9 +243,9 @@ theorem eLpNorm_rpow_neg_norm_add {c : ℝ} (hc : 0 < c) (s : ℝ) (r : ℝ≥0�
   rw [funext (rpow_neg_norm_add_eq hc s)]
   exact Measure.eLpNorm_rpow_neg_smul_comp_inv_smul μ (fun x : V => (‖x‖ + 1) ^ (-s)) hc s r
 
-/-- **`Lʳ` bounds on the weight `(‖x‖ + c) ^ (-s)`, uniform in `c` and `r`.** For `s > d`, the
-dimension of `V`, there is `M` with `‖(‖·‖ + c) ^ (-s)‖_r ≤ M c ^ (d/r - s)` for all `c > 0` and
-`1 ≤ r ≤ ∞`. -/
+/-- *$`L^r` bounds on the weight $`(\|x\| + c)^{-s}`, uniform in $`c` and $`r`.* For $`s > d`, the
+dimension of {lean}`V`, there is $`M` with $`\|(\|\cdot\| + c)^{-s}\|_r \le M c^{d/r - s}` for all
+$`c > 0` and $`1 \le r \le \infty`. -/
 theorem exists_eLpNorm_rpow_neg_norm_add_le {s : ℝ} (hs : (finrank ℝ V : ℝ) < s) :
     ∃ M, 0 ≤ M ∧ ∀ ⦃c : ℝ⦄, 0 < c → ∀ ⦃r : ℝ≥0∞⦄, 1 ≤ r →
       eLpNorm (fun x : V => (‖x‖ + c) ^ (-s)) r μ ≤

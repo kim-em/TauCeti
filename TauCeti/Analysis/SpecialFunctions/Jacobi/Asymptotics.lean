@@ -10,51 +10,64 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.CFunction
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Pow
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the Jacobi function at infinity
 
-For complex `α`, `β`, `λ` put `ρ = α + β + 1`. In the half-plane `Im λ < 0` the Jacobi function
-`φ_λ^{(α,β)}` grows like `c(λ) e^{(iλ - ρ) t}` as `t → ∞`:
+For complex $`\alpha`, $`\beta`, $`\lambda` put $`\rho = \alpha + \beta + 1`. In the half-plane
+$`\operatorname{Im} \lambda < 0` the Jacobi function $`\varphi_\lambda^{(\alpha,\beta)}` grows like
+$`c(\lambda) e^{(i\lambda - \rho) t}` as $`t \to \infty`:
 
-`φ_λ(t) e^{(ρ - iλ) t} → c(λ)`,
+$`\varphi_\lambda(t) e^{(\rho - i\lambda) t} \to c(\lambda)`,
 
-where `c` is the Harish-Chandra `c`-function `TauCeti.cFunction`. At the parameters where `c(λ) = 0`
-the limit is `0`, and the function is of smaller order than `e^{(iλ - ρ) t}`. If
-`α + 1 ∈ {0, -1, -2, …}` both `φ_λ` and `c(λ)` are the junk value `0` of `Γ(α + 1)`.
+where $`c` is the Harish-Chandra $`c`-function {name}`TauCeti.cFunction`. At the parameters where
+$`c(\lambda) = 0` the limit is $`0`, and the function is of smaller order than
+$`e^{(i\lambda - \rho) t}`. If $`\alpha + 1 \in \{0, -1, -2, \ldots\}` both $`\varphi_\lambda` and
+$`c(\lambda)` are the junk value $`0` of $`\Gamma(\alpha + 1)`.
 
-Since `φ_{-λ} = φ_λ`, the same statement at `-λ` gives the behaviour `φ_λ(t) e^{(ρ + iλ) t} → c(-λ)`
-in the half-plane `Im λ > 0`. On the real line neither exponential dominates, and there is no limit
-in general.
+Since $`\varphi_{-\lambda} = \varphi_\lambda`, the same statement at $`-\lambda` gives the behaviour
+$`\varphi_\lambda(t) e^{(\rho + i\lambda) t} \to c(-\lambda)` in the half-plane
+$`\operatorname{Im} \lambda > 0`. On the real line neither exponential dominates, and there is no
+limit in general.
 
-The proof does not use the connection formula `φ_λ = c(λ) Φ_λ + c(-λ) Φ_{-λ}`. Pfaff's
-transformation puts the Gauss function at the argument `tanh² t`, with a power of `cosh t` that
-combines with the exponential to `(1 + tanh t)^{ρ - iλ}`:
+The proof does not use the connection formula
+$`\varphi_\lambda = c(\lambda) \Phi_\lambda + c(-\lambda) \Phi_{-\lambda}`. Pfaff's transformation
+puts the Gauss function at the argument $`\tanh^2 t`, with a power of
+{forward_lean (ns := Complex)}`cosh t` that combines with the exponential to
+$`(1 + \tanh t)^{\rho - i\lambda}`:
 
-`φ_λ(t) e^{(ρ - iλ) t} = (1 + tanh t)^{ρ - iλ} F((ρ - iλ)/2, (α - β + 1 - iλ)/2; α + 1; tanh² t)`.
+$`\varphi_\lambda(t) e^{(\rho - i\lambda) t} = (1 + \tanh t)^{\rho - i\lambda} F\left(\frac{\rho - i\lambda}{2}, \frac{\alpha - \beta + 1 - i\lambda}{2}; \alpha + 1; \tanh^2 t\right)`.
 
-As `t → ∞` the power tends to `2^{ρ - iλ}`, and the Gauss function tends to its value at `1`, given
-by Gauss's summation theorem since `Re (iλ) = -Im λ > 0`.
+As $`t \to \infty` the power tends to $`2^{\rho - i\lambda}`, and the Gauss function tends to its
+value at $`1`, given by Gauss's summation theorem since
+$`\operatorname{Re}(i\lambda) = -\operatorname{Im} \lambda > 0`.
 
 ## Main results
 
-* `Complex.jacobiFunction_mul_exp`: the product `φ_λ(t) e^{(ρ - iλ) t}` as a function of `tanh t`.
-* `Complex.tendsto_jacobiFunction_mul_exp`: `φ_λ(t) e^{(ρ - iλ) t} → c(λ)` for `Im λ < 0`.
+* {forward}`Complex.jacobiFunction_mul_exp`: the product
+  $`\varphi_\lambda(t) e^{(\rho - i\lambda) t}` as a function of
+  {forward_lean (ns := Complex)}`tanh t`.
+* {forward}`Complex.tendsto_jacobiFunction_mul_exp`:
+  $`\varphi_\lambda(t) e^{(\rho - i\lambda) t} \to c(\lambda)` for $`\operatorname{Im} \lambda < 0`.
 
 ## References
 
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of
   Mathematical Sciences 59, Springer, 1995, Part II, Ch. 5, §2.4.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §11.4.6, (4)–(10), pp. 348–350.
 * G. Heckman and H. Schlichtkrull, *Harmonic Analysis and Special Functions on Symmetric
   Spaces*, Part II, Lecture 8, Example 8.1, (8.4)–(8.5), p. 172.
 
-The limit and its proof are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/RankOne/JacobiAsymptotics.lean`
-(`tendsto_jacobiFunction_mul_exp`), rewritten for the regularized Gauss function
-`Complex.regularizedGaussHGFun` on the unit disc.
+The limit and its proof are adapted from B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`),
+file SFVK/RankOne/JacobiAsymptotics.lean
+({forward (full := Complex.tendsto_jacobiFunction_mul_exp)}`tendsto_jacobiFunction_mul_exp`),
+rewritten for the regularized Gauss function {name}`Complex.regularizedGaussHGFun` on the unit disc.
 -/
 
 public section
@@ -64,9 +77,11 @@ open scoped Topology
 
 namespace Complex
 
-/-- The Jacobi function times `e^{(ρ - iλ) t}`, with `ρ = α + β + 1`, as a function of `tanh t`:
-`φ_λ(t) e^{(ρ - iλ) t} = (1 + tanh t)^{ρ - iλ} Γ(α + 1) 𝐅(a, b; α + 1; tanh² t)` with
-`a = (ρ - iλ)/2` and `b = (α - β + 1 - iλ)/2`, for all complex `α`, `β`, `λ` and real `t`. -/
+/-- The Jacobi function times $`e^{(\rho - i\lambda) t}`, with $`\rho = \alpha + \beta + 1`, as a
+function of {lean}`tanh t`:
+$`\varphi_\lambda(t) e^{(\rho - i\lambda) t} = (1 + \tanh t)^{\rho - i\lambda} \Gamma(\alpha + 1) \mathbf{F}(a, b; \alpha + 1; \tanh^2 t)`
+with $`a = (\rho - i\lambda)/2` and $`b = (\alpha - \beta + 1 - i\lambda)/2`, for all complex
+{lean}`α`, {lean}`β`, $`\lambda` and real {lean}`t`. -/
 theorem jacobiFunction_mul_exp (α β lam : ℂ) (t : ℝ) :
     jacobiFunction α β lam t * exp ((α + β + 1 - I * lam) * t) =
       (1 + (Real.tanh t : ℂ)) ^ (α + β + 1 - I * lam) *
@@ -84,9 +99,10 @@ theorem jacobiFunction_mul_exp (α β lam : ℂ) (t : ℝ) :
     hb, he, one_add_ofReal_tanh_cpow]
   ring
 
-/-- **Growth of the Jacobi function at infinity**: for complex `α`, `β` and `Im λ < 0`,
-`φ_λ(t) e^{(ρ - iλ) t} → c(λ)` as `t → ∞`, where `ρ = α + β + 1` and `c` is the Harish-Chandra
-`c`-function. If `α + 1` is a pole of `Γ`, both sides are the junk value `0`. -/
+/-- *Growth of the Jacobi function at infinity*: for complex {lean}`α`, {lean}`β` and
+$`\operatorname{Im} \lambda < 0`, $`\varphi_\lambda(t) e^{(\rho - i\lambda) t} \to c(\lambda)` as
+$`t \to \infty`, where $`\rho = \alpha + \beta + 1` and $`c` is the Harish-Chandra $`c`-function. If
+$`\alpha + 1` is a pole of $`\Gamma`, both sides are the junk value $`0`. -/
 theorem tendsto_jacobiFunction_mul_exp (α β lam : ℂ) (hlam : lam.im < 0) :
     Tendsto (fun t : ℝ => jacobiFunction α β lam t * exp ((α + β + 1 - I * lam) * t))
       atTop (𝓝 (cFunction α β lam)) := by

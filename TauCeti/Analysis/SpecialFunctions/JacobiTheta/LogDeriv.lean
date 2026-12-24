@@ -17,75 +17,90 @@ import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
 import TauCeti.Topology.Algebra.InfiniteSum.UniformOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of Jacobi's theta functions
 
-With the nome `q = e^{iπτ}`, the product formulas of the four theta functions
-(`TauCeti.hasProd_jacobiThetaThree`, `TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`, …) write each of
-them as an elementary factor (`sin z`, `cos z` or `1`) times a constant times a *cosine product*
-`∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` with `Q = q²` and `b = q², -q², -q, q` for
-`θ₁, θ₂, θ₃, θ₄`. Differentiating the cosine product logarithmically term by term
-(`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`) and expanding each term in a geometric
-series in `b Qᵏ e^{±2iz}` (`Complex.hasSum_four_mul_pow_mul_sin`) gives the two series of each
-logarithmic derivative (DLMF 20.5.10–20.5.13):
+With the nome $`q = e^{i\pi\tau}`, the product formulas of the four theta functions
+({name}`TauCeti.hasProd_jacobiThetaThree`, {name}`TauCeti.jacobiThetaOne_eq_qTheta_mul_tprod`, …)
+write each of them as an elementary factor ($`\sin z`, $`\cos z` or $`1`) times a constant times a
+_cosine product_ $`\prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` with $`Q = q^2` and
+$`b = q^2, -q^2, -q, q` for $`\theta_1, \theta_2, \theta_3, \theta_4`. Differentiating the cosine
+product logarithmically term by term
+({forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`) and expanding each term in a
+geometric series in $`b Q^k e^{\pm2iz}` ({name}`Complex.hasSum_four_mul_pow_mul_sin`) gives the two
+series of each logarithmic derivative (DLMF 20.5.10–20.5.13):
 
-  `θ₁′/θ₁(z) - cot z = 4 sin 2z ∑_{n ≥ 1} q^{2n} / (1 - 2 q^{2n} cos 2z + q^{4n})`
-    `= 4 ∑_{n ≥ 1} q^{2n} / (1 - q^{2n}) sin 2nz`,
-  `θ₂′/θ₂(z) + tan z = -4 sin 2z ∑_{n ≥ 1} q^{2n} / (1 + 2 q^{2n} cos 2z + q^{4n})`
-    `= 4 ∑_{n ≥ 1} (-1)ⁿ q^{2n} / (1 - q^{2n}) sin 2nz`,
-  `θ₃′/θ₃(z) = -4 sin 2z ∑_{n ≥ 1} q^{2n-1} / (1 + 2 q^{2n-1} cos 2z + q^{4n-2})`
-    `= 4 ∑_{n ≥ 1} (-1)ⁿ qⁿ / (1 - q^{2n}) sin 2nz`,
-  `θ₄′/θ₄(z) = 4 sin 2z ∑_{n ≥ 1} q^{2n-1} / (1 - 2 q^{2n-1} cos 2z + q^{4n-2})`
-    `= 4 ∑_{n ≥ 1} qⁿ / (1 - q^{2n}) sin 2nz`.
+  $`\theta_1'/\theta_1(z) - \cot z = 4 \sin 2z \sum_{n \ge 1} q^{2n} / (1 - 2 q^{2n} \cos 2z + q^{4n})`
+  $`= 4 \sum_{n \ge 1} q^{2n} / (1 - q^{2n}) \sin 2nz`,
+  $`\theta_2'/\theta_2(z) + \tan z = -4 \sin 2z \sum_{n \ge 1} q^{2n} / (1 + 2 q^{2n} \cos 2z + q^{4n})`
+  $`= 4 \sum_{n \ge 1} (-1)^n q^{2n} / (1 - q^{2n}) \sin 2nz`,
+  $`\theta_3'/\theta_3(z) = -4 \sin 2z \sum_{n \ge 1} q^{2n-1} / (1 + 2 q^{2n-1} \cos 2z + q^{4n-2})`
+  $`= 4 \sum_{n \ge 1} (-1)^n q^n / (1 - q^{2n}) \sin 2nz`,
+  $`\theta_4'/\theta_4(z) = 4 \sin 2z \sum_{n \ge 1} q^{2n-1} / (1 - 2 q^{2n-1} \cos 2z + q^{4n-2})`
+  $`= 4 \sum_{n \ge 1} q^n / (1 - q^{2n}) \sin 2nz`.
 
-The first series of each line holds wherever no factor of the cosine product vanishes: for `θ₃`
-and `θ₄` wherever the theta function does not vanish, for `θ₁` and `θ₂` also at their real zeros
-`mπ` and `(m + ½)π`, where both sides vanish by the convention `x / 0 = 0`. The Fourier series in
-`sin 2nz` hold in the strips `|Im z| < π Im τ` (`θ₁`, `θ₂`) and `|Im z| < π Im τ / 2` (`θ₃`,
-`θ₄`), whose only zeros of the theta functions are the real zeros of `θ₁` and `θ₂`. In these strips
-both series converge absolutely and locally uniformly.
+The first series of each line holds wherever no factor of the cosine product vanishes: for
+$`\theta_3` and $`\theta_4` wherever the theta function does not vanish, for $`\theta_1` and
+$`\theta_2` also at their real zeros $`m\pi` and $`(m + \tfrac{1}{2})\pi`, where both sides vanish
+by the convention $`x / 0 = 0`. The Fourier series in $`\sin 2nz` hold in the strips
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau` ($`\theta_1`, $`\theta_2`) and
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2` ($`\theta_3`, $`\theta_4`), whose only
+zeros of the theta functions are the real zeros of $`\theta_1` and $`\theta_2`. In these strips both
+series converge absolutely and locally uniformly.
 
 ## Main results
 
-* `TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot`,
-  `TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan`,
-  `TauCeti.hasSum_logDeriv_jacobiThetaThree`, `TauCeti.hasSum_logDeriv_jacobiThetaFour`: the
-  first series of each logarithmic derivative.
-* `TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier`,
-  `TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier`,
-  `TauCeti.hasSum_logDeriv_jacobiThetaThree_fourier`,
-  `TauCeti.hasSum_logDeriv_jacobiThetaFour_fourier`: the Fourier series in `sin 2nz`.
-* `TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot`,
-  `TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot_fourier`, and the same for
-  `θ₂` (`…Two_add_tan`, `…Two_add_tan_fourier`), `θ₃` and `θ₄` (`…Three`, `…Three_fourier`,
-  `…Four`, `…Four_fourier`): locally uniform convergence of both series in the strips.
-* `TauCeti.summable_norm_logDeriv_jacobiThetaOne_series`, …,
-  `TauCeti.summable_norm_logDeriv_jacobiThetaFour_series`: absolute convergence of both series in
-  the strips.
-* `TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`,
-  `TauCeti.hasSum_logDeriv_tprod_cos_fourier`,
-  `TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos_fourier`,
-  `TauCeti.summable_norm_four_mul_mul_sin_div`, `TauCeti.summable_norm_four_mul_div_mul_sin`: the
-  same statements for the logarithmic derivative of the cosine product
-  `∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)`, for `‖Q‖ < 1`; the Fourier series in the strip
-  `‖b‖ e^{2|Im z|} < 1`.
-* `TauCeti.differentiable_tprod_cos`, `TauCeti.tprod_cos_ne_zero`: for `‖Q‖ < 1` the cosine
-  product is entire, and it does not vanish where none of its factors does.
+* {forward}`TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaThree`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaFour`: the first series of each logarithmic
+  derivative.
+* {forward}`TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaThree_fourier`,
+  {forward}`TauCeti.hasSum_logDeriv_jacobiThetaFour_fourier`: the Fourier series in $`\sin 2nz`.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot_fourier`, and the same
+  for $`\theta_2`, $`\theta_3` and $`\theta_4`
+  ({forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan_fourier`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree_fourier`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour_fourier`):
+  locally uniform convergence of both series in the strips.
+* {forward}`TauCeti.summable_norm_logDeriv_jacobiThetaOne_series`, …,
+  {forward}`TauCeti.summable_norm_logDeriv_jacobiThetaFour_series`: absolute convergence of both
+  series in the strips.
+* {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`,
+  {forward}`TauCeti.hasSum_logDeriv_tprod_cos_fourier`,
+  {forward}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos_fourier`,
+  {forward}`TauCeti.summable_norm_four_mul_mul_sin_div`,
+  {forward}`TauCeti.summable_norm_four_mul_div_mul_sin`: the same statements for the logarithmic
+  derivative of the cosine product $`\prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})`, for
+  $`\|Q\| < 1`; the Fourier series in the strip $`\|b\| e^{2|\operatorname{Im} z|} < 1`.
+* {forward}`TauCeti.differentiable_tprod_cos`, {forward}`TauCeti.tprod_cos_ne_zero`: for
+  $`\|Q\| < 1` the cosine product is entire, and it does not vanish where none of its factors does.
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge University
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge University
   Press, 1927, Ch. XXI, Misc. Ex. 11–12 and 15, p. 489.
-* D. F. Lawden, *Elliptic Functions and Applications*, Applied Mathematical Sciences 80,
+* D. F. Lawden, _Elliptic Functions and Applications_, Applied Mathematical Sciences 80,
   Springer, 1989, Ch. 1, Ex. 17, p. 23.
-* NIST *Digital Library of Mathematical Functions*, §20.5(ii), 20.5.10–20.5.13.
+* NIST _Digital Library of Mathematical Functions_, §20.5(ii), 20.5.10–20.5.13.
 
-The proofs are adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>),
-files `DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean` (`jacobiThetaOneTau_logDeriv`,
-…, `jacobiThetaFourTau_logDeriv`, `jacobiTheta_logDeriv_series_uniform`) and
-`DLMF/Theta/Products/InfiniteProducts.lean` (`thetaCosProduct_logDeriv`), with the products of
-`TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product` in place of the source's product forms.
+The proofs are adapted from B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`),
+files DLMF/Theta/Products/LogDerivativesAndDoubleProducts.lean (the source's logarithmic derivative
+lemma for $`\theta_1`, …, the source's logarithmic derivative lemma for $`\theta_4`, the source's
+lemma on uniform convergence of the logarithmic derivative series) and
+DLMF/Theta/Products/InfiniteProducts.lean (the source's logarithmic derivative lemma for the cosine
+product), with the products of {module}`TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product` in
+place of the source's product forms.
 -/
 
 public section
@@ -101,7 +116,7 @@ section CosProduct
 
 variable {b Q : ℂ}
 
-/-- For `‖Q‖ ≤ 1`, `‖b Qᵏ‖ ≤ ‖b‖`. -/
+/-- For $`\|Q\| \le 1`, $`\|b Q^k\| \le \|b\|`. -/
 private theorem norm_mul_pow_le_norm (hQ : ‖Q‖ ≤ 1) (k : ℕ) : ‖b * Q ^ k‖ ≤ ‖b‖ := by
   rw [norm_mul, norm_pow]
   exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hQ)
@@ -123,10 +138,10 @@ private theorem hasDerivAt_one_sub_two_mul_cos_add_sq (c z : ℂ) :
   convert h using 1
   ring
 
-/-- **The logarithmic derivative of the cosine product**: for `‖Q‖ < 1`, the series
-`∑_{k ≥ 0} 4 b Qᵏ sin 2z / (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` converges locally uniformly to the
-logarithmic derivative of `∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` on every set where no factor
-vanishes. -/
+/-- *The logarithmic derivative of the cosine product*: for $`\|Q\| < 1`, the series
+$`\sum_{k \ge 0} 4 b Q^k \sin 2z / (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` converges locally uniformly
+to the logarithmic derivative of $`\prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` on every set
+where no factor vanishes. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_tprod_cos (hQ : ‖Q‖ < 1) {V : Set ℂ}
     (hV : ∀ k : ℕ, ∀ z ∈ V, 1 - 2 * (b * Q ^ k) * cos (2 * z) + (b * Q ^ k) ^ 2 ≠ 0) :
     HasSumLocallyUniformlyOn (fun (k : ℕ) (z : ℂ) ↦
@@ -138,7 +153,7 @@ theorem hasSumLocallyUniformlyOn_logDeriv_tprod_cos (hQ : ‖Q‖ < 1) {V : Set 
   funext k z
   rw [logDeriv_apply, (hasDerivAt_one_sub_two_mul_cos_add_sq _ z).deriv]
 
-/-- Pointwise form of `TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`. -/
+/-- Pointwise form of {name}`TauCeti.hasSumLocallyUniformlyOn_logDeriv_tprod_cos`. -/
 private theorem hasSum_logDeriv_tprod_cos (hQ : ‖Q‖ < 1) {z : ℂ}
     (hz : ∀ k : ℕ, 1 - 2 * (b * Q ^ k) * cos (2 * z) + (b * Q ^ k) ^ 2 ≠ 0) :
     HasSum (fun k : ℕ ↦
@@ -147,7 +162,8 @@ private theorem hasSum_logDeriv_tprod_cos (hQ : ‖Q‖ < 1) {z : ℂ}
   (hasSumLocallyUniformlyOn_logDeriv_tprod_cos hQ (V := {z}) fun k w hw ↦ by
     rw [mem_singleton_iff.1 hw]; exact hz k).hasSum (mem_singleton z)
 
-/-- In the strip `‖b‖ e^{2|Im z|} < 1` no factor of the cosine product vanishes. -/
+/-- In the strip $`\|b\| e^{2|\operatorname{Im} z|} < 1` no factor of the cosine product vanishes.
+-/
 private theorem one_sub_two_mul_cos_add_sq_ne_zero (hQ : ‖Q‖ ≤ 1) {z : ℂ}
     (hz : ‖b‖ * Real.exp (2 * |z.im|) < 1) (k : ℕ) :
     1 - 2 * (b * Q ^ k) * cos (2 * z) + (b * Q ^ k) ^ 2 ≠ 0 := by
@@ -159,8 +175,8 @@ private theorem one_sub_two_mul_cos_add_sq_ne_zero (hQ : ‖Q‖ ≤ 1) {z : ℂ
   have : 0 < 1 - ‖b * Q ^ k‖ * Real.exp (2 * |z.im|) := by linarith
   positivity
 
-/-- `‖sin (2 (m + 1) w)‖ ≤ (e^{2|Im w|})^{m+1}`, the case `n = m + 1`, `z = 2w` of
-`Complex.norm_sin_natCast_mul_le`. -/
+/-- $`\|\sin (2 (m + 1) w)\| \le (e^{2|\operatorname{Im} w|})^{m+1}`, the case $`n = m + 1`,
+$`z = 2w` of {name}`Complex.norm_sin_natCast_mul_le`. -/
 private theorem norm_sin_two_mul_succ_mul_le (m : ℕ) (w : ℂ) :
     ‖sin (2 * (m + 1) * w)‖ ≤ Real.exp (2 * |w.im|) ^ (m + 1) := by
   have h := norm_sin_natCast_mul_le (m + 1) (2 * w)
@@ -183,9 +199,10 @@ private theorem norm_four_mul_div_mul_sin_le (hQ : ‖Q‖ < 1) (w : ℂ) (m : �
         exact norm_sin_two_mul_succ_mul_le m w
     _ = 4 * (‖b‖ ^ (m + 1) * Real.exp (2 * |w.im|) ^ (m + 1)) / (1 - ‖Q‖) := by ring
 
-/-- **The Fourier series of the logarithmic derivative of the cosine product**: for `‖Q‖ < 1` and
-`‖b‖ e^{2|Im z|} < 1`, the logarithmic derivative of
-`∏_{k ≥ 0} (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` is `4 ∑_{m ≥ 1} bᵐ / (1 - Qᵐ) sin 2mz`. -/
+/-- *The Fourier series of the logarithmic derivative of the cosine product*: for $`\|Q\| < 1` and
+$`\|b\| e^{2|\operatorname{Im} z|} < 1`, the logarithmic derivative of
+$`\prod_{k \ge 0} (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` is
+$`4 \sum_{m \ge 1} b^m / (1 - Q^m) \sin 2mz`. -/
 theorem hasSum_logDeriv_tprod_cos_fourier (hQ : ‖Q‖ < 1) {z : ℂ}
     (hz : ‖b‖ * Real.exp (2 * |z.im|) < 1) :
     HasSum (fun m : ℕ ↦ 4 * (b ^ (m + 1) / (1 - Q ^ (m + 1))) * sin (2 * (m + 1) * z))
@@ -224,8 +241,8 @@ theorem hasSum_logDeriv_tprod_cos_fourier (hQ : ‖Q‖ < 1) {z : ℂ}
     ring
   · ring
 
-/-- **Locally uniform convergence of the Fourier series** of the logarithmic derivative of the
-cosine product on the strip `‖b‖ e^{2|Im z|} < 1`, for `‖Q‖ < 1`. -/
+/-- *Locally uniform convergence of the Fourier series* of the logarithmic derivative of the
+cosine product on the strip $`\|b\| e^{2|\operatorname{Im} z|} < 1`, for $`\|Q\| < 1`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_tprod_cos_fourier (hQ : ‖Q‖ < 1) :
     HasSumLocallyUniformlyOn (fun (m : ℕ) (z : ℂ) ↦
         4 * (b ^ (m + 1) / (1 - Q ^ (m + 1))) * sin (2 * (m + 1) * z))
@@ -250,9 +267,9 @@ theorem hasSumLocallyUniformlyOn_logDeriv_tprod_cos_fourier (hQ : ‖Q‖ < 1) :
         exact hρ w hw
     _ = 4 * ρ * ρ ^ m / (1 - ‖Q‖) := by ring
 
-/-- For `‖Q‖ < 1` and every `z`, the series
-`∑_{k ≥ 0} 4 b Qᵏ sin 2z / (1 - 2 b Qᵏ cos 2z + b² Q²ᵏ)` converges absolutely; a term whose
-denominator vanishes is `0` by the convention `x / 0 = 0`. -/
+/-- For $`\|Q\| < 1` and every {lean}`z`, the series
+$`\sum_{k \ge 0} 4 b Q^k \sin 2z / (1 - 2 b Q^k \cos 2z + b^2 Q^{2k})` converges absolutely; a term
+whose denominator vanishes is $`0` by the convention $`x / 0 = 0`. -/
 theorem summable_norm_four_mul_mul_sin_div (hQ : ‖Q‖ < 1) (z : ℂ) :
     Summable fun k : ℕ ↦
       ‖4 * (b * Q ^ k) * sin (2 * z) / (1 - 2 * (b * Q ^ k) * cos (2 * z) + (b * Q ^ k) ^ 2)‖ := by
@@ -274,8 +291,8 @@ theorem summable_norm_four_mul_mul_sin_div (hQ : ‖Q‖ < 1) (z : ℂ) :
   have hs : 0 ≤ ‖b‖ * ‖Q‖ ^ k * ‖sin (2 * z)‖ := by positivity
   nlinarith
 
-/-- In the strip `‖b‖ e^{2|Im z|} < 1`, for `‖Q‖ < 1`, the series
-`∑_{m ≥ 1} 4 bᵐ / (1 - Qᵐ) sin 2mz` converges absolutely. -/
+/-- In the strip $`\|b\| e^{2|\operatorname{Im} z|} < 1`, for $`\|Q\| < 1`, the series
+$`\sum_{m \ge 1} 4 b^m / (1 - Q^m) \sin 2mz` converges absolutely. -/
 theorem summable_norm_four_mul_div_mul_sin (hQ : ‖Q‖ < 1) {z : ℂ}
     (hz : ‖b‖ * Real.exp (2 * |z.im|) < 1) :
     Summable fun m : ℕ ↦ ‖4 * (b ^ (m + 1) / (1 - Q ^ (m + 1))) * sin (2 * (m + 1) * z)‖ :=
@@ -283,7 +300,7 @@ theorem summable_norm_four_mul_div_mul_sin (hQ : ‖Q‖ < 1) {z : ℂ}
     (4 * (‖b‖ * Real.exp (2 * |z.im|)))).div_const (1 - ‖Q‖))).of_nonneg_of_le
       (fun _ ↦ norm_nonneg _) fun m ↦ (norm_four_mul_div_mul_sin_le hQ z m).trans_eq (by ring)
 
-/-- For `‖Q‖ < 1` the cosine product is an entire function. -/
+/-- For $`\|Q\| < 1` the cosine product is an entire function. -/
 theorem differentiable_tprod_cos (hQ : ‖Q‖ < 1) :
     Differentiable ℂ fun w ↦ ∏' k : ℕ, (1 - 2 * (b * Q ^ k) * cos (2 * w) + (b * Q ^ k) ^ 2) :=
   differentiableOn_univ.1 <| (hasProdLocallyUniformlyOn_cos hQ).differentiableOn
@@ -301,7 +318,8 @@ end CosProduct
 
 section Theta
 
-/-- The strip `|Im z| < π Im τ` is the strip `‖q²‖ e^{2|Im z|} < 1` of the cosine product. -/
+/-- The strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau` is the strip
+$`\|q^2\| e^{2|\operatorname{Im} z|} < 1` of the cosine product. -/
 private theorem abs_im_lt_iff_norm_sq_mul_exp_lt_one (z τ : ℂ) :
     |z.im| < π * τ.im ↔ ‖cexp (π * I * τ) ^ 2‖ * Real.exp (2 * |z.im|) < 1 := by
   rw [norm_pow, Periodic.norm_exp_pi_mul_I_mul, ← Real.exp_natCast_mul, ← Real.exp_add,
@@ -309,40 +327,44 @@ private theorem abs_im_lt_iff_norm_sq_mul_exp_lt_one (z τ : ℂ) :
   push_cast
   constructor <;> intro h <;> linarith
 
-/-- The strip `|Im z| < π Im τ` is the strip `‖-q²‖ e^{2|Im z|} < 1` of the cosine product. -/
+/-- The strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau` is the strip
+$`\|-q^2\| e^{2|\operatorname{Im} z|} < 1` of the cosine product. -/
 private theorem abs_im_lt_iff_norm_neg_sq_mul_exp_lt_one (z τ : ℂ) :
     |z.im| < π * τ.im ↔ ‖-cexp (π * I * τ) ^ 2‖ * Real.exp (2 * |z.im|) < 1 := by
   rw [norm_neg, abs_im_lt_iff_norm_sq_mul_exp_lt_one]
 
-/-- The strip `|Im z| < π Im τ / 2` is the strip `‖q‖ e^{2|Im z|} < 1` of the cosine product. -/
+/-- The strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2` is the strip
+$`\|q\| e^{2|\operatorname{Im} z|} < 1` of the cosine product. -/
 private theorem abs_im_lt_half_iff_norm_mul_exp_lt_one (z τ : ℂ) :
     |z.im| < π * τ.im / 2 ↔ ‖cexp (π * I * τ)‖ * Real.exp (2 * |z.im|) < 1 := by
   rw [Periodic.norm_exp_pi_mul_I_mul, ← Real.exp_add, Real.exp_lt_one_iff]
   constructor <;> intro h <;> linarith
 
-/-- The strip `|Im z| < π Im τ / 2` is the strip `‖-q‖ e^{2|Im z|} < 1` of the cosine product. -/
+/-- The strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2` is the strip
+$`\|-q\| e^{2|\operatorname{Im} z|} < 1` of the cosine product. -/
 private theorem abs_im_lt_half_iff_norm_neg_mul_exp_lt_one (z τ : ℂ) :
     |z.im| < π * τ.im / 2 ↔ ‖-cexp (π * I * τ)‖ * Real.exp (2 * |z.im|) < 1 := by
   rw [norm_neg, abs_im_lt_half_iff_norm_mul_exp_lt_one]
 
-/-- A point of the strip `|Im z| < π Im τ` forces `0 < τ.im`. -/
+/-- A point of the strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau` forces
+{lean}`0 < τ.im`. -/
 private theorem im_pos_of_abs_im_lt {z τ : ℂ} (h : |z.im| < π * τ.im) : 0 < τ.im :=
   pos_of_mul_pos_right ((abs_nonneg _).trans_lt h) Real.pi_pos.le
 
-/-- The strip `|Im z| < r` is empty for `r ≤ 0`. -/
+/-- The strip $`|\operatorname{Im} z| < r` is empty for $`r \le 0`. -/
 private theorem setOf_abs_im_lt_eq_empty {r : ℝ} (hr : r ≤ 0) : {z : ℂ | |z.im| < r} = ∅ :=
   eq_empty_iff_forall_notMem.2 fun z (hz : |z.im| < r) ↦ by linarith [abs_nonneg z.im]
 
-/-- For `0 < τ.im`, `∏_{n ≥ 1} (1 - q^{2n}) ≠ 0` with `q = e^{iπτ}`. -/
+/-- For {lean}`0 < τ.im`, $`\prod_{n \ge 1} (1 - q^{2n}) \ne 0` with $`q = e^{i\pi\tau}`. -/
 private theorem tprod_one_sub_exp_pi_mul_I_mul_pow_ne_zero {τ : ℂ} (hτ : 0 < τ.im) :
     ∏' n : ℕ, (1 - cexp (π * I * τ) ^ (2 * n + 2)) ≠ 0 :=
   (tprod_congr fun n ↦ by ring).trans_ne
     (tprod_one_sub_pow_ne_zero (Periodic.norm_exp_pi_mul_I_mul_sq_lt_one hτ))
 
-/-! #### `θ₁` -/
+/-! #### $`\theta_1` -/
 
-/-- `θ₁′(z|τ)/θ₁(z|τ) - cot z` is the logarithmic derivative of the cosine product of `θ₁`
-wherever none of its factors vanishes. -/
+/-- $`\theta_1'(z|\tau)/\theta_1(z|\tau) - \cot z` is the logarithmic derivative of the cosine
+product of $`\theta_1` wherever none of its factors vanishes. -/
 private theorem logDeriv_jacobiThetaOne_sub_cot {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : ∀ k : ℕ, 1 - 2 * (cexp (π * I * τ) ^ 2 * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * z) +
       (cexp (π * I * τ) ^ 2 * (cexp (π * I * τ) ^ 2) ^ k) ^ 2 ≠ 0) :
@@ -360,7 +382,8 @@ private theorem logDeriv_jacobiThetaOne_sub_cot {z τ : ℂ} (hτ : 0 < τ.im)
       (differentiable_tprod_cos hq2 z), logDeriv_apply, Complex.deriv_sin, cot_eq_cos_div_sin]
     ring
 
-/-- The terms of the first series of `θ₁′/θ₁ - cot` are those of the cosine product. -/
+/-- The terms of the first series of $`\theta_1'/\theta_1 - \cot` are those of the cosine product.
+-/
 private theorem jacobiThetaOne_term_eq (τ z : ℂ) (n : ℕ) :
     4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 4))) =
@@ -372,7 +395,8 @@ private theorem jacobiThetaOne_term_eq (τ z : ℂ) (n : ℕ) :
     show (cexp (π * I * τ) ^ (2 * n + 2)) ^ 2 = cexp (π * I * τ) ^ (4 * n + 4) by ring]
   ring
 
-/-- The terms of the Fourier series of `θ₁′/θ₁ - cot` are those of the cosine product. -/
+/-- The terms of the Fourier series of $`\theta_1'/\theta_1 - \cot` are those of the cosine product.
+-/
 private theorem jacobiThetaOne_fourier_term_eq (τ z : ℂ) (n : ℕ) :
     4 * (cexp (π * I * τ) ^ (2 * n + 2) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
         sin (2 * (n + 1) * z) =
@@ -381,12 +405,13 @@ private theorem jacobiThetaOne_fourier_term_eq (τ z : ℂ) (n : ℕ) :
   rw [← pow_mul]
   ring_nf
 
-/-- **The logarithmic derivative of `θ₁`** (DLMF 20.5.10): at every `z` that is not a zero of
-`θ₁(·|τ)` off the real zeros `mπ`,
-`θ₁′(z|τ)/θ₁(z|τ) - cot z = 4 sin 2z ∑_{n ≥ 1} q^{2n} / (1 - 2 q^{2n} cos 2z + q^{4n})` with
-`q = e^{iπτ}`. The hypothesis `θ₁(z|τ) = 0 → sin z = 0` admits the real zeros `z = mπ`, where
-both sides vanish with the conventions `x / 0 = 0`, and forces `0 < τ.im` unless `sin z = 0`;
-it holds in the strip `|Im z| < π Im τ`. -/
+/-- *The logarithmic derivative of $`\theta_1`* (DLMF 20.5.10): at every {lean}`z` that is not a
+zero of $`\theta_1(\cdot|\tau)` off the real zeros $`m\pi`,
+$`\theta_1'(z|\tau)/\theta_1(z|\tau) - \cot z = 4 \sin 2z \sum_{n \ge 1} q^{2n} / (1 - 2 q^{2n} \cos 2z + q^{4n})`
+with $`q = e^{i\pi\tau}`. The hypothesis $`\theta_1(z|\tau) = 0 \to \sin z = 0` admits the real
+zeros $`z = m\pi`, where both sides vanish with the conventions $`x / 0 = 0`, and forces
+{lean}`0 < τ.im` unless {lean}`sin z = 0`; it holds in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem hasSum_logDeriv_jacobiThetaOne_sub_cot {z τ : ℂ}
     (hz : jacobiThetaOne z τ = 0 → sin z = 0) :
     HasSum (fun n : ℕ ↦ 4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
@@ -406,9 +431,10 @@ theorem hasSum_logDeriv_jacobiThetaOne_sub_cot {z τ : ℂ}
   exact (hasSum_logDeriv_tprod_cos (Periodic.norm_exp_pi_mul_I_mul_sq_lt_one hτ) hk).congr_fun
     (jacobiThetaOne_term_eq τ z)
 
-/-- **The Fourier series of `θ₁′/θ₁ - cot`** (DLMF 20.5.10): for `|Im z| < π Im τ`,
-`θ₁′(z|τ)/θ₁(z|τ) - cot z = 4 ∑_{n ≥ 1} q^{2n} / (1 - q^{2n}) sin 2nz` with `q = e^{iπτ}`. Both
-sides vanish at the real zeros `z = mπ` of `θ₁`. -/
+/-- *The Fourier series of $`\theta_1'/\theta_1 - \cot`* (DLMF 20.5.10): for
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`,
+$`\theta_1'(z|\tau)/\theta_1(z|\tau) - \cot z = 4 \sum_{n \ge 1} q^{2n} / (1 - q^{2n}) \sin 2nz`
+with $`q = e^{i\pi\tau}`. Both sides vanish at the real zeros $`z = m\pi` of $`\theta_1`. -/
 theorem hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier {z τ : ℂ} (hz : |z.im| < π * τ.im) :
     HasSum (fun n : ℕ ↦ 4 * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - cexp (π * I * τ) ^ (2 * n + 2))) * sin (2 * (n + 1) * z))
@@ -419,8 +445,9 @@ theorem hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier {z τ : ℂ} (hz : |z.im|
   rw [logDeriv_jacobiThetaOne_sub_cot hτ (one_sub_two_mul_cos_add_sq_ne_zero hq2.le hz')]
   exact (hasSum_logDeriv_tprod_cos_fourier hq2 hz').congr_fun (jacobiThetaOne_fourier_term_eq τ z)
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot` converges locally uniformly to
-`θ₁′/θ₁ - cot` on the strip `|Im z| < π Im τ`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot` converges locally uniformly
+to $`\theta_1'/\theta_1 - \cot` on the strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`.
+-/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ 4 * sin (2 * z) *
         (cexp (π * I * τ) ^ (2 * n + 2) /
@@ -438,8 +465,9 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot (τ : ℂ) :
     (fun n z _ ↦ (jacobiThetaOne_term_eq τ z n).symm)
     fun z hz ↦ (logDeriv_jacobiThetaOne_sub_cot hτ fun k ↦ hV k z hz).symm
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier` converges locally
-uniformly to `θ₁′/θ₁ - cot` on the strip `|Im z| < π Im τ`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaOne_sub_cot_fourier` converges locally
+uniformly to $`\theta_1'/\theta_1 - \cot` on the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot_fourier (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ 4 * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - cexp (π * I * τ) ^ (2 * n + 2))) * sin (2 * (n + 1) * z))
@@ -456,7 +484,8 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaOne_sub_cot_fourier (τ : �
       (one_sub_two_mul_cos_add_sq_ne_zero hq2.le
         ((abs_im_lt_iff_norm_sq_mul_exp_lt_one z τ).1 hz))).symm
 
-/-- Both series for `θ₁′/θ₁ - cot` converge absolutely in the strip `|Im z| < π Im τ`. -/
+/-- Both series for $`\theta_1'/\theta_1 - \cot` converge absolutely in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem summable_norm_logDeriv_jacobiThetaOne_series {z τ : ℂ} (hz : |z.im| < π * τ.im) :
     (Summable fun n : ℕ ↦ ‖4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * z) +
@@ -468,10 +497,10 @@ theorem summable_norm_logDeriv_jacobiThetaOne_series {z τ : ℂ} (hz : |z.im| <
   simp only [jacobiThetaOne_term_eq, jacobiThetaOne_fourier_term_eq]
   exact ⟨summable_norm_four_mul_mul_sin_div hq2 z, summable_norm_four_mul_div_mul_sin hq2 hz'⟩
 
-/-! #### `θ₂` -/
+/-! #### $`\theta_2` -/
 
-/-- `θ₂′(z|τ)/θ₂(z|τ) + tan z` is the logarithmic derivative of the cosine product of `θ₂`
-wherever none of its factors vanishes. -/
+/-- $`\theta_2'(z|\tau)/\theta_2(z|\tau) + \tan z` is the logarithmic derivative of the cosine
+product of $`\theta_2` wherever none of its factors vanishes. -/
 private theorem logDeriv_jacobiThetaTwo_add_tan {z τ : ℂ} (hτ : 0 < τ.im)
     (hz : ∀ k : ℕ, 1 - 2 * (-cexp (π * I * τ) ^ 2 * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * z) +
       (-cexp (π * I * τ) ^ 2 * (cexp (π * I * τ) ^ 2) ^ k) ^ 2 ≠ 0) :
@@ -489,7 +518,8 @@ private theorem logDeriv_jacobiThetaTwo_add_tan {z τ : ℂ} (hτ : 0 < τ.im)
       (differentiable_tprod_cos hq2 z), logDeriv_apply, Complex.deriv_cos, tan_eq_sin_div_cos]
     ring
 
-/-- The terms of the first series of `θ₂′/θ₂ + tan` are those of the cosine product. -/
+/-- The terms of the first series of $`\theta_2'/\theta_2 + \tan` are those of the cosine product.
+-/
 private theorem jacobiThetaTwo_term_eq (τ z : ℂ) (n : ℕ) :
     -4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 4))) =
@@ -503,7 +533,8 @@ private theorem jacobiThetaTwo_term_eq (τ z : ℂ) (n : ℕ) :
     1 + 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 4) by ring]
   ring
 
-/-- The terms of the Fourier series of `θ₂′/θ₂ + tan` are those of the cosine product. -/
+/-- The terms of the Fourier series of $`\theta_2'/\theta_2 + \tan` are those of the cosine product.
+-/
 private theorem jacobiThetaTwo_fourier_term_eq (τ z : ℂ) (n : ℕ) :
     4 * (-1) ^ (n + 1) * (cexp (π * I * τ) ^ (2 * n + 2) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
         sin (2 * (n + 1) * z) =
@@ -512,13 +543,13 @@ private theorem jacobiThetaTwo_fourier_term_eq (τ z : ℂ) (n : ℕ) :
   rw [neg_pow, ← pow_mul]
   ring_nf
 
-/-- **The logarithmic derivative of `θ₂`** (DLMF 20.5.11): at every `z` that is not a zero of
-`θ₂(·|τ)` off the real zeros `(m + ½)π`,
-`θ₂′(z|τ)/θ₂(z|τ) + tan z = -4 sin 2z ∑_{n ≥ 1} q^{2n} / (1 + 2 q^{2n} cos 2z + q^{4n})` with
-`q = e^{iπτ}`. The hypothesis `θ₂(z|τ) = 0 → cos z = 0` admits the real zeros `z = (m + ½)π`,
-where both sides vanish with the conventions `x / 0 = 0`, and forces `0 < τ.im` unless
-`cos z = 0`;
-it holds in the strip `|Im z| < π Im τ`. -/
+/-- *The logarithmic derivative of $`\theta_2`* (DLMF 20.5.11): at every {lean}`z` that is not a
+zero of $`\theta_2(\cdot|\tau)` off the real zeros $`(m + \tfrac{1}{2})\pi`,
+$`\theta_2'(z|\tau)/\theta_2(z|\tau) + \tan z = -4 \sin 2z \sum_{n \ge 1} q^{2n} / (1 + 2 q^{2n} \cos 2z + q^{4n})`
+with $`q = e^{i\pi\tau}`. The hypothesis $`\theta_2(z|\tau) = 0 \to \cos z = 0` admits the real
+zeros $`z = (m + \tfrac{1}{2})\pi`, where both sides vanish with the conventions $`x / 0 = 0`, and
+forces {lean}`0 < τ.im` unless {lean}`cos z = 0`; it holds in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem hasSum_logDeriv_jacobiThetaTwo_add_tan {z τ : ℂ}
     (hz : jacobiThetaTwo z τ = 0 → cos z = 0) :
     HasSum (fun n : ℕ ↦ -4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
@@ -538,9 +569,11 @@ theorem hasSum_logDeriv_jacobiThetaTwo_add_tan {z τ : ℂ}
   exact (hasSum_logDeriv_tprod_cos (Periodic.norm_exp_pi_mul_I_mul_sq_lt_one hτ) hk).congr_fun
     (jacobiThetaTwo_term_eq τ z)
 
-/-- **The Fourier series of `θ₂′/θ₂ + tan`** (DLMF 20.5.11): for `|Im z| < π Im τ`,
-`θ₂′(z|τ)/θ₂(z|τ) + tan z = 4 ∑_{n ≥ 1} (-1)ⁿ q^{2n} / (1 - q^{2n}) sin 2nz` with
-`q = e^{iπτ}`. Both sides vanish at the real zeros `z = (m + ½)π` of `θ₂`. -/
+/-- *The Fourier series of $`\theta_2'/\theta_2 + \tan`* (DLMF 20.5.11): for
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`,
+$`\theta_2'(z|\tau)/\theta_2(z|\tau) + \tan z = 4 \sum_{n \ge 1} (-1)^n q^{2n} / (1 - q^{2n}) \sin 2nz`
+with $`q = e^{i\pi\tau}`. Both sides vanish at the real zeros $`z = (m + \tfrac{1}{2})\pi` of
+$`\theta_2`. -/
 theorem hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier {z τ : ℂ} (hz : |z.im| < π * τ.im) :
     HasSum (fun n : ℕ ↦ 4 * (-1) ^ (n + 1) * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 - cexp (π * I * τ) ^ (2 * n + 2))) * sin (2 * (n + 1) * z))
@@ -552,8 +585,9 @@ theorem hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier {z τ : ℂ} (hz : |z.im|
   exact (hasSum_logDeriv_tprod_cos_fourier (b := -cexp (π * I * τ) ^ 2) hq2 hz').congr_fun
     (jacobiThetaTwo_fourier_term_eq τ z)
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan` converges locally uniformly to
-`θ₂′/θ₂ + tan` on the strip `|Im z| < π Im τ`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan` converges locally uniformly
+to $`\theta_2'/\theta_2 + \tan` on the strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`.
+-/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ -4 * sin (2 * z) *
         (cexp (π * I * τ) ^ (2 * n + 2) /
@@ -572,8 +606,9 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan (τ : ℂ) :
     (fun n z _ ↦ (jacobiThetaTwo_term_eq τ z n).symm)
     fun z hz ↦ (logDeriv_jacobiThetaTwo_add_tan hτ fun k ↦ hV k z hz).symm
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier` converges locally
-uniformly to `θ₂′/θ₂ + tan` on the strip `|Im z| < π Im τ`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaTwo_add_tan_fourier` converges locally
+uniformly to $`\theta_2'/\theta_2 + \tan` on the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan_fourier (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ 4 * (-1) ^ (n + 1) *
         (cexp (π * I * τ) ^ (2 * n + 2) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
@@ -592,7 +627,8 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaTwo_add_tan_fourier (τ : �
       (one_sub_two_mul_cos_add_sq_ne_zero hq2.le
         ((abs_im_lt_iff_norm_neg_sq_mul_exp_lt_one z τ).1 hz))).symm
 
-/-- Both series for `θ₂′/θ₂ + tan` converge absolutely in the strip `|Im z| < π Im τ`. -/
+/-- Both series for $`\theta_2'/\theta_2 + \tan` converge absolutely in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau`. -/
 theorem summable_norm_logDeriv_jacobiThetaTwo_series {z τ : ℂ} (hz : |z.im| < π * τ.im) :
     (Summable fun n : ℕ ↦ ‖-4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 2) /
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 2) * cos (2 * z) +
@@ -604,9 +640,9 @@ theorem summable_norm_logDeriv_jacobiThetaTwo_series {z τ : ℂ} (hz : |z.im| <
   simp only [jacobiThetaTwo_term_eq, jacobiThetaTwo_fourier_term_eq]
   exact ⟨summable_norm_four_mul_mul_sin_div hq2 z, summable_norm_four_mul_div_mul_sin hq2 hz'⟩
 
-/-! #### `θ₃` -/
+/-! #### $`\theta_3` -/
 
-/-- `θ₃′/θ₃` is the logarithmic derivative of the cosine product of `θ₃`. -/
+/-- $`\theta_3'/\theta_3` is the logarithmic derivative of the cosine product of $`\theta_3`. -/
 private theorem logDeriv_jacobiThetaThree_eq {τ : ℂ} (hτ : 0 < τ.im) :
     logDeriv (jacobiThetaThree · τ) = logDeriv fun w ↦ ∏' k : ℕ,
       (1 - 2 * (-cexp (π * I * τ) * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * w) +
@@ -614,7 +650,7 @@ private theorem logDeriv_jacobiThetaThree_eq {τ : ℂ} (hτ : 0 < τ.im) :
   rw [funext (jacobiThetaThree_eq_mul_tprod_cos hτ)]
   exact funext fun z ↦ logDeriv_const_mul z _ (tprod_one_sub_exp_pi_mul_I_mul_pow_ne_zero hτ)
 
-/-- The terms of the first series of `θ₃′/θ₃` are those of the cosine product. -/
+/-- The terms of the first series of $`\theta_3'/\theta_3` are those of the cosine product. -/
 private theorem jacobiThetaThree_term_eq (τ z : ℂ) (n : ℕ) :
     -4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 2))) =
@@ -628,7 +664,7 @@ private theorem jacobiThetaThree_term_eq (τ z : ℂ) (n : ℕ) :
     1 + 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 2) by ring]
   ring
 
-/-- The terms of the Fourier series of `θ₃′/θ₃` are those of the cosine product. -/
+/-- The terms of the Fourier series of $`\theta_3'/\theta_3` are those of the cosine product. -/
 private theorem jacobiThetaThree_fourier_term_eq (τ z : ℂ) (n : ℕ) :
     4 * (-1) ^ (n + 1) * (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
         sin (2 * (n + 1) * z) =
@@ -637,9 +673,9 @@ private theorem jacobiThetaThree_fourier_term_eq (τ z : ℂ) (n : ℕ) :
   rw [neg_pow, ← pow_mul]
   ring_nf
 
-/-- **The logarithmic derivative of `θ₃`** (DLMF 20.5.12): wherever `θ₃(z|τ) ≠ 0`,
-`θ₃′(z|τ)/θ₃(z|τ) = -4 sin 2z ∑_{n ≥ 1} q^{2n-1} / (1 + 2 q^{2n-1} cos 2z + q^{4n-2})` with
-`q = e^{iπτ}`. -/
+/-- *The logarithmic derivative of $`\theta_3`* (DLMF 20.5.12): wherever $`\theta_3(z|\tau) \ne 0`,
+$`\theta_3'(z|\tau)/\theta_3(z|\tau) = -4 \sin 2z \sum_{n \ge 1} q^{2n-1} / (1 + 2 q^{2n-1} \cos 2z + q^{4n-2})`
+with $`q = e^{i\pi\tau}`. -/
 theorem hasSum_logDeriv_jacobiThetaThree {z τ : ℂ} (hz : jacobiThetaThree z τ ≠ 0) :
     HasSum (fun n : ℕ ↦ -4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 2))))
@@ -650,8 +686,10 @@ theorem hasSum_logDeriv_jacobiThetaThree {z τ : ℂ} (hz : jacobiThetaThree z �
   refine (hasSum_logDeriv_tprod_cos hq2 fun k hk ↦ hz ?_).congr_fun (jacobiThetaThree_term_eq τ z)
   rw [jacobiThetaThree_eq_mul_tprod_cos hτ, tprod_cos_eq_zero hk, mul_zero]
 
-/-- **The Fourier series of `θ₃′/θ₃`** (DLMF 20.5.12): for `|Im z| < π Im τ / 2`,
-`θ₃′(z|τ)/θ₃(z|τ) = 4 ∑_{n ≥ 1} (-1)ⁿ qⁿ / (1 - q^{2n}) sin 2nz` with `q = e^{iπτ}`. -/
+/-- *The Fourier series of $`\theta_3'/\theta_3`* (DLMF 20.5.12): for
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`,
+$`\theta_3'(z|\tau)/\theta_3(z|\tau) = 4 \sum_{n \ge 1} (-1)^n q^n / (1 - q^{2n}) \sin 2nz` with
+$`q = e^{i\pi\tau}`. -/
 theorem hasSum_logDeriv_jacobiThetaThree_fourier {z τ : ℂ} (hz : |z.im| < π * τ.im / 2) :
     HasSum (fun n : ℕ ↦ 4 * (-1) ^ (n + 1) *
         (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) * sin (2 * (n + 1) * z))
@@ -663,8 +701,8 @@ theorem hasSum_logDeriv_jacobiThetaThree_fourier {z τ : ℂ} (hz : |z.im| < π 
     ((abs_im_lt_half_iff_norm_neg_mul_exp_lt_one z τ).1 hz)).congr_fun
       (jacobiThetaThree_fourier_term_eq τ z)
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaThree` converges locally uniformly to
-`θ₃′/θ₃` on the strip `|Im z| < π Im τ / 2`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaThree` converges locally uniformly to
+$`\theta_3'/\theta_3` on the strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ -4 * sin (2 * z) *
         (cexp (π * I * τ) ^ (2 * n + 1) /
@@ -683,8 +721,9 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree (τ : ℂ) :
   funext n z
   exact jacobiThetaThree_term_eq τ z n
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaThree_fourier` converges locally uniformly to
-`θ₃′/θ₃` on the strip `|Im z| < π Im τ / 2`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaThree_fourier` converges locally
+uniformly to $`\theta_3'/\theta_3` on the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree_fourier (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦
         4 * (-1) ^ (n + 1) * (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
@@ -701,7 +740,8 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaThree_fourier (τ : ℂ) :
   funext n z
   exact jacobiThetaThree_fourier_term_eq τ z n
 
-/-- Both series for `θ₃′/θ₃` converge absolutely in the strip `|Im z| < π Im τ / 2`. -/
+/-- Both series for $`\theta_3'/\theta_3` converge absolutely in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem summable_norm_logDeriv_jacobiThetaThree_series {z τ : ℂ} (hz : |z.im| < π * τ.im / 2) :
     (Summable fun n : ℕ ↦ ‖-4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 + 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) +
@@ -714,9 +754,9 @@ theorem summable_norm_logDeriv_jacobiThetaThree_series {z τ : ℂ} (hz : |z.im|
   simp only [jacobiThetaThree_term_eq, jacobiThetaThree_fourier_term_eq]
   exact ⟨summable_norm_four_mul_mul_sin_div hq2 z, summable_norm_four_mul_div_mul_sin hq2 hz'⟩
 
-/-! #### `θ₄` -/
+/-! #### $`\theta_4` -/
 
-/-- `θ₄′/θ₄` is the logarithmic derivative of the cosine product of `θ₄`. -/
+/-- $`\theta_4'/\theta_4` is the logarithmic derivative of the cosine product of $`\theta_4`. -/
 private theorem logDeriv_jacobiThetaFour_eq {τ : ℂ} (hτ : 0 < τ.im) :
     logDeriv (jacobiThetaFour · τ) = logDeriv fun w ↦ ∏' k : ℕ,
       (1 - 2 * (cexp (π * I * τ) * (cexp (π * I * τ) ^ 2) ^ k) * cos (2 * w) +
@@ -724,7 +764,7 @@ private theorem logDeriv_jacobiThetaFour_eq {τ : ℂ} (hτ : 0 < τ.im) :
   rw [funext (jacobiThetaFour_eq_mul_tprod_cos hτ)]
   exact funext fun z ↦ logDeriv_const_mul z _ (tprod_one_sub_exp_pi_mul_I_mul_pow_ne_zero hτ)
 
-/-- The terms of the first series of `θ₄′/θ₄` are those of the cosine product. -/
+/-- The terms of the first series of $`\theta_4'/\theta_4` are those of the cosine product. -/
 private theorem jacobiThetaFour_term_eq (τ z : ℂ) (n : ℕ) :
     4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 2))) =
@@ -735,7 +775,7 @@ private theorem jacobiThetaFour_term_eq (τ z : ℂ) (n : ℕ) :
     show (cexp (π * I * τ) ^ (2 * n + 1)) ^ 2 = cexp (π * I * τ) ^ (4 * n + 2) by ring]
   ring
 
-/-- The terms of the Fourier series of `θ₄′/θ₄` are those of the cosine product. -/
+/-- The terms of the Fourier series of $`\theta_4'/\theta_4` are those of the cosine product. -/
 private theorem jacobiThetaFour_fourier_term_eq (τ z : ℂ) (n : ℕ) :
     4 * (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
         sin (2 * (n + 1) * z) =
@@ -744,9 +784,9 @@ private theorem jacobiThetaFour_fourier_term_eq (τ z : ℂ) (n : ℕ) :
   rw [← pow_mul]
   ring_nf
 
-/-- **The logarithmic derivative of `θ₄`** (DLMF 20.5.13): wherever `θ₄(z|τ) ≠ 0`,
-`θ₄′(z|τ)/θ₄(z|τ) = 4 sin 2z ∑_{n ≥ 1} q^{2n-1} / (1 - 2 q^{2n-1} cos 2z + q^{4n-2})` with
-`q = e^{iπτ}`. -/
+/-- *The logarithmic derivative of $`\theta_4`* (DLMF 20.5.13): wherever $`\theta_4(z|\tau) \ne 0`,
+$`\theta_4'(z|\tau)/\theta_4(z|\tau) = 4 \sin 2z \sum_{n \ge 1} q^{2n-1} / (1 - 2 q^{2n-1} \cos 2z + q^{4n-2})`
+with $`q = e^{i\pi\tau}`. -/
 theorem hasSum_logDeriv_jacobiThetaFour {z τ : ℂ} (hz : jacobiThetaFour z τ ≠ 0) :
     HasSum (fun n : ℕ ↦ 4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) + cexp (π * I * τ) ^ (4 * n + 2))))
@@ -757,8 +797,10 @@ theorem hasSum_logDeriv_jacobiThetaFour {z τ : ℂ} (hz : jacobiThetaFour z τ 
   refine (hasSum_logDeriv_tprod_cos hq2 fun k hk ↦ hz ?_).congr_fun (jacobiThetaFour_term_eq τ z)
   rw [jacobiThetaFour_eq_mul_tprod_cos hτ, tprod_cos_eq_zero hk, mul_zero]
 
-/-- **The Fourier series of `θ₄′/θ₄`** (DLMF 20.5.13): for `|Im z| < π Im τ / 2`,
-`θ₄′(z|τ)/θ₄(z|τ) = 4 ∑_{n ≥ 1} qⁿ / (1 - q^{2n}) sin 2nz` with `q = e^{iπτ}`. -/
+/-- *The Fourier series of $`\theta_4'/\theta_4`* (DLMF 20.5.13): for
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`,
+$`\theta_4'(z|\tau)/\theta_4(z|\tau) = 4 \sum_{n \ge 1} q^n / (1 - q^{2n}) \sin 2nz` with
+$`q = e^{i\pi\tau}`. -/
 theorem hasSum_logDeriv_jacobiThetaFour_fourier {z τ : ℂ} (hz : |z.im| < π * τ.im / 2) :
     HasSum (fun n : ℕ ↦ 4 * (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
         sin (2 * (n + 1) * z))
@@ -769,8 +811,8 @@ theorem hasSum_logDeriv_jacobiThetaFour_fourier {z τ : ℂ} (hz : |z.im| < π *
     ((abs_im_lt_half_iff_norm_mul_exp_lt_one z τ).1 hz)).congr_fun
       (jacobiThetaFour_fourier_term_eq τ z)
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaFour` converges locally uniformly to
-`θ₄′/θ₄` on the strip `|Im z| < π Im τ / 2`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaFour` converges locally uniformly to
+$`\theta_4'/\theta_4` on the strip $`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ 4 * sin (2 * z) *
         (cexp (π * I * τ) ^ (2 * n + 1) /
@@ -788,8 +830,9 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour (τ : ℂ) :
   funext n z
   exact jacobiThetaFour_term_eq τ z n
 
-/-- The series of `TauCeti.hasSum_logDeriv_jacobiThetaFour_fourier` converges locally uniformly to
-`θ₄′/θ₄` on the strip `|Im z| < π Im τ / 2`. -/
+/-- The series of {name}`TauCeti.hasSum_logDeriv_jacobiThetaFour_fourier` converges locally
+uniformly to $`\theta_4'/\theta_4` on the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour_fourier (τ : ℂ) :
     HasSumLocallyUniformlyOn (fun (n : ℕ) (z : ℂ) ↦
         4 * (cexp (π * I * τ) ^ (n + 1) / (1 - cexp (π * I * τ) ^ (2 * n + 2))) *
@@ -806,7 +849,8 @@ theorem hasSumLocallyUniformlyOn_logDeriv_jacobiThetaFour_fourier (τ : ℂ) :
   funext n z
   exact jacobiThetaFour_fourier_term_eq τ z n
 
-/-- Both series for `θ₄′/θ₄` converge absolutely in the strip `|Im z| < π Im τ / 2`. -/
+/-- Both series for $`\theta_4'/\theta_4` converge absolutely in the strip
+$`|\operatorname{Im} z| < \pi \operatorname{Im} \tau / 2`. -/
 theorem summable_norm_logDeriv_jacobiThetaFour_series {z τ : ℂ} (hz : |z.im| < π * τ.im / 2) :
     (Summable fun n : ℕ ↦ ‖4 * sin (2 * z) * (cexp (π * I * τ) ^ (2 * n + 1) /
         (1 - 2 * cexp (π * I * τ) ^ (2 * n + 1) * cos (2 * z) +

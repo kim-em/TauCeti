@@ -13,44 +13,50 @@ import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trigonometric and Jacobi forms of Heun's equation
 
-Under the substitutions `z = sin² θ` and `z = sn²(ζ, k)`, Heun's equation (DLMF 31.2.1) becomes
-an equation in `θ` with trigonometric coefficients (DLMF 31.2.5–31.2.6) and an equation in `ζ`
-with Jacobian elliptic coefficients (DLMF 31.2.7–31.2.8). Each is the second-order chain rule,
-`(w ∘ φ)'' = φ'² w''(φ) + φ'' w'(φ)`, followed by the identity `cos² = 1 - sin²` (respectively
-`cn² = 1 - sn²` and `dn² = 1 - k² sn²`).
+Under the substitutions $`z = \sin^2 \theta` and $`z = sn^2(\zeta, k)`, Heun's equation (DLMF
+31.2.1) becomes an equation in $`\theta` with trigonometric coefficients (DLMF 31.2.5–31.2.6) and an
+equation in $`\zeta` with Jacobian elliptic coefficients (DLMF 31.2.7–31.2.8). Each is the
+second-order chain rule, $`(w \circ \varphi)'' = \varphi'^2 w''(\varphi) + \varphi'' w'(\varphi)`,
+followed by the identity $`\cos^2 = 1 - \sin^2` (respectively $`cn^2 = 1 - sn^2` and
+$`dn^2 = 1 - k^2 sn^2`).
 
 ## Main results
 
-* `TauCeti.IsHeunSolutionOn.deriv_deriv_comp`: for a solution `w` of Heun's equation on a
-  neighborhood of `φ t` and a map `φ` that is differentiable near `t` with `φ'` differentiable at
-  `t`, the second derivative of `w ∘ φ` at `t` is `φ'' w' - φ'² (P w' + Q w)`, with `P` and `Q`
-  the coefficients of Heun's equation at `φ t`.
-* `TauCeti.heun_trigonometric_form`: if `w` solves Heun's equation near `sin² θ` and
-  `sin θ ≠ 0`, `cos θ ≠ 0`, then `W(θ) = w(sin² θ)` satisfies
-  `W'' + ((2γ - 1) cot θ - (2δ - 1) tan θ - ε sin 2θ/(a - sin² θ)) W'`
-  `+ 4(αβ sin² θ - q)/(a - sin² θ) W = 0` at `θ` (DLMF 31.2.6). At a point where
-  `sin² θ = a` the two terms with the denominator `a - sin² θ` are `0` by Lean's convention
-  `x / 0 = 0`, and the equation still holds there, because Heun's equation at `z = a` is
-  read with the same convention.
-* `TauCeti.heun_jacobi_form`: for a real modulus `k ≠ 0` with `k² < 1` and `a = k⁻²`, if `w`
-  solves Heun's equation near `sn²(ζ, k)` and `sn(ζ, k) ≠ 0`, `cn(ζ, k) ≠ 0`, then
-  `W(ζ) = w(sn²(ζ, k))` satisfies
-  `W'' + ((2γ - 1) cn dn/sn - (2δ - 1) sn dn/cn - (2ε - 1) k² sn cn/dn) W'`
-  `+ 4k²(αβ sn² - q) W = 0` at `ζ` (DLMF 31.2.8); this covers every `ζ ∈ (0, K(k))`.
+* {forward}`TauCeti.IsHeunSolutionOn.deriv_deriv_comp`: for a solution $`w` of Heun's equation on a
+  neighborhood of $`\varphi t` and a map $`\varphi` that is differentiable near $`t` with
+  $`\varphi'` differentiable at $`t`, the second derivative of $`w \circ \varphi` at $`t` is
+  $`\varphi'' w' - \varphi'^2 (P w' + Q w)`, with $`P` and $`Q` the coefficients of Heun's equation
+  at $`\varphi t`.
+* {forward}`TauCeti.heun_trigonometric_form`: if $`w` solves Heun's equation near $`\sin^2 \theta`
+  and $`\sin \theta \ne 0`, $`\cos \theta \ne 0`, then $`W(\theta) = w(\sin^2 \theta)` satisfies
+  $`W'' + ((2\gamma - 1) \cot \theta - (2\delta - 1) \tan \theta - \varepsilon \sin 2\theta/(a - \sin^2 \theta)) W'`
+  $`+ 4(\alpha\beta \sin^2 \theta - q)/(a - \sin^2 \theta) W = 0` at $`\theta` (DLMF 31.2.6). At a
+  point where $`\sin^2 \theta = a` the two terms with the denominator $`a - \sin^2 \theta` are $`0`
+  by Lean's convention $`x / 0 = 0`, and the equation still holds there, because Heun's equation at
+  $`z = a` is read with the same convention.
+* {forward}`TauCeti.heun_jacobi_form`: for a real modulus $`k \ne 0` with $`k^2 < 1` and
+  $`a = k^{-2}`, if $`w` solves Heun's equation near $`sn^2(\zeta, k)` and $`sn(\zeta, k) \ne 0`,
+  $`cn(\zeta, k) \ne 0`, then $`W(\zeta) = w(sn^2(\zeta, k))` satisfies
+  $`W'' + ((2\gamma - 1) cn dn/sn - (2\delta - 1) sn dn/cn - (2\varepsilon - 1) k^2 sn cn/dn) W'`
+  $`+ 4k^2(\alpha\beta sn^2 - q) W = 0` at $`\zeta` (DLMF 31.2.8); this covers every
+  $`\zeta \in (0, K(k))`.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A, §2.4,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A, §2.4,
   (2.4.19)–(2.4.20), pp. 21–24.
-* *NIST Digital Library of Mathematical Functions*, equations 31.2.5–31.2.8.
+* _NIST Digital Library of Mathematical Functions_, equations 31.2.5–31.2.8.
 
-The trigonometric form is adapted from `DLMF.Heun.heun_trigonometricForm` in B. Braams' lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Heun/Basic/Equation.lean`, restated
-pointwise.
+The trigonometric form is adapted from the source's trigonometric-form lemma for Heun's equation in
+B. Braams' lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Heun/Basic/Equation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/Basic/Equation.lean), restated pointwise.
 -/
 
 open Filter Complex
@@ -62,12 +68,14 @@ open TauCeti.Real (jacobiSn jacobiCn jacobiDn)
 
 variable {a q α β γ δ : ℂ} {w : ℂ → ℂ} {U : Set ℂ}
 
-/-- **Change of the independent variable in Heun's equation.** Let `w` solve Heun's equation on
-a neighborhood of `φ t`, where `φ` is differentiable near `t` (over a field `𝕜` acting on `ℂ`)
-and `φ'` is differentiable at `t`. Then the second derivative of `w ∘ φ` at `t` is
-`φ''(t) w'(z) - φ'(t)² (P(z) w'(z) + Q(z) w(z))` with `z = φ t`, where
-`P(z) = γ/z + δ/(z - 1) + ε/(z - a)` and `Q(z) = (αβz - q)/(z(z - 1)(z - a))` are the
-coefficients of Heun's equation (read with `x / 0 = 0` at the singular points). -/
+/-- *Change of the independent variable in Heun's equation.* Let {lean}`w` solve Heun's equation on
+a neighborhood of {lean}`φ t`, where {lean}`φ` is differentiable near {lean}`t` (over a field
+{lean}`𝕜` acting on $`\mathbb{C}`) and $`\varphi'` is differentiable at {lean}`t`. Then the second
+derivative of $`w \circ \varphi` at {lean}`t` is
+$`\varphi''(t) w'(z) - \varphi'(t)^2 (P(z) w'(z) + Q(z) w(z))` with $`z = \varphi t`, where
+$`P(z) = \gamma/z + \delta/(z - 1) + \varepsilon/(z - a)` and
+$`Q(z) = (\alpha\beta z - q)/(z(z - 1)(z - a))` are the coefficients of Heun's equation (read with
+$`x / 0 = 0` at the singular points). -/
 public theorem IsHeunSolutionOn.deriv_deriv_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra 𝕜 ℂ] {φ : 𝕜 → ℂ} {t : 𝕜} (hw : IsHeunSolutionOn a q α β γ δ w U)
     (hU : U ∈ 𝓝 (φ t)) (hφ : ∀ᶠ s in 𝓝 t, DifferentiableAt 𝕜 φ s)
@@ -82,13 +90,14 @@ public theorem IsHeunSolutionOn.deriv_deriv_comp {𝕜 : Type*} [NontriviallyNor
   rw [hchain.deriv, smul_eq_mul, smul_eq_mul]
   linear_combination deriv φ t ^ 2 * hw.eq (mem_of_mem_nhds hU)
 
-/-- **The trigonometric form of Heun's equation** (DLMF 31.2.5–31.2.6; Ronveaux Part A,
-(2.4.19)–(2.4.20)). If `w` solves Heun's equation on a neighborhood of `sin² θ`, with
-`sin θ ≠ 0` and `cos θ ≠ 0`, then `W(θ) = w(sin² θ)` satisfies
-`W'' + ((2γ - 1) cot θ - (2δ - 1) tan θ - ε sin 2θ/(a - sin² θ)) W'`
-`+ 4(αβ sin² θ - q)/(a - sin² θ) W = 0` at `θ`, where `ε = α + β + 1 - γ - δ`. When
-`sin² θ = a`, both sides of the computation use `x / 0 = 0` (here and in Heun's equation at
-`z = a`), and the identity still holds. -/
+/-- *The trigonometric form of Heun's equation* (DLMF 31.2.5–31.2.6; Ronveaux Part A,
+(2.4.19)–(2.4.20)). If {lean}`w` solves Heun's equation on a neighborhood of $`\sin^2 \theta`, with
+{lean}`sin θ ≠ 0` and {lean}`cos θ ≠ 0`, then $`W(\theta) = w(\sin^2 \theta)` satisfies
+$`W'' + ((2\gamma - 1) \cot \theta - (2\delta - 1) \tan \theta - \varepsilon \sin 2\theta/(a - \sin^2 \theta)) W'`
+$`+ 4(\alpha\beta \sin^2 \theta - q)/(a - \sin^2 \theta) W = 0` at {lean}`θ`, where
+$`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`. When $`\sin^2 \theta = a`, both sides of the
+computation use $`x / 0 = 0` (here and in Heun's equation at $`z = a`), and the identity still
+holds. -/
 public theorem heun_trigonometric_form {θ : ℂ} (hU : U ∈ 𝓝 (sin θ ^ 2))
     (hw : IsHeunSolutionOn a q α β γ δ w U) (hs : sin θ ≠ 0) (hc : cos θ ≠ 0) :
     let W := fun θ : ℂ ↦ w (sin θ ^ 2)
@@ -122,12 +131,14 @@ public theorem heun_trigonometric_form {θ : ℂ} (hU : U ∈ 𝓝 (sin θ ^ 2))
   field_simp
   ring
 
-/-- **The Jacobi form of Heun's equation** (DLMF 31.2.7–31.2.8; Ronveaux Part A, §2.4). Let
-`k ≠ 0` be a real modulus with `k² < 1` and `a = k⁻²`. If `w` solves Heun's equation on a
-neighborhood of `sn²(ζ, k)`, with `sn(ζ, k) ≠ 0` and `cn(ζ, k) ≠ 0` (for instance for
-`ζ ∈ (0, K(k))`), then `W(ζ) = w(sn²(ζ, k))` satisfies
-`W'' + ((2γ - 1) cn dn/sn - (2δ - 1) sn dn/cn - (2ε - 1) k² sn cn/dn) W'`
-`+ 4k²(αβ sn² - q) W = 0` at `ζ`, where `ε = α + β + 1 - γ - δ`. -/
+/-- *The Jacobi form of Heun's equation* (DLMF 31.2.7–31.2.8; Ronveaux Part A, §2.4). Let $`k \ne 0`
+be a real modulus with $`k^2 < 1` and $`a = k^{-2}`. If {lean}`w` solves Heun's equation on a
+neighborhood of $`sn^2(\zeta, k)`, with $`sn(\zeta, k) \ne 0` and $`cn(\zeta, k) \ne 0` (for
+instance for $`\zeta \in (0, K(k))`), then $`W(\zeta) = w(sn^2(\zeta, k))` satisfies
+$`W'' + ((2\gamma - 1) cn dn/sn - (2\delta - 1) sn dn/cn - (2\varepsilon - 1) k^2 sn cn/dn) W'`
+$`+ 4k^2(\alpha\beta sn^2 - q) W = 0` at {lean}`ζ`, where
+$`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`.
+-/
 public theorem heun_jacobi_form {k : ℝ} (hk : k ^ 2 < 1) (hk₀ : k ≠ 0) {ζ : ℝ}
     (hU : U ∈ 𝓝 ((jacobiSn k ζ : ℂ) ^ 2))
     (hw : IsHeunSolutionOn ((k : ℂ) ^ 2)⁻¹ q α β γ δ w U)

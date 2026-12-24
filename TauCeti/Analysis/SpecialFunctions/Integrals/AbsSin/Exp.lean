@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace transform of `|sin|`
+# The Laplace transform of $`|\sin|`
 
-For `0 < a` the rectified sine `|sin t|` has the Laplace transform
+For $`0 < a` the rectified sine $`|\sin t|` has the Laplace transform
 
-`∫_{t > 0} |sin t| e^{-a t} dt = (1 + e^{-π a}) / ((1 - e^{-π a}) (1 + a²))`,
+$`\int_{t > 0} |\sin t| e^{-a t} dt = (1 + e^{-\pi a}) / ((1 - e^{-\pi a}) (1 + a^2))`,
 
-and, since `|sin|` is even, the two-sided transform
-`∫_ℝ |sin t| e^{-a |t|} dt` is twice that. One arch contributes
-`∫_0^π sin t e^{-a t} dt = (1 + e^{-π a}) / (1 + a²)`, and since `|sin|` is `π`-periodic every
-later arch contributes the same amount damped by a further factor `e^{-π a}`; summing the
-geometric series gives the closed form.
+and, since $`|\sin|` is even, the two-sided transform $`\int_{\mathbb{R}} |\sin t| e^{-a |t|} dt` is
+twice that. One arch contributes $`\int_0^{\pi} \sin t e^{-a t} dt = (1 + e^{-\pi a}) / (1 + a^2)`,
+and since $`|\sin|` is $`\pi`-periodic every later arch contributes the same amount damped by a
+further factor $`e^{-\pi a}`; summing the geometric series gives the closed form.
 
 ## Main declarations
 
-* `TauCeti.integral_sin_mul_exp_neg_mul_zero_pi`: the integral over one arch;
-* `TauCeti.integral_abs_sin_mul_exp_neg_mul_Ioi`: the one-sided Laplace transform of `|sin|`;
-* `TauCeti.integral_abs_sin_mul_exp_neg_mul_abs`: the two-sided transform
-  `∫_ℝ |sin t| e^{-a |t|} dt = 2 (1 + e^{-π a}) / ((1 - e^{-π a}) (1 + a²))`.
+* {forward}`TauCeti.integral_sin_mul_exp_neg_mul_zero_pi`: the integral over one arch;
+* {forward}`TauCeti.integral_abs_sin_mul_exp_neg_mul_Ioi`: the one-sided Laplace transform of
+  $`|\sin|`;
+* {forward}`TauCeti.integral_abs_sin_mul_exp_neg_mul_abs`: the two-sided transform
+  $`\int_{\mathbb{R}} |\sin t| e^{-a |t|} dt = 2 (1 + e^{-\pi a}) / ((1 - e^{-\pi a}) (1 + a^2))`.
 -/
 
 public section
@@ -35,8 +38,8 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **The Laplace integral of `sin` over one arch.** For every real `a`,
-`∫_0^π sin t e^{-a t} dt = (1 + e^{-π a}) / (1 + a²)`. -/
+/-- *The Laplace integral of $`\sin` over one arch.* For every real {lean}`a`,
+$`\int_0^{\pi} \sin t e^{-a t} dt = (1 + e^{-\pi a}) / (1 + a^2)`. -/
 theorem integral_sin_mul_exp_neg_mul_zero_pi (a : ℝ) :
     ∫ t in (0 : ℝ)..π, Real.sin t * Real.exp (-(a * t)) =
       (1 + Real.exp (-(π * a))) / (1 + a ^ 2) := by
@@ -60,8 +63,8 @@ theorem integral_sin_mul_exp_neg_mul_zero_pi (a : ℝ) :
   field_simp
   ring
 
-/-- For `0 < a`, the function `t ↦ |sin t| e^{-a t}` is integrable on `(0, ∞)`: it is
-dominated by `e^{-a t}`. -/
+/-- For $`0 < a`, the function $`t \mapsto |\sin t| e^{-a t}` is integrable on $`(0, \infty)`: it is
+dominated by $`e^{-a t}`. -/
 theorem integrableOn_abs_sin_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun t ↦ |Real.sin t| * Real.exp (-(a * t))) (Ioi 0) := by
   have hexp : IntegrableOn (fun t : ℝ ↦ Real.exp (-(a * t))) (Ioi 0) := by
@@ -70,8 +73,8 @@ theorem integrableOn_abs_sin_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) :
   rw [Real.norm_eq_abs, abs_mul, abs_abs, Real.abs_exp]
   exact mul_le_of_le_one_left (Real.exp_pos _).le (Real.abs_sin_le_one t)
 
-/-- **The Laplace transform of `|sin|`.** For `0 < a`,
-`∫_{t > 0} |sin t| e^{-a t} dt = (1 + e^{-π a}) / ((1 - e^{-π a}) (1 + a²))`. -/
+/-- *The Laplace transform of $`|\sin|`.* For $`0 < a`,
+$`\int_{t > 0} |\sin t| e^{-a t} dt = (1 + e^{-\pi a}) / ((1 - e^{-\pi a}) (1 + a^2))`. -/
 theorem integral_abs_sin_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) :
     ∫ t in Ioi (0 : ℝ), |Real.sin t| * Real.exp (-(a * t)) =
       (1 + Real.exp (-(π * a))) / ((1 - Real.exp (-(π * a))) * (1 + a ^ 2)) := by
@@ -106,8 +109,8 @@ theorem integral_abs_sin_mul_exp_neg_mul_Ioi {a : ℝ} (ha : 0 < a) :
   rw [eq_div_iff (mul_ne_zero hne (by positivity))]
   linear_combination -key
 
-/-- For `0 < a`, the function `t ↦ |sin t| e^{-a |t|}` is integrable on `ℝ`: it is dominated by
-`e^{-a |t|}`. -/
+/-- For $`0 < a`, the function $`t \mapsto |\sin t| e^{-a |t|}` is integrable on $`\mathbb{R}`: it
+is dominated by $`e^{-a |t|}`. -/
 theorem integrable_abs_sin_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
     Integrable fun t ↦ |Real.sin t| * Real.exp (-(a * |t|)) := by
   refine (integrable_exp_neg_mul_abs ha).mono' (by fun_prop)
@@ -115,8 +118,8 @@ theorem integrable_abs_sin_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
   rw [Real.norm_eq_abs, abs_mul, abs_abs, Real.abs_exp]
   exact mul_le_of_le_one_left (Real.exp_pos _).le (Real.abs_sin_le_one t)
 
-/-- **The two-sided Laplace transform of `|sin|`.** For `0 < a`,
-`∫_ℝ |sin t| e^{-a |t|} dt = 2 (1 + e^{-π a}) / ((1 - e^{-π a}) (1 + a²))`. -/
+/-- *The two-sided Laplace transform of $`|\sin|`.* For $`0 < a`,
+$`\int_{\mathbb{R}} |\sin t| e^{-a |t|} dt = 2 (1 + e^{-\pi a}) / ((1 - e^{-\pi a}) (1 + a^2))`. -/
 theorem integral_abs_sin_mul_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) :
     ∫ t, |Real.sin t| * Real.exp (-(a * |t|)) =
       2 * (1 + Real.exp (-(π * a))) / ((1 - Real.exp (-(π * a))) * (1 + a ^ 2)) := by

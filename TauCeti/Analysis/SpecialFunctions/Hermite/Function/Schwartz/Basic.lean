@@ -10,18 +10,22 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Ladder
 public import TauCeti.RingTheory.Polynomial.Hermite.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite functions in Schwartz space
 
 This file packages the real Hermite functions as Schwartz functions.  The construction first
-shows directly that the Gaussian `x ↦ exp (-x² / 2)` is rapidly decreasing, using Mathlib's
+shows directly that the Gaussian $`x \mapsto \exp (-x^2 / 2)` is rapidly decreasing, using Mathlib's
 formula for all of its derivatives in terms of Hermite polynomials.  Multiplication by the
-polynomial factor then uses `SchwartzMap.smulLeftCLM`.
+polynomial factor then uses {name}`SchwartzMap.smulLeftCLM`.
 
-The resulting `hermiteSchwartzMap` has `hermiteFunction` as its underlying function.  The
-pointwise position and derivative ladder relations are also recorded as equalities in Schwartz
-space, so later constructions can use Mathlib's continuous operators on `𝓢(ℝ, ℝ)`.
+The resulting {forward (full := TauCeti.hermiteSchwartzMap)}`hermiteSchwartzMap` has
+{forward_lean (ns := TauCeti)}`hermiteFunction` as its underlying function. The pointwise position
+and derivative ladder relations are also recorded as equalities in Schwartz space, so later
+constructions can use Mathlib's continuous operators on $`\mathcal{S}(\mathbb{R}, \mathbb{R})`.
 -/
 
 public section
@@ -127,14 +131,15 @@ private theorem hasTemperateGrowth_hermiteFactor (n : ℕ) :
   exact hcomp.mul (Function.HasTemperateGrowth.const
     (Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi))⁻¹)
 
-/-- The `n`th Hermite function, as an element of the real Schwartz space `𝓢(ℝ, ℝ)`. -/
+/-- The {lean}`n`th Hermite function, as an element of the real Schwartz space
+$`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 noncomputable def hermiteSchwartzMap (n : ℕ) : 𝓢(ℝ, ℝ) :=
   SchwartzMap.smulLeftCLM ℝ
     (fun x : ℝ => aeval (x * Real.sqrt 2) (hermite n) /
       Real.sqrt ((n.factorial : ℝ) * Real.sqrt Real.pi))
     gaussianSchwartzMap
 
-/-- The underlying function of `hermiteSchwartzMap n` is `hermiteFunction n`. -/
+/-- The underlying function of {lean}`hermiteSchwartzMap n` is {lean}`hermiteFunction n`. -/
 @[simp]
 theorem hermiteSchwartzMap_apply (n : ℕ) (x : ℝ) :
     hermiteSchwartzMap n x = hermiteFunction n x := by
@@ -144,7 +149,7 @@ theorem hermiteSchwartzMap_apply (n : ℕ) (x : ℝ) :
   simp only [smul_eq_mul]
   ring
 
-/-- The coercion of `hermiteSchwartzMap n` is the pointwise Hermite function. -/
+/-- The coercion of {lean}`hermiteSchwartzMap n` is the pointwise Hermite function. -/
 @[simp]
 theorem coe_hermiteSchwartzMap (n : ℕ) :
     ⇑(hermiteSchwartzMap n) = hermiteFunction n := by

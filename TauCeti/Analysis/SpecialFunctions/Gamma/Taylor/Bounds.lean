@@ -10,25 +10,32 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import TauCeti.Analysis.SpecialFunctions.Gamma.SpecialValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Taylor lower bounds for `log Γ` at `1`
+# Taylor lower bounds for $`\log \Gamma` at $`1`
 
-Near `1`, `log Γ(1 + t) = -γ t + ζ(2) t² / 2 + O(t³)` with `ζ(2) = π² / 6 = ψ′(1)`. This file
-proves explicit one-sided versions of this expansion on the real axis: a third-order lower bound
-to the right of `1` and a second-order lower bound to the left of `1`. Both follow by integrating
-twice from `1`, using that `ψ′` decreases on `(0, ∞)` and the Lipschitz bound
-`ψ′(1) - ψ′(1 + s) ≤ (1 + π² / 6) s`, which comes from Gauss' series `ψ′(x) = ∑ₙ 1 / (x + n)²`.
+Near $`1`, $`\log \Gamma(1 + t) = -\gamma t + \zeta(2) t^2 / 2 + O(t^3)` with
+$`\zeta(2) = \pi^2 / 6 = \psi'(1)`. This file proves explicit one-sided versions of this expansion
+on the real axis: a third-order lower bound to the right of $`1` and a second-order lower bound to
+the left of $`1`. Both follow by integrating twice from $`1`, using that $`\psi'` decreases on
+$`(0, \infty)` and the Lipschitz bound $`\psi'(1) - \psi'(1 + s) \le (1 + \pi^2 / 6) s`, which comes
+from Gauss' series $`\psi'(x) = \sum_n 1 / (x + n)^2`.
 
 ## Main results
 
-* `Real.deriv_digamma_one_sub_deriv_digamma_one_add_le`:
-  `ψ′(1) - ψ′(1 + s) ≤ (1 + π² / 6) s` for `s ≥ 0`.
-* `Real.log_Gamma_one_add_ge`: `-γ t + π² t² / 12 - 4 t³ / 9 ≤ log Γ(1 + t)` for `t ≥ 0`.
-* `Real.log_Gamma_one_sub_ge`: `γ r + π² r² / 12 ≤ log Γ(1 - r)` for `0 ≤ r < 1`.
+* {forward}`Real.deriv_digamma_one_sub_deriv_digamma_one_add_le`:
+  $`\psi'(1) - \psi'(1 + s) \le (1 + \pi^2 / 6) s` for $`s \ge 0`.
+* {forward}`Real.log_Gamma_one_add_ge`:
+  $`-\gamma t + \pi^2 t^2 / 12 - 4 t^3 / 9 \le \log \Gamma(1 + t)` for $`t \ge 0`.
+* {forward}`Real.log_Gamma_one_sub_ge`: $`\gamma r + \pi^2 r^2 / 12 \le \log \Gamma(1 - r)` for
+  $`0 \le r < 1`.
 
-Adapted from `DLMF/Gamma/Inequalities.lean` in
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF).
+Adapted from
+[DLMF/Gamma/Inequalities.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Inequalities.lean)
+in [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 -/
 
 public section
@@ -38,8 +45,8 @@ open scoped Real
 
 namespace Real
 
-/-- A Lipschitz bound for `ψ′` to the right of `1`: `ψ′(1) - ψ′(1 + s) ≤ (1 + π² / 6) s` for
-`s ≥ 0`. -/
+/-- A Lipschitz bound for $`\psi'` to the right of $`1`:
+$`\psi'(1) - \psi'(1 + s) \le (1 + \pi^2 / 6) s` for $`s \ge 0`. -/
 theorem deriv_digamma_one_sub_deriv_digamma_one_add_le {s : ℝ} (hs : 0 ≤ s) :
     deriv digamma 1 - deriv digamma (1 + s) ≤ (1 + π ^ 2 / 6) * s := by
   have hζ := hasSum_deriv_digamma (ne_neg_natCast_of_pos one_pos)
@@ -68,8 +75,8 @@ theorem deriv_digamma_one_sub_deriv_digamma_one_add_le {s : ℝ} (hs : 0 ≤ s) 
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by positivity), pow_succ]
     nlinarith [mul_nonneg hs (sq_nonneg ((1 : ℝ) + n))]
 
-/-- Third-order Taylor lower bound for `log Γ` to the right of `1`:
-`-γ t + π² t² / 12 - 4 t³ / 9 ≤ log Γ(1 + t)` for `t ≥ 0`. -/
+/-- Third-order Taylor lower bound for $`\log \Gamma` to the right of $`1`:
+$`-\gamma t + \pi^2 t^2 / 12 - 4 t^3 / 9 \le \log \Gamma(1 + t)` for $`t \ge 0`. -/
 theorem log_Gamma_one_add_ge {t : ℝ} (ht : 0 ≤ t) :
     -eulerMascheroniConstant * t + π ^ 2 / 6 * t ^ 2 / 2 - 4 / 9 * t ^ 3 ≤
       log (Gamma (1 + t)) := by
@@ -110,8 +117,8 @@ theorem log_Gamma_one_add_ge {t : ℝ} (ht : 0 ≤ t) :
   have := hhmono (mem_Ici.2 le_rfl) ht ht
   simpa [h] using this
 
-/-- Second-order Taylor lower bound for `log Γ` to the left of `1`:
-`γ r + π² r² / 12 ≤ log Γ(1 - r)` for `0 ≤ r < 1`. -/
+/-- Second-order Taylor lower bound for $`\log \Gamma` to the left of $`1`:
+$`\gamma r + \pi^2 r^2 / 12 \le \log \Gamma(1 - r)` for $`0 \le r < 1`. -/
 theorem log_Gamma_one_sub_ge {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     eulerMascheroniConstant * r + π ^ 2 / 6 * r ^ 2 / 2 ≤ log (Gamma (1 - r)) := by
   -- `k₁` is the derivative of the difference `k` of both sides; `k₁' ≥ 0` as `ψ′` decreases.

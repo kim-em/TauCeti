@@ -12,64 +12,77 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.ModulusProduct
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Harish-Chandra `c`-function of the Jacobi analysis
+# The Harish-Chandra $`c`-function of the Jacobi analysis
 
-For complex parameters `α`, `β` put `ρ = α + β + 1`. Koornwinder's `c`-function of the Jacobi
-functions `φ_λ^{(α,β)}` is
+For complex parameters $`\alpha`, $`\beta` put $`\rho = \alpha + \beta + 1`. Koornwinder's
+$`c`-function of the Jacobi functions $`\varphi_\lambda^{(\alpha,\beta)}` is
 
-`c(λ) = 2^{ρ - iλ} Γ(α + 1) Γ(iλ) / (Γ((iλ + ρ)/2) Γ((iλ + α - β + 1)/2))`,
+$`c(\lambda) = 2^{\rho - i\lambda} \Gamma(\alpha + 1) \Gamma(i\lambda) / (\Gamma((i\lambda + \rho)/2) \Gamma((i\lambda + \alpha - \beta + 1)/2))`,
 
-the reciprocal of the Gamma factor of DLMF 15.9.13 at `iλ`. It is the coefficient of the
-connection formula `φ_λ = c(λ) Φ_λ + c(-λ) Φ_{-λ}` between the Jacobi function and the
-Harish-Chandra series `Φ_{±λ}`, it gives the leading behaviour `φ_λ(t) ~ c(λ) e^{(iλ - ρ) t}` as
-`t → ∞` for `Im λ < 0`, and `(2π)⁻¹ |c(λ)|⁻²` is the density of the Plancherel measure of the
-Jacobi transform. With this normalization `c(-iρ) = 1`.
+the reciprocal of the Gamma factor of DLMF 15.9.13 at $`i\lambda`. It is the coefficient of the
+connection formula $`\varphi_\lambda = c(\lambda) \Phi_\lambda + c(-\lambda) \Phi_{-\lambda}`
+between the Jacobi function and the Harish-Chandra series $`\Phi_{\pm\lambda}`, it gives the leading
+behaviour $`\varphi_\lambda(t) \sim c(\lambda) e^{(i\lambda - \rho) t}` as $`t \to \infty` for
+$`\operatorname{Im} \lambda < 0`, and $`(2\pi)^{-1} |c(\lambda)|^{-2}` is the density of the
+Plancherel measure of the Jacobi transform. With this normalization $`c(-i\rho) = 1`.
 
-Mathlib's `Γ` is `0` at its poles. So `c(λ)` is `0` where a factor of the denominator has a pole,
-which is the true value of the quotient there; where `iλ` or `α + 1` lies in `{0, -1, -2, …}`, a
-pole of a numerator factor, the value `0` is junk. `TauCeti.cFunction_eq_zero_iff` records exactly
-where Lean's `c` is `0`.
+Mathlib's $`\Gamma` is $`0` at its poles. So $`c(\lambda)` is $`0` where a factor of the denominator
+has a pole, which is the true value of the quotient there; where $`i\lambda` or $`\alpha + 1` lies
+in $`\{0, -1, -2, \ldots\}`, a pole of a numerator factor, the value $`0` is junk.
+{forward}`TauCeti.cFunction_eq_zero_iff` records exactly where Lean's $`c` is $`0`.
 
-This file proves the elementary properties of `c` that need only the Gamma function, and the
+This file proves the elementary properties of $`c` that need only the Gamma function, and the
 polynomial growth of the Plancherel density, which is Stirling's formula on vertical lines for the
-two Gamma factors of the denominator combined with `|Γ(iλ)|² = π / (λ sinh πλ)`. Near `λ = 0` a
-pole of one denominator factor is cancelled by the zero of `1 / Γ(iλ)`; both factors have a pole
-at `λ = 0` only when `α + 1 ∈ {0, -1, -2, …}`, where `Γ(α + 1)` has a pole and Lean's `c` is `0`
-only by Mathlib's convention.
+two Gamma factors of the denominator combined with
+$`|\Gamma(i\lambda)|^2 = \pi / (\lambda \sinh \pi\lambda)`. Near $`\lambda = 0` a pole of one
+denominator factor is cancelled by the zero of $`1 / \Gamma(i\lambda)`; both factors have a pole at
+$`\lambda = 0` only when $`\alpha + 1 \in \{0, -1, -2, \ldots\}`, where $`\Gamma(\alpha + 1)` has a
+pole and Lean's $`c` is $`0` only by Mathlib's convention.
 
 ## Main definitions
 
-* `TauCeti.cFunction α β λ`: Koornwinder's `c`-function `c(λ)`.
+* {forward}`TauCeti.cFunction` applied to α, β, λ: Koornwinder's $`c`-function $`c(\lambda)`.
 
 ## Main results
 
-* `TauCeti.cFunction_eq_zero_iff`: `c(λ) = 0` exactly when one of `α + 1`, `iλ`, `(iλ + ρ)/2`,
-  `(iλ + α - β + 1)/2` is a pole of `Γ`; in particular `c(λ) ≠ 0` for real `α`, `β` with
-  `α + 1 ∉ {0, -1, …}` and real `λ ≠ 0` (`TauCeti.cFunction_ofReal_ne_zero`), and for
-  `Re α > -1` and `Im λ < -|Re ρ|` (`TauCeti.cFunction_ne_zero_of_im_lt`).
-* `TauCeti.conj_cFunction`, `TauCeti.cFunction_neg_ofReal`: `conj c(λ)` is the `c`-function of the
-  conjugate parameters at `-conj λ`; for real `α`, `β`, `λ`, `c(-λ) = conj c(λ)`.
-* `TauCeti.cFunction_neg_I_mul_rho`: the normalization `c(-iρ) = 1`.
-* `TauCeti.cFunction_neg_one_div_two`: for `β = -1/2`, the case of the real hyperbolic spaces,
-  the duplication formula gives `c(λ) = 2^{2α} Γ(α + 1) Γ(iλ) / (√π Γ(iλ + α + 1/2))`; as special
-  cases `c ≡ 1/2` for `(α, β) = (-1/2, -1/2)`, `c(λ) = 1/(iλ)` for `(1/2, -1/2)`, and
-  `|c(λ)|⁻² = πλ tanh πλ` for `(0, -1/2)`.
-* `TauCeti.norm_cFunction_ofReal_inv_sq`: for real `α`, `β`, `λ`,
-  `|c(λ)|⁻² = |Γ((iλ + ρ)/2)|² |Γ((iλ + α - β + 1)/2)|² λ sinh πλ / (π 4^ρ Γ(α + 1)²)`.
-* `TauCeti.exists_norm_cFunction_inv_sq_le`: for real `α`, `β`,
-  `|c(λ)|⁻² ≤ C (1 + |λ|)^{2α + 1}` for all real `λ`.
+* {forward}`TauCeti.cFunction_eq_zero_iff`: $`c(\lambda) = 0` exactly when one of $`\alpha + 1`,
+  $`i\lambda`, $`(i\lambda + \rho)/2`, $`(i\lambda + \alpha - \beta + 1)/2` is a pole of $`\Gamma`;
+  in particular $`c(\lambda) \ne 0` for real $`\alpha`, $`\beta` with
+  $`\alpha + 1 \notin \{0, -1, \ldots\}` and real $`\lambda \ne 0`
+  ({forward}`TauCeti.cFunction_ofReal_ne_zero`), and for $`\operatorname{Re} \alpha > -1` and
+  $`\operatorname{Im} \lambda < -|\operatorname{Re} \rho|`
+  ({forward}`TauCeti.cFunction_ne_zero_of_im_lt`).
+* {forward}`TauCeti.conj_cFunction`, {forward}`TauCeti.cFunction_neg_ofReal`:
+  $`\operatorname{conj} c(\lambda)` is the $`c`-function of the conjugate parameters at
+  $`-\operatorname{conj} \lambda`; for real $`\alpha`, $`\beta`, $`\lambda`,
+  $`c(-\lambda) = \operatorname{conj} c(\lambda)`.
+* {forward}`TauCeti.cFunction_neg_I_mul_rho`: the normalization $`c(-i\rho) = 1`.
+* {forward}`TauCeti.cFunction_neg_one_div_two`: for $`\beta = -1/2`, the case of the real hyperbolic
+  spaces, the duplication formula gives
+  $`c(\lambda) = 2^{2\alpha} \Gamma(\alpha + 1) \Gamma(i\lambda) / (\sqrt{\pi} \Gamma(i\lambda + \alpha + 1/2))`;
+  as special cases $`c \equiv 1/2` for $`(\alpha, \beta) = (-1/2, -1/2)`,
+  $`c(\lambda) = 1/(i\lambda)` for $`(1/2, -1/2)`, and
+  $`|c(\lambda)|^{-2} = \pi\lambda \tanh \pi\lambda` for $`(0, -1/2)`.
+* {forward}`TauCeti.norm_cFunction_ofReal_inv_sq`: for real $`\alpha`, $`\beta`, $`\lambda`,
+  $`|c(\lambda)|^{-2} = |\Gamma((i\lambda + \rho)/2)|^2 |\Gamma((i\lambda + \alpha - \beta + 1)/2)|^2 \lambda \sinh \pi\lambda / (\pi 4^\rho \Gamma(\alpha + 1)^2)`.
+* {forward}`TauCeti.exists_norm_cFunction_inv_sq_le`: for real $`\alpha`, $`\beta`,
+  $`|c(\lambda)|^{-2} \le C (1 + |\lambda|)^{2\alpha + 1}` for all real $`\lambda`.
 
 ## References
 
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
 * NIST Digital Library of Mathematical Functions, 15.9.13 (the Gamma factor of the connection
-  formula), 5.4.3–5.4.4 (`|Γ|` on the lines `Re z = 0` and `Re z = 1/2`), 5.5.5 (duplication)
-  and 5.11.9 (Stirling's formula on vertical lines).
-* A. U. Klimyk and N. Ya. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia Math. Sci. 59,
+  formula), 5.4.3–5.4.4 ($`|\Gamma|` on the lines $`\operatorname{Re} z = 0` and
+  $`\operatorname{Re} z = 1/2`), 5.5.5 (duplication) and 5.11.9 (Stirling's formula on vertical
+  lines).
+* A. U. Klimyk and N. Ya. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia Math. Sci. 59,
   Springer, 1995, Part II, Ch. 5, §2.4.
 -/
 
@@ -82,23 +95,24 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti
 
-/-- **Koornwinder's `c`-function** of the Jacobi functions with parameters `α`, `β`:
-`c(λ) = 2^{ρ - iλ} Γ(α + 1) Γ(iλ) / (Γ((iλ + ρ)/2) Γ((iλ + α - β + 1)/2))` with `ρ = α + β + 1`,
-the reciprocal of the Gamma factor of DLMF 15.9.13 at `iλ`. Mathlib's `Γ` is `0` at its poles,
-so the value `0` is junk where `iλ ∈ {0, -1, -2, …}` or `α + 1 ∈ {0, -1, -2, …}`, the poles of the
+/-- *Koornwinder's $`c`-function* of the Jacobi functions with parameters {lean}`α`, {lean}`β`:
+$`c(\lambda) = 2^{\rho - i\lambda} \Gamma(\alpha + 1) \Gamma(i\lambda) / (\Gamma((i\lambda + \rho)/2) \Gamma((i\lambda + \alpha - \beta + 1)/2))`
+with $`\rho = \alpha + \beta + 1`, the reciprocal of the Gamma factor of DLMF 15.9.13 at
+$`i\lambda`. Mathlib's $`\Gamma` is $`0` at its poles, so the value $`0` is junk where
+$`i\lambda \in \{0, -1, -2, \ldots\}` or $`\alpha + 1 \in \{0, -1, -2, \ldots\}`, the poles of the
 numerator factors. -/
 def cFunction (α β lam : ℂ) : ℂ :=
   (2 : ℂ) ^ (α + β + 1 - I * lam) * Gamma (α + 1) * Gamma (I * lam) /
     (Gamma ((I * lam + (α + β + 1)) / 2) * Gamma ((I * lam + α - β + 1) / 2))
 
-/-- The defining formula of `TauCeti.cFunction`. -/
+/-- The defining formula of {name}`TauCeti.cFunction`. -/
 theorem cFunction_def (α β lam : ℂ) :
     cFunction α β lam = (2 : ℂ) ^ (α + β + 1 - I * lam) * Gamma (α + 1) * Gamma (I * lam) /
       (Gamma ((I * lam + (α + β + 1)) / 2) * Gamma ((I * lam + α - β + 1) / 2)) :=
   (rfl)
 
-/-- `c(λ) = 0` exactly when one of `α + 1`, `iλ`, `(iλ + ρ)/2` and `(iλ + α - β + 1)/2` is a
-pole of `Γ`. -/
+/-- $`c(\lambda) = 0` exactly when one of $`\alpha + 1`, $`i\lambda`, $`(i\lambda + \rho)/2` and
+$`(i\lambda + \alpha - \beta + 1)/2` is a pole of $`\Gamma`. -/
 theorem cFunction_eq_zero_iff (α β lam : ℂ) :
     cFunction α β lam = 0 ↔ (∃ m : ℕ, α + 1 = -m) ∨ (∃ m : ℕ, I * lam = -m) ∨
       (∃ m : ℕ, (I * lam + (α + β + 1)) / 2 = -m) ∨
@@ -107,8 +121,8 @@ theorem cFunction_eq_zero_iff (α β lam : ℂ) :
     cpow_eq_zero_iff, two_ne_zero, false_and, false_or]
   tauto
 
-/-- For real `α`, `β` with `α + 1 ∉ {0, -1, -2, …}`, the `c`-function has no zeros on the real
-line except the junk value at `λ = 0`. -/
+/-- For real {lean}`α`, {lean}`β` with $`\alpha + 1 \notin \{0, -1, -2, \ldots\}`, the $`c`-function
+has no zeros on the real line except the junk value at $`\lambda = 0`. -/
 theorem cFunction_ofReal_ne_zero {α : ℝ} (β : ℝ) (hα : ∀ m : ℕ, α + 1 ≠ -m) {lam : ℝ}
     (hlam : lam ≠ 0) : cFunction α β lam ≠ 0 := by
   rw [Ne, cFunction_eq_zero_iff]
@@ -116,9 +130,10 @@ theorem cFunction_ofReal_ne_zero {α : ℝ} (β : ℝ) (hα : ∀ m : ℕ, α + 
   · exact hα m (by exact_mod_cast hm)
   all_goals exact hlam (by simpa using congrArg Complex.im hm)
 
-/-- For `Re α > -1` and `Im λ < -|Re ρ|`, with `ρ = α + β + 1`, the `c`-function does not vanish:
-the four Gamma arguments `α + 1`, `iλ`, `(iλ + ρ)/2` and `(iλ + α - β + 1)/2` have positive real
-part. -/
+/-- For $`\operatorname{Re} \alpha > -1` and
+$`\operatorname{Im} \lambda < -|\operatorname{Re} \rho|`, with $`\rho = \alpha + \beta + 1`, the
+$`c`-function does not vanish: the four Gamma arguments $`\alpha + 1`, $`i\lambda`,
+$`(i\lambda + \rho)/2` and $`(i\lambda + \alpha - \beta + 1)/2` have positive real part. -/
 theorem cFunction_ne_zero_of_im_lt {α β lam : ℂ} (hα : -1 < α.re)
     (hlam : lam.im < -|(α + β + 1).re|) : cFunction α β lam ≠ 0 := by
   have hρ := neg_abs_le (α + β + 1).re
@@ -130,7 +145,8 @@ theorem cFunction_ne_zero_of_im_lt {α β lam : ℂ} (hα : -1 < α.re)
     simp only [add_re, sub_re, one_re, I_mul_re, neg_re, natCast_re, div_ofNat_re] at h
     linarith [m.cast_nonneg (α := ℝ)]
 
-/-- Conjugating the `c`-function conjugates the parameters and replaces `λ` by `-conj λ`. -/
+/-- Conjugating the $`c`-function conjugates the parameters and replaces $`\lambda` by
+$`-\operatorname{conj} \lambda`. -/
 theorem conj_cFunction (α β lam : ℂ) :
     conj (cFunction α β lam) = cFunction (conj α) (conj β) (-conj lam) := by
   have h2 : (2 : ℂ).arg ≠ π := by
@@ -142,13 +158,14 @@ theorem conj_cFunction (α β lam : ℂ) :
   simp only [cFunction, map_div₀, map_mul, ← Gamma_conj, hpow, hI]
   congr 3 <;> simp [map_ofNat]
 
-/-- For real `α`, `β`, `λ`, `c(-λ) = conj c(λ)`. -/
+/-- For real {lean}`α`, {lean}`β`, $`\lambda`, $`c(-\lambda) = \operatorname{conj} c(\lambda)`. -/
 theorem cFunction_neg_ofReal (α β lam : ℝ) :
     cFunction α β (-(lam : ℂ)) = conj (cFunction α β lam) := by
   rw [conj_cFunction]
   simp
 
-/-- **Normalization of the `c`-function**: `c(-iρ) = 1` for `α + 1, ρ ∉ {0, -1, -2, …}`. -/
+/-- *Normalization of the $`c`-function*: $`c(-i\rho) = 1` for
+$`\alpha + 1, \rho \notin \{0, -1, -2, \ldots\}`. -/
 theorem cFunction_neg_I_mul_rho (α β : ℂ) (hα : ∀ k : ℕ, α + 1 ≠ -k)
     (hρ : ∀ k : ℕ, α + β + 1 ≠ -k) :
     cFunction α β (-(I * (α + β + 1))) = 1 := by
@@ -160,10 +177,12 @@ theorem cFunction_neg_I_mul_rho (α β : ℂ) (hα : ∀ k : ℕ, α + 1 ≠ -k)
   rw [mul_comm (Gamma (α + 1))]
   exact div_self (mul_ne_zero (Gamma_ne_zero hρ) (Gamma_ne_zero hα))
 
-/-! ### The case `β = -1/2` -/
+/-! ### The case $`\beta = -1/2` -/
 
-/-- For `β = -1/2`, the case of the real hyperbolic spaces, the duplication formula of `Γ`
-collapses the denominator: `c(λ) = 2^{2α} Γ(α + 1) Γ(iλ) / (√π Γ(iλ + α + 1/2))`. -/
+/-- For $`\beta = -1/2`, the case of the real hyperbolic spaces, the duplication formula of
+$`\Gamma` collapses the denominator:
+$`c(\lambda) = 2^{2\alpha} \Gamma(\alpha + 1) \Gamma(i\lambda) / (\sqrt{\pi} \Gamma(i\lambda + \alpha + 1/2))`.
+-/
 theorem cFunction_neg_one_div_two (α lam : ℂ) :
     cFunction α (-1 / 2) lam =
       2 ^ (2 * α) * Gamma (α + 1) * Gamma (I * lam) / (√π * Gamma (I * lam + α + 1 / 2)) := by
@@ -181,8 +200,8 @@ theorem cFunction_neg_one_div_two (α lam : ℂ) :
     (2 ^ (2 * α) * Gamma (α + 1) * Gamma (I * lam) / (√π * Gamma (I * lam + α + 1 / 2))) *
       mul_inv_cancel₀ hP
 
-/-- The `c`-function of the Fourier cosine transform: `c^{(-1/2, -1/2)} ≡ 1/2` away from the junk
-values `iλ ∈ {0, -1, -2, …}`. -/
+/-- The $`c`-function of the Fourier cosine transform: $`c^{(-1/2, -1/2)} \equiv 1/2` away from the
+junk values $`i\lambda \in \{0, -1, -2, \ldots\}`. -/
 theorem cFunction_neg_one_div_two_neg_one_div_two {lam : ℂ} (hlam : ∀ m : ℕ, I * lam ≠ -m) :
     cFunction (-1 / 2) (-1 / 2) lam = 1 / 2 := by
   have hπ : (√π : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr Real.pi_pos).ne'
@@ -193,8 +212,8 @@ theorem cFunction_neg_one_div_two_neg_one_div_two {lam : ℂ} (hlam : ∀ m : �
     show 2 * (-1 / 2 : ℂ) = -1 by ring, cpow_neg_one]
   field_simp [Gamma_ne_zero hlam]
 
-/-- The `c`-function of the three-dimensional real hyperbolic space:
-`c^{(1/2, -1/2)}(λ) = 1/(iλ)` for `iλ ∉ {-1, -2, …}`. -/
+/-- The $`c`-function of the three-dimensional real hyperbolic space:
+$`c^{(1/2, -1/2)}(\lambda) = 1/(i\lambda)` for $`i\lambda \notin \{-1, -2, \ldots\}`. -/
 theorem cFunction_one_div_two_neg_one_div_two {lam : ℂ}
     (hlam : ∀ m : ℕ, I * lam ≠ -(m + 1)) :
     cFunction (1 / 2) (-1 / 2) lam = (I * lam)⁻¹ := by
@@ -214,8 +233,8 @@ theorem cFunction_one_div_two_neg_one_div_two {lam : ℂ}
     Gamma_add_one _ h0, show 2 * (1 / 2 : ℂ) = 1 by ring, cpow_one]
   field_simp
 
-/-- The Plancherel density of the real hyperbolic plane: `|c^{(0, -1/2)}(λ)|⁻² = πλ tanh πλ` for
-real `λ`. -/
+/-- The Plancherel density of the real hyperbolic plane:
+$`|c^{(0, -1/2)}(\lambda)|^{-2} = \pi\lambda \tanh \pi\lambda` for real $`\lambda`. -/
 theorem norm_cFunction_zero_neg_one_div_two_inv_sq (lam : ℝ) :
     ‖cFunction 0 (-1 / 2) lam‖⁻¹ ^ 2 = π * lam * Real.tanh (π * lam) := by
   rcases eq_or_ne lam 0 with rfl | hlam
@@ -235,9 +254,10 @@ theorem norm_cFunction_zero_neg_one_div_two_inv_sq (lam : ℝ) :
 
 /-! ### The Plancherel density -/
 
-/-- For real `α`, `β`, `λ`, the Plancherel density of the Jacobi transform in terms of the Gamma
-factors of the denominator of `c`:
-`|c(λ)|⁻² = |Γ((iλ + ρ)/2)|² |Γ((iλ + α - β + 1)/2)|² λ sinh πλ / (π 4^ρ Γ(α + 1)²)`. -/
+/-- For real {lean}`α`, {lean}`β`, $`\lambda`, the Plancherel density of the Jacobi transform in
+terms of the Gamma factors of the denominator of $`c`:
+$`|c(\lambda)|^{-2} = |\Gamma((i\lambda + \rho)/2)|^2 |\Gamma((i\lambda + \alpha - \beta + 1)/2)|^2 \lambda \sinh \pi\lambda / (\pi 4^\rho \Gamma(\alpha + 1)^2)`.
+-/
 theorem norm_cFunction_ofReal_inv_sq (α β lam : ℝ) :
     ‖cFunction α β lam‖⁻¹ ^ 2 =
       ‖Gamma ((I * lam + (α + β + 1)) / 2)‖ ^ 2 * ‖Gamma ((I * lam + α - β + 1) / 2)‖ ^ 2 *
@@ -257,9 +277,10 @@ theorem norm_cFunction_ofReal_inv_sq (α β lam : ℝ) :
   simp only [div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
-/-- Near the real axis, the Gamma factors of `|c(λ)|⁻²` are bounded once the zero of `1 / Γ(iλ)`
-is taken into account: if `a + b ∉ {0, -1, -2, …}`, at most one of `a`, `b` is a pole of `Γ`,
-and its pole is cancelled by the factor `y sinh 2πy`, which vanishes to second order at `0`. -/
+/-- Near the real axis, the Gamma factors of $`|c(\lambda)|^{-2}` are bounded once the zero of
+$`1 / \Gamma(i\lambda)` is taken into account: if $`a + b \notin \{0, -1, -2, \ldots\}`, at most one
+of {lean}`a`, {lean}`b` is a pole of $`\Gamma`, and its pole is cancelled by the factor
+$`y \sinh 2\pi y`, which vanishes to second order at $`0`. -/
 private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le_of_abs_le_one {a b : ℝ}
     (hab : ∀ m : ℕ, a + b ≠ -m) :
     ∃ M, ∀ y : ℝ, |y| ≤ 1 →
@@ -314,8 +335,8 @@ private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le_of_abs_le_one {a b : �
   · exact key a b (by simpa using ha)
 
 /-- Away from the real axis, Stirling's formula on vertical lines bounds the Gamma factors of
-`|c(λ)|⁻²`: their exponential decay cancels the growth of `y sinh 2πy`, leaving the power
-`(1 + |y|)^{2(a + b) - 1}`. -/
+$`|c(\lambda)|^{-2}`: their exponential decay cancels the growth of $`y \sinh 2\pi y`, leaving the
+power $`(1 + |y|)^{2(a + b) - 1}`. -/
 private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le_of_one_le_abs (a b : ℝ) :
     ∃ C, ∀ y : ℝ, 1 ≤ |y| →
       ‖Gamma (a + y * I)‖ ^ 2 * ‖Gamma (b + y * I)‖ ^ 2 * (y * Real.sinh (2 * π * y)) ≤
@@ -360,8 +381,8 @@ private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le_of_one_le_abs (a b : �
         linear_combination
           (Ca ^ 2 * Cb ^ 2 * (w ^ (a - 1 / 2)) ^ 2 * (w ^ (b - 1 / 2)) ^ 2 * w) * hE
 
-/-- The Gamma factors of `|c(λ)|⁻²` at `λ = 2y`, bounded on the whole line by
-`C (1 + |y|)^{2(a + b) - 1}` when `a + b ∉ {0, -1, -2, …}`. -/
+/-- The Gamma factors of $`|c(\lambda)|^{-2}` at $`\lambda = 2y`, bounded on the whole line by
+$`C (1 + |y|)^{2(a + b) - 1}` when $`a + b \notin \{0, -1, -2, \ldots\}`. -/
 private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le {a b : ℝ} (hab : ∀ m : ℕ, a + b ≠ -m) :
     ∃ C, 0 ≤ C ∧ ∀ y : ℝ,
       ‖Gamma (a + y * I)‖ ^ 2 * ‖Gamma (b + y * I)‖ ^ 2 * (y * Real.sinh (2 * π * y)) ≤
@@ -391,11 +412,12 @@ private theorem exists_Gamma_sq_mul_Gamma_sq_mul_sinh_le {a b : ℝ} (hab : ∀ 
           gcongr
           exact le_add_of_nonneg_left (by positivity)
 
-/-- **Polynomial growth of the Plancherel density**: for real `α` and `β`,
-`|c(λ)|⁻² ≤ C (1 + |λ|)^{2α + 1}` on the real line. The statement is meaningful for
-`α + 1 ∉ {0, -1, -2, …}`; when `α + 1 ∈ {0, -1, -2, …}` it holds with `C = 0` only because of
-Mathlib's convention that `Γ` is `0` at its poles: then `1 / Γ(α + 1) = 0`, so Lean's density
-`|c(λ)|⁻²` is `0`. -/
+/-- *Polynomial growth of the Plancherel density*: for real {lean}`α` and {lean}`β`,
+$`|c(\lambda)|^{-2} \le C (1 + |\lambda|)^{2\alpha + 1}` on the real line. The statement is
+meaningful for $`\alpha + 1 \notin \{0, -1, -2, \ldots\}`; when
+$`\alpha + 1 \in \{0, -1, -2, \ldots\}` it holds with $`C = 0` only because of Mathlib's convention
+that $`\Gamma` is $`0` at its poles: then $`1 / \Gamma(\alpha + 1) = 0`, so Lean's density
+$`|c(\lambda)|^{-2}` is $`0`. -/
 theorem exists_norm_cFunction_inv_sq_le (α β : ℝ) :
     ∃ C, ∀ lam : ℝ, ‖cFunction α β lam‖⁻¹ ^ 2 ≤ C * (1 + |lam|) ^ (2 * α + 1) := by
   by_cases hα : ∃ m : ℕ, α + 1 = -m

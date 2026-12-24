@@ -11,58 +11,69 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import TauCeti.Algebra.Field.LinearFractional
 import TauCeti.Analysis.Calculus.Deriv.Mobius
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Papperitz equation: the point at infinity, Möbius maps and exponent shifts
 
 Riemann's differential equation, or the Papperitz equation (DLMF 15.11.1), with distinct finite
-singular points `α, β, γ` and exponent pairs `{a₁, a₂}`, `{b₁, b₂}`, `{c₁, c₂}` subject to Fuchs's
-relation `a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1` (DLMF 15.11.2) is
+singular points $`\alpha, \beta, \gamma` and exponent pairs $`\{a_1, a_2\}`, $`\{b_1, b_2\}`,
+$`\{c_1, c_2\}` subject to Fuchs's relation $`a_1 + a_2 + b_1 + b_2 + c_1 + c_2 = 1` (DLMF 15.11.2)
+is
 
-`w′′ + (Σ (1 − a₁ − a₂)/(z − α)) w′ + (Σ (α − β)(α − γ) a₁ a₂/(z − α)) w / ((z − α)(z − β)(z − γ))
-= 0`,
+$`w'' + \left(\sum \frac{1 - a_1 - a_2}{z - \alpha}\right) w' + \left(\sum \frac{(\alpha - \beta)(\alpha - \gamma) a_1 a_2}{z - \alpha}\right) \frac{w}{(z - \alpha)(z - \beta)(z - \gamma)} = 0`,
 
 the sums running cyclically over the three singular points. Its solutions, the Riemann P-symbol
 (DLMF 15.11.3), are not given a definition: every statement is about solutions on an open set,
-with `deriv` and the equation written out.
+with {name}`deriv` and the equation written out.
 
 ## Main results
 
-* `TauCeti.tendsto_riemannEquation_residual_cobounded`: as `γ → ∞`, the left side of the
-  equation tends to the left side of its form with singular points `α, β, ∞` (DLMF 15.11.1).
-* `TauCeti.hypergeometricEquation_residual_eq_mul_riemannEquation_residual`: with singular points
-  `0, 1, ∞` and exponents `{0, 1 − c}`, `{0, c − a − b}`, `{a, b}` the equation is the
-  hypergeometric equation (DLMF 15.11.4).
-* `TauCeti.riemannEquation_residual_comp_moebius`, `TauCeti.riemannEquation_comp_moebius`,
-  `TauCeti.riemannEquation_comp_moebius_iff`: under a Möbius map `t = (κz + ℓ)/(μz + ν)` with
-  `κν − ℓμ = 1`, `w` solves the equation with singular points `α, β, γ` if and only if `w`
-  composed with the inverse map solves it with the images of `α, β, γ` and the same exponents
-  (DLMF 15.11.6), when no singular point is sent to `∞`.
-* `TauCeti.riemannEquation_residual_comp_moebius_of_pole`,
-  `TauCeti.riemannEquation_comp_moebius_iff_of_pole`: the same when the pole of the Möbius map is
-  the singular point `γ`, which is sent to `∞`; the transformed equation is the form with
-  singular points `T α, T β, ∞`.
-* `TauCeti.riemannEquation_residual_mul_cpow`, `TauCeti.riemannEquation_mul_cpow_iff`:
-  multiplication by `z^ℓ (1 − z)^μ` shifts the exponents at `0, 1, ∞` by `ℓ`, `μ`, `−ℓ − μ`
-  (DLMF 15.11.8).
+* {forward}`TauCeti.tendsto_riemannEquation_residual_cobounded`: as $`\gamma \to \infty`, the left
+  side of the equation tends to the left side of its form with singular points
+  $`\alpha, \beta, \infty` (DLMF 15.11.1).
+* {forward}`TauCeti.hypergeometricEquation_residual_eq_mul_riemannEquation_residual`: with singular
+  points $`0, 1, \infty` and exponents $`\{0, 1 - c\}`, $`\{0, c - a - b\}`, $`\{a, b\}` the
+  equation is the hypergeometric equation (DLMF 15.11.4).
+* {forward}`TauCeti.riemannEquation_residual_comp_moebius`,
+  {forward}`TauCeti.riemannEquation_comp_moebius`,
+  {forward}`TauCeti.riemannEquation_comp_moebius_iff`: under a Möbius map
+  $`t = (\kappa z + \mathcal{l})/(\mu z + \nu)` with $`\kappa\nu - \mathcal{l}\mu = 1`, $`w` solves
+  the equation with singular points $`\alpha, \beta, \gamma` if and only if $`w` composed with the
+  inverse map solves it with the images of $`\alpha, \beta, \gamma` and the same exponents (DLMF
+  15.11.6), when no singular point is sent to $`\infty`.
+* {forward}`TauCeti.riemannEquation_residual_comp_moebius_of_pole`,
+  {forward}`TauCeti.riemannEquation_comp_moebius_iff_of_pole`: the same when the pole of the Möbius
+  map is the singular point $`\gamma`, which is sent to $`\infty`; the transformed equation is the
+  form with singular points $`T \alpha, T \beta, \infty`.
+* {forward}`TauCeti.riemannEquation_residual_mul_cpow`,
+  {forward}`TauCeti.riemannEquation_mul_cpow_iff`: multiplication by
+  $`z^{\mathcal{l}} (1 - z)^{\mu}` shifts the exponents at $`0, 1, \infty` by $`\mathcal{l}`,
+  $`\mu`, $`-\mathcal{l} - \mu` (DLMF 15.11.8).
 
 The correspondence with the hypergeometric equation through the Möbius variable (DLMF 15.11.7) is
-in `TauCeti.Analysis.SpecialFunctions.Hypergeometric.RiemannEquation`.
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.RiemannEquation`.
 
 ## Implementation notes
 
-The parameter `λ` of DLMF 15.11.6 and 15.11.8 is written `ℓ`, since `λ` is Lean syntax. Each
-transformation is first proved as an operator identity at a point, in which the transformed left
-side is an explicit nonzero multiple of the original one, and the statements about solutions follow.
+The parameter $`\lambda` of DLMF 15.11.6 and 15.11.8 is written $`\mathcal{l}`, since $`\lambda` is
+Lean syntax. Each transformation is first proved as an operator identity at a point, in which the
+transformed left side is an explicit nonzero multiple of the original one, and the statements about
+solutions follow.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §15.11, <https://dlmf.nist.gov/15.11>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §§10.7–10.72.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §15.11,
+  {url}`https://dlmf.nist.gov/15.11`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §§10.7–10.72.
 
 The Möbius and exponent-shift computations are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Hypergeometric/Riemann.lean`
-(`riemann_mobius_covariance`, `riemann_gauge_shift`, `riemannNormalOperator_gauss`).
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Hypergeometric/Riemann.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/Riemann.lean)
+(its Möbius covariance lemma, its gauge shift lemma, its lemma on the normal operator for the Gauss
+equation).
 -/
 
 public section
@@ -72,11 +83,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Riemann's equation with `γ = ∞`** (DLMF 15.11.1). As `γ → ∞`, the left side of Riemann's
-equation with singular points `α, β, γ` tends to the left side of its form with singular points
-`α, β, ∞`,
-`w′′ + ((1 − a₁ − a₂)/(z − α) + (1 − b₁ − b₂)/(z − β)) w′ +
-((α − β) a₁ a₂/(z − α) + (β − α) b₁ b₂/(z − β) + c₁ c₂) w / ((z − α)(z − β))`. -/
+/-- *Riemann's equation with $`\gamma = \infty`* (DLMF 15.11.1). As $`\gamma \to \infty`, the left
+side of Riemann's equation with singular points $`\alpha, \beta, \gamma` tends to the left side of
+its form with singular points $`\alpha, \beta, \infty`,
+$`w'' + \left(\frac{1 - a_1 - a_2}{z - \alpha} + \frac{1 - b_1 - b_2}{z - \beta}\right) w' + \left(\frac{(\alpha - \beta) a_1 a_2}{z - \alpha} + \frac{(\beta - \alpha) b_1 b_2}{z - \beta} + c_1 c_2\right) \frac{w}{(z - \alpha)(z - \beta)}`.
+-/
 theorem tendsto_riemannEquation_residual_cobounded (α β a₁ a₂ b₁ b₂ c₁ c₂ : ℂ) (w : ℂ → ℂ)
     (z : ℂ) :
     Tendsto (fun γ => deriv (deriv w) z +
@@ -109,10 +120,10 @@ theorem tendsto_riemannEquation_residual_cobounded (α β a₁ a₂ b₁ b₂ c�
   field_simp
   ring
 
-/-- **DLMF 15.11.4**: Riemann's equation with singular points `0, 1, ∞` and exponents
-`{0, 1 − c}`, `{0, c − a − b}`, `{a, b}` is the hypergeometric equation (DLMF 15.10.1): at every
-`z ≠ 0, 1`, `z (1 − z)` times its left side is the left side
-`z (1 − z) w′′ + (c − (a + b + 1) z) w′ − a b w` of the hypergeometric equation. -/
+/-- *DLMF 15.11.4*: Riemann's equation with singular points $`0, 1, \infty` and exponents
+$`\{0, 1 - c\}`, $`\{0, c - a - b\}`, $`\{a, b\}` is the hypergeometric equation (DLMF 15.10.1): at
+every $`z \ne 0, 1`, $`z (1 - z)` times its left side is the left side
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w` of the hypergeometric equation. -/
 theorem hypergeometricEquation_residual_eq_mul_riemannEquation_residual (a b c : ℂ)
     (w : ℂ → ℂ) {z : ℂ} (hz₀ : z ≠ 0) (hz₁ : z ≠ 1) :
     z * (1 - z) * deriv (deriv w) z + (c - (a + b + 1) * z) * deriv w z - a * b * w z =
@@ -125,17 +136,19 @@ theorem hypergeometricEquation_residual_eq_mul_riemannEquation_residual (a b c :
 
 /-! ### Möbius maps (DLMF 15.11.6) -/
 
-/-- Differences of images under the Möbius map `T(x) = (κx + ℓ)/(μx + ν)` with `κν − ℓμ = 1`. -/
+/-- Differences of images under the Möbius map $`T(x) = (\kappa x + \mathcal{l})/(\mu x + \nu)` with
+$`\kappa\nu - \mathcal{l}\mu = 1`. -/
 private theorem moebius_sub_moebius_of_det_eq_one {κ ℓ μ ν : ℂ} {T : ℂ → ℂ}
     (hT : T = fun x => (κ * x + ℓ) / (μ * x + ν)) (hdet : κ * ν - ℓ * μ = 1) (x y : ℂ)
     (hx : μ * x + ν ≠ 0) (hy : μ * y + ν ≠ 0) :
     T x - T y = (x - y) / ((μ * x + ν) * (μ * y + ν)) := by
   rw [hT, moebius_sub_moebius hy hx, hdet, one_mul]
 
-/-- **The first two derivatives of `f ∘ T`** for the Möbius map `T(x) = (κx + ℓ)/(μx + ν)` with
-`κν − ℓμ = 1`, at a point `z` off the pole of `T` where `f` is analytic at `T z`:
-`(f ∘ T)′(z) = f′(T z) (μz + ν)⁻²` and
-`(f ∘ T)′′(z) = f′′(T z) (μz + ν)⁻⁴ − 2μ f′(T z) (μz + ν)⁻³`. -/
+/-- *The first two derivatives of $`f \circ T`* for the Möbius map
+$`T(x) = (\kappa x + \mathcal{l})/(\mu x + \nu)` with $`\kappa\nu - \mathcal{l}\mu = 1`, at a point
+{lean}`z` off the pole of {lean}`T` where {lean}`f` is analytic at {lean}`T z`:
+$`(f \circ T)'(z) = f'(T(z)) (\mu z + \nu)^{-2}` and
+$`(f \circ T)''(z) = f''(T(z)) (\mu z + \nu)^{-4} - 2\mu f'(T(z)) (\mu z + \nu)^{-3}`. -/
 private theorem deriv_comp_moebius_of_det_eq_one {κ ℓ μ ν z : ℂ} {T f : ℂ → ℂ}
     (hT : T = fun x => (κ * x + ℓ) / (μ * x + ν)) (hdet : κ * ν - ℓ * μ = 1)
     (hz : μ * z + ν ≠ 0) (hf : AnalyticAt ℂ f (T z)) :
@@ -151,38 +164,43 @@ private theorem deriv_comp_moebius_of_det_eq_one {κ ℓ μ ν z : ℂ} {T f : �
       hf.deriv.differentiableAt).deriv
     rwa [hdet, one_div, mul_one] at h
 
-/-- The inverse `S(t) = (νt − ℓ)/(κ − μt)` of the Möbius map `T(z) = (κz + ℓ)/(μz + ν)` with
-`κν − ℓμ = 1` recovers `z` from `T z` off the pole of `T`. -/
+/-- The inverse $`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)` of the Möbius map
+$`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)` with $`\kappa\nu - \mathcal{l}\mu = 1` recovers
+{lean}`z` from $`T(z)` off the pole of $`T`. -/
 private theorem moebiusInv_moebius {κ ℓ μ ν z : ℂ} (hdet : κ * ν - ℓ * μ = 1)
     (hz : μ * z + ν ≠ 0) :
     (ν * ((κ * z + ℓ) / (μ * z + ν)) - ℓ) / (κ - μ * ((κ * z + ℓ) / (μ * z + ν))) = z := by
   rw [sub_eq_neg_add κ, ← neg_mul]
   exact moebius_inv_moebius (hdet ▸ one_ne_zero) hz
 
-/-- Off the pole of `T(z) = (κz + ℓ)/(μz + ν)`, with `κν − ℓμ = 1`, the image `T z` is off the
-pole of the inverse `S(t) = (νt − ℓ)/(κ − μt)`. -/
+/-- Off the pole of $`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)`, with
+$`\kappa\nu - \mathcal{l}\mu = 1`, the image $`T(z)` is off the pole of the inverse
+$`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)`. -/
 private theorem moebiusInv_denom_ne_zero {κ ℓ μ ν z : ℂ} (hdet : κ * ν - ℓ * μ = 1)
     (hz : μ * z + ν ≠ 0) : κ - μ * ((κ * z + ℓ) / (μ * z + ν)) ≠ 0 := by
   rw [sub_eq_neg_add, ← neg_mul]
   exact neg_mul_moebius_add_ne_zero (hdet ▸ one_ne_zero) hz
 
-/-- Off the pole of the inverse `S(t) = (νt − ℓ)/(κ − μt)` of `T(z) = (κz + ℓ)/(μz + ν)`, with
-`κν − ℓμ = 1`, the image `S t` is off the pole of `T`. -/
+/-- Off the pole of the inverse $`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)` of
+$`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)`, with $`\kappa\nu - \mathcal{l}\mu = 1`, the image
+$`S(t)` is off the pole of $`T`. -/
 private theorem moebiusInv_denom_ne_zero' {κ ℓ μ ν t : ℂ} (hdet : κ * ν - ℓ * μ = 1)
     (ht : κ - μ * t ≠ 0) : μ * ((ν * t - ℓ) / (κ - μ * t)) + ν ≠ 0 := by
   rw [sub_eq_neg_add κ, ← neg_mul] at ht ⊢
   exact mul_moebius_inv_add_ne_zero (hdet ▸ one_ne_zero) ht
 
-/-- The Möbius map `T(z) = (κz + ℓ)/(μz + ν)` with `κν − ℓμ = 1` recovers `t` from
-`S t = (νt − ℓ)/(κ − μt)` off the pole of `S`. -/
+/-- The Möbius map $`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)` with
+$`\kappa\nu - \mathcal{l}\mu = 1` recovers {lean}`t` from
+$`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)` off the pole of $`S`. -/
 private theorem moebius_moebiusInv {κ ℓ μ ν t : ℂ} (hdet : κ * ν - ℓ * μ = 1)
     (ht : κ - μ * t ≠ 0) :
     (κ * ((ν * t - ℓ) / (κ - μ * t)) + ℓ) / (μ * ((ν * t - ℓ) / (κ - μ * t)) + ν) = t := by
   rw [sub_eq_neg_add κ, ← neg_mul] at ht ⊢
   exact moebius_moebius_inv (hdet ▸ one_ne_zero) ht
 
-/-- Near each point `z` off the pole of `T(x) = (κx + ℓ)/(μx + ν)`, with `κν − ℓμ = 1`, the
-composite `w ∘ S ∘ T` with the inverse `S(t) = (νt − ℓ)/(κ − μt)` is `w`. -/
+/-- Near each point {lean}`z` off the pole of $`T(x) = (\kappa x + \mathcal{l})/(\mu x + \nu)`, with
+$`\kappa\nu - \mathcal{l}\mu = 1`, the composite $`w \circ S \circ T` with the inverse
+$`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)` is {lean}`w`. -/
 private theorem moebiusInv_comp_moebius_eventuallyEq {κ ℓ μ ν z : ℂ} (hdet : κ * ν - ℓ * μ = 1)
     (hz : μ * z + ν ≠ 0) (w : ℂ → ℂ) :
     (fun x => w ((ν * ((κ * x + ℓ) / (μ * x + ν)) - ℓ) / (κ - μ * ((κ * x + ℓ) / (μ * x + ν)))))
@@ -190,8 +208,8 @@ private theorem moebiusInv_comp_moebius_eventuallyEq {κ ℓ μ ν z : ℂ} (hde
   Filter.eventually_of_mem ((isOpen_ne_fun (by fun_prop : Continuous fun x : ℂ => μ * x + ν)
     continuous_const).mem_nhds hz) fun x hx => congrArg w (moebiusInv_moebius hdet hx)
 
-/-- The set of `t` off the pole of `S(t) = (νt − ℓ)/(κ − μt)` with `S t ∈ U` is open for open
-`U`. -/
+/-- The set of $`t` off the pole of $`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)` with
+$`S t \in U` is open for open {lean}`U`. -/
 private theorem isOpen_setOf_moebiusInv_mem {κ ℓ μ ν : ℂ} {U : Set ℂ} (hU : IsOpen U) :
     IsOpen {t | κ - μ * t ≠ 0 ∧ (ν * t - ℓ) / (κ - μ * t) ∈ U} :=
   ContinuousOn.isOpen_inter_preimage (s := {t | κ - μ * t ≠ 0})
@@ -199,12 +217,14 @@ private theorem isOpen_setOf_moebiusInv_mem {κ ℓ μ ν : ℂ} {U : Set ℂ} (
       (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)) ht).continuousWithinAt)
     (isOpen_ne_fun (by fun_prop : Continuous fun t : ℂ => κ - μ * t) continuous_const) hU
 
-/-- **The operator identity behind DLMF 15.11.6.** Let `T(x) = (κx + ℓ)/(μx + ν)` be a Möbius map
-with `κν − ℓμ = 1`, and let `f` be analytic at `T z`. For exponents under Fuchs's relation
-(DLMF 15.11.2), at a point `z ≠ α, β, γ` off the pole of `T`, and with `α, β, γ` off the pole,
-the left side of Riemann's equation (DLMF 15.11.1) with singular points `α, β, γ` for `f ∘ T` at
-`z` is `T′(z)² = (μz + ν)⁻⁴` times the left side of Riemann's equation with singular points
-`T α, T β, T γ` and the same exponents for `f` at `T z`. -/
+/-- *The operator identity behind DLMF 15.11.6.* Let
+$`T(x) = (\kappa x + \mathcal{l})/(\mu x + \nu)` be a Möbius map with
+$`\kappa\nu - \mathcal{l}\mu = 1`, and let {lean}`f` be analytic at $`T(z)`. For exponents under
+Fuchs's relation (DLMF 15.11.2), at a point $`z \ne \alpha, \beta, \gamma` off the pole of $`T`, and
+with $`\alpha, \beta, \gamma` off the pole, the left side of Riemann's equation (DLMF 15.11.1) with
+singular points $`\alpha, \beta, \gamma` for $`f \circ T` at {lean}`z` is
+$`T'(z)^2 = (\mu z + \nu)^{-4}` times the left side of Riemann's equation with singular points
+$`T \alpha, T \beta, T \gamma` and the same exponents for {lean}`f` at $`T(z)`. -/
 theorem riemannEquation_residual_comp_moebius {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ ℓ μ ν z : ℂ}
     (hdet : κ * ν - ℓ * μ = 1) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     (hα : μ * α + ν ≠ 0) (hβ : μ * β + ν ≠ 0) (hγ : μ * γ + ν ≠ 0) (hz : μ * z + ν ≠ 0)
@@ -241,12 +261,13 @@ theorem riemannEquation_residual_comp_moebius {α β γ a₁ a₂ b₁ b₂ c₁
   field_simp
   ring
 
-/-- **DLMF 15.11.6**, one direction: let `T(z) = (κz + ℓ)/(μz + ν)` with `κν − ℓμ = 1`, let the
-singular points `α, β, γ` lie off the pole of `T`, and let the exponents satisfy Fuchs's relation
-(DLMF 15.11.2). If `f` solves Riemann's equation (DLMF 15.11.1) with singular points
-`T α, T β, T γ` on an open set `V`, then `f ∘ T` solves Riemann's equation with singular points
-`α, β, γ` and the same exponents on every set `U` avoiding `α, β, γ` and the pole that `T` maps
-into `V`. -/
+/-- *DLMF 15.11.6*, one direction: let $`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)` with
+$`\kappa\nu - \mathcal{l}\mu = 1`, let the singular points $`\alpha, \beta, \gamma` lie off the pole
+of $`T`, and let the exponents satisfy Fuchs's relation (DLMF 15.11.2). If {lean}`f` solves
+Riemann's equation (DLMF 15.11.1) with singular points $`T \alpha, T \beta, T \gamma` on an open set
+{lean}`V`, then $`f \circ T` solves Riemann's equation with singular points $`\alpha, \beta, \gamma`
+and the same exponents on every set {lean}`U` avoiding $`\alpha, \beta, \gamma` and the pole that
+$`T` maps into {lean}`V`. -/
 theorem riemannEquation_comp_moebius {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ ℓ μ ν : ℂ}
     (hdet : κ * ν - ℓ * μ = 1) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     (hα : μ * α + ν ≠ 0) (hβ : μ * β + ν ≠ 0) (hγ : μ * γ + ν ≠ 0) {U V : Set ℂ} (hV : IsOpen V)
@@ -279,15 +300,17 @@ theorem riemannEquation_comp_moebius {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ 
   simp only [hTx] at h
   rw [h, hf' _ (hUV z hz), mul_zero]
 
-/-- **DLMF 15.11.6**: Riemann's equation is invariant under Möbius maps. Let
-`T(z) = (κz + ℓ)/(μz + ν)` with `κν − ℓμ = 1`, with inverse `S(t) = (νt − ℓ)/(κ − μt)`, let the
-singular points `α, β, γ` lie off the pole of `T`, and let the exponents satisfy Fuchs's relation
-(DLMF 15.11.2). On an open set `U` avoiding `α, β, γ` and the pole, `w` solves Riemann's
-equation (DLMF 15.11.1) with singular points `α, β, γ` if and only if `w ∘ S` solves Riemann's
-equation with singular points `T α, T β, T γ` and the same exponents on the image of `U`, the set
-of `t` off the pole of `S` with `S t ∈ U`. When a singular point is the pole of `T`, so that its
-image is `∞`, the transformed equation is the form with one singular point at `∞`:
-`TauCeti.riemannEquation_comp_moebius_iff_of_pole`. -/
+/-- *DLMF 15.11.6*: Riemann's equation is invariant under Möbius maps. Let
+$`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)` with $`\kappa\nu - \mathcal{l}\mu = 1`, with
+inverse $`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)`, let the singular points
+$`\alpha, \beta, \gamma` lie off the pole of $`T`, and let the exponents satisfy Fuchs's relation
+(DLMF 15.11.2). On an open set {lean}`U` avoiding $`\alpha, \beta, \gamma` and the pole, {lean}`w`
+solves Riemann's equation (DLMF 15.11.1) with singular points $`\alpha, \beta, \gamma` if and only
+if $`w \circ S` solves Riemann's equation with singular points $`T \alpha, T \beta, T \gamma` and
+the same exponents on the image of {lean}`U`, the set of $`t` off the pole of $`S` with
+$`S t \in U`. When a singular point is the pole of $`T`, so that its image is $`\infty`, the
+transformed equation is the form with one singular point at $`\infty`:
+{forward}`TauCeti.riemannEquation_comp_moebius_iff_of_pole`. -/
 theorem riemannEquation_comp_moebius_iff {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ ℓ μ ν : ℂ}
     (hdet : κ * ν - ℓ * μ = 1) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     (hα : μ * α + ν ≠ 0) (hβ : μ * β + ν ≠ 0) (hγ : μ * γ + ν ≠ 0) {U : Set ℂ} (hU : IsOpen U)
@@ -342,13 +365,14 @@ theorem riemannEquation_comp_moebius_iff {α β γ a₁ a₂ b₁ b₂ c₁ c₂
     rw [(hev z hz).deriv.deriv_eq, (hev z hz).deriv_eq, hST z (hUs z hz).1] at h3
     exact h3
 
-/-- **The operator identity behind DLMF 15.11.6, with a singular point sent to `∞`.** Let
-`T(x) = (κx + ℓ)/(μx + ν)` be a Möbius map with `κν − ℓμ = 1` whose pole is the singular point
-`γ`, and let `f` be analytic at `T z`. For exponents under Fuchs's relation (DLMF 15.11.2), at a
-point `z ≠ α, β` off the pole, and with `α, β` off the pole, the left side of Riemann's equation
-(DLMF 15.11.1) with singular points `α, β, γ` for `f ∘ T` at `z` is `T′(z)² = (μz + ν)⁻⁴` times
-the left side of Riemann's equation with singular points `T α, T β, ∞` and the same exponents for
-`f` at `T z`. -/
+/-- *The operator identity behind DLMF 15.11.6, with a singular point sent to $`\infty`.* Let
+$`T(x) = (\kappa x + \mathcal{l})/(\mu x + \nu)` be a Möbius map with
+$`\kappa\nu - \mathcal{l}\mu = 1` whose pole is the singular point {lean}`γ`, and let {lean}`f` be
+analytic at $`T(z)`. For exponents under Fuchs's relation (DLMF 15.11.2), at a point
+$`z \ne \alpha, \beta` off the pole, and with $`\alpha, \beta` off the pole, the left side of
+Riemann's equation (DLMF 15.11.1) with singular points $`\alpha, \beta, \gamma` for $`f \circ T` at
+{lean}`z` is $`T'(z)^2 = (\mu z + \nu)^{-4}` times the left side of Riemann's equation with singular
+points $`T \alpha, T \beta, \infty` and the same exponents for {lean}`f` at $`T(z)`. -/
 theorem riemannEquation_residual_comp_moebius_of_pole {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ ℓ μ ν z : ℂ}
     (hdet : κ * ν - ℓ * μ = 1) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     (hα : μ * α + ν ≠ 0) (hβ : μ * β + ν ≠ 0) (hγ : μ * γ + ν = 0) (hz : μ * z + ν ≠ 0)
@@ -390,13 +414,14 @@ theorem riemannEquation_residual_comp_moebius_of_pole {α β γ a₁ a₂ b₁ b
   field_simp
   ring
 
-/-- **DLMF 15.11.6, with a singular point sent to `∞`**: let `T(z) = (κz + ℓ)/(μz + ν)` with
-`κν − ℓμ = 1`, with inverse `S(t) = (νt − ℓ)/(κ − μt)`, let the singular point `γ` be the pole of
-`T` and `α, β` lie off it, and let the exponents satisfy Fuchs's relation (DLMF 15.11.2). On an
-open set `U` avoiding `α, β` and the pole, `w` solves Riemann's equation (DLMF 15.11.1) with
-singular points `α, β, γ` if and only if `w ∘ S` solves Riemann's equation with singular points
-`T α, T β, ∞` and the same exponents on the image of `U`, the set of `t` off the pole of `S`
-with `S t ∈ U`. -/
+/-- *DLMF 15.11.6, with a singular point sent to $`\infty`*: let
+$`T(z) = (\kappa z + \mathcal{l})/(\mu z + \nu)` with $`\kappa\nu - \mathcal{l}\mu = 1`, with
+inverse $`S(t) = (\nu t - \mathcal{l})/(\kappa - \mu t)`, let the singular point {lean}`γ` be the
+pole of $`T` and $`\alpha, \beta` lie off it, and let the exponents satisfy Fuchs's relation (DLMF
+15.11.2). On an open set {lean}`U` avoiding $`\alpha, \beta` and the pole, {lean}`w` solves
+Riemann's equation (DLMF 15.11.1) with singular points $`\alpha, \beta, \gamma` if and only if
+$`w \circ S` solves Riemann's equation with singular points $`T \alpha, T \beta, \infty` and the
+same exponents on the image of {lean}`U`, the set of $`t` off the pole of $`S` with $`S t \in U`. -/
 theorem riemannEquation_comp_moebius_iff_of_pole {α β γ a₁ a₂ b₁ b₂ c₁ c₂ κ ℓ μ ν : ℂ}
     (hdet : κ * ν - ℓ * μ = 1) (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1)
     (hα : μ * α + ν ≠ 0) (hβ : μ * β + ν ≠ 0) (hγ : μ * γ + ν = 0) {U : Set ℂ} (hU : IsOpen U)
@@ -454,12 +479,14 @@ theorem riemannEquation_comp_moebius_iff_of_pole {α β γ a₁ a₂ b₁ b₂ c
 
 /-! ### Exponent shifts (DLMF 15.11.8) -/
 
-/-- **The operator identity behind DLMF 15.11.8.** For exponents under Fuchs's relation
-(DLMF 15.11.2) and `z` with `z, 1 − z ∈ slitPlane`, and `w` analytic at `z`, the left side of
-Riemann's equation with singular points `0, 1, ∞` and exponents
-`{a₁ + ℓ, a₂ + ℓ}`, `{b₁ + μ, b₂ + μ}`, `{c₁ − ℓ − μ, c₂ − ℓ − μ}` for
-`v(x) = x^ℓ (1 − x)^μ w(x)` at `z` is `z^ℓ (1 − z)^μ` times the left side of the equation with
-exponents `{a₁, a₂}`, `{b₁, b₂}`, `{c₁, c₂}` for `w` at `z`. -/
+/-- *The operator identity behind DLMF 15.11.8.* For exponents under Fuchs's relation (DLMF 15.11.2)
+and {lean}`z` with $`z, 1 - z \in` {name}`Complex.slitPlane`, and {lean}`w` analytic at {lean}`z`,
+the left side of Riemann's equation with singular points $`0, 1, \infty` and exponents
+$`\{a_1 + \mathcal{l}, a_2 + \mathcal{l}\}`, $`\{b_1 + \mu, b_2 + \mu\}`,
+$`\{c_1 - \mathcal{l} - \mu, c_2 - \mathcal{l} - \mu\}` for
+$`v(x) = x^{\mathcal{l}} (1 - x)^{\mu} w(x)` at {lean}`z` is $`z^{\mathcal{l}} (1 - z)^{\mu}` times
+the left side of the equation with exponents $`\{a_1, a_2\}`, $`\{b_1, b_2\}`, $`\{c_1, c_2\}` for
+{lean}`w` at {lean}`z`. -/
 theorem riemannEquation_residual_mul_cpow {a₁ a₂ b₁ b₂ c₁ c₂ ℓ μ z : ℂ}
     (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1) (hz : z ∈ slitPlane) (hz₁ : 1 - z ∈ slitPlane)
     {w : ℂ → ℂ} (hw : AnalyticAt ℂ w z) :
@@ -520,13 +547,16 @@ theorem riemannEquation_residual_mul_cpow {a₁ a₂ b₁ b₂ c₁ c₂ ℓ μ 
   field_simp
   ring
 
-/-- **DLMF 15.11.8**: on an open set `U` where `z, 1 − z ∈ slitPlane`, and for exponents under
-Fuchs's relation (DLMF 15.11.2), `w` solves Riemann's equation with singular points `0, 1, ∞`
-and exponents `{a₁, a₂}`, `{b₁, b₂}`, `{c₁, c₂}` if and only if `z^ℓ (1 − z)^μ w(z)` solves the
-equation with exponents `{a₁ + ℓ, a₂ + ℓ}`, `{b₁ + μ, b₂ + μ}`, `{c₁ − ℓ − μ, c₂ − ℓ − μ}`.
-Restricted to `U`, multiplication by `z^ℓ (1 − z)^μ` therefore maps the first solution set onto
-the second: every solution `v` of the second equation agrees on `U` with `z^ℓ (1 − z)^μ w(z)`
-for the solution `w = z^{−ℓ} (1 − z)^{−μ} v` of the first, though not necessarily off `U`. -/
+/-- *DLMF 15.11.8*: on an open set {lean}`U` where $`z, 1 - z \in` {name}`Complex.slitPlane`, and
+for exponents under Fuchs's relation (DLMF 15.11.2), {lean}`w` solves Riemann's equation with
+singular points $`0, 1, \infty` and exponents $`\{a_1, a_2\}`, $`\{b_1, b_2\}`, $`\{c_1, c_2\}` if
+and only if $`z^{\mathcal{l}} (1 - z)^{\mu} w(z)` solves the equation with exponents
+$`\{a_1 + \mathcal{l}, a_2 + \mathcal{l}\}`, $`\{b_1 + \mu, b_2 + \mu\}`,
+$`\{c_1 - \mathcal{l} - \mu, c_2 - \mathcal{l} - \mu\}`. Restricted to {lean}`U`, multiplication by
+$`z^{\mathcal{l}} (1 - z)^{\mu}` therefore maps the first solution set onto the second: every
+solution $`v` of the second equation agrees on {lean}`U` with $`z^{\mathcal{l}} (1 - z)^{\mu} w(z)`
+for the solution $`w = z^{-\mathcal{l}} (1 - z)^{-\mu} v` of the first, though not necessarily off
+{lean}`U`. -/
 theorem riemannEquation_mul_cpow_iff {a₁ a₂ b₁ b₂ c₁ c₂ ℓ μ : ℂ}
     (hsum : a₁ + a₂ + b₁ + b₂ + c₁ + c₂ = 1) {U : Set ℂ} (hU : IsOpen U)
     (hUs : ∀ z ∈ U, z ∈ slitPlane ∧ 1 - z ∈ slitPlane) {w : ℂ → ℂ} :

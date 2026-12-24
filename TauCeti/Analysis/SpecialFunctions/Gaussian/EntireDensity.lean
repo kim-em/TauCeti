@@ -13,42 +13,52 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Reproducing
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Scheffe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of the `L¹` entire functions in the Gaussian `L²` space of entire functions
+# Density of the $`L^1` entire functions in the Gaussian $`L^2` space of entire functions
 
-Write `N = Fintype.card ι`, `|w|² = ∑ i, ‖w i‖²` on `ι → ℂ`, and let `μ = π^(-N) dw` be Lebesgue
-measure divided by `π^N`. Let `ℬ` be the space of entire functions `F` on `ι → ℂ` with
-`‖F‖²_ℬ = ∫ |F(w)|² exp (-|w|²) dμ < ∞`, and `ℬ¹ ⊆ ℬ` the space of those with
-`‖F‖₁ = ∫ |F(w)| exp (-|w|²/2) dμ < ∞`. This file shows that `ℬ¹` is dense in `ℬ`: the dilations
-`F_r = F (r • ·)` with `|r| < 1` lie in `ℬ¹`, and `‖F - F_r‖_ℬ → 0` as `r → 1` from below.
+Write $`N = \operatorname{card}(\iota)`, $`|w|^2 = \sum_i \|w(i)\|^2` on $`\iota \to \mathbb{C}`,
+and let $`\mu = \pi^{-N} dw` be Lebesgue measure divided by $`\pi^N`. Let $`\mathcal{B}` be the
+space of entire functions $`F` on $`\iota \to \mathbb{C}` with
+$`\|F\|_{\mathcal{B}}^2 = \int |F(w)|^2 \exp(-|w|^2)\, d\mu < \infty`, and
+$`\mathcal{B}^1 \subseteq \mathcal{B}` the space of those with
+$`\|F\|_1 = \int |F(w)| \exp(-|w|^2/2)\, d\mu < \infty`. This file shows that $`\mathcal{B}^1` is
+dense in $`\mathcal{B}`: the dilations $`F_r = F (r \cdot \cdot)` with $`|r| < 1` lie in
+$`\mathcal{B}^1`, and $`\|F - F_r\|_{\mathcal{B}} \to 0` as $`r \to 1` from below.
 
-For the first statement, `|F(r z)| exp (-|z|²/2) = a b` with
-`a = |F(r z)| exp (-r²|z|²/2)`, whose square is integrable after the substitution `w = r • z`,
-and the Gaussian `b = exp (-(1 - r²)|z|²/2)`; both lie in `L²`, so their product is integrable
-(`MeasureTheory.MemLp.integrable_mul`). For the second, `|F - F_r|² exp (-|z|²)` is bounded
-by `2 (|F|² + |F_r|²) exp (-|z|²)`, and
-`∫ |F_r(z)|² exp (-|z|²) dμ = |r|^(-2N) ∫ |F(w)|² exp (-|w|²/r²) dμ`, which tends to `‖F‖²_ℬ` by
-dominated convergence. Dominated convergence with these moving bounds
-(`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`, a consequence of
-Scheffé's lemma) concludes. The inclusion
-`ℬ¹ ⊆ ℬ` with `‖F‖_ℬ ≤ ‖F‖₁` is `TauCeti.integral_norm_sq_mul_exp_neg_sum_norm_sq_le`, and the
-Gaussian integrability used here is `TauCeti.integrable_exp_neg_mul_sum_norm_sq`.
+For the first statement, $`|F(r z)| \exp(-|z|^2/2) = a b` with $`a = |F(r z)| \exp(-r^2|z|^2/2)`,
+whose square is integrable after the substitution $`w = r \cdot z`, and the Gaussian
+$`b = \exp(-(1 - r^2)|z|^2/2)`; both lie in $`L^2`, so their product is integrable
+({name}`MeasureTheory.MemLp.integrable_mul`). For the second, $`|F - F_r|^2 \exp(-|z|^2)` is bounded
+by $`2 (|F|^2 + |F_r|^2) \exp(-|z|^2)`, and
+$`\int |F_r(z)|^2 \exp(-|z|^2)\, d\mu = |r|^{-2N} \int |F(w)|^2 \exp(-|w|^2/r^2)\, d\mu`, which
+tends to $`\|F\|_{\mathcal{B}}^2` by dominated convergence. Dominated convergence with these moving
+bounds ({name}`MeasureTheory.tendsto_integral_norm_of_norm_le_of_tendsto_integral`, a consequence of
+Scheffé's lemma) concludes. The inclusion $`\mathcal{B}^1 \subseteq \mathcal{B}` with
+$`\|F\|_{\mathcal{B}} \le \|F\|_1` is
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gaussian.HolomorphicReproducing")}`TauCeti.integral_norm_sq_mul_exp_neg_sum_norm_sq_le`,
+and the Gaussian integrability used here is {name}`TauCeti.integrable_exp_neg_mul_sum_norm_sq`.
 
-The statements below about dilations hold for any `F` with `|F|² exp (-|w|²)` integrable (and
-continuous, for the convergence); only the density theorem asks `F` to be entire.
+The statements below about dilations hold for any $`F` with $`|F|^2 \exp(-|w|^2)` integrable (and
+continuous, for the convergence); only the density theorem asks $`F` to be entire.
 
 ## Main results
 
-* `TauCeti.integrable_norm_comp_smul_sq_mul_exp_neg_sum_norm_sq`: for `F` with
-  `|F|² exp (-|w|²)` integrable and `|s| ≤ 1`, so is `|F(s • w)|² exp (-|w|²)`.
-* `TauCeti.integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two`: for such `F` and
-  `|r| < 1`, the function `|F(r • w)| exp (-|w|²/2)` is integrable.
-* `TauCeti.tendsto_integral_norm_comp_smul_sq_mul_exp`: for such `F`,
-  `∫ |F(s • z)|² exp (-|z|²) dz → ∫ |F(w)|² exp (-|w|²) dw` as `s → 1` from below.
-* `TauCeti.tendsto_integral_norm_sub_comp_smul_sq_mul_exp`: for such `F` that is moreover
-  continuous, `∫ |F(z) - F(r • z)|² exp (-|z|²) d(c • volume) → 0` as `r → 1` from below.
-* `TauCeti.exists_integrable_norm_mul_exp_and_integral_norm_sub_sq_lt`: density of `ℬ¹` in `ℬ`.
+* {forward}`TauCeti.integrable_norm_comp_smul_sq_mul_exp_neg_sum_norm_sq`: for $`F` with
+  $`|F|^2 \exp(-|w|^2)` integrable and $`|s| \le 1`, so is $`|F(s \cdot w)|^2 \exp(-|w|^2)`.
+* {forward}`TauCeti.integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two`: for such $`F` and
+  $`|r| < 1`, the function $`|F(r \cdot w)| \exp(-|w|^2/2)` is integrable.
+* {forward}`TauCeti.tendsto_integral_norm_comp_smul_sq_mul_exp`: for such $`F`,
+  $`\int |F(s \cdot z)|^2 \exp(-|z|^2)\, dz \to \int |F(w)|^2 \exp(-|w|^2)\, dw` as $`s \to 1` from
+  below.
+* {forward}`TauCeti.tendsto_integral_norm_sub_comp_smul_sq_mul_exp`: for such $`F` that is moreover
+  continuous, $`\int |F(z) - F(r \cdot z)|^2 \exp(-|z|^2)\, d(c \cdot \operatorname{volume}) \to 0`
+  as $`r \to 1` from below.
+* {forward}`TauCeti.exists_integrable_norm_mul_exp_and_integral_norm_sub_sq_lt`: density of
+  $`\mathcal{B}^1` in $`\mathcal{B}`.
 -/
 
 public section
@@ -60,20 +70,23 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Dilation scales the norm square: `|s • z|² = s² |z|²`, where `|z|² = ∑ i, ‖z i‖²`. -/
+/-- Dilation scales the norm square: $`|s \cdot z|^2 = s^2 |z|^2`, where
+$`|z|^2 = \sum_i \|z(i)\|^2`. -/
 private theorem sum_norm_smul_sq (s : ℝ) (z : ι → ℂ) :
     ∑ i, ‖(s • z) i‖ ^ 2 = s ^ 2 * ∑ i, ‖z i‖ ^ 2 := by
   simp [mul_pow, Finset.mul_sum]
 
-/-- After the substitution `w = r • z`, the weight `exp (-|w|²)` becomes `exp (-r² |z|²)`. -/
+/-- After the substitution $`w = r \cdot z`, the weight $`\exp(-|w|^2)` becomes $`\exp(-r^2 |z|^2)`.
+-/
 private theorem integrable_norm_comp_smul_sq_mul_exp {F : (ι → ℂ) → ℂ}
     (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2)) {r : ℝ} (hr : r ≠ 0) :
     Integrable fun z ↦ ‖F (r • z)‖ ^ 2 * Real.exp (-(r ^ 2 * ∑ i, ‖z i‖ ^ 2)) :=
   (h2.comp_smul hr).congr (.of_forall fun z ↦ by simp only [sum_norm_smul_sq])
 
-/-- **Dilations have finite Gaussian-weighted `L¹` norm.** Let `F` be a function on `ι → ℂ` with
-`|F(w)|² exp (-|w|²)` integrable, where `|w|² = ∑ i, ‖w i‖²`. Then for `|r| < 1` the function
-`|F(r • z)| exp (-|z|²/2)` is integrable. -/
+/-- *Dilations have finite Gaussian-weighted $`L^1` norm.* Let {lean}`F` be a function on
+$`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. Then for $`|r| < 1` the function $`|F(r \cdot z)| \exp(-|z|^2/2)` is
+integrable. -/
 theorem integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two {F : (ι → ℂ) → ℂ}
     (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2))
     {r : ℝ} (hr : |r| < 1) :
@@ -108,9 +121,10 @@ theorem integrable_norm_comp_smul_mul_exp_neg_sum_norm_sq_div_two {F : (ι → �
   rw [mul_assoc, ← Real.exp_add]
   ring_nf
 
-/-- **The weighted `L²` norms of the dilations converge.** Let `F` be a function on `ι → ℂ` with
-`|F(w)|² exp (-|w|²)` integrable, where `|w|² = ∑ i, ‖w i‖²`. Then
-`∫ |F(s • z)|² exp (-|z|²) dz` tends to `∫ |F(w)|² exp (-|w|²) dw` as `s → 1` from below. -/
+/-- *The weighted $`L^2` norms of the dilations converge.* Let {lean}`F` be a function on
+$`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. Then $`\int |F(s \cdot z)|^2 \exp(-|z|^2)\, dz` tends to
+$`\int |F(w)|^2 \exp(-|w|^2)\, dw` as $`s \to 1` from below. -/
 theorem tendsto_integral_norm_comp_smul_sq_mul_exp {F : (ι → ℂ) → ℂ}
     (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2)) :
     Tendsto (fun s : ℝ ↦ ∫ z, ‖F (s • z)‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (𝓝[<] 1)
@@ -147,9 +161,10 @@ theorem tendsto_integral_norm_comp_smul_sq_mul_exp {F : (ι → ℂ) → ℂ}
     simpa using h.tendsto.mono_left nhdsWithin_le_nhds
   simpa using (hpow.smul hlim).congr' (eventually_of_mem h01 fun s hs ↦ (hcov s hs.1.ne').symm)
 
-/-- **Dilations keep the Gaussian-weighted `L²` integrability.** Let `F` be a function on
-`ι → ℂ` with `|F(w)|² exp (-|w|²)` integrable, where `|w|² = ∑ i, ‖w i‖²`. Then for `|s| ≤ 1`
-the function `|F(s • z)|² exp (-|z|²)` is integrable. -/
+/-- *Dilations keep the Gaussian-weighted $`L^2` integrability.* Let {lean}`F` be a function on
+$`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. Then for $`|s| \le 1` the function $`|F(s \cdot z)|^2 \exp(-|z|^2)` is
+integrable. -/
 theorem integrable_norm_comp_smul_sq_mul_exp_neg_sum_norm_sq {F : (ι → ℂ) → ℂ}
     (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2)) {s : ℝ} (hs : |s| ≤ 1) :
     Integrable fun z ↦ ‖F (s • z)‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2) := by
@@ -167,8 +182,8 @@ theorem integrable_norm_comp_smul_sq_mul_exp_neg_sum_norm_sq {F : (ι → ℂ) �
     rw [mul_assoc, ← Real.exp_add]
     ring_nf
 
-/-- The weighted difference `|F(z) - F(s • z)|² exp (-|z|²)` is at most
-`2 |F(z)|² exp (-|z|²) + 2 |F(s • z)|² exp (-|z|²)`. -/
+/-- The weighted difference $`|F(z) - F(s \cdot z)|^2 \exp(-|z|^2)` is at most
+$`2 |F(z)|^2 \exp(-|z|^2) + 2 |F(s \cdot z)|^2 \exp(-|z|^2)`. -/
 private theorem norm_norm_sub_comp_smul_sq_mul_exp_le (F : (ι → ℂ) → ℂ) (s : ℝ) (z : ι → ℂ) :
     ‖‖F z - F (s • z)‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)‖ ≤
       2 * (‖F z‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) +
@@ -178,7 +193,7 @@ private theorem norm_norm_sub_comp_smul_sq_mul_exp_le (F : (ι → ℂ) → ℂ)
   rw [Real.norm_of_nonneg (by positivity)]
   linarith [mul_le_mul_of_nonneg_right hsq (Real.exp_pos (-∑ i, ‖z i‖ ^ 2)).le]
 
-/-- The convergence of the dilations in the Gaussian-weighted `L²` norm, for Lebesgue measure. -/
+/-- The convergence of the dilations in the Gaussian-weighted $`L^2` norm, for Lebesgue measure. -/
 private theorem tendsto_integral_norm_sub_comp_smul_sq_mul_exp_volume {F : (ι → ℂ) → ℂ}
     (hF : Continuous F) (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2)) :
     Tendsto (fun r : ℝ ↦ ∫ z, ‖F z - F (r • z)‖ ^ 2 * Real.exp (-∑ i, ‖z i‖ ^ 2)) (𝓝[<] 1)
@@ -213,9 +228,11 @@ private theorem tendsto_integral_norm_sub_comp_smul_sq_mul_exp_volume {F : (ι �
           (Real.exp (-∑ i, ‖z i‖ ^ 2)))
       (.of_forall fun z ↦ (((hlim z).norm.pow 2).mul_const _ |>.const_mul 2).const_add _) hint
 
-/-- **Dilations converge in the Gaussian-weighted `L²` norm.** Let `F` be continuous on `ι → ℂ`
-with `|F(w)|² exp (-|w|²)` integrable, where `|w|² = ∑ i, ‖w i‖²`. Then for every constant
-`c : ℝ≥0∞`, `∫ |F(z) - F(r • z)|² exp (-|z|²) d(c • volume) → 0` as `r → 1` from below. -/
+/-- *Dilations converge in the Gaussian-weighted $`L^2` norm.* Let {lean}`F` be continuous on
+$`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. Then for every constant $`c : \mathbb{R}\ge0\infty`,
+$`\int |F(z) - F(r \cdot z)|^2 \exp(-|z|^2)\, d(c \cdot \operatorname{volume}) \to 0` as $`r \to 1`
+from below. -/
 theorem tendsto_integral_norm_sub_comp_smul_sq_mul_exp {F : (ι → ℂ) → ℂ}
     (hF : Continuous F) (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2))
     (c : ℝ≥0∞) :
@@ -224,12 +241,13 @@ theorem tendsto_integral_norm_sub_comp_smul_sq_mul_exp {F : (ι → ℂ) → ℂ
   simp only [integral_smul_measure]
   simpa using (tendsto_integral_norm_sub_comp_smul_sq_mul_exp_volume hF h2).const_smul c.toReal
 
-/-- **Entire functions with finite Gaussian-weighted `L¹` norm are dense.** Let `F` be an entire
-function on `ι → ℂ` with `|F(w)|² exp (-|w|²)` integrable, where `|w|² = ∑ i, ‖w i‖²`. For every
-`ε > 0` there is an entire function `G` with `∫ |G(w)| exp (-|w|²/2) dw < ∞`,
-`|F(w) - G(w)|² exp (-|w|²)` integrable and `∫ |F(w) - G(w)|² exp (-|w|²) dμ < ε`, for the
-measure `μ = π^(-N) dw` with `N = Fintype.card ι`. One can take `G = F (r • ·)` with `r < 1`
-close to `1`. -/
+/-- *Entire functions with finite Gaussian-weighted $`L^1` norm are dense.* Let {lean}`F` be an
+entire function on $`\iota \to \mathbb{C}` with $`|F(w)|^2 \exp(-|w|^2)` integrable, where
+$`|w|^2 = \sum_i \|w(i)\|^2`. For every $`\varepsilon > 0` there is an entire function $`G` with
+$`\int |G(w)| \exp(-|w|^2/2)\, dw < \infty`, $`|F(w) - G(w)|^2 \exp(-|w|^2)` integrable and
+$`\int |F(w) - G(w)|^2 \exp(-|w|^2)\, d\mu < \varepsilon`, for the measure $`\mu = \pi^{-N} dw` with
+$`N` equal to {lean}`Fintype.card ι`. One can take $`G = F (r \cdot \cdot)` with $`r < 1` close
+to $`1`. -/
 theorem exists_integrable_norm_mul_exp_and_integral_norm_sub_sq_lt {F : (ι → ℂ) → ℂ}
     (hF : Differentiable ℂ F) (h2 : Integrable fun w ↦ ‖F w‖ ^ 2 * Real.exp (-∑ i, ‖w i‖ ^ 2))
     {ε : ℝ} (hε : 0 < ε) :

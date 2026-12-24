@@ -14,57 +14,63 @@ import TauCeti.Analysis.SpecialFunctions.GeneralizedHypergeometric.Derivative
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Saalschutz
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quadratic and cubic transformations of `₃F₂`
+# The quadratic and cubic transformations of $`{}_3F_2`
 
-This file proves the quadratic transformation of a well-poised `₃F₂` (DLMF 16.6.1),
+This file proves the quadratic transformation of a well-poised $`{}_3F_2` (DLMF 16.6.1),
 
-`F(a, b, c; a − b + 1, a − c + 1; z)
-  = (1 − z)^{−a} F(a/2, (a + 1)/2, a − b − c + 1; a − b + 1, a − c + 1; −4z/(1 − z)²)`
+$`F(a, b, c; a - b + 1, a - c + 1; z) = (1 - z)^{-a} F(a/2, (a + 1)/2, a - b - c + 1; a - b + 1, a - c + 1; -4z/(1 - z)^2)`
 
-on the unit disk `‖z‖ < 1`, and the cubic transformation (DLMF 16.6.2),
+on the unit disk $`\|z\| < 1`, and the cubic transformation (DLMF 16.6.2),
 
-`F(a, 2b − a − 1, 2 − 2b + a; b, a − b + 3/2; z/4)
-  = (1 − z)^{−a} F(a/3, a/3 + 1/3, a/3 + 2/3; b, a − b + 3/2; −27z/(4(1 − z)³))`
+$`F(a, 2b - a - 1, 2 - 2b + a; b, a - b + 3/2; z/4) = (1 - z)^{-a} F(a/3, a/3 + 1/3, a/3 + 2/3; b, a - b + 3/2; -27z/(4(1 - z)^3))`
 
-on the disk `‖z‖ < 1/2`, for the principal branches `Complex.generalizedHypergeometric`. Both are
-proved first for the regularized functions `Complex.regularizedGeneralizedHypergeometric`, where
-they hold for all complex parameters; the unregularized forms follow by multiplying by the common
-factor `Γ(b₁) Γ(b₂)` of the lower parameters, and they hold for all parameters too, since at a
-pole of that factor both sides take the junk value `0`.
+on the disk $`\|z\| < 1/2`, for the principal branches {name}`Complex.generalizedHypergeometric`.
+Both are proved first for the regularized functions
+{name}`Complex.regularizedGeneralizedHypergeometric`, where they hold for all complex parameters;
+the unregularized forms follow by multiplying by the common factor $`\Gamma(b_1) \Gamma(b_2)` of the
+lower parameters, and they hold for all parameters too, since at a pole of that factor both sides
+take the junk value $`0`.
 
-On each disk both sides are holomorphic: the maps `z ↦ −4z/(1 − z)²` and
-`z ↦ −27z/(4(1 − z)³)` send it into the cut plane, because `1 + 4z/(1 − z)² = u²` with
-`u = (1 + z)/(1 − z)` in the right half-plane, and `1 + 27z/(4(1 − z)³) = p²(p + 3)/4` with
-`p = (1 + 2z)/(1 − z)` in the disk `‖p − 2‖ < 2`. Near `0` the right sides are expanded as double
-series in `z` (`Complex.hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric`); the
-coefficient of `zⁿ` is a balanced terminating `₃F₂(1)`, summed by the Pfaff–Saalschütz formula
-(`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_saalschutz`), and it equals the coefficient of
-the left side. The identity theorem extends the identities from a neighbourhood of `0` to the
-disks.
+On each disk both sides are holomorphic: the maps $`z \mapsto -4z/(1 - z)^2` and
+$`z \mapsto -27z/(4(1 - z)^3)` send it into the cut plane, because $`1 + 4z/(1 - z)^2 = u^2` with
+$`u = (1 + z)/(1 - z)` in the right half-plane, and $`1 + 27z/(4(1 - z)^3) = p^2(p + 3)/4` with
+$`p = (1 + 2z)/(1 - z)` in the disk $`\|p - 2\| < 2`. Near $`0` the right sides are expanded as
+double series in $`z`
+({forward}`Complex.hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric`); the
+coefficient of $`z^n` is a balanced terminating $`{}_3F_2(1)`, summed by the Pfaff–Saalschütz
+formula ({name}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer_saalschutz`), and it equals the
+coefficient of the left side. The identity theorem extends the identities from a neighbourhood of
+$`0` to the disks.
 
 ## Main results
 
-* `Complex.hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric`: the power series of
-  `(1 − z)^{−a} 𝐅(𝐀; 𝐁; κz/(1 − z)ᵐ)` near `0`.
-* `Complex.regularizedGeneralizedHypergeometric_quadratic`,
-  `Complex.generalizedHypergeometric_quadratic_16_6_1`: the quadratic transformation 16.6.1.
-* `Complex.regularizedGeneralizedHypergeometric_cubic`,
-  `Complex.generalizedHypergeometric_cubic_16_6_2`: the cubic transformation 16.6.2.
+* {forward}`Complex.hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric`: the power
+  series of $`(1 - z)^{-a} \mathbf{F}(\mathbf{A}; \mathbf{B}; \kappa z/(1 - z)^m)` near $`0`.
+* {forward}`Complex.regularizedGeneralizedHypergeometric_quadratic`,
+  {forward}`Complex.generalizedHypergeometric_quadratic_16_6_1`: the quadratic transformation
+  16.6.1.
+* {forward}`Complex.regularizedGeneralizedHypergeometric_cubic`,
+  {forward}`Complex.generalizedHypergeometric_cubic_16_6_2`: the cubic transformation 16.6.2.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §16.6, equations 16.6.1 and 16.6.2,
-  <https://dlmf.nist.gov/16.6>.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999, §3.1
+  {url}`https://dlmf.nist.gov/16.6`.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999, §3.1
   and Theorem 2.2.6 (the Pfaff–Saalschütz sum).
 
-The proofs are adapted from `DLMF/GeneralizedHypergeometric/Transformations.lean` of B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0): the declarations
-`sum_quadratic_coefficients`, `hasSum_shifted_hypergeometric`, `sum_cubic_coefficients`,
-`generalizedHypergeometric_quadratic_transformation` and
-`generalizedHypergeometric_cubic_transformation`.
+The proofs are adapted from
+[DLMF/GeneralizedHypergeometric/Transformations.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/GeneralizedHypergeometric/Transformations.lean)
+of B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0): the declarations the source's lemma
+summing the quadratic coefficients, the source's lemma on the shifted hypergeometric double series,
+the source's lemma summing the cubic coefficients, the source's quadratic transformation theorem and
+the source's cubic transformation theorem.
 -/
 
 public section
@@ -78,9 +84,9 @@ namespace Complex
 
 /-! ### Coefficients -/
 
-/-- The `k`-th term of the quadratic coefficient sum, for `k ≤ n`: with `d = a − b + 1`,
-`e = a − c + 1` and `G = (Γ(d + n) Γ(e + n))⁻¹`, it is
-`(a)ₙ/n! · (−1)ᵏ C(n, k) (a + n)ₖ (a − b − c + 1)ₖ (d + k)ₙ₋ₖ (e + k)ₙ₋ₖ · G`. -/
+/-- The {lean}`k`-th term of the quadratic coefficient sum, for $`k \le n`: with $`d = a - b + 1`,
+$`e = a - c + 1` and $`G = (\Gamma(d + n) \Gamma(e + n))^{-1}`, it is
+$`(a)_n/n! \cdot (-1)^k C(n, k) (a + n)_k (a - b - c + 1)_k (d + k)_{n-k} (e + k)_{n-k} \cdot G`. -/
 private theorem regularizedHGFunCoeff_mul_quadratic_term (a b c : ℂ) {k n : ℕ} (hkn : k ≤ n) :
     regularizedHGFunCoeff {a / 2, (a + 1) / 2, a - b - c + 1} {a - b + 1, a - c + 1} k *
         (-4) ^ k * ((ascPochhammer ℂ (n - k)).eval (a + 2 * k) / (n - k)!) =
@@ -109,11 +115,11 @@ private theorem regularizedHGFunCoeff_mul_quadratic_term (a b c : ℂ) {k n : �
     (-(V * (k ! : ℂ)⁻¹ * ((n - k)! : ℂ)⁻¹)) * hsplit +
     (-(V * (ascPochhammer ℂ n).eval a * (ascPochhammer ℂ k).eval (a + n))) * hch
 
-/-- The coefficient identity behind the quadratic transformation: for every `n`,
-`∑_{k ≤ n} 𝐅ₖ(a/2, (a + 1)/2, a − b − c + 1; d, e) (−4)ᵏ (a + 2k)ₙ₋ₖ/(n − k)!
-  = 𝐅ₙ(a, b, c; d, e)` with `d = a − b + 1`, `e = a − c + 1`, where `𝐅ₖ` is the `k`-th coefficient
-of the regularized series. It is the Pfaff–Saalschütz sum after the duplication
-`4ᵏ (a/2)ₖ ((a + 1)/2)ₖ = (a)₂ₖ`. -/
+/-- The coefficient identity behind the quadratic transformation: for every {lean}`n`,
+$`\sum_{k \le n} \mathbf{F}_k(a/2, (a + 1)/2, a - b - c + 1; d, e) (-4)^k (a + 2k)_{n-k}/(n - k)! = \mathbf{F}_n(a, b, c; d, e)`
+with $`d = a - b + 1`, $`e = a - c + 1`, where $`\mathbf{F}_k` is the $`k`-th coefficient of the
+regularized series. It is the Pfaff–Saalschütz sum after the duplication
+$`4^k (a/2)_k ((a + 1)/2)_k = (a)_{2k}`. -/
 theorem sum_regularizedHGFunCoeff_mul_quadratic (a b c : ℂ) (n : ℕ) :
     ∑ k ∈ range (n + 1),
       regularizedHGFunCoeff {a / 2, (a + 1) / 2, a - b - c + 1} {a - b + 1, a - c + 1} k *
@@ -132,9 +138,10 @@ theorem sum_regularizedHGFunCoeff_mul_quadratic (a b c : ℂ) (n : ℕ) :
     (ascPochhammer ℂ n).eval c * (Gamma (a - b + 1 + n) * Gamma (a - c + 1 + n))⁻¹ *
     TauCeti.neg_one_pow_mul_neg_one_pow (α := ℂ) n
 
-/-- The `k`-th term of the cubic coefficient sum, for `k ≤ n`: with `e = a − b + 3/2` and
-`G = (Γ(b + n) Γ(e + n))⁻¹`, it is
-`(a)ₙ/n! · (−1)ᵏ C(n, k) ((a + n)/2)ₖ ((a + n + 1)/2)ₖ (b + k)ₙ₋ₖ (e + k)ₙ₋ₖ · G`. -/
+/-- The {lean}`k`-th term of the cubic coefficient sum, for $`k \le n`: with $`e = a - b + 3/2` and
+$`G = (\Gamma(b + n) \Gamma(e + n))^{-1}`, it is
+$`(a)_n/n! \cdot (-1)^k C(n, k) ((a + n)/2)_k ((a + n + 1)/2)_k (b + k)_{n-k} (e + k)_{n-k} \cdot G`.
+-/
 private theorem regularizedHGFunCoeff_mul_cubic_term (a b : ℂ) {k n : ℕ} (hkn : k ≤ n) :
     regularizedHGFunCoeff {a / 3, a / 3 + 1 / 3, a / 3 + 2 / 3} {b, a - b + 3 / 2} k *
         (-27 / 4) ^ k * ((ascPochhammer ℂ (n - k)).eval (a + 3 * k) / (n - k)!) =
@@ -174,12 +181,12 @@ private theorem regularizedHGFunCoeff_mul_cubic_term (a b : ℂ) {k n : ℕ} (hk
     (W * (k ! : ℂ)⁻¹ * ((4 : ℂ) ^ k)⁻¹ * ((n - k)! : ℂ)⁻¹ * An) * hdup +
     (W * (k ! : ℂ)⁻¹ * ((n - k)! : ℂ)⁻¹ * An * UV) * h4 + (-(W * An * UV)) * hch
 
-/-- The coefficient identity behind the cubic transformation: for every `n`,
-`∑_{k ≤ n} 𝐅ₖ(a/3, a/3 + 1/3, a/3 + 2/3; b, e) (−27/4)ᵏ (a + 3k)ₙ₋ₖ/(n − k)!
-  = 𝐅ₙ(a, 2b − a − 1, 2 − 2b + a; b, e)/4ⁿ` with `e = a − b + 3/2`, where `𝐅ₖ` is the `k`-th
-coefficient of the regularized series. It is the Pfaff–Saalschütz sum after the triplication
-`27ᵏ (a/3)ₖ ((a + 1)/3)ₖ ((a + 2)/3)ₖ = (a)₃ₖ` and the duplication
-`(a + n)₂ₖ = 4ᵏ ((a + n)/2)ₖ ((a + n + 1)/2)ₖ`. -/
+/-- The coefficient identity behind the cubic transformation: for every {lean}`n`,
+$`\sum_{k \le n} \mathbf{F}_k(a/3, a/3 + 1/3, a/3 + 2/3; b, e) (-27/4)^k (a + 3k)_{n-k}/(n - k)! = \mathbf{F}_n(a, 2b - a - 1, 2 - 2b + a; b, e)/4^n`
+with $`e = a - b + 3/2`, where $`\mathbf{F}_k` is the $`k`-th coefficient of the regularized series.
+It is the Pfaff–Saalschütz sum after the triplication
+$`27^k (a/3)_k ((a + 1)/3)_k ((a + 2)/3)_k = (a)_{3k}` and the duplication
+$`(a + n)_{2k} = 4^k ((a + n)/2)_k ((a + n + 1)/2)_k`. -/
 theorem sum_regularizedHGFunCoeff_mul_cubic (a b : ℂ) (n : ℕ) :
     ∑ k ∈ range (n + 1),
       regularizedHGFunCoeff {a / 3, a / 3 + 1 / 3, a / 3 + 2 / 3} {b, a - b + 3 / 2} k *
@@ -210,8 +217,8 @@ theorem sum_regularizedHGFunCoeff_mul_cubic (a b : ℂ) (n : ℕ) :
 
 /-! ### The power series after a change of variable -/
 
-/-- The bounds behind the expansion: if `‖z‖ (‖κ‖ + m + 1) < 1`, then `‖z‖ < 1` and, by
-Bernoulli's inequality, `‖κ‖ ‖z‖ < (1 − ‖z‖)ᵐ`. -/
+/-- The bounds behind the expansion: if $`\|z\| (\|\kappa\| + m + 1) < 1`, then $`\|z\| < 1` and, by
+Bernoulli's inequality, $`\|\kappa\| \|z\| < (1 - \|z\|)^m`. -/
 private theorem norm_lt_one_and_mul_norm_lt_one_sub_pow {κ z : ℂ} {m : ℕ}
     (hz : ‖z‖ * (‖κ‖ + m + 1) < 1) : ‖z‖ < 1 ∧ ‖κ‖ * ‖z‖ < (1 - ‖z‖) ^ m := by
   have hr := norm_nonneg z
@@ -220,8 +227,10 @@ private theorem norm_lt_one_and_mul_norm_lt_one_sub_pow {κ z : ℂ} {m : ℕ}
   rw [← sub_eq_add_neg] at hbern
   exact ⟨by nlinarith [m.cast_nonneg (α := ℝ)], by nlinarith [m.cast_nonneg (α := ℝ)]⟩
 
-/-- The double series of `(1 − z)^{−a} 𝐅(𝐀; 𝐁; κz/(1 − z)ᵐ)` converges absolutely when
-`‖z‖ (‖κ‖ + m + 1) < 1` and `𝐀` has at most one more element than `𝐁`. -/
+/-- The double series of $`(1 - z)^{-a} \mathbf{F}(\mathbf{A}; \mathbf{B}; \kappa z/(1 - z)^m)`
+converges absolutely when $`\|z\| (\|\kappa\| + m + 1) < 1` and $`\mathbf{A}` has at most one more
+element than $`\mathbf{B}`.
+-/
 private theorem summable_regularizedHGFunCoeff_mul_ascPochhammer {A B : Multiset ℂ}
     (hAB : A.card ≤ B.card + 1) (a κ : ℂ) (m : ℕ) {z : ℂ} (hz : ‖z‖ * (‖κ‖ + m + 1) < 1) :
     Summable fun p : ℕ × ℕ => regularizedHGFunCoeff A B p.1 * κ ^ p.1 *
@@ -263,11 +272,13 @@ private theorem summable_regularizedHGFunCoeff_mul_ascPochhammer {A B : Multiset
     gcongr
     exact hmc p.1 p.2
 
-/-- **The power series of `(1 − z)^{−a} 𝐅(𝐀; 𝐁; κz/(1 − z)ᵐ)` at `0`.** When `𝐀` has at most one
-more element than `𝐁` and `‖z‖ (‖κ‖ + m + 1) < 1`, the coefficient of `zⁿ` is
-`∑_{k ≤ n} 𝐅ₖ(𝐀; 𝐁) κᵏ (a + mk)ₙ₋ₖ/(n − k)!`, where `𝐅ₖ` is the `k`-th coefficient of the
-regularized series: expand `𝐅` in powers of `κz/(1 − z)ᵐ` and each
-`(1 − z)^{−a − mk}` by the binomial series, and regroup by total degree. -/
+/-- *The power series of $`(1 - z)^{-a} \mathbf{F}(\mathbf{A}; \mathbf{B}; \kappa z/(1 - z)^m)` at
+$`0`.* When $`\mathbf{A}` has at most one more element than $`\mathbf{B}` and
+$`\|z\| (\|\kappa\| + m + 1) < 1`, the coefficient of $`z^n` is
+$`\sum_{k \le n} \mathbf{F}_k(\mathbf{A}; \mathbf{B}) \kappa^k (a + mk)_{n-k}/(n - k)!`, where
+$`\mathbf{F}_k` is the $`k`-th coefficient of the regularized series: expand $`\mathbf{F}` in powers
+of $`\kappa z/(1 - z)^m` and each $`(1 - z)^{-a - mk}` by the binomial series, and regroup by total
+degree. -/
 theorem hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric {A B : Multiset ℂ}
     (hAB : A.card ≤ B.card + 1) (a κ : ℂ) (m : ℕ) {z : ℂ} (hz : ‖z‖ * (‖κ‖ + m + 1) < 1) :
     HasSum (fun n : ℕ => (∑ k ∈ range (n + 1), regularizedHGFunCoeff A B k * κ ^ k *
@@ -311,9 +322,9 @@ theorem hasSum_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric {A B : 
   refine sum_congr rfl fun k hk => ?_
   simp only [F, Nat.add_sub_cancel' (Nat.lt_succ_iff.1 (mem_range.1 hk))]
 
-/-- If `f` is analytic at `w`, and `1 − w` and `1 − f w` lie in the slit plane, then
-`u ↦ (1 − u)^{−a} 𝐅(𝐀; 𝐁; f u)` is analytic at `w`, when `𝐀` has at most one more element
-than `𝐁`. -/
+/-- If {lean}`f` is analytic at {lean}`w`, and $`1 - w` and $`1 - f w` lie in the slit plane, then
+$`u \mapsto (1 - u)^{-a} \mathbf{F}(\mathbf{A}; \mathbf{B}; f(u))` is analytic at {lean}`w`, when
+$`\mathbf{A}` has at most one more element than $`\mathbf{B}`. -/
 private theorem analyticAt_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeometric_comp
     {A B : Multiset ℂ} (hAB : A.card ≤ B.card + 1) (a : ℂ) {f : ℂ → ℂ} {w : ℂ}
     (hf : AnalyticAt ℂ f w) (hw : 1 - w ∈ slitPlane) (hfw : 1 - f w ∈ slitPlane) :
@@ -324,10 +335,9 @@ private theorem analyticAt_one_sub_cpow_neg_mul_regularizedGeneralizedHypergeome
 
 /-! ### The transformations -/
 
-/-- **The quadratic transformation** (DLMF 16.6.1) for the regularized functions: for all complex
-`a, b, c` and `‖z‖ < 1`,
-`𝐅(a, b, c; a − b + 1, a − c + 1; z)
-  = (1 − z)^{−a} 𝐅(a/2, (a + 1)/2, a − b − c + 1; a − b + 1, a − c + 1; −4z/(1 − z)²)`,
+/-- *The quadratic transformation* (DLMF 16.6.1) for the regularized functions: for all complex
+$`a, b, c` and $`\|z\| < 1`,
+$`\mathbf{F}(a, b, c; a - b + 1, a - c + 1; z) = (1 - z)^{-a} \mathbf{F}(a/2, (a + 1)/2, a - b - c + 1; a - b + 1, a - c + 1; -4z/(1 - z)^2)`,
 with the principal power and the principal branches. -/
 theorem regularizedGeneralizedHypergeometric_quadratic (a b c : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     regularizedGeneralizedHypergeometric {a, b, c} {a - b + 1, a - c + 1} z =
@@ -358,11 +368,10 @@ theorem regularizedGeneralizedHypergeometric_quadratic (a b c : ℂ) {z : ℂ} (
     rw [hF.eqOn_ball (mem_ball_zero_iff.2 (by linarith))]
     exact (hasSum_regularizedHGFun_of_card_le_add_one (by simp) (by linarith)).unique hE
 
-/-- **The quadratic transformation** (DLMF 16.6.1): for all complex `a, b, c` and `‖z‖ < 1`,
-`F(a, b, c; a − b + 1, a − c + 1; z)
-  = (1 − z)^{−a} F(a/2, (a + 1)/2, a − b − c + 1; a − b + 1, a − c + 1; −4z/(1 − z)²)`,
-with the principal power and the principal branches. When `a − b + 1` or `a − c + 1` lies in
-`{0, −1, −2, …}` both sides take the junk value `0`. -/
+/-- *The quadratic transformation* (DLMF 16.6.1): for all complex $`a, b, c` and $`\|z\| < 1`,
+$`F(a, b, c; a - b + 1, a - c + 1; z) = (1 - z)^{-a} F(a/2, (a + 1)/2, a - b - c + 1; a - b + 1, a - c + 1; -4z/(1 - z)^2)`,
+with the principal power and the principal branches. When $`a - b + 1` or $`a - c + 1` lies in
+$`\{0, -1, -2, \ldots\}` both sides take the junk value $`0`. -/
 theorem generalizedHypergeometric_quadratic_16_6_1 {a b c : ℂ} {z : ℂ} (hz : ‖z‖ < 1) :
     generalizedHypergeometric {a, b, c} {a - b + 1, a - c + 1} z =
       (1 - z) ^ (-a) * generalizedHypergeometric {a / 2, (a + 1) / 2, a - b - c + 1}
@@ -370,10 +379,9 @@ theorem generalizedHypergeometric_quadratic_16_6_1 {a b c : ℂ} {z : ℂ} (hz :
   simp only [generalizedHypergeometric_def, regularizedGeneralizedHypergeometric_quadratic a b c hz]
   ring
 
-/-- **The cubic transformation** (DLMF 16.6.2) for the regularized functions: for all complex
-`a, b` and `‖z‖ < 1/2`,
-`𝐅(a, 2b − a − 1, 2 − 2b + a; b, a − b + 3/2; z/4)
-  = (1 − z)^{−a} 𝐅(a/3, a/3 + 1/3, a/3 + 2/3; b, a − b + 3/2; −27z/(4(1 − z)³))`,
+/-- *The cubic transformation* (DLMF 16.6.2) for the regularized functions: for all complex $`a, b`
+and $`\|z\| < 1/2`,
+$`\mathbf{F}(a, 2b - a - 1, 2 - 2b + a; b, a - b + 3/2; z/4) = (1 - z)^{-a} \mathbf{F}(a/3, a/3 + 1/3, a/3 + 2/3; b, a - b + 3/2; -27z/(4(1 - z)^3))`,
 with the principal power and the principal branches. -/
 theorem regularizedGeneralizedHypergeometric_cubic (a b : ℂ) {z : ℂ} (hz : ‖z‖ < 1 / 2) :
     regularizedGeneralizedHypergeometric {a, 2 * b - a - 1, 2 - 2 * b + a} {b, a - b + 3 / 2}
@@ -422,11 +430,10 @@ theorem regularizedGeneralizedHypergeometric_cubic (a b : ℂ) {z : ℂ} (hz : �
     rw [hF.eqOn_ball (mem_ball_zero_iff.2 (hq (by linarith)))]
     exact (hasSum_regularizedHGFun_of_card_le_add_one (by simp) (hq (by linarith))).unique hE
 
-/-- **The cubic transformation** (DLMF 16.6.2): for all complex `a, b` and `‖z‖ < 1/2`,
-`F(a, 2b − a − 1, 2 − 2b + a; b, a − b + 3/2; z/4)
-  = (1 − z)^{−a} F(a/3, a/3 + 1/3, a/3 + 2/3; b, a − b + 3/2; −27z/(4(1 − z)³))`,
-with the principal power and the principal branches. When `b` or `a − b + 3/2` lies in
-`{0, −1, −2, …}` both sides take the junk value `0`. -/
+/-- *The cubic transformation* (DLMF 16.6.2): for all complex $`a, b` and $`\|z\| < 1/2`,
+$`F(a, 2b - a - 1, 2 - 2b + a; b, a - b + 3/2; z/4) = (1 - z)^{-a} F(a/3, a/3 + 1/3, a/3 + 2/3; b, a - b + 3/2; -27z/(4(1 - z)^3))`,
+with the principal power and the principal branches. When {lean}`b` or $`a - b + 3/2` lies in
+$`\{0, -1, -2, \ldots\}` both sides take the junk value $`0`. -/
 theorem generalizedHypergeometric_cubic_16_6_2 {a b : ℂ} {z : ℂ} (hz : ‖z‖ < 1 / 2) :
     generalizedHypergeometric {a, 2 * b - a - 1, 2 - 2 * b + a} {b, a - b + 3 / 2} (z / 4) =
       (1 - z) ^ (-a) * generalizedHypergeometric {a / 3, a / 3 + 1 / 3, a / 3 + 2 / 3}

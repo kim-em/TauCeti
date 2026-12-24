@@ -9,58 +9,66 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.Deriv.Slope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals against the square root of a quadratic between its roots
 
-For `a < b` the quadratic `(x - a) (b - x)` is positive exactly on `(a, b)`, and the integrals of
-`√((x - a) (b - x))` and its reciprocal against `1`, `x` and `1 / x` over `[a, b]` have closed
-forms in terms of `π`, `a + b` and the geometric mean `√(a b)`:
+For $`a < b` the quadratic $`(x - a)(b - x)` is positive exactly on $`(a, b)`, and the integrals of
+$`\sqrt{(x - a)(b - x)}` and its reciprocal against $`1`, $`x` and $`1 / x` over $`[a, b]` have
+closed forms in terms of $`\pi`, $`a + b` and the geometric mean $`\sqrt{a b}`:
 
-* `∫ x in a..b, 1 / √((x - a) (b - x)) = π`;
-* `∫ x in a..b, x / √((x - a) (b - x)) = π (a + b) / 2`;
-* `∫ x in a..b, 1 / (x √((x - a) (b - x))) = π / √(a b)` for `0 < a`;
-* `∫ x in a..b, √((x - a) (b - x)) / x = π ((a + b) / 2 - √(a b))` for `0 ≤ a`.
+* $`\int_a^b \frac{1}{\sqrt{(x - a)(b - x)}} \, dx = \pi`;
+* $`\int_a^b \frac{x}{\sqrt{(x - a)(b - x)}} \, dx = \frac{\pi (a + b)}{2}`;
+* $`\int_a^b \frac{1}{x \sqrt{(x - a)(b - x)}} \, dx = \frac{\pi}{\sqrt{a b}}` for $`0 < a`;
+* $`\int_a^b \frac{\sqrt{(x - a)(b - x)}}{x} \, dx = \pi \left(\frac{a + b}{2} - \sqrt{a b}\right)`
+  for $`0 \le a`.
 
-These are the quadratures of classical mechanics in one degree of freedom between two simple
-turning points: after factoring the radial kinetic energy of a Kepler orbit or an isotropic
-oscillator as such a quadratic, they compute the radial action, the radial period and the angle
-swept between the turning points. The integrands `1 / √((x - a) (b - x))`,
-`(x - a) / √((x - a) (b - x))` and, for `0 < a`, `1 / (x √((x - a) (b - x)))` are in general
-unbounded at the endpoints, but they are nonnegative derivatives of continuous functions, hence
-integrable; `x / √((x - a) (b - x))` is handled through the split `x = (x - a) + a`.
+These are the quadratures of classical mechanics in one degree of freedom between two simple turning
+points: after factoring the radial kinetic energy of a Kepler orbit or an isotropic oscillator as
+such a quadratic, they compute the radial action, the radial period and the angle swept between the
+turning points. The integrands $`\frac{1}{\sqrt{(x - a)(b - x)}}`,
+$`\frac{x - a}{\sqrt{(x - a)(b - x)}}` and, for $`0 < a`, $`\frac{1}{x \sqrt{(x - a)(b - x)}}` are
+in general unbounded at the endpoints, but they are nonnegative derivatives of continuous functions,
+hence integrable; $`\frac{x}{\sqrt{(x - a)(b - x)}}` is handled through the split
+$`x = (x - a) + a`.
 
-The antiderivatives are `arcsin ((2 x - a - b) / (b - a))` for `1 / √((x - a) (b - x))` and
-`arcsin (((a + b) x - 2 a b) / ((b - a) x)) / √(a b)` for `1 / (x √((x - a) (b - x)))`.
+The antiderivatives are $`\arcsin\left(\frac{2 x - a - b}{b - a}\right)` for
+$`\frac{1}{\sqrt{(x - a)(b - x)}}` and
+$`\frac{\arcsin\left(\frac{(a + b) x - 2 a b}{(b - a) x}\right)}{\sqrt{a b}}` for
+$`\frac{1}{x \sqrt{(x - a)(b - x)}}`.
 
-The quadratic is the model for every function with simple zeros at `a` and `b`. If `g` is continuous
-on `[a, b]`, positive on `(a, b)`, and at each end either is positive or has a simple zero (a
-nonzero one-sided derivative), then `g` dominates a positive multiple of `(x - a) (b - x)` on
-`[a, b]`, so by comparison `1 / √(g x)` is interval integrable as well. This is the convergence of
-the time quadrature of a one-dimensional motion between two simple turning points.
+The quadratic is the model for every function with simple zeros at $`a` and $`b`. If $`g` is
+continuous on $`[a, b]`, positive on $`(a, b)`, and at each end either is positive or has a simple
+zero (a nonzero one-sided derivative), then $`g` dominates a positive multiple of $`(x - a)(b - x)`
+on $`[a, b]`, so by comparison $`1 / \sqrt{g x}` is interval integrable as well. This is the
+convergence of the time quadrature of a one-dimensional motion between two simple turning points.
 
 ## Main declarations
 
-* `TauCeti.integral_one_div_sqrt_mul_sub_mul_sub`
-* `TauCeti.integral_div_sqrt_mul_sub_mul_sub`
-* `TauCeti.integral_one_div_mul_sqrt_mul_sub_mul_sub`
-* `TauCeti.integral_sqrt_mul_sub_mul_sub_div`
-* `TauCeti.intervalIntegrable_one_div_sqrt_mul_sub_mul_sub`,
-  `TauCeti.intervalIntegrable_div_sqrt_mul_sub_mul_sub`,
-  `TauCeti.intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub` and
-  `TauCeti.intervalIntegrable_sqrt_mul_sub_mul_sub_div`: the integrability of the
+* {forward}`TauCeti.integral_one_div_sqrt_mul_sub_mul_sub`
+* {forward}`TauCeti.integral_div_sqrt_mul_sub_mul_sub`
+* {forward}`TauCeti.integral_one_div_mul_sqrt_mul_sub_mul_sub`
+* {forward}`TauCeti.integral_sqrt_mul_sub_mul_sub_div`
+* {forward}`TauCeti.intervalIntegrable_one_div_sqrt_mul_sub_mul_sub`,
+  {forward}`TauCeti.intervalIntegrable_div_sqrt_mul_sub_mul_sub`,
+  {forward}`TauCeti.intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub` and
+  {forward}`TauCeti.intervalIntegrable_sqrt_mul_sub_mul_sub_div`: the integrability of the
   integrands that are in general unbounded at the endpoints.
-* `TauCeti.exists_pos_forall_mul_mul_sub_mul_sub_le` and
-  `TauCeti.intervalIntegrable_one_div_sqrt_of_hasDerivWithinAt`: domination by the quadratic and
-  integrability of `1 / √g` for a function `g` that at each end is positive or has a simple zero,
-  that is, a nonzero one-sided derivative.
-* `TauCeti.hasDerivAt_arcsin_two_mul_sub_sub_div_sub`,
-  `TauCeti.hasDerivAt_arcsin_add_mul_sub_div_sub_mul` and
-  `TauCeti.hasDerivAt_sqrt_mul_sub_mul_sub`: the derivatives of the antiderivatives on `(a, b)`.
+* {forward}`TauCeti.exists_pos_forall_mul_mul_sub_mul_sub_le` and
+  {forward}`TauCeti.intervalIntegrable_one_div_sqrt_of_hasDerivWithinAt`: domination by the
+  quadratic and integrability of $`1 / \sqrt{g}` for a function $`g` that at each end is positive or
+  has a simple zero, that is, a nonzero one-sided derivative.
+* {forward}`TauCeti.hasDerivAt_arcsin_two_mul_sub_sub_div_sub`,
+  {forward}`TauCeti.hasDerivAt_arcsin_add_mul_sub_div_sub_mul` and
+  {forward}`TauCeti.hasDerivAt_sqrt_mul_sub_mul_sub`: the derivatives of the antiderivatives on
+  $`(a, b)`.
 
 ## References
 
-* I. S. Gradshteyn, I. M. Ryzhik, *Table of Integrals, Series, and Products*, 7th ed., Academic
+* I. S. Gradshteyn, I. M. Ryzhik, _Table of Integrals, Series, and Products_, 7th ed., Academic
   Press, 2007, Section 2.26.
 -/
 
@@ -79,7 +87,8 @@ private theorem sqrt_mul_sub_mul_sub_pos {x : ℝ} (hx : x ∈ Ioo a b) :
     0 < √((x - a) * (b - x)) :=
   sqrt_pos.2 (mul_sub_mul_sub_pos hx)
 
-/-- `arcsin ((2 x - a - b) / (b - a))` is an antiderivative of `1 / √((x - a) (b - x))`. -/
+/-- $`\arcsin\left(\frac{2 x - a - b}{b - a}\right)` is an antiderivative of
+$`\frac{1}{\sqrt{(x - a)(b - x)}}`. -/
 theorem hasDerivAt_arcsin_two_mul_sub_sub_div_sub {x : ℝ} (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => arcsin ((2 * y - a - b) / (b - a))) (1 / √((x - a) * (b - x))) x := by
   have hba : 0 < b - a := sub_pos.2 (hx.1.trans hx.2)
@@ -97,8 +106,8 @@ theorem hasDerivAt_arcsin_two_mul_sub_sub_div_sub {x : ℝ} (hx : x ∈ Ioo a b)
   rw [hsq, sqrt_mul (by positivity), sqrt_sq (by positivity)]
   field_simp
 
-/-- `arcsin (((a + b) x - 2 a b) / ((b - a) x))` is an antiderivative of
-`√(a b) / (x √((x - a) (b - x)))` for `0 < a`. -/
+/-- $`\arcsin\left(\frac{(a + b) x - 2 a b}{(b - a) x}\right)` is an antiderivative of
+$`\frac{\sqrt{a b}}{x \sqrt{(x - a)(b - x)}}` for $`0 < a`. -/
 theorem hasDerivAt_arcsin_add_mul_sub_div_sub_mul (ha : 0 < a) {x : ℝ} (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => arcsin (((a + b) * y - 2 * a * b) / ((b - a) * y)))
       (√(a * b) / (x * √((x - a) * (b - x)))) x := by
@@ -134,7 +143,8 @@ theorem hasDerivAt_arcsin_add_mul_sub_div_sub_mul (ha : 0 < a) {x : ℝ} (hx : x
   field_simp
   rw [hab2]
 
-/-- `√((x - a) (b - x))` has derivative `(a + b - 2 x) / (2 √((x - a) (b - x)))` on `(a, b)`. -/
+/-- $`\sqrt{(x - a)(b - x)}` has derivative $`\frac{a + b - 2 x}{2 \sqrt{(x - a)(b - x)}}` on
+$`(a, b)`. -/
 theorem hasDerivAt_sqrt_mul_sub_mul_sub {x : ℝ} (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => √((y - a) * (b - y)))
       ((a + b - 2 * x) / (2 * √((x - a) * (b - x)))) x := by
@@ -179,8 +189,8 @@ private theorem continuous_neg_sqrt_add_mul_arcsin :
       (b - a) / 2 * arcsin ((2 * y - a - b) / (b - a))) := by
   fun_prop
 
-/-- `-√((x - a) (b - x)) + (b - a) / 2 * arcsin ((2 x - a - b) / (b - a))` is an antiderivative
-of `(x - a) / √((x - a) (b - x))` on `(a, b)`. -/
+/-- $`-\sqrt{(x - a)(b - x)} + \frac{b - a}{2} \arcsin\left(\frac{2 x - a - b}{b - a}\right)` is an
+antiderivative of $`\frac{x - a}{\sqrt{(x - a)(b - x)}}` on $`(a, b)`. -/
 private theorem hasDerivAt_neg_sqrt_add_mul_arcsin {x : ℝ} (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => -√((y - a) * (b - y)) +
       (b - a) / 2 * arcsin ((2 * y - a - b) / (b - a))) ((x - a) / √((x - a) * (b - x))) x := by
@@ -190,8 +200,8 @@ private theorem hasDerivAt_neg_sqrt_add_mul_arcsin {x : ℝ} (hx : x ∈ Ioo a b
   field_simp
   ring
 
-/-- `arcsin (((a + b) x - 2 a b) / ((b - a) x)) / √(a b)` is an antiderivative of
-`1 / (x √((x - a) (b - x)))` on `(a, b)` for `0 < a`. -/
+/-- $`\frac{\arcsin\left(\frac{(a + b) x - 2 a b}{(b - a) x}\right)}{\sqrt{a b}}` is an
+antiderivative of $`\frac{1}{x \sqrt{(x - a)(b - x)}}` on $`(a, b)` for $`0 < a`. -/
 private theorem hasDerivAt_arcsin_add_mul_sub_div_sub_mul_div (ha : 0 < a) {x : ℝ}
     (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => arcsin (((a + b) * y - 2 * a * b) / ((b - a) * y)) / √(a * b))
@@ -239,8 +249,8 @@ private theorem intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub_of_le (ha : 
 
 private theorem mul_sub_mul_sub_comm (x : ℝ) : (x - b) * (a - x) = (x - a) * (b - x) := by ring
 
-/-- `x ↦ 1 / √((x - a) (b - x))` is interval integrable between `a` and `b`, although it is
-in general unbounded at the endpoints. -/
+/-- $`x \mapsto \frac{1}{\sqrt{(x - a)(b - x)}}` is interval integrable between {lean}`a` and
+{lean}`b`, although it is in general unbounded at the endpoints. -/
 theorem intervalIntegrable_one_div_sqrt_mul_sub_mul_sub :
     IntervalIntegrable (fun x => 1 / √((x - a) * (b - x))) volume a b := by
   rcases le_total a b with hab | hba
@@ -248,8 +258,8 @@ theorem intervalIntegrable_one_div_sqrt_mul_sub_mul_sub :
   · simpa only [mul_sub_mul_sub_comm] using
       (intervalIntegrable_one_div_sqrt_mul_sub_mul_sub_of_le hba).symm
 
-/-- `x ↦ x / √((x - a) (b - x))` is interval integrable between `a` and `b`, although it is
-in general unbounded at the endpoints. -/
+/-- $`x \mapsto \frac{x}{\sqrt{(x - a)(b - x)}}` is interval integrable between {lean}`a` and
+{lean}`b`, although it is in general unbounded at the endpoints. -/
 theorem intervalIntegrable_div_sqrt_mul_sub_mul_sub :
     IntervalIntegrable (fun x => x / √((x - a) * (b - x))) volume a b := by
   rcases le_total a b with hab | hba
@@ -257,8 +267,8 @@ theorem intervalIntegrable_div_sqrt_mul_sub_mul_sub :
   · simpa only [mul_sub_mul_sub_comm] using
       (intervalIntegrable_div_sqrt_mul_sub_mul_sub_of_le hba).symm
 
-/-- `x ↦ 1 / (x √((x - a) (b - x)))` is interval integrable between positive `a` and `b`,
-although it is in general unbounded at the endpoints. -/
+/-- $`x \mapsto \frac{1}{x \sqrt{(x - a)(b - x)}}` is interval integrable between positive {lean}`a`
+and {lean}`b`, although it is in general unbounded at the endpoints. -/
 theorem intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub (ha : 0 < a) (hb : 0 < b) :
     IntervalIntegrable (fun x => 1 / (x * √((x - a) * (b - x)))) volume a b := by
   rcases le_total a b with hab | hba
@@ -266,7 +276,7 @@ theorem intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub (ha : 0 < a) (hb : 0
   · simpa only [mul_sub_mul_sub_comm] using
       (intervalIntegrable_one_div_mul_sqrt_mul_sub_mul_sub_of_le hb hba).symm
 
-/-- `∫ x in a..b, 1 / √((x - a) (b - x)) = π` for `a < b`. -/
+/-- $`\int_a^b \frac{1}{\sqrt{(x - a)(b - x)}} \, dx = \pi` for $`a < b`. -/
 theorem integral_one_div_sqrt_mul_sub_mul_sub (hab : a < b) :
     ∫ x in a..b, 1 / √((x - a) * (b - x)) = π := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le_of_nonneg hab.le
@@ -275,7 +285,7 @@ theorem integral_one_div_sqrt_mul_sub_mul_sub (hab : a < b) :
     arcsin_two_mul_sub_sub_div_sub_left hab, arcsin_two_mul_sub_sub_div_sub_right hab]
   ring
 
-/-- `∫ x in a..b, x / √((x - a) (b - x)) = π (a + b) / 2` for `a < b`. -/
+/-- $`\int_a^b \frac{x}{\sqrt{(x - a)(b - x)}} \, dx = \frac{\pi (a + b)}{2}` for $`a < b`. -/
 theorem integral_div_sqrt_mul_sub_mul_sub (hab : a < b) :
     ∫ x in a..b, x / √((x - a) * (b - x)) = π * (a + b) / 2 := by
   -- Split `x = (x - a) + a`; the first part is the nonnegative derivative of
@@ -296,7 +306,8 @@ theorem integral_div_sqrt_mul_sub_mul_sub (hab : a < b) :
   rw [arcsin_two_mul_sub_sub_div_sub_left hab, arcsin_two_mul_sub_sub_div_sub_right hab]
   ring
 
-/-- `∫ x in a..b, 1 / (x √((x - a) (b - x))) = π / √(a b)` for `0 < a < b`. -/
+/-- $`\int_a^b \frac{1}{x \sqrt{(x - a)(b - x)}} \, dx = \frac{\pi}{\sqrt{a b}}` for $`0 < a < b`.
+-/
 theorem integral_one_div_mul_sqrt_mul_sub_mul_sub (ha : 0 < a) (hab : a < b) :
     ∫ x in a..b, 1 / (x * √((x - a) * (b - x))) = π / √(a * b) := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le_of_nonneg hab.le
@@ -306,9 +317,11 @@ theorem integral_one_div_mul_sqrt_mul_sub_mul_sub (ha : 0 < a) (hab : a < b) :
   rw [arcsin_add_mul_sub_div_sub_mul_left ha hab, arcsin_add_mul_sub_div_sub_mul_right ha hab]
   ring
 
-/-- `√((x - a) (b - x)) + (a + b) / 2 * arcsin ((2 x - a - b) / (b - a))
-- √(a b) * arcsin (((a + b) x - 2 a b) / ((b - a) x))` is an antiderivative of
-`√((x - a) (b - x)) / x` on `(a, b)` for `0 ≤ a`; at `a = 0` its last term vanishes. -/
+/-- The sum of $`\sqrt{(x - a)(b - x)}`,
+$`\frac{a + b}{2} \arcsin\left(\frac{2 x - a - b}{b - a}\right)` and
+$`-\sqrt{a b} \arcsin\left(\frac{(a + b) x - 2 a b}{(b - a) x}\right)` is an antiderivative of
+$`\frac{\sqrt{(x - a)(b - x)}}{x}` on $`(a, b)` for $`0 \le a`; at $`a = 0` its last term
+vanishes. -/
 private theorem hasDerivAt_sqrt_add_mul_arcsin_sub_mul_arcsin (ha : 0 ≤ a) {x : ℝ}
     (hx : x ∈ Ioo a b) :
     HasDerivAt (fun y => √((y - a) * (b - y)) + (a + b) / 2 *
@@ -351,8 +364,8 @@ private theorem intervalIntegrable_sqrt_mul_sub_mul_sub_div_of_le (ha : 0 ≤ a)
   exacts [fun x hx => hasDerivAt_sqrt_add_mul_arcsin_sub_mul_arcsin ha hx,
     fun x hx => div_nonneg (sqrt_nonneg _) (ha.trans hx.1.le)]
 
-/-- `x ↦ √((x - a) (b - x)) / x` is interval integrable between nonnegative `a` and `b`,
-although it is unbounded near `0` when an endpoint is `0`. -/
+/-- $`x \mapsto \frac{\sqrt{(x - a)(b - x)}}{x}` is interval integrable between nonnegative
+{lean}`a` and {lean}`b`, although it is unbounded near $`0` when an endpoint is $`0`. -/
 theorem intervalIntegrable_sqrt_mul_sub_mul_sub_div (ha : 0 ≤ a) (hb : 0 ≤ b) :
     IntervalIntegrable (fun x => √((x - a) * (b - x)) / x) volume a b := by
   rcases le_total a b with hab | hba
@@ -360,7 +373,8 @@ theorem intervalIntegrable_sqrt_mul_sub_mul_sub_div (ha : 0 ≤ a) (hb : 0 ≤ b
   · simpa only [mul_sub_mul_sub_comm] using
       (intervalIntegrable_sqrt_mul_sub_mul_sub_div_of_le hb hba).symm
 
-/-- `∫ x in a..b, √((x - a) (b - x)) / x = π ((a + b) / 2 - √(a b))` for `0 ≤ a ≤ b`. -/
+/-- $`\int_a^b \frac{\sqrt{(x - a)(b - x)}}{x} \, dx = \pi (\frac{a + b}{2} - \sqrt{a b})`
+for $`0 \le a \le b`. -/
 theorem integral_sqrt_mul_sub_mul_sub_div (ha : 0 ≤ a) (hab : a ≤ b) :
     ∫ x in a..b, √((x - a) * (b - x)) / x = π * ((a + b) / 2 - √(a * b)) := by
   rcases hab.eq_or_lt with rfl | hab
@@ -387,9 +401,10 @@ open scoped Interval
 
 variable {g : ℝ → ℝ}
 
-/-- If `g` is continuous on `[a, b]`, positive on `(a, b)`, and has a nonzero right derivative at
-`a` when `g a = 0`, then `g` dominates a positive multiple of `(x - a) (b - x)` on some interval
-`(a, u)`: by continuity if `g a > 0`, and by the simple zero if `g a = 0`. -/
+/-- If {lean}`g` is continuous on $`[a, b]`, positive on $`(a, b)`, and has a nonzero right
+derivative at {lean}`a` when {lean}`g a = 0`, then {lean}`g` dominates a positive multiple of
+$`(x - a)(b - x)` on some interval $`(a, u)`: by continuity if {lean}`g a > 0`, and by the simple
+zero if {lean}`g a = 0`. -/
 private theorem exists_pos_forall_mul_le_of_left (hab : a < b) (hg : ContinuousOn g (Icc a b))
     (hpos : ∀ x ∈ Ioo a b, 0 < g x) (hga : g a = 0 → ∃ ga ≠ 0, HasDerivWithinAt g ga (Ici a) a) :
     ∃ c > 0, ∃ u > a, ∀ x ∈ Ioo a u, c * ((x - a) * (b - x)) ≤ g x := by
@@ -429,9 +444,10 @@ private theorem exists_pos_forall_mul_le_of_left (hab : a < b) (hg : ContinuousO
   rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
   nlinarith [mul_pos (mul_pos hga' hxa) hxa]
 
-/-- If `g` is continuous on `[a, b]`, positive on `(a, b)`, and has a nonzero left derivative at
-`b` when `g b = 0`, then `g` dominates a positive multiple of `(x - a) (b - x)` on some interval
-`(u, b)`: by continuity if `g b > 0`, and by the simple zero if `g b = 0`. -/
+/-- If {lean}`g` is continuous on $`[a, b]`, positive on $`(a, b)`, and has a nonzero left
+derivative at {lean}`b` when {lean}`g b = 0`, then {lean}`g` dominates a positive multiple of
+$`(x - a)(b - x)` on some interval $`(u, b)`: by continuity if {lean}`g b > 0`, and by the simple
+zero if {lean}`g b = 0`. -/
 private theorem exists_pos_forall_mul_le_of_right (hab : a < b) (hg : ContinuousOn g (Icc a b))
     (hpos : ∀ x ∈ Ioo a b, 0 < g x) (hgb : g b = 0 → ∃ gb ≠ 0, HasDerivWithinAt g gb (Iic b) b) :
     ∃ c > 0, ∃ u < b, ∀ x ∈ Ioo u b, c * ((x - a) * (b - x)) ≤ g x := by
@@ -472,10 +488,10 @@ private theorem exists_pos_forall_mul_le_of_right (hab : a < b) (hg : Continuous
   rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
   nlinarith [mul_pos (mul_pos (neg_pos.2 hgb') hbx) hbx]
 
-/-- **A function with simple zeros at the ends where it vanishes dominates the quadratic vanishing
-at the interval endpoints.** If `g` is continuous on `[a, b]`, positive on `(a, b)`, and has a
+/-- *A function with simple zeros at the ends where it vanishes dominates the quadratic vanishing at
+the interval endpoints.* If {lean}`g` is continuous on $`[a, b]`, positive on $`(a, b)`, and has a
 nonzero one-sided derivative at each end where it vanishes (a simple zero), then
-`c (x - a) (b - x) ≤ g x` on `[a, b]` for some `c > 0`. -/
+$`c (x - a) (b - x) \le g x` on $`[a, b]` for some $`c > 0`. -/
 theorem exists_pos_forall_mul_mul_sub_mul_sub_le (hab : a < b) (hg : ContinuousOn g (Icc a b))
     (hpos : ∀ x ∈ Ioo a b, 0 < g x)
     (hga : g a = 0 → ∃ ga ≠ 0, HasDerivWithinAt g ga (Ici a) a)
@@ -515,10 +531,10 @@ theorem exists_pos_forall_mul_mul_sub_mul_sub_le (hab : a < b) (hg : ContinuousO
   · exact (mul_le_mul_of_nonneg_right ((min_le_right _ _).trans (min_le_right _ _)) hq).trans
       (h₃ x ⟨hx₁, hx₂⟩)
 
-/-- **Quadratures across simple zeros converge.** If `g` is continuous on `[a, b]`, positive on
-`(a, b)`, and has a nonzero one-sided derivative at each end where it vanishes (a simple zero), then
-`x ↦ 1 / √(g x)` is interval integrable on `[a, b]`, although it is unbounded at an end where `g`
-vanishes. -/
+/-- *Quadratures across simple zeros converge.* If {lean}`g` is continuous on $`[a, b]`, positive on
+$`(a, b)`, and has a nonzero one-sided derivative at each end where it vanishes (a simple zero),
+then $`x \mapsto 1 / \sqrt{g x}` is interval integrable on $`[a, b]`, although it is unbounded at an
+end where {lean}`g` vanishes. -/
 theorem intervalIntegrable_one_div_sqrt_of_hasDerivWithinAt (hab : a < b)
     (hg : ContinuousOn g (Icc a b)) (hpos : ∀ x ∈ Ioo a b, 0 < g x)
     (hga : g a = 0 → ∃ ga ≠ 0, HasDerivWithinAt g ga (Ici a) a)

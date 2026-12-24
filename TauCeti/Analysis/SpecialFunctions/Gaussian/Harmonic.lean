@@ -10,54 +10,62 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic polynomials times Gaussians in one and two real dimensions
 
-Linear forms `x ↦ ⟪x, v⟫` on a real inner product space and the planar monomials `z^n` and
-`conj(z)^n` on `ℂ` are harmonic. Multiplying any of them by the Gaussian `exp (-b ‖x‖²)` with
-`Re b > 0` gives a Schwartz function whose Fourier transform is the same harmonic polynomial times
-a Gaussian:
+Linear forms $`x \mapsto \langle x, v \rangle` on a real inner product space and the planar
+monomials $`z^n` and $`\operatorname{conj}(z)^n` on $`\mathbb{C}` are harmonic. Multiplying any of
+them by the Gaussian $`\exp(-b \|x\|^2)` with $`\operatorname{Re} b > 0` gives a Schwartz function
+whose Fourier transform is the same harmonic polynomial times a Gaussian:
 
-* on a finite-dimensional real inner product space `V` of dimension `d`, `⟪x, v⟫ exp (-b ‖x‖²)` has
-  Fourier transform `(π / b)^(d/2 + 1) (-i) ⟪ξ, v⟫ exp (-π² ‖ξ‖² / b)`; on `ℝ` this covers
-  `x^e exp (-b ‖x‖²)` for `e ≤ 1`;
-* on `ℂ`, both `z^n exp (-b ‖z‖²)` and `conj(z)^n exp (-b ‖z‖²)` have Fourier scalar
-  `(π / b)^(n + 1) (-i)^n`, packaged for a signed angular frequency `k : ℤ` by
-  `TauCeti.complexHarmonicMonomial`.
+* on a finite-dimensional real inner product space $`V` of dimension $`d`,
+  $`\langle x, v \rangle \exp(-b \|x\|^2)` has Fourier transform
+  $`(\pi / b)^{d/2 + 1} (-i) \langle \xi, v \rangle \exp(-\pi^2 \|\xi\|^2 / b)`; on $`\mathbb{R}`
+  this covers $`x^e \exp(-b \|x\|^2)` for $`e \le 1`;
+* on $`\mathbb{C}`, both $`z^n \exp(-b \|z\|^2)` and $`\operatorname{conj}(z)^n \exp(-b \|z\|^2)`
+  have Fourier scalar $`(\pi / b)^{n + 1} (-i)^n`, packaged for a signed angular frequency
+  $`k : \mathbb{Z}` by {forward}`TauCeti.complexHarmonicMonomial`.
 
 These are the real-place and complex-place factors of the polynomial-weighted theta kernels used in
-Hecke's method. At `b = π y`, the scalar is `y^(-e - 1/2) (-i)^e` at a real place and
-`y^(-|k| - 1) (-i)^|k|` at a complex place: the extra `y^(-e)` or `y^(-|k|)` beyond the ordinary
-Gaussian transform records the harmonic degree. Both planar orientations are needed, since the sign
-of a character's angular frequency selects the monomial or its conjugate.
+Hecke's method. At $`b = \pi y`, the scalar is $`y^{-e - 1/2} (-i)^e` at a real place and
+$`y^{-|k| - 1} (-i)^{|k|}` at a complex place: the extra $`y^{-e}` or $`y^{-|k|}` beyond the
+ordinary Gaussian transform records the harmonic degree. Both planar orientations are needed, since
+the sign of a character's angular frequency selects the monomial or its conjugate.
 
-On `V`, the directional derivative `∂_v` turns `exp (-b ‖x‖²)` into `-2b ⟪x, v⟫ exp (-b ‖x‖²)` and
-acts as multiplication by `2πi ⟪ξ, v⟫` on the Fourier side. On `ℂ`, the planar conjugate Wirtinger
-derivative kills `z^n`, turns the Gaussian into `-b z` times itself, and has Fourier multiplier
-`πi ξ`. The initial Gaussian transform is Mathlib's `fourier_gaussian_innerProductSpace`
-(S. Gouëzel).
+On $`V`, the directional derivative $`\partial_v` turns $`\exp(-b \|x\|^2)` into
+$`-2b \langle x, v \rangle \exp(-b \|x\|^2)` and acts as multiplication by
+$`2\pi i \langle \xi, v \rangle` on the Fourier side. On $`\mathbb{C}`, the planar conjugate
+Wirtinger derivative kills $`z^n`, turns the Gaussian into $`-b z` times itself, and has Fourier
+multiplier $`\pi i \xi`. The initial Gaussian transform is Mathlib's
+{name}`fourier_gaussian_innerProductSpace` (S. Gouëzel).
 
 ## Main definitions
 
-* `TauCeti.complexHarmonicMonomial`: the signed planar harmonic monomial `conj(z)^k` (`k ≥ 0`) or
-  `z^(-k)` (`k < 0`).
-* `SchwartzMap.complexPowMulGaussian`, `SchwartzMap.complexHarmonicGaussian`,
-  `SchwartzMap.innerMulGaussian`: harmonic polynomials times Gaussians as Schwartz functions.
+* {forward}`TauCeti.complexHarmonicMonomial`: the signed planar harmonic monomial
+  $`\operatorname{conj}(z)^k` ($`k \ge 0`) or $`z^{-k}` ($`k < 0`).
+* {forward}`SchwartzMap.complexPowMulGaussian`, {forward}`SchwartzMap.complexHarmonicGaussian`,
+  {forward}`SchwartzMap.innerMulGaussian`: harmonic polynomials times Gaussians as Schwartz
+  functions.
 
 ## Main results
 
-* `TauCeti.fourier_inner_mul_cexp_neg_mul_norm_sq`: Fourier transform of `⟪x, v⟫ exp (-b ‖x‖²)` on
-  a finite-dimensional real inner product space.
-* `TauCeti.fourier_mul_cexp_neg_mul_norm_sq_real` and
-  `TauCeti.fourier_pow_mul_cexp_neg_mul_norm_sq_real`: 1D specializations on `ℝ` (`e ≤ 1`).
-* `TauCeti.fourier_pow_mul_cexp_neg_mul_norm_sq`,
-  `TauCeti.fourier_conj_pow_mul_cexp_neg_mul_norm_sq`, and
-  `TauCeti.fourier_complexHarmonicMonomial_mul_cexp_neg_mul_norm_sq`: planar Fourier transforms.
+* {forward}`TauCeti.fourier_inner_mul_cexp_neg_mul_norm_sq`: Fourier transform of
+  $`\langle x, v \rangle \exp(-b \|x\|^2)` on a finite-dimensional real inner product space.
+* {forward}`TauCeti.fourier_mul_cexp_neg_mul_norm_sq_real` and
+  {forward}`TauCeti.fourier_pow_mul_cexp_neg_mul_norm_sq_real`: 1D specializations on $`\mathbb{R}`
+  ($`e \le 1`).
+* {forward}`TauCeti.fourier_pow_mul_cexp_neg_mul_norm_sq`,
+  {forward}`TauCeti.fourier_conj_pow_mul_cexp_neg_mul_norm_sq`, and
+  {forward}`TauCeti.fourier_complexHarmonicMonomial_mul_cexp_neg_mul_norm_sq`: planar Fourier
+  transforms.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII, §§3, 7–8, Hecke's lemma and the
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII, §§3, 7–8, Hecke's lemma and the
   polynomial-weighted theta kernel.
 -/
 
@@ -70,9 +78,9 @@ namespace TauCeti
 
 /-! ### Directional derivative of a Euclidean Gaussian -/
 
-/-- The directional derivative of the Gaussian `x ↦ exp (-b ‖x‖²)` on a real inner product space
-along `v` is `-2b ⟪x, v⟫ exp (-b ‖x‖²)`. No positivity assumption on `b` is needed for this
-differential identity. -/
+/-- The directional derivative of the Gaussian $`x \mapsto \exp(-b \|x\|^2)` on a real inner product
+space along {lean}`v` is $`-2b \langle x, v \rangle \exp(-b \|x\|^2)`. No positivity assumption on
+{lean}`b` is needed for this differential identity. -/
 theorem fderiv_cexp_neg_mul_norm_sq {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (b : ℂ) (x v : V) :
     fderiv ℝ (fun y : V ↦ cexp (-b * ‖y‖ ^ 2)) x v = -2 * b * ⟪x, v⟫ * cexp (-b * ‖x‖ ^ 2) := by
@@ -131,26 +139,26 @@ theorem conjWirtingerDeriv_pow_mul_cexp_neg_mul_norm_sq (b : ℂ) (n : ℕ) (z :
 
 /-! ### Signed planar harmonic monomials -/
 
-/-- The signed planar harmonic monomial attached to an angular frequency `k : ℤ`:
-`conj z ^ k` for `0 ≤ k` and `z ^ (-k)` for `k < 0`. Both orientations have homogeneous degree
-`k.natAbs` and norm `‖z‖ ^ k.natAbs`, and multiplying by `(z / ‖z‖) ^ k` cancels the phase to
-`‖z‖ ^ k.natAbs`. -/
+/-- The signed planar harmonic monomial attached to an angular frequency $`k : \mathbb{Z}`:
+{lean}`conj z ^ k` for $`0 \le k` and $`z^{-k}` for $`k < 0`. Both orientations have homogeneous
+degree {lean}`k.natAbs` and norm {lean}`‖z‖ ^ k.natAbs`, and multiplying by $`(z / \|z\|)^k` cancels
+the phase to {lean}`‖z‖ ^ k.natAbs`. -/
 def complexHarmonicMonomial (k : ℤ) (z : ℂ) : ℂ :=
   if 0 ≤ k then conj z ^ k.toNat else z ^ (-k).toNat
 
-/-- The defining formula of `complexHarmonicMonomial`. -/
+/-- The defining formula of {name}`complexHarmonicMonomial`. -/
 theorem complexHarmonicMonomial_def (k : ℤ) (z : ℂ) :
     complexHarmonicMonomial k z = if 0 ≤ k then conj z ^ k.toNat else z ^ (-k).toNat :=
   (rfl)
 
-/-- For a nonnegative angular frequency, `complexHarmonicMonomial` is the conjugate monomial
-`conj z ^ k.toNat`. -/
+/-- For a nonnegative angular frequency, {name}`complexHarmonicMonomial` is the conjugate monomial
+{lean}`conj z ^ k.toNat`. -/
 theorem complexHarmonicMonomial_of_nonneg {k : ℤ} (hk : 0 ≤ k) (z : ℂ) :
     complexHarmonicMonomial k z = conj z ^ k.toNat := by
   simp [complexHarmonicMonomial, hk]
 
-/-- For a nonpositive angular frequency, `complexHarmonicMonomial` is the holomorphic monomial
-`z ^ (-k).toNat`. At `k = 0` both formulas equal `1`. -/
+/-- For a nonpositive angular frequency, {name}`complexHarmonicMonomial` is the holomorphic monomial
+{lean}`z ^ (-k).toNat`. At $`k = 0` both formulas equal $`1`. -/
 theorem complexHarmonicMonomial_of_nonpos {k : ℤ} (hk : k ≤ 0) (z : ℂ) :
     complexHarmonicMonomial k z = z ^ (-k).toNat := by
   rcases hk.eq_or_lt with rfl | hk'
@@ -176,7 +184,7 @@ theorem complexHarmonicMonomial_neg_natCast (n : ℕ) (z : ℂ) :
 theorem complexHarmonicMonomial_one (k : ℤ) : complexHarmonicMonomial k 1 = 1 := by
   rcases k.eq_nat_or_neg with ⟨n, rfl | rfl⟩ <;> simp
 
-/-- At the origin, `complexHarmonicMonomial k 0` is `1` for `k = 0` and `0` otherwise. -/
+/-- At the origin, {lean}`complexHarmonicMonomial k 0` is $`1` for $`k = 0` and $`0` otherwise. -/
 theorem complexHarmonicMonomial_zero_right (k : ℤ) :
     complexHarmonicMonomial k 0 = if k = 0 then 1 else 0 := by
   rcases k.eq_nat_or_neg with ⟨n, rfl | rfl⟩
@@ -187,19 +195,19 @@ theorem complexHarmonicMonomial_zero_right (k : ℤ) :
     · simp
     · simp [hn, zero_pow hn]
 
-/-- `complexHarmonicMonomial k` is completely multiplicative in the complex variable. -/
+/-- {lean}`complexHarmonicMonomial k` is completely multiplicative in the complex variable. -/
 theorem complexHarmonicMonomial_mul (k : ℤ) (z w : ℂ) :
     complexHarmonicMonomial k (z * w) =
       complexHarmonicMonomial k z * complexHarmonicMonomial k w := by
   rcases k.eq_nat_or_neg with ⟨n, rfl | rfl⟩ <;> simp [mul_pow]
 
-/-- On the real axis, both orientations agree with the `k.natAbs`-th power. -/
+/-- On the real axis, both orientations agree with the {lean}`k.natAbs`-th power. -/
 @[simp]
 theorem complexHarmonicMonomial_ofReal (k : ℤ) (r : ℝ) :
     complexHarmonicMonomial k r = (r : ℂ) ^ k.natAbs := by
   rcases k.eq_nat_or_neg with ⟨n, rfl | rfl⟩ <;> simp
 
-/-- The norm of `complexHarmonicMonomial k z` is `‖z‖ ^ k.natAbs`. -/
+/-- The norm of {lean}`complexHarmonicMonomial k z` is {lean}`‖z‖ ^ k.natAbs`. -/
 @[simp]
 theorem norm_complexHarmonicMonomial (k : ℤ) (z : ℂ) :
     ‖complexHarmonicMonomial k z‖ = ‖z‖ ^ k.natAbs := by
@@ -215,9 +223,9 @@ theorem complexHarmonicMonomial_conj (k : ℤ) (z : ℂ) :
     complexHarmonicMonomial k (conj z) = complexHarmonicMonomial (-k) z := by
   rcases k.eq_nat_or_neg with ⟨n, rfl | rfl⟩ <;> simp
 
-/-- Multiplying `complexHarmonicMonomial k z` by `(z / ‖z‖) ^ k` cancels the phase and leaves the
-radial power `‖z‖ ^ k.natAbs` (including at `z = 0`, where both sides equal `1` for `k = 0` and `0`
-otherwise). -/
+/-- Multiplying {lean}`complexHarmonicMonomial k z` by $`(z / \|z\|)^k` cancels the phase and leaves
+the radial power {lean}`‖z‖ ^ k.natAbs` (including at $`z = 0`, where both sides equal $`1` for
+$`k = 0` and $`0` otherwise). -/
 theorem angular_mul_complexHarmonicMonomial (k : ℤ) (z : ℂ) :
     (z / ‖z‖) ^ k * complexHarmonicMonomial k z = (‖z‖ : ℂ) ^ k.natAbs := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -268,12 +276,13 @@ end TauCeti
 
 namespace SchwartzMap
 
-/-- The Euclidean Gaussian multiplied by the linear form `x ↦ ⟪x, v⟫`, as a Schwartz function. -/
+/-- The Euclidean Gaussian multiplied by the linear form $`x \mapsto \langle x, v \rangle`, as a
+Schwartz function. -/
 def innerMulGaussian {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {b : ℂ} (hb : 0 < b.re) (v : V) : 𝓢(V, ℂ) :=
   smulLeftCLM ℂ (fun x : V ↦ (⟪x, v⟫ : ℂ)) (gaussian hb)
 
-/-- The defining equation of `innerMulGaussian`. -/
+/-- The defining equation of {name}`innerMulGaussian`. -/
 theorem innerMulGaussian_def {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {b : ℂ} (hb : 0 < b.re) (v : V) :
     innerMulGaussian hb v = smulLeftCLM ℂ (fun x : V ↦ (⟪x, v⟫ : ℂ)) (gaussian hb) :=
@@ -287,8 +296,8 @@ theorem innerMulGaussian_apply {V : Type*} [NormedAddCommGroup V] [InnerProductS
     Complex.hasTemperateGrowth_ofReal.comp (by fun_prop : (inner ℝ · v : V → ℝ).HasTemperateGrowth)
   rw [innerMulGaussian, smulLeftCLM_apply_apply hg, gaussian_apply, smul_eq_mul]
 
-/-- The directional derivative of `SchwartzMap.gaussian` along `v` is `-2b` times
-`innerMulGaussian hb v`. -/
+/-- The directional derivative of {name}`SchwartzMap.gaussian` along {lean}`v` is $`-2b` times
+{lean}`innerMulGaussian hb v`. -/
 theorem lineDerivOp_gaussian {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {b : ℂ} (hb : 0 < b.re) (v : V) :
     ∂_{v} (gaussian (V := V) hb) = (-2 * b) • innerMulGaussian hb v := by
@@ -296,8 +305,8 @@ theorem lineDerivOp_gaussian {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
   rw [lineDerivOp_apply_eq_fderiv, smul_apply, innerMulGaussian_apply, smul_eq_mul, coe_gaussian,
     TauCeti.fderiv_cexp_neg_mul_norm_sq, mul_assoc]
 
-/-- The complex-plane Gaussian multiplied by the harmonic monomial `z^n`, as a Schwartz
-function. Its conjugate-monomial counterpart is obtained by composition with `Complex.conjLIE`. -/
+/-- The complex-plane Gaussian multiplied by the harmonic monomial $`z^n`, as a Schwartz function.
+Its conjugate-monomial counterpart is obtained by composition with {name}`Complex.conjLIE`. -/
 def complexPowMulGaussian {b : ℂ} (hb : 0 < b.re) (n : ℕ) : 𝓢(ℂ, ℂ) :=
   smulLeftCLM ℂ (fun z : ℂ ↦ z ^ n) (gaussian hb)
 
@@ -326,11 +335,11 @@ theorem conjWirtingerDerivCLM_complexPowMulGaussian {b : ℂ} (hb : 0 < b.re) (n
     TauCeti.conjWirtingerDeriv_pow_mul_cexp_neg_mul_norm_sq, mul_assoc]
 
 /-- The complex-plane Gaussian multiplied by the signed harmonic monomial
-`TauCeti.complexHarmonicMonomial k`, as a Schwartz function. -/
+{lean}`TauCeti.complexHarmonicMonomial k`, as a Schwartz function. -/
 def complexHarmonicGaussian {b : ℂ} (hb : 0 < b.re) (k : ℤ) : 𝓢(ℂ, ℂ) :=
   smulLeftCLM ℂ (TauCeti.complexHarmonicMonomial k) (gaussian hb)
 
-/-- The defining equation of `complexHarmonicGaussian`. -/
+/-- The defining equation of {name}`complexHarmonicGaussian`. -/
 theorem complexHarmonicGaussian_def {b : ℂ} (hb : 0 < b.re) (k : ℤ) :
     complexHarmonicGaussian hb k =
       smulLeftCLM ℂ (TauCeti.complexHarmonicMonomial k) (gaussian hb) :=
@@ -356,9 +365,10 @@ namespace TauCeti
 
 /-! ### Fourier transforms of harmonic Gaussians -/
 
-/-- **The Fourier transform of a linear form times a Gaussian** on a finite-dimensional real inner
-product space `V` of dimension `d`, for `Re b > 0`:
-`𝓕 (fun x ↦ ⟪x, v⟫ exp (-b ‖x‖²)) ξ = (π / b)^(d / 2 + 1) (-i) ⟪ξ, v⟫ exp (-π² ‖ξ‖² / b)`. -/
+/-- *The Fourier transform of a linear form times a Gaussian* on a finite-dimensional real inner
+product space {lean}`V` of dimension $`d`, for $`\operatorname{Re} b > 0`:
+$`\mathcal{F}(x \mapsto \langle x, v \rangle \exp(-b \|x\|^2))(\xi) = (\pi / b)^{d / 2 + 1} (-i) \langle \xi, v \rangle \exp(-\pi^2 \|\xi\|^2 / b)`.
+-/
 theorem fourier_inner_mul_cexp_neg_mul_norm_sq {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     {b : ℂ} (hb : 0 < b.re) (v ξ : V) :
@@ -377,7 +387,8 @@ theorem fourier_inner_mul_cexp_neg_mul_norm_sq {V : Type*} [NormedAddCommGroup V
   rw [h, cpow_add _ _ hpb, cpow_one]
   field_simp
 
-/-- The one-dimensional Fourier transform of `x exp (-b ‖x‖²)` on `ℝ` for `Re b > 0`. -/
+/-- The one-dimensional Fourier transform of $`x \exp(-b \|x\|^2)` on $`\mathbb{R}` for
+$`\operatorname{Re} b > 0`. -/
 theorem fourier_mul_cexp_neg_mul_norm_sq_real {b : ℂ} (hb : 0 < b.re) (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ (x : ℂ) * cexp (-b * ‖x‖ ^ 2)) ξ =
       (π / b) ^ (3 / 2 : ℂ) * (-I) * ξ * cexp (-π ^ 2 * ‖ξ‖ ^ 2 / b) := by
@@ -386,8 +397,8 @@ theorem fourier_mul_cexp_neg_mul_norm_sq_real {b : ℂ} (hb : 0 < b.re) (ξ : �
   rw [h]
   norm_num
 
-/-- The one-dimensional Fourier transform of `x^e exp (-b ‖x‖²)` on `ℝ` for `Re b > 0` and
-`e ≤ 1` (the two harmonic degrees in dimension one). -/
+/-- The one-dimensional Fourier transform of $`x^e \exp(-b \|x\|^2)` on $`\mathbb{R}` for
+$`\operatorname{Re} b > 0` and $`e \le 1` (the two harmonic degrees in dimension one). -/
 theorem fourier_pow_mul_cexp_neg_mul_norm_sq_real {b : ℂ} (hb : 0 < b.re) {e : ℕ} (he : e ≤ 1)
     (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ (x : ℂ) ^ e * cexp (-b * ‖x‖ ^ 2)) ξ =
@@ -398,8 +409,8 @@ theorem fourier_pow_mul_cexp_neg_mul_norm_sq_real {b : ℂ} (hb : 0 < b.re) {e :
     rw [fourier_mul_cexp_neg_mul_norm_sq_real hb ξ]
     norm_num
 
-/-- The Fourier transform of `z^n exp (-b ‖z‖²)` for `Re b > 0`, with Mathlib's
-`exp (-2πi ⟪z, ξ⟫)` convention. -/
+/-- The Fourier transform of $`z^n \exp(-b \|z\|^2)` for $`\operatorname{Re} b > 0`, with Mathlib's
+$`\exp(-2\pi i \langle z, \xi \rangle)` convention. -/
 theorem fourier_pow_mul_cexp_neg_mul_norm_sq {b : ℂ} (hb : 0 < b.re) (n : ℕ) (ξ : ℂ) :
     𝓕 (fun z : ℂ ↦ z ^ n * cexp (-b * ‖z‖ ^ 2)) ξ =
       (π / b) ^ (n + 1) * (-I) ^ n * ξ ^ n * cexp (-π ^ 2 * ‖ξ‖ ^ 2 / b) := by
@@ -434,9 +445,11 @@ theorem fourier_conj_pow_mul_cexp_neg_mul_norm_sq {b : ℂ} (hb : 0 < b.re) (n :
   simpa only [Function.comp_def, conjLIE_apply, norm_conj,
     fourier_pow_mul_cexp_neg_mul_norm_sq hb] using h
 
-/-- **The planar Fourier transform of a signed harmonic monomial times a Gaussian**: for any
-`k : ℤ` and `Re b > 0`, `complexHarmonicMonomial k z * exp (-b ‖z‖²)` transforms into itself at `ξ`
-with Gaussian parameter `π² / b` and scalar `(π / b) ^ (k.natAbs + 1) * (-I) ^ k.natAbs`. -/
+/-- *The planar Fourier transform of a signed harmonic monomial times a Gaussian*: for any
+$`k : \mathbb{Z}` and $`\operatorname{Re} b > 0`,
+$`\operatorname{complexHarmonicMonomial}(k, z) \exp(-b \|z\|^2)` transforms into itself at {lean}`ξ`
+with Gaussian parameter $`\pi^2 / b` and scalar {lean}`(π / b) ^ (k.natAbs + 1) * (-I) ^ k.natAbs`.
+-/
 theorem fourier_complexHarmonicMonomial_mul_cexp_neg_mul_norm_sq {b : ℂ} (hb : 0 < b.re)
     (k : ℤ) (ξ : ℂ) :
     𝓕 (fun z : ℂ ↦ complexHarmonicMonomial k z * cexp (-b * ‖z‖ ^ 2)) ξ =

@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Holomorphy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint holomorphy of Euler's integral in its parameters
 
-Euler's integral `∫₀¹ t^(b-1) (1-t)^(c-b-1) (1-zt)^(-a) dt` (DLMF 15.6.1) is holomorphic in
-`(a, b, c, z)` jointly, as a function on `ℂ × ℂ × ℂ × ℂ`, on the region where `0 < re b < re c`
-and `1 - z ∈ Complex.slitPlane`. So is its normalization `Complex.eulerIntegral` by
-`(Γ(b) Γ(c - b))⁻¹`, whose prefactor is entire. For fixed `b`, `c` the holomorphy in `(a, z)` is
-`Complex.analyticOnNhd_eulerIntegral`.
+Euler's integral $`\int_0^1 t^{b-1} (1-t)^{c-b-1} (1-zt)^{-a} \, dt` (DLMF 15.6.1) is holomorphic in
+$`(a, b, c, z)` jointly, as a function on
+$`\mathbb{C} \times \mathbb{C} \times \mathbb{C} \times \mathbb{C}`, on the region where
+$`0 < \operatorname{re}(b) < \operatorname{re}(c)` and {forward_lean}`1 - z ∈ Complex.slitPlane`. So
+is its normalization {name}`Complex.eulerIntegral` by $`(\Gamma(b) \Gamma(c - b))^{-1}`, whose
+prefactor is entire. For fixed $`b`, $`c` the holomorphy in $`(a, z)` is
+{name}`Complex.analyticOnNhd_eulerIntegral`.
 
 Euler's integral is a Beta-weighted integral
-`∫₀¹ t^(b q - 1) (1-t)^(c q - b q - 1) K q t dt` with the kernel `(1 - zt)^(-a)`, so its holomorphy
-is an instance of `Complex.analyticOnNhd_integral_betaIntegrand_mul`.
+$`\int_0^1 t^{b(q) - 1} (1-t)^{c(q) - b(q) - 1} K(q, t) \, dt` with the kernel $`(1 - zt)^{-a}`, so
+its holomorphy is an instance of {name}`Complex.analyticOnNhd_integral_betaIntegrand_mul`.
 
-The proof is adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Hypergeometric/ParameterHolomorphy.lean`.
+The proof is adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Hypergeometric/ParameterHolomorphy.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Hypergeometric/ParameterHolomorphy.lean).
 
 ## Main results
 
-* `Complex.analyticOnNhd_integral_eulerIntegrand_joint`: the unnormalized integral is jointly
-  holomorphic in `(a, b, c, z)`.
-* `Complex.analyticOnNhd_eulerIntegral_joint`: so is `Complex.eulerIntegral`.
+* {forward}`Complex.analyticOnNhd_integral_eulerIntegrand_joint`: the unnormalized integral is
+  jointly holomorphic in $`(a, b, c, z)`.
+* {forward}`Complex.analyticOnNhd_eulerIntegral_joint`: so is {name}`Complex.eulerIntegral`.
 
 ## References
 
@@ -42,8 +47,9 @@ open scoped Topology
 
 namespace Complex
 
-/-- Euler's integral `∫₀¹ t^(b-1) (1-t)^(c-b-1) (1-zt)^(-a) dt` is jointly holomorphic in
-`(a, b, c, z)` on the region `0 < re b < re c`, `1 - z ∈ slitPlane`. -/
+/-- Euler's integral $`\int_0^1 t^{b-1} (1-t)^{c-b-1} (1-zt)^{-a} \, dt` is jointly holomorphic in
+$`(a, b, c, z)` on the region $`0 < \operatorname{re}(b) < \operatorname{re}(c)`,
+{forward_lean}`1 - z ∈ slitPlane`. -/
 theorem analyticOnNhd_integral_eulerIntegrand_joint :
     AnalyticOnNhd ℂ (fun q : ℂ × ℂ × ℂ × ℂ ↦ ∫ t : ℝ in 0..1, (t : ℂ) ^ (q.2.1 - 1) *
         (1 - (t : ℂ)) ^ (q.2.2.1 - q.2.1 - 1) * (1 - q.2.2.2 * t) ^ (-q.1))
@@ -60,8 +66,9 @@ theorem analyticOnNhd_integral_eulerIntegrand_joint :
     exact DifferentiableAt.cpow (by fun_prop) (by fun_prop)
       (one_sub_mul_ofReal_mem_slitPlane hq (Ioo_subset_Icc_self ht))
 
-/-- Euler's normalized integral `Complex.eulerIntegral` is jointly holomorphic in `(a, b, c, z)`
-on the region `0 < re b < re c`, `1 - z ∈ slitPlane`. -/
+/-- Euler's normalized integral {name}`Complex.eulerIntegral` is jointly holomorphic in
+$`(a, b, c, z)` on the region $`0 < \operatorname{re}(b) < \operatorname{re}(c)`,
+{forward_lean}`1 - z ∈ slitPlane`. -/
 theorem analyticOnNhd_eulerIntegral_joint :
     AnalyticOnNhd ℂ (fun q : ℂ × ℂ × ℂ × ℂ ↦ eulerIntegral q.1 q.2.1 q.2.2.1 q.2.2.2)
       {q | 0 < q.2.1.re ∧ q.2.1.re < q.2.2.1.re ∧ 1 - q.2.2.2 ∈ slitPlane} := by

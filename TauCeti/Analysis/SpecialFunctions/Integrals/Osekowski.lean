@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.MeanInequalities.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted integrals of Osękowski's radial kernels
 
-The two piecewise quadratic kernels used in Hilbert-space martingale subordination have
-explicit Mellin integrals. The scalar function `osekKernel`, its rescaling formulas and
-the explicit integrands below can be used independently of any Hilbert-space construction.
-For `1 < p < 2`, the weighted tail is proportional to `t ^ (p - 3)`; for `2 < p`, the
-kernel vanishes beyond the sum of the radii. Both weighted integrals are absolutely
-convergent for nonnegative radii. The exact evaluations also hold for signed inputs
-with `0 ≤ x + y`, and upper-range integrability holds for all real inputs.
+The two piecewise quadratic kernels used in Hilbert-space martingale subordination have explicit
+Mellin integrals. The scalar function {forward (full := TauCeti.osekKernel)}`osekKernel`, its
+rescaling formulas and the explicit integrands below can be used independently of any Hilbert-space
+construction. For $`1 < p < 2`, the weighted tail is proportional to $`t^{p - 3}`; for $`2 < p`, the
+kernel vanishes beyond the sum of the radii. Both weighted integrals are absolutely convergent for
+nonnegative radii. The exact evaluations also hold for signed inputs with $`0 \le x + y`, and
+upper-range integrability holds for all real inputs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.5, pp. 349–353.
-* A. Osękowski, *Sharp Martingale and Semimartingale Inequalities*, Birkhäuser, 2012.
+* A. Osękowski, _Sharp Martingale and Semimartingale Inequalities_, Birkhäuser, 2012.
 -/
 
 public section
@@ -56,13 +59,14 @@ theorem osekKernel_nonpos (p : ℝ) {x y : ℝ} (hy : 0 ≤ y) (hyx : y ≤ x) :
   rw [osekKernel_def]
   split_ifs <;> nlinarith
 
-/-- The rescaled lower kernel for `p < 2` and positive scale `t`. -/
+/-- The rescaled lower kernel for $`p < 2` and positive scale {lean}`t`. -/
 theorem osekKernel_div_of_lt_two {p x y t : ℝ} (hp : p < 2) (ht : 0 < t) :
     osekKernel p (x / t) (y / t) =
       if x + y < t then (y / t) ^ 2 - (x / t) ^ 2 else 1 - 2 * (x / t) := by
   simp only [osekKernel_def, ite_eq_left hp, ← add_div, div_lt_one ht]
 
-/-- The rescaled upper kernel for `2 ≤ p` and positive scale `t`, including its zero interface. -/
+/-- The rescaled upper kernel for $`2 \le p` and positive scale {lean}`t`, including its zero
+interface. -/
 theorem osekKernel_div_of_two_le {p x y t : ℝ} (hp : 2 ≤ p) (ht : 0 < t) :
     osekKernel p (x / t) (y / t) =
       if t ≤ x + y then (y / t - 1) ^ 2 - (x / t) ^ 2 else 0 := by
@@ -100,8 +104,8 @@ private lemma osekowski_high_near {p x y t : ℝ} (ht : 0 < t) (hs : t ≤ x + y
   field_simp
   ring
 
-/-- For `1 < p < 2`, the rescaled kernel multiplied by `t ^ (p - 1)` is absolutely
-integrable over `t > 0`, provided `0 ≤ x + y`. -/
+/-- For $`1 < p < 2`, the rescaled kernel multiplied by $`t^{p - 1}` is absolutely
+integrable over $`t > 0`, provided $`0 \le x + y`. -/
 theorem integrableOn_osekowski_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
     (hsum : 0 ≤ x + y) :
     IntegrableOn (fun t : ℝ ↦ t ^ (p - 1) *
@@ -123,7 +127,7 @@ theorem integrableOn_osekowski_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
   rw [← Ioc_union_Ioi_eq_Ioi hs.le]
   exact hnear.union hfar
 
-/-- The Mellin integral of the radial kernel for `1 < p < 2` and `0 ≤ x + y`. -/
+/-- The Mellin integral of the radial kernel for $`1 < p < 2` and $`0 \le x + y`. -/
 theorem integral_osekowski_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
     (hsum : 0 ≤ x + y) :
     (∫ t in Ioi (0 : ℝ), t ^ (p - 1) *
@@ -160,8 +164,8 @@ theorem integral_osekowski_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
     hs.ne', ne_of_lt (by linarith : p - 1 - 1 < 0), ne_of_gt (by linarith : 0 < 2 - p)]
   ring
 
-/-- For `2 < p`, the rescaled kernel multiplied by `t ^ (p - 1)` is absolutely
-integrable over `t > 0` for all real inputs. -/
+/-- For $`2 < p`, the rescaled kernel multiplied by $`t^{p - 1}` is absolutely
+integrable over $`t > 0` for all real inputs. -/
 theorem integrableOn_osekowski_gt_two {p x y : ℝ} (hp : 2 < p) :
     IntegrableOn (fun t : ℝ ↦ t ^ (p - 1) *
       (if t ≤ x + y then (y / t - 1) ^ 2 - (x / t) ^ 2 else 0)) (Ioi 0) := by
@@ -238,7 +242,7 @@ private lemma osekowski_low_abs_le {x y t : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (
     rw [abs_le]
     constructor <;> linarith
 
-/-- For `1 < p < 2`, the absolute kernel integral is bounded by the `p`th power of the sum of
+/-- For $`1 < p < 2`, the absolute kernel integral is bounded by the {lean}`p`th power of the sum of
 the radii. The constant is explicit and independent of the radii. -/
 theorem integral_abs_osekowski_le_of_lt_two {p x y : ℝ} (hp : 1 < p) (h₂ : p < 2)
     (hx : 0 ≤ x) (hy : 0 ≤ y) :
@@ -273,8 +277,8 @@ private lemma osekowski_high_abs_le {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (h
     ⟨by nlinarith [mul_nonneg (by linarith : 0 ≤ u + v - 1) hv],
       by nlinarith [mul_nonneg (by linarith : 0 ≤ u + v - 1) hu]⟩
 
-/-- The absolute kernel integral above two is bounded by the `p`th power of the sum of
-radii, with constant `2 / (p * (p - 2))`. -/
+/-- The absolute kernel integral above two is bounded by the {lean}`p`th power of the sum of
+radii, with constant $`2 / (p \cdot (p - 2))`. -/
 theorem integral_abs_osekowski_le_of_gt_two {p x y : ℝ} (hp : 2 < p)
     (hx : 0 ≤ x) (hy : 0 ≤ y) :
     (∫ t in Ioi (0 : ℝ), |t ^ (p - 1) *
@@ -308,7 +312,8 @@ theorem integral_abs_osekowski_le_of_gt_two {p x y : ℝ} (hp : 2 < p)
   rw [hpow]
   field_simp [ne_of_gt (by linarith : 0 < p - 1)]
 
-/-- A radius-independent `p`th-moment bound for the absolute kernel integral for `1 < p < 2`. -/
+/-- A radius-independent {lean}`p`th-moment bound for the absolute kernel integral for $`1 < p < 2`.
+-/
 theorem exists_integral_abs_osekowski_le_of_lt_two {p : ℝ} (hp : 1 < p) (h₂ : p < 2) :
     ∃ C : ℝ≥0, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
       (∫ t in Ioi (0 : ℝ), |t ^ (p - 1) *
@@ -328,7 +333,7 @@ theorem exists_integral_abs_osekowski_le_of_lt_two {p : ℝ} (hp : 1 < p) (h₂ 
         2 * (2 ^ (p - 1) * (x ^ p + y ^ p)) / (p * (p - 1) * (2 - p)) := by gcongr
     _ = _ := by ring
 
-/-- A radius-independent `p`th-moment bound for the absolute kernel integral above two. -/
+/-- A radius-independent {lean}`p`th-moment bound for the absolute kernel integral above two. -/
 theorem exists_integral_abs_osekowski_le_of_gt_two {p : ℝ} (hp : 2 < p) :
     ∃ C : ℝ≥0, ∀ x y : ℝ, 0 ≤ x → 0 ≤ y →
       (∫ t in Ioi (0 : ℝ), |t ^ (p - 1) *
@@ -348,8 +353,8 @@ theorem exists_integral_abs_osekowski_le_of_gt_two {p : ℝ} (hp : 2 < p) :
         2 * (2 ^ (p - 1) * (x ^ p + y ^ p)) / (p * (p - 2)) := by gcongr
     _ = _ := by ring
 
-/-- For `1 < p` and `p ≠ 2`, the Mellin integral of the radial kernel is absolutely
-convergent. The condition `0 ≤ x + y` is required only when `p < 2`. -/
+/-- For $`1 < p` and $`p \ne 2`, the Mellin integral of the radial kernel is absolutely
+convergent. The condition $`0 \le x + y` is required only when $`p < 2`. -/
 theorem integrableOn_rpow_mul_osekKernel_div {p x y : ℝ} (hp : 1 < p) (hp₂ : p ≠ 2)
     (hxy : p < 2 → 0 ≤ x + y) :
     IntegrableOn (fun t : ℝ ↦ t ^ (p - 1) * osekKernel p (x / t) (y / t)) (Ioi 0) := by

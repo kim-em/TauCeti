@@ -17,45 +17,50 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.SolutionSpace
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace integral of Tricomi's function
 
-For `0 < Re a` and `0 < Re z`, Tricomi's function has the Laplace integral representation
-(DLMF 13.4.4)
+For $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} z`, Tricomi's function has the Laplace
+integral representation (DLMF 13.4.4)
 
-`U(a, b, z) = Γ(a)⁻¹ ∫₀^∞ e^{−zt} t^{a−1} (1 + t)^{b−a−1} dt`.
+$`U(a, b, z) = \Gamma(a)^{-1} \int_0^\infty e^{-zt} t^{a-1} (1 + t)^{b-a-1} \, dt`.
 
-This identifies `Complex.kummerU`, which is defined through the regularized Kummer functions, with
-the integral by which `U` is usually introduced as the solution of Kummer's equation recessive at
-`+∞`; Whittaker's function `W_{κ,μ}` inherits the corresponding integral.
+This identifies {name}`Complex.kummerU`, which is defined through the regularized Kummer functions,
+with the integral by which $`U` is usually introduced as the solution of Kummer's equation recessive
+at $`+\infty`; Whittaker's function $`W_{\kappa,\mu}` inherits the corresponding integral.
 
 ## Main results
 
-* `Complex.integrableOn_exp_neg_mul_mul_cpow_mul_one_add_cpow_Ioi`: the integrand is integrable
-  on `(0, ∞)` for `0 < Re a` and `0 < Re z`;
-* `Complex.kummerU_eq_integral`: the Laplace integral DLMF 13.4.4.
+* {forward}`Complex.integrableOn_exp_neg_mul_mul_cpow_mul_one_add_cpow_Ioi`: the integrand is
+  integrable on $`(0, \infty)` for $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} z`;
+* {forward}`Complex.kummerU_eq_integral`: the Laplace integral DLMF 13.4.4.
 
 ## Implementation notes
 
-Write `L(a, c, z) = ∫₀^∞ e^{−zt} t^{a−1} (1 + t)^c dt`, so that the integral of DLMF 13.4.4 is
-`L(a, b − a − 1, z)`. Differentiation under the integral sign gives
-`∂_z L(a, c, z) = −L(a + 1, c, z)`, and integration by parts of
-`d/dt (e^{−zt} t^a (1 + t)^{c+1})` shows that `L(a, b − a − 1, ·)` solves Kummer's equation
-`z w'' + (b − z) w' − a w = 0` on the right half-plane. For `0 < Re b < 1` the solutions there
-are the combinations `c₁ 𝐌(a, b, z) + c₂ z^{1−b} 𝐌(a − b + 1, 2 − b, z)`
-(`IsOpen.exists_eq_mul_add_mul_of_kummerEquation`), and the coefficients are read off as
-`x ↓ 0`: `L(a, b − a − 1, x) → Γ(a) Γ(1 − b) / Γ(a − b + 1)` (a Beta integral) gives `c₁`, and
-`x^b ∂_x L(a, b − a − 1, x) → −Γ(b)` (after the substitution `t = s / x`) gives `c₂`. These are
-the coefficients of Tricomi's bracket, so the identity holds for `0 < Re b < 1`; both sides are
-entire in `b`, which extends it to every `b`. The comparison with the solutions of Kummer's
-equation follows Lebedev, §9.11, who fixes the second coefficient by the growth at `+∞` instead.
+Write $`L(a, c, z) = \int_0^\infty e^{-zt} t^{a-1} (1 + t)^c \, dt`, so that the integral of DLMF
+13.4.4 is $`L(a, b - a - 1, z)`. Differentiation under the integral sign gives
+$`\partial_z L(a, c, z) = -L(a + 1, c, z)`, and integration by parts of
+$`d/dt (e^{-zt} t^a (1 + t)^{c+1})` shows that $`L(a, b - a - 1, \cdot)` solves Kummer's equation
+$`z w'' + (b - z) w' - a w = 0` on the right half-plane. For $`0 < \operatorname{Re} b < 1` the
+solutions there are the combinations
+$`c_1 \mathbf{M}(a, b, z) + c_2 z^{1-b} \mathbf{M}(a - b + 1, 2 - b, z)`
+({name}`IsOpen.exists_eq_mul_add_mul_of_kummerEquation`), and the coefficients are read off as
+$`x \downarrow 0`: $`L(a, b - a - 1, x) \to \Gamma(a) \Gamma(1 - b) / \Gamma(a - b + 1)` (a Beta
+integral) gives $`c_1`, and $`x^b \partial_x L(a, b - a - 1, x) \to -\Gamma(b)` (after the
+substitution $`t = s / x`) gives $`c_2`. These are the coefficients of Tricomi's bracket, so the
+identity holds for $`0 < \operatorname{Re} b < 1`; both sides are entire in $`b`, which extends it
+to every $`b`. The comparison with the solutions of Kummer's equation follows Lebedev, §9.11, who
+fixes the second coefficient by the growth at $`+\infty` instead.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.4.4, <https://dlmf.nist.gov/13.4.E4>.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, §9.11.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, Ch. 7, (10.04).
+* NIST Digital Library of Mathematical Functions, 13.4.4, {url}`https://dlmf.nist.gov/13.4.E4`.
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, §9.11.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, Ch. 7, (10.04).
 -/
 
 public section
@@ -69,12 +74,12 @@ namespace Complex
 
 /-! ### Bounds and integrability -/
 
-/-- The cast `1 + t` of a real number `t`. -/
+/-- The cast $`1 + t` of a real number {lean}`t`. -/
 private theorem one_add_ofReal_eq (t : ℝ) : 1 + (t : ℂ) = ((1 + t : ℝ) : ℂ) := by
   push_cast
   ring
 
-/-- Points of the ball `B(z, r)` have real part within `r` of `Re z`. -/
+/-- Points of the ball $`B(z, r)` have real part within {lean}`r` of $`\operatorname{Re} z`. -/
 private theorem abs_re_sub_lt_of_mem_ball {w z : ℂ} {r : ℝ} (hw : w ∈ Metric.ball z r) :
     |w.re - z.re| < r := by
   rw [← sub_re]
@@ -89,8 +94,9 @@ private theorem norm_laplaceIntegrand (a c z : ℂ) {t : ℝ} (ht : 0 < t) :
   simp only [neg_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, sub_re, one_re]
   ring
 
-/-- The Laplace integrand of Tricomi's function, `e^{−zt} t^{a−1} (1 + t)^c`, is integrable on
-`(0, ∞)` for `0 < Re a` and `0 < Re z`, for every `c`. -/
+/-- The Laplace integrand of Tricomi's function, $`e^{-zt} t^{a-1} (1 + t)^c`, is integrable on
+$`(0, \infty)` for $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} z`, for every {lean}`c`.
+-/
 theorem integrableOn_exp_neg_mul_mul_cpow_mul_one_add_cpow_Ioi {a z : ℂ} (c : ℂ)
     (ha : 0 < a.re) (hz : 0 < z.re) :
     IntegrableOn (fun t : ℝ => cexp (-(z * t)) * (t : ℂ) ^ (a - 1) * (1 + (t : ℂ)) ^ c)
@@ -101,13 +107,13 @@ theorem integrableOn_exp_neg_mul_mul_cpow_mul_one_add_cpow_Ioi {a z : ℂ} (c : 
     ((ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t (ht : 0 < t) => ?_))
   rw [norm_laplaceIntegrand a c z ht]
 
-/-! ### The integral as a function of `z` -/
+/-! ### The integral as a function of $`z` -/
 
-/-- The Laplace integral `L(a, c, z) = ∫₀^∞ e^{−zt} t^{a−1} (1 + t)^c dt`. -/
+/-- The Laplace integral $`L(a, c, z) = \int_0^\infty e^{-zt} t^{a-1} (1 + t)^c \, dt`. -/
 private def laplaceU (a c z : ℂ) : ℂ :=
   ∫ t : ℝ in Ioi 0, cexp (-(z * t)) * (t : ℂ) ^ (a - 1) * (1 + (t : ℂ)) ^ c
 
-/-- `∂_z L(a, c, z) = −L(a + 1, c, z)` on the right half-plane. -/
+/-- $`\partial_z L(a, c, z) = -L(a + 1, c, z)` on the right half-plane. -/
 private theorem hasDerivAt_laplaceU {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 0 < z.re) :
     HasDerivAt (laplaceU a c) (-laplaceU (a + 1) c z) z := by
   set δ := z.re / 2 with hδ
@@ -139,12 +145,12 @@ private theorem hasDerivAt_laplaceU {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 
     rw [add_sub_cancel_right, ← mul_cpow_sub_one (ofReal_ne_zero.mpr ht.ne')]
     ring
 
-/-- The `z`-derivative of the Laplace integral on the right half-plane. -/
+/-- The {lean}`z`-derivative of the Laplace integral on the right half-plane. -/
 private theorem deriv_laplaceU {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 0 < z.re) :
     deriv (laplaceU a c) z = -laplaceU (a + 1) c z :=
   (hasDerivAt_laplaceU c ha hz).deriv
 
-/-- The second `z`-derivative of the Laplace integral on the right half-plane. -/
+/-- The second {lean}`z`-derivative of the Laplace integral on the right half-plane. -/
 private theorem iterate_deriv_two_laplaceU {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 0 < z.re) :
     deriv^[2] (laplaceU a c) z = laplaceU (a + 2) c z := by
   have hev : deriv (laplaceU a c) =ᶠ[𝓝 z] fun w => -laplaceU (a + 1) c w := by
@@ -154,8 +160,8 @@ private theorem iterate_deriv_two_laplaceU {a z : ℂ} (c : ℂ) (ha : 0 < a.re)
   rw [Function.iterate_succ_apply, Function.iterate_one, hev.deriv_eq, hneg, deriv.neg,
     deriv_laplaceU c (by rw [add_re, one_re]; linarith) hz, neg_neg, add_assoc, one_add_one_eq_two]
 
-/-- The derivative of the boundary term `e^{−zt} t^a (1 + t)^{c+1}` of the integration by parts,
-written through the Laplace integrands of `L(a + 2, c, z)`, `L(a + 1, c, z)` and `L(a, c, z)`. -/
+/-- The derivative of the boundary term $`e^{-zt} t^a (1 + t)^{c+1}` of the integration by parts,
+written through the Laplace integrands of $`L(a + 2, c, z)`, $`L(a + 1, c, z)` and $`L(a, c, z)`. -/
 private theorem hasDerivAt_laplaceBoundary (a c z : ℂ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => cexp (-(z * s)) * (s : ℂ) ^ (a + 1 - 1) * (1 + (s : ℂ)) ^ (c + 1))
       (-z * (cexp (-(z * t)) * (t : ℂ) ^ (a + 2 - 1) * (1 + (t : ℂ)) ^ c) +
@@ -187,8 +193,8 @@ private theorem hasDerivAt_laplaceBoundary (a c z : ℂ) {t : ℝ} (ht : 0 < t) 
   rw [h0, h1, h2, h3, add_sub_cancel_right, add_sub_cancel_right]
   ring
 
-/-- The boundary term `e^{−zt} t^a (1 + t)^{c+1}` of the integration by parts tends to `0` as
-`t → ∞`, for `0 ≤ Re a` and `0 < Re z`. -/
+/-- The boundary term $`e^{-zt} t^a (1 + t)^{c+1}` of the integration by parts tends to $`0` as
+$`t \to \infty`, for $`0 \le \operatorname{Re} a` and $`0 < \operatorname{Re} z`. -/
 private theorem tendsto_laplaceBoundary_atTop {a z : ℂ} (c : ℂ) (ha : 0 ≤ a.re) (hz : 0 < z.re) :
     Tendsto (fun t : ℝ => cexp (-(z * t)) * (t : ℂ) ^ (a + 1 - 1) * (1 + (t : ℂ)) ^ (c + 1))
       atTop (𝓝 0) := by
@@ -209,9 +215,9 @@ private theorem tendsto_laplaceBoundary_atTop {a z : ℂ} (c : ℂ) (ha : 0 ≤ 
       rw [← Real.rpow_add (by linarith), ← he]
       ring
 
-/-- **Integration by parts**:
-`z L(a + 2, c, z) − (a + c + 1 − z) L(a + 1, c, z) − a L(a, c, z) = 0`, from
-`∫₀^∞ d/dt (e^{−zt} t^a (1 + t)^{c+1}) dt = 0`. -/
+/-- *Integration by parts*:
+$`z L(a + 2, c, z) - (a + c + 1 - z) L(a + 1, c, z) - a L(a, c, z) = 0`, from
+$`\int_0^\infty \frac{d}{dt} \left(e^{-zt} t^a (1 + t)^{c+1}\right) dt = 0`. -/
 private theorem laplaceU_recurrence {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 0 < z.re) :
     z * laplaceU (a + 2) c z - (a + c + 1 - z) * laplaceU (a + 1) c z - a * laplaceU a c z = 0 := by
   set K : ℂ → ℝ → ℂ := fun e t => cexp (-(z * t)) * (t : ℂ) ^ (e - 1) * (1 + (t : ℂ)) ^ c
@@ -246,9 +252,10 @@ private theorem laplaceU_recurrence {a z : ℂ} (c : ℂ) (ha : 0 < a.re) (hz : 
   simp only [laplaceU]
   linear_combination -hibp
 
-/-! ### The integral as a function of the exponent `c` -/
+/-! ### The integral as a function of the exponent $`c` -/
 
-/-- For `0 < Re a` and `0 < Re z`, the Laplace integral `L(a, c, z)` is entire in `c`. -/
+/-- For $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} z`, the Laplace integral
+$`L(a, c, z)` is entire in $`c`. -/
 private theorem differentiable_laplaceU_middle {a z : ℂ} (ha : 0 < a.re) (hz : 0 < z.re) :
     Differentiable ℂ fun c => laplaceU a c z := by
   intro c₀
@@ -289,10 +296,11 @@ private theorem differentiable_laplaceU_middle {a z : ℂ} (ha : 0 < a.re) (hz :
     convert hQ.const_mul (cexp (-(z * t)) * (t : ℂ) ^ (a - 1)) using 1
     ring
 
-/-! ### The behaviour at `z = 0` -/
+/-! ### The behaviour at $`z = 0` -/
 
-/-- For `0 < Re a` and `Re (a + c) < 0`, `L(a, c, x) → Γ(a) Γ(−c − a) / Γ(−c)` as `x ↓ 0`: the
-limit is the Beta integral `∫₀^∞ t^{a−1} (1 + t)^c dt`. -/
+/-- For $`0 < \operatorname{Re} a` and $`\operatorname{Re} (a + c) < 0`,
+$`L(a, c, x) \to \Gamma(a) \Gamma(-c - a) / \Gamma(-c)` as $`x \downarrow 0`: the limit is the Beta
+integral $`\int_0^\infty t^{a-1} (1 + t)^c \, dt`. -/
 private theorem tendsto_laplaceU_nhdsGT_zero {a c : ℂ} (ha : 0 < a.re) (hac : (a + c).re < 0) :
     Tendsto (fun x : ℝ => laplaceU a c x) (𝓝[>] 0)
       (𝓝 (Gamma a * Gamma (-c - a) / Gamma (-c))) := by
@@ -316,8 +324,8 @@ private theorem tendsto_laplaceU_nhdsGT_zero {a c : ℂ} (ha : 0 < a.re) (hac : 
       fun x : ℝ => cexp (-((x : ℂ) * t)) * (t : ℂ) ^ (a - 1) * (1 + (t : ℂ)) ^ c).tendsto 0)
     simpa using h
 
-/-- The substitution `t = s / x` in `L(a + 1, c, x)`:
-`x^{a+c+1} L(a + 1, c, x) = ∫₀^∞ e^{−s} s^a (x + s)^c ds` for `x > 0`. -/
+/-- The substitution $`t = s / x` in $`L(a + 1, c, x)`:
+$`x^{a+c+1} L(a + 1, c, x) = \int_0^\infty e^{-s} s^a (x + s)^c \, ds` for $`x > 0`. -/
 private theorem cpow_mul_laplaceU_eq_integral (a c : ℂ) {x : ℝ} (hx : 0 < x) :
     (x : ℂ) ^ (a + c + 1) * laplaceU (a + 1) c x =
       ∫ s : ℝ in Ioi 0, cexp (-(s : ℂ)) * (s : ℂ) ^ a * ((x + s : ℝ) : ℂ) ^ c := by
@@ -345,8 +353,9 @@ private theorem cpow_mul_laplaceU_eq_integral (a c : ℂ) {x : ℝ} (hx : 0 < x)
   rw [hdiv hs.le, hdiv (by linarith), cpow_add _ _ hx0, cpow_add _ _ hx0, cpow_one]
   field_simp
 
-/-- For `0 < Re a` and `0 < Re (a + c + 1)`, `∫₀^∞ e^{−s} s^a (x + s)^c ds → Γ(a + c + 1)` as
-`x ↓ 0`, by dominated convergence. -/
+/-- For $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} (a + c + 1)`,
+$`\int_0^\infty e^{-s} s^a (x + s)^c \, ds \to \Gamma(a + c + 1)` as $`x \downarrow 0`, by dominated
+convergence. -/
 private theorem tendsto_integral_exp_neg_mul_cpow_mul_add_cpow {a c : ℂ} (ha : 0 < a.re)
     (hb : 0 < (a + c + 1).re) :
     Tendsto
@@ -391,8 +400,8 @@ private theorem tendsto_integral_exp_neg_mul_cpow_mul_add_cpow {a c : ℂ} (ha :
     exact tendsto_nhdsWithin_of_tendsto_nhds
       (hcont.const_mul (cexp (-(s : ℂ)) * (s : ℂ) ^ a)).tendsto
 
-/-- For `0 < Re a` and `0 < Re (a + c + 1)`, `x^{a+c+1} L(a + 1, c, x) → Γ(a + c + 1)` as
-`x ↓ 0`. -/
+/-- For $`0 < \operatorname{Re} a` and $`0 < \operatorname{Re} (a + c + 1)`,
+$`x^{a+c+1} L(a + 1, c, x) \to \Gamma(a + c + 1)` as $`x \downarrow 0`. -/
 private theorem tendsto_cpow_mul_laplaceU_nhdsGT_zero {a c : ℂ} (ha : 0 < a.re)
     (hb : 0 < (a + c + 1).re) :
     Tendsto (fun x : ℝ => (x : ℂ) ^ (a + c + 1) * laplaceU (a + 1) c x) (𝓝[>] 0)
@@ -400,16 +409,18 @@ private theorem tendsto_cpow_mul_laplaceU_nhdsGT_zero {a c : ℂ} (ha : 0 < a.re
   (tendsto_integral_exp_neg_mul_cpow_mul_add_cpow ha hb).congr'
     (eventually_nhdsWithin_of_forall fun _ hx => (cpow_mul_laplaceU_eq_integral a c hx).symm)
 
-/-- An entire function of `z`, evaluated along the positive reals, tends to its value at `0`. -/
+/-- An entire function of $`z`, evaluated along the positive reals, tends to its value at $`0`. -/
 private theorem tendsto_ofReal_nhdsGT_zero_of_analyticAt {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) :
     Tendsto (fun x : ℝ => f x) (𝓝[>] 0) (𝓝 (f 0)) := by
   have h : ContinuousAt (fun x : ℝ => f x) 0 :=
     ContinuousAt.comp_of_eq hf.continuousAt continuous_ofReal.continuousAt ofReal_zero
   exact tendsto_nhdsWithin_of_tendsto_nhds h.tendsto
 
-/-! ### The regularized pair at `z = 0` -/
+/-! ### The regularized pair at $`z = 0` -/
 
-/-- For `Re b < 1`, `c₁ 𝐌(a, b, x) + c₂ x^{1−b} 𝐌(a − b + 1, 2 − b, x) → c₁ / Γ(b)` as `x ↓ 0`. -/
+/-- For $`\operatorname{Re} b < 1`,
+$`c_1 \mathbf{M}(a, b, x) + c_2 x^{1-b} \mathbf{M}(a - b + 1, 2 - b, x) \to c_1 / \Gamma(b)` as
+$`x \downarrow 0`. -/
 private theorem tendsto_kummer_pair_nhdsGT_zero {a b : ℂ} (c₁ c₂ : ℂ) (hb : b.re < 1) :
     Tendsto (fun x : ℝ => c₁ * regularizedHGFun {a} {b} x +
       c₂ * ((x : ℂ) ^ (1 - b) * regularizedHGFun {a - b + 1} {2 - b} x)) (𝓝[>] 0)
@@ -423,8 +434,9 @@ private theorem tendsto_kummer_pair_nhdsGT_zero {a b : ℂ} (c₁ c₂ : ℂ) (h
   simpa [regularizedHGFun_zero, regularizedHGFunCoeff_singleton_zero] using
     (hM.const_mul c₁).add ((hV.mul hN).const_mul c₂)
 
-/-- For `0 < Re b < 1`, `x^b ∂_x [c₁ 𝐌(a, b, x) + c₂ x^{1−b} 𝐌(a − b + 1, 2 − b, x)]` tends to
-`c₂ / Γ(1 − b)` as `x ↓ 0`. -/
+/-- For $`0 < \operatorname{Re} b < 1`,
+$`x^b \partial_x \left[c_1 \mathbf{M}(a, b, x) + c_2 x^{1-b} \mathbf{M}(a - b + 1, 2 - b, x)\right]`
+tends to $`c_2 / \Gamma(1 - b)` as $`x \downarrow 0`. -/
 private theorem tendsto_cpow_mul_deriv_kummer_pair_nhdsGT_zero {a b : ℂ} (c₁ c₂ : ℂ)
     (hb0 : 0 < b.re) (hb1 : b.re < 1) :
     Tendsto (fun x : ℝ => (x : ℂ) ^ b * deriv (fun w => c₁ * regularizedHGFun {a} {b} w +
@@ -468,16 +480,16 @@ private theorem tendsto_cpow_mul_deriv_kummer_pair_nhdsGT_zero {a b : ℂ} (c₁
 
 /-! ### The Laplace integral -/
 
-/-- The Laplace integral solves Kummer's equation `z w'' + (b − z) w' − a w = 0` on the right
-half-plane, with `w = L(a, b − a − 1, ·)`. -/
+/-- The Laplace integral solves Kummer's equation $`z w'' + (b - z) w' - a w = 0` on the right
+half-plane, with $`w = L(a, b - a - 1, \cdot)`. -/
 private theorem laplaceU_kummerEquation {a b z : ℂ} (ha : 0 < a.re) (hz : 0 < z.re) :
     z * deriv^[2] (laplaceU a (b - a - 1)) z + (b - z) * deriv (laplaceU a (b - a - 1)) z -
       a * laplaceU a (b - a - 1) z = 0 := by
   rw [iterate_deriv_two_laplaceU _ ha hz, deriv_laplaceU _ ha hz]
   linear_combination laplaceU_recurrence (b - a - 1) ha hz
 
-/-- DLMF 13.4.4 in the strip `0 < Re b < 1`, where the coefficients of the Laplace integral in
-the regularized pair are read off at `z = 0`. -/
+/-- DLMF 13.4.4 in the strip $`0 < \operatorname{Re} b < 1`, where the coefficients of the Laplace
+integral in the regularized pair are read off at $`z = 0`. -/
 private theorem laplaceU_eq_Gamma_mul_kummerU_of_re_mem_Ioo {a b z : ℂ} (ha : 0 < a.re)
     (hb0 : 0 < b.re) (hb1 : b.re < 1) (hz : 0 < z.re) :
     laplaceU a (b - a - 1) z = Gamma a * kummerU a b z := by
@@ -528,8 +540,10 @@ private theorem laplaceU_eq_Gamma_mul_kummerU_of_re_mem_Ioo {a b z : ℂ} (ha : 
   field_simp
   ring
 
-/-- **The Laplace integral of Tricomi's function** (DLMF 13.4.4): for `0 < Re a` and `0 < Re z`,
-`U(a, b, z) = Γ(a)⁻¹ ∫₀^∞ e^{−zt} t^{a−1} (1 + t)^{b−a−1} dt`, for every `b`. -/
+/-- *The Laplace integral of Tricomi's function* (DLMF 13.4.4): for $`0 < \operatorname{Re} a` and
+$`0 < \operatorname{Re} z`,
+$`U(a, b, z) = \Gamma(a)^{-1} \int_0^\infty e^{-zt} t^{a-1} (1 + t)^{b-a-1} \, dt`, for every
+{lean}`b`. -/
 theorem kummerU_eq_integral {a b z : ℂ} (ha : 0 < a.re) (hz : 0 < z.re) :
     kummerU a b z = (Gamma a)⁻¹ *
       ∫ t : ℝ in Ioi 0, cexp (-(z * t)) * (t : ℂ) ^ (a - 1) * (1 + (t : ℂ)) ^ (b - a - 1) := by

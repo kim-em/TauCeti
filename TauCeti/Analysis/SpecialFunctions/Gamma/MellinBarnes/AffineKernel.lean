@@ -9,46 +9,54 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.Analysis.SpecialFunctions.Gamma.MellinBarnes.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gamma kernel of the affine group and its composition law
 
-The affine group of the line acts on functions on the half-line `(0, ∞)` by
-`(R_λ(a, b) f)(x) = e^{λ b x} f(a x)`. Under the Mellin transform this action becomes an integral
-operator along a vertical line, whose kernel is the **Gamma kernel**
+The affine group of the line acts on functions on the half-line $`(0, \infty)` by
+$`(R_\lambda(a, b) f)(x) = e^{\lambda b x} f(a x)`. Under the Mellin transform this action becomes
+an integral operator along a vertical line, whose kernel is the *Gamma kernel*
 
-`K_λ(a, b; w, z) = Γ(w - z) a^{-w} (-λb/a)^{z-w} / (2πi)`
+$`K_\lambda(a, b; w, z) = \Gamma(w - z) a^{-w} (-\lambda b/a)^{z-w} / (2\pi i)`
 
 (Vilenkin–Klimyk, Vol. 1, §3.4.2 (10), p. 131), with the principal power. This file defines the
-kernel and proves its composition law along `g(1, b) g(1, 1) = g(1, b + 1)`: for `b > 0`, every
-complex `λ` and real `c` with `Re z < c < Re w`,
+kernel and proves its composition law along $`g(1, b) g(1, 1) = g(1, b + 1)`: for $`b > 0`, every
+complex $`\lambda` and real $`c` with $`\operatorname{Re} z < c < \operatorname{Re} w`,
 
-`K_λ(1, b + 1; w, z) = i ∫ K_λ(1, b; w, c + is) K_λ(1, 1; c + is, z) ds`
+$`K_\lambda(1, b + 1; w, z) = i \int K_\lambda(1, b; w, c + is) K_\lambda(1, 1; c + is, z)\, ds`
 
 (Vilenkin–Klimyk, Vol. 1, §3.4.5 (1)–(2), p. 135). The principal powers factor as
-`(-λβ)^s = β^s (-λ)^s` for real `β > 0`, which removes `λ`; after the shift `s ↦ s + Im w` the
-identity is the Mellin–Barnes integral of `(1 + b)^{-(w-z)}`
-(`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow`), which is the addition formula of the Gamma
-function, `Γ(W) (t/(t + 1))^W = (1/2π) ∫ Γ(W - c' - is) Γ(c' + is) t^{c' + is} ds` for `t > 0` and
-`0 < c' < Re W` (§3.4.5 (3)). At `λ = 0` both sides vanish.
+$`(-\lambda\beta)^s = \beta^s (-\lambda)^s` for real $`\beta > 0`, which removes $`\lambda`; after
+the shift $`s \mapsto s + \operatorname{Im} w` the identity is the Mellin–Barnes integral of
+$`(1 + b)^{-(w-z)}` ({name}`Complex.integral_Gamma_add_mul_Gamma_neg_mul_cpow`), which is the
+addition formula of the Gamma function,
+$`\Gamma(W) (t/(t + 1))^W = (1/2\pi) \int \Gamma(W - c' - is) \Gamma(c' + is) t^{c' + is}\, ds` for
+$`t > 0` and $`0 < c' < \operatorname{Re} W` (§3.4.5 (3)). At $`\lambda = 0` both sides vanish.
 
 ## Main declarations
 
-* `TauCeti.affineGammaKernel`: the Gamma kernel `Γ(w - z) a^{-w} (-λb/a)^{z-w} / (2πi)`, with its
-  form at `a = 1` (`TauCeti.affineGammaKernel_one`).
-* `TauCeti.affineGammaKernel_composition`: the composition law of the Gamma kernels.
+* {forward}`TauCeti.affineGammaKernel`: the Gamma kernel
+  $`\Gamma(w - z) a^{-w} (-\lambda b/a)^{z-w} / (2\pi i)`, with its form at $`a = 1`
+  ({forward}`TauCeti.affineGammaKernel_one`).
+* {forward}`TauCeti.affineGammaKernel_composition`: the composition law of the Gamma kernels.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §3.4.2 (10), p. 131, and §3.4.5 (1)–(5), p. 135.
-* A. U. Klimyk and N. Ja. Vilenkin, *Representations of Lie groups and special functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of Mathematical
+* A. U. Klimyk and N. Ja. Vilenkin, _Representations of Lie groups and special functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of Mathematical
   Sciences 59, Springer, 1995, Chapter 4, §3.1, p. 218.
 
-The definition of the kernel is adapted from the lean-SFVK project (B. Braams, `lean-SFVK`,
-<https://github.com/bjbraams/lean-SFVK>), `SFVK/AffineHeisenberg/Basic/Models.lean`
-(`affineGammaKernel`); the composition law is proved here from the Mellin–Barnes integral.
+The definition of the kernel is adapted from the lean-SFVK project (B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+{url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/AffineHeisenberg/Basic/Models.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/AffineHeisenberg/Basic/Models.lean)
+({forward (full := TauCeti.affineGammaKernel)}`affineGammaKernel`); the composition law is proved
+here from the Mellin–Barnes integral.
 -/
 
 public section
@@ -60,25 +68,27 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The **Gamma kernel** of the affine group (Vilenkin–Klimyk, Vol. 1, §3.4.2 (10)):
-`Γ(w - z) a^{-w} (-λb/a)^{z-w} / (2πi)`, with the principal power. It is the kernel along a
-vertical line of the Mellin transform of the action `f(x) ↦ e^{λ b x} f(a x)`. -/
+/-- The *Gamma kernel* of the affine group (Vilenkin–Klimyk, Vol. 1, §3.4.2 (10)):
+$`\Gamma(w - z) a^{-w} (-\lambda b/a)^{z-w} / (2\pi i)`, with the principal power. It is the kernel
+along a vertical line of the Mellin transform of the action $`f(x) \mapsto e^{\lambda b x} f(a x)`.
+-/
 def affineGammaKernel (lam : ℂ) (a b : ℝ) (w z : ℂ) : ℂ :=
   Gamma (w - z) * (a : ℂ) ^ (-w) * (-lam * b / a) ^ (z - w) / (2 * π * I)
 
-/-- The defining formula of `TauCeti.affineGammaKernel`. -/
+/-- The defining formula of {name}`TauCeti.affineGammaKernel`. -/
 theorem affineGammaKernel_def (lam : ℂ) (a b : ℝ) (w z : ℂ) :
     affineGammaKernel lam a b w z =
       Gamma (w - z) * (a : ℂ) ^ (-w) * (-lam * b / a) ^ (z - w) / (2 * π * I) := (rfl)
 
-/-- At `a = 1` the Gamma kernel is `Γ(w - z) (-λb)^{z-w} / (2πi)`. -/
+/-- At $`a = 1` the Gamma kernel is $`\Gamma(w - z) (-\lambda b)^{z-w} / (2\pi i)`. -/
 @[simp]
 theorem affineGammaKernel_one (lam : ℂ) (b : ℝ) (w z : ℂ) :
     affineGammaKernel lam 1 b w z = Gamma (w - z) * (-lam * b) ^ (z - w) / (2 * π * I) := by
   rw [affineGammaKernel_def, ofReal_one, one_cpow, mul_one, div_one]
 
-/-- The product of the two Gamma kernels in `TauCeti.affineGammaKernel_composition` at the point
-`w + μ` of the contour, after the factorization `(-λb)^s = b^s (-λ)^s` of the principal powers. -/
+/-- The product of the two Gamma kernels in {forward}`TauCeti.affineGammaKernel_composition` at the
+point $`w + \mu` of the contour, after the factorization $`(-\lambda b)^s = b^s (-\lambda)^s` of the
+principal powers. -/
 private theorem affineGammaKernel_mul_affineGammaKernel {lam : ℂ} (hlam : lam ≠ 0) {b : ℝ}
     (hb : 0 ≤ b) (w z μ : ℂ) :
     affineGammaKernel lam 1 b w (w + μ) * affineGammaKernel lam 1 1 (w + μ) z =
@@ -94,11 +104,11 @@ private theorem affineGammaKernel_mul_affineGammaKernel {lam : ℂ} (hlam : lam 
   rw [← hcpow]
   field_simp
 
-/-- **Composition of Gamma kernels** (Vilenkin–Klimyk, Vol. 1, §3.4.5 (1)–(2)): for `b > 0`, every
-complex `λ` and real `c` with `Re z < c < Re w`, the kernels compose along
-`g(1, b) g(1, 1) = g(1, b + 1)`:
-`K_λ(1, b + 1; w, z) = i ∫ K_λ(1, b; w, c + is) K_λ(1, 1; c + is, z) ds`. This is the addition
-formula of the Gamma function (§3.4.5 (3)). -/
+/-- *Composition of Gamma kernels* (Vilenkin–Klimyk, Vol. 1, §3.4.5 (1)–(2)): for $`b > 0`, every
+complex $`\lambda` and real {lean}`c` with $`\operatorname{Re} z < c < \operatorname{Re} w`, the
+kernels compose along $`g(1, b) g(1, 1) = g(1, b + 1)`:
+$`K_\lambda(1, b + 1; w, z) = i \int K_\lambda(1, b; w, c + is) K_\lambda(1, 1; c + is, z)\, ds`.
+This is the addition formula of the Gamma function (§3.4.5 (3)). -/
 theorem affineGammaKernel_composition (lam w z : ℂ) (b c : ℝ) (hb : 0 < b) (hzc : z.re < c)
     (hcw : c < w.re) :
     affineGammaKernel lam 1 (b + 1) w z =

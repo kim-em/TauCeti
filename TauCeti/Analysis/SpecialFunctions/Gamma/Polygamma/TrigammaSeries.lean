@@ -12,41 +12,47 @@ import TauCeti.Analysis.SpecificLimits.ReciprocalSeries
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series of trigamma values
 
-For the trigamma function `ψ′ = Complex.polygamma 1` this file proves the two series of DLMF 5.16:
+For the trigamma function $`\psi'` = {lean}`Complex.polygamma 1` this file proves the two series of
+DLMF 5.16:
 
-* `∑_{k ≥ 1} (−1)ᵏ ψ′(k) = −π²/8` (DLMF 5.16.1). The series converges only conditionally, so it is
-  stated as the limit of its partial sums;
-* `∑_{k ≥ 1} ψ′(k + 1)/k = ζ(3)` (DLMF 5.16.2), an absolutely convergent series.
+* $`\sum_{k \ge 1} (-1)^k \psi'(k) = -\pi^2/8` (DLMF 5.16.1). The series converges only
+  conditionally, so it is stated as the limit of its partial sums;
+* $`\sum_{k \ge 1} \psi'(k + 1)/k = \zeta(3)` (DLMF 5.16.2), an absolutely convergent series.
 
-Both rest on Gauss' series `ψ′(x) = ∑ₙ 1/(x + n)²` at `x > 0` (`Real.hasSum_deriv_digamma`).
+Both rest on Gauss' series $`\psi'(x) = \sum_n 1/(x + n)^2` at $`x > 0`
+({name}`Real.hasSum_deriv_digamma`).
 
-For the alternating series, `ψ′(k) − ψ′(k + 1) = 1/k²` gives the even partial sums
-`−∑_{j<M} 1/(2j + 1)²`, whose limit is `−π²/8` by the odd terms of the zeta series. The odd
-partial sums differ from them by a value of `ψ′`, which tends to `0`.
+For the alternating series, $`\psi'(k) - \psi'(k + 1) = 1/k^2` gives the even partial sums
+$`-\sum_{j<M} 1/(2j + 1)^2`, whose limit is $`-\pi^2/8` by the odd terms of the zeta series. The odd
+partial sums differ from them by a value of $`\psi'`, which tends to $`0`.
 
-For the second series, the double series `∑_{p,q ≥ 0} 1/((p + 1)(q + 1)(p + q + 2))` is summed in
-two ways. As `1/((p + 1)(q + 1)(p + q + 2)) = g(p, q) + g(q, p)` with
-`g(p, q) = 1/((p + 1)(p + q + 2)²)`, whose row sums are the terms `ψ′(p + 2)/(p + 1)` of the series,
-it is twice the series. Summed over `q` first it is `∑_p H_{p+1}/(p + 1)²`, with the harmonic
-numbers `H`, and after a triangular interchange `ζ(3)` plus the series. The rearrangements are
-done in `ℝ≥0∞`, where they need no summability hypotheses.
+For the second series, the double series $`\sum_{p,q \ge 0} 1/((p + 1)(q + 1)(p + q + 2))` is summed
+in two ways. As $`1/((p + 1)(q + 1)(p + q + 2)) = g(p, q) + g(q, p)` with
+$`g(p, q) = 1/((p + 1)(p + q + 2)^2)`, whose row sums are the terms $`\psi'(p + 2)/(p + 1)` of the
+series, it is twice the series. Summed over $`q` first it is $`\sum_p H_{p+1}/(p + 1)^2`, with the
+harmonic numbers $`H`, and after a triangular interchange $`\zeta(3)` plus the series. The
+rearrangements are done in $`\mathbb{R}\ge0\infty`, where they need no summability hypotheses.
 
 ## Main results
 
-* `Complex.tendsto_sum_neg_one_pow_polygamma_one`: DLMF 5.16.1.
-* `Complex.hasSum_polygamma_one_div`: DLMF 5.16.2.
+* {forward}`Complex.tendsto_sum_neg_one_pow_polygamma_one`: DLMF 5.16.1.
+* {forward}`Complex.hasSum_polygamma_one_div`: DLMF 5.16.2.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §5.16, equations 5.16.1–5.16.2,
-  <https://dlmf.nist.gov/5.16>.
-* B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>, file
-  `DLMF/Gamma/Integrals/FourierAndTrigamma.lean` (`sum_alternating_trigamma`, `sum_trigamma_div`),
-  whose proofs for the real trigamma function these proofs follow.
+* _NIST Digital Library of Mathematical Functions_, §5.16, equations 5.16.1–5.16.2,
+  {url}`https://dlmf.nist.gov/5.16`.
+* B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+  {url}`https://github.com/bjbraams/lean-DLMF`, file DLMF/Gamma/Integrals/FourierAndTrigamma.lean
+  (its lemma on the alternating trigamma sum, its lemma on the series of trigamma values divided by
+  the index), whose proofs for the real trigamma function these proofs follow.
 -/
 
 public section
@@ -56,14 +62,16 @@ open scoped Real ENNReal
 
 namespace Complex
 
-/-- At `x > 0`, the trigamma function `ψ′(x)` is the real value `deriv Real.digamma x`. -/
+/-- At $`x > 0`, the trigamma function $`\psi'(x)` is the real value {lean}`deriv Real.digamma x`.
+-/
 private theorem polygamma_one_ofReal_of_pos {x : ℝ} (hx : 0 < x) :
     polygamma 1 x = ((deriv Real.digamma x : ℝ) : ℂ) := by
   rw [polygamma_ofReal 1 (Real.ne_neg_natCast_of_pos hx), iteratedDeriv_one]
 
 /-! ### The alternating series -/
 
-/-- The partial sums `∑_{k<N} (−1)^{k+1} ψ′(k + 1)` of the alternating series, in `ℝ`. -/
+/-- The partial sums $`\sum_{k<N} (-1)^{k+1} \psi'(k + 1)` of the alternating series, in
+$`\mathbb{R}`. -/
 private theorem sum_range_neg_one_pow_deriv_digamma (N : ℕ) :
     ∑ k ∈ range N, (-1 : ℝ) ^ (k + 1) * deriv Real.digamma ((k : ℝ) + 1) =
       -∑ j ∈ range (N / 2), 1 / (2 * (j : ℝ) + 1) ^ 2 -
@@ -92,7 +100,7 @@ private theorem sum_range_neg_one_pow_deriv_digamma (N : ℕ) :
     simp only [Nat.not_even_bit1, ↓reduceIte]
     ring
 
-/-- The partial sums of the alternating series converge to `−π²/8`, in `ℝ`. -/
+/-- The partial sums of the alternating series converge to $`-\pi^2/8`, in $`\mathbb{R}`. -/
 private theorem tendsto_sum_range_neg_one_pow_deriv_digamma :
     Tendsto (fun N : ℕ => ∑ k ∈ range N, (-1 : ℝ) ^ (k + 1) * deriv Real.digamma ((k : ℝ) + 1))
       atTop (𝓝 (-π ^ 2 / 8)) := by
@@ -127,8 +135,9 @@ private theorem sum_Icc_neg_one_pow_polygamma_one (N : ℕ) :
     push_cast
     ring
 
-/-- **DLMF 5.16.1**: `∑_{k ≥ 1} (−1)ᵏ ψ′(k) = −π²/8`. The series converges only conditionally, so
-the statement is the limit of its partial sums; Lean's unordered sum `∑'` of it would be `0`. -/
+/-- *DLMF 5.16.1*: $`\sum_{k \ge 1} (-1)^k \psi'(k) = -\pi^2/8`. The series converges only
+conditionally, so the statement is the limit of its partial sums; Lean's unordered sum {name}`tsum`
+of it would be $`0`. -/
 theorem tendsto_sum_neg_one_pow_polygamma_one :
     Tendsto (fun N : ℕ => ∑ k ∈ Icc 1 N, (-1) ^ k * Complex.polygamma 1 k) atTop
       (𝓝 (-π ^ 2 / 8)) := by
@@ -137,10 +146,10 @@ theorem tendsto_sum_neg_one_pow_polygamma_one :
   push_cast
   ring
 
-/-! ### The series `∑ ψ′(k + 1)/k` -/
+/-! ### The series $`\sum \psi'(k + 1)/k` -/
 
-/-- The terms `ψ′(k + 2)/(k + 1)` of DLMF 5.16.2 form a summable series, as
-`0 ≤ ψ′(k + 2)/(k + 1) ≤ 1/(k + 1)²`. -/
+/-- The terms $`\psi'(k + 2)/(k + 1)` of DLMF 5.16.2 form a summable series, as
+$`0 \le \psi'(k + 2)/(k + 1) \le 1/(k + 1)^2`. -/
 private theorem summable_one_div_mul_deriv_digamma :
     Summable fun k : ℕ => 1 / ((k : ℝ) + 1) * deriv Real.digamma ((k : ℝ) + 2) := by
   have hs : Summable fun k : ℕ => 1 / ((k : ℝ) + 1) ^ 2 := by
@@ -152,7 +161,8 @@ private theorem summable_one_div_mul_deriv_digamma :
           Real.deriv_digamma_add_one_le (x := (k : ℝ) + 1) (by positivity)) (by positivity)
     _ = 1 / ((k : ℝ) + 1) ^ 2 := by rw [one_div_mul_one_div, sq]
 
-/-- Gauss' series scaled by the reciprocal weight used in the double series, in `ℝ≥0∞`. -/
+/-- Gauss' series scaled by the reciprocal weight used in the double series, in
+$`\mathbb{R}\ge0\infty`. -/
 private theorem tsum_ofReal_scaled_gauss (p : ℕ) {x : ℝ} (hx : 0 < x) :
     ∑' q : ℕ, ENNReal.ofReal (1 / (((p : ℝ) + 1) * (x + q) ^ 2)) =
       ENNReal.ofReal (1 / ((p : ℝ) + 1) * deriv Real.digamma x) := by
@@ -164,7 +174,7 @@ private theorem tsum_ofReal_scaled_gauss (p : ℕ) {x : ℝ} (hx : 0 < x) :
   simp_rw [hterm]
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun q => by positivity) hS.summable, hS.tsum_eq]
 
-/-- The row sums of the double series: `∑_q 1/((p + 1)(p + q + 2)²) = ψ′(p + 2)/(p + 1)`. -/
+/-- The row sums of the double series: $`\sum_q 1/((p + 1)(p + q + 2)^2) = \psi'(p + 2)/(p + 1)`. -/
 private theorem tsum_ofReal_row (p : ℕ) :
     ∑' q : ℕ, ENNReal.ofReal (1 / (((p : ℝ) + 1) * ((p : ℝ) + q + 2) ^ 2)) =
       ENNReal.ofReal (1 / ((p : ℝ) + 1) * deriv Real.digamma ((p : ℝ) + 2)) := by
@@ -172,7 +182,7 @@ private theorem tsum_ofReal_row (p : ℕ) :
     tsum_ofReal_scaled_gauss p (by positivity : (0 : ℝ) < p + 2)
 
 /-- The column sums of the double series:
-`∑_q 1/((p + 1)(q + 1)(p + q + 2)) = ∑_{j ≤ p} 1/((j + 1)(p + 1)²)`. -/
+$`\sum_q 1/((p + 1)(q + 1)(p + q + 2)) = \sum_{j \le p} 1/((j + 1)(p + 1)^2)`. -/
 private theorem tsum_ofReal_col (p : ℕ) :
     ∑' q : ℕ, ENNReal.ofReal (1 / (((p : ℝ) + 1) * ((q : ℝ) + 1) * ((p : ℝ) + q + 2))) =
       ∑ j ∈ range (p + 1), ENNReal.ofReal (1 / (((j : ℝ) + 1) * ((p : ℝ) + 1) ^ 2)) := by
@@ -199,7 +209,7 @@ private theorem tsum_ofReal_col (p : ℕ) :
       rw [one_div_mul_one_div, mul_comm]
 
 /-- After the triangular interchange:
-`∑_{p ≥ j} 1/((j + 1)(p + 1)²) = 1/(j + 1)³ + ψ′(j + 2)/(j + 1)`. -/
+$`\sum_{p \ge j} 1/((j + 1)(p + 1)^2) = 1/(j + 1)^3 + \psi'(j + 2)/(j + 1)`. -/
 private theorem tsum_ite_ofReal (j : ℕ) :
     ∑' p : ℕ, (if j ≤ p then ENNReal.ofReal (1 / (((j : ℝ) + 1) * ((p : ℝ) + 1) ^ 2)) else 0) =
       ENNReal.ofReal (1 / ((j : ℝ) + 1) ^ 3) +
@@ -227,7 +237,7 @@ private theorem tsum_ite_ofReal (j : ℕ) :
   rw [hnext] at hrec
   rw [hrec, mul_add, one_div_mul_one_div, ← pow_succ']
 
-/-- The real form of DLMF 5.16.2: `∑_k ψ′(k + 2)/(k + 1) = ∑_j 1/(j + 1)³`. -/
+/-- The real form of DLMF 5.16.2: $`\sum_k \psi'(k + 2)/(k + 1) = \sum_j 1/(j + 1)^3`. -/
 private theorem tsum_one_div_mul_deriv_digamma :
     ∑' k : ℕ, 1 / ((k : ℝ) + 1) * deriv Real.digamma ((k : ℝ) + 2) =
       ∑' j : ℕ, 1 / ((j : ℝ) + 1) ^ 3 := by
@@ -276,8 +286,8 @@ private theorem tsum_one_div_mul_deriv_digamma :
   rw [hLfin] at hEq
   exact (ENNReal.ofReal_eq_ofReal_iff (tsum_nonneg ha0) (tsum_nonneg fun j => by positivity)).mp hEq
 
-/-- **DLMF 5.16.2**: `∑_{k ≥ 1} ψ′(k + 1)/k = ζ(3)`, written with the summation index shifted to
-start at `0`. The series converges absolutely. -/
+/-- *DLMF 5.16.2*: $`\sum_{k \ge 1} \psi'(k + 1)/k = \zeta(3)`, written with the summation index
+shifted to start at $`0`. The series converges absolutely. -/
 theorem hasSum_polygamma_one_div :
     HasSum (fun k : ℕ => Complex.polygamma 1 (k + 2) / (k + 1)) (riemannZeta 3) := by
   have hz : riemannZeta 3 = ((∑' j : ℕ, 1 / ((j : ℝ) + 1) ^ 3 : ℝ) : ℂ) := by

@@ -19,77 +19,93 @@ import TauCeti.Analysis.SpecialFunctions.Log.GrowthScale
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stirling's formula on vertical strips
 
-For every compact interval `[a, b]`,
-`log ‖Γ(σ + i t)‖ = (σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2 + O(1 / |t|)`
-uniformly for `σ ∈ [a, b]` as `|t| → ∞`, that is along `cocompact ℝ`
-([DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9), with the remainder of
-[DLMF 5.11.1](https://dlmf.nist.gov/5.11.E1)). The statement is additive in `log ‖Γ‖`, so it adds
-up over finite products of shifted Gamma factors. Exponentiating and combining with compactness on
-bounded imaginary parts gives uniform norm bounds with pointwise real-part exponents for `Γ` away
-from the real axis, on any pole-free vertical line (including complex shifts `w ± i y`), and for
-the entire reciprocal `Γ⁻¹` across the whole strip; Cauchy's estimate on unit circles then bounds
-the derivative of `Γ⁻¹` across the strip and uniformly on unit balls.
+For every compact interval $`[a, b]`,
+$`\log \|\Gamma(\sigma + i t)\| = (\sigma - 1/2) \log |t| - \pi |t| / 2 + \log (2\pi) / 2 + O(1 / |t|)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`, that is along
+$`\operatorname{cocompact}(\mathbb{R})` ([DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9), with the
+remainder of [DLMF 5.11.1](https://dlmf.nist.gov/5.11.E1)). The statement is additive in
+$`\log \|\Gamma\|`, so it adds up over finite products of shifted Gamma factors. Exponentiating and
+combining with compactness on bounded imaginary parts gives uniform norm bounds with pointwise
+real-part exponents for $`\Gamma` away from the real axis, on any pole-free vertical line (including
+complex shifts $`w \pm i y`), and for the entire reciprocal $`\Gamma^{-1}` across the whole strip;
+Cauchy's estimate on unit circles then bounds the derivative of $`\Gamma^{-1}` across the strip and
+uniformly on unit balls.
 
-The proof is the sector form `TauCeti.abs_log_norm_Gamma_sub_stirling_lt`
-(`TauCeti/Analysis/SpecialFunctions/Gamma/Stirling/Sector.lean`) at the angle `π / 4`.
-Once `|σ| ≤ |t|` the point `σ + i t` has `|arg| ≤ 3π/4`, and the sector main term
-`(σ - 1/2) log ‖s‖ - t arg s - σ` differs from the vertical one by two terms of size `O(1 / |t|)`:
+The proof is the sector form {name}`TauCeti.abs_log_norm_Gamma_sub_stirling_lt`
+({module}`TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Sector`) at the angle $`\pi / 4`. Once
+$`|\sigma| \le |t|` the point $`\sigma + i t` has $`|\arg| \le 3\pi/4`, and the sector main term
+$`(\sigma - 1/2) \log \|s\| - t \arg s - \sigma` differs from the vertical one by two terms of size
+$`O(1 / |t|)`:
 
-* `0 ≤ log ‖s‖ - log |t| ≤ |σ| / |t|`, since `|t| ≤ ‖s‖ ≤ |t| + |σ|`;
-* for `t > 0`, `π / 2 - arg s = arctan (σ / t)` (`Complex.arg_eq_pi_div_two_sub_arctan_of_im_pos`)
-  and `|arctan x - x| ≤ |x| ^ 3` (`Real.abs_arctan_sub_self_le`), so `t (π / 2 - arg s) - σ` is at
-  most `σ ^ 2 / t` in absolute value.
+* $`0 \le \log \|s\| - \log |t| \le |\sigma| / |t|`, since $`|t| \le \|s\| \le |t| + |\sigma|`;
+* for $`t > 0`, $`\pi / 2 - \arg s = \operatorname{arctan}(\sigma / t)`
+  ({name}`Complex.arg_eq_pi_div_two_sub_arctan_of_im_pos`) and
+  {lean}`∀ x : ℝ, |Real.arctan x - x| ≤ |x| ^ 3` ({name}`Real.abs_arctan_sub_self_le`), so
+  $`t(\pi / 2 - \arg s) - \sigma` is at most $`\sigma^2 / t` in absolute value.
 
-Negative `t` reduces to positive `t` by `Γ(conj s) = conj (Γ s)`.
+Negative $`t` reduces to positive $`t` by
+$`\Gamma(\operatorname{conj}(s)) = \operatorname{conj}(\Gamma(s))`.
 
 ## Main declarations
 
-* `TauCeti.abs_log_norm_Gamma_vertical_sub_le`: the explicit bound
-  `(1 / (12 * sin (π / 8) ^ 2) + |σ - 1/2| |σ| + σ ^ 2) / |t|` at every `s = σ + i t` with
-  `t ≠ 0` and `|σ| ≤ |t|`.
-* `TauCeti.exists_abs_log_norm_Gamma_vertical_sub_le`: one constant and one threshold for all `s`
-  with `Re s ∈ [a, b]`.
-* `TauCeti.exists_abs_log_norm_Gamma_add_vertical_sub_le`: the same for `Γ(s + μ)` with a fixed
-  shift `μ`, measured against `log |Im s|` and `|Im s|` up to a bounded error.
-* `TauCeti.isBigO_log_norm_Gamma_vertical_sub`: the uniform `O(1 / |t|)` form in `(σ, t)` along
-  `𝓟 (Icc a b) ×ˢ cocompact ℝ`.
-* `TauCeti.isBigO_log_norm_Gamma_vertical_strip_sub`: the same as a function of `s : ℂ`, along
-  `cocompact ℂ` restricted to the strip `Re s ∈ [a, b]`.
-* `TauCeti.isBigO_log_norm_Gamma_vertical_line_sub`: the same on a single vertical line, along
-  `cocompact ℝ`.
-* `TauCeti.exists_norm_Gamma_vertical_strip_le`: uniform upper bound
-  `C (1 + |Im s|) ^ (Re s - 1/2) exp (-π |Im s| / 2)` on `Re s ∈ [a, b]` and `δ ≤ |Im s|`.
-* `TauCeti.exists_norm_Gamma_vertical_line_le`, `TauCeti.exists_norm_Gamma_add_I_le`,
-  `TauCeti.exists_norm_Gamma_sub_I_le`: uniform upper bounds
-  `C (1 + |t|) ^ (σ - 1/2) exp (-π |t| / 2)` and `C (1 + |y|) ^ (Re w - 1/2) exp (-π |y| / 2)` on
-  pole-free vertical lines.
-* `TauCeti.exists_norm_Gamma_le_rpow`: `‖Γ(x + i y)‖ ≤ C (1 + |y|) ^ (x - 1/2) exp (-π |y| / 2)`
-  at all heights on a strip `u ≤ x ≤ v`, at the points keeping a distance `η > 0` from every pole
-  (the strip bound with `δ = 1`, and compactness below height `1`).
-* `TauCeti.exists_norm_Gamma_le`: the same with one natural exponent `K` in place of `x - 1/2`.
-* `TauCeti.exists_norm_Gamma_le_of_pos`: the sharp bound at all heights on a strip
-  `0 < u ≤ x ≤ v`.
-* `TauCeti.exists_norm_Gamma_add_vertical_strip_le`,
-  `TauCeti.exists_norm_inv_Gamma_add_vertical_strip_le`: bounds for the shifted values
-  `‖Γ(w + x + i T)‖` (for `|T|` large) and `‖Γ(w + x + i T)⁻¹‖`, uniform in `x ∈ [A, B]`, of the
-  form `C (1 + |T|) ^ K exp (-π |T| / 2)` and `C (1 + |T|) ^ K exp (π |T| / 2)`.
-* `TauCeti.exists_norm_inv_Gamma_vertical_strip_le`,
-  `TauCeti.exists_norm_deriv_inv_Gamma_vertical_strip_le`,
-  `TauCeti.exists_norm_inv_Gamma_and_deriv_ball_add_I_le`: uniform upper bounds for `‖(Γ s)⁻¹‖`
-  and `‖deriv (Γ ·)⁻¹ s‖` across the strip `Re s ∈ [a, b]` and on shifted vertical lines over unit
-  balls.
-* `TauCeti.exists_norm_Gamma_sub_natCast_le`: left-shift factorial decay
-  `‖Γ(σ - N + i t)‖ ≤ C / (N - ⌈σ⌉₊)! * exp (-π |t| / 2)` for a noninteger real offset `σ`.
-* `TauCeti.exists_norm_Gamma_add_mul_I_le`: uniform exponential bounds for `‖Γ(w + i y)‖` and
-  `‖(Γ(w + i y))⁻¹‖` on bounded boxes `|Re w|, |Im w| ≤ R` for large `|y|`.
+* {forward}`TauCeti.abs_log_norm_Gamma_vertical_sub_le`: the explicit bound
+  $`(1 / (12 \cdot \sin (\pi / 8)^2) + |\sigma - 1/2| |\sigma| + \sigma^2) / |t|` at every
+  $`s = \sigma + i t` with $`t \ne 0` and $`|\sigma| \le |t|`.
+* {forward}`TauCeti.exists_abs_log_norm_Gamma_vertical_sub_le`: one constant and one threshold for
+  all $`s` with $`\operatorname{Re} s \in [a, b]`.
+* {forward}`TauCeti.exists_abs_log_norm_Gamma_add_vertical_sub_le`: the same for $`\Gamma(s + \mu)`
+  with a fixed shift $`\mu`, measured against $`\log |\operatorname{Im} s|` and
+  $`|\operatorname{Im} s|` up to a bounded error.
+* {forward}`TauCeti.isBigO_log_norm_Gamma_vertical_sub`: the uniform $`O(1 / |t|)` form in
+  $`(\sigma, t)` along
+  $`\mathcal{P}(\operatorname{Icc}(a, b)) \times^s \operatorname{cocompact}(\mathbb{R})`.
+* {forward}`TauCeti.isBigO_log_norm_Gamma_vertical_strip_sub`: the same as a function of
+  $`s : \mathbb{C}`, along $`\operatorname{cocompact}(\mathbb{C})` restricted to the strip
+  $`\operatorname{Re} s \in [a, b]`.
+* {forward}`TauCeti.isBigO_log_norm_Gamma_vertical_line_sub`: the same on a single vertical line,
+  along $`\operatorname{cocompact}(\mathbb{R})`.
+* {forward}`TauCeti.exists_norm_Gamma_vertical_strip_le`: uniform upper bound
+  $`C (1 + |\operatorname{Im} s|)^{\operatorname{Re} s - 1/2} \exp (-\pi |\operatorname{Im} s| / 2)`
+  on $`\operatorname{Re} s \in [a, b]` and $`\delta \le |\operatorname{Im} s|`.
+* {forward}`TauCeti.exists_norm_Gamma_vertical_line_le`,
+  {forward}`TauCeti.exists_norm_Gamma_add_I_le`, {forward}`TauCeti.exists_norm_Gamma_sub_I_le`:
+  uniform upper bounds $`C (1 + |t|)^{\sigma - 1/2} \exp (-\pi |t| / 2)` and
+  $`C (1 + |y|)^{\operatorname{Re} w - 1/2} \exp (-\pi |y| / 2)` on pole-free vertical lines.
+* {forward}`TauCeti.exists_norm_Gamma_le_rpow`:
+  $`\|\Gamma(x + i y)\| \le C (1 + |y|)^{x - 1/2} \exp (-\pi |y| / 2)` at all heights on a strip
+  $`u \le x \le v`, at the points keeping a distance $`\eta > 0` from every pole (the strip bound
+  with $`\delta = 1`, and compactness below height $`1`).
+* {forward}`TauCeti.exists_norm_Gamma_le`: the same with one natural exponent $`K` in place of
+  $`x - 1/2`.
+* {forward}`TauCeti.exists_norm_Gamma_le_of_pos`: the sharp bound at all heights on a strip
+  $`0 < u \le x \le v`.
+* {forward}`TauCeti.exists_norm_Gamma_add_vertical_strip_le`,
+  {forward}`TauCeti.exists_norm_inv_Gamma_add_vertical_strip_le`: bounds for the shifted values
+  $`\|\Gamma(w + x + i T)\|` (for $`|T|` large) and $`\|\Gamma(w + x + i T)^{-1}\|`, uniform in
+  $`x \in [A, B]`, of the form $`C (1 + |T|)^K \exp (-\pi |T| / 2)` and
+  $`C (1 + |T|)^K \exp (\pi |T| / 2)`.
+* {forward}`TauCeti.exists_norm_inv_Gamma_vertical_strip_le`,
+  {forward}`TauCeti.exists_norm_deriv_inv_Gamma_vertical_strip_le`,
+  {forward}`TauCeti.exists_norm_inv_Gamma_and_deriv_ball_add_I_le`: uniform upper bounds for
+  $`\|(\Gamma s)^{-1}\|` and $`\|\operatorname{deriv}(\Gamma(\cdot)^{-1})(s)\|` across the strip
+  $`\operatorname{Re} s \in [a, b]` and on shifted vertical lines over unit balls.
+* {forward}`TauCeti.exists_norm_Gamma_sub_natCast_le`: left-shift factorial decay
+  $`\|\Gamma(\sigma - N + i t)\| \le C / (N - \lceil\sigma\rceil_+)! \cdot \exp(-\pi |t| / 2)` for a
+  noninteger real offset $`\sigma`.
+* {forward}`TauCeti.exists_norm_Gamma_add_mul_I_le`: uniform exponential bounds for
+  $`\|\Gamma(w + i y)\|` and $`\|(\Gamma(w + i y))^{-1}\|` on bounded boxes
+  $`|\operatorname{Re} w|, |\operatorname{Im} w| \le R` for large $`|y|`.
 
-The statements of `TauCeti.exists_norm_Gamma_le` and `TauCeti.exists_norm_Gamma_le_of_pos` follow
-the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Gamma/VerticalStrips.lean`.
+The statements of {forward}`TauCeti.exists_norm_Gamma_le` and
+{forward}`TauCeti.exists_norm_Gamma_le_of_pos` follow the lean-DLMF project
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Gamma/VerticalStrips.lean.
 -/
 
 public section
@@ -98,8 +114,9 @@ open Complex Real Filter Set Asymptotics
 
 namespace TauCeti
 
-/-- The modulus term: `0 ≤ log ‖σ + i t‖ - log t ≤ (σ / t) ^ 2 / 2 ≤ |σ| / t` for
-`0 < t` and `|σ| ≤ t`. -/
+/-- The modulus term:
+$`0 \le \log \|\sigma + i t\| - \log t \le (\sigma / t)^2 / 2 \le |\sigma| / t` for $`0 < t` and
+$`|\sigma| \le t`. -/
 private theorem abs_log_norm_sub_log_im_le {σ t : ℝ} (ht : 0 < t) (hσt : |σ| ≤ t) :
     |Real.log ‖(σ : ℂ) + t * I‖ - Real.log t| ≤ |σ| / t := by
   set s : ℂ := σ + t * I
@@ -117,8 +134,8 @@ private theorem abs_log_norm_sub_log_im_le {σ t : ℝ} (ht : 0 < t) (hσt : |σ
     _ ≤ |σ / t| := by nlinarith [sq_abs (σ / t), abs_nonneg (σ / t)]
     _ = |σ| / t := by rw [abs_div, abs_of_pos ht]
 
-/-- The angle term: `|t (arctan (σ / t) - σ / t)| ≤ σ ^ 2 / t` for `|σ| ≤ t`, from the cubic
-bound `|arctan x - x| ≤ |x| ^ 3` at `|x| ≤ 1`. -/
+/-- The angle term: {lean}`|t * (Real.arctan (σ / t) - σ / t)| ≤ σ ^ 2 / t` for $`|\sigma| \le t`,
+from the cubic bound {forward_lean}`|arctan x - x| ≤ |x| ^ 3` at $`|x| \le 1`. -/
 private theorem abs_mul_arctan_div_sub_div_le {σ t : ℝ} (ht : 0 < t) (hσt : |σ| ≤ t) :
     |t * (Real.arctan (σ / t) - σ / t)| ≤ σ ^ 2 / t := by
   have hx1 : |σ / t| ≤ 1 := by
@@ -179,7 +196,7 @@ private theorem abs_log_norm_Gamma_vertical_sub_le_of_pos {σ t : ℝ} (ht : 0 <
   refine (abs_add_three _ _ _).trans ?_
   linarith [hS.trans hS', abs_mul_arctan_div_sub_div_le ht hσt]
 
-/-- The explicit vertical bound in the coordinates `s = σ + i t`. -/
+/-- The explicit vertical bound in the coordinates $`s = \sigma + i t`. -/
 private theorem abs_log_norm_Gamma_vertical_sub_le_of_ne_zero {σ t : ℝ} (ht : t ≠ 0)
     (hσt : |σ| ≤ |t|) :
     |Real.log ‖Complex.Gamma (σ + t * I)‖ -
@@ -194,19 +211,20 @@ private theorem abs_log_norm_Gamma_vertical_sub_le_of_ne_zero {σ t : ℝ} (ht :
     rwa [hconj, Complex.Gamma_conj, Complex.norm_conj]
   · exact abs_log_norm_Gamma_vertical_sub_le_of_pos ht (by rwa [abs_of_pos ht] at hσt)
 
-/-- **Stirling's formula on vertical strips**, explicit form: for `s = σ + i t` with `t ≠ 0` and
-`|σ| ≤ |t|`,
-`|log ‖Γ(s)‖ - ((σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2)| ≤
-(1 / (12 * sin (π / 8) ^ 2) + |σ - 1/2| |σ| + σ ^ 2) / |t|`. -/
+/-- *Stirling's formula on vertical strips*, explicit form: for $`s = \sigma + i t` with $`t \ne 0`
+and $`|\sigma| \le |t|`,
+$`|\log \|\Gamma(s)\| - ((\sigma - 1/2) \log |t| - \pi |t| / 2 + \log(2\pi) / 2)| \le (1 / (12 \sin(\pi / 8)^2) + |\sigma - 1/2| |\sigma| + \sigma^2) / |t|`.
+-/
 theorem abs_log_norm_Gamma_vertical_sub_le {s : ℂ} (hs : s.im ≠ 0) (hre : |s.re| ≤ |s.im|) :
     |Real.log ‖Complex.Gamma s‖ -
         ((s.re - 1 / 2) * Real.log |s.im| - π * |s.im| / 2 + Real.log (2 * π) / 2)| ≤
       (1 / (12 * Real.sin (π / 8) ^ 2) + |s.re - 1 / 2| * |s.re| + s.re ^ 2) / |s.im| := by
   simpa only [re_add_im] using abs_log_norm_Gamma_vertical_sub_le_of_ne_zero hs hre
 
-/-- Stirling's formula on vertical strips, with one constant and one threshold for the whole
-strip `a ≤ Re s ≤ b`: for `s = σ + i t` with `σ ∈ [a, b]` and `T ≤ |t|`,
-`|log ‖Γ(s)‖ - ((σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2)| ≤ C / |t|`. -/
+/-- Stirling's formula on vertical strips, with one constant and one threshold for the whole strip
+$`a \le \operatorname{Re} s \le b`: for $`s = \sigma + i t` with $`\sigma \in [a, b]` and
+$`T \le |t|`,
+$`|\log \|\Gamma(s)\| - ((\sigma - 1/2) \log |t| - \pi |t| / 2 + \log (2\pi) / 2)| \le C / |t|`. -/
 theorem exists_abs_log_norm_Gamma_vertical_sub_le (a b : ℝ) :
     ∃ C T : ℝ, ∀ s : ℂ, s.re ∈ Icc a b → T ≤ |s.im| →
       |Real.log ‖Complex.Gamma s‖ -
@@ -230,12 +248,12 @@ theorem exists_abs_log_norm_Gamma_vertical_sub_le (a b : ℝ) :
     exact pow_le_pow_left₀ (abs_nonneg _) hσM 2
   linarith
 
-/-- Stirling's formula on vertical strips for a shifted argument, measured against `log |t|`:
-for every compact interval `[a, b]` and every shift `μ`, there are `C` and `X` such that
-`|log ‖Γ(s + μ)‖ - ((σ + Re μ - 1/2) log |t| - π |t| / 2)| ≤ C` for `s = σ + i t` with
-`σ ∈ [a, b]` and `X ≤ |t|`. The constant `log (2π) / 2` and the effect of the shift on
-`log |t|` and `|t|` are absorbed into `C`; this is the form in which the estimate adds up over
-the shifted factors of an archimedean gamma factor. -/
+/-- Stirling's formula on vertical strips for a shifted argument, measured against $`\log |t|`: for
+every compact interval $`[a, b]` and every shift {lean}`μ`, there are $`C` and $`X` such that
+$`|\log \|\Gamma(s + \mu)\| - ((\sigma + \operatorname{Re} \mu - 1/2) \log |t| - \pi |t| / 2)| \le C`
+for $`s = \sigma + i t` with $`\sigma \in [a, b]` and $`X \le |t|`. The constant $`\log (2\pi) / 2`
+and the effect of the shift on $`\log |t|` and $`|t|` are absorbed into $`C`; this is the form in
+which the estimate adds up over the shifted factors of an archimedean gamma factor. -/
 theorem exists_abs_log_norm_Gamma_add_vertical_sub_le (a b : ℝ) (μ : ℂ) :
     ∃ C X : ℝ, ∀ s : ℂ, s.re ∈ Icc a b → X ≤ |s.im| →
       |Real.log ‖Complex.Gamma (s + μ)‖ -
@@ -289,9 +307,9 @@ theorem exists_abs_log_norm_Gamma_add_vertical_sub_le (a b : ℝ) (μ : ℂ) :
   exact abs_le.2 ⟨by linarith [neg_abs_le (Real.log (2 * π) / 2)],
     by linarith [le_abs_self (Real.log (2 * π) / 2)]⟩
 
-/-- **Stirling's formula on vertical strips** ([DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9)):
-`log ‖Γ(σ + i t)‖ = (σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2 + O(1 / |t|)` uniformly for
-`σ ∈ [a, b]` as `|t| → ∞`. -/
+/-- *Stirling's formula on vertical strips* ([DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9)):
+$`\log \|\Gamma(\sigma + i t)\| = (\sigma - 1/2) \log |t| - \pi |t| / 2 + \log (2\pi) / 2 + O(1 / |t|)`
+uniformly for $`\sigma \in [a, b]` as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_Gamma_vertical_sub (a b : ℝ) :
     (fun p : ℝ × ℝ ↦ Real.log ‖Complex.Gamma (p.1 + p.2 * I)‖ -
         ((p.1 - 1 / 2) * Real.log |p.2| - π * |p.2| / 2 + Real.log (2 * π) / 2))
@@ -300,9 +318,9 @@ theorem isBigO_log_norm_Gamma_vertical_sub (a b : ℝ) :
   refine isBigO_inv_vertical_of_exists ⟨C, T, fun p hσ ht ↦ ?_⟩
   simpa using h (p.1 + p.2 * I) (by simpa using hσ) (by simpa using ht)
 
-/-- **Stirling's formula on vertical strips** as a function of `s = σ + i t`:
-`log ‖Γ(s)‖ = (σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2 + O(1 / |t|)` as `s → ∞` in the strip
-`a ≤ Re s ≤ b`. -/
+/-- *Stirling's formula on vertical strips* as a function of $`s = \sigma + i t`:
+$`\log \|\Gamma(s)\| = (\sigma - 1/2) \log |t| - \pi |t| / 2 + \log (2\pi) / 2 + O(1 / |t|)` as
+$`s \to \infty` in the strip $`a \le \operatorname{Re} s \le b`. -/
 theorem isBigO_log_norm_Gamma_vertical_strip_sub (a b : ℝ) :
     (fun s : ℂ ↦ Real.log ‖Complex.Gamma s‖ -
         ((s.re - 1 / 2) * Real.log |s.im| - π * |s.im| / 2 + Real.log (2 * π) / 2))
@@ -311,15 +329,17 @@ theorem isBigO_log_norm_Gamma_vertical_strip_sub (a b : ℝ) :
   exact isBigO_inv_vertical_strip_of_exists (Metric.isBounded_Icc a b)
     ⟨C, T, fun s hs ht ↦ by simpa using h s hs ht⟩
 
-/-- Stirling's formula on a single vertical line `Re s = σ`:
-`log ‖Γ(σ + i t)‖ = (σ - 1/2) log |t| - π |t| / 2 + log (2π) / 2 + O(1 / |t|)` as `|t| → ∞`. -/
+/-- Stirling's formula on a single vertical line $`\operatorname{Re} s = \sigma`:
+$`\log \|\Gamma(\sigma + i t)\| = (\sigma - 1/2) \log |t| - \pi |t| / 2 + \log (2\pi) / 2 + O(1 / |t|)`
+as $`|t| \to \infty`. -/
 theorem isBigO_log_norm_Gamma_vertical_line_sub (σ : ℝ) :
     (fun t : ℝ ↦ Real.log ‖Complex.Gamma (σ + t * I)‖ -
         ((σ - 1 / 2) * Real.log |t| - π * |t| / 2 + Real.log (2 * π) / 2))
       =O[cocompact ℝ] fun t ↦ |t|⁻¹ :=
   (isBigO_log_norm_Gamma_vertical_sub σ σ).fiberwise_right (left_mem_Icc.2 le_rfl)
 
-/-- Continuity of the Stirling comparison weight `(1 + |Im z|) ^ (p z) * exp (q z)`. -/
+/-- Continuity of the Stirling comparison weight $`(1 + |\operatorname{Im} z|)^{p(z)} \exp(q(z))`.
+-/
 private lemma continuous_stirlingWeight {p q : ℂ → ℝ} (hp : Continuous p) (hq : Continuous q) :
     Continuous fun z : ℂ ↦ (((1 + |z.im|) ^ p z * Real.exp (q z) : ℝ) : ℂ) :=
   continuous_ofReal.comp <|
@@ -327,9 +347,10 @@ private lemma continuous_stirlingWeight {p q : ℂ → ℝ} (hp : Continuous p) 
       Or.inl (add_pos_of_pos_of_nonneg one_pos (abs_nonneg z.im)).ne').mul
       (Real.continuous_exp.comp hq)
 
-/-- Uniform upper bound for `‖Γ(s)‖` on a vertical strip `a ≤ Re s ≤ b` away from the real axis:
-for every `δ > 0`, `‖Γ(s)‖ ≤ C (1 + |Im s|) ^ (Re s - 1/2) exp (-π |Im s| / 2)` for all `s` with
-`Re s ∈ [a, b]` and `δ ≤ |Im s|`. -/
+/-- Uniform upper bound for $`\|\Gamma(s)\|` on a vertical strip $`a \le \operatorname{Re} s \le b`
+away from the real axis: for every $`\delta > 0`,
+$`\|\Gamma(s)\| \le C (1 + |\operatorname{Im} s|)^{\operatorname{Re} s - 1/2} \exp (-\pi |\operatorname{Im} s| / 2)`
+for all $`s` with $`\operatorname{Re} s \in [a, b]` and $`\delta \le |\operatorname{Im} s|`. -/
 theorem exists_norm_Gamma_vertical_strip_le (a b : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C > 0, ∀ s : ℂ, s.re ∈ Icc a b → δ ≤ |s.im| →
       ‖Complex.Gamma s‖ ≤ C * (1 + |s.im|) ^ (s.re - 1 / 2) * Real.exp (-(π / 2) * |s.im|) := by
@@ -390,8 +411,10 @@ theorem exists_norm_Gamma_vertical_strip_le (a b : ℝ) {δ : ℝ} (hδ : 0 < δ
           gcongr
           exact (le_max_left C₁ C_mid).trans (le_max_left _ 1)
 
-/-- Uniform upper bound for `‖Γ(σ + i t)‖` on any vertical line `Re s = σ` avoiding the poles of
-`Γ`: `‖Γ(σ + i t)‖ ≤ C (1 + |t|) ^ (σ - 1/2) exp (-π |t| / 2)` for all `t : ℝ`. -/
+/-- Uniform upper bound for $`\|\Gamma(\sigma + i t)\|` on any vertical line
+$`\operatorname{Re} s = \sigma` avoiding the poles of $`\Gamma`:
+$`\|\Gamma(\sigma + i t)\| \le C (1 + |t|)^{\sigma - 1/2} \exp (-\pi |t| / 2)` for all
+$`t : \mathbb{R}`. -/
 theorem exists_norm_Gamma_vertical_line_le {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠ -n) :
     ∃ C > 0, ∀ t : ℝ,
       ‖Complex.Gamma (σ + t * I)‖ ≤ C * (1 + |t|) ^ (σ - 1 / 2) * Real.exp (-(π / 2) * |t|) := by
@@ -420,8 +443,9 @@ theorem exists_norm_Gamma_vertical_line_le {σ : ℝ} (hσ : ∀ n : ℕ, σ ≠
     exact hbnd.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (le_max_left C₁ C₂) (by positivity)) (Real.exp_pos _).le)
 
-/-- Shifted vertical-line Stirling bound: if `Re w` is not a nonpositive integer, then
-`‖Γ(w + i y)‖ ≤ C (1 + |y|) ^ (Re w - 1/2) exp (-π |y| / 2)` for all `y : ℝ`. -/
+/-- Shifted vertical-line Stirling bound: if $`\operatorname{Re} w` is not a nonpositive integer,
+then $`\|\Gamma(w + i y)\| \le C (1 + |y|)^{\operatorname{Re} w - 1/2} \exp (-\pi |y| / 2)` for all
+$`y : \mathbb{R}`. -/
 theorem exists_norm_Gamma_add_I_le {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
     ∃ C > 0, ∀ y : ℝ,
       ‖Complex.Gamma (w + y * I)‖ ≤
@@ -445,8 +469,9 @@ theorem exists_norm_Gamma_add_I_le {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
     _ = C₀ * (1 + |w.im|) ^ |p| * Real.exp ((π / 2) * |w.im|) *
           (1 + |y|) ^ p * Real.exp (-(π / 2) * |y|) := by ring
 
-/-- Reflected shifted vertical-line Stirling bound: if `Re w` is not a nonpositive integer, then
-`‖Γ(w - i y)‖ ≤ C (1 + |y|) ^ (Re w - 1/2) exp (-π |y| / 2)` for all `y : ℝ`. -/
+/-- Reflected shifted vertical-line Stirling bound: if $`\operatorname{Re} w` is not a nonpositive
+integer, then $`\|\Gamma(w - i y)\| \le C (1 + |y|)^{\operatorname{Re} w - 1/2} \exp (-\pi |y| / 2)`
+for all $`y : \mathbb{R}`. -/
 theorem exists_norm_Gamma_sub_I_le {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
     ∃ C > 0, ∀ y : ℝ,
       ‖Complex.Gamma (w - y * I)‖ ≤
@@ -454,10 +479,11 @@ theorem exists_norm_Gamma_sub_I_le {w : ℂ} (hw : ∀ n : ℕ, w.re ≠ -n) :
   obtain ⟨C, hC, hbnd⟩ := exists_norm_Gamma_add_I_le hw
   exact ⟨C, hC, fun y ↦ by simpa [sub_eq_add_neg] using hbnd (-y)⟩
 
-/-- On a bounded part of the strip, away from the poles, `Γ` is bounded by a multiple of the
-positive Stirling weight `(1 + |Im s|) ^ (Re s - 1/2) exp (-π |Im s| / 2)`: the admissible
-points form a compact set on which `Γ` and the weight are continuous, and the weight does not
-vanish. -/
+/-- On a bounded part of the strip, away from the poles, $`\Gamma` is bounded by a multiple of the
+positive Stirling weight
+$`(1 + |\operatorname{Im} s|)^{\operatorname{Re} s - 1/2} \exp (-\pi |\operatorname{Im} s| / 2)`:
+the admissible points form a compact set on which $`\Gamma` and the weight are continuous, and the
+weight does not vanish. -/
 private theorem exists_norm_Gamma_le_weight_of_mem_reProdIm {u v η : ℝ} (hη : 0 < η) (T : ℝ) :
     ∃ M, ∀ s ∈ Icc u v ×ℂ Icc (-T) T, (∀ n : ℕ, η ≤ ‖s + n‖) →
       ‖Complex.Gamma s‖ ≤
@@ -483,10 +509,12 @@ private theorem exists_norm_Gamma_le_weight_of_mem_reProdIm {u v η : ℝ} (hη 
   simpa only [Complex.norm_real, Real.norm_of_nonneg (hw_pos s).le] using
     hM s ⟨hs, mem_iInter.2 hsep⟩
 
-/-- **The Gamma function on vertical strips, sharp form.** For real `u`, `v` and `η > 0` there
-is `C > 0` such that `‖Γ(x + i y)‖ ≤ C (1 + |y|) ^ (x - 1/2) exp (-π |y| / 2)` whenever
-`u ≤ x ≤ v` and `‖x + i y + n‖ ≥ η` for every `n : ℕ`: the strip bound
-`TauCeti.exists_norm_Gamma_vertical_strip_le` at heights `|y| ≥ 1`, and compactness below. -/
+/-- *The Gamma function on vertical strips, sharp form.* For real {lean}`u`, {lean}`v` and
+$`\eta > 0` there is $`C > 0` such that
+$`\|\Gamma(x + i y)\| \le C (1 + |y|)^{x - 1/2} \exp (-\pi |y| / 2)` whenever $`u \le x \le v` and
+$`\|x + i y + n\| \ge \eta` for every $`n : \mathbb{N}`: the strip bound
+{name}`TauCeti.exists_norm_Gamma_vertical_strip_le` at heights $`|y| \ge 1`, and compactness below.
+-/
 theorem exists_norm_Gamma_le_rpow {u v η : ℝ} (hη : 0 < η) :
     ∃ C > 0, ∀ x y : ℝ, u ≤ x → x ≤ v → (∀ n : ℕ, η ≤ ‖(x : ℂ) + y * I + n‖) →
       ‖Complex.Gamma (x + y * I)‖ ≤ C * (1 + |y|) ^ (x - 1 / 2) * Real.exp (-(π / 2) * |y|) := by
@@ -506,10 +534,11 @@ theorem exists_norm_Gamma_le_rpow {u v η : ℝ} (hη : 0 < η) :
     exact h.trans (mul_le_mul_of_nonneg_right
       ((le_abs_self M).trans (le_add_of_nonneg_left hC.le)) hB)
 
-/-- **The Gamma function on vertical strips.** For real `u`, `v` and `η > 0` there are `C > 0`
-and `K : ℕ` such that `‖Γ(x + i y)‖ ≤ C (1 + |y|) ^ K exp (-π |y| / 2)` whenever `u ≤ x ≤ v`
-and `‖x + i y + n‖ ≥ η` for every `n : ℕ`; one may take `K = ⌈v - 1/2⌉₊` in
-`TauCeti.exists_norm_Gamma_le_rpow`. -/
+/-- *The Gamma function on vertical strips.* For real {lean}`u`, {lean}`v` and $`\eta > 0` there are
+$`C > 0` and $`K : \mathbb{N}` such that
+$`\|\Gamma(x + i y)\| \le C (1 + |y|)^K \exp (-\pi |y| / 2)` whenever $`u \le x \le v` and
+$`\|x + i y + n\| \ge \eta` for every $`n : \mathbb{N}`; one may take $`K = \lceil v - 1/2\rceil_+`
+in {name}`TauCeti.exists_norm_Gamma_le_rpow`. -/
 theorem exists_norm_Gamma_le {u v η : ℝ} (hη : 0 < η) :
     ∃ C > 0, ∃ K : ℕ, ∀ x y : ℝ, u ≤ x → x ≤ v → (∀ n : ℕ, η ≤ ‖(x : ℂ) + y * I + n‖) →
       ‖Complex.Gamma (x + y * I)‖ ≤ C * (1 + |y|) ^ K * Real.exp (-(π / 2) * |y|) := by
@@ -520,8 +549,8 @@ theorem exists_norm_Gamma_le {u v η : ℝ} (hη : 0 < η) :
   · linarith [abs_nonneg y]
   · linarith [Nat.le_ceil (v - 1 / 2)]
 
-/-- On a closed strip `0 < u ≤ x ≤ v` in the right half-plane the sharp bound of
-`TauCeti.exists_norm_Gamma_le_rpow` holds at all heights. -/
+/-- On a closed strip $`0 < u \le x \le v` in the right half-plane the sharp bound of
+{name}`TauCeti.exists_norm_Gamma_le_rpow` holds at all heights. -/
 theorem exists_norm_Gamma_le_of_pos {u v : ℝ} (hu : 0 < u) :
     ∃ C > 0, ∀ x y : ℝ, u ≤ x → x ≤ v →
       ‖Complex.Gamma (x + y * I)‖ ≤ C * (1 + |y|) ^ (x - 1 / 2) * Real.exp (-(π / 2) * |y|) := by
@@ -533,8 +562,9 @@ theorem exists_norm_Gamma_le_of_pos {u v : ℝ} (hu : 0 < u) :
   exact le_abs.2 (Or.inl (by linarith [n.cast_nonneg (α := ℝ)]))
 
 /-- Uniform upper bound for the reciprocal Gamma function across an entire vertical strip
-`a ≤ Re s ≤ b` (including at poles, where `(Γ s)⁻¹ = 0`):
-`‖(Γ s)⁻¹‖ ≤ C (1 + |Im s|) ^ (1/2 - Re s) exp (π |Im s| / 2)`. -/
+$`a \le \operatorname{Re} s \le b` (including at poles, where $`(\Gamma s)^{-1} = 0`):
+$`\|(\Gamma s)^{-1}\| \le C (1 + |\operatorname{Im} s|)^{1/2 - \operatorname{Re} s} \exp (\pi |\operatorname{Im} s| / 2)`.
+-/
 theorem exists_norm_inv_Gamma_vertical_strip_le (a b : ℝ) :
     ∃ C > 0, ∀ s : ℂ, s.re ∈ Icc a b →
       ‖(Complex.Gamma s)⁻¹‖ ≤ C * (1 + |s.im|) ^ (1 / 2 - s.re) * Real.exp ((π / 2) * |s.im|) := by
@@ -592,8 +622,9 @@ theorem exists_norm_inv_Gamma_vertical_strip_le (a b : ℝ) :
           gcongr
           exact (le_max_left C₁ C_mid).trans (le_max_left _ 1)
 
-/-- Comparison of the polynomial factors in the shifted strip bounds: for `s = w + (x + i T)`,
-`e ≤ K` and `0 ≤ K`, `(1 + |Im s|) ^ e ≤ (1 + |Im w|) ^ K (1 + |T|) ^ K`. -/
+/-- Comparison of the polynomial factors in the shifted strip bounds: for $`s = w + (x + i T)`,
+$`e \le K` and $`0 \le K`,
+$`(1 + |\operatorname{Im} s|)^e \le (1 + |\operatorname{Im} w|)^K (1 + |T|)^K`. -/
 private theorem one_add_abs_im_add_rpow_le (w : ℂ) (x T : ℝ) {e K : ℝ} (he : e ≤ K)
     (hK : 0 ≤ K) :
     (1 + |(w + (x + T * I)).im|) ^ e ≤ (1 + |w.im|) ^ K * (1 + |T|) ^ K := by
@@ -605,7 +636,9 @@ private theorem one_add_abs_im_add_rpow_le (w : ℂ) (x T : ℝ) {e K : ℝ} (he
     _ = (1 + |w.im|) ^ K * (1 + |T|) ^ K := Real.mul_rpow (by positivity) (by positivity)
 
 /-- Comparison of the growing exponential factors in the shifted strip bounds: for
-`s = w + (x + i T)`, `exp (π |Im s| / 2) ≤ exp (π |Im w| / 2) exp (π |T| / 2)`. -/
+$`s = w + (x + i T)`,
+$`\exp (\pi |\operatorname{Im} s| / 2) \le \exp (\pi |\operatorname{Im} w| / 2) \exp (\pi |T| / 2)`.
+-/
 private theorem exp_abs_im_add_le (w : ℂ) (x T : ℝ) :
     Real.exp ((π / 2) * |(w + (x + T * I)).im|) ≤
       Real.exp ((π / 2) * |w.im|) * Real.exp ((π / 2) * |T|) := by
@@ -613,7 +646,7 @@ private theorem exp_abs_im_add_le (w : ℂ) (x T : ℝ) :
   rw [← Real.exp_add]
   exact Real.exp_le_exp.mpr (by nlinarith [Real.pi_pos])
 
-/-- For `s = w + (x + i T)`, `|T| - |Im w| ≤ |Im s|`. -/
+/-- For $`s = w + (x + i T)`, $`|T| - |\operatorname{Im} w| \le |\operatorname{Im} s|`. -/
 private theorem abs_sub_abs_im_le_abs_im_add (w : ℂ) (x T : ℝ) :
     |T| - |w.im| ≤ |(w + (x + T * I)).im| := by
   have := abs_sub_abs_le_abs_sub T (-w.im)
@@ -621,7 +654,9 @@ private theorem abs_sub_abs_im_le_abs_im_add (w : ℂ) (x T : ℝ) :
   simpa using this
 
 /-- Comparison of the decaying exponential factors in the shifted strip bounds: for
-`s = w + (x + i T)`, `exp (-π |Im s| / 2) ≤ exp (π |Im w| / 2) exp (-π |T| / 2)`. -/
+$`s = w + (x + i T)`,
+$`\exp (-\pi |\operatorname{Im} s| / 2) \le \exp (\pi |\operatorname{Im} w| / 2) \exp (-\pi |T| / 2)`.
+-/
 private theorem exp_neg_abs_im_add_le (w : ℂ) (x T : ℝ) :
     Real.exp (-(π / 2) * |(w + (x + T * I)).im|) ≤
       Real.exp ((π / 2) * |w.im|) * Real.exp (-(π / 2) * |T|) := by
@@ -629,8 +664,9 @@ private theorem exp_neg_abs_im_add_le (w : ℂ) (x T : ℝ) :
   rw [← Real.exp_add]
   exact Real.exp_le_exp.mpr (by nlinarith [Real.pi_pos])
 
-/-- Shifted Stirling bound on a vertical strip, uniform in the real part: for `w : ℂ` and
-`A ≤ x ≤ B`, `‖Γ(w + x + i T)‖ ≤ C (1 + |T|) ^ K exp (-π |T| / 2)` once `|T| ≥ T₀`. -/
+/-- Shifted Stirling bound on a vertical strip, uniform in the real part: for $`w : \mathbb{C}` and
+$`A \le x \le B`, $`\|\Gamma(w + x + i T)\| \le C (1 + |T|)^K \exp (-\pi |T| / 2)` once
+$`|T| \ge T_0`. -/
 theorem exists_norm_Gamma_add_vertical_strip_le (w : ℂ) (A B : ℝ) :
     ∃ C ≥ 0, ∃ K T₀ : ℝ, ∀ x ∈ Icc A B, ∀ T : ℝ, T₀ ≤ |T| →
       ‖Complex.Gamma (w + (x + T * I))‖ ≤ C * (1 + |T|) ^ K * Real.exp (-(π / 2) * |T|) := by
@@ -654,7 +690,8 @@ theorem exists_norm_Gamma_add_vertical_strip_le (w : ℂ) (A B : ℝ) :
           Real.exp (-(π / 2) * |T|) := by ring
 
 /-- Shifted Stirling bound for the reciprocal Gamma function on a vertical strip, uniform in the
-real part: for `w : ℂ` and `A ≤ x ≤ B`, `‖Γ(w + x + i T)⁻¹‖ ≤ C (1 + |T|) ^ K exp (π |T| / 2)`. -/
+real part: for $`w : \mathbb{C}` and $`A \le x \le B`,
+$`\|\Gamma(w + x + i T)^{-1}\| \le C (1 + |T|)^K \exp (\pi |T| / 2)`. -/
 theorem exists_norm_inv_Gamma_add_vertical_strip_le (w : ℂ) (A B : ℝ) :
     ∃ C ≥ 0, ∃ K : ℝ, ∀ x ∈ Icc A B, ∀ T : ℝ,
       ‖(Complex.Gamma (w + (x + T * I)))⁻¹‖ ≤ C * (1 + |T|) ^ K * Real.exp ((π / 2) * |T|) := by
@@ -674,9 +711,10 @@ theorem exists_norm_inv_Gamma_add_vertical_strip_le (w : ℂ) (A B : ℝ) :
     _ = C₀ * (1 + m) ^ K * Real.exp ((π / 2) * m) * (1 + |T|) ^ K *
           Real.exp ((π / 2) * |T|) := by ring
 
-/-- Uniform upper bound for the derivative of the entire function `z ↦ (Γ z)⁻¹` across a vertical
-strip `a ≤ Re s ≤ b`:
-`‖deriv (Γ ·)⁻¹ s‖ ≤ C (1 + |Im s|) ^ (3/2 - Re s) exp (π |Im s| / 2)`. -/
+/-- Uniform upper bound for the derivative of the entire function $`z \mapsto (\Gamma z)^{-1}`
+across a vertical strip $`a \le \operatorname{Re} s \le b`:
+$`\|\operatorname{deriv}(\Gamma(\cdot)^{-1})(s)\| \le C (1 + |\operatorname{Im} s|)^{3/2 - \operatorname{Re} s} \exp(\pi |\operatorname{Im} s| / 2)`.
+-/
 theorem exists_norm_deriv_inv_Gamma_vertical_strip_le (a b : ℝ) :
     ∃ C > 0, ∀ s : ℂ, s.re ∈ Icc a b →
       ‖deriv (fun z : ℂ ↦ (Complex.Gamma z)⁻¹) s‖ ≤
@@ -729,8 +767,9 @@ theorem exists_norm_deriv_inv_Gamma_vertical_strip_le (a b : ℝ) :
   simpa only [div_one] using
     Complex.norm_deriv_le_of_forall_mem_sphere_norm_le zero_lt_one hdiff hsphere
 
-/-- Uniform vertical-line bounds on `‖(Γ(w + i y))⁻¹‖` and `‖deriv (Γ ·)⁻¹ (w + i y)‖` for `w` in
-the open unit ball around `w₀`. -/
+/-- Uniform vertical-line bounds on $`\|(\Gamma(w + i y))^{-1}\|` and
+$`\|\operatorname{deriv}(\Gamma(\cdot)^{-1})(w + i y)\|` for $`w` in the open unit ball around
+{lean}`w₀`. -/
 theorem exists_norm_inv_Gamma_and_deriv_ball_add_I_le (w₀ : ℂ) :
     ∃ C > 0, ∀ w ∈ Metric.ball w₀ 1, ∀ y : ℝ,
       ‖(Complex.Gamma (w + y * I))⁻¹‖ ≤
@@ -788,8 +827,8 @@ theorem exists_norm_inv_Gamma_and_deriv_ball_add_I_le (w₀ : ℂ) :
       _ ≤ C * (1 + |y|) ^ (5 / 2 - w₀.re) * Real.exp ((π / 2) * |y|) := by
             rw [← mul_assoc, ← mul_assoc]; gcongr; exact le_max_right _ _
 
-/-- Reciprocal Gamma bound on the reflected left-shifted line `1 - (σ - N + i t)`, reducing
-`N - M` steps back to the vertical line `Re s = 1 + M - σ ≥ 1`. -/
+/-- Reciprocal Gamma bound on the reflected left-shifted line $`1 - (\sigma - N + i t)`, reducing
+$`N - M` steps back to the vertical line $`\operatorname{Re} s = 1 + M - \sigma \ge 1`. -/
 private lemma norm_inv_Gamma_one_sub_sub_natCast_le {σ K : ℝ} (hK : 0 ≤ K) {M N : ℕ}
     (hM : σ ≤ M) (hMN : M ≤ N)
     (hinv : ∀ s : ℂ, s.re ∈ Icc (1 + (M : ℝ) - σ) (1 + (M : ℝ) - σ) →
@@ -815,9 +854,9 @@ private lemma norm_inv_Gamma_one_sub_sub_natCast_le {σ K : ℝ} (hK : 0 ≤ K) 
   exact (Complex.norm_inv_Gamma_add_natCast_le (by rw [hre]; linarith) (N - M)).trans
     (div_le_div_of_nonneg_right hinv_t (by positivity))
 
-/-- Left-shift vertical-line bound for a single Gamma factor: for any noninteger real offset `σ`,
-there is `C > 0` such that for all `N ≥ ⌈σ⌉₊` and `t : ℝ`,
-`‖Γ(σ - N + i t)‖ ≤ C / (N - ⌈σ⌉₊)! * exp (-π |t| / 2)`. -/
+/-- Left-shift vertical-line bound for a single Gamma factor: for any noninteger real offset
+{lean}`σ`, there is $`C > 0` such that for all $`N \ge \lceil\sigma\rceil_+` and $`t : \mathbb{R}`,
+$`\|\Gamma(\sigma - N + i t)\| \le C / (N - \lceil\sigma\rceil_+)! \cdot \exp(-\pi |t| / 2)`. -/
 theorem exists_norm_Gamma_sub_natCast_le {σ : ℝ} (hσ : ∀ m : ℤ, σ ≠ m) :
     ∃ C > 0, ∀ ⦃N : ℕ⦄, ⌈σ⌉₊ ≤ N → ∀ t : ℝ,
       ‖Complex.Gamma ((σ : ℂ) - N + t * I)‖ ≤
@@ -861,11 +900,12 @@ theorem exists_norm_Gamma_sub_natCast_le {σ : ℝ} (hσ : ∀ m : ℤ, σ ≠ m
     _ = π * (2 / |Real.sin (π * σ)|) * K / (Nat.factorial (N - M) : ℝ) *
           Real.exp (-(π * |t| / 2)) := by rw [hexp]
 
-/-- Uniform vertical-strip exponential bounds for `‖Γ(w + i y)‖` and `‖(Γ(w + i y))⁻¹‖`: for any
-`R : ℝ` and `ε > 0`, there exist `A` and `Y₀ ≥ 1` such that whenever `|w.re| ≤ R`, `|w.im| ≤ R`,
-and `Y₀ ≤ |y|`,
-`‖Γ(w + i y)‖ ≤ exp (A + (-π / 2 + ε) * |y|)` and
-`‖(Γ(w + i y))⁻¹‖ ≤ exp (A + (π / 2 + ε) * |y|)`. -/
+/-- Uniform vertical-strip exponential bounds for $`\|\Gamma(w + i y)\|` and
+$`\|(\Gamma(w + i y))^{-1}\|`: for any $`R : \mathbb{R}` and $`\varepsilon > 0`, there exist $`A`
+and $`Y_0 \ge 1` such that whenever $`|\operatorname{Re} w| \le R`, $`|\operatorname{Im} w| \le R`,
+and $`Y_0 \le |y|`, $`\|\Gamma(w + i y)\| \le \exp(A + (-\pi / 2 + \varepsilon) |y|)` and
+$`\|(\Gamma(w + i y))^{-1}\| \le \exp(A + (\pi / 2 + \varepsilon) |y|)`.
+-/
 theorem exists_norm_Gamma_add_mul_I_le (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ A Y₀ : ℝ, 1 ≤ Y₀ ∧ ∀ (w : ℂ) (y : ℝ), |w.re| ≤ R → |w.im| ≤ R → Y₀ ≤ |y| →
       ‖Complex.Gamma (w + y * I)‖ ≤ Real.exp (A + (-π / 2 + ε) * |y|) ∧

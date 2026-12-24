@@ -14,54 +14,61 @@ import TauCeti.Analysis.SpecialFunctions.MehlerHeineCoeff
 import TauCeti.Analysis.SpecialFunctions.Pochhammer
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mehler–Heine limit of the Jacobi polynomials
 
-For real `α` and `β`, the Jacobi polynomials `Pₙ^{(α,β)}` near the endpoint `1` satisfy
+For real $`\alpha` and $`\beta`, the Jacobi polynomials $`P_n^{(\alpha,\beta)}` near the endpoint
+$`1` satisfy
 
-`n^{-α} Pₙ^{(α,β)}(cos (z / n)) → ₀𝐅₁(; α + 1; -z² / 4)`
+$`n^{-\alpha} P_n^{(\alpha,\beta)}(\cos(z / n)) \to {}_0\mathbf{F}_1(; \alpha + 1; -z^2 / 4)`
 
-locally uniformly on `ℂ`, where `₀𝐅₁` is Mathlib's regularized hypergeometric function
-`Complex.regularizedHGFun 0 {α + 1}`. Where `J_α` is defined, this limit is the classical
-`(z / 2)^{-α} J_α(z)`; that identification is not part of this file. The regularized function
-needs no case split at the negative integers `α`, where `1 / Γ(α + k + 1)` vanishes for
-`k < -α`.
+locally uniformly on $`\mathbb{C}`, where $`{}_0\mathbf{F}_1` is Mathlib's regularized
+hypergeometric function {forward_lean}`Complex.regularizedHGFun 0 {α + 1}`. Where $`J_{\alpha}` is
+defined, this limit is the classical $`(z / 2)^{-\alpha} J_{\alpha}(z)`; that identification is not
+part of this file. The regularized function needs no case split at the negative integers $`\alpha`,
+where $`1 / \Gamma(\alpha + k + 1)` vanishes for $`k < -\alpha`.
 
-The proof follows Andrews–Askey–Roy and Ismail. With `s = sin (z / 2n)`, the expansion of
-`Pₙ^{(α,β)}` about `1` (`Polynomial.eval_one_add_two_mul_jacobi`) writes
-`n^{-α} Pₙ^{(α,β)}(cos (z / n))` as a finite sum over `i ≤ n` of
+The proof follows Andrews–Askey–Roy and Ismail. With $`s = \sin (z / 2n)`, the expansion of
+$`P_n^{(\alpha,\beta)}` about $`1` ({name}`Polynomial.eval_one_add_two_mul_jacobi`) writes
+$`n^{-\alpha} P_n^{(\alpha,\beta)}(\cos (z / n))` as a finite sum over $`i \le n` of
 
-`((β + n - i + 1)ᵢ / nⁱ) · (n^{-α} (α + i + 1)_{n-i} / ((n - i)! nⁱ)) · (-(n s)²)ⁱ / i! ·
-  (1 - s²)^{n-i}`.
+$`\left((\beta + n - i + 1)_i / n^i\right) \cdot \left(n^{-\alpha} (\alpha + i + 1)_{n-i} / ((n - i)!\, n^i)\right) \cdot (-(n s)^2)^i / i! \cdot (1 - s^2)^{n-i}`.
 
-As `n → ∞` and `z → z₀`, the four factors tend to `1`, `1 / Γ(α + i + 1)` (Euler's limit
-formula), `(-(z₀ / 2)²)ⁱ / i!` and `1`. The second factor is bounded uniformly in `i ≤ n`, since
-it decreases in `i` once `α + i + 1 ≥ 1`, so all terms are dominated by `C Dⁱ / i!`, and Tannery's
-theorem gives the limit jointly in `n` and `z`, which is locally uniform convergence.
+As $`n \to \infty` and $`z \to z_0`, the four factors tend to $`1`, $`1 / \Gamma(\alpha + i + 1)`
+(Euler's limit formula), $`(-(z_0 / 2)^2)^i / i!` and $`1`. The second factor is bounded uniformly
+in $`i \le n`, since it decreases in $`i` once $`\alpha + i + 1 \ge 1`, so all terms are dominated
+by $`C D^i / i!`, and Tannery's theorem gives the limit jointly in $`n` and $`z`, which is locally
+uniform convergence.
 
 The bound and the limit of the first factor come from
-`TauCeti.norm_ascPochhammer_eval_add_natCast_div_pow_le` and
-`TauCeti.tendsto_ascPochhammer_eval_add_natCast_sub_div_pow`, those of the second from the
-`TauCeti.mehlerHeineCoeff` API, and the bound of the last from
-`TauCeti.norm_one_add_pow_sub_one_le_of_mul_norm_le`.
+{name}`TauCeti.norm_ascPochhammer_eval_add_natCast_div_pow_le` and
+{name}`TauCeti.tendsto_ascPochhammer_eval_add_natCast_sub_div_pow`, those of the second from the
+{name}`TauCeti.mehlerHeineCoeff` API, and the bound of the last from
+{name}`TauCeti.norm_one_add_pow_sub_one_le_of_mul_norm_le`.
 
 ## Main results
 
-* `TauCeti.tendstoLocallyUniformly_jacobi_mehlerHeine`: the Mehler–Heine limit for real `α, β`.
+* {forward}`TauCeti.tendstoLocallyUniformly_jacobi_mehlerHeine`: the Mehler–Heine limit for real
+  $`\alpha, \beta`.
 
 ## References
 
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999,
   Theorem 4.11.6, p. 220.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Cambridge
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Cambridge
   University Press, 2005, Theorem 4.8.3, (4.8.7), pp. 116–117.
-* DLMF, *NIST Digital Library of Mathematical Functions*, 18.11.5.
+* DLMF, _NIST Digital Library of Mathematical Functions_, 18.11.5.
 * B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF),
-  `DLMF/OrthogonalPolynomials/PolynomialContinuation.lean`, declaration
-  `jacobiExtended_mehler_heine_uniform_cos`, proves the statement for lean-DLMF's Jacobi
-  polynomial through its Gauss series; the proof here uses the expansion of
-  `Polynomial.jacobi` about `1` instead.
+  [DLMF/OrthogonalPolynomials/PolynomialContinuation.lean][PolynomialContinuation],
+  declaration on the uniform Mehler–Heine limit of its extended Jacobi polynomial at cosine
+  arguments, proves the statement for lean-DLMF's Jacobi polynomial through its Gauss series; the
+  proof here uses the expansion of {name}`Polynomial.jacobi` about $`1` instead.
+
+[PolynomialContinuation]: https://github.com/bjbraams/lean-DLMF/blob/1585f72ef686b908561923261945614cd174d852/DLMF/OrthogonalPolynomials/PolynomialContinuation.lean
 -/
 
 public section
@@ -73,7 +80,8 @@ namespace TauCeti
 
 /-! ### Bounds and limits for the factors of the Mehler–Heine terms -/
 
-/-- If `‖n s‖ ≤ S`, then `(1 - s²)^m` is within `S² exp(S²) / n` of `1` for every `m ≤ n`. -/
+/-- If $`\|n s\| \le S`, then $`(1 - s^2)^m` is within $`S^2 \exp(S^2) / n` of $`1` for every
+$`m \le n`. -/
 private theorem norm_one_sub_sq_pow_sub_one_le {𝕜 : Type*} [RCLike 𝕜] {n m : ℕ} (hm : m ≤ n)
     {s : 𝕜} {S : ℝ} (hS : ‖(n : 𝕜) * s‖ ≤ S) :
     ‖(1 - s ^ 2) ^ m - 1‖ ≤ S ^ 2 / n * Real.exp (S ^ 2) := by
@@ -94,7 +102,7 @@ private theorem norm_one_sub_sq_pow_sub_one_le {𝕜 : Type*} [RCLike 𝕜] {n m
   rw [← sub_eq_add_neg] at h
   exact h.trans (by gcongr)
 
-/-- If `‖n s‖ ≤ S`, then `‖(1 - s²)^m‖ ≤ 1 + S² exp(S²)` for every `m ≤ n`. -/
+/-- If $`\|n s\| \le S`, then $`\|(1 - s^2)^m\| \le 1 + S^2 \exp(S^2)` for every $`m \le n`. -/
 private theorem norm_one_sub_sq_pow_le {𝕜 : Type*} [RCLike 𝕜] {n m : ℕ} (hm : m ≤ n)
     {s : 𝕜} {S : ℝ} (hS : ‖(n : 𝕜) * s‖ ≤ S) :
     ‖(1 - s ^ 2) ^ m‖ ≤ 1 + S ^ 2 * Real.exp (S ^ 2) := by
@@ -110,7 +118,8 @@ private theorem norm_one_sub_sq_pow_le {𝕜 : Type*} [RCLike 𝕜] {n m : ℕ} 
       rw [add_comm]
       gcongr
 
-/-- `n sin (z / 2 / n)` is eventually bounded by `‖z₀‖ / 2 + 1` as `n → ∞` and `z → z₀`. -/
+/-- $`n \sin(z / 2 / n)` is eventually bounded by $`\|z_0\| / 2 + 1` as $`n \to \infty` and
+$`z \to z_0`. -/
 private theorem eventually_norm_natCast_mul_sin_half_le (z₀ : ℂ) :
     ∀ᶠ p : ℕ × ℂ in atTop ×ˢ 𝓝 z₀, ‖(p.1 : ℂ) * Complex.sin (p.2 / 2 / p.1)‖ ≤ ‖z₀‖ / 2 + 1 :=
   ((Complex.tendsto_natCast_mul_sin_div_natCast (z₀ / 2)).comp
@@ -119,8 +128,8 @@ private theorem eventually_norm_natCast_mul_sin_half_le (z₀ : ℂ) :
 
 /-! ### The Mehler–Heine sum -/
 
-/-- The `i`th term of the Mehler–Heine sum for `n^{-α} Pₙ^{(α,β)}(cos (z / n))`, zero for
-`i > n`. -/
+/-- The {lean}`i`th term of the Mehler–Heine sum for
+$`n^{-\alpha} P_n^{(\alpha,\beta)}(\cos (z / n))`, zero for $`i > n`. -/
 private noncomputable def mhTerm (α β : ℝ) (n : ℕ) (z : ℂ) (i : ℕ) : ℂ :=
   if i ≤ n then
     (ascPochhammer ℂ i).eval ((β : ℂ) + 1 + (n - i : ℕ)) / (n : ℂ) ^ i *
@@ -128,7 +137,8 @@ private noncomputable def mhTerm (α β : ℝ) (n : ℕ) (z : ℂ) (i : ℕ) : �
       (1 - Complex.sin (z / 2 / n) ^ 2) ^ (n - i)
   else 0
 
-/-- The expansion of `n^{-α} Pₙ^{(α,β)}(cos (z / n))` as the finite Mehler–Heine sum. -/
+/-- The expansion of $`n^{-\alpha} P_n^{(\alpha,\beta)}(\cos (z / n))` as the finite Mehler–Heine
+sum. -/
 private theorem natCast_cpow_mul_eval_jacobi_cos_eq_sum (α β : ℝ) (n : ℕ) (z : ℂ) :
     (n : ℂ) ^ (-(α : ℂ)) * (jacobi (α : ℂ) (β : ℂ) n).eval (Complex.cos (z / n)) =
       ∑ i ∈ range (n + 1), mhTerm α β n z i := by
@@ -149,8 +159,8 @@ private theorem natCast_cpow_mul_eval_jacobi_cos_eq_sum (α β : ℝ) (n : ℕ) 
   field_simp
   ring
 
-/-- Each Mehler–Heine term tends to the corresponding term of `₀𝐅₁(; α + 1; -z₀² / 4)` as
-`n → ∞` and `z → z₀`. -/
+/-- Each Mehler–Heine term tends to the corresponding term of
+$`{}_0\mathbf{F}_1(; \alpha + 1; -z_0^2 / 4)` as $`n \to \infty` and $`z \to z_0`. -/
 private theorem tendsto_mhTerm (α β : ℝ) (z₀ : ℂ) (i : ℕ) :
     Tendsto (fun p : ℕ × ℂ => mhTerm α β p.1 p.2 i) (atTop ×ˢ 𝓝 z₀)
       (𝓝 (Complex.regularizedHGFunCoeff 0 {(α : ℂ) + 1} i * (-(z₀ / 2) ^ 2) ^ i)) := by
@@ -184,7 +194,8 @@ private theorem tendsto_mhTerm (α β : ℝ) (z₀ : ℂ) (i : ℕ) :
   filter_upwards [hfst] with p hp
   simp only [mhTerm, (by omega : i ≤ p.1), ↓reduceIte, Function.comp_apply]
 
-/-- The Mehler–Heine terms are dominated by `K Dⁱ / i!` for large `n` and `z` near `z₀`. -/
+/-- The Mehler–Heine terms are dominated by $`K D^i / i!` for large $`n` and $`z` near {lean}`z₀`.
+-/
 private theorem exists_eventually_norm_mhTerm_le (α β : ℝ) (z₀ : ℂ) :
     ∃ K D : ℝ, ∀ᶠ p : ℕ × ℂ in atTop ×ˢ 𝓝 z₀, ∀ i,
       ‖mhTerm α β p.1 p.2 i‖ ≤ K * (D ^ i / i !) := by
@@ -225,9 +236,10 @@ private theorem tendsto_natCast_cpow_mul_eval_jacobi_cos (α β : ℝ) (z₀ : �
   exact tsum_eq_sum fun i hi => by
     simp only [mhTerm, (by simpa [Nat.lt_succ_iff] using hi : ¬i ≤ p.1), ↓reduceIte]
 
-/-- **The Mehler–Heine limit for Jacobi polynomials.** For real `α` and `β`,
-`n^{-α} Pₙ^{(α,β)}(cos (z / n)) → ₀𝐅₁(; α + 1; -z² / 4)` locally uniformly on `ℂ`, with the
-regularized hypergeometric function `Complex.regularizedHGFun 0 {α + 1}`. -/
+/-- *The Mehler–Heine limit for Jacobi polynomials.* For real {lean}`α` and {lean}`β`,
+$`n^{-\alpha} P_n^{(\alpha,\beta)}(\cos(z / n)) \to {}_0\mathbf{F}_1(; \alpha + 1; -z^2 / 4)`
+locally uniformly on $`\mathbb{C}`, with the regularized hypergeometric function
+{forward_lean}`Complex.regularizedHGFun 0 {α + 1}`. -/
 theorem tendstoLocallyUniformly_jacobi_mehlerHeine (α β : ℝ) :
     TendstoLocallyUniformly
       (fun (n : ℕ) (z : ℂ) =>

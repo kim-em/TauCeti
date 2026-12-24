@@ -9,48 +9,57 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Complex.PhragmenLindelof.ProductEdge
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma quotients on vertical lines
 
-For real `0 ≤ a ≤ 1` and `s = σ + it` with `-1/2 ≤ σ ≤ 1/2`, Rademacher's inequality
+For real $`0 \le a \le 1` and $`s = \sigma + it` with $`-1/2 \le \sigma \le 1/2`, Rademacher's
+inequality
 
-`|Γ((1 - s + a)/2) / Γ((s + a)/2)| ≤ |(1 + s)/2| ^ (1/2 - σ)`
+$`|\Gamma((1 - s + a)/2) / \Gamma((s + a)/2)| \le |(1 + s)/2|^{1/2 - \sigma}`
 
-bounds the gamma quotient that the functional equation of the Riemann zeta function (`a = 0`) and
-of a Dirichlet `L`-function (`a = 0` for even, `a = 1` for odd characters) introduces when a point
-`s` is reflected to `1 - s`. In terms of Deligne's archimedean factors it reads
-`|Γℝ(1 - s + a) / Γℝ(s + a)| ≤ (|1 + s| / (2π)) ^ (1/2 - σ)`, and, since
-`Γℂ(s) = Γℝ(s) Γℝ(s + 1)`, `|Γℂ(1 - s) / Γℂ(s)| ≤ (|1 + s| / (2π)) ^ (1 - 2σ)`. These are the
-inputs of the convexity bounds for `ζ` and `L(s, χ)` in the critical strip.
+bounds the gamma quotient that the functional equation of the Riemann zeta function ($`a = 0`) and
+of a Dirichlet $`L`-function ($`a = 0` for even, $`a = 1` for odd characters) introduces when a
+point $`s` is reflected to $`1 - s`. In terms of Deligne's archimedean factors it reads
+$`|\Gamma_{\mathbb{R}}(1 - s + a) / \Gamma_{\mathbb{R}}(s + a)| \le (|1 + s| / (2\pi))^{1/2 - \sigma}`,
+and, since $`\Gamma_{\mathbb{C}}(s) = \Gamma_{\mathbb{R}}(s) \Gamma_{\mathbb{R}}(s + 1)`,
+$`|\Gamma_{\mathbb{C}}(1 - s) / \Gamma_{\mathbb{C}}(s)| \le (|1 + s| / (2\pi))^{1 - 2\sigma}`. These
+are the inputs of the convexity bounds for $`\zeta` and $`L(s, \chi)` in the critical strip.
 
-The bound is attained on both edges of the strip. With `w = (s + a)/2`, on the line `σ = 1/2` the
-numerator is `Γ(conj w)`, so the quotient has modulus `1` by `Γ(conj w) = conj Γ(w)`; on the line
-`σ = -1/2` the numerator is `Γ(conj w + 1) = conj w · Γ(conj w)`, so the quotient has modulus
-`|w|`, which is `|(1 + s)/2|` for `a ∈ {0, 1}` and at most that for `0 ≤ a ≤ 1`. The quotient is
-holomorphic on a neighbourhood of the closed strip and grows at most polynomially in `|t|` there
-for `|t| ≥ 1` (by Stirling's formula on vertical strips,
-`TauCeti.exists_norm_Gamma_vertical_strip_le` and
-`TauCeti.exists_norm_inv_Gamma_vertical_strip_le`), and `σ ↦ |(1 + s)/2|` increases on
-`[-1/2, 1/2]`. The Phragmén–Lindelöf principle with products of powers on the edges
-(`TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`), applied with the single factor
-`(1 + s)/2` and the exponents `1` on the left edge and `0` on the right edge, interpolates the
-exponent linearly to `1/2 - σ`.
+The bound is attained on both edges of the strip. With $`w = (s + a)/2`, on the line $`\sigma = 1/2`
+the numerator is $`\Gamma(\operatorname{conj}(w))`, so the quotient has modulus $`1` by
+$`\Gamma(\operatorname{conj}(w)) = \operatorname{conj}(\Gamma(w))`; on the line $`\sigma = -1/2` the
+numerator is
+$`\Gamma(\operatorname{conj}(w) + 1) = \operatorname{conj}(w) \cdot \Gamma(\operatorname{conj}(w))`,
+so the quotient has modulus $`|w|`, which is $`|(1 + s)/2|` for $`a \in \{0, 1\}` and at most that
+for $`0 \le a \le 1`. The quotient is holomorphic on a neighbourhood of the closed strip and grows
+at most polynomially in $`|t|` there for $`|t| \ge 1` (by Stirling's formula on vertical strips,
+{name}`TauCeti.exists_norm_Gamma_vertical_strip_le` and
+{name}`TauCeti.exists_norm_inv_Gamma_vertical_strip_le`), and $`\sigma \mapsto |(1 + s)/2|`
+increases on $`[-1/2, 1/2]`. The Phragmén–Lindelöf principle with products of powers on the edges
+({name}`TauCeti.PhragmenLindelof.norm_le_prod_rpow_interp`), applied with the single factor
+$`(1 + s)/2` and the exponents $`1` on the left edge and $`0` on the right edge, interpolates the
+exponent linearly to $`1/2 - \sigma`.
 
 ## Main results
 
-* `TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_le`: Rademacher's inequality above.
-* `TauCeti.norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le`,
-  `TauCeti.norm_Gammaℂ_one_sub_div_Gammaℂ_le`: its forms for the archimedean factors `Γℝ` and `Γℂ`.
-* `TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_one_half`,
-  `TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_neg_one_half`: the values
-  on the two edges, which show that the bound is attained for `a ∈ {0, 1}`.
+* {forward}`TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_le`: Rademacher's
+  inequality above.
+* {forward}`TauCeti.norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le`,
+  {forward}`TauCeti.norm_Gammaℂ_one_sub_div_Gammaℂ_le`: its forms for the archimedean factors
+  $`\Gamma_{\mathbb{R}}` and $`\Gamma_{\mathbb{C}}`.
+* {forward}`TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_one_half`,
+  {forward}`TauCeti.norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_neg_one_half`: the
+  values on the two edges, which show that the bound is attained for $`a \in \{0, 1\}`.
 
 ## References
 
-* H. Rademacher, *On the Phragmén–Lindelöf theorem and some applications*, Math. Z. 72
+* H. Rademacher, _On the Phragmén–Lindelöf theorem and some applications_, Math. Z. 72
   (1959), 192–204, doi:10.1007/BF01162949, Lemmas 1 and 2 (the statement).
-* A. Fiori, *A Note on the Phragmen-Lindelof Theorem*, 2025, arXiv:2502.13282, Theorem 1 (the
+* A. Fiori, _A Note on the Phragmen-Lindelof Theorem_, 2025, arXiv:2502.13282, Theorem 1 (the
   interpolation principle used in the proof).
 -/
 
@@ -61,7 +70,8 @@ open scoped Real ComplexConjugate
 
 namespace TauCeti
 
-/-- Reflecting `s` to `1 - s` conjugates `(s + a)/2` up to the real shift `1/2 - Re s`. -/
+/-- Reflecting {lean}`s` to $`1 - s` conjugates $`(s + a)/2` up to the real shift
+$`1/2 - \operatorname{Re} s`. -/
 private theorem one_sub_add_div_two_eq (s : ℂ) (a : ℝ) :
     (1 - s + a) / 2 = conj ((s + a) / 2) + ((1 / 2 - s.re : ℝ) : ℂ) := by
   apply Complex.ext
@@ -69,8 +79,8 @@ private theorem one_sub_add_div_two_eq (s : ℂ) (a : ℝ) :
     ring
   · simp [map_div₀, map_ofNat]
 
-/-- On the line `Re s = 1/2` the gamma quotient of the functional equation has modulus `1`:
-there `(1 - s + a)/2` is the complex conjugate of `(s + a)/2`. -/
+/-- On the line $`\operatorname{Re} s = 1/2` the gamma quotient of the functional equation has
+modulus $`1`: there $`(1 - s + a)/2` is the complex conjugate of $`(s + a)/2`. -/
 theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_one_half {s : ℂ} {a : ℝ}
     (hs : s.re = 1 / 2) (ha : -1 / 2 < a) :
     ‖Gamma ((1 - s + a) / 2) / Gamma ((s + a) / 2)‖ = 1 := by
@@ -78,8 +88,8 @@ theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_one_half {
   rw [one_sub_add_div_two_eq, hs, sub_self, ofReal_zero, add_zero, Gamma_conj, norm_div,
     RCLike.norm_conj, div_self (norm_ne_zero_iff.2 hne)]
 
-/-- On the line `Re s = -1/2` the gamma quotient of the functional equation has modulus
-`|(s + a)/2|`: there `(1 - s + a)/2 = conj ((s + a)/2) + 1`. -/
+/-- On the line $`\operatorname{Re} s = -1/2` the gamma quotient of the functional equation has
+modulus $`|(s + a)/2|`: there {lean}`(1 - s + a)/2 = conj ((s + a)/2) + 1`. -/
 theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_neg_one_half {s : ℂ}
     {a : ℝ} (hs : s.re = -1 / 2) (ha : -3 / 2 < a) :
     ‖Gamma ((1 - s + a) / 2) / Gamma ((s + a) / 2)‖ = ‖(s + a) / 2‖ := by
@@ -99,9 +109,9 @@ theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_neg_one_ha
   rw [hconj, Gamma_add_one _ ((map_ne_zero _).2 h0), Gamma_conj, norm_div, norm_mul,
     RCLike.norm_conj, RCLike.norm_conj, mul_div_assoc, div_self (norm_ne_zero_iff.2 hne), mul_one]
 
-/-- Polynomial growth of the gamma quotient on the strip `-1/2 ≤ Re s ≤ 1/2` away from the real
-axis: the exponential factors of Stirling's formula for the numerator and the denominator
-cancel. -/
+/-- Polynomial growth of the gamma quotient on the strip $`-1/2 \le \operatorname{Re} s \le 1/2`
+away from the real axis: the exponential factors of Stirling's formula for the numerator and the
+denominator cancel. -/
 private theorem exists_norm_Gamma_one_sub_div_Gamma_le (a : ℝ) :
     ∃ C, ∀ s : ℂ, s.re ∈ Icc (-1 / 2) (1 / 2) → 1 ≤ |s.im| →
       ‖Gamma ((1 - s + a) / 2) / Gamma ((s + a) / 2)‖ ≤ C * (1 + |s.im|) := by
@@ -145,7 +155,8 @@ private theorem exists_norm_Gamma_one_sub_div_Gamma_le (a : ℝ) :
         rw [hexp, mul_one]; exact mul_le_mul_of_nonneg_left hpow (by positivity)
 
 /-- The gamma quotient is holomorphic on a neighbourhood of the closed strip
-`-1/2 ≤ Re s ≤ 1/2` for `a ≥ 0`, since there `Re ((1 - s + a)/2) > 0`. -/
+$`-1/2 \le \operatorname{Re} s \le 1/2` for $`a \ge 0`, since there
+$`\operatorname{Re} ((1 - s + a)/2) > 0`. -/
 private theorem diffContOnCl_Gamma_one_sub_div_Gamma {a : ℝ} (ha₀ : 0 ≤ a) :
     DiffContOnCl ℂ (fun z ↦ Gamma ((1 - z + a) / 2) / Gamma ((z + a) / 2))
       (re ⁻¹' Ioo (-1 / 2) (1 / 2)) := by
@@ -162,7 +173,7 @@ private theorem diffContOnCl_Gamma_one_sub_div_Gamma {a : ℝ} (ha₀ : 0 ≤ a)
   exact (hnum.mul hden).differentiableWithinAt
 
 /-- The growth hypothesis of the Phragmén–Lindelöf principle for the gamma quotient, from its
-polynomial growth `exists_norm_Gamma_one_sub_div_Gamma_le`. -/
+polynomial growth {name}`exists_norm_Gamma_one_sub_div_Gamma_le`. -/
 private theorem isBigO_Gamma_one_sub_div_Gamma (a : ℝ) :
     (fun z ↦ Gamma ((1 - z + a) / 2) / Gamma ((z + a) / 2)) =O[comap (_root_.abs ∘ im) atTop ⊓
       𝓟 (re ⁻¹' Ioo (-1 / 2) (1 / 2))] fun z ↦ Real.exp (1 * Real.exp (1 * |z.im|)) := by
@@ -178,21 +189,22 @@ private theorem isBigO_Gamma_one_sub_div_Gamma (a : ℝ) :
       exact mul_le_mul (le_abs_self C) (h1.trans (Real.exp_le_exp.2 h2)) (by positivity)
         (abs_nonneg C)
 
-/-- On the half-plane `-1/2 ≤ Re z` the factor `(1 + z)/2` has real part at least `1/4`. -/
+/-- On the half-plane $`-1/2 \le \operatorname{Re} z` the factor $`(1 + z)/2` has real part at least
+$`1/4`. -/
 private theorem one_fourth_le_re_one_add_div_two {z : ℂ} (hz : -1 / 2 ≤ z.re) :
     1 / 4 ≤ ((1 + z) / 2).re := by
   simp only [div_ofNat_re, add_re, one_re]
   linarith
 
-/-- The factor `(1 + z)/2` does not vanish on the half-plane `-1/2 ≤ Re z`. -/
+/-- The factor $`(1 + z)/2` does not vanish on the half-plane $`-1/2 \le \operatorname{Re} z`. -/
 private theorem one_add_div_two_ne_zero {z : ℂ} (hz : -1 / 2 ≤ z.re) : (1 + z) / 2 ≠ 0 :=
   fun h ↦ by
     have := one_fourth_le_re_one_add_div_two hz
     rw [h, zero_re] at this
     norm_num at this
 
-/-- The factor `(1 + s)/2` has modulus at least `1/4` on the strip `-1/2 < Re s < 1/2`, so its
-reciprocal is bounded there. -/
+/-- The factor $`(1 + s)/2` has modulus at least $`1/4` on the strip
+$`-1/2 < \operatorname{Re} s < 1/2`, so its reciprocal is bounded there. -/
 private theorem isBigO_inv_one_add_div_two :
     (fun z : ℂ ↦ ((1 + z) / 2)⁻¹) =O[comap (_root_.abs ∘ im) atTop ⊓
       𝓟 (re ⁻¹' Ioo (-1 / 2) (1 / 2))] fun z ↦ Real.exp (0 * Real.exp (0 * |z.im|)) := by
@@ -204,7 +216,8 @@ private theorem isBigO_inv_one_add_div_two :
   rw [inv_le_comm₀ (by linarith) (by norm_num)]
   linarith
 
-/-- The norm `‖(1 + s)/2‖` increases with `Re s` for `-1/2 ≤ Re s ≤ 1/2`. -/
+/-- The norm $`\|(1 + s)/2\|` increases with $`\operatorname{Re} s` for
+$`-1/2 \le \operatorname{Re} s \le 1/2`. -/
 private theorem monotoneOn_norm_one_add_div_two (t : ℝ) :
     MonotoneOn (fun σ : ℝ ↦ ‖(1 + (σ + t * I)) / 2‖) (Icc (-1 / 2) (1 / 2)) := by
   intro σ₁ hσ₁ σ₂ _ h
@@ -212,8 +225,9 @@ private theorem monotoneOn_norm_one_add_div_two (t : ℝ) :
   simp only [div_ofNat_re, add_re, one_re, ofReal_re, mul_re, I_re, I_im, ofReal_im]
   exact abs_le_abs (by linarith) (by linarith [hσ₁.1])
 
-/-- **Rademacher's gamma quotient bound.** For real `0 ≤ a ≤ 1` and `-1/2 ≤ Re s ≤ 1/2`,
-`|Γ((1 - s + a)/2) / Γ((s + a)/2)| ≤ |(1 + s)/2| ^ (1/2 - Re s)`. -/
+/-- *Rademacher's gamma quotient bound.* For real $`0 \le a \le 1` and
+$`-1/2 \le \operatorname{Re} s \le 1/2`,
+$`|\Gamma((1 - s + a)/2) / \Gamma((s + a)/2)| \le |(1 + s)/2|^{1/2 - \operatorname{Re} s}`. -/
 theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_le {s : ℂ} {a : ℝ} (ha₀ : 0 ≤ a)
     (ha₁ : a ≤ 1) (hσ₁ : -1 / 2 ≤ s.re) (hσ₂ : s.re ≤ 1 / 2) :
     ‖Gamma ((1 - s + a) / 2) / Gamma ((s + a) / 2)‖ ≤ ‖(1 + s) / 2‖ ^ (1 / 2 - s.re) := by
@@ -246,8 +260,9 @@ theorem norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_le {s : ℂ} {a : �
     rw [norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_of_re_eq_one_half hre (by linarith)]
 
 /-- Rademacher's gamma quotient bound for Deligne's real archimedean factor: for real
-`0 ≤ a ≤ 1` and `-1/2 ≤ Re s ≤ 1/2`,
-`|Γℝ(1 - s + a) / Γℝ(s + a)| ≤ (|1 + s| / (2π)) ^ (1/2 - Re s)`. -/
+$`0 \le a \le 1` and $`-1/2 \le \operatorname{Re} s \le 1/2`,
+$`|\Gamma_{\mathbb{R}}(1 - s + a) / \Gamma_{\mathbb{R}}(s + a)| \le (|1 + s| / (2\pi))^{1/2 - \operatorname{Re} s}`.
+-/
 theorem norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le {s : ℂ} {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1)
     (hσ₁ : -1 / 2 ≤ s.re) (hσ₂ : s.re ≤ 1 / 2) :
     ‖Gammaℝ (1 - s + a) / Gammaℝ (s + a)‖ ≤ (‖1 + s‖ / (2 * π)) ^ (1 / 2 - s.re) := by
@@ -270,7 +285,9 @@ theorem norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le {s : ℂ} {a : ℝ} (ha₀
     (norm_Gamma_one_sub_add_div_two_div_Gamma_add_div_two_le ha₀ ha₁ hσ₁ hσ₂) (by positivity)
 
 /-- Rademacher's gamma quotient bound for Deligne's complex archimedean factor: for
-`-1/2 ≤ Re s ≤ 1/2`, `|Γℂ(1 - s) / Γℂ(s)| ≤ (|1 + s| / (2π)) ^ (1 - 2 Re s)`. -/
+$`-1/2 \le \operatorname{Re} s \le 1/2`,
+$`|\Gamma_{\mathbb{C}}(1 - s) / \Gamma_{\mathbb{C}}(s)| \le (|1 + s| / (2\pi))^{1 - 2 \operatorname{Re} s}`.
+-/
 theorem norm_Gammaℂ_one_sub_div_Gammaℂ_le {s : ℂ} (hσ₁ : -1 / 2 ≤ s.re) (hσ₂ : s.re ≤ 1 / 2) :
     ‖Gammaℂ (1 - s) / Gammaℂ s‖ ≤ (‖1 + s‖ / (2 * π)) ^ (1 - 2 * s.re) := by
   have h₀ := norm_Gammaℝ_one_sub_add_div_Gammaℝ_add_le le_rfl zero_le_one hσ₁ hσ₂

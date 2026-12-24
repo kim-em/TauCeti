@@ -16,34 +16,41 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saddle-point asymptotics of rotated Kummer-Laplace integrals
 
-On `Complex.slitPlane`, the rotated Kummer-Laplace integral `Complex.kummerLaplace k (a - 1 - k) z`
-concentrates as `k → ∞` around the saddle point `t_k = √(k / z)` along the bisecting ray
-`r e^{-i arg(z)/2}`. Substituting `t = z^{-1/2} (√k + k^{1/4} v)` turns the integrand into a
-rescaled Gaussian `exp(-z^{1/2} v^2 + z / 2)` dominated uniformly on `v > -k^{1/4}` by a sum of
-Gaussian and exponential tails, yielding the large-`k` asymptotic equivalence with
-`√π e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 √(kz)}` and eventual nonvanishing on
-`Complex.slitPlane`.
+On {name}`Complex.slitPlane`, the rotated Kummer-Laplace integral
+{forward_lean}`Complex.kummerLaplace k (a - 1 - k) z` concentrates as $`k \to \infty` around the
+saddle point $`t_k = \sqrt{k / z}` along the bisecting ray $`r e^{-i \arg(z)/2}`. Substituting
+$`t = z^{-1/2} (\sqrt{k} + k^{1/4} v)` turns the integrand into a rescaled Gaussian
+$`\exp(-z^{1/2} v^2 + z / 2)` dominated uniformly on $`v > -k^{1/4}` by a sum of Gaussian and
+exponential tails, yielding the large-$`k` asymptotic equivalence with
+$`\sqrt{\pi} e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 \sqrt{kz}}` and eventual nonvanishing on
+{name}`Complex.slitPlane`.
 
 In Gautschi's analysis of Legendre's continued fraction for the upper incomplete Gamma function,
-both the stretched-exponential decay `exp(-2 √(kz))` and eventual nonvanishing of
-`kummerLaplace k (a - 1 - k) z` supply the asymptotic input needed to apply Pincherle's theorem.
+both the stretched-exponential decay $`\exp(-2 \sqrt{kz})` and eventual nonvanishing of
+{forward_lean (ns := Complex)}`kummerLaplace k (a - 1 - k) z` supply the asymptotic input needed to
+apply Pincherle's theorem.
 
 ## Main results
 
-* `Complex.kummerLaplace_isEquivalent` — on `slitPlane`, as `k → ∞`,
-  `kummerLaplace k (a - 1 - k) z ~ √π e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 √(kz)}`.
-* `Complex.eventually_kummerLaplace_ne_zero` — for `z ∈ slitPlane`,
-  `kummerLaplace k (a - 1 - k) z ≠ 0` eventually as `k → ∞`.
+* {forward}`Complex.kummerLaplace_isEquivalent` — on {forward_lean (ns := Complex)}`slitPlane`, as
+  $`k \to \infty`,
+  $`\operatorname{kummerLaplace}(k, a - 1 - k, z) \sim \sqrt{\pi} e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 \sqrt{kz}}`.
+* {forward}`Complex.eventually_kummerLaplace_ne_zero` — for
+  {forward_lean (ns := Complex)}`z ∈ slitPlane`,
+  {forward_lean (ns := Complex)}`kummerLaplace k (a - 1 - k) z ≠ 0` eventually as $`k \to \infty`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.9](https://dlmf.nist.gov/8.9) and
+* _NIST Digital Library of Mathematical Functions_, [§8.9](https://dlmf.nist.gov/8.9) and
   [§13.8](https://dlmf.nist.gov/13.8).
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967),
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967),
   24–82.
 -/
 
@@ -641,9 +648,10 @@ private theorem tendsto_integral_kummerLaplaceSaddleIntegrand (a : ℂ) {z : ℂ
       exact mul_nonneg (by positivity) (add_nonneg (by positivity)
         (mul_nonneg (by positivity) (indicator_nonneg (fun _ _ => (Real.exp_pos _).le) v)))
 
-/-- **Saddle-point asymptotic of `kummerLaplace k (a - 1 - k) z` as `k → ∞`.**
-For any `a : ℂ` and `z ∈ slitPlane`, the rotated Kummer-Laplace integral satisfies
-`K(k, a - 1 - k; z) ~ √π e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 √(kz)}` as `k → ∞`. -/
+/-- *Saddle-point asymptotic of {forward_lean}`kummerLaplace k (a - 1 - k) z` as $`k \to \infty`.*
+For any $`a : \mathbb{C}` and {lean}`z ∈ slitPlane`, the rotated Kummer-Laplace integral satisfies
+$`K(k, a - 1 - k; z) \sim \sqrt{\pi} e^{z/2} z^{-a/2 - 1/4} k^{a/2 - 1/4} e^{-2 \sqrt{kz}}` as
+$`k \to \infty`. -/
 theorem kummerLaplace_isEquivalent (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     (fun k : ℕ => kummerLaplace k (a - 1 - k) z) ~[atTop]
       fun k : ℕ => (Real.sqrt π : ℂ) * cexp (z / 2) * z ^ (-a / 2 - 1 / 4) *
@@ -673,8 +681,8 @@ theorem kummerLaplace_isEquivalent (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     exact mul_ne_zero (mul_ne_zero (ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr Real.pi_pos))
       (exp_ne_zero _)) (cpow_ne_zero_iff.mpr (Or.inl (slitPlane_ne_zero hz)))
 
-/-- For any `a : ℂ` and `z ∈ slitPlane`, `kummerLaplace k (a - 1 - k) z` is eventually nonzero
-as `k → ∞`. -/
+/-- For any $`a : \mathbb{C}` and {lean}`z ∈ slitPlane`,
+{forward_lean}`kummerLaplace k (a - 1 - k) z` is eventually nonzero as $`k \to \infty`. -/
 theorem eventually_kummerLaplace_ne_zero (a : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     ∀ᶠ k : ℕ in atTop, kummerLaplace k (a - 1 - k) z ≠ 0 := by
   filter_upwards [(kummerLaplace_isEquivalent a hz).isBigO_symm.eq_zero_imp,

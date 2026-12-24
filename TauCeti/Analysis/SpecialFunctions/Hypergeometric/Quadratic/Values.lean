@@ -14,42 +14,47 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.GaussSummation
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Quadratic.Transformation
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of the Gauss function at `1/2` from quadratic transformations
+# Values of the Gauss function at $`1/2` from quadratic transformations
 
-Gauss's second summation theorem and Bailey's theorem evaluate the Gauss series at `z = 1/2`
+Gauss's second summation theorem and Bailey's theorem evaluate the Gauss series at $`z = 1/2`
 (DLMF 15.4.28 and 15.4.30):
 
-`F(a, b; (a + b + 1)/2; 1/2) = √π Γ((a + b + 1)/2) / (Γ((a + 1)/2) Γ((b + 1)/2))`,
-`F(a, 1 − a; c; 1/2) = 2^{1−c} √π Γ(c) / (Γ((a + c)/2) Γ((c − a + 1)/2))`.
+$`F(a, b; (a + b + 1)/2; 1/2) = \frac{\sqrt{\pi}\, \Gamma((a + b + 1)/2)}{\Gamma((a + 1)/2)\, \Gamma((b + 1)/2)}`,
+$`F(a, 1 - a; c; 1/2) = \frac{2^{1-c} \sqrt{\pi}\, \Gamma(c)}{\Gamma((a + c)/2)\, \Gamma((c - a + 1)/2)}`.
 
-The quadratic transformations DLMF 15.8.18 and 15.8.20 hold as identities of germs at `0`
-(`TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`,
-`TauCeti.ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq`). They are first extended by the
-identity theorem to the real interval `{x < 1/2, 4x(1 − x) > −1}`, on which `|x| < 1` and
-`|4x(1 − x)| < 1`. As `x → 1/2⁻` the argument `4x(1 − x)` tends to `1` from inside the unit disk
-and the parameters satisfy `c − a − b = 1/2`, so Gauss's summation theorem in its Abel-limit form
-(`Complex.tendsto_ordinaryHypergeometric_nhdsWithin_ball_one`) gives the value.
+The quadratic transformations DLMF 15.8.18 and 15.8.20 hold as identities of germs at $`0`
+({name}`TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq`,
+{name}`TauCeti.ordinaryHypergeometric_quadratic_15_8_20_eventuallyEq`). They are first extended by
+the identity theorem to the real interval $`\{x < 1/2,\ 4x(1 - x) > -1\}`, on which $`|x| < 1` and
+$`|4x(1 - x)| < 1`. As $`x \to 1/2^-` the argument $`4x(1 - x)` tends to $`1` from inside the unit
+disk and the parameters satisfy $`c - a - b = 1/2`, so Gauss's summation theorem in its Abel-limit
+form ({name}`Complex.tendsto_ordinaryHypergeometric_nhdsWithin_ball_one`) gives the value.
 
-The statements are for Mathlib's series `₂F₁`; on the unit disk it agrees with the principal
+The statements are for Mathlib's series $`{}_2F_1`; on the unit disk it agrees with the principal
 branch of the Gauss function.
 
 ## Main results
 
-* `Complex.ordinaryHypergeometric_four_mul_mul_one_sub`,
-  `Complex.ordinaryHypergeometric_self_one_sub`: DLMF 15.8.18 and 15.8.20 on the real interval;
-* `Complex.ordinaryHypergeometric_add_add_one_div_two_one_half`: DLMF 15.4.28 (Gauss's second
-  theorem);
-* `Complex.ordinaryHypergeometric_self_one_sub_one_half`: DLMF 15.4.30 (Bailey's theorem).
+* {forward}`Complex.ordinaryHypergeometric_four_mul_mul_one_sub`,
+  {forward}`Complex.ordinaryHypergeometric_self_one_sub`: DLMF 15.8.18 and 15.8.20 on the real
+  interval;
+* {forward}`Complex.ordinaryHypergeometric_add_add_one_div_two_one_half`: DLMF 15.4.28 (Gauss's
+  second theorem);
+* {forward}`Complex.ordinaryHypergeometric_self_one_sub_one_half`: DLMF 15.4.30 (Bailey's theorem).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 15.4.28 and 15.4.30, <https://dlmf.nist.gov/15.4>.
-* D. Duverney, *An Introduction to Hypergeometric Functions*, Birkhäuser, 2024, Chapter 4, (4.52)
+* NIST _Digital Library of Mathematical Functions_, 15.4.28 and 15.4.30,
+  {url}`https://dlmf.nist.gov/15.4`.
+* D. Duverney, _An Introduction to Hypergeometric Functions_, Birkhäuser, 2024, Chapter 4, (4.52)
   and (4.58), pp. 121–122.
-* B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>,
-  `DLMF/Hypergeometric/Elementary/AlgebraicValues.lean`.
+* B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`,
+  DLMF/Hypergeometric/Elementary/AlgebraicValues.lean.
 -/
 
 public section
@@ -59,8 +64,8 @@ open scoped Topology Real
 
 namespace Complex
 
-/-- The real interval `{x < 1/2, 4x(1 − x) > −1}`, on which the quadratic transformations are
-extended from germs at `0`. -/
+/-- The real interval $`\{x < 1/2,\ 4x(1 - x) > -1\}`, on which the quadratic transformations are
+extended from germs at $`0`. -/
 private def quadraticInterval : Set ℝ := {x | -1 < 4 * x * (1 - x) ∧ x < 1 / 2}
 
 private theorem isPreconnected_quadraticInterval : IsPreconnected quadraticInterval :=
@@ -84,14 +89,14 @@ private theorem norm_four_mul_mul_one_sub_lt_one_of_mem_quadraticInterval {x : �
   constructor <;>
     nlinarith [sq_nonneg (1 - 2 * x), sq_pos_of_pos (by linarith : (0 : ℝ) < 1 - 2 * x)]
 
-/-- Points to the left of `1/2` and close to it lie in the interval. -/
+/-- Points to the left of $`1/2` and close to it lie in the interval. -/
 private theorem eventually_mem_quadraticInterval :
     ∀ᶠ x in 𝓝[<] (1 / 2 : ℝ), x ∈ quadraticInterval := by
   filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 / 2 by norm_num)] with x hx
   exact ⟨by nlinarith [hx.1, hx.2], hx.2⟩
 
-/-- An identity of germs at `0` between two functions on `ℂ` that are analytic at every point of
-the interval holds on the interval. -/
+/-- An identity of germs at $`0` between two functions on $`\mathbb{C}` that are analytic at every
+point of the interval holds on the interval. -/
 private theorem eqOn_quadraticInterval_of_eventuallyEq {f g : ℂ → ℂ}
     (hf : ∀ x ∈ quadraticInterval, AnalyticAt ℂ f (x : ℂ))
     (hg : ∀ x ∈ quadraticInterval, AnalyticAt ℂ g (x : ℂ)) (h : f =ᶠ[𝓝 0] g) :
@@ -104,9 +109,9 @@ private theorem eqOn_quadraticInterval_of_eventuallyEq {f g : ℂ → ℂ}
     zero_mem_quadraticInterval (h.comp_tendsto
       (by simpa using (continuous_ofReal.tendsto 0 : Tendsto ofReal (𝓝 0) (𝓝 ((0 : ℝ) : ℂ)))))
 
-/-- DLMF 15.8.18 on the real interval `{x < 1/2, 4x(1 − x) > −1}`, for
-`a + b + 1/2 ∉ {0, −1, −2, …}`:
-`F(a, b; a + b + 1/2; 4x(1 − x)) = F(2a, 2b; a + b + 1/2; x)`. -/
+/-- DLMF 15.8.18 on the real interval $`\{x < 1/2,\ 4x(1 - x) > -1\}`, for
+$`a + b + 1/2 \notin \{0, -1, -2, \ldots\}`:
+$`F(a, b; a + b + 1/2; 4x(1 - x)) = F(2a, 2b; a + b + 1/2; x)`. -/
 theorem ordinaryHypergeometric_four_mul_mul_one_sub {a b : ℂ}
     (hc : ∀ k : ℕ, (k : ℂ) ≠ -(a + b + 1 / 2)) {x : ℝ} (hx₀ : -1 < 4 * x * (1 - x))
     (hx₁ : x < 1 / 2) :
@@ -121,8 +126,9 @@ theorem ordinaryHypergeometric_four_mul_mul_one_sub {a b : ℂ}
       (mem_ball_zero_iff.2 (norm_lt_one_of_mem_quadraticInterval ht)))
     (TauCeti.ordinaryHypergeometric_quadratic_15_8_18_eventuallyEq hc) ⟨hx₀, hx₁⟩
 
-/-- DLMF 15.8.20 on the real interval `{x < 1/2, 4x(1 − x) > −1}`, for `c ∉ {0, −1, −2, …}`:
-`F(a, 1 − a; c; x) = (1 − x)^{c−1} F(c/2 − a/2, c/2 + a/2 − 1/2; c; 4x(1 − x))`. -/
+/-- DLMF 15.8.20 on the real interval $`\{x < 1/2,\ 4x(1 - x) > -1\}`, for
+$`c \notin \{0, -1, -2, \ldots\}`:
+$`F(a, 1 - a; c; x) = (1 - x)^{c-1} F(c/2 - a/2, c/2 + a/2 - 1/2; c; 4x(1 - x))`. -/
 theorem ordinaryHypergeometric_self_one_sub {a c : ℂ} (hc : ∀ k : ℕ, (k : ℂ) ≠ -c) {x : ℝ}
     (hx₀ : -1 < 4 * x * (1 - x)) (hx₁ : x < 1 / 2) :
     ₂F₁ a (1 - a) c (x : ℂ) = (1 - (x : ℂ)) ^ (c - 1) *
@@ -142,7 +148,7 @@ theorem ordinaryHypergeometric_self_one_sub {a c : ℂ} (hc : ∀ k : ℕ, (k : 
       (mem_ball_zero_iff.2 (norm_four_mul_mul_one_sub_lt_one_of_mem_quadraticInterval ht))).comp
         (f := fun w : ℂ => 4 * w * (1 - w)) (by fun_prop))
 
-/-- As `x → 1/2⁻` along the reals, `4x(1 − x)` tends to `1` within the open unit disk. -/
+/-- As $`x \to 1/2^-` along the reals, $`4x(1 - x)` tends to $`1` within the open unit disk. -/
 private theorem tendsto_four_mul_mul_one_sub_nhdsWithin_ball_one :
     Tendsto (fun x : ℝ => 4 * (x : ℂ) * (1 - x)) (𝓝[<] (1 / 2)) (𝓝[Metric.ball 0 1] 1) := by
   refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
@@ -154,21 +160,23 @@ private theorem tendsto_four_mul_mul_one_sub_nhdsWithin_ball_one :
   · filter_upwards [eventually_mem_quadraticInterval] with x hx
     exact mem_ball_zero_iff.2 (norm_four_mul_mul_one_sub_lt_one_of_mem_quadraticInterval hx)
 
-/-- As `x → 1/2⁻` along the reals, `(x : ℂ)` tends to `1/2`. -/
+/-- As $`x \to 1/2^-` along the reals, $`(x : \mathbb{C})` tends to $`1/2`. -/
 private theorem tendsto_ofReal_nhdsLT_one_half :
     Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[<] (1 / 2)) (𝓝 (1 / 2)) := by
   have h := (continuous_ofReal.tendsto (1 / 2 : ℝ)).mono_left
     (nhdsWithin_le_nhds (s := Iio (1 / 2 : ℝ)))
   rwa [show ((1 / 2 : ℝ) : ℂ) = 1 / 2 by push_cast; ring] at h
 
-/-- As `x → 1/2⁻` along the reals, `F(a, b; c; x)` tends to `F(a, b; c; 1/2)`. -/
+/-- As $`x \to 1/2^-` along the reals, $`F(a, b; c; x)` tends to $`F(a, b; c; 1/2)`. -/
 private theorem tendsto_ordinaryHypergeometric_nhdsLT_one_half (a b c : ℂ) :
     Tendsto (fun x : ℝ => ₂F₁ a b c (x : ℂ)) (𝓝[<] (1 / 2)) (𝓝 (₂F₁ a b c (1 / 2))) :=
   (TauCeti.analyticOnNhd_ordinaryHypergeometric ℂ a b c (1 / 2)
     (by simp; norm_num)).continuousAt.tendsto.comp tendsto_ofReal_nhdsLT_one_half
 
-/-- **Gauss's second summation theorem** (DLMF 15.4.28): for `(a + b + 1)/2 ∉ {0, −1, −2, …}`,
-`F(a, b; (a + b + 1)/2; 1/2) = √π Γ((a + b + 1)/2) / (Γ((a + 1)/2) Γ((b + 1)/2))`. -/
+/-- *Gauss's second summation theorem* (DLMF 15.4.28): for
+$`(a + b + 1)/2 \notin \{0, -1, -2, \ldots\}`,
+$`F(a, b; (a + b + 1)/2; 1/2) = \frac{\sqrt{\pi}\, \Gamma((a + b + 1)/2)}{\Gamma((a + 1)/2)\, \Gamma((b + 1)/2)}`.
+-/
 theorem ordinaryHypergeometric_add_add_one_div_two_one_half {a b : ℂ}
     (hc : ∀ k : ℕ, (a + b + 1) / 2 ≠ -k) :
     ₂F₁ a b ((a + b + 1) / 2) (1 / 2) =
@@ -191,8 +199,9 @@ theorem ordinaryHypergeometric_add_add_one_div_two_one_half {a b : ℂ}
     show (a + b + 1) / 2 - b / 2 = (a + 1) / 2 by ring, Gamma_one_half_eq_sqrt]
   ring
 
-/-- **Bailey's summation theorem** (DLMF 15.4.30): for `c ∉ {0, −1, −2, …}`,
-`F(a, 1 − a; c; 1/2) = 2^{1−c} √π Γ(c) / (Γ((a + c)/2) Γ((c − a + 1)/2))`. -/
+/-- *Bailey's summation theorem* (DLMF 15.4.30): for $`c \notin \{0, -1, -2, \ldots\}`,
+$`F(a, 1 - a; c; 1/2) = \frac{2^{1-c} \sqrt{\pi}\, \Gamma(c)}{\Gamma((a + c)/2)\, \Gamma((c - a + 1)/2)}`.
+-/
 theorem ordinaryHypergeometric_self_one_sub_one_half {a c : ℂ} (hc : ∀ k : ℕ, c ≠ -k) :
     ₂F₁ a (1 - a) c (1 / 2) =
       2 ^ (1 - c) * √π * Gamma c / (Gamma ((a + c) / 2) * Gamma ((c - a + 1) / 2)) := by

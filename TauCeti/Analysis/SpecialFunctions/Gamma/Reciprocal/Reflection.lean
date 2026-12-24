@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection formula for the reciprocal Gamma function
 
-Euler's reflection formula `Γ(x) Γ(1 - x) = π / sin(πx)` (Mathlib's
-`Complex.Gamma_mul_Gamma_one_sub`) becomes, for the entire function `1/Γ`, an identity without
-exceptions: `Γ(x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π` for every complex `x`, both sides vanishing at the
-integers. With `x Γ(1 + x)⁻¹ = Γ(x)⁻¹` it gives `x Γ(1 + x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π`; dividing
-by `x` gives `Γ(1 + x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/(πx)` for `x ≠ 0`, the form in which the reflection
-formula enters series with reciprocal Gamma factors.
+Euler's reflection formula $`\Gamma(x) \Gamma(1 - x) = \pi / \sin(\pi x)` (Mathlib's
+{name}`Complex.Gamma_mul_Gamma_one_sub`) becomes, for the entire function $`1/\Gamma`, an identity
+without exceptions: $`\Gamma(x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi` for every complex $`x`,
+both sides vanishing at the integers. With $`x \Gamma(1 + x)^{-1} = \Gamma(x)^{-1}` it gives
+$`x \Gamma(1 + x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi`; dividing by $`x` gives
+$`\Gamma(1 + x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/(\pi x)` for $`x \ne 0`, the form in which the
+reflection formula enters series with reciprocal Gamma factors.
 
 ## Main results
 
-* `Complex.inv_Gamma_mul_inv_Gamma_one_sub`: `Γ(x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π` (DLMF 5.5.3).
-* `Real.abs_inv_Gamma_one_sub_le`: `|Γ(1 - x)⁻¹| ≤ Γ(x)` for `x > 0`.
-* `Int.inv_Gamma_one_half_sub`: `Γ(1/2 - k)⁻¹ = (-1)ᵏ Γ(1/2 + k) / π` for `k ∈ ℤ`.
-* `Complex.mul_inv_Gamma_one_add_mul_inv_Gamma_one_sub`:
-  `x Γ(1 + x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π`.
+* {forward}`Complex.inv_Gamma_mul_inv_Gamma_one_sub`:
+  $`\Gamma(x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi` (DLMF 5.5.3).
+* {forward}`Real.abs_inv_Gamma_one_sub_le`: $`|\Gamma(1 - x)^{-1}| \le \Gamma(x)` for $`x > 0`.
+* {forward}`Int.inv_Gamma_one_half_sub`: $`\Gamma(1/2 - k)^{-1} = (-1)^k \Gamma(1/2 + k) / \pi` for
+  $`k \in \mathbb{Z}`.
+* {forward}`Complex.mul_inv_Gamma_one_add_mul_inv_Gamma_one_sub`:
+  $`x \Gamma(1 + x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 5.5.3, <https://dlmf.nist.gov/5.5.E3>.
+* NIST _Digital Library of Mathematical Functions_, 5.5.3, {url}`https://dlmf.nist.gov/5.5.E3`.
 -/
 
 public section
@@ -37,14 +43,15 @@ open scoped Real
 namespace Complex
 
 /-- The reflection formula for the reciprocal Gamma function (DLMF 5.5.3):
-`Γ(x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π` for every complex `x`, including the integers, where both sides
-vanish. -/
+$`\Gamma(x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi` for every complex {lean}`x`, including the
+integers, where both sides vanish. -/
 theorem inv_Gamma_mul_inv_Gamma_one_sub (x : ℂ) :
     (Gamma x)⁻¹ * (Gamma (1 - x))⁻¹ = sin (π * x) / π := by
   rw [← mul_inv, Gamma_mul_Gamma_one_sub, inv_div]
 
-/-- The reflection formula with a shifted argument: `x Γ(1 + x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/π` for every
-complex `x`. Dividing by `x` gives `Γ(1 + x)⁻¹ Γ(1 - x)⁻¹ = sin(πx)/(πx)` for `x ≠ 0`. -/
+/-- The reflection formula with a shifted argument:
+$`x \Gamma(1 + x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/\pi` for every complex {lean}`x`. Dividing
+by {lean}`x` gives $`\Gamma(1 + x)^{-1} \Gamma(1 - x)^{-1} = \sin(\pi x)/(\pi x)` for $`x \ne 0`. -/
 theorem mul_inv_Gamma_one_add_mul_inv_Gamma_one_sub (x : ℂ) :
     x * ((Gamma (1 + x))⁻¹ * (Gamma (1 - x))⁻¹) = sin (π * x) / π := by
   rw [← mul_assoc, add_comm, ← one_div_Gamma_eq_self_mul_one_div_Gamma_add_one,
@@ -54,9 +61,9 @@ end Complex
 
 open Complex in
 /-- The reflection formula at all half-integers:
-`Γ(1/2 - k)⁻¹ = (-1)ᵏ Γ(1/2 + k) / π` for every integer `k`.
-The product form is B. Braams's `Gamma_half_add_mul_Gamma_half_sub` in
-`DLMF/Struve/AngerWeber/LommelSpecialValues.lean` of lean-DLMF (Apache-2.0). -/
+$`\Gamma(1/2 - k)^{-1} = (-1)^k \Gamma(1/2 + k) / \pi` for every integer {lean}`k`.
+The product form is B. Braams's lemma for the product $`\Gamma(1/2 + k) \Gamma(1/2 - k)` in
+lean-DLMF's file of Lommel special values for the Anger and Weber functions (Apache-2.0). -/
 theorem Int.inv_Gamma_one_half_sub (k : ℤ) :
     (Gamma (1 / 2 - k))⁻¹ = (-1 : ℂ) ^ k * Gamma (1 / 2 + k) / π := by
   have h := inv_Gamma_mul_inv_Gamma_one_sub (1 / 2 + k)
@@ -78,7 +85,7 @@ theorem Int.inv_Gamma_one_half_sub (k : ℤ) :
 
 namespace Real
 
-/-- For `x > 0`, the inverse of `Γ(1 - x)` is at most `Γ(x)` in absolute value. -/
+/-- For $`x > 0`, the inverse of $`\Gamma(1 - x)` is at most $`\Gamma(x)` in absolute value. -/
 theorem abs_inv_Gamma_one_sub_le {x : ℝ} (hx : 0 < x) : |(Gamma (1 - x))⁻¹| ≤ Gamma x := by
   have hΓ := Gamma_pos_of_pos hx
   by_cases h0 : Gamma (1 - x) = 0

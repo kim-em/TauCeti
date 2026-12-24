@@ -11,54 +11,63 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Calculus.Deriv.Mobius
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homographies of the singular points of Heun's equation
 
 Homographies reorder the singular points of Heun's equation and normalize three of them to
-`0, 1, ∞`, generally changing the fourth singular location. They carry solutions to solutions of
-another Heun equation, possibly after multiplication by a power. This file treats the
-generators (DLMF §31.2(v); Ronveaux Part A, §2.1):
+$`0, 1, \infty`, generally changing the fourth singular location. They carry solutions to solutions
+of another Heun equation, possibly after multiplication by a power. This file treats the generators
+(DLMF §31.2(v); Ronveaux Part A, §2.1):
 
-* `z ↦ z / a` (`TauCeti.heun_moebius_div`), for `a ≠ 0`: `w(z/a)` solves the equation with
-  `(a, q; α, β, γ, δ)` if `w` solves it with `(1/a, q/a; α, β, γ, ε)`, exchanging the `δ` and `ε`
-  slots at the nominal locations `1` and `a`;
-* `z ↦ 1 - z` (`TauCeti.heun_moebius_one_sub`): `w(1 - z)` solves it with `(a, q; α, β, γ, δ)` if
-  `w` solves it with `(1 - a, αβ - q; α, β, δ, γ)`;
-* `z ↦ z/(z - 1)` (`TauCeti.heun_moebius_div_sub_one`), which moves `∞` to `1`: for `a ≠ 1`, on an
-  open set `U` avoiding `0` and `a` on which `1 - z` lies in `Complex.slitPlane`,
-  `(1 - z) ^ (-α) w(z/(z - 1))` solves it with `(a, q; α, β, γ, δ)` if `w` solves it with
-  `(a/(a - 1), -(q - aαγ)/(a - 1); α, α + 1 - δ, γ, α + 1 - β)` on the image of `U`.
+* $`z \mapsto z / a` ({forward}`TauCeti.heun_moebius_div`), for $`a \ne 0`: $`w(z/a)` solves the
+  equation with $`(a, q; \alpha, \beta, \gamma, \delta)` if $`w` solves it with
+  $`(1/a, q/a; \alpha, \beta, \gamma, \varepsilon)`, exchanging the $`\delta` and $`\varepsilon`
+  slots at the nominal locations $`1` and $`a`;
+* $`z \mapsto 1 - z` ({forward}`TauCeti.heun_moebius_one_sub`): $`w(1 - z)` solves it with
+  $`(a, q; \alpha, \beta, \gamma, \delta)` if $`w` solves it with
+  $`(1 - a, \alpha\beta - q; \alpha, \beta, \delta, \gamma)`;
+* $`z \mapsto z/(z - 1)` ({forward}`TauCeti.heun_moebius_div_sub_one`), which moves $`\infty` to
+  $`1`: for $`a \ne 1`, on an open set $`U` avoiding $`0` and $`a` on which $`1 - z` lies in
+  {name}`Complex.slitPlane`, $`(1 - z)^{-\alpha} w(z/(z - 1))` solves it with
+  $`(a, q; \alpha, \beta, \gamma, \delta)` if $`w` solves it with
+  $`(a/(a - 1), -(q - a\alpha\gamma)/(a - 1); \alpha, \alpha + 1 - \delta, \gamma, \alpha + 1 - \beta)`
+  on the image of $`U`.
 
-The fifth parameter `ε` is unchanged by the last two maps (for the last one,
-`TauCeti.heunEps_moebius_div_sub_one`). The power is principal (`Complex.cpow`).
+The fifth parameter $`\varepsilon` is unchanged by the last two maps (for the last one,
+{forward}`TauCeti.heunEps_moebius_div_sub_one`). The power is principal ({name}`Complex.cpow`).
 
-Composing the generators gives the homographies that move `a` and `∞` to `0`, which carry the local
-solution at `0` to local solutions at `a` and at `∞` (DLMF 31.3.8–31.3.11):
+Composing the generators gives the homographies that move $`a` and $`\infty` to $`0`, which carry
+the local solution at $`0` to local solutions at $`a` and at $`\infty` (DLMF 31.3.8–31.3.11):
 
-* `z ↦ (a - z)/(a - 1)` (`TauCeti.heun_moebius_sub_div_sub_one`), for `a ≠ 1`: `w((a - z)/(a - 1))`
-  solves the equation with `(a, q; α, β, γ, δ)` if `w` solves it with
-  `(a/(a - 1), (aαβ - q)/(a - 1); α, β, ε, δ)`;
-* `z ↦ 1/z` (`TauCeti.heun_moebius_inv`), for `a ≠ 0`: on an open set in the slit plane avoiding
-  `1` and `a`, `z ^ (-α) w(1/z)` solves it with `(a, q; α, β, γ, δ)` if `w` solves it with
-  `(1/a, q/a - α(β - ε) - (α/a)(β - δ); α, α - γ + 1, α - β + 1, δ)`.
+* $`z \mapsto (a - z)/(a - 1)` ({forward}`TauCeti.heun_moebius_sub_div_sub_one`), for $`a \ne 1`:
+  $`w((a - z)/(a - 1))` solves the equation with $`(a, q; \alpha, \beta, \gamma, \delta)` if $`w`
+  solves it with $`(a/(a - 1), (a\alpha\beta - q)/(a - 1); \alpha, \beta, \varepsilon, \delta)`;
+* $`z \mapsto 1/z` ({forward}`TauCeti.heun_moebius_inv`), for $`a \ne 0`: on an open set in the slit
+  plane avoiding $`1` and $`a`, $`z^{-\alpha} w(1/z)` solves it with
+  $`(a, q; \alpha, \beta, \gamma, \delta)` if $`w` solves it with
+  $`(1/a, q/a - \alpha(\beta - \varepsilon) - (\alpha/a)(\beta - \delta); \alpha, \alpha - \gamma + 1, \alpha - \beta + 1, \delta)`.
 
 ## Main results
 
-* `TauCeti.heun_moebius_div`, `TauCeti.heun_moebius_one_sub`, `TauCeti.heun_moebius_div_sub_one`:
-  the three generating homographies.
-* `TauCeti.heun_moebius_sub_div_sub_one`, `TauCeti.heun_moebius_inv`: the homographies sending `a`
-  and `∞` to `0`.
+* {forward}`TauCeti.heun_moebius_div`, {forward}`TauCeti.heun_moebius_one_sub`,
+  {forward}`TauCeti.heun_moebius_div_sub_one`: the three generating homographies.
+* {forward}`TauCeti.heun_moebius_sub_div_sub_one`, {forward}`TauCeti.heun_moebius_inv`: the
+  homographies sending $`a` and $`\infty` to $`0`.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A,
   §2.1, (2.1.2)–(2.1.3), pp. 14–15.
-* *NIST Digital Library of Mathematical Functions*, §31.2(v) and 31.3.12–31.3.13.
+* _NIST Digital Library of Mathematical Functions_, §31.2(v) and 31.3.12–31.3.13.
 
-The transformation `z ↦ z/(z - 1)` follows `DLMF.Heun.heun_homography_mobius` in B. Braams'
-lean-DLMF (<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Heun/Basic/Equation.lean`,
-re-proved with Tau Ceti's second-order chain rule `AnalyticAt.hasDerivAt_deriv_mul_comp`.
+The transformation $`z \mapsto z/(z - 1)` follows the Möbius homography lemma of the Heun namespace
+in B. Braams' lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/Heun/Basic/Equation.lean, re-proved with Tau Ceti's second-order chain rule
+{name}`AnalyticAt.hasDerivAt_deriv_mul_comp`.
 -/
 
 public section
@@ -68,10 +77,12 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For `a ≠ 0`, a Heun solution with parameters `(a⁻¹, q/a, α, β, γ, ε)` on the image of
-`U` under `z ↦ z / a` pulls back to a solution with parameters `(a, q, α, β, γ, δ)` on
-`U`. The Fuchs relation fixes `ε = heunEps α β γ δ`; the scaling exchanges the poles
-carrying `δ` and `ε` (Ronveaux, *Heun’s Differential Equations*, Part A, §2.1). -/
+/-- For $`a \ne 0`, a Heun solution with parameters
+$`(a^{-1}, q/a, \alpha, \beta, \gamma, \varepsilon)` on the image of {lean}`U` under
+$`z \mapsto z / a` pulls back to a solution with parameters $`(a, q, \alpha, \beta, \gamma, \delta)`
+on {lean}`U`. The Fuchs relation fixes {forward_lean}`ε = heunEps α β γ δ`; the scaling exchanges
+the poles carrying {lean}`δ` and $`\varepsilon` (Ronveaux, _Heun’s Differential Equations_, Part A,
+§2.1). -/
 theorem heun_moebius_div {a q α β γ δ : ℂ} {w : ℂ → ℂ} {U : Set ℂ} (ha : a ≠ 0)
     (hw : IsHeunSolutionOn a⁻¹ (q / a) α β γ (heunEps α β γ δ) w
       ((fun z ↦ z / a) '' U)) :
@@ -102,9 +113,10 @@ theorem heun_moebius_div {a q α β γ δ : ℂ} {w : ℂ → ℂ} {U : Set ℂ}
     simp only [smul_eq_mul, ← div_eq_inv_mul]
     linear_combination (norm := field) (a ^ 2)⁻¹ * heq
 
-/-- **The homography `z ↦ 1 - z`** (DLMF 31.3.6; Ronveaux Part A, §2.1): if `w` solves Heun's
-equation with parameters `(1 - a, αβ - q; α, β, δ, γ)` on the image of `U` under `z ↦ 1 - z`,
-then `w(1 - z)` solves it with `(a, q; α, β, γ, δ)` on `U`. -/
+/-- *The homography $`z \mapsto 1 - z`* (DLMF 31.3.6; Ronveaux Part A, §2.1): if {lean}`w` solves
+Heun's equation with parameters $`(1 - a, \alpha\beta - q; \alpha, \beta, \delta, \gamma)` on the
+image of {lean}`U` under $`z \mapsto 1 - z`, then $`w(1 - z)` solves it with
+$`(a, q; \alpha, \beta, \gamma, \delta)` on {lean}`U`. -/
 theorem heun_moebius_one_sub {a q α β γ δ : ℂ} {U : Set ℂ} {w : ℂ → ℂ}
     (hw : IsHeunSolutionOn (1 - a) (α * β - q) α β δ γ w ((fun z ↦ 1 - z) '' U)) :
     IsHeunSolutionOn a q α β γ δ (fun z ↦ w (1 - z)) U := by
@@ -133,8 +145,8 @@ theorem heun_moebius_one_sub {a q α β γ δ : ℂ} {U : Set ℂ} {w : ℂ → 
     rw [hd, deriv.fun_neg, deriv_comp_const_sub, neg_neg]
     linear_combination heq
 
-/-- The fifth parameter of the equation of the homography `z ↦ z/(z - 1)`:
-`heunEps α (α + 1 - δ) γ (α + 1 - β) = ε`. -/
+/-- The fifth parameter of the equation of the homography $`z \mapsto z/(z - 1)`:
+{forward_lean}`heunEps α (α + 1 - δ) γ (α + 1 - β) = ε`. -/
 @[simp]
 theorem heunEps_moebius_div_sub_one (α β γ δ : ℂ) :
     heunEps α (α + 1 - δ) γ (α + 1 - β) = heunEps α β γ δ := by
@@ -151,11 +163,12 @@ private theorem analyticAt_div_sub_one {z : ℂ} (hz : z - 1 ≠ 0) :
     AnalyticAt ℂ (fun y ↦ y / (y - 1)) z :=
   analyticAt_id.div (analyticAt_id.sub analyticAt_const) hz
 
-/-- For `a ≠ 1`, the left side of Heun's equation with `(a, q; α, β, γ, δ)` for
-`(1 - z) ^ (-α) w(z/(z - 1))` at a point `z ∉ {0, a}` with `1 - z` in the slit plane, near whose
-image `w` is analytic, is
-`(1 - z) ^ (-α) ((z - 1) ^ 4)⁻¹` times the left side of the equation with
-`(a/(a - 1), -(q - aαγ)/(a - 1); α, α + 1 - δ, γ, α + 1 - β)` for `w` at `z/(z - 1)`. -/
+/-- For $`a \ne 1`, the left side of Heun's equation with $`(a, q; \alpha, \beta, \gamma, \delta)`
+for $`(1 - z)^{-\alpha} w(z/(z - 1))` at a point $`z \notin \{0, a\}` with $`1 - z` in the slit
+plane, near whose image {lean}`w` is analytic, is $`(1 - z)^{-\alpha} ((z - 1)^4)^{-1}` times the
+left side of the equation with
+$`(a/(a - 1), -(q - a\alpha\gamma)/(a - 1); \alpha, \alpha + 1 - \delta, \gamma, \alpha + 1 - \beta)`
+for {lean}`w` at $`z/(z - 1)`. -/
 private theorem heun_lhs_moebius_div_sub_one {a q α β γ δ z : ℂ} {w : ℂ → ℂ} (ha : a ≠ 1)
     (h₀ : z ≠ 0) (hza : z ≠ a) (hz : 1 - z ∈ slitPlane) (hw : AnalyticAt ℂ w (z / (z - 1))) :
     deriv (deriv fun z ↦ (1 - z) ^ (-α) * w (z / (z - 1))) z
@@ -211,11 +224,12 @@ private theorem heun_lhs_moebius_div_sub_one {a q α β γ δ z : ℂ} {w : ℂ 
   field_simp
   ring
 
-/-- **The homography `z ↦ z/(z - 1)`** (DLMF 31.3.13; Ronveaux Part A, (2.1.3)): for `a ≠ 1`, on
-an open set `U` avoiding `0` and `a` on which `1 - z` lies in the slit plane, if `w` solves Heun's
-equation with parameters `(a/(a - 1), -(q - aαγ)/(a - 1); α, α + 1 - δ, γ, α + 1 - β)` on the
-image of `U` under `z ↦ z/(z - 1)`, then `(1 - z) ^ (-α) w(z/(z - 1))` solves it with
-`(a, q; α, β, γ, δ)` on `U`. The power is principal. -/
+/-- *The homography $`z \mapsto z/(z - 1)`* (DLMF 31.3.13; Ronveaux Part A, (2.1.3)): for
+$`a \ne 1`, on an open set {lean}`U` avoiding $`0` and {lean}`a` on which $`1 - z` lies in the slit
+plane, if {lean}`w` solves Heun's equation with parameters
+$`(a/(a - 1), -(q - a\alpha\gamma)/(a - 1); \alpha, \alpha + 1 - \delta, \gamma, \alpha + 1 - \beta)`
+on the image of {lean}`U` under $`z \mapsto z/(z - 1)`, then $`(1 - z)^{-\alpha} w(z/(z - 1))`
+solves it with $`(a, q; \alpha, \beta, \gamma, \delta)` on {lean}`U`. The power is principal. -/
 theorem heun_moebius_div_sub_one {a q α β γ δ : ℂ} (ha : a ≠ 1) {U : Set ℂ} (hU : IsOpen U)
     (hUs : ∀ z ∈ U, z ≠ 0 ∧ z ≠ a) (hU' : ∀ z ∈ U, 1 - z ∈ slitPlane) {w : ℂ → ℂ}
     (hw : IsHeunSolutionOn (a / (a - 1)) (-(q - a * α * γ) / (a - 1)) α (α + 1 - δ) γ
@@ -243,11 +257,12 @@ theorem heun_moebius_div_sub_one {a q α β γ δ : ℂ} (ha : a ≠ 1) {U : Set
 
 /-! ### Composite homographies -/
 
-/-- **The homography `z ↦ (a - z)/(a - 1)`** (DLMF 31.3.8), which sends `a, 1, 0` to
-`0, 1, a/(a - 1)`: for `a ≠ 1`, if `w` solves Heun's equation with parameters
-`(a/(a - 1), (aαβ - q)/(a - 1); α, β, ε, δ)` on the image of `U`, then `w((a - z)/(a - 1))` solves
-it with `(a, q; α, β, γ, δ)` on `U`. It is the composite of `z ↦ 1 - z`, `z ↦ z/(1 - a)` and
-`z ↦ 1 - z`. -/
+/-- *The homography $`z \mapsto (a - z)/(a - 1)`* (DLMF 31.3.8), which sends $`a, 1, 0` to
+$`0, 1, a/(a - 1)`: for $`a \ne 1`, if {lean}`w` solves Heun's equation with parameters
+$`(a/(a - 1), (a\alpha\beta - q)/(a - 1); \alpha, \beta, \varepsilon, \delta)` on the image of
+{lean}`U`, then $`w((a - z)/(a - 1))` solves it with $`(a, q; \alpha, \beta, \gamma, \delta)` on
+{lean}`U`. It is the composite of $`z \mapsto 1 - z`, $`z \mapsto z/(1 - a)` and $`z \mapsto 1 - z`.
+-/
 theorem heun_moebius_sub_div_sub_one {a q α β γ δ : ℂ} (ha : a ≠ 1) {U : Set ℂ} {w : ℂ → ℂ}
     (hw : IsHeunSolutionOn (a / (a - 1)) ((a * α * β - q) / (a - 1)) α β (heunEps α β γ δ) δ w
       ((fun z ↦ (a - z) / (a - 1)) '' U)) :
@@ -271,13 +286,14 @@ theorem heun_moebius_sub_div_sub_one {a q α β γ δ : ℂ} (ha : a ≠ 1) {U :
     simpa only [hφ] using hw
   simpa only [hφ] using heun_moebius_one_sub (heun_moebius_div ha' (heun_moebius_one_sub hp))
 
-/-- **The homography `z ↦ 1/z`** (DLMF 31.3.10), which exchanges `0` and `∞`: for `a ≠ 0`, on an
-open set `U` in the slit plane avoiding `1` and `a`, if `w` solves Heun's equation with parameters
-`(1/a, q/a - α(β - ε) - (α/a)(β - δ); α, α - γ + 1, α - β + 1, δ)` on the image of `U` under
-`z ↦ z⁻¹`, then `z ^ (-α) w(z⁻¹)` solves it with `(a, q; α, β, γ, δ)` on `U`. The power is
-principal. The accessory parameter is the corrected one of the online DLMF; it is the negative of
-the value printed in 2010. The map is the composite of `z ↦ 1 - z`, `z ↦ z/(z - 1)` and
-`z ↦ 1 - z`. -/
+/-- *The homography $`z \mapsto 1/z`* (DLMF 31.3.10), which exchanges $`0` and $`\infty`: for
+$`a \ne 0`, on an open set {lean}`U` in the slit plane avoiding $`1` and {lean}`a`, if {lean}`w`
+solves Heun's equation with parameters
+$`(1/a, q/a - \alpha(\beta - \varepsilon) - (\alpha/a)(\beta - \delta); \alpha, \alpha - \gamma + 1, \alpha - \beta + 1, \delta)`
+on the image of {lean}`U` under $`z \mapsto z^{-1}`, then $`z^{-\alpha} w(z^{-1})` solves it with
+$`(a, q; \alpha, \beta, \gamma, \delta)` on {lean}`U`. The power is principal. The accessory
+parameter is the corrected one of the online DLMF; it is the negative of the value printed in 2010.
+The map is the composite of $`z \mapsto 1 - z`, $`z \mapsto z/(z - 1)` and $`z \mapsto 1 - z`. -/
 theorem heun_moebius_inv {a q α β γ δ : ℂ} (ha : a ≠ 0) {U : Set ℂ} (hU : IsOpen U)
     (h₁ : 1 ∉ U) (ha' : a ∉ U) (hU' : U ⊆ slitPlane) {w : ℂ → ℂ}
     (hw : IsHeunSolutionOn a⁻¹ (q / a - α * (β - heunEps α β γ δ) - α / a * (β - δ)) α

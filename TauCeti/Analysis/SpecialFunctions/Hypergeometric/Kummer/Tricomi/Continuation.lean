@@ -9,39 +9,45 @@ public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Tricomi.Ba
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Parameters
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation of Tricomi's function across the sheets of the logarithm
 
-Tricomi's function on the logarithmic plane, `Complex.kummerULog a b w = U(a, b, e^w)`, is entire
-in `w`; the principal branch `Complex.kummerU` is its restriction to `-π < Im w ≤ π`. Moving `w`
-by `2πi m` gives the analytic continuation of `U` to the other sheets (DLMF 13.2.12): for
-`b ∉ ℤ`, every integer `m` and every complex `w`,
+Tricomi's function on the logarithmic plane, {name}`Complex.kummerULog`, with
+$`\operatorname{kummerULog}(a, b, w) = U(a, b, e^w)`, is entire in $`w`; the principal branch
+{name}`Complex.kummerU` is its restriction to $`-\pi < \operatorname{Im} w \le \pi`. Moving $`w` by
+$`2\pi i m` gives the analytic continuation of $`U` to the other sheets (DLMF 13.2.12): for
+$`b \notin \mathbb{Z}`, every integer $`m` and every complex $`w`,
 
-`U(a, b, e^{w + 2πim}) = (2πi e^{-πibm} sin(πbm) / (Γ(1 + a - b) sin πb)) 𝐌(a, b, e^w)
-  + e^{-2πibm} U(a, b, e^w)`,
+$`U(a, b, e^{w + 2\pi i m}) = \frac{2\pi i e^{-\pi i b m} \sin(\pi b m)}{\Gamma(1 + a - b) \sin(\pi b)} \mathbf{M}(a, b, e^w) + e^{-2\pi i b m} U(a, b, e^w)`,
 
-and at an integer `b = n` the coefficient of `𝐌` becomes its limit `2πi m (-1)ⁿ / Γ(1 + a - n)`,
-while `e^{-2πinm} = 1`.
+and at an integer $`b = n` the coefficient of $`\mathbf{M}` becomes its limit
+$`2\pi i m (-1)^n / \Gamma(1 + a - n)`, while $`e^{-2\pi i n m} = 1`.
 
-Both rest on the behaviour of the bracket `F` of `Complex.kummerUBracket` under `w ↦ w + 2πim`:
-`𝐌(a, b, e^w)` is `2πi`-periodic in `w` and `e^{(1 - b) w}` gains the factor `e^{-2πibm}`, so
-`F(a, b, w + 2πim) = e^{-2πibm} F(a, b, w) + (1 - e^{-2πibm}) 𝐌(a, b, e^w) / Γ(a - b + 1)` for all
-parameters. At integer `b` the derivative prescription of `Complex.kummerULog` then gives the
-integer case, since `F(a, n, w) = 0`.
+Both rest on the behaviour of the bracket $`F` of {name}`Complex.kummerUBracket` under
+$`w \mapsto w + 2\pi i m`: $`\mathbf{M}(a, b, e^w)` is $`2\pi i`-periodic in $`w` and
+$`e^{(1 - b) w}` gains the factor $`e^{-2\pi i b m}`, so
+$`F(a, b, w + 2\pi i m) = e^{-2\pi i b m} F(a, b, w) + (1 - e^{-2\pi i b m}) \mathbf{M}(a, b, e^w) / \Gamma(a - b + 1)`
+for all parameters. At integer $`b` the derivative prescription of {name}`Complex.kummerULog` then
+gives the integer case, since $`F(a, n, w) = 0`.
 
 ## Main results
 
-* `Complex.kummerULog_add_two_pi_mul_I` — DLMF 13.2.12 for `b ∉ ℤ`.
-* `Complex.kummerULog_intCast_add_two_pi_mul_I` — DLMF 13.2.12 at integer `b`.
+* {forward}`Complex.kummerULog_add_two_pi_mul_I` — DLMF 13.2.12 for $`b \notin \mathbb{Z}`.
+* {forward}`Complex.kummerULog_intCast_add_two_pi_mul_I` — DLMF 13.2.12 at integer $`b`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.2.12, <https://dlmf.nist.gov/13.2.E12>.
+* NIST Digital Library of Mathematical Functions, 13.2.12, {url}`https://dlmf.nist.gov/13.2.E12`.
 
-The noninteger case follows `kummerU_analytic_continuation` and `one_sub_exp_neg_two_mul_I` in
-`DLMF/Confluent/BasicProperties/IntegerParametersAndLimits.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), adapted to the bracket form of `Complex.kummerULog`.
+The noninteger case follows the source's analytic-continuation theorem for $`U` and its auxiliary
+lemma on $`1 - e^{-2\pi i x}` in the file
+DLMF/Confluent/BasicProperties/IntegerParametersAndLimits.lean of B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), adapted to the bracket form of
+{name}`Complex.kummerULog`.
 -/
 
 public section
@@ -52,8 +58,10 @@ open scoped Real
 
 namespace Complex
 
-/-- **Tricomi's bracket on the other sheets**: for all complex `a`, `b`, `w` and every integer `m`,
-`F(a, b, w + 2πim) = e^{-2πibm} F(a, b, w) + (1 - e^{-2πibm}) 𝐌(a, b, e^w) / Γ(a - b + 1)`. -/
+/-- *Tricomi's bracket on the other sheets*: for all complex {lean}`a`, {lean}`b`, {lean}`w` and
+every integer {lean}`m`,
+$`F(a, b, w + 2\pi i m) = e^{-2\pi i b m} F(a, b, w) + (1 - e^{-2\pi i b m}) \mathbf{M}(a, b, e^w) / \Gamma(a - b + 1)`.
+-/
 private theorem kummerUBracket_add_two_pi_mul_I (a b w : ℂ) (m : ℤ) :
     kummerUBracket a b (w + 2 * π * I * m) =
       exp (-(2 * π * I * b * m)) * kummerUBracket a b w +
@@ -72,9 +80,10 @@ private theorem kummerUBracket_add_two_pi_mul_I (a b w : ℂ) (m : ℤ) :
   rw [kummerUBracket_def, kummerUBracket_def, h₁, h₂]
   ring
 
-/-- **DLMF 13.2.12** for `b ∉ ℤ`: for every complex `a` and `w` and every integer `m`,
-`U(a, b, e^{w + 2πim}) = (2πi e^{-πibm} sin(πbm) / (Γ(1 + a - b) sin πb)) 𝐌(a, b, e^w)
-  + e^{-2πibm} U(a, b, e^w)`, with `1 / Γ` read as `0` at the poles of `Γ`. -/
+/-- *DLMF 13.2.12* for $`b \notin \mathbb{Z}`: for every complex {lean}`a` and {lean}`w` and every
+integer {lean}`m`,
+$`U(a, b, e^{w + 2\pi i m}) = \frac{2\pi i e^{-\pi i b m} \sin(\pi b m)}{\Gamma(1 + a - b) \sin(\pi b)} \mathbf{M}(a, b, e^w) + e^{-2\pi i b m} U(a, b, e^w)`,
+with $`1 / \Gamma` read as $`0` at the poles of $`\Gamma`. -/
 theorem kummerULog_add_two_pi_mul_I (a : ℂ) {b : ℂ} (hb : ∀ n : ℤ, b ≠ n) (w : ℂ) (m : ℤ) :
     kummerULog a b (w + 2 * π * I * m) =
       2 * π * I * exp (-(π * I * b * m)) * sin (π * b * m) /
@@ -95,9 +104,10 @@ theorem kummerULog_add_two_pi_mul_I (a : ℂ) {b : ℂ} (hb : ∀ n : ℤ, b ≠
   field_simp
   ring
 
-/-- **DLMF 13.2.12** at integer `b = n`: for every complex `a` and `w` and every integer `m`,
-`U(a, n, e^{w + 2πim}) = 2πi m (-1)ⁿ Γ(1 + a - n)⁻¹ 𝐌(a, n, e^w) + U(a, n, e^w)`. The coefficient of
-`𝐌` is the limit of the noninteger coefficient as `b → n`. -/
+/-- *DLMF 13.2.12* at integer $`b = n`: for every complex {lean}`a` and {lean}`w` and every integer
+{lean}`m`,
+$`U(a, n, e^{w + 2\pi i m}) = 2\pi i m (-1)^n \Gamma(1 + a - n)^{-1} \mathbf{M}(a, n, e^w) + U(a, n, e^w)`.
+The coefficient of $`\mathbf{M}` is the limit of the noninteger coefficient as $`b \to n`. -/
 theorem kummerULog_intCast_add_two_pi_mul_I (a : ℂ) (n : ℤ) (w : ℂ) (m : ℤ) :
     kummerULog a n (w + 2 * π * I * m) =
       2 * π * I * m * (-1) ^ n * (Gamma (1 + a - n))⁻¹ * regularizedHGFun {a} {(n : ℂ)} (exp w) +

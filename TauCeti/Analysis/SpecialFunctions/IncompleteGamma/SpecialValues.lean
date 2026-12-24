@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Lower
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Upper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special values of the complex incomplete Gamma functions
 
-At a positive integer parameter `n + 1` the incomplete Gamma functions are elementary: with the
-truncated exponential series `e_n(z) = ∑_{k=0}^n zᵏ / k!` (DLMF 8.4.11), for every complex `z`,
+At a positive integer parameter $`n + 1` the incomplete Gamma functions are elementary: with the
+truncated exponential series $`e_n(z) = \sum_{k=0}^n z^k / k!` (DLMF 8.4.11), for every complex
+$`z`,
 
-* `γ(n + 1, z) = n! (1 − e^{−z} e_n(z))` (DLMF 8.4.7),
-* `Γ(n + 1, z) = n! e^{−z} e_n(z)` (DLMF 8.4.8),
-* `P(n + 1, z) = 1 − e^{−z} e_n(z)` (DLMF 8.4.9),
-* `Q(n + 1, z) = e^{−z} e_n(z)` (DLMF 8.4.10).
+* $`\gamma(n + 1, z) = n! (1 - e^{-z} e_n(z))` (DLMF 8.4.7),
+* $`\Gamma(n + 1, z) = n! e^{-z} e_n(z)` (DLMF 8.4.8),
+* $`P(n + 1, z) = 1 - e^{-z} e_n(z)` (DLMF 8.4.9),
+* $`Q(n + 1, z) = e^{-z} e_n(z)` (DLMF 8.4.10).
 
-The case `n = 0` of the upper function, `Γ(1, z) = e^{−z}` (DLMF 8.4.5), is
-`Complex.upperIncompleteGamma_one_left`.
+The case $`n = 0` of the upper function, $`\Gamma(1, z) = e^{-z}` (DLMF 8.4.5), is
+{name}`Complex.upperIncompleteGamma_one_left`.
 
 ## Main results
 
-* `Complex.regularizedGamma_natCast_add_one`, `Complex.regularizedGammaQ_natCast_add_one`,
-  `Complex.lowerIncompleteGamma_natCast_add_one`: DLMF 8.4.9, 8.4.10 and 8.4.7;
-* `Complex.upperIncompleteGamma_natCast_add_one`: DLMF 8.4.8;
-* `Complex.upperIncompleteGamma_three_left`: `Γ(3, z) = (z² + 2z + 2) e^{−z}`;
-* `Complex.upperIncompleteGamma_natCast_add_one_zero_right`: `Γ(n + 1, 0) = n!`.
+* {forward}`Complex.regularizedGamma_natCast_add_one`,
+  {forward}`Complex.regularizedGammaQ_natCast_add_one`,
+  {forward}`Complex.lowerIncompleteGamma_natCast_add_one`: DLMF 8.4.9, 8.4.10 and 8.4.7;
+* {forward}`Complex.upperIncompleteGamma_natCast_add_one`: DLMF 8.4.8;
+* {forward}`Complex.upperIncompleteGamma_three_left`: $`\Gamma(3, z) = (z^2 + 2z + 2) e^{-z}`;
+* {forward}`Complex.upperIncompleteGamma_natCast_add_one_zero_right`: $`\Gamma(n + 1, 0) = n!`.
 
 ## Implementation notes
 
-The formulas hold for every `z`, including the branch cut and `z = 0`, so no hypothesis on `z`
+The formulas hold for every $`z`, including the branch cut and $`z = 0`, so no hypothesis on $`z`
 is needed. To evaluate an incomplete Gamma function at a positive integer parameter, write the
-parameter as `(n : ℂ) + 1` and rewrite with the theorem for that function: the result is
-expressed through the finite exponential sum `e^{−z} ∑_{k=0}^n zᵏ / k!`, which
-`norm_num [Finset.sum_range_succ]` expands for a concrete `n`, as in
-`Complex.upperIncompleteGamma_three_left`.
+parameter as $`(n : \mathbb{C}) + 1` and rewrite with the theorem for that function: the result is
+expressed through the finite exponential sum $`e^{-z} \sum_{k=0}^n z^k / k!`, which
+{tactic}`norm_num [Finset.sum_range_succ]` expands for a concrete $`n`, as in
+{forward}`Complex.upperIncompleteGamma_three_left`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.4, <https://dlmf.nist.gov/8.4>.
+* NIST Digital Library of Mathematical Functions, §8.4, {url}`https://dlmf.nist.gov/8.4`.
 -/
 
 public section
@@ -53,7 +58,7 @@ open scoped Nat
 
 namespace Complex
 
-/-- **DLMF 8.4.9**: `P(n + 1, z) = 1 − e^{−z} ∑_{k=0}^n zᵏ / k!` for every `z`. -/
+/-- *DLMF 8.4.9*: $`P(n + 1, z) = 1 - e^{-z} \sum_{k=0}^n z^k / k!` for every {lean}`z`. -/
 theorem regularizedGamma_natCast_add_one (n : ℕ) (z : ℂ) :
     regularizedGamma (n + 1) z = 1 - cexp (-z) * ∑ k ∈ range (n + 1), z ^ k / k ! := by
   induction n with
@@ -65,26 +70,27 @@ theorem regularizedGamma_natCast_add_one (n : ℕ) (z : ℂ) :
     rw [sum_range_succ, mul_add, ← sub_sub, ← ih, h, Nat.cast_add_one n]
     ring
 
-/-- **DLMF 8.4.10**: `Q(n + 1, z) = e^{−z} ∑_{k=0}^n zᵏ / k!` for every `z`. -/
+/-- *DLMF 8.4.10*: $`Q(n + 1, z) = e^{-z} \sum_{k=0}^n z^k / k!` for every {lean}`z`. -/
 theorem regularizedGammaQ_natCast_add_one (n : ℕ) (z : ℂ) :
     regularizedGammaQ (n + 1) z = cexp (-z) * ∑ k ∈ range (n + 1), z ^ k / k ! := by
   rw [regularizedGammaQ_def, regularizedGamma_natCast_add_one, sub_sub_cancel]
 
-/-- **DLMF 8.4.7**: `γ(n + 1, z) = n! (1 − e^{−z} ∑_{k=0}^n zᵏ / k!)` for every `z`. -/
+/-- *DLMF 8.4.7*: $`\gamma(n + 1, z) = n! (1 - e^{-z} \sum_{k=0}^n z^k / k!)` for every {lean}`z`.
+-/
 theorem lowerIncompleteGamma_natCast_add_one (n : ℕ) (z : ℂ) :
     lowerIncompleteGamma (n + 1) z =
       n ! * (1 - cexp (-z) * ∑ k ∈ range (n + 1), z ^ k / k !) := by
   rw [lowerIncompleteGamma_def, regularizedGamma_natCast_add_one, Gamma_nat_eq_factorial]
 
-/-- `Γ(n + 1, 0) = n!`. -/
+/-- $`\Gamma(n + 1, 0) = n!`. -/
 @[simp]
 theorem upperIncompleteGamma_natCast_add_one_zero_right (n : ℕ) :
     upperIncompleteGamma (n + 1) 0 = n ! := by
   rw [upperIncompleteGamma_zero_right (by simp only [add_re, natCast_re, one_re]; positivity),
     Gamma_nat_eq_factorial]
 
-/-- **DLMF 8.4.8**: `Γ(n + 1, z) = n! e^{−z} ∑_{k=0}^n zᵏ / k!` for every `z`, including the
-branch cut. -/
+/-- *DLMF 8.4.8*: $`\Gamma(n + 1, z) = n! e^{-z} \sum_{k=0}^n z^k / k!` for every {lean}`z`,
+including the branch cut. -/
 theorem upperIncompleteGamma_natCast_add_one (n : ℕ) (z : ℂ) :
     upperIncompleteGamma (n + 1) z = n ! * cexp (-z) * ∑ k ∈ range (n + 1), z ^ k / k ! := by
   have hint (m : ℕ) : IntegrableOn (fun t : ℝ => (t : ℂ) ^ m * cexp (-(t : ℂ))) (Ioi 0) := by
@@ -111,7 +117,7 @@ theorem upperIncompleteGamma_natCast_add_one (n : ℕ) (z : ℂ) :
   push_cast
   field_simp
 
-/-- `Γ(3, z) = (z² + 2z + 2) e^{−z}` for every `z`. -/
+/-- $`\Gamma(3, z) = (z^2 + 2z + 2) e^{-z}` for every {lean}`z`. -/
 theorem upperIncompleteGamma_three_left (z : ℂ) :
     upperIncompleteGamma 3 z = (z ^ 2 + 2 * z + 2) * cexp (-z) := by
   have h := upperIncompleteGamma_natCast_add_one 2 z

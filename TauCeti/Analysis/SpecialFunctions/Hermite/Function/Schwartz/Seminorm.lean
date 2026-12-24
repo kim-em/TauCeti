@@ -12,44 +12,52 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.MemLp
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial growth of the Schwartz seminorms of the Hermite functions
 
-Every Schwartz seminorm of the Hermite function `ψₙ` (`TauCeti.hermiteSchwartzMap n`) grows at
-most polynomially in `n`. This is the estimate that makes Hermite expansions of Schwartz
-functions converge in the Schwartz topology: the Hermite coefficients of a Schwartz function
-decay faster than every power of `n`.
+Every Schwartz seminorm of the Hermite function $`\psi_n`
+({forward_lean}`TauCeti.hermiteSchwartzMap n`) grows at most polynomially in $`n`. This is the
+estimate that makes Hermite expansions of Schwartz functions converge in the Schwartz topology: the
+Hermite coefficients of a Schwartz function decay faster than every power of $`n`.
 
 The proof has two steps.
 
-* A uniform bound `ψₙ(x)² ≤ 2(n + 1)`. Integrating `(ψₙ²)' = 2ψₙψₙ'` from `-∞` gives
-  `ψₙ(x)² ≤ ∫ ψₙ² + ∫ ψₙ'²`; the first integral is `1` by orthonormality, and the derivative
-  ladder relation `ψₙ' = √(n/2) ψₙ₋₁ - √((n+1)/2) ψₙ₊₁` bounds the second by `2n + 1`.
-* The seminorm `sup |x|ᵏ |ψₙ⁽ᵐ⁾(x)|` is the sup norm of `Xᵏ Dᵐ ψₙ`, with `X` multiplication by
-  `x` and `D` the derivative on `𝓢(ℝ, ℝ)`. Each of `X` and `D` sends `ψₙ` to a combination of
-  `ψₙ₊₁` and `ψₙ₋₁` with coefficients at most `1 + n` (the ladder relations
-  `TauCeti.mul_hermiteSchwartzMap` and `TauCeti.deriv_hermiteSchwartzMap`), so each factor raises
-  the polynomial degree of the sup-norm bound by one.
+* A uniform bound $`\psi_n(x)^2 \le 2(n + 1)`. Integrating $`(\psi_n^2)' = 2\psi_n\psi_n'` from
+  $`-\infty` gives $`\psi_n(x)^2 \le \int \psi_n^2 + \int \psi_n'^2`; the first integral is $`1` by
+  orthonormality, and the derivative ladder relation
+  $`\psi_n' = \sqrt{n/2}\, \psi_{n-1} - \sqrt{(n+1)/2}\, \psi_{n+1}` bounds the second by $`2n + 1`.
+* The seminorm $`\sup |x|^k |\psi_n^{(m)}(x)|` is the sup norm of $`X^k D^m \psi_n`, with $`X`
+  multiplication by $`x` and $`D` the derivative on $`\mathcal{S}(\mathbb{R}, \mathbb{R})`. Each of
+  $`X` and $`D` sends $`\psi_n` to a combination of $`\psi_{n+1}` and $`\psi_{n-1}` with
+  coefficients at most $`1 + n` (the ladder relations {name}`TauCeti.mul_hermiteSchwartzMap` and
+  {name}`TauCeti.deriv_hermiteSchwartzMap`), so each factor raises the polynomial degree of the
+  sup-norm bound by one.
 
 ## Main statements
 
-* `TauCeti.hermiteFunction_sq_le`: `ψₙ(x)² ≤ 2(n + 1)`.
-* `TauCeti.exists_seminorm_hermiteSchwartzMap_le`: for all `k m`, there are `C` and `N` with
-  `SchwartzMap.seminorm ℝ k m ψₙ ≤ C (1 + n)ᴺ` for every `n`.
-* `TauCeti.exists_hermiteSchwartzMap_le_of_continuous`: the same for every continuous seminorm
-  on `𝓢(ℝ, ℝ)`.
+* {forward}`TauCeti.hermiteFunction_sq_le`: $`\psi_n(x)^2 \le 2(n + 1)`.
+* {forward}`TauCeti.exists_seminorm_hermiteSchwartzMap_le`: for all $`k` and $`m`, there are $`C`
+  and $`N` with
+  {forward_lean (ns := TauCeti)}`SchwartzMap.seminorm ℝ k m (hermiteSchwartzMap n) ≤ C * (1 + n) ^ N`
+  for every $`n`.
+* {forward}`TauCeti.exists_hermiteSchwartzMap_le_of_continuous`: the same for every continuous
+  seminorm on $`\mathcal{S}(\mathbb{R}, \mathbb{R})`.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I*, §V.3 (the Hermite expansion of
-  `𝓢(ℝ)`).
-* The two-step argument (a uniform bound from integrating `(ψₙ²)'`, then the ladder relations)
-  follows `hermiteFunction_sup_bound` and `hermiteFunction_seminorm_bound` in
-  `SchwartzNuclear/HermiteFunctions.lean` of M. R. Douglas's GaussianField library
-  (https://github.com/mrdouglasny/gaussian-field, Apache 2.0), which the Riemann-Masullo
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I_, §V.3 (the Hermite expansion of
+  $`\mathcal{S}(\mathbb{R})`).
+* The two-step argument (a uniform bound from integrating $`(\psi_n^2)'`, then the ladder relations)
+  follows the library's uniform sup bound for Hermite functions and its seminorm bound for Hermite
+  functions in the file SchwartzNuclear/HermiteFunctions.lean of M. R. Douglas's GaussianField
+  library (https://github.com/mrdouglasny/gaussian-field, Apache 2.0), which the Riemann-Masullo
   formalization (https://github.com/mccorvie/riemann-masullo) vendors and uses. No code is copied;
-  here the induction runs over products of the position and derivative operators on `𝓢(ℝ, ℝ)`.
+  here the induction runs over products of the position and derivative operators on
+  $`\mathcal{S}(\mathbb{R}, \mathbb{R})`.
 -/
 
 public section
@@ -61,7 +69,7 @@ open scoped SchwartzMap
 
 /-! ## A uniform bound -/
 
-/-- The `L²` mass of `ψₙ'` is at most `2n + 1`, from the derivative ladder relation. -/
+/-- The $`L^2` mass of $`\psi_n'` is at most $`2n + 1`, from the derivative ladder relation. -/
 private theorem integral_deriv_hermiteFunction_sq_le (n : ℕ) :
     ∫ x, deriv (hermiteFunction n) x ^ 2 ≤ 2 * n + 1 := by
   set a := Real.sqrt ((n : ℝ) / 2)
@@ -88,10 +96,10 @@ private theorem integral_deriv_hermiteFunction_sq_le (n : ℕ) :
         rw [Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
         ring
 
-/-- **Uniform bound on the Hermite functions.** `ψₙ(x)² ≤ 2(n + 1)` for every `x`.
+/-- *Uniform bound on the Hermite functions.* $`\psi_n(x)^2 \le 2(n + 1)` for every {lean}`x`.
 
-Integrating `(ψₙ²)' = 2ψₙψₙ'` over `(-∞, x]` and using `2uv ≤ u² + v²` gives
-`ψₙ(x)² ≤ ‖ψₙ‖₂² + ‖ψₙ'‖₂² ≤ 1 + (2n + 1)`. -/
+Integrating $`(\psi_n^2)' = 2\psi_n\psi_n'` over $`(-\infty, x]` and using $`2uv \le u^2 + v^2`
+gives $`\psi_n(x)^2 \le \|\psi_n\|_2^2 + \|\psi_n'\|_2^2 \le 1 + (2n + 1)`. -/
 theorem hermiteFunction_sq_le (n : ℕ) (x : ℝ) : hermiteFunction n x ^ 2 ≤ 2 * (n + 1) := by
   set f := hermiteFunction n
   set f' := deriv f
@@ -132,18 +140,20 @@ theorem hermiteFunction_sq_le (n : ℕ) (x : ℝ) : hermiteFunction n x ^ 2 ≤ 
         exact add_le_add_right (integral_deriv_hermiteFunction_sq_le n) 1
     _ = 2 * (n + 1) := by ring
 
-/-- **Uniform bound on the Hermite functions.** `|ψₙ(x)| ≤ √(2(n + 1))` for every `x`. -/
+/-- *Uniform bound on the Hermite functions.* $`|\psi_n(x)| \le \sqrt{2(n + 1)}` for every
+{lean}`x`. -/
 theorem abs_hermiteFunction_le (n : ℕ) (x : ℝ) :
     |hermiteFunction n x| ≤ Real.sqrt (2 * (n + 1)) :=
   Real.abs_le_sqrt (hermiteFunction_sq_le n x)
 
 /-! ## The ladder bootstrap -/
 
-/-- `T` grows polynomially in sup norm along the Hermite functions. -/
+/-- {lean}`T` grows polynomially in sup norm along the Hermite functions. -/
 private def PolyBoundedOnHermite (T : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ)) : Prop :=
   ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧ ∀ (n : ℕ) (x : ℝ), |T (hermiteSchwartzMap n) x| ≤ C * (1 + n) ^ N
 
-/-- Multiplication by the coordinate, as a continuous linear map on `𝓢(ℝ, ℝ)`. -/
+/-- Multiplication by the coordinate, as a continuous linear map on
+$`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 private noncomputable abbrev positionCLM : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ) :=
   SchwartzMap.smulLeftCLM ℝ (fun x : ℝ => x)
 
@@ -153,8 +163,9 @@ private theorem polyBoundedOnHermite_one : PolyBoundedOnHermite 1 := by
   refine (abs_hermiteFunction_le n x).trans (Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩)
   nlinarith
 
-/-- A ladder-type map `L`, sending `ψₙ` to `aₙ ψₙ₊₁ + bₙ ψₙ₋₁` with `|aₙ|, |bₙ| ≤ 1 + n`, raises the
-polynomial degree of a sup-norm bound along the Hermite functions by one. -/
+/-- A ladder-type map {lean}`L`, sending $`\psi_n` to $`a_n \psi_{n+1} + b_n \psi_{n-1}` with
+$`|a_n|, |b_n| \le 1 + n`, raises the polynomial degree of a sup-norm bound along the Hermite
+functions by one. -/
 private theorem PolyBoundedOnHermite.mul {T L : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ)} (a b : ℕ → ℝ)
     (ha : ∀ n : ℕ, |a n| ≤ 1 + n) (hb : ∀ n : ℕ, |b n| ≤ 1 + n)
     (hL : ∀ n, L (hermiteSchwartzMap n) =
@@ -216,9 +227,9 @@ private theorem polyBoundedOnHermite_position_pow_mul_deriv_pow (k m : ℕ) :
 
 /-! ## Schwartz seminorms -/
 
-/-- **Polynomial growth of the Schwartz seminorms of the Hermite functions.** For each Schwartz
-seminorm `p_{k,m}(f) = sup_x |x|ᵏ |f⁽ᵐ⁾(x)|` there are `C` and `N` with
-`p_{k,m}(ψₙ) ≤ C (1 + n)ᴺ` for every `n`. -/
+/-- *Polynomial growth of the Schwartz seminorms of the Hermite functions.* For each Schwartz
+seminorm $`p_{k,m}(f) = \sup_x |x|^k |f^{(m)}(x)|` there are $`C` and $`N` with
+$`p_{k,m}(\psi_n) \le C (1 + n)^N` for every $`n`. -/
 theorem exists_seminorm_hermiteSchwartzMap_le (k m : ℕ) :
     ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧
       ∀ n : ℕ, SchwartzMap.seminorm ℝ k m (hermiteSchwartzMap n) ≤ C * (1 + n) ^ N := by
@@ -230,11 +241,11 @@ theorem exists_seminorm_hermiteSchwartzMap_le (k m : ℕ) :
     SchwartzMap.coe_derivCLM_pow, smul_eq_mul, abs_mul, abs_pow] at hx
   simpa [Real.norm_eq_abs] using hx
 
-/-- **Polynomial growth of every continuous seminorm along the Hermite functions.** For every
-continuous seminorm `p` on `𝓢(ℝ, ℝ)` there are `C` and `N` with `p(ψₙ) ≤ C (1 + n)ᴺ` for every
-`n`. A continuous seminorm is dominated by finitely many of the seminorms `p_{k,m}`
-(`Seminorm.bound_of_continuous`), each of which grows polynomially by
-`TauCeti.exists_seminorm_hermiteSchwartzMap_le`. -/
+/-- *Polynomial growth of every continuous seminorm along the Hermite functions.* For every
+continuous seminorm {lean}`p` on $`\mathcal{S}(\mathbb{R}, \mathbb{R})` there are $`C` and $`N` with
+$`p(\psi_n) \le C (1 + n)^N` for every $`n`. A continuous seminorm is dominated by finitely many of
+the seminorms $`p_{k,m}` ({name}`Seminorm.bound_of_continuous`), each of which grows polynomially by
+{name}`TauCeti.exists_seminorm_hermiteSchwartzMap_le`. -/
 theorem exists_hermiteSchwartzMap_le_of_continuous (p : Seminorm ℝ 𝓢(ℝ, ℝ))
     (hp : Continuous p) :
     ∃ C : ℝ, ∃ N : ℕ, 0 ≤ C ∧ ∀ n : ℕ, p (hermiteSchwartzMap n) ≤ C * (1 + n) ^ N := by

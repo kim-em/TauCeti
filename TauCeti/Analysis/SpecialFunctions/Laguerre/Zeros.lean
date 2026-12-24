@@ -11,10 +11,12 @@ public import TauCeti.RingTheory.Polynomial.Laguerre.Basic
 import TauCeti.Analysis.OrthogonalPolynomials.Laguerre
 import TauCeti.Analysis.OrthogonalPolynomials.Zeros
 
+set_option doc.verso true
+
 /-!
 # Zeros of the generalized Laguerre polynomials
 
-The zeros of `Lₙ^{(α)}` for `α > -1` give distinct, positive Gauss–Laguerre nodes.
+The zeros of $`L_n^{(\alpha)}` for $`\alpha > -1` give distinct, positive Gauss–Laguerre nodes.
 The Laguerre measure is concentrated on the positive half-line, so the general
 separation theorem puts a positive point to the left of each root.
 
@@ -27,8 +29,8 @@ open TauCeti.OrthogonalPolynomials
 
 namespace Polynomial
 
-/-- For `α > -1`, the generalized Laguerre polynomial `Lₙ^{(α)}` has `n` simple real roots,
-all strictly positive. -/
+/-- For $`\alpha > -1`, the generalized Laguerre polynomial $`L_n^{(\alpha)}` has {lean}`n` simple
+real roots, all strictly positive. -/
 theorem roots_laguerre {α : ℝ} (hα : -1 < α) (n : ℕ) :
     (laguerre α n).roots.Nodup ∧ (laguerre α n).roots.card = n ∧
       ∀ x ∈ (laguerre α n).roots, x ∈ Set.Ioi (0 : ℝ) := by

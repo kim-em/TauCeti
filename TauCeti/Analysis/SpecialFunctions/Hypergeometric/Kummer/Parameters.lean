@@ -7,36 +7,43 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Basic
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regularized Kummer function as a function of its parameters
 
-Olver's regularized Kummer function `𝐌(a, b, z) = M(a, b, z) / Γ(b)` is Mathlib's
-`Complex.regularizedHGFun {a} {b} z`, the sum of the series `∑ (a)ₙ zⁿ / (n! Γ(b + n))`. Since
-`1 / Γ` is entire, every term of this series is an entire function of `a`, `b` and `z`, and the
-series converges locally uniformly in all three variables (DLMF §13.2(i)). Hence `𝐌` is jointly
-continuous and jointly holomorphic in `(a, b, z)`, and in particular entire in `a` and in `b`
-separately; no parameter is excluded at the poles of `Γ(b)`.
+Olver's regularized Kummer function $`\mathbf{M}(a, b, z) = M(a, b, z) / \Gamma(b)` is Mathlib's
+{forward_lean}`Complex.regularizedHGFun {a} {b} z`, the sum of the series
+$`\sum_n (a)_n z^n / (n! \, \Gamma(b + n))`. Since $`1 / \Gamma` is entire, every term of this
+series is an entire function of $`a`, $`b` and $`z`, and the series converges locally uniformly in
+all three variables (DLMF §13.2(i)). Hence $`\mathbf{M}` is jointly continuous and jointly
+holomorphic in $`(a, b, z)`, and in particular entire in $`a` and in $`b` separately; no parameter
+is excluded at the poles of $`\Gamma(b)`.
 
-The joint holomorphy is the case `p = q = 1` of
-`Complex.analyticOnNhd_uncurry_regularizedHGFun`.
+The joint holomorphy is the case $`p = q = 1` of
+{name}`Complex.analyticOnNhd_uncurry_regularizedHGFun`.
 
 ## Main results
 
-* `Complex.differentiable_regularizedHGFun_singleton` — joint holomorphy of `𝐌` in `(a, b, z)`.
-* `Complex.continuous_regularizedHGFun_singleton` — joint continuity of `𝐌` in `(a, b, z)`.
-* `Continuous.regularizedHGFun_singleton` — `x ↦ 𝐌(f x, g x, h x)` is continuous for continuous
-  `f`, `g` and `h`.
-* `DifferentiableAt.regularizedHGFun_singleton`,
-  `DifferentiableWithinAt.regularizedHGFun_singleton`,
-  `DifferentiableOn.regularizedHGFun_singleton`, `Differentiable.regularizedHGFun_singleton` —
-  `w ↦ 𝐌(f w, g w, h w)` is complex differentiable wherever `f`, `g` and `h` are, on any complex
-  normed space.
-* `Complex.differentiable_regularizedHGFun_singleton_left` and
-  `Complex.differentiable_regularizedHGFun_singleton_right` — `𝐌` is entire in `a` and in `b`.
+* {forward}`Complex.differentiable_regularizedHGFun_singleton` — joint holomorphy of $`\mathbf{M}`
+  in $`(a, b, z)`.
+* {forward}`Complex.continuous_regularizedHGFun_singleton` — joint continuity of $`\mathbf{M}` in
+  $`(a, b, z)`.
+* {forward}`Continuous.regularizedHGFun_singleton` — $`x \mapsto \mathbf{M}(f x, g x, h x)` is
+  continuous for continuous $`f`, $`g` and $`h`.
+* {forward}`DifferentiableAt.regularizedHGFun_singleton`,
+  {forward}`DifferentiableWithinAt.regularizedHGFun_singleton`,
+  {forward}`DifferentiableOn.regularizedHGFun_singleton`,
+  {forward}`Differentiable.regularizedHGFun_singleton` — $`w \mapsto \mathbf{M}(f w, g w, h w)` is
+  complex differentiable wherever $`f`, $`g` and $`h` are, on any complex normed space.
+* {forward}`Complex.differentiable_regularizedHGFun_singleton_left` and
+  {forward}`Complex.differentiable_regularizedHGFun_singleton_right` — $`\mathbf{M}` is entire in
+  $`a` and in $`b`.
 
 The statements and the composition lemmas are adapted from the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/Confluent/Regularized.lean`.
+({url}`https://github.com/bjbraams/lean-DLMF`), file DLMF/Confluent/Regularized.lean.
 -/
 
 public section
@@ -47,8 +54,8 @@ open Filter
 
 namespace Complex
 
-/-- The regularized Kummer function `𝐌(a, b, z)` is jointly holomorphic in the parameters and the
-argument. -/
+/-- The regularized Kummer function $`\mathbf{M}(a, b, z)` is jointly holomorphic in the parameters
+and the argument. -/
 theorem differentiable_regularizedHGFun_singleton :
     Differentiable ℂ fun p : ℂ × ℂ × ℂ => regularizedHGFun {p.1} {p.2.1} p.2.2 := fun p => by
   -- The `p = q = 1` case of the joint holomorphy of the generalized series.
@@ -58,13 +65,14 @@ theorem differentiable_regularizedHGFun_singleton :
     (analyticAt_snd.comp analyticAt_snd) (by simp)).congr
     (Eventually.of_forall fun q => by simp)).differentiableAt
 
-/-- The regularized Kummer function `𝐌(a, b, z)` is jointly continuous in the parameters and the
-argument. -/
+/-- The regularized Kummer function $`\mathbf{M}(a, b, z)` is jointly continuous in the parameters
+and the argument. -/
 theorem continuous_regularizedHGFun_singleton :
     Continuous fun p : ℂ × ℂ × ℂ => regularizedHGFun {p.1} {p.2.1} p.2.2 :=
   differentiable_regularizedHGFun_singleton.continuous
 
-/-- For continuous `f`, `g` and `h`, the function `x ↦ 𝐌(f x, g x, h x)` is continuous. -/
+/-- For continuous {lean}`f`, {lean}`g` and {lean}`h`, the function
+$`x \mapsto \mathbf{M}(f x, g x, h x)` is continuous. -/
 @[fun_prop]
 theorem _root_.Continuous.regularizedHGFun_singleton {X : Type*} [TopologicalSpace X]
     {f g h : X → ℂ} (hf : Continuous f) (hg : Continuous g) (hh : Continuous h) :
@@ -76,7 +84,8 @@ section Comp
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f g h : E → ℂ} {s : Set E}
   {x : E}
 
-/-- For `f`, `g` and `h` differentiable at `x` within `s`, so is `w ↦ 𝐌(f w, g w, h w)`. -/
+/-- For {lean}`f`, {lean}`g` and {lean}`h` differentiable at {lean}`x` within {lean}`s`, so is
+$`w \mapsto \mathbf{M}(f w, g w, h w)`. -/
 @[fun_prop]
 theorem _root_.DifferentiableWithinAt.regularizedHGFun_singleton
     (hf : DifferentiableWithinAt ℂ f s x) (hg : DifferentiableWithinAt ℂ g s x)
@@ -85,22 +94,24 @@ theorem _root_.DifferentiableWithinAt.regularizedHGFun_singleton
   (differentiable_regularizedHGFun_singleton _).comp_differentiableWithinAt x
     (hf.prodMk (hg.prodMk hh))
 
-/-- For `f`, `g` and `h` differentiable at `x`, so is `w ↦ 𝐌(f w, g w, h w)`. -/
+/-- For {lean}`f`, {lean}`g` and {lean}`h` differentiable at {lean}`x`, so is
+$`w \mapsto \mathbf{M}(f w, g w, h w)`. -/
 @[fun_prop]
 theorem _root_.DifferentiableAt.regularizedHGFun_singleton (hf : DifferentiableAt ℂ f x)
     (hg : DifferentiableAt ℂ g x) (hh : DifferentiableAt ℂ h x) :
     DifferentiableAt ℂ (fun w => regularizedHGFun {f w} {g w} (h w)) x :=
   (differentiable_regularizedHGFun_singleton _).comp x (hf.prodMk (hg.prodMk hh))
 
-/-- For `f`, `g` and `h` differentiable on `s`, so is `w ↦ 𝐌(f w, g w, h w)`. -/
+/-- For {lean}`f`, {lean}`g` and {lean}`h` differentiable on {lean}`s`, so is
+$`w \mapsto \mathbf{M}(f w, g w, h w)`. -/
 @[fun_prop]
 theorem _root_.DifferentiableOn.regularizedHGFun_singleton (hf : DifferentiableOn ℂ f s)
     (hg : DifferentiableOn ℂ g s) (hh : DifferentiableOn ℂ h s) :
     DifferentiableOn ℂ (fun w => regularizedHGFun {f w} {g w} (h w)) s := fun x hx =>
   (hf x hx).regularizedHGFun_singleton (hg x hx) (hh x hx)
 
-/-- For differentiable `f`, `g` and `h`, the function `w ↦ 𝐌(f w, g w, h w)` is
-differentiable. -/
+/-- For differentiable {lean}`f`, {lean}`g` and {lean}`h`, the function
+$`w \mapsto \mathbf{M}(f w, g w, h w)` is differentiable. -/
 @[fun_prop]
 theorem _root_.Differentiable.regularizedHGFun_singleton (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (hh : Differentiable ℂ h) :
@@ -109,12 +120,14 @@ theorem _root_.Differentiable.regularizedHGFun_singleton (hf : Differentiable �
 
 end Comp
 
-/-- For fixed `b` and `z`, the regularized Kummer function `a ↦ 𝐌(a, b, z)` is entire. -/
+/-- For fixed {lean}`b` and {lean}`z`, the regularized Kummer function
+$`a \mapsto \mathbf{M}(a, b, z)` is entire. -/
 theorem differentiable_regularizedHGFun_singleton_left (b z : ℂ) :
     Differentiable ℂ fun a => regularizedHGFun {a} {b} z :=
   differentiable_id.regularizedHGFun_singleton (differentiable_const b) (differentiable_const z)
 
-/-- For fixed `a` and `z`, the regularized Kummer function `b ↦ 𝐌(a, b, z)` is entire. -/
+/-- For fixed {lean}`a` and {lean}`z`, the regularized Kummer function
+$`b \mapsto \mathbf{M}(a, b, z)` is entire. -/
 theorem differentiable_regularizedHGFun_singleton_right (a z : ℂ) :
     Differentiable ℂ fun b => regularizedHGFun {a} {b} z :=
   (differentiable_const a).regularizedHGFun_singleton differentiable_id (differentiable_const z)

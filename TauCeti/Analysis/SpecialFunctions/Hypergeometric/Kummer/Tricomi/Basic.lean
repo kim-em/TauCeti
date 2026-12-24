@@ -13,26 +13,29 @@ import TauCeti.Analysis.Complex.PartialDslope
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tricomi's function on the logarithmic plane
 
-Tricomi's function is `U(a, b, exp w) = π F(a, b, w) / sin(πb)` away from integer `b`,
-where `F` is `Complex.kummerUBracket`. At an integer `n`, its value is
-`(-1)ⁿ ∂_b F(a, n, w)`. The two formulas define `Complex.kummerULog`, an entire function
-of `(a, b, w)`. Composing with the principal logarithm defines `Complex.kummerU`,
+Tricomi's function is $`U(a, b, \exp w) = \pi F(a, b, w) / \sin(\pi b)` away from integer $`b`,
+where $`F` is {name}`Complex.kummerUBracket`. At an integer $`n`, its value is
+$`(-1)^n \partial_b F(a, n, w)`. The two formulas define {forward}`Complex.kummerULog`, an entire
+function of $`(a, b, w)`. Composing with the principal logarithm defines {forward}`Complex.kummerU`,
 holomorphic in its argument on the slit plane.
 
-The cancellation at integer `b` is joint in all three variables: locally the quotient is
+The cancellation at integer $`b` is joint in all three variables: locally the quotient is
 the ratio of coordinate divided differences of the bracket and the sine, using
-`TauCeti.differentiable_partialDslope`. This permits
+{name}`TauCeti.differentiable_partialDslope`. This permits
 parameter differentiation across the integers, as needed for identities between solutions
 of Kummer's equation.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.2.42, <https://dlmf.nist.gov/13.2.E42>.
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press,
+* NIST Digital Library of Mathematical Functions, 13.2.42, {url}`https://dlmf.nist.gov/13.2.E42`.
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press,
   2010, (6.3.2).
 -/
 
@@ -46,17 +49,18 @@ open scoped Real Topology
 namespace Complex
 
 open scoped Classical in
-/-- Tricomi's function `U(a, b, exp w)` on the logarithmic plane. At integer `b = n`,
-the removable value is `(-1)ⁿ ∂_b F(a, n, w)`, with `(-1)ⁿ` written `cos(πb)`. -/
+/-- Tricomi's function $`U(a, b, \exp w)` on the logarithmic plane. At integer $`b = n`,
+the removable value is $`(-1)^n \partial_b F(a, n, w)`, with $`(-1)^n` written $`\cos(\pi b)`. -/
 def kummerULog (a b w : ℂ) : ℂ :=
   if ∃ n : ℤ, (n : ℂ) = b then
     cos (π * b) * deriv (fun c => kummerUBracket a c w) b
   else π / sin (π * b) * kummerUBracket a b w
 
-/-- Tricomi's function on the principal branch. Its value at `z = 0` is a junk value. -/
+/-- Tricomi's function on the principal branch. Its value at $`z = 0` is a junk value. -/
 def kummerU (a b z : ℂ) : ℂ := kummerULog a b (log z)
 
-/-- The principal branch is obtained by evaluating the logarithmic-plane function at `log z`. -/
+/-- The principal branch is obtained by evaluating the logarithmic-plane function at {lean}`log z`.
+-/
 theorem kummerU_def (a b z : ℂ) : kummerU a b z = kummerULog a b (log z) := (rfl)
 
 /-- The bracket formula for Tricomi's function off the integer denominator parameters. -/
@@ -66,14 +70,14 @@ theorem kummerULog_eq_div_sin (a : ℂ) {b : ℂ} (hb : ∀ n : ℤ, b ≠ n) (w
   rintro ⟨n, rfl⟩
   exact hb n rfl
 
-/-- At integer `b = n`, Tricomi's function is `(-1)ⁿ` times the parameter derivative
+/-- At integer $`b = n`, Tricomi's function is $`(-1)^n` times the parameter derivative
 of its bracket. -/
 theorem kummerULog_intCast (a w : ℂ) (n : ℤ) :
     kummerULog a n w = (-1) ^ n * deriv (fun b => kummerUBracket a b w) n := by
   rw [kummerULog, ite_eq_left ⟨n, rfl⟩, mul_comm (π : ℂ), cos_int_mul_pi]
 
-/-- Near `b = n`, cancellation of the common factor `b - n` expresses Tricomi's function
-as a quotient of divided differences, uniformly in `a` and `w`. -/
+/-- Near $`b = n`, cancellation of the common factor $`b - n` expresses Tricomi's function
+as a quotient of divided differences, uniformly in {lean}`a` and {lean}`w`. -/
 private theorem kummerULog_eq_dslope_div_dslope (a w : ℂ) (n : ℤ) {b : ℂ}
     (hb : b ∈ Metric.ball (n : ℂ) 1) :
     kummerULog a b w = π * dslope (fun c => kummerUBracket a c w) n b /
@@ -90,7 +94,7 @@ private theorem kummerULog_eq_dslope_div_dslope (a w : ℂ) (n : ℤ) {b : ℂ}
       sub_zero]
     field_simp
 
-/-- Coordinate division of the entire bracket is jointly holomorphic in `(a, b, w)`. -/
+/-- Coordinate division of the entire bracket is jointly holomorphic in $`(a, b, w)`. -/
 private theorem differentiable_dslope_kummerUBracket (n : ℤ) :
     Differentiable ℂ fun p : ℂ × ℂ × ℂ =>
       dslope (fun c => kummerUBracket p.1 c p.2.2) n p.2.1 := by
@@ -103,8 +107,8 @@ private theorem differentiable_dslope_kummerUBracket (n : ℤ) :
     fin_cases i <;> simp
   simpa [TauCeti.partialDslope_apply, F, Function.comp_def] using hD.comp hP
 
-/-- Tricomi's function on the logarithmic plane is jointly entire in `(a, b, w)`, including
-integer `b`. -/
+/-- Tricomi's function on the logarithmic plane is jointly entire in $`(a, b, w)`, including
+integer $`b`. -/
 theorem differentiable_kummerULog :
     Differentiable ℂ fun p : ℂ × ℂ × ℂ => kummerULog p.1 p.2.1 p.2.2 := by
   intro p
@@ -191,7 +195,7 @@ theorem _root_.Continuous.kummerULog {X : Type*} [TopologicalSpace X]
     Continuous fun x => kummerULog (f x) (g x) (h x) :=
   continuous_kummerULog.comp (hf.prodMk (hg.prodMk hh))
 
-/-- At integer `b`, the derivative prescription is the limit of the noninteger bracket
+/-- At integer $`b`, the derivative prescription is the limit of the noninteger bracket
 formula (DLMF 13.2.42). -/
 theorem tendsto_kummerULog_intCast (a w : ℂ) (n : ℤ) :
     Tendsto (fun b => π / sin (π * b) * kummerUBracket a b w)
@@ -229,7 +233,7 @@ theorem differentiable_kummerU_left (z : ℂ) :
   simp only [kummerU_def]
   exact differentiable_fst.kummerULog differentiable_snd (differentiable_const _)
 
-/-- The elementary case `U(0, b, exp w) = 1` holds at every parameter, including integers
+/-- The elementary case $`U(0, b, \exp w) = 1` holds at every parameter, including integers
 (DLMF 13.6.3). -/
 @[simp]
 theorem kummerULog_zero_left (b w : ℂ) : kummerULog 0 b w = 1 := by
@@ -243,7 +247,7 @@ theorem kummerULog_zero_left (b w : ℂ) : kummerULog 0 b w = 1 := by
     rw [kummerULog, ite_eq_right hb, kummerUBracket_zero_left]
     field_simp
 
-/-- The elementary case `U(0, b, z) = 1` on the principal branch (DLMF 13.6.3). -/
+/-- The elementary case $`U(0, b, z) = 1` on the principal branch (DLMF 13.6.3). -/
 @[simp]
 theorem kummerU_zero_left (b z : ℂ) : kummerU 0 b z = 1 := by
   rw [kummerU_def, kummerULog_zero_left]

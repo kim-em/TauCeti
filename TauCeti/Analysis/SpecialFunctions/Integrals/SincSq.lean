@@ -10,24 +10,30 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.SineIntegral
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `sinc²`
+# The integral of $`\operatorname{sinc}^2`
 
-Unlike `Real.sinc` itself, whose integral over `[0, ∞)` exists only as an improper limit, its
-square is Lebesgue integrable on `ℝ`, being bounded by `2 / (1 + x²)`, and
+Unlike {name}`Real.sinc` itself, whose integral over $`[0, \infty)` exists only as an improper
+limit, its square is Lebesgue integrable on $`\mathbb{R}`, being bounded by $`2 / (1 + x^2)`, and
 
-`∫ x, sinc x ^ 2 = π`.
+$`\int \operatorname{sinc}(x)^2 \, dx = \pi`.
 
-The derivative of `x ↦ sin x * sinc x = sin² x / x` is `2 sinc (2x) - sinc² x` away from `0`, so
-`∫₀ᴿ sinc² = ∫₀^{2R} sinc - sin R sinc R`. As `R → ∞` the Dirichlet integral
-`TauCeti.Contour.tendsto_integral_sinc_atTop` gives `∫₀^∞ sinc² = π / 2`, and evenness doubles it.
+The derivative of $`x \mapsto \sin(x) \operatorname{sinc}(x) = \sin^2(x) / x` is
+$`2 \operatorname{sinc}(2x) - \operatorname{sinc}^2(x)` away from $`0`, so
+$`\int_0^R \operatorname{sinc}^2 = \int_0^{2R} \operatorname{sinc} - \sin(R) \operatorname{sinc}(R)`.
+As $`R \to \infty` the Dirichlet integral {name}`TauCeti.Contour.tendsto_integral_sinc_atTop` gives
+$`\int_0^\infty \operatorname{sinc}^2 = \pi / 2`, and evenness doubles it.
 
 ## Main results
 
-* `TauCeti.integrable_sinc_sq`: `sinc ^ 2` is integrable on `ℝ`.
-* `TauCeti.integral_Ioi_sinc_sq`: `∫ x in Ioi 0, sinc x ^ 2 = π / 2`.
-* `TauCeti.integral_sinc_sq`: `∫ x, sinc x ^ 2 = π`.
+* {forward}`TauCeti.integrable_sinc_sq`: {lean}`Real.sinc ^ 2` is integrable on $`\mathbb{R}`.
+* {forward}`TauCeti.integral_Ioi_sinc_sq`:
+  $`\int_{(0, \infty)} \operatorname{sinc}(x)^2 \, dx = \pi / 2`.
+* {forward}`TauCeti.integral_sinc_sq`: $`\int \operatorname{sinc}(x)^2 \, dx = \pi`.
 -/
 
 public section
@@ -37,14 +43,15 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The square of the sinc function is Lebesgue integrable on `ℝ`. -/
+/-- The square of the sinc function is Lebesgue integrable on $`\mathbb{R}`. -/
 theorem integrable_sinc_sq : Integrable fun x : ℝ ↦ sinc x ^ 2 := by
   refine (integrable_inv_one_add_sq.const_mul 2).mono'
     (continuous_sinc.pow 2).aestronglyMeasurable (Eventually.of_forall fun x ↦ ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
   exact (sinc_sq_le_two_div_one_add_sq x).trans_eq (div_eq_mul_inv _ _)
 
-/-- Away from `0`, `x ↦ sin x * sinc x` has derivative `2 sinc (2x) - sinc² x`. -/
+/-- Away from $`0`, {lean}`fun x : ℝ ↦ sin x * sinc x` has derivative
+$`2 \operatorname{sinc}(2x) - \operatorname{sinc}^2(x)`. -/
 private theorem hasDerivAt_sin_mul_sinc {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt (fun y ↦ sin y * sinc y) (2 * sinc (2 * x) - sinc x ^ 2) x := by
   have heq : (fun y ↦ sin y * sinc y) =ᶠ[𝓝 x] fun y ↦ sin y ^ 2 / y := by
@@ -58,7 +65,8 @@ private theorem hasDerivAt_sin_mul_sinc {x : ℝ} (hx : x ≠ 0) :
   field_simp
   ring
 
-/-- `∫₀ᴿ sinc² = ∫₀^{2R} sinc - sin R sinc R` for `0 ≤ R`. -/
+/-- For $`0 \le R`,
+$`\int_0^R \operatorname{sinc}^2 = \int_0^{2R} \operatorname{sinc} - \sin(R) \operatorname{sinc}(R)`. -/
 private theorem intervalIntegral_sinc_sq_eq {R : ℝ} (hR : 0 ≤ R) :
     ∫ x in 0..R, sinc x ^ 2 = (∫ x in 0..2 * R, sinc x) - sin R * sinc R := by
   have hint₁ : IntervalIntegrable (fun x ↦ sinc x ^ 2) volume 0 R :=
@@ -77,7 +85,7 @@ private theorem intervalIntegral_sinc_sq_eq {R : ℝ} (hR : 0 ≤ R) :
   simp only [Pi.mul_apply, sin_zero, zero_mul, sub_zero] at hftc
   linarith
 
-/-- The truncated integrals `∫₀ᴿ sinc²` tend to `π / 2`. -/
+/-- The truncated integrals $`\int_0^R \operatorname{sinc}^2` tend to $`\pi / 2`. -/
 private theorem tendsto_intervalIntegral_sinc_sq_atTop :
     Tendsto (fun R ↦ ∫ x in 0..R, sinc x ^ 2) atTop (𝓝 (π / 2)) := by
   have h₁ : Tendsto (fun R ↦ ∫ x in 0..2 * R, sinc x) atTop (𝓝 (π / 2)) :=
@@ -94,13 +102,13 @@ private theorem tendsto_intervalIntegral_sinc_sq_atTop :
     filter_upwards [eventually_ge_atTop 0] with R hR
     exact (intervalIntegral_sinc_sq_eq hR).symm
 
-/-- `∫₀^∞ sinc² x dx = π / 2`. -/
+/-- $`\int_0^\infty \operatorname{sinc}^2(x) \, dx = \pi / 2`. -/
 theorem integral_Ioi_sinc_sq : ∫ x in Ioi 0, sinc x ^ 2 = π / 2 :=
   tendsto_nhds_unique
     (intervalIntegral_tendsto_integral_Ioi 0 integrable_sinc_sq.integrableOn tendsto_id)
     tendsto_intervalIntegral_sinc_sq_atTop
 
-/-- `∫_ℝ sinc² x dx = π`. -/
+/-- $`\int_{\mathbb{R}} \operatorname{sinc}^2(x) \, dx = \pi`. -/
 theorem integral_sinc_sq : ∫ x, sinc x ^ 2 = π := by
   have h := integral_comp_abs (f := fun x ↦ sinc x ^ 2)
   have hfun : (fun x : ℝ ↦ sinc |x| ^ 2) = fun x ↦ sinc x ^ 2 :=

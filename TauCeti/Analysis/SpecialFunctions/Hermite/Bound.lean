@@ -16,36 +16,42 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.FourierIntegral
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.RingTheory.Polynomial.Hermite.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian moment and generating-series bounds for Hermite polynomials
 
-The probabilists' Hermite polynomials, multiplied by the standard Gaussian, are uniformly
-bounded by the corresponding absolute Gaussian moment. Dividing by the factorial gives a
-bound with coefficient `2 ^ (-n / 2) / Gamma (n / 2 + 1)`, and multiplying by a complex power `w^m`
-gives `‖He_m(y) w^m / m!‖ ≤ exp (y² / 2) * ((‖w‖ / √2)^m / Gamma (m / 2 + 1))`, useful for absolute
-convergence of series involving Hermite polynomials.
+The probabilists' Hermite polynomials, multiplied by the standard Gaussian, are uniformly bounded by
+the corresponding absolute Gaussian moment. Dividing by the factorial gives a bound with coefficient
+$`2^{-n/2} / \Gamma(n/2 + 1)`, and multiplying by a complex power $`w^m` gives
+$`\|\operatorname{He}_m(y) w^m / m!\| \le \exp(y^2 / 2) \cdot ((\|w\| / \sqrt{2})^m / \Gamma(m/2 + 1))`,
+useful for absolute convergence of series involving Hermite polynomials.
 
-Combining this termwise bound with the half-Gamma series majorant `< 2 exp(x²)` (DLMF 7.6.3)
-and its arbitrary-shift vanishing-order bound yields polynomial-free and `O(‖w‖^M)` Gaussian
-majorants for `M`-shifted tails of the Hermite exponential generating series (DLMF 18.12.15).
+Combining this termwise bound with the half-Gamma series majorant $`< 2 \exp(x^2)` (DLMF 7.6.3)
+and its arbitrary-shift vanishing-order bound yields polynomial-free and $`O(\|w\|^M)` Gaussian
+majorants for $`M`-shifted tails of the Hermite exponential generating series (DLMF 18.12.15).
 
 ## Main results
 
-* `TauCeti.abs_aeval_hermite_mul_exp_div_factorial_le`: Gaussian-weighted factorial bound
-  `|He_n(y)| exp(-y² / 2) / n! ≤ 2 ^ (-n / 2) / Γ(n / 2 + 1)`.
-* `TauCeti.norm_aeval_hermite_mul_pow_div_factorial_le`,
-  `TauCeti.abs_aeval_hermite_mul_pow_div_factorial_le`: generating-series termwise bounds
-  `‖He_m(y) w^m / m!‖ ≤ exp(y² / 2) (‖w‖ / √2)^m / Γ(m / 2 + 1)` (`y : ℝ`, `w : ℂ`) and
-  `|He_m(y)| r^m / m! ≤ exp(y² / 2) (r / √2)^m / Γ(m / 2 + 1)` (`0 ≤ r`).
-* `TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt`,
-  `TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_le`: polynomial-free
-  (`< 2 exp(y² / 2 + ‖w‖² / 2)`) and vanishing-order
-  (`≤ 2 e exp(y² / 2) (‖w‖ / √2)^M exp(‖w‖² / 2)`) Gaussian majorants for `M`-shifted tails.
+* {forward}`TauCeti.abs_aeval_hermite_mul_exp_div_factorial_le`: Gaussian-weighted factorial bound
+  $`|\operatorname{He}_n(y)| \exp(-y^2 / 2) / n! \le 2^{-n/2} / \Gamma(n/2 + 1)`.
+* {forward}`TauCeti.norm_aeval_hermite_mul_pow_div_factorial_le`,
+  {forward}`TauCeti.abs_aeval_hermite_mul_pow_div_factorial_le`: generating-series termwise bounds
+  $`\|\operatorname{He}_m(y) w^m / m!\| \le \exp(y^2 / 2) (\|w\| / \sqrt{2})^m / \Gamma(m/2 + 1)`
+  ($`y : \mathbb{R}`, $`w : \mathbb{C}`) and
+  $`|\operatorname{He}_m(y)| r^m / m! \le \exp(y^2 / 2) (r / \sqrt{2})^m / \Gamma(m/2 + 1)`
+  ($`0 \le r`).
+* {forward}`TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt`,
+  {forward}`TauCeti.tsum_norm_aeval_hermite_mul_pow_div_factorial_add_le`: polynomial-free
+  ($`< 2 \exp(y^2 / 2 + \|w\|^2 / 2)`) and vanishing-order
+  ($`\le 2 e \exp(y^2 / 2) (\|w\| / \sqrt{2})^M \exp(\|w\|^2 / 2)`) Gaussian majorants for
+  $`M`-shifted tails.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§7.6](https://dlmf.nist.gov/7.6) and
+* _NIST Digital Library of Mathematical Functions_, [§7.6](https://dlmf.nist.gov/7.6) and
   [§18.12](https://dlmf.nist.gov/18.12).
 -/
 
@@ -77,7 +83,7 @@ private lemma fourier_moment_bound (n : ℕ) (y : ℝ) :
   simpa only [mul_assoc] using hn
 
 /-- The Gaussian-weighted probabilists' Hermite polynomial is bounded by the absolute
-Gaussian moment, expressed using the Gamma function after division by `n!`. -/
+Gaussian moment, expressed using the Gamma function after division by $`n!`. -/
 theorem abs_aeval_hermite_mul_exp_div_factorial_le (n : ℕ) (y : ℝ) :
     |Polynomial.aeval y (Polynomial.hermite n)| * Real.exp (-(y ^ 2) / 2) /
       (n.factorial : ℝ) ≤
@@ -114,8 +120,9 @@ theorem abs_aeval_hermite_mul_exp_div_factorial_le (n : ℕ) (y : ℝ) :
   exact fourier_moment_bound n y
 
 /-- Uniform Gaussian-weighted bound on complex powers multiplied by real-argument Hermite
-polynomials: for every `m : ℕ`, `y : ℝ`, and `w : ℂ`,
-`‖He_m(y) w^m / m!‖ ≤ exp(y² / 2) * ((‖w‖ / √2)^m / Γ(m / 2 + 1))`. -/
+polynomials: for every $`m : \mathbb{N}`, $`y : \mathbb{R}`, and $`w : \mathbb{C}`,
+$`\|\operatorname{He}_m(y) w^m / m!\| \le \exp(y^2 / 2) \cdot ((\|w\| / \sqrt{2})^m / \Gamma(m/2 + 1))`.
+-/
 theorem norm_aeval_hermite_mul_pow_div_factorial_le (m : ℕ) (y : ℝ) (w : ℂ) :
     ‖Polynomial.aeval (y : ℂ) (Polynomial.hermite m) * w ^ m / (m ! : ℂ)‖ ≤
       Real.exp (y ^ 2 / 2) * ((‖w‖ / √2) ^ m / Real.Gamma ((m : ℝ) / 2 + 1)) := by
@@ -146,8 +153,10 @@ theorem norm_aeval_hermite_mul_pow_div_factorial_le (m : ℕ) (y : ℝ) (w : ℂ
           (((2 : ℝ) ^ (-(m : ℝ) / 2) * ‖w‖ ^ m) / Real.Gamma ((m : ℝ) / 2 + 1)) := by ring
     _ = Real.exp (y ^ 2 / 2) * ((‖w‖ / √2) ^ m / Real.Gamma ((m : ℝ) / 2 + 1)) := by rw [hpow]
 
-/-- Each term of the probabilists' Hermite exponential generating series at real `y` and
-nonnegative real `r` satisfies `|He_m(y)| r^m / m! ≤ exp(y² / 2) (r / √2)^m / Γ(m / 2 + 1)`. -/
+/-- Each term of the probabilists' Hermite exponential generating series at real {lean}`y` and
+nonnegative real {lean}`r` satisfies
+$`|\operatorname{He}_m(y)| r^m / m! \le \exp(y^2 / 2) (r / \sqrt{2})^m / \Gamma(m/2 + 1)`.
+-/
 theorem abs_aeval_hermite_mul_pow_div_factorial_le (m : ℕ) (y : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     |Polynomial.aeval y (Polynomial.hermite m)| * r ^ m / m ! ≤
       Real.exp (y ^ 2 / 2) * ((r / √2) ^ m / Real.Gamma ((m : ℝ) / 2 + 1)) := by
@@ -171,8 +180,10 @@ private theorem tsum_norm_aeval_hermite_mul_pow_div_factorial_add_le_mul_tsum
     (((summable_nat_add_iff M).2
       (Real.summable_pow_div_Gamma_div_two_add_one (‖w‖ / √2))).mul_left (Real.exp (y ^ 2 / 2)))
 
-/-- Polynomial-free Gaussian majorant for every `M`-shifted tail of the Hermite generating series:
-`∑_{k ≥ 0} ‖He_{k + M}(y) w^{k + M} / (k + M)!‖ < 2 exp(y² / 2 + ‖w‖² / 2)`. -/
+/-- Polynomial-free Gaussian majorant for every {lean}`M`-shifted tail of the Hermite generating
+series:
+$`\sum_{k \ge 0} \|\operatorname{He}_{k + M}(y) w^{k + M} / (k + M)!\| < 2 \exp(y^2 / 2 + \|w\|^2 / 2)`.
+-/
 theorem tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt (y : ℝ) (w : ℂ) (M : ℕ) :
     (∑' k : ℕ,
         ‖Polynomial.aeval (y : ℂ) (Polynomial.hermite (k + M)) * w ^ (k + M) /
@@ -190,8 +201,10 @@ theorem tsum_norm_aeval_hermite_mul_pow_div_factorial_add_lt (y : ℝ) (w : ℂ)
           mul_lt_mul_of_pos_left hlt (Real.exp_pos _)
     _ = 2 * Real.exp (y ^ 2 / 2 + ‖w‖ ^ 2 / 2) := by rw [hsq, Real.exp_add]; ring
 
-/-- Vanishing-order Gaussian majorant for every `M`-shifted tail of the Hermite generating series:
-`∑_{k ≥ 0} ‖He_{k + M}(y) w^{k + M} / (k + M)!‖ ≤ 2 e exp(y² / 2) (‖w‖ / √2)^M exp(‖w‖² / 2)`. -/
+/-- Vanishing-order Gaussian majorant for every {lean}`M`-shifted tail of the Hermite generating
+series:
+$`\sum_{k \ge 0} \|\operatorname{He}_{k + M}(y) w^{k + M} / (k + M)!\| \le 2 e \exp(y^2 / 2) (\|w\| / \sqrt{2})^M \exp(\|w\|^2 / 2)`.
+-/
 theorem tsum_norm_aeval_hermite_mul_pow_div_factorial_add_le (y : ℝ) (w : ℂ) (M : ℕ) :
     (∑' k : ℕ,
         ‖Polynomial.aeval (y : ℂ) (Polynomial.hermite (k + M)) * w ^ (k + M) /

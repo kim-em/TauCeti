@@ -13,65 +13,79 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.MeasureTheory.Integral.RpowLaplace
 import TauCeti.Topology.Algebra.Order.Field
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improper-integral asymptotics and logarithmic decay
 
-This file extends Mathlib's improper-integral estimates with a bound on tail integrals of
-functions dominated by `C * t ^ r`, `r < -1`, an Abelian limit for the averages
-`ε ∫_1^∞ t ^ (-ε - 1) g t`, integrability of
-`(x ^ 2 + c ^ 2)⁻¹` for `c ≠ 0`, integrability at infinity of `(t (1 + log t) ^ 2)⁻¹`, and the
-closed forms `∫_A^∞ dy / y² = 1 / A`, `∫_{-∞}^0 e^{a s} ds = ∫_0^∞ e^{-a s} ds = 1 / a`,
-`∫_c^∞ e^{a s} ds = -e^{a c} / a` and `∫_c^∞ t ^ a dt = -c ^ (a + 1) / (a + 1)` as Lebesgue
-integrals, and `∫_0^∞ e^{-a s} ds = 1 / a` and `∫_c^∞ dx / x^(k+1) = 1 / (k c^k)` as
-Bochner integrals.
+This file extends Mathlib's improper-integral estimates with a bound on tail integrals of functions
+dominated by $`C \cdot t^r`, $`r < -1`, an Abelian limit for the averages
+$`\varepsilon \int_1^{\infty} t^{-\varepsilon - 1} g t`, integrability of $`(x^2 + c^2)^{-1}` for
+$`c \ne 0`, integrability at infinity of $`(t (1 + \log t)^2)^{-1}`, and the closed forms
+$`\int_A^{\infty} dy / y^2 = 1 / A`,
+$`\int_{-\infty}^0 e^{a s} ds = \int_0^{\infty} e^{-a s} ds = 1 / a`,
+$`\int_c^{\infty} e^{a s} ds = -e^{a c} / a` and $`\int_c^{\infty} t^a dt = -c^{a + 1} / (a + 1)` as
+Lebesgue integrals, and $`\int_0^{\infty} e^{-a s} ds = 1 / a` and
+$`\int_c^{\infty} dx / x^{k+1} = 1 / (k c^k)` as Bochner integrals.
 
 It also evaluates the power-weighted sine integral on the positive half-line for exponents between
 zero and one.
 
 ## Main declarations
 
-* `TauCeti.norm_integral_Ioi_le_of_norm_le_mul_rpow`: if `‖f t‖ ≤ C * t ^ r` for almost every
-  `t > x`, where `r < -1` and `0 < x`, then `‖∫ t in Ioi x, f t‖ ≤ C * (-x ^ (r + 1) / (r + 1))`.
-* `TauCeti.integrable_inv_sq_add_sq`: `(x ^ 2 + c ^ 2)⁻¹` is integrable for `c ≠ 0`.
-* `TauCeti.one_div_sqrt_mul_sqrt_le_inv_min_sq_add_sq` and
-  `TauCeti.integrable_one_div_sqrt_mul_sqrt`: the inverse product of two quadratic square
+* {forward}`TauCeti.norm_integral_Ioi_le_of_norm_le_mul_rpow`: if $`\|f(t)\| \le C t^r` for almost
+  every $`t > x`, where $`r < -1` and $`0 < x`, then
+  $`\left\|\int_x^{\infty} f(t) \, dt\right\| \le C \cdot (-x^{r+1} / (r + 1))`.
+* {forward}`TauCeti.integrable_inv_sq_add_sq`: $`(x^2 + c^2)^{-1}` is integrable for $`c \ne 0`.
+* {forward}`TauCeti.one_div_sqrt_mul_sqrt_le_inv_min_sq_add_sq` and
+  {forward}`TauCeti.integrable_one_div_sqrt_mul_sqrt`: the inverse product of two quadratic square
   roots is dominated by a Cauchy integrand and is integrable for positive radii.
-* `TauCeti.integrableOn_rpow_mul_sin` and `TauCeti.integral_Ioi_rpow_mul_sin`: integrability
-  and the value of `∫ x in Ioi 0, x ^ (-(alpha + 1)) * sin x` for `0 < alpha < 1`.
+* {forward}`TauCeti.integrableOn_rpow_mul_sin` and {forward}`TauCeti.integral_Ioi_rpow_mul_sin`:
+  integrability and the value of $`\int_0^{\infty} x^{-(\alpha + 1)} \sin x \, dx`
+  for $`0 < \alpha < 1`.
 
-* `TauCeti.lintegral_Ioi_inv_sq`: `∫⁻ y in Ioi A, (1 / ‖y‖₊) ^ 2 = ofReal A⁻¹` for `0 < A`, the
-  integrand being the density of the hyperbolic area measure.
-* `TauCeti.integral_Ioi_inv_pow_succ` and `TauCeti.integrableOn_Ioi_inv_pow_succ`:
-  `∫_c^∞ dx / x^(k+1) = 1 / (k c^k)`, and integrability, for `k ≥ 1` and `0 < c`.
-* `TauCeti.integral_Ioi_sum_inv_pow_add_two_smul`: the same closed form, term by term, for a
-  finite sum `∑_{m < N} x^-(m+2) b m` with vector coefficients.
-* `TauCeti.integrableOn_Ioi_inv_sq`, `TauCeti.integral_Ioi_inv_sq` and
-  `TauCeti.integral_Ioc_inv_sq`: the case `k = 1`, `∫_c^∞ dx / x ^ 2 = 1 / c` (for `0 ≤ c`),
-  and its windowed form `∫_a^b dx / x ^ 2 = 1 / a - 1 / b` for `0 < a ≤ b`.
-* `TauCeti.lintegral_Iic_ofReal_exp_mul`, `TauCeti.lintegral_Ioi_ofReal_exp_neg_mul`:
-  `∫⁻ s in Iic 0, ofReal (exp (a s)) = ∫⁻ s in Ioi 0, ofReal (exp (-a s)) = ofReal a⁻¹`
-  for `0 < a`.
-* `TauCeti.lintegral_Ioi_ofReal_exp_mul`: `∫⁻ s in Ioi c, ofReal (exp (a s)) =
-  ofReal (-exp (a c) / a)` for `a < 0`.
-* `TauCeti.lintegral_Ioi_ofReal_rpow_of_lt`: `∫⁻ t in Ioi c, ofReal (t ^ a) =
-  ofReal (-c ^ (a + 1) / (a + 1))` for `a < -1` and `0 < c`.
-* `TauCeti.integral_Ioi_exp_neg_mul`: the Bochner integral `∫ s in Ioi 0, exp (-a s) = a⁻¹`
-  for `0 < a`.
+* {forward}`TauCeti.lintegral_Ioi_inv_sq`:
+  $`\int^{-}_{(A, \infty)} (1 / \|y\|_{+})^2 \, dy = \operatorname{ofReal}(A^{-1})`
+  for $`0 < A`, the integrand being the density of the hyperbolic area measure.
+* {forward}`TauCeti.integral_Ioi_inv_pow_succ` and {forward}`TauCeti.integrableOn_Ioi_inv_pow_succ`:
+  $`\int_c^{\infty} dx / x^{k+1} = 1 / (k c^k)`, and integrability, for $`k \ge 1` and $`0 < c`.
+* {forward}`TauCeti.integral_Ioi_sum_inv_pow_add_two_smul`: the same closed form, term by term, for
+  a finite sum $`\sum_{m < N} x^{-(m+2)} b(m)` with vector coefficients.
+* {forward}`TauCeti.integrableOn_Ioi_inv_sq`, {forward}`TauCeti.integral_Ioi_inv_sq` and
+  {forward}`TauCeti.integral_Ioc_inv_sq`: the case $`k = 1`, $`\int_c^{\infty} dx / x^2 = 1 / c`
+  (for $`0 \le c`), and its windowed form $`\int_a^b dx / x^2 = 1 / a - 1 / b` for $`0 < a \le b`.
+* {forward}`TauCeti.lintegral_Iic_ofReal_exp_mul`,
+  {forward}`TauCeti.lintegral_Ioi_ofReal_exp_neg_mul`:
+  $`\int^{-}_{(-\infty, 0]} \operatorname{ofReal}(e^{a s}) \, ds =
+  \int^{-}_{(0, \infty)} \operatorname{ofReal}(e^{-a s}) \, ds = \operatorname{ofReal}(a^{-1})`
+  for $`0 < a`.
+* {forward}`TauCeti.lintegral_Ioi_ofReal_exp_mul`:
+  $`\int^{-}_{(c, \infty)} \operatorname{ofReal}(e^{a s}) \, ds = \operatorname{ofReal}(-e^{a c} / a)`
+  for $`a < 0`.
+* {forward}`TauCeti.lintegral_Ioi_ofReal_rpow_of_lt`:
+  $`\int^{-}_{(c, \infty)} \operatorname{ofReal}(t^a) \, dt = \operatorname{ofReal}(-c^{a+1} / (a + 1))`
+  for $`a < -1` and $`0 < c`.
+* {forward}`TauCeti.integral_Ioi_exp_neg_mul`: the Bochner integral
+  $`\int_0^{\infty} e^{-a s} \, ds = a^{-1}` for $`0 < a`.
 
-* `TauCeti.integrableAtFilter_inv_mul_one_add_log_sq`: the function
-  `t ↦ (t (1 + log t) ^ 2)⁻¹` is integrable at infinity.
-* `TauCeti.tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero`: if `g t → L` as `t → ∞`, then
-  `ε ∫_1^∞ t ^ (-ε - 1) g t → L` as `ε → 0⁺`. Through Mathlib's `LSeries_eq_mul_integral` this
-  is the Abelian theorem for Dirichlet series.
-* `TauCeti.integrableOn_Ioi_rpow_mul_log_of_lt` and `TauCeti.integral_Ioi_rpow_mul_log_of_lt`:
-  integrability and the closed form `∫ t in Ioi c, t ^ a * log t =
-  c ^ (a + 1) * (1 - (a + 1) * log c) / (a + 1) ^ 2` for `a < -1` and `0 < c`.
-* `TauCeti.integrableOn_exp_neg_div_Ioi` and `TauCeti.integrableOn_exp_div_Iic`:
-  tail integrability of `exp (-t) / t` on `(a, ∞)` for `a > 0` and `exp u / u` on `(-∞, y]`
-  for `y < 0`.
-* `TauCeti.integrableOn_rpow_mul_sqrt_div_sub_one`: `w ↦ w ^ a √(w / (w - 1))` is integrable
-  on `(1, ∞)` for `a < -1`.
+* {forward}`TauCeti.integrableAtFilter_inv_mul_one_add_log_sq`: the function
+  $`t \mapsto (t (1 + \log t)^2)^{-1}` is integrable at infinity.
+* {forward}`TauCeti.tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero`: if $`g t \to L` as
+  $`t \to \infty`, then $`\varepsilon \int_1^{\infty} t^{-\varepsilon - 1} g t \to L` as
+  $`\varepsilon \to 0^+`. Through Mathlib's
+  {name (scope := "Mathlib.NumberTheory.LSeries.SumCoeff")}`LSeries_eq_mul_integral`
+  this is the Abelian theorem for Dirichlet series.
+* {forward}`TauCeti.integrableOn_Ioi_rpow_mul_log_of_lt` and
+  {forward}`TauCeti.integral_Ioi_rpow_mul_log_of_lt`: integrability and the closed form
+  $`\int_c^{\infty} t^a \log t \, dt = c^{a+1} (1 - (a + 1) \log c) / (a + 1)^2` for $`a < -1`
+  and $`0 < c`.
+* {forward}`TauCeti.integrableOn_exp_neg_div_Ioi` and {forward}`TauCeti.integrableOn_exp_div_Iic`:
+  tail integrability of $`\exp (-t) / t` on $`(a, \infty)` for $`a > 0` and $`\exp u / u` on
+  $`(-\infty, y]` for $`y < 0`.
+* {forward}`TauCeti.integrableOn_rpow_mul_sqrt_div_sub_one`: $`w \mapsto w^a \sqrt{w / (w - 1)}` is
+  integrable on $`(1, \infty)` for $`a < -1`.
 -/
 
 public section
@@ -81,9 +95,9 @@ namespace TauCeti
 open Asymptotics Filter MeasureTheory Real Set
 open scoped Topology
 
-/-- If `‖f t‖ ≤ C * t ^ r` for almost every `t > x`, where `r < -1` and `0 < x`, then
-`‖∫ t in Ioi x, f t‖ ≤ C * (-x ^ (r + 1) / (r + 1))`, the tail integral of the bound. No
-regularity of `f` is needed: if `f` is not integrable, its integral is `0`. -/
+/-- If $`\|f(t)\| \le C t^r` for almost every $`t > x`, where $`r < -1` and $`0 < x`, then
+{lean}`‖∫ t in Ioi x, f t‖ ≤ C * (-x ^ (r + 1) / (r + 1))`, the tail integral of the bound. No
+regularity of {lean}`f` is needed: if {lean}`f` is not integrable, its integral is $`0`. -/
 theorem norm_integral_Ioi_le_of_norm_le_mul_rpow {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {C r x : ℝ} (hr : r < -1)
     (hx : 0 < x) (h : ∀ᵐ t ∂volume.restrict (Ioi x), ‖f t‖ ≤ C * t ^ r) :
@@ -92,8 +106,8 @@ theorem norm_integral_Ioi_le_of_norm_le_mul_rpow {E : Type*}
     h
   rwa [integral_const_mul, integral_Ioi_rpow_of_lt hr hx] at hb
 
-/-- For `0 < alpha < 1`, the function `x ↦ x ^ (-(alpha + 1)) * sin x` is integrable on the
-positive half-line. -/
+/-- For $`0 < \alpha < 1`, the function {lean}`fun x : ℝ ↦ x ^ (-(alpha + 1)) * Real.sin x`
+is integrable on the positive half-line. -/
 theorem integrableOn_rpow_mul_sin {alpha : ℝ} (halpha : alpha ∈ Ioo 0 1) :
     IntegrableOn (fun x : ℝ ↦ x ^ (-(alpha + 1)) • sin x) (Ioi 0) := by
   have hzero_major : IntegrableOn (fun x : ℝ ↦ x ^ (-alpha)) (Ioo 0 1) :=
@@ -127,8 +141,8 @@ theorem integrableOn_rpow_mul_sin {alpha : ℝ} (halpha : alpha ∈ Ioo 0 1) :
   rw [← Ioo_union_Ici_eq_Ioi zero_lt_one]
   exact hzero.union htop
 
-/-- For `0 < alpha < 1`, the power-weighted sine integral on the positive half-line is
-`Γ(alpha + 1)⁻¹ * (π / (2 * cos (π * alpha / 2)))`. -/
+/-- For $`0 < \alpha < 1`, the power-weighted sine integral on the positive half-line is
+{lean}`(Real.Gamma (alpha + 1))⁻¹ * (Real.pi / (2 * Real.cos (Real.pi * alpha / 2)))`. -/
 theorem integral_Ioi_rpow_mul_sin {alpha : ℝ} (halpha : alpha ∈ Ioo 0 1) :
     ∫ x in Ioi (0 : ℝ), x ^ (-(alpha + 1)) • sin x =
       (Real.Gamma (alpha + 1))⁻¹ * (Real.pi / (2 * Real.cos (Real.pi * alpha / 2))) := by
@@ -153,7 +167,7 @@ theorem integral_Ioi_rpow_mul_sin {alpha : ℝ} (halpha : alpha ∈ Ioo 0 1) :
   simpa only [show alpha + 1 - 1 = alpha by ring, htrig] using
     congrArg (fun z ↦ (Real.Gamma (alpha + 1))⁻¹ * z) hbeta
 
-/-- The inverse quadratic `x ↦ (x ^ 2 + c ^ 2)⁻¹` is integrable when `c ≠ 0`. -/
+/-- The inverse quadratic $`x \mapsto (x^2 + c^2)^{-1}` is integrable when $`c \ne 0`. -/
 theorem integrable_inv_sq_add_sq {c : ℝ} (hc : c ≠ 0) :
     Integrable (fun x : ℝ ↦ (x ^ 2 + c ^ 2)⁻¹) := by
   have hscale (x : ℝ) : (c ^ 2)⁻¹ * (1 + (x / c) ^ 2)⁻¹ = (x ^ 2 + c ^ 2)⁻¹ := by
@@ -177,8 +191,8 @@ theorem one_div_sqrt_mul_sqrt_le_inv_min_sq_add_sq {a b : ℝ} (ha : 0 < a) (hb 
     _ ≤ _ := by
       gcongr <;> nlinarith [min_le_left a b, min_le_right a b]
 
-/-- The inverse product of `sqrt (a² + t²)` and `sqrt (b² + t²)` is integrable on the whole
-real line when both radii are positive. -/
+/-- The inverse product of $`\operatorname{sqrt}(a^2 + t^2)` and $`\operatorname{sqrt}(b^2 + t^2)`
+is integrable on the whole real line when both radii are positive. -/
 theorem integrable_one_div_sqrt_mul_sqrt {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     Integrable (fun t : ℝ ↦ 1 /
       (Real.sqrt (a ^ 2 + t ^ 2) * Real.sqrt (b ^ 2 + t ^ 2))) := by
@@ -197,9 +211,10 @@ theorem integrable_one_div_sqrt_mul_sqrt {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   rw [Real.norm_of_nonneg (by positivity)]
   exact one_div_sqrt_mul_sqrt_le_inv_min_sq_add_sq ha hb t
 
-/-- Let `ε > 0`, `c ≥ 0`, and let `g` be locally integrable on `[1, ∞)`. If `‖g t - L‖ ≤ c` for
-all `t > T`, then `t ^ (-ε - 1) • (g t - L)` is integrable on `(1, ∞)`
-and its integral has norm at most `∫ t in Ioc 1 T, ‖g t - L‖ + c * ∫ t in Ioi 1, t ^ (-ε - 1)`. -/
+/-- Let $`\varepsilon > 0`, $`c \ge 0`, and let {lean}`g` be locally integrable on $`[1, \infty)`.
+If $`\|g t - L\| \le c` for all $`t > T`, then $`t^{-\varepsilon - 1} \cdot (g t - L)` is integrable
+on $`(1, \infty)` and its integral has norm at most
+{lean}`∫ t in Ioc 1 T, ‖g t - L‖ + c * ∫ t in Ioi 1, t ^ (-ε - 1)`. -/
 lemma integrableOn_and_norm_integral_rpow_smul_sub_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ → E} {L : E}
     {ε c T : ℝ} (hε : 0 < ε) (hc0 : 0 ≤ c)
@@ -248,9 +263,11 @@ lemma integrableOn_and_norm_integral_rpow_smul_sub_le {E : Type*}
       setIntegral_indicator measurableSet_Ioc, inter_eq_right.mpr Ioc_subset_Ioi_self]
   exact ⟨hb.mono' hmeas hbound_ae, hb_eq ▸ norm_integral_le_of_norm_le hb hbound_ae⟩
 
-/-- **An Abelian limit for the weights `ε t ^ (-ε - 1)`.** If `g` is locally integrable on
-`[1, ∞)` and `g t → L` as `t → ∞`, then the averages `ε ∫_1^∞ t ^ (-ε - 1) g t` of `g` against
-the probability densities `ε t ^ (-ε - 1)` on `(1, ∞)` tend to `L` as `ε → 0⁺`. -/
+/-- *An Abelian limit for the weights $`\varepsilon t^{-\varepsilon - 1}`.* If {lean}`g` is locally
+integrable on $`[1, \infty)` and $`g t \to L` as $`t \to \infty`, then the averages
+$`\varepsilon \int_1^{\infty} t^{-\varepsilon - 1} g t` of {lean}`g` against the probability
+densities $`\varepsilon t^{-\varepsilon - 1}` on $`(1, \infty)` tend to {lean}`L` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {g : ℝ → E} {L : E}
     (hg : LocallyIntegrableOn g (Ici 1)) (hlim : Tendsto g atTop (𝓝 L)) :
@@ -289,8 +306,8 @@ theorem tendsto_smul_integral_Ioi_rpow_smul_nhdsGT_zero {E : Type*} [NormedAddCo
     _ = ε * K + δ / 2 := by rw [mul_add, mul_left_comm, hw_eq hε, mul_one]
     _ < δ := by linarith
 
-/-- The function `(t (1 + log t) ^ 2)⁻¹` is integrable at infinity. On `Ioi 1` it is dominated
-by Mathlib's log-Cauchy density `(t (1 + (log t) ^ 2))⁻¹`. -/
+/-- The function $`(t (1 + \log t)^2)^{-1}` is integrable at infinity. On {lean}`Ioi 1` it is
+dominated by Mathlib's log-Cauchy density $`(t (1 + (\log t)^2))^{-1}`. -/
 theorem integrableAtFilter_inv_mul_one_add_log_sq :
     IntegrableAtFilter (fun u : ℝ ↦ (u * (1 + Real.log u) ^ 2)⁻¹) atTop := by
   refine ⟨Ioi 1, Ioi_mem_atTop 1, ?_⟩
@@ -305,8 +322,8 @@ theorem integrableAtFilter_inv_mul_one_add_log_sq :
   gcongr
   nlinarith
 
-/-- **The improper integral of `1 / y²`**: `∫_A^∞ dy / y² = 1 / A` for `0 < A`, as a Lebesgue
-integral of the nonnegative function `(1 / ‖y‖₊) ^ 2`. -/
+/-- *The improper integral of $`1 / y^2`*: $`\int_A^{\infty} dy / y^2 = 1 / A` for $`0 < A`, as a
+Lebesgue integral of the nonnegative function {lean}`fun y : ℝ ↦ (1 / ‖y‖₊) ^ 2`. -/
 theorem lintegral_Ioi_inv_sq {A : ℝ} (hA : 0 < A) :
     ∫⁻ y in Ioi A, (((1 / ‖y‖₊) ^ 2 : NNReal) : ENNReal) = ENNReal.ofReal A⁻¹ := by
   have hint := integrableOn_Ioi_rpow_of_lt (a := -2) (by norm_num) hA
@@ -328,8 +345,9 @@ private theorem eqOn_rpow_neg_inv_pow (k : ℕ) {c : ℝ} (hc : 0 < c) :
     simp only
     rw [Real.rpow_neg (hc.trans hx).le, ← Nat.cast_one, ← Nat.cast_add, Real.rpow_natCast]
 
-/-- **The improper integral of a natural inverse power**: `∫_c^∞ dx / x^(k+1) = 1 / (k c^k)` for
-`k ≥ 1` and `0 < c`, from Mathlib's `integral_Ioi_rpow_of_lt`. -/
+/-- *The improper integral of a natural inverse power*:
+$`\int_c^{\infty} dx / x^{k+1} = 1 / (k c^k)` for $`k \ge 1` and $`0 < c`, from Mathlib's
+{name}`integral_Ioi_rpow_of_lt`. -/
 theorem integral_Ioi_inv_pow_succ {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c) :
     ∫ x in Ioi c, (x ^ (k + 1))⁻¹ = (k * c ^ k)⁻¹ := by
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
@@ -339,17 +357,17 @@ theorem integral_Ioi_inv_pow_succ {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c
   rw [h]
   field_simp
 
-/-- For `k ≥ 1` and `0 < c`, the function `x ↦ 1 / x^(k+1)` is integrable on `(c, ∞)`, from
-Mathlib's `integrableOn_Ioi_rpow_of_lt`. -/
+/-- For $`k \ge 1` and $`0 < c`, the function $`x \mapsto 1 / x^{k+1}` is integrable on
+$`(c, \infty)`, from Mathlib's {name}`integrableOn_Ioi_rpow_of_lt`. -/
 theorem integrableOn_Ioi_inv_pow_succ {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x : ℝ => (x ^ (k + 1))⁻¹) (Ioi c) := by
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
   exact (integrableOn_Ioi_rpow_of_lt (by linarith) hc).congr_fun (eqOn_rpow_neg_inv_pow k hc)
     measurableSet_Ioi
 
-/-- **The improper integral of a finite inverse-power sum**: for `0 < c` and vectors `b m`,
-`∫_c^∞ ∑_{m < N} x^-(m+2) b m dx = ∑_{m < N} ((m + 1) c^(m+1))⁻¹ b m`, by
-`TauCeti.integral_Ioi_inv_pow_succ` term by term. -/
+/-- *The improper integral of a finite inverse-power sum*: for $`0 < c` and vectors $`b(m)`,
+$`\int_c^{\infty} \sum_{m < N} x^{-(m+2)} b(m) \, dx = \sum_{m < N} ((m + 1) c^{m+1})^{-1} b(m)`, by
+{name}`TauCeti.integral_Ioi_inv_pow_succ` term by term. -/
 theorem integral_Ioi_sum_inv_pow_add_two_smul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (b : ℕ → E) (N : ℕ) {c : ℝ} (hc : 0 < c) :
     ∫ x in Ioi c, ∑ m ∈ Finset.range N, (x ^ (m + 2))⁻¹ • b m =
@@ -363,15 +381,15 @@ theorem integral_Ioi_sum_inv_pow_add_two_smul {E : Type*} [NormedAddCommGroup E]
   push_cast at h
   rw [h]
 
-/-- For `0 < c`, the function `x ↦ 1 / x ^ 2` is integrable on `(c, ∞)`: the case `k = 1` of
-`TauCeti.integrableOn_Ioi_inv_pow_succ`. -/
+/-- For $`0 < c`, the function $`x \mapsto 1 / x^2` is integrable on $`(c, \infty)`: the case
+$`k = 1` of {name}`TauCeti.integrableOn_Ioi_inv_pow_succ`. -/
 theorem integrableOn_Ioi_inv_sq {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun x : ℝ => (x ^ 2)⁻¹) (Ioi c) := by
   simpa using integrableOn_Ioi_inv_pow_succ le_rfl hc
 
-/-- **The improper integral of `1 / x ^ 2`**: `∫_c^∞ dx / x ^ 2 = 1 / c` for `0 ≤ c`, the case
-`k = 1` of `TauCeti.integral_Ioi_inv_pow_succ`. At `c = 0` both sides are `0`, the integrand
-not being integrable near `0`. -/
+/-- *The improper integral of $`1 / x^2`*: $`\int_c^{\infty} dx / x^2 = 1 / c` for $`0 \le c`, the
+case $`k = 1` of {name}`TauCeti.integral_Ioi_inv_pow_succ`. At $`c = 0` both sides are $`0`, the
+integrand not being integrable near $`0`. -/
 theorem integral_Ioi_inv_sq {c : ℝ} (hc : 0 ≤ c) : ∫ x in Ioi c, (x ^ 2)⁻¹ = c⁻¹ := by
   rcases hc.eq_or_lt with rfl | hc
   · refine (integral_undef fun h ↦ not_integrableOn_Ioi_rpow (-2) ?_).trans inv_zero.symm
@@ -379,40 +397,40 @@ theorem integral_Ioi_inv_sq {c : ℝ} (hc : 0 ≤ c) : ∫ x in Ioi c, (x ^ 2)�
     simp [Real.rpow_neg hx.le]
   · simpa using integral_Ioi_inv_pow_succ le_rfl hc
 
-/-- `∫_a^b dx / x ^ 2 = 1 / a - 1 / b` over `(a, b]` for `0 < a ≤ b`. -/
+/-- $`\int_a^b dx / x^2 = 1 / a - 1 / b` over $`(a, b]` for $`0 < a \le b`. -/
 theorem integral_Ioc_inv_sq {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     ∫ x in Ioc a b, (x ^ 2)⁻¹ = a⁻¹ - b⁻¹ := by
   rw [← intervalIntegral.integral_of_le hab,
     ← intervalIntegral.integral_Ioi_sub_Ioi (integrableOn_Ioi_inv_sq ha) hab,
     integral_Ioi_inv_sq ha.le, integral_Ioi_inv_sq (ha.le.trans hab)]
 
-/-- `∫_{-∞}^0 e^{a s} ds = 1 / a` for `0 < a`, as a Lebesgue integral. -/
+/-- $`\int_{-\infty}^0 e^{a s} ds = 1 / a` for $`0 < a`, as a Lebesgue integral. -/
 theorem lintegral_Iic_ofReal_exp_mul {a : ℝ} (ha : 0 < a) :
     ∫⁻ s in Iic 0, ENNReal.ofReal (Real.exp (a * s)) = ENNReal.ofReal a⁻¹ := by
   rw [← ofReal_integral_eq_lintegral_ofReal (integrableOn_exp_mul_Iic ha 0)
     (ae_of_all _ fun _ => (Real.exp_pos _).le), integral_exp_mul_Iic ha]
   simp
 
-/-- `∫_c^∞ e^{a s} ds = -e^{a c} / a` for `a < 0`, as a Lebesgue integral. -/
+/-- $`\int_c^{\infty} e^{a s} ds = -e^{a c} / a` for $`a < 0`, as a Lebesgue integral. -/
 theorem lintegral_Ioi_ofReal_exp_mul {a : ℝ} (ha : a < 0) (c : ℝ) :
     ∫⁻ s in Ioi c, ENNReal.ofReal (Real.exp (a * s)) =
       ENNReal.ofReal (-Real.exp (a * c) / a) := by
   rw [← ofReal_integral_eq_lintegral_ofReal (integrableOn_exp_mul_Ioi ha c)
     (ae_of_all _ fun _ => (Real.exp_pos _).le), integral_exp_mul_Ioi ha]
 
-/-- `∫_0^∞ e^{-a s} ds = 1 / a` for `0 < a`, as a Lebesgue integral. -/
+/-- $`\int_0^{\infty} e^{-a s} ds = 1 / a` for $`0 < a`, as a Lebesgue integral. -/
 theorem lintegral_Ioi_ofReal_exp_neg_mul {a : ℝ} (ha : 0 < a) :
     ∫⁻ s in Ioi 0, ENNReal.ofReal (Real.exp (-a * s)) = ENNReal.ofReal a⁻¹ := by
   rw [lintegral_Ioi_ofReal_exp_mul (neg_neg_of_pos ha)]
   simp
 
-/-- `∫_0^∞ e^{-a s} ds = 1 / a` for `0 < a`, as a Bochner integral. -/
+/-- $`\int_0^{\infty} e^{-a s} ds = 1 / a` for $`0 < a`, as a Bochner integral. -/
 theorem integral_Ioi_exp_neg_mul {a : ℝ} (ha : 0 < a) :
     ∫ s in Ioi 0, Real.exp (-a * s) = a⁻¹ := by
   rw [integral_exp_mul_Ioi (neg_neg_of_pos ha)]
   simp
 
-/-- `∫_c^∞ t ^ a dt = -c ^ (a + 1) / (a + 1)` for `a < -1` and `0 < c`, as a Lebesgue
+/-- $`\int_c^{\infty} t^a dt = -c^{a + 1} / (a + 1)` for $`a < -1` and $`0 < c`, as a Lebesgue
 integral. -/
 theorem lintegral_Ioi_ofReal_rpow_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) :
     ∫⁻ t in Ioi c, ENNReal.ofReal (t ^ a) = ENNReal.ofReal (-c ^ (a + 1) / (a + 1)) := by
@@ -420,7 +438,8 @@ theorem lintegral_Ioi_ofReal_rpow_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) :
     ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht =>
       (Real.rpow_pos_of_pos (hc.trans ht) _).le)), integral_Ioi_rpow_of_lt ha hc]
 
-/-- For `a < -1` and `0 < c`, the function `t ↦ t ^ a * log t` is integrable on `(c, ∞)`. -/
+/-- For $`a < -1` and $`0 < c`, the function $`t \mapsto t^a \cdot \log t` is integrable on
+$`(c, \infty)`. -/
 theorem integrableOn_Ioi_rpow_mul_log_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) :
     IntegrableOn (fun t : ℝ ↦ t ^ a * Real.log t) (Ioi c) := by
   set M := max c 1
@@ -435,7 +454,7 @@ theorem integrableOn_Ioi_rpow_mul_log_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < 
   rw [← Ioc_union_Ioi_eq_Ioi (le_max_left c 1)]
   exact h_cpt.union h_tail
 
-/-- **The improper integral `∫_c^∞ t ^ a * log t dt`** for `a < -1` and `0 < c`. -/
+/-- *The improper integral $`\int_c^{\infty} t^a \log t \, dt`* for $`a < -1` and $`0 < c`. -/
 theorem integral_Ioi_rpow_mul_log_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) :
     ∫ t in Ioi c, t ^ a * Real.log t =
       c ^ (a + 1) * (1 - (a + 1) * Real.log c) / (a + 1) ^ 2 := by
@@ -463,7 +482,7 @@ theorem integral_Ioi_rpow_mul_log_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) :
   rw [integral_Ioi_of_hasDerivAt_of_tendsto' hd (integrableOn_Ioi_rpow_mul_log_of_lt ha hc) ht]
   ring
 
-/-- `t ↦ exp (-t) / t` is integrable on `(a, ∞)` for every `a > 0`. -/
+/-- $`t \mapsto \exp (-t) / t` is integrable on $`(a, \infty)` for every $`a > 0`. -/
 theorem integrableOn_exp_neg_div_Ioi {a : ℝ} (ha : 0 < a) :
     IntegrableOn (fun t : ℝ ↦ Real.exp (-t) / t) (Ioi a) := by
   refine Integrable.mono' (g := fun t : ℝ ↦ Real.exp (-t) / a)
@@ -473,7 +492,7 @@ theorem integrableOn_exp_neg_div_Ioi {a : ℝ} (ha : 0 < a) :
   rw [Real.norm_eq_abs, abs_div, abs_of_pos (Real.exp_pos _), abs_of_pos (ha.trans ht)]
   exact div_le_div_of_nonneg_left (Real.exp_pos _).le ha ht.le
 
-/-- `u ↦ exp u / u` is integrable on `(-∞, y]` whenever `y < 0`. -/
+/-- $`u \mapsto \exp u / u` is integrable on $`(-\infty, y]` whenever $`y < 0`. -/
 theorem integrableOn_exp_div_Iic {y : ℝ} (hy : y < 0) :
     IntegrableOn (fun u : ℝ ↦ Real.exp u / u) (Iic y) := by
   have hcomp := (MeasurePreserving.integrableOn_comp_preimage (Measure.measurePreserving_neg _)
@@ -483,8 +502,9 @@ theorem integrableOn_exp_div_Iic {y : ℝ} (hy : y < 0) :
   rw [integrableOn_Iic_iff_integrableOn_Iio]
   exact hIio
 
-/-- For `a < -1`, the function `w ↦ w ^ a √(w / (w - 1))` is integrable on `(1, ∞)`: near `1`
-it is `O((w - 1) ^ (-1 / 2))`, and on `(2, ∞)` it is at most `√2 w ^ a`. -/
+/-- For $`a < -1`, the function {lean}`fun w : ℝ ↦ w ^ a * √(w / (w - 1))` is
+integrable on $`(1, \infty)`: near $`1` it is $`O((w - 1)^{-1 / 2})`,
+and on $`(2, \infty)` it is at most $`\sqrt{2} w^a`. -/
 theorem integrableOn_rpow_mul_sqrt_div_sub_one {a : ℝ} (ha : a < -1) :
     IntegrableOn (fun w : ℝ ↦ w ^ a * √(w / (w - 1))) (Ioi 1) := by
   have hmeas : AEStronglyMeasurable (fun w : ℝ ↦ w ^ a * √(w / (w - 1))) :=

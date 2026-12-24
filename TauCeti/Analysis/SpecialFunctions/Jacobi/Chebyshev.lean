@@ -10,24 +10,29 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Orthogonality
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Measure
 import TauCeti.RingTheory.Polynomial.Jacobi.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Jacobi measure and norms at the parameters `-1/2, -1/2`
+# The Jacobi measure and norms at the parameters $`-1/2, -1/2`
 
-At `α = β = -1/2` the Jacobi weight `(1 - x) ^ α (1 + x) ^ β` on `(-1, 1)` is the Chebyshev weight
-`(1 - x²)^(-1/2)`, and the Jacobi polynomial `Pₙ^{(-1/2,-1/2)}` is `(1/2)ₙ / n!` times the Chebyshev
-polynomial `Tₙ` (`Polynomial.jacobi_neg_half_neg_half_eq_T`). This file identifies the Jacobi
-measure with Mathlib's Chebyshev measure `Polynomial.Chebyshev.measureT` and computes the norms
-`hₙ = Polynomial.jacobiNormSq (-1/2) (-1/2) n` from Mathlib's Chebyshev integrals: `h₀ = π` and
-`hₙ = ((1/2)ₙ / n!)² π / 2` for `n ≥ 1`. This is the edge `α + β = -1` of the norm formula, where
-the case `n = 0` is separate.
+At $`\alpha = \beta = -1/2` the Jacobi weight $`(1 - x)^{\alpha} (1 + x)^{\beta}` on $`(-1, 1)` is
+the Chebyshev weight $`(1 - x^2)^{-1/2}`, and the Jacobi polynomial $`P_n^{(-1/2,-1/2)}` is
+$`(1/2)_n / n!` times the Chebyshev polynomial $`T_n`
+({name}`Polynomial.jacobi_neg_half_neg_half_eq_T`). This file identifies the Jacobi measure with
+Mathlib's Chebyshev measure {name}`Polynomial.Chebyshev.measureT` and computes the norms
+{forward_lean}`hₙ = Polynomial.jacobiNormSq (-1/2) (-1/2) n` from Mathlib's Chebyshev integrals:
+$`h_0 = \pi` and $`h_n = ((1/2)_n / n!)^2 \pi / 2` for $`n \ge 1`. This is the edge
+$`\alpha + \beta = -1` of the norm formula, where the case $`n = 0` is separate.
 
 ## Main statements
 
-* `Polynomial.jacobiMeasure_neg_half_neg_half_eq_measureT`:
-  `jacobiMeasure (-1/2) (-1/2) = Chebyshev.measureT`.
-* `Polynomial.jacobiNormSq_neg_half_neg_half_zero`: `h₀ = π`.
-* `Polynomial.jacobiNormSq_neg_half_neg_half_succ`: `hₙ₊₁ = ((1/2)ₙ₊₁ / (n + 1)!)² π / 2`.
+* {forward}`Polynomial.jacobiMeasure_neg_half_neg_half_eq_measureT`:
+  {forward_lean (ns := Polynomial)}`jacobiMeasure (-1/2) (-1/2) = Chebyshev.measureT`.
+* {forward}`Polynomial.jacobiNormSq_neg_half_neg_half_zero`: $`h_0 = \pi`.
+* {forward}`Polynomial.jacobiNormSq_neg_half_neg_half_succ`:
+  $`h_{n+1} = ((1/2)_{n+1} / (n + 1)!)^2 \pi / 2`.
 
 ## References
 
@@ -40,9 +45,9 @@ open MeasureTheory ProbabilityTheory Real Set
 
 namespace Polynomial
 
-/-- **The Jacobi measure at `-1/2, -1/2` is the Chebyshev measure.** The Jacobi measure
-`(1 - x) ^ (-1/2) (1 + x) ^ (-1/2) dx` on `(-1, 1)` is Mathlib's `Polynomial.Chebyshev.measureT`,
-the measure `dx / √(1 - x²)` on `(-1, 1]`. -/
+/-- *The Jacobi measure at $`-1/2, -1/2` is the Chebyshev measure.* The Jacobi measure
+$`(1 - x)^{-1/2} (1 + x)^{-1/2} dx` on $`(-1, 1)` is Mathlib's
+{name}`Polynomial.Chebyshev.measureT`, the measure $`dx / \sqrt{1 - x^2}` on $`(-1, 1]`. -/
 theorem jacobiMeasure_neg_half_neg_half_eq_measureT :
     jacobiMeasure (-1 / 2) (-1 / 2) = Chebyshev.measureT := by
   rw [TauCeti.chebyshevMeasureT_eq_withDensity, ← Measure.restrict_congr_set Ioo_ae_eq_Ioc,
@@ -56,16 +61,16 @@ theorem jacobiMeasure_neg_half_neg_half_eq_measureT :
   rw [← mul_rpow h₁ h₂, sqrt_eq_rpow, inv_rpow h₃, ← rpow_neg h₃,
     show (1 - x) * (1 + x) = 1 - x ^ 2 by ring, neg_div]
 
-/-- The norm `h₀` of the Jacobi polynomials at `-1/2, -1/2` is `π`, the total mass of the
+/-- The norm $`h_0` of the Jacobi polynomials at $`-1/2, -1/2` is $`\pi`, the total mass of the
 Chebyshev measure. -/
 theorem jacobiNormSq_neg_half_neg_half_zero : jacobiNormSq (-1 / 2) (-1 / 2) 0 = π := by
   rw [jacobiNormSq_zero, show (-1 / 2 : ℝ) + -1 / 2 + 1 = 0 by norm_num,
     show (-1 / 2 : ℝ) + 1 = 1 / 2 by norm_num, rpow_zero, one_mul, beta_one_half_one_half]
 
-/-- The norms `hₙ₊₁` of the Jacobi polynomials at `-1/2, -1/2` are
-`((1/2)ₙ₊₁ / (n + 1)!)² π / 2`: the square of the scale in
-`Polynomial.jacobi_neg_half_neg_half_eq_C_mul_T` times the norm `π / 2` of `Tₙ₊₁` under
-`Polynomial.Chebyshev.measureT`. -/
+/-- The norms $`h_{n+1}` of the Jacobi polynomials at $`-1/2, -1/2` are
+$`((1/2)_{n+1} / (n + 1)!)^2 \pi / 2`: the square of the scale in
+{name}`Polynomial.jacobi_neg_half_neg_half_eq_C_mul_T` times the norm $`\pi / 2` of $`T_{n+1}` under
+{name}`Polynomial.Chebyshev.measureT`. -/
 theorem jacobiNormSq_neg_half_neg_half_succ (n : ℕ) :
     jacobiNormSq (-1 / 2) (-1 / 2) (n + 1) =
       ((ascPochhammer ℝ (n + 1)).eval (1 / 2) / (n + 1).factorial) ^ 2 * (π / 2) := by

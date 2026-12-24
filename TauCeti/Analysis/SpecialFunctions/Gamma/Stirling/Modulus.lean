@@ -10,24 +10,26 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 
+set_option doc.verso true
+
 /-!
 # Explicit two-sided bounds for the modulus of Gamma
 
-For `s = σ + it` in the closed right half-plane with `t ≠ 0`, this file proves
+For $`s = \sigma + it` in the closed right half-plane with $`t \ne 0`, this file proves
 
-`√(2π) ‖s‖^(σ - 1/2) exp (-π |t| / 2) exp (-σ³ / (3t²)) < ‖Γ(s)‖`
+$`\sqrt{2\pi} \|s\|^{\sigma - 1/2} \exp (-\pi |t| / 2) \exp (-\sigma^3 / (3t^2)) < \|\Gamma(s)\|`
 
-and the upper bound with the last exponential replaced by `exp (1 / (6 ‖s‖))`.
+and the upper bound with the last exponential replaced by $`\exp (1 / (6 \|s\|))`.
 The constants and thresholds are explicit, so the estimates can be used directly to bound
-gamma factors in functional equations. The additive form for `log ‖Γ(s)‖` is also provided.
+gamma factors in functional equations. The additive form for $`\log \|\Gamma(s)\|` is also provided.
 
-These inequalities use Stieltjes' sector estimate and positivity of the real part of the
-Stirling remainder. The lower bound sharpens the factor `exp (-σ³ / t²)` in Ramaré's estimate
-by using the cubic Taylor lower bound for the arctangent.
+These inequalities use Stieltjes' sector estimate and positivity of the real part of the Stirling
+remainder. The lower bound sharpens the factor $`\exp (-\sigma^3 / t^2)` in Ramaré's estimate by
+using the cubic Taylor lower bound for the arctangent.
 
 ## References
 
-* O. Ramaré, *Excursions in Multiplicative Number Theory*, Birkhäuser/Springer (2022), §20.2.
+* O. Ramaré, _Excursions in Multiplicative Number Theory_, Birkhäuser/Springer (2022), §20.2.
 * [NIST DLMF, §5.11 (asymptotic expansions of Gamma)](https://dlmf.nist.gov/5.11).
 -/
 
@@ -61,7 +63,7 @@ private theorem log_norm_Gamma_bounds_of_im_pos {s : ℂ} (hσ : 0 ≤ s.re) (ht
   constructor <;> nlinarith
 
 /-- Explicit two-sided logarithmic Stirling bounds in the closed right half-plane off the
-real axis. The lower error is `-σ³ / (3t²)` and the upper error is `1 / (6 ‖s‖)`. -/
+real axis. The lower error is $`-\sigma^3 / (3t^2)` and the upper error is $`1 / (6 \|s\|)`. -/
 theorem log_norm_Gamma_bounds {s : ℂ} (hσ : 0 ≤ s.re) (ht : s.im ≠ 0) :
     Real.log (2 * π) / 2 + (s.re - 1 / 2) * Real.log ‖s‖ - π * |s.im| / 2 -
         s.re ^ 3 / (3 * s.im ^ 2) < Real.log ‖Complex.Gamma s‖ ∧
@@ -74,8 +76,9 @@ theorem log_norm_Gamma_bounds {s : ℂ} (hσ : 0 ≤ s.re) (ht : s.im ≠ 0) :
     simpa [Complex.Gamma_conj, abs_of_neg ht] using h
   · simpa [abs_of_pos ht] using log_norm_Gamma_bounds_of_im_pos hσ ht
 
-/-- Explicit Stirling bounds for `‖Γ(s)‖`, valid in the closed right half-plane when `Im s ≠ 0`.
-The lower bound has the sharper factor `exp (-σ³ / (3t²))`. -/
+/-- Explicit Stirling bounds for $`\|\Gamma(s)\|`, valid in the closed right half-plane when
+$`\operatorname{Im} s \ne 0`. The lower bound has the sharper factor $`\exp (-\sigma^3 / (3t^2))`.
+-/
 theorem norm_Gamma_bounds {s : ℂ} (hσ : 0 ≤ s.re) (ht : s.im ≠ 0) :
     Real.sqrt (2 * π) * ‖s‖ ^ (s.re - 1 / 2) * Real.exp (-(π * |s.im| / 2)) *
         Real.exp (-(s.re ^ 3 / (3 * s.im ^ 2))) < ‖Complex.Gamma s‖ ∧

@@ -16,39 +16,44 @@ public import TauCeti.Analysis.Calculus.Deriv.Fract
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.HalfAngle
 public import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Analysis.SpecialFunctions.Integrals.Periodic.Stieltjes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform sectorial digamma asymptotics
 
-For `0 < δ < π`, uniformly on `|arg s| ≤ π - δ`,
-`‖digamma s - log s‖ ≤ (1 + 4 / (1 - cos δ) ^ 2) / ‖s‖`.
-In particular, the difference is `O(1 / ‖s‖)` along the cocompact filter on that sector.
+For $`0 < \delta < \pi`, uniformly on $`|\arg s| \le \pi - \delta`,
+$`\|\operatorname{digamma}(s) - \log s\| \le (1 + 4 / (1 - \cos \delta)^2) / \|s\|`.
+In particular, the difference is $`O(1 / \|s\|)` along the cocompact filter on that sector.
 
-The proof starts from Abel's finite summation formula for `(s + n)⁻¹`. Its remainder is an
-integral of `fract t / (s + t)^2`. A sectorial denominator bound controls the integral uniformly
-in the cutoff; Gauss' series identifies the limit (`Complex.tendsto_log_add_sub_sum_inv_add`). This
-gives the leading-order consequence of [DLMF 5.11.2](https://dlmf.nist.gov/5.11.E2), with the
-explicit error bound above.
+The proof starts from Abel's finite summation formula for $`(s + n)^{-1}`. Its remainder is an
+integral of $`\operatorname{fract}(t) / (s + t)^2`. A sectorial denominator bound controls the
+integral uniformly in the cutoff; Gauss' series identifies the limit
+({name}`Complex.tendsto_log_add_sub_sum_inv_add`). This gives the leading-order consequence of [DLMF
+5.11.2](https://dlmf.nist.gov/5.11.E2), with the explicit error bound above.
 
-Integrating the sawtooth `fract t - 1/2` in that remainder by parts against the periodic kernel
-`P₂(t) = (fract t ^ 2 - fract t) / 2`, which vanishes at the integers and has `|P₂| ≤ 1/8`, gives
-the exact improper-integral representation
-`digamma s - log s + 1 / (2s) = -2 ∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (s + t) ^ 3 dt`
-(`Complex.digamma_sub_log_add_inv_two_mul_eq_integral`), Nemes's explicit slit-plane bound
-`‖digamma z - log z + 1 / (2z)‖ ≤ 1 / (8 * cos (arg z / 2) ^ 3 * ‖z‖ ^ 2)`
-(`Complex.norm_digamma_sub_log_add_inv_two_mul_le`), and the second-order sector bound
-`‖digamma s - log s + 1 / (2s)‖ ≤ 1 / (8 * sin (δ / 2) ^ 3 * ‖s‖ ^ 2)` for `0 < δ`
-(`Complex.norm_digamma_sub_log_add_inv_two_mul_le_of_abs_arg_le`). This is the input to Stirling's
-formula on sectors and to the Stieltjes representation of the Stirling remainder, corresponding to
-[DLMF 5.11.1](https://dlmf.nist.gov/5.11.E1) and [DLMF 5.11.2](https://dlmf.nist.gov/5.11.E2).
+Integrating the sawtooth $`\operatorname{fract}(t) - 1/2` in that remainder by parts against the
+periodic kernel $`P_2(t) = (\operatorname{fract}(t)^2 - \operatorname{fract}(t)) / 2`, which
+vanishes at the integers and has $`|P_2| \le 1/8`, gives the exact improper-integral representation
+$`\operatorname{digamma}(s) - \log s + 1 / (2s) = -2 \int_{t > 0} ((\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2) / (s + t)^3 \, dt`
+({forward}`Complex.digamma_sub_log_add_inv_two_mul_eq_integral`), Nemes's explicit slit-plane bound
+$`\|\operatorname{digamma}(z) - \log z + 1 / (2z)\| \le 1 / (8 \cos(\arg z / 2)^3 \|z\|^2)`
+({forward}`Complex.norm_digamma_sub_log_add_inv_two_mul_le`), and the second-order sector bound
+$`\|\operatorname{digamma}(s) - \log s + 1 / (2s)\| \le 1 / (8 \sin(\delta / 2)^3 \|s\|^2)` for
+$`0 < \delta` ({forward}`Complex.norm_digamma_sub_log_add_inv_two_mul_le_of_abs_arg_le`). This is
+the input to Stirling's formula on sectors and to the Stieltjes representation of the Stirling
+remainder, corresponding to [DLMF 5.11.1](https://dlmf.nist.gov/5.11.E1) and [DLMF
+5.11.2](https://dlmf.nist.gov/5.11.E2).
 
-On the closed right half-plane, `Complex.abs_re_digamma_sub_le_of_re_nonneg` bounds the error in
-the real part by `1 / (2 * √2 * ‖z‖ ^ 2)`, using the sector bound and Mathlib's
-`Complex.abs_re_le_norm`. The case `z = 0` uses Lean's totalized values at the pole.
+On the closed right half-plane, {forward}`Complex.abs_re_digamma_sub_le_of_re_nonneg` bounds the
+error in the real part by $`1 / (2 \cdot \sqrt{2} \cdot \|z\|^2)`, using the sector bound and
+Mathlib's {name}`Complex.abs_re_le_norm`. The case $`z = 0` uses Lean's totalized values at the
+pole.
 
-The positive-strip estimate `Complex.exists_norm_digamma_le_log` supplies the logarithmic
-growth needed in the archimedean term of explicit formulas. Its proof adapts Robby
-Sneiderman’s strip argument from
+The positive-strip estimate {forward}`Complex.exists_norm_digamma_le_log` supplies the logarithmic
+growth needed in the archimedean term of explicit formulas. Its proof adapts Robby Sneiderman’s
+strip argument from
 [PrimeNumberTheoremAnd](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/83f85e91fccdeecc8248fe6d51c30edfb3a07d15/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/DigammaBounds.lean).
 
 The finite summation identity is exposed separately for subsequent integral representations
@@ -121,8 +126,8 @@ private theorem integral_add_one_div_add_sq {s : ℂ} (hs : s ∈ slitPlane) (N 
     integral_eq_sub_of_hasDerivAt hderiv
       ((continuousOn_add_one_div_add_sq hs N).intervalIntegrable_of_Icc (Nat.cast_nonneg N))
 
-/-- Abel summation with unit weights for `(s + k)⁻¹`, with the derivative of `(s + t)⁻¹` in the
-remainder. -/
+/-- Abel summation with unit weights for $`(s + k)^{-1}`, with the derivative of $`(s + t)^{-1}` in
+the remainder. -/
 private theorem sum_inv_add_eq_sub_integral_floor {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     ∑ k ∈ Finset.Icc 0 N, (s + k)⁻¹ = (s + N)⁻¹ * ((N : ℂ) + 1) -
       ∫ t in Ioc (0 : ℝ) N, -1 / (s + t) ^ 2 * ((⌊t⌋₊ : ℂ) + 1) := by
@@ -141,8 +146,8 @@ private theorem sum_inv_add_eq_sub_integral_floor {s : ℂ} (hs : s ∈ slitPlan
   dsimp [f] at hA
   rw [hA]
 
-/-- Splitting `⌊t⌋₊ + 1 = (t + 1) - fract t` separates the Abel remainder into a smooth kernel
-and the fractional-part kernel. -/
+/-- Splitting $`\lfloor t \rfloor_+ + 1 = (t + 1) - \operatorname{fract}(t)` separates the Abel
+remainder into a smooth kernel and the fractional-part kernel. -/
 private theorem integral_floor_eq_neg_add_integral_fract {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     ∫ t in Ioc (0 : ℝ) N, -1 / (s + t) ^ 2 * ((⌊t⌋₊ : ℂ) + 1) =
       -(∫ t : ℝ in 0..(N : ℝ), ((t : ℂ) + 1) / (s + t) ^ 2) +
@@ -161,7 +166,7 @@ private theorem integral_floor_eq_neg_add_integral_fract {s : ℂ} (hs : s ∈ s
   · exact intervalIntegrable_fract_div_add_sq hs N
 
 /-- Abel summation for the reciprocal progression, with its exact fractional-part remainder.
-The sum includes both endpoints; the integral ends at `N`. -/
+The sum includes both endpoints; the integral ends at {lean}`N`. -/
 theorem sum_inv_add_eq_log_sub_integral_fract {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     ∑ k ∈ Finset.Icc 0 N, (s + k)⁻¹ = Complex.log (s + N) - Complex.log s + s⁻¹ -
       ∫ t : ℝ in 0..(N : ℝ), ((Int.fract t : ℝ) : ℂ) / (s + t) ^ 2 := by
@@ -249,7 +254,7 @@ theorem norm_digamma_sub_log_le_of_abs_arg_le {s : ℂ} {δ : ℝ}
     norm_num
   rw [heq]
 
-/-- Digamma differs from the principal logarithm by `O(1 / ‖s‖)` uniformly on a closed sector
+/-- Digamma differs from the principal logarithm by $`O(1 / \|s\|)` uniformly on a closed sector
 separated from the negative real axis. -/
 theorem isBigO_digamma_sub_log_sector {δ : ℝ} (hδ : 0 < δ) (hδπ : δ < Real.pi) :
     (fun s : ℂ ↦ digamma s - Complex.log s)
@@ -261,7 +266,7 @@ theorem isBigO_digamma_sub_log_sector {δ : ℝ} (hδ : 0 < δ) (hδπ : δ < Re
   simpa only [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg s)),
     div_eq_mul_inv] using norm_digamma_sub_log_le_of_abs_arg_le hδ hδπ hs
 
-/-! ### The second-order sectorial digamma bound -/
+/-! ## The second-order sectorial digamma bound -/
 
 private theorem integral_inv_add_sq {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     ∫ t : ℝ in 0..(N : ℝ), ((s + (t : ℂ)) ^ 2)⁻¹ = s⁻¹ - (s + N)⁻¹ := by
@@ -276,7 +281,8 @@ private theorem integral_inv_add_sq {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
   simp only [ofReal_natCast, ofReal_zero, add_zero]
   ring
 
-/-- Integration by parts against `P₂`: the boundary terms vanish at the integers `0` and `N`. -/
+/-- Integration by parts against $`P_2`: the boundary terms vanish at the integers $`0` and
+{lean}`N`. -/
 private theorem integral_fract_sub_half_div_add_sq {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     ∫ t : ℝ in 0..(N : ℝ), ((Int.fract t - 1 / 2 : ℝ) : ℂ) / (s + t) ^ 2 =
       2 * ∫ t : ℝ in 0..(N : ℝ),
@@ -335,8 +341,8 @@ private theorem integral_fract_sub_half_div_add_sq {s : ℂ} (hs : s ∈ slitPla
   · exact (hcont3.intervalIntegrable_of_Icc hN).continuousOn_mul
       (continuous_ofReal.comp (Int.continuous_fract_sq_sub_fract.div_const 2)).continuousOn
 
-/-- The fractional-part remainder minus its mean `1 / (2s)` is the `P₂` remainder up to the
-boundary term `-1 / (2 (s + N))`. -/
+/-- The fractional-part remainder minus its mean $`1 / (2s)` is the $`P_2` remainder up to the
+boundary term $`-1 / (2 (s + N))`. -/
 private theorem integral_fract_div_add_sq_sub_inv_two_mul {s : ℂ} (hs : s ∈ slitPlane) (N : ℕ) :
     (∫ t : ℝ in 0..(N : ℝ), ((Int.fract t : ℝ) : ℂ) / (s + t) ^ 2) - (2 * s)⁻¹ =
       -(2 * (s + N))⁻¹ + 2 * ∫ t : ℝ in 0..(N : ℝ),
@@ -361,10 +367,10 @@ private theorem integral_fract_div_add_sq_sub_inv_two_mul {s : ℂ} (hs : s ∈ 
   field_simp [slitPlane_ne_zero hs, add_natCast_ne_zero hs N]
   ring
 
-/-- Exact `P₂` Stieltjes integral representation of `ψ(s) - log s + 1 / (2s)` for
-`s ∈ slitPlane ∪ {0}`:
-`digamma s - log s + (2 * s)⁻¹ = -2 * ∫_{t > 0} ((fract t - fract t ^ 2) / 2) / (s + t) ^ 3 dt`
-(at `s = 0` the integrand is not integrable and both sides vanish). -/
+/-- Exact $`P_2` Stieltjes integral representation of $`\psi(s) - \log s + 1 / (2s)` for
+{lean}`s ∈ slitPlane ∪ {0}`:
+$`\operatorname{digamma}(s) - \log s + (2 s)^{-1} = -2 \int_{t > 0} ((\operatorname{fract}(t) - \operatorname{fract}(t)^2) / 2) / (s + t)^3 \, dt`
+(at $`s = 0` the integrand is not integrable and both sides vanish). -/
 theorem digamma_sub_log_add_inv_two_mul_eq_integral {s : ℂ} (hs : s ∈ slitPlane ∪ {0}) :
     digamma s - Complex.log s + (2 * s)⁻¹ =
       -2 * ∫ t : ℝ in Ioi 0, (((Int.fract t - Int.fract t ^ 2) / 2 : ℝ) : ℂ) / (s + t) ^ 3 := by
@@ -409,9 +415,9 @@ theorem digamma_sub_log_add_inv_two_mul_eq_integral {s : ℂ} (hs : s ∈ slitPl
       (mt (TauCeti.integrableOn_Ioi_fract_sub_fract_sq_div_add_pow_iff (z := 0) (j := 1)).mp
         (by simp)), mul_zero]
 
-/-- Nemes's explicit bound for `ψ(z) - log z + 1 / (2z)` on `slitPlane ∪ {0}` (`j = 1` of the
-periodic-quadratic Stieltjes bound; at `z = 0` both sides vanish):
-`‖digamma z - log z + 1 / (2z)‖ ≤ 1 / (8 * cos (arg z / 2) ^ 3 * ‖z‖ ^ 2)`. -/
+/-- Nemes's explicit bound for $`\psi(z) - \log z + 1 / (2z)` on {lean}`slitPlane ∪ {0}` ($`j = 1`
+of the periodic-quadratic Stieltjes bound; at $`z = 0` both sides vanish):
+$`\|\operatorname{digamma}(z) - \log z + 1 / (2z)\| \le 1 / (8 \cos(\arg z / 2)^3 \|z\|^2)`. -/
 theorem norm_digamma_sub_log_add_inv_two_mul_le {z : ℂ} (hz : z ∈ slitPlane ∪ {0}) :
     ‖digamma z - Complex.log z + (2 * z)⁻¹‖ ≤
       1 / (8 * Real.cos (z.arg / 2) ^ 3 * ‖z‖ ^ 2) := by
@@ -421,8 +427,8 @@ theorem norm_digamma_sub_log_add_inv_two_mul_le {z : ℂ} (hz : z ∈ slitPlane 
   norm_num [one_div, mul_inv]
   ring
 
-/-- The second-order sectorial digamma bound: for `0 < δ` and `|arg s| ≤ π - δ`,
-`‖ψ(s) - log s + 1 / (2s)‖ ≤ 1 / (8 * sin (δ / 2) ^ 3 * ‖s‖ ^ 2)`. -/
+/-- The second-order sectorial digamma bound: for $`0 < \delta` and {lean}`|arg s| ≤ π - δ`,
+$`\|\psi(s) - \log s + 1 / (2s)\| \le 1 / (8 \cdot \sin (\delta / 2)^3 \cdot \|s\|^2)`. -/
 theorem norm_digamma_sub_log_add_inv_two_mul_le_of_abs_arg_le {s : ℂ} {δ : ℝ}
     (hδ : 0 < δ) (hs : |s.arg| ≤ Real.pi - δ) :
     ‖digamma s - Complex.log s + (2 * s)⁻¹‖ ≤ 1 / (8 * Real.sin (δ / 2) ^ 3 * ‖s‖ ^ 2) := by
@@ -435,9 +441,9 @@ theorem norm_digamma_sub_log_add_inv_two_mul_le_of_abs_arg_le {s : ℂ} {δ : �
   exact (norm_digamma_sub_log_add_inv_two_mul_le
     (Or.inl (mem_slitPlane_of_abs_arg_le hδ hs hs0))).trans (by gcongr)
 
-/-- On the closed right half-plane, the real part of the two-term digamma expansion has error
-at most `1 / (2 * √2 * ‖z‖ ^ 2)`, by Nemes's sector bound for `|arg z| ≤ π / 2`.
-At `z = 0` the inequality uses Lean's totalized values, not a classical expansion at the pole. -/
+/-- On the closed right half-plane, the real part of the two-term digamma expansion has error at
+most $`1 / (2 \cdot \sqrt{2} \cdot \|z\|^2)`, by Nemes's sector bound for {lean}`|arg z| ≤ π / 2`.
+At $`z = 0` the inequality uses Lean's totalized values, not a classical expansion at the pole. -/
 theorem abs_re_digamma_sub_le_of_re_nonneg {z : ℂ} (hz : 0 ≤ z.re) :
     |(digamma z).re - (Real.log ‖z‖ - ((2 * z)⁻¹).re)| ≤
       1 / (2 * √2 * ‖z‖ ^ 2) := by
@@ -457,7 +463,7 @@ theorem abs_re_digamma_sub_le_of_re_nonneg {z : ℂ} (hz : 0 ≤ z.re) :
 /-! ### Logarithmic growth to the right of the imaginary axis -/
 
 /-- On the closed right half-plane the error in approximating digamma by the principal
-logarithm is at most `5 / ‖s‖`. At zero this uses the totalized values. -/
+logarithm is at most $`5 / \|s\|`. At zero this uses the totalized values. -/
 theorem norm_digamma_sub_log_le_of_re_nonneg {s : ℂ} (hs : 0 ≤ s.re) :
     ‖digamma s - Complex.log s‖ ≤ 5 / ‖s‖ := by
   have h := norm_digamma_sub_log_le_of_abs_arg_le (s := s) (δ := Real.pi / 2)
@@ -477,7 +483,7 @@ theorem log_abs_im_sub_le_re_digamma {z : ℂ} (hz : 0 < z.re) (hi : z.im ≠ 0)
   linarith [neg_le_of_abs_le h]
 
 /-- On the closed right half-plane, the digamma norm is bounded by the principal logarithm
-norm plus `5 / ‖s‖`. At zero this uses totalized values, not an estimate at the pole. -/
+norm plus $`5 / \|s\|`. At zero this uses totalized values, not an estimate at the pole. -/
 theorem norm_digamma_le_norm_log_add_of_re_nonneg {s : ℂ} (hs : 0 ≤ s.re) :
     ‖digamma s‖ ≤ ‖Complex.log s‖ + 5 / ‖s‖ := by
   have h := norm_digamma_sub_log_le_of_re_nonneg hs
@@ -486,7 +492,7 @@ theorem norm_digamma_le_norm_log_add_of_re_nonneg {s : ℂ} (hs : 0 ≤ s.re) :
       simpa only [add_sub_cancel] using norm_add_le (Complex.log s) (digamma s - Complex.log s)
     _ ≤ _ := add_le_add_right h _
 
-/-- In the closed right half-plane at modulus at least `1`, the digamma function grows
+/-- In the closed right half-plane at modulus at least $`1`, the digamma function grows
 at most logarithmically in the modulus. -/
 theorem norm_digamma_le_log_norm_add_const {s : ℂ} (hs : 0 ≤ s.re) (hn : 1 ≤ ‖s‖) :
     ‖digamma s‖ ≤ Real.log ‖s‖ + (5 + Real.pi / 2) := by
@@ -498,7 +504,7 @@ theorem norm_digamma_le_log_norm_add_const {s : ℂ} (hs : 0 ≤ s.re) (hn : 1 �
 
 /-- Digamma has logarithmic norm growth at every height on each positive vertical strip.
 
-The constant is uniform in the real part, and strips with `b < a` are allowed. This estimate
+The constant is uniform in the real part, and strips with $`b < a` are allowed. This estimate
 controls the gamma logarithmic derivative in archimedean explicit-formula integrals. -/
 theorem exists_norm_digamma_le_log {a b : ℝ} (ha : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∀ s : ℂ, s.re ∈ Icc a b →

@@ -9,14 +9,18 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Growth
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.GrowthScale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary Gamma majorants on the right half-plane
 
 Comparison with real Gamma gives a power bound depending only on the real part when
-`1 ≤ Re z`. One recurrence extends this to the closed right half-plane, retaining the
-reciprocal norm factor which accounts for growth near zero. Both estimates hold at every
-height. The closed-half-plane bound includes Mathlib's totalized value `Gamma 0 = 0`.
+$`1 \le \operatorname{Re} z`. One recurrence extends this to the closed right half-plane, retaining
+the reciprocal norm factor which accounts for growth near zero. Both estimates hold at every height.
+The closed-half-plane bound includes Mathlib's totalized value
+{forward_lean (ns := Complex)}`Gamma 0 = 0`.
 
 A nonnegative real dilation of Gamma consequently has logarithmic-exponential growth outside
 the unit disk. This includes the half-scale Gamma function in the real archimedean factor,
@@ -25,11 +29,12 @@ without omitting the annulus where its argument has norm between one half and on
 ## References
 
 * NIST Digital Library of Mathematical Functions, [5.6.6](https://dlmf.nist.gov/5.6.E6).
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, §5.1.
 * Matteo Cipollina, PNT+,
-  `PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/StripBounds.lean`,
-  especially `norm_bound_re_ge_one`, `stirling_bound_re_ge_zero`, and `half_bound_re_ge_zero`.
-  These motivate the polynomial and dilation bounds here.
+  [PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/StripBounds.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/main/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/StripBounds.lean),
+  especially its norm bound for real part at least one, its Stirling bound for nonnegative real
+  part, and its half bound for nonnegative real part. These motivate the polynomial and dilation
+  bounds here.
 -/
 
 public section
@@ -38,7 +43,8 @@ open Real Set
 
 namespace Complex
 
-/-- On `Re z ≥ 1`, Gamma is bounded by a power of the real part, uniformly in the height. -/
+/-- On $`\operatorname{Re} z \ge 1`, Gamma is bounded by a power of the real part, uniformly in the
+height. -/
 theorem norm_Gamma_le_re_add_one_rpow {z : ℂ} (hz : 1 ≤ z.re) :
     ‖Gamma z‖ ≤ (z.re + 1) ^ (z.re + 1) := by
   refine (norm_Gamma_le_Gamma_re (by linarith)).trans ?_

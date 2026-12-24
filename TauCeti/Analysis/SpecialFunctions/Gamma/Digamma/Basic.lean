@@ -9,36 +9,42 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 public import Mathlib.Analysis.Analytic.Basic
 import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of the complex digamma function
 
-Mathlib's complex digamma function `ψ = Complex.digamma` is the logarithmic derivative of `Γ`.
-Away from the nonpositive integers `Γ` is analytic and nonzero, so `ψ = Γ′/Γ` is analytic there,
-in particular on the right half-plane.
+Mathlib's complex digamma function {forward_lean}`ψ = Complex.digamma` is the logarithmic derivative
+of $`\Gamma`. Away from the nonpositive integers $`\Gamma` is analytic and nonzero, so
+$`\psi = \Gamma'/\Gamma` is analytic there, in particular on the right half-plane.
 
 ## Main results
 
-* `Complex.analyticAt_digamma`: complex digamma is analytic away from the nonpositive integers.
-* `Complex.analyticOnNhd_digamma_re_pos`: complex digamma is analytic on the right half-plane.
-* `Complex.continuous_digamma_ofReal_add_mul_I`: continuity along vertical lines in that half-plane.
-* `Complex.exists_norm_digamma_add_natCast_le`: away from the poles, `ψ(a + k)` grows at most
-  linearly in `k : ℕ`, which bounds the coefficients of series such as the logarithmic solutions
-  of the hypergeometric equation.
-* `Complex.mul_deriv_inv_Gamma`: the derivative of reciprocal Gamma multiplied by its argument,
-  expressed through digamma.
+* {forward}`Complex.analyticAt_digamma`: complex digamma is analytic away from the nonpositive
+  integers.
+* {forward}`Complex.analyticOnNhd_digamma_re_pos`: complex digamma is analytic on the right
+  half-plane.
+* {forward}`Complex.continuous_digamma_ofReal_add_mul_I`: continuity along vertical lines in that
+  half-plane.
+* {forward}`Complex.exists_norm_digamma_add_natCast_le`: away from the poles, $`\psi(a + k)` grows
+  at most linearly in $`k : \mathbb{N}`, which bounds the coefficients of series such as the
+  logarithmic solutions of the hypergeometric equation.
+* {forward}`Complex.mul_deriv_inv_Gamma`: the derivative of reciprocal Gamma multiplied by its
+  argument, expressed through digamma.
 -/
 
 public section
 
 namespace Complex
 
-/-- The digamma function is analytic at every `s` that is not a nonpositive integer. -/
+/-- The digamma function is analytic at every {lean}`s` that is not a nonpositive integer. -/
 @[fun_prop]
 theorem analyticAt_digamma {s : ℂ} (hs : ∀ n : ℕ, s ≠ -(n : ℂ)) : AnalyticAt ℂ digamma s := by
   simpa only [digamma_def] using (analyticAt_Gamma hs).logDeriv (Gamma_ne_zero hs)
 
-/-- The digamma function is analytic on the right half-plane `0 < Re s`. -/
+/-- The digamma function is analytic on the right half-plane $`0 < \operatorname{Re} s`. -/
 theorem analyticOnNhd_digamma_re_pos : AnalyticOnNhd ℂ digamma {s : ℂ | 0 < s.re} :=
   fun _ hs => analyticAt_digamma (ne_neg_natCast_of_re_pos hs)
 
@@ -48,8 +54,9 @@ theorem continuous_digamma_ofReal_add_mul_I {σ : ℝ} (hσ : 0 < σ) :
   analyticOnNhd_digamma_re_pos.continuousOn.comp_continuous (by fun_prop) fun _ ↦ by
     simpa using hσ
 
-/-- Away from the poles, `ψ(a + k)` grows at most linearly in `k : ℕ`: by the recurrence
-`ψ(a + k) = ψ(a) + ∑_{j < k} (a + j)⁻¹`, whose terms are bounded uniformly in `j`. -/
+/-- Away from the poles, $`\psi(a + k)` grows at most linearly in $`k : \mathbb{N}`: by the
+recurrence $`\psi(a + k) = \psi(a) + \sum_{j < k} (a + j)^{-1}`, whose terms are bounded uniformly
+in $`j`. -/
 theorem exists_norm_digamma_add_natCast_le {a : ℂ} (ha : ∀ m : ℕ, a ≠ -(m : ℂ)) :
     ∃ A B : ℝ, ∀ k : ℕ, ‖digamma (a + k)‖ ≤ A + B * k := by
   -- the inverses `(a + j)⁻¹` tend to `0`, so they are bounded
@@ -70,12 +77,12 @@ theorem exists_norm_digamma_add_natCast_le {a : ℂ} (ha : ∀ m : ℕ, a ≠ -(
         gcongr
         simpa [mul_comm] using Finset.sum_le_card_nsmul (Finset.range k) _ M fun j _ ↦ hM ⟨j, rfl⟩
 
-/-- The derivative of the reciprocal Gamma function multiplied by `z`: if `z` is not a negative
-integer, then `z (1 / Γ)'(z) = (1 - z ψ(1 + z)) / Γ(z)`. At `z = 0` both sides
-vanish.
+/-- The derivative of the reciprocal Gamma function multiplied by {lean}`z`: if {lean}`z` is not a
+negative integer, then $`z (1 / \Gamma)'(z) = (1 - z \psi(1 + z)) / \Gamma(z)`. At $`z = 0` both
+sides vanish.
 
-Adapted from B. Braams, `lean-DLMF`, `DLMF/Gamma/SeriesExpansions.lean`
-(`mul_deriv_recipGamma`). -/
+Adapted from B. Braams, lean-DLMF, DLMF/Gamma/SeriesExpansions.lean
+(the source's lemma mul\_deriv\_recipGamma). -/
 theorem mul_deriv_inv_Gamma {z : ℂ} (hz : ∀ m : ℕ, z ≠ -((m : ℂ) + 1)) :
     z * deriv (fun w : ℂ => (Gamma w)⁻¹) z = (1 - z * digamma (1 + z)) * (Gamma z)⁻¹ := by
   rcases eq_or_ne z 0 with rfl | hz0

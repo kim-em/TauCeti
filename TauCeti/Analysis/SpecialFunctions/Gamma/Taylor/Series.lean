@@ -16,48 +16,53 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.GaussSeries
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 
+set_option doc.verso true
+
 /-!
-# Taylor series of digamma and `logGamma` at `1`
+# Taylor series of digamma and {name}`TauCeti.logGamma` at $`1`
 
 This file establishes the power series expansions of the digamma function and the logarithmic
-Gamma function around `1` in terms of Euler's constant `γ` and the integer zeta values
-`riemannZeta (k + 2)`:
-* `ψ(1 + z) = -γ + ∑' k, (-1) ^ k * ζ(k + 2) * z ^ (k + 1)` for `‖z‖ < 1`;
-* `logGamma (1 + z) = -γ * z + ∑' k, (-1) ^ k * ζ(k + 2) * z ^ (k + 2) / (k + 2)` for `‖z‖ < 1`.
+Gamma function around $`1` in terms of Euler's constant $`\gamma` and the integer zeta values
+$`\zeta(k + 2)` ({name}`riemannZeta`):
+* $`\psi(1 + z) = -\gamma + \sum_k (-1)^k \zeta(k + 2) z^{k + 1}` for $`\|z\| < 1`;
+* $`\operatorname{logGamma}(1 + z) = -\gamma z + \sum_k (-1)^k \zeta(k + 2) z^{k + 2} / (k + 2)`
+  for $`\|z\| < 1`.
 
-Evaluating linear combinations of these expansions at small rational shifts cancels `γ` and
-selected parities of `ζ(k + 2)`, yielding zeta-value series for logarithms of Gamma quotients
-(such as the odd-zeta expansion of `TauCeti.gammaRadius`).
+Evaluating linear combinations of these expansions at small rational shifts cancels $`\gamma` and
+selected parities of $`\zeta(k + 2)`, yielding zeta-value series for logarithms of Gamma quotients
+(such as the odd-zeta expansion of
+{name (scope := "TauCeti.Analysis.Complex.Conformal.GammaRadius")}`TauCeti.gammaRadius`).
 
-Over `ℂ`, `Complex.log ∘ Complex.Gamma` crosses the branch cut of `Complex.log` elsewhere on
-`Complex.slitPlane`, whereas `TauCeti.logGamma` is already the canonical holomorphic branch on all
-of `Complex.slitPlane`. Since every `z` with `‖z‖ < 1` satisfies `1 + z ∈ Complex.slitPlane`,
-`TauCeti.logGamma (1 + z)` is single-valued and analytic on the entire open unit disc `‖z‖ < 1`,
-the maximal disc around `0` avoiding the pole of `Γ(1 + z)` at `z = -1`. For `x ∈ (-1, 1)`,
-`1 + x > 0`, so `Real.Gamma (1 + x)` is positive and `TauCeti.logGamma (1 + x)` agrees with
-`Real.log (Real.Gamma (1 + x))`, giving the companion real power series for
-`Real.digamma (1 + x)` and `Real.log (Real.Gamma (1 + x))`.
+Over $`\mathbb{C}`, {lean}`Complex.log ∘ Complex.Gamma` crosses the branch cut of
+{name}`Complex.log` elsewhere on {name}`Complex.slitPlane`, whereas {name}`TauCeti.logGamma` is
+already the canonical holomorphic branch on all of {name}`Complex.slitPlane`. Since every $`z`
+with $`\|z\| < 1` has $`1 + z` in {name}`Complex.slitPlane`, $`\operatorname{logGamma}(1 + z)` is
+single-valued and analytic on the entire open unit disc $`\|z\| < 1`, the maximal disc around
+$`0` avoiding the pole of $`\Gamma(1 + z)` at $`z = -1`. For $`x \in (-1, 1)`, $`1 + x > 0`, so
+$`\Gamma(1 + x)` ({name}`Real.Gamma`) is positive and $`\operatorname{logGamma}(1 + x)` agrees
+with $`\log \Gamma(1 + x)`, giving the companion real power series for $`\psi(1 + x)`
+({name}`Real.digamma`) and $`\log \Gamma(1 + x)`.
 
 ## Main results
 
-* `Complex.hasSum_digamma_one_add_add_eulerMascheroniConstant` and
-  `Complex.digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum`: Taylor expansion of
-  `Complex.digamma (1 + z)` for `‖z‖ < 1`.
-* `Real.hasSum_digamma_one_add_add_eulerMascheroniConstant` and
-  `Real.digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum`: Taylor expansion of
-  `Real.digamma (1 + x)` for `|x| < 1`.
-* `TauCeti.hasSum_logGamma_one_add_add_eulerMascheroniConstant_mul` and
-  `TauCeti.logGamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum`: Taylor expansion of
-  `TauCeti.logGamma (1 + z)` for `‖z‖ < 1`.
-* `Real.hasSum_log_Gamma_one_add_add_eulerMascheroniConstant_mul` and
-  `Real.log_Gamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum`: Taylor expansion of
-  `Real.log (Real.Gamma (1 + x))` for `|x| < 1`.
+* {forward}`Complex.hasSum_digamma_one_add_add_eulerMascheroniConstant` and
+  {forward}`Complex.digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum`: Taylor expansion of
+  {name}`Complex.digamma` at $`1 + z` for $`\|z\| < 1`.
+* {forward}`Real.hasSum_digamma_one_add_add_eulerMascheroniConstant` and
+  {forward}`Real.digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum`: Taylor expansion of
+  {name}`Real.digamma` at $`1 + x` for $`|x| < 1`.
+* {forward}`TauCeti.hasSum_logGamma_one_add_add_eulerMascheroniConstant_mul` and
+  {forward}`TauCeti.logGamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum`: Taylor
+  expansion of {name}`TauCeti.logGamma` at $`1 + z` for $`\|z\| < 1`.
+* {forward}`Real.hasSum_log_Gamma_one_add_add_eulerMascheroniConstant_mul` and
+  {forward}`Real.log_Gamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum`: Taylor
+  expansion of $`\log \Gamma(1 + x)` ({name}`Real.log` of {name}`Real.Gamma`) for $`|x| < 1`.
 
 ## References
 
-* [NIST DLMF, equation 5.7.4, and equation 5.7.3 combined with the Taylor series of `log (1 + z)`
-  on `‖z‖ < 1`](https://dlmf.nist.gov/5.7).
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* [NIST DLMF](https://dlmf.nist.gov/5.7), equation 5.7.4, and equation 5.7.3 combined with the
+  Taylor series of $`\log(1 + z)` on $`\|z\| < 1`.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), proof of Theorem 5.1.4.
 -/
 
@@ -136,8 +141,8 @@ private theorem hasSum_zeta_pow_term (z : ℂ) (k : ℕ) :
   simpa [mul_assoc, mul_comm, mul_left_comm, div_eq_mul_inv] using
     h1.mul_left ((-1) ^ k * z ^ (k + 1))
 
-/-- **Taylor series of complex digamma at `1`** (DLMF 5.7.4): for `‖z‖ < 1`,
-`ψ(1 + z) + γ = ∑_{k ≥ 0} (-1) ^ k ζ(k + 2) z ^ (k + 1)`. -/
+/-- *Taylor series of complex digamma at $`1`* (DLMF 5.7.4): for $`\|z\| < 1`,
+$`\psi(1 + z) + \gamma = \sum_{k \ge 0} (-1)^k \zeta(k + 2) z^{k + 1}`. -/
 theorem hasSum_digamma_one_add_add_eulerMascheroniConstant {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k : ℕ ↦ (-1) ^ k * riemannZeta (k + 2) * z ^ (k + 1))
       (digamma (1 + z) + Real.eulerMascheroniConstant) := by
@@ -157,7 +162,7 @@ theorem hasSum_digamma_one_add_add_eulerMascheroniConstant {z : ℂ} (hz : ‖z�
     exact (summable_gaussSeries (1 + z)).hasSum
   rwa [hrow.unique hgauss] at hcol
 
-/-- **Taylor series of complex digamma at `1`**, written with `tsum`. -/
+/-- *Taylor series of complex digamma at $`1`*, written with {name}`tsum`. -/
 theorem digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum {z : ℂ} (hz : ‖z‖ < 1) :
     digamma (1 + z) =
       -Real.eulerMascheroniConstant +
@@ -169,8 +174,8 @@ end Complex
 
 namespace Real
 
-/-- **Taylor series of real digamma at `1`**: for `|x| < 1`,
-`ψ(1 + x) + γ = ∑_{k ≥ 0} (-1) ^ k Re(ζ(k + 2)) x ^ (k + 1)`. -/
+/-- *Taylor series of real digamma at $`1`*: for $`|x| < 1`,
+$`\psi(1 + x) + \gamma = \sum_{k \ge 0} (-1)^k \operatorname{Re}(\zeta(k + 2)) x^{k + 1}`. -/
 theorem hasSum_digamma_one_add_add_eulerMascheroniConstant {x : ℝ} (hx : |x| < 1) :
     HasSum (fun k : ℕ ↦ (-1) ^ k * (riemannZeta (k + 2)).re * x ^ (k + 1))
       (digamma (1 + x) + eulerMascheroniConstant) := by
@@ -190,7 +195,7 @@ theorem hasSum_digamma_one_add_add_eulerMascheroniConstant {x : ℝ} (hx : |x| <
     rw [TauCeti.ofReal_riemannZeta_re (by simp)]
   rw [hterm, Complex.reCLM_apply, Complex.ofReal_re]
 
-/-- **Taylor series of real digamma at `1`**, written with `tsum`. -/
+/-- *Taylor series of real digamma at $`1`*, written with {name}`tsum`. -/
 theorem digamma_one_add_eq_neg_eulerMascheroniConstant_add_tsum {x : ℝ} (hx : |x| < 1) :
     digamma (1 + x) =
       -eulerMascheroniConstant +
@@ -273,9 +278,10 @@ private theorem hasDerivAt_logGamma_one_add_linear {w : ℂ} (hw : ‖w‖ < 1) 
     simpa using (hasDerivAt_id w).const_mul (Real.eulerMascheroniConstant : ℂ)
   exact hcomp.fun_add h2
 
-/-- **Taylor series of `logGamma` at `1`** (DLMF 5.7.3 combined with the Taylor series of
-`log (1 + z)` on `‖z‖ < 1`): for `‖z‖ < 1`,
-`logGamma (1 + z) + γ z = ∑_{k ≥ 0} (-1) ^ k ζ(k + 2) z ^ (k + 2) / (k + 2)`. -/
+/-- *Taylor series of {name}`logGamma` at $`1`* (DLMF 5.7.3 combined with the Taylor series of
+{lean}`log (1 + z)` on $`\|z\| < 1`): for $`\|z\| < 1`,
+$`\operatorname{logGamma}(1 + z) + \gamma z = \sum_{k \ge 0} (-1)^k \zeta(k + 2) z^{k + 2} / (k + 2)`.
+-/
 theorem hasSum_logGamma_one_add_add_eulerMascheroniConstant_mul {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun k : ℕ ↦ (-1) ^ k * riemannZeta (k + 2) * z ^ (k + 2) / (k + 2))
       (logGamma (1 + z) + Real.eulerMascheroniConstant * z) := by
@@ -303,7 +309,7 @@ theorem hasSum_logGamma_one_add_add_eulerMascheroniConstant_mul {z : ℂ} (hz : 
   rw [← heq]
   exact (summable_logGammaSeriesTerm hz).hasSum
 
-/-- **Taylor series of `logGamma` at `1`**, written with `tsum`. -/
+/-- *Taylor series of {name}`logGamma` at $`1`*, written with {name}`tsum`. -/
 theorem logGamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum {z : ℂ} (hz : ‖z‖ < 1) :
     logGamma (1 + z) =
       -Real.eulerMascheroniConstant * z +
@@ -315,9 +321,10 @@ end TauCeti
 
 namespace Real
 
-/-- **Taylor series of `log (Gamma (1 + x))` at `0`** (DLMF 5.7.3 combined with the Taylor series
-of `log (1 + x)` on `|x| < 1`): for `|x| < 1`,
-`log (Gamma (1 + x)) + γ x = ∑_{k ≥ 0} (-1) ^ k Re(ζ(k + 2)) x ^ (k + 2) / (k + 2)`. -/
+/-- *Taylor series of {lean}`log (Gamma (1 + x))` at $`0`* (DLMF 5.7.3 combined with the Taylor
+series of {lean}`log (1 + x)` on $`|x| < 1`): for $`|x| < 1`,
+$`\log(\Gamma(1 + x)) + \gamma x = \sum_{k \ge 0} (-1)^k \operatorname{Re}(\zeta(k + 2)) x^{k + 2} / (k + 2)`.
+-/
 theorem hasSum_log_Gamma_one_add_add_eulerMascheroniConstant_mul {x : ℝ} (hx : |x| < 1) :
     HasSum (fun k : ℕ ↦ (-1) ^ k * (riemannZeta (k + 2)).re * x ^ (k + 2) / (k + 2))
       (log (Gamma (1 + x)) + eulerMascheroniConstant * x) := by
@@ -339,7 +346,7 @@ theorem hasSum_log_Gamma_one_add_add_eulerMascheroniConstant_mul {x : ℝ} (hx :
     rw [TauCeti.ofReal_riemannZeta_re (by simp)]
   rw [hterm, Complex.reCLM_apply, Complex.ofReal_re]
 
-/-- **Taylor series of `log (Gamma (1 + x))` at `0`**, written with `tsum`. -/
+/-- *Taylor series of {lean}`log (Gamma (1 + x))` at $`0`*, written with {name}`tsum`. -/
 theorem log_Gamma_one_add_eq_neg_eulerMascheroniConstant_mul_add_tsum {x : ℝ} (hx : |x| < 1) :
     log (Gamma (1 + x)) =
       -eulerMascheroniConstant * x +

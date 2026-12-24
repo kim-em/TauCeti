@@ -11,23 +11,28 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `√(R² - t²)`
+# The integral of $`\sqrt{R^2 - t^2}`
 
-For `0 ≤ R` the function `t ↦ √(R² - t²)` is the height of the half-disc of radius `R` over
-`[-R, R]`, and `0` outside that interval, since the square root of a negative number is `0`. Its
-antiderivative `(t √(R² - t²) + R² arcsin (t / R)) / 2` is constant on `(-∞, -R]` and on `[R, ∞)`,
-so the closed forms here hold for all real endpoints.
+For $`0 \le R` the function $`t \mapsto \sqrt{R^2 - t^2}` is the height of the half-disc of radius
+$`R` over $`[-R, R]`, and $`0` outside that interval, since the square root of a negative number is
+$`0`. Its antiderivative $`(t\sqrt{R^2 - t^2} + R^2 \operatorname{arcsin}(t / R)) / 2` is constant
+on $`(-\infty, -R]` and on $`[R, \infty)`, so the closed forms here hold for all real endpoints.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_mul_sqrt_one_sub_sq_add_arcsin_div_two`: the derivative of the normalized
-  primitive `(t √(1 - t²) + arcsin t) / 2` is `√(1 - t²)` away from `t = ±1`.
-* `TauCeti.integral_sqrt_const_sq_sub_sq`: the integral between any two real numbers.
-* `TauCeti.integral_sqrt_const_sq_sub_sq_right`: the integral from `a` to `R`, which is
-  `(R² arccos (a / R) - a √(R² - a²)) / 2`.
-* `TauCeti.setLIntegral_Ioi_two_mul_sqrt`: the integral of the chord lengths above a given height.
+* {forward}`TauCeti.hasDerivAt_mul_sqrt_one_sub_sq_add_arcsin_div_two`: the derivative of the
+  normalized primitive $`(t(\sqrt{1 - t^2}) + \operatorname{arcsin}(t)) / 2` is $`\sqrt{1 - t^2}`
+  away from $`t = \pm1`.
+* {forward}`TauCeti.integral_sqrt_const_sq_sub_sq`: the integral between any two real numbers.
+* {forward}`TauCeti.integral_sqrt_const_sq_sub_sq_right`: the integral from $`a` to $`R`, which is
+  $`(R^2 \operatorname{arccos}(a / R) - a\sqrt{R^2 - a^2}) / 2`.
+* {forward}`TauCeti.setLIntegral_Ioi_two_mul_sqrt`: the integral of the chord lengths above a given
+  height.
 -/
 
 public section
@@ -38,8 +43,9 @@ namespace TauCeti
 
 variable {R : ℝ}
 
-/-- Away from `x = ±1`, the normalized semicircle primitive `(t √(1 - t²) + arcsin t) / 2` has
-derivative `√(1 - x²)`, including outside the unit interval where the derivative vanishes. -/
+/-- Away from $`x = \pm1`, the normalized semicircle primitive
+$`(t(\sqrt{1 - t^2}) + \operatorname{arcsin}(t)) / 2` has derivative $`\sqrt{1 - x^2}`, including
+outside the unit interval where the derivative vanishes. -/
 theorem hasDerivAt_mul_sqrt_one_sub_sq_add_arcsin_div_two {x : ℝ} (hm : x ≠ -1)
     (hp : x ≠ 1) :
     HasDerivAt (fun t ↦ (t * √(1 - t ^ 2) + arcsin t) / 2) (√(1 - x ^ 2)) x := by
@@ -52,7 +58,7 @@ theorem hasDerivAt_mul_sqrt_one_sub_sq_add_arcsin_div_two {x : ℝ} (hm : x ≠ 
   simp only [id_eq]
   linear_combination (1 / 2 : ℝ) * div_sqrt (x := 1 - x ^ 2)
 
-/-- **The integral of `√(R² - t²)`** for arbitrary real endpoints and radius parameter. -/
+/-- *The integral of $`\sqrt{R^2 - t^2}`* for arbitrary real endpoints and radius parameter. -/
 theorem integral_sqrt_const_sq_sub_sq (R a b : ℝ) :
     ∫ t in a..b, √(R ^ 2 - t ^ 2) =
       (b * √(R ^ 2 - b ^ 2) + R ^ 2 * arcsin (b / |R|)) / 2 -
@@ -82,8 +88,9 @@ theorem integral_sqrt_const_sq_sub_sq (R a b : ℝ) :
   · rw [hs, ← sq_abs R]
     field_simp
 
-/-- **The integral of `√(R² - t²)` up to the radius.** For `0 ≤ R` and every real `a`,
-`∫ₐᴿ √(R² - t²) dt = (R² arccos (a / R) - a √(R² - a²)) / 2`. For `a ≥ R` both sides are `0`. -/
+/-- *The integral of $`\sqrt{R^2 - t^2}` up to the radius.* For $`0 \le R` and every real {lean}`a`,
+$`\int_a^R \sqrt{R^2 - t^2}\, dt = (R^2 \operatorname{arccos}(a / R) - a\sqrt{R^2 - a^2}) / 2`. For
+$`a \ge R` both sides are $`0`. -/
 theorem integral_sqrt_const_sq_sub_sq_right (hR : 0 ≤ R) (a : ℝ) :
     ∫ t in a..R, √(R ^ 2 - t ^ 2) =
       (R ^ 2 * arccos (a / R) - a * √(R ^ 2 - a ^ 2)) / 2 := by
@@ -93,7 +100,8 @@ theorem integral_sqrt_const_sq_sub_sq_right (hR : 0 ≤ R) (a : ℝ) :
   rw [div_self hR.ne', arcsin_one, sub_self, sqrt_zero, arccos_eq_pi_div_two_sub_arcsin]
   ring
 
-/-- The integral of the chord lengths of a disc of radius `R ≥ 0` over the heights above `t`. -/
+/-- The integral of the chord lengths of a disc of radius $`R \ge 0` over the heights above
+{lean}`t`. -/
 theorem setLIntegral_Ioi_two_mul_sqrt (hR : 0 ≤ R) (t : ℝ) :
     ∫⁻ s in Ioi t, ENNReal.ofReal (2 * √(R ^ 2 - s ^ 2)) =
       ENNReal.ofReal (R ^ 2 * arccos (t / R) - t * √(R ^ 2 - t ^ 2)) := by

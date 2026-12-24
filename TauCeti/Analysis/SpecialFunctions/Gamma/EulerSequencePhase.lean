@@ -9,22 +9,26 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Basic.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The phase of Euler's sequence on the line `re s = 1`
+# The phase of Euler's sequence on the line $`\operatorname{re} s = 1`
 
-Euler's sequence `Complex.GammaSeq s n = n ^ s n! / (s (s + 1) ⋯ (s + n))` converges to `Γ(s)`
-(`Complex.GammaSeq_tendsto_Gamma`). At `s = 1 + iη` each factor `j + 1 + iη` of the denominator
-lies in the right half-plane, with phase `arctan(η/(j + 1))`, and `n ^ (1 + iη)` has phase
-`η log n`. This gives the polar form of `GammaSeq (1 + iη) n`.
+Euler's sequence {name}`Complex.GammaSeq` $`(s, n) = n^s n! / (s (s + 1) \cdots (s + n))` converges
+to $`\Gamma(s)` ({name}`Complex.GammaSeq_tendsto_Gamma`). At $`s = 1 + i\eta` each factor
+$`j + 1 + i\eta` of the denominator lies in the right half-plane, with phase
+$`\operatorname{arctan}(\eta/(j + 1))`, and $`n^{1 + i\eta}` has phase $`\eta \log n`. This gives
+the polar form of $`\operatorname{GammaSeq}(1 + i\eta, n)`.
 
 ## Main results
 
-* `Real.GammaSeq_one_add_mul_I_eq_norm_mul_exp`: the polar form of Euler's sequence at
-  `1 + iη`, with phase `η log n − ∑_{j ≤ n} arctan(η/(j + 1))`.
+* {forward}`Real.GammaSeq_one_add_mul_I_eq_norm_mul_exp`: the polar form of Euler's sequence at
+  $`1 + i\eta`, with phase $`\eta \log n - \sum_{j \le n} \operatorname{arctan}(\eta/(j + 1))`.
 
-The proof is adapted from `DLMF/Coulomb/RhoEtaEquation.lean` (`GammaSeq_one_add_I_mul_eq_polar`)
-in the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>).
+The proof is adapted from the file DLMF/Coulomb/RhoEtaEquation.lean (the source's polar-form lemma
+for GammaSeq) in the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -37,8 +41,9 @@ namespace TauCeti
 
 open Complex
 
-/-- The polar form of Euler's sequence at `1 + iη`: `GammaSeq (1 + iη) n` has the phase
-`η log n − ∑_{j ≤ n} arctan(η/(j + 1))` (at `n = 0` the sequence vanishes). -/
+/-- The polar form of Euler's sequence at $`1 + i\eta`: $`\operatorname{GammaSeq}(1 + i\eta, n)` has
+the phase $`\eta \log n - \sum_{j \le n} \operatorname{arctan}(\eta/(j + 1))` (at $`n = 0` the
+sequence vanishes). -/
 theorem _root_.Real.GammaSeq_one_add_mul_I_eq_norm_mul_exp (η : ℝ) (n : ℕ) :
     GammaSeq (1 + η * I) n = ‖GammaSeq (1 + η * I) n‖ * exp ((η * Real.log n -
       ∑ j ∈ Finset.range (n + 1), Real.arctan (η / ((j : ℝ) + 1)) : ℝ) * I) := by

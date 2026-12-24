@@ -11,31 +11,36 @@ public import TauCeti.Analysis.Fourier.Continuous
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Dilation
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Ladder
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.MemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite functions as Fourier eigenfunctions
 
-Mathlib's Fourier transform uses the character `exp (-2πixξ)`, whereas the Hermite functions
-`TauCeti.hermiteFunction` use the angular-frequency normalization. This file introduces the
+Mathlib's Fourier transform uses the character $`\exp(-2\pi i x \xi)`, whereas the Hermite functions
+{name}`TauCeti.hermiteFunction` use the angular-frequency normalization. This file introduces the
 unitarily rescaled family
 
-`Φₙ(x) = √(√(2π)) ψₙ(√(2π)x)`,
+$`\Phi_n(x) = \sqrt{\sqrt{2\pi}}\, \psi_n(\sqrt{2\pi}\, x)`,
 
-the dilated Hermite function `TauCeti.dilatedHermiteFunction` at the scale `√(2π)`, and proves
-that `𝓕 Φₙ = (-i)ⁿ Φₙ`. The dilation is load-bearing: the unscaled Gaussian `exp (-x² / 2)` is
-not self-dual for Mathlib's Fourier convention, while `exp (-πx²)` is.
+the dilated Hermite function {name}`TauCeti.dilatedHermiteFunction` at the scale $`\sqrt{2\pi}`, and
+proves that $`\mathcal{F} \Phi_n = (-i)^n \Phi_n`. The dilation is load-bearing: the unscaled
+Gaussian $`\exp (-x^2 / 2)` is not self-dual for Mathlib's Fourier convention, while
+$`\exp(-\pi x^2)` is.
 
 ## Main statements
 
-* `TauCeti.twoPiHermiteFunction` is the `2π`-normalized Hermite family.
-* `TauCeti.fourier_twoPiHermiteFunction` states its Fourier eigenvalue `(-i)ⁿ`.
+* {forward}`TauCeti.twoPiHermiteFunction` is the $`2\pi`-normalized Hermite family.
+* {forward}`TauCeti.fourier_twoPiHermiteFunction` states its Fourier eigenvalue $`(-i)^n`.
 
-The `L²` counterpart — the family as a Hilbert basis of `L²(ℝ)`, diagonalizing the unitary Fourier
-transform — is in `TauCeti.Analysis.SpecialFunctions.Hermite.Function.Fourier.HilbertBasis`.
+The $`L^2` counterpart — the family as a Hilbert basis of $`L^2(\mathbb{R})`, diagonalizing the
+unitary Fourier transform — is in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Hermite.Function.Fourier.HilbertBasis`.
 
 ## References
 
-* G. B. Folland, *Harmonic Analysis in Phase Space*, §1, for the standard normalization and
+* G. B. Folland, _Harmonic Analysis in Phase Space_, §1, for the standard normalization and
   Fourier eigenvalue identity.
 -/
 
@@ -46,13 +51,13 @@ namespace TauCeti
 open MeasureTheory Real
 open scoped FourierTransform
 
-/-- The Hermite function rescaled to Mathlib's `exp (-2πixξ)` Fourier convention:
-`Φₙ(x) = √(√(2π)) ψₙ(√(2π)x)`, the dilated Hermite function at the scale `√(2π)`. The outer
-factor makes the dilation unitary on `L²`. -/
+/-- The Hermite function rescaled to Mathlib's $`\exp(-2\pi i x \xi)` Fourier convention:
+$`\Phi_n(x) = \sqrt{\sqrt{2\pi}}\, \psi_n(\sqrt{2\pi}\, x)`, the dilated Hermite function at the
+scale $`\sqrt{2\pi}`. The outer factor makes the dilation unitary on $`L^2`. -/
 noncomputable def twoPiHermiteFunction (n : ℕ) (x : ℝ) : ℝ :=
   dilatedHermiteFunction (Real.sqrt (2 * Real.pi)) n x
 
-/-- The rescaled Hermite function is the dilated Hermite function at the scale `√(2π)`. -/
+/-- The rescaled Hermite function is the dilated Hermite function at the scale $`\sqrt{2\pi}`. -/
 theorem twoPiHermiteFunction_eq_dilatedHermiteFunction (n : ℕ) :
     twoPiHermiteFunction n = dilatedHermiteFunction (Real.sqrt (2 * Real.pi)) n :=
   (rfl)
@@ -75,7 +80,7 @@ private lemma hermiteFourierScale_sq :
   Real.sq_sqrt (mul_nonneg (by positivity) Real.pi_pos.le)
 
 /-- The zeroth rescaled Hermite function is a constant multiple of the self-dual Gaussian
-`exp (-πx²)`. -/
+$`\exp(-\pi x^2)`. -/
 @[simp]
 theorem twoPiHermiteFunction_zero (x : ℝ) :
     twoPiHermiteFunction 0 x =
@@ -95,7 +100,7 @@ theorem continuous_twoPiHermiteFunction (n : ℕ) :
     Continuous (twoPiHermiteFunction n) :=
   continuous_dilatedHermiteFunction _ n
 
-/-- The position ladder relation after the `√(2π)` dilation. -/
+/-- The position ladder relation after the $`\sqrt{2\pi}` dilation. -/
 theorem mul_twoPiHermiteFunction (n : ℕ) (x : ℝ) :
     x * twoPiHermiteFunction n x =
       (Real.sqrt (((n : ℝ) + 1) / 2) / Real.sqrt (2 * Real.pi)) *
@@ -123,7 +128,7 @@ theorem mul_twoPiHermiteFunction (n : ℕ) (x : ℝ) :
           (Real.sqrt (Real.sqrt (2 * Real.pi)) *
             hermiteFunction (n - 1) (Real.sqrt (2 * Real.pi) * x)) := by ring
 
-/-- The derivative ladder relation after the `√(2π)` dilation. -/
+/-- The derivative ladder relation after the $`\sqrt{2\pi}` dilation. -/
 theorem hasDerivAt_twoPiHermiteFunction (n : ℕ) (x : ℝ) :
     HasDerivAt (twoPiHermiteFunction n)
       (Real.sqrt (2 * Real.pi) *
@@ -165,7 +170,7 @@ theorem hasDerivAt_twoPiHermiteFunction (n : ℕ) (x : ℝ) :
     ring
   exact hval ▸ h'
 
-/-- The derivative form of `hasDerivAt_twoPiHermiteFunction`. -/
+/-- The derivative form of {name}`hasDerivAt_twoPiHermiteFunction`. -/
 @[simp]
 theorem deriv_twoPiHermiteFunction (n : ℕ) (x : ℝ) :
     deriv (twoPiHermiteFunction n) x =
@@ -372,9 +377,10 @@ private theorem fourier_deriv_twoPiHermiteFunction_of_eigen (n : ℕ) (eigen : �
   rw [deriv_twoPiHermiteFunction_complex, hfourier] at hd
   simpa only [Pi.smul_apply, smul_eq_mul, mul_assoc] using hd
 
-/-- The Fourier transform of the successor, in terms of the transforms of `x ↦ x · hₙ x` and of
-`hₙ'`: the raising relation `twoPiHermiteFunction_succ_complex` pushed through linearity of the
-transform. No eigenfunction hypothesis is involved, so this holds for every `n`. -/
+/-- The Fourier transform of the successor, in terms of the transforms of $`x \mapsto x \cdot h_n x`
+and of $`h_n'`: the raising relation {name}`twoPiHermiteFunction_succ_complex` pushed through
+linearity of the transform. No eigenfunction hypothesis is involved, so this holds for every
+{lean}`n`. -/
 private theorem fourier_twoPiHermiteFunction_succ_eq (n : ℕ) (w : ℝ) :
     𝓕 (fun x : ℝ => (twoPiHermiteFunction (n + 1) x : ℂ)) w =
       (Real.sqrt (2 * ((n : ℝ) + 1)) : ℂ)⁻¹ *
@@ -426,8 +432,9 @@ private theorem fourier_twoPiHermiteFunction_succ (n : ℕ) (eigen : ℂ) (hfour
   field_simp [ha, hs]
   ring_nf
 
-/-- **Fourier eigenfunction theorem.** For Mathlib's `exp (-2πixξ)` convention, the rescaled
-Hermite function `Φₙ(x) = √(√(2π)) ψₙ(√(2π)x)` has eigenvalue `(-i)ⁿ`. -/
+/-- *Fourier eigenfunction theorem.* For Mathlib's $`\exp(-2\pi i x \xi)` convention, the rescaled
+Hermite function $`\Phi_n(x) = \sqrt{\sqrt{2\pi}}\, \psi_n(\sqrt{2\pi}\, x)` has eigenvalue
+$`(-i)^n`. -/
 theorem fourier_twoPiHermiteFunction (n : ℕ) :
     𝓕 (fun x : ℝ => (twoPiHermiteFunction n x : ℂ)) =
       fun x : ℝ => (-Complex.I) ^ n * twoPiHermiteFunction n x := by

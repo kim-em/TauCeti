@@ -11,50 +11,54 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.LogConvex
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.FiniteProduct
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss's multiplication formula for the Gamma function
 
-Mathlib has Legendre's duplication formula `Complex.Gamma_mul_Gamma_add_half` (the case
-`m = 2`). This file proves Gauss's multiplication formula (DLMF 5.5.6) for every `m ≥ 1`,
+Mathlib has Legendre's duplication formula {name}`Complex.Gamma_mul_Gamma_add_half` (the case
+$`m = 2`). This file proves Gauss's multiplication formula (DLMF 5.5.6) for every $`m \ge 1`,
 
-$$
-\prod_{k=0}^{m-1}\Gamma\bigl(z+k/m\bigr)=(2\pi)^{(m-1)/2}\, m^{1/2-mz}\,\Gamma(mz),
-$$
+$$`\prod_{k=0}^{m-1}\Gamma\bigl(z+k/m\bigr)=(2\pi)^{(m-1)/2}\, m^{1/2-mz}\,\Gamma(mz),`
 
-together with the product of `Γ` at the rational points `k/m` (DLMF 5.5.7) and Gauss's
-triplication formula, the case `m = 3`. The logarithmic derivative of DLMF 5.5.6 gives the
-multiplication formula `ψ(mz) = m⁻¹ ∑_{k<m} ψ(z + k/m) + log m` for the digamma function
-(DLMF 5.15.7 with `n = 0`).
+together with the product of $`\Gamma` at the rational points $`k/m` (DLMF 5.5.7) and Gauss's
+triplication formula, the case $`m = 3`. The logarithmic derivative of DLMF 5.5.6 gives the
+multiplication formula $`\psi(mz) = m^{-1} \sum_{k<m} \psi(z + k/m) + \log m` for the digamma
+function (DLMF 5.15.7 with $`n = 0`).
 
 ## Main results
 
-* `Real.prod_Gamma_div`, `Complex.prod_Gamma_div`: `∏_{k=1}^{m-1} Γ(k/m) = (2π)^{(m-1)/2} / √m`
-  (DLMF 5.5.7).
-* `Complex.prod_Gamma_add_div`, `Complex.Gamma_natCast_mul`: DLMF 5.5.6 for every `s : ℂ`.
-* `Real.prod_Gamma_add_div`, `Real.Gamma_natCast_mul`: DLMF 5.5.6 for every `s : ℝ`.
-* `Complex.Gamma_mul_Gamma_add_third`: Gauss's triplication formula
-  `Γ(z) Γ(z + ⅓) Γ(z + ⅔) = 2π 3^{½ − 3z} Γ(3z)`.
-* `Complex.digamma_mul_nat`: the multiplication formula for `ψ`, generalizing Mathlib's
-  duplication formula `Complex.digamma_two_mul`.
+* {forward}`Real.prod_Gamma_div`, {forward}`Complex.prod_Gamma_div`:
+  $`\prod_{k=1}^{m-1} \Gamma(k/m) = (2\pi)^{(m-1)/2} / \sqrt{m}` (DLMF 5.5.7).
+* {forward}`Complex.prod_Gamma_add_div`, {forward}`Complex.Gamma_natCast_mul`: DLMF 5.5.6 for every
+  $`s : \mathbb{C}`.
+* {forward}`Real.prod_Gamma_add_div`, {forward}`Real.Gamma_natCast_mul`: DLMF 5.5.6 for every
+  $`s : \mathbb{R}`.
+* {forward}`Complex.Gamma_mul_Gamma_add_third`: Gauss's triplication formula
+  $`\Gamma(z) \Gamma(z + \tfrac{1}{3}) \Gamma(z + \tfrac{2}{3}) = 2\pi \, 3^{\frac{1}{2} - 3z} \Gamma(3z)`.
+* {forward}`Complex.digamma_mul_nat`: the multiplication formula for $`\psi`, generalizing Mathlib's
+  duplication formula {name}`Complex.digamma_two_mul`.
 
 ## Implementation notes
 
-For `s > 0` the formula follows from the Bohr–Mollerup theorem `Real.eq_Gamma_of_log_convex`.
+For $`s > 0` the formula follows from the Bohr–Mollerup theorem {name}`Real.eq_Gamma_of_log_convex`.
 The constant is evaluated with Euler's reflection formula and the sine product
-`Real.prod_sin_pi_mul_div`. The identity theorem then extends the formula for `1/Γ` to all complex
-arguments, and the real formula for every `s` is read off from the complex one. Both sides vanish
-at the poles of `Γ`, under Mathlib's convention `Γ(−n) = 0`. The formula for `ψ` is the
-logarithmic derivative of the complex formula, as Mathlib derives `Complex.digamma_two_mul` from
-Legendre's duplication formula.
+{name}`Real.prod_sin_pi_mul_div`. The identity theorem then extends the formula for $`1/\Gamma` to
+all complex arguments, and the real formula for every $`s` is read off from the complex one. Both
+sides vanish at the poles of $`\Gamma`, under Mathlib's convention $`\Gamma(-n) = 0`. The formula
+for $`\psi` is the logarithmic derivative of the complex formula, as Mathlib derives
+{name}`Complex.digamma_two_mul` from Legendre's duplication formula.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Theorem 1.5.2.
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Theorem 1.5.2.
 * [DLMF, §5.5(iii)](https://dlmf.nist.gov/5.5.iii) and [DLMF, §5.15](https://dlmf.nist.gov/5.15)
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>),
-file `DLMF/Gamma/Multiplication.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Gamma/Multiplication.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Multiplication.lean).
 -/
 
 @[expose] public section
@@ -67,8 +71,9 @@ noncomputable section
 
 namespace Real
 
-/-- The square of `∏_{k=1}^{m-1} Γ(k/m)` is `(2π)^(m-1) / m`: by the reflection formula, the
-product of `Γ(k/m)` and `Γ(1 - k/m)` over `k` is `π^(m-1)` divided by the sine product. -/
+/-- The square of $`\prod_{k=1}^{m-1} \Gamma(k/m)` is $`(2\pi)^{m-1} / m`: by the reflection
+formula, the product of $`\Gamma(k/m)` and $`\Gamma(1 - k/m)` over $`k` is $`\pi^{m-1}` divided by
+the sine product. -/
 private theorem sq_prod_Gamma_div {m : ℕ} (hm : 0 < m) :
     (∏ k ∈ Ico 1 m, Gamma (k / m : ℝ)) ^ 2 = (2 * π) ^ (m - 1) / m := by
   have hpair :
@@ -97,7 +102,7 @@ private theorem sq_prod_Gamma_div {m : ℕ} (hm : 0 < m) :
         simp [prod_div_distrib, prod_const, prod_sin_pi_mul_div hm]
     _ = (2 * π) ^ (m - 1) / m := by rw [mul_pow]; field
 
-/-- `∏_{k=1}^{m-1} Γ(k/m) = (2π)^{(m-1)/2} / √m` (DLMF 5.5.7). -/
+/-- $`\prod_{k=1}^{m-1} \Gamma(k/m) = (2\pi)^{(m-1)/2} / \sqrt{m}` (DLMF 5.5.7). -/
 theorem prod_Gamma_div {m : ℕ} (hm : 0 < m) :
     ∏ k ∈ Ico 1 m, Gamma (k / m : ℝ) =
       (2 * π) ^ ((m - 1 : ℝ) / 2) / √(m : ℝ) := by
@@ -110,13 +115,13 @@ theorem prod_Gamma_div {m : ℕ} (hm : 0 < m) :
     ← rpow_natCast, Nat.cast_pred hm]
   ring_nf
 
-/-- Auxiliary function for the Bohr–Mollerup argument: this will equal `Gamma s`. -/
+/-- Auxiliary function for the Bohr–Mollerup argument: this will equal {lean}`Gamma s`. -/
 private def multiplicationGamma (m : ℕ) (s : ℝ) : ℝ :=
   (∏ k ∈ range m, Gamma ((s + k) / m)) * (m : ℝ) ^ (s - 1 / 2) /
     (2 * π) ^ ((m - 1 : ℝ) / 2)
 
-/-- The normalized Gauss product `multiplicationGamma m` satisfies the Gamma recurrence `G(s + 1) =
-s G(s)` for `s ≠ 0`. -/
+/-- The normalized Gauss product {lean}`multiplicationGamma m` satisfies the Gamma recurrence
+$`G(s + 1) = s G(s)` for $`s \ne 0`. -/
 private theorem multiplicationGamma_add_one {m : ℕ} (hm : 0 < m) {s : ℝ} (hs : s ≠ 0) :
     multiplicationGamma m (s + 1) = s * multiplicationGamma m s := by
   have hm0 : (0 : ℝ) < m := Nat.cast_pos.mpr hm
@@ -156,7 +161,7 @@ private theorem multiplicationGamma_add_one {m : ℕ} (hm : 0 < m) {s : ℝ} (hs
   simp_rw [multiplicationGamma, hshift, hrpow]
   field
 
-/-- `multiplicationGamma m 1 = 1`. -/
+/-- {lean}`multiplicationGamma m 1 = 1`. -/
 private theorem multiplicationGamma_one {m : ℕ} (hm : 0 < m) : multiplicationGamma m 1 = 1 := by
   have hm0 : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hIco :
@@ -181,8 +186,8 @@ private theorem multiplicationGamma_one {m : ℕ} (hm : 0 < m) : multiplicationG
   simp_rw [multiplicationGamma, hprod, hrpow, prod_Gamma_div hm]
   field
 
-/-- On `(0, ∞)`, `log` of `multiplicationGamma m s` is `∑_{k<m} log Γ((s + k)/m) + (s - 1/2) log m -
-log((2π)^((m-1)/2))`. -/
+/-- On $`(0, \infty)`, {name}`log` of {lean}`multiplicationGamma m` evaluated at $`s` is
+$`\sum_{k<m} \log \Gamma((s + k)/m) + (s - 1/2) \log m - \log((2\pi)^{(m-1)/2})`. -/
 private theorem log_multiplicationGamma_eq {m : ℕ} (hm : 0 < m) :
     Set.EqOn (log ∘ multiplicationGamma m)
       (fun s => ∑ k ∈ range m, log (Gamma ((s + k) / m)) +
@@ -202,7 +207,7 @@ private theorem log_multiplicationGamma_eq {m : ℕ} (hm : 0 < m) :
     log_div hnum hC.ne', log_mul hprod.ne' hrpow.ne',
     log_prod (fun k hk => (hGpos k hk).ne'), log_rpow hm0]
 
-/-- `multiplicationGamma m` is log-convex on `(0, ∞)`. -/
+/-- {lean}`multiplicationGamma m` is log-convex on $`(0, \infty)`. -/
 private theorem multiplicationGamma_log_convex_Ioi {m : ℕ} (hm : 0 < m) :
     ConvexOn ℝ (Set.Ioi (0 : ℝ)) (log ∘ multiplicationGamma m) := by
   have hsum := convexOn_sum_log_Gamma_add_div (range m) (fun k _ => Nat.cast_nonneg (α := ℝ) k)
@@ -218,7 +223,7 @@ private theorem multiplicationGamma_log_convex_Ioi {m : ℕ} (hm : 0 < m) :
   rw [heq]
   ring
 
-/-- `multiplicationGamma m s > 0` for `s > 0`. -/
+/-- {lean}`multiplicationGamma m s > 0` for $`s > 0`. -/
 private theorem multiplicationGamma_pos {m : ℕ} (hm : 0 < m) {s : ℝ} (hs : 0 < s) :
     0 < multiplicationGamma m s := by
   have hm0 : (0 : ℝ) < m := Nat.cast_pos.mpr hm
@@ -227,16 +232,16 @@ private theorem multiplicationGamma_pos {m : ℕ} (hm : 0 < m) {s : ℝ} (hs : 0
   exact prod_pos fun k _ =>
     Gamma_pos_of_pos <| div_pos (add_pos_of_pos_of_nonneg hs (Nat.cast_nonneg _)) hm0
 
-/-- Gauss's multiplication formula in Bohr–Mollerup form: `multiplicationGamma m s = Γ(s)` for
-`s > 0`. -/
+/-- Gauss's multiplication formula in Bohr–Mollerup form:
+$`\operatorname{multiplicationGamma}(m, s) = \Gamma(s)` for $`s > 0`. -/
 private theorem multiplicationGamma_eq_Gamma {m : ℕ} (hm : 0 < m) {s : ℝ} (hs : 0 < s) :
     multiplicationGamma m s = Gamma s :=
   eq_Gamma_of_log_convex (multiplicationGamma_log_convex_Ioi hm)
     (fun {_y} hy => multiplicationGamma_add_one hm hy.ne')
     (fun {_y} hy => multiplicationGamma_pos hm hy) (multiplicationGamma_one hm) hs
 
-/-- Gauss's multiplication formula (DLMF 5.5.6) for `s > 0`:
-`∏_{k<m} Γ(s + k/m) = (2π)^{(m-1)/2} m^{1/2 - ms} Γ(ms)`. -/
+/-- Gauss's multiplication formula (DLMF 5.5.6) for $`s > 0`:
+$`\prod_{k<m} \Gamma(s + k/m) = (2\pi)^{(m-1)/2} m^{1/2 - ms} \Gamma(ms)`. -/
 private theorem prod_Gamma_add_div_of_pos {m : ℕ} (hm : 0 < m) {s : ℝ} (hs : 0 < s) :
     ∏ k ∈ range m, Gamma (s + k / m) =
       (2 * π) ^ ((m - 1 : ℝ) / 2) * (m : ℝ) ^ (1 / 2 - m * s) * Gamma (m * s) := by
@@ -267,17 +272,17 @@ end Real
 
 namespace Complex
 
-/-- `(2π)^w ≠ 0`. -/
+/-- $`(2\pi)^w \ne 0`. -/
 private theorem two_pi_cpow_ne_zero (w : ℂ) : (2 * π : ℂ) ^ w ≠ 0 :=
   cpow_ne_zero_iff.mpr (Or.inl (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)))
 
-/-- `z ↦ ∏_{k<m} 1/Γ(z + k/m)` is entire. -/
+/-- $`z \mapsto \prod_{k<m} 1/\Gamma(z + k/m)` is entire. -/
 private theorem differentiable_prod_one_div_Gamma_add_div (m : ℕ) :
     Differentiable ℂ fun z : ℂ => ∏ k ∈ range m, (Gamma (z + k / m))⁻¹ :=
   Differentiable.fun_finsetProd fun _ _ =>
     differentiable_one_div_Gamma.comp (differentiable_id.add (differentiable_const _))
 
-/-- `z ↦ m^(mz - 1/2) / (Γ(mz) (2π)^((m-1)/2))` is entire. -/
+/-- $`z \mapsto m^{mz - 1/2} / (\Gamma(mz) (2\pi)^{(m-1)/2})` is entire. -/
 private theorem differentiable_mul_cpow_one_div_Gamma (m : ℕ) (hm : 0 < m) :
     Differentiable ℂ fun z : ℂ =>
       (Gamma (m * z))⁻¹ * (m : ℂ) ^ (m * z - 1 / 2) / (2 * π : ℂ) ^ ((m - 1 : ℂ) / 2) := by
@@ -287,8 +292,8 @@ private theorem differentiable_mul_cpow_one_div_Gamma (m : ℕ) (hm : 0 < m) :
   · exact differentiable_one_div_Gamma.comp (differentiable_id.const_mul _)
   · exact ((differentiable_id.const_mul (m : ℂ)).sub_const (1 / 2)).const_cpow (Or.inl hm0)
 
-/-- At a real point `s`, Gauss's multiplication formula for the real `Γ` is the coercion of the
-formula for the complex `Γ`. -/
+/-- At a real point {lean}`s`, Gauss's multiplication formula for the real $`\Gamma` is the coercion
+of the formula for the complex $`\Gamma`. -/
 private theorem prod_Gamma_add_div_ofReal_iff (m : ℕ) (s : ℝ) :
     (∏ k ∈ range m, Real.Gamma (s + k / m) =
         (2 * π) ^ ((m - 1 : ℝ) / 2) * (m : ℝ) ^ (1 / 2 - m * s) * Real.Gamma (m * s)) ↔
@@ -314,8 +319,8 @@ private theorem prod_Gamma_add_div_ofReal_iff (m : ℕ) (s : ℝ) :
     ring
   rw [← ofReal_inj, ofReal_mul, ofReal_mul, hprod, hG, hM, hC]
 
-/-- **Gauss's multiplication formula** (DLMF 5.5.6) for every `s : ℂ`:
-`∏_{k<m} Γ(s + k/m) = (2π)^{(m-1)/2} m^{1/2 - ms} Γ(ms)`. -/
+/-- *Gauss's multiplication formula* (DLMF 5.5.6) for every $`s : \mathbb{C}`:
+$`\prod_{k<m} \Gamma(s + k/m) = (2\pi)^{(m-1)/2} m^{1/2 - ms} \Gamma(ms)`. -/
 theorem prod_Gamma_add_div {m : ℕ} (hm : 0 < m) (s : ℂ) :
     ∏ k ∈ range m, Gamma (s + k / m) =
       (2 * π : ℂ) ^ ((m - 1 : ℂ) / 2) * (m : ℂ) ^ (1 / 2 - m * s) * Gamma (m * s) := by
@@ -346,7 +351,8 @@ theorem prod_Gamma_add_div {m : ℕ} (hm : 0 < m) (s : ℂ) :
   rw [prod_inv_distrib, h, mul_inv, mul_inv, ← cpow_neg (m : ℂ), neg_sub]
   ring
 
-/-- `∏_{k=1}^{m-1} Γ(k/m) = (2π)^{(m-1)/2} m^{-1/2}` (DLMF 5.5.7), for complex `Γ`. -/
+/-- $`\prod_{k=1}^{m-1} \Gamma(k/m) = (2\pi)^{(m-1)/2} m^{-1/2}` (DLMF 5.5.7), for complex
+$`\Gamma`. -/
 theorem prod_Gamma_div {m : ℕ} (hm : 0 < m) :
     ∏ k ∈ Ico 1 m, Gamma ((k : ℂ) / m) =
       (2 * π : ℂ) ^ (((m : ℂ) - 1) / 2) * (m : ℂ) ^ (-(1 / 2 : ℂ)) := by
@@ -365,8 +371,9 @@ theorem prod_Gamma_div {m : ℕ} (hm : 0 < m) :
   congr 2
   ring
 
-/-- Gauss's multiplication formula (DLMF 5.5.6, AAR Theorem 1.5.2) for every `s : ℂ`, solved
-for `Γ(ms)`: `Γ(ms) = (2π)^{(1-m)/2} m^{ms - 1/2} ∏_{k<m} Γ(s + k/m)`. -/
+/-- Gauss's multiplication formula (DLMF 5.5.6, AAR Theorem 1.5.2) for every $`s : \mathbb{C}`,
+solved for $`\Gamma(ms)`: $`\Gamma(ms) = (2\pi)^{(1-m)/2} m^{ms - 1/2} \prod_{k<m} \Gamma(s + k/m)`.
+-/
 theorem Gamma_natCast_mul {m : ℕ} (hm : 0 < m) (s : ℂ) :
     Gamma (m * s) =
       (2 * π : ℂ) ^ ((1 - m : ℂ) / 2) * (m : ℂ) ^ (m * s - 1 / 2) *
@@ -382,9 +389,9 @@ theorem Gamma_natCast_mul {m : ℕ} (hm : 0 < m) (s : ℂ) :
     (-Gamma (m * s) * (m : ℂ) ^ (m * s - 1 / 2) * (m : ℂ) ^ (1 / 2 - m * s)) * hC -
       Gamma (m * s) * hM
 
-/-- **Gauss's triplication formula** (DLMF 5.5.6 with `n = 3`): for every `z : ℂ`,
-`Γ(z) Γ(z + ⅓) Γ(z + ⅔) = 2π 3^{½ − 3z} Γ(3z)`. Both sides vanish at the poles of `Γ`, under
-Mathlib's convention `Γ(−n) = 0`. -/
+/-- *Gauss's triplication formula* (DLMF 5.5.6 with $`n = 3`): for every $`z : \mathbb{C}`,
+$`\Gamma(z) \Gamma(z + \tfrac{1}{3}) \Gamma(z + \tfrac{2}{3}) = 2\pi \, 3^{\frac{1}{2} - 3z} \Gamma(3z)`.
+Both sides vanish at the poles of $`\Gamma`, under Mathlib's convention $`\Gamma(-n) = 0`. -/
 theorem Gamma_mul_Gamma_add_third (z : ℂ) :
     Gamma z * Gamma (z + 1 / 3) * Gamma (z + 2 / 3) =
       2 * π * (3 : ℂ) ^ (1 / 2 - 3 * z) * Gamma (3 * z) := by
@@ -395,10 +402,12 @@ theorem Gamma_mul_Gamma_add_third (z : ℂ) :
   rw [h2, cpow_one] at h
   rw [h]
 
-/-- **Gauss's multiplication formula for the digamma function** (DLMF 5.15.7 with `n = 0`): for
-`m z ∉ {0, −1, −2, …}`, `ψ(mz) = m⁻¹ ∑_{k<m} ψ(z + k/m) + log m`. The hypothesis forces `m ≥ 1`.
-At `m = 2` this is Mathlib's `Complex.digamma_two_mul`; the cases `n ≥ 1` of DLMF 5.15.7 are
-`Complex.polygamma_mul_nat`. -/
+/-- *Gauss's multiplication formula for the digamma function* (DLMF 5.15.7 with $`n = 0`): for
+$`m z \notin \{0, -1, -2, \dots\}`, $`\psi(mz) = m^{-1} \sum_{k<m} \psi(z + k/m) + \log m`. The
+hypothesis forces $`m \ge 1`. At $`m = 2` this is Mathlib's {name}`Complex.digamma_two_mul`; the
+cases $`n \ge 1` of DLMF 5.15.7 are
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.Polygamma.Functional")}`Complex.polygamma_mul_nat`.
+-/
 theorem digamma_mul_nat {m : ℕ} {z : ℂ} (hz : ∀ j : ℕ, (m : ℂ) * z ≠ -j) :
     digamma (m * z) = (m : ℂ)⁻¹ * ∑ k ∈ range m, digamma (z + k / m) + log m := by
   -- `m ≠ 0`, since `m z` is not `0`
@@ -441,15 +450,16 @@ end Complex
 
 namespace Real
 
-/-- Gauss's multiplication formula (DLMF 5.5.6) for every `s : ℝ`:
-`∏_{k<m} Γ(s + k/m) = (2π)^{(m-1)/2} m^{1/2 - ms} Γ(ms)`. -/
+/-- Gauss's multiplication formula (DLMF 5.5.6) for every $`s : \mathbb{R}`:
+$`\prod_{k<m} \Gamma(s + k/m) = (2\pi)^{(m-1)/2} m^{1/2 - ms} \Gamma(ms)`. -/
 theorem prod_Gamma_add_div {m : ℕ} (hm : 0 < m) (s : ℝ) :
     ∏ k ∈ range m, Gamma (s + k / m) =
       (2 * π) ^ ((m - 1 : ℝ) / 2) * (m : ℝ) ^ (1 / 2 - m * s) * Gamma (m * s) :=
   (Complex.prod_Gamma_add_div_ofReal_iff m s).mpr (Complex.prod_Gamma_add_div hm s)
 
-/-- Gauss's multiplication formula (DLMF 5.5.6, AAR Theorem 1.5.2) for every `s : ℝ`, solved
-for `Γ(ms)`: `Γ(ms) = (2π)^{(1-m)/2} m^{ms - 1/2} ∏_{k<m} Γ(s + k/m)`. -/
+/-- Gauss's multiplication formula (DLMF 5.5.6, AAR Theorem 1.5.2) for every $`s : \mathbb{R}`,
+solved for $`\Gamma(ms)`: $`\Gamma(ms) = (2\pi)^{(1-m)/2} m^{ms - 1/2} \prod_{k<m} \Gamma(s + k/m)`.
+-/
 theorem Gamma_natCast_mul {m : ℕ} (hm : 0 < m) (s : ℝ) :
     Gamma (m * s) =
       (2 * π) ^ ((1 - m : ℝ) / 2) * (m : ℝ) ^ (m * s - 1 / 2) *

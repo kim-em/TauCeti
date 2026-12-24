@@ -18,6 +18,9 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Residue
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barnes's integral over a separating contour
@@ -25,51 +28,57 @@ import TauCeti.MeasureTheory.Integral.Exp.Decay
 Barnes's integral for the Gauss hypergeometric function
 ([DLMF 15.6.6](https://dlmf.nist.gov/15.6.E6)) is
 
-`𝐅(a, b; c; z) = (2πi Γ(a) Γ(b))⁻¹ ∫ Γ(a + t) Γ(b + t) Γ(-t) Γ(c + t)⁻¹ (-z)^t dt`
+$`\mathbf{F}(a, b; c; z) = (2\pi i \Gamma(a) \Gamma(b))^{-1} \int \Gamma(a + t) \Gamma(b + t) \Gamma(-t) \Gamma(c + t)^{-1} (-z)^t \, dt`
 
-over a contour from `-i∞` to `i∞` that separates the poles `t = -a - k`, `t = -b - k`
-(`k : ℕ`) of `Γ(a + t) Γ(b + t)` from the poles `t = 0, 1, 2, …` of `Γ(-t)`. When `Re a` and
-`Re b` are positive, a vertical line `Re t = σ` with `-min (Re a, Re b) < σ < 0` is such a
-contour (`Complex.eulerIntegral_eq_mellinBarnes`). In general no vertical line separates the two
-families, and the contour is the line `Re t = σ` for some `σ < 0` avoiding the poles, deformed
-to pass to the right of the finitely many poles of `Γ(a + t) Γ(b + t)` with real part above `σ`.
-By the residue theorem its integral is the line integral plus `2πi` times the residues at those
-poles. This file defines that value and proves that it does not depend on the line. See
-`Barnes/Continuation.lean` for the identification with Euler's integral
-(`Complex.eulerIntegral_eq_hypergeometricMellinBarnes`) and the Gauss hypergeometric series.
+over a contour from $`-i\infty` to $`i\infty` that separates the poles $`t = -a - k`, $`t = -b - k`
+($`k : \mathbb{N}`) of $`\Gamma(a + t) \Gamma(b + t)` from the poles $`t = 0, 1, 2, \ldots` of
+$`\Gamma(-t)`. When $`\operatorname{Re} a` and $`\operatorname{Re} b` are positive, a vertical line
+$`\operatorname{Re} t = \sigma` with $`-\min(\operatorname{Re} a, \operatorname{Re} b) < \sigma < 0`
+is such a contour ({name}`Complex.eulerIntegral_eq_mellinBarnes`). In general no vertical line
+separates the two families, and the contour is the line $`\operatorname{Re} t = \sigma` for some
+$`\sigma < 0` avoiding the poles, deformed to pass to the right of the finitely many poles of
+$`\Gamma(a + t) \Gamma(b + t)` with real part above $`\sigma`. By the residue theorem its integral
+is the line integral plus $`2\pi i` times the residues at those poles. This file defines that value
+and proves that it does not depend on the line. See
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation` for the
+identification with Euler's integral
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation")}`Complex.eulerIntegral_eq_hypergeometricMellinBarnes`)
+and the Gauss hypergeometric series.
 
 ## Main definitions
 
-* `Complex.hypergeometricMellinBarnesIntegrand a b c z t`: the integrand
-  `Γ(a + t) Γ(b + t) Γ(-t) Γ(c + t)⁻¹ (-z)^t` of DLMF 15.6.6.
-* `Complex.hypergeometricMellinBarnes a b c z σ`: the integral `(2πi)⁻¹ ∫_C` over the separating
-  contour `C`, written as `(2π)⁻¹ ∫ F(σ + i y) dy` plus the residues of `F` at the poles of
-  `Γ(a + t) Γ(b + t)` to the right of `Re t = σ`.
+* {forward_lean}`Complex.hypergeometricMellinBarnesIntegrand a b c z t`: the integrand
+  $`\Gamma(a + t) \Gamma(b + t) \Gamma(-t) \Gamma(c + t)^{-1} (-z)^t` of DLMF 15.6.6.
+* {forward_lean}`Complex.hypergeometricMellinBarnes a b c z σ`: the integral $`(2\pi i)^{-1} \int_C`
+  over the separating contour $`C`, written as $`(2\pi)^{-1} \int F(\sigma + i y) \, dy` plus the
+  residues of $`F` at the poles of $`\Gamma(a + t) \Gamma(b + t)` to the right of
+  $`\operatorname{Re} t = \sigma`.
 
 ## Main results
 
-* `Complex.hypergeometricMellinBarnes_eq`: for `-z ∈ slitPlane`, the value does not depend on
-  the line `Re t = σ`, among lines with `σ < 0` that avoid the poles of `Γ(a + t) Γ(b + t)`.
-  This holds for all complex `a`, `b`, `c`.
-* `Complex.residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast`: the residue at a simple
-  pole `t = -a - k` that is not a pole of `Γ(b + t)` or of `Γ(-t)`, which is
-  `(-1)^k / k! · Γ(b - a - k) Γ(a + k) Γ(c - a - k)⁻¹ (-z)^(-a - k)`.
-* `Complex.residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast_right`: the corresponding
-  residue at `t = -b - k`, obtained by symmetry.
+* {forward}`Complex.hypergeometricMellinBarnes_eq`: for
+  {forward_lean (ns := Complex)}`-z ∈ slitPlane`, the value does not depend on the line
+  $`\operatorname{Re} t = \sigma`, among lines with $`\sigma < 0` that avoid the poles of
+  $`\Gamma(a + t) \Gamma(b + t)`. This holds for all complex $`a`, $`b`, $`c`.
+* {forward}`Complex.residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast`: the residue at a
+  simple pole $`t = -a - k` that is not a pole of $`\Gamma(b + t)` or of $`\Gamma(-t)`, which is
+  $`(-1)^k / k! \cdot \Gamma(b - a - k) \Gamma(a + k) \Gamma(c - a - k)^{-1} (-z)^{-a - k}`.
+* {forward}`Complex.residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast_right`: the
+  corresponding residue at $`t = -b - k`, obtained by symmetry.
 
 ## Implementation notes
 
-The line shift is `TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue`. Its
+The line shift is {name}`TauCeti.Contour.integral_vertical_sub_eq_two_pi_mul_sum_residue`. Its
 horizontal connectors vanish by Stirling's bounds on vertical strips
-(`TauCeti.exists_norm_Gamma_add_vertical_strip_le`,
-`TauCeti.exists_norm_inv_Gamma_add_vertical_strip_le`):
-on `A ≤ Re t ≤ B`, `|Im t| = T`, the integrand is `O((1 + T)^K exp (-(π - |arg (-z)|) T))`.
+({name}`TauCeti.exists_norm_Gamma_add_vertical_strip_le`,
+{name}`TauCeti.exists_norm_inv_Gamma_add_vertical_strip_le`): on $`A \le \operatorname{Re} t \le B`,
+$`|\operatorname{Im} t| = T`, the integrand is $`O((1 + T)^K \exp (-(\pi - |\arg (-z)|) T))`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.6,
   [15.6.6](https://dlmf.nist.gov/15.6.E6), and the paragraph following it on the contour.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §14.5.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §14.5.
 -/
 
 public section
@@ -83,8 +92,8 @@ namespace Complex
 
 /-! ### The integrand and its poles -/
 
-/-- The integrand `Γ(a + t) Γ(b + t) Γ(-t) Γ(c + t)⁻¹ (-z)^t` of Barnes's integral for the Gauss
-hypergeometric function (DLMF 15.6.6). -/
+/-- The integrand $`\Gamma(a + t) \Gamma(b + t) \Gamma(-t) \Gamma(c + t)^{-1} (-z)^t` of Barnes's
+integral for the Gauss hypergeometric function (DLMF 15.6.6). -/
 def hypergeometricMellinBarnesIntegrand (a b c z t : ℂ) : ℂ :=
   Gamma (a + t) * Gamma (b + t) * Gamma (-t) * (Gamma (c + t))⁻¹ * (-z) ^ t
 
@@ -98,7 +107,7 @@ theorem hypergeometricMellinBarnesIntegrand_comm (a b c z : ℂ) :
   simp only [hypergeometricMellinBarnesIntegrand_def]
   ring
 
-/-- The integrand of Barnes's integral is meromorphic in `t` everywhere. -/
+/-- The integrand of Barnes's integral is meromorphic in {lean}`t` everywhere. -/
 theorem meromorphicAt_hypergeometricMellinBarnesIntegrand (a b c z t : ℂ) :
     MeromorphicAt (hypergeometricMellinBarnesIntegrand a b c z) t := by
   have hG (s : ℂ → ℂ) (hs : AnalyticAt ℂ s t) :
@@ -120,14 +129,19 @@ theorem meromorphicAt_hypergeometricMellinBarnesIntegrand (a b c z t : ℂ) :
 
 /-! ### The integral over the separating contour -/
 
-/-- Barnes's integral `(2πi)⁻¹ ∫_C Γ(a + t) Γ(b + t) Γ(-t) Γ(c + t)⁻¹ (-z)^t dt` (DLMF 15.6.6)
-over the contour `C` that runs up the line `Re t = σ` and is deformed to pass to the right of the
-poles of `Γ(a + t) Γ(b + t)` with real part `> σ`: the line integral `(2π)⁻¹ ∫ F(σ + i y) dy` plus
-the residues of the integrand at those poles. For `σ < 0` avoiding the poles of
-`Γ(a + t) Γ(b + t)` and `-z ∈ slitPlane`, it does not depend on `σ`
-(`Complex.hypergeometricMellinBarnes_eq`), and in `Barnes/Continuation.lean` it is shown that when
-moreover `a ∉ -ℕ` and `0 < Re b < Re c` it is `Γ(a) Γ(b)` times Euler's integral
-(`Complex.eulerIntegral_eq_hypergeometricMellinBarnes`). -/
+/-- Barnes's integral
+$`(2\pi i)^{-1} \int_C \Gamma(a + t) \Gamma(b + t) \Gamma(-t) \Gamma(c + t)^{-1} (-z)^t \, dt` (DLMF
+15.6.6) over the contour $`C` that runs up the line $`\operatorname{Re} t = \sigma` and is deformed
+to pass to the right of the poles of $`\Gamma(a + t) \Gamma(b + t)` with real part $`> \sigma`: the
+line integral $`(2\pi)^{-1} \int F(\sigma + i y) \, dy` plus the residues of the integrand at those
+poles. For $`\sigma < 0` avoiding the poles of $`\Gamma(a + t) \Gamma(b + t)` and
+{lean}`-z ∈ slitPlane`, it does not depend on {lean}`σ`
+({forward}`Complex.hypergeometricMellinBarnes_eq`), and in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation` it is shown
+that when moreover $`a \notin -\mathbb{N}` and $`0 < \operatorname{Re} b < \operatorname{Re} c` it
+is $`\Gamma(a) \Gamma(b)` times Euler's integral
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Hypergeometric.Barnes.Continuation")}`Complex.eulerIntegral_eq_hypergeometricMellinBarnes`).
+-/
 def hypergeometricMellinBarnes (a b c z : ℂ) (σ : ℝ) : ℂ :=
   (2 * (π : ℂ))⁻¹ * (∫ y : ℝ, hypergeometricMellinBarnesIntegrand a b c z (σ + y * I)) +
     ∑ p ∈ gammaPolesRightOf a σ ∪ gammaPolesRightOf b σ,
@@ -144,8 +158,8 @@ theorem hypergeometricMellinBarnes_comm (a b c z : ℂ) (σ : ℝ) :
   simp only [hypergeometricMellinBarnes_def, hypergeometricMellinBarnesIntegrand_comm a b,
     Finset.union_comm]
 
-/-- When no pole of `Γ(a + t) Γ(b + t)` lies to the right of the line `Re t = σ`, the contour is
-the line itself. -/
+/-- When no pole of $`\Gamma(a + t) \Gamma(b + t)` lies to the right of the line
+$`\operatorname{Re} t = \sigma`, the contour is the line itself. -/
 theorem hypergeometricMellinBarnes_eq_integral (a b c z : ℂ) {σ : ℝ} (ha : -a.re ≤ σ)
     (hb : -b.re ≤ σ) :
     hypergeometricMellinBarnes a b c z σ =
@@ -156,8 +170,9 @@ theorem hypergeometricMellinBarnes_eq_integral (a b c z : ℂ) {σ : ℝ} (ha : 
 
 /-! ### Stirling bounds on vertical strips -/
 
-/-- Stirling's bound for the integrand of Barnes's integral on the part `|Im t| ≥ T₀` of the strip
-`A ≤ Re t ≤ B`: it is `O((1 + |Im t|)^K exp (-(π - |arg (-z)|) |Im t|))`. -/
+/-- Stirling's bound for the integrand of Barnes's integral on the part
+$`|\operatorname{Im} t| \ge T_0` of the strip $`A \le \operatorname{Re} t \le B`: it is
+$`O((1 + |\operatorname{Im} t|)^K \exp (-(\pi - |\arg (-z)|) |\operatorname{Im} t|))`. -/
 private theorem exists_norm_hypergeometricMellinBarnesIntegrand_strip_le (a b c : ℂ) {z : ℂ}
     (hz : z ≠ 0) (A B : ℝ) :
     ∃ C K T₀ : ℝ, ∀ x ∈ Icc A B, ∀ T : ℝ, T₀ ≤ |T| →
@@ -199,8 +214,9 @@ private theorem exists_norm_hypergeometricMellinBarnesIntegrand_strip_le (a b c 
   refine h12345.trans_eq ?_
   rw [add_zero, hrate, mul_assoc]
 
-/-- On a vertical strip `A ≤ Re t ≤ B`, the integrand of Barnes's integral tends to `0` as
-`|Im t| → ∞`, uniformly in `Re t`, when `-z ∈ slitPlane`. -/
+/-- On a vertical strip $`A \le \operatorname{Re} t \le B`, the integrand of Barnes's integral tends
+to $`0` as $`|\operatorname{Im} t| \to \infty`, uniformly in $`\operatorname{Re} t`, when
+{lean}`-z ∈ slitPlane`. -/
 private theorem tendsto_hypergeometricMellinBarnesIntegrand_strip (a b c : ℂ) {z : ℂ}
     (hz : -z ∈ slitPlane) (A B : ℝ) :
     Tendsto (fun q : ℝ × ℝ ↦ hypergeometricMellinBarnesIntegrand a b c z (q.2 + q.1 * I))
@@ -222,8 +238,8 @@ private theorem tendsto_hypergeometricMellinBarnesIntegrand_strip (a b c : ℂ) 
 
 /-! ### Independence of the line -/
 
-/-- For `z ≠ 0`, the integrand of Barnes's integral is holomorphic wherever none of `a + t`,
-`b + t`, `-t` is a nonpositive integer. -/
+/-- For $`z \ne 0`, the integrand of Barnes's integral is holomorphic wherever none of $`a + t`,
+$`b + t`, $`-t` is a nonpositive integer. -/
 theorem differentiableAt_hypergeometricMellinBarnesIntegrand {a b c z t : ℂ} (hz : z ≠ 0)
     (ha : ∀ m : ℕ, a + t ≠ -m) (hb : ∀ m : ℕ, b + t ≠ -m) (ht : ∀ m : ℕ, -t ≠ -m) :
     DifferentiableAt ℂ (hypergeometricMellinBarnesIntegrand a b c z) t := by
@@ -234,8 +250,9 @@ theorem differentiableAt_hypergeometricMellinBarnesIntegrand {a b c z t : ℂ} (
   have hpow := differentiableAt_id.const_cpow (x := t) (.inl (neg_ne_zero.mpr hz))
   exact (((hGa.mul hGb).mul hGs).mul hGc).mul hpow
 
-/-- For `-z ∈ slitPlane`, on a line `Re t = σ` avoiding the poles of `Γ(a + t)`, `Γ(b + t)` and
-`Γ(-t)`, the integrand of Barnes's integral is integrable. -/
+/-- For {lean}`-z ∈ slitPlane`, on a line $`\operatorname{Re} t = \sigma` avoiding the poles of
+$`\Gamma(a + t)`, $`\Gamma(b + t)` and $`\Gamma(-t)`, the integrand of Barnes's integral is
+integrable. -/
 theorem integrable_hypergeometricMellinBarnesIntegrand (a b c : ℂ) {z : ℂ}
     (hz : -z ∈ slitPlane) {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n)
     (hb : ∀ n : ℕ, b.re + σ ≠ -n) (hσ : ∀ n : ℕ, σ ≠ n) :
@@ -243,9 +260,11 @@ theorem integrable_hypergeometricMellinBarnesIntegrand (a b c : ℂ) {z : ℂ}
   simp only [hypergeometricMellinBarnesIntegrand_def]
   exact integrable_Gamma_mul_Gamma_mul_Gamma_mul_inv_Gamma_mul_neg_cpow c hz ha hb hσ
 
-/-- For `σ₂ < 0`, with the line `Re t = σ₁` avoiding the poles of `Γ(a + t) Γ(b + t)`, the
-integrand of Barnes's integral is holomorphic at every point of the strip `σ₁ ≤ Re t ≤ σ₂` other
-than the poles of `Γ(a + t) Γ(b + t)` with `σ₁ < Re t`, `Re t ≤ σ₂`. -/
+/-- For $`\sigma_2 < 0`, with the line $`\operatorname{Re} t = \sigma_1` avoiding the poles of
+$`\Gamma(a + t) \Gamma(b + t)`, the integrand of Barnes's integral is holomorphic at every point of
+the strip $`\sigma_1 \le \operatorname{Re} t \le \sigma_2` other than the poles of
+$`\Gamma(a + t) \Gamma(b + t)` with $`\sigma_1 < \operatorname{Re} t`,
+$`\operatorname{Re} t \le \sigma_2`. -/
 private theorem differentiableAt_hypergeometricMellinBarnesIntegrand_of_mem_strip (a b c : ℂ)
     {z : ℂ} (hz : z ≠ 0) {σ₁ σ₂ : ℝ} (hσ₂ : σ₂ < 0) (ha₁ : ∀ n : ℕ, a.re + σ₁ ≠ -n)
     (hb₁ : ∀ n : ℕ, b.re + σ₁ ≠ -n) {t : ℂ} (h₁ : σ₁ ≤ t.re) (h₂ : t.re ≤ σ₂)
@@ -258,7 +277,7 @@ private theorem differentiableAt_hypergeometricMellinBarnesIntegrand_of_mem_stri
   have : t.re = m := by simpa using congrArg re (neg_injective hm)
   linarith [m.cast_nonneg' (α := ℝ)]
 
-/-- The line shift for Barnes's integral, for `σ₁ ≤ σ₂`. -/
+/-- The line shift for Barnes's integral, for $`\sigma_1 \le \sigma_2`. -/
 private theorem hypergeometricMellinBarnes_eq_of_le (a b c : ℂ) {z : ℂ} (hz : -z ∈ slitPlane)
     {σ₁ σ₂ : ℝ} (hle : σ₁ ≤ σ₂) (hσ₂ : σ₂ < 0) (ha₁ : ∀ n : ℕ, a.re + σ₁ ≠ -n)
     (hb₁ : ∀ n : ℕ, b.re + σ₁ ≠ -n) (ha₂ : ∀ n : ℕ, a.re + σ₂ ≠ -n)
@@ -297,10 +316,10 @@ private theorem hypergeometricMellinBarnes_eq_of_le (a b c : ℂ) {z : ℂ} (hz 
     linear_combination -hshift, mul_sub, ← mul_assoc, inv_mul_cancel₀ h2π, one_mul]
   ring
 
-/-- **Barnes's integral does not depend on the line.** For `-z ∈ slitPlane` and any two lines
-`Re t = σ₁`, `Re t = σ₂` with `σ₁, σ₂ < 0` that avoid the poles of `Γ(a + t) Γ(b + t)`, the line
-integral plus the residues at the poles of `Γ(a + t) Γ(b + t)` to the right of the line has the
-same value. -/
+/-- *Barnes's integral does not depend on the line.* For {lean}`-z ∈ slitPlane` and any two lines
+$`\operatorname{Re} t = \sigma_1`, $`\operatorname{Re} t = \sigma_2` with $`\sigma_1, \sigma_2 < 0`
+that avoid the poles of $`\Gamma(a + t) \Gamma(b + t)`, the line integral plus the residues at the
+poles of $`\Gamma(a + t) \Gamma(b + t)` to the right of the line has the same value. -/
 theorem hypergeometricMellinBarnes_eq (a b c : ℂ) {z : ℂ} (hz : -z ∈ slitPlane) {σ₁ σ₂ : ℝ}
     (hσ₁ : σ₁ < 0) (hσ₂ : σ₂ < 0) (ha₁ : ∀ n : ℕ, a.re + σ₁ ≠ -n)
     (hb₁ : ∀ n : ℕ, b.re + σ₁ ≠ -n) (ha₂ : ∀ n : ℕ, a.re + σ₂ ≠ -n)
@@ -312,9 +331,10 @@ theorem hypergeometricMellinBarnes_eq (a b c : ℂ) {z : ℂ} (hz : -z ∈ slitP
 
 /-! ### Residues -/
 
-/-- The residue of Barnes's integrand at a pole `t = -a - k` of `Γ(a + t)` that is not a pole of
-`Γ(b + t)` or of `Γ(-t)` (that is, neither `a + k` nor `b - a - k` is a nonpositive integer) is
-`(-1)^k / k! · Γ(b - a - k) Γ(a + k) Γ(c - a - k)⁻¹ (-z)^(-a - k)`. -/
+/-- The residue of Barnes's integrand at a pole $`t = -a - k` of $`\Gamma(a + t)` that is not a pole
+of $`\Gamma(b + t)` or of $`\Gamma(-t)` (that is, neither $`a + k` nor $`b - a - k` is a nonpositive
+integer) is
+$`(-1)^k / k! \cdot \Gamma(b - a - k) \Gamma(a + k) \Gamma(c - a - k)^{-1} (-z)^{-a - k}`. -/
 theorem residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast (c : ℂ) {a b z : ℂ} (k : ℕ)
     (ha : ∀ m : ℕ, a + k ≠ -m) (hab : ∀ m : ℕ, b - a - k ≠ -m) :
     TauCeti.Contour.residue (hypergeometricMellinBarnesIntegrand a b c z) (-a - k) =
@@ -347,10 +367,11 @@ theorem residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast (c : ℂ) {a
   rw [show b + (-(k : ℂ) - a) = b - a - k by ring, show -(-(k : ℂ) - a) = a + k by ring,
     show c + (-(k : ℂ) - a) = c - a - k by ring, show -(k : ℂ) - a = -a - k by ring]
 
-/-- Residue evaluation of `hypergeometricMellinBarnesIntegrand a b c z` at the candidate
-left-family pole `t = -b - k` when `-b - k` avoids both `-a - ℕ` and `ℕ`. Note that the
-reciprocal Gamma factor `(Γ(c - b - k))⁻¹` vanishes when `c - b - k ∈ -ℕ`, which cancels the pole
-of `Γ(b + t)` and makes the singularity removable (with residue `0`). -/
+/-- Residue evaluation of {lean}`hypergeometricMellinBarnesIntegrand a b c z` at the candidate
+left-family pole $`t = -b - k` when $`-b - k` avoids both $`-a - \mathbb{N}` and $`\mathbb{N}`. Note
+that the reciprocal Gamma factor $`(\Gamma(c - b - k))^{-1}` vanishes when
+$`c - b - k \in -\mathbb{N}`, which cancels the pole of $`\Gamma(b + t)` and makes the singularity
+removable (with residue $`0`). -/
 theorem residue_hypergeometricMellinBarnesIntegrand_neg_sub_natCast_right (c : ℂ) {a b z : ℂ}
     (k : ℕ) (hb : ∀ m : ℕ, b + k ≠ -m) (hba : ∀ m : ℕ, a - b - k ≠ -m) :
     TauCeti.Contour.residue (hypergeometricMellinBarnesIntegrand a b c z) (-b - k) =

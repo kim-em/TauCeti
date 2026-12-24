@@ -8,64 +8,70 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary bounds on the Japanese bracket
 
-The Japanese bracket of a real number `t` is `⟨t⟩ = (1 + t ^ 2) ^ (1 / 2)`. The bounds here
-compare its real powers with powers of `t`, for scalar `t`; applied to `t = ‖ξ‖`, these compare
-homogeneous growth `‖ξ‖ ^ r` with symbol growth `⟨ξ⟩ ^ r`.
+The Japanese bracket of a real number $`t` is $`\langle t\rangle = (1 + t^2)^{1 / 2}`. The bounds
+here compare its real powers with powers of $`t`, for scalar $`t`; applied to $`t = \|\xi\|`, these
+compare homogeneous growth $`\|\xi\|^r` with symbol growth $`\langle\xi\rangle^r`.
 
-For `|t| ≥ 1` and an exponent `r` of either sign, `|t| ^ r` and `(1 + t ^ 2) ^ (r / 2)` are
-comparable: each is at most `2 ^ (|r| / 2)` times the other. For `|t| ≤ R`, the Japanese bracket
-power `(1 + t ^ 2) ^ (r / 2)` times `(1 + R ^ 2) ^ (|r| / 2)` is at least `1`. So for fixed `M`,
-`R` and `r`, a single constant `C ≥ 0` gives `M ≤ C (1 + t ^ 2) ^ (r / 2)` for every `t` with
-`|t| ≤ R`. These turn homogeneous estimates at large frequencies, and bounds on compact sets,
-into symbol estimates. For `|t| ≤ |u|`, the power `(1 + t ^ 2) ^ (r / 2)` is at most
-`(1 + u ^ 2) ^ (max r 0 / 2)`, which bounds a weight in one component of a frequency by a weight in
+For $`|t| \ge 1` and an exponent $`r` of either sign, $`|t|^r` and $`(1 + t^2)^{r / 2}` are
+comparable: each is at most $`2^{|r| / 2}` times the other. For $`|t| \le R`, the Japanese bracket
+power $`(1 + t^2)^{r / 2}` times $`(1 + R^2)^{|r| / 2}` is at least $`1`. So for fixed $`M`,
+$`R` and $`r`, a single constant $`C \ge 0` gives $`M \le C (1 + t^2)^{r / 2}` for every $`t` with
+$`|t| \le R`. These turn homogeneous estimates at large frequencies, and bounds on compact sets,
+into symbol estimates. For $`|t| \le |u|`, the power $`(1 + t^2)^{r / 2}` is at most
+$`(1 + u^2)^{\max r 0 / 2}`, which bounds a weight in one component of a frequency by a weight in
 the whole frequency.
 
-One power of `|t|` costs one order of the bracket, `⟨t⟩ ^ m |t| ≤ ⟨t⟩ ^ (m + 1)`, and a linear
-weight `(1 + c |t|) ^ p` with `c ≥ 0` and `p ≥ 0` is at most `(1 + c) ^ p ⟨t⟩ ^ p`. Conversely, for
-`s ≥ 0` and `c ≥ 1`, `⟨t⟩ ^ s` is at most `2 ^ (s / 2) (1 + (c |t|) ^ s)`. For `F ≥ 0`,
-bounds on `F` and on `t ^ (2N) F` combine to a bound on `F` with the weight `(1 + t ^ 2) ^ (-N)`.
+One power of $`|t|` costs one order of the bracket,
+$`\langle t\rangle^m |t| \le \langle t\rangle^{m + 1}`, and a linear weight $`(1 + c |t|)^p` with
+$`c \ge 0` and $`p \ge 0` is at most $`(1 + c)^p \langle t\rangle^p`. Conversely, for $`s \ge 0` and
+$`c \ge 1`, $`\langle t\rangle^s` is at most $`2^{s / 2} (1 + (c |t|)^s)`. For $`F \ge 0`, bounds on
+$`F` and on $`t^{2N} F` combine to a bound on $`F` with the weight $`(1 + t^2)^{-N}`.
 
 ## Main results
 
-* `Real.abs_rpow_le_one_add_sq_rpow`: `|t| ^ r ≤ (1 + t ^ 2) ^ (r / 2)` for `r ≥ 0`.
-* `Real.abs_rpow_le_two_rpow_mul_one_add_sq_rpow` and
-  `Real.one_add_sq_rpow_le_two_rpow_mul_abs_rpow`:
-  `|t| ^ r ≤ 2 ^ (|r| / 2) (1 + t ^ 2) ^ (r / 2)` and
-  `(1 + t ^ 2) ^ (r / 2) ≤ 2 ^ (|r| / 2) |t| ^ r` for `1 ≤ |t|`.
-* `Real.one_le_one_add_sq_rpow_abs_mul_one_add_sq_rpow`:
-  `1 ≤ (1 + R ^ 2) ^ (|r| / 2) * (1 + t ^ 2) ^ (r / 2)` for `|t| ≤ R`.
-* `Real.exists_le_mul_one_add_sq_rpow_of_abs_le`: for fixed `M`, `R` and `r`, a single `C ≥ 0`
-  gives `M ≤ C (1 + t ^ 2) ^ (r / 2)` for every `t` with `|t| ≤ R`.
-* `Real.one_add_sq_rpow_le_one_add_sq_rpow_max_of_abs_le`:
-  `(1 + t ^ 2) ^ (r / 2) ≤ (1 + u ^ 2) ^ (max r 0 / 2)` for `|t| ≤ |u|`.
-* `Real.one_add_sq_rpow_mul_abs_le`: `⟨t⟩ ^ m |t| ≤ ⟨t⟩ ^ (m + 1)`.
-* `Real.one_add_mul_abs_rpow_le`: `(1 + c |t|) ^ p ≤ (1 + c) ^ p ⟨t⟩ ^ p` for `c ≥ 0` and
-  `p ≥ 0`.
-* `Real.one_add_sq_rpow_le_two_rpow_mul_one_add_mul_abs_rpow`:
-  `(1 + t ^ 2) ^ (s / 2) ≤ 2 ^ (s / 2) (1 + (c |t|) ^ s)` for `c ≥ 1` and `s ≥ 0`.
-* `Real.le_mul_one_add_sq_pow_inv`: for `F ≥ 0`, bounds on `F` and on `t ^ (2N) F` combine to a
-  bound on `F` with the weight `((1 + t ^ 2) ^ N)⁻¹`.
-* `Real.tendsto_one_add_sq_rpow_neg_atTop`: `(1 + t ^ 2) ^ (-a) → 0` as `t → ∞`, for `a > 0`.
+* {forward}`Real.abs_rpow_le_one_add_sq_rpow`: $`|t|^r \le (1 + t^2)^{r / 2}` for $`r \ge 0`.
+* {forward}`Real.abs_rpow_le_two_rpow_mul_one_add_sq_rpow` and
+  {forward}`Real.one_add_sq_rpow_le_two_rpow_mul_abs_rpow`:
+  $`|t|^r \le 2^{|r| / 2} (1 + t^2)^{r / 2}` and
+  $`(1 + t^2)^{r / 2} \le 2^{|r| / 2} |t|^r` for $`1 \le |t|`.
+* {forward}`Real.one_le_one_add_sq_rpow_abs_mul_one_add_sq_rpow`:
+  $`1 \le (1 + R^2)^{|r| / 2} \cdot (1 + t^2)^{r / 2}` for $`|t| \le R`.
+* {forward}`Real.exists_le_mul_one_add_sq_rpow_of_abs_le`: for fixed $`M`, $`R` and $`r`, a single
+  $`C \ge 0` gives $`M \le C (1 + t^2)^{r / 2}` for every $`t` with $`|t| \le R`.
+* {forward}`Real.one_add_sq_rpow_le_one_add_sq_rpow_max_of_abs_le`:
+  $`(1 + t^2)^{r / 2} \le (1 + u^2)^{\max r 0 / 2}` for $`|t| \le |u|`.
+* {forward}`Real.one_add_sq_rpow_mul_abs_le`:
+  $`\langle t\rangle^m |t| \le \langle t\rangle^{m + 1}`.
+* {forward}`Real.one_add_mul_abs_rpow_le`: $`(1 + c |t|)^p \le (1 + c)^p \langle t\rangle^p` for
+  $`c \ge 0` and $`p \ge 0`.
+* {forward}`Real.one_add_sq_rpow_le_two_rpow_mul_one_add_mul_abs_rpow`:
+  $`(1 + t^2)^{s / 2} \le 2^{s / 2} (1 + (c |t|)^s)` for $`c \ge 1` and $`s \ge 0`.
+* {forward}`Real.le_mul_one_add_sq_pow_inv`: for $`F \ge 0`, bounds on $`F` and on $`t^{2N} F`
+  combine to a bound on $`F` with the weight $`((1 + t^2)^N)^{-1}`.
+* {forward}`Real.tendsto_one_add_sq_rpow_neg_atTop`: $`(1 + t^2)^{-a} \to 0` as $`t \to \infty`, for
+  $`a > 0`.
 -/
 
 public section
 
 namespace Real
 
-/-- For a nonnegative exponent `r`, `|t| ^ r ≤ (1 + t²) ^ (r / 2)`. -/
+/-- For a nonnegative exponent {lean}`r`, $`|t|^r \le (1 + t^2)^{r / 2}`. -/
 theorem abs_rpow_le_one_add_sq_rpow (t : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     |t| ^ r ≤ (1 + t ^ 2) ^ (r / 2) := by
   rw [← sq_abs t, ← sq_rpow_div_two (abs_nonneg t), sq_abs]
   gcongr
   linarith
 
-/-- For `|t| ≥ 1` and an exponent `r` of either sign,
-`|t| ^ r ≤ 2 ^ (|r| / 2) (1 + t²) ^ (r / 2)`. -/
+/-- For $`|t| \ge 1` and an exponent {lean}`r` of either sign,
+$`|t|^r \le 2^{|r| / 2} (1 + t^2)^{r / 2}`. -/
 theorem abs_rpow_le_two_rpow_mul_one_add_sq_rpow {t : ℝ} (ht : 1 ≤ |t|) (r : ℝ) :
     |t| ^ r ≤ 2 ^ (|r| / 2) * (1 + t ^ 2) ^ (r / 2) := by
   have ht2 : 1 ≤ t ^ 2 := one_le_sq_iff_one_le_abs t |>.2 ht
@@ -81,8 +87,8 @@ theorem abs_rpow_le_two_rpow_mul_one_add_sq_rpow {t : ℝ} (ht : 1 ≤ |t|) (r :
     _ ≤ 2 ^ |r / 2| * (1 + t ^ 2) ^ (r / 2) := by gcongr
     _ = 2 ^ (|r| / 2) * (1 + t ^ 2) ^ (r / 2) := by simp [abs_div]
 
-/-- For `|t| ≥ 1` and an exponent `r` of either sign,
-`(1 + t²) ^ (r / 2) ≤ 2 ^ (|r| / 2) |t| ^ r`. -/
+/-- For $`|t| \ge 1` and an exponent {lean}`r` of either sign,
+$`(1 + t^2)^{r / 2} \le 2^{|r| / 2} |t|^r`. -/
 theorem one_add_sq_rpow_le_two_rpow_mul_abs_rpow {t : ℝ} (ht : 1 ≤ |t|) (r : ℝ) :
     (1 + t ^ 2) ^ (r / 2) ≤ 2 ^ (|r| / 2) * |t| ^ r := by
   have ht0 : 0 < |t| := by linarith
@@ -96,9 +102,9 @@ theorem one_add_sq_rpow_le_two_rpow_mul_abs_rpow {t : ℝ} (ht : 1 ≤ |t|) (r :
         gcongr
     _ = 2 ^ (|r| / 2) * |t| ^ r := by field_simp [hs.ne']
 
-/-- For `|t| ≤ R` and an exponent `r` of either sign, the Japanese bracket power
-`(1 + t ^ 2) ^ (r / 2)` is at least `(1 + R ^ 2) ^ (-|r| / 2)`, in the multiplicative form
-`1 ≤ (1 + R ^ 2) ^ (|r| / 2) * (1 + t ^ 2) ^ (r / 2)`. -/
+/-- For $`|t| \le R` and an exponent {lean}`r` of either sign, the Japanese bracket power
+$`(1 + t^2)^{r / 2}` is at least $`(1 + R^2)^{-|r| / 2}`, in the multiplicative form
+$`1 \le (1 + R^2)^{|r| / 2} \cdot (1 + t^2)^{r / 2}`. -/
 theorem one_le_one_add_sq_rpow_abs_mul_one_add_sq_rpow (t : ℝ) {R : ℝ} (ht : |t| ≤ R) (r : ℝ) :
     1 ≤ (1 + R ^ 2) ^ (|r| / 2) * (1 + t ^ 2) ^ (r / 2) := by
   have hR : 1 + t ^ 2 ≤ 1 + R ^ 2 := by
@@ -113,8 +119,9 @@ theorem one_le_one_add_sq_rpow_abs_mul_one_add_sq_rpow (t : ℝ) {R : ℝ} (ht :
   simp only [abs_neg, abs_div, abs_two] at h
   exact (inv_le_iff_one_le_mul₀ (by positivity)).1 h
 
-/-- For fixed `M`, `R` and `r`, a single constant `C ≥ 0` bounds `M` by a multiple of the
-Japanese bracket power uniformly on `|t| ≤ R`: `M ≤ C (1 + t ^ 2) ^ (r / 2)` for every such `t`.
+/-- For fixed {lean}`M`, {lean}`R` and {lean}`r`, a single constant $`C \ge 0` bounds {lean}`M` by a
+multiple of the Japanese bracket power uniformly on $`|t| \le R`: $`M \le C (1 + t^2)^{r / 2}` for
+every such $`t`.
 -/
 theorem exists_le_mul_one_add_sq_rpow_of_abs_le (M R r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, |t| ≤ R → M ≤ C * (1 + t ^ 2) ^ (r / 2) := by
@@ -125,10 +132,10 @@ theorem exists_le_mul_one_add_sq_rpow_of_abs_le (M R r : ℝ) :
       exact mul_le_mul_of_nonneg_left (one_le_one_add_sq_rpow_abs_mul_one_add_sq_rpow t ht r)
         (le_max_right _ _)
 
-/-- The Japanese bracket power with the exponent raised to `max r 0` is monotone in `|t|`: for
-`|t| ≤ |u|`, `(1 + t ^ 2) ^ (r / 2) ≤ (1 + u ^ 2) ^ (max r 0 / 2)` for every real `r`. Applied to
-`t = ‖ξ‖` and `u = ‖ζ‖`, this bounds a growth weight in a component `ξ` of a frequency `ζ` by a
-weight in `ζ`. -/
+/-- The Japanese bracket power with the exponent raised to {lean}`max r 0` is monotone in $`|t|`:
+for $`|t| \le |u|`, {lean}`(1 + t ^ 2) ^ (r / 2) ≤ (1 + u ^ 2) ^ (max r 0 / 2)` for every real
+{lean}`r`. Applied to $`t = \|\xi\|` and $`u = \|\zeta\|`, this bounds a growth weight in a
+component $`\xi` of a frequency $`\zeta` by a weight in $`\zeta`. -/
 theorem one_add_sq_rpow_le_one_add_sq_rpow_max_of_abs_le {t u : ℝ} (h : |t| ≤ |u|) (r : ℝ) :
     (1 + t ^ 2) ^ (r / 2) ≤ (1 + u ^ 2) ^ (max r 0 / 2) := by
   calc (1 + t ^ 2) ^ (r / 2) ≤ (1 + t ^ 2) ^ (max r 0 / 2) :=
@@ -138,16 +145,17 @@ theorem one_add_sq_rpow_le_one_add_sq_rpow_max_of_abs_le {t u : ℝ} (h : |t| �
         rpow_le_rpow (by positivity) (by linarith [sq_le_sq.mpr h])
           (div_nonneg (le_max_right r 0) zero_le_two)
 
-/-- One power of `|t|` costs one order of the Japanese bracket `⟨t⟩ = (1 + t ^ 2) ^ (1 / 2)`:
-`⟨t⟩ ^ m |t| ≤ ⟨t⟩ ^ (m + 1)` for every real `m`. -/
+/-- One power of $`|t|` costs one order of the Japanese bracket
+$`\langle t\rangle = (1 + t^2)^{1 / 2}`: $`\langle t\rangle^m |t| \le \langle t\rangle^{m + 1}` for
+every real {lean}`m`. -/
 theorem one_add_sq_rpow_mul_abs_le (t m : ℝ) :
     (1 + t ^ 2) ^ (m / 2) * |t| ≤ (1 + t ^ 2) ^ ((m + 1) / 2) := by
   rw [add_div, rpow_add (by positivity), ← sqrt_eq_rpow]
   gcongr
   exact abs_le_sqrt (by linarith)
 
-/-- A linear weight is dominated by the Japanese bracket `⟨t⟩ = (1 + t ^ 2) ^ (1 / 2)`:
-`(1 + c |t|) ^ p ≤ (1 + c) ^ p ⟨t⟩ ^ p` for `c ≥ 0` and `p ≥ 0`. -/
+/-- A linear weight is dominated by the Japanese bracket $`\langle t\rangle = (1 + t^2)^{1 / 2}`:
+$`(1 + c |t|)^p \le (1 + c)^p \langle t\rangle^p` for $`c \ge 0` and $`p \ge 0`. -/
 theorem one_add_mul_abs_rpow_le (t : ℝ) {c p : ℝ} (hc : 0 ≤ c) (hp : 0 ≤ p) :
     (1 + c * |t|) ^ p ≤ (1 + c) ^ p * (1 + t ^ 2) ^ (p / 2) := by
   have hle : 1 + c * |t| ≤ (1 + c) * √(1 + t ^ 2) := by
@@ -157,8 +165,8 @@ theorem one_add_mul_abs_rpow_le (t : ℝ) {c p : ℝ} (hc : 0 ≤ c) (hp : 0 ≤
   rw [rpow_div_two_eq_sqrt p (by positivity), ← mul_rpow (by positivity) (sqrt_nonneg _)]
   exact rpow_le_rpow (by positivity) hle hp
 
-/-- An inhomogeneous weight is dominated by `1` plus a homogeneous one: for `s ≥ 0` and `c ≥ 1`,
-`(1 + t ^ 2) ^ (s / 2) ≤ 2 ^ (s / 2) (1 + (c |t|) ^ s)`. -/
+/-- An inhomogeneous weight is dominated by $`1` plus a homogeneous one: for $`s \ge 0` and
+$`c \ge 1`, $`(1 + t^2)^{s / 2} \le 2^{s / 2} (1 + (c |t|)^s)`. -/
 theorem one_add_sq_rpow_le_two_rpow_mul_one_add_mul_abs_rpow (t : ℝ) {c s : ℝ} (hc : 1 ≤ c)
     (hs : 0 ≤ s) :
     (1 + t ^ 2) ^ (s / 2) ≤ 2 ^ (s / 2) * (1 + (c * |t|) ^ s) := by
@@ -173,8 +181,8 @@ theorem one_add_sq_rpow_le_two_rpow_mul_one_add_mul_abs_rpow (t : ℝ) {c s : �
       (le_mul_of_one_le_right (by positivity) (le_add_of_nonneg_right hct))
     nlinarith [sq_abs t, abs_nonneg t]
 
-/-- For `0 ≤ F`, bounds `F ≤ C₀ w` and `t ^ (2N) F ≤ C₁ w` combine to the weighted bound
-`F ≤ 2 ^ (N - 1) (C₀ + C₁) w ((1 + t²) ^ N)⁻¹`. -/
+/-- For $`0 \le F`, bounds $`F \le C_0 w` and $`t^{2N} F \le C_1 w` combine to the weighted bound
+$`F \le 2^{N - 1} (C_0 + C_1) w ((1 + t^2)^N)^{-1}`. -/
 theorem le_mul_one_add_sq_pow_inv (t : ℝ) {N : ℕ} {F C₀ C₁ w : ℝ} (hF : 0 ≤ F)
     (h₀ : F ≤ C₀ * w) (h₁ : t ^ (2 * N) * F ≤ C₁ * w) :
     F ≤ 2 ^ (N - 1) * (C₀ + C₁) * w * ((1 + t ^ 2) ^ N)⁻¹ := by
@@ -187,7 +195,7 @@ theorem le_mul_one_add_sq_pow_inv (t : ℝ) {N : ℕ} {F C₀ C₁ w : ℝ} (hF 
     _ = 2 ^ (N - 1) * (C₀ + C₁) * w := by ring
 
 open Filter Topology in
-/-- For a positive exponent `a`, `(1 + t²) ^ (-a) → 0` as `t → ∞`. -/
+/-- For a positive exponent {lean}`a`, $`(1 + t^2)^{-a} \to 0` as $`t \to \infty`. -/
 theorem tendsto_one_add_sq_rpow_neg_atTop {a : ℝ} (ha : 0 < a) :
     Tendsto (fun t : ℝ ↦ (1 + t ^ 2) ^ (-a)) atTop (𝓝 0) :=
   (tendsto_rpow_neg_atTop ha).comp

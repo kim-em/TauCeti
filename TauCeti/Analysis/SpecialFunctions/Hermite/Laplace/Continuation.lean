@@ -17,30 +17,36 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Hermite.Laplace.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire continuation of the normalized Laplace–Hermite series
 
-The rotational Gaussian–Laplace identity in `Hermite.Laplace.Series` initially holds for positive
-real part of the order. This file shows that its reciprocal-Gamma normalization commutes with
-entire continuation of the order. The coefficients become rising factorials, and shifted integral
-tails provide absolute convergence and holomorphy even at nonpositive integer orders.
+The rotational Gaussian–Laplace identity in
+{module}`TauCeti.Analysis.SpecialFunctions.Hermite.Laplace.Series` initially holds for positive real
+part of the order. This file shows that its reciprocal-Gamma normalization commutes with entire
+continuation of the order. The coefficients become rising factorials, and shifted integral tails
+provide absolute convergence and holomorphy even at nonpositive integer orders.
 
 The result is stated for entire functions agreeing with the normalized integral on the right
 half-plane, so it can be applied to a special function without choosing its construction here.
 This gives the continuation in the order for the rotational addition formula DLMF 12.13.5.
-In the Gaussian–Laplace representation DLMF 12.5.1 the order here is `s = a + 1 / 2` and the
-ratio is `r = -tan t`. The radial limit at `|r| = 1` follows by continuity of the rotated value.
+In the Gaussian–Laplace representation DLMF 12.5.1 the order here is $`s = a + 1 / 2` and the
+ratio is $`r = -\tan t`. The radial limit at $`|r| = 1` follows by continuity of the rotated value.
 
 ## Main results
 
-* `TauCeti.summable_norm_ascPochhammer_mul_hermite_of_eqOn_integral`: absolute convergence at
-  every order in the interior and in the admissible boundary regions.
-* `TauCeti.hasSum_ascPochhammer_mul_hermite_of_eqOn_integral`: the rotational identity at every
-  complex order for entire continuations of the two normalized Gaussian–Laplace integrals.
-* `TauCeti.tendsto_tsum_ascPochhammer_mul_hermite_nhdsLT_one`: the radial limit on `|r| ≤ 1`.
-* `TauCeti.hasSum_ascPochhammer_mul_hermite_of_abs_le_one`: evaluation on the closed interval
-  throughout the interior and in the convergent boundary regimes, including terminating orders.
+* {forward}`TauCeti.summable_norm_ascPochhammer_mul_hermite_of_eqOn_integral`: absolute convergence
+  at every order in the interior and in the admissible boundary regions.
+* {forward}`TauCeti.hasSum_ascPochhammer_mul_hermite_of_eqOn_integral`: the rotational identity at
+  every complex order for entire continuations of the two normalized Gaussian–Laplace integrals.
+* {forward}`TauCeti.tendsto_tsum_ascPochhammer_mul_hermite_nhdsLT_one`: the radial limit on
+  $`|r| \le 1`.
+* {forward}`TauCeti.hasSum_ascPochhammer_mul_hermite_of_abs_le_one`: evaluation on the closed
+  interval throughout the interior and in the convergent boundary regimes, including terminating
+  orders.
 
 ## References
 
@@ -203,7 +209,7 @@ theorem hasSum_ascPochhammer_mul_hermite_of_eqOn_integral
     (hr'.imp_right fun ⟨h1, h2⟩ => ⟨h1, Or.inl h2⟩))).hasSum
 
 /-- The damped Hermite series of an entire continuation of the normalized Gaussian–Laplace
-integral has a radial limit for every real ratio in `[-1, 1]`. This includes boundary points
+integral has a radial limit for every real ratio in $`[-1, 1]`. This includes boundary points
 where the undamped series may diverge. -/
 theorem tendsto_tsum_ascPochhammer_mul_hermite_nhdsLT_one
     (s x : ℂ) (y : ℝ) {r : ℝ} {F : ℂ → ℂ → ℂ}
@@ -244,9 +250,9 @@ theorem tendsto_tsum_ascPochhammer_mul_hermite_nhdsLT_one
   rw [Complex.ofReal_mul, mul_pow]
   ring
 
-/-- The normalized rotational Laplace–Hermite identity on the closed ratio interval.
-The series converges throughout the interior without restrictions on the order or Laplace parameter.
-Endpoint convergence holds for `0 < x.re`, for `0 ≤ x.re` with `s.re < 0`, and at every
+/-- The normalized rotational Laplace–Hermite identity on the closed ratio interval. The series
+converges throughout the interior without restrictions on the order or Laplace parameter. Endpoint
+convergence holds for {lean}`0 < x.re`, for {lean}`0 ≤ x.re` with {lean}`s.re < 0`, and at every
 nonpositive integer order, where the rising factorial makes the series terminate. -/
 theorem hasSum_ascPochhammer_mul_hermite_of_abs_le_one
     (s x : ℂ) (y : ℝ) {r : ℝ} {F : ℂ → ℂ → ℂ}

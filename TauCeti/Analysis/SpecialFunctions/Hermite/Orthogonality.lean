@@ -16,37 +16,46 @@ public import TauCeti.Probability.Distributions.Gaussian.Basic
 public import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 public import TauCeti.RingTheory.Polynomial.Hermite.Derivative
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian orthogonality relation for the probabilists' Hermite polynomials
 
-Mathlib defines the probabilists' Hermite polynomials `Polynomial.hermite : ℕ → ℤ[X]` and knows the
-Gaussian integral `∫ x, exp (-b x²) = √(π / b)`, but it records **no orthogonality relation**
-between the Hermite polynomials against the Gaussian weight. This file proves that relation: the
-Hermite polynomials are pairwise orthogonal, and self-paired to `n! · √(2π)`, in `L²` of the
-Gaussian weight.
+Mathlib defines the probabilists' Hermite polynomials {lean}`Polynomial.hermite : ℕ → Polynomial ℤ`
+and knows the Gaussian integral $`\int e^{-b x^2} \, dx = \sqrt{\pi / b}`, but it records
+*no orthogonality relation* between the Hermite polynomials against the Gaussian weight. This file
+proves that relation: the Hermite polynomials are pairwise orthogonal, and self-paired to
+$`n! \cdot \sqrt{2\pi}`, in $`L^2` of the Gaussian weight.
 
-* `integrable_aeval_mul_gaussian`: every polynomial is integrable against the Gaussian weight
-  `e^{-x²/2}`;
-* `integral_aeval_mul_hermite_succ`, the **one-step weighted-pairing recursion**
-  `∫ p · H_{n+1} · w = ∫ p' · Hₙ · w`;
-* `integral_aeval_mul_hermite`, iterating the recursion, `∫ p · Hₙ · w = ∫ (dⁿ/dxⁿ p) · w`;
-* **Lebesgue form** `integral_hermite_mul_hermite_mul_gaussian`:
-  `∫ x, Hₘ(x) · Hₙ(x) · e^{-x²/2} = if m = n then n! · √(2π) else 0`, obtained by peeling the larger
-  index down to a constant (`Polynomial.iterate_derivative_hermite`);
-* **Gaussian-measure form** `integral_hermite_mul_hermite_gaussianReal`:
-  `∫ x, Hₘ(x) · Hₙ(x) ∂(gaussianReal 0 1) = if m = n then n! else 0`, the Lebesgue form divided by
-  the `√(2π)` density. This is the form the Gaussian Hermite basis
-  (`TauCeti/Probability/Distributions/Gaussian/Hermite/Basis.lean`) consumes directly.
+* {forward (full := TauCeti.integrable_aeval_mul_gaussian)}`integrable_aeval_mul_gaussian`: every
+  polynomial is integrable against the Gaussian weight $`e^{-x^2/2}`;
+* {forward (full := TauCeti.integral_aeval_mul_hermite_succ)}`integral_aeval_mul_hermite_succ`, the
+  *one-step weighted-pairing recursion* $`\int p \cdot H_{n+1} \cdot w = \int p' \cdot H_n \cdot w`;
+* {forward}`TauCeti.integral_aeval_mul_hermite`, iterating the recursion,
+  $`\int p \cdot H_n \cdot w = \int \frac{d^n p}{dx^n} \cdot w`;
+* *Lebesgue form*
+  {forward (full := TauCeti.integral_hermite_mul_hermite_mul_gaussian)}`integral_hermite_mul_hermite_mul_gaussian`:
+  $`\int H_m(x) \cdot H_n(x) \cdot e^{-x^2/2} \, dx = \begin{cases} n! \cdot \sqrt{2\pi} & \text{if } m = n \\ 0 & \text{otherwise} \end{cases}`,
+  obtained by peeling the larger index down to a constant
+  ({name}`Polynomial.iterate_derivative_hermite`);
+* *Gaussian-measure form*
+  {forward (full := TauCeti.integral_hermite_mul_hermite_gaussianReal)}`integral_hermite_mul_hermite_gaussianReal`:
+  $`\int H_m(x) \cdot H_n(x) \, \partial(\operatorname{gaussianReal}(0, 1)) = \begin{cases} n! & \text{if } m = n \\ 0 & \text{otherwise} \end{cases}`,
+  the Lebesgue form divided by the $`\sqrt{2\pi}` density. This is the form the Gaussian Hermite
+  basis ({module -checked}`TauCeti.Probability.Distributions.Gaussian.Hermite.Basis`) consumes
+  directly.
 
-The closed form of the density itself, `gaussianPDFReal 0 1 x = (√(2π))⁻¹ · e^{-x²/2}`, is a fact
-about the Gaussian distribution rather than about the Hermite family, and lives in
-`TauCeti.Probability.Distributions.Gaussian.Basic` as
-`TauCeti.Probability.gaussianPDFReal_zero_one`.
+The closed form of the density itself,
+$`\operatorname{gaussianPDFReal}(0, 1, x) = (\sqrt{2\pi})^{-1} \cdot e^{-x^2/2}`, is a fact about
+the Gaussian distribution rather than about the Hermite family, and lives in
+{module}`TauCeti.Probability.Distributions.Gaussian.Basic` as
+{name}`TauCeti.Probability.gaussianPDFReal_zero_one`.
 
-The Hermite lowering identities `Polynomial.derivative_hermite`,
-`Polynomial.iterate_derivative_hermite` are reused from
-`TauCeti/RingTheory/Polynomial/Hermite/Derivative.lean`.
+The Hermite lowering identities {name}`Polynomial.derivative_hermite`,
+{name}`Polynomial.iterate_derivative_hermite` are reused from
+{module}`TauCeti.RingTheory.Polynomial.Hermite.Derivative`.
 -/
 
 public section
@@ -55,7 +64,7 @@ namespace TauCeti
 
 open MeasureTheory Polynomial TauCeti.Probability ProbabilityTheory Real
 
-/-- **Integrability of a polynomial against the Gaussian weight** `e^{-x²/2}`: every real
+/-- *Integrability of a polynomial against the Gaussian weight* $`e^{-x^2/2}`: every real
 polynomial, evaluated pointwise and multiplied by the Gaussian weight, is Lebesgue-integrable. -/
 theorem integrable_aeval_mul_gaussian (p : ℤ[X]) :
     Integrable (fun x : ℝ => aeval x p * Real.exp (-(x ^ 2 / 2))) := by
@@ -63,16 +72,17 @@ theorem integrable_aeval_mul_gaussian (p : ℤ[X]) :
   refine h.congr (Filter.Eventually.of_forall fun x => ?_)
   simp only [eval_map, aeval_def, algebraMap_int_eq, sub_zero, NNReal.coe_one, mul_one, neg_div]
 
-/-- The Rodrigues-type step behind the recursion, at the level of `aeval`: from Mathlib's defining
-recursion `hermite (n+1) = X · hermite n - derivative (hermite n)`,
-`H'ₙ(x) = x · Hₙ(x) - H_{n+1}(x)`. -/
+/-- The Rodrigues-type step behind the recursion, at the level of {name}`aeval`: from Mathlib's
+defining recursion
+$`\operatorname{hermite}(n+1) = X \cdot \operatorname{hermite}(n) - \operatorname{derivative}(\operatorname{hermite}(n))`,
+$`H'_n(x) = x \cdot H_n(x) - H_{n+1}(x)`. -/
 private theorem aeval_derivative_hermite (n : ℕ) (x : ℝ) :
     aeval x (derivative (hermite n)) = x * aeval x (hermite n) - aeval x (hermite (n + 1)) := by
   have h : derivative (hermite n) = X * hermite n - hermite (n + 1) := by
     rw [hermite_succ n]; ring
   rw [h, map_sub, map_mul, aeval_X]
 
-/-- A product of two `aeval`s of polynomials against the Gaussian weight `e^{-x²/2}` is
+/-- A product of two {name}`aeval`s of polynomials against the Gaussian weight $`e^{-x^2/2}` is
 Lebesgue-integrable. -/
 private theorem integrable_aeval_mul_aeval_mul_gaussian (p q : ℤ[X]) :
     Integrable (fun x : ℝ => aeval x p * aeval x q * Real.exp (-(x ^ 2 / 2))) := by
@@ -81,9 +91,9 @@ private theorem integrable_aeval_mul_aeval_mul_gaussian (p q : ℤ[X]) :
     ext x; rw [map_mul]
   rw [e]; exact integrable_aeval_mul_gaussian _
 
-/-- **One-step weighted-pairing recursion**: the weighted pairing of `p` with `H_{n+1}`
-equals the weighted pairing of its derivative `p'` with `Hₙ`,
-`∫ p · H_{n+1} · e^{-x²/2} = ∫ p' · Hₙ · e^{-x²/2}`. -/
+/-- *One-step weighted-pairing recursion*: the weighted pairing of {lean}`p` with $`H_{n+1}`
+equals the weighted pairing of its derivative $`p'` with $`H_n`,
+$`\int p \cdot H_{n+1} \cdot e^{-x^2/2} = \int p' \cdot H_n \cdot e^{-x^2/2}`. -/
 theorem integral_aeval_mul_hermite_succ (p : ℤ[X]) (n : ℕ) :
     (∫ x : ℝ, aeval x p * aeval x (hermite (n + 1)) * Real.exp (-(x ^ 2 / 2)))
       = ∫ x : ℝ, aeval x (derivative p) * aeval x (hermite n) * Real.exp (-(x ^ 2 / 2)) := by
@@ -109,8 +119,9 @@ theorem integral_aeval_mul_hermite_succ (p : ℤ[X]) (n : ℕ) :
   rw [integral_sub ht1 ht2] at hzero
   exact (sub_eq_zero.mp hzero).symm
 
-/-- **Iterated recursion**: pairing `p` with `Hₙ` against the Gaussian weight equals pairing the
-`n`-th derivative of `p` with `H₀ = 1`, i.e. `∫ p · Hₙ · e^{-x²/2} = ∫ (dⁿ/dxⁿ p) · e^{-x²/2}`. -/
+/-- *Iterated recursion*: pairing {lean}`p` with $`H_n` against the Gaussian weight equals pairing
+the {lean}`n`-th derivative of {lean}`p` with $`H_0 = 1`, i.e.
+$`\int p \cdot H_n \cdot e^{-x^2/2} = \int \frac{d^n p}{dx^n} \cdot e^{-x^2/2}`. -/
 private theorem integral_aeval_mul_hermite (p : ℤ[X]) (n : ℕ) :
     (∫ x : ℝ, aeval x p * aeval x (hermite n) * Real.exp (-(x ^ 2 / 2)))
       = ∫ x : ℝ, aeval x (derivative^[n] p) * Real.exp (-(x ^ 2 / 2)) := by
@@ -119,7 +130,7 @@ private theorem integral_aeval_mul_hermite (p : ℤ[X]) (n : ℕ) :
   | succ n ih =>
     rw [integral_aeval_mul_hermite_succ, ih (derivative p), Function.iterate_succ_apply]
 
-/-- The Gaussian integral of the bare weight: `∫ x, e^{-x²/2} = √(2π)`. -/
+/-- The Gaussian integral of the bare weight: $`\int e^{-x^2/2} \, dx = \sqrt{2\pi}`. -/
 private theorem integral_gaussian_half :
     (∫ x : ℝ, Real.exp (-(x ^ 2 / 2))) = Real.sqrt (2 * π) := by
   have h := integral_gaussian (1 / 2)
@@ -134,8 +145,9 @@ private theorem integral_hermite_swap (m n : ℕ) :
       = ∫ x : ℝ, aeval x (hermite n) * aeval x (hermite m) * Real.exp (-(x ^ 2 / 2)) := by
   congr 1; ext x; ring
 
-/-- **The Hermite orthogonality relation, Lebesgue form**:
-`∫ x, Hₘ(x) · Hₙ(x) · e^{-x²/2} = if m = n then n! · √(2π) else 0`. -/
+/-- *The Hermite orthogonality relation, Lebesgue form*:
+$`\int H_m(x) \cdot H_n(x) \cdot e^{-x^2/2} \, dx = \begin{cases} n! \cdot \sqrt{2\pi} & \text{if } m = n \\ 0 & \text{otherwise} \end{cases}`.
+-/
 theorem integral_hermite_mul_hermite_mul_gaussian (m n : ℕ) :
     (∫ x : ℝ, aeval x (hermite m) * aeval x (hermite n) * Real.exp (-(x ^ 2 / 2)))
       = if m = n then (n.factorial : ℝ) * Real.sqrt (2 * π) else 0 := by
@@ -154,9 +166,10 @@ theorem integral_hermite_mul_hermite_mul_gaussian (m n : ℕ) :
       iterate_derivative_hermite, Nat.descFactorial_eq_zero_iff_lt.mpr h]
     simp
 
-/-- **The Hermite orthogonality relation, Gaussian-measure form**:
-`∫ x, Hₘ(x) · Hₙ(x) ∂(gaussianReal 0 1) = if m = n then n! else 0`. This is the Lebesgue form
-divided by the `√(2π)` density; it is the relation the Gaussian Hermite basis consumes. -/
+/-- *The Hermite orthogonality relation, Gaussian-measure form*:
+$`\int H_m(x) \cdot H_n(x) \, \partial(\operatorname{gaussianReal}(0, 1)) = \begin{cases} n! & \text{if } m = n \\ 0 & \text{otherwise} \end{cases}`.
+This is the Lebesgue form divided by the $`\sqrt{2\pi}` density; it is the relation the Gaussian
+Hermite basis consumes. -/
 theorem integral_hermite_mul_hermite_gaussianReal (m n : ℕ) :
     (∫ x : ℝ, aeval x (hermite m) * aeval x (hermite n) ∂(gaussianReal 0 1))
       = if m = n then (n.factorial : ℝ) else 0 := by

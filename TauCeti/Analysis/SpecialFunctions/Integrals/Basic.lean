@@ -26,109 +26,134 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arctan
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary interval integrals
 
 Interval integrals of elementary functions in closed form or as series, continuing Mathlib's
-`Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`.
+{module}`Mathlib.Analysis.SpecialFunctions.Integrals.Basic`.
 
 ## Main declarations
 
-* `TauCeti.integral_div_pow`: `∫ s in 0..c, (s / c)^m = c / (m + 1)` for every real `c`.
-* `TauCeti.integral_Ioo_rpow_smul`: integrate `t ^ a • v` from zero to a nonnegative radius
-  in a complete real normed space, for `-1 < a`.
-* `TauCeti.integral_mul_sub_add`: the affine function `x ↦ K (x - a) + D` integrates to
-  `K (b - a)² / 2 + D (b - a)` over `[a, b]`.
-* `TauCeti.integral_sub_left_endpoint`, `TauCeti.integral_sub_mul_sub`: `x - a` and
-  `(x - a) (b - x)` integrate to `(b - a)² / 2` and `(b - a)³ / 6` over `[a, b]`.
+* {forward}`TauCeti.integral_div_pow`: {forward_lean}`∫ s in 0..c, (s / c)^m = c / (m + 1)` for
+  every real $`c`.
+* {forward}`TauCeti.integral_Ioo_rpow_smul`: integrate $`t^a \cdot v` from zero to a nonnegative
+  radius in a complete real normed space, for $`-1 < a`.
+* {forward}`TauCeti.integral_mul_sub_add`: the affine function $`x \mapsto K (x - a) + D` integrates
+  to $`K (b - a)^2 / 2 + D (b - a)` over $`[a, b]`.
+* {forward}`TauCeti.integral_sub_left_endpoint`, {forward}`TauCeti.integral_sub_mul_sub`: $`x - a`
+  and $`(x - a) (b - x)` integrate to $`(b - a)^2 / 2` and $`(b - a)^3 / 6` over $`[a, b]`.
 
-* `TauCeti.intervalIntegrable_sub_const_rpow`: the weight `(x - c)^r` is interval integrable on
-  every interval, for `r > -1`;
-* `TauCeti.integral_sub_const_rpow`: `∫ x in a..b, (x - a)^r = (b - a)^(r + 1) / (r + 1)` for
-  `r > -1`, and its square-root case `TauCeti.integral_sqrt_sub_const`:
-  `∫ x in a..b, √(x - a) = (2 / 3) (b - a)^(3/2)`;
-* `TauCeti.intervalIntegrable_sub_rpow`, `TauCeti.integral_sub_rpow`:
-  `∫ x in a..b, (b - x)^r = (b - a)^(r + 1) / (r + 1)` for `r > -1`.
-* `TauCeti.integral_abs_sub_rpow_of_le`: for `r > -1` and `a ≤ c ≤ b`,
-  `∫ x in a..b, |x - c|^r = ((c - a)^(r + 1) + (b - c)^(r + 1)) / (r + 1)`.
-* `TauCeti.integral_abs_abs_add_rpow_neg_sub_le`: for `0 ≤ a < 1`, the translate of `|x|^(-a)`
-  by `h` differs from it by at most `4 |h|^(1 - a) / (1 - a)` in `L¹` of every interval.
-* `TauCeti.integral_sub_rpow_le_of_lt_neg_one`: `∫ x in a..b - c, (b - x)^r ≤ c^(r + 1) / -(r + 1)`
-  for `r < -1`.
-* `TauCeti.integral_const_mul_rpow_le`: `∫ t in δ..1, c * t ^ T ≤ c / (T + 1)` for `T > -1`,
-  `c ≥ 0` and `δ ≥ 0`.
-* `TauCeti.integral_add_rpow_le_of_lt_neg_one`: `∫ s in 0..β, (r + s) ^ S ≤ r ^ (S + 1) / -(S + 1)`
-  for `0 < r` and `S < -1`, uniformly in `β`.
-* `TauCeti.integral_lt_abs_inv_sq`: `∫ t in {t | T < |t|}, (t²)⁻¹ = 2 / T` for `T ≥ 0`.
-* `TauCeti.integral_inv_add_abs`: `∫ t in -T..T, (σ + |t|)⁻¹ = 2 log (1 + T / σ)` for `T ≥ 0`
-  and `0 ∉ [[σ, σ + T]]`.
-* `TauCeti.intervalIntegrable_inv_add_abs_sub`, `TauCeti.integral_inv_add_abs_sub`:
-  `∫ t in a..b, (r + |t - z|)⁻¹ = log ((r + (z - a)) / r) + log ((r + (b - z)) / r)` for `r > 0`
-  and `a ≤ z ≤ b`.
-* `TauCeti.norm_integral_le_of_ae_norm_le_mul_sub_rpow`: an integral over `[0, t' - h]` of a
-  function bounded by `A h (t' - s)^((α - 4)/2)` is at most `2 / (2 - α) A h^(α/2)` for `α < 2`.
-* `TauCeti.integrable_one_div_sqrt_one_sub_sq` and `TauCeti.integral_one_div_sqrt_one_sub_sq`:
-  `1 / √(1 - x²)` is integrable and `∫ x in a..b, 1 / √(1 - x²) = arcsin b - arcsin a`.
-* `TauCeti.integral_pow_add_two_mul_sqrt_one_sub_sq`: the moments
-  `Jₙ = ∫ x in -1..1, xⁿ √(1 - x²)` satisfy `(n + 4) Jₙ₊₂ = (n + 1) Jₙ`.
-* `TauCeti.integral_exp_mul`: `∫ x in a..b, exp (c x) = (exp (c b) - exp (c a)) / c` for
-  `c ≠ 0`, the real counterpart of Mathlib's `integral_exp_mul_complex`.
-* `TauCeti.integral_exp_mul_pos`, `TauCeti.integral_exp_mul_le`: the exponential integral
-  `E_λ(T) = ∫₀ᵀ e^{λr} dr` is positive for `T > 0` and at most `T e^{|λ|T}`;
-  `TauCeti.hasDerivAt_integral_exp_mul_sub`: `z ↦ E_λ(z - t)` has derivative `1` at `t`.
-* `TauCeti.integral_exp_neg_mul_abs_sub`, `TauCeti.integral_integral_exp_neg_mul_abs_sub`: the
-  single and double integrals over `[0, t]` of the exponential kernel `exp (-k |s - u|)`.
-* `TauCeti.integral_exp_neg_mul_le`: `∫ t in 0..T, exp (-(r t)) ≤ 1 / r` for `0 < r`.
-* `TauCeti.norm_integral_le_of_exp_bound`, `TauCeti.norm_integral_le_of_exp_terminal_bound`:
-  a function bounded by `M e^{-r t}` (or by `M e^{-r (T - t)}`) on `[0, T]` has integral of norm
-  at most `M / r`.
-* `TauCeti.integral_inv_mul_one_add_mul`:
-  `∫ σ in s..t, 1 / (σ (1 + C σ)) = log (t / (1 + C t)) - log (s / (1 + C s))` when
-  `σ (1 + C σ)` does not vanish on `[[s, t]]`.
-* `TauCeti.integral_inv_linear_mul_eq_log_sub`:
-  `∫ t in a₀..b₀, (z₀ + t * d)⁻¹ * d = log (u * (z₀ + b₀ * d)) - log (u * (z₀ + a₀ * d))`
-  when `u * (z₀ + t * d) ∈ Complex.slitPlane` on `uIcc a₀ b₀`.
-* `TauCeti.integral_cexp_intCast_mul_mul_I_arc`: `∫_α^{2π−α} e^{imθ} dθ = −2 sin(mα) / m` for
-  `m ≠ 0`; the full period `[-π, π]` is `TauCeti.integral_cexp_intCast_mul_mul_I`, in
-  `TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter`.
-* `TauCeti.inv_mul_integral_cexp_intCast_mul_mul_I_arc`,
-  `TauCeti.inv_mul_integral_cexp_zero_mul_mul_I_arc`:
-  the normalised arc integral `(2π)⁻¹ ∫_α^{2π−α} e^{imθ} dθ` is
-  `(−1)^m sin(m (π − α)) / (π m)` for `m ≠ 0` and `(π − α) / π` for `m = 0`.
-* `TauCeti.setIntegral_Ioc_eq_intervalIntegral_arc`: for `α ∈ [0, π]`, a function on
-  `(0, 2π]` equal to `g θ` where `cos θ < cos α` and to `0` where `cos θ > cos α`
-  integrates to `∫_α^{2π−α} g θ dθ`, the level set `cos θ = cos α` being null.
-* `TauCeti.setIntegral_cexp_intCast_mul_add_intCast_mul_mul_I`:
-  `∫∫_{(0,2π]²} exp ((d₁ θ + d₂ φ) i)` is `4π²` for `d = 0` in `ℤ²` and `0` otherwise, the
-  orthogonality of the characters of the torus.
-* `TauCeti.norm_integral_cexp_le`, `TauCeti.norm_integral_cexp_le_of_ne_zero`: the integral
-  `∫ t in a..b, exp (t u i)` has modulus at most `|b - a|`, and at most `2 / |u|` for `u ≠ 0`.
-* `TauCeti.tendsto_average_integral_cexp`: the averages `T⁻¹ ∫ t in 0..T, exp (t u i)` tend to
-  `1` at `u = 0` and to `0` elsewhere as `T → ∞`.
-* `TauCeti.integral_cos_pow_mul_cexp`: `∫ θ in -π..π, cosᵏ θ exp (n θ i)` in closed form, via the
-  binomial expansion `TauCeti.cos_pow_mul_cexp` of `cosᵏ θ exp (n θ i)` into characters.
-* `TauCeti.integral_sin_pow_even_eq_ascPochhammer`: the Wallis integral
-  `∫ x in 0..π/2, sin²ⁿ x = (π/2) (1/2)ₙ / n!`, with the rising factorial `(1/2)ₙ`.
-* `TauCeti.integral_pow_mul_sub`: `∫ x in p..r, xⁿ (x - p)` as a binomial sum in powers of `r - p`.
-* `Real.integral_div_sub_sq_add_sq`: the integral of the Poisson kernel `η / ((t - x)² + η²)`
-  over an interval is a difference of arctangents.
-* `Real.tendsto_intervalIntegral_upperHalfPlanePoissonKernel`: the limiting mass of the
+* {forward}`TauCeti.intervalIntegrable_sub_const_rpow`: the weight $`(x - c)^r` is interval
+  integrable on every interval, for $`r > -1`;
+* {forward}`TauCeti.integral_sub_const_rpow`:
+  {forward_lean}`∫ x in a..b, (x - a)^r = (b - a)^(r + 1) / (r + 1)` for $`r > -1`, and its
+  square-root case {forward}`TauCeti.integral_sqrt_sub_const`:
+  $`\int_a^b \sqrt{x - a}\,dx = (2 / 3) (b - a)^{3/2}`;
+* {forward}`TauCeti.intervalIntegrable_sub_rpow`, {forward}`TauCeti.integral_sub_rpow`:
+  {forward_lean}`∫ x in a..b, (b - x)^r = (b - a)^(r + 1) / (r + 1)` for $`r > -1`.
+* {forward}`TauCeti.integral_abs_sub_rpow_of_le`: for $`r > -1` and $`a \le c \le b`,
+  {forward_lean}`∫ x in a..b, |x - c|^r = ((c - a)^(r + 1) + (b - c)^(r + 1)) / (r + 1)`.
+* {forward}`TauCeti.integral_abs_abs_add_rpow_neg_sub_le`: for $`0 \le a < 1`, the translate of
+  $`|x|^{-a}` by $`h` differs from it by at most $`4 |h|^{1 - a} / (1 - a)` in $`L^1` of every
+  interval.
+* {forward}`TauCeti.integral_sub_rpow_le_of_lt_neg_one`:
+  {forward_lean}`∫ x in a..b - c, (b - x)^r ≤ c^(r + 1) / -(r + 1)` for $`r < -1`.
+* {forward}`TauCeti.integral_const_mul_rpow_le`:
+  {forward_lean}`∫ t in δ..1, c * t ^ T ≤ c / (T + 1)` for $`T > -1`, $`c \ge 0` and
+  $`\delta \ge 0`.
+* {forward}`TauCeti.integral_add_rpow_le_of_lt_neg_one`:
+  {forward_lean}`∫ s in 0..β, (r + s) ^ S ≤ r ^ (S + 1) / -(S + 1)` for $`0 < r` and $`S < -1`,
+  uniformly in $`\beta`.
+* {forward}`TauCeti.integral_lt_abs_inv_sq`: $`\int_{\{t \mid T < |t|\}} (t^2)^{-1}\,dt = 2 / T` for
+  $`T \ge 0`.
+* {forward}`TauCeti.integral_inv_add_abs`:
+  $`\int_{-T}^{T} (\sigma + |t|)^{-1}\,dt = 2 \log(1 + T / \sigma)` for $`T \ge 0` and
+  $`0 \notin [[\sigma, \sigma + T]]`.
+* {forward}`TauCeti.intervalIntegrable_inv_add_abs_sub`,
+  {forward}`TauCeti.integral_inv_add_abs_sub`:
+  {forward_lean (ns := Complex)}`∫ t in a..b, (r + |t - z|)⁻¹ = log ((r + (z - a)) / r) + log ((r + (b - z)) / r)`
+  for $`r > 0` and $`a \le z \le b`.
+* {forward}`TauCeti.norm_integral_le_of_ae_norm_le_mul_sub_rpow`: an integral over $`[0, t' - h]` of
+  a function bounded by $`A h (t' - s)^{(\alpha - 4)/2}` is at most
+  $`2 / (2 - \alpha) A h^{\alpha/2}` for $`\alpha < 2`.
+* {forward}`TauCeti.integrable_one_div_sqrt_one_sub_sq` and
+  {forward}`TauCeti.integral_one_div_sqrt_one_sub_sq`: $`1 / \sqrt{1 - x^2}` is integrable and
+  $`\int_a^b 1 / \sqrt{1 - x^2}\,dx = \arcsin(b) - \arcsin(a)`.
+* {forward}`TauCeti.integral_pow_add_two_mul_sqrt_one_sub_sq`: the moments
+  $`J_n = \int_{-1}^{1} x^n \sqrt{1 - x^2}\,dx` satisfy $`(n + 4) J_{n+2} = (n + 1) J_n`.
+* {forward}`TauCeti.integral_exp_mul`: $`\int_a^b \exp(c x)\,dx = (\exp(c b) - \exp(c a)) / c` for
+  $`c \ne 0`, the real counterpart of Mathlib's {name}`integral_exp_mul_complex`.
+* {forward}`TauCeti.integral_exp_mul_pos`, {forward}`TauCeti.integral_exp_mul_le`: the exponential
+  integral $`E_\lambda(T) = \int_0^T e^{\lambda r}\,dr` is positive for $`T > 0` and at most
+  $`T e^{|\lambda| T}`; {forward}`TauCeti.hasDerivAt_integral_exp_mul_sub`:
+  $`z \mapsto E_\lambda(z - t)` has derivative $`1` at $`t`.
+* {forward}`TauCeti.integral_exp_neg_mul_abs_sub`,
+  {forward}`TauCeti.integral_integral_exp_neg_mul_abs_sub`: the single and double integrals over
+  $`[0, t]` of the exponential kernel $`\exp(-k |s - u|)`.
+* {forward}`TauCeti.integral_exp_neg_mul_le`: $`\int_0^T \exp(-(r t))\,dt \le 1 / r` for $`0 < r`.
+* {forward}`TauCeti.norm_integral_le_of_exp_bound`,
+  {forward}`TauCeti.norm_integral_le_of_exp_terminal_bound`: a function bounded by $`M e^{-r t}` (or
+  by $`M e^{-r (T - t)}`) on $`[0, T]` has integral of norm at most $`M / r`.
+* {forward}`TauCeti.integral_inv_mul_one_add_mul`:
+  $`\int_s^t 1 / (\sigma (1 + C \sigma))\,d\sigma = \log(t / (1 + C t)) - \log(s / (1 + C s))` when
+  $`\sigma (1 + C \sigma)` does not vanish on $`[[s, t]]`.
+* {forward}`TauCeti.integral_inv_linear_mul_eq_log_sub`:
+  {forward_lean (ns := Complex)}`∫ t in a₀..b₀, (z₀ + t * d)⁻¹ * d = log (u * (z₀ + b₀ * d)) - log (u * (z₀ + a₀ * d))`
+  when {forward_lean}`u * (z₀ + t * d) ∈ Complex.slitPlane` on $`\operatorname{uIcc}(a_0, b_0)`.
+* {forward}`TauCeti.integral_cexp_intCast_mul_mul_I_arc`:
+  $`\int_\alpha^{2\pi - \alpha} e^{i m \theta}\,d\theta = -2 \sin(m \alpha) / m` for $`m \ne 0`; the
+  full period $`[-\pi, \pi]` is {name}`TauCeti.integral_cexp_intCast_mul_mul_I`, in
+  {module}`TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter`.
+* {forward}`TauCeti.inv_mul_integral_cexp_intCast_mul_mul_I_arc`,
+  {forward}`TauCeti.inv_mul_integral_cexp_zero_mul_mul_I_arc`: the normalised arc integral
+  $`(2\pi)^{-1} \int_\alpha^{2\pi - \alpha} e^{i m \theta}\,d\theta` is
+  $`(-1)^m \sin(m (\pi - \alpha)) / (\pi m)` for $`m \ne 0` and $`(\pi - \alpha) / \pi` for
+  $`m = 0`.
+* {forward}`TauCeti.setIntegral_Ioc_eq_intervalIntegral_arc`: for $`\alpha \in [0, \pi]`, a function
+  on $`(0, 2\pi]` equal to $`g \theta` where $`\cos \theta < \cos \alpha` and to $`0` where
+  $`\cos \theta > \cos \alpha` integrates to $`\int_\alpha^{2\pi - \alpha} g(\theta)\,d\theta`, the
+  level set $`\cos \theta = \cos \alpha` being null.
+* {forward}`TauCeti.setIntegral_cexp_intCast_mul_add_intCast_mul_mul_I`:
+  $`\iint_{(0, 2\pi]^2} \exp((d_1 \theta + d_2 \varphi) i)` is $`4\pi^2` for $`d = 0` in
+  $`\mathbb{Z}^2` and $`0` otherwise, the orthogonality of the characters of the torus.
+* {forward}`TauCeti.norm_integral_cexp_le`, {forward}`TauCeti.norm_integral_cexp_le_of_ne_zero`: the
+  integral $`\int_a^b \exp(t u i)\,dt` has modulus at most $`|b - a|`, and at most $`2 / |u|` for
+  $`u \ne 0`.
+* {forward}`TauCeti.tendsto_average_integral_cexp`: the averages $`T^{-1} \int_0^T \exp(t u i)\,dt`
+  tend to $`1` at $`u = 0` and to $`0` elsewhere as $`T \to \infty`.
+* {forward}`TauCeti.integral_cos_pow_mul_cexp`:
+  $`\int_{-\pi}^{\pi} \cos^k(\theta) \exp(n \theta i)\,d\theta` in closed form, via the binomial
+  expansion {forward}`TauCeti.cos_pow_mul_cexp` of $`\cos^k(\theta) \exp(n \theta i)` into
+  characters.
+* {forward}`TauCeti.integral_sin_pow_even_eq_ascPochhammer`: the Wallis integral
+  $`\int_0^{\pi/2} \sin^{2n}(x)\,dx = (\pi/2) (1/2)_n / n!`, with the rising factorial $`(1/2)_n`.
+* {forward}`TauCeti.integral_pow_mul_sub`: $`\int_p^r x^n (x - p)\,dx` as a binomial sum in powers
+  of $`r - p`.
+* {forward}`Real.integral_div_sub_sq_add_sq`: the integral of the Poisson kernel
+  $`\eta / ((t - x)^2 + \eta^2)` over an interval is a difference of arctangents.
+* {forward}`Real.tendsto_intervalIntegral_upperHalfPlanePoissonKernel`: the limiting mass of the
   normalized Poisson kernel on an oriented interval, with half weight at each endpoint.
-* `Real.integral_one_div_add_sq`: `∫ t in 0..b, 1 / (a + t)² = a⁻¹ - (a + b)⁻¹` for
-  `0 ∉ [[a, a + b]]`.
-* `TauCeti.integral_sub_inv`: `∫ t in a..b, (t - c)⁻¹ = log |b - c| - log |a - c|` for
-  `c ∉ uIcc a b`.
-* `Complex.hasSum_integral_exp_mul_cos_mul_cexp`: `∫ θ in -π..π, e^{z cos θ} exp (n θ i)` as the
-  sum of the termwise integrals of the exponential series of `e^{z cos θ}`, for complex `z`.
-* `Complex.hasSum_pow_div_factorial_integral_exp_mul_cos_mul_cexp`: for integer `n`, the same
-  integral as the series `∑ₗ 2π (z / 2) ^ (2 l + |n|) / (l! (l + |n|)!)`.
-* `TauCeti.integral_comp_sin_sq_neg`, `TauCeti.integral_comp_sin_sq_add_int_mul_pi`,
-  `TauCeti.integral_comp_sin_sq_int_mul_pi`: the integral from `0` of an integrand
-  `θ ↦ G (sin² θ)` (with `G` valued in a normed space) is odd and quasi-periodic in its upper
-  limit.
-* `TauCeti.integral_log_ofReal_add`: `∫ u in a..b, Complex.log (u + z)` in closed form when
-  `u + z` remains in `Complex.slitPlane`.
+* {forward}`Real.integral_one_div_add_sq`: $`\int_0^b 1 / (a + t)^2\,dt = a^{-1} - (a + b)^{-1}` for
+  $`0 \notin [[a, a + b]]`.
+* {forward}`TauCeti.integral_sub_inv`:
+  {forward_lean (ns := Real)}`∫ t in a..b, (t - c)⁻¹ = log |b - c| - log |a - c|` for
+  $`c \notin \operatorname{uIcc}(a, b)`.
+* {forward}`Complex.hasSum_integral_exp_mul_cos_mul_cexp`:
+  $`\int_{-\pi}^{\pi} e^{z \cos \theta} \exp(n \theta i)\,d\theta` as the sum of the termwise
+  integrals of the exponential series of $`e^{z \cos \theta}`, for complex $`z`.
+* {forward}`Complex.hasSum_pow_div_factorial_integral_exp_mul_cos_mul_cexp`: for integer $`n`, the
+  same integral as the series $`\sum_l 2\pi (z / 2)^{2 l + |n|} / (l! (l + |n|)!)`.
+* {forward}`TauCeti.integral_comp_sin_sq_neg`,
+  {forward}`TauCeti.integral_comp_sin_sq_add_int_mul_pi`,
+  {forward}`TauCeti.integral_comp_sin_sq_int_mul_pi`: the integral from $`0` of an integrand
+  $`\theta \mapsto G(\sin^2 \theta)` (with $`G` valued in a normed space) is odd and quasi-periodic
+  in its upper limit.
+* {forward}`TauCeti.integral_log_ofReal_add`: {forward_lean}`∫ u in a..b, Complex.log (u + z)` in
+  closed form when $`u + z` remains in {name}`Complex.slitPlane`.
 -/
 
 public section
@@ -147,7 +172,7 @@ theorem integral_Ioo_rpow_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     ← intervalIntegral.integral_of_le hs, integral_rpow (Or.inl ha)]
   simp [Real.zero_rpow (by linarith : a + 1 ≠ 0)]
 
-/-- The normalized integer power integrates to `c / (m + 1)` from zero to `c`,
+/-- The normalized integer power integrates to $`c / (m + 1)` from zero to {lean}`c`,
 including a zero or negative endpoint. -/
 theorem integral_div_pow (c : ℝ) (m : ℕ) :
     (∫ s in 0..c, (s / c) ^ m) = c / (m + 1 : ℝ) := by
@@ -159,21 +184,21 @@ theorem integral_div_pow (c : ℝ) (m : ℕ) :
   field_simp [hc]
 
 
-/-- The weight `(x - c)^r`, singular at `x = c`, is interval integrable between `a` and `b` for
-`r > -1`, wherever `c` lies. -/
+/-- The weight $`(x - c)^r`, singular at $`x = c`, is interval integrable between {lean}`a` and
+{lean}`b` for $`r > -1`, wherever {lean}`c` lies. -/
 theorem intervalIntegrable_sub_const_rpow {r : ℝ} (hr : -1 < r) (c a b : ℝ) :
     IntervalIntegrable (fun x => (x - c) ^ r) MeasureTheory.volume a b := by
   simpa using
     (intervalIntegral.intervalIntegrable_rpow' hr (a := a - c) (b := b - c)).comp_sub_right c
 
-/-- `∫ x in a..b, (x - a)^r = (b - a)^(r + 1) / (r + 1)` for `r > -1`. -/
+/-- {lean}`∫ x in a..b, (x - a)^r = (b - a)^(r + 1) / (r + 1)` for $`r > -1`. -/
 theorem integral_sub_const_rpow {r : ℝ} (hr : -1 < r) (a b : ℝ) :
     ∫ x in a..b, (x - a) ^ r = (b - a) ^ (r + 1) / (r + 1) := by
   rw [intervalIntegral.integral_comp_sub_right (fun x => x ^ r), sub_self,
     integral_rpow (Or.inl hr), Real.zero_rpow (by linarith : r + 1 ≠ 0), sub_zero]
 
-/-- `∫ x in a..b, √(x - a) = (2 / 3) (b - a)^(3/2)`, the case `r = 1 / 2` of
-`TauCeti.integral_sub_const_rpow`. -/
+/-- $`\int_a^b \sqrt{x - a}\,dx = (2 / 3) (b - a)^{3/2}`, the case $`r = 1 / 2` of
+{name}`TauCeti.integral_sub_const_rpow`. -/
 theorem integral_sqrt_sub_const (a b : ℝ) :
     ∫ x in a..b, √(x - a) = 2 / 3 * (b - a) ^ (3 / 2 : ℝ) := by
   simp_rw [Real.sqrt_eq_rpow]
@@ -181,7 +206,7 @@ theorem integral_sqrt_sub_const (a b : ℝ) :
   norm_num
   ring
 
-/-- `∫ x in a..b, (K * (x - a) + D) = K * (b - a)^2 / 2 + D * (b - a)`. -/
+/-- {lean}`∫ x in a..b, (K * (x - a) + D) = K * (b - a)^2 / 2 + D * (b - a)`. -/
 theorem integral_mul_sub_add (K D a b : ℝ) :
     ∫ x in a..b, (K * (x - a) + D) = K * (b - a) ^ 2 / 2 + D * (b - a) := by
   rw [intervalIntegral.integral_add
@@ -191,12 +216,12 @@ theorem integral_mul_sub_add (K D a b : ℝ) :
     integral_id, intervalIntegral.integral_const, smul_eq_mul]
   ring
 
-/-- `∫ x in a..b, (x - a) = (b - a)^2 / 2`. -/
+/-- {lean}`∫ x in a..b, (x - a) = (b - a)^2 / 2`. -/
 theorem integral_sub_left_endpoint (a b : ℝ) : ∫ x in a..b, (x - a) = (b - a) ^ 2 / 2 := by
   simpa using integral_mul_sub_add 1 0 a b
 
-/-- The quadratic `(x - a) (b - x)`, vanishing at both endpoints, integrates to
-`(b - a)^3 / 6` over `[a, b]`. -/
+/-- The quadratic $`(x - a) (b - x)`, vanishing at both endpoints, integrates to
+$`(b - a)^3 / 6` over $`[a, b]`. -/
 theorem integral_sub_mul_sub (a b : ℝ) : ∫ x in a..b, (x - a) * (b - x) = (b - a) ^ 3 / 6 := by
   have hpoly : ∀ x, (x - a) * (b - x) = (b - a) * (x - a) - (x - a) ^ 2 := fun x ↦ by ring
   simp_rw [hpoly]
@@ -207,13 +232,13 @@ theorem integral_sub_mul_sub (a b : ℝ) : ∫ x in a..b, (x - a) * (b - x) = (b
     intervalIntegral.integral_comp_sub_right (fun x ↦ x ^ 2), sub_self, integral_pow]
   ring
 
-/-- The weight `(b - x)^r`, singular at `x = b`, is interval integrable between `a` and `b` for
-`r > -1`. -/
+/-- The weight $`(b - x)^r`, singular at $`x = b`, is interval integrable between {lean}`a` and
+{lean}`b` for $`r > -1`. -/
 theorem intervalIntegrable_sub_rpow {r : ℝ} (hr : -1 < r) (a b : ℝ) :
     IntervalIntegrable (fun x => (b - x) ^ r) MeasureTheory.volume a b := by
   simpa using (intervalIntegral.intervalIntegrable_rpow' hr (a := b - a) (b := 0)).comp_sub_left b
 
-/-- `∫ x in a..b, (b - x)^r = (b - a)^(r + 1) / (r + 1)` for `r > -1`. -/
+/-- {lean}`∫ x in a..b, (b - x)^r = (b - a)^(r + 1) / (r + 1)` for $`r > -1`. -/
 theorem integral_sub_rpow {r : ℝ} (hr : -1 < r) (a b : ℝ) :
     ∫ x in a..b, (b - x) ^ r = (b - a) ^ (r + 1) / (r + 1) := by
   rw [intervalIntegral.integral_comp_sub_left (fun x => x ^ r), sub_self,
@@ -246,8 +271,8 @@ theorem integral_abs_sub_rpow_of_le {r c a b : ℝ}
     TauCeti.integral_sub_rpow hr a c, TauCeti.integral_sub_const_rpow hr c b, add_div]
 
 open MeasureTheory Set intervalIntegral in
-/-- For `0 ≤ a < 1`, `h ≥ 0` and `L ≥ 0`,
-`∫_0^L | |x + h|^(-a) - |x|^(-a) | ≤ h^(1 - a) / (1 - a)`. -/
+/-- For $`0 \le a < 1`, $`h \ge 0` and $`L \ge 0`,
+$`\int_0^L | |x + h|^{-a} - |x|^{-a} | \le h^{1 - a} / (1 - a)`. -/
 private theorem integral_zero_abs_abs_add_rpow_neg_sub_le {a h L : ℝ} (ha0 : 0 ≤ a) (ha : a < 1)
     (hh : 0 ≤ h) (hL : 0 ≤ L) :
     ∫ x in (0 : ℝ)..L, |(|x + h| ^ (-a) - |x| ^ (-a))| ≤ h ^ (1 - a) / (1 - a) := by
@@ -274,8 +299,8 @@ private theorem integral_zero_abs_abs_add_rpow_neg_sub_le {a h L : ℝ} (ha0 : 0
   linarith
 
 open MeasureTheory Set intervalIntegral in
-/-- For `0 ≤ a < 1`, `h ≥ 0` and `L ≥ 0`,
-`∫_{-L-h}^L | |x + h|^(-a) - |x|^(-a) | ≤ 4 h^(1 - a) / (1 - a)`. -/
+/-- For $`0 \le a < 1`, $`h \ge 0` and $`L \ge 0`,
+$`\int_{-L-h}^L | |x + h|^{-a} - |x|^{-a} | \le 4 h^{1 - a} / (1 - a)`. -/
 private theorem integral_abs_abs_add_rpow_neg_sub_le_of_nonneg {a h L : ℝ} (ha0 : 0 ≤ a)
     (ha : a < 1) (hh : 0 ≤ h) (hL : 0 ≤ L) :
     ∫ x in -L - h..L, |(|x + h| ^ (-a) - |x| ^ (-a))| ≤ 4 * (h ^ (1 - a) / (1 - a)) := by
@@ -316,9 +341,9 @@ private theorem integral_abs_abs_add_rpow_neg_sub_le_of_nonneg {a h L : ℝ} (ha
   linarith
 
 open MeasureTheory Set intervalIntegral in
-/-- **The `L¹` modulus of continuity of `|x| ^ (-a)`.** For `0 ≤ a < 1`, translating the power
-`|x| ^ (-a)` by `h` changes it by at most `4 |h| ^ (1 - a) / (1 - a)` in `L¹` of every interval:
-`∫_u^v | |x + h| ^ (-a) - |x| ^ (-a) | ≤ 4 |h| ^ (1 - a) / (1 - a)`. -/
+/-- *The $`L^1` modulus of continuity of $`|x|^{-a}`.* For $`0 \le a < 1`, translating the power
+$`|x|^{-a}` by {lean}`h` changes it by at most $`4 |h|^{1 - a} / (1 - a)` in $`L^1` of every
+interval: $`\int_u^v | |x + h|^{-a} - |x|^{-a} | \le 4 |h|^{1 - a} / (1 - a)`. -/
 theorem integral_abs_abs_add_rpow_neg_sub_le {a : ℝ} (ha0 : 0 ≤ a) (ha : a < 1) (h : ℝ)
     {u v : ℝ} :
     ∫ x in u..v, |(|x + h| ^ (-a) - |x| ^ (-a))| ≤ 4 * |h| ^ (1 - a) / (1 - a) := by
@@ -352,9 +377,10 @@ theorem integral_abs_abs_add_rpow_neg_sub_le {a : ℝ} (ha0 : 0 ≤ a) (ha : a <
     rw [add_neg_cancel_right, abs_sub_comm]
 
 open MeasureTheory Set in
-/-- Away from the singularity, the weight `(b - x)^r` with `r < -1` has integral at most
-`c^(r + 1) / -(r + 1)` over `[a, b - c]`, uniformly in `a`. (If `a ≥ b`, the pole `x = b` lies in
-the interval of integration, the integrand is not integrable and the integral is `0`.) -/
+/-- Away from the singularity, the weight $`(b - x)^r` with $`r < -1` has integral at most
+$`c^{r + 1} / -(r + 1)` over $`[a, b - c]`, uniformly in {lean}`a`. (If $`a \ge b`, the pole
+$`x = b` lies in the interval of integration, the integrand is not integrable and the integral is
+$`0`.) -/
 theorem integral_sub_rpow_le_of_lt_neg_one {r a b c : ℝ} (hr : r < -1) (hc : 0 < c) :
     ∫ x in a..b - c, (b - x) ^ r ≤ c ^ (r + 1) / -(r + 1) := by
   have hr₁ : 0 < -(r + 1) := by linarith
@@ -381,8 +407,8 @@ theorem integral_sub_rpow_le_of_lt_neg_one {r a b c : ℝ} (hr : r < -1) (hc : 0
     rw [intervalIntegral.integral_undef hnot]
     positivity
 
-/-- For `-1 < T`, a nonnegative constant `c` and `0 ≤ δ`, the integral of `c * t ^ T` over
-`[δ, 1]` is at most `c / (T + 1)`. -/
+/-- For $`-1 < T`, a nonnegative constant {lean}`c` and $`0 \le \delta`, the integral of
+$`c \cdot t^T` over $`[\delta, 1]` is at most $`c / (T + 1)`. -/
 theorem integral_const_mul_rpow_le {T c δ : ℝ} (hT : -1 < T) (hc : 0 ≤ c) (hδ : 0 ≤ δ) :
     (∫ t in δ..1, c * t ^ T) ≤ c / (T + 1) := by
   rw [intervalIntegral.integral_const_mul, integral_rpow (Or.inl hT), Real.one_rpow]
@@ -394,9 +420,10 @@ theorem integral_const_mul_rpow_le {T c δ : ℝ} (hT : -1 < T) (hc : 0 ≤ c) (
 
 open MeasureTheory Real Set in
 open scoped Interval in
-/-- For `α < 2`, a function bounded by `A h (t' - s)^((α - 4)/2)` on `(0, t' - h]` has integral
-over `[0, t' - h]` of norm at most `2 / (2 - α) A h^(α/2)`. This is the time integration, away from
-the singular endpoint, behind temporal Hölder estimates with time step `h`. -/
+/-- For $`\alpha < 2`, a function bounded by $`A h (t' - s)^{(\alpha - 4)/2}` on $`(0, t' - h]` has
+integral over $`[0, t' - h]` of norm at most $`2 / (2 - \alpha) A h^{\alpha/2}`. This is the time
+integration, away from the singular endpoint, behind temporal Hölder estimates with time step
+{lean}`h`. -/
 theorem norm_integral_le_of_ae_norm_le_mul_sub_rpow {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : ℝ → G} {A h t' α : ℝ} (hh : 0 < h) (hht : h < t')
     (hα : α < 2) (hg : ∀ᵐ s, s ∈ Ioc 0 (t' - h) → ‖g s‖ ≤ A * h * (t' - s) ^ ((α - 4) / 2)) :
@@ -433,8 +460,9 @@ theorem norm_integral_le_of_ae_norm_le_mul_sub_rpow {G : Type*} [NormedAddCommGr
         field_simp
 
 open MeasureTheory Set in
-/-- The function `1 / √(1 - x²)`, extended by `0` outside `(-1, 1)` as usual, is integrable on `ℝ`:
-it is the derivative of the monotone function `arcsin` on `(-1, 1)`. -/
+/-- The function $`1 / \sqrt{1 - x^2}`, extended by $`0` outside $`(-1, 1)` as usual, is integrable
+on $`\mathbb{R}`: it is the derivative of the monotone function {forward_lean (ns := Real)}`arcsin`
+on $`(-1, 1)`. -/
 theorem integrable_one_div_sqrt_one_sub_sq :
     Integrable (fun x : ℝ => 1 / Real.sqrt (1 - x ^ 2)) := by
   have hint : IntegrableOn (fun x : ℝ => 1 / Real.sqrt (1 - x ^ 2)) (Ioc (-1) 1) := by
@@ -449,8 +477,9 @@ theorem integrable_one_div_sqrt_one_sub_sq :
   simp
 
 open MeasureTheory Set intervalIntegral in
-/-- The integral of `1 / √(1 - x²)` is `arcsin`, between any two points (outside `(-1, 1)` the
-integrand is `0` and `arcsin` is constant). -/
+/-- The integral of $`1 / \sqrt{1 - x^2}` is {forward_lean (ns := Real)}`arcsin`, between any two
+points (outside $`(-1, 1)` the integrand is $`0` and {forward_lean (ns := Real)}`arcsin` is
+constant). -/
 theorem integral_one_div_sqrt_one_sub_sq {a b : ℝ} :
     ∫ x in a..b, 1 / Real.sqrt (1 - x ^ 2) = Real.arcsin b - Real.arcsin a := by
   refine integral_eq_of_hasDerivAt_off_countable _ _ (s := {-1, 1}) (by simp)
@@ -461,9 +490,9 @@ theorem integral_one_div_sqrt_one_sub_sq {a b : ℝ} :
   simpa [one_div] using Real.hasDerivAt_arcsin h1 h2
 
 open MeasureTheory Real Set intervalIntegral in
-/-- Integration by parts against `(1 - x ^ 2) ^ (3 / 2)`: the moments
-`Jₙ = ∫ x in -1..1, x ^ n * √(1 - x ^ 2)` of the semicircle height satisfy
-`(n + 4) Jₙ₊₂ = (n + 1) Jₙ`. -/
+/-- Integration by parts against $`(1 - x^2)^{3 / 2}`: the moments
+{forward_lean}`Jₙ = ∫ x in -1..1, x ^ n * √(1 - x ^ 2)` of the semicircle height satisfy
+$`(n + 4) J_{n+2} = (n + 1) J_n`. -/
 theorem integral_pow_add_two_mul_sqrt_one_sub_sq (n : ℕ) :
     (n + 4 : ℝ) * ∫ x in -1..1, x ^ (n + 2) * √(1 - x ^ 2) =
       (n + 1) * ∫ x in -1..1, x ^ n * √(1 - x ^ 2) := by
@@ -504,16 +533,17 @@ theorem integral_pow_add_two_mul_sqrt_one_sub_sq (n : ℕ) :
   norm_num at hibp
   linarith
 
-/-- The integral of `x ↦ exp (c x)` for a nonzero real `c`: an antiderivative is
-`x ↦ exp (c x) / c`. The real counterpart of `integral_exp_mul_complex`. -/
+/-- The integral of {lean}`fun x ↦ Real.exp (c * x)` for a nonzero real {lean}`c`: an antiderivative
+is {lean}`fun x ↦ Real.exp (c * x) / c`. The real counterpart of {name}`integral_exp_mul_complex`.
+-/
 theorem integral_exp_mul {a b c : ℝ} (hc : c ≠ 0) :
     ∫ x in a..b, Real.exp (c * x) = (Real.exp (c * b) - Real.exp (c * a)) / c := by
   rw [intervalIntegral.integral_comp_mul_left (f := Real.exp) hc, integral_exp, smul_eq_mul,
     inv_mul_eq_div]
 
 open Set in
-/-- The exponential kernel `u ↦ exp (-k |s - u|)` integrates to
-`(2 - exp (-k s) - exp (-k (t - s))) / k` over `[0, t]`, for `k ≠ 0` and `0 ≤ s ≤ t`. -/
+/-- The exponential kernel $`u \mapsto \exp (-k |s - u|)` integrates to
+$`(2 - \exp(-k(s)) - \exp(-k(t - s))) / k` over $`[0, t]`, for $`k \ne 0` and $`0 \le s \le t`. -/
 theorem integral_exp_neg_mul_abs_sub {k : ℝ} (hk : k ≠ 0) {s t : ℝ} (hs : 0 ≤ s)
     (hst : s ≤ t) :
     ∫ u in (0 : ℝ)..t, Real.exp (-(k * |s - u|)) =
@@ -544,8 +574,10 @@ theorem integral_exp_neg_mul_abs_sub {k : ℝ} (hk : k ≠ 0) {s t : ℝ} (hs : 
   ring
 
 open Set in
-/-- The double integral of the exponential kernel over the square `[0, t]²`:
-`∫₀ᵗ ∫₀ᵗ exp (-k |s - u|) du ds = 2 (t - (1 - exp (-k t)) / k) / k`, for `k ≠ 0` and `t ≥ 0`. -/
+/-- The double integral of the exponential kernel over the square $`[0, t]^2`:
+$`\int_0^t \int_0^t \exp(-k |s - u|)\,du\,ds = 2 (t - (1 - \exp(-k t)) / k) / k`, for $`k \ne 0` and
+$`t \ge 0`.
+-/
 theorem integral_integral_exp_neg_mul_abs_sub {k : ℝ} (hk : k ≠ 0) {t : ℝ} (ht : 0 ≤ t) :
     ∫ s in (0 : ℝ)..t, ∫ u in (0 : ℝ)..t, Real.exp (-(k * |s - u|)) =
       2 * (t - (1 - Real.exp (-(k * t))) / k) / k := by
@@ -570,20 +602,22 @@ theorem integral_integral_exp_neg_mul_abs_sub {k : ℝ} (hk : k ≠ 0) {t : ℝ}
   field_simp
   ring
 
-/-- The function `E_λ(T) = ∫₀ᵀ e^{λr} dr` is positive for `T > 0`. -/
+/-- The function $`E_\lambda(T) = \int_0^T e^{\lambda r}\,dr` is positive for $`T > 0`. -/
 theorem integral_exp_mul_pos (lam : ℝ) {T : ℝ} (hT : 0 < T) :
     0 < ∫ r in 0..T, Real.exp (lam * r) :=
   intervalIntegral.intervalIntegral_pos_of_pos_on
     ((by fun_prop : Continuous fun r ↦ Real.exp (lam * r)).intervalIntegrable _ _)
     (fun _ _ ↦ Real.exp_pos _) hT
 
-/-- The map `z ↦ ∫ r in 0..(z - t), exp (lam * r)` has derivative `1` at `t`. -/
+/-- The map {lean}`fun z ↦ ∫ r in 0..(z - t), Real.exp (lam * r)` has derivative $`1` at {lean}`t`.
+-/
 theorem hasDerivAt_integral_exp_mul_sub (lam t : ℝ) :
     HasDerivAt (fun z ↦ ∫ r in 0..(z - t), Real.exp (lam * r)) 1 t := by
   simpa using ((by fun_prop : Continuous fun r ↦ Real.exp (lam * r)).integral_hasStrictDerivAt
     0 (t - t)).hasDerivAt.comp_sub_const t t
 
-/-- The function `E_λ(T) = ∫₀ᵀ e^{λr} dr` satisfies `E_λ(T) ≤ T e^{|λ|T}`. -/
+/-- The function $`E_\lambda(T) = \int_0^T e^{\lambda r}\,dr` satisfies
+$`E_\lambda(T) \le T e^{|\lambda| T}`. -/
 theorem integral_exp_mul_le (lam T : ℝ) :
     ∫ r in 0..T, Real.exp (lam * r) ≤ T * Real.exp (|lam| * T) := by
   have hc : Continuous fun r ↦ Real.exp (lam * r) := by fun_prop
@@ -601,7 +635,7 @@ theorem integral_exp_mul_le (lam T : ℝ) :
     simp only [intervalIntegral.integral_const, smul_eq_mul, zero_sub] at this
     linarith
 
-/-- The decaying exponential integrates to at most `1 / r` from zero to any real `T`. -/
+/-- The decaying exponential integrates to at most $`1 / r` from zero to any real {lean}`T`. -/
 theorem integral_exp_neg_mul_le {r : ℝ} (hr : 0 < r) (T : ℝ) :
     ∫ t in 0..T, Real.exp (-(r * t)) ≤ 1 / r := by
   simp_rw [← neg_mul]
@@ -610,8 +644,8 @@ theorem integral_exp_neg_mul_le {r : ℝ} (hr : 0 < r) (T : ℝ) :
   simpa using Real.exp_nonneg (-r * T)
 
 open MeasureTheory Set in
-/-- A function bounded by `M e^{-r t}` on `[0, T]` has integral over `[0, T]` of norm at most
-`M / r`, uniformly in `T`. -/
+/-- A function bounded by $`M e^{-r t}` on $`[0, T]` has integral over $`[0, T]` of norm at most
+$`M / r`, uniformly in {lean}`T`. -/
 theorem norm_integral_le_of_exp_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {u : ℝ → E} {M r T : ℝ} (hr : 0 < r) (hT : 0 ≤ T)
     (hbound : ∀ t ∈ Icc 0 T, ‖u t‖ ≤ M * Real.exp (-(r * t))) :
@@ -629,8 +663,8 @@ theorem norm_integral_le_of_exp_bound {E : Type*} [NormedAddCommGroup E] [Normed
     _ = M / r := mul_one_div M r
 
 open Set in
-/-- A function bounded by `M e^{-r (T - t)}` on `[0, T]`, decaying backwards from the end of the
-segment, has integral over `[0, T]` of norm at most `M / r`. -/
+/-- A function bounded by $`M e^{-r (T - t)}` on $`[0, T]`, decaying backwards from the end of the
+segment, has integral over $`[0, T]` of norm at most $`M / r`. -/
 theorem norm_integral_le_of_exp_terminal_bound {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {u : ℝ → E} {M r T : ℝ} (hr : 0 < r) (hT : 0 ≤ T)
     (hbound : ∀ t ∈ Icc 0 T, ‖u t‖ ≤ M * Real.exp (-(r * (T - t)))) :
@@ -641,9 +675,9 @@ theorem norm_integral_le_of_exp_terminal_bound {E : Type*} [NormedAddCommGroup E
 
 
 open MeasureTheory Set in
-/-- On an interval of nonnegative length `L`, an almost-everywhere bound by a nonnegative
+/-- On an interval of nonnegative length {lean}`L`, an almost-everywhere bound by a nonnegative
 multiple of the two endpoint exponentials gives an integral bound of that multiple times
-`2 / scale` at positive `scale`. -/
+{lean}`2 / scale` at positive {lean}`scale`. -/
 theorem integral_le_of_le_mul_add_exp {f : ℝ → ℝ} {L scale K : ℝ}
     (hL : 0 ≤ L) (hscale : 0 < scale) (hK : 0 ≤ K) (hf : IntervalIntegrable f volume 0 L)
     (hbound : f ≤ᵐ[volume.restrict (Icc 0 L)]
@@ -672,9 +706,10 @@ theorem integral_le_of_le_mul_add_exp {f : ℝ → ℝ} {L scale K : ℝ}
       exact mul_le_mul_of_nonneg_left
         (by simpa only [mul_one_div] using mul_le_mul_of_nonneg_left hExp htwo) hK
 
-/-- The integral of `σ ↦ 1 / (σ (1 + C σ))` between limits `s` and `t` such that `σ (1 + C σ)`
-does not vanish on `[[s, t]]`: an antiderivative is `σ ↦ log (σ / (1 + C σ))` (recall that
-`Real.log x = Real.log |x|`). -/
+/-- The integral of {lean}`fun σ ↦ 1 / (σ * (1 + C * σ))` between limits {lean}`s` and {lean}`t`
+such that $`\sigma (1 + C \sigma)` does not vanish on $`[[s, t]]`: an antiderivative is
+$`\sigma \mapsto \log (\sigma / (1 + C \sigma))` (recall that
+{forward_lean}`Real.log x = Real.log |x|`). -/
 theorem integral_inv_mul_one_add_mul {s t C : ℝ}
     (h : ∀ σ ∈ Set.uIcc s t, σ * (1 + C * σ) ≠ 0) :
     ∫ σ in s..t, (σ * (1 + C * σ))⁻¹ =
@@ -689,7 +724,8 @@ theorem integral_inv_mul_one_add_mul {s t C : ℝ}
 
 open Complex in
 open scoped Real in
-/-- `∫_α^{2π−α} e^{imθ} dθ = −2 sin(mα) / m` for `m ≠ 0`. -/
+/-- $`\int_\alpha^{2\pi - \alpha} e^{i m \theta}\,d\theta = -2 \sin(m \alpha) / m` for $`m \ne 0`.
+-/
 theorem integral_cexp_intCast_mul_mul_I_arc (α : ℝ) {m : ℤ} (hm : m ≠ 0) :
     ∫ θ in α..2 * π - α, exp (m * θ * I) = -2 * (Real.sin (m * α) : ℂ) / m := by
   have hm' : (m : ℂ) ≠ 0 := Int.cast_ne_zero.2 hm
@@ -711,8 +747,8 @@ theorem integral_cexp_intCast_mul_mul_I_arc (α : ℝ) {m : ℤ} (hm : m ≠ 0) 
 
 open Complex in
 open scoped Real in
-/-- `(2π)⁻¹ ∫_α^{2π−α} dθ = (π − α) / π`, the `m = 0` case of
-`TauCeti.inv_mul_integral_cexp_intCast_mul_mul_I_arc`. -/
+/-- $`(2\pi)^{-1} \int_\alpha^{2\pi - \alpha} d\theta = (\pi - \alpha) / \pi`, the $`m = 0` case of
+{forward}`TauCeti.inv_mul_integral_cexp_intCast_mul_mul_I_arc`. -/
 theorem inv_mul_integral_cexp_zero_mul_mul_I_arc (α : ℝ) :
     (2 * π : ℂ)⁻¹ * ∫ θ in α..2 * π - α, exp ((0 : ℂ) * θ * I) = ((π - α) / π : ℝ) := by
   have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
@@ -723,7 +759,8 @@ theorem inv_mul_integral_cexp_zero_mul_mul_I_arc (α : ℝ) :
 
 open Complex in
 open scoped Real in
-/-- `(2π)⁻¹ ∫_α^{2π−α} e^{imθ} dθ = (−1)^m sin(m (π − α)) / (π m)` for `m ≠ 0`. -/
+/-- $`(2\pi)^{-1} \int_\alpha^{2\pi - \alpha} e^{i m \theta}\,d\theta`
+$`= (-1)^m \sin(m (\pi - \alpha)) / (\pi m)` for $`m \ne 0`. -/
 theorem inv_mul_integral_cexp_intCast_mul_mul_I_arc (α : ℝ) {m : ℤ} (hm : m ≠ 0) :
     (2 * π : ℂ)⁻¹ * ∫ θ in α..2 * π - α, exp (m * θ * I) =
       ((-1 : ℝ) ^ m * Real.sin (m * (π - α)) / (π * m) : ℝ) := by
@@ -738,8 +775,9 @@ theorem inv_mul_integral_cexp_intCast_mul_mul_I_arc (α : ℝ) {m : ℤ} (hm : m
 
 open Complex Set in
 open scoped Real in
-/-- An integrand over `(0, 2π]` that equals `g θ` where `cos θ < cos α` and `0` where
-`cos θ > cos α` integrates to `∫_α^{2π−α} g θ dθ`, for `α ∈ [0, π]`. -/
+/-- An integrand over $`(0, 2\pi]` that equals $`g \theta` where $`\cos \theta < \cos \alpha` and
+$`0` where $`\cos \theta > \cos \alpha` integrates to
+$`\int_\alpha^{2\pi - \alpha} g(\theta)\,d\theta`, for $`\alpha \in [0, \pi]`. -/
 theorem setIntegral_Ioc_eq_intervalIntegral_arc {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {α : ℝ} (hα : α ∈ Icc 0 π) {f g : ℝ → E}
     (hf : ∀ θ, Real.cos θ ≠ Real.cos α → f θ = if Real.cos θ < Real.cos α then g θ else 0) :
@@ -759,9 +797,11 @@ theorem setIntegral_Ioc_eq_intervalIntegral_arc {E : Type*} [NormedAddCommGroup 
   · rw [indicator_of_notMem h, ite_eq_right (mt (Real.cos_lt_cos_iff_mem_Ioo hα hmem).1 h)]
 
 open MeasureTheory Set in
-/-- The integral of the Fourier character `(θ, φ) ↦ exp ((d₁ θ + d₂ φ) i)` over the torus
-`(0, 2π]²`, for `d ∈ ℤ²`: it is `4π²` when `d = 0`, and vanishes otherwise. It is the product of
-two integrals `TauCeti.integral_add_two_pi_cexp_intCast_mul_mul_I` over the period `[0, 2π]`. -/
+/-- The integral of the Fourier character
+$`(\theta, \varphi) \mapsto \exp ((d_1 \theta + d_2 \varphi) i)` over the torus $`(0, 2\pi]^2`, for
+$`d \in \mathbb{Z}^2`: it is $`4\pi^2` when $`d = 0`, and vanishes otherwise. It is the product of
+two integrals {name}`TauCeti.integral_add_two_pi_cexp_intCast_mul_mul_I` over the period
+$`[0, 2\pi]`. -/
 theorem setIntegral_cexp_intCast_mul_add_intCast_mul_mul_I (d : ℤ × ℤ) :
     ∫ p in Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi),
         Complex.exp ((d.1 * p.1 + d.2 * p.2 : ℝ) * Complex.I) =
@@ -784,7 +824,7 @@ theorem setIntegral_cexp_intCast_mul_add_intCast_mul_mul_I (d : ℤ × ℤ) :
     · simp [hb]
   · simp [ha]
 
-/-- The interval integral `∫ t in a..b, exp (t u i)` has modulus at most `|b - a|`. -/
+/-- The interval integral $`\int_a^b \exp(t u i)\,dt` has modulus at most $`|b - a|`. -/
 theorem norm_integral_cexp_le (u a b : ℝ) :
     ‖∫ t in a..b, Complex.exp (↑(t * u) * Complex.I)‖ ≤ |b - a| := by
   have h := intervalIntegral.norm_integral_le_of_norm_le_const (a := a) (b := b) (C := 1)
@@ -792,8 +832,8 @@ theorem norm_integral_cexp_le (u a b : ℝ) :
     fun t _ ↦ (Complex.norm_exp_ofReal_mul_I _).le
   rwa [one_mul] at h
 
-/-- For `u ≠ 0` the interval integral `∫ t in a..b, exp (t u i)` has modulus at most `2 / |u|`,
-uniformly in `a` and `b`. -/
+/-- For $`u \ne 0` the interval integral $`\int_a^b \exp(t u i)\,dt` has modulus at most $`2 / |u|`,
+uniformly in {lean}`a` and {lean}`b`. -/
 theorem norm_integral_cexp_le_of_ne_zero {u : ℝ} (hu : u ≠ 0) (a b : ℝ) :
     ‖∫ t in a..b, Complex.exp (↑(t * u) * Complex.I)‖ ≤ 2 / |u| := by
   have hc : (u : ℂ) * Complex.I ≠ 0 := mul_ne_zero (Complex.ofReal_ne_zero.2 hu) Complex.I_ne_zero
@@ -808,8 +848,8 @@ theorem norm_integral_cexp_le_of_ne_zero {u : ℝ} (hu : u ≠ 0) (a b : ℝ) :
   exact (norm_sub_le _ _).trans (by simp_rw [Complex.norm_exp_ofReal_mul_I]; norm_num)
 
 open Filter Topology in
-/-- The averages `T⁻¹ ∫ t in 0..T, exp (t u i)` tend to `1` at `u = 0` and to `0` elsewhere as
-`T → ∞`. -/
+/-- The averages $`T^{-1} \int_0^T \exp(t u i)\,dt` tend to $`1` at $`u = 0` and to $`0` elsewhere
+as $`T \to \infty`. -/
 theorem tendsto_average_integral_cexp (u : ℝ) :
     Tendsto (fun T : ℝ ↦ (T : ℂ)⁻¹ * ∫ t in (0 : ℝ)..T, Complex.exp (↑(t * u) * Complex.I))
       atTop (𝓝 (({0} : Set ℝ).indicator 1 u)) := by
@@ -825,8 +865,8 @@ theorem tendsto_average_integral_cexp (u : ℝ) :
     gcongr
     exact norm_integral_cexp_le_of_ne_zero hu 0 T
 
-/-- The binomial expansion of `cosᵏ θ exp (n θ i)` into the Fourier characters
-`exp ((2m - k + n) θ i)`. -/
+/-- The binomial expansion of $`\cos^k(\theta) \exp(n \theta i)` into the Fourier characters
+$`\exp ((2m - k + n) \theta i)`. -/
 theorem cos_pow_mul_cexp (k : ℕ) (n : ℤ) (θ : ℝ) :
     (Real.cos θ : ℂ) ^ k * Complex.exp (n * θ * Complex.I) =
       ∑ m ∈ Finset.range (k + 1), (1 / 2 : ℂ) ^ k * k.choose m *
@@ -851,9 +891,9 @@ theorem cos_pow_mul_cexp (k : ℕ) (n : ℤ) (θ : ℝ) :
         push_cast [hmk]
         ring
 
-/-- The integral `∫ θ in -π..π, cosᵏ θ exp (n θ i)`, which is `2π` times the `n`-th Fourier
-coefficient of the even function `cosᵏ`, read off the binomial expansion `cos_pow_mul_cexp` by
-orthogonality of the characters. -/
+/-- The integral $`\int_{-\pi}^{\pi} \cos^k(\theta) \exp(n \theta i)\,d\theta`, which is $`2\pi`
+times the {lean}`n`-th Fourier coefficient of the even function $`\cos^k`, read off the binomial
+expansion {name}`cos_pow_mul_cexp` by orthogonality of the characters. -/
 theorem integral_cos_pow_mul_cexp (k : ℕ) (n : ℤ) :
     ∫ θ in -Real.pi..Real.pi, (Real.cos θ : ℂ) ^ k * Complex.exp (n * θ * Complex.I) =
       ∑ m ∈ Finset.range (k + 1),
@@ -865,8 +905,9 @@ theorem integral_cos_pow_mul_cexp (k : ℕ) (n : ℤ) :
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [intervalIntegral.integral_const_mul, integral_cexp_intCast_mul_mul_I]
 
-/-- The Wallis integral over a quarter period: `∫ x in 0..π/2, sin²ⁿ x = (π/2) (1/2)ₙ / n!`, where
-`(1/2)ₙ = (1/2)(3/2)⋯(n - 1/2)` is the rising factorial. This is the form in which it enters
+/-- The Wallis integral over a quarter period:
+$`\int_0^{\pi/2} \sin^{2n}(x)\,dx = (\pi/2) (1/2)_n / n!`, where
+$`(1/2)_n = (1/2)(3/2)\cdots(n - 1/2)` is the rising factorial. This is the form in which it enters
 hypergeometric series. -/
 theorem integral_sin_pow_even_eq_ascPochhammer (n : ℕ) :
     ∫ x in (0 : ℝ)..Real.pi / 2, Real.sin x ^ (2 * n) =
@@ -896,8 +937,8 @@ theorem integral_sin_pow_even_eq_ascPochhammer (n : ℕ) :
   rw [hsymm, integral_sin_pow_even, hprod] at hadd
   linarith
 
-/-- The integral of `x ^ n` against the linear weight `x - p` vanishing at `p`, over `[p, r]`, as
-a binomial sum. -/
+/-- The integral of $`x^n` against the linear weight $`x - p` vanishing at {lean}`p`, over
+$`[p, r]`, as a binomial sum. -/
 theorem integral_pow_mul_sub (p r : ℝ) (n : ℕ) :
     ∫ x in p..r, x ^ n * (x - p) =
       ∑ k ∈ Finset.range (n + 1), (n.choose k : ℝ) / (k + 2) * p ^ (n - k) * (r - p) ^ (k + 2) := by
@@ -917,12 +958,13 @@ theorem integral_pow_mul_sub (p r : ℝ) (n : ℕ) :
   field_simp
   ring
 
-/-! ### Integrands depending only on `sin² θ`
+/-! ### Integrands depending only on $`\sin^2 \theta`
 
-A function of the form `θ ↦ G (sin θ ^ 2)` is even and `π`-periodic, which gives oddness and
-quasi-periodicity of its integral from `0`. -/
+A function of the form $`\theta \mapsto G(\sin(\theta)^2)` is even and $`\pi`-periodic, which gives
+oddness and quasi-periodicity of its integral from $`0`. -/
 
-/-- The integral from `0` of an integrand depending only on `sin² θ` is odd in its upper limit. -/
+/-- The integral from $`0` of an integrand depending only on $`\sin^2 \theta` is odd in its upper
+limit. -/
 theorem integral_comp_sin_sq_neg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (G : ℝ → E)
     (x : ℝ) :
     ∫ θ in (0 : ℝ)..-x, G (Real.sin θ ^ 2) = -∫ θ in (0 : ℝ)..x, G (Real.sin θ ^ 2) :=
@@ -930,9 +972,9 @@ theorem integral_comp_sin_sq_neg {E : Type*} [NormedAddCommGroup E] [NormedSpace
     (.of_forall fun θ ↦ by simp only [Real.sin_neg, neg_sq]) x
 
 open MeasureTheory in
-/-- **Quasi-periodicity** of the integral from `0` of an integrand depending only on
-`sin² θ`: adding `n` half-turns to the upper limit adds `2 n` times the integral over
-`[0, π/2]`. -/
+/-- *Quasi-periodicity* of the integral from $`0` of an integrand depending only on
+$`\sin^2 \theta`: adding {lean}`n` half-turns to the upper limit adds {lean}`2 * n` times the
+integral over $`[0, \pi/2]`. -/
 theorem integral_comp_sin_sq_add_int_mul_pi {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (G : ℝ → E)
     (hG : IntervalIntegrable (fun θ ↦ G (Real.sin θ ^ 2)) volume 0 (Real.pi / 2)) (x : ℝ) (n : ℤ) :
@@ -944,8 +986,8 @@ theorem integral_comp_sin_sq_add_int_mul_pi {E : Type*} [NormedAddCommGroup E] [
     (fun θ ↦ by simp only [Real.sin_add_pi, neg_sq])
     (.of_forall fun θ ↦ by simp only [Real.sin_neg, neg_sq]) hG 0 x n
 
-/-- The integral from `0` to `n π` of an integrand depending only on `sin² θ` is `2 n` times its
-integral over `[0, π/2]`, without any integrability assumption. -/
+/-- The integral from $`0` to $`n \pi` of an integrand depending only on $`\sin^2 \theta` is
+{lean}`2 * n` times its integral over $`[0, \pi/2]`, without any integrability assumption. -/
 theorem integral_comp_sin_sq_int_mul_pi {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (G : ℝ → E) (n : ℤ) :
     ∫ θ in (0 : ℝ)..n * Real.pi, G (Real.sin θ ^ 2) =
@@ -954,8 +996,8 @@ theorem integral_comp_sin_sq_int_mul_pi {E : Type*} [NormedAddCommGroup E] [Norm
     (f := fun θ ↦ G (Real.sin θ ^ 2)) (fun θ ↦ by simp only [Real.sin_add_pi, neg_sq])
     (.of_forall fun θ ↦ by simp only [Real.sin_neg, neg_sq]) 0 n
 
-/-- For `S < -1`, the integral of `(r + s) ^ S` over `[0, β]` is at most `r ^ (S + 1) / -(S + 1)`,
-uniformly in `β`. -/
+/-- For $`S < -1`, the integral of $`(r + s)^S` over $`[0, \beta]` is at most
+$`r^{S + 1} / -(S + 1)`, uniformly in {lean}`β`. -/
 theorem integral_add_rpow_le_of_lt_neg_one {r β S : ℝ} (hr : 0 < r) (hS : S < -1) :
     ∫ s in (0 : ℝ)..β, (r + s) ^ S ≤ r ^ (S + 1) / -(S + 1) := by
   have h := integral_sub_rpow_le_of_lt_neg_one (a := 0) (b := r + β) (c := r) hS hr
@@ -963,9 +1005,10 @@ theorem integral_add_rpow_le_of_lt_neg_one {r β S : ℝ} (hr : 0 < r) (hS : S <
   rw [intervalIntegral.integral_comp_add_left (fun x : ℝ => x ^ S) r]
   convert h using 2 <;> ring
 
-/-- For any `a b : ℝ` and `z : ℂ` such that `(u : ℂ) + z ∈ Complex.slitPlane` for all `u` in
-`Set.uIcc a b`, `∫ u in a..b, Complex.log (u + z) = ((z + b) * log (z + b) - (z + b)) -
-((z + a) * log (z + a) - (z + a))`. -/
+/-- For any $`a b : \mathbb{R}` and $`z : \mathbb{C}` such that
+{forward_lean}`(u : ℂ) + z ∈ Complex.slitPlane` for all $`u` in {lean}`Set.uIcc a b`,
+{forward_lean (ns := Complex)}`∫ u in a..b, Complex.log (u + z) = ((z + b) * log (z + b) - (z + b)) - ((z + a) * log (z + a) - (z + a))`.
+-/
 theorem integral_log_ofReal_add {a b : ℝ} {z : ℂ}
     (h : ∀ u ∈ Set.uIcc a b, (u : ℂ) + z ∈ Complex.slitPlane) :
     ∫ u in a..b, Complex.log ((u : ℂ) + z) =
@@ -985,8 +1028,8 @@ theorem integral_log_ofReal_add {a b : ℝ} {z : ℂ}
   simpa [add_comm] using
     intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable
 
-/-- Fundamental theorem of calculus for `t ↦ (z₀ + t * d)⁻¹ * d` along a real segment mapped into
-`Complex.slitPlane` after rotation by a constant `u`. -/
+/-- Fundamental theorem of calculus for $`t \mapsto (z_0 + t \cdot d)^{-1} \cdot d` along a real
+segment mapped into {name}`Complex.slitPlane` after rotation by a constant {lean}`u`. -/
 theorem integral_inv_linear_mul_eq_log_sub {u z₀ d : ℂ} {a₀ b₀ : ℝ}
     (hslit : ∀ t ∈ Set.uIcc a₀ b₀, u * (z₀ + (t : ℂ) * d) ∈ Complex.slitPlane) :
     ∫ t in a₀..b₀, (z₀ + (t : ℂ) * d)⁻¹ * d =
@@ -1010,8 +1053,8 @@ theorem integral_inv_linear_mul_eq_log_sub {u z₀ d : ℂ} {a₀ b₀ : ℝ}
     hslit (heq.symm ▸ hint)
 
 open MeasureTheory Set in
-/-- The integral of `t⁻²` over the tails `|t| > T` of the real line is `2/T`. At `T = 0` the
-integrand is not integrable and both sides are `0`. -/
+/-- The integral of $`t^{-2}` over the tails $`|t| > T` of the real line is $`2/T`. At $`T = 0` the
+integrand is not integrable and both sides are $`0`. -/
 theorem integral_lt_abs_inv_sq {T : ℝ} (hT : 0 ≤ T) :
     ∫ t in {t : ℝ | T < |t|}, (t ^ 2)⁻¹ = 2 / T := by
   rcases hT.eq_or_lt with rfl | hT
@@ -1038,8 +1081,9 @@ theorem integral_lt_abs_inv_sq {T : ℝ} (hT : 0 ≤ T) :
   ring
 
 open Set in
-/-- The integral of `(σ + |t|)⁻¹` over `[-T, T]` is `2 log(1 + T/σ)`, provided the integrand has
-no pole there, that is `0 ∉ [[σ, σ + T]]` (for instance `σ > 0`). -/
+/-- The integral of $`(\sigma + |t|)^{-1}` over $`[-T, T]` is $`2 \log(1 + T/\sigma)`, provided the
+integrand has no pole there, that is $`0 \notin [[\sigma, \sigma + T]]` (for instance
+$`\sigma > 0`). -/
 theorem integral_inv_add_abs {σ T : ℝ} (hσ : (0 : ℝ) ∉ uIcc σ (σ + T)) (hT : 0 ≤ T) :
     ∫ t in (-T)..T, (σ + |t|)⁻¹ = 2 * Real.log (1 + T / σ) := by
   have hσ0 : σ ≠ 0 := fun h ↦ hσ (h ▸ left_mem_uIcc)
@@ -1063,14 +1107,15 @@ theorem integral_inv_add_abs {σ T : ℝ} (hσ : (0 : ℝ) ∉ uIcc σ (σ + T))
     (hc.intervalIntegrable.mono_set (uIcc_subset_uIcc h0 right_mem_uIcc)), hneg, hpos]
   ring
 
-/-- For `r > 0` the function `t ↦ (r + |t - z|)⁻¹` is interval integrable on every interval. -/
+/-- For $`r > 0` the function $`t \mapsto (r + |t - z|)^{-1}` is interval integrable on every
+interval. -/
 theorem intervalIntegrable_inv_add_abs_sub {r : ℝ} (hr : 0 < r) (z a b : ℝ) :
     IntervalIntegrable (fun t ↦ (r + |t - z|)⁻¹) MeasureTheory.volume a b :=
   (Continuous.inv₀ (by fun_prop) fun t ↦ by positivity).intervalIntegrable _ _
 
 open Set in
-/-- For `r > 0` and `a ≤ z ≤ b`, the integral of `(r + |t - z|)⁻¹` over `[a, b]`, split at `z`,
-is `log ((r + (z - a)) / r) + log ((r + (b - z)) / r)`. -/
+/-- For $`r > 0` and $`a \le z \le b`, the integral of $`(r + |t - z|)^{-1}` over $`[a, b]`, split
+at {lean}`z`, is $`\log ((r + (z - a)) / r) + \log ((r + (b - z)) / r)`. -/
 theorem integral_inv_add_abs_sub {r z a b : ℝ} (hr : 0 < r) (ha : a ≤ z) (hb : z ≤ b) :
     ∫ t in a..b, (r + |t - z|)⁻¹ =
       Real.log ((r + (z - a)) / r) + Real.log ((r + (b - z)) / r) := by
@@ -1095,7 +1140,8 @@ theorem integral_inv_add_abs_sub {r z a b : ℝ} (hr : 0 < r) (ha : a ≤ z) (hb
   rw [h₁, h₂, integral_inv_of_pos hr (by linarith), integral_inv_of_pos hr (by linarith)]
 
 open Real Set in
-/-- The integral of `(t - c)⁻¹` over any interval avoiding `c` is `log |b - c| - log |a - c|`. -/
+/-- The integral of $`(t - c)^{-1}` over any interval avoiding {lean}`c` is
+$`\log |b - c| - \log |a - c|`. -/
 theorem integral_sub_inv {a b c : ℝ} (hc : c ∉ uIcc a b) :
     ∫ t in a..b, (t - c)⁻¹ = log |b - c| - log |a - c| := by
   have h0 : (0 : ℝ) ∉ uIcc (a - c) (b - c) := fun h ↦ hc <| by
@@ -1110,8 +1156,9 @@ end TauCeti
 
 namespace Real
 
-/-- The integral of the Poisson kernel `η / ((t - x)² + η²)` over `[a, b]` is a difference of
-arctangents: a translate of Mathlib's `integral_div_sq_add_sq`. For `η = 0` both sides vanish. -/
+/-- The integral of the Poisson kernel $`\eta / ((t - x)^2 + \eta^2)` over $`[a, b]` is a difference
+of arctangents: a translate of Mathlib's {name}`integral_div_sq_add_sq`. For $`\eta = 0` both sides
+vanish. -/
 theorem integral_div_sub_sq_add_sq (a b t η : ℝ) :
     ∫ x in a..b, η / ((t - x) ^ 2 + η ^ 2) = arctan ((b - t) / η) - arctan ((a - t) / η) := by
   simp_rw [← neg_sub _ t, neg_sq, add_comm _ (η ^ 2)]
@@ -1119,8 +1166,9 @@ theorem integral_div_sub_sq_add_sq (a b t η : ℝ) :
     integral_div_sq_add_sq]
 
 open Filter Topology in
-/-- As its height tends to zero from above, the normalized upper-half-plane Poisson kernel
-has limiting mass `(sign (b - x) - sign (a - x)) / 2` on the oriented interval from `a` to `b`. -/
+/-- As its height tends to zero from above, the normalized upper-half-plane Poisson kernel has
+limiting mass {lean}`(sign (b - x) - sign (a - x)) / 2` on the oriented interval from {lean}`a` to
+{lean}`b`. -/
 theorem tendsto_intervalIntegral_upperHalfPlanePoissonKernel (a b x : ℝ) :
     Tendsto (fun η : ℝ ↦ π⁻¹ * ∫ t in a..b, η / ((x - t) ^ 2 + η ^ 2))
       (𝓝[>] 0) (𝓝 ((sign (b - x) - sign (a - x)) / 2)) := by
@@ -1131,8 +1179,8 @@ theorem tendsto_intervalIntegral_upperHalfPlanePoissonKernel (a b x : ℝ) :
 
 open Set intervalIntegral in
 /-- The reciprocal-square kernel has an elementary integral on each interval avoiding its pole:
-`∫ t in 0..b, 1 / (a + t)² = a⁻¹ - (a + b)⁻¹` when `a + t` does not vanish on `[[0, b]]`, that
-is, when `0 ∉ [[a, a + b]]`. -/
+$`\int_0^b 1 / (a + t)^2\,dt = a^{-1} - (a + b)^{-1}` when $`a + t` does not vanish on $`[[0, b]]`,
+that is, when $`0 \notin [[a, a + b]]`. -/
 theorem integral_one_div_add_sq {a b : ℝ} (h : (0 : ℝ) ∉ uIcc a (a + b)) :
     ∫ t : ℝ in 0..b, 1 / (a + t) ^ 2 = a⁻¹ - (a + b)⁻¹ := by
   rw [integral_comp_add_left (fun x : ℝ ↦ 1 / x ^ 2), add_zero]
@@ -1145,8 +1193,9 @@ end Real
 
 namespace Complex
 
-/-- Termwise integration of the exponential series `e^{z cos θ} = ∑ₖ zᵏ cosᵏ θ / k!` against the
-Fourier character `exp (n θ i)` over `[-π, π]`, for a complex coefficient `z`. -/
+/-- Termwise integration of the exponential series
+$`e^{z \cos \theta} = \sum_k z^k \cos^k \theta / k!` against the Fourier character
+$`\exp(n(\theta, i))` over $`[-\pi, \pi]`, for a complex coefficient {lean}`z`. -/
 theorem hasSum_integral_exp_mul_cos_mul_cexp (z : ℂ) (n : ℤ) :
     HasSum (fun k : ℕ => z ^ k / k ! *
         ∫ θ in -Real.pi..Real.pi, (Real.cos θ : ℂ) ^ k * exp (n * θ * I))
@@ -1172,10 +1221,11 @@ theorem hasSum_integral_exp_mul_cos_mul_cexp (z : ℂ) (n : ℤ) :
     convert h using 2 with k
     ring
 
-/-- The series of `∫ θ in -π..π, e^{z cos θ} exp (n θ i)` for an integer `n` and complex `z`:
-it is `∑ₗ 2π (z / 2) ^ (2 l + |n|) / (l! (l + |n|)!)`, which for real `z` is the series of
-`2π I_{|n|}(z)`. Of the termwise integrals in `hasSum_integral_exp_mul_cos_mul_cexp`, evaluated by
-`TauCeti.integral_cos_pow_mul_cexp`, only those of the exponents `k = 2 l + |n|` survive. -/
+/-- The series of $`\int_{-\pi}^{\pi} e^{z \cos \theta} \exp(n \theta i)\,d\theta` for an integer
+{lean}`n` and complex {lean}`z`: it is $`\sum_l 2\pi (z / 2)^{2 l + |n|} / (l! (l + |n|)!)`, which
+for real {lean}`z` is the series of $`2\pi I_{|n|}(z)`. Of the termwise integrals in
+{name}`hasSum_integral_exp_mul_cos_mul_cexp`, evaluated by
+{name}`TauCeti.integral_cos_pow_mul_cexp`, only those of the exponents $`k = 2 l + |n|` survive. -/
 theorem hasSum_pow_div_factorial_integral_exp_mul_cos_mul_cexp (z : ℂ) (n : ℤ) :
     HasSum (fun l : ℕ => 2 * Real.pi * ((z / 2) ^ (2 * l + n.natAbs) / (l ! * (l + n.natAbs)!)))
       (∫ θ in -Real.pi..Real.pi, exp (z * Real.cos θ) * exp (n * θ * I)) := by

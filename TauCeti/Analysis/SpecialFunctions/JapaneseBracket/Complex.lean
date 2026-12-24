@@ -9,17 +9,22 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Tactic.Positivity
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex Japanese-bracket integral
 
-Specializes `TauCeti.integral_rpow_neg_one_add_norm_sq` to the complex vector space `κ → ℂ`
-(real dimension `2 * Fintype.card κ`) at exponent `-(card κ + 1)`.
+Specializes {name}`TauCeti.integral_rpow_neg_one_add_norm_sq` to the complex vector space
+$`\kappa \to \mathbb{C}` (real dimension $`2 \cdot \operatorname{card} \kappa`) at exponent
+$`-(\operatorname{card} \kappa + 1)`.
 
 ## Main results
 
-* `TauCeti.lintegral_one_add_sum_norm_sq_inv_pow`: the lower Lebesgue integral of
-  `(1 + ∑ j, ‖y j‖²) ^ (-(k + 1))` over `y : κ → ℂ` (`k = Fintype.card κ`) equals `π ^ k / k!`.
+* {forward}`TauCeti.lintegral_one_add_sum_norm_sq_inv_pow`: the lower Lebesgue integral of
+  $`(1 + \sum_j \|y(j)\|^2)^{-(k + 1)}` over $`y : \kappa \to \mathbb{C}`
+  ($`k = \operatorname{card} \kappa`) equals $`\pi^k / k!`.
 -/
 
 public section
@@ -28,8 +33,8 @@ open Fintype MeasureTheory Real
 
 namespace TauCeti
 
-/-- The integral of `(1 + ∑ j, ‖y j‖²) ^ (-(k + 1))` over `y : κ → ℂ` (`k = card κ`) is
-`π ^ k / k!`. -/
+/-- The integral of $`(1 + \sum_j \|y(j)\|^2)^{-(k + 1)}` over $`y : \kappa \to \mathbb{C}`
+($`k = \operatorname{card} \kappa`) is $`\pi^k / k!`. -/
 theorem lintegral_one_add_sum_norm_sq_inv_pow {κ : Type*} [Fintype κ] :
     ∫⁻ y : κ → ℂ, ENNReal.ofReal ((1 + ∑ j : κ, ‖y j‖ ^ 2)⁻¹ ^ (card κ + 1)) =
       ENNReal.ofReal (π ^ card κ / (card κ).factorial) := by

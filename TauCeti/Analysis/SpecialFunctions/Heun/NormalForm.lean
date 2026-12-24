@@ -12,47 +12,56 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Analysis.ODE.SecondOrder.NormalForm
 import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal form of Heun's equation and of the general Fuchsian equation
 
-The substitution `w = z^{-γ/2} (z - 1)^{-δ/2} (z - a)^{-ε/2} W` removes the first-derivative term
-of Heun's equation (DLMF 31.2.2): `w` solves Heun's equation if and only if
+The substitution $`w = z^{-\gamma/2} (z - 1)^{-\delta/2} (z - a)^{-\varepsilon/2} W` removes the
+first-derivative term of Heun's equation (DLMF 31.2.2): $`w` solves Heun's equation if and only if
 
-`W'' = (A/z + B/(z - 1) + C/(z - a) + D/z² + E/(z - 1)² + F/(z - a)²) W`
+$`W'' = (A/z + B/(z - 1) + C/(z - a) + D/z^2 + E/(z - 1)^2 + F/(z - a)^2) W`
 
-with the coefficients of DLMF 31.2.4, and `A + B + C = 0` (DLMF 31.2.3). The same substitution
-`w = ∏ (z - a_j)^{-γ_j/2} W` brings the general Fuchsian equation with finite singular points
-`a_j` (DLMF 31.14.1)
+with the coefficients of DLMF 31.2.4, and $`A + B + C = 0` (DLMF 31.2.3). The same substitution
+$`w = \prod_j (z - a_j)^{-\gamma_j/2} W` brings the general Fuchsian equation with finite singular
+points $`a_j` (DLMF 31.14.1)
 
-`w'' + (∑ γ_j/(z - a_j)) w' + (∑ q_j/(z - a_j)) w = 0`
+$`w'' + \left(\sum_j \frac{\gamma_j}{z - a_j}\right) w' + \left(\sum_j \frac{q_j}{z - a_j}\right) w = 0`
 
-to the normal form `W'' = ∑ (Γ_j/(z - a_j)² + Q_j/(z - a_j)) W` with `Γ_j = (γ_j/2)(γ_j/2 - 1)`
-and `Q_j = -q_j + ½ ∑_{k ≠ j} γ_j γ_k/(a_j - a_k)` (DLMF 31.14.4–31.14.5, where `Γ_j` and `Q_j`
-are written `γ_j` and `q_j` with a tilde), and `∑ Q_j = -∑ q_j`, which vanishes when
-`∑ q_j = 0` (the condition in DLMF 31.14.1 that `∞` be a regular singular point).
+to the normal form $`W'' = \sum_j \left(\frac{\Gamma_j}{(z - a_j)^2} + \frac{Q_j}{z - a_j}\right) W`
+with $`\Gamma_j = (\gamma_j/2)(\gamma_j/2 - 1)` and
+$`Q_j = -q_j + \frac{1}{2} \sum_{k \ne j} \frac{\gamma_j \gamma_k}{a_j - a_k}` (DLMF
+31.14.4–31.14.5, where $`\Gamma_j` and $`Q_j` are written $`\gamma_j` and $`q_j` with a tilde), and
+$`\sum_j Q_j = -\sum_j q_j`, which vanishes when $`\sum_j q_j = 0` (the condition in DLMF 31.14.1
+that $`\infty` be a regular singular point).
 
-The powers are principal (`Complex.cpow`); each statement asks that every base `z - a_j` lie in
-`Complex.slitPlane` on the open set `U`. Other branches differ by constant factors.
+The powers are principal ({name}`Complex.cpow`); each statement asks that every base $`z - a_j` lie
+in {name}`Complex.slitPlane` on the open set $`U`. Other branches differ by constant factors.
 
 ## Main results
 
-* `TauCeti.heun_normal_form`: the normal form of Heun's equation, DLMF 31.2.2–31.2.4, with
-  `A + B + C = 0`.
-* `TauCeti.fuchsian_normal_form`: the normal form of the general Fuchsian equation with distinct
-  finite singular points, DLMF 31.14.3–31.14.5.
-* `TauCeti.sum_fuchsian_normal_accessory`: `∑ Q_j = -∑ q_j` (DLMF 31.14.4).
+* {forward}`TauCeti.heun_normal_form`: the normal form of Heun's equation, DLMF 31.2.2–31.2.4, with
+  $`A + B + C = 0`.
+* {forward}`TauCeti.fuchsian_normal_form`: the normal form of the general Fuchsian equation with
+  distinct finite singular points, DLMF 31.14.3–31.14.5.
+* {forward}`TauCeti.sum_fuchsian_normal_accessory`: $`\sum_j Q_j = -\sum_j q_j` (DLMF 31.14.4).
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, equations 31.2.2–31.2.4 and 31.14.1–31.14.5.
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A, §2.3,
+* _NIST Digital Library of Mathematical Functions_, equations 31.2.2–31.2.4 and 31.14.1–31.14.5.
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A, §2.3,
   p. 19.
 
-The proofs are adapted from `DLMF.Heun.heun_normalForm`, `DLMF.Heun.heunNormal_A_add_B_add_C`
-(file `DLMF/Heun/Basic/Equation.lean`) and `DLMF.Heun.fuchsian_normalForm`,
-`DLMF.Heun.fuchsianNormalQ_sum`, `fuchsianCoeffR_eq_normalForm` (file `DLMF/Heun/Fuchsian.lean`)
-of B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>).
+The proofs are adapted from the source's normal-form theorem for Heun's equation, the source's lemma
+that $`A + B + C = 0` (file
+[DLMF/Heun/Basic/Equation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/Basic/Equation.lean))
+and the source's normal-form theorem for the Fuchsian equation, the source's lemma on the sum of the
+accessory parameters, the source's lemma identifying the normal-form coefficients (file
+[DLMF/Heun/Fuchsian.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/Fuchsian.lean))
+of B. Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -61,14 +70,17 @@ open Complex Finset
 
 namespace TauCeti
 
-/-- **The normal form of Heun's equation** (DLMF 31.2.2–31.2.4; Ronveaux Part A, §2.3). Let
-`a ∉ {0, 1}` and let `U` be an open set on which `z`, `z - 1` and `z - a` lie in the slit plane.
-For `W` differentiable on `U`, the function `z^{-γ/2} (z - 1)^{-δ/2} (z - a)^{-ε/2} W(z)` solves
-Heun's equation on `U` if and only if
-`W'' = (A/z + B/(z - 1) + C/(z - a) + D/z² + E/(z - 1)² + F/(z - a)²) W` on `U`, where
-`A = -γδ/2 - γε/(2a) + q/a`, `B = γδ/2 - δε/(2(a - 1)) - (q - αβ)/(a - 1)`,
-`C = γε/(2a) + δε/(2(a - 1)) - (aαβ - q)/(a(a - 1))`, `D = (γ/2)(γ/2 - 1)`, `E = (δ/2)(δ/2 - 1)`
-and `F = (ε/2)(ε/2 - 1)`; moreover `A + B + C = 0`. -/
+/-- *The normal form of Heun's equation* (DLMF 31.2.2–31.2.4; Ronveaux Part A, §2.3). Let
+$`a \notin \{0, 1\}` and let {lean}`U` be an open set on which $`z`, $`z - 1` and $`z - a` lie in
+the slit plane. For {lean}`W` differentiable on {lean}`U`, the function
+$`z^{-\gamma/2} (z - 1)^{-\delta/2} (z - a)^{-\varepsilon/2} W(z)` solves Heun's equation on
+{lean}`U` if and only if
+$`W'' = (A/z + B/(z - 1) + C/(z - a) + D/z^2 + E/(z - 1)^2 + F/(z - a)^2) W` on {lean}`U`, where
+$`A = -\gamma\delta/2 - \gamma\varepsilon/(2a) + q/a`,
+$`B = \gamma\delta/2 - \delta\varepsilon/(2(a - 1)) - (q - \alpha\beta)/(a - 1)`,
+$`C = \gamma\varepsilon/(2a) + \delta\varepsilon/(2(a - 1)) - (a\alpha\beta - q)/(a(a - 1))`,
+$`D = (\gamma/2)(\gamma/2 - 1)`, $`E = (\delta/2)(\delta/2 - 1)` and
+$`F = (\varepsilon/2)(\varepsilon/2 - 1)`; moreover $`A + B + C = 0`. -/
 theorem heun_normal_form {a q α β γ δ : ℂ} (ha₀ : a ≠ 0) (ha₁ : a ≠ 1) {U : Set ℂ}
     (hU : IsOpen U) (hU' : ∀ z ∈ U, z ∈ slitPlane ∧ z - 1 ∈ slitPlane ∧ z - a ∈ slitPlane)
     {W : ℂ → ℂ} (hW : DifferentiableOn ℂ W U) :
@@ -130,22 +142,27 @@ theorem heun_normal_form {a q α β γ δ : ℂ} (ha₀ : a ≠ 0) (ha₁ : a �
     · simp only [id, div_eq_mul_inv]
       ring
 
-/-- The accessory parameters `Q_j = -q_j + ½ ∑_{k ≠ j} γ_j γ_k / (a_j - a_k)` of the normal form of
-the general Fuchsian equation (DLMF 31.14.5) sum to `-∑ q_j` (DLMF 31.14.4); in particular they sum
-to `0` when `∑ q_j = 0`. This holds in any field and needs no distinctness of the `a_j`. -/
+/-- The accessory parameters
+$`Q_j = -q_j + \frac{1}{2} \sum_{k \ne j} \gamma_j \gamma_k / (a_j - a_k)` of the normal form of the
+general Fuchsian equation (DLMF 31.14.5) sum to $`-\sum_j q_j` (DLMF 31.14.4); in particular they
+sum to $`0` when $`\sum_j q_j = 0`. This holds in any field and needs no distinctness of the $`a_j`.
+-/
 theorem sum_fuchsian_normal_accessory {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K]
     (a γ q : ι → K) :
     ∑ j, (-q j + (∑ k ∈ univ.erase j, γ j * γ k / (a j - a k)) / 2) = -∑ j, q j := by
   rw [sum_add_distrib, sum_neg_distrib, ← sum_div,
     sum_sum_erase_div_sub_eq_zero _ a fun j _ k _ ↦ mul_comm (γ j) (γ k), zero_div, add_zero]
 
-/-- **The normal form of the general Fuchsian equation** (DLMF 31.14.1, 31.14.3–31.14.5). Let the
-finite singular points `a_j` be distinct and let `U` be an open set on which every `z - a_j` lies in
-the slit plane. Then `w = ∏ (z - a_j)^{-γ_j/2} W` solves
-`w'' + (∑ γ_j/(z - a_j)) w' + (∑ q_j/(z - a_j)) w = 0` on `U` if and only if `W` solves
-`W'' = ∑ (Γ_j/(z - a_j)² + Q_j/(z - a_j)) W` there, with `Γ_j = (γ_j/2)(γ_j/2 - 1)` and
-`Q_j = -q_j + ½ ∑_{k ≠ j} γ_j γ_k/(a_j - a_k)`, both functions being asked to be differentiable
-on `U`. The accessory parameters `Q_j` sum to `-∑ q_j` (`TauCeti.sum_fuchsian_normal_accessory`).
+/-- *The normal form of the general Fuchsian equation* (DLMF 31.14.1, 31.14.3–31.14.5). Let the
+finite singular points $`a_j` be distinct and let {lean}`U` be an open set on which every $`z - a_j`
+lies in the slit plane. Then $`w = \prod_j (z - a_j)^{-\gamma_j/2} W` solves
+$`w'' + \left(\sum_j \frac{\gamma_j}{z - a_j}\right) w' + \left(\sum_j \frac{q_j}{z - a_j}\right) w = 0`
+on {lean}`U` if and only if {lean}`W` solves
+$`W'' = \sum_j \left(\frac{\Gamma_j}{(z - a_j)^2} + \frac{Q_j}{z - a_j}\right) W` there, with
+$`\Gamma_j = (\gamma_j/2)(\gamma_j/2 - 1)` and
+$`Q_j = -q_j + \frac{1}{2} \sum_{k \ne j} \frac{\gamma_j \gamma_k}{a_j - a_k}`, both functions being
+asked to be differentiable on {lean}`U`. The accessory parameters $`Q_j` sum to $`-\sum_j q_j`
+({name}`TauCeti.sum_fuchsian_normal_accessory`).
 -/
 theorem fuchsian_normal_form {ι : Type*} [Fintype ι] [DecidableEq ι] {a γ q : ι → ℂ}
     (ha : Function.Injective a) {U : Set ℂ} (hU : IsOpen U)

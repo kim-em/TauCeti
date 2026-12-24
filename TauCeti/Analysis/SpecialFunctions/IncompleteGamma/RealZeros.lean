@@ -7,53 +7,58 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Tricomi
 import TauCeti.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real zeros of Tricomi's function in its argument
 
-For a real parameter `a`, this file locates the real zeros of the argument function
-`x ↦ γ*(a, x)` of Tricomi's entire incomplete Gamma function (DLMF §8.13(i)).
+For a real parameter $`a`, this file locates the real zeros of the argument function
+$`x \mapsto \gamma\cdot(a, x)` of Tricomi's entire incomplete Gamma function (DLMF §8.13(i)).
 
-For real `a` and `x`, `γ*(a, x)` is real. Its derivative is `∂ₓγ*(a, x) = −a γ*(a + 1, x)` and
-the recurrence `γ*(a, x) = x γ*(a + 1, x) + e^{−x} / Γ(a + 1)` holds, so
-`d/dx (|x|^a γ*(a, x)) = sign(x) |x|^{a−1} e^{−x} / Γ(a)` for `x ≠ 0`. For `a ∉ −ℕ` the function
-`Γ(a) |x|^a γ*(a, x)` is therefore strictly increasing on `(0, ∞)` and strictly decreasing on
-`(−∞, 0)`, and `γ*(a, ·)` has at most one zero on each half-line. The signs at the ends come from
-the two series DLMF 8.7.1: `e^x γ*(a, x) = ∑ xᵏ / Γ(a + k + 1)` is eventually positive as
-`x → ∞`, and `Γ(a) γ*(a, −y) = ∑ yᵏ / (k! (a + k))` is eventually positive as `y → ∞`; at `0`,
-`γ*(a, 0) = 1 / Γ(a + 1)`.
+For real $`a` and $`x`, $`\gamma\cdot(a, x)` is real. Its derivative is
+$`\partial_x \gamma^*(a, x) = -a \gamma^*(a + 1, x)` and the recurrence
+$`\gamma\cdot(a, x) = x(\gamma)\cdot(a + 1, x) + e^{-x} / \Gamma(a + 1)` holds, so
+$`\frac{d}{dx}\left(|x|^a \gamma^*(a, x)\right) = \operatorname{sign}(x) |x|^{a-1} e^{-x} / \Gamma(a)`
+for $`x \ne 0`. For $`a \notin -\mathbb{N}` the function $`\Gamma(a) |x|^a \gamma^*(a, x)` is
+therefore strictly increasing on $`(0, \infty)` and strictly decreasing on $`(-\infty, 0)`, and
+$`\gamma\cdot(a, \cdot)` has at most one zero on each half-line. The signs at the ends come from the
+two series DLMF 8.7.1: $`e^x \gamma^*(a, x) = \sum x^k / \Gamma(a + k + 1)` is eventually positive
+as $`x \to \infty`, and $`\Gamma(a) \gamma^*(a, -y) = \sum y^k / (k! (a + k))` is eventually
+positive as $`y \to \infty`; at $`0`, $`\gamma\cdot(a, 0) = 1 / \Gamma(a + 1)`.
 
 ## Main results
 
-* `Complex.re_tricomiIncompleteGamma_ofReal_pos_of_nonneg`: for real `a ≥ 0`,
-  `Re(γ*(a, x)) > 0` for every real `x`;
-  `Complex.tricomiIncompleteGamma_ofReal_ne_zero_of_nonneg` gives complex nonvanishing.
-* `Complex.existsUnique_neg_tricomiIncompleteGamma_ofReal_eq_zero`: for real `a < 0` with
-  `a ∉ −ℕ`, `γ*(a, ·)` has exactly one negative zero.
-* `Complex.tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg`: if `Γ(a) < 0`, `γ*(a, ·)` has
-  no nonnegative zero.
-* `Complex.existsUnique_pos_tricomiIncompleteGamma_ofReal_eq_zero`: for real `a < 0` with
-  `Γ(a) > 0`, `γ*(a, ·)` has exactly one positive zero.
-* `Complex.tricomiIncompleteGamma_real_zeros_of_odd_band`,
-  `Complex.tricomiIncompleteGamma_real_zeros_of_even_band`: DLMF §8.13(i). For `n ≥ 1`, on
-  `1 − 2n < a < 2 − 2n` there is exactly one negative zero and no positive one; on
-  `−2n < a < 1 − 2n` there is exactly one negative and exactly one positive zero.
-* `Complex.tricomiIncompleteGamma_negativeZero_lt_of_gt`: on `−1 < a < 0` the negative zero
-  `x₋(a)` is strictly decreasing in `a`.
-* `Complex.tricomiIncompleteGamma_negativeZero_mem_Ioo`: DLMF 8.13.1, `1 + 1/a < x₋(a) < ln |a|`
-  for `−1 < a < 0`.
+* {forward}`Complex.re_tricomiIncompleteGamma_ofReal_pos_of_nonneg`: for real $`a \ge 0`,
+  $`\operatorname{Re}(\gamma\cdot(a, x)) > 0` for every real $`x`;
+  {forward}`Complex.tricomiIncompleteGamma_ofReal_ne_zero_of_nonneg` gives complex nonvanishing.
+* {forward}`Complex.existsUnique_neg_tricomiIncompleteGamma_ofReal_eq_zero`: for real $`a < 0` with
+  $`a \notin -\mathbb{N}`, $`\gamma\cdot(a, \cdot)` has exactly one negative zero.
+* {forward}`Complex.tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg`: if $`\Gamma(a) < 0`,
+  $`\gamma\cdot(a, \cdot)` has no nonnegative zero.
+* {forward}`Complex.existsUnique_pos_tricomiIncompleteGamma_ofReal_eq_zero`: for real $`a < 0` with
+  $`\Gamma(a) > 0`, $`\gamma\cdot(a, \cdot)` has exactly one positive zero.
+* {forward}`Complex.tricomiIncompleteGamma_real_zeros_of_odd_band`,
+  {forward}`Complex.tricomiIncompleteGamma_real_zeros_of_even_band`: DLMF §8.13(i). For $`n \ge 1`,
+  on $`1 - 2n < a < 2 - 2n` there is exactly one negative zero and no positive one; on
+  $`-2n < a < 1 - 2n` there is exactly one negative and exactly one positive zero.
+* {forward}`Complex.tricomiIncompleteGamma_negativeZero_lt_of_gt`: on $`-1 < a < 0` the negative
+  zero $`x_-(a)` is strictly decreasing in $`a`.
+* {forward}`Complex.tricomiIncompleteGamma_negativeZero_mem_Ioo`: DLMF 8.13.1,
+  $`1 + 1/a < x_-(a) < ln |a|` for $`-1 < a < 0`.
 
-At a nonpositive integer `a = −n` the zeros are given directly by `γ*(−n, x) = xⁿ`
-(`Complex.tricomiIncompleteGamma_neg_natCast`): for `n ≥ 1` the only zero is `x = 0`, of
-multiplicity `n`.
+At a nonpositive integer $`a = -n` the zeros are given directly by $`\gamma\cdot(-n, x) = x^n`
+({name}`Complex.tricomiIncompleteGamma_neg_natCast`): for $`n \ge 1` the only zero is $`x = 0`, of
+multiplicity $`n`.
 
-The structure of the argument follows `DLMF/IncompleteGamma/Zeros.lean` of B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), adapted to the Tau Ceti API.
+The structure of the argument follows the file DLMF/IncompleteGamma/Zeros.lean of B. Braams,
+lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`), adapted to the Tau Ceti API.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.13(i), <https://dlmf.nist.gov/8.13>.
-* K. S. Kölbig, *On the zeros of the incomplete gamma function*, Math. Comp. 26 (1972),
+* NIST Digital Library of Mathematical Functions, §8.13(i), {url}`https://dlmf.nist.gov/8.13`.
+* K. S. Kölbig, _On the zeros of the incomplete gamma function_, Math. Comp. 26 (1972),
   751–755.
 -/
 
@@ -66,28 +71,30 @@ open scoped Nat
 
 namespace Complex
 
-/-! ### The real function `x ↦ γ*(a, x)` -/
+/-! ### The real function $`x \mapsto \gamma\cdot(a, x)` -/
 
-/-- For real `a` and `x`, `γ*(a, x)` vanishes exactly when its real part does. -/
+/-- For real {lean}`a` and {lean}`x`, $`\gamma\cdot(a, x)` vanishes exactly when its real part does.
+-/
 private theorem tricomi_eq_zero_iff_re (a x : ℝ) :
     tricomiIncompleteGamma a x = 0 ↔ (tricomiIncompleteGamma a x).re = 0 := by
   simp [Complex.ext_iff]
 
-/-- The real form of the series DLMF 8.7.1 at `x = −y`, for `a ∉ −ℕ`:
-`Γ(a) γ*(a, −y) = ∑ yᵏ / (k! (a + k))`. -/
+/-- The real form of the series DLMF 8.7.1 at $`x = -y`, for $`a \notin -\mathbb{N}`:
+$`\Gamma(a) \gamma^*(a, -y) = \sum y^k / (k! (a + k))`. -/
 private theorem hasSum_Gamma_mul_re_tricomi_neg {a : ℝ} (ha : ∀ n : ℕ, a ≠ -n) (y : ℝ) :
     HasSum (fun k : ℕ => y ^ k / (k ! * (a + k)))
       (Real.Gamma a * (tricomiIncompleteGamma a (-y : ℝ)).re) := by
   simpa using hasSum_Gamma_mul_re_tricomiIncompleteGamma_ofReal ha (-y)
 
-/-- The derivative of `x ↦ γ*(a, x)` on the real line: `−a γ*(a + 1, x)`. -/
+/-- The derivative of $`x \mapsto \gamma\cdot(a, x)` on the real line: $`-a(\gamma)\cdot(a + 1, x)`.
+-/
 private theorem hasDerivAt_re_tricomi (a x : ℝ) :
     HasDerivAt (fun y : ℝ => (tricomiIncompleteGamma a y).re)
       (-a * (tricomiIncompleteGamma (a + 1) x).re) x := by
   simpa using (hasDerivAt_tricomiIncompleteGamma a x).real_of_complex
 
 /-- The parameter recurrence on the real line:
-`γ*(a, x) − x γ*(a + 1, x) = e^{−x} / Γ(a + 1)`. -/
+$`\gamma\cdot(a, x) - x(\gamma)\cdot(a + 1, x) = e^{-x} / \Gamma(a + 1)`. -/
 private theorem re_tricomi_sub_mul (a x : ℝ) :
     (tricomiIncompleteGamma a x).re - x * (tricomiIncompleteGamma (a + 1) x).re =
       Real.exp (-x) / Real.Gamma (a + 1) := by
@@ -97,21 +104,23 @@ private theorem re_tricomi_sub_mul (a x : ℝ) :
   rw [hΓ, add_re, re_ofReal_mul, ofReal_re] at h
   linarith
 
-/-- The value at `x = 0` on the real line: `γ*(a, 0) = 1 / Γ(a + 1)`. -/
+/-- The value at $`x = 0` on the real line: $`\gamma\cdot(a, 0) = 1 / \Gamma(a + 1)`. -/
 private theorem re_tricomi_zero (a : ℝ) :
     (tricomiIncompleteGamma a (0 : ℝ)).re = (Real.Gamma (a + 1))⁻¹ := by
   rw [ofReal_zero, tricomiIncompleteGamma_zero_right, ← ofReal_one, ← ofReal_add, Gamma_ofReal,
     ← ofReal_inv, ofReal_re]
 
-/-- For fixed real `a`, the function `x ↦ Re(γ*(a, x))` is continuous on ℝ. -/
+/-- For fixed real {lean}`a`, the function $`x \mapsto \operatorname{Re}(\gamma\cdot(a, x))` is
+continuous on ℝ. -/
 private theorem continuous_re_tricomi (a : ℝ) :
     Continuous fun y : ℝ => (tricomiIncompleteGamma a y).re :=
   continuous_iff_continuousAt.2 fun x => (hasDerivAt_re_tricomi a x).continuousAt
 
-/-! ### Monotonicity of `Γ(a) |x|^a γ*(a, x)` on each half-line -/
+/-! ### Monotonicity of $`\Gamma(a) |x|^a \gamma^*(a, x)` on each half-line -/
 
-/-- For `s x ≠ 0`, `d/dx ((s x)^a γ*(a, x)) = s (s x)^{a−1} e^{−x} / Γ(a)`. With `s = ±1` this
-covers both half-lines. -/
+/-- For $`s x \ne 0`,
+$`\frac{d}{dx}\left((s x)^a \gamma^*(a, x)\right) = s (s x)^{a-1} e^{-x} / \Gamma(a)`. With
+$`s = \pm1` this covers both half-lines. -/
 private theorem hasDerivAt_rpow_mul_re_tricomi (a : ℝ) {s x : ℝ} (hsx : s * x ≠ 0) :
     HasDerivAt (fun y : ℝ => (s * y) ^ a * (tricomiIncompleteGamma a y).re)
       (s * (s * x) ^ (a - 1) * Real.exp (-x) * (Real.Gamma a)⁻¹) x := by
@@ -129,7 +138,9 @@ private theorem hasDerivAt_rpow_mul_re_tricomi (a : ℝ) {s x : ℝ} (hsx : s * 
   rw [hΓ, hrpow]
   linear_combination (a * s * (s * x) ^ (a - 1)) * hrec
 
-/-- For `a ∉ −ℕ`, `x ↦ Γ(a) x^a γ*(a, x)` is strictly increasing on `(0, ∞)`. -/
+/-- For $`a \notin -\mathbb{N}`, $`x \mapsto \Gamma(a) x^a \gamma^*(a, x)` is strictly increasing on
+$`(0, \infty)`.
+-/
 private theorem strictMonoOn_Gamma_mul_rpow_mul_re_tricomi {a : ℝ} (ha : Real.Gamma a ≠ 0) :
     StrictMonoOn (fun y : ℝ => Real.Gamma a * (y ^ a * (tricomiIncompleteGamma a y).re))
       (Ioi 0) := by
@@ -148,7 +159,8 @@ private theorem strictMonoOn_Gamma_mul_rpow_mul_re_tricomi {a : ℝ} (ha : Real.
   · rw [interior_Ioi] at hx
     exact mul_pos (Real.rpow_pos_of_pos hx _) (Real.exp_pos _)
 
-/-- For `a ∉ −ℕ`, `x ↦ Γ(a) (−x)^a γ*(a, x)` is strictly decreasing on `(−∞, 0)`. -/
+/-- For $`a \notin -\mathbb{N}`, $`x \mapsto \Gamma(a) (-x)^a \gamma^*(a, x)` is strictly decreasing
+on $`(-\infty, 0)`. -/
 private theorem strictAntiOn_Gamma_mul_rpow_mul_re_tricomi {a : ℝ} (ha : Real.Gamma a ≠ 0) :
     StrictAntiOn (fun y : ℝ => Real.Gamma a * ((-y) ^ a * (tricomiIncompleteGamma a y).re))
       (Iio 0) := by
@@ -167,8 +179,8 @@ private theorem strictAntiOn_Gamma_mul_rpow_mul_re_tricomi {a : ℝ} (ha : Real.
   · rw [interior_Iio] at hx
     exact neg_neg_of_pos (mul_pos (Real.rpow_pos_of_pos (neg_pos.2 hx) _) (Real.exp_pos _))
 
-/-- A real zero `x₀` of `γ*(a, ·)` lies to the right of every `p < 0` with
-`Γ(a) γ*(a, p) > 0`. -/
+/-- A real zero {lean}`x₀` of $`\gamma\cdot(a, \cdot)` lies to the right of every $`p < 0` with
+$`\Gamma(a) \gamma^*(a, p) > 0`. -/
 private theorem lt_of_Gamma_mul_re_tricomi_pos {a p x₀ : ℝ} (hp : p < 0)
     (h₀ : (tricomiIncompleteGamma a x₀).re = 0)
     (hpos : 0 < Real.Gamma a * (tricomiIncompleteGamma a p).re) : p < x₀ := by
@@ -180,8 +192,8 @@ private theorem lt_of_Gamma_mul_re_tricomi_pos {a p x₀ : ℝ} (hp : p < 0)
   simp only [h₀, mul_zero]
   nlinarith
 
-/-- A negative zero `x₀` of `γ*(a, ·)` lies to the left of every real `p` with
-`Γ(a) γ*(a, p) < 0`. -/
+/-- A negative zero {lean}`x₀` of $`\gamma\cdot(a, \cdot)` lies to the left of every real {lean}`p`
+with $`\Gamma(a) \gamma^*(a, p) < 0`. -/
 private theorem lt_of_Gamma_mul_re_tricomi_neg {a p x₀ : ℝ} (hx₀ : x₀ < 0)
     (h₀ : (tricomiIncompleteGamma a x₀).re = 0)
     (hneg : Real.Gamma a * (tricomiIncompleteGamma a p).re < 0) : x₀ < p := by
@@ -193,9 +205,9 @@ private theorem lt_of_Gamma_mul_re_tricomi_neg {a p x₀ : ℝ} (hx₀ : x₀ < 
     nlinarith
   · exact hx₀.trans_le (le_of_not_gt hp)
 
-/-! ### Signs at `±∞` -/
+/-! ### Signs at $`\pm\infty` -/
 
-/-- For every real `a`, `γ*(a, x) > 0` for all large `x`. -/
+/-- For every real {lean}`a`, $`\gamma\cdot(a, x) > 0` for all large $`x`. -/
 theorem eventually_re_tricomiIncompleteGamma_pos_atTop (a : ℝ) :
     ∀ᶠ x : ℝ in atTop, 0 < (tricomiIncompleteGamma a x).re := by
   have hm : ∀ k : ℕ, ⌈|a|⌉₊ ≤ k → 0 < a + k + 1 := fun k hk => by
@@ -213,7 +225,8 @@ theorem eventually_re_tricomiIncompleteGamma_pos_atTop (a : ℝ) :
     rw [Real.exp_neg]
     field_simp
 
-/-- For real `a ∉ −ℕ`, `Γ(a) γ*(a, x) > 0` for all sufficiently negative `x`. -/
+/-- For real $`a \notin -\mathbb{N}`, $`\Gamma(a) \gamma^*(a, x) > 0` for all sufficiently negative
+$`x`. -/
 theorem eventually_Gamma_mul_re_tricomiIncompleteGamma_pos_atBot {a : ℝ}
     (ha : ∀ n : ℕ, a ≠ -n) :
     ∀ᶠ x : ℝ in atBot, 0 < Real.Gamma a * (tricomiIncompleteGamma a x).re := by
@@ -231,10 +244,10 @@ theorem eventually_Gamma_mul_re_tricomiIncompleteGamma_pos_atBot {a : ℝ}
   filter_upwards [tendsto_neg_atBot_atTop.eventually h] with x hx
   simpa using hx
 
-/-! ### Real zeros for `a ≥ 0` -/
+/-! ### Real zeros for $`a \ge 0` -/
 
-/-- For real `a ≥ 0`, the real value of Tricomi's function `γ*(a, x)` is positive at every
-real `x` (DLMF §8.13(i)). -/
+/-- For real $`a \ge 0`, the real value of Tricomi's function $`\gamma\cdot(a, x)` is positive at
+every real {lean}`x` (DLMF §8.13(i)). -/
 theorem re_tricomiIncompleteGamma_ofReal_pos_of_nonneg {a : ℝ} (ha : 0 ≤ a) (x : ℝ) :
     0 < (tricomiIncompleteGamma a x).re := by
   have hΓ : ∀ k : ℕ, 0 < Real.Gamma (a + k + 1) := fun k =>
@@ -256,17 +269,17 @@ theorem re_tricomiIncompleteGamma_ofReal_pos_of_nonneg {a : ℝ} (ha : 0 ≤ a) 
     have := neg_pos.2 hx; positivity)
   exact pos_of_mul_pos_right hpos (Real.Gamma_pos_of_pos ha).le
 
-/-- For real `a ≥ 0`, Tricomi's function `γ*(a, x)` does not vanish at any real `x`
-(DLMF §8.13(i)). -/
+/-- For real $`a \ge 0`, Tricomi's function $`\gamma\cdot(a, x)` does not vanish at any real
+{lean}`x` (DLMF §8.13(i)). -/
 theorem tricomiIncompleteGamma_ofReal_ne_zero_of_nonneg {a : ℝ} (ha : 0 ≤ a) (x : ℝ) :
     tricomiIncompleteGamma a x ≠ 0 := by
   rw [Ne, tricomi_eq_zero_iff_re]
   exact (re_tricomiIncompleteGamma_ofReal_pos_of_nonneg ha x).ne'
 
-/-! ### Real zeros for `a < 0` -/
+/-! ### Real zeros for $`a < 0` -/
 
-/-- For real `a < 0` with `a ∉ −ℕ`, Tricomi's function `γ*(a, ·)` has exactly one negative real
-zero (DLMF §8.13(i)). -/
+/-- For real $`a < 0` with $`a \notin -\mathbb{N}`, Tricomi's function $`\gamma\cdot(a, \cdot)` has
+exactly one negative real zero (DLMF §8.13(i)). -/
 theorem existsUnique_neg_tricomiIncompleteGamma_ofReal_eq_zero {a : ℝ} (ha : a < 0)
     (ha' : ∀ n : ℕ, a ≠ -n) : ∃! x : ℝ, x < 0 ∧ tricomiIncompleteGamma a x = 0 := by
   have hΓ := Real.Gamma_ne_zero ha'
@@ -289,8 +302,8 @@ theorem existsUnique_neg_tricomiIncompleteGamma_ofReal_eq_zero {a : ℝ} (ha : a
     (strictAntiOn_Gamma_mul_rpow_mul_re_tricomi hΓ).injOn hy hx.2 ?_⟩
   simp only [hy0, hx0', mul_zero]
 
-/-- If `Γ(a) < 0` (that is, `−(2n + 1) < a < −2n` for some `n : ℕ`), Tricomi's function
-`γ*(a, ·)` has no nonnegative real zero. -/
+/-- If $`\Gamma(a) < 0` (that is, $`-(2n + 1) < a < -2n` for some $`n : \mathbb{N}`), Tricomi's
+function $`\gamma\cdot(a, \cdot)` has no nonnegative real zero. -/
 theorem tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg {a : ℝ} (ha : Real.Gamma a < 0)
     {x : ℝ} (hx : 0 ≤ x) : tricomiIncompleteGamma a x ≠ 0 := by
   rcases hx.eq_or_lt with rfl | hx
@@ -307,8 +320,8 @@ theorem tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg {a : ℝ} (ha : Real.
   have := mul_pos (Real.rpow_pos_of_pos (hx.trans hxY) a) hY
   nlinarith
 
-/-- For real `a < 0` with `Γ(a) > 0` (that is, `−2n < a < −2n + 1` for some `n ≥ 1`), Tricomi's
-function `γ*(a, ·)` has exactly one positive real zero. -/
+/-- For real $`a < 0` with $`\Gamma(a) > 0` (that is, $`-2n < a < -2n + 1` for some $`n \ge 1`),
+Tricomi's function $`\gamma\cdot(a, \cdot)` has exactly one positive real zero. -/
 theorem existsUnique_pos_tricomiIncompleteGamma_ofReal_eq_zero {a : ℝ} (ha : a < 0)
     (hΓ : 0 < Real.Gamma a) : ∃! x : ℝ, 0 < x ∧ tricomiIncompleteGamma a x = 0 := by
   simp only [tricomi_eq_zero_iff_re]
@@ -323,8 +336,8 @@ theorem existsUnique_pos_tricomiIncompleteGamma_ofReal_eq_zero {a : ℝ} (ha : a
     (strictMonoOn_Gamma_mul_rpow_mul_re_tricomi hΓ.ne').injOn hy hx.1 ?_⟩
   simp only [hy0, hx0, mul_zero]
 
-/-- **DLMF §8.13(i)** for `1 − 2n < a < 2 − 2n`, `n ≥ 1`: Tricomi's function `γ*(a, ·)` has
-exactly one negative real zero and no positive one. -/
+/-- *DLMF §8.13(i)* for $`1 - 2n < a < 2 - 2n`, $`n \ge 1`: Tricomi's function
+$`\gamma\cdot(a, \cdot)` has exactly one negative real zero and no positive one. -/
 theorem tricomiIncompleteGamma_real_zeros_of_odd_band {n : ℕ} (hn : 1 ≤ n) {a : ℝ}
     (ha₁ : 1 - 2 * (n : ℝ) < a) (ha₂ : a < 2 - 2 * (n : ℝ)) :
     (∃! x : ℝ, x < 0 ∧ tricomiIncompleteGamma a x = 0) ∧
@@ -336,8 +349,8 @@ theorem tricomiIncompleteGamma_real_zeros_of_odd_band {n : ℕ} (hn : 1 ≤ n) {
     fun x hx => tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg hΓ hx.le⟩
   exact hΓ.ne ((Real.Gamma_eq_zero_iff a).2 ⟨m, h⟩)
 
-/-- **DLMF §8.13(i)** for `−2n < a < 1 − 2n`, `n ≥ 1`: Tricomi's function `γ*(a, ·)` has
-exactly one negative and exactly one positive real zero. -/
+/-- *DLMF §8.13(i)* for $`-2n < a < 1 - 2n`, $`n \ge 1`: Tricomi's function $`\gamma\cdot(a, \cdot)`
+has exactly one negative and exactly one positive real zero. -/
 theorem tricomiIncompleteGamma_real_zeros_of_even_band {n : ℕ} (hn : 1 ≤ n) {a : ℝ}
     (ha₁ : -2 * (n : ℝ) < a) (ha₂ : a < 1 - 2 * (n : ℝ)) :
     (∃! x : ℝ, x < 0 ∧ tricomiIncompleteGamma a x = 0) ∧
@@ -348,11 +361,12 @@ theorem tricomiIncompleteGamma_real_zeros_of_even_band {n : ℕ} (hn : 1 ≤ n) 
     existsUnique_pos_tricomiIncompleteGamma_ofReal_eq_zero (by linarith) hΓ⟩
   exact hΓ.ne' ((Real.Gamma_eq_zero_iff a).2 ⟨m, h⟩)
 
-/-! ### The negative zero for `−1 < a < 0` -/
+/-! ### The negative zero for $`-1 < a < 0` -/
 
-/-- For `a > −1`, a real zero `x` of `γ*(a, ·)` forces `a < 0` (by
-`tricomiIncompleteGamma_ofReal_ne_zero_of_nonneg`), so that `Γ(a) < 0`, and `x < 0`: there is no
-positive zero since `Γ(a) < 0`, and `γ*(a, 0) = 1 / Γ(a + 1) > 0`. -/
+/-- For $`a > -1`, a real zero {lean}`x` of $`\gamma\cdot(a, \cdot)` forces $`a < 0` (by
+{name}`tricomiIncompleteGamma_ofReal_ne_zero_of_nonneg`), so that $`\Gamma(a) < 0`, and $`x < 0`:
+there is no positive zero since $`\Gamma(a) < 0`, and $`\gamma\cdot(a, 0) = 1 / \Gamma(a + 1) > 0`.
+-/
 private theorem neg_of_re_tricomi_eq_zero {a x : ℝ} (ha : -1 < a)
     (h : (tricomiIncompleteGamma a x).re = 0) : a < 0 ∧ Real.Gamma a < 0 ∧ x < 0 := by
   have ha₀ : a < 0 := lt_of_not_ge fun h' =>
@@ -366,9 +380,10 @@ private theorem neg_of_re_tricomi_eq_zero {a x : ℝ} (ha : -1 < a)
   · exact tricomiIncompleteGamma_ofReal_ne_zero_of_Gamma_neg hΓ hx.le
       ((tricomi_eq_zero_iff_re a x).2 h)
 
-/-- On `−1 < a < 0`, the negative zero `x₋(a)` of `γ*(a, ·)` is strictly decreasing in `a`
-(DLMF §8.13(i)): if `−1 < a < b` and `x`, `y` are real zeros of `γ*(a, ·)` and `γ*(b, ·)`, then
-`y < x`. Such zeros exist only for `b < 0`, and they are then the negative zeros. -/
+/-- On $`-1 < a < 0`, the negative zero $`x_-(a)` of $`\gamma\cdot(a, \cdot)` is strictly decreasing
+in {lean}`a` (DLMF §8.13(i)): if $`-1 < a < b` and {lean}`x`, {lean}`y` are real zeros of
+$`\gamma\cdot(a, \cdot)` and $`\gamma\cdot(b, \cdot)`, then $`y < x`. Such zeros exist only for
+$`b < 0`, and they are then the negative zeros. -/
 theorem tricomiIncompleteGamma_negativeZero_lt_of_gt {a b x y : ℝ} (ha : -1 < a) (hab : a < b)
     (hxa : tricomiIncompleteGamma a x = 0) (hyb : tricomiIncompleteGamma b y = 0) : y < x := by
   rw [tricomi_eq_zero_iff_re] at hxa hyb
@@ -385,8 +400,8 @@ theorem tricomiIncompleteGamma_negativeZero_lt_of_gt {a b x y : ℝ} (ha : -1 < 
   exact hasSum_tricomiIncompleteGamma_series_lt_of_mem_Ioo (k := 0) hx
     (by simpa using haI) (by simpa using hbI) hab hsa hsb
 
-/-- The lower bound of DLMF 8.13.1: for `a > −1`, a real zero `x` of `γ*(a, ·)` satisfies
-`1 + 1/a < x`. -/
+/-- The lower bound of DLMF 8.13.1: for $`a > -1`, a real zero {lean}`x` of $`\gamma\cdot(a, \cdot)`
+satisfies $`1 + 1/a < x`. -/
 private theorem one_add_inv_lt_of_tricomi_eq_zero {a x : ℝ} (ha₁ : -1 < a)
     (hxa : tricomiIncompleteGamma a x = 0) : 1 + a⁻¹ < x := by
   rw [tricomi_eq_zero_iff_re] at hxa
@@ -417,8 +432,8 @@ private theorem one_add_inv_lt_of_tricomi_eq_zero {a x : ℝ} (ha₁ : -1 < a)
   · have : 0 < a + ((k + 2 : ℕ) : ℝ) := by push_cast; linarith
     positivity
 
-/-- The upper bound of DLMF 8.13.1: for `a > −1`, a real zero `x` of `γ*(a, ·)` satisfies
-`x < ln |a|`. -/
+/-- The upper bound of DLMF 8.13.1: for $`a > -1`, a real zero {lean}`x` of $`\gamma\cdot(a, \cdot)`
+satisfies $`x < \ln |a|`. -/
 private theorem lt_log_abs_of_tricomi_eq_zero {a x : ℝ} (ha₁ : -1 < a)
     (hxa : tricomiIncompleteGamma a x = 0) : x < Real.log |a| := by
   rw [tricomi_eq_zero_iff_re] at hxa
@@ -457,9 +472,9 @@ private theorem lt_log_abs_of_tricomi_eq_zero {a x : ℝ} (ha₁ : -1 < a)
     exact mul_lt_mul_of_pos_right (inv_strictAnti₀ h1a (by push_cast; linarith))
       (by positivity)
 
-/-- **DLMF 8.13.1**: for `−1 < a < 0`, the negative zero `x₋(a)` of `γ*(a, ·)` satisfies
-`1 + 1/a < x₋(a) < ln |a|`. For `a > −1` every real zero of `γ*(a, ·)` is of this kind: there
-is none for `a ≥ 0`. -/
+/-- *DLMF 8.13.1*: for $`-1 < a < 0`, the negative zero $`x_-(a)` of $`\gamma\cdot(a, \cdot)`
+satisfies $`1 + 1/a < x_-(a) < ln |a|`. For $`a > -1` every real zero of $`\gamma\cdot(a, \cdot)` is
+of this kind: there is none for $`a \ge 0`. -/
 theorem tricomiIncompleteGamma_negativeZero_mem_Ioo {a x : ℝ} (ha₁ : -1 < a)
     (hxa : tricomiIncompleteGamma a x = 0) : x ∈ Ioo (1 + a⁻¹) (Real.log |a|) :=
   ⟨one_add_inv_lt_of_tricomi_eq_zero ha₁ hxa, lt_log_abs_of_tricomi_eq_zero ha₁ hxa⟩

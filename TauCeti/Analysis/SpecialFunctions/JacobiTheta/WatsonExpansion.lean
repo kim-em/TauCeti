@@ -15,44 +15,51 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Periodicity
 import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Product
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Watson's expansion of `θ₂(0)θ₃θ₄/θ₂`
+# Watson's expansion of $`\theta_2(0)\theta_3\theta_4/\theta_2`
 
-For `0 < τ.im` and `q = e^{iπτ}` (DLMF 20.8.1),
+For $`0 < \operatorname{Im} \tau` and $`q = e^{i\pi\tau}` (DLMF 20.8.1),
 
-  `θ₂(0|τ) θ₃(z|τ) θ₄(z|τ) / θ₂(z|τ) =
-    2 ∑_{n∈ℤ} (-1)ⁿ q^{n²} e^{2inz} / (q^{-n} e^{-iz} + qⁿ e^{iz})`,
+  $`\theta_2(0|\tau)\, \theta_3(z|\tau)\, \theta_4(z|\tau) / \theta_2(z|\tau) = 2 \sum_{n\in\mathbb{Z}} (-1)^n q^{n^2} e^{2inz} / (q^{-n} e^{-iz} + q^n e^{iz})`,
 
-stated with `HasSum` (`TauCeti.hasSum_watson`). The denominators `q^{-n} e^{-iz} + qⁿ e^{iz}`
-vanish exactly at the zeros of `θ₂(z|τ)`, and there only for one `n`. At those points the identity
-holds without a hypothesis `θ₂(z|τ) ≠ 0`: the left side is the junk value `0`, and so is the sum,
-since with the vanishing term read as `0` the remaining terms cancel in pairs.
+stated with {name}`HasSum` ({forward}`TauCeti.hasSum_watson`). The denominators
+$`q^{-n} e^{-iz} + q^n e^{iz}` vanish exactly at the zeros of $`\theta_2(z|\tau)`, and there only
+for one $`n`. At those points the identity holds without a hypothesis $`\theta_2(z|\tau) \ne 0`: the
+left side is the junk value $`0`, and so is the sum, since with the vanishing term read as $`0` the
+remaining terms cancel in pairs.
 
 ## Proof
 
-After the translation `z = πt + π/2` the series becomes the Gaussian-weighted cosecant series
-`S(t) = ∑ₙ e^{iπτn² + 2πint} / sin(π(t + nτ))`, which converges normally away from the poles: off
-the term `n = 0` the sines are bounded below on the strip `|Im t| < ¾ Im τ`, and every point is a
-lattice translate of a point of that strip. The series `S` and the theta quotient
-`Q(t) = θ₂(0)θ₃(πt)θ₄(πt)/θ₁(πt)` have the same quasi-periodicity under `t ↦ t + m + jτ`, so
-`(S − Q)/θ₁(π·)` is elliptic for the periods `1` and `2τ` and changes sign under `t ↦ t + τ`. At
-`t = 0` the poles of `S` and `Q` have the same residue (since `θ₁′(0) = θ₂θ₃θ₄(0)`), and the
-oddness of `S − Q` makes the quotient by `θ₁(π·)` removable as well. By Liouville's theorem for
-elliptic functions the quotient is constant, hence `0` by the sign change. At the lattice
-points, where `θ₁(πt) = 0`, the value `0` of the series comes from `t ↦ −t` and the lattice law.
+After the translation $`z = \pi t + \pi/2` the series becomes the Gaussian-weighted cosecant series
+$`S(t) = \sum_n e^{i\pi\tau n^2 + 2\pi i n t} / \sin(\pi(t + n\tau))`, which converges normally away
+from the poles: off the term $`n = 0` the sines are bounded below on the strip
+$`|\operatorname{Im} t| < \tfrac{3}{4} \operatorname{Im} \tau`, and every point is a lattice
+translate of a point of that strip. The series $`S` and the theta quotient
+$`Q(t) = \theta_2(0)\theta_3(\pi t)\theta_4(\pi t)/\theta_1(\pi t)` have the same quasi-periodicity
+under $`t \mapsto t + m + j\tau`, so $`(S - Q)/\theta_1(\pi\cdot)` is elliptic for the periods $`1`
+and $`2\tau` and changes sign under $`t \mapsto t + \tau`. At $`t = 0` the poles of $`S` and $`Q`
+have the same residue (since $`\theta_1'(0) = \theta_2\theta_3\theta_4(0)`), and the oddness of
+$`S - Q` makes the quotient by $`\theta_1(\pi\cdot)` removable as well. By Liouville's theorem for
+elliptic functions the quotient is constant, hence $`0` by the sign change. At the lattice points,
+where $`\theta_1(\pi t) = 0`, the value $`0` of the series comes from $`t \mapsto -t` and the
+lattice law.
 
 ## Main results
 
-* `TauCeti.hasSum_watson`: DLMF 20.8.1.
+* {forward}`TauCeti.hasSum_watson`: DLMF 20.8.1.
 
-The proof is adapted from `jacobiTheta_watson_expansion` in
-`DLMF/Theta/Identities/WatsonExpansion.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0).
+The proof is adapted from the source's Watson expansion theorem in the file
+DLMF/Theta/Identities/WatsonExpansion.lean of B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF) ({url}`https://github.com/bjbraams/lean-DLMF`,
+Apache-2.0).
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 20.8.1, <https://dlmf.nist.gov/20.8>.
+* NIST _Digital Library of Mathematical Functions_, 20.8.1, {url}`https://dlmf.nist.gov/20.8`.
 -/
 
 public section
@@ -64,21 +71,22 @@ namespace TauCeti
 
 namespace WatsonExpansion
 
-/-- The `n`-th term `e^{iπτn² + 2πint} / sin(π(t + nτ))` of the cosecant series. -/
+/-- The {lean}`n`-th term $`e^{i\pi\tau n^2 + 2\pi i n t} / \sin(\pi(t + n\tau))` of the cosecant
+series. -/
 private noncomputable def term (τ : ℂ) (n : ℤ) (t : ℂ) : ℂ :=
   jacobiTheta₂_term n t τ / sin (π * (t + n * τ))
 
 /-- The cosecant series. -/
 private noncomputable def series (τ t : ℂ) : ℂ := ∑' n : ℤ, term τ n t
 
-/-- The terms of the cosecant series with the term `n = 0` removed. -/
+/-- The terms of the cosecant series with the term $`n = 0` removed. -/
 private noncomputable def regularTerm (τ : ℂ) (n : ℤ) (t : ℂ) : ℂ :=
   if n = 0 then 0 else term τ n t
 
-/-- The cosecant series with the term `n = 0` removed. -/
+/-- The cosecant series with the term $`n = 0` removed. -/
 private noncomputable def regularPart (τ t : ℂ) : ℂ := ∑' n : ℤ, regularTerm τ n t
 
-/-- The strip `|Im t| < ¾ Im τ`. -/
+/-- The strip $`|\operatorname{Im} t| < \tfrac{3}{4} \operatorname{Im} \tau`. -/
 private def centralStrip (τ : ℂ) : Set ℂ := {t | |t.im| < 3 / 4 * τ.im}
 
 private theorem mem_centralStrip {τ t : ℂ} :
@@ -106,7 +114,8 @@ private theorem sinh_le_norm_sin {τ t : ℂ} (ht : |t.im| ≤ 3 / 4 * τ.im) {n
   exact (Real.sinh_le_sinh.2 hmin).trans
     (by simpa only [Real.abs_sinh] using abs_sinh_im_le_norm_sin _)
 
-/-- A summable majorant of the regular terms on the closed strip `|Im t| ≤ ¾ Im τ`. -/
+/-- A summable majorant of the regular terms on the closed strip
+$`|\operatorname{Im} t| \le \tfrac{3}{4} \operatorname{Im} \tau`. -/
 private noncomputable def majorant (τ : ℂ) (n : ℤ) : ℝ :=
   Real.exp (-π * (τ.im * n ^ 2 - 2 * (3 / 4 * τ.im) * ((|n| : ℤ) : ℝ))) /
     Real.sinh (π * τ.im / 4)
@@ -160,7 +169,8 @@ private theorem exists_central_translate {τ : ℂ} (hτ : 0 < τ.im) (t : ℂ) 
   rw [he, abs_mul, abs_of_pos hτ]
   nlinarith
 
-/-- The common multiplier of the cosecant series and the theta quotient under `t ↦ t + jτ`. -/
+/-- The common multiplier of the cosecant series and the theta quotient under
+$`t \mapsto t + j\tau`. -/
 private noncomputable def multiplier (τ : ℂ) (j : ℤ) (t : ℂ) : ℂ :=
   cexp (-(π * I * τ * j ^ 2) - 2 * π * I * j * t)
 
@@ -228,17 +238,19 @@ private theorem regularPart_zero (τ : ℂ) : regularPart τ 0 = 0 := by
       congrArg Neg.neg ((Equiv.neg ℤ).tsum_eq (fun n ↦ regularTerm τ n 0))
   linear_combination h / 2
 
-/-- The denominator `θ₁(πt|τ)` of the theta quotient. -/
+/-- The denominator $`\theta_1(\pi t|\tau)` of the theta quotient. -/
 private noncomputable def thetaDenominator (τ t : ℂ) : ℂ := jacobiThetaOne (π * t) τ
 
-/-- The numerator `θ₂(0|τ)θ₃(πt|τ)θ₄(πt|τ)` of the theta quotient. -/
+/-- The numerator $`\theta_2(0|\tau)\theta_3(\pi t|\tau)\theta_4(\pi t|\tau)` of the theta quotient.
+-/
 private noncomputable def thetaNumerator (τ t : ℂ) : ℂ :=
   jacobiThetaTwo 0 τ * jacobiThetaThree (π * t) τ * jacobiThetaFour (π * t) τ
 
 /-- The theta quotient. -/
 private noncomputable def quotient (τ t : ℂ) : ℂ := thetaNumerator τ t / thetaDenominator τ t
 
-/-- The difference of the cosecant series and the theta quotient, divided by `θ₁(πt|τ)`. -/
+/-- The difference of the cosecant series and the theta quotient, divided by
+$`\theta_1(\pi t|\tau)`. -/
 private noncomputable def comparison (τ t : ℂ) : ℂ :=
   (series τ t - quotient τ t) / thetaDenominator τ t
 
@@ -353,17 +365,20 @@ private theorem analyticAt_comparison {τ t : ℂ} (hτ : 0 < τ.im)
     ((analyticAt_thetaNumerator hτ t).div (analyticAt_thetaDenominator hτ t) ht)).div
       (analyticAt_thetaDenominator hτ t) ht
 
-/-- The slope of `sin(π·)` at `0`. -/
+/-- The slope of $`\sin(\pi\cdot)` at $`0`. -/
 private noncomputable def sineSlope : ℂ → ℂ := dslope (fun t ↦ sin (π * t)) 0
 
-/-- The slope of `θ₁(π·|τ)` at `0`. -/
+/-- The slope of $`\theta_1(\pi\cdot|\tau)` at $`0`. -/
 private noncomputable def thetaSlope (τ : ℂ) : ℂ → ℂ := dslope (thetaDenominator τ) 0
 
-/-- The even function `thetaSlope τ − thetaNumerator τ · sineSlope`, which vanishes at `0`. -/
+/-- The even function {lean}`thetaSlope τ - thetaNumerator τ * sineSlope`, which vanishes at $`0`.
+-/
 private noncomputable def slopeDiff (τ t : ℂ) : ℂ :=
   thetaSlope τ t - thetaNumerator τ t * sineSlope t
 
-/-- The function `R` with `comparison τ t = dslope R 0 t / thetaSlope τ t` near `0`. -/
+/-- The function $`R` with
+$`\operatorname{comparison}(\tau, t) = \operatorname{dslope}(R, 0, t) / \operatorname{thetaSlope}(\tau, t)`
+near $`0`. -/
 private noncomputable def germ (τ t : ℂ) : ℂ :=
   dslope (slopeDiff τ) 0 t / (sineSlope t * thetaSlope τ t) + regularPart τ t
 
@@ -483,7 +498,7 @@ private theorem meromorphicAt_and_order_comparison {τ : ℂ} (hτ : 0 < τ.im) 
   · have h := analyticAt_comparison hτ ht
     exact ⟨h.meromorphicAt, h.meromorphicOrderAt_nonneg⟩
 
-/-- The comparison function is elliptic for the periods `1` and `2τ`. -/
+/-- The comparison function is elliptic for the periods $`1` and $`2\tau`. -/
 private theorem isEllipticFunction_comparison {τ : ℂ} (hτ : 0 < τ.im) :
     ∃ L : PeriodPair, L.IsEllipticFunction (comparison τ) := by
   let z : UpperHalfPlane := ⟨2 * τ, by simpa using hτ⟩
@@ -523,7 +538,7 @@ private theorem series_zero (τ : ℂ) : series τ 0 = 0 := by
   by_cases hn : n = 0 <;> simp [regularTerm, term, hn]
 
 /-- The cosecant series sums to the theta quotient everywhere: at the lattice points both are
-`0`, the series because its terms cancel in pairs. -/
+$`0`, the series because its terms cancel in pairs. -/
 private theorem hasSum_term {τ : ℂ} (hτ : 0 < τ.im) (t : ℂ) :
     HasSum (fun n ↦ term τ n t) (quotient τ t) := by
   by_cases ht : thetaDenominator τ t = 0
@@ -566,9 +581,9 @@ end WatsonExpansion
 
 open WatsonExpansion
 
-/-- **Watson's expansion** (DLMF 20.8.1): for `0 < τ.im`, with `q = e^{iπτ}`,
-`θ₂(0|τ)θ₃(z|τ)θ₄(z|τ)/θ₂(z|τ) = 2 ∑_{n∈ℤ} (-1)ⁿ q^{n²} e^{2inz}/(q^{-n} e^{-iz} + qⁿ e^{iz})`.
-At the zeros of `θ₂(z|τ)` both sides are `0`. -/
+/-- *Watson's expansion* (DLMF 20.8.1): for {lean}`0 < τ.im`, with $`q = e^{i\pi\tau}`,
+$`\theta_2(0|\tau)\theta_3(z|\tau)\theta_4(z|\tau)/\theta_2(z|\tau) = 2 \sum_{n\in\mathbb{Z}} (-1)^n q^{n^2} e^{2inz}/(q^{-n} e^{-iz} + q^n e^{iz})`.
+At the zeros of $`\theta_2(z|\tau)` both sides are $`0`. -/
 theorem hasSum_watson {z τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ ↦ 2 * (-1) ^ n * cexp (π * I * τ * n ^ 2) * cexp (2 * I * n * z) /
         (cexp (-(π * I * τ * n)) * cexp (-(I * z)) + cexp (π * I * τ * n) * cexp (I * z)))

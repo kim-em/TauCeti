@@ -19,28 +19,36 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
 import TauCeti.RingTheory.Binomial
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's integral for the Gauss hypergeometric function
 
-Euler's integral (DLMF 15.6.1), normalized by `Γ(b) Γ(c - b)`, represents the
-regularized Gauss function when `0 < re b < re c`. We define this integral using
-principal complex powers and prove convergence for every `z` in the cut plane
-`{z | 1 - z ∈ Complex.slitPlane}`. The endpoint singularities are those of the
-Beta integral; the remaining power is continuous on the closed integration interval.
-For fixed `b`, `c` in that range the integral is jointly holomorphic in `(a, z)` on
-this cut plane, by the compact-parameter theorem `TauCeti.analyticAt_integral_smul`.
-When the first parameter is a nonpositive integer `-n`, expanding `(1 - z t) ^ n`
-termwise identifies `eulerIntegral (-n) b c z` with the terminating polynomial
-`regularizedGaussHGFun (-n) b c z` at every complex `z`, including points on `[1, ∞)`.
+Euler's integral (DLMF 15.6.1), normalized by $`\Gamma(b) \Gamma(c - b)`, represents the regularized
+Gauss function when $`0 < \operatorname{re} b < \operatorname{re} c`. We define this integral using
+principal complex powers and prove convergence for every $`z` in the cut plane
+{lean}`{z | 1 - z ∈ Complex.slitPlane}`. The endpoint singularities are those of the Beta integral;
+the remaining power is continuous on the closed integration interval. For fixed $`b`, $`c` in that
+range the integral is jointly holomorphic in $`(a, z)` on this cut plane, by the compact-parameter
+theorem {name}`TauCeti.analyticAt_integral_smul`. When the first parameter is a nonpositive integer
+$`-n`, expanding $`(1 - z t)^n` termwise identifies
+{forward_lean (ns := Complex)}`eulerIntegral (-n) b c z` with the terminating polynomial
+{forward_lean (ns := Complex)}`regularizedGaussHGFun (-n) b c z` at every complex $`z`, including
+points on $`[1, \infty)`.
 
-On the open unit disk `‖z‖ < 1`, expanding `(1 - z t) ^ (-a)` in its binomial series and
-integrating term by term against the Beta weight identifies `Complex.regularizedGaussHGFun a b c z`
-with `Complex.eulerIntegral a b c z` throughout `0 < b.re < c.re`. When `(a + b).re < c.re` as
-well, dominated convergence extends `eulerIntegral a b c` continuously to the closed unit disk and
-evaluates it at `z = 1` via Euler's Beta integral; contiguous parameter shifts then remove
-`0 < b.re < c.re`, yielding Gauss's summation theorem (DLMF 15.4.20) as a boundary limit along
-`Metric.ball 0 1` whenever `(a + b).re < c.re`.
+On the open unit disk $`\|z\| < 1`, expanding $`(1 - z t)^{-a}` in its binomial series and
+integrating term by term against the Beta weight identifies
+{forward_lean}`Complex.regularizedGaussHGFun a b c z` with
+{forward_lean}`Complex.eulerIntegral a b c z` throughout
+$`0 < \operatorname{re} b < \operatorname{re} c`. When
+$`\operatorname{re}(a + b) < \operatorname{re} c` as well, dominated convergence extends
+{forward_lean (ns := Complex)}`eulerIntegral a b c` continuously to the closed unit disk and
+evaluates it at $`z = 1` via Euler's Beta integral; contiguous parameter shifts then remove
+$`0 < \operatorname{re} b < \operatorname{re} c`, yielding Gauss's summation theorem (DLMF 15.4.20)
+as a boundary limit along {lean}`Metric.ball 0 1` whenever
+$`\operatorname{re}(a + b) < \operatorname{re} c`.
 
 The integral is defined at all parameters, but no representation of the Gauss
 function is asserted outside the convergence region. In particular, its normalized
@@ -48,24 +56,30 @@ value can vanish when a Gamma factor has a pole.
 
 ## Main results
 
-* `Complex.eulerIntegral` — Euler's normalized integral representation.
-* `Complex.analyticOnNhd_eulerIntegral` — joint holomorphy in `(a, z)` on
-  `{p | 1 - p.2 ∈ slitPlane}` when `0 < b.re < c.re`.
-* `Complex.eulerIntegral_neg_natCast` — Euler-integral representation of the regularized
-  terminating polynomial `regularizedGaussHGFun (-n) b c z` (regularized form of DLMF 15.2.4) at
-  every complex `z` when `0 < b.re < c.re`.
-* `Complex.hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow` — termwise integration of a series
-  in powers of `z t`, over any countable index type, against the normalized Beta weight; shared
-  with Kummer's integral and Euler's integral for Appell's `F₁`.
-* `Complex.regularizedGaussHGFun_eq_eulerIntegral` — `𝐅(a, b; c; z) = eulerIntegral a b c z` on
-  `‖z‖ < 1` when `0 < b.re < c.re` (DLMF 15.6.1).
-* `Complex.eulerIntegral_one` — `eulerIntegral a b c 1 = Γ(c - a - b) / (Γ(c - a) Γ(c - b))` when
-  `0 < b.re` and `(a + b).re < c.re`.
-* `Complex.continuousOn_eulerIntegral_closedBall` — continuity of `eulerIntegral a b c` on
-  `Metric.closedBall 0 1` when `0 < b.re < c.re` and `(a + b).re < c.re`.
-* `Complex.tendsto_regularizedGaussHGFun_nhdsWithin_ball_one` — Gauss's summation formula (DLMF
-  15.4.20) as the limit of `regularizedGaussHGFun a b c` at `1` within `Metric.ball 0 1` when
-  `(a + b).re < c.re`.
+* {forward}`Complex.eulerIntegral` — Euler's normalized integral representation.
+* {forward}`Complex.analyticOnNhd_eulerIntegral` — joint holomorphy in $`(a, z)` on
+  {lean}`{p : ℂ × ℂ | 1 - p.2 ∈ Complex.slitPlane}` when
+  $`0 < \operatorname{re} b < \operatorname{re} c`.
+* {forward}`Complex.eulerIntegral_neg_natCast` — Euler-integral representation of the regularized
+  terminating polynomial {forward_lean (ns := Complex)}`regularizedGaussHGFun (-n) b c z`
+  (regularized form of DLMF 15.2.4) at every complex $`z` when
+  $`0 < \operatorname{re} b < \operatorname{re} c`.
+* {forward}`Complex.hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow` — termwise integration of a
+  series in powers of $`z t`, over any countable index type, against the normalized Beta weight;
+  shared with Kummer's integral and Euler's integral for Appell's $`F_1`.
+* {forward}`Complex.regularizedGaussHGFun_eq_eulerIntegral` — $`\mathbf{F}(a, b; c; z)` =
+  {forward_lean (ns := Complex)}`eulerIntegral a b c z` on $`\|z\| < 1` when
+  $`0 < \operatorname{re} b < \operatorname{re} c` (DLMF 15.6.1).
+* {forward}`Complex.eulerIntegral_one` —
+  $`\operatorname{eulerIntegral}(a, b, c, 1) = \Gamma(c - a - b) / (\Gamma(c - a) \Gamma(c - b))`
+  when $`0 < \operatorname{re} b` and $`\operatorname{re}(a + b) < \operatorname{re} c`.
+* {forward}`Complex.continuousOn_eulerIntegral_closedBall` — continuity of
+  {forward_lean (ns := Complex)}`eulerIntegral a b c` on {lean}`Metric.closedBall 0 1` when
+  $`0 < \operatorname{re} b < \operatorname{re} c` and
+  $`\operatorname{re}(a + b) < \operatorname{re} c`.
+* {forward}`Complex.tendsto_regularizedGaussHGFun_nhdsWithin_ball_one` — Gauss's summation formula
+  (DLMF 15.4.20) as the limit of {forward_lean (ns := Complex)}`regularizedGaussHGFun a b c` at $`1`
+  within {lean}`Metric.ball 0 1` when $`\operatorname{re}(a + b) < \operatorname{re} c`.
 
 ## References
 
@@ -82,15 +96,15 @@ open scoped Topology
 
 namespace Complex
 
-/-- Euler's integral, normalized to represent the regularized Gauss function in
-its convergence region `0 < b.re < c.re`, with `1 - z ∈ Complex.slitPlane`.
+/-- Euler's integral, normalized to represent the regularized Gauss function in its convergence
+region $`0 < \operatorname{re} b < \operatorname{re} c`, with {lean}`1 - z ∈ Complex.slitPlane`.
 Outside that region this is only the totalized integral, not an analytic continuation. -/
 def eulerIntegral (a b c z : ℂ) : ℂ :=
   (Gamma b * Gamma (c - b))⁻¹ *
     ∫ t : ℝ in 0..1, (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) *
       (1 - z * t) ^ (-a)
 
-/-- The defining normalized integral representation of `eulerIntegral`, at all parameters. -/
+/-- The defining normalized integral representation of {name}`eulerIntegral`, at all parameters. -/
 theorem eulerIntegral_def (a b c z : ℂ) :
     eulerIntegral a b c z =
       (Gamma b * Gamma (c - b))⁻¹ *
@@ -105,7 +119,7 @@ theorem continuousOn_eulerKernel (a : ℂ) {z : ℂ} (hz : 1 - z ∈ slitPlane) 
   exact one_sub_mul_ofReal_mem_slitPlane hz ht
 
 /-- Euler's integrand is interval integrable throughout its classical parameter
-region, for every argument off the cut `[1, ∞)`. -/
+region, for every argument off the cut $`[1, \infty)`. -/
 theorem intervalIntegrable_eulerIntegrand (a : ℂ) {b c z : ℂ}
     (hb : 0 < b.re) (hcb : b.re < c.re) (hz : 1 - z ∈ slitPlane) :
     IntervalIntegrable (fun t : ℝ =>
@@ -114,8 +128,8 @@ theorem intervalIntegrable_eulerIntegrand (a : ℂ) {b c z : ℂ}
   exact (betaIntegral_convergent hb (by simpa using sub_pos.mpr hcb)).mul_continuousOn
     (by simpa only [uIcc_of_le zero_le_one] using continuousOn_eulerKernel a hz)
 
-/-- On the cut plane, restricting the Euler integrand to `[ρ, 1]` with `ρ > 0` removes the
-condition `0 < b.re`; only `b.re < c.re` is needed for the endpoint at one. -/
+/-- On the cut plane, restricting the Euler integrand to $`[\rho, 1]` with $`\rho > 0` removes the
+condition {lean}`0 < b.re`; only {lean}`b.re < c.re` is needed for the endpoint at one. -/
 theorem intervalIntegrable_eulerIntegrand_right (a : ℂ) {b c z : ℂ} (hbc : b.re < c.re)
     (hz : 1 - z ∈ slitPlane) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     IntervalIntegrable (fun t : ℝ =>
@@ -129,8 +143,8 @@ theorem intervalIntegrable_eulerIntegrand_right (a : ℂ) {b c z : ℂ} (hbc : b
     linarith
   · exact (continuousOn_eulerKernel a hz).mono hsub
 
-/-- For fixed `b` and `c` in the convergence region, the unnormalized Euler integral is
-jointly holomorphic in its first parameter and its argument, away from the cut `[1, ∞)`. -/
+/-- For fixed {lean}`b` and {lean}`c` in the convergence region, the unnormalized Euler integral is
+jointly holomorphic in its first parameter and its argument, away from the cut $`[1, \infty)`. -/
 private theorem analyticOnNhd_integral_eulerIntegrand {b c : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ =>
@@ -165,8 +179,8 @@ private theorem analyticOnNhd_integral_eulerIntegrand {b c : ℂ} (hb : 0 < b.re
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
   simp only [smul_eq_mul, φ, projIcc_of_mem zero_le_one (Ioc_subset_Icc_self ht)]
 
-/-- Euler's normalized integral is jointly holomorphic in `(a, z)` for fixed
-`0 < b.re < c.re`, on the principal cut plane in `z`. -/
+/-- Euler's normalized integral is jointly holomorphic in $`(a, z)` for fixed
+$`0 < \operatorname{re} b < \operatorname{re} c`, on the principal cut plane in $`z`. -/
 theorem analyticOnNhd_eulerIntegral {b c : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) :
     AnalyticOnNhd ℂ (fun p : ℂ × ℂ => eulerIntegral p.1 b c p.2)
@@ -189,8 +203,9 @@ theorem eulerIntegral_zero (a : ℂ) {b c : ℂ} (hb : 0 < b.re) (hcb : b.re < c
     eulerIntegral a b c 0 = (Gamma c)⁻¹ := by
   simpa [eulerIntegral_def] using eulerIntegral_zero_left hb hcb 0
 
-/-- The `n`-th power of `z t`, scaled by `d`, integrated against the Beta weight
-`t ^ (b - 1) (1 - t) ^ (c - b - 1)` and normalized by `Γ(b) Γ(c - b)`, is `d (b)ₙ zⁿ / Γ(c + n)`. -/
+/-- The {lean}`n`-th power of $`z t`, scaled by {lean}`d`, integrated against the Beta weight
+$`t^{b - 1} (1 - t)^{c - b - 1}` and normalized by $`\Gamma(b) \Gamma(c - b)`, is
+$`d (b)_n z^n / \Gamma(c + n)`. -/
 private theorem inv_Gamma_mul_integral_mul_pow {b c : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re)
     (d z : ℂ) (n : ℕ) :
     (Gamma b * Gamma (c - b))⁻¹ *
@@ -218,12 +233,15 @@ private theorem inv_Gamma_mul_integral_mul_pow {b c : ℂ} (hb : 0 < b.re) (hbc 
   rw [hint, betaIntegral_eq_Gamma_mul_div (b + n) (c - b) hbn_re hcb, hbnc, ← hpoch]
   field_simp [Gamma_ne_zero_of_re_pos hb, Gamma_ne_zero_of_re_pos hcb]
 
-/-- **Termwise integration against the Beta weight**: if `g t = ∑ᵢ dᵢ (z t) ^ kᵢ` for
-`t ∈ (0, 1]`, over a countable index type, with `∑ ‖dᵢ‖ ‖z‖ ^ kᵢ < ∞`, then for `0 < re b < re c`
-`(Γ(b) Γ(c - b))⁻¹ ∫₀¹ t ^ (b - 1) (1 - t) ^ (c - b - 1) g(t) dt = ∑ᵢ dᵢ (b)ₖᵢ z ^ kᵢ / Γ(c + kᵢ)`.
-A power series is the case `k = id` over `ℕ`; a double series in `z t` indexed by `ℕ × ℕ` with
-`k (m, n) = m + n` is another. The interchange of sum and integral is dominated convergence
-against `‖dᵢ‖ ‖z‖ ^ kᵢ` times the integrable Beta weight. -/
+/-- *Termwise integration against the Beta weight*: if $`g(t) = \sum_i d_i (z t)^{k_i}` for
+$`t \in (0, 1]`, over a countable index type, with $`\sum \|d_i\| \|z\|^{k_i} < \infty`, then for
+$`0 < \operatorname{re} b < \operatorname{re} c`
+$`(\Gamma(b) \Gamma(c - b))^{-1} \int_0^1 t^{b - 1} (1 - t)^{c - b - 1} g(t)\, dt = \sum_i d_i (b)_{k_i} z^{k_i} / \Gamma(c + k_i)`.
+A power series is the case $`k = \operatorname{id}` over $`\mathbb{N}`; a double series in $`z t`
+indexed by $`\mathbb{N} \times \mathbb{N}` with $`k(m, n) = m + n` is another. The interchange of
+sum and integral is dominated convergence against $`\|d_i\| \|z\|^{k_i}` times the integrable Beta
+weight.
+-/
 theorem hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow {b c z : ℂ} (hb : 0 < b.re)
     (hbc : b.re < c.re) {ι : Type*} [Countable ι] {k : ι → ℕ} {d : ι → ℂ} {g : ℝ → ℂ}
     (hd : Summable fun i => ‖d i‖ * ‖z‖ ^ k i)
@@ -261,9 +279,10 @@ theorem hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow {b c z : ℂ} (hb : 0 < 
   exact (hdct.mul_left (Gamma b * Gamma (c - b))⁻¹).congr_fun fun i =>
     (inv_Gamma_mul_integral_mul_pow hb hbc (d i) z (k i)).symm
 
-/-- When the first upper parameter is `-n` and `0 < b.re < c.re`, the normalized Euler integral
-`eulerIntegral (-n) b c z` equals the terminating series `regularizedGaussHGFun (-n) b c z` at
-every complex `z`, including points on `[1, ∞)` where the non-polynomial kernel has a cut. -/
+/-- When the first upper parameter is $`-n` and $`0 < \operatorname{re} b < \operatorname{re} c`,
+the normalized Euler integral {lean}`eulerIntegral (-n) b c z` equals the terminating series
+{lean}`regularizedGaussHGFun (-n) b c z` at every complex {lean}`z`, including points on
+$`[1, \infty)` where the non-polynomial kernel has a cut. -/
 theorem eulerIntegral_neg_natCast {b c : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re) (z : ℂ) (n : ℕ) :
     eulerIntegral (-n) b c z = regularizedGaussHGFun (-n) b c z := by
   have hcb : 0 < (c - b).re := by simpa using sub_pos.mpr hbc
@@ -289,8 +308,9 @@ theorem eulerIntegral_neg_natCast {b c : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re
     TauCeti.Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer]
   ring
 
-/-- **Euler's integral representation** (DLMF 15.6.1) on the open unit disk: when
-`0 < b.re < c.re` and `‖z‖ < 1`, `regularizedGaussHGFun a b c z` equals `eulerIntegral a b c z`. -/
+/-- *Euler's integral representation* (DLMF 15.6.1) on the open unit disk: when
+$`0 < \operatorname{re} b < \operatorname{re} c` and $`\|z\| < 1`,
+{lean}`regularizedGaussHGFun a b c z` equals {lean}`eulerIntegral a b c z`. -/
 theorem regularizedGaussHGFun_eq_eulerIntegral (a : ℂ) {b c z : ℂ}
     (hb : 0 < b.re) (hbc : b.re < c.re) (hz : ‖z‖ < 1) :
     regularizedGaussHGFun a b c z = eulerIntegral a b c z := by
@@ -308,8 +328,8 @@ theorem regularizedGaussHGFun_eq_eulerIntegral (a : ℂ) {b c z : ℂ}
     TauCeti.Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer]
   ring
 
-/-- At `z = 1`, Euler's normalized integral reduces to Euler's Beta integral when `0 < b.re` and
-`(a + b).re < c.re`. -/
+/-- At $`z = 1`, Euler's normalized integral reduces to Euler's Beta integral when {lean}`0 < b.re`
+and {lean}`(a + b).re < c.re`. -/
 theorem eulerIntegral_one {a b c : ℂ} (hb : 0 < b.re) (habc : (a + b).re < c.re) :
     eulerIntegral a b c 1 = Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b)) := by
   have hcab : 0 < (c - a - b).re := by
@@ -372,8 +392,8 @@ private theorem norm_eulerIntegrand_le (a b c : ℂ) {z : ℂ}
     _ = Real.exp (Real.pi * |a.im|) * (2 ^ (-a.re) * w₁ + w₁ * (1 - t) ^ (-a.re)) := by ring
     _ = Real.exp (Real.pi * |a.im|) * (2 ^ (-a.re) * w₁ + w₂) := by rw [hw₂_eq]
 
-/-- When `0 < b.re < c.re` and `(a + b).re < c.re`, `eulerIntegral a b c` is continuous on the
-closed unit disk `Metric.closedBall 0 1`. -/
+/-- When $`0 < \operatorname{re} b < \operatorname{re} c` and {lean}`(a + b).re < c.re`,
+{lean}`eulerIntegral a b c` is continuous on the closed unit disk {lean}`Metric.closedBall 0 1`. -/
 theorem continuousOn_eulerIntegral_closedBall {a b c : ℂ}
     (hb : 0 < b.re) (hbc : b.re < c.re) (habc : (a + b).re < c.re) :
     ContinuousOn (eulerIntegral a b c) (Metric.closedBall 0 1) := by
@@ -485,9 +505,10 @@ private theorem regularizedGaussHGFun_eq_mul_sub_mul_mul (a b c : ℂ) {z : ℂ}
   rw [hc2] at h₂
   linear_combination h₁ + (c - b) * h₂
 
-/-- **Gauss's summation theorem** as a limit on the open unit disk (DLMF 15.4.20): when
-`(a + b).re < c.re`, `regularizedGaussHGFun a b c z` tends to
-`Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))` as `z → 1` within `Metric.ball 0 1`. -/
+/-- *Gauss's summation theorem* as a limit on the open unit disk (DLMF 15.4.20): when
+{lean}`(a + b).re < c.re`, {forward_lean}`regularizedGaussHGFun a b c z` tends to
+{lean}`Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))` as $`z \to 1` within
+{lean}`Metric.ball 0 1`. -/
 theorem tendsto_regularizedGaussHGFun_nhdsWithin_ball_one {a b c : ℂ}
     (habc : (a + b).re < c.re) :
     Tendsto (regularizedGaussHGFun a b c) (𝓝[Metric.ball 0 1] 1)

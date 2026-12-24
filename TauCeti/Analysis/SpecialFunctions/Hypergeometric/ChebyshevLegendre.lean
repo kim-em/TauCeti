@@ -12,35 +12,38 @@ public import Mathlib.RingTheory.Polynomial.ShiftedLegendre
 import TauCeti.Algebra.Polynomial.HasseDeriv
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chebyshev and Legendre polynomials as terminating `₂F₁`
+# Chebyshev and Legendre polynomials as terminating $`{}_2F_1`
 
-For `n : ℕ` and every `x : ℂ` (DLMF 15.9.5–15.9.7):
+For $`n : \mathbb{N}` and every $`x : \mathbb{C}` (DLMF 15.9.5–15.9.7):
 
-* `Tₙ(x) = ₂F₁(−n, n; ½; (1 − x)/2)`;
-* `Uₙ(x) = (n + 1) ₂F₁(−n, n + 2; 3/2; (1 − x)/2)`;
-* `P*ₙ(y) = ₂F₁(−n, n + 1; 1; y)` for Mathlib's shifted Legendre polynomial `P*ₙ`, so that
-  `Pₙ(x) = P*ₙ((1 − x)/2) = ₂F₁(−n, n + 1; 1; (1 − x)/2)`.
+* $`T_n(x) = {}_2F_1(-n, n; \tfrac{1}{2}; (1 - x)/2)`;
+* $`U_n(x) = (n + 1)\, {}_2F_1(-n, n + 2; 3/2; (1 - x)/2)`;
+* $`P^*_n(y) = {}_2F_1(-n, n + 1; 1; y)` for Mathlib's shifted Legendre polynomial $`P^*_n`, so that
+  $`P_n(x) = P^*_n((1 - x)/2) = {}_2F_1(-n, n + 1; 1; (1 - x)/2)`.
 
-Here `T` and `U` are Mathlib's `Polynomial.Chebyshev.T` and `Polynomial.Chebyshev.U`, and `₂F₁`
-is Mathlib's `ordinaryHypergeometric`.
+Here $`T` and $`U` are Mathlib's {name}`Polynomial.Chebyshev.T` and {name}`Polynomial.Chebyshev.U`,
+and $`{}_2F_1` is Mathlib's {name}`ordinaryHypergeometric`.
 
 ## Main results
 
-* `TauCeti.chebyshevT_eq_ordinaryHypergeometric` (DLMF 15.9.5).
-* `TauCeti.chebyshevU_eq_ordinaryHypergeometric` (DLMF 15.9.6).
-* `TauCeti.shiftedLegendre_eval_eq_ordinaryHypergeometric` (DLMF 15.9.7).
+* {forward}`TauCeti.chebyshevT_eq_ordinaryHypergeometric` (DLMF 15.9.5).
+* {forward}`TauCeti.chebyshevU_eq_ordinaryHypergeometric` (DLMF 15.9.6).
+* {forward}`TauCeti.shiftedLegendre_eval_eq_ordinaryHypergeometric` (DLMF 15.9.7).
 
 ## Implementation notes
 
-Both sides are polynomials of degree at most `n` in `x`, compared coefficient by coefficient.
-For `T` and `U` the coefficients are those of the Taylor expansion at `x = 1`, which Mathlib's
-`Polynomial.Chebyshev.iterate_derivative_T_eval_one_eq_div` and
-`Polynomial.Chebyshev.iterate_derivative_U_eval_one_eq_div` compute. For the shifted Legendre
-polynomial they are given by `Polynomial.coeff_shiftedLegendre`. The Taylor formula is
-`Polynomial.eval_eq_sum_range_iterate_derivative_eval`, and the terminating series is
-`TauCeti.ordinaryHypergeometric_neg_nat_eq_sum`.
+Both sides are polynomials of degree at most $`n` in $`x`, compared coefficient by coefficient.
+For $`T` and $`U` the coefficients are those of the Taylor expansion at $`x = 1`, which Mathlib's
+{name}`Polynomial.Chebyshev.iterate_derivative_T_eval_one_eq_div` and
+{name}`Polynomial.Chebyshev.iterate_derivative_U_eval_one_eq_div` compute. For the shifted Legendre
+polynomial they are given by {name}`Polynomial.coeff_shiftedLegendre`. The Taylor formula is
+{name}`Polynomial.eval_eq_sum_range_iterate_derivative_eval`, and the terminating series is
+{name}`TauCeti.ordinaryHypergeometric_neg_nat_eq_sum`.
 -/
 
 public section
@@ -51,11 +54,11 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- A terminating `₂F₁(−n, a; b/2; (1 − x)/2)` as a polynomial in `x − 1`: if
-`(−n)ₖ (a)ₖ = (−1)ᵏ Dₖ` for every `k`, then
-`₂F₁(−n, a; b/2; (1 − x)/2) = ∑_{k ≤ n} Dₖ / ∏_{l<k} (2l + b) / k! (x − 1)ᵏ`. Where some `2l + b`
-vanishes, both sides of the `k`-th term take the junk value `0`. This is the common form of
-15.9.5 and 15.9.6. -/
+/-- A terminating $`{}_2F_1(-n, a; b/2; (1 - x)/2)` as a polynomial in $`x - 1`: if
+$`(-n)_k (a)_k = (-1)^k D_k` for every $`k`, then
+$`{}_2F_1(-n, a; b/2; (1 - x)/2) = \sum_{k \le n} D_k / \prod_{l<k} (2l + b) / k!\, (x - 1)^k`.
+Where some $`2l + b` vanishes, both sides of the $`k`-th term take the junk value $`0`. This is the
+common form of 15.9.5 and 15.9.6. -/
 private theorem ordinaryHypergeometric_neg_nat_div_two_eq_sum (n : ℕ) (a b x : ℂ) {D : ℕ → ℂ}
     (hD : ∀ k, (ascPochhammer ℂ k).eval (-n : ℂ) * (ascPochhammer ℂ k).eval a = (-1) ^ k * D k) :
     ₂F₁ (-n : ℂ) a (b / 2) ((1 - x) / 2) =
@@ -79,7 +82,8 @@ private theorem ordinaryHypergeometric_neg_nat_div_two_eq_sum (n : ℕ) (a b x :
           field_simp
       _ = _ := by rw [hsign, one_mul]
 
-/-- **DLMF 15.9.5.** `Tₙ(x) = ₂F₁(−n, n; ½; (1 − x)/2)` for `n : ℕ` and every `x : ℂ`. -/
+/-- *DLMF 15.9.5.* $`T_n(x) = {}_2F_1(-n, n; \tfrac{1}{2}; (1 - x)/2)` for $`n : \mathbb{N}` and
+every $`x : \mathbb{C}`. -/
 theorem chebyshevT_eq_ordinaryHypergeometric (n : ℕ) (x : ℂ) :
     (Polynomial.Chebyshev.T ℂ (n : ℤ)).eval x = ₂F₁ (-n : ℂ) n (1 / 2) ((1 - x) / 2) := by
   rw [ordinaryHypergeometric_neg_nat_div_two_eq_sum n n 1 x
@@ -91,8 +95,8 @@ theorem chebyshevT_eq_ordinaryHypergeometric (n : ℕ) (x : ℂ) :
   push_cast
   ring
 
-/-- **DLMF 15.9.6.** `Uₙ(x) = (n + 1) ₂F₁(−n, n + 2; 3/2; (1 − x)/2)` for `n : ℕ` and every
-`x : ℂ`. -/
+/-- *DLMF 15.9.6.* $`U_n(x) = (n + 1)\, {}_2F_1(-n, n + 2; 3/2; (1 - x)/2)` for $`n : \mathbb{N}`
+and every $`x : \mathbb{C}`. -/
 theorem chebyshevU_eq_ordinaryHypergeometric (n : ℕ) (x : ℂ) :
     (Polynomial.Chebyshev.U ℂ (n : ℤ)).eval x =
       (n + 1) * ₂F₁ (-n : ℂ) (n + 2) (3 / 2) ((1 - x) / 2) := by
@@ -105,9 +109,9 @@ theorem chebyshevU_eq_ordinaryHypergeometric (n : ℕ) (x : ℂ) :
   push_cast
   ring
 
-/-- **DLMF 15.9.7.** Mathlib's shifted Legendre polynomial is the terminating Gauss series,
-`P*ₙ(y) = ₂F₁(−n, n + 1; 1; y)` for `n : ℕ` and every `y : ℂ`, with no further sign. At
-`y = (1 − x)/2` both sides are the Legendre polynomial `Pₙ(x)`. -/
+/-- *DLMF 15.9.7.* Mathlib's shifted Legendre polynomial is the terminating Gauss series,
+$`P^*_n(y) = {}_2F_1(-n, n + 1; 1; y)` for $`n : \mathbb{N}` and every $`y : \mathbb{C}`, with no
+further sign. At $`y = (1 - x)/2` both sides are the Legendre polynomial $`P_n(x)`. -/
 theorem shiftedLegendre_eval_eq_ordinaryHypergeometric (n : ℕ) (y : ℂ) :
     ((Polynomial.shiftedLegendre n).map (Int.castRingHom ℂ)).eval y =
       ₂F₁ (-n : ℂ) (n + 1) 1 y := by

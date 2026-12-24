@@ -12,34 +12,43 @@ public import TauCeti.MeasureTheory.Integral.Gamma
 import Mathlib.MeasureTheory.Integral.Gamma
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Data.Nat.Factorial.DoubleFactorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian moments
 
-For a Gaussian kernel `exp (-b * x ^ 2)` on `(0, ∞)`, this file records the exact integrability
-criterion and closed-form evaluations of the monomial moments
-`∫ x in Ioi 0, x ^ k * exp (-b * x ^ 2)` for `k : ℕ`, specializing Mathlib's
-`integral_rpow_mul_exp_neg_mul_rpow` to natural powers and simplifying even and odd orders to
-elementary factorial expressions. Folding the real line onto `(0, ∞)` doubles the even moments,
-which gives the even moments over the whole line.
+For a Gaussian kernel $`\exp (-b \cdot x^2)` on $`(0, \infty)`, this file records the exact
+integrability criterion and closed-form evaluations of the monomial moments
+{forward_lean (ns := TauCeti)}`∫ x in Set.Ioi (0 : ℝ), x ^ k * Real.exp (-b * x ^ 2)` for
+$`k : \mathbb{N}`, specializing Mathlib's {name}`integral_rpow_mul_exp_neg_mul_rpow` to natural
+powers and simplifying even and odd orders to elementary factorial expressions. Folding the real
+line onto $`(0, \infty)` doubles the even moments, which gives the even moments over the whole line.
 The whole-line absolute real-power moments are also characterized and evaluated.
 
 ## Main results
 
-* `TauCeti.integrableOn_Ioi_pow_mul_exp_neg_mul_sq_iff`: `x ↦ x ^ k * exp (-b * x ^ 2)` is
-  integrable on `(0, ∞)` if and only if `0 < b`.
-* `TauCeti.integral_Ioi_pow_mul_exp_neg_mul_sq`: general evaluation
-  `∫ x in Ioi 0, x ^ k * exp (-b * x ^ 2) = Γ((k + 1) / 2) / (2 * b ^ ((k + 1) / 2))` for `0 < b`.
-* `TauCeti.integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq`: even-order half-line Gaussian moment
-  `∫ x in Ioi 0, x ^ (2 * m) * exp (-b * x ^ 2)` equals
-  `(2 * m)! * √(π / b) / (2 ^ (2 * m + 1) * m! * b ^ m)`, valid for all `b : ℝ`.
-* `TauCeti.integral_Ioi_pow_two_mul_add_one_mul_exp_neg_mul_sq`: odd-order half-line Gaussian
-  moment `∫ x in Ioi 0, x ^ (2 * m + 1) * exp (-b * x ^ 2) = m! / (2 * b ^ (m + 1))` for `0 < b`.
-* `TauCeti.integral_pow_two_mul_mul_exp_neg_mul_sq`: even-order Gaussian moment over the whole
-  line, `∫ x ^ (2 * m) * exp (-b * x ^ 2) dx = (2 * m)! * √(π / b) / (2 ^ (2 * m) * m! * b ^ m)`,
-  valid for all `b : ℝ`.
-* `TauCeti.integral_pow_two_mul_mul_exp_neg_sq_div_two`: the even moments of the standard
-  Gaussian weight, `∫ x ^ (2 * m) * exp (-x ^ 2 / 2) dx = √(2π) (2m - 1)‼`.
+* {forward}`TauCeti.integrableOn_Ioi_pow_mul_exp_neg_mul_sq_iff`:
+  $`x \mapsto x^k \cdot \exp (-b \cdot x^2)` is integrable on $`(0, \infty)` if and only if
+  $`0 < b`.
+* {forward}`TauCeti.integral_Ioi_pow_mul_exp_neg_mul_sq`: general evaluation
+  $`\int_{x \in (0, \infty)} x^k \cdot \exp(-b \cdot x^2) = \Gamma((k + 1) / 2) / (2 \cdot b^{(k + 1) / 2})`
+  for $`0 < b`.
+* {forward}`TauCeti.integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq`: even-order half-line Gaussian
+  moment $`\int_{x \in (0, \infty)} x^{2 \cdot m} \cdot \exp(-b \cdot x^2)` equals
+  $`(2 \cdot m)! \cdot \sqrt{\pi / b} / (2^{2 \cdot m + 1} \cdot m! \cdot b^m)`, valid for all
+  $`b : \mathbb{R}`.
+* {forward}`TauCeti.integral_Ioi_pow_two_mul_add_one_mul_exp_neg_mul_sq`: odd-order half-line
+  Gaussian moment
+  $`\int_{x \in (0, \infty)} x^{2 \cdot m + 1} \cdot \exp(-b \cdot x^2) = m! / (2 \cdot b^{m + 1})`
+  for $`0 < b`.
+* {forward}`TauCeti.integral_pow_two_mul_mul_exp_neg_mul_sq`: even-order Gaussian moment over the
+  whole line,
+  $`\int x^{2 \cdot m} \cdot \exp(-b \cdot x^2) \, dx = (2 \cdot m)! \cdot \sqrt{\pi / b} / (2^{2 \cdot m} \cdot m! \cdot b^m)`,
+  valid for all $`b : \mathbb{R}`.
+* {forward}`TauCeti.integral_pow_two_mul_mul_exp_neg_sq_div_two`: the even moments of the standard
+  Gaussian weight, $`\int x^{2 \cdot m} \cdot \exp(-x^2 / 2) \, dx = \sqrt{2\pi} \, (2m - 1)!!`.
 -/
 
 public section
@@ -51,13 +60,13 @@ open scoped ENNReal Nat
 
 namespace TauCeti
 
-/-- The scaled Gaussian Gamma integrand is integrable exactly when `-1 < q` and `0 < b`. -/
+/-- The scaled Gaussian Gamma integrand is integrable exactly when $`-1 < q` and $`0 < b`. -/
 theorem integrable_abs_rpow_mul_exp_neg_mul_sq_iff {q b : ℝ} :
     Integrable (fun x : ℝ => |x| ^ q * Real.exp (-b * x ^ 2)) ↔ -1 < q ∧ 0 < b := by
   simpa only [Real.rpow_two, sq_abs] using
     (integrable_abs_rpow_mul_exp_neg_mul_abs_rpow_iff (p := 2) (q := q) (b := b) two_pos)
 
-/-- The two-sided Gamma integral with a scaled Gaussian exponential, when `-1 < q` and `0 < b`. -/
+/-- The two-sided Gamma integral with a scaled Gaussian exponential, when $`-1 < q` and $`0 < b`. -/
 theorem integral_abs_rpow_mul_exp_neg_mul_sq {q b : ℝ} (hq : -1 < q) (hb : 0 < b) :
     ∫ x : ℝ, |x| ^ q * Real.exp (-b * x ^ 2) =
       b ^ (-(q + 1) / 2) * Real.Gamma ((q + 1) / 2) := by
@@ -65,8 +74,8 @@ theorem integral_abs_rpow_mul_exp_neg_mul_sq {q b : ℝ} (hq : -1 < q) (hb : 0 <
   simpa only [Real.rpow_two, sq_abs, div_self (by norm_num : (2 : ℝ) ≠ 0),
     one_mul] using h
 
-/-- The monomial Gaussian weight `x ↦ x ^ k * exp (-b * x ^ 2)` is integrable on `(0, ∞)` if and
-only if `0 < b`. -/
+/-- The monomial Gaussian weight $`x \mapsto x^k \cdot \exp (-b \cdot x^2)` is integrable on
+$`(0, \infty)` if and only if $`0 < b`. -/
 theorem integrableOn_Ioi_pow_mul_exp_neg_mul_sq_iff {b : ℝ} (k : ℕ) :
     IntegrableOn (fun x : ℝ => x ^ k * Real.exp (-b * x ^ 2)) (Ioi 0) ↔ 0 < b := by
   refine ⟨fun h => ?_, fun hb => ?_⟩
@@ -92,11 +101,12 @@ theorem integrableOn_Ioi_pow_mul_exp_neg_mul_sq_iff {b : ℝ} (k : ℕ) :
       (by linarith [Nat.cast_nonneg (α := ℝ) k] : (-1 : ℝ) < k)).congr_fun
       (fun x _ => by dsimp only; rw [Real.rpow_natCast]) measurableSet_Ioi
 
-/-- Half-line monomial Gaussian moment in terms of `Real.Gamma`: for `0 < b` and `k : ℕ`,
-`∫ x in Ioi 0, x ^ k * exp (-b * x ^ 2) = Γ((k + 1) / 2) / (2 * b ^ ((k + 1) / 2))`.
-For `b < 0` and odd `k`, equality fails because the Bochner integral vanishes by
-`MeasureTheory.integral_undef` while the right-hand side is nonzero (at `b = 0`, equality holds
-only by `div_zero`). -/
+/-- Half-line monomial Gaussian moment in terms of {name}`Real.Gamma`: for $`0 < b` and
+$`k : \mathbb{N}`,
+$`\int_{x \in (0, \infty)} x^k \cdot \exp(-b \cdot x^2) = \Gamma((k + 1) / 2) / (2 \cdot b^{(k + 1) / 2})`.
+For $`b < 0` and odd {lean}`k`, equality fails because the Bochner integral vanishes by
+{name}`MeasureTheory.integral_undef` while the right-hand side is nonzero (at $`b = 0`, equality
+holds only by {name}`div_zero`). -/
 theorem integral_Ioi_pow_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) (k : ℕ) :
     ∫ x in Ioi (0 : ℝ), x ^ k * Real.exp (-b * x ^ 2) =
       Real.Gamma (((k : ℝ) + 1) / 2) / (2 * b ^ (((k : ℝ) + 1) / 2)) := by
@@ -108,11 +118,10 @@ theorem integral_Ioi_pow_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) (k : ℕ) :
     neg_div, Real.rpow_neg hb.le]
   ring
 
-/-- Even-order half-line Gaussian moment in closed factorial form: for every `b : ℝ` and `m : ℕ`,
-`∫ x in Ioi 0, x ^ (2 * m) * exp (-b * x ^ 2)` equals
-`(2 * m)! * √(π / b) / (2 ^ (2 * m + 1) * m! * b ^ m)`.
-For `b ≤ 0`, both sides vanish by `MeasureTheory.integral_undef` and
-`Real.sqrt_eq_zero_of_nonpos`. -/
+/-- Even-order half-line Gaussian moment in closed factorial form: for every $`b : \mathbb{R}` and
+$`m : \mathbb{N}`, $`\int_{x \in (0, \infty)} x^{2 \cdot m} \cdot \exp(-b \cdot x^2)` equals
+$`(2 \cdot m)! \cdot \sqrt{\pi / b} / (2^{2 \cdot m + 1} \cdot m! \cdot b^m)`. For $`b \le 0`, both
+sides vanish by {name}`MeasureTheory.integral_undef` and {name}`Real.sqrt_eq_zero_of_nonpos`. -/
 theorem integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq (b : ℝ) (m : ℕ) :
     ∫ x in Ioi (0 : ℝ), x ^ (2 * m) * Real.exp (-b * x ^ 2) =
       ((2 * m)! : ℝ) * Real.sqrt (Real.pi / b) / (2 ^ (2 * m + 1) * (m ! : ℝ) * b ^ m) := by
@@ -130,11 +139,12 @@ theorem integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq (b : ℝ) (m : ℕ) :
     have hsqrt : Real.sqrt b ≠ 0 := (Real.sqrt_pos.mpr hb).ne'
     field_simp [hfact, hsqrt, pow_ne_zero m hb.ne']
 
-/-- Odd-order half-line Gaussian moment in closed factorial form: for `0 < b` and `m : ℕ`,
-`∫ x in Ioi 0, x ^ (2 * m + 1) * exp (-b * x ^ 2) = m! / (2 * b ^ (m + 1))`.
-For `b < 0`, equality fails because the Bochner integral vanishes by
-`MeasureTheory.integral_undef` while the right-hand side is nonzero (at `b = 0`, equality holds
-only by `div_zero`). -/
+/-- Odd-order half-line Gaussian moment in closed factorial form: for $`0 < b` and
+$`m : \mathbb{N}`,
+$`\int_{x \in (0, \infty)} x^{2 \cdot m + 1} \cdot \exp(-b \cdot x^2) = m! / (2 \cdot b^{m + 1})`.
+For $`b < 0`, equality fails because the Bochner integral vanishes by
+{name}`MeasureTheory.integral_undef` while the right-hand side is nonzero (at $`b = 0`, equality
+holds only by {name}`div_zero`). -/
 theorem integral_Ioi_pow_two_mul_add_one_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) (m : ℕ) :
     ∫ x in Ioi (0 : ℝ), x ^ (2 * m + 1) * Real.exp (-b * x ^ 2) =
       (m ! : ℝ) / (2 * b ^ (m + 1)) := by
@@ -142,11 +152,12 @@ theorem integral_Ioi_pow_two_mul_add_one_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < 
   have harg : (((2 * m + 1 : ℕ) : ℝ) + 1) / 2 = (m : ℝ) + 1 := by push_cast; ring
   rw [harg, Real.Gamma_nat_eq_factorial, ← Nat.cast_add_one, Real.rpow_natCast]
 
-/-- Even-order Gaussian moment over the whole real line: for every `b : ℝ` and `m : ℕ`,
-`∫ x ^ (2 * m) * exp (-b * x ^ 2) dx = (2 * m)! * √(π / b) / (2 ^ (2 * m) * m! * b ^ m)`, twice
-the half-line moment `TauCeti.integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq`.
-For `b ≤ 0`, both sides vanish by `MeasureTheory.integral_undef` and
-`Real.sqrt_eq_zero_of_nonpos`. -/
+/-- Even-order Gaussian moment over the whole real line: for every $`b : \mathbb{R}` and
+$`m : \mathbb{N}`,
+$`\int x^{2 \cdot m} \cdot \exp(-b \cdot x^2) \, dx = (2 \cdot m)! \cdot \sqrt{\pi / b} / (2^{2 \cdot m} \cdot m! \cdot b^m)`,
+twice the half-line moment {name}`TauCeti.integral_Ioi_pow_two_mul_mul_exp_neg_mul_sq`. For
+$`b \le 0`, both sides vanish by {name}`MeasureTheory.integral_undef` and
+{name}`Real.sqrt_eq_zero_of_nonpos`. -/
 theorem integral_pow_two_mul_mul_exp_neg_mul_sq (b : ℝ) (m : ℕ) :
     ∫ x : ℝ, x ^ (2 * m) * Real.exp (-b * x ^ 2) =
       ((2 * m)! : ℝ) * Real.sqrt (Real.pi / b) / (2 ^ (2 * m) * (m ! : ℝ) * b ^ m) := by
@@ -156,8 +167,8 @@ theorem integral_pow_two_mul_mul_exp_neg_mul_sq (b : ℝ) (m : ℕ) :
   ring
 
 /-- The even moments of the standard Gaussian weight:
-`∫ x ^ (2 * m) * exp (-x ^ 2 / 2) dx = √(2π) (2m - 1)‼`, so that `(2m - 1)‼` is the `2m`-th moment
-of the standard normal law. -/
+$`\int x^{2 \cdot m} \cdot \exp(-x^2 / 2) \, dx = \sqrt{2\pi} \, (2m - 1)!!`, so that $`(2m - 1)!!`
+is the $`2m`-th moment of the standard normal law. -/
 theorem integral_pow_two_mul_mul_exp_neg_sq_div_two (m : ℕ) :
     ∫ x : ℝ, x ^ (2 * m) * Real.exp (-x ^ 2 / 2) =
       Real.sqrt (2 * Real.pi) * ((2 * m - 1)‼ : ℝ) := by

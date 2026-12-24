@@ -19,74 +19,82 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral and the moments of the Japanese bracket
 
-Mathlib proves that `x ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)` is integrable on a finite-dimensional real
-normed space `V` of dimension `d` as soon as `d < r`
-(`integrable_rpow_neg_one_add_norm_sq`). When `V` is moreover a real inner product space, this
-file computes the integral against its canonical Lebesgue measure `volume`:
+Mathlib proves that $`x \mapsto (1 + \|x\|^2)^{-r / 2}` is integrable on a finite-dimensional real
+normed space $`V` of dimension $`d` as soon as $`d < r`
+({name}`integrable_rpow_neg_one_add_norm_sq`). When $`V` is moreover a real inner product space,
+this file computes the integral against its canonical Lebesgue measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`:
 
-`∫ x : V, (1 + ‖x‖ ^ 2) ^ (-r / 2) = π ^ (d / 2) Γ((r - d) / 2) / Γ(r / 2)`.
+$`\int_{V} (1 + \|x\|^2)^{-r / 2} \, dx = \pi^{d / 2} \Gamma((r - d) / 2) / \Gamma(r / 2)`.
 
-Integrating in polar coordinates and substituting `u = ‖x‖ ^ 2` turns the integral into Euler's
-second beta integral `∫₀^∞ u ^ (a - 1) (1 + u) ^ (-(a + b)) du = Β(a, b)` with `a = d / 2` and
-`b = (r - d) / 2` (`TauCeti.integral_rpow_mul_one_add_rpow`, in the radial form
-`TauCeti.integral_rpow_mul_one_add_sq_rpow`). For `r = d + 1` this is the
-normalization of the multivariate Cauchy distribution and of the Poisson kernel of a half-space.
+Integrating in polar coordinates and substituting $`u = \|x\|^2` turns the integral into Euler's
+second beta integral $`\int_0^\infty u^{a - 1} (1 + u)^{-(a + b)} \, du = \mathrm{B}(a, b)` with
+$`a = d / 2` and $`b = (r - d) / 2` ({name}`TauCeti.integral_rpow_mul_one_add_rpow`, in the radial
+form {name}`TauCeti.integral_rpow_mul_one_add_sq_rpow`). For $`r = d + 1` this is the normalization
+of the multivariate Cauchy distribution and of the Poisson kernel of a half-space.
 
-More generally, for every additive Haar measure `μ` and every real `p ≥ 0` with `d + p < r`, the
-radial moment `∫ x, ‖x‖ ^ p (1 + ‖x‖ ^ 2) ^ (-r / 2) ∂μ` is the beta integral
-`d μ(B(0, 1)) Β((d + p) / 2, (r - d - p) / 2) / 2`. The condition `d + p < r` records the decay
-needed at infinity, and `p ≥ 0` excludes a singularity at the origin. The value of the integral
-above is the case `p = 0`. These formulas are useful for rescaled Euclidean profiles, including
-the moments of the Yamabe bubbles.
+More generally, for every additive Haar measure $`\mu` and every real $`p \ge 0` with $`d + p < r`,
+the radial moment $`\int \|x\|^p (1 + \|x\|^2)^{-r / 2} \, d\mu(x)` is the beta integral
+$`d \mu(B(0, 1)) \mathrm{B}((d + p) / 2, (r - d - p) / 2) / 2`. The condition $`d + p < r` records
+the decay needed at infinity, and $`p \ge 0` excludes a singularity at the origin. The value of the
+integral above is the case $`p = 0`. These formulas are useful for rescaled Euclidean profiles,
+including the moments of the Yamabe bubbles.
 
-At the endpoint `p + d = r` the radial moment diverges logarithmically when `d > 0`. For the
-rescaled profile `y ↦ 2 t / (t² + ‖y - b‖²)` raised to a natural power `m` with `p + d = 2 m`, the
-file computes the moment truncated to a ball `B(b, R)` exactly, as an explicit logarithm minus a
-partial logarithmic series, and bounds its distance to the logarithm by a harmonic number.
+At the endpoint $`p + d = r` the radial moment diverges logarithmically when $`d > 0`. For the
+rescaled profile $`y \mapsto 2 t / (t^2 + \|y - b\|^2)` raised to a natural power $`m` with
+$`p + d = 2 m`, the file computes the moment truncated to a ball $`B(b, R)` exactly, as an explicit
+logarithm minus a partial logarithmic series, and bounds its distance to the logarithm by a harmonic
+number.
 
 ## Main declarations
 
-* `TauCeti.integrable_rpow_neg_sq_add_norm_sq`: the rescaled bracket
-  `x ↦ (c ^ 2 + ‖x‖ ^ 2) ^ (-r / 2)`, `c ≠ 0`, is integrable for every additive Haar measure.
-* `TauCeti.integrable_one_add_norm_sq_rpow_sub`: the weight `x ↦ (1 + ‖x‖ ^ 2) ^ ((m - N) / 2)`
-  is integrable when `m + d < N`, for every additive Haar measure.
-* `TauCeti.integrable_add_norm_rpow_neg`, `TauCeti.integral_add_norm_rpow_neg`: integrability
-  and rescaling of the shifted power `x ↦ (T + ‖x‖) ^ (-q)`, for every additive Haar measure.
-* `TauCeti.norm_integral_le_max_mul_rpow_sub_mul_integral`: on a space of dimension `d < q`, an
-  integral whose integrand is bounded by `T ^ (-q)` where `c ‖x‖ ≤ T` and by `‖x‖ ^ (-q)`
-  elsewhere is `O(T ^ (d - q))`.
-* `TauCeti.not_integrableOn_rpow_neg_one_add_norm_sq`: for `r ≤ d` the bracket
-  `x ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)` is not integrable over any open cone containing a nonzero vector.
-* `TauCeti.integrable_rpow_neg_one_add_norm_sq_iff`: on a nontrivial space the bracket
-  `x ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)` is integrable exactly when `d < r`.
-* `TauCeti.memLp_two_one_add_norm_rpow_neg`: the power `x ↦ (1 + ‖x‖) ^ (-r)` is square
-  integrable for `d < 2 r`, for every additive Haar measure.
-* `TauCeti.integrable_one_add_norm_sq_rpow_neg_succ_div_two`: on `ℝⁿ` the weight
-  `x ↦ (1 + ‖x‖ ^ 2) ^ (-(n + 1) / 2)` is integrable.
-* `TauCeti.integrable_one_add_mul_norm_pow_mul_rpow_neg_one_add_norm_sq`: the weight
-  `(1 + c ‖x‖) ^ i` times `(1 + ‖x‖ ^ 2) ^ (-r / 2)` is integrable when `dim V + i < r`.
-* `TauCeti.integrable_one_add_norm_rpow_neg_add_one`: the weight `(1 + ‖x‖) ^ (-(n + 1))` is
-  integrable on `ℝⁿ`.
-* `TauCeti.integrable_norm_rpow_mul_rpow_neg_one_add_norm_sq`,
-  `TauCeti.integral_norm_rpow_mul_rpow_neg_one_add_norm_sq`: integrability and value of the
+* {forward}`TauCeti.integrable_rpow_neg_sq_add_norm_sq`: the rescaled bracket
+  $`x \mapsto (c^2 + \|x\|^2)^{-r / 2}`, $`c \ne 0`, is integrable for every additive Haar measure.
+* {forward}`TauCeti.integrable_one_add_norm_sq_rpow_sub`: the weight
+  $`x \mapsto (1 + \|x\|^2)^{(m - N) / 2}` is integrable when $`m + d < N`, for every additive Haar
+  measure.
+* {forward}`TauCeti.integrable_add_norm_rpow_neg`, {forward}`TauCeti.integral_add_norm_rpow_neg`:
+  integrability and rescaling of the shifted power $`x \mapsto (T + \|x\|)^{-q}`, for every additive
+  Haar measure.
+* {forward}`TauCeti.norm_integral_le_max_mul_rpow_sub_mul_integral`: on a space of dimension
+  $`d < q`, an integral whose integrand is bounded by $`T^{-q}` where $`c \|x\| \le T` and by
+  $`\|x\|^{-q}` elsewhere is $`O(T^{d - q})`.
+* {forward}`TauCeti.not_integrableOn_rpow_neg_one_add_norm_sq`: for $`r \le d` the bracket
+  $`x \mapsto (1 + \|x\|^2)^{-r / 2}` is not integrable over any open cone containing a nonzero
+  vector.
+* {forward}`TauCeti.integrable_rpow_neg_one_add_norm_sq_iff`: on a nontrivial space the bracket
+  $`x \mapsto (1 + \|x\|^2)^{-r / 2}` is integrable exactly when $`d < r`.
+* {forward}`TauCeti.memLp_two_one_add_norm_rpow_neg`: the power $`x \mapsto (1 + \|x\|)^{-r}` is
+  square integrable for $`d < 2 r`, for every additive Haar measure.
+* {forward}`TauCeti.integrable_one_add_norm_sq_rpow_neg_succ_div_two`: on $`\mathbb{R}^n` the weight
+  $`x \mapsto (1 + \|x\|^2)^{-(n + 1) / 2}` is integrable.
+* {forward}`TauCeti.integrable_one_add_mul_norm_pow_mul_rpow_neg_one_add_norm_sq`: the weight
+  $`(1 + c \|x\|)^i` times $`(1 + \|x\|^2)^{-r / 2}` is integrable when $`\dim V + i < r`.
+* {forward}`TauCeti.integrable_one_add_norm_rpow_neg_add_one`: the weight $`(1 + \|x\|)^{-(n + 1)}`
+  is integrable on $`\mathbb{R}^n`.
+* {forward}`TauCeti.integrable_norm_rpow_mul_rpow_neg_one_add_norm_sq`,
+  {forward}`TauCeti.integral_norm_rpow_mul_rpow_neg_one_add_norm_sq`: integrability and value of the
   radial moments of the Japanese bracket, for every additive Haar measure.
-* `TauCeti.integrableOn_pow_mul_div_sq_add_sq_pow`,
-  `TauCeti.integrableOn_pow_mul_div_one_add_sq_pow`: integrability on `(0, ∞)` of the radial
+* {forward}`TauCeti.integrableOn_pow_mul_div_sq_add_sq_pow`,
+  {forward}`TauCeti.integrableOn_pow_mul_div_one_add_sq_pow`: integrability on $`(0, \infty)` of the
+  radial moments of the rescaled bracket.
+* {forward}`TauCeti.sub_two_mul_integral_radial`,
+  {forward}`TauCeti.sub_two_mul_integral_pow_mul_div_sq_add_sq_pow`: an identity between two radial
   moments of the rescaled bracket.
-* `TauCeti.sub_two_mul_integral_radial`,
-  `TauCeti.sub_two_mul_integral_pow_mul_div_sq_add_sq_pow`: an identity between two radial
-  moments of the rescaled bracket.
-* `TauCeti.integral_pow_mul_div_add_sq_pow`: the radial integral of the truncated logarithmic
-  moments.
-* `TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow`,
-  `TauCeti.abs_setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow_sub_mul_log_le`: the
-  truncated logarithmic moments of the powers of the rescaled profile, exactly and up to a
+* {forward}`TauCeti.integral_pow_mul_div_add_sq_pow`: the radial integral of the truncated
+  logarithmic moments.
+* {forward}`TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow`,
+  {forward}`TauCeti.abs_setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow_sub_mul_log_le`:
+  the truncated logarithmic moments of the powers of the rescaled profile, exactly and up to a
   bounded error.
-* `TauCeti.integral_rpow_neg_one_add_norm_sq`: the value of the integral on a real inner
+* {forward}`TauCeti.integral_rpow_neg_one_add_norm_sq`: the value of the integral on a real inner
   product space, for its canonical Lebesgue measure.
 -/
 
@@ -102,9 +110,9 @@ section Integrability
 
 variable [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The rescaled Japanese bracket `x ↦ (c ^ 2 + ‖x‖ ^ 2) ^ (-r / 2)` with `c ≠ 0` is integrable on
-a finite-dimensional real normed space of dimension `d < r`, for every additive Haar measure. For
-`c = 1` this is Mathlib's `integrable_rpow_neg_one_add_norm_sq`. -/
+/-- The rescaled Japanese bracket $`x \mapsto (c^2 + \|x\|^2)^{-r / 2}` with $`c \ne 0` is
+integrable on a finite-dimensional real normed space of dimension $`d < r`, for every additive Haar
+measure. For $`c = 1` this is Mathlib's {name}`integrable_rpow_neg_one_add_norm_sq`. -/
 theorem integrable_rpow_neg_sq_add_norm_sq (μ : Measure V) [μ.IsAddHaarMeasure] {c r : ℝ}
     (hc : c ≠ 0) (hr : (finrank ℝ V : ℝ) < r) :
     Integrable (fun x : V ↦ (c ^ 2 + ‖x‖ ^ 2) ^ (-r / 2)) μ := by
@@ -115,9 +123,9 @@ theorem integrable_rpow_neg_sq_add_norm_sq (μ : Measure V) [μ.IsAddHaarMeasure
   rw [← Real.mul_rpow (by positivity) (by positivity), norm_smul, mul_pow, norm_inv,
     Real.norm_eq_abs, inv_pow, sq_abs, mul_add, mul_one, mul_inv_cancel_left₀ hc2]
 
-/-- The weight `x ↦ (1 + ‖x‖ ^ 2) ^ ((m - N) / 2)` is integrable on a finite-dimensional real
-normed space of dimension `d` when `m + d < N`, for every additive Haar measure. This is Mathlib's
-`integrable_rpow_neg_one_add_norm_sq` with the exponent `r = N - m`. -/
+/-- The weight $`x \mapsto (1 + \|x\|^2)^{(m - N) / 2}` is integrable on a finite-dimensional real
+normed space of dimension $`d` when $`m + d < N`, for every additive Haar measure. This is Mathlib's
+{name}`integrable_rpow_neg_one_add_norm_sq` with the exponent $`r = N - m`. -/
 theorem integrable_one_add_norm_sq_rpow_sub (μ : Measure V) [μ.IsAddHaarMeasure] (m N : ℝ)
     (hNm : m + finrank ℝ V < N) :
     Integrable (fun x : V ↦ (1 + ‖x‖ ^ 2) ^ ((m - N) / 2)) μ := by
@@ -125,9 +133,9 @@ theorem integrable_one_add_norm_sq_rpow_sub (μ : Measure V) [μ.IsAddHaarMeasur
   simpa only [show -(N - m) / 2 = (m - N) / 2 by ring] using
     integrable_rpow_neg_one_add_norm_sq (μ := μ) hr
 
-/-- The shifted power `x ↦ (T + ‖x‖) ^ (-q)` with `T > 0` is integrable on a finite-dimensional
-real normed space of dimension `d < q`, for every additive Haar measure. For `T = 1` this is
-Mathlib's `integrable_one_add_norm`. -/
+/-- The shifted power $`x \mapsto (T + \|x\|)^{-q}` with $`T > 0` is integrable on a
+finite-dimensional real normed space of dimension $`d < q`, for every additive Haar measure. For
+$`T = 1` this is Mathlib's {name}`integrable_one_add_norm`. -/
 theorem integrable_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] {q T : ℝ}
     (hq : (finrank ℝ V : ℝ) < q) (hT : 0 < T) :
     Integrable (fun x : V ↦ (T + ‖x‖) ^ (-q)) μ := by
@@ -137,8 +145,8 @@ theorem integrable_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] {q T
   rw [← Real.mul_rpow hT.le (by positivity), norm_smul, norm_inv, Real.norm_of_nonneg hT.le,
     mul_add, mul_one, mul_inv_cancel_left₀ hT.ne']
 
-/-- Rescaling the shifted power: on a space of dimension `d`, for every additive Haar measure and
-`T > 0`, `∫ (T + ‖x‖) ^ (-q) dx = T ^ (d - q) ∫ (1 + ‖x‖) ^ (-q) dx`. -/
+/-- Rescaling the shifted power: on a space of dimension $`d`, for every additive Haar measure and
+$`T > 0`, $`\int (T + \|x\|)^{-q} \, dx = T^{d - q} \int (1 + \|x\|)^{-q} \, dx`. -/
 theorem integral_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] (q : ℝ) {T : ℝ}
     (hT : 0 < T) :
     ∫ x : V, (T + ‖x‖) ^ (-q) ∂μ =
@@ -151,11 +159,12 @@ theorem integral_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] (q : �
     Measure.integral_comp_inv_smul_of_nonneg μ (fun x ↦ (1 + ‖x‖) ^ (-q)) hT.le, smul_eq_mul,
     ← mul_assoc, ← Real.rpow_natCast, ← Real.rpow_add hT, neg_add_eq_sub]
 
-/-- **Splitting an integral at `c ‖x‖ = T`.** Let `V` have dimension `d < q`, and let `T > 0`
-and `c > 0`. If `‖f x‖ ≤ C T ^ (-q)` where `c ‖x‖ ≤ T` and `‖f x‖ ≤ D ‖x‖ ^ (-q)` where
-`T ≤ c ‖x‖`, then `‖∫ f dμ‖ ≤ K T ^ (d - q) ∫ (1 + ‖x‖) ^ (-q) dμ`, with `K` depending only on
-`c`, `q`, `C` and `D`: both bounds are dominated by a multiple of `(T + ‖x‖) ^ (-q)`, whose
-integral is `T ^ (d - q) ∫ (1 + ‖x‖) ^ (-q) dμ`. -/
+/-- *Splitting an integral at $`c \|x\| = T`.* Let {lean}`V` have dimension $`d < q`, and let
+$`T > 0` and $`c > 0`. If $`\|f x\| \le C T^{-q}` where $`c \|x\| \le T` and
+$`\|f x\| \le D \|x\|^{-q}` where $`T \le c \|x\|`, then
+$`\left\|\int f \, d\mu\right\| \le K T^{d - q} \int (1 + \|x\|)^{-q} \, d\mu`, with $`K` depending
+only on {lean}`c`, {lean}`q`, {lean}`C` and {lean}`D`: both bounds are dominated by a multiple of
+$`(T + \|x\|)^{-q}`, whose integral is $`T^{d - q} \int (1 + \|x\|)^{-q} \, d\mu`. -/
 theorem norm_integral_le_max_mul_rpow_sub_mul_integral (μ : Measure V) [μ.IsAddHaarMeasure]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : V → F} {T c q C D : ℝ}
     (hT : 0 < T) (hc : 0 < c) (hq : (finrank ℝ V : ℝ) < q)
@@ -199,9 +208,9 @@ section Cone
 open scoped Pointwise
 
 omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] in
-/-- On the dilate `t • ball ξ ρ`, for `t ≥ 1` and `ρ ≤ ‖ξ‖ / 2`, the bracket
-`(1 + ‖x‖ ^ 2) ^ (-r / 2)` with `r ≤ d` is at least `κ t ^ (-d)`, where
-`κ = (1 + (3 ‖ξ‖ / 2) ^ 2) ^ (-d / 2)`. -/
+/-- On the dilate {lean}`t • ball ξ ρ`, for $`t \ge 1` and $`\rho \le \|\xi\| / 2`, the bracket
+$`(1 + \|x\|^2)^{-r / 2}` with $`r \le d` is at least $`\kappa t^{-d}`, where
+$`\kappa = (1 + (3 \|\xi\| / 2)^2)^{-d / 2}`. -/
 private theorem le_rpow_neg_one_add_norm_sq_of_mem_smul_ball {ξ : V} {ρ t r d : ℝ}
     (hρ : ρ ≤ ‖ξ‖ / 2) (ht : 1 ≤ t) (hr : r ≤ d) (hd : 0 ≤ d) {x : V} (hx : x ∈ t • ball ξ ρ) :
     (1 + (3 * ‖ξ‖ / 2) ^ 2) ^ (-d / 2) * t ^ (-d) ≤ (1 + ‖x‖ ^ 2) ^ (-r / 2) := by
@@ -220,11 +229,11 @@ private theorem le_rpow_neg_one_add_norm_sq_of_mem_smul_ball {ξ : V} {ρ t r d 
     _ ≤ (1 + ‖x‖ ^ 2) ^ (-r / 2) :=
         Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg ‖x‖]) (by linarith)
 
-/-- **The Japanese bracket is not integrable over an open cone at the critical decay.** If
-`r ≤ d`, where `d` is the dimension, then `x ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)` is not integrable over an
-open set `Γ` that contains a nonzero vector and is closed under multiplication by positive reals,
-for any additive Haar measure. So the condition `d < r` of `integrable_rpow_neg_one_add_norm_sq` is
-also necessary on every open cone. -/
+/-- *The Japanese bracket is not integrable over an open cone at the critical decay.* If $`r \le d`,
+where $`d` is the dimension, then $`x \mapsto (1 + \|x\|^2)^{-r / 2}` is not integrable over an open
+set {lean}`Γ` that contains a nonzero vector and is closed under multiplication by positive reals,
+for any additive Haar measure. So the condition $`d < r` of
+{name}`integrable_rpow_neg_one_add_norm_sq` is also necessary on every open cone. -/
 theorem not_integrableOn_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.IsAddHaarMeasure] {r : ℝ}
     (hr : r ≤ finrank ℝ V) {Γ : Set V} (hΓ : IsOpen Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ x ∈ Γ, t • x ∈ Γ) {ξ : V} (hξΓ : ξ ∈ Γ) (hξ : ξ ≠ 0) :
@@ -276,9 +285,9 @@ theorem not_integrableOn_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.IsAddHaar
       _ ≤ ∫⁻ x in Γ, ‖(1 + ‖x‖ ^ 2) ^ (-r / 2)‖ₑ ∂μ := lintegral_mono_set (iUnion_subset hS)
   exact lt_irrefl _ (hint.hasFiniteIntegral.trans_le htop)
 
-/-- **Exact integrability of the Japanese bracket.** On a nontrivial finite-dimensional real
-normed space of dimension `d`, `x ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)` is integrable for an additive Haar
-measure exactly when `d < r`. -/
+/-- *Exact integrability of the Japanese bracket.* On a nontrivial finite-dimensional real normed
+space of dimension $`d`, $`x \mapsto (1 + \|x\|^2)^{-r / 2}` is integrable for an additive Haar
+measure exactly when $`d < r`. -/
 theorem integrable_rpow_neg_one_add_norm_sq_iff (μ : Measure V) [μ.IsAddHaarMeasure]
     [Nontrivial V] {r : ℝ} :
     Integrable (fun x : V ↦ (1 + ‖x‖ ^ 2) ^ (-r / 2)) μ ↔ (finrank ℝ V : ℝ) < r := by
@@ -290,8 +299,8 @@ theorem integrable_rpow_neg_one_add_norm_sq_iff (μ : Measure V) [μ.IsAddHaarMe
 
 end Cone
 
-/-- The power `x ↦ (1 + ‖x‖) ^ (-r)` is square integrable for every additive Haar measure on a
-finite-dimensional real normed space of dimension `d < 2 r`. -/
+/-- The power $`x \mapsto (1 + \|x\|)^{-r}` is square integrable for every additive Haar measure on
+a finite-dimensional real normed space of dimension $`d < 2 r`. -/
 theorem memLp_two_one_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] {r : ℝ}
     (hr : (finrank ℝ V : ℝ) < 2 * r) : MemLp (fun x : V ↦ (1 + ‖x‖) ^ (-r)) 2 μ := by
   have hcont : Continuous fun x : V ↦ (1 + ‖x‖) ^ (-r) :=
@@ -305,9 +314,9 @@ theorem memLp_two_one_add_norm_rpow_neg (μ : Measure V) [μ.IsAddHaarMeasure] {
   push_cast
   ring
 
-/-- The radial moment `x ↦ ‖x‖ ^ p (1 + ‖x‖ ^ 2) ^ (-r / 2)` of order `p ≥ 0` of the Japanese
-bracket is integrable for every additive Haar measure when its decay exponent exceeds
-`dim V + p`. -/
+/-- The radial moment $`x \mapsto \|x\|^p (1 + \|x\|^2)^{-r / 2}` of order $`p \ge 0` of the
+Japanese bracket is integrable for every additive Haar measure when its decay exponent exceeds
+$`\dim V + p`. -/
 theorem integrable_norm_rpow_mul_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.IsAddHaarMeasure]
     {p r : ℝ} (hp : 0 ≤ p) (hr : (finrank ℝ V : ℝ) + p < r) :
     Integrable (fun x : V ↦ ‖x‖ ^ p * (1 + ‖x‖ ^ 2) ^ (-r / 2)) μ := by
@@ -324,16 +333,16 @@ theorem integrable_norm_rpow_mul_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.I
         ≤ (1 + ‖x‖ ^ 2) ^ (p / 2) * (1 + ‖x‖ ^ 2) ^ (-r / 2) := by gcongr
     _ = (1 + ‖x‖ ^ 2) ^ (-(r - p) / 2) := by rw [← Real.rpow_add hA, hexp]
 
-/-- On `ℝⁿ` the Japanese bracket weight `⟨x⟩ ^ (-(n + 1))` is integrable for every additive Haar
-measure, its decay exponent exceeding the dimension by one. -/
+/-- On $`\mathbb{R}^n` the Japanese bracket weight $`\langle x\rangle^{-(n + 1)}` is integrable for
+every additive Haar measure, its decay exponent exceeding the dimension by one. -/
 theorem integrable_one_add_norm_sq_rpow_neg_succ_div_two {n : ℕ}
     {μ : Measure (EuclideanSpace ℝ (Fin n))} [μ.IsAddHaarMeasure] :
     Integrable (fun x : EuclideanSpace ℝ (Fin n) ↦ (1 + ‖x‖ ^ 2) ^ (-((n : ℝ) + 1) / 2)) μ :=
   integrable_rpow_neg_one_add_norm_sq (by rw [finrank_euclideanSpace_fin]; linarith)
 
-/-- A polynomial weight `(1 + c ‖x‖) ^ i`, `c ≥ 0`, times the Japanese bracket
-`(1 + ‖x‖ ^ 2) ^ (-r / 2)` is integrable for every additive Haar measure when the decay exponent
-exceeds `dim V + i`. -/
+/-- A polynomial weight $`(1 + c \|x\|)^i`, $`c \ge 0`, times the Japanese bracket
+$`(1 + \|x\|^2)^{-r / 2}` is integrable for every additive Haar measure when the decay exponent
+exceeds $`\dim V + i`. -/
 theorem integrable_one_add_mul_norm_pow_mul_rpow_neg_one_add_norm_sq (μ : Measure V)
     [μ.IsAddHaarMeasure] {c : ℝ} (hc : 0 ≤ c) (i : ℕ) {r : ℝ}
     (hr : (finrank ℝ V : ℝ) + i < r) :
@@ -353,14 +362,14 @@ theorem integrable_one_add_mul_norm_pow_mul_rpow_neg_one_add_norm_sq (μ : Measu
           rw [mul_assoc, ← Real.rpow_add hA]
           ring_nf
 
-/-- The decay weight `x ↦ (1 + ‖x‖) ^ (-(n + 1))` is integrable on `ℝⁿ`: Mathlib's
-`integrable_one_add_norm` with the exponent one more than the dimension. -/
+/-- The decay weight $`x \mapsto (1 + \|x\|)^{-(n + 1)}` is integrable on $`\mathbb{R}^n`: Mathlib's
+{name}`integrable_one_add_norm` with the exponent one more than the dimension. -/
 theorem integrable_one_add_norm_rpow_neg_add_one {n : ℕ} :
     Integrable fun x : EuclideanSpace ℝ (Fin n) ↦ (1 + ‖x‖) ^ (-((n : ℝ) + 1)) :=
   integrable_one_add_norm (by rw [finrank_euclideanSpace_fin]; linarith)
 
-/-- On `(0, ∞)`, the radial weight `r ^ k * (2 * t / (t² + r²)) ^ n` is integrable whenever
-`k + 1 < 2 * n`. -/
+/-- On $`(0, \infty)`, the radial weight $`r^k \cdot (2 \cdot t / (t^2 + r^2))^n` is integrable
+whenever $`k + 1 < 2 \cdot n`. -/
 theorem integrableOn_pow_mul_div_sq_add_sq_pow {n k : ℕ} (hk : k + 1 < 2 * n) (t : ℝ) :
     IntegrableOn (fun r : ℝ ↦ r ^ k * (2 * t / (t ^ 2 + r ^ 2)) ^ n) (Ioi 0) := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -390,8 +399,8 @@ theorem integrableOn_pow_mul_div_sq_add_sq_pow {n k : ℕ} (hk : k + 1 < 2 * n) 
           ((2 * t / t ^ 2) ^ n * (1 + ‖t⁻¹ • r‖ ^ 2) ^ (-(2 * (n : ℝ)) / 2)) := by ring
     _ = r ^ k * (2 * t / (t ^ 2 + r ^ 2)) ^ n := by rw [hrk, hbr]
 
-/-- On `(0, ∞)`, the unit-scale radial weight `r ^ k * (2 / (1 + r²)) ^ n` is integrable whenever
-`k + 1 < 2 * n`. -/
+/-- On $`(0, \infty)`, the unit-scale radial weight $`r^k \cdot (2 / (1 + r^2))^n` is integrable
+whenever $`k + 1 < 2 \cdot n`. -/
 theorem integrableOn_pow_mul_div_one_add_sq_pow {n k : ℕ} (hk : k + 1 < 2 * n) :
     IntegrableOn (fun s : ℝ ↦ s ^ k * (2 / (1 + s ^ 2)) ^ n) (Ioi 0) := by
   simpa using integrableOn_pow_mul_div_sq_add_sq_pow hk 1
@@ -402,11 +411,12 @@ section Moment
 
 variable [NormedSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
 
-/-- **The radial moments of the Japanese bracket.** On a nontrivial finite-dimensional real normed
-space `V` of dimension `d`, for an additive Haar measure `μ` and `0 ≤ p` with `d + p < r`,
-`∫ ‖x‖ ^ p (1 + ‖x‖ ^ 2) ^ (-r / 2) ∂μ = d μ(B(0, 1)) Β((d + p) / 2, (r - d - p) / 2) / 2`.
-For Lebesgue measure on an inner product space the factor `d μ(B(0, 1))` is the area of the unit
-sphere of `V`. -/
+/-- *The radial moments of the Japanese bracket.* On a nontrivial finite-dimensional real normed
+space {lean}`V` of dimension $`d`, for an additive Haar measure {lean}`μ` and $`0 \le p` with
+$`d + p < r`,
+$`\int \|x\|^p (1 + \|x\|^2)^{-r / 2} \, d\mu = d \mu(B(0, 1)) \mathrm{B}((d + p) / 2, (r - d - p) / 2) / 2`.
+For Lebesgue measure on an inner product space the factor $`d \mu(B(0, 1))` is the area of the unit
+sphere of {lean}`V`. -/
 theorem integral_norm_rpow_mul_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.IsAddHaarMeasure]
     {p r : ℝ} (hp : 0 ≤ p) (hr : (finrank ℝ V : ℝ) + p < r) :
     ∫ x : V, ‖x‖ ^ p * (1 + ‖x‖ ^ 2) ^ (-r / 2) ∂μ =
@@ -429,8 +439,8 @@ theorem integral_norm_rpow_mul_rpow_neg_one_add_norm_sq (μ : Measure V) [μ.IsA
 
 end Moment
 
-/-- The derivative of `r ↦ r ^ (m + 3) * (t² + r²) * ψ(r)`, where
-`ψ(r) = (2 t / (t² + r²)) ^ (m + 3)` is the rescaled Japanese bracket profile. -/
+/-- The derivative of $`r \mapsto r^{m + 3} \cdot (t^2 + r^2) \cdot \psi(r)`, where
+$`\psi(r) = (2 t / (t^2 + r^2))^{m + 3}` is the rescaled Japanese bracket profile. -/
 private theorem hasDerivAt_pow_mul_sq_add_mul_rescaledBracket {m : ℕ} {t : ℝ} (ht : 0 < t)
     (r : ℝ) :
     HasDerivAt (fun r : ℝ ↦ r ^ (m + 3) * (t ^ 2 + r ^ 2) * (2 * t / (t ^ 2 + r ^ 2)) ^ (m + 3))
@@ -458,7 +468,7 @@ private theorem hasDerivAt_pow_mul_sq_add_mul_rescaledBracket {m : ℕ} {t : ℝ
   field_simp
   ring
 
-/-- The function `r ↦ r ^ (m + 3) * (t² + r²) * (2 t / (t² + r²)) ^ (m + 3)` tends to `0` at
+/-- The function $`r \mapsto r^{m + 3} (t^2 + r^2) (2 t / (t^2 + r^2))^{m + 3}` tends to $`0` at
 infinity. -/
 private theorem tendsto_pow_mul_sq_add_mul_rescaledBracket {m : ℕ} {t : ℝ} (ht : 0 < t) :
     Tendsto (fun r : ℝ ↦ r ^ (m + 3) * (t ^ 2 + r ^ 2) * (2 * t / (t ^ 2 + r ^ 2)) ^ (m + 3))
@@ -488,10 +498,10 @@ private theorem tendsto_pow_mul_sq_add_mul_rescaledBracket {m : ℕ} {t : ℝ} (
       ≤ (2 * t) ^ (m + 3) * r⁻¹ ^ (m + 1) * 1 := by gcongr
     _ = (2 * t) ^ (m + 3) * r⁻¹ ^ (m + 1) := mul_one _
 
-/-- For `n > 2`, the two radial moments of the rescaled Japanese bracket satisfy
-`(n - 2) ∫₀^∞ r ^ (n - 1) r² ψ(r) = n t² ∫₀^∞ r ^ (n - 1) ψ(r)`, where
-`ψ(r) = (2 t / (t² + r²)) ^ n`. This follows by integrating the derivative of
-`r ↦ r ^ n (t² + r²) ψ(r)`, which vanishes at `0` and at infinity. -/
+/-- For $`n > 2`, the two radial moments of the rescaled Japanese bracket satisfy
+$`(n - 2) \int_0^\infty r^{n - 1} r^2 \psi(r) = n t^2 \int_0^\infty r^{n - 1} \psi(r)`, where
+$`\psi(r) = (2 t / (t^2 + r^2))^n`. This follows by integrating the derivative of
+$`r \mapsto r^n (t^2 + r^2) \psi(r)`, which vanishes at $`0` and at infinity. -/
 theorem sub_two_mul_integral_radial {n : ℕ} (hn : 2 < n) {t : ℝ}
     (h₁ : IntegrableOn (fun r : ℝ ↦ r ^ (n - 1) * (2 * t / (t ^ 2 + r ^ 2)) ^ n) (Ioi 0))
     (h₂ : IntegrableOn (fun r : ℝ ↦ r ^ (n - 1) * (r ^ 2 * (2 * t / (t ^ 2 + r ^ 2)) ^ n))
@@ -532,8 +542,9 @@ theorem sub_two_mul_integral_radial {n : ℕ} (hn : 2 < n) {t : ℝ}
   push_cast at h ⊢
   linarith
 
-/-- For `n > 2` and any `t : ℝ`, the two radial moments of `ψ(r) = (2 t / (t² + r²)) ^ n`
-satisfy `(n - 2) ∫₀^∞ r ^ (n - 1) r² ψ(r) = n t² ∫₀^∞ r ^ (n - 1) ψ(r)`. -/
+/-- For $`n > 2` and any $`t : \mathbb{R}`, the two radial moments of
+$`\psi(r) = (2 t / (t^2 + r^2))^n` satisfy
+$`(n - 2) \int_0^\infty r^{n - 1} r^2 \psi(r) = n t^2 \int_0^\infty r^{n - 1} \psi(r)`. -/
 theorem sub_two_mul_integral_pow_mul_div_sq_add_sq_pow {n : ℕ} (hn : 2 < n) (t : ℝ) :
     ((n : ℝ) - 2) * ∫ r in Ioi (0 : ℝ), r ^ (n - 1) * (r ^ 2 * (2 * t / (t ^ 2 + r ^ 2)) ^ n) =
       n * t ^ 2 * ∫ r in Ioi (0 : ℝ), r ^ (n - 1) * (2 * t / (t ^ 2 + r ^ 2)) ^ n := by
@@ -551,19 +562,18 @@ variable [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-! ### Truncated moments at the logarithmic endpoint
 
-For `p + d = 2 m` with `m > 0` and `t ≠ 0`, the moment `∫ ‖x‖ ^ p (2 t / (t² + ‖x‖²)) ^ m` of the
-`m`-th power of the rescaled bracket profile diverges logarithmically when `d > 0`, and the moments
-truncated to a ball are computed instead. At `t = 0` the profile vanishes identically, so every
-moment is zero and both sides of the truncated-moment formulas below are zero. In polar coordinates
-about the centre, the integrand is `r ^ (2 m - 1) (2 t / (t² + r²)) ^ m`. For `t ≠ 0` and
-`w = r² / (t² + r²)`, its antiderivative is
-`(2 t) ^ m / 2 (log (t² + r²) - ∑_{k < m - 1} w ^ (k + 1) / (k + 1))`: the derivative of the
-partial logarithmic series is a geometric sum in `w`. -/
+For $`p + d = 2 m` with $`m > 0` and $`t \ne 0`, the moment
+$`\int \|x\|^p (2 t / (t^2 + \|x\|^2))^m` of the $`m`-th power of the rescaled bracket profile
+diverges logarithmically when $`d > 0`, and the moments truncated to a ball are computed instead. At
+$`t = 0` the profile vanishes identically, so every moment is zero and both sides of the
+truncated-moment formulas below are zero. In polar coordinates about the centre, the integrand is
+$`r^{2 m - 1} (2 t / (t^2 + r^2))^m`. For $`t \ne 0` and $`w = r^2 / (t^2 + r^2)`, its
+antiderivative is $`(2 t)^m / 2 (\log (t^2 + r^2) - \sum_{k < m - 1} w^{k + 1} / (k + 1))`: the
+derivative of the partial logarithmic series is a geometric sum in $`w`. -/
 
 /-- The radial integral of the truncated profile moments:
-`∫_0^R r ^ (2 m + 1) (2 t / (t² + r²)) ^ (m + 1) dr =
-2 ^ m t ^ (m + 1) (log (1 + (R / t)²) - ∑_{k < m} w ^ (k + 1) / (k + 1))`, with
-`w = R² / (t² + R²)`. -/
+$`\int_0^R r^{2 m + 1} (2 t / (t^2 + r^2))^{m + 1} \, dr = 2^m t^{m + 1} \left(\log (1 + (R / t)^2) - \sum_{k < m} w^{k + 1} / (k + 1)\right)`,
+with $`w = R^2 / (t^2 + R^2)`. -/
 theorem integral_pow_mul_div_add_sq_pow {t : ℝ} (m : ℕ) (R : ℝ) :
     ∫ r in (0)..R, r ^ (2 * m + 1) * (2 * t / (t ^ 2 + r ^ 2)) ^ (m + 1) =
       2 ^ m * t ^ (m + 1) * (log (1 + (R / t) ^ 2) -
@@ -615,12 +625,13 @@ theorem integral_pow_mul_div_add_sq_pow {t : ℝ} (m : ℕ) (R : ℝ) :
   rw [← hlog]
   ring
 
-/-- **Truncated moments at the logarithmic endpoint.** For an additive Haar measure on a space of
-dimension `n`, a natural number `m ≠ 0` and an order `p` with `p + n = 2 m`, the moment of order `p`
-of the `m`-th power of the bubble profile `y ↦ 2 t / (t² + ‖y - b‖²)` over the ball `B(b, R)` is
-`n |B(0, 1)| 2 ^ (m - 1) t ^ m (log (1 + (R / t)²) - ∑_{k < m - 1} w ^ (k + 1) / (k + 1))`,
-with `w = R² / (t² + R²)`. When `t = 0` both sides are zero. When `V` is nontrivial and `t ≠ 0`, the
-integral over the whole space diverges logarithmically. -/
+/-- *Truncated moments at the logarithmic endpoint.* For an additive Haar measure on a space of
+dimension $`n`, a natural number $`m \ne 0` and an order {lean}`p` with $`p + n = 2 m`, the moment
+of order {lean}`p` of the {lean}`m`-th power of the bubble profile
+$`y \mapsto 2 t / (t^2 + \|y - b\|^2)` over the ball $`B(b, R)` is
+$`n |B(0, 1)| 2^{m - 1} t^m (\log (1 + (R / t)^2) - \sum_{k < m - 1} w^{k + 1} / (k + 1))`, with
+$`w = R^2 / (t^2 + R^2)`. When $`t = 0` both sides are zero. When {lean}`V` is nontrivial and
+$`t \ne 0`, the integral over the whole space diverges logarithmically. -/
 theorem setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow
     (μ : Measure V) [μ.IsAddHaarMeasure] {m : ℕ} (hm : m ≠ 0) {p : ℝ}
     (hp : p + finrank ℝ V = 2 * m) {t : ℝ} {R : ℝ} (hR : 0 ≤ R) (b : V) :
@@ -659,10 +670,10 @@ theorem setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow
   simp only [nsmul_eq_mul, smul_eq_mul]
   ring
 
-/-- **Truncated moments at the logarithmic endpoint, with remainder bound.** In the setting of
-`TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow`, the truncated moment
-differs from `n |B(0, 1)| 2 ^ (m - 1) t ^ m log (1 + (R / t)²)` by at most
-`n |B(0, 1)| 2 ^ (m - 1) t ^ m H_{m - 1}`, where `H_j` is the `j`-th harmonic number. -/
+/-- *Truncated moments at the logarithmic endpoint, with remainder bound.* In the setting of
+{name}`TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow`, the truncated moment
+differs from $`n |B(0, 1)| 2^{m - 1} t^m \log (1 + (R / t)^2)` by at most
+$`n |B(0, 1)| 2^{m - 1} t^m H_{m - 1}`, where $`H_j` is the $`j`-th harmonic number. -/
 theorem abs_setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow_sub_mul_log_le
     (μ : Measure V) [μ.IsAddHaarMeasure] {m : ℕ} (hm : m ≠ 0) {p : ℝ}
     (hp : p + finrank ℝ V = 2 * m) {t : ℝ} (ht : 0 < t) {R : ℝ} (hR : 0 ≤ R) (b : V) :
@@ -693,8 +704,8 @@ end TruncatedMoment
 
 variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The integral of the Japanese bracket.** On a real inner product space `V` of dimension
-`d < r`, `∫ (1 + ‖x‖ ^ 2) ^ (-r / 2) = π ^ (d / 2) Γ((r - d) / 2) / Γ(r / 2)`. -/
+/-- *The integral of the Japanese bracket.* On a real inner product space {lean}`V` of dimension
+$`d < r`, $`\int (1 + \|x\|^2)^{-r / 2} = \pi^{d / 2} \Gamma((r - d) / 2) / \Gamma(r / 2)`. -/
 theorem integral_rpow_neg_one_add_norm_sq {r : ℝ} (hr : (finrank ℝ V : ℝ) < r) :
     ∫ x : V, (1 + ‖x‖ ^ 2) ^ (-r / 2) =
       π ^ ((finrank ℝ V : ℝ) / 2) * Gamma ((r - finrank ℝ V) / 2) / Gamma (r / 2) := by

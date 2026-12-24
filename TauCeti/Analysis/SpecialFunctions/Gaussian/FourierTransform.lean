@@ -11,64 +11,72 @@ public import TauCeti.Analysis.SpecialFunctions.Gaussian.Covariance
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms of Gaussians
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the Gaussian
-`x ↦ exp (π i τ ‖x‖²)` with `0 < im τ` is the case `b = -π i τ` of the Gaussian
-`x ↦ exp (-b ‖x‖²)`, `0 < re b`, whose Fourier transform Mathlib's
-`fourier_gaussian_innerProductSpace` computes, and which is a Schwartz function
-(`SchwartzMap.gaussian`). Summed over a lattice, these Gaussians give its theta series. In the
-shape used for the inversion law of theta series,
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the Gaussian
+$`x \mapsto \exp(\pi i \tau \|x\|^2)` with $`0 < im \tau` is the case $`b = -\pi i \tau` of the
+Gaussian $`x \mapsto \exp(-b \|x\|^2)`, $`0 < \operatorname{re} b`, whose Fourier transform
+Mathlib's {name}`fourier_gaussian_innerProductSpace` computes, and which is a Schwartz function
+({name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian")}`SchwartzMap.gaussian`).
+Summed over a lattice, these Gaussians give its theta series. In the shape used for the inversion
+law of theta series,
 
-`𝓕 (x ↦ exp (π i τ ‖x‖²)) y = (τ / i) ^ (-n / 2) * exp (π i (-1 / τ) ‖y‖²)`,
+$`\mathcal{F}(x \mapsto \exp(\pi i \tau \|x\|^2))(y) = (\tau / i)^{-n/2} \cdot \exp(\pi i (-1/\tau) \|y\|^2)`,
 
-with the complex power `cpow`, and for even `n = 2k` the factor is the integer power
-`((-i) ^ k * τ ^ k)⁻¹`.
+with the complex power {name}`Complex.cpow`, and for even $`n = 2k` the factor is the integer power
+$`((-i)^k \cdot \tau^k)^{-1}`.
 
-Damping the Fourier transform of an integrable `f` by the Gaussian `e^{−‖w‖²/c}`, `c > 0`, and
-transforming back gives the convolution of `f` with the Gaussian `(π c)^{n/2} e^{−π² c ‖v‖²}`.
-As `c → ∞` these convolutions converge to `f` at its points of continuity, by Mathlib's
-`Real.tendsto_integral_gaussian_smul'`.
+Damping the Fourier transform of an integrable $`f` by the Gaussian $`e^{-\|w\|^2/c}`, $`c > 0`, and
+transforming back gives the convolution of $`f` with the Gaussian
+$`(\pi c)^{n/2} e^{-\pi^2 c \|v\|^2}`. As $`c \to \infty` these convolutions converge to $`f` at its
+points of continuity, by Mathlib's {name}`Real.tendsto_integral_gaussian_smul'`.
 
-With different complex rates along the vectors of an orthonormal basis `v`, the Gaussian
-`exp (-∑ βᵢ ⟪vᵢ, x⟫²)`, `re βᵢ > 0`, is a product of one-dimensional Gaussians in the coordinates
-of `v`, and its Fourier transform is the product of their transforms (Mathlib's
-`GaussianFourier.integral_cexp_neg_sum_mul_add` in the coordinates `ℝ^ι`, transported by the
-measure-preserving map `v.repr`). Rates with small positive real part damp the oscillating
-Gaussian `exp (i t ⟪Q x, x⟫ / 2)` of a symmetric operator `Q` diagonal in `v`.
+With different complex rates along the vectors of an orthonormal basis $`v`, the Gaussian
+$`\exp(-\sum_i \beta_i \langle v_i, x\rangle^2)`, $`re \beta_i > 0`, is a product of one-dimensional
+Gaussians in the coordinates of $`v`, and its Fourier transform is the product of their transforms
+(Mathlib's {name}`GaussianFourier.integral_cexp_neg_sum_mul_add` in the coordinates
+$`\mathbb{R}^{\iota}`, transported by the measure-preserving map {name}`OrthonormalBasis.repr` of
+$`v`). Rates with small positive real part damp the oscillating Gaussian
+$`\exp(i t \langle Q x, x\rangle / 2)` of a symmetric operator $`Q` diagonal in $`v`.
 
-The Gaussian covariance `ρ exp (-(‖x‖ / α)²)` (`TauCeti.gaussianCovariance`) has, for `α > 0`, the
-Fourier transform `ρ (√π α)^n exp (-(π α ‖ξ‖)²)`; when `ρ ≥ 0` this is the spectral density of the
-covariance.
+The Gaussian covariance $`\rho \exp (-(\|x\| / \alpha)^2)` ({name}`TauCeti.gaussianCovariance`) has,
+for $`\alpha > 0`, the Fourier transform
+$`\rho (\sqrt{\pi} \alpha)^n \exp (-(\pi \alpha \|\xi\|)^2)`; when $`\rho \ge 0` this is the
+spectral density of the covariance.
 
 ## Main declarations
 
-* `TauCeti.fourier_cexp_pi_mul_I_mul_norm_sq_mul`: the Fourier transform of
-  `x ↦ exp (π i τ ‖x‖²)`, with the factor `(τ / i) ^ (-n / 2)`.
-* `TauCeti.fourier_cexp_pi_mul_I_mul_norm_sq_mul_of_finrank_eq`: the same in even rank `2k`, with
-  the factor `((-i) ^ k * τ ^ k)⁻¹`.
-* `TauCeti.fourierInv_fourier_mul_gaussian`: Gaussian damping on the Fourier side is convolution
-  with a Gaussian.
-* `OrthonormalBasis.integrable_cexp_neg_sum_mul_inner_sq` and
-  `OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq`: the Gaussian `exp (-∑ βᵢ ⟪vᵢ, x⟫²)` with
-  complex rates `re βᵢ > 0` along an orthonormal basis `v` is integrable, and its Fourier transform
-  is `∏ᵢ (π / βᵢ) ^ (1 / 2) exp (-π² ⟪vᵢ, ξ⟫² / βᵢ)`.
-* `OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul`: its pairing with a Schwartz function,
-  moved to the Fourier side.
-* `TauCeti.norm_pi_div_cpow_mul_cexp_le`: each one-dimensional factor
-  `(π / b) ^ (1 / 2) exp (-π² y² / b)` of that transform is bounded by `(π / |im b|) ^ (1 / 2)`
-  when `re b ≥ 0`, uniformly as `re b → 0`.
-* `TauCeti.fourier_gaussianCovariance`: the Fourier transform of the Gaussian covariance
-  `ρ exp (-(‖x‖ / α)²)`, `α > 0`, is `ρ (√π α)^n exp (-(π α ‖ξ‖)²)`.
+* {forward}`TauCeti.fourier_cexp_pi_mul_I_mul_norm_sq_mul`: the Fourier transform of
+  $`x \mapsto \exp(\pi i \tau \|x\|^2)`, with the factor $`(\tau / i)^{-n / 2}`.
+* {forward}`TauCeti.fourier_cexp_pi_mul_I_mul_norm_sq_mul_of_finrank_eq`: the same in even rank
+  $`2k`, with the factor $`((-i)^k \cdot \tau^k)^{-1}`.
+* {forward}`TauCeti.fourierInv_fourier_mul_gaussian`: Gaussian damping on the Fourier side is
+  convolution with a Gaussian.
+* {forward}`OrthonormalBasis.integrable_cexp_neg_sum_mul_inner_sq` and
+  {forward}`OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq`: the Gaussian
+  $`\exp(-\sum_i \beta_i \langle v_i, x\rangle^2)` with complex rates $`re \beta_i > 0` along an
+  orthonormal basis $`v` is integrable, and its Fourier transform is
+  $`\prod_i (\pi / \beta_i)^{1/2} \exp(-\pi^2 \langle v_i, \xi\rangle^2 / \beta_i)`.
+* {forward}`OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul`: its pairing with a Schwartz
+  function, moved to the Fourier side.
+* {forward}`TauCeti.norm_pi_div_cpow_mul_cexp_le`: each one-dimensional factor
+  $`(\pi / b)^{1 / 2} \exp (-\pi^2 y^2 / b)` of that transform is bounded by
+  $`(\pi / |im b|)^{1 / 2}` when $`re b \ge 0`, uniformly as $`re b \to 0`.
+* {forward}`TauCeti.fourier_gaussianCovariance`: the Fourier transform of the Gaussian covariance
+  $`\rho \exp (-(\|x\| / \alpha)^2)`, $`\alpha > 0`, is
+  $`\rho (\sqrt{\pi} \alpha)^n \exp (-(\pi \alpha \|\xi\|)^2)`.
 
-The damping identity and its proof follow `MSSS/RandomFields/SpaceTime.lean` of B. Braams,
-`lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>).
+The damping identity and its proof follow the file MSSS/RandomFields/SpaceTime.lean of B. Braams,
+lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII §6.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII §6.
 * F. Lavancier, J. Møller and E. Rubak, *Determinantal point process models and statistical
   inference*, J. R. Stat. Soc. Ser. B 77 (2015), 853–877, Table 2, p. 863 (the Gaussian covariance
   and its spectral density).
@@ -84,10 +92,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-- **The Fourier transform of the Gaussian `x ↦ exp (π i τ ‖x‖²)`**: for `0 < im τ` and
-`n = finrank ℝ E`,
-`𝓕 (x ↦ exp (π i τ ‖x‖²)) y = (τ / i) ^ (-n / 2) * exp (π i (-1 / τ) ‖y‖²)`,
-with the principal branch of the complex power; `τ / i` lies in the right half-plane. -/
+/-- *The Fourier transform of the Gaussian $`x \mapsto \exp(\pi i \tau \|x\|^2)`*: for
+{lean}`0 < im τ` and $`n = \operatorname{finrank}(\mathbb{R}, E)`,
+$`\mathcal{F}(x \mapsto \exp(\pi i \tau \|x\|^2))(y) = (\tau / i)^{-n/2} \cdot \exp(\pi i (-1/\tau) \|y\|^2)`,
+with the principal branch of the complex power; $`\tau / i` lies in the right half-plane. -/
 theorem fourier_cexp_pi_mul_I_mul_norm_sq_mul {τ : ℂ} (hτ : 0 < τ.im) (y : E) :
     𝓕 (fun x : E ↦ cexp (π * I * (‖x‖ ^ 2 : ℝ) * τ)) y =
       (τ / I) ^ (-(finrank ℝ E : ℂ) / 2) * cexp (π * I * (‖y‖ ^ 2 : ℝ) * (-1 / τ)) := by
@@ -113,9 +121,10 @@ theorem fourier_cexp_pi_mul_I_mul_norm_sq_mul {τ : ℂ} (hτ : 0 < τ.im) (y : 
   ring_nf
   simp [I_sq]
 
-/-- **The Fourier transform of the Gaussian `x ↦ exp (π i τ ‖x‖²)` in even rank**: if
-`finrank ℝ E = 2 * k` and `0 < im τ`, then
-`𝓕 (x ↦ exp (π i τ ‖x‖²)) y = ((-i) ^ k * τ ^ k)⁻¹ * exp (π i (-1 / τ) ‖y‖²)`. -/
+/-- *The Fourier transform of the Gaussian $`x \mapsto \exp(\pi i \tau \|x\|^2)` in even rank*: if
+{lean}`finrank ℝ E = 2 * k` and {lean}`0 < im τ`, then
+$`\mathcal{F}(x \mapsto \exp(\pi i \tau \|x\|^2))(y) = ((-i)^k \cdot \tau^k)^{-1} \cdot \exp(\pi i (-1/\tau) \|y\|^2)`.
+-/
 theorem fourier_cexp_pi_mul_I_mul_norm_sq_mul_of_finrank_eq {k : ℕ}
     (hk : finrank ℝ E = 2 * k) {τ : ℂ} (hτ : 0 < τ.im) (y : E) :
     𝓕 (fun x : E ↦ cexp (π * I * (‖x‖ ^ 2 : ℝ) * τ)) y =
@@ -128,9 +137,10 @@ theorem fourier_cexp_pi_mul_I_mul_norm_sq_mul_of_finrank_eq {k : ℕ}
   congr 2
   ring
 
-/-- **Gaussian damping on the Fourier side**: for integrable `f` and `c > 0`, the inverse Fourier
-transform of `w ↦ 𝓕 f w · e^{−‖w‖²/c}` is the convolution of `f` with the Gaussian
-`(π c)^{n/2} e^{−π² c ‖v‖²}`, where `n = finrank ℝ E`. -/
+/-- *Gaussian damping on the Fourier side*: for integrable {lean}`f` and $`c > 0`, the inverse
+Fourier transform of $`w \mapsto \mathcal{F} f(w) \cdot e^{-\|w\|^2/c}` is the convolution of
+{lean}`f` with the Gaussian $`(\pi c)^{n/2} e^{-\pi^2 c \|v\|^2}`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem fourierInv_fourier_mul_gaussian {f : E → ℂ} (hf : Integrable f) {c : ℝ} (hc : 0 < c)
     (v : E) :
     𝓕⁻ (fun w ↦ 𝓕 f w * cexp ((-c⁻¹ * ‖w‖ ^ 2 : ℝ) : ℂ)) v =
@@ -161,9 +171,10 @@ theorem fourierInv_fourier_mul_gaussian {f : E → ℂ} (hf : Integrable f) {c :
       simp only [ofReal_inv, div_inv_eq_mul, neg_mul]
       ring_nf
 
-/-- **The Fourier transform of the Gaussian covariance**: for `α > 0`, the Fourier transform of
-the Gaussian covariance `ρ exp (-(‖x‖ / α)²)` on a real inner product space of dimension `n` is
-`ρ (√π α)^n exp (-(π α ‖ξ‖)²)`; for `ρ ≥ 0` this is the Gaussian spectral density. -/
+/-- *The Fourier transform of the Gaussian covariance*: for $`\alpha > 0`, the Fourier transform of
+the Gaussian covariance $`\rho \exp (-(\|x\| / \alpha)^2)` on a real inner product space of
+dimension $`n` is $`\rho (\sqrt{\pi} \alpha)^n \exp (-(\pi \alpha \|\xi\|)^2)`; for $`\rho \ge 0`
+this is the Gaussian spectral density. -/
 theorem fourier_gaussianCovariance (ρ : ℝ) {α : ℝ} (hα : 0 < α) (ξ : E) :
     𝓕 (gaussianCovariance ρ α : E → ℂ) ξ =
       ρ * (√π * α) ^ finrank ℝ E * Real.exp (-(π * α * ‖ξ‖) ^ 2) := by
@@ -200,8 +211,8 @@ section Anisotropic
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Gaussian `x ↦ exp (-∑ βᵢ ⟪vᵢ, x⟫²)` with complex rates of positive real part along an
-orthonormal basis `v` is integrable. -/
+/-- The Gaussian $`x \mapsto \exp(-\sum_i \beta_i \langle v_i, x\rangle^2)` with complex rates of
+positive real part along an orthonormal basis {lean}`v` is integrable. -/
 theorem _root_.OrthonormalBasis.integrable_cexp_neg_sum_mul_inner_sq (v : OrthonormalBasis ι ℝ E)
     {β : ι → ℂ} (hβ : ∀ i, 0 < (β i).re) :
     Integrable fun x : E ↦ cexp (-∑ i, β i * (⟪v i, x⟫ : ℂ) ^ 2) := by
@@ -228,9 +239,9 @@ theorem _root_.OrthonormalBasis.integrable_cexp_neg_sum_mul_inner_sq (v : Orthon
       simpa [mul_assoc] using mul_pos (hβ j) (mul_self_pos.mpr hj)
   simpa [B, sq, mul_assoc] using integrable_cexp_neg_bilinear volume B hB
 
-/-- **The Fourier transform of an anisotropic complex Gaussian.** For an orthonormal basis `v`
-and complex rates `βᵢ` of positive real part,
-`𝓕 (x ↦ exp (-∑ βᵢ ⟪vᵢ, x⟫²)) ξ = ∏ᵢ (π / βᵢ) ^ (1 / 2) exp (-π² ⟪vᵢ, ξ⟫² / βᵢ)`,
+/-- *The Fourier transform of an anisotropic complex Gaussian.* For an orthonormal basis {lean}`v`
+and complex rates $`\beta_i` of positive real part,
+$`\mathcal{F}(x \mapsto \exp(-\sum_i \beta_i \langle v_i, x\rangle^2))(\xi) = \prod_i (\pi / \beta_i)^{1/2} \exp(-\pi^2 \langle v_i, \xi\rangle^2 / \beta_i)`,
 with the principal branch of the square root. -/
 theorem _root_.OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq (v : OrthonormalBasis ι ℝ E)
     {β : ι → ℂ} (hβ : ∀ i, 0 < (β i).re) (ξ : E) :
@@ -262,9 +273,10 @@ theorem _root_.OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq (v : Orthonorm
     field_simp
     linear_combination -4 * (⟪v i, ξ⟫ : ℂ) ^ 2 * I_sq
 
-/-- **Pairing an anisotropic complex Gaussian with a Schwartz function.** For an orthonormal basis
-`v`, complex rates `βᵢ` of positive real part and a Schwartz function `a`,
-`∫ exp (-∑ βᵢ ⟪vᵢ, x⟫²) a(x) dx = ∫ ∏ᵢ (π / βᵢ) ^ (1 / 2) exp (-π² ⟪vᵢ, ξ⟫² / βᵢ) 𝓕 a (ξ) dξ`. -/
+/-- *Pairing an anisotropic complex Gaussian with a Schwartz function.* For an orthonormal basis
+{lean}`v`, complex rates $`\beta_i` of positive real part and a Schwartz function {lean}`a`,
+$`\int \exp(-\sum_i \beta_i \langle v_i, x\rangle^2) a(x) \, dx = \int \prod_i (\pi / \beta_i)^{1/2} \exp(-\pi^2 \langle v_i, \xi\rangle^2 / \beta_i) \mathcal{F} a(\xi) \, d\xi`.
+-/
 theorem _root_.OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul (v : OrthonormalBasis ι ℝ E)
     {β : ι → ℂ} (hβ : ∀ i, 0 < (β i).re) (a : 𝓢(E, ℂ)) :
     ∫ x, cexp (-∑ i, β i * (⟪v i, x⟫ : ℂ) ^ 2) * a x =
@@ -277,8 +289,9 @@ theorem _root_.OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul (v : Orth
 
 end Anisotropic
 
-/-- A one-dimensional factor `(π / b) ^ (1 / 2) exp (-π² y² / b)` of the Fourier transform of a
-complex Gaussian is bounded by `(π / |im b|) ^ (1 / 2)` as long as `re b ≥ 0` and `im b ≠ 0`. -/
+/-- A one-dimensional factor $`(\pi / b)^{1 / 2} \exp (-\pi^2 y^2 / b)` of the Fourier transform of
+a complex Gaussian is bounded by {lean}`(π / |im b|) ^ (1 / 2)` as long as {lean}`re b ≥ 0` and
+{lean}`im b ≠ 0`. -/
 theorem norm_pi_div_cpow_mul_cexp_le {b : ℂ} (hb : 0 ≤ b.re) (him : b.im ≠ 0) (y : ℝ) :
     ‖(π / b) ^ (1 / 2 : ℂ) * cexp (-π ^ 2 * (y : ℂ) ^ 2 / b)‖ ≤ (π / |b.im|) ^ (1 / 2 : ℝ) := by
   -- `norm_cpow_real` needs the exponent written as the cast of a real number.

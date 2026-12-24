@@ -8,30 +8,35 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `|sin|` over a period
+# The integral of $`|\sin|` over a period
 
-The rectified sine `|sin|` is `π`-periodic and equals `sin` on `[0, π]`, so its integral over any
-interval of length `π` is `∫_0^π sin = 2`, and over any interval of length `2π` it is `4`.
-Shifting by `π/2` gives the same value `∫_0^π |cos θ| dθ = 2` for the rectified cosine, and
-periodicity gives `∫_0^π |cos (kθ)| dθ = 2` for every natural `k ≠ 0`.
+The rectified sine $`|\sin|` is $`\pi`-periodic and equals $`\sin` on $`[0, \pi]`, so its integral
+over any interval of length $`\pi` is $`\int_0^{\pi} \sin = 2`, and over any interval of length
+$`2\pi` it is $`4`. Shifting by $`\pi/2` gives the same value
+$`\int_0^{\pi} |\cos \theta| \, d\theta = 2` for the rectified cosine, and periodicity gives
+$`\int_0^{\pi} |\cos (k\theta)| \, d\theta = 2` for every natural $`k \ne 0`.
 
-Since `|sin|` is `1`-Lipschitz, it varies by at most `2π/n` on each cell of the uniform
-subdivision of a period into `n` cells, so the general left-endpoint error bound
-`TauCeti.intervalIntegral.norm_riemannSum_sub_integral_le` shows that the Riemann sum of `|sin|`
-at the `n` equally spaced points `φ + 2πj/n`, `j < n`, exceeds this integral by at most
-`(2π)² / n`. This is the form in which the integral bounds sums `∑ j, |sin (φ + 2πj/n)|` uniformly
-in the phase `φ`.
+Since $`|\sin|` is $`1`-Lipschitz, it varies by at most $`2\pi/n` on each cell of the uniform
+subdivision of a period into $`n` cells, so the general left-endpoint error bound
+{name}`TauCeti.intervalIntegral.norm_riemannSum_sub_integral_le` shows that the Riemann sum of
+$`|\sin|` at the $`n` equally spaced points $`\varphi + 2\pi j/n`, $`j < n`, exceeds this integral
+by at most $`(2\pi)^2 / n`. This is the form in which the integral bounds sums
+$`\sum_j |\sin (\varphi + 2\pi j/n)|` uniformly in the phase $`\varphi`.
 
 ## Main declarations
 
-* `TauCeti.integral_abs_sin_add_pi`: `∫_a^{a + π} |sin θ| dθ = 2`;
-* `TauCeti.integral_abs_sin_add_two_pi`: `∫_a^{a + 2π} |sin θ| dθ = 4`;
-* `TauCeti.integral_abs_cos`, `TauCeti.integral_abs_cos_natCast_mul`: `∫_0^π |cos θ| dθ = 2` and
-  `∫_0^π |cos (kθ)| dθ = 2` for `k ≠ 0`;
-* `TauCeti.mul_sum_abs_sin_add_le`: the equally spaced Riemann sum of `|sin|` over a period is at
-  most `4 + (2π)² / n`.
+* {forward}`TauCeti.integral_abs_sin_add_pi`: $`\int_a^{a + \pi} |\sin \theta| \, d\theta = 2`;
+* {forward}`TauCeti.integral_abs_sin_add_two_pi`: $`\int_a^{a + 2\pi} |\sin \theta| \, d\theta = 4`;
+* {forward}`TauCeti.integral_abs_cos`, {forward}`TauCeti.integral_abs_cos_natCast_mul`:
+  $`\int_0^{\pi} |\cos \theta| \, d\theta = 2` and $`\int_0^{\pi} |\cos (k\theta)| \, d\theta = 2`
+  for $`k \ne 0`;
+* {forward}`TauCeti.mul_sum_abs_sin_add_le`: the equally spaced Riemann sum of $`|\sin|` over a
+  period is at most $`4 + (2\pi)^2 / n`.
 -/
 
 public section
@@ -40,8 +45,9 @@ open Real Set
 
 namespace TauCeti
 
-/-- **The integral of `|sin|` over a period.** For every real `a`, `∫_a^{a + π} |sin θ| dθ = 2`:
-`|sin|` is `π`-periodic, and on `[0, π]` it is `sin`. -/
+/-- *The integral of $`|\sin|` over a period.* For every real {lean}`a`,
+$`\int_a^{a + \pi} |\sin \theta| \, d\theta = 2`: $`|\sin|` is $`\pi`-periodic, and on $`[0, \pi]`
+it is {name}`sin`. -/
 theorem integral_abs_sin_add_pi (a : ℝ) : ∫ θ in a..a + π, |sin θ| = 2 := by
   have hper : Function.Periodic (fun θ ↦ |sin θ|) π := fun θ ↦ by simp [sin_add_pi]
   rw [hper.intervalIntegral_add_eq a 0, zero_add,
@@ -50,7 +56,8 @@ theorem integral_abs_sin_add_pi (a : ℝ) : ∫ θ in a..a + π, |sin θ| = 2 :=
   simp [integral_sin]
   norm_num
 
-/-- For every real `a`, `∫_a^{a + 2π} |sin θ| dθ = 4`, two periods of `|sin|`. -/
+/-- For every real {lean}`a`, $`\int_a^{a + 2\pi} |\sin \theta| \, d\theta = 4`, two periods of
+$`|\sin|`. -/
 theorem integral_abs_sin_add_two_pi (a : ℝ) : ∫ θ in a..a + 2 * π, |sin θ| = 4 := by
   have hint (b c : ℝ) : IntervalIntegrable (fun θ ↦ |sin θ|) MeasureTheory.volume b c :=
     (continuous_abs.comp continuous_sin).intervalIntegrable b c
@@ -58,14 +65,16 @@ theorem integral_abs_sin_add_two_pi (a : ℝ) : ∫ θ in a..a + 2 * π, |sin θ
     integral_abs_sin_add_pi, show a + 2 * π = a + π + π by ring, integral_abs_sin_add_pi]
   norm_num
 
-/-- `∫₀^π |cos θ| dθ = 2`, the shift of `TauCeti.integral_abs_sin_add_pi` by `π/2`. -/
+/-- $`\int_0^{\pi} |\cos \theta| \, d\theta = 2`, the shift of
+{name}`TauCeti.integral_abs_sin_add_pi` by $`\pi/2`. -/
 theorem integral_abs_cos : ∫ θ in (0 : ℝ)..π, |cos θ| = 2 := by
   have h : ∫ θ in (0 : ℝ)..π, |cos θ| = ∫ θ in (0 : ℝ)..π, |sin (θ + π / 2)| := by
     simp [sin_add_pi_div_two]
   rw [h, intervalIntegral.integral_comp_add_right (fun θ ↦ |sin θ|), zero_add,
     add_comm π (π / 2), integral_abs_sin_add_pi]
 
-/-- `∫₀^π |cos(kθ)| dθ = 2` for every natural number `k ≠ 0`, by periodicity of `|cos|`. -/
+/-- $`\int_0^{\pi} |\cos(k\theta)| \, d\theta = 2` for every natural number $`k \ne 0`, by
+periodicity of $`|\cos|`. -/
 theorem integral_abs_cos_natCast_mul {k : ℕ} (hk : k ≠ 0) :
     ∫ θ in (0 : ℝ)..π, |cos (k * θ)| = 2 := by
   have hk' : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hk
@@ -77,9 +86,9 @@ theorem integral_abs_cos_natCast_mul {k : ℕ} (hk : k ≠ 0) :
   rw [this, integral_abs_cos, smul_eq_mul]
   field_simp
 
-/-- **Riemann sums of `|sin|` over a period.** For every phase `φ`, the Riemann sum of `|sin|` at
-the `n` equally spaced points `φ + j (2π / n)`, `j < n`, is at most the integral `4` plus
-`(2π)² / n`. -/
+/-- *Riemann sums of $`|\sin|` over a period.* For every phase {lean}`φ`, the Riemann sum of
+$`|\sin|` at the {lean}`n` equally spaced points $`\varphi + j (2\pi / n)`, $`j < n`, is at most the
+integral $`4` plus $`(2\pi)^2 / n`. -/
 theorem mul_sum_abs_sin_add_le (n : ℕ) (φ : ℝ) :
     2 * π / n * ∑ j ∈ Finset.range n, |sin (φ + j * (2 * π / n))| ≤ 4 + (2 * π) ^ 2 / n := by
   obtain _ | N := n

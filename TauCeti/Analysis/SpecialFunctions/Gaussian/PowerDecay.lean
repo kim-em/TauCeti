@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # Power bounds for Gaussian weights
 
@@ -23,8 +25,8 @@ open Real
 
 namespace TauCeti
 
-/-- On the positive ray, `x ^ a * exp (-c * x²)` is bounded by a constant times `x ^ b`
-whenever `b ≤ a` and `c > 0`. -/
+/-- On the positive ray, $`x^a \cdot \exp (-c \cdot x^2)` is bounded by a constant times $`x^b`
+whenever $`b \le a` and $`c > 0`. -/
 theorem exists_rpow_mul_exp_neg_mul_sq_le_mul_rpow {a b c : ℝ} (hab : b ≤ a) (hc : 0 < c) :
     ∃ C ≥ 0, ∀ x : ℝ, 0 < x → x ^ a * exp (-c * x ^ 2) ≤ C * x ^ b := by
   obtain ⟨C, hC, h⟩ := exists_rpow_mul_exp_neg_mul_le
@@ -39,8 +41,8 @@ theorem exists_rpow_mul_exp_neg_mul_sq_le_mul_rpow {a b c : ℝ} (hab : b ≤ a)
       rw [mul_right_comm, ← rpow_add hx, sub_add_cancel]
     _ ≤ C * x ^ b := mul_le_mul_of_nonneg_right hbound (rpow_nonneg hx.le _)
 
-/-- A pointwise Gaussian power comparison bounds the product at `m * u` and `n * u`, weighted
-by `u`, with separate powers of `m * n` and the common scale `u`. -/
+/-- A pointwise Gaussian power comparison bounds the product at $`m \cdot u` and $`n \cdot u`,
+weighted by {lean}`u`, with separate powers of $`m \cdot n` and the common scale {lean}`u`. -/
 theorem mul_gaussian_pair_le {a C c : ℝ} {j : ℕ}
     (h : ∀ x : ℝ, 0 < x → x ^ j * exp (-c * x ^ 2) ≤ C * x ^ (-a))
     {u m n : ℝ} (hu : 0 ≤ u) (hm : 0 < m) (hn : 0 < n) :

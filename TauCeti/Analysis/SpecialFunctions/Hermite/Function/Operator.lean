@@ -6,27 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ladder and harmonic-oscillator operators on Schwartz space
 
-This file packages the Hermite creation and annihilation operators as continuous linear
-operators on the real Schwartz space `𝓢(ℝ, ℝ)`, proves their canonical commutation relation
-(CCR) `[a, a†] = id`, and establishes their spectral properties on the family of Hermite Schwartz
-functions `TauCeti.hermiteSchwartzMap n`.
+This file packages the Hermite creation and annihilation operators as continuous linear operators on
+the real Schwartz space $`\mathcal{S}(\mathbb{R}, \mathbb{R})`, proves their canonical commutation
+relation (CCR) $`[a, a^\dagger] = \operatorname{id}`, and establishes their spectral properties on
+the family of Hermite Schwartz functions {forward_lean}`TauCeti.hermiteSchwartzMap n`.
 
 ## Main declarations
 
-* `TauCeti.hermiteAnnihilationCLM` — the annihilation operator `a = (x + d/dx) / √2`.
-* `TauCeti.hermiteCreationCLM` — the creation operator `a† = (x - d/dx) / √2`.
-* The canonical commutation relation `[a, a†] = id` (`a ∘L a† - a† ∘L a = id`).
-* `TauCeti.hermiteAnnihilationCLM_apply_hermiteSchwartzMap` — `a ψₙ = √n • ψ_{n-1}`.
-* `TauCeti.hermiteCreationCLM_apply_hermiteSchwartzMap` — `a† ψₙ = √(n+1) • ψ_{n+1}`.
-* `TauCeti.hermiteNumberCLM` — the number operator `N = a† ∘L a`.
-* `TauCeti.hermiteNumberCLM_apply_hermiteSchwartzMap` — `N ψₙ = n • ψₙ`.
-* `TauCeti.hermiteOscillatorCLM` — the harmonic oscillator operator `H = N + (1/2) • id`.
-* `TauCeti.hermiteOscillatorCLM_apply_apply` — the differential action of `H`.
-* `TauCeti.hermiteOscillatorCLM_apply_hermiteSchwartzMap` — `H ψₙ = (n + 1/2) • ψₙ`.
+* {forward}`TauCeti.hermiteAnnihilationCLM` — the annihilation operator
+  $`a = (x + d/dx) / \sqrt{2}`.
+* {forward}`TauCeti.hermiteCreationCLM` — the creation operator
+  $`a^\dagger = (x - d/dx) / \sqrt{2}`.
+* The canonical commutation relation $`[a, a^\dagger] = \operatorname{id}`
+  ($`a \circ a^\dagger - a^\dagger \circ a = \operatorname{id}`).
+* {forward}`TauCeti.hermiteAnnihilationCLM_apply_hermiteSchwartzMap` —
+  $`a \psi_n = \sqrt{n} \cdot \psi_{n-1}`.
+* {forward}`TauCeti.hermiteCreationCLM_apply_hermiteSchwartzMap` —
+  $`a^\dagger \psi_n = \sqrt{n+1} \cdot \psi_{n+1}`.
+* {forward}`TauCeti.hermiteNumberCLM` — the number operator $`N = a^\dagger \circ a`.
+* {forward}`TauCeti.hermiteNumberCLM_apply_hermiteSchwartzMap` — $`N \psi_n = n \cdot \psi_n`.
+* {forward}`TauCeti.hermiteOscillatorCLM` — the harmonic oscillator operator
+  $`H = N + (1/2) \cdot id`.
+* {forward}`TauCeti.hermiteOscillatorCLM_apply_apply` — the differential action of $`H`.
+* {forward}`TauCeti.hermiteOscillatorCLM_apply_hermiteSchwartzMap` —
+  $`H \psi_n = (n + 1/2) \cdot \psi_n`.
 -/
 
 public section
@@ -35,17 +45,17 @@ namespace TauCeti
 
 open SchwartzMap ContinuousLinearMap Real
 
-/-- The annihilation operator `a = (x + d/dx) / √2` as a continuous linear operator on the real
-Schwartz space `𝓢(ℝ, ℝ)`. -/
+/-- The annihilation operator $`a = (x + d/dx) / \sqrt{2}` as a continuous linear operator on the
+real Schwartz space $`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 noncomputable def hermiteAnnihilationCLM : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ) :=
   (Real.sqrt 2)⁻¹ • (SchwartzMap.smulLeftCLM ℝ (fun x : ℝ => x) + SchwartzMap.derivCLM ℝ ℝ)
 
-/-- The creation operator `a† = (x - d/dx) / √2` as a continuous linear operator on the real
-Schwartz space `𝓢(ℝ, ℝ)`. -/
+/-- The creation operator $`a^\dagger = (x - d/dx) / \sqrt{2}` as a continuous linear operator on
+the real Schwartz space $`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 noncomputable def hermiteCreationCLM : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ) :=
   (Real.sqrt 2)⁻¹ • (SchwartzMap.smulLeftCLM ℝ (fun x : ℝ => x) - SchwartzMap.derivCLM ℝ ℝ)
 
-/-- Pointwise evaluation of the annihilation operator `a f`. -/
+/-- Pointwise evaluation of the annihilation operator $`a f`. -/
 @[simp]
 theorem hermiteAnnihilationCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     hermiteAnnihilationCLM f x = (Real.sqrt 2)⁻¹ * (x * f x + deriv f x) := by
@@ -54,7 +64,7 @@ theorem hermiteAnnihilationCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     smulLeftCLM_apply_apply Function.HasTemperateGrowth.id',
     derivCLM_apply, smul_eq_mul]
 
-/-- Pointwise evaluation of the creation operator `a† f`. -/
+/-- Pointwise evaluation of the creation operator $`a^\dagger f`. -/
 @[simp]
 theorem hermiteCreationCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     hermiteCreationCLM f x = (Real.sqrt 2)⁻¹ * (x * f x - deriv f x) := by
@@ -63,8 +73,9 @@ theorem hermiteCreationCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     smulLeftCLM_apply_apply Function.HasTemperateGrowth.id',
     derivCLM_apply, smul_eq_mul]
 
-/-- **Annihilation action on Hermite functions.**
-`a (hermiteSchwartzMap n) = √n • hermiteSchwartzMap (n - 1)`. -/
+/-- *Annihilation action on Hermite functions.*
+$`a(\operatorname{hermiteSchwartzMap}(n)) = \sqrt{n} \cdot \operatorname{hermiteSchwartzMap}(n - 1)`.
+-/
 @[simp, grind =]
 theorem hermiteAnnihilationCLM_apply_hermiteSchwartzMap (n : ℕ) :
     hermiteAnnihilationCLM (hermiteSchwartzMap n) =
@@ -76,8 +87,9 @@ theorem hermiteAnnihilationCLM_apply_hermiteSchwartzMap (n : ℕ) :
   have hs2 : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
   rw [h2, ← mul_assoc, inv_mul_cancel₀ hs2, one_mul]
 
-/-- **Creation action on Hermite functions.**
-`a† (hermiteSchwartzMap n) = √(n + 1) • hermiteSchwartzMap (n + 1)`. -/
+/-- *Creation action on Hermite functions.*
+$`a^\dagger(\operatorname{hermiteSchwartzMap}(n)) = \sqrt{n + 1} \cdot \operatorname{hermiteSchwartzMap}(n + 1)`.
+-/
 @[simp, grind =]
 theorem hermiteCreationCLM_apply_hermiteSchwartzMap (n : ℕ) :
     hermiteCreationCLM (hermiteSchwartzMap n) =
@@ -115,8 +127,8 @@ private theorem derivCLM_comp_smulLeftCLM_id_sub_smulLeftCLM_id_comp_derivCLM :
   rw [hderiv]
   ring
 
-/-- **Canonical Commutation Relation (CCR) for the Hermite ladder operators.**
-`[a, a†] = a ∘L a† - a† ∘L a = id`. -/
+/-- *Canonical Commutation Relation (CCR) for the Hermite ladder operators.*
+$`[a, a^\dagger] = a \circ a^\dagger - a^\dagger \circ a = \operatorname{id}`. -/
 @[simp]
 theorem
 hermiteAnnihilationCLM_comp_hermiteCreationCLM_sub_hermiteCreationCLM_comp_hermiteAnnihilationCLM :
@@ -145,12 +157,13 @@ hermiteAnnihilationCLM_comp_hermiteCreationCLM_sub_hermiteCreationCLM_comp_hermi
       module
     _ = ContinuousLinearMap.id ℝ 𝓢(ℝ, ℝ) := by rw [hcomm, hc]; norm_num
 
-/-- The Hermite number operator `N = a† ∘L a` as a continuous linear operator on `𝓢(ℝ, ℝ)`. -/
+/-- The Hermite number operator $`N = a^\dagger \circ a` as a continuous linear operator on
+$`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 noncomputable def hermiteNumberCLM : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ) :=
   hermiteCreationCLM.comp hermiteAnnihilationCLM
 
 /-- Pointwise differential action of the number operator:
-`Nf = (x²f - f - f'') / 2`. -/
+$`Nf = (x^2 f - f - f'') / 2`. -/
 @[simp]
 theorem hermiteNumberCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     hermiteNumberCLM f x = ((x ^ 2 - 1) * f x - deriv (deriv f) x) / 2 := by
@@ -184,8 +197,8 @@ theorem hermiteNumberCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
   rw [hderivCLM]
   ring
 
-/-- **Action of the number operator on Hermite functions.**
-`N (hermiteSchwartzMap n) = n • hermiteSchwartzMap n`. -/
+/-- *Action of the number operator on Hermite functions.*
+$`N(\operatorname{hermiteSchwartzMap}(n)) = n \cdot \operatorname{hermiteSchwartzMap}(n)`. -/
 @[simp, grind =]
 theorem hermiteNumberCLM_apply_hermiteSchwartzMap (n : ℕ) :
     hermiteNumberCLM (hermiteSchwartzMap n) = (n : ℝ) • hermiteSchwartzMap n := by
@@ -199,13 +212,13 @@ theorem hermiteNumberCLM_apply_hermiteSchwartzMap (n : ℕ) :
       Real.mul_self_sqrt (by positivity)
     rw [hsq]
 
-/-- The harmonic oscillator operator `H = N + (1/2) • id` as a continuous linear operator on
-`𝓢(ℝ, ℝ)`. -/
+/-- The harmonic oscillator operator $`H = N + (1/2) \cdot id` as a continuous linear operator on
+$`\mathcal{S}(\mathbb{R}, \mathbb{R})`. -/
 noncomputable def hermiteOscillatorCLM : 𝓢(ℝ, ℝ) →L[ℝ] 𝓢(ℝ, ℝ) :=
   hermiteNumberCLM + (1 / 2 : ℝ) • ContinuousLinearMap.id ℝ 𝓢(ℝ, ℝ)
 
 /-- Pointwise differential action of the harmonic oscillator operator:
-`Hf = (-f'' + x²f) / 2`. -/
+$`Hf = (-f'' + x^2 f) / 2`. -/
 @[simp]
 theorem hermiteOscillatorCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     hermiteOscillatorCLM f x = (-deriv (deriv f) x + x ^ 2 * f x) / 2 := by
@@ -213,8 +226,9 @@ theorem hermiteOscillatorCLM_apply_apply (f : 𝓢(ℝ, ℝ)) (x : ℝ) :
     hermiteNumberCLM_apply_apply, smul_eq_mul]
   ring
 
-/-- **Action of the harmonic oscillator operator on Hermite functions.**
-`H (hermiteSchwartzMap n) = (n + 1/2) • hermiteSchwartzMap n`. -/
+/-- *Action of the harmonic oscillator operator on Hermite functions.*
+$`H(\operatorname{hermiteSchwartzMap}(n)) = (n + 1/2) \cdot \operatorname{hermiteSchwartzMap}(n)`.
+-/
 @[simp, grind =]
 theorem hermiteOscillatorCLM_apply_hermiteSchwartzMap (n : ℕ) :
     hermiteOscillatorCLM (hermiteSchwartzMap n) = ((n : ℝ) + 1 / 2) • hermiteSchwartzMap n := by

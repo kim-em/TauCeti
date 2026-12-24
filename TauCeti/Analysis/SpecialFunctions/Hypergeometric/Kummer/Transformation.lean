@@ -9,36 +9,42 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Data.Nat.Choose.Cast
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer's transformation of the regularized confluent hypergeometric function
 
-Write `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z = ∑ (a)ₙ zⁿ / (n! Γ(b + n))` for Olver's
-regularized Kummer function. Kummer's transformation (DLMF 13.2.39) states
+Write $`\mathbf{M}(a, b, z) =` {forward_lean}`Complex.regularizedHGFun {a} {b} z`
+$`= \sum_n (a)_n z^n / (n! \, \Gamma(b + n))` for Olver's regularized Kummer function. Kummer's
+transformation (DLMF 13.2.39) states
 
-`𝐌(a, b, z) = e^z 𝐌(b − a, b, −z)`
+$`\mathbf{M}(a, b, z) = e^z \mathbf{M}(b - a, b, -z)`
 
-for all complex `a`, `b`, `z`. Because `1 / Γ` vanishes at the poles of `Γ`, no hypothesis on `b`
-is needed.
+for all complex $`a`, $`b`, $`z`. Because $`1 / \Gamma` vanishes at the poles of $`\Gamma`, no
+hypothesis on $`b` is needed.
 
-The proof multiplies the power series of `e^z` and `𝐌(b − a, b, −z)`. With
-`(Γ(b + k))⁻¹ = (b + k)ₙ₋ₖ (Γ(b + n))⁻¹`, valid at the poles too, the `n`-th Cauchy coefficient
-is `∑ₖ (−1)ᵏ C(n, k) (b − a)ₖ (b + k)ₙ₋ₖ / (n! Γ(b + n))`. The Chu–Vandermonde identity
-`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer` evaluates the numerator sum
-`∑ₖ (−1)ᵏ C(n, k) (b − a)ₖ (b + k)ₙ₋ₖ` as `(a)ₙ`, so the coefficient is `(a)ₙ / (n! Γ(b + n))`.
+The proof multiplies the power series of $`e^z` and $`\mathbf{M}(b - a, b, -z)`. With
+$`(\Gamma(b + k))^{-1} = (b + k)_{n-k} (\Gamma(b + n))^{-1}`, valid at the poles too, the $`n`-th
+Cauchy coefficient is $`\sum_k (-1)^k \binom{n}{k} (b - a)_k (b + k)_{n-k} / (n! \, \Gamma(b + n))`.
+The Chu–Vandermonde identity {name}`TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer` evaluates the
+numerator sum $`\sum_k (-1)^k \binom{n}{k} (b - a)_k (b + k)_{n-k}` as $`(a)_n`, so the coefficient
+is $`(a)_n / (n! \Gamma(b + n))`.
 
 ## Main results
 
-* `Complex.sum_regularizedHGFunCoeff_singleton_mul_neg_one_pow`: the coefficient identity
-  `∑ₖ (−1)ᵏ 𝐌ₖ(b − a, b) / (n − k)! = 𝐌ₙ(a, b)` for the coefficients `𝐌ₙ` of the series.
-* `Complex.regularizedHGFun_singleton_eq_exp_mul`: DLMF 13.2.39.
-* `Complex.regularizedHGFun_singleton_self`: its case `a = b`, `𝐌(a, a, z) = e^z / Γ(a)`
-  (DLMF 13.6.1).
+* {forward}`Complex.sum_regularizedHGFunCoeff_singleton_mul_neg_one_pow`: the coefficient identity
+  $`\sum_k (-1)^k \mathbf{M}_k(b - a, b) / (n - k)! = \mathbf{M}_n(a, b)` for the coefficients
+  $`\mathbf{M}_n` of the series.
+* {forward}`Complex.regularizedHGFun_singleton_eq_exp_mul`: DLMF 13.2.39.
+* {forward}`Complex.regularizedHGFun_singleton_self`: its case $`a = b`,
+  $`\mathbf{M}(a, a, z) = e^z / \Gamma(a)` (DLMF 13.6.1).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 13.2.39, <https://dlmf.nist.gov/13.2.E39>, and
-  13.6.1, <https://dlmf.nist.gov/13.6.E1>.
+* NIST Digital Library of Mathematical Functions, 13.2.39, {url}`https://dlmf.nist.gov/13.2.E39`,
+  and 13.6.1, {url}`https://dlmf.nist.gov/13.6.E1`.
 -/
 
 public section
@@ -49,9 +55,10 @@ open scoped Nat
 
 namespace Complex
 
-/-- The coefficients of `𝐌(b − a, b, −z)`, convolved with those of `e^z`, are the coefficients of
-`𝐌(a, b, z)`: `∑ₖ (−1)ᵏ (b − a)ₖ / (k! (n − k)! Γ(b + k)) = (a)ₙ / (n! Γ(b + n))`, for every pair
-of complex parameters, including the poles of `Γ`. -/
+/-- The coefficients of $`\mathbf{M}(b - a, b, -z)`, convolved with those of $`e^z`, are the
+coefficients of $`\mathbf{M}(a, b, z)`:
+$`\sum_k (-1)^k (b - a)_k / (k! \, (n - k)! \, \Gamma(b + k)) = (a)_n / (n! \, \Gamma(b + n))`, for
+every pair of complex parameters, including the poles of $`\Gamma`. -/
 theorem sum_regularizedHGFunCoeff_singleton_mul_neg_one_pow (a b : ℂ) (n : ℕ) :
     ∑ k ∈ Finset.range (n + 1),
       regularizedHGFunCoeff {b - a} {b} k * (-1) ^ k * ((n - k)! : ℂ)⁻¹ =
@@ -77,8 +84,8 @@ theorem sum_regularizedHGFunCoeff_singleton_mul_neg_one_pow (a b : ℂ) (n : ℕ
     TauCeti.sum_neg_one_pow_mul_choose_ascPochhammer, sub_sub_cancel,
     regularizedHGFunCoeff_singleton]
 
-/-- **Kummer's transformation** (DLMF 13.2.39): `𝐌(a, b, z) = e^z 𝐌(b − a, b, −z)` for all
-complex `a`, `b`, `z`. -/
+/-- *Kummer's transformation* (DLMF 13.2.39): $`\mathbf{M}(a, b, z) = e^z \mathbf{M}(b - a, b, -z)`
+for all complex {lean}`a`, {lean}`b`, {lean}`z`. -/
 theorem regularizedHGFun_singleton_eq_exp_mul (a b z : ℂ) :
     regularizedHGFun {a} {b} z = exp z * regularizedHGFun {b - a} {b} (-z) := by
   have hcard : ({b - a} : Multiset ℂ).card ≤ ({b} : Multiset ℂ).card := by simp
@@ -99,8 +106,8 @@ theorem regularizedHGFun_singleton_eq_exp_mul (a b z : ℂ) :
   rw [mul_comm]
   exact (hasSum_regularizedHGFun (by simp) z).unique h
 
-/-- **DLMF 13.6.1** in regularized form: `𝐌(a, a, z) = e^z / Γ(a)` for all complex `a` and `z`,
-including the poles of `Γ`, where both sides vanish. -/
+/-- *DLMF 13.6.1* in regularized form: $`\mathbf{M}(a, a, z) = e^z / \Gamma(a)` for all complex
+{lean}`a` and {lean}`z`, including the poles of $`\Gamma`, where both sides vanish. -/
 @[simp, grind =]
 theorem regularizedHGFun_singleton_self (a z : ℂ) :
     regularizedHGFun {a} {a} z = exp z / Gamma a := by

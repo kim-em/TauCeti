@@ -14,49 +14,57 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.NumberTheory.ZetaValues
 import TauCeti.Analysis.SpecialFunctions.Exp.InvSubOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bose–Einstein integrals on the positive half-line
 
-For real parameters `p > 1` and `c > 0`, the Bose–Einstein (or Debye) integral
-`∫ y in Ioi 0, y ^ (p - 1) / (exp (c * y) - 1)` converges at `0` because `exp (c * y) - 1 ≥ c * y`
-leaves an integrable singularity `y ^ (p - 2)`, and at `+∞` because of exponential decay. Expanding
-`1 / (exp (c * y) - 1) = ∑' n : ℕ, exp (-c * (n + 1) * y)` and integrating term-by-term evaluates
-the integral in terms of `Real.Gamma p` and the Hurwitz/Riemann zeta series
-`∑' n : ℕ, 1 / (n + 1) ^ p` (as well as `riemannZeta p` after coercion to `ℂ`).
+For real parameters $`p > 1` and $`c > 0`, the Bose–Einstein (or Debye) integral
+{forward_lean}`∫ y in Set.Ioi 0, y ^ (p - 1) / (Real.exp (c * y) - 1)` converges at $`0` because
+$`\exp (c \cdot y) - 1 \ge c \cdot y` leaves an integrable singularity $`y^{p - 2}`, and at
+$`+\infty` because of exponential decay. Expanding
+{forward_lean}`1 / (Real.exp (c * y) - 1) = ∑' n : ℕ, Real.exp (-c * (n + 1) * y)` and integrating
+term-by-term evaluates the integral in terms of {forward_lean}`Real.Gamma p` and the Hurwitz/Riemann
+zeta series {forward_lean}`∑' n : ℕ, 1 / (n + 1) ^ p` (as well as {forward_lean}`riemannZeta p`
+after coercion to $`\mathbb{C}`).
 
-At odd positive integer powers `y ^ (2 * s - 1)` (`p = 2 * s`), Euler's even-zeta identity
-`hasSum_zeta_nat` expresses the integral in closed form through the Bernoulli number
-`bernoulli (2 * s)`. When `c = 2 * π`, these moments `(-1) ^ (s + 1) * bernoulli (2 * s) / (4 * s)`
-convert the Taylor expansion of `Im f(n + i * y)` into the Bernoulli derivative terms of the
-Abel–Plana summation formula.
+At odd positive integer powers $`y^{2 \cdot s - 1}` ($`p = 2 \cdot s`), Euler's even-zeta identity
+{name}`hasSum_zeta_nat` expresses the integral in closed form through the Bernoulli number
+{forward_lean}`bernoulli (2 * s)`. When $`c = 2 \cdot \pi`, these moments
+{forward_lean}`(-1) ^ (s + 1) * bernoulli (2 * s) / (4 * s)` convert the Taylor expansion of
+$`\operatorname{Im} f(n + i \cdot y)` into the Bernoulli derivative terms of the Abel–Plana
+summation formula.
 
 ## Main declarations
 
-* `TauCeti.integrableOn_rpow_div_exp_mul_sub_one`: integrability of
-  `y ^ (p - 1) / (exp (c * y) - 1)` on `(0, ∞)` for `p > 1` and `c > 0`.
-* `TauCeti.integrableOn_pow_div_exp_mul_sub_one`: integrability of `y ^ k / (exp (c * y) - 1)` on
-  `(0, ∞)` for `k : ℕ` with `1 ≤ k` and `c > 0`.
-* `TauCeti.hasSum_integral_Ioi_rpow_div_exp_mul_sub_one`: series evaluation of the Bose–Einstein
-  integral as `∑_n Γ(p) / (c * (n + 1)) ^ p`.
-* `TauCeti.integral_Ioi_rpow_div_exp_mul_sub_one`: evaluation as
-  `Γ(p) / c ^ p * ∑' n : ℕ, 1 / (n + 1) ^ p`.
-* `TauCeti.ofReal_integral_Ioi_rpow_div_exp_mul_sub_one`: complex-coerced evaluation in terms of
-  `riemannZeta p`.
-* `TauCeti.integral_Ioi_pow_div_exp_mul_sub_one`: closed form at odd integer exponents `2 * s - 1`
-  in terms of `bernoulli (2 * s)`.
-* `TauCeti.integral_Ioi_pow_div_exp_two_pi_mul_sub_one` and
-  `TauCeti.integral_Ioi_self_div_exp_two_pi_mul_sub_one`: specializations to `c = 2 * π`.
-* `TauCeti.two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_one` and
-  `TauCeti.two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_two_pi_mul_sub_one`:
-  normalized odd-moment identities `(2 * (-1)^(s - 1) / (2s - 1)!) * ∫ ...` in terms of
-  `bernoulli (2 * s) / (2 * s)!`.
+* {forward}`TauCeti.integrableOn_rpow_div_exp_mul_sub_one`: integrability of
+  $`y^{p - 1} / (\exp (c \cdot y) - 1)` on $`(0, \infty)` for $`p > 1` and $`c > 0`.
+* {forward}`TauCeti.integrableOn_pow_div_exp_mul_sub_one`: integrability of
+  $`y^k / (\exp (c \cdot y) - 1)` on $`(0, \infty)` for $`k : \mathbb{N}` with $`1 \le k` and
+  $`c > 0`.
+* {forward}`TauCeti.hasSum_integral_Ioi_rpow_div_exp_mul_sub_one`: series evaluation of the
+  Bose–Einstein integral as $`\sum_n \Gamma(p) / (c \cdot (n + 1))^p`.
+* {forward}`TauCeti.integral_Ioi_rpow_div_exp_mul_sub_one`: evaluation as
+  $`\Gamma(p) / c^p \cdot \sum_{n \in \mathbb{N}} 1 / (n + 1)^p`.
+* {forward}`TauCeti.ofReal_integral_Ioi_rpow_div_exp_mul_sub_one`: complex-coerced evaluation in
+  terms of {forward_lean}`riemannZeta p`.
+* {forward}`TauCeti.integral_Ioi_pow_div_exp_mul_sub_one`: closed form at odd integer exponents
+  $`2 \cdot s - 1` in terms of {forward_lean}`bernoulli (2 * s)`.
+* {forward}`TauCeti.integral_Ioi_pow_div_exp_two_pi_mul_sub_one` and
+  {forward}`TauCeti.integral_Ioi_self_div_exp_two_pi_mul_sub_one`: specializations to
+  $`c = 2 \cdot \pi`.
+* {forward}`TauCeti.two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_one` and
+  {forward}`TauCeti.two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_two_pi_mul_sub_one`:
+  normalized odd-moment identities $`(2 \cdot (-1)^{s - 1} / (2s - 1)!) \cdot \int \ldots` in terms
+  of {forward_lean}`bernoulli (2 * s) / (Nat.factorial (2 * s))`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §25.5(i), formula 25.5.1, and §2.10(i),
+* NIST _Digital Library of Mathematical Functions_, §25.5(i), formula 25.5.1, and §2.10(i),
   formula 2.10.2.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Chapter 8, §3.3.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Chapter 8, §3.3.
 -/
 
 public section
@@ -66,8 +74,8 @@ namespace TauCeti
 open Filter Finset MeasureTheory Real Set
 open scoped Nat Topology
 
-/-- For `p > 1` and `c > 0`, the Bose–Einstein integrand `y ^ (p - 1) / (exp (c * y) - 1)` is
-integrable on `(0, ∞)`. -/
+/-- For $`p > 1` and $`c > 0`, the Bose–Einstein integrand $`y^{p - 1} / (\exp (c \cdot y) - 1)` is
+integrable on $`(0, \infty)`. -/
 theorem integrableOn_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 < c) :
     IntegrableOn (fun y : ℝ => y ^ (p - 1) / (exp (c * y) - 1)) (Ioi 0) := by
   have hmeas : AEStronglyMeasurable (fun y : ℝ => y ^ (p - 1) / (exp (c * y) - 1))
@@ -106,17 +114,17 @@ theorem integrableOn_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 <
   rw [← Ioo_union_Ici_eq_Ioi zero_lt_one]
   exact hzero.union ((integrableOn_Ici_iff_integrableOn_Ioi).2 htop_Ioi)
 
-/-- Natural-power specialization of `integrableOn_rpow_div_exp_mul_sub_one`: for `1 ≤ k` and
-`c > 0`, `y ^ k / (exp (c * y) - 1)` is integrable on `(0, ∞)`. -/
+/-- Natural-power specialization of {name}`integrableOn_rpow_div_exp_mul_sub_one`: for $`1 \le k`
+and $`c > 0`, $`y^k / (\exp (c \cdot y) - 1)` is integrable on $`(0, \infty)`. -/
 theorem integrableOn_pow_div_exp_mul_sub_one {k : ℕ} (hk : 1 ≤ k) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun y : ℝ => y ^ k / (exp (c * y) - 1)) (Ioi 0) := by
   refine (integrableOn_rpow_div_exp_mul_sub_one (p := k + 1)
     (by exact_mod_cast Nat.succ_lt_succ hk) hc).congr_fun (fun y _ => ?_) measurableSet_Ioi
   simp [rpow_natCast]
 
-/-- Series evaluation of the Bose–Einstein integral: for `p > 1` and `c > 0`,
-`∫ y in Ioi 0, y ^ (p - 1) / (exp (c * y) - 1)` is the sum of `Γ(p) / (c * (n + 1)) ^ p` over
-`n : ℕ`. -/
+/-- Series evaluation of the Bose–Einstein integral: for $`p > 1` and $`c > 0`,
+{lean}`∫ y in Ioi 0, y ^ (p - 1) / (exp (c * y) - 1)` is the sum of
+$`\Gamma(p) / (c \cdot (n + 1))^p` over $`n : \mathbb{N}`. -/
 theorem hasSum_integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 < c) :
     HasSum (fun n : ℕ => Gamma p / (c * (n + 1)) ^ p)
       (∫ y in Ioi (0 : ℝ), y ^ (p - 1) / (exp (c * y) - 1)) := by
@@ -142,8 +150,8 @@ theorem hasSum_integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (h
   simp only [rpow_one, sub_add_cancel, div_one] at hterm
   simpa [F, rpow_neg hcn.le, div_eq_inv_mul] using hterm.symm
 
-/-- Evaluation of the Bose–Einstein integral in terms of `Real.Gamma` and the series
-`∑' n : ℕ, 1 / (n + 1) ^ p`. -/
+/-- Evaluation of the Bose–Einstein integral in terms of {name}`Real.Gamma` and the series
+{forward_lean}`∑' n : ℕ, 1 / (n + 1) ^ p`. -/
 theorem integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 < c) :
     ∫ y in Ioi (0 : ℝ), y ^ (p - 1) / (exp (c * y) - 1) =
       Gamma p / c ^ p * ∑' n : ℕ, 1 / (n + 1 : ℝ) ^ p := by
@@ -156,8 +164,8 @@ theorem integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 <
   rw [hrewrite] at hsum
   exact hsum.unique (((summable_mul_left_iff hconst).mp hsum.summable).hasSum.mul_left _)
 
-/-- Evaluation of the Bose–Einstein integral coerced to `ℂ` in terms of `riemannZeta p` for real
-`p > 1` and `c > 0`. -/
+/-- Evaluation of the Bose–Einstein integral coerced to $`\mathbb{C}` in terms of
+{lean}`riemannZeta p` for real $`p > 1` and $`c > 0`. -/
 theorem ofReal_integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (hc : 0 < c) :
     ((∫ y in Ioi (0 : ℝ), y ^ (p - 1) / (exp (c * y) - 1) : ℝ) : ℂ) =
       ((Gamma p / c ^ p : ℝ) : ℂ) * riemannZeta p := by
@@ -169,9 +177,9 @@ theorem ofReal_integral_Ioi_rpow_div_exp_mul_sub_one {p c : ℝ} (hp : 1 < p) (h
   have hn : (0 : ℝ) ≤ n + 1 := by positivity
   simp [Complex.ofReal_cpow hn]
 
-/-- Closed-form evaluation of the odd-moment Bose–Einstein integral: for `s ≥ 1` and `c > 0`,
-`∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (c * y) - 1) =
-  (-1) ^ (s + 1) * (2 * π / c) ^ (2 * s) * bernoulli (2 * s) / (4 * s)`. -/
+/-- Closed-form evaluation of the odd-moment Bose–Einstein integral: for $`s \ge 1` and $`c > 0`,
+{lean}`∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (c * y) - 1) = (-1) ^ (s + 1) * (2 * π / c) ^ (2 * s) * bernoulli (2 * s) / (4 * s)`.
+-/
 theorem integral_Ioi_pow_div_exp_mul_sub_one {s : ℕ} (hs : 1 ≤ s) {c : ℝ} (hc : 0 < c) :
     ∫ y in Ioi (0 : ℝ), y ^ (2 * s - 1) / (exp (c * y) - 1) =
       (-1 : ℝ) ^ (s + 1) * (2 * π / c) ^ (2 * s) * bernoulli (2 * s) / (4 * s) := by
@@ -202,26 +210,27 @@ theorem integral_Ioi_pow_div_exp_mul_sub_one {s : ℕ} (hs : 1 ≤ s) {c : ℝ} 
   field_simp
   ring
 
-/-- Specialization of `integral_Ioi_pow_div_exp_mul_sub_one` to `c = 2 * π`, the kernel appearing
-in the Abel–Plana formula: `∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (2 * π * y) - 1) =
-(-1) ^ (s + 1) * bernoulli (2 * s) / (4 * s)`. -/
+/-- Specialization of {name}`integral_Ioi_pow_div_exp_mul_sub_one` to $`c = 2 \cdot \pi`, the kernel
+appearing in the Abel–Plana formula:
+{lean}`∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (2 * π * y) - 1) = (-1) ^ (s + 1) * bernoulli (2 * s) / (4 * s)`.
+-/
 theorem integral_Ioi_pow_div_exp_two_pi_mul_sub_one {s : ℕ} (hs : 1 ≤ s) :
     ∫ y in Ioi (0 : ℝ), y ^ (2 * s - 1) / (exp (2 * π * y) - 1) =
       (-1 : ℝ) ^ (s + 1) * bernoulli (2 * s) / (4 * s) := by
   rw [integral_Ioi_pow_div_exp_mul_sub_one hs two_pi_pos, div_self two_pi_pos.ne', one_pow,
     mul_one]
 
-/-- The first odd moment (`s = 1`) for the Abel–Plana kernel:
-`∫ y in Ioi 0, y / (exp (2 * π * y) - 1) = 1 / 24`. -/
+/-- The first odd moment ($`s = 1`) for the Abel–Plana kernel:
+{lean}`∫ y in Ioi 0, y / (exp (2 * π * y) - 1) = 1 / 24`. -/
 theorem integral_Ioi_self_div_exp_two_pi_mul_sub_one :
     ∫ y in Ioi (0 : ℝ), y / (exp (2 * π * y) - 1) = 1 / 24 := by
   have h := integral_Ioi_pow_div_exp_two_pi_mul_sub_one (s := 1) le_rfl
   rw [bernoulli_two] at h
   simpa using (h.trans (by norm_num))
 
-/-- Normalized odd-moment Bose–Einstein identity: for `s ≥ 1` and `c > 0`,
-`2 * ((-1) ^ (s - 1) / (2 * s - 1)!) * ∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (c * y) - 1) =
-  (2 * π / c) ^ (2 * s) * bernoulli (2 * s) / (2 * s)!`. -/
+/-- Normalized odd-moment Bose–Einstein identity: for $`s \ge 1` and $`c > 0`,
+{lean}`2 * ((-1) ^ (s - 1) / (2 * s - 1)!) * ∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (c * y) - 1) = (2 * π / c) ^ (2 * s) * bernoulli (2 * s) / (2 * s)!`.
+-/
 theorem two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_one
     {s : ℕ} (hs : 1 ≤ s) {c : ℝ} (hc : 0 < c) :
     2 * ((-1 : ℝ) ^ (s - 1) / (2 * s - 1)!) *
@@ -252,9 +261,10 @@ theorem two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_o
         rw [hpow, one_mul]
 
 /-- Specialization of
-`two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_one` to `c = 2 * π`:
-`2 * ((-1) ^ (s - 1) / (2 * s - 1)!) * ∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (2 * π * y) - 1) =
-  bernoulli (2 * s) / (2 * s)!`. -/
+{name}`two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_mul_sub_one` to
+$`c = 2 \cdot \pi`:
+{lean}`2 * ((-1) ^ (s - 1) / (2 * s - 1)!) * ∫ y in Ioi 0, y ^ (2 * s - 1) / (exp (2 * π * y) - 1) = bernoulli (2 * s) / (2 * s)!`.
+-/
 theorem two_mul_neg_one_pow_div_factorial_mul_integral_Ioi_pow_div_exp_two_pi_mul_sub_one
     {s : ℕ} (hs : 1 ≤ s) :
     2 * ((-1 : ℝ) ^ (s - 1) / (2 * s - 1)!) *

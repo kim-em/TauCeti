@@ -12,29 +12,31 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # The addition theorem for the Jacobi elliptic functions
 
-For a modulus `k` with `k ^ 2 < 1`, we prove the addition theorem for the real Jacobi elliptic
-functions (DLMF 22.8.1–22.8.3): writing `D = 1 - k² sn²(u) sn²(v)`,
+For a modulus $`k` with $`k^2 < 1`, we prove the addition theorem for the real Jacobi elliptic
+functions (DLMF 22.8.1–22.8.3): writing $`D = 1 - k^2 sn^2(u) sn^2(v)`,
 
-* `sn(u + v) = (sn u · cn v · dn v + sn v · cn u · dn u) / D`;
-* `cn(u + v) = (cn u · cn v - sn u · dn u · sn v · dn v) / D`;
-* `dn(u + v) = (dn u · dn v - k² · sn u · cn u · sn v · cn v) / D`,
+* $`sn(u + v) = (sn u \cdot cn v \cdot dn v + sn v \cdot cn u \cdot dn u) / D`;
+* $`cn(u + v) = (cn u \cdot cn v - sn u \cdot dn u \cdot sn v \cdot dn v) / D`;
+* $`dn(u + v) = (dn u \cdot dn v - k^2 \cdot sn u \cdot cn u \cdot sn v \cdot cn v) / D`,
 
-together with the positivity of the common denominator `D`.
+together with the positivity of the common denominator $`D`.
 
 ## Implementation notes
 
-The proof is Euler's: fix `a = u + v` and regard each right-hand side as a function of `t = u`,
-with `v = a - t`. The derivatives `sn′ = cn dn`, `cn′ = -sn dn`, `dn′ = -k² sn cn` and the
-identities `sn² + cn² = 1`, `dn² + k² sn² = 1` show that its derivative vanishes, so it is
-constant in `t`; its value at `t = 0` is the left-hand side.
+The proof is Euler's: fix $`a = u + v` and regard each right-hand side as a function of $`t = u`,
+with $`v = a - t`. The derivatives $`sn' = cn dn`, $`cn' = -sn dn`, $`dn' = -k^2 sn cn` and the
+identities $`sn^2 + cn^2 = 1`, $`dn^2 + k^2 sn^2 = 1` show that its derivative vanishes, so it is
+constant in $`t`; its value at $`t = 0` is the left-hand side.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §22.8, <https://dlmf.nist.gov/22.8>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §22.2.
+* NIST _Digital Library of Mathematical Functions_, §22.8, {url}`https://dlmf.nist.gov/22.8`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §22.2.
 -/
 
 public section
@@ -43,7 +45,8 @@ namespace TauCeti.Real
 
 open _root_.Real
 
-/-- The denominator `1 - k² sn²(u) sn²(v)` of the addition theorem is positive for `k ^ 2 < 1`. -/
+/-- The denominator $`1 - k^2 sn^2(u) sn^2(v)` of the addition theorem is positive for $`k^2 < 1`.
+-/
 theorem one_sub_sq_mul_jacobiSn_sq_mul_jacobiSn_sq_pos {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     0 < 1 - k ^ 2 * jacobiSn k u ^ 2 * jacobiSn k v ^ 2 := by
   have h : k ^ 2 * jacobiSn k u ^ 2 * jacobiSn k v ^ 2 ≤ k ^ 2 := by
@@ -73,9 +76,9 @@ private theorem hasDerivAt_jacobiDn_const_sub (t : ℝ) :
       (-(-k ^ 2 * jacobiSn k (a - t) * jacobiCn k (a - t))) t :=
   (hasDerivAt_jacobiDn hk (a - t)).comp_const_sub a t
 
-/-- Euler's argument: let `N` be a differentiable function of `t` whose derivative `N'` satisfies
-`N' D = N D'`, where `D(t) = 1 - k² sn²(t) sn²(a - t)`. Then `N / D` is constant, equal to its
-value `N 0` at `t = 0`. -/
+/-- Euler's argument: let {lean}`N` be a differentiable function of {lean}`t` whose derivative
+{lean}`N'` satisfies $`N' D = N D'`, where $`D(t) = 1 - k^2 sn^2(t) sn^2(a - t)`. Then $`N / D` is
+constant, equal to its value {lean}`N 0` at $`t = 0`. -/
 private theorem div_eq_of_hasDerivAt {N N' : ℝ → ℝ} (hN : ∀ t, HasDerivAt N (N' t) t)
     (h : ∀ t, N' t * (1 - k ^ 2 * jacobiSn k t ^ 2 * jacobiSn k (a - t) ^ 2) =
       N t * (-2 * k ^ 2 * jacobiSn k t * jacobiSn k (a - t) *
@@ -103,8 +106,9 @@ end Euler
 
 /-! ### The addition theorem -/
 
-/-- **The addition theorem for `sn`** (DLMF 22.8.1):
-`sn(u + v) = (sn u · cn v · dn v + sn v · cn u · dn u) / (1 - k² sn²(u) sn²(v))`. -/
+/-- *The addition theorem for $`\operatorname{sn}`* (DLMF 22.8.1):
+$`sn(u + v) = (sn u \cdot cn v \cdot dn v + sn v \cdot cn u \cdot dn u) / (1 - k^2 sn^2(u) sn^2(v))`.
+-/
 theorem jacobiSn_add {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     jacobiSn k (u + v) =
       (jacobiSn k u * jacobiCn k v * jacobiDn k v + jacobiSn k v * jacobiCn k u * jacobiDn k u) /
@@ -134,8 +138,9 @@ theorem jacobiSn_add {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     zero_mul, mul_one, zero_add] at h
   exact h.symm
 
-/-- **The addition theorem for `cn`** (DLMF 22.8.2):
-`cn(u + v) = (cn u · cn v - sn u · dn u · sn v · dn v) / (1 - k² sn²(u) sn²(v))`. -/
+/-- *The addition theorem for $`\operatorname{cn}`* (DLMF 22.8.2):
+$`cn(u + v) = (cn u \cdot cn v - sn u \cdot dn u \cdot sn v \cdot dn v) / (1 - k^2 sn^2(u) sn^2(v))`.
+-/
 theorem jacobiCn_add {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     jacobiCn k (u + v) =
       (jacobiCn k u * jacobiCn k v - jacobiSn k u * jacobiDn k u * jacobiSn k v * jacobiDn k v) /
@@ -162,8 +167,9 @@ theorem jacobiCn_add {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     zero_mul, mul_one, one_mul] at h
   exact h.symm
 
-/-- **The addition theorem for `dn`** (DLMF 22.8.3):
-`dn(u + v) = (dn u · dn v - k² · sn u · cn u · sn v · cn v) / (1 - k² sn²(u) sn²(v))`. -/
+/-- *The addition theorem for $`\operatorname{dn}`* (DLMF 22.8.3):
+$`dn(u + v) = (dn u \cdot dn v - k^2 \cdot sn u \cdot cn u \cdot sn v \cdot cn v) / (1 - k^2 sn^2(u) sn^2(v))`.
+-/
 theorem jacobiDn_add {k : ℝ} (hk : k ^ 2 < 1) (u v : ℝ) :
     jacobiDn k (u + v) =
       (jacobiDn k u * jacobiDn k v -

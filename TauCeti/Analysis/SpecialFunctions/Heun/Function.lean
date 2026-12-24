@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Heun.LocalSolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Heun functions relative to `0` and `1`
+# Heun functions relative to $`0` and $`1`
 
-A Heun function relative to the singular points `0` and `1` is a solution of Heun's equation that
-is analytic at both (DLMF 31.4). For `1 < ‖a‖` the local solution `Hl(a, q; α, β, γ, δ; ·)` at `0`
-is such a function exactly when it continues analytically from the unit disc to the disc
-`‖z‖ < ‖a‖`; the accessory parameters `q` for which this happens are the eigenvalues.
+A Heun function relative to the singular points $`0` and $`1` is a solution of Heun's equation that
+is analytic at both (DLMF 31.4). For $`1 < \|a\|` the local solution
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)` at $`0` is such a function exactly
+when it continues analytically from the unit disc to the disc $`\|z\| < \|a\|`; the accessory
+parameters $`q` for which this happens are the eigenvalues.
 
 ## Main definitions
 
-* `TauCeti.IsHeunEigenvalue01 a α β γ δ q`: the local solution at `0` with accessory parameter `q`
-  continues analytically to the disc `‖z‖ < ‖a‖`.
+* {forward_lean}`TauCeti.IsHeunEigenvalue01 a α β γ δ q`: the local solution at $`0` with accessory
+  parameter $`q` continues analytically to the disc $`\|z\| < \|a\|`.
 
 ## Main results
 
-* `TauCeti.isHeunEigenvalue01_of_norm_le_one`: for `‖a‖ ≤ 1` the condition always holds.
-* `TauCeti.IsHeunEigenvalue01.exists_isHeunSolutionOn`: the continuation of the local solution
-  solves Heun's equation.
+* {forward}`TauCeti.isHeunEigenvalue01_of_norm_le_one`: for $`\|a\| \le 1` the condition always
+  holds.
+* {forward}`TauCeti.IsHeunEigenvalue01.exists_isHeunSolutionOn`: the continuation of the local
+  solution solves Heun's equation.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, §31.4.
+* _NIST Digital Library of Mathematical Functions_, §31.4.
 
-The definition `IsHeunEigenvalue01` is adapted from `DLMF/Heun/HeunFunctions.lean` of B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>).
+The definition {forward (full := TauCeti.IsHeunEigenvalue01)}`IsHeunEigenvalue01` is adapted from
+[DLMF/Heun/HeunFunctions.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/HeunFunctions.lean)
+of B. Braams, lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -42,28 +48,29 @@ namespace TauCeti
 
 variable {a q α β γ δ : ℂ}
 
-/-- `q` is an eigenvalue of the Heun-function problem relative to `{0, 1}` (DLMF 31.4): the local
-solution `Hl(a, q; α, β, γ, δ; ·)` continues analytically from the unit disc to the disc
-`‖z‖ < ‖a‖`. The condition is meant for `1 < ‖a‖`, when it says that the local solution at `0` is
-also analytic at the singular point `1`; for `‖a‖ ≤ 1` it always holds. -/
+/-- {lean}`q` is an eigenvalue of the Heun-function problem relative to $`\{0, 1\}` (DLMF 31.4): the
+local solution $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; \cdot)` continues
+analytically from the unit disc to the disc $`\|z\| < \|a\|`. The condition is meant for
+$`1 < \|a\|`, when it says that the local solution at $`0` is also analytic at the singular point
+$`1`; for $`\|a\| \le 1` it always holds. -/
 def IsHeunEigenvalue01 (a α β γ δ q : ℂ) : Prop :=
   ∃ f : ℂ → ℂ, AnalyticOnNhd ℂ f (ball 0 ‖a‖) ∧
     ∀ z ∈ ball (0 : ℂ) 1, f z = heunLocal a q α β γ δ z
 
-/-- The defining condition of `IsHeunEigenvalue01`. -/
+/-- The defining condition of {name}`IsHeunEigenvalue01`. -/
 theorem isHeunEigenvalue01_iff : IsHeunEigenvalue01 a α β γ δ q ↔ ∃ f : ℂ → ℂ,
     AnalyticOnNhd ℂ f (ball 0 ‖a‖) ∧ ∀ z ∈ ball (0 : ℂ) 1, f z = heunLocal a q α β γ δ z :=
   Iff.rfl
 
-/-- For `‖a‖ ≤ 1` the condition `IsHeunEigenvalue01` is void: the local solution is analytic on
-`‖z‖ < ‖a‖`. -/
+/-- For $`\|a\| \le 1` the condition {name}`IsHeunEigenvalue01` is void: the local solution is
+analytic on $`\|z\| < \|a\|`. -/
 theorem isHeunEigenvalue01_of_norm_le_one (ha : ‖a‖ ≤ 1) : IsHeunEigenvalue01 a α β γ δ q :=
   isHeunEigenvalue01_iff.mpr
     ⟨heunLocal a q α β γ δ, min_eq_right ha ▸ analyticOnNhd_heunLocal, fun _ _ ↦ rfl⟩
 
-/-- **Heun functions.** For `γ ∉ {0, -1, -2, …}`, if `q` is an eigenvalue relative to `{0, 1}` then
-the local solution at `0` has an analytic continuation `f` to the disc `‖z‖ < ‖a‖`, which solves
-Heun's equation there off `0` and `1`. -/
+/-- *Heun functions.* For $`\gamma \notin \{0, -1, -2, \ldots\}`, if {lean}`q` is an eigenvalue
+relative to $`\{0, 1\}` then the local solution at $`0` has an analytic continuation $`f` to the
+disc $`\|z\| < \|a\|`, which solves Heun's equation there off $`0` and $`1`. -/
 theorem IsHeunEigenvalue01.exists_isHeunSolutionOn (h : IsHeunEigenvalue01 a α β γ δ q)
     (hγ : ∀ n : ℕ, γ ≠ -n) :
     ∃ f : ℂ → ℂ, AnalyticOnNhd ℂ f (ball 0 ‖a‖) ∧ EqOn f (heunLocal a q α β γ δ) (ball 0 1) ∧

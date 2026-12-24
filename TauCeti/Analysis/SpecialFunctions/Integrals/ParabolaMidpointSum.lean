@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Order.Interval.Set.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Midpoint sums under a parabola
 
-The integral of the parabola `R - a u²` over an interval is computed in closed form, and the
-means of the parabola over unit intervals centred at points that are pairwise at least `1` apart
-sum to at most the area `(4 / 3) R √(R / a)` between the parabola and the axis: the unit intervals
-do not overlap, and the parabola lies below its positive part.
+The integral of the parabola $`R - a u^2` over an interval is computed in closed form, and the means
+of the parabola over unit intervals centred at points that are pairwise at least $`1` apart sum to
+at most the area $`(4 / 3) R \sqrt{R / a}` between the parabola and the axis: the unit intervals do
+not overlap, and the parabola lies below its positive part.
 
 ## Main results
 
-* `TauCeti.integral_sub_mul_sq`: `∫_{u₀}^{u₁} (R - a u²) du = R (u₁ - u₀) - a (u₁³ - u₀³) / 3`.
-* `TauCeti.sum_sub_mul_sq_add_le`: at points `x_i` that are pairwise at least `1` apart, the
-  values `R - a (x_i² + 1 / 12)` (the means of the parabola `R - a u²` over the unit intervals
-  centred at the `x_i`) sum to at most `(4 / 3) R √(R / a)`, the area under the parabola.
+* {forward}`TauCeti.integral_sub_mul_sq`:
+  $`\int_{u_0}^{u_1} (R - a u^2) du = R (u_1 - u_0) - a (u_1^3 - u_0^3) / 3`.
+* {forward}`TauCeti.sum_sub_mul_sq_add_le`: at points $`x_i` that are pairwise at least $`1` apart,
+  the values $`R - a (x_i^2 + 1 / 12)` (the means of the parabola $`R - a u^2` over the unit
+  intervals centred at the $`x_i`) sum to at most $`(4 / 3) R \sqrt{R / a}`, the area under the
+  parabola.
 -/
 
 public section
@@ -30,7 +35,7 @@ open MeasureTheory Set Real
 
 namespace TauCeti
 
-/-- `∫_{u₀}^{u₁} (R - a u²) du = R (u₁ - u₀) - a (u₁³ - u₀³) / 3`. -/
+/-- $`\int_{u_0}^{u_1} (R - a u^2) du = R (u_1 - u_0) - a (u_1^3 - u_0^3) / 3`. -/
 theorem integral_sub_mul_sq (R a u₀ u₁ : ℝ) :
     ∫ u in u₀..u₁, (R - a * u ^ 2) = R * (u₁ - u₀) - a * (u₁ ^ 3 - u₀ ^ 3) / 3 := by
   rw [intervalIntegral.integral_sub intervalIntegrable_const
@@ -39,10 +44,10 @@ theorem integral_sub_mul_sq (R a u₀ u₁ : ℝ) :
   simp only [intervalIntegral.integral_const, integral_pow, smul_eq_mul]
   ring
 
-/-- **Midpoint sums under a parabola.** If the points `x i` are pairwise at least `1` apart, then
-`∑ i, (R - a (x i² + 1 / 12)) ≤ (4 / 3) R √(R / a)`. The summand is the mean of the parabola
-`R - a u²` over the unit interval centred at `x i`, and the right side is the area between the
-parabola and the axis (zero when `R ≤ 0`). -/
+/-- *Midpoint sums under a parabola.* If the points $`x(i)` are pairwise at least $`1` apart, then
+$`\sum_i \left(R - a\left(x(i)^2 + \frac{1}{12}\right)\right) \le \frac{4}{3} R \sqrt{R / a}`. The
+summand is the mean of the parabola $`R - a u^2` over the unit interval centred at $`x(i)`, and the
+right side is the area between the parabola and the axis (zero when $`R \le 0`). -/
 theorem sum_sub_mul_sq_add_le {ι : Type*} (s : Finset ι) (x : ι → ℝ)
     (hx : (s : Set ι).Pairwise fun i j ↦ 1 ≤ |x i - x j|) {a : ℝ} (ha : 0 < a) (R : ℝ) :
     ∑ i ∈ s, (R - a * (x i ^ 2 + 1 / 12)) ≤ 4 / 3 * R * √(R / a) := by

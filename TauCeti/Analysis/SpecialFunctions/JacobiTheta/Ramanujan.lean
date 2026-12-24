@@ -8,51 +8,56 @@ module
 public import TauCeti.Analysis.SpecialFunctions.JacobiTheta.Basic
 import TauCeti.Analysis.SpecialFunctions.JacobiTripleProduct
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramanujan's general theta function
 
 Ramanujan's general theta function is the bilateral series
-`f(a, b) = ∑_{n ∈ ℤ} a^{n(n+1)/2} b^{n(n-1)/2}`,
-whose exponents `n(n+1)/2` and `n(n-1)/2` are natural numbers. In a normed division ring it
-converges absolutely for `‖a b‖ < 1`. It is symmetric in a commutative semiring,
-`f(a, b) = f(b, a)`, and `f(a, 0) = 1 + a`, `f(0, b) = 1 + b`.
+$`f(a, b) = \sum_{n \in \mathbb{Z}} a^{n(n+1)/2} b^{n(n-1)/2}`,
+whose exponents $`n(n+1)/2` and $`n(n-1)/2` are natural numbers. In a normed division ring it
+converges absolutely for $`\|a b\| < 1`. It is symmetric in a commutative semiring,
+$`f(a, b) = f(b, a)`, and $`f(a, 0) = 1 + a`, $`f(0, b) = 1 + b`.
 
-With the nome `q = e^{iπτ}`, Jacobi's `θ₃(z|τ)` is `f(q e^{2iz}, q e^{-2iz})`, and in a complete
-normed field Jacobi's triple product identity takes Ramanujan's form
-`f(a, b) = (-a; ab)_∞ (-b; ab)_∞ (ab; ab)_∞` for `‖a b‖ < 1`, where
-`(x; q)_∞ = ∏_{n ≥ 0} (1 - x qⁿ)`.
+With the nome $`q = e^{i\pi\tau}`, Jacobi's $`\theta_3(z|\tau)` is $`f(q e^{2iz}, q e^{-2iz})`, and
+in a complete normed field Jacobi's triple product identity takes Ramanujan's form
+$`f(a, b) = (-a; ab)_\infty (-b; ab)_\infty (ab; ab)_\infty` for $`\|a b\| < 1`, where
+$`(x; q)_\infty = \prod_{n \ge 0} (1 - x q^n)`.
 
 ## Main definitions
 
-* `TauCeti.ramanujanGeneralTheta`: Ramanujan's general theta function `f(a, b)`, in any
-  topological semiring; outside the region of convergence it is the junk value of `tsum`.
+* {forward}`TauCeti.ramanujanGeneralTheta`: Ramanujan's general theta function $`f(a, b)`, in any
+  topological semiring; outside the region of convergence it is the junk value of {name}`tsum`.
 
 ## Main results
 
-* `TauCeti.ramanujanGeneralTheta_comm`: `f(a, b) = f(b, a)`.
-* `TauCeti.ramanujanGeneralTheta_zero_right`, `TauCeti.ramanujanGeneralTheta_zero_left`:
-  `f(a, 0) = 1 + a` and `f(0, b) = 1 + b`.
-* `TauCeti.summable_norm_ramanujanGeneralTheta`, `TauCeti.hasSum_ramanujanGeneralTheta`: absolute
-  convergence of the series for `‖a b‖ < 1`.
-* `TauCeti.jacobiThetaThree_eq_ramanujanGeneralTheta`,
-  `TauCeti.jacobiTheta_eq_ramanujanGeneralTheta`:
-  `θ₃(z|τ) = f(q e^{2iz}, q e^{-2iz})` and `θ₃(0|τ) = f(q, q)` with `q = e^{iπτ}`, for every `τ`
-  (off the upper half-plane both sides are junk values `0`).
-* `TauCeti.ramanujanGeneralTheta_eq_tprod`: Jacobi's triple product identity
-  `f(a, b) = (-a; ab)_∞ (-b; ab)_∞ (ab; ab)_∞` for `‖a b‖ < 1`.
+* {forward}`TauCeti.ramanujanGeneralTheta_comm`: $`f(a, b) = f(b, a)`.
+* {forward}`TauCeti.ramanujanGeneralTheta_zero_right`,
+  {forward}`TauCeti.ramanujanGeneralTheta_zero_left`: $`f(a, 0) = 1 + a` and $`f(0, b) = 1 + b`.
+* {forward}`TauCeti.summable_norm_ramanujanGeneralTheta`,
+  {forward}`TauCeti.hasSum_ramanujanGeneralTheta`: absolute convergence of the series for
+  $`\|a b\| < 1`.
+* {forward}`TauCeti.jacobiThetaThree_eq_ramanujanGeneralTheta`,
+  {forward}`TauCeti.jacobiTheta_eq_ramanujanGeneralTheta`:
+  $`\theta_3(z|\tau) = f(q e^{2iz}, q e^{-2iz})` and $`\theta_3(0|\tau) = f(q, q)` with
+  $`q = e^{i\pi\tau}`, for every $`\tau` (off the upper half-plane both sides are junk values $`0`).
+* {forward}`TauCeti.ramanujanGeneralTheta_eq_tprod`: Jacobi's triple product identity
+  $`f(a, b) = (-a; ab)_\infty (-b; ab)_\infty (ab; ab)_\infty` for $`\|a b\| < 1`.
 
 ## References
 
-* G. E. Andrews and B. C. Berndt, *Ramanujan's Lost Notebook, Part I*, Springer, 2005, Ch. 1,
+* G. E. Andrews and B. C. Berndt, _Ramanujan's Lost Notebook, Part I_, Springer, 2005, Ch. 1,
   (1.1.5)–(1.1.8), p. 11, and Lemma 1.2.2, p. 13.
-* D. Mumford, *Tata Lectures on Theta I*, Progress in Mathematics 28, Birkhäuser, 1983,
+* D. Mumford, _Tata Lectures on Theta I_, Progress in Mathematics 28, Birkhäuser, 1983,
   Ch. I (P₁), p. 70.
-* NIST *Digital Library of Mathematical Functions*, §20.11(ii), 20.11.3–20.11.4.
+* NIST _Digital Library of Mathematical Functions_, §20.11(ii), 20.11.3–20.11.4.
 
-The definition and the identity with `θ₃` are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), `DLMF/Theta/Generalizations.lean`
-(`ramanujanThetaF`, `ramanujanThetaF_eq_jacobiThetaThreeTau`).
+The definition and the identity with $`\theta_3` are adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), the file DLMF/Theta/Generalizations.lean (the
+source's definition of Ramanujan's theta function, the source's lemma identifying it with
+$`\theta_3`).
 -/
 
 public section
@@ -62,10 +67,11 @@ open scoped Real
 
 namespace TauCeti
 
-/-- **Ramanujan's general theta function** `f(a, b) = ∑_{n ∈ ℤ} a^{n(n+1)/2} b^{n(n-1)/2}`, with the
-natural-number exponents `n(n+1)/2` and `n(n-1)/2`. In a normed field the series converges
-absolutely for `‖a b‖ < 1` (`TauCeti.summable_norm_ramanujanGeneralTheta`); otherwise the value
-is the junk value of `tsum`. -/
+/-- *Ramanujan's general theta function*
+$`f(a, b) = \sum_{n \in \mathbb{Z}} a^{n(n+1)/2} b^{n(n-1)/2}`, with the natural-number exponents
+$`n(n+1)/2` and $`n(n-1)/2`. In a normed field the series converges absolutely for $`\|a b\| < 1`
+({forward}`TauCeti.summable_norm_ramanujanGeneralTheta`); otherwise the value is the junk value of
+{name}`tsum`. -/
 noncomputable def ramanujanGeneralTheta {R : Type*} [Semiring R] [TopologicalSpace R] (a b : R) :
     R :=
   ∑' n : ℤ, a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat
@@ -76,20 +82,20 @@ theorem ramanujanGeneralTheta_def {R : Type*} [Semiring R] [TopologicalSpace R] 
       ∑' n : ℤ, a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat :=
   (rfl)
 
-/-- The reflection `n ↦ -n` exchanges the two exponents of Ramanujan's series. -/
+/-- The reflection $`n \mapsto -n` exchanges the two exponents of Ramanujan's series. -/
 private theorem ramanujanGeneralTheta_term_neg {R : Type*} [CommSemiring R] (a b : R) (n : ℤ) :
     a ^ (-n * (-n + 1) / 2).toNat * b ^ (-n * (-n - 1) / 2).toNat =
       b ^ (n * (n + 1) / 2).toNat * a ^ (n * (n - 1) / 2).toNat := by
   -- `-n * (-n - 1) = n * (n + 1)` and `-n * (-n + 1) = n * (n - 1)`
   rw [mul_comm, ← neg_add', neg_add_eq_sub, ← neg_sub n 1, neg_mul_neg, neg_mul_neg]
 
-/-- Ramanujan's general theta function is symmetric: `f(a, b) = f(b, a)`. -/
+/-- Ramanujan's general theta function is symmetric: $`f(a, b) = f(b, a)`. -/
 theorem ramanujanGeneralTheta_comm {R : Type*} [CommSemiring R] [TopologicalSpace R] (a b : R) :
     ramanujanGeneralTheta a b = ramanujanGeneralTheta b a := by
   rw [ramanujanGeneralTheta_def, ramanujanGeneralTheta_def, ← (Equiv.neg ℤ).tsum_eq]
   exact tsum_congr fun n ↦ ramanujanGeneralTheta_term_neg a b n
 
-/-- For `b = 0` only the terms `n = 0` and `n = 1` of Ramanujan's series survive. -/
+/-- For $`b = 0` only the terms $`n = 0` and $`n = 1` of Ramanujan's series survive. -/
 private theorem ramanujanGeneralTheta_term_zero_right {R : Type*} [Semiring R] (a : R) {n : ℤ}
     (h₀ : n ≠ 0) (h₁ : n ≠ 1) :
     a ^ (n * (n + 1) / 2).toNat * (0 : R) ^ (n * (n - 1) / 2).toNat = 0 := by
@@ -98,7 +104,7 @@ private theorem ramanujanGeneralTheta_term_zero_right {R : Type*} [Semiring R] (
     (Int.ediv_nonneg (Int.zero_le_mul_sub_one n) zero_le_two)
     (Int.mul_sub_one_ediv_two_ne_zero h₀ h₁).symm
 
-/-- `f(a, 0) = 1 + a`: only the terms `n = 0` and `n = 1` survive. -/
+/-- $`f(a, 0) = 1 + a`: only the terms $`n = 0` and $`n = 1` survive. -/
 @[simp]
 theorem ramanujanGeneralTheta_zero_right {R : Type*} [Semiring R] [TopologicalSpace R] (a : R) :
     ramanujanGeneralTheta a 0 = 1 + a := by
@@ -107,7 +113,7 @@ theorem ramanujanGeneralTheta_zero_right {R : Type*} [Semiring R] [TopologicalSp
   · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
     exact ramanujanGeneralTheta_term_zero_right a hn.1 hn.2
 
-/-- For `a = 0` only the terms `n = 0` and `n = -1` of Ramanujan's series survive. -/
+/-- For $`a = 0` only the terms $`n = 0` and $`n = -1` of Ramanujan's series survive. -/
 private theorem ramanujanGeneralTheta_term_zero_left {R : Type*} [Semiring R] (b : R) {n : ℤ}
     (h₀ : n ≠ 0) (h₁ : n ≠ -1) :
     (0 : R) ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat = 0 := by
@@ -116,7 +122,7 @@ private theorem ramanujanGeneralTheta_term_zero_left {R : Type*} [Semiring R] (b
   rw [one_pow, one_mul, ← neg_add', neg_mul_neg] at h
   rw [h, zero_mul]
 
-/-- `f(0, b) = 1 + b`: only the terms `n = 0` and `n = -1` survive. -/
+/-- $`f(0, b) = 1 + b`: only the terms $`n = 0` and $`n = -1` survive. -/
 @[simp]
 theorem ramanujanGeneralTheta_zero_left {R : Type*} [Semiring R] [TopologicalSpace R] (b : R) :
     ramanujanGeneralTheta 0 b = 1 + b := by
@@ -125,8 +131,8 @@ theorem ramanujanGeneralTheta_zero_left {R : Type*} [Semiring R] [TopologicalSpa
   · simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
     exact ramanujanGeneralTheta_term_zero_left b hn.1 hn.2
 
-/-- For `a ≠ 0` the term `a^{n(n+1)/2} b^{n(n-1)/2}` of Ramanujan's series is
-`(ab)^{n(n-1)/2} aⁿ`, with integer powers. -/
+/-- For $`a \ne 0` the term $`a^{n(n+1)/2} b^{n(n-1)/2}` of Ramanujan's series is
+$`(ab)^{n(n-1)/2} a^n`, with integer powers. -/
 private theorem ramanujanGeneralTheta_term_eq {K : Type*} [Field K] {a : K} (ha : a ≠ 0) (b : K)
     (n : ℤ) :
     a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat =
@@ -139,7 +145,8 @@ private theorem ramanujanGeneralTheta_term_eq {K : Type*} [Field K] {a : K} (ha 
   ring
 
 /-- In a complete normed field, Jacobi's triple product identity for Ramanujan's series at
-`a ≠ 0`, with the theta product `θ_{ab}(-a)` and the Euler function `∏_{n ≥ 1} (1 - (ab)ⁿ)`. -/
+$`a \ne 0`, with the theta product $`\theta_{ab}(-a)` and the Euler function
+$`\prod_{n \ge 1} (1 - (ab)^n)`. -/
 private theorem hasSum_ramanujanGeneralTheta_qTheta {𝕜 : Type*} [NormedField 𝕜]
     [CompleteSpace 𝕜] {a b : 𝕜} (hab : ‖a * b‖ < 1) (ha : a ≠ 0) :
     HasSum (fun n : ℤ ↦ a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat)
@@ -152,8 +159,8 @@ section NormedDivisionRing
 
 variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 
-/-- **Absolute convergence of Ramanujan's series**: in a normed division ring, for `‖a b‖ < 1`,
-`∑_{n ∈ ℤ} ‖a^{n(n+1)/2} b^{n(n-1)/2}‖` converges. -/
+/-- *Absolute convergence of Ramanujan's series*: in a normed division ring, for $`\|a b\| < 1`,
+$`\sum_{n \in \mathbb{Z}} \|a^{n(n+1)/2} b^{n(n-1)/2}\|` converges. -/
 theorem summable_norm_ramanujanGeneralTheta {a b : 𝕜} (hab : ‖a * b‖ < 1) :
     Summable fun n : ℤ ↦ ‖a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat‖ := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -165,8 +172,8 @@ theorem summable_norm_ramanujanGeneralTheta {a b : 𝕜} (hab : ‖a * b‖ < 1)
     simpa only [norm_mul, norm_pow] using
       (hasSum_ramanujanGeneralTheta_qTheta hab' (norm_ne_zero_iff.2 ha)).summable
 
-/-- **Ramanujan's series converges** to `f(a, b)` in a complete normed division ring for
-`‖a b‖ < 1`, absolutely by `TauCeti.summable_norm_ramanujanGeneralTheta`. -/
+/-- *Ramanujan's series converges* to $`f(a, b)` in a complete normed division ring for
+$`\|a b\| < 1`, absolutely by {name}`TauCeti.summable_norm_ramanujanGeneralTheta`. -/
 theorem hasSum_ramanujanGeneralTheta [CompleteSpace 𝕜] {a b : 𝕜} (hab : ‖a * b‖ < 1) :
     HasSum (fun n : ℤ ↦ a ^ (n * (n + 1) / 2).toNat * b ^ (n * (n - 1) / 2).toNat)
       (ramanujanGeneralTheta a b) :=
@@ -174,9 +181,10 @@ theorem hasSum_ramanujanGeneralTheta [CompleteSpace 𝕜] {a b : 𝕜} (hab : �
 
 end NormedDivisionRing
 
-/-- **Jacobi's triple product identity in Ramanujan's form**: in a complete normed field, for
-`‖a b‖ < 1`, `f(a, b) = (-a; ab)_∞ (-b; ab)_∞ (ab; ab)_∞`, that is,
-`f(a, b) = ∏_{n ≥ 0} (1 + a (ab)ⁿ) ∏_{n ≥ 0} (1 + b (ab)ⁿ) ∏_{n ≥ 0} (1 - (ab)^{n+1})`. -/
+/-- *Jacobi's triple product identity in Ramanujan's form*: in a complete normed field, for
+$`\|a b\| < 1`, $`f(a, b) = (-a; ab)_\infty (-b; ab)_\infty (ab; ab)_\infty`, that is,
+$`f(a, b) = \prod_{n \ge 0} (1 + a (ab)^n) \prod_{n \ge 0} (1 + b (ab)^n) \prod_{n \ge 0} (1 - (ab)^{n+1})`.
+-/
 theorem ramanujanGeneralTheta_eq_tprod {𝕜 : Type*} [NormedField 𝕜] [CompleteSpace 𝕜] {a b : 𝕜}
     (hab : ‖a * b‖ < 1) :
     ramanujanGeneralTheta a b =
@@ -194,8 +202,9 @@ theorem ramanujanGeneralTheta_eq_tprod {𝕜 : Type*} [NormedField 𝕜] [Comple
     exact congrArg _ (tprod_congr fun n ↦ by ring)
   · exact tprod_congr fun n ↦ by field_simp; ring
 
-/-- **`θ₃` as Ramanujan's general theta function**: `θ₃(z|τ) = f(q e^{2iz}, q e^{-2iz})` with the
-nome `q = e^{iπτ}`, for every `z` and `τ` (both sides are the junk value `0` unless `0 < τ.im`). -/
+/-- *$`\theta_3` as Ramanujan's general theta function*:
+$`\theta_3(z|\tau) = f(q e^{2iz}, q e^{-2iz})` with the nome $`q = e^{i\pi\tau}`, for every
+{lean}`z` and {lean}`τ` (both sides are the junk value $`0` unless {lean}`0 < τ.im`). -/
 theorem jacobiThetaThree_eq_ramanujanGeneralTheta (z τ : ℂ) :
     jacobiThetaThree z τ =
       ramanujanGeneralTheta (cexp (π * I * τ) * cexp (2 * I * z))
@@ -211,8 +220,8 @@ theorem jacobiThetaThree_eq_ramanujanGeneralTheta (z τ : ℂ) :
   congr 1
   linear_combination (-(π * I * τ)) * hn
 
-/-- **The theta constant as Ramanujan's general theta function**: `θ₃(0|τ) = f(q, q)` with the nome
-`q = e^{iπτ}`, for every `τ`. -/
+/-- *The theta constant as Ramanujan's general theta function*: $`\theta_3(0|\tau) = f(q, q)` with
+the nome $`q = e^{i\pi\tau}`, for every {lean}`τ`. -/
 theorem jacobiTheta_eq_ramanujanGeneralTheta (τ : ℂ) :
     jacobiTheta τ = ramanujanGeneralTheta (cexp (π * I * τ)) (cexp (π * I * τ)) := by
   simpa [jacobiThetaThree_zero] using jacobiThetaThree_eq_ramanujanGeneralTheta 0 τ

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 
+set_option doc.verso true
+
 /-!
 # Joint measurability of incomplete Beta functions
 
@@ -18,8 +20,9 @@ including the zero values of the inverse outside the positive-shape, interior-le
 The incomplete Beta function retains its distinct atomic convention at first shape zero.
 
 The integral argument follows the parameterized-indicator construction in
-`TauCeti.measurable_lowerIncompleteGamma`. The inverse uses its existing sublevel-set
-characterization, without requiring continuity in the shape parameters.
+{name (scope := "TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic")}`TauCeti.measurable_lowerIncompleteGamma`.
+The inverse uses its existing sublevel-set characterization, without requiring continuity in the
+shape parameters.
 -/
 
 public section

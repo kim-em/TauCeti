@@ -8,40 +8,50 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import TauCeti.Analysis.SpecialFunctions.Gamma.Conjugation
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of the Gamma and digamma functions on vertical lines
 
-The reflection formulas `Γ(z) Γ(1 - z) = π / sin (π z)` and `ψ(1 - z) = ψ(z) + π cot (π z)`,
-read on the lines `Re z = 1/2`, `Re z = 1/4` and `Re z = 0`, where `1 - z` is the complex
-conjugate of `z`, of `z + 1/2` and of `z + 1`, give closed forms in the hyperbolic functions of
-`π y`, for real `y`.
+The reflection formulas $`\Gamma(z) \Gamma(1 - z) = \pi / \sin(\pi z)` and
+$`\psi(1 - z) = \psi(z) + \pi \cot(\pi z)`, read on the lines $`\operatorname{Re} z = 1/2`,
+$`\operatorname{Re} z = 1/4` and $`\operatorname{Re} z = 0`, where $`1 - z` is the complex conjugate
+of $`z`, of $`z + 1/2` and of $`z + 1`, give closed forms in the hyperbolic functions of $`\pi y`,
+for real $`y`.
 
 ## Main results
 
-* `Complex.Gamma_quarter_add_mul_I`:
-  `Γ(1/4 + i y) Γ(3/4 - i y) = π √2 / (cosh (π y) + i sinh (π y))`.
-* `Complex.im_digamma_mul_I`: `Im ψ(i y) = 1 / (2 y) + (π / 2) coth (π y)`.
-* `Complex.im_digamma_half_add_mul_I`: `Im ψ(1/2 + i y) = (π / 2) tanh (π y)`.
-* `Complex.im_digamma_one_add_mul_I`: `Im ψ(1 + i y) = -1 / (2 y) + (π / 2) coth (π y)`.
+* {forward}`Complex.Gamma_quarter_add_mul_I`:
+  $`\Gamma(1/4 + i y) \Gamma(3/4 - i y) = \pi \sqrt{2} / (\cosh(\pi y) + i \sinh(\pi y))`.
+* {forward}`Complex.im_digamma_mul_I`:
+  $`\operatorname{Im} \psi(i y) = 1 / (2 y) + (\pi / 2) \coth(\pi y)`.
+* {forward}`Complex.im_digamma_half_add_mul_I`:
+  $`\operatorname{Im} \psi(1/2 + i y) = (\pi / 2) \tanh(\pi y)`.
+* {forward}`Complex.im_digamma_one_add_mul_I`:
+  $`\operatorname{Im} \psi(1 + i y) = -1 / (2 y) + (\pi / 2) \coth(\pi y)`.
 
 The half-line Gamma norm formula (DLMF 5.4.4) is already provided by
-`Complex.norm_Gamma_sq_of_re_eq_one_half` in
-`TauCeti.Analysis.SpecialFunctions.Gamma.CriticalLine.Basic`. Its product form follows from
-`Complex.Gamma_conj`, `Complex.mul_conj` and `Complex.normSq_eq_norm_sq`.
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Gamma.CriticalLine.Basic")}`Complex.norm_Gamma_sq_of_re_eq_one_half`
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Gamma.CriticalLine.Basic`. Its product form
+follows from {name}`Complex.Gamma_conj`, {name}`Complex.mul_conj` and
+{name}`Complex.normSq_eq_norm_sq`.
 
-The two formulas with `coth (π y)`, written `cosh (π y) / sinh (π y)`, also hold at `y = 0`, where
-both sides are `0`: `ψ(0) = 0` is the value of Mathlib's `Complex.digamma` at the pole, `ψ(1)` is
-real, and division by zero is `0`.
+The two formulas with $`\operatorname{coth}(\pi(y))`, written
+$`\operatorname{cosh}(\pi(y)) / \operatorname{sinh}(\pi(y))`, also hold at $`y = 0`, where both
+sides are $`0`: $`\psi(0) = 0` is the value of Mathlib's {name}`Complex.digamma` at the pole,
+$`\psi(1)` is real, and division by zero is $`0`.
 
-The statements and proofs are adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), `DLMF/Gamma/SpecialValues.lean`
-(`Gamma_quarter_mul_I`, `digamma_mul_I_im`, `digamma_half_add_mul_I_im`,
-`digamma_one_add_mul_I_im`).
+The statements and proofs are adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), its Gamma special values file (the source's lemma
+for the Gamma function at $`1/4 + i y`, its lemma for $`\operatorname{Im} \psi(i y)`, its lemma for
+$`\operatorname{Im} \psi(1/2 + i y)`, its lemma for $`\operatorname{Im} \psi(1 + i y)`).
 
 ## References
 
-* R. Remmert, *Classical Topics in Complex Function Theory*, Graduate Texts in Mathematics 172,
+* R. Remmert, _Classical Topics in Complex Function Theory_, Graduate Texts in Mathematics 172,
   Springer, 1998: Ch. 2, §2.1, 3), p. 40.
 * [NIST DLMF, equations 5.4.4, 5.4.5 and 5.4.16–5.4.18](https://dlmf.nist.gov/5.4).
 -/
@@ -52,8 +62,10 @@ open scoped Real ComplexConjugate
 
 namespace Complex
 
-/-- **The Gamma function on the lines `Re z = 1/4` and `Re z = 3/4`** (DLMF 5.4.5): for real `y`,
-`Γ(1/4 + i y) Γ(3/4 - i y) = π √2 / (cosh (π y) + i sinh (π y))`. -/
+/-- *The Gamma function on the lines $`\operatorname{Re} z = 1/4` and $`\operatorname{Re} z = 3/4`*
+(DLMF 5.4.5): for real {lean}`y`,
+$`\Gamma(1/4 + i y) \Gamma(3/4 - i y) = \pi \sqrt{2} / (\cosh(\pi y) + i \sinh(\pi y))`.
+-/
 theorem Gamma_quarter_add_mul_I (y : ℝ) :
     Gamma (1 / 4 + I * y) * Gamma (3 / 4 - I * y) =
       (π * Real.sqrt 2 : ℝ) / ((Real.cosh (π * y) : ℂ) + I * Real.sinh (π * y)) := by
@@ -81,8 +93,9 @@ theorem Gamma_quarter_add_mul_I (y : ℝ) :
   field_simp
   linear_combination (-1 : ℂ) * hsqrt
 
-/-- **The digamma function on the imaginary axis** (DLMF 5.4.16): for real `y`,
-`Im ψ(i y) = 1 / (2 y) + (π / 2) coth (π y)`. At `y = 0` both sides are `0`. -/
+/-- *The digamma function on the imaginary axis* (DLMF 5.4.16): for real {lean}`y`,
+$`\operatorname{Im} \psi(i y) = 1 / (2 y) + (\pi / 2) \coth(\pi y)`. At $`y = 0` both sides are
+$`0`. -/
 theorem im_digamma_mul_I (y : ℝ) :
     (digamma (I * y)).im = 1 / (2 * y) + π / 2 * (Real.cosh (π * y) / Real.sinh (π * y)) := by
   rcases eq_or_ne y 0 with rfl | hy
@@ -117,8 +130,8 @@ theorem im_digamma_mul_I (y : ℝ) :
   rw [one_div, mul_inv, ← one_div y]
   linarith
 
-/-- **The digamma function on the line `Re z = 1/2`** (DLMF 5.4.17): for real `y`,
-`Im ψ(1/2 + i y) = (π / 2) tanh (π y)`. -/
+/-- *The digamma function on the line $`\operatorname{Re} z = 1/2`* (DLMF 5.4.17): for real
+{lean}`y`, $`\operatorname{Im} \psi(1/2 + i y) = (\pi / 2) \tanh(\pi y)`. -/
 theorem im_digamma_half_add_mul_I (y : ℝ) :
     (digamma (1 / 2 + I * y)).im = π / 2 * Real.tanh (π * y) := by
   have hint : ∀ n : ℤ, (1 / 2 + I * (y : ℂ)) ≠ n := fun n h ↦ by
@@ -151,8 +164,9 @@ theorem im_digamma_half_add_mul_I (y : ℝ) :
   have him := ofReal_injective (mul_left_injective₀ I_ne_zero hkey)
   linarith
 
-/-- **The digamma function on the line `Re z = 1`** (DLMF 5.4.18): for real `y`,
-`Im ψ(1 + i y) = -1 / (2 y) + (π / 2) coth (π y)`. At `y = 0` both sides are `0`. -/
+/-- *The digamma function on the line $`\operatorname{Re} z = 1`* (DLMF 5.4.18): for real {lean}`y`,
+$`\operatorname{Im} \psi(1 + i y) = -1 / (2 y) + (\pi / 2) \coth(\pi y)`. At $`y = 0` both sides are
+$`0`. -/
 theorem im_digamma_one_add_mul_I (y : ℝ) :
     (digamma (1 + I * y)).im = -1 / (2 * y) + π / 2 * (Real.cosh (π * y) / Real.sinh (π * y)) := by
   rcases eq_or_ne y 0 with rfl | hy

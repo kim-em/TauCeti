@@ -24,8 +24,8 @@ Multiplying by an integer power of $`q = \exp(2 \pi i \tau)` shifts the coeffici
 $`\exp(2 \pi i (x(\tau) + y))`; for real $`x` and $`y` and $`\tau` off the real axis, this
 exponential is $`1` only when $`x = 0` and $`y` is an integer. For every complex $`\tau`, $`q` is
 the square of $`\exp(\pi(i, \tau))` and has norm $`\exp(-2 \pi \operatorname{Im} \tau)`, from which
-the norm of $`\exp(2 \pi i (x(\tau) + y))` follows for real $`x`; and `x ↦ exp (2 π i x)` is a
-surjective homomorphism from $`\mathbb{C}` onto the units of $`\mathbb{C}` with kernel
+the norm of $`\exp(2 \pi i (x(\tau) + y))` follows for real $`x`; and $`x \mapsto \exp(2 \pi i x)`
+is a surjective homomorphism from $`\mathbb{C}` onto the units of $`\mathbb{C}` with kernel
 $`\mathbb{Z}`.
 
 Two logarithms of the same number differ by $`2 \pi i k` for an integer $`k`, so dividing them by
@@ -64,8 +64,8 @@ $`\log z_0 + \log (t / z_0)` is a logarithm of $`t`, continuous in $`t` near $`z
 * {forward}`Complex.exists_int_eq_mul_mem_Ico_of_exp_two_pi_mul_I_pow_eq_one`: for
   $`0 \le r < 1` and positive $`t`, that integer lies in $`[0, t)`.
 * {forward}`Complex.exp_two_pi_mul_I_mul_zpow_mul_exp`:
-  `exp (2 π i τ) ^ k * exp (2 π i (x τ + y)) = exp (2 π i ((k + x) τ + y))` for an integer $`k`
-  and arbitrary complex $`x`, $`y` and $`\tau`.
+  $`\exp(2 \pi i \tau)^k \exp(2 \pi i (x \tau + y)) = \exp(2 \pi i ((k + x) \tau + y))` for an
+  integer $`k` and arbitrary complex $`x`, $`y` and $`\tau`.
 * {forward}`Complex.norm_exp_two_pi_mul_I_mul_ofReal`: $`\|\exp (2 \pi i x)\| = 1` for real $`x`.
 * {forward}`Complex.norm_exp_two_pi_mul_ofReal_mul_I`: the same with the factors ordered
   $`2 \pi x i`.
@@ -85,17 +85,17 @@ $`\log z_0 + \log (t / z_0)` is a logarithm of $`t`, continuous in $`t` near $`z
   and $`\operatorname{Im} \tau \ne 0`, $`\exp(2 \pi i (x(\tau) + y)) = 1` if and only if $`x = 0`
   and $`y` is an integer.
 * {forward}`Complex.exists_div_two_pi_I_smul_eq_add_zsmul`: if $`\exp a = \exp b`, then
-  `(a / 2πi) • v = (b / 2πi) • v + k • v` for an integer $`k`.
+  $`(a / 2 \pi i) \bullet v = (b / 2 \pi i) \bullet v + k \bullet v` for an integer $`k`.
 * {forward}`Complex.exp_log_add_inv_mul_log_div_pow`: $`\exp (\log z_0 + (1 / m) \log (t / z_0^m))`
   is an $`m`-th root of every $`t \ne 0`.
 * {forward}`Complex.exp_log_add_log_div`: $`\log z_0 + \log (t / z_0)` is a logarithm of every
   $`t \ne 0`.
-* {forward}`TauCeti.expTwoPiIMulHom`: the exponential `x ↦ exp (2 π i x)` as a homomorphism from
-  $`\mathbb{C}` onto the units of $`\mathbb{C}`, written additively
+* {forward}`TauCeti.expTwoPiIMulHom`: the exponential $`x \mapsto \exp(2 \pi i x)` as a homomorphism
+  from $`\mathbb{C}` onto the units of $`\mathbb{C}`, written additively
   ({forward}`TauCeti.surjective_expTwoPiIMulHom`), with kernel $`\mathbb{Z}`
   ({forward}`TauCeti.ker_expTwoPiIMulHom`).
 * {forward}`Complex.eq_of_exp_eq_of_abs_im_sub_lt`, {forward}`Complex.eq_of_exp_eq_of_norm_sub_lt`:
-  local injectivity of $`\exp` when `|(a - b).im| < 2 π` or $`\|a - b\| < 2 \pi`.
+  local injectivity of $`\exp` when $`|\operatorname{Im}(a - b)| < 2 \pi` or $`\|a - b\| < 2 \pi`.
 * {forward}`Complex.exp_ne_exp_neg`: an exponential differs from its reciprocal away from
   $`\pi i \mathbb{Z}`.
 * {forward}`Function.forall_add_eq_cexp_mul_iff_exists_periodic`: a function has exponential
@@ -219,9 +219,9 @@ theorem exp_two_pi_mul_I_mul_pow (a : ℂ) (n : ℕ) :
   congr 1
   ring
 
-/-- `qᵏ e^{2π i (x τ + y)} = e^{2π i ((k + x) τ + y)}` for $`q = e^{2\pi i \tau}`, an integer
-{lean}`k` and arbitrary complex {lean}`x`, {lean}`y` and {lean}`τ`: multiplying by an integer power
-of $`q` shifts the coefficient of {lean}`τ`. -/
+/-- $`q^k e^{2 \pi i (x \tau + y)} = e^{2 \pi i ((k + x) \tau + y)}` for $`q = e^{2\pi i \tau}`, an
+integer {lean}`k` and arbitrary complex {lean}`x`, {lean}`y` and {lean}`τ`: multiplying by an
+integer power of $`q` shifts the coefficient of {lean}`τ`. -/
 theorem exp_two_pi_mul_I_mul_zpow_mul_exp (k : ℤ) (x y τ : ℂ) :
     cexp (2 * π * I * τ) ^ k * cexp (2 * π * I * (x * τ + y)) =
       cexp (2 * π * I * ((k + x) * τ + y)) := by
@@ -320,8 +320,9 @@ theorem exp_two_pi_mul_I_mul_ofReal_mul_add_ofReal_eq_one_iff {x y : ℝ} {τ : 
   have hx : x = 0 := by simpa [hτ] using congrArg im hk
   exact ⟨hx, k, by simpa [hx] using congrArg re hk⟩
 
-/-- Two logarithms of the same number, divided by `2πi`, differ by an integer; so the vectors
-`(a / 2πi) • v` and `(b / 2πi) • v` differ by an integer multiple of {lean}`v`. -/
+/-- Two logarithms of the same number, divided by $`2 \pi i`, differ by an integer; so the vectors
+$`(a / 2 \pi i) \bullet v` and $`(b / 2 \pi i) \bullet v` differ by an integer multiple of
+{lean}`v`. -/
 theorem exists_div_two_pi_I_smul_eq_add_zsmul {E : Type*} [AddCommGroup E] [Module ℂ E]
     {a b : ℂ} (h : exp a = exp b) (v : E) :
     ∃ k : ℤ, (a / (2 * π * I)) • v = (b / (2 * π * I)) • v + k • v := by
@@ -341,7 +342,9 @@ theorem exp_log_add_inv_mul_log_div_pow {m : ℕ} [NeZero m] {z₀ t : ℂ} (hz�
 
 /-- A branch of the logarithm near $`z_0 \ne 0`: {lean}`log z₀ + log (t / z₀)` is a logarithm of
 every $`t \ne 0`. Unlike the principal logarithm, it is holomorphic near {lean}`z₀` even when
-{lean}`z₀` lies on the branch cut (`Complex.contDiffAt_log_add_log_div`). -/
+{lean}`z₀` lies on the branch cut
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Complex.Log.Deriv")}`Complex.contDiffAt_log_add_log_div`).
+-/
 theorem exp_log_add_log_div {z₀ t : ℂ} (hz₀ : z₀ ≠ 0) (ht : t ≠ 0) :
     exp (log z₀ + log (t / z₀)) = t := by
   rw [exp_add, exp_log hz₀, exp_log (div_ne_zero ht hz₀), mul_div_cancel₀ _ hz₀]
@@ -376,8 +379,8 @@ namespace TauCeti
 
 open Complex
 
-/-- The exponential `x ↦ exp (2 π i x)` as a homomorphism from $`\mathbb{C}` to the units of
-$`\mathbb{C}`, written additively. -/
+/-- The exponential $`x \mapsto \exp(2 \pi i x)` as a homomorphism from $`\mathbb{C}` to the units
+of $`\mathbb{C}`, written additively. -/
 noncomputable def expTwoPiIMulHom : ℂ →+ Additive ℂˣ :=
   expMonoidHom.toHomUnits.toAdditiveLeft.comp (AddMonoidHom.mulLeft (2 * π * I))
 
@@ -412,8 +415,8 @@ namespace Function
 
 open Complex
 
-/-- *Floquet form.* A function satisfies `u(x + T) = e^{iTν} u(x)` for all $`x` iff it is
-`e^{iνx} P(x)` with $`P` {lean}`T`-periodic. -/
+/-- *Floquet form.* A function satisfies $`u(x + T) = e^{i T \nu} u(x)` for all $`x` iff it is
+$`e^{i \nu x} P(x)` with $`P` {lean}`T`-periodic. -/
 theorem forall_add_eq_cexp_mul_iff_exists_periodic {T : ℝ} {u : ℝ → ℂ} {ν : ℂ} :
     (∀ x, u (x + T) = cexp (T * I * ν) * u x) ↔
       ∃ P : ℝ → ℂ, Function.Periodic P T ∧ ∀ x, u x = cexp (I * ν * x) * P x := by

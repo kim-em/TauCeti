@@ -15,44 +15,49 @@ import TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.RingTheory.Polynomial.ShiftedLegendre.Rodrigues
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generating function of the Legendre polynomials
 
-The Legendre polynomial `Pₙ(z)` is Mathlib's shifted Legendre polynomial
-`Polynomial.shiftedLegendre n`, mapped to `ℂ` and evaluated at `(1 - z)/2`. Its generating function
-is `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}` with the principal power (DLMF 14.7.19), and the
-expansion at infinity is `∑ₙ Pₙ(z) h^{-n-1} = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}` (DLMF 14.7.21, with the
-sign corrected for `h < -1`).
+The Legendre polynomial $`P_n(z)` is Mathlib's shifted Legendre polynomial
+{forward_lean}`Polynomial.shiftedLegendre n`, mapped to $`\mathbb{C}` and evaluated at $`(1 - z)/2`.
+Its generating function is `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}` with the principal power (DLMF
+14.7.19), and the expansion at infinity is `∑ₙ Pₙ(z) h^{-n-1} = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}` (DLMF
+14.7.21, with the sign corrected for $`h < -1`).
 
-Let `w` be a square root of `z² - 1`, so that `1 - 2zh + h² = (1 - (z + w)h)(1 - (z - w)h)` and
-`(z + w)(z - w) = 1`. The first expansion holds for `|h| < min (|z + w|, |z - w|)`, and the second
-for `|h| > max (|z + w|, |z - w|)`; on `-1 ≤ x ≤ 1` both moduli are `1`, and for `x ≥ 1` they are
-`x ∓ (x² - 1)^{1/2}`. In `ℂ⟦X⟧` Bonnet's recurrence gives `(1 - 2zX + X²) G² = 1` for the
-formal generating function `G = ∑ₙ Pₙ(z) Xⁿ`, so `G` is the product of the binomial series of
-`(1 - (z ± w)X)^{-1/2}`; on the disc both series converge absolutely and the product of their sums
-is the principal power, because both factors have positive real part.
+Let $`w` be a square root of $`z^2 - 1`, so that $`1 - 2zh + h^2 = (1 - (z + w)h)(1 - (z - w)h)` and
+$`(z + w)(z - w) = 1`. The first expansion holds for $`|h| < \min (|z + w|, |z - w|)`, and the
+second for $`|h| > \max (|z + w|, |z - w|)`; on $`-1 \le x \le 1` both moduli are $`1`, and for
+$`x \ge 1` they are $`x \mp (x^2 - 1)^{1/2}`. In `ℂ⟦X⟧` Bonnet's recurrence gives
+`(1 - 2zX + X²) G² = 1` for the formal generating function `G = ∑ₙ Pₙ(z) Xⁿ`, so $`G` is the product
+of the binomial series of $`(1 - (z \pm w)X)^{-1/2}`; on the disc both series converge absolutely
+and the product of their sums is the principal power, because both factors have positive real part.
 
 ## Main results
 
-* `Complex.mk_legP_sq_mul_eq_one`: the formal identity `(1 - 2zX + X²) G² = 1` in `ℂ⟦X⟧`.
-* `Complex.hasSum_legP_mul_pow`: **the generating function** (DLMF 14.7.19 and its complex form
-  of DLMF §14.21(iii)), `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}` for `|h| < |z ± w|`.
-* `Complex.hasSum_legP_mul_pow_of_abs_le_one`, `Complex.hasSum_legP_mul_pow_of_norm_lt_sub_sqrt`:
-  the real forms for `-1 ≤ x ≤ 1`, `|h| < 1`, and for `x ≥ 1`, `|h| < x - (x² - 1)^{1/2}`.
-* `Complex.hasSum_legP_mul_inv_pow_succ`: **the expansion at infinity** (DLMF 14.7.21 and its
-  complex form), `∑ₙ Pₙ(z) / hⁿ⁺¹ = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}` for `|h| > |z ± w|`.
-* `Complex.hasSum_legP_mul_inv_pow_succ_of_abs_le_one`,
-  `Complex.hasSum_legP_mul_inv_pow_succ_of_one_le`: the real forms for `-1 ≤ x ≤ 1`, `|h| > 1`,
-  and for `x ≥ 1`, `|h| > x + (x² - 1)^{1/2}`.
-* `Real.hasSum_legP_mul_pow_of_abs_le_one`: the generating function in real arithmetic for
-  `-1 ≤ x ≤ 1` and `|h| < 1`.
+* {forward}`Complex.mk_legP_sq_mul_eq_one`: the formal identity `(1 - 2zX + X²) G² = 1` in `ℂ⟦X⟧`.
+* {forward}`Complex.hasSum_legP_mul_pow`: *the generating function* (DLMF 14.7.19 and its complex
+  form of DLMF §14.21(iii)), `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}` for $`|h| < |z \pm w|`.
+* {forward}`Complex.hasSum_legP_mul_pow_of_abs_le_one`,
+  {forward}`Complex.hasSum_legP_mul_pow_of_norm_lt_sub_sqrt`: the real forms for $`-1 \le x \le 1`,
+  $`|h| < 1`, and for $`x \ge 1`, $`|h| < x - (x^2 - 1)^{1/2}`.
+* {forward}`Complex.hasSum_legP_mul_inv_pow_succ`: *the expansion at infinity* (DLMF 14.7.21 and its
+  complex form), `∑ₙ Pₙ(z) / hⁿ⁺¹ = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}` for $`|h| > |z \pm w|`.
+* {forward}`Complex.hasSum_legP_mul_inv_pow_succ_of_abs_le_one`,
+  {forward}`Complex.hasSum_legP_mul_inv_pow_succ_of_one_le`: the real forms for $`-1 \le x \le 1`,
+  $`|h| > 1`, and for $`x \ge 1`, $`|h| > x + (x^2 - 1)^{1/2}`.
+* {forward}`Real.hasSum_legP_mul_pow_of_abs_le_one`: the generating function in real arithmetic for
+  $`-1 \le x \le 1` and $`|h| < 1`.
 
-In the theorem names, `legP` stands for `Pₙ(z)`, that is, for the evaluation
-`((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2)` displayed in the statements;
-it is not a separate definition. In the `Real` namespace, `legP` stands for the real evaluation
-`((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)`, which `Complex.ofReal_legP`
-in `TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre` relates to the complex one.
+In the theorem names, `legP` stands for $`P_n(z)`, that is, for the evaluation
+`((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2)` displayed in the statements; it
+is not a separate definition. In the {name}`Real` namespace, `legP` stands for the real evaluation
+`((shiftedLegendre n).map (Int.castRingHom ℝ)).eval ((1 - x) / 2)`, which
+{name}`Complex.ofReal_legP` in {module}`TauCeti.Analysis.SpecialFunctions.Jacobi.Legendre` relates
+to the complex one.
 
 ## Attribution
 
@@ -60,13 +65,13 @@ Adapted from lean-DLMF (https://github.com/bjbraams/lean-DLMF),
 `DLMF/Legendre/GeneratingPolynomials.lean` (`GeneratingSeries.generatingSeries_ode`,
 `GeneratingSeries.quadratic_generatingSeries_sq`, `GeneratingSeries.sq_inj`,
 `GeneratingSeries.binomialSeries_mul`, `GeneratingSeries.generating`), rewritten for Mathlib's
-`Polynomial.shiftedLegendre` and Mathlib's binomial series.
+{name}`Polynomial.shiftedLegendre` and Mathlib's binomial series.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §15·1.
-* N. M. Temme, *Special Functions*, (6.46).
-* DLMF, *NIST Digital Library of Mathematical Functions*, 14.7.19, 14.7.21, §14.21(iii).
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §15·1.
+* N. M. Temme, _Special Functions_, (6.46).
+* DLMF, _NIST Digital Library of Mathematical Functions_, 14.7.19, 14.7.21, §14.21(iii).
 -/
 
 public section
@@ -75,7 +80,7 @@ open Polynomial
 
 namespace Complex
 
-/-- The Legendre polynomial of degree zero takes the value `1` at every complex argument. -/
+/-- The Legendre polynomial of degree zero takes the value $`1` at every complex argument. -/
 theorem legP_zero (z : ℂ) :
     ((shiftedLegendre 0).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) = 1 := by
   simp
@@ -119,7 +124,7 @@ private theorem mk_legP_ode (z : ℂ) :
     linear_combination this
 
 /-- The formal generating function `G = ∑ₙ Pₙ(z) Xⁿ` of the Legendre polynomials satisfies
-`(1 - 2zX + X²) G² = 1` in `ℂ⟦X⟧`: `G` is the formal power series of `(1 - 2zX + X²)^{-1/2}`. -/
+`(1 - 2zX + X²) G² = 1` in `ℂ⟦X⟧`: $`G` is the formal power series of `(1 - 2zX + X²)^{-1/2}`. -/
 theorem mk_legP_sq_mul_eq_one (z : ℂ) :
     (1 - PowerSeries.C (2 * z) * PowerSeries.X + PowerSeries.X ^ 2) *
         (PowerSeries.mk fun n =>
@@ -143,8 +148,9 @@ theorem mk_legP_sq_mul_eq_one (z : ℂ) :
       PowerSeries.constantCoeff_X, mul_zero, sub_zero, zero_pow two_ne_zero, add_zero,
       G, PowerSeries.constantCoeff_mk, legP_zero, one_pow, mul_one]
 
-/-- The formal generating function of the Legendre polynomials at `z` is the product of the
-binomial series of `(1 - ζ₁X)^{-1/2}` and `(1 - ζ₂X)^{-1/2}` when `ζ₁ + ζ₂ = 2z` and `ζ₁ζ₂ = 1`. -/
+/-- The formal generating function of the Legendre polynomials at {lean}`z` is the product of the
+binomial series of $`(1 - \zeta_1X)^{-1/2}` and $`(1 - \zeta_2X)^{-1/2}` when
+$`\zeta_1 + \zeta_2 = 2z` and $`\zeta_1\zeta_2 = 1`. -/
 private theorem rescale_binomialSeries_mul_eq_mk_legP {z ζ₁ ζ₂ : ℂ} (hs : ζ₁ + ζ₂ = 2 * z)
     (hp : ζ₁ * ζ₂ = 1) :
     PowerSeries.rescale (-ζ₁) (PowerSeries.binomialSeries ℂ (-1 / 2 : ℂ)) *
@@ -183,7 +189,8 @@ private theorem rescale_binomialSeries_mul_eq_mk_legP {z ζ₁ ζ₂ : ℂ} (hs 
   exact ((mul_comm _ _).trans (mk_legP_sq_mul_eq_one z)).symm
 
 /-- The generating function of the Legendre polynomials in the product form: if
-`ζ₁ + ζ₂ = 2z`, `ζ₁ζ₂ = 1` and `|hζ₁|, |hζ₂| < 1`, then `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}`. -/
+$`\zeta_1 + \zeta_2 = 2z`, $`\zeta_1\zeta_2 = 1` and `|hζ₁|, |hζ₂| < 1`, then
+`∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}`. -/
 private theorem hasSum_legP_mul_pow_of_add_of_mul {z ζ₁ ζ₂ h : ℂ} (hs : ζ₁ + ζ₂ = 2 * z)
     (hp : ζ₁ * ζ₂ = 1) (h₁ : ‖h * ζ₁‖ < 1) (h₂ : ‖h * ζ₂‖ < 1) :
     HasSum (fun n : ℕ => ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) * h ^ n)
@@ -214,9 +221,10 @@ private theorem legP_roots_mul_and_norm {z w : ℂ} (hw : w ^ 2 = z ^ 2 - 1) :
   have hp : (z + w) * (z - w) = 1 := by linear_combination -hw
   exact ⟨hp, by rw [← norm_mul, hp, norm_one]⟩
 
-/-- **The generating function of the Legendre polynomials** (DLMF 14.7.19, and its complex form
-of DLMF §14.21(iii)): for every `z : ℂ`, every square root `w` of `z² - 1` and
-`|h| < min (|z + w|, |z - w|)`, `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}`, with the principal power. -/
+/-- *The generating function of the Legendre polynomials* (DLMF 14.7.19, and its complex form of
+DLMF §14.21(iii)): for every $`z : \mathbb{C}`, every square root {lean}`w` of $`z^2 - 1` and
+$`|h| < \min (|z + w|, |z - w|)`, `∑ₙ Pₙ(z) hⁿ = (1 - 2zh + h²)^{-1/2}`, with the principal power.
+-/
 theorem hasSum_legP_mul_pow {z w h : ℂ} (hw : w ^ 2 = z ^ 2 - 1) (h₁ : ‖h‖ < ‖z + w‖)
     (h₂ : ‖h‖ < ‖z - w‖) :
     HasSum (fun n : ℕ => ((shiftedLegendre n).map (Int.castRingHom ℂ)).eval ((1 - z) / 2) * h ^ n)
@@ -229,7 +237,7 @@ theorem hasSum_legP_mul_pow {z w h : ℂ} (hw : w ^ 2 = z ^ 2 - 1) (h₁ : ‖h�
   · rwa [norm_mul, eq_inv_of_mul_eq_one_right hnorm,
       mul_inv_lt_iff₀ (norm_pos_iff.2 (left_ne_zero_of_mul_eq_one hp)), one_mul]
 
-/-- The two Legendre roots have unit norm on the real interval `[-1, 1]`. -/
+/-- The two Legendre roots have unit norm on the real interval $`[-1, 1]`. -/
 private theorem legP_roots_of_abs_le_one {x : ℝ} (hx : 0 ≤ 1 - x ^ 2) :
     ((Real.sqrt (1 - x ^ 2) : ℂ) * I) ^ 2 = (x : ℂ) ^ 2 - 1 ∧
       ‖(x : ℂ) + Real.sqrt (1 - x ^ 2) * I‖ = 1 ∧
@@ -242,7 +250,7 @@ private theorem legP_roots_of_abs_le_one {x : ℝ} (hx : 0 ≤ 1 - x ^ 2) :
   · rw [sub_eq_add_neg, ← neg_mul, ← ofReal_neg, norm_add_mul_I, neg_sq, Real.sq_sqrt hx,
       add_sub_cancel, Real.sqrt_one]
 
-/-- The two Legendre roots are nonnegative real numbers when `x ≥ 1`. -/
+/-- The two Legendre roots are nonnegative real numbers when $`x \ge 1`. -/
 private theorem legP_roots_of_one_le {x : ℝ} (hx : 1 ≤ x) :
     (Real.sqrt (x ^ 2 - 1) : ℂ) ^ 2 = (x : ℂ) ^ 2 - 1 ∧
       ‖(x : ℂ) + Real.sqrt (x ^ 2 - 1)‖ = x + Real.sqrt (x ^ 2 - 1) ∧
@@ -257,7 +265,7 @@ private theorem legP_roots_of_one_le {x : ℝ} (hx : 1 ≤ x) :
   · rw [← ofReal_add, norm_real, Real.norm_of_nonneg (by positivity)]
   · rw [← ofReal_sub, norm_real, Real.norm_of_nonneg (by linarith)]
 
-/-- The generating function (DLMF 14.7.19) for `-1 ≤ x ≤ 1` and `|h| < 1`. -/
+/-- The generating function (DLMF 14.7.19) for $`-1 \le x \le 1` and $`|h| < 1`. -/
 theorem hasSum_legP_mul_pow_of_abs_le_one {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : x ≤ 1) {h : ℂ}
     (hh : ‖h‖ < 1) :
     HasSum (fun n : ℕ =>
@@ -266,9 +274,9 @@ theorem hasSum_legP_mul_pow_of_abs_le_one {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : 
   obtain ⟨hw, hplus, hminus⟩ := legP_roots_of_abs_le_one (x := x) (by nlinarith)
   exact hasSum_legP_mul_pow hw (by rwa [hplus]) (by rwa [hminus])
 
-/-- The generating function (DLMF 14.7.19) for `x ≥ 1` and `|h| < x - (x² - 1)^{1/2}`. For
-`-1 < x < 1` the hypothesis reads `|h| < x` (the real square root of a negative number is `0`),
-which lies inside the disc `|h| < 1`; for `x ≤ -1` it is never satisfied. -/
+/-- The generating function (DLMF 14.7.19) for $`x \ge 1` and $`|h| < x - (x^2 - 1)^{1/2}`. For
+$`-1 < x < 1` the hypothesis reads $`|h| < x` (the real square root of a negative number is $`0`),
+which lies inside the disc $`|h| < 1`; for $`x \le -1` it is never satisfied. -/
 theorem hasSum_legP_mul_pow_of_norm_lt_sub_sqrt {x : ℝ} {h : ℂ}
     (hh : ‖h‖ < x - Real.sqrt (x ^ 2 - 1)) :
     HasSum (fun n : ℕ =>
@@ -283,10 +291,10 @@ theorem hasSum_legP_mul_pow_of_norm_lt_sub_sqrt {x : ℝ} {h : ℂ}
     linarith [Real.sqrt_nonneg (x ^ 2 - 1)]
   · rwa [hminus]
 
-/-- **The expansion at infinity** (DLMF 14.7.21, and its complex form of DLMF §14.21(iii)): for
-every `z : ℂ`, every square root `w` of `z² - 1` and `|h| > max (|z + w|, |z - w|)`,
-`∑ₙ Pₙ(z) / hⁿ⁺¹ = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}`, with the principal power. For real `h > 1` the
-right side is the printed `(1 - 2zh + h²)^{-1/2}`; for `h < -1` it is its negative. -/
+/-- *The expansion at infinity* (DLMF 14.7.21, and its complex form of DLMF §14.21(iii)): for every
+$`z : \mathbb{C}`, every square root {lean}`w` of $`z^2 - 1` and $`|h| > \max (|z + w|, |z - w|)`,
+`∑ₙ Pₙ(z) / hⁿ⁺¹ = h⁻¹ (1 - 2zh⁻¹ + h⁻²)^{-1/2}`, with the principal power. For real $`h > 1` the
+right side is the printed $`(1 - 2zh + h^2)^{-1/2}`; for $`h < -1` it is its negative. -/
 theorem hasSum_legP_mul_inv_pow_succ {z w h : ℂ} (hw : w ^ 2 = z ^ 2 - 1) (h₁ : ‖z + w‖ < ‖h‖)
     (h₂ : ‖z - w‖ < ‖h‖) :
     HasSum (fun n : ℕ =>
@@ -305,7 +313,7 @@ theorem hasSum_legP_mul_inv_pow_succ {z w h : ℂ} (hw : w ^ 2 = z ^ 2 - 1) (h�
   rw [inv_pow, pow_succ, mul_inv]
   ring
 
-/-- The expansion at infinity (DLMF 14.7.21) for `-1 ≤ x ≤ 1` and `|h| > 1`. -/
+/-- The expansion at infinity (DLMF 14.7.21) for $`-1 \le x \le 1` and $`|h| > 1`. -/
 theorem hasSum_legP_mul_inv_pow_succ_of_abs_le_one {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : x ≤ 1) {h : ℂ}
     (hh : 1 < ‖h‖) :
     HasSum (fun n : ℕ =>
@@ -314,7 +322,7 @@ theorem hasSum_legP_mul_inv_pow_succ_of_abs_le_one {x : ℝ} (hx₀ : -1 ≤ x) 
   obtain ⟨hw, hplus, hminus⟩ := legP_roots_of_abs_le_one (x := x) (by nlinarith)
   exact hasSum_legP_mul_inv_pow_succ hw (by rwa [hplus]) (by rwa [hminus])
 
-/-- The expansion at infinity (DLMF 14.7.21) for `x ≥ 1` and `|h| > x + (x² - 1)^{1/2}`. -/
+/-- The expansion at infinity (DLMF 14.7.21) for $`x \ge 1` and $`|h| > x + (x^2 - 1)^{1/2}`. -/
 theorem hasSum_legP_mul_inv_pow_succ_of_one_le {x : ℝ} (hx : 1 ≤ x) {h : ℂ}
     (hh : x + Real.sqrt (x ^ 2 - 1) < ‖h‖) :
     HasSum (fun n : ℕ =>
@@ -330,7 +338,7 @@ end Complex
 
 namespace Real
 
-/-- The generating function (DLMF 14.7.19) in real arithmetic: for `-1 ≤ x ≤ 1` and `|h| < 1`,
+/-- The generating function (DLMF 14.7.19) in real arithmetic: for $`-1 \le x \le 1` and $`|h| < 1`,
 `∑ₙ Pₙ(x) hⁿ = (1 - 2xh + h²)^{-1/2}`. -/
 theorem hasSum_legP_mul_pow_of_abs_le_one {x : ℝ} (hx₀ : -1 ≤ x) (hx₁ : x ≤ 1) {h : ℝ}
     (hh : |h| < 1) :

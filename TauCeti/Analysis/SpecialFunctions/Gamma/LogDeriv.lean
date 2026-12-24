@@ -9,28 +9,32 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Polygamma
 import TauCeti.Analysis.Calculus.Deriv.Second
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of the archimedean gamma factors
 
 Deligne's factors have logarithmic derivatives
-`Γℝ'/Γℝ(s) = ψ(s/2)/2 - log(π)/2` and
-`Γℂ'/Γℂ(s) = ψ(s) - log(2π)`, where `ψ = Complex.digamma`.
-The identities hold away from the corresponding poles. The factor two in Mathlib's
-complex-place normalization contributes no logarithmic derivative.
+$`\Gamma_\mathbb{R}'/\Gamma_\mathbb{R}(s) = \psi(s/2)/2 - \log(\pi)/2` and
+$`\Gamma_\mathbb{C}'/\Gamma_\mathbb{C}(s) = \psi(s) - \log(2\pi)`, where
+{forward_lean}`ψ = Complex.digamma`. The identities hold away from the corresponding poles. The
+factor two in Mathlib's complex-place normalization contributes no logarithmic derivative.
 
 Away from its poles the higher derivatives of the real-place one are polygamma values,
-`(Γℝ'/Γℝ)⁽ᵐ⁾(s) = ψ⁽ᵐ⁾(s/2)/2ᵐ⁺¹` for `m ≥ 1` (`Complex.iteratedDeriv_logDeriv_Gammaℝ`).
+$`(\Gamma_\mathbb{R}'/\Gamma_\mathbb{R})^{(m)}(s) = \psi^{(m)}(s/2)/2^{m+1}` for $`m \ge 1`
+({forward}`Complex.iteratedDeriv_logDeriv_Gammaℝ`).
 
 The logarithmic derivatives are analytic wherever the factors are nonzero. On every
 compact subset of the positive half-plane they have a uniform norm bound. Taking the
-complex image of `[1,3]` for the real-place factor controls both Dirichlet parity shifts
-at real arguments in `[1,2]`, as needed in real-zero estimates for Dirichlet L-functions.
+complex image of $`[1,3]` for the real-place factor controls both Dirichlet parity shifts
+at real arguments in $`[1,2]`, as needed in real-zero estimates for Dirichlet L-functions.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §§5.2 and 5.5.
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 12.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 12.
 -/
 
 public section
@@ -66,8 +70,8 @@ theorem logDeriv_Gammaℝ {s : ℂ} (hs : ∀ n : ℕ, s ≠ -(2 * n)) :
     ((hasDerivAt_id' s).div_const 2).logDeriv_Gamma hh]
   ring
 
-/-- The real-place gamma recurrence adds `1 / s` to the logarithmic derivative when
-shifting `s` by two, away from the poles of `Gammaℝ`. -/
+/-- The real-place gamma recurrence adds $`1 / s` to the logarithmic derivative when
+shifting {lean}`s` by two, away from the poles of {name}`Gammaℝ`. -/
 theorem logDeriv_Gammaℝ_add_two {s : ℂ} (hs : Gammaℝ s ≠ 0) :
     logDeriv Gammaℝ (s + 2) = logDeriv Gammaℝ s + s⁻¹ := by
   have hnp := ne_neg_two_mul_of_Gammaℝ_ne_zero hs
@@ -124,8 +128,9 @@ theorem analyticAt_logDeriv_Gammaℂ {s : ℂ} (hs : Gammaℂ s ≠ 0) :
   have ha := analyticAt_Gammaℂ_of_ne_zero hs
   exact ha.deriv.div ha hs
 
-/-- For `m ≥ 1`, the `m`-th derivative of `Γℝ'/Γℝ` away from the poles of `Γℝ` is
-`ψ⁽ᵐ⁾(s/2)/2ᵐ⁺¹`, where `ψ⁽ᵐ⁾ = Complex.polygamma m`. -/
+/-- For $`m \ge 1`, the {lean}`m`-th derivative of $`\Gamma_\mathbb{R}'/\Gamma_\mathbb{R}` away from
+the poles of $`\Gamma_\mathbb{R}` is $`\psi^{(m)}(s/2)/2^{m+1}`, where $`\psi^{(m)}` is
+{lean}`Complex.polygamma m`. -/
 theorem iteratedDeriv_logDeriv_Gammaℝ {m : ℕ} (hm : 1 ≤ m) {s : ℂ} (hs : Gammaℝ s ≠ 0) :
     iteratedDeriv m (logDeriv Gammaℝ) s = polygamma m (s / 2) / 2 ^ (m + 1) := by
   -- near `s`, `Γℝ'/Γℝ` is `z ↦ ψ(2⁻¹ z)/2` up to a constant

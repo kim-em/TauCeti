@@ -10,19 +10,22 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of skew-adjoint operators preserve bilinear forms
 
-If a continuous endomorphism `B` is skew-adjoint for a real bilinear form `β` on a
-finite-dimensional space, `β (B v) w + β v (B w) = 0`, then `exp B` preserves `β`: the derivative
-of `t ↦ β (exp (t B) v) (exp (t B) w)` vanishes. For a symplectic form this says that
-the exponential of an infinitesimally symplectic endomorphism is symplectic.
+If a continuous endomorphism $`B` is skew-adjoint for a real bilinear form $`\beta` on a
+finite-dimensional space, $`\beta(B(v), w) + \beta(v, B(w)) = 0`, then $`\exp B` preserves $`\beta`:
+the derivative of $`t \mapsto \beta(\exp(t B)(v), \exp(t B)(w))` vanishes. For a symplectic form
+this says that the exponential of an infinitesimally symplectic endomorphism is symplectic.
 
 ## Main declarations
 
-* `LinearMap.IsSkewAdjoint.apply_exp_apply_exp`: the exponential of a `β`-skew-adjoint
-  endomorphism preserves `β`.
+* {forward}`LinearMap.IsSkewAdjoint.apply_exp_apply_exp`: the exponential of a $`\beta`-skew-adjoint
+  endomorphism preserves $`\beta`.
 -/
 
 public section
@@ -35,8 +38,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
-/-- The exponential of an endomorphism that is skew-adjoint for a real bilinear form `β`
-preserves `β`. For a symplectic form this says that the exponential of an infinitesimally
+/-- The exponential of an endomorphism that is skew-adjoint for a real bilinear form {lean}`β`
+preserves {lean}`β`. For a symplectic form this says that the exponential of an infinitesimally
 symplectic endomorphism is symplectic. -/
 theorem LinearMap.IsSkewAdjoint.apply_exp_apply_exp [FiniteDimensional ℝ V]
     {β : LinearMap.BilinForm ℝ V} {B : V →L[ℝ] V} (hB : β.IsSkewAdjoint B) (v w : V) :

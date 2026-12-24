@@ -10,6 +10,9 @@ import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.SpecialValues
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series expansions of the complex incomplete Gamma functions
@@ -18,49 +21,54 @@ Series expansions of the incomplete Gamma functions from DLMF §8.7(i).
 
 ## Main results
 
-* `Complex.hasSum_regularizedGamma`: `P(a, z) = z^a e^{−z} ∑ zᵏ / Γ(a + k + 1)` for every `a`
-  and `z`; away from the poles `a ∈ −ℕ` it is the second form of DLMF 8.7.3 divided by `Γ(a)`;
-* `Complex.hasSum_lowerIncompleteGamma`: `γ(a, z) = ∑ (−1)ᵏ z^{a+k} / (k! (a + k))` for
-  `a ∉ −ℕ` and every `z`;
-* `Complex.hasSum_Gamma_sub_upperIncompleteGamma`,
-  `Complex.hasSum_Gamma_sub_upperIncompleteGamma_cexp`: the two series of DLMF 8.7.3 for
-  `Γ(a) − Γ(a, z)`, for `a ∉ −ℕ` and `z` in the slit plane;
-* `Complex.hasSum_upperIncompleteGamma_sub_upperIncompleteGamma_add`: DLMF 8.7.2 for the upper
-  function, `Γ(a, x) − Γ(a, x + y) = e^{−x} x^{a−1} ∑ (1 − a)ₙ / (−x)ⁿ (1 − e^{−y} eₙ(y))`
-  for every `a`, real `x` and complex `y` with `|y| < x`;
-* `Complex.hasSum_lowerIncompleteGamma_add_sub_lowerIncompleteGamma`: DLMF 8.7.2 for the lower
-  function, `γ(a, x + y) − γ(a, x)`, with the same series, for `a ∉ −ℕ`.
+* {forward}`Complex.hasSum_regularizedGamma`: $`P(a, z) = z^a e^{-z} \sum z^k / \Gamma(a + k + 1)`
+  for every $`a` and $`z`; away from the poles $`a \in -\mathbb{N}` it is the second form of DLMF
+  8.7.3 divided by $`\Gamma(a)`;
+* {forward}`Complex.hasSum_lowerIncompleteGamma`:
+  $`\gamma(a, z) = \sum (-1)^k z^{a+k} / (k! (a + k))` for $`a \notin -\mathbb{N}` and every $`z`;
+* {forward}`Complex.hasSum_Gamma_sub_upperIncompleteGamma`,
+  {forward}`Complex.hasSum_Gamma_sub_upperIncompleteGamma_cexp`: the two series of DLMF 8.7.3 for
+  $`\Gamma(a) - \Gamma(a, z)`, for $`a \notin -\mathbb{N}` and $`z` in the slit plane;
+* {forward}`Complex.hasSum_upperIncompleteGamma_sub_upperIncompleteGamma_add`: DLMF 8.7.2 for the
+  upper function,
+  $`\Gamma(a, x) - \Gamma(a, x + y) = e^{-x} x^{a-1} \sum (1 - a)_n / (-x)^n (1 - e^{-y} e_n(y))`
+  for every $`a`, real $`x` and complex $`y` with $`|y| < x`;
+* {forward}`Complex.hasSum_lowerIncompleteGamma_add_sub_lowerIncompleteGamma`: DLMF 8.7.2 for the
+  lower function, $`\gamma(a, x + y) - \gamma(a, x)`, with the same series, for
+  $`a \notin -\mathbb{N}`.
 
-Here `eₙ(y) = ∑_{k=0}^n yᵏ / k!` is the truncated exponential series (DLMF 8.4.11) and
-`(b)ₙ = (ascPochhammer ℂ n).eval b` is Pochhammer's symbol.
+Here $`e_n(y) = \sum_{k=0}^n y^k / k!` is the truncated exponential series (DLMF 8.4.11) and
+$`(b)_n = \operatorname{eval}_b(\operatorname{ascPochhammer}_{\mathbb{C}}(n))` is Pochhammer's
+symbol.
 
 ## Implementation notes
 
-The series of DLMF 8.7.3 are those of DLMF 8.7.1 for Tricomi's function `γ*(a, z)`
-(`Complex.hasSum_tricomiIncompleteGamma`,
-`Complex.hasSum_tricomiIncompleteGamma_of_ne_neg_natCast`), multiplied by `Γ(a) z^a`,
+The series of DLMF 8.7.3 are those of DLMF 8.7.1 for Tricomi's function $`\gamma\cdot(a, z)`
+({name}`Complex.hasSum_tricomiIncompleteGamma`,
+{name}`Complex.hasSum_tricomiIncompleteGamma_of_ne_neg_natCast`), multiplied by $`\Gamma(a) z^a`,
 together with the complementary relation DLMF 8.2.3
-(`Complex.upperIncompleteGamma_add_lowerIncompleteGamma`).
+({name}`Complex.upperIncompleteGamma_add_lowerIncompleteGamma`).
 
-DLMF 8.7.2 is proved for real `x`, where the segment from `x` to `x + y` lies in the right half
-plane. There `Γ(a, x) − Γ(a, x + y)` is the integral of `t^{a−1} e^{−t}` along the segment; the
-binomial series of `(1 + t y / x)^{a−1}` is integrated termwise by dominated convergence
-(`TauCeti.hasSum_integral_mul_multichoose_mul_pow`, with exponent `1 − a`), and
-`∫₀^y sⁿ e^{−s} ds = n! (1 − e^{−y} eₙ(y))` is `γ(n + 1, y)` by DLMF 8.2.1
-(`Complex.lowerIncompleteGamma_eq_integral`) and DLMF 8.4.7
-(`Complex.lowerIncompleteGamma_natCast_add_one`). The upper form holds at every `a`; the lower form
-excludes `a ∈ −ℕ` because `γ(a, ·)` is identically zero at those poles (Mathlib's junk value).
+DLMF 8.7.2 is proved for real $`x`, where the segment from $`x` to $`x + y` lies in the right half
+plane. There $`\Gamma(a, x) - \Gamma(a, x + y)` is the integral of $`t^{a-1} e^{-t}` along the
+segment; the binomial series of $`(1 + t y / x)^{a-1}` is integrated termwise by dominated
+convergence ({name}`TauCeti.hasSum_integral_mul_multichoose_mul_pow`, with exponent $`1 - a`), and
+$`\int_0^y s^n e^{-s} \, ds = n! (1 - e^{-y} e_n(y))` is $`\gamma(n + 1, y)` by DLMF 8.2.1
+({name}`Complex.lowerIncompleteGamma_eq_integral`) and DLMF 8.4.7
+({name}`Complex.lowerIncompleteGamma_natCast_add_one`). The upper form holds at every $`a`; the
+lower form excludes $`a \in -\mathbb{N}` because $`\gamma(a, \cdot)` is identically zero at those
+poles (Mathlib's junk value).
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §8.7, <https://dlmf.nist.gov/8.7>.
+* NIST Digital Library of Mathematical Functions, §8.7, {url}`https://dlmf.nist.gov/8.7`.
 
-Adapted from `incompleteGamma_increment_series`, `upperIncompleteGamma_hasSum_alternating` and
-`upperIncompleteGamma_hasSum_exponential` of the lean-DLMF project
-(<https://github.com/bjbraams/lean-DLMF>), file `DLMF/IncompleteGamma/SeriesRecurrences.lean`.
-There 8.7.2 is stated for complex `x` with the segment from `x` to `x + y` in the slit plane;
-here, following DLMF, `x` is real and positive, and the upper form is stated for
-every `a`.
+Adapted from the source's increment-series lemma, the source's alternating-series lemma for the
+upper function and the source's exponential-series lemma for the upper function of the lean-DLMF
+project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/IncompleteGamma/SeriesRecurrences.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/IncompleteGamma/SeriesRecurrences.lean).
+There 8.7.2 is stated for complex $`x` with the segment from $`x` to $`x + y` in the slit plane;
+here, following DLMF, $`x` is real and positive, and the upper form is stated for every $`a`.
 -/
 
 public section
@@ -72,9 +80,9 @@ open scoped Interval Nat NNReal ENNReal
 
 namespace Complex
 
-/-- **DLMF 8.7.3**, regularized: `P(a, z) = z^a e^{−z} ∑ zᵏ / Γ(a + k + 1)` for every `a` and
-`z`. Away from the poles `a ∈ −ℕ` this agrees with the second form of DLMF 8.7.3 after division
-by `Γ(a)`. -/
+/-- *DLMF 8.7.3*, regularized: $`P(a, z) = z^a e^{-z} \sum z^k / \Gamma(a + k + 1)` for every
+{lean}`a` and {lean}`z`. Away from the poles $`a \in -\mathbb{N}` this agrees with the second form
+of DLMF 8.7.3 after division by $`\Gamma(a)`. -/
 theorem hasSum_regularizedGamma (a z : ℂ) :
     HasSum (fun k : ℕ => z ^ a * cexp (-z) * z ^ k / Gamma (a + k + 1))
       (regularizedGamma a z) := by
@@ -82,8 +90,8 @@ theorem hasSum_regularizedGamma (a z : ℂ) :
   exact ((hasSum_tricomiIncompleteGamma a z).mul_left (z ^ a)).congr_fun fun k => by ring
 
 /-- The power series of the lower incomplete Gamma function:
-`γ(a, z) = ∑ (−1)ᵏ z^{a+k} / (k! (a + k))` for `a ∉ −ℕ` and every `z`, with the principal power
-`z^{a+k}`. -/
+$`\gamma(a, z) = \sum (-1)^k z^{a+k} / (k! (a + k))` for $`a \notin -\mathbb{N}` and every
+{lean}`z`, with the principal power $`z^{a+k}`. -/
 theorem hasSum_lowerIncompleteGamma {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) (z : ℂ) :
     HasSum (fun k : ℕ => (-1) ^ k * z ^ (a + k) / (k ! * (a + k)))
       (lowerIncompleteGamma a z) := by
@@ -98,8 +106,8 @@ theorem hasSum_lowerIncompleteGamma {a : ℂ} (ha : ∀ n : ℕ, a ≠ -n) (z : 
   · rw [cpow_add _ _ hz, cpow_natCast, neg_pow z]
     field_simp
 
-/-- **DLMF 8.7.3**: `Γ(a, z) = Γ(a) − ∑ (−1)ᵏ z^{a+k} / (k! (a + k))` for `a ∉ −ℕ` and `z` in the
-slit plane. -/
+/-- *DLMF 8.7.3*: $`\Gamma(a, z) = \Gamma(a) - \sum (-1)^k z^{a+k} / (k! (a + k))` for
+$`a \notin -\mathbb{N}` and {lean}`z` in the slit plane. -/
 theorem hasSum_Gamma_sub_upperIncompleteGamma {a z : ℂ} (ha : ∀ n : ℕ, a ≠ -n)
     (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => (-1) ^ k * z ^ (a + k) / (k ! * (a + k)))
@@ -107,8 +115,9 @@ theorem hasSum_Gamma_sub_upperIncompleteGamma {a z : ℂ} (ha : ∀ n : ℕ, a �
   rw [← eq_sub_of_add_eq' (upperIncompleteGamma_add_lowerIncompleteGamma ha hz)]
   exact hasSum_lowerIncompleteGamma ha z
 
-/-- **DLMF 8.7.3**, second form: `Γ(a, z) = Γ(a) (1 − z^a e^{−z} ∑ zᵏ / Γ(a + k + 1))` for
-`a ∉ −ℕ` and `z` in the slit plane. -/
+/-- *DLMF 8.7.3*, second form:
+$`\Gamma(a, z) = \Gamma(a) (1 - z^a e^{-z} \sum z^k / \Gamma(a + k + 1))` for
+$`a \notin -\mathbb{N}` and {lean}`z` in the slit plane. -/
 theorem hasSum_Gamma_sub_upperIncompleteGamma_cexp {a z : ℂ} (ha : ∀ n : ℕ, a ≠ -n)
     (hz : z ∈ slitPlane) :
     HasSum (fun k : ℕ => Gamma a * z ^ a * cexp (-z) * z ^ k / Gamma (a + k + 1))
@@ -117,9 +126,10 @@ theorem hasSum_Gamma_sub_upperIncompleteGamma_cexp {a z : ℂ} (ha : ∀ n : ℕ
     lowerIncompleteGamma_def]
   exact ((hasSum_regularizedGamma a z).mul_left (Gamma a)).congr_fun fun k => by ring
 
-/-- The binomial series of `(1 + t y / x)^{a−1}` integrates termwise along the segment from `x`
-to `x + y`, for real `x` and `|y| < x`. This is `TauCeti.hasSum_integral_mul_multichoose_mul_pow`
-with exponent `1 − a`, `v t = −t y / x` and the weight `y e^{−(x + t y)} x^{a−1}`. -/
+/-- The binomial series of $`(1 + t y / x)^{a-1}` integrates termwise along the segment from
+{lean}`x` to $`x + y`, for real {lean}`x` and $`|y| < x`. This is
+{name}`TauCeti.hasSum_integral_mul_multichoose_mul_pow` with exponent $`1 - a`, $`v t = -t y / x`
+and the weight $`y e^{-(x + t y)} x^{a-1}`. -/
 private theorem hasSum_integral_binomialSeries (a : ℂ) {x : ℝ} {y : ℂ} (hy : ‖y‖ < x) :
     HasSum (fun n : ℕ => ∫ t in (0 : ℝ)..1, y * cexp (-((x : ℂ) + t * y)) * (x : ℂ) ^ (a - 1) *
         (Ring.choose (a - 1) n * ((t : ℂ) * y / x) ^ n))
@@ -149,10 +159,10 @@ private theorem hasSum_integral_binomialSeries (a : ℂ) {x : ℝ} {y : ℂ} (hy
     rw [hsplit, ofReal_mul_cpow hx.le, ← hsplit]
     ring
 
-/-- The `n`-th term of the binomial series in DLMF 8.7.2, integrated along the segment from `x`
-to `x + y`: `∫₀¹ y e^{−(x + t y)} x^{a−1} (a − 1 choose n) (t y / x)ⁿ dt` is
-`e^{−x} x^{a−1} (1 − a)ₙ / (−x)ⁿ (1 − e^{−y} eₙ(y))`, for every real `x` (at `x = 0` both
-sides use Lean's convention `x / 0 = 0`). -/
+/-- The {lean}`n`-th term of the binomial series in DLMF 8.7.2, integrated along the segment from
+{lean}`x` to $`x + y`: $`\int_0^1 y e^{-(x + t y)} x^{a-1} \binom{a - 1}{n} (t y / x)^n \, dt` is
+$`e^{-x} x^{a-1} (1 - a)_n / (-x)^n (1 - e^{-y} e_n(y))`, for every real {lean}`x` (at $`x = 0` both
+sides use Lean's convention $`x / 0 = 0`). -/
 private theorem integral_binomialSeries_term (a y : ℂ) (x : ℝ) (n : ℕ) :
     ∫ t in (0 : ℝ)..1, y * cexp (-((x : ℂ) + t * y)) * (x : ℂ) ^ (a - 1) *
         (Ring.choose (a - 1) n * ((t : ℂ) * y / x) ^ n) =
@@ -178,10 +188,10 @@ private theorem integral_binomialSeries_term (a y : ℂ) (x : ℝ) (n : ℕ) :
     neg_pow, ← hc]
   field_simp
 
-/-- **DLMF 8.7.2** for the upper function: for every `a`, real `x` and complex `y` with
-`|y| < x`,
-`Γ(a, x) − Γ(a, x + y) = e^{−x} x^{a−1} ∑ (1 − a)ₙ / (−x)ⁿ (1 − e^{−y} eₙ(y))`, where
-`eₙ(y) = ∑_{k=0}^n yᵏ / k!`. -/
+/-- *DLMF 8.7.2* for the upper function: for every {lean}`a`, real {lean}`x` and complex {lean}`y`
+with $`|y| < x`,
+$`\Gamma(a, x) - \Gamma(a, x + y) = e^{-x} x^{a-1} \sum (1 - a)_n / (-x)^n (1 - e^{-y} e_n(y))`,
+where $`e_n(y) = \sum_{k=0}^n y^k / k!`. -/
 theorem hasSum_upperIncompleteGamma_sub_upperIncompleteGamma_add (a : ℂ) {x : ℝ} {y : ℂ}
     (hy : ‖y‖ < x) :
     HasSum (fun n : ℕ => cexp (-x) * (x : ℂ) ^ (a - 1) * (ascPochhammer ℂ n).eval (1 - a) /
@@ -192,10 +202,10 @@ theorem hasSum_upperIncompleteGamma_sub_upperIncompleteGamma_add (a : ℂ) {x : 
   exact (hasSum_integral_binomialSeries a hy).congr_fun fun n =>
     (integral_binomialSeries_term a y x n).symm
 
-/-- **DLMF 8.7.2** for the lower function: for `a ∉ −ℕ`, real `x` and complex `y` with
-`|y| < x`,
-`γ(a, x + y) − γ(a, x) = e^{−x} x^{a−1} ∑ (1 − a)ₙ / (−x)ⁿ (1 − e^{−y} eₙ(y))`, where
-`eₙ(y) = ∑_{k=0}^n yᵏ / k!`. -/
+/-- *DLMF 8.7.2* for the lower function: for $`a \notin -\mathbb{N}`, real {lean}`x` and complex
+{lean}`y` with $`|y| < x`,
+$`\gamma(a, x + y) - \gamma(a, x) = e^{-x} x^{a-1} \sum (1 - a)_n / (-x)^n (1 - e^{-y} e_n(y))`,
+where $`e_n(y) = \sum_{k=0}^n y^k / k!`. -/
 theorem hasSum_lowerIncompleteGamma_add_sub_lowerIncompleteGamma {a : ℂ}
     (ha : ∀ n : ℕ, a ≠ -n) {x : ℝ} {y : ℂ} (hy : ‖y‖ < x) :
     HasSum (fun n : ℕ => cexp (-x) * (x : ℂ) ^ (a - 1) * (ascPochhammer ℂ n).eval (1 - a) /

@@ -9,32 +9,36 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integrals of `(1 - x²)^(3/2)` and `(1 - x²)^(1/2)` over `[0, 1]`
+# The integrals of $`(1 - x^2)^{3/2}` and $`(1 - x^2)^{1/2}` over $`[0, 1]`
 
-`∫_{-1}^{1} (1 - x²) √(1 - x²) dx = 3π / 8`, and `3π / 16` over `[0, 1]`. Up to scaling, this is
-the volume of the region `{(u, y, z) : a u² + κ y² ≤ z ≤ A}` under a paraboloid, sliced in `y`:
-each slice of `A - a u² - κ y²` over the `u`-interval where it is nonnegative has area
-proportional to `(A - κ y²)^(3/2)`.
+$`\int_{-1}^1 (1 - x^2) \sqrt{1 - x^2} dx = 3\pi / 8`, and $`3\pi / 16` over $`[0, 1]`. Up to
+scaling, this is the volume of the region $`\{(u, y, z) : a u^2 + \kappa y^2 \le z \le A\}` under a
+paraboloid, sliced in $`y`: each slice of $`A - a u^2 - \kappa y^2` over the $`u`-interval where it
+is nonnegative has area proportional to $`(A - \kappa y^2)^{3/2}`.
 
-In the same way `∫_0^1 √(1 - x²) dx = π / 4` is, up to scaling, the area of the quarter-ellipse
-`a u² + κ y² ≤ A`, `u, y ≥ 0`, sliced in `y`. Twice this area, the half-ellipse with `y ≥ 0`, is
-the main term in a count of lattice points with positive second coordinate inside an ellipse.
+In the same way $`\int_0^1 \sqrt{1 - x^2} dx = \pi / 4` is, up to scaling, the area of the
+quarter-ellipse $`a u^2 + \kappa y^2 \le A`, $`u, y \ge 0`, sliced in $`y`. Twice this area, the
+half-ellipse with $`y \ge 0`, is the main term in a count of lattice points with positive second
+coordinate inside an ellipse.
 
 ## Main results
 
-* `TauCeti.integral_one_sub_sq_mul_sqrt_one_sub_sq`: the integral over `[-1, 1]`;
-* `TauCeti.integral_zero_one_one_sub_sq_mul_sqrt_one_sub_sq`: the integral over `[0, 1]`;
-* `TauCeti.integral_mul_sqrt_sub_mul_sq`: the volume `π A² / (4 √(a κ))` under
-  `A - a u² - κ y²` over the half-ellipse `a u² + κ y² ≤ A`, `y ≥ 0`, as an integral of its
-  slices in `y`.
-* `TauCeti.integral_zero_one_sqrt_one_sub_sq`: `∫_0^1 √(1 - x²) dx = π / 4`;
-* `TauCeti.integral_sqrt_sub_mul_sq_div`: the area `π A / (4 √(a κ))` of the quarter-ellipse
-  `a u² + κ y² ≤ A`, `u, y ≥ 0`, as an integral of its slices in `y`.
-* `TauCeti.integral_comp_sub_mul_sq`: the rescaling `y = √(A / κ) s`, which turns an integral
-  over `y ∈ [0, √(A / κ)]` of a function of `A - κ y²` into one over `s ∈ [0, 1]` of the same
-  function of `A (1 - s²)`.
+* {forward}`TauCeti.integral_one_sub_sq_mul_sqrt_one_sub_sq`: the integral over $`[-1, 1]`;
+* {forward}`TauCeti.integral_zero_one_one_sub_sq_mul_sqrt_one_sub_sq`: the integral over $`[0, 1]`;
+* {forward}`TauCeti.integral_mul_sqrt_sub_mul_sq`: the volume $`\pi A^2 / (4 \sqrt{a \kappa})` under
+  $`A - a u^2 - \kappa y^2` over the half-ellipse $`a u^2 + \kappa y^2 \le A`, $`y \ge 0`, as an
+  integral of its slices in $`y`.
+* {forward}`TauCeti.integral_zero_one_sqrt_one_sub_sq`: $`\int_0^1 \sqrt{1 - x^2} dx = \pi / 4`;
+* {forward}`TauCeti.integral_sqrt_sub_mul_sq_div`: the area $`\pi A / (4 \sqrt{a \kappa})` of the
+  quarter-ellipse $`a u^2 + \kappa y^2 \le A`, $`u, y \ge 0`, as an integral of its slices in $`y`.
+* {forward}`TauCeti.integral_comp_sub_mul_sq`: the rescaling $`y = \sqrt{A / \kappa} s`, which turns
+  an integral over $`y \in [0, \sqrt{A / \kappa}]` of a function of $`A - \kappa y^2` into one over
+  $`s \in [0, 1]` of the same function of $`A (1 - s^2)`.
 -/
 
 public section
@@ -43,8 +47,9 @@ open MeasureTheory Real
 
 namespace TauCeti
 
-/-- `∫_{-1}^{1} (1 - x²) √(1 - x²) dx = 3π / 8`, the difference of `∫ √(1 - x²) = π / 2` and of
-the second semicircle moment `∫ x² √(1 - x²) = π / 8`. -/
+/-- $`\int_{-1}^1 (1 - x^2) \sqrt{1 - x^2} dx = 3\pi / 8`, the difference of
+$`\int \sqrt{1 - x^2} = \pi / 2` and of the second semicircle moment
+$`\int x^2 \sqrt{1 - x^2} = \pi / 8`. -/
 theorem integral_one_sub_sq_mul_sqrt_one_sub_sq :
     ∫ x in (-1 : ℝ)..1, (1 - x ^ 2) * √(1 - x ^ 2) = 3 * π / 8 := by
   have h2 := integral_pow_add_two_mul_sqrt_one_sub_sq 0
@@ -57,9 +62,9 @@ theorem integral_one_sub_sq_mul_sqrt_one_sub_sq :
   norm_num at h2
   linarith
 
-/-- The rescaling `y = √(A / κ) s` of an integral over `y ∈ [0, √(A / κ)]` of a function of
-`A - κ y²`, which becomes `A (1 - s²)`. There are no sign hypotheses: when `A / κ ≤ 0` both
-sides vanish. -/
+/-- The rescaling $`y = \sqrt{A / \kappa} s` of an integral over $`y \in [0, \sqrt{A / \kappa}]` of
+a function of $`A - \kappa y^2`, which becomes $`A (1 - s^2)`. There are no sign hypotheses: when
+$`A / \kappa \le 0` both sides vanish. -/
 theorem integral_comp_sub_mul_sq (κ A : ℝ) (g : ℝ → ℝ) :
     ∫ y in (0 : ℝ)..√(A / κ), g (A - κ * y ^ 2) =
       √(A / κ) * ∫ s in (0 : ℝ)..1, g (A * (1 - s ^ 2)) := by
@@ -81,8 +86,8 @@ theorem integral_comp_sub_mul_sq (κ A : ℝ) (g : ℝ → ℝ) :
   simp only [mul_zero, mul_one, h1] at hscale
   rw [hscale, smul_eq_mul, mul_inv_cancel_left₀ hY0.ne']
 
-/-- `∫_0^1 (1 - x²) √(1 - x²) dx = 3π / 16`, half of `integral_one_sub_sq_mul_sqrt_one_sub_sq`
-since the integrand is even. -/
+/-- $`\int_0^1 (1 - x^2) \sqrt{1 - x^2} dx = 3\pi / 16`, half of
+{name}`integral_one_sub_sq_mul_sqrt_one_sub_sq` since the integrand is even. -/
 theorem integral_zero_one_one_sub_sq_mul_sqrt_one_sub_sq :
     ∫ x in (0 : ℝ)..1, (1 - x ^ 2) * √(1 - x ^ 2) = 3 * π / 16 := by
   have h := intervalIntegral.integral_eq_two_smul_of_even
@@ -90,10 +95,11 @@ theorem integral_zero_one_one_sub_sq_mul_sqrt_one_sub_sq :
   rw [integral_one_sub_sq_mul_sqrt_one_sub_sq, smul_eq_mul] at h
   linarith
 
-/-- The volume under `A - a u² - κ y²` over the half-ellipse `a u² + κ y² ≤ A`, `y ≥ 0`, computed
-slice by slice: the slice at height `y` has area `(4 / 3) (A - κ y²) √((A - κ y²) / a)`, and the
-integral of these areas over `y ∈ [0, √(A / κ)]` is `π A² / (4 √(a κ))`. Both sides vanish when
-`κ ≤ 0`. -/
+/-- The volume under $`A - a u^2 - \kappa y^2` over the half-ellipse $`a u^2 + \kappa y^2 \le A`,
+$`y \ge 0`, computed slice by slice: the slice at height $`y` has area
+$`(4 / 3) (A - \kappa y^2) \sqrt{(A - \kappa y^2) / a}`, and the integral of these areas over
+$`y \in [0, \sqrt{A / \kappa}]` is $`\pi A^2 / (4 \sqrt{a \kappa})`. Both sides vanish when
+$`\kappa \le 0`. -/
 theorem integral_mul_sqrt_sub_mul_sq {a κ A : ℝ} (ha : 0 < a) (hA : 0 ≤ A) :
     ∫ y in (0 : ℝ)..√(A / κ), 4 / 3 * (A - κ * y ^ 2) * √((A - κ * y ^ 2) / a) =
       π * A ^ 2 / (4 * √(a * κ)) := by
@@ -111,17 +117,18 @@ theorem integral_mul_sqrt_sub_mul_sq {a κ A : ℝ} (ha : 0 < a) (hA : 0 ≤ A) 
     Real.sqrt_div_mul_sqrt_div ha.le hA]
   ring
 
-/-- `∫_0^1 √(1 - x²) dx = π / 4`, half of `integral_sqrt_one_sub_sq` since the integrand is even:
-the area of a quarter of the unit disc. -/
+/-- $`\int_0^1 \sqrt{1 - x^2} dx = \pi / 4`, half of {name}`integral_sqrt_one_sub_sq` since the
+integrand is even: the area of a quarter of the unit disc. -/
 theorem integral_zero_one_sqrt_one_sub_sq : ∫ x in (0 : ℝ)..1, √(1 - x ^ 2) = π / 4 := by
   have h := intervalIntegral.integral_eq_two_smul_of_even
     (g := fun x : ℝ ↦ √(1 - x ^ 2)) (.of_forall fun x ↦ by rw [even_two.neg_pow]) 1
   rw [integral_sqrt_one_sub_sq, smul_eq_mul] at h
   linarith
 
-/-- The area of the quarter-ellipse `a u² + κ y² ≤ A`, `u, y ≥ 0`, computed slice by slice: the
-slice at height `y` has length `√((A - κ y²) / a)`, and the integral of these lengths over
-`y ∈ [0, √(A / κ)]` is `π A / (4 √(a κ))`. Both sides vanish when `κ ≤ 0`. -/
+/-- The area of the quarter-ellipse $`a u^2 + \kappa y^2 \le A`, $`u, y \ge 0`, computed slice by
+slice: the slice at height $`y` has length $`\sqrt{(A - \kappa y^2) / a}`, and the integral of these
+lengths over $`y \in [0, \sqrt{A / \kappa}]` is $`\pi A / (4 \sqrt{a \kappa})`. Both sides vanish
+when $`\kappa \le 0`. -/
 theorem integral_sqrt_sub_mul_sq_div {a κ A : ℝ} (ha : 0 < a) (hA : 0 ≤ A) :
     ∫ y in (0 : ℝ)..√(A / κ), √((A - κ * y ^ 2) / a) = π * A / (4 * √(a * κ)) := by
   have h := integral_comp_sub_mul_sq κ A fun u ↦ √(u / a)

@@ -12,48 +12,53 @@ import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubic transformations of the Gauss function near the origin
 
-A cubic transformation relates a Gauss function `F(a, b; c; z)` to a Gauss function of an
-argument of degree three in `z`. This file proves two of them as identities of germs at `z = 0`,
-for Mathlib's series `₂F₁`:
+A cubic transformation relates a Gauss function $`F(a, b; c; z)` to a Gauss function of an
+argument of degree three in $`z`. This file proves two of them as identities of germs at $`z = 0`,
+for Mathlib's series $`{}_2F_1`:
 
-* `F(3a, 3a + 1/2; 4a + 2/3; z) = (1 − 9z/8)^{−2a} F(a, a + 1/2; 2a + 5/6; ζ)` with
-  `ζ = 27z²(z − 1)/(9z − 8)²` (DLMF 15.8.31);
+* $`F(3a, 3a + 1/2; 4a + 2/3; z) = (1 - 9z/8)^{-2a} F(a, a + 1/2; 2a + 5/6; \zeta)` with
+  $`\zeta = 27z^2(z - 1)/(9z - 8)^2` (DLMF 15.8.31);
 * Ramanujan's transformation
-  `F(1/3, 2/3; 1; 1 − ((1 − z)/(1 + 2z))³) = (1 + 2z) F(1/3, 2/3; 1; z³)` (DLMF 15.8.33).
+  $`F(1/3, 2/3; 1; 1 - ((1 - z)/(1 + 2z))^3) = (1 + 2z) F(1/3, 2/3; 1; z^3)` (DLMF 15.8.33).
 
-For DLMF 15.8.31 both sides are analytic at `0`, take the value `1` there, and solve the same
-hypergeometric equation near `0`: the change of variable `z ↦ ζ`, for which
-`1 − ζ = (4 − 3z)³/(8 − 9z)²`, carries the equation of `F(·; ζ)` into a multiple of the equation
-in `z`, and the factor `(1 − 9z/8)^{−2a}` shifts the exponents as required
-(`mul_comp_eventuallyEq_ordinaryHypergeometric`).
+For DLMF 15.8.31 both sides are analytic at $`0`, take the value $`1` there, and solve the same
+hypergeometric equation near $`0`: the change of variable $`z \mapsto \zeta`, for which
+$`1 - \zeta = (4 - 3z)^3/(8 - 9z)^2`, carries the equation of $`F(\cdot; \zeta)` into a multiple of
+the equation in $`z`, and the factor $`(1 - 9z/8)^{-2a}` shifts the exponents as required
+({name (full := TauCeti.mul_comp_eventuallyEq_ordinaryHypergeometric)}`mul_comp_eventuallyEq_ordinaryHypergeometric`).
 
-For DLMF 15.8.33 the argument `w(z) = 1 − ((1 − z)/(1 + 2z))³` of the left side has the inverse
-branch `R(v) = (1 − s)/(1 + 2s)`, `s = (1 − v)^{1/3}`, near `0`, because `z ↦ (1 − z)/(1 + 2z)` is
-an involution. The function `v ↦ (1 + 2R(v)) F(1/3, 2/3; 1; R(v)³)` solves the hypergeometric
-equation of `F(1/3, 2/3; 1; v)` near `0` and takes the value `1` at `0`, so it agrees with that
-function near `0`; composing with `w` gives the identity. The derivatives of `R` are found from
-those of the rational map `w` (`deriv_deriv_comp_of_comp_eventuallyEq_id`).
+For DLMF 15.8.33 the argument $`w(z) = 1 - ((1 - z)/(1 + 2z))^3` of the left side has the inverse
+branch $`R(v) = (1 - s)/(1 + 2s)`, $`s = (1 - v)^{1/3}`, near $`0`, because
+$`z \mapsto (1 - z)/(1 + 2z)` is an involution. The function
+$`v \mapsto (1 + 2R(v)) F(1/3, 2/3; 1; R(v)^3)` solves the hypergeometric equation of
+$`F(1/3, 2/3; 1; v)` near $`0` and takes the value $`1` at $`0`, so it agrees with that function
+near $`0`; composing with $`w` gives the identity. The derivatives of $`R` are found from those of
+the rational map $`w`
+({name (full := TauCeti.deriv_deriv_comp_of_comp_eventuallyEq_id)}`deriv_deriv_comp_of_comp_eventuallyEq_id`).
 
-By the identity theorem, each identity then holds on every connected open set containing `0` on
+By the identity theorem, each identity then holds on every connected open set containing $`0` on
 which both sides have holomorphic continuations.
 
 ## Main results
 
-* `TauCeti.ordinaryHypergeometric_cubic_15_8_31_eventuallyEq`: DLMF 15.8.31 near `0`.
-* `TauCeti.ordinaryHypergeometric_ramanujan_eventuallyEq`: DLMF 15.8.33 near `0`.
+* {forward}`TauCeti.ordinaryHypergeometric_cubic_15_8_31_eventuallyEq`: DLMF 15.8.31 near $`0`.
+* {forward}`TauCeti.ordinaryHypergeometric_ramanujan_eventuallyEq`: DLMF 15.8.33 near $`0`.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, §15.8(v), <https://dlmf.nist.gov/15.8.v>.
-* J. M. Borwein and P. B. Borwein, *A cubic counterpart of Jacobi's identity and the AGM*,
+* NIST Digital Library of Mathematical Functions, §15.8(v), {url}`https://dlmf.nist.gov/15.8.v`.
+* J. M. Borwein and P. B. Borwein, _A cubic counterpart of Jacobi's identity and the AGM_,
   Trans. Amer. Math. Soc. 323 (1991), 691–701.
 * B. C. Berndt, S. Bhargava and F. G. Garvan, *Ramanujan's theories of elliptic functions to
   alternative bases*, Trans. Amer. Math. Soc. 347 (1995), 4163–4244.
-* B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>, the formal proofs of DLMF
+* B. Braams, lean-DLMF, {url}`https://github.com/bjbraams/lean-DLMF`, the formal proofs of DLMF
   15.8.31 and 15.8.33 on which these proofs are modelled.
 -/
 
@@ -64,8 +69,8 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- The cubic map `ζ(z) = 27z²(z − 1)/(9z − 8)²` has derivative `27z(3z − 4)²/(9z − 8)³` at
-`z ≠ 8/9`. -/
+/-- The cubic map $`\zeta(z) = 27z^2(z - 1)/(9z - 8)^2` has derivative $`27z(3z - 4)^2/(9z - 8)^3`
+at $`z \ne 8/9`. -/
 private theorem hasDerivAt_cubicMap {z : ℂ} (hz : 9 * z - 8 ≠ 0) :
     HasDerivAt (fun y : ℂ => 27 * y ^ 2 * (y - 1) / (9 * y - 8) ^ 2)
       (27 * z * (3 * z - 4) ^ 2 / (9 * z - 8) ^ 3) z := by
@@ -76,8 +81,8 @@ private theorem hasDerivAt_cubicMap {z : ℂ} (hz : 9 * z - 8 ≠ 0) :
   field_simp
   ring
 
-/-- The cubic map `ζ(z) = 27z²(z − 1)/(9z − 8)²` has second derivative
-`864(3z − 4)/(9z − 8)⁴` at `z ≠ 8/9`. -/
+/-- The cubic map $`\zeta(z) = 27z^2(z - 1)/(9z - 8)^2` has second derivative
+$`864(3z - 4)/(9z - 8)^4` at $`z \ne 8/9`. -/
 private theorem deriv_deriv_cubicMap {z : ℂ} (hz : 9 * z - 8 ≠ 0) :
     deriv (deriv fun y : ℂ => 27 * y ^ 2 * (y - 1) / (9 * y - 8) ^ 2) z =
       864 * (3 * z - 4) / (9 * z - 8) ^ 4 := by
@@ -94,10 +99,10 @@ private theorem deriv_deriv_cubicMap {z : ℂ} (hz : 9 * z - 8 ≠ 0) :
   field_simp
   ring
 
-/-- **A cubic transformation of the Gauss function** (DLMF 15.8.31), near `0`: if `4a + 2/3` is
+/-- *A cubic transformation of the Gauss function* (DLMF 15.8.31), near $`0`: if $`4a + 2/3` is
 not a nonpositive integer, then
-`F(3a, 3a + 1/2; 4a + 2/3; z) = (1 − 9z/8)^{−2a} F(a, a + 1/2; 2a + 5/6; 27z²(z − 1)/(9z − 8)²)`
-for `z` near `0`. -/
+$`F(3a, 3a + 1/2; 4a + 2/3; z) = (1 - 9z/8)^{-2a} F(a, a + 1/2; 2a + 5/6; 27z^2(z - 1)/(9z - 8)^2)`
+for $`z` near $`0`. -/
 theorem ordinaryHypergeometric_cubic_15_8_31_eventuallyEq {a : ℂ}
     (ha : ∀ k : ℕ, (k : ℂ) ≠ -(4 * a + 2 / 3)) :
     (₂F₁ (3 * a) (3 * a + 1 / 2) (4 * a + 2 / 3) : ℂ → ℂ) =ᶠ[𝓝 0] fun z =>
@@ -147,7 +152,8 @@ theorem ordinaryHypergeometric_cubic_15_8_31_eventuallyEq {a : ℂ}
   field_simp
   ring
 
-/-- The map `z ↦ (1 − z)/(1 + 2z)` is an involution: `(1 − s)/(1 + 2s)` is sent back to `s`. -/
+/-- The map $`z \mapsto (1 - z)/(1 + 2z)` is an involution: $`(1 - s)/(1 + 2s)` is sent back to
+{lean}`s`. -/
 private theorem one_sub_div_one_add_two_mul_involutive {s : ℂ} (hs : 1 + 2 * s ≠ 0) :
     (1 - (1 - s) / (1 + 2 * s)) / (1 + 2 * ((1 - s) / (1 + 2 * s))) = s := by
   have hs' : 1 + s * 2 ≠ 0 := by rwa [mul_comm]
@@ -160,8 +166,8 @@ private theorem one_sub_div_one_add_two_mul_involutive {s : ℂ} (hs : 1 + 2 * s
   rw [h₁, h₂]
   field_simp
 
-/-- The map `w(z) = 1 − ((1 − z)/(1 + 2z))³` has derivative `9(1 − z)²/(1 + 2z)⁴` at
-`z ≠ −1/2`. -/
+/-- The map $`w(z) = 1 - ((1 - z)/(1 + 2z))^3` has derivative $`9(1 - z)^2/(1 + 2z)^4` at
+$`z \ne -1/2`. -/
 private theorem hasDerivAt_ramanujanMap {z : ℂ} (hz : 1 + 2 * z ≠ 0) :
     HasDerivAt (fun y : ℂ => 1 - ((1 - y) / (1 + 2 * y)) ^ 3)
       (9 * (1 - z) ^ 2 / (1 + 2 * z) ^ 4) z := by
@@ -172,8 +178,8 @@ private theorem hasDerivAt_ramanujanMap {z : ℂ} (hz : 1 + 2 * z ≠ 0) :
   field_simp
   ring
 
-/-- The map `w(z) = 1 − ((1 − z)/(1 + 2z))³` has second derivative
-`−18(1 − z)(5 − 2z)/(1 + 2z)⁵` at `z ≠ −1/2`. -/
+/-- The map $`w(z) = 1 - ((1 - z)/(1 + 2z))^3` has second derivative
+$`-18(1 - z)(5 - 2z)/(1 + 2z)^5` at $`z \ne -1/2`. -/
 private theorem deriv_deriv_ramanujanMap {z : ℂ} (hz : 1 + 2 * z ≠ 0) :
     deriv (deriv fun y : ℂ => 1 - ((1 - y) / (1 + 2 * y)) ^ 3) z =
       -(18 * (1 - z) * (5 - 2 * z)) / (1 + 2 * z) ^ 5 := by
@@ -189,8 +195,9 @@ private theorem deriv_deriv_ramanujanMap {z : ℂ} (hz : 1 + 2 * z ≠ 0) :
   field_simp
   ring
 
-/-- The function `y ↦ (1 + 2y) F(a, b; c; y³)` at a point `z` with `‖z³‖ < 1`: it is analytic
-there, and its first and second derivatives are given through those of `F` at `z³`. -/
+/-- The function $`y \mapsto (1 + 2y) F(a, b; c; y^3)` at a point {lean}`z` with $`\|z^3\| < 1`: it
+is analytic there, and its first and second derivatives are given through those of $`F` at $`z^3`.
+-/
 private theorem analyticAt_deriv_one_add_two_mul_ordinaryHypergeometric_cube {a b c z : ℂ}
     (hz : ‖z ^ 3‖ < 1) :
     AnalyticAt ℂ (fun y => (1 + 2 * y) * ₂F₁ a b c (y ^ 3)) z ∧
@@ -213,9 +220,10 @@ private theorem analyticAt_deriv_one_add_two_mul_ordinaryHypergeometric_cube {a 
   · rw [(hp.hasDerivAt_deriv_mul_comp hφ hF).deriv, hp₁, hφ₁, hφ₂, deriv_const', zero_mul,
       zero_add]
 
-/-- Let `R` be analytic at `x`, with `‖R x‖ < 1/2`, and a local right inverse near `x` of the map
-`w(z) = 1 − ((1 − z)/(1 + 2z))³`. Then `v ↦ (1 + 2R(v)) F(1/3, 2/3; 1; R(v)³)` satisfies the
-hypergeometric equation of `F(1/3, 2/3; 1; v)` at `x`. -/
+/-- Let {lean}`R` be analytic at {lean}`x`, with {lean}`‖R x‖ < 1/2`, and a local right inverse near
+{lean}`x` of the map $`w(z) = 1 - ((1 - z)/(1 + 2z))^3`. Then
+$`v \mapsto (1 + 2R(v)) F(1/3, 2/3; 1; R(v)^3)` satisfies the hypergeometric equation of
+$`F(1/3, 2/3; 1; v)` at {lean}`x`. -/
 private theorem gaussEquation_ramanujan_comp {R : ℂ → ℂ} {x : ℂ} (hR : AnalyticAt ℂ R x)
     (hwR : ∀ᶠ y in 𝓝 x, 1 - ((1 - R y) / (1 + 2 * R y)) ^ 3 = y) (hx : ‖R x‖ < 1 / 2) :
     x * (1 - x) *
@@ -269,8 +277,8 @@ private theorem gaussEquation_ramanujan_comp {R : ℂ → ℂ} {x : ℂ} (hR : A
   field_simp
   ring
 
-/-- The branch `v ↦ (1 − s)/(1 + 2s)`, `s = (1 − v)^{1/3}`, undoes the map
-`w(z) = 1 − ((1 − z)/(1 + 2z))³` near `0`. -/
+/-- The branch $`v \mapsto (1 - s)/(1 + 2s)`, $`s = (1 - v)^{1/3}`, undoes the map
+$`w(z) = 1 - ((1 - z)/(1 + 2z))^3` near $`0`. -/
 private theorem eventually_ramanujanBranch_comp :
     ∀ᶠ z in 𝓝 (0 : ℂ), (1 - (1 - (1 - ((1 - z) / (1 + 2 * z)) ^ 3)) ^ (3⁻¹ : ℂ)) /
       (1 + 2 * (1 - (1 - ((1 - z) / (1 + 2 * z)) ^ 3)) ^ (3⁻¹ : ℂ)) = z := by
@@ -284,8 +292,8 @@ private theorem eventually_ramanujanBranch_comp :
   rw [sub_sub_cancel, pow_cpow_ofNat_inv hz.1 hz.2.le,
     one_sub_div_one_add_two_mul_involutive h12]
 
-/-- **Ramanujan's cubic transformation of the Gauss function** (DLMF 15.8.33), near `0`:
-`F(1/3, 2/3; 1; 1 − ((1 − z)/(1 + 2z))³) = (1 + 2z) F(1/3, 2/3; 1; z³)` for `z` near `0`. -/
+/-- *Ramanujan's cubic transformation of the Gauss function* (DLMF 15.8.33), near $`0`:
+$`F(1/3, 2/3; 1; 1 - ((1 - z)/(1 + 2z))^3) = (1 + 2z) F(1/3, 2/3; 1; z^3)` for $`z` near $`0`. -/
 theorem ordinaryHypergeometric_ramanujan_eventuallyEq :
     (fun z : ℂ => ₂F₁ (1 / 3 : ℂ) (2 / 3) 1 (1 - ((1 - z) / (1 + 2 * z)) ^ 3)) =ᶠ[𝓝 0]
       fun z => (1 + 2 * z) * ₂F₁ (1 / 3 : ℂ) (2 / 3) 1 (z ^ 3) := by

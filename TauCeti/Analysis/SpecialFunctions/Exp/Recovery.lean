@@ -22,7 +22,8 @@ packages both directions as equivalences, pointwise and on a set.
 The analogous statement for continuity needs no lemma of its own: $`t \mapsto e^{c t}` is an
 embedding, so {name}`Topology.IsInducing.continuousWithinAt_iff` and
 {name}`Topology.IsInducing.continuousOn_iff` applied to
-{lean}`fun (c : ℝ) (hc : c ≠ 0) => Real.isOpenEmbedding_exp.comp (Homeomorph.mulLeft₀ c hc).isOpenEmbedding` give it.
+{lean}`fun (c : ℝ) (hc : c ≠ 0) => Real.isOpenEmbedding_exp.comp (Homeomorph.mulLeft₀ c hc).isOpenEmbedding`
+give it.
 
 ## Main declarations
 

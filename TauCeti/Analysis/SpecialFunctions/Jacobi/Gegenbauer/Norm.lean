@@ -9,15 +9,18 @@ public import TauCeti.Analysis.SpecialFunctions.Jacobi.Orthogonality
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
 
+set_option doc.verso true
+
 /-!
 # The Gegenbauer normalization of the Jacobi norm
 
-The ultraspherical polynomial with parameter `λ` is the Jacobi polynomial with parameters
-`λ - 1/2, λ - 1/2`, multiplied by `(2λ)ₙ / (λ + 1/2)ₙ`. Consequently its squared norm is the
-Jacobi squared norm multiplied by the square of this ratio. This file identifies that product
-with the positive squared norm `Polynomial.gegenbauerNormSq λ n`, given by
-`π 2^(1-2λ) Γ(n+2λ) / (n! (n+λ) Γ(λ)²)` throughout the orthogonality range
-`-1/2 < λ`, `λ ≠ 0`, including negative `λ` and degree zero.
+The ultraspherical polynomial with parameter $`\lambda` is the Jacobi polynomial with parameters
+$`\lambda - 1/2, \lambda - 1/2`, multiplied by $`(2\lambda)_n / (\lambda + 1/2)_n`. Consequently its
+squared norm is the Jacobi squared norm multiplied by the square of this ratio. This file identifies
+that product with the positive squared norm {forward}`Polynomial.gegenbauerNormSq` evaluated at λ
+and $`n`, given by $`\pi 2^{1-2\lambda} \Gamma(n+2\lambda) / (n! (n+\lambda) \Gamma(\lambda)^2)`
+throughout the orthogonality range $`-1/2 < \lambda`, $`\lambda \ne 0`, including negative
+$`\lambda` and degree zero.
 
 The identity supplies the normalization constant needed when transferring Jacobi orthogonality
 to Gegenbauer polynomials. It concerns the existing Jacobi norm and rising factorials, and does
@@ -26,7 +29,7 @@ not require a choice of definition for the Gegenbauer family.
 ## References
 
 * NIST Digital Library of Mathematical Functions, Table 18.3.1 and equation 18.7.1.
-* G. Szegő, *Orthogonal Polynomials*, Chapter IV.
+* G. Szegő, _Orthogonal Polynomials_, Chapter IV.
 -/
 
 public section
@@ -35,8 +38,9 @@ open Polynomial Real
 
 namespace Polynomial
 
-/-- The squared norm of the degree-`n` Gegenbauer polynomial for the weight
-`(1 - x²)^(λ - 1/2)` on `(-1, 1)` when `-1/2 < λ` and `λ ≠ 0` (DLMF Table 18.3.1). -/
+/-- The squared norm of the degree-{lean}`n` Gegenbauer polynomial for the weight
+$`(1 - x^2)^{\lambda - 1/2}` on $`(-1, 1)` when $`-1/2 < \lambda` and $`\lambda \ne 0` (DLMF Table
+18.3.1). -/
 noncomputable def gegenbauerNormSq (lam : ℝ) (n : ℕ) : ℝ :=
   Real.pi * 2 ^ (1 - 2 * lam) * Gamma (n + 2 * lam) /
     (n.factorial * (n + lam) * Gamma lam ^ 2)
@@ -53,7 +57,7 @@ end Polynomial
 namespace TauCeti
 
 /-- Rescaling the symmetric Jacobi norm by the squared Gegenbauer-to-Jacobi factor gives the
-classical Gegenbauer norm constant, also for `-1/2 < λ < 0` and at degree zero. -/
+classical Gegenbauer norm constant, also for $`-1/2 < \lambda < 0` and at degree zero. -/
 theorem jacobiNormSq_mul_sq_ascPochhammer_div {lam : ℝ} (hlam : -1 / 2 < lam)
     (hzero : lam ≠ 0) (n : ℕ) :
     jacobiNormSq (lam - 1 / 2) (lam - 1 / 2) n *
@@ -113,7 +117,7 @@ namespace Polynomial
 open TauCeti
 
 /-- The Gegenbauer squared norm in DLMF Table 18.3.1 is positive throughout the
-orthogonality range, including degree zero when `-1/2 < λ < 0`. -/
+orthogonality range, including degree zero when $`-1/2 < \lambda < 0`. -/
 theorem gegenbauerNormSq_pos {lam : ℝ} (hlam : -1 / 2 < lam) (h0 : lam ≠ 0) (n : ℕ) :
     0 < gegenbauerNormSq lam n := by
   rw [← jacobiNormSq_mul_sq_ascPochhammer_div hlam h0]

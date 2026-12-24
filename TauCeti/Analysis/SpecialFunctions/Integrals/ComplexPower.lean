@@ -7,18 +7,20 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Interval integrals of complex powers
 
-For positive endpoints, the integral of a complex power with exponent `-s` is a
-difference of endpoint powers divided by `1 - s` when `s ≠ 1`.
+For positive endpoints, the integral of a complex power with exponent $`-s` is a
+difference of endpoint powers divided by $`1 - s` when $`s \ne 1`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The integral of `t ^ (-s)` between positive real endpoints, for `s ≠ 1`. -/
+/-- The integral of $`t^{-s}` between positive real endpoints, for $`s \ne 1`. -/
 theorem integral_cpow_neg_of_pos {a b : ℝ} {s : ℂ} (ha : 0 < a) (hb : 0 < b) (hs : s ≠ 1) :
     (∫ t in a..b, (t : ℂ) ^ (-s)) =
       ((b : ℂ) ^ (1 - s) - (a : ℂ) ^ (1 - s)) / (1 - s) := by

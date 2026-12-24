@@ -10,22 +10,27 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A power weight split at a point of the half-line
 
-For `0 < σ < 1` neither power `t ^ (-σ)` nor `t ^ (-σ - 1)` is integrable on all of `(0, ∞)`:
-the first is integrable near `0` and the second near `∞`. The weight
+For $`0 < \sigma < 1` neither power $`t^{-\sigma}` nor $`t^{-\sigma - 1}` is integrable on all of
+$`(0, \infty)`: the first is integrable near $`0` and the second near $`\infty`. The weight
 
-`splitWeight σ w C C' t = (C' / w) t ^ (-σ)` for `t ≤ w`, `C t ^ (-σ - 1)` for `t > w`
+$`\operatorname{splitWeight}(\sigma, w, C, C', t) = (C' / w) t^{-\sigma}` for $`t \le w`,
+$`C t^{-\sigma - 1}` for $`t > w`
 
-joins them at a point `w > 0`, and is integrable on `(0, ∞)`
-(`TauCeti.integrableOn_splitWeight`), with integral `(C' / (1 - σ) + C / σ) w ^ (-σ)`
-(`TauCeti.integral_splitWeight`). It dominates `t ^ (-σ - 1) y` for every `y` bounded both by `C`
-and by `t C' / w` (`TauCeti.rpow_mul_le_splitWeight`, with the case `w = 1` as
-`TauCeti.rpow_mul_le_splitWeight_one`). This is the dominating function of integrals
-`∫₀^∞ t ^ (-σ - 1) f(t) dt` whose integrand `f` is bounded and vanishes linearly at `t = 0`, such as
-Balakrishnan's integral for negative fractional powers.
+joins them at a point $`w > 0`, and is integrable on $`(0, \infty)`
+({forward}`TauCeti.integrableOn_splitWeight`), with integral
+$`(C' / (1 - \sigma) + C / \sigma) w^{-\sigma}` ({forward}`TauCeti.integral_splitWeight`). It
+dominates $`t^{-\sigma - 1} y` for every $`y` bounded both by $`C` and by $`t C' / w`
+({forward}`TauCeti.rpow_mul_le_splitWeight`, with the case $`w = 1` as
+{forward}`TauCeti.rpow_mul_le_splitWeight_one`). This is the dominating function of integrals
+$`\int_0^\infty t^{-\sigma - 1} f(t) \, dt` whose integrand $`f` is bounded and vanishes linearly at
+$`t = 0`, such as Balakrishnan's integral for negative fractional powers.
 -/
 
 public section
@@ -36,8 +41,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The power weight split at `t = w`: `(C' / w) t ^ (-σ)` for `t ≤ w` and `C t ^ (-σ - 1)` for
-`t > w`. -/
+/-- The power weight split at $`t = w`: $`(C' / w) t^{-\sigma}` for $`t \le w` and
+$`C t^{-\sigma - 1}` for $`t > w`. -/
 def splitWeight (σ w C C' t : ℝ) : ℝ :=
   if t ≤ w then C' / w * t ^ (-σ) else C * t ^ (-σ - 1)
 
@@ -61,13 +66,14 @@ private theorem integrableOn_Ioi_splitWeight (hσ0 : 0 < σ) (hw : 0 < w) :
   exact IntegrableOn.congr_fun h (fun t (ht : w < t) ↦ (splitWeight_of_lt ht).symm)
     measurableSet_Ioi
 
-/-- For `0 < σ < 1` the split weight is integrable on `(0, ∞)`. -/
+/-- For $`0 < \sigma < 1` the split weight is integrable on $`(0, \infty)`. -/
 theorem integrableOn_splitWeight (hσ0 : 0 < σ) (hσ1 : σ < 1) (hw : 0 < w) :
     IntegrableOn (splitWeight σ w C C') (Ioi 0) := by
   rw [← Ioc_union_Ioi_eq_Ioi hw.le]
   exact (integrableOn_Ioc_splitWeight hσ1 hw).union (integrableOn_Ioi_splitWeight hσ0 hw)
 
-/-- The integral of the split weight: `∫₀^∞ splitWeight = (C' / (1 - σ) + C / σ) w ^ (-σ)`. -/
+/-- The integral of the split weight:
+$`\int_0^\infty \operatorname{splitWeight} = (C' / (1 - \sigma) + C / \sigma) w^{-\sigma}`. -/
 theorem integral_splitWeight (hσ0 : 0 < σ) (hσ1 : σ < 1) (hw : 0 < w) :
     ∫ t in Ioi (0 : ℝ), splitWeight σ w C C' t = (C' / (1 - σ) + C / σ) * w ^ (-σ) := by
   have hIoc : ∫ t in Ioc 0 w, splitWeight σ w C C' t = C' / w * (w ^ (-σ + 1) / (-σ + 1)) := by
@@ -86,8 +92,8 @@ theorem integral_splitWeight (hσ0 : 0 < σ) (hσ1 : σ < 1) (hw : 0 < w) :
   field_simp
   ring
 
-/-- A quantity `y` bounded by `C`, and by `t C' / w`, is dominated after multiplication by the
-weight `t ^ (-σ - 1)` by the split weight. -/
+/-- A quantity {lean}`y` bounded by {lean}`C`, and by $`t C' / w`, is dominated after multiplication
+by the weight $`t^{-\sigma - 1}` by the split weight. -/
 theorem rpow_mul_le_splitWeight {y : ℝ} (ht : 0 < t) (hyC : y ≤ C)
     (hyC' : y ≤ t * (C' / w)) : t ^ (-σ - 1) * y ≤ splitWeight σ w C C' t := by
   have h0 : 0 ≤ t ^ (-σ - 1) := Real.rpow_nonneg ht.le _
@@ -100,8 +106,9 @@ theorem rpow_mul_le_splitWeight {y : ℝ} (ht : 0 < t) (hyC : y ≤ C)
   · rw [splitWeight_of_lt htw, mul_comm C]
     exact mul_le_mul_of_nonneg_left hyC h0
 
-/-- The case `w = 1` of `TauCeti.rpow_mul_le_splitWeight`: a quantity `y` bounded by `C`, and by
-`t C'`, is dominated after multiplication by `t ^ (-σ - 1)` by the split weight at `1`. -/
+/-- The case $`w = 1` of {name}`TauCeti.rpow_mul_le_splitWeight`: a quantity {lean}`y` bounded by
+{lean}`C`, and by $`t C'`, is dominated after multiplication by $`t^{-\sigma - 1}` by the split
+weight at $`1`. -/
 theorem rpow_mul_le_splitWeight_one {y : ℝ} (ht : 0 < t) (hyC : y ≤ C) (hyC' : y ≤ t * C') :
     t ^ (-σ - 1) * y ≤ splitWeight σ 1 C C' t :=
   rpow_mul_le_splitWeight ht hyC (by rwa [div_one])

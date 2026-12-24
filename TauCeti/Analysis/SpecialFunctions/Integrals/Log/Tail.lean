@@ -7,16 +7,18 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+
 /-!
 # Logarithmic bounds for weighted tail integrals
 
-The tail with weight `t⁻²` of a summatory error bounded by `C t (log t)⁻ᵇ⁻¹` is bounded
-by `(C / b) (log x)⁻ᵇ`. This is the logarithmic loss in passing from an unsmoothed prime
+The tail with weight $`t^{-2}` of a summatory error bounded by $`C t (\log t)^{-b-1}` is bounded
+by $`(C / b) (\log x)^{-b}`. This is the logarithmic loss in passing from an unsmoothed prime
 count to a normalized first Riesz remainder by partial summation.
 
 The logarithmic substitution reduces the scalar majorant to the power tail from
-`integral_Ioi_rpow_of_lt`. For the analytic number theory context, see Davenport,
-*Multiplicative Number Theory*, third edition, Chapter 20 (prime number theorem for characters).
+{name}`integral_Ioi_rpow_of_lt`. For the analytic number theory context, see Davenport,
+_Multiplicative Number Theory_, third edition, Chapter 20 (prime number theorem for characters).
 -/
 
 public section
@@ -26,7 +28,8 @@ open Filter MeasureTheory Set
 namespace TauCeti
 
 open Real in
-/-- For `b < -1`, the majorant `t⁻¹ (log t)^b` is integrable on `(x, ∞)` for any `x > 1`. -/
+/-- For $`b < -1`, the majorant $`t^{-1} (\log t)^b` is integrable on $`(x, \infty)` for any
+$`x > 1`. -/
 theorem integrableOn_Ioi_inv_mul_log_rpow {x b : ℝ} (hx : 1 < x) (hb : b < -1) :
     IntegrableOn (fun t : ℝ ↦ t⁻¹ * log t ^ b) (Ioi x) := by
   have h := integrableOn_comp_exp_Ioi (fun t : ℝ ↦ t⁻¹ * log t ^ b) (log x)
@@ -35,7 +38,7 @@ theorem integrableOn_Ioi_inv_mul_log_rpow {x b : ℝ} (hx : 1 < x) (hb : b < -1)
     integrableOn_Ioi_rpow_of_lt hb (log_pos hx))
 
 open Real in
-/-- The exact integral of a logarithmic power against `dt/t` above `x > 1`. -/
+/-- The exact integral of a logarithmic power against $`dt/t` above $`x > 1`. -/
 theorem integral_Ioi_inv_mul_log_rpow {x b : ℝ} (hx : 1 < x) (hb : b < -1) :
     ∫ t in Ioi x, t⁻¹ * log t ^ b = -log x ^ (b + 1) / (b + 1) := by
   have h := integral_comp_exp_Ioi (fun t : ℝ ↦ t⁻¹ * log t ^ b) (log x)
@@ -43,7 +46,7 @@ theorem integral_Ioi_inv_mul_log_rpow {x b : ℝ} (hx : 1 < x) (hb : b < -1) :
   simpa [smul_eq_mul, ← mul_assoc, (exp_pos _).ne',
     integral_Ioi_rpow_of_lt hb (log_pos hx)] using h.symm
 
-/-- The scalar majorant after applying the `t⁻²` weight to a summatory error. -/
+/-- The scalar majorant after applying the $`t^{-2}` weight to a summatory error. -/
 private theorem norm_inv_sq_smul_le_log_majorant {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {v : E} {t b C : ℝ}
     (hv : ‖v‖ ≤ C * t * (Real.log t) ^ (-b - 1)) :
@@ -58,7 +61,7 @@ private theorem norm_inv_sq_smul_le_log_majorant {E : Type*}
       · field_simp
 
 /-- A measurable summatory error with a logarithmic saving of exponent greater than one
-is integrable against `dt/t²` above any cutoff where the bound holds. -/
+is integrable against $`dt/t^2` above any cutoff where the bound holds. -/
 theorem integrableOn_Ioi_inv_sq_smul_of_log_rpow {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {x b C : ℝ}
     (hx : 1 < x) (hb : 0 < b) (hf : AEStronglyMeasurable f (volume.restrict (Ioi x)))
@@ -69,8 +72,8 @@ theorem integrableOn_Ioi_inv_sq_smul_of_log_rpow {E : Type*}
     (ae_restrict_of_forall_mem measurableSet_Ioi fun t ht ↦ ?_)
   exact norm_inv_sq_smul_le_log_majorant (h t ht)
 
-/-- A summatory error bounded on the tail by `C t (log t)^(-b-1)` contributes at most
-`(C/b) (log x)^(-b)` to the tail integral with weight `t⁻²`. -/
+/-- A summatory error bounded on the tail by $`C t (\log t)^{-b-1}` contributes at most
+$`(C/b) (\log x)^{-b}` to the tail integral with weight $`t^{-2}`. -/
 theorem norm_integral_Ioi_inv_sq_smul_le_of_log_rpow {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {x b C : ℝ}
     (hx : 1 < x) (hb : 0 < b)
@@ -86,7 +89,7 @@ theorem norm_integral_Ioi_inv_sq_smul_le_of_log_rpow {E : Type*}
       rw [integral_const_mul, integral_Ioi_inv_mul_log_rpow hx hb', sub_add_cancel]
       ring
 
-/-- A saving of `n + 2` logarithmic powers for the summatory error gives a saving of `n`
+/-- A saving of $`n + 2` logarithmic powers for the summatory error gives a saving of {lean}`n`
 logarithmic powers for its weighted tail, with eventual constant one. -/
 theorem eventually_norm_integral_Ioi_inv_sq_smul_le_inv_log_pow {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E} {C : ℝ} {n : ℕ}

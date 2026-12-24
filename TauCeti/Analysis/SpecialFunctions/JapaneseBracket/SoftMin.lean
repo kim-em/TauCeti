@@ -14,54 +14,61 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.SpecialFunctions.Log.SumExp.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth distance to a finite set
 
-For `b > 0` and a finite set `s` in a real inner product space, the soft minimum
+For $`b > 0` and a finite set $`s` in a real inner product space, the soft minimum
 
-`Φ(z) = -log ∑_{a ∈ s} exp (-√(b + ‖z - a‖²))`
+$`\Phi(z) = -\log \sum_{a \in s} \exp(-\sqrt{b + \|z - a\|^2})`
 
-(`TauCeti.softMinDist`) of the regularized distances `√(b + ‖z - a‖²)` is a smooth function
-within a constant of the distance from `z` to `s`:
+({forward}`TauCeti.softMinDist`) of the regularized distances $`\sqrt{b + \|z - a\|^2}` is a smooth
+function within a constant of the distance from $`z` to $`s`:
 
-`infDist z s - log (card s) ≤ Φ(z) ≤ infDist z s + √b`
+$`\operatorname{infDist}(z, s) - \log(\operatorname{card} s) \le \Phi(z) \le \operatorname{infDist}(z, s) + \sqrt{b}`
 
-(`TauCeti.infDist_sub_log_card_le_softMinDist`, `TauCeti.softMinDist_le_infDist_add_sqrt`,
-`TauCeti.abs_softMinDist_sub_infDist_le`).
-Its gradient is a convex combination of the gradients of the regularized distances
-(`TauCeti.hasFDerivAt_softMinDist`), so it has norm at most one
-(`TauCeti.norm_fderiv_softMinDist_le_one`), like the distance function itself.
+({forward}`TauCeti.infDist_sub_log_card_le_softMinDist`,
+{forward}`TauCeti.softMinDist_le_infDist_add_sqrt`,
+{forward}`TauCeti.abs_softMinDist_sub_infDist_le`). Its gradient is a convex combination of the
+gradients of the regularized distances ({forward}`TauCeti.hasFDerivAt_softMinDist`), so it has norm
+at most one ({forward}`TauCeti.norm_fderiv_softMinDist_le_one`), like the distance function itself.
 
-Unlike the distance function it is nearly flat near `s` once `b` is large: where
-`Φ(z) ≤ √b + L`, the gradient has norm at most `card s · exp L / √(√b)`
-(`TauCeti.norm_fderiv_softMinDist_le_of_le`). Each center `a` contributes the gradient of
-`√(b + ‖z - a‖²)`, of norm `‖z - a‖ / √(b + ‖z - a‖²) < 1`, with the weight
-`exp (Φ(z) - √(b + ‖z - a‖²))`; these weights sum to one
-(`TauCeti.sum_exp_softMinDist_sub_sqrt`). A center far from `z` therefore contributes an
-exponentially small amount, while a center near `z` contributes a small gradient because
-`√(b + t²)` is flat for `t` small compared with `√b`.
+Unlike the distance function it is nearly flat near $`s` once $`b` is large: where
+$`\Phi(z) \le \sqrt{b} + L`, the gradient has norm at most
+$`\operatorname{card} s \cdot \exp L / \sqrt{\sqrt{b}}`
+({forward}`TauCeti.norm_fderiv_softMinDist_le_of_le`). Each center $`a` contributes the gradient of
+$`\sqrt{b + \|z - a\|^2}`, of norm $`\|z - a\| / \sqrt{b + \|z - a\|^2} < 1`, with the weight
+$`\exp(\Phi(z) - \sqrt{b + \|z - a\|^2})`; these weights sum to one
+({forward}`TauCeti.sum_exp_softMinDist_sub_sqrt`). A center far from $`z` therefore contributes an
+exponentially small amount, while a center near $`z` contributes a small gradient because
+$`\sqrt{b + t^2}` is flat for $`t` small compared with $`\sqrt{b}`.
 
-So `exp (c Φ)` is a smooth weight comparable to `exp (c · infDist z s)`, with logarithmic gradient
-at most `|c|` everywhere (`TauCeti.norm_fderiv_exp_mul_softMinDist_le`) and arbitrarily small near
-`s`, uniformly over sets of at most `m` points once `b` is large
-(`TauCeti.exists_pos_forall_norm_fderiv_softMinDist_le`). Such weights measure exponential decay
-away from a finite configuration of points that may spread apart, for instance away from the
+So $`\exp(c(\Phi))` is a smooth weight comparable to $`\exp(c \cdot \operatorname{infDist}(z, s))`,
+with logarithmic gradient at most $`|c|` everywhere
+({forward}`TauCeti.norm_fderiv_exp_mul_softMinDist_le`) and arbitrarily small near $`s`, uniformly
+over sets of at most $`m` points once $`b` is large
+({forward}`TauCeti.exists_pos_forall_norm_fderiv_softMinDist_le`). Such weights measure exponential
+decay away from a finite configuration of points that may spread apart, for instance away from the
 zeros of a plane vortex uniformly over its moduli space.
 
-All its higher derivatives are bounded too, by constants depending only on `b` and the order, not
-on `s` (`TauCeti.exists_forall_norm_iteratedFDeriv_softMinDist_le`). The derivative of `Φ` is
-`∑ p_a dρ_a`, where `ρ_a = √(b + ‖· - a‖²)` has bounded derivatives of every positive order
-(`TauCeti.exists_forall_norm_iteratedFDeriv_sqrt_add_norm_sub_sq_le`) and the weights
-`p_a = exp (Φ - ρ_a)` sum to one; by Faà di Bruno's formula each derivative of `p_a` is `p_a` times
-a quantity controlled by lower derivatives of `Φ` and `ρ_a`, so an induction on the order closes
-with no dependence on the number or position of the points. Hence the weight `exp (c Φ)` commutes
-with first-order differential operators up to multiplication by coefficients with bounded
-derivatives of every order, as weighted elliptic estimates need.
+All its higher derivatives are bounded too, by constants depending only on $`b` and the order, not
+on $`s` ({forward}`TauCeti.exists_forall_norm_iteratedFDeriv_softMinDist_le`). The derivative of
+$`\Phi` is $`\sum p_a \, d\rho_a`, where $`\rho_a = \sqrt{b + \|\cdot - a\|^2}` has bounded
+derivatives of every positive order
+({name}`TauCeti.exists_forall_norm_iteratedFDeriv_sqrt_add_norm_sub_sq_le`) and the weights
+$`p_a = \exp (\Phi - \rho_a)` sum to one; by Faà di Bruno's formula each derivative of $`p_a` is
+$`p_a` times a quantity controlled by lower derivatives of $`\Phi` and $`\rho_a`, so an induction on
+the order closes with no dependence on the number or position of the points. Hence the weight
+$`\exp(c(\Phi))` commutes with first-order differential operators up to multiplication by
+coefficients with bounded derivatives of every order, as weighted elliptic estimates need.
 
-Since the two weights are comparable, a weighted `Lᵖ` bound for `exp (c · infDist z s)` passes to
-the smooth weight `exp (c Φ)` at the cost of the factor `exp (|c| (√b + log m))²` for sets of at
-most `m` points (`TauCeti.eLpNorm_exp_mul_softMinDist_smul_le`).
+Since the two weights are comparable, a weighted $`L^p` bound for
+$`\exp(c \cdot \operatorname{infDist}(z, s))` passes to the smooth weight $`\exp(c(\Phi))` at the
+cost of the factor $`\exp (|c| (\sqrt{b} + \log m))^2` for sets of at most $`m` points
+({forward}`TauCeti.eLpNorm_exp_mul_softMinDist_smul_le`).
 -/
 
 public section
@@ -75,9 +82,10 @@ open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] {b L : ℝ} {s : Finset E} {z a : E}
 
-/-- The **soft minimum of the regularized distances** from `z` to the points of a finite set `s`,
-`-log ∑_{a ∈ s} exp (-√(b + ‖z - a‖²))`. For `b > 0` it is a smooth function within a constant
-of the distance from `z` to `s`. It is `0` for the empty set. -/
+/-- The *soft minimum of the regularized distances* from {lean}`z` to the points of a finite set
+{lean}`s`, $`-\log \sum_{a \in s} \exp(-\sqrt{b + \|z - a\|^2})`. For $`b > 0` it is a smooth
+function within a constant of the distance from {lean}`z` to {lean}`s`. It is $`0` for the empty
+set. -/
 def softMinDist (b : ℝ) (s : Finset E) (z : E) : ℝ :=
   -Real.log (∑ a ∈ s, Real.exp (-√(b + ‖z - a‖ ^ 2)))
 
@@ -94,23 +102,24 @@ theorem softMinDist_empty (b : ℝ) (z : E) : softMinDist b (∅ : Finset E) z =
 theorem softMinDist_singleton (b : ℝ) (a z : E) : softMinDist b {a} z = √(b + ‖z - a‖ ^ 2) := by
   simp [softMinDist_def]
 
-/-- The soft minimum is continuous for every `b`; for `b > 0` it is even smooth
-(`contDiff_softMinDist`). -/
+/-- The soft minimum is continuous for every {lean}`b`; for $`b > 0` it is even smooth
+({forward}`contDiff_softMinDist`). -/
 theorem continuous_softMinDist (b : ℝ) (s : Finset E) : Continuous (softMinDist b s) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
   · simpa [funext fun z : E ↦ softMinDist_empty b z] using continuous_const (y := (0 : ℝ))
   rw [funext (softMinDist_def b s)]
   exact (Continuous.log (by fun_prop) fun t ↦ (s.sum_exp_pos hs _).ne').neg
 
-/-- The weight `exp (Φ(z) - √(b + ‖z - a‖²))` of a center `a` is its exponential
-`exp (-√(b + ‖z - a‖²))` divided by the sum inside `softMinDist`. -/
+/-- The weight $`\exp(\Phi(z) - \sqrt{b + \|z - a\|^2})` of a center {lean}`a` is its exponential
+$`\exp(-\sqrt{b + \|z - a\|^2})` divided by the sum inside {name}`softMinDist`. -/
 private theorem exp_softMinDist_sub_sqrt (hs : s.Nonempty) (a : E) :
     Real.exp (softMinDist b s z - √(b + ‖z - a‖ ^ 2)) =
       (∑ a' ∈ s, Real.exp (-√(b + ‖z - a'‖ ^ 2)))⁻¹ * Real.exp (-√(b + ‖z - a‖ ^ 2)) := by
   rw [sub_eq_add_neg, Real.exp_add, softMinDist_def, Real.exp_neg,
     Real.exp_log (s.sum_exp_pos hs _)]
 
-/-- The weights `exp (Φ(z) - √(b + ‖z - a‖²))` of the centers of a nonempty set sum to one. -/
+/-- The weights $`\exp(\Phi(z) - \sqrt{b + \|z - a\|^2})` of the centers of a nonempty set sum to
+one. -/
 theorem sum_exp_softMinDist_sub_sqrt (hs : s.Nonempty) (b : ℝ) (z : E) :
     ∑ a ∈ s, Real.exp (softMinDist b s z - √(b + ‖z - a‖ ^ 2)) = 1 := by
   simp_rw [exp_softMinDist_sub_sqrt hs, ← Finset.mul_sum]
@@ -126,8 +135,8 @@ theorem softMinDist_le_sqrt (ha : a ∈ s) : softMinDist b s z ≤ √(b + ‖z 
   rw [softMinDist_def]
   linarith
 
-/-- The soft minimum exceeds every lower bound `r` of the regularized distances by at least
-`-log (card s)`. -/
+/-- The soft minimum exceeds every lower bound {lean}`r` of the regularized distances by at least
+$`-\log(\operatorname{card} s)`. -/
 theorem sub_log_card_le_softMinDist {r : ℝ} (hs : s.Nonempty)
     (hr : ∀ a ∈ s, r ≤ √(b + ‖z - a‖ ^ 2)) : r - Real.log s.card ≤ softMinDist b s z := by
   have hle : ∑ a ∈ s, Real.exp (-√(b + ‖z - a‖ ^ 2)) ≤ s.card * Real.exp (-r) := by
@@ -138,14 +147,14 @@ theorem sub_log_card_le_softMinDist {r : ℝ} (hs : s.Nonempty)
   rw [softMinDist_def]
   linarith
 
-/-- Every regularized distance is at least `√b`, so the soft minimum is at least
-`√b - log (card s)`. -/
+/-- Every regularized distance is at least $`\sqrt{b}`, so the soft minimum is at least
+$`\sqrt{b} - \log(\operatorname{card} s)`. -/
 theorem sqrt_sub_log_card_le_softMinDist (hs : s.Nonempty) :
     √b - Real.log s.card ≤ softMinDist b s z :=
   sub_log_card_le_softMinDist hs fun _ _ ↦
     Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg _))
 
-/-- The soft minimum is at least the distance to `s` minus `log (card s)`. -/
+/-- The soft minimum is at least the distance to {lean}`s` minus $`\log(\operatorname{card} s)`. -/
 theorem infDist_sub_log_card_le_softMinDist (hb : 0 ≤ b) :
     infDist z (s : Set E) - Real.log s.card ≤ softMinDist b s z := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -155,7 +164,7 @@ theorem infDist_sub_log_card_le_softMinDist (hb : 0 ≤ b) :
     rw [dist_eq_norm]
     exact Real.le_sqrt_of_sq_le (le_add_of_nonneg_left hb)
 
-/-- The soft minimum is at most the distance to `s` plus `√b`. -/
+/-- The soft minimum is at most the distance to {lean}`s` plus $`\sqrt{b}`. -/
 theorem softMinDist_le_infDist_add_sqrt :
     softMinDist b s z ≤ infDist z (s : Set E) + √b := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -166,8 +175,8 @@ theorem softMinDist_le_infDist_add_sqrt :
   rw [hd, dist_eq_norm]
   exact sqrt_add_norm_sub_sq_le_norm_sub_add_sqrt b a z
 
-/-- The soft minimum of the regularized distances to a set of at most `m` points is within
-`√b + log m` of the distance to the set. -/
+/-- The soft minimum of the regularized distances to a set of at most {lean}`m` points is within
+$`\sqrt{b} + \log m` of the distance to the set. -/
 theorem abs_softMinDist_sub_infDist_le (hb : 0 ≤ b) {m : ℕ} (hs : s.card ≤ m) (z : E) :
     |softMinDist b s z - infDist z (s : Set E)| ≤ √b + Real.log m := by
   have hlm : 0 ≤ Real.log m := Real.log_natCast_nonneg m
@@ -183,7 +192,8 @@ theorem abs_softMinDist_sub_infDist_le (hb : 0 ≤ b) {m : ℕ} (hs : s.card ≤
   rw [abs_le]
   constructor <;> linarith [Real.sqrt_nonneg b]
 
-/-- Where the soft minimum is at least `√b + r`, every point of `s` is at distance at least `r`. -/
+/-- Where the soft minimum is at least $`\sqrt{b} + r`, every point of {lean}`s` is at distance at
+least {lean}`r`. -/
 theorem le_norm_sub_of_sqrt_add_le_softMinDist {r : ℝ} (h : √b + r ≤ softMinDist b s z)
     (ha : a ∈ s) : r ≤ ‖z - a‖ := by
   have h₁ := h.trans softMinDist_le_infDist_add_sqrt
@@ -191,8 +201,9 @@ theorem le_norm_sub_of_sqrt_add_le_softMinDist {r : ℝ} (h : √b + r ≤ softM
   rw [dist_eq_norm] at h₂
   linarith
 
-/-- Where the soft minimum over a set `s` of at most `m` points differs from `√b + r` by more than
-`r + log m`, every point of `s` is at distance at least `r`. -/
+/-- Where the soft minimum over a set {lean}`s` of at most {lean}`m` points differs from
+$`\sqrt{b} + r` by more than $`r + \log m`, every point of {lean}`s` is at distance at least
+{lean}`r`. -/
 theorem le_norm_sub_of_lt_abs_softMinDist_sub {m : ℕ} (hs : s.card ≤ m) {r : ℝ}
     (h : r + Real.log m < |softMinDist b s z - (√b + r)|) (ha : a ∈ s) : r ≤ ‖z - a‖ := by
   rcases lt_or_ge r 0 with hr | hr
@@ -205,7 +216,7 @@ theorem le_norm_sub_of_lt_abs_softMinDist_sub {m : ℕ} (hs : s.card ≤ m) {r :
   refine le_norm_sub_of_sqrt_add_le_softMinDist (b := b) ?_ ha
   rcases lt_abs.1 h with h | h <;> linarith
 
-/-! ### Weighted norms -/
+/-! ## Weighted norms -/
 
 section Weighted
 
@@ -215,11 +226,11 @@ open scoped NNReal ENNReal
 variable [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **From weights by the distance to weights by the soft minimum.** Let `s` be a set of at most
-`m` points and `b ≥ 0`. If `‖exp(c d_s) g‖_p ≤ K ‖exp(c d_s) f‖_p` for the distance `d_s` to `s`,
-then the same bound holds for the weight `exp(c Φ)`, `Φ = softMinDist b s`, with the
-constant `exp(|c| (√b + log m))² K`, since `|Φ - d_s| ≤ √b + log m`. Either side may be
-infinite. -/
+/-- *From weights by the distance to weights by the soft minimum.* Let {lean}`s` be a set of at most
+{lean}`m` points and $`b \ge 0`. If $`\|\exp(c d_s) g\|_p \le K \|\exp(c d_s) f\|_p` for the
+distance $`d_s` to {lean}`s`, then the same bound holds for the weight $`\exp(c \Phi)`,
+$`\Phi = \operatorname{softMinDist}(b, s)`, with the constant $`\exp(|c| (\sqrt{b} + \log m))^2 K`,
+since $`|\Phi - d_s| \le \sqrt{b} + \log m`. Either side may be infinite. -/
 theorem eLpNorm_exp_mul_softMinDist_smul_le (hb : 0 ≤ b) {m : ℕ} (hs : s.card ≤ m) {c : ℝ}
     {K : ℝ≥0} {f g : E → F} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
     {p : ℝ≥0∞}
@@ -251,7 +262,7 @@ end Weighted
 
 variable [InnerProductSpace ℝ E]
 
-/-- The derivative of the sum of exponentials inside `softMinDist`. -/
+/-- The derivative of the sum of exponentials inside {name}`softMinDist`. -/
 private theorem hasFDerivAt_sum_exp (hb : 0 < b) (s : Finset E) (z : E) :
     HasFDerivAt (fun t ↦ ∑ a ∈ s, Real.exp (-√(b + ‖t - a‖ ^ 2)))
       (∑ a ∈ s, Real.exp (-√(b + ‖z - a‖ ^ 2)) •
@@ -268,10 +279,10 @@ theorem contDiff_softMinDist (hb : 0 < b) (s : Finset E) {n : WithTop ℕ∞} :
     ContDiff.sum fun a _ ↦ (contDiff_sqrt_add_norm_sub_sq hb a).neg.exp
   exact (hS.log fun t ↦ (s.sum_exp_pos hs _).ne').neg
 
-/-- **The derivative of the soft minimum.** It is the convex combination of the derivatives
-`(√(b + ‖z - a‖²))⁻¹ • ⟪z - a, ·⟫` of the regularized distances, with the weights
-`exp (Φ(z) - √(b + ‖z - a‖²))`, which sum to one when `s` is nonempty
-(`sum_exp_softMinDist_sub_sqrt`). -/
+/-- *The derivative of the soft minimum.* It is the convex combination of the derivatives
+$`(\sqrt{b + \|z - a\|^2})^{-1} \cdot \langle z - a, \cdot \rangle` of the regularized distances,
+with the weights $`\exp(\Phi(z) - \sqrt{b + \|z - a\|^2})`, which sum to one when {lean}`s` is
+nonempty ({name}`sum_exp_softMinDist_sub_sqrt`). -/
 theorem hasFDerivAt_softMinDist (hb : 0 < b) (s : Finset E) (z : E) :
     HasFDerivAt (softMinDist b s)
       (∑ a ∈ s, Real.exp (softMinDist b s z - √(b + ‖z - a‖ ^ 2)) •
@@ -282,9 +293,10 @@ theorem hasFDerivAt_softMinDist (hb : 0 < b) (s : Finset E) (z : E) :
   simp_rw [exp_softMinDist_sub_sqrt hs, Finset.smul_sum, smul_neg, Finset.sum_neg_distrib, neg_neg,
     smul_smul, mul_assoc]
 
-/-- **The gradient of the soft minimum as a convex combination.** Its norm is at most the sum over
-the centers `a` of `exp (Φ(z) - √(b + ‖z - a‖²))` times the norm `‖z - a‖ / √(b + ‖z - a‖²)` of
-the gradient of the regularized distance; these weights sum to one. -/
+/-- *The gradient of the soft minimum as a convex combination.* Its norm is at most the sum over the
+centers $`a` of $`\exp(\Phi(z) - \sqrt{b + \|z - a\|^2})` times the norm
+$`\|z - a\| / \sqrt{b + \|z - a\|^2}` of the gradient of the regularized distance; these weights sum
+to one. -/
 theorem norm_fderiv_softMinDist_le_sum (hb : 0 < b) (s : Finset E) (z : E) :
     ‖fderiv ℝ (softMinDist b s) z‖ ≤
       ∑ a ∈ s, Real.exp (softMinDist b s z - √(b + ‖z - a‖ ^ 2)) *
@@ -309,8 +321,8 @@ theorem norm_fderiv_softMinDist_le_one (hb : 0 < b) (s : Finset E) (z : E) :
     _ = 1 := sum_exp_softMinDist_sub_sqrt hs b z
 
 /-- One term of the gradient of the soft minimum is small where the soft minimum is at most
-`√b + L`: the center contributes `exp (Φ - y) √(y² - b) / y`, `y = √(b + t²)`, which is at most
-`exp L / √(√b)`. -/
+$`\sqrt{b} + L`: the center contributes $`\exp (\Phi - y) \sqrt{y^2 - b} / y`,
+$`y = \sqrt{b + t^2}`, which is at most $`\exp L / \sqrt{\sqrt{b}}`. -/
 private theorem exp_sub_mul_div_le {Φ t : ℝ} (hb : 0 < b) (hΦ : Φ ≤ √b + L) (ht : 0 ≤ t) :
     Real.exp (Φ - √(b + t ^ 2)) * (t / √(b + t ^ 2)) ≤ Real.exp L / √(√b) := by
   set y := √(b + t ^ 2)
@@ -342,18 +354,19 @@ private theorem exp_sub_mul_div_le {Φ t : ℝ} (hb : 0 < b) (hΦ : Φ ≤ √b 
       _ = Real.exp L ^ 2 / √b := by ring
   exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 hsq
 
-/-- **The soft minimum is nearly flat near `s`.** Where `Φ(z) ≤ √b + L`, the gradient of the
-soft minimum has norm at most `card s · exp L / √(√b)`, which is small once `b` is large compared
-with `exp (4 L) (card s)⁴`. -/
+/-- *The soft minimum is nearly flat near {lean}`s`.* Where $`\Phi(z) \le \sqrt{b} + L`, the
+gradient of the soft minimum has norm at most
+$`\operatorname{card} s \cdot \exp L / \sqrt{\sqrt{b}}`, which is small once {lean}`b` is large
+compared with $`\exp (4 L) (\operatorname{card} s)^4`. -/
 theorem norm_fderiv_softMinDist_le_of_le (hb : 0 < b) (hz : softMinDist b s z ≤ √b + L) :
     ‖fderiv ℝ (softMinDist b s) z‖ ≤ s.card * (Real.exp L / √(√b)) := by
   refine (norm_fderiv_softMinDist_le_sum hb s z).trans ?_
   simpa using Finset.sum_le_card_nsmul s _ _ fun a _ ↦
     exp_sub_mul_div_le hb hz (norm_nonneg (z - a))
 
-/-- **The soft minimum is uniformly flat near `s` for `b` large.** For `ε > 0`, `m` and `L` there
-is `b > 0` such that, for every set `s` of at most `m` points, the gradient of the soft minimum has
-norm at most `ε` wherever `Φ(z) ≤ √b + L`. -/
+/-- *The soft minimum is uniformly flat near $`s` for $`b` large.* For $`\varepsilon > 0`, {lean}`m`
+and {lean}`L` there is $`b > 0` such that, for every set $`s` of at most {lean}`m` points, the
+gradient of the soft minimum has norm at most {lean}`ε` wherever $`\Phi(z) \le \sqrt{b} + L`. -/
 theorem exists_pos_forall_norm_fderiv_softMinDist_le (m : ℕ) (L : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ b > 0, ∀ s : Finset E, s.card ≤ m → ∀ z, softMinDist b s z ≤ √b + L →
       ‖fderiv ℝ (softMinDist b s) z‖ ≤ ε := by
@@ -370,8 +383,8 @@ theorem exists_pos_forall_norm_fderiv_softMinDist_le (m : ℕ) (L : ℝ) {ε : �
       rw [mul_add, mul_div_cancel₀ _ hε.ne', mul_one]
       linarith
 
-/-- The logarithmic gradient of the weight `exp (c Φ)` is `c` times the gradient of the soft
-minimum `Φ`. -/
+/-- The logarithmic gradient of the weight $`\exp(c(\Phi))` is {lean}`c` times the gradient of the
+soft minimum $`\Phi`. -/
 theorem norm_fderiv_exp_mul_softMinDist (hb : 0 < b) (s : Finset E) (c : ℝ) (z : E) :
     ‖fderiv ℝ (fun t ↦ Real.exp (c * softMinDist b s t)) z‖ =
       |c| * ‖fderiv ℝ (softMinDist b s) z‖ * Real.exp (c * softMinDist b s z) := by
@@ -381,7 +394,7 @@ theorem norm_fderiv_exp_mul_softMinDist (hb : 0 < b) (s : Finset E) (c : ℝ) (z
     abs_of_pos (Real.exp_pos _)]
   ring
 
-/-- The weight `exp (c Φ)` has logarithmic gradient at most `|c|`. -/
+/-- The weight $`\exp(c(\Phi))` has logarithmic gradient at most $`|c|`. -/
 theorem norm_fderiv_exp_mul_softMinDist_le (hb : 0 < b) (s : Finset E) (c : ℝ) (z : E) :
     ‖fderiv ℝ (fun t ↦ Real.exp (c * softMinDist b s t)) z‖ ≤
       |c| * Real.exp (c * softMinDist b s z) := by
@@ -390,8 +403,8 @@ theorem norm_fderiv_exp_mul_softMinDist_le (hb : 0 < b) (s : Finset E) (c : ℝ)
     (mul_le_of_le_one_right (abs_nonneg c) (norm_fderiv_softMinDist_le_one hb s z))
     (Real.exp_pos _).le
 
-/-- The squared form of `norm_fderiv_exp_mul_softMinDist_le`, the bound
-`‖d exp (c Φ)‖² ≤ c² exp (c Φ)²` that enters weighted `L²` estimates. -/
+/-- The squared form of {name}`norm_fderiv_exp_mul_softMinDist_le`, the bound
+$`\|d \exp(c \Phi)\|^2 \le c^2 \exp(c \Phi)^2` that enters weighted $`L^2` estimates. -/
 theorem norm_fderiv_exp_mul_softMinDist_sq_le (hb : 0 < b) (s : Finset E) (c : ℝ) (z : E) :
     ‖fderiv ℝ (fun t ↦ Real.exp (c * softMinDist b s t)) z‖ ^ 2 ≤
       c ^ 2 * Real.exp (c * softMinDist b s z) ^ 2 := by
@@ -400,8 +413,9 @@ theorem norm_fderiv_exp_mul_softMinDist_sq_le (hb : 0 < b) (s : Finset E) (c : �
 
 /-! ### Higher derivatives -/
 
-/-- The derivative of the soft minimum is `∑ p_a dρ_a`, where `ρ_a = √(b + ‖· - a‖²)` are the
-regularized distances and `p_a = exp (Φ - ρ_a)` their weights. -/
+/-- The derivative of the soft minimum is $`\sum p_a \, d\rho_a`, where
+$`\rho_a = \sqrt{b + \|\cdot - a\|^2}` are the regularized distances and
+$`p_a = \exp (\Phi - \rho_a)` their weights. -/
 private theorem fderiv_softMinDist (hb : 0 < b) (s : Finset E) :
     fderiv ℝ (softMinDist b s) = fun z ↦ ∑ a ∈ s,
       Real.exp (softMinDist b s z - √(b + ‖z - a‖ ^ 2)) •
@@ -411,10 +425,10 @@ private theorem fderiv_softMinDist (hb : 0 < b) (s : Finset E) :
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [(hasFDerivAt_sqrt_add_norm_sub_sq (by positivity : b + ‖z - a‖ ^ 2 ≠ 0)).fderiv]
 
-/-- The weights `p_a = exp (Φ - ρ_a)` in the derivative of the soft minimum: if the derivatives of
-`Φ - ρ_a` of orders `1` through `i` at `z` are bounded by the powers `D ^ j`, then the `i`-th
-derivative of `p_a` at `z` is at most `i! p_a(z) D ^ i`, by Faà di Bruno's formula, since every
-derivative of `exp` is `exp`. -/
+/-- The weights $`p_a = \exp (\Phi - \rho_a)` in the derivative of the soft minimum: if the
+derivatives of $`\Phi - \rho_a` of orders $`1` through {lean}`i` at {lean}`z` are bounded by the
+powers $`D^j`, then the {lean}`i`-th derivative of $`p_a` at {lean}`z` is at most $`i! p_a(z) D^i`,
+by Faà di Bruno's formula, since every derivative of $`\exp` is $`\exp`. -/
 private theorem norm_iteratedFDeriv_exp_softMinDist_sub_le (hb : 0 < b) (s : Finset E) (a z : E)
     {i : ℕ} {D : ℝ}
     (hD : ∀ j, 1 ≤ j → j ≤ i →
@@ -427,10 +441,11 @@ private theorem norm_iteratedFDeriv_exp_softMinDist_sub_le (hb : 0 < b) (s : Fin
       rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_eq_iterate,
         Real.iter_deriv_exp, Real.norm_of_nonneg (Real.exp_pos _).le]) hD
 
-/-- One term `p_a dρ_a` of the derivative of the soft minimum, by the Leibniz rule: if the
-derivatives of `Φ` of orders `1` through `n` at `z` are at most `C` and those of `ρ_a` of orders
-`1` through `n + 1` at most `M`, then the `n`-th derivative of `p_a dρ_a` at `z` is at most
-`p_a(z) 2ⁿ n! Dⁿ M` with `D = max (C + M) 1`. -/
+/-- One term $`p_a \, d\rho_a` of the derivative of the soft minimum, by the Leibniz rule: if the
+derivatives of $`\Phi` of orders $`1` through {lean}`n` at {lean}`z` are at most {lean}`C` and those
+of $`\rho_a` of orders $`1` through $`n + 1` at most {lean}`M`, then the {lean}`n`-th derivative of
+$`p_a \, d\rho_a` at {lean}`z` is at most $`p_a(z) 2^n n! D^n M` with
+{forward_lean}`D = max (C + M) 1`. -/
 private theorem norm_iteratedFDeriv_exp_softMinDist_sub_smul_le (hb : 0 < b) (s : Finset E)
     (a z : E) {n : ℕ} {C M : ℝ}
     (hC : ∀ j, 1 ≤ j → j ≤ n → ‖iteratedFDeriv ℝ j (softMinDist b s) z‖ ≤ C)
@@ -472,9 +487,10 @@ private theorem norm_iteratedFDeriv_exp_softMinDist_sub_smul_le (hb : 0 < b) (s 
         push_cast
         ring
 
-/-- **The soft minimum has bounded derivatives, uniformly in the set.** For `b > 0` and every order
-`n`, the derivatives of `softMinDist b s` of orders `1` through `n` are bounded by one constant,
-for every finite set `s`, however many points it has and wherever they lie. -/
+/-- *The soft minimum has bounded derivatives, uniformly in the set.* For $`b > 0` and every order
+{lean}`n`, the derivatives of {name}`softMinDist` with parameter {lean}`b` and set $`s`, of orders
+$`1` through {lean}`n`, are bounded by one constant, for every finite set $`s`, however many points
+it has and wherever they lie. -/
 theorem exists_forall_norm_iteratedFDeriv_softMinDist_le (hb : 0 < b) (n : ℕ) :
     ∃ C, ∀ (s : Finset E) (z : E) (j : ℕ), 1 ≤ j → j ≤ n →
       ‖iteratedFDeriv ℝ j (softMinDist b s) z‖ ≤ C := by

@@ -18,62 +18,73 @@ import TauCeti.RingTheory.Binomial
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse-argument expansions in Gauss hypergeometric polynomials
 
-Classically, given a nonzero base point `z₀ ∈ ℂ`, the analytically continued regularized Gauss
-hypergeometric function $\mathbf{F}(a, b, c; z^{-1})$ expands in powers of `(1 - z / z₀)⁻¹` with
-terminating hypergeometric polynomial coefficients `regularizedGaussHGFun (-s) b c z₀⁻¹`
-(DLMF 15.15.1):
-$$\sum_{s=0}^{\infty} \frac{(a)_s}{s!}\,\mathbf{F}(-s, b, c; z_0^{-1})\,(1 - z / z_0)^{-s}
-  = (1 - z_0 / z)^a\,\mathbf{F}(a, b, c; z^{-1})$$
-for `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` (equivalently, multiplying the series on the left by
-`(1 - z₀ / z) ^ (-a)` as printed in DLMF 15.15.1, since `(1 - z₀ / z) ^ (-a)` is the inverse of
-`(1 - z₀ / z) ^ a`). In Lean, this identity is proved on the full exterior region
-`max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` with `z₀ ≠ 0` for `Complex.eulerIntegral` (when `0 < b.re < c.re`),
-and for the power-series functions `Complex.regularizedGaussHGFun` and
-`Complex.ordinaryHypergeometric` (`₂F₁`, when `∀ k : ℕ, c ≠ -k`) where additionally
-`1 < ‖z‖` (so `‖z⁻¹‖ < 1`).
+Classically, given a nonzero base point $`z_0 \in \mathbb{C}`, the analytically continued
+regularized Gauss hypergeometric function $`\mathbf{F}(a, b, c; z^{-1})` expands in powers of
+$`(1 - z / z_0)^{-1}` with terminating hypergeometric polynomial coefficients
+{forward_lean (ns := Complex)}`regularizedGaussHGFun (-s) b c z₀⁻¹` (DLMF 15.15.1):
+$$`\sum_{s=0}^{\infty} \frac{(a)_s}{s!}\,\mathbf{F}(-s, b, c; z_0^{-1})\,(1 - z / z_0)^{-s} = (1 - z_0 / z)^a\,\mathbf{F}(a, b, c; z^{-1})`
+for $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` (equivalently, multiplying the series on the left by
+$`(1 - z_0 / z)^{-a}` as printed in DLMF 15.15.1, since $`(1 - z_0 / z)^{-a}` is the inverse of
+$`(1 - z_0 / z)^a`). In Lean, this identity is proved on the full exterior region
+$`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` with $`z_0 \ne 0` for {name}`Complex.eulerIntegral` (when
+$`0 < \operatorname{Re}(b) < \operatorname{Re}(c)`), and for the power-series functions
+{name}`Complex.regularizedGaussHGFun` and {name}`ordinaryHypergeometric` ($`{}_2F_1`, when
+{forward_lean (ns := Complex)}`∀ k : ℕ, (c : ℂ) ≠ -k`) where additionally $`1 < \|z\|` (so
+$`\|z^{-1}\| < 1`).
 
-Because `regularizedGaussHGFun (-s) b c z₀⁻¹` is a polynomial of degree at most `s` in `z₀⁻¹` with
-coefficients entire in `(b, c)`, its value is well defined at every `z₀ ≠ 0` and every `c ∈ ℂ`,
-including when `z₀⁻¹` lies on the branch cut `[1, ∞)` of the general hypergeometric function or `c`
-is a nonpositive integer. Meanwhile, the exterior condition `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` keeps
-`1 - z₀ / z` in the open right half-plane (so the principal power `(1 - z₀ / z) ^ a` is analytic)
-and keeps `z⁻¹` off `[1, ∞)`.
+Because {forward_lean (ns := Complex)}`regularizedGaussHGFun (-s) b c z₀⁻¹` is a polynomial of
+degree at most $`s` in $`z_0^{-1}` with coefficients entire in $`(b, c)`, its value is well defined
+at every $`z_0 \ne 0` and every $`c \in \mathbb{C}`, including when $`z_0^{-1}` lies on the branch
+cut $`[1, \infty)` of the general hypergeometric function or $`c` is a nonpositive integer.
+Meanwhile, the exterior condition $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` keeps $`1 - z_0 / z` in
+the open right half-plane (so the principal power $`(1 - z_0 / z)^a` is analytic) and keeps
+$`z^{-1}` off $`[1, \infty)`.
 
 Building on the terminating-polynomial API in
-`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss` and
-`Complex.eulerIntegral_neg_natCast` in
-`TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic`, this file proves that for
-any `z₀ ≠ 0` and all complex parameters `a`, `b`, `c`, the DLMF 15.15.1 series converges absolutely
-and defines a holomorphic function throughout `{z | max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, and
-establishes the inverse-argument expansion for:
-* `Complex.eulerIntegral` across the full exterior domain `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` with
-  `z₀ ≠ 0` when `0 < b.re < c.re`;
-* `Complex.regularizedGaussHGFun` at all complex parameters `a`, `b`, `c` whenever `z₀ ≠ 0`,
-  `1 < ‖z‖`, and `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` (where `1 < ‖z‖` places `z⁻¹` inside the open
-  unit disk of guaranteed power-series convergence for arbitrary parameters);
-* `Complex.ordinaryHypergeometric` (`₂F₁`) on the same domain when `∀ k : ℕ, c ≠ -k`.
+{module}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss` and
+{name}`Complex.eulerIntegral_neg_natCast` in
+{module}`TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic`, this file proves
+that for any $`z_0 \ne 0` and all complex parameters $`a`, $`b`, $`c`, the DLMF 15.15.1 series
+converges absolutely and defines a holomorphic function throughout
+{forward_lean (ns := Complex)}`{z : ℂ | max ‖(z₀ : ℂ)‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, and establishes the
+inverse-argument expansion for:
+* {name}`Complex.eulerIntegral` across the full exterior domain
+  $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` with $`z_0 \ne 0` when
+  $`0 < \operatorname{Re}(b) < \operatorname{Re}(c)`;
+* {name}`Complex.regularizedGaussHGFun` at all complex parameters $`a`, $`b`, $`c` whenever
+  $`z_0 \ne 0`, $`1 < \|z\|`, and $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` (where $`1 < \|z\|`
+  places $`z^{-1}` inside the open unit disk of guaranteed power-series convergence for arbitrary
+  parameters);
+* {name}`ordinaryHypergeometric` ($`{}_2F_1`) on the same domain when
+  {forward_lean (ns := Complex)}`∀ k : ℕ, (c : ℂ) ≠ -k`.
 
 ## Main statements
 
-* `Complex.hasSum_eulerIntegral_inv`: DLMF 15.15.1 for `eulerIntegral` on
-  `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` with `z₀ ≠ 0` when `0 < b.re < c.re`.
-* `Complex.summable_norm_regularizedGaussHGFun_neg_natCast_mul_inv_pow`,
-  `Complex.analyticOnNhd_tsum_regularizedGaussHGFun_neg_natCast_mul_inv_pow`: absolute convergence
-  and holomorphy of the DLMF 15.15.1 series on `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖` with `z₀ ≠ 0` for
-  all `a`, `b`, `c`.
-* `Complex.hasSum_regularizedGaussHGFun_inv`, `Complex.hasSum_ordinaryHypergeometric_inv`:
-  DLMF 15.15.1 for `regularizedGaussHGFun` (all `a`, `b`, `c`) and `₂F₁` (`∀ k : ℕ, c ≠ -k`) when
-  `z₀ ≠ 0`, `1 < ‖z‖`, and `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖`.
+* {forward}`Complex.hasSum_eulerIntegral_inv`: DLMF 15.15.1 for
+  {forward_lean (ns := Complex)}`eulerIntegral` on $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|` with
+  $`z_0 \ne 0` when $`0 < \operatorname{Re}(b) < \operatorname{Re}(c)`.
+* {forward}`Complex.summable_norm_regularizedGaussHGFun_neg_natCast_mul_inv_pow`,
+  {forward}`Complex.analyticOnNhd_tsum_regularizedGaussHGFun_neg_natCast_mul_inv_pow`: absolute
+  convergence and holomorphy of the DLMF 15.15.1 series on $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|`
+  with $`z_0 \ne 0` for all $`a`, $`b`, $`c`.
+* {forward}`Complex.hasSum_regularizedGaussHGFun_inv`,
+  {forward}`Complex.hasSum_ordinaryHypergeometric_inv`: DLMF 15.15.1 for
+  {forward_lean (ns := Complex)}`regularizedGaussHGFun` (all $`a`, $`b`, $`c`) and $`{}_2F_1`
+  ({forward_lean (ns := Complex)}`∀ k : ℕ, (c : ℂ) ≠ -k`) when $`z_0 \ne 0`, $`1 < \|z\|`, and
+  $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §15.2 (equation 15.2.4) and §15.15
   (equation 15.15.1).
-* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, *Higher Transcendental Functions*,
+* A. Erdélyi, W. Magnus, F. Oberhettinger, and F. G. Tricomi, _Higher Transcendental Functions_,
   Vol. I, McGraw–Hill, 1953, §2.5.2.
 -/
 
@@ -97,8 +108,9 @@ private theorem ne_of_norm_lt_norm_sub {z z₀ : ℂ} (h : ‖z₀‖ < ‖z - z
 private theorem max_norm_pos_of_ne_zero {z₀ : ℂ} (hz₀ : z₀ ≠ 0) : 0 < max ‖z₀‖ ‖z₀ - 1‖ :=
   (norm_pos_iff.mpr hz₀).trans_le (le_max_left _ _)
 
-/-- For `z₀ ≠ 0` and `t ∈ [0, 1]`, the linear fractional coordinate
-`(1 - z₀⁻¹ * t) * (1 - z / z₀)⁻¹` has norm at most `max ‖z₀‖ ‖z₀ - 1‖ / ‖z - z₀‖`. -/
+/-- For $`z_0 \ne 0` and $`t \in [0, 1]`, the linear fractional coordinate
+$`(1 - z_0^{-1} \cdot t) \cdot (1 - z / z_0)^{-1}` has norm at most
+$`\max \|z_0\| \|z_0 - 1\| / \|z - z_0\|`. -/
 private theorem norm_one_sub_inv_mul_ofReal_mul_inv_one_sub_div_le_of_mem_Icc {z z₀ : ℂ}
     (hz₀ : z₀ ≠ 0) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     ‖(1 - z₀⁻¹ * (t : ℂ)) * (1 - z / z₀)⁻¹‖ ≤ max ‖z₀‖ ‖z₀ - 1‖ / ‖z - z₀‖ := by
@@ -108,7 +120,7 @@ private theorem norm_one_sub_inv_mul_ofReal_mul_inv_one_sub_div_le_of_mem_Icc {z
   exact div_le_div_of_nonneg_right (TauCeti.norm_sub_ofReal_le_max_of_mem_Icc z₀ ht)
     (norm_nonneg _)
 
-/-- Pointwise binomial series expansion of the factored Euler kernel on `[0, 1]`. -/
+/-- Pointwise binomial series expansion of the factored Euler kernel on $`[0, 1]`. -/
 private theorem hasSum_eulerKernel_inv (a : ℂ) {z z₀ : ℂ} (hz₀ : z₀ ≠ 0)
     (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a / s ! *
@@ -138,7 +150,7 @@ private theorem hasSum_eulerKernel_inv (a : ℂ) {z z₀ : ℂ} (hz₀ : z₀ �
   dsimp only [vt]
   ring
 
-/-- Pointwise norm majorant for the `s`-th Euler integrand term in DLMF 15.15.1. -/
+/-- Pointwise norm majorant for the {lean}`s`-th Euler integrand term in DLMF 15.15.1. -/
 private theorem norm_eulerKernel_inv_term_le (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z₀ ≠ 0)
     {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) 1) (s : ℕ) :
     ‖((ascPochhammer ℂ s).eval a / s ! * ((1 - z / z₀)⁻¹) ^ s) *
@@ -159,10 +171,11 @@ private theorem norm_eulerKernel_inv_term_le (a b c : ℂ) {z z₀ : ℂ} (hz₀
     norm_one_sub_inv_mul_ofReal_mul_inv_one_sub_div_le_of_mem_Icc hz₀
       (Ioc_subset_Icc_self ht)]
 
-/-- **Inverse-argument expansion of Euler's hypergeometric integral** (DLMF 15.15.1).
-For `0 < b.re < c.re`, `z₀ ≠ 0`, and `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖`, the series in terminating
-Gauss polynomials `regularizedGaussHGFun (-s) b c z₀⁻¹` converges to
-`(1 - z₀ / z) ^ a * eulerIntegral a b c z⁻¹`. -/
+/-- *Inverse-argument expansion of Euler's hypergeometric integral* (DLMF 15.15.1). For
+$`0 < \operatorname{Re}(b) < \operatorname{Re}(c)`, $`z_0 \ne 0`, and
+$`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|`, the series in terminating Gauss polynomials
+{forward_lean}`regularizedGaussHGFun (-s) b c z₀⁻¹` converges to
+{lean}`(1 - z₀ / z) ^ a * eulerIntegral a b c z⁻¹`. -/
 theorem hasSum_eulerIntegral_inv (a : ℂ) {b c z z₀ : ℂ} (hb : 0 < b.re) (hbc : b.re < c.re)
     (hz₀ : z₀ ≠ 0) (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a / s ! *
@@ -207,7 +220,7 @@ theorem hasSum_eulerIntegral_inv (a : ℂ) {b c z z₀ : ℂ} (hb : 0 < b.re) (h
 
 /-! ### Absolute convergence and holomorphy of the 15.15.1 series for all parameters -/
 
-/-- Formal power series in `u = (1 - z / z₀)⁻¹` underlying DLMF 15.15.1. -/
+/-- Formal power series in $`u = (1 - z / z_0)^{-1}` underlying DLMF 15.15.1. -/
 private def invExpansionSeries (a b c z₀ : ℂ) : FormalMultilinearSeries ℂ ℂ ℂ :=
   .ofScalars ℂ fun s => (ascPochhammer ℂ s).eval a / s ! * regularizedGaussHGFun (-s) b c z₀⁻¹
 
@@ -216,7 +229,8 @@ private theorem invExpansionSeries_apply (a b c z₀ u : ℂ) (s : ℕ) :
       (ascPochhammer ℂ s).eval a / s ! * regularizedGaussHGFun (-s) b c z₀⁻¹ * u ^ s := by
   rw [invExpansionSeries, FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, mul_comm]
 
-/-- Weighted summability of `regularizedGaussHGFun (-s) b c z₀⁻¹` in the Euler integral range. -/
+/-- Weighted summability of {forward_lean}`regularizedGaussHGFun (-s) b c z₀⁻¹` in the Euler
+integral range. -/
 private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_euler {b c z₀ : ℂ}
     (hb : 0 < b.re) (hbc : b.re < c.re) (hz₀ : z₀ ≠ 0) {r : ℝ} (hr0 : 0 ≤ r)
     (hr : r < ‖z₀‖ / max ‖z₀‖ ‖z₀ - 1‖) :
@@ -254,7 +268,8 @@ private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_euler {b c z�
       ≤ C * (M / ‖z₀‖) ^ s * r ^ s := by gcongr; exact hbound s
     _ = C * (M / ‖z₀‖ * r) ^ s := by rw [mul_pow, mul_assoc]
 
-/-- Lowering `c + 1 → c` preserves weighted summability of `regularizedGaussHGFun (-s) b c z₀⁻¹`. -/
+/-- Lowering $`c + 1 \to c` preserves weighted summability of
+{forward_lean}`regularizedGaussHGFun (-s) b c z₀⁻¹`. -/
 private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_shift_c {b c z₀ : ℂ} {R : ℝ}
     (h : ∀ r : ℝ, 0 ≤ r → r < R → Summable fun s : ℕ =>
       ‖regularizedGaussHGFun (-s) b (c + 1) z₀⁻¹‖ * r ^ s) :
@@ -289,7 +304,8 @@ private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_shift_c {b c 
             r ^ (n + 1)) +
         ((n : ℝ) + 1) * ‖regularizedGaussHGFun (-n) b (c + 1) z₀⁻¹‖ * r ^ (n + 1) := by ring
 
-/-- Lowering `b + 1 → b` preserves weighted summability of `regularizedGaussHGFun (-s) b c z₀⁻¹`. -/
+/-- Lowering $`b + 1 \to b` preserves weighted summability of
+{forward_lean}`regularizedGaussHGFun (-s) b c z₀⁻¹`. -/
 private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_shift_b {b z₀ : ℂ} {R : ℝ}
     (h : ∀ c : ℂ, ∀ r : ℝ, 0 ≤ r → r < R → Summable fun s : ℕ =>
       ‖regularizedGaussHGFun (-s) (b + 1) c z₀⁻¹‖ * r ^ s) :
@@ -317,8 +333,8 @@ private theorem summable_norm_regularizedGaussHGFun_neg_natCast_of_shift_b {b z�
         ‖z₀⁻¹‖ * (((n : ℝ) + 1) *
           ‖regularizedGaussHGFun (-n) (b + 1) (c + 1) z₀⁻¹‖ * r ^ (n + 1)) := by ring
 
-/-- Weighted summability of `regularizedGaussHGFun (-s) b c z₀⁻¹` for all complex parameters `b`
-and `c`. -/
+/-- Weighted summability of {forward_lean}`regularizedGaussHGFun (-s) b c z₀⁻¹` for all complex
+parameters {lean}`b` and {lean}`c`. -/
 private theorem summable_norm_regularizedGaussHGFun_neg_natCast_mul_pow (b c : ℂ) {z₀ : ℂ}
     (hz₀ : z₀ ≠ 0) {r : ℝ} (hr0 : 0 ≤ r) (hr : r < ‖z₀‖ / max ‖z₀‖ ‖z₀ - 1‖) :
     Summable fun s : ℕ => ‖regularizedGaussHGFun (-s) b c z₀⁻¹‖ * r ^ s := by
@@ -356,8 +372,8 @@ private theorem summable_norm_regularizedGaussHGFun_neg_natCast_mul_pow (b c : �
   simp only [add_re, natCast_re, one_re, Nat.cast_add, Nat.cast_one]
   linarith [Nat.le_ceil (-b.re)]
 
-/-- The formal series `invExpansionSeries a b c z₀` has convergence radius at least
-`‖z₀‖ / max ‖z₀‖ ‖z₀ - 1‖` for all complex parameters `a`, `b`, `c`. -/
+/-- The formal series {lean}`invExpansionSeries a b c z₀` has convergence radius at least
+$`\|z_0\| / \max \|z_0\| \|z_0 - 1\|` for all complex parameters {lean}`a`, {lean}`b`, {lean}`c`. -/
 private theorem le_radius_invExpansionSeries (a b c : ℂ) {z₀ : ℂ} (hz₀ : z₀ ≠ 0) :
     ENNReal.ofReal (‖z₀‖ / max ‖z₀‖ ‖z₀ - 1‖) ≤ (invExpansionSeries a b c z₀).radius := by
   let R : ℝ := ‖z₀‖ / max ‖z₀‖ ‖z₀ - 1‖
@@ -392,8 +408,8 @@ private theorem le_radius_invExpansionSeries (a b c : ℂ) {z₀ : ℂ} (hz₀ :
           (‖regularizedGaussHGFun (-s) b c z₀⁻¹‖ * r' ^ s) := by gcongr
     _ ≤ C * (‖regularizedGaussHGFun (-s) b c z₀⁻¹‖ * r' ^ s) := by gcongr
 
-/-- On the exterior domain `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖`, `(1 - z / z₀)⁻¹` lies inside the
-convergence ball of `invExpansionSeries a b c z₀`. -/
+/-- On the exterior domain $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|`, $`(1 - z / z_0)^{-1}` lies
+inside the convergence ball of {lean}`invExpansionSeries a b c z₀`. -/
 private theorem mem_eball_invExpansionSeries (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z₀ ≠ 0)
     (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) :
     (1 - z / z₀)⁻¹ ∈ Metric.eball (0 : ℂ) (invExpansionSeries a b c z₀).radius := by
@@ -405,9 +421,9 @@ private theorem mem_eball_invExpansionSeries (a b c : ℂ) {z z₀ : ℂ} (hz₀
   rwa [Metric.mem_eball, edist_zero_right, ← ofReal_norm,
     ENNReal.ofReal_lt_ofReal_iff (div_pos (norm_pos_iff.mpr hz₀) hM0)]
 
-/-- For arbitrary complex parameters `a`, `b`, `c` and any `z₀ ≠ 0`, the inverse-argument
-hypergeometric polynomial series (DLMF 15.15.1) converges absolutely throughout the exterior
-domain `max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖`. -/
+/-- For arbitrary complex parameters {lean}`a`, {lean}`b`, {lean}`c` and any $`z_0 \ne 0`, the
+inverse-argument hypergeometric polynomial series (DLMF 15.15.1) converges absolutely throughout the
+exterior domain $`\max \|z_0\| \|z_0 - 1\| < \|z - z_0\|`. -/
 theorem summable_norm_regularizedGaussHGFun_neg_natCast_mul_inv_pow (a b c : ℂ) {z z₀ : ℂ}
     (hz₀ : z₀ ≠ 0) (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) :
     Summable fun s : ℕ =>
@@ -417,9 +433,9 @@ theorem summable_norm_regularizedGaussHGFun_neg_natCast_mul_inv_pow (a b c : ℂ
     (mem_eball_invExpansionSeries a b c hz₀ hz)).congr fun s => by
     rw [invExpansionSeries_apply]
 
-/-- For arbitrary complex parameters `a`, `b`, `c` and any `z₀ ≠ 0`, the sum of the
-inverse-argument hypergeometric polynomial series (DLMF 15.15.1) is holomorphic on the open
-exterior domain `{z | max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`. -/
+/-- For arbitrary complex parameters {lean}`a`, {lean}`b`, {lean}`c` and any $`z_0 \ne 0`, the sum
+of the inverse-argument hypergeometric polynomial series (DLMF 15.15.1) is holomorphic on the open
+exterior domain {lean}`{z | max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`. -/
 theorem analyticOnNhd_tsum_regularizedGaussHGFun_neg_natCast_mul_inv_pow (a b c : ℂ) {z₀ : ℂ}
     (hz₀ : z₀ ≠ 0) :
     AnalyticOnNhd ℂ (fun z : ℂ => ∑' s : ℕ, (ascPochhammer ℂ s).eval a / s ! *
@@ -441,10 +457,11 @@ theorem analyticOnNhd_tsum_regularizedGaussHGFun_neg_natCast_mul_inv_pow (a b c 
   exact ((invExpansionSeries a b c z₀).analyticOnNhd _
     (mem_eball_invExpansionSeries a b c hz₀ hz)).comp_of_eq hφ rfl
 
-/-! ### Double-series rearrangement and DLMF 15.15.1 for `regularizedGaussHGFun` and `₂F₁` -/
+/-! ### Double-series rearrangement and DLMF 15.15.1 for {name}`regularizedGaussHGFun` and
+$`{}_2F_1` -/
 
-/-- Antidiagonal convolution of `regularizedGaussHGFun` coefficients with shifted binomial
-coefficients produces the `s`-th coefficient of DLMF 15.15.1. -/
+/-- Antidiagonal convolution of {name}`regularizedGaussHGFun` coefficients with shifted binomial
+coefficients produces the {lean}`s`-th coefficient of DLMF 15.15.1. -/
 private theorem sum_regularizedGaussHGFunCoeff_mul_eq (a b c w : ℂ) (s : ℕ) :
     (∑ k ∈ Finset.range (s + 1),
         (ascPochhammer ℂ k).eval a * (ascPochhammer ℂ k).eval b /
@@ -481,13 +498,14 @@ private theorem sum_regularizedGaussHGFunCoeff_mul_eq (a b c w : ℂ) (s : ℕ) 
           ((ascPochhammer ℂ k).eval (-(s : ℂ)) * (ascPochhammer ℂ k).eval b /
             (k ! * Gamma (c + k)) * w ^ k) := by field_simp
 
-/-- Bivariate term of the double-series expansion of `(1 - u) ^ (-a) * regularizedGaussHGFun`. -/
+/-- Bivariate term of the double-series expansion of {lean}`(1 - u) ^ (-a)` times
+{name}`regularizedGaussHGFun`. -/
 private def doubleSeriesTerm (a b c z₀ u : ℂ) (km : ℕ × ℕ) : ℂ :=
   (ascPochhammer ℂ km.1).eval a * (ascPochhammer ℂ km.1).eval b /
     (km.1 ! * Gamma (c + km.1)) * (-z₀⁻¹) ^ km.1 * u ^ km.1 *
     ((ascPochhammer ℂ km.2).eval (a + km.1) / km.2 ! * u ^ km.2)
 
-/-- Pointwise norm majorant for `doubleSeriesTerm`. -/
+/-- Pointwise norm majorant for {name}`doubleSeriesTerm`. -/
 private theorem norm_doubleSeriesTerm_le (a b c z₀ u : ℂ) (k m : ℕ) :
     ‖doubleSeriesTerm a b c z₀ u (k, m)‖ ≤
       ‖(ascPochhammer ℂ k).eval a * (ascPochhammer ℂ k).eval b / (k ! * Gamma (c + k))‖ *
@@ -501,7 +519,8 @@ private theorem norm_doubleSeriesTerm_le (a b c z₀ u : ℂ) (k m : ℕ) :
           ‖z₀‖⁻¹ ^ k * ‖u‖ ^ k * (Ring.multichoose (‖a‖ + k) m * ‖u‖ ^ m) := by gcongr
     _ = _ := by ring
 
-/-- Absolute summability of `doubleSeriesTerm` when `‖u‖ < 1` and `‖u‖ / (‖z₀‖ * (1 - ‖u‖)) < 1`. -/
+/-- Absolute summability of {name}`doubleSeriesTerm` when $`\|u\| < 1` and
+$`\|u\| / (\|z_0\| \cdot (1 - \|u\|)) < 1`. -/
 private theorem summable_norm_doubleSeriesTerm (a b c : ℂ) {z₀ u : ℂ} (hz₀ : z₀ ≠ 0)
     (hu : ‖u‖ < 1) (hρ : ‖u‖ / (‖z₀‖ * (1 - ‖u‖)) < 1) :
     Summable fun km : ℕ × ℕ => ‖doubleSeriesTerm a b c z₀ u km‖ := by
@@ -546,8 +565,8 @@ private theorem summable_norm_doubleSeriesTerm (a b c : ℂ) {z₀ u : ℂ} (hz�
       rw [div_pow, mul_pow, mul_pow, inv_pow]
       field
 
-/-- Far from `z₀` (`1 + ‖z₀‖ < ‖z - z₀‖`), the bivariate family `doubleSeriesTerm` has sum
-`(1 - z₀ / z) ^ a * regularizedGaussHGFun a b c z⁻¹`. -/
+/-- Far from {lean}`z₀` ($`1 + \|z_0\| < \|z - z_0\|`), the bivariate family
+{name}`doubleSeriesTerm` has sum {lean}`(1 - z₀ / z) ^ a * regularizedGaussHGFun a b c z⁻¹`. -/
 private theorem hasSum_doubleSeriesTerm (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z₀ ≠ 0)
     (hz : 1 + ‖z₀‖ < ‖z - z₀‖) :
     HasSum (doubleSeriesTerm a b c z₀ ((1 - z / z₀)⁻¹))
@@ -601,8 +620,9 @@ private theorem hasSum_doubleSeriesTerm (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z�
     rw [(hH.hasSum.prod_fiberwise hfib_k).unique hgauss, hw_pow]
   exact htsum_eq ▸ hH.hasSum
 
-/-- Far from `z₀` (`1 + ‖z₀‖ < ‖z - z₀‖`), antidiagonal rearrangement of `doubleSeriesTerm` yields
-DLMF 15.15.1 for `regularizedGaussHGFun` at all complex parameters `a`, `b`, `c`. -/
+/-- Far from {lean}`z₀` ($`1 + \|z_0\| < \|z - z_0\|`), antidiagonal rearrangement of
+{name}`doubleSeriesTerm` yields DLMF 15.15.1 for {name}`regularizedGaussHGFun` at all complex
+parameters {lean}`a`, {lean}`b`, {lean}`c`. -/
 private theorem hasSum_regularizedGaussHGFun_inv_of_one_add_norm_lt (a b c : ℂ) {z z₀ : ℂ}
     (hz₀ : z₀ ≠ 0) (hz : 1 + ‖z₀‖ < ‖z - z₀‖) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a / s ! *
@@ -624,8 +644,8 @@ private theorem hasSum_regularizedGaussHGFun_inv_of_one_add_norm_lt (a b c : ℂ
       (k ! * Gamma (c + k)) * (-z₀⁻¹) ^ k *
       ((ascPochhammer ℂ (s - k)).eval (a + k) / (s - k)!) * hpow.symm
 
-/-- Holomorphy of `(1 - z₀ / w) ^ a * regularizedGaussHGFun a b c w⁻¹` on
-`{w | 1 < ‖w‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖w - z₀‖}`. -/
+/-- Holomorphy of {forward_lean}`(1 - z₀ / w) ^ a * regularizedGaussHGFun a b c w⁻¹` on
+{lean}`{w | 1 < ‖w‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖w - z₀‖}`. -/
 private theorem analyticOnNhd_cpow_mul_regularizedGaussHGFun_inv (a b c z₀ : ℂ) :
     AnalyticOnNhd ℂ (fun w : ℂ => (1 - z₀ / w) ^ a * regularizedGaussHGFun a b c w⁻¹)
       {w | 1 < ‖w‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖w - z₀‖} := by
@@ -639,9 +659,9 @@ private theorem analyticOnNhd_cpow_mul_regularizedGaussHGFun_inv (a b c z₀ : �
       (by rw [norm_inv]; exact inv_lt_one_of_one_lt₀ hw.1)).fun_comp (analyticAt_id.inv hw_ne)
   exact hcpow.mul hhg
 
-/-- **Inverse-argument expansion of the regularized Gauss hypergeometric function**
-(DLMF 15.15.1) for `z₀ ≠ 0` on `{z | 1 < ‖z‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, valid for all
-complex parameters `a`, `b`, `c` (including nonpositive integer values of `c`). -/
+/-- *Inverse-argument expansion of the regularized Gauss hypergeometric function* (DLMF 15.15.1) for
+$`z_0 \ne 0` on {lean}`{z | 1 < ‖z‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, valid for all complex
+parameters {lean}`a`, {lean}`b`, {lean}`c` (including nonpositive integer values of {lean}`c`). -/
 theorem hasSum_regularizedGaussHGFun_inv (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z₀ ≠ 0)
     (hz₁ : 1 < ‖z‖) (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a / s ! *
@@ -680,10 +700,10 @@ theorem hasSum_regularizedGaussHGFun_inv (a b c : ℂ) {z z₀ : ℂ} (hz₀ : z
   convert hsum using 1
   exact heq_z.symm
 
-/-- **Inverse-argument expansion of the ordinary Gauss hypergeometric function `₂F₁`**
-(unregularized form of DLMF 15.15.1) for `z₀ ≠ 0` on
-`{z | 1 < ‖z‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, when `c` is not a nonpositive integer
-(`∀ k : ℕ, c ≠ -k`). -/
+/-- *Inverse-argument expansion of the ordinary Gauss hypergeometric function $`{}_2F_1`*
+(unregularized form of DLMF 15.15.1) for $`z_0 \ne 0` on
+{lean}`{z | 1 < ‖z‖ ∧ max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖}`, when {lean}`c` is not a nonpositive integer
+({lean}`∀ k : ℕ, c ≠ -k`). -/
 theorem hasSum_ordinaryHypergeometric_inv (a b : ℂ) {c z z₀ : ℂ} (hc : ∀ k : ℕ, c ≠ -k)
     (hz₀ : z₀ ≠ 0) (hz₁ : 1 < ‖z‖) (hz : max ‖z₀‖ ‖z₀ - 1‖ < ‖z - z₀‖) :
     HasSum (fun s : ℕ => (ascPochhammer ℂ s).eval a / s ! *

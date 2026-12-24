@@ -17,51 +17,61 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotated Kummer-Laplace integrals for the upper incomplete Gamma function
 
-For a natural number `c` and complex parameters `d` and `z`, the Laplace-type integral
-`K(c, d; z) = ∫₀^∞ e^{-zt} t^c (1 + t)^d dt` converges on the open right half-plane `0 < Re z`
-and extends holomorphically to `Complex.slitPlane` by rotating the ray of integration to the
-bisecting direction `t = r e^{-i arg(z) / 2}` (`r > 0`), where `Re (z t) = r ‖z‖ cos(arg z / 2) > 0`
-and `Re (1 + t) > 1`. At `c = 0` and `d = a - 1`, `K(0, a - 1; z)` represents the normalized upper
-incomplete Gamma combination `z^{-a} e^z Γ(a, z)` on `Complex.slitPlane`; in general it equals
-`c! U(c + 1, c + d + 2, z)` in terms of Tricomi's confluent hypergeometric function `U`.
+For a natural number $`c` and complex parameters $`d` and $`z`, the Laplace-type integral
+$`K(c, d; z) = \int_0^\infty e^{-zt} t^c (1 + t)^d \, dt` converges on the open right half-plane
+$`0 < \operatorname{Re} z` and extends holomorphically to {name}`Complex.slitPlane` by rotating the
+ray of integration to the bisecting direction $`t = r e^{-i \arg(z) / 2}` ($`r > 0`), where
+$`\operatorname{Re} (z t) = r \|z\| \cos(\arg z / 2) > 0` and $`\operatorname{Re} (1 + t) > 1`. At
+$`c = 0` and $`d = a - 1`, $`K(0, a - 1; z)` represents the normalized upper incomplete Gamma
+combination $`z^{-a} e^z \Gamma(a, z)` on {name}`Complex.slitPlane`; in general it equals
+$`c! \, U(c + 1, c + d + 2, z)` in terms of Tricomi's confluent hypergeometric function $`U`.
 
 ## Main definitions
 
-* `Complex.kummerLaplace c d z` — the rotated-ray Kummer-Laplace integral `K(c, d; z)`.
+* {forward_lean}`Complex.kummerLaplace c d z` — the rotated-ray Kummer-Laplace integral
+  $`K(c, d; z)`.
 
 ## Main results
 
-* `Complex.integrableOn_exp_neg_mul_mul_exp_mul_I_mul_pow_mul_one_add_cpow_Ioi`,
-  `Complex.integrableOn_exp_neg_mul_mul_pow_mul_one_add_cpow_Ioi` — integrability on `(0, ∞)` of
-  the rotated-ray Kummer-Laplace integrand (`|θ| < π`, `0 < Re (z e^{iθ})`) and of the
-  positive-axis integrand (`0 < Re z`).
-* `Complex.kummerLaplace_eq_ray_integral`,
-  `Complex.kummerLaplace_eq_ray_integral_of_abs_le_of_re_mul_exp_mul_I_pos` — Cauchy-Goursat ray
-  independence across the slit-plane Stokes sector (`z ∈ slitPlane`, `|θ| < π`,
-  `|arg z + θ| < π / 2`, including steepest descent `θ = -arg z`) and along any right-half-plane
-  ray (`|θ| ≤ π / 2`, `0 < Re (z e^{iθ})`).
-* `Complex.kummerLaplace_eq_integral_of_re_pos` — on `0 < Re z`, `kummerLaplace c d z` equals the
-  unrotated positive-axis integral `∫ t in Ioi 0, cexp (-z * t) * t ^ c * (1 + t) ^ d`.
-* `Complex.kummerLaplace_zero_ofReal_eq_cpow_neg_mul_exp_mul_integral` — for real `x > 0` and any
-  `a : ℂ`, `kummerLaplace 0 (a - 1) x = x ^ (-a) * exp x * ∫ t in Ioi x, t ^ (a - 1) * exp (-t)`.
-* `Complex.hasDerivAt_kummerLaplace`, `Complex.deriv_kummerLaplace`,
-  `Complex.differentiableOn_kummerLaplace`, `Complex.differentiable_kummerLaplace_middle` —
-  holomorphy on `slitPlane` in `z` (with derivative `-kummerLaplace (c + 1) d z`) and entirety
-  in `d`.
-* `Complex.kummerLaplace_sub_kummerLaplace_sub_one`, `Complex.mul_kummerLaplace_zero`,
-  `Complex.mul_kummerLaplace_add_one`, `Complex.kummerLaplace_zero_middle` — the contiguous
-  difference relation, integration-by-parts recurrences, and evaluation
-  `K(c, 0; z) = c! z^{-(c+1)}`.
+* {forward}`Complex.integrableOn_exp_neg_mul_mul_exp_mul_I_mul_pow_mul_one_add_cpow_Ioi`,
+  {forward}`Complex.integrableOn_exp_neg_mul_mul_pow_mul_one_add_cpow_Ioi` — integrability on
+  $`(0, \infty)` of the rotated-ray Kummer-Laplace integrand ($`|\theta| < \pi`,
+  $`0 < \operatorname{Re}(z e^{i\theta})`) and of the positive-axis integrand
+  ($`0 < \operatorname{Re} z`).
+* {forward}`Complex.kummerLaplace_eq_ray_integral`,
+  {forward}`Complex.kummerLaplace_eq_ray_integral_of_abs_le_of_re_mul_exp_mul_I_pos` —
+  Cauchy-Goursat ray independence across the slit-plane Stokes sector
+  ({forward_lean (ns := Complex)}`z ∈ slitPlane`, $`|\theta| < \pi`, $`|\arg z + \theta| < \pi / 2`,
+  including steepest descent $`\theta = -\arg z`) and along any right-half-plane ray
+  ($`|\theta| \le \pi / 2`, $`0 < \operatorname{Re}(z e^{i\theta})`).
+* {forward}`Complex.kummerLaplace_eq_integral_of_re_pos` — on $`0 < \operatorname{Re} z`,
+  {forward_lean (ns := Complex)}`kummerLaplace c d z` equals the unrotated positive-axis integral
+  {forward_lean (ns := Complex)}`∫ t in Set.Ioi (0 : ℝ), cexp (-z * t) * (t : ℂ) ^ c * (1 + (t : ℂ)) ^ d`.
+* {forward}`Complex.kummerLaplace_zero_ofReal_eq_cpow_neg_mul_exp_mul_integral` — for real $`x > 0`
+  and any $`a : \mathbb{C}`,
+  $`\operatorname{kummerLaplace}(0, a - 1, x) = x^{-a} e^x \int_{t \in (x, \infty)} t^{a - 1} e^{-t}`.
+* {forward}`Complex.hasDerivAt_kummerLaplace`, {forward}`Complex.deriv_kummerLaplace`,
+  {forward}`Complex.differentiableOn_kummerLaplace`,
+  {forward}`Complex.differentiable_kummerLaplace_middle` — holomorphy on
+  {forward_lean (ns := Complex)}`slitPlane` in $`z` (with derivative
+  {forward_lean (ns := Complex)}`-kummerLaplace (c + 1) d z`) and entirety in $`d`.
+* {forward}`Complex.kummerLaplace_sub_kummerLaplace_sub_one`,
+  {forward}`Complex.mul_kummerLaplace_zero`, {forward}`Complex.mul_kummerLaplace_add_one`,
+  {forward}`Complex.kummerLaplace_zero_middle` — the contiguous difference relation,
+  integration-by-parts recurrences, and evaluation $`K(c, 0; z) = c! \, z^{-(c+1)}`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.6](https://dlmf.nist.gov/8.6),
+* _NIST Digital Library of Mathematical Functions_, [§8.6](https://dlmf.nist.gov/8.6),
   [§8.9](https://dlmf.nist.gov/8.9), and [§13.4](https://dlmf.nist.gov/13.4).
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967).
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967).
 -/
 
 public section
@@ -74,9 +84,10 @@ open scoped Interval Nat Real Topology
 namespace Complex
 
 /-- The rotated-ray Kummer-Laplace integral
-`K(c, d; z) = ω ∫₀^∞ e^{-z r ω} (r ω)^c (1 + r ω)^d dr` along the bisecting direction
-`ω = e^{-i arg(z)/2}`. For `z ∈ slitPlane`, `|arg ω| < π / 2` and `0 < Re (z ω)`, continuing
-`∫₀^∞ e^{-zt} t^c (1 + t)^d dt` holomorphically across `slitPlane`. -/
+$`K(c, d; z) = \omega \int_0^\infty e^{-z r \omega} (r \omega)^c (1 + r \omega)^d \, dr` along the
+bisecting direction $`\omega = e^{-i \arg(z)/2}`. For {lean}`z ∈ slitPlane`,
+$`|\arg \omega| < \pi / 2` and $`0 < \operatorname{Re}(z(\omega))`, continuing
+$`\int_0^\infty e^{-zt} t^c (1 + t)^d \, dt` holomorphically across {name}`slitPlane`. -/
 def kummerLaplace (c : ℕ) (d z : ℂ) : ℂ :=
   cexp (-(z.arg / 2 : ℝ) * I) *
     ∫ r in Ioi (0 : ℝ),
@@ -84,7 +95,7 @@ def kummerLaplace (c : ℕ) (d z : ℂ) : ℂ :=
         (r * cexp (-(z.arg / 2 : ℝ) * I)) ^ c *
         (1 + r * cexp (-(z.arg / 2 : ℝ) * I)) ^ d
 
-/-- Defining formula for `Complex.kummerLaplace`. -/
+/-- Defining formula for {name}`Complex.kummerLaplace`. -/
 theorem kummerLaplace_def (c : ℕ) (d z : ℂ) :
     kummerLaplace c d z =
       cexp (-(z.arg / 2 : ℝ) * I) *
@@ -168,8 +179,9 @@ private theorem continuousOn_kummerLaplaceRayIntegrand (c : ℕ) (d z : ℂ) {θ
     continuousAt_const
     (one_add_ofReal_mul_exp_mul_I_mem_slitPlane hθ hr))
 
-/-- Along any ray `r * exp (θ * I)` avoiding the negative real axis (`|θ| < π`) on which
-`0 < Re (z * exp (θ * I))`, the Kummer-Laplace ray integrand is Bochner-integrable on `(0, ∞)`. -/
+/-- Along any ray $`r \cdot \exp (\theta \cdot I)` avoiding the negative real axis
+($`|\theta| < \pi`) on which $`0 < \operatorname{Re} (z \cdot \exp (\theta \cdot I))`, the
+Kummer-Laplace ray integrand is Bochner-integrable on $`(0, \infty)`. -/
 theorem integrableOn_exp_neg_mul_mul_exp_mul_I_mul_pow_mul_one_add_cpow_Ioi (c : ℕ) (d : ℂ)
     {z : ℂ} {θ : ℝ} (hθ : |θ| < π) (hre : 0 < (z * cexp (θ * I)).re) :
     IntegrableOn
@@ -186,8 +198,9 @@ theorem integrableOn_exp_neg_mul_mul_exp_mul_I_mul_pow_mul_one_add_cpow_Ioi (c :
     (ae_restrict_of_forall_mem measurableSet_Ioi fun r hr => ?_)
   exact norm_kummerLaplaceRayIntegrand_le c d hθ le_rfl hη (by dsimp only [η]; linarith) hr.out.le
 
-/-- For `0 < z.re`, the Kummer-Laplace integrand `t ↦ cexp (-z * t) * t ^ c * (1 + t) ^ d` is
-Bochner-integrable on `(0, ∞)`. -/
+/-- For {lean}`0 < z.re`, the Kummer-Laplace integrand
+{lean}`fun t : ℝ ↦ cexp (-z * t) * (t : ℂ) ^ c * (1 + (t : ℂ)) ^ d` is Bochner-integrable on
+$`(0, \infty)`. -/
 theorem integrableOn_exp_neg_mul_mul_pow_mul_one_add_cpow_Ioi (c : ℕ) (d : ℂ) {z : ℂ}
     (hz : 0 < z.re) :
     IntegrableOn (fun t : ℝ => cexp (-z * t) * (t : ℂ) ^ c * (1 + (t : ℂ)) ^ d) (Ioi 0) := by
@@ -333,10 +346,10 @@ private theorem tendsto_sub_horizontal_kummerLaplaceLogIntegrand (c : ℕ) (d : 
   rw [sub_self] at hcomb
   exact hcomb.congr fun R => by linear_combination -(hrect R)
 
-/-- **Ray independence of `kummerLaplace` across the slit-plane Stokes sector.**
-For `z ∈ slitPlane` and any ray angle `|θ| < π` in the Stokes sector `|arg z + θ| < π / 2`
-(in particular along the steepest-descent ray `θ = -arg z`), the rotated Laplace integral along
-`r e^{iθ}` (`r > 0`) equals `kummerLaplace c d z`. -/
+/-- *Ray independence of {name}`kummerLaplace` across the slit-plane Stokes sector.* For
+{lean}`z ∈ slitPlane` and any ray angle $`|\theta| < \pi` in the Stokes sector
+{lean}`|arg z + θ| < π / 2` (in particular along the steepest-descent ray $`\theta = -\arg z`), the
+rotated Laplace integral along $`r e^{i\theta}` ($`r > 0`) equals {lean}`kummerLaplace c d z`. -/
 theorem kummerLaplace_eq_ray_integral (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) {θ : ℝ}
     (hθ : |θ| < π) (harg : |z.arg + θ| < π / 2) :
     kummerLaplace c d z =
@@ -371,9 +384,10 @@ theorem kummerLaplace_eq_ray_integral (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ 
     (integral_kummerLaplaceLogIntegrand_horizontal c d z _).symm.trans <|
       hline.trans (integral_kummerLaplaceLogIntegrand_horizontal c d z θ)
 
-/-- Along any ray in the closed right half-plane (`|θ| ≤ π / 2`) on which `0 < Re (z e^{iθ})`,
-`z` automatically lies in `slitPlane` with `|arg z + θ| < π / 2`, and the rotated Laplace integral
-along `r e^{iθ}` equals `kummerLaplace c d z`. -/
+/-- Along any ray in the closed right half-plane ($`|\theta| \le \pi / 2`) on which
+$`0 < \operatorname{Re}(z e^{i\theta})`, {lean}`z` automatically lies in {name}`slitPlane` with
+{lean}`|arg z + θ| < π / 2`, and the rotated Laplace integral along $`r e^{i\theta}` equals
+{lean}`kummerLaplace c d z`. -/
 theorem kummerLaplace_eq_ray_integral_of_abs_le_of_re_mul_exp_mul_I_pos (c : ℕ) (d : ℂ) {z : ℂ}
     {θ : ℝ} (hθ : |θ| ≤ π / 2) (hre : 0 < (z * cexp (θ * I)).re) :
     kummerLaplace c d z =
@@ -385,16 +399,17 @@ theorem kummerLaplace_eq_ray_integral_of_abs_le_of_re_mul_exp_mul_I_pos (c : ℕ
     (hθ.trans_lt (half_lt_self Real.pi_pos))
     (abs_arg_add_lt_pi_div_two_of_abs_le_of_re_mul_exp_mul_I_pos hθ hre)
 
-/-- On the open right half-plane `0 < Re z`, `kummerLaplace c d z` equals the unrotated Laplace
-integral along `(0, ∞)`. -/
+/-- On the open right half-plane $`0 < \operatorname{Re} z`, {lean}`kummerLaplace c d z` equals the
+unrotated Laplace integral along $`(0, \infty)`. -/
 theorem kummerLaplace_eq_integral_of_re_pos (c : ℕ) (d : ℂ) {z : ℂ} (hz : 0 < z.re) :
     kummerLaplace c d z =
       ∫ t in Ioi (0 : ℝ), cexp (-z * t) * (t : ℂ) ^ c * (1 + (t : ℂ)) ^ d := by
   simpa using kummerLaplace_eq_ray_integral_of_abs_le_of_re_mul_exp_mul_I_pos c d (z := z) (θ := 0)
     (by rw [abs_zero]; positivity) (by simpa using hz)
 
-/-- For a positive real argument `x > 0` and any complex `a`, `kummerLaplace 0 (a - 1) x` is
-`x ^ (-a) * exp x` times Euler's upper incomplete Gamma integral `∫_x^∞ t^{a-1} e^{-t} dt`. -/
+/-- For a positive real argument $`x > 0` and any complex {lean}`a`,
+{lean}`kummerLaplace 0 (a - 1) x` is {lean}`x ^ (-a) * exp x` times Euler's upper incomplete Gamma
+integral $`\int_x^{\infty} t^{a-1} e^{-t} dt`. -/
 theorem kummerLaplace_zero_ofReal_eq_cpow_neg_mul_exp_mul_integral (a : ℂ) {x : ℝ} (hx : 0 < x) :
     kummerLaplace 0 (a - 1) x =
       (x : ℂ) ^ (-a) * cexp x * ∫ t in Ioi x, (t : ℂ) ^ (a - 1) * cexp (-t) := by
@@ -418,10 +433,10 @@ theorem kummerLaplace_zero_ofReal_eq_cpow_neg_mul_exp_mul_integral (a : ℂ) {x 
   linear_combination -(cexp (-(x : ℂ) * (r : ℂ)) * (1 + (r : ℂ)) ^ (a - 1)) *
     (cexp (x : ℂ) * cexp (-(x : ℂ)) * hpow + hexp)
 
-/-! ### Holomorphy in `z` and `d` -/
+/-! ### Holomorphy in $`z` and $`d` -/
 
-/-- On `slitPlane`, `z ↦ kummerLaplace c d z` has complex derivative
-`-kummerLaplace (c + 1) d z`. -/
+/-- On {name}`slitPlane`, {lean}`fun z ↦ kummerLaplace c d z` has complex derivative
+{lean}`-kummerLaplace (c + 1) d z`. -/
 theorem hasDerivAt_kummerLaplace (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     HasDerivAt (kummerLaplace c d) (-kummerLaplace (c + 1) d z) z := by
   set θ₀ : ℝ := -(z.arg / 2)
@@ -465,14 +480,15 @@ theorem hasDerivAt_kummerLaplace (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitP
     simp only [Pi.neg_apply, id_eq, pow_succ]
     ring
 
-/-- On `slitPlane`, the complex derivative of `kummerLaplace c d` at `z` is
-`-kummerLaplace (c + 1) d z`. -/
+/-- On {name}`slitPlane`, the complex derivative of {lean}`kummerLaplace c d` at {lean}`z` is
+{lean}`-kummerLaplace (c + 1) d z`. -/
 @[simp, grind =]
 theorem deriv_kummerLaplace (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     deriv (kummerLaplace c d) z = -kummerLaplace (c + 1) d z :=
   (hasDerivAt_kummerLaplace c d hz).deriv
 
-/-- For every `c : ℕ` and `d : ℂ`, `kummerLaplace c d` is holomorphic on `slitPlane`. -/
+/-- For every $`c : \mathbb{N}` and $`d : \mathbb{C}`, {lean}`kummerLaplace c d` is holomorphic on
+{name}`slitPlane`. -/
 theorem differentiableOn_kummerLaplace (c : ℕ) (d : ℂ) :
     DifferentiableOn ℂ (kummerLaplace c d) slitPlane :=
   fun _ hz => (hasDerivAt_kummerLaplace c d hz).differentiableAt.differentiableWithinAt
@@ -563,7 +579,8 @@ private theorem hasDerivAt_kummerLaplaceRayIntegrand_middle (c : ℕ) (d z : ℂ
     ((hasDerivAt_id d).const_cpow (Or.inl hw0)).const_mul
       (cexp (-z * (r * cexp (θ * I))) * (r * cexp (θ * I)) ^ c)
 
-/-- For every `c : ℕ` and `z ∈ slitPlane`, `d ↦ kummerLaplace c d z` is entire. -/
+/-- For every $`c : \mathbb{N}` and {lean}`z ∈ slitPlane`, {lean}`fun d ↦ kummerLaplace c d z` is
+entire. -/
 theorem differentiable_kummerLaplace_middle (c : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     Differentiable ℂ fun d => kummerLaplace c d z := by
   intro d₀
@@ -615,8 +632,8 @@ private theorem kummerLaplaceRayIntegrand_sub_sub_one (c : ℕ) (d z : ℂ) {θ 
   rw [hpow, pow_succ]
   ring
 
-/-- **Contiguous difference relation**:
-`K(c, d; z) - K(c, d - 1; z) = K(c + 1, d - 1; z)` on `slitPlane`. -/
+/-- *Contiguous difference relation*:
+$`K(c, d; z) - K(c, d - 1; z) = K(c + 1, d - 1; z)` on {name}`slitPlane`. -/
 theorem kummerLaplace_sub_kummerLaplace_sub_one (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     kummerLaplace c d z - kummerLaplace c (d - 1) z = kummerLaplace (c + 1) (d - 1) z := by
   rw [kummerLaplace_eq_canonical_ray, kummerLaplace_eq_canonical_ray,
@@ -664,8 +681,8 @@ private theorem hasDerivAt_kummerLaplaceRayIntegrand_zero (d z : ℂ) {θ r : �
   refine (hd1.fun_mul hd2).congr_deriv ?_
   ring
 
-/-- **Integration by parts at `c = 0`**:
-`z * K(0, d; z) = 1 + d * K(0, d - 1; z)` on `slitPlane`. -/
+/-- *Integration by parts at $`c = 0`*:
+$`z \cdot K(0, d; z) = 1 + d \cdot K(0, d - 1; z)` on {name}`slitPlane`. -/
 theorem mul_kummerLaplace_zero (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     z * kummerLaplace 0 d z = 1 + d * kummerLaplace 0 (d - 1) z := by
   set θ₀ : ℝ := -(z.arg / 2)
@@ -684,8 +701,9 @@ theorem mul_kummerLaplace_zero (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
   rw [kummerLaplace_eq_canonical_ray, kummerLaplace_eq_canonical_ray]
   linear_combination -hftc
 
-/-- **Integration by parts at `c + 1`**:
-`z * K(c + 1, d; z) = (c + 1) * K(c, d; z) + d * K(c + 1, d - 1; z)` on `slitPlane`. -/
+/-- *Integration by parts at $`c + 1`*:
+$`z \cdot K(c + 1, d; z) = (c + 1) \cdot K(c, d; z) + d \cdot K(c + 1, d - 1; z)` on
+{name}`slitPlane`. -/
 theorem mul_kummerLaplace_add_one (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slitPlane) :
     z * kummerLaplace (c + 1) d z =
       ((c : ℂ) + 1) * kummerLaplace c d z + d * kummerLaplace (c + 1) (d - 1) z := by
@@ -708,8 +726,8 @@ theorem mul_kummerLaplace_add_one (c : ℕ) (d : ℂ) {z : ℂ} (hz : z ∈ slit
     push_cast
     linear_combination ih1 - ih0 - z * hdiff1 + ((c : ℂ) + 1) * hdiff_c + d * hdiff0
 
-/-- At `d = 0`, `kummerLaplace c 0 z` reduces to the elementary Laplace moment `c! * z⁻¹ ^ (c + 1)`
-on `slitPlane`. -/
+/-- At $`d = 0`, {lean}`kummerLaplace c 0 z` reduces to the elementary Laplace moment
+$`c! \cdot {z^{-1}}^{c + 1}` on {name}`slitPlane`. -/
 @[simp, grind =]
 theorem kummerLaplace_zero_middle (c : ℕ) {z : ℂ} (hz : z ∈ slitPlane) :
     kummerLaplace c 0 z = (c ! : ℂ) * z⁻¹ ^ (c + 1) := by

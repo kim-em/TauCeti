@@ -10,38 +10,42 @@ public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer's integral for the regularized confluent hypergeometric function
 
-Write `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z = ∑ (a)ₙ zⁿ / (n! Γ(b + n))` for Olver's
-regularized Kummer function. When `0 < re a < re b`, it has the integral representation
-(DLMF 13.4.1)
+Write $`\mathbf{M}(a, b, z) = \sum_n (a)_n z^n / (n!\, \Gamma(b + n))`, given by
+{name}`Complex.regularizedHGFun` applied to $`\{a\}`, $`\{b\}` and $`z`, for Olver's regularized
+Kummer function. When $`0 < \operatorname{re} a < \operatorname{re} b`, it has the integral
+representation (DLMF 13.4.1)
 
-`Γ(a) Γ(b - a) 𝐌(a, b, z) = ∫₀¹ t ^ (a - 1) (1 - t) ^ (b - a - 1) e^{z t} dt`
+$`\Gamma(a) \Gamma(b - a) \mathbf{M}(a, b, z) = \int_0^1 t^{a - 1} (1 - t)^{b - a - 1} e^{z t} \, dt`
 
-for every complex `z`, with principal powers of the positive reals `t` and `1 - t`. Expanding
-`e^{z t}` in its power series and integrating term by term against the Beta weight turns the
-`n`-th term into `zⁿ / n!` times the Beta integral `B(a + n, b - a)`, which is the `n`-th term of
-`Γ(a) Γ(b - a) 𝐌(a, b, z)`. The interchange is the termwise Beta integration
-`Complex.hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow` shared with Euler's integral for the
+for every complex $`z`, with principal powers of the positive reals $`t` and $`1 - t`. Expanding
+$`e^{z t}` in its power series and integrating term by term against the Beta weight turns the
+$`n`-th term into $`z^n / n!` times the Beta integral $`B(a + n, b - a)`, which is the $`n`-th term
+of $`\Gamma(a) \Gamma(b - a) \mathbf{M}(a, b, z)`. The interchange is the termwise Beta integration
+{name}`Complex.hasSum_inv_Gamma_mul_integral_of_hasSum_mul_pow` shared with Euler's integral for the
 Gauss function. Combined with Kummer's transformation
-`Complex.regularizedHGFun_singleton_eq_exp_mul`, it gives the reflected form with weight `e^{-z t}`,
-which is the substitution `t ↦ 1 - t` in the integral.
+{name}`Complex.regularizedHGFun_singleton_eq_exp_mul`, it gives the reflected form with weight
+$`e^{-z t}`, which is the substitution $`t \mapsto 1 - t` in the integral.
 
 This is the confluent limit of Euler's integral for the Gauss function,
-`Complex.regularizedGaussHGFun_eq_eulerIntegral`, and the integral representation behind the
-Whittaker function `M_{κ,μ}`.
+{name}`Complex.regularizedGaussHGFun_eq_eulerIntegral`, and the integral representation behind the
+Whittaker function $`M_{\kappa,\mu}`.
 
 ## Main results
 
-* `Complex.regularizedHGFun_singleton_eq_integral` — Kummer's integral (DLMF 13.4.1).
-* `Complex.regularizedHGFun_singleton_eq_exp_mul_integral` — its reflected form
-  `𝐌(a, b, z) = (Γ(a) Γ(b - a))⁻¹ e^z ∫₀¹ t ^ (b - a - 1) (1 - t) ^ (a - 1) e^{-z t} dt`.
+* {forward}`Complex.regularizedHGFun_singleton_eq_integral` — Kummer's integral (DLMF 13.4.1).
+* {forward}`Complex.regularizedHGFun_singleton_eq_exp_mul_integral` — its reflected form
+  $`\mathbf{M}(a, b, z) = (\Gamma(a) \Gamma(b - a))^{-1} e^z \int_0^1 t^{b - a - 1} (1 - t)^{a - 1} e^{-z t} \, dt`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§13.4](https://dlmf.nist.gov/13.4),
+* _NIST Digital Library of Mathematical Functions_, [§13.4](https://dlmf.nist.gov/13.4),
   equation 13.4.1.
 -/
 
@@ -54,10 +58,10 @@ open scoped Nat
 
 namespace Complex
 
-/-- **Kummer's integral** (DLMF 13.4.1): when `0 < re a < re b`, the regularized Kummer function
-is the normalized Beta-weighted Laplace-type integral
-`𝐌(a, b, z) = (Γ(a) Γ(b - a))⁻¹ ∫₀¹ t ^ (a - 1) (1 - t) ^ (b - a - 1) e^{z t} dt`, for every
-`z : ℂ`. -/
+/-- *Kummer's integral* (DLMF 13.4.1): when $`0 < \operatorname{re} a < \operatorname{re} b`, the
+regularized Kummer function is the normalized Beta-weighted Laplace-type integral
+$`\mathbf{M}(a, b, z) = (\Gamma(a) \Gamma(b - a))^{-1} \int_0^1 t^{a - 1} (1 - t)^{b - a - 1} e^{z t} \, dt`,
+for every $`z : \mathbb{C}`. -/
 theorem regularizedHGFun_singleton_eq_integral {a b : ℂ} (ha : 0 < a.re) (hab : a.re < b.re)
     (z : ℂ) :
     regularizedHGFun {a} {b} z = (Gamma a * Gamma (b - a))⁻¹ *
@@ -75,9 +79,10 @@ theorem regularizedHGFun_singleton_eq_integral {a b : ℂ} (ha : 0 < a.re) (hab 
   rw [regularizedHGFunCoeff_singleton]
   ring
 
-/-- **Kummer's integral, reflected** (DLMF 13.4.1 after `t ↦ 1 - t`): when `0 < re a < re b`,
-`𝐌(a, b, z) = (Γ(a) Γ(b - a))⁻¹ e^z ∫₀¹ t ^ (b - a - 1) (1 - t) ^ (a - 1) e^{-z t} dt`, for every
-`z : ℂ`. -/
+/-- *Kummer's integral, reflected* (DLMF 13.4.1 after $`t \mapsto 1 - t`): when
+$`0 < \operatorname{re} a < \operatorname{re} b`,
+$`\mathbf{M}(a, b, z) = (\Gamma(a) \Gamma(b - a))^{-1} e^z \int_0^1 t^{b - a - 1} (1 - t)^{a - 1} e^{-z t} \, dt`,
+for every $`z : \mathbb{C}`. -/
 theorem regularizedHGFun_singleton_eq_exp_mul_integral {a b : ℂ} (ha : 0 < a.re)
     (hab : a.re < b.re) (z : ℂ) :
     regularizedHGFun {a} {b} z = (Gamma a * Gamma (b - a))⁻¹ * exp z *

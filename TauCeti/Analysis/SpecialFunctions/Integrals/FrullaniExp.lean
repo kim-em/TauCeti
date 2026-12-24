@@ -8,21 +8,25 @@ module
 public import Mathlib.Analysis.SpecialFunctions.FrullaniIntegral
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.MeasureTheory.Integral.ExpDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frullani's integral for the exponential
 
-For `a, b > 0`, the integrand `s⁻¹ (exp (-a s) - exp (-b s))` is integrable on `(0, ∞)`, being
-bounded by `|b - a| exp (-min a b · s)`, and Mathlib's `Frullani.integral_Ioi_eq` evaluates its
-integral as `log (b / a)`. The integrand has constant sign, so its absolute integral is
-`|log (b / a)|`.
+For $`a, b > 0`, the integrand $`s^{-1}(\exp(-a(s)) - \exp(-b(s)))` is integrable on $`(0, \infty)`,
+being bounded by $`|b - a| \exp (-\min a b \cdot s)`, and Mathlib's {name}`Frullani.integral_Ioi_eq`
+evaluates its integral as $`\log (b / a)`. The integrand has constant sign, so its absolute integral
+is $`|\log (b / a)|`.
 
 ## Main results
 
-* `Real.integrableOn_inv_mul_exp_neg_mul_sub`: integrability of the Frullani integrand.
-* `Real.integral_Ioi_inv_mul_exp_neg_mul_sub`: Frullani's integral
-  `∫₀^∞ s⁻¹ (exp (-a s) - exp (-b s)) ds = log (b / a)`.
-* `Real.integral_Ioi_abs_inv_mul_exp_neg_mul_sub`: the absolute integral is `|log (b / a)|`.
+* {forward}`Real.integrableOn_inv_mul_exp_neg_mul_sub`: integrability of the Frullani integrand.
+* {forward}`Real.integral_Ioi_inv_mul_exp_neg_mul_sub`: Frullani's integral
+  $`\int_0^\infty s^{-1} (\exp(-a s) - \exp(-b s)) \, ds = \log(b / a)`.
+* {forward}`Real.integral_Ioi_abs_inv_mul_exp_neg_mul_sub`: the absolute integral is
+  $`|\log (b / a)|`.
 -/
 
 public section
@@ -31,8 +35,8 @@ open Filter MeasureTheory Set
 
 namespace Real
 
-/-- The Frullani integrand of the exponential is integrable on `(0, ∞)`: it is bounded by
-`|b - a| exp (-min a b · s)`. -/
+/-- The Frullani integrand of the exponential is integrable on $`(0, \infty)`: it is bounded by
+$`|b - a| \exp (-\min a b \cdot s)`. -/
 theorem integrableOn_inv_mul_exp_neg_mul_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     IntegrableOn (fun s ↦ s⁻¹ * (exp (-(a * s)) - exp (-(b * s)))) (Ioi 0) := by
   wlog hab : a ≤ b generalizing a b
@@ -54,8 +58,8 @@ theorem integrableOn_inv_mul_exp_neg_mul_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < 
       inv_mul_le_iff₀ hs]
     exact h₂
 
-/-- **Frullani's integral** for the exponential:
-`∫₀^∞ s⁻¹ (exp (-a s) - exp (-b s)) ds = log (b / a)` for `a, b > 0`. -/
+/-- *Frullani's integral* for the exponential:
+$`\int_0^\infty s^{-1} (\exp(-a s) - \exp(-b s)) \, ds = \log(b / a)` for $`a, b > 0`. -/
 theorem integral_Ioi_inv_mul_exp_neg_mul_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∫ s in Ioi 0, s⁻¹ * (exp (-(a * s)) - exp (-(b * s))) = log (b / a) := by
   have hc : Continuous fun x : ℝ ↦ exp (-x) := by fun_prop
@@ -66,7 +70,7 @@ theorem integral_Ioi_inv_mul_exp_neg_mul_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < 
   simpa only [smul_eq_mul, sub_zero, mul_one] using h
 
 /-- The Frullani integrand of the exponential has constant sign, so its absolute integral is the
-absolute value `|log (b / a)|` of its integral. -/
+absolute value {lean}`|log (b / a)|` of its integral. -/
 theorem integral_Ioi_abs_inv_mul_exp_neg_mul_sub {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     ∫ s in Ioi 0, |s⁻¹ * (exp (-(a * s)) - exp (-(b * s)))| = |log (b / a)| := by
   rcases le_total a b with hab | hab

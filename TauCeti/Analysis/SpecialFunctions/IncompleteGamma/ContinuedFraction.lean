@@ -10,59 +10,69 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Lower
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Contiguous.Basic
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Limit
 import TauCeti.Analysis.Asymptotics.Sum.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continued fraction of Tricomi's incomplete Gamma function
 
-For every complex parameter `a ∉ {-1, -2, …}` (that is, `∀ k : ℕ, a + 1 ≠ -k`) and every `z : ℂ`,
-the continued fraction DLMF 8.9.1 with head `0`, partial denominators `b₁ = 1`,
-`bₙ = a + n - 1` (`n ≥ 2`), and partial numerators `a₁ = 1`, `a₂ = -z`,
-`a_{2k} = -(a + k - 1) z` (`k ≥ 2`), `a_{2k + 1} = k z` (`k ≥ 1`) converges to
-`Γ(a + 1) e^z γ*(a, z)`.
+For every complex parameter $`a \notin \{-1, -2, \ldots\}` (that is,
+$`\forall k \in \mathbb{N},\ a + 1 \ne -k`) and every $`z : \mathbb{C}`, the continued fraction DLMF
+8.9.1 with head $`0`, partial denominators $`b_1 = 1`, $`b_n = a + n - 1` ($`n \ge 2`), and partial
+numerators $`a_1 = 1`, $`a_2 = -z`, $`a_{2k} = -(a + k - 1) z` ($`k \ge 2`), $`a_{2k + 1} = k z`
+($`k \ge 1`) converges to $`\Gamma(a + 1) e^z \gamma^*(a, z)`.
 
 Following Gautschi (1967), the file introduces the explicit Kummer sequence
-`f(n) = tricomiContFractSol a z n` solving the three-term recurrence
-`y(n + 1) = bₙ y(n) + aₙ y(n - 1)` (`n ≥ 1`), normalized by `f(0) = 1` and expressed through
-Mathlib's regularized Kummer function `𝐌(⌈n / 2⌉, a + n, z) = regularizedHGFun {⌈n / 2⌉} {a + n} z`
-so that `-f(1) = Γ(a + 1) 𝐌(1, a + 1, z) = Γ(a + 1) e^z γ*(a, z)`. At `z = 0`, all partial
-numerators from `a₂` onward vanish and every convergent from index `1` onward equals
-`1 = Γ(a + 1) γ*(a, 0)`. For `z ≠ 0`, `f` has the large-index asymptotic
-`Γ(a + m) f(m) / ((-1)^m (a₁ ⋯ aₘ) Γ(a + 1)) → e^{z / 2}`, so `f` is eventually nonzero and its
-reduction-of-order partial sums `∑_{m = N}^{n - 1} (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))` diverge in
-norm, giving eventual nonvanishing of the continuant denominators and convergence of the
-continued fraction via `TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum`.
+$`f(n) = \operatorname{tricomiContFractSol}(a, z, n)` solving the three-term recurrence
+$`y(n + 1) = b_n y(n) + a_n y(n - 1)` ($`n \ge 1`), normalized by $`f(0) = 1` and expressed through
+Mathlib's regularized Kummer function
+$`\mathbf{M}(\lceil n / 2\rceil, a + n, z) = \operatorname{regularizedHGFun}(\{\lceil n / 2\rceil\}, \{a + n\}, z)`
+so that $`-f(1) = \Gamma(a + 1) \mathbf{M}(1, a + 1, z) = \Gamma(a + 1) e^z \gamma^*(a, z)`. At
+$`z = 0`, all partial numerators from $`a_2` onward vanish and every convergent from index $`1`
+onward equals $`1 = \Gamma(a + 1) \gamma^*(a, 0)`. For $`z \ne 0`, $`f` has the large-index
+asymptotic $`\Gamma(a + m) f(m) / ((-1)^m (a_1 \cdots a_m) \Gamma(a + 1)) \to e^{z / 2}`, so $`f` is
+eventually nonzero and its reduction-of-order partial sums
+$`\sum_{m = N}^{n - 1} (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))` diverge in norm, giving eventual
+nonvanishing of the continuant denominators and convergence of the continued fraction via
+{name}`TauCeti.tendsto_convs_contFrac_of_tendsto_norm_sum`.
 
 ## Main definitions
 
-* `Complex.tricomiContFractNum a z` — the 1-indexed partial numerators of DLMF 8.9.1.
-* `Complex.tricomiContFractDen a` — the 1-indexed partial denominators of DLMF 8.9.1.
-* `Complex.tricomiContFract a z` — the `GenContFract ℂ` of DLMF 8.9.1, defined through
-  `TauCeti.contFrac`.
-* `Complex.tricomiContFractSol a z` — the explicit Kummer solution of the recurrence with
-  `f(0) = 1`.
+* {forward_lean}`Complex.tricomiContFractNum a z` — the 1-indexed partial numerators of DLMF 8.9.1.
+* {forward_lean}`Complex.tricomiContFractDen a` — the 1-indexed partial denominators of DLMF 8.9.1.
+* {forward_lean}`Complex.tricomiContFract a z` — the {lean}`GenContFract ℂ` of DLMF 8.9.1, defined
+  through {name}`TauCeti.contFrac`.
+* {forward_lean}`Complex.tricomiContFractSol a z` — the explicit Kummer solution of the recurrence
+  with $`f(0) = 1`.
 
 ## Main results
 
-* `Complex.tricomiContFract_zero_right_convs` — at `z = 0`, the convergents equal `1` for every
-  `n ≥ 1` when `a + 1 ∉ -ℕ`.
-* `Complex.tricomiContFractSol_recurrence` — `tricomiContFractSol a z` satisfies the three-term
-  recurrence `f(n + 1) = bₙ f(n) + aₙ f(n - 1)` for `n ≥ 1` when `a + 1 ∉ -ℕ`.
-* `Complex.tendsto_Gamma_mul_tricomiContFractSol_div` — Gautschi's large-index asymptotic
-  `Γ(a + m) f(m) / ((-1)^m (a₁ ⋯ aₘ) Γ(a + 1)) → e^{z / 2}` for `a + 1 ∉ -ℕ` and `z ≠ 0`.
-* `Complex.eventually_tricomiContFractSol_ne_zero` — `tricomiContFractSol a z n ≠ 0` eventually
-  when `a + 1 ∉ -ℕ` and `z ≠ 0`.
-* `Complex.tendsto_norm_sum_tricomiContFractSol_atTop` — the reduction-of-order partial sums of
-  `tricomiContFractSol a z` tend to infinity in norm when `a + 1 ∉ -ℕ` and `z ≠ 0`.
-* `Complex.tendsto_convs_tricomiContFract` — DLMF 8.9.1: for `a + 1 ∉ -ℕ` and every `z : ℂ`,
-  `(tricomiContFract a z).dens n` is eventually nonzero and `(tricomiContFract a z).convs`
-  converges to `Γ(a + 1) e^z γ*(a, z)`.
-* `Complex.tendsto_convs_tricomiContFract_lowerIncompleteGamma` — the `γ(a, z)` form of DLMF 8.9.1
-  for `a ∉ -ℕ` and `z ≠ 0`, with limit `a z^{-a} e^z γ(a, z)`.
+* {forward}`Complex.tricomiContFract_zero_right_convs` — at $`z = 0`, the convergents equal $`1` for
+  every $`n \ge 1` when $`a + 1 \notin -\mathbb{N}`.
+* {forward}`Complex.tricomiContFractSol_recurrence` —
+  {forward_lean (ns := Complex)}`tricomiContFractSol a z` satisfies the three-term recurrence
+  $`f(n + 1) = b_n f(n) + a_n f(n - 1)` for $`n \ge 1` when $`a + 1 \notin -\mathbb{N}`.
+* {forward}`Complex.tendsto_Gamma_mul_tricomiContFractSol_div` — Gautschi's large-index asymptotic
+  $`\Gamma(a + m) f(m) / ((-1)^m (a_1 \cdots a_m) \Gamma(a + 1)) \to e^{z / 2}` for
+  $`a + 1 \notin -\mathbb{N}` and $`z \ne 0`.
+* {forward}`Complex.eventually_tricomiContFractSol_ne_zero` —
+  {forward_lean (ns := Complex)}`tricomiContFractSol a z n ≠ 0` eventually when
+  $`a + 1 \notin -\mathbb{N}` and $`z \ne 0`.
+* {forward}`Complex.tendsto_norm_sum_tricomiContFractSol_atTop` — the reduction-of-order partial
+  sums of {forward_lean (ns := Complex)}`tricomiContFractSol a z` tend to infinity in norm when
+  $`a + 1 \notin -\mathbb{N}` and $`z \ne 0`.
+* {forward}`Complex.tendsto_convs_tricomiContFract` — DLMF 8.9.1: for $`a + 1 \notin -\mathbb{N}`
+  and every $`z : \mathbb{C}`, {forward_lean (ns := Complex)}`(tricomiContFract a z).dens n` is
+  eventually nonzero and {forward_lean (ns := Complex)}`(tricomiContFract a z).convs` converges to
+  $`\Gamma(a + 1) e^z \gamma^*(a, z)`.
+* {forward}`Complex.tendsto_convs_tricomiContFract_lowerIncompleteGamma` — the $`\gamma(a, z)` form
+  of DLMF 8.9.1 for $`a \notin -\mathbb{N}` and $`z \ne 0`, with limit $`a z^{-a} e^z \gamma(a, z)`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.9](https://dlmf.nist.gov/8.9).
-* W. Gautschi, *Computational aspects of three-term recurrence relations*, SIAM Rev. 9 (1967),
+* _NIST Digital Library of Mathematical Functions_, [§8.9](https://dlmf.nist.gov/8.9).
+* W. Gautschi, _Computational aspects of three-term recurrence relations_, SIAM Rev. 9 (1967),
   24–82, §1 and §5.
 -/
 
@@ -77,9 +87,9 @@ namespace Complex
 
 /-! ### Partial numerators, partial denominators, and the continued fraction -/
 
-/-- The 1-indexed partial numerators `aₙ` of the continued fraction DLMF 8.9.1 for Tricomi's
-incomplete Gamma function: `a₁ = 1`, `a₂ = -z`, `a_{2k} = -(a + k - 1) z` for `k ≥ 2`, and
-`a_{2k + 1} = k z` for `k ≥ 1` (with `a₀ = 0`). -/
+/-- The 1-indexed partial numerators $`a_n` of the continued fraction DLMF 8.9.1 for Tricomi's
+incomplete Gamma function: $`a_1 = 1`, $`a_2 = -z`, $`a_{2k} = -(a + k - 1) z` for $`k \ge 2`, and
+$`a_{2k + 1} = k z` for $`k \ge 1` (with $`a_0 = 0`). -/
 def tricomiContFractNum (a z : ℂ) : ℕ → ℂ
   | 0 => 0
   | 1 => 1
@@ -88,25 +98,27 @@ def tricomiContFractNum (a z : ℂ) : ℕ → ℂ
     if Even (n + 3) then -(a + (((n + 3) / 2 : ℕ) : ℂ) - 1) * z
     else (((n + 3) / 2 : ℕ) : ℂ) * z
 
-/-- At index `0`, the 1-indexed sequence `tricomiContFractNum` takes the padding value `0`. -/
+/-- At index $`0`, the 1-indexed sequence {name}`tricomiContFractNum` takes the padding value $`0`.
+-/
 @[simp]
 theorem tricomiContFractNum_zero (a z : ℂ) : tricomiContFractNum a z 0 = 0 := (rfl)
 
-/-- The first partial numerator `a₁` of DLMF 8.9.1 is `1`. -/
+/-- The first partial numerator $`a_1` of DLMF 8.9.1 is $`1`. -/
 @[simp]
 theorem tricomiContFractNum_one (a z : ℂ) : tricomiContFractNum a z 1 = 1 := (rfl)
 
-/-- The second partial numerator `a₂` of DLMF 8.9.1 is `-z`. -/
+/-- The second partial numerator $`a_2` of DLMF 8.9.1 is $`-z`. -/
 @[simp]
 theorem tricomiContFractNum_two (a z : ℂ) : tricomiContFractNum a z 2 = -z := (rfl)
 
-/-- Unfolding `tricomiContFractNum` at `n + 3`. -/
+/-- Unfolding {name}`tricomiContFractNum` at $`n + 3`. -/
 theorem tricomiContFractNum_add_three (a z : ℂ) (n : ℕ) :
     tricomiContFractNum a z (n + 3) =
       if Even (n + 3) then -(a + (((n + 3) / 2 : ℕ) : ℂ) - 1) * z
       else (((n + 3) / 2 : ℕ) : ℂ) * z := (rfl)
 
-/-- For `k ≥ 2`, the even partial numerator `a_{2k}` of DLMF 8.9.1 is `-(a + k - 1) z`. -/
+/-- For $`k \ge 2`, the even partial numerator $`a_{2k}` of DLMF 8.9.1 is {lean}`-(a + k - 1) * z`.
+-/
 theorem tricomiContFractNum_two_mul (a z : ℂ) {k : ℕ} (hk : 2 ≤ k) :
     tricomiContFractNum a z (2 * k) = -(a + k - 1) * z := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
@@ -116,7 +128,7 @@ theorem tricomiContFractNum_two_mul (a z : ℂ) {k : ℕ} (hk : 2 ≤ k) :
   rw [heq, tricomiContFractNum]
   simp [heven, hdiv]
 
-/-- For `k ≥ 1`, the odd partial numerator `a_{2k + 1}` of DLMF 8.9.1 is `k z`. -/
+/-- For $`k \ge 1`, the odd partial numerator $`a_{2k + 1}` of DLMF 8.9.1 is {lean}`k * z`. -/
 theorem tricomiContFractNum_two_mul_add_one (a z : ℂ) {k : ℕ} (hk : 1 ≤ k) :
     tricomiContFractNum a z (2 * k + 1) = k * z := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hk
@@ -128,7 +140,7 @@ theorem tricomiContFractNum_two_mul_add_one (a z : ℂ) {k : ℕ} (hk : 1 ≤ k)
   rw [heq, tricomiContFractNum]
   simp [hodd, hdiv]
 
-/-- At `z = 0`, every partial numerator of DLMF 8.9.1 from index `2` onward vanishes. -/
+/-- At $`z = 0`, every partial numerator of DLMF 8.9.1 from index $`2` onward vanishes. -/
 theorem tricomiContFractNum_zero_right (a : ℂ) {n : ℕ} (hn : 2 ≤ n) :
     tricomiContFractNum a 0 n = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
@@ -139,8 +151,8 @@ theorem tricomiContFractNum_zero_right (a : ℂ) {n : ℕ} (hn : 2 ≤ n) :
     rw [heq, tricomiContFractNum]
     split_ifs <;> simp
 
-/-- When `a + 1 ∉ -ℕ` and `z ≠ 0`, every partial numerator `aₙ` (`n ≥ 1`) of DLMF 8.9.1 is
-nonzero. -/
+/-- When $`a + 1 \notin -\mathbb{N}` and $`z \ne 0`, every partial numerator $`a_n` ($`n \ge 1`) of
+DLMF 8.9.1 is nonzero. -/
 theorem tricomiContFractNum_ne_zero {a z : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) (hz : z ≠ 0)
     {n : ℕ} (hn : 1 ≤ n) : tricomiContFractNum a z n ≠ 0 := by
   rcases eq_or_lt_of_le hn with rfl | hn1
@@ -165,22 +177,24 @@ private theorem neg_one_pow_mul_prod_Icc_tricomiContFractNum_ne_zero {a z : ℂ}
     (-1 : ℂ) ^ m * (∏ j ∈ Icc 1 m, tricomiContFractNum a z j) ≠ 0 :=
   mul_ne_zero (pow_ne_zero _ (by norm_num)) (prod_Icc_tricomiContFractNum_ne_zero ha hz m)
 
-/-- The 1-indexed partial denominators `bₙ` of the continued fraction DLMF 8.9.1 for Tricomi's
-incomplete Gamma function: `b₁ = 1` and `bₙ = a + n - 1` for `n ≥ 2` (with `b₀ = 0`). -/
+/-- The 1-indexed partial denominators $`b_n` of the continued fraction DLMF 8.9.1 for Tricomi's
+incomplete Gamma function: $`b_1 = 1` and $`b_n = a + n - 1` for $`n \ge 2` (with $`b_0 = 0`). -/
 def tricomiContFractDen (a : ℂ) : ℕ → ℂ
   | 0 => 0
   | 1 => 1
   | n + 2 => a + (n + 2 : ℕ) - 1
 
-/-- At index `0`, the 1-indexed sequence `tricomiContFractDen` takes the padding value `0`. -/
+/-- At index $`0`, the 1-indexed sequence {name}`tricomiContFractDen` takes the padding value $`0`.
+-/
 @[simp]
 theorem tricomiContFractDen_zero (a : ℂ) : tricomiContFractDen a 0 = 0 := (rfl)
 
-/-- The first partial denominator `b₁` of DLMF 8.9.1 is `1`. -/
+/-- The first partial denominator $`b_1` of DLMF 8.9.1 is $`1`. -/
 @[simp]
 theorem tricomiContFractDen_one (a : ℂ) : tricomiContFractDen a 1 = 1 := (rfl)
 
-/-- For every `n : ℕ`, the partial denominator `b_{n + 2}` of DLMF 8.9.1 is `a + n + 1`. -/
+/-- For every $`n : \mathbb{N}`, the partial denominator $`b_{n + 2}` of DLMF 8.9.1 is $`a + n + 1`.
+-/
 @[simp]
 theorem tricomiContFractDen_add_two (a : ℂ) (n : ℕ) :
     tricomiContFractDen a (n + 2) = a + n + 1 := by
@@ -188,7 +202,7 @@ theorem tricomiContFractDen_add_two (a : ℂ) (n : ℕ) :
   push_cast
   ring
 
-/-- For `n ≥ 2`, the partial denominator `bₙ` of DLMF 8.9.1 is `a + n - 1`. -/
+/-- For $`n \ge 2`, the partial denominator $`b_n` of DLMF 8.9.1 is $`a + n - 1`. -/
 theorem tricomiContFractDen_of_two_le (a : ℂ) {n : ℕ} (hn : 2 ≤ n) :
     tricomiContFractDen a n = a + n - 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
@@ -196,38 +210,41 @@ theorem tricomiContFractDen_of_two_le (a : ℂ) {n : ℕ} (hn : 2 ≤ n) :
   push_cast
   ring
 
-/-- The generalized continued fraction of DLMF 8.9.1 for `Γ(a + 1) e^z γ*(a, z)`, with head `0`,
-partial numerators `tricomiContFractNum a z`, and partial denominators `tricomiContFractDen a`. -/
+/-- The generalized continued fraction of DLMF 8.9.1 for $`\Gamma(a + 1) e^z \gamma^*(a, z)`, with
+head $`0`, partial numerators {lean}`tricomiContFractNum a z`, and partial denominators
+{lean}`tricomiContFractDen a`. -/
 def tricomiContFract (a z : ℂ) : GenContFract ℂ :=
   TauCeti.contFrac (tricomiContFractNum a z) (tricomiContFractDen a)
 
-/-- Unfolding `tricomiContFract` to `TauCeti.contFrac`. -/
+/-- Unfolding {name}`tricomiContFract` to {name}`TauCeti.contFrac`. -/
 theorem tricomiContFract_def (a z : ℂ) :
     tricomiContFract a z =
       TauCeti.contFrac (tricomiContFractNum a z) (tricomiContFractDen a) := (rfl)
 
-/-- The head term of `tricomiContFract a z` is `0`. -/
+/-- The head term of {lean}`tricomiContFract a z` is $`0`. -/
 @[simp]
 theorem tricomiContFract_h (a z : ℂ) : (tricomiContFract a z).h = 0 :=
   TauCeti.contFrac_h _ _
 
-/-- The `n`-th 0-indexed pair of `tricomiContFract a z` consists of `a_{n + 1}` and `b_{n + 1}`. -/
+/-- The {lean}`n`-th 0-indexed pair of {lean}`tricomiContFract a z` consists of $`a_{n + 1}` and
+$`b_{n + 1}`. -/
 @[simp]
 theorem tricomiContFract_s_get? (a z : ℂ) (n : ℕ) :
     (tricomiContFract a z).s.get? n =
       some ⟨tricomiContFractNum a z (n + 1), tricomiContFractDen a (n + 1)⟩ :=
   TauCeti.contFrac_s_get? _ _ n
 
-/-- The infinite continued fraction `tricomiContFract a z` never terminates in `Stream'.Seq`. -/
+/-- The infinite continued fraction {lean}`tricomiContFract a z` never terminates in
+{name}`Stream'.Seq`. -/
 @[simp]
 theorem not_terminatedAt_tricomiContFract (a z : ℂ) (n : ℕ) :
     ¬(tricomiContFract a z).TerminatedAt n :=
   TauCeti.not_terminatedAt_contFrac _ _ n
 
-/-! ### Exact evaluation at `z = 0` -/
+/-! ### Exact evaluation at $`z = 0` -/
 
-/-- At `z = 0`, the `n`-th continuant pair (`n ≥ 1`) of `tricomiContFract a 0` has both entries
-equal to the rising factorial `(a + 1)_{n - 1}`. -/
+/-- At $`z = 0`, the {lean}`n`-th continuant pair ($`n \ge 1`) of {lean}`tricomiContFract a 0` has
+both entries equal to the rising factorial $`(a + 1)_{n - 1}`. -/
 theorem tricomiContFract_zero_right_conts (a : ℂ) {n : ℕ} (hn : 1 ≤ n) :
     (tricomiContFract a 0).conts n =
       ⟨(ascPochhammer ℂ (n - 1)).eval (a + 1), (ascPochhammer ℂ (n - 1)).eval (a + 1)⟩ := by
@@ -251,19 +268,20 @@ theorem tricomiContFract_zero_right_conts (a : ℂ) {n : ℕ} (hn : 1 ≤ n) :
       ascPochhammer_succ_eval (n := k + 1)]
     congr 1 <;> (push_cast; ring)
 
-/-- At `z = 0`, the `n`-th continuant numerator (`n ≥ 1`) of `tricomiContFract a 0` is the rising
-factorial `(a + 1)_{n - 1}`. -/
+/-- At $`z = 0`, the {lean}`n`-th continuant numerator ($`n \ge 1`) of {lean}`tricomiContFract a 0`
+is the rising factorial $`(a + 1)_{n - 1}`. -/
 theorem tricomiContFract_zero_right_nums (a : ℂ) {n : ℕ} (hn : 1 ≤ n) :
     (tricomiContFract a 0).nums n = (ascPochhammer ℂ (n - 1)).eval (a + 1) := by
   rw [GenContFract.num_eq_conts_a, tricomiContFract_zero_right_conts a hn]
 
-/-- At `z = 0`, the `n`-th continuant denominator (`n ≥ 1`) of `tricomiContFract a 0` is the rising
-factorial `(a + 1)_{n - 1}`. -/
+/-- At $`z = 0`, the {lean}`n`-th continuant denominator ($`n \ge 1`) of
+{lean}`tricomiContFract a 0` is the rising factorial $`(a + 1)_{n - 1}`. -/
 theorem tricomiContFract_zero_right_dens (a : ℂ) {n : ℕ} (hn : 1 ≤ n) :
     (tricomiContFract a 0).dens n = (ascPochhammer ℂ (n - 1)).eval (a + 1) := by
   rw [GenContFract.den_eq_conts_b, tricomiContFract_zero_right_conts a hn]
 
-/-- When `a + 1 ∉ -ℕ`, every convergent denominator of `tricomiContFract a 0` is nonzero. -/
+/-- When $`a + 1 \notin -\mathbb{N}`, every convergent denominator of {lean}`tricomiContFract a 0`
+is nonzero. -/
 theorem tricomiContFract_zero_right_dens_ne_zero {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) (n : ℕ) :
     (tricomiContFract a 0).dens n ≠ 0 := by
   rcases n with _ | k
@@ -273,16 +291,16 @@ theorem tricomiContFract_zero_right_dens_ne_zero {a : ℂ} (ha : ∀ k : ℕ, a 
     rintro ⟨m, _, hm⟩
     exact ha m (by linear_combination hm)
 
-/-- At `z = 0`, every convergent of `tricomiContFract a 0` from index `1` onward equals `1` when
-`a + 1 ∉ -ℕ`. -/
+/-- At $`z = 0`, every convergent of {lean}`tricomiContFract a 0` from index $`1` onward equals $`1`
+when $`a + 1 \notin -\mathbb{N}`. -/
 theorem tricomiContFract_zero_right_convs {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) {n : ℕ} (hn : 1 ≤ n) :
     (tricomiContFract a 0).convs n = 1 := by
   have hd := tricomiContFract_zero_right_dens_ne_zero ha n
   rw [GenContFract.conv_eq_num_div_den, tricomiContFract_zero_right_nums a hn,
     ← tricomiContFract_zero_right_dens a hn, div_self hd]
 
-/-- At `z = 0` and `a + 1 ∉ -ℕ`, the `n`-th convergent (`n ≥ 1`) of `tricomiContFract a 0` equals
-`Γ(a + 1) γ*(a, 0)`. -/
+/-- At $`z = 0` and $`a + 1 \notin -\mathbb{N}`, the {lean}`n`-th convergent ($`n \ge 1`) of
+{lean}`tricomiContFract a 0` equals $`\Gamma(a + 1) \gamma^*(a, 0)`. -/
 theorem tricomiContFract_zero_right_convs_eq_Gamma_mul {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) {n : ℕ}
     (hn : 1 ≤ n) :
     (tricomiContFract a 0).convs n = Gamma (a + 1) * tricomiIncompleteGamma a 0 := by
@@ -291,10 +309,10 @@ theorem tricomiContFract_zero_right_convs_eq_Gamma_mul {a : ℂ} (ha : ∀ k : �
 
 /-! ### The explicit Kummer solution and its three-term recurrence -/
 
-/-- The explicit Kummer sequence solving the three-term recurrence of `tricomiContFract a z`:
-`f(0) = 1`, and for `n ≥ 1`,
-`f(n) = (-1)^{⌈n / 2⌉} Γ(a + 1) z^{n - 1} dₙ 𝐌(⌈n / 2⌉, a + n, z)`
-with `d₁ = 1`, `d_{2k} = (a + 1)_{k - 1} (k - 1)!`, and `d_{2k + 1} = (a + 1)_{k - 1} k!`. -/
+/-- The explicit Kummer sequence solving the three-term recurrence of {lean}`tricomiContFract a z`:
+$`f(0) = 1`, and for $`n \ge 1`,
+$`f(n) = (-1)^{\lceil n / 2\rceil} \Gamma(a + 1) z^{n - 1} d_n \mathbf{M}(\lceil n / 2\rceil, a + n, z)`
+with $`d_1 = 1`, $`d_{2k} = (a + 1)_{k - 1} (k - 1)!`, and $`d_{2k + 1} = (a + 1)_{k - 1} k!`. -/
 def tricomiContFractSol (a z : ℂ) : ℕ → ℂ
   | 0 => 1
   | n + 1 =>
@@ -302,24 +320,25 @@ def tricomiContFractSol (a z : ℂ) : ℕ → ℂ
       ((ascPochhammer ℂ ((n - 1) / 2)).eval (a + 1) * ((n / 2)! : ℂ)) *
       regularizedHGFun {(((n + 2) / 2 : ℕ) : ℂ)} {a + (n + 1 : ℕ)} z
 
-/-- Normalization of `tricomiContFractSol` at `0`: `f(0) = 1`. -/
+/-- Normalization of {name}`tricomiContFractSol` at $`0`: $`f(0) = 1`. -/
 @[simp]
 theorem tricomiContFractSol_zero (a z : ℂ) : tricomiContFractSol a z 0 = 1 := (rfl)
 
-/-- Unfolding `tricomiContFractSol` at `n + 1` in terms of `regularizedHGFun`. -/
+/-- Unfolding {name}`tricomiContFractSol` at $`n + 1` in terms of {name}`regularizedHGFun`. -/
 theorem tricomiContFractSol_succ (a z : ℂ) (n : ℕ) :
     tricomiContFractSol a z (n + 1) =
       (-1 : ℂ) ^ ((n + 2) / 2) * Gamma (a + 1) * z ^ n *
         ((ascPochhammer ℂ ((n - 1) / 2)).eval (a + 1) * ((n / 2)! : ℂ)) *
         regularizedHGFun {(((n + 2) / 2 : ℕ) : ℂ)} {a + (n + 1 : ℕ)} z := (rfl)
 
-/-- Value of `tricomiContFractSol` at `1`: `f(1) = -Γ(a + 1) 𝐌(1, a + 1, z)`. -/
+/-- Value of {name}`tricomiContFractSol` at $`1`: $`f(1) = -\Gamma(a + 1) \mathbf{M}(1, a + 1, z)`.
+-/
 @[simp]
 theorem tricomiContFractSol_one (a z : ℂ) :
     tricomiContFractSol a z 1 = -Gamma (a + 1) * regularizedHGFun {1} {a + 1} z := by
   simp [tricomiContFractSol]
 
-/-- Explicit form of `tricomiContFractSol` at positive even indices `2k` (`k ≥ 1`). -/
+/-- Explicit form of {name}`tricomiContFractSol` at positive even indices $`2k` ($`k \ge 1`). -/
 theorem tricomiContFractSol_two_mul (a z : ℂ) {k : ℕ} (hk : 1 ≤ k) :
     tricomiContFractSol a z (2 * k) =
       (-1) ^ k * Gamma (a + 1) * z ^ (2 * k - 1) *
@@ -332,7 +351,7 @@ theorem tricomiContFractSol_two_mul (a z : ℂ) {k : ℕ} (hk : 1 ≤ k) :
       Nat.mul_add_div (by decide : 0 < 2), Nat.mul_div_right _ (by decide : 0 < 2),
       Nat.reduceDiv, add_zero]
 
-/-- Explicit form of `tricomiContFractSol` at odd indices `2k + 1` (`k ≥ 1`). -/
+/-- Explicit form of {name}`tricomiContFractSol` at odd indices $`2k + 1` ($`k \ge 1`). -/
 theorem tricomiContFractSol_two_mul_add_one (a z : ℂ) {k : ℕ} (hk : 1 ≤ k) :
     tricomiContFractSol a z (2 * k + 1) =
       (-1) ^ (k + 1) * Gamma (a + 1) * z ^ (2 * k) *
@@ -345,8 +364,8 @@ theorem tricomiContFractSol_two_mul_add_one (a z : ℂ) {k : ℕ} (hk : 1 ≤ k)
     simp only [Nat.add_sub_cancel, Nat.add_assoc, Nat.reduceAdd, Nat.reduceSub,
       Nat.mul_add_div (by decide : 0 < 2), Nat.reduceDiv, add_zero]
 
-/-- Value of `-tricomiContFractSol` at `1` in terms of `tricomiIncompleteGamma`:
-`-f(1) = Γ(a + 1) e^z γ*(a, z)`. -/
+/-- Value of {lean}`-tricomiContFractSol` at $`1` in terms of {name}`tricomiIncompleteGamma`:
+$`-f(1) = \Gamma(a + 1) e^z \gamma^*(a, z)`. -/
 theorem neg_tricomiContFractSol_one (a z : ℂ) :
     -tricomiContFractSol a z 1 = Gamma (a + 1) * cexp z * tricomiIncompleteGamma a z := by
   rw [tricomiContFractSol_one, tricomiIncompleteGamma_def, mul_assoc, ← mul_assoc (cexp z),
@@ -390,9 +409,10 @@ private theorem neg_one_pow_mul_prod_tricomiContFractNum (a z : ℂ) (n : ℕ) :
           Nat.reduceDiv, add_zero, ascPochhammer_succ_eval]
         ring
 
-/-- For `m ≥ 1`, `tricomiContFractSol a z m` factors as the signed numerator product times
-`Γ(a + 1) 𝐌(⌈m / 2⌉, a + m, z)`:
-`f(m) = (-1)^m (∏_{j = 1}^m aⱼ) Γ(a + 1) 𝐌(⌈m / 2⌉, a + m, z)`. -/
+/-- For $`m \ge 1`, {lean}`tricomiContFractSol a z m` factors as the signed numerator product times
+$`\Gamma(a + 1) \mathbf{M}(\lceil m / 2\rceil, a + m, z)`:
+$`f(m) = (-1)^m \left(\prod_{j = 1}^m a_j\right) \Gamma(a + 1) \mathbf{M}(\lceil m / 2\rceil, a + m, z)`.
+-/
 theorem tricomiContFractSol_eq_prod_mul (a z : ℂ) {m : ℕ} (hm : 1 ≤ m) :
     tricomiContFractSol a z m =
       ((-1 : ℂ) ^ m * ∏ j ∈ Icc 1 m, tricomiContFractNum a z j) *
@@ -443,8 +463,8 @@ private theorem regularizedHGFun_tricomi_rel_of_two_le (a z : ℂ) {n : ℕ} (hm
     push_cast at hM ⊢
     linear_combination hM
 
-/-- When `a + 1 ∉ -ℕ`, `tricomiContFractSol a z` solves the three-term recurrence
-`f(n + 1) = bₙ f(n) + aₙ f(n - 1)` for every `n ≥ 1`. -/
+/-- When $`a + 1 \notin -\mathbb{N}`, {lean}`tricomiContFractSol a z` solves the three-term
+recurrence $`f(n + 1) = b_n f(n) + a_n f(n - 1)` for every $`n \ge 1`. -/
 theorem tricomiContFractSol_recurrence {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) (z : ℂ) {n : ℕ}
     (hn : 1 ≤ n) :
     tricomiContFractSol a z (n + 1) =
@@ -480,9 +500,9 @@ theorem tricomiContFractSol_recurrence {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k
 
 /-! ### Large-index asymptotic nonvanishing and reduction-of-order divergence -/
 
-/-- Gautschi's large-index asymptotic normalization of `tricomiContFractSol`: when `a + 1 ∉ -ℕ`
-and `z ≠ 0`, dividing `Γ(a + m) f(m)` by `(-1)^m (a₁ ⋯ aₘ) Γ(a + 1)` converges to `e^{z / 2}` as
-`m → ∞`. -/
+/-- Gautschi's large-index asymptotic normalization of {name}`tricomiContFractSol`: when
+$`a + 1 \notin -\mathbb{N}` and $`z \ne 0`, dividing $`\Gamma(a + m) f(m)` by
+$`(-1)^m (a_1 \cdots a_m) \Gamma(a + 1)` converges to $`e^{z / 2}` as $`m \to \infty`. -/
 theorem tendsto_Gamma_mul_tricomiContFractSol_div {a z : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k)
     (hz : z ≠ 0) :
     Tendsto (fun m : ℕ =>
@@ -522,7 +542,8 @@ theorem tendsto_Gamma_mul_tricomiContFractSol_div {a z : ℂ} (ha : ∀ k : ℕ,
   rw [tricomiContFractSol_eq_prod_mul a z hm]
   field_simp
 
-/-- For `a + 1 ∉ -ℕ` and `z ≠ 0`, `tricomiContFractSol a z n` is eventually nonzero. -/
+/-- For $`a + 1 \notin -\mathbb{N}` and $`z \ne 0`, {forward_lean}`tricomiContFractSol a z n` is
+eventually nonzero. -/
 theorem eventually_tricomiContFractSol_ne_zero {a z : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) (hz : z ≠ 0) :
     ∀ᶠ n in atTop, tricomiContFractSol a z n ≠ 0 := by
   filter_upwards [(tendsto_Gamma_mul_tricomiContFractSol_div ha hz).eventually_ne
@@ -659,9 +680,9 @@ private theorem eventually_three_mul_norm_le_tricomiTerm {a z : ℂ} (ha : ∀ k
           gcongr
   rwa [norm_div, le_div_iff₀ (norm_pos_iff.2 hTm_ne)] at hratio_ge
 
-/-- For `a + 1 ∉ -ℕ`, `z ≠ 0`, and any starting index `N : ℕ`, the reduction-of-order partial sums
-`∑_{m = N}^{n - 1} (-1)^m (a₁ ⋯ aₘ) / (f(m) f(m + 1))` of `f = tricomiContFractSol a z` tend to
-infinity in norm. -/
+/-- For $`a + 1 \notin -\mathbb{N}`, $`z \ne 0`, and any starting index $`N : \mathbb{N}`, the
+reduction-of-order partial sums $`\sum_{m = N}^{n - 1} (-1)^m (a_1 \cdots a_m) / (f(m) f(m + 1))` of
+{forward_lean}`f = tricomiContFractSol a z` tend to infinity in norm. -/
 theorem tendsto_norm_sum_tricomiContFractSol_atTop {a z : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k)
     (hz : z ≠ 0) (N : ℕ) :
     Tendsto (fun n => ‖∑ m ∈ Ico N n,
@@ -676,9 +697,9 @@ theorem tendsto_norm_sum_tricomiContFractSol_atTop {a z : ℂ} (ha : ∀ k : ℕ
 
 /-! ### Convergence of DLMF 8.9.1 -/
 
-/-- **DLMF 8.9.1**: for every `a ∉ {-1, -2, …}` (`∀ k : ℕ, a + 1 ≠ -k`) and every `z : ℂ`, the
-continued fraction `tricomiContFract a z` has eventually nonzero denominators and its convergents
-tend to `Γ(a + 1) e^z γ*(a, z)`. -/
+/-- *DLMF 8.9.1*: for every $`a \notin \{-1, -2, \ldots\}` ({lean}`∀ k : ℕ, a + 1 ≠ -k`) and every
+$`z : \mathbb{C}`, the continued fraction {lean}`tricomiContFract a z` has eventually nonzero
+denominators and its convergents tend to $`\Gamma(a + 1) e^z \gamma^*(a, z)`. -/
 theorem tendsto_convs_tricomiContFract {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k) (z : ℂ) :
     (∀ᶠ n in atTop, (tricomiContFract a z).dens n ≠ 0) ∧
       Tendsto (tricomiContFract a z).convs atTop
@@ -697,8 +718,8 @@ theorem tendsto_convs_tricomiContFract {a : ℂ} (ha : ∀ k : ℕ, a + 1 ≠ -k
     rwa [← tricomiContFract_def, tricomiContFractSol_zero, div_one,
       neg_tricomiContFractSol_one] at hconv
 
-/-- At `a = 0`, the continued fraction `tricomiContFract 0 z` converges to `e^z` for every
-`z : ℂ`. -/
+/-- At $`a = 0`, the continued fraction {lean}`tricomiContFract 0 z` converges to $`e^z` for every
+$`z : \mathbb{C}`. -/
 theorem tendsto_convs_tricomiContFract_zero_left (z : ℂ) :
     (∀ᶠ n in atTop, (tricomiContFract 0 z).dens n ≠ 0) ∧
       Tendsto (tricomiContFract 0 z).convs atTop (𝓝 (cexp z)) := by
@@ -706,8 +727,9 @@ theorem tendsto_convs_tricomiContFract_zero_left (z : ℂ) :
     Nat.cast_add_one_ne_zero (R := ℂ) k (by linear_combination hk)
   simpa using tendsto_convs_tricomiContFract ha z
 
-/-- **DLMF 8.9.1** in terms of the lower incomplete Gamma function `γ(a, z)`: for `a ∉ -ℕ` and
-`z ≠ 0`, the convergents of `tricomiContFract a z` tend to `a z^{-a} e^z γ(a, z)`. -/
+/-- *DLMF 8.9.1* in terms of the lower incomplete Gamma function $`\gamma(a, z)`: for
+$`a \notin -\mathbb{N}` and $`z \ne 0`, the convergents of {lean}`tricomiContFract a z` tend to
+$`a z^{-a} e^z \gamma(a, z)`. -/
 theorem tendsto_convs_tricomiContFract_lowerIncompleteGamma {a z : ℂ} (ha : ∀ k : ℕ, a ≠ -k)
     (hz : z ≠ 0) :
     (∀ᶠ n in atTop, (tricomiContFract a z).dens n ≠ 0) ∧

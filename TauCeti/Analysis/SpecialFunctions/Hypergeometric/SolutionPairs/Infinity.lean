@@ -15,67 +15,76 @@ import TauCeti.Analysis.SpecialFunctions.Hypergeometric.SolutionPairs.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Inversion
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Gauss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pair of local solutions of the hypergeometric equation at `∞`
+# The pair of local solutions of the hypergeometric equation at $`\infty`
 
 The hypergeometric equation (DLMF 15.10.1)
 
-`z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w = 0`
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`
 
-has a regular singular point at `∞`, with exponents `a` and `b`. In regularized form, with
-`𝐅 = Complex.regularizedGaussHGFun` and principal powers, its local solutions there (DLMF 15.10.6)
-are
+has a regular singular point at $`\infty`, with exponents $`a` and $`b`. In regularized form, with
+$`\mathbf{F}` = {name}`Complex.regularizedGaussHGFun` and principal powers, its local solutions
+there (DLMF 15.10.6) are
 
-`z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z)` and `z^{−b} 𝐅(b, b − c + 1; b − a + 1; 1/z)`,
+$`z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z)` and
+$`z^{-b} \mathbf{F}(b, b - c + 1; b - a + 1; 1/z)`,
 
-where the series in `1/z` converge, that is, for `‖z‖ > 1`. This file proves, for all complex `a`,
-`b`, `c`, that these functions are holomorphic and solve 15.10.1 on the part of the cut plane
-`ℂ \ (−∞, 1] = {z | z − 1 ∈ slitPlane}` outside the closed unit disk, and computes their Wronskian
+where the series in $`1/z` converge, that is, for $`\|z\| > 1`. This file proves, for all complex
+$`a`, $`b`, $`c`, that these functions are holomorphic and solve 15.10.1 on the part of the cut
+plane $`\mathbb{C} \setminus (-\infty, 1]` = {lean}`{z : ℂ | z - 1 ∈ Complex.slitPlane}` outside the
+closed unit disk, and computes their Wronskian
 
-`𝒲{z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z), z^{−b} 𝐅(b, b − c + 1; b − a + 1; 1/z)}`
-`= (sin π(a − b) / π) z^{−c} (z − 1)^{c−a−b−1}`,
+$`\mathcal{W}\{z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z), z^{-b} \mathbf{F}(b, b - c + 1; b - a + 1; 1/z)\}`
+$`= (\sin \pi(a - b) / \pi) z^{-c} (z - 1)^{c-a-b-1}`,
 
-the regularized form of DLMF 15.10.7. So the pair is fundamental exactly when `a − b ∉ ℤ`, and then
-every solution of 15.10.1 on a preconnected open subset of that set is a combination of the pair
-with constant coefficients. For `ordinaryHypergeometric`, with `a − b + 1` and `b − a + 1` off the
-poles of `Γ`, the Wronskian is `(a − b) z^{−c} (z − 1)^{c−a−b−1}` (DLMF 15.10.7).
+the regularized form of DLMF 15.10.7. So the pair is fundamental exactly when
+$`a - b \notin \mathbb{Z}`, and then every solution of 15.10.1 on a preconnected open subset of that
+set is a combination of the pair with constant coefficients. For {name}`ordinaryHypergeometric`,
+with $`a - b + 1` and $`b - a + 1` off the poles of $`\Gamma`, the Wronskian is
+$`(a - b) z^{-c} (z - 1)^{c-a-b-1}` (DLMF 15.10.7).
 
 ## Main results
 
-* `TauCeti.hypergeometricEquation_cpow_mul_comp_inv`: if `u` solves 15.10.1 at `1/z` for the
-  parameters `(a, a − c + 1, a − b + 1)`, then `z^{−a} u(1/z)` solves it at `z` for `(a, b, c)`.
-* `Complex.differentiableOn_cpow_neg_mul_regularizedGaussHGFun_inv`,
-  `Complex.cpow_neg_mul_regularizedGaussHGFun_inv_ode`: the solutions at `∞`.
-* `Complex.wronskian_cpow_neg_mul_regularizedGaussHGFun_inv`,
-  `Complex.wronskian_cpow_neg_mul_regularizedGaussHGFun_inv_ne_zero_iff`,
-  `Complex.wronskian_cpow_neg_mul_ordinaryHypergeometric_inv`: the Wronskian at `∞`.
-* `IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_inv_of_hypergeometricEquation`: the pair at
-  `∞` spans the solutions for `a − b ∉ ℤ`.
+* {forward}`TauCeti.hypergeometricEquation_cpow_mul_comp_inv`: if $`u` solves 15.10.1 at $`1/z` for
+  the parameters $`(a, a - c + 1, a - b + 1)`, then $`z^{-a} u(1/z)` solves it at $`z` for
+  $`(a, b, c)`.
+* {forward}`Complex.differentiableOn_cpow_neg_mul_regularizedGaussHGFun_inv`,
+  {forward}`Complex.cpow_neg_mul_regularizedGaussHGFun_inv_ode`: the solutions at $`\infty`.
+* {forward}`Complex.wronskian_cpow_neg_mul_regularizedGaussHGFun_inv`,
+  {forward}`Complex.wronskian_cpow_neg_mul_regularizedGaussHGFun_inv_ne_zero_iff`,
+  {forward}`Complex.wronskian_cpow_neg_mul_ordinaryHypergeometric_inv`: the Wronskian at $`\infty`.
+* {forward}`IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_inv_of_hypergeometricEquation`: the
+  pair at $`\infty` spans the solutions for $`a - b \notin \mathbb{Z}`.
 
 ## Implementation notes
 
-With `t = 1/z`, the first solution is `z^{−a}` times the first solution `𝐅(a, B; C; t)` at `0` for
-the parameters `(a, B, C) = (a, a − c + 1, a − b + 1)`, and on the slit plane the second is
-`z^{−a}` times the second solution `t^{1−C} 𝐅(a − C + 1, B − C + 1; 2 − C; t)` at `0`, since
-`(1/z)^{b−a} = z^{a−b}` there. The Wronskian is therefore `−z^{−2a−2}` times the Wronskian of the
-pair at `0` (`Complex.wronskian_regularizedGaussHGFun_cpow_mul`) at `t`, and
-`(1 − 1/z)^p = (z − 1)^p z^{−p}` (`Complex.one_sub_inv_cpow`) gives the printed
-form. The restriction `‖z‖ > 1` is that of the series; the continuation to all of
-`ℂ \ (−∞, 1]` needs the principal branch of `𝐅` off the disk.
+With $`t = 1/z`, the first solution is $`z^{-a}` times the first solution $`\mathbf{F}(a, B; C; t)`
+at $`0` for the parameters $`(a, B, C) = (a, a - c + 1, a - b + 1)`, and on the slit plane the
+second is $`z^{-a}` times the second solution $`t^{1-C} \mathbf{F}(a - C + 1, B - C + 1; 2 - C; t)`
+at $`0`, since $`(1/z)^{b-a} = z^{a-b}` there. The Wronskian is therefore $`-z^{-2a-2}` times the
+Wronskian of the pair at $`0` ({name}`Complex.wronskian_regularizedGaussHGFun_cpow_mul`) at $`t`,
+and $`(1 - 1/z)^p = (z - 1)^p z^{-p}` ({name}`Complex.one_sub_inv_cpow`) gives the printed form. The
+restriction $`\|z\| > 1` is that of the series; the continuation to all of
+$`\mathbb{C} \setminus (-\infty, 1]` needs the principal branch of $`\mathbf{F}` off the disk.
 
-The approach follows B. Braams, `lean-DLMF`,
-<https://github.com/bjbraams/lean-DLMF>, file `DLMF/Hypergeometric/Basic/GaussEquation.lean`
-(`iteratedDeriv_two_cpow_mul_recip`, `infinity_first_ode`, `infinity_wronskian`), adapted to the
-regularized function and extended from `Re z > 1` to the cut plane outside the unit disk.
+The approach follows B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF),
+{url}`https://github.com/bjbraams/lean-DLMF`, file DLMF/Hypergeometric/Basic/GaussEquation.lean (the
+source's lemma on the second derivative of a power times a function of the reciprocal, the source's
+equation for the first solution at infinity, the source's Wronskian at infinity), adapted to the
+regularized function and extended from $`\operatorname{Re} z > 1` to the cut plane outside the unit
+disk.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 15.10.1, 15.10.6–15.10.7,
-  <https://dlmf.nist.gov/15.10>.
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Cambridge University Press, 1999, §2.3,
+* NIST _Digital Library of Mathematical Functions_, 15.10.1, 15.10.6–15.10.7,
+  {url}`https://dlmf.nist.gov/15.10`.
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Cambridge University Press, 1999, §2.3,
   p. 77.
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   (8.2.6)–(8.2.8), pp. 268–269.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §5.4, p. 115.
@@ -90,10 +99,10 @@ open scoped Real Topology
 
 namespace TauCeti
 
-/-- **The inversion `z ↦ 1/z`** of the hypergeometric equation (DLMF 15.10.1): if `u` is analytic at
-`z⁻¹` and solves 15.10.1 there with parameters `(a, a − c + 1, a − b + 1)`, then
-`w(z) = z^{−a} u(z⁻¹)` solves 15.10.1 at `z` with parameters `(a, b, c)`, for `z` in the slit
-plane. -/
+/-- *The inversion $`z \mapsto 1/z`* of the hypergeometric equation (DLMF 15.10.1): if {lean}`u` is
+analytic at $`z^{-1}` and solves 15.10.1 there with parameters $`(a, a - c + 1, a - b + 1)`, then
+$`w(z) = z^{-a} u(z^{-1})` solves 15.10.1 at {lean}`z` with parameters $`(a, b, c)`, for {lean}`z`
+in the slit plane. -/
 theorem hypergeometricEquation_cpow_mul_comp_inv {a b c z : ℂ} {u : ℂ → ℂ} (hz : z ∈ slitPlane)
     (hu : AnalyticAt ℂ u z⁻¹)
     (h : z⁻¹ * (1 - z⁻¹) * deriv^[2] u z⁻¹ +
@@ -134,14 +143,15 @@ end TauCeti
 
 namespace Complex
 
-/-- On the slit plane, `w^{−b} x = w^{−a} ((1/w)^{b−a} x)`. -/
+/-- On the slit plane, $`w^{-b} x = w^{-a} ((1/w)^{b-a} x)`. -/
 private theorem cpow_neg_mul_eq_cpow_neg_mul_inv_cpow_mul {w : ℂ} (hw : w ∈ slitPlane)
     (a b x : ℂ) : w ^ (-b) * x = w ^ (-a) * (w⁻¹ ^ (b - a) * x) := by
   rw [inv_cpow _ _ (slitPlane_arg_ne_pi hw), ← cpow_neg, ← mul_assoc,
     ← cpow_add _ _ (slitPlane_ne_zero hw), show -a + -(b - a) = -b by ring]
 
-/-- The first solution at `∞`, `z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z)`, is holomorphic on the
-part of the cut plane `ℂ \ (−∞, 1]` outside the closed unit disk. -/
+/-- The first solution at $`\infty`, $`z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z)`, is
+holomorphic on the part of the cut plane $`\mathbb{C} \setminus (-\infty, 1]` outside the closed
+unit disk. -/
 theorem differentiableOn_cpow_neg_mul_regularizedGaussHGFun_inv (a b c : ℂ) :
     DifferentiableOn ℂ (fun w => w ^ (-a) * regularizedGaussHGFun a (a - c + 1) (a - b + 1) w⁻¹)
       {z | z - 1 ∈ slitPlane ∧ 1 < ‖z‖} := by
@@ -152,11 +162,13 @@ theorem differentiableOn_cpow_neg_mul_regularizedGaussHGFun_inv (a b c : ℂ) :
     ((analyticAt_regularizedGaussHGFun _ _ _ ht₁).differentiableAt.comp z
       (differentiableAt_inv (slitPlane_ne_zero hzs)))).differentiableWithinAt
 
-/-- **The first solution at `∞`** (DLMF 15.10.6): on the cut plane `ℂ \ (−∞, 1]` outside the closed
-unit disk, `w = z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z)` satisfies the hypergeometric equation
-`z (1 − z) w'' + (c − (a + b + 1) z) w′ − a b w = 0`, for all complex `a`, `b`, `c`. Exchanging
-`a` and `b` gives the second solution `z^{−b} 𝐅(b, b − c + 1; b − a + 1; 1/z)`, since the equation
-is symmetric in `a` and `b`. -/
+/-- *The first solution at $`\infty`* (DLMF 15.10.6): on the cut plane
+$`\mathbb{C} \setminus (-\infty, 1]` outside the closed unit disk,
+$`w = z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z)` satisfies the hypergeometric equation
+$`z (1 - z) w'' + (c - (a + b + 1) z) w' - a b w = 0`, for all complex {lean}`a`, {lean}`b`,
+{lean}`c`. Exchanging {lean}`a` and {lean}`b` gives the second solution
+$`z^{-b} \mathbf{F}(b, b - c + 1; b - a + 1; 1/z)`, since the equation is symmetric in {lean}`a` and
+{lean}`b`. -/
 theorem cpow_neg_mul_regularizedGaussHGFun_inv_ode (a b c : ℂ) {z : ℂ} (hz : z - 1 ∈ slitPlane)
     (hz₁ : 1 < ‖z‖) :
     z * (1 - z) *
@@ -169,10 +181,11 @@ theorem cpow_neg_mul_regularizedGaussHGFun_inv_ode (a b c : ℂ) {z : ℂ} (hz :
     (mem_slitPlane_of_sub_one_mem_slitPlane hz) (analyticAt_regularizedGaussHGFun _ _ _ ht₁)
     (regularizedGaussHGFun_ode _ _ _ ht₁)
 
-/-- **The Wronskian of the regularized pair at `∞`** (DLMF 15.10.7 in regularized form): on the cut
-plane `ℂ \ (−∞, 1]` outside the closed unit disk, for all complex `a`, `b`, `c`,
-`𝒲{z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z), z^{−b} 𝐅(b, b − c + 1; b − a + 1; 1/z)}`
-`= (sin π(a − b) / π) z^{−c} (z − 1)^{c−a−b−1}`. -/
+/-- *The Wronskian of the regularized pair at $`\infty`* (DLMF 15.10.7 in regularized form): on the
+cut plane $`\mathbb{C} \setminus (-\infty, 1]` outside the closed unit disk, for all complex
+{lean}`a`, {lean}`b`, {lean}`c`,
+$`\mathcal{W}\{z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z), z^{-b} \mathbf{F}(b, b - c + 1; b - a + 1; 1/z)\}`
+$`= (\sin \pi(a - b) / \pi) z^{-c} (z - 1)^{c-a-b-1}`. -/
 theorem wronskian_cpow_neg_mul_regularizedGaussHGFun_inv (a b c : ℂ) {z : ℂ}
     (hz : z - 1 ∈ slitPlane) (hz₁ : 1 < ‖z‖) :
     z ^ (-a) * regularizedGaussHGFun a (a - c + 1) (a - b + 1) z⁻¹ *
@@ -216,8 +229,9 @@ theorem wronskian_cpow_neg_mul_regularizedGaussHGFun_inv (a b c : ℂ) {z : ℂ}
     + (sin (π * (a - b)) / π * z⁻¹ * (z - 1) ^ (c - a - b - 1)) * key
     + (sin (π * (a - b)) / π * z ^ (-c) * (z - 1) ^ (c - a - b - 1)) * hzi
 
-/-- The Wronskian of the regularized pair at `∞` does not vanish at a point of the cut plane
-`ℂ \ (−∞, 1]` outside the closed unit disk exactly when `a − b ∉ ℤ`. -/
+/-- The Wronskian of the regularized pair at $`\infty` does not vanish at a point of the cut plane
+$`\mathbb{C} \setminus (-\infty, 1]` outside the closed unit disk exactly when
+$`a - b \notin \mathbb{Z}`. -/
 theorem wronskian_cpow_neg_mul_regularizedGaussHGFun_inv_ne_zero_iff (a b : ℂ) {c z : ℂ}
     (hz : z - 1 ∈ slitPlane) (hz₁ : 1 < ‖z‖) :
     z ^ (-a) * regularizedGaussHGFun a (a - c + 1) (a - b + 1) z⁻¹ *
@@ -232,10 +246,11 @@ theorem wronskian_cpow_neg_mul_regularizedGaussHGFun_inv_ne_zero_iff (a b : ℂ)
     slitPlane_ne_zero hz, false_and, hπ, or_false, not_exists]
   exact forall_congr' fun n => not_congr (by rw [mul_comm, mul_left_inj' hπ])
 
-/-- **The Wronskian of the pair at `∞`** (DLMF 15.10.7): if neither `a − b + 1` nor `b − a + 1` is a
-nonpositive integer, then on the cut plane `ℂ \ (−∞, 1]` outside the closed unit disk
-`𝒲{z^{−a} F(a, a − c + 1; a − b + 1; 1/z), z^{−b} F(b, b − c + 1; b − a + 1; 1/z)}`
-`= (a − b) z^{−c} (z − 1)^{c−a−b−1}`. -/
+/-- *The Wronskian of the pair at $`\infty`* (DLMF 15.10.7): if neither $`a - b + 1` nor
+$`b - a + 1` is a nonpositive integer, then on the cut plane $`\mathbb{C} \setminus (-\infty, 1]`
+outside the closed unit disk
+$`\mathcal{W}\{z^{-a} F(a, a - c + 1; a - b + 1; 1/z), z^{-b} F(b, b - c + 1; b - a + 1; 1/z)\}`
+$`= (a - b) z^{-c} (z - 1)^{c-a-b-1}`. -/
 theorem wronskian_cpow_neg_mul_ordinaryHypergeometric_inv {a b c z : ℂ}
     (hab : ∀ k : ℕ, a - b + 1 ≠ -k) (hba : ∀ k : ℕ, b - a + 1 ≠ -k)
     (hz : z - 1 ∈ slitPlane) (hz₁ : 1 < ‖z‖) :
@@ -269,11 +284,12 @@ theorem wronskian_cpow_neg_mul_ordinaryHypergeometric_inv {a b c z : ℂ}
   linear_combination Gamma (a - b + 1) * Gamma (b - a + 1) * hW +
     z ^ (-c) * (z - 1) ^ (c - a - b - 1) * hΓΓ
 
-/-- **The regularized pair at `∞` spans the solutions** for `a − b ∉ ℤ`: on a preconnected open set
-`U` in the cut plane `ℂ \ (−∞, 1]` outside the closed unit disk, every holomorphic solution `w` of
-the hypergeometric equation (DLMF 15.10.1) is
-`A z^{−a} 𝐅(a, a − c + 1; a − b + 1; 1/z) + B z^{−b} 𝐅(b, b − c + 1; b − a + 1; 1/z)` with
-constants `A`, `B`. -/
+/-- *The regularized pair at $`\infty` spans the solutions* for $`a - b \notin \mathbb{Z}`: on a
+preconnected open set {lean}`U` in the cut plane $`\mathbb{C} \setminus (-\infty, 1]` outside the
+closed unit disk, every holomorphic solution {lean}`w` of the hypergeometric equation (DLMF 15.10.1)
+is
+$`A z^{-a} \mathbf{F}(a, a - c + 1; a - b + 1; 1/z) + B z^{-b} \mathbf{F}(b, b - c + 1; b - a + 1; 1/z)`
+with constants $`A`, $`B`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_regularizedGaussHGFun_inv_of_hypergeometricEquation
     {a b c : ℂ} {U : Set ℂ} {w : ℂ → ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hUs : U ⊆ {z | z - 1 ∈ slitPlane ∧ 1 < ‖z‖}) (hab : ∀ n : ℤ, a - b ≠ n)

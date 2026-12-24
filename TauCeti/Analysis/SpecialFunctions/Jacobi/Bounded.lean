@@ -8,38 +8,48 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Jacobi.Basic
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Jacobi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded Jacobi functions
 
-For real `α ≥ -1/2` and real `β` with `ρ = α + β + 1 ≥ 0`, the Jacobi function `φ_λ^{(α,β)}` is
-bounded on `ℝ` exactly when `|Im λ| ≤ ρ` (`Complex.bddAbove_jacobiFunction_iff`). In particular
-this holds for `α ≥ β ≥ -1/2`, the parameters of the spherical functions of the rank-one
-Riemannian symmetric spaces of noncompact type, where the bounded spherical functions are those
-with spectral parameter in the strip `|Im λ| ≤ ρ`.
+For real $`\alpha \ge -1/2` and real $`\beta` with $`\rho = \alpha + \beta + 1 \ge 0`, the Jacobi
+function $`\varphi_\lambda^{(\alpha,\beta)}` is bounded on $`\mathbb{R}` exactly when
+$`|\operatorname{Im} \lambda| \le \rho` ({forward}`Complex.bddAbove_jacobiFunction_iff`). In
+particular this holds for $`\alpha \ge \beta \ge -1/2`, the parameters of the spherical functions of
+the rank-one Riemannian symmetric spaces of noncompact type, where the bounded spherical functions
+are those with spectral parameter in the strip $`|\operatorname{Im} \lambda| \le \rho`.
 
-Since `φ_{-λ} = φ_λ` it suffices to treat `Im λ ≤ 0`. On the real line `|φ_λ| ≤ 1` is the energy
-bound `Complex.norm_jacobiFunction_le_one`. For `Im λ < 0` the asymptotics
-`φ_λ(t) e^{(ρ - iλ) t} → c(λ)` as `t → ∞` (`Complex.tendsto_jacobiFunction_mul_exp`) give
-`|φ_λ(t)| = |φ_λ(t) e^{(ρ - iλ) t}| e^{-(ρ + Im λ) t}`. If `-Im λ ≤ ρ`, the second factor is at most
-`1` for `t ≥ 0` and the first is bounded, being continuous with a limit at infinity. If
-`-Im λ > ρ`, the Harish-Chandra `c`-function does not vanish
-(`TauCeti.cFunction_ne_zero_of_im_lt`), so a bound on `φ_λ` would force the limit `c(λ)` to be
-`0`. The evenness `φ_λ(-t) = φ_λ(t)` covers negative `t`.
+Since $`\varphi_{-\lambda} = \varphi_\lambda` it suffices to treat
+$`\operatorname{Im} \lambda \le 0`. On the real line $`|\varphi_\lambda| \le 1` is the energy bound
+{name}`Complex.norm_jacobiFunction_le_one`. For $`\operatorname{Im} \lambda < 0` the asymptotics
+$`\varphi_\lambda(t) e^{(\rho - i\lambda) t} \to c(\lambda)` as $`t \to \infty`
+({name}`Complex.tendsto_jacobiFunction_mul_exp`) give
+$`|\varphi_\lambda(t)| = |\varphi_\lambda(t) e^{(\rho - i\lambda) t}| e^{-(\rho + \operatorname{Im} \lambda) t}`.
+If $`-\operatorname{Im} \lambda \le \rho`, the second factor is at most $`1` for $`t \ge 0` and the
+first is bounded, being continuous with a limit at infinity. If
+$`-\operatorname{Im} \lambda > \rho`, the Harish-Chandra $`c`-function does not vanish
+({name}`TauCeti.cFunction_ne_zero_of_im_lt`), so a bound on $`\varphi_\lambda` would force the limit
+$`c(\lambda)` to be $`0`. The evenness $`\varphi_\lambda(-t) = \varphi_\lambda(t)` covers negative
+$`t`.
 
 ## Main results
 
-* `Complex.bddAbove_jacobiFunction_iff`: `φ_λ` is bounded on `ℝ` if and only if `|Im λ| ≤ ρ`.
+* {forward}`Complex.bddAbove_jacobiFunction_iff`: $`\varphi_\lambda` is bounded on $`\mathbb{R}` if
+  and only if $`|\operatorname{Im} \lambda| \le \rho`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §11.4.6, pp. 348–350.
-* T. H. Koornwinder, *Jacobi functions and analysis on noncompact semisimple Lie groups*, in
-  *Special Functions: Group Theoretical Aspects and Applications*, Reidel, 1984, §2.
+* T. H. Koornwinder, _Jacobi functions and analysis on noncompact semisimple Lie groups_, in
+  _Special Functions: Group Theoretical Aspects and Applications_, Reidel, 1984, §2.
 
-The proof is adapted from B. Braams, `lean-SFVK` (<https://github.com/bjbraams/lean-SFVK>), file
-`SFVK/RankOne/JacobiEstimates.lean` (`bddAbove_jacobiFunction_iff`).
+The proof is adapted from B. Braams, lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`),
+file SFVK/RankOne/JacobiEstimates.lean
+({forward (full := Complex.bddAbove_jacobiFunction_iff)}`bddAbove_jacobiFunction_iff`).
 -/
 
 public section
@@ -49,7 +59,8 @@ open scoped Topology
 
 namespace Complex
 
-/-- The modulus of `φ_λ(t) e^{(ρ - iλ) t}`, with `ρ = α + β + 1`, is `|φ_λ(t)| e^{(ρ + Im λ) t}`. -/
+/-- The modulus of $`\varphi_\lambda(t) e^{(\rho - i\lambda) t}`, with $`\rho = \alpha + \beta + 1`,
+is $`|\varphi_\lambda(t)| e^{(\rho + \operatorname{Im} \lambda) t}`. -/
 private theorem norm_jacobiFunction_mul_exp (α β : ℝ) (lam : ℂ) (t : ℝ) :
     ‖jacobiFunction α β lam t * exp ((α + β + 1 - I * lam) * t)‖ =
       ‖jacobiFunction α β lam t‖ * Real.exp ((α + β + 1 + lam.im) * t) := by
@@ -57,7 +68,8 @@ private theorem norm_jacobiFunction_mul_exp (α β : ℝ) (lam : ℂ) (t : ℝ) 
   congr 2
   simp
 
-/-- For `Im λ < 0` and `-Im λ ≤ ρ`, the Jacobi function `φ_λ` is bounded on `ℝ`. -/
+/-- For $`\operatorname{Im} \lambda < 0` and $`-\operatorname{Im} \lambda \le \rho`, the Jacobi
+function $`\varphi_\lambda` is bounded on $`\mathbb{R}`. -/
 private theorem bddAbove_jacobiFunction_of_im_neg {α β : ℝ} {lam : ℂ} (hneg : lam.im < 0)
     (h : -lam.im ≤ α + β + 1) : BddAbove (range fun t : ℝ => ‖jacobiFunction α β lam t‖) := by
   -- `q t = φ_λ(t) e^{(ρ - iλ) t}` is bounded on `[0, ∞)`, and `|φ_λ(t)| ≤ |q t|` there.
@@ -82,8 +94,9 @@ private theorem bddAbove_jacobiFunction_of_im_neg {α β : ℝ} {lam : ℂ} (hne
   · exact .inl (mem_image_of_mem q ⟨ht, htR⟩)
   · exact .inr (mem_image_of_mem q (hR t hRt))
 
-/-- **Bounded Jacobi functions**: for real `α ≥ -1/2` and real `β` with `ρ = α + β + 1 ≥ 0`, the
-Jacobi function `φ_λ` is bounded on `ℝ` if and only if `|Im λ| ≤ ρ`. -/
+/-- *Bounded Jacobi functions*: for real $`\alpha \ge -1/2` and real {lean}`β` with
+$`\rho = \alpha + \beta + 1 \ge 0`, the Jacobi function $`\varphi_\lambda` is bounded on
+$`\mathbb{R}` if and only if $`|\operatorname{Im} \lambda| \le \rho`. -/
 theorem bddAbove_jacobiFunction_iff {α β : ℝ} (hα : -1 / 2 ≤ α) (hρ : 0 ≤ α + β + 1) (lam : ℂ) :
     BddAbove (range fun t : ℝ => ‖jacobiFunction α β lam t‖) ↔ |lam.im| ≤ α + β + 1 := by
   wlog hIm : lam.im ≤ 0 generalizing lam

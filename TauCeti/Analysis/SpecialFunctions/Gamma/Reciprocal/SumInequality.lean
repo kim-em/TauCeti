@@ -10,34 +10,40 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.SpecialFunctions.Gamma.Taylor.Bounds
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Bounds
 import TauCeti.NumberTheory.Harmonic.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reciprocal Gamma function at `x` and `1/x`
+# The reciprocal Gamma function at $`x` and $`1/x`
 
-For `x > 0` the reciprocal Gamma function satisfies `Γ(x)⁻² + Γ(1/x)⁻² ≤ 2` and hence
-`1/Γ(x) + 1/Γ(1/x) ≤ 2`, with equality at `x = 1` (DLMF 5.6.2, 5.6.3).
+For $`x > 0` the reciprocal Gamma function satisfies $`\Gamma(x)^{-2} + \Gamma(1/x)^{-2} \le 2` and
+hence $`1/\Gamma(x) + 1/\Gamma(1/x) \le 2`, with equality at $`x = 1` (DLMF 5.6.2, 5.6.3).
 
-The squared form is symmetric under `x ↦ 1/x`, so it suffices to take `x ≥ 1`. For `x ≥ 2`
-both terms are at most `1`, since `Γ` increases on `[2, ∞)` and decreases on `(0, 1]`. For
-`x = 1 + t` with `0 ≤ t < 1` write `1/x = 1 - r`. Taylor bounds for `log Γ` at `1`,
-`Real.log_Gamma_one_add_ge` and `Real.log_Gamma_one_sub_ge` from
-`TauCeti.Analysis.SpecialFunctions.Gamma.Taylor.Bounds`, bound both terms. The bound
-`exp X + exp Y ≤ 2 exp ((X + Y) / 2 + (X - Y)² / 8)` then reduces the claim to a polynomial
-inequality in `t`, using `1/2 < γ < 0.57722` and bounds for `π`.
+The squared form is symmetric under $`x \mapsto 1/x`, so it suffices to take $`x \ge 1`. For
+$`x \ge 2` both terms are at most $`1`, since $`\Gamma` increases on $`[2, \infty)` and decreases on
+$`(0, 1]`. For $`x = 1 + t` with $`0 \le t < 1` write $`1/x = 1 - r`. Taylor bounds for
+$`\log \Gamma` at $`1`, {name}`Real.log_Gamma_one_add_ge` and {name}`Real.log_Gamma_one_sub_ge` from
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Taylor.Bounds`, bound both terms. The bound
+$`\exp X + \exp Y \le 2 \exp ((X + Y) / 2 + (X - Y)^2 / 8)` then reduces the claim to a polynomial
+inequality in $`t`, using $`1/2 < \gamma < 0.57722` and bounds for $`\pi`.
 
 ## Main results
 
-* `Real.inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two`: `(1/Γ(x))² + (1/Γ(1/x))² ≤ 2` for `x > 0`.
-* `Real.inv_Gamma_add_inv_Gamma_inv_le_two`: `1/Γ(x) + 1/Γ(1/x) ≤ 2` for `x > 0`.
+* {forward}`Real.inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two`:
+  $`(1/\Gamma(x))^2 + (1/\Gamma(1/x))^2 \le 2` for $`x > 0`.
+* {forward}`Real.inv_Gamma_add_inv_Gamma_inv_le_two`: $`1/\Gamma(x) + 1/\Gamma(1/x) \le 2` for
+  $`x > 0`.
 
 ## References
 
 * [NIST DLMF, equations 5.6.2 and 5.6.3](https://dlmf.nist.gov/5.6).
-* W. Gautschi, *Some mean value inequalities for the gamma function*, SIAM J. Math. Anal. 5
+* W. Gautschi, _Some mean value inequalities for the gamma function_, SIAM J. Math. Anal. 5
   (1974), 282–292.
 
-Adapted from `DLMF/Gamma/Inequalities.lean` in
-[lean-DLMF](https://github.com/bjbraams/lean-DLMF).
+Adapted from
+[DLMF/Gamma/Inequalities.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/Inequalities.lean)
+in [lean-DLMF](https://github.com/bjbraams/lean-DLMF).
 -/
 
 public section
@@ -47,8 +53,8 @@ open scoped Real
 
 namespace Real
 
-/-- The polynomial inequality behind `inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two` for `1 ≤ x ≤ 2`, in
-the variable `t = x - 1`. -/
+/-- The polynomial inequality behind {forward}`inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two` for
+$`1 \le x \le 2`, in the variable $`t = x - 1`. -/
 private theorem poly_le {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     (eulerMascheroniConstant * ((1 + t) ^ 2 + (1 + t)) - π ^ 2 / 6 * t ^ 2 * (2 + t) / 2 +
       4 / 9 * t ^ 2 * (1 + t) ^ 2) ^ 2 ≤
@@ -97,8 +103,8 @@ private theorem poly_le {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     _ ≤ 2 * f' * (1 + t) ^ 2 := hpoly
     _ ≤ _ := by gcongr
 
-/-- The Taylor lower bounds `P` for `log Γ(1 + t)` and `M` for `log Γ(1 - r)`, `r = t / (1 + t)`,
-satisfy `(M - P)² ≤ 2 (M + P)` for `0 ≤ t ≤ 1`. -/
+/-- The Taylor lower bounds $`P` for $`\log \Gamma(1 + t)` and $`M` for $`\log \Gamma(1 - r)`,
+$`r = t / (1 + t)`, satisfy $`(M - P)^2 \le 2 (M + P)` for $`0 \le t \le 1`. -/
 private theorem sq_sub_le_two_mul_add {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     (eulerMascheroniConstant * (t / (1 + t)) + π ^ 2 / 6 * (t / (1 + t)) ^ 2 / 2 -
       (-eulerMascheroniConstant * t + π ^ 2 / 6 * t ^ 2 / 2 - 4 / 9 * t ^ 3)) ^ 2 ≤
@@ -109,7 +115,8 @@ private theorem sq_sub_le_two_mul_add {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) 
   rw [← div_le_div_iff_of_pos_right (by positivity : (0 : ℝ) < (1 + t) ^ 4)] at hp
   convert hp using 1 <;> field_simp <;> ring
 
-/-- For `x > 0`, `(1 / Γ(x))² + (1 / Γ(1 / x))² ≤ 2`, with equality at `x = 1` (DLMF 5.6.3). -/
+/-- For $`x > 0`, $`(1 / \Gamma(x))^2 + (1 / \Gamma(1 / x))^2 \le 2`, with equality at $`x = 1`
+(DLMF 5.6.3). -/
 theorem inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two {x : ℝ} (hx : 0 < x) :
     (1 / Gamma x) ^ 2 + (1 / Gamma x⁻¹) ^ 2 ≤ 2 := by
   wlog h1 : 1 ≤ x generalizing x
@@ -147,7 +154,8 @@ theorem inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two {x : ℝ} (hx : 0 < x) :
         Gamma_strictAntiOn_Ioc.antitoneOn ⟨inv_pos.2 hx, hxi⟩ ⟨one_pos, le_rfl⟩ hxi
     linarith [hsq hG, hsq hG']
 
-/-- For `x > 0`, `1 / Γ(x) + 1 / Γ(1 / x) ≤ 2`, with equality at `x = 1` (DLMF 5.6.2). -/
+/-- For $`x > 0`, $`1 / \Gamma(x) + 1 / \Gamma(1 / x) \le 2`, with equality at $`x = 1` (DLMF
+5.6.2). -/
 theorem inv_Gamma_add_inv_Gamma_inv_le_two {x : ℝ} (hx : 0 < x) :
     1 / Gamma x + 1 / Gamma x⁻¹ ≤ 2 := by
   nlinarith [inv_Gamma_sq_add_inv_Gamma_inv_sq_le_two hx,

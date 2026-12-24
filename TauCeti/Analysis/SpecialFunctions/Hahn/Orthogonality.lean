@@ -11,44 +11,52 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Saalschutz
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality and reflection of the Hahn polynomials
 
-For real `α`, `β` the Hahn polynomials `Q_n(x; α, β, N)`, `n ≤ N` (`TauCeti.hahn`), are orthogonal
-for the weight
+For real $`\alpha`, $`\beta` the Hahn polynomials $`Q_n(x; \alpha, \beta, N)`, $`n \le N`
+({name}`TauCeti.hahn`), are orthogonal for the weight
 
-`w_x = (α + 1)ₓ (β + 1)_{N-x} / (x! (N - x)!)`
+$`w_x = (\alpha + 1)_x (\beta + 1)_{N-x} / (x! (N - x)!)`
 
-on the points `x = 0, …, N`, as long as the factors `(α + 1)ₙ` of their denominators do not vanish
-(DLMF Table 18.19.1; Vilenkin–Klimyk, §8.5.1). The weight is positive when `α, β > -1`, and it has
-constant sign when `α, β < -N`; no sign is assumed here. The reflection `x ↦ N - x` exchanges `α`
-and `β`.
+on the points $`x = 0, \ldots, N`, as long as the factors $`(\alpha + 1)_n` of their denominators do
+not vanish (DLMF Table 18.19.1; Vilenkin–Klimyk, §8.5.1). The weight is positive when
+$`\alpha, \beta > -1`, and it has constant sign when $`\alpha, \beta < -N`; no sign is assumed here.
+The reflection $`x \mapsto N - x` exchanges $`\alpha` and $`\beta`.
 
-The proof is by finite sums. After multiplication by `(α + 1)ₙ`, the reflection is a
-Chu–Vandermonde sum. It expands `Q_m` in the products `(x - N)ⱼ`, `j ≤ m`, while the definition
-expands `Q_n` in the `(-x)ₖ`, `k ≤ n`. The weighted sum of `(-x)ₖ (x - N)ⱼ` is again a
-Chu–Vandermonde sum, and the remaining sum over `k` is a Saalschütz sum, which vanishes for `j < n`.
+The proof is by finite sums. After multiplication by $`(\alpha + 1)_n`, the reflection is a
+Chu–Vandermonde sum. It expands $`Q_m` in the products $`(x - N)_j`, $`j \le m`, while the
+definition expands $`Q_n` in the $`(-x)_k`, $`k \le n`. The weighted sum of $`(-x)_k (x - N)_j` is
+again a Chu–Vandermonde sum, and the remaining sum over $`k` is a Saalschütz sum, which vanishes for
+$`j < n`.
 
 ## Main results
 
-* `TauCeti.hahn_reflect`: `(α + 1)ₙ Q_n(x; α, β, N) = (-1)ⁿ (β + 1)ₙ Q_n(N - x; β, α, N)`.
-* `TauCeti.sum_hahn_mul_hahn_of_ne`: orthogonality for different degrees.
-* `TauCeti.sum_hahn_mul_hahn_self`: the norm, without a division by `2n + α + β + 1`.
-* `TauCeti.sum_hahn_mul_hahn`: both, with the norm of DLMF Table 18.19.1 multiplied by
-  `2n + α + β + 1`.
+* {forward}`TauCeti.hahn_reflect`:
+  $`(\alpha + 1)_n Q_n(x; \alpha, \beta, N) = (-1)^n (\beta + 1)_n Q_n(N - x; \beta, \alpha, N)`.
+* {forward}`TauCeti.sum_hahn_mul_hahn_of_ne`: orthogonality for different degrees.
+* {forward}`TauCeti.sum_hahn_mul_hahn_self`: the norm, without a division by
+  $`2n + \alpha + \beta + 1`.
+* {forward}`TauCeti.sum_hahn_mul_hahn`: both, with the norm of DLMF Table 18.19.1 multiplied by
+  $`2n + \alpha + \beta + 1`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, Table 18.19.1 and 18.20.5,
-  <https://dlmf.nist.gov/18.19>.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* NIST _Digital Library of Mathematical Functions_, Table 18.19.1 and 18.20.5,
+  {url}`https://dlmf.nist.gov/18.19`.
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.5.1, (4)–(7), p. 547, and (9), p. 548.
 
-The statements of `TauCeti.hahn_reflect` and, for `α, β > -1`, of `TauCeti.sum_hahn_mul_hahn` are
-adapted from B. Braams, `lean-SFVK` (<https://github.com/bjbraams/lean-SFVK>),
-`SFVK/ClebschGordan/Polynomials.lean`, where they are deduced from the hypergeometric theory of
-`lean-DLMF`; the proofs here are different.
+The statements of {forward}`TauCeti.hahn_reflect` and, for $`\alpha, \beta > -1`, of
+{forward}`TauCeti.sum_hahn_mul_hahn` are adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/ClebschGordan/Polynomials.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/ClebschGordan/Polynomials.lean),
+where they are deduced from the hypergeometric theory of lean-DLMF; the proofs here are different.
 -/
 
 public section
@@ -59,14 +67,14 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- The Hahn polynomial multiplied by `(α + 1)ₙ`, with the factors `(α + 1)ₖ` of the denominators
-cancelled, so that it is a polynomial in `α` and `β`. -/
+/-- The Hahn polynomial multiplied by $`(\alpha + 1)_n`, with the factors $`(\alpha + 1)_k` of the
+denominators cancelled, so that it is a polynomial in {lean}`α` and {lean}`β`. -/
 private def hahnCleared (N n : ℕ) (α β x : ℝ) : ℝ :=
   ∑ k ∈ range (n + 1), (-1) ^ k * n.choose k * (ascPochhammer ℝ k).eval (n + α + β + 1) *
     (ascPochhammer ℝ (n - k)).eval (α + 1 + k) *
     ((ascPochhammer ℝ k).eval (-x) / (ascPochhammer ℝ k).eval (-(N : ℝ)))
 
-/-- `TauCeti.hahnCleared` is `(α + 1)ₙ Q_n(x; α, β, N)`. -/
+/-- {name}`TauCeti.hahnCleared` is $`(\alpha + 1)_n Q_n(x; \alpha, \beta, N)`. -/
 private theorem ascPochhammer_eval_mul_hahn (N : ℕ) {n : ℕ} {α : ℝ}
     (hα : (ascPochhammer ℝ n).eval (α + 1) ≠ 0) (β x : ℝ) :
     (ascPochhammer ℝ n).eval (α + 1) * hahn N n α β x = hahnCleared N n α β x := by
@@ -78,8 +86,8 @@ private theorem ascPochhammer_eval_mul_hahn (N : ℕ) {n : ℕ} {α : ℝ}
   -- the default discharger is slow on the values of `ascPochhammer`
   field_simp (disch := first | assumption | positivity)
 
-/-- The sum over `k` that arises when the expansion `TauCeti.ascPochhammer_eval_neg_div` is inserted
-into `TauCeti.hahnCleared`, by Chu–Vandermonde. -/
+/-- The sum over $`k` that arises when the expansion {name}`TauCeti.ascPochhammer_eval_neg_div` is
+inserted into {name}`TauCeti.hahnCleared`, by Chu–Vandermonde. -/
 private theorem sum_choose_mul_choose (n j : ℕ) (α β : ℝ) :
     ∑ k ∈ range (n + 1), (-1) ^ k * (n.choose k * k.choose j : ℝ) *
         (ascPochhammer ℝ k).eval (n + α + β + 1) * (ascPochhammer ℝ (n - k)).eval (α + 1 + k) =
@@ -117,7 +125,8 @@ private theorem sum_choose_mul_choose (n j : ℕ) (α β : ℝ) :
         ring
     _ = _ := by rw [hV, pow_add]; ring
 
-/-- The reflection `x ↦ N - x`, `α ↔ β` of the cleared Hahn polynomial. -/
+/-- The reflection $`x \mapsto N - x`, $`\alpha \leftrightarrow \beta` of the cleared Hahn
+polynomial. -/
 private theorem hahnCleared_reflect {N n : ℕ} (hn : n ≤ N) (α β x : ℝ) :
     hahnCleared N n α β x = (-1) ^ n * hahnCleared N n β α (N - x) := by
   have hL (k) (hk : k ∈ range (n + 1)) : (ascPochhammer ℝ k).eval (-x) /
@@ -139,12 +148,13 @@ private theorem hahnCleared_reflect {N n : ℕ} (hn : n ≤ N) (α β x : ℝ) :
         exact sum_congr rfl fun k _ ↦ by ring
     _ = _ := by rw [h]; ring
 
-/-- The weight `(a)ₓ (b)_{N-x} / (x! (N - x)!)` on `{0, …, N}`, for `a = α + 1` and `b = β + 1`. -/
+/-- The weight $`(a)_x (b)_{N-x} / (x! (N - x)!)` on $`\{0, \ldots, N\}`, for $`a = \alpha + 1` and
+$`b = \beta + 1`. -/
 private def hahnWeight (N : ℕ) (a b : ℝ) (x : ℕ) : ℝ :=
   (ascPochhammer ℝ x).eval a * (ascPochhammer ℝ (N - x)).eval b / (x.factorial * (N - x).factorial)
 
-/-- The moment of `(-x)ₖ (x - N)ⱼ` for the Hahn weight, when `N = k + M + j`: the sum runs over
-`k ≤ x ≤ k + M` and is a Chu–Vandermonde sum. -/
+/-- The moment of $`(-x)_k (x - N)_j` for the Hahn weight, when $`N = k + M + j`: the sum runs over
+$`k \le x \le k + M` and is a Chu–Vandermonde sum. -/
 private theorem sum_hahnWeight_mul (a b : ℝ) (k M j : ℕ) :
     ∑ x ∈ range (k + M + j + 1), hahnWeight (k + M + j) a b x *
         ((ascPochhammer ℝ k).eval (-(x : ℝ)) *
@@ -178,8 +188,8 @@ private theorem sum_hahnWeight_mul (a b : ℝ) (k M j : ℕ) :
   field_simp
   ring
 
-/-- The sum over `k` in the pairing of `Q_n` with `(x - N)ⱼ`, `j ≤ n`, a Saalschütz sum: it vanishes
-unless `j = n`. -/
+/-- The sum over $`k` in the pairing of $`Q_n` with $`(x - N)_j`, $`j \le n`, a Saalschütz sum: it
+vanishes unless $`j = n`. -/
 private theorem sum_choose_mul_saalschutz {N n j : ℕ} (hn : n ≤ N) (hj : j ≤ n) (u : ℝ) :
     ∑ k ∈ range (N - j + 1), (-1) ^ k * (n.choose k : ℝ) * (ascPochhammer ℝ k).eval u *
         ((N - k).factorial / (N - j - k).factorial * (ascPochhammer ℝ (N - j - k)).eval
@@ -217,7 +227,8 @@ private theorem sum_choose_mul_saalschutz {N n j : ℕ} (hn : n ≤ N) (hj : j �
   · rw [Nat.choose_eq_zero_of_lt (by omega)]
     simp
 
-/-- The moment of `(-x)ₖ (x - N)ⱼ` vanishes when `N < k + j`: one factor is zero at every `x`. -/
+/-- The moment of $`(-x)_k (x - N)_j` vanishes when $`N < k + j`: one factor is zero at every $`x`.
+-/
 private theorem sum_hahnWeight_mul_of_lt (a b : ℝ) {N k j : ℕ} (h : N < k + j) :
     ∑ x ∈ range (N + 1), hahnWeight N a b x *
         ((ascPochhammer ℝ k).eval (-(x : ℝ)) * (ascPochhammer ℝ j).eval (x - (N : ℝ))) = 0 := by
@@ -228,7 +239,8 @@ private theorem sum_hahnWeight_mul_of_lt (a b : ℝ) {N k j : ℕ} (h : N < k + 
   · rw [show (x : ℝ) - N = -((N - x : ℕ) : ℝ) by rw [Nat.cast_sub hx]; ring,
       ascPochhammer_eval_neg_natCast_of_lt (by omega : N - x < j), mul_zero, mul_zero]
 
-/-- The contribution of the term `k` of `TauCeti.hahnCleared` to its pairing with `(x - N)ⱼ`. -/
+/-- The contribution of the term {lean}`k` of {name}`TauCeti.hahnCleared` to its pairing with
+$`(x - N)_j`. -/
 private theorem sum_hahnWeight_mul_term {N n j : ℕ} (hjN : j ≤ N) (k : ℕ) (α β : ℝ) :
     ∑ x ∈ range (N + 1), hahnWeight N (α + 1) (β + 1) x *
         ((-1) ^ k * n.choose k * (ascPochhammer ℝ k).eval (n + α + β + 1) *
@@ -258,8 +270,8 @@ private theorem sum_hahnWeight_mul_term {N n j : ℕ} (hjN : j ≤ N) (k : ℕ) 
         field_simp (disch := first | assumption | positivity)
       · rw [sum_hahnWeight_mul_of_lt _ _ (by omega), mul_zero, mul_zero]
 
-/-- The pairing of the cleared Hahn polynomial of degree `n` with `(x - N)ⱼ` vanishes for `j < n`,
-and is explicit for `j = n`. -/
+/-- The pairing of the cleared Hahn polynomial of degree {lean}`n` with $`(x - N)_j` vanishes for
+$`j < n`, and is explicit for $`j = n`. -/
 private theorem sum_hahnWeight_mul_hahnCleared {N n j : ℕ} (hn : n ≤ N) (hj : j ≤ n) (α β : ℝ) :
     ∑ x ∈ range (N + 1), hahnWeight N (α + 1) (β + 1) x *
         hahnCleared N n α β x * (ascPochhammer ℝ j).eval (x - (N : ℝ)) =
@@ -284,8 +296,8 @@ private theorem sum_hahnWeight_mul_hahnCleared {N n j : ℕ} (hn : n ≤ N) (hj 
     ring
   · rw [mul_zero]
 
-/-- Orthogonality of the cleared Hahn polynomials of degrees `m ≤ n`: by the reflection, the one of
-degree `m` is a combination of the `(x - N)ⱼ` with `j ≤ m`. -/
+/-- Orthogonality of the cleared Hahn polynomials of degrees $`m \le n`: by the reflection, the one
+of degree {lean}`m` is a combination of the $`(x - N)_j` with $`j \le m`. -/
 private theorem sum_hahnWeight_mul_hahnCleared_mul_hahnCleared {N n m : ℕ} (hn : n ≤ N)
     (hm : m ≤ n) (α β : ℝ) :
     ∑ x ∈ range (N + 1), hahnWeight N (α + 1) (β + 1) x *
@@ -329,8 +341,9 @@ private theorem sum_hahnWeight_mul_hahnCleared_mul_hahnCleared {N n m : ℕ} (hn
         · rw [sum_eq_zero fun j hj ↦ ?_, mul_zero]
           rw [ite_eq_right (by have := mem_range.1 hj; omega), mul_zero]
 
-/-- **The reflection `x ↦ N - x` of the Hahn polynomials** (Vilenkin–Klimyk, §8.5.1 (9)):
-`(α + 1)ₙ Q_n(x; α, β, N) = (-1)ⁿ (β + 1)ₙ Q_n(N - x; β, α, N)`, for every real `x`. -/
+/-- *The reflection $`x \mapsto N - x` of the Hahn polynomials* (Vilenkin–Klimyk, §8.5.1 (9)):
+$`(\alpha + 1)_n Q_n(x; \alpha, \beta, N) = (-1)^n (\beta + 1)_n Q_n(N - x; \beta, \alpha, N)`, for
+every real {lean}`x`. -/
 theorem hahn_reflect {N n : ℕ} (hn : n ≤ N) {α β : ℝ}
     (hα : (ascPochhammer ℝ n).eval (α + 1) ≠ 0) (hβ : (ascPochhammer ℝ n).eval (β + 1) ≠ 0)
     (x : ℝ) :
@@ -339,8 +352,10 @@ theorem hahn_reflect {N n : ℕ} (hn : n ≤ N) {α β : ℝ}
   rw [ascPochhammer_eval_mul_hahn N hα, mul_assoc, ascPochhammer_eval_mul_hahn N hβ,
     hahnCleared_reflect hn]
 
-/-- **Orthogonality of the Hahn polynomials** of different degrees `n, m ≤ N` for the weight
-`(α + 1)ₓ (β + 1)_{N-x} / (x! (N - x)!)` on `{0, …, N}`. The weight need not be positive. -/
+/-- *Orthogonality of the Hahn polynomials* of different degrees $`n, m \le N` for the weight
+$`(\alpha + 1)_x (\beta + 1)_{N-x} / (x! (N - x)!)` on $`\{0, \ldots, N\}`. The weight need not be
+positive.
+-/
 theorem sum_hahn_mul_hahn_of_ne {N n m : ℕ} (hn : n ≤ N) (hm : m ≤ N) (hnm : n ≠ m) {α : ℝ}
     (hα : (ascPochhammer ℝ n).eval (α + 1) ≠ 0) (hα' : (ascPochhammer ℝ m).eval (α + 1) ≠ 0)
     (β : ℝ) :
@@ -359,10 +374,10 @@ theorem sum_hahn_mul_hahn_of_ne {N n m : ℕ} (hn : n ≤ N) (hm : m ≤ N) (hnm
   rw [← key, mul_sum]
   exact sum_congr rfl fun x _ ↦ by ring
 
-/-- **The norm of the Hahn polynomials.** The sum of `Q_n(x; α, β, N)²` for the weight
-`(α + 1)ₓ (β + 1)_{N-x} / (x! (N - x)!)` on `{0, …, N}` is
-`(-1)ⁿ (n + α + β + 1)ₙ (2n + α + β + 2)_{N-n} (β + 1)ₙ n! / ((α + 1)ₙ (-N)ₙ N!)`. This form has no
-exception at `2n + α + β + 1 = 0`. -/
+/-- *The norm of the Hahn polynomials.* The sum of $`Q_n(x; \alpha, \beta, N)^2` for the weight
+$`(\alpha + 1)_x (\beta + 1)_{N-x} / (x! (N - x)!)` on $`\{0, \ldots, N\}` is
+$`(-1)^n (n + \alpha + \beta + 1)_n (2n + \alpha + \beta + 2)_{N-n} (\beta + 1)_n n! / ((\alpha + 1)_n (-N)_n N!)`.
+This form has no exception at $`2n + \alpha + \beta + 1 = 0`. -/
 theorem sum_hahn_mul_hahn_self {N n : ℕ} (hn : n ≤ N) {α : ℝ}
     (hα : (ascPochhammer ℝ n).eval (α + 1) ≠ 0) (β : ℝ) :
     ∑ x ∈ range (N + 1),
@@ -384,10 +399,12 @@ theorem sum_hahn_mul_hahn_self {N n : ℕ} (hn : n ≤ N) {α : ℝ}
     _ = _ := key
     _ = _ := by field_simp
 
-/-- **Orthogonality of the Hahn polynomials** (DLMF Table 18.19.1; Vilenkin–Klimyk, §8.5.1
-(6)–(7)), multiplied through by `2n + α + β + 1`: for real `α`, `β` with `(α + 1)ₙ ≠ 0` and
-`(α + 1)ₘ ≠ 0`, and the weight `(α + 1)ₓ (β + 1)_{N-x} / (x! (N - x)!)` on `{0, …, N}`. For
-`2n + α + β + 1 = 0` both sides are `0` and `TauCeti.sum_hahn_mul_hahn_self` gives the norm. -/
+/-- *Orthogonality of the Hahn polynomials* (DLMF Table 18.19.1; Vilenkin–Klimyk, §8.5.1 (6)–(7)),
+multiplied through by $`2n + \alpha + \beta + 1`: for real {lean}`α`, {lean}`β` with
+$`(\alpha + 1)_n \ne 0` and $`(\alpha + 1)_m \ne 0`, and the weight
+$`(\alpha + 1)_x (\beta + 1)_{N-x} / (x! (N - x)!)` on $`\{0, \ldots, N\}`. For
+$`2n + \alpha + \beta + 1 = 0` both sides are $`0` and {name}`TauCeti.sum_hahn_mul_hahn_self` gives
+the norm. -/
 theorem sum_hahn_mul_hahn {N n m : ℕ} (hn : n ≤ N) (hm : m ≤ N) {α β : ℝ}
     (hα : (ascPochhammer ℝ n).eval (α + 1) ≠ 0) (hα' : (ascPochhammer ℝ m).eval (α + 1) ≠ 0) :
     (2 * n + α + β + 1) * ∑ x ∈ Finset.range (N + 1),

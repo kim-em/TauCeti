@@ -6,40 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Mellin weight `η t^(-1-η)` on `(1, ∞)`
+# The Mellin weight $`\eta t^{-1-\eta}` on $`(1, \infty)`
 
-For `η > 0` the density `η t^(-1-η)` is a probability density on `(1, ∞)`. This file studies the
-normalized weighted integral
+For $`\eta > 0` the density $`\eta t^{-1-\eta}` is a probability density on $`(1, \infty)`. This
+file studies the normalized weighted integral
 
-`mellinWeightIntegral η f = η ∫_{t > 1} t^(-1-η) f(t) dt`
+$`\operatorname{mellinWeightIntegral}(\eta, f) = \eta \int_{t > 1} t^{-1-\eta} f(t)\,dt`
 
-of a function `f` with values in a real Banach space. After the substitution `t = exp u` the
-density becomes the exponential density `η exp(-η u)` on `u > 0`, whose mean is `η⁻¹`. This is
-the scalar half of the Mellin smoothing of weighted prime sums: a bound `A(t) ≤ f(t)` on a prime
-sum becomes the bound `mellinWeightIntegral η f` on its smoothed version, and the integrals below
-evaluate the majorants that occur.
+of a function $`f` with values in a real Banach space. After the substitution $`t = \exp u` the
+density becomes the exponential density $`\eta \exp(-\eta u)` on $`u > 0`, whose mean is
+$`\eta^{-1}`. This is the scalar half of the Mellin smoothing of weighted prime sums: a bound
+$`A(t) \le f(t)` on a prime sum becomes the bound $`\operatorname{mellinWeightIntegral}(\eta, f)` on
+its smoothed version, and the integrals below evaluate the majorants that occur.
 
 ## Main results
 
-* `TauCeti.mellinWeightIntegral_eq_integral_exp`: the substitution `t = exp u`;
-* `TauCeti.mellinWeightIntegral_def`, `TauCeti.mellinWeightIntegral_congr_ae`,
-  `TauCeti.mellinWeightIntegral_congr`: unfolding the definition, and dependence only on the
-  almost-everywhere class on `(1, ∞)`;
-* `TauCeti.mellinWeightIntegral_add`, `TauCeti.mellinWeightIntegral_sub`,
-  `TauCeti.mellinWeightIntegral_smul`, `TauCeti.mellinWeightIntegral_neg`: linearity;
-* `TauCeti.mellinWeightIntegral_mono`, `TauCeti.norm_mellinWeightIntegral_le`: monotonicity and
-  the norm bound under an integrable majorant;
-* `TauCeti.mellinWeightIntegral_const`: `η ∫_{t > 1} t^(-1-η) dt = 1`, so constants integrate
-  to themselves;
-* `TauCeti.integrableOn_rpow_mul_log`, `TauCeti.integrableOn_rpow_mul_one_add_log_sq`:
-  integrability of `t^(-1-η) log t` and `t^(-1-η) (1 + log t)²` on `(1, ∞)`, the latter via
-  `TauCeti.one_add_log_sq_le`;
-* `TauCeti.mellinWeightIntegral_log`: `η ∫_{t > 1} t^(-1-η) log t dt = η⁻¹`;
-* `TauCeti.mellinWeightIntegral_log_log_le`: Jensen's bound
-  `η ∫_{t > 1} t^(-1-η) log log(3t) dt ≤ log(log 3 + η⁻¹)`;
-* `TauCeti.log_log_three_add_inv_le`: `log(log 3 + η⁻¹) ≤ 2 log(2/η)` for `0 < η ≤ 1`.
+* {forward}`TauCeti.mellinWeightIntegral_eq_integral_exp`: the substitution $`t = \exp u`;
+* {forward}`TauCeti.mellinWeightIntegral_def`, {forward}`TauCeti.mellinWeightIntegral_congr_ae`,
+  {forward}`TauCeti.mellinWeightIntegral_congr`: unfolding the definition, and dependence only on
+  the almost-everywhere class on $`(1, \infty)`;
+* {forward}`TauCeti.mellinWeightIntegral_add`, {forward}`TauCeti.mellinWeightIntegral_sub`,
+  {forward}`TauCeti.mellinWeightIntegral_smul`, {forward}`TauCeti.mellinWeightIntegral_neg`:
+  linearity;
+* {forward}`TauCeti.mellinWeightIntegral_mono`, {forward}`TauCeti.norm_mellinWeightIntegral_le`:
+  monotonicity and the norm bound under an integrable majorant;
+* {forward}`TauCeti.mellinWeightIntegral_const`: $`\eta \int_{t > 1} t^{-1-\eta} dt = 1`, so
+  constants integrate to themselves;
+* {forward}`TauCeti.integrableOn_rpow_mul_log`,
+  {forward}`TauCeti.integrableOn_rpow_mul_one_add_log_sq`: integrability of $`t^{-1-\eta} \log t`
+  and $`t^{-1-\eta} (1 + \log t)^2` on $`(1, \infty)`, the latter via
+  {forward}`TauCeti.one_add_log_sq_le`;
+* {forward}`TauCeti.mellinWeightIntegral_log`:
+  $`\eta \int_{t > 1} t^{-1-\eta} \log t dt = \eta^{-1}`;
+* {forward}`TauCeti.mellinWeightIntegral_log_log_le`: Jensen's bound
+  $`\eta \int_{t > 1} t^{-1-\eta} \log \log(3t) dt \le \log(\log 3 + \eta^{-1})`;
+* {forward}`TauCeti.log_log_three_add_inv_le`: $`\log(\log 3 + \eta^{-1}) \le 2 \log(2/\eta)` for
+  $`0 < \eta \le 1`.
 -/
 
 public section
@@ -50,29 +57,30 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The normalized Mellin weight integral `η ∫_{t > 1} t^(-1-η) f(t) dt`. For `η > 0` the
-weight `η t^(-1-η)` is a probability density on `(1, ∞)` (`mellinWeightIntegral_const`). -/
+/-- The normalized Mellin weight integral $`\eta \int_{t > 1} t^{-1-\eta} f(t) dt`. For $`\eta > 0`
+the weight $`\eta t^{-1-\eta}` is a probability density on $`(1, \infty)`
+({forward}`mellinWeightIntegral_const`). -/
 noncomputable def mellinWeightIntegral (η : ℝ) (f : ℝ → E) : E :=
   η • ∫ t in Ioi 1, t ^ (-1 - η) • f t
 
 theorem mellinWeightIntegral_def (η : ℝ) (f : ℝ → E) :
     mellinWeightIntegral η f = η • ∫ t in Ioi 1, t ^ (-1 - η) • f t := (rfl)
 
-/-- The Mellin weight integral depends only on the almost-everywhere class of `f` on
-`(1, ∞)`. -/
+/-- The Mellin weight integral depends only on the almost-everywhere class of {lean}`f` on
+$`(1, \infty)`. -/
 theorem mellinWeightIntegral_congr_ae {η : ℝ} {f g : ℝ → E}
     (h : f =ᵐ[volume.restrict (Ioi 1)] g) :
     mellinWeightIntegral η f = mellinWeightIntegral η g := by
   rw [mellinWeightIntegral_def, mellinWeightIntegral_def,
     integral_congr_ae (h.mono fun t ht ↦ by rw [ht])]
 
-/-- The Mellin weight integral depends only on the values of `f` on `(1, ∞)`. -/
+/-- The Mellin weight integral depends only on the values of {lean}`f` on $`(1, \infty)`. -/
 theorem mellinWeightIntegral_congr {η : ℝ} {f g : ℝ → E} (h : ∀ t ∈ Ioi 1, f t = g t) :
     mellinWeightIntegral η f = mellinWeightIntegral η g :=
   mellinWeightIntegral_congr_ae ((ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ h))
 
-/-- The substitution `t = exp u` turns the Mellin weight into the exponential density
-`η exp(-η u)` on `u > 0`. -/
+/-- The substitution $`t = \exp u` turns the Mellin weight into the exponential density
+$`\eta \exp(-\eta u)` on $`u > 0`. -/
 theorem mellinWeightIntegral_eq_integral_exp (η : ℝ) (f : ℝ → E) :
     mellinWeightIntegral η f = η • ∫ u in Ioi 0, exp (-(η * u)) • f (exp u) := by
   have h := integral_comp_exp_Ioi (fun t ↦ t ^ (-1 - η) • f t) 0
@@ -118,8 +126,8 @@ theorem mellinWeightIntegral_mono {η : ℝ} (hη : 0 ≤ η) {f g : ℝ → ℝ
   refine smul_le_smul_of_nonneg_left (setIntegral_mono_on hf hg measurableSet_Ioi fun t ht ↦ ?_) hη
   exact mul_le_mul_of_nonneg_left (hfg t ht) (rpow_nonneg (zero_le_one.trans (le_of_lt ht)) _)
 
-/-- A real majorant `g` of `‖f‖` that is integrable against the weight bounds the Mellin weight
-integral of `f`; no integrability of `f` is needed. -/
+/-- A real majorant {lean}`g` of $`\|f\|` that is integrable against the weight bounds the Mellin
+weight integral of {lean}`f`; no integrability of {lean}`f` is needed. -/
 theorem norm_mellinWeightIntegral_le {η : ℝ} (hη : 0 ≤ η) {f : ℝ → E} {g : ℝ → ℝ}
     (hg : IntegrableOn (fun t ↦ t ^ (-1 - η) * g t) (Ioi 1)) (hfg : ∀ t ∈ Ioi 1, ‖f t‖ ≤ g t) :
     ‖mellinWeightIntegral η f‖ ≤ mellinWeightIntegral η g := by
@@ -130,19 +138,19 @@ theorem norm_mellinWeightIntegral_le {η : ℝ} (hη : 0 ≤ η) {f : ℝ → E}
   rw [norm_smul, norm_of_nonneg ht0]
   exact mul_le_mul_of_nonneg_left (hfg t ht) ht0
 
-/-- The Mellin weight `t^(-1-η)` is integrable on `(1, ∞)` for `η > 0`. -/
+/-- The Mellin weight $`t^{-1-\eta}` is integrable on $`(1, \infty)` for $`\eta > 0`. -/
 theorem integrableOn_rpow_neg_one_sub {η : ℝ} (hη : 0 < η) :
     IntegrableOn (fun t : ℝ ↦ t ^ (-1 - η)) (Ioi 1) :=
   integrableOn_Ioi_rpow_of_lt (by linarith) zero_lt_one
 
-/-- `η ∫_{t > 1} t^(-1-η) c dt = c`: the Mellin weight is a probability density. -/
+/-- $`\eta \int_{t > 1} t^{-1-\eta} c dt = c`: the Mellin weight is a probability density. -/
 theorem mellinWeightIntegral_const [CompleteSpace E] {η : ℝ} (hη : 0 < η) (c : E) :
     mellinWeightIntegral η (fun _ ↦ c) = c := by
   rw [mellinWeightIntegral_def, integral_smul_const,
     integral_Ioi_rpow_of_lt (by linarith) zero_lt_one, smul_smul]
   simp [show -1 - η + 1 = -η by ring, hη.ne']
 
-/-- For `η > 0`, `t ↦ t^(-1-η) log t` is integrable on `(1, ∞)`. -/
+/-- For $`\eta > 0`, $`t \mapsto t^{-1-\eta} \log t` is integrable on $`(1, \infty)`. -/
 theorem integrableOn_rpow_mul_log {η : ℝ} (hη : 0 < η) :
     IntegrableOn (fun t ↦ t ^ (-1 - η) * log t) (Ioi 1) := by
   -- majorize by `(2 / η) t^(-1-η/2)`, using `log t ≤ (2 / η) t^(η/2)`
@@ -159,13 +167,14 @@ theorem integrableOn_rpow_mul_log {η : ℝ} (hη : 0 < η) :
         field_simp
         ring_nf
 
-/-- `x^(-η) (log x / x) = log x / x^(1+η)` for `x > 0`. -/
+/-- $`x^{-\eta} (\log x / x) = \log x / x^{1+\eta}` for $`x > 0`. -/
 theorem rpow_neg_mul_log_div {x η : ℝ} (hx : 0 < x) :
     x ^ (-η) * (log x / x) = log x / x ^ (1 + η) := by
   rw [rpow_add hx, rpow_one, rpow_neg hx.le]
   field_simp
 
-/-- `(1 + log t)² ≤ exp(η/2) (4/η)² t^(η/2)` for `t ≥ 1`, from `log(e t) ≤ (e t)^(η/4) / (η/4)`. -/
+/-- $`(1 + \log t)^2 \le \exp(\eta/2) (4/\eta)^2 t^{\eta/2}` for $`t \ge 1`, from
+$`\log(e t) \le (e t)^{\eta/4} / (\eta/4)`. -/
 theorem one_add_log_sq_le {η t : ℝ} (hη : 0 < η) (ht : 1 ≤ t) :
     (1 + log t) ^ 2 ≤ exp (η / 2) * (4 / η) ^ 2 * t ^ (η / 2) := by
   have ht0 : 0 < t := by linarith
@@ -182,7 +191,7 @@ theorem one_add_log_sq_le {η t : ℝ} (hη : 0 < η) (ht : 1 ≤ t) :
       rw [show η / 4 * 2 = η / 2 by ring]
       field_simp
 
-/-- The majorant `t^(-1-η) (1 + log t)²` is integrable on `(1, ∞)` for `η > 0`. -/
+/-- The majorant $`t^{-1-\eta} (1 + \log t)^2` is integrable on $`(1, \infty)` for $`\eta > 0`. -/
 theorem integrableOn_rpow_mul_one_add_log_sq {η : ℝ} (hη : 0 < η) :
     IntegrableOn (fun t ↦ t ^ (-1 - η) * (1 + log t) ^ 2) (Ioi 1) := by
   refine ((integrableOn_Ioi_rpow_of_lt (a := -1 - η / 2) (by linarith) zero_lt_one).const_mul
@@ -197,8 +206,8 @@ theorem integrableOn_rpow_mul_one_add_log_sq {η : ℝ} (hη : 0 < η) :
         rw [mul_left_comm, ← rpow_add ht0]
         ring_nf
 
-/-- `η ∫_{t > 1} t^(-1-η) log t dt = η⁻¹`: the exponential density `η exp(-η u)` has mean
-`η⁻¹`. -/
+/-- $`\eta \int_{t > 1} t^{-1-\eta} \log t dt = \eta^{-1}`: the exponential density
+$`\eta \exp(-\eta u)` has mean $`\eta^{-1}`. -/
 theorem mellinWeightIntegral_log {η : ℝ} (hη : 0 < η) :
     mellinWeightIntegral η log = η⁻¹ := by
   rw [mellinWeightIntegral_eq_integral_exp]
@@ -211,7 +220,7 @@ theorem mellinWeightIntegral_log {η : ℝ} (hη : 0 < η) :
   rw [this, h, smul_eq_mul, rpow_two]
   field_simp
 
-/-- For `η > 0`, `t ↦ t^(-1-η) log log(3t)` is integrable on `(1, ∞)`. -/
+/-- For $`\eta > 0`, $`t \mapsto t^{-1-\eta} \log \log(3t)` is integrable on $`(1, \infty)`. -/
 theorem integrableOn_rpow_mul_log_log {η : ℝ} (hη : 0 < η) :
     IntegrableOn (fun t ↦ t ^ (-1 - η) * log (log (3 * t))) (Ioi 1) := by
   -- majorize `|log y|` by `y + (log 3)⁻¹` for `y = log (3t) ≥ log 3`, which is linear in `log t`
@@ -233,9 +242,9 @@ theorem integrableOn_rpow_mul_log_log {η : ℝ} (hη : 0 < η) :
   rw [log_mul (by norm_num) ht0.ne']
   ring
 
-/-- **Jensen's bound** for the Mellin weight: `η ∫_{t > 1} t^(-1-η) log log(3t) dt` is at most
-`log(log 3 + η⁻¹)`. After `t = exp u` this is Jensen's inequality for the concave `log` and the
-exponential density, whose mean is `η⁻¹`. -/
+/-- *Jensen's bound* for the Mellin weight: $`\eta \int_{t > 1} t^{-1-\eta} \log \log(3t) dt` is at
+most $`\log(\log 3 + \eta^{-1})`. After $`t = \exp u` this is Jensen's inequality for the concave
+{name}`log` and the exponential density, whose mean is $`\eta^{-1}`. -/
 theorem mellinWeightIntegral_log_log_le {η : ℝ} (hη : 0 < η) :
     mellinWeightIntegral η (fun t ↦ log (log (3 * t))) ≤ log (log 3 + η⁻¹) := by
   -- bound `log y` by its tangent line at `m = log 3 + η⁻¹`, which is affine in `log t`
@@ -271,8 +280,8 @@ theorem mellinWeightIntegral_log_log_le {η : ℝ} (hη : 0 < η) :
           smul_eq_mul, ha, hm_def]
         ring
 
-/-- The absolute form of Jensen's bound used for small `η`: `log(log 3 + η⁻¹) ≤ 2 log(2/η)` for
-`0 < η ≤ 1`. -/
+/-- The absolute form of Jensen's bound used for small {lean}`η`:
+$`\log(\log 3 + \eta^{-1}) \le 2 \log(2/\eta)` for $`0 < \eta \le 1`. -/
 theorem log_log_three_add_inv_le {η : ℝ} (hη : 0 < η) (hη1 : η ≤ 1) :
     log (log 3 + η⁻¹) ≤ 2 * log (2 / η) := by
   have hlog3 : log 3 ≤ 2 := by linarith [log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)]

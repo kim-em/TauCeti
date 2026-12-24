@@ -8,28 +8,32 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic divergence of `∫∫ (|t - s| + c)⁻¹` over a square
+# The logarithmic divergence of $`\iint (|t - s| + c)^{-1}` over a square
 
-For `c > 0` the kernel `(s, t) ↦ 1 / (|t - s| + c)` on `ℝ × ℝ` is continuous and bounded by
-`1 / c`, so it is integrable against every finite measure. Its integral over the square
-`[0, L)²` is not `O(L)`: it grows like `L log L`. Precisely,
+For $`c > 0` the kernel $`(s, t) \mapsto 1 / (|t - s| + c)` on $`\mathbb{R} \times \mathbb{R}` is
+continuous and bounded by $`1 / c`, so it is integrable against every finite measure. Its integral
+over the square $`[0, L)^2` is not $`O(L)`: it grows like $`L \log L`. Precisely,
 
-`(L / 2) log (L / (2c) + 1) ≤ ∫∫_{[0, L)²} 1 / (|t - s| + c) ds dt`.
+$`(L / 2) \log (L / (2c) + 1) \le \iint_{[0, L)^2} 1 / (|t - s| + c) \, ds \, dt`.
 
-The row integral at `s ∈ [0, L)` is at least `log ((s + c) / c)`, which comes from integrating
-`1 / (s + c - t)` over `t ∈ (0, s]`. The rows with `s ≥ L / 2` then give the bound. Lower
-bounds of this shape show that `L²_t` Strichartz-type estimates fail at an endpoint, where a
-time-averaged kernel decays only like `|t - s|⁻¹`.
+The row integral at $`s \in [0, L)` is at least $`\log ((s + c) / c)`, which comes from integrating
+$`1 / (s + c - t)` over $`t \in (0, s]`. The rows with $`s \ge L / 2` then give the bound. Lower
+bounds of this shape show that $`L^2_t` Strichartz-type estimates fail at an endpoint, where a
+time-averaged kernel decays only like $`|t - s|^{-1}`.
 
 ## Main results
 
-* `TauCeti.integrable_one_div_abs_sub_add`: the kernel is integrable against a finite measure.
-* `TauCeti.log_le_setIntegral_one_div_abs_sub_add`: the row integral over `[0, L)` at
-  `s ∈ [0, L)` is at least `log ((s + c) / c)`.
-* `TauCeti.mul_log_le_integral_one_div_abs_sub_add`: the integral over `[0, L)²` is at least
-  `(L / 2) log (L / (2c) + 1)`.
+* {forward}`TauCeti.integrable_one_div_abs_sub_add`: the kernel is integrable against a finite
+  measure.
+* {forward}`TauCeti.log_le_setIntegral_one_div_abs_sub_add`: the row integral over $`[0, L)` at
+  $`s \in [0, L)` is at least $`\log ((s + c) / c)`.
+* {forward}`TauCeti.mul_log_le_integral_one_div_abs_sub_add`: the integral over $`[0, L)^2` is at
+  least $`(L / 2) \log (L / (2c) + 1)`.
 -/
 
 public section
@@ -40,13 +44,13 @@ namespace TauCeti
 
 variable {c : ℝ}
 
-/-- For `c > 0`, the kernel `(s, t) ↦ 1 / (|t - s| + c)` is continuous. -/
+/-- For $`c > 0`, the kernel $`(s, t) \mapsto 1 / (|t - s| + c)` is continuous. -/
 theorem continuous_one_div_abs_sub_add (hc : 0 < c) :
     Continuous fun p : ℝ × ℝ ↦ 1 / (|p.2 - p.1| + c) :=
   continuous_const.div (by fun_prop) fun p ↦ by positivity
 
-/-- For `c > 0`, the kernel `(s, t) ↦ 1 / (|t - s| + c)` is integrable against every finite
-measure on `ℝ × ℝ`, being continuous and bounded by `1 / c`. -/
+/-- For $`c > 0`, the kernel $`(s, t) \mapsto 1 / (|t - s| + c)` is integrable against every finite
+measure on $`\mathbb{R} \times \mathbb{R}`, being continuous and bounded by $`1 / c`. -/
 theorem integrable_one_div_abs_sub_add (hc : 0 < c) {μ : Measure (ℝ × ℝ)} [IsFiniteMeasure μ] :
     Integrable (fun p : ℝ × ℝ ↦ 1 / (|p.2 - p.1| + c)) μ := by
   refine Integrable.mono' (integrable_const (1 / c))
@@ -54,8 +58,8 @@ theorem integrable_one_div_abs_sub_add (hc : 0 < c) {μ : Measure (ℝ × ℝ)} 
   rw [Real.norm_of_nonneg (by positivity)]
   exact one_div_le_one_div_of_le hc (le_add_of_nonneg_left (abs_nonneg _))
 
-/-- For `c > 0` and `s ∈ [0, L)`, the integral of `t ↦ 1 / (|t - s| + c)` over `[0, L)` is at
-least `log ((s + c) / c)`. -/
+/-- For $`c > 0` and $`s \in [0, L)`, the integral of $`t \mapsto 1 / (|t - s| + c)` over $`[0, L)`
+is at least $`\log ((s + c) / c)`. -/
 theorem log_le_setIntegral_one_div_abs_sub_add (hc : 0 < c) {L s : ℝ} (hs : s ∈ Ico 0 L) :
     Real.log ((s + c) / c) ≤ ∫ t in Ico 0 L, 1 / (|t - s| + c) := by
   have hcont : Continuous fun t : ℝ ↦ 1 / (|t - s| + c) :=
@@ -72,8 +76,8 @@ theorem log_le_setIntegral_one_div_abs_sub_add (hc : 0 < c) {L s : ℝ} (hs : s 
         (ae_of_all _ fun t ↦ by positivity)
         (Filter.Eventually.of_forall fun t ht ↦ ⟨ht.1.le, ht.2.trans_lt hs.2⟩)
 
-/-- **The logarithmic divergence.** For `c > 0` and `L ≥ 0`,
-`∫∫_{[0, L)²} 1 / (|t - s| + c) ≥ (L / 2) log (L / (2c) + 1)`. -/
+/-- *The logarithmic divergence.* For $`c > 0` and $`L \ge 0`,
+$`\iint_{[0, L)^2} 1 / (|t - s| + c) \ge (L / 2) \log (L / (2c) + 1)`. -/
 theorem mul_log_le_integral_one_div_abs_sub_add (hc : 0 < c) {L : ℝ} (hL : 0 ≤ L) :
     L / 2 * Real.log (L / (2 * c) + 1) ≤ ∫ p, 1 / (|p.2 - p.1| + c) ∂
       ((volume.restrict (Ico 0 L)).prod (volume.restrict (Ico 0 L))) := by

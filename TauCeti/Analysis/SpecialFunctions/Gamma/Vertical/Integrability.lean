@@ -10,25 +10,29 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Vertical
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentially weighted integrability of the Gamma function on vertical lines
 
-On a vertical line `Re z = x` with `x` not a nonpositive integer, `Γ(z) exp (θ |Im z|)` is
-integrable for every `θ < π / 2`. This follows from Stirling's bound
-`‖Γ(x + i y)‖ ≤ C (1 + |y|) ^ (x - 1/2) exp (-π |y| / 2)`
-(`TauCeti.exists_norm_Gamma_vertical_line_le`, [DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9)):
-the weight leaves a factor `exp (-(π / 2 - θ) |y|)`, and `(1 + |y|) ^ (x - 1/2)` times that
-factor is integrable (`TauCeti.integrable_one_add_abs_rpow_mul_exp_neg_mul_abs`).
+On a vertical line $`\operatorname{Re} z = x` with $`x` not a nonpositive integer,
+$`\Gamma(z) \exp (\theta |\operatorname{Im} z|)` is integrable for every $`\theta < \pi / 2`. This
+follows from Stirling's bound $`\|\Gamma(x + i y)\| \le C (1 + |y|)^{x - 1/2} \exp (-\pi |y| / 2)`
+({name}`TauCeti.exists_norm_Gamma_vertical_line_le`, [DLMF 5.11.9](https://dlmf.nist.gov/5.11.E9)):
+the weight leaves a factor $`\exp (-(\pi / 2 - \theta) |y|)`, and $`(1 + |y|)^{x - 1/2}` times that
+factor is integrable ({name}`TauCeti.integrable_one_add_abs_rpow_mul_exp_neg_mul_abs`).
 
 ## Main results
 
-* `TauCeti.verticalIntegrable_Gamma_mul_exp_mul_abs_im`: `Γ(z) exp (θ |Im z|)` is integrable on
-  every pole-free vertical line, for `θ < π / 2`.
+* {forward}`TauCeti.verticalIntegrable_Gamma_mul_exp_mul_abs_im`:
+  $`\Gamma(z) \exp (\theta |\operatorname{Im} z|)` is integrable on every pole-free vertical line,
+  for $`\theta < \pi / 2`.
 
-The statement follows the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Gamma/VerticalStrips.lean`, whose proof goes through the product formula for `|Γ|`
-instead of Stirling's formula.
+The statement follows the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/Gamma/VerticalStrips.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Gamma/VerticalStrips.lean),
+whose proof goes through the product formula for $`|\Gamma|` instead of Stirling's formula.
 -/
 
 public section
@@ -39,8 +43,8 @@ namespace TauCeti
 
 open Complex
 
-/-- On a vertical line `Re z = x` with `x` not a nonpositive integer, `Γ(z) exp (θ |Im z|)` is
-integrable for every `θ < π / 2`. -/
+/-- On a vertical line $`\operatorname{Re} z = x` with {lean}`x` not a nonpositive integer,
+$`\Gamma(z) \exp (\theta |\operatorname{Im} z|)` is integrable for every $`\theta < \pi / 2`. -/
 theorem verticalIntegrable_Gamma_mul_exp_mul_abs_im {x θ : ℝ} (hx : ∀ n : ℕ, x ≠ -n)
     (hθ : θ < π / 2) :
     VerticalIntegrable (fun z ↦ Gamma z * (Real.exp (θ * |z.im|) : ℂ)) x := by

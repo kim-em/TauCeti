@@ -10,12 +10,14 @@ public import TauCeti.RingTheory.Polynomial.Jacobi.Basic
 import TauCeti.Analysis.OrthogonalPolynomials.Jacobi
 import TauCeti.Analysis.OrthogonalPolynomials.Zeros
 
+set_option doc.verso true
+
 /-!
 # Zeros of the Jacobi polynomials
 
-The zeros of `Pₙ^{(α,β)}` for `α, β > -1` give distinct quadrature nodes strictly between
-the endpoints of the Jacobi interval. The general location theorem for monic orthogonal
-polynomials applies because the Jacobi weight is concentrated on `(-1, 1)`.
+The zeros of $`P_n^{(\alpha,\beta)}` for $`\alpha, \beta > -1` give distinct quadrature nodes
+strictly between the endpoints of the Jacobi interval. The general location theorem for monic
+orthogonal polynomials applies because the Jacobi weight is concentrated on $`(-1, 1)`.
 
 See DLMF §§18.2(vi), 18.16(ii).
 -/
@@ -26,8 +28,8 @@ open TauCeti.OrthogonalPolynomials
 
 namespace Polynomial
 
-/-- For `α, β > -1`, the Jacobi polynomial `Pₙ^{(α,β)}` has `n` simple real roots,
-all in `(-1, 1)`. -/
+/-- For $`\alpha, \beta > -1`, the Jacobi polynomial $`P_n^{(\alpha,\beta)}` has {lean}`n` simple
+real roots, all in $`(-1, 1)`. -/
 theorem roots_jacobi {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) (n : ℕ) :
     (jacobi α β n).roots.Nodup ∧ (jacobi α β n).roots.card = n ∧
       ∀ x ∈ (jacobi α β n).roots, x ∈ Set.Ioo (-1 : ℝ) 1 := by

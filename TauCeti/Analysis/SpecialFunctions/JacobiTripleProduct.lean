@@ -8,49 +8,56 @@ module
 public import TauCeti.Analysis.SpecialFunctions.QPochhammer
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Theta.Basic
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi's triple product identity
 
-For `‖q‖ < 1` and `w ≠ 0` in a complete normed field, **Jacobi's triple product identity** is
-`(w; q)_∞ (q / w; q)_∞ (q; q)_∞ = ∑_{k ∈ ℤ} (-1)ᵏ q^{k(k-1)/2} wᵏ`,
-where `(x; q)_∞ = ∏_{n ≥ 0} (1 - x qⁿ)`. In terms of the theta product
-`θ_q(w) = (w; q)_∞ (q / w; q)_∞` (`TauCeti.qTheta`) and the Euler function
-`∏_{n ≥ 1} (1 - qⁿ) = (q; q)_∞`, it reads
-`θ_q(w) ∏_{n ≥ 1} (1 - qⁿ) = ∑_{k ∈ ℤ} (-1)ᵏ q^{k(k-1)/2} wᵏ`.
-With `q = e^{2π i τ}` it is the source of the product formulas of the Jacobi theta functions.
+For $`\|q\| < 1` and $`w \ne 0` in a complete normed field, *Jacobi's triple product identity* is
+$`(w; q)_\infty (q / w; q)_\infty (q; q)_\infty = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(k-1)/2} w^k`,
+where $`(x; q)_\infty = \prod_{n \ge 0} (1 - x q^n)`. In terms of the theta product
+$`\theta_q(w) = (w; q)_\infty (q / w; q)_\infty` ({name}`TauCeti.qTheta`) and the Euler function
+$`\prod_{n \ge 1} (1 - q^n) = (q; q)_\infty`, it reads
+$`\theta_q(w) \prod_{n \ge 1} (1 - q^n) = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(k-1)/2} w^k`.
+With $`q = e^{2\pi i \tau}` it is the source of the product formulas of the Jacobi theta functions.
 
 The proof is Andrews' derivation from Euler's two expansions
-`(z; q)_∞ = ∑_{k ≥ 0} (-1)ᵏ q^{k(k-1)/2} zᵏ / (q; q)_k` and `1 / (z; q)_∞ = ∑_{k ≥ 0} zᵏ / (q; q)_k`
-(`TauCeti.hasSum_tprod_one_sub_mul_pow`, `TauCeti.hasSum_inv_tprod_one_sub_mul_pow`). For
-`‖q‖ < ‖w‖`, the product of the bilateral series with `1 / (q / w; q)_∞` is a double series whose
-inner sums are, by the first expansion, the products `(q^{m+1}; q)_∞`; these vanish for `m < 0`,
-and the remaining series is `(q; q)_∞ (w; q)_∞` by the first expansion again. Both sides satisfy
-`f(q w) = -w⁻¹ f(w)`, which extends the identity to every `w ≠ 0`.
+$`(z; q)_\infty = \sum_{k \ge 0} (-1)^k q^{k(k-1)/2} z^k / (q; q)_k` and
+$`1 / (z; q)_\infty = \sum_{k \ge 0} z^k / (q; q)_k` ({name}`TauCeti.hasSum_tprod_one_sub_mul_pow`,
+{name}`TauCeti.hasSum_inv_tprod_one_sub_mul_pow`). For $`\|q\| < \|w\|`, the product of the
+bilateral series with $`1 / (q / w; q)_\infty` is a double series whose inner sums are, by the first
+expansion, the products $`(q^{m+1}; q)_\infty`; these vanish for $`m < 0`, and the remaining series
+is $`(q; q)_\infty (w; q)_\infty` by the first expansion again. Both sides satisfy
+$`f(q w) = -w^{-1} f(w)`, which extends the identity to every $`w \ne 0`.
 
-For `q ≠ 0` the bilateral series is the theta series `TauCeti.tateTheta` of the Tate curve, whose
-absolute convergence (`TauCeti.summable_norm_tateTheta`) and quasi-periodicity
-(`TauCeti.tateTheta_self_mul`) are used here.
+For $`q \ne 0` the bilateral series is the theta series {name}`TauCeti.tateTheta` of the Tate curve,
+whose absolute convergence ({name}`TauCeti.summable_norm_tateTheta`) and quasi-periodicity
+({name}`TauCeti.tateTheta_self_mul`) are used here.
 
 ## Main results
 
-* `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`: Jacobi's triple product identity,
-  `θ_q(w) ∏_{n ≥ 1} (1 - qⁿ) = ∑_{k ∈ ℤ} (-1)ᵏ q^{k(k-1)/2} wᵏ` for `‖q‖ < 1` and `w ≠ 0`.
-* `TauCeti.hasSum_neg_one_zpow_mul_zpow_sq`, `TauCeti.tsum_neg_one_zpow_mul_zpow_sq`,
-  `TauCeti.hasSum_neg_one_zpow_mul_zpow_sq_tprod_div`,
-  `TauCeti.tsum_neg_one_zpow_mul_zpow_sq_eq_tprod_div`,
-  `TauCeti.tsum_neg_one_zpow_mul_zpow_sq_ne_zero`: Gauss's and Jacobi's product identities and
-  nonvanishing for `∑_{k ∈ ℤ} (-1)ᵏ q^{k²}` when `‖q‖ < 1`.
-* `TauCeti.hasSum_zpow_sq`, `TauCeti.tsum_zpow_sq`, `TauCeti.tsum_zpow_sq_ne_zero`: Gauss's
-  product identity and nonvanishing for `∑_{k ∈ ℤ} q^{k²}` when `‖q‖ < 1`.
+* {forward}`TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`: Jacobi's triple product identity,
+  $`\theta_q(w) \prod_{n \ge 1} (1 - q^n) = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(k-1)/2} w^k` for
+  $`\|q\| < 1` and $`w \ne 0`.
+* {forward}`TauCeti.hasSum_neg_one_zpow_mul_zpow_sq`,
+  {forward}`TauCeti.tsum_neg_one_zpow_mul_zpow_sq`,
+  {forward}`TauCeti.hasSum_neg_one_zpow_mul_zpow_sq_tprod_div`,
+  {forward}`TauCeti.tsum_neg_one_zpow_mul_zpow_sq_eq_tprod_div`,
+  {forward}`TauCeti.tsum_neg_one_zpow_mul_zpow_sq_ne_zero`: Gauss's and Jacobi's product identities
+  and nonvanishing for $`\sum_{k \in \mathbb{Z}} (-1)^k q^{k^2}` when $`\|q\| < 1`.
+* {forward}`TauCeti.hasSum_zpow_sq`, {forward}`TauCeti.tsum_zpow_sq`,
+  {forward}`TauCeti.tsum_zpow_sq_ne_zero`: Gauss's product identity and nonvanishing for
+  $`\sum_{k \in \mathbb{Z}} q^{k^2}` when $`\|q\| < 1`.
 
 ## References
 
-* G. E. Andrews, *A simple proof of Jacobi's triple product identity*, Proc. Amer. Math. Soc. 16
+* G. E. Andrews, _A simple proof of Jacobi's triple product identity_, Proc. Amer. Math. Soc. 16
   (1965), 333–334.
-* G. Gasper, M. Rahman, *Basic Hypergeometric Series*, 2nd ed., Encyclopedia of Mathematics and
+* G. Gasper, M. Rahman, _Basic Hypergeometric Series_, 2nd ed., Encyclopedia of Mathematics and
   its Applications 96, Cambridge University Press, 2004, §1.6.
-* C. G. J. Jacobi, *Fundamenta Nova Theoriae Functionum Ellipticarum* (1829), §61.
+* C. G. J. Jacobi, _Fundamenta Nova Theoriae Functionum Ellipticarum_ (1829), §61.
 -/
 
 public section
@@ -61,9 +68,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The terms `t(m + r) (q / w)ʳ / (q; q)_r` of the double series, where
-`t(k) = (-1)ᵏ q^{k(k-1)/2} wᵏ` is the `k`-th term of the theta series `TauCeti.tateTheta`, factor
-as `t(m)` times the `r`-th term of Euler's expansion of `(q^{m+1}; q)_∞`. -/
+/-- The terms $`t(m + r) (q / w)^r / (q; q)_r` of the double series, where
+$`t(k) = (-1)^k q^{k(k-1)/2} w^k` is the $`k`-th term of the theta series {name}`TauCeti.tateTheta`,
+factor as $`t(m)` times the {lean}`r`-th term of Euler's expansion of $`(q^{m+1}; q)_\infty`. -/
 private theorem tateTheta_term_add_mul {q w : 𝕜} (hq₀ : q ≠ 0) (hw : w ≠ 0) (m : ℤ) (r : ℕ) :
     (-1) ^ (m + r) * q ^ ((m + r) * (m + r - 1) / 2) * w ^ (m + r) *
         ((q * w⁻¹) ^ r / qPochhammer q q r) =
@@ -73,7 +80,8 @@ private theorem tateTheta_term_add_mul {q w : 𝕜} (hq₀ : q ≠ 0) (hw : w �
   simp [zpow_add₀, zpow_mul, hq₀, hw, mul_pow]
   field_simp
 
-/-- For `n : ℕ` the product `(q^{-n}; q)_∞` vanishes: its factor `1 - q^{-n} qⁿ` is zero. -/
+/-- For $`n : \mathbb{N}` the product $`(q^{-n}; q)_\infty` vanishes: its factor $`1 - q^{-n} q^n`
+is zero. -/
 private theorem tprod_one_sub_zpow_neg_mul_pow {q : 𝕜} (hq₀ : q ≠ 0) (n : ℕ) :
     ∏' i : ℕ, (1 - q ^ (-(n : ℤ)) * q ^ i) = 0 :=
   tprod_of_exists_eq_zero ⟨n, by rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_ne_zero n hq₀),
@@ -81,15 +89,15 @@ private theorem tprod_one_sub_zpow_neg_mul_pow {q : 𝕜} (hq₀ : q ≠ 0) (n :
 
 variable [CompleteSpace 𝕜]
 
-/-- The Euler function splits as `(q; q)_∞ = (q; q)_n (q^{n+1}; q)_∞`. -/
+/-- The Euler function splits as $`(q; q)_\infty = (q; q)_n (q^{n+1}; q)_\infty`. -/
 private theorem tprod_one_sub_pow_succ_eq {q : 𝕜} (hq : ‖q‖ < 1) (n : ℕ) :
     ∏' i : ℕ, (1 - q ^ (i + 1)) = qPochhammer q q n * ∏' i : ℕ, (1 - q ^ (n + 1) * q ^ i) := by
   rw [pow_succ', ← tprod_one_sub_mul_pow_eq_qPochhammer_mul hq]
   exact tprod_congr fun i ↦ by ring
 
-/-- For `‖q‖ < ‖w‖`, the product of the theta series with Euler's expansion of
-`1 / (q / w; q)_∞`, summed first over the index of the latter: the inner sums are
-`t(m) (q^{m+1}; q)_∞` by Euler's expansion of `(q^{m+1}; q)_∞`. -/
+/-- For $`\|q\| < \|w\|`, the product of the theta series with Euler's expansion of
+$`1 / (q / w; q)_\infty`, summed first over the index of the latter: the inner sums are
+$`t(m) (q^{m+1}; q)_\infty` by Euler's expansion of $`(q^{m+1}; q)_\infty`. -/
 private theorem hasSum_tateTheta_term_mul_tprod_of_norm_lt {q w : 𝕜} (hq : ‖q‖ < 1)
     (hq₀ : q ≠ 0) (hw : w ≠ 0) (hz : ‖q * w⁻¹‖ < 1) :
     HasSum (fun m : ℤ ↦
@@ -117,9 +125,10 @@ private theorem hasSum_tateTheta_term_mul_tprod_of_norm_lt {q w : 𝕜} (hq : �
   funext r
   exact tateTheta_term_add_mul hq₀ hw m r
 
-/-- The series `∑_{m ∈ ℤ} t(m) (q^{m+1}; q)_∞` is `(q; q)_∞ (w; q)_∞`: its terms with `m < 0`
-vanish, and for `m ≥ 0`, `t(m) (q^{m+1}; q)_∞ = (q; q)_∞ (-1)ᵐ q^{m(m-1)/2} wᵐ / (q; q)_m` is a
-term of Euler's expansion of `(w; q)_∞`, times `(q; q)_∞`. -/
+/-- The series $`\sum_{m \in \mathbb{Z}} t(m) (q^{m+1}; q)_\infty` is
+$`(q; q)_\infty (w; q)_\infty`: its terms with $`m < 0` vanish, and for $`m \ge 0`,
+$`t(m) (q^{m+1}; q)_\infty = (q; q)_\infty (-1)^m q^{m(m-1)/2} w^m / (q; q)_m` is a term of Euler's
+expansion of $`(w; q)_\infty`, times $`(q; q)_\infty`. -/
 private theorem hasSum_tateTheta_term_mul_tprod {q : 𝕜} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0) (w : 𝕜) :
     HasSum (fun m : ℤ ↦
         (-1) ^ m * q ^ (m * (m - 1) / 2) * w ^ m * ∏' n : ℕ, (1 - q ^ (m + 1) * q ^ n))
@@ -138,8 +147,8 @@ private theorem hasSum_tateTheta_term_mul_tprod {q : 𝕜} (hq : ‖q‖ < 1) (h
     rw [show -((n : ℤ) + 1) + 1 = -(n : ℤ) by ring, tprod_one_sub_zpow_neg_mul_pow hq₀ n,
       mul_zero]
 
-/-- Jacobi's triple product identity in the range `‖q‖ < ‖w‖`, where Euler's expansion of
-`1 / (q / w; q)_∞` converges. -/
+/-- Jacobi's triple product identity in the range $`\|q\| < \|w\|`, where Euler's expansion of
+$`1 / (q / w; q)_\infty` converges. -/
 private theorem tateTheta_eq_qTheta_mul_tprod_of_norm_lt {q w : 𝕜} (hq : ‖q‖ < 1) (hq₀ : q ≠ 0)
     (hw : w ≠ 0) (hqw : ‖q‖ < ‖w‖) :
     tateTheta (Units.mk0 q hq₀) (Units.mk0 w hw) = qTheta q w * ∏' n : ℕ, (1 - q ^ (n + 1)) := by
@@ -169,11 +178,11 @@ private theorem tateTheta_eq_qTheta_mul_tprod_of_norm_lt {q w : 𝕜} (hq : ‖q
   rw [h, hW, qTheta_eq_mul_tprod_mul_tprod hq]
   ring
 
-/-- **Jacobi's triple product identity**: for `‖q‖ < 1` and `w ≠ 0`,
-`θ_q(w) ∏_{n ≥ 1} (1 - qⁿ) = (w; q)_∞ (q / w; q)_∞ (q; q)_∞ = ∑_{k ∈ ℤ} (-1)ᵏ q^{k(k-1)/2} wᵏ`,
-where `θ_q(w) = (1 - w) ∏_{n ≥ 1} (1 - qⁿ w) (1 - qⁿ w⁻¹)` is the theta product `TauCeti.qTheta`.
-The exponent `k(k-1)/2` is an exact integer quotient. For `q ≠ 0` the sum is the theta series
-`TauCeti.tateTheta` of the Tate curve. -/
+/-- *Jacobi's triple product identity*: for $`\|q\| < 1` and $`w \ne 0`,
+$`\theta_q(w) \prod_{n \ge 1} (1 - q^n) = (w; q)_\infty (q / w; q)_\infty (q; q)_\infty = \sum_{k \in \mathbb{Z}} (-1)^k q^{k(k-1)/2} w^k`,
+where $`\theta_q(w) = (1 - w) \prod_{n \ge 1} (1 - q^n w) (1 - q^n w^{-1})` is the theta product
+{name}`TauCeti.qTheta`. The exponent $`k(k-1)/2` is an exact integer quotient. For $`q \ne 0` the
+sum is the theta series {name}`TauCeti.tateTheta` of the Tate curve. -/
 theorem hasSum_qTheta_mul_tprod_one_sub_pow {q w : 𝕜} (hq : ‖q‖ < 1) (hw : w ≠ 0) :
     HasSum (fun k : ℤ ↦ (-1) ^ k * q ^ (k * (k - 1) / 2) * w ^ k)
       (qTheta q w * ∏' n : ℕ, (1 - q ^ (n + 1))) := by
@@ -215,9 +224,10 @@ theorem hasSum_qTheta_mul_tprod_one_sub_pow {q w : 𝕜} (hq : ‖q‖ < 1) (hw 
 
 /-! ### Specializations to quadratic theta series -/
 
-/-- **Gauss's product identity** for the alternating theta series over any complete normed field:
-for `‖q‖ < 1`,
-`∑_{k ∈ ℤ} (-1)ᵏ q^{k²} = (∏_{n ≥ 0} (1 - q^{2n+1}))² ∏_{n ≥ 1} (1 - q^{2n})`. -/
+/-- *Gauss's product identity* for the alternating theta series over any complete normed field: for
+$`\|q\| < 1`,
+$`\sum_{k \in \mathbb{Z}} (-1)^k q^{k^2} = (\prod_{n \ge 0} (1 - q^{2n+1}))^2 \prod_{n \ge 1} (1 - q^{2n})`.
+-/
 theorem hasSum_neg_one_zpow_mul_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     HasSum (fun k : ℤ ↦ (-1) ^ k * q ^ (k ^ 2))
       ((∏' n : ℕ, (1 - q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))) := by
@@ -243,38 +253,39 @@ theorem hasSum_neg_one_zpow_mul_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     ring
   rw [mul_assoc, hmul]
 
-/-- **Gauss's product identity** for the alternating theta series in `tsum` form: for `‖q‖ < 1`,
-`∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) =`
-`(∏' n : ℕ, (1 - q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))`. -/
+/-- *Gauss's product identity* for the alternating theta series in {name}`tsum` form: for
+$`\|q\| < 1`, {lean}`∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2)` =
+{lean}`(∏' n : ℕ, (1 - q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))`. -/
 theorem tsum_neg_one_zpow_mul_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     ∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) =
       (∏' n : ℕ, (1 - q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1)) :=
   (hasSum_neg_one_zpow_mul_zpow_sq hq).tsum_eq
 
-/-- **Jacobi's product formula** in `HasSum` form: for `‖q‖ < 1`, the series
-`∑_{k ∈ ℤ} (-1)ᵏ q^{k²}` has sum `∏_{n ≥ 1} ((1 - qⁿ) / (1 + qⁿ))`. -/
+/-- *Jacobi's product formula* in {name}`HasSum` form: for $`\|q\| < 1`, the series
+$`\sum_{k \in \mathbb{Z}} (-1)^k q^{k^2}` has sum $`\prod_{n \ge 1} ((1 - q^n) / (1 + q^n))`. -/
 theorem hasSum_neg_one_zpow_mul_zpow_sq_tprod_div {q : 𝕜} (hq : ‖q‖ < 1) :
     HasSum (fun k : ℤ ↦ (-1) ^ k * q ^ (k ^ 2))
       (∏' n : ℕ, (1 - q ^ (n + 1)) / (1 + q ^ (n + 1))) := by
   rw [tprod_one_sub_div_one_add_pow_eq_tprod_one_sub_pow_odd_sq_mul hq]
   exact hasSum_neg_one_zpow_mul_zpow_sq hq
 
-/-- **Jacobi's product formula**: for `‖q‖ < 1` in a complete normed field,
-`∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) = ∏' n : ℕ, ((1 - q ^ (n + 1)) / (1 + q ^ (n + 1)))`. -/
+/-- *Jacobi's product formula*: for $`\|q\| < 1` in a complete normed field,
+{lean}`∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) = ∏' n : ℕ, ((1 - q ^ (n + 1)) / (1 + q ^ (n + 1)))`. -/
 theorem tsum_neg_one_zpow_mul_zpow_sq_eq_tprod_div {q : 𝕜} (hq : ‖q‖ < 1) :
     ∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) = ∏' n : ℕ, (1 - q ^ (n + 1)) / (1 + q ^ (n + 1)) :=
   (hasSum_neg_one_zpow_mul_zpow_sq_tprod_div hq).tsum_eq
 
-/-- For `‖q‖ < 1`, the alternating quadratic theta series `∑_{k ∈ ℤ} (-1)ᵏ q^{k²}`
-does not vanish. -/
+/-- For $`\|q\| < 1`, the alternating quadratic theta series
+$`\sum_{k \in \mathbb{Z}} (-1)^k q^{k^2}` does not vanish. -/
 theorem tsum_neg_one_zpow_mul_zpow_sq_ne_zero {q : 𝕜} (hq : ‖q‖ < 1) :
     ∑' k : ℤ, (-1) ^ k * q ^ (k ^ 2) ≠ 0 := by
   rw [tsum_neg_one_zpow_mul_zpow_sq hq]
   exact mul_ne_zero (pow_ne_zero 2 (tprod_one_sub_pow_odd_ne_zero hq))
     (tprod_one_sub_pow_ne_zero (norm_pow_lt_one hq two_ne_zero))
 
-/-- **Gauss's product identity** for the theta series `∑_{k ∈ ℤ} q^{k²}`: for `‖q‖ < 1`,
-`∑_{k ∈ ℤ} q^{k²}` has sum `(∏_{n ≥ 0} (1 + q^{2n+1}))² ∏_{n ≥ 1} (1 - q^{2n})`. -/
+/-- *Gauss's product identity* for the theta series $`\sum_{k \in \mathbb{Z}} q^{k^2}`: for
+$`\|q\| < 1`, $`\sum_{k \in \mathbb{Z}} q^{k^2}` has sum
+$`(\prod_{n \ge 0} (1 + q^{2n+1}))^2 \prod_{n \ge 1} (1 - q^{2n})`. -/
 theorem hasSum_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     HasSum (fun k : ℤ ↦ q ^ (k ^ 2))
       ((∏' n : ℕ, (1 + q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))) := by
@@ -293,16 +304,16 @@ theorem hasSum_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     _ = q ^ (k ^ 2) := by
         rw [heven.neg_one_zpow, one_mul]
 
-/-- For `‖q‖ < 1`,
-`∑' k : ℤ, q ^ (k ^ 2) =`
-`(∏' n : ℕ, (1 + q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))`. -/
+/-- For $`\|q\| < 1`,
+{lean}`∑' k : ℤ, q ^ (k ^ 2)` =
+{lean}`(∏' n : ℕ, (1 + q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1))`. -/
 theorem tsum_zpow_sq {q : 𝕜} (hq : ‖q‖ < 1) :
     ∑' k : ℤ, q ^ (k ^ 2) =
       (∏' n : ℕ, (1 + q ^ (2 * n + 1))) ^ 2 * ∏' n : ℕ, (1 - (q ^ 2) ^ (n + 1)) :=
   (hasSum_zpow_sq hq).tsum_eq
 
-/-- For `‖q‖ < 1` in a complete normed field, the quadratic theta series
-`∑' k : ℤ, q ^ (k ^ 2)` does not vanish. -/
+/-- For $`\|q\| < 1` in a complete normed field, the quadratic theta series
+{lean}`∑' k : ℤ, q ^ (k ^ 2)` does not vanish. -/
 theorem tsum_zpow_sq_ne_zero {q : 𝕜} (hq : ‖q‖ < 1) :
     ∑' k : ℤ, q ^ (k ^ 2) ≠ 0 := by
   rw [tsum_zpow_sq hq]

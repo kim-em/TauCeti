@@ -13,64 +13,80 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Algebra.LinearRecurrence.VariableCoefficient
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local Heun function at `0`
+# The local Heun function at $`0`
 
-The local Heun function `Hl(a, q; α, β, γ, δ; z) = ∑ cⱼ zʲ` (DLMF 31.3.1) is the solution of
-Heun's equation analytic at `0` with value `1` there when `a ≠ 0` and
-`∀ n : ℕ, γ ≠ -n`. Under these conditions its Maclaurin coefficients satisfy
-`c₀ = 1`, `aγ c₁ = q c₀` and the three-term recurrence (DLMF 31.3.2–31.3.4)
+The local Heun function $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z) = \sum c_j z^j`
+(DLMF 31.3.1) is the solution of Heun's equation analytic at $`0` with value $`1` there when
+$`a \ne 0` and $`\forall n \in \mathbb{N}, \gamma \ne -n`. Under these conditions its Maclaurin
+coefficients satisfy $`c_0 = 1`, $`a\gamma c_1 = q c_0` and the three-term recurrence (DLMF
+31.3.2–31.3.4)
 
-`Rⱼ cⱼ₊₁ = (Qⱼ + q) cⱼ - Pⱼ cⱼ₋₁`, with `Pⱼ = (j - 1 + α)(j - 1 + β)`,
-`Qⱼ = j((j - 1 + γ)(1 + a) + aδ + ε)` and `Rⱼ = a(j + 1)(j + γ)`.
+$`R_j c_{j+1} = (Q_j + q) c_j - P_j c_{j-1}`, with $`P_j = (j - 1 + \alpha)(j - 1 + \beta)`,
+$`Q_j = j((j - 1 + \gamma)(1 + a) + a\delta + \varepsilon)` and $`R_j = a(j + 1)(j + \gamma)`.
 
 ## Main definitions
 
-* `TauCeti.heunP`, `TauCeti.heunQ`, `TauCeti.heunR`: the coefficients `Pⱼ`, `Qⱼ`, `Rⱼ`.
-* `TauCeti.heunLocalCoeff a q α β γ δ j`: the coefficient `cⱼ`.
-* `TauCeti.heunLocal a q α β γ δ z`: the sum `∑ cⱼ zʲ`.
+* {forward}`TauCeti.heunP`, {forward}`TauCeti.heunQ`, {forward}`TauCeti.heunR`: the coefficients
+  $`P_j`, $`Q_j`, $`R_j`.
+* {forward_lean}`TauCeti.heunLocalCoeff a q α β γ δ j`: the coefficient $`c_j`.
+* {forward_lean}`TauCeti.heunLocal a q α β γ δ z`: the sum $`\sum c_j z^j`.
 
 ## Main results
 
-* `TauCeti.mul_heunLocalCoeff_one`, `TauCeti.heunR_mul_heunLocalCoeff_add_two`: the recurrence.
-* `TauCeti.heunLocalCoeff_zero_left_succ`: for `a = 0`, every `cⱼ` with `j ≥ 1` vanishes.
-* `TauCeti.heunLocal_zero_left`: `Hl(0, q; α, β, γ, δ; z) = 1` for every `z`.
-* `TauCeti.le_radius_heunLocalSeries`, `TauCeti.hasSum_heunLocal`,
-  `TauCeti.analyticOnNhd_heunLocal`: the series converges on `‖z‖ < min 1 ‖a‖` and its sum is
-  analytic there.
-* `TauCeti.isHeunSolutionOn_heunLocal`: for `γ ∉ {0, -1, -2, …}` the sum solves Heun's equation
-  on that disc minus `0`; `TauCeti.heunLocal_isHeunSolutionOn` collects these facts.
-* `TauCeti.IsHeunSolutionOn.of_analyticOnNhd`: a function analytic on a preconnected open set that
-  solves Heun's equation on a nonempty open subset solves it on the whole set off `0`, `1`, `a`.
-* `TauCeti.eventuallyEq_mul_heunLocal`, `TauCeti.heunLocal_unique`: for `a ≠ 0` and
-  `γ ∉ {0, -1, -2, …}`, a solution on a punctured neighbourhood of `0` that is analytic at `0` is
-  `w(0) Hl` near `0`.
+* {forward}`TauCeti.mul_heunLocalCoeff_one`, {forward}`TauCeti.heunR_mul_heunLocalCoeff_add_two`:
+  the recurrence.
+* {forward}`TauCeti.heunLocalCoeff_zero_left_succ`: for $`a = 0`, every $`c_j` with $`j \ge 1`
+  vanishes.
+* {forward}`TauCeti.heunLocal_zero_left`:
+  $`\operatorname{Hl}(0, q; \alpha, \beta, \gamma, \delta; z) = 1` for every $`z`.
+* {forward}`TauCeti.le_radius_heunLocalSeries`, {forward}`TauCeti.hasSum_heunLocal`,
+  {forward}`TauCeti.analyticOnNhd_heunLocal`: the series converges on $`\|z\| < \min 1 \|a\|` and
+  its sum is analytic there.
+* {forward}`TauCeti.isHeunSolutionOn_heunLocal`: for $`\gamma \notin \{0, -1, -2, \ldots\}` the sum
+  solves Heun's equation on that disc minus $`0`; {forward}`TauCeti.heunLocal_isHeunSolutionOn`
+  collects these facts.
+* {forward}`TauCeti.IsHeunSolutionOn.of_analyticOnNhd`: a function analytic on a preconnected open
+  set that solves Heun's equation on a nonempty open subset solves it on the whole set off $`0`,
+  $`1`, $`a`.
+* {forward}`TauCeti.eventuallyEq_mul_heunLocal`, {forward}`TauCeti.heunLocal_unique`: for $`a \ne 0`
+  and $`\gamma \notin \{0, -1, -2, \ldots\}`, a solution on a punctured neighbourhood of $`0` that
+  is analytic at $`0` is $`w(0) \operatorname{Hl}` near $`0`.
 
 ## Implementation notes
 
-For `a ≠ 0`, convergence is a majorant argument for the recurrence
-`cₙ₊₂ = Aₙ cₙ₊₁ + Bₙ cₙ`, in which
-`Aₙ + Bₙ → 1` and `Bₙ → -1/a`: the quantity `max (η ‖cₙ₊₁‖) ‖cₙ₊₁ - cₙ‖` grows at most like `rⁿ`
-for every `r > 1 / min 1 ‖a‖`. For `a = 0`, every positive-index coefficient vanishes,
-so the majorant follows directly. The equation is verified on coefficients: for a power series
-`w = ∑ bₙ zⁿ`, `z² (z - 1)(z - a)` times the left-hand side of Heun's equation is the power series
-whose coefficient of `zⁿ⁺²` is `Rₙ₊₁ bₙ₊₂ - (Qₙ₊₁ + q) bₙ₊₁ + Pₙ₊₁ bₙ`, and whose coefficients of
-`z⁰` and `z¹` are `0` and `aγ b₁ - q b₀`.
+For $`a \ne 0`, convergence is a majorant argument for the recurrence
+$`c_{n+2} = A_n c_{n+1} + B_n c_n`, in which $`A_n + B_n \to 1` and $`B_n \to -1/a`: the quantity
+$`\max (\eta \|c_{n+1}\|) \|c_{n+1} - c_n\|` grows at most like $`r^n` for every
+$`r > 1 / \min 1 \|a\|`. For $`a = 0`, every positive-index coefficient vanishes, so the majorant
+follows directly. The equation is verified on coefficients: for a power series $`w = \sum b_n z^n`,
+$`z^2 (z - 1)(z - a)` times the left-hand side of Heun's equation is the power series whose
+coefficient of $`z^{n+2}` is $`R_{n+1} b_{n+2} - (Q_{n+1} + q) b_{n+1} + P_{n+1} b_n`, and whose
+coefficients of $`z^0` and $`z^1` are $`0` and $`a\gamma b_1 - q b_0`.
 
 ## References
 
-* A. Ronveaux (ed.), *Heun's Differential Equations*, Oxford University Press, 1995, Part A,
+* A. Ronveaux (ed.), _Heun's Differential Equations_, Oxford University Press, 1995, Part A,
   §3.3, (3.3.2)–(3.3.4), pp. 34–35.
-* G. Kristensson, *Second Order Differential Equations*, Springer, 2010, (8.4)–(8.6),
+* G. Kristensson, _Second Order Differential Equations_, Springer, 2010, (8.4)–(8.6),
   pp. 143–144.
-* *NIST Digital Library of Mathematical Functions*, 31.3.1–31.3.4.
+* _NIST Digital Library of Mathematical Functions_, 31.3.1–31.3.4.
 
-The definitions, the majorant argument and the coefficient form of the equation are adapted from
-B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMF/Heun/LocalSeries.lean` (`heunLocalCoeff`, `heunLocal`, `hasFPowerSeriesOnBall_heunLocal`,
-`hasSum_heunOperator`, `heunLocal_isHeunSolutionOn`) and `DLMF/Heun/LocalSolutions.lean`
-(`eventuallyEq_heunLocal_of_analyticAt`).
+The definitions, the majorant argument and the coefficient form of the equation are adapted from B.
+Braams, [bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMF/Heun/LocalSeries.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/LocalSeries.lean)
+({forward (full := TauCeti.heunLocalCoeff)}`heunLocalCoeff`,
+{forward (full := TauCeti.heunLocal)}`heunLocal`,
+{forward (full := TauCeti.hasFPowerSeriesOnBall_heunLocal)}`hasFPowerSeriesOnBall_heunLocal`, the
+source's lemma giving the power series of the Heun operator,
+{forward (full := TauCeti.heunLocal_isHeunSolutionOn)}`heunLocal_isHeunSolutionOn`) and
+[DLMF/Heun/LocalSolutions.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/LocalSolutions.lean)
+(the source's uniqueness lemma for solutions analytic at the origin).
 -/
 
 public section
@@ -82,22 +98,24 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The coefficient `Pⱼ = (j - 1 + α)(j - 1 + β)` of the three-term recurrence of the local Heun
-function (DLMF 31.3.4). -/
+/-- The coefficient $`P_j = (j - 1 + \alpha)(j - 1 + \beta)` of the three-term recurrence of the
+local Heun function (DLMF 31.3.4). -/
 def heunP (α β : ℂ) (j : ℕ) : ℂ := ((j : ℂ) - 1 + α) * ((j : ℂ) - 1 + β)
 
-/-- The coefficient `Qⱼ = j((j - 1 + γ)(1 + a) + aδ + ε)` of the three-term recurrence of the
-local Heun function, with `ε = α + β + 1 - γ - δ` (DLMF 31.3.4). -/
+/-- The coefficient $`Q_j = j((j - 1 + \gamma)(1 + a) + a\delta + \varepsilon)` of the three-term
+recurrence of the local Heun function, with $`\varepsilon = \alpha + \beta + 1 - \gamma - \delta`
+(DLMF 31.3.4). -/
 def heunQ (a α β γ δ : ℂ) (j : ℕ) : ℂ :=
   (j : ℂ) * (((j : ℂ) - 1 + γ) * (1 + a) + a * δ + heunEps α β γ δ)
 
-/-- The coefficient `Rⱼ = a(j + 1)(j + γ)` of the three-term recurrence of the local Heun
+/-- The coefficient $`R_j = a(j + 1)(j + \gamma)` of the three-term recurrence of the local Heun
 function (DLMF 31.3.4). -/
 def heunR (a γ : ℂ) (j : ℕ) : ℂ := a * ((j : ℂ) + 1) * ((j : ℂ) + γ)
 
-/-- The Maclaurin coefficients `cⱼ` of the local Heun function `Hl(a, q; α, β, γ, δ; z)`
-(DLMF 31.3.2–31.3.3): `c₀ = 1`, `c₁ = q/(aγ)` and `cⱼ₊₁ = ((Qⱼ + q) cⱼ - Pⱼ cⱼ₋₁)/Rⱼ`. When
-`a = 0` or `γ ∈ {0, -1, -2, …}` some denominator vanishes and Lean's convention `x / 0 = 0`
+/-- The Maclaurin coefficients $`c_j` of the local Heun function
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z)` (DLMF 31.3.2–31.3.3): $`c_0 = 1`,
+$`c_1 = q/(a\gamma)` and $`c_{j+1} = ((Q_j + q) c_j - P_j c_{j-1})/R_j`. When $`a = 0` or
+$`\gamma \in \{0, -1, -2, \ldots\}` some denominator vanishes and Lean's convention $`x / 0 = 0`
 applies. -/
 def heunLocalCoeff (a q α β γ δ : ℂ) : ℕ → ℂ
   | 0 => 1
@@ -106,102 +124,105 @@ def heunLocalCoeff (a q α β γ δ : ℂ) : ℕ → ℂ
       ((heunQ a α β γ δ (j + 1) + q) * heunLocalCoeff a q α β γ δ (j + 1)
         - heunP α β (j + 1) * heunLocalCoeff a q α β γ δ j) / heunR a γ (j + 1)
 
-/-- The local Heun function `Hl(a, q; α, β, γ, δ; z) = ∑ cⱼ zʲ` (DLMF 31.3.1). The series
-converges on `‖z‖ < min 1 ‖a‖` (`TauCeti.hasSum_heunLocal`); elsewhere the value is Lean's `tsum`,
-which is `0` for a divergent series. -/
+/-- The local Heun function
+$`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z) = \sum c_j z^j` (DLMF 31.3.1). The
+series converges on {lean}`‖z‖ < min 1 ‖a‖` ({forward}`TauCeti.hasSum_heunLocal`); elsewhere the
+value is Lean's {name}`tsum`, which is $`0` for a divergent series. -/
 def heunLocal (a q α β γ δ z : ℂ) : ℂ := ∑' j : ℕ, heunLocalCoeff a q α β γ δ j * z ^ j
 
 variable {a q α β γ δ : ℂ}
 
-/-- The defining formula of `Pⱼ`. -/
+/-- The defining formula of $`P_j`. -/
 theorem heunP_def (α β : ℂ) (j : ℕ) : heunP α β j = ((j : ℂ) - 1 + α) * ((j : ℂ) - 1 + β) := (rfl)
 
-/-- `Pₙ₊₁ = (n + α)(n + β)`. -/
+/-- $`P_{n+1} = (n + \alpha)(n + \beta)`. -/
 theorem heunP_add_one (α β : ℂ) (n : ℕ) :
     heunP α β (n + 1) = ((n : ℂ) + α) * ((n : ℂ) + β) := by
   rw [heunP_def]
   push_cast
   ring
 
-/-- `Pₙ₊₁ = 0` exactly when `α = -n` or `β = -n`. -/
+/-- $`P_{n+1} = 0` exactly when $`\alpha = -n` or $`\beta = -n`. -/
 @[simp]
 theorem heunP_add_one_eq_zero_iff (α β : ℂ) (n : ℕ) :
     heunP α β (n + 1) = 0 ↔ α = -n ∨ β = -n := by
   simp only [heunP_add_one, mul_eq_zero, add_eq_zero_iff_eq_neg']
 
-/-- The defining formula of `Qⱼ`. -/
+/-- The defining formula of $`Q_j`. -/
 theorem heunQ_def (a α β γ δ : ℂ) (j : ℕ) :
     heunQ a α β γ δ j = (j : ℂ) * (((j : ℂ) - 1 + γ) * (1 + a) + a * δ + heunEps α β γ δ) :=
   (rfl)
 
-/-- The defining formula of `Rⱼ`. -/
+/-- The defining formula of $`R_j`. -/
 theorem heunR_def (a γ : ℂ) (j : ℕ) : heunR a γ j = a * ((j : ℂ) + 1) * ((j : ℂ) + γ) := (rfl)
 
-/-- The defining series of `Hl`. -/
+/-- The defining series of $`\operatorname{Hl}`. -/
 theorem heunLocal_def (a q α β γ δ z : ℂ) :
     heunLocal a q α β γ δ z = ∑' j : ℕ, heunLocalCoeff a q α β γ δ j * z ^ j :=
   (rfl)
 
-/-- For `a ≠ 0` and `γ ≠ -j`, the coefficient `Rⱼ` does not vanish. -/
+/-- For $`a \ne 0` and $`\gamma \ne -j`, the coefficient $`R_j` does not vanish. -/
 theorem heunR_ne_zero (ha : a ≠ 0) {j : ℕ} (hγ : γ ≠ -j) : heunR a γ j ≠ 0 := by
   refine mul_ne_zero (mul_ne_zero ha (by exact_mod_cast j.succ_ne_zero)) fun h ↦ hγ ?_
   linear_combination h
 
-/-- `c₀ = 1`. -/
+/-- $`c_0 = 1`. -/
 @[simp] theorem heunLocalCoeff_zero : heunLocalCoeff a q α β γ δ 0 = 1 := (rfl)
 
-/-- `c₁ = q/(aγ)`, which is `0` when `aγ = 0`. -/
+/-- $`c_1 = q/(a\gamma)`, which is $`0` when $`a\gamma = 0`. -/
 @[simp] theorem heunLocalCoeff_one : heunLocalCoeff a q α β γ δ 1 = q / (a * γ) := (rfl)
 
-/-- The recurrence of the coefficients of `Hl` as the definition gives it. -/
+/-- The recurrence of the coefficients of $`\operatorname{Hl}` as the definition gives it. -/
 theorem heunLocalCoeff_add_two (j : ℕ) :
     heunLocalCoeff a q α β γ δ (j + 2) =
       ((heunQ a α β γ δ (j + 1) + q) * heunLocalCoeff a q α β γ δ (j + 1)
         - heunP α β (j + 1) * heunLocalCoeff a q α β γ δ j) / heunR a γ (j + 1) :=
   (rfl)
 
-/-- The first relation `aγ c₁ = q c₀` of the coefficients of `Hl` (DLMF 31.3.2), for `aγ ≠ 0`. -/
+/-- The first relation $`a\gamma c_1 = q c_0` of the coefficients of $`\operatorname{Hl}` (DLMF
+31.3.2), for $`a\gamma \ne 0`. -/
 theorem mul_heunLocalCoeff_one (ha : a ≠ 0) (hγ : γ ≠ 0) :
     a * γ * heunLocalCoeff a q α β γ δ 1 = q * heunLocalCoeff a q α β γ δ 0 := by
   rw [heunLocalCoeff_one, heunLocalCoeff_zero, mul_div_cancel₀ _ (mul_ne_zero ha hγ), mul_one]
 
-/-- The three-term recurrence `Rⱼ cⱼ₊₁ = (Qⱼ + q) cⱼ - Pⱼ cⱼ₋₁` of the coefficients of `Hl`
-(DLMF 31.3.3), written for `j + 1 ≥ 1`, when `Rⱼ₊₁ ≠ 0`. -/
+/-- The three-term recurrence $`R_j c_{j+1} = (Q_j + q) c_j - P_j c_{j-1}` of the coefficients of
+$`\operatorname{Hl}` (DLMF 31.3.3), written for $`j + 1 \ge 1`, when $`R_{j+1} \ne 0`. -/
 theorem heunR_mul_heunLocalCoeff_add_two {j : ℕ} (hR : heunR a γ (j + 1) ≠ 0) :
     heunR a γ (j + 1) * heunLocalCoeff a q α β γ δ (j + 2) =
       (heunQ a α β γ δ (j + 1) + q) * heunLocalCoeff a q α β γ δ (j + 1)
         - heunP α β (j + 1) * heunLocalCoeff a q α β γ δ j := by
   rw [heunLocalCoeff_add_two, mul_div_cancel₀ _ hR]
 
-/-- If `cₘ₊₁ = cₘ₊₂ = 0` and `Rₘ₊₁ ≠ 0`, then the recurrence gives `Pₘ₊₁ cₘ = 0`. -/
+/-- If $`c_{m+1} = c_{m+2} = 0` and $`R_{m+1} \ne 0`, then the recurrence gives $`P_{m+1} c_m = 0`.
+-/
 theorem heunP_mul_heunLocalCoeff_eq_zero {m : ℕ} (hR : heunR a γ (m + 1) ≠ 0)
     (h₁ : heunLocalCoeff a q α β γ δ (m + 1) = 0) (h₂ : heunLocalCoeff a q α β γ δ (m + 2) = 0) :
     heunP α β (m + 1) * heunLocalCoeff a q α β γ δ m = 0 := by
   simpa [h₁, h₂] using heunR_mul_heunLocalCoeff_add_two (q := q) (δ := δ) (α := α) (β := β) hR
 
-/-- For `a = 0` the coefficients `cⱼ` with `j ≥ 1` are `x / 0 = 0`. -/
+/-- For $`a = 0` the coefficients $`c_j` with $`j \ge 1` are $`x / 0 = 0`. -/
 theorem heunLocalCoeff_zero_left_succ (n : ℕ) : heunLocalCoeff 0 q α β γ δ (n + 1) = 0 := by
   rcases n with _ | n
   · simp
   · simp [heunLocalCoeff_add_two, heunR]
 
-/-- For `a = 0` every coefficient of `Hl` of positive index is `x / 0 = 0`, so
-`Hl(0, q; α, β, γ, δ; z) = 1` for every `z`. -/
+/-- For $`a = 0` every coefficient of $`\operatorname{Hl}` of positive index is $`x / 0 = 0`, so
+$`\operatorname{Hl}(0, q; \alpha, \beta, \gamma, \delta; z) = 1` for every {lean}`z`. -/
 @[simp] theorem heunLocal_zero_left (q α β γ δ z : ℂ) : heunLocal 0 q α β γ δ z = 1 := by
   rw [heunLocal_def, tsum_eq_single 0 fun j hj ↦ by
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj
     rw [heunLocalCoeff_zero_left_succ, zero_mul]]
   rw [heunLocalCoeff_zero, pow_zero, mul_one]
 
-/-- `Hl(a, q; α, β, γ, δ; 0) = 1`. -/
+/-- $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; 0) = 1`. -/
 @[simp] theorem heunLocal_zero : heunLocal a q α β γ δ 0 = 1 := by
   rw [heunLocal, tsum_eq_single 0 fun j hj ↦ by simp [zero_pow hj]]
   simp
 
 /-! ### Convergence -/
 
-/-- `(u n + v)/Rₙ → 0`: for `a ≠ 0`, `Rₙ = a(n + 1)(n + γ)` grows like `n²`, and for `a = 0`
-every term is `x / 0 = 0`. -/
+/-- $`(u n + v)/R_n \to 0`: for $`a \ne 0`, $`R_n = a(n + 1)(n + \gamma)` grows like $`n^2`, and for
+$`a = 0` every term is $`x / 0 = 0`. -/
 private theorem tendsto_div_heunR (u v : ℂ) :
     Tendsto (fun n : ℕ ↦ (u * n + v) / heunR a γ n) atTop (𝓝 0) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -218,7 +239,7 @@ private theorem tendsto_div_heunR (u v : ℂ) :
   simp only [Pi.div_apply, heunR]
   field_simp
 
-/-- For `a ≠ 0`, `Rₙ₊₁ ≠ 0` for all large `n`. -/
+/-- For $`a \ne 0`, $`R_{n+1} \ne 0` for all large $`n`. -/
 private theorem eventually_heunR_ne_zero (ha : a ≠ 0) :
     ∀ᶠ n : ℕ in atTop, heunR a γ (n + 1) ≠ 0 := by
   obtain ⟨N, hN⟩ := exists_nat_gt ‖γ‖
@@ -228,8 +249,8 @@ private theorem eventually_heunR_ne_zero (ha : a ≠ 0) :
   have : (N : ℝ) ≤ n := by exact_mod_cast hn
   linarith
 
-/-- In the recurrence `cₙ₊₂ = Aₙ cₙ₊₁ + Bₙ cₙ` of the coefficients of `Hl`,
-`Aₙ + Bₙ → 1` for `a ≠ 0`. -/
+/-- In the recurrence $`c_{n+2} = A_n c_{n+1} + B_n c_n` of the coefficients of
+$`\operatorname{Hl}`, $`A_n + B_n \to 1` for $`a \ne 0`. -/
 private theorem tendsto_heun_ratio_sum (a q α β γ δ : ℂ) (ha : a ≠ 0) :
     Tendsto (fun n : ℕ ↦ (heunQ a α β γ δ (n + 1) + q) / heunR a γ (n + 1) +
       -heunP α β (n + 1) / heunR a γ (n + 1) - 1) atTop (𝓝 0) := by
@@ -245,7 +266,8 @@ private theorem tendsto_heun_ratio_sum (a q α β γ δ : ℂ) (ha : a ≠ 0) :
   push_cast
   ring_nf
 
-/-- In the recurrence `cₙ₊₂ = Aₙ cₙ₊₁ + Bₙ cₙ` of the coefficients of `Hl`, `Bₙ → -1/a`. -/
+/-- In the recurrence $`c_{n+2} = A_n c_{n+1} + B_n c_n` of the coefficients of
+$`\operatorname{Hl}`, $`B_n \to -1/a`. -/
 private theorem tendsto_neg_heunP_div_heunR_add_inv (a α β γ : ℂ) :
     Tendsto (fun n : ℕ ↦ -heunP α β (n + 1) / heunR a γ (n + 1) + 1 / a) atTop (𝓝 0) := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -264,11 +286,11 @@ private theorem tendsto_neg_heunP_div_heunR_add_inv (a α β γ : ℂ) :
   push_cast
   ring
 
-/-- The majorant step for the recurrence `cₙ₊₂ = Aₙ cₙ₊₁ + Bₙ cₙ` of the coefficients of `Hl`,
-in which, for `a ≠ 0`, `Aₙ + Bₙ → 1` and `Bₙ → -1/a`: for every `r > 1 / min 1 ‖a‖` there is
-`η > 0` such that
-`max (η ‖cₙ₊₁‖) ‖cₙ₊₁ - cₙ‖` eventually grows at most by the factor `r`. For `a = 0`,
-the positive-index coefficients vanish and the bound is immediate. -/
+/-- The majorant step for the recurrence $`c_{n+2} = A_n c_{n+1} + B_n c_n` of the coefficients of
+$`\operatorname{Hl}`, in which, for $`a \ne 0`, $`A_n + B_n \to 1` and $`B_n \to -1/a`: for every
+{lean}`r > 1 / min 1 ‖a‖` there is $`\eta > 0` such that
+$`\max (\eta \|c_{n+1}\|) \|c_{n+1} - c_n\|` eventually grows at most by the factor {lean}`r`. For
+$`a = 0`, the positive-index coefficients vanish and the bound is immediate. -/
 private theorem heunLocalCoeff_eventually_majorant {r : ℝ} (hr : 1 / min 1 ‖a‖ < r) :
     ∃ η > 0, ∀ᶠ n : ℕ in atTop,
       max (η * ‖heunLocalCoeff a q α β γ δ (n + 2)‖)
@@ -299,7 +321,7 @@ private theorem heunLocalCoeff_eventually_majorant {r : ℝ} (hr : 1 / min 1 ‖
   rw [heunLocalCoeff_add_two]
   ring
 
-/-- The majorant bound: `∑ ‖cₙ‖ tⁿ` converges for `0 ≤ t < min 1 ‖a‖`. -/
+/-- The majorant bound: $`\sum \|c_n\| t^n` converges for $`0 \le t < \min 1 \|a\|`. -/
 private theorem summable_norm_heunLocalCoeff_mul_pow {t : ℝ} (ht0 : 0 ≤ t)
     (ht : t < min 1 ‖a‖) :
     Summable fun n ↦ ‖heunLocalCoeff a q α β γ δ n‖ * t ^ n := by
@@ -329,7 +351,8 @@ private theorem summable_norm_heunLocalCoeff_mul_pow {t : ℝ} (ht0 : 0 ≤ t)
       _ ≤ t / η * g n := by simp only [hg]; gcongr
   exact (summable_nat_add_iff 1).1 h1
 
-/-- The Maclaurin series of `Hl` has radius of convergence at least `min 1 ‖a‖`. -/
+/-- The Maclaurin series of $`\operatorname{Hl}` has radius of convergence at least
+{lean}`min 1 ‖a‖`. -/
 theorem le_radius_heunLocalSeries :
     ENNReal.ofReal (min 1 ‖a‖) ≤ (ofScalars ℂ (heunLocalCoeff a q α β γ δ)).radius := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -342,7 +365,8 @@ theorem le_radius_heunLocalSeries :
     (summable_norm_heunLocalCoeff_mul_pow (q := q) (α := α) (β := β) (γ := γ) (δ := δ)
       t.val_nonneg ht')
 
-/-- For `a ≠ 0`, `Hl` is the sum of its Maclaurin series on the disc `‖z‖ < min 1 ‖a‖`. -/
+/-- For $`a \ne 0`, $`\operatorname{Hl}` is the sum of its Maclaurin series on the disc
+$`\|z\| < \min 1 \|a\|`. -/
 theorem hasFPowerSeriesOnBall_heunLocal (ha : a ≠ 0) :
     HasFPowerSeriesOnBall (heunLocal a q α β γ δ) (ofScalars ℂ (heunLocalCoeff a q α β γ δ)) 0
       (ENNReal.ofReal (min 1 ‖a‖)) := by
@@ -350,15 +374,15 @@ theorem hasFPowerSeriesOnBall_heunLocal (ha : a ≠ 0) :
     ENNReal.ofReal_pos.2 (lt_min one_pos (norm_pos_iff.2 ha))
   exact hasFPowerSeriesOnBall_tsum_mul_pow _ hpos le_radius_heunLocalSeries
 
-/-- The Maclaurin series of `Hl(a, q; α, β, γ, δ; z)` converges to it on `‖z‖ < min 1 ‖a‖`
-(DLMF 31.3.1). For `a = 0` this disc is empty. -/
+/-- The Maclaurin series of $`\operatorname{Hl}(a, q; \alpha, \beta, \gamma, \delta; z)` converges
+to it on {lean}`‖z‖ < min 1 ‖a‖` (DLMF 31.3.1). For $`a = 0` this disc is empty. -/
 theorem hasSum_heunLocal {z : ℂ} (hz : z ∈ ball (0 : ℂ) (min 1 ‖a‖)) :
     HasSum (fun j ↦ heunLocalCoeff a q α β γ δ j * z ^ j) (heunLocal a q α β γ δ z) := by
   have ha : a ≠ 0 := by rintro rfl; simp at hz
   exact (hasFPowerSeriesOnBall_heunLocal ha).hasSum_ofScalars
     (eNorm_lt_ofReal_iff.2 (mem_ball_zero_iff.1 hz))
 
-/-- `Hl` is analytic on the disc `‖z‖ < min 1 ‖a‖`. -/
+/-- $`\operatorname{Hl}` is analytic on the disc $`\|z\| < \min 1 \|a\|`. -/
 theorem analyticOnNhd_heunLocal :
     AnalyticOnNhd ℂ (heunLocal a q α β γ δ) (ball 0 (min 1 ‖a‖)) := fun z hz ↦ by
   have ha : a ≠ 0 := by rintro rfl; simp at hz
@@ -366,16 +390,16 @@ theorem analyticOnNhd_heunLocal :
 
 /-! ### The equation on coefficients -/
 
-/-- The coefficient of `zⁿ` in the power series of `z² (z - 1)(z - a)` times the left-hand side
-of Heun's equation applied to `∑ bₙ zⁿ`. -/
+/-- The coefficient of $`z^n` in the power series of $`z^2 (z - 1)(z - a)` times the left-hand side
+of Heun's equation applied to $`\sum b_n z^n`. -/
 private def heunResidual (a q α β γ δ : ℂ) (b : ℕ → ℂ) : ℕ → ℂ
   | 0 => 0
   | 1 => a * γ * b 1 - q * b 0
   | k + 2 => heunR a γ (k + 1) * b (k + 2) - (heunQ a α β γ δ (k + 1) + q) * b (k + 1)
       + heunP α β (k + 1) * b k
 
-/-- `z² (z - 1)(z - a)` times the left-hand side of Heun's equation, in terms of the values
-`z² w''`, `z w'`, `w`, for `z ≠ 1, a` (at `z = 0` both sides are `0`). -/
+/-- $`z^2 (z - 1)(z - a)` times the left-hand side of Heun's equation, in terms of the values
+$`z^2 w''`, $`z w'`, $`w`, for $`z \ne 1, a` (at $`z = 0` both sides are $`0`). -/
 private theorem heun_lhs_mul {z W₂ W₁ W₀ : ℂ} (h₁ : z ≠ 1) (ha : z ≠ a) :
     z ^ 2 * (z - 1) * (z - a) * (W₂ + (γ / z + δ / (z - 1) + heunEps α β γ δ / (z - a)) * W₁
       + (α * β * z - q) / (z * (z - 1) * (z - a)) * W₀) =
@@ -389,9 +413,9 @@ private theorem heun_lhs_mul {z W₂ W₁ W₀ : ℂ} (h₁ : z ≠ 1) (ha : z �
   field_simp
   ring
 
-/-- For a power series `w = ∑ bₙ zⁿ`, `z² (z - 1)(z - a)` times the left-hand side of Heun's
-equation, written with `z² w''` and `z w'`, is the power series with coefficients
-`heunResidual a q α β γ δ b`. -/
+/-- For a power series $`w = \sum b_n z^n`, $`z^2 (z - 1)(z - a)` times the left-hand side of Heun's
+equation, written with $`z^2 w''` and $`z w'`, is the power series with coefficients
+{lean}`heunResidual a q α β γ δ b`. -/
 private theorem hasSum_heunResidual {b : ℕ → ℂ} {w : ℂ → ℂ} {r : ENNReal}
     (h : HasFPowerSeriesOnBall w (ofScalars ℂ b) 0 r) {z : ℂ} (hz : ‖z‖ₑ < r) :
     HasSum (fun n ↦ heunResidual a q α β γ δ b n * z ^ n)
@@ -419,7 +443,8 @@ private theorem hasSum_heunResidual {b : ℕ → ℂ} {w : ℂ → ℂ} {r : ENN
       Nat.cast_one]
     ring
 
-/-- The coefficients of `Hl` make the residual vanish, for `a ≠ 0` and `γ ∉ {0, -1, -2, …}`. -/
+/-- The coefficients of $`\operatorname{Hl}` make the residual vanish, for $`a \ne 0` and
+$`\gamma \notin \{0, -1, -2, \ldots\}`. -/
 private theorem heunResidual_heunLocalCoeff (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n) (n : ℕ) :
     heunResidual a q α β γ δ (heunLocalCoeff a q α β γ δ) n = 0 := by
   rcases n with _ | _ | k
@@ -428,8 +453,8 @@ private theorem heunResidual_heunLocalCoeff (ha : a ≠ 0) (hγ : ∀ n : ℕ, �
   · rw [heunResidual, heunR_mul_heunLocalCoeff_add_two (heunR_ne_zero ha (hγ (k + 1))),
       sub_sub_cancel_left, neg_add_cancel]
 
-/-- For `γ ∉ {0, -1, -2, …}`, `Hl` solves Heun's equation on the disc `‖z‖ < min 1 ‖a‖`
-minus `0`. For `a = 0` this set is empty. -/
+/-- For $`\gamma \notin \{0, -1, -2, \ldots\}`, $`\operatorname{Hl}` solves Heun's equation on the
+disc $`\|z\| < \min 1 \|a\|` minus $`0`. For $`a = 0` this set is empty. -/
 theorem isHeunSolutionOn_heunLocal (hγ : ∀ n : ℕ, γ ≠ -n) :
     IsHeunSolutionOn a q α β γ δ (heunLocal a q α β γ δ) (ball 0 (min 1 ‖a‖) \ {0}) := by
   refine ⟨fun z hz ↦ (analyticOnNhd_heunLocal z hz.1).differentiableAt.differentiableWithinAt,
@@ -446,10 +471,10 @@ theorem isHeunSolutionOn_heunLocal (hγ : ∀ n : ℕ, γ ≠ -n) :
     mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hz0) (sub_ne_zero.2 hz1)) (sub_ne_zero.2 hza)
   exact (mul_eq_zero.1 (hasSum_zero.unique hT).symm).resolve_left hne
 
-/-- **The local Heun function** (DLMF 31.3.1–31.3.4). The Maclaurin series of `Hl` converges to
-it on `‖z‖ < min 1 ‖a‖`, its sum is analytic there with value `1` at `0`, and, for
-`γ ∉ {0, -1, -2, …}`, it solves Heun's equation on that disc minus `0`. For `a = 0` the disc is
-empty. -/
+/-- *The local Heun function* (DLMF 31.3.1–31.3.4). The Maclaurin series of $`\operatorname{Hl}`
+converges to it on $`\|z\| < \min 1 \|a\|`, its sum is analytic there with value $`1` at $`0`, and,
+for $`\gamma \notin \{0, -1, -2, \ldots\}`, it solves Heun's equation on that disc minus $`0`. For
+$`a = 0` the disc is empty. -/
 theorem heunLocal_isHeunSolutionOn (hγ : ∀ n : ℕ, γ ≠ -n) :
     (∀ z ∈ ball (0 : ℂ) (min 1 ‖a‖),
       HasSum (fun j ↦ heunLocalCoeff a q α β γ δ j * z ^ j) (heunLocal a q α β γ δ z)) ∧
@@ -461,8 +486,8 @@ theorem heunLocal_isHeunSolutionOn (hγ : ∀ n : ℕ, γ ≠ -n) :
 
 /-! ### Uniqueness -/
 
-/-- For `γ ∉ {0, -1, -2, …}` and `a ≠ 0`, a coefficient sequence that makes the residual vanish is
-a multiple of the coefficients of `Hl`. -/
+/-- For $`\gamma \notin \{0, -1, -2, \ldots\}` and $`a \ne 0`, a coefficient sequence that makes the
+residual vanish is a multiple of the coefficients of $`\operatorname{Hl}`. -/
 private theorem eq_mul_heunLocalCoeff (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n) {b : ℕ → ℂ}
     (hE : heunResidual a q α β γ δ b = 0) (n : ℕ) : b n = b 0 * heunLocalCoeff a q α β γ δ n := by
   induction n using Nat.twoStepInduction with
@@ -480,9 +505,9 @@ private theorem eq_mul_heunLocalCoeff (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ 
     rw [heunLocalCoeff_add_two, mul_div_assoc', eq_div_iff (heunR_ne_zero ha (hγ (k + 1)))]
     linear_combination h2
 
-/-- **Uniqueness of the local solution.** For `a ≠ 0` and `γ ∉ {0, -1, -2, …}`, a solution of
-Heun's equation on `U \ {0}`, for a neighbourhood `U` of `0`, that is analytic at `0` agrees with
-`w(0) Hl` near `0`. -/
+/-- *Uniqueness of the local solution.* For $`a \ne 0` and $`\gamma \notin \{0, -1, -2, \ldots\}`, a
+solution of Heun's equation on {lean}`U \ {0}`, for a neighbourhood {lean}`U` of $`0`, that is
+analytic at $`0` agrees with $`w(0) \operatorname{Hl}` near $`0`. -/
 theorem eventuallyEq_mul_heunLocal (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n) {w : ℂ → ℂ} {U : Set ℂ}
     (hU : U ∈ 𝓝 (0 : ℂ)) (hw : IsHeunSolutionOn a q α β γ δ w (U \ {0}))
     (hw0 : AnalyticAt ℂ w 0) :
@@ -521,9 +546,9 @@ theorem eventuallyEq_mul_heunLocal (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n)
   funext n
   rw [eq_mul_heunLocalCoeff ha hγ hE n, mul_assoc]
 
-/-- **Uniqueness of the local solution.** For `a ≠ 0` and `γ ∉ {0, -1, -2, …}`, a solution of
-Heun's equation on a punctured disc `0 < ‖z‖ < r` that extends analytically to `0` with value `1`
-is `Hl` near `0`. -/
+/-- *Uniqueness of the local solution.* For $`a \ne 0` and $`\gamma \notin \{0, -1, -2, \ldots\}`, a
+solution of Heun's equation on a punctured disc $`0 < \|z\| < r` that extends analytically to $`0`
+with value $`1` is $`\operatorname{Hl}` near $`0`. -/
 theorem heunLocal_unique (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n) {w : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
     (hw : IsHeunSolutionOn a q α β γ δ w (ball 0 r \ {0})) (hw0 : AnalyticAt ℂ w 0)
     (hw1 : w 0 = 1) :
@@ -531,8 +556,9 @@ theorem heunLocal_unique (ha : a ≠ 0) (hγ : ∀ n : ℕ, γ ≠ -n) {w : ℂ 
   simpa [hw1] using eventuallyEq_mul_heunLocal ha hγ (ball_mem_nhds 0 hr) hw hw0
 
 open Set in
-/-- A function that is analytic on a preconnected open set `U` and solves Heun's equation on a
-nonempty open subset `V ⊆ U` solves it on `U` without the singular points `0`, `1` and `a`. -/
+/-- A function that is analytic on a preconnected open set {lean}`U` and solves Heun's equation on a
+nonempty open subset $`V \subseteq U` solves it on {lean}`U` without the singular points $`0`, $`1`
+and {lean}`a`. -/
 theorem IsHeunSolutionOn.of_analyticOnNhd {w : ℂ → ℂ} {U V : Set ℂ}
     (h : IsHeunSolutionOn a q α β γ δ w V) (hU : IsPreconnected U) (hw : AnalyticOnNhd ℂ w U)
     (hV : IsOpen V) (hVU : V ⊆ U) (hne : V.Nonempty) :

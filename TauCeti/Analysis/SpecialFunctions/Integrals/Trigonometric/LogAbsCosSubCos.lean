@@ -9,18 +9,23 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral of `log |cos φ - cos θ|` over a period
+# The integral of $`\log |\cos \varphi - \cos \theta|` over a period
 
-For every `φ`, `∫₀^{2π} log |cos φ - cos θ| dθ = -2π log 2`. Off the null set of angles with
-`cos θ = cos φ`, the factorization `Real.log_abs_cos_sub_cos_eq` writes the integrand as a sum of
-logarithmic distances on the unit circle, minus `log 2`, and the circle averages of these
-distances vanish by Mathlib's `circleAverage (log ‖· - a‖) 0 1 = log⁺ ‖a‖`.
+For every $`\varphi`, $`\int_0^{2\pi} \log |\cos \varphi - \cos \theta| \, d\theta = -2\pi \log 2`.
+Off the null set of angles with $`\cos \theta = \cos \varphi`, the factorization
+{name}`Real.log_abs_cos_sub_cos_eq` writes the integrand as a sum of logarithmic distances on the
+unit circle, minus $`\log 2`, and the circle averages of these distances vanish by Mathlib's
+{forward_lean (ns := Real)}`circleAverage (log ‖· - a‖) 0 1 = log⁺ ‖a‖`.
 
 ## Main results
 
-* `Real.integral_log_abs_cos_sub_cos`: `∫₀^{2π} log |cos φ - cos θ| dθ = -2π log 2`.
+* {forward}`Real.integral_log_abs_cos_sub_cos`:
+  $`\int_0^{2\pi} \log |\cos \varphi - \cos \theta| \, d\theta = -2\pi \log 2`.
 -/
 
 public section
@@ -29,8 +34,8 @@ open MeasureTheory ComplexConjugate
 
 namespace Real
 
-/-- `∫₀^{2π} log |cos φ - cos θ| dθ = -2π log 2`: the logarithmic potential of the uniform angle
-law, read through the cosine. -/
+/-- $`\int_0^{2\pi} \log |\cos \varphi - \cos \theta| \, d\theta = -2\pi \log 2`: the logarithmic
+potential of the uniform angle law, read through the cosine. -/
 theorem integral_log_abs_cos_sub_cos (φ : ℝ) :
     ∫ θ in 0..2 * π, log |cos φ - cos θ| = -(2 * π) * log 2 := by
   set a : ℂ := circleMap 0 1 φ

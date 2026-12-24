@@ -11,54 +11,59 @@ import TauCeti.Analysis.Complex.IntegerCompl
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Parameters
 import TauCeti.Analysis.SpecialFunctions.Hypergeometric.Kummer.Transformation
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ExpForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The connection formula between `𝐌` and Tricomi's `U`
+# The connection formula between $`\mathbf{M}` and Tricomi's $`U`
 
-With Olver's regularized Kummer function `𝐌(a, b, z) = Complex.regularizedHGFun {a} {b} z` and
-Tricomi's function `U`, this file proves the connection formula DLMF 13.2.41,
+With Olver's regularized Kummer function $`\mathbf{M}(a, b, z)`, given by
+{name}`Complex.regularizedHGFun` with parameters $`\{a\}`, $`\{b\}` at $`z` and Tricomi's function
+$`U`, this file proves the connection formula DLMF 13.2.41,
 
-`𝐌(a, b, z) = e^{∓πia} U(a, b, z) / Γ(b - a) + e^{±πi(b-a)} e^z U(b - a, b, e^{±πi} z) / Γ(a)`,
+$`\mathbf{M}(a, b, z) = e^{\mp \pi i a} U(a, b, z) / \Gamma(b - a) + e^{\pm \pi i (b-a)} e^z U(b - a, b, e^{\pm \pi i} z) / \Gamma(a)`,
 
-which writes the regularized solution `𝐌`, holomorphic at `0`, through the two solutions
-recessive at `∞` in the half-planes `Re z > 0` and `Re z < 0`. Here
-`U(b - a, b, e^{±πi} z)` is the value
-`Complex.kummerULog (b - a) b (log z ± πi)` of Tricomi's function on the logarithmic plane, so
-both signs hold for all complex `a`, `b` and every `z ≠ 0`, with Mathlib's convention
-`1 / Γ(-n) = 0`. In the logarithmic coordinate `z = e^w` both sides are entire in `w`, and the
-identity holds for every `w`.
+which writes the regularized solution $`\mathbf{M}`, holomorphic at $`0`, through the two solutions
+recessive at $`\infty` in the half-planes $`\operatorname{Re} z > 0` and $`\operatorname{Re} z < 0`.
+Here $`U(b - a, b, e^{\pm \pi i} z)` is the value
+$`\operatorname{kummerULog}(b - a, b, \log z \pm \pi i)` of Tricomi's function on the logarithmic
+plane, so both signs hold for all complex $`a`, $`b` and every $`z \ne 0`, with Mathlib's convention
+$`1 / \Gamma(-n) = 0`. In the logarithmic coordinate $`z = e^w` both sides are entire in $`w`, and
+the identity holds for every $`w`.
 
 ## Main results
 
-* `Complex.regularizedHGFun_exp_eq_kummerULog_add`: DLMF 13.2.41 on the logarithmic plane, both
-  signs, for all `a`, `b`, `w`;
-* `Complex.regularizedHGFun_eq_kummerU_add`: DLMF 13.2.41 on the principal branch, both signs,
-  for every `z ≠ 0`.
+* {forward}`Complex.regularizedHGFun_exp_eq_kummerULog_add`: DLMF 13.2.41 on the logarithmic plane,
+  both signs, for all $`a`, $`b`, $`w`;
+* {forward}`Complex.regularizedHGFun_eq_kummerU_add`: DLMF 13.2.41 on the principal branch, both
+  signs, for every $`z \ne 0`.
 
 ## Implementation notes
 
-For `b ∉ ℤ` both values of `U` are `π / sin πb` times Tricomi's bracket
-`Complex.kummerUBracket` (DLMF 13.2.42). Multiplied by `sin πb`, the identity becomes one between
-brackets that holds for every `b`: Kummer's transformation (DLMF 13.2.39) turns the bracket at
-`(b - a, b, w ± πi)` into the regularized pair at `e^w`, the terms in
-`e^{(1-b)w} 𝐌(a - b + 1, 2 - b, e^w)` cancel since `e^{±πi} = -1`, and the coefficient of
-`𝐌(a, b, e^w)` is `sin πb / π` by the reflection formula `1 / (Γ(x) Γ(1 - x)) = sin πx / π`. The
-integers follow by continuity in `b`. The two signs are handled at once through a sign
-`ε ∈ ℤˣ`.
+For $`b \notin \mathbb{Z}` both values of $`U` are $`\pi / \sin \pi b` times Tricomi's bracket
+{name}`Complex.kummerUBracket` (DLMF 13.2.42). Multiplied by $`\sin \pi b`, the identity becomes one
+between brackets that holds for every $`b`: Kummer's transformation (DLMF 13.2.39) turns the bracket
+at $`(b - a, b, w \pm \pi i)` into the regularized pair at $`e^w`, the terms in
+$`e^{(1-b)w} \mathbf{M}(a - b + 1, 2 - b, e^w)` cancel since $`e^{\pm \pi i} = -1`, and the
+coefficient of $`\mathbf{M}(a, b, e^w)` is $`\sin \pi b / \pi` by the reflection formula
+$`1 / (\Gamma(x) \Gamma(1 - x)) = \sin \pi x / \pi`. The integers follow by continuity in $`b`. The
+two signs are handled at once through a sign $`\varepsilon \in \mathbb{Z}^x`.
 
-The statement is adapted from `regularizedHGFun_eq_kummerU_connection` and
-`kummerUConnectionOnLog_half_turn` in `DLMF/Confluent/BasicProperties/Wronskians.lean` of
-B. Braams, `lean-DLMF`, <https://github.com/bjbraams/lean-DLMF>; there the continuation
-`U(b - a, b, e^{±πi} z)` is the principal value at `-z`, so that each sign is stated on one
-closed half of the slit plane, while here it is the value on the logarithmic plane and both signs
-hold for every `z ≠ 0`.
+The statement is adapted from the source's connection theorem for the regularized Kummer function
+and the source's half-turn lemma for the connection on the logarithmic plane in the file
+DLMF/Confluent/BasicProperties/Wronskians.lean of B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), {url}`https://github.com/bjbraams/lean-DLMF`;
+there the continuation $`U(b - a, b, e^{\pm \pi i} z)` is the principal value at $`-z`, so that each
+sign is stated on one closed half of the slit plane, while here it is the value on the logarithmic
+plane and both signs hold for every $`z \ne 0`.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, 13.2.39, 13.2.41 and 13.2.42,
-  <https://dlmf.nist.gov/13.2>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974, §10.3, pp. 257–258.
-* N. N. Lebedev, *Special Functions and Their Applications*, Prentice-Hall, 1965, (9.12.4), p. 270.
+* NIST _Digital Library of Mathematical Functions_, 13.2.39, 13.2.41 and 13.2.42,
+  {url}`https://dlmf.nist.gov/13.2`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974, §10.3, pp. 257–258.
+* N. N. Lebedev, _Special Functions and Their Applications_, Prentice-Hall, 1965, (9.12.4), p. 270.
 -/
 
 public section
@@ -69,9 +74,9 @@ open scoped Real
 
 namespace Complex
 
-/-- The bracket form of DLMF 13.2.41 with the sign `ε = ±1`, valid for every `b`:
-`sin(πb) 𝐌(a, b, e^w) = π (e^{-επia} F(a, b, w) / Γ(b - a) +
-e^{επi(b-a)} e^{e^w} F(b - a, b, w + επi) / Γ(a))`. -/
+/-- The bracket form of DLMF 13.2.41 with the sign $`\varepsilon = \pm1`, valid for every {lean}`b`:
+$`\sin(\pi b) \mathbf{M}(a, b, e^w) = \pi \left(e^{-\varepsilon \pi i a} F(a, b, w) / \Gamma(b - a) + e^{\varepsilon \pi i (b-a)} e^{e^w} F(b - a, b, w + \varepsilon \pi i) / \Gamma(a)\right)`.
+-/
 private theorem sin_mul_regularizedHGFun_exp_eq_kummerUBracket (a b w : ℂ) (s : ℤˣ) :
     sin (π * b) * regularizedHGFun {a} {b} (exp w) =
       π * (exp (-((s : ℂ) * a * π * I)) * (Gamma (b - a))⁻¹ * kummerUBracket a b w +
@@ -115,7 +120,8 @@ private theorem sin_mul_regularizedHGFun_exp_eq_kummerUBracket (a b w : ℂ) (s 
     α * regularizedHGFun {a} {b} (exp w) * hr₁ - β * regularizedHGFun {a} {b} (exp w) * hr₂ -
     regularizedHGFun {a} {b} (exp w) * ht
 
-/-- DLMF 13.2.41 on the logarithmic plane with the sign `ε = ±1`, for all `a`, `b` and `w`. -/
+/-- DLMF 13.2.41 on the logarithmic plane with the sign $`\varepsilon = \pm1`, for all {lean}`a`,
+{lean}`b` and {lean}`w`. -/
 private theorem regularizedHGFun_exp_eq_kummerULog_add_units (a b w : ℂ) (s : ℤˣ) :
     regularizedHGFun {a} {b} (exp w) =
       exp (-((s : ℂ) * a * π * I)) * (Gamma (b - a))⁻¹ * kummerULog a b w +
@@ -137,11 +143,10 @@ private theorem regularizedHGFun_exp_eq_kummerULog_add_units (a b w : ℂ) (s : 
   field_simp
   linear_combination (norm := ring_nf) h
 
-/-- **The connection formula** DLMF 13.2.41 on the logarithmic plane `z = e^w`, both signs, for
-all complex `a`, `b` and `w`:
-`𝐌(a, b, e^w) = e^{∓πia} U(a, b, e^w) / Γ(b - a) +
-e^{±πi(b-a)} e^{e^w} U(b - a, b, e^{w±πi}) / Γ(a)`,
-with `U(a, b, e^w) = Complex.kummerULog a b w`. -/
+/-- *The connection formula* DLMF 13.2.41 on the logarithmic plane $`z = e^w`, both signs, for all
+complex {lean}`a`, {lean}`b` and {lean}`w`:
+$`\mathbf{M}(a, b, e^w) = e^{\mp \pi i a} U(a, b, e^w) / \Gamma(b - a) + e^{\pm \pi i (b-a)} e^{e^w} U(b - a, b, e^{w \pm \pi i}) / \Gamma(a)`,
+with $`U(a, b, e^w) =` {lean}`Complex.kummerULog a b w`. -/
 theorem regularizedHGFun_exp_eq_kummerULog_add (a b w : ℂ) :
     regularizedHGFun {a} {b} (exp w) =
         exp (-(a * π * I)) * (Gamma (b - a))⁻¹ * kummerULog a b w +
@@ -157,10 +162,11 @@ theorem regularizedHGFun_exp_eq_kummerULog_add (a b w : ℂ) :
   · simpa only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_mul, one_mul,
       neg_neg, ← sub_eq_add_neg] using regularizedHGFun_exp_eq_kummerULog_add_units a b w (-1)
 
-/-- **The connection formula** DLMF 13.2.41, both signs, for all complex `a`, `b` and every
-`z ≠ 0`: `𝐌(a, b, z) = e^{∓πia} U(a, b, z) / Γ(b - a) +
-e^{±πi(b-a)} e^z U(b - a, b, e^{±πi} z) / Γ(a)`, where `U(b - a, b, e^{±πi} z)` is Tricomi's
-function on the logarithmic plane at `log z ± πi`. -/
+/-- *The connection formula* DLMF 13.2.41, both signs, for all complex {lean}`a`, {lean}`b` and
+every $`z \ne 0`:
+$`\mathbf{M}(a, b, z) = e^{\mp \pi i a} U(a, b, z) / \Gamma(b - a) + e^{\pm \pi i (b-a)} e^z U(b - a, b, e^{\pm \pi i} z) / \Gamma(a)`,
+where $`U(b - a, b, e^{\pm \pi i} z)` is Tricomi's function on the logarithmic plane at
+$`\log z \pm \pi i`. -/
 theorem regularizedHGFun_eq_kummerU_add (a b : ℂ) {z : ℂ} (hz : z ≠ 0) :
     regularizedHGFun ({a} : Multiset ℂ) ({b} : Multiset ℂ) z =
         cexp (-(a * π * I)) * (Gamma (b - a))⁻¹ * kummerU a b z +

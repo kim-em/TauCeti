@@ -11,44 +11,53 @@ public import Mathlib.NumberTheory.Harmonic.Bounds
 public import TauCeti.Analysis.Complex.CanonicalProduct.ElementaryFactor
 public import TauCeti.Analysis.SpecialFunctions.Log.GrowthScale
 public import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the reciprocal Gamma functions
 
-The reciprocal `1/Γ` is entire, and this file bounds its growth explicitly:
+The reciprocal $`1/\Gamma` is entire, and this file bounds its growth explicitly:
 
-`‖Γ(s)⁻¹‖ ≤ exp (2 ‖s‖ log (1 + ‖s‖) + 10 ‖s‖)` for every `s : ℂ`,
+$`\|\Gamma(s)^{-1}\| \le \exp (2 \|s\| \log (1 + \|s\|) + 10 \|s\|)` for every $`s : \mathbb{C}`,
 
-hence `‖Γ(s)⁻¹‖ ≤ exp (22 (1 + ‖s‖) log (2 + ‖s‖))`, and bounds of the same shape for the
-archimedean factors `Gammaℝ` and `Gammaℂ`. Mathlib's inverse is total, so at the poles of `Γ`
-the left-hand sides are `0` and the bounds hold trivially there.
+hence $`\|\Gamma(s)^{-1}\| \le \exp (22 (1 + \|s\|) \log (2 + \|s\|))`, and bounds of the same shape
+for the archimedean factors {forward_lean (ns := Complex)}`Gammaℝ` and
+{forward_lean (ns := Complex)}`Gammaℂ`. Mathlib's inverse is total, so at the poles of $`\Gamma` the
+left-hand sides are $`0` and the bounds hold trivially there.
 
-The proof uses no asymptotic expansion of `Γ`. Euler's sequence `GammaSeq` has reciprocal
+The proof uses no asymptotic expansion of $`\Gamma`. Euler's sequence
+{forward_lean (ns := Complex)}`GammaSeq` has reciprocal
 
-`GammaSeq s n⁻¹ = s ∏_{k ≤ n} E₁(-s/k) exp (s (H_n - log n))`,
+$`\operatorname{GammaSeq}(s, n)^{-1} = s \prod_{k \le n} E_1(-s/k) \exp(s (H_n - \log n))`,
 
-where `E₁(z) = (1 - z) e^z` is the genus-one elementary factor and `H_n` is the harmonic number.
-Since `0 ≤ H_n - log n ≤ 1`, the exponential contributes at most `e^{‖s‖}`. The factors with
-`k ≤ ‖s‖ + 1` are bounded by the global estimate `‖E₁(z)‖ ≤ e^{2‖z‖}`, which sums to
-`2 ‖s‖ H_{⌊‖s‖⌋ + 1}`, and the remaining factors by the quadratic estimate
-`‖E₁(z)‖ ≤ e^{3‖z‖²}`, which sums to at most `6 ‖s‖`. The bound passes to `Γ` in the limit
-`GammaSeq s n → Γ(s)`.
+where $`E_1(z) = (1 - z) e^z` is the genus-one elementary factor and $`H_n` is the harmonic number.
+Since $`0 \le H_n - \log n \le 1`, the exponential contributes at most $`e^{\|s\|}`. The factors
+with $`k \le \|s\| + 1` are bounded by the global estimate $`\|E_1(z)\| \le e^{2\|z\|}`, which sums
+to $`2 \|s\| H_{\lfloor\|s\|\rfloor + 1}`, and the remaining factors by the quadratic estimate
+$`\|E_1(z)\| \le e^{3\|z\|^2}`, which sums to at most $`6 \|s\|`. The bound passes to $`\Gamma` in
+the limit $`\operatorname{GammaSeq}(s, n) \to \Gamma(s)`.
 
-The bound shows that `1/Γ` has order at most one. It cannot be improved to exponential type:
-`‖Γ(-n - 1/2)⁻¹‖ = Γ(n + 3/2)/π` grows like `exp (n log n)`.
+The bound shows that $`1/\Gamma` has order at most one. It cannot be improved to exponential type:
+$`\|\Gamma(-n - 1/2)^{-1}\| = \Gamma(n + 3/2)/\pi` grows like $`\exp(n \log n)`.
 
 ## Main results
 
-* `Complex.inv_GammaSeq_eq`: Euler's finite product for `GammaSeq s n⁻¹` in Weierstrass form.
-* `Complex.norm_inv_GammaSeq_le`, `Complex.norm_inv_Gamma_le`:
-  `‖Γ(s)⁻¹‖ ≤ exp (2 ‖s‖ log (1 + ‖s‖) + 10 ‖s‖)`, and the same for every `GammaSeq s n⁻¹`.
-* `Complex.norm_inv_Gamma_le_exp_mul_log`: `‖Γ(s)⁻¹‖ ≤ exp (22 (1 + ‖s‖) log (2 + ‖s‖))`.
-* `Complex.norm_inv_Gammaℝ_le_exp_mul_log`, `Complex.norm_inv_Gammaℂ_le_exp_mul_log`: the
-  corresponding bounds for `Gammaℝ⁻¹` and `Gammaℂ⁻¹`.
+* {forward}`Complex.inv_GammaSeq_eq`: Euler's finite product for
+  $`\operatorname{GammaSeq}(s, n)^{-1}` in Weierstrass form.
+* {forward}`Complex.norm_inv_GammaSeq_le`, {forward}`Complex.norm_inv_Gamma_le`:
+  $`\|\Gamma(s)^{-1}\| \le \exp (2 \|s\| \log (1 + \|s\|) + 10 \|s\|)`, and the same for every
+  $`\operatorname{GammaSeq}(s, n)^{-1}`.
+* {forward}`Complex.norm_inv_Gamma_le_exp_mul_log`:
+  $`\|\Gamma(s)^{-1}\| \le \exp (22 (1 + \|s\|) \log (2 + \|s\|))`.
+* {forward}`Complex.norm_inv_Gammaℝ_le_exp_mul_log`,
+  {forward}`Complex.norm_inv_Gammaℂ_le_exp_mul_log`: the corresponding bounds for
+  {forward_lean (ns := Complex)}`Gammaℝ⁻¹` and {forward_lean (ns := Complex)}`Gammaℂ⁻¹`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §12.1.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §12.1.
 -/
 
 public section
@@ -58,7 +67,7 @@ open scoped Real
 
 namespace Complex
 
-/-- One factor of Euler's product: `s + k = k E₁(-s/k) e^{s/k}` for `k = j + 1`. -/
+/-- One factor of Euler's product: $`s + k = k E_1(-s/k) e^{s/k}` for $`k = j + 1`. -/
 theorem add_natCast_succ_eq_mul_weierstrassFactor_one (s : ℂ) (j : ℕ) :
     s + (j + 1 : ℕ) = (j + 1 : ℕ) * weierstrassFactor 1 (-s / (j + 1)) * exp (s / (j + 1)) := by
   have hj : (j + 1 : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero j
@@ -68,8 +77,8 @@ theorem add_natCast_succ_eq_mul_weierstrassFactor_one (s : ℂ) (j : ℕ) :
   field_simp
   ring
 
-/-- Euler's finite product for the reciprocal of `GammaSeq`, written with the genus-one
-elementary factors `E₁(-s/k)`, `1 ≤ k ≤ n`, and the harmonic number `H_n`. -/
+/-- Euler's finite product for the reciprocal of {name}`GammaSeq`, written with the genus-one
+elementary factors $`E_1(-s/k)`, $`1 \le k \le n`, and the harmonic number $`H_n`. -/
 theorem inv_GammaSeq_eq (s : ℂ) {n : ℕ} (hn : n ≠ 0) :
     (GammaSeq s n)⁻¹ = s * (∏ j ∈ range n, weierstrassFactor 1 (-s / (j + 1))) *
       exp (s * ((harmonic n : ℂ) - Real.log n)) := by
@@ -213,8 +222,9 @@ theorem norm_inv_GammaSeq_le (s : ℂ) (n : ℕ) :
       rw [← Real.exp_add, ← Real.exp_add]
       ring_nf
 
-/-- Explicit growth of `1/Γ`: `‖Γ(s)⁻¹‖ ≤ exp (2 ‖s‖ log (1 + ‖s‖) + 10 ‖s‖)` for every `s`.
-At the poles of `Γ` the left-hand side is `0`. -/
+/-- Explicit growth of $`1/\Gamma`:
+$`\|\Gamma(s)^{-1}\| \le \exp (2 \|s\| \log (1 + \|s\|) + 10 \|s\|)` for every {lean}`s`. At the
+poles of $`\Gamma` the left-hand side is $`0`. -/
 theorem norm_inv_Gamma_le (s : ℂ) :
     ‖(Gamma s)⁻¹‖ ≤ Real.exp (2 * ‖s‖ * Real.log (1 + ‖s‖) + 10 * ‖s‖) := by
   by_cases h : Gamma s = 0
@@ -223,7 +233,7 @@ theorem norm_inv_Gamma_le (s : ℂ) :
   exact le_of_tendsto ((GammaSeq_tendsto_Gamma s).inv₀ h).norm
     (Eventually.of_forall (norm_inv_GammaSeq_le s))
 
-/-- `1/Γ` is bounded by `exp (22 (1 + ‖s‖) log (2 + ‖s‖))` on all of `ℂ`. -/
+/-- $`1/\Gamma` is bounded by $`\exp (22 (1 + \|s\|) \log (2 + \|s\|))` on all of $`\mathbb{C}`. -/
 theorem norm_inv_Gamma_le_exp_mul_log (s : ℂ) :
     ‖(Gamma s)⁻¹‖ ≤ Real.exp (22 * (1 + ‖s‖) * Real.log (2 + ‖s‖)) := by
   refine (norm_inv_Gamma_le s).trans (Real.exp_le_exp.mpr ?_)
@@ -231,7 +241,8 @@ theorem norm_inv_Gamma_le_exp_mul_log (s : ℂ) :
     (norm_nonneg s) using 2
   norm_num
 
-/-- `1/Gammaℝ` is bounded by `exp (15 (1 + ‖s‖) log (2 + ‖s‖))` on all of `ℂ`. -/
+/-- {lean}`1/Gammaℝ` is bounded by $`\exp (15 (1 + \|s\|) \log (2 + \|s\|))` on all of
+$`\mathbb{C}`. -/
 theorem norm_inv_Gammaℝ_le_exp_mul_log (s : ℂ) :
     ‖(Gammaℝ s)⁻¹‖ ≤ Real.exp (15 * (1 + ‖s‖) * Real.log (2 + ‖s‖)) := by
   set r := ‖s‖ with hr_def
@@ -265,7 +276,8 @@ theorem norm_inv_Gammaℝ_le_exp_mul_log (s : ℂ) :
         using 2
       norm_num
 
-/-- `1/Gammaℂ` is bounded by `exp (36 (1 + ‖s‖) log (2 + ‖s‖))` on all of `ℂ`. -/
+/-- {lean}`1/Gammaℂ` is bounded by $`\exp (36 (1 + \|s\|) \log (2 + \|s\|))` on all of
+$`\mathbb{C}`. -/
 theorem norm_inv_Gammaℂ_le_exp_mul_log (s : ℂ) :
     ‖(Gammaℂ s)⁻¹‖ ≤ Real.exp (36 * (1 + ‖s‖) * Real.log (2 + ‖s‖)) := by
   set r := ‖s‖ with hr_def

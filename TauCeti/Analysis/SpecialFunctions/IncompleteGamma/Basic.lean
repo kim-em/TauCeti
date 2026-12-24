@@ -8,79 +8,91 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import TauCeti.Analysis.SpecialFunctions.Erf.Basic
 public import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower incomplete gamma function
 
-For a positive shape parameter `s` this file introduces
+For a positive shape parameter $`s` this file introduces
 
-* `TauCeti.lowerIncompleteGamma s x = ∫ t in 0..x, t ^ (s - 1) * exp (-t)`, the truncation of
-  Euler's integral at `x`, extended by `0` for `x ≤ 0` and for `s ≤ 0`; and
-* `TauCeti.regularizedGamma s x = lowerIncompleteGamma s x / Real.Gamma s`, its normalization,
-  again extended by `0` for `s ≤ 0`.
+* {forward_lean (ns := TauCeti)}`TauCeti.lowerIncompleteGamma s x = ∫ t in 0..x, t ^ (s - 1) * Real.exp (-t)`,
+  the truncation of Euler's integral at $`x`, extended by $`0` for $`x \le 0` and for $`s \le 0`;
+  and
+* {forward_lean (ns := TauCeti.Real)}`TauCeti.regularizedGamma s x = lowerIncompleteGamma s x / Real.Gamma s`,
+  its normalization, again extended by $`0` for $`s \le 0`.
 
-Classically these are `γ(s, x)` and `P(s, x)`. The regularized function is the cumulative
+Classically these are $`\gamma(s, x)` and $`P(s, x)`. The regularized function is the cumulative
 distribution function of a Gamma law, which is where this file is headed; the two totalizations
 above make that cdf agree with the clamping conventions a cdf needs, below the support and outside
 the parameter range.
 
 ## Main definitions
 
-* `TauCeti.lowerIncompleteGamma` — the lower incomplete gamma function `γ(s, x)`;
-* `TauCeti.regularizedGamma` — the regularized lower incomplete gamma function `P(s, x)`.
+* {forward}`TauCeti.lowerIncompleteGamma` — the lower incomplete gamma function $`\gamma(s, x)`;
+* {forward}`TauCeti.regularizedGamma` — the regularized lower incomplete gamma function $`P(s, x)`.
 
 ## Main results
 
-* `TauCeti.lowerIncompleteGamma_eq_integral` and `TauCeti.regularizedGamma_eq_div` — the
-  characteristic descriptions replacing the clamped definitions;
-* `TauCeti.intervalIntegrable_rpow_mul_exp_neg` — convergence of Euler's integrand on an interval,
-  including at the singularity `0` for `s < 1`;
-* `TauCeti.continuous_lowerIncompleteGamma`, `TauCeti.continuous_regularizedGamma` — continuity on
-  all of `ℝ`, in particular at `x = 0`, where for `s < 1` the integrand blows up;
-* `TauCeti.lowerIncompleteGamma_monotone`, `TauCeti.regularizedGamma_monotone` — monotonicity,
-  and `TauCeti.lowerIncompleteGamma_nonneg`, `TauCeti.regularizedGamma_nonneg`,
-  `TauCeti.regularizedGamma_le_one` — the range;
-* `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.hasDerivAt_regularizedGamma` and the
-  companion `deriv` lemmas — differentiability, for `0 < x` only;
-* `TauCeti.lowerIncompleteGamma_add_one` and `TauCeti.regularizedGamma_add_one` — the recurrence
-  `γ(s + 1, x) = s * γ(s, x) - x ^ s * exp (-x)` and its regularized form
-  `P(s + 1, x) = P(s, x) - x ^ s * exp (-x) / Γ(s + 1)`, both for `0 < s` and `0 ≤ x`;
-* `TauCeti.tendsto_lowerIncompleteGamma_atTop`, `TauCeti.tendsto_regularizedGamma_atTop` — the
-  limits `Real.Gamma s` and `1` as `x → ∞`, with the resulting bounds
-  `TauCeti.lowerIncompleteGamma_le_Gamma` and `TauCeti.regularizedGamma_le_one`;
-* `TauCeti.regularizedGamma_one` — `P(1, x) = 1 - e ^ (-x)` for `0 ≤ x`, the exponential cdf;
-* `TauCeti.regularizedGamma_natCast` — the Erlang form
-  `P(n, x) = 1 - exp (-x) * ∑ j < n, x ^ j / j!` at a positive integer shape `n`, for `0 ≤ x`;
-* `TauCeti.integral_pow_mul_exp_neg` — its unregularized form
-  `∫₀ˣ tⁿ e^{-t} dt = n! (1 - exp (-x) * ∑ k ≤ n, x ^ k / k!)`, with the bound
-  `TauCeti.exp_neg_mul_sum_pow_div_factorial_le_one` on the exponential partial sums;
-* `TauCeti.Real.erf_eq_regularizedGamma_half_sq` — the error function is the regularized
-  incomplete gamma function of shape `1 / 2` after squaring, on the nonnegative half-line;
-* `TauCeti.strictMonoOn_regularizedGamma`, `TauCeti.regularizedGamma_pos_iff`,
-  `TauCeti.regularizedGamma_lt_one` — strict monotonicity on `[0, ∞)` and the exact range;
-* `TauCeti.measurable_lowerIncompleteGamma`, `TauCeti.measurable_regularizedGamma` — joint
-  measurability in the shape parameter and the argument.
+* {forward}`TauCeti.lowerIncompleteGamma_eq_integral` and {forward}`TauCeti.regularizedGamma_eq_div`
+  — the characteristic descriptions replacing the clamped definitions;
+* {forward}`TauCeti.intervalIntegrable_rpow_mul_exp_neg` — convergence of Euler's integrand on an
+  interval, including at the singularity $`0` for $`s < 1`;
+* {forward}`TauCeti.continuous_lowerIncompleteGamma`, {forward}`TauCeti.continuous_regularizedGamma`
+  — continuity on all of $`\mathbb{R}`, in particular at $`x = 0`, where for $`s < 1` the integrand
+  blows up;
+* {forward}`TauCeti.lowerIncompleteGamma_monotone`, {forward}`TauCeti.regularizedGamma_monotone` —
+  monotonicity, and {forward}`TauCeti.lowerIncompleteGamma_nonneg`,
+  {forward}`TauCeti.regularizedGamma_nonneg`, {forward}`TauCeti.regularizedGamma_le_one` — the
+  range;
+* {forward}`TauCeti.hasDerivAt_lowerIncompleteGamma`, {forward}`TauCeti.hasDerivAt_regularizedGamma`
+  and the companion {name}`deriv` lemmas — differentiability, for $`0 < x` only;
+* {forward}`TauCeti.lowerIncompleteGamma_add_one` and {forward}`TauCeti.regularizedGamma_add_one` —
+  the recurrence $`\gamma(s + 1, x) = s \cdot \gamma(s, x) - x^s \cdot \exp (-x)` and its
+  regularized form $`P(s + 1, x) = P(s, x) - x^s \cdot \exp (-x) / \Gamma(s + 1)`, both for $`0 < s`
+  and $`0 \le x`;
+* {forward}`TauCeti.tendsto_lowerIncompleteGamma_atTop`,
+  {forward}`TauCeti.tendsto_regularizedGamma_atTop` — the limits {forward_lean}`Real.Gamma s` and
+  $`1` as $`x \to \infty`, with the resulting bounds
+  {forward}`TauCeti.lowerIncompleteGamma_le_Gamma` and {forward}`TauCeti.regularizedGamma_le_one`;
+* {forward}`TauCeti.regularizedGamma_one` — $`P(1, x) = 1 - e^{-x}` for $`0 \le x`, the exponential
+  cdf;
+* {forward}`TauCeti.regularizedGamma_natCast` — the Erlang form
+  $`P(n, x) = 1 - \exp(-x) \sum_{j < n} x^j / j!` at a positive integer shape $`n`, for $`0 \le x`;
+* {forward}`TauCeti.integral_pow_mul_exp_neg` — its unregularized form
+  $`\int_0^x t^n e^{-t}\,dt = n! \left(1 - \exp(-x) \sum_{k \le n} x^k / k!\right)`, with the bound
+  {forward}`TauCeti.exp_neg_mul_sum_pow_div_factorial_le_one` on the exponential partial sums;
+* {forward}`TauCeti.Real.erf_eq_regularizedGamma_half_sq` — the error function is the regularized
+  incomplete gamma function of shape $`1 / 2` after squaring, on the nonnegative half-line;
+* {forward}`TauCeti.strictMonoOn_regularizedGamma`, {forward}`TauCeti.regularizedGamma_pos_iff`,
+  {forward}`TauCeti.regularizedGamma_lt_one` — strict monotonicity on $`[0, \infty)` and the exact
+  range;
+* {forward}`TauCeti.measurable_lowerIncompleteGamma`, {forward}`TauCeti.measurable_regularizedGamma`
+  — joint measurability in the shape parameter and the argument.
 
 ## Implementation
 
-The guard `0 < s` in the definition of `regularizedGamma` mirrors the one built into
-`TauCeti.lowerIncompleteGamma`. It changes no value: `γ(s, x)` already vanishes for `s ≤ 0`, so
-dividing unconditionally would give the same function, and `TauCeti.regularizedGamma_eq_div`
-accordingly needs no hypothesis on `s`.
+The guard $`0 < s` in the definition of
+{forward (full := TauCeti.regularizedGamma)}`regularizedGamma` mirrors the one built into
+{forward}`TauCeti.lowerIncompleteGamma`. It changes no value: $`\gamma(s, x)` already vanishes for
+$`s \le 0`, so dividing unconditionally would give the same function, and
+{forward}`TauCeti.regularizedGamma_eq_div` accordingly needs no hypothesis on $`s`.
 
-The limit at infinity is Mathlib's `Real.GammaIntegral_convergent` together with
-`Real.Gamma_eq_integral`, which state Euler's integrand as `exp (-t) * t ^ (s - 1)`; this file uses
-the opposite factor order throughout, so both are applied up to `mul_comm` at their point of use.
+The limit at infinity is Mathlib's {name}`Real.GammaIntegral_convergent` together with
+{name}`Real.Gamma_eq_integral`, which state Euler's integrand as $`\exp (-t) \cdot t^{s - 1}`; this
+file uses the opposite factor order throughout, so both are applied up to {name}`mul_comm` at their
+point of use.
 
-The recurrence is obtained from Mathlib's `Complex.partialGamma_add_one`, whose proof performs the
-integration by parts on `Set.Ioo 0 x` — the endpoint `0` has to be avoided because `t ^ s` is not
-differentiable there for `s < 1`. The bridge is
-`TauCeti.ofReal_lowerIncompleteGamma_eq_partialGamma`, which identifies `γ(s, x)` with
-`Complex.partialGamma s x` for real `s`.
+The recurrence is obtained from Mathlib's {name}`Complex.partialGamma_add_one`, whose proof performs
+the integration by parts on {forward_lean}`Set.Ioo 0 x` — the endpoint $`0` has to be avoided
+because $`t^s` is not differentiable there for $`s < 1`. The bridge is
+{forward}`TauCeti.ofReal_lowerIncompleteGamma_eq_partialGamma`, which identifies $`\gamma(s, x)`
+with {forward_lean}`Complex.partialGamma s x` for real $`s`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [ch. 8](https://dlmf.nist.gov/8),
+* _NIST Digital Library of Mathematical Functions_, [ch. 8](https://dlmf.nist.gov/8),
   especially [§8.2](https://dlmf.nist.gov/8.2) for incomplete gamma functions and
   [Eq. 8.4.1](https://dlmf.nist.gov/8.4.E1) for their relation with the error function.
 -/
@@ -99,11 +111,11 @@ variable {s x : ℝ}
 
 /-! ### Convergence of the truncated Euler integral -/
 
-/-- Euler's integrand `t ^ p * exp (-t)` is interval integrable, for `-1 < p`.
+/-- Euler's integrand $`t^p \cdot \exp (-t)` is interval integrable, for $`-1 < p`.
 
-This composes Mathlib's `intervalIntegral.intervalIntegrable_rpow'`, which carries the singularity
-at `0` for `p < 0`, with the continuous factor. The shape parameter `s` of
-`TauCeti.lowerIncompleteGamma` enters as `p = s - 1`. -/
+This composes Mathlib's {name}`intervalIntegral.intervalIntegrable_rpow'`, which carries the
+singularity at $`0` for $`p < 0`, with the continuous factor. The shape parameter $`s` of
+{forward}`TauCeti.lowerIncompleteGamma` enters as $`p = s - 1`. -/
 theorem intervalIntegrable_rpow_mul_exp_neg {p : ℝ} (hp : -1 < p) (a b : ℝ) :
     IntervalIntegrable (fun t : ℝ => t ^ p * Real.exp (-t)) volume a b :=
   (intervalIntegral.intervalIntegrable_rpow' hp).mul_continuousOn
@@ -111,26 +123,27 @@ theorem intervalIntegrable_rpow_mul_exp_neg {p : ℝ} (hp : -1 < p) (a b : ℝ) 
 
 /-! ### The definitions -/
 
-/-- The lower incomplete gamma function `γ(s, x) = ∫ t in 0..x, t ^ (s - 1) * exp (-t)`.
+/-- The lower incomplete gamma function $`\gamma(s, x) = \int_0^x t^{s - 1} \exp(-t)\,dt`.
 
-It is `0` for `x ≤ 0`, where the truncated integral is empty, and `0` for `s ≤ 0`, where Euler's
-integral diverges at the origin. -/
+It is $`0` for $`x \le 0`, where the truncated integral is empty, and $`0` for $`s \le 0`, where
+Euler's integral diverges at the origin. -/
 def lowerIncompleteGamma (s x : ℝ) : ℝ :=
   if 0 < s then ∫ t in (0 : ℝ)..max x 0, t ^ (s - 1) * Real.exp (-t) else 0
 
-/-- The regularized lower incomplete gamma function `P(s, x) = γ(s, x) / Γ(s)`, extended by `0`
-outside the valid range `0 < s` of the shape parameter. -/
+/-- The regularized lower incomplete gamma function $`P(s, x) = \gamma(s, x) / \Gamma(s)`, extended
+by $`0` outside the valid range $`0 < s` of the shape parameter. -/
 def regularizedGamma (s x : ℝ) : ℝ :=
   if 0 < s then lowerIncompleteGamma s x / Real.Gamma s else 0
 
-/-- Outside the valid range of the shape parameter, `γ(s, x)` is `0`. -/
+/-- Outside the valid range of the shape parameter, $`\gamma(s, x)` is $`0`. -/
 @[simp]
 theorem lowerIncompleteGamma_eq_zero_of_nonpos_left (hs : s ≤ 0) (x : ℝ) :
     lowerIncompleteGamma s x = 0 :=
   ite_eq_right (not_lt.2 hs)
 
-/-- Euler's integrand `t ^ p * exp (-t)` is not interval integrable at the origin, for `p ≤ -1`
-and `0 < x`; this is the converse of `TauCeti.intervalIntegrable_rpow_mul_exp_neg`. -/
+/-- Euler's integrand $`t^p \cdot \exp (-t)` is not interval integrable at the origin, for
+$`p \le -1` and $`0 < x`; this is the converse of
+{name}`TauCeti.intervalIntegrable_rpow_mul_exp_neg`. -/
 theorem not_intervalIntegrable_rpow_mul_exp_neg {p : ℝ} (hp : p ≤ -1) (hx : 0 < x) :
     ¬ IntervalIntegrable (fun t : ℝ => t ^ p * Real.exp (-t)) volume 0 x := by
   intro h
@@ -143,9 +156,9 @@ theorem not_intervalIntegrable_rpow_mul_exp_neg {p : ℝ} (hp : p ≤ -1) (hx : 
   rw [intervalIntegral.integrableOn_Ioo_rpow_iff hx] at hint
   linarith
 
-/-- For `0 ≤ x`, `γ(s, x)` is the truncated Euler integral. For `s ≤ 0` both sides are `0`: for
-`0 < x` the integral is the junk value of a non-integrable function, and for `x = 0` it is an
-integral over a null interval. -/
+/-- For $`0 \le x`, $`\gamma(s, x)` is the truncated Euler integral. For $`s \le 0` both sides are
+$`0`: for $`0 < x` the integral is the junk value of a non-integrable function, and for $`x = 0` it
+is an integral over a null interval. -/
 theorem lowerIncompleteGamma_eq_integral (hx : 0 ≤ x) :
     lowerIncompleteGamma s x = ∫ t in (0 : ℝ)..x, t ^ (s - 1) * Real.exp (-t) := by
   by_cases hs : 0 < s
@@ -156,22 +169,22 @@ theorem lowerIncompleteGamma_eq_integral (hx : 0 ≤ x) :
     · exact (intervalIntegral.integral_undef
         (not_intervalIntegrable_rpow_mul_exp_neg (by linarith [not_lt.1 hs]) hx)).symm
 
-/-- Below the support, `γ(s, x)` is `0`. -/
+/-- Below the support, $`\gamma(s, x)` is $`0`. -/
 @[simp]
 theorem lowerIncompleteGamma_eq_zero_of_nonpos_right (s : ℝ) (hx : x ≤ 0) :
     lowerIncompleteGamma s x = 0 := by
   rw [lowerIncompleteGamma, max_eq_right hx]
   simp
 
-/-- Outside the valid range of the shape parameter, `P(s, x)` is `0`. -/
+/-- Outside the valid range of the shape parameter, $`P(s, x)` is $`0`. -/
 @[simp]
 theorem regularizedGamma_eq_zero_of_nonpos_left (hs : s ≤ 0) (x : ℝ) : regularizedGamma s x = 0 :=
   ite_eq_right (not_lt.2 hs)
 
-/-- `P(s, x)` is `γ(s, x)` normalized by `Γ(s)`.
+/-- $`P(s, x)` is $`\gamma(s, x)` normalized by $`\Gamma(s)`.
 
-No hypothesis on the shape parameter is needed: for `s ≤ 0` both sides are `0`, since `γ(s, ·)`
-is. -/
+No hypothesis on the shape parameter is needed: for $`s \le 0` both sides are $`0`, since
+$`\gamma(s, \cdot)` is. -/
 theorem regularizedGamma_eq_div (s x : ℝ) :
     regularizedGamma s x = lowerIncompleteGamma s x / Real.Gamma s := by
   rcases le_or_gt s 0 with hs | hs
@@ -179,16 +192,16 @@ theorem regularizedGamma_eq_div (s x : ℝ) :
       zero_div]
   · rw [regularizedGamma, ite_eq_left hs]
 
-/-- Below the support, `P(s, x)` is `0`. -/
+/-- Below the support, $`P(s, x)` is $`0`. -/
 @[simp]
 theorem regularizedGamma_eq_zero_of_nonpos_right (s : ℝ) (hx : x ≤ 0) :
     regularizedGamma s x = 0 := by
   rw [regularizedGamma_eq_div, lowerIncompleteGamma_eq_zero_of_nonpos_right s hx, zero_div]
 
-/-- `γ(s, ·)` is the truncated Euler integral read at `max x 0`.
+/-- $`\gamma(s, \cdot)` is the truncated Euler integral read at {forward_lean}`max x 0`.
 
 This is the form in which the global regularity statements below are proved: the clamping is a
-continuous reparametrization, and the primitive itself is only well behaved on `[0, ∞)`. -/
+continuous reparametrization, and the primitive itself is only well behaved on $`[0, \infty)`. -/
 private theorem lowerIncompleteGamma_eq_comp (hs : 0 < s) :
     lowerIncompleteGamma s =
       (fun y : ℝ => ∫ t in (0 : ℝ)..y, t ^ (s - 1) * Real.exp (-t)) ∘ fun x : ℝ => max x 0 := by
@@ -197,7 +210,7 @@ private theorem lowerIncompleteGamma_eq_comp (hs : 0 < s) :
 
 /-! ### Positivity, monotonicity and regularity -/
 
-/-- `γ(s, x)` is nonnegative, for every parameter value. -/
+/-- $`\gamma(s, x)` is nonnegative, for every parameter value. -/
 theorem lowerIncompleteGamma_nonneg (s x : ℝ) : 0 ≤ lowerIncompleteGamma s x := by
   rcases le_or_gt x 0 with hx | hx
   · rw [lowerIncompleteGamma_eq_zero_of_nonpos_right _ hx]
@@ -205,14 +218,14 @@ theorem lowerIncompleteGamma_nonneg (s x : ℝ) : 0 ≤ lowerIncompleteGamma s x
     exact intervalIntegral.integral_nonneg hx.le fun t ht =>
       mul_nonneg (Real.rpow_nonneg ht.1 _) (Real.exp_pos _).le
 
-/-- `P(s, x)` is nonnegative, for every parameter value. -/
+/-- $`P(s, x)` is nonnegative, for every parameter value. -/
 theorem regularizedGamma_nonneg (s x : ℝ) : 0 ≤ regularizedGamma s x := by
   rcases le_or_gt s 0 with hs | hs
   · rw [regularizedGamma_eq_zero_of_nonpos_left hs]
   · rw [regularizedGamma_eq_div]
     exact div_nonneg (lowerIncompleteGamma_nonneg s x) (Real.Gamma_nonneg_of_nonneg hs.le)
 
-/-- `γ(s, ·)` is monotone: it accumulates a nonnegative integrand. -/
+/-- $`\gamma(s, \cdot)` is monotone: it accumulates a nonnegative integrand. -/
 theorem lowerIncompleteGamma_monotone (s : ℝ) : Monotone (lowerIncompleteGamma s) := by
   rcases le_or_gt s 0 with hs | hs
   · rw [funext (lowerIncompleteGamma_eq_zero_of_nonpos_left hs)]
@@ -230,10 +243,11 @@ theorem lowerIncompleteGamma_monotone (s : ℝ) : Monotone (lowerIncompleteGamma
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
     exact mul_nonneg (Real.rpow_nonneg ht.1.le _) (Real.exp_pos _).le
 
-/-- `P(s, ·)` is monotone. For `0 < s`, this together with `TauCeti.regularizedGamma_nonneg`,
-`TauCeti.regularizedGamma_le_one`, `TauCeti.regularizedGamma_eq_zero_of_nonpos_right`,
-`TauCeti.continuous_regularizedGamma` and `TauCeti.tendsto_regularizedGamma_atTop` is everything a
-cumulative distribution function must satisfy. -/
+/-- $`P(s, \cdot)` is monotone. For $`0 < s`, this together with
+{name}`TauCeti.regularizedGamma_nonneg`, {forward}`TauCeti.regularizedGamma_le_one`,
+{name}`TauCeti.regularizedGamma_eq_zero_of_nonpos_right`,
+{forward}`TauCeti.continuous_regularizedGamma` and {forward}`TauCeti.tendsto_regularizedGamma_atTop`
+is everything a cumulative distribution function must satisfy. -/
 theorem regularizedGamma_monotone (s : ℝ) : Monotone (regularizedGamma s) := by
   rcases le_or_gt s 0 with hs | hs
   · rw [funext (regularizedGamma_eq_zero_of_nonpos_left hs)]
@@ -243,10 +257,10 @@ theorem regularizedGamma_monotone (s : ℝ) : Monotone (regularizedGamma s) := b
   gcongr
   exact lowerIncompleteGamma_monotone s huv
 
-/-- `γ(s, ·)` is continuous on all of `ℝ`.
+/-- $`\gamma(s, \cdot)` is continuous on all of $`\mathbb{R}`.
 
-For `s < 1` this includes the point `x = 0`, where the integrand is unbounded; the integral is
-nevertheless convergent there, by `TauCeti.intervalIntegrable_rpow_mul_exp_neg`. -/
+For $`s < 1` this includes the point $`x = 0`, where the integrand is unbounded; the integral is
+nevertheless convergent there, by {name}`TauCeti.intervalIntegrable_rpow_mul_exp_neg`. -/
 @[fun_prop]
 theorem continuous_lowerIncompleteGamma (s : ℝ) : Continuous (lowerIncompleteGamma s) := by
   rcases le_or_gt s 0 with hs | hs
@@ -257,19 +271,19 @@ theorem continuous_lowerIncompleteGamma (s : ℝ) : Continuous (lowerIncompleteG
     (intervalIntegrable_rpow_mul_exp_neg (by linarith : (-1 : ℝ) < s - 1)) 0).comp
       (continuous_id.max continuous_const)
 
-/-- `P(s, ·)` is continuous on all of `ℝ`. -/
+/-- $`P(s, \cdot)` is continuous on all of $`\mathbb{R}`. -/
 @[fun_prop]
 theorem continuous_regularizedGamma (s : ℝ) : Continuous (regularizedGamma s) := by
   rw [funext fun x => regularizedGamma_eq_div s x]
   exact (continuous_lowerIncompleteGamma s).div_const _
 
-/-- `γ(s, ·)` is differentiable at every positive `x`, with the expected derivative.
+/-- $`\gamma(s, \cdot)` is differentiable at every positive {lean}`x`, with the expected derivative.
 
-The hypothesis `0 < x` cannot be weakened to `0 ≤ x`: among the positive shapes this theorem is
-stated for, differentiability at `0` holds exactly for `1 < s`. For `s < 1` the integrand is
-unbounded at `0`, and at `s = 1` the clamped function is `x ↦ 1 - exp (-max x 0)`, whose one-sided
-derivatives at `0` are `0` and `1`. (For `s ≤ 0` the function is identically `0`, hence trivially
-differentiable everywhere.) -/
+The hypothesis $`0 < x` cannot be weakened to $`0 \le x`: among the positive shapes this theorem is
+stated for, differentiability at $`0` holds exactly for $`1 < s`. For $`s < 1` the integrand is
+unbounded at $`0`, and at $`s = 1` the clamped function is
+{lean}`fun x : ℝ ↦ 1 - Real.exp (-max x 0)`, whose one-sided derivatives at $`0` are $`0` and $`1`.
+(For $`s \le 0` the function is identically $`0`, hence trivially differentiable everywhere.) -/
 theorem hasDerivAt_lowerIncompleteGamma (hs : 0 < s) (hx : 0 < x) :
     HasDerivAt (lowerIncompleteGamma s) (x ^ (s - 1) * Real.exp (-x)) x := by
   have hcont : ContinuousOn (fun t : ℝ => t ^ (s - 1) * Real.exp (-t)) (Ioi 0) := fun t ht =>
@@ -286,34 +300,34 @@ theorem hasDerivAt_lowerIncompleteGamma (hs : 0 < s) (hx : 0 < x) :
   filter_upwards [eventually_gt_nhds hx] with y hy
   rw [lowerIncompleteGamma_eq_integral hy.le]
 
-/-- The derivative of `γ(s, ·)` at a positive point is the integrand. -/
+/-- The derivative of $`\gamma(s, \cdot)` at a positive point is the integrand. -/
 theorem deriv_lowerIncompleteGamma (hs : 0 < s) (hx : 0 < x) :
     deriv (lowerIncompleteGamma s) x = x ^ (s - 1) * Real.exp (-x) :=
   (hasDerivAt_lowerIncompleteGamma hs hx).deriv
 
-/-- `P(s, ·)` is differentiable at every positive `x`, with the expected derivative. As for
-`TauCeti.hasDerivAt_lowerIncompleteGamma`, the hypothesis `0 < x` is needed at every shape
-`0 < s ≤ 1`. -/
+/-- $`P(s, \cdot)` is differentiable at every positive {lean}`x`, with the expected derivative. As
+for {name}`TauCeti.hasDerivAt_lowerIncompleteGamma`, the hypothesis $`0 < x` is needed at every
+shape $`0 < s \le 1`. -/
 theorem hasDerivAt_regularizedGamma (hs : 0 < s) (hx : 0 < x) :
     HasDerivAt (regularizedGamma s) (x ^ (s - 1) * Real.exp (-x) / Real.Gamma s) x := by
   rw [funext fun y => regularizedGamma_eq_div s y]
   exact (hasDerivAt_lowerIncompleteGamma hs hx).div_const _
 
-/-- The derivative of `P(s, ·)` at a positive point is the normalized integrand. -/
+/-- The derivative of $`P(s, \cdot)` at a positive point is the normalized integrand. -/
 theorem deriv_regularizedGamma (hs : 0 < s) (hx : 0 < x) :
     deriv (regularizedGamma s) x = x ^ (s - 1) * Real.exp (-x) / Real.Gamma s :=
   (hasDerivAt_regularizedGamma hs hx).deriv
 
 /-! ### The recurrence in the shape parameter -/
 
-/-- For real `s` and `0 ≤ x`, `γ(s, x)` is Mathlib's `Complex.partialGamma` at `(s : ℂ)`. For
-`s ≤ 0` both sides are `0`, as in `TauCeti.lowerIncompleteGamma_eq_integral`: the integral is
-the junk value of a non-integrable function for `0 < x`, and an integral over a null interval
-for `x = 0`.
+/-- For real {lean}`s` and $`0 \le x`, $`\gamma(s, x)` is Mathlib's {name}`Complex.partialGamma` at
+$`(s : \mathbb{C})`. For $`s \le 0` both sides are $`0`, as in
+{name}`TauCeti.lowerIncompleteGamma_eq_integral`: the integral is the junk value of a non-integrable
+function for $`0 < x`, and an integral over a null interval for $`x = 0`.
 
 The complex partial gamma function carries the integration by parts behind
-`TauCeti.lowerIncompleteGamma_add_one`, so this identification is what lets that recurrence be
-imported rather than reproved. -/
+{forward}`TauCeti.lowerIncompleteGamma_add_one`, so this identification is what lets that recurrence
+be imported rather than reproved. -/
 theorem ofReal_lowerIncompleteGamma_eq_partialGamma (hx : 0 ≤ x) :
     ((lowerIncompleteGamma s x : ℝ) : ℂ) = Complex.partialGamma (s : ℂ) x := by
   rw [lowerIncompleteGamma_eq_integral hx, Complex.partialGamma,
@@ -327,7 +341,8 @@ theorem ofReal_lowerIncompleteGamma_eq_partialGamma (hx : 0 ≤ x) :
   rw [Complex.ofReal_mul, hcast]
   ring
 
-/-- The recurrence `γ(s + 1, x) = s * γ(s, x) - x ^ s * exp (-x)`, for `0 < s` and `0 ≤ x`. -/
+/-- The recurrence $`\gamma(s + 1, x) = s \cdot \gamma(s, x) - x^s \cdot \exp (-x)`, for $`0 < s`
+and $`0 \le x`. -/
 theorem lowerIncompleteGamma_add_one (hs : 0 < s) (hx : 0 ≤ x) :
     lowerIncompleteGamma (s + 1) x = s * lowerIncompleteGamma s x - x ^ s * Real.exp (-x) := by
   have key := Complex.partialGamma_add_one (s := (s : ℂ)) (by simpa using hs) hx
@@ -343,9 +358,10 @@ theorem lowerIncompleteGamma_add_one (hs : 0 < s) (hx : 0 ≤ x) :
   rw [key]
   ring
 
-/-- The regularized form of the recurrence, `P(s + 1, x) = P(s, x) - x ^ s * exp (-x) / Γ(s + 1)`,
-for `0 < s` and `0 ≤ x`. The factor `s` of `TauCeti.lowerIncompleteGamma_add_one` is absorbed by
-`Real.Gamma_add_one`. -/
+/-- The regularized form of the recurrence,
+$`P(s + 1, x) = P(s, x) - x^s \cdot \exp (-x) / \Gamma(s + 1)`, for $`0 < s` and $`0 \le x`. The
+factor {lean}`s` of {name}`TauCeti.lowerIncompleteGamma_add_one` is absorbed by
+{name}`Real.Gamma_add_one`. -/
 theorem regularizedGamma_add_one (hs : 0 < s) (hx : 0 ≤ x) :
     regularizedGamma (s + 1) x =
       regularizedGamma s x - x ^ s * Real.exp (-x) / Real.Gamma (s + 1) := by
@@ -354,8 +370,8 @@ theorem regularizedGamma_add_one (hs : 0 < s) (hx : 0 ≤ x) :
 
 /-! ### The limit at infinity -/
 
-/-- For `0 < s`, `γ(s, x)` tends to the complete Euler integral `Real.Gamma s` as `x → ∞`; it
-increases in `x` by `TauCeti.lowerIncompleteGamma_monotone`. -/
+/-- For $`0 < s`, $`\gamma(s, x)` tends to the complete Euler integral {lean}`Real.Gamma s` as
+$`x \to \infty`; it increases in $`x` by {name}`TauCeti.lowerIncompleteGamma_monotone`. -/
 theorem tendsto_lowerIncompleteGamma_atTop (hs : 0 < s) :
     Tendsto (lowerIncompleteGamma s) atTop (𝓝 (Real.Gamma s)) := by
   have hmax : Tendsto (fun x : ℝ => max x 0) atTop atTop :=
@@ -375,17 +391,18 @@ theorem lowerIncompleteGamma_le_Gamma (hs : 0 < s) (x : ℝ) :
     lowerIncompleteGamma s x ≤ Real.Gamma s :=
   (lowerIncompleteGamma_monotone s).ge_of_tendsto (tendsto_lowerIncompleteGamma_atTop hs) x
 
-/-- For `0 < s`, `P(s, x)` tends to `1` as `x → ∞`: the limit at `+∞` of the cumulative
-distribution function of the unit-rate gamma law of shape `s`. That `P(s, ·)` is this cumulative
-distribution function is `TauCeti.Probability.cdf_gammaMeasure_eq`; monotonicity is
-`TauCeti.regularizedGamma_monotone`. -/
+/-- For $`0 < s`, $`P(s, x)` tends to $`1` as $`x \to \infty`: the limit at $`+\infty` of the
+cumulative distribution function of the unit-rate gamma law of shape {lean}`s`. That $`P(s, \cdot)`
+is this cumulative distribution function is
+{name (scope := "TauCeti.Probability.Distributions.Gamma.Cdf")}`TauCeti.Probability.cdf_gammaMeasure_eq`;
+monotonicity is {name}`TauCeti.regularizedGamma_monotone`. -/
 theorem tendsto_regularizedGamma_atTop (hs : 0 < s) :
     Tendsto (regularizedGamma s) atTop (𝓝 1) := by
   rw [funext fun x => regularizedGamma_eq_div s x]
   have := (tendsto_lowerIncompleteGamma_atTop hs).div_const (Real.Gamma s)
   rwa [div_self (Real.Gamma_pos_of_pos hs).ne'] at this
 
-/-- `P(s, x)` is at most `1`, for every parameter value. -/
+/-- $`P(s, x)` is at most $`1`, for every parameter value. -/
 theorem regularizedGamma_le_one (s x : ℝ) : regularizedGamma s x ≤ 1 := by
   rcases le_or_gt s 0 with hs | hs
   · rw [regularizedGamma_eq_zero_of_nonpos_left hs]
@@ -393,9 +410,9 @@ theorem regularizedGamma_le_one (s x : ℝ) : regularizedGamma s x ≤ 1 := by
   · rw [regularizedGamma_eq_div]
     exact (div_le_one (Real.Gamma_pos_of_pos hs)).2 (lowerIncompleteGamma_le_Gamma hs x)
 
-/-! ### The exponential case `s = 1` -/
+/-! ### The exponential case $`s = 1` -/
 
-/-- `γ(1, x) = 1 - exp (-x)` for `0 ≤ x`. -/
+/-- $`\gamma(1, x) = 1 - \exp (-x)` for $`0 \le x`. -/
 @[simp]
 theorem lowerIncompleteGamma_one (hx : 0 ≤ x) :
     lowerIncompleteGamma 1 x = 1 - Real.exp (-x) := by
@@ -404,14 +421,14 @@ theorem lowerIncompleteGamma_one (hx : 0 ≤ x) :
   rw [intervalIntegral.integral_comp_neg fun t => Real.exp t, integral_exp]
   simp
 
-/-- `P(1, x) = 1 - exp (-x)` for `0 ≤ x`: the regularized lower incomplete gamma function at shape
-`1` is the cumulative distribution function of the standard exponential law. -/
+/-- $`P(1, x) = 1 - \exp (-x)` for $`0 \le x`: the regularized lower incomplete gamma function at
+shape $`1` is the cumulative distribution function of the standard exponential law. -/
 @[simp]
 theorem regularizedGamma_one (hx : 0 ≤ x) : regularizedGamma 1 x = 1 - Real.exp (-x) := by
   rw [regularizedGamma_eq_div, lowerIncompleteGamma_one hx, Real.Gamma_one, div_one]
 
-/-- **The Erlang form.** For a positive integer shape `n` and `0 ≤ x`,
-`P(n, x) = 1 - exp (-x) * ∑ j < n, x ^ j / j!`: the regularized lower incomplete gamma function
+/-- *The Erlang form.* For a positive integer shape {lean}`n` and $`0 \le x`,
+$`P(n, x) = 1 - \exp(-x) \sum_{j < n} x^j / j!`: the regularized lower incomplete gamma function
 at integer shape is the cumulative distribution function of an Erlang law. -/
 theorem regularizedGamma_natCast {n : ℕ} (hn : n ≠ 0) (hx : 0 ≤ x) :
     regularizedGamma n x =
@@ -425,10 +442,11 @@ theorem regularizedGamma_natCast {n : ℕ} (hn : n ≠ 0) (hx : 0 ≤ x) :
       ih hn', Real.rpow_natCast, Real.Gamma_nat_eq_factorial, Finset.sum_range_succ]
     ring
 
-/-- `∫₀ˣ tⁿ e^{-t} dt = n! (1 - e^{-x} ∑_{k ≤ n} x ^ k / k!)` for every real `x`: for `0 ≤ x` this
-is the lower incomplete gamma function `γ(n + 1, x)` at a natural shape, the unregularized form of
-`TauCeti.regularizedGamma_natCast`. The proof is the fundamental theorem of calculus, since
-`-n! e^{-t} ∑_{k ≤ n} t ^ k / k!` is an antiderivative of `tⁿ e^{-t}`. -/
+/-- $`\int_0^x t^n e^{-t}\,dt = n! \left(1 - e^{-x} \sum_{k \le n} x^k / k!\right)` for every real
+{lean}`x`: for $`0 \le x` this is the lower incomplete gamma function $`\gamma(n + 1, x)` at a
+natural shape, the unregularized form of {name}`TauCeti.regularizedGamma_natCast`. The proof is the
+fundamental theorem of calculus, since $`-n! e^{-t} \sum_{k \le n} t^k / k!` is an antiderivative of
+$`t^n e^{-t}`. -/
 theorem integral_pow_mul_exp_neg (n : ℕ) (x : ℝ) :
     ∫ t in (0 : ℝ)..x, t ^ n * Real.exp (-t) =
       n.factorial *
@@ -466,7 +484,8 @@ theorem integral_pow_mul_exp_neg (n : ℕ) (x : ℝ) :
   rw [neg_zero, Real.exp_zero, one_mul, h0]
   ring
 
-/-- `e^{-x} ∑_{k ≤ n} x ^ k / k! ≤ 1` for `0 ≤ x`, from `Real.sum_le_exp_of_nonneg`. -/
+/-- $`e^{-x} \sum_{k \le n} x^k / k! \le 1` for $`0 \le x`, from {name}`Real.sum_le_exp_of_nonneg`.
+-/
 theorem exp_neg_mul_sum_pow_div_factorial_le_one (n : ℕ) (hx : 0 ≤ x) :
     Real.exp (-x) * ∑ k ∈ Finset.range (n + 1), x ^ k / (k.factorial : ℝ) ≤ 1 := by
   calc Real.exp (-x) * ∑ k ∈ Finset.range (n + 1), x ^ k / (k.factorial : ℝ)
@@ -476,7 +495,7 @@ theorem exp_neg_mul_sum_pow_div_factorial_le_one (n : ℕ) (hx : 0 ≤ x) :
 
 /-! ### Relation with the error function -/
 
-/-- On the positive half-line, the regularized incomplete gamma function of shape `1 / 2`,
+/-- On the positive half-line, the regularized incomplete gamma function of shape $`1 / 2`,
 composed with squaring, has the Gaussian derivative which defines the error function. -/
 theorem hasDerivAt_regularizedGamma_half_sq {x : ℝ} (hx : 0 < x) :
     HasDerivAt (fun y : ℝ => regularizedGamma (1 / 2) (y ^ 2))
@@ -498,8 +517,8 @@ theorem hasDerivAt_regularizedGamma_half_sq {x : ℝ} (hx : 0 < x) :
   rw [hpow, Real.Gamma_one_half_eq]
   field_simp [hx.ne', Real.sqrt_ne_zero'.mpr Real.pi_pos]
 
-/-- For `0 ≤ x`, the error function is the regularized lower incomplete gamma function of shape
-`1 / 2` evaluated at `x²`. The restriction is necessary because the right-hand side is even,
+/-- For $`0 \le x`, the error function is the regularized lower incomplete gamma function of shape
+$`1 / 2` evaluated at $`x^2`. The restriction is necessary because the right-hand side is even,
 whereas the error function is odd. -/
 theorem Real.erf_eq_regularizedGamma_half_sq {x : ℝ} (hx : 0 ≤ x) :
     Real.erf x = regularizedGamma (1 / 2) (x ^ 2) := by
@@ -530,8 +549,8 @@ theorem Real.erf_eq_regularizedGamma_half_sq {x : ℝ} (hx : 0 ≤ x) :
 
 /-! ### Strict monotonicity, range and measurability -/
 
-/-- `γ(s, ·)` is strictly increasing on `[0, ∞)`, for `0 < s`: its derivative
-`x ^ (s - 1) * exp (-x)` is positive on `(0, ∞)`. -/
+/-- $`\gamma(s, \cdot)` is strictly increasing on $`[0, \infty)`, for $`0 < s`: its derivative
+$`x^{s - 1} \cdot \exp (-x)` is positive on $`(0, \infty)`. -/
 theorem strictMonoOn_lowerIncompleteGamma (hs : 0 < s) :
     StrictMonoOn (lowerIncompleteGamma s) (Ici 0) := by
   refine strictMonoOn_of_deriv_pos (convex_Ici 0)
@@ -540,25 +559,25 @@ theorem strictMonoOn_lowerIncompleteGamma (hs : 0 < s) :
   rw [deriv_lowerIncompleteGamma hs hx]
   exact mul_pos (Real.rpow_pos_of_pos hx _) (Real.exp_pos _)
 
-/-- `P(s, ·)` is strictly increasing on `[0, ∞)`, for `0 < s`. -/
+/-- $`P(s, \cdot)` is strictly increasing on $`[0, \infty)`, for $`0 < s`. -/
 theorem strictMonoOn_regularizedGamma (hs : 0 < s) :
     StrictMonoOn (regularizedGamma s) (Ici 0) := fun u hu v hv huv => by
   rw [regularizedGamma_eq_div, regularizedGamma_eq_div]
   gcongr
   exact strictMonoOn_lowerIncompleteGamma hs hu hv huv
 
-/-- For `0 < s`, `P(s, x)` is positive exactly on the open half-line `0 < x`. -/
+/-- For $`0 < s`, $`P(s, x)` is positive exactly on the open half-line $`0 < x`. -/
 theorem regularizedGamma_pos_iff (hs : 0 < s) : 0 < regularizedGamma s x ↔ 0 < x := by
   refine ⟨fun h => not_le.1 fun hx => h.ne' (regularizedGamma_eq_zero_of_nonpos_right s hx),
     fun hx => ?_⟩
   simpa using strictMonoOn_regularizedGamma hs (mem_Ici.2 le_rfl) (mem_Ici.2 hx.le) hx
 
-/-- `P(s, x)` is positive for `0 < s` and `0 < x`. -/
+/-- $`P(s, x)` is positive for $`0 < s` and $`0 < x`. -/
 theorem regularizedGamma_pos (hs : 0 < s) (hx : 0 < x) : 0 < regularizedGamma s x :=
   (regularizedGamma_pos_iff hs).2 hx
 
-/-- `P(s, x)` is strictly less than `1`, for every parameter value: for `0 < s` it stays strictly
-below its limit `1`. -/
+/-- $`P(s, x)` is strictly less than $`1`, for every parameter value: for $`0 < s` it stays strictly
+below its limit $`1`. -/
 theorem regularizedGamma_lt_one (s x : ℝ) : regularizedGamma s x < 1 := by
   rcases le_or_gt s 0 with hs | hs
   · rw [regularizedGamma_eq_zero_of_nonpos_left hs]
@@ -570,7 +589,7 @@ theorem regularizedGamma_lt_one (s x : ℝ) : regularizedGamma s x < 1 := by
           ((le_max_right x 0).trans (le_add_of_nonneg_right zero_le_one)) (lt_add_one _)
     _ ≤ 1 := regularizedGamma_le_one s _
 
-/-- `γ(s, x)` is jointly measurable in the shape parameter and the argument. -/
+/-- $`\gamma(s, x)` is jointly measurable in the shape parameter and the argument. -/
 @[fun_prop]
 theorem measurable_lowerIncompleteGamma :
     Measurable fun p : ℝ × ℝ => lowerIncompleteGamma p.1 p.2 := by
@@ -592,7 +611,7 @@ theorem measurable_lowerIncompleteGamma :
   exact Measurable.ite (measurableSet_lt measurable_const measurable_fst)
     hF.stronglyMeasurable.integral_prod_right'.measurable measurable_const
 
-/-- `P(s, x)` is jointly measurable in the shape parameter and the argument. -/
+/-- $`P(s, x)` is jointly measurable in the shape parameter and the argument. -/
 @[fun_prop]
 theorem measurable_regularizedGamma :
     Measurable fun p : ℝ × ℝ => regularizedGamma p.1 p.2 := by

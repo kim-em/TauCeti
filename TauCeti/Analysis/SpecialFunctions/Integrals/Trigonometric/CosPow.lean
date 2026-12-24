@@ -9,24 +9,32 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Wallis integrals over `[0, π]`
+# Wallis integrals over $`[0, \pi]`
 
-Mathlib computes `∫₀^π sin x ^ n` as `integral_sin_pow_odd` and `integral_sin_pow_even`. This
-file gives the cosine counterparts, the moments of `cos` against a power of `sin`, and the closed
-form of `∫₀^π sin x ^ m` by the Gamma function, for both parities of `m` at once:
+Mathlib computes $`\int_0^\pi \sin^n x \, dx` as {name}`integral_sin_pow_odd` and
+{name}`integral_sin_pow_even`. This file gives the cosine counterparts, the moments of $`\cos`
+against a power of $`\sin`, and the closed form of $`\int_0^\pi \sin^m x \, dx` by the Gamma
+function, for both parities of $`m` at once:
 
-* `TauCeti.integral_cos_pow_odd`: `∫₀^π cos x ^ (2 m + 1) = 0`;
-* `TauCeti.integral_cos_pow_even`: `∫₀^π cos x ^ (2 m) = π * C(2 m, m) / 4 ^ m`;
-* `TauCeti.integral_cos_pow_odd_mul_sin_pow`: `∫₀^π cos x ^ (2 j + 1) * sin x ^ m = 0`;
-* `TauCeti.integral_cos_pow_even_mul_sin_pow_succ`: the reduction of
-  `∫₀^π cos x ^ (2 j + 2) * sin x ^ m` to `∫₀^π cos x ^ (2 j) * sin x ^ m`;
-* `TauCeti.integral_sin_pow_mul_Gamma`:
-  `(∫₀^π sin x ^ m) * Γ((m + 2) / 2) = √π * Γ((m + 1) / 2)`.
+* {forward}`TauCeti.integral_cos_pow_odd`: $`\int_0^\pi \cos^{2 m + 1} x \, dx = 0`;
+* {forward}`TauCeti.integral_cos_pow_even`:
+  $`\int_0^\pi \cos^{2 m} x \, dx = \pi \binom{2 m}{m} / 4^m`;
+* {forward}`TauCeti.integral_cos_pow_odd_mul_sin_pow`:
+  $`\int_0^\pi \cos^{2 j + 1} x \sin^m x \, dx = 0`;
+* {forward}`TauCeti.integral_cos_pow_even_mul_sin_pow_succ`: the reduction of
+  $`\int_0^\pi \cos^{2 j + 2} x \sin^m x \, dx` to $`\int_0^\pi \cos^{2 j} x \sin^m x \, dx`;
+* {forward}`TauCeti.integral_sin_pow_mul_Gamma`:
+  $`\left(\int_0^\pi \sin^m x \, dx\right) \Gamma((m + 2) / 2) = \sqrt{\pi} \, \Gamma((m + 1) / 2)`.
 
-The integral of `cos x ^ (2 m)` is stated with the central binomial coefficient, which is the form
-the moments of the Chebyshev weight `Polynomial.Chebyshev.measureT` need.
+The integral of $`\cos x^{2 m}` is stated with the central binomial coefficient, which is the form
+the moments of the Chebyshev weight
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality")}`Polynomial.Chebyshev.measureT`
+need.
 -/
 
 public section
@@ -35,18 +43,19 @@ open Real intervalIntegral
 
 namespace TauCeti
 
-/-- The odd cosine moments of `sin ^ m` over `[0, π]` vanish:
-`∫₀^π cos θ ^ (2 j + 1) * sin θ ^ m = 0`. -/
+/-- The odd cosine moments of $`\sin^m` over $`[0, \pi]` vanish:
+$`\int_0^\pi \cos^{2 j + 1} \theta \sin^m \theta \, d\theta = 0`. -/
 theorem integral_cos_pow_odd_mul_sin_pow (m j : ℕ) :
     ∫ θ in (0 : ℝ)..π, cos θ ^ (2 * j + 1) * sin θ ^ m = 0 := by
   simp_rw [mul_comm (cos _ ^ _)]
   rw [integral_sin_pow_mul_cos_pow_odd, sin_zero, sin_pi, integral_same]
 
-/-- The odd powers of `cos` integrate to zero over `[0, π]`. -/
+/-- The odd powers of {name}`cos` integrate to zero over $`[0, \pi]`. -/
 theorem integral_cos_pow_odd (m : ℕ) : ∫ x in (0 : ℝ)..π, cos x ^ (2 * m + 1) = 0 := by
   simpa using integral_cos_pow_odd_mul_sin_pow 0 m
 
-/-- The Wallis integrals of `cos` over `[0, π]`: `∫₀^π cos x ^ (2 m) = π * C(2 m, m) / 4 ^ m`. -/
+/-- The Wallis integrals of {name}`cos` over $`[0, \pi]`:
+$`\int_0^\pi \cos^{2 m} x \, dx = \pi \binom{2 m}{m} / 4^m`. -/
 theorem integral_cos_pow_even (m : ℕ) :
     ∫ x in (0 : ℝ)..π, cos x ^ (2 * m) = π * Nat.centralBinom m / 4 ^ m := by
   induction m with
@@ -62,8 +71,9 @@ theorem integral_cos_pow_even (m : ℕ) :
     field_simp
     ring
 
-/-- The reduction formula for the even cosine moments of `sin ^ m` over `[0, π]`: with
-`I j = ∫₀^π cos θ ^ (2 j) * sin θ ^ m`, one has `(m + 2 j + 2) * I (j + 1) = (2 j + 1) * I j`. -/
+/-- The reduction formula for the even cosine moments of $`\sin^m` over $`[0, \pi]`: with
+$`I(j) = \int_0^\pi \cos^{2 j} \theta \sin^m \theta \, d\theta`, one has
+$`(m + 2 j + 2) I(j + 1) = (2 j + 1) I(j)`. -/
 theorem integral_cos_pow_even_mul_sin_pow_succ (m j : ℕ) :
     ((m : ℝ) + 2 * j + 2) * ∫ θ in (0 : ℝ)..π, cos θ ^ (2 * (j + 1)) * sin θ ^ m =
       (2 * j + 1) * ∫ θ in (0 : ℝ)..π, cos θ ^ (2 * j) * sin θ ^ m := by
@@ -83,8 +93,9 @@ theorem integral_cos_pow_even_mul_sin_pow_succ (m j : ℕ) :
   · linear_combination hint
   all_goals apply Continuous.intervalIntegrable; fun_prop
 
-/-- The Gamma closed form `∫₀^π sin θ ^ m = √π Γ((m + 1) / 2) / Γ((m + 2) / 2)`, stated without
-division. -/
+/-- The Gamma closed form
+$`\int_0^\pi \sin^m \theta \, d\theta = \sqrt{\pi} \, \Gamma((m + 1) / 2) / \Gamma((m + 2) / 2)`,
+stated without division. -/
 theorem integral_sin_pow_mul_Gamma (m : ℕ) :
     (∫ θ in (0 : ℝ)..π, sin θ ^ m) * Gamma (((m : ℝ) + 2) / 2) =
       √π * Gamma (((m : ℝ) + 1) / 2) := by

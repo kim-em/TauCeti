@@ -15,60 +15,66 @@ import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Affine
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonality relation of the Jacobi polynomials
 
-For `-1 < α` and `-1 < β` the Jacobi polynomials `Pₙ^{(α,β)} = Polynomial.jacobi α β n` are
-orthogonal with respect to the Jacobi measure `(1 - x) ^ α * (1 + x) ^ β dx` on `(-1, 1)`
-(DLMF 18.2.1 with Table 18.3.1):
+For $`-1 < \alpha` and $`-1 < \beta` the Jacobi polynomials $`P_n^{(\alpha,\beta)}` =
+{forward_lean (ns := Polynomial)}`Polynomial.jacobi α β n` are orthogonal with respect to the Jacobi
+measure $`(1 - x)^{\alpha} (1 + x)^{\beta} \, dx` on $`(-1, 1)` (DLMF 18.2.1 with Table 18.3.1):
 
-`∫ Pₘ^{(α,β)}(x) Pₙ^{(α,β)}(x) (1 - x) ^ α (1 + x) ^ β dx = δₘₙ hₙ`,
+$`\int P_m^{(\alpha,\beta)}(x) P_n^{(\alpha,\beta)}(x) (1 - x)^{\alpha} (1 + x)^{\beta} \, dx = \delta_{mn} h_n`,
 
-where `hₙ = Polynomial.jacobiNormSq α β n` is the total mass `2 ^ (α + β + 1) B(α + 1, β + 1)` of
-the measure for `n = 0`, and
-`2 ^ (α + β + 1) / (2n + α + β + 1) * Γ(n + α + 1) Γ(n + β + 1) / (Γ(n + α + β + 1) n!)` for
-`n ≥ 1`. The case `n = 0` is given on its own because at `α + β = -1` the quotient formula reads
-`0 / 0` there. The norms are positive, so the normalized Jacobi polynomials form an orthonormal
-family of `L²(jacobiMeasure α β)`.
+where {forward_lean}`hₙ = Polynomial.jacobiNormSq α β n` is the total mass
+$`2^{\alpha + \beta + 1} B(\alpha + 1, \beta + 1)` of the measure for $`n = 0`, and
+$`\frac{2^{\alpha + \beta + 1}}{2n + \alpha + \beta + 1} \cdot \frac{\Gamma(n + \alpha + 1) \Gamma(n + \beta + 1)}{\Gamma(n + \alpha + \beta + 1) n!}`
+for $`n \ge 1`. The case $`n = 0` is given on its own because at $`\alpha + \beta = -1` the quotient
+formula reads $`0 / 0` there. The norms are positive, so the normalized Jacobi polynomials form an
+orthonormal family of $`L^2(\operatorname{jacobiMeasure}(\alpha, \beta))`.
 
-The proof is the classical one. By the Rodrigues formula `Polynomial.jacobi_rodrigues` the weight
-times `Pₙ^{(α,β)}` is `(-1)ⁿ / (2ⁿ n!)` times the `n`-th derivative of
-`(1 - t) ^ (n + α) * (1 + t) ^ (n + β)`. Integrating by parts `n` times moves the `n` derivatives
-onto a polynomial `q`; the boundary terms vanish by
-`Polynomial.exists_continuousOn_iteratedDeriv_jacobiWeight`. The `n`-th derivative of `q` is `0`
-when `q` has degree less than `n`, and the constant `n!` times the coefficient of `Xⁿ` when `q` has
-degree at most `n`. In the latter case what remains is the Beta integral
-`∫₋₁¹ (1 - x) ^ (n + α) (1 + x) ^ (n + β) dx = 2 ^ (2n + α + β + 1) B(n + α + 1, n + β + 1)`, and
-at `q = Pₙ^{(α,β)}`, whose leading coefficient is `(n + α + β + 1)ₙ / (2ⁿ n!)`, the functional
-equation of `Γ` turns the result into `hₙ`.
+The proof is the classical one. By the Rodrigues formula {name}`Polynomial.jacobi_rodrigues` the
+weight times $`P_n^{(\alpha,\beta)}` is $`(-1)^n / (2^n n!)` times the $`n`-th derivative of
+$`(1 - t)^{n + \alpha} \cdot (1 + t)^{n + \beta}`. Integrating by parts $`n` times moves the $`n`
+derivatives onto a polynomial $`q`; the boundary terms vanish by
+{name}`Polynomial.exists_continuousOn_iteratedDeriv_jacobiWeight`. The $`n`-th derivative of $`q` is
+$`0` when $`q` has degree less than $`n`, and the constant $`n!` times the coefficient of $`X^n`
+when $`q` has degree at most $`n`. In the latter case what remains is the Beta integral
+$`\int_{-1}^{1} (1 - x)^{n + \alpha} (1 + x)^{n + \beta} \, dx = 2^{2n + \alpha + \beta + 1} B(n + \alpha + 1, n + \beta + 1)`,
+and at $`q = P_n^{(\alpha,\beta)}`, whose leading coefficient is
+$`(n + \alpha + \beta + 1)_n / (2^n n!)`, the functional equation of $`\Gamma` turns the result into
+$`h_n`.
 
 ## Main statements
 
-* `Polynomial.integral_eval_mul_jacobi_jacobiMeasure_of_degree_lt`: `Pₙ^{(α,β)}` is orthogonal to
-  every polynomial of degree less than `n`.
-* `Polynomial.integral_eval_mul_jacobi_jacobiMeasure`: for `q` of degree at most `n`,
-  `∫ q Pₙ^{(α,β)} = 2 ^ (n + α + β + 1) B(n + α + 1, n + β + 1) q.coeff n`.
-* `Polynomial.jacobiNormSq`: the norm sequence `hₙ`, with `Polynomial.jacobiNormSq_pos`.
-* `Polynomial.jacobiNormSq_eq_beta_mul_ascPochhammer`: the edge-free formula
-  `hₙ = 2 ^ (α + β + 1) B(n + α + 1, n + β + 1) (n + α + β + 1)ₙ / n!`.
-* `Polynomial.integral_jacobi_mul_jacobi_jacobiMeasure`: the orthogonality relation
-  `∫ Pₘ^{(α,β)} Pₙ^{(α,β)} = if m = n then hₙ else 0`.
-* `Polynomial.integral_jacobi_mul_jacobi_two_mul_sub_one`: the same relation on `(0, 1)` in the
-  variable `t = (1 + x) / 2`, with weight `(1 - t) ^ α * t ^ β`.
-* `Polynomial.jacobiNormSq_natCast_right`: for a natural number `β = d`,
-  `hₙ = 2 ^ (α + d + 1) / (2n + α + d + 1) * (n + d)! (α + 1)ₙ / ((α + 1)ₙ₊d n!)`.
-* `Polynomial.mul_jacobiNormSq_add_one_add_one`: the norms for the raised parameters,
-  `(n + α + β + 2) hₙ^{(α+1,β+1)} = 4 (n + 1) hₙ₊₁^{(α,β)}` for `2n + α + β + 3 ≠ 0`.
+* {forward}`Polynomial.integral_eval_mul_jacobi_jacobiMeasure_of_degree_lt`: $`P_n^{(\alpha,\beta)}`
+  is orthogonal to every polynomial of degree less than $`n`.
+* {forward}`Polynomial.integral_eval_mul_jacobi_jacobiMeasure`: for $`q` of degree at most $`n`,
+  $`\int q P_n^{(\alpha,\beta)} = 2^{n + \alpha + \beta + 1} B(n + \alpha + 1, n + \beta + 1) \cdot \operatorname{coeff}(q, n)`.
+* {forward}`Polynomial.jacobiNormSq`: the norm sequence $`h_n`, with
+  {forward}`Polynomial.jacobiNormSq_pos`.
+* {forward}`Polynomial.jacobiNormSq_eq_beta_mul_ascPochhammer`: the edge-free formula
+  $`h_n = 2^{\alpha + \beta + 1} B(n + \alpha + 1, n + \beta + 1) (n + \alpha + \beta + 1)_n / n!`.
+* {forward}`Polynomial.integral_jacobi_mul_jacobi_jacobiMeasure`: the orthogonality relation
+  $`\int P_m^{(\alpha,\beta)} P_n^{(\alpha,\beta)} = \begin{cases} h_n & m = n \\ 0 & m \ne n \end{cases}`.
+* {forward}`Polynomial.integral_jacobi_mul_jacobi_two_mul_sub_one`: the same relation on $`(0, 1)`
+  in the variable $`t = (1 + x) / 2`, with weight $`(1 - t)^{\alpha} \cdot t^{\beta}`.
+* {forward}`Polynomial.jacobiNormSq_natCast_right`: for a natural number $`\beta = d`,
+  $`h_n = \frac{2^{\alpha + d + 1}}{2n + \alpha + d + 1} \cdot \frac{(n + d)! (\alpha + 1)_n}{(\alpha + 1)_{n+d} n!}`.
+* {forward}`Polynomial.mul_jacobiNormSq_add_one_add_one`: the norms for the raised parameters,
+  $`(n + \alpha + \beta + 2) h_n^{(\alpha+1,\beta+1)} = 4 (n + 1) h_{n+1}^{(\alpha,\beta)}` for
+  $`2n + \alpha + \beta + 3 \ne 0`.
 
-Integrability of the integrands is `Polynomial.integrable_eval_jacobiMeasure`, applied to the
+Integrability of the integrands is {name}`Polynomial.integrable_eval_jacobiMeasure`, applied to the
 product polynomial.
 
 ## References
 
-* DLMF, *NIST Digital Library of Mathematical Functions*, <https://dlmf.nist.gov>, 18.2.1 and
+* DLMF, _NIST Digital Library of Mathematical Functions_, {url}`https://dlmf.nist.gov`, 18.2.1 and
   Table 18.3.1.
-* G. Szegő, *Orthogonal Polynomials*, AMS Colloquium Publications 23, §4.3.
+* G. Szegő, _Orthogonal Polynomials_, AMS Colloquium Publications 23, §4.3.
 -/
 
 public section
@@ -77,13 +83,13 @@ namespace Polynomial
 
 open MeasureTheory ProbabilityTheory Real Set
 
-/-- An interval integral over `[-1, 1]` as a set integral over `(-1, 1)`. -/
+/-- An interval integral over $`[-1, 1]` as a set integral over $`(-1, 1)`. -/
 private theorem intervalIntegral_neg_one_one_eq_setIntegral_Ioo (f : ℝ → ℝ) :
     ∫ x in (-1 : ℝ)..1, f x = ∫ x in Ioo (-1 : ℝ) 1, f x := by
   rw [intervalIntegral.integral_of_le (by norm_num), integral_Ioc_eq_integral_Ioo]
 
-/-- For real `a`, `b` with `-1 < a - j` and `-1 < b - j`, the `j`-th derivative of
-`(1 - t) ^ a * (1 + t) ^ b` is integrable on `(-1, 1)`. -/
+/-- For real {lean}`a`, {lean}`b` with $`-1 < a - j` and $`-1 < b - j`, the {lean}`j`-th derivative
+of $`(1 - t)^a \cdot (1 + t)^b` is integrable on $`(-1, 1)`. -/
 private theorem intervalIntegrable_iteratedDeriv_one_sub_rpow_mul_one_add_rpow {a b : ℝ}
     {j : ℕ} (ha : -1 < a - j) (hb : -1 < b - j) :
     IntervalIntegrable (iteratedDeriv j (fun t : ℝ => (1 - t) ^ a * (1 + t) ^ b))
@@ -96,9 +102,9 @@ private theorem intervalIntegrable_iteratedDeriv_one_sub_rpow_mul_one_add_rpow {
   simp
   ring
 
-/-- One integration by parts: for `-1 < α`, `-1 < β` and `j < n`, moving one derivative from
-the `(j + 1)`-st derivative of `(1 - t) ^ (n + α) * (1 + t) ^ (n + β)` onto a polynomial `q`
-changes the sign of the integral over `(-1, 1)`; the boundary terms vanish. -/
+/-- One integration by parts: for $`-1 < \alpha`, $`-1 < \beta` and $`j < n`, moving one derivative
+from the $`(j + 1)`-st derivative of $`(1 - t)^{n + \alpha} \cdot (1 + t)^{n + \beta}` onto a
+polynomial {lean}`q` changes the sign of the integral over $`(-1, 1)`; the boundary terms vanish. -/
 private theorem integral_eval_mul_iteratedDeriv_succ_jacobiWeight {α β : ℝ} (hα : -1 < α)
     (hβ : -1 < β) {j n : ℕ} (hj : j < n) (q : ℝ[X]) :
     ∫ x in (-1 : ℝ)..1, q.eval x * iteratedDeriv (j + 1)
@@ -136,8 +142,9 @@ private theorem integral_eval_mul_iteratedDeriv_succ_jacobiWeight {α β : ℝ} 
     intervalIntegral_neg_one_one_eq_setIntegral_Ioo]
   exact setIntegral_congr_fun measurableSet_Ioo fun x hx => by simp only [hg hx]
 
-/-- Integrating by parts `k ≤ n` times moves `k` derivatives from the `n`-th derivative of
-`(1 - t) ^ (n + α) * (1 + t) ^ (n + β)` onto a polynomial `q`, with sign `(-1) ^ k`. -/
+/-- Integrating by parts $`k \le n` times moves {lean}`k` derivatives from the {lean}`n`-th
+derivative of $`(1 - t)^{n + \alpha} \cdot (1 + t)^{n + \beta}` onto a polynomial {lean}`q`, with
+sign $`(-1)^k`. -/
 private theorem integral_eval_mul_iteratedDeriv_jacobiWeight_eq {α β : ℝ} (hα : -1 < α)
     (hβ : -1 < β) {k n : ℕ} (hk : k ≤ n) (q : ℝ[X]) :
     ∫ x in (-1 : ℝ)..1, q.eval x * iteratedDeriv n
@@ -154,9 +161,10 @@ private theorem integral_eval_mul_iteratedDeriv_jacobiWeight_eq {α β : ℝ} (h
       Function.iterate_succ_apply', pow_succ]
     ring
 
-/-- By the Rodrigues formula and `n` integrations by parts, the integral of `q Pₙ^{(α,β)}` against
-the Jacobi measure is `1 / (2ⁿ n!)` times the integral over `(-1, 1)` of the `n`-th derivative of
-`q` against `(1 - x) ^ (n + α) * (1 + x) ^ (n + β)`. -/
+/-- By the Rodrigues formula and {lean}`n` integrations by parts, the integral of
+$`q P_n^{(\alpha,\beta)}` against the Jacobi measure is $`1 / (2^n n!)` times the integral over
+$`(-1, 1)` of the {lean}`n`-th derivative of {lean}`q` against
+$`(1 - x)^{n + \alpha} \cdot (1 + x)^{n + \beta}`. -/
 private theorem integral_eval_mul_jacobi_jacobiMeasure_eq {α β : ℝ} (hα : -1 < α) (hβ : -1 < β)
     (n : ℕ) (q : ℝ[X]) :
     ∫ x, q.eval x * (jacobi α β n).eval x ∂jacobiMeasure α β =
@@ -182,17 +190,19 @@ private theorem integral_eval_mul_jacobi_jacobiMeasure_eq {α β : ℝ} (hα : -
   field_simp
   simp [pow_right_comm _ n 2]
 
-/-- For `-1 < α` and `-1 < β`, the Jacobi polynomial `Pₙ^{(α,β)}` is orthogonal, with respect to
-the Jacobi measure, to every polynomial of degree (`Polynomial.degree`) less than `n`. -/
+/-- For $`-1 < \alpha` and $`-1 < \beta`, the Jacobi polynomial $`P_n^{(\alpha,\beta)}` is
+orthogonal, with respect to the Jacobi measure, to every polynomial of degree
+({name}`Polynomial.degree`) less than {lean}`n`. -/
 theorem integral_eval_mul_jacobi_jacobiMeasure_of_degree_lt {α β : ℝ} (hα : -1 < α)
     (hβ : -1 < β) {n : ℕ} {q : ℝ[X]} (hq : q.degree < n) :
     ∫ x, q.eval x * (jacobi α β n).eval x ∂jacobiMeasure α β = 0 := by
   rw [integral_eval_mul_jacobi_jacobiMeasure_eq hα hβ, iterate_derivative_eq_zero_of_degree_lt hq]
   simp
 
-/-- For `-1 < α`, `-1 < β` and a real polynomial `q` of degree at most `n`, the integral of
-`q Pₙ^{(α,β)}` against the Jacobi measure is `2 ^ (n + α + β + 1) B(n + α + 1, n + β + 1)` times
-the coefficient of `Xⁿ` in `q`. -/
+/-- For $`-1 < \alpha`, $`-1 < \beta` and a real polynomial {lean}`q` of degree at most {lean}`n`,
+the integral of $`q P_n^{(\alpha,\beta)}` against the Jacobi measure is
+$`2^{n + \alpha + \beta + 1} B(n + \alpha + 1, n + \beta + 1)` times the coefficient of $`X^n` in
+{lean}`q`. -/
 theorem integral_eval_mul_jacobi_jacobiMeasure {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) {n : ℕ}
     {q : ℝ[X]} (hq : q.natDegree ≤ n) :
     ∫ x, q.eval x * (jacobi α β n).eval x ∂jacobiMeasure α β =
@@ -209,9 +219,9 @@ theorem integral_eval_mul_jacobi_jacobiMeasure {α β : ℝ} (hα : -1 < α) (h�
     rpow_add two_pos, rpow_natCast]
   field_simp
 
-/-- The **orthogonality relation** for the Jacobi polynomials (DLMF Table 18.3.1), off the
-diagonal: for `-1 < α`, `-1 < β` and `m ≠ n`, the polynomials `Pₘ^{(α,β)}` and `Pₙ^{(α,β)}` are
-orthogonal with respect to the Jacobi measure. -/
+/-- The *orthogonality relation* for the Jacobi polynomials (DLMF Table 18.3.1), off the diagonal:
+for $`-1 < \alpha`, $`-1 < \beta` and $`m \ne n`, the polynomials $`P_m^{(\alpha,\beta)}` and
+$`P_n^{(\alpha,\beta)}` are orthogonal with respect to the Jacobi measure. -/
 theorem integral_jacobi_mul_jacobi_jacobiMeasure_of_ne {α β : ℝ} (hα : -1 < α) (hβ : -1 < β)
     {m n : ℕ} (hmn : m ≠ n) :
     ∫ x, (jacobi α β m).eval x * (jacobi α β n).eval x ∂jacobiMeasure α β = 0 := by
@@ -224,36 +234,40 @@ theorem integral_jacobi_mul_jacobi_jacobiMeasure_of_ne {α β : ℝ} (hα : -1 <
 
 /-! ### The norm sequence and the orthogonality relation -/
 
-/-- The squared norm `hₙ` of the Jacobi polynomial `Pₙ^{(α,β)}` in `L²(jacobiMeasure α β)`
-(DLMF Table 18.3.1). For `n = 0` it is the total mass `2 ^ (α + β + 1) B(α + 1, β + 1)` of the
-Jacobi measure, and for `n ≥ 1` it is
-`2 ^ (α + β + 1) / (2n + α + β + 1) * Γ(n + α + 1) Γ(n + β + 1) / (Γ(n + α + β + 1) n!)`.
-The case `n = 0` is separate because at `α + β = -1`, which includes the Chebyshev weight
-`α = β = -1/2`, the quotient formula reads `0 / 0` there; for `α + β + 1 ≠ 0` the two agree
-(`Polynomial.jacobiNormSq_eq_div`). The sequence is positive for `-1 < α` and `-1 < β`
-(`Polynomial.jacobiNormSq_pos`). -/
+/-- The squared norm $`h_n` of the Jacobi polynomial $`P_n^{(\alpha,\beta)}` in
+$`L^2(\operatorname{jacobiMeasure}(\alpha, \beta))` (DLMF Table 18.3.1). For $`n = 0` it is the
+total mass $`2^{\alpha + \beta + 1} B(\alpha + 1, \beta + 1)` of the Jacobi measure, and for
+$`n \ge 1` it is
+$`\frac{2^{\alpha + \beta + 1}}{2n + \alpha + \beta + 1} \cdot \frac{\Gamma(n + \alpha + 1) \Gamma(n + \beta + 1)}{\Gamma(n + \alpha + \beta + 1) n!}`.
+The case $`n = 0` is separate because at $`\alpha + \beta = -1`, which includes the Chebyshev weight
+$`\alpha = \beta = -1/2`, the quotient formula reads $`0 / 0` there; for $`\alpha + \beta + 1 \ne 0`
+the two agree ({forward}`Polynomial.jacobiNormSq_eq_div`). The sequence is positive for
+$`-1 < \alpha` and $`-1 < \beta` ({forward}`Polynomial.jacobiNormSq_pos`). -/
 noncomputable def jacobiNormSq (α β : ℝ) (n : ℕ) : ℝ :=
   if n = 0 then 2 ^ (α + β + 1) * beta (α + 1) (β + 1)
   else
     2 ^ (α + β + 1) / (2 * n + α + β + 1) *
       (Gamma (n + α + 1) * Gamma (n + β + 1) / (Gamma (n + α + β + 1) * n.factorial))
 
-/-- The norm `h₀` is the total mass `2 ^ (α + β + 1) B(α + 1, β + 1)` of the Jacobi measure. -/
+/-- The norm $`h_0` is the total mass $`2^{\alpha + \beta + 1} B(\alpha + 1, \beta + 1)` of the
+Jacobi measure. -/
 @[simp]
 theorem jacobiNormSq_zero (α β : ℝ) :
     jacobiNormSq α β 0 = 2 ^ (α + β + 1) * beta (α + 1) (β + 1) := by
   simp [jacobiNormSq]
 
-/-- For `n ≠ 0` the norm `hₙ` is the classical quotient
-`2 ^ (α + β + 1) / (2n + α + β + 1) * Γ(n + α + 1) Γ(n + β + 1) / (Γ(n + α + β + 1) n!)`. -/
+/-- For $`n \ne 0` the norm $`h_n` is the classical quotient
+$`\frac{2^{\alpha + \beta + 1}}{2n + \alpha + \beta + 1} \cdot \frac{\Gamma(n + \alpha + 1) \Gamma(n + \beta + 1)}{\Gamma(n + \alpha + \beta + 1) n!}`.
+-/
 theorem jacobiNormSq_of_ne_zero (α β : ℝ) {n : ℕ} (hn : n ≠ 0) :
     jacobiNormSq α β n = 2 ^ (α + β + 1) / (2 * n + α + β + 1) *
       (Gamma (n + α + 1) * Gamma (n + β + 1) / (Gamma (n + α + β + 1) * n.factorial)) := by
   simp [jacobiNormSq, hn]
 
-/-- Away from the edge `2n + α + β + 1 = 0`, the norm `hₙ` is given by the classical quotient
-`2 ^ (α + β + 1) / (2n + α + β + 1) * Γ(n + α + 1) Γ(n + β + 1) / (Γ(n + α + β + 1) n!)` for every
-`n`, including `n = 0`. -/
+/-- Away from the edge $`2n + \alpha + \beta + 1 = 0`, the norm $`h_n` is given by the classical
+quotient
+$`\frac{2^{\alpha + \beta + 1}}{2n + \alpha + \beta + 1} \cdot \frac{\Gamma(n + \alpha + 1) \Gamma(n + \beta + 1)}{\Gamma(n + \alpha + \beta + 1) n!}`
+for every {lean}`n`, including $`n = 0`. -/
 theorem jacobiNormSq_eq_div {α β : ℝ} {n : ℕ} (h : 2 * (n : ℝ) + α + β + 1 ≠ 0) :
     jacobiNormSq α β n = 2 ^ (α + β + 1) / (2 * n + α + β + 1) *
       (Gamma (n + α + 1) * Gamma (n + β + 1) / (Gamma (n + α + β + 1) * n.factorial)) := by
@@ -267,16 +281,16 @@ theorem jacobiNormSq_eq_div {α β : ℝ} {n : ℕ} (h : 2 * (n : ℝ) + α + β
     ring
   · exact jacobiNormSq_of_ne_zero α β hn
 
-/-- The norm `hₙ` is symmetric in the two parameters. -/
+/-- The norm $`h_n` is symmetric in the two parameters. -/
 theorem jacobiNormSq_swap (α β : ℝ) (n : ℕ) : jacobiNormSq β α n = jacobiNormSq α β n := by
   rcases eq_or_ne n 0 with rfl | hn
   · rw [jacobiNormSq_zero, jacobiNormSq_zero, beta_comm, add_comm β α]
   · rw [jacobiNormSq_of_ne_zero _ _ hn, jacobiNormSq_of_ne_zero _ _ hn]
     ring_nf
 
-/-- For `-2 < α + β`, the norm `hₙ` is
-`2 ^ (α + β + 1) B(n + α + 1, n + β + 1) (n + α + β + 1)ₙ / n!` for every `n`, a single formula with
-no edge case. -/
+/-- For $`-2 < \alpha + \beta`, the norm $`h_n` is
+$`2^{\alpha + \beta + 1} B(n + \alpha + 1, n + \beta + 1) (n + \alpha + \beta + 1)_n / n!` for every
+{lean}`n`, a single formula with no edge case. -/
 theorem jacobiNormSq_eq_beta_mul_ascPochhammer {α β : ℝ} (h : -2 < α + β) (n : ℕ) :
     jacobiNormSq α β n = 2 ^ (α + β + 1) * beta ((n : ℝ) + α + 1) ((n : ℝ) + β + 1) *
       (ascPochhammer ℝ n).eval ((n : ℝ) + α + β + 1) / n.factorial := by
@@ -299,8 +313,8 @@ theorem jacobiNormSq_eq_beta_mul_ascPochhammer {α β : ℝ} (h : -2 < α + β) 
   have : (n.factorial : ℝ) ≠ 0 := by positivity
   field_simp
 
-/-- **The Jacobi norms are positive**: `0 < hₙ` for `-1 < α`, `-1 < β` and every `n`, including the
-edge `n = 0`, `α + β = -1`. -/
+/-- *The Jacobi norms are positive*: $`0 < h_n` for $`-1 < \alpha`, $`-1 < \beta` and every
+{lean}`n`, including the edge $`n = 0`, $`\alpha + \beta = -1`. -/
 theorem jacobiNormSq_pos {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) (n : ℕ) :
     0 < jacobiNormSq α β n := by
   rw [jacobiNormSq_eq_beta_mul_ascPochhammer (by linarith)]
@@ -313,10 +327,10 @@ theorem jacobiNormSq_pos {α β : ℝ} (hα : -1 < α) (hβ : -1 < β) (n : ℕ)
     exact beta_pos (by linarith) (by linarith)
   positivity
 
-/-- **The orthogonality relation of the Jacobi polynomials** (DLMF 18.2.1 with Table 18.3.1).
-For `-1 < α` and `-1 < β`,
-`∫ Pₘ^{(α,β)}(x) Pₙ^{(α,β)}(x) (1 - x) ^ α (1 + x) ^ β dx = if m = n then hₙ else 0` over
-`(-1, 1)`, where `hₙ = Polynomial.jacobiNormSq α β n`. -/
+/-- *The orthogonality relation of the Jacobi polynomials* (DLMF 18.2.1 with Table 18.3.1). For
+$`-1 < \alpha` and $`-1 < \beta`,
+$`\int P_m^{(\alpha,\beta)}(x) P_n^{(\alpha,\beta)}(x) (1 - x)^{\alpha} (1 + x)^{\beta} \, dx = \begin{cases} h_n & m = n \\ 0 & m \ne n \end{cases}`
+over $`(-1, 1)`, where {forward_lean}`hₙ = Polynomial.jacobiNormSq α β n`. -/
 theorem integral_jacobi_mul_jacobi_jacobiMeasure {α β : ℝ} (hα : -1 < α) (hβ : -1 < β)
     (m n : ℕ) :
     ∫ x, (jacobi α β m).eval x * (jacobi α β n).eval x ∂jacobiMeasure α β =
@@ -334,10 +348,10 @@ theorem integral_jacobi_mul_jacobi_jacobiMeasure {α β : ℝ} (hα : -1 < α) (
     field_simp
   · exact integral_jacobi_mul_jacobi_jacobiMeasure_of_ne hα hβ hmn
 
-/-- **The orthogonality relation of the Jacobi polynomials on `(0, 1)`.** For `-1 < α` and
-`-1 < β`, in the variable `t = (1 + x) / 2`,
-`∫ Pₘ^{(α,β)}(2t - 1) Pₙ^{(α,β)}(2t - 1) (1 - t) ^ α t ^ β dt = if m = n then hₙ / 2 ^ (α + β + 1)
-else 0` over `(0, 1)`, where `hₙ = Polynomial.jacobiNormSq α β n`. -/
+/-- *The orthogonality relation of the Jacobi polynomials on $`(0, 1)`.* For $`-1 < \alpha` and
+$`-1 < \beta`, in the variable $`t = (1 + x) / 2`,
+$`\int P_m^{(\alpha,\beta)}(2t - 1) P_n^{(\alpha,\beta)}(2t - 1) (1 - t)^{\alpha} t^{\beta} \, dt = \begin{cases} h_n / 2^{\alpha + \beta + 1} & m = n \\ 0 & m \ne n \end{cases}`
+over $`(0, 1)`, where {forward_lean}`hₙ = Polynomial.jacobiNormSq α β n`. -/
 theorem integral_jacobi_mul_jacobi_two_mul_sub_one {α β : ℝ} (hα : -1 < α) (hβ : -1 < β)
     (m n : ℕ) :
     ∫ t in Ioo (0 : ℝ) 1, (1 - t) ^ α * t ^ β *
@@ -367,8 +381,10 @@ theorem integral_jacobi_mul_jacobi_two_mul_sub_one {α β : ℝ} (hα : -1 < α)
     field_simp
   · simp only [mul_zero]
 
-/-- For a natural number `β = d` and `α + 1` not a nonpositive integer, the norm `hₙ` is
-`2 ^ (α + d + 1) / (2n + α + d + 1) * (n + d)! (α + 1)ₙ / ((α + 1)ₙ₊d n!)`. -/
+/-- For a natural number $`\beta = d` and $`\alpha + 1` not a nonpositive integer, the norm $`h_n`
+is
+$`\frac{2^{\alpha + d + 1}}{2n + \alpha + d + 1} \cdot \frac{(n + d)! (\alpha + 1)_n}{(\alpha + 1)_{n+d} n!}`.
+-/
 theorem jacobiNormSq_natCast_right {α : ℝ} (hα : ∀ m : ℕ, α + 1 ≠ -m) (d n : ℕ) :
     jacobiNormSq α d n = 2 ^ (α + d + 1) / (2 * n + α + d + 1) *
       (((n + d).factorial * (ascPochhammer ℝ n).eval (α + 1)) /
@@ -390,12 +406,14 @@ theorem jacobiNormSq_natCast_right {α : ℝ} (hα : ∀ m : ℕ, α + 1 ≠ -m)
   rw [jacobiNormSq_eq_div h0, h₁, h₂, h₃]
   field_simp
 
-/-- **The norms for the raised parameters.** For `2n + α + β + 3 ≠ 0`, the norm of
-`Pₙ^{(α+1,β+1)}` and the norm of `Pₙ₊₁^{(α,β)}` are related by
-`(n + α + β + 2) hₙ^{(α+1,β+1)} = 4 (n + 1) hₙ₊₁^{(α,β)}`, the factor `(n + α + β + 2) / 2` being
-the one in the derivative relation `(Pₙ₊₁^{(α,β)})' = ((n + α + β + 2) / 2) Pₙ^{(α+1,β+1)}`. At
-`n + α + β + 2 = 0` both sides are `0`. For `2n + α + β + 3 = 0` the identity fails: at
-`α = β = -3/2` and `n = 0` the left side is `-π` and the right side is the junk value `0`. -/
+/-- *The norms for the raised parameters.* For $`2n + \alpha + \beta + 3 \ne 0`, the norm of
+$`P_n^{(\alpha+1,\beta+1)}` and the norm of $`P_{n+1}^{(\alpha,\beta)}` are related by
+$`(n + \alpha + \beta + 2) h_n^{(\alpha+1,\beta+1)} = 4 (n + 1) h_{n+1}^{(\alpha,\beta)}`, the
+factor $`(n + \alpha + \beta + 2) / 2` being the one in the derivative relation
+$`(P_{n+1}^{(\alpha,\beta)})' = ((n + \alpha + \beta + 2) / 2) P_n^{(\alpha+1,\beta+1)}`. At
+$`n + \alpha + \beta + 2 = 0` both sides are $`0`. For $`2n + \alpha + \beta + 3 = 0` the identity
+fails: at $`\alpha = \beta = -3/2` and $`n = 0` the left side is $`-\pi` and the right side is the
+junk value $`0`. -/
 theorem mul_jacobiNormSq_add_one_add_one {α β : ℝ} {n : ℕ} (h : 2 * (n : ℝ) + α + β + 3 ≠ 0) :
     ((n : ℝ) + α + β + 2) * jacobiNormSq (α + 1) (β + 1) n =
       4 * ((n : ℝ) + 1) * jacobiNormSq α β (n + 1) := by

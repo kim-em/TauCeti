@@ -12,37 +12,47 @@ public import Mathlib.Analysis.Meromorphic.Complex
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact orders of Gamma and the archimedean factors
 
-The entire reciprocal of `Complex.Gamma` has a simple zero at each nonpositive integer,
-with derivative `(-1)^n n!` at `-n`. Hence Gamma has a simple pole at each such point, with
-leading Laurent coefficient `(-1)^n / n!` (`Complex.tendsto_add_natCast_mul_Gamma`,
-`Complex.meromorphicTrailingCoeffAt_Gamma_neg_nat`,
-`Complex.meromorphicTrailingCoeffAt_Gamma_zero`), and has order zero everywhere else. In particular,
-`Complex.Gamma` and the shifted Gamma–power kernel `s ↦ Γ(s - β) * x ^ (β - s)`
-are analytic wherever the Gamma argument avoids the nonpositive integers. Analyticity of Gamma is
-available as `Complex.analyticAt_Gamma` in `Gamma/Basic.lean`; this file proves the shifted result
-(`Complex.analyticAt_Gamma_sub_mul_cpow`). Deligne's
-factors inherit exactly the pole lattices `-2n` and `-n`. Their meromorphic orders are
-nonpositive: none has a zero as a meromorphic germ. At `1 - n`, `Γ_ℝ` is regular for even `n`
-and has a simple pole for odd `n` (`Complex.meromorphicOrderAt_Gammaℝ_one_sub_nat`).
+The entire reciprocal of {name}`Complex.Gamma` has a simple zero at each nonpositive integer, with
+derivative $`(-1)^n n!` at $`-n`. Hence Gamma has a simple pole at each such point, with leading
+Laurent coefficient $`(-1)^n / n!` ({forward}`Complex.tendsto_add_natCast_mul_Gamma`,
+{forward}`Complex.meromorphicTrailingCoeffAt_Gamma_neg_nat`,
+{forward}`Complex.meromorphicTrailingCoeffAt_Gamma_zero`), and has order zero everywhere else. In
+particular, {name}`Complex.Gamma` and the shifted Gamma–power kernel
+$`s \mapsto \Gamma(s - \beta) \cdot x^{\beta - s}` are analytic wherever the Gamma argument avoids
+the nonpositive integers. Analyticity of Gamma is available as {name}`Complex.analyticAt_Gamma` in
+{module}`TauCeti.Analysis.SpecialFunctions.Gamma.Basic`; this file proves the shifted result
+({forward}`Complex.analyticAt_Gamma_sub_mul_cpow`). Deligne's factors inherit exactly the pole
+lattices $`-2n` and $`-n`. Their meromorphic orders are nonpositive: none has a zero as a
+meromorphic germ. At $`1 - n`, $`\Gamma_{\mathbb{R}}` is regular for even $`n` and has a simple pole
+for odd $`n` ({forward}`Complex.meromorphicOrderAt_Gammaℝ_one_sub_nat`).
 
 The total values at poles are zero by Mathlib's convention. The zero-order characterizations
-therefore use nonzero total values, while the negative-order characterizations identify the
-pole lattices. `Complex.gammaPolesRightOf` packages the finite set of poles of `t ↦ Γ(a + t)`
-strictly to the right of a vertical line `Re t = σ` (together with `mem_gammaPolesRightOf`,
-`gammaPolesRightOf_eq_empty_iff`, `gammaPolesRightOf_antitone`, `gammaPolesRightOf_sdiff`,
-`mem_gammaPolesRightOf_union`, and the vertical-strip lemmas `re_ne_of_eq_neg_sub_natCast`,
-`re_mem_Ioo_of_mem_gammaPolesRightOf_union_sdiff`, and
-`add_ne_neg_natCast_of_notMem_gammaPolesRightOf_union_sdiff`).
+therefore use nonzero total values, while the negative-order characterizations identify the pole
+lattices. {forward}`Complex.gammaPolesRightOf` packages the finite set of poles of
+$`t \mapsto \Gamma(a + t)` strictly to the right of a vertical line $`\operatorname{Re} t = \sigma`
+(together with {forward (full := Complex.mem_gammaPolesRightOf)}`mem_gammaPolesRightOf`,
+{forward (full := Complex.gammaPolesRightOf_eq_empty_iff)}`gammaPolesRightOf_eq_empty_iff`,
+{forward (full := Complex.gammaPolesRightOf_antitone)}`gammaPolesRightOf_antitone`,
+{forward (full := Complex.gammaPolesRightOf_sdiff)}`gammaPolesRightOf_sdiff`,
+{forward (full := Complex.mem_gammaPolesRightOf_union)}`mem_gammaPolesRightOf_union`, and the
+vertical-strip lemmas
+{forward (full := Complex.re_ne_of_eq_neg_sub_natCast)}`re_ne_of_eq_neg_sub_natCast`,
+{forward (full := Complex.re_mem_Ioo_of_mem_gammaPolesRightOf_union_sdiff)}`re_mem_Ioo_of_mem_gammaPolesRightOf_union_sdiff`,
+and
+{forward (full := Complex.add_ne_neg_natCast_of_notMem_gammaPolesRightOf_union_sdiff)}`add_ne_neg_natCast_of_notMem_gammaPolesRightOf_union_sdiff`).
 These formulas supply the local orders and pole sets from which shifted products and archimedean
 divisors of L-function records are assembled.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory* (2004), §5.1.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_ (2004), §5.1.
 -/
 
 public section
@@ -51,7 +61,7 @@ open Complex Filter Topology
 
 namespace Complex
 
-/-- The reciprocal Gamma derivative at a nonpositive integer is `(-1)^n n!`. -/
+/-- The reciprocal Gamma derivative at a nonpositive integer is $`(-1)^n n!`. -/
 theorem hasDerivAt_inv_Gamma_neg_nat (n : ℕ) :
     HasDerivAt (fun s : ℂ ↦ (Gamma s)⁻¹) ((-1 : ℂ) ^ n * n.factorial) (-(n : ℂ)) := by
   let q : ℂ → ℂ := fun s ↦ (Gamma s)⁻¹
@@ -79,7 +89,7 @@ theorem hasDerivAt_inv_Gamma_neg_nat (n : ℕ) :
     simp only [Nat.factorial_succ, pow_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
     ring
 
-/-- **The residue of `Γ` at `−n`**: `(a + n) Γ(a) → (−1)ⁿ/n!` as `a → −n`. -/
+/-- *The residue of $`\Gamma` at $`-n`*: $`(a + n) \Gamma(a) \to (-1)^n/n!` as $`a \to -n`. -/
 theorem tendsto_add_natCast_mul_Gamma (n : ℕ) :
     Tendsto (fun a : ℂ ↦ (a + n) * Gamma a) (𝓝[≠] (-(n : ℂ)))
       (𝓝 ((-1) ^ n / (n.factorial : ℂ))) := by
@@ -113,7 +123,7 @@ theorem meromorphicOrderAt_Gamma_neg_nat (n : ℕ) :
   have h := congrArg Neg.neg hq
   simpa only [neg_neg] using h
 
-/-- The leading Laurent coefficient of `Complex.Gamma` at `-n` is `(-1)^n / n!`. -/
+/-- The leading Laurent coefficient of {name}`Complex.Gamma` at $`-n` is $`(-1)^n / n!`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gamma_neg_nat (n : ℕ) :
     meromorphicTrailingCoeffAt Gamma (-(n : ℂ)) = (-1) ^ n / (n.factorial : ℂ) := by
@@ -122,14 +132,15 @@ theorem meromorphicTrailingCoeffAt_Gamma_neg_nat (n : ℕ) :
     (tendsto_add_natCast_mul_Gamma n)
   simp [meromorphicOrderAt_Gamma_neg_nat, Pi.smul_apply', sub_neg_eq_add, smul_eq_mul]
 
-/-- The leading Laurent coefficient of `Complex.Gamma` at `0` is `1`. -/
+/-- The leading Laurent coefficient of {name}`Complex.Gamma` at $`0` is $`1`. -/
 @[simp]
 theorem meromorphicTrailingCoeffAt_Gamma_zero : meromorphicTrailingCoeffAt Gamma 0 = 1 := by
   simpa using meromorphicTrailingCoeffAt_Gamma_neg_nat 0
 
-/-- For any complex base `x` and shift `β`, the shifted Gamma–power kernel
-`s ↦ Γ(s - β) * x ^ (β - s)` is analytic at every `s₀` where `s₀ - β` is not a nonpositive
-integer (including `x = 0`, where `β - s₀ ≠ 0` forces `0 ^ (β - s) = 0` near `s₀`). -/
+/-- For any complex base {lean}`x` and shift {lean}`β`, the shifted Gamma–power kernel
+$`s \mapsto \Gamma(s - \beta) \cdot x^{\beta - s}` is analytic at every {lean}`s₀` where
+$`s_0 - \beta` is not a nonpositive integer (including $`x = 0`, where $`\beta - s_0 \ne 0` forces
+$`0^{\beta - s} = 0` near {lean}`s₀`). -/
 theorem analyticAt_Gamma_sub_mul_cpow {s₀ β : ℂ} (x : ℂ) (hs : ∀ n : ℕ, s₀ - β ≠ -(n : ℂ)) :
     AnalyticAt ℂ (fun s ↦ Gamma (s - β) * x ^ (β - s)) s₀ := by
   have hne : β - s₀ ≠ 0 := fun h ↦ hs 0 (by simpa [sub_eq_zero] using (sub_eq_zero.mp h).symm)
@@ -160,31 +171,32 @@ theorem meromorphicOrderAt_Gamma_eq_neg_one_iff (s : ℂ) :
   · rw [meromorphicOrderAt_Gamma_of_ne_neg_nat (not_exists.mp hs)]
     simp [hs]
 
-/-- `Gammaℝ` is the product of the entire, nowhere-vanishing prefactor `z ↦ π ^ (-z / 2)` with
-`Gamma ∘ (· / 2)`. -/
+/-- {name}`Gammaℝ` is the product of the entire, nowhere-vanishing prefactor
+$`z \mapsto \pi^{-z / 2}` with {lean}`Gamma ∘ (· / 2)`. -/
 theorem Gammaℝ_eq_cpow_mul_Gamma_comp :
     Gammaℝ = (fun z : ℂ ↦ (Real.pi : ℂ) ^ (-z / 2)) * (Gamma ∘ fun z : ℂ ↦ z / 2) :=
   funext Gammaℝ_def
 
-/-- The prefactor `z ↦ π ^ (-z / 2)` of `Gammaℝ` is analytic everywhere. -/
+/-- The prefactor $`z \mapsto \pi^{-z / 2}` of {name}`Gammaℝ` is analytic everywhere. -/
 theorem analyticAt_pi_cpow_neg_div_two (s : ℂ) :
     AnalyticAt ℂ (fun z : ℂ ↦ (Real.pi : ℂ) ^ (-z / 2)) s := by
   fun_prop (disch := exact Or.inl (by simpa using Real.pi_pos))
 
-/-- `Gammaℂ` is the product of the entire, nowhere-vanishing prefactor `z ↦ 2 (2π) ^ (-z)` with
-`Gamma`. -/
+/-- {name}`Gammaℂ` is the product of the entire, nowhere-vanishing prefactor
+$`z \mapsto 2 (2\pi)^{-z}` with {name}`Gamma`. -/
 theorem Gammaℂ_eq_mul_Gamma :
     Gammaℂ = (fun z : ℂ ↦ 2 * (2 * Real.pi : ℂ) ^ (-z)) * Gamma :=
   funext Gammaℂ_def
 
-/-- The prefactor `z ↦ 2 (2π) ^ (-z)` of `Gammaℂ` is analytic everywhere. -/
+/-- The prefactor $`z \mapsto 2 (2\pi)^{-z}` of {name}`Gammaℂ` is analytic everywhere. -/
 theorem analyticAt_two_mul_two_pi_cpow_neg (s : ℂ) :
     AnalyticAt ℂ (fun z : ℂ ↦ 2 * (2 * Real.pi : ℂ) ^ (-z)) s := by
   have hp : (2 * Real.pi : ℂ) ∈ slitPlane :=
     Or.inl (by simpa using mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos)
   exact analyticAt_const.mul (analyticAt_const.cpow (by fun_prop) hp)
 
-/-- The meromorphic order of `Gammaℝ` at `s` equals that of `Gamma` at `s / 2`. -/
+/-- The meromorphic order of {name}`Gammaℝ` at {lean}`s` equals that of {name}`Gamma` at $`s / 2`.
+-/
 @[simp]
 theorem meromorphicOrderAt_Gammaℝ (s : ℂ) :
     meromorphicOrderAt Gammaℝ s = meromorphicOrderAt Gamma (s / 2) := by
@@ -284,8 +296,8 @@ theorem meromorphicOrderAt_Gammaℂ_eq_zero_iff (s : ℂ) :
     meromorphicOrderAt Gammaℂ s = 0 ↔ Gammaℂ s ≠ 0 :=
   (TauCeti.meromorphicNFOn_Gammaℂ (Set.mem_univ s)).meromorphicOrderAt_eq_zero_iff
 
-/-- The real archimedean factor at `1 - n` is regular for even `n` and has a simple pole for odd
-`n`. -/
+/-- The real archimedean factor at $`1 - n` is regular for even {lean}`n` and has a simple pole for
+odd {lean}`n`. -/
 theorem meromorphicOrderAt_Gammaℝ_one_sub_nat (n : ℕ) :
     meromorphicOrderAt Gammaℝ (1 - n) = if Even n then 0 else -1 := by
   split_ifs with he
@@ -297,13 +309,14 @@ theorem meromorphicOrderAt_Gammaℝ_one_sub_nat (n : ℕ) :
   · obtain ⟨k, rfl⟩ := Nat.not_even_iff_odd.mp he
     exact (meromorphicOrderAt_Gammaℝ_eq_neg_one_iff _).mpr ⟨k, by push_cast; ring⟩
 
-/-- The poles `t = -a - k` (`k : ℕ`) of `t ↦ Γ(a + t)` that lie to the right of the vertical line
-`Re t = σ`. There are finitely many, since `Re (-a - k) = -Re a - k`. -/
+/-- The poles $`t = -a - k` ($`k : \mathbb{N}`) of $`t \mapsto \Gamma(a + t)` that lie to the right
+of the vertical line $`\operatorname{Re} t = \sigma`. There are finitely many, since
+$`\operatorname{Re} (-a - k) = -\operatorname{Re} a - k`. -/
 noncomputable def gammaPolesRightOf (a : ℂ) (σ : ℝ) : Finset ℂ :=
   (Finset.range ⌈-a.re - σ⌉₊).image fun k : ℕ ↦ -a - k
 
-/-- Membership in `gammaPolesRightOf a σ` characterizes the poles `-a - k` strictly to the right
-of `Re t = σ`. -/
+/-- Membership in {lean}`gammaPolesRightOf a σ` characterizes the poles $`-a - k` strictly to the
+right of $`\operatorname{Re} t = \sigma`. -/
 @[simp]
 theorem mem_gammaPolesRightOf {a t : ℂ} {σ : ℝ} :
     t ∈ gammaPolesRightOf a σ ↔ σ < t.re ∧ ∃ k : ℕ, t = -a - k := by
@@ -314,21 +327,24 @@ theorem mem_gammaPolesRightOf {a t : ℂ} {σ : ℝ} :
   · rintro ⟨hσ, k, rfl⟩
     exact ⟨k, by simp at hσ; linarith, rfl⟩
 
-/-- `gammaPolesRightOf a σ` is empty if and only if `-Re a ≤ σ`. -/
+/-- {lean}`gammaPolesRightOf a σ` is empty if and only if $`-\operatorname{Re} a \le \sigma`. -/
 @[simp]
 theorem gammaPolesRightOf_eq_empty_iff {a : ℂ} {σ : ℝ} :
     gammaPolesRightOf a σ = ∅ ↔ -a.re ≤ σ := by
   simp [gammaPolesRightOf, Nat.ceil_eq_zero]
 
-/-- `gammaPolesRightOf a` is antitone in the abscissa `σ`: shifting `σ` to the left only adds
-poles of `t ↦ Γ(a + t)` to the right of `Re t = σ`. -/
+/-- {lean}`gammaPolesRightOf a` is antitone in the abscissa $`\sigma`: shifting $`\sigma` to the
+left only adds poles of $`t \mapsto \Gamma(a + t)` to the right of $`\operatorname{Re} t = \sigma`.
+-/
 theorem gammaPolesRightOf_antitone (a : ℂ) : Antitone (gammaPolesRightOf a) :=
   fun _ _ h s hs ↦ by
     rw [mem_gammaPolesRightOf] at hs ⊢
     exact ⟨h.trans_lt hs.1, hs.2⟩
 
-/-- The difference `gammaPolesRightOf a σ₁ \ gammaPolesRightOf a σ₂` is the image of the
-ceiling interval `[⌈-Re a - σ₂⌉₊, ⌈-Re a - σ₁⌉₊)` under `k ↦ -a - k`. -/
+/-- The difference {lean}`gammaPolesRightOf a σ₁ \ gammaPolesRightOf a σ₂` is the image of the
+ceiling interval
+$`[\lceil-\operatorname{Re} a - \sigma_2\rceil_+, \lceil-\operatorname{Re} a - \sigma_1\rceil_+)`
+under $`k \mapsto -a - k`. -/
 theorem gammaPolesRightOf_sdiff (a : ℂ) (σ₁ σ₂ : ℝ) :
     gammaPolesRightOf a σ₁ \ gammaPolesRightOf a σ₂ =
       (Finset.Ico ⌈-a.re - σ₂⌉₊ ⌈-a.re - σ₁⌉₊).image fun k : ℕ ↦ -a - k := by
@@ -337,23 +353,25 @@ theorem gammaPolesRightOf_sdiff (a : ℂ) (σ₁ σ₂ : ℝ) :
   rw [gammaPolesRightOf, gammaPolesRightOf, ← Finset.image_sdiff _ _ hinj,
     ← Nat.Ico_zero_eq_range, ← Nat.Ico_zero_eq_range, Finset.Ico_sdiff_Ico_left, Nat.zero_max]
 
-/-- The poles of `t ↦ Γ(a + t) Γ(b + t)` to the right of the line `Re t = σ`. -/
+/-- The poles of $`t \mapsto \Gamma(a + t) \Gamma(b + t)` to the right of the line
+$`\operatorname{Re} t = \sigma`. -/
 theorem mem_gammaPolesRightOf_union {a b t : ℂ} {σ : ℝ} :
     t ∈ gammaPolesRightOf a σ ∪ gammaPolesRightOf b σ ↔
       σ < t.re ∧ ∃ k : ℕ, t = -a - k ∨ t = -b - k := by
   simp only [Finset.mem_union, mem_gammaPolesRightOf]
   grind
 
-/-- A pole `t = -a - k` (`k : ℕ`) of `t ↦ Γ(a + t)` does not lie on a vertical line `Re t = σ`
-that avoids those poles. -/
+/-- A pole $`t = -a - k` ($`k : \mathbb{N}`) of $`t \mapsto \Gamma(a + t)` does not lie on a
+vertical line $`\operatorname{Re} t = \sigma` that avoids those poles. -/
 theorem re_ne_of_eq_neg_sub_natCast {a t : ℂ} {σ : ℝ} (ha : ∀ n : ℕ, a.re + σ ≠ -n)
     {k : ℕ} (ht : t = -a - k) : t.re ≠ σ := by
   subst ht
   exact fun h ↦ ha k (by simp at h; linarith)
 
-/-- Every pole in `(gammaPolesRightOf a σ₁ ∪ gammaPolesRightOf b σ₁) \
-(gammaPolesRightOf a σ₂ ∪ gammaPolesRightOf b σ₂)` lies in the open strip `σ₁ < Re t < σ₂`
-whenever `Re t = σ₂` avoids the poles of `t ↦ Γ(a + t) Γ(b + t)`. -/
+/-- Every pole in
+{lean}`(gammaPolesRightOf a σ₁ ∪ gammaPolesRightOf b σ₁) \ (gammaPolesRightOf a σ₂ ∪ gammaPolesRightOf b σ₂)`
+lies in the open strip $`\sigma_1 < \operatorname{Re} t < \sigma_2` whenever
+$`\operatorname{Re} t = \sigma_2` avoids the poles of $`t \mapsto \Gamma(a + t) \Gamma(b + t)`. -/
 theorem re_mem_Ioo_of_mem_gammaPolesRightOf_union_sdiff {a b t : ℂ} {σ₁ σ₂ : ℝ}
     (ha₂ : ∀ n : ℕ, a.re + σ₂ ≠ -n) (hb₂ : ∀ n : ℕ, b.re + σ₂ ≠ -n)
     (ht : t ∈ (gammaPolesRightOf a σ₁ ∪ gammaPolesRightOf b σ₁) \
@@ -367,10 +385,10 @@ theorem re_mem_Ioo_of_mem_gammaPolesRightOf_union_sdiff {a b t : ℂ} {σ₁ σ�
     · exact re_ne_of_eq_neg_sub_natCast hb₂ rfl
   exact ⟨h₁, lt_of_le_of_ne (not_lt.mp fun h ↦ h₂ ⟨h, k, hkt⟩) hne⟩
 
-/-- If `t` lies in the closed strip `σ₁ ≤ Re t ≤ σ₂` outside
-`(gammaPolesRightOf a σ₁ ∪ gammaPolesRightOf b σ₁) \
-(gammaPolesRightOf a σ₂ ∪ gammaPolesRightOf b σ₂)` and `Re t = σ₁` avoids the poles of
-`t ↦ Γ(a + t) Γ(b + t)`, then neither `a + t` nor `b + t` is a nonpositive integer. -/
+/-- If {lean}`t` lies in the closed strip $`\sigma_1 \le \operatorname{Re} t \le \sigma_2` outside
+{lean}`(gammaPolesRightOf a σ₁ ∪ gammaPolesRightOf b σ₁) \ (gammaPolesRightOf a σ₂ ∪ gammaPolesRightOf b σ₂)`
+and $`\operatorname{Re} t = \sigma_1` avoids the poles of $`t \mapsto \Gamma(a + t) \Gamma(b + t)`,
+then neither $`a + t` nor $`b + t` is a nonpositive integer. -/
 theorem add_ne_neg_natCast_of_notMem_gammaPolesRightOf_union_sdiff {a b t : ℂ} {σ₁ σ₂ : ℝ}
     (ha₁ : ∀ n : ℕ, a.re + σ₁ ≠ -n) (hb₁ : ∀ n : ℕ, b.re + σ₁ ≠ -n)
     (h₁ : σ₁ ≤ t.re) (h₂ : t.re ≤ σ₂)

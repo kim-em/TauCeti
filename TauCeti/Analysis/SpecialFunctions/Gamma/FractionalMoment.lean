@@ -6,27 +6,31 @@ Authors: Codex
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma coefficients in fractional-moment formulas
 
-This file records the Gamma-function simplifications that relate the coefficient obtained from
-the power-weighted cosine integral to the conventional coefficient for fractional absolute
-moments. It also divides the Gaussian absolute-moment coefficient `2^(q/2) Γ((q+1)/2) / √π` by
-`Γ(q+1)`, the form used for the Gaussian-weighted bound on Hermite polynomials. The identities
-combine Euler's reflection formula at `q / 2`, Legendre's duplication formula at `q / 2` and at
-`(q + 1) / 2`, and the Gamma recurrence.
+This file records the Gamma-function simplifications that relate the coefficient obtained from the
+power-weighted cosine integral to the conventional coefficient for fractional absolute moments. It
+also divides the Gaussian absolute-moment coefficient $`2^{q/2} \Gamma((q+1)/2) / \sqrt{\pi}` by
+$`\Gamma(q+1)`, the form used for the Gaussian-weighted bound on Hermite polynomials. The identities
+combine Euler's reflection formula at $`q / 2`, Legendre's duplication formula at $`q / 2` and at
+$`(q + 1) / 2`, and the Gamma recurrence.
 
 ## Main results
 
-* `Real.Gamma_mul_sin_pi_div_two` rewrites the half-angle sine factor multiplying `Γ(q)`.
-* `Real.two_mul_Gamma_add_one_mul_sin_pi_div_two_div` gives the corresponding identity after the
-  Gamma recurrence.
-* `Real.two_rpow_mul_Gamma_div_sqrt_pi_div_Gamma_add_one` divides the Gaussian absolute-moment
-  coefficient `2^(q/2) Γ((q+1)/2) / √π` by `Γ(q+1)`, by Legendre's duplication formula at
-  `(q + 1) / 2`.
-* `Real.Gamma_one_add_div_Gamma_one_add_div_two` gives the corresponding Gamma ratio when
-  `Γ(1 + q/2) ≠ 0`.
+* {forward}`Real.Gamma_mul_sin_pi_div_two` rewrites the half-angle sine factor multiplying
+  $`\Gamma(q)`.
+* {forward}`Real.two_mul_Gamma_add_one_mul_sin_pi_div_two_div` gives the corresponding identity
+  after the Gamma recurrence.
+* {forward}`Real.two_rpow_mul_Gamma_div_sqrt_pi_div_Gamma_add_one` divides the Gaussian
+  absolute-moment coefficient $`2^{q/2} \Gamma((q+1)/2) / \sqrt{\pi}` by $`\Gamma(q+1)`, by
+  Legendre's duplication formula at $`(q + 1) / 2`.
+* {forward}`Real.Gamma_one_add_div_Gamma_one_add_div_two` gives the corresponding Gamma ratio when
+  $`\Gamma(1 + q/2) \ne 0`.
 -/
 
 public section
@@ -35,9 +39,9 @@ namespace Real
 
 /-- The half-angle reflection and duplication identity
 
-`Γ(q) sin(πq/2) / π = 2^(q-1) Γ((q+1)/2) / (√π Γ(1-q/2))`
+$`\Gamma(q) \sin(\pi q/2) / \pi = 2^{q-1} \Gamma((q+1)/2) / (\sqrt{\pi}\, \Gamma(1-q/2))`
 
-for `0 < q`. -/
+for $`0 < q`. -/
 theorem Gamma_mul_sin_pi_div_two {q : ℝ} (hq : 0 < q) :
     Gamma q * sin (π * q / 2) / π =
       2 ^ (q - 1) * Gamma ((q + 1) / 2) / (√π * Gamma (1 - q / 2)) := by
@@ -78,10 +82,10 @@ theorem Gamma_mul_sin_pi_div_two {q : ℝ} (hq : 0 < q) :
 
 /-- The fractional-moment Gamma coefficient identity
 
-`2 Γ(q+1) sin(πq/2) / (πq) = 2^q Γ((q+1)/2) / (√π Γ(1-q/2))`
+$`2 \Gamma(q+1) \sin(\pi q/2) / (\pi q) = 2^q \Gamma((q+1)/2) / (\sqrt{\pi}\, \Gamma(1-q/2))`
 
-for `0 < q`. It converts the coefficient produced by the power-weighted cosine integral into the
-Gamma factor of the conventional formula for the absolute moments `E[|X|^q]` of symmetric stable
+for $`0 < q`. It converts the coefficient produced by the power-weighted cosine integral into the
+Gamma factor of the conventional formula for the absolute moments $`E[|X|^q]` of symmetric stable
 laws. -/
 theorem two_mul_Gamma_add_one_mul_sin_pi_div_two_div {q : ℝ} (hq : 0 < q) :
     2 * Gamma (q + 1) * sin (π * q / 2) / (π * q) =
@@ -100,12 +104,12 @@ theorem two_mul_Gamma_add_one_mul_sin_pi_div_two_div {q : ℝ} (hq : 0 < q) :
         (√π * Gamma (1 - q / 2))) := by rw [Gamma_mul_sin_pi_div_two hq]
     _ = 2 ^ q * Gamma ((q + 1) / 2) / (√π * Gamma (1 - q / 2)) := by rw [hpow]; ring
 
-/-- The coefficient `2^(q/2) Γ((q+1)/2) / √π` of the absolute moments `E[|X|^q]` of a standard
-Gaussian `X`, divided by `Γ(q+1)`, is
+/-- The coefficient $`2^{q/2} \Gamma((q+1)/2) / \sqrt{\pi}` of the absolute moments $`E[|X|^q]` of a
+standard Gaussian $`X`, divided by $`\Gamma(q+1)`, is
 
-`2^(q/2) Γ((q+1)/2) / √π / Γ(q+1) = 2^(-q/2) / Γ(q/2+1)`
+$`2^{q/2} \Gamma((q+1)/2) / \sqrt{\pi} / \Gamma(q+1) = 2^{-q/2} / \Gamma(q/2+1)`
 
-whenever `Γ(q+1) ≠ 0`. This is Legendre's duplication formula at `(q + 1) / 2`. -/
+whenever $`\Gamma(q+1) \ne 0`. This is Legendre's duplication formula at $`(q + 1) / 2`. -/
 theorem two_rpow_mul_Gamma_div_sqrt_pi_div_Gamma_add_one {q : ℝ} (hq : Gamma (q + 1) ≠ 0) :
     2 ^ (q / 2) * Gamma ((q + 1) / 2) / √π / Gamma (q + 1) =
       2 ^ (-q / 2) / Gamma (q / 2 + 1) := by

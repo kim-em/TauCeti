@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.Accretive.Basic
 
+set_option doc.verso true
+
 /-!
 # Integrability of strictly accretive complex Gaussians
 
-For a complex matrix `A` with positive definite hermitian part, the shifted Gaussian
-`x ↦ exp (-(star x ⬝ᵥ A *ᵥ (x - a)))` is integrable against Lebesgue measure on `ι → ℂ`.
-The shift occurs only in the second factor of the quadratic expression, and `A` need not
-be hermitian. This supplies the absolute integrability needed to use the Gaussian formula
-in iterated integrals and convolution calculations.
+For a complex matrix $`A` with positive definite hermitian part, the shifted Gaussian
+$`x \mapsto \exp(-(x^* \cdot A(x - a)))` is integrable against Lebesgue measure on
+$`\iota \to \mathbb{C}`. The shift occurs only in the second factor of the quadratic expression, and
+$`A` need not be hermitian. This supplies the absolute integrability needed to use the Gaussian
+formula in iterated integrals and convolution calculations.
 
-The normalization is that of `integral_cexp_neg_star_dotProduct_mulVec`: its integral is
-`π ^ Fintype.card ι / A.det`, including when the coordinate set is empty.
+The normalization is that of
+{name (full := TauCeti.integral_cexp_neg_star_dotProduct_mulVec)}`integral_cexp_neg_star_dotProduct_mulVec`:
+its integral is $`\pi^{\operatorname{card}(\iota)} / \det(A)`, including when the coordinate set is
+empty.
 
 ## References
 
-The integral is the accretive Gaussian formula `New.Fock.integral_gauss` in
-`src/Lib/General/Analysis/GaussianIntegral.lean` of
+The integral is the accretive Gaussian formula [New.Fock.integral\_gauss][GaussianIntegral-211] in
+[src/Lib/General/Analysis/GaussianIntegral.lean][GaussianIntegral] of
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 The proof here derives integrability from the nonzero value of the existing integral formula.
+
+[GaussianIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/GaussianIntegral.lean
+[GaussianIntegral-211]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/GaussianIntegral.lean#L211
 -/
 
 public section
